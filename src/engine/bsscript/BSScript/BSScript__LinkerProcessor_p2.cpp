@@ -18,6 +18,7 @@
 #include "types/_nested.h"
 #include <windows.h>
 #include "global_names.h"  // global names
+#include "singletons.h"
 namespace {
 // Struct_1414e0a70_owned: the fields this code uses; src: SHAPE (class not known)
 struct Struct_1414e0a70_owned {
@@ -141,15 +142,6 @@ static_assert(sizeof(Struct_1414df610_v22) == 0x20, "Struct_1414df610_v22 layout
 }
 
 namespace {
-// Struct_1414df610_DAT_143259160: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1414df610_DAT_143259160 {
-    unsigned long long variantType;           // 00  src: GUESS (medium)
-    unsigned long long variantPayload;           // 08  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1414df610_DAT_143259160) == 0x10, "Struct_1414df610_DAT_143259160 layout");
-}
-
-namespace {
 struct Struct_1414df610_node;
 }
 
@@ -228,8 +220,6 @@ void BSScript_Variant_AtExit(void);
 
 extern char vtbl_1417efb40[];
 extern char vtbl_1417e1408[];
-extern char DAT_143259160[];
-extern int DAT_143259170;
 extern "C" __declspec(thread) int _Init_thread_epoch;
 }
 namespace {
@@ -572,16 +562,7 @@ typedef void (*fn_2a)(char*, char*);
 typedef void (*fn_1a)(char*);
 typedef void (*fn_2b)(char*, u64);
 typedef void (*fn_sz)(char*, unsigned);
-extern "C" char DAT_1417e1408[];
 // 140eb1040
-namespace {
-struct Functor_1414e3ea0 {
-    void* vt;
-    void* self;
-    ~Functor_1414e3ea0() {}
-};
-}
-
 // sub_1414df610  name: BSScript::LinkerProcessor::ConvertObjectVariables  // src: LE_MAP (?ConvertObjectVariables@LinkerProcessor@BSScript@@IAE_NABUObject@UnlinkedTypes@2@AAULinkedType@Internal@2@@Z, matched by unique string "Error: Initial value for variable "%s" on object...")
 // sub_1414df610 -- script linker: convert the initial variable values of one script object
 // locals: src: GUESS (confidence: medium) (named from their use)
@@ -782,16 +763,8 @@ unsigned long long BSScript__LinkerProcessor::ConvertInitialValues(BSScript__Unl
                                         variableName, (const char*)scriptUnlinkedTypesObject->className.data);
                     BSScript_ErrorLogger_PostError_99d90((char*)this->errorHandler, Buffer, 2);
                     succeeded = 0;
-                    if (BSScript_LinkerProcessor_ConvertObjectVariables_guard > _Init_thread_epoch) {
-                        crt_Init_thread_header(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
-                        if (BSScript_LinkerProcessor_ConvertObjectVariables_guard == -1) {
-                            ((Struct_1414df610_DAT_143259160*)BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant)->variantType = 0;
-                            ((Struct_1414df610_DAT_143259160*)BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant)->variantPayload = 0;
-                            crt_atexit(BSScript_Variant_AtExit);
-                            crt_Init_thread_footer(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
-                        }
-                    }
-                    BSScript_Variable_Assign(initialVariant, (unsigned long long*)BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant);
+                    unsigned long long* none = (unsigned long long*)QNoneValue();
+                    BSScript_Variable_Assign(initialVariant, (unsigned long long*)none);
                 }
             }
         }

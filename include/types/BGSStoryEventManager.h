@@ -23,7 +23,7 @@ struct BGSStoryEventManager {
     clib::BSSpinLock eventArrayLock;          // 60  mutable BSSpinLock
 
     // ---- class methods (classhdr.py) ----
-    static SKD_METHOD void* func();                     // sub_14036dc90
+    static __declspec(noinline) void* func();                     // sub_14036dc90
     SKD_METHOD unsigned AddEvent_Impl(unsigned eventType /* src: GUESS (low) */, void* eventData /* src: GUESS (low) */); // sub_1405339b0
     SKD_METHOD BGSStoryEventManager* Construct();           // sub_140532f90
     SKD_METHOD unsigned RegisterEvent(Opaque_1405330a0_str* str /* src: GUESS (medium) */, void* code4__p, Opaque_1405330a0_ptr* ptr /* src: GUESS (medium) */, unsigned char flagIn /* src: GUESS (medium) */); // sub_1405330a0

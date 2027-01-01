@@ -10,7 +10,7 @@
 struct Opaque_1401ea850_obj;
 extern "C" char* MersenneTwister_ctor(void*);  // 140ce4400
 
-extern "C" void* sub_1401ea850() {
+extern "C" void* sub_1401ea850() throw(...) {
     BSRandom* random = QInstance<BSRandom>();
     return random;
 }

@@ -7,7 +7,7 @@
 extern "C" char* MersenneTwister_ctor(void*);  // 140ce4400
 extern "C" unsigned int BSRandom_UnsignedInt(BSRandom*, unsigned int);  // 140ce44e0
 
-extern "C" float sub_1411fd340() {
+extern "C" float sub_1411fd340() throw(...) {
     BSRandom* random = QInstance<BSRandom>();
     unsigned rawBits = BSRandom_UnsignedInt(random, 0xffffffff);  // src: GUESS (medium) 32-bit draw from the generator
     return (float)rawBits * 2.3283064e-10f;

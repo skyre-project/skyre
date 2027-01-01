@@ -9,7 +9,7 @@ void dtor_14173f640(void);
 void MersenneTwister_ctor(void*);
 unsigned BSRandom_UnsignedInt(BSRandom*, unsigned);
 }
-extern "C" float sub_1401d6e40(float a, float b) {
+extern "C" float sub_1401d6e40(float a, float b) throw(...) {
     BSRandom* random = QInstance<BSRandom>();
     unsigned r = BSRandom_UnsignedInt(random, 0xffffffffu);
     return (float)r * 2.3283064e-10f * (b - a) + a;

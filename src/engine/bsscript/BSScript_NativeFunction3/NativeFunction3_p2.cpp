@@ -4,6 +4,7 @@
 #include "types/NativeFunction3.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "singletons.h"
 
 namespace {
 // Struct_140a622a0_slot1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -15,14 +16,8 @@ static_assert(sizeof(Struct_140a622a0_slot1) == 0x10, "Struct_140a622a0_slot1 la
 }
 
 extern "C" {
-extern __declspec(thread) int _Init_thread_epoch;
-void __cdecl _Init_thread_header(int* guard);
-void __cdecl _Init_thread_footer(int* guard);
 int atexit(void(__cdecl*)(void));
 void dtor_1417ad9c0(void);
-extern long long DAT_143259160;
-extern long long DAT_143259168;
-extern int DAT_143259170;
 
 long long BSScript_TypeTraits_TESQuest_ExtractFromVariable(unsigned* a1);
 void BSScript_Variable_Cleanup(void* v);
@@ -105,19 +100,11 @@ unsigned NativeFunction3::MarshallAndDispatch(unsigned* arSelf /* name src: FO4_
         ret = 0;
 
     // Function-local static None variable, initialised once (thread-safe guard).
-    if (BSScript_LinkerProcessor_ConvertObjectVariables_guard > _Init_thread_epoch) {
-        _Init_thread_header(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
-        if (BSScript_LinkerProcessor_ConvertObjectVariables_guard == -1) {
-            BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant = 0;
-            BSScript_LinkerProcessor_ConvertObjectVariables_static_qword = 0;
-            atexit(dtor_1417ad9c0);
-            _Init_thread_footer(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
-        }
-    }
+    unsigned long long* none = (unsigned long long*)QNoneValue();
 
     {
         Variable tmp;  // src: GUESS (medium)
-        BSScript_Variable_Assign(&tmp, &BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant);
+        BSScript_Variable_Assign(&tmp, none);
         BSScript_Variable_Assign(arRetVal, &tmp);
     }
     return ret;  // src: GUESS (low)

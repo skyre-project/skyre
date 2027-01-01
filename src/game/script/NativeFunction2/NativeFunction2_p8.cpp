@@ -12,6 +12,7 @@
 struct Opaque_140a3c830_arg0Obj;
 #include "skd_ints.h"
 #include "global_names.h"  // global names
+#include "singletons.h"
 namespace {
 // Struct_140a3c830_frame: a record only this function uses (the script stack frame: stack at +0, argument count at +0x38); fields as it accesses them (unk<offset>), size is the known prefix; src: SHAPE (class not known)
 struct Struct_140a3c830_frame {
@@ -32,15 +33,8 @@ extern "C" void BSScript_Variable_Cleanup(Variant* v);  // 141491a00
 extern "C" void BSScript_Variable_Assign(unsigned long long* dst, unsigned long long* src);  // 141491b00
 extern "C" unsigned BSScript_Stack_GetPageForFrame(BSScript__Stack* self, unsigned long long addr);  // 14149e7f0
 extern "C" long long BSScript_Stack_GetStackFrameVariable(char* self, void* a, void* b, unsigned idx);  // 14149e860
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" void BSScript_Variant_AtExit(void);  // 1417ad9c0
 extern "C" void* DAT_1433d3750;
-extern "C" unsigned long long DAT_143259160;
-extern "C" unsigned long long DAT_143259168;
-extern "C" int DAT_143259170;
-extern "C" __declspec(thread) int _Init_thread_epoch;
 namespace {
 
 struct TempVariant {
@@ -141,18 +135,10 @@ unsigned int NativeFunction2::MarshallAndDispatch_TESLevSpell(int* parsed /* src
         targetFound = false;
     }
 
-    if (BSScript_LinkerProcessor_ConvertObjectVariables_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
-        if (BSScript_LinkerProcessor_ConvertObjectVariables_guard == -1) {
-            BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant = 0;
-            BSScript_LinkerProcessor_ConvertObjectVariables_static_qword = 0;
-            crt_atexit(BSScript_Variant_AtExit);
-            crt_Init_thread_footer(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
-        }
-    }
+    unsigned long long* none = (unsigned long long*)QNoneValue();
 
     {
-        TempVariant tmp(&BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant);
+        TempVariant tmp(none);
         BSScript_Variable_Assign(resultOut, &tmp.d0);
     }
 

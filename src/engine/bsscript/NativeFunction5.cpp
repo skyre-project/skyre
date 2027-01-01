@@ -9,6 +9,7 @@
 #include "types/SkyrimScript__HandlePolicy.h"
 #include "types/BSScript__Variable.h"
 #include "global_names.h"  // global names
+#include "singletons.h"
 
 namespace {
 // Struct_140a2dba0_frame: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -52,13 +53,7 @@ struct Variant_140a166e0;
 extern "C" void BSScript_Variable_Cleanup(Variant_140a166e0* variant);  // 141491a00
 struct BSScript__Stack;
 extern "C" void BSScript_Variable_Assign(unsigned long long* dst, unsigned long long* src);  // 141491b00
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" void BSScript_Variant_AtExit(void);  // 1417ad9c0
-extern "C" unsigned long long DAT_143259160[2];
-extern "C" int DAT_143259170;
-extern "C" __declspec(thread) int _Init_thread_epoch;
 namespace {
 
 struct Variant_140a166e0 {
@@ -232,18 +227,10 @@ unsigned int NativeFunction5::MarshallAndDispatch_140a166e0(int* objectHandle /*
         found = false;
     }
 
-    if (BSScript_LinkerProcessor_ConvertObjectVariables_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
-        if (BSScript_LinkerProcessor_ConvertObjectVariables_guard == -1) {
-            BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant[0] = 0;
-            BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant[1] = 0;
-            crt_atexit(BSScript_Variant_AtExit);
-            crt_Init_thread_footer(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
-        }
-    }
+    unsigned long long* none = (unsigned long long*)QNoneValue();
 
     {
-        Variant_140a166e0 temp(BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant);
+        Variant_140a166e0 temp(none);
         BSScript_Variable_Assign(resultValue, &temp.d0);
     }
 

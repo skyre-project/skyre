@@ -10,6 +10,7 @@
 #include "types/TESObjectREFR.h"
 #include "skd_ints.h"
 #include "global_names.h"  // global names
+#include "singletons.h"
 
 namespace {
 // Struct_140a0d270_ExtractFloat_var: the fields this code uses; src: SHAPE (2 accesses, class not known)
@@ -89,14 +90,7 @@ struct Variant {
 extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
 extern "C" __int64 BSScript_TypeTraits_BGSMessage_ExtractFromVariable(int* variant);  // 140a1a660
 extern "C" void* BSScript_Variable_AsStringReference(Variant* v);  // 141490600
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" void BSScript_Variant_AtExit(void);  // 1417ad9c0
-extern "C" unsigned long long DAT_143259160;
-extern "C" unsigned long long DAT_143259168;
-extern "C" int DAT_143259170;
-extern "C" __declspec(thread) int _Init_thread_epoch;
 namespace {
 
 __forceinline unsigned int GetRawType(const Variant* v) {  // src: GUESS (medium) variant type tag helper
@@ -384,18 +378,10 @@ unsigned int NativeFunction4::Invoke(int* selfHandle /* src: GUESS (medium) hand
         ok = 0;
     }
 
-    if (BSScript_LinkerProcessor_ConvertObjectVariables_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
-        if (BSScript_LinkerProcessor_ConvertObjectVariables_guard == -1) {
-            BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant = 0;
-            BSScript_LinkerProcessor_ConvertObjectVariables_static_qword = 0;
-            crt_atexit(BSScript_Variant_AtExit);
-            crt_Init_thread_footer(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
-        }
-    }
+    unsigned long long* none = (unsigned long long*)QNoneValue();
 
     {
-        ScopedVariant tmp(&BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant);  // src: GUESS (medium) temporary copy of the global result
+        ScopedVariant tmp(none);  // src: GUESS (medium) temporary copy of the global result
         BSScript_Variable_Assign(outResult, (unsigned long long*)&tmp.v);
     }
 

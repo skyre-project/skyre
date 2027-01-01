@@ -5,6 +5,7 @@
 #include "types/SkyrimScript__HandlePolicy.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "singletons.h"
 
 namespace {
 struct Variant {
@@ -20,16 +21,9 @@ struct Variant {
 extern "C" unsigned int* BSScript_Variable_AsObjectReference(void* packed /* src: GUESS (medium) */);  // 141490780
 extern "C" void BSScript_Variable_Cleanup(void* var /* src: GUESS (medium) */);  // 141491a00
 extern "C" void BSScript_Variable_Assign(void* dst /* src: GUESS (medium) */, void* src /* src: GUESS (medium) */);  // 141491b00
-extern "C" int crt_atexit(void (*func)(void) /* src: GUESS (medium) */);  // 1415a7930
-extern "C" void crt_Init_thread_footer(void* guard /* src: GUESS (medium) */);  // 1415a7cac
-extern "C" void crt_Init_thread_header(void* guard /* src: GUESS (medium) */);  // 1415a7d0c
 extern "C" void BSScript_Variant_AtExit(void);  // 1417ad9c0
 
 extern "C" SkyrimScript__HandlePolicy* DAT_1433d3750;
-extern "C" unsigned long long DAT_143259160;
-extern "C" unsigned long long DAT_143259168;
-extern "C" int DAT_143259170;
-extern "C" __declspec(thread) int _Init_thread_epoch;
 
 namespace {
 __forceinline Variant::~Variant() {
@@ -71,19 +65,11 @@ extern "C" unsigned int sub_140a1b250(
     }
 
     // Lazy one-time init of the static cache, guarded by a critical section.
-    if (BSScript_LinkerProcessor_ConvertObjectVariables_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
-        if (BSScript_LinkerProcessor_ConvertObjectVariables_guard == -1) {
-            BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant = 0;
-            BSScript_LinkerProcessor_ConvertObjectVariables_static_qword = 0;
-            crt_atexit(BSScript_Variant_AtExit);
-            crt_Init_thread_footer(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
-        }
-    }
+    unsigned long long* none = (unsigned long long*)QNoneValue();
 
     {
         Variant tmp;  // src: GUESS (medium)
-        BSScript_Variable_Assign(&tmp.a, &BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant);
+        BSScript_Variable_Assign(&tmp.a, none);
         BSScript_Variable_Assign(out, &tmp.a);
     }
     return (bool)(ok);

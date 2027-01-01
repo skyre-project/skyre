@@ -9,6 +9,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "singletons.h"
 
 namespace {
 // Struct_140a0ceb0_UnpackFloat_v: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -83,23 +84,16 @@ extern "C" unsigned long long BSScript_TypeTraits_TESObjectREFR_GetFromStackFram
 struct Variant_140a19150 {
     unsigned long long d[3];
 };
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" long long BSScript_TypeTraits_BGSKeyword_GetFromStackFrame(void* self, unsigned idx, unsigned v10, void* a3);  // 140a188c0
 extern "C" long long BSScript_TypeTraits_BGSLocation_ExtractFromVariable(void* a);  // 140a187e0
 extern "C" void BSScript_Variant_AtExit(void);  // 1417ad9c0
-extern "C" unsigned int DAT_14369a278;
-extern "C" int DAT_143259170;
 extern "C" unsigned long long DAT_143259160;
-extern "C" unsigned long long DAT_143259168;
 namespace {
 struct VarGuard {
     Variant_140a19150* v;
     ~VarGuard() { BSScript_Variable_Cleanup((Variant*)v); }
 };
 }
-extern "C" void dtor_1417ad9c0(void);
 namespace {
 struct VarGuard_140a2cd00 {
     unsigned long long d[2];
@@ -122,7 +116,6 @@ struct Variant_140a34600 {
 };
 }
 extern "C" __int64 BSScript_TypeTraits_TESEffectShader_ExtractFromVariable(int* variable);  // 140a343c0
-extern "C" __declspec(thread) int _Init_thread_epoch;
 namespace {
 __forceinline void Variant_140a34600::InitFrom(unsigned long long* src) {
     BSScript_Variable_Assign(&type, src);
@@ -412,22 +405,14 @@ char NativeFunction2::MarshallAndDispatch_StaticFunctionTag(void* arg2 /* src: G
     // Invoke the callback stored at this+0x50 with the resolved value.
     ((void (*)(void*, unsigned, unsigned, void*, float))this->stub)(target, count, 0, valueArg, floatVal);
     // Lazily initialise the static once per thread-local slot; guard is re-checked under the lock.
-    if (BSScript_LinkerProcessor_ConvertObjectVariables_guard > *(int*)(((char**)__readgsqword(0x58))[(g_tls_index)] + 0x2A08)) {
-        crt_Init_thread_header(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
-        if (BSScript_LinkerProcessor_ConvertObjectVariables_guard == -1) {
-            BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant = 0;
-            BSScript_LinkerProcessor_ConvertObjectVariables_static_qword = 0;
-            crt_atexit(dtor_1417ad9c0);
-            crt_Init_thread_footer(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
-        }
-    }
+    unsigned long long* none = (unsigned long long*)QNoneValue();
     {
         VarGuard_140a2cd00 g;
         g.d[0] = 0;
         _ReadWriteBarrier();
         *(unsigned*)&g.d[0] = 0;
         g.d[1] = 0;
-        BSScript_Variable_Assign(g.d, &BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant);
+        BSScript_Variable_Assign(g.d, none);
         BSScript_Variable_Assign(outResult, g.d);
     }
     return 1;
@@ -470,17 +455,9 @@ unsigned int NativeFunction2::MarshallAndDispatch_TESEffectShader(int* vm /* src
         ok = false;
     }
 
-    if (BSScript_LinkerProcessor_ConvertObjectVariables_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
-        if (BSScript_LinkerProcessor_ConvertObjectVariables_guard == -1) {
-            BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant = 0;
-            BSScript_LinkerProcessor_ConvertObjectVariables_static_qword = 0;
-            crt_atexit(BSScript_Variant_AtExit);
-            crt_Init_thread_footer(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
-        }
-    }
+    unsigned long long* none = (unsigned long long*)QNoneValue();
 
-    Variant_140a34600 tmp(&BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant);  // src: GUESS (low)
+    Variant_140a34600 tmp(none);  // src: GUESS (low)
     BSScript_Variable_Assign(retVal, &tmp.type);
     return (unsigned int)(bool)(ok);
 }
@@ -532,17 +509,9 @@ unsigned int NativeFunction2::MarshallAndDispatch_TESImageSpaceModifier(int* obj
     } else {
         ok = false;
     }
-    if (BSScript_LinkerProcessor_ConvertObjectVariables_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
-        if (BSScript_LinkerProcessor_ConvertObjectVariables_guard == -1) {
-            BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant = 0;
-            BSScript_LinkerProcessor_ConvertObjectVariables_static_qword = 0;
-            crt_atexit(BSScript_Variant_AtExit);
-            crt_Init_thread_footer(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
-        }
-    }
+    unsigned long long* none = (unsigned long long*)QNoneValue();
     {
-        ScopedVariant tmp(&BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant);  // src: GUESS (medium)
+        ScopedVariant tmp(none);  // src: GUESS (medium)
         BSScript_Variable_Assign(outVariant, &tmp.v.d0);
     }
     return (unsigned int)(bool)(ok);

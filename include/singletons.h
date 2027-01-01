@@ -26,6 +26,7 @@ void sub_140533020(void* self);
 void* sub_140eb0f90(void* self, const char* text) throw(...);   // BSFixedString(const char*)
 void* sub_14020d060(void* self, const char* text) throw(...);   // BGSLocalizedString(const char*)
 void sub_140eb1100(void* self);                                 // ~BSFixedString
+void sub_141491a00(void* self);                                 // BSScript::Variable::Cleanup
 }
 
 namespace singletons {
@@ -52,6 +53,12 @@ template <void* (*kConstruct)(void*, const char*)> struct EmptyString {
 template <> struct Storage<BSFixedString> { typedef EmptyString<sub_140eb0f90> Type; };
 template <> struct Storage<BGSLocalizedString> { typedef EmptyString<sub_14020d060> Type; };
 
+struct NoneValue {
+    unsigned long long type, value;
+    __forceinline NoneValue() : type(0), value(0) {}
+    __forceinline ~NoneValue() { sub_141491a00(this); }
+};
+
 }  // namespace singletons
 
 // name: BSTSingletonImplicit<T>::QInstance  // src: LE_MAP
@@ -64,4 +71,10 @@ template <class T> __forceinline T* QInstance() {
 template <class T> __forceinline T* QEmptyString() {
     static typename singletons::Storage<T>::Type empty;
     return (T*)&empty;
+}
+
+// name: BSScript::Variable::QNoneValue  // src: LE_MAP
+__forceinline void* QNoneValue() {
+    static singletons::NoneValue none;
+    return &none;
 }

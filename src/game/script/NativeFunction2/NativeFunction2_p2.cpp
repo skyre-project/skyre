@@ -10,6 +10,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "singletons.h"
 
 // Opaque_140a15c30_resolvedCopy: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140a15c30_resolvedCopy;
@@ -27,14 +28,7 @@ extern "C" void BSScript_Variable_Assign(unsigned long long* dst, unsigned long 
 extern "C" long long BSScript_Stack_GetStackFrameVariable(char* self, void* a, void* b, unsigned idx) throw(...);  // 14149e860
 extern "C" unsigned BSScript_Stack_GetPageForFrame(BSScript__Stack* self, unsigned long long addr) throw(...);  // 14149e7f0
 extern "C" long long BSScript_TypeTraits_ActiveEffect_ExtractFromVariable(int* a, void* b) throw(...);  // 1409fdef0
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" void BSScript_Variant_AtExit(void);  // 1417ad9c0
-extern "C" unsigned long long DAT_143259160;
-extern "C" unsigned long long DAT_143259168;
-extern "C" int DAT_143259170;
-extern "C" unsigned int DAT_14369a278;
 namespace {
 struct VarGuard {
     unsigned long long* p;
@@ -50,7 +44,6 @@ struct Guard {
 };
 }
 extern "C" void* BSScript_TypeTraits_BGSBaseAlias_ExtractFromVariable(void* a, long long b) throw(...);  // 140a15560
-extern "C" void dtor_1417ad9c0(void);
 namespace {
 struct Guard_140a15c30 {
     unsigned long long d[3];
@@ -123,20 +116,12 @@ unsigned int NativeFunction2::MarshallAndDispatch_ActiveEffect_TESObjectREFRStri
         fn(target, flags, handle, addr, argVal);
     else
         ok = false;
-    if (BSScript_LinkerProcessor_ConvertObjectVariables_guard > *(int*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x2A08)) {
-        crt_Init_thread_header(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
-        if (BSScript_LinkerProcessor_ConvertObjectVariables_guard == -1) {
-            BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant = 0;
-            BSScript_LinkerProcessor_ConvertObjectVariables_static_qword = 0;
-            crt_atexit(BSScript_Variant_AtExit);
-            crt_Init_thread_footer(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
-        }
-    }
+    unsigned long long* none = (unsigned long long*)QNoneValue();
     unsigned long long tmp[3];  // src: GUESS (low)
     *(volatile unsigned long long*)&tmp[0] = 0;
     *(unsigned*)&tmp[0] = 0;
     tmp[1] = 0;
-    BSScript_Variable_Assign(tmp, &BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant);
+    BSScript_Variable_Assign(tmp, none);
     VarGuard guard = {tmp};  // src: GUESS (low)
     BSScript_Variable_Assign((unsigned long long*)outVar, tmp);
     return (unsigned int)(bool)(ok);
@@ -215,29 +200,13 @@ unsigned int NativeFunction2::MarshallAndDispatch_BGSBaseAlias_TESObjectREFRStri
         fn(vm, argIdx, ptr, key, resolvedCopy);
     else
         ok = 0;
-    if (BSScript_LinkerProcessor_ConvertObjectVariables_guard > *(int*)((char*)((char**)__readgsqword(0x58))[(g_tls_index)] + 0x2a08)) {
-        crt_Init_thread_header(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
-        if (BSScript_LinkerProcessor_ConvertObjectVariables_guard == -1) {
-            BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant = 0;
-            BSScript_LinkerProcessor_ConvertObjectVariables_static_qword = 0;
-            crt_atexit(dtor_1417ad9c0);
-            crt_Init_thread_footer(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
-        }
-    }
+    unsigned long long* none = (unsigned long long*)QNoneValue();
     Guard_140a15c30 g;
-    BSScript_Variable_Assign(g.d, &BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant);
+    BSScript_Variable_Assign(g.d, none);
     BSScript_Variable_Assign(out, g.d);
     return (unsigned int)(unsigned char)(ok);
 }
 
-namespace {
-// Struct_140a15db0_chain: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140a15db0_chain {
-    unsigned char _pad_0[0x38];
-    unsigned int unk38;  // 38
-};
-static_assert(sizeof(Struct_140a15db0_chain) == 0x3C, "Struct_140a15db0_chain layout");
-}
 // Opaque_140a15db0_found: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140a15db0_found;
 namespace {

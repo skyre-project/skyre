@@ -15,21 +15,15 @@
 #include "types/TESForm.h"
 #include "types/SkyrimVM.h"
 #include "global_names.h"  // global names
+#include "singletons.h"
 struct VObj;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
 extern "C" unsigned char TES_IsCellLoaded(long long, TESObjectCELL* obj, unsigned char flag);  // 1401a2200
 extern "C" void SkyrimScript_LogFormError(char* item, void* a2, VObj* obj, int a4, unsigned a5);  // 1409cf6e0
 extern "C" void BSScript_Variable_Assign(unsigned long long* dst, unsigned long long* src);  // 141491b00
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" void BSScript_Variant_AtExit(void);  // 1417ad9c0
 extern "C" long long DAT_1432303b8;
 extern "C" float DAT_141b5be28;
-extern "C" unsigned long long DAT_143259160;
-extern "C" unsigned long long DAT_143259168;
-extern "C" int DAT_143259170;
-extern "C" __declspec(thread) int _Init_thread_epoch;
 namespace {
 struct HandleGuard {
     char* p;  // src: GUESS (medium)
@@ -100,20 +94,12 @@ unsigned long long* SkyrimScript___A0xbceaf3ce__ScrollCastFunctor::Cast(unsigned
         ((BSScript__IVirtualMachine*)logger)->PostErrorToLogger_2("Cannot cast a None scroll", this->stackID, 2);
     }
 
-    if (BSScript_LinkerProcessor_ConvertObjectVariables_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
-        if (BSScript_LinkerProcessor_ConvertObjectVariables_guard == -1) {
-            BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant = 0;
-            BSScript_LinkerProcessor_ConvertObjectVariables_static_qword = 0;
-            crt_atexit(BSScript_Variant_AtExit);
-            crt_Init_thread_footer(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
-        }
-    }
+    unsigned long long* none = (unsigned long long*)QNoneValue();
 
     result[0] = 0;
     *(unsigned*)result = 0;
     result[1] = 0;
-    BSScript_Variable_Assign(result, &BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant);
+    BSScript_Variable_Assign(result, none);
     return result;
 }
 

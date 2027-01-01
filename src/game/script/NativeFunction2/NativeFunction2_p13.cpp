@@ -13,6 +13,7 @@
 #include "types/BSScript__Object.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "global_names.h"  // global names
+#include "singletons.h"
 
 // Opaque_140a10ee0_ptrA: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140a10ee0_ptrA;
@@ -35,15 +36,8 @@ extern "C" void BSScript_Variable_Cleanup(Variant_1409fe750* variant) throw(...)
 extern "C" void BSScript_Variable_Assign(unsigned long long* dst, unsigned long long* src) throw(...);  // 141491b00
 extern "C" unsigned BSScript_Stack_GetPageForFrame(BSScript__Stack* self, unsigned long long addr);  // 14149e7f0
 extern "C" long long BSScript_Stack_GetStackFrameVariable(char* self, void* a, void* b, unsigned idx);  // 14149e860
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" void BSScript_Variant_AtExit(void);  // 1417ad9c0
 extern "C" void* DAT_1433d3750;
-extern "C" unsigned long long DAT_143259160;
-extern "C" unsigned long long DAT_143259168;
-extern "C" int DAT_143259170;
-extern "C" __declspec(thread) int _Init_thread_epoch;
 namespace {
 struct Variant_1409fe750 {
     union {
@@ -85,7 +79,6 @@ struct Holder {
 };
 }
 struct Variant_140a399d0;
-extern "C" void dtor_1417ad9c0(void);
 extern "C" __int64 BSScript_TypeTraits_TESForm_ExtractFromVariable(unsigned* a1);  // 140a391c0
 namespace {
 struct VariantTmp {
@@ -156,18 +149,10 @@ unsigned int NativeFunction2::MarshallAndDispatch_1409fe750(int* callTarget /* s
     }
 
     // Lazy one-time init guarded by a thread-local epoch check
-    if (BSScript_LinkerProcessor_ConvertObjectVariables_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
-        if (BSScript_LinkerProcessor_ConvertObjectVariables_guard == -1) {
-            BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant = 0;
-            BSScript_LinkerProcessor_ConvertObjectVariables_static_qword = 0;
-            crt_atexit(BSScript_Variant_AtExit);
-            crt_Init_thread_footer(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
-        }
-    }
+    unsigned long long* none = (unsigned long long*)QNoneValue();
 
     {
-        Variant_1409fe750 resultCopy(&BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant);  // src: GUESS (medium)
+        Variant_1409fe750 resultCopy(none);  // src: GUESS (medium)
         BSScript_Variable_Assign(outVariant, &resultCopy.q0);
     }
 
@@ -328,19 +313,11 @@ unsigned int NativeFunction2::MarshallAndDispatch_BGSBaseAlias_ActorTESObjectREF
     }
     // TLS-guarded release of the static pair DAT_143259160/168
     ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[(unsigned int)g_tls_index];
-    if (BSScript_LinkerProcessor_ConvertObjectVariables_guard > tls->initThreadEpoch) {
-        crt_Init_thread_header(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
-        if (BSScript_LinkerProcessor_ConvertObjectVariables_guard == -1) {
-            BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant = 0;
-            BSScript_LinkerProcessor_ConvertObjectVariables_static_qword = 0;
-            crt_atexit(BSScript_Variant_AtExit);
-            crt_Init_thread_footer(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
-        }
-    }
+    unsigned long long* none = (unsigned long long*)QNoneValue();
     Holder tmp;  // src: GUESS (low)
     tmp.d[0] = 0;
     tmp.d[1] = 0;
-    BSScript_Variable_Assign(tmp.d, &BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant);
+    BSScript_Variable_Assign(tmp.d, none);
     BSScript_Variable_Assign((unsigned long long*)outDst, tmp.d);
     return (unsigned int)(unsigned char)(ok);
 }
@@ -403,21 +380,13 @@ unsigned int NativeFunction2::SendScriptEvent(int* argList /* src: GUESS (low) *
         ok = 0;
     unsigned tls_idx = (g_tls_index);
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[tls_idx];  // src: GUESS (medium)
-    if (BSScript_LinkerProcessor_ConvertObjectVariables_guard > tlsBlock->initThreadEpoch) {
-        crt_Init_thread_header(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
-        if (BSScript_LinkerProcessor_ConvertObjectVariables_guard == -1) {
-            BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant = 0;
-            BSScript_LinkerProcessor_ConvertObjectVariables_static_qword = 0;
-            crt_atexit(dtor_1417ad9c0);
-            crt_Init_thread_footer(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
-        }
-    }
+    unsigned long long* none = (unsigned long long*)QNoneValue();
     VariantTmp tmp;
     tmp.d[0] = 0;
     _ReadWriteBarrier();
     *(unsigned*)&tmp.d[0] = 0;
     tmp.d[1] = 0;
-    BSScript_Variable_Assign(tmp.d, &BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant);
+    BSScript_Variable_Assign(tmp.d, none);
     BSScript_Variable_Assign((unsigned long long*)outResult, tmp.d);
     return (unsigned int)(unsigned char)(ok);
 }

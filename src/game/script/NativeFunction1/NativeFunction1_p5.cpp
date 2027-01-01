@@ -29,6 +29,7 @@
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 #include "types/Struct_140a0b670.h"
+#include "singletons.h"
 
 namespace {
 // Struct_140a29a20__descTable: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -63,24 +64,6 @@ struct Struct_140a39820_vtbl {
     unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140a39820_vtbl) == 0x10, "Struct_140a39820_vtbl layout");
-}
-
-namespace {
-// Struct_140a59620_vtbl2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140a59620_vtbl2 {
-    unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140a59620_vtbl2) == 0x18, "Struct_140a59620_vtbl2 layout");
-}
-
-namespace {
-// Struct_140a59620_vtbl3: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140a59620_vtbl3 {
-    unsigned char _pad_0[0x40];
-    unsigned char unk40[0x8];  // 40  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140a59620_vtbl3) == 0x48, "Struct_140a59620_vtbl3 layout");
 }
 
 namespace {
@@ -242,13 +225,6 @@ extern "C" long long BSScript_Stack_GetStackFrameVariable(BSScript__Stack* self,
 extern "C" void* BSScript_TypeTraits_ActiveEffect_ExtractFromVariable(int* a, void* b);  // 1409fdef0
 extern "C" void BSScript_Variable_Cleanup(Variant* variant) throw(...);  // 141491a00
 extern "C" void BSScript_Variable_Assign(unsigned long long* dst, unsigned long long* src) throw(...);  // 141491b00
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void dtor_1417ad9c0(void);
-extern "C" int DAT_143259170;
-extern "C" unsigned long long DAT_143259160;
-extern "C" unsigned long long DAT_143259168;
 extern "C" unsigned DAT_14369a278;
 namespace {
 struct VarGuard {
@@ -274,17 +250,6 @@ typedef unsigned (*HookFn)(long long, unsigned, long long, long long, unsigned l
 extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
 extern "C" void* BSScript_Variable_AsStringReference(Variant* variant);  // 141490600
 extern "C" void* BSScript_GetNoneVariable(void);  // 1409f1e30
-namespace {
-struct Tmp {
-    unsigned long long d[2];
-    Tmp() {
-        d[0] = 0;
-        *(unsigned*)d = 0;
-        d[1] = 0;
-    }
-    ~Tmp() { BSScript_Variable_Cleanup((Variant*)d); }
-};
-}
 namespace {
 struct Variant_140a0f880 {
     unsigned long long type;  // low dword = type id
@@ -349,12 +314,6 @@ typedef long long (*Call2Fn)(void*, void*);
 typedef void (*Fn5)(void*, unsigned, long long, void*, unsigned long long);
 extern "C" long long BSScript_TypeTraits_BGSPerk_GetFromStackFrame(unsigned long long* self, int z, unsigned k, void* p);  // 140a0dbe0
 // BSScript::Stack::IsObjectVariableCompatible
-namespace {
-struct VGuard {
-    unsigned long long* p;
-    ~VGuard() { BSScript_Variable_Cleanup((Variant*)p); }
-};
-}
 namespace {
 struct Scratch {
     unsigned long long v[2];
@@ -476,7 +435,6 @@ struct Variant_140a1a770 {
     __forceinline ~Variant_140a1a770();
 };
 }
-extern "C" __declspec(thread) int _Init_thread_epoch;
 namespace {
 __forceinline Variant_140a1a770::~Variant_140a1a770() {
     BSScript_Variable_Cleanup((Variant*)this);
@@ -891,12 +849,6 @@ struct VGuard_140a36c30 {
 };
 }
 // (table, addr): addr was missing
-namespace {
-struct Slot_140a36d50 {
-    unsigned long long d[6];
-    ~Slot_140a36d50() { BSScript_Variable_Cleanup((Variant*)d); }  // releases the Variant held in the slot
-};
-}
 extern "C" long long BSScript_TypeTraits_TESForm_ExtractFromVariable(void* a, void* b);  // 140a391c0
 namespace {
 struct Var_140a39690 {
@@ -1003,12 +955,6 @@ struct Slot_140a54380 {
 }
 extern "C" long long BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(unsigned* self);  // 140a56b20
 namespace {
-struct Tmp_140a58400 {
-    unsigned long long v[4];
-    ~Tmp_140a58400() { BSScript_Variable_Cleanup((Variant*)v); }  // releases the temp Variant when scope exits
-};
-}
-namespace {
 typedef float (*CbFn)(void*, unsigned, void*, void*);
 
 struct Slot_140a586e0 {
@@ -1017,12 +963,6 @@ struct Slot_140a586e0 {
 };
 }
 extern "C" long long BSScript_TypeTraits_Actor_GetFromStackFrame(void* self, int zero, unsigned id, void* p);  // 140a56da0
-namespace {
-struct VGuard_140a58cc0 {
-    Variant* p;
-    ~VGuard_140a58cc0() { BSScript_Variable_Cleanup(p); }
-};
-}
 namespace {
 struct Variant_140a58da0;
 }
@@ -1034,31 +974,13 @@ struct Variant_140a58da0 {
 }
 extern "C" long long BSScript_TypeTraits_TESNPC_GetFromStackFrame(void* self, int zero, unsigned id, void* ctx);  // 140a56ea0
 namespace {
-struct VGuard_140a59030 {
-    unsigned long long* p;
-    __forceinline ~VGuard_140a59030() { BSScript_Variable_Cleanup((Variant*)p); }
-};
-}
-namespace {
 struct VGuard_140a59110 {
     unsigned long long d[2];
     ~VGuard_140a59110() { BSScript_Variable_Cleanup((Variant*)d); }
 };
 }
-namespace {
-struct Var_140a59320 {
-    unsigned long long d[3];
-    ~Var_140a59320() { BSScript_Variable_Cleanup((Variant*)d); }
-};
-}
 typedef unsigned char (*FnT)(long long, unsigned, void*, long long);
 // src: GUESS (medium) (native callback signature used at the call site below)
-namespace {
-struct VGuard_140a59620 {
-    unsigned long long v[2];
-    ~VGuard_140a59620() { BSScript_Variable_Cleanup((Variant*)v); }
-};
-}
 namespace {
 struct Var_140a597d0 {
     unsigned long long d[4];
@@ -1115,13 +1037,6 @@ struct VarGuard_140a63110 {
     ~VarGuard_140a63110() { BSScript_Variable_Cleanup((Variant*)d); }
 };
 }
-namespace {
-struct Slot_140a66420 {
-    unsigned long long d[2];
-    ~Slot_140a66420() { BSScript_Variable_Cleanup((Variant*)this); }
-};
-}
-
 // sub_1409fdd90  name: BSScript::NativeFunction1<ActiveEffect,void,float>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BSScript::IFunction; the LE vtable of the class has the same number of slots and this function there; 295 of 295 other sourced functions in this slot have the name)
 // sub_1409fdd90: scalar deleting dtor -- base dtor, optional sized free (flag bit 0), returns this.
 NativeFunction1* NativeFunction1::DeletingDtor_ActiveEffect_Float(unsigned int flags) {
@@ -1178,21 +1093,13 @@ long long NativeFunction1::Invoke(int* lookupKey /* src: GUESS (low) */, void* h
         result = 0;
     }
     Struct_1409fe3c0_tls* tls = (Struct_1409fe3c0_tls*)((void**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-    if (BSScript_LinkerProcessor_ConvertObjectVariables_guard > tls->initThreadEpoch) {
-        crt_Init_thread_header(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
-        if (BSScript_LinkerProcessor_ConvertObjectVariables_guard == -1) {
-            BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant = 0;
-            BSScript_LinkerProcessor_ConvertObjectVariables_static_qword = 0;
-            crt_atexit(dtor_1417ad9c0);
-            crt_Init_thread_footer(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
-        }
-    }
+    unsigned long long* none = (unsigned long long*)QNoneValue();
     unsigned long long tmp[2];  // src: GUESS (low)
     tmp[0] = 0;
     *(unsigned*)tmp = 0;
     tmp[1] = 0;
     VarGuard guard((Variant*)tmp);  // src: GUESS (low)
-    BSScript_Variable_Assign(tmp, &BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant);
+    BSScript_Variable_Assign(tmp, none);
     BSScript_Variable_Assign(outVar, tmp);
     return result;
 }
@@ -1243,18 +1150,10 @@ unsigned int NativeFunction1::MarshallAndDispatch_ActiveEffect(int* key /* src: 
         success = 0;
     // TLS-guarded one-time init of the static list
     ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
-    if (BSScript_LinkerProcessor_ConvertObjectVariables_guard > tls[g_tls_index]->initThreadEpoch) {
-        crt_Init_thread_header(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
-        if (BSScript_LinkerProcessor_ConvertObjectVariables_guard == -1) {
-            BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant = 0;
-            BSScript_LinkerProcessor_ConvertObjectVariables_static_qword = 0;
-            crt_atexit(BSScript_Variant_AtExit);
-            crt_Init_thread_footer(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
-        }
-    }
+    unsigned long long* none = (unsigned long long*)QNoneValue();
     g.v[0] = 0;
     g.v[1] = 0;
-    BSScript_Variable_Assign(g.v, &BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant);
+    BSScript_Variable_Assign(g.v, none);
     BSScript_Variable_Assign(out, g.v);
     return (unsigned int)(unsigned char)(success);
 }
@@ -2443,19 +2342,11 @@ long long NativeFunction1::MarshallAndDispatch_BGSLocAlias(int* key /* src: GUES
     Opaque_140a17610_tls* tls = (Opaque_140a17610_tls*)__readgsqword(0x58);  // src: GUESS (low)
     Struct_1409fe3c0_tls* blk = (Struct_1409fe3c0_tls*)((char**)tls)[g_tls_index];  // src: GUESS (low)
     // one-time init guarded by a per-thread-slot counter; the -1 sentinel marks first run
-    if (BSScript_LinkerProcessor_ConvertObjectVariables_guard > blk->initThreadEpoch) {
-        crt_Init_thread_header(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
-        if (BSScript_LinkerProcessor_ConvertObjectVariables_guard == -1) {
-            BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant = 0;
-            BSScript_LinkerProcessor_ConvertObjectVariables_static_qword = 0;
-            crt_atexit(BSScript_Variant_AtExit);
-            crt_Init_thread_footer(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
-        }
-    }
+    unsigned long long* none = (unsigned long long*)QNoneValue();
     VarGuard_140a17610 guard;  // src: GUESS (low)
     guard.d[0] = 0;
     guard.d[1] = 0;
-    BSScript_Variable_Assign(guard.d, &BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant);
+    BSScript_Variable_Assign(guard.d, none);
     BSScript_Variable_Assign((unsigned long long*)outDst, guard.d);
     return success;  // src: GUESS (low)
 }
@@ -2579,18 +2470,10 @@ unsigned int NativeFunction1::MarshallAndDispatch_BGSLocation_Bool(int* arSelf /
 
     // Per-thread guard: reset the shared static pair once the guard counter hits -1.
     Struct_1409fe3c0_tls* threadLocal = (Struct_1409fe3c0_tls*)((char**)__readgsqword(0x58))[(g_tls_index)];  // src: GUESS (low)
-    if (BSScript_LinkerProcessor_ConvertObjectVariables_guard > threadLocal->initThreadEpoch) {
-        crt_Init_thread_header(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
-        if (BSScript_LinkerProcessor_ConvertObjectVariables_guard == -1) {
-            BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant = 0;
-            BSScript_LinkerProcessor_ConvertObjectVariables_static_qword = 0;
-            crt_atexit(BSScript_Variant_AtExit);
-            crt_Init_thread_footer(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
-        }
-    }
+    unsigned long long* none = (unsigned long long*)QNoneValue();
 
     {
-        Variant_140a18df0 tmp(&BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant);
+        Variant_140a18df0 tmp(none);
         BSScript_Variable_Assign(arRetVal, &tmp.d0);
     }
 
@@ -2697,19 +2580,11 @@ bool NativeFunction1::MarshallAndDispatch_Global_String(void* reserved /* src: G
     // Function pointer stored at this+0x50 receives the resolved value.
     (*(FunctionPointer<void(void*, unsigned int, void*, void*)>*)(&this->stub))(target, slot, 0, value);
 
-    if (BSScript_LinkerProcessor_ConvertObjectVariables_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
-        if (BSScript_LinkerProcessor_ConvertObjectVariables_guard == -1) {
-            BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant = 0;
-            BSScript_LinkerProcessor_ConvertObjectVariables_static_qword = 0;
-            crt_atexit(BSScript_Variant_AtExit);
-            crt_Init_thread_footer(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
-        }
-    }
+    unsigned long long* none = (unsigned long long*)QNoneValue();
 
     {
         Variant_140a1a770 tmp;
-        BSScript_Variable_Assign(&tmp.a, &BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant);
+        BSScript_Variable_Assign(&tmp.a, none);
         BSScript_Variable_Assign(outVariant, &tmp.a);
     }
     return true;
@@ -2781,18 +2656,10 @@ unsigned int NativeFunction1::MarshallAndDispatch_BGSRefAlias_TESForm(int* key /
     else
         succeeded = 0;
     ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
-    if (BSScript_LinkerProcessor_ConvertObjectVariables_guard > tls[g_tls_index]->initThreadEpoch) {
-        crt_Init_thread_header(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
-        if (BSScript_LinkerProcessor_ConvertObjectVariables_guard == -1) {
-            BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant = 0;
-            BSScript_LinkerProcessor_ConvertObjectVariables_static_qword = 0;
-            crt_atexit(BSScript_Variant_AtExit);
-            crt_Init_thread_footer(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
-        }
-    }
+    unsigned long long* none = (unsigned long long*)QNoneValue();
     g.v[0] = 0;
     g.v[1] = 0;
-    BSScript_Variable_Assign(g.v, &BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant);
+    BSScript_Variable_Assign(g.v, none);
     BSScript_Variable_Assign(result, g.v);
     return (unsigned int)(unsigned char)(succeeded);
 }
@@ -2842,19 +2709,11 @@ unsigned int NativeFunction1::MarshallAndDispatch_BGSRefAlias_TESObjectREFR(int*
         res = false;
     }
 
-    if (BSScript_LinkerProcessor_ConvertObjectVariables_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
-        if (BSScript_LinkerProcessor_ConvertObjectVariables_guard == -1) {
-            BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant = 0;
-            BSScript_LinkerProcessor_ConvertObjectVariables_static_qword = 0;
-            crt_atexit(BSScript_Variant_AtExit);
-            crt_Init_thread_footer(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
-        }
-    }
+    unsigned long long* none = (unsigned long long*)QNoneValue();
 
     {
         Variant_140a1c640 tmp;  // src: GUESS (low)
-        BSScript_Variable_Assign(&tmp.a, &BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant);
+        BSScript_Variable_Assign(&tmp.a, none);
         BSScript_Variable_Assign(outValue, &tmp.a);
     }
     return (unsigned int)(bool)(res);
@@ -2889,19 +2748,11 @@ unsigned int NativeFunction1::MarshallAndDispatch_BGSReferenceEffect(int* key /*
     }
 
     // one-time init guard for the static pair at DAT_143259160
-    if (BSScript_LinkerProcessor_ConvertObjectVariables_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
-        if (BSScript_LinkerProcessor_ConvertObjectVariables_guard == -1) {
-            BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant = 0;
-            BSScript_LinkerProcessor_ConvertObjectVariables_static_qword = 0;
-            crt_atexit(BSScript_Variant_AtExit);
-            crt_Init_thread_footer(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
-        }
-    }
+    unsigned long long* none = (unsigned long long*)QNoneValue();
 
     {
         Variant_140a1ce20 tmp;  // src: GUESS (medium)
-        BSScript_Variable_Assign(&tmp.a, &BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant);
+        BSScript_Variable_Assign(&tmp.a, none);
         BSScript_Variable_Assign(out, &tmp.a);
     }
     return (unsigned int)(bool)(res);
@@ -3081,17 +2932,9 @@ char NativeFunction1::MarshallAndDispatch_Global_TESQuest(void* unusedArg /* src
     typedef void(__fastcall * CallbackFn)(void*, unsigned, void*, void*);
     (((CallbackFn)this->stub))(cbContext, cbParam, nullptr, cbArg4);
 
-    if (BSScript_LinkerProcessor_ConvertObjectVariables_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
-        if (BSScript_LinkerProcessor_ConvertObjectVariables_guard == -1) {
-            BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant = 0;
-            BSScript_LinkerProcessor_ConvertObjectVariables_static_qword = 0;
-            crt_atexit(BSScript_Variant_AtExit);
-            crt_Init_thread_footer(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
-        }
-    }
+    unsigned long long* none = (unsigned long long*)QNoneValue();
 
-    ScopedVariant tmp(&BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant);  // src: GUESS (medium)
+    ScopedVariant tmp(none);  // src: GUESS (medium)
     BSScript_Variable_Assign(outVariant, &tmp.d0);
     return 1;
 }
@@ -3114,17 +2957,9 @@ char NativeFunction1::MarshallAndDispatch_Global_Bool(void* arSelf /* name src: 
     typedef void(__fastcall * CallbackFn)(void*, unsigned, void*, bool);
     (((CallbackFn)this->stub))(arVM, auiStackID, nullptr, boolArg);
 
-    if (BSScript_LinkerProcessor_ConvertObjectVariables_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
-        if (BSScript_LinkerProcessor_ConvertObjectVariables_guard == -1) {
-            BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant = 0;
-            BSScript_LinkerProcessor_ConvertObjectVariables_static_qword = 0;
-            crt_atexit(BSScript_Variant_AtExit);
-            crt_Init_thread_footer(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
-        }
-    }
+    unsigned long long* none = (unsigned long long*)QNoneValue();
 
-    ScopedVariant_140a21cb0 tmp(&BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant);  // src: GUESS (low)
+    ScopedVariant_140a21cb0 tmp(none);  // src: GUESS (low)
     BSScript_Variable_Assign(arRetVal, &tmp.d0);
     return 1;
 }
@@ -3446,17 +3281,9 @@ bool NativeFunction1::MarshallAndDispatch_140a2be10(void* arSelf /* name src: FO
     nativeFn(arVM, auiStackID, 0, arg0);
 
     // One-time initialisation guarded by a thread-local comparison
-    if (BSScript_LinkerProcessor_ConvertObjectVariables_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
-        if (BSScript_LinkerProcessor_ConvertObjectVariables_guard == -1) {
-            BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant = 0;
-            BSScript_LinkerProcessor_ConvertObjectVariables_static_qword = 0;
-            crt_atexit(BSScript_Variant_AtExit);
-            crt_Init_thread_footer(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
-        }
-    }
+    unsigned long long* none = (unsigned long long*)QNoneValue();
 
-    Variant_140a2be10 tmp(&BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant);
+    Variant_140a2be10 tmp(none);
     BSScript_Variable_Assign(arRetVal, (unsigned long long*)&tmp);
     return true;
 }
@@ -3485,20 +3312,12 @@ bool NativeFunction1::Run(void* arSelf /* name src: FO4_PDB */, void* arVM /* na
         }
     }
     (*(FunctionPointer<void(void*, unsigned, void*, int)>*)(&this->stub))(arVM, auiStackID, nullptr, intArg);
-    if (BSScript_LinkerProcessor_ConvertObjectVariables_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
-        if (BSScript_LinkerProcessor_ConvertObjectVariables_guard == -1) {
-            BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant = 0;
-            BSScript_LinkerProcessor_ConvertObjectVariables_static_qword = 0;
-            crt_atexit(dtor_1417ad9c0);
-            crt_Init_thread_footer(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
-        }
-    }
+    unsigned long long* none = (unsigned long long*)QNoneValue();
     unsigned long long noneVar[2];  // src: GUESS (medium) -- the None Variable value
     noneVar[0] = 0;
     *(unsigned*)noneVar = 0;
     noneVar[1] = 0;
-    BSScript_Variable_Assign(noneVar, &BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant);
+    BSScript_Variable_Assign(noneVar, none);
     BSScript_Variable_Assign(arRetVal, noneVar);
     BSScript_Variable_Cleanup((Variant*)noneVar);
     return true;
@@ -3530,19 +3349,11 @@ char NativeFunction1::MarshallAndDispatch_Global_Float(void* arSelf /* name src:
     // TLS slot lookup for the guarded one-time init below
     unsigned tlsIndex = g_tls_index;  // src: GUESS (medium)
     Struct_1409fe3c0_tls* tlsBlock = (Struct_1409fe3c0_tls*)*(char**)((char*)__readgsqword(0x58) + (unsigned long long)tlsIndex * 8);  // src: GUESS (medium)
-    if (BSScript_LinkerProcessor_ConvertObjectVariables_guard > tlsBlock->initThreadEpoch) {
-        crt_Init_thread_header(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
-        if (BSScript_LinkerProcessor_ConvertObjectVariables_guard == -1) {
-            BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant = 0;
-            BSScript_LinkerProcessor_ConvertObjectVariables_static_qword = 0;
-            crt_atexit(dtor_1417ad9c0);
-            crt_Init_thread_footer(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
-        }
-    }
+    unsigned long long* none = (unsigned long long*)QNoneValue();
     tmp.q[0] = 0;
     *(unsigned*)&tmp.q[0] = 0;
     tmp.q[1] = 0;
-    BSScript_Variable_Assign(tmp.q, &BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant);
+    BSScript_Variable_Assign(tmp.q, none);
     BSScript_Variable_Assign((unsigned long long*)arRetVal, tmp.q);
     return 1;
 }
@@ -3579,21 +3390,13 @@ bool NativeFunction1::MarshallAndDispatch_Global_TESImageSpaceModifier(unsigned*
     typedef void (*Callback)(char*, unsigned, void*, void*);
     (((Callback)this->stub))(vm, stackId, nullptr, imageSpaceModifier);
     // inlined sub_1409f1e30: the function-static "None" Variable
-    if (BSScript_LinkerProcessor_ConvertObjectVariables_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
-        if (BSScript_LinkerProcessor_ConvertObjectVariables_guard == -1) {
-            BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant = 0;
-            BSScript_LinkerProcessor_ConvertObjectVariables_static_qword = 0;
-            crt_atexit(BSScript_Variant_AtExit);
-            crt_Init_thread_footer(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
-        }
-    }
+    unsigned long long* none = (unsigned long long*)QNoneValue();
     {
         TempVar_140a2c430 tmp;  // src: GUESS (medium) temporary None Variable copy
         tmp.v.type = 0;
         *(unsigned*)&tmp.v.type = 0;
         tmp.v.val = 0;
-        BSScript_Variable_Assign(&tmp.v.type, &BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant);
+        BSScript_Variable_Assign(&tmp.v.type, none);
         BSScript_Variable_Assign(retVal, &tmp.v.type);
     }
     return true;
@@ -3682,17 +3485,9 @@ unsigned int NativeFunction1::CallNativeMethod(int* arSelf /* name src: FO4_PDB 
         ok = false;
     }
 
-    if (BSScript_LinkerProcessor_ConvertObjectVariables_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
-        if (BSScript_LinkerProcessor_ConvertObjectVariables_guard == -1) {
-            BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant = 0;
-            BSScript_LinkerProcessor_ConvertObjectVariables_static_qword = 0;
-            crt_atexit(BSScript_Variant_AtExit);
-            crt_Init_thread_footer(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
-        }
-    }
+    unsigned long long* none = (unsigned long long*)QNoneValue();
 
-    Variant_140a2f3c0 tmp(&BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant);  // src: GUESS (low)
+    Variant_140a2f3c0 tmp(none);  // src: GUESS (low)
     BSScript_Variable_Assign(arRetVal, &tmp.a);
     return (unsigned int)(bool)(ok);
 }
@@ -3745,19 +3540,11 @@ unsigned int NativeFunction1::MarshallAndDispatch_BGSListForm_TESForm(void* objH
         nativeFn(vm, stackId, obj, form);
     else
         invoked = 0;
-    if (BSScript_LinkerProcessor_ConvertObjectVariables_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
-        if (BSScript_LinkerProcessor_ConvertObjectVariables_guard == -1) {
-            BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant = 0;
-            BSScript_LinkerProcessor_ConvertObjectVariables_static_qword = 0;
-            crt_atexit(BSScript_Variant_AtExit);
-            crt_Init_thread_footer(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
-        }
-    }
+    unsigned long long* none_ = (unsigned long long*)QNoneValue();
     Var_140a30530 none;  // src: GUESS (medium)
     none.d[0] = 0;
     none.d[1] = 0;
-    BSScript_Variable_Assign(none.d, &BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant);
+    BSScript_Variable_Assign(none.d, none_);
     BSScript_Variable_Assign(result, none.d);
     return (unsigned int)(unsigned char)(invoked);
 }
@@ -4055,19 +3842,11 @@ unsigned int NativeFunction1::MarshallAndDispatch_TESForm(void* resolveCtx /* sr
         nativeCall(vm, stackId, selfObj, arg0Float);
     else
         callOk = 0;
-    if (BSScript_LinkerProcessor_ConvertObjectVariables_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
-        if (BSScript_LinkerProcessor_ConvertObjectVariables_guard == -1) {
-            BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant = 0;
-            BSScript_LinkerProcessor_ConvertObjectVariables_static_qword = 0;
-            crt_atexit(BSScript_Variant_AtExit);
-            crt_Init_thread_footer(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
-        }
-    }
+    unsigned long long* none = (unsigned long long*)QNoneValue();
     Var_140a39690 noneVar;  // src: GUESS (medium)
     noneVar.d[0] = 0;
     noneVar.d[1] = 0;
-    BSScript_Variable_Assign(noneVar.d, &BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant);
+    BSScript_Variable_Assign(noneVar.d, none);
     BSScript_Variable_Assign(result, noneVar.d);
     return (unsigned int)(unsigned char)(callOk);
 }
@@ -4169,21 +3948,13 @@ unsigned int NativeFunction1::MarshallAndDispatch_TESNPC(unsigned* arSelf /* nam
     else
         ok = false;
     // inlined sub_1409f1e30: the function-static "None" Variable
-    if (BSScript_LinkerProcessor_ConvertObjectVariables_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
-        if (BSScript_LinkerProcessor_ConvertObjectVariables_guard == -1) {
-            BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant = 0;
-            BSScript_LinkerProcessor_ConvertObjectVariables_static_qword = 0;
-            crt_atexit(BSScript_Variant_AtExit);
-            crt_Init_thread_footer(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
-        }
-    }
+    unsigned long long* none = (unsigned long long*)QNoneValue();
     {
         TempVar_140a3e600 tmp;  // src: GUESS (medium) temporary None Variable
         tmp.v.type = 0;
         *(unsigned*)&tmp.v.type = 0;
         tmp.v.val = 0;
-        BSScript_Variable_Assign(&tmp.v.type, &BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant);
+        BSScript_Variable_Assign(&tmp.v.type, none);
         BSScript_Variable_Assign(arRetVal, &tmp.v.type);
     }
     return ok;
@@ -4271,22 +4042,14 @@ long long NativeFunction1::MarshallAndDispatch_TESObjectCELL_TESFaction(int* ctx
         ok = 0;
     // one-time init guarded by a TLS-indexed block
     Struct_1409fe3c0_tls* threadData = (Struct_1409fe3c0_tls*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (low)
-    if (BSScript_LinkerProcessor_ConvertObjectVariables_guard > threadData->initThreadEpoch) {
-        crt_Init_thread_header(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
-        if (BSScript_LinkerProcessor_ConvertObjectVariables_guard == -1) {
-            BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant = 0;
-            BSScript_LinkerProcessor_ConvertObjectVariables_static_qword = 0;
-            crt_atexit(BSScript_Variant_AtExit);
-            crt_Init_thread_footer(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
-        }
-    }
+    unsigned long long* none = (unsigned long long*)QNoneValue();
     {
         VariantGuard_140a405f0 guard;  // src: GUESS (low)
         guard.d[0] = 0;
         *(unsigned*)&guard.d[0] = 0;
         guard.d[1] = 0;
         guard.d[2] = 0;
-        BSScript_Variable_Assign(guard.d, &BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant);
+        BSScript_Variable_Assign(guard.d, none);
         BSScript_Variable_Assign(result, guard.d);
     }
     return ok;
@@ -4335,22 +4098,14 @@ unsigned int NativeFunction1::MarshallAndDispatch_140a40800(int* lookup /* src: 
         success = 0;
 
     ModuleTlsBlock** tlsBase = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
-    if (BSScript_LinkerProcessor_ConvertObjectVariables_guard > tlsBase[(g_tls_index)]->initThreadEpoch) {
-        crt_Init_thread_header(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
-        if (BSScript_LinkerProcessor_ConvertObjectVariables_guard == -1) {
-            BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant = 0;
-            BSScript_LinkerProcessor_ConvertObjectVariables_static_qword = 0;
-            crt_atexit(BSScript_Variant_AtExit);
-            crt_Init_thread_footer(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
-        }
-    }
+    unsigned long long* none = (unsigned long long*)QNoneValue();
 
     {
         VarGuard_140a40800 tmp;  // src: GUESS (low)
         tmp.d[0] = 0;
         *(unsigned*)&tmp.d[0] = 0;
         tmp.d[1] = 0;
-        BSScript_Variable_Assign((unsigned long long*)&tmp, &BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant);
+        BSScript_Variable_Assign((unsigned long long*)&tmp, none);
         BSScript_Variable_Assign((unsigned long long*)outVar, (unsigned long long*)&tmp);
     }
 

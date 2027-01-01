@@ -15,6 +15,7 @@
 #include "types/BSScript__Object.h"
 #include "skd_ints.h"
 #include "global_names.h"  // global names
+#include "singletons.h"
 
 // Opaque_140a323e0_result: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140a323e0_result;
@@ -60,14 +61,7 @@ struct Guard_140a19300 {
 }
 extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
 extern "C" void* BSScript_Variable_AsStringReference(Variant* v);  // 141490600
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" void BSScript_Variant_AtExit(void);  // 1417ad9c0
-extern "C" unsigned int DAT_14369a278;
-extern "C" int DAT_143259170;
-extern "C" unsigned long long DAT_143259160;
-extern "C" unsigned long long DAT_143259168;
 namespace {
 struct VarTmp {
     unsigned long long v[2];
@@ -250,17 +244,9 @@ char NativeFunction2::GetStackVariantPair(void* ctx /* src: GUESS (low) */, void
     }
     ((void (*)(void*, unsigned int, int, void*, void*))(this->stub))(outBuf, flags, 0, val0, val1);
     // Lazy-init of the shared pair; guard is re-checked against the thread's slot value.
-    if (BSScript_LinkerProcessor_ConvertObjectVariables_guard > *(int*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x2A08)) {
-        crt_Init_thread_header(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
-        if (BSScript_LinkerProcessor_ConvertObjectVariables_guard == -1) {
-            BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant = 0;
-            BSScript_LinkerProcessor_ConvertObjectVariables_static_qword = 0;
-            crt_atexit(BSScript_Variant_AtExit);
-            crt_Init_thread_footer(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
-        }
-    }
+    unsigned long long* none = (unsigned long long*)QNoneValue();
     VarTmp tmp;  // src: GUESS (medium)
-    BSScript_Variable_Assign(tmp.v, &BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant);
+    BSScript_Variable_Assign(tmp.v, none);
     BSScript_Variable_Assign((unsigned long long*)dst, tmp.v);
     return 1;
 }

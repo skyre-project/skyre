@@ -46,7 +46,7 @@ struct NonActorMagicCaster : public ExtraMagicCaster {
     SKD_METHOD void* GetCasterAsActor_1405d8fa0();      // sub_1405d8fa0
     SKD_METHOD unsigned long long SaveGame_1405d9020(BGSSaveGameBuffer* buf); // sub_1405d9020
     SKD_METHOD long long LoadGame_1405d90c0(BGSLoadGameBuffer* buf); // sub_1405d90c0
-    SKD_METHOD long long GetMagicNode_1405d91e0();      // sub_1405d91e0
+    __declspec(noinline) long long GetMagicNode_1405d91e0();      // sub_1405d91e0
     SKD_METHOD void* FinishCastImpl_1405d9790();        // sub_1405d9790
     SKD_METHOD NonActorMagicCaster* DeletingDtor(unsigned int deleteFlag /* src: GUESS (high) bit 0 selects sized delete */);       // sub_1405d9820
     SKD_METHOD Struct_1405d8d20* Construct_1405d8d20(); // sub_1405d8d20

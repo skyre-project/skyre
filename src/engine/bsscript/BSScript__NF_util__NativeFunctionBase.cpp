@@ -11,6 +11,7 @@
 #include "global_names.h"  // global names
 #include "types/BSScript__Stack.h"
 #include "array_element.h"
+#include "singletons.h"
 
 namespace {
 // Struct_Holder_cap_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
@@ -61,7 +62,6 @@ extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" void AtExit_BSFixedString_41290();  // 141741290
-extern "C" __declspec(thread) int _Init_thread_epoch;
 struct Variant;
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
 extern "C" void BSScript_FormatError_9ab10(long long a1, const char* a2, int a3, char* a4, unsigned BufferCount);  // 14149ab10
@@ -70,9 +70,6 @@ extern "C" void BSScript_Variable_Assign(unsigned long long* dst, unsigned long 
 extern "C" void BSScript_Variable_Cleanup(Variant* v);  // 141491a00
 extern "C" void BSScript_Internal_VirtualMachine_SetWaitingForLatent(char* self, int stackId);  // 1414b9ee0
 extern "C" void BSScript_Variant_AtExit(void);  // 1417ad9c0
-extern "C" int DAT_143259170;
-extern "C" unsigned long long DAT_143259160;
-extern "C" unsigned long long DAT_143259168;
 typedef bool (*BoundFn)(char*);
 typedef bool (*CallFn)(char*, unsigned long long*, char*, unsigned, unsigned long long*, char*);
 extern "C" char DAT_141b26cb8[];
@@ -266,16 +263,8 @@ unsigned BSScript__NF_util__NativeFunctionBase::Call(long long* stackRef /* src:
                 crt_sprintf_s_18990(serrorStr, 0x400, fmt, (const char*)this->_name.data);
                 BSScript_FormatError_9ab10(*stackRef, serrorStr, rc, out, 0x400);  // src: GUESS (low)
                 BSScript_ErrorLogger_PostError_99d90(errOut, out, rc);  // src: GUESS (low)
-                if (BSScript_LinkerProcessor_ConvertObjectVariables_guard > _Init_thread_epoch) {
-                    crt_Init_thread_header(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
-                    if (BSScript_LinkerProcessor_ConvertObjectVariables_guard == -1) {
-                        BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant = 0;
-                        BSScript_LinkerProcessor_ConvertObjectVariables_static_qword = 0;
-                        crt_atexit(BSScript_Variant_AtExit);
-                        crt_Init_thread_footer(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
-                    }
-                }
-                ((BSScript__Internal__VirtualMachine*)vm)->ReturnFromLatent(stackID, &BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant);  // src: GUESS (confidence: medium) (read off the code: vcall BSScript__Internal__VirtualMachine)
+                unsigned long long* none = (unsigned long long*)QNoneValue();
+                ((BSScript__Internal__VirtualMachine*)vm)->ReturnFromLatent(stackID, none);  // src: GUESS (confidence: medium) (read off the code: vcall BSScript__Internal__VirtualMachine)
             }
         }
     }

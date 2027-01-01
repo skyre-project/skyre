@@ -29,6 +29,7 @@
 #include "types/BSScript__Internal__AutoPropGetFunction.h"
 #include "types/BSScript__ObjectTypeInfo.h"
 #include "global_names.h"  // global names
+#include "singletons.h"
 
 namespace {
 // Struct_14149ca70_newRef: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -60,17 +61,7 @@ struct Struct_14149ca70_srcArr_el {
     unsigned char argument[0x10];  // 00  src: GUESS (medium)
 };
 }
-namespace {
-// Struct_14149c7d0_DAT_143259160: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14149c7d0_DAT_143259160 {
-    unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
-};
-static_assert(sizeof(Struct_14149c7d0_DAT_143259160) == 0x10, "Struct_14149c7d0_DAT_143259160 layout");
-}
 extern "C" __declspec(thread) int _Init_thread_epoch;
-extern "C" char DAT_143259160[];
-extern "C" int DAT_143259170;
 extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
@@ -362,14 +353,6 @@ static_assert(__builtin_offsetof(ScrapMap, f04) == 0xc && __builtin_offsetof(Scr
                   __builtin_offsetof(ScrapMap, vt) == 0x18 && sizeof(ScrapMap) == 0x30,
               "ScrapMap layout (retail)");
 }
-namespace {
-// Struct_1414a1bf0_DAT_143259160: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1414a1bf0_DAT_143259160 {
-    unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
-};
-static_assert(sizeof(Struct_1414a1bf0_DAT_143259160) == 0x10, "Struct_1414a1bf0_DAT_143259160 layout");
-}
 extern "C" void* BSScript_GetNoneVariable(void);  // 1409f1e30
 // 1409f1e30
 namespace {
@@ -428,15 +411,7 @@ BSScript__StackFrame* BSScript__StackFrame::StackFrame(BSScript__Stack* owner /*
     unsigned i = 0;  // src: GUESS (medium) slot index
     if (count) {
         do {
-            if (BSScript_LinkerProcessor_ConvertObjectVariables_guard > _Init_thread_epoch) {
-                crt_Init_thread_header(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
-                if (BSScript_LinkerProcessor_ConvertObjectVariables_guard == -1) {
-                    *(unsigned long long*)(BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant) = 0;
-                    ((Struct_14149c7d0_DAT_143259160*)BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant)->unk08 = 0;
-                    crt_atexit(BSScript_Variant_AtExit);
-                    crt_Init_thread_footer(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
-                }
-            }
+            unsigned long long* none = (unsigned long long*)QNoneValue();
             BSScript__Stack* blockOwner = (BSScript__Stack*)cursor->vtable;  // src: GUESS (medium) re-read of the owner stored above
             unsigned idx = cached;  // src: GUESS (low) block index
             if (idx >= blockOwner->pagesSize || !inBlock((unsigned long long)cursor, (unsigned*)tabBase((char*)blockOwner)[2 * idx]))
@@ -450,7 +425,7 @@ BSScript__StackFrame* BSScript__StackFrame::StackFrame(BSScript__Stack* owner /*
                 ++idx;
             }
             BSScript_Variable_Assign((unsigned long long*)(tabBase((char*)blockOwner)[2 * idx] + (unsigned long long)off + 4),
-                                     BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant);
+                                     none);
             ++i;
         } while (i < (unsigned int)cursor->variableCount);
     }
@@ -1345,15 +1320,7 @@ void BSScript__StackFrame::Clear() {
     unsigned i = 0;  // src: GUESS (high) (slot loop index)
     if (rec->size) {
         do {
-            if (BSScript_LinkerProcessor_ConvertObjectVariables_guard > _Init_thread_epoch) {
-                crt_Init_thread_header(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
-                if (BSScript_LinkerProcessor_ConvertObjectVariables_guard == -1) {
-                    *(unsigned long long*)(BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant) = 0;
-                    ((Struct_1414a1bf0_DAT_143259160*)BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant)->unk08 = 0;
-                    crt_atexit(BSScript_Variant_AtExit);
-                    crt_Init_thread_footer(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
-                }
-            }
+            unsigned long long* none = (unsigned long long*)QNoneValue();
             Struct_14149d500* owner = (Struct_14149d500*)rec->parent;  // src: GUESS (medium) (block owner)
             unsigned idx = cached;  // src: GUESS (medium) (current block index)
             if (idx >= owner->pageCount || !inBlock_1414a1bf0((unsigned long long)rec, (unsigned*)tabBase_1414a1bf0((char*)owner)[2 * idx]))
@@ -1367,7 +1334,7 @@ void BSScript__StackFrame::Clear() {
                 ++idx;
             }
             BSScript_Variable_Assign((unsigned long long*)(tabBase_1414a1bf0((char*)owner)[2 * idx] + (unsigned long long)off + 4),
-                                     BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant);
+                                     none);
             ++i;
         } while (i < rec->size);
     }

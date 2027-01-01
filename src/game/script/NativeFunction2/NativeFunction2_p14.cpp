@@ -11,6 +11,7 @@
 #include "types/BSScript__Object.h"
 #include "skd_ints.h"
 #include "global_names.h"  // global names
+#include "singletons.h"
 
 namespace {
 // Struct_140a66680_argFrame: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -154,14 +155,7 @@ struct Variant_140a66680 {
     __forceinline ~Variant_140a66680();
 };
 }
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" void BSScript_Variant_AtExit(void);  // 1417ad9c0
-extern "C" unsigned long long DAT_143259160;
-extern "C" unsigned long long DAT_143259168;
-extern "C" int DAT_143259170;
-extern "C" __declspec(thread) int _Init_thread_epoch;
 namespace {
 __forceinline Variant_140a66680::~Variant_140a66680() {
     BSScript_Variable_Cleanup((Variant*)this);
@@ -496,18 +490,10 @@ bool NativeFunction2::MarshallAndDispatch_140a66680(void* unusedArg /* src: GUES
     // Virtual slot at +0x50 of this, invoked with the default value and flag
     (*(void (**)(void*, unsigned int, void*, void*, bool))(&this->stub))(outObj, flags, 0, defaultVal, hasValue);
 
-    if (BSScript_LinkerProcessor_ConvertObjectVariables_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
-        if (BSScript_LinkerProcessor_ConvertObjectVariables_guard == -1) {
-            BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant = 0;
-            BSScript_LinkerProcessor_ConvertObjectVariables_static_qword = 0;
-            crt_atexit(BSScript_Variant_AtExit);
-            crt_Init_thread_footer(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
-        }
-    }
+    unsigned long long* none = (unsigned long long*)QNoneValue();
 
     Variant_140a66680 copy;  // src: GUESS (medium)
-    BSScript_Variable_Assign(&copy.d0, &BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant);
+    BSScript_Variable_Assign(&copy.d0, none);
     BSScript_Variable_Assign(outVariant, &copy.d0);
     return true;
 }

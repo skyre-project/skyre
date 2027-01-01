@@ -11,6 +11,7 @@
 #include <intrin.h>
 #include "global_names.h"  // global names
 #include "types/Struct_1409fdbf0.h"
+#include "singletons.h"
 
 namespace {
 // Struct_140a0cef0_UnpackFloat_v: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -46,27 +47,6 @@ struct Struct_140a59e40_var0 {
     float floatValue;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a59e40_var0) == 0xC, "Struct_140a59e40_var0 layout");
-}
-
-namespace {
-// Struct_140a112f0_arg0Var: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140a112f0_arg0Var {
-    unsigned int unk00;  // 00
-    unsigned char _pad_4[0x4];
-    float unk08;  // 08
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140a112f0_arg0Var) == 0x10, "Struct_140a112f0_arg0Var layout");
-}
-
-namespace {
-// Struct_140a112f0_arg1Var: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140a112f0_arg1Var {
-    unsigned int unk00;  // 00
-    unsigned char _pad_4[0x4];
-    unsigned long long unk08;  // 08
-};
-static_assert(sizeof(Struct_140a112f0_arg1Var) == 0x10, "Struct_140a112f0_arg1Var layout");
 }
 
 namespace {
@@ -175,7 +155,6 @@ __forceinline float UnpackFloat(unsigned int* v /* src: GUESS (medium) variant s
 }
 }
 extern "C" char DAT_1419adb40[];
-extern "C" unsigned int DAT_14369a278;
 namespace {
 struct Variant_140a59e40 {
     unsigned long long d[2];
@@ -226,14 +205,7 @@ struct Variant_140a631e0 {
     unsigned long long val;
 };
 }
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" void BSScript_Variant_AtExit(void);  // 1417ad9c0
-extern "C" __declspec(thread) int _Init_thread_epoch;
-extern "C" int DAT_143259170;
-extern "C" unsigned long long DAT_143259160;
-extern "C" unsigned long long DAT_143259168;
 namespace {
 // The inlined Variable type test: ids >= 0x10 are class pointers (-> 1) or arrays (-> 0xB).
 __forceinline unsigned VarKind(const Variant_140a631e0* v) {
@@ -671,21 +643,13 @@ bool NativeFunction2::MarshallAndDispatch(unsigned* arSelf /* name src: FO4_PDB 
     typedef void (*Callback)(char*, unsigned, void*, unsigned, float);
     (((Callback)this->stub))(arVM, auiStackID, nullptr, uintArg, floatArg);
     // inlined sub_1409f1e30: the function-static "None" Variable
-    if (BSScript_LinkerProcessor_ConvertObjectVariables_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
-        if (BSScript_LinkerProcessor_ConvertObjectVariables_guard == -1) {
-            BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant = 0;
-            BSScript_LinkerProcessor_ConvertObjectVariables_static_qword = 0;
-            crt_atexit(BSScript_Variant_AtExit);
-            crt_Init_thread_footer(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
-        }
-    }
+    unsigned long long* none = (unsigned long long*)QNoneValue();
     {
         TempVar noneVar;  // src: GUESS (medium) — a temporary None copy, destroyed at scope end
         noneVar.v.type = 0;
         *(unsigned*)&noneVar.v.type = 0;
         noneVar.v.val = 0;
-        BSScript_Variable_Assign(&noneVar.v.type, &BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant);
+        BSScript_Variable_Assign(&noneVar.v.type, none);
         BSScript_Variable_Assign(arRetVal, &noneVar.v.type);
     }
     return true;

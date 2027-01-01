@@ -9,6 +9,7 @@
 #include <stdint.h>
 #include "skd_ints.h"
 #include "global_names.h"  // global names
+#include "singletons.h"
 
 namespace {
 // Struct_NativeFunction9_descTable: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -69,13 +70,7 @@ extern "C" unsigned BSScript_Stack_GetPageForFrame(char* self, void* addr);  // 
 extern "C" char* BSScript_Stack_GetStackFrameVariable(char* self, void* a, unsigned idx, unsigned n);  // 14149e860
 extern "C" void BSScript_Variable_Assign(unsigned long long* dst, unsigned long long* src);  // 141491b00
 extern "C" void BSScript_Variable_Cleanup(unsigned long long* variant);  // 141491a00
-extern "C" void crt_atexit(void (*f)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" void BSScript_Variant_AtExit(void);  // 1417ad9c0
-extern "C" int DAT_143259170;
-extern "C" unsigned long long DAT_143259160[2];
-extern "C" unsigned DAT_14369a278;
 namespace {
 // Maps a raw variable type tag onto the small set the thunk cares about.
 inline unsigned VType(unsigned typeId /* src: GUESS (medium) */) {
@@ -95,18 +90,10 @@ inline bool ArgBool(char* argsArg /* src: GUESS (medium) */, unsigned i /* src: 
 }
 // Copies the cached none-variant to the out-param, initialising it under a per-thread guard.
 inline void Epilogue(unsigned long long* result /* src: GUESS (medium) */) {
-    if (BSScript_LinkerProcessor_ConvertObjectVariables_guard > *(int*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x2a08)) {
-        crt_Init_thread_header(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
-        if (BSScript_LinkerProcessor_ConvertObjectVariables_guard == -1) {
-            BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant[0] = 0;
-            BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant[1] = 0;
-            crt_atexit(BSScript_Variant_AtExit);
-            crt_Init_thread_footer(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
-        }
-    }
+    unsigned long long* none = (unsigned long long*)QNoneValue();
     unsigned long long tmp[3];
     tmp[0] = 0; tmp[1] = 0;
-    BSScript_Variable_Assign(tmp, BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant);
+    BSScript_Variable_Assign(tmp, none);
     BSScript_Variable_Assign(result, tmp);
     BSScript_Variable_Cleanup(tmp);
 }

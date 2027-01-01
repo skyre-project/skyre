@@ -11,6 +11,7 @@
 #include <stdint.h>
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "global_names.h"  // global names
+#include "singletons.h"
 
 namespace {
 // Struct_140a22050_args: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -41,14 +42,8 @@ struct Variant_140a22050 {
     unsigned long long w[2];
 };
 extern "C" unsigned int DAT_14369a278;
-extern "C" int DAT_143259170;
-extern "C" unsigned long long DAT_143259160;
-extern "C" unsigned long long DAT_143259168;
 extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
 extern "C" void* BSScript_Variable_AsStringReference(Variant_140a22050* v);  // 141490600
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" void BSScript_Variant_AtExit(void);  // 1417ad9c0
 namespace {
 struct Guard {
@@ -171,18 +166,10 @@ char NativeFunction2::Execute(long long reserved /* src: GUESS (low) */, void* o
     }
     (*(FunctionPointer<void(void*, unsigned, int, void*, int)>*)(&this->stub))(outBuf, argFlags, 0, resultPtr, outFlag);
     ModuleTlsBlock* threadBlk = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
-    if (BSScript_LinkerProcessor_ConvertObjectVariables_guard > threadBlk->initThreadEpoch) {
-        crt_Init_thread_header(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
-        if (BSScript_LinkerProcessor_ConvertObjectVariables_guard == -1) {
-            BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant = 0;
-            BSScript_LinkerProcessor_ConvertObjectVariables_static_qword = 0;
-            crt_atexit(BSScript_Variant_AtExit);
-            crt_Init_thread_footer(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
-        }
-    }
+    unsigned long long* none = (unsigned long long*)QNoneValue();
     g.v.w[0] = 0;
     g.v.w[1] = 0;
-    BSScript_Variable_Assign((unsigned long long*)&g.v, &BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant);
+    BSScript_Variable_Assign((unsigned long long*)&g.v, none);
     BSScript_Variable_Assign((unsigned long long*)dst, (unsigned long long*)&g.v);
     return 1;
 }

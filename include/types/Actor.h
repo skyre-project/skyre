@@ -1129,7 +1129,7 @@ struct Actor : public TESObjectREFR, public MagicTarget, public ActorValueOwner,
     SKD_METHOD int PruneInvalidHandles();               // sub_14077df10
     SKD_METHOD void HitMe(float* arData /* name src: FO4_PDB */); // sub_1406ca640
     SKD_METHOD void DecayVoiceRecoveryTime(float delta /* src: GUESS (high) */); // sub_1406c47a0
-    SKD_METHOD unsigned char SendAnimationEvent_1407da9b0(int* eventId /* src: GUESS (medium) */, BSAnimationGraphManager* graphManager /* src: GUESS (low) */, unsigned int param4 /* src: GUESS (low) */, ProcessCallbackAdapter* param5 /* src: GUESS (low) */); // sub_1407da9b0
+    __declspec(noinline) unsigned char SendAnimationEvent_1407da9b0(int* eventId /* src: GUESS (medium) */, BSAnimationGraphManager* graphManager /* src: GUESS (low) */, unsigned int param4 /* src: GUESS (low) */, ProcessCallbackAdapter* param5 /* src: GUESS (low) */); // sub_1407da9b0
     SKD_METHOD bool PerformDefaultAction(int* id /* src: GUESS (medium) */, Opaque_1407db1c0_outEvent* outEvent /* src: GUESS (medium) */); // sub_1407db1c0
     SKD_METHOD void InitiateSummonCreatureDefendPackage(TESForm* form /* src: GUESS (high) */); // sub_14067ff40
     SKD_METHOD void InitiateImmediateWarningGuardPackage(unsigned* formId /* src: GUESS (medium) */, IAIWorldLocation* target /* src: GUESS (low) */, unsigned* handle /* src: GUESS (medium) */, float posX /* src: GUESS (low) */, float posY /* src: GUESS (low) */, float posZ /* src: GUESS (low) */, PackageTarget* extra /* src: GUESS (low) */); // sub_1406804d0

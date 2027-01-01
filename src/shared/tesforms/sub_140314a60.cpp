@@ -21,7 +21,7 @@ struct InitGuard {
 };
 }  // namespace
 
-extern "C" void* sub_140314a60() {
+extern "C" void* sub_140314a60() throw(...) {
     BGSLocalizedString* emptyText = QEmptyString<BGSLocalizedString>();
     return emptyText;
 }

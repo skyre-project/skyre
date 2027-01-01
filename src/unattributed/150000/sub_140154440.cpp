@@ -20,7 +20,7 @@ void BGSDefaultObjectManager_ctor(void* obj);
 void dtor_14173c080(void);
 }
 
-extern "C" TESForm* sub_140154440(int index) {
+extern "C" TESForm* sub_140154440(int index) throw(...) {
     BGSDefaultObjectManager* defaultObjects = QInstance<BGSDefaultObjectManager>();
     if (((char*)defaultObjects)[0xbc0 + (long long)index] != 0)
         return (TESForm*)(((void**)((Struct_140154440_g_BGSDefaultObjectManager_h*)defaultObjects)->objects)[(long long)index]);
