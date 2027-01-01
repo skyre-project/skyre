@@ -1,15 +1,17 @@
 // name: BGSRagdoll::FootIK::~FootIK  // src: GUESS (confidence: medium) (destroys both lists; ~BGSRagdoll calls it for the part at +0xB0)
-#include "types/BGSRagdoll.h"
-#include "bst_array_owner.h"
+// Destroys the 2 arrays of an object.
+#include "bst_array.h"
 
 namespace {
-struct Lists {
-    char data[offsetof(BGSRagdoll::FootIK, unk20)];
-    bst::Array unk20;                         // 20
-    bst::Array unk38;                         // 38
+// src: SHAPE (class not known; the items of the arrays need no destructor)
+struct Arrays {
+    unsigned char _pad_0[0x20];
+    bst_array::HeapArray<void*> array20;  // 20
+    bst_array::HeapArray<void*> array38;  // 38
 };
 }  // namespace
 
-extern "C" void sub_14039e790(BGSRagdoll::FootIK* self /* src: GUESS (medium) */) throw(...) {
-    ((Lists*)self)->~Lists();
+extern "C" void sub_14039e790(Arrays* self) noexcept {
+    bst_array::Destroy(&self->array38);
+    bst_array::Destroy(&self->array20);
 }

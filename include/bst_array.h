@@ -119,4 +119,7 @@ template <class T> using HeapArray = Array<T, HeapAllocator, HeapArrayBase>;    
 template <class T> using ScrapArray = Array<T, ScrapAllocator, ScrapArrayBase>;  // BSTArray<T, BSScrapArrayAllocator>
 static_assert(sizeof(HeapArray<void*>) == 0x18, "BSTArray layout");
 static_assert(sizeof(ScrapArray<void*>) == 0x20, "BSScrapArray layout");
+// Destroys one array of an object; the destructors of the game's classes do this for each of them, the last one first.
+template <class AnyArray> __forceinline void Destroy(AnyArray* array) noexcept { array->~AnyArray(); }
+
 }  // namespace bst_array
