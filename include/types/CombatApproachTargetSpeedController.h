@@ -49,7 +49,7 @@ struct CombatApproachTargetSpeedController : public CombatPathSpeedController {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD CombatApproachTargetSpeedController* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_140888750
     SKD_METHOD void Update(int* moveData /* src: GUESS (low) */);           // sub_1408edf60
-    SKD_METHOD unsigned GetObjectType_1408f07b0();      // sub_1408f07b0
+    __declspec(noinline) unsigned GetObjectType_1408f07b0();      // sub_1408f07b0
 };
 
 static_assert(sizeof(CombatApproachTargetSpeedController) == 0x30, "CombatApproachTargetSpeedController layout");

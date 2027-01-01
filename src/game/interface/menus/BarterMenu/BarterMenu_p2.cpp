@@ -15,16 +15,6 @@ struct Struct_140901a30_callbackOwner {
 };
 static_assert(sizeof(Struct_140901a30_callbackOwner) == 0x18, "Struct_140901a30_callbackOwner layout");
 }
-namespace {
-// Struct_140901a30_args: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140901a30_args {
-    unsigned char _pad_0[0x18];
-    unsigned long long callbackOwner;  // 18  src: GUESS (low)
-    unsigned char _pad_20[0x8];
-    unsigned long long args;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140901a30_args) == 0x30, "Struct_140901a30_args layout");
-}
 struct Provider;
 extern "C" void* GFxValue_ctor_75550(void* self);  // 140575550
 extern "C" unsigned GFxValue_Release(char* self);  // 140575960
@@ -117,9 +107,9 @@ extern "C" void* DAT_143204b30;
 // sub_140901a30: Scaleform callback handler for ToggleMenuFade
 void BarterMenu::ZoomItemModel() {
     SKD_FN(140901a30);
-    Struct_140901a30_args* args /* src: GUESS (medium) */ = (Struct_140901a30_args*)this;
-    Struct_140901a30_callbackOwner* callbackOwner = (Struct_140901a30_callbackOwner*)args->callbackOwner;  // src: GUESS (low)
-    double fadeValue = *reinterpret_cast<double*>((uintptr_t)args->args + 0x10);  // src: GUESS (medium)
+    BarterMenu* args /* src: GUESS (medium) */ = (BarterMenu*)this;
+    Struct_140901a30_callbackOwner* callbackOwner = (Struct_140901a30_callbackOwner*)(*(unsigned long long*)&args->depthPriority);  // src: GUESS (low)
+    double fadeValue = *reinterpret_cast<double*>((uintptr_t)(*(unsigned long long*)&args->fxDelegate) + 0x10);  // src: GUESS (medium)
     GFxValue_140901a30 val(fadeValue);  // src: GUESS (medium)
 
     // Fade toggles only when the topic manager's state matches the menu-open or menu-close pair.

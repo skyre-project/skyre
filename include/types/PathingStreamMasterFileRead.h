@@ -81,7 +81,7 @@ struct PathingStreamMasterFileRead : public BSPathingStreamRead {
     SKD_METHOD unsigned int DoRead_1404e3e10(unsigned long long* out /* src: GUESS (medium) */); // sub_1404e3e10
     SKD_METHOD unsigned int ReadUInt32(unsigned* out /* src: GUESS (high) */); // sub_1404e3e80
     SKD_METHOD char DoReadNumericID(unsigned int* arRetID /* name src: FO4_PDB */); // sub_1404e3ef0
-    SKD_METHOD char DoRead(__int64 dst /* src: GUESS (medium) */);     // sub_1404e3f70
+    __declspec(noinline) char DoRead(__int64 dst /* src: GUESS (medium) */);     // sub_1404e3f70
     SKD_METHOD void DoReadNumericID_1404e3f60();        // sub_1404e3f60
 };
 

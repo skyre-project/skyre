@@ -117,10 +117,6 @@ bool NiBlendInterpolator__InterpArrayItem::IsEqual(void* rhs__p) {
 void** NiBlendInterpolator__InterpArrayItem::ctor() {
     SKD_FN(140f5d440);
     void** slot /* src: GUESS (medium) */ = (void**)this;
-    try {
-        *slot = 0;
-    } catch (...) {
-        throw;
-    }
+    *slot = 0;
     return slot;  // src: GUESS (low)
 }

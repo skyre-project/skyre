@@ -93,14 +93,6 @@ static_assert(sizeof(Struct_1408b3100_object_2) == 0x18, "Struct_1408b3100_objec
 namespace {
 struct Struct_1408b3100_object;
 }
-namespace {
-// Struct_1408b3100_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408b3100_slot {
-    Struct_1408b3100_object* path;  // 00  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408b3100_slot) == 0x8, "Struct_1408b3100_slot layout");
-}
-
 // sub_1408b2f60  name: CombatBehaviorPursueTarget::Enter  // src: FO4_PDB (order: between 1408b2c20 and 1408b31d0; bytes partly alike, no other candidate close, 2 direct neighbours paired; FO4 size 394, here 403)
 // Resolves TLS-cached refs, rebinds *slot to sub_1408ecc80 result, then releases temporaries.
 long long CombatBehaviorPursueTarget::Enter() {
@@ -197,7 +189,7 @@ void CombatBehaviorPursueTarget::Update() {
 // Calls sub_1408d8da0 on *a1; if *(obj+0x14)-1 > 2 tail-calls sub_140872fa0 with TLS slot +0x6a0, else returns *a1.
 char* CombatBehaviorPursueTarget::Update_1408b3100() {
     SKD_FN(1408b3100);
-    Struct_1408b3100_slot* slot /* src: GUESS (low) */ = (Struct_1408b3100_slot*)this;
+    CombatBehaviorPursueTarget* slot /* src: GUESS (low) */ = (CombatBehaviorPursueTarget*)this;
     CombatPath_Update(slot->path);
     Struct_1408b3100_object_2* object = (Struct_1408b3100_object_2*)slot->path;  // src: GUESS (medium) object returned to caller
     if ((unsigned)(object->state - 1) > 2) {

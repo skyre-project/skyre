@@ -18,26 +18,22 @@ static_assert(sizeof(Struct_141391370_a1) == 0x38, "Struct_141391370_a1 layout")
 }
 
 extern "C" void sub_141391370(Struct_141391370_a1* self) noexcept {
-    try {
-        typedef void (*CbFn)(void*);
-        CbFn cb = *(CbFn*)&self->deleter;
-        if (cb)
-            cb(self->resource);
-        self->resource = 0;
-        volatile long* weakBlock = *(volatile long**)&self->weakControl;
-        if (weakBlock) {
-            if (_InterlockedExchangeAdd(weakBlock + 3, -1) == 1)
-                (*(void (**)(void*))(*(char**)weakBlock + 8))((void*)weakBlock);
+    typedef void (*CbFn)(void*);
+    CbFn cb = *(CbFn*)&self->deleter;
+    if (cb)
+        cb(self->resource);
+    self->resource = 0;
+    volatile long* weakBlock = *(volatile long**)&self->weakControl;
+    if (weakBlock) {
+        if (_InterlockedExchangeAdd(weakBlock + 3, -1) == 1)
+            (*(void (**)(void*))(*(char**)weakBlock + 8))((void*)weakBlock);
+    }
+    volatile long* sharedBlock = *(volatile long**)&self->sharedControl;
+    if (sharedBlock) {
+        if (_InterlockedExchangeAdd(sharedBlock + 2, -1) == 1) {
+            (*(void (**)(void*))(*(char**)sharedBlock + 0))((void*)sharedBlock);
+            if (_InterlockedExchangeAdd(sharedBlock + 3, -1) == 1)
+                (*(void (**)(void*))(*(char**)sharedBlock + 8))((void*)sharedBlock);
         }
-        volatile long* sharedBlock = *(volatile long**)&self->sharedControl;
-        if (sharedBlock) {
-            if (_InterlockedExchangeAdd(sharedBlock + 2, -1) == 1) {
-                (*(void (**)(void*))(*(char**)sharedBlock + 0))((void*)sharedBlock);
-                if (_InterlockedExchangeAdd(sharedBlock + 3, -1) == 1)
-                    (*(void (**)(void*))(*(char**)sharedBlock + 8))((void*)sharedBlock);
-            }
-        }
-    } catch (...) {
-        throw;
     }
 }

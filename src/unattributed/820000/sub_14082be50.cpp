@@ -36,25 +36,21 @@ extern "C" bool BSTArrayBase_InsertUninitialized(void* count, void* alloc, void*
 
 extern "C" __int64 sub_14082be50(clib::BSTArray<void>* array /* src: GUESS (medium) */,
                                  unsigned index /* src: GUESS (medium) */,
-                                 Struct_14082be50_slot* src /* src: GUESS (medium) */) {
+                                 Struct_14082be50_slot* src /* src: GUESS (medium) */) throw(...) {
     __int64 result;  // src: GUESS (medium) (grow/reserve call status)
-    try {
-        AllocFunctor f;  // src: GUESS (medium) (allocator passed to grow call)
-        f.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        f.self = (char*)array;
-        // Grow the buffer if needed; on success, store the new element.
-        result = BSTArrayBase_InsertUninitialized(&array->size, &f, array->data,
-                                                  array->capacity, index, 8);
-        if ((char)result) {
-            Struct_14082be50_slot* slot = &((Struct_14082be50_slot*)array->data)[(unsigned __int64)index];  // src: GUESS (medium) (element address)
-            slot->item = src->item;
-            Opaque_14082be50_item* item = (Opaque_14082be50_item*)src->item;  // src: GUESS (medium) (element pointer)
-            if (item)
-                _InterlockedIncrement((volatile long*)((Struct_14082be50_item*)item)->refCount);  // AddRef
-            slot->item = item;
-        }
-    } catch (...) {
-        throw;
+    AllocFunctor f;  // src: GUESS (medium) (allocator passed to grow call)
+    f.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+    f.self = (char*)array;
+    // Grow the buffer if needed; on success, store the new element.
+    result = BSTArrayBase_InsertUninitialized(&array->size, &f, array->data,
+                                              array->capacity, index, 8);
+    if ((char)result) {
+        Struct_14082be50_slot* slot = &((Struct_14082be50_slot*)array->data)[(unsigned __int64)index];  // src: GUESS (medium) (element address)
+        slot->item = src->item;
+        Opaque_14082be50_item* item = (Opaque_14082be50_item*)src->item;  // src: GUESS (medium) (element pointer)
+        if (item)
+            _InterlockedIncrement((volatile long*)((Struct_14082be50_item*)item)->refCount);  // AddRef
+        slot->item = item;
     }
     return result;
 }

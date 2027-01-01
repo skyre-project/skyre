@@ -1,6 +1,6 @@
 // name: hkbStateMachine::doGlobalTransition  // src: GUESS (confidence: medium) (makes the prospective transition and its nested ones for a global transition; hkbBehaviorGraph::doGlobalTransition calls it)
 // locals: src: GUESS (confidence: medium) (named from their use)
-#include "types/Struct_140c40020.h"
+#include "types/hkbContext.h"
 #include "types/hkbStateMachine.h"
 #include "types/hkMemoryAllocator.h"
 #include "global_names.h"  // global names
@@ -115,7 +115,7 @@ static_assert(sizeof(Struct_140af4a70_v16) == 0x42, "Struct_140af4a70_v16 layout
 }
 extern "C" void hkbStateMachine_collectTransitionsInList(hkbStateMachine* self, void* otherMachine, short sel, int eventId, int toStateId, char ignoreEvents, char ignoreToState, char requireFlag, void* context, void* out);  // 140af56f0
 extern "C" unsigned long long hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(const void* table, unsigned long long key, unsigned long long defaultVal);  // 140aa6960
-extern "C" void hkbStateMachine_beginTransition(hkbStateMachine* self, Struct_140c40020* ctx, void* ref, char flag);  // 140af71c0
+extern "C" void hkbStateMachine_beginTransition(hkbStateMachine* self, hkbContext* ctx, void* ref, char flag);  // 140af71c0
 extern "C" char DAT_1420bce08[];
 
 namespace {
@@ -145,7 +145,7 @@ inline char* node(char* a1, char* v10, const short* e) {
 }
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_140af4a70(hkbStateMachine* self, Struct_140c40020* context, Struct_140af4a70_a3* object /* src: GUESS (low) */) {
+extern "C" void sub_140af4a70(hkbStateMachine* self, hkbContext* context, Struct_140af4a70_a3* object /* src: GUESS (low) */) {
     Arr array = {nullptr, 0, (int)0x80000000};
     hkbStateMachine_collectTransitionsInList(self, nullptr, self->sCurrentStateIndexAndEntered >> 1, -1, object->toStateId, 1, 0, 0, context, &array);
     Arr wildcardArr = {nullptr, 0, (int)0x80000000};

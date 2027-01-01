@@ -64,16 +64,6 @@ struct Struct_1401837d0_srcArr {
 };
 static_assert(sizeof(Struct_1401837d0_srcArr) == 0x24, "Struct_1401837d0_srcArr layout");
 }
-namespace {
-// Struct_1401837d0_dst: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401837d0_dst {
-    unsigned char _pad_0[0x18];
-    unsigned int capacity;  // 18  src: GUESS (low)
-    unsigned char _pad_1C[0x4];
-    int refCount;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1401837d0_dst) == 0x24, "Struct_1401837d0_dst layout");
-}
 extern "C" char DAT_1417e16e8[];
 extern "C" unsigned char BSTArrayBase_SetAllocSize(void*, void*, unsigned int, unsigned int, int);  // 140ce0c10
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void*, void*, unsigned int, unsigned int);  // 140ce0a20
@@ -83,15 +73,6 @@ struct AllocFunctorH {
     void* arr;
 };
 // sub_140183940: TLS tag scope (set 0x61) around conditional holder release at a1+0x10.
-namespace {
-// Struct_140183940_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140183940_self {
-    unsigned char _pad_0[0x10];
-    unsigned char refList[0x10];        // 10  src: SHAPE (embedded object: address only)  // src: FO4_PDB (confidence: high) (ExtraReflectorRefs::RefList)
-    unsigned int unk20;                 // 20
-};
-static_assert(sizeof(Struct_140183940_self) == 0x24, "Struct_140183940_self layout");
-}
 // sub_14017b440  name: ExtraReflectorRefs::ExtraReflectorRefs  // src: FO4_PDB (ExtraReflectorRefs::ExtraReflectorRefs, vtref sim 0.73)
 // ExtraReflectorRefs ctor
 void* ExtraReflectorRefs::Construct() {
@@ -105,20 +86,16 @@ void* ExtraReflectorRefs::Construct() {
 // BSExtraData-style dtor: release member holders, set vtable, optionally free (size 0x28).
 ExtraReflectorRefs* ExtraReflectorRefs::Destruct_14017d870(char freeFlag /* src: GUESS (medium) */) {
     SKD_FN(14017d870);
-    try {
-        if (this->refs.data) {
-            BSTArrayHeapAllocator_Deallocate(&this->refs);
-            this->refs.size = 0;
-        }
-        BSTArrayBase_dtor_e0ca0(&this->refs.size);
-        BSTArrayHeapAllocator_dtor(&this->refs);
-        *(void**)this = BSExtraData_vftable;  // reset vtable
-        if (freeFlag & 1)  // bit 0 requests delete of the 0x28-byte object
-            operator_delete_sized(this, 0x28);
-        return this;
-    } catch (...) {
-        throw;
+    if (this->refs.data) {
+        BSTArrayHeapAllocator_Deallocate(&this->refs);
+        this->refs.size = 0;
     }
+    BSTArrayBase_dtor_e0ca0(&this->refs.size);
+    BSTArrayHeapAllocator_dtor(&this->refs);
+    *(void**)this = BSExtraData_vftable;  // reset vtable
+    if (freeFlag & 1)  // bit 0 requests delete of the 0x28-byte object
+        operator_delete_sized(this, 0x28);
+    return this;
 }
 
 // sub_140183650  name: ExtraReflectorRefs::InitItem  // src: FO4_PDB (order: between 140182fb0 and 140183bd0; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 341, here 367)
@@ -199,7 +176,7 @@ bool ExtraReflectorRefs::IsNotEqual(BSExtraData* b__p) {
 // array and append all of param_2's elements into it (growing as needed). AutoMemContext(0x61) + nested.
 void ExtraReflectorRefs::Copy(long long* srcArr /* src: GUESS (medium) */) {
     SKD_FN(1401837d0);
-    Struct_1401837d0_dst* dst /* src: GUESS (medium) */ = (Struct_1401837d0_dst*)this;
+    ExtraReflectorRefs* dst /* src: GUESS (medium) */ = (ExtraReflectorRefs*)this;
     AutoMemContext tag(MC_GAME_EXTRADATA);  // src: GUESS (low)
 
     int dstType = ((long long (*)(long long*))(*(const ExtraReflectorRefs_vtbl**)dst)->GetType)((long long*)dst);  // src: GUESS (medium)
@@ -211,16 +188,16 @@ void ExtraReflectorRefs::Copy(long long* srcArr /* src: GUESS (medium) */) {
             AutoMemContext contextScope(MC_GAME_EXTRADATA);
             if (*dstData != 0) {
                 BSTArrayHeapAllocator_Deallocate(dstData);
-                dst->refCount = 0;
+                dst->refs.size = 0;
             }
         }
         // Reserve room for the existing count plus the incoming count.
         unsigned newCap = (int)srcArr[4] + (int)((long long*)dst)[4];  // src: GUESS (medium)
-        if (newCap < dst->capacity) newCap = dst->capacity;
+        if (newCap < dst->refs.capacity) newCap = dst->refs.capacity;
         AllocFunctorH allocFn;  // src: GUESS (medium)
         allocFn.vtbl = &BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         allocFn.arr = dstData;
-        BSTArrayBase_SetAllocSize(&dst->refCount, &allocFn, (int)((long long*)dst)[3], newCap, 4);
+        BSTArrayBase_SetAllocSize(&dst->refs.size, &allocFn, (int)((long long*)dst)[3], newCap, 4);
         if ((int)srcArr[4] != 0) {
             unsigned long long idx = 0;  // src: GUESS (medium)
             do {
@@ -229,7 +206,7 @@ void ExtraReflectorRefs::Copy(long long* srcArr /* src: GUESS (medium) */) {
                 allocFn2.vtbl = &BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
                 allocFn2.arr = dstData;
                 // Claim a new slot in dst and copy the src element into it.
-                unsigned slot = BSTArrayBase_AddUninitialized(&dst->refCount, &allocFn2, (int)((long long*)dst)[3], 4);  // src: GUESS (medium)
+                unsigned slot = BSTArrayBase_AddUninitialized(&dst->refs.size, &allocFn2, (int)((long long*)dst)[3], 4);  // src: GUESS (medium)
                 if (slot != 0xffffffff)
                     *(unsigned*)(*dstData + (unsigned long long)slot * 4) = srcBuf[idx];
                 unsigned nextIdx = (unsigned)idx + 1;  // src: GUESS (medium)
@@ -243,11 +220,11 @@ void ExtraReflectorRefs::Copy(long long* srcArr /* src: GUESS (medium) */) {
 // sub_140183940: TLS tag scope (set 0x61) around conditional holder release at a1+0x10.
 void ExtraReflectorRefs::ClearReferenceData() {
     SKD_FN(140183940);
-    Struct_140183940_self* self /* src: GUESS (low) (only offsets 0x10 and 0x20 are used) */ = (Struct_140183940_self*)this;
+    ExtraReflectorRefs* self /* src: GUESS (low) (only offsets 0x10 and 0x20 are used) */ = (ExtraReflectorRefs*)this;
     AutoMemContext tag(MC_GAME_EXTRADATA);
-    void** holder = (void**)&self->refList;  // src: GUESS (medium) (pointer slot at +0x10, released when set)
+    void** holder = (void**)&self->refs;  // src: GUESS (medium) (pointer slot at +0x10, released when set)
     if (*holder) {
         BSTArrayHeapAllocator_Deallocate(holder);
-        self->unk20 = 0;
+        self->refs.size = 0;
     }
 }

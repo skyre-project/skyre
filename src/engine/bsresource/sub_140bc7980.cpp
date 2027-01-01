@@ -3,8 +3,7 @@
 #include "types/Struct_140546ee0.h"
 #include "polymorphic_object.h"
 #include "types/BSResource__Stream.h"
-#include "types/Struct_140bc6940.h"
-#include "types/BSResourceCacheEntry.h"
+#include "types/BSResourceEntry.h"
 #include <intrin.h>
 
 namespace {
@@ -93,8 +92,8 @@ typedef bool (*VF50)(void*, void*);
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" unsigned sub_140bc7980(Struct_140bc7980_mgr* mgr /* src: GUESS (medium) (offset 0x160 pool, 0x168 handle table) */,
                                   Opaque_140bc7980_target* target /* src: GUESS (medium) (may be null, passed on as result source) */,
-                                  BSResourceCacheEntry* slot /* src: GUESS (medium) (+0xC state word, +0x10 handle, +0x20 ref) */,
-                                  Struct_140bc6940** cur /* src: GUESS (medium) (slot currently published here) */,
+                                  BSResourceEntry* slot /* src: GUESS (medium) (+0xC state word, +0x10 handle, +0x20 ref) */,
+                                  BSResourceEntry** cur /* src: GUESS (medium) (slot currently published here) */,
                                   Struct_140546ee0* ctx /* src: GUESS (low) (forwarded to sub_140bc4800) */) {
     Opaque_140bc7980_target* currentTarget = target;
     int state = slot->refCount;  // src: GUESS (medium) (status word read from slot)
@@ -124,11 +123,11 @@ extern "C" unsigned sub_140bc7980(Struct_140bc7980_mgr* mgr /* src: GUESS (mediu
             _ReadWriteBarrier();
         }
         {
-            RC* oldStream = (RC*)slot->stream;
+            RC* oldStream = (RC*)slot->resourceStream;
             RC* newStream = g.p;
             if (newStream != oldStream) {
                 if (newStream) addref(newStream);
-                slot->stream = newStream;
+                slot->resourceStream = newStream;
                 if (oldStream) release(oldStream);
             }
         }
@@ -150,9 +149,9 @@ extern "C" unsigned sub_140bc7980(Struct_140bc7980_mgr* mgr /* src: GUESS (mediu
     }
     {
         Out36 nameHolder;
-        u64 prevHandle = (u64)slot->poolSlot;  // src: GUESS (medium) (handle previously held by slot)
+        u64 prevHandle = (u64)slot->loadRequest;  // src: GUESS (medium) (handle previously held by slot)
         if (prevHandle) {
-            slot->poolSlot = 0;
+            slot->loadRequest = 0;
             u64 poolBase = (u64)((Struct_140bc7980_mgr_2*)mgr)->pool;  // src: GUESS (medium) (handle table base)
             if (prevHandle >= poolBase && prevHandle < poolBase + 0x6000) {
                 BSFixedString_Release((void*)&((Struct_140546ee0*)prevHandle)->name);
@@ -174,7 +173,7 @@ extern "C" unsigned sub_140bc7980(Struct_140bc7980_mgr* mgr /* src: GUESS (mediu
         void* resolvedTarget = target;
         if (!target && ((bool (*)(void*, void*))(*(const BSResource__Stream_vtbl**)g.p)->DoGetName)(g.p, &nameHolder.v))  // class: RECORDED (receiver seen in the original game)
             resolvedTarget = nameHolder.v;
-        BShkbHkxDB_DBTraits_Create(&g.p, resolvedTarget, ctx, &slot->havokObject, &slot->poolSlot);
+        BShkbHkxDB_DBTraits_Create(&g.p, resolvedTarget, ctx, &slot->loadedObject, &slot->loadRequest);
         unsigned finalState = 0x38000000;
         if (((stateBits - 0x10000000) & 0xEFFFFFFF) != 0)
             finalState = 0x30000000;
@@ -185,7 +184,7 @@ extern "C" unsigned sub_140bc7980(Struct_140bc7980_mgr* mgr /* src: GUESS (mediu
         } while (vv != priorState);
     }
 L42: {
-    Struct_140bc6940* previousCurrent = *cur;  // src: GUESS (confidence: low) (read off the code: previousCurrent -> Struct_140bc6940)
+    BSResourceEntry* previousCurrent = *cur;  // src: GUESS (confidence: low) (read off the code: previousCurrent -> BSResourceEntry)
     if ((void*)slot != previousCurrent) {
         *(void**)cur = slot;
         BSResource_DecRefAndRelease(previousCurrent);

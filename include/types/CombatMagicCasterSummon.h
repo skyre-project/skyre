@@ -53,7 +53,7 @@ struct CombatMagicCasterSummon : public CombatMagicCaster {
     SKD_METHOD unsigned int CheckStartCast_1408358a0(CombatController* apCombatController /* name src: FO4_PDB */); // sub_1408358a0
     SKD_METHOD CombatMagicCasterSummon* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14083e9f0
     static SKD_METHOD __int64 CheckShouldEquip(CombatController* apCombatController /* name src: FO4_PDB */, float* apMagicItem /* name src: FO4_PDB */); // sub_1408356e0
-    SKD_METHOD unsigned GetObjectType_140850df0();      // sub_140850df0
+    __declspec(noinline) unsigned GetObjectType_140850df0();      // sub_140850df0
 };
 
 static_assert(sizeof(CombatMagicCasterSummon) == 0x20, "CombatMagicCasterSummon layout");

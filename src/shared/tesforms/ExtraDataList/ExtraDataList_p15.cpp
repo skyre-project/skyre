@@ -14,7 +14,7 @@
 #include "types/ExtraFlags.h"
 #include "types/ExtraAliasInstanceArray.h"
 #include "global_names.h"  // global names
-#include "types/Struct_1402e6e50.h"
+#include "types/ExtraSayToTopicInfo.h"
 
 namespace {
 // Struct_140172810_extraData_presence: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -71,14 +71,6 @@ struct Struct_140172d30_handleObj {
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140172d30_handleObj) == 0x18, "Struct_140172d30_handleObj layout");
-}
-namespace {
-// Struct_1401692e0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401692e0_self {
-    unsigned char _pad_0[0x18];
-    unsigned char _lock[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of ExtraDataList)
-};
-static_assert(sizeof(Struct_1401692e0_self) == 0x20, "Struct_1401692e0_self layout");
 }
 extern "C" void BSReadWriteLock_LockForWrite(void* lk);
 extern "C" void BSReadWriteLock_UnlockForWrite(void* lk);
@@ -194,11 +186,11 @@ bool ExtraDataList::HasQuestObjectAlias() {
 
 // sub_1401692e0  name: ExtraDataList::GetExtraDataByType  // src: GUESS (confidence: medium) (locks self+0x18 around a single type-0x71 lookup; dialogue/exclusive-branch callers suggest extra da)
 // sub_1401692e0 -- lock (self+0x18) around a rec-0x71 lookup on self.
-Struct_1402e6e50* ExtraDataList::GetExtraDataByType() {
+ExtraSayToTopicInfo* ExtraDataList::GetExtraDataByType() {
     SKD_FN(1401692e0);
-    Struct_1401692e0_self* self = (Struct_1401692e0_self*)this;
+    ExtraDataList* self = (ExtraDataList*)this;
     // Hold the lock at self+0x18 until the record lookup returns.
     Lk_1401692e0 g((char*)&self->_lock);  // src: GUESS (medium)
     BSExtraData* rec = (BSExtraData*)BaseExtraList_GetExtraByType(self, 0x71);  // src: GUESS (medium)
-    return (Struct_1402e6e50*)rec;  // src: GUESS (low)
+    return (ExtraSayToTopicInfo*)rec;  // src: GUESS (low)
 }

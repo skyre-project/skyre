@@ -3,7 +3,7 @@
 // end of the current page (0xa000 bytes) it takes a page from the free list (+0x18) or allocates one (0xa008 bytes via
 // sub_140ce3e60), links it into the chain (tail ptr at +8, next link stored at page+0xa000), makes it current (+0x10/+0x20,
 // head at +0x28 if unset), then advances the cursor by the 0x50-byte element and counts it (+0x30).
-#include "types/Struct_14021fd70.h"
+#include "types/BSTObjectArena.h"
 
 namespace {
 // Struct_1404ecd40_element: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -39,9 +39,9 @@ struct Struct_1404ecd40_self {
 };
 static_assert(sizeof(Struct_1404ecd40_self) == 0x38, "Struct_1404ecd40_self layout");
 }
-extern "C" long long DefaultAllocator_Allocate(Struct_14021fd70*, unsigned);  // 140ce3e60
+extern "C" long long DefaultAllocator_Allocate(BSTObjectArena*, unsigned);  // 140ce3e60
 // body: MUDCRAB (unmapped/support/FreeFunction_4ecd40.cpp)
-extern "C" long long sub_1404ecd40(Struct_14021fd70* self /* src: GUESS (high) */) {
+extern "C" long long sub_1404ecd40(BSTObjectArena* self /* src: GUESS (high) */) {
     Struct_1404ecd40_self* queue = (Struct_1404ecd40_self*)self;
     // Start a new page when none is current or the cursor hit the page end.
     if (queue->lastPage == nullptr || queue->writePosition == (unsigned char*)queue->lastPage + 0xa000) {

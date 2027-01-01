@@ -9,12 +9,8 @@ struct Struct_14064af60_a1 {
 };
 static_assert(sizeof(Struct_14064af60_a1) == 0x10, "Struct_14064af60_a1 layout");
 }
-extern "C" void BSPlatform_AppendUserContent(char* p, int v, long long w, long long contentList);  // 14064ac70
+extern "C" void BSPlatform_AppendUserContent(char* p, int v, long long w, long long contentList) throw(...);  // 14064ac70
 
-extern "C" void sub_14064af60(Struct_14064af60_a1* self /* src: GUESS (medium) */, int* keyId /* src: GUESS (low) */, long long* records /* src: GUESS (medium) */, long long contentList /* src: GUESS (medium) */) {
-    try {
-        BSPlatform_AppendUserContent((char*)&self->unk08, *keyId, *records, contentList);
-    } catch (...) {
-        throw;
-    }
+extern "C" void sub_14064af60(Struct_14064af60_a1* self /* src: GUESS (medium) */, int* keyId /* src: GUESS (low) */, long long* records /* src: GUESS (medium) */, long long contentList /* src: GUESS (medium) */) noexcept {
+    BSPlatform_AppendUserContent((char*)&self->unk08, *keyId, *records, contentList);
 }

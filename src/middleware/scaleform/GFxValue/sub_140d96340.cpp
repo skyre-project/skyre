@@ -7,7 +7,7 @@
 //   ("onScroller" string, then sub_140d0bc90(v1)), get a fresh record with sub_140d4aca0(.., 4), store
 //   type 4, owner v1 (+1 ref), handler fn at +0x48, copy A to +0x50 (sub_140d5afc0), destroy A.
 //   Finally destroy the key's embedded array and release its pair of refs / owner refs.
-#include "types/Struct_140d4aca0.h"
+#include "types/GFxMovieRoot__ActionEntry.h"
 #include "types/GFxTaggedValueSlot.h"
 
 namespace {
@@ -163,19 +163,19 @@ extern "C" char sub_140d96340(char* fieldBase /* src: GUESS (low) */) {
         GASValue_ctor_0b700((char*)((A.size << 5) + A.data - 0x20), (char*)value);
         GASValue_dtor((char*)&ownerValue);
         Struct_140d96340_v10* movieRoot = (Struct_140d96340_v10*)GASEnvironment_GetMovieRoot((char*)environment);
-        Struct_140d4aca0* actionEntry = (Struct_140d4aca0*)GFxMovieRoot_ActionQueueType_InsertEntry((char*)&movieRoot->actionQueue, 4);
-        actionEntry->actionType = 4;
+        GFxMovieRoot__ActionEntry* actionEntry = (GFxMovieRoot__ActionEntry*)GFxMovieRoot_ActionQueueType_InsertEntry((char*)&movieRoot->actionQueue, 4);
+        (*(int32_t*)&actionEntry->Type) = 4;
         ++owner[2];
-        void* o = actionEntry->character;
+        void* o = actionEntry->pCharacter;
         if (o)
             GRefCountNTSImpl_Release(o);
-        actionEntry->character = owner;
-        o = actionEntry->unk18;
+        actionEntry->pCharacter = (GFxASCharacter*)owner;
+        o = actionEntry->pActionBuffer;
         if (o)
             GRefCountNTSImpl_Release(o);
-        actionEntry->unk18 = 0;
-        actionEntry->callback = (void*)GFxEditTextCharacter_TextDocumentListener_BroadcastMessage;
-        GArray_GASValue_assign((unsigned long long*)&actionEntry->callArguments, (unsigned long long*)&A);
+        actionEntry->pActionBuffer = 0;
+        (*(void**)&actionEntry->CFunction) = (void*)GFxEditTextCharacter_TextDocumentListener_BroadcastMessage;
+        GArray_GASValue_assign((unsigned long long*)&(*(void**)&actionEntry->FunctionParams), (unsigned long long*)&A);
         GArray_GASValue_2_GArrayDefaultPolicy_dtor((char*)&A);
     }
     GArray_GASValue_2_GArrayDefaultPolicy_dtor((char*)k.arr);

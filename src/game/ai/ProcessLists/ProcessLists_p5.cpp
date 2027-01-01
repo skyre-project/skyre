@@ -16,7 +16,7 @@
 #include "types/TESObjectREFR.h"
 #include "types/Projectile.h"
 #include "types/BGSLoadGameBuffer.h"
-#include "types/Struct_1407b6cb0.h"
+#include "types/Crime.h"
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 // Opaque_14077a940_key: an object the code only passes on; src: SHAPE (class not known)
@@ -145,7 +145,7 @@ struct Struct_140786a40_lastNode {
 };
 static_assert(sizeof(Struct_140786a40_lastNode) == 0x10, "Struct_140786a40_lastNode layout");
 }
-extern "C" Struct_1407b6cb0* Crime_ctor_b6cb0(Struct_1407b6cb0* p);
+extern "C" Crime* Crime_ctor_b6cb0(Crime* p);
 extern "C" void* Crime_LoadGame(void* obj, BGSLoadGameBuffer* s);  // 1407b7ad0
 namespace {
 struct ReadGuard {
@@ -313,8 +313,8 @@ void* ProcessLists::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */
             *slotHead = lastNode;
             u64 remaining = count;  // src: GUESS (medium) (entries left to read)
             do {
-                Struct_1407b6cb0* rawNode = (Struct_1407b6cb0*)MemoryManager::Instance().Allocate(0x78, 0, 0);  // src: GUESS (medium) (0x78-byte node)
-                Struct_1407b6cb0* node = rawNode ? Crime_ctor_b6cb0(rawNode) : 0;  // src: GUESS (medium) (constructed entry)
+                Crime* rawNode = (Crime*)MemoryManager::Instance().Allocate(0x78, 0, 0);  // src: GUESS (medium) (0x78-byte node)
+                Crime* node = rawNode ? Crime_ctor_b6cb0(rawNode) : 0;  // src: GUESS (medium) (constructed entry)
                 lastNode = (Struct_140786a40_lastNode*)Crime_LoadGame(node, stream);  // src: GUESS (low)
                 Struct_140786a40_lastNode* slotCur = (Struct_140786a40_lastNode*)*slotHead;  // src: GUESS (medium) (current list head)
                 if (node) {

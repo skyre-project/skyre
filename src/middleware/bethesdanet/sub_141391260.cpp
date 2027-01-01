@@ -23,20 +23,16 @@ extern "C" char DAT_141afd3e0[];
 extern "C" void bnet_Subscription_Detach(char* self);  // 14130a840
 
 extern "C" void* sub_141391260(Struct_141391260_self* self) noexcept {
-    try {
-        self->vtbl = bnet_FailedOperation_vftable;
-        self->observable = bnet_FailedOperation_vftable_for_Observable;
-        bnet_Subscription_Detach((char*)&self->observable);
-        self->observable = bnet_impl_Observable_AsyncOperation_vftable;
-        bnet_Subscription_Detach((char*)&self->observable);
-        self->vtbl = bnet_BaseCallbackJob_Job_vftable;
-        void (*v)(void*) = *(void (**)(void*))(&self->callbackDeleter);
-        if (v)
-            v(self->callback);
-        self->callback = 0;
-        self->vtbl = bnet_Job_vftable;
-        return bnet_Job_vftable;
-    } catch (...) {
-        throw;
-    }
+    self->vtbl = bnet_FailedOperation_vftable;
+    self->observable = bnet_FailedOperation_vftable_for_Observable;
+    bnet_Subscription_Detach((char*)&self->observable);
+    self->observable = bnet_impl_Observable_AsyncOperation_vftable;
+    bnet_Subscription_Detach((char*)&self->observable);
+    self->vtbl = bnet_BaseCallbackJob_Job_vftable;
+    void (*v)(void*) = *(void (**)(void*))(&self->callbackDeleter);
+    if (v)
+        v(self->callback);
+    self->callback = 0;
+    self->vtbl = bnet_Job_vftable;
+    return bnet_Job_vftable;
 }

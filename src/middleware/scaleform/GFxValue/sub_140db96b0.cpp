@@ -3,7 +3,7 @@
 // sub_140db96b0: resolve a Hex-Rays-style visitor via vtable at +0x520, dispatch through a2's vtable +0x50, then release a refcounted temp.
 #include "types/GASStringContext.h"
 #include "types/GASAsBroadcaster.h"
-#include "types/GVClass_141a2c670.h"
+#include "types/GASArrayObject.h"
 
 namespace {
 // Struct_140db96b0_stringContext: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -24,14 +24,14 @@ static_assert(sizeof(Struct_140db96b0_v7) == 0x2A0, "Struct_140db96b0_v7 layout"
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" unsigned char* GASValue_ctor_0bb00(unsigned char* out, char* o);  // 140d0bb00
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
-extern "C" GVClass_141a2c670* GASArrayObject_ctor_6aba0(char* a, char* b);  // 140d6aba0
+extern "C" GASArrayObject* GASArrayObject_ctor_6aba0(char* a, char* b);  // 140d6aba0
 
 extern "C" char sub_140db96b0(GASAsBroadcaster* stringContext, GASStringContext* pobj) {
     if (!pobj)
         return 0;
     char* sub = ((Struct_140db96b0_stringContext*)(*(char**)stringContext))->heap;
     char* arrayMemory = (*(char* (**)(char*, int, int))(*(char**)sub + 0x50))(sub, 0x98, 0);
-    GVClass_141a2c670* arrayObject;
+    GASArrayObject* arrayObject;
     if (arrayMemory)
         arrayObject = GASArrayObject_ctor_6aba0(arrayMemory, (char*)stringContext);
     else

@@ -22,7 +22,7 @@
 #include "types/PathingRequestSafeStraightLine.h"
 #include <stddef.h>
 #include "types/Struct_1404e6a50.h"
-#include "types/Struct_14036d610.h"
+#include "types/BSScrapNavmeshInfoPath.h"
 #include "types/PathingDoor.h"
 #include "types/Struct_1402c31f0.h"
 #include "types/TESWorldSpace.h"
@@ -32,7 +32,6 @@
 #include "types/MemoryManager.h"
 #include "field_vcall_dyn_cast.h"
 #include "types/PathingSpace.h"
-#include "types/Struct_141207fd0.h"
 #include "types/BSPathingCellManager.h"
 #include "skd_ints.h"
 #include "global_names.h"  // global names
@@ -545,7 +544,7 @@ extern "C" void TESObjectREFR_GetTeleport(char* a);  // 140301090
 extern "C" void* TESObjectREFR_GetLinkedDoorTeleportPosition(TESObjectREFR* s);  // 1403010a0
 extern "C" void BSScrapNavmeshInfoPath_dtor(char* self);  // 14036d610
 extern "C" void BSPathingLocation_ResolveNavMeshInfo_b70b0(char* a);  // 1411b70b0
-extern "C" Struct_14036d610* BSScrapNavmeshInfoPath_ctor(char* self);  // 1411b8d60
+extern "C" BSScrapNavmeshInfoPath* BSScrapNavmeshInfoPath_ctor(char* self);  // 1411b8d60
 extern "C" float BSPathing_ComputeApproxPathLengthFromInfoSearchResults(void* self, void* startPt, void* endPt, void* path);  // 1411b9f00
 extern "C" void* BSNavmeshInfoSearch_ctor(void* self);  // 1411c7d90
 extern "C" void BSNavmeshInfoSearch_dtor(void** a);  // 1411c7ea0
@@ -1218,7 +1217,7 @@ unsigned char Pathing::FindFirstDoorToGoal(unsigned* startPos /* src: GUESS (low
 
     if (CallCheckPoint(startPos) && CallCheckPoint(goalPos)) {
         LocalPathResult localRes;
-        if (((BSPathing*)this)->BuildNavmeshInfoPathUsingPrecomputedPaths(0, (long long)startPos, ((Struct_1404d9fd0_a2*)startPos)->navMesh, (long long)goalPos, ((Struct_1404d9fd0_a2*)goalPos)->navMesh, (Struct_14036d610*)localRes.pad0, flags)) {
+        if (((BSPathing*)this)->BuildNavmeshInfoPathUsingPrecomputedPaths(0, (long long)startPos, ((Struct_1404d9fd0_a2*)startPos)->navMesh, (long long)goalPos, ((Struct_1404d9fd0_a2*)goalPos)->navMesh, (BSScrapNavmeshInfoPath*)localRes.pad0, flags)) {
             *(unsigned char*)&outHandle = 0;
             if (outDist) {
                 *outDist = BSPathing_ComputeApproxPathLengthFromInfoSearchResults(this, startPos, goalPos, localRes.pad0);

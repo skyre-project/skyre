@@ -12,7 +12,6 @@
 #include "types/BSScript__ObjectTypeInfo.h"
 #include <windows.h>
 #include "types/BSScriptHashChainNode.h"
-#include "types/Struct_141492010.h"
 #include "types/ScriptObjectTypeEntry.h"
 #include "skd_ints.h"
 #include <stdint.h>
@@ -151,7 +150,7 @@ struct Struct_141492470_handleKey {
 static_assert(sizeof(Struct_141492470_handleKey) == 0x8, "Struct_141492470_handleKey layout");
 }
 extern "C" long long* BSTSmartPointer_assign_96460(void* out, void* obj);  // 141496460
-extern "C" ScriptObjectTypeEntry* BSScript_ObjectTypeInfo_FindLinkedState(Struct_141492010* self, unsigned long long v);  // 1414966d0
+extern "C" ScriptObjectTypeEntry* BSScript_ObjectTypeInfo_FindLinkedState(BSScript__ObjectTypeInfo* self, unsigned long long v);  // 1414966d0
 extern "C" long long DAT_1433d37b8;
 struct BSScript__ObjectTypeInfo;
 struct ScriptObjectTypeEntry;
@@ -541,16 +540,16 @@ void* BSScript__ObjectTypeInfo::GetProperty(void* visited /* src: GUESS (medium)
 // sub_1414923a0: flag-gated search of the list at a1+0x30 (vtable match on *a2), or direct check via sub_1414967d0.
 bool BSScript__ObjectTypeInfo::HasStaticFunction(void* target__p, bool noSearch /* src: GUESS (low) */) {
     SKD_FN(1414923a0);
-    Struct_141492010* self /* src: GUESS (medium) */ = (Struct_141492010*)this;
+    BSScript__ObjectTypeInfo* self /* src: GUESS (medium) */ = (BSScript__ObjectTypeInfo*)this;
     Struct_1414923a0_target* target /* src: GUESS (medium) */ = (Struct_1414923a0_target*)target__p;
     // low 2 bits of the flags word at +0x20 select the lookup mode
-    unsigned flags = self->packedLinkState & 3;  // src: GUESS (medium)
+    unsigned flags = self->linkedValid & 3;  // src: GUESS (medium)
     if (flags == 3 || (!noSearch && flags == 2))
         return BSScript_ObjectTypeInfo_FindLinkedStaticFunction(self, (const char*)target->name) != 0;
     if (flags || noSearch)
         return 0;
     // walk the singly linked list headed at +0x30; each node holds its entry at +8
-    BSScriptHashChainNode* listNode = (BSScriptHashChainNode*)*(char**)&self->memberEntries;  // src: GUESS (medium)
+    BSScriptHashChainNode* listNode = (BSScriptHashChainNode*)*(char**)&(*(uint64_t*)&self->data);  // src: GUESS (medium)
     BSScript__IFunction* found = 0;  // src: GUESS (medium)
     while (listNode) {
         if (found)
@@ -568,9 +567,9 @@ bool BSScript__ObjectTypeInfo::HasStaticFunction(void* target__p, bool noSearch 
 // sub_141492470  name: BSScript::ObjectTypeInfo::GetStaticFunction  // src: LE_MAP (?GetStaticFunction@ObjectTypeInfo@BSScript@@QBE_NABVBSFixedStringCI@@AAV?$BSTSmartPointer@VIFunction@BSScript@@UBSTSmartPointerIntrusiveRefCount@@@@_N@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 char BSScript__ObjectTypeInfo::GetStaticFunction(void* handleKey__p, void** outRef /* src: GUESS (medium) */, char strict /* src: GUESS (low) */) {
     SKD_FN(141492470);
-    Struct_141492010* self_ /* src: GUESS (medium) */ = (Struct_141492010*)this;
+    BSScript__ObjectTypeInfo* self_ /* src: GUESS (medium) */ = (BSScript__ObjectTypeInfo*)this;
     Struct_141492470_handleKey* handleKey /* src: GUESS (medium) */ = (Struct_141492470_handleKey*)handleKey__p;
-    unsigned flags = self_->packedLinkState & 3;  // src: GUESS (medium)
+    unsigned flags = self_->linkedValid & 3;  // src: GUESS (medium)
     // Hash-table path: taken for flags 3, or flags 2 when not strict.
     if (flags == 3 || (!strict && flags == 2)) {
         void** entry = (void**)BSScript_ObjectTypeInfo_FindLinkedStaticFunction(self_, (const char*)handleKey->name);  // src: GUESS (medium)
@@ -591,7 +590,7 @@ char BSScript__ObjectTypeInfo::GetStaticFunction(void* handleKey__p, void** outR
     // Linked-list fallback: only valid when flags is 0 and not strict.
     if (flags || strict)
         return 0;
-    BSScriptHashChainNode* node = (BSScriptHashChainNode*)*(char**)&self_->memberEntries;  // src: GUESS (medium)
+    BSScriptHashChainNode* node = (BSScriptHashChainNode*)*(char**)&(*(uint64_t*)&self_->data);  // src: GUESS (medium)
     BSScript__IFunction* match = 0;  // src: GUESS (medium)
     if (!node)
         return 0;
@@ -618,8 +617,8 @@ char BSScript__ObjectTypeInfo::GetStaticFunction(void* handleKey__p, void** outR
 // Tests a masked flag field at a1+0x20 against a3 and compares *a2 with a global, falling back to sub_1414966d0().
 bool BSScript__ObjectTypeInfo::HasState(u64* key /* src: GUESS (low) */, bool allowPartial /* src: GUESS (low) */) {
     SKD_FN(141492730);
-    Struct_141492010* self /* src: GUESS (medium) */ = (Struct_141492010*)this;
-    unsigned flags = self->packedLinkState & 3;  // src: GUESS (high) low two bits of the field at +0x20
+    BSScript__ObjectTypeInfo* self /* src: GUESS (medium) */ = (BSScript__ObjectTypeInfo*)this;
+    unsigned flags = self->linkedValid & 3;  // src: GUESS (high) low two bits of the field at +0x20
     if (flags != 3 && (allowPartial || flags != 2))
         return false;
     if (sEmptyStateNameC == (long long)(*key))
@@ -631,10 +630,10 @@ bool BSScript__ObjectTypeInfo::HasState(u64* key /* src: GUESS (low) */, bool al
 // sub_141492780: state-gated lookup; fast path via sub_141495500, else linked-list search at a1+0x30.
 bool BSScript__ObjectTypeInfo::HasStateFunction(void* name__p, void* key__p, bool isExact /* src: GUESS (low) */) {
     SKD_FN(141492780);
-    Struct_141492010* self /* src: GUESS (medium) */ = (Struct_141492010*)this;
+    BSScript__ObjectTypeInfo* self /* src: GUESS (medium) */ = (BSScript__ObjectTypeInfo*)this;
     Struct_141492780_key* name /* src: GUESS (medium) */ = (Struct_141492780_key*)name__p;
     Struct_141492780_key* key /* src: GUESS (medium) */ = (Struct_141492780_key*)key__p;
-    unsigned int state = self->packedLinkState & 3;  // src: GUESS (medium)
+    unsigned int state = self->linkedValid & 3;  // src: GUESS (medium)
     if (state == 3 || (!isExact && state == 2)) {
         if ((*(void**)&sEmptyStateNameC) == name->chars)
             return BSScript_ObjectTypeInfo_FindLinkedEmptyStateMemberFunction(self, (const char*)key->chars) != 0;
@@ -649,7 +648,7 @@ bool BSScript__ObjectTypeInfo::HasStateFunction(void* name__p, void* key__p, boo
     if (state || isExact)
         return false;
     BSScript__IFunction* found = 0;  // src: GUESS (medium)
-    BSScriptHashChainNode* node = (BSScriptHashChainNode*)*(void***)&self->memberEntries;  // src: GUESS (medium) list head
+    BSScriptHashChainNode* node = (BSScriptHashChainNode*)*(void***)&(*(uint64_t*)&self->data);  // src: GUESS (medium) list head
     if (node) {
         while (1) {
             if (found)
@@ -673,7 +672,7 @@ bool BSScript__ObjectTypeInfo::HasStateFunction(void* name__p, void* key__p, boo
 // sub_1414928d0  name: BSScript::ObjectTypeInfo::GetStateFunction  // src: LE_MAP (?GetStateFunction@ObjectTypeInfo@BSScript@@QBE_NABVBSFixedStringCI@@0AAV?$BSTSmartPointer@VIFunction@BSScript@@UBSTSmartPointerIntrusiveRefCount@@@@_N@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 __int64 BSScript__ObjectTypeInfo::GetStateFunction(void* key__p, void* handle__p, void* outRef__p, char strict /* src: GUESS (low) */) {
     SKD_FN(1414928d0);
-    Struct_141492010* self /* src: GUESS (medium) */ = (Struct_141492010*)this;
+    BSScript__ObjectTypeInfo* self /* src: GUESS (medium) */ = (BSScript__ObjectTypeInfo*)this;
     Struct_1414928d0_handle* key /* src: GUESS (low) */ = (Struct_1414928d0_handle*)key__p;
     Struct_1414928d0_handle* handle /* src: GUESS (low) */ = (Struct_1414928d0_handle*)handle__p;
     Struct_1414928d0_handle* outRef /* src: GUESS (medium) */ = (Struct_1414928d0_handle*)outRef__p;
@@ -686,7 +685,7 @@ __int64 BSScript__ObjectTypeInfo::GetStateFunction(void* key__p, void* handle__p
         if (_InterlockedExchangeAdd((volatile long*)&prevRef->refCount, -1) == 1)
             ((PolymorphicObject*)prevRef)->DeletingDtor(1);
     }
-    int mode = self->packedLinkState & 3;  // src: GUESS (medium)
+    int mode = self->linkedValid & 3;  // src: GUESS (medium)
     if (mode == 3 || (!strict && mode == 2)) {
         void** entry;  // src: GUESS (medium)
         if ((*(__int64*)&sEmptyStateNameC) == (long long)key->ref) {
@@ -703,7 +702,7 @@ __int64 BSScript__ObjectTypeInfo::GetStateFunction(void* key__p, void* handle__p
             return 1;
         }
     } else if (!mode && !strict) {
-        BSScriptHashChainNode* node = (BSScriptHashChainNode*)*(__int64**)&self->memberEntries;  // src: GUESS (medium)
+        BSScriptHashChainNode* node = (BSScriptHashChainNode*)*(__int64**)&(*(uint64_t*)&self->data);  // src: GUESS (medium)
         if (node) {
             while (!found) {
                 char* obj = (char*)node->value;  // src: GUESS (medium)
@@ -829,15 +828,15 @@ long long BSScript__ObjectTypeInfo::ConstructObjectMemberVars(unsigned long long
 // sub_141496580  name: BSScript::ObjectTypeInfo::FindLinkedEmptyStateMemberFunction  // src: LE_MAP (?FindLinkedEmptyStateMemberFunction@ObjectTypeInfo@BSScript@@AAEPAV?$BSTSmartPointer@VIFunction@BSScript@@UBSTSmartPointerIntrusiveRefCount@@@@PBD@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 long long BSScript__ObjectTypeInfo::FindLinkedEmptyStateMemberFunction(const char* name /* src: GUESS (medium) */) {
     SKD_FN(141496580);
-    Struct_141492010* self /* src: GUESS (medium) */ = (Struct_141492010*)this;
-    unsigned int packed0 = self->packedLinkState;  // src: GUESS (low) packed bit fields at 0x20
-    unsigned int packed1 = self->packedVariableCounts;  // src: GUESS (low) packed bit fields at 0x24
+    BSScript__ObjectTypeInfo* self /* src: GUESS (medium) */ = (BSScript__ObjectTypeInfo*)this;
+    unsigned int packed0 = self->linkedValid;  // src: GUESS (low) packed bit fields at 0x20
+    unsigned int packed1 = self->initialValueCount;  // src: GUESS (low) packed bit fields at 0x24
     // Bit-packed index into the table; field widths taken from the masks.
     unsigned long long slotIndex =  // src: GUESS (low) packed slot index
         (unsigned long long)((packed0 >> 2) & 0x3F) + (unsigned long long)((packed1 >> 0x14) & 0x1FF) + 3ULL * ((unsigned long long)(packed1 & 0x3FF) + 3ULL * (unsigned long long)((packed1 >> 0xA) & 0x3FF)) + 2ULL * (unsigned long long)((packed0 >> 8) & 0x3FF);
-    void* table = (void*)self->memberEntries;  // src: GUESS (low) entry table pointer
-    unsigned int entryCount = self->packedFunctionCounts & 0x7FF;  // src: GUESS (low) count masked to 11 bits
-    return ((long long (*)(Struct_141492010* a1, void* a2, unsigned int a3, const char* a4))BSScript_ObjectTypeInfo_BinarySearch)(self, &((unsigned long long*)table)[slotIndex], entryCount, name);
+    void* table = (void*)(*(uint64_t*)&self->data);  // src: GUESS (low) entry table pointer
+    unsigned int entryCount = self->emptyStateMemberFunctionCount & 0x7FF;  // src: GUESS (low) count masked to 11 bits
+    return ((long long (*)(BSScript__ObjectTypeInfo* a1, void* a2, unsigned int a3, const char* a4))BSScript_ObjectTypeInfo_BinarySearch)(self, &((unsigned long long*)table)[slotIndex], entryCount, name);
 }
 
 // sub_1414966d0  name: BSScript::ObjectTypeInfo::FindLinkedState  // src: LE_MAP (?FindLinkedState@ObjectTypeInfo@BSScript@@ABEPBUNamedStateInfo@12@PBD@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
@@ -845,12 +844,12 @@ long long BSScript__ObjectTypeInfo::FindLinkedEmptyStateMemberFunction(const cha
 // body: MUDCRAB (bsscript/ObjectTypeInfo_14966d0.cpp)
 ScriptObjectTypeEntry* BSScript__ObjectTypeInfo::FindLinkedState(const char* key /* src: GUESS (high) */) {
     SKD_FN(1414966d0);
-    Struct_141492010* self /* src: GUESS (high) */ = (Struct_141492010*)this;
-    u64 hashWordA = self->packedLinkState;  // src: GUESS (medium)
-    u64 hashWordB = self->packedVariableCounts;  // src: GUESS (medium)
-    unsigned int hashWordC = self->packedFunctionCounts;  // src: GUESS (medium)
+    BSScript__ObjectTypeInfo* self /* src: GUESS (high) */ = (BSScript__ObjectTypeInfo*)this;
+    u64 hashWordA = self->linkedValid;  // src: GUESS (medium)
+    u64 hashWordB = self->initialValueCount;  // src: GUESS (medium)
+    unsigned int hashWordC = self->emptyStateMemberFunctionCount;  // src: GUESS (medium)
     // Bucket base address computed from packed hash fields at +0x30.
-    ScriptObjectTypeEntry* bucket = (ScriptObjectTypeEntry*)&((Struct_141492010_unk30_el*)self->memberEntries)[(s64)(((hashWordA >> 2) & 0x3F) + ((hashWordB >> 0x14) & 0x1FF) + (hashWordC & 0x7FF) + 3 * ((hashWordB & 0x3FF) + 3 * ((hashWordB >> 0xA) & 0x3FF)) + 2 * ((hashWordA >> 8) & 0x3FF))];
+    ScriptObjectTypeEntry* bucket = (ScriptObjectTypeEntry*)&((Struct_141492010_unk30_el*)(*(uint64_t*)&self->data))[(s64)(((hashWordA >> 2) & 0x3F) + ((hashWordB >> 0x14) & 0x1FF) + (hashWordC & 0x7FF) + 3 * ((hashWordB & 0x3FF) + 3 * ((hashWordB >> 0xA) & 0x3FF)) + 2 * ((hashWordA >> 8) & 0x3FF))];
     // Entry count of the bucket, packed in the top bits of the third word.
     unsigned int high = (hashWordC >> 0xB) & 0x7F;  // src: GUESS (medium)
     ScriptObjectTypeEntry* found = 0;  // src: GUESS (high)
@@ -875,12 +874,12 @@ ScriptObjectTypeEntry* BSScript__ObjectTypeInfo::FindLinkedState(const char* key
 // sub_1414967d0  name: BSScript::ObjectTypeInfo::FindLinkedStaticFunction  // src: LE_MAP (?FindLinkedStaticFunction@ObjectTypeInfo@BSScript@@AAEPAV?$BSTSmartPointer@VIFunction@BSScript@@UBSTSmartPointerIntrusiveRefCount@@@@PBD@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 long long BSScript__ObjectTypeInfo::FindLinkedStaticFunction(const char* name /* src: GUESS (high) */) {
     SKD_FN(1414967d0);
-    Struct_141492010* self /* src: GUESS (medium) */ = (Struct_141492010*)this;
-    unsigned int packedA = self->packedLinkState;  // src: GUESS (low)
-    unsigned int packedB = self->packedVariableCounts;  // src: GUESS (low)
-    char* base = (char*)self->memberEntries;  // src: GUESS (medium)
+    BSScript__ObjectTypeInfo* self /* src: GUESS (medium) */ = (BSScript__ObjectTypeInfo*)this;
+    unsigned int packedA = self->linkedValid;  // src: GUESS (low)
+    unsigned int packedB = self->initialValueCount;  // src: GUESS (low)
+    char* base = (char*)(*(uint64_t*)&self->data);  // src: GUESS (medium)
     unsigned long long entry = (unsigned long long)((char*)ARRAY_ELEMENT(Struct_141492010_unk30_el, base, (((packedA >> 2) & 0x3F) + 3 * ((packedB & 0x3FF) + 3 * ((packedB >> 10) & 0x3FF)) + 2 * ((packedA >> 8) & 0x3FF))));  // src: GUESS (low)
-    return ((long long (*)(Struct_141492010* self, void* ptr, unsigned int idx, const char* name))BSScript_ObjectTypeInfo_BinarySearch)(self, (void*)entry, (packedB >> 0x14) & 0x1FF, name);
+    return ((long long (*)(BSScript__ObjectTypeInfo* self, void* ptr, unsigned int idx, const char* name))BSScript_ObjectTypeInfo_BinarySearch)(self, (void*)entry, (packedB >> 0x14) & 0x1FF, name);
 }
 
 // sub_141492010  name: BSScript::ObjectTypeInfo::GetVariableUserFlags  // src: FO4_PDB (?GetVariableUserFlags@ObjectTypeInfo@BSScript@@QEBAIAEBVBSFixedString@@_N@Z, best candidate within its source file (tools: small pool), confidence: medium: score 11.4, 2.3 above the next one)
@@ -888,8 +887,8 @@ long long BSScript__ObjectTypeInfo::FindLinkedStaticFunction(const char* name /*
 // sub_141492010: looks up a named entry and extracts its packed bit-field value
 unsigned int BSScript__ObjectTypeInfo::GetVariableUserFlags(const char** varName /* src: GUESS (medium) */, bool a3) {
     SKD_FN(141492010);
-    Struct_141492010* objectInfo = (Struct_141492010*)this;
-    uint32_t packedFlags = objectInfo->packedLinkState;
+    BSScript__ObjectTypeInfo* objectInfo = (BSScript__ObjectTypeInfo*)this;
+    uint32_t packedFlags = objectInfo->linkedValid;
     if ((packedFlags & 0xFC0000) == 0)
         return 0;
 
@@ -903,10 +902,10 @@ unsigned int BSScript__ObjectTypeInfo::GetVariableUserFlags(const char** varName
     if (!found)
         return 0;
 
-    uint32_t layoutWord = objectInfo->packedFunctionCounts;
-    uint32_t countWord = objectInfo->packedVariableCounts;
-    uint64_t base = objectInfo->memberEntries;
-    uint32_t f20_re = objectInfo->packedLinkState;
+    uint32_t layoutWord = objectInfo->emptyStateMemberFunctionCount;
+    uint32_t countWord = objectInfo->initialValueCount;
+    uint64_t base = (*(uint64_t*)&objectInfo->data);
+    uint32_t f20_re = objectInfo->linkedValid;
 
     uint64_t headerCount = ((uint64_t)f20_re >> 2) & 0x3F;
     uint32_t bits = (f20_re >> 18) & 0x3F;
@@ -1049,12 +1048,12 @@ bool BSScript__ObjectTypeInfo::BSScript_IsKeyBitSet(void** ctx /* src: GUESS (lo
 // sub_1414925b0: ref-counted lookup of a matching node; returns whether (bitmask & flags) is set.
 bool BSScript__ObjectTypeInfo::IsObjectFlagSet(u64* key /* src: GUESS (medium) */, u64* key2 /* src: GUESS (low) */, bool noLock /* src: GUESS (medium) */) {
     SKD_FN(1414925b0);
-    Struct_141492010* self /* src: GUESS (medium) */ = (Struct_141492010*)this;
+    BSScript__ObjectTypeInfo* self /* src: GUESS (medium) */ = (BSScript__ObjectTypeInfo*)this;
     bool result = false;  // src: GUESS (medium)
     int bit = 0;  // src: GUESS (medium)
     int mask = 0;  // src: GUESS (medium)
     RefGuard guard = {nullptr};  // src: GUESS (low)
-    int state = self->packedLinkState & 3;  // src: GUESS (medium)
+    int state = self->linkedValid & 3;  // src: GUESS (medium)
     // state 3 (or 2 when locking is allowed) takes the lookup path; state 0 scans the list directly
     if (state == 3 || (!noLock && state == 2)) {
         void** node = (void**)BSScript_ObjectTypeInfo_FindLinkedStaticFunction(self, (const char*)(*key));  // src: GUESS (medium)
@@ -1071,7 +1070,7 @@ bool BSScript__ObjectTypeInfo::IsObjectFlagSet(u64* key /* src: GUESS (medium) *
         if (noLock)
             goto done;
         volatile long* match = nullptr;  // src: GUESS (medium)
-        volatile long** cur = *(volatile long***)&self->memberEntries;  // src: GUESS (medium)
+        volatile long** cur = *(volatile long***)&(*(uint64_t*)&self->data);  // src: GUESS (medium)
         if (!cur)
             goto done;
         while (!match) {
@@ -1092,10 +1091,10 @@ bool BSScript__ObjectTypeInfo::IsObjectFlagSet(u64* key /* src: GUESS (medium) *
     }
     mask = (*(int (**)(void*))(*(char**)guard.obj + 0x60))((void*)guard.obj);  // src: GUESS (medium)
     if (mask) {
-        if ((self->packedLinkState & 3) == 3) {
+        if ((self->linkedValid & 3) == 3) {
             unsigned long long* slot = ((unsigned long long* (*)(void* a1, const char* a2))BSScript_ObjectTypeInfo_FindLinkedUserFlag)(self, (const char*)(*key2));  // src: GUESS (medium)
             if (slot)
-                bit = 1 << (int)(((unsigned long long)slot - self->memberEntries) >> 3);
+                bit = 1 << (int)(((unsigned long long)slot - (*(uint64_t*)&self->data)) >> 3);
         }
         result = (bit & mask) != 0;
     }
@@ -1108,23 +1107,23 @@ done:
 bool BSScript__ObjectTypeInfo::CheckPropertyAccess(s64* namePtr /* src: GUESS (medium) */, s64* idPtr /* src: GUESS (medium) */, s64* maskKey /* src: GUESS (medium) */, bool allowSecondary /* src: GUESS (medium) */) {
     SKD_FN(141492a40);
     BSScript__ObjectTypeInfo* hostRef /* src: GUESS (medium) */ = (BSScript__ObjectTypeInfo*)this;
-    Struct_141492010* const self_ = (Struct_141492010*)hostRef;
+    BSScript__ObjectTypeInfo* const self_ = (BSScript__ObjectTypeInfo*)hostRef;
     RefHold g;  // src: GUESS (low)
     bool result = false;  // src: GUESS (medium)
     int bitMask = 0;  // src: GUESS (medium)
     g.obj = nullptr;
     BSScript__ObjectTypeInfo* self = hostRef;  // src: GUESS (medium)
-    if ((self_->packedLinkState & 3) == 3) {
+    if ((self_->linkedValid & 3) == 3) {
         void** slot;  // src: GUESS (low)
         if (sEmptyStateNameC == *namePtr) {
-            slot = ((void** (*)(Struct_141492010* a1, long long a2))BSScript_ObjectTypeInfo_FindLinkedEmptyStateMemberFunction)(self_, *idPtr);
+            slot = ((void** (*)(BSScript__ObjectTypeInfo* a1, long long a2))BSScript_ObjectTypeInfo_FindLinkedEmptyStateMemberFunction)(self_, *idPtr);
         } else {
-            ScriptObjectTypeEntry* entry = ((ScriptObjectTypeEntry * (*)(Struct_141492010 * a1, const char* a2)) BSScript_ObjectTypeInfo_FindLinkedState)(self_, (const char*)(*namePtr));  // src: GUESS (low)
+            ScriptObjectTypeEntry* entry = ((ScriptObjectTypeEntry * (*)(BSScript__ObjectTypeInfo * a1, const char* a2)) BSScript_ObjectTypeInfo_FindLinkedState)(self_, (const char*)(*namePtr));  // src: GUESS (low)
             if (!entry)
                 goto done;
             unsigned packed = entry->key;  // src: GUESS (low)
             Opaque_141492a40_bucket* bucket = (Opaque_141492a40_bucket*)(((char*)entry) + (packed >> 9));  // src: GUESS (low)
-            slot = ((void** (*)(Struct_141492010* a1, void* a2, unsigned a3, long long a4))BSScript_ObjectTypeInfo_BinarySearch)(self_, bucket, packed & 0x1ff, *idPtr);
+            slot = ((void** (*)(BSScript__ObjectTypeInfo* a1, void* a2, unsigned a3, long long a4))BSScript_ObjectTypeInfo_BinarySearch)(self_, bucket, packed & 0x1ff, *idPtr);
         }
         if (slot) {
             char* target = (char*)*slot;  // src: GUESS (medium)
@@ -1134,11 +1133,11 @@ bool BSScript__ObjectTypeInfo::CheckPropertyAccess(s64* namePtr /* src: GUESS (m
                 g.obj = target;
                 int flagBits = (*(int (**)(void*))(*(char**)target + 0x60))(target);  // src: GUESS (low)
                 if (flagBits) {
-                    unsigned access = self_->packedLinkState & 3;  // src: GUESS (low)
+                    unsigned access = self_->linkedValid & 3;  // src: GUESS (low)
                     if (access == 3 || (!allowSecondary && access == 2)) {
-                        long long index = ((long long (*)(Struct_141492010* a1, long long a2))BSScript_ObjectTypeInfo_FindLinkedUserFlag)(self_, *maskKey);  // src: GUESS (low)
+                        long long index = ((long long (*)(BSScript__ObjectTypeInfo* a1, long long a2))BSScript_ObjectTypeInfo_FindLinkedUserFlag)(self_, *maskKey);  // src: GUESS (low)
                         if (index)
-                            bitMask = 1 << (int)((index - *(long long*)&self_->memberEntries) >> 3);
+                            bitMask = 1 << (int)((index - *(long long*)&(*(uint64_t*)&self_->data)) >> 3);
                     }
                     result = (bitMask & flagBits) != 0;
                 }
@@ -1354,10 +1353,10 @@ const char* BSScript__ObjectTypeInfo::FindLinkedProperty(const char* name /* src
 // sub_1414968b0: binary search over a bucketed name table (16-byte entries, key via _stricmp); returns entry ptr or 0.
 __int64 BSScript__ObjectTypeInfo::FindEntryByName(const char* name /* src: GUESS (medium) */) {
     SKD_FN(1414968b0);
-    Struct_141492010* self /* src: GUESS (medium) */ = (Struct_141492010*)this;
+    BSScript__ObjectTypeInfo* self /* src: GUESS (medium) */ = (BSScript__ObjectTypeInfo*)this;
     __int64 result = 0;  // src: GUESS (medium) entry pointer, 0 if not found
-    unsigned int hdr = self->packedLinkState;  // src: GUESS (medium) packed bucket/count header
-    __int64 bucket = self->memberEntries + 8 * ((hdr >> 2) & 0x3F);  // src: GUESS (medium) bucket base
+    unsigned int hdr = self->linkedValid;  // src: GUESS (medium) packed bucket/count header
+    __int64 bucket = (*(uint64_t*)&self->data) + 8 * ((hdr >> 2) & 0x3F);  // src: GUESS (medium) bucket base
     unsigned int hi = (hdr >> 8) & 0x3FF;  // src: GUESS (medium) entry count in bucket
     if (hi) {
         unsigned int lo = 0;  // src: GUESS (high) binary search lower bound

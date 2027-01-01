@@ -6,14 +6,10 @@
 extern "C" void* DAT_143244ca0;
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_14179c9e0() {
-    try {
-        NiRefObject* mountRef = (NiRefObject*)g_Actor_MountHorse_pNiRefObject;
-        if (mountRef) {
-            if (_InterlockedExchangeAdd((volatile long*)&mountRef->_refCount, -1) == 1)
-                mountRef->DeleteThis();
-        }
-    } catch (...) {
-        throw;
+extern "C" void sub_14179c9e0() noexcept {
+    NiRefObject* mountRef = (NiRefObject*)g_Actor_MountHorse_pNiRefObject;
+    if (mountRef) {
+        if (_InterlockedExchangeAdd((volatile long*)&mountRef->_refCount, -1) == 1)
+            mountRef->DeleteThis();
     }
 }

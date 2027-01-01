@@ -11,9 +11,5 @@ extern "C" void BSScript_Internal_ReadableTypeTable_ReleaseType(void* p);  // 14
 void StackPointerHolder::dtor() {
     SKD_FN(1414ae520);
     StackPointerHolder* slot /* src: GUESS (low) */ = this;
-    try {
-        BSScript_Internal_ReadableTypeTable_ReleaseType(slot->unk00);
-    } catch (...) {
-        throw;
-    }
+    BSScript_Internal_ReadableTypeTable_ReleaseType(slot->unk00);
 }

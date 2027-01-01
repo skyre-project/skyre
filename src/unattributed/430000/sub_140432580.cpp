@@ -9,22 +9,18 @@ extern "C" void* DAT_14219e5e0;
 extern "C" unsigned int DAT_1420b0778;
 extern "C" unsigned int DAT_14369a278;
 
-extern "C" Struct_140376100* sub_140432580(Struct_140376100* self /* src: GUESS (high) */) {
-    try {
-        BSFaceGenManager_pInstance = self;
-        self->unk08 = 1;
-        self->unk10 = 0;
-        sub_140435e40((char*)&self->unk18[0]);  // src: GUESS (low)
-        self->unk58 = 1;
-        self->unk5C = 0;
-        self->unk60 = 0;
-        // TLS slot at +0x768 of the per-thread block is read and written back unchanged
-        unsigned int* tlsSlot = &tls_memContext;  // src: GUESS (medium)
-        unsigned int tlsValue = *tlsSlot;  // src: GUESS (medium)
-        self->unk04 = uiNumActorsAllowedToMorph_FaceGen;
-        *tlsSlot = tlsValue;
-        return self;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+extern "C" Struct_140376100* sub_140432580(Struct_140376100* self /* src: GUESS (high) */) throw(...) {
+    BSFaceGenManager_pInstance = self;
+    self->unk08 = 1;
+    self->unk10 = 0;
+    sub_140435e40((char*)&self->unk18[0]);  // src: GUESS (low)
+    self->unk58 = 1;
+    self->unk5C = 0;
+    self->unk60 = 0;
+    // TLS slot at +0x768 of the per-thread block is read and written back unchanged
+    unsigned int* tlsSlot = &tls_memContext;  // src: GUESS (medium)
+    unsigned int tlsValue = *tlsSlot;  // src: GUESS (medium)
+    self->unk04 = uiNumActorsAllowedToMorph_FaceGen;
+    *tlsSlot = tlsValue;
+    return self;  // src: GUESS (low)
 }

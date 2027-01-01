@@ -45,69 +45,65 @@ extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
 
 extern "C" char DAT_141b58020[];
 
-extern "C" char* sub_14093b590(Struct_14093b590_self* self /* src: GUESS (high) */) {
-    try {
-        self->buffer = 0;
-        *(unsigned*)&self->length = 0;
-        self->unk10 = 0;
-        self->unk18 = 0;
-        self->unk20 = 0;
-        Struct_14093b590_subObj* subObj = (Struct_14093b590_subObj*)&self->entryArray;  // src: GUESS (medium) (first embedded sub-object)
-        BSTArrayHeapAllocator_ctor(subObj);
-        BSTArrayBase_ctor(&subObj->count);
-        self->unk40 = 0;
-        self->unk48 = 0;
-        self->unk50 = 0;
-        self->unk58 = 0;
-        unsigned copyLen = 0;  // src: GUESS (low) (0 or -1 on alloc failure, used as copy length)
-        char* oldBuf = self->buffer;  // src: GUESS (high) (freed at end if replaced)
-        unsigned capacity = self->capacity;  // src: GUESS (medium)
-        char* curBuf = self->buffer;  // src: GUESS (medium)
-        unsigned allocSize = 0x101;  // src: GUESS (medium)
-        // Capacity below 0x101: allocate a fresh 0x101-byte buffer for the string.
-        if ((unsigned short)capacity < 0x101) {
-            void* newBuf = MemoryManager::Instance().Allocate(0x101, 0, 0);  // src: GUESS (high) (fixed 0x101-byte alloc)
-            *(void**)&self->buffer = newBuf;
-            capacity = newBuf != 0 ? 0x101 : 0;
-            self->capacity = capacity;
-            if (capacity < 0x101)
-                allocSize = newBuf != 0 ? 0x101 : 0;
-            curBuf = self->buffer;
-            if (!allocSize)
-                copyLen = 0xFFFFFFFF;
+extern "C" char* sub_14093b590(Struct_14093b590_self* self /* src: GUESS (high) */) throw(...) {
+    self->buffer = 0;
+    *(unsigned*)&self->length = 0;
+    self->unk10 = 0;
+    self->unk18 = 0;
+    self->unk20 = 0;
+    Struct_14093b590_subObj* subObj = (Struct_14093b590_subObj*)&self->entryArray;  // src: GUESS (medium) (first embedded sub-object)
+    BSTArrayHeapAllocator_ctor(subObj);
+    BSTArrayBase_ctor(&subObj->count);
+    self->unk40 = 0;
+    self->unk48 = 0;
+    self->unk50 = 0;
+    self->unk58 = 0;
+    unsigned copyLen = 0;  // src: GUESS (low) (0 or -1 on alloc failure, used as copy length)
+    char* oldBuf = self->buffer;  // src: GUESS (high) (freed at end if replaced)
+    unsigned capacity = self->capacity;  // src: GUESS (medium)
+    char* curBuf = self->buffer;  // src: GUESS (medium)
+    unsigned allocSize = 0x101;  // src: GUESS (medium)
+    // Capacity below 0x101: allocate a fresh 0x101-byte buffer for the string.
+    if ((unsigned short)capacity < 0x101) {
+        void* newBuf = MemoryManager::Instance().Allocate(0x101, 0, 0);  // src: GUESS (high) (fixed 0x101-byte alloc)
+        *(void**)&self->buffer = newBuf;
+        capacity = newBuf != 0 ? 0x101 : 0;
+        self->capacity = capacity;
+        if (capacity < 0x101)
+            allocSize = newBuf != 0 ? 0x101 : 0;
+        curBuf = self->buffer;
+        if (!allocSize)
+            copyLen = 0xFFFFFFFF;
+    }
+    if (curBuf) {
+        if (!(unsigned short)capacity) {
+            self->length = 0;
+            goto L20;
         }
-        if (curBuf) {
-            if (!(unsigned short)capacity) {
-                self->length = 0;
-                goto L20;
+        bool sameAddr = curBuf == str_Empty_19;  // src: GUESS (low)
+        if (curBuf > str_Empty_19) {
+            if (curBuf <= str_Empty_19 + copyLen) {
+                crt_memmove_s_0c1d0(curBuf, (unsigned short)capacity, str_Empty_19, copyLen);
+                goto L16;
             }
-            bool sameAddr = curBuf == str_Empty_19;  // src: GUESS (low)
-            if (curBuf > str_Empty_19) {
-                if (curBuf <= str_Empty_19 + copyLen) {
-                    crt_memmove_s_0c1d0(curBuf, (unsigned short)capacity, str_Empty_19, copyLen);
-                    goto L16;
-                }
-                sameAddr = curBuf == str_Empty_19;
-            }
-            if (!sameAddr)
-                crt_memcpy_s_0c240(curBuf, (unsigned short)capacity, str_Empty_19, copyLen);
-        L16:
-            (*(char*)self == 0 ? (void)0 : (void)0);
-            ((char*)self->buffer)[copyLen] = 0;
-            {
-                unsigned short len = 0xFFFF;  // src: GUESS (medium) (length clamped to 16 bits)
-                if (copyLen <= 0xFFFF)
-                    len = copyLen;
-                self->length = len;
-            }
-        L20:
-            if (oldBuf != self->buffer && oldBuf) {
-                MemoryManager::Instance().Deallocate(oldBuf, 0);
-            }
-            return (char*)self;  // src: GUESS (low)
+            sameAddr = curBuf == str_Empty_19;
+        }
+        if (!sameAddr)
+            crt_memcpy_s_0c240(curBuf, (unsigned short)capacity, str_Empty_19, copyLen);
+    L16:
+        (*(char*)self == 0 ? (void)0 : (void)0);
+        ((char*)self->buffer)[copyLen] = 0;
+        {
+            unsigned short len = 0xFFFF;  // src: GUESS (medium) (length clamped to 16 bits)
+            if (copyLen <= 0xFFFF)
+                len = copyLen;
+            self->length = len;
+        }
+    L20:
+        if (oldBuf != self->buffer && oldBuf) {
+            MemoryManager::Instance().Deallocate(oldBuf, 0);
         }
         return (char*)self;  // src: GUESS (low)
-    } catch (...) {
-        throw;
     }
+    return (char*)self;  // src: GUESS (low)
 }

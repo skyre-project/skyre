@@ -2,12 +2,13 @@
 // Layout: types/Actor.h
 // Part 10: methods whose helper headers / declarations cannot share a translation unit with Actor.cpp.
 #include "mem_context.h"
+#include "types/PackageTarget.h"
 #include "types/_enums.h"
 #include "types/Sky.h"
 #include "types/ActorValueOwner.h"
 #include "types/TESObjectREFR.h"
 #include "types/Actor.h"
-#include "types/Struct_14068fb70.h"
+#include "types/Crime.h"
 #include "types/NiRefObject.h"
 #include "types/BGSStoryEventManager.h"
 #include "types/BGSLocation.h"
@@ -30,7 +31,7 @@
 #include "task_msg_ref28_spin_guard.h"
 #include <math.h>
 #include <windows.h>
-#include "types/Struct_14067f1d0.h"
+#include "types/BGSBodyPart.h"
 #include "types/BGSBodyPartData.h"
 #include "types/NiAVObject.h"
 #include "types/BSFaceGenAnimationData.h"
@@ -1046,7 +1047,7 @@ void Actor::AttackAlarm(Actor* victim /* the attacker */, char isMinorCrime /* s
         isReported = true;
         Actor_AddCrimeTrackingFactionCrimeGold(self, (char*)crime);
         if (IsPlayer(attacker)) AccusePlayer(this, crime);
-        if (crime->faction) this->currentProcess->CallforHelp(this, (Struct_14068fb70*)crime);
+        if (crime->faction) this->currentProcess->CallforHelp(this, (Crime*)crime);
     }
 
     const unsigned int kUnk100000 = 1 << 20;  // of the base object's flags
@@ -1558,8 +1559,8 @@ void Actor::UpdateHeadTrackAngles() {
         }
     }
 
-    Struct_14067f1d0* boneName1 = (Struct_14067f1d0*)boneTable->GetBodyPart(1u);  // src: GUESS (medium)
-    Struct_14067f1d0* boneName2 = (Struct_14067f1d0*)boneTable->GetBodyPart(2u);  // src: GUESS (medium)
+    BGSBodyPart* boneName1 = (BGSBodyPart*)boneTable->GetBodyPart(1u);  // src: GUESS (medium)
+    BGSBodyPart* boneName2 = (BGSBodyPart*)boneTable->GetBodyPart(2u);  // src: GUESS (medium)
     if (boneName1 && boneName1->nodeName && boneName2 && boneName2->nodeName) {
         NiAVObject* rootNode1 = this->Get3D2();  // src: GUESS (low)
         NiPtr node1((RefNode*)BSUtilities_GetObjectByName((Obj*)rootNode1, boneName1, true));  // src: GUESS (low)
@@ -1983,7 +1984,7 @@ void Actor::InitiateStealWarning() {
         pkg->SetPackageLocation((PackageLocation*)guard11.data);  // src: GUESS (low)
 
         Guard12 guard12;  // src: GUESS (low)
-        pkg->SetPackageTarget((Struct_1404a5840*)guard12.data);  // src: GUESS (low)
+        pkg->SetPackageTarget((PackageTarget*)guard12.data);  // src: GUESS (low)
 
         pkg->procedureType = 0x28;
         PackageTarget_SetTargType((char*)pkg->packTarg, 0);
@@ -2133,7 +2134,7 @@ void Actor::InitiateFindWeaponorArrow(bool useAltFlag /* src: GUESS (low) */, un
     pkg->SetPackageLocation((PackageLocation*)scratch11.buf);
 
     Obj12 scratch12;  // src: GUESS (low)
-    pkg->SetPackageTarget((Struct_1404a5840*)scratch12.buf);
+    pkg->SetPackageTarget((PackageTarget*)scratch12.buf);
 
     pkg->procedureType = 3;
     PackageTarget_SetTargType((char*)pkg->packTarg, 2);

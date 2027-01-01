@@ -23,16 +23,12 @@ struct Struct_1404df690_fn {
     void* vtbl;                         // 00
     clib::BSScrapArray<void>* owner;    // 08
 };
-extern "C" bool sub_1404df690(clib::BSScrapArray<void>* self /* src: GUESS (medium) */, unsigned index /* src: GUESS (medium) */, Struct_1404df690_elem* elem /* src: GUESS (medium) */) {
-    try {
-        Struct_1404df690_fn alloc;  // src: GUESS (medium) allocator vtable + owner pair
-        alloc.vtbl = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-        alloc.owner = self;
-        bool ok = BSTArrayBase_InsertUninitialized(&self->size, &alloc, self->data, self->capacity, index, 8);  // src: GUESS (medium) call result is the success flag
-        if (ok)
-            ((void**)self->data)[index] = elem->unk00;
-        return ok;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+extern "C" bool sub_1404df690(clib::BSScrapArray<void>* self /* src: GUESS (medium) */, unsigned index /* src: GUESS (medium) */, Struct_1404df690_elem* elem /* src: GUESS (medium) */) throw(...) {
+    Struct_1404df690_fn alloc;  // src: GUESS (medium) allocator vtable + owner pair
+    alloc.vtbl = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
+    alloc.owner = self;
+    bool ok = BSTArrayBase_InsertUninitialized(&self->size, &alloc, self->data, self->capacity, index, 8);  // src: GUESS (medium) call result is the success flag
+    if (ok)
+        ((void**)self->data)[index] = elem->unk00;
+    return ok;  // src: GUESS (low)
 }

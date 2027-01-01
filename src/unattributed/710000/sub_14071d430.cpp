@@ -6,7 +6,7 @@
 struct IAllocatorFunctor;
 
 extern "C" char DAT_141835d38[];
-extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size /* src: GUESS (medium) */, void* alloc /* src: GUESS (medium) */, unsigned int cap /* src: GUESS (medium) */, unsigned int arg /* src: GUESS (low) */);  // 140ce0a20
+extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size /* src: GUESS (medium) */, void* alloc /* src: GUESS (medium) */, unsigned int cap /* src: GUESS (medium) */, unsigned int arg /* src: GUESS (low) */) throw(...);  // 140ce0a20
 
 namespace {
 struct AllocFn {
@@ -17,12 +17,8 @@ struct AllocFn {
 };
 }
 
-extern "C" unsigned sub_14071d430(unsigned* arr /* src: GUESS (medium) */) {
+extern "C" unsigned sub_14071d430(unsigned* arr /* src: GUESS (medium) */) noexcept {
     AllocFn f(arr);  // src: GUESS (medium) allocator functor wrapping the array header
     unsigned cap = *arr & 0x7FFFFFFFu;  // src: GUESS (medium) low 31 bits = capacity, top bit = flag
-    try {
-        return BSTArrayBase_AddUninitialized(arr + 4, &f, cap, 4);
-    } catch (...) {
-        throw;
-    }
+    return BSTArrayBase_AddUninitialized(arr + 4, &f, cap, 4);
 }

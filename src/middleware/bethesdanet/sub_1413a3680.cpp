@@ -48,58 +48,56 @@ struct SmallBuf {
 };
 }
 
-extern "C" long long* sub_1413a3680(long long* self /* src: GUESS (medium) */, long long* session /* src: GUESS (low) */, long long creditAmount /* src: GUESS (medium) */, const char* text /* src: GUESS (medium) */, char* globalFlag /* src: GUESS (medium) */, long long* source /* src: GUESS (medium) */) {
-    try {
-        bnet_Request_ctor_d39a0(self, 0x13, str_walletServerlessDebit, 1, 0, 0);
-        *self = (long long)bnet_Wallet_ServerlessRequest_Base_vftable;
-        void* w = self + 0x43f7;
-        JsonWriter_ctor_ffec0(w);
-        self[0x4605] = source[0];
-        self[0x4606] = source[1];
-        source[0] = 0;
-        source[1] = 0;
-        self[0x4607] = 0;
-        bnet_Request_AddAgentHeader_a2e00(self);
-        const void* accept = wstr_ApplicationJson;
-        bnet_Request_AddHeader_49740(self, wstr_Accept, &accept);
-        *self = (long long)DAT_141b02120;
-        bnet_Request_AddStandardHeaders(self);
-        long long sp[2] = {0, 0};
-        Ctrl* c = (Ctrl*)session[1];
-        if (c) {
-            _InterlockedIncrement((volatile long*)&c->use);
-            c = (Ctrl*)session[1];
+extern "C" long long* sub_1413a3680(long long* self /* src: GUESS (medium) */, long long* session /* src: GUESS (low) */, long long creditAmount /* src: GUESS (medium) */, const char* text /* src: GUESS (medium) */, char* globalFlag /* src: GUESS (medium) */, long long* source /* src: GUESS (medium) */) throw(...) {
+    bnet_Request_ctor_d39a0(self, 0x13, str_walletServerlessDebit, 1, 0, 0);
+    *self = (long long)bnet_Wallet_ServerlessRequest_Base_vftable;
+    void* w = self + 0x43f7;
+    JsonWriter_ctor_ffec0(w);
+    self[0x4605] = source[0];
+    self[0x4606] = source[1];
+    source[0] = 0;
+    source[1] = 0;
+    self[0x4607] = 0;
+    bnet_Request_AddAgentHeader_a2e00(self);
+    const void* accept = wstr_ApplicationJson;
+    bnet_Request_AddHeader_49740(self, wstr_Accept, &accept);
+    *self = (long long)DAT_141b02120;
+    bnet_Request_AddStandardHeaders(self);
+    long long sp[2] = {0, 0};
+    Ctrl* c = (Ctrl*)session[1];
+    if (c) {
+        _InterlockedIncrement((volatile long*)&c->use);
+        c = (Ctrl*)session[1];
+    }
+    sp[0] = session[0];
+    sp[1] = (long long)c;
+    bnet_Request_AddSessionToken(self, sp, 0);
+    sub_1413d4070(self);
+    bnet_Request_AddHeader_d4050(self, str_ApplicationJson);
+    JsonWriter_BeginObject(w);
+    JsonWriter_BeginMember(w);
+    JsonWriter_WriteKey(w, str_currencyExternalId);
+    SmallBuf tmp;
+    long long* s = JsonText_FromString(&tmp, text);
+    const void* sv = (const void*)s[0];
+    if (s[2] == s[0])
+        sv = s + 4;
+    FixedString_Append_8b8d0(w, sv);
+    if (tmp.data && g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
+        g_bnet_ModDetails_dtor_ptr(tmp.data);
+    JsonWriter_WriteNumberMember(w, str_amount, creditAmount);
+    if (globalFlag[1])
+        JsonWriter_WriteKeyAndText(w, str_globalWallet, globalFlag[0] ? str_true : str_false);
+    JsonWriter_EndObject(w);
+    Ctrl* cb = (Ctrl*)session[1];
+    if (cb) {
+        if (_InterlockedExchangeAdd((volatile long*)&cb->use, -1) == 1) {
+            ((void (*)(void*))cb->vt[0])(cb);
+            if (_InterlockedExchangeAdd((volatile long*)&cb->weak, -1) == 1)
+                ((void (*)(void*))cb->vt[1])(cb);
         }
-        sp[0] = session[0];
-        sp[1] = (long long)c;
-        bnet_Request_AddSessionToken(self, sp, 0);
-        sub_1413d4070(self);
-        bnet_Request_AddHeader_d4050(self, str_ApplicationJson);
-        JsonWriter_BeginObject(w);
-        JsonWriter_BeginMember(w);
-        JsonWriter_WriteKey(w, str_currencyExternalId);
-        SmallBuf tmp;
-        long long* s = JsonText_FromString(&tmp, text);
-        const void* sv = (const void*)s[0];
-        if (s[2] == s[0])
-            sv = s + 4;
-        FixedString_Append_8b8d0(w, sv);
-        if (tmp.data && g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
-            g_bnet_ModDetails_dtor_ptr(tmp.data);
-        JsonWriter_WriteNumberMember(w, str_amount, creditAmount);
-        if (globalFlag[1])
-            JsonWriter_WriteKeyAndText(w, str_globalWallet, globalFlag[0] ? str_true : str_false);
-        JsonWriter_EndObject(w);
-        Ctrl* cb = (Ctrl*)session[1];
-        if (cb) {
-            if (_InterlockedExchangeAdd((volatile long*)&cb->use, -1) == 1) {
-                ((void (*)(void*))cb->vt[0])(cb);
-                if (_InterlockedExchangeAdd((volatile long*)&cb->weak, -1) == 1)
-                    ((void (*)(void*))cb->vt[1])(cb);
-            }
-        }
-        if (globalFlag[1])
-            globalFlag[1] = 0;
-        return self;
-    } catch (...) { throw; }
+    }
+    if (globalFlag[1])
+        globalFlag[1] = 0;
+    return self;
 }

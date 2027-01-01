@@ -16,7 +16,7 @@
 #include "types/BSXAudio2GameSound.h"
 #include "types/AudioLoadForPlaybackTask.h"
 #include "types/BSResource__ID.h"
-#include "types/Struct_140ccdc90.h"
+#include "types/BSSoundMessage.h"
 #include "types/QueuedFile.h"
 #include "types/QueuedReference.h"
 #include "field_vcall_ref_extra_handle.h"
@@ -28,7 +28,7 @@
 #include "global_names.h"  // global names
 #include "types/BSFadeNode.h"
 #include "skd_ints.h"
-#include "types/Struct_140cd50a0.h"
+#include "types/SoundMessageStack.h"
 #include "types/Struct_140cd0040.h"
 namespace {
 struct Struct_BSAudioManager_p6_table {
@@ -120,15 +120,6 @@ static_assert(sizeof(Struct_140ccdc90_ref) == 0xC, "Struct_140ccdc90_ref layout"
 }
 
 namespace {
-// Struct_140ccdc90_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140ccdc90_this {
-    unsigned char _pad_0[0x110];
-    unsigned char unk110[0x8];  // 110  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140ccdc90_this) == 0x118, "Struct_140ccdc90_this layout");
-}
-
-namespace {
 // Struct_140ccdc90_thr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ccdc90_thr {
     unsigned char _pad_0[0x50];
@@ -193,7 +184,7 @@ extern "C" bool BSGameSound_IsInCategory(char* sound, char* parentCategory);  //
 extern "C" void AppendNodeToList_d4e30(char** list, char* msg);  // 140cd4e30
 extern "C" void AppendNodeToTailList(char** list, char* msg);  // 140cd4da0
 extern "C" void BSAudioManager_QueueMessage(char* msg);  // 140cd3120
-extern "C" Struct_140ccdc90* BSSoundMessage_assign(Struct_140ccdc90* msg, void* tmpl);  // 140cd28f0
+extern "C" BSSoundMessage* BSSoundMessage_assign(BSSoundMessage* msg, void* tmpl);  // 140cd28f0
 extern "C" long long BSAudioManager_StopAllSounds(char* map, void* out);  // 140cd14b0
 extern "C" void BSAudioManager_FadeTo(char* self, int id, unsigned short a, unsigned short b, unsigned c);  // 140ccb9a0
 extern "C" void BSAudioManager_ComposeMessage_cd150(BSAudioManager* self, unsigned type, unsigned id, unsigned arg, char* sound);  // 140ccd150
@@ -202,7 +193,7 @@ extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 1401
 extern "C" QueuedFile* QueuedFile_ctor(QueuedFile* self, unsigned char prio, QueuedReference* arg);  // 140fc7900
 extern "C" void BSTScatterTable_Insert_d1b40(char* map, unsigned* key, char** value, void* out);  // 140cd1b40
 extern "C" BSResource__ID* BSResource_ID_ctor(void* self, const void* arg);  // 140ed3e80
-extern "C" void BSAudioManager_HandleRegisterMovingSound(char* self, Struct_140ccdc90* msg);  // 140ccf8c0
+extern "C" void BSAudioManager_HandleRegisterMovingSound(char* self, BSSoundMessage* msg);  // 140ccf8c0
 extern "C" long long BSAudioManager_HandleUnRegisterMovingSound(BSAudioManager* self, unsigned long long id);  // 140ccfb00
 extern "C" void sub_140cd1570(char* map, void* pair);
 extern "C" void SoundMessageStack_Push(char* pool, void* slot);  // 140cd50a0
@@ -212,7 +203,7 @@ extern "C" void ApplyResolutionToGameSound(char* sound, char* desc);  // 140cd2e
 extern "C" void sub_140cd2840(char* desc);
 extern "C" unsigned char HashTable_Find_d31a0(clib::BSTScatterTable* map, unsigned* key, char** out);  // 140cd31a0
 extern "C" char* BSAudioManager_AllocMessage(char* self, char* src);  // 140ccfe00
-extern "C" void BSAudioManager_FreeMessage(char* self, Struct_140ccdc90* msg);  // 140ccff00
+extern "C" void BSAudioManager_FreeMessage(char* self, BSSoundMessage* msg);  // 140ccff00
 namespace {
 typedef unsigned char (*BoolFn)(void*);
 typedef unsigned char (*BoolFnP)(void*, void*);
@@ -442,7 +433,7 @@ void BSAudioManager::ComposeMessage(int kind, int a, int b, void* payload /* src
 // bits 0x100 and 0x800) gets the message parked on its own pending list (+0x30) and the result is 1 (keep the
 // message). Returns 0 = message done (caller frees it), 1 = message kept, 2 = thread pause (type 0x27).
 // Type 1 is the backend init handshake: vfunc 1 of the audio backend singleton, then release the caller's semaphore.
-unsigned BSAudioManager::ProcessMessage(Struct_140ccdc90* msg) {
+unsigned BSAudioManager::ProcessMessage(BSSoundMessage* msg) {
     SKD_FN(140ccdc90);
     unsigned oldTag = tls_memContext;
     tls_memContext = MC_AUDIO_SYSTEM;
@@ -454,7 +445,7 @@ unsigned BSAudioManager::ProcessMessage(Struct_140ccdc90* msg) {
 
     switch (U32((char*)msg, 0)) {
     case 1:  // backend init handshake
-        if (((BoolFnP)((const BSXAudio2Audio_vtbl*)(VT(tPlatformInstanceS)))->Init)(tPlatformInstanceS, ((Struct_140ccdc90_this*)this)->unk110))  // class: GUESS (confidence: medium) (read, not recorded)
+        if (((BoolFnP)((const BSXAudio2Audio_vtbl*)(VT(tPlatformInstanceS)))->Init)(tPlatformInstanceS, this->initSettings.wnd))  // class: GUESS (confidence: medium) (read, not recorded)
             *(unsigned*)&this->flags |= 2;
         else
             *(unsigned*)&this->flags |= 4;
@@ -1041,7 +1032,7 @@ unsigned BSAudioManager::ProcessMessage(Struct_140ccdc90* msg) {
             char* end = End((char*)this);
             while (it != end) {
                 if (tManagerInstanceS && arg && msg && BSGameSound_IsInCategory(((Struct_140ccdc90_ents*)it)->sound, arg)) {
-                    Struct_140ccdc90* m = (Struct_140ccdc90*)BSAudioManager_AllocMessage(tManagerInstanceS, (char*)msg);
+                    BSSoundMessage* m = (BSSoundMessage*)BSAudioManager_AllocMessage(tManagerInstanceS, (char*)msg);
                     *(unsigned*)&m->soundId = U32(it, 0);
                     if (((BSAudioManager*)tManagerInstanceS)->ProcessMessage(m) != 1)
                         BSAudioManager_FreeMessage(tManagerInstanceS, m);
@@ -1074,7 +1065,7 @@ unsigned* BSAudioManager::AllocMessage(unsigned* src /* src: GUESS (medium) */) 
         node[0] = src[0];
         node[1] = src[1];
         node[2] = src[2];
-        ((Struct_140ccdc90*)node)->payload = ((Struct_140ccdc90*)src)->payload;  // src: GUESS (confidence: low) (read off the code: src -> Struct_140ccdc90)
+        ((BSSoundMessage*)node)->payload = ((BSSoundMessage*)src)->payload;  // src: GUESS (confidence: low) (read off the code: src -> BSSoundMessage)
         BSSoundMessage_SetSPData(node, src + 6);  // src: GUESS (low)
         node[8] = src[8];
         node[9] = src[9];

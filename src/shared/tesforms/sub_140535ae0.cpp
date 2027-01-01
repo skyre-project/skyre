@@ -17,16 +17,12 @@ struct AllocFunctor {
 };
 }
 
-extern "C" bool sub_140535ae0(clib::BSTArray<void>* arr /* src: GUESS (medium) */, unsigned index /* src: GUESS (medium) */, u64* elem /* src: GUESS (medium) */) {
-    try {
-        AllocFunctor allocator;  // src: GUESS (medium)
-        allocator.vt = (void**)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        allocator.arr = (char*)arr;
-        bool inserted = BSTArrayBase_InsertUninitialized(&arr->size, &allocator, arr->data, arr->capacity, index, 8);  // src: GUESS (low)
-        if (inserted)  // element is stored only when the slot was allocated
-            ((unsigned long long*)arr->data)[index] = *elem;
-        return inserted;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+extern "C" bool sub_140535ae0(clib::BSTArray<void>* arr /* src: GUESS (medium) */, unsigned index /* src: GUESS (medium) */, u64* elem /* src: GUESS (medium) */) throw(...) {
+    AllocFunctor allocator;  // src: GUESS (medium)
+    allocator.vt = (void**)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+    allocator.arr = (char*)arr;
+    bool inserted = BSTArrayBase_InsertUninitialized(&arr->size, &allocator, arr->data, arr->capacity, index, 8);  // src: GUESS (low)
+    if (inserted)  // element is stored only when the slot was allocated
+        ((unsigned long long*)arr->data)[index] = *elem;
+    return inserted;  // src: GUESS (low)
 }

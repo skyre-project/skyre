@@ -7,14 +7,10 @@ extern "C" int DAT_1420cc970;
 extern "C" long long DAT_1420cc978;
 extern "C" int DAT_1420cc998;
 
-extern "C" void sub_1417b0fc0() {
-  try {
+extern "C" void sub_1417b0fc0() throw(...) {
     if (g_BSXAudio2_data < 0 || DAT_1420cc978 != 0) {
-      BSTSmallArrayHeapAllocatorCore_Deallocate(&g_BSXAudio2_data);
-      DAT_1420cc998 = 0;
+  BSTSmallArrayHeapAllocatorCore_Deallocate(&g_BSXAudio2_data);
+  DAT_1420cc998 = 0;
     }
     BSTArrayBase_dtor_e0ca0();
-  } catch (...) {
-    throw;
-  }
 }

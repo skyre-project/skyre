@@ -33,15 +33,11 @@ bool BGSProjectile::DecideIsTracer() {
     Struct_140266500_threadData* threadData = (Struct_140266500_threadData*)((char**)tlsBlock)[(unsigned long long)g_tls_index];  // src: GUESS (low)
     int threadCounter = threadData->threadCounter;  // src: GUESS (low)
     if (ImageSpaceEffectTemporalAA_Render_guard > threadCounter) {
-        try {
-            crt_Init_thread_header(&ImageSpaceEffectTemporalAA_Render_guard);
-            if (ImageSpaceEffectTemporalAA_Render_guard == -1) {
-                MersenneTwister_ctor(g_MersenneTwister);
-                crt_atexit(dtor_14173f640);
-                crt_Init_thread_footer(&ImageSpaceEffectTemporalAA_Render_guard);
-            }
-        } catch (...) {
-            throw;
+        crt_Init_thread_header(&ImageSpaceEffectTemporalAA_Render_guard);
+        if (ImageSpaceEffectTemporalAA_Render_guard == -1) {
+            MersenneTwister_ctor(g_MersenneTwister);
+            crt_atexit(dtor_14173f640);
+            crt_Init_thread_footer(&ImageSpaceEffectTemporalAA_Render_guard);
         }
     }
     return BSRandom_UnsignedInt(g_MersenneTwister, 0xFFFFFFFFu) % 100u < threshold;

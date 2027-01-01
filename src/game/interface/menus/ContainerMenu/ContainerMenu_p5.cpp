@@ -15,16 +15,6 @@ struct Struct_140911ac0_argList {
 };
 static_assert(sizeof(Struct_140911ac0_argList) == 0x18, "Struct_140911ac0_argList layout");
 }
-namespace {
-// Struct_140911ac0_args: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140911ac0_args {
-    unsigned char _pad_0[0x18];
-    unsigned long long argList;  // 18  src: GUESS (low)
-    unsigned char _pad_20[0x8];
-    unsigned long long args;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140911ac0_args) == 0x30, "Struct_140911ac0_args layout");
-}
 struct Provider;
 extern "C" void* GFxValue_ctor_75550(void* self);
 extern "C" unsigned GFxValue_Release(char* self);
@@ -270,9 +260,9 @@ struct RefRelease {
 // sub_140911ac0: Scaleform callback handler for ToggleMenuFade
 void ContainerMenu::ZoomItemModel() {
     SKD_FN(140911ac0);
-    Struct_140911ac0_args* args /* src: GUESS (low) */ = (Struct_140911ac0_args*)this;
-    Struct_140911ac0_argList* argList = (Struct_140911ac0_argList*)args->argList;  // src: GUESS (low)
-    double direction = *reinterpret_cast<double*>((uintptr_t)args->args + 0x10);  // src: GUESS (medium)
+    ContainerMenu* args /* src: GUESS (low) */ = (ContainerMenu*)this;
+    Struct_140911ac0_argList* argList = (Struct_140911ac0_argList*)(*(unsigned long long*)&args->depthPriority);  // src: GUESS (low)
+    double direction = *reinterpret_cast<double*>((uintptr_t)(*(unsigned long long*)&args->fxDelegate) + 0x10);  // src: GUESS (medium)
     GFxValue val(direction);  // src: GUESS (medium)
 
     if ((val == GFxValue(-1.0) &&

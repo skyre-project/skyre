@@ -122,13 +122,9 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 // ctor: TESLeveledList vptr, base ctor sub_1401e8970, then BaseFormComponent vptr; returns its vtable
 void** TESLeveledList::Destruct() {
     SKD_FN(1401e8810);
-    try {
-        // Install the TESLeveledList vtable so the base cleanup dispatches to this class.
-        *((void**)this) = TESLeveledList_vftable;
-        this->ClearEntries();
-    } catch (...) {
-        throw;
-    }
+    // Install the TESLeveledList vtable so the base cleanup dispatches to this class.
+    *((void**)this) = TESLeveledList_vftable;
+    this->ClearEntries();
     // Final vptr is the BaseFormComponent vtable.
     *((void**)this) = BaseFormComponent_vftable;
     return (void**)BaseFormComponent_vftable;
@@ -139,20 +135,18 @@ void** TESLeveledList::Destruct() {
 void TESLeveledList::ClearEntries() {
     SKD_FN(1401e8970);
     AutoMemContext tag(MC_GAME_FORMS);
-    try {
-        char* entryData = *(char**)&this->entries;  // src: GUESS (medium)
-        if (entryData) {
-            char* entryHeader = entryData - 8;  // src: GUESS (medium)  // count prefix sits 8 bytes before the data
-            CRT_EHVectorDestructorIterator(entryData, 0x18, *(unsigned long long*)entryHeader, LEVELED_OBJECT_dtor);
-            operator_delete_array_sized(entryHeader, 0x18 * *(unsigned long long*)entryHeader + 8);
-        }
-        *(unsigned long long*)&this->entries = 0;
-        this->numEntries = 0;
-        Opaque_1401e8970_unk18Data* unk18Data = (Opaque_1401e8970_unk18Data*)this->scriptAddedEntries;  // src: GUESS (low)
-        MemoryManager::Instance().Deallocate(unk18Data, false);
-        this->scriptAddedEntries = nullptr;
-        this->scriptAddedCount = 0;
-    } catch (...) { throw; }
+    char* entryData = *(char**)&this->entries;  // src: GUESS (medium)
+    if (entryData) {
+        char* entryHeader = entryData - 8;  // src: GUESS (medium)  // count prefix sits 8 bytes before the data
+        CRT_EHVectorDestructorIterator(entryData, 0x18, *(unsigned long long*)entryHeader, LEVELED_OBJECT_dtor);
+        operator_delete_array_sized(entryHeader, 0x18 * *(unsigned long long*)entryHeader + 8);
+    }
+    *(unsigned long long*)&this->entries = 0;
+    this->numEntries = 0;
+    Opaque_1401e8970_unk18Data* unk18Data = (Opaque_1401e8970_unk18Data*)this->scriptAddedEntries;  // src: GUESS (low)
+    MemoryManager::Instance().Deallocate(unk18Data, false);
+    this->scriptAddedEntries = nullptr;
+    this->scriptAddedCount = 0;
 }
 
 // sub_1401e9530  name: TESLeveledList::CalculateCurrentFormListForRef  // src: FO4_PDB (TESLeveledList::CalculateCurrentFormListForRef, callerprop (fixpoint) sim 0.82)
@@ -358,14 +352,10 @@ void TESLeveledList::LoadGame(char* stream__p /* src: GUESS (medium) */) {
 // sub_1401ea760: TESLeveledList dtor chain; sets vtables, base teardown, optional sized free (0x28) when flag bit0 set.
 TESLeveledList* TESLeveledList::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1401ea760);
-    try {
-        *((void**)this) = TESLeveledList_vftable;
-        this->ClearEntries();  // src: GUESS (low)
-        *((void**)this) = BaseFormComponent_vftable;
-        if ((flags & 1) != 0)
-            operator_delete_sized(this, 0x28);
-        return this;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    *((void**)this) = TESLeveledList_vftable;
+    this->ClearEntries();  // src: GUESS (low)
+    *((void**)this) = BaseFormComponent_vftable;
+    if ((flags & 1) != 0)
+        operator_delete_sized(this, 0x28);
+    return this;  // src: GUESS (low)
 }

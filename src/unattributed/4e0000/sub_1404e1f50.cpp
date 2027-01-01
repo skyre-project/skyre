@@ -32,29 +32,25 @@ static_assert(sizeof(Struct_1404e1f50_self) == 0x620, "Struct_1404e1f50_self lay
 }
 extern "C" void EmptyFunction_e2090();  // 1404e2090
 
-extern "C" void sub_1404e1f50(Struct_1404e1f50_self* self /* src: GUESS (medium) */) {
-    try {
-        char* entry = self->entries;  // src: GUESS (medium)
-        if (entry) {
-            int remaining = ((Struct_1404e1f50_self_2*)self)->capacity;  // src: GUESS (medium)
-            if (remaining) {
-                do {
-                    --remaining;
-                    if (((Struct_1404e1f50_entry*)entry)->next) {
-                        ((void (*)(void*, void*))EmptyFunction_e2090)(entry, (char*)&((Struct_1404e1f50_entry*)entry)->mappedItem[0]);
-                        ((Struct_1404e1f50_entry*)entry)->next = 0;
-                    }
-                    entry += 0x18;
-                } while (remaining);
-            }
-            *(long long*)&((Struct_1404e1f50_self_2*)self)->capacity = 0;
-            self->entries = 0;
-            self->good = 0;
-        } else {
-            *(long long*)&((Struct_1404e1f50_self_2*)self)->capacity = 0;
-            self->good = 0;
+extern "C" void sub_1404e1f50(Struct_1404e1f50_self* self /* src: GUESS (medium) */) throw(...) {
+    char* entry = self->entries;  // src: GUESS (medium)
+    if (entry) {
+        int remaining = ((Struct_1404e1f50_self_2*)self)->capacity;  // src: GUESS (medium)
+        if (remaining) {
+            do {
+                --remaining;
+                if (((Struct_1404e1f50_entry*)entry)->next) {
+                    ((void (*)(void*, void*))EmptyFunction_e2090)(entry, (char*)&((Struct_1404e1f50_entry*)entry)->mappedItem[0]);
+                    ((Struct_1404e1f50_entry*)entry)->next = 0;
+                }
+                entry += 0x18;
+            } while (remaining);
         }
-    } catch (...) {
-        throw;
+        *(long long*)&((Struct_1404e1f50_self_2*)self)->capacity = 0;
+        self->entries = 0;
+        self->good = 0;
+    } else {
+        *(long long*)&((Struct_1404e1f50_self_2*)self)->capacity = 0;
+        self->good = 0;
     }
 }

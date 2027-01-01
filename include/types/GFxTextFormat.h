@@ -24,7 +24,7 @@ struct GFxTextFormat {
     uint64_t FontList_pData;                  // 08  // src: SCALEFORM_SDK +0x8 (old: unk08)
     void* FontList_pHeap;                     // 10  // src: SCALEFORM_SDK +0x10 (old: unk10)
     void* Url_pData;                          // 18  // src: SCALEFORM_SDK +0x18 (old: unk18)
-    unsigned char _pad_20[0x8];
+    unsigned long long urlHeap;               // 20  src: GUESS (low)
     GFxTextHTMLImageTagDesc* pImageDesc;      // 28  // src: SCALEFORM_SDK (type)
     GFxFontHandle* pFontHandle;               // 30  // src: SCALEFORM_SDK (type)
     uint32_t Color;                           // 38  // src: SCALEFORM_SDK +0x38 (old: unk38)

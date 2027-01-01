@@ -1,5 +1,6 @@
 // MovementPlannerAgentDirectControl: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MovementPlannerAgentDirectControl.h
+#include "static_fixed_name.h"
 #include "types/MovementPlannerAgent.h"
 #include "types/MovementPlannerAgentDirectControl.h"
 #include <windows.h>
@@ -16,10 +17,6 @@ extern "C" char DAT_14324fe18[];
 extern "C" int DAT_14324fe20;
 extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" void dtor_14179df20(void);
-extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);
-extern "C" int crt_atexit(void (*func)(void));
-extern "C" void crt_Init_thread_footer(void* guard);
-extern "C" void crt_Init_thread_header(void* guard);
 extern "C" void BSReadWriteLock_LockForRead(void* lock);
 extern "C" void BSReadWriteLock_UnlockForRead(void* lock);
 extern "C" void BSReadWriteLock_LockForWrite(void* lock) throw(...);
@@ -104,22 +101,10 @@ void MovementPlannerAgentDirectControl::RegisterWithController_1407a7890(unsigne
 }
 
 // sub_1407a78d0  name: MovementPlannerAgentDirectControl::GetAgentType  // src: LE_MAP (?GetAgentType@MovementPlannerAgentDirectControl@@UBEABVBSFixedString@@XZ, matched by vtable slot 0x1 of MovementPlannerAgentDirectControl)
-// sub_1407a78d0: function-local static "Planner Direct Control" accessor (thread-safe static init, guard 14324fe20).
 void* MovementPlannerAgentDirectControl::GetAgentType_1407a78d0() {
     SKD_FN(1407a78d0);
-    try {
-        if (MovementPlannerAgentDirectControl_GetAgentType_a78d0_guard <= _Init_thread_epoch)
-            return MovementPlannerAgentDirectControl_GetAgentType_a78d0_static_data;
-        crt_Init_thread_header(&MovementPlannerAgentDirectControl_GetAgentType_a78d0_guard);
-        if (MovementPlannerAgentDirectControl_GetAgentType_a78d0_guard != -1)
-            return MovementPlannerAgentDirectControl_GetAgentType_a78d0_static_data;
-        BSFixedString_ctor_b0f90(MovementPlannerAgentDirectControl_GetAgentType_a78d0_static_data, "Planner Direct Control");
-        crt_atexit(dtor_14179df20);
-        crt_Init_thread_footer(&MovementPlannerAgentDirectControl_GetAgentType_a78d0_guard);
-        return MovementPlannerAgentDirectControl_GetAgentType_a78d0_static_data;
-    } catch (...) {
-        throw;
-    }
+    static StaticFixedName name("Planner Direct Control");
+    return (void*)&name;
 }
 
 // sub_1407a7990  name: MovementPlannerAgentDirectControl::UpdateSmallDelta  // src: LE_MAP (?UpdateSmallDelta@MovementPlannerAgentDirectControl@@UAEXABUMovementPlannerUpdateDataSmallDelta@@AAVMovementPlannerAgentReturnDataSmallDelta@@@Z, matched by vtable slot 0x2 of MovementPlannerAgentDirectControl (+0x18))
@@ -188,16 +173,12 @@ void MovementPlannerAgentDirectControl::SetTargetAngle(unsigned int* src) {
     SKD_FN(1407a7bf0);
     MovementPlannerAgentDirectControl* self = (MovementPlannerAgentDirectControl*)this;
     clib::BSReadWriteLock* lock = (clib::BSReadWriteLock*)&self->lock;
-    try {
-        BSReadWriteLock_LockForWrite(lock);
-        (*(unsigned int*)&self->targetAngle.x) = src[0];
-        (*(unsigned int*)&self->targetAngle.y) = src[1];
-        (*(unsigned int*)&self->targetAngle.z) = src[2];
-        if (lock)
-            BSReadWriteLock_UnlockForWrite(lock);
-    } catch (...) {
-        throw;
-    }
+    BSReadWriteLock_LockForWrite(lock);
+    (*(unsigned int*)&self->targetAngle.x) = src[0];
+    (*(unsigned int*)&self->targetAngle.y) = src[1];
+    (*(unsigned int*)&self->targetAngle.z) = src[2];
+    if (lock)
+        BSReadWriteLock_UnlockForWrite(lock);
 }
 
 // sub_1407a7a80  name: MovementPlannerAgentDirectControl::GetCurrentSpeed  // src: GUESS (confidence: low) (takes a read lock at this+0x28, returns float at this+0x3c, then unlocks)

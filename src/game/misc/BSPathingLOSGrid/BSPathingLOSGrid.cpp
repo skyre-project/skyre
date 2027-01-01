@@ -203,17 +203,6 @@ struct Struct_141201910_obj {
 };
 static_assert(sizeof(Struct_141201910_obj) == 0x10, "Struct_141201910_obj layout");
 }
-namespace {
-// Struct_141201910_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141201910_self {
-    unsigned char _pad_0[0x8];
-    void* cells;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    unsigned int limit;  // 18  src: GUESS (low)
-    unsigned char _pad_1C[0x4];
-};
-static_assert(sizeof(Struct_141201910_self) == 0x20, "Struct_141201910_self layout");
-}
 // BSScrapArray: the size block is at +0x18 (sub_1411e71f0 reads and grows it there; it was at +0x14)
 struct ScrapArray {
     unsigned long long lo;
@@ -600,7 +589,7 @@ void BSPathingLOSGrid::Setup_1412012c0(char* target /* src: GUESS (medium) */) {
 // sub_141201910  name: BSPathingLOSGrid::SetLocationSeen  // src: LE_MAP (order: between 141201660 and 141201c10, callees or strings agree)
 unsigned char BSPathingLOSGrid::SetLocationSeen(Struct_141201910* ref /* src: GUESS (medium) */, unsigned char flag /* src: GUESS (low) */) {
     SKD_FN(141201910);
-    Struct_141201910_self* self /* src: GUESS (low) */ = (Struct_141201910_self*)this;
+    BSPathingLOSGrid* self /* src: GUESS (low) */ = (BSPathingLOSGrid*)this;
     void* resolved = 0;  // src: GUESS (medium) handle out-param of sub_1411b6e50
     unsigned char result = 0;  // src: GUESS (high) set to 1 when any dispatch succeeds
     if (((bool (*)(void* self, void* pp))BSPathingLocation_GetNavMesh)(ref, &resolved)) {
@@ -610,14 +599,14 @@ unsigned char BSPathingLOSGrid::SetLocationSeen(Struct_141201910* ref /* src: GU
         arr.cap = 0;
         ((char* (*)(void* a))BSTArrayBase_ctor)(&arr.n);
         BSNavmesh_GetGridIndicesForTriangle(resolved, ref->triangle, &arr);
-        unsigned int limit = self->limit;  // src: GUESS (medium) index bound
+        unsigned int limit = self->LOSGridCells.size;  // src: GUESS (medium) index bound
         if (arr.n) {
             u64 off = 0;  // src: GUESS (high) byte offset into arr.data
             u64 cnt = arr.n;  // src: GUESS (high) loop counter
             do {
                 unsigned int id = *(unsigned int*)((char*)arr.data + off);  // src: GUESS (medium) entry index
                 if (id < limit &&
-                    BSPathingLOSGridCell_SetLocationSeen(((void**)self->cells)[(unsigned long long)id], ref, flag != 0)) {
+                    BSPathingLOSGridCell_SetLocationSeen(((void**)self->LOSGridCells.data)[(unsigned long long)id], ref, flag != 0)) {
                     result = 1;
                 }
                 off += 4;

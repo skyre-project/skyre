@@ -6,7 +6,7 @@
 #include "global_names.h"  // global names
 
 extern "C" char DAT_1417e16e8[];
-extern "C" bool BSTArrayBase_InsertUninitialized(void* count, void* alloc, void* data, unsigned int cap, unsigned int index, int elem);  // 140ce0ab0
+extern "C" bool BSTArrayBase_InsertUninitialized(void* count, void* alloc, void* data, unsigned int cap, unsigned int index, int elem) throw(...);  // 140ce0ab0
 
 namespace {
 struct AllocFunctor {
@@ -16,14 +16,10 @@ struct AllocFunctor {
 }
 
 // Forwards the array's data, capacity and count to the array helper with the allocator functor.
-extern "C" bool sub_140190180(clib::BSTArray<void>* array /* src: GUESS (medium) */, unsigned index /* src: GUESS (medium) */) {
+extern "C" bool sub_140190180(clib::BSTArray<void>* array /* src: GUESS (medium) */, unsigned index /* src: GUESS (medium) */) noexcept {
     AllocFunctor allocator;  // src: GUESS (medium)
     allocator.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     allocator.obj = array;
-    try {
-        // elem size 8: the element stride passed to the helper, kept as a literal
-        return BSTArrayBase_InsertUninitialized(&array->size, &allocator, array->data, array->capacity, index, 8);
-    } catch (...) {
-        throw;
-    }
+    // elem size 8: the element stride passed to the helper, kept as a literal
+    return BSTArrayBase_InsertUninitialized(&array->size, &allocator, array->data, array->capacity, index, 8);
 }

@@ -7,26 +7,22 @@
 
 extern "C" unsigned int DAT_14369a278;
 
-extern "C" char sub_1411f3510(s64* subobjPtr /* src: GUESS (low) */, long long reserved /* src: GUESS (low) */, char useAltOffset /* src: GUESS (medium) */) {
+extern "C" char sub_1411f3510(s64* subobjPtr /* src: GUESS (low) */, long long reserved /* src: GUESS (low) */, char useAltOffset /* src: GUESS (medium) */) throw(...) {
     unsigned* threadState;  // src: GUESS (low)
     unsigned savedState;  // src: GUESS (medium)
     long long obj;  // src: GUESS (medium)
-    try {
-        // TLS slot index selects this thread's data block.
-        // Per-thread state word at +0x768 in the TLS block; overridden to 7 for the call.
-        threadState = &tls_memContext;
-        savedState = *threadState;
-        *threadState = 7;
-        obj = *subobjPtr;
-        if (useAltOffset)
-            obj += 0x50;
-        else
-            obj += 0x870;
-        // Virtual slot 1 on the selected subobject.
-        (*(void (**)(void*))(*(char**)obj + 8))((void*)obj);
-        *threadState = savedState;
-    } catch (...) {
-        throw;
-    }
+    // TLS slot index selects this thread's data block.
+    // Per-thread state word at +0x768 in the TLS block; overridden to 7 for the call.
+    threadState = &tls_memContext;
+    savedState = *threadState;
+    *threadState = 7;
+    obj = *subobjPtr;
+    if (useAltOffset)
+        obj += 0x50;
+    else
+        obj += 0x870;
+    // Virtual slot 1 on the selected subobject.
+    (*(void (**)(void*))(*(char**)obj + 8))((void*)obj);
+    *threadState = savedState;
     return 1;
 }

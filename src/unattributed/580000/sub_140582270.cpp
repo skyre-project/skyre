@@ -20,29 +20,25 @@ static_assert(sizeof(Struct_140582270_base) == 0x28, "Struct_140582270_base layo
 extern "C" void RefCountImpl_Release(void*);  // 140cf3250
 extern "C" void GRefCountNTSImpl_Release(void*);  // 140cf3270
 
-extern "C" void sub_140582270(Struct_140582270_base* self /* src: GUESS (medium) */) {
+extern "C" void sub_140582270(Struct_140582270_base* self /* src: GUESS (medium) */) throw(...) {
     Struct_140582270_base* base = self;  // src: GUESS (medium)
-    try {
-        Opaque_140582270_handleA* handleA = (Opaque_140582270_handleA*)(base->handleA);  // src: GUESS (medium)
-        if (handleA)
-            RefCountImpl_Release(handleA);
-        base->handleA = 0;
-        Opaque_140582270_handleB* handleB = (Opaque_140582270_handleB*)(base->handleB);  // src: GUESS (medium)
-        if (handleB)
-            GRefCountNTSImpl_Release(handleB);
-        base->handleB = 0;
-        base->unk10 = 0;
-        base->unk18 = 0;
-        base->unk20 = 0;
-        base->unk22 = 1;  // flag byte is set to 1, not cleared
-        base->unk24 = 0;
-        handleB = (Opaque_140582270_handleB*)(base->handleB);
-        if (handleB)
-            GRefCountNTSImpl_Release(handleB);
-        handleA = (Opaque_140582270_handleA*)(base->handleA);
-        if (handleA)
-            RefCountImpl_Release(handleA);
-    } catch (...) {
-        throw;
-    }
+    Opaque_140582270_handleA* handleA = (Opaque_140582270_handleA*)(base->handleA);  // src: GUESS (medium)
+    if (handleA)
+        RefCountImpl_Release(handleA);
+    base->handleA = 0;
+    Opaque_140582270_handleB* handleB = (Opaque_140582270_handleB*)(base->handleB);  // src: GUESS (medium)
+    if (handleB)
+        GRefCountNTSImpl_Release(handleB);
+    base->handleB = 0;
+    base->unk10 = 0;
+    base->unk18 = 0;
+    base->unk20 = 0;
+    base->unk22 = 1;  // flag byte is set to 1, not cleared
+    base->unk24 = 0;
+    handleB = (Opaque_140582270_handleB*)(base->handleB);
+    if (handleB)
+        GRefCountNTSImpl_Release(handleB);
+    handleA = (Opaque_140582270_handleA*)(base->handleA);
+    if (handleA)
+        RefCountImpl_Release(handleA);
 }

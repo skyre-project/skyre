@@ -25,7 +25,7 @@ struct BSScript__LinkerProcessor_vtbl {
 };
 static_assert(sizeof(BSScript__LinkerProcessor_vtbl) == 0x20, "BSScript__LinkerProcessor vtable");
 
-struct Struct_141492010;  // classhdr: method type
+struct BSScript__ObjectTypeInfo;
 struct Struct_1414dff80;  // classhdr: method type
 struct Struct_1414a1170;  // classhdr: method type
 struct BSScript__LinkerProcessor : public BSScript__IObjectProcessor {
@@ -54,14 +54,14 @@ struct BSScript__LinkerProcessor : public BSScript__IObjectProcessor {
     void* classMap;                           // 88  BSTHashMap<BSFixedString, BSTSmartPointer<ObjectTypeInfo>>*
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSScript__LinkerProcessor* LinkerProcessor(SkyrimScript__Logger* owner /* src: GUESS (medium) */, void* context /* src: GUESS (low) */); // sub_1414de350
+    __declspec(noinline) BSScript__LinkerProcessor* LinkerProcessor(SkyrimScript__Logger* owner /* src: GUESS (medium) */, void* context /* src: GUESS (low) */); // sub_1414de350
     SKD_METHOD void LinkType(unsigned long long* asName /* name src: FO4_PDB */, char abForceReload /* name src: FO4_PDB */); // sub_1414dece0
     SKD_METHOD BSScript__LinkerProcessor* Destruct_1414e3e40(unsigned int flags /* src: GUESS (medium) */); // sub_1414e3e40
     SKD_METHOD unsigned char ResolveTypeName(void* typeName /* src: GUESS (high) */, long long* outVarType /* src: GUESS (medium) */); // sub_1414de410
     SKD_METHOD unsigned char LinkParent(void* link__p, void** className /* src: GUESS (medium) */); // sub_1414df3e0
     SKD_METHOD unsigned long long ConvertInitialValues(BSScript__UnlinkedTypes__Object* scriptUnlinkedTypesObject /* src: GUESS (medium) */, void* a3__p); // sub_1414df610
     SKD_METHOD void TypeCheckObjects();                 // sub_1414e1430
-    SKD_METHOD bool InheritedFunctionMatch(void* ref /* src: GUESS (medium) */, Struct_141492010* holder /* src: GUESS (medium) */, unsigned char requireAll /* src: GUESS (medium) */); // sub_1414e1790
+    SKD_METHOD bool InheritedFunctionMatch(void* ref /* src: GUESS (medium) */, BSScript__ObjectTypeInfo* holder /* src: GUESS (medium) */, unsigned char requireAll /* src: GUESS (medium) */); // sub_1414e1790
     SKD_METHOD unsigned int Process_1414de9a0(const char** className /* src: GUESS (high) */); // sub_1414de9a0
     SKD_METHOD unsigned char ConvertStaticFunctions(Struct_1414dff80* scriptObj /* src: GUESS (medium) */, void* outMap__p); // sub_1414e07c0
     SKD_METHOD unsigned char ConvertState(Struct_1414dff80* classInfo /* src: GUESS (medium) */, const char** stateNameArg /* src: GUESS (medium) */, long long ctx /* src: GUESS (low) */); // sub_1414e0a70

@@ -103,17 +103,6 @@ struct Struct_140fcca40_rect {
 };
 static_assert(sizeof(Struct_140fcca40_rect) == 0x28, "Struct_140fcca40_rect layout");
 }
-namespace {
-// Struct_140fcca40_chain: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140fcca40_chain {
-    void* entries;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x4];
-    unsigned int capacity;                 // 0C  src: GUESS (low)
-    int count;                          // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140fcca40_chain) == 0x18, "Struct_140fcca40_chain layout");
-}
 extern "C" bool sub_140fcbad0(const void* e, void* a2, void* out);
 
 // sub_140fcc2f0  name: BSCurrent::ActionArray::ActionArray  // src: LE_MAP (??0ActionArray@BSCurrent@@QAE@PAT__m128@@II@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
@@ -253,15 +242,15 @@ unsigned __int64 BSCurrent__ActionArray::GetFirstActionOfType(int key /* src: GU
 // Walks a 16-byte-entry chain (rcx->[0], count [0x10]), accumulates bounds via sub_140fcbad0, then blends the out-rect at a2.
 __int64 BSCurrent__ActionArray::Do(void* rect__p) {
     SKD_FN(140fcca40);
-    Struct_140fcca40_chain* chainp /* src: GUESS (medium) */ = (Struct_140fcca40_chain*)this;
+    BSCurrent__ActionArray* chainp /* src: GUESS (medium) */ = (BSCurrent__ActionArray*)this;
     Struct_140fcca40_rect* rect /* src: GUESS (medium) */ = (Struct_140fcca40_rect*)rect__p;
-    Struct_140fcca40_chain* chain = chainp;  // src: GUESS (medium)
+    BSCurrent__ActionArray* chain = chainp;  // src: GUESS (medium)
     __m128 defaultVec = *(const __m128*)kVec4_Zero_copy3;  // src: GUESS (low)
     unsigned char anyHit = 0;  // src: GUESS (medium)
     __m128 boundMin = *(const __m128*)kVec4_Zero_copy3;  // src: GUESS (low)
-    __m128* entry = (__m128*)chain->entries;  // src: GUESS (medium)
+    __m128* entry = (__m128*)chain->buffer;  // src: GUESS (medium)
     __m128 boundMax = *(const __m128*)kVec4_Zero_copy3;  // src: GUESS (low)
-    int remaining = chain->count;  // src: GUESS (medium)
+    int remaining = (*(int*)&chain->actionCount);  // src: GUESS (medium)
     // splitlocal_fix: retail stack record rsp+0x20..0x40 {minCorner +0x0, maxCorner +0x10} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v17[0x0 + 0x20];
     using slf_v17_t0 = __m128;
@@ -281,7 +270,7 @@ __int64 BSCurrent__ActionArray::Do(void* rect__p) {
             // next entry = entry + table[entry->+0x2c] * 16, valid only if inside the chain
             uintptr_t nextEntry = (uintptr_t)&entry[((int*)BSCurrent_Action_Size)[((Struct_140fcca40_entry*)entry)->actionType]];  // src: GUESS (medium)
             entry = nullptr;
-            if (nextEntry < (uintptr_t)chain->entries + 0x10ull * (unsigned long long)chain->capacity)
+            if (nextEntry < (uintptr_t)chain->buffer + 0x10ull * (unsigned long long)(*(unsigned int*)&chain->effectiveSize))
                 entry = (__m128*)nextEntry;
         } while (remaining);
         boundMax = maxCorner;

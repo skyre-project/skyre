@@ -32,28 +32,24 @@ struct AllocFunctor {
 };
 }
 
-extern "C" BSEventNotifyControl sub_1409a37b0(FavoriteItemHandler* self /* src: GUESS (medium) */, ShoutAttack__Event* item /* src: GUESS (medium) */) {
-    try {
-        int count = self->recentItems.size;  // src: GUESS (medium)
-        if (count == (int)self->recentItems.capacity) {
-            // Full: drop the front element when the array is at capacity.
-            if (count == 1) {
-                if (self->recentItems.data)
-                    self->recentItems.size = 0;
-            } else {
-                BSTArrayBase_MoveItems(&self->recentItems.size, self->recentItems.data, 0, 1, count - 1, 8);
-                --*(int*)&self->recentItems.size;
-            }
+extern "C" BSEventNotifyControl sub_1409a37b0(FavoriteItemHandler* self /* src: GUESS (medium) */, ShoutAttack__Event* item /* src: GUESS (medium) */) throw(...) {
+    int count = self->recentItems.size;  // src: GUESS (medium)
+    if (count == (int)self->recentItems.capacity) {
+        // Full: drop the front element when the array is at capacity.
+        if (count == 1) {
+            if (self->recentItems.data)
+                self->recentItems.size = 0;
+        } else {
+            BSTArrayBase_MoveItems(&self->recentItems.size, self->recentItems.data, 0, 1, count - 1, 8);
+            --*(int*)&self->recentItems.size;
         }
-        Struct_1409a37b0_arrHdr* arrHdr = (Struct_1409a37b0_arrHdr*)&self->recentItems;  // src: GUESS (low)
-        AllocFunctor allocFn;  // src: GUESS (low)
-        allocFn.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        allocFn.arr = (char*)arrHdr;
-        unsigned newIdx = BSTArrayBase_AddUninitialized(&arrHdr->count, &allocFn, arrHdr->capacity, 8);  // src: GUESS (low)
-        if (newIdx != 0xFFFFFFFFu)
-            *(long long*)(*(char**)arrHdr + 8 * (long long)newIdx) = (long long)item->shout;
-        return BSEventNotifyControl::kContinue;
-    } catch (...) {
-        throw;
     }
+    Struct_1409a37b0_arrHdr* arrHdr = (Struct_1409a37b0_arrHdr*)&self->recentItems;  // src: GUESS (low)
+    AllocFunctor allocFn;  // src: GUESS (low)
+    allocFn.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+    allocFn.arr = (char*)arrHdr;
+    unsigned newIdx = BSTArrayBase_AddUninitialized(&arrHdr->count, &allocFn, arrHdr->capacity, 8);  // src: GUESS (low)
+    if (newIdx != 0xFFFFFFFFu)
+        *(long long*)(*(char**)arrHdr + 8 * (long long)newIdx) = (long long)item->shout;
+    return BSEventNotifyControl::kContinue;
 }

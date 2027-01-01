@@ -15,19 +15,15 @@ extern "C" void* std_vector_dtor_2b6d0(void*);  // 14142b6d0
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
-extern "C" void* sub_1414260b0(Struct_1414260b0_a1* self /* src: GUESS (high) */) {
+extern "C" void* sub_1414260b0(Struct_1414260b0_a1* self /* src: GUESS (high) */) throw(...) {
     void* result = 0;
     if (self) {
-        try {
-            FixedVector_clear_2b8a0(&self->unk10);
-            result = std_vector_dtor_2b6d0(&self->unk10);
-            if (g_bnet_ModDetails_dtor_pItem) {
-                result = g_bnet_ModDetails_dtor_ptr;
-                if (result)
-                    return ((void* (*)(void*))g_bnet_ModDetails_dtor_ptr)(self);
-            }
-        } catch (...) {
-            throw;
+        FixedVector_clear_2b8a0(&self->unk10);
+        result = std_vector_dtor_2b6d0(&self->unk10);
+        if (g_bnet_ModDetails_dtor_pItem) {
+            result = g_bnet_ModDetails_dtor_ptr;
+            if (result)
+                return ((void* (*)(void*))g_bnet_ModDetails_dtor_ptr)(self);
         }
     }
     return result;

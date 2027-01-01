@@ -1,13 +1,13 @@
 // MemoryManagerFile: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MemoryManagerFile.h
 #include "types/MemoryManagerFile.h"
+#include "types/BSSystemFile.h"
 #include <windows.h>
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 struct BSResourceStreamCursor;
 extern "C" char DAT_141914a50[];
 extern "C" unsigned int* BSSystemFile_ctor_bfd70(void* self, const void* a2, void* a3, void* a4, bool flag, void* a6);  // 140ebfd70
-struct Struct_140ec01e0;
 extern "C" void IMemoryManagerFile_dtor(void* obj /* src: GUESS (low) */);  // 140cde9c0
 extern "C" void BSSystemFile_dtor(void* self);  // 140ebfdc0
 extern "C" int BSSystemFile_DoRead(void* self, void* buf, unsigned int size, void* out);  // 140ec0590

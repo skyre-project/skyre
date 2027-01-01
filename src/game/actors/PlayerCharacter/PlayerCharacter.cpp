@@ -1,6 +1,9 @@
 // PlayerCharacter: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/PlayerCharacter.h
 #include "mem_context.h"
+struct BipedAnim;
+struct TESObjectREFR;
+#include "types/PackageTarget.h"
 #include "types/IMovementControllerRegisterInterface.h"
 #include "types/ArmorRatingVisitor.h"
 #include "types/MovementControllerAI.h"
@@ -22,15 +25,12 @@
 #include "types/TESObjectMISC.h"
 #include "types/_enums.h"
 #include "types/BSTEventSource.h"
-#include "types/Struct_14022af40.h"
-#include "types/Struct_14021f3b0.h"
 #include "types/Struct_1406dd100.h"
 #include "types/LOADED_REF_DATA.h"
 #include "types/BShkbAnimationGraph.h"
 #include "types/AnimationUpdateData.h"
 #include "types/ActorValueOwner.h"
-#include "types/Struct_140228200.h"
-#include "types/Struct_1402ddd00.h"
+#include "types/REFR_LIGHT.h"
 #include "types/TESCameraState.h"
 #include "types/ImageSpaceModifierInstanceDOF.h"
 #include "types/BipedAnim.h"
@@ -792,7 +792,6 @@ extern char vtbl_141923e38[];  // `anonymous namespace'::ArmorRatingVisitorBase:
 struct BSStringPool__Entry;
 struct NiUpdateData;
 struct PackageLocation;
-struct Struct_14017be10;
 float GetArmorFinalRating(void*, float, float);
 void BGSEntryPoint_HandleEntryPoint(int id_, void* obj, ...);  // BGSEntryPoint::HandleEntryPoint
 }
@@ -954,7 +953,6 @@ struct BaseChar {
 };
 
 }
-struct Struct_1404a5840;
 extern "C" unsigned long long* TESPackage_CreatePackage(unsigned param_1, void* param_2, void* param_3, void* param_4);  // 140496a80
 extern "C" char* PackageLocation_ctor_a3370(char* a);  // 1404a3370
 extern "C" char* PackageLocation_dtor_a3460(char* a);  // 1404a3460
@@ -1276,7 +1274,7 @@ extern "C" float DAT_143244a88;
 extern "C" float DAT_1420b75b0;
 extern "C" const char* DAT_1420af560;
 extern "C" Actor* PlayerCharacter_GetActorDoingPlayerCommand(PlayerCharacter* self);  // 14075adf0
-extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, Struct_14017be10* out);  // 14017ebe0
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, TESObjectREFR** out);  // 14017ebe0
 extern "C" unsigned* ExtraDataList_GetOpenCloseActivateRef(void* list, unsigned* out);  // 140169130
 extern "C" unsigned char PlayerCharacter_ShowActivateChoiceMenu(void* p);  // 14076a7a0
 extern "C" unsigned int ExtraDataList_GetCount_648f0(void* self);  // 1401648f0
@@ -2255,7 +2253,7 @@ void PlayerCharacter::InitiateVampireFeedPackage(Actor* sourceActor /* src: GUES
     feedPackage->SetPackageLocation((PackageLocation*)locationData.buf);
 
     Local18 targetData;  // src: GUESS (medium)
-    feedPackage->SetPackageTarget((Struct_1404a5840*)targetData.buf);
+    feedPackage->SetPackageTarget((PackageTarget*)targetData.buf);
 
     feedPackage->procedureType = 0x1B;
     PackageTarget_SetTargType((char*)feedPackage->packTarg, 0);
@@ -2327,7 +2325,7 @@ void PlayerCharacter::InitiateCannibalPackage(Actor* target /* src: GUESS (mediu
         cannibalPkg->SetPackageLocation((PackageLocation*)pkgData);
         {
             Blk10 guard;  // src: GUESS (low)  // RAII scope for the init/cleanup pair
-            cannibalPkg->SetPackageTarget((Struct_1404a5840*)guard.d);
+            cannibalPkg->SetPackageTarget((PackageTarget*)guard.d);
             cannibalPkg->procedureType = 0x2D;
             PackageTarget_SetTargType((char*)cannibalPkg->packTarg, 0);
             handleTmp = targetHandle;
@@ -2758,13 +2756,13 @@ long long PlayerCharacter::RemoveWeapon(int equipIndex /* src: GUESS (high) */) 
     // Validate the ref first; bail out with its result when the check fails.
     NiNode* validated = TESObjectREFR_Get3D2(this);  // src: GUESS (medium)
     if (validated && equipIndex != -1) {
-        Struct_14021f3b0* bipedObjectPtr = (Struct_14021f3b0*)this->GetBiped1(true);  // src: GUESS (medium)
+        BipedAnim** bipedObjectPtr = (BipedAnim**)this->GetBiped1(true);  // src: GUESS (medium)
         VATS* globalObj = (VATS*)VATS_pInstance;  // src: GUESS (low)
         if (globalObj && globalObj->mode == 4) {
             VATS_QuitVATSPlayback(globalObj, 0, true, 0);
         }
-        if (bipedObjectPtr->ptr) {
-            BipedAnim_RemoveBipedWeapon(bipedObjectPtr->ptr, equipIndex);
+        if (*bipedObjectPtr) {
+            BipedAnim_RemoveBipedWeapon(*bipedObjectPtr, equipIndex);
         }
         return this->Actor::RemoveWeapon(equipIndex);
     }
@@ -3090,9 +3088,9 @@ char PlayerCharacter::UpdateAnimation(float delta /* src: GUESS (low) */) {
     if (result) {
         b.v13 = 0;
         b.l = 0;
-        Struct_14021f3b0* bipedFirst = (Struct_14021f3b0*)this->GetBiped1(1);  // src: GUESS (low) (first-person biped result)
+        BipedAnim** bipedFirst = (BipedAnim**)this->GetBiped1(1);  // src: GUESS (low) (first-person biped result)
         TESObjectREFR_UpdateWeaponAnimations(this, (char**)bipedFirst, &b);
-        Struct_14021f3b0* bipedThird = (Struct_14021f3b0*)this->GetBiped1(0);  // src: GUESS (low) (third-person biped result)
+        BipedAnim** bipedThird = (BipedAnim**)this->GetBiped1(0);  // src: GUESS (low) (third-person biped result)
         result = TESObjectREFR_UpdateWeaponAnimations(this, (char**)bipedThird, &b);
     }
     return result;
@@ -3330,7 +3328,7 @@ char PlayerCharacter::ActivatePickRef() {
         handleId = *handleRef;
     }
     refOut = 0;
-    result = BSPointerHandleManagerInterface_GetSmartPointer(&handleId, (Struct_14017be10*)&refOut);
+    result = BSPointerHandleManagerInterface_GetSmartPointer(&handleId, (TESObjectREFR**)&refOut);
     refBase = refOut;
     if (refBase && usedPickPath) {
         refBase->SetOwner((TESForm*)Actor_GetActorBase((char*)g_pPlayer));
@@ -3482,7 +3480,7 @@ unsigned PlayerCharacter::DestroyMouseSprings() {
     *(int*)&this->grabObjectWeight = (int)(long long)lastOwner;
     Hold holder;  // src: GUESS (medium)
     holder.p = (long long)lastOwner;
-    BSPointerHandleManagerInterface_GetSmartPointer(&this->grabbedObject, (Struct_14017be10*)&holder.p);
+    BSPointerHandleManagerInterface_GetSmartPointer(&this->grabbedObject, (TESObjectREFR**)&holder.p);
     if (holder.p) {
         if ((long long)((TESObjectREFR*)holder.p)->AsReference2()) {  // class: GUESS (confidence: medium) (read, not recorded)
             Struct_140754110_v19* eventSource = (Struct_140754110_v19*)ScriptEventSourceHolder::GetSingleton();
@@ -3584,10 +3582,10 @@ void PlayerCharacter::UpdateRefLight_140754de0() {
         InventoryEntryData* slot;  // src: GUESS (medium)
         InventoryEntryData* slotRef;  // src: GUESS (medium)
         TESBoundObject* entry;  // src: GUESS (medium) [retyped member TESForm: GUESS (confidence: medium), read off the code]
-        Struct_140228200* node;  // src: GUESS (low)
-        Struct_14022af40* target;  // src: GUESS (low)
+        clib::BSSimpleList<ExtraDataList*>* node;  // src: GUESS (low)
+        ExtraDataList* target;  // src: GUESS (low)
         BSLight* listOwner;  // src: GUESS (low)
-        Struct_1402ddd00* list;  // src: GUESS (medium)
+        REFR_LIGHT* list;  // src: GUESS (medium)
         BSLight* other;  // src: GUESS (low)
         void* callback;  // src: GUESS (medium)
         float remaining, newValue;  // src: GUESS (low)
@@ -3599,9 +3597,9 @@ void PlayerCharacter::UpdateRefLight_140754de0() {
             if (entry) {
                 if (entry->formType == 0x1F) {
                     if ((float)((TESObjectLIGH*)entry)->data_E0.time >= 0.0f) {
-                        node = (Struct_140228200*)slot->extraLists;
+                        node = (clib::BSSimpleList<ExtraDataList*>*)slot->extraLists;
                         if (node) {
-                            target = (Struct_14022af40*)node->extraList;
+                            target = (ExtraDataList*)node->item;
                             if (target) {
                                 remaining = ExtraDataList_GetTimeLeft(target);
                                 if (remaining > 0.0f) {
@@ -3621,7 +3619,7 @@ void PlayerCharacter::UpdateRefLight_140754de0() {
                             }
                         }
                     }
-                    list = (Struct_1402ddd00*)ExtraDataList_GetLight(&this->extraList);
+                    list = (REFR_LIGHT*)ExtraDataList_GetLight(&this->extraList);
                     if (list) {
                         other = this->firstPersonLight;
                         if (other) {
@@ -3782,7 +3780,7 @@ unsigned PlayerCharacter::UpdateCrosshairs() {
         isFallback = 1;
     }
     TESObjectREFR* target = 0;  // src: GUESS (medium)
-    BSPointerHandleManagerInterface_GetSmartPointer(&crosshairHandle, (Struct_14017be10*)&target);
+    BSPointerHandleManagerInterface_GetSmartPointer(&crosshairHandle, (TESObjectREFR**)&target);
 
     if (!target || Actor_IsOnHorse(this) || !PlayerControls_IsActivateDisabled(PlayerControls_pInstance) || (g_pPlayer)->grabType == 1) {
         int zeroArg = 0;  // src: GUESS (low)
@@ -4495,7 +4493,7 @@ bool PlayerCharacter::GetCanTravelToDestByFlyingMount(unsigned* refHandle /* src
     bool result = false;  // src: GUESS (high)
     if (this->IsOnMount()) {
         RefPtr target;  // src: GUESS (medium)
-        BSPointerHandleManagerInterface_GetSmartPointer(refHandle, (Struct_14017be10*)&target.p);
+        BSPointerHandleManagerInterface_GetSmartPointer(refHandle, (TESObjectREFR**)&target.p);
         TESObjectREFR* resolved = (TESObjectREFR*)target.p;  // src: GUESS (medium)
         if (resolved) {
             TESObjectREFR* next = (TESObjectREFR*)call_302050((char*)resolved, 0);  // src: GUESS (low)
@@ -5582,10 +5580,10 @@ void PlayerCharacter::AttachArrow(void* /*biped*/) {
     }
     HUDMenu_ShowArrowCount(label, length, 0);
     // GetBiped1 slot 0x7E: first call is firstPerson=false (third-person biped)
-    Struct_14021f3b0* thirdPersonBiped = (Struct_14021f3b0*)this->GetBiped1(0);  // src: GUESS (medium)
+    BipedAnim** thirdPersonBiped = (BipedAnim**)this->GetBiped1(0);  // src: GUESS (medium)
     Actor_AttachArrow(this, thirdPersonBiped);
     // second call is firstPerson=true
-    Struct_14021f3b0* firstPersonBiped = (Struct_14021f3b0*)this->GetBiped1(true);  // src: GUESS (medium)
+    BipedAnim** firstPersonBiped = (BipedAnim**)this->GetBiped1(true);  // src: GUESS (medium)
     return (void)(Actor_AttachArrow(this, firstPersonBiped));
 }
 
@@ -5594,9 +5592,9 @@ void PlayerCharacter::AttachArrow(void* /*biped*/) {
 void* PlayerCharacter::DetachArrow(void* arrowName /* src: GUESS (medium) */) {
     SKD_FN(140778c60);
     // detach from the third-person biped first, then the first-person one (tail call)
-    Struct_14021f3b0* thirdPersonBiped = (Struct_14021f3b0*)this->GetBiped1(false);  // src: GUESS (medium)
+    BipedAnim** thirdPersonBiped = (BipedAnim**)this->GetBiped1(false);  // src: GUESS (medium)
     this->Actor::DetachArrow(thirdPersonBiped);
-    Struct_14021f3b0* firstPersonBiped = (Struct_14021f3b0*)this->GetBiped1(true);  // src: GUESS (medium)
+    BipedAnim** firstPersonBiped = (BipedAnim**)this->GetBiped1(true);  // src: GUESS (medium)
     return this->Actor::DetachArrow(firstPersonBiped);
 }
 

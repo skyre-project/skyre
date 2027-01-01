@@ -2,7 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140dd3fd0: if this->inner->obj is set, allocate a 4-tagged record via sub_140d4aca0, retain/swap refs, and set vtable-like fn ptr at +0x48.
 #include "types/Struct_140dd3dc0.h"
-#include "types/Struct_140d4aca0.h"
+#include "types/GFxMovieRoot__ActionEntry.h"
 #include "types/GFxIMEManager.h"
 
 namespace {
@@ -35,19 +35,19 @@ extern "C" void sub_140dd5800(char* a);
 extern "C" void sub_140dd3fd0(GFxIMEManager* self) {
     Struct_140dd3dc0* impl = (Struct_140dd3dc0*)self->pImpl;
     if (impl->movieRoot) {
-        Struct_140d4aca0* actionEntry = (Struct_140d4aca0*)GFxMovieRoot_ActionQueueType_InsertEntry(((Struct_140dd3fd0_unk00*)impl->movieRoot)->actionQueue, 4);
+        GFxMovieRoot__ActionEntry* actionEntry = (GFxMovieRoot__ActionEntry*)GFxMovieRoot_ActionQueueType_InsertEntry(((Struct_140dd3fd0_unk00*)impl->movieRoot)->actionQueue, 4);
         Struct_140dd3fd0_v4* unk58 = ((Struct_140dd3fd0_unk00*)impl->movieRoot)->rootSprite;
-        actionEntry->actionType = 4;
+        (*(int32_t*)&actionEntry->Type) = 4;
         if (unk58)
             ++unk58->refCount;
-        void* unk10 = actionEntry->character;
+        void* unk10 = actionEntry->pCharacter;
         if (unk10)
             GRefCountNTSImpl_Release(unk10);
-        actionEntry->character = unk58;
-        void* unk18 = actionEntry->unk18;
+        actionEntry->pCharacter = (GFxASCharacter*)unk58;
+        void* unk18 = actionEntry->pActionBuffer;
         if (unk18)
             GRefCountNTSImpl_Release(unk18);
-        actionEntry->unk18 = 0;
-        actionEntry->callback = (void*)sub_140dd5800;
+        actionEntry->pActionBuffer = 0;
+        (*(void**)&actionEntry->CFunction) = (void*)sub_140dd5800;
     }
 }

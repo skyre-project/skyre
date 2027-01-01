@@ -351,15 +351,11 @@ void BSPSysArrayEmitter::LoadBinary(NiStream* stream /* src: GUESS (low) */) {
 // Deleting-dtor style thunk: set vtable at +0x80, release member at +0x88, base cleanup, optional sized free (0x98).
 BSPSysArrayEmitter* BSPSysArrayEmitter::DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */) {
     SKD_FN(140fe1be0);
-    try {
-        this->objects = NiTArray_NiPointer_NiAVObject_NiTMallocInterface_NiPointer_NiAVObject_vftable;
-        crt_NiFree((char*)this->objectsBase);
-        this->Destruct();
-        if ((freeFlags & 1) != 0)
-            operator_delete_sized(this, 0x98);
-    } catch (...) {
-        throw;
-    }
+    this->objects = NiTArray_NiPointer_NiAVObject_NiTMallocInterface_NiPointer_NiAVObject_vftable;
+    crt_NiFree((char*)this->objectsBase);
+    this->Destruct();
+    if ((freeFlags & 1) != 0)
+        operator_delete_sized(this, 0x98);
     return this;
 }
 
@@ -398,9 +394,7 @@ __int64 BSPSysArrayEmitter::Construct_140fe1390() {
     __int64 obj /* src: GUESS (high) */ = (__int64)this;
     BSPSysArrayEmitter* const self_ = (BSPSysArrayEmitter*)obj;  // src: GUESS (medium)
     NiPSysVolumeEmitter* self = (NiPSysVolumeEmitter*)obj;  // src: GUESS (high)
-    try {
-        self->Construct_140fc05f0();
-    } catch (...) { throw; }
+    self->Construct_140fc05f0();
     *(void**)self = BSPSysArrayEmitter_vftable;
     self_->type = 2;
     Struct_140fe1390_arr* arr = (Struct_140fe1390_arr*)((Struct_140fe1390_self*)self)->objects;  // src: GUESS (medium) embedded array at +0x80

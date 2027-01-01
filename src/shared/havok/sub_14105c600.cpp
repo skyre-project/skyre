@@ -18,21 +18,17 @@ static_assert(sizeof(Struct_14105c600_arr) == 0x28, "Struct_14105c600_arr layout
 
 extern "C" char DAT_1420bce08[];
 
-extern "C" long long sub_14105c600(Struct_14105c600_arr* arr /* src: GUESS (medium) */) {
+extern "C" long long sub_14105c600(Struct_14105c600_arr* arr /* src: GUESS (medium) */) throw(...) {
     Struct_14105c600_arr* self = arr;
     long long freeResult;  // src: GUESS (medium) return value of the buffer free call
-    try {
-        self->count = 0;  // element count reset
-        int capacityBits = self->capacityBits;  // src: GUESS (medium) high bit flags a non-owned buffer
-        if (capacityBits >= 0) {
-            unsigned int byteSize = (unsigned int)(capacityBits & 0x3fffffff) * 8u;  // src: GUESS (medium) 8-byte entries
-            freeResult = ((long long (*)(void*, void*, unsigned int))(*(hkContainerHeapAllocator__Allocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)(
-                hkContainerHeapAllocator_s_alloc, self->buffer, byteSize);
-        }
-        self->buffer = 0;  // buffer pointer cleared
-        self->capacityBits = 0x80000000u;  // capacity reset, marked as not owned
-    } catch (...) {
-        throw;
+    self->count = 0;  // element count reset
+    int capacityBits = self->capacityBits;  // src: GUESS (medium) high bit flags a non-owned buffer
+    if (capacityBits >= 0) {
+        unsigned int byteSize = (unsigned int)(capacityBits & 0x3fffffff) * 8u;  // src: GUESS (medium) 8-byte entries
+        freeResult = ((long long (*)(void*, void*, unsigned int))(*(hkContainerHeapAllocator__Allocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)(
+            hkContainerHeapAllocator_s_alloc, self->buffer, byteSize);
     }
+    self->buffer = 0;  // buffer pointer cleared
+    self->capacityBits = 0x80000000u;  // capacity reset, marked as not owned
     return freeResult;  // src: GUESS (low)
 }

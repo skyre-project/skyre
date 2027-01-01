@@ -6,7 +6,6 @@
 #include "types/ConsoleData.h"
 #include "types/BSTCommonStaticMessageQueue.h"
 #include "types/BSStringPool__Entry.h"
-#include "types/Struct_140378e80.h"
 #include "types/MemoryManager.h"
 #include "types/ConsoleLog.h"
 #include <stdarg.h>
@@ -61,29 +60,19 @@ extern "C" __declspec(dllimport) int __stdio_common_vsprintf(unsigned __int64 op
 extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void BSTScatterTable_Clear_On();  // 14174a6d0
 extern "C" void AtExitDestroy_BSFixedStringCS_Static(void);  // 14173dc40
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "creator_managers.h"
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
-extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 140eb1040
 extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140eb11e0
-extern "C" void BSFixedString_Release(char** str);  // 140eb1100
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 extern "C" unsigned long long* crt_local_stdio_printf_options();  // 1401188a0
 extern "C" bool BSString_Set_0d710(char* self, const char* src, unsigned reserve);  // 14010d710
 extern "C" void* BSString_Append_497e0(void* self, const char* str);  // 1401497e0
 extern "C" InterfaceStrings* DAT_1421a05c8;  // class: InterfaceStrings (src: COMMONLIB InterfaceStrings::Singleton; layout checked against the original constructor)
 extern "C" char* DAT_1421a05c0;
-extern "C" char DAT_1431dff88[];
-extern "C" unsigned long long DAT_1431dff8c;
-extern "C" unsigned DAT_1431dff94;
-extern "C" void* DAT_1431dff98;
-extern "C" char* DAT_1431e0120;
-extern "C" int DAT_1431e0128;
-extern "C" char DAT_14207e584[];
 extern "C" char* DAT_14219e540;
 extern "C" int DAT_14219e548;
 
@@ -114,27 +103,16 @@ int ConsoleLog::Print(const char* fmt /* src: GUESS (high) */, char* ap /* src: 
     if (this->buffer.size == 0) {
         InterfaceStrings* logCtx = g_pInterfaceStrings;  // src: GUESS (medium)
         char* category = 0;  // src: GUESS (medium)
-        if (MenuManager_FindOrCreateMenuRecord_guard > _Init_thread_epoch) {
-            crt_Init_thread_header(&MenuManager_FindOrCreateMenuRecord_guard);
-            if (MenuManager_FindOrCreateMenuRecord_guard == -1) {
-                memset(MenuManager_FindOrCreateMenuRecord_static_data_2, 0, 0x1A0);
-                MenuManager_FindOrCreateMenuRecord_static_qword = 0;
-                MenuManager_FindOrCreateMenuRecord_static_int = 0;
-                MenuManager_FindOrCreateMenuRecord_static_pFactoryEntry = MenuManager_FindOrCreateMenuRecord_static_data;
-                MenuManager_FindOrCreateMenuRecord_static_pFactoryEntry_2 = 0;
-                crt_atexit(BSTScatterTable_Clear_On);
-                crt_Init_thread_footer(&MenuManager_FindOrCreateMenuRecord_guard);
-            }
-        }
+        creator_managers::UIMessageData* messageData = creator_managers::UIMessageData::GetSingleton();
         unsigned hash;  // src: GUESS (high)
         BSCRC32_CRC_8Bytes(&hash, (uint64_t)logCtx->consoleData.data);
-        char* tbl = MenuManager_FindOrCreateMenuRecord_static_pFactoryEntry_2;  // src: GUESS (medium)
+        char* tbl = ((char*)messageData->creators.entries);  // src: GUESS (medium)
         if (tbl) {
-            unsigned mask = (unsigned)MenuManager_FindOrCreateMenuRecord_static_qword - 1;  // src: GUESS (medium)
+            unsigned mask = messageData->creators.capacity - 1;  // src: GUESS (medium)
             Struct_14090f1e0_node* node = &((Struct_14090f1e0_node*)tbl)[(unsigned long long)(mask & hash)];  // src: GUESS (medium)
             if (node->next != nullptr) {
                 unsigned long long key = (uint64_t)logCtx->consoleData.data;  // src: GUESS (medium)
-                void* sentinel = MenuManager_FindOrCreateMenuRecord_static_pFactoryEntry;  // src: GUESS (medium)
+                void* sentinel = ((void*)messageData->creators.sentinel);  // src: GUESS (medium)
                 for (;;) {
                     if (node->key == key) {
                         char* f = (char*)node->creator;  // src: GUESS (low)

@@ -109,10 +109,10 @@ struct BGSDebris : public TESForm, public BGSPreloadable {
     SKD_METHOD BGSDebris* DeletingDtor(unsigned int flags);       // sub_14025ff60
     SKD_METHOD void Destruct_14025eb70();               // sub_14025eb70
     SKD_METHOD void SpawnDebris(TESObjectCELL* spawnSource /* src: GUESS (low) */, int* effectData /* src: GUESS (low) */, unsigned int countBase /* src: GUESS (medium) */, float magnitude /* src: GUESS (low) */); // sub_14025ed00
-    SKD_METHOD long long Load3D();                      // sub_14025f240
+    __declspec(noinline) long long Load3D();                      // sub_14025f240
     SKD_METHOD void* AddDebrisData(char flags /* src: GUESS (medium) */, const char* str /* src: GUESS (high) */, char extraFlag /* src: GUESS (medium) */); // sub_14025f9b0
     SKD_METHOD char AddDebrisData(Struct_14025ea10* node /* src: GUESS (medium) */);      // sub_14025fae0
-    SKD_METHOD void Destruct_14025fec0();               // sub_14025fec0
+    __declspec(noinline) void Destruct_14025fec0();               // sub_14025fec0
     SKD_METHOD void LoadDebrisModels();                 // sub_14025f180
 };
 

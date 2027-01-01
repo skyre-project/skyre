@@ -919,14 +919,10 @@ long long InventoryChanges::GetArmorInSlot(int slot /* src: GUESS (high) */) {
     if (slot < 0x1E)
         return 0;
     ArmorInSlotVisitor visitor;  // src: GUESS (medium)
-    try {
-        visitor.vt = GetArmorInSlotFunctor_vftable;
-        visitor.slot = slot - 0x1E;  // slot is stored relative to the first armor slot (0x1E)
-        visitor.result = 0;
-        this->VisitWornItems(&visitor);
-    } catch (...) {
-        throw;
-    }
+    visitor.vt = GetArmorInSlotFunctor_vftable;
+    visitor.slot = slot - 0x1E;  // slot is stored relative to the first armor slot (0x1E)
+    visitor.result = 0;
+    this->VisitWornItems(&visitor);
     return visitor.result;
 }
 

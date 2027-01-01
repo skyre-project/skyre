@@ -93,7 +93,7 @@ struct MovementPlannerArbiter : public MovementArbiter, public IMovementPlannerS
     SKD_METHOD MovementPlannerArbiter* Construct_1407a0490(); // sub_1407a0490
     SKD_METHOD int64_t SaveGame_141225060(PathingStreamSaveGame* pathingStreamSaveGame); // sub_141225060
     static SKD_METHOD long long CheckVelocityAgainstMovingSpheres(void* records__p, float* ray_origin /* src: GUESS (low) */, float* ray_dir /* src: GUESS (low) */, char require_min_dist /* src: GUESS (medium) */, float* out_dist /* src: GUESS (medium) */); // sub_1412250c0
-    static SKD_METHOD void* GetSingleton();             // sub_141224a00
+    static __declspec(noinline) void* GetSingleton();             // sub_141224a00
 };
 
 static_assert(sizeof(MovementPlannerArbiter) == 0x70, "MovementPlannerArbiter layout");

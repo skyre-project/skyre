@@ -6,7 +6,7 @@
 #include "types/GASEnvironment.h"
 #include "types/GASFnCall.h"
 #include "types/Struct_140dad2b0.h"
-#include "types/GVClass_141a327d8.h"
+#include "types/GASPointObject.h"
 #include "global_names.h"
 
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
@@ -27,9 +27,9 @@ extern "C" int sub_140dad470(GASFnCall* fnCall) {
         GASGlobalContext* p = obj6->StringContext_pContext;
         GMemoryHeap* q = (GMemoryHeap*)((void*)p->pHeap);
         char* pointMemory = ((char* (*)(GMemoryHeap*, int, int))q->vtbl->Alloc_A)(q, 0x68, 0);
-        GVClass_141a327d8* pointObject;
+        GASPointObject* pointObject;
         if (pointMemory)
-            pointObject = (GVClass_141a327d8*)GASPointObject_ctor_ae910(pointMemory, (char*)fnCall->Env);
+            pointObject = (GASPointObject*)GASPointObject_ctor_ae910(pointMemory, (char*)fnCall->Env);
         else
             pointObject = 0;
         char* unkF0 = (char*)&fnCall->Env->StringContext_pContext;

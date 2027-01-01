@@ -123,16 +123,6 @@ static_assert(sizeof(Struct_140f69b40_matchedInterp) == 0x40, "Struct_140f69b40_
 extern "C" unsigned int DAT_14369a278;
 extern "C" char DAT_141a553a0[];
 extern "C" void NiSingleInterpController_CopyMembers(NiSingleInterpController* self, void* obj, void* a2);  // 140f62de0
-namespace {
-// Restores the TLS tag word when the scope exits.
-struct TagRestore {
-    unsigned* p;
-    unsigned v;
-    __forceinline ~TagRestore() {
-        *p = v;
-    }
-};
-}
 extern "C" float DAT_1417f4248;
 extern "C" float DAT_141a53190;
 extern "C" float DAT_141a53380;
@@ -166,23 +156,10 @@ struct MemoryManager;
 // sub_140f69540: TLS-tag scoped alloc+init of NiTransformController (0x50 bytes), then sub_140f62de0.
 NiTransformController* NiTransformController::CreateAndAttach(void* kCloning /* name src: FO4_PDB */) {
     SKD_FN(140f69540);
-    // Per-thread tag word is set for the duration of the allocation.
-    unsigned int* tagSlot = &tls_memContext;  // src: GUESS (medium)
-    unsigned int savedTag = *tagSlot;  // src: GUESS (high)
-    *tagSlot = MC_GB_ANIMATION;
-    TagRestore restore = {tagSlot, savedTag};  // src: GUESS (low)
-    NiTransformController* result;  // src: GUESS (medium)
-    NiSingleInterpController* mem = (NiSingleInterpController*)MemoryManager::Instance().Allocate(0x50, 0, false);  // src: GUESS (medium)
-    result = (NiTransformController*)mem;
-    if (mem) {
-        mem->Construct();
-        // Writes the vtable pointer at offset 0 of the new object.
-        (*(void**)result) = NiTransformController_vftable;
-    } else {
-        result = nullptr;
-    }
-    NiSingleInterpController_CopyMembers(this, result, kCloning);
-    return result;
+    AutoMemContext context(MC_GB_ANIMATION);
+    NiTransformController* clone = (NiTransformController*)new made::NiTransformController;
+    NiSingleInterpController_CopyMembers(this, clone, kCloning);
+    return clone;
 }
 
 // sub_140f69660  name: NiTransformController::IsEqual  // src: FO4_PDB (NiTransformController::IsEqual, vttail_end sim 1.00)

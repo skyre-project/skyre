@@ -22,20 +22,16 @@ struct ScrapArray;
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(void* arr /* src: GUESS (low) */);  // 140ce11f0
 
-extern "C" void sub_14101bc90(Struct_14101bc90_self* self /* src: GUESS (medium) */) {
-    try {
-        // Clear each scrap array only when its head pointer is non-null.
-        if (self->secondaryEntries) {
-            BSScrapArrayAllocator_Deallocate(&self->secondaryAllocator);
-            self->secondaryCount = 0;
-        }
-        BSTArrayBase_dtor_e0ca0(&self->secondaryCount);
-        if (self->primaryEntries) {
-            BSScrapArrayAllocator_Deallocate(&self->primaryAllocator);
-            self->primaryCount = 0;
-        }
-        BSTArrayBase_dtor_e0ca0(&self->primaryCount);
-    } catch (...) {
-        throw;
+extern "C" void sub_14101bc90(Struct_14101bc90_self* self /* src: GUESS (medium) */) throw(...) {
+    // Clear each scrap array only when its head pointer is non-null.
+    if (self->secondaryEntries) {
+        BSScrapArrayAllocator_Deallocate(&self->secondaryAllocator);
+        self->secondaryCount = 0;
     }
+    BSTArrayBase_dtor_e0ca0(&self->secondaryCount);
+    if (self->primaryEntries) {
+        BSScrapArrayAllocator_Deallocate(&self->primaryAllocator);
+        self->primaryCount = 0;
+    }
+    BSTArrayBase_dtor_e0ca0(&self->primaryCount);
 }

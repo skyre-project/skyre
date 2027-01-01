@@ -1,6 +1,6 @@
 // name: BSResource::OpenResource  // src: GUESS (confidence: low) (resolves a ref-counted handle, optionally maps name via vfunc 0x50, then dispatches to sub_140fc86e0)
 // sub_14020bed0 -- fetch a ref-counted handle (fast path or via ref swap) then dispatch
-#include "types/Struct_140152b50.h"
+#include "types/BSResourceEntry.h"
 #include "polymorphic_object.h"
 #include "types/BSResource__Stream.h"
 #include "types/BSResourceOpenContext.h"
@@ -47,7 +47,7 @@ typedef bool (*VF50)(void*, void*);
 }
 
 extern "C" unsigned sub_14020bed0(Struct_14020bed0* self /* src: GUESS (medium) */,
-                                  Struct_140152b50* holder /* src: GUESS (medium) */,
+                                  BSResourceEntry* holder /* src: GUESS (medium) */,
                                   const char* name /* src: GUESS (low) */,
                                   BSResourceOpenContext* ctx /* src: GUESS (low) */,
                                   int mode /* src: GUESS (medium) */) {
@@ -56,17 +56,17 @@ extern "C" unsigned sub_14020bed0(Struct_14020bed0* self /* src: GUESS (medium) 
     if (mode == 0x10000000) {
         result = BSResource_ResolveQueuedRequest(self, holder, name, self->unk160, (void**)&out.p);
     } else {
-        RC* handle = (RC*)holder->stream;  // src: GUESS (medium)
+        RC* handle = (RC*)holder->resourceStream;  // src: GUESS (medium)
         if (handle) addref(handle);
         void* handleCopy = handle;  // src: GUESS (low)
-        BSTSmartPointer_CompareExchange_51e20(&holder->stream, &handleCopy, &out.p);
+        BSTSmartPointer_CompareExchange_51e20(&holder->resourceStream, &handleCopy, &out.p);
         if (handle) release(handle);
     }
     if (out.p) {
         void* resolved = 0;  // src: GUESS (low)
         if (!name && ((bool (*)(void*, void*))(*(const BSResource__Stream_vtbl**)out.p)->DoGetName)(out.p, &resolved))  // class: RECORDED (receiver seen in the original game)
             name = (const char*)resolved;
-        BSModelDB_DBTraits_Create(&out.p, name, ctx, &holder->resource, &holder->openContext);
+        BSModelDB_DBTraits_Create(&out.p, name, ctx, &holder->loadedObject, &holder->loadRequest);
         result = 0;
         BSFixedString_Release(&resolved);
     }

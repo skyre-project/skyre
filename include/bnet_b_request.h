@@ -22,10 +22,6 @@ extern "C" void bnet_Request_AddSessionToken(bnet::Request* self, msvc::SharedPo
 
 namespace bnet {
 
-constexpr size_t kWriterOffset = 0x21FB8;
-
-// What each request with a JSON body has behind the HTTP request.
-__forceinline void* WriterOf(Request* self) { return (char*)self + kWriterOffset; }
 
 __forceinline long long AccountErrorOf(const HttpResponse* response) {
     return bnet_ResultFromCoreError(response->status, response->code, response->context);
@@ -38,9 +34,6 @@ __forceinline long long PlatformErrorOf(const HttpResponse* response) {
 
 // The base class of the requests that answer in JSON: takes the callback and asks the server for JSON. useCallback fills
 // the callback's first fields.
-struct JsonRequest : Request {          // the base class of the requests that answer in JSON
-    void* unk23038;                     // src: SHAPE
-};
 __forceinline void ConstructJsonRequest(Request* self, const void* vtbl, int service, const char* path, int hasBody, bool flag1, bool flag2,
                                         OwnedPointer* callback, void (*useCallback)(Request* self)) {
     bnet_Request_ctor_d39a0(self, service, path, hasBody, flag1, flag2);
@@ -49,13 +42,11 @@ __forceinline void ConstructJsonRequest(Request* self, const void* vtbl, int ser
     self->callback = *callback;
     callback->object = nullptr;
     callback->deleter = nullptr;
-    ((JsonRequest*)self)->unk23038 = nullptr;  // the last field of the base class
+    ((JsonRequest*)self)->error = 0;  // the last field of the base class
     useCallback(self);
     const wchar_t* json = L"application/json";
     bnet_Request_AddHeader_49740(self, L"Accept", &json);
 }
-
-__forceinline void SetVtbl(Request* self, const void* vtbl) { self->vtbl = (const Request::Vtbl*)vtbl; }
 
 // Gives the request a share of its own of the session.
 __forceinline void SetSession(Request* self, const msvc::SharedPointer* session) {

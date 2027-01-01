@@ -25,26 +25,22 @@ extern "C" void BSPathingLocation_dtor_b6ab0(void* entry);  // 1411b6ab0
 extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 
-extern "C" void sub_1408af190(ScrapArray* arr /* src: GUESS (medium) */) {
-    try {
-        Struct_1408af190_base* base = (Struct_1408af190_base*)arr;  // src: GUESS (high)
-        Struct_1408af190_entries* entries = (Struct_1408af190_entries*)base->entries;  // src: GUESS (medium)
-        unsigned int* count = (unsigned int*)&base->entryCount;  // src: GUESS (high)
-        if (entries) {
-            if (*count) {
-                char* entry = (char*)&entries->location;  // src: GUESS (medium)
-                size_t remaining = *count;  // src: GUESS (high)
-                do {
-                    BSPathingLocation_dtor_b6ab0(entry);
-                    entry += 0x50;
-                    --remaining;
-                } while (remaining);
-            }
-            BSScrapArrayAllocator_Deallocate(arr);
-            *count = 0;
+extern "C" void sub_1408af190(ScrapArray* arr /* src: GUESS (medium) */) throw(...) {
+    Struct_1408af190_base* base = (Struct_1408af190_base*)arr;  // src: GUESS (high)
+    Struct_1408af190_entries* entries = (Struct_1408af190_entries*)base->entries;  // src: GUESS (medium)
+    unsigned int* count = (unsigned int*)&base->entryCount;  // src: GUESS (high)
+    if (entries) {
+        if (*count) {
+            char* entry = (char*)&entries->location;  // src: GUESS (medium)
+            size_t remaining = *count;  // src: GUESS (high)
+            do {
+                BSPathingLocation_dtor_b6ab0(entry);
+                entry += 0x50;
+                --remaining;
+            } while (remaining);
         }
-        BSTArrayBase_dtor_e0ca0(count);
-    } catch (...) {
-        throw;
+        BSScrapArrayAllocator_Deallocate(arr);
+        *count = 0;
     }
+    BSTArrayBase_dtor_e0ca0(count);
 }

@@ -18,22 +18,18 @@ struct Struct_140131f10_i {
 };
 static_assert(sizeof(Struct_140131f10_i) == 0x40, "Struct_140131f10_i layout");
 }
-extern "C" void* sub_140131f10(void* a1, char* begin, char* end, char* dest) {
+extern "C" void* sub_140131f10(void* a1, char* begin, char* end, char* dest) throw(...) {
     void* result = (void*)&a1;
     Struct_140131f10_i* i = (Struct_140131f10_i*)begin;
     Struct_140131f10_d* d = (Struct_140131f10_d*)dest;
-    try {
-        for (; (char*)i != end; ++i) {
-            d->impl = nullptr;
-            char* src = i->impl;
-            if (src) {
-                result = (*(void* (**)(void*, void*))(*(char**)src))(src, d);
-                d->impl = result;
-            }
-            ++d;
+    for (; (char*)i != end; ++i) {
+        d->impl = nullptr;
+        char* src = i->impl;
+        if (src) {
+            result = (*(void* (**)(void*, void*))(*(char**)src))(src, d);
+            d->impl = result;
         }
-    } catch (...) {
-        throw;
+        ++d;
     }
     return result;
 }

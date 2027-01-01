@@ -3,7 +3,7 @@
 #include "types/hkStreamReader.h"
 #include "types/hkDataWorld.h"
 #include <windows.h>
-#include "types/Struct_140ab59a0.h"
+#include "types/hkCachedHashMap.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -42,7 +42,7 @@ struct hkXmlStreamParser;
 struct hkStreamReader;
 extern "C" void* hkXmlStreamParser_ctor(hkXmlStreamParser* self, hkStreamReader* reader);  // 140cc0c90
 extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
-extern "C" Struct_140ab59a0* hkCachedHashMap_ctor_b5560(void** out);  // 140ab5560
+extern "C" hkCachedHashMap* hkCachedHashMap_ctor_b5560(void** out);  // 140ab5560
 extern "C" int hkString_strLen(const char* s);  // 140aa5a90
 extern "C" void* Reader_getString(void* self, void* range);  // 140c6e3f0
 

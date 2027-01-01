@@ -13,6 +13,7 @@
 #include <stdint.h>
 #include "types/MemoryManager.h"
 #include "global_names.h"  // global names
+#include "creator_managers.h"
 
 namespace {
 // Struct_1407aa3f0_outRef: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -81,19 +82,7 @@ struct Opaque_1407aa3f0_sub;
 extern "C" void BSTArray_dtor_6cf60(long long* self);  // 14046cf60
 extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned long long key);  // 140ce2570
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void dtor_14178dd40();
-extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" float DAT_1420b8218;
-extern "C" char DAT_1420b32b8[];
-extern "C" char DAT_1431edf88[];
-extern "C" unsigned long long DAT_1431edf8c;
-extern "C" unsigned int DAT_1431edf94;
-extern "C" void* DAT_1431edf98;
-extern "C" void* DAT_1431ee5a0;
-extern "C" int DAT_1431ee5a8;
 namespace {
 struct ScatterEntry {
     unsigned int key;
@@ -113,29 +102,17 @@ bool MovementPlannerAgentWarp::BuildForwardRequest(void** outRef /* src: GUESS (
     unsigned int key = source->GetType();  // src: GUESS (medium)
     Struct_1407aa3f0_created* created = nullptr;  // src: GUESS (medium)
 
-    if (AutoRegisterCombatPathingRequestGeneric_ctor_ee790_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&AutoRegisterCombatPathingRequestGeneric_ctor_ee790_guard);
-        if (AutoRegisterCombatPathingRequestGeneric_ctor_ee790_guard == -1) {
-            memset(AutoRegisterCombatPathingRequestGeneric_ctor_ee790_static_data_2, 0, 0x620);
-            _ReadWriteBarrier();
-            AutoRegisterCombatPathingRequestGeneric_ctor_ee790_static_qword = 0;
-            AutoRegisterCombatPathingRequestGeneric_ctor_ee790_static_pScatterEntry = AutoRegisterCombatPathingRequestGeneric_ctor_ee790_static_data;
-            AutoRegisterCombatPathingRequestGeneric_ctor_ee790_static_int = 0;
-            AutoRegisterCombatPathingRequestGeneric_ctor_ee790_static_pScatterEntry_2 = nullptr;
-            crt_atexit(dtor_14178dd40);
-            crt_Init_thread_footer(&AutoRegisterCombatPathingRequestGeneric_ctor_ee790_guard);
-        }
-    }
+    creator_managers::PathingRequests* pathingRequests = creator_managers::PathingRequests::GetSingleton();
 
     unsigned int hash;  // src: GUESS (medium)
     BSCRC32_CRC_4Bytes(&hash, key);
 
-    ScatterEntry* table = (ScatterEntry*)AutoRegisterCombatPathingRequestGeneric_ctor_ee790_static_pScatterEntry_2;  // src: GUESS (medium)
+    ScatterEntry* table = (ScatterEntry*)((void*)pathingRequests->creators.entries);  // src: GUESS (medium)
     if (table) {
-        unsigned int mask = (unsigned int)AutoRegisterCombatPathingRequestGeneric_ctor_ee790_static_qword - 1;  // src: GUESS (medium)
+        unsigned int mask = pathingRequests->creators.capacity - 1;  // src: GUESS (medium)
         ScatterEntry* entry = &table[hash & mask];  // src: GUESS (medium)
         if (entry->next != nullptr) {
-            ScatterEntry* sentinel = (ScatterEntry*)AutoRegisterCombatPathingRequestGeneric_ctor_ee790_static_pScatterEntry;  // src: GUESS (medium)
+            ScatterEntry* sentinel = (ScatterEntry*)((void*)pathingRequests->creators.sentinel);  // src: GUESS (medium)
             while (entry->key != key) {
                 entry = entry->next;
                 if (entry == sentinel)

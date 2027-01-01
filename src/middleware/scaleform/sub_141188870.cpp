@@ -5,7 +5,7 @@
 // D3D11 viewport/state through the device context at a1+0x498, builds the 2D projection matrix at a1+0x4d0 and
 // binds the default shaders/buffers.
 #include "types/GMemoryHeap.h"
-#include "types/GVClass_141ab7768.h"
+#include "types/GRendererD3D1xImpl.h"
 #include <string.h>
 #include "global_names.h"  // global names
 
@@ -35,7 +35,7 @@ extern "C" long long GFxMatrix2D_SetIdentity(unsigned long long* matrix);  // 14
 extern "C" float* GMatrix2D_Append(float* self, float* next);  // 140d034f0
 extern "C" void GArrayDataBase_GRenderer_BlendType_Resize(void* rcx, unsigned long long rdx);  // 14118f960
 extern "C" char GPrimitiveBufferD3D1x_Initialize(long long* self);  // 141189850
-extern "C" long long GRendererD3D1xImpl_ApplyColor(GVClass_141ab7768* self, unsigned char* color);  // 141188340
+extern "C" long long GRendererD3D1xImpl_ApplyColor(GRendererD3D1xImpl* self, unsigned char* color);  // 141188340
 extern "C" long long GRendererD3D1xImpl_ApplyMatrix(char* renderState, const float* a2);  // 1411884f0
 extern "C" void* D3D1xRenderer_LockVertices(char* self, int count, int vertexSize);  // 14118d6b0
 extern "C" char DAT_141829440[];
@@ -50,7 +50,7 @@ __forceinline F vslot(void* obj, int off) {
 }
 }
 
-extern "C" void sub_141188870(GVClass_141ab7768* self /* src: GUESS (medium) */, unsigned char* source /* src: GUESS (low) */, int* viewInfo /* src: GUESS (low) */, float value0 /* src: GUESS (low) */, float value1 /* src: GUESS (low) */, float value2 /* src: GUESS (low) */, float value3 /* src: GUESS (low) */) {
+extern "C" void sub_141188870(GRendererD3D1xImpl* self /* src: GUESS (medium) */, unsigned char* source /* src: GUESS (low) */, int* viewInfo /* src: GUESS (low) */, float value0 /* src: GUESS (low) */, float value1 /* src: GUESS (low) */, float value2 /* src: GUESS (low) */, float value3 /* src: GUESS (low) */) {
     if (!self->isInitialized)
         return;
     void* ctx = self->deviceContext;

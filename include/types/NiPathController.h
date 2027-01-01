@@ -130,7 +130,7 @@ struct NiPathController : public NiTimeController {
     SKD_METHOD void Destruct();                         // sub_140f829d0
     SKD_METHOD void Update(float* time /* src: GUESS (medium) */);           // sub_140f82aa0
     SKD_METHOD long long ProcessClone(NiCloningProcess* kCloning /* name src: FO4_PDB */);           // sub_140f83160
-    SKD_METHOD NiPathController* Construct(char* pkPathData /* name src: FO4_PDB */ /* src: GUESS (low) */, char* pkPctData /* name src: FO4_PDB */ /* src: GUESS (low) */);           // sub_140f831b0
+    __declspec(noinline) NiPathController* Construct(char* pkPathData /* name src: FO4_PDB */ /* src: GUESS (low) */, char* pkPctData /* name src: FO4_PDB */ /* src: GUESS (low) */);           // sub_140f831b0
     SKD_METHOD NiPathController* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_140f84690
     SKD_METHOD unsigned int CopyMembers(NiPathController* pkDest /* name src: FO4_PDB */, void* kCloning /* name src: FO4_PDB */); // sub_140f82170
     SKD_METHOD void ReplacePathData(void* replaceKeys /* src: GUESS (low) */, int replaceCount /* src: GUESS (low) */, int replaceType /* src: GUESS (low) */); // sub_140f82da0
@@ -140,11 +140,11 @@ struct NiPathController : public NiTimeController {
     SKD_METHOD void RebuildPathLengthTable();           // sub_140f841c0
     SKD_METHOD float PathSpeed(int indexA /* src: GUESS (low) */, int indexB /* src: GUESS (low) */, float time /* src: GUESS (high) */);        // sub_140f842d0
     SKD_METHOD float PathLength(int iI0 /* name src: FO4_PDB */, int iI1 /* name src: FO4_PDB */, float fTime /* name src: FO4_PDB */);              // sub_140f84370
-    static SKD_METHOD NiPathController* CreateObject(); // sub_140f828e0
+    static __declspec(noinline) NiPathController* CreateObject(); // sub_140f828e0
     SKD_METHOD void* CalcRefFrame(unsigned key0 /* src: GUESS (high) */, unsigned key1 /* src: GUESS (high) */, float t /* src: GUESS (high) */, void* result__p); // sub_140f832e0
     SKD_METHOD void* GetLoc(float fTime /* name src: FO4_PDB */, unsigned int* uiI1 /* name src: FO4_PDB */, unsigned int* uiI2 /* name src: FO4_PDB */, float* fNormTime /* name src: FO4_PDB */); // sub_140f84050
     SKD_METHOD void* GenPathInterp(void* outRecord__p, int firstIndex /* src: GUESS (low) */, int secondIndex /* src: GUESS (low) */, float unusedTime /* src: GUESS (low) */); // sub_140f83250
-    static SKD_METHOD NiPathController* Create();       // sub_140f84490
+    static __declspec(noinline) NiPathController* Create();       // sub_140f84490
 };
 
 static_assert(sizeof(NiPathController) == 0x88, "NiPathController layout");

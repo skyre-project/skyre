@@ -34,23 +34,8 @@ struct Struct_141238b90_record {
 static_assert(sizeof(Struct_141238b90_record) == 0x48, "Struct_141238b90_record layout");
 }
 namespace {
-// Struct_141238b90_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// BSPathSmootherPOVSearch: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of BSPathSmootherPOVSearch at the same offsets
-struct Struct_141238b90_self {
-    unsigned char _pad_0[0x1C0];
-    int startX;                         // 1C0  src: GUESS (low)
-    int startY;                         // 1C4  src: GUESS (low)
-    int startZ;                         // 1C8  src: GUESS (low)
-    unsigned char _pad_1CC[0x14];
-    int goalX;                         // 1E0  src: GUESS (low)
-    int goalY;                         // 1E4  src: GUESS (low)
-    int goalZ;                         // 1E8  src: GUESS (low)
-    unsigned char _pad_1EC[0xF4];
-    void* startPov;                       // 2E0
-    void* goalPov;                       // 2E8
-    void* tracker;                       // 2F0
-};
-static_assert(sizeof(Struct_141238b90_self) == 0x2F8, "Struct_141238b90_self layout");
 }
 typedef unsigned long long u64;
 extern "C" float DAT_14331c458;
@@ -65,7 +50,7 @@ extern "C" long long BSPathSmootherPOVSearch_AddGoalPOVsForGoalsOnNavMeshEdge(ch
 // Builds two 0x48-byte records into self+0x2e0 / self+0x2e8, then runs the post-init chain (tail-calls sub_14123a7f0).
 long long BSPathSmootherPOVSearch::InitializeMotionRecords() {
     SKD_FN(141238b90);
-    Struct_141238b90_self* self /* src: GUESS (medium) */ = (Struct_141238b90_self*)this;
+    BSPathSmootherPOVSearch* self /* src: GUESS (medium) */ = (BSPathSmootherPOVSearch*)this;
     Struct_141238b90_record* record;  // src: GUESS (medium)
     // One-time init guard for the memory manager before the first allocation.
     record = (Struct_141238b90_record*)MemoryManager::Instance().GetThreadScrapHeap(0)->Allocate(0x48, 8);
@@ -83,9 +68,9 @@ long long BSPathSmootherPOVSearch::InitializeMotionRecords() {
     }
     self->startPov = record;
     record->kind = 2;
-    *(int*)&((Struct_141238b90_record*)self->startPov)->positionX = self->startX;  // src: GUESS (confidence: low) (read off the code: member Struct_141238b90_record)
-    *(int*)&((Struct_141238b90_record*)self->startPov)->positionY = self->startY;
-    *(int*)&((Struct_141238b90_record*)self->startPov)->positionZ = self->startZ;
+    *(int*)&((Struct_141238b90_record*)self->startPov)->positionX = (*(int*)&self->startTriLocationLocation.x);  // src: GUESS (confidence: low) (read off the code: member Struct_141238b90_record)
+    *(int*)&((Struct_141238b90_record*)self->startPov)->positionY = (*(int*)&self->startTriLocationLocation.y);
+    *(int*)&((Struct_141238b90_record*)self->startPov)->positionZ = (*(int*)&self->startTriLocationLocation.z);
     ((Struct_141238b90_record*)self->startPov)->radius = 0;
     {
         char* obj = (char*)self->tracker;  // src: GUESS (medium)
@@ -110,9 +95,9 @@ long long BSPathSmootherPOVSearch::InitializeMotionRecords() {
     }
     self->goalPov = record;
     record->kind = 3;
-    ((Struct_141238b90_unk2E8*)self->goalPov)->positionX = self->goalX;
-    ((Struct_141238b90_unk2E8*)self->goalPov)->positionY = self->goalY;
-    ((Struct_141238b90_unk2E8*)self->goalPov)->positionZ = self->goalZ;
+    ((Struct_141238b90_unk2E8*)self->goalPov)->positionX = (*(int*)&self->goalTriLocationLocation.x);
+    ((Struct_141238b90_unk2E8*)self->goalPov)->positionY = (*(int*)&self->goalTriLocationLocation.y);
+    ((Struct_141238b90_unk2E8*)self->goalPov)->positionZ = (*(int*)&self->goalTriLocationLocation.z);
     ((Struct_141238b90_unk2E8*)self->goalPov)->radius = 0;
     {
         char* obj = (char*)self->tracker;  // src: GUESS (medium)

@@ -219,14 +219,10 @@ void WeaponObject::Destruct() {
 bhkBlendCollisionObject* WeaponObject::Construct(int initArg /* src: GUESS (low) */, void* geometryRef /* src: GUESS (low) */, NiNode* sceneNode /* src: GUESS (low) */, long long source /* src: GUESS (low) */, char arg6 /* src: GUESS (low) */) {
     SKD_FN(14107fba0);
     bhkBlendCollisionObject* self /* src: GUESS (high) */ = this;
-    try {
-        // base ctor first, then install this class's vtable
-        self->Construct_14108cd10();
-        (*(void**)self) = WeaponObject_vftable;
-        WeaponObject_Init(self, initArg, geometryRef, sceneNode, source, arg6);
-    } catch (...) {
-        throw;
-    }
+    // base ctor first, then install this class's vtable
+    self->Construct_14108cd10();
+    (*(void**)self) = WeaponObject_vftable;
+    WeaponObject_Init(self, initArg, geometryRef, sceneNode, source, arg6);
     return self;
 }
 

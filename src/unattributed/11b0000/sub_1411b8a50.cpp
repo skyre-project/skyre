@@ -9,7 +9,7 @@
 extern "C" char vtbl_1417efb40[];
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void*, void*, unsigned int, unsigned int);  // 140ce0a20
 
-extern "C" void sub_1411b8a50(clib::BSScrapArray<void>* arr /* src: GUESS (medium) */, u64* val /* src: GUESS (medium) */) {
+extern "C" void sub_1411b8a50(clib::BSScrapArray<void>* arr /* src: GUESS (medium) */, u64* val /* src: GUESS (medium) */) throw(...) {
     struct Functor {
         void* vtbl;
         void* owner;
@@ -17,11 +17,7 @@ extern "C" void sub_1411b8a50(clib::BSScrapArray<void>* arr /* src: GUESS (mediu
     f.vtbl = vtbl_1417efb40;
     f.owner = arr;
     unsigned idx;  // src: GUESS (medium)
-    try {
-        idx = BSTArrayBase_AddUninitialized(&arr->size, &f, arr->capacity, 8);
-    } catch (...) {
-        throw;
-    }
+    idx = BSTArrayBase_AddUninitialized(&arr->size, &f, arr->capacity, 8);
     // -1 means ReserveSlot failed; nothing is stored in that case
     if (idx != 0xffffffffu)
         ((unsigned long long*)arr->data)[idx] = *val;  // data(+8)[idx]

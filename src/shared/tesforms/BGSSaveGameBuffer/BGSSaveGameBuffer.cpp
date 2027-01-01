@@ -378,19 +378,15 @@ void BGSSaveGameBuffer::WriteEntryTable() {
 
 // sub_140639920  name: BGSSaveGameBuffer::~BGSSaveGameBuffer  // src: FO4_PDB (order: between 140639900 and 140639990; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 92, here 104)
 // sub_140639920 -- BGSSaveGameBuffer-style dtor: vptr = vtbl_14190c3f8; free the buffer (+8) through the MemoryManager; +8 = 0.
-void BGSSaveGameBuffer::Destruct() {
+void BGSSaveGameBuffer::Destruct() noexcept {
     SKD_FN(140639920);
     (*(void**)this) = vtbl_14190c3f8;
     void* buffer = this->buffer;  // src: GUESS (high) (saved before the buffer pointer is cleared)
     if (MemoryManager_Instance_uiinitFence != 2) {
-        try {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        } catch (...) { throw; }
+        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     }
     // MemoryManager::Deallocate(manager, buffer, 0)
-    try {
-        MemoryManager_Instance_cbuffer.Deallocate(buffer, 0);
-    } catch (...) { throw; }
+    MemoryManager_Instance_cbuffer.Deallocate(buffer, 0);
     this->buffer = 0;
 }
 
@@ -414,18 +410,14 @@ void BGSSaveGameBuffer::SaveDataEndian(const void* src /* src: GUESS (medium) */
 // BGSSaveGameBuffer scalar/deleting dtor: release buffer via MM, optional free (flags&1).
 BGSSaveGameBuffer* BGSSaveGameBuffer::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14063a250);
-    try {
-        // restore the vtable of the base before releasing the buffer
-        (*(void**)this) = BGSSaveGameBuffer_vftable;
-        void* buffer = this->buffer;  // src: GUESS (high)
-        MemoryManager::Instance().Deallocate(buffer, false);
-        this->buffer = 0;
-        // bit 0 of flags: free the object itself (size 0x18)
-        if (flags & 1)
-            operator_delete_sized(this, 0x18);
-    } catch (...) {
-        throw;
-    }
+    // restore the vtable of the base before releasing the buffer
+    (*(void**)this) = BGSSaveGameBuffer_vftable;
+    void* buffer = this->buffer;  // src: GUESS (high)
+    MemoryManager::Instance().Deallocate(buffer, false);
+    this->buffer = 0;
+    // bit 0 of flags: free the object itself (size 0x18)
+    if (flags & 1)
+        operator_delete_sized(this, 0x18);
     return this;
 }
 

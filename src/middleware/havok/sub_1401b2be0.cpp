@@ -37,29 +37,25 @@ extern "C" char DAT_1420bce08[];
 extern "C" unsigned long DAT_14325a844;
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" __int64 sub_1401b2be0(Struct_1401b2be0_p* self /* src: GUESS (medium) */) {
-    try {
-        Struct_1401b2be0_p* p = self;
-        __int64 blockStart = p->blockStart;
-        if (blockStart == (long long)p->entries)
-            p->entryCount = 0;
-        int count = p->count;
-        hkMemoryRouter* value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        int byteSize = (0x30 * count + 0x7F) & 0xFFFFFF80;
-        int size = (byteSize + 0xF) & 0xFFFFFFF0;
-        if (byteSize > value->stack.slabSize || blockStart + (__int64)size != (long long)value->stack.cur || (long long)value->stack.firstNonLifoEnd == blockStart)
-            hkLifoAllocator_slowBlockFree(value, (void*)blockStart, size);
-        else
-            *(long long*)&value->stack.cur = blockStart;
+extern "C" __int64 sub_1401b2be0(Struct_1401b2be0_p* self /* src: GUESS (medium) */) throw(...) {
+    Struct_1401b2be0_p* p = self;
+    __int64 blockStart = p->blockStart;
+    if (blockStart == (long long)p->entries)
         p->entryCount = 0;
-        unsigned int r = p->capacityAndFlags;
-        __int64 result = r;
-        if ((int)r >= 0)
-            result = ((__int64 (*)(hkMemoryAllocator*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, p->entries, 0x30 * (r & 0x3FFFFFFF));
-        p->entries = 0;
-        p->capacityAndFlags = 0x80000000;
-        return result;
-    } catch (...) {
-        throw;
-    }
+    int count = p->count;
+    hkMemoryRouter* value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    int byteSize = (0x30 * count + 0x7F) & 0xFFFFFF80;
+    int size = (byteSize + 0xF) & 0xFFFFFFF0;
+    if (byteSize > value->stack.slabSize || blockStart + (__int64)size != (long long)value->stack.cur || (long long)value->stack.firstNonLifoEnd == blockStart)
+        hkLifoAllocator_slowBlockFree(value, (void*)blockStart, size);
+    else
+        *(long long*)&value->stack.cur = blockStart;
+    p->entryCount = 0;
+    unsigned int r = p->capacityAndFlags;
+    __int64 result = r;
+    if ((int)r >= 0)
+        result = ((__int64 (*)(hkMemoryAllocator*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, p->entries, 0x30 * (r & 0x3FFFFFFF));
+    p->entries = 0;
+    p->capacityAndFlags = 0x80000000;
+    return result;
 }

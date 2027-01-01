@@ -29,7 +29,7 @@
 #include <stddef.h>
 #include <new>
 #include "types/BaseExtraList.h"
-#include "types/Struct_140228200.h"
+#include "types/_nested.h"
 #include "types/ExtraDataList.h"
 #include "types/TESObjectWEAP.h"
 #include "types/UIMessageQueue.h"
@@ -1429,14 +1429,14 @@ void InventoryMenu::ItemCardListCallback(FxDelegateArgs* self) {
                     enchantmentChargeF = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(newCharge), _mm_set_ss(zero)));
                 }
 
-                Struct_140228200* extraLists = (Struct_140228200*)innerPointer->extraLists;
-                BaseExtraList* baseExtraList = (BaseExtraList*)(extraLists ? extraLists->extraList : nullptr);
+                clib::BSSimpleList<ExtraDataList*>* extraLists = (clib::BSSimpleList<ExtraDataList*>*)innerPointer->extraLists;
+                BaseExtraList* baseExtraList = (BaseExtraList*)(extraLists ? extraLists->item : nullptr);
                 Opaque_140944590_v17* playerChanges = (Opaque_140944590_v17*)TESObjectREFR_GetInventoryChanges((char*)(*(PlayerCharacter**)&g_pPlayer));
                 ItemChange_SetItemCurrentCharge(innerPointer, enchantmentChargeF, playerChanges, baseExtraList);
 
-                Struct_140228200* reloadedExtraLists = (Struct_140228200*)innerPointer->extraLists;
+                clib::BSSimpleList<ExtraDataList*>* reloadedExtraLists = (clib::BSSimpleList<ExtraDataList*>*)innerPointer->extraLists;
                 if (reloadedExtraLists) {
-                    BaseExtraList_tu* unk00 = (BaseExtraList_tu*)reloadedExtraLists->extraList;
+                    BaseExtraList_tu* unk00 = (BaseExtraList_tu*)reloadedExtraLists->item;
                     if (unk00) {
                         if (ExtraDataList_IsWorn(unk00, 1, 0)) {
                             TESObjectWEAP* object = (TESObjectWEAP*)(innerPointer->object);

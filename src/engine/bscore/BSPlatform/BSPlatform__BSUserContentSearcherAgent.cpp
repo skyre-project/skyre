@@ -1104,24 +1104,20 @@ void* BSPlatform__BSUserContentSearcherAgent::sub_14132da40(void* src /* src: GU
     slf_local_t1& call_result /* src: GUESS (low) */ = *reinterpret_cast<slf_local_t1*>(slf_local + 0x8 + 0x38);
     static_assert(sizeof(slf_local_t1) <= 0x8, "splitlocal_fix: call_result overruns its retail slot");
     call_result = 0;
-    try {
-        void* obj = ((Struct_14132be60_owner*)owner)->callback;  // src: GUESS (medium) (held object at owner+0x38)
-        if (obj) {
-            // optional vcall (slot 0) whose result lands in the stack temp
-            call_result = (*(long long (**)(void*, void*))(*(char**)obj))(obj, local);
-        }
-        Opaque_14132da40_result* result /* src: GUESS (medium) */ = (Opaque_14132da40_result*)sub_14132eea0(this, src, local);
-        void* obj2 = ((Struct_14132be60_owner*)owner)->callback;  // src: GUESS (low) (re-read of held object before release)
-        if (obj2) {
-            bool nz /* src: GUESS (medium) */ = obj2 != owner;
-            // release the held object via vfunc +0x20
-            (*(void (**)(void*, bool))(*(char**)obj2 + 0x20))(obj2, nz);
-            ((Struct_14132be60_owner*)owner)->callback = 0;
-        }
-        return result;
-    } catch (...) {
-        throw;
+    void* obj = ((Struct_14132be60_owner*)owner)->callback;  // src: GUESS (medium) (held object at owner+0x38)
+    if (obj) {
+        // optional vcall (slot 0) whose result lands in the stack temp
+        call_result = (*(long long (**)(void*, void*))(*(char**)obj))(obj, local);
     }
+    Opaque_14132da40_result* result /* src: GUESS (medium) */ = (Opaque_14132da40_result*)sub_14132eea0(this, src, local);
+    void* obj2 = ((Struct_14132be60_owner*)owner)->callback;  // src: GUESS (low) (re-read of held object before release)
+    if (obj2) {
+        bool nz /* src: GUESS (medium) */ = obj2 != owner;
+        // release the held object via vfunc +0x20
+        (*(void (**)(void*, bool))(*(char**)obj2 + 0x20))(obj2, nz);
+        ((Struct_14132be60_owner*)owner)->callback = 0;
+    }
+    return result;
 }
 
 // sub_14132dae0  name: bnet::Mods::SearchPlayerBundles  // src: GUESS (confidence: high) (the function name string is passed to the async-request registration call; builds bundle-ID list the)

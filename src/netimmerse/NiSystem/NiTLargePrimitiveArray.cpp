@@ -10,15 +10,11 @@ extern "C" char vtbl_141a470c8[];
 // Scalar deleting dtor for NiTLargeArray<TESForm*>: reset vptr, free member buffer, optionally sized-delete this (0x20).
 NiTLargePrimitiveArray* NiTLargePrimitiveArray::DeletingDtor_TESForm(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140317c90);
-    try {
-        ((void**)this)[0] = NiTLargeArray_TESForm_Ptr_NiTMallocInterface_TESForm_Ptr_vftable;
-        crt_NiFree(((void**)this)[1]);  // src: GUESS (low)
-        // Bit 0 of the flags requests the sized operator delete path.
-        if ((deleteFlags & 1) != 0)
-            operator_delete_sized(this, 0x20);
-    } catch (...) {
-        throw;
-    }
+    ((void**)this)[0] = NiTLargeArray_TESForm_Ptr_NiTMallocInterface_TESForm_Ptr_vftable;
+    crt_NiFree(((void**)this)[1]);  // src: GUESS (low)
+    // Bit 0 of the flags requests the sized operator delete path.
+    if ((deleteFlags & 1) != 0)
+        operator_delete_sized(this, 0x20);
     return this;  // src: GUESS (low)
 }
 

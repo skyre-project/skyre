@@ -1,7 +1,6 @@
 // name: GASMatrixObject::TransformPoint  // src: GUESS (confidence: high) (checks Point type 0x10, applies 6-float matrix to x/y, allocates a new point as result)
 // sub_140da1da0: GASMatrixObject::TransformPoint (Scaleform GFx AS Matrix.transformPoint)
 #include "types/GASEnvironment.h"
-#include "types/GVClass_141a327d8.h"
 #include "types/Struct_140da1da0.h"
 #include "types/Struct_140d5f5e0.h"
 #include "types/GASFnCall.h"
@@ -69,7 +68,7 @@ extern "C" void GASFnCall_ThisPtrError(char* a, char* b, __int64 aw3, __int64 aw
 extern "C" double GASValue_ToNumber(Val* v, char* env);  // 140d0e090
 extern "C" char* GASValue_ToObject(char* self, char* environment);  // 140d0e3b0
 extern "C" float* GASMatrixObject_GetMatrixTwips(char* self, float* out, char* env);  // 140da2a90
-extern "C" void** GASPointObject_ctor_ae910(GVClass_141a327d8* self, char* environment);  // 140dae910
+extern "C" void** GASPointObject_ctor_ae910(GASPointObject* self, char* environment);  // 140dae910
 extern "C" __int64 GASPointObject_GetProperties_af380(char* self, __int64* strings, __int64 coordinates);  // 140daf380
 extern "C" long long GASPointObject_SetProperties_afa20(char* self, long long* strings, char* coordinates);  // 140dafa20
 
@@ -124,11 +123,11 @@ extern "C" void sub_140da1da0(GASFnCall* call /* src: GUESS (medium) */) {
     Struct_140d5f5e0* env = (Struct_140d5f5e0*)call->Env;
     Struct_140da1da0* gctx = env->stringContext;
     void* heap = gctx->unk520;
-    GVClass_141a327d8* mem = (GVClass_141a327d8*)(*reinterpret_cast<void** (**)(void*, size_t, __int64)>(*reinterpret_cast<char**>(heap) + 0x50))(
-        heap, 0x68, 0);  // src: GUESS (confidence: low) (read off the code: mem -> GVClass_141a327d8)
-    GVClass_141a327d8* newPt = nullptr;
+    GASPointObject* mem = (GASPointObject*)(*reinterpret_cast<void** (**)(void*, size_t, __int64)>(*reinterpret_cast<char**>(heap) + 0x50))(
+        heap, 0x68, 0);  // src: GUESS (confidence: low) (read off the code: mem -> GASPointObject)
+    GASPointObject* newPt = nullptr;
     if (mem)
-        newPt = (GVClass_141a327d8*)GASPointObject_ctor_ae910(mem, (char*)call->Env);
+        newPt = (GASPointObject*)GASPointObject_ctor_ae910(mem, (char*)call->Env);
 
     {
         Value rProps[2];

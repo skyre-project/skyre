@@ -79,10 +79,10 @@ struct PeakValueModifierEffect : public ValueModifierEffect {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD PeakValueModifierEffect* Construct_1405d9e40(Actor* apCaster /* name src: FO4_PDB */, MagicItem* apSpell /* name src: FO4_PDB */, void* apEffect /* name src: FO4_PDB */);           // sub_1405d9e40
-    SKD_METHOD void Destruct();                         // sub_1405d9e80
+    __declspec(noinline) void Destruct();                         // sub_1405d9e80
     SKD_METHOD long long ClearTargetImpl_1405d9ec0();   // sub_1405d9ec0
     SKD_METHOD void EvaluateConditions_1405da260(float afTimeDelta /* name src: FO4_PDB */, char abForceUpdate /* name src: FO4_PDB */); // sub_1405da260
-    SKD_METHOD PeakValueModifierEffect* DeletingDtor(unsigned int flag /* src: GUESS (high) */);       // sub_1405da550
+    __declspec(noinline) PeakValueModifierEffect* DeletingDtor(unsigned int flag /* src: GUESS (high) */);       // sub_1405da550
     SKD_METHOD bool IsPeakValueMatch(PeakValueModifierEffect* apEffect /* name src: FO4_PDB */); // sub_1405da3a0
     SKD_METHOD void FindAndLinkPeakEffect();            // sub_1405da420
     static __declspec(noinline) PeakValueModifierEffect* Instantiate_1405d9f60(Actor* apCaster /* name src: FO4_PDB */, MagicItem* apSpell /* name src: FO4_PDB */, Effect* apEffect /* name src: FO4_PDB */); // sub_1405d9f60

@@ -54,22 +54,18 @@ __forceinline void Release(void** obj /* src: GUESS (medium) */) {
 // global DAT_14331b548, drop to the Location base vtable (run the owned-cleanup slot when +8 set), free(0x28) on bit 0.
 BSResource___A0xac99f91c__DevNull* BSResource___A0xac99f91c__DevNull::Destruct_140ed0a20(unsigned flags /* src: GUESS (medium) */) {
     SKD_FN(140ed0a20);
-    try {
-        *(void**)this = vtbl_141a44da8;
-        // first embedded reference at +0x20
-        Opaque_140ed0a20_refAt20* refAt20 = (Opaque_140ed0a20_refAt20*)this->nullWriter;  // src: GUESS (high)
-        if (refAt20) Release((void**)refAt20);
-        // second embedded reference at +0x18
-        Opaque_140ed0a20_refAt18* refAt18 = (Opaque_140ed0a20_refAt18*)this->nullReader;  // src: GUESS (high)
-        if (refAt18) Release((void**)refAt18);
-        g_pBSResource_Location_5 = 0;
-        *(void**)this = vtbl_1417ff5b8;
-        if (((BSResource__Location*)this)->mounted) ((void (*)(void*))((const BSResource__Location_vtbl*)vtbl_1417ff5b8)->DoUnmount)(this);  // class: GUESS (confidence: medium) (read, not recorded)
-        // bit 0 requests the scalar-deleting free of the 0x28-byte object
-        if (flags & 1) operator_delete_sized(this, 0x28);
-    } catch (...) {
-        throw;
-    }
+    *(void**)this = vtbl_141a44da8;
+    // first embedded reference at +0x20
+    Opaque_140ed0a20_refAt20* refAt20 = (Opaque_140ed0a20_refAt20*)this->nullWriter;  // src: GUESS (high)
+    if (refAt20) Release((void**)refAt20);
+    // second embedded reference at +0x18
+    Opaque_140ed0a20_refAt18* refAt18 = (Opaque_140ed0a20_refAt18*)this->nullReader;  // src: GUESS (high)
+    if (refAt18) Release((void**)refAt18);
+    g_pBSResource_Location_5 = 0;
+    *(void**)this = vtbl_1417ff5b8;
+    if (((BSResource__Location*)this)->mounted) ((void (*)(void*))((const BSResource__Location_vtbl*)vtbl_1417ff5b8)->DoUnmount)(this);  // class: GUESS (confidence: medium) (read, not recorded)
+    // bit 0 requests the scalar-deleting free of the 0x28-byte object
+    if (flags & 1) operator_delete_sized(this, 0x28);
     return this;
 }
 

@@ -1,6 +1,7 @@
 // BarterMenu: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BarterMenu.h
 #include "mem_context.h"
+#include "types/GFxValue__ObjectInterface.h"
 #include "types/GFxMovieView.h"
 #include "types/GRefCountImplCore.h"
 #include "types/BSHandleRefObject.h"
@@ -79,9 +80,8 @@ extern "C" BSScaleformManager* DAT_14369b060;
 extern "C" UIBlurManager* DAT_143230018;
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
-struct Struct_140cf5a40;
 extern "C" void SendHUDMessage_PushHUDMode(char* a);  // 140935090
-extern "C" bool GFxValue_ObjectInterface_GetMember(Struct_140cf5a40* ctx, char* obj, void* x, char* var, bool flag);
+extern "C" bool GFxValue_ObjectInterface_GetMember(GFxValue__ObjectInterface* ctx, char* obj, void* x, char* var, bool flag);
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
 extern "C" void* DAT_14219ded8;
 extern "C" void* sub_1401c2b70(BarterMenu* self);
@@ -466,16 +466,6 @@ struct Struct_140901360_owner {
 };
 static_assert(sizeof(Struct_140901360_owner) == 0x38, "Struct_140901360_owner layout");
 }
-namespace {
-// Struct_140901360_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140901360_self {
-    unsigned char _pad_0[0x18];
-    void* itemMenuData;  // 18  src: GUESS (low)
-    unsigned char _pad_20[0x8];
-    void* state;  // 28  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140901360_self) == 0x30, "Struct_140901360_self layout");
-}
 extern "C" long long ItemList_GetSelectedItem(ItemList* p);  // 140905290
 extern "C" void Inventory3DManager_LoadInventoryItem_3ddd0(Inventory3DManager* p, InventoryEntryData* x);  // 14093ddd0
 struct FxDelegateArgs;
@@ -633,7 +623,7 @@ BarterMenu* BarterMenu::Construct() {
     hostInfo.hostFlags = 0;
     if ((*(bool (**)(void*, char*, const char*))(*(char**)this->uiMovie + 0x88))(
             this->uiMovie, (char*)&this->root, str_MenuMc) &&
-        GFxValue_ObjectInterface_GetMember((Struct_140cf5a40*)this->root.objectInterface, (char*)this->root.value,
+        GFxValue_ObjectInterface_GetMember((GFxValue__ObjectInterface*)this->root.objectInterface, (char*)this->root.value,
                                            str_bPCControlsReady, (char*)&hostInfo.hostRef,
                                            ((int)this->root.type & 0x8F) == 8)) {
         this->pcControlsReady = true;
@@ -703,7 +693,7 @@ __int64 BarterMenu::ProcessMessage(UIMessage* message /* src: GUESS (medium) */)
             GFxVal tempVal;
             *rootField = itemListVal;
             bool isDispObj = (itemListVal.type & 0x8F) == 8;
-            GFxValue_ObjectInterface_GetMember((Struct_140cf5a40*)itemListVal.p0, (char*)itemListVal.u64, "entryList", (char*)&itemList->entryList, isDispObj);
+            GFxValue_ObjectInterface_GetMember((GFxValue__ObjectInterface*)itemListVal.p0, (char*)itemListVal.u64, "entryList", (char*)&itemList->entryList, isDispObj);
         } else {
             itemList = nullptr;
         }
@@ -1168,11 +1158,11 @@ BarterMenu* BarterMenu::Create() {
 // Dispatches on the object at a1: tail-calls sub_14093e1c0 or sub_14093ddd0 with DAT_1432309f8.
 void BarterMenu::UpdateItem3D() {
     SKD_FN(140901360);
-    Struct_140901360_self* obj /* src: GUESS (medium) */ = (Struct_140901360_self*)this;
-    Struct_140901360_self* self = obj;  // src: GUESS (medium)
-    Struct_140901360_owner* owner = (Struct_140901360_owner*)self->itemMenuData;  // src: GUESS (low)
+    BarterMenu* obj /* src: GUESS (medium) */ = (BarterMenu*)this;
+    BarterMenu* self = obj;  // src: GUESS (medium)
+    Struct_140901360_owner* owner = (Struct_140901360_owner*)(*(void**)&self->depthPriority);  // src: GUESS (low)
     if (owner) {
-        char* state = (char*)self->state;  // src: GUESS (low)
+        char* state = (char*)(*(void**)&self->fxDelegate);  // src: GUESS (low)
         if (((Struct_140901360_unk28*)state)->isItemShown) {
             Struct_140901360* item = (Struct_140901360*)ItemList_GetSelectedItem((ItemList*)owner->itemList);  // src: GUESS (low)
             if (item) {

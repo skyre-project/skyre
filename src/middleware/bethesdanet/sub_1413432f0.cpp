@@ -4,14 +4,10 @@
 
 extern "C" void bnet_HeaderTable_SetSize(void* self, long long newCount);  // 141344410
 
-extern "C" long long sub_1413432f0(long long self /* src: GUESS (medium) */) {
+extern "C" long long sub_1413432f0(long long self /* src: GUESS (medium) */) throw(...) {
     long long result;
     if (self) {
-        try {
-            bnet_HeaderTable_SetSize((void*)(self + 0x28), 0);
-        } catch (...) {
-            throw;
-        }
+        bnet_HeaderTable_SetSize((void*)(self + 0x28), 0);
     }
     return result;
 }

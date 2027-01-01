@@ -2,7 +2,7 @@
 // sub_1408c67c0: periodic timer check and dispatch via TLS context +0x6a0
 #include "types/NiRefObject.h"
 #include "types/CombatGroup.h"
-#include "types/Struct_1408c78c0.h"
+#include "types/CombatSearchLocation.h"
 #include <stdint.h>
 #include <intrin.h>
 #include "global_names.h"  // global names

@@ -1,6 +1,5 @@
 // name: GetBaseTexturePathDDS  // src: GUESS (confidence: low) (strips extension and "_<alpha>" suffix, formats "%s.dds" into a BSString)
 // sub_1401f2e20: strips extension and optional _<alpha> suffix, formats "%s.dds" into BSString, returns c_str()
-#include "types/Struct_1401f2c80.h"
 #include "types/MemoryManager.h"
 #include <stdint.h>
 #include <stddef.h>
@@ -46,11 +45,11 @@ extern "C" const char* sub_1401f2e20(BSString* outStr /* src: GUESS (medium) */,
     }
 
     strcpy_s(stem, 0x104u, path);
-    Struct_1401f2c80* dot = (Struct_1401f2c80*)crt_strrchr_a97fe(stem, '.');  // src: GUESS (high)
+    char* dot = (char*)crt_strrchr_a97fe(stem, '.');  // src: GUESS (high)
     if (!dot) {
         return nullptr;
     }
-    dot->separatorChar = '\0';
+    dot[0] = '\0';
 
     size_t stemLen = strlen(stem);  // src: GUESS (medium)
     if (stemLen >= 2) {

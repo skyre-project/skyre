@@ -2,7 +2,7 @@
 // sub_1411c9310: bump-allocator pool teardown (release slots, free blocks via sub_140ce3eb0)
 #include "polymorphic_object.h"
 #include "types/Struct_140218000.h"
-#include "types/Struct_14021eab0.h"
+#include "types/BSTObjectArena.h"
 #include <intrin.h>
 
 namespace {
@@ -41,63 +41,63 @@ static_assert(sizeof(Struct_1411c9310_base) == 0x38, "Struct_1411c9310_base layo
 
 extern "C" void Free_e3eb0(void* unused, void* p);  // 140ce3eb0
 
-extern "C" void sub_1411c9310(Struct_14021eab0* pool /* src: GUESS (medium) */) {
-    Struct_14021eab0* base = pool;  // src: GUESS (medium) pool base
+extern "C" void sub_1411c9310(BSTObjectArena* pool /* src: GUESS (medium) */) {
+    BSTObjectArena* base = pool;  // src: GUESS (medium) pool base
     Struct_140218000* nextFree;  // src: GUESS (low) next block to free
     void* nextInChain;  // src: GUESS (low) next block in chain
     Struct_140218000* nextInChain2;  // src: GUESS (low) next block in chain
-    if (base->count) {
+    if ((*(uint32_t*)&base->size)) {
         do {
-            Struct_1411c9310_refObj* refObj = ((Struct_1411c9310_unk28*)base->readCursor)->heldRef;  // src: GUESS (medium) refcounted owner
+            Struct_1411c9310_refObj* refObj = ((Struct_1411c9310_unk28*)(*(Struct_140218000**)&base->currentHeadPos))->heldRef;  // src: GUESS (medium) refcounted owner
             if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1) == 1)
                 ((PolymorphicObject*)refObj)->DeletingDtor(1);
-            *(char**)&base->readCursor += 0x38;
-            Struct_140218000* cur = base->headBlock;  // src: GUESS (medium) current block
+            *(char**)&(*(Struct_140218000**)&base->currentHeadPos) += 0x38;
+            Struct_140218000* cur = (*(Struct_140218000**)&base->head);  // src: GUESS (medium) current block
             unsigned long long limit = (unsigned long long)&cur->unk7000;  // src: GUESS (medium) block end
-            if ((unsigned long long)base->readCursor < limit) {
+            if ((unsigned long long)(*(Struct_140218000**)&base->currentHeadPos) < limit) {
                 nextFree = cur;
             } else {
                 nextFree = (Struct_140218000*)*(void**)limit;
-                if (cur == base->tailBlock) {
-                    base->unk20 = 0;
-                    base->readCursor = 0;
-                    base->tailLink = base;
-                    base->tailBlock = 0;
+                if (cur == (*(void**)&base->current)) {
+                    (*(void**)&base->currentAddPos) = 0;
+                    (*(Struct_140218000**)&base->currentHeadPos) = 0;
+                    base->tail = base;
+                    (*(void**)&base->current) = 0;
                 } else {
-                    base->readCursor = nextFree;
+                    (*(Struct_140218000**)&base->currentHeadPos) = nextFree;
                 }
                 Free_e3eb0(base, cur);
-                base->headBlock = nextFree;
+                (*(Struct_140218000**)&base->head) = nextFree;
             }
-        } while (--base->count != 0);
+        } while (--(*(uint32_t*)&base->size) != 0);
     } else {
-        nextFree = base->headBlock;
+        nextFree = (*(Struct_140218000**)&base->head);
     }
     if (nextFree) {
         do {
             nextInChain = nextFree->unk7000;
-            if (nextFree == base->tailBlock) {
-                base->unk20 = 0;
-                base->readCursor = 0;
-                base->tailLink = base;
-                base->tailBlock = 0;
+            if (nextFree == (*(void**)&base->current)) {
+                (*(void**)&base->currentAddPos) = 0;
+                (*(Struct_140218000**)&base->currentHeadPos) = 0;
+                base->tail = base;
+                (*(void**)&base->current) = 0;
             } else {
-                *(void**)&base->readCursor = nextInChain;
+                *(void**)&(*(Struct_140218000**)&base->currentHeadPos) = nextInChain;
             }
             Free_e3eb0(base, nextFree);
-            *(void**)&base->headBlock = nextInChain;
+            *(void**)&(*(Struct_140218000**)&base->head) = nextInChain;
             nextFree = (Struct_140218000*)nextInChain;
         } while (nextInChain);
     }
-    base->tailLink = base;
-    base->tailBlock = 0;
-    base->unk20 = 0;
-    base->readCursor = 0;
-    if (base->freeBlocks) {
+    base->tail = base;
+    (*(void**)&base->current) = 0;
+    (*(void**)&base->currentAddPos) = 0;
+    (*(Struct_140218000**)&base->currentHeadPos) = 0;
+    if ((*(Struct_140218000**)&base->available)) {
         do {
-            nextInChain2 = (Struct_140218000*)(*(void**)&base->freeBlocks->unk7000);
-            Free_e3eb0(base, base->freeBlocks);
-            base->freeBlocks = nextInChain2;
+            nextInChain2 = (Struct_140218000*)(*(void**)&(*(Struct_140218000**)&base->available)->unk7000);
+            Free_e3eb0(base, (*(Struct_140218000**)&base->available));
+            (*(Struct_140218000**)&base->available) = nextInChain2;
         } while (nextInChain2);
     }
 }

@@ -5,7 +5,7 @@
 #include "record_of.h"
 #include "types/MemoryManager.h"
 #include "types/IOManager.h"
-#include "types/Struct_1401d3420.h"
+#include "types/TESFileArray.h"
 #include "types/ScriptEventSourceHolder.h"
 #include "types/TESForm.h"
 #include "types/BGSLocation.h"
@@ -471,7 +471,7 @@ TESObjectCELL* TESWorldSpace::LoadCell(short gridX /* src: GUESS (medium) */, sh
             locked = 1;
         }
         TESWorldSpace* owner = 0;  // src: GUESS (medium) owning world handle [retyped owner -> TESWorldSpace: GUESS (confidence: low), read off the code]
-        Struct_1401d3420* list = (Struct_1401d3420*)this->sourceFiles.array;
+        TESFileArray* list = (TESFileArray*)this->sourceFiles.array;
         u32 fileCount = list ? (u32)list->numElements : 0;  // src: GUESS (medium) number of source files
         int idx = 0;  // src: GUESS (medium) loop index over source files
         if (fileCount) {

@@ -3,13 +3,9 @@
 #include <windows.h>
 struct Opaque_14042aad0_self;
 
-extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
-extern "C" void dtor_14042b060(void* p);
+extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*)) throw(...);  // 1415a7e5c
+extern "C" void dtor_14042b060(void* p) throw(...);
 
-extern "C" void sub_14042aad0(Opaque_14042aad0_self* self /* src: GUESS (medium) (forwarded as `this` per header comment) */) {
-    try {
-        CRT_EHVectorDestructorIterator(self, 0x18, 8, dtor_14042b060);
-    } catch (...) {
-        throw;
-    }
+extern "C" void sub_14042aad0(Opaque_14042aad0_self* self /* src: GUESS (medium) (forwarded as `this` per header comment) */) noexcept {
+    CRT_EHVectorDestructorIterator(self, 0x18, 8, dtor_14042b060);
 }

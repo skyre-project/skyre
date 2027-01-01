@@ -58,13 +58,13 @@ struct TESLeveledList : public BaseFormComponent {
     TESGlobal* chanceGlobal;                  // 20
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void** Destruct();                       // sub_1401e8810
-    SKD_METHOD void ClearEntries();                     // sub_1401e8970
+    __declspec(noinline) void** Destruct();                       // sub_1401e8810
+    __declspec(noinline) void ClearEntries();                     // sub_1401e8970
     SKD_METHOD void CalculateCurrentFormListForRef(TESObjectREFR* ref /* src: GUESS (medium) */, void* outForms /* src: GUESS (low) */); // sub_1401e9530
     SKD_METHOD void AddScriptAddedLeveledObject(TESForm* form /* src: GUESS (high) */, unsigned short level /* src: GUESS (low) */, unsigned short quantity /* src: GUESS (low) */, TESForm* itemForm /* src: GUESS (low) */); // sub_1401ea230
     SKD_METHOD void SaveGame(char* stream /* src: GUESS (medium) */);    // sub_1401ea3a0
     SKD_METHOD void LoadGame(char* stream__p /* src: GUESS (medium) */);              // sub_1401ea490
-    SKD_METHOD TESLeveledList* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1401ea760
+    __declspec(noinline) TESLeveledList* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1401ea760
     SKD_METHOD char* AddLeveledObject(unsigned short key /* src: GUESS (medium) */, unsigned short aux /* src: GUESS (low) */, TESBoundObject* value /* src: GUESS (medium) */, long long extra /* src: GUESS (medium) */); // sub_1401e8a60
     SKD_METHOD void CalculateCurrentForm(unsigned short level, long long* out_item, short* out_n, long long* out_aux, char recurse, int mode, char clampToPlayer); // sub_1401e8d20
     SKD_METHOD void CalculateCurrentFormList(unsigned short reqLevel /* src: GUESS (medium) */, unsigned short count /* src: GUESS (medium) */, long long outList /* src: GUESS (medium) */, int mode /* src: GUESS (low) */, unsigned char flag /* src: GUESS (low) */); // sub_1401e90f0

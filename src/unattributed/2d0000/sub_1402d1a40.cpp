@@ -13,18 +13,14 @@ static_assert(sizeof(Struct_1402d1a40_subobject) == 0x10, "Struct_1402d1a40_subo
 }
 
 // Release a refcounted subobject at (*a1)+0x20; when the low 10 count bits hit zero, call its vtable slot 1.
-extern "C" __int64 sub_1402d1a40(s64* owner /* src: GUESS (medium) */) {
-    try {
-        __int64 ownerObject = *owner;  // src: GUESS (medium) pointer loaded from the owner slot
-        __int64 result = 0;  // src: GUESS (medium) holds the decremented refcount for the return value
-        if (ownerObject) {
-            Struct_1402d1a40_subobject* subobject = (Struct_1402d1a40_subobject*)(ownerObject + 0x20);  // src: GUESS (medium) embedded refcounted subobject
-            result = (unsigned int)_InterlockedDecrement((volatile long*)&subobject->refCount);
-            if ((result & 0x3FF) == 0)
-                return ((long long (*)(void*))(*(const NiRefObject_vtbl**)subobject)->DeleteThis)(subobject);
-        }
-        return result;
-    } catch (...) {
-        throw;
+extern "C" __int64 sub_1402d1a40(s64* owner /* src: GUESS (medium) */) throw(...) {
+    __int64 ownerObject = *owner;  // src: GUESS (medium) pointer loaded from the owner slot
+    __int64 result = 0;  // src: GUESS (medium) holds the decremented refcount for the return value
+    if (ownerObject) {
+        Struct_1402d1a40_subobject* subobject = (Struct_1402d1a40_subobject*)(ownerObject + 0x20);  // src: GUESS (medium) embedded refcounted subobject
+        result = (unsigned int)_InterlockedDecrement((volatile long*)&subobject->refCount);
+        if ((result & 0x3FF) == 0)
+            return ((long long (*)(void*))(*(const NiRefObject_vtbl**)subobject)->DeleteThis)(subobject);
     }
+    return result;
 }

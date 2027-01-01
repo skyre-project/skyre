@@ -63,7 +63,7 @@ struct BSPortalGraph : public NiRefObject {
     SKD_METHOD void RemoveAllAlwaysRenderChildren();    // sub_140fda600
     SKD_METHOD unsigned int GetAlwaysRenderArrayCount(); // sub_140fda6e0
     SKD_METHOD NiNode* GetAlwaysRenderObjectByName(Struct_14069e080* key /* src: GUESS (medium) */); // sub_140fda6f0
-    SKD_METHOD void AddPortal(NiNode* obj /* src: GUESS (medium) */); // sub_140fdac50
+    __declspec(noinline) void AddPortal(NiNode* obj /* src: GUESS (medium) */); // sub_140fdac50
 };
 
 static_assert(sizeof(BSPortalGraph) == 0xC8, "BSPortalGraph layout");

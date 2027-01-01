@@ -355,14 +355,10 @@ void BGSDynamicPersistenceManager::RunQueuedTasks() {
 char* BGSDynamicPersistenceManager::Construct_140204360() {
     SKD_FN(140204360);
     Struct_140204360_self* self /* src: GUESS (medium) */ = (Struct_140204360_self*)this;
-    try {
-        BGSDynamicPersistenceManager_pInstance = self;
-        BSTArrayHeapAllocator_ctor(self);  // src: GUESS (low)
-        ((char* (*)(void* a))BSTArrayBase_ctor)(&self->unk10);  // src: GUESS (low)
-        self->taskArrayLock = 0;
-        self->pauseCount = 0;
-        return (char*)self;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    BGSDynamicPersistenceManager_pInstance = self;
+    BSTArrayHeapAllocator_ctor(self);  // src: GUESS (low)
+    ((char* (*)(void* a))BSTArrayBase_ctor)(&self->unk10);  // src: GUESS (low)
+    self->taskArrayLock = 0;
+    self->pauseCount = 0;
+    return (char*)self;  // src: GUESS (low)
 }

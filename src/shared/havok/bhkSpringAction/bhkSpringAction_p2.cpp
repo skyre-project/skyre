@@ -10,14 +10,10 @@ extern "C" unsigned int DAT_14325a844;
 // sub_1410c1320: TLS-looked-up dispatcher; forwards (this,a1,index or a2) to vtable slot +0x10.
 long long bhkSpringAction::sub_1410c1320(unsigned int fallbackIndex /* src: GUESS (medium) */) {
     SKD_FN(1410c1320);
-    try {
-        // 16-bit field at +8 (overlaps _refCount); 0xFFFF means "no per-object index"
-        unsigned short slotIndex = *(unsigned short*)&this->_refCount;  // src: GUESS (medium)
-        // TLS slot holds a per-thread context; +0x58 is the dispatcher object
-        char* dispatcher = *(char**)((char*)TlsGetValue(hkMemoryRouter_s_memoryRouter) + 0x58);  // src: GUESS (low)
-        unsigned int index = (slotIndex != 0xFFFF) ? (unsigned int)slotIndex : fallbackIndex;  // src: GUESS (medium)
-        return (*(long long (**)(void*, void*, unsigned int))(*(char**)dispatcher + 0x10))(dispatcher, this, index);
-    } catch (...) {
-        throw;
-    }
+    // 16-bit field at +8 (overlaps _refCount); 0xFFFF means "no per-object index"
+    unsigned short slotIndex = *(unsigned short*)&this->_refCount;  // src: GUESS (medium)
+    // TLS slot holds a per-thread context; +0x58 is the dispatcher object
+    char* dispatcher = *(char**)((char*)TlsGetValue(hkMemoryRouter_s_memoryRouter) + 0x58);  // src: GUESS (low)
+    unsigned int index = (slotIndex != 0xFFFF) ? (unsigned int)slotIndex : fallbackIndex;  // src: GUESS (medium)
+    return (*(long long (**)(void*, void*, unsigned int))(*(char**)dispatcher + 0x10))(dispatcher, this, index);
 }

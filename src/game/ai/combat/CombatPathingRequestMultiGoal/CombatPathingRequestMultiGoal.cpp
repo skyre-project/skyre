@@ -735,24 +735,20 @@ CombatPathBuilderT* CombatPathingRequestMultiGoal::CreateBuilder(void* arspSolut
 // static
 int CombatPathingRequestMultiGoal::GetType_1408e7c60() {
     SKD_FN(1408e7c60);
-    try {
-        unsigned tlsSlot = g_tls_index;  // src: GUESS (medium)
-        ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[tlsSlot];  // src: GUESS (medium)
-        int threadGen = tlsBase->initThreadEpoch;  // src: GUESS (low)
-        if (CombatPathUtilities_GetGoalIndex_guard <= threadGen)
-            return CombatPathUtilities_GetGoalIndex_static_int;
-        crt_Init_thread_header(&CombatPathUtilities_GetGoalIndex_guard);
-        if (CombatPathUtilities_GetGoalIndex_guard != -1)
-            return CombatPathUtilities_GetGoalIndex_static_int;
-        unsigned cachedValue = 0;  // src: GUESS (medium)
-        // sub_140ce2240 is BSCRC32::Calculate: hashes the fixed key string into the cached value.
-        BSCRC32_GenerateCRC_e2240(&cachedValue, str_CombatPathingRequestMultiGoal, 0);
-        CombatPathUtilities_GetGoalIndex_static_int = cachedValue;
-        crt_Init_thread_footer(&CombatPathUtilities_GetGoalIndex_guard);
+    unsigned tlsSlot = g_tls_index;  // src: GUESS (medium)
+    ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[tlsSlot];  // src: GUESS (medium)
+    int threadGen = tlsBase->initThreadEpoch;  // src: GUESS (low)
+    if (CombatPathUtilities_GetGoalIndex_guard <= threadGen)
         return CombatPathUtilities_GetGoalIndex_static_int;
-    } catch (...) {
-        throw;
-    }
+    crt_Init_thread_header(&CombatPathUtilities_GetGoalIndex_guard);
+    if (CombatPathUtilities_GetGoalIndex_guard != -1)
+        return CombatPathUtilities_GetGoalIndex_static_int;
+    unsigned cachedValue = 0;  // src: GUESS (medium)
+    // sub_140ce2240 is BSCRC32::Calculate: hashes the fixed key string into the cached value.
+    BSCRC32_GenerateCRC_e2240(&cachedValue, str_CombatPathingRequestMultiGoal, 0);
+    CombatPathUtilities_GetGoalIndex_static_int = cachedValue;
+    crt_Init_thread_footer(&CombatPathUtilities_GetGoalIndex_guard);
+    return CombatPathUtilities_GetGoalIndex_static_int;
 }
 
 // sub_1408e73c0  name: CombatPathingRequestMultiGoal::~CombatPathingRequestMultiGoal  // src: FO4_PDB (??1CombatPathingRequestMultiGoal@@UEAA@XZ, matched within its source file (tools: small pool), confidence: medium: score 13.0, gap 4.1)

@@ -28,8 +28,8 @@ struct CollidableRefRecord;  // classhdr: method type
 struct BGSZoneTargetListener {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~BGSZoneTargetListener();            // slot 000
-    virtual SKD_METHOD ZoneEntry* CreateZoneEntry(int* priority /* src: GUESS (medium) */, Struct_14068a450* owner /* src: GUESS (low) */); // slot 001  sub_1403f7b30
-    virtual SKD_METHOD TargetEntry* CreateTargetEntry(int* srcId /* src: GUESS (low) */, void* data /* src: GUESS (low) */, bool a4 /* src: GUESS (low) */); // slot 002  sub_1403f7a90
+    virtual __declspec(noinline) ZoneEntry* CreateZoneEntry(int* priority /* src: GUESS (medium) */, Struct_14068a450* owner /* src: GUESS (low) */); // slot 001  sub_1403f7b30
+    virtual __declspec(noinline) TargetEntry* CreateTargetEntry(int* srcId /* src: GUESS (low) */, void* data /* src: GUESS (low) */, bool a4 /* src: GUESS (low) */); // slot 002  sub_1403f7a90
 
     // flat union member was: const BGSZoneTargetListener_vtbl* vtbl;       // classhdr: vtable access
 

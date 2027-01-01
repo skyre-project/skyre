@@ -2,7 +2,6 @@
 // Layout: types/NiPath.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with NiPath.cpp.
 #include "types/NiPath.h"
-#include "types/Struct_1401f2c80.h"
 extern "C" __declspec(dllimport) void* __stdcall GetModuleHandleA(const char* name);
 extern "C" __declspec(dllimport) unsigned long __stdcall GetModuleFileNameA(void* mod, char* buf, unsigned long size);
 extern "C" void* crt_strrchr_a97fe(const char* s, int c);
@@ -19,12 +18,12 @@ bool NiPath::GetExecutableDirectory(char* buf /* src: GUESS (high) */, size_t si
     size_t written = GetModuleFileNameA(GetModuleHandleA(0), buf, size);  // src: GUESS (high)
     if (written == 0) return false;
     if (written == size) return false;  // truncated
-    Struct_1401f2c80* lastSep = (Struct_1401f2c80*)crt_strrchr_a97fe(buf, 0x5c);  // src: GUESS (high) backslash search
+    char* lastSep = (char*)crt_strrchr_a97fe(buf, 0x5c);  // src: GUESS (high) backslash search
     if (!lastSep) {
-        lastSep = (Struct_1401f2c80*)crt_strrchr_a97fe(buf, 0x2f);  // fall back to '/'
+        lastSep = (char*)crt_strrchr_a97fe(buf, 0x2f);  // fall back to '/'
         if (!lastSep) return false;
     }
-    lastSep->textAfterSeparator = 0;
+    lastSep[1] = 0;
     ReturnFalse_ad760(buf);
     return true;
 }

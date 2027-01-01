@@ -8,17 +8,13 @@ extern "C" void* crt_memset(void* dst, int c, unsigned long long n);  // 1415a97
 extern "C" void* sub_14042a190(void* p);
 extern "C" long long ReleaseContainerBuffer(void* p);  // 14042b070: ReleaseContainerBuffer
 
-extern "C" char* sub_1415a3e30(FutBinaryFileC* self /* src: GUESS (low) */, char* record /* src: GUESS (medium) */, size_t count /* src: GUESS (medium) */) {
+extern "C" char* sub_1415a3e30(FutBinaryFileC* self /* src: GUESS (low) */, char* record /* src: GUESS (medium) */, size_t count /* src: GUESS (medium) */) throw(...) {
     const FutBinaryFileC_vtbl* saved = (*(const FutBinaryFileC_vtbl**)(self));  // src: GUESS (low) -- vtable load kept for its side effect
     (void)saved;
-    try {
-        for (u64 i = count; i; --i) {  // src: GUESS (medium) -- loop counter
-            crt_memset(record, 0, 0x88);  // src: GUESS (low)
-            EHVectorConstructorIterator(record + 8, 0x20, 4, (void(__cdecl*)(void*))sub_14042a190, (void(__cdecl*)(void*))ReleaseContainerBuffer);  // src: GUESS (low)
-            record += 0x88;
-        }
-    } catch (...) {
-        throw;
+    for (u64 i = count; i; --i) {  // src: GUESS (medium) -- loop counter
+        crt_memset(record, 0, 0x88);  // src: GUESS (low)
+        EHVectorConstructorIterator(record + 8, 0x20, 4, (void(__cdecl*)(void*))sub_14042a190, (void(__cdecl*)(void*))ReleaseContainerBuffer);  // src: GUESS (low)
+        record += 0x88;
     }
     return record;  // src: GUESS (low)
 }

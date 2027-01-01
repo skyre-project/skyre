@@ -13,12 +13,8 @@ struct Opaque_141175ef0_block;
 // sub_140cde6a0 = MemoryManager::Deallocate (known name, comment only)
 extern "C" unsigned int DAT_14369a278;
 
-extern "C" void sub_141175ef0(Opaque_141175ef0_block* block /* src: GUESS (medium) */) {
-    try {
-        // per-thread TLS block, indexed by DAT_14369a278
-        AutoMemContext tag(MC_FILE_RESOURCE);
-        MemoryManager::Instance().Deallocate(block, false);
-    } catch (...) {
-        throw;
-    }
+extern "C" void sub_141175ef0(Opaque_141175ef0_block* block /* src: GUESS (medium) */) throw(...) {
+    // per-thread TLS block, indexed by DAT_14369a278
+    AutoMemContext tag(MC_FILE_RESOURCE);
+    MemoryManager::Instance().Deallocate(block, false);
 }

@@ -1,14 +1,13 @@
 // BGSProcedureKeepAnEyeOn: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedureKeepAnEyeOn.h
 #include "types/ProcedureFactory.h"
-#include "types/Struct_14045c6b0.h"
+#include "types/BGSProcessContext.h"
 #include "types/ObjectListIterInterface.h"
 #include "types/BGSProcedureKeepAnEyeOnExecState.h"
 #include "types/Struct_140475d80.h"
-#include "types/Struct_14045c070.h"
 #include "types/BGSPackageDataLocation.h"
 #include "types/IAIWorldLocation.h"
-#include "types/Struct_14045c650.h"
+#include "types/BGSProcessParams.h"
 #include "types/Struct_140462800.h"
 #include "types/BGSProcedureKeepAnEyeOn.h"
 #include "types/Actor.h"
@@ -24,7 +23,7 @@ namespace {
 // Struct_140475d80_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140475d80_unk00 {
     unsigned char _pad_0[0x34];
-    unsigned int processLevel;  // 34  // src: FO4_PDB (confidence: medium) (BGSProcessParams::eProcessLevel)
+    unsigned int processLevel;  // 34  // src: FO4_PDB (confidence: medium) (BGSPackageDataList::eProcessLevel)
 };
 static_assert(sizeof(Struct_140475d80_unk00) == 0x38, "Struct_140475d80_unk00 layout");
 }
@@ -111,8 +110,8 @@ void* BGSProcedureKeepAnEyeOn::Process(Struct_140475d80* arContext /* name src: 
     IAIWorldLocation* grandchild = (IAIWorldLocation*)child->observationLoc;  // src: GUESS (low) child->child
     // vtable slot 0x90 is a virtual predicate on the grandchild; if it fails, run the second pass
     if (!grandchild || !((unsigned char (*)(void*))(*(IAIWorldLocation_vtbl**)grandchild)->IsValid)(grandchild)) {
-        this->AllocateLocation((Struct_1404696e0*)arContext, 1, (s64*)&child->observationLoc);
-        this->AllocateLocation((Struct_1404696e0*)arContext, 2, (s64*)&child->endPursuitLoc);
+        this->AllocateLocation((BGSProcessContext*)arContext, 1, (s64*)&child->observationLoc);
+        this->AllocateLocation((BGSProcessContext*)arContext, 2, (s64*)&child->endPursuitLoc);
         IAIWorldLocation* reloaded = (IAIWorldLocation*)child->observationLoc;  // src: GUESS (low) re-read after the calls
         if (!reloaded || !((unsigned char (*)(void*))(*(IAIWorldLocation_vtbl**)reloaded)->IsValid)(reloaded)) {
             BGSProcessContext_SetNodeFailed((char*)arContext);
@@ -128,12 +127,12 @@ void* BGSProcedureKeepAnEyeOn::Process(Struct_140475d80* arContext /* name src: 
 // sub_140476100  name: BGSProcedureKeepAnEyeOn::ConsiderPursuingActor  // src: FO4_PDB (BGSProcedureKeepAnEyeOn::ConsiderPursuingActor, Diaphora partial match (Local affinity, ratio 0.783), agrees with candidate rank 1)
 // sub_140476100: validates object a2 against a3's cached pointers, then dispatches sub_140681560 on success.
 bool BGSProcedureKeepAnEyeOn::ConsiderPursuingActor(Actor* apTarget /* name src: FO4_PDB */, char* arContext /* name src: FO4_PDB */) {
-    Struct_14045c070* cache = (Struct_14045c070*)arContext;
+    BGSProcessContext* cache = (BGSProcessContext*)arContext;
     SKD_FN(140476100);
     bool result = false;  // src: GUESS (medium)
     Struct_140462800* holder = (Struct_140462800*)cache->execState;  // src: GUESS (low)
     if (apTarget) {
-        Struct_14045c6b0* cachedRef = cache->params;  // src: GUESS (medium)
+        BGSProcessParams* cachedRef = cache->params;  // src: GUESS (medium)
         Actor* candidate = (Actor*)(cachedRef->processingActor);  // src: GUESS (medium)
         // reject if the candidate is the target itself or the target is disabled/invalid
         if (((char*)candidate) != ((char*)apTarget) && !apTarget->IsDead(false) && (apTarget->actorState1.lifeState & 0x1E00000) != 0x200000 && !Actor_IsKnockedDown((char*)apTarget) && (int)apTarget->boolBits >= 0 && (apTarget->actorState1.lifeState & 0x1E00000) != 0x600000) {
@@ -209,9 +208,9 @@ long long BGSProcedureKeepAnEyeOn::InitSDM() {
 
 // sub_140475f10  name: BGSProcedureKeepAnEyeOn::ProcessHigh  // src: FO4_PDB (order: between 140475e30 and 140476100; bytes alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 460, here 468)
 // Reconstruct sub_140475f10: iterates or queries provider handles and invokes sub_140476100 on matching type 0x3E objects.
-void BGSProcedureKeepAnEyeOn::ProcessHigh(Struct_14045c070* ctx /* src: GUESS (medium) */) {
+void BGSProcedureKeepAnEyeOn::ProcessHigh(BGSProcessContext* ctx /* src: GUESS (medium) */) {
     SKD_FN(140475f10);
-    Struct_14045c6b0* ref = ctx->params;  // src: GUESS (medium) (ctx holds the reference being visited)
+    BGSProcessParams* ref = ctx->params;  // src: GUESS (medium) (ctx holds the reference being visited)
     Struct_140475f10_refBase* refBase = (Struct_140475f10_refBase*)ref->processingActor;  // src: GUESS (medium) (base object of ref)
     if (((refBase->formFlags >> 11) & 1) != 0) {
         return;
@@ -223,7 +222,7 @@ void BGSProcedureKeepAnEyeOn::ProcessHigh(Struct_14045c070* ctx /* src: GUESS (m
     IAITarget* node = (IAITarget*)(found ? (found - 8) : nullptr);  // src: GUESS (low) (node header behind found)
     char* pair[2];  // src: GUESS (low) (pair of base and ctx-linked object for the handle query)
     pair[0] = (char*)refBase;
-    pair[1] = ((char*)ctx->params->unk08);
+    pair[1] = ((char*)ctx->params->quest);
     if (!node) {
         return;
     }

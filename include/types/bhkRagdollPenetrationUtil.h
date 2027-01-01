@@ -45,13 +45,13 @@ struct bhkRagdollPenetrationUtil : public hkaRagdollRaycastInterface, public BSI
     SKD_METHOD char* castRay(char* out /* src: GUESS (medium) */, char* target /* src: GUESS (low) */, const float* posA /* src: GUESS (low) */, const float* posB /* src: GUESS (low) */, void* rayFilterA /* src: GUESS (low) */, void* rayFilterB /* src: GUESS (low) */);                  // sub_1410600b0
     SKD_METHOD void Clear();                            // sub_141060190
     SKD_METHOD bhkRagdollPenetrationUtil* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_141061a80
-    SKD_METHOD void** Destruct();                       // sub_14105e870
+    __declspec(noinline) void** Destruct();                       // sub_14105e870
     SKD_METHOD bool Initialize(BSFadeNode* apRoot /* name src: FO4_PDB */, unsigned aiGroup /* name src: FO4_PDB */);             // sub_14105e8f0
     SKD_METHOD void Update();                           // sub_14105f590
     SKD_METHOD long long ResetSystems();                  // sub_141060020
     SKD_METHOD void FindLeaves(void* entries__p, clib::BSScrapArray<void>* scrap /* src: GUESS (medium) */);               // sub_141060470
     SKD_METHOD hkaSkeleton* CreateSkeletonForRagdoll(void* bodies__p, void** constraints /* src: GUESS (medium) */, void* nubs /* src: GUESS (medium) */); // sub_141060680
-    SKD_METHOD void Destruct_141061490();               // sub_141061490
+    __declspec(noinline) void Destruct_141061490();               // sub_141061490
 };
 
 static_assert(sizeof(bhkRagdollPenetrationUtil) == 0x48, "bhkRagdollPenetrationUtil layout");

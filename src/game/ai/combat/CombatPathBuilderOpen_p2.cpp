@@ -4,7 +4,7 @@
 #include "types/CombatNavmeshSearch.h"
 #include "polymorphic_object.h"
 #include "types/CombatNavmeshSearchT.h"
-#include "types/Struct_1408ded50.h"
+#include "types/BSPathingSolution.h"
 #include "types/CombatPathingRequest.h"
 #include "types/CombatPathBuilderOpen.h"
 #include <stdint.h>
@@ -110,7 +110,7 @@ struct Nodes {  // BSTArray<BSPathingNode>, of the solution
     __forceinline Node* Last() { return size ? &data[size - 1] : nullptr; }
 };
 
-__forceinline Nodes& NodesOf(CombatPathBuilderOpen* builder) { return *(Nodes*)&builder->solution->nodes; }
+__forceinline Nodes& NodesOf(CombatPathBuilderOpen* builder) { return *(Nodes*)&builder->solution->currentPathingNodes.data; }
 
 __forceinline void RemoveAll(Nodes& nodes) {
     if (!nodes.data)

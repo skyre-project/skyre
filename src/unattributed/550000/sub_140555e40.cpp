@@ -29,28 +29,24 @@ extern "C" char DAT_141b58020[];
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
 extern "C" bool BSString_Assign_9ebc0(void* self, const char* src, unsigned int want);  // 14019ebc0
 
-extern "C" unsigned sub_140555e40(clib::BSScrapArray<void>* self /* src: GUESS (medium) */, Struct_140555e40_nameSource* nameSource /* src: GUESS (medium) */) {
+extern "C" unsigned sub_140555e40(clib::BSScrapArray<void>* self /* src: GUESS (medium) */, Struct_140555e40_nameSource* nameSource /* src: GUESS (medium) */) throw(...) {
     unsigned allocResult;  // src: GUESS (medium)
     void* allocCtx[4];  // src: GUESS (medium)
-    try {
-        allocCtx[0] = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-        allocCtx[1] = self;
-        unsigned allocIndex = BSTArrayBase_AddUninitialized(&self->size, allocCtx,  // src: GUESS (low)
-                                                            self->capacity, 0x118);
-        allocResult = allocIndex;
-        allocCtx[0] = BSTArrayBase_IAllocatorFunctor_vftable;
-        if (allocIndex != 0xFFFFFFFFu) {
-            // Slot is 0x118 bytes; zero the two header fields before initialising the name.
-            Struct_140555e40_entry* entry = &((Struct_140555e40_entry*)self->data)[(unsigned long long)allocIndex];  // src: GUESS (medium)
-            entry->buffer = 0;
-            entry->length = 0;
-            const char* src = str_Empty_19;  // src: GUESS (medium)
-            if (nameSource->name)
-                src = (char*)nameSource->name;
-            BSString_Assign_9ebc0(entry, src, 0);
-        }
-    } catch (...) {
-        throw;
+    allocCtx[0] = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
+    allocCtx[1] = self;
+    unsigned allocIndex = BSTArrayBase_AddUninitialized(&self->size, allocCtx,  // src: GUESS (low)
+                                                        self->capacity, 0x118);
+    allocResult = allocIndex;
+    allocCtx[0] = BSTArrayBase_IAllocatorFunctor_vftable;
+    if (allocIndex != 0xFFFFFFFFu) {
+        // Slot is 0x118 bytes; zero the two header fields before initialising the name.
+        Struct_140555e40_entry* entry = &((Struct_140555e40_entry*)self->data)[(unsigned long long)allocIndex];  // src: GUESS (medium)
+        entry->buffer = 0;
+        entry->length = 0;
+        const char* src = str_Empty_19;  // src: GUESS (medium)
+        if (nameSource->name)
+            src = (char*)nameSource->name;
+        BSString_Assign_9ebc0(entry, src, 0);
     }
     return allocResult;  // src: GUESS (low)
 }

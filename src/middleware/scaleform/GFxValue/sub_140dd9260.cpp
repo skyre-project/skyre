@@ -1,7 +1,7 @@
 // name: GFxButtonCharacter::OnKeyEvent  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.704, 1 matched callees agree; declared bool GFxButtonCharacter::OnKeyEvent(GFxEventId const &,int *))
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140dd9260: Scaleform GFx interactive object key event handler
-#include "types/Struct_140d4aca0.h"
+#include "types/GFxMovieRoot__ActionEntry.h"
 #include "types/GFxButtonCharacter.h"
 #include <stdint.h>
 #include <intrin.h>
@@ -87,20 +87,20 @@ extern "C" bool sub_140dd9260(GFxButtonCharacter* self, Struct_140dd9260_a2* obj
                     subObj, (char*)&environment->StringContext_pContext, (unsigned long long*)&keyString, buffer)) {
                 if (environment->StringContext_SWFVersion >= 6u &&
                     GFxMovieRoot_IsKeyboardFocused((char*)movieRoot, self, (uint32_t)(int32_t)(int8_t)object->controllerIndex)) {
-                    Struct_140d4aca0* actionEntry = (Struct_140d4aca0*)GFxMovieRoot_ActionQueueType_InsertEntry((char*)&movieRoot->ActionQueue, 4);
+                    GFxMovieRoot__ActionEntry* actionEntry = (GFxMovieRoot__ActionEntry*)GFxMovieRoot_ActionQueueType_InsertEntry((char*)&movieRoot->ActionQueue, 4);
                     if (actionEntry) {
                         __m128i keyPayload = _mm_loadu_si128((const __m128i*)object);
-                        actionEntry->actionType = 2;
+                        (*(int32_t*)&actionEntry->Type) = 2;
                         self->RefCount += 1;
-                        void* unk10 = actionEntry->character;
+                        void* unk10 = actionEntry->pCharacter;
                         if (unk10)
                             GRefCountNTSImpl_Release(unk10);
-                        actionEntry->character = self;
-                        void* unk18 = actionEntry->unk18;
+                        actionEntry->pCharacter = (GFxASCharacter*)self;
+                        void* unk18 = actionEntry->pActionBuffer;
                         if (unk18)
                             GRefCountNTSImpl_Release(unk18);
-                        actionEntry->unk18 = 0;
-                        _mm_storeu_si128((__m128i*)&actionEntry->eventId, keyPayload);
+                        actionEntry->pActionBuffer = 0;
+                        _mm_storeu_si128((__m128i*)&(*(void**)&actionEntry->EventId), keyPayload);
                     }
                 }
             }

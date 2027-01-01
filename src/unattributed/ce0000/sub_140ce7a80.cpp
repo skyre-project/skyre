@@ -15,14 +15,10 @@ static_assert(sizeof(Struct_140ce7a80_record) == 0x18, "Struct_140ce7a80_record 
 }
 extern "C" void ParseIntStringConfigValue(void* a1, void* a2);  // 140ce7e80
 
-extern "C" void* sub_140ce7a80(Struct_140ce7a80_record* record /* src: GUESS (medium) */, Opaque_140ce7a80_arg* arg /* src: GUESS (low) */) {
-    try {
-        record->unk00 = -1;
-        record->unk08 = 0;
-        record->unk10 = 0;
-        ParseIntStringConfigValue(record, arg);  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+extern "C" void* sub_140ce7a80(Struct_140ce7a80_record* record /* src: GUESS (medium) */, Opaque_140ce7a80_arg* arg /* src: GUESS (low) */) throw(...) {
+    record->unk00 = -1;
+    record->unk08 = 0;
+    record->unk10 = 0;
+    ParseIntStringConfigValue(record, arg);  // src: GUESS (low)
     return record;  // src: GUESS (low)
 }

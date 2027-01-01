@@ -1,6 +1,7 @@
 // BGSSaveLoadFileEntry: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSSaveLoadFileEntry.h
 #include "types/BGSSaveLoadManager.h"
+#include "types/BSSystemFile.h"
 #include "polymorphic_object.h"
 #include "types/BGSSaveLoadFileEntry.h"
 #include <windows.h>
@@ -58,7 +59,6 @@ struct Struct_1406147a0_self {
 };
 static_assert(sizeof(Struct_1406147a0_self) == 0x58, "Struct_1406147a0_self layout");
 }
-struct Struct_140ec01e0;
 extern "C" unsigned int* BSSystemFile_ctor_bfd70(void* result /* src: GUESS (low) (out block) */, const void* query /* src: GUESS (low) (response buffer) */, void* arg3 /* src: GUESS (low) */, void* arg4 /* src: GUESS (low) */, bool flag /* src: GUESS (low) */, void* arg6 /* src: GUESS (low) */);
 extern "C" void BSSystemFile_dtor(void* self);
 extern "C" int BSSystemFile_DoGetInfo(void* record /* src: GUESS (low) (resolved record) */, void* out /* src: GUESS (low) (output buffer) */);

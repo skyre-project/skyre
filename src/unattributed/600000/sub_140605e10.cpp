@@ -1,6 +1,6 @@
 // name: ShowDownloadAllConfirmDialog  // src: GUESS (confidence: medium) (builds a MessageBoxData, stores it at self+0x88, sets its text and callback, then calls QueueMessage)
 // sub_140605e10: constructs and opens the DownloadAll confirmation dialog
-#include "types/Struct_140605670.h"
+#include "types/DownloadAll.h"
 #include "types/MemoryManager.h"
 #include <intrin.h>
 #include <stddef.h>
@@ -64,7 +64,7 @@ struct DialogObj {
 
 }  // namespace
 
-extern "C" void sub_140605e10(Struct_140605670* self) {
+extern "C" void sub_140605e10(DownloadAll* self) {
     if (self->messageBox)
         return;
 

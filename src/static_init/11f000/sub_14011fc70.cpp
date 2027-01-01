@@ -13,7 +13,7 @@ static_assert(sizeof(Struct_14011fc70_a1) == 0x18, "Struct_14011fc70_a1 layout")
 }
 
 extern "C" char DAT_1417e16e8[];
-extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void*** obj, unsigned int n, unsigned int a);  // 140ce09f0
+extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void*** obj, unsigned int n, unsigned int a) throw(...);  // 140ce09f0
 
 namespace {
 struct Functor {
@@ -22,13 +22,9 @@ struct Functor {
 };
 }
 
-extern "C" char sub_14011fc70(Struct_14011fc70_a1* arrayRoot /* src: GUESS (medium) */, unsigned int reserveCount /* src: GUESS (medium) */) {
-    try {
-        Functor f;
-        f.vt = (void**)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        f.self = (char*)arrayRoot;
-        return BSTArrayBase_InitialReserve((char*)&arrayRoot->count, (void***)&f, reserveCount, 0x28);
-    } catch (...) {
-        throw;
-    }
+extern "C" char sub_14011fc70(Struct_14011fc70_a1* arrayRoot /* src: GUESS (medium) */, unsigned int reserveCount /* src: GUESS (medium) */) noexcept {
+    Functor f;
+    f.vt = (void**)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+    f.self = (char*)arrayRoot;
+    return BSTArrayBase_InitialReserve((char*)&arrayRoot->count, (void***)&f, reserveCount, 0x28);
 }

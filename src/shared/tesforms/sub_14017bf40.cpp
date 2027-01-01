@@ -21,7 +21,7 @@ struct Struct_14017bf40_node {
 static_assert(sizeof(Struct_14017bf40_node) == 0x10, "Struct_14017bf40_node layout");
 }
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
-extern "C" char** sub_14017bf40(Struct_14017bf40_node* node /* src: GUESS (medium) */, unsigned flags /* src: GUESS (medium) */) {
+extern "C" char** sub_14017bf40(Struct_14017bf40_node* node /* src: GUESS (medium) */, unsigned flags /* src: GUESS (medium) */) throw(...) {
     Struct_14017bf40_child* child = (Struct_14017bf40_child*)node->next;  // src: GUESS (medium) -- head of the chain at +8
     if (child) {
         do {
@@ -30,18 +30,14 @@ extern "C" char** sub_14017bf40(Struct_14017bf40_node* node /* src: GUESS (mediu
             child = (Struct_14017bf40_child*)*link;
             *link = 0;
             if (node->next) {
-                try {
-                    sub_14017bf40((Struct_14017bf40_node*)node->next, 1);
-                } catch (...) { throw; }
+                sub_14017bf40((Struct_14017bf40_node*)node->next, 1);
             }
             node->next = child;
         } while (child);
     }
     node->unk00 = 0;
     if (flags & 1) {
-        try {
-            operator_delete_sized(node /* src: GUESS (low) */, 0x10);
-        } catch (...) { throw; }
+        operator_delete_sized(node /* src: GUESS (low) */, 0x10);
     }
     return (char**)node;  // src: GUESS (low)
 }

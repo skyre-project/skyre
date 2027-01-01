@@ -51,9 +51,9 @@ struct CraftingSubMenus__ConstructibleObjectMenu : public CraftingSubMenus__Craf
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD char* ConstructibleObjectMenu(long long* initArgs /* src: GUESS (medium) */, TESForm* furniture /* src: GUESS (medium) */); // sub_1409194a0
-    SKD_METHOD long long Destruct_14091d220(char flags /* src: GUESS (medium) */); // sub_14091d220
+    __declspec(noinline) long long Destruct_14091d220(char flags /* src: GUESS (medium) */); // sub_14091d220
     SKD_METHOD __int64 RegisterCallbacks(void* registry /* src: GUESS (medium) */); // sub_14091de10
-    SKD_METHOD __int64 SetItemTypeProperty(Struct_140923fa0* query /* src: GUESS (low) */); // sub_140923fa0
+    __declspec(noinline) __int64 SetItemTypeProperty(Struct_140923fa0* query /* src: GUESS (low) */); // sub_140923fa0
     SKD_METHOD void FinishCraftItem();                  // sub_1409225f0
     SKD_METHOD void ChooseItem();                       // sub_140920e30
     SKD_METHOD void SetSelectedItem();                  // sub_140926900

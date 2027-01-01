@@ -112,54 +112,52 @@ __forceinline void rel_ref(void* obj) {
 // BSImagespaceShaderLensFlare constructor
 BSImagespaceShaderLensFlare* BSImagespaceShaderLensFlare::Construct() {
     SKD_FN(14152e670);
-    try {
-        // Base ImageSpaceShader init runs first, then this class's vtables overwrite the base ones.
-        this->Ctor("LensFlare");
-        *(void**)this = vtbl_141b415c0;
-        *(void**)&static_cast<NiBoneMatrixSetterI&>(*this) = vtbl_141b41640;
-        this->__vftable_BSReloadShaderI_ = vtbl_141b41658;
-        *(void**)&static_cast<ImageSpaceEffect&>(*this) = vtbl_141b41668;
-        ImageSpaceShaderParam_ctor((ImageSpaceShaderParam*)&this->param[0]);
-        // Zero-initialise the per-slot member blocks (tables, counters, flags) at 0x228..0x290.
-        this->renderTarget.texture = 0;
-        this->renderTarget.renderTarget = -1;
-        *(long long*)&this->renderTarget.depthBuffer = 0;
-        this->renderTarget.clampMode = 0;
-        this->renderTarget.isAcquired = 0;
-        this->lensFlareSampler.texture = 0;
-        this->lensFlareSampler.renderTarget = -1;
-        *(long long*)&this->lensFlareSampler.depthBuffer = 0;
-        this->lensFlareSampler.clampMode = 0;
-        this->lensFlareSampler.isAcquired = 0;
-        this->depthSampler.texture = 0;
-        this->depthSampler.renderTarget = -1;
-        *(long long*)&this->depthSampler.depthBuffer = 0;
-        this->depthSampler.clampMode = 0;
-        this->depthSampler.isAcquired = 0;
-        this->angle = 0;
-        this->lensFlareAlignment = 0;
-        this->unk290 = 1;
-        this->name = "BSLensFlare";
-        ImageSpaceShaderParam_AllocateConstantGroups((ImageSpaceShaderParam*)&this->param[0], 2, 4);
-        NiTArray_SetSize(&this->effectTextures, 3);
-        // Constant-group and sampler name lists; reserve then push each name.
-        RESERVE((char*)&this->vsConstantNames, 2);
-        PUSH_NAME((char*)&this->vsConstantNames, "UV");
-        PUSH_NAME((char*)&this->vsConstantNames, "ScreenSpaceLightPos_PositionScale");
-        RESERVE((char*)&this->psConstantNames, 4);
-        PUSH_NAME((char*)&this->psConstantNames, "Color");
-        PUSH_NAME((char*)&this->psConstantNames, "VisScale");
-        PUSH_NAME((char*)&this->psConstantNames, "LightIndex");
-        PUSH_NAME((char*)&this->psConstantNames, "GlobalIntensity");
-        PUSH_NAME((char*)&this->samplerNames, "LensFlareSampler");
-        PUSH_NAME((char*)&this->samplerNames, "VisSampler");
-        ImageSpaceTexture_SetTextureRenderTarget(&this->renderTarget, 1);
-        sub_141555120(&this->lensFlareSampler, 2);
-        sub_141555130(&this->lensFlareSampler, 0);
-        ImageSpaceTexture_SetTextureRenderTarget(&this->depthSampler, 0x28);
-        this->version = 1;
-        this->BSImagespaceShader::LoadShaders();
-    } catch (...) { throw; }
+    // Base ImageSpaceShader init runs first, then this class's vtables overwrite the base ones.
+    this->Ctor("LensFlare");
+    *(void**)this = vtbl_141b415c0;
+    *(void**)&static_cast<NiBoneMatrixSetterI&>(*this) = vtbl_141b41640;
+    this->__vftable_BSReloadShaderI_ = vtbl_141b41658;
+    *(void**)&static_cast<ImageSpaceEffect&>(*this) = vtbl_141b41668;
+    ImageSpaceShaderParam_ctor((ImageSpaceShaderParam*)&this->param[0]);
+    // Zero-initialise the per-slot member blocks (tables, counters, flags) at 0x228..0x290.
+    this->renderTarget.texture = 0;
+    this->renderTarget.renderTarget = -1;
+    *(long long*)&this->renderTarget.depthBuffer = 0;
+    this->renderTarget.clampMode = 0;
+    this->renderTarget.isAcquired = 0;
+    this->lensFlareSampler.texture = 0;
+    this->lensFlareSampler.renderTarget = -1;
+    *(long long*)&this->lensFlareSampler.depthBuffer = 0;
+    this->lensFlareSampler.clampMode = 0;
+    this->lensFlareSampler.isAcquired = 0;
+    this->depthSampler.texture = 0;
+    this->depthSampler.renderTarget = -1;
+    *(long long*)&this->depthSampler.depthBuffer = 0;
+    this->depthSampler.clampMode = 0;
+    this->depthSampler.isAcquired = 0;
+    this->angle = 0;
+    this->lensFlareAlignment = 0;
+    this->unk290 = 1;
+    this->name = "BSLensFlare";
+    ImageSpaceShaderParam_AllocateConstantGroups((ImageSpaceShaderParam*)&this->param[0], 2, 4);
+    NiTArray_SetSize(&this->effectTextures, 3);
+    // Constant-group and sampler name lists; reserve then push each name.
+    RESERVE((char*)&this->vsConstantNames, 2);
+    PUSH_NAME((char*)&this->vsConstantNames, "UV");
+    PUSH_NAME((char*)&this->vsConstantNames, "ScreenSpaceLightPos_PositionScale");
+    RESERVE((char*)&this->psConstantNames, 4);
+    PUSH_NAME((char*)&this->psConstantNames, "Color");
+    PUSH_NAME((char*)&this->psConstantNames, "VisScale");
+    PUSH_NAME((char*)&this->psConstantNames, "LightIndex");
+    PUSH_NAME((char*)&this->psConstantNames, "GlobalIntensity");
+    PUSH_NAME((char*)&this->samplerNames, "LensFlareSampler");
+    PUSH_NAME((char*)&this->samplerNames, "VisSampler");
+    ImageSpaceTexture_SetTextureRenderTarget(&this->renderTarget, 1);
+    sub_141555120(&this->lensFlareSampler, 2);
+    sub_141555130(&this->lensFlareSampler, 0);
+    ImageSpaceTexture_SetTextureRenderTarget(&this->depthSampler, 0x28);
+    this->version = 1;
+    this->BSImagespaceShader::LoadShaders();
     return this;
 }
 

@@ -292,20 +292,16 @@ void* CombatPathT_Generic_Search_Standard_None::CloneRequest_1408cd2d0() {
 unsigned long long* CombatPathT_Generic_Search_Standard_None::Destruct_1408cd3e0(char flags /* src: GUESS (medium) */) {
     SKD_FN(1408cd3e0);
     CombatPathT_Generic_Search_Standard_None* base = this;  // src: GUESS (low)
-    try {
-        *(void**)base = CombatPathT_CombatPathingGoalPolicySearch_CombatPathingSearchPolicyStandard_Co_vftable;
-        CombatPath_Stop((CombatPath*)base);
-        CombatPathingGoalPolicySearch_dtor(&base->unk40);
-        Struct_1408cd170_p* owner = (Struct_1408cd170_p*)base->request;  // src: GUESS (medium)
-        // release the refcounted owner; the last reference destroys it
-        if (owner && _InterlockedExchangeAdd((volatile long*)owner->refCount, -1) == 1)
-            ((PolymorphicObject*)owner)->DeletingDtor(1);
-        ((void (*)(void*))CombatPath_dtor_d8c20)(base);
-        // bit 0 set: free the storage after destruction
-        if (flags & 1)
-            operator_delete_sized(base, 0x98);
-    } catch (...) {
-        throw;
-    }
+    *(void**)base = CombatPathT_CombatPathingGoalPolicySearch_CombatPathingSearchPolicyStandard_Co_vftable;
+    CombatPath_Stop((CombatPath*)base);
+    CombatPathingGoalPolicySearch_dtor(&base->unk40);
+    Struct_1408cd170_p* owner = (Struct_1408cd170_p*)base->request;  // src: GUESS (medium)
+    // release the refcounted owner; the last reference destroys it
+    if (owner && _InterlockedExchangeAdd((volatile long*)owner->refCount, -1) == 1)
+        ((PolymorphicObject*)owner)->DeletingDtor(1);
+    ((void (*)(void*))CombatPath_dtor_d8c20)(base);
+    // bit 0 set: free the storage after destruction
+    if (flags & 1)
+        operator_delete_sized(base, 0x98);
     return ((unsigned long long*)this);
 }

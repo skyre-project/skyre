@@ -17,20 +17,16 @@ static_assert(sizeof(Struct_141390a10_self) == 0x30, "Struct_141390a10_self layo
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
-extern "C" __int64 sub_141390a10(Struct_141390a10_self* self) {
-    try {
-        void* v = self->entriesBegin;
-        if (v) {
-            if (g_bnet_ModDetails_dtor_pItem) {
-                if (g_bnet_ModDetails_dtor_ptr)
-                    ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)(v);
-            }
-            self->entriesBegin = 0;
-            self->entriesEnd = 0;
-            self->capacityEnd = 0;
+extern "C" __int64 sub_141390a10(Struct_141390a10_self* self) throw(...) {
+    void* v = self->entriesBegin;
+    if (v) {
+        if (g_bnet_ModDetails_dtor_pItem) {
+            if (g_bnet_ModDetails_dtor_ptr)
+                ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)(v);
         }
-    } catch (...) {
-        throw;
+        self->entriesBegin = 0;
+        self->entriesEnd = 0;
+        self->capacityEnd = 0;
     }
     return 0;
 }

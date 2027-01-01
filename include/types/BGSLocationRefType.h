@@ -93,7 +93,7 @@ struct BGSLocationRefType : public BGSKeyword {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BGSLocationRefType* Construct();         // sub_14029e5f0
     SKD_METHOD long long Construct_14029e620();         // sub_14029e620
-    SKD_METHOD BGSLocationRefType* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_14029e6b0
+    __declspec(noinline) BGSLocationRefType* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_14029e6b0
 };
 
 static_assert(sizeof(BGSLocationRefType) == 0x28, "BGSLocationRefType layout");

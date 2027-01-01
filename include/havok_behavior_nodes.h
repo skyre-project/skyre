@@ -2,7 +2,7 @@
 // Names src: HAVOK_SDK (hkbNodeInfo, hkbNode, hkbModifier) and GUESS (confidence: medium) for the rest (how retail uses it)
 #pragma once
 #include "havok_map.h"
-#include "types/Struct_140acbb50.h"
+#include "types/_nested.h"
 #include "types/hkbBehaviorGraph.h"
 #include "types/hkbCharacter.h"
 #include "types/hkbContext.h"
@@ -30,7 +30,7 @@ struct NodeInfo {                   // hkbNodeInfo
 static_assert(offsetof(NodeInfo, sharedInfoIndex) == 0x68, "NodeInfo layout");
 static_assert(sizeof(NodeInfo) == 0x90, "NodeInfo layout");
 
-__forceinline NodeInfo* ActiveNodes(const hkbBehaviorGraph& graph) { return (NodeInfo*)graph.activeNodes->nodes; }
+__forceinline NodeInfo* ActiveNodes(const hkbBehaviorGraph& graph) { return (NodeInfo*)graph.activeNodes->data; }
 
 // The graph's map has the templates of the nodes as keys.
 __forceinline int ActiveNodeIndex(const hkbBehaviorGraph& graph, const hkbNode* node, int defaultIndex) {

@@ -48,12 +48,8 @@ NiTMapBase* NiTMapBase::Destruct_1402dc930(char flags /* src: GUESS (low) */) {
 // sub_1402dd2a0: store a3 at a2+8, call sub_1402dc530(a2+0x10,a4) under EH frame, tail-call sub_1402dc4a0(a4).
 void NiTMapBase::SetValue(char** owner /* src: GUESS (medium) */, BSFadeNode* value /* src: GUESS (medium) */, char** other /* src: GUESS (medium) */) {
     SKD_FN(1402dd2a0);
-    try {
-        // owner+8 holds the stored value; owner+0x10 is a subobject passed to sub_1402dc530
-        ((Struct_1402dd2a0_owner*)owner)->key = value;
-        QueuedAttachRecord_assign(&((Struct_1402dd2a0_owner*)owner)->record, other);
-    } catch (...) {
-        throw;
-    }
+    // owner+8 holds the stored value; owner+0x10 is a subobject passed to sub_1402dc530
+    ((Struct_1402dd2a0_owner*)owner)->key = value;
+    QueuedAttachRecord_assign(&((Struct_1402dd2a0_owner*)owner)->record, other);
     QueuedAttachRecord_dtor(other);
 }

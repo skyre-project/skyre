@@ -1,6 +1,6 @@
 // name: ResolveHavokPath  // src: GUESS (confidence: medium) (resolves a path via sub_140ec10e0, then appends ".hkx" to the output string)
 // sub_140549180: if sub_140ec10e0(a1,a2,scratch) succeeds, calls sub_1403bacf0(a2, ".hkx") and returns true.
-#include "types/Struct_140be0b90.h"
+#include "types/BSStaticStringT260.h"
 #include "skd_ints.h"
 struct SStr;
 extern "C" void* BSString_Append_bacf0(void* self, const char* src);  // 1403bacf0

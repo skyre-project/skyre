@@ -13,7 +13,7 @@
 #include "types/BGSListForm.h"
 #include "types/ahkpWorld.h"
 #include "types/BGSNote.h"
-#include "types/Struct_14054f690.h"
+#include "types/BGSSynchronizedAnimationManager.h"
 #include "types/DialoguePackage.h"
 #include "types/TESObjectREFR.h"
 #include "types/PlayerCharacter.h"
@@ -23,7 +23,6 @@
 #include "types/Actor.h"
 #include "types/TESWorldSpace.h"
 #include <stdint.h>
-#include "types/Struct_1401bb0c0.h"
 #include "types/TESForm.h"
 #include "types/NiNode.h"
 #include "types/BSFadeNode.h"
@@ -65,7 +64,6 @@
 #include "types/BGSSaveLoadGame.h"
 #include "types/ImageSpaceModifierInstanceDOF.h"
 #include "types/REFR_LOCK.h"
-#include "types/Struct_140352f10.h"
 #include "types/TESCameraState.h"
 #include "types/CrosshairPickData.h"
 #include "types/TESCamera.h"
@@ -684,7 +682,6 @@ static_assert(sizeof(Struct_140776a80_entry) == 0x38, "Struct_140776a80_entry la
 }
 // Opaque_14017f760_arg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14017f760_arg;
-struct Struct_14017be10;
 extern "C" PlayerCharacter* DAT_143230778;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, void* out);  // 1402676c0
 extern "C" float TESObjectREFR_GetDistanceSqFromReference(char* a, TESObjectREFR* b, bool allowFlag11, bool skipCheck);  // 1402f41e0
@@ -710,7 +707,7 @@ extern "C" unsigned char Actor_DoesFly(char* a);  // 140673b40
 extern "C" bool Actor_CanFly(char* self);  // 140673bb0
 extern "C" bool Actor_IsKnockedDown(char* a);  // 140687a20
 extern "C" bool ProcessLists_IsActorTargetingREFinPackage(void* self, void* targetRef, unsigned int packageType, void* singleArray);  // 14077e960
-extern "C" void SendHUDMessage_ShowHUDMessage(const char* text, Struct_1401bb0c0* ctx, bool dedupe);  // 140991a30
+extern "C" void SendHUDMessage_ShowHUDMessage(const char* text, const char* ctx, bool dedupe);  // 140991a30
 extern "C" const char* DAT_1420acaa0;
 extern "C" const char* DAT_1420acad0;
 extern "C" const char* DAT_1420acae8;
@@ -815,7 +812,7 @@ struct Guard24 {
 };
 }
 extern "C" unsigned* CreateRefHandle(unsigned* outHandle, TESObjectREFR* refr);  // 14017e640
-extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, Struct_14017be10* out);  // 14017ebe0
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, TESObjectREFR** out);  // 14017ebe0
 extern "C" TESObjectREFR* TESObjectREFR_ctor(void* self, Struct_1407e16e0* param_2, Struct_1402cdb80* param_3, void* param_4);  // 1402dd7d0
 extern "C" unsigned long long TESWorldSpace_GetPersistentCell(char* a);  // 140310820
 extern "C" void PlayerCharacter_BuildPathToTarget(TESObjectREFR* a, Actor* obj, void* list, unsigned char flag);  // 14074b720
@@ -1131,7 +1128,7 @@ struct RelGuard {
 namespace {
 struct HRef {
     long long p;  // resolved handle target (src: GUESS (medium))
-    HRef(void* h /* src: GUESS (high) */) : p(0) { BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)h, (Struct_14017be10*)&p); }
+    HRef(void* h /* src: GUESS (high) */) : p(0) { BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)h, (TESObjectREFR**)&p); }
     ~HRef() {
         if (p) {
             char* refObj = (char*)&static_cast<BSHandleRefObject&>(*(TESObjectREFR*)p);  // object whose vtable slot 1 releases it (src: GUESS (low))
@@ -1192,7 +1189,7 @@ struct Vec3_140757700 {
 struct RefGuard_140757700 {
     char* p;
     __forceinline RefGuard_140757700(unsigned* h) : p(nullptr) {
-        BSPointerHandleManagerInterface_GetSmartPointer(h, (Struct_14017be10*)&p);
+        BSPointerHandleManagerInterface_GetSmartPointer(h, (TESObjectREFR**)&p);
     }
     __forceinline ~RefGuard_140757700() {
         char* v = p;
@@ -2036,7 +2033,7 @@ check_lock: {
     }
 
     if (!Actor_IsKnockedDown((char*)this) && !test_bit3((char*)this)) {
-        Struct_14054f690* mgr = (Struct_14054f690*)BGSSynchronizedAnimationManager_pInstance;  // src: GUESS (low) script/handle manager
+        BGSSynchronizedAnimationManager* mgr = (BGSSynchronizedAnimationManager*)BGSSynchronizedAnimationManager_pInstance;  // src: GUESS (low) script/handle manager
         unsigned* h = this->GetHandle(&handleTmp);
         if (!BGSSynchronizedAnimationManager_IsReferenceInSynchronizedScene((char*)mgr, (int*)h)) {
             canActivate = true;
@@ -2272,7 +2269,7 @@ unsigned long long PlayerCharacter::PlaceTemporaryRef(unsigned* pos /* src: GUES
     Actor* rec;  // src: GUESS (medium)
     u64 placeRet;  // src: GUESS (medium)
     // Try the stored handle first; only allocate a new ref if it is empty.
-    BSPointerHandleManagerInterface_GetSmartPointer(&this->playerMapMarker, (Struct_14017be10*)&handleOut);
+    BSPointerHandleManagerInterface_GetSmartPointer(&this->playerMapMarker, (TESObjectREFR**)&handleOut);
     rec = (Actor*)handleOut;
     if (!rec) {
         Opaque_14074cc30_allocated* allocated = (Opaque_14074cc30_allocated*)MemoryManager::Instance().Allocate(0xA0, 0, 0);  // src: GUESS (medium)
@@ -2827,7 +2824,7 @@ bhkMouseSpringAction* PlayerCharacter::CreateMouseSpring(char* ref /* src: GUESS
         }
         this->grabbedObject = handle;
         Opaque_140752630_held* held = nullptr;
-        BSPointerHandleManagerInterface_GetSmartPointer(&this->grabbedObject, (Struct_14017be10*)&held);
+        BSPointerHandleManagerInterface_GetSmartPointer(&this->grabbedObject, (TESObjectREFR**)&held);
         PlayerCharacter_SetGrabbedObjectRef(ScriptEventSourceHolder::GetSingleton(), (void**)&held, true);
         if (held)
             RefRelease((char*)held);
@@ -3293,7 +3290,7 @@ void PlayerCharacter::RemoveAllActionsForObject(TESObjectREFR* target /* src: GU
         Opaque_140756f90_obj* obj;  // src: GUESS (medium) ref-counted object resolved from the slot handle
         {
             RefGuard g;  // src: GUESS (medium) scoped ref holder for the resolved object
-            BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)&e->targetHandle, (Struct_14017be10*)&g.p);
+            BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)&e->targetHandle, (TESObjectREFR**)&g.p);
             obj = (Opaque_140756f90_obj*)g.p;
         }
         if (((void*)target) == obj) {
@@ -3437,8 +3434,8 @@ void PlayerCharacter::RemoveNote(__int64 key) {
 // sub_140757700: crosshair/target pick update and HUD notification
 void PlayerCharacter::UpdatePickRef() {
     SKD_FN(140757700);
-    Struct_140352f10* g = (Struct_140352f10*)(*(char**)&UI_pInstance);  // src: GUESS (low) global state block
-    if (g->menuModeCount > 0 || g->unk170 > 0)
+    UI* g = (UI*)(*(char**)&UI_pInstance);  // src: GUESS (low) global state block
+    if (g->numPausesGame > 0 || g->numDontHideCursorWhenTopmost > 0)
         return;
 
     if (!sub_1408fb2a0((char*)PlayerCamera_pInstance) || !PlayerControls_IsActivateDisabled(PlayerControls_pInstance)) {
@@ -5198,7 +5195,7 @@ void PlayerCharacter::UpdateNearbyMapMarkers() {
         for (; idx < count; ++idx, count = (*(clib::BSTArray<void>*)(&self_->currentMapMarkers.capacity)).capacity) {
             RefPtr ref;
             unsigned* base = (unsigned int*)this->currentMapMarkers.data;
-            BSPointerHandleManagerInterface_GetSmartPointer(base + idx, (Struct_14017be10*)&ref.p);
+            BSPointerHandleManagerInterface_GetSmartPointer(base + idx, (TESObjectREFR**)&ref.p);
             TESObjectREFR* obj = (TESObjectREFR*)(ref.p);
             if (obj) {
                 if (((obj->formFlags >> 11) & 1) == 0 &&

@@ -35,7 +35,7 @@ struct InstantInteractionCallback : public IAnimationSetCallbackFunctor, public 
     clib::BSFixedString animationEvent;       // 18  BSFixedString  // src: GUESS (confidence: medium) (string put into the action data when the queued interaction animation is played)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD InstantInteractionCallback* Construct(Actor* payload /* src: GUESS (medium) */, void* const* src /* src: GUESS (medium) */);           // sub_14071a730
+    __declspec(noinline) InstantInteractionCallback* Construct(Actor* payload /* src: GUESS (medium) */, void* const* src /* src: GUESS (medium) */);           // sub_14071a730
     SKD_METHOD void DoAnimationSetLoadedCallback(unsigned int idx /* src: GUESS (medium) */, clib::BSTArray<void>* target /* src: GUESS (medium) */); // sub_14071a780
     SKD_METHOD void* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);             // sub_14071d1d0
 };

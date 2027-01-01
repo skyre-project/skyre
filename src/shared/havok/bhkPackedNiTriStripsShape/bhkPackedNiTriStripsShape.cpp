@@ -423,17 +423,13 @@ unsigned bhkPackedNiTriStripsShape::KillCinfo(bool releaseSerializable /* src: G
 // bhkPackedNiTriStripsShape scalar deleting dtor (sub_14108c860)
 bhkPackedNiTriStripsShape* bhkPackedNiTriStripsShape::DeletingDtor_14108c860(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14108c860);
-    try {
-        *(void**)this = bhkPackedNiTriStripsShape_vftable;
-        this->bhkSerializable::Kill();
-        --g_bhkPackedNiTriStripsShape_count;
-        bhkShapeCollection_dtor_c9b50(this);
-        // bit 0 set: free the object's memory after destruction
-        if ((flags & 1) != 0)
-            operator_delete_sized(this, 0x28);
-    } catch (...) {
-        throw;
-    }
+    *(void**)this = bhkPackedNiTriStripsShape_vftable;
+    this->bhkSerializable::Kill();
+    --g_bhkPackedNiTriStripsShape_count;
+    bhkShapeCollection_dtor_c9b50(this);
+    // bit 0 set: free the object's memory after destruction
+    if ((flags & 1) != 0)
+        operator_delete_sized(this, 0x28);
     return this;
 }
 

@@ -504,22 +504,18 @@ void** NiSkinData::Destruct_140f0e240() {
 // sub_140f0e720: for each 0x58-byte entry in a1->+0x50 (count a1->+0x58), release +0x48 via MM and null it.
 void NiSkinData::FreeBoneVertData() {
     SKD_FN(140f0e720);
-    try {
-        if (this->boneData) {
-            unsigned index = 0;  // src: GUESS (medium)
-            if (index < this->bones) {
-                do {
-                    u64 entryOffset = (uint64_t)index * 0x58;  // src: GUESS (medium) [retyped entryOffset -> u64: GUESS (confidence: low), read off the code]
-                    Opaque_140f0e720_ptr* ptr = (Opaque_140f0e720_ptr*)*(void**)((char*)this->boneData + entryOffset + 0x48);  // src: GUESS (medium)
-                    // Release the entry's block through the memory manager (MemoryManager::Deallocate).
-                    MemoryManager::Instance().Deallocate(ptr, false);
-                    *(void**)((char*)this->boneData + entryOffset + 0x48) = 0;
-                    ++index;
-                } while (index < this->bones);
-            }
+    if (this->boneData) {
+        unsigned index = 0;  // src: GUESS (medium)
+        if (index < this->bones) {
+            do {
+                u64 entryOffset = (uint64_t)index * 0x58;  // src: GUESS (medium) [retyped entryOffset -> u64: GUESS (confidence: low), read off the code]
+                Opaque_140f0e720_ptr* ptr = (Opaque_140f0e720_ptr*)*(void**)((char*)this->boneData + entryOffset + 0x48);  // src: GUESS (medium)
+                // Release the entry's block through the memory manager (MemoryManager::Deallocate).
+                MemoryManager::Instance().Deallocate(ptr, false);
+                *(void**)((char*)this->boneData + entryOffset + 0x48) = 0;
+                ++index;
+            } while (index < this->bones);
         }
-    } catch (...) {
-        throw;
     }
 }
 

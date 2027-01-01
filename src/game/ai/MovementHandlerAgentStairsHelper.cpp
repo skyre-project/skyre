@@ -1,5 +1,6 @@
 // MovementHandlerAgentStairsHelper: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MovementHandlerAgentStairsHelper.h
+#include "static_fixed_name.h"
 #include "types/IMovementSetStaticAvoider.h"
 #include "types/IMovementQueryStaticAvoider.h"
 #include "types/IMovementState.h"
@@ -66,11 +67,6 @@ static_assert(sizeof(Struct_1407a6680_block) == 0x2A10, "Struct_1407a6680_block 
 extern "C" unsigned int DAT_14369a278;
 extern "C" int DAT_14324fde8;
 extern "C" char DAT_14324fde0[];
-extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb0f90
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
-extern "C" void BSFixedString_Release_On_9dee0(void);  // 14179dee0
 
 // sub_1407a6610  name: MovementHandlerAgentStairsHelper::MovementHandlerAgentStairsHelper  // src: LE_MAP (??0MovementHandlerAgentStairsHelper@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_1407a6610: MovementHandlerAgentStairsHelper ctor (base ctor, zero +0x20, set vptrs at +0 and +0x18)
@@ -148,24 +144,8 @@ MovementHandlerAgentStairsHelper* MovementHandlerAgentStairsHelper::DeletingDtor
 }
 
 // sub_1407a6680  name: MovementHandlerAgentStairsHelper::GetAgentType  // src: LE_MAP (?GetAgentType@MovementHandlerAgentStairsHelper@@UBEABVBSFixedString@@XZ, matched by vtable slot 0x1 of MovementHandlerAgentStairsHelper)
-// sub_1407a6680: thread-safe function-local static "Stairs Helper" accessor (TLS fast path + Init_thread guard + atexit dtor)
 void* MovementHandlerAgentStairsHelper::GetAgentType_1407a6680() {
     SKD_FN(1407a6680);
-    try {
-        ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) (thread-local storage array pointer from gs:[0x58])
-        Struct_1407a6680_block* block = (Struct_1407a6680_block*)tls[g_tls_index];  // src: GUESS (medium) (per-thread data block indexed by the TLS slot)
-        if (MovementHandlerAgentStairsHelper_GetAgentType_a6680_guard <= block->initThreadEpoch)
-            return MovementHandlerAgentStairsHelper_GetAgentType_a6680_static_data;
-        crt_Init_thread_header(&MovementHandlerAgentStairsHelper_GetAgentType_a6680_guard);
-        if (MovementHandlerAgentStairsHelper_GetAgentType_a6680_guard != -1)
-            return MovementHandlerAgentStairsHelper_GetAgentType_a6680_static_data;
-        BSFixedString_ctor_b0f90(MovementHandlerAgentStairsHelper_GetAgentType_a6680_static_data, "Stairs Helper");
-        try {
-            crt_atexit(BSFixedString_Release_On_9dee0);
-        } catch (...) { throw; }
-        crt_Init_thread_footer(&MovementHandlerAgentStairsHelper_GetAgentType_a6680_guard);
-        return MovementHandlerAgentStairsHelper_GetAgentType_a6680_static_data;
-    } catch (...) {
-        throw;
-    }
+    static StaticFixedName name("Stairs Helper");
+    return (void*)&name;
 }

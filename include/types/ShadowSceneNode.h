@@ -197,7 +197,7 @@ struct ShadowSceneNode : public NiNode {
     SKD_METHOD void SetPortalGraph(BSPortalGraph* ctx); // sub_141511980
     SKD_METHOD ShadowSceneNode* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_141514280
     SKD_METHOD ShadowSceneNode* Construct(unsigned a2, unsigned a3, unsigned a4, unsigned a5, unsigned a6, unsigned a7);           // sub_14150ba50
-    SKD_METHOD void RemoveLight(unsigned long long* ref /* src: GUESS (medium) */);           // sub_14150d120
+    __declspec(noinline) void RemoveLight(unsigned long long* ref /* src: GUESS (medium) */);           // sub_14150d120
     SKD_METHOD void ProcessQueuedRemovals(void* light__p); // sub_14150dbf0
     SKD_METHOD unsigned long long PreOnVisible(NiCullingProcess* process /* src: GUESS (medium) */);          // sub_14150c710
     SKD_METHOD char* CopyToStackFrame(BSGeometryListCullingProcess* src /* src: GUESS (medium) */); // sub_14150c780
@@ -237,7 +237,7 @@ struct ShadowSceneNode : public NiNode {
     SKD_METHOD long long UpdateMultiboundVisibility_141510db0(int* ctx /* src: GUESS (low) */, void* scratch__p, BSCullingProcess* process /* src: GUESS (medium) */); // sub_141510db0
     SKD_METHOD bool ComputeAverageLightPos(float* samplePos /* src: GUESS (medium) */, float* surfaceNormal /* src: GUESS (medium) */, float* outDir /* src: GUESS (medium) */); // sub_141511070
     SKD_METHOD void RemoveQueuedObject(BSGeometry* node /* src: GUESS (medium) */); // sub_141511f80
-    SKD_METHOD void Destruct_141514100();               // sub_141514100
+    __declspec(noinline) void Destruct_141514100();               // sub_141514100
     static SKD_METHOD void UpdateShadowLights();        // sub_1415389b0
 };
 

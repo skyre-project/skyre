@@ -449,50 +449,48 @@ TESObjectREFR* ExtraDataList::GetLinkedRef(BGSKeyword* key /* src: GUESS (low) *
     char* lock = (char*)&((ExtraDataList*)self)->_lock;  // src: GUESS (medium) (recursive lock guarding the value tables)
     BSReadWriteLock_LockForRead(lock);
     TESObjectREFR* result = 0;  // src: GUESS (medium) (resolved value, returned as the pointer) [retyped result -> TESObjectREFR: GUESS (confidence: low), read off the code]
-    try {
-        Struct_140167450_holder* holder = (Struct_140167450_holder*)self->GetExtraByType(0x50);  // src: GUESS (medium) (first pair-array table)
-        if (holder != 0 && holder->count != 0) {
-            unsigned idx = 0;  // src: GUESS (medium) (scan index)
-            do {
-                if (result != 0) break;
-                long long* arr = &holder->storage;  // src: GUESS (medium) (pair-array storage)
-                if (holder->capacity >= 0) arr = *(long long**)arr;
-                if (arr[(unsigned long long)idx * 2] == (long long)key) {
-                    long long* arr2 = &holder->storage;  // src: GUESS (medium) (pair-array storage)
-                    if (holder->capacity >= 0) arr2 = *(long long**)arr2;
-                    result = (TESObjectREFR*)arr2[(unsigned long long)idx * 2 + 1];
-                    if (result == 0) {
-                        BSReadWriteLock_LockForRead(lock);
-                        unsigned char hasPresence = 0;  // src: GUESS (medium) (presence bit gating the fallback)
-                        if (self->presence != nullptr)
-                            hasPresence = self->presence->presenceBits48To55 & 1;
-                        if (lock != 0) BSReadWriteLock_UnlockForRead(lock);
-                        if (hasPresence != 0) {
-                            Struct_140167450_holder2* holder2 = (Struct_140167450_holder2*)self->GetExtraByType(0x30);  // src: GUESS (medium) (second pair-array table)
-                            result = 0;
-                            if ((int)holder2->count != 0) {
-                                unsigned idx2 = 0;  // src: GUESS (medium) (fallback scan index)
-                                do {
-                                    long long* b = &holder2->entries;  // src: GUESS (medium) (fallback pair storage)
-                                    if (holder2->count > 1) b = *(long long**)b;
-                                    result = 0;
-                                    if (b[(unsigned long long)idx2 * 2] == (long long)key) {
-                                        TESForm* form = (TESForm*)TESForm_GetFormByNumericID(  // src: GUESS (medium) (form resolved from the stored id)
-                                            *(unsigned*)&((Struct_140167450_x_el*)b)[(unsigned long long)idx2].formID);
-                                        if (form != 0)
-                                            result = form->AsReference2();
-                                        break;
-                                    }
-                                    ++idx2;
-                                } while (idx2 < holder2->count);
-                            }
+    Struct_140167450_holder* holder = (Struct_140167450_holder*)self->GetExtraByType(0x50);  // src: GUESS (medium) (first pair-array table)
+    if (holder != 0 && holder->count != 0) {
+        unsigned idx = 0;  // src: GUESS (medium) (scan index)
+        do {
+            if (result != 0) break;
+            long long* arr = &holder->storage;  // src: GUESS (medium) (pair-array storage)
+            if (holder->capacity >= 0) arr = *(long long**)arr;
+            if (arr[(unsigned long long)idx * 2] == (long long)key) {
+                long long* arr2 = &holder->storage;  // src: GUESS (medium) (pair-array storage)
+                if (holder->capacity >= 0) arr2 = *(long long**)arr2;
+                result = (TESObjectREFR*)arr2[(unsigned long long)idx * 2 + 1];
+                if (result == 0) {
+                    BSReadWriteLock_LockForRead(lock);
+                    unsigned char hasPresence = 0;  // src: GUESS (medium) (presence bit gating the fallback)
+                    if (self->presence != nullptr)
+                        hasPresence = self->presence->presenceBits48To55 & 1;
+                    if (lock != 0) BSReadWriteLock_UnlockForRead(lock);
+                    if (hasPresence != 0) {
+                        Struct_140167450_holder2* holder2 = (Struct_140167450_holder2*)self->GetExtraByType(0x30);  // src: GUESS (medium) (second pair-array table)
+                        result = 0;
+                        if ((int)holder2->count != 0) {
+                            unsigned idx2 = 0;  // src: GUESS (medium) (fallback scan index)
+                            do {
+                                long long* b = &holder2->entries;  // src: GUESS (medium) (fallback pair storage)
+                                if (holder2->count > 1) b = *(long long**)b;
+                                result = 0;
+                                if (b[(unsigned long long)idx2 * 2] == (long long)key) {
+                                    TESForm* form = (TESForm*)TESForm_GetFormByNumericID(  // src: GUESS (medium) (form resolved from the stored id)
+                                        *(unsigned*)&((Struct_140167450_x_el*)b)[(unsigned long long)idx2].formID);
+                                    if (form != 0)
+                                        result = form->AsReference2();
+                                    break;
+                                }
+                                ++idx2;
+                            } while (idx2 < holder2->count);
                         }
                     }
                 }
-                ++idx;
-            } while (idx < (unsigned int)holder->count);
-        }
-    } catch (...) { throw; }
+            }
+            ++idx;
+        } while (idx < (unsigned int)holder->count);
+    }
     if (lock != 0) BSReadWriteLock_UnlockForRead(lock);
     return result;
 }
@@ -504,69 +502,67 @@ void* ExtraDataList::GetActivateData(TESForm* form /* src: GUESS (high) */) {
     char* lock = (char*)&((ExtraDataList*)self)->_lock;  // src: GUESS (medium) -- lock at +0x18 of self
     BSReadWriteLock_LockForWrite(lock);
     Struct_1401680a0_activateRef* activateRef = 0;  // src: GUESS (medium) -- returned ExtraActivateRef record
-    try {
-        Struct_1401680a0_extraData* extraData = 0;  // src: GUESS (medium) -- ExtraDataList entry for holder 0x52
-        if (form != nullptr) {
-            extraData = (Struct_1401680a0_extraData*)self->GetExtraByType(0x52);
-            if (extraData != 0) {
-                activateRef = (Struct_1401680a0_activateRef*)ExtraActivateRef_GetData_82fb0(extraData, (long long)form);  // src: GUESS (low)
-            }
-            if (extraData == 0 || activateRef == 0) {
-                BSReadWriteLock_LockForRead(lock);
-                unsigned char needsPrompt = 0;  // src: GUESS (low) -- prompt-enabled flag
-                if (self->presence != nullptr)
-                    needsPrompt = (self->presence->presenceBits176To183 >> 3) & 1;
-                if (lock) BSReadWriteLock_UnlockForRead(lock);
-                if (needsPrompt != 0) {
-                    Struct_1401680a0_promptList* promptList = (Struct_1401680a0_promptList*)self->GetExtraByType(0xb3);  // src: GUESS (medium) -- prompt table
-                    if ((int)promptList->entryCount != 0) {
-                        u64 i = 0;  // src: GUESS (low) -- loop index
-                        do {
-                            long long* entries = &promptList->entries;  // src: GUESS (low) -- prompt entry array
-                            if (promptList->entryCount > 1) entries = *(long long**)entries;
-                            if (*(int*)(entries + i) == form->formID) {
-                                unsigned promptId = ((Struct_1401680a0_i*)(entries + i))->promptId;  // src: GUESS (medium) -- prompt id from entry
-                                int* record = (int*)MemoryManager_Allocate_0b9f0(8);  // src: GUESS (medium) -- activate-ref record
-                                activateRef = 0;
-                                if (record != 0) {
-                                    record[0] = 0;
-                                    record[0] = BSUntypedPointerHandle_16_10_hNull;
-                                    record[1] = 0;
-                                    activateRef = (Struct_1401680a0_activateRef*)record;
-                                }
-                                void* handleOut = 0;  // src: GUESS (low) -- out-param for handle
-                                int* got = (int*)((void* (*)(void*, void*))TESObjectREFR_GetHandle_f60c0)(form, &handleOut);  // src: GUESS (low)
-                                activateRef->refHandle = *got;
-                                activateRef->promptId = promptId;
-                                if (extraData == 0) {
-                                    ExtraActivateRef* newExtra = (ExtraActivateRef*)MemoryManager_Allocate_0b9f0(0x28);  // src: GUESS (low) -- new ExtraDataList entry
-                                    extraData = 0;
-                                    if (newExtra != 0) {
-                                        newExtra->next = 0;
-                                        ((long long*)newExtra)[0] = (long long)&ExtraActivateRef_vftable;
-                                        newExtra->parents.item = 0;
-                                        newExtra->parents.next = 0;
-                                        newExtra->activateFlags = 0;
-                                        extraData = (Struct_1401680a0_extraData*)newExtra;
-                                    }
-                                    ((void (*)(void*, void*))ExtraDataList_Add)(self, extraData);
-                                }
-                                if (extraData->activateRef != 0) {
-                                    SNode* node = new SNode((void*)extraData->activateRef);  // src: GUESS (low) -- chain node for old head
-                                    node->next = (void*)extraData->next;
-                                    extraData->next = (long long)node;
-                                }
-                                extraData->activateRef = (long long)activateRef;
-                                break;
+    Struct_1401680a0_extraData* extraData = 0;  // src: GUESS (medium) -- ExtraDataList entry for holder 0x52
+    if (form != nullptr) {
+        extraData = (Struct_1401680a0_extraData*)self->GetExtraByType(0x52);
+        if (extraData != 0) {
+            activateRef = (Struct_1401680a0_activateRef*)ExtraActivateRef_GetData_82fb0(extraData, (long long)form);  // src: GUESS (low)
+        }
+        if (extraData == 0 || activateRef == 0) {
+            BSReadWriteLock_LockForRead(lock);
+            unsigned char needsPrompt = 0;  // src: GUESS (low) -- prompt-enabled flag
+            if (self->presence != nullptr)
+                needsPrompt = (self->presence->presenceBits176To183 >> 3) & 1;
+            if (lock) BSReadWriteLock_UnlockForRead(lock);
+            if (needsPrompt != 0) {
+                Struct_1401680a0_promptList* promptList = (Struct_1401680a0_promptList*)self->GetExtraByType(0xb3);  // src: GUESS (medium) -- prompt table
+                if ((int)promptList->entryCount != 0) {
+                    u64 i = 0;  // src: GUESS (low) -- loop index
+                    do {
+                        long long* entries = &promptList->entries;  // src: GUESS (low) -- prompt entry array
+                        if (promptList->entryCount > 1) entries = *(long long**)entries;
+                        if (*(int*)(entries + i) == form->formID) {
+                            unsigned promptId = ((Struct_1401680a0_i*)(entries + i))->promptId;  // src: GUESS (medium) -- prompt id from entry
+                            int* record = (int*)MemoryManager_Allocate_0b9f0(8);  // src: GUESS (medium) -- activate-ref record
+                            activateRef = 0;
+                            if (record != 0) {
+                                record[0] = 0;
+                                record[0] = BSUntypedPointerHandle_16_10_hNull;
+                                record[1] = 0;
+                                activateRef = (Struct_1401680a0_activateRef*)record;
                             }
-                            unsigned ni = (unsigned)i + 1;  // src: GUESS (low) -- loop step
-                            i = ni;
-                        } while ((unsigned)i < promptList->entryCount);
-                    }
+                            void* handleOut = 0;  // src: GUESS (low) -- out-param for handle
+                            int* got = (int*)((void* (*)(void*, void*))TESObjectREFR_GetHandle_f60c0)(form, &handleOut);  // src: GUESS (low)
+                            activateRef->refHandle = *got;
+                            activateRef->promptId = promptId;
+                            if (extraData == 0) {
+                                ExtraActivateRef* newExtra = (ExtraActivateRef*)MemoryManager_Allocate_0b9f0(0x28);  // src: GUESS (low) -- new ExtraDataList entry
+                                extraData = 0;
+                                if (newExtra != 0) {
+                                    newExtra->next = 0;
+                                    ((long long*)newExtra)[0] = (long long)&ExtraActivateRef_vftable;
+                                    newExtra->parents.item = 0;
+                                    newExtra->parents.next = 0;
+                                    newExtra->activateFlags = 0;
+                                    extraData = (Struct_1401680a0_extraData*)newExtra;
+                                }
+                                ((void (*)(void*, void*))ExtraDataList_Add)(self, extraData);
+                            }
+                            if (extraData->activateRef != 0) {
+                                SNode* node = new SNode((void*)extraData->activateRef);  // src: GUESS (low) -- chain node for old head
+                                node->next = (void*)extraData->next;
+                                extraData->next = (long long)node;
+                            }
+                            extraData->activateRef = (long long)activateRef;
+                            break;
+                        }
+                        unsigned ni = (unsigned)i + 1;  // src: GUESS (low) -- loop step
+                        i = ni;
+                    } while ((unsigned)i < promptList->entryCount);
                 }
             }
         }
-    } catch (...) { throw; }
+    }
     if (lock) BSReadWriteLock_UnlockForWrite(lock);
     return activateRef;  // src: GUESS (low)
 }

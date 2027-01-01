@@ -18,21 +18,17 @@ extern "C" void* DAT_1433d3750;
 ScriptObjectHandleEntry* BSScript__Object::ctor(volatile long** refPtr /* src: GUESS (medium) */, SkyrimScript__HandlePolicy* policy /* src: GUESS (medium) */, int kind /* src: GUESS (low) */) {
     SKD_FN(14148f060);
     ScriptObjectHandleEntry* self /* src: GUESS (high) */ = (ScriptObjectHandleEntry*)this;
-    try {
-        // flags word: kind shifted into the high bits, low bit pattern 4 is fixed
-        self->handle = ((unsigned int)kind * 8u) | 4u;
-        self->object = (void*)*refPtr;
-        if (*refPtr)
-            _InterlockedIncrement(*refPtr);
-        Opaque_14148f060_srcPtr* srcPtr = (Opaque_14148f060_srcPtr*)InputEvent_QUserEvent_7eed0();  // src: GUESS (low) -- GetGlobalBSFixedString
-        BSFixedString_ctor_b1040(&self->next, srcPtr);  // src: GUESS (low)
-        self->prev = 0;
-        // empty handle comes from the policy's EmptyHandle vfunc (slot 003)
-        self->unk20 = (void*)policy->EmptyHandle();
-        self->unk28 = 0;
-        BSScript_Object_pHandlePolicy = policy;
-        return self;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    // flags word: kind shifted into the high bits, low bit pattern 4 is fixed
+    self->handle = ((unsigned int)kind * 8u) | 4u;
+    self->object = (void*)*refPtr;
+    if (*refPtr)
+        _InterlockedIncrement(*refPtr);
+    Opaque_14148f060_srcPtr* srcPtr = (Opaque_14148f060_srcPtr*)InputEvent_QUserEvent_7eed0();  // src: GUESS (low) -- GetGlobalBSFixedString
+    BSFixedString_ctor_b1040(&self->next, srcPtr);  // src: GUESS (low)
+    self->prev = 0;
+    // empty handle comes from the policy's EmptyHandle vfunc (slot 003)
+    self->unk20 = (void*)policy->EmptyHandle();
+    self->unk28 = 0;
+    BSScript_Object_pHandlePolicy = policy;
+    return self;  // src: GUESS (low)
 }

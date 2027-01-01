@@ -16,16 +16,12 @@ extern "C" void bnet_Buffer_dtor_366c0(void* p);  // 1413366c0
 extern "C" void bnet_Buffer_dtor_81dd0(void* p);  // 141281dd0
 extern "C" void bnet_SearchParams_Clear(void* p);  // 141281fb0
 
-extern "C" void sub_141336dd0(Struct_141336dd0_self* self) {
-    try {
-        bnet_Buffer_dtor_366c0(&self->otherBuffer);
-        if (*(char*)&self->hasOtherBuffer)
-            *(char*)&self->hasOtherBuffer = 0;
-        bnet_Buffer_dtor_81dd0(&self->buffer);
-        if (*(char*)&self->hasBuffer)
-            *(char*)&self->hasBuffer = 0;
-        bnet_SearchParams_Clear(self);
-    } catch (...) {
-        throw;
-    }
+extern "C" void sub_141336dd0(Struct_141336dd0_self* self) throw(...) {
+    bnet_Buffer_dtor_366c0(&self->otherBuffer);
+    if (*(char*)&self->hasOtherBuffer)
+        *(char*)&self->hasOtherBuffer = 0;
+    bnet_Buffer_dtor_81dd0(&self->buffer);
+    if (*(char*)&self->hasBuffer)
+        *(char*)&self->hasBuffer = 0;
+    bnet_SearchParams_Clear(self);
 }

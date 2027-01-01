@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140d0f0b0: Object.registerClass(name, fn) native handler; validates args and stores result into the return slot.
 #include "types/GASValue.h"
+#include "types/GASGlobalContext.h"
 #include "types/GASEnvironment.h"
 #include "types/Struct_140d57e90.h"
 #include "types/Struct_140d0f0b0.h"
@@ -72,7 +73,7 @@ extern "C" void sub_140d0f0b0(GASFnCall* self /* src: GUESS (medium) */) {
     int nArgs = self->NArgs;
     GASEnvironment* environment = self->Env;
     if (nArgs >= 2) {
-        char* unkF0 = (char*)(Struct_140d67b60*)environment->StringContext_pContext;
+        char* unkF0 = (char*)(GASGlobalContext*)environment->StringContext_pContext;
         char* nameSlot = GASFnCall_Arg((char*)self, 0);
         long long className;
         GASValue_ToStringImpl(nameSlot, &className, (long long)environment, -1, 0);

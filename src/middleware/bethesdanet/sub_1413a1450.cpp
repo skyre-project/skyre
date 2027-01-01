@@ -16,26 +16,22 @@ extern "C" void bnet_Catalog_BundlePreview_dtor(void*);  // 1412a1d30
 extern "C" char DAT_143356368[];
 extern "C" char DAT_143356370[];
 
-extern "C" void sub_1413a1450(void* p) {
+extern "C" void sub_1413a1450(void* p) throw(...) {
     if (!p)
         return;
-    try {
-        Struct_1413a1450_self* self = (Struct_1413a1450_self*)p;
-        void* v = self->entriesBegin;
-        if (v) {
-            if (*(void**)g_bnet_ModDetails_dtor_pItem && *(void**)g_bnet_ModDetails_dtor_ptr)
-                (*(void (**)(void*))g_bnet_ModDetails_dtor_ptr)(v);
-            self->entriesBegin = 0;
-            self->entriesEnd = 0;
-            self->capacityEnd = 0;
-        }
-        bnet_Catalog_BundlePreview_dtor(self);
-        if (*(void**)g_bnet_ModDetails_dtor_pItem) {
-            void (*f)(void*) = *(void (**)(void*))g_bnet_ModDetails_dtor_ptr;
-            if (f)
-                f(self);
-        }
-    } catch (...) {
-        throw;
+    Struct_1413a1450_self* self = (Struct_1413a1450_self*)p;
+    void* v = self->entriesBegin;
+    if (v) {
+        if (*(void**)g_bnet_ModDetails_dtor_pItem && *(void**)g_bnet_ModDetails_dtor_ptr)
+            (*(void (**)(void*))g_bnet_ModDetails_dtor_ptr)(v);
+        self->entriesBegin = 0;
+        self->entriesEnd = 0;
+        self->capacityEnd = 0;
+    }
+    bnet_Catalog_BundlePreview_dtor(self);
+    if (*(void**)g_bnet_ModDetails_dtor_pItem) {
+        void (*f)(void*) = *(void (**)(void*))g_bnet_ModDetails_dtor_ptr;
+        if (f)
+            f(self);
     }
 }

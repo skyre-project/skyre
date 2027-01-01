@@ -126,12 +126,12 @@ struct NiFloatExtraDataController : public NiExtraDataController {
     // flat union member was: const NiFloatExtraDataController_vtbl* vtbl;  // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD NiFloatExtraDataController* CreateClone(char* kCloning /* name src: FO4_PDB */); // sub_140f68f90
+    __declspec(noinline) NiFloatExtraDataController* CreateClone(char* kCloning /* name src: FO4_PDB */); // sub_140f68f90
     SKD_METHOD NiFloatExtraDataController* Construct_140f69170(char** ctorArgs /* src: GUESS (low) */); // sub_140f69170
     SKD_METHOD void Update(float* time /* src: GUESS (high) */);           // sub_140f691a0
-    SKD_METHOD void* CreatePoseInterpolator();           // sub_140f69280
+    __declspec(noinline) void* CreatePoseInterpolator();           // sub_140f69280
     SKD_METHOD void SynchronizePoseInterpolator(char* obj /* src: GUESS (low) */);           // sub_140f69300
-    SKD_METHOD void* CreateBlendInterpolator(void* index /* src: GUESS (low) */, bool managerControlled, void* accumulateAnimations, float weightThreshold, unsigned char arraySize);           // sub_140f69370
+    __declspec(noinline) void* CreateBlendInterpolator(void* index /* src: GUESS (low) */, bool managerControlled, void* accumulateAnimations, float weightThreshold, unsigned char arraySize);           // sub_140f69370
     SKD_METHOD NiFloatExtraDataController* Construct_140f693f0(); // sub_140f693f0
     SKD_METHOD NiFloatExtraDataController* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_140f694f0
     static __declspec(noinline) NiFloatExtraDataController* CreateObject(); // sub_140f690c0

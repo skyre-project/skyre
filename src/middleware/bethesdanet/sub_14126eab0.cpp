@@ -67,81 +67,77 @@ __forceinline void FreeArr(unsigned long long* v) {
 }
 }
 
-extern "C" void sub_14126eab0(Struct_14126eab0_a1* service /* src: GUESS (low) */) {
-    try {
-        bnet_FixedVector_clear_745d0(&service->entries);
-        std_vector_dtor_73de0(&service->entries);
-        {
-            unsigned long long* v = (unsigned long long*)&service->unk1378;
-            if (v[0])
-                FreeArr(v);
-        }
-        bnet_AccountRecord_dtor(&service->accountRecord);
-        bnet_Buffer_Close_6dff0(&service->firstBuffer);
-        bnet_Buffer_Close_6ded0(&service->secondBuffer);
-        {
-            unsigned long long* v = (unsigned long long*)&service->unk918;
-            bnet_FixedVector_clear_74520(v);
-            if (v[0]) {
-                std_Destroy_range_64f50((void*)v[0], (void*)v[1], v);
-                FreeArr(v);
-            }
-        }
-        {
-            unsigned long long* v = (unsigned long long*)&service->unk7D8;
-            bnet_FixedVector_0x48_clear(v);
-            if (v[0]) {
-                std_Destroy_range_64e70((void*)v[0], (void*)v[1], v);
-                FreeArr(v);
-            }
-        }
-        if (service->hasSecondOptional)
-            bnet_Optional_Reset_Checked8(&service->secondOptional);
-        if (service->hasFirstOptional)
-            bnet_Optional_Reset_Checked8(&service->firstOptional);
-        if (service->hasExtraText) {
-            unsigned long long* v = (unsigned long long*)&service->extraText;
-            if (v[0])
-                FreeArr(v);
-            service->hasExtraText = false;
-        }
-        if (service->hasOptionalText) {
-            unsigned long long* v = (unsigned long long*)&service->optionalText;
-            if (v[0])
-                FreeArr(v);
-            service->hasOptionalText = false;
-        }
-        {
-            unsigned long long* v = (unsigned long long*)&service->unk6A8;
-            if (v[0])
-                FreeArr(v);
-        }
-        {
-            unsigned long long* v = (unsigned long long*)&service->unk660;
-            if (v[0])
-                FreeArr(v);
-        }
-        {
-            unsigned long long* v = (unsigned long long*)&service->unk5F8;
-            if (v[0])
-                FreeArr(v);
-        }
-        {
-            unsigned long long* v = (unsigned long long*)&service->unk4D8;
-            if (v[0])
-                FreeArr(v);
-        }
-        {
-            unsigned long long* v = (unsigned long long*)&service->unk478;
-            if (v[0])
-                FreeArr(v);
-        }
-        std_vector_dtor_6db50(&service->unk358);
-        std_vector_dtor_6db50(&service->unk238);
-        std_vector_dtor_6dce0(&service->unk1D8);
-        bnet_Buffer_dtor_6e050(&service->unk60);
-        std_vector_dtor_6dbf0(service);
-    } catch (...) {
-        throw;
+extern "C" void sub_14126eab0(Struct_14126eab0_a1* service /* src: GUESS (low) */) throw(...) {
+    bnet_FixedVector_clear_745d0(&service->entries);
+    std_vector_dtor_73de0(&service->entries);
+    {
+        unsigned long long* v = (unsigned long long*)&service->unk1378;
+        if (v[0])
+            FreeArr(v);
     }
+    bnet_AccountRecord_dtor(&service->accountRecord);
+    bnet_Buffer_Close_6dff0(&service->firstBuffer);
+    bnet_Buffer_Close_6ded0(&service->secondBuffer);
+    {
+        unsigned long long* v = (unsigned long long*)&service->unk918;
+        bnet_FixedVector_clear_74520(v);
+        if (v[0]) {
+            std_Destroy_range_64f50((void*)v[0], (void*)v[1], v);
+            FreeArr(v);
+        }
+    }
+    {
+        unsigned long long* v = (unsigned long long*)&service->unk7D8;
+        bnet_FixedVector_0x48_clear(v);
+        if (v[0]) {
+            std_Destroy_range_64e70((void*)v[0], (void*)v[1], v);
+            FreeArr(v);
+        }
+    }
+    if (service->hasSecondOptional)
+        bnet_Optional_Reset_Checked8(&service->secondOptional);
+    if (service->hasFirstOptional)
+        bnet_Optional_Reset_Checked8(&service->firstOptional);
+    if (service->hasExtraText) {
+        unsigned long long* v = (unsigned long long*)&service->extraText;
+        if (v[0])
+            FreeArr(v);
+        service->hasExtraText = false;
+    }
+    if (service->hasOptionalText) {
+        unsigned long long* v = (unsigned long long*)&service->optionalText;
+        if (v[0])
+            FreeArr(v);
+        service->hasOptionalText = false;
+    }
+    {
+        unsigned long long* v = (unsigned long long*)&service->unk6A8;
+        if (v[0])
+            FreeArr(v);
+    }
+    {
+        unsigned long long* v = (unsigned long long*)&service->unk660;
+        if (v[0])
+            FreeArr(v);
+    }
+    {
+        unsigned long long* v = (unsigned long long*)&service->unk5F8;
+        if (v[0])
+            FreeArr(v);
+    }
+    {
+        unsigned long long* v = (unsigned long long*)&service->unk4D8;
+        if (v[0])
+            FreeArr(v);
+    }
+    {
+        unsigned long long* v = (unsigned long long*)&service->unk478;
+        if (v[0])
+            FreeArr(v);
+    }
+    std_vector_dtor_6db50(&service->unk358);
+    std_vector_dtor_6db50(&service->unk238);
+    std_vector_dtor_6dce0(&service->unk1D8);
+    bnet_Buffer_dtor_6e050(&service->unk60);
+    std_vector_dtor_6dbf0(service);
 }

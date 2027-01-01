@@ -46,22 +46,18 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 // TESFlora::TESFlora (ctor): base init, vtable stores, flag byte at +0x1A, post-init calls.
 TESFlora* TESFlora::Construct() {
     SKD_FN(14026d7c0);
-    try {
-        this->TESObjectACTI::Construct();
-        TESProduceForm_ctor((char*)&static_cast<TESProduceForm&>(*this));
-        (*(void**)this) = TESFlora_vftable;
-        (*(void**)&static_cast<TESFullName&>(*this)) = TESFlora_vftable_TESFullName;
-        (*(void**)&static_cast<TESModelTextureSwap&>(*this)) = TESFlora_vftable_TESModelTextureSwap;
-        (*(void**)&static_cast<BGSDestructibleObjectForm&>(*this)) = TESFlora_vftable_BGSDestructibleObjectForm;
-        (*(void**)&static_cast<BGSOpenCloseForm&>(*this)) = TESFlora_vftable_BGSOpenCloseForm;
-        (*(void**)&static_cast<BGSKeywordForm&>(*this)) = TESFlora_vftable_BGSKeywordForm;
-        (*(void**)&static_cast<TESProduceForm&>(*this)) = TESFlora_vftable_TESProduceForm;
-        this->formType = 0x27;  // flag byte at +0x1A
-        TESForm_SetInitialized((char*)this, (char*)1);
-        TESObjectACTI_InitializeData((char*)this);
-    } catch (...) {
-        throw;
-    }
+    this->TESObjectACTI::Construct();
+    TESProduceForm_ctor((char*)&static_cast<TESProduceForm&>(*this));
+    (*(void**)this) = TESFlora_vftable;
+    (*(void**)&static_cast<TESFullName&>(*this)) = TESFlora_vftable_TESFullName;
+    (*(void**)&static_cast<TESModelTextureSwap&>(*this)) = TESFlora_vftable_TESModelTextureSwap;
+    (*(void**)&static_cast<BGSDestructibleObjectForm&>(*this)) = TESFlora_vftable_BGSDestructibleObjectForm;
+    (*(void**)&static_cast<BGSOpenCloseForm&>(*this)) = TESFlora_vftable_BGSOpenCloseForm;
+    (*(void**)&static_cast<BGSKeywordForm&>(*this)) = TESFlora_vftable_BGSKeywordForm;
+    (*(void**)&static_cast<TESProduceForm&>(*this)) = TESFlora_vftable_TESProduceForm;
+    this->formType = 0x27;  // flag byte at +0x1A
+    TESForm_SetInitialized((char*)this, (char*)1);
+    TESObjectACTI_InitializeData((char*)this);
     return this;
 }
 

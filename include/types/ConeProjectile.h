@@ -287,8 +287,8 @@ struct ConeProjectile : public Projectile {
     clib::BSTArray<void*> collisions;         // 208  BSTArray<void*>
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD ConeProjectile* Construct_1407e1630();   // sub_1407e1630
-    SKD_METHOD ConeProjectile* Construct_1407e16e0(char* src__p /* src: GUESS (medium) */); // sub_1407e16e0
+    __declspec(noinline) ConeProjectile* Construct_1407e1630();   // sub_1407e1630
+    __declspec(noinline) ConeProjectile* Construct_1407e16e0(char* src__p /* src: GUESS (medium) */); // sub_1407e16e0
     SKD_METHOD __int64 Destruct();                      // sub_1407e17b0
     SKD_METHOD void* Process3D_1407e1890();             // sub_1407e1890
     SKD_METHOD char ProcessImpacts_1407e1b60();         // sub_1407e1b60

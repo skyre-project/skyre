@@ -57,13 +57,9 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 // sub_140251cb0: TESRegionDataMap ctor (base ctor, set vftable, init member at +0x10 from global).
 TESRegionDataMap* TESRegionDataMap::Construct_140251cb0() {
     SKD_FN(140251cb0);
-    try {
-        this->Construct();
-        (*(void**)this) = TESRegionDataMap_vftable;
-        BGSLocalizedString_ctor_0d060((long long*)&this->mapName, g_strDefaultRegionName);
-    } catch (...) {
-        throw;
-    }
+    this->Construct();
+    (*(void**)this) = TESRegionDataMap_vftable;
+    BGSLocalizedString_ctor_0d060((long long*)&this->mapName, g_strDefaultRegionName);
     return this;
 }
 
@@ -79,17 +75,13 @@ void* TESRegionDataMap::Construct_140251d00(char* src /* src: GUESS (medium) */)
 // sub_140251d60: ctor - base init, set vptr, init member at +0x10, conditionally copy-init from arg when vfunc+0x18 returns 4
 TESRegionDataMap* TESRegionDataMap::Construct_140251d60(TESRegionDataMap* other /* src: GUESS (high) */) {
     SKD_FN(140251d60);
-    try {
-        // base ctor on both objects, then install this class's vtable
-        TESRegionData_ctor_4fe90((char*)this, (char*)other);
-        *(char**)this = TESRegionDataMap_vftable;
-        BGSLocalizedString_ctor(&this->mapName);
-        // copy-init mapName only when the source reports type 4
-        if (((unsigned (*)(void*))(*(const TESRegionDataMap_vtbl**)(other))->GetType)(other) == 4)
-            BSFixedString_assign_b11e0((char**)&this->mapName, (char**)&other->mapName);
-    } catch (...) {
-        throw;
-    }
+    // base ctor on both objects, then install this class's vtable
+    TESRegionData_ctor_4fe90((char*)this, (char*)other);
+    *(char**)this = TESRegionDataMap_vftable;
+    BGSLocalizedString_ctor(&this->mapName);
+    // copy-init mapName only when the source reports type 4
+    if (((unsigned (*)(void*))(*(const TESRegionDataMap_vtbl**)(other))->GetType)(other) == 4)
+        BSFixedString_assign_b11e0((char**)&this->mapName, (char**)&other->mapName);
     return this;
 }
 

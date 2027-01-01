@@ -2,16 +2,12 @@
 #include "skd_ints.h"
 // Calls vtable slot +0x10 on *objectSlot if non-null, then clears *objectSlot.
 
-extern "C" long long sub_141026e40(s64* objectSlot /* src: GUESS (medium) */) {
-    try {
-        long long obj = *objectSlot;  // src: GUESS (medium)
-        long long result;  // src: GUESS (low)
-        if (obj) {
-            result = (*(long long (**)(void*))(*(char**)obj + 0x10))((void*)obj);
-            *objectSlot = 0;
-        }
-        return result;
-    } catch (...) {
-        throw;
+extern "C" long long sub_141026e40(s64* objectSlot /* src: GUESS (medium) */) throw(...) {
+    long long obj = *objectSlot;  // src: GUESS (medium)
+    long long result;  // src: GUESS (low)
+    if (obj) {
+        result = (*(long long (**)(void*))(*(char**)obj + 0x10))((void*)obj);
+        *objectSlot = 0;
     }
+    return result;
 }

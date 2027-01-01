@@ -3,7 +3,7 @@
 #include "types/PathBuilderFlee.h"
 #include "types/Struct_141204a20.h"
 #include "types/BSPathingLocation.h"
-#include "types/Struct_140502030.h"
+#include "types/BSPathingSolution.h"
 #include "types/PathSmootherRayCastUseTrianglePath.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -433,8 +433,8 @@ bool PathBuilderFlee::BuildFleePath(void** req /* src: GUESS (medium) */, char**
                 }
             }
         } else {
-            Struct_140502030* out = (Struct_140502030*)*outPath;
-            out->unkA8 = out->pathPointCount >= 2u;
+            BSPathingSolution* out = (BSPathingSolution*)*outPath;
+            out->incompletePath = out->currentPathingNodes.size >= 2u;
         }
     }
     return res;

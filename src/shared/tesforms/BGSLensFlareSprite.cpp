@@ -18,15 +18,6 @@ struct Struct_140263330_self_2 {
 static_assert(sizeof(Struct_140263330_self_2) == 0x28, "Struct_140263330_self_2 layout");
 }
 
-namespace {
-// Struct_140263330_self: a record only this function uses, as far as it is known; src: SHAPE (used as BGSLensFlareSprite by the code it comes from or goes to, field names from there)
-struct Struct_140263330_self {
-    void* vtbl;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x40];
-    unsigned char spriteTexture[0x8];  // 48  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140263330_self) == 0x50, "Struct_140263330_self layout");
-}
 extern "C" TESTexture* TESTexture_ctor(TESTexture* self);  // 1401f2950
 extern "C" char DAT_1417fffb8[];
 extern "C" char DAT_14180d798[];
@@ -36,8 +27,6 @@ extern "C" void* TESTexture_dtor_f2a20(TESTexture* self);  // 1401f2a20
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 struct TESFile;
-namespace {
-}
 extern "C" void FreeScrapHeapBlock(void* slot) throw(...);
 extern "C" unsigned long long* sub_140ec1910(void* slot);
 extern "C" void TESTexture_LoadTextureChunk(TESTexture* a, TESFile* b);
@@ -63,8 +52,8 @@ struct Rec {
 // sub_140263330  name: BGSLensFlareSprite::BGSLensFlareSprite  // src: FO4_PDB (??0BGSLensFlareSprite@@QEAA@XZ, matched within its source file (tools: small pool), confidence: medium: score 12.4, gap 10.0)
 BGSLensFlareSprite* BGSLensFlareSprite::Construct() {
     SKD_FN(140263330);
-    Struct_140263330_self* self /* src: GUESS (high) */ = (Struct_140263330_self*)this;
-    self->vtbl = NiRefObject_vftable;
+    BGSLensFlareSprite* self /* src: GUESS (high) */ = (BGSLensFlareSprite*)this;
+    (*(void**)self) = NiRefObject_vftable;
     this->_refCount = 0;
     _InterlockedIncrement(&NiRefObject_ms_uiObjects);
     this->colorR = 0x3F800000;
@@ -78,13 +67,9 @@ BGSLensFlareSprite* BGSLensFlareSprite::Construct() {
     *(void**)&this->textureName = 0;
     this->loadedTexture = 0;
     // Vtable is set to the final class vtable only after the sub-object at +0x48 is built.
-    self->vtbl = BGSLensFlareSprite_vftable;
-    try {
-        // Construct the embedded sub-object; the catch only rethrows, so it is a no-op.
-        TESTexture_ctor((TESTexture*)&self->spriteTexture);
-    } catch (...) {
-        throw;
-    }
+    (*(void**)self) = BGSLensFlareSprite_vftable;
+    // Construct the embedded sub-object; the catch only rethrows, so it is a no-op.
+    TESTexture_ctor((TESTexture*)&self->spriteTexture);
     return (BGSLensFlareSprite*)self;
 }
 

@@ -135,20 +135,16 @@ BSAutoQueuedResourceCollection* BSAutoQueuedResourceCollection::DeletingDtor_140
 // sub_1401ae530  name: BSAutoQueuedResourceCollection<TESModelDB::TESQueuedHandles>::~BSAutoQueuedResourceCollection<TESModelDB::TESQueuedHandles>  // src: LE_MAP (??1?$BSAutoQueuedResourceCollection@VTESQueuedHandles@TESModelDB@@@@UAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 void BSAutoQueuedResourceCollection::Destruct_TESQueuedHandles() {
     SKD_FN(1401ae530);
-    try {
-        (*(void**)this) = BSAutoQueuedResourceCollection_TESModelDB_TESQueuedHandles_vftable;
-        if (((void**)this)[1]) {
-            QueuedFile_QueueMe(((void**)this)[1]);
-            char* handle = (char*)((void**)this)[1];  // src: GUESS (medium)
-            if (handle) {
-                // refcount at +8; last release destroys the handle object
-                if (_InterlockedExchangeAdd((volatile long*)(handle + 8), -1) == 1) {
-                    ((PolymorphicObject*)handle)->DeletingDtor(1);
-                }
+    (*(void**)this) = BSAutoQueuedResourceCollection_TESModelDB_TESQueuedHandles_vftable;
+    if (((void**)this)[1]) {
+        QueuedFile_QueueMe(((void**)this)[1]);
+        char* handle = (char*)((void**)this)[1];  // src: GUESS (medium)
+        if (handle) {
+            // refcount at +8; last release destroys the handle object
+            if (_InterlockedExchangeAdd((volatile long*)(handle + 8), -1) == 1) {
+                ((PolymorphicObject*)handle)->DeletingDtor(1);
             }
         }
-    } catch (...) {
-        throw;
     }
 }
 
@@ -190,21 +186,17 @@ BSAutoQueuedResourceCollection* BSAutoQueuedResourceCollection::DeletingDtor_TES
 // sub_1401ec190  name: BSAutoQueuedResourceCollection::~BSAutoQueuedResourceCollection  // src: GUESS (confidence: high) (resets vtable to class vtable, releases member at +0x8 with refcount drop, folder is the class)
 void BSAutoQueuedResourceCollection::Destruct_1401ec190() {
     SKD_FN(1401ec190);
-    try {
-        (*(void**)this) = BSAutoQueuedResourceCollection_BSTextureDB_QueuedHandles_vftable;
-        char* held = (char*)this->queuedHandles;  // src: GUESS (medium) member at +0x8, released below
-        if (held) {
-            QueuedFile_QueueMe(held);
-            char* refCounted = (char*)this->queuedHandles;  // src: GUESS (medium) re-read of the same member
-            if (refCounted) {
-                // Refcount is at +0x8 of the held object; last reference runs the virtual delete (slot 0).
-                if (_InterlockedExchangeAdd((volatile long*)(refCounted + 0x8), -1) == 1) {
-                    ((PolymorphicObject*)refCounted)->DeletingDtor(1);
-                }
+    (*(void**)this) = BSAutoQueuedResourceCollection_BSTextureDB_QueuedHandles_vftable;
+    char* held = (char*)this->queuedHandles;  // src: GUESS (medium) member at +0x8, released below
+    if (held) {
+        QueuedFile_QueueMe(held);
+        char* refCounted = (char*)this->queuedHandles;  // src: GUESS (medium) re-read of the same member
+        if (refCounted) {
+            // Refcount is at +0x8 of the held object; last reference runs the virtual delete (slot 0).
+            if (_InterlockedExchangeAdd((volatile long*)(refCounted + 0x8), -1) == 1) {
+                ((PolymorphicObject*)refCounted)->DeletingDtor(1);
             }
         }
-    } catch (...) {
-        throw;
     }
 }
 
@@ -262,22 +254,18 @@ BSAutoQueuedResourceCollection* BSAutoQueuedResourceCollection::DeletingDtor_140
 __int64 BSAutoQueuedResourceCollection::Destruct_1404346e0() {
     SKD_FN(1404346e0);
     __int64 ret;  // src: GUESS (low)
-    try {
-        *((__int64*)this) = (__int64)BSAutoQueuedResourceCollection_BSFaceGenDB_TRI_QueuedHandles_vftable;
-        ret = (__int64)BSAutoQueuedResourceCollection_BSFaceGenDB_TRI_QueuedHandles_vftable;
-        __int64 owned = ((__int64*)this)[1];  // src: GUESS (medium)
-        if (owned) {
-            QueuedFile_QueueMe((char*)owned);
-            __int64 handle = ((__int64*)this)[1];  // src: GUESS (medium)
-            if (handle) {
-                // refcount release; the last reference calls the object's vtable slot 0
-                ret = (unsigned __int64)(unsigned)_InterlockedExchangeAdd((volatile long*)(handle + 8), -1);
-                if ((int)ret == 1)
-                    return (*(__int64 (**)(__int64, __int64))(*(__int64*)handle))(handle, 1);
-            }
+    *((__int64*)this) = (__int64)BSAutoQueuedResourceCollection_BSFaceGenDB_TRI_QueuedHandles_vftable;
+    ret = (__int64)BSAutoQueuedResourceCollection_BSFaceGenDB_TRI_QueuedHandles_vftable;
+    __int64 owned = ((__int64*)this)[1];  // src: GUESS (medium)
+    if (owned) {
+        QueuedFile_QueueMe((char*)owned);
+        __int64 handle = ((__int64*)this)[1];  // src: GUESS (medium)
+        if (handle) {
+            // refcount release; the last reference calls the object's vtable slot 0
+            ret = (unsigned __int64)(unsigned)_InterlockedExchangeAdd((volatile long*)(handle + 8), -1);
+            if ((int)ret == 1)
+                return (*(__int64 (**)(__int64, __int64))(*(__int64*)handle))(handle, 1);
         }
-    } catch (...) {
-        throw;
     }
     return ret;  // src: GUESS (low)
 }

@@ -3,7 +3,6 @@
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BGSSynchronizedAnimationManager.cpp.
 #include "types/BGSSynchronizedAnimationManager.h"
 #include "types/IAnimationGraphManagerHolder.h"
-#include "types/Struct_14054f690.h"
 #include "types/Actor.h"
 #include "task_msg_handle_lock_ref_helpers.h"
 // Opaque_14054ff90_arg: an object the code only passes on; src: SHAPE (class not known)
@@ -29,7 +28,7 @@ bool BGSSynchronizedAnimationManager::IsSynchronizedEvent(Actor* src, void* arg_
     if (src != 0) {
         // vfn 0x10 resolves the target into ref.p; nonzero means success
         if (static_cast<IAnimationGraphManagerHolder&>(*src).GetAnimationGraphManagerImpl((void*)&ref.p) != 0) {
-            LockGuard g(((char*)&((Struct_14054f690*)this)->unk28));  // src: GUESS (low)
+            LockGuard g(((char*)&((BGSSynchronizedAnimationManager*)this)->unk28));  // src: GUESS (low)
             Args a;  // src: GUESS (low)
             a.arg = arg;
             a.res = 0;

@@ -24,28 +24,24 @@ struct ScrapEnt {
 struct ScrapArray;
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
-extern "C" void* sub_140494040(Struct_140494040_arr* arr /* src: GUESS (high) */) {
-    try {
-        ScrapEnt* entries = (ScrapEnt*)arr->entries;  // src: GUESS (medium)
-        unsigned* count = (unsigned*)&arr->count;  // src: GUESS (medium)
-        if (entries) {
-            unsigned total = *count;  // src: GUESS (medium)
-            if (total) {
-                unsigned remaining = total;  // src: GUESS (medium)
-                do {
-                    RcObj* obj = entries->obj;
-                    // drop one reference; destroy via vtable slot 1 when it was the last
-                    if (obj && _InterlockedExchangeAdd(&obj->rc, -1) == 1)
-                        ((void (*)(void*))(*(const NiRefObject_vtbl**)obj)->DeleteThis)(obj);
-                    entries++;
-                    remaining--;
-                } while (remaining);
-            }
-            BSScrapArrayAllocator_Deallocate(arr);
-            *count = 0;
+extern "C" void* sub_140494040(Struct_140494040_arr* arr /* src: GUESS (high) */) throw(...) {
+    ScrapEnt* entries = (ScrapEnt*)arr->entries;  // src: GUESS (medium)
+    unsigned* count = (unsigned*)&arr->count;  // src: GUESS (medium)
+    if (entries) {
+        unsigned total = *count;  // src: GUESS (medium)
+        if (total) {
+            unsigned remaining = total;  // src: GUESS (medium)
+            do {
+                RcObj* obj = entries->obj;
+                // drop one reference; destroy via vtable slot 1 when it was the last
+                if (obj && _InterlockedExchangeAdd(&obj->rc, -1) == 1)
+                    ((void (*)(void*))(*(const NiRefObject_vtbl**)obj)->DeleteThis)(obj);
+                entries++;
+                remaining--;
+            } while (remaining);
         }
-        return ((void* (*)(void*))BSTArrayBase_dtor_e0ca0)(count);
-    } catch (...) {
-        throw;
+        BSScrapArrayAllocator_Deallocate(arr);
+        *count = 0;
     }
+    return ((void* (*)(void*))BSTArrayBase_dtor_e0ca0)(count);
 }

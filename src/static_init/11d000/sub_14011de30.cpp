@@ -31,34 +31,29 @@ static inline unsigned long long calcGrowth(unsigned long long oldCap, unsigned 
     return geo;
 }
 
-extern "C" char* sub_14011de30(Vec* v, char* where, const void* val)
-{
-    try {
-        long long whereIdx = (where - v->first) / ELEM;
-        long long size = (v->last - v->first) / ELEM;
-        if ((unsigned long long)size == MAXN)
-            ThrowVectorTooLongError_1edb0();
-        unsigned long long newSize = size + 1;
-        unsigned long long oldCap = (unsigned long long)((v->end - v->first) / ELEM);
-        unsigned long long newCap = calcGrowth(oldCap, newSize);
-        unsigned long long allocBytes = newCap * ELEM;
-        if (newCap > MAXN) allocBytes = (unsigned long long)-1;
+extern "C" char* sub_14011de30(Vec* v, char* where, const void* val) throw(...) {
+    long long whereIdx = (where - v->first) / ELEM;
+    long long size = (v->last - v->first) / ELEM;
+    if ((unsigned long long)size == MAXN)
+        ThrowVectorTooLongError_1edb0();
+    unsigned long long newSize = size + 1;
+    unsigned long long oldCap = (unsigned long long)((v->end - v->first) / ELEM);
+    unsigned long long newCap = calcGrowth(oldCap, newSize);
+    unsigned long long allocBytes = newCap * ELEM;
+    if (newCap > MAXN) allocBytes = (unsigned long long)-1;
 
-        char* nv = MemoryManager_AllocAligned_0ec50(allocBytes);
-        long long off = whereIdx * ELEM;
-        char* slot = nv + off;
-        char* afterSlot = slot + ELEM;
-        MarketplaceContent_ctor(slot, val);
+    char* nv = MemoryManager_AllocAligned_0ec50(allocBytes);
+    long long off = whereIdx * ELEM;
+    char* slot = nv + off;
+    char* afterSlot = slot + ELEM;
+    MarketplaceContent_ctor(slot, val);
 
-        if (where == v->last) {
-            UninitializedCopyConstruct170(v->first, v->last, nv, v);
-        } else {
-            UninitializedCopyElements(v, v->first, where, nv);
-            UninitializedCopyElements(v, where, v->last, afterSlot);
-        }
-        std_vector_Change_array_1edd0(v, nv, newSize, newCap);
-        return v->first + off;
-    } catch (...) {
-        throw;
+    if (where == v->last) {
+        UninitializedCopyConstruct170(v->first, v->last, nv, v);
+    } else {
+        UninitializedCopyElements(v, v->first, where, nv);
+        UninitializedCopyElements(v, where, v->last, afterSlot);
     }
+    std_vector_Change_array_1edd0(v, nv, newSize, newCap);
+    return v->first + off;
 }

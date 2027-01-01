@@ -1,6 +1,6 @@
 // name: HashCache_GetValueByKey  // src: GUESS (confidence: low) (locks obj+0x1090, CRC32-hashes a 64-bit key, walks a bucket chain, returns entry+0x40 with a refcoun)
 #include "polymorphic_object.h"
-#include "types/Struct_1411f2e50.h"
+#include "types/BSPathManager.h"
 #include "types/Struct_140ec3aa0.h"
 #include <intrin.h>
 #include "skd_ints.h"
@@ -51,7 +51,7 @@ struct Unlocker {
 };
 }
 
-extern "C" long long sub_1411f3ed0(Struct_1411f2e50* mgr /* src: GUESS (medium) */, u64* keyPtr /* src: GUESS (medium) */) {
+extern "C" long long sub_1411f3ed0(BSPathManager* mgr /* src: GUESS (medium) */, u64* keyPtr /* src: GUESS (medium) */) {
     Struct_140ec3aa0* obj = (Struct_140ec3aa0*)mgr->impl;  // src: GUESS (medium) owner object whose +0x1090 lock guards the table
     Unlocker lockGuard((unsigned*)&obj->requestMapLock[0]);  // src: GUESS (high) RAII guard that unlocks on every return path
     BSReadWriteLock_LockForRead(&obj->requestMapLock[0]);

@@ -1,6 +1,6 @@
 // name: bnet::Account::ExternalServiceRetrieveAccountRequest::ExternalServiceRetrieveAccountRequest  // src: GUESS (confidence: medium) (constructor: sets up the base request, sets the vtable 141b07fb0 and stores the arguments; class from the error texts of its answer handler)
 // sub_1413c1fe0: constructs an external service secondary IDs HTTP request object
-#include "types/Struct_14134dc00.h"
+#include "bnet_request_object.h"
 #include <stdint.h>
 #include <stddef.h>
 #include "global_names.h"  // global names
@@ -88,8 +88,8 @@ struct PathBuilder {
 }
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void* sub_1413c1fe0(Struct_14134dc00* req /* src: GUESS (medium) */, char* token /* src: GUESS (medium) */, int platform /* src: GUESS (medium) */, const char*** externalIds /* src: GUESS (medium) */, void** ownedSlot /* src: GUESS (medium) */) {
-    char* sub_obj = (char*)&req->jsonWriter;
+extern "C" void* sub_1413c1fe0(bnet::JsonRequest* req /* src: GUESS (medium) */, char* token /* src: GUESS (medium) */, int platform /* src: GUESS (medium) */, const char*** externalIds /* src: GUESS (medium) */, void** ownedSlot /* src: GUESS (medium) */) {
+    char* sub_obj = (char*)bnet::WriterOf(req);
     {
         Struct_1413c1fe0_v10* pathNode;
         PathBuilder pb(str_accountsExternalServiceScheme, (char**)&pathNode);
@@ -103,24 +103,24 @@ extern "C" void* sub_1413c1fe0(Struct_14134dc00* req /* src: GUESS (medium) */, 
         }
 
         bnet_Request_ctor_d39a0(req, 1, urlText, 1, 0, 0);
-        req->unk00 = vtbl_141b07f28;
+        bnet::SetVtbl(req, vtbl_141b07f28);
         JsonWriter_ctor_ffec0(sub_obj);
 
-        req->callback = ownedSlot[0];
-        req->callbackDeleter = ownedSlot[1];
+        req->callback.object = ownedSlot[0];
+        req->callback.deleter = (void (*)(void*))ownedSlot[1];
         ownedSlot[0] = nullptr;
         ownedSlot[1] = nullptr;
-        req->error = nullptr;
+        req->error = 0;
 
         bnet_Request_AddAgentHeader_c2820((char*)req);
         void* accept_val = wstr_ApplicationJson;
         bnet_Request_AddHeader_49740((char*)req, wstr_Accept, &accept_val);
     }
 
-    req->unk00 = vtbl_141b07fb0;
+    bnet::SetVtbl(req, vtbl_141b07fb0);
     if (*token == 0) {
-        *(uint64_t*)&req->error = 0x1000000000001ULL;
-        Struct_1413c1fe0_v12* errorOperation = (Struct_1413c1fe0_v12*)req->callback;
+        *(uint64_t*)&req->error = (long long)0x1000000000001ULL;
+        Struct_1413c1fe0_v12* errorOperation = (Struct_1413c1fe0_v12*)req->callback.object;
         if (errorOperation->errorLength == 0) {
             errorOperation->errorLength = 0;
             errorOperation->inlineErrorText = 0;

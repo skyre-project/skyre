@@ -3,15 +3,11 @@
 extern "C" void FixedString_FixedString_Move_7c310(void*, void*);  // 14137c310
 extern "C" void std_Destroy_range_0x40_0f520(void*, void*, void*);  // 14140f520
 
-extern "C" char* sub_141410330(char* a1, char* last /* src: GUESS (medium) */, char* object /* src: GUESS (low) */, void* alloc /* src: GUESS (medium) */) {
-    try {
-        for (char* i = a1; i != last; i += 0x40) {
-            FixedString_FixedString_Move_7c310(object, i);
-            object += 0x40;
-        }
-        std_Destroy_range_0x40_0f520(object, object, alloc);
-    } catch (...) {
-        throw;
+extern "C" char* sub_141410330(char* a1, char* last /* src: GUESS (medium) */, char* object /* src: GUESS (low) */, void* alloc /* src: GUESS (medium) */) throw(...) {
+    for (char* i = a1; i != last; i += 0x40) {
+        FixedString_FixedString_Move_7c310(object, i);
+        object += 0x40;
     }
+    std_Destroy_range_0x40_0f520(object, object, alloc);
     return object;
 }

@@ -18,15 +18,6 @@
 #include <intrin.h>
 
 namespace {
-// Struct_1407b32a0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407b32a0_this {
-    unsigned char _pad_0[0x40];
-    int savedEventSource;  // 40  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1407b32a0_this) == 0x44, "Struct_1407b32a0_this layout");
-}
-
-namespace {
 // Struct_1407b32a0_ev: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407b32a0_ev {
     unsigned char _pad_0[0x80];
@@ -210,7 +201,7 @@ run:
     }
 
     // Re-seed the handler's saved event when it was reset or the event source changed
-    if (this->activeSixaxisID == -1 || ev->mouseInputX != ((Struct_1407b32a0_this*)this)->savedEventSource)
+    if (this->activeSixaxisID == -1 || ev->mouseInputX != (*(int*)&this->sixaxisEvent.data))
         sub_1407b1790((char*)&this->sixaxisEvent, (char*)ev);
 
     float e[4];  // src: GUESS (medium) event quaternion copy

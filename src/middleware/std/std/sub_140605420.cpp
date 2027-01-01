@@ -48,20 +48,16 @@ struct Rec;
 extern "C" Rec* BSPlatform_ContentId_ContentId_Copy(Rec* dst, const Rec* src);  // 140584b00
 extern "C" char DAT_141904bb0[];
 
-extern "C" void* sub_140605420(Struct_140605420_a1* self /* src: GUESS (medium) */) {
-    try {
-        Struct_140605420_v2* result = (Struct_140605420_v2*)MemoryManager::Instance().Allocate(0x78, 0, 0);
-        result->unk00 = std_Func_impl_no_alloc_lambda_ff9fd72b76d084838a2f7283e5859cbe_void_BSPlatform_BNetResult_unsigned_int64_BSPla;
-        Struct_140605420_rb* rb = (Struct_140605420_rb*)&result->capture;
-        BSPlatform_ContentId_ContentId_Copy((Rec*)rb, (const Rec*)&self->contentId);
-        rb->unk28 = self->unk30;
-        rb = (Struct_140605420_rb*)((Struct_140605420_rb_2*)rb)->callbackHolder;
-        rb->callback = 0;
-        char* f = (char*)self->callback;
-        if (f)
-            rb->callback = (*(void* (**)(void*, void*))(*(char**)f))(f, rb);
-        return result;
-    } catch (...) {
-        throw;
-    }
+extern "C" void* sub_140605420(Struct_140605420_a1* self /* src: GUESS (medium) */) throw(...) {
+    Struct_140605420_v2* result = (Struct_140605420_v2*)MemoryManager::Instance().Allocate(0x78, 0, 0);
+    result->unk00 = std_Func_impl_no_alloc_lambda_ff9fd72b76d084838a2f7283e5859cbe_void_BSPlatform_BNetResult_unsigned_int64_BSPla;
+    Struct_140605420_rb* rb = (Struct_140605420_rb*)&result->capture;
+    BSPlatform_ContentId_ContentId_Copy((Rec*)rb, (const Rec*)&self->contentId);
+    rb->unk28 = self->unk30;
+    rb = (Struct_140605420_rb*)((Struct_140605420_rb_2*)rb)->callbackHolder;
+    rb->callback = 0;
+    char* f = (char*)self->callback;
+    if (f)
+        rb->callback = (*(void* (**)(void*, void*))(*(char**)f))(f, rb);
+    return result;
 }

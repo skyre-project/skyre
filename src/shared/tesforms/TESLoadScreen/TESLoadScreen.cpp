@@ -67,20 +67,16 @@ extern "C" float DAT_14331c460;
 // Constructs TESLoadScreen-style object: base ctor, vptr, member ctors, state byte, post-init call.
 long long TESLoadScreen::Construct() {
     SKD_FN(140340dd0);
-    try {
-        this->TESForm::Construct();
-        // vptr is set after the base ctor runs
-        (*(void**)this) = TESLoadScreen_vftable;
-        TESCondition_ctor((char*)&this->conditions);
-        this->loadNIFData = 0;
-        BGSLocalizedString_ctor(&this->loadingText);
-        // state byte at formType (0x1A)
-        this->formType = 0x51;
-        TESForm_SetInitialized((char*)this, (char*)1);
-        return ((long long)this);
-    } catch (...) {
-        throw;
-    }
+    this->TESForm::Construct();
+    // vptr is set after the base ctor runs
+    (*(void**)this) = TESLoadScreen_vftable;
+    TESCondition_ctor((char*)&this->conditions);
+    this->loadNIFData = 0;
+    BGSLocalizedString_ctor(&this->loadingText);
+    // state byte at formType (0x1A)
+    this->formType = 0x51;
+    TESForm_SetInitialized((char*)this, (char*)1);
+    return ((long long)this);
 }
 
 // sub_140340e30  name: TESLoadScreen::~TESLoadScreen  // src: LE_MAP (??1TESLoadScreen@@UAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)

@@ -15,15 +15,11 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 // BGSAction constructor: base ctor, vtable, flags, registration call, serial id from global counter.
 BGSAction* BGSAction::Construct() {
     SKD_FN(140388fb0);
-    try {
-        this->BGSKeyword::Construct();
-        *(void**)this = BGSAction_vftable;
-        this->formType = 6;
-        TESForm_SetInitialized(this, (char*)1);
-        this->index = BGSAction_uiActionCount++;
-    } catch (...) {
-        throw;
-    }
+    this->BGSKeyword::Construct();
+    *(void**)this = BGSAction_vftable;
+    this->formType = 6;
+    TESForm_SetInitialized(this, (char*)1);
+    this->index = BGSAction_uiActionCount++;
     return this;
 }
 

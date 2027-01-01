@@ -1,6 +1,6 @@
 // name: ResetStateAndDispatch  // src: GUESS (confidence: low) (zeroes self+0x88, calls object vfunc+0x10 with state/mode/extra, then dispatches two stack buffers t)
 // Updates state on [a1+0x40] via vfunc +0x10 and dispatches two 64-byte stack buffers to sub_140605bc0.
-#include "types/Struct_140605670.h"
+#include "types/DownloadAll.h"
 #include <stdint.h>
 
 extern "C" long long DownloadAll_SetCallbacks(void* self, void* srcA, void* srcB);  // 140605bc0
@@ -13,7 +13,7 @@ struct Buf64 {
 }
 
 // locals: src: GUESS (confidence: low) (named from their use)
-extern "C" long long sub_140606080(Struct_140605670* self /* src: GUESS (high) */, bool useAlt /* src: GUESS (low) */) {
+extern "C" long long sub_140606080(DownloadAll* self /* src: GUESS (high) */, bool useAlt /* src: GUESS (low) */) {
     self->messageBox = 0;
     void* obj = self->finishedCallback;  // src: GUESS (medium)
     if (obj) {

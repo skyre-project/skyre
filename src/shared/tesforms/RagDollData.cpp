@@ -1,6 +1,7 @@
 // RagDollData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/RagDollData.h
 #include "mem_context.h"
+#include "types/_nested.h"
 #include "types/RagDollData.h"
 #include "types/MemoryManager.h"
 #include <stddef.h>
@@ -670,7 +671,7 @@ bool RagDollData::UpdateReferenceFromData(TESObjectREFR* ref /* src: GUESS (high
             }
             char stateOk = RagDollData_UpdateNodeFromRagDollData(settings, node3d, &outState);  // src: GUESS (medium) (state returned by sub_14024bfb0)
             M3 cur;  // src: GUESS (medium) (current node matrix)
-            ref->GetOrientation((Struct_1402da3d0*)&cur);
+            ref->GetOrientation((clib::NiMatrix3*)&cur);
             if (node) {
                 float px = ref->data.location.x;  // src: GUESS (medium) (ref position x)
                 bool diff = px != node->local.translate.x || ref->data.location.y != node->local.translate.y || ref->data.location.z != node->local.translate.z || cur.f[0] != node->local.rotate.entry[0][0] || cur.f[1] != node->local.rotate.entry[0][1] || cur.f[2] != node->local.rotate.entry[0][2] || cur.f[3] != node->local.rotate.entry[1][0] || cur.f[4] != node->local.rotate.entry[1][1] || cur.f[5] != node->local.rotate.entry[1][2] || cur.f[6] != node->local.rotate.entry[2][0] || cur.f[7] != node->local.rotate.entry[2][1] || cur.f[8] != node->local.rotate.entry[2][2];

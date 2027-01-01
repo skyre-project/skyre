@@ -8,16 +8,12 @@ extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void* obj, unsigned int n, unsigned int a);  // 140ce09f0
 extern "C" char DAT_1417e16e8[];
 
-extern "C" char* sub_141513fc0(clib::BSTArray<void>* self /* src: GUESS (medium) owner object */, unsigned int capacity /* src: GUESS (medium) element count */) {
-    try {
-        BSTArrayHeapAllocator_ctor(self);  // src: GUESS (low)
-        BSTArrayBase_ctor(&self->size);  // src: GUESS (low)
-        void** allocator[2];  // src: GUESS (low) allocator functor pair {vtable, owner}
-        allocator[0] = (void**)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        allocator[1] = (void**)self;
-        BSTArrayBase_InitialReserve(&self->size, allocator, capacity, 8);  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+extern "C" char* sub_141513fc0(clib::BSTArray<void>* self /* src: GUESS (medium) owner object */, unsigned int capacity /* src: GUESS (medium) element count */) throw(...) {
+    BSTArrayHeapAllocator_ctor(self);  // src: GUESS (low)
+    BSTArrayBase_ctor(&self->size);  // src: GUESS (low)
+    void** allocator[2];  // src: GUESS (low) allocator functor pair {vtable, owner}
+    allocator[0] = (void**)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+    allocator[1] = (void**)self;
+    BSTArrayBase_InitialReserve(&self->size, allocator, capacity, 8);  // src: GUESS (low)
     return (char*)self;  // src: GUESS (low)
 }

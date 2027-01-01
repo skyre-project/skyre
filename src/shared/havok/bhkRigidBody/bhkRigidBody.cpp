@@ -799,34 +799,30 @@ bool bhkRigidBody::IsEqual(NiObject* object) {
 // base teardown, then tail-call the parent dtor stage.
 void* bhkRigidBody::dtor() {
     SKD_FN(141056cf0);
-    try {
-        (*(void**)this) = bhkRigidBody_vftable;
-        {
-            AutoMemContext tagScope(MC_HAVOK_RIGIDBODY);
-            RefObj** refArray = (RefObj**)this->constraints.data;  // src: GUESS (medium) (array of ref-counted entries)
-            if (refArray) {
-                unsigned count = this->constraints.size;  // src: GUESS (medium) (element count of constraints)
-                if (count) {
-                    u64 remaining = count;  // src: GUESS (medium) (loop counter)
-                    do {
-                        RefObj* obj = *refArray;  // src: GUESS (medium) (current entry)
-                        if (obj && _InterlockedExchangeAdd((volatile long*)&obj->refs, -1) == 1)
-                            ((NiRefObject*)obj)->DeleteThis();
-                        ++refArray;
-                        --remaining;
-                    } while (remaining);
-                }
-                BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)&this->constraints);
-                this->constraints.size = 0;
+    (*(void**)this) = bhkRigidBody_vftable;
+    {
+        AutoMemContext tagScope(MC_HAVOK_RIGIDBODY);
+        RefObj** refArray = (RefObj**)this->constraints.data;  // src: GUESS (medium) (array of ref-counted entries)
+        if (refArray) {
+            unsigned count = this->constraints.size;  // src: GUESS (medium) (element count of constraints)
+            if (count) {
+                u64 remaining = count;  // src: GUESS (medium) (loop counter)
+                do {
+                    RefObj* obj = *refArray;  // src: GUESS (medium) (current entry)
+                    if (obj && _InterlockedExchangeAdd((volatile long*)&obj->refs, -1) == 1)
+                        ((NiRefObject*)obj)->DeleteThis();
+                    ++refArray;
+                    --remaining;
+                } while (remaining);
             }
-            bhkEntity_Kill(this);
+            BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)&this->constraints);
+            this->constraints.size = 0;
         }
-        --bhkRigidBody_iCount;
-        BSTArray_dtor_f7e70(&this->constraints);
-        return bhkEntity_dtor_82fd0(this);
-    } catch (...) {
-        throw;
+        bhkEntity_Kill(this);
     }
+    --bhkRigidBody_iCount;
+    BSTArray_dtor_f7e70(&this->constraints);
+    return bhkEntity_dtor_82fd0(this);
 }
 
 // sub_1410575c0  name: bhkRigidBody::LoadCInfo  // src: LE_MAP (?LoadCInfo@bhkRigidBody@@UAEHAAVNiStream@@@Z, matched by unique string "File %s contains an old hkpRigidBody! Converting...")
@@ -1164,24 +1160,20 @@ char bhkRigidBody::RemoveFromCurrentWorld_141058610() {
 // Guarded call sequence on a[+0x10] / a[+0x430] of the object returned by sub_141047ce0; compile -EHs.
 void bhkRigidBody::SetPosition(void* position /* src: COMMONLIB (bhkRigidBody_vtbl 035 SetPosition) */) {
     SKD_FN(141058920);
-    try {
-        hkReferencedObject* referencedObject = this->referencedObject;
-        if (referencedObject) {
-            ahkpWorld* owner = this->bhkWorldObject::GetWorld2();  // src: GUESS (low)
-            if (owner) {
-                char* component = (char*)owner->userData;  // src: GUESS (low)
-                if (component)
-                    bhkWorld_LockForWrite(component);
-            }
-            hkpRigidBody_setPosition_4ce90((char*)referencedObject, position);
-            if (owner) {
-                char* component = (char*)owner->userData;  // src: GUESS (low)
-                if (component)
-                    bhkWorld_UnlockForWrite(component);
-            }
+    hkReferencedObject* referencedObject = this->referencedObject;
+    if (referencedObject) {
+        ahkpWorld* owner = this->bhkWorldObject::GetWorld2();  // src: GUESS (low)
+        if (owner) {
+            char* component = (char*)owner->userData;  // src: GUESS (low)
+            if (component)
+                bhkWorld_LockForWrite(component);
         }
-    } catch (...) {
-        throw;
+        hkpRigidBody_setPosition_4ce90((char*)referencedObject, position);
+        if (owner) {
+            char* component = (char*)owner->userData;  // src: GUESS (low)
+            if (component)
+                bhkWorld_UnlockForWrite(component);
+        }
     }
 }
 
@@ -1211,24 +1203,20 @@ void bhkRigidBody::SetRotation(void* rotation /* src: GUESS (high) */) {
 // Conditional pre/post hooks around sub_140b4cef0 on the object at a1+0x10 (EH frame kept via try/catch).
 void bhkRigidBody::SetPositionAndRotation(char* position /* src: COMMONLIB (vtable slot 0x37 a_position) */, char* rotation /* src: COMMONLIB (vtable slot 0x37 a_rotation) */) {
     SKD_FN(141058a40);
-    try {
-        hkReferencedObject* referenced = this->referencedObject;  // src: GUESS (medium) (this->referencedObject passed to sub_140b4cef0)
-        if (referenced) {
-            ahkpWorld* owner = this->bhkWorldObject::GetWorld2();  // src: GUESS (low) (lookup result, +0x430 hook slot read)
-            if (owner) {
-                bhkWorld* preHookObj = owner->userData;  // src: GUESS (medium) (pre-hook target)
-                if (preHookObj)
-                    bhkWorld_LockForWrite((char*)preHookObj);
-            }
-            hkpRigidBody_setPosition_4cef0((char*)referenced, position, rotation);
-            if (owner) {
-                bhkWorld* postHookObj = owner->userData;  // src: GUESS (medium) (post-hook target)
-                if (postHookObj)
-                    bhkWorld_UnlockForWrite((char*)postHookObj);
-            }
+    hkReferencedObject* referenced = this->referencedObject;  // src: GUESS (medium) (this->referencedObject passed to sub_140b4cef0)
+    if (referenced) {
+        ahkpWorld* owner = this->bhkWorldObject::GetWorld2();  // src: GUESS (low) (lookup result, +0x430 hook slot read)
+        if (owner) {
+            bhkWorld* preHookObj = owner->userData;  // src: GUESS (medium) (pre-hook target)
+            if (preHookObj)
+                bhkWorld_LockForWrite((char*)preHookObj);
         }
-    } catch (...) {
-        throw;
+        hkpRigidBody_setPosition_4cef0((char*)referenced, position, rotation);
+        if (owner) {
+            bhkWorld* postHookObj = owner->userData;  // src: GUESS (medium) (post-hook target)
+            if (postHookObj)
+                bhkWorld_UnlockForWrite((char*)postHookObj);
+        }
     }
 }
 
@@ -1461,19 +1449,15 @@ long long bhkRigidBody::SetHavokAssertState(bool enabled /* src: GUESS (medium) 
 // bhkRigidBody ctor: base ctor, vtable stores, counter bumps, member ctors at +0x28 and +0x38.
 bhkRigidBody* bhkRigidBody::Construct_14105c530() {
     SKD_FN(14105c530);
-    try {
-        this->Construct();
-        // first vtable store is the base class, second overrides it
-        *(char**)this = bhkEntity_vftable;
-        g_TESObjectREFR_BuildAcousticSpaceRigidBody_count++;
-        *(char**)this = bhkRigidBody_vftable;
-        Struct_14105c530_subobj* subobj = (Struct_14105c530_subobj*)&this->constraints;  // src: GUESS (medium)
-        BSTArrayHeapAllocator_ctor((char*)subobj);
-        BSTArrayBase_ctor((char*)&subobj->unk10);
-        bhkRigidBody_iCount++;
-    } catch (...) {
-        throw;
-    }
+    this->Construct();
+    // first vtable store is the base class, second overrides it
+    *(char**)this = bhkEntity_vftable;
+    g_TESObjectREFR_BuildAcousticSpaceRigidBody_count++;
+    *(char**)this = bhkRigidBody_vftable;
+    Struct_14105c530_subobj* subobj = (Struct_14105c530_subobj*)&this->constraints;  // src: GUESS (medium)
+    BSTArrayHeapAllocator_ctor((char*)subobj);
+    BSTArrayBase_ctor((char*)&subobj->unk10);
+    bhkRigidBody_iCount++;
     return this;
 }
 

@@ -628,7 +628,7 @@ TESIdleForm* TESIdleForm::DeletingDtor(unsigned int deleteFlags /* src: GUESS (h
 NiFormArray* TESIdleForm::CreateChildArray() {
     SKD_FN(1403b8240);
     NiFormArray* formArray;  // src: GUESS (medium)
-    try {
+    {
         formArray = this->childIdles;
         if (!formArray) {
             formArray = (NiFormArray*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (low)
@@ -645,8 +645,6 @@ NiFormArray* TESIdleForm::CreateChildArray() {
             this->childIdles = formArray;
         }
         return formArray;  // src: GUESS (low)
-    } catch (...) {
-        throw;
     }
 }
 
@@ -654,20 +652,16 @@ NiFormArray* TESIdleForm::CreateChildArray() {
 // sub_1403b8400: teardown of object at +0x10/+0x38/+0x48, clears global DAT_1421a05f0, returns sub_1403ba920 result.
 long long TESIdleForm::Destruct() {
     SKD_FN(1403b8400);
-    try {
-        ((TESIdleManager*)this)->DestroyRootIdleArrays();
-        if (this->parentIdle) {
-            BSTArrayHeapAllocator_Deallocate((void**)&this->parentIdle);
-            *(int*)&this->animFileName.data = 0;
-        }
-        BSTArrayBase_dtor_e0ca0(&this->animFileName);
-        BSTArrayHeapAllocator_dtor(&this->parentIdle);
-        s64 teardownResult = sub_1403ba920(&this->formFlags);  // src: GUESS (medium)
-        TESIdleManager_pInstance = nullptr;
-        return teardownResult;  // src: GUESS (low)
-    } catch (...) {
-        throw;
+    ((TESIdleManager*)this)->DestroyRootIdleArrays();
+    if (this->parentIdle) {
+        BSTArrayHeapAllocator_Deallocate((void**)&this->parentIdle);
+        *(int*)&this->animFileName.data = 0;
     }
+    BSTArrayBase_dtor_e0ca0(&this->animFileName);
+    BSTArrayHeapAllocator_dtor(&this->parentIdle);
+    s64 teardownResult = sub_1403ba920(&this->formFlags);  // src: GUESS (medium)
+    TESIdleManager_pInstance = nullptr;
+    return teardownResult;  // src: GUESS (low)
 }
 
 // sub_1403ba220  name: TESIdleForm::VisitIdleTree  // src: GUESS (confidence: medium) (recursive walk of childIdles gated by TESCondition::IsTrue, calls per-node handler when animEventNam)

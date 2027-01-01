@@ -17,14 +17,10 @@ struct Opaque_14116c980_retval;
 
 extern "C" void* RefCountImpl_Release(void* p);  // 140cf3250
 
-extern "C" void* sub_14116c980(Struct_14116c980_slot* slot /* src: GUESS (medium) */) {
-    try {
-        Opaque_14116c980_ptr* ptr = (Opaque_14116c980_ptr*)slot->refObject;  // src: GUESS (medium)
-        Opaque_14116c980_retval* retval;  // src: GUESS (low) uninitialised on the null path, kept as is
-        if (ptr)
-            return RefCountImpl_Release(ptr);
-        return retval;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+extern "C" void* sub_14116c980(Struct_14116c980_slot* slot /* src: GUESS (medium) */) throw(...) {
+    Opaque_14116c980_ptr* ptr = (Opaque_14116c980_ptr*)slot->refObject;  // src: GUESS (medium)
+    Opaque_14116c980_retval* retval;  // src: GUESS (low) uninitialised on the null path, kept as is
+    if (ptr)
+        return RefCountImpl_Release(ptr);
+    return retval;  // src: GUESS (low)
 }

@@ -22,11 +22,14 @@ struct GTessellator {
     uint8_t SwapCoordinates;                  // 08  // src: SCALEFORM_SDK +0x8 (old: unk08)
     unsigned char _pad_9[0x7];
     void* HistHor;                            // 10  // src: SCALEFORM_SDK +0x10 (old: unk10)
-    unsigned char _pad_18[0x10];
+    uint64_t HistHor_Size;                    // 18  // src: GUESS (confidence: medium) (number of counters, the member behind the data as in the other arrays)
+    unsigned char _pad_20[0x8];
     void* HistVer;                            // 28  // src: SCALEFORM_SDK +0x28 (old: unk28)
-    unsigned char _pad_30[0x10];
+    uint64_t HistVer_Size;                    // 30  // src: GUESS (confidence: medium) (number of counters, the member behind the data as in the other arrays)
+    unsigned char _pad_38[0x8];
     void* VisibleStyles;                      // 40  // src: SCALEFORM_SDK +0x40 (old: unk40)
-    unsigned char _pad_48[0x10];
+    uint64_t VisibleStyles_Size;              // 48  // src: GUESS (confidence: medium) (number of style bytes in use, raised per append)
+    uint64_t VisibleStyles_Capacity;          // 50  // src: GUESS (confidence: medium) (compared with the number before an append)
     uint64_t Vertices;                        // 58  // src: SCALEFORM_SDK +0x58 (old: unk58)
     unsigned char _pad_60[0x10];
     void* Vertices_Pages;                     // 70  // src: SCALEFORM_SDK +0x70 (old: unk70)
@@ -57,10 +60,12 @@ struct GTessellator {
     uint64_t InteriorOrder_Size;              // 160  // src: SCALEFORM_SDK +0x160 (old: unk160)
     unsigned char _pad_168[0x8];
     uint64_t Intersections;                   // 170  // src: SCALEFORM_SDK +0x170 (old: unk170)
-    unsigned char _pad_178[0x18];
+    unsigned char _pad_178[0x10];
+    void* Intersections_Pages;                // 188  // src: GUESS (confidence: medium) (page table of the intersections, like the other paged arrays)
     void* StyleCounts;                        // 190  // src: SCALEFORM_SDK +0x190 (old: unk190)
     unsigned char _pad_198[0x10];
-    uint64_t MinStyle;                        // 1A8  // src: SCALEFORM_SDK +0x1A8 (old: unk1A8)
+    uint32_t MinStyle;                        // 1A8  // src: SCALEFORM_SDK +0x1A8 (old: unk1A8)
+    uint32_t MaxStyle;                        // 1AC  // src: GUESS (confidence: high) (highest style of the edges, set together with MinStyle)
     float MinX;                               // 1B0  // src: SCALEFORM_SDK +0x1B0 (old: unk1B0)
     float MinY;                               // 1B4  // src: SCALEFORM_SDK +0x1B4 (old: unk1B4)
     float MaxX;                               // 1B8  // src: SCALEFORM_SDK +0x1B8 (old: unk1B8)

@@ -5,6 +5,7 @@
 // vslot 0xa8 -> sub_140d46df0): a kind-2 event, then a kind-3 event carrying the resolved handle pair; when not found only
 // a kind-2 event is raised. Each event is a 0x70-byte stack record that is submitted and then destroyed (sub_140d5aad0).
 #include "types/GASEnvironment.h"
+#include "types/GASGlobalContext.h"
 #include "types/Struct_140d57e90.h"
 #include "types/GASFnCall.h"
 #include "types/GFxASCharacter.h"
@@ -97,7 +98,7 @@ __forceinline static void evInit(Ev& e, int type) {
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140d5f5e0(GASFnCall* fnCall) {
     GASEnvironment* environment = fnCall->Env;
-    char* thisInterface = (char*)(Struct_140d67b60*)environment->StringContext_pContext;
+    char* thisInterface = (char*)(GASGlobalContext*)environment->StringContext_pContext;
     SPair pctorFunction;
     pctorFunction.flags = 0;
     pctorFunction.a = 0;

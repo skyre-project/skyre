@@ -439,16 +439,6 @@ struct BigObj {
 struct TESObjectCELL;
 // Opaque_1402aedd0_other: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1402aedd0_other;
-namespace {
-// Struct_1402aedd0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402aedd0_self {
-    unsigned char _pad_0[0x28];
-    unsigned int landFlags;  // 28  src: GUESS (medium)
-    unsigned char _pad_2C[0x4];
-    void* parentCell;  // 30  // src: FO4_PDB (confidence: high) (TESObjectLAND::pParentCell)
-};
-static_assert(sizeof(Struct_1402aedd0_self) == 0x38, "Struct_1402aedd0_self layout");
-}
 // LandTextureLayerData in sub_1402b06c0: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 namespace {
 // Struct_1402b06c0_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -1430,7 +1420,7 @@ float TESObjectLAND::GetTexturePercent(uint8_t quad, uint16_t vert, uint16_t lay
 // sub_1402aedd0: bool test on this->+0x30 object (flag gate, sub_1402bf880 call, 0x400 bit + field compare)
 bool TESObjectLAND::ShouldQuadBeCulled(void* other__p) {
     SKD_FN(1402aedd0);
-    Struct_1402aedd0_self* self /* src: GUESS (medium) */ = (Struct_1402aedd0_self*)this;
+    TESObjectLAND* self /* src: GUESS (medium) */ = (TESObjectLAND*)this;
     Opaque_1402aedd0_other* other /* src: GUESS (low) */ = (Opaque_1402aedd0_other*)other__p;
     TESObjectCELL* target = (TESObjectCELL*)self->parentCell;  // src: GUESS (medium) (object at +0x30 is the checked subject)
     bool flagSet = (((*(unsigned int*)&TESObjectCELL_iNodeCullFlags) >> 2) & 1) != 0;  // src: GUESS (medium) (global bit 2 gate)
@@ -1440,7 +1430,7 @@ bool TESObjectLAND::ShouldQuadBeCulled(void* other__p) {
         if (((unsigned char (*)(TESObjectCELL* p, unsigned int q))TESObjectCELL_GetHideLand)(target, (unsigned int)other))
             return true;
         // 0x400 flag on self+0x28 plus equal fields at target+0x94/+0x98
-        if ((self->landFlags & 0x400) != 0 &&
+        if (((*(unsigned int*)&self->data) & 0x400) != 0 &&
             target->references.capacity == target->references.free)
             return true;
         return false;

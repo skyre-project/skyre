@@ -40,37 +40,33 @@ struct RefObj {
 };
 }  // namespace
 
-extern "C" void sub_1414a1f00(BSScript__Stack* self /* src: GUESS (high) */) {
+extern "C" void sub_1414a1f00(BSScript__Stack* self /* src: GUESS (high) */) throw(...) {
     if (!self)
         return;
     if (_InterlockedExchangeAdd((volatile long*)self, -1) == 1) {
-        try {
-            {
-                AutoMemContext tag(MC_VM_SYSTEM);
-                // PendingNodeList::PopHead drains the pending list until empty
-                while (BSScript_Stack_PopFrame(self)) {
-                }
+        {
+            AutoMemContext tag(MC_VM_SYSTEM);
+            // PendingNodeList::PopHead drains the pending list until empty
+            while (BSScript_Stack_PopFrame(self)) {
             }
-
-            sub_1414a1f00((BSScript__Stack*)(((Struct_1414a1f00_self*)self)->parentStack));
-
-            RefObj* ownerA = (RefObj*)self->callback;  // src: GUESS (low) refcounted member at 0x90
-            if (ownerA && _InterlockedExchangeAdd(&ownerA->refCount, -1) == 1) {
-                ((PolymorphicObject*)ownerA)->DeletingDtor(1);
-            }
-
-            RefObj* ownerB = (RefObj*)self->owningTasklet;  // src: GUESS (low) refcounted member at 0x88
-            if (ownerB && _InterlockedExchangeAdd(&ownerB->refCount, -1) == 1) {
-                ((PolymorphicObject*)ownerB)->DeletingDtor(1);
-            }
-
-            // BSScript::Variant::Clear on the embedded variant at 0x70
-            BSScript_Variable_Cleanup(&self->returnValue[0]);
-            // BSScript::Stack::ClearEntries on the sub-object at 0x18
-            BSScript_Stack_ClearEntries(&self->pageCapacity);
-            (*(void (*)(void*, unsigned int))&operator_delete_sized)(self, 0xA0);
-        } catch (...) {
-            throw;
         }
+
+        sub_1414a1f00((BSScript__Stack*)(((Struct_1414a1f00_self*)self)->parentStack));
+
+        RefObj* ownerA = (RefObj*)self->callback;  // src: GUESS (low) refcounted member at 0x90
+        if (ownerA && _InterlockedExchangeAdd(&ownerA->refCount, -1) == 1) {
+            ((PolymorphicObject*)ownerA)->DeletingDtor(1);
+        }
+
+        RefObj* ownerB = (RefObj*)self->owningTasklet;  // src: GUESS (low) refcounted member at 0x88
+        if (ownerB && _InterlockedExchangeAdd(&ownerB->refCount, -1) == 1) {
+            ((PolymorphicObject*)ownerB)->DeletingDtor(1);
+        }
+
+        // BSScript::Variant::Clear on the embedded variant at 0x70
+        BSScript_Variable_Cleanup(&self->returnValue[0]);
+        // BSScript::Stack::ClearEntries on the sub-object at 0x18
+        BSScript_Stack_ClearEntries(&self->pageCapacity);
+        (*(void (*)(void*, unsigned int))&operator_delete_sized)(self, 0xA0);
     }
 }

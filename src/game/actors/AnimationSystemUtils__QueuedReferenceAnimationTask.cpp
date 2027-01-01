@@ -72,20 +72,16 @@ AnimationSystemUtils__QueuedReferenceAnimationTask* AnimationSystemUtils__Queued
 // Ctor: QueuedReferenceAnimationTask(this, src_ref_ptr, a3, a4, a5); bumps refcount and stores the ref at +0x2d0.
 AnimationSystemUtils__QueuedReferenceAnimationTask* AnimationSystemUtils__QueuedReferenceAnimationTask::QueuedReferenceAnimationTask_140546620(void** srcRefPtr /* src: GUESS (medium) */, long long initArg /* src: GUESS (low) */, unsigned int initB /* src: GUESS (low) */, unsigned int initC /* src: GUESS (low) */) {
     SKD_FN(140546620);
-    try {
-        // Base ctor runs first; this object's vtables are installed after it.
-        this->Construct_140554d30((char*)initArg, initB, initC);
-        (*(void**)this) = AnimationSystemUtils_QueuedReferenceAnimationTask_vftable;
-        this->__vftable_BSResource__IEntryDB__PostFlushNotify_ = AnimationSystemUtils_QueuedReferenceAnimationTask_vftable_BSResource_IEntryDB_PostFlushNotify;
-        this->refrAnimToLoad = *srcRefPtr;
-        Opaque_1405465a0_held* srcRef = (Opaque_1405465a0_held*)*srcRefPtr;  // src: GUESS (medium) copy of the ref taken for the refcount bump
-        if (srcRef)
-            _InterlockedIncrement((volatile long*)((Struct_1405465a0_held*)srcRef)->refCount);
-        this->refrAnimToLoad = srcRef;
-        IAnimationGraphManagerHolder_ClearAnimationGraphManager((char*)*srcRefPtr + 0x38);
-    } catch (...) {
-        throw;
-    }
+    // Base ctor runs first; this object's vtables are installed after it.
+    this->Construct_140554d30((char*)initArg, initB, initC);
+    (*(void**)this) = AnimationSystemUtils_QueuedReferenceAnimationTask_vftable;
+    this->__vftable_BSResource__IEntryDB__PostFlushNotify_ = AnimationSystemUtils_QueuedReferenceAnimationTask_vftable_BSResource_IEntryDB_PostFlushNotify;
+    this->refrAnimToLoad = *srcRefPtr;
+    Opaque_1405465a0_held* srcRef = (Opaque_1405465a0_held*)*srcRefPtr;  // src: GUESS (medium) copy of the ref taken for the refcount bump
+    if (srcRef)
+        _InterlockedIncrement((volatile long*)((Struct_1405465a0_held*)srcRef)->refCount);
+    this->refrAnimToLoad = srcRef;
+    IAnimationGraphManagerHolder_ClearAnimationGraphManager((char*)*srcRefPtr + 0x38);
     return this;
 }
 
@@ -115,20 +111,16 @@ AnimationSystemUtils__QueuedReferenceAnimationTask* AnimationSystemUtils__Queued
 }
 
 // sub_14019b650  name: AnimationSystemUtils::QueuedReferenceAnimationTask::~QueuedReferenceAnimationTask  // src: FO4_PDB (??1QueuedReferenceAnimationTask@AnimationSystemUtils@@UEAA@XZ, best candidate within its source file (tools: small pool), confidence: medium: score 11.8, 2.2 above the next one)
-long long AnimationSystemUtils__QueuedReferenceAnimationTask::Destruct_14019b650() {
+long long AnimationSystemUtils__QueuedReferenceAnimationTask::Destruct_14019b650() noexcept {
     SKD_FN(14019b650);
     AnimationSystemUtils__QueuedReferenceAnimationTask* self /* src: GUESS (medium) */ = this;
-    try {
-        Struct_14019b650_member* member = (Struct_14019b650_member*)self->refrAnimToLoad;  // src: GUESS (medium)
-        if (member) {
-            Struct_14019b650_refBlock* refBlock = (Struct_14019b650_refBlock*)&member->handleRefObject;  // src: GUESS (medium)
-            long prevCount = _InterlockedExchangeAdd((volatile long*)&refBlock->refCount, -1);  // src: GUESS (medium)
-            // Free the block when the decremented count reaches a 0x400 group boundary.
-            if (((unsigned)(prevCount - 1) & 0x3FF) == 0)
-                ((NiRefObject*)refBlock)->DeleteThis();
-        }
-    } catch (...) {
-        throw;
+    Struct_14019b650_member* member = (Struct_14019b650_member*)self->refrAnimToLoad;  // src: GUESS (medium)
+    if (member) {
+        Struct_14019b650_refBlock* refBlock = (Struct_14019b650_refBlock*)&member->handleRefObject;  // src: GUESS (medium)
+        long prevCount = _InterlockedExchangeAdd((volatile long*)&refBlock->refCount, -1);  // src: GUESS (medium)
+        // Free the block when the decremented count reaches a 0x400 group boundary.
+        if (((unsigned)(prevCount - 1) & 0x3FF) == 0)
+            ((NiRefObject*)refBlock)->DeleteThis();
     }
     return IAnimationGraphManagerLoadingTask_dtor((IAnimationGraphManagerLoadingTask*)self);
 }

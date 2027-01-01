@@ -3,7 +3,7 @@
 #include "types/NiRefObject.h"
 #include "types/Struct_14047b5c0.h"
 #include "types/Struct_1404797c0.h"
-#include "types/Struct_140479f20.h"
+#include "types/BGSProcessParams.h"
 #include "types/Struct_1404799e0.h"
 #include "types/BGSProcedurePatrol.h"
 #include "types/TESObjectREFR.h"
@@ -76,7 +76,7 @@ float BGSProcedurePatrol::AtRefLow(Struct_1404797c0* ctx /* src: GUESS (medium) 
         float rem = budget - timeLeft;  // src: GUESS (medium) (remaining budget)
 
         if (rem > 0.0f) {
-            Struct_14047b5c0_node* node = (Struct_14047b5c0_node*)BGSProcedureBase_ParameterArray_GetParam(&this->parameters, 2u, ctx->params->unk10);  // src: GUESS (low)
+            Struct_14047b5c0_node* node = (Struct_14047b5c0_node*)BGSProcedureBase_ParameterArray_GetParam(&this->parameters, 2u, ctx->params->packageData);  // src: GUESS (low)
             bool flag = node ? (((node->flags) >> 1) & 1) != 0 : false;  // src: GUESS (low)
             if (!PatrolActorPackageData_SetNextReferenceForPatrol(pathCtx->patrolData, flag, (char)(nullptr))) {
                 pathCtx->isPatrolDone = 1;

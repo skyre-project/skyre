@@ -10,7 +10,7 @@
 #include "types/_nested.h"
 #include "types/CombatNavmeshSearch.h"
 #include "types/BSPathingNode.h"
-#include "types/Struct_1408ded50.h"
+#include "types/BSPathingSolution.h"
 #include "types/CombatPathingRequest.h"
 #include "types/CombatPathBuilder.h"
 #include <windows.h>
@@ -611,9 +611,9 @@ bool CombatPathBuilder::UpdatePathState() {
         }
     }
     if (state == 3) {
-        Struct_1408ded50* comp = this->solution;  // src: GUESS (medium)
-        if (comp->nodeCount) {
-            unsigned idx = comp->unk8C;  // src: GUESS (low)
+        BSPathingSolution* comp = this->solution;  // src: GUESS (medium)
+        if (comp->currentPathingNodes.size) {
+            unsigned idx = comp->lastLoadedVirtualNodeIndex;  // src: GUESS (low)
             Opaque_1408ded50_elemPtr* elemPtr;  // src: GUESS (low)
             if ((int)idx < 0) {
                 elemPtr = 0;
@@ -624,8 +624,8 @@ bool CombatPathBuilder::UpdatePathState() {
                 elemPtr = (Opaque_1408ded50_elemPtr*)&((Struct_1408ded50_base_el*)base)[idx];
             }
             if (BSVirtualPathingNode_IsVirtualTeleportDoorNode((char*)elemPtr)) {
-                Struct_1408ded50* comp2 = this->solution;  // src: GUESS (low)
-                unsigned idx2 = comp2->unk8C;  // src: GUESS (low)
+                BSPathingSolution* comp2 = this->solution;  // src: GUESS (low)
+                unsigned idx2 = comp2->lastLoadedVirtualNodeIndex;  // src: GUESS (low)
                 Struct_1408ded50_elemPtr2* elemPtr2;  // src: GUESS (low)
                 if ((int)idx2 < 0) {
                     elemPtr2 = 0;
@@ -635,9 +635,9 @@ bool CombatPathBuilder::UpdatePathState() {
                         base2 = *(char**)base2;
                     elemPtr2 = &((Struct_1408ded50_elemPtr2*)base2)[idx2];
                 }
-                int count = comp2->nodeCount;  // src: GUESS (low)
+                int count = comp2->currentPathingNodes.size;  // src: GUESS (low)
                 if (count)
-                    elem = (BSPathingNode*)ARRAY_ELEMENT(Struct_1408ded50_unk90_el, comp2->nodes, (unsigned)(count - 1));
+                    elem = (BSPathingNode*)ARRAY_ELEMENT(Struct_1408ded50_unk90_el, comp2->currentPathingNodes.data, (unsigned)(count - 1));
                 BSPathingNode_SetActionAtNode(elem, &elemPtr2->action);
             }
             CombatPathingRequest* node = this->request;  // src: GUESS (low)
@@ -915,8 +915,8 @@ __forceinline bool SmoothPart(CombatPathBuilder* builder, FoundPath* path, unsig
     if (endsAtFixedPoint) {
         const unsigned char kFixed = 1 << 3;  // src: GUESS (medium)
         const unsigned kClientData = 0x2B;  // BSPathingNode: its location.uiClientData
-        Struct_1408ded50* const solution = builder->solution;
-        ((unsigned char*)solution->nodes)[(size_t)kPathNodeSize * (unsigned)(solution->nodeCount - 1) + kClientData] |= kFixed;  // the last node so far
+        BSPathingSolution* const solution = builder->solution;
+        ((unsigned char*)solution->currentPathingNodes.data)[(size_t)kPathNodeSize * (unsigned)(solution->currentPathingNodes.size - 1) + kClientData] |= kFixed;  // the last node so far
     }
     return true;
 }
@@ -930,11 +930,11 @@ struct PathingLocation {  // BSPathingLocation
 };
 
 // The path goes through each point as it is.
-void AddPoint(Struct_1408ded50* solution, const PathPoint* point) {
+void AddPoint(BSPathingSolution* solution, const PathPoint* point) {
     PathingLocation location(point);
     PathingLocation copy(location.data);
     float direction[3] = {NiPoint3_ZERO, g_HighProcessData_ctor_float, g_HighProcessData_ctor_float_2};
-    clib::BSTArray<BSPathingNode>* const nodes = (clib::BSTArray<BSPathingNode>*)&solution->nodes;  // BSPathingSolution::CurrentPathingNodes
+    clib::BSTArray<BSPathingNode>* const nodes = (clib::BSTArray<BSPathingNode>*)&solution->currentPathingNodes.data;  // BSPathingSolution::CurrentPathingNodes
     unsigned index;
     {
         FunctorGuard allocator(vtbl_1417e16e8, nodes);
@@ -991,7 +991,7 @@ bool CombatPathBuilder::ConstructVirtualPath(Opaque_1408dfd20_input__p* input__p
                 }
 
                 {
-                    Struct_1408ded50* mgr = this->solution;  // src: GUESS (medium)
+                    BSPathingSolution* mgr = this->solution;  // src: GUESS (medium)
                     Opaque_1408dfd20_node0* node0 = (Opaque_1408dfd20_node0*)input->nodes[i];  // src: GUESS (medium)
                     SmartPtr spEdge(input->edges[i]);  // src: GUESS (medium)
                     float entryX = elems[0].x;  // src: GUESS (low)
@@ -1018,7 +1018,7 @@ bool CombatPathBuilder::ConstructVirtualPath(Opaque_1408dfd20_input__p* input__p
 
                 {
                     Opaque_1408dfd20_node1* node1 = (Opaque_1408dfd20_node1*)input->nodes[i + 1];  // src: GUESS (medium)
-                    Struct_1408ded50* mgr = this->solution;  // src: GUESS (medium)
+                    BSPathingSolution* mgr = this->solution;  // src: GUESS (medium)
                     float exitX = elems[1].x;  // src: GUESS (low)
                     float exitY = elems[1].y;  // src: GUESS (low)
                     float exitZ = elems[1].z;  // src: GUESS (low)
@@ -1041,7 +1041,7 @@ bool CombatPathBuilder::ConstructVirtualPath(Opaque_1408dfd20_input__p* input__p
                 }
             } else if (i != 0) {
                 Opaque_1408dfd20_node* node = (Opaque_1408dfd20_node*)input->nodes[i];  // src: GUESS (medium)
-                Struct_1408ded50* mgr = this->solution;  // src: GUESS (medium)
+                BSPathingSolution* mgr = this->solution;  // src: GUESS (medium)
                 Struct_1408dfd20_arr* arr = (Struct_1408dfd20_arr*)&mgr->virtualNodeCapacity;  // src: GUESS (medium)
                 unsigned idx;  // src: GUESS (medium)
                 {

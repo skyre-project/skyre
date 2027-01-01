@@ -30,13 +30,9 @@ static_assert(sizeof(Struct_140a815b0_a1) == 0x10, "Struct_140a815b0_a1 layout")
 }
 extern "C" void std_Tree_std_string_Json_Value_Erase(void* a, void* b);  // 140a7e7f0
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_140a815b0(Struct_140a815b0_a1* self /* src: GUESS (medium) */) {
+extern "C" void sub_140a815b0(Struct_140a815b0_a1* self /* src: GUESS (medium) */) throw(...) {
     Struct_140a815b0_v2* head = (Struct_140a815b0_v2*)self->head;
-    try {
-        std_Tree_std_string_Json_Value_Erase(self, head->parent);
-    } catch (...) {
-        throw;
-    }
+    std_Tree_std_string_Json_Value_Erase(self, head->parent);
     ((Struct_140a815b0_unk00*)self->head)->parent = head;
     *(void**)self->head = head;
     ((Struct_140a815b0_unk00*)self->head)->right = head;

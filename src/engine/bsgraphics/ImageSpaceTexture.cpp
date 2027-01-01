@@ -2,7 +2,6 @@
 // Layout: types/ImageSpaceTexture.h
 #include "types/ImageSpaceTexture.h"
 #include "types/NiRefObject.h"
-#include "types/Struct_141554f40.h"
 #include <intrin.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
@@ -72,7 +71,7 @@ static_assert(sizeof(Struct_1415550d0_self) == 0x18, "Struct_1415550d0_self layo
 // Releases refcounted pointer at [self+0] (sets it null, xadd -1 on rc at +8, vtbl[1] on last ref), stores a2 at +8 and -1 at +0xC.
 void ImageSpaceTexture::SetTextureRenderTarget(int value /* src: GUESS (low) */) {
     SKD_FN(141554f40);
-    Struct_141554f40* self = (Struct_141554f40*)this;
+    ImageSpaceTexture* self = (ImageSpaceTexture*)this;
     self->unk08 = value;
     Struct_141554f40_obj* obj = (Struct_141554f40_obj*)*(char**)self;  // src: GUESS (medium) refcounted pointer held at +0
     if (obj) {

@@ -41,14 +41,10 @@ extern "C" void crt_global_delete(void* block, int size);  // 141177a80
 // TitleSequenceMenu ctor: base init, vtable store, register "Titles" menu with manager, set state byte.
 TitleSequenceMenu* TitleSequenceMenu::Construct() {
     SKD_FN(140984f00);
-    try {
-        this->IMenu::Construct();
-        *(void**)this = TitleSequenceMenu_vftable;
-        // register the "Titles" menu; the out slot lives at +0x10
-        BSScaleformManager_pInstance->LoadMovie(this, &this->uiMovie, str_Titles, 2, 0.0f);
-    } catch (...) {
-        throw;
-    }
+    this->IMenu::Construct();
+    *(void**)this = TitleSequenceMenu_vftable;
+    // register the "Titles" menu; the out slot lives at +0x10
+    BSScaleformManager_pInstance->LoadMovie(this, &this->uiMovie, str_Titles, 2, 0.0f);
     // state byte at +0x18 set to 4 after registration
     this->depthPriority = 4;
     return this;

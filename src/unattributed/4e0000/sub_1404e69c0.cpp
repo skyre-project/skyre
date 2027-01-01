@@ -3,7 +3,7 @@
 // end of the current page (0xb000 bytes) it takes a page from the free list (+0x18) or allocates one (0xb008 bytes via
 // sub_140ce3e60), links it into the chain (tail ptr at +8, next link stored at page+0xb000), makes it current (+0x10/+0x20,
 // head at +0x28 if unset), then advances the cursor by the 0x58-byte element and counts it (+0x30).
-#include "types/Struct_14021fd70.h"
+#include "types/BSTObjectArena.h"
 #include "skd_ints.h"
 
 namespace {
@@ -27,22 +27,22 @@ struct Struct_1404e69c0_self {
 static_assert(sizeof(Struct_1404e69c0_self) == 0x38, "Struct_1404e69c0_self layout");
 }
 extern "C" void* DefaultAllocator_Allocate(void*, unsigned long long);  // 140ce3e60
-extern "C" long long sub_1404e69c0(Struct_14021fd70* self) {
+extern "C" long long sub_1404e69c0(BSTObjectArena* self) {
     Struct_1404e69c0_page* cursor;  // src: GUESS (medium) current element slot returned to the caller
-    if (self->lastPage == nullptr || (cursor = (Struct_1404e69c0_page*)self->nextFreeSlot) == (Struct_1404e69c0_page*)((long long)self->lastPage + 0xb000)) {
-        cursor = (Struct_1404e69c0_page*)self->freePages;
+    if (self->current == nullptr || (cursor = (Struct_1404e69c0_page*)self->currentAddPos) == (Struct_1404e69c0_page*)((long long)self->current + 0xb000)) {
+        cursor = (Struct_1404e69c0_page*)self->available;
         if (cursor == 0)
             cursor = (Struct_1404e69c0_page*)DefaultAllocator_Allocate(self, 0xb008);  // src: GUESS (low)
         else
-            *(long long*)&self->freePages = cursor->nextPage;
+            *(long long*)&self->available = cursor->nextPage;
         cursor->nextPage = 0;
-        *(long long*)self->pageTailLink = (long long)cursor;
-        *(long long*)&*(void**)&self->pageTailLink = (long long)cursor + 0xb000;
-        self->lastPage = cursor;
-        self->nextFreeSlot = cursor;
-        if (self->firstElement == nullptr) self->firstElement = cursor;
+        *(long long*)self->tail = (long long)cursor;
+        *(long long*)&*(void**)&self->tail = (long long)cursor + 0xb000;
+        self->current = cursor;
+        self->currentAddPos = cursor;
+        if (self->currentHeadPos == nullptr) self->currentHeadPos = cursor;
     }
-    self->elementCount = self->elementCount + 1;
-    *(long long*)&self->nextFreeSlot = (long long)cursor + 0x58;
+    self->size = self->size + 1;
+    *(long long*)&self->currentAddPos = (long long)cursor + 0x58;
     return (long long)cursor;  // src: GUESS (low)
 }

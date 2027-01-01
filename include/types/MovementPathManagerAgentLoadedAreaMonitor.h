@@ -61,7 +61,7 @@ struct MovementPathManagerAgentLoadedAreaMonitor : public MovementPathManagerAge
     SKD_METHOD MovementPathManagerAgentLoadedAreaMonitor* DeletingDtor(unsigned int freeSelf /* src: GUESS (medium) */);       // sub_141227a70
     SKD_METHOD int64_t SaveGame_141227a00(PathingStreamSaveGame* writer /* src: GUESS (high) */); // sub_141227a00
     SKD_METHOD int64_t LoadGame_141227a20(PathingStreamLoadGame* reader /* src: GUESS (high) */); // sub_141227a20
-    static SKD_METHOD void* GetLoadedAreaName();        // sub_141227650
+    static __declspec(noinline) void* GetLoadedAreaName();        // sub_141227650
 };
 
 static_assert(sizeof(MovementPathManagerAgentLoadedAreaMonitor) == 0x30, "MovementPathManagerAgentLoadedAreaMonitor layout");

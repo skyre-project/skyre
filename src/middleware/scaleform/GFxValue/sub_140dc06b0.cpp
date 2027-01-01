@@ -2,7 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Computes two 20-unit-quantized float pair values from a table entry and dispatches to a helper object.
 #include "types/GASFnCall.h"
-#include "types/GVClass_141a327d8.h"
+#include "types/GASPointObject.h"
 #include <string.h>
 #include "types/GASEnvironment.h"
 #include "global_names.h"  // global names
@@ -56,7 +56,7 @@ extern "C" void sub_140dc06b0(GASFnCall* object /* src: GUESS (low) */) {
     unsigned char* resultBytes = (unsigned char*)((*(void**)(uint64_t*)&object->Result));
     GASValue_DropRefs(resultBytes);
     *resultBytes = 0;
-    GVClass_141a327d8* pointObject = 0;
+    GASPointObject* pointObject = 0;
     char* movieRoot = ((char* (*)(char*)) & GASEnvironment_GetMovieRoot)((char*)(GASEnvironment*)object->Env);
     unsigned mouseIndex = 0;
     if (((*(int*)&object->NArgs)) > 0) {
@@ -72,7 +72,7 @@ extern "C" void sub_140dc06b0(GASFnCall* object /* src: GUESS (low) */) {
         char* heapOwner = ((Struct_140dc06b0_unkF0*)((GASEnvironment*)object->Env)->StringContext_pContext)->heap;
         char* pointBlock = (char*)(*(void* (**)(void*, int))(*(char**)heapOwner + 0x50))(heapOwner, 0x68);
         if (pointBlock)
-            pointObject = (GVClass_141a327d8*)GASPointObject_ctor_ae910(pointBlock, (char*)(GASEnvironment*)object->Env);
+            pointObject = (GASPointObject*)GASPointObject_ctor_ae910(pointBlock, (char*)(GASEnvironment*)object->Env);
         double pointCoords[2];
         pointCoords[0] = crt_floor((double)unk00 + kDouble_0p5) / kDouble_20;
         double t = crt_floor((double)unk04 + kDouble_0p5);

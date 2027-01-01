@@ -20,15 +20,13 @@ struct AF {
     void* arr;
 };
 }
-extern "C" void sub_14079a890(clib::BSScrapArray<void>* scrapArray /* src: GUESS (high) */, s64* item /* src: GUESS (medium) */) {
+extern "C" void sub_14079a890(clib::BSScrapArray<void>* scrapArray /* src: GUESS (high) */, s64* item /* src: GUESS (medium) */) throw(...) {
     AF f;  // src: GUESS (low)
     f.vt = vtbl_1417efb40;
     f.arr = scrapArray;
     unsigned slot;  // src: GUESS (medium)
     // grow/allocate call; 0xffffffff means no slot was obtained
-    try {
-        slot = BSTArrayBase_AddUninitialized(&scrapArray->size, &f, scrapArray->capacity, 8);
-    } catch (...) { throw; }
+    slot = BSTArrayBase_AddUninitialized(&scrapArray->size, &f, scrapArray->capacity, 8);
     if (slot != 0xffffffff) {
         ((long long*)scrapArray->data)[(unsigned long long)slot] = *item;
         // the stored NiPointer takes a reference on the object

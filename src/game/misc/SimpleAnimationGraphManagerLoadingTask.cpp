@@ -12,16 +12,12 @@ extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 // SimpleAnimationGraphManagerLoadingTask ctor: set vptrs, conditional init, tail-call base init.
 void* SimpleAnimationGraphManagerLoadingTask::Destruct() {
     SKD_FN(140556780);
-    try {
-        (*(void**)this) = SimpleAnimationGraphManagerLoadingTask_vftable;
-        this->__vftable_BSResource__IEntryDB__PostFlushNotify_ = SimpleAnimationGraphManagerLoadingTask_vftable_BSResource_IEntryDB_PostFlushNotify;
-        // Initialise the sub-object only when the counter at +0xC is below 4.
-        if ((int)this->taskState < 4)
-            this->CancelLoadingTask();
-        return (void*)this->Construct_140554780();
-    } catch (...) {
-        throw;
-    }
+    (*(void**)this) = SimpleAnimationGraphManagerLoadingTask_vftable;
+    this->__vftable_BSResource__IEntryDB__PostFlushNotify_ = SimpleAnimationGraphManagerLoadingTask_vftable_BSResource_IEntryDB_PostFlushNotify;
+    // Initialise the sub-object only when the counter at +0xC is below 4.
+    if ((int)this->taskState < 4)
+        this->CancelLoadingTask();
+    return (void*)this->Construct_140554780();
 }
 
 // sub_140556920  name: SimpleAnimationGraphManagerLoadingTask::`scalar deleting destructor'  // src: LE_MAP (??_GSimpleAnimationGraphManagerLoadingTask@@UAEPAXI@Z, matched by vtable slot 0x0 of SimpleAnimationGraphManagerLoadingTask)

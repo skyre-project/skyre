@@ -13,7 +13,7 @@ static_assert(sizeof(Struct_1414327e0_self) == 0x98, "Struct_1414327e0_self layo
 extern "C" void bnet_SharedMutex_lock();  // 1413821f0
 extern "C" void bnet_SharedMutex_unlock();  // 141382250
 
-extern "C" void sub_1414327e0(Struct_1414327e0_self* self) {
+extern "C" void sub_1414327e0(Struct_1414327e0_self* self) throw(...) {
     try {
         char* p = (char*)&self->lock;
         if (p)

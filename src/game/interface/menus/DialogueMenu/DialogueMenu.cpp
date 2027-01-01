@@ -4,7 +4,6 @@
 #include "types/MenuOpenCloseEvent.h"
 #include "types/GFxMovieView.h"
 #include "types/GMemoryHeap.h"
-#include "types/Struct_140378e80.h"
 #include "types/UIMessage.h"
 #include "types/BSScaleformManager.h"
 #include "types/IMenu.h"

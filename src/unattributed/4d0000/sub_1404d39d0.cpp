@@ -30,22 +30,18 @@ struct ScrapFunctor {
 };
 }
 
-extern "C" unsigned sub_1404d39d0(clib::BSScrapArray<void>* scrapArray /* src: GUESS (medium) */, Struct_1404d1690* record /* src: GUESS (medium) */) {
-    try {
-        ScrapFunctor functor;  // src: GUESS (medium) allocator callback bound to the array
-        functor.vt = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-        functor.owner = (char*)scrapArray;
-        unsigned index = BSTArrayBase_AddUninitialized(&scrapArray->size, &functor,  // src: GUESS (low)
-                                                       scrapArray->capacity, 0x18);  // src: GUESS (medium) slot index returned by allocator
-        if (index != 0xFFFFFFFFu) {
-            // Copy the 0x18-byte record into the newly allocated slot.
-            Struct_1404d39d0_slot* slot = &((Struct_1404d39d0_slot*)scrapArray->data)[(size_t)index];  // src: GUESS (medium) destination slot
-            slot->unk00 = *(unsigned long long*)record;
-            slot->unk08 = record->unk08;
-            slot->unk10 = record->unk10;
-        }
-        return index;  // src: GUESS (low)
-    } catch (...) {
-        throw;
+extern "C" unsigned sub_1404d39d0(clib::BSScrapArray<void>* scrapArray /* src: GUESS (medium) */, Struct_1404d1690* record /* src: GUESS (medium) */) throw(...) {
+    ScrapFunctor functor;  // src: GUESS (medium) allocator callback bound to the array
+    functor.vt = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
+    functor.owner = (char*)scrapArray;
+    unsigned index = BSTArrayBase_AddUninitialized(&scrapArray->size, &functor,  // src: GUESS (low)
+                                                   scrapArray->capacity, 0x18);  // src: GUESS (medium) slot index returned by allocator
+    if (index != 0xFFFFFFFFu) {
+        // Copy the 0x18-byte record into the newly allocated slot.
+        Struct_1404d39d0_slot* slot = &((Struct_1404d39d0_slot*)scrapArray->data)[(size_t)index];  // src: GUESS (medium) destination slot
+        slot->unk00 = *(unsigned long long*)record;
+        slot->unk08 = record->unk08;
+        slot->unk10 = record->unk10;
     }
+    return index;  // src: GUESS (low)
 }

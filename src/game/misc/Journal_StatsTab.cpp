@@ -55,14 +55,10 @@ long long Journal_StatsTab::Accept_1409a3930(FxDelegateHandler__CallbackProcesso
     SKD_FN(1409a3930);
     Opaque_1409a3930_gstr* gstr;  // src: GUESS (medium)
     long refOld;  // src: GUESS (medium)
-    try {
-        GString_ctor_fc860(&gstr, str_updateStats);
-        cbReg->Process(&gstr, (void*)Journal_StatsTab_updateStats);
-        refOld = _InterlockedExchangeAdd(
-            (volatile long*)&((TaggedRef*)((uintptr_t)gstr & ~(uintptr_t)3))->refCount, -1);
-    } catch (...) {
-        throw;
-    }
+    GString_ctor_fc860(&gstr, str_updateStats);
+    cbReg->Process(&gstr, (void*)Journal_StatsTab_updateStats);
+    refOld = _InterlockedExchangeAdd(
+        (volatile long*)&((TaggedRef*)((uintptr_t)gstr & ~(uintptr_t)3))->refCount, -1);
     if (refOld == 1) {
         GMemoryHeap* global = GMemory_pGlobalHeap;  // src: GUESS (medium)
         return ((long long (*)(void*, void*))global->vtbl->Free)(global, (void*)((uintptr_t)gstr & ~(uintptr_t)3));

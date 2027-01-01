@@ -123,14 +123,10 @@ void BSResource__StreamBase::LooseFileAsyncStream() {
 // LooseFileStream ctor thunk: set vptrs, call base init, reset vptr to StreamBase, tail-call sub_140ed5610.
 void BSResource__StreamBase::LooseFileStream() {
     SKD_FN(140ed55c0);
-    try {
-        (*(void**)this) = BSResource_LooseFileStream_vftable;
-        ((Struct_140ed55c0_this*)this)->unk30 = BSResource_LooseFileStream_vftable_BSResource_Stream;
-        LooseFileStreamBase_dtor_d5900(this);
-        ((Struct_140ed55c0_this*)this)->unk30 = BSResource_StreamBase_vftable;
-    } catch (...) {
-        throw;
-    }
+    (*(void**)this) = BSResource_LooseFileStream_vftable;
+    ((Struct_140ed55c0_this*)this)->unk30 = BSResource_LooseFileStream_vftable_BSResource_Stream;
+    LooseFileStreamBase_dtor_d5900(this);
+    ((Struct_140ed55c0_this*)this)->unk30 = BSResource_StreamBase_vftable;
     LooseFileStreamBase_dtor_d5610(this);
 }
 

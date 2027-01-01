@@ -1,7 +1,7 @@
 // DisarmEffect: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/DisarmEffect.h
 #include "mem_context.h"
-#include "types/Struct_140667100.h"
+#include "types/TaskQueueInterface.h"
 #include "types/StaggerEffect.h"
 #include "types/Actor.h"
 #include "types/DisarmEffect.h"
@@ -71,7 +71,7 @@ void* DisarmEffect::Update() {
         // flag 0x2000 lives in the actorState2 word at +0xCC
         if ((actor->actorState2.weaponState & 0x2000) != 0) {
             unsigned casterHandle = this->caster;  // src: GUESS (medium)
-            Struct_140667100* sourceObj = (Struct_140667100*)TaskQueueInterface_pInstance;  // src: GUESS (low)
+            TaskQueueInterface* sourceObj = (TaskQueueInterface*)TaskQueueInterface_pInstance;  // src: GUESS (low)
             unsigned outState;  // src: GUESS (low)
             unsigned* stateRef = ((Actor*)actor)->GetActorHandle(&outState);  // src: GUESS (low)
             TaskQueueInterface_QueueActorDisarm(sourceObj, stateRef, &casterHandle);

@@ -23,21 +23,17 @@ struct Pair {
 };
 }
 
-extern "C" long long sub_141395410(Struct_141395410_self* self) {
-    try {
-        if (self->isEnabled) {
-            Pair p;
-            p.a = self->job;
-            if (p.a) {
-                p.b = (long long (*)(long long))self->deleter;
-                self->job = 0;
-                self->deleter = 0;
-                bnet_JobQueueSet_Push_dd9e0((char**)&self->jobQueue, &p.a);
-                if (p.b) return p.b(p.a);
-            }
+extern "C" long long sub_141395410(Struct_141395410_self* self) throw(...) {
+    if (self->isEnabled) {
+        Pair p;
+        p.a = self->job;
+        if (p.a) {
+            p.b = (long long (*)(long long))self->deleter;
+            self->job = 0;
+            self->deleter = 0;
+            bnet_JobQueueSet_Push_dd9e0((char**)&self->jobQueue, &p.a);
+            if (p.b) return p.b(p.a);
         }
-        return 0;
-    } catch (...) {
-        throw;
     }
+    return 0;
 }

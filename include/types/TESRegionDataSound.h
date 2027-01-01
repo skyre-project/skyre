@@ -58,7 +58,7 @@ struct TESRegionDataSound : public TESRegionData {
     SKD_METHOD TESRegionDataSound* DeletingDtor(unsigned flags /* src: GUESS (medium) */);       // sub_1402538a0
     SKD_METHOD long long ClearSoundList();              // sub_140253010
     SKD_METHOD bool RemoveSoundAt(unsigned int k /* src: GUESS (medium) */); // sub_140253160
-    SKD_METHOD void Reset();                            // sub_140253820
+    __declspec(noinline) void Reset();                            // sub_140253820
 };
 
 static_assert(sizeof(TESRegionDataSound) == 0x30, "TESRegionDataSound layout");

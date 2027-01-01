@@ -1,7 +1,6 @@
 // name: BSPlatform::CollectManifestFiles  // src: GUESS (confidence: medium) (recursive directory walk, appends ".manifest" paths to BSTArray at *a2, recurses via a3 flag)
 // sub_14060cd50: recursive directory scan; appends ".manifest" entries (found via strchr '-' / strrchr '.') to the BSTArray at *a2.
-#include "types/Struct_1401f2c80.h"
-#include "types/Struct_140ec0af0.h"
+#include "types/BSSystemDir.h"
 #include <windows.h>
 #include "skd_ints.h"
 #include "global_names.h"  // global names
@@ -80,7 +79,7 @@ extern "C" unsigned int sub_14060cd50(const char* dirPath /* src: GUESS (medium)
             } else {
                 crt_sprintf_s_18990(path, 0x104u, str_SS_copy7, dirPath, ctx.String1);
                 char* dash = crt_strchr_a97e0(path, 0x2D);  // src: GUESS (medium) (strchr '-')
-                Struct_1401f2c80* dot = (Struct_1401f2c80*)crt_strrchr_a97fe(path, 0x2E);  // src: GUESS (medium) (strrchr '.')
+                char* dot = (char*)crt_strrchr_a97fe(path, 0x2E);  // src: GUESS (medium) (strrchr '.')
                 if (dash) {
                     if (dot) {
                         if (!((int (*)(const char*, const char*))import_stricmp)((char*)dot, str_Manifest)) {

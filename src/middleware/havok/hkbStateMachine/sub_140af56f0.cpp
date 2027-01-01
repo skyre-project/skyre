@@ -1,6 +1,6 @@
 // name: hkbStateMachine::collectTransitionsInList  // src: GUESS (confidence: medium) (goes through one transition list (the wildcards for -1) and adds those that the event and their conditions allow)
 // sub_140af56f0 -- scan one candidate list (entries of 0x48 bytes; the main list at +0xa0 when sel == -1, else the
-#include "types/Struct_140c40020.h"
+#include "types/hkbContext.h"
 #include "types/hkbStateMachine__TransitionInfoArray.h"
 #include "types/hkbStateMachine.h"
 #include "global_names.h"  // global names
@@ -143,7 +143,7 @@ extern "C" long long hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefa
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
 extern "C" char DAT_1420bce08[];
 
-extern "C" void sub_140af56f0(hkbStateMachine* self, hkbStateMachine* otherMachine /* src: GUESS (medium) */, short sel, int eventId /* src: GUESS (medium) */, int toStateId /* src: GUESS (medium) */, char ignoreEvents /* src: GUESS (medium) */, char ignoreToState /* src: GUESS (medium) */, char requireFlag /* src: GUESS (medium) */, Struct_140c40020* context /* src: GUESS (medium) */, Struct_140af56f0_out* out) {
+extern "C" void sub_140af56f0(hkbStateMachine* self, hkbStateMachine* otherMachine /* src: GUESS (medium) */, short sel, int eventId /* src: GUESS (medium) */, int toStateId /* src: GUESS (medium) */, char ignoreEvents /* src: GUESS (medium) */, char ignoreToState /* src: GUESS (medium) */, char requireFlag /* src: GUESS (medium) */, hkbContext* context /* src: GUESS (medium) */, Struct_140af56f0_out* out) {
     hkbStateMachine__TransitionInfoArray* list;
     Struct_140af56f0_flags* flags;
     if (sel == -1) {

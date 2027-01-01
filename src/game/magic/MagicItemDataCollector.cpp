@@ -106,21 +106,17 @@ unsigned int MagicItemDataCollector::operator()(char* apItem /* name src: FO4_PD
 // sub_1405c2790: MagicItemDataCollector dtor body (derived vtbl, holder +0x10, dword +0x20, base vtbl)
 void** MagicItemDataCollector::Destruct_1405c2790() {
     SKD_FN(1405c2790);
-    try {
-        char* subobj;  // src: GUESS (medium) pointer to the +0x20 member
-        *(void**)this = MagicItemDataCollector_vftable;
-        if (this->projectileEffectList.data) {
-            BSTArrayHeapAllocator_Deallocate(&this->projectileEffectList);
-            subobj = (char*)&this->projectileEffectList.size;
-            this->projectileEffectList.size = 0;
-        } else {
-            subobj = (char*)&this->projectileEffectList.size;
-        }
-        BSTArrayBase_dtor_e0ca0(subobj);
-        BSTArrayHeapAllocator_dtor(&this->projectileEffectList);
-        *(void**)this = MagicItemTraversalFunctor_vftable;
-        return (void**)MagicItemTraversalFunctor_vftable;
-    } catch (...) {
-        throw;
+    char* subobj;  // src: GUESS (medium) pointer to the +0x20 member
+    *(void**)this = MagicItemDataCollector_vftable;
+    if (this->projectileEffectList.data) {
+        BSTArrayHeapAllocator_Deallocate(&this->projectileEffectList);
+        subobj = (char*)&this->projectileEffectList.size;
+        this->projectileEffectList.size = 0;
+    } else {
+        subobj = (char*)&this->projectileEffectList.size;
     }
+    BSTArrayBase_dtor_e0ca0(subobj);
+    BSTArrayHeapAllocator_dtor(&this->projectileEffectList);
+    *(void**)this = MagicItemTraversalFunctor_vftable;
+    return (void**)MagicItemTraversalFunctor_vftable;
 }

@@ -1,41 +1,32 @@
 // name: NiVectorExtraData::CreateObject  // src: GAMEBRYO_SRC (CoreLibs/NiMain/NiVectorExtraData.cpp (NiImplementCreateObject))
 // NiVectorExtraData::CreateObject
-#include "mem_context.h"
-#include "types/NiObject.h"
-#include "types/MemoryManager.h"
-#include <stddef.h>
-#include <stdint.h>
 #include "global_names.h"  // global names
-struct MemoryManager;
-struct NiExtraData;
+#include "mem_context.h"
+#include "new_object.h"
+#include "types/NiObject.h"
+#include "types/NiVectorExtraData.h"
 
-extern "C" NiExtraData* NiExtraData_ctor_f9a70(NiExtraData* self);  // 140ef9a70
+extern "C" char DAT_141a4f670[];
 
-extern "C" char vtbl_141a4f670[];
-
+MADE_BY(NiExtraData, 0x18, 140ef9a70);
+namespace made {
 namespace {
-
-struct NiVectorExtraData {
-    void* vftable;
-    char pad08[0x10];
-    unsigned long long f18;
-    unsigned long long f20;
-
-    static void* operator new(size_t sz) {
-        return MemoryManager::Instance().Allocate(sz, 0, false);
-    }
-    static void operator delete(void*, size_t) noexcept {}
+struct NiVectorExtraData : NiExtraData {
+    char more[0x10];
 
     __forceinline NiVectorExtraData() {
-        NiExtraData_ctor_f9a70((NiExtraData*)&vftable);
-        vftable = vtbl_141a4f670;
-        f20 = 0;
-        f18 = 0;
+        ::NiVectorExtraData* data = (::NiVectorExtraData*)this;
+        *(void**)data = NiVectorExtraData_vftable;
+        data->vectorZ = 0;
+        data->vectorW = 0;
+        data->vectorX = 0;
+        data->vectorY = 0.0f;
     }
 };
 }
+}  // namespace made
 
-extern "C" NiObject* /* src: FO4_PDB */ sub_140f1a400() {
-    AutoMemContext scope(MC_GB_EXTRADATA);
-    return (NiObject*)(new NiVectorExtraData());
+extern "C" NiObject* /* src: FO4_PDB */ sub_140f1a400() throw(...) {
+    AutoMemContext context(MC_GB_EXTRADATA);
+    return (NiObject*)new made::NiVectorExtraData;
 }

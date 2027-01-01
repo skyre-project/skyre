@@ -30,18 +30,14 @@ extern "C" char DAT_1418f8870[];
 // sub_140768840  name: AIHandle::~AIHandle  // src: GUESS (confidence: low) (resets vtable at self[0], releases refcounted member at self+8, then returns; destructor shape)
 void** ProcessLists__GetActorsFilter::Destruct_140768840() {
     SKD_FN(140768840);
-    try {
-        Struct_140768840_holder* holder = (Struct_140768840_holder*)((void**)this)[1];  // src: GUESS (medium) (object at self+8, refcounted)
-        if (holder) {
-            volatile long* refCount = (volatile long*)&holder->refCount;  // src: GUESS (medium) (interlocked count at +0x28)
-            long prevCount = _InterlockedExchangeAdd(refCount, -1);  // src: GUESS (medium) (value before decrement)
-            if (((prevCount - 1) & 0x3ff) == 0) {
-                ((void (*)(void*))(*(const NiRefObject_vtbl**)&holder->handleRefObject)->DeleteThis)(&holder->handleRefObject);
-            }
+    Struct_140768840_holder* holder = (Struct_140768840_holder*)((void**)this)[1];  // src: GUESS (medium) (object at self+8, refcounted)
+    if (holder) {
+        volatile long* refCount = (volatile long*)&holder->refCount;  // src: GUESS (medium) (interlocked count at +0x28)
+        long prevCount = _InterlockedExchangeAdd(refCount, -1);  // src: GUESS (medium) (value before decrement)
+        if (((prevCount - 1) & 0x3ff) == 0) {
+            ((void (*)(void*))(*(const NiRefObject_vtbl**)&holder->handleRefObject)->DeleteThis)(&holder->handleRefObject);
         }
-        ((void**)this)[0] = ProcessLists_GetActorsFilter_vftable;
-        return (void**)ProcessLists_GetActorsFilter_vftable;
-    } catch (...) {
-        throw;
     }
+    ((void**)this)[0] = ProcessLists_GetActorsFilter_vftable;
+    return (void**)ProcessLists_GetActorsFilter_vftable;
 }

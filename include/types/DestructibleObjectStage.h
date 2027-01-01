@@ -7,7 +7,7 @@
 #include "skd.h"
 
 struct DestructibleObjectStage {
-    SKD_METHOD void CreateReplacementModel();           // sub_1401d2410
+    __declspec(noinline) void CreateReplacementModel();           // sub_1401d2410
     SKD_METHOD void Copy(void* apCopy__p);              // sub_1401d2480
     SKD_METHOD void CheckReplacementModel();            // sub_1401d2570
 

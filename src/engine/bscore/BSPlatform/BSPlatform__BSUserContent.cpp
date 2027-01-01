@@ -240,11 +240,6 @@ static_assert(sizeof(Struct_140599c40_entry) == 0x60, "Struct_140599c40_entry la
 static_assert(offsetof(Struct_140599c40_entry, version) == 0x50, "Struct_140599c40_entry unk50");
 
 // the selection vector given by the caller (begin/end); src: SHAPE (unk<offset>)
-struct Struct_140599c40_selection {
-    void** begin;                       // 00
-    void** end;                         // 08
-};
-static_assert(sizeof(Struct_140599c40_selection) == 0x10, "Struct_140599c40_selection layout");
 
 // local BSTArray of entry pointers: heap allocator (data, capacity) then count; src: SHAPE (unk<offset>)
 struct Struct_140599c40_array {
@@ -465,7 +460,7 @@ void BSPlatform__BSUserContent::Reset() {
 // record of each selected entry whose looked-up id matches its own; then starts the next step or reports that nothing is left.
 long long BSPlatform__BSUserContent::Destruct_140599c40() {
     SKD_FN(140599c40);
-    Struct_140599c40_selection* selection /* src: GUESS (low) */ = (Struct_140599c40_selection*)this;
+    BSPlatform__BSUserContent* selection /* src: GUESS (low) */ = (BSPlatform__BSUserContent*)this;
     long long result = 0;
 
     for (Struct_140599c40_node* node = g_MissingContent_CancelAndClear_pNode; node;) {
@@ -482,7 +477,7 @@ long long BSPlatform__BSUserContent::Destruct_140599c40() {
     sub_140586b90(&entries);
     ForEachFlaggedTreeNode(&entries);
 
-    const long long selectedCount = selection->end - selection->begin;
+    const long long selectedCount = (*(void***)&selection->title.data) - (*(void***)selection);
     for (uint32_t i = 0; i < entries.size; ++i) {
         Struct_140599c40_entry* entry = entries.data[i];
         if (selectedCount != 0) {

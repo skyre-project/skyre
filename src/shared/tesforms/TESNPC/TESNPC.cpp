@@ -10,9 +10,9 @@
 #include "types/Character.h"
 #include "types/DialogueSoundQueueNode.h"
 #include "types/BSFaceGenNiNode.h"
-#include "types/Struct_140152b50.h"
+#include "types/BSResourceEntry.h"
 #include "types/TESCombatStyle.h"
-#include "types/Struct_1406de5c0.h"
+#include "types/ActorEquipManager.h"
 #include "types/ActorValueOwner.h"
 #include "types/BGSLoadFormBuffer.h"
 #include "types/TESObject.h"
@@ -2357,7 +2357,7 @@ void TESNPC::InitDefaultWorn(Actor* ref /* src: GUESS (high) */, Opaque_1403c444
                             ((VF2B8)((const TESObjectREFR_vtbl*)vt)->AddWornItem)((char*)ref, item, c, rx, 0, 0, 0);  // class: GUESS (confidence: medium) (read, not recorded)
                         } else {
                             char* item = (char*)rec->object;
-                            Struct_1406de5c0* mgr = (Struct_1406de5c0*)ActorEquipManager_pInstance;
+                            ActorEquipManager* mgr = (ActorEquipManager*)ActorEquipManager_pInstance;
                             u32 c = InventoryEntryData_GetCountDelta((char*)rec);
                             ActorEquipManager_EquipObject_dc310(mgr, (long long)act, (long long)item, rx, c, 0, 0, 0, 0, 0);
                             usedManager = 1;
@@ -2417,7 +2417,7 @@ struct BipedPointer {  // BSTSmartPointer<BipedAnim>
 
 const unsigned kFirstWeapon = 32, kWeaponKinds = 10;  // src: COMMONLIB (BIPED_OBJECT)
 struct WeaponModels {  // keeps the models of the weapons loaded while everything is put on again
-    Struct_140152b50* handles[kWeaponKinds];
+    BSResourceEntry* handles[kWeaponKinds];
     __forceinline WeaponModels(const BipedAnim* biped, bool isFirstPerson) {
         EHVectorConstructorIterator(handles, sizeof(*handles), kWeaponKinds, (void (*)(void*))sub_1403cb1d0, (void (*)(void*))NiPointer_Release_9adc0);
         for (unsigned i = 0; i < kWeaponKinds; ++i) {

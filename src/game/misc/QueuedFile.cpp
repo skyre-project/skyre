@@ -102,26 +102,8 @@ struct RefRelease {
     }
 };
 }
-namespace {
-// Struct_140fc7a60_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140fc7a60_self {
-    unsigned char _pad_0[0x30];
-    int state;  // 30  // src: FO4_PDB (confidence: high) (QueuedFile::uiState)
-};
-static_assert(sizeof(Struct_140fc7a60_self) == 0x34, "Struct_140fc7a60_self layout");
-}
 extern "C" long long QueuedFile_CheckFinished(void* self /* src: GUESS (high) */);  // 140fc7ab0
 // Checks whether the 32-bit field at +0x30 equals 1.
-namespace {
-// Struct_140fc7a50_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140fc7a50_self {
-    unsigned char _pad_0[0x30];
-    unsigned int additionalParents;  // 30  src: GUESS (low) (field of QueuedFile)
-    unsigned char _pad_34[0x4];
-};
-static_assert(sizeof(Struct_140fc7a50_self) == 0x38, "Struct_140fc7a50_self layout");
-}
-
 // sub_140fc79a0  name: QueuedFile::~QueuedFile  // src: LE_MAP (??1QueuedFile@@UAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 void** QueuedFile::Destruct() {
     SKD_FN(140fc79a0);
@@ -295,8 +277,8 @@ void QueuedFile::SetParent(QueuedReference* newParent /* src: GUESS (high) */) {
 // state (already running/done) returns.
 void QueuedFile::QueueMe() {
     SKD_FN(140fc7a60);
-    Struct_140fc7a60_self* self = (Struct_140fc7a60_self*)this;
-    long state = self->state;  // src: GUESS (high) (initial read of state word)
+    QueuedFile* self = (QueuedFile*)this;
+    long state = (*(int*)&self->additionalParents);  // src: GUESS (high) (initial read of state word)
     for (;;) {
         if (state == 0) {
             state = 0;
@@ -304,14 +286,14 @@ void QueuedFile::QueueMe() {
             return;  // already running or done
         }
         // Claim the init by moving the state word to 2; retry if another thread changed it.
-        long observed = _InterlockedCompareExchange((volatile long*)&self->state, 2, state);  // src: GUESS (medium) (CAS result)
+        long observed = _InterlockedCompareExchange((volatile long*)&(*(int*)&self->additionalParents), 2, state);  // src: GUESS (medium) (CAS result)
         if (observed == state) break;
         state = observed;
     }
     typedef void (*Fn)(void*);
     // Virtual init at vtbl slot 9 (+0x48).
     ((QueuedFile*)self)->DoOnQueueMe();
-    self->state = 3;  // publish done
+    (*(int*)&self->additionalParents) = 3;  // publish done
     QueuedFile_CheckFinished(self);
 }
 
@@ -390,7 +372,7 @@ unsigned int QueuedFile::BeginQueuing() {
 // Checks whether the 32-bit field at +0x30 equals 1.
 bool QueuedFile::QQueueing() {
     SKD_FN(140fc7a50);
-    const Struct_140fc7a50_self* self /* src: GUESS (medium) */ = (const Struct_140fc7a50_self*)this;
+    const QueuedFile* self /* src: GUESS (medium) */ = (const QueuedFile*)this;
     int field = *(const volatile int*)&self->additionalParents;  // src: GUESS (high)
     return field == 1;  // src: GUESS (low)
 }

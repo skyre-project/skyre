@@ -32,19 +32,15 @@ static_assert(sizeof(Struct_1401123f0_rbx) == 0x28, "Struct_1401123f0_rbx layout
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned reserve);  // 14010d710
 extern "C" char DAT_141b58020[];
 
-extern "C" bool sub_1401123f0(char** array /* src: GUESS (medium) */, unsigned index /* src: GUESS (low) */, void* unusedArg /* src: GUESS (low) */, Struct_1401123f0_a4* object /* src: GUESS (low) */) {
-    try {
-        Struct_1401123f0_rbx* rbx = (Struct_1401123f0_rbx*)(*array + 0x28ULL * index);
-        rbx->unk00 = 0;
-        rbx->unk08 = 0;
-        const char* rdx = (const char*)object->unk00 ? (const char*)object->unk00 : str_Empty_19;
-        BSString_Set_0d710(rbx, rdx, 0);
-        rbx->unk10 = object->unk10;
-        rbx->unk18 = 0;
-        rbx->unk20 = 0;
-        const char* rdi = (const char*)object->unk18 ? (const char*)object->unk18 : str_Empty_19;
-        return BSString_Set_0d710((char*)&rbx->unk18, rdi, 0);
-    } catch (...) {
-        throw;
-    }
+extern "C" bool sub_1401123f0(char** array /* src: GUESS (medium) */, unsigned index /* src: GUESS (low) */, void* unusedArg /* src: GUESS (low) */, Struct_1401123f0_a4* object /* src: GUESS (low) */) throw(...) {
+    Struct_1401123f0_rbx* rbx = (Struct_1401123f0_rbx*)(*array + 0x28ULL * index);
+    rbx->unk00 = 0;
+    rbx->unk08 = 0;
+    const char* rdx = (const char*)object->unk00 ? (const char*)object->unk00 : str_Empty_19;
+    BSString_Set_0d710(rbx, rdx, 0);
+    rbx->unk10 = object->unk10;
+    rbx->unk18 = 0;
+    rbx->unk20 = 0;
+    const char* rdi = (const char*)object->unk18 ? (const char*)object->unk18 : str_Empty_19;
+    return BSString_Set_0d710((char*)&rbx->unk18, rdi, 0);
 }

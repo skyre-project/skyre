@@ -46,7 +46,7 @@ struct EscortActorPackageData : public ActorPackageData {
     TESEscortPackageData* packageData;        // 18  // src: FNV_XBOX_PDB
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void Destruct();                         // sub_1407b94a0
+    __declspec(noinline) void Destruct();                         // sub_1407b94a0
     SKD_METHOD unsigned long long LoadGame(BGSLoadGameBuffer* apCustomLoadGameBuffer /* name src: FO4_PDB */);       // sub_1407b9740
     SKD_METHOD __int64 Init(int* ahActor /* name src: FO4_PDB */, TESPackage* package /* src: GUESS (medium) */); // sub_1407b9550
     SKD_METHOD EscortActorPackageData* DeletingDtor(unsigned int flags) noexcept;  // sub_1407b9a00

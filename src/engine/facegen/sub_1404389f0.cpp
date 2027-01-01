@@ -15,7 +15,7 @@ struct Struct_1404389f0_self {
 static_assert(sizeof(Struct_1404389f0_self) == 0x20, "Struct_1404389f0_self layout");
 }
 
-extern "C" void sub_1404389f0(Struct_1404389f0_self* self /* src: GUESS (medium) */) {
+extern "C" void sub_1404389f0(Struct_1404389f0_self* self /* src: GUESS (medium) */) throw(...) {
     try {
         // Frees the buffer held at +0x18 through the MemoryManager singleton (sub_140cde6a0 = MemoryManager::Deallocate)
         Opaque_1404389f0_allocation* allocation = (Opaque_1404389f0_allocation*)self->allocation;  // src: GUESS (medium)

@@ -52,10 +52,10 @@ struct TESRegionDataGrass : public TESRegionData {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD TESRegionDataGrass* Construct_14024ff60(); // sub_14024ff60
     SKD_METHOD TESRegionDataGrass* Construct_14024ffe0(TESRegionDataGrass* src /* src: GUESS (medium) */); // sub_14024ffe0
-    SKD_METHOD TESRegionDataGrass* Construct_140250040(char* src /* src: GUESS (medium) */); // sub_140250040
+    __declspec(noinline) TESRegionDataGrass* Construct_140250040(char* src /* src: GUESS (medium) */); // sub_140250040
     SKD_METHOD void Destruct();                         // sub_1402500f0
     SKD_METHOD char LoadRegionDataGrass(TESFile* apFile /* name src: FO4_PDB */); // sub_140250130
-    SKD_METHOD TESRegionDataGrass* Copy();              // sub_1402502f0
+    __declspec(noinline) TESRegionDataGrass* Copy();              // sub_1402502f0
     SKD_METHOD TESRegionDataGrass* Blend_140250390(TESRegionData* apRegionData /* name src: FO4_PDB */); // sub_140250390
     SKD_METHOD void BlendInto(TESRegionData* src__p /* src: GUESS (medium) */, int doMerge /* src: GUESS (low) */); // sub_1402503d0
     SKD_METHOD TESRegionDataGrass* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_1402505b0

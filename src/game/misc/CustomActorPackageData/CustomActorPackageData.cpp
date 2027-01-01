@@ -2,6 +2,7 @@
 // Layout: types/CustomActorPackageData.h
 #include <new>
 #include "types/Struct_1407b8ac0.h"
+#include "types/BGSPackageDataList.h"
 #include "types/IProcedureTreeExecState.h"
 #include "types/Struct_14044c4d0.h"
 #include "types/BSTDerivedCreator.h"
@@ -54,9 +55,8 @@ extern "C" char vtbl_141935cc8[];
 #include "win_macro_names.h"
 #include "global_names.h"  // global names
 struct BSStringPool__Entry;
-struct Struct_14044b5a0;
 extern "C" void BGSPackageDataList_ctor(void*) throw(...);  // 14044b560
-extern "C" void BGSPackageDataList_Copy(Struct_14044b5a0* self, long long* src) throw(...);  // 14044ba30
+extern "C" void BGSPackageDataList_Copy(BGSPackageDataList* self, long long* src) throw(...);  // 14044ba30
 extern "C" void* BGSProcedureTreeExecStateFactory_QInstance(void);  // 14045adc0
 extern "C" u64 BSTScatterTable_Lookup_5d070(char* self, u64* keyPtr);  // 14045d070
 extern "C" void ActorPackageData_dtor(void** a);  // 1406e0fe0
@@ -114,7 +114,7 @@ struct Data_1407b8810 : DataBase_1407b8810 {
         if (src) {
             TESCustomPackageData* block = src->GetCustomPackageData();  // src: GUESS (medium) package block resolved from src
             if (block)
-                BGSPackageDataList_Copy((Struct_14044b5a0*)&packageData, (long long*)&block->data);
+                BGSPackageDataList_Copy((BGSPackageDataList*)&packageData, (long long*)&block->data);
         }
     }
 };
@@ -252,7 +252,7 @@ void CustomActorPackageData::ResetPackData(TESPackage* apPack /* name src: FO4_P
     if (apPack) {
         TESCustomPackageData* pkg = apPack->GetCustomPackageData();  // src: GUESS (medium) (lookup result, checked for null)
         if (pkg)
-            BGSPackageDataList_Copy((Struct_14044b5a0*)((long long)this + 8), (long long*)&pkg->data);
+            BGSPackageDataList_Copy((BGSPackageDataList*)((long long)this + 8), (long long*)&pkg->data);
     }
 }
 

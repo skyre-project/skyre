@@ -70,7 +70,7 @@ struct SandBoxActorPackageData : public ActorPackageData {
     unsigned char _pad_73[0x5];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD SandBoxActorPackageData* Construct();           // sub_1407bd510
+    __declspec(noinline) SandBoxActorPackageData* Construct();           // sub_1407bd510
     SKD_METHOD void Destruct();                         // sub_1407bd5e0
     SKD_METHOD void LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (high) */); // sub_1407bf6b0
     SKD_METHOD SandBoxActorPackageData* DeletingDtor(unsigned int flags);       // sub_1407c0040

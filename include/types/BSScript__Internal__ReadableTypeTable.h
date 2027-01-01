@@ -10,7 +10,7 @@ struct BSScript__Internal__ReadableTypeTable {
     SKD_METHOD void Destruct_1414ab970();               // sub_1414ab970
     SKD_METHOD unsigned char GetTypeIndexArray(void* ctx /* src: GUESS (low) */, void* out__p); // sub_1414ac250
     SKD_METHOD unsigned char BuildTypeIndexArrayRecursive(__int64 outerKey /* src: GUESS (low) */, void* dstArray__p); // sub_1414ac550
-    SKD_METHOD void Clear();                            // sub_1414ac200
+    __declspec(noinline) void Clear();                            // sub_1414ac200
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     void* saveTypeInfo;                      // 00  // src: FO4_PDB (confidence: high) (BSScript::Internal::ReadableTypeTable::pSaveTypeInfo)

@@ -57,7 +57,7 @@ struct IMenu : public FxDelegateHandler {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD IMenu* Construct() throw(...);                      // sub_14116ed40
-    SKD_METHOD void Destruct() throw(...);                         // sub_14116ed80
+    __declspec(noinline) void Destruct() throw(...);                         // sub_14116ed80
     __declspec(noinline) IMenu* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14116f370
     SKD_METHOD void SetVisible(char show /* src: GUESS (medium) */); // sub_14099d220
     SKD_METHOD long long SetControllerTypeOnMovie(char* movie /* src: GUESS (medium) */); // sub_14116ef00

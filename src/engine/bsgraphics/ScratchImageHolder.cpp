@@ -9,9 +9,5 @@ extern "C" void DirectX_ScratchImage_Release(MemoryManager* p);
 void ScratchImageHolder::Destruct_141014980() {
     SKD_FN(141014980);
     MemoryManager* object /* src: GUESS (low) */ = (MemoryManager*)this;
-    try {
-        DirectX_ScratchImage_Release(object);
-    } catch (...) {
-        throw;
-    }
+    DirectX_ScratchImage_Release(object);
 }

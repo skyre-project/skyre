@@ -25,17 +25,6 @@ struct Struct_140205860_ptr {
 static_assert(sizeof(Struct_140205860_ptr) == 0xC, "Struct_140205860_ptr layout");
 }
 namespace {
-// Struct_140205860_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140205860_self {
-    unsigned char _pad_0[0x8];
-    char* entries;                        // 08  src: GUESS (medium)
-    unsigned int capacity;                 // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-    unsigned char entryCount[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140205860_self) == 0x20, "Struct_140205860_self layout");
-}
-namespace {
 // Struct_140205860_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140205860_slot {
     void* task;  // 00  src: GUESS (medium)
@@ -167,7 +156,7 @@ struct AllocFunctor_1412436f0 {
 // sub_140205860: copy-construct BSScrapArray<NiPointer<T>> from BSTArray
 char* BSScrapArray::Construct_140205860(const BGSDynamicPersistenceManager* src /* src: GUESS (medium) */) {
     SKD_FN(140205860);
-    Struct_140205860_self* self = (Struct_140205860_self*)this;
+    BSScrapArray* self = (BSScrapArray*)this;
     BaseInit base(((char*)self));  // src: GUESS (medium) - RAII init of the scrap array header
     {
         ScrapAllocFunctor fn(self);  // src: GUESS (medium) - allocator functor for reserve

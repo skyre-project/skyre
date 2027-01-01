@@ -42,61 +42,59 @@ ExtraLargeRefOwnerCells* ExtraLargeRefOwnerCells::DeletingDtor(unsigned int free
 // param_1 if present, then release. Sibling of 17e150 (remove instead of append).
 unsigned long ExtraLargeRefOwnerCells::ThreadSafeArrayRemove(TESObjectCELL* cell /* src: GUESS (medium) */) {
     SKD_FN(14017fb50);
-    try {
-        DWORD threadId = GetCurrentThreadId();  // src: GUESS (high)
-        if (g_ExtraDataList_AddLargeRefOwnerCell_data == threadId) {
-            _InterlockedIncrement(&g_ExtraDataList_AddLargeRefOwnerCell_int);
-            threadId = g_ExtraDataList_AddLargeRefOwnerCell_data;
-        } else {
-            unsigned spinCount = 0;  // src: GUESS (medium)
+    DWORD threadId = GetCurrentThreadId();  // src: GUESS (high)
+    if (g_ExtraDataList_AddLargeRefOwnerCell_data == threadId) {
+        _InterlockedIncrement(&g_ExtraDataList_AddLargeRefOwnerCell_int);
+        threadId = g_ExtraDataList_AddLargeRefOwnerCell_data;
+    } else {
+        unsigned spinCount = 0;  // src: GUESS (medium)
+        if (_InterlockedCompareExchange(&g_ExtraDataList_AddLargeRefOwnerCell_int, 1, 0) != 0) {
             if (_InterlockedCompareExchange(&g_ExtraDataList_AddLargeRefOwnerCell_int, 1, 0) != 0) {
-                if (_InterlockedCompareExchange(&g_ExtraDataList_AddLargeRefOwnerCell_int, 1, 0) != 0) {
-                    do {
-                        spinCount = spinCount + 1;
-                        DWORD sleepMs = 0;  // src: GUESS (medium)
-                        while (true) {
-                            Sleep(sleepMs);
-                            if (_InterlockedCompareExchange(&g_ExtraDataList_AddLargeRefOwnerCell_int, 1, 0) == 0) goto acquired;
-                            if (spinCount < 10000) break;
-                            sleepMs = 1;
-                        }
-                    } while (true);
-                }
+                do {
+                    spinCount = spinCount + 1;
+                    DWORD sleepMs = 0;  // src: GUESS (medium)
+                    while (true) {
+                        Sleep(sleepMs);
+                        if (_InterlockedCompareExchange(&g_ExtraDataList_AddLargeRefOwnerCell_int, 1, 0) == 0) goto acquired;
+                        if (spinCount < 10000) break;
+                        sleepMs = 1;
+                    }
+                } while (true);
             }
         }
+    }
     acquired:
-        g_ExtraDataList_AddLargeRefOwnerCell_data = threadId;
-        unsigned count = *(unsigned*)((long long)this + 0x20);  // src: GUESS (medium)
-        unsigned index = 0xffffffff;  // src: GUESS (medium)
-        if (count != 0) {
-            u64 i = 0;  // src: GUESS (low)
-            do {
-                if ((int)index != -1) break;
-                index = i;
-                if (*(long long*)(*(long long*)((long long)this + 0x10) + i * 8) != (long long)cell) index = 0xffffffff;
-                unsigned ni = (unsigned)i + 1;
-                i = ni;
-            } while ((unsigned)i < count);
-            if ((int)index != -1) {
-                unsigned shift = (count - index != 1);  // src: GUESS (low)
-                BSTArrayBase_MoveItems((void*)((long long)this + 0x20), *(long long*)((long long)this + 0x10), index,
-                                       count - shift, shift, 8);
-                *(int*)((long long)this + 0x20) = *(int*)((long long)this + 0x20) - 1;
-            }
+    g_ExtraDataList_AddLargeRefOwnerCell_data = threadId;
+    unsigned count = *(unsigned*)((long long)this + 0x20);  // src: GUESS (medium)
+    unsigned index = 0xffffffff;  // src: GUESS (medium)
+    if (count != 0) {
+        u64 i = 0;  // src: GUESS (low)
+        do {
+            if ((int)index != -1) break;
+            index = i;
+            if (*(long long*)(*(long long*)((long long)this + 0x10) + i * 8) != (long long)cell) index = 0xffffffff;
+            unsigned ni = (unsigned)i + 1;
+            i = ni;
+        } while ((unsigned)i < count);
+        if ((int)index != -1) {
+            unsigned shift = (count - index != 1);  // src: GUESS (low)
+            BSTArrayBase_MoveItems((void*)((long long)this + 0x20), *(long long*)((long long)this + 0x10), index,
+                                   count - shift, shift, 8);
+            *(int*)((long long)this + 0x20) = *(int*)((long long)this + 0x20) - 1;
         }
+    }
 
-        DWORD ownerThread = GetCurrentThreadId();  // src: GUESS (medium)
-        if (g_ExtraDataList_AddLargeRefOwnerCell_data == ownerThread) {
-            if (g_ExtraDataList_AddLargeRefOwnerCell_int == 1) {
-                g_ExtraDataList_AddLargeRefOwnerCell_data = 0;
-                _InterlockedExchange(&g_ExtraDataList_AddLargeRefOwnerCell_int, 0);
-                ownerThread = 1;
-            } else {
-                _InterlockedDecrement(&g_ExtraDataList_AddLargeRefOwnerCell_int);
-            }
+    DWORD ownerThread = GetCurrentThreadId();  // src: GUESS (medium)
+    if (g_ExtraDataList_AddLargeRefOwnerCell_data == ownerThread) {
+        if (g_ExtraDataList_AddLargeRefOwnerCell_int == 1) {
+            g_ExtraDataList_AddLargeRefOwnerCell_data = 0;
+            _InterlockedExchange(&g_ExtraDataList_AddLargeRefOwnerCell_int, 0);
+            ownerThread = 1;
+        } else {
+            _InterlockedDecrement(&g_ExtraDataList_AddLargeRefOwnerCell_int);
         }
-        return ownerThread;  // src: GUESS (low)
-    } catch (...) { throw; }
+    }
+    return ownerThread;  // src: GUESS (low)
 }
 
 // sub_140294130  name: ExtraLargeRefOwnerCells::GetGridKey  // src: GUESS (confidence: medium) (returns gridKey under the owner cells lock; callers use it as key of largeRefOwnerCounts)

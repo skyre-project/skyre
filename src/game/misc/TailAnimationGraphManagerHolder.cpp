@@ -101,52 +101,44 @@ TailAnimationGraphManagerHolder* TailAnimationGraphManagerHolder::Construct(char
 // sub_140557000: cloned from sub_1405570b0 (same instruction shape; address references re-pointed by shapeclone.py)
 void TailAnimationGraphManagerHolder::SetManagerAsDependent(void* queryObj /* src: GUESS (low) */) {
     SKD_FN(140557000);
-    try {
-        BSAnimationGraphManager* queriedObj = 0;  // src: GUESS (medium) [retyped queriedObj -> BSAnimationGraphManager: GUESS (confidence: medium), read off the code]
-        void* animGraphMgr = 0;  // src: GUESS (medium)
-        if (((IAnimationGraphManagerHolder*)queryObj)->GetAnimationGraphManagerImpl(&queriedObj)) {
-            if (this->GetAnimationGraphManagerImpl(&animGraphMgr)) {
-                sub_140bc0e70(queriedObj, &animGraphMgr, &this->dependentManagers);
-            }
+    BSAnimationGraphManager* queriedObj = 0;  // src: GUESS (medium) [retyped queriedObj -> BSAnimationGraphManager: GUESS (confidence: medium), read off the code]
+    void* animGraphMgr = 0;  // src: GUESS (medium)
+    if (((IAnimationGraphManagerHolder*)queryObj)->GetAnimationGraphManagerImpl(&queriedObj)) {
+        if (this->GetAnimationGraphManagerImpl(&animGraphMgr)) {
+            sub_140bc0e70(queriedObj, &animGraphMgr, &this->dependentManagers);
         }
-        if (animGraphMgr) {
-            if (_InterlockedExchangeAdd((volatile long*)((char*)animGraphMgr + 8), -1) == 1) {
-                ((PolymorphicObject*)animGraphMgr)->DeletingDtor(1);
-            }
+    }
+    if (animGraphMgr) {
+        if (_InterlockedExchangeAdd((volatile long*)((char*)animGraphMgr + 8), -1) == 1) {
+            ((PolymorphicObject*)animGraphMgr)->DeletingDtor(1);
         }
-        if (queriedObj) {
-            if (_InterlockedExchangeAdd((volatile long*)((char*)queriedObj + 8), -1) == 1) {
-                ((PolymorphicObject*)queriedObj)->DeletingDtor(1);
-            }
+    }
+    if (queriedObj) {
+        if (_InterlockedExchangeAdd((volatile long*)((char*)queriedObj + 8), -1) == 1) {
+            ((PolymorphicObject*)queriedObj)->DeletingDtor(1);
         }
-    } catch (...) {
-        throw;
     }
 }
 
 // sub_1405570b0  name: TailAnimationGraphManagerHolder::DetachWeaponManagerImpl  // src: LE_MAP (?DetachWeaponManagerImpl@TailAnimationGraphManagerHolder@@EAEXAAVIAnimationGraphManagerHolder@@@Z, matched by vtable slot 0x14 of TailAnimationGraphManagerHolder)
 void TailAnimationGraphManagerHolder::DetachWeaponManagerImpl(void* queryRef /* src: GUESS (medium) */) {
     SKD_FN(1405570b0);
-    try {
-        BSAnimationGraphManager* iface = 0;  // src: GUESS (medium) [retyped iface -> BSAnimationGraphManager: GUESS (confidence: medium), read off the code]
-        void* mgrImpl = 0;  // src: GUESS (medium)
-        if (((IAnimationGraphManagerHolder*)queryRef)->GetAnimationGraphManagerImpl(&iface)) {
-            if (this->GetAnimationGraphManagerImpl(&mgrImpl)) {
-                BSAnimationGraphManager_RemoveDependentManager(iface, &mgrImpl, &this->dependentManagers);
-            }
+    BSAnimationGraphManager* iface = 0;  // src: GUESS (medium) [retyped iface -> BSAnimationGraphManager: GUESS (confidence: medium), read off the code]
+    void* mgrImpl = 0;  // src: GUESS (medium)
+    if (((IAnimationGraphManagerHolder*)queryRef)->GetAnimationGraphManagerImpl(&iface)) {
+        if (this->GetAnimationGraphManagerImpl(&mgrImpl)) {
+            BSAnimationGraphManager_RemoveDependentManager(iface, &mgrImpl, &this->dependentManagers);
         }
-        if (mgrImpl) {
-            if (_InterlockedExchangeAdd((volatile long*)((Struct_1405570b0_mgrImpl*)mgrImpl)->refCount, -1) == 1) {
-                ((PolymorphicObject*)mgrImpl)->DeletingDtor(1);
-            }
+    }
+    if (mgrImpl) {
+        if (_InterlockedExchangeAdd((volatile long*)((Struct_1405570b0_mgrImpl*)mgrImpl)->refCount, -1) == 1) {
+            ((PolymorphicObject*)mgrImpl)->DeletingDtor(1);
         }
-        if (iface) {
-            if (_InterlockedExchangeAdd((volatile long*)&iface->_refCount, -1) == 1) {
-                ((PolymorphicObject*)iface)->DeletingDtor(1);
-            }
+    }
+    if (iface) {
+        if (_InterlockedExchangeAdd((volatile long*)&iface->_refCount, -1) == 1) {
+            ((PolymorphicObject*)iface)->DeletingDtor(1);
         }
-    } catch (...) {
-        throw;
     }
 }
 

@@ -5,7 +5,7 @@
 #include "types/MemoryManager.h"
 #include "types/BSPathingStreamRead.h"
 #include "types/PathingStreamMasterFileRead.h"
-#include "types/Struct_1411ecb00.h"
+#include "types/BSCompressedNavmeshBounds.h"
 #include <windows.h>
 #include <intrin.h>
 #include <stdint.h>
@@ -15,7 +15,6 @@
 #include "skd_ints.h"
 #include "types/BSNavmeshInfo.h"
 #include "global_names.h"  // global names
-#include "types/Struct_1404c3b90.h"
 #include "types/BSNavmeshInfo.h"
 #include "types/Struct_1404c4160.h"
 
@@ -68,7 +67,7 @@ extern "C" void sub_1411eae60(PathingStreamMasterFileRead* a, void* b);
 extern "C" void sub_1411eb1f0(BSPathingStreamRead* a, void* b);
 extern "C" void BSNavmeshBounds_ctor(void* a);  // 1411ebd20
 extern "C" void BSNavmeshBounds_Read(void* a, void* b);  // 1411ebe20
-extern "C" Struct_1411ecb00* BSCompressedNavmeshBounds_ctor(Struct_1411ecb00* a);
+extern "C" BSCompressedNavmeshBounds* BSCompressedNavmeshBounds_ctor(BSCompressedNavmeshBounds* a);
 extern "C" void BSNavmeshBounds_dtor(void* a);  // 1411ebd60
 // Opaque_1411ea4e0_subField30: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1411ea4e0_subField30;
@@ -415,8 +414,8 @@ void BSNavmeshInfo::Read(PathingStreamMasterFileRead* arc /* src: GUESS (medium)
         unsigned char boundsBuffer[96];
         BSNavmeshBounds_ctor(boundsBuffer);
         BSNavmeshBounds_Read(boundsBuffer, arc);
-        Struct_1411ecb00* compressedMemory = (Struct_1411ecb00*)MemoryManager::Instance().Allocate(0x30, 0, 0);
-        Struct_1411ecb00* compressedBounds = compressedMemory ? BSCompressedNavmeshBounds_ctor(compressedMemory) : 0;
+        BSCompressedNavmeshBounds* compressedMemory = (BSCompressedNavmeshBounds*)MemoryManager::Instance().Allocate(0x30, 0, 0);
+        BSCompressedNavmeshBounds* compressedBounds = compressedMemory ? BSCompressedNavmeshBounds_ctor(compressedMemory) : 0;
         rec->bounds = compressedBounds;
         BSCompressedNavmeshBounds_FromBSNavmeshBounds((char*)compressedBounds, (char*)boundsBuffer);
         BSNavmeshBounds_dtor(boundsBuffer);
@@ -628,8 +627,8 @@ long long BSNavmeshInfo::SetBounds(void* attach__p) {
     SKD_FN(1411eab00);
     BSNavmeshInfo* self /* src: GUESS (medium) */ = this;
     Opaque_1411eab00_attach* attach /* src: GUESS (low) */ = (Opaque_1411eab00_attach*)attach__p;
-    // owned object at +0x30 is a Struct_1411ecb00 (0x30 bytes, built by sub_1411ecb00)
-    Struct_1411ecb00* oldObj = (Struct_1411ecb00*)self->bounds;  // src: GUESS (high)
+    // owned object at +0x30 is a BSCompressedNavmeshBounds (0x30 bytes, built by sub_1411ecb00)
+    BSCompressedNavmeshBounds* oldObj = (BSCompressedNavmeshBounds*)self->bounds;  // src: GUESS (high)
     if (oldObj) {
         BSCompressedNavmeshBounds_dtor(oldObj);
         operator_delete_sized(oldObj, 0x30);  // retail frees (p, size); this was sub_1415a743c() with no arguments
@@ -683,8 +682,8 @@ void BSNavmeshInfo::RemoveAdjacentMeshByIndex(unsigned short index /* src: GUESS
 // sub_1411eaac0  name: BSNavmeshInfo::SetNavMesh  // src: FO4_PDB (order: between 1411ea0e0 and 1411eacf0; same size, bytes nearly identical, no other candidate close, 1 direct neighbour paired; FO4 size 5, here 5)
 void BSNavmeshInfo::SetNavMesh(unsigned long long b) {
     SKD_FN(1411eaac0);
-    Struct_1404c3b90* self = (Struct_1404c3b90*)this;
-    self->navMesh = b;
+    BSNavmeshInfo* self = (BSNavmeshInfo*)this;
+    self->navMesh = (char*)b;
 }
 
 // sub_1411eaad0  name: BSNavmeshInfo::GetBounds  // src: FO4_PDB (order: between 1411ea0e0 and 1411eacf0; bytes alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 34, here 35)

@@ -8,7 +8,7 @@ extern "C" void* SettingT_RegSettingCollection_InitCollection();  // 140662d80
 extern "C" char DAT_14190f898[];
 extern "C" void* DAT_1420b6158;
 
-extern "C" void sub_141796400() {
+extern "C" void sub_141796400() throw(...) {
   try {
     sBasePath_Setting = SettingT_RegSettingCollection_vftable;
     RegSettingCollection* v = (RegSettingCollection*)SettingT_RegSettingCollection_InitCollection();

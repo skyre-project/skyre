@@ -3,7 +3,7 @@
 // entry in the open-addressed pointer table, then frees it (releasing its owned objects);
 // falls back to the slow path (sub_140bc8620) if the lock/state is contended.
 #include "polymorphic_object.h"
-#include "types/BSResourceCacheEntry.h"
+#include "types/BSResourceEntry.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
 
@@ -53,7 +53,7 @@ extern char DAT_1420c5a50[];  // tombstone marker
 // cache: table object (lock at +0x5c, slow-path state at +0x128)
 // entry: cached record being retired
 extern "C" long long sub_140bc87e0(Struct_140bc87e0_cache* cache /* src: GUESS (medium) */,
-                                   BSResourceCacheEntry* entry /* src: GUESS (medium) */,
+                                   BSResourceEntry* entry /* src: GUESS (medium) */,
                                    int generation /* src: GUESS (low) */) {
     if (_InterlockedCompareExchange((volatile long*)&cache->lock, 0x80000000, 0)) {
         BSResource_EntryQueue_Push_c8620(&cache->releaseQueue, entry, generation + 1);
@@ -61,12 +61,12 @@ extern "C" long long sub_140bc87e0(Struct_140bc87e0_cache* cache /* src: GUESS (
     }
 
     int retireState = 2;  // src: GUESS (medium) 2 = slow path, 3 = refcount check, 0 = done
-    if (BShkbHkxDB_DBTraits_IsReleasable(entry, entry->havokObject) && _InterlockedCompareExchange((volatile long*)&entry->refCount, 0x70000000, 0x40000000) == 0x40000000) {
+    if (BShkbHkxDB_DBTraits_IsReleasable(entry, entry->loadedObject) && _InterlockedCompareExchange((volatile long*)&entry->refCount, 0x70000000, 0x40000000) == 0x40000000) {
         int probesLeft = cache->probesLeft;  // src: GUESS (medium) table capacity
         retireState = 3;
         Opaque_140bc87e0_slots* slots = (Opaque_140bc87e0_slots*)cache->slots;  // src: GUESS (medium) open-addressed slot array
         int mask = probesLeft - 1;  // src: GUESS (medium) capacity mask
-        unsigned slotIndex = (unsigned)mask & entry->hash;  // src: GUESS (low) hash index
+        unsigned slotIndex = (unsigned)mask & entry->nameFile;  // src: GUESS (low) hash index
         for (;;) {
             if (((char**)slots)[slotIndex] == (char*)entry) {
                 ((char**)slots)[slotIndex] = g_BSResource_EntryDB_GetOrCreateEntry_c70d0_pEntry;  // replace entry with tombstone
@@ -87,12 +87,12 @@ extern "C" long long sub_140bc87e0(Struct_140bc87e0_cache* cache /* src: GUESS (
             return 0;
         }
     }
-    Opaque_140bc87e0_ownedObj* ownedObj = (Opaque_140bc87e0_ownedObj*)entry->havokObject;  // src: GUESS (medium) object owned by entry
+    Opaque_140bc87e0_ownedObj* ownedObj = (Opaque_140bc87e0_ownedObj*)entry->loadedObject;  // src: GUESS (medium) object owned by entry
     if (ownedObj) {
         hkReferencedObject_RemoveReference(ownedObj);
-        entry->havokObject = 0;
+        entry->loadedObject = 0;
     }
-    Struct_140bc87e0_refObj* refObj = (Struct_140bc87e0_refObj*)entry->stream;  // src: GUESS (medium) refcounted object
+    Struct_140bc87e0_refObj* refObj = (Struct_140bc87e0_refObj*)entry->resourceStream;  // src: GUESS (medium) refcounted object
     if (refObj) {
         long refCount = refObj->refCount;  // src: GUESS (medium) current refcount
         long oldRef, newRef;  // src: GUESS (medium) CAS loop temporaries

@@ -48,7 +48,7 @@ struct CursorMenu : public IMenu, public MenuEventHandler {
     SKD_METHOD bool CanProcess(ButtonEvent* event /* src: GUESS (high) */);           // sub_14092a1a0
     SKD_METHOD char ProcessMouseMove(Struct_14092a1d0* delta /* src: GUESS (medium) */); // sub_14092a1d0
     SKD_METHOD char ProcessThumbstick(ButtonEvent* event);       // sub_14092a1f0
-    SKD_METHOD CursorMenu* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14092a280
+    __declspec(noinline) CursorMenu* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14092a280
     SKD_METHOD bool RefreshInputContext();              // sub_14092a220
     static SKD_METHOD CursorMenu* Create();             // sub_14092a300
     static SKD_METHOD void InitCursorBounds();          // sub_14117a740

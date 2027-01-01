@@ -15,19 +15,19 @@ struct FxResponseArgsBase {
     virtual ~FxResponseArgsBase();               // slot 000 (no vtable struct)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void** Construct_1409043c0();            // sub_1409043c0
-    SKD_METHOD void** Construct_140904400();            // sub_140904400
-    SKD_METHOD void** Construct_140904440();            // sub_140904440
-    SKD_METHOD void** Construct_140904480();            // sub_140904480
-    SKD_METHOD void** Destruct_140904680();             // sub_140904680
+    __declspec(noinline) void** Construct_1409043c0();            // sub_1409043c0
+    __declspec(noinline) void** Construct_140904400();            // sub_140904400
+    __declspec(noinline) void** Construct_140904440();            // sub_140904440
+    __declspec(noinline) void** Construct_140904480();            // sub_140904480
+    __declspec(noinline) void** Destruct_140904680();             // sub_140904680
     SKD_METHOD FxResponseArgsBase* DeletingDtor(unsigned int flags);       // sub_140904cb0
-    SKD_METHOD void** Construct_14094c990();            // sub_14094c990
-    SKD_METHOD void** Construct_140950650();            // sub_140950650
-    SKD_METHOD void** Construct_14095e140();            // sub_14095e140
-    SKD_METHOD void** Destruct_140972920();             // sub_140972920
-    SKD_METHOD void** Construct_140981d40();            // sub_140981d40
-    SKD_METHOD void** Construct_140981d80();            // sub_140981d80
-    SKD_METHOD void** Construct_1409a3080();            // sub_1409a3080
+    __declspec(noinline) void** Construct_14094c990();            // sub_14094c990
+    __declspec(noinline) void** Construct_140950650();            // sub_140950650
+    __declspec(noinline) void** Construct_14095e140();            // sub_14095e140
+    __declspec(noinline) void** Destruct_140972920();             // sub_140972920
+    __declspec(noinline) void** Construct_140981d40();            // sub_140981d40
+    __declspec(noinline) void** Construct_140981d80();            // sub_140981d80
+    __declspec(noinline) void** Construct_1409a3080();            // sub_1409a3080
 };
 
 static_assert(sizeof(FxResponseArgsBase) == 0x8, "FxResponseArgsBase layout");

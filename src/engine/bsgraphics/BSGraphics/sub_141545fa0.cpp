@@ -4,7 +4,7 @@
 // [3] = {sx'/w, sy'/h, 0, 0} with sx' = ceil(a4) > 0.5 ? -1 : 1 (same for y); [4] = DAT_1420d8c10..1c;
 // [5] = {DAT_1433d3d28+0x160, +0x164, DAT_14219e5c0+0x160 ? 1 : 0, DAT_1420d8cb8}. Caches 1/w, 1/h and the two scaled
 // ratios at a1+0x1c..0x28.
-#include "types/Struct_14101e4e0.h"
+#include "types/TemporalAAPass.h"
 #include <emmintrin.h>
 #include "types/NiCamera.h"
 #include "global_names.h"  // global names
@@ -53,7 +53,7 @@ __forceinline float Tent(float u /* src: GUESS (medium) */) {
 }
 
 // locals: src: GUESS (confidence: low) (named from their use)
-extern "C" void sub_141545fa0(Struct_14101e4e0* owner /* src: GUESS (low) */, float* out /* src: GUESS (medium) */, int rtIndex /* src: GUESS (medium) */,
+extern "C" void sub_141545fa0(TemporalAAPass* owner /* src: GUESS (low) */, float* out /* src: GUESS (medium) */, int rtIndex /* src: GUESS (medium) */,
                               float jitterX /* src: GUESS (medium) */, float jitterY /* src: GUESS (medium) */) {
     const unsigned int* rt = (const unsigned int*)(BSGraphics_gRenderTargetManager + (long long)rtIndex * 0x1c);  // src: GUESS (medium)
     float W = (float)(unsigned long long)rt[0];  // src: GUESS (medium)
@@ -113,7 +113,7 @@ extern "C" void sub_141545fa0(Struct_14101e4e0* owner /* src: GUESS (low) */, fl
     out[21] = g_pNiCamera->viewFrustum.fFar;
     out[22] = flag;
     out[23] = fTAAEffectThreshold_Display;
-    Struct_14101e4e0* self = owner;  // src: GUESS (medium) object the constants are cached on
+    TemporalAAPass* self = owner;  // src: GUESS (medium) object the constants are cached on
     self->texelWidth = invW;
     self->texelHeight = invH;
     self->resolutionScaleY = B;

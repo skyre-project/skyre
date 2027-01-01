@@ -1,6 +1,6 @@
 // name: Combat_ProcessTargetCallback  // src: GUESS (confidence: low) (resolves a handle via BSPointerHandle::get, checks sub_1406d9250 on the target, then conditionally c)
 // sub_1408d0de0: checks sub_1406d9250 on TLS context object and conditionally calls sub_1408b4860
-#include "types/Struct_140877130.h"
+#include "types/CombatController.h"
 #include "types/NiRefObject.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -44,7 +44,7 @@ struct RefGuard {
 
 extern "C" unsigned char sub_1408d0de0(CombatBehaviorTreeNodeObjectBase* callbackArg /* src: GUESS (low) */) {
     unsigned char result = 0;  // src: GUESS (medium)
-    Struct_140877130* ctx = (Struct_140877130*)*(char**)(((Struct_1408d0de0_currentThread*)tls_currentThread)->unk158 + 0x20);  // src: GUESS (medium)
+    CombatController* ctx = (CombatController*)*(char**)(((Struct_1408d0de0_currentThread*)tls_currentThread)->unk158 + 0x20);  // src: GUESS (medium)
     char* ptr;  // src: GUESS (medium)
     unsigned int handle;  // src: GUESS (medium)
     if (ctx->cacheCount != 0) {

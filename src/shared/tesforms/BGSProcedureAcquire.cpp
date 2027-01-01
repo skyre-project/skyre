@@ -1,6 +1,7 @@
 // BGSProcedureAcquire: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedureAcquire.h
 #include "types/ProcedureFactory.h"
+#include "types/BGSPackageDataList.h"
 #include "types/BGSPackageDataRef.h"
 #include "types/PackageTarget.h"
 #include "ref_release.h"
@@ -8,7 +9,7 @@
 #include "types/AutoRegisterCreator.h"
 #include "types/IAITarget.h"
 #include "types/NiRefObject.h"
-#include "types/Struct_14045c650.h"
+#include "types/BGSProcessParams.h"
 #include "types/PackageAcquireStateData.h"
 #include "types/BGSProcedureAcquireExecState.h"
 #include "types/BGSPackageDataObjectList.h"
@@ -95,9 +96,8 @@ static_assert(sizeof(Struct_14045da00_child) == 0x20, "Struct_14045da00_child la
 }
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
 extern "C" void BGSProcessContext_SetNodeFailed(char* a);  // 140496600
-struct Struct_14044bcd0;
 extern "C" void BGSProcessContext_SetNodeSucceeded(char* a);  // 1404965e0
-extern "C" long long BGSProcedureBase_ParameterArray_GetParam(char* self, unsigned index, Struct_14044bcd0* ctx);  // 14045c380
+extern "C" long long BGSProcedureBase_ParameterArray_GetParam(char* self, unsigned index, BGSPackageDataList* ctx);  // 14045c380
 extern "C" bool BGSProcedureAcquireExecState_SetTargetIfValid(void* self, BGSPackageDataObjectList* targetList, void* actorSlot, bool a4, bool a5, bool a6);  // 14045e340
 namespace {
 struct RefGuard {
@@ -261,7 +261,7 @@ void BGSProcedureAcquire::InitExecState(void*** request /* src: GUESS (low) */) 
     // 0x7FFFFFFF marks an unresolved index; resolve it once and cache the result
     if (cachedIndex == 0x7FFFFFFF) {
         cachedIndex = 1;
-        Struct_14045d7e0_found* found = (Struct_14045d7e0_found*)BGSProcedureBase_ParameterArray_GetParam(owner, 1, (Struct_14044bcd0*)(*request)[2]);  // src: GUESS (medium)
+        Struct_14045d7e0_found* found = (Struct_14045d7e0_found*)BGSProcedureBase_ParameterArray_GetParam(owner, 1, (BGSPackageDataList*)(*request)[2]);  // src: GUESS (medium)
         if (found) {
             cachedIndex = found->index;
         }
@@ -276,7 +276,7 @@ void BGSProcedureAcquire::InitExecState(void*** request /* src: GUESS (low) */) 
         g.p = ref;
 
         if (!procData->acquireObject || !ref) {
-            char* node = (char*)BGSProcedureBase_ParameterArray_GetParam(owner, 0, (Struct_14044bcd0*)(*request)[2]);  // src: GUESS (medium)
+            char* node = (char*)BGSProcedureBase_ParameterArray_GetParam(owner, 0, (BGSPackageDataList*)(*request)[2]);  // src: GUESS (medium)
             if (!node) {
                 goto fail_notify;
             }
@@ -285,15 +285,15 @@ void BGSProcedureAcquire::InitExecState(void*** request /* src: GUESS (low) */) 
                 goto fail_notify;
             }
 
-            Struct_14045c650* req = (Struct_14045c650*)*request;  // src: GUESS (medium)
+            BGSProcessParams* req = (BGSProcessParams*)*request;  // src: GUESS (medium)
             void* pair[2];
             pair[0] = target;
-            pair[1] = req->unk08;
+            pair[1] = req->quest;
 
             // Gather three condition flags from the owner's condition table
-            char* condA = (char*)BGSProcedureBase_ParameterArray_GetParam(owner, 2, (Struct_14044bcd0*)req->packageData);  // src: GUESS (low)
-            char* condB = (char*)BGSProcedureBase_ParameterArray_GetParam(owner, 3, (Struct_14044bcd0*)(*request)[2]);  // src: GUESS (low)
-            char* condC = (char*)BGSProcedureBase_ParameterArray_GetParam(owner, 4, (Struct_14044bcd0*)(*request)[2]);  // src: GUESS (low)
+            char* condA = (char*)BGSProcedureBase_ParameterArray_GetParam(owner, 2, (BGSPackageDataList*)req->packageData);  // src: GUESS (low)
+            char* condB = (char*)BGSProcedureBase_ParameterArray_GetParam(owner, 3, (BGSPackageDataList*)(*request)[2]);  // src: GUESS (low)
+            char* condC = (char*)BGSProcedureBase_ParameterArray_GetParam(owner, 4, (BGSPackageDataList*)(*request)[2]);  // src: GUESS (low)
 
             bool flagA = condA ? (((unsigned char)condA[8] >> 1) & 1) != 0 : false;  // src: GUESS (low)
             bool flagB = condB ? (((unsigned char)condB[8] >> 1) & 1) != 0 : false;  // src: GUESS (low)
@@ -373,7 +373,7 @@ void BGSProcedureAcquire::ProcessHigh(unsigned long long* actionData /* src: GUE
             if (state == 0) {
                 ctx->SubProcedureComplete(actionData, true);
             } else if (state == 3) {
-                Opaque_14045db50_found* found = (Opaque_14045db50_found*)BGSProcedureBase_ParameterArray_GetParam((char*)&ctx->parameters, 2u, (Struct_14044bcd0*)((Struct_14045db50_actionData*)(*actionData))->packageData);  // src: GUESS (medium)
+                Opaque_14045db50_found* found = (Opaque_14045db50_found*)BGSProcedureBase_ParameterArray_GetParam((char*)&ctx->parameters, 2u, (BGSPackageDataList*)((Struct_14045db50_actionData*)(*actionData))->packageData);  // src: GUESS (medium)
                 if (found && test_bit1((Struct_14045d7e0_test_bit1_p*)found)) {
                     BGSProcedureAcquire_SubProcessSneakAndActivate((char*)ctx, actionData);
                 }
@@ -382,8 +382,8 @@ void BGSProcedureAcquire::ProcessHigh(unsigned long long* actionData /* src: GUE
                 if (!refTarget || ((bool (*)(char*, u64))(*(Actor_vtbl**)refObj)->IsDead)((char*)refObj, 0)) {
                     BGSProcedureAcquire_SubProcessActivate((char*)ctx, actionData);
                 } else {
-                    Opaque_14045db50_lookupA* lookupA = (Opaque_14045db50_lookupA*)BGSProcedureBase_ParameterArray_GetParam((char*)&ctx->parameters, 3u, (Struct_14044bcd0*)((Struct_14045db50_actionData*)(*actionData))->packageData);  // src: GUESS (low)
-                    Opaque_14045db50_lookupB* lookupB = (Opaque_14045db50_lookupB*)BGSProcedureBase_ParameterArray_GetParam((char*)&ctx->parameters, 4u, (Struct_14044bcd0*)((Struct_14045db50_actionData*)(*actionData))->packageData);  // src: GUESS (low)
+                    Opaque_14045db50_lookupA* lookupA = (Opaque_14045db50_lookupA*)BGSProcedureBase_ParameterArray_GetParam((char*)&ctx->parameters, 3u, (BGSPackageDataList*)((Struct_14045db50_actionData*)(*actionData))->packageData);  // src: GUESS (low)
+                    Opaque_14045db50_lookupB* lookupB = (Opaque_14045db50_lookupB*)BGSProcedureBase_ParameterArray_GetParam((char*)&ctx->parameters, 4u, (BGSPackageDataList*)((Struct_14045db50_actionData*)(*actionData))->packageData);  // src: GUESS (low)
                     if (lookupA && test_bit1((Struct_14045d7e0_test_bit1_p*)lookupA)) {
                         BGSProcedureAcquire_SubProcessSneakAndActivate((char*)ctx, actionData);
                     } else if (lookupB && test_bit1((Struct_14045d7e0_test_bit1_p*)lookupB)) {

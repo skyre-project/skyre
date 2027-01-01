@@ -184,38 +184,30 @@ __int64 BSPathingLOSGridCell::Write(BSPathingStreamWrite* writer /* src: FO4_PDB
 // sub_141202610: BSPathingLOSGridCell cleanup — set vtable, release member at +0x10 if set, zero dword at +0x20, call cleanups.
 void BSPathingLOSGridCell::Destruct() {
     SKD_FN(141202610);
-    try {
-        *((void**)this) = BSPathingLOSGridCell_vftable;
-        if (((void**)this)[2]) {
-            BSTArrayHeapAllocator_Deallocate(&((void**)this)[2]);
-            *(unsigned*)&((void**)this)[4] = 0;  // clears the dword at +0x20
-        }
-        BSTArrayBase_dtor_e0ca0();
-        BSTArrayHeapAllocator_dtor();
-    } catch (...) {
-        throw;
+    *((void**)this) = BSPathingLOSGridCell_vftable;
+    if (((void**)this)[2]) {
+        BSTArrayHeapAllocator_Deallocate(&((void**)this)[2]);
+        *(unsigned*)&((void**)this)[4] = 0;  // clears the dword at +0x20
     }
+    BSTArrayBase_dtor_e0ca0();
+    BSTArrayHeapAllocator_dtor();
 }
 
 // sub_141202720  name: BSPathingLOSGridCell::`scalar deleting destructor'  // src: FO4_PDB (BSPathingLOSGridCell::`scalar deleting destructor', vtable sim 0.61)
 // BSPathingLOSGridCell deleting dtor body (sub_141202720), size 0x38 free on flag bit 0
 BSPathingLOSGridCell* BSPathingLOSGridCell::DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */) {
     SKD_FN(141202720);
-    try {
-        // reset vtable to the base class before tearing down members
-        (*(void**)this) = BSPathingLOSGridCell_vftable;
-        if (*(void**)&this->seenTriangleList != 0) {
-            BSTArrayHeapAllocator_Deallocate(&this->seenTriangleList);
-            this->seenTriangleList.size = 0;
-        }
-        BSTArrayBase_dtor_e0ca0();
-        BSTArrayHeapAllocator_dtor();
-        // bit 0 of the flags means the caller wants the storage freed
-        if ((freeFlags & 1) != 0)
-            operator_delete_sized(this, 0x38);
-    } catch (...) {
-        throw;
+    // reset vtable to the base class before tearing down members
+    (*(void**)this) = BSPathingLOSGridCell_vftable;
+    if (*(void**)&this->seenTriangleList != 0) {
+        BSTArrayHeapAllocator_Deallocate(&this->seenTriangleList);
+        this->seenTriangleList.size = 0;
     }
+    BSTArrayBase_dtor_e0ca0();
+    BSTArrayHeapAllocator_dtor();
+    // bit 0 of the flags means the caller wants the storage freed
+    if ((freeFlags & 1) != 0)
+        operator_delete_sized(this, 0x38);
     return this;
 }
 

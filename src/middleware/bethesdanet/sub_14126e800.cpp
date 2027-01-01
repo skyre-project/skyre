@@ -2,10 +2,6 @@
 // sub_14126e800: thunk forwarding its single argument to sub_141273fb0 inside an EH scope.
 extern "C" void std_vector_dtor_73fb0(long long);  // 141273fb0
 
-extern "C" void sub_14126e800(long long self /* src: GUESS (medium) */) {
-    try {
-        std_vector_dtor_73fb0(self);
-    } catch (...) {
-        throw;
-    }
+extern "C" void sub_14126e800(long long self /* src: GUESS (medium) */) throw(...) {
+    std_vector_dtor_73fb0(self);
 }

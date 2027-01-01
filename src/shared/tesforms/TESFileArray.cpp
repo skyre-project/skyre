@@ -121,14 +121,8 @@ struct AllocFn {
 };
 }
 namespace {
-// Struct_1401e2690_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// TESFileArray: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of TESFileArray at the same offsets
-struct Struct_1401e2690_arr {
-    void* files;                        // 00  src: GUESS (medium)
-    unsigned int numElements;                 // 08
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1401e2690_arr) == 0x10, "Struct_1401e2690_arr layout");
 }
 // sub_1401e2940: compares two pointer arrays {data,size}; true if sizes match (b->size-1 == a->size) and elements are equal.
 // Opaque_1401e2940_elem: an object the code only passes on; src: SHAPE (class not known)
@@ -413,7 +407,7 @@ unsigned char TESFileArray::GetIndexOf(s64 needle /* src: GUESS (medium) */) {
 // body: MUDCRAB (leaves/FieldQueries.cpp)
 unsigned TESFileArray::IndexInArray_e2690(TESFile* key /* src: GUESS (medium) */) {
     SKD_FN(1401e2690);
-    Struct_1401e2690_arr* arr /* src: GUESS (medium) */ = (Struct_1401e2690_arr*)this;
+    TESFileArray* arr /* src: GUESS (medium) */ = (TESFileArray*)this;
     unsigned i = 0;  // src: GUESS (high) loop index
     while (i < arr->numElements && ((void**)arr->files)[i] != key) {
         ++i;

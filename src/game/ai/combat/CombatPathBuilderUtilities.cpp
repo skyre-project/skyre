@@ -7,7 +7,7 @@
 #include "types/_nested.h"
 #include "types/CombatNavmeshSearch.h"
 #include "types/BSPathingLocation.h"
-#include "types/Struct_1408ded50.h"
+#include "types/BSPathingSolution.h"
 #include "types/CombatPathingRequest.h"
 #include "types/CombatPathBuilder.h"
 #include <windows.h>

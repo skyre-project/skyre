@@ -2,7 +2,7 @@
 // sub_140af7730 -- hkbStateMachine: finish the pending-transition chain up to entry `idx` (array at +0xb0, 0x28-byte
 // entries): switch to the last entry's state if its transition requests it, hand the next entry its predecessor's
 // state, release the consumed entries (sub_140aa2770) and compact the remainder to the front.
-#include "types/Struct_140c40020.h"
+#include "types/hkbContext.h"
 #include "types/Struct_140af4600.h"
 #include "types/hkbStateMachine.h"
 #include <intrin.h>
@@ -152,7 +152,7 @@ extern "C" void hkReferencedObject_RemoveReference(void* obj);  // 140aa2770
 extern "C" void hkArrayUtil_reserve(void*** alloc, void* d, int count, int elemSize);  // 140aa36f0
 extern "C" void sub_140af37a0(char* a);
 
-extern "C" void sub_140af7730(hkbStateMachine* self, int idx, Struct_140c40020* ctx) {
+extern "C" void sub_140af7730(hkbStateMachine* self, int idx, hkbContext* ctx) {
     if (idx < 0) return;
     Struct_140af4600* graph = (Struct_140af4600*)((Struct_140af7730_unk00*)ctx->character)->behaviorGraph;
     Arr* arr = (Arr*)&self->activeTransitions;

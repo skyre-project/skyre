@@ -1,7 +1,7 @@
 // name: SetMissingContentDownload  // src: GUESS (confidence: medium) (MissingContent_DownloadNext stores the started request's ContentId, name and id here, then reports status)
 // sub_140598020: resets the global string/tag state (DAT_143210f18/f22/f20/f28/f2c/f30/f40), then tail-calls sub_140597ee0(0x16,-1).
 #include "types/MarketplaceContent.h"
-#include "types/Struct_1405869a0.h"
+#include "types/BSPlatform__ContentId.h"
 #include "types/MemoryManager.h"
 #include <windows.h>
 #include <stdint.h>
@@ -42,7 +42,7 @@ extern "C" char DAT_143210f30[];
 extern "C" char DAT_143210f40[];
 extern "C" __int64 DAT_1420b43b8;
 
-extern "C" void sub_140598020(Struct_1405869a0* cfg /* src: GUESS (low) */, s64 stamp /* src: GUESS (low) */) {
+extern "C" void sub_140598020(BSPlatform__ContentId* cfg /* src: GUESS (low) */, s64 stamp /* src: GUESS (low) */) {
     unsigned int copyLen = 0;  // src: GUESS (medium) (0xFFFFFFFF on alloc failure)
     char* buf;  // src: GUESS (medium) (current global string buffer)
     char* oldBuf;  // src: GUESS (medium) (buffer to release after copy)

@@ -4,13 +4,9 @@
 
 extern "C" long long RefCountImpl_Release(long long);  // 140cf3250
 
-extern "C" long long sub_14091bfe0(s64* slot /* src: GUESS (low) */) {
-    try {
-        long long value = *slot;  // src: GUESS (low)
-        if (value)
-            return RefCountImpl_Release(value);
-    } catch (...) {
-        throw;
-    }
+extern "C" long long sub_14091bfe0(s64* slot /* src: GUESS (low) */) throw(...) {
+    long long value = *slot;  // src: GUESS (low)
+    if (value)
+        return RefCountImpl_Release(value);
     return 0;
 }

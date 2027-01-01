@@ -443,22 +443,6 @@ struct Struct_14089b4b0_src {
 };
 static_assert(sizeof(Struct_14089b4b0_src) == 0x58, "Struct_14089b4b0_src layout");
 }
-namespace {
-// Struct_14089b4b0_dst: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14089b4b0_dst {
-    unsigned char _pad_0[0x10];
-    void* locationSearch;                        // 10  src: GUESS (low)
-    void* flankParams;                        // 18  src: GUESS (low)
-    unsigned char visitedCells[0xC];           // 20  src: GUESS (medium)
-    int capacity;                          // 2C  src: GUESS (medium)
-    int freeCount;                          // 30  src: GUESS (medium)
-    int freeIndex;                          // 34  src: GUESS (medium)
-    unsigned char _pad_38[0x10];
-    void* entries;                        // 48  src: GUESS (medium)
-    long long navmeshSearch;                    // 50  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14089b4b0_dst) == 0x58, "Struct_14089b4b0_dst layout");
-}
 extern "C" void EmptyFunction_9e360(void*, void*);  // 14089e360
 extern "C" long long BSTHashMapBase_ForEach(void* a, void* b);  // 14089c090
 extern "C" int BSCRC32_GenerateCRC_e2240(void* out, const char* s, int mode);  // 140ce2240
@@ -1346,19 +1330,19 @@ void* CombatPathingSearchPolicyFlank::LoadGame(BGSLoadGameBuffer* stream /* src:
 // sub_14089b4b0  name: CombatPathingSearchPolicyFlank::operator=  // src: LE_MAP (??4CombatPathingSearchPolicyFlank@@QAEXABV0@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 long long CombatPathingSearchPolicyFlank::sub_14089b4b0(void* srcp__p) {
     SKD_FN(14089b4b0);
-    Struct_14089b4b0_dst* dstp /* src: GUESS (medium) */ = (Struct_14089b4b0_dst*)this;
+    CombatPathingSearchPolicyFlank* dstp /* src: GUESS (medium) */ = (CombatPathingSearchPolicyFlank*)this;
     Struct_14089b4b0_src* srcp /* src: GUESS (medium) */ = (Struct_14089b4b0_src*)srcp__p;
-    Struct_14089b4b0_dst* dst = dstp;  // src: GUESS (medium)
+    CombatPathingSearchPolicyFlank* dst = dstp;  // src: GUESS (medium)
     Struct_14089b4b0_src* src = srcp;  // src: GUESS (medium)
     _mm_storeu_ps((float*)dst, _mm_loadu_ps((float*)src));
 
     // Shared-pointer slot at +0x10: retain new, release old when different.
-    NiRefObject* oldPtr10 = (NiRefObject*)dst->locationSearch;  // src: GUESS (medium)
+    NiRefObject* oldPtr10 = (NiRefObject*)dst->list;  // src: GUESS (medium)
     NiRefObject* newPtr10 = (NiRefObject*)src->locationSearch;  // src: GUESS (medium)
     if (oldPtr10 != newPtr10) {
         if (newPtr10)
             _InterlockedIncrement((volatile long*)&newPtr10->_refCount);
-        dst->locationSearch = newPtr10;
+        dst->list = newPtr10;
         if (oldPtr10 && _InterlockedExchangeAdd((volatile long*)&oldPtr10->_refCount, -1) == 1)
             oldPtr10->DeleteThis();
     }
@@ -1402,7 +1386,7 @@ long long CombatPathingSearchPolicyFlank::sub_14089b4b0(void* srcp__p) {
     }
 
     long long value = src->navmeshSearch;  // src: GUESS (medium)
-    dst->navmeshSearch = value;
+    dst->navmeshSearch = (void*)value;
     return value;  // src: GUESS (low)
 }
 
@@ -1412,7 +1396,7 @@ int CombatPathingSearchPolicyFlank::GetClassType() {
     SKD_FN(14089d9c0);
     if (CombatPathingSearchPolicyFlank_GetClassType_guard <= *(int*)(*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x2a08))
         return CombatPathingSearchPolicyFlank_GetClassType_static_int;
-    try {
+    {
         crt_Init_thread_header(&CombatPathingSearchPolicyFlank_GetClassType_guard);
         if (CombatPathingSearchPolicyFlank_GetClassType_guard != -1)
             return CombatPathingSearchPolicyFlank_GetClassType_static_int;
@@ -1421,8 +1405,6 @@ int CombatPathingSearchPolicyFlank::GetClassType() {
         CombatPathingSearchPolicyFlank_GetClassType_static_int = policy;
         crt_Init_thread_footer(&CombatPathingSearchPolicyFlank_GetClassType_guard);
         return CombatPathingSearchPolicyFlank_GetClassType_static_int;
-    } catch (...) {
-        throw;
     }
 }
 

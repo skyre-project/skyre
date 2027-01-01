@@ -27,14 +27,10 @@ void* ExtraSavedAnimation::DeletingDtor(unsigned int flags /* src: GUESS (medium
 void** ExtraSavedAnimation::Destruct() {
     SKD_FN(140184f80);
     ExtraSavedAnimation* self = this;
-    try {
-        (*(void**)self) = ExtraSavedAnimation_vftable;
-        Opaque_140184f80_allocation* allocation = (Opaque_140184f80_allocation*)(self->animationBuffer.buffer.buffer);  // src: GUESS (medium) heap block at +0x10 owned by this object
-        MemoryManager::Instance().Deallocate(allocation, false);
-        self->animationBuffer.buffer.buffer = 0;
-        (*(void**)self) = BSExtraData_vftable;
-        return (void**)BSExtraData_vftable;
-    } catch (...) {
-        throw;
-    }
+    (*(void**)self) = ExtraSavedAnimation_vftable;
+    Opaque_140184f80_allocation* allocation = (Opaque_140184f80_allocation*)(self->animationBuffer.buffer.buffer);  // src: GUESS (medium) heap block at +0x10 owned by this object
+    MemoryManager::Instance().Deallocate(allocation, false);
+    self->animationBuffer.buffer.buffer = 0;
+    (*(void**)self) = BSExtraData_vftable;
+    return (void**)BSExtraData_vftable;
 }

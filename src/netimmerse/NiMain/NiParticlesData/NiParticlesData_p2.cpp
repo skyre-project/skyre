@@ -55,14 +55,10 @@ void NiParticlesData::SetSizes(float* newSizes /* src: GUESS (high) */) {
 // sub_140f14ca0: swap this->+0x28 with new value after MM call (guarded by once-init)
 void NiParticlesData::SetRotations(NiQuaternion* newRotations /* src: GUESS (medium) */) {
     SKD_FN(140f14ca0);
-    try {
-        NiQuaternion* oldRotations = this->rotations;  // src: GUESS (medium)
-        MemoryManager::Instance().Deallocate(oldRotations, false);
-        // Replace the rotations buffer; the old one is released above.
-        this->rotations = newRotations;
-    } catch (...) {
-        throw;
-    }
+    NiQuaternion* oldRotations = this->rotations;  // src: GUESS (medium)
+    MemoryManager::Instance().Deallocate(oldRotations, false);
+    // Replace the rotations buffer; the old one is released above.
+    this->rotations = newRotations;
 }
 
 // sub_140f14d10  name: NiParticlesData::ReplaceSizes  // src: FO4_PDB (NiParticlesData::ReplaceSizes, Diaphora partial match (Local affinity, ratio 0.753), agrees with candidate rank 1)
@@ -77,15 +73,11 @@ void NiParticlesData::ReplaceSizes(void* newAngles /* src: GUESS (medium) */) {
 // sub_140f14d40: swap object+0x58 pointer (MM-guarded release of old value), store new value.
 void NiParticlesData::SetRotationAxes(NiPoint3* newValue /* src: GUESS (medium) */) {
     SKD_FN(140f14d40);
-    try {
-        // The 0x58 slot is the rotationAxes array pointer (NiPoint3*) per the header.
-        NiPoint3* oldValue = this->rotationAxes;  // src: GUESS (high)
-        // Release the old pointer through the memory manager before replacing it.
-        MemoryManager::Instance().Deallocate(oldValue, false);
-        this->rotationAxes = newValue;
-    } catch (...) {
-        throw;
-    }
+    // The 0x58 slot is the rotationAxes array pointer (NiPoint3*) per the header.
+    NiPoint3* oldValue = this->rotationAxes;  // src: GUESS (high)
+    // Release the old pointer through the memory manager before replacing it.
+    MemoryManager::Instance().Deallocate(oldValue, false);
+    this->rotationAxes = newValue;
 }
 
 // sub_140f14db0  name: NiParticlesData::SetTextureIndices  // src: GUESS (confidence: medium) (swaps the field at +0x80, frees the old buffer via sub_140eaca30, stores the new pointer)

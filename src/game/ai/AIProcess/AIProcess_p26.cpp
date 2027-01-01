@@ -6,7 +6,7 @@
 #include "types/AIProcess.h"
 #include "types/MiddleHighProcessData.h"
 #include <windows.h>
-#include "types/Struct_1404a5b20.h"
+#include "types/PackageTarget.h"
 #include "types/AIPackageListNode.h"
 #include "types/TESObjectCELL.h"
 #include "types/Actor.h"
@@ -266,7 +266,7 @@ char* AIProcess::SetTargetData(Actor* target /* src: GUESS (medium) */, TESPacka
 
             unsigned int critType = PackageTarget_GetTargType(criteria);  // src: GUESS (medium) criteria kind
             SearchContext ctx((char*)target);
-            Struct_1404a5b20* criteriaCopy = (Struct_1404a5b20*)criteria;  // src: GUESS (low) criteria passed to lookups
+            PackageTarget* criteriaCopy = (PackageTarget*)criteria;  // src: GUESS (low) criteria passed to lookups
 
             if (critType == 1) {
                 char* form = PackageTarget_GetTargObject(criteria);  // src: GUESS (medium) criteria form

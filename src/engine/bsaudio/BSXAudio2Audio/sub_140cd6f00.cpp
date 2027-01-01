@@ -10,25 +10,13 @@
 
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 struct MemoryManager;
 
-extern "C" BSXAudio2GameSound* BSXAudio2GameSound_ctor(void* self, void* a2);  // 140cd8e00
+MADE_BY_WITH(BSXAudio2GameSound, 0x220, 140cd8e00, (void*), "PEAX");
 
-namespace {
-
-struct Obj220 {
-    char pad[0x220];
-    static void* operator new(size_t sz) {
-        return MemoryManager::Instance().Allocate(sz, 0, false);
-    }
-    static void operator delete(void*, size_t) noexcept {}
-    __forceinline Obj220(void* a2) { BSXAudio2GameSound_ctor(this, a2); }
-};
-}  // namespace
-
-extern "C" BSGameSound* /* src: FO4_PDB */ sub_140cd6f00(BSXAudio2Audio* self /* src: GUESS (high) */, BSResource__ID* arFile /* name src: FO4_PDB */) {
-    (void)((void*)self);
+extern "C" BSGameSound* /* src: FO4_PDB */ sub_140cd6f00(BSXAudio2Audio* self /* src: GUESS (high) */, BSResource__ID* arFile /* name src: FO4_PDB */) throw(...) {
     // the game sound allocation is tagged 0x2C for the duration of the new
-    AutoMemContext scope(MC_AUDIO_SOUND);
-    return (BSGameSound*)(new Obj220((void*)arFile));
+    AutoMemContext context(MC_AUDIO_SOUND);
+    return (BSGameSound*)new made::BSXAudio2GameSound((void*)arFile);
 }

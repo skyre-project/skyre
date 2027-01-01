@@ -55,27 +55,23 @@ extern "C" float DAT_14331c460;
 extern "C" void* BSPathingLocation_ctor_b65c0(void* p);  // 1411b65c0
 
 // TLS-slot record lookup, init of out-struct, then sub-object init call.
-extern "C" void* sub_1408ce3b0(Struct_1408ce3b0_outStruct* outStruct /* src: GUESS (medium) */, unsigned value /* src: GUESS (medium) */) {
-    try {
-        char* tlsArray = (char*)__readgsqword(0x58);  // src: GUESS (medium)  // TEB ThreadLocalStoragePointer
-        Struct_1408ce3b0_tlsBlock* tlsBlock = (Struct_1408ce3b0_tlsBlock*)((char**)tlsArray)[(unsigned long long)g_tls_index];  // src: GUESS (medium)
-        Struct_1408ce3b0_manager* manager = (Struct_1408ce3b0_manager*)tlsBlock->currentThread;  // src: GUESS (low)
-        __m128i slotPair = *(__m128i*)manager->contextStack;  // src: GUESS (low)
-        u64* heapBase = (u64*)_mm_cvtsi128_si64(slotPair);  // src: GUESS (low)
-        unsigned offset = _mm_extract_epi32(slotPair, 2);  // src: GUESS (low)
-        Struct_1408ce3b0_slot* slot = 0;  // src: GUESS (low)
-        if (heapBase)
-            slot = (Struct_1408ce3b0_slot*)(*heapBase + offset);
-        slot->unk08 = value;
-        outStruct->unk00 = 0;
-        outStruct->unk08 = 0;
-        outStruct->positionX = NiPoint3_ZERO;
-        outStruct->positionY = g_HighProcessData_ctor_float;
-        outStruct->positionZ = g_HighProcessData_ctor_float_2;
-        outStruct->unk20 = 0;
-        BSPathingLocation_ctor_b65c0(&outStruct->pathingLocation);  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+extern "C" void* sub_1408ce3b0(Struct_1408ce3b0_outStruct* outStruct /* src: GUESS (medium) */, unsigned value /* src: GUESS (medium) */) throw(...) {
+    char* tlsArray = (char*)__readgsqword(0x58);  // src: GUESS (medium)  // TEB ThreadLocalStoragePointer
+    Struct_1408ce3b0_tlsBlock* tlsBlock = (Struct_1408ce3b0_tlsBlock*)((char**)tlsArray)[(unsigned long long)g_tls_index];  // src: GUESS (medium)
+    Struct_1408ce3b0_manager* manager = (Struct_1408ce3b0_manager*)tlsBlock->currentThread;  // src: GUESS (low)
+    __m128i slotPair = *(__m128i*)manager->contextStack;  // src: GUESS (low)
+    u64* heapBase = (u64*)_mm_cvtsi128_si64(slotPair);  // src: GUESS (low)
+    unsigned offset = _mm_extract_epi32(slotPair, 2);  // src: GUESS (low)
+    Struct_1408ce3b0_slot* slot = 0;  // src: GUESS (low)
+    if (heapBase)
+        slot = (Struct_1408ce3b0_slot*)(*heapBase + offset);
+    slot->unk08 = value;
+    outStruct->unk00 = 0;
+    outStruct->unk08 = 0;
+    outStruct->positionX = NiPoint3_ZERO;
+    outStruct->positionY = g_HighProcessData_ctor_float;
+    outStruct->positionZ = g_HighProcessData_ctor_float_2;
+    outStruct->unk20 = 0;
+    BSPathingLocation_ctor_b65c0(&outStruct->pathingLocation);  // src: GUESS (low)
     return outStruct;  // src: GUESS (low)
 }

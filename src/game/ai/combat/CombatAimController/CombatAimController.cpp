@@ -1,5 +1,6 @@
 // CombatAimController: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatAimController.h
+#include "static_name_hash.h"
 #include "types/CombatProjectileAimController.h"
 #include "types/CombatController.h"
 #include "types/MemoryManager.h"
@@ -104,32 +105,27 @@ extern "C" int DAT_1432542b0;
 extern "C" unsigned DAT_1432542ac;
 extern "C" unsigned DAT_14369a278;
 extern "C" char DAT_141944628[];
-extern "C" unsigned int BSCRC32_Hash(const char* s);  // 140854f50
-extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 
 // sub_140809ee0  name: CombatAimController::CombatAimController  // src: FO4_PDB (CombatAimController::CombatAimController, grow rv6 G1)
 CombatAimController* CombatAimController::Construct_140809ee0(CombatController* owner /* src: GUESS (low) */, int initValue /* src: GUESS (low) */) {
     SKD_FN(140809ee0);
-    try {
-        *(void**)this = NiRefObject_vftable;
-        this->_refCount = 0;
-        _InterlockedIncrement(&NiRefObject_ms_uiObjects);
-        *(void**)this = CombatAimController_vftable;
-        this->unk10 = nullptr;
-        this->targetLocation.x = NiPoint3_ZERO;
-        this->targetLocation.y = g_HighProcessData_ctor_float;
-        this->targetLocation.z = g_HighProcessData_ctor_float_2;
-        this->combatController = owner;
-        this->targetHandle = 0;
-        this->priority = initValue;
-        this->currentPriority = initValue;
-        *(unsigned long long*)&this->ownerID = 0;
-        *(unsigned int*)&this->updateTimer.targetTime = 0;
-        CombatController* member28 = this->combatController;  // src: GUESS (medium) field just stored above
-        if (member28)
-            member28->AddAimController(this);
-    } catch (...) { throw; }
+    *(void**)this = NiRefObject_vftable;
+    this->_refCount = 0;
+    _InterlockedIncrement(&NiRefObject_ms_uiObjects);
+    *(void**)this = CombatAimController_vftable;
+    this->unk10 = nullptr;
+    this->targetLocation.x = NiPoint3_ZERO;
+    this->targetLocation.y = g_HighProcessData_ctor_float;
+    this->targetLocation.z = g_HighProcessData_ctor_float_2;
+    this->combatController = owner;
+    this->targetHandle = 0;
+    this->priority = initValue;
+    this->currentPriority = initValue;
+    *(unsigned long long*)&this->ownerID = 0;
+    *(unsigned int*)&this->updateTimer.targetTime = 0;
+    CombatController* member28 = this->combatController;  // src: GUESS (medium) field just stored above
+    if (member28)
+        member28->AddAimController(this);
     return this;
 }
 
@@ -139,37 +135,33 @@ void* CombatAimController::Construct_140809f80(Opaque_140809f80_owner* owner /* 
     SKD_FN(140809f80);
     CombatAimController* thisObj /* src: GUESS (high) */ = this;
     CombatAimController* self = thisObj;  // src: GUESS (low)
-    try {
-        // first vtable write: base class vtable, then overwritten by the derived one
-        *(void**)self = NiRefObject_vftable;
-        self->_refCount = 0;
-        // NiRefObject-style refcount increment
-        _InterlockedIncrement(&NiRefObject_ms_uiObjects);
-        *(void**)self = CombatAimController_vftable;
-        self->unk10 = 0;
-        self->targetLocation.x = NiPoint3_ZERO;
-        self->targetLocation.y = g_HighProcessData_ctor_float;
-        self->targetLocation.z = g_HighProcessData_ctor_float_2;
-        *(void**)&self->combatController = owner;
-        self->targetHandle = 0;
-        self->priority = initValue;
-        self->currentPriority = initValue;
-        *(unsigned long long*)&self->ownerID = 0;
-        *(unsigned int*)&self->updateTimer.targetTime = 0;
-        CombatController* parent = self->combatController;  // src: GUESS (low)
-        if (parent)
-            parent->AddAimController(self);  // src: GUESS (low) // Actor::RegisterAimController link
-        // copy the three initial vector components (raw bits) from initVec
-        *(unsigned int*)&self->targetLocation.x = initVec[0];
-        *(unsigned int*)&self->targetLocation.y = initVec[1];
-        *(unsigned int*)&self->targetLocation.z = initVec[2];
-        self->updateTimer.startTime = AITimer_fTimer;
-        *(unsigned int*)&self->updateTimer.targetTime = 0;
-        *(unsigned int*)&self->ownerID |= 1u;
-        return thisObj;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    // first vtable write: base class vtable, then overwritten by the derived one
+    *(void**)self = NiRefObject_vftable;
+    self->_refCount = 0;
+    // NiRefObject-style refcount increment
+    _InterlockedIncrement(&NiRefObject_ms_uiObjects);
+    *(void**)self = CombatAimController_vftable;
+    self->unk10 = 0;
+    self->targetLocation.x = NiPoint3_ZERO;
+    self->targetLocation.y = g_HighProcessData_ctor_float;
+    self->targetLocation.z = g_HighProcessData_ctor_float_2;
+    *(void**)&self->combatController = owner;
+    self->targetHandle = 0;
+    self->priority = initValue;
+    self->currentPriority = initValue;
+    *(unsigned long long*)&self->ownerID = 0;
+    *(unsigned int*)&self->updateTimer.targetTime = 0;
+    CombatController* parent = self->combatController;  // src: GUESS (low)
+    if (parent)
+        parent->AddAimController(self);  // src: GUESS (low) // Actor::RegisterAimController link
+    // copy the three initial vector components (raw bits) from initVec
+    *(unsigned int*)&self->targetLocation.x = initVec[0];
+    *(unsigned int*)&self->targetLocation.y = initVec[1];
+    *(unsigned int*)&self->targetLocation.z = initVec[2];
+    self->updateTimer.startTime = AITimer_fTimer;
+    *(unsigned int*)&self->updateTimer.targetTime = 0;
+    *(unsigned int*)&self->ownerID |= 1u;
+    return thisObj;  // src: GUESS (low)
 }
 
 // sub_14080a060  name: CombatAimController::~CombatAimController  // src: EXE (RTTI CombatAimController; destructor stores vtbl_141943e28)
@@ -403,17 +395,6 @@ unsigned int CombatAimController::CalculatePriority(int count /* src: GUESS (hig
 // sub_14080da00  name: CombatAimController::GetObjectType  // src: LE_MAP (?GetObjectType@CombatAimController@@UBEIXZ, matched by vtable slot 0x2 of CombatAimController)
 unsigned CombatAimController::GetObjectType_14080da00() {
     SKD_FN(14080da00);
-    try {
-        unsigned off = 0x2a08;
-        if (CombatAimController_GetObjectType_0da00_guard <= *(int*)((char*)((void**)__readgsqword(0x58))[g_tls_index] + off))
-            return CombatAimController_GetObjectType_0da00_static_int;
-        crt_Init_thread_header(&CombatAimController_GetObjectType_0da00_guard);
-        if (CombatAimController_GetObjectType_0da00_guard != -1)
-            return CombatAimController_GetObjectType_0da00_static_int;
-        CombatAimController_GetObjectType_0da00_static_int = BSCRC32_Hash(str_CombatAimController);
-        crt_Init_thread_footer(&CombatAimController_GetObjectType_0da00_guard);
-        return CombatAimController_GetObjectType_0da00_static_int;
-    } catch (...) {
-        throw;
-    }
+    static const unsigned type = BSCRC32_Hash("CombatAimController");
+    return type;
 }

@@ -18,7 +18,7 @@ struct Elem970 {
 };
 }
 
-extern "C" Elem970* sub_14140ffe0(Elem970** vec /* src: GUESS (low) */, Elem970* place /* src: GUESS (medium) */, Elem970* val /* src: GUESS (low) */) {
+extern "C" Elem970* sub_14140ffe0(Elem970** vec /* src: GUESS (low) */, Elem970* place /* src: GUESS (medium) */, Elem970* val /* src: GUESS (low) */) throw(...) {
     Elem970* first = vec[0];
     ptrdiff_t off = place - first;
     ptrdiff_t old_size = vec[1] - first;
@@ -42,24 +42,20 @@ extern "C" Elem970* sub_14140ffe0(Elem970** vec /* src: GUESS (low) */, Elem970*
     Elem970* ins_ptr = (Elem970*)(new_vec + byte_off);
     char* next_ptr = (char*)(ins_ptr + 1);
 
-    try {
-        bnet_Messages_MessagePart_MessagePart_MoveMembers((__int64)ins_ptr, (__int64)val);
-        ins_ptr->f968 = val->f968;
-        ins_ptr->f96c = val->f96c;
+    bnet_Messages_MessagePart_MessagePart_MoveMembers((__int64)ins_ptr, (__int64)val);
+    ins_ptr->f968 = val->f968;
+    ins_ptr->f96c = val->f96c;
 
-        Elem970* last = vec[1];
-        char* dst = new_vec;
-        Elem970* src_first = vec[0];
-        if (place != last) {
-            std_Uninitialized_move_0x970((char*)src_first, (char*)place, new_vec);
-            dst = next_ptr;
-            last = vec[1];
-            src_first = place;
-        }
-        std_Uninitialized_move_0x970((char*)src_first, (char*)last, dst);
-    } catch (...) {
-        throw;
+    Elem970* last = vec[1];
+    char* dst = new_vec;
+    Elem970* src_first = vec[0];
+    if (place != last) {
+        std_Uninitialized_move_0x970((char*)src_first, (char*)place, new_vec);
+        dst = next_ptr;
+        last = vec[1];
+        src_first = place;
     }
+    std_Uninitialized_move_0x970((char*)src_first, (char*)last, dst);
 
     std_vector_Change_array_11c80((char*)vec, new_vec, new_size, new_cap);
     return (Elem970*)((char*)vec[0] + byte_off);

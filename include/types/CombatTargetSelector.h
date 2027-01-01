@@ -46,9 +46,9 @@ struct CombatTargetSelector : public CombatObject {
     unsigned char _pad_24[0x4];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD CombatTargetSelector* Construct(long long target /* src: GUESS (medium) */, int aePriority /* name src: FO4_PDB */);           // sub_140861ce0
+    __declspec(noinline) CombatTargetSelector* Construct(long long target /* src: GUESS (medium) */, int aePriority /* name src: FO4_PDB */);           // sub_140861ce0
     SKD_METHOD void** Destruct();                       // sub_140861d50
-    SKD_METHOD unsigned GetTypeId();                    // sub_140861f40
+    __declspec(noinline) unsigned GetTypeId();                    // sub_140861f40
     __declspec(noinline) CombatTargetSelector* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_140862b70
 };
 

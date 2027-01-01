@@ -10,13 +10,6 @@
 #include <windows.h>
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_1403adb90_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1403adb90_this {
-    void* startConditions;  // 00  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403adb90_this) == 0x8, "Struct_1403adb90_this layout");
-}
 struct Opaque_1403a9f60_t;
 
 // Opaque_1403a6810_elem: an object the code only passes on; src: SHAPE (class not known)
@@ -86,31 +79,27 @@ void BGSScene::AddAction(BGSSceneAction* action /* src: GUESS (medium) */) {
     SKD_FN(1403a6760);
     if (!action)
         return;
-    try {
-        unsigned foundIndex = 0xFFFFFFFFu;  // src: GUESS (high) (sentinel value tested after scan)
-        unsigned count = this->actions.size;  // src: GUESS (high) (loop bound)
-        unsigned index = 0;  // src: GUESS (high) (scan counter)
-        if (count) {
-            do {
-                if (foundIndex != 0xFFFFFFFFu)
-                    break;
-                foundIndex = index;
-                if (((void*)this->actions.items[index]) != action)
-                    foundIndex = 0xFFFFFFFFu;
-                index++;
-            } while (index < count);
+    unsigned foundIndex = 0xFFFFFFFFu;  // src: GUESS (high) (sentinel value tested after scan)
+    unsigned count = this->actions.size;  // src: GUESS (high) (loop bound)
+    unsigned index = 0;  // src: GUESS (high) (scan counter)
+    if (count) {
+        do {
             if (foundIndex != 0xFFFFFFFFu)
-                return;  // already present
-        }
-        void* allocFunctor[4];  // src: GUESS (low) (allocator functor passed to the grow routine)
-        allocFunctor[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        allocFunctor[1] = &this->actions;
-        unsigned newIndex = BSTArrayBase_AddUninitialized(&this->actions.size, (IAllocatorFunctor*)allocFunctor, this->actions.capacity, 8);  // src: GUESS (medium) (slot returned by grow)
-        if (newIndex != 0xFFFFFFFFu)
-            ((void**)this->actions.data)[newIndex] = action;
-    } catch (...) {
-        throw;
+                break;
+            foundIndex = index;
+            if (((void*)this->actions.items[index]) != action)
+                foundIndex = 0xFFFFFFFFu;
+            index++;
+        } while (index < count);
+        if (foundIndex != 0xFFFFFFFFu)
+            return;  // already present
     }
+    void* allocFunctor[4];  // src: GUESS (low) (allocator functor passed to the grow routine)
+    allocFunctor[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+    allocFunctor[1] = &this->actions;
+    unsigned newIndex = BSTArrayBase_AddUninitialized(&this->actions.size, (IAllocatorFunctor*)allocFunctor, this->actions.capacity, 8);  // src: GUESS (medium) (slot returned by grow)
+    if (newIndex != 0xFFFFFFFFu)
+        ((void**)this->actions.data)[newIndex] = action;
 }
 
 // sub_1403a6810  name: BGSScene::RemoveAction  // src: FO4_PDB (order: between 1403a5fd0 and 1403a68d0; position, no other candidate close, 1 direct neighbour paired; FO4 size 145, here 172)
@@ -240,5 +229,5 @@ unsigned BGSScene::GetReferencesSceneID(TESObjectREFR* key /* src: GUESS (medium
 void BGSScene::ClearLists() {
     SKD_FN(1403adb90);
     TESCondition_dtor((Node**)&this->sourceFiles);
-    return TESCondition_dtor((Node**)&((Struct_1403adb90_this*)this)->startConditions);
+    return TESCondition_dtor((Node**)&(*(void**)this));
 }

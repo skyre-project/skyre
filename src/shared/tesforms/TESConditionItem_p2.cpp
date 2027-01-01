@@ -8,7 +8,7 @@
 #include "types/TESObjectREFR.h"
 #include "types/TESFile.h"
 #include "types/TESForm.h"
-#include "types/Struct_1403ba390.h"
+#include "types/ConditionCheckParams.h"
 #include "types/Actor.h"
 #include "global_names.h"  // global names
 struct Actor;

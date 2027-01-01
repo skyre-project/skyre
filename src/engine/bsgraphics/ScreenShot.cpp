@@ -2,7 +2,6 @@
 // Layout: types/ScreenShot.h
 #include "types/ScreenShot.h"
 #include "types/INISettingCollection.h"
-#include "types/Struct_1401bb0c0.h"
 #include "global_names.h"  // global names
 #include "types/MemoryManager.h"
 #include <stdint.h>

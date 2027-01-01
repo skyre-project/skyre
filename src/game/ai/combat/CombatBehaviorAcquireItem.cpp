@@ -1,10 +1,10 @@
 // CombatBehaviorAcquireItem: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorAcquireItem.h
 #include "types/CombatBehaviorAcquireItem.h"
-#include "types/Struct_140882010.h"
+#include "types/CombatBehaviorThread.h"
 #include "types/CombatPath.h"
 #include "types/CombatBehaviorThreadLocalData.h"
-#include "types/Struct_140877130.h"
+#include "types/CombatController.h"
 #include "types/NiRefObject.h"
 #include "types/Actor.h"
 #include <intrin.h>
@@ -256,7 +256,7 @@ void CombatBehaviorAcquireItem::Enter() {
     SKD_FN(140877130);
     CombatBehaviorAcquireItem* pathState /* src: GUESS (low) */ = this;
     CombatBehaviorThreadLocalData* threadCtx = (CombatBehaviorThreadLocalData*)tls_currentThread;  // src: GUESS (medium) (TLS context pointer)
-    Struct_140877130* combatState = (Struct_140877130*)((Struct_140877130_unk158*)threadCtx->unk158)->combatController;  // src: GUESS (low) (sub-context of thread ctx)
+    CombatController* combatState = (CombatController*)((Struct_140877130_unk158*)threadCtx->unk158)->combatController;  // src: GUESS (low) (sub-context of thread ctx)
 
     Actor* actor;  // src: GUESS (medium) (actor being driven) [retyped actor -> Actor: GUESS (confidence: medium), read off the code]
     unsigned handle;  // src: GUESS (medium) (actor handle)
@@ -310,7 +310,7 @@ void CombatBehaviorAcquireItem::Enter() {
         pathObj->flags |= 0x20u;
         CombatPath_Start(pathState->path);  // src: GUESS (high) (CombatPath::Start)
     } else {
-        Struct_140882010* combatCtx = (Struct_140882010*)tls_currentThread;  // src: GUESS (medium) (TLS context reloaded for the no-target path)
+        CombatBehaviorThread* combatCtx = (CombatBehaviorThread*)tls_currentThread;  // src: GUESS (medium) (TLS context reloaded for the no-target path)
         CombatBehaviorThread_SetStatus(combatCtx, (char*)1);
         CombatBehaviorThread_Ascend(combatCtx);  // src: GUESS (high) (CombatBehaviorThread::Ascend)
     }

@@ -1188,7 +1188,7 @@ int bhkCharRigidBodyController::SetCollisionFilterImpl(int value /* src: GUESS (
     Struct_14109b320_helperResult* helperResult = 0;  // src: GUESS (low)
     ahkpWorld* chainBase;  // src: GUESS (low)
     Struct_14109b320_helperResult* storeTarget = 0;  // src: GUESS (low)
-    try {
+    {
         ahkpCharacterRigidBody* ahkBody = this->charRigidBodyCharRigidObject;  // src: GUESS (medium)
         if (ahkBody)
             helperResult = (Struct_14109b320_helperResult*)hkpCharacterRigidBody_getRigidBody((char*)ahkBody);
@@ -1213,8 +1213,6 @@ int bhkCharRigidBodyController::SetCollisionFilterImpl(int value /* src: GUESS (
                 bhkWorld_UnlockForWrite((char*)pendingObjAfter);
         }
         return (int)(unsigned long long)helperResult;
-    } catch (...) {
-        throw;
     }
 }
 

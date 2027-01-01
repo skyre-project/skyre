@@ -8,9 +8,5 @@ extern "C" void TESTopicInfo_ClearResponseList(void** head);
 void TESTopicInfo__ResponseList::Destruct_1405ecf00() {
     SKD_FN(1405ecf00);
     void** arg /* src: GUESS (low) */ = (void**)this;
-    try {
-        TESTopicInfo_ClearResponseList(arg);
-    } catch (...) {
-        throw;
-    }
+    TESTopicInfo_ClearResponseList(arg);
 }

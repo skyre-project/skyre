@@ -43,7 +43,7 @@ struct LocalMapCamera : public TESCamera {
     SKD_METHOD void Destruct_140248060();               // sub_140248060
     SKD_METHOD LocalMapCamera* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140249f90
     SKD_METHOD void SetZRotation(float angle /* src: GUESS (medium) */);     // sub_140248170
-    SKD_METHOD void Destruct_1402495e0();               // sub_1402495e0
+    __declspec(noinline) void Destruct_1402495e0();               // sub_1402495e0
     SKD_METHOD void Reset();                            // sub_1402480e0
     SKD_METHOD void SetInitialPosition(const float* pos /* src: GUESS (high) */); // sub_140248100
     SKD_METHOD void SetMinFrustum(float x, float y);    // sub_140248270

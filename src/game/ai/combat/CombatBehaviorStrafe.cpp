@@ -14,6 +14,7 @@
 #include "types/CombatProjectileAimController.h"
 #include "types/CombatBehaviorTreeNodeObject.h"
 #include "types/MemoryManager.h"
+#include "new_object.h"
 
 namespace {
 // Struct_1408c40a0_unk158_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -170,7 +171,6 @@ struct Struct_1408c5980_node {
 };
 static_assert(sizeof(Struct_1408c5980_node) == 0x8, "Struct_1408c5980_node layout");
 }
-extern "C" CombatBehaviorTreeNode* CombatBehaviorTreeNode_ctor(CombatBehaviorTreeNode* node /* src: GUESS (medium) */);  // 1408752f0
 
 // sub_1408c40a0  name: CombatBehaviorStrafe::Enter  // src: LE_MAP (?Enter@CombatBehaviorStrafe@@QAEXXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // locals: src: GUESS (confidence: medium) (named from their use)
@@ -350,24 +350,25 @@ long long CombatBehaviorStrafe::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS
     return newObj;  // src: GUESS (low)
 }
 
+MADE_BY(CombatBehaviorTreeNode_Base, 0x28, 1408752f0);
+namespace made {
+namespace {
+// zeroed before its constructor runs
+struct CombatBehaviorTreeNode : CombatBehaviorTreeNode_Base {};
+}
+}  // namespace made
+namespace made {
+namespace {
+struct CombatBehaviorTreeNodeObject_CombatBehaviorStrafe : CombatBehaviorTreeNode {
+    __forceinline CombatBehaviorTreeNodeObject_CombatBehaviorStrafe() : CombatBehaviorTreeNode() { vtable = CombatBehaviorTreeNodeObject_CombatBehaviorStrafe_vftable; }
+};
+}
+}  // namespace made
+
 // sub_1408c5980  name: CombatBehaviorStrafe::Create  // src: GUESS (confidence: medium) (0x28 alloc, ctor call, vtable store)
 // Allocates and initializes a CombatBehaviorStrafe tree node (0x28 bytes), returns it or nullptr.
 // static
 CombatBehaviorTreeNodeObject* CombatBehaviorStrafe::Create() {
     SKD_FN(1408c5980);
-    try {
-        CombatBehaviorTreeNodeObject* node = (CombatBehaviorTreeNodeObject*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium)
-        if (!node)
-            return nullptr;
-        ((Struct_1408c5980_node*)node)->unk00 = 0;
-        node->name.data = 0;
-        node->parent = 0;
-        node->children = 0;
-        *(unsigned long long*)&node->childCount = 0;
-        CombatBehaviorTreeNode_ctor(node);  // base tree node ctor (src: GUESS (low))
-        *(void**)node = CombatBehaviorTreeNodeObject_CombatBehaviorStrafe_vftable;  // vtable for the derived node
-        return node;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    return (CombatBehaviorTreeNodeObject*)new made::CombatBehaviorTreeNodeObject_CombatBehaviorStrafe;
 }

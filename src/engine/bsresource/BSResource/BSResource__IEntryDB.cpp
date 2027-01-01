@@ -74,12 +74,10 @@ BSResource__IEntryDB* BSResource__IEntryDB::IEntryDB() {
 
 // sub_140ecd4c0  name: BSResource::IEntryDB::~IEntryDB  // src: GUESS (confidence: medium) (sets IEntryDB vtable, then destroys the 8 x 0x18-byte entry array at +8)
 // sub_140ecd4c0 -- BSResource::IEntryDB destructor body: set vtable, destroy the 8 x 0x18-byte entries at +8 via sub_140ecdda0.
-void BSResource__IEntryDB::Destruct_140ecd4c0() {
+void BSResource__IEntryDB::Destruct_140ecd4c0() noexcept {
     SKD_FN(140ecd4c0);
-    try {
-        *((void**)this) = vtbl_141a440d0;
-        CRT_EHVectorDestructorIterator((void**)this + 1, 0x18, 8, EmptyElementDestructor_cdda0);
-    } catch (...) { throw; }
+    *((void**)this) = vtbl_141a440d0;
+    CRT_EHVectorDestructorIterator((void**)this + 1, 0x18, 8, EmptyElementDestructor_cdda0);
 }
 
 namespace {

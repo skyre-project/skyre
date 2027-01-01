@@ -8,7 +8,7 @@
 
 struct CombatPathingGoalPolicyFindAttackLocation {
     __declspec(noinline) void Destruct_140891cd0() noexcept;               // sub_140891cd0
-    static SKD_METHOD int GetClassType();               // sub_1408928e0
+    static __declspec(noinline) int GetClassType();               // sub_1408928e0
     SKD_METHOD int CalculateKey(float* posB /* src: GUESS (low) */); // sub_14088f240
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known

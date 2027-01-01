@@ -9,7 +9,7 @@
 #include "types/TESObjectLIGH.h"
 #include "types/NiAVObject.h"
 #include "types/TESObjectREFR.h"
-#include "types/Struct_1402ddd00.h"
+#include "types/REFR_LIGHT.h"
 #include "types/NiPointLight.h"
 #include "types/BaseExtraList.h"
 #include <intrin.h>
@@ -57,9 +57,8 @@
 #include "types/TESModel.h"
 #include "types/TESNPC.h"
 #include "types/TESBipedModelForm.h"
-#include "types/Struct_1402da3d0.h"
 #include "mem_tag_scope_field64.h"
-#include "types/Struct_140667100.h"
+#include "types/TaskQueueInterface.h"
 #include "types/NiControllerSequence.h"
 #include <string.h>
 #include "types/TESQuest.h"
@@ -396,7 +395,7 @@ extern "C" void* RTDynamicCast_a97da(void* p, long off, void* from, void* to, in
 extern "C" char TESBoundObject_RTTI_Type_Descriptor_1420dba80[];
 extern "C" char TESModel_RTTI_Type_Descriptor_1420dbb20[];
 extern "C" const char* DAT_14209aaa8;
-extern "C" void TaskQueueInterface_QueueHavokMotionChange(Struct_140667100* a, BSFadeNode* obj, unsigned v, unsigned char b);  // 1406684c0
+extern "C" void TaskQueueInterface_QueueHavokMotionChange(TaskQueueInterface* a, BSFadeNode* obj, unsigned v, unsigned char b);  // 1406684c0
 extern "C" bool bhkWorld_Activate(NiAVObject* target, unsigned char val, unsigned char flag, char force);  // 14104cd50
 namespace {
 // Struct_1402ef7a0_found: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -497,11 +496,11 @@ void TESObjectREFR::AddLight(char flag /* src: GUESS (low) (selects lookup varia
 // sub_1402e7930 -- pick a handle holder from the sub-object at +0x70 and forward its target to the manager
 void TESObjectREFR::RemoveLight(char flag /* src: GUESS (medium) */) {
     SKD_FN(1402e7930);
-    Struct_1402ddd00* holder;  // src: GUESS (medium)
+    REFR_LIGHT* holder;  // src: GUESS (medium)
     if (flag)
-        holder = (Struct_1402ddd00*)((void** (*)(void*))ExtraDataList_GetSpellEffectLight)(&this->extraList);  // src: GUESS (low)
+        holder = (REFR_LIGHT*)((void** (*)(void*))ExtraDataList_GetSpellEffectLight)(&this->extraList);  // src: GUESS (low)
     else
-        holder = (Struct_1402ddd00*)((void** (*)(void*))ExtraDataList_GetLight)(&this->extraList);  // src: GUESS (low)
+        holder = (REFR_LIGHT*)((void** (*)(void*))ExtraDataList_GetLight)(&this->extraList);  // src: GUESS (low)
     if (holder && holder->light) g_pMainShadowSceneNode->RemoveLight((NiPointLight*)holder->light);  // src: GUESS (low)
 }
 
@@ -509,7 +508,7 @@ void TESObjectREFR::RemoveLight(char flag /* src: GUESS (medium) */) {
 void TESObjectREFR::KillLight(char wantSecond /* src: GUESS (low) */) {
     SKD_FN(1402e7970);
     BaseExtraList* slot = (BaseExtraList*)(&this->extraList);  // src: GUESS (medium)
-    volatile long** holder = (volatile long**)(wantSecond ? ((void* (*)(BaseExtraList* a))ExtraDataList_GetSpellEffectLight)(slot) : ((Struct_1402ddd00 * (*)(BaseExtraList * self)) ExtraDataList_GetLight)(slot));  // src: GUESS (medium)
+    volatile long** holder = (volatile long**)(wantSecond ? ((void* (*)(BaseExtraList* a))ExtraDataList_GetSpellEffectLight)(slot) : ((REFR_LIGHT * (*)(BaseExtraList * self)) ExtraDataList_GetLight)(slot));  // src: GUESS (medium)
     if (holder) {
         NiPointLight* targetHandle = (NiPointLight*)(*holder);  // src: GUESS (low)
         if (targetHandle) {
@@ -1420,7 +1419,7 @@ TESModel* TESObjectREFR::GetTESModel() {
 // sub_1402eedd0  name: TESObjectREFR::GetOrientation  // src: LE_MAP (?GetOrientation@TESObjectREFR@@QBEAAVNiMatrix3@@AAV2@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_1402eedd0 -- build a vec3 into `out` from an object's translation (+0x48/+0x4c/+0x50), with x,y
 // zeroed when the object's kind byte (+0x1a) is 0x3e.
-Struct_1402da3d0* TESObjectREFR::GetOrientation(Struct_1402da3d0* out /* src: GUESS (medium) */) {
+clib::NiMatrix3* TESObjectREFR::GetOrientation(clib::NiMatrix3* out /* src: GUESS (medium) */) {
     SKD_FN(1402eedd0);
     TESObjectREFR* k = (this->formType == '>') ? this : 0;  // src: GUESS (medium)
     float x;  // src: GUESS (medium)
@@ -1452,7 +1451,7 @@ int TESObjectREFR::EndSequence(NiControllerSequence* sequence /* src: GUESS (med
                 NiAVObject* target = this->Get3D2();  // src: GUESS (low)
                 bhkWorld_Activate(target, 1, 1, 1);
                 if (((bool (*)())TaskQueueInterface_ShouldUseTaskQueue)()) {
-                    Struct_140667100* group = (Struct_140667100*)TaskQueueInterface_pInstance;  // src: GUESS (low)
+                    TaskQueueInterface* group = (TaskQueueInterface*)TaskQueueInterface_pInstance;  // src: GUESS (low)
                     BSFadeNode* sceneObject = (BSFadeNode*)(this->Get3D2());  // src: GUESS (medium)
                     TaskQueueInterface_QueueHavokMotionChange(group, sceneObject, 1, 0);
                 } else {

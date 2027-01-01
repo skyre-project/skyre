@@ -1,17 +1,7 @@
-// name: RegisterSetMotionTypeFunctorFactory  // src: GUESS (confidence: medium) (installs SetMotionTypeFunctor factory vtable into global, then calls size-8 and registration helpers)
-// sub_1417af950: installs ConcreteDelayFunctorFactory<SetMotionTypeFunctor,8> vtable into DAT_1420bcca0, then registers it.
-#include "global_names.h"  // global names
-extern "C" void SkyrimScript_DelayFunctorFactory_dtor(void** a);  // 1409b28f0
-extern "C" void SkyrimScript_DelayFunctorFactory_UnregisterFactory(int i);  // 1409b29d0
-extern "C" char DAT_1419a8f30[];
-extern "C" void* DAT_1420bcca0;
+// name: SkyrimScript::ConcreteDelayFunctorFactory<SetMotionTypeFunctor, 8>::~ConcreteDelayFunctorFactory  // src: EXE (the vtable it sets is the one of SkyrimScript::ConcreteDelayFunctorFactory<SetMotionTypeFunctor, 8>, by its RTTI; called for the static object when the game ends)
+#include "delay_functor_factory.h"
 
-extern "C" void sub_1417af950() {
-    try {
-        g_SkyrimScript_ConcreteDelayFunctorFactory_SkyrimScript_SetMotionTypeFunctor_8 = (void*)SkyrimScript_ConcreteDelayFunctorFactory_SkyrimScript_SetMotionTypeFunctor_8_vftable;
-        SkyrimScript_DelayFunctorFactory_UnregisterFactory(8);
-        SkyrimScript_DelayFunctorFactory_dtor((void**)&g_SkyrimScript_ConcreteDelayFunctorFactory_SkyrimScript_SetMotionTypeFunctor_8);
-    } catch (...) {
-        throw;
-    }
-}
+extern "C" char DAT_1419a8f30[];
+extern "C" delay_functor_factory::Factory<8, SkyrimScript_ConcreteDelayFunctorFactory_SkyrimScript_SetMotionTypeFunctor_8_vftable> DAT_1420bcca0;
+
+extern "C" void sub_1417af950() throw(...) { g_SkyrimScript_ConcreteDelayFunctorFactory_SkyrimScript_SetMotionTypeFunctor_8.DestroyStatic(); }

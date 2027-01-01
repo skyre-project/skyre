@@ -18,14 +18,6 @@ static_assert(sizeof(Struct_1403e1640_out) == 0x8, "Struct_1403e1640_out layout"
 }
 extern "C" char sub_1403e21a0(TESFile* self, void* out);
 namespace {
-// Struct_1403e1970_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403e1970_owner {
-    unsigned char _pad_0[0x8];
-    unsigned char logEntries[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403e1970_owner) == 0x10, "Struct_1403e1970_owner layout");
-}
-namespace {
 // Struct_1403e1970_node_unk00: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_1403e1970_node::unk00; class not known)
 struct Struct_1403e1970_node_unk00 {
     unsigned char _pad_0[0x16];
@@ -42,15 +34,6 @@ struct Struct_1403e1970_node {
 static_assert(sizeof(Struct_1403e1970_node) == 0x10, "Struct_1403e1970_node layout");
 }
 struct TESQuest;
-namespace {
-// Struct_1403e19b0_linkHeader: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1403e19b0_linkHeader {
-    unsigned char _pad_0[0x2];
-    unsigned char stageFlags[0x6];           // 02  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char itemList[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403e19b0_linkHeader) == 0x10, "Struct_1403e19b0_linkHeader layout");
-}
 struct BGSStoryTeller;
 namespace {
 // Struct_1403e19b0_cursor: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -85,7 +68,7 @@ void TESQuestStage::Load(TESFile* self /* src: GUESS (high) */) {
 // sub_1403e1970  name: TESQuestStage::HasJournalEntry  // src: FO4_PDB (?HasJournalEntry@TESQuestStage@@QEBA_NXZ, best candidate within its source file (tools: small pool), confidence: medium: score 8.7, 7.6 above the next one)
 bool TESQuestStage::HasJournalEntry() {
     SKD_FN(1403e1970);
-    Struct_1403e1970_owner* owner /* src: GUESS (medium) */ = (Struct_1403e1970_owner*)this;
+    TESQuestStage* owner /* src: GUESS (medium) */ = (TESQuestStage*)this;
     bool anyFlagged = false;  // src: GUESS (medium)
     for (Struct_1403e1970_node* node = (Struct_1403e1970_node*)&owner->logEntries; node; node = (Struct_1403e1970_node*)node->next) {  // src: GUESS (medium) list walk from owner+8
         if (anyFlagged)
@@ -100,7 +83,7 @@ bool TESQuestStage::HasJournalEntry() {
 // sub_1403e19b0: flag-gated walk of linked list at a1+8, dispatching per-node callbacks; returns whether any node was handled.
 unsigned char TESQuestStage::SetDone(TESForm* form /* src: GUESS (medium) */, unsigned char handlerArg /* src: GUESS (low) */) {
     SKD_FN(1403e19b0);
-    Struct_1403e19b0_linkHeader* linkHeader /* src: GUESS (low) */ = (Struct_1403e19b0_linkHeader*)this;
+    TESQuestStage* linkHeader /* src: GUESS (low) */ = (TESQuestStage*)this;
     unsigned char headerFlags = *(linkHeader->stageFlags);  // src: GUESS (medium)
     unsigned char anyHandled = 0;  // src: GUESS (medium)
     if ((headerFlags & 1) == 0 || (form && (*(&((TESQuest*)form)->data.flags) & 8) != 0)) {
@@ -109,7 +92,7 @@ unsigned char TESQuestStage::SetDone(TESForm* form /* src: GUESS (medium) */, un
         *(linkHeader->stageFlags) = newFlags;
         if (newFlags & 8)
             TESQuest_SetEnabled_d0480((TESQuest*)form, 1);
-        Struct_1403e19b0_cursor* cursor = (Struct_1403e19b0_cursor*)linkHeader->itemList;  // src: GUESS (medium)
+        Struct_1403e19b0_cursor* cursor = (Struct_1403e19b0_cursor*)linkHeader->logEntries;  // src: GUESS (medium)
         if (cursor) {
             do {
                 TESQuestStageItem* node = (TESQuestStageItem*)cursor->stageItem;  // src: GUESS (medium)

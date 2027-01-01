@@ -202,17 +202,13 @@ static_assert(sizeof(Struct_140f02950_self) == 0x18, "Struct_140f02950_self layo
 NiTMapBase* NiTMapBase::DeletingDtor_UInt64_UInt_TESFile(unsigned int freeSelf /* src: GUESS (high) */) {
     SKD_FN(1401d0b00);
     Struct_1401d0b00_self* self = (Struct_1401d0b00_self*)this;
-    try {
-        *(void**)self = NiTMapBase_NiTPointerAllocator_int64_int_TESFile_Ptr_vftable;
-        BSTHashMap_Clear_d1450((void**)self);
-        crt_NiFree(self->buckets);
-        // bit 0 of the flag means the deleting-dtor path also frees the 0x20-byte block
-        if ((freeSelf & 1) != 0)
-            operator_delete_sized(self, 0x20u);
-        return (NiTMapBase*)self;
-    } catch (...) {
-        throw;
-    }
+    *(void**)self = NiTMapBase_NiTPointerAllocator_int64_int_TESFile_Ptr_vftable;
+    BSTHashMap_Clear_d1450((void**)self);
+    crt_NiFree(self->buckets);
+    // bit 0 of the flag means the deleting-dtor path also frees the 0x20-byte block
+    if ((freeSelf & 1) != 0)
+        operator_delete_sized(self, 0x20u);
+    return (NiTMapBase*)self;
 }
 
 // sub_1401d64d0  name: NiTMapBase::~NiTMapBase  // src: GUESS (confidence: high) (resets vtable to the map's, clears entries via sub_1401d6f00, frees storage in guard)
@@ -230,28 +226,20 @@ void NiTMapBase::Destruct_1401d64d0() {
 void NiTMapBase::Destruct_1402d1660() {
     SKD_FN(1402d1660);
     void** self /* src: GUESS (high) */ = (void**)this;
-    try {
-        *self = NiTMapBase_6_NiPointer_BSMultiBoundNode_vftable;
-        NiTPointerMap_RemoveAll_d5db0(self);
-        crt_NiFree(self[2]);
-    } catch (...) {
-        throw;
-    }
+    *self = NiTMapBase_6_NiPointer_BSMultiBoundNode_vftable;
+    NiTPointerMap_RemoveAll_d5db0(self);
+    crt_NiFree(self[2]);
 }
 
 // sub_1402f80a0  name: NiTMapBase::~NiTMapBase  // src: GUESS (confidence: medium) (sets vftable, calls base dtor sub_1402fbbf0, then frees owned member at +0x10)
 // sub_1402f80a0: NiTMapBase-style dtor body; sets vftable, calls base dtor, then frees member at +0x10.
 void NiTMapBase::Destruct_1402f80a0() {
     SKD_FN(1402f80a0);
-    try {
-        // Set the vftable pointer first, then run the base-class dtor.
-        *(void**)this = NiTMapBase_BSUntypedPointerHandle_20_6_vftable_3;
-        NiTMap_RemoveAll_fbbf0((char*)this);
-        // Free the owned member stored at +0x10.
-        crt_NiFree(((Struct_1402f80a0_this*)this)->buckets);
-    } catch (...) {
-        throw;
-    }
+    // Set the vftable pointer first, then run the base-class dtor.
+    *(void**)this = NiTMapBase_BSUntypedPointerHandle_20_6_vftable_3;
+    NiTMap_RemoveAll_fbbf0((char*)this);
+    // Free the owned member stored at +0x10.
+    crt_NiFree(((Struct_1402f80a0_this*)this)->buckets);
 }
 
 // sub_140314860  name: NiTMapBase::~NiTMapBase  // src: GUESS (confidence: high) (sets vtable, calls base teardown, releases member at +0x10, conditional free of 0x20 bytes scalar de)
@@ -259,15 +247,11 @@ void NiTMapBase::Destruct_1402f80a0() {
 NiTMapBase* NiTMapBase::DeletingDtor_UInt64_UInt_TESObjectREFR(unsigned int freeSelf /* src: GUESS (medium) */) {
     SKD_FN(140314860);
     Struct_140314860_self* self /* src: GUESS (medium) */ = (Struct_140314860_self*)this;
-    try {
-        self->vtbl = NiTMapBase_NiTPointerAllocator_int64_int_BSSimpleList_TESObjectREFR_Ptr_Ptr_vftable;
-        NiTMapBase_RemoveAll_15600((char*)self);  // src: GUESS (low)
-        crt_NiFree(self->buckets);  // src: GUESS (low)
-        if (freeSelf & 1)
-            operator_delete_sized(self, 0x20);
-    } catch (...) {
-        throw;
-    }
+    self->vtbl = NiTMapBase_NiTPointerAllocator_int64_int_BSSimpleList_TESObjectREFR_Ptr_Ptr_vftable;
+    NiTMapBase_RemoveAll_15600((char*)self);  // src: GUESS (low)
+    crt_NiFree(self->buckets);  // src: GUESS (low)
+    if (freeSelf & 1)
+        operator_delete_sized(self, 0x20);
     return (NiTMapBase*)self;  // src: GUESS (low)
 }
 
@@ -275,15 +259,11 @@ NiTMapBase* NiTMapBase::DeletingDtor_UInt64_UInt_TESObjectREFR(unsigned int free
 // sub_14038c360: NiTMapBase<DFALL<NiTMapItem<uchar,bool>>> destructor body: set vptr, base cleanup, free member at +0x10.
 void NiTMapBase::Destruct_14038c360() {
     SKD_FN(14038c360);
-    try {
-        // reset vptr to this class's vtable before base cleanup
-        *(void**)this = NiTMapBase_DFALL_NiTMapItem_char_bool_char_bool_vftable;
-        NiTPointerMap_RemoveAll_8c780((char*)this);
-        // free the owned buffer at +0x10
-        crt_NiFree(((Struct_1402f80a0_this*)this)->buckets);
-    } catch (...) {
-        throw;
-    }
+    // reset vptr to this class's vtable before base cleanup
+    *(void**)this = NiTMapBase_DFALL_NiTMapItem_char_bool_char_bool_vftable;
+    NiTPointerMap_RemoveAll_8c780((char*)this);
+    // free the owned buffer at +0x10
+    crt_NiFree(((Struct_1402f80a0_this*)this)->buckets);
 }
 
 // sub_14038c4d0  name: NiTMapBase::~NiTMapBase  // src: GUESS (confidence: high) (sets vtable, runs cleanup helpers, frees 0x20-byte object when flag bit 0 is set)
@@ -291,16 +271,12 @@ void NiTMapBase::Destruct_14038c360() {
 NiTMapBase* NiTMapBase::DeletingDtor_UChar(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(14038c4d0);
     Struct_14038c4d0_self* self /* src: GUESS (high) */ = (Struct_14038c4d0_self*)this;
-    try {
-        self->vtbl = NiTMapBase_DFALL_NiTMapItem_char_bool_char_bool_vftable;
-        NiTPointerMap_RemoveAll_8c780((char*)self);  // NiTPointerMap::RemoveAll (known name), clears the map entries
-        crt_NiFree(self->buckets);  // src: GUESS (low)
-        // bit 0 of the flags requests freeing the 0x20-byte object
-        if (deleteFlags & 1)
-            operator_delete_sized(self, 0x20);
-    } catch (...) {
-        throw;
-    }
+    self->vtbl = NiTMapBase_DFALL_NiTMapItem_char_bool_char_bool_vftable;
+    NiTPointerMap_RemoveAll_8c780((char*)self);  // NiTPointerMap::RemoveAll (known name), clears the map entries
+    crt_NiFree(self->buckets);  // src: GUESS (low)
+    // bit 0 of the flags requests freeing the 0x20-byte object
+    if (deleteFlags & 1)
+        operator_delete_sized(self, 0x20);
     return (NiTMapBase*)self;  // src: GUESS (low)
 }
 
@@ -335,13 +311,9 @@ NiTMapBase* NiTMapBase::DeletingDtor_UInt64_Actor(unsigned int flags /* src: GUE
 // sub_140768730: NiTMapBase<DFALL<...>> destructor-style teardown (set vtable, base dtor, release member)
 void NiTMapBase::Destruct_140768730() {
     SKD_FN(140768730);
-    try {
-        *(void**)this = NiTMapBase_DFALL_NiTMapItem_int_char_int_char_vftable;
-        this->RemoveAll();
-        crt_NiFree(((Struct_1402f80a0_this*)this)->buckets);
-    } catch (...) {
-        throw;
-    }
+    *(void**)this = NiTMapBase_DFALL_NiTMapItem_int_char_int_char_vftable;
+    this->RemoveAll();
+    crt_NiFree(((Struct_1402f80a0_this*)this)->buckets);
 }
 
 // what the teardown does while it is alive: the vtable is installed, and when it ends the map is cleared and the buffer freed
@@ -533,14 +505,10 @@ void* NiTMapBase::DeletingDtor_UInt64_Char_NiSequence(unsigned int flags /* src:
 // sub_140feccf0  name: NiTMapBase::~NiTMapBase  // src: GUESS (confidence: low) (writes vtable at offset 0, then tears down member at +0x10)
 void NiTMapBase::Destruct_140feccf0() {
     SKD_FN(140feccf0);
-    try {
-        *(void**)this = NiTMapBase_NiTPointerAllocator_int64_int_bool_vftable;
-        NiTMapBase_RemoveAll_ed360((char*)this);
-        // +0x10 holds a subobject that is released after the base teardown
-        crt_NiFree(*(char**)((char*)this + 0x10));
-    } catch (...) {
-        throw;
-    }
+    *(void**)this = NiTMapBase_NiTPointerAllocator_int64_int_bool_vftable;
+    NiTMapBase_RemoveAll_ed360((char*)this);
+    // +0x10 holds a subobject that is released after the base teardown
+    crt_NiFree(*(char**)((char*)this + 0x10));
 }
 
 namespace {
@@ -605,40 +573,28 @@ NiTMapBase* NiTMapBase::DeletingDtor_UInt64_NiNode(unsigned int flags /* src: GU
 // NiTMapBase<NiTPointerAllocator<u64>,u32,TESFile*> teardown: reset vptr, base dtor, free member at +0x10
 void NiTMapBase::Destruct_1401d0a30() {
     SKD_FN(1401d0a30);
-    try {
-        // vptr reset must come first so the base dtor dispatches to this class's table
-        *((void**)this) = NiTMapBase_NiTPointerAllocator_int64_int_TESFile_Ptr_vftable;
-        ((void (*)(void* self))BSTHashMap_Clear_d1450)(this);
-        // this[2] (+0x10) is the bucket array owned by the map
-        ((void (*)(const char* mem /* src: GUESS (low) */))crt_NiFree)((char*)((void**)this)[2]);
-    } catch (...) {
-        throw;
-    }
+    // vptr reset must come first so the base dtor dispatches to this class's table
+    *((void**)this) = NiTMapBase_NiTPointerAllocator_int64_int_TESFile_Ptr_vftable;
+    ((void (*)(void* self))BSTHashMap_Clear_d1450)(this);
+    // this[2] (+0x10) is the bucket array owned by the map
+    ((void (*)(const char* mem /* src: GUESS (low) */))crt_NiFree)((char*)((void**)this)[2]);
 }
 
 // sub_1402160c0  name: NiTMapBase::~NiTMapBase  // src: GUESS (confidence: medium) (sets vtable, calls base cleanup, then releases member at self+0x10 like a dtor)
 void NiTMapBase::Destruct_1402160c0() {
     SKD_FN(1402160c0);
-    try {
-        *((void**)this) = NiTMapBase_USER_DATA_Ptr_vftable;
-        BSTHashMap_Clear_16840(this);
-        ((void (*)(const char* a))crt_NiFree)((char*)((void**)this)[2]);
-    } catch (...) {
-        throw;
-    }
+    *((void**)this) = NiTMapBase_USER_DATA_Ptr_vftable;
+    BSTHashMap_Clear_16840(this);
+    ((void (*)(const char* a))crt_NiFree)((char*)((void**)this)[2]);
 }
 
 // sub_1402d15a0  name: NiTMapBase::~NiTMapBase  // src: GUESS (confidence: medium) (sets vtable, calls base teardown, then frees member at +0x10; the source comment names an NiTMapBase)
 // sub_1402d15a0: NiTMapBase<...BSMultiBoundNode...> dtor body: set vtable, base teardown, release member at +0x10.
 void NiTMapBase::Destruct_1402d15a0() {
     SKD_FN(1402d15a0);
-    try {
-        *((void**)this) = NiTMapBase_BSUntypedPointerHandle_20_6_vftable_2;
-        BSTHashMap_Clear_d5ba0(this);
-        ((void (*)(const char* a))crt_NiFree)(((char**)this)[2]);
-    } catch (...) {
-        throw;
-    }
+    *((void**)this) = NiTMapBase_BSUntypedPointerHandle_20_6_vftable_2;
+    BSTHashMap_Clear_d5ba0(this);
+    ((void (*)(const char* a))crt_NiFree)(((char**)this)[2]);
 }
 
 // sub_1402dc450  name: NiTMapBase::~NiTMapBase  // src: GUESS (confidence: medium) (resets vtable to a NiTMapBase vtable, calls base teardown, then frees the member at +0x10)
@@ -646,13 +602,9 @@ void NiTMapBase::Destruct_1402d15a0() {
 void NiTMapBase::Destruct_1402dc450() {
     SKD_FN(1402dc450);
     Struct_1402dc450_self* self = (Struct_1402dc450_self*)this;
-    try {
-        self->vtbl = NiTMapBase_Ptr_QUEUED_ATTACH_vftable;
-        NiTMapBase_RemoveAll_dcf20(self);
-        ((void (*)(const char* item /* src: GUESS (medium) */))crt_NiFree)(self->buckets);
-    } catch (...) {
-        throw;
-    }
+    self->vtbl = NiTMapBase_Ptr_QUEUED_ATTACH_vftable;
+    NiTMapBase_RemoveAll_dcf20(self);
+    ((void (*)(const char* item /* src: GUESS (medium) */))crt_NiFree)(self->buckets);
 }
 
 // sub_1406372b0  name: NiTMapBase::RemoveAll  // src: GUESS (confidence: high) (goes over all buckets, clears the values, deletes the items by the map's virtual functions and sets the count to 0; the map destructors call it)
@@ -685,13 +637,9 @@ void NiTMapBase::RemoveAll_1406372b0() {
 void NiTMapBase::Destruct_140ee8b70() {
     SKD_FN(140ee8b70);
     NiTStringTemplateMap* self /* src: GUESS (medium) */ = (NiTStringTemplateMap*)this;
-    try {
-        *(void**)self = NiTMapBase_NiTPointerAllocator_int64_char_Ptr_short_vftable;
-        ((long long (*)(void* self /* src: GUESS (medium) */))NiTMapBase_RemoveAll)(self);
-        ((void (*)(const char* member /* src: GUESS (low) */))crt_NiFree)((char*)self->ppkHashTable);
-    } catch (...) {
-        throw;
-    }
+    *(void**)self = NiTMapBase_NiTPointerAllocator_int64_char_Ptr_short_vftable;
+    ((long long (*)(void* self /* src: GUESS (medium) */))NiTMapBase_RemoveAll)(self);
+    ((void (*)(const char* member /* src: GUESS (low) */))crt_NiFree)((char*)self->ppkHashTable);
 }
 
 // sub_140ee8bb0  name: NiTMapBase::~NiTMapBase  // src: GUESS (confidence: medium) (sets the NiTMapBase vtable, calls base cleanup, then frees the member at +0x10)
@@ -699,40 +647,28 @@ void NiTMapBase::Destruct_140ee8b70() {
 void NiTMapBase::Destruct_140ee8bb0() {
     SKD_FN(140ee8bb0);
     NiTStringTemplateMap* self /* src: GUESS (high) */ = (NiTStringTemplateMap*)this;
-    try {
-        *(void**)self = NiTMapBase_NiTPointerAllocator_int64_char_Ptr_NiObject_Ptr_cdeclPtr_void_vftable;
-        ((void (*)(NiTStringTemplateMap* a))NiTMapBase_RemoveAll_e9d50)(self);
-        ((void (*)(const char* a))crt_NiFree)((char*)self->ppkHashTable);
-    } catch (...) {
-        throw;
-    }
+    *(void**)self = NiTMapBase_NiTPointerAllocator_int64_char_Ptr_NiObject_Ptr_cdeclPtr_void_vftable;
+    ((void (*)(NiTStringTemplateMap* a))NiTMapBase_RemoveAll_e9d50)(self);
+    ((void (*)(const char* a))crt_NiFree)((char*)self->ppkHashTable);
 }
 
 // sub_140ee8bf0  name: NiTMapBase::~NiTMapBase  // src: GUESS (confidence: medium) (sets vtable, calls base dtor sub_140ee9e00, then frees member at +0x10; NiTMapBase class is a guess)
 // sub_140ee8bf0: NiTMapBase-style dtor: set vtable, call base dtor, free member at +0x10.
 void NiTMapBase::Destruct_140ee8bf0() {
     SKD_FN(140ee8bf0);
-    try {
-        // Vtable pointer is the first qword; reset it before calling the base dtor.
-        *((void**)this) = NiTMapBase_NiTPointerAllocator_int64_NiObject_Ptr_int_vftable;
-        NiTMapBase_RemoveAll_e9e00(this);
-        ((void (*)(const char* a))crt_NiFree)((char*)((void**)this)[2]);
-    } catch (...) {
-        throw;
-    }
+    // Vtable pointer is the first qword; reset it before calling the base dtor.
+    *((void**)this) = NiTMapBase_NiTPointerAllocator_int64_NiObject_Ptr_int_vftable;
+    NiTMapBase_RemoveAll_e9e00(this);
+    ((void (*)(const char* a))crt_NiFree)((char*)((void**)this)[2]);
 }
 
 // sub_140f02950  name: NiTMapBase::~NiTMapBase  // src: GUESS (confidence: medium) (sets vtable pointer, calls base dtor, then releases member at +0x10)
 // NiTMapBase<DFALL<...>> destructor body: set vptr, base dtor, release member at +0x10
 void NiTMapBase::Destruct_140f02950() {
     SKD_FN(140f02950);
-    try {
-        *(void**)this = NiTMapBase_long_BSNiUpdateTracker_Ptr_vftable;
-        ((long long (*)(void* self /* src: GUESS (high) */))NiTMapBase_RemoveAll_02af0)(this);
-        ((void (*)(const char* member /* src: GUESS (low) */))crt_NiFree)(((Struct_140f02950_self*)this)->buckets);
-    } catch (...) {
-        throw;
-    }
+    *(void**)this = NiTMapBase_long_BSNiUpdateTracker_Ptr_vftable;
+    ((long long (*)(void* self /* src: GUESS (high) */))NiTMapBase_RemoveAll_02af0)(this);
+    ((void (*)(const char* member /* src: GUESS (low) */))crt_NiFree)(((Struct_140f02950_self*)this)->buckets);
 }
 
 // sub_140f7dd70  name: NiTMapBase::~NiTMapBase  // src: GUESS (confidence: medium) (installs NiTMapBase vtable, calls base teardown, then frees the bucket array at +0x10)
@@ -740,12 +676,8 @@ void NiTMapBase::Destruct_140f02950() {
 void NiTMapBase::Destruct_140f7dd70() {
     SKD_FN(140f7dd70);
     NiTStringTemplateMap* self /* src: GUESS (medium) */ = (NiTStringTemplateMap*)this;
-    try {
-        // Install the NiTMapBase vtable before the base teardown runs.
-        *(void**)self = NiTMapBase_NiTPointerAllocator_int64_char_Ptr_NiPointer_NiSequence_vftable;
-        ((long long (*)(void* map /* src: GUESS (medium) */))NiTMapBase_RemoveAll_7e130)(self);
-        ((void (*)(const char* bucketArray /* src: GUESS (medium) */))crt_NiFree)((char*)self->ppkHashTable);
-    } catch (...) {
-        throw;
-    }
+    // Install the NiTMapBase vtable before the base teardown runs.
+    *(void**)self = NiTMapBase_NiTPointerAllocator_int64_char_Ptr_NiPointer_NiSequence_vftable;
+    ((long long (*)(void* map /* src: GUESS (medium) */))NiTMapBase_RemoveAll_7e130)(self);
+    ((void (*)(const char* bucketArray /* src: GUESS (medium) */))crt_NiFree)((char*)self->ppkHashTable);
 }

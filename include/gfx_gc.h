@@ -47,10 +47,8 @@ struct Collector {               // GRefCountCollector
 static_assert(offsetof(Collector, firstFree) == 0x30 && offsetof(Collector, lastSeen) == 0x58 && offsetof(Collector, flags) == 0x60,
               "GRefCountCollector layout");
 
-// The collector looks at the object later.
-__forceinline void AddToList(Collector* collector, CollectedObject* object) {
-    if (object->countAndFlags & kIsInCollectorList)
-        return;
+// Puts an object that isn't in the collector's list yet behind the last one.
+__forceinline void LinkIntoList(Collector* collector, CollectedObject* object) {
     object->previous = collector->lastSeen->next->previous;
     object->next = collector->lastSeen->next;
     collector->lastSeen->next->previous = object;
@@ -59,10 +57,20 @@ __forceinline void AddToList(Collector* collector, CollectedObject* object) {
     object->countAndFlags |= kIsInCollectorList;
 }
 
+// The collector looks at the object later.
+__forceinline void AddToList(Collector* collector, CollectedObject* object) {
+    if (object->countAndFlags & kIsInCollectorList)
+        return;
+    LinkIntoList(collector, object);
+}
+
 // GRefCountBaseGC::MarkInCycleFunctor
 __forceinline void MarkInCycle(Collector* collector, CollectedObject* object) {
     --object->countAndFlags;
-    AddToList(collector, object);
+    // read again from memory and shifted down, as in the original
+    const unsigned flags = *(const volatile unsigned*)&object->countAndFlags;
+    if (!((unsigned char)(flags >> 27) & 1))
+        LinkIntoList(collector, object);
 }
 
 // GRefCountBaseGC::ScanInUseFunctor: the object is used after all, so it gets its reference back. One with a colour loses it, and moves to
@@ -72,8 +80,9 @@ __forceinline void MarkInUse(Collector* collector, CollectedObject* object) {
     ++object->countAndFlags;
     if (!(object->countAndFlags & kColourMask))
         return;
-    object->countAndFlags &= ~kColourMask;
-    if (!(object->countAndFlags & kIsInCollectorList))
+    const unsigned flags = object->countAndFlags & ~kColourMask;
+    object->countAndFlags = flags;
+    if (!((unsigned char)(flags >> 27) & 1))  // kIsInCollectorList; shifted down, as in the original
         return;
     object->previous->next = object->next;
     object->next->previous = object->previous;
@@ -130,6 +139,28 @@ __forceinline void MarkPrototypeInCycle(void* prototype, size_t baseSize, Collec
     for (size_t i = 0; i < count; ++i) {
         if (CollectedObject* interfacePrototype = part->interfaces->items[i])
             MarkInCycle(collector, interfacePrototype);
+    }
+}
+
+}  // namespace gfx
+
+extern "C" void GASObject_ForEachChild_GC_GRefCountBaseGC_323_ScanInUseFunctor(void* object, gfx::Collector* collector);  // 140d10210
+extern "C" void GASFunctionRefBase_ForEachChild_GC_15c20(void* functionRef, gfx::Collector* collector);                // 140d15c20
+
+namespace gfx {
+
+// The same with the ScanInUseFunctor.
+__forceinline void ScanPrototypeInUse(void* prototype, size_t baseSize, Collector* collector) {
+    GASObject_ForEachChild_GC_GRefCountBaseGC_323_ScanInUseFunctor(prototype, collector);
+    auto* part = (PrototypePart*)((char*)prototype + baseSize);
+    GASFunctionRefBase_ForEachChild_GC_15c20(part->constructor, collector);
+    GASFunctionRefBase_ForEachChild_GC_15c20(part->builtinConstructor, collector);
+    if (!part->interfaces)
+        return;
+    const size_t count = part->interfaces->count;
+    for (size_t i = 0; i < count; ++i) {
+        if (CollectedObject* interfacePrototype = part->interfaces->items[i])
+            MarkInUse(collector, interfacePrototype);
     }
 }
 

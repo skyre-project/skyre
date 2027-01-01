@@ -34,7 +34,7 @@ struct ExtraCell3D : public BSExtraData {
     NiNode* cellNode;                         // 10  NiPointer<NiNode>
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD ExtraCell3D* DeletingDtor(unsigned int freeFlags /* src: GUESS (low) */);       // sub_14017c430
+    __declspec(noinline) ExtraCell3D* DeletingDtor(unsigned int freeFlags /* src: GUESS (low) */);       // sub_14017c430
 };
 
 static_assert(sizeof(ExtraCell3D) == 0x18, "ExtraCell3D layout");

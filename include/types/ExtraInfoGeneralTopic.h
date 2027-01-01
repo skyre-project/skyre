@@ -34,7 +34,7 @@ struct ExtraInfoGeneralTopic : public BSExtraData {
     void* infoGen;                            // 10  Data*  // src: FNV_XBOX_PDB
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD ExtraInfoGeneralTopic* Construct();           // sub_1401817b0
+    __declspec(noinline) ExtraInfoGeneralTopic* Construct();           // sub_1401817b0
     SKD_METHOD void** Destruct();                       // sub_140181860
     SKD_METHOD ExtraInfoGeneralTopic* DeletingDtor(unsigned int freeSelf /* src: GUESS (medium) */);       // sub_14018f360
 };

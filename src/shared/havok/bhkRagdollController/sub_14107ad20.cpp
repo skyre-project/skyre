@@ -9,13 +9,9 @@ extern "C" unsigned int DAT_14325a844;
 
 extern "C" void sub_14107ad20(Opaque_14107ad20_payload* payload /* src: GUESS (low) */) noexcept {
     if (payload) {
-        try {
-            // per-thread allocator object lives at TLS slot + 0x58
-            void* tlsObj = *(void**)((char*)TlsGetValue(hkMemoryRouter_s_memoryRouter) + 0x58);  // src: GUESS (medium) TLS-owned object
-            // vtbl slot 0x10 (index 2) is the release call, size fixed at 0x10
-            (*(void (**)(void*, void*, int))(*(char**)tlsObj + 0x10))(tlsObj, payload, 0x10);
-        } catch (...) {
-            throw;
-        }
+        // per-thread allocator object lives at TLS slot + 0x58
+        void* tlsObj = *(void**)((char*)TlsGetValue(hkMemoryRouter_s_memoryRouter) + 0x58);  // src: GUESS (medium) TLS-owned object
+        // vtbl slot 0x10 (index 2) is the release call, size fixed at 0x10
+        (*(void (**)(void*, void*, int))(*(char**)tlsObj + 0x10))(tlsObj, payload, 0x10);
     }
 }

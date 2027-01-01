@@ -8,7 +8,7 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 #include <windows.h>
-#include "types/Struct_1407a9f20.h"
+#include "types/RefCountedArray.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -408,7 +408,7 @@ unsigned char BSNavmeshSearchFilters::CanCrossEdge(char* arTraversalData /* name
             break;
         }
     }
-    Struct_1407a9f20* mod = this->avoidNodeFilterAvoidNodes;  // src: GUESS (medium)
+    RefCountedArray* mod = this->avoidNodeFilterAvoidNodes;  // src: GUESS (medium)
     if (mod) {
         float f = SumAvoidanceShapeWeights((char*)mod, (const float*)&((Struct_1411ff100_arTraversalData*)arTraversalData)->positionX);  // src: GUESS (low)
         *arfInOutCost = (f + 1.0f) * *arfInOutCost;

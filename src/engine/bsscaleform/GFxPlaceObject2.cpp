@@ -6,14 +6,6 @@
 #include "types/Struct_140d5b7b0.h"
 #include "global_names.h"  // global names
 // sub_140d48340: reads the unaligned u16 at +9 (+8 more when the signed byte at +8 is negative)
-namespace {
-// Struct_140d48340_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d48340_self {
-    unsigned char _pad_0[0x8];
-    unsigned char pData[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of GFxPlaceObject2)
-};
-static_assert(sizeof(Struct_140d48340_self) == 0x10, "Struct_140d48340_self layout");
-}
 // sub_140d489a0: bits 0/1 of the byte at +8: both -> 2, only bit 0 -> 1, otherwise 0
 namespace {
 // Struct_140d489a0_self: the part of an object this function uses; src: SHAPE (a view, used as GFxPlaceObject2 by the code it comes from or goes to, field names from there)
@@ -73,7 +65,7 @@ extern "C" char DAT_141b580c4[];
 // sub_140d48340: reads the unaligned u16 at +9 (+8 more when the signed byte at +8 is negative)
 unsigned short GFxPlaceObject2::ReadVariableOffsetU16() {
     SKD_FN(140d48340);
-    Struct_140d48340_self* self /* src: GUESS (low) */ = (Struct_140d48340_self*)this;
+    GFxPlaceObject2* self /* src: GUESS (low) */ = (GFxPlaceObject2*)this;
     unsigned char* cursor = (unsigned char*)&self->pData;  // src: GUESS (medium) byte cursor at +8
     // Negative flag byte shifts the cursor forward by 8.
     cursor += ((long long)(char)*cursor >> 63) & 8;

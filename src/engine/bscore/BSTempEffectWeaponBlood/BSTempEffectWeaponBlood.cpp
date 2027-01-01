@@ -88,23 +88,19 @@ extern "C" float DAT_1420b2f98;
 // BSTempEffectWeaponBlood ctor: base init, set vtable, AddRef obj, register with global manager.
 BSTempEffectWeaponBlood* BSTempEffectWeaponBlood::Construct(float lifetime /* src: GUESS (medium) */, NiAVObject* weapon3D /* src: GUESS (medium) */) {
     SKD_FN(1404b5aa0);
-    try {
-        // base ctor takes the lifetime value
-        this->Construct_1404a9860(0, lifetime);
-        (*(void**)this) = BSTempEffectWeaponBlood_vftable;
-        this->weapon3D = weapon3D;
-        // AddRef the weapon node (refcount sits at +8 of the object)
-        if (weapon3D)
-            _InterlockedIncrement((volatile long*)&weapon3D->_refCount);
-        *(int*)&this->alphaThreshold = 0;
-        // set up the weapon node's flag record and fade alpha test
-        BSShaderUtil_EnableBloodDecalGeometry(this->weapon3D, 1);
-        ::BSShaderUtil_SetWeaponBloodAmount(this->weapon3D, 0.0f);
-        // register this with the global effect manager
-        ProcessLists_AddTempEffect(ProcessLists_pInstance, this);
-    } catch (...) {
-        throw;
-    }
+    // base ctor takes the lifetime value
+    this->Construct_1404a9860(0, lifetime);
+    (*(void**)this) = BSTempEffectWeaponBlood_vftable;
+    this->weapon3D = weapon3D;
+    // AddRef the weapon node (refcount sits at +8 of the object)
+    if (weapon3D)
+        _InterlockedIncrement((volatile long*)&weapon3D->_refCount);
+    *(int*)&this->alphaThreshold = 0;
+    // set up the weapon node's flag record and fade alpha test
+    BSShaderUtil_EnableBloodDecalGeometry(this->weapon3D, 1);
+    ::BSShaderUtil_SetWeaponBloodAmount(this->weapon3D, 0.0f);
+    // register this with the global effect manager
+    ProcessLists_AddTempEffect(ProcessLists_pInstance, this);
     return this;
 }
 

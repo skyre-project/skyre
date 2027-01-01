@@ -3,7 +3,7 @@
 #include "global_names.h"  // global names
 extern "C" char DAT_1417f8c68[];
 struct IAllocatorFunctor;
-extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
+extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg) throw(...);  // 140ce0a20
 
 namespace {
 struct AllocObj {
@@ -12,14 +12,10 @@ struct AllocObj {
 };
 }
 
-extern "C" unsigned sub_140854c50(unsigned* array /* src: GUESS (medium) */) {
-    try {
-        AllocObj allocFunctor;  // src: GUESS (medium)
-        allocFunctor.vt = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_1024_vftable;
-        allocFunctor.p = array;
-        unsigned capacity = *array & 0x7FFFFFFFu;  // src: GUESS (high)
-        return BSTArrayBase_AddUninitialized(array + 0x102, &allocFunctor, capacity, 8);
-    } catch (...) {
-        throw;
-    }
+extern "C" unsigned sub_140854c50(unsigned* array /* src: GUESS (medium) */) noexcept {
+    AllocObj allocFunctor;  // src: GUESS (medium)
+    allocFunctor.vt = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_1024_vftable;
+    allocFunctor.p = array;
+    unsigned capacity = *array & 0x7FFFFFFFu;  // src: GUESS (high)
+    return BSTArrayBase_AddUninitialized(array + 0x102, &allocFunctor, capacity, 8);
 }

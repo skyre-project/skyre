@@ -16,19 +16,15 @@ extern "C" float DAT_141b5be28;
 // sub_14098c910: ctor-like init; sets global to self (or 0 if self==-8), vtable, word@+0x18=0, calls sub_14031b7d0, returns self.
 UIBlurManager* UIBlurManager::Construct() {
     SKD_FN(14098c910);
-    try {
-        unsigned long long selfPlus8 = (unsigned long long)this + 8;  // src: GUESS (low) (offset-by-8 wrap check)
-        if (selfPlus8 == 0)
-            g_pUIBlurManager = 0;
-        else
-            g_pUIBlurManager = (void*)(selfPlus8 - 8);
-        *(void**)this = UIBlurManager_vftable;
-        this->blurCount = 0;
-        DefaultObjectsReadyEvent_RegisterSink(this);
-        return this;
-    } catch (...) {
-        throw;
-    }
+    unsigned long long selfPlus8 = (unsigned long long)this + 8;  // src: GUESS (low) (offset-by-8 wrap check)
+    if (selfPlus8 == 0)
+        g_pUIBlurManager = 0;
+    else
+        g_pUIBlurManager = (void*)(selfPlus8 - 8);
+    *(void**)this = UIBlurManager_vftable;
+    this->blurCount = 0;
+    DefaultObjectsReadyEvent_RegisterSink(this);
+    return this;
 }
 
 // sub_14098ca60  name: UIBlurManager::IncrementBlurCount  // src: COMMONLIB (CommonLibSSE-po3)

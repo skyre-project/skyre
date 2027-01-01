@@ -1,9 +1,9 @@
 // name: BSSystemFile::SetTime  // src: FO4_PDB (order: between 140ec0280 and 140ec0590; bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 148, here 153)
 // sub_140ec0370: opens a file-time scope via sub_140ebfd70, calls SetFileTime, maps a failure through GetLastError/sub_140ec4de0, and returns the masked status.
 #include <windows.h>
+#include "types/BSSystemFile.h"
 struct Opaque_140ec0370_owner;
 
-struct Struct_140ec01e0;
 extern "C" unsigned int* BSSystemFile_ctor_bfd70(void* self, const void* a2, void* a3, void* a4, bool flag, void* a6) throw(...);  // 140ebfd70
 extern "C" void BSSystemFile_dtor(void* self);  // 140ebfdc0
 extern "C" unsigned int BSTranslateFileError(int code) throw(...);  // 140ec4de0

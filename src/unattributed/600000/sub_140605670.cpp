@@ -1,6 +1,6 @@
 // name: DownloadAll::DownloadAll  // src: GUESS (confidence: medium) (clears the object, keeps it as the instance and sets empty callbacks)
 // sub_140605670: init global/object fields, construct member at +0xa8, call sub_140605bc0 with stack scratch; returns a1.
-#include "types/Struct_140605670.h"
+#include "types/DownloadAll.h"
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 
@@ -17,7 +17,7 @@ extern "C" char* BSTArrayHeapAllocator_ctor(void* a /* src: GUESS (low) */);  //
 extern "C" long long DownloadAll_SetCallbacks(void* a /* src: GUESS (low) */, void* b /* src: GUESS (low) */, void* c /* src: GUESS (low) */);  // 140605bc0
 extern "C" long long DAT_143220818;
 
-extern "C" Struct_140605670* sub_140605670(Struct_140605670* self /* src: GUESS (high) */) {
+extern "C" DownloadAll* sub_140605670(DownloadAll* self /* src: GUESS (high) */) {
     struct Frame {
         char scratchA[56];  // src: GUESS (medium) stack buffer passed to sub_140605bc0
         s64 fieldA;  // src: GUESS (low) zeroed before the call

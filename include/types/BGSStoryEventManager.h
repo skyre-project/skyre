@@ -30,7 +30,7 @@ struct BGSStoryEventManager {
     SKD_METHOD unsigned FindEntryIndex(unsigned idx /* src: GUESS (medium) */, int key /* src: GUESS (medium) */); // sub_140533280
     SKD_METHOD int ProcessEvents();                     // sub_1405336e0
     SKD_METHOD void SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */); // sub_1405337e0
-    SKD_METHOD long long Destruct();                    // sub_140533020
+    __declspec(noinline) long long Destruct();                    // sub_140533020
     SKD_METHOD unsigned GetEventIndex(unsigned long long key /* src: GUESS (medium) */); // sub_140533200
     SKD_METHOD void BuildDisplayStringForEvent(char* out /* src: GUESS (medium) */, unsigned int outSize /* src: GUESS (medium) */, long long tableArg /* src: GUESS (low) */); // sub_140533630
     SKD_METHOD void LoadGame(BGSLoadGameBuffer* buffer /* src: GUESS (medium) */);       // sub_140533880

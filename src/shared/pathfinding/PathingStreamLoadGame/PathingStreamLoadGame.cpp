@@ -10,6 +10,7 @@
 #include "global_names.h"  // global names
 #include <stddef.h>
 #include "types/NiRefObject.h"
+#include "creator_managers.h"
 
 namespace {
 // Struct_1407abe20_tlsBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -33,7 +34,6 @@ struct Struct_1407ac130_cache {
 static_assert(sizeof(Struct_1407ac130_cache) == 0x60, "Struct_1407ac130_cache layout");
 }
 extern "C" unsigned DAT_14324feb4;
-extern "C" int BSCRC32_GenerateCRC_e2240(unsigned* out, const char* s, int mode);  // 140ce2240
 extern "C" char sub_1407acbf0(PathingStreamLoadGame* self, void** outPtr);
 extern "C" void PathingDataMap_SetValue(void* cache, uint64_t* key, void** value);  // 1407acf60
 extern "C" unsigned int _tls_index;
@@ -119,18 +119,6 @@ struct Struct_1407acbf0_entry {
 static_assert(sizeof(Struct_1407acbf0_entry) == 0x18, "Struct_1407acbf0_entry layout");
 }
 extern "C" void BSCRC32_CRC_4Bytes(void* out, unsigned long long key);
-extern "C" int crt_atexit(void (*func)(void));
-extern "C" void crt_Init_thread_footer(void* guard);
-extern "C" void crt_Init_thread_header(void* guard);
-extern "C" void* crt_memset(void* dst, int val, unsigned long long n);
-extern "C" void sub_14178dd40(void);
-extern "C" int DAT_1431ee5a8;
-extern "C" long long DAT_1431edf8c;
-extern "C" int DAT_1431edf94;
-extern "C" void* DAT_1431edf98;
-extern "C" void* DAT_1431ee5a0;
-extern "C" char DAT_1431edf88[];
-extern "C" char DAT_1420b32b8[];
 namespace {
 // src: SHAPE (vtable of the entry object: slot 1 creates the resource)
 struct Struct_1407acbf0_factoryVtbl {
@@ -150,7 +138,7 @@ unsigned PathingStreamLoadGame::GetStreamId() {
     unsigned cachedId = PathingStreamLoadGame_GetClassType_icrc;  // src: GUESS (medium) (cached id, 0 until first lookup)
     if (!cachedId) {
         // First call: resolve the id by name and store it in the global cache.
-        BSCRC32_GenerateCRC_e2240(&PathingStreamLoadGame_GetClassType_icrc, "PathingStreamLoadGame", 0);
+        BSCRC32_GenerateCRC_e2240((int*)&PathingStreamLoadGame_GetClassType_icrc, "PathingStreamLoadGame", 0);
         return PathingStreamLoadGame_GetClassType_icrc;
     }
     return cachedId;  // src: GUESS (low)
@@ -521,7 +509,7 @@ PathingStreamLoadGame* PathingStreamLoadGame::DeletingDtor(unsigned int flags /*
 unsigned PathingStreamLoadGame::GetClassType() {
     SKD_FN(1407abb60);
     if (PathingStreamLoadGame_GetClassType_icrc == 0) {
-        BSCRC32_GenerateCRC_e2240(&PathingStreamLoadGame_GetClassType_icrc, str_PathingStreamLoadGame, 0);
+        BSCRC32_GenerateCRC_e2240((int*)&PathingStreamLoadGame_GetClassType_icrc, str_PathingStreamLoadGame, 0);
     }
     return PathingStreamLoadGame_GetClassType_icrc;
 }
@@ -536,30 +524,19 @@ char PathingStreamLoadGame::LookupPathingRef(NiRefObject** outPtr /* src: GUESS 
     if (key) {
         NiRefObject* result = 0;  // src: GUESS (medium)
         // lazy one-time table init, guarded per thread
-        if (AutoRegisterCombatPathingRequestGeneric_ctor_ee790_guard > *(int*)(((char**)__readgsqword(0x58))[(unsigned)g_tls_index] + 0x2a08)) {
-            crt_Init_thread_header(&AutoRegisterCombatPathingRequestGeneric_ctor_ee790_guard);
-            if (AutoRegisterCombatPathingRequestGeneric_ctor_ee790_guard == -1) {
-                crt_memset(AutoRegisterCombatPathingRequestGeneric_ctor_ee790_static_data_2, 0, 0x620);
-                AutoRegisterCombatPathingRequestGeneric_ctor_ee790_static_qword = 0;
-                AutoRegisterCombatPathingRequestGeneric_ctor_ee790_static_pScatterEntry = AutoRegisterCombatPathingRequestGeneric_ctor_ee790_static_data;
-                AutoRegisterCombatPathingRequestGeneric_ctor_ee790_static_int = 0;
-                AutoRegisterCombatPathingRequestGeneric_ctor_ee790_static_pScatterEntry_2 = 0;
-                crt_atexit(sub_14178dd40);
-                crt_Init_thread_footer(&AutoRegisterCombatPathingRequestGeneric_ctor_ee790_guard);
-            }
-        }
+        creator_managers::PathingRequests* pathingRequests = creator_managers::PathingRequests::GetSingleton();
         BSCRC32_CRC_4Bytes(&bucketHash, key);
-        if (AutoRegisterCombatPathingRequestGeneric_ctor_ee790_static_pScatterEntry_2) {
-            Struct_1407acbf0_entry* entry = (Struct_1407acbf0_entry*)((char*)AutoRegisterCombatPathingRequestGeneric_ctor_ee790_static_pScatterEntry_2 + 0x18 * (bucketHash & (unsigned)((int)AutoRegisterCombatPathingRequestGeneric_ctor_ee790_static_qword - 1)));  // src: GUESS (medium)
+        if (((void*)pathingRequests->creators.entries)) {
+            Struct_1407acbf0_entry* entry = (Struct_1407acbf0_entry*)((char*)((void*)pathingRequests->creators.entries) + 0x18 * (bucketHash & (unsigned)((int)(*(long long*)&pathingRequests->creators.capacity) - 1)));  // src: GUESS (medium)
             if (entry->next) {
                 while (entry->key != key) {
                     entry = (Struct_1407acbf0_entry*)entry->next;
-                    if ((char*)entry == (char*)AutoRegisterCombatPathingRequestGeneric_ctor_ee790_static_pScatterEntry)
+                    if ((char*)entry == (char*)((void*)pathingRequests->creators.sentinel))
                         goto LABEL_10;
                 }
                 void* obj = entry->factory;  // src: GUESS (medium)
                 if (obj)
-                    result = (NiRefObject*)(*(const Struct_1407acbf0_factoryVtbl**)obj)->unk08(obj, AutoRegisterCombatPathingRequestGeneric_ctor_ee790_static_pScatterEntry);
+                    result = (NiRefObject*)(*(const Struct_1407acbf0_factoryVtbl**)obj)->unk08(obj, ((void*)pathingRequests->creators.sentinel));
             }
         }
     LABEL_10: {

@@ -8,5 +8,5 @@
 
 struct CombatBehaviorTreeNodeObject;  // classhdr: method type
 struct CombatBehaviorChildSelector {
-    static SKD_METHOD CombatBehaviorTreeNodeObject* Create(); // sub_1408c5860
+    static __declspec(noinline) CombatBehaviorTreeNodeObject* Create(); // sub_1408c5860
 };

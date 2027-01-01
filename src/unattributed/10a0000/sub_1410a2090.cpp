@@ -10,10 +10,6 @@ extern "C" unsigned int DAT_14325a844;
 extern "C" void sub_1410a2090(Opaque_1410a2090_item* item /* src: GUESS (low) */) noexcept {
     if (!item)
         return;
-    try {
-        char* subsystem = *(char**)((char*)TlsGetValue(hkMemoryRouter_s_memoryRouter) + 0x58);  // src: GUESS (low) thread-local context slot 0x58
-        (*(void (**)(void*, void*, unsigned int))(*(char**)subsystem + 0x10))(subsystem, item, 0x420);
-    } catch (...) {
-        throw;
-    }
+    char* subsystem = *(char**)((char*)TlsGetValue(hkMemoryRouter_s_memoryRouter) + 0x58);  // src: GUESS (low) thread-local context slot 0x58
+    (*(void (**)(void*, void*, unsigned int))(*(char**)subsystem + 0x10))(subsystem, item, 0x420);
 }

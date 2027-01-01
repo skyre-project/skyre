@@ -1,6 +1,8 @@
 // name: RegisterStaticDestructor  // src: GUESS (confidence: medium) (CRT$XCU initialiser tail-calls atexit with sub_1417b1580 as the handler)
-// sub_1400e4670 -- .CRT$XCU static initialiser (generated from the retail bytes by boothost/geninit.py): sub_1415a7930(&sub_1417b1580) (tail call)
-extern "C" void sub_1417b1580();
-extern "C" void* crt_atexit(void*);  // 1415a7930
+#include "static_object.h"
 
-extern "C" void* sub_1400e4670() { return crt_atexit((void*)sub_1417b1580); }
+extern "C" void sub_1417b1580();
+
+extern "C" void sub_1400e4670() {
+    crt_atexit(sub_1417b1580);
+}

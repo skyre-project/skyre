@@ -115,7 +115,7 @@ struct BGSBodyPartData : public TESForm, public TESModel, public BGSPreloadable 
     SKD_METHOD void* GetBodyPart(unsigned idx);         // sub_14038b720
     SKD_METHOD __int64 QueueModelsImpl(__int64 ctx /* src: GUESS (low) */, unsigned int flags /* src: GUESS (low) */, QueuedFile* queueFileArg /* src: GUESS (low) */);  // sub_14038c210
     SKD_METHOD BGSBodyPartData* DeletingDtor(unsigned int freeSelf /* src: GUESS (high) */);       // sub_14038c590
-    SKD_METHOD void Destruct_140389de0();               // sub_140389de0
+    __declspec(noinline) void Destruct_140389de0();               // sub_140389de0
     SKD_METHOD void** Destruct_14038b1a0();             // sub_14038b1a0
     SKD_METHOD void ClearParts();                       // sub_14038b6b0
     SKD_METHOD long long LoadModelMesh();               // sub_14038b850

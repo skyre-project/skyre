@@ -118,7 +118,7 @@ struct TESTopic : public TESForm, public TESFullName {
     clib::BSFixedString formEditorID;         // 58  BSFixedString
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD TESTopic* Construct(char type /* name src: FO4_PDB */);           // sub_1403ed7e0
+    __declspec(noinline) TESTopic* Construct(char type /* name src: FO4_PDB */);           // sub_1403ed7e0
     SKD_METHOD void Destruct();                         // sub_1403ed880
     SKD_METHOD long long InitItemImpl_1403eddf0();      // sub_1403eddf0
     SKD_METHOD void ClearTopicInfos();                  // sub_1403ee170

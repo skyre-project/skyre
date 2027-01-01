@@ -18,21 +18,17 @@ extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
 extern "C" void sub_14141d760(Struct_14141d760_self* self) noexcept {
-    try {
-        if (((char*)self)[0x7f8]) {
-            void* p = self->entriesBegin;
-            if (p) {
-                if (g_bnet_ModDetails_dtor_pItem) {
-                    void* f = g_bnet_ModDetails_dtor_ptr;
-                    if (f) ((void (*)(void*))f)(p);
-                }
-                self->entriesBegin = 0;
-                self->entriesEnd = 0;
-                self->capacityEnd = 0;
+    if (((char*)self)[0x7f8]) {
+        void* p = self->entriesBegin;
+        if (p) {
+            if (g_bnet_ModDetails_dtor_pItem) {
+                void* f = g_bnet_ModDetails_dtor_ptr;
+                if (f) ((void (*)(void*))f)(p);
             }
-            ((char*)self)[0x7f8] = 0;
+            self->entriesBegin = 0;
+            self->entriesEnd = 0;
+            self->capacityEnd = 0;
         }
-    } catch (...) {
-        throw;
+        ((char*)self)[0x7f8] = 0;
     }
 }

@@ -16,15 +16,11 @@ static_assert(sizeof(Struct_1402f8500_a1) == 0x28, "Struct_1402f8500_a1 layout")
 extern "C" char DAT_1420bce08[];
 extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* buffer, unsigned int bytes);  // 140aa3c80
 
-extern "C" void sub_1402f8500(Struct_1402f8500_a1* self) {
+extern "C" void sub_1402f8500(Struct_1402f8500_a1* self) throw(...) {
     self->entryCount = 0;
     int unk24 = self->capacityAndFlags;
     if (unk24 >= 0) {
-        try {
-            ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(self->entries, (unsigned int)(8 * unk24));
-        } catch (...) {
-            throw;
-        }
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(self->entries, (unsigned int)(8 * unk24));
     }
     self->entries = 0;
     self->capacityAndFlags = 0x80000000;

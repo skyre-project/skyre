@@ -1,6 +1,7 @@
 // CombatPathT: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatPathT.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with CombatPathT.cpp.
+#include "static_name_hash.h"
 #include "types/CombatPathT.h"
 #include "types/BGSSaveGameBuffer.h"
 #include "types/CombatPath.h"
@@ -31,7 +32,6 @@ extern "C" int DAT_143254fd4;
 extern "C" int DAT_143254fd8;
 extern "C" char DAT_141954448[];
 extern "C" char DAT_1419549a8[];
-extern "C" unsigned BSCRC32_Hash(const char* s);  // 140854f50
 extern "C" unsigned GetCombatPathDestinationNoneID();  // 1408a7cc0
 extern "C" unsigned CombatPathingGoalPolicyRetreat_GetClassType();  // 140889a80
 extern "C" unsigned CombatNavmeshSearch_GetSearchPolicy();  // 140861130
@@ -259,31 +259,27 @@ void* CombatPathT::GetRequest_CombatPathRequestFlyingAttack() {
 // sub_1408eddc0: lazily resolves dword_143255910 (CombatPathingRequestMultiGoal id) per-TLS check, then returns v1[0x52] if vtbl+8 matches.
 int CombatPathT::GetMultiGoalPathingRequest() {
     SKD_FN(1408eddc0);
-    try {
-        // Vtable slot 0x28 yields the sub-object whose id is compared below.
-        unsigned* obj = (unsigned*)this->GetRequest();  // src: GUESS (low)
-        if (!obj)
-            return 0;
-        unsigned tlsSlot = g_tls_index;  // src: GUESS (medium)
-        ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[tlsSlot];  // src: GUESS (medium)
-        if (CombatPathUtilities_GetGoalIndex_guard > tlsBlock->initThreadEpoch) {
-            crt_Init_thread_header(&CombatPathUtilities_GetGoalIndex_guard);
-            if (CombatPathUtilities_GetGoalIndex_guard == -1) {
-                // Resolve the request id once; cache it in DAT_14325590c.
-                int resolvedId = 0;  // src: GUESS (medium)
-                BSCRC32_GenerateCRC_e2240((unsigned*)&resolvedId, "CombatPathingRequestMultiGoal", 0);
-                CombatPathUtilities_GetGoalIndex_static_int = resolvedId;
-                crt_Init_thread_footer(&CombatPathUtilities_GetGoalIndex_guard);
-            }
-        }
-        // Cached request id, compared against the object's type id.
-        int expectedId = CombatPathUtilities_GetGoalIndex_static_int;  // src: GUESS (medium)
-        if ((int)((BSPathingRequest*)obj)->GetType() == expectedId)
-            return obj[0x52];
+    // Vtable slot 0x28 yields the sub-object whose id is compared below.
+    unsigned* obj = (unsigned*)this->GetRequest();  // src: GUESS (low)
+    if (!obj)
         return 0;
-    } catch (...) {
-        throw;
+    unsigned tlsSlot = g_tls_index;  // src: GUESS (medium)
+    ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[tlsSlot];  // src: GUESS (medium)
+    if (CombatPathUtilities_GetGoalIndex_guard > tlsBlock->initThreadEpoch) {
+        crt_Init_thread_header(&CombatPathUtilities_GetGoalIndex_guard);
+        if (CombatPathUtilities_GetGoalIndex_guard == -1) {
+            // Resolve the request id once; cache it in DAT_14325590c.
+            int resolvedId = 0;  // src: GUESS (medium)
+            BSCRC32_GenerateCRC_e2240((unsigned*)&resolvedId, "CombatPathingRequestMultiGoal", 0);
+            CombatPathUtilities_GetGoalIndex_static_int = resolvedId;
+            crt_Init_thread_footer(&CombatPathUtilities_GetGoalIndex_guard);
+        }
     }
+    // Cached request id, compared against the object's type id.
+    int expectedId = CombatPathUtilities_GetGoalIndex_static_int;  // src: GUESS (medium)
+    if ((int)((BSPathingRequest*)obj)->GetType() == expectedId)
+        return obj[0x52];
+    return 0;
 }
 
 // sub_1408efbe0  name: CombatPathT::GetTypeHash  // src: GUESS (confidence: medium) (thread-safe cached hash mixing class-name string hash with nested hash and a second string hash)
@@ -295,21 +291,19 @@ int CombatPathT::GetTypeHash() {
     if (CombatPathT_GetTypeHash_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&CombatPathT_GetTypeHash_guard);
         if (CombatPathT_GetTypeHash_guard == -1) {
-            try {
-                // Inner guard: initialises the nested hash value DAT_143254fd4 once.
-                if (CombatPathT_GetTypeHash_guard_2 > _Init_thread_epoch) {
-                    crt_Init_thread_header(&CombatPathT_GetTypeHash_guard_2);
-                    if (CombatPathT_GetTypeHash_guard_2 == -1) {
-                        unsigned classNameHash = BSCRC32_Hash(str_CombatPathRequestHover);  // src: GUESS (medium)
-                        unsigned mixedHash = CombatPathingGoalPolicyRetreat_GetClassType() ^ classNameHash;  // src: GUESS (low)
-                        CombatPathT_GetTypeHash_static_int = mixedHash ^ CombatNavmeshSearch_GetSearchPolicy();
-                        crt_Init_thread_footer(&CombatPathT_GetTypeHash_guard_2);
-                    }
+            // Inner guard: initialises the nested hash value DAT_143254fd4 once.
+            if (CombatPathT_GetTypeHash_guard_2 > _Init_thread_epoch) {
+                crt_Init_thread_header(&CombatPathT_GetTypeHash_guard_2);
+                if (CombatPathT_GetTypeHash_guard_2 == -1) {
+                    unsigned classNameHash = BSCRC32_Hash(str_CombatPathRequestHover);  // src: GUESS (medium)
+                    unsigned mixedHash = CombatPathingGoalPolicyRetreat_GetClassType() ^ classNameHash;  // src: GUESS (low)
+                    CombatPathT_GetTypeHash_static_int = mixedHash ^ CombatNavmeshSearch_GetSearchPolicy();
+                    crt_Init_thread_footer(&CombatPathT_GetTypeHash_guard_2);
                 }
-                int nestedHash = CombatPathT_GetTypeHash_static_int;  // src: GUESS (medium)
-                unsigned hoverNameHash = BSCRC32_Hash(str_CombatPathT);  // src: GUESS (medium)
-                g_CombatPathT_GetObjectType_8ab70_int = nestedHash ^ GetCombatPathDestinationNoneID() ^ hoverNameHash;
-            } catch (...) { throw; }
+            }
+            int nestedHash = CombatPathT_GetTypeHash_static_int;  // src: GUESS (medium)
+            unsigned hoverNameHash = BSCRC32_Hash(str_CombatPathT);  // src: GUESS (medium)
+            g_CombatPathT_GetObjectType_8ab70_int = nestedHash ^ GetCombatPathDestinationNoneID() ^ hoverNameHash;
             crt_Init_thread_footer(&CombatPathT_GetTypeHash_guard);
         }
     }
@@ -347,63 +341,31 @@ unsigned CombatPathT::GetGenericRequestHash() {
 // static
 unsigned CombatPathT::GetDestinationLocationHash() {
     SKD_FN(1408f0830);
-    try {
-        // Per-thread block selected by the TLS index; the guard is compared against its slot at +0x2a08.
-        Struct_1408f0830_tls* tls = (Struct_1408f0830_tls*)*((char**)__readgsqword(0x58) + g_tls_index);  // src: GUESS (medium)
-        if (CombatPathT_GetDestinationLocationHash_guard <= tls->initThreadEpoch)
-            return CombatPathT_GetDestinationLocationHash_static_int;
-        ((void (*)(int* initGuard /* src: GUESS (medium) */))crt_Init_thread_header)(&CombatPathT_GetDestinationLocationHash_guard);
-        // Another thread already finished the init while we waited on the lock.
-        if (CombatPathT_GetDestinationLocationHash_guard != -1)
-            return CombatPathT_GetDestinationLocationHash_static_int;
-        CombatPathT_GetDestinationLocationHash_static_int = ((unsigned (*)(const char* str /* src: GUESS (medium) */))BSCRC32_Hash)(str_CombatPathDestinationLocation);
-        ((void (*)(int* initGuard /* src: GUESS (medium) */))crt_Init_thread_footer)(&CombatPathT_GetDestinationLocationHash_guard);
+    // Per-thread block selected by the TLS index; the guard is compared against its slot at +0x2a08.
+    Struct_1408f0830_tls* tls = (Struct_1408f0830_tls*)*((char**)__readgsqword(0x58) + g_tls_index);  // src: GUESS (medium)
+    if (CombatPathT_GetDestinationLocationHash_guard <= tls->initThreadEpoch)
         return CombatPathT_GetDestinationLocationHash_static_int;
-    } catch (...) {
-        throw;
-    }
+    ((void (*)(int* initGuard /* src: GUESS (medium) */))crt_Init_thread_header)(&CombatPathT_GetDestinationLocationHash_guard);
+    // Another thread already finished the init while we waited on the lock.
+    if (CombatPathT_GetDestinationLocationHash_guard != -1)
+        return CombatPathT_GetDestinationLocationHash_static_int;
+    CombatPathT_GetDestinationLocationHash_static_int = ((unsigned (*)(const char* str /* src: GUESS (medium) */))BSCRC32_Hash)(str_CombatPathDestinationLocation);
+    ((void (*)(int* initGuard /* src: GUESS (medium) */))crt_Init_thread_footer)(&CombatPathT_GetDestinationLocationHash_guard);
+    return CombatPathT_GetDestinationLocationHash_static_int;
 }
 
 // sub_1408f08b0  name: CombatPathT::ComputeCachedHash  // src: GUESS (confidence: medium) (lazily hashes the "CombatPathDestinationLocations" string once, caches it in DAT_1432559a0, and is c)
-// sub_1408f08b0: TLS-indexed lazy init of the "CombatPathDestinationLocations" id (guard DAT_1432559a4, value DAT_1432559a0).
 // static
 unsigned CombatPathT::ComputeCachedHash() {
     SKD_FN(1408f08b0);
-    try {
-        // Per-thread TLS block lookup; the guard is re-checked against the thread's slot value.
-        if (CombatPathT_ComputeCachedHash_guard > *(int*)((char*)((char**)__readgsqword(0x58))[(*(int*)&g_tls_index)] + 0x2a08)) {
-            crt_Init_thread_header(&CombatPathT_ComputeCachedHash_guard);
-            // Only the thread that wins the -1 sentinel computes and caches the id.
-            if (CombatPathT_ComputeCachedHash_guard == -1) {
-                CombatPathT_ComputeCachedHash_static_int = BSCRC32_Hash(str_CombatPathDestinationLocations);
-                crt_Init_thread_footer(&CombatPathT_ComputeCachedHash_guard);
-            }
-        }
-        return CombatPathT_ComputeCachedHash_static_int;
-    } catch (...) {
-        throw;
-    }
+    static const unsigned type = BSCRC32_Hash("CombatPathDestinationLocations");
+    return type;
 }
 
 // sub_1408f09b0  name: CombatPathT::GetStaticNameHash  // src: GUESS (confidence: medium) (TLS-guarded one-time init hashes a fixed string, caches result; caller GetNameHash fits)
-// sub_1408f09b0: TLS-guarded one-time init of CombatPathRequestFlight id; returns cached value.
 // static
 unsigned CombatPathT::GetStaticNameHash() {
     SKD_FN(1408f09b0);
-    try {
-        // Per-thread block indexed by a TLS slot; holds a per-thread generation counter at +0x2a08.
-        ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-        // Fast path: the cached value is valid for this thread's generation.
-        if (CombatPathT_GetStaticNameHash_guard <= tlsBlock->initThreadEpoch)
-            return CombatPathT_GetStaticNameHash_static_int;
-        ((void (*)(int* guard /* src: GUESS (low) */))crt_Init_thread_header)(&CombatPathT_GetStaticNameHash_guard);
-        // Another thread already finished initialisation.
-        if (CombatPathT_GetStaticNameHash_guard != -1)
-            return CombatPathT_GetStaticNameHash_static_int;
-        CombatPathT_GetStaticNameHash_static_int = ((unsigned (*)(const char* s /* src: GUESS (low) */))BSCRC32_Hash)(str_CombatPathRequestFlight);
-        ((void (*)(int* guard /* src: GUESS (low) */))crt_Init_thread_footer)(&CombatPathT_GetStaticNameHash_guard);
-        return CombatPathT_GetStaticNameHash_static_int;
-    } catch (...) {
-        throw;
-    }
+    static const unsigned type = BSCRC32_Hash("CombatPathRequestFlight");
+    return type;
 }

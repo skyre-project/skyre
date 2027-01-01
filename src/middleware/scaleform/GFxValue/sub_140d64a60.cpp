@@ -7,7 +7,7 @@
 #include "types/GFxLoadProcess.h"
 #include "types/GFxLoadStates.h"
 #include "types/GString__DataDesc.h"
-#include "types/Struct_140d271d0.h"
+#include "types/GFxStream.h"
 #include "types/Struct_140d654e0.h"
 #include "types/GMemoryHeap.h"
 #include "types/GFxMovieDataDef__LoadTaskData.h"
@@ -32,9 +32,9 @@ struct Struct_ResizeInline_ResizeInline {
 // GFxMovieDataDef::LoadTaskData in sub_140d64a60: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 
 extern "C" unsigned GFxStream_GetTagEndPosition(char* stream);  // 140d78120
-extern "C" void GFxStream_PopulateBuffer(Struct_140d271d0* stream, int need);  // 140d78540
+extern "C" void GFxStream_PopulateBuffer(GFxStream* stream, int need);  // 140d78540
 extern "C" void GFxStream_CloseTag(char* stream);  // 140d78090
-extern "C" unsigned GFxStream_OpenTag_782e0(Struct_140d271d0* stream, unsigned* out4);  // 140d782e0
+extern "C" unsigned GFxStream_OpenTag_782e0(GFxStream* stream, unsigned* out4);  // 140d782e0
 extern "C" void GFxLogBase_LogParse_634c0(char* stream, const char* fmt, ...);  // 140d634c0
 extern "C" void GFxLogBase_GFxStream_LogError(char* stream, const char* fmt, ...);  // 140d63480
 extern "C" void GArrayData_Resize_65620(Struct_140d654e0* arr, unsigned long long n);  // 140d65620
@@ -62,7 +62,7 @@ __forceinline void ReleaseStr(unsigned long long p) {
 }
 
 __forceinline unsigned long long Tell(char* s) {
-    return (unsigned)(*(unsigned*)&((Struct_140d271d0*)s)->bufferPosition + *(unsigned*)&((Struct_140d271d0*)s)->filePosition - *(unsigned*)&((Struct_140d271d0*)s)->bufferedSize);
+    return (unsigned)(*(unsigned*)&((GFxStream*)s)->Pos + *(unsigned*)&((GFxStream*)s)->FilePos - *(unsigned*)&((GFxStream*)s)->DataSize);
 }
 
 // inlined array Resize(n) for 16-byte elements
@@ -93,24 +93,24 @@ set:
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140d64a60(unsigned* spriteDef /* src: GUESS (medium) */, GFxLoadProcess* loader /* src: GUESS (medium) */, unsigned short* characterId /* src: GUESS (medium) */) {
-    Struct_140d271d0* s = (Struct_140d271d0*)loader->pAltStream;
+    GFxStream* s = (GFxStream*)loader->pAltStream;
     if (!s)
-        s = (Struct_140d271d0*)&loader->ProcessInfo.Stream;
+        s = (GFxStream*)&loader->ProcessInfo.Stream;
     unsigned end = GFxStream_GetTagEndPosition((char*)s);
     loader->LoadState = 1;
     loader->pTimelineDef = (GFxTimelineIODef*)spriteDef;
-    unsigned pos = s->bufferPosition;
-    int avail = s->bufferedSize - (int)pos;
-    s->unusedBitCount = 0;
+    unsigned pos = s->Pos;
+    int avail = s->DataSize - (int)pos;
+    s->UnusedBits = 0;
     if (avail < 2) {
         GFxStream_PopulateBuffer(s, 2);
-        pos = s->bufferPosition;
+        pos = s->Pos;
     }
-    unsigned char* buf = (unsigned char*)s->buffer;
+    unsigned char* buf = (unsigned char*)s->pBuffer;
     unsigned lo = buf[pos];
     unsigned hi = buf[pos + 1];
     unsigned frames = lo | (hi << 8);
-    s->bufferPosition = pos + 2;
+    s->Pos = pos + 2;
     spriteDef[0xC] = frames;
     if (frames < 1) {
         spriteDef[0xC] = 1;

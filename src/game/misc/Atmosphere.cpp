@@ -183,44 +183,40 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 // Atmosphere ctor: base ctor, vftable, zero and release four refcounted members at +0x10..+0x28, set flag at +0x30.
 Atmosphere* Atmosphere::Construct() {
     SKD_FN(14040b4f0);
-    try {
-        this->SkyObject::Construct();
-        (*(void**)this) = Atmosphere_vftable;
+    this->SkyObject::Construct();
+    (*(void**)this) = Atmosphere_vftable;
+    this->atmosphere = nullptr;
+    this->fog = nullptr;
+    this->skyQuadNode = nullptr;
+    this->skyQuad = nullptr;
+    long minusOne = -1;  // src: GUESS (high)
+    // Release each refcounted member: clear the slot, then drop one reference.
+    BSTriShape* atmosphereRef = this->atmosphere;  // src: GUESS (medium)
+    if (atmosphereRef) {
         this->atmosphere = nullptr;
-        this->fog = nullptr;
-        this->skyQuadNode = nullptr;
-        this->skyQuad = nullptr;
-        long minusOne = -1;  // src: GUESS (high)
-        // Release each refcounted member: clear the slot, then drop one reference.
-        BSTriShape* atmosphereRef = this->atmosphere;  // src: GUESS (medium)
-        if (atmosphereRef) {
-            this->atmosphere = nullptr;
-            if (_InterlockedExchangeAdd((volatile long*)atmosphereRef + 2, minusOne) == 1)
-                atmosphereRef->DeleteThis();
-        }
-        BSTriShape* skyQuadRef = this->skyQuad;  // src: GUESS (medium)
-        if (skyQuadRef) {
-            this->skyQuad = nullptr;
-            if (_InterlockedExchangeAdd((volatile long*)skyQuadRef + 2, minusOne) == 1)
-                skyQuadRef->DeleteThis();
-        }
-        NiNode* skyQuadNodeRef = this->skyQuadNode;  // src: GUESS (medium)
-        if (skyQuadNodeRef) {
-            this->skyQuadNode = nullptr;
-            if (_InterlockedExchangeAdd((volatile long*)skyQuadNodeRef + 2, minusOne) == 1)
-                skyQuadNodeRef->DeleteThis();
-        }
-        BSFogProperty* fogRef = this->fog;  // src: GUESS (medium)
-        if (fogRef) {
-            this->fog = nullptr;
-            if (_InterlockedExchangeAdd((volatile long*)fogRef + 2, minusOne) == 1)
-                fogRef->DeleteThis();
-        }
-        this->updateFogDistance = true;
-        return this;
-    } catch (...) {
-        throw;
+        if (_InterlockedExchangeAdd((volatile long*)atmosphereRef + 2, minusOne) == 1)
+            atmosphereRef->DeleteThis();
     }
+    BSTriShape* skyQuadRef = this->skyQuad;  // src: GUESS (medium)
+    if (skyQuadRef) {
+        this->skyQuad = nullptr;
+        if (_InterlockedExchangeAdd((volatile long*)skyQuadRef + 2, minusOne) == 1)
+            skyQuadRef->DeleteThis();
+    }
+    NiNode* skyQuadNodeRef = this->skyQuadNode;  // src: GUESS (medium)
+    if (skyQuadNodeRef) {
+        this->skyQuadNode = nullptr;
+        if (_InterlockedExchangeAdd((volatile long*)skyQuadNodeRef + 2, minusOne) == 1)
+            skyQuadNodeRef->DeleteThis();
+    }
+    BSFogProperty* fogRef = this->fog;  // src: GUESS (medium)
+    if (fogRef) {
+        this->fog = nullptr;
+        if (_InterlockedExchangeAdd((volatile long*)fogRef + 2, minusOne) == 1)
+            fogRef->DeleteThis();
+    }
+    this->updateFogDistance = true;
+    return this;
 }
 
 // sub_14040b5d0  name: Atmosphere::~Atmosphere  // src: FO4_PDB (order: between 14040b4f0 and 14040b950; bytes partly alike, no other candidate close, 2 direct neighbours paired; FO4 size 237, here 306)

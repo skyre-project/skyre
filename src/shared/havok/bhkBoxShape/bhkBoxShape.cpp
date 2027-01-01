@@ -144,14 +144,10 @@ bhkBoxShape* bhkBoxShape::DeletingDtor(unsigned int flag) {
 // sub_1410891e0  name: bhkBoxShape::~bhkBoxShape  // src: LE_MAP (??1bhkBoxShape@@UAE@XZ, matched by the vtables it references: bhkBoxShape)
 void* bhkBoxShape::Destruct() {
     SKD_FN(1410891e0);
-    try {
-        (*(void**)this) = bhkBoxShape_vftable;
-        this->bhkSerializable::Kill();
-        --bhkBoxShape_iCount;
-        return bhkConvexShape_dtor_83bd0(this);
-    } catch (...) {
-        throw;
-    }
+    (*(void**)this) = bhkBoxShape_vftable;
+    this->bhkSerializable::Kill();
+    --bhkBoxShape_iCount;
+    return bhkConvexShape_dtor_83bd0(this);
 }
 
 // sub_1410892c0  name: bhkBoxShape::CreateClone  // src: LE_MAP (by vtable slot, confidence: high: slot 0x17 of NiObject; 214 of 214 other sourced functions in this slot have the name)

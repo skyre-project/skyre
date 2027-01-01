@@ -12,7 +12,7 @@ extern "C" void* sub_1414040e0(void* self, char* first, char* last, char* dst);
 extern "C" void* sub_141404140(void* self, char* first, char* last, char* dst);
 extern "C" __declspec(noreturn) void std_vector_Xlen_041c0();
 
-extern "C" char* sub_1413f4d10(char** items /* src: GUESS (medium) */, char* place /* src: GUESS (medium) */) {
+extern "C" char* sub_1413f4d10(char** items /* src: GUESS (medium) */, char* place /* src: GUESS (medium) */) throw(...) {
     char* old_begin = items[0];
     ptrdiff_t idx = (place - old_begin) / 0x68;
     ptrdiff_t old_size = (items[1] - old_begin) / 0x68;
@@ -34,32 +34,28 @@ extern "C" char* sub_1413f4d10(char** items /* src: GUESS (medium) */, char* pla
     char* new_vec = (char*)g_bnet_ModDetails_dtor_pItem(cap_bytes);
     size_t off_bytes = (size_t)idx * 0x68;
 
-    try {
-        uint64_t* elem = (uint64_t*)(new_vec + off_bytes);
-        elem[0] = 0;
-        elem[1] = 0;
-        elem[2] = 0;
-        elem[3] = 0;
-        elem[4] = 0;
-        elem[5] = 0;
-        elem[6] = 0;
-        elem[7] = 0;
-        elem[8] = 0;
-        elem[9] = 0;
-        elem[10] = 0;
-        elem[11] = 0;
-        elem[12] = 0;
+    uint64_t* elem = (uint64_t*)(new_vec + off_bytes);
+    elem[0] = 0;
+    elem[1] = 0;
+    elem[2] = 0;
+    elem[3] = 0;
+    elem[4] = 0;
+    elem[5] = 0;
+    elem[6] = 0;
+    elem[7] = 0;
+    elem[8] = 0;
+    elem[9] = 0;
+    elem[10] = 0;
+    elem[11] = 0;
+    elem[12] = 0;
 
-        char* old_end = items[1];
-        char* cur_begin = items[0];
-        if (place == old_end) {
-            sub_141404140(items, cur_begin, old_end, new_vec);
-        } else {
-            sub_1414040e0(items, cur_begin, place, new_vec);
-            sub_1414040e0(items, place, items[1], new_vec + off_bytes + 0x68);
-        }
-    } catch (...) {
-        throw;
+    char* old_end = items[1];
+    char* cur_begin = items[0];
+    if (place == old_end) {
+        sub_141404140(items, cur_begin, old_end, new_vec);
+    } else {
+        sub_1414040e0(items, cur_begin, place, new_vec);
+        sub_1414040e0(items, place, items[1], new_vec + off_bytes + 0x68);
     }
 
     if (items[0] && g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)

@@ -36,7 +36,7 @@ static_assert(sizeof(Struct_1406606a0_head) == 0x10, "Struct_1406606a0_head layo
 }
 
 
-extern "C" void sub_1406606a0(Struct_1406606a0_list_slot* list_slot /* src: GUESS (medium) */) {
+extern "C" void sub_1406606a0(Struct_1406606a0_list_slot* list_slot /* src: GUESS (medium) */) throw(...) {
     Struct_1406606a0_head* head = (Struct_1406606a0_head*)list_slot->head;  // src: GUESS (medium)
     if (head) {
         void** cur = (void**)head->next;  // src: GUESS (medium)
@@ -45,9 +45,7 @@ extern "C" void sub_1406606a0(Struct_1406606a0_list_slot* list_slot /* src: GUES
             // walk the ring, freeing each node; the head slot is re-read every pass
             do {
                 next = (void**)*cur;
-                try {
-                    MemoryManager::Instance().Deallocate(cur, false);
-                } catch (...) { throw; }
+                MemoryManager::Instance().Deallocate(cur, false);
                 cur = next;
                 head = (Struct_1406606a0_head*)list_slot->head;
             } while (next != (void**)list_slot->head);
@@ -56,9 +54,7 @@ extern "C" void sub_1406606a0(Struct_1406606a0_list_slot* list_slot /* src: GUES
         *(void**)list_slot->head = list_slot->head;
         Struct_1406606a0_last* last = list_slot->head;  // src: GUESS (medium)
         if (last) {
-            try {
-                MemoryManager::Instance().Deallocate(last, false);
-            } catch (...) { throw; }
+            MemoryManager::Instance().Deallocate(last, false);
             list_slot->head = 0;
         }
     }

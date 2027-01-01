@@ -1,7 +1,7 @@
 // hkMemoryResourceHandle: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/hkMemoryResourceHandle.h
 #include "types/HavokError.h"
-#include "types/Struct_140aaf000.h"
+#include "types/hkOstream.h"
 #include "types/hkClass.h"
 #include "types/hkClassMember.h"
 #include "types/hkMemoryResourceHandle.h"
@@ -80,7 +80,7 @@ void hkMemoryResourceHandle::getExternalLinks_140b32e80(void* a2__p) {
                     goto not_found;
                 if (mem->type != 0x19) {
                     hkErrStream_ctor(stream, assertBuf, 0x200);
-                    Struct_140aaf000* s = (Struct_140aaf000*)hkOstream_write_char_const((char*)stream, "Member is not of type struct : ");  // src: GUESS (confidence: low) (read off the code: s -> Struct_140aaf000)
+                    hkOstream* s = (hkOstream*)hkOstream_write_char_const((char*)stream, "Member is not of type struct : ");  // src: GUESS (confidence: low) (read off the code: s -> hkOstream)
                     hkOstream_write_char_const((char*)s, token);
                     ((HavokError*)hkSingleton_hkError_s_instance)->message(1, 0xF032EDFEu, assertBuf, "ResourceDatabase\\hkResourceHandle.cpp", 0x80);
                     hkOstream_dtor_aeed0(stream);

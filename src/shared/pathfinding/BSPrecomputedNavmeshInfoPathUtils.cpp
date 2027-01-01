@@ -3,7 +3,7 @@
 #include "types/BSPrecomputedNavmeshInfoPathUtils.h"
 #include "polymorphic_object.h"
 #include "placeholder_slots.h"
-#include "types/Struct_14036d610.h"
+#include "types/BSScrapNavmeshInfoPath.h"
 #include <intrin.h>
 #include "skd_ints.h"
 #include "global_names.h"  // global names
@@ -112,7 +112,7 @@ extern "C" void BSScrapNavmeshInfoPath_dtor(void* self);  // 14036d610
 namespace {
 // reserve one slot in the scrap array at `arr` with a stack allocator functor {vtbl, arr}
 inline unsigned reserve(char* arrArg /* src: GUESS (medium) */) {
-    Struct_14036d610* arr = (Struct_14036d610*)arrArg;
+    BSScrapNavmeshInfoPath* arr = (BSScrapNavmeshInfoPath*)arrArg;
     void* f[2];
     f[0] = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     f[1] = arr;
@@ -156,7 +156,7 @@ inline unsigned slot(char* blk) {
     Functor_1411f1580 f;
     f.vt = vtbl_1417efb40;
     f.owner = blk;
-    return BSTArrayBase_AddUninitialized(&((Struct_14036d610*)blk)->navmeshInfoCount, &f, ((Struct_14036d610*)blk)->navmeshInfoCapacity, 8);
+    return BSTArrayBase_AddUninitialized(&((BSScrapNavmeshInfoPath*)blk)->navmeshInfoCount, &f, ((BSScrapNavmeshInfoPath*)blk)->navmeshInfoCapacity, 8);
 }
 inline void addRef(u64 p) {
     if (p)
@@ -172,7 +172,7 @@ inline void addRef(u64 p) {
 // clones each object of a1's second array (+0x28, count +0x38) through its vfunc 0x78 into a2's second array
 // (+0x20..). Stops and returns false at the first element whose clone fails; true otherwise.
 // static
-bool BSPrecomputedNavmeshInfoPathUtils::ReversePath(Struct_14036d610* self /* src: GUESS (medium) */, Struct_14036d610* dstObj /* src: GUESS (medium) */) {
+bool BSPrecomputedNavmeshInfoPathUtils::ReversePath(BSScrapNavmeshInfoPath* self /* src: GUESS (medium) */, BSScrapNavmeshInfoPath* dstObj /* src: GUESS (medium) */) {
     SKD_FN(1411f1030);
     bool ok = true;  // src: GUESS (medium) -- result flag, false after a failed clone
     if (dstObj->navmeshInfos) dstObj->navmeshInfoCount = 0;
@@ -252,9 +252,9 @@ struct Struct_1411f12b0_pathNodes_a {
 // a1's two parallel arrays, and append the remaining nodes (and ref-counted payloads) to a3's two scrap arrays.
 // Scrap array layout: {allocator +0, data +8, capacity +0x10, size +0x18}; a3 holds two, at +0 and +0x20.
 // static
-bool BSPrecomputedNavmeshInfoPathUtils::MergePaths(Struct_14036d610* src /* src: GUESS (low) */, Struct_14036d610* pathSrc /* src: GUESS (low) */, Struct_14036d610* out /* src: GUESS (low) */) {
+bool BSPrecomputedNavmeshInfoPathUtils::MergePaths(BSScrapNavmeshInfoPath* src /* src: GUESS (low) */, BSScrapNavmeshInfoPath* pathSrc /* src: GUESS (low) */, BSScrapNavmeshInfoPath* out /* src: GUESS (low) */) {
     SKD_FN(1411f12b0);
-    Struct_14036d610 path;  // src: GUESS (medium) built path object, passed to sub_1411f1030 [retyped path -> Struct_14036d610: GUESS (confidence: low), read off the code]
+    BSScrapNavmeshInfoPath path;  // src: GUESS (medium) built path object, passed to sub_1411f1030 [retyped path -> BSScrapNavmeshInfoPath: GUESS (confidence: low), read off the code]
     BSScrapNavmeshInfoPath_ctor(&path);
     bool built = BSPrecomputedNavmeshInfoPathUtils_ReversePath(pathSrc, &path);  // src: GUESS (medium) return value is the success flag
     if (built) {
@@ -329,7 +329,7 @@ bool BSPrecomputedNavmeshInfoPathUtils::MergePaths(Struct_14036d610* src /* src:
 // temporary list, then appends the non-overlapping parts (pointer array at +8, ref-counted array at +0x28) to the
 // output object a4.  Returns the sub_1411f1030 result.
 // static
-bool BSPrecomputedNavmeshInfoPathUtils::MergePaths_1411f1580(Struct_14036d610* listA /* src: GUESS (low) */, u64* listB /* src: GUESS (low) */, Struct_14036d610* srcList /* src: GUESS (low) */, Struct_14036d610* out /* src: GUESS (low) */) {
+bool BSPrecomputedNavmeshInfoPathUtils::MergePaths_1411f1580(BSScrapNavmeshInfoPath* listA /* src: GUESS (low) */, u64* listB /* src: GUESS (low) */, BSScrapNavmeshInfoPath* srcList /* src: GUESS (low) */, BSScrapNavmeshInfoPath* out /* src: GUESS (low) */) {
     SKD_FN(1411f1580);
     alignas(8) char scrap[0x40];  // src: GUESS (medium)
     BSScrapNavmeshInfoPath_ctor(scrap);
@@ -376,7 +376,7 @@ bool BSPrecomputedNavmeshInfoPathUtils::MergePaths_1411f1580(Struct_14036d610* l
                 if (s != 0xFFFFFFFFu)
                     ((u64*)*(char**)&out->navmeshInfos)[s] = *(u64*)((char*)src1 + off);
                 char* src2 = (char*)listA->portals;  // src: GUESS (low)
-                s = slot((char*)out + offsetof(Struct_14036d610, portalArray));
+                s = slot((char*)out + offsetof(BSScrapNavmeshInfoPath, portalArray));
                 if (s != 0xFFFFFFFFu) {
                     ((u64*)*(char**)&out->portals)[s] = *(u64*)(src2 + off);
                     addRef(*(u64*)(src2 + off));
@@ -406,7 +406,7 @@ bool BSPrecomputedNavmeshInfoPathUtils::MergePaths_1411f1580(Struct_14036d610* l
                 if (s != 0xFFFFFFFFu)
                     ((u64*)*(char**)&out->navmeshInfos)[s] = *(u64*)(src1 + off);
                 char* src2 = ((Struct_1411f1580_scrap*)scrap)->infoHolders;  // src: GUESS (low)
-                s = slot((char*)out + offsetof(Struct_14036d610, portalArray));
+                s = slot((char*)out + offsetof(BSScrapNavmeshInfoPath, portalArray));
                 if (s != 0xFFFFFFFFu) {
                     ((u64*)*(char**)&out->portals)[s] = *(u64*)(src2 + off);
                     addRef(*(u64*)(src2 + off));

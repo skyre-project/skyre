@@ -172,17 +172,13 @@ char** BSFixedString::Construct_14034c4c0(const char* str /* src: GUESS (high) *
 // static
 void* BSFixedString::QEmptyString() {
     SKD_FN(140cdb420);
-    try {
-        if (PathFollowerStatePlayIdle_LoadGame_guard <= _Init_thread_epoch)
-            return PathFollowerStatePlayIdle_LoadGame_static_BSFixedString;
-        ((void (*)(int* guard))crt_Init_thread_header)(&PathFollowerStatePlayIdle_LoadGame_guard);
-        if (PathFollowerStatePlayIdle_LoadGame_guard != -1)
-            return PathFollowerStatePlayIdle_LoadGame_static_BSFixedString;
-        ((void (*)(void* self, const char* str))BSFixedString_ctor_b0f90)(PathFollowerStatePlayIdle_LoadGame_static_BSFixedString, str_Empty_19);
-        ((int (*)(void (*func)(void)))crt_atexit)(AtExitDestroy_BSFixedStringCS_Static);
-        ((void (*)(int* guard))crt_Init_thread_footer)(&PathFollowerStatePlayIdle_LoadGame_guard);
+    if (PathFollowerStatePlayIdle_LoadGame_guard <= _Init_thread_epoch)
         return PathFollowerStatePlayIdle_LoadGame_static_BSFixedString;
-    } catch (...) {
-        throw;
-    }
+    ((void (*)(int* guard))crt_Init_thread_header)(&PathFollowerStatePlayIdle_LoadGame_guard);
+    if (PathFollowerStatePlayIdle_LoadGame_guard != -1)
+        return PathFollowerStatePlayIdle_LoadGame_static_BSFixedString;
+    ((void (*)(void* self, const char* str))BSFixedString_ctor_b0f90)(PathFollowerStatePlayIdle_LoadGame_static_BSFixedString, str_Empty_19);
+    ((int (*)(void (*func)(void)))crt_atexit)(AtExitDestroy_BSFixedStringCS_Static);
+    ((void (*)(int* guard))crt_Init_thread_footer)(&PathFollowerStatePlayIdle_LoadGame_guard);
+    return PathFollowerStatePlayIdle_LoadGame_static_BSFixedString;
 }

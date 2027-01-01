@@ -30,7 +30,7 @@ struct BSResourceRecord {
     void* buffer;                             // 48  // src: GUESS (confidence: medium) +0x48 (old: unk48)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void Destruct_140ed0310();               // sub_140ed0310
+    __declspec(noinline) void Destruct_140ed0310();               // sub_140ed0310
 };
 
 static_assert(sizeof(BSResourceRecord) == 0x50, "BSResourceRecord layout");

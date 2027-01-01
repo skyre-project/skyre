@@ -40,7 +40,7 @@ static_assert(sizeof(BSLightingShaderMaterialParallax_vtbl) == 0x70, "BSLighting
 struct BSLightingShaderMaterialParallax : public BSLightingShaderMaterialBase {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~BSLightingShaderMaterialParallax(); // slot 000
-    virtual SKD_METHOD void* Create() override;         // slot 001  sub_141525dc0
+    virtual __declspec(noinline) void* Create() override;         // slot 001  sub_141525dc0
     virtual void CopyMembers(BSShaderMaterial* other) override; // slot 002  retail: sub_141525e50
     virtual SKD_METHOD unsigned ComputeCRC32(int flags /* src: GUESS (low) */) override; // slot 004  sub_141525ec0
     virtual uint32_t GetFeature() override;             // slot 006  retail: sub_141526160

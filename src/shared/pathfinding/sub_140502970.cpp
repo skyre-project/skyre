@@ -4,10 +4,6 @@
 struct BSPathingRequest;
 extern "C" void sub_1404ee980(BSPathingRequest* unused, void* o);
 
-extern "C" void sub_140502970(BSPathingRequest* self /* src: GUESS (low) */) {
-    try {
-        sub_1404ee980(self, *(long long**)self);
-    } catch (...) {
-        throw;
-    }
+extern "C" void sub_140502970(BSPathingRequest* self /* src: GUESS (low) */) throw(...) {
+    sub_1404ee980(self, *(long long**)self);
 }

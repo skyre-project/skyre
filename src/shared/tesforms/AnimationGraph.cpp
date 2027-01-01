@@ -42,10 +42,8 @@ char AnimationGraph::ProcessEvent(BGSActionData* event /* src: GUESS (medium) */
             if (Papyrus_ObjectReference_Say_guard > _Init_thread_epoch) {
                 crt_Init_thread_header(&Papyrus_ObjectReference_Say_guard);
                 if (Papyrus_ObjectReference_Say_guard == -1) {
-                    try {
-                        BGSDefaultObjectManager_ctor(g_BGSDefaultObjectManager);
-                        crt_atexit(dtor_14173c080);
-                    } catch (...) { throw; }
+                    BGSDefaultObjectManager_ctor(g_BGSDefaultObjectManager);
+                    crt_atexit(dtor_14173c080);
                     crt_Init_thread_footer(&Papyrus_ObjectReference_Say_guard);
                 }
             }
@@ -56,10 +54,8 @@ char AnimationGraph::ProcessEvent(BGSActionData* event /* src: GUESS (medium) */
                 if (StatsMenu_InitSkills_guard > _Init_thread_epoch) {
                     crt_Init_thread_header(&StatsMenu_InitSkills_guard);
                     if (StatsMenu_InitSkills_guard == -1) {
-                        try {
-                            FixedStrings_ctor(g_FixedStrings);
-                            crt_atexit(dtor_14173cf60);
-                        } catch (...) { throw; }
+                        FixedStrings_ctor(g_FixedStrings);
+                        crt_atexit(dtor_14173cf60);
                         crt_Init_thread_footer(&StatsMenu_InitSkills_guard);
                     }
                 }

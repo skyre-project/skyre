@@ -9,13 +9,13 @@
 #include "skd_ints.h"
 
 struct CombatPathT;  // classhdr: method type
-struct Struct_1408dc9d0;  // classhdr: method type
+struct BSPathingRequest;
 struct CombatPath;  // classhdr: method type
 struct Struct_1408dd390;  // classhdr: method type
 struct CombatPathManager {
     SKD_METHOD char* Construct_1408dc950();             // sub_1408dc950
     SKD_METHOD long long Destruct_1408dc9a0();          // sub_1408dc9a0
-    SKD_METHOD unsigned char QueueRequest(CombatPathT* payload /* src: GUESS (low) */, Struct_1408dc9d0* keyPtr /* src: GUESS (medium) */); // sub_1408dc9d0
+    SKD_METHOD unsigned char QueueRequest(CombatPathT* payload /* src: GUESS (low) */, BSPathingRequest** keyPtr /* src: GUESS (medium) */); // sub_1408dc9d0
     SKD_METHOD unsigned char GetPath(CombatPath* refHandle /* src: GUESS (low) */, void* flagArg__p); // sub_1408dcd70
     SKD_METHOD bool GetPath_1408dcdd0(CombatPath* key /* src: GUESS (low) */, void* outV16__p, void* outV17__p); // sub_1408dcdd0
     SKD_METHOD __int64 UpdatePath(CombatPath* key /* src: GUESS (low) */); // sub_1408dcf80

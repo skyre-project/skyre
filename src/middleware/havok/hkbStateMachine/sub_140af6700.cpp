@@ -3,7 +3,7 @@
 // winner (sub_140af71c0), or switch states directly (sub_140af7e60) when no transition is pending; otherwise
 // queue the filtered candidates into the pending array at +0xe0 (0x18-byte records).
 #include "types/hkMemoryRouter.h"
-#include "types/Struct_140c40020.h"
+#include "types/hkbContext.h"
 #include "types/Struct_140af6700.h"
 #include "types/Struct_140af4600.h"
 #include "types/hkbStateMachine.h"
@@ -213,7 +213,7 @@ extern "C" unsigned long long hkMapBase_insert_a6a60(void* m, void* alloc, unsig
 extern "C" void hkMapBase_clearAndDeallocate_a66b0(void* arr, void* alloc);  // 140aa66b0
 extern "C" char* hkbBehaviorGraph_getNodeClone_ce660(char* a, char* b);  // 140ace660
 extern "C" void hkArrayUtil_reserve(void*** alloc, void* d, int count, int elemSize);  // 140aa36f0
-extern "C" void hkbStateMachine_beginTransition(hkbStateMachine* self, Struct_140c40020* ctx, void* ref, bool flag);  // 140af71c0
+extern "C" void hkbStateMachine_beginTransition(hkbStateMachine* self, hkbContext* ctx, void* ref, bool flag);  // 140af71c0
 extern "C" int hkMapBase_getSizeInBytesFor(int n);  // 140aa6930
 extern "C" void hkMapBase_unsigned_long_long_unsigned_long_long_init(void* map, void* storage, unsigned size);  // 140aa69f0
 extern "C" void hkLifoAllocator_slowBlockFree(void* tls, void* p, int size);  // 140aa3430: LIFO free (r8d = rounded size)
@@ -238,7 +238,7 @@ __forceinline bool keepPrevOf(char* self, int p4, char* e) {
 }
 }  // namespace
 
-extern "C" void sub_140af6700(hkbStateMachine* self, Struct_140c40020* ctx /* src: GUESS (medium) */, Arr16* buf /* src: GUESS (low) */, int eventKey /* src: GUESS (medium) */, char recomputeKeep /* src: GUESS (medium) */, char keepPrevFlag /* src: GUESS (medium) */) {
+extern "C" void sub_140af6700(hkbStateMachine* self, hkbContext* ctx /* src: GUESS (medium) */, Arr16* buf /* src: GUESS (low) */, int eventKey /* src: GUESS (medium) */, char recomputeKeep /* src: GUESS (medium) */, char keepPrevFlag /* src: GUESS (medium) */) {
     Struct_140af4600* graph = (Struct_140af4600*)((Struct_140af6700_unk00*)ctx->character)->behaviorGraph;
     if (*(char*)&self->isActive == 0) {
         if (recomputeKeep == 0) {
@@ -424,5 +424,5 @@ extern "C" void sub_140af6700(hkbStateMachine* self, Struct_140c40020* ctx /* sr
             dofs += 0x18;
         } while (k < buf->size);
     }
-    ctx->transitionFlags = ctx->transitionFlags | 2;
+    (*(uint8_t*)&ctx->eventTriggeredTransition) = (*(uint8_t*)&ctx->eventTriggeredTransition) | 2;
 }

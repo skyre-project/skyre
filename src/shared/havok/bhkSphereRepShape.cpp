@@ -26,11 +26,7 @@ void** bhkSphereRepShape::DeletingDtor_141083b90(long long unused /* src: GUESS 
     long long uninitArg;  // src: GUESS (low) (never assigned before the tail call)
     // Install the bhkSphereRepShape vtable (offset 0) before the base dtor runs.
     (*(void**)this) = bhkSphereRepShape_vftable;
-    try {
-        this->bhkSerializable::Kill();
-    } catch (...) {
-        throw;
-    }
+    this->bhkSerializable::Kill();
     --bhkSphereRepShape_iCount;
     return this->DeletingDtor_141082e30(uninitArg);
 }

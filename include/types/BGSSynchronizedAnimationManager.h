@@ -27,5 +27,7 @@ struct BGSSynchronizedAnimationManager {
     unsigned char _pad_0[0x8];
     clib::BSTArray<void> currentSynchAnimA;    // 08  BSTArray  // src: FO4_PDB (confidence: medium) (BGSSynchronizedAnimationManager::CurrentSynchAnimA) // size: src: FO4_PDB (confidence: high) BGSSynchronizedAnimationManager::CurrentSynchAnimA.iSize (element count of the current synchronized animation array that starts our block)
     uint32_t synchAnimALock;                 // 20  // src: FO4_PDB (confidence: medium) (BGSSynchronizedAnimationManager::SynchAnimALock)
+    unsigned char _pad_24[0x4];
+    uint64_t unk28;                          // 28  // src: SHAPE
 };
 static_assert(offsetof(BGSSynchronizedAnimationManager, synchAnimALock) == 0x20, "BGSSynchronizedAnimationManager layout");

@@ -5,7 +5,7 @@
 #include "types/GASObject.h"
 #include "types/GASFnCall.h"
 #include "types/GMemoryHeap.h"
-#include "types/Struct_140cf42d0.h"
+#include "types/GASArrayObject.h"
 #include <stdint.h>
 #include <stddef.h>
 #include "global_names.h"  // global names
@@ -222,7 +222,7 @@ extern "C" void sub_140d68190(GASFnCall* fnCall /* src: GUESS (medium) */) {
 
     GASEnvironment* env = (GASEnvironment*)(*(void**)&fnCall->Env);
     GASGlobalContext* ctx = env->StringContext_pContext;
-    Struct_140cf42d0* newArr = (Struct_140cf42d0*)GASEnvironment_OperatorNew_2c5e0(env, (char*)(void*)ctx->pGlobal, ((Struct_140d68190_ctx*)ctx)->unk20, 0, 0xFFFFFFFF);
+    GASArrayObject* newArr = (GASArrayObject*)GASEnvironment_OperatorNew_2c5e0(env, (char*)(void*)ctx->pGlobal, ((Struct_140d68190_ctx*)ctx)->unk20, 0, 0xFFFFFFFF);
     if (newArr) {
         Struct_140d68190_fn* fn = (Struct_140d68190_fn*)fnRef.fn;
         char* envPtr = (char*)(*(void**)&fnCall->Env);
@@ -298,7 +298,7 @@ extern "C" void sub_140d68190(GASFnCall* fnCall /* src: GUESS (medium) */) {
                     char* mem = (char*)GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, newArr, 0x20, &statId);
                     void* newVal = mem ? GASValue_ctor_0b700(mem, (char*)&v) : nullptr;
                     uint64_t oldSz = newArr->elementCount;
-                    uint64_t oldCap = newArr->unk80;
+                    uint64_t oldCap = newArr->elementCapacity;
                     uint64_t newSz = oldSz + 1;
                     uint64_t newCap;
                     if (newSz >= oldSz) {

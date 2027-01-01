@@ -11,26 +11,22 @@ extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_14178a140() {
-  try {
+extern "C" void sub_14178a140() throw(...) {
     void** faceGenNodes = (void**)g_pRefObj_8;
     if (faceGenNodes) {
-      unsigned int edi = g_BSFaceGenNiNode_ReleaseAllNodes_BSTArrayBase;
-      if (edi) {
-        do {
-          NiRefObject* o = (NiRefObject*)faceGenNodes[0];
-          if (((char*)o) && _InterlockedExchangeAdd((volatile long*)&o->_refCount, -1) == 1)
-            o->DeleteThis();
-          ++faceGenNodes;
-          --edi;
-        } while (edi);
-      }
-      BSTArrayHeapAllocator_Deallocate((void**)&g_pRefObj_8);
-      g_BSFaceGenNiNode_ReleaseAllNodes_BSTArrayBase = 0;
+  unsigned int edi = g_BSFaceGenNiNode_ReleaseAllNodes_BSTArrayBase;
+  if (edi) {
+    do {
+      NiRefObject* o = (NiRefObject*)faceGenNodes[0];
+      if (((char*)o) && _InterlockedExchangeAdd((volatile long*)&o->_refCount, -1) == 1)
+        o->DeleteThis();
+      ++faceGenNodes;
+      --edi;
+    } while (edi);
+  }
+  BSTArrayHeapAllocator_Deallocate((void**)&g_pRefObj_8);
+  g_BSFaceGenNiNode_ReleaseAllNodes_BSTArrayBase = 0;
     }
     BSTArrayBase_dtor_e0ca0(&g_BSFaceGenNiNode_ReleaseAllNodes_BSTArrayBase);
     BSTArrayHeapAllocator_dtor((void**)&g_pRefObj_8);
-  } catch (...) {
-    throw;
-  }
 }

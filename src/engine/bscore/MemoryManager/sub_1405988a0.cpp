@@ -1,7 +1,7 @@
 // name: LoadingProgress_SetCurrentFile  // src: GUESS (confidence: low) (copies two name strings and two dwords from src into globals, reports percent progress via event cod)
 // sub_1405988a0: resets global state, copies fields/strings from src, invokes vfunc +0x18 and progress callback, then tail-calls sub_14125ad10
 #include "types/MarketplaceContent.h"
-#include "types/Struct_1405869a0.h"
+#include "types/BSPlatform__ContentId.h"
 #include "types/MemoryManager.h"
 #include <stdint.h>
 #include <stddef.h>
@@ -87,7 +87,7 @@ __forceinline PtrVec::~PtrVec() {
 }
 }  // namespace
 
-extern "C" void sub_1405988a0(Struct_1405869a0* src /* src: GUESS (medium) */, s64 value /* src: GUESS (medium) */) {
+extern "C" void sub_1405988a0(BSPlatform__ContentId* src /* src: GUESS (medium) */, s64 value /* src: GUESS (medium) */) {
     g_MissingContent_CancelAndClear_int_2 = 0;
     unsigned int copyLen = 0;  // src: GUESS (medium)
     char* buf = g_InitializeGlobalState_data;  // src: GUESS (medium)

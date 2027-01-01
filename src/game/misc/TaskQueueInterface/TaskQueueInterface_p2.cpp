@@ -11,7 +11,6 @@
 #include "types/TESObjectREFR.h"
 #include "types/NiRefObject.h"
 #include "types/_nested.h"
-#include "types/Struct_140667100.h"
 #include "types/NiNode.h"
 #include "types/NiAVObject.h"
 #include <windows.h>
@@ -612,7 +611,7 @@ unsigned TaskQueueInterface::QueueCellTransformChildTask(NiAVObject* queuedNode 
 // sub_140667a80 -- build a type-4 message {obj1 (acquired), obj2 (acquired), b, c} and dispatch via sub_14066bfc0(queue, &msg).
 void TaskQueueInterface::QueueNodeAttach(NiAVObject* obj1 /* src: GUESS (low) */, NiNode* obj2 /* src: GUESS (low) */, unsigned char b /* src: GUESS (low) */, unsigned char c /* src: GUESS (low) */) {
     SKD_FN(140667a80);
-    Struct_140667100* queue /* src: GUESS (low) */ = (Struct_140667100*)this;
+    TaskQueueInterface* queue /* src: GUESS (low) */ = (TaskQueueInterface*)this;
     Msg msg;  // src: GUESS (medium)
     msg.c = c;
     msg.type = 4;
@@ -888,7 +887,7 @@ void TaskQueueInterface::QueueHavokRemove(BSFadeNode* obj /* src: GUESS (medium)
 // sub_1406684c0 -- build a 0x22 message {refobj(+8 refcount incremented), u32, u8} and dispatch via sub_14066bfc0.
 void TaskQueueInterface::QueueHavokMotionChange(BSFadeNode* refObj /* src: GUESS (medium) */, unsigned value /* src: GUESS (low) */, unsigned char flag /* src: GUESS (low) */) {
     SKD_FN(1406684c0);
-    Struct_140667100* queue /* src: GUESS (medium) */ = (Struct_140667100*)this;
+    TaskQueueInterface* queue /* src: GUESS (medium) */ = (TaskQueueInterface*)this;
     if (refObj != nullptr) {
         // _refCount (+8) is bumped so the referenced object stays alive while the message is queued
         _InterlockedIncrement(&refObj->_refCount);
@@ -1082,7 +1081,7 @@ void TaskQueueInterface::QueueObstacleDoorClose(void* obj__p) {
 // sub_140668bd0 -- build a type-0x20 message {obj (rc@+0x28 acquired), vec3 *v, float f, byte c} and dispatch via sub_14066bfc0(a, &msg).
 void TaskQueueInterface::QueueActorSetPosition(Actor* refObj /* src: GUESS (medium) */, float* vec /* src: GUESS (medium) */, float value /* src: GUESS (low) */, unsigned char flag /* src: GUESS (low) */) {
     SKD_FN(140668bd0);
-    Struct_140667100* handler /* src: GUESS (low) */ = (Struct_140667100*)this;
+    TaskQueueInterface* handler /* src: GUESS (low) */ = (TaskQueueInterface*)this;
     Msg_140668bd0 msg;  // src: GUESS (medium)
     msg.v0 = vec[0];
     msg.v1 = vec[1];
@@ -1236,7 +1235,7 @@ void TaskQueueInterface::QueueUpdateActorInWater(int* valuePtr /* src: GUESS (lo
 // sub_1406695d0: builds a 34-dword stack record {0x5B, _, *a2, _, *a3, ...} and forwards it to sub_14066bfc0.
 void TaskQueueInterface::QueueActorDisarm(unsigned int* actorId /* src: GUESS (low) */, unsigned int* targetId /* src: GUESS (low) */) {
     SKD_FN(1406695d0);
-    Struct_140667100* self /* src: GUESS (medium) */ = (Struct_140667100*)this;
+    TaskQueueInterface* self /* src: GUESS (medium) */ = (TaskQueueInterface*)this;
     unsigned int record[34];  // src: GUESS (medium) task record passed to the queue
     record[2] = *actorId;
     record[4] = *targetId;
@@ -1247,16 +1246,16 @@ void TaskQueueInterface::QueueActorDisarm(unsigned int* actorId /* src: GUESS (l
 // sub_1406697c0  name: TaskQueueInterface::Instantiate  // src: LE_MAP (?Instantiate@TaskQueueInterface@@SAXAAVBSPackedTaskQueue@@0@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // Init-once 24-byte record {a1, a2, a1} from the MM heap; publishes ptr to DAT_143242650.
 // static
-Struct_140667100* TaskQueueInterface::Instantiate(void* first__p, void* second__p) {
+TaskQueueInterface* TaskQueueInterface::Instantiate(void* first__p, void* second__p) {
     SKD_FN(1406697c0);
     Opaque_1406697c0_first* first /* src: GUESS (low) */ = (Opaque_1406697c0_first*)first__p;
     Opaque_1406697c0_second* second /* src: GUESS (low) */ = (Opaque_1406697c0_second*)second__p;
     // Run the one-time MM init unless the once-flag is already set to 2.
-    Struct_140667100* record = (Struct_140667100*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium)
+    TaskQueueInterface* record = (TaskQueueInterface*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium)
     if (record) {
-        record->primaryQueue = first;
+        record->queue = first;
         record->secondaryQueue = second;
-        record->currentQueue = first;
+        record->activeQueue = first;
         TaskQueueInterface_pInstance = record;
     } else {
         TaskQueueInterface_pInstance = 0;

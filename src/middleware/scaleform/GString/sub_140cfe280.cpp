@@ -4,7 +4,7 @@
 // menufix 11-10: the free (allocator vfunc +0x60) takes the entry in rdx (retail keeps it there from the
 // `and rdx,-4`); the old version dropped it.
 #include "types/GString__DataDesc.h"
-#include "types/Struct_140cfe3d0.h"
+#include "types/GStringDH.h"
 #include "mem_tag_scope_field64.h"
 #include "global_names.h"  // global names
 
@@ -12,10 +12,10 @@ extern "C" volatile long DAT_1420cce08;
 extern "C" char DAT_1420cce00[];
 extern "C" void** DAT_143275ae0;
 
-extern "C" void sub_140cfe280(Struct_140cfe3d0* handle /* src: GUESS (medium) */) {
+extern "C" void sub_140cfe280(GStringDH* handle /* src: GUESS (medium) */) {
     _InterlockedExchangeAdd(&g_GString_data, 1);
-    GString__DataDesc* entry = (GString__DataDesc*)(handle->unk00 & ~3ULL);  // src: GUESS (medium)  pool entry with refcount at +8
+    GString__DataDesc* entry = (GString__DataDesc*)(handle->HeapTypeBits & ~3ULL);  // src: GUESS (medium)  pool entry with refcount at +8
     if (_InterlockedExchangeAdd((volatile long*)(int*)&entry->RefCount, -1) == 1)
         ((void (*)(void*, void*))(*(void***)GMemory_pGlobalHeap)[0x60 / 8])(GMemory_pGlobalHeap, entry);
-    handle->unk00 = ((unsigned)handle->unk00 & 3) | (unsigned long long)Scaleform_String_NullData;
+    handle->HeapTypeBits = ((unsigned)handle->HeapTypeBits & 3) | (unsigned long long)Scaleform_String_NullData;
 }

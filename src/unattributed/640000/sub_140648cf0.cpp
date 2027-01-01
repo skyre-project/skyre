@@ -16,18 +16,14 @@ extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" void* DAT_143220820;
 
-extern "C" Struct_140649a60* sub_140648cf0(Struct_140649a60* self /* src: GUESS (medium) */) {
+extern "C" Struct_140649a60* sub_140648cf0(Struct_140649a60* self /* src: GUESS (medium) */) throw(...) {
     Struct_140649a60* obj = self;  // src: GUESS (medium)
     g_GlobalSingleton_ctor_ptr = obj;  // registers this instance as the global
     obj->unk40 = 0;
     obj->unk80 = 0;
     obj->unkC0 = 0;
     obj->unkC8 = -1;
-    try {
-        BSTArrayHeapAllocator_ctor(((Struct_140648cf0_obj*)obj)->entries);
-        BSTArrayBase_ctor(((Struct_140648cf0_obj*)obj)->count);
-    } catch (...) {
-        throw;
-    }
+    BSTArrayHeapAllocator_ctor(((Struct_140648cf0_obj*)obj)->entries);
+    BSTArrayBase_ctor(((Struct_140648cf0_obj*)obj)->count);
     return self;  // src: GUESS (low)
 }

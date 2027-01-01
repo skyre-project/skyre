@@ -1,6 +1,7 @@
 // CombatBehaviorFindWeapon: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorFindWeapon.h
 #include "types/CombatBehaviorFindWeapon.h"
+#include "types/CombatSearchLocation.h"
 #include <intrin.h>
 #include <float.h>
 #include <stdint.h>
@@ -11,7 +12,7 @@
 #include "types/CombatController.h"
 #include "types/CombatPath.h"
 #include "types/MagicItem.h"
-#include "types/Struct_140563540.h"
+#include "types/CombatBlackboard.h"
 #include "types/TESAmmo.h"
 #include "types/TESObjectREFR.h"
 #include "types/TESObjectWEAP.h"
@@ -246,20 +247,20 @@ __forceinline TESObjectREFR* Find(uint32_t isCached, Actor* cached, unsigned han
     return pointer->object;
 }
 
-__forceinline float ReadBlackboard(const Struct_140563540* blackboard, const void* key) {
+__forceinline float ReadBlackboard(const CombatBlackboard* blackboard, const void* key) {
     unsigned hash;
     BSCRC32_CRC_8Bytes(&hash, key);
-    const auto* entries = (const BlackboardEntry*)blackboard->buckets;
+    const auto* entries = (const BlackboardEntry*)blackboard->mapEntries;
     if (!entries)
         return 0.0f;
-    const BlackboardEntry* entry = &entries[hash & (blackboard->capacity - 1)];
+    const BlackboardEntry* entry = &entries[hash & (blackboard->mapCapacity - 1)];
     if (!entry->next)
         return 0.0f;
     do {
         if (entry->key == key)
-            return *(const float*)((const char*)blackboard->valueStorage + entry->offset);
+            return *(const float*)((const char*)blackboard->stackBuffer + entry->offset);
         entry = entry->next;
-    } while (entry != blackboard->sentinel);
+    } while (entry != blackboard->mapSentinel);
     return 0.0f;
 }
 
@@ -297,7 +298,7 @@ __forceinline bool IsReachable(const Fighter& fighter, const Location& place, fl
     const float nearTarget = fCombatAcquireWeaponTargetDistanceCheck;
     if (distanceSquared > Square(nearTarget) && BGSWorldLocation_GetDistanceSquared_Thunk(&fighter.targetPosition, &place) < Square(nearTarget))
         return false;
-    return fighter.controller->CheckMovement((Struct_1408c78c0*)&place, 0.0f) != 0;
+    return fighter.controller->CheckMovement((CombatSearchLocation*)&place, 0.0f) != 0;
 }
 
 // The strongest ammunition near the weapon; of two that are as strong, the nearer one.
@@ -318,7 +319,7 @@ __forceinline bool FindAmmo(Fighter* fighter, const Location& weapon, FoundObjec
         const float distance = BGSWorldLocation_GetDistanceSquared(&weapon, &place);
         if (!(distance <= Square(fCombatAcquireWeaponFindAmmoDistance)) || !(ammo->data_110.damage != bestDamage || bestDistance >= distance))
             continue;
-        if (!fighter->controller->CheckMovement((Struct_1408c78c0*)&place, 0.0f))
+        if (!fighter->controller->CheckMovement((CombatSearchLocation*)&place, 0.0f))
             continue;
         best->size = sub_1402eebc0(ammunition.reference);
         unsigned handle;

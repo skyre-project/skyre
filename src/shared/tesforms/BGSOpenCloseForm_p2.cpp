@@ -2,6 +2,7 @@
 // Layout: types/BGSOpenCloseForm.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BGSOpenCloseForm.cpp.
 #include "types/TESNPC.h"
+struct TESObjectREFR;
 #include "types/hkMemoryAllocator.h"
 #include "types/TESHealthForm.h"
 #include "engine_views.h"
@@ -17,12 +18,11 @@
 #include "types/BGSProjectile.h"
 #include "types/BGSListForm.h"
 #include "types/hkReferencedObject.h"
-#include "types/Struct_1402da3d0.h"
 #include "types/ConcreteObjectFormFactory.h"
 #include "types/ActorValueOwner.h"
 #include "types/ArrowProjectile.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
-#include "types/Struct_14054f690.h"
+#include "types/BGSSynchronizedAnimationManager.h"
 #include "types/Struct_140300cc0.h"
 #include "types/bhkRagdollPenetrationUtil.h"
 #include "types/ExtraDismemberedLimbs.h"
@@ -49,10 +49,10 @@
 #include "types/Struct_140676610.h"
 #include "types/Struct_1402f3330.h"
 #include "types/BSCurrent__ActionArray.h"
-#include "types/Struct_1402ddd00.h"
+#include "types/REFR_LIGHT.h"
 #include "types/NiControllerManager.h"
 #include "types/BSAnimationGraphEvent.h"
-#include "types/Struct_1402e6e50.h"
+#include "types/ExtraSayToTopicInfo.h"
 #include "types/BGSAcousticSpaceListener.h"
 #include "types/AIProcess.h"
 #include "types/FORM.h"
@@ -95,7 +95,7 @@
 #include "types/InventoryEntryData.h"
 #include "types/TESQuest.h"
 #include "types/TESContainer.h"
-#include "types/Struct_1405d8d90.h"
+#include "types/NonActorMagicCaster.h"
 #include "types/BGSPrimitiveBox.h"
 #include "types/bhkNiCollisionObject.h"
 #include "types/NiNode.h"
@@ -242,11 +242,10 @@ __forceinline void TakeOutOfTheWay(TESObjectREFR* self, TESObjectREFR* activator
     }
 }
 }
-struct Struct_14017be10;
 extern "C" unsigned DAT_14219e55c;
 extern "C" void TaskQueueInterface_QueueHavokAdd(void* a, BSFadeNode* target, bhkWorld* extra, unsigned d);  // 1406683f0
 extern "C" unsigned* ExtraDataList_GetOpenCloseActivateRef(BaseExtraList* self, unsigned* out);  // 140169130
-extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, Struct_14017be10* out);  // 14017ebe0
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, TESObjectREFR** out);  // 14017ebe0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, long long* out);  // 14017ed00
 extern "C" void ScriptEventSourceHolder_SendOpenCloseEvent(void* singleton, void* a, void* b, bool flag);  // 1401da980
 namespace {
@@ -371,7 +370,7 @@ void BGSOpenCloseForm::HandleAnimEnd(TESObjectREFR* self, NiControllerSequence* 
         ExtraDataList_GetOpenCloseActivateRef((BaseExtraList*)&self->extraList, &cur);
         if (cur != BSUntypedPointerHandle_16_10_hNull) {
             SP h;  // src: GUESS (low) (smart pointer to previous activator)
-            BSPointerHandleManagerInterface_GetSmartPointer(&cur, (Struct_14017be10*)&h.p);
+            BSPointerHandleManagerInterface_GetSmartPointer(&cur, (TESObjectREFR**)&h.p);
             char* obj = BGSOpenCloseForm_GetAsOpenCloseForm(self->data.objectReference);  // src: GUESS (medium) (previous activator's base form handler)
             if (obj)
                 ((void (*)(void*, void*, void*))(*(const BGSOpenCloseForm_vtbl**)obj)->HandleOpen)(obj, self, h.p);  // open hook; class: RECORDED (receiver seen in the original game)
@@ -385,7 +384,7 @@ void BGSOpenCloseForm::HandleAnimEnd(TESObjectREFR* self, NiControllerSequence* 
             }
         }
         SP activatorRef;  // src: GUESS (low) (smart pointer built from cur)
-        BSPointerHandleManagerInterface_GetSmartPointer(&cur, (Struct_14017be10*)&activatorRef.p);
+        BSPointerHandleManagerInterface_GetSmartPointer(&cur, (TESObjectREFR**)&activatorRef.p);
         unsigned unusedOut;  // src: GUESS (low) (output of sub_1402f60c0, unused here)
         void* id = self->GetHandle(&unusedOut);  // src: GUESS (low) (reference id)
         SP selfRef;  // src: GUESS (low) (smart pointer built from id)
@@ -398,7 +397,7 @@ void BGSOpenCloseForm::HandleAnimEnd(TESObjectREFR* self, NiControllerSequence* 
         ExtraDataList_GetOpenCloseActivateRef((BaseExtraList*)&self->extraList, &cur);
         if (cur != BSUntypedPointerHandle_16_10_hNull) {
             SP h;  // src: GUESS (low) (smart pointer to previous activator)
-            BSPointerHandleManagerInterface_GetSmartPointer(&cur, (Struct_14017be10*)&h.p);
+            BSPointerHandleManagerInterface_GetSmartPointer(&cur, (TESObjectREFR**)&h.p);
             char* obj = BGSOpenCloseForm_GetAsOpenCloseForm(self->data.objectReference);  // src: GUESS (medium) (previous activator's base form handler)
             if (obj)
                 ((void (*)(void*, void*, void*))(*(const BGSOpenCloseForm_vtbl**)obj)->HandleClose)(obj, self, h.p);  // close hook; class: GUESS (confidence: medium) (read, not recorded)
@@ -406,7 +405,7 @@ void BGSOpenCloseForm::HandleAnimEnd(TESObjectREFR* self, NiControllerSequence* 
             ExtraDataList_SetOpenCloseActivateRef(&self->extraList, &reset);
         }
         SP activatorRef;  // src: GUESS (low) (smart pointer built from cur)
-        BSPointerHandleManagerInterface_GetSmartPointer(&cur, (Struct_14017be10*)&activatorRef.p);
+        BSPointerHandleManagerInterface_GetSmartPointer(&cur, (TESObjectREFR**)&activatorRef.p);
         unsigned unusedOut;  // src: GUESS (low) (output of sub_1402f60c0, unused here)
         void* id = self->GetHandle(&unusedOut);  // src: GUESS (low) (reference id)
         SP selfRef;  // src: GUESS (low) (smart pointer built from id)

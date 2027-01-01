@@ -143,39 +143,31 @@ void BSComputeShader::ReloadShaders(BSIStream* a_stream /* src: COMMONLIB (vtabl
 BSComputeShader* BSComputeShader::DeletingDtor(unsigned int freeMemory /* src: GUESS (high) */) {
     SKD_FN(14158a180);
     void** self /* src: GUESS (high) */ = (void**)this;
-    try {
-        // self[0] holds the vtable pointer; it is rewritten to the base-class vtable during teardown
-        self[0] = BSComputeShader_vftable;
-        ((Struct_14158a180_self*)self)->bsComputeShaderVtbl = BSComputeShader_vftable_BSReloadShaderI;
-        if (((Struct_14158a180_self*)self)->name)
-            BSShaderManager_UnregisterShaderLoader(((Struct_14158a180_self*)self)->name);
-        sub_14158a0b0(((Struct_14158a180_self*)self)->shaderData);
-        self[0] = NiRefObject_vftable;
-        _InterlockedDecrement(&NiRefObject_ms_uiObjects);
-        // bit 0 of the argument selects the delete path (sized free of 0x50 bytes)
-        if ((freeMemory & 1) != 0)
-            ((void (*)(void*, int))operator_delete_sized)(self, 0x50);
-        return (BSComputeShader*)self;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    // self[0] holds the vtable pointer; it is rewritten to the base-class vtable during teardown
+    self[0] = BSComputeShader_vftable;
+    ((Struct_14158a180_self*)self)->bsComputeShaderVtbl = BSComputeShader_vftable_BSReloadShaderI;
+    if (((Struct_14158a180_self*)self)->name)
+        BSShaderManager_UnregisterShaderLoader(((Struct_14158a180_self*)self)->name);
+    sub_14158a0b0(((Struct_14158a180_self*)self)->shaderData);
+    self[0] = NiRefObject_vftable;
+    _InterlockedDecrement(&NiRefObject_ms_uiObjects);
+    // bit 0 of the argument selects the delete path (sized free of 0x50 bytes)
+    if ((freeMemory & 1) != 0)
+        ((void (*)(void*, int))operator_delete_sized)(self, 0x50);
+    return (BSComputeShader*)self;  // src: GUESS (low)
 }
 
 // sub_141589c90  name: BSComputeShader::~BSComputeShader  // src: FO4_PDB (??1BSComputeShader@@UEAA@XZ, best candidate within its source file (tools: small pool), confidence: medium: score 8.3, 6.1 above the next one)
 // sub_141589c90: BSComputeShader destructor (vtable reset, member releases, NiRefObject refcount decrement)
 void** BSComputeShader::Destruct_141589c90() {
     SKD_FN(141589c90);
-    try {
-        ((void**)this)[0] = BSComputeShader_vftable;
-        ((void**)this)[2] = BSComputeShader_vftable_BSReloadShaderI;
-        if (((void**)this)[3])
-            BSShaderManager_UnregisterShaderLoader(((void**)this)[3]);
-        sub_14158a0b0((void**)this + 5);
-        ((void**)this)[0] = NiRefObject_vftable;
-        _InterlockedDecrement(&(*(volatile long*)&NiRefObject_ms_uiObjects));
-    } catch (...) {
-        throw;
-    }
+    ((void**)this)[0] = BSComputeShader_vftable;
+    ((void**)this)[2] = BSComputeShader_vftable_BSReloadShaderI;
+    if (((void**)this)[3])
+        BSShaderManager_UnregisterShaderLoader(((void**)this)[3]);
+    sub_14158a0b0((void**)this + 5);
+    ((void**)this)[0] = NiRefObject_vftable;
+    _InterlockedDecrement(&(*(volatile long*)&NiRefObject_ms_uiObjects));
     return (void**)NiRefObject_vftable;
 }
 

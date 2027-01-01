@@ -50,7 +50,7 @@ struct BSImagespaceShaderISSAOCameraZ : public BSImagespaceShader {
     // flat union member was: const BSImagespaceShaderISSAOCameraZ_vtbl* vtbl; // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSImagespaceShaderISSAOCameraZ* Construct();           // sub_1414ff5b0
+    __declspec(noinline) BSImagespaceShaderISSAOCameraZ* Construct();           // sub_1414ff5b0
     SKD_METHOD BSImagespaceShaderISSAOCameraZ* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) bit 0 selects sized delete */);       // sub_141508e10
 };
 

@@ -49,7 +49,7 @@ struct CombatPathingRequestStandard : public CombatPathingRequest {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD CombatPathingRequestStandard* DeletingDtor(unsigned int freeSelf /* src: GUESS (high) */);       // sub_1408e66c0
     SKD_METHOD CombatPathBuilderT* CreateBuilder(volatile int** arspSolution /* name src: FO4_PDB */);           // sub_1408e7090
-    static SKD_METHOD int GetType_1408e7cf0();          // sub_1408e7cf0
+    static __declspec(noinline) int GetType_1408e7cf0();          // sub_1408e7cf0
 };
 
 static_assert(sizeof(CombatPathingRequestStandard) == 0x118, "CombatPathingRequestStandard layout");

@@ -1,5 +1,6 @@
 // CombatAreaRadius: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatAreaRadius.h
+#include "static_name_hash.h"
 #include "types/CombatPathingRequest.h"
 #include "types/Struct_14080ea70.h"
 #include "types/CombatController.h"
@@ -90,9 +91,6 @@ static_assert(sizeof(Struct_1408100b0_threadLocal) == 0x2A10, "Struct_1408100b0_
 extern "C" unsigned DAT_14369a278;
 extern "C" int DAT_143254304;
 extern "C" unsigned DAT_143254300;
-extern "C" unsigned int BSCRC32_Hash(const char* s);  // 140854f50
-extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 
 // sub_14080e900  name: CombatAreaRadius::CheckStraightLine  // src: LE_MAP (?CheckStraightLine@CombatAreaRadius@@UBE_NABVNiPoint3@@AAV2@@Z, matched by vtable slot 0x7 of CombatAreaRadius +3 more)
 // locals: src: GUESS (confidence: medium) (named from their use)
@@ -257,19 +255,6 @@ float CombatAreaRadius::GetRadius_14080ea60() {
 // sub_1408100b0  name: CombatAreaRadius::GetObjectType  // src: LE_MAP (?GetObjectType@CombatAreaRadius@@UBEIXZ, matched by vtable slot 0x2 of CombatAreaRadius)
 unsigned CombatAreaRadius::GetObjectType_1408100b0() {
     SKD_FN(1408100b0);
-    char* teb = (char*)__readgsqword(0x58);  // src: GUESS (medium) (gs:0x58 is the TLS slot array)
-    Struct_1408100b0_threadLocal* threadLocal = (Struct_1408100b0_threadLocal*)*(char**)(teb + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium) (per-thread block indexed by TLS slot)
-    // Fast path: this thread's generation already covers the cached value.
-    if (CombatAreaRadius_GetObjectType_100b0_guard <= threadLocal->initThreadEpoch)
-        return CombatAreaRadius_GetObjectType_100b0_static_int;
-    try {
-        crt_Init_thread_header(&CombatAreaRadius_GetObjectType_100b0_guard);
-        if (CombatAreaRadius_GetObjectType_100b0_guard != -1)
-            return CombatAreaRadius_GetObjectType_100b0_static_int;
-        CombatAreaRadius_GetObjectType_100b0_static_int = BSCRC32_Hash("CombatAreaRadius");
-        crt_Init_thread_footer(&CombatAreaRadius_GetObjectType_100b0_guard);
-    } catch (...) {
-        throw;
-    }
-    return CombatAreaRadius_GetObjectType_100b0_static_int;
+    static const unsigned type = BSCRC32_Hash("CombatAreaRadius");
+    return type;
 }

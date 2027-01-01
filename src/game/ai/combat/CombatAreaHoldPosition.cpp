@@ -1,5 +1,6 @@
 // CombatAreaHoldPosition: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatAreaHoldPosition.h
+#include "static_name_hash.h"
 #include "types/CombatController.h"
 #include "types/TESObjectREFR.h"
 #include <windows.h>
@@ -78,9 +79,6 @@ struct RefGuard {
 extern "C" char DAT_141944790[];
 extern "C" void NiRefObject_dtor_54f30(NiRefObject* self);  // 140854f30
 extern "C" void operator_delete_sized();  // 1415a743c
-extern "C" unsigned int BSCRC32_Hash(const char* s);  // 140854f50
-extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 extern "C" unsigned DAT_14369a278;
 extern "C" int DAT_14325431c;
 extern "C" unsigned DAT_143254318;
@@ -174,23 +172,8 @@ CombatAreaHoldPosition* CombatAreaHoldPosition::DeletingDtor(unsigned int freeMe
 }
 
 // sub_140810030  name: CombatAreaHoldPosition::GetObjectType  // src: LE_MAP (?GetObjectType@CombatAreaHoldPosition@@UBEIXZ, matched by vtable slot 0x2 of CombatAreaHoldPosition)
-// Thread-safe cached lookup of "CombatAreaHoldPosition" via a TLS-indexed init guard.
 unsigned CombatAreaHoldPosition::GetObjectType_140810030() {
     SKD_FN(140810030);
-    try {
-        unsigned tlsIndex = g_tls_index;  // src: GUESS (medium) TLS slot index for this thread's data
-        ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[tlsIndex];  // src: GUESS (medium) per-thread data block
-        // Fast path: this thread's copy of the guard is already at or past the global state.
-        if (CombatAreaHoldPosition_GetObjectType_10030_guard <= tlsBase->initThreadEpoch)
-            return CombatAreaHoldPosition_GetObjectType_10030_static_int;
-        crt_Init_thread_header(&CombatAreaHoldPosition_GetObjectType_10030_guard);
-        // Re-check under the lock: another thread may have finished the hash.
-        if (CombatAreaHoldPosition_GetObjectType_10030_guard != -1)
-            return CombatAreaHoldPosition_GetObjectType_10030_static_int;
-        CombatAreaHoldPosition_GetObjectType_10030_static_int = BSCRC32_Hash("CombatAreaHoldPosition");
-        crt_Init_thread_footer(&CombatAreaHoldPosition_GetObjectType_10030_guard);
-        return CombatAreaHoldPosition_GetObjectType_10030_static_int;
-    } catch (...) {
-        throw;
-    }
+    static const unsigned type = BSCRC32_Hash("CombatAreaHoldPosition");
+    return type;
 }

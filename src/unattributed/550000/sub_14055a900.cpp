@@ -19,22 +19,18 @@ extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
 extern "C" void BSSkyShaderTechniques_GetString(char* a);  // 14055abc0
 extern "C" char DAT_1420b3e00[];
 
-extern "C" char* sub_14055a900(Struct_14055a900* self /* src: GUESS (medium) */) {
-    try {
-        *(unsigned long long*)&self->unk0C = 0;
-        self->unk14 = 0;
-        *(char**)&self->unk18 = g_InitObjectFields_ctor_data;
-        self->unk28 = 0;
-        Struct_14055a900_subAt30* subAt30 = (Struct_14055a900_subAt30*)&self->unk30[0];  // src: GUESS (medium) first embedded sub-object
-        BSTArrayHeapAllocator_ctor(subAt30);
-        BSTArrayBase_ctor(&subAt30->count);
-        BSTArrayHeapAllocator_ctor(&self->unk48[0]);  // src: GUESS (low)
-        BSTArrayBase_ctor(&self->unk58[0]);  // src: GUESS (low)
-        self->cloudShape = 0;
-        self->cloudShapeClone = 0;
-        BSSkyShaderTechniques_GetString((char*)self);  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+extern "C" char* sub_14055a900(Struct_14055a900* self /* src: GUESS (medium) */) throw(...) {
+    *(unsigned long long*)&self->unk0C = 0;
+    self->unk14 = 0;
+    *(char**)&self->unk18 = g_InitObjectFields_ctor_data;
+    self->unk28 = 0;
+    Struct_14055a900_subAt30* subAt30 = (Struct_14055a900_subAt30*)&self->unk30[0];  // src: GUESS (medium) first embedded sub-object
+    BSTArrayHeapAllocator_ctor(subAt30);
+    BSTArrayBase_ctor(&subAt30->count);
+    BSTArrayHeapAllocator_ctor(&self->unk48[0]);  // src: GUESS (low)
+    BSTArrayBase_ctor(&self->unk58[0]);  // src: GUESS (low)
+    self->cloudShape = 0;
+    self->cloudShapeClone = 0;
+    BSSkyShaderTechniques_GetString((char*)self);  // src: GUESS (low)
     return (char*)self;  // src: GUESS (low)
 }

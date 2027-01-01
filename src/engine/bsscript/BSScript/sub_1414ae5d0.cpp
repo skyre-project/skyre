@@ -3,15 +3,11 @@
 #include <stdint.h>
 struct ScrapHeap;
 typedef unsigned long long u64;
-extern "C" void ScrapHeap_Deallocate(ScrapHeap* heap, void* p);  // 140cdfc60
-extern "C" void sub_1414ae5d0(char* block /* src: GUESS (low) */) {
+extern "C" void ScrapHeap_Deallocate(ScrapHeap* heap, void* p) throw(...);  // 140cdfc60
+extern "C" void sub_1414ae5d0(char* block /* src: GUESS (low) */) noexcept {
     // Heap pointer and deallocation key sit in the 8 bytes before the block.
     if (block) {
         // The catch-and-rethrow is a no-op wrapper; it is kept so the EH frame matches.
-        try {
-            ScrapHeap_Deallocate((ScrapHeap*)*(char**)(block - 8), block - 8);
-        } catch (...) {
-            throw;
-        }
+        ScrapHeap_Deallocate((ScrapHeap*)*(char**)(block - 8), block - 8);
     }
 }

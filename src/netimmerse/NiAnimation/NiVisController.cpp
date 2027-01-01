@@ -44,14 +44,6 @@ static_assert(sizeof(Struct_140f8a460_node) == 0x10, "Struct_140f8a460_node layo
 extern "C" unsigned int DAT_14369a278;
 extern "C" char DAT_141a5c0e0[];
 extern "C" void NiBoolInterpController_CopyMembers();  // 140f98760
-namespace {
-struct TagScope {
-    int* slot;
-    int old;
-    TagScope(int* p) : slot(p), old(*p) { *p = 0x3F; }
-    ~TagScope() { *slot = old; }
-};
-}
 extern "C" float DAT_141a53190;
 extern "C" char DAT_14331c4a8[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
@@ -61,17 +53,10 @@ struct MemoryManager;
 // Allocates an NiVisController (0x50 bytes) under a TLS tag scope, runs sub_140f98760 on it, and returns it.
 NiVisController* NiVisController::Clone(void* kCloning /* name src: FO4_PDB */) {
     SKD_FN(140f8a130);
-    int* tagSlot = (int*)&tls_memContext;  // src: GUESS (medium) per-thread tag word
-    TagScope tag(tagSlot);
-    NiVisController* ctlr = (NiVisController*)MemoryManager::Instance().Allocate(0x50ull, 0u, false);  // src: GUESS (medium) allocated controller
-    if (ctlr) {
-        ctlr->Construct();  // src: GUESS (low)
-        *(void**)ctlr = NiVisController_vftable;
-    } else {
-        ctlr = nullptr;
-    }
-    ((void (*)(void*, void*, void*))NiBoolInterpController_CopyMembers)(this, ctlr, kCloning);
-    return ctlr;  // src: GUESS (low)
+    AutoMemContext context(MC_GB_ANIMATION);
+    NiVisController* clone = (NiVisController*)new made::NiVisController;
+    ((void (*)(void*, void*, void*))NiBoolInterpController_CopyMembers)(this, clone, kCloning);
+    return clone;
 }
 
 // sub_140f8a310  name: NiVisController::NiVisController  // src: FO4_PDB (NiVisController::NiVisController, name bridge: our GUESS name, sim 1.00, call graph consistent)

@@ -171,11 +171,7 @@ __int64 BGSPackageDataRefOLD::GetAcquireType() {
     unsigned handle = this->refHandle;  // src: GUESS (high)
     Struct_14044dc70_record* record = 0;  // src: GUESS (medium)
     // Resolve the handle to its record via the handle manager (GetSmartPointer).
-    try {
-        BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&handle, (char**)&record);
-    } catch (...) {
-        throw;
-    }
+    BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&handle, (char**)&record);
     if (record) {
         payload = record->baseObject;
         char* refSubobj = (char*)&record->refBase;  // src: GUESS (low)

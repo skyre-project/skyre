@@ -23,50 +23,46 @@ extern "C" char DAT_141b58020[];
 extern "C" int crt_memmove_s_0c1d0(void* dest, unsigned long long destSize, const void* src, unsigned long long count);  // 14010c1d0
 extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstSize, const void* src, unsigned long long count);  // 14010c240
 
-extern "C" void sub_14090d290(Struct_14090d290_self* self) {
-    try {
-        unsigned int strLength = 0;  // src: GUESS (medium)
-        char* oldBuffer = (char*)self->buffer;  // src: GUESS (medium)
-        uint16_t bufCapacity = self->bufCapacity;  // src: GUESS (medium)
-        char* dstBuffer = oldBuffer;  // src: GUESS (medium)
-        char* curBuffer = oldBuffer;  // src: GUESS (medium)
-        unsigned int requiredSize = 1;  // src: GUESS (medium)  (empty string plus terminator)
-        if (requiredSize > bufCapacity) {
-            curBuffer = (char*)MemoryManager::Instance().Allocate(requiredSize, 0, false);
-            self->buffer = curBuffer;
-            bufCapacity = curBuffer ? 1 : 0;
-            self->bufCapacity = bufCapacity;
-            if (bufCapacity < requiredSize) {
-                requiredSize = bufCapacity;
-            }
-            dstBuffer = curBuffer;
-            if (!requiredSize) {
-                strLength = requiredSize - 1;
-            }
+extern "C" void sub_14090d290(Struct_14090d290_self* self) throw(...) {
+    unsigned int strLength = 0;  // src: GUESS (medium)
+    char* oldBuffer = (char*)self->buffer;  // src: GUESS (medium)
+    uint16_t bufCapacity = self->bufCapacity;  // src: GUESS (medium)
+    char* dstBuffer = oldBuffer;  // src: GUESS (medium)
+    char* curBuffer = oldBuffer;  // src: GUESS (medium)
+    unsigned int requiredSize = 1;  // src: GUESS (medium)  (empty string plus terminator)
+    if (requiredSize > bufCapacity) {
+        curBuffer = (char*)MemoryManager::Instance().Allocate(requiredSize, 0, false);
+        self->buffer = curBuffer;
+        bufCapacity = curBuffer ? 1 : 0;
+        self->bufCapacity = bufCapacity;
+        if (bufCapacity < requiredSize) {
+            requiredSize = bufCapacity;
         }
-        if (dstBuffer) {
-            if (bufCapacity < 1) {
-                self->length = 0;
-            } else {
-                const char* emptyStr = str_Empty_19;  // src: GUESS (high)  (the "" literal)
-                if (dstBuffer > emptyStr && dstBuffer <= emptyStr + strLength) {
-                    crt_memmove_s_0c1d0(dstBuffer, bufCapacity, emptyStr, strLength);
-                } else if (dstBuffer != emptyStr) {
-                    crt_memcpy_s_0c240(dstBuffer, bufCapacity, emptyStr, strLength);
-                }
-                (((char*)self->buffer))[strLength] = 0;
-                uint16_t storedLen = 0xFFFF;  // src: GUESS (medium)  (length clamped to 16 bits)
-                if (strLength <= 0xFFFF) {
-                    storedLen = strLength;
-                }
-                self->length = storedLen;
-                curBuffer = (char*)self->buffer;
-            }
-            if (oldBuffer != curBuffer && oldBuffer) {
-                MemoryManager::Instance().Deallocate(oldBuffer, false);
-            }
+        dstBuffer = curBuffer;
+        if (!requiredSize) {
+            strLength = requiredSize - 1;
         }
-    } catch (...) {
-        throw;
+    }
+    if (dstBuffer) {
+        if (bufCapacity < 1) {
+            self->length = 0;
+        } else {
+            const char* emptyStr = str_Empty_19;  // src: GUESS (high)  (the "" literal)
+            if (dstBuffer > emptyStr && dstBuffer <= emptyStr + strLength) {
+                crt_memmove_s_0c1d0(dstBuffer, bufCapacity, emptyStr, strLength);
+            } else if (dstBuffer != emptyStr) {
+                crt_memcpy_s_0c240(dstBuffer, bufCapacity, emptyStr, strLength);
+            }
+            (((char*)self->buffer))[strLength] = 0;
+            uint16_t storedLen = 0xFFFF;  // src: GUESS (medium)  (length clamped to 16 bits)
+            if (strLength <= 0xFFFF) {
+                storedLen = strLength;
+            }
+            self->length = storedLen;
+            curBuffer = (char*)self->buffer;
+        }
+        if (oldBuffer != curBuffer && oldBuffer) {
+            MemoryManager::Instance().Deallocate(oldBuffer, false);
+        }
     }
 }

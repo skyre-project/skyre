@@ -53,7 +53,7 @@ extern "C" long long sub_140fdc6e0(char flag0 /* src: GUESS (medium) */,
                                    char flag2 /* src: GUESS (medium) */,
                                    char flag3 /* src: GUESS (medium) */,
                                    s64 config /* src: GUESS (low) */,
-                                   char* text /* src: GUESS (medium) */) {
+                                   char* text /* src: GUESS (medium) */) throw(...) {
     char storedFlag0 = flag0;  // src: GUESS (low)
     // TLS slot holding this thread's tag word at +0x768
     volatile int* tagSlot = (volatile int*)&tls_memContext;  // src: GUESS (medium)
@@ -63,23 +63,15 @@ extern "C" long long sub_140fdc6e0(char flag0 /* src: GUESS (medium) */,
             goto after_alloc;
         }
         if (MemoryManager_Instance_uiinitFence != 2)
-            try {
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            } catch (...) { throw; }
+            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         {
             // object is 0x28 bytes; vtable at +0, sub-objects at +8 and +0x18, byte flag at +0x20
             MessageHandler* handler = (MessageHandler*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, false);  // src: GUESS (medium)
             if (handler) {
-                try {
-                    BSCoreMessage_ctor(handler);
-                } catch (...) { throw; }
+                BSCoreMessage_ctor(handler);
                 *(void**)handler = MessageHandler_vftable;  // install vtable at +0
-                try {
-                    BSTArrayHeapAllocator_ctor(&handler->handlers);
-                } catch (...) { throw; }
-                try {
-                    BSTArrayBase_ctor(&handler->handlers.size);
-                } catch (...) { throw; }
+                BSTArrayHeapAllocator_ctor(&handler->handlers);
+                BSTArrayBase_ctor(&handler->handlers.size);
                 handler->unk20 = 0;
                 storedFlag0 = flag0;
             } else {
@@ -105,9 +97,7 @@ extern "C" long long sub_140fdc6e0(char flag0 /* src: GUESS (medium) */,
     int idx = 0;  // src: GUESS (medium)
     do {
         unsigned char matched = crt_strstr_a97e6(text, *keyIt) != nullptr;  // src: GUESS (medium)
-        try {
-            sub_140ce1a90((char*)(long long)idx++, (char*)(unsigned long long)matched);
-        } catch (...) { throw; }
+        sub_140ce1a90((char*)(long long)idx++, (char*)(unsigned long long)matched);
         ++keyIt;
     } while (idx != 3);
     g_pMessageHandler = g_pCondDelObj;

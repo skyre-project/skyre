@@ -18,30 +18,26 @@ struct AllocFunctor {
 }
 
 // Find *key in the 8-byte-entry array at list (count +0x18, data +8); append via allocator if absent. Returns index or -1.
-extern "C" unsigned sub_1404c86d0(clib::BSScrapArray<void>* list /* src: GUESS (medium) */, u64* key /* src: GUESS (medium) */) {
-    try {
-        unsigned idx = 0xFFFFFFFFu;  // src: GUESS (high) (returned as index or -1)
-        unsigned count = list->size;  // src: GUESS (medium) (entry count)
-        unsigned i = 0;  // src: GUESS (high) (loop counter)
-        if (count) {
-            do {
-                if (idx != 0xFFFFFFFFu) break;  // stop once a match is found
-                idx = i;
-                if (((unsigned long long*)list->data)[i] != *key) idx = 0xFFFFFFFFu;
-                i++;
-            } while (i < count);
-        }
-        if (idx == 0xFFFFFFFFu) {
-            // key absent: build the allocator callback block and reserve a slot for it
-            AllocFunctor allocFunctor;  // src: GUESS (medium) (allocator callback block)
-            allocFunctor.vt = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-            allocFunctor.arr = (char*)list;
-            idx = BSTArrayBase_AddUninitialized(&list->size, &allocFunctor, list->capacity, 8u);
-            if (idx != 0xFFFFFFFFu)
-                ((unsigned long long*)list->data)[idx] = *key;
-        }
-        return idx;
-    } catch (...) {
-        throw;
+extern "C" unsigned sub_1404c86d0(clib::BSScrapArray<void>* list /* src: GUESS (medium) */, u64* key /* src: GUESS (medium) */) throw(...) {
+    unsigned idx = 0xFFFFFFFFu;  // src: GUESS (high) (returned as index or -1)
+    unsigned count = list->size;  // src: GUESS (medium) (entry count)
+    unsigned i = 0;  // src: GUESS (high) (loop counter)
+    if (count) {
+        do {
+            if (idx != 0xFFFFFFFFu) break;  // stop once a match is found
+            idx = i;
+            if (((unsigned long long*)list->data)[i] != *key) idx = 0xFFFFFFFFu;
+            i++;
+        } while (i < count);
     }
+    if (idx == 0xFFFFFFFFu) {
+        // key absent: build the allocator callback block and reserve a slot for it
+        AllocFunctor allocFunctor;  // src: GUESS (medium) (allocator callback block)
+        allocFunctor.vt = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
+        allocFunctor.arr = (char*)list;
+        idx = BSTArrayBase_AddUninitialized(&list->size, &allocFunctor, list->capacity, 8u);
+        if (idx != 0xFFFFFFFFu)
+            ((unsigned long long*)list->data)[idx] = *key;
+    }
+    return idx;
 }

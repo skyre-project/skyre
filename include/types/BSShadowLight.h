@@ -90,8 +90,8 @@ struct BSShadowLight : public BSLight {
     SKD_METHOD void ProcessCullingPasses(void* ctxSrc__p, uint32_t* counter /* src: GUESS (medium) */, void* passArgs__p, int32_t extraFlags /* src: GUESS (low) */); // sub_14155cea0
     SKD_METHOD void UpdateShadowSlots();                // sub_14155d110
     SKD_METHOD void RenderShadowMap(void* slice__p, unsigned* counter /* src: GUESS (medium) */, int accumFlags /* src: GUESS (low) */);      // sub_14155d270
-    SKD_METHOD void Destruct_14155d7f0();               // sub_14155d7f0
-    SKD_METHOD void ReleaseRefs();                      // sub_14155d830
+    __declspec(noinline) void Destruct_14155d7f0();               // sub_14155d7f0
+    __declspec(noinline) void ReleaseRefs();                      // sub_14155d830
     SKD_METHOD bool GetIsOmniLight_141588e20();         // sub_141588e20
 };
 

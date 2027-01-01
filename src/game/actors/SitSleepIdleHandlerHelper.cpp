@@ -23,7 +23,7 @@
 #include "types/MemoryManager.h"
 #include "types/TESObjectCELL.h"
 #include "types/TESForm.h"
-#include "types/Struct_1404a5b20.h"
+#include "types/PackageTarget.h"
 #include <math.h>
 #include "types/InventoryEntryData.h"
 #include "types/MiddleHighProcessData.h"

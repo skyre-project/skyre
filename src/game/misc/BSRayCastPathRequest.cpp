@@ -24,25 +24,21 @@ extern "C" void BSPathingLocation_dtor_b6ab0(void* p);
 void BSRayCastPathRequest::Destruct() {
     SKD_FN(1408e3420);
     BSPathingSearchRayCast* self = (BSPathingSearchRayCast*)this;
-    try {
-        if (*(void**)&self->type) {
-            BSTArrayHeapAllocator_Deallocate((void**)&self->type);
-            *(unsigned int*)&self->boundsMax.x = 0;
-            BSTArrayBase_dtor_e0ca0(&self->boundsMax.x);
-        } else {
-            BSTArrayBase_dtor_e0ca0(&self->boundsMax.x);
+    if (*(void**)&self->type) {
+        BSTArrayHeapAllocator_Deallocate((void**)&self->type);
+        *(unsigned int*)&self->boundsMax.x = 0;
+        BSTArrayBase_dtor_e0ca0(&self->boundsMax.x);
+    } else {
+        BSTArrayBase_dtor_e0ca0(&self->boundsMax.x);
+    }
+    BSTArrayHeapAllocator_dtor(&self->type);
+    BSPathingLocation_dtor_b6ab0(&self->goalLocationLocationZ);
+    BSPathingLocation_dtor_b6ab0(&self->startLocation[8]);
+    Struct_1408e3420_owner* owner = (Struct_1408e3420_owner*)*(char**)&self->startLocation;  // held self at +8; class not known (src: GUESS (low))
+    if (owner) {
+        long prevRefCount = _InterlockedExchangeAdd((volatile long*)&owner->refCount, -1);  // refcount value before decrement (src: GUESS (medium))
+        if (prevRefCount == 1) {
+            ((PolymorphicObject*)owner)->DeletingDtor(1);  // last ref: destroy via vtbl slot 0
         }
-        BSTArrayHeapAllocator_dtor(&self->type);
-        BSPathingLocation_dtor_b6ab0(&self->goalLocationLocationZ);
-        BSPathingLocation_dtor_b6ab0(&self->startLocation[8]);
-        Struct_1408e3420_owner* owner = (Struct_1408e3420_owner*)*(char**)&self->startLocation;  // held self at +8; class not known (src: GUESS (low))
-        if (owner) {
-            long prevRefCount = _InterlockedExchangeAdd((volatile long*)&owner->refCount, -1);  // refcount value before decrement (src: GUESS (medium))
-            if (prevRefCount == 1) {
-                ((PolymorphicObject*)owner)->DeletingDtor(1);  // last ref: destroy via vtbl slot 0
-            }
-        }
-    } catch (...) {
-        throw;
     }
 }

@@ -15,7 +15,9 @@ struct BSPlatform__BSUploadWithProgressRequest {
     virtual ~BSPlatform__BSUploadWithProgressRequest(); // slot 000 (no vtable struct)
 
     uint8_t operationProxy[16];               // 08  std::uint8_t [0x10]  // src: GUESS (confidence: high) (receiver of bnet_AsyncOperationProxy_Cancel)
-    unsigned char _pad_18[0x80];
+    unsigned char _pad_18[0x70];
+    unsigned long long totalBytes;            // 88  src: GUESS (medium)
+    unsigned long long currentBytes;          // 90  src: GUESS (medium)
     uint8_t unk98;                            // 98  std::uint8_t
     unsigned char _pad_99[0x7];
 

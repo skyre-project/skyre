@@ -369,18 +369,6 @@ struct RelGuard {
     }
 };
 }
-namespace {
-// Struct_1402bf160_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1402bf160_self {
-    unsigned char _pad_0[0x40];
-    unsigned char cellFlags;  // 40  src: GUESS (low) (field of TESObjectCELL)
-    unsigned char _pad_41[0x37];
-    float waterHeight;  // 78  // src: FO4_PDB (confidence: medium) (TESObjectCELL::fWaterHeight)
-    unsigned char _pad_7C[0xAC];
-    void* worldSpace;  // 128  src: GUESS (low) (field of TESObjectCELL)
-};
-static_assert(sizeof(Struct_1402bf160_self) == 0x130, "Struct_1402bf160_self layout");
-}
 extern "C" float TESWorldSpace_GetDefaultWaterHeight(char* p);  // 14030de80
 extern "C" unsigned long long ExtraDataList_GetSkyRegion(void* self);  // 14016f930
 typedef uint64_t u64;
@@ -1067,7 +1055,7 @@ unsigned char TESObjectCELL::IsLastLockListActorLeaving(Actor* other /* src: GUE
 // sub_1402bf160: if !(flags&1) && obj->+0x128 && |sub_14030de80(obj->+0x128) - a2| < 0.001 -> store FLT_MAX at +0x78, else store a2; returns the proximity flag.
 bool TESObjectCELL::SetWaterHeight(float afWaterHeight /* name src: FO4_PDB */) {
     SKD_FN(1402bf160);
-    Struct_1402bf160_self* self /* src: GUESS (medium) */ = (Struct_1402bf160_self*)this;
+    TESObjectCELL* self /* src: GUESS (medium) */ = (TESObjectCELL*)this;
     bool proximityHit;  // src: GUESS (medium)
     TESWorldSpace* target;  // src: GUESS (medium)
     if ((self->cellFlags & 1) == 0 && (target = (TESWorldSpace*)self->worldSpace) != 0) {

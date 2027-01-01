@@ -3,7 +3,7 @@
 #include "types/hkbBehaviorGraph.h"
 #include <windows.h>
 #include <intrin.h>
-#include "types/Struct_140acbb50.h"
+#include "types/_nested.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -93,7 +93,7 @@ extern "C" void* sub_140ad0d70(hkbBehaviorGraph* self, Struct_140ad0d70_a2* ctx 
     }
     char* saved = (char*)ctx->behavior;
     if (self->variableValueSet.unk00) {
-        long long n = self->activeNodes->count;
+        long long n = self->activeNodes->size;
         if (n > 0) {
             long long off = 0;
             do {

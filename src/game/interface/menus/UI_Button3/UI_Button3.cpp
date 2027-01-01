@@ -86,11 +86,7 @@ UI_Button3* UI_Button3::Construct(void* menu /* src: GUESS (low) */, void* extra
     UI_Button3* self = this;  // src: GUESS (confidence: medium) (read off the code: self -> UI_Button3)
     const Rect16* rect /* src: GUESS (medium) */ = (const Rect16*)rect__p;
   Rect16 rectCopy = *rect;  // copy taken before the base ctor runs  // src: GUESS (low)
-  try {
     self->UI_element::Construct(menu, 0, (const float*)&rectCopy);  // UI_element::UI_element  // src: GUESS (low)
-  } catch (...) {
-    throw;
-  }
   char* c = (char*)self;  // src: GUESS (low)
   ST(void*, 0, vtbl_141b59cc8);  // UI_Button3 vtable
   unsigned long long zero = 0;  // src: GUESS (high)

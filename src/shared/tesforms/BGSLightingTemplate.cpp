@@ -10,15 +10,6 @@
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_140295500_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140295500_this {
-    unsigned char _pad_0[0x48];
-    unsigned char lightingColors[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_140295500_this) == 0x50, "Struct_140295500_this layout");
-}
-
 extern "C" char* LightingColors_Init(char* a /* src: GUESS (low) */);  // 140203e90
 extern "C" void* crt_memset(void* dst, int val, unsigned long long n);  // 1415a97f8
 extern "C" char DAT_14181c2e8[];
@@ -47,31 +38,6 @@ extern "C" float DAT_1420d6ac0;
 extern "C" float DAT_1420d6ad8;
 extern "C" unsigned int TESForm_SetInitialized(char* a, char* b);  // 1401e60b0
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-namespace {
-// Struct_140295610_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140295610_self {
-    unsigned char _pad_0[0x20];
-    unsigned int ambientColor;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140295610_self) == 0x24, "Struct_140295610_self layout");
-}
-namespace {
-// Struct_140295690_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140295690_self {
-    unsigned char _pad_0[0x24];
-    unsigned int packed;  // 24  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140295690_self) == 0x28, "Struct_140295690_self layout");
-}
-namespace {
-// Struct_1402957a0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402957a0_self {
-    unsigned char _pad_0[0x28];
-    unsigned int color;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402957a0_self) == 0x2C, "Struct_1402957a0_self layout");
-}
-
 // sub_140295500  name: BGSLightingTemplate::BGSLightingTemplate  // src: LE_MAP (??0BGSLightingTemplate@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // BGSLightingTemplate ctor: base init, vtable store, sub-object ctors, field defaults, returns this.
 BGSLightingTemplate* BGSLightingTemplate::Construct() {
@@ -79,7 +45,7 @@ BGSLightingTemplate* BGSLightingTemplate::Construct() {
     LightingGuard g((char*)this);  // src: GUESS (low) -- RAII guard, empty destructor
     this->TESForm::Construct();
     *(void**)this = BGSLightingTemplate_vftable;
-    LightingColors_Init((char*)((Struct_140295500_this*)this)->lightingColors);
+    LightingColors_Init((char*)&this->data.directionalAmbientLightingColors);
     *(unsigned long long*)&(this->data).ambient.red = 0;
     *(unsigned long long*)&(this->data).fogColorNear.red = 0;
     *(unsigned long long*)&(this->data).fogFar = 0;
@@ -249,8 +215,8 @@ float BGSLightingTemplate::GetLightFadeEnd() {
 // sub_140295610: unpack 24-bit RGB color at +0x20 into normalized float[3]
 void BGSLightingTemplate::GetDataAmbientColor(float* out) {
     SKD_FN(140295610);
-    const Struct_140295610_self* self = (const Struct_140295610_self*)this;
-    uint32_t c = (const uint32_t)self->ambientColor;
+    const BGSLightingTemplate* self = (const BGSLightingTemplate*)this;
+    uint32_t c = (const uint32_t)(*(unsigned int*)&self->data);
     const float scale = 0.0039215689f;
     out[0] = (float)(uint8_t)c * scale;
     out[1] = (float)(uint8_t)((uint16_t)c >> 8) * scale;
@@ -261,8 +227,8 @@ void BGSLightingTemplate::GetDataAmbientColor(float* out) {
 // sub_140295690: unpack packed RGB color at +0x24 to normalized float[3]
 void BGSLightingTemplate::GetDataDirectionalColor(float* out) {
     SKD_FN(140295690);
-    const Struct_140295690_self* self = (const Struct_140295690_self*)this;
-    uint32_t packed = (const uint32_t)self->packed;
+    const BGSLightingTemplate* self = (const BGSLightingTemplate*)this;
+    uint32_t packed = (const uint32_t)(*(unsigned int*)&self->data.directional.red);
     uint8_t r = (uint8_t)packed;
     uint8_t g = (uint8_t)((uint16_t)packed >> 8);
     uint8_t b = (uint8_t)(packed >> 16);
@@ -275,8 +241,8 @@ void BGSLightingTemplate::GetDataDirectionalColor(float* out) {
 // sub_1402957a0: unpacks 3 byte channels of a packed color at +0x28 into normalized float[3]
 void BGSLightingTemplate::BGSLightingTemplate_UnpackPackedColorRGB(float* out) {
     SKD_FN(1402957a0);
-    const Struct_1402957a0_self* self = (const Struct_1402957a0_self*)this;
-    uint32_t c = (const uint32_t)self->color;
+    const BGSLightingTemplate* self = (const BGSLightingTemplate*)this;
+    uint32_t c = (const uint32_t)(*(unsigned int*)&self->data.fogColorNear.red);
     out[0] = (float)(uint8_t)c * 0.0039215689f;
     out[1] = (float)(uint8_t)((uint16_t)c >> 8) * 0.0039215689f;
     out[2] = (float)(uint8_t)(c >> 16) * 0.0039215689f;

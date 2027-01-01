@@ -63,7 +63,7 @@ struct BSGamepadDevice : public BSInputDevice {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSGamepadDevice* Construct();            // sub_140cfba80
     SKD_METHOD BSGamepadDevice* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_140cfc030
-    SKD_METHOD void** Destruct_140e12230();             // sub_140e12230
+    __declspec(noinline) void** Destruct_140e12230();             // sub_140e12230
     SKD_METHOD void NormalizeThumbstickValue_140cfbb90(int thumbX, int thumbY, float* xOut, float* yOut); // sub_140cfbb90
     SKD_METHOD float NormalizeTriggerValue(int rawValue /* src: GUESS (medium) */, float deadzone /* src: GUESS (medium) */); // sub_140cfbd40
 };

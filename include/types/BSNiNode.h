@@ -113,7 +113,7 @@ struct BSNiNode : public NiNode {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~BSNiNode();                         // slot 000
     virtual void* GetRTTI() override;                   // slot 002  retail: sub_141005490
-    virtual SKD_METHOD NiObject* CreateClone(void* cloning) override; // slot 017  sub_141004f80
+    virtual __declspec(noinline) NiObject* CreateClone(void* cloning) override; // slot 017  sub_141004f80
 
     // flat union member was: const BSNiNode_vtbl* vtbl;                    // classhdr: vtable access
 

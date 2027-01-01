@@ -39,8 +39,10 @@ struct GASPointObject {
     void* __vftable;                          // 00
     const GASPointObject_vtbl* vtbl;
     };
-    unsigned char _pad_8[0x18];
-    unsigned char objectInterface[0x8];       // 20  // src: GUESS (confidence: medium) (embedded script object interface asked for type and members)
+    unsigned char _pad_8[0x8];
+    int32_t refCount;                         // 10  // src: GUESS (confidence: medium) (low bits are the count, decreased on release)
+    unsigned char _pad_14[0xC];
+    void* objectInterface;                    // 20  // src: GUESS (confidence: medium) (embedded script object interface asked for type and members)
 };
 
 static_assert(sizeof(GASPointObject) == 0x28, "GASPointObject layout");

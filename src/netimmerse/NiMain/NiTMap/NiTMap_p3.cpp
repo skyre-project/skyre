@@ -76,33 +76,29 @@ NiTMap* NiTMap::DeletingDtor_NiAVObject(unsigned int flag /* src: GUESS (medium)
 void NiTMap::DeleteItem(char* self /* src: GUESS (medium) */) {
     SKD_FN(1402dca60);
     (void)((void*)this);
-    try {
-        // Each slot is cleared before the refcount drops; the last ref releases via vtable slot 1.
-        NiRefObject* refA = (NiRefObject*)((Struct_1402dca60_self*)self)->unk10;  // src: GUESS (medium)
-        if (refA) {
-            ((Struct_1402dca60_self*)self)->unk10 = nullptr;
-            if (_InterlockedExchangeAdd((volatile long*)&refA->_refCount, -1) == 1)
-                refA->DeleteThis();
-        }
-        NiRefObject* refB = (NiRefObject*)((Struct_1402dca60_self*)self)->unk18;  // src: GUESS (medium)
-        if (refB) {
-            ((Struct_1402dca60_self*)self)->unk18 = nullptr;
-            if (_InterlockedExchangeAdd((volatile long*)&refB->_refCount, -1) == 1)
-                refB->DeleteThis();
-        }
-        NiRefObject* refC = (NiRefObject*)((Struct_1402dca60_self*)self)->unk20;  // src: GUESS (medium)
-        if (refC) {
-            ((Struct_1402dca60_self*)self)->unk20 = nullptr;
-            if (_InterlockedExchangeAdd((volatile long*)&refC->_refCount, -1) == 1)
-                refC->DeleteThis();
-        }
-        ((Struct_1402dca60_self*)self)->unk28 = 0;
-        if (self) {
-            QueuedAttachRecord_dtor((char*)&((Struct_1402dca60_self*)self)->unk10);
-            ((void (*)(void*, unsigned long long))operator_delete_sized)(self, 0x30);
-        }
-    } catch (...) {
-        throw;
+    // Each slot is cleared before the refcount drops; the last ref releases via vtable slot 1.
+    NiRefObject* refA = (NiRefObject*)((Struct_1402dca60_self*)self)->unk10;  // src: GUESS (medium)
+    if (refA) {
+        ((Struct_1402dca60_self*)self)->unk10 = nullptr;
+        if (_InterlockedExchangeAdd((volatile long*)&refA->_refCount, -1) == 1)
+            refA->DeleteThis();
+    }
+    NiRefObject* refB = (NiRefObject*)((Struct_1402dca60_self*)self)->unk18;  // src: GUESS (medium)
+    if (refB) {
+        ((Struct_1402dca60_self*)self)->unk18 = nullptr;
+        if (_InterlockedExchangeAdd((volatile long*)&refB->_refCount, -1) == 1)
+            refB->DeleteThis();
+    }
+    NiRefObject* refC = (NiRefObject*)((Struct_1402dca60_self*)self)->unk20;  // src: GUESS (medium)
+    if (refC) {
+        ((Struct_1402dca60_self*)self)->unk20 = nullptr;
+        if (_InterlockedExchangeAdd((volatile long*)&refC->_refCount, -1) == 1)
+            refC->DeleteThis();
+    }
+    ((Struct_1402dca60_self*)self)->unk28 = 0;
+    if (self) {
+        QueuedAttachRecord_dtor((char*)&((Struct_1402dca60_self*)self)->unk10);
+        ((void (*)(void*, unsigned long long))operator_delete_sized)(self, 0x30);
     }
 }
 

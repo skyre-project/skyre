@@ -6,7 +6,7 @@
 #include <windows.h>
 #include <intrin.h>
 #include "types/bhkUnaryAction.h"
-#include "types/Struct_140aaf000.h"
+#include "types/hkOstream.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -59,7 +59,7 @@ static_assert(sizeof(Struct_141090bf0_v7) == 0x28, "Struct_141090bf0_v7 layout")
 }
 extern "C" void hkOstream_hkOstream_FromMemory(void* self, char* buf, unsigned size, bool flag);  // 140aaed20
 extern "C" void hkOstream_dtor_aeed0(void* self);  // 140aaeed0
-extern "C" void* hkOstream_write_char_const(Struct_140aaf000* self, const char* a2);
+extern "C" void* hkOstream_write_char_const(hkOstream* self, const char* a2);
 extern "C" int DAT_14369a278;
 extern "C" void* DAT_14325a898;
 namespace {
@@ -94,7 +94,7 @@ void* bhkUnaryAction::ProcessEntity(char* target /* src: GUESS (medium) */) {
                     {
                         // Log a warning: the action is being added before its targets.
                         Act a(logBuf);  // src: GUESS (medium) RAII log message formatter
-                        hkOstream_write_char_const((Struct_140aaf000*)&a,
+                        hkOstream_write_char_const((hkOstream*)&a,
                                                    "A unary action is being added to the world before its target entities.\n");
                         HavokError* lg = (HavokError*)hkSingleton_hkError_s_instance;  // src: GUESS (medium) logger instance
                         lg->message(1, 0x234F24FCu, logBuf, "e:\\buildagent\\work\\f683c548f9575350\\scripts\\_workspace\\code\\bshavok\\bhkunaryaction.cpp", 0xC7);

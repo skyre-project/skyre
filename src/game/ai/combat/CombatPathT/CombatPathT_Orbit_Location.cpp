@@ -2,6 +2,7 @@
 // retail proves their `this` is a CombatPathT_Orbit_Location (it reaches members CombatPathT_Orbit_Location has beyond its CombatPathT part, or passes
 // `this` to such a method). Methods of CombatPathT's class files keep their address tags and SKD_FN markers.
 #include "polymorphic_object.h"
+struct BSPathingRequest;
 #include "types/MemoryManager.h"
 #include "types/BGSSaveGameBuffer.h"
 #include "types/CombatPath.h"
@@ -55,14 +56,13 @@ struct Struct_1408eba70_oldRef {
 };
 static_assert(sizeof(Struct_1408eba70_oldRef) == 0x10, "Struct_1408eba70_oldRef layout");
 }
-struct Struct_1408dc9d0;
 extern "C" void* CombatPathDestinationLocation_SaveGame(CombatPathT* self, BGSSaveGameBuffer* buffer);  // 1408db8f0
 extern "C" void CombatPath_Queue(CombatPath* self);  // 1408d8fd0
 extern "C" void CombatPathDestinationLocation_LoadGame(void* self, BGSLoadGameBuffer* r);  // 1408db940
 extern "C" void CombatPath_dtor_d8c20(CombatPath* self, void* p2, void* p3, void* p4);  // 1408d8c20
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" void* DAT_143254a80;
-extern "C" unsigned char CombatPathManager_QueueRequest(long long owner, long long payload, Struct_1408dc9d0* keyPtr);
+extern "C" unsigned char CombatPathManager_QueueRequest(long long owner, long long payload, BSPathingRequest** keyPtr);
 extern "C" void CombatPathRequestOrbit_SaveGame(char* self, void* w);  // 1408dafd0
 extern "C" void CombatPathRequestOrbit_LoadGame(void* self, BGSLoadGameBuffer* r);  // 1408db020
 extern "C" void BSPathingRequest_CopyTo(long long src, BSPathingRequest* dst);  // 1411cbb10
@@ -114,7 +114,7 @@ unsigned int CombatPathT_Orbit_Location::UpdatePathRequest() {
     BSPathingRequest* outRef = req;  // src: GUESS (medium)
     if (req)
         _InterlockedIncrement((volatile long*)&req->_refCount);
-    unsigned char result = CombatPathManager_QueueRequest((long long)CombatPathManager_pInstance, (long long)this, (Struct_1408dc9d0*)&outRef);  // src: GUESS (medium)
+    unsigned char result = CombatPathManager_QueueRequest((long long)CombatPathManager_pInstance, (long long)this, (BSPathingRequest**)&outRef);  // src: GUESS (medium)
     BSPathingRequest* held = outRef;  // src: GUESS (medium)
     if (held && _InterlockedExchangeAdd((volatile long*)&*(int*)&held->_refCount, -1) == 1)
         ((PolymorphicObject*)held)->DeletingDtor(1);

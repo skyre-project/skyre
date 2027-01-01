@@ -18,14 +18,10 @@ extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int res
 extern "C" void FreeBlockAndNull_Member08(void* a);  // 140ce7b10
 extern "C" char DAT_141b58020[];
 
-extern "C" void sub_1415bd960(MarketplaceContentEntry* self /* src: GUESS (medium) */, Struct_1415bd960_source* source /* src: GUESS (low) */) {
+extern "C" void sub_1415bd960(MarketplaceContentEntry* self /* src: GUESS (medium) */, Struct_1415bd960_source* source /* src: GUESS (low) */) throw(...) {
     self->versionNumber = source->unk00;
     char* srcName = (char*)source->name;  // src: GUESS (medium)
     const char* text = srcName ? srcName : str_Empty_19;  // src: GUESS (medium)
-    try {
-        BSString_Set_0d710(&self->versionText, text, 0);
-    } catch (...) {
-        throw;
-    }
+    BSString_Set_0d710(&self->versionText, text, 0);
     FreeBlockAndNull_Member08(source);
 }

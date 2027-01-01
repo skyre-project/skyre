@@ -117,9 +117,9 @@ struct NiFloatsExtraDataController : public NiExtraDataController {
     virtual SKD_METHOD bool IsEqual(NiObject* other__p /* src: GUESS (low) */) override; // slot 01C  sub_140f7c6d0
     virtual SKD_METHOD void Update(void* pTime__p /* src: GUESS (medium) pointer to the current time value */) override; // slot 027  sub_140f7c880
     virtual SKD_METHOD const char* GetCtlrID() override; // slot 036  sub_140f7caf0
-    virtual SKD_METHOD NiInterpolator* CreatePoseInterpolator(uint16_t index) override; // slot 037  sub_140f7c960
+    virtual __declspec(noinline) NiInterpolator* CreatePoseInterpolator(uint16_t index) override; // slot 037  sub_140f7c960
     virtual SKD_METHOD void SynchronizePoseInterpolator(NiInterpolator* listHead__p /* src: GUESS (low) */, uint16_t index) override; // slot 038  sub_140f7c9f0
-    virtual SKD_METHOD NiBlendInterpolator* CreateBlendInterpolator(uint16_t index /* src: GUESS (low) */, bool managerControlled /* src: GUESS (medium) */, bool accumulate /* src: GUESS (low) */, float weightThreshold /* src: GUESS (medium) */, unsigned char arraySize /* src: GUESS (medium) */) override; // slot 039  sub_140f7ca70
+    virtual __declspec(noinline) NiBlendInterpolator* CreateBlendInterpolator(uint16_t index /* src: GUESS (low) */, bool managerControlled /* src: GUESS (medium) */, bool accumulate /* src: GUESS (low) */, float weightThreshold /* src: GUESS (medium) */, unsigned char arraySize /* src: GUESS (medium) */) override; // slot 039  sub_140f7ca70
     virtual bool InterpolatorIsCorrectType(NiInterpolator* interpolator, uint16_t index) override; // slot 03B  retail: sub_140f7cc20
 
     // flat union member was: const NiFloatsExtraDataController_vtbl* vtbl; // classhdr: vtable access
@@ -130,9 +130,9 @@ struct NiFloatsExtraDataController : public NiExtraDataController {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void LoadBinary_140f7c670(NiStream* ctx /* src: GUESS (low) */); // sub_140f7c670
-    SKD_METHOD long long Construct_140f7c7f0(long long baseArg /* src: GUESS (low) */, int value60 /* src: GUESS (low) */); // sub_140f7c7f0
+    __declspec(noinline) long long Construct_140f7c7f0(long long baseArg /* src: GUESS (low) */, int value60 /* src: GUESS (low) */); // sub_140f7c7f0
     SKD_METHOD void Destruct();                         // sub_140f7c850
-    SKD_METHOD NiFloatsExtraDataController* Construct_140f7cbd0(); // sub_140f7cbd0
+    __declspec(noinline) NiFloatsExtraDataController* Construct_140f7cbd0(); // sub_140f7cbd0
     SKD_METHOD NiFloatsExtraDataController* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_140f7cd00
     SKD_METHOD unsigned int CopyMembers(NiFloatsExtraDataController* pkDest /* name src: FO4_PDB */, void* kCloning /* name src: FO4_PDB */); // sub_140f7c5c0
     static SKD_METHOD NiFloatsExtraDataController* CreateObject(); // sub_140f7c720

@@ -39,26 +39,22 @@ struct FunctorObj {
 };
 }
 
-extern "C" unsigned sub_140860c80(Struct_14085cce0* bst /* src: GUESS (medium) */, unsigned* record /* src: GUESS (high) */) {
-    try {
-        FunctorObj functor;  // src: GUESS (medium) allocator callback bound to the array
-        functor.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        functor.arr = bst;
-        unsigned index = BSTArrayBase_AddUninitialized(&bst->unk10, &functor,  // src: GUESS (medium) slot index from allocator
-                                                       bst->unk08, 0x24);
-        long long entryDword = 9LL * (unsigned)index;  // src: GUESS (medium) 9 dwords per entry
-        char* base = (char*)bst->unk00;  // src: GUESS (medium) element storage
-        ((Struct_140860c80_base*)(&((unsigned int*)base)[entryDword]))->unk00 = record[0];
-        ((Struct_140860c80_base*)(&((unsigned int*)base)[entryDword]))->unk04 = record[1];
-        ((Struct_140860c80_base*)(&((unsigned int*)base)[entryDword]))->unk08 = record[2];
-        ((Struct_140860c80_base*)(&((unsigned int*)base)[entryDword]))->unk0C = record[3];
-        ((Struct_140860c80_base*)(&((unsigned int*)base)[entryDword]))->unk10 = record[4];
-        ((Struct_140860c80_base*)(&((unsigned int*)base)[entryDword]))->unk14 = record[5];
-        ((Struct_140860c80_base*)(&((unsigned int*)base)[entryDword]))->unk18 = record[6];
-        ((Struct_140860c80_base*)(&((unsigned int*)base)[entryDword]))->unk1C = record[7];
-        ((Struct_140860c80_base*)(&((unsigned int*)base)[entryDword]))->unk20 = record[8];
-        return index;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+extern "C" unsigned sub_140860c80(Struct_14085cce0* bst /* src: GUESS (medium) */, unsigned* record /* src: GUESS (high) */) throw(...) {
+    FunctorObj functor;  // src: GUESS (medium) allocator callback bound to the array
+    functor.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+    functor.arr = bst;
+    unsigned index = BSTArrayBase_AddUninitialized(&bst->unk10, &functor,  // src: GUESS (medium) slot index from allocator
+                                                   bst->unk08, 0x24);
+    long long entryDword = 9LL * (unsigned)index;  // src: GUESS (medium) 9 dwords per entry
+    char* base = (char*)bst->unk00;  // src: GUESS (medium) element storage
+    ((Struct_140860c80_base*)(&((unsigned int*)base)[entryDword]))->unk00 = record[0];
+    ((Struct_140860c80_base*)(&((unsigned int*)base)[entryDword]))->unk04 = record[1];
+    ((Struct_140860c80_base*)(&((unsigned int*)base)[entryDword]))->unk08 = record[2];
+    ((Struct_140860c80_base*)(&((unsigned int*)base)[entryDword]))->unk0C = record[3];
+    ((Struct_140860c80_base*)(&((unsigned int*)base)[entryDword]))->unk10 = record[4];
+    ((Struct_140860c80_base*)(&((unsigned int*)base)[entryDword]))->unk14 = record[5];
+    ((Struct_140860c80_base*)(&((unsigned int*)base)[entryDword]))->unk18 = record[6];
+    ((Struct_140860c80_base*)(&((unsigned int*)base)[entryDword]))->unk1C = record[7];
+    ((Struct_140860c80_base*)(&((unsigned int*)base)[entryDword]))->unk20 = record[8];
+    return index;  // src: GUESS (low)
 }

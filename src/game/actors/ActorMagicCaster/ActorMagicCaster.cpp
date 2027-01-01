@@ -629,20 +629,16 @@ void ActorMagicCaster::ModifyInitialAnimationState_1405c1b20() {
         void*(&loadFormBuffer)[5] = buf.head;
         char(&loadFormData)[0x28] = buf.tail;
         void* streamArgs[3];
-        try {
-            BGSLoadGameBuffer_ctor((char*)&buf);
-            BGSLoadFormData_ctor(loadFormData);
-            loadFormBuffer[0] = BGSLoadFormBuffer_vftable;
-            BGSLoadGameSubBuffer_CreateLoadFormData((void**)&outer->loadGameSubBuffer.buffer.buffer, (long long)&buf, nullptr);
-            streamArgs[0] = AnimationStreamLoadGame_vftable;
-            streamArgs[1] = loadFormBuffer;
-            IAnimationGraphManagerHolder_LoadAnimationGraphManager_53160((char**)casterSub, (char**)streamArgs);
-            MemoryManager_FreeAndNull_c2b90((void**)&outer->loadGameSubBuffer.buffer.buffer);
-            IAnimationStreamRead_dtor(streamArgs);
-            BGSLoadGameBuffer_dtor(loadFormBuffer);
-        } catch (...) {
-            throw;
-        }
+        BGSLoadGameBuffer_ctor((char*)&buf);
+        BGSLoadFormData_ctor(loadFormData);
+        loadFormBuffer[0] = BGSLoadFormBuffer_vftable;
+        BGSLoadGameSubBuffer_CreateLoadFormData((void**)&outer->loadGameSubBuffer.buffer.buffer, (long long)&buf, nullptr);
+        streamArgs[0] = AnimationStreamLoadGame_vftable;
+        streamArgs[1] = loadFormBuffer;
+        IAnimationGraphManagerHolder_LoadAnimationGraphManager_53160((char**)casterSub, (char**)streamArgs);
+        MemoryManager_FreeAndNull_c2b90((void**)&outer->loadGameSubBuffer.buffer.buffer);
+        IAnimationStreamRead_dtor(streamArgs);
+        BGSLoadGameBuffer_dtor(loadFormBuffer);
     }
 }
 
@@ -700,13 +696,9 @@ bool ActorMagicCaster::InitializeAnimationGraphVariables(char** aspNewGraph /* n
                 if (ActorMagicCaster_InitializeAnimationGraphVariables_guard > _Init_thread_epoch) {
                     crt_Init_thread_header(&ActorMagicCaster_InitializeAnimationGraphVariables_guard);
                     if (ActorMagicCaster_InitializeAnimationGraphVariables_guard == -1) {
-                        try {
-                            BSFixedString_ctor_b0f90(&g_striHandType, "iHandType");
-                            crt_atexit(BSFixedString_Release_On_91d10);
-                            crt_Init_thread_footer(&ActorMagicCaster_InitializeAnimationGraphVariables_guard);
-                        } catch (...) {
-                            throw;
-                        }
+                        BSFixedString_ctor_b0f90(&g_striHandType, "iHandType");
+                        crt_atexit(BSFixedString_Release_On_91d10);
+                        crt_Init_thread_footer(&ActorMagicCaster_InitializeAnimationGraphVariables_guard);
                     }
                 }
                 BShkbAnimationGraph_SetGraphVariableInt_d31d0(*aspNewGraph, (long long*)&g_striHandType, handTypeValue);

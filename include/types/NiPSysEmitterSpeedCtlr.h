@@ -127,7 +127,7 @@ struct NiPSysEmitterSpeedCtlr : public NiPSysModifierFloatCtlr {
     // flat union member was: const NiPSysEmitterSpeedCtlr_vtbl* vtbl;      // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void** CreateClone(NiCloningProcess* cloning /* src: FO4_PDB */ /* src: GUESS (low) */); // sub_140faf3e0
+    __declspec(noinline) void** CreateClone(NiCloningProcess* cloning /* src: FO4_PDB */ /* src: GUESS (low) */); // sub_140faf3e0
     SKD_METHOD NiPSysEmitterSpeedCtlr* Construct_140faf5c0(const char* name /* src: GUESS (low) */); // sub_140faf5c0
     SKD_METHOD NiPSysEmitterSpeedCtlr* Construct_140faf5f0(); // sub_140faf5f0
     SKD_METHOD bool InterpTargetIsCorrectType(NiObjectNET* owner__p /* src: FO4_PDB */ /* src: GUESS (medium) */);           // sub_140faf620

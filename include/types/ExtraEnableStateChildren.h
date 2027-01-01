@@ -34,7 +34,7 @@ struct ExtraEnableStateChildren : public BSExtraData {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD long long DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_14017c7f0
-    SKD_METHOD void** Destruct();                       // sub_140182a30
+    __declspec(noinline) void** Destruct();                       // sub_140182a30
 };
 
 static_assert(sizeof(ExtraEnableStateChildren) == 0x20, "ExtraEnableStateChildren layout");

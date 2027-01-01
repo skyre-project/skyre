@@ -30,27 +30,23 @@ struct CatRec {
 };
 }
 
-extern "C" __declspec(safebuffers) bool sub_140942370(Struct_140942370_a1* object /* src: GUESS (low) */, double category /* src: GUESS (medium) */) {
-    try {
-        CatRec r;
-        OutRec o;
-        r.p = 0;
+extern "C" __declspec(safebuffers) bool sub_140942370(Struct_140942370_a1* object /* src: GUESS (low) */, double category /* src: GUESS (medium) */) throw(...) {
+    CatRec r;
+    OutRec o;
+    r.p = 0;
+    o.p = 0;
+    o.flags = 0;
+    r.flags = 3;
+    r.d = category;
+    bool succeeded;
+    GFxValue_ObjectInterface_Invoke(object->objectInterface, object->valueHandle, (long long)&o, "SelectCategory",
+                                    &r, 1, (object->valueType & 0x8f) == 8);
+    succeeded = (o.flags & 0x8f) == 2 && (char)o.q;
+    if ((o.flags & 0x40) != 0) {
+        GFxValue_ObjectInterface_ObjectRelease((void*)o.p, &o.p, (int*)o.q);
         o.p = 0;
-        o.flags = 0;
-        r.flags = 3;
-        r.d = category;
-        bool succeeded;
-        GFxValue_ObjectInterface_Invoke(object->objectInterface, object->valueHandle, (long long)&o, "SelectCategory",
-                                        &r, 1, (object->valueType & 0x8f) == 8);
-        succeeded = (o.flags & 0x8f) == 2 && (char)o.q;
-        if ((o.flags & 0x40) != 0) {
-            GFxValue_ObjectInterface_ObjectRelease((void*)o.p, &o.p, (int*)o.q);
-            o.p = 0;
-        }
-        if ((r.flags & 0x40) != 0)
-            GFxValue_ObjectInterface_ObjectRelease((void*)r.p, &r.p, (int*)*(long long*)&r.d);
-        return succeeded;
-    } catch (...) {
-        throw;
     }
+    if ((r.flags & 0x40) != 0)
+        GFxValue_ObjectInterface_ObjectRelease((void*)r.p, &r.p, (int*)*(long long*)&r.d);
+    return succeeded;
 }

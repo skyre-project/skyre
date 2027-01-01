@@ -904,29 +904,21 @@ long long BSLight::Destruct_1415787b0() {
     Struct_1415787b0* self /* src: GUESS (medium) */ = (Struct_1415787b0*)this;
     Struct_1415787b0_holder* holder;          // src: GUESS (medium) -- sub-object at self+0x18, freed below
     NiRefObject* refCounted;  // src: GUESS (medium) -- refcounted ptr at holder+0x10
-    try {
-        holder = (Struct_1415787b0_holder*)self->unk18;
-        refCounted = (NiRefObject*)holder->refCounted;
-        if (refCounted) {
-            // clear the slot first, then drop one reference; destroy on last release
-            holder->refCounted = 0;
-            if (_InterlockedExchangeAdd((volatile long*)&refCounted->_refCount, -1) == 1)
-                refCounted->DeleteThis();
-        }
-        ((void (*)(void* block, unsigned long long size))operator_delete_sized)(holder, 0x18);
-        return ((long long (*)(void* a1))NiTListBase_RemoveAll)(self);
-    } catch (...) {
-        throw;
+    holder = (Struct_1415787b0_holder*)self->unk18;
+    refCounted = (NiRefObject*)holder->refCounted;
+    if (refCounted) {
+        // clear the slot first, then drop one reference; destroy on last release
+        holder->refCounted = 0;
+        if (_InterlockedExchangeAdd((volatile long*)&refCounted->_refCount, -1) == 1)
+            refCounted->DeleteThis();
     }
+    ((void (*)(void* block, unsigned long long size))operator_delete_sized)(holder, 0x18);
+    return ((long long (*)(void* a1))NiTListBase_RemoveAll)(self);
 }
 
 // sub_141578820  name: BSLight::ClearNodeList  // src: GUESS (confidence: medium) (ClearRefcountedNodeList on the light)
 // sub_141578820: forwards a1 to sub_141578890 under an EH frame (leaf thunk).
 long long BSLight::ClearNodeList() {
     SKD_FN(141578820);
-  try {
     return ((long long (*)(void* p))NiTListBase_RemoveAll)(this);
-  } catch (...) {
-    throw;
-  }
 }

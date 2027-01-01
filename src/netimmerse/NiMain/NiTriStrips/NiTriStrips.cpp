@@ -70,19 +70,15 @@ void* NiTriStrips::Clone(void* kCloning /* name src: FO4_PDB */) {
 // NiTriStrips factory: allocate 0x88 from MM, init strips, base ctor, set vtable.
 NiTriStrips* NiTriStrips::Create(unsigned short initFlags /* src: GUESS (low) */, NiPoint3* initParam /* src: GUESS (low) */, void* ptrArg4 /* src: GUESS (low) */, void* ptrArg5 /* src: GUESS (low) */, unsigned short shortArg6 /* src: GUESS (low) */, unsigned short shortArg7 /* src: GUESS (low) */, void* ptrArg8 /* src: GUESS (low) */, void* ptrArg9 /* src: GUESS (low) */) {
     SKD_FN(140f19670);
-    try {
-        NiTriStripsData* strips;  // src: GUESS (high) -- NiTriStrips object, 0x88 bytes
-        // one-time MM init guard
-        strips = (NiTriStripsData*)MemoryManager::Instance().Allocate(0x88, 0, 0);
-        if (strips)
-            strips = strips->Construct_140f18a70(initFlags, initParam, ptrArg4, ptrArg5, shortArg6, shortArg7, ptrArg8, ptrArg9);
-        this->Construct_140f1f420((NiSkinInstance*)strips);  // base ctor; src: GUESS (low)
-        // store NiTriStrips vtable into the object
-        (*(void**)this) = NiTriStrips_vftable;
-        return this;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    NiTriStripsData* strips;  // src: GUESS (high) -- NiTriStrips object, 0x88 bytes
+    // one-time MM init guard
+    strips = (NiTriStripsData*)MemoryManager::Instance().Allocate(0x88, 0, 0);
+    if (strips)
+        strips = strips->Construct_140f18a70(initFlags, initParam, ptrArg4, ptrArg5, shortArg6, shortArg7, ptrArg8, ptrArg9);
+    this->Construct_140f1f420((NiSkinInstance*)strips);  // base ctor; src: GUESS (low)
+    // store NiTriStrips vtable into the object
+    (*(void**)this) = NiTriStrips_vftable;
+    return this;  // src: GUESS (low)
 }
 
 // sub_140f19770  name: NiTriStrips::NiTriStrips  // src: GUESS (confidence: medium) (sets self's vtable to NiTriStrips, base-inits self, returns self; allocates a 0x88-byte object, so a)
@@ -109,17 +105,13 @@ NiTriStrips* NiTriStrips::Construct_140f19770(unsigned short vertexCount /* src:
 // NiTriStrips placement constructor: pool-alloc 0x88 bytes, init strips, set vtable, return this.
 NiTriStrips* NiTriStrips::Construct_140f19870(unsigned short vertexCount /* src: GUESS (low) */, NiPoint3* vertices /* src: GUESS (low) */, long long colors /* src: GUESS (low) */, short triangleCount /* src: GUESS (low) */, short stripCount /* src: GUESS (low) */, long long stripLengths /* src: GUESS (low) */, long long stripLists /* src: GUESS (low) */) {
     SKD_FN(140f19870);
-    try {
-        NiTriStripsData* mem = (NiTriStripsData*)MemoryManager::Instance().Allocate(0x88, 0, false);  // src: GUESS (medium)
-        // Base ctor runs even if the pool allocation returned null; only the data build is skipped.
-        if (mem)
-            mem = NiTriStripsData_ctor_18b90(mem, vertexCount, vertices, colors, triangleCount, stripCount, stripLengths, stripLists);
-        this->Construct_140f1f420((NiSkinInstance*)mem);
-        (*(void**)this) = NiTriStrips_vftable;
-        return this;
-    } catch (...) {
-        throw;
-    }
+    NiTriStripsData* mem = (NiTriStripsData*)MemoryManager::Instance().Allocate(0x88, 0, false);  // src: GUESS (medium)
+    // Base ctor runs even if the pool allocation returned null; only the data build is skipped.
+    if (mem)
+        mem = NiTriStripsData_ctor_18b90(mem, vertexCount, vertices, colors, triangleCount, stripCount, stripLengths, stripLists);
+    this->Construct_140f1f420((NiSkinInstance*)mem);
+    (*(void**)this) = NiTriStrips_vftable;
+    return this;
 }
 
 // sub_140f19960  name: NiTriStrips::NiTriStrips  // src: GUESS (confidence: medium) (writes the class vtable to self and returns self; allocates 0x88 object and passes it to a base init)
@@ -145,16 +137,12 @@ NiTriStrips* NiTriStrips::Construct_140f19960(unsigned short vertexCount /* src:
 // NiTriStrips placement constructor: pool-alloc 0x88 bytes, init strips, set vtable, return this.
 NiTriStrips* NiTriStrips::Construct_140f19a60(unsigned short numVertices /* src: GUESS (low) */, NiPoint3* vertices /* src: GUESS (low) */, long long normals /* src: GUESS (low) */, short numTriangles /* src: GUESS (low) */, short numStrips /* src: GUESS (low) */, long long stripLengths /* src: GUESS (low) */, long long points /* src: GUESS (low) */) {
     SKD_FN(140f19a60);
-    try {
-        NiTriStripsData* strips = (NiTriStripsData*)MemoryManager::Instance().Allocate(0x88, 0, false);  // src: GUESS (medium)
-        if (strips)
-            strips = NiTriStripsData_ctor_18ca0(strips, numVertices, vertices, normals, numTriangles, numStrips, stripLengths, points);
-        this->Construct_140f1f420((NiSkinInstance*)strips);
-        (*(void**)this) = NiTriStrips_vftable;  // placement ctor: install NiTriStrips vtable
-        return this;
-    } catch (...) {
-        throw;
-    }
+    NiTriStripsData* strips = (NiTriStripsData*)MemoryManager::Instance().Allocate(0x88, 0, false);  // src: GUESS (medium)
+    if (strips)
+        strips = NiTriStripsData_ctor_18ca0(strips, numVertices, vertices, normals, numTriangles, numStrips, stripLengths, points);
+    this->Construct_140f1f420((NiSkinInstance*)strips);
+    (*(void**)this) = NiTriStrips_vftable;  // placement ctor: install NiTriStrips vtable
+    return this;
 }
 
 // sub_140f19b50  name: NiTriStrips::Create  // src: GUESS (confidence: medium) (allocates 0x88-byte object, runs the constructor helper sub_140f18d20, returns the result through th)
@@ -162,33 +150,25 @@ NiTriStrips* NiTriStrips::Construct_140f19a60(unsigned short numVertices /* src:
 // Stores the new object into *self via sub_140f1f420, then installs the NiTriStrips vtable.
 NiTriStrips* NiTriStrips::Create_140f19b50(unsigned short flags16 /* src: GUESS (low) */, NiPoint3* vertices /* src: GUESS (low) */, NiPoint3* normals /* src: GUESS (low) */, int arg5 /* src: GUESS (low) */, short triangleCount /* src: GUESS (low) */, short stripCount /* src: GUESS (low) */, long long stripLengths /* src: GUESS (low) */, long long stripLists /* src: GUESS (low) */) {
     SKD_FN(140f19b50);
-    try {
-        void* obj /* src: GUESS (high) (raw allocation, passed to the constructor) */ = MemoryManager::Instance().Allocate(0x88, 0, 0);
-        if (obj)
-            obj = NiTriStripsData_ctor_18d20(obj, flags16, vertices, normals, arg5, triangleCount, stripCount, stripLengths, stripLists);
-        this->Construct_140f1f420((NiSkinInstance*)obj);
-        *((void**)this) = NiTriStrips_vftable;
-        return this;
-    } catch (...) {
-        throw;
-    }
+    void* obj /* src: GUESS (high) (raw allocation, passed to the constructor) */ = MemoryManager::Instance().Allocate(0x88, 0, 0);
+    if (obj)
+        obj = NiTriStripsData_ctor_18d20(obj, flags16, vertices, normals, arg5, triangleCount, stripCount, stripLengths, stripLists);
+    this->Construct_140f1f420((NiSkinInstance*)obj);
+    *((void**)this) = NiTriStrips_vftable;
+    return this;
 }
 
 // sub_140f19c50  name: NiTriStrips::Create  // src: GUESS (confidence: medium) (factory: 0x88 alloc, InitStrips, vtable store)
 // NiTriStrips factory: lazy-init guard, allocate 0x88 bytes, construct via sub_140f18da0/sub_140f1f420, set vtable.
 NiTriStrips* NiTriStrips::Create_140f19c50(unsigned short numPoints /* src: GUESS (low) */, NiPoint3* dataPtr /* src: GUESS (low) */, short stripCount /* src: GUESS (low) */, unsigned short triangleCount /* src: GUESS (low) */, void* stripLengths /* src: GUESS (low) */, void* stripLists /* src: GUESS (low) */) {
     SKD_FN(140f19c50);
-    try {
-        NiTriStripsData* strips;  // src: GUESS (medium)
-        strips = (NiTriStripsData*)MemoryManager::Instance().Allocate(0x88, 0, 0);
-        if (strips)
-            strips = sub_140f18da0(strips, numPoints, dataPtr, stripCount, triangleCount, stripLengths, stripLists);
-        this->Construct_140f1f420((NiSkinInstance*)strips);
-        (*(void**)this) = NiTriStrips_vftable;  // vtable store after construction
-        return this;
-    } catch (...) {
-        throw;
-    }
+    NiTriStripsData* strips;  // src: GUESS (medium)
+    strips = (NiTriStripsData*)MemoryManager::Instance().Allocate(0x88, 0, 0);
+    if (strips)
+        strips = sub_140f18da0(strips, numPoints, dataPtr, stripCount, triangleCount, stripLengths, stripLists);
+    this->Construct_140f1f420((NiSkinInstance*)strips);
+    (*(void**)this) = NiTriStrips_vftable;  // vtable store after construction
+    return this;
 }
 
 // sub_140f19d30  name: NiTriStrips::~NiTriStrips  // src: GUESS (confidence: medium) (runs base dtor, then resets vtable to NiTriStrips)

@@ -59,23 +59,19 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 MagicCaster* MagicCaster__PostCreationCallback::Construct(void* owner /* src: GUESS (low) */, char flags40 /* src: GUESS (low) */, void* secondary /* src: GUESS (low) */, void* tertiary /* src: GUESS (low) */, float power /* src: GUESS (low) */, char flags41 /* src: GUESS (low) */, char flags42 /* src: GUESS (low) */, void* ref38 /* src: GUESS (low) */, MagicItem* spell /* src: GUESS (medium) */) {
     SKD_FN(1405cfc30);
     MagicCaster* self /* src: GUESS (high) */ = (MagicCaster*)this;
-    try {
-        (*(void**)self) = MagicCaster_PostCreationCallback_vftable;
-        self->sounds.data = owner;
-        *(void**)&self->sounds.capacity = secondary;
-        *(void**)&self->sounds.size = tertiary;
-        self->currentSpell = spell;
-        *(float*)&self->state = power;
-        *(void**)&self->currentSpellCost = ref38;
-        *(char*)&self->nextTargetUpdate = flags40;
-        ((Struct_1405cfc30_self*)self)->adjustHostileOnly = flags41;
-        ((Struct_1405cfc30_self*)self)->targetsCasterLocation = flags42;
-        Actor* desired = ((MagicCaster*)owner)->GetCasterAsActor();  // src: GUESS (low)
-        *(void**)&self->desiredTarget = desired;
-        return self;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    (*(void**)self) = MagicCaster_PostCreationCallback_vftable;
+    self->sounds.data = owner;
+    *(void**)&self->sounds.capacity = secondary;
+    *(void**)&self->sounds.size = tertiary;
+    self->currentSpell = spell;
+    *(float*)&self->state = power;
+    *(void**)&self->currentSpellCost = ref38;
+    *(char*)&self->nextTargetUpdate = flags40;
+    ((Struct_1405cfc30_self*)self)->adjustHostileOnly = flags41;
+    ((Struct_1405cfc30_self*)self)->targetsCasterLocation = flags42;
+    Actor* desired = ((MagicCaster*)owner)->GetCasterAsActor();  // src: GUESS (low)
+    *(void**)&self->desiredTarget = desired;
+    return self;  // src: GUESS (low)
 }
 
 // sub_1405cfcc0  name: MagicCaster::PostCreationCallback::ModifyActiveEffect  // src: LE_MAP (?ModifyActiveEffect@PostCreationCallback@MagicCaster@@UAEXPAVActiveEffect@@@Z, matched by vtable slot 0x1 of MagicCaster::PostCreationCallback)

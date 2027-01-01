@@ -9,9 +9,5 @@ extern "C" void BSScript_BoundScript_SimpleValue_DestructValue(MemoryManager* a1
 void BSScript__SimpleValue::Destruct_141497120() {
     SKD_FN(141497120);
     MemoryManager* arg /* src: GUESS (low) */ = (MemoryManager*)this;
-    try {
-        BSScript_BoundScript_SimpleValue_DestructValue(arg);
-    } catch (...) {
-        throw;
-    }
+    BSScript_BoundScript_SimpleValue_DestructValue(arg);
 }

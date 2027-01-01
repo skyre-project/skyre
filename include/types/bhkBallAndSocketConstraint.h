@@ -114,11 +114,11 @@ struct bhkBallAndSocketConstraint : public bhkConstraint {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD bhkBallAndSocketConstraint* DeletingDtor_14109e5e0(unsigned int deleteFlags /* src: GUESS (high) */); // sub_14109e5e0
-    SKD_METHOD void** DeletingDtor_1410b5dd0(long long unusedArg /* src: GUESS (low) */); // sub_1410b5dd0
+    __declspec(noinline) void** DeletingDtor_1410b5dd0(long long unusedArg /* src: GUESS (low) */); // sub_1410b5dd0
     SKD_METHOD void** CreateRefObject(void* context /* src: GUESS (low) */); // sub_1410b5ee0
     SKD_METHOD bhkSerializable* GetCinfo(bool* isNull /* src: GUESS (medium) */); // sub_1410b5fe0
     __declspec(noinline) void KillCinfo(bool doRelease /* src: GUESS (medium) */);           // sub_1410b60d0
-    static SKD_METHOD bhkBallAndSocketConstraint* Create_1410b5e10(); // sub_1410b5e10
+    static __declspec(noinline) bhkBallAndSocketConstraint* Create_1410b5e10(); // sub_1410b5e10
     static __declspec(noinline) bhkBallAndSocketConstraint* Create_1410b61a0(); // sub_1410b61a0
 };
 

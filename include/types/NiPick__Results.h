@@ -37,7 +37,7 @@ struct NiPick__Results : public NiTScrapArray {
     SKD_METHOD unsigned SetAt(unsigned idx /* src: GUESS (medium) */, long long* value /* src: GUESS (medium) */); // sub_140f230c0
     SKD_METHOD void SortResults();                      // sub_140f1fc40
     SKD_METHOD void FindClosest();                      // sub_140f1fd10
-    SKD_METHOD void* AddNew(BSTriShape* ref /* src: GUESS (medium) */); // sub_140f22f60
+    __declspec(noinline) void* AddNew(BSTriShape* ref /* src: GUESS (medium) */); // sub_140f22f60
 };
 
 static_assert(sizeof(NiPick__Results) == 0x20, "NiPick__Results layout");

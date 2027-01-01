@@ -2,6 +2,8 @@
 // Layout: types/Actor.h
 // Part 13: methods whose helper headers / declarations cannot share a translation unit with Actor.cpp.
 #include "engine_slots.h"
+struct BipedAnim;
+#include "types/PackageTarget.h"
 #include "types/IMovementControllerRegisterInterface.h"
 #include "types/SyncQueueObj.h"
 #include "types/IMovementQueryDeltas.h"
@@ -60,7 +62,6 @@
 #include "types/ImageSpaceModifierInstanceForm.h"
 #include "types/UI.h"
 #include "types/VATS.h"
-#include "types/Struct_1401944d0.h"
 #include "types/Struct_1404048e0.h"
 #include "global_names.h"  // global names
 #include "types/bhkUtilFunctions.h"
@@ -1171,7 +1172,7 @@ struct MountPackage {
         PackageLocation_SetLocReference(location, horse);
         package->SetPackageLocation((PackageLocation*)location);
         PackageTarget_ctor(target);
-        package->SetPackageTarget((Struct_1404a5840*)target);
+        package->SetPackageTarget((PackageTarget*)target);
         package->procedureType = kProcedure;
         PackageTarget_SetTargType(package->packTarg, 0);
         PackageTarget_SetTargReference(package->packTarg, horse);
@@ -2052,7 +2053,7 @@ void* Actor::GetWeaponPosition_c9fa0(bool firstPerson /* src: GUESS (low) */) {
     if (node3D) {
         NiNode* result;  // src: GUESS (low)
         if (this->currentProcess) {
-            Struct_1401944d0* biped = (Struct_1401944d0*)this->GetBiped2();  // src: GUESS (medium)
+            BipedAnim** biped = (BipedAnim**)this->GetBiped2();  // src: GUESS (medium)
             if (firstPerson)
                 result = (NiNode*)AIProcess_GetShieldBone(this->currentProcess, biped);
             else

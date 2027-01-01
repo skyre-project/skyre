@@ -73,63 +73,59 @@ static_assert(sizeof(Struct_1404d1ce0_self) == 0x28, "Struct_1404d1ce0_self layo
 extern "C" void sub_1411e6410(BSNavmesh* p);
 extern "C" bool BSNavmeshInfo_GetNavMesh(void* self, void* out);  // 1411eaa10
 
-extern "C" long long sub_1404d1ce0(Struct_1404d1ce0_self* self /* src: GUESS (medium) */, long long unused /* src: GUESS (low) */, bool freeArray /* src: GUESS (medium) */) {
-    try {
-        long long entries = self->entries;  // src: GUESS (medium)
-        if (entries) {
-            int count = self->capacity;  // src: GUESS (medium)
-            if (count) {
-                Struct_1404d1ce0_entry* entry = (Struct_1404d1ce0_entry*)&((Struct_1404d1ce0_entries*)entries)->unk08[0];  // src: GUESS (medium)
-                do {
-                    --count;
-                    if (entry->next) {
-                        unsigned childIdx = 0;  // src: GUESS (medium)
-                        Struct_1404d1ce0_item* item = (Struct_1404d1ce0_item*)*(char**)entry;  // src: GUESS (medium)
-                        for (; childIdx < item->count; ++childIdx) {
-                            unsigned refIdx = 0;  // src: GUESS (medium)
-                            long long refOffset = 8LL * childIdx;  // src: GUESS (medium)
-                            entries = *(long long*)(refOffset + item->entries);
-                            if (((Struct_1404d1ce0_entries*)entries)->navMeshInfoCount) {
-                                do {
-                                    BSNavmesh* child = 0;  // src: GUESS (medium) [retyped child -> BSNavmesh: GUESS (confidence: medium), read off the code]
-                                    if (BSNavmeshInfo_GetNavMesh(((char**)(((Struct_1404d1ce0_unk18*)(*(char**)(refOffset + item->entries)))->navMeshInfos))[refIdx], &child))
-                                        sub_1411e6410(child);
-                                    BSNavmesh* childRef = child;  // src: GUESS (medium)
-                                    if (child && _InterlockedExchangeAdd((volatile long*)&child->_refCount, -1) == 1)
-                                        ((PolymorphicObject*)childRef)->DeletingDtor(1);
-                                    ++refIdx;
-                                    item = (Struct_1404d1ce0_item*)*(char**)entry;
-                                    entries = item->entries;
-                                } while (refIdx < ((Struct_1404d1ce0_entries_b*)(*(char**)(refOffset + entries)))->navMeshInfoCount);
-                            }
-                        }
-                        entry->next = 0;
-                        NiRefObject* owner = (NiRefObject*)*(char**)entry;  // src: GUESS (medium)
-                        if (owner) {
-                            entries = (unsigned)_InterlockedExchangeAdd((volatile long*)&owner->_refCount, -1);
-                            if ((int)entries == 1)
-                                owner->DeleteThis();
+extern "C" long long sub_1404d1ce0(Struct_1404d1ce0_self* self /* src: GUESS (medium) */, long long unused /* src: GUESS (low) */, bool freeArray /* src: GUESS (medium) */) throw(...) {
+    long long entries = self->entries;  // src: GUESS (medium)
+    if (entries) {
+        int count = self->capacity;  // src: GUESS (medium)
+        if (count) {
+            Struct_1404d1ce0_entry* entry = (Struct_1404d1ce0_entry*)&((Struct_1404d1ce0_entries*)entries)->unk08[0];  // src: GUESS (medium)
+            do {
+                --count;
+                if (entry->next) {
+                    unsigned childIdx = 0;  // src: GUESS (medium)
+                    Struct_1404d1ce0_item* item = (Struct_1404d1ce0_item*)*(char**)entry;  // src: GUESS (medium)
+                    for (; childIdx < item->count; ++childIdx) {
+                        unsigned refIdx = 0;  // src: GUESS (medium)
+                        long long refOffset = 8LL * childIdx;  // src: GUESS (medium)
+                        entries = *(long long*)(refOffset + item->entries);
+                        if (((Struct_1404d1ce0_entries*)entries)->navMeshInfoCount) {
+                            do {
+                                BSNavmesh* child = 0;  // src: GUESS (medium) [retyped child -> BSNavmesh: GUESS (confidence: medium), read off the code]
+                                if (BSNavmeshInfo_GetNavMesh(((char**)(((Struct_1404d1ce0_unk18*)(*(char**)(refOffset + item->entries)))->navMeshInfos))[refIdx], &child))
+                                    sub_1411e6410(child);
+                                BSNavmesh* childRef = child;  // src: GUESS (medium)
+                                if (child && _InterlockedExchangeAdd((volatile long*)&child->_refCount, -1) == 1)
+                                    ((PolymorphicObject*)childRef)->DeletingDtor(1);
+                                ++refIdx;
+                                item = (Struct_1404d1ce0_item*)*(char**)entry;
+                                entries = item->entries;
+                            } while (refIdx < ((Struct_1404d1ce0_entries_b*)(*(char**)(refOffset + entries)))->navMeshInfoCount);
                         }
                     }
-                    ++entry;
-                } while (count);
-                count = self->capacity;
-            }
-            if (freeArray) {
-                long long oldEntries = self->entries;  // src: GUESS (medium)
-                MemoryManager::Instance().Deallocate((void*)oldEntries, false);
-                self->capacity = 0;
-                self->entries = 0;
-                count = 0;
-            }
-            self->freeCount = count;
-            self->freeIndex = count;
-        } else {
-            *(long long*)&self->capacity = 0;
-            self->freeIndex = 0;
+                    entry->next = 0;
+                    NiRefObject* owner = (NiRefObject*)*(char**)entry;  // src: GUESS (medium)
+                    if (owner) {
+                        entries = (unsigned)_InterlockedExchangeAdd((volatile long*)&owner->_refCount, -1);
+                        if ((int)entries == 1)
+                            owner->DeleteThis();
+                    }
+                }
+                ++entry;
+            } while (count);
+            count = self->capacity;
         }
-        return entries;  // src: GUESS (low)
-    } catch (...) {
-        throw;
+        if (freeArray) {
+            long long oldEntries = self->entries;  // src: GUESS (medium)
+            MemoryManager::Instance().Deallocate((void*)oldEntries, false);
+            self->capacity = 0;
+            self->entries = 0;
+            count = 0;
+        }
+        self->freeCount = count;
+        self->freeIndex = count;
+    } else {
+        *(long long*)&self->capacity = 0;
+        self->freeIndex = 0;
     }
+    return entries;  // src: GUESS (low)
 }

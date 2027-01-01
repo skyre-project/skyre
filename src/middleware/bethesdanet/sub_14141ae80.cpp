@@ -12,19 +12,15 @@ static_assert(sizeof(Struct_14141ae80_a1) == 0x20, "Struct_14141ae80_a1 layout")
 }
 typedef void* (*sub_14141ae80_fn)(void*);
 
-extern "C" void* sub_14141ae80(Struct_14141ae80_a1* self /* src: GUESS (high) */) {
+extern "C" void* sub_14141ae80(Struct_14141ae80_a1* self /* src: GUESS (high) */) throw(...) {
     void* result;
-    try {
-        sub_14141ae80_fn f = *(sub_14141ae80_fn*)&self->deleter;
-        if (f) {
-            result = f(self->resource);
-            self->resource = 0;
-        } else {
-            self->resource = 0;
-            result = f;
-        }
-    } catch (...) {
-        throw;
+    sub_14141ae80_fn f = *(sub_14141ae80_fn*)&self->deleter;
+    if (f) {
+        result = f(self->resource);
+        self->resource = 0;
+    } else {
+        self->resource = 0;
+        result = f;
     }
     return result;
 }

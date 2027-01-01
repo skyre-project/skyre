@@ -42,7 +42,10 @@ struct NavMeshSearchLOS : public AStarSearch {
     unsigned char _pad_184[0x4];
     void* LOSMap;                             // 188  // src: FO4_PDB (confidence: medium) NavMeshSearchLOS::spLOSMap (old: unk188)
     uint8_t hasGoalNode;                      // 190  std::uint8_t  // src: FO4_PDB (confidence: medium) NavMeshSearchLOS::bHasGoalNode (old: unk190)
-    unsigned char _pad_191[0x17];
+    unsigned char _pad_191[0x7];
+    void* goalNavmesh;                        // 198  src: GUESS (medium)
+    unsigned short goalTriangle;              // 1A0  src: GUESS (medium)
+    unsigned char _pad_1A2[0x6];
     uint64_t goalNodeLocation;                // 1A8  std::uint64_t  // src: FO4_PDB (confidence: medium) NavMeshSearchLOS::GoalNode.Location (follows the goal flag and node, where Fallout 4 has the goal location)
     uint32_t goalNodeLocationZ;               // 1B0  std::uint32_t  // src: FO4_PDB (confidence: medium) NavMeshSearchLOS::GoalNode.Location.z (third float of the goal node location in the same run)
     unsigned char _pad_1B4[0x4];

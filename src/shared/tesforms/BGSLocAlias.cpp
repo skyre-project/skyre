@@ -75,27 +75,23 @@ extern "C" void* RTDynamicCast_a97da(void* obj, long off, void* from, void* to, 
 BGSLocAlias* BGSLocAlias::Construct_1403921b0() {
     SKD_FN(1403921b0);
     char* lazyObj = 0;  // src: GUESS (low) (result of allocation + init, stored at +0x58)
-    try {
-        *(void**)this = BGSBaseAlias_vftable;
-        BSFixedString_ctor_4c4c0((char**)&this->aliasName, 0);  // src: GUESS (low)
-        this->owningQuest = nullptr;
-        this->aliasID = 0xFFFFFFFFu;
-        this->flags = 0;
-        this->fillType = 0;
-        *(void**)this = BGSLocAlias_vftable;  // second vtable set, overrides the first
-        this->forcedLoc = 0;
-        *(unsigned*)&this->fromRefAliasID = 0xFFFFFFFFu;
-        this->forcedFromAliasFilter = 0;
-        *(long long*)&this->fromEventIndex = -1;
-        this->externalQuest = 0;
-        *(unsigned*)&this->externalAliasID = 0xFFFFFFFFu;
-        Opaque_1403921b0_allocBlock* allocBlock = (Opaque_1403921b0_allocBlock*)MemoryManager::Instance().Allocate(8, 0, 0);  // src: GUESS (medium) (8-byte allocation)
-        if (allocBlock)
-            lazyObj = TESCondition_ctor((char*)allocBlock);
-        *(char**)&this->conditions = lazyObj;
-    } catch (...) {
-        throw;
-    }
+    *(void**)this = BGSBaseAlias_vftable;
+    BSFixedString_ctor_4c4c0((char**)&this->aliasName, 0);  // src: GUESS (low)
+    this->owningQuest = nullptr;
+    this->aliasID = 0xFFFFFFFFu;
+    this->flags = 0;
+    this->fillType = 0;
+    *(void**)this = BGSLocAlias_vftable;  // second vtable set, overrides the first
+    this->forcedLoc = 0;
+    *(unsigned*)&this->fromRefAliasID = 0xFFFFFFFFu;
+    this->forcedFromAliasFilter = 0;
+    *(long long*)&this->fromEventIndex = -1;
+    this->externalQuest = 0;
+    *(unsigned*)&this->externalAliasID = 0xFFFFFFFFu;
+    Opaque_1403921b0_allocBlock* allocBlock = (Opaque_1403921b0_allocBlock*)MemoryManager::Instance().Allocate(8, 0, 0);  // src: GUESS (medium) (8-byte allocation)
+    if (allocBlock)
+        lazyObj = TESCondition_ctor((char*)allocBlock);
+    *(char**)&this->conditions = lazyObj;
     return this;  // src: GUESS (low)
 }
 

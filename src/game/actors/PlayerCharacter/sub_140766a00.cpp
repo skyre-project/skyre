@@ -15,19 +15,15 @@ struct Functor {
 };
 }
 
-extern "C" void sub_140766a00(clib::BSTArray<void>* self /* src: GUESS (low) */, int* src /* src: GUESS (medium) */, float* fArg /* src: GUESS (low) */) {
-    try {
-        char scratch;  // src: GUESS (low) out-buffer for sub_140764fd0
-        unsigned index = BinarySearchHandleByDistance(self, src, fArg, &scratch);  // src: GUESS (medium)
-        if (index != 0xFFFFFFFFu) {
-            Functor functor;  // src: GUESS (medium) callback object passed to the insert helper
-            functor.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-            functor.owner = self;
-            if (BSTArrayBase_InsertUninitialized(&self->size, &functor, self->data, self->capacity, index, 4)) {
-                (((unsigned int*)self->data))[index] = *(unsigned*)src;
-            }
+extern "C" void sub_140766a00(clib::BSTArray<void>* self /* src: GUESS (low) */, int* src /* src: GUESS (medium) */, float* fArg /* src: GUESS (low) */) throw(...) {
+    char scratch;  // src: GUESS (low) out-buffer for sub_140764fd0
+    unsigned index = BinarySearchHandleByDistance(self, src, fArg, &scratch);  // src: GUESS (medium)
+    if (index != 0xFFFFFFFFu) {
+        Functor functor;  // src: GUESS (medium) callback object passed to the insert helper
+        functor.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+        functor.owner = self;
+        if (BSTArrayBase_InsertUninitialized(&self->size, &functor, self->data, self->capacity, index, 4)) {
+            (((unsigned int*)self->data))[index] = *(unsigned*)src;
         }
-    } catch (...) {
-        throw;
     }
 }

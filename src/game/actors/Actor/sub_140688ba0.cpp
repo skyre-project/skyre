@@ -4,7 +4,6 @@
 // current mode (byte +0x137) differs, dispatches to the virtual setter for mode 0..3 (vtbl +0x788/0x7a0/0x798/0x790).
 #include "types/ProcessLists.h"
 #include "types/MemoryManager.h"
-#include "types/Struct_1406e66a0.h"
 #include "types/TESObjectREFR.h"
 #include "types/AIProcess.h"
 #include "types/Actor.h"
@@ -97,7 +96,7 @@ extern "C" bool sub_140688ba0(Actor* self, int processLevel /* src: GUESS (mediu
         }
     } else {
         if (!self->currentProcess) {
-            Struct_1406e66a0* mem = (Struct_1406e66a0*)MemoryManager::Instance().Allocate(0x140, 0, false);  // src: GUESS (medium) (raw block from the memory manager)
+            AIProcess* mem = (AIProcess*)MemoryManager::Instance().Allocate(0x140, 0, false);  // src: GUESS (medium) (raw block from the memory manager)
             AIProcess* newProcess = 0;  // src: GUESS (medium) (the constructed process block)
             if (mem)
                 newProcess = (AIProcess*)AIProcess_ctor(mem);

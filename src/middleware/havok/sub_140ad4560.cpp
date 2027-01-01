@@ -1,7 +1,7 @@
 // name: hkbFootIkDriver::adjustHipOrientation  // src: HAVOK_SDK (declared in hkbFootIkDriver.h (context, inOut, pose, ...); doFootIk calls it)
 // locals: src: GUESS (confidence: medium) (named from their use)
-#include "types/Struct_140ad84b0.h"
-#include "types/Struct_140aa0a10.h"
+#include "types/hkbGeneratorOutput__Tracks.h"
+#include "types/hkaPose.h"
 #include "types/Struct_140ad4560.h"
 #include "types/Struct_140ad2300.h"
 #include <xmmintrin.h>
@@ -94,7 +94,7 @@ struct Struct_140ad4560_a6 {
 static_assert(sizeof(Struct_140ad4560_a6) == 0x28, "Struct_140ad4560_a6 layout");
 }
 extern "C" unsigned hkQuaternionf_setShortestRotation(__m128* result, __m128* from, const __m128* to);  // 1403fa250
-extern "C" char* hkaPose_calculateBoneModelSpace(Struct_140aa0a10* self, int idx);  // 140aa0650
+extern "C" char* hkaPose_calculateBoneModelSpace(hkaPose* self, int idx);  // 140aa0650
 extern "C" void hkQuaternion_setAxisAngle(float* out, const __m128* axis, float angle);  // 140aa46d0
 extern "C" char* hkaPose_accessBoneLocalSpace(void* self, int bone);  // 140a9f6c0
 extern "C" float acosf_a98fa(float x);  // 1415a98fa: acosf
@@ -132,14 +132,14 @@ inline __m128 normalize3(__m128 v) {
 }
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_140ad4560(void* self, long long* context, Struct_140ad84b0** output, Struct_140aa0a10* pose, const __m128* upVector, Struct_140ad4560_a6* gains) {
+extern "C" void sub_140ad4560(void* self, long long* context, hkbGeneratorOutput__Tracks** output, hkaPose* pose, const __m128* upVector, Struct_140ad4560_a6* gains) {
     (void)self;
     Struct_140ad4560_v9* footIkInfo = (Struct_140ad4560_v9*)((Struct_140ad4560_x50*)(((Struct_140ad4560_context*)(*context))->setup))->footIkInfo;
     Struct_140ad2300* unk88 = (Struct_140ad2300*)footIkInfo->legInfo;
     long long unk18 = unk88->unk18;
     if (!(0.0f < gains->tiltGain))
         return;
-    Struct_140ad84b0* qo = *output;
+    hkbGeneratorOutput__Tracks* qo = *output;
     __m128 footDir = *(const __m128*)&footIkInfo->localUpAxis;
     __m128 worldRotation = *(const __m128*)&((Struct_140ad4560_qo*)((char*)qo + (short)(int16_t)qo->worldTransformOffset))->rotation[0];
     // note: argument order of the first rotation is (v13 applied on footDir) with the plain cross a x b

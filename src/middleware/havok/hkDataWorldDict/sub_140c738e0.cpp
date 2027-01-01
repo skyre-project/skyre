@@ -8,8 +8,8 @@
 #include "types/hkClassNameRegistry.h"
 #include "types/hkClass.h"
 #include <stdint.h>
-#include "types/Struct_140aaf000.h"
-#include "types/Struct_140ab59a0.h"
+#include "types/hkOstream.h"
+#include "types/hkCachedHashMap.h"
 #include "types/hkDataWorldDict.h"
 #include "global_names.h"  // global names
 
@@ -98,10 +98,10 @@ extern "C" unsigned long long hkMapBase_insert_a6a60(PairMap* m, void* alloc, un
 extern "C" void** hkErrStream_ctor(OStream* self, char* buf, int size);  // 140aa6e90
 extern "C" void hkOstream_dtor_aeed0(OStream* self);  // 140aaeed0
 extern "C" void* hkOstream_write_char_const(void* self, const char* s);  // 140aaf000
-extern "C" Struct_140aaf000* hkOstream_write_int(void* self, unsigned v);  // 140aaf0d0
+extern "C" hkOstream* hkOstream_write_int(void* self, unsigned v);  // 140aaf0d0
 extern "C" const char* hkClass_getName(void* cls);  // 140ab16c0
 extern "C" unsigned int hkClass_getDescribedVersion(void* cls);  // 140ab2140
-extern "C" Struct_140ab59a0* hkCachedHashMap_ctor_b5560(StrMap* out);  // 140ab5560
+extern "C" hkCachedHashMap* hkCachedHashMap_ctor_b5560(StrMap* out);  // 140ab5560
 extern "C" void hkCachedHashMap_dtor_b55b0(StrMap* m);  // 140ab55b0
 extern "C" long long hkCachedHashMap_getIterator_b59a0(StrMap* m);  // 140ab59a0
 extern "C" long long hkCachedHashMap_hkStringMapOperations_getNext(StrMap* m, long long it);  // 140ab59e0

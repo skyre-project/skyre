@@ -15,23 +15,19 @@ static_assert(sizeof(Struct_14064fcc0_a1) == 0xC8, "Struct_14064fcc0_a1 layout")
 extern "C" void ReleaseRefCountedBuffer(void* self);  // 140222700
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 
-extern "C" long long sub_14064fcc0(Struct_14064fcc0_a1* object /* src: GUESS (low) */) {
-    try {
-        if (!object->entryCount)
-            return 0;
-        int n = object->entryCount;
-        unsigned e = n - 1;
-        unsigned minValue = e < 1 ? e : 1;  // src: GUESS (confidence: low)
-        char* unkB0 = (char*)object->entries;
-        if (*(void**)unkB0) {
-            ReleaseRefCountedBuffer(*(char**)unkB0);
-            n = object->entryCount;
-            unkB0 = (char*)object->entries;
-        }
-        BSTArrayBase_MoveItems(&object->entryCount, unkB0, 0, n - (int)minValue, minValue, 8);
-        --object->entryCount;
-        return 1;
-    } catch (...) {
-        throw;
+extern "C" long long sub_14064fcc0(Struct_14064fcc0_a1* object /* src: GUESS (low) */) throw(...) {
+    if (!object->entryCount)
+        return 0;
+    int n = object->entryCount;
+    unsigned e = n - 1;
+    unsigned minValue = e < 1 ? e : 1;  // src: GUESS (confidence: low)
+    char* unkB0 = (char*)object->entries;
+    if (*(void**)unkB0) {
+        ReleaseRefCountedBuffer(*(char**)unkB0);
+        n = object->entryCount;
+        unkB0 = (char*)object->entries;
     }
+    BSTArrayBase_MoveItems(&object->entryCount, unkB0, 0, n - (int)minValue, minValue, 8);
+    --object->entryCount;
+    return 1;
 }

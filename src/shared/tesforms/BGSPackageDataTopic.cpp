@@ -164,30 +164,26 @@ BGSPackageDataTopic* BGSPackageDataTopic::DeletingDtor(unsigned int freeFlag /* 
 // static
 void BGSPackageDataTopic::InitSDM() {
     SKD_FN(1404546e0);
-    try {
-        char* topicName;  // src: GUESS (medium) (BSFixedString storage for "Topic")
-        Opaque_1404546e0_ctorResult* ctorResult = (Opaque_1404546e0_ctorResult*)BSFixedString_ctor_b0f90(&topicName, "Topic");  // src: GUESS (medium) (return of ctor8)
-        BSFixedString_MoveAssign(BGSPackageDataTopic_Type, (char*)ctorResult);
-        BSFixedString_Release((clib::BSFixedString*)&topicName);
-        char* threadBlock = (char*)__readgsqword(0x58);  // src: GUESS (medium) (TLS array base from gs:[0x58])
-        Struct_1404546e0_tlsSlot* tlsSlot = (Struct_1404546e0_tlsSlot*)((char**)threadBlock)[(unsigned long long)g_tls_index];  // src: GUESS (medium) (per-thread slot lookup)
-        unsigned int threadEpoch = tlsSlot->threadEpoch;  // src: GUESS (low) (per-thread counter)
-        if (BGSPackageDataTopic_InitSDM_guard > (int)threadEpoch) {
-            crt_Init_thread_header(&BGSPackageDataTopic_InitSDM_guard);
-            if (BGSPackageDataTopic_InitSDM_guard == -1) {
-                Opaque_1404546e0_creatorPtr* creatorPtr = (Opaque_1404546e0_creatorPtr*)&g_AutoRegisterFactory_BSFixedString_IPackageData_256;  // src: GUESS (low) (address passed to registration)
-                Opaque_1404546e0_allocBase* allocBase = (Opaque_1404546e0_allocBase*)(((char*)BSTSingletonImplicit_QInstance_50ac0()) + 8);  // src: GUESS (low) (allocation past header)
-                BSTScatterTable_Insert_502c0(allocBase, BGSPackageDataTopic_Type, &creatorPtr, &topicName);
-                g_AutoRegisterFactory_BSFixedString_IPackageData_256 = AutoRegisterCreator_BSFixedString_IPackageData_256_vftable;
-                crt_atexit(dtor_14178b110);  // register atexit dtor
-                crt_Init_thread_footer(&BGSPackageDataTopic_InitSDM_guard);
-                return;
-            }
+    char* topicName;  // src: GUESS (medium) (BSFixedString storage for "Topic")
+    Opaque_1404546e0_ctorResult* ctorResult = (Opaque_1404546e0_ctorResult*)BSFixedString_ctor_b0f90(&topicName, "Topic");  // src: GUESS (medium) (return of ctor8)
+    BSFixedString_MoveAssign(BGSPackageDataTopic_Type, (char*)ctorResult);
+    BSFixedString_Release((clib::BSFixedString*)&topicName);
+    char* threadBlock = (char*)__readgsqword(0x58);  // src: GUESS (medium) (TLS array base from gs:[0x58])
+    Struct_1404546e0_tlsSlot* tlsSlot = (Struct_1404546e0_tlsSlot*)((char**)threadBlock)[(unsigned long long)g_tls_index];  // src: GUESS (medium) (per-thread slot lookup)
+    unsigned int threadEpoch = tlsSlot->threadEpoch;  // src: GUESS (low) (per-thread counter)
+    if (BGSPackageDataTopic_InitSDM_guard > (int)threadEpoch) {
+        crt_Init_thread_header(&BGSPackageDataTopic_InitSDM_guard);
+        if (BGSPackageDataTopic_InitSDM_guard == -1) {
+            Opaque_1404546e0_creatorPtr* creatorPtr = (Opaque_1404546e0_creatorPtr*)&g_AutoRegisterFactory_BSFixedString_IPackageData_256;  // src: GUESS (low) (address passed to registration)
+            Opaque_1404546e0_allocBase* allocBase = (Opaque_1404546e0_allocBase*)(((char*)BSTSingletonImplicit_QInstance_50ac0()) + 8);  // src: GUESS (low) (allocation past header)
+            BSTScatterTable_Insert_502c0(allocBase, BGSPackageDataTopic_Type, &creatorPtr, &topicName);
+            g_AutoRegisterFactory_BSFixedString_IPackageData_256 = AutoRegisterCreator_BSFixedString_IPackageData_256_vftable;
+            crt_atexit(dtor_14178b110);  // register atexit dtor
+            crt_Init_thread_footer(&BGSPackageDataTopic_InitSDM_guard);
+            return;
         }
-        return;
-    } catch (...) {
-        throw;
     }
+    return;
 }
 
 // sub_140454530  name: BGSPackageDataTopic::GetTopicInfo  // src: FO4_PDB (BGSPackageDataTopic::GetTopicInfo; confidence: medium; stands at the same place in 1 paired function; size 1.0)

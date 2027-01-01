@@ -186,16 +186,12 @@ char TriggerEntry::HandleCollidableInTrigger(hkpCollidable* refA /* src: GUESS (
 void* TriggerEntry::ClearCurrentRefs() {
     SKD_FN(140406fb0);
     Struct_140406fb0_self* self = (Struct_140406fb0_self*)this;
-    try {
-        self->unk28 = 0;
-        self->unk18 = 0;
-        self->unk20 = 0;
-        self->unk10 = BSList_TriggerEntry_TriggerEvent_Ptr_vftable;
-        self->capacity = 0x14;
-        self->unk08 = 0;
-        self->events = MemoryManager::Instance().Allocate(0xA0, 0, false);
-    } catch (...) {
-        throw;
-    }
+    self->unk28 = 0;
+    self->unk18 = 0;
+    self->unk20 = 0;
+    self->unk10 = BSList_TriggerEntry_TriggerEvent_Ptr_vftable;
+    self->capacity = 0x14;
+    self->unk08 = 0;
+    self->events = MemoryManager::Instance().Allocate(0xA0, 0, false);
     return self;
 }

@@ -19,29 +19,25 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" char DAT_1417ee348[];
 extern "C" char DAT_1417e0308[];
 
-extern "C" void* sub_14019afb0(SettingCollection* self /* src: GUESS (medium) */) {
-    try {
-        ((void**)self)[0] = SettingCollectionList_Setting_vftable;
-        Struct_14019afb0_node* node = (Struct_14019afb0_node*)((void**)self)[0x24];  // src: GUESS (medium)
-        if (node) {
-            do {
-                void** nextSlot = (void**)&node->next;  // src: GUESS (low)
-                node = (Struct_14019afb0_node*)*nextSlot;
-                *nextSlot = 0;
-                Opaque_14019afb0_head* head = (Opaque_14019afb0_head*)((void**)self)[0x24];  // src: GUESS (medium)
-                if (head) {
-                    ClearChildNodeList(head);
-                    // frees the detached node (size 0x10)
-                    operator_delete_sized(head, 0x10);
-                }
-                ((void**)self)[0x24] = node;
-            } while (node);
-        }
-        ((void**)self)[0x23] = 0;
-        ClearChildNodeList(&((void**)self)[0x23]);
-        ((void**)self)[0] = SettingCollection_Setting_vftable;
-        return SettingCollection_Setting_vftable;
-    } catch (...) {
-        throw;
+extern "C" void* sub_14019afb0(SettingCollection* self /* src: GUESS (medium) */) throw(...) {
+    ((void**)self)[0] = SettingCollectionList_Setting_vftable;
+    Struct_14019afb0_node* node = (Struct_14019afb0_node*)((void**)self)[0x24];  // src: GUESS (medium)
+    if (node) {
+        do {
+            void** nextSlot = (void**)&node->next;  // src: GUESS (low)
+            node = (Struct_14019afb0_node*)*nextSlot;
+            *nextSlot = 0;
+            Opaque_14019afb0_head* head = (Opaque_14019afb0_head*)((void**)self)[0x24];  // src: GUESS (medium)
+            if (head) {
+                ClearChildNodeList(head);
+                // frees the detached node (size 0x10)
+                operator_delete_sized(head, 0x10);
+            }
+            ((void**)self)[0x24] = node;
+        } while (node);
     }
+    ((void**)self)[0x23] = 0;
+    ClearChildNodeList(&((void**)self)[0x23]);
+    ((void**)self)[0] = SettingCollection_Setting_vftable;
+    return SettingCollection_Setting_vftable;
 }

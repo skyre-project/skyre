@@ -139,26 +139,22 @@ void BSGeometryListCullingProcess::ReleasePools() {
 // sub_140ff5bf0  name: BSGeometryListCullingProcess::AppendNonAccum  // src: COMMONLIB (vtable slot 0x19: void AppendNonAccum(NiAVObject& a_object, std::int32_t a_alphaGroupIndex) override)
 long long BSGeometryListCullingProcess::AppendNonAccum(NiAVObject* object) {
     SKD_FN(140ff5bf0);
-    try {
-        ArrFunctor allocFunctor;  // src: GUESS (low)
-        allocFunctor.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        allocFunctor.p = (char*)&this->objectArray;
-        unsigned index = BSTArrayBase_AddUninitialized(&this->objectArray.size, &allocFunctor, this->objectArray.capacity, 8);  // src: GUESS (medium)
-        long long result = index;
-        if (index != 0xFFFFFFFFu) {
-            result = (long long)this->objectArray.data;
-            ((char**)result)[(unsigned long long)index] = (char*)object;
-            if (object)
-                _InterlockedIncrement((volatile long*)&object->_refCount);  // addref the stored object
-        }
-        if (this->appendLightState) {
-            void* slotObj = ((Struct_140ff5bf0_object*)object)->shaderProperty;  // src: GUESS (low)
-            return ((long long (*)(void*, int))(*(const BSShaderProperty_vtbl**)slotObj)->SetLightState)(slotObj, *(int*)&this->appendLightState);  // class: GUESS (confidence: medium) (read, not recorded)
-        }
-        return result;
-    } catch (...) {
-        throw;
+    ArrFunctor allocFunctor;  // src: GUESS (low)
+    allocFunctor.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+    allocFunctor.p = (char*)&this->objectArray;
+    unsigned index = BSTArrayBase_AddUninitialized(&this->objectArray.size, &allocFunctor, this->objectArray.capacity, 8);  // src: GUESS (medium)
+    long long result = index;
+    if (index != 0xFFFFFFFFu) {
+        result = (long long)this->objectArray.data;
+        ((char**)result)[(unsigned long long)index] = (char*)object;
+        if (object)
+            _InterlockedIncrement((volatile long*)&object->_refCount);  // addref the stored object
     }
+    if (this->appendLightState) {
+        void* slotObj = ((Struct_140ff5bf0_object*)object)->shaderProperty;  // src: GUESS (low)
+        return ((long long (*)(void*, int))(*(const BSShaderProperty_vtbl**)slotObj)->SetLightState)(slotObj, *(int*)&this->appendLightState);  // class: GUESS (confidence: medium) (read, not recorded)
+    }
+    return result;
 }
 
 // sub_140ff6f10  name: BSGeometryListCullingProcess::AppendVirtual  // src: FO4_PDB (?AppendVirtual@BSGeometryListCullingProcess@@UEAAXAEAVBSGeometry@@@Z, matched within its source file (tools: small pool), confidence: medium: score 11.4, gap 8.8)

@@ -21,12 +21,8 @@ extern "C" unsigned long DAT_14325a844;
 
 extern "C" void sub_14107ae40(Opaque_14107ae40_buffer* buffer /* src: GUESS (low) */) noexcept {
     if (buffer) {
-        try {
-            hkMemoryRouter* threadContext = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium)
-            hkMemoryAllocator* allocator = threadContext->heap;  // src: GUESS (medium) per-thread allocator at +0x58
-            allocator->blockFree(buffer, 0x70u);
-        } catch (...) {
-            throw;
-        }
+        hkMemoryRouter* threadContext = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium)
+        hkMemoryAllocator* allocator = threadContext->heap;  // src: GUESS (medium) per-thread allocator at +0x58
+        allocator->blockFree(buffer, 0x70u);
     }
 }

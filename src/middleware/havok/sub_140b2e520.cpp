@@ -5,7 +5,7 @@
 #include "types/hkTypeInfoRegistry.h"
 #include "types/hkDefaultClassNameRegistry.h"
 #include <windows.h>
-#include "types/Struct_140ab59a0.h"
+#include "types/hkCachedHashMap.h"
 #include "global_names.h"  // global names
 #include "types/hkMemoryRouter.h"
 
@@ -19,7 +19,7 @@ extern "C" char DAT_1419e5800[];
 extern "C" char DAT_1419e5858[];
 extern "C" char DAT_1419e58f0[];
 extern "C" char DAT_1419e56f8[];
-extern "C" Struct_140ab59a0* hkCachedHashMap_ctor_b5560(void** out);  // 140ab5560
+extern "C" hkCachedHashMap* hkCachedHashMap_ctor_b5560(void** out);  // 140ab5560
 extern "C" void RefCountedObject_Release(void* p);  // 140aa2890
 extern "C" long long hkDefaultBuiltinTypeRegistry_init(long long a1);  // 140b2ed10
 

@@ -34,7 +34,7 @@ struct ExtraPromotedRef : public BSExtraData {
     clib::BSTArray<TESForm*> promotedRefOwners; // 10  BSTArray<TESForm*>
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD ExtraPromotedRef* Construct();           // sub_14017b380
+    __declspec(noinline) ExtraPromotedRef* Construct();           // sub_14017b380
     SKD_METHOD ExtraPromotedRef* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14017d670
     SKD_METHOD void RemoveOwner(TESForm* item /* src: GUESS (medium) */);   // sub_140188fd0
     SKD_METHOD bool BSTArray_Contains(TESForm* item /* src: GUESS (medium) */); // sub_140188c70

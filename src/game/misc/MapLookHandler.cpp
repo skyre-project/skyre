@@ -168,22 +168,18 @@ char MapLookHandler::ProcessMouseMove(Struct_140998db0* pos /* src: GUESS (low) 
 // sub_140998e70: if a1->+0x10 is non-null, refresh it, scale a2's (x,y) by a global factor, and apply the result via sub_140558d60; always returns 1.
 bool MapLookHandler::ProcessThumbstick(ButtonEvent* event /* src: GUESS (high) */) {
     SKD_FN(140998e70);
-    try {
-        MapMenu* mapMenu = this->mapMenu;
-        if (mapMenu)
-            RefCountImpl_AddRef(mapMenu);
-        if (mapMenu) {
-            float xy[2] = {event->value};  // sub_1407aeba0 reads/writes +4 (src: GUESS (low))
-            float& x = xy[0];  // src: GUESS (medium)
-            float y = event->heldDownSecs;  // src: GUESS (medium)
-            PlayerControls_ProcessLookInput(PlayerControls_pInstance, xy);  // src: GUESS (low)
-            x = x * fMapLookGamepadSpeed_MapMenu;
-            y = y * fMapLookGamepadSpeed_MapMenu;
-            TESCamera_AddRotationInput((char*)&mapMenu->camera, -y, x);
-            RefCountImpl_Release(mapMenu);
-        }
-    } catch (...) {
-        throw;
+    MapMenu* mapMenu = this->mapMenu;
+    if (mapMenu)
+        RefCountImpl_AddRef(mapMenu);
+    if (mapMenu) {
+        float xy[2] = {event->value};  // sub_1407aeba0 reads/writes +4 (src: GUESS (low))
+        float& x = xy[0];  // src: GUESS (medium)
+        float y = event->heldDownSecs;  // src: GUESS (medium)
+        PlayerControls_ProcessLookInput(PlayerControls_pInstance, xy);  // src: GUESS (low)
+        x = x * fMapLookGamepadSpeed_MapMenu;
+        y = y * fMapLookGamepadSpeed_MapMenu;
+        TESCamera_AddRotationInput((char*)&mapMenu->camera, -y, x);
+        RefCountImpl_Release(mapMenu);
     }
     return 1;
 }

@@ -4,9 +4,9 @@
 extern "C" long long DAT_143356368;
 extern "C" void* DAT_143356370;
 
-extern "C" void* sub_141309380(void* self /* src: GUESS (medium) */) {
+extern "C" void* sub_141309380(void* self /* src: GUESS (medium) */) throw(...) {
     void* r;
-    try {
+    {
         if (self)
             r = (*(void* (**)(void*, int))(*(char**)self + 0x10))(self, 0);
         if (g_bnet_ModDetails_dtor_pItem) {
@@ -15,7 +15,5 @@ extern "C" void* sub_141309380(void* self /* src: GUESS (medium) */) {
                 return ((void* (*)(void*))g_bnet_ModDetails_dtor_ptr)(self);
         }
         return r;
-    } catch (...) {
-        throw;
     }
 }

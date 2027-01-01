@@ -9,24 +9,20 @@ extern "C" void BSTArrayHeapAllocator_dtor();  // 140ce0f30
 extern "C" void BSFixedString_Release(void);  // 140eb1100
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_141791120() {
-  try {
+extern "C" void sub_141791120() throw(...) {
     char* entryBase = (char*)g_FormArray_ReleaseGlobalEntries_BSTArrayHeapAllocator;
     if (entryBase) {
-      unsigned int entryCount = g_FormArray_ReleaseGlobalEntries_BSTArrayBase;
-      if (entryCount) {
-        do {
-          ((void (*)(void*))BSFixedString_Release)(entryBase);
-          entryBase += 8;
-          --entryCount;
-        } while (entryCount);
-      }
-      BSTArrayHeapAllocator_Deallocate((void**)&g_FormArray_ReleaseGlobalEntries_BSTArrayHeapAllocator);
-      g_FormArray_ReleaseGlobalEntries_BSTArrayBase = 0;
+  unsigned int entryCount = g_FormArray_ReleaseGlobalEntries_BSTArrayBase;
+  if (entryCount) {
+    do {
+      ((void (*)(void*))BSFixedString_Release)(entryBase);
+      entryBase += 8;
+      --entryCount;
+    } while (entryCount);
+  }
+  BSTArrayHeapAllocator_Deallocate((void**)&g_FormArray_ReleaseGlobalEntries_BSTArrayHeapAllocator);
+  g_FormArray_ReleaseGlobalEntries_BSTArrayBase = 0;
     }
     BSTArrayBase_dtor_e0ca0();
     BSTArrayHeapAllocator_dtor();
-  } catch (...) {
-    throw;
-  }
 }

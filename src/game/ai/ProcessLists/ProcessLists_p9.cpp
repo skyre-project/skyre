@@ -12,7 +12,6 @@
 #include "types/TESObjectCELL.h"
 #include "field_vcall_array_lock_bit_helpers.h"
 #include "scatter_body.h"  // SCATTER_BODY: the BSTScatterTableBody (+8) of a BSTScatterTable member
-#include "types/Struct_14077be80.h"
 #include "types/AIProcess.h"
 #include "types/Actor.h"
 #include <math.h>
@@ -21,7 +20,7 @@
 #include "types/ActorValueOwner.h"
 #include "polymorphic_object.h"
 #include "types/PathingRequestClosePoint.h"
-#include "types/Struct_140650a90.h"
+#include "types/BSPathManager.h"
 #include "types/MovementControllerAI.h"
 #include "types/PathingCell.h"
 #include "types/TESForm.h"
@@ -33,7 +32,6 @@
 #include "types/TESPackage.h"
 #include "types/BGSSaveLoadGame.h"
 #include "engine_slots.h"
-#include "types/Struct_140339670.h"
 #include "types/TESFaction.h"
 #include "types/ExtraFollower.h"
 #include "types/ExtraDataList.h"
@@ -704,7 +702,7 @@ extern "C" bool PlayerCharacter_IsSleepingorResting(char* a);  // 140741350
 extern "C" void Actor_InitPackageLocations_867e0(char* a1, bool a2, char** outPathRequest);  // 1406867e0
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
 extern "C" void ReleaseRefCountedArrayElements(int* self);  // 14071c030
-extern "C" Struct_140650a90* BSPathManager_GetSingleton(void);  // 1404d45c0
+extern "C" BSPathManager* BSPathManager_GetSingleton(void);  // 1404d45c0
 extern "C" bool sub_1411f3c40(char* a);
 extern "C" bool BSPathManager_BuildPath(void* self, char** src, char** dst, bool immediate);  // 1411f30e0
 extern "C" void BSPathingSolution_dtor(MovementControllerAI* self);  // 1411d7300
@@ -1041,7 +1039,7 @@ struct Struct_140781d60_self {
 };
 static_assert(sizeof(Struct_140781d60_self) == 0xD0, "Struct_140781d60_self layout");
 }
-extern "C" Struct_140339670* ExtraDataList_GetPlayerCrimeList(void* self);  // 140164df0
+extern "C" clib::BSSimpleList<void*>* ExtraDataList_GetPlayerCrimeList(void* self);  // 140164df0
 extern "C" void TESFaction_SetPCAnEnemy(TESFaction* s, char on);  // 1403b4b40
 extern "C" void Actor_SetAngryAtPlayer(char* self, unsigned char on);  // 1406864b0
 extern "C" unsigned char ProcessLists_IsEnemyFactionofOtherCrime(char* self, long long key, long long skip);  // 140782550
@@ -2079,7 +2077,7 @@ unsigned long ProcessLists::ProcessActorsAnimationPose(void* obj__p) {
 // sub_14077be80: processes queued actor/object handles with time-slice budgeting and distance/state checks
 void ProcessLists::DoUpdateLowList(bool forceUpdate /* src: GUESS (medium) */) {
     SKD_FN(14077be80);
-    Struct_14077be80* lowList = (Struct_14077be80*)this;
+    ProcessLists* lowList = (ProcessLists*)this;
     unsigned handle = BSUntypedPointerHandle_16_10_hNull;  // src: GUESS (medium)
     RefPtr ref;  // src: GUESS (medium)
     BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handle, &ref.p);
@@ -2097,7 +2095,7 @@ void ProcessLists::DoUpdateLowList(bool forceUpdate /* src: GUESS (medium) */) {
         }
 
         unsigned idx = (g_ProcessLists_qword_2 - 1 + count) % maxCount;  // src: GUESS (medium)
-        unsigned* arr = (unsigned int*)lowList->unk48;  // src: GUESS (medium)
+        unsigned* arr = (unsigned int*)lowList->lowActorHandles.data;  // src: GUESS (medium)
         unsigned h = arr[idx];  // src: GUESS (medium)
 
         if (h != 0) {
@@ -2809,7 +2807,7 @@ void* ProcessLists::RemoveCrimesForYieldCheck(float maxAge /* src: GUESS (medium
                         if (refPtr->formType == 0x3E)
                             ch = refPtr;
                         if (ch) {
-                            Struct_140339670* head = ExtraDataList_GetPlayerCrimeList(&ch->extraList);  // src: GUESS (medium) per-owner list head
+                            clib::BSSimpleList<void*>* head = ExtraDataList_GetPlayerCrimeList(&ch->extraList);  // src: GUESS (medium) per-owner list head
                             if (head) {
                                 ListNode* headNext = (ListNode*)head->next;  // src: GUESS (medium) second node of owner list
                                 if (headNext || head->item) {

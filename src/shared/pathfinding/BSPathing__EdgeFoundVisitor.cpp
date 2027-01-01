@@ -13,19 +13,15 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 // sub_1411c4c80: SortIntersectingEdgesFunctor -> EdgeFoundVisitor vtable setup with conditional member teardown
 void BSPathing__EdgeFoundVisitor::Destruct_1411c4c80() {
     SKD_FN(1411c4c80);
-    try {
-        // vtable is set to the derived class first, then to the base at the end
-        (*(void**)this) = SortIntersectingEdgesFunctor_vftable;
-        if (this->unk10) {
-            BSScrapArrayAllocator_Deallocate(&this->unk08);  // BSScrapArray::Clear
-            this->unk20 = 0;
-        } else {
-            BSTArrayBase_dtor_e0ca0(&this->unk20);
-        }
-        (*(void**)this) = BSPathing_EdgeFoundVisitor_vftable;
-    } catch (...) {
-        throw;
+    // vtable is set to the derived class first, then to the base at the end
+    (*(void**)this) = SortIntersectingEdgesFunctor_vftable;
+    if (this->unk10) {
+        BSScrapArrayAllocator_Deallocate(&this->unk08);  // BSScrapArray::Clear
+        this->unk20 = 0;
+    } else {
+        BSTArrayBase_dtor_e0ca0(&this->unk20);
     }
+    (*(void**)this) = BSPathing_EdgeFoundVisitor_vftable;
 }
 
 // sub_1411c5360  name: BSPathing::EdgeFoundVisitor::`scalar deleting destructor'  // src: FO4_PDB (BSPathing::EdgeFoundVisitor::`scalar deleting destructor', vtable sim 0.73)

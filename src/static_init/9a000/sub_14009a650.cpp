@@ -14,16 +14,12 @@ extern "C" char DAT_14322ffe8[];
 extern "C" char DAT_14322fff0[];
 extern "C" char DAT_143230000[];
 
-extern "C" int sub_14009a650(void) {
-    try {
-        BSTArrayHeapAllocator_ctor(g_ProcessPendingStateTransition_BSTArrayHeapAllocator);
-        BSTArrayBase_ctor(g_ProcessPendingStateTransition_BSTArrayBase);
-        BSTArrayHeapAllocator_ctor(g_ProcessPendingStateTransition_BSTArrayHeapAllocator_2);
-        BSTArrayBase_ctor(g_ProcessPendingStateTransition_BSTArrayBase_2);
-        BSTArrayHeapAllocator_ctor(g_ProcessPendingStateTransition_BSTArrayHeapAllocator_3);
-        BSTArrayBase_ctor(g_ProcessPendingStateTransition_BSTArrayBase_3);
-    } catch (...) {
-        throw;
-    }
+extern "C" int sub_14009a650(void) throw(...) {
+    BSTArrayHeapAllocator_ctor(g_ProcessPendingStateTransition_BSTArrayHeapAllocator);
+    BSTArrayBase_ctor(g_ProcessPendingStateTransition_BSTArrayBase);
+    BSTArrayHeapAllocator_ctor(g_ProcessPendingStateTransition_BSTArrayHeapAllocator_2);
+    BSTArrayBase_ctor(g_ProcessPendingStateTransition_BSTArrayBase_2);
+    BSTArrayHeapAllocator_ctor(g_ProcessPendingStateTransition_BSTArrayHeapAllocator_3);
+    BSTArrayBase_ctor(g_ProcessPendingStateTransition_BSTArrayBase_3);
     return crt_atexit(dtor_141793af0);
 }

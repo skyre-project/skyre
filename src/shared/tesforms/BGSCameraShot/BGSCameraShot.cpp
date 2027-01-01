@@ -1,6 +1,7 @@
 // BGSCameraShot: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSCameraShot.h
 #include "mem_context.h"
+#include "types/_nested.h"
 #include "types/TESObjectREFR.h"
 #include "types/BSHandleRefObject.h"
 #include "ref_release.h"
@@ -271,7 +272,7 @@ void BGSCameraShot::SetCameraLocation(NiNode* apLocation /* name src: FO4_PDB */
         if (out) {
             BGSCameraShotTarget* d = this->locationNode;
             char tmp[40];
-            Struct_1403194c0_s* s = (Struct_1403194c0_s*)out->GetOrientation((Struct_1402da3d0*)tmp);
+            Struct_1403194c0_s* s = (Struct_1403194c0_s*)out->GetOrientation((clib::NiMatrix3*)tmp);
             *(__m128*)((Struct_1403194c0_d*)d)->unk48 = *(__m128*)s;
             *(__m128*)((Struct_1403194c0_d*)d)->unk58 = *(__m128*)s->unk10;
             d->targetHandle = s->targetHandle;

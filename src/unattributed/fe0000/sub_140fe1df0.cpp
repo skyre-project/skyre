@@ -16,22 +16,18 @@ struct Struct_140fe1df0_base {
 static_assert(sizeof(Struct_140fe1df0_base) == 0x18, "Struct_140fe1df0_base layout");
 }
 
-extern "C" void sub_140fe1df0(Struct_140fe1df0_base* self /* src: GUESS (medium) */) {
+extern "C" void sub_140fe1df0(Struct_140fe1df0_base* self /* src: GUESS (medium) */) throw(...) {
     Struct_140fe1df0_base* base = self;  // src: GUESS (medium)
     unsigned short index = 0;  // src: GUESS (medium)
-    try {
-        for (index = 0; index < base->count; ++index) {
-            volatile long** entry = (volatile long**)(&((unsigned long long*)base->entries)[index]);  // src: GUESS (medium)
-            volatile long* refObj = *entry;  // src: GUESS (medium)
-            if (refObj) {
-                *entry = 0;  // detach before releasing the reference
-                if (_InterlockedExchangeAdd(refObj + 2, -1) == 1) {
-                    ((NiRefObject*)refObj)->DeleteThis();
-                }
+    for (index = 0; index < base->count; ++index) {
+        volatile long** entry = (volatile long**)(&((unsigned long long*)base->entries)[index]);  // src: GUESS (medium)
+        volatile long* refObj = *entry;  // src: GUESS (medium)
+        if (refObj) {
+            *entry = 0;  // detach before releasing the reference
+            if (_InterlockedExchangeAdd(refObj + 2, -1) == 1) {
+                ((NiRefObject*)refObj)->DeleteThis();
             }
         }
-        *(unsigned int*)&base->count = 0;
-    } catch (...) {
-        throw;
     }
+    *(unsigned int*)&base->count = 0;
 }

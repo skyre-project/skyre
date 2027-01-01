@@ -5,7 +5,7 @@
 #include "types/BGSEquipSlot.h"
 #include "types/TESShout.h"
 #include "types/BGSEquipType.h"
-#include "types/Struct_1406de5c0.h"
+#include "types/ActorEquipManager.h"
 #include "types/SpellItem.h"
 #include "types/TESBoundObject.h"
 #include "types/Actor.h"
@@ -42,7 +42,7 @@ extern "C" char* DAT_1431df300;
 extern "C" PlayerCharacter* DAT_143230778;
 extern "C" char str_14191e218[];
 extern "C" __declspec(thread) unsigned long long tls_slotCurrentlyBeingReplaced;  // module TLS +0x680
-extern "C" long long sub_1406df550(Struct_1406de5c0* equipCtx /* src: GUESS (medium) */, Actor* actor /* src: GUESS (high) */, TESShout* item /* src: GUESS (medium) */, Struct_1406df550_outHand* outHand /* src: GUESS (low) */) {
+extern "C" long long sub_1406df550(ActorEquipManager* equipCtx /* src: GUESS (medium) */, Actor* actor /* src: GUESS (high) */, TESShout* item /* src: GUESS (medium) */, Struct_1406df550_outHand* outHand /* src: GUESS (low) */) {
     if (((char*)actor) == TESObjectREFR_pPlayerRefr && actor->actorState1.lifeState >= 0x10000000u && (unsigned char)((char)item->formType - 0x29) <= 1u) actor->StopAttack();
     BGSEquipType* ownerRef = BGSEquipType_GetFormAsEquipType(item);  // src: GUESS (low)
     BGSEquipSlot* resolvedItem;  // src: GUESS (medium)

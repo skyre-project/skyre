@@ -1,7 +1,7 @@
 // name: GPrimitiveBufferD3D1x::SetVertexData  // src: GUESS (confidence: medium) (copies vertices of the source into the mapped buffer and binds it)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14118d2b0: allocate-or-get buffer via sub_14118d6b0, copy a3 records from a1->data[a2], notify via vtable on a1->+8, return success flag.
-#include "types/Struct_14118b320.h"
+#include "types/GPrimitiveDeviceD3D1x.h"
 #include <string.h>
 
 namespace {
@@ -14,9 +14,9 @@ struct Struct_14118d2b0_a1 {
 static_assert(sizeof(Struct_14118d2b0_a1) == 0x78, "Struct_14118d2b0_a1 layout");
 }
 
-extern "C" void* D3D1xRenderer_LockVertices(Struct_14118b320*, unsigned, unsigned);  // 14118d6b0
+extern "C" void* D3D1xRenderer_LockVertices(GPrimitiveDeviceD3D1x*, unsigned, unsigned);  // 14118d6b0
 
-extern "C" char sub_14118d2b0(Struct_14118b320* self /* src: GUESS (medium) */, int firstVertex /* src: GUESS (medium) */, unsigned count /* src: GUESS (medium) */) {
+extern "C" char sub_14118d2b0(GPrimitiveDeviceD3D1x* self /* src: GUESS (medium) */, int firstVertex /* src: GUESS (medium) */, unsigned count /* src: GUESS (medium) */) {
     void* destination = D3D1xRenderer_LockVertices(self, count, self->vertexSize);
     if (destination) {
         memcpy(destination,

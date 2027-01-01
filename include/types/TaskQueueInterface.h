@@ -20,7 +20,6 @@ struct bhkWorld;  // classhdr: method type
 struct bhkWorldObject;  // classhdr: method type
 struct Character;  // classhdr: method type
 struct ShaderReferenceEffect;  // classhdr: method type
-struct Struct_140667100;  // classhdr: method type
 struct ActiveEffect;  // classhdr: method type
 struct NiPointLight;  // classhdr: method type
 struct SpellItem;  // classhdr: method type
@@ -74,7 +73,7 @@ struct TaskQueueInterface {
     SKD_METHOD void QueueSendRaceSwitchComplete(void* obj__p); // sub_140669550
     SKD_METHOD void QueueUpdateActorInWater(int* valuePtr /* src: GUESS (low) */, char kind /* src: GUESS (low) */); // sub_140669590
     SKD_METHOD void QueueActorDisarm(unsigned int* actorId /* src: GUESS (low) */, unsigned int* targetId /* src: GUESS (low) */); // sub_1406695d0
-    static SKD_METHOD Struct_140667100* Instantiate(void* first__p, void* second__p); // sub_1406697c0
+    static SKD_METHOD TaskQueueInterface* Instantiate(void* first__p, void* second__p); // sub_1406697c0
     static SKD_METHOD bool ShouldUseTaskQueue();        // sub_1406e49e0
     SKD_METHOD void QueueSetOpenState(void* obj__p, unsigned char flagB /* src: GUESS (low) */, unsigned char flagC /* src: GUESS (low) */); // sub_140668b90
     SKD_METHOD void QueueActorSetHavokWeapon(Actor* obj /* src: GUESS (medium) */, unsigned char flag /* src: GUESS (low) */); // sub_140668c80
@@ -133,4 +132,9 @@ struct TaskQueueInterface {
     SKD_METHOD void PostAddRefMessage(Actor* obj /* src: GUESS (high) */); // sub_140668de0
     SKD_METHOD void QueueRefCountedMessage(Actor* obj, void* payload__p, TESWorldSpace* worldSpace /* src: GUESS (low) */); // sub_140669410
     SKD_METHOD void PostMessage8(void* refObj__p, void* arg /* src: GUESS (medium) */); // sub_140667e60
+    // members
+    void* queue;                              // 00  // src: FO4_PDB (confidence: high) TaskQueueInterface::pQueue
+    void* secondaryQueue;                     // 08  // src: FO4_PDB (confidence: high) TaskQueueInterface::pSecondaryQueue
+    void* activeQueue;                        // 10  // src: FO4_PDB (confidence: high) TaskQueueInterface::pActiveQueue (switched between both while they are emptied)
 };
+static_assert(sizeof(TaskQueueInterface) == 0x18, "TaskQueueInterface layout");

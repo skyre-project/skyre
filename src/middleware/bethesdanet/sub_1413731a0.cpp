@@ -1,7 +1,7 @@
 // name: bnet::Mods::PurchaseRequest::PurchaseRequest_1413731a0  // src: GUESS (confidence: medium) (constructor: sets up the base request, sets the vtable 141afa7b8 and stores the arguments; class from the error texts of its answer handler)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Builds the /ugcmods/v2/purchase request object at a1 from a2 (shared ptr) and a5 (payload), then releases a2.
-#include "types/Struct_14134dc00.h"
+#include "bnet_request_object.h"
 #include <windows.h>
 #include <intrin.h>
 #include <stdint.h>
@@ -47,20 +47,20 @@ extern "C" unsigned int sub_1412fe180(char* a);
 extern "C" void JsonWriter_EndObject(void* self);  // 1413010b0
 extern "C" void sub_1413d4070();
 
-extern "C" void* sub_1413731a0(Struct_14134dc00* self, void** sharedSession /* src: GUESS (medium) */, void* priceId /* src: GUESS (medium) */, void* annotationText /* src: GUESS (medium) */, void* callbackRef /* src: GUESS (medium) */) {
+extern "C" void* sub_1413731a0(bnet::JsonRequest* self, void** sharedSession /* src: GUESS (medium) */, void* priceId /* src: GUESS (medium) */, void* annotationText /* src: GUESS (medium) */, void* callbackRef /* src: GUESS (medium) */) {
     bnet_Request_ctor_d39a0(self, 10, str_ugcmodsV2Purchase, 1, 0, 0);
-    self->unk00 = bnet_Mods_PurchaseRequest_Base_vftable;
-    JsonWriter_ctor_ffec0(&self->jsonWriter);
+    bnet::SetVtbl(self, bnet_Mods_PurchaseRequest_Base_vftable);
+    JsonWriter_ctor_ffec0(bnet::WriterOf(self));
     void** src = (void**)callbackRef;
-    self->callback = src[0];
-    self->callbackDeleter = src[1];
+    self->callback.object = src[0];
+    self->callback.deleter = (void (*)(void*))src[1];
     src[0] = 0;
     src[1] = 0;
     self->error = 0;
     bnet_Request_AddAgentHeader_73540(self);
     callbackRef = wstr_ApplicationJson;
     bnet_Request_AddHeader_49740((char*)self, wstr_Accept, &callbackRef);
-    self->unk00 = DAT_141afa7b8;
+    bnet::SetVtbl(self, DAT_141afa7b8);
     bnet_Request_AddStandardHeaders(self);
     Struct_1413731a0_c* c = (Struct_1413731a0_c*)sharedSession[1];
     if (c)
@@ -76,12 +76,12 @@ extern "C" void* sub_1413731a0(Struct_14134dc00* self, void** sharedSession /* s
     SP s38 = {sharedSession[0], sharedSession[1]};
     bnet_Request_AddPersistentUserIdHeader(self, s38);
     bnet_Request_AddHeader_d4050(self, str_ApplicationJson);
-    JsonWriter_BeginObject((char*)&self->jsonWriter);
-    JsonWriter_WritePriceId_738d0(&self->jsonWriter, priceId);
-    JsonWriter_WriteTextMember(&self->jsonWriter, str_annotation, annotationText);
+    JsonWriter_BeginObject((char*)bnet::WriterOf(self));
+    JsonWriter_WritePriceId_738d0(bnet::WriterOf(self), priceId);
+    JsonWriter_WriteTextMember(bnet::WriterOf(self), str_annotation, annotationText);
     void* librarySettings = bnet_GetLibrarySettings();
     sub_1412fe180((char*)librarySettings);
-    JsonWriter_EndObject(&self->jsonWriter);
+    JsonWriter_EndObject(bnet::WriterOf(self));
     volatile long* rdi = (volatile long*)sharedSession[1];
     if (rdi) {
         if (_InterlockedExchangeAdd(rdi + 2, -1) == 1) {

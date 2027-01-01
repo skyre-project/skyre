@@ -1,6 +1,7 @@
 // AIProcess: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/AIProcess.h
 #include "mem_context.h"
+struct TESObjectREFR;
 #include "mem_context.h"
 #include "polymorphic_object.h"
 #include "ref_release.h"
@@ -29,7 +30,7 @@
 #include "types/HighProcessData.h"
 #include "task_msg_ref28_spin_guard.h"
 #include <stddef.h>
-#include "types/Struct_14068fb70.h"
+#include "types/Crime.h"
 #include <stdint.h>
 #include "types/Struct_140528cd0.h"
 #include "types/PackageProcedureNodeState.h"
@@ -49,14 +50,14 @@
 #include "types/BGSIdleCollection.h"
 #include "types/PackageLocation.h"
 #include "types/TESObjectCELL.h"
-#include "types/Struct_14068ddc0.h"
+#include "types/DialogueResponse.h"
 #include "types/BSFaceGenAnimationData.h"
 #include "types/PackageTargetCriteria.h"
 #include "types/Struct_140710480.h"
 #include "types/InventoryChanges.h"
 #include <math.h>
 #include "types/ProcessLists.h"
-#include "types/Struct_1406de5c0.h"
+#include "types/ActorEquipManager.h"
 #include "types/TrespassPackage.h"
 #include "types/TESFaction.h"
 #include "types/MenuTopicManager.h"
@@ -70,7 +71,7 @@
 #include "types/Struct_14072c6b0.h"
 #include "types/Struct_140464650.h"
 #include "types/Character.h"
-#include "types/Struct_140339670.h"
+#include "types/_nested.h"
 #include "types/InventoryEntryData.h"
 #include "types/ActorPackageData.h"
 #include "types/bhkCharacterController.h"
@@ -698,13 +699,10 @@ struct Struct_1407146e0_mid {
 static_assert(sizeof(Struct_1407146e0_mid) == 0xB8, "Struct_1407146e0_mid layout");
 }
 typedef long long (*VF)(...);
-struct Struct_14017be10;
 struct Struct_1406c93b0;
-struct Struct_1406e8240;
-struct Struct_140818d00;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
 extern "C" void DialogueItem_FirstResponse(DialogueItem*);  // 1405ec750
-extern "C" Struct_14068ddc0* DialogueItem_GetCurrentResponse(DialogueItem* self);  // 1405ec790
+extern "C" DialogueResponse* DialogueItem_GetCurrentResponse(DialogueItem* self);  // 1405ec790
 extern "C" void DialogueItem_RunResult(DialogueItem* self, unsigned tag, bool notify);  // 1405ec7b0
 extern "C" void DialogueItem_dtor(DialogueItem* self);  // 1405ec640
 extern "C" void MemoryManager_FreeBlock_0ba70(long long, int);  // 14010ba70
@@ -713,7 +711,7 @@ extern "C" void Actor_DialogueConversationCallBack(unsigned, int);  // 1406a1e50
 extern "C" long long AIProcess_ProcessGreet_High(AIProcess*, long long*, TESTopic*, TESTopicInfo*, char, char, char, char);  // 14070a780
 extern "C" unsigned DAT_14219e55c;
 extern "C" char TESPackage_GetIsCreated(void* p);  // 140497360
-extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, Struct_14017be10* out);  // 14017ebe0
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, TESObjectREFR** out);  // 14017ebe0
 extern "C" void ExtraDataList_SetPackageExtra(void* cont /* src: GUESS (medium) */, long long a /* src: GUESS (low) */, unsigned b /* src: GUESS (low) */, void* idp /* src: GUESS (medium) */, bool f1 /* src: GUESS (low) */, bool f0 /* src: GUESS (low) */, bool f5 /* src: GUESS (low) */);  // 1401618c0
 extern "C" void ActorPackage_StealInstanceData(void* p /* src: GUESS (medium) */);  // 1406e0610
 extern "C" CustomActorPackageData* ExtraDataList_GetActorPackageData(Actor* self);  // 14016db10
@@ -721,7 +719,7 @@ extern "C" void ExtraDataList_SetActorPackageData(BaseExtraList* self, CustomAct
 namespace {
 struct RefGuard {
     char* refBlock;  // src: GUESS (medium) ref-counted block acquired from idp
-    __forceinline RefGuard(void* idp) : refBlock(0) { BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)idp, (Struct_14017be10*)&refBlock); }
+    __forceinline RefGuard(void* idp) : refBlock(0) { BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)idp, (TESObjectREFR**)&refBlock); }
     __forceinline ~RefGuard() {
         TESObjectREFR* block = (TESObjectREFR*)refBlock;  // src: GUESS (medium) local copy of the guarded block
         if (block) {
@@ -769,7 +767,7 @@ struct RefPtr {
 };
 }
 extern "C" {
-bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, Struct_14017be10* out);
+bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, TESObjectREFR** out);
 int Actor_GetCurrentProcessType(Actor* self);
 bool Actor_IsAlarmed(void*);
 void AIProcess_ProcessFollow_High(void*, void*, int, unsigned, bool);
@@ -788,7 +786,7 @@ struct Ref {
     }
 };
 }
-extern "C" TESPackage* AIProcess_GetRunOncePackage(Struct_1406e8240* owner);  // 140721f50
+extern "C" TESPackage* AIProcess_GetRunOncePackage(AIProcess* owner);  // 140721f50
 extern "C" unsigned* CreateRefHandle(unsigned* outHandle, TESObjectREFR* refr);  // 14017e640
 extern "C" void PackageTarget_GetTargValue(void*);  // 1404a5ba0
 BSA33_DEFINE_REFG20()
@@ -812,7 +810,7 @@ struct Ref28 {
 };
 }
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
-extern "C" unsigned long long AIProcess_EnterCombat(AIProcess* self, Actor* actor, Actor* target, Struct_140818d00* arg4);  // 1406f5520
+extern "C" unsigned long long AIProcess_EnterCombat(AIProcess* self, Actor* actor, Actor* target, CombatGroup* arg4);  // 1406f5520
 extern "C" unsigned char Actor_IsHostileToActorWithThreshold(Actor* self, void* a, unsigned char flag);  // 14068c110
 extern "C" char DAT_1420de2e8[];
 extern "C" char DAT_14210d248[];
@@ -988,7 +986,7 @@ namespace {
 struct HandleRef {
     char* p;
     __forceinline HandleRef(unsigned* handle) : p(nullptr) {
-        BSPointerHandleManagerInterface_GetSmartPointer(handle, (Struct_14017be10*)&p);
+        BSPointerHandleManagerInterface_GetSmartPointer(handle, (TESObjectREFR**)&p);
     }
     __forceinline ~HandleRef() {
         if (p) {
@@ -1113,7 +1111,7 @@ extern "C" float TESPackage_GetPackageRadiusActorToRefTarget(TESPackage* param_1
 extern "C" int PackageLocation_GetLocType(char* a);  // 1404a3480
 extern "C" unsigned char Actor_RequestLOS(char* self, Actor* a, unsigned b);  // 1406a2400
 extern "C" unsigned char Actor_SetPathfindingGoal_a57e0(char* self, void* a, TESObjectCELL* b, TESWorldSpace* c, float d, void* e);  // 1406a57e0
-extern "C" bool AIProcess_CheckforNewPackage(Struct_1406e8240* self, Actor* ctx, unsigned char force);
+extern "C" bool AIProcess_CheckforNewPackage(AIProcess* self, Actor* ctx, unsigned char force);
 extern "C" void AIProcess_ClearCurrentPackage(char* a, char* b);  // 1406e99e0
 extern "C" unsigned long long PlayerCharacter_GetNumberOfFollowers(void* self);  // 1407553e0
 extern "C" bool PlayerCharacter_IsPlayerFollower(void* unused, TESObjectREFR* form);  // 140755560
@@ -1122,7 +1120,7 @@ namespace {
 struct RefGuard_140709000 {
     char* p;
     __forceinline RefGuard_140709000(unsigned* handle) : p(nullptr) {
-        BSPointerHandleManagerInterface_GetSmartPointer(handle, (Struct_14017be10*)&p);
+        BSPointerHandleManagerInterface_GetSmartPointer(handle, (TESObjectREFR**)&p);
     }
     __forceinline ~RefGuard_140709000() {
         if (p) {
@@ -1246,7 +1244,7 @@ extern "C" unsigned BSRandom_UnsignedInt(void* rng, unsigned n);  // 140ce44e0
 extern "C" float BSRandom_Float(float a, float b);  // 1401d6e40
 extern "C" void MiddleHighUtil_ClearShootingAction(char* self, void* p2);  // 140733e10
 extern "C" char ItemChange_GetWorn(char* self);  // 140228d30
-extern "C" void ActorEquipManager_EquipObject_dc220(Struct_1406de5c0* ctx, Actor* target, Struct_1406c93b0* listHead, unsigned flags, long long resultRef);  // 1406dc220
+extern "C" void ActorEquipManager_EquipObject_dc220(ActorEquipManager* ctx, Actor* target, Struct_1406c93b0* listHead, unsigned flags, long long resultRef);  // 1406dc220
 extern "C" void InventoryEntryData_dtor(void* self);  // 140228110
 extern "C" void* TESPackage_GetPackageSecondLocation(char* a);  // 140497530
 extern "C" float NiPoint3_GetZAngleFromVector(float* v);  // 140edbdc0
@@ -1720,7 +1718,7 @@ void WaitAndMove(char* self, char* actor) {
 }
 struct Tracker;
 extern "C" void* ExtraDataList_GetInventoryChanges(void* self);  // 140164c20
-extern "C" Struct_140339670* ExtraDataList_GetPlayerCrimeList(void* self);  // 140164df0
+extern "C" clib::BSSimpleList<void*>* ExtraDataList_GetPlayerCrimeList(void* self);  // 140164df0
 extern "C" void* BSSimpleList_delete_7bfd0(char* self, unsigned flags);  // 14017bfd0
 extern "C" unsigned* BSPointerHandleManager_GetHandle(unsigned* outHandle, TESObjectREFR* ref);  // 14017e4b0
 extern "C" void InventoryChanges_RemoveStolenItems(long long* self, TESObjectREFR* p2, long long* p3, long long p4, char p5, char p6);  // 14023b240
@@ -1789,7 +1787,7 @@ long long AIProcess::ProcessGreet(Actor* actorRef /* src: GUESS (low) */, TESTop
         result = 0;
     } else {
         DialogueItem_FirstResponse(process);
-        Struct_14068ddc0* processState = DialogueItem_GetCurrentResponse(process);  // src: GUESS (low) (status returned by sub_1405ec790)
+        DialogueResponse* processState = DialogueItem_GetCurrentResponse(process);  // src: GUESS (low) (status returned by sub_1405ec790)
         if (processState != 0) {
             DialogueItem_RunResult(process, 0, 0);
             if (activateNow == '\0') {
@@ -1928,10 +1926,10 @@ void AIProcess::ProcessPursue_Low(Actor* ctx /* src: GUESS (low) */, unsigned up
     SKD_FN(1406ecc80);
     Actor* actor = 0;  // src: GUESS (medium) (target actor, set only when formType is 0x3e)
     Ref tgt;
-    BSPointerHandleManagerInterface_GetSmartPointer(&this->target, (Struct_14017be10*)&tgt.p);
+    BSPointerHandleManagerInterface_GetSmartPointer(&this->target, (TESObjectREFR**)&tgt.p);
     if (!tgt.p) {
         this->SetTargetForPackage(ctx);
-        BSPointerHandleManagerInterface_GetSmartPointer(&this->target, (Struct_14017be10*)&tgt.p);
+        BSPointerHandleManagerInterface_GetSmartPointer(&this->target, (TESObjectREFR**)&tgt.p);
     }
     if (!tgt.p) {
         this->AddToProcedureIndexRunning(ctx, 1);
@@ -1966,14 +1964,14 @@ void AIProcess::ProcessPursue_Low(Actor* ctx /* src: GUESS (low) */, unsigned up
 // object's +0x40 child via sub_1404a5ba0; finally drop the fetched ref.
 void AIProcess::ProcessFleeNonCombat_Low(Actor* arg /* src: GUESS (low) */) {
     SKD_FN(1406ed520);
-    TESPackage* activePlayer = AIProcess_GetRunOncePackage((Struct_1406e8240*)this);  // src: GUESS (medium)
+    TESPackage* activePlayer = AIProcess_GetRunOncePackage((AIProcess*)this);  // src: GUESS (medium)
     if (activePlayer == 0) activePlayer = this->currentPackage.package;
     RefG20 cachedRef;  // src: GUESS (medium)
     cachedRef.p = 0;
-    BSPointerHandleManagerInterface_GetSmartPointer(&this->target, (Struct_14017be10*)&cachedRef.p);
+    BSPointerHandleManagerInterface_GetSmartPointer(&this->target, (TESObjectREFR**)&cachedRef.p);
     if (cachedRef.p == 0) {
         this->SetTargetForPackage(arg);
-        BSPointerHandleManagerInterface_GetSmartPointer(&this->target, (Struct_14017be10*)&cachedRef.p);
+        BSPointerHandleManagerInterface_GetSmartPointer(&this->target, (TESObjectREFR**)&cachedRef.p);
     }
     if (this->currentPackage.package != nullptr) {
         TESObjectREFR* targetRef = this->GetLocationForPackage(arg, this->currentPackage.package, 0);  // src: GUESS (medium)
@@ -1998,11 +1996,11 @@ void AIProcess::ProcessAcquire_Low(Actor* actor /* src: GUESS (medium) */) {
     char* targetSlot = 0;  // out-slot filled by sub_14017ebe0 with the target ref (src: GUESS (low))
     Ref28 r;
     r.p = 0;
-    BSPointerHandleManagerInterface_GetSmartPointer(&this->target, (Struct_14017be10*)&targetSlot);  // src: GUESS (low)
+    BSPointerHandleManagerInterface_GetSmartPointer(&this->target, (TESObjectREFR**)&targetSlot);  // src: GUESS (low)
     char* targetRef = targetSlot;  // src: GUESS (medium)
     r.p = targetRef;
     s64 dispatchMode;  // src: GUESS (low)
-    if (targetRef || (this->SetTargetForPackage(actor), BSPointerHandleManagerInterface_GetSmartPointer(&this->target, (Struct_14017be10*)&targetSlot /* src: GUESS (low) */), (r.p = targetRef = targetSlot) != 0)) {
+    if (targetRef || (this->SetTargetForPackage(actor), BSPointerHandleManagerInterface_GetSmartPointer(&this->target, (TESObjectREFR**)&targetSlot /* src: GUESS (low) */), (r.p = targetRef = targetSlot) != 0)) {
         TESPackage* pkg = this->currentPackage.package;  // src: GUESS (medium)
         PackageTarget* packTarg = pkg->packTarg;  // src: GUESS (medium)
         if (targetRef && (((unsigned char)(((char*)pkg)[0x24] - 8)) & 0xF7) == 0) {
@@ -2078,7 +2076,7 @@ void AIProcess::ProcessAlarm_Low(Actor* actorArg /* src: GUESS (medium) */) {
     if (!package)
         return;
     RefPtr_1406eddf0 target;  // src: GUESS (high)
-    BSPointerHandleManagerInterface_GetSmartPointer(&this->target, (Struct_14017be10*)&target.p);
+    BSPointerHandleManagerInterface_GetSmartPointer(&this->target, (TESObjectREFR**)&target.p);
     if (target.p) {
         Struct_1406eddf0_chr* chr = (Struct_1406eddf0_chr*)(((TESObjectREFR*)target.p)->formType == 0x3e ? target.p : 0);  // src: GUESS (medium)
         if (chr && chr->currentProcess->unk13A != 0) {
@@ -2235,10 +2233,10 @@ void AIProcess::ClearQueueofGreetings() {
 
 // sub_1406f5820  name: AIProcess::CallforHelp  // src: LE_MAP (?CallforHelp@AIProcess@@QAEXPAVActor@@PAVCrime@@@Z, matched within its source file (tools: small pool), confidence: medium: score 16.9, gap 11.9)
 // sub_1406f5820 -- gather and dispatch a spatial query for an effect/event record `ev`.
-void AIProcess::CallforHelp(TESObjectREFR* actor /* src: GUESS (medium) */, Struct_14068fb70* ev /* src: GUESS (medium) */) {
+void AIProcess::CallforHelp(TESObjectREFR* actor /* src: GUESS (medium) */, Crime* ev /* src: GUESS (medium) */) {
     SKD_FN(1406f5820);
     if (!this->high || !ev) return;
-    unsigned h = ev->crimetargetHandle;  // src: GUESS (medium) -- subject handle from the event record
+    unsigned h = ev->crimeTargetHandle;  // src: GUESS (medium) -- subject handle from the event record
     Ref1 subj(&h);  // src: GUESS (medium) -- RAII holder for the subject ref
     ScrapArray_1406f5820 arr;  // src: GUESS (medium) -- result buffer for the query
     if (actor->GetInterior())
@@ -2786,7 +2784,7 @@ void AIProcess::ReactToCrime(Actor* witness) {
     if (witness->boolFlags & kIsDefendingVictim) {
         const unsigned int kWasAttacked = 1 << 14;
         if (witness->IsInCombat() && (witness->boolBits & kWasAttacked) && CrimeOf(this)->value == 0)
-            witness->AddCrimeTrackingFactionCrimeGold((Struct_14068fb70*)CrimeOf(this));
+            witness->AddCrimeTrackingFactionCrimeGold((Crime*)CrimeOf(this));
         sub_1406a0320(witness, false);
         CrimeOf(this) = nullptr;
         return;
@@ -2840,7 +2838,7 @@ void AIProcess::PickPackageIdles(Actor* actor /* src: GUESS (medium) */) {
     if (pkg && pkg->packData.packType == 0x1c)
         pkg = ExtraDataList_GetPackageExtra(&actor->extraList);
     TESObjectREFR* holder = 0;  // src: GUESS (low)
-    BSPointerHandleManagerInterface_GetSmartPointer(&this->target, (Struct_14017be10*)&holder);
+    BSPointerHandleManagerInterface_GetSmartPointer(&this->target, (TESObjectREFR**)&holder);
     if (pkg) {
         BGSIdleCollection* block = pkg->idleCollection;  // src: GUESS (medium)
         if (block && (*(int*)&actor->boolBits >= 0)) {
@@ -2948,7 +2946,7 @@ char AIProcess::ProcessFollowOneHour_High(TESObjectREFR* target /* src: GUESS (m
     TESObjectREFR* targetRef = (TESObjectREFR*)handleGuard.p;  // src: GUESS (medium) [retyped targetRef -> TESObjectREFR: GUESS (confidence: medium), read off the code]
     if (!targetRef) {
         this->SetTargetForPackage((Actor*)target);
-        BSPointerHandleManagerInterface_GetSmartPointer(&this->target, (Struct_14017be10*)&handleGuard.p);
+        BSPointerHandleManagerInterface_GetSmartPointer(&this->target, (TESObjectREFR**)&handleGuard.p);
         targetRef = (TESObjectREFR*)handleGuard.p;
         if (!targetRef) {
             if (sendEvent)
@@ -2979,7 +2977,7 @@ char AIProcess::ProcessFollowOneHour_High(TESObjectREFR* target /* src: GUESS (m
             this->AddToProcedureIndexRunning((Actor*)target, 1);
         if (((bool (*)(char* a))TESPackage_GetIsCreated)((char*)package)) {
             AIProcess_ClearCurrentPackage((char*)this, (char*)target);
-            AIProcess_CheckforNewPackage((Struct_1406e8240*)this, (Actor*)target, 0);
+            AIProcess_CheckforNewPackage((AIProcess*)this, (Actor*)target, 0);
             return 0;
         }
     }
@@ -3029,8 +3027,8 @@ void AIProcess::ProcessResponse(Opaque_14070abf0_ptrArg__p* ptrArg__p, Actor* re
 
         if (smartPtr.p) {
             if (DialogueItem_GetCurrentResponse((DialogueItem*)smartPtr.p)) {
-                Struct_14068ddc0* topicName = DialogueItem_GetCurrentResponse((DialogueItem*)smartPtr.p);  // src: GUESS (low) [retyped topicName -> Struct_14068ddc0: GUESS (confidence: low), read off the code]
-                const char* str = topicName->responseText ? (const char*)topicName->responseText : str_Empty_19;
+                DialogueResponse* topicName = DialogueItem_GetCurrentResponse((DialogueItem*)smartPtr.p);  // src: GUESS (low) [retyped topicName -> DialogueResponse: GUESS (confidence: low), read off the code]
+                const char* str = topicName->text.data ? (const char*)topicName->text.data : str_Empty_19;
                 BSFixedString_write((u64*)&this->high->voiceSubtitle, str);
             }
 
@@ -3046,9 +3044,9 @@ void AIProcess::ProcessResponse(Opaque_14070abf0_ptrArg__p* ptrArg__p, Actor* re
                 }
             }
 
-            Struct_14068ddc0* responseItem = DialogueItem_GetCurrentResponse((DialogueItem*)smartPtr.p);  // src: GUESS (low)
+            DialogueResponse* responseItem = DialogueItem_GetCurrentResponse((DialogueItem*)smartPtr.p);  // src: GUESS (low)
             if (responseItem) {
-                if (responseItem->unk30 != nullptr) {
+                if (responseItem->voiceSound != nullptr) {
                     BSFaceGenAnimationData* faceAnim = this->middleHigh->faceAnimationData;
                     PlaySoundFile(this->high, (char*)responseItem, ref, faceAnim);
                 } else if (TestBit32(ref->boolBits, 7)) {
@@ -3090,11 +3088,11 @@ void AIProcess::ProcessFleeNonCombat_High(Actor* actor) {
 
     // First lookup: fall back to re-running the setup if no primary ref is found.
     RefGuard_14070d2f0 ref1;
-    BSPointerHandleManagerInterface_GetSmartPointer(&this->target, (Struct_14017be10*)&ref1.p);
+    BSPointerHandleManagerInterface_GetSmartPointer(&this->target, (TESObjectREFR**)&ref1.p);
     TESObjectREFR* primaryRef = (TESObjectREFR*)ref1.p;  // src: GUESS (medium) (handle lookup result)
     if (!primaryRef) {
         this->SetTargetForPackage(actor);
-        BSPointerHandleManagerInterface_GetSmartPointer(&this->target, (Struct_14017be10*)&ref1.p);
+        BSPointerHandleManagerInterface_GetSmartPointer(&this->target, (TESObjectREFR**)&ref1.p);
         primaryRef = (TESObjectREFR*)ref1.p;
     }
 
@@ -3142,7 +3140,7 @@ void AIProcess::ProcessFleeNonCombat_High(Actor* actor) {
         } else if ((*(unsigned char*)((long long)pkg + 0x20) & 6) != 0) {
             AIProcess_SetCurrentActionComplete(this, true);
             this->AddToProcedureIndexRunning(actor, 1);
-            AIProcess_CheckforNewPackage((Struct_1406e8240*)this, actor, 0);
+            AIProcess_CheckforNewPackage((AIProcess*)this, actor, 0);
         }
     }
 }
@@ -3172,9 +3170,9 @@ bool AIProcess::ProcessUseWeapon_High(Actor* actor /* src: GUESS (medium) (a2 in
     int kind;  // src: GUESS (medium) (package object kind)
     this->SetTargetForPackage(actor);
     Struct_140710480_ref114* ref114 = nullptr;  // src: GUESS (medium) (ref from this+0x114, was v103)
-    BSPointerHandleManagerInterface_GetSmartPointer(&this->target, (Struct_14017be10*)&ref114);
+    BSPointerHandleManagerInterface_GetSmartPointer(&this->target, (TESObjectREFR**)&ref114);
     Struct_140710480_ref118* ref118 = nullptr;  // src: GUESS (medium) (ref from this+0x118, was v109)
-    BSPointerHandleManagerInterface_GetSmartPointer(&this->arrestTarget, (Struct_14017be10*)&ref118);
+    BSPointerHandleManagerInterface_GetSmartPointer(&this->arrestTarget, (TESObjectREFR**)&ref118);
 
     center = nullptr;
     if (pkgTargetSrc && pkgTargetSrc->GetLocReference())
@@ -3315,7 +3313,7 @@ bool AIProcess::ProcessUseWeapon_High(Actor* actor /* src: GUESS (medium) (a2 in
                     RefRelease((char*)r);
             } else if (t == 1) {
                 if (weapon != PackageTarget_GetTargObject(obj)) {
-                    Struct_1406de5c0* mgr = (Struct_1406de5c0*)ActorEquipManager_pInstance;  // src: GUESS (medium) (equip manager)
+                    ActorEquipManager* mgr = (ActorEquipManager*)ActorEquipManager_pInstance;  // src: GUESS (medium) (equip manager)
                     ActorEquipManager_EquipObject_dc310(mgr, (long long)actor, (long long)PackageTarget_GetTargObject(obj), 0, 1, 0, 1, 0, 1, 0);
                     ret = true;
                     goto release_target;
@@ -3419,7 +3417,7 @@ bool AIProcess::ProcessUseWeapon_High(Actor* actor /* src: GUESS (medium) (a2 in
             }
             if (item) {
                 if (!ItemChange_GetWorn(item))
-                    ActorEquipManager_EquipObject_dc220((Struct_1406de5c0*)ActorEquipManager_pInstance, actor, (Struct_1406c93b0*)item, 1, 0);
+                    ActorEquipManager_EquipObject_dc220((ActorEquipManager*)ActorEquipManager_pInstance, actor, (Struct_1406c93b0*)item, 1, 0);
                 InventoryEntryData_dtor(item);
                 operator_delete_sized(item, 0x18);
             }
@@ -3658,16 +3656,16 @@ void AIProcess::ProcessAlarm_High(Actor* actor) {
     {
         bool allDone = true;  // rbp+0x77  // src: GUESS (medium)
         for (Entry_140711780* node = (Entry_140711780*)((Struct_140711780_pkg*)pkg)->crimeList; node;) {  // src: GUESS (medium)
-            Struct_14068fb70* e = (Struct_14068fb70*)node->item;  // src: GUESS (medium)
+            Crime* e = (Crime*)node->item;  // src: GUESS (medium)
             if (!e)
                 break;
-            unsigned witnessHandle = e->crimetargetHandle;  // src: GUESS (low)
+            unsigned witnessHandle = e->crimeTargetHandle;  // src: GUESS (low)
             char* who = nullptr;  // rbp-0x11  // src: GUESS (medium)
             BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&witnessHandle, &who);
-            bool finished = e->bguardrespond != 0;  // src: GUESS (medium)
+            bool finished = (*(uint8_t*)&e->guardResponded) != 0;  // src: GUESS (medium)
             if (!finished) {
                 this->CallforHelp(actor, e);
-                finished = e->bguardrespond != 0;
+                finished = (*(uint8_t*)&e->guardResponded) != 0;
             }
             if (finished) {
                 allDone = false;
@@ -3677,7 +3675,7 @@ void AIProcess::ProcessAlarm_High(Actor* actor) {
                 BSPointerHandleManagerInterface_GetSmartPointer_676c0(&alarmSourceHandle, &other);
                 const unsigned kind = e->crimeType;  // src: GUESS (medium)
                 if (kind <= 1 && other == g_pPlayer) {
-                    TESObjectREFR* loc = (TESObjectREFR*)(e->unk40);  // src: GUESS (medium)
+                    TESObjectREFR* loc = (TESObjectREFR*)(e->ownership);  // src: GUESS (medium)
                     TESFaction* locForm = (TESFaction*)((loc && loc->formType == 0xB) ? (char*)loc : nullptr);  // src: GUESS (medium)
                     if (kind == 1) {
                         playerNear = true;
@@ -3769,7 +3767,7 @@ void AIProcess::ProcessAmbushWait_High(Actor* actor /* src: GUESS (high) */) {
 
     Actor* coverTarget = nullptr;  // src: GUESS (medium) cover candidate target
     HandleGuard hg;
-    BSPointerHandleManagerInterface_GetSmartPointer(&this->target, (Struct_14017be10*)&hg.ptr);
+    BSPointerHandleManagerInterface_GetSmartPointer(&this->target, (TESObjectREFR**)&hg.ptr);
 
     if (actor->IsHostileToActorWithThreshold((Actor*)g_pPlayer, 0xFF)) {
         if ((int)actor->Actor::RequestDetectionLevel((Actor*)g_pPlayer, 3) > 0) {
@@ -3888,7 +3886,7 @@ void AIProcess::ProcessEscort_High(Actor* actor /* src: GUESS (high) */) {
     PackageProcedureNodeState* data = (PackageProcedureNodeState*)((char* (*)(AIProcess* proc))AIProcess_GetActorPackage)(this);
     Struct_140710480* entry = actor->ResolvePackageTargetForm();
     TESForm* target = nullptr;
-    BSPointerHandleManagerInterface_GetSmartPointer(&this->target, (Struct_14017be10*)&target);
+    BSPointerHandleManagerInterface_GetSmartPointer(&this->target, (TESObjectREFR**)&target);
 
     if (!entry) {
         bool ok = false;
@@ -3899,7 +3897,7 @@ void AIProcess::ProcessEscort_High(Actor* actor /* src: GUESS (high) */) {
         }
         if (!ok) {
             this->SetTargetForPackage(actor);
-            BSPointerHandleManagerInterface_GetSmartPointer(&this->target, (Struct_14017be10*)&target);
+            BSPointerHandleManagerInterface_GetSmartPointer(&this->target, (TESObjectREFR**)&target);
             if (target) {
                 char* asRef = (target->formType == 0x3E) ? (char*)target : nullptr;
                 if (asRef || TESObjectREFR_HasObjectId(actor, target->formID))
@@ -3914,7 +3912,7 @@ void AIProcess::ProcessEscort_High(Actor* actor /* src: GUESS (high) */) {
         AIPackageProcedureSlot* slot = (AIPackageProcedureSlot*)this->acquireObject;
         if (slot) {
             char* r = nullptr;
-            BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)slot, (Struct_14017be10*)&r);
+            BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)slot, (TESObjectREFR**)&r);
             if (r == (char*)actor)
                 entry = (Struct_140710480*)TESObjectREFR_GetInventoryItem(actor, ((Struct_1407121d0_acquireObject*)this->acquireObject)->itemForm, 0);
             if (r)
@@ -3943,7 +3941,7 @@ void AIProcess::ProcessEscort_High(Actor* actor /* src: GUESS (high) */) {
                 hi = (Struct_1407121d0_hi*)this->high;
                 if (hi) {
                     Opaque_1407121d0_old* old = nullptr;
-                    BSPointerHandleManagerInterface_GetSmartPointer(&hi->secondHeadTarget, (Struct_14017be10*)&old);
+                    BSPointerHandleManagerInterface_GetSmartPointer(&hi->secondHeadTarget, (TESObjectREFR**)&old);
                     hi->secondHeadTarget = BSUntypedPointerHandle_16_10_hNull;
                     hi->hasSecondHeadTarget = 0;
                     HighProcessData_RefreshHeadTrackTarget((char*)hi);
@@ -4010,7 +4008,7 @@ void AIProcess::ProcessEscort_High(Actor* actor /* src: GUESS (high) */) {
                     if (((bool (*)(char* pkg))TESPackage_GetIsCreated)((char*)tgt->currentProcess->GetPackageThatIsRunning())) {
                         AIProcess_ClearCurrentPackage((char*)tgt->currentProcess, (char*)tgt);
                         AIProcess_SetCurrentActionComplete(this, true);
-                        AIProcess_CheckforNewPackage((Struct_1406e8240*)this, actor, 0);
+                        AIProcess_CheckforNewPackage((AIProcess*)this, actor, 0);
                         this->AddToProcedureIndexRunning(actor, 1);
                         goto done;
                     }
@@ -4023,7 +4021,7 @@ void AIProcess::ProcessEscort_High(Actor* actor /* src: GUESS (high) */) {
             PackageLocation* pkgTarget = pkg->packLoc;
             PackageTargetCriteria* pkgLoc = (PackageTargetCriteria*)(*(char**)&pkg->packTarg);
             char* other = nullptr;
-            BSPointerHandleManagerInterface_GetSmartPointer(&this->arrestTarget, (Struct_14017be10*)&other);
+            BSPointerHandleManagerInterface_GetSmartPointer(&this->arrestTarget, (TESObjectREFR**)&other);
             if (entry) {
                 BaseExtraList* extra = nullptr;
                 if (entry->extraLists)
@@ -4207,7 +4205,7 @@ void AIProcess::ProcessEat_High(Actor* actor /* src: GUESS (high) (a2, actor the
     if (found)
         this->itemBeingUsed = found->item;
     Struct_1407135d0_target* target = nullptr;
-    BSPointerHandleManagerInterface_GetSmartPointer(&this->target, (Struct_14017be10*)&target);
+    BSPointerHandleManagerInterface_GetSmartPointer(&this->target, (TESObjectREFR**)&target);
 
     if (!found && !this->itemBeingUsed) {
         if (target && !((target->formFlags >> 5) & 1) && !((target->formFlags >> 0xB) & 1)) {
@@ -4263,7 +4261,7 @@ void AIProcess::ProcessEat_High(Actor* actor /* src: GUESS (high) (a2, actor the
             slot->useState = 1;
             HighProcessData_RemoveNodeByKey(&this->objects, (s64*)&this->acquireObject, nullptr, nullptr);
             TESObjectREFR* ref = nullptr;
-            BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)this->acquireObject, (Struct_14017be10*)&ref);
+            BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)this->acquireObject, (TESObjectREFR**)&ref);
             if (ref && ((Struct_1407135d0_acquireObject*)this->acquireObject)->type == 3) {
                 char* asRef = (ref->formType == 0x3E) ? (char*)ref : nullptr;
                 if (asRef) {
@@ -4297,7 +4295,7 @@ void AIProcess::ProcessEat_High(Actor* actor /* src: GUESS (high) (a2, actor the
 
     {
         char* cur = nullptr;
-        BSPointerHandleManagerInterface_GetSmartPointer(&this->middleHigh->occupiedFurniture, (Struct_14017be10*)&cur);
+        BSPointerHandleManagerInterface_GetSmartPointer(&this->middleHigh->occupiedFurniture, (TESObjectREFR**)&cur);
         bool keep = ((bool (*)(char*, char*, void*, float, bool))(*(const TESPackage_vtbl**)(pkg))->IsActorAtLocation)((char*)pkg, (char*)actor, nullptr,  // class: GUESS (confidence: medium) (read, not recorded)
                                                                                                                        kFloat_Neg1, false);
         if (!keep && !cur) {
@@ -4324,13 +4322,13 @@ void AIProcess::ProcessEat_High(Actor* actor /* src: GUESS (high) (a2, actor the
             AIProcess_SetCurrentActionComplete(this, true);
             ClearCandidates((char*)this);
         } else {
-            BSPointerHandleManagerInterface_GetSmartPointer(&this->middleHigh->occupiedFurniture, (Struct_14017be10*)&cur);
+            BSPointerHandleManagerInterface_GetSmartPointer(&this->middleHigh->occupiedFurniture, (TESObjectREFR**)&cur);
             if (!cur) {
                 MiddleHighProcessData* mh = this->middleHigh;
                 if (BSSimpleList_CountNonNullItems(&mh->refListChairBed)) {
                     unsigned tmp;
                     mh->occupiedFurniture = HandleOf(((char*)mh->refListChairBed.item), &tmp);
-                    BSPointerHandleManagerInterface_GetSmartPointer(&this->middleHigh->occupiedFurniture, (Struct_14017be10*)&cur);
+                    BSPointerHandleManagerInterface_GetSmartPointer(&this->middleHigh->occupiedFurniture, (TESObjectREFR**)&cur);
                     while (cur) {
                         if (TESObjectREFR_HasFreeMarker(cur, 0)) {
                             if (!TESObjectREFR_GetOwner(cur)) {
@@ -4346,7 +4344,7 @@ void AIProcess::ProcessEat_High(Actor* actor /* src: GUESS (high) (a2, actor the
                                 }
                                 unsigned tmp2;
                                 this->middleHigh->occupiedFurniture = HandleOf(node->item, &tmp2);
-                                BSPointerHandleManagerInterface_GetSmartPointer(&this->middleHigh->occupiedFurniture, (Struct_14017be10*)&cur);
+                                BSPointerHandleManagerInterface_GetSmartPointer(&this->middleHigh->occupiedFurniture, (TESObjectREFR**)&cur);
                             }
                             break;
                         }
@@ -4388,7 +4386,7 @@ void AIProcess::ProcessEat_High(Actor* actor /* src: GUESS (high) (a2, actor the
                         unsigned h = HandleOf((char*)first, &tmp3);
                         this->middleHigh->occupiedFurniture = h;
                     }
-                        BSPointerHandleManagerInterface_GetSmartPointer(&this->middleHigh->occupiedFurniture, (Struct_14017be10*)&cur);
+                        BSPointerHandleManagerInterface_GetSmartPointer(&this->middleHigh->occupiedFurniture, (TESObjectREFR**)&cur);
                     }
                 }
             }
@@ -4403,7 +4401,7 @@ void AIProcess::ProcessEat_High(Actor* actor /* src: GUESS (high) (a2, actor the
                 if (!mh->refListChairBed.next && !mh->refListChairBed.item) {
                     if (found) {
                         this->itemBeingUsed = found->item;
-                        ActorEquipManager_EquipObject_dc220((Struct_1406de5c0*)ActorEquipManager_pInstance, actor, (Struct_1406c93b0*)found, 1, (long long)nullptr);
+                        ActorEquipManager_EquipObject_dc220((ActorEquipManager*)ActorEquipManager_pInstance, actor, (Struct_1406c93b0*)found, 1, (long long)nullptr);
                     }
                     AIProcess_SetCurrentActionComplete(this, true);
                     ClearCandidates((char*)this);
@@ -4448,10 +4446,10 @@ bool AIProcess::ProcessDialogueActivate_High(char* actor) {
     TESPackage* const pkg = this->GetPackageThatIsRunning();  // src: GUESS (confidence: medium) (read off the code: pkg -> TESPackage)
 
     RefrPtr target;
-    BSPointerHandleManagerInterface_GetSmartPointer(&this->target, (Struct_14017be10*)&target.p);
+    BSPointerHandleManagerInterface_GetSmartPointer(&this->target, (TESObjectREFR**)&target.p);
     if (!target.p) {
         this->SetTargetForPackage((Actor*)actor);
-        BSPointerHandleManagerInterface_GetSmartPointer(&this->target, (Struct_14017be10*)&target.p);
+        BSPointerHandleManagerInterface_GetSmartPointer(&this->target, (TESObjectREFR**)&target.p);
         if (!target.p) {
             ((Actor*)actor)->EndDialogue();  // class: GUESS (confidence: medium) (read, not recorded)
             return true;
@@ -4591,7 +4589,7 @@ void AIProcess::ProcessAcquire_High(TESObjectREFR* actor) {
     int n = pkg->GetInitialTargetCount();
     if (n <= 0) n = 1;
     char* ref = nullptr;
-    BSPointerHandleManagerInterface_GetSmartPointer(&this->target, (Struct_14017be10*)&ref);
+    BSPointerHandleManagerInterface_GetSmartPointer(&this->target, (TESObjectREFR**)&ref);
     PackageTargetCriteria* loc = (PackageTargetCriteria*)*(char**)&pkg->packTarg;
     if (AIProcess_CheckIfHasObject_High(this, (Actor*)actor, n)) {
         this->AddToProcedureIndexRunning((Actor*)actor, (int)this->currentPackage.package->procedureType == 0x18 ? 2 : 1);
@@ -4600,7 +4598,7 @@ void AIProcess::ProcessAcquire_High(TESObjectREFR* actor) {
     }
     if (!ref || RefGone(ref) || !this->acquireObject) {
         this->SetTargetForPackage((Actor*)actor);
-        BSPointerHandleManagerInterface_GetSmartPointer(&this->target, (Struct_14017be10*)&ref);
+        BSPointerHandleManagerInterface_GetSmartPointer(&this->target, (TESObjectREFR**)&ref);
     }
     if (!pkg->packData.packType &&
         (((int (*)(char* loc))PackageTarget_GetTargObjectType)((char*)loc) == 0xb || (((int (*)(char* loc))PackageTarget_GetTargObjectType)((char*)loc) >= 0x10 && ((int (*)(char* loc))PackageTarget_GetTargObjectType)((char*)loc) <= 0x14))) {
@@ -4627,7 +4625,7 @@ void AIProcess::ProcessAcquire_High(TESObjectREFR* actor) {
     }
     if (AIProcess_CheckIfHasObject_High(this, (Actor*)actor, n)) {
         int state;
-        if (AIProcess_GetRunOncePackage((Struct_1406e8240*)this)) {
+        if (AIProcess_GetRunOncePackage((AIProcess*)this)) {
             state = 1;
         } else if (!((bool (*)(char*, char*, long long, float, bool))(*(const TESPackage_vtbl**)pkg)->IsActorAtLocation)((char*)pkg, (char*)actor, 0, -1.0f, false) &&
                    pkg->packData.packType == 3) {
@@ -4704,7 +4702,7 @@ void AIProcess::ProcessAcquire_High(TESObjectREFR* actor) {
             WaitAndMove((char*)this, (char*)actor);
         } else if (t == 6) {
             TESObjectREFR* tgt = nullptr;
-            BSPointerHandleManagerInterface_GetSmartPointer(&this->target, (Struct_14017be10*)&tgt);
+            BSPointerHandleManagerInterface_GetSmartPointer(&this->target, (TESObjectREFR**)&tgt);
             if (tgt) {
                 if (((IsDeadFn)(*(void***)tgt)[0x4c8 / 8])((char*)tgt, false)) {
                     this->ProcessActivate_High((Actor*)actor, false);
@@ -4725,7 +4723,7 @@ void AIProcess::ProcessAcquire_High(TESObjectREFR* actor) {
     char* lh = (char*)this->acquireObject;
     if (lh) {
         TESObjectREFR* obj = nullptr;
-        BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)lh, (Struct_14017be10*)&obj);
+        BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)lh, (TESObjectREFR**)&obj);
         HighProcessData* q = this->high;
         if (q) q->SetHeadTrackTarget(1, obj);
         if (((Struct_1407135d0_acquireObject*)this->acquireObject)->type == 4) {
@@ -4766,11 +4764,11 @@ void AIProcess::ProcessTakeBackItem_High(Actor* actor /* src: GUESS (medium) */)
     }
 
     HandleGuard_1407182a0 guard;
-    BSPointerHandleManagerInterface_GetSmartPointer(&this->target, (Struct_14017be10*)&guard.p);
+    BSPointerHandleManagerInterface_GetSmartPointer(&this->target, (TESObjectREFR**)&guard.p);
     if (!guard.p) {
         unsigned playerHandle = hPlayer;
         self_->SetTarget(actor, &playerHandle);
-        BSPointerHandleManagerInterface_GetSmartPointer(&this->target, (Struct_14017be10*)&guard.p);
+        BSPointerHandleManagerInterface_GetSmartPointer(&this->target, (TESObjectREFR**)&guard.p);
     }
 
     HighProcessData* highData = self_->high;  // src: GUESS (medium)

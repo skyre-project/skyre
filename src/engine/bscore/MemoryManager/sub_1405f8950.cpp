@@ -1,6 +1,6 @@
 // name: BNETRequester::SubmitStreamRequest  // src: GUESS (confidence: low) (builds a make_shared StreamRequestResponse, fills fields from src, stores the shared pointer at self)
 // sub_1405f8950: resets member BSString at +0x80, creates shared entry via sub_1405fb860, and assigns it via sub_1405f7ea0
-#include "types/Struct_1405f3c30.h"
+#include "types/BNETRequester.h"
 #include "types/MemoryManager.h"
 #include "types/Struct_1405f81a0.h"
 #include <intrin.h>
@@ -112,7 +112,7 @@ __forceinline void ClearBSStr(BSStr* s) noexcept {
 
 }  // namespace
 
-extern "C" void sub_1405f8950(Struct_1405f3c30* self /* src: GUESS (high) */, int flags /* src: GUESS (low) */, Struct_1405f81a0* src /* src: GUESS (medium) */, Opaque_1405f8950_extra* extra /* src: GUESS (low) */) {
+extern "C" void sub_1405f8950(BNETRequester* self /* src: GUESS (high) */, int flags /* src: GUESS (low) */, Struct_1405f81a0* src /* src: GUESS (medium) */, Opaque_1405f8950_extra* extra /* src: GUESS (low) */) {
     self->unk78 = ~0ULL;
     ClearBSStr((BSStr*)&self->activeRequestName);
 

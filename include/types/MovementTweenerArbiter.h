@@ -105,7 +105,7 @@ struct MovementTweenerArbiter {
     SKD_METHOD MovementTweenerArbiter* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_141232e90
     SKD_METHOD void Destruct();                         // sub_141230b00
     SKD_METHOD long long SetInitialAgentXForms(Struct_141232870* record__p); // sub_141232870
-    static SKD_METHOD void* GetSingleton();             // sub_141230c40
+    static __declspec(noinline) void* GetSingleton();             // sub_141230c40
 };
 
 static_assert(sizeof(MovementTweenerArbiter) == 0x188, "MovementTweenerArbiter layout");

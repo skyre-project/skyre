@@ -9,7 +9,7 @@
 
 struct Projectile__Manager {
     SKD_METHOD long long Update(float value /* src: GUESS (low) */); // sub_1407f7db0
-    SKD_METHOD Projectile__Manager* Manager();       // sub_1407f7600
+    __declspec(noinline) Projectile__Manager* Manager();       // sub_1407f7600
     SKD_METHOD long long ClearActiveProjectileList();   // sub_1407f7ce0
 
     // members

@@ -1,5 +1,6 @@
 // MovementAgentPathFollowerStandard: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MovementAgentPathFollowerStandard.h
+#include "static_fixed_name.h"
 #include "array_element.h"
 #include "types/BSPathingNode.h"
 #include "types/BSPathingCell.h"
@@ -1215,10 +1216,6 @@ struct Opaque_1411cce60_typeId;
 extern "C" void* DAT_143350990;
 extern "C" void* DAT_143351008;
 extern "C" void* DAT_143350fc0;
-extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" void dtor_1417b60b0(void);
 extern "C" char DAT_143350960[];
 extern "C" int DAT_143350968;
@@ -2425,28 +2422,11 @@ void* MovementAgentPathFollowerStandard::GetPipelineStageInterface(void* const* 
 }
 
 // sub_1411cd050  name: MovementAgentPathFollowerStandard::GetAgentType  // src: FO4_PDB (MovementAgentPathFollowerStandard::GetAgentType, grow rv6 G2)
-// sub_1411cd050: thread-safe lazy init of the "Path Follower" static object; returns its address.
 // static
 void* MovementAgentPathFollowerStandard::GetAgentType_1411cd050() {
     SKD_FN(1411cd050);
-    try {
-        unsigned int tlsSlot = g_tls_index;  // src: GUESS (medium) TLS slot index for this thread
-        ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[tlsSlot];  // src: GUESS (medium) per-thread TLS block
-        // Fast path: per-thread counter already past the guard value, object is ready.
-        if (MovementAgentPathFollowerStandard_GetAgentType_cd050_guard <= tlsBlock->initThreadEpoch)
-            return MovementAgentPathFollowerStandard_GetAgentType_cd050_static_data;
-        crt_Init_thread_header(&MovementAgentPathFollowerStandard_GetAgentType_cd050_guard);
-        if (MovementAgentPathFollowerStandard_GetAgentType_cd050_guard != -1)
-            return MovementAgentPathFollowerStandard_GetAgentType_cd050_static_data;
-        BSFixedString_ctor_b0f90((char**)MovementAgentPathFollowerStandard_GetAgentType_cd050_static_data, "Path Follower");
-        try {
-            crt_atexit(dtor_1417b60b0);
-        } catch (...) { throw; }
-        crt_Init_thread_footer(&MovementAgentPathFollowerStandard_GetAgentType_cd050_guard);
-        return MovementAgentPathFollowerStandard_GetAgentType_cd050_static_data;
-    } catch (...) {
-        throw;
-    }
+    static StaticFixedName name("Path Follower");
+    return (void*)&name;
 }
 
 // sub_1411d01c0  name: MovementAgentPathFollowerStandard::Initialize  // src: GUESS (confidence: low) (no vtable or string; initializes sub-object at +0x80 from payload and sets state 0xD)
@@ -2612,17 +2592,13 @@ unsigned char MovementAgentPathFollowerStandard::CanReachGoalAtRequestedSpeed(ch
 // sub_1411d26f0: if ([a1+8]) { sub_140ce11f0(a1); [a1+0x18]=0; } then sub_140ce0ca0(a1+0x18)
 void MovementAgentPathFollowerStandard::Reset() {
     SKD_FN(1411d26f0);
-    try {
-        // +8 is inside _pad_8 (no named field), so it is read through the raw byte array
-        if (*(void**)&this->_refCount) {
-            BSScrapArrayAllocator_Deallocate((ScrapArray*)this);
-            // the slot at +0x18 is cleared as a 32-bit value
-            *(int*)&this->__vftable_IMovementPlannerAgent_ = 0;
-        }
-        ((void (*)(void* self))BSTArrayBase_dtor_e0ca0)(&this->__vftable_IMovementPlannerAgent_);
-    } catch (...) {
-        throw;
+    // +8 is inside _pad_8 (no named field), so it is read through the raw byte array
+    if (*(void**)&this->_refCount) {
+        BSScrapArrayAllocator_Deallocate((ScrapArray*)this);
+        // the slot at +0x18 is cleared as a 32-bit value
+        *(int*)&this->__vftable_IMovementPlannerAgent_ = 0;
     }
+    ((void (*)(void* self))BSTArrayBase_dtor_e0ca0)(&this->__vftable_IMovementPlannerAgent_);
 }
 
 // sub_1411d2870  name: PathFollowerStateUpdateData::~PathFollowerStateUpdateData  // src: FO4_PDB (order: between 1411d23e0 and 1411d2ad0; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 127, here 106)

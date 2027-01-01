@@ -1,13 +1,9 @@
 // name: FixedString_ResolveDepth_Init  // src: EXE (constructs the BSFixedString at 1431dfee8 from "ResolveDepth")
-// sub_14001dfb0 -- static-initializer thunk: run one global's init, then register its atexit destructor.
-// Template family (see tricks.md #1).
-#include <stdlib.h>
+#include "static_object.h"
 
-extern "C" void BSFixedString_ctor_b0f90(void* obj, const void* arg);  // 140eb0f90
-extern "C" void dtor_14174a940(void);
 extern "C" char DAT_1431dfee8[];
+extern "C" void sub_14174a940();
 
-extern "C" void sub_14001dfb0(void) {
-    BSFixedString_ctor_b0f90(DAT_1431dfee8, "ResolveDepth");
-    atexit((void (*)(void))dtor_14174a940);
+extern "C" void sub_14001dfb0() {
+    static_object::String(DAT_1431dfee8, "ResolveDepth", sub_14174a940);
 }

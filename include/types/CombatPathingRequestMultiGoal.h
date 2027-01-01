@@ -71,7 +71,7 @@ struct CombatPathingRequestMultiGoal : public CombatPathingRequest {
     SKD_METHOD CombatPathingRequestMultiGoal* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) (bit 0 gates the sized delete) */);       // sub_1408e69d0
     SKD_METHOD CombatPathingRequestMultiGoal* CopyFrom(char* src /* src: GUESS (high) */); // sub_1408ef250
     SKD_METHOD CombatPathBuilderT* CreateBuilder(void* arspSolution__p);           // sub_1408e6c60
-    static SKD_METHOD int GetType_1408e7c60();          // sub_1408e7c60
+    static __declspec(noinline) int GetType_1408e7c60();          // sub_1408e7c60
     SKD_METHOD long long Destruct_1408e73c0();          // sub_1408e73c0
 };
 

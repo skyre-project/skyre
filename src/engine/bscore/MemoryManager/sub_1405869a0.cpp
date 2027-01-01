@@ -4,7 +4,7 @@
 // MSVC RB-tree lower_bound with std::less<string> (memcmp of min length, then length), then equality check,
 // temp string _Tidy (big-block aware free via sub_1415a743c), returns node->value (+0x40) or 0 when not found.
 #include "types/MarketplaceContent.h"
-#include "types/Struct_1405869a0.h"
+#include "types/BSPlatform__ContentId.h"
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 extern "C" __declspec(dllimport) __declspec(noreturn) void __cdecl _invalid_parameter_noinfo_noreturn(void);
@@ -36,7 +36,7 @@ struct Node {
 }
 extern "C" Node* DAT_143210e88;
 
-extern "C" MarketplaceContent* sub_1405869a0(Struct_1405869a0* obj /* src: GUESS (low) object whose +0x18 holds the lookup C string */) {
+extern "C" MarketplaceContent* sub_1405869a0(BSPlatform__ContentId* obj /* src: GUESS (low) object whose +0x18 holds the lookup C string */) {
     const char* cs = (const char*)obj->contentPath;  // src: GUESS (medium) lookup key C string
     if (!cs) cs = str_Empty_19;
     Str s;  // src: GUESS (medium) temp std::string holding the key

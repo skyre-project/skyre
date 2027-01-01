@@ -96,7 +96,7 @@ struct NiBSBoneLODController : public NiTimeController {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~NiBSBoneLODController();            // slot 000
     virtual void* GetRTTI() override;                   // slot 002  retail: sub_140fed250
-    virtual SKD_METHOD NiObject* CreateClone(void* cloning /* src: GUESS (medium) */) override; // slot 017  sub_140feb370
+    virtual __declspec(noinline) NiObject* CreateClone(void* cloning /* src: GUESS (medium) */) override; // slot 017  sub_140feb370
     virtual SKD_METHOD void LoadBinary(NiStream* stream /* src: GUESS (medium) */) override; // slot 018  sub_140feb450
     virtual void LinkObject(NiStream* kStream /* name src: FO4_PDB */) override; // slot 019  retail: sub_140feb730
     virtual SKD_METHOD bool RegisterStreamables(NiStream* stream /* src: GUESS (medium) */) override; // slot 01A  sub_140feb7d0
@@ -118,7 +118,7 @@ struct NiBSBoneLODController : public NiTimeController {
     SKD_METHOD __int64 LinkObject_140feb730(NiStream* stream /* src: GUESS (medium) */); // sub_140feb730
     SKD_METHOD char BuildBoneMap(void* node__p /* src: GUESS (low) */, void** table /* src: GUESS (low) */, unsigned int* maxValue /* src: GUESS (medium) */);  // sub_140fec690
     SKD_METHOD unsigned int PostLinkObject();           // sub_140fecbd0
-    SKD_METHOD NiBSBoneLODController* Construct();           // sub_140fecc60
+    __declspec(noinline) NiBSBoneLODController* Construct();           // sub_140fecc60
     SKD_METHOD void Destruct();                         // sub_140fece30
     SKD_METHOD NiBSBoneLODController* DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */);       // sub_140fed0c0
     SKD_METHOD unsigned int ProcessClone(NiCloningProcess* a2__p);           // sub_140fec7b0

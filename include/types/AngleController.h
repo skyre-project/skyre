@@ -7,5 +7,5 @@
 #include "skd.h"
 
 struct AngleController {
-    static SKD_METHOD long long* GetSingleton();        // sub_14122af40
+    static __declspec(noinline) long long* GetSingleton();        // sub_14122af40
 };

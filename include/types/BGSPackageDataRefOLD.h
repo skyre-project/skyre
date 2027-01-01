@@ -59,7 +59,7 @@ struct BGSPackageDataRefOLD : public BGSPackageDataBasicTemplate {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD unsigned int InitItem();                 // sub_14044db40
     SKD_METHOD BGSAIWorldLocationRefRadius* AllocateLocation();    // sub_14044dba0
-    SKD_METHOD __int64 GetAcquireType();                // sub_14044dc70
+    __declspec(noinline) __int64 GetAcquireType();                // sub_14044dc70
     SKD_METHOD unsigned int IsValidTarget(Opaque_14044dcf0_unused* unused /* src: GUESS (low) */, char* expected /* src: GUESS (medium) */);   // sub_14044dcf0
     SKD_METHOD void GetDescription(Opaque_14044dd90_out__p* out__p); // sub_14044dd90
     SKD_METHOD unsigned InternalLoad(TESFile* file /* src: GUESS (medium) */);  // sub_14044dea0

@@ -49,23 +49,19 @@ struct MemoryManager;
 extern "C" IUIMessageData* BSTCreateFactoryManager_BSFixedString_IUIMessageData_16_Create(void* key);  // 14062e6a0
 extern "C" void* BSFixedString_assign_b11e0(void* self, void* other);  // 140eb11e0
 
-extern "C" void sub_140971fd0(Opaque_140971fd0_menu* menu /* src: GUESS (low) */, const char* src /* src: GUESS (medium) */) {
-    try {
-        // msg: record that is posted to the UI message queue
-        Struct_140971fd0_msg* msg = (Struct_140971fd0_msg*)BSTCreateFactoryManager_BSFixedString_IUIMessageData_16_Create(&g_pInterfaceStrings->bsUIMessageData);  // src: GUESS (medium)
-        BSFixedString_assign_b11e0(&((Struct_140971fd0_msg_2*)msg)->type, g_strVirtualKeyboardDone_2);
-        // payload: 0x10-byte block that carries src
-        Struct_140971fd0_payload* payload = (Struct_140971fd0_payload*)MemoryManager::Instance().Allocate(0x10, 0, false);  // src: GUESS (medium)
-        if (payload) {
-            payload->string = 0;
-            payload->stringLength = 0;
-            BSString_Set_0d710(payload, src, 0);
-        } else {
-            payload = 0;
-        }
-        msg->text = (char*)payload;
-        g_pUIMessageQueue->AddMessage(&g_pInterfaceStrings->raceSexMenu, 0, (IUIMessageData*)msg);
-    } catch (...) {
-        throw;
+extern "C" void sub_140971fd0(Opaque_140971fd0_menu* menu /* src: GUESS (low) */, const char* src /* src: GUESS (medium) */) throw(...) {
+    // msg: record that is posted to the UI message queue
+    Struct_140971fd0_msg* msg = (Struct_140971fd0_msg*)BSTCreateFactoryManager_BSFixedString_IUIMessageData_16_Create(&g_pInterfaceStrings->bsUIMessageData);  // src: GUESS (medium)
+    BSFixedString_assign_b11e0(&((Struct_140971fd0_msg_2*)msg)->type, g_strVirtualKeyboardDone_2);
+    // payload: 0x10-byte block that carries src
+    Struct_140971fd0_payload* payload = (Struct_140971fd0_payload*)MemoryManager::Instance().Allocate(0x10, 0, false);  // src: GUESS (medium)
+    if (payload) {
+        payload->string = 0;
+        payload->stringLength = 0;
+        BSString_Set_0d710(payload, src, 0);
+    } else {
+        payload = 0;
     }
+    msg->text = (char*)payload;
+    g_pUIMessageQueue->AddMessage(&g_pInterfaceStrings->raceSexMenu, 0, (IUIMessageData*)msg);
 }

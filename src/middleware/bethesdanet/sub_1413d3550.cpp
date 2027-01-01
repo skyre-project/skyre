@@ -21,15 +21,11 @@ struct Struct_1413d3550_a2 {
 static_assert(sizeof(Struct_1413d3550_a2) == 0x18, "Struct_1413d3550_a2 layout");
 }
 extern "C" void FixedString_Append_79590(void* dst, void* src, unsigned long long n);  // 141379590
-extern "C" void* sub_1413d3550(Struct_1413d3550_a1* self /* src: GUESS (medium) */, Struct_1413d3550_a2* source /* src: GUESS (high) */) {
-    try {
-        self->length = 0;
-        *(char*)&self->inlineText = 0;
-        FixedString_Append_79590(self, &source->inlineText, source->length);
-        source->length = 0;
-        *(char*)&source->inlineText = 0;
-        return self;
-    } catch (...) {
-        throw;
-    }
+extern "C" void* sub_1413d3550(Struct_1413d3550_a1* self /* src: GUESS (medium) */, Struct_1413d3550_a2* source /* src: GUESS (high) */) throw(...) {
+    self->length = 0;
+    *(char*)&self->inlineText = 0;
+    FixedString_Append_79590(self, &source->inlineText, source->length);
+    source->length = 0;
+    *(char*)&source->inlineText = 0;
+    return self;
 }

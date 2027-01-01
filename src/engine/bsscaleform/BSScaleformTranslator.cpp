@@ -244,18 +244,14 @@ void BSScaleformTranslator::GetCachedString(const wchar_t* str) {
 // sub_1411723b0: calls sub_14117e540(a1); if (a2&1) { if !(a2&4) vcall DAT_143275ae0 slot 0x60(a1) else sub_141177a80(a1,0x50) }; returns a1
 long long BSScaleformTranslator::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1411723b0);
-    try {
-        this->Shutdown();  // src: GUESS (low)
-        if ((flags & 1) != 0) {
-            if ((flags & 4) == 0) {
-                GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, this);
-                return ((long long)this);  // src: GUESS (low)
-            }
-            // flag bit 2 selects the size-0x50 free path
-            crt_global_delete(this, 0x50);
+    this->Shutdown();  // src: GUESS (low)
+    if ((flags & 1) != 0) {
+        if ((flags & 4) == 0) {
+            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, this);
+            return ((long long)this);  // src: GUESS (low)
         }
-    } catch (...) {
-        throw;
+        // flag bit 2 selects the size-0x50 free path
+        crt_global_delete(this, 0x50);
     }
     return ((long long)this);  // src: GUESS (low)
 }

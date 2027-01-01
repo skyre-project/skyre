@@ -18,29 +18,25 @@ static_assert(sizeof(Struct_1413647d0_p) == 0x138, "Struct_1413647d0_p layout");
 extern "C" void* DAT_143356368;
 extern "C" void (*DAT_143356370)(void*);
 
-extern "C" void sub_1413647d0(Struct_1413647d0_p* p) {
-    try {
-        void* v = p->otherBegin;
-        if (v) {
-            if (g_bnet_ModDetails_dtor_pItem) {
-                void (*f)(void*) = g_bnet_ModDetails_dtor_ptr;
-                if (f) f(v);
-            }
-            p->otherBegin = 0;
-            p->otherEnd = 0;
-            p->otherCapacityEnd = 0;
+extern "C" void sub_1413647d0(Struct_1413647d0_p* p) throw(...) {
+    void* v = p->otherBegin;
+    if (v) {
+        if (g_bnet_ModDetails_dtor_pItem) {
+            void (*f)(void*) = g_bnet_ModDetails_dtor_ptr;
+            if (f) f(v);
         }
-        void* w = p->begin;
-        if (w) {
-            if (g_bnet_ModDetails_dtor_pItem) {
-                void (*f)(void*) = g_bnet_ModDetails_dtor_ptr;
-                if (f) f(w);
-            }
-            p->begin = 0;
-            p->end = 0;
-            p->capacityEnd = 0;
+        p->otherBegin = 0;
+        p->otherEnd = 0;
+        p->otherCapacityEnd = 0;
+    }
+    void* w = p->begin;
+    if (w) {
+        if (g_bnet_ModDetails_dtor_pItem) {
+            void (*f)(void*) = g_bnet_ModDetails_dtor_ptr;
+            if (f) f(w);
         }
-    } catch (...) {
-        throw;
+        p->begin = 0;
+        p->end = 0;
+        p->capacityEnd = 0;
     }
 }

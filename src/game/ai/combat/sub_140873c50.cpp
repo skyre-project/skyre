@@ -16,17 +16,13 @@ extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(void* rec);  // 140ce2900
 
 // Conditionally resets a record's count at +0x28 (via sub_140ce2900 on live entries), then calls a nullsub with &rec->+0x28.
-extern "C" void sub_140873c50(Struct_140873c50_rec* rec /* src: GUESS (low) */) {
-    try {
-        char* entry = (char*)&rec->entries;  // src: GUESS (medium)
-        if (rec->capacity >= 0)
-            entry = (char*)rec->entries;
-        if (entry) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(rec);
-            rec->count = 0;
-        }
-    } catch (...) {
-        throw;
+extern "C" void sub_140873c50(Struct_140873c50_rec* rec /* src: GUESS (low) */) throw(...) {
+    char* entry = (char*)&rec->entries;  // src: GUESS (medium)
+    if (rec->capacity >= 0)
+        entry = (char*)rec->entries;
+    if (entry) {
+        BSTSmallArrayHeapAllocatorCore_Deallocate(rec);
+        rec->count = 0;
     }
     BSTArrayBase_dtor_e0ca0(&rec->count);
 }

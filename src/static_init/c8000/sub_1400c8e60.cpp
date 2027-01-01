@@ -1,18 +1,10 @@
-// name: RegisterStaticGlobalDtor  // src: GUESS (confidence: low) (one-shot init call on a global, then atexit registration of dtor_1417af910; no callers or class cont)
-// sub_1400c8e60 -- static-initializer thunk: one-shot init helper call(s) on a global, then register the
-// global's atexit destructor. -2 EH frame modelled as try/catch(...){throw;} (small leaf thunk).
-#include <stdlib.h>
-#include "global_names.h"
+// name: SkyrimScript::ConcreteDelayFunctorFactory<SetAngleFunctor, 7>::StaticInit  // src: EXE (the object it constructs is the static one of SkyrimScript::ConcreteDelayFunctorFactory<SetAngleFunctor, 7>, by its RTTI)
+#include "delay_functor_factory.h"
 
-extern "C" void SkyrimScript_DelayFunctorFactory_RegisterFactory(unsigned int n, void* desc);  // 1409b2970
-extern "C" void dtor_1417af910(void);
-extern "C" char DAT_1420bcc70[];
+extern "C" char DAT_1419a8348[];
+extern "C" delay_functor_factory::Factory<7, SkyrimScript_ConcreteDelayFunctorFactory_SkyrimScript_SetAngleFunctor_7_vftable> DAT_1420bcc70;
+extern "C" void SkyrimScript_ConcreteDelayFunctorFactory_SetAngleFunctor_7_dtor();  // 1417af910
 
-extern "C" void sub_1400c8e60(void) {
-  try {
-    SkyrimScript_DelayFunctorFactory_RegisterFactory(0x7, g_SkyrimScript_ConcreteDelayFunctorFactory_SkyrimScript_SetAngleFunctor_7);
-  } catch (...) {
-    throw;
-  }
-  atexit(dtor_1417af910);
+extern "C" void sub_1400c8e60() {
+    g_SkyrimScript_ConcreteDelayFunctorFactory_SkyrimScript_SetAngleFunctor_7.ConstructStatic(SkyrimScript_ConcreteDelayFunctorFactory_SetAngleFunctor_7_dtor);
 }

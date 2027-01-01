@@ -9,7 +9,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include <intrin.h>
-#include "types/GVClass_141a2c670.h"
+#include "types/GASArrayObject.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -152,7 +152,7 @@ extern "C" float GFxCharacter_GetPerspectiveFOV(char* self, bool checkAncestors)
 extern "C" int GFxASCharacter_GetStandardMemberConstant(long long* self, long long* newname);  // 140d35390
 extern "C" char GFxASCharacter_IsStandardMember(long long* memberName, long long* pcaseInsensitiveName);  // 140d36040
 extern "C" long long GFxDisplayList_GetCharacterByName(long long* self, long long strings, long long* name);  // 140d3ab60
-extern "C" GVClass_141a2c670* GASArrayObject_ctor_6aaf0(char* self, char* environment);  // 140d6aaf0
+extern "C" GASArrayObject* GASArrayObject_ctor_6aaf0(char* self, char* environment);  // 140d6aaf0
 extern "C" void GASArrayObject_Resize(char* self, int newLength);  // 140d6d6a0
 extern "C" void GASArrayObject_SetElement(char* self, int a2, unsigned char* src);  // 140d6d860
 extern "C" void** GASTransformObject_ctor(void** self, char* environment, void* pcharacter);  // 140daa200

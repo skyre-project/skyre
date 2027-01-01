@@ -95,14 +95,10 @@ bhkStiffSpringConstraint* bhkStiffSpringConstraint::DeletingDtor(unsigned int de
 
 // sub_1410bac70  name: bhkStiffSpringConstraint::~bhkStiffSpringConstraint  // src: GUESS (confidence: medium) (sets the stiff-spring vptr, runs base teardown, decrements a global, then tail-calls bhkConstraint::)
 // bhkStiffSpringConstraint deleting-chain thunk: set vptr, base dtor, dec global, tail-call sub_141091830.
-void** bhkStiffSpringConstraint::Destruct() {
+void** bhkStiffSpringConstraint::Destruct() noexcept {
     SKD_FN(1410bac70);
     *((void**)this) = bhkStiffSpringConstraint_vftable;
-    try {
-        this->bhkSerializable::Kill();
-    } catch (...) {
-        throw;
-    }
+    this->bhkSerializable::Kill();
     --g_bhkStiffSpringConstraint_count;
     return (void**)bhkConstraint_dtor_91830(this);
 }

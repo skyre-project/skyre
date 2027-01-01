@@ -2,18 +2,18 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140d78d90: reads up to three signed-bit-field value pairs from a bit reader into float out-array a2 (scaled by DAT_1419f6890 for the first two pairs).
 #include "types/GMatrix2D.h"
-#include "types/Struct_140d271d0.h"
+#include "types/GFxStream.h"
 #include <windows.h>
 #include "global_names.h"  // global names
 
-extern "C" int GFxStream_ReadUInt(Struct_140d271d0* self, int bits);  // 140d79a00
-extern "C" int GFxStream_ReadUInt1(Struct_140d271d0* self);  // 140d79970
+extern "C" int GFxStream_ReadUInt(GFxStream* self, int bits);  // 140d79a00
+extern "C" int GFxStream_ReadUInt1(GFxStream* self);  // 140d79970
 extern "C" void GFxMatrix2D_SetIdentity(void* p);  // 140d03aa0
 extern "C" float DAT_1419f6890;
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" int sub_140d78d90(Struct_140d271d0* self, GMatrix2D* matrix2D) {
-    self->unusedBitCount = 0;
+extern "C" int sub_140d78d90(GFxStream* self, GMatrix2D* matrix2D) {
+    self->UnusedBits = 0;
     GFxMatrix2D_SetIdentity(matrix2D);
     if (GFxStream_ReadUInt1(self)) {
         unsigned bitcount = GFxStream_ReadUInt(self, 5);

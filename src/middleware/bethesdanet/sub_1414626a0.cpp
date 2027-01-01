@@ -31,30 +31,26 @@ extern "C" char DAT_141b1cc50[];
 extern "C" char DAT_141b1cc40[];
 extern "C" char DAT_141ae63e8[];
 
-extern "C" void sub_1414626a0(Struct_1414626a0_a1* socketTask) {
-    try {
-        socketTask->vtbl = bnet_SocketTask_vftable;
-        socketTask->jobCollectionVtable = bnet_SocketTask_vftable_for_IJobCollection;
-        socketTask->operationHost = bnet_SocketTask_vftable_for_AsyncOperationHost;
-        sub_141465ce0(&socketTask->operationHost);
-        volatile long* unk1A0 = (volatile long*)socketTask->controlBlock;
-        if (unk1A0) {
-            if (_InterlockedExchangeAdd(unk1A0 + 2, -1) == 1) {
-                void** vt = *(void***)unk1A0;
-                ((void (*)(void*))vt[0])((void*)unk1A0);
-                if (_InterlockedExchangeAdd(unk1A0 + 3, -1) == 1) {
-                    vt = *(void***)unk1A0;
-                    ((void (*)(void*))vt[1])((void*)unk1A0);
-                }
+extern "C" void sub_1414626a0(Struct_1414626a0_a1* socketTask) throw(...) {
+    socketTask->vtbl = bnet_SocketTask_vftable;
+    socketTask->jobCollectionVtable = bnet_SocketTask_vftable_for_IJobCollection;
+    socketTask->operationHost = bnet_SocketTask_vftable_for_AsyncOperationHost;
+    sub_141465ce0(&socketTask->operationHost);
+    volatile long* unk1A0 = (volatile long*)socketTask->controlBlock;
+    if (unk1A0) {
+        if (_InterlockedExchangeAdd(unk1A0 + 2, -1) == 1) {
+            void** vt = *(void***)unk1A0;
+            ((void (*)(void*))vt[0])((void*)unk1A0);
+            if (_InterlockedExchangeAdd(unk1A0 + 3, -1) == 1) {
+                vt = *(void***)unk1A0;
+                ((void (*)(void*))vt[1])((void*)unk1A0);
             }
         }
-        socketTask->operationHost = bnet_AsyncOperationHost_vftable;
-        sub_141465ce0(&socketTask->operationHost);
-        socketTask->operationHost = bnet_AsyncOperationHost_Base_vftable;
-        CRT_EHVectorDestructorIterator(&socketTask->jobShards, 0x40, 2, bnet_JobShard_dtor_f9f20);
-        socketTask->jobQueue = bnet_IProducerConsumerQueue_Job_vftable;
-        bnet_TaskList_dtor((void**)socketTask);
-    } catch (...) {
-        throw;
     }
+    socketTask->operationHost = bnet_AsyncOperationHost_vftable;
+    sub_141465ce0(&socketTask->operationHost);
+    socketTask->operationHost = bnet_AsyncOperationHost_Base_vftable;
+    CRT_EHVectorDestructorIterator(&socketTask->jobShards, 0x40, 2, bnet_JobShard_dtor_f9f20);
+    socketTask->jobQueue = bnet_IProducerConsumerQueue_Job_vftable;
+    bnet_TaskList_dtor((void**)socketTask);
 }

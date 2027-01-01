@@ -1,6 +1,6 @@
 // name: LoadDefaultResourceHandle  // src: GUESS (confidence: low) (scoped Loader fetches resource handle by key, stores it into out pair with refcount release)
 // sub_140be1390: loads default resource via temporary Loader and updates handle pair with lock-free refcount release
-#include "types/Struct_140bc6940.h"
+#include "types/BSResourceEntry.h"
 #include <intrin.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
@@ -71,20 +71,20 @@ extern "C" unsigned char sub_140be1390(const Opaque_140be1390_key* key /* src: G
     ScopedLoader loader;  // src: GUESS (medium) temporary Loader, dtor runs at scope exit
     long long handle = BSResourceAssetLoader_loadAsset((char*)&loader.l, &str_Empty_19, key, g_hkClass);  // src: GUESS (medium)
     if (handle) {
-        Struct_140bc6940* node = nullptr;  // src: GUESS (low) refcounted object held in the pair
+        BSResourceEntry* node = nullptr;  // src: GUESS (low) refcounted object held in the pair
         Dst newRef;  // src: GUESS (low)
         newRef.p = nullptr;
         Struct_140be1390_srcObj* srcObj = (Struct_140be1390_srcObj*)loader.l.ptr;  // src: GUESS (medium)
         bool hasSrc = (srcObj != nullptr);  // src: GUESS (medium)
         if (srcObj) {
             hkbHandlePointer_assign(&newRef, &srcObj->handlePointer);
-            node = (Struct_140bc6940*)newRef.p;
+            node = (BSResourceEntry*)newRef.p;
         }
         if (hasSrc) {
             out->asset = handle;
             long long oldHandle = out->resourceHandle;  // src: GUESS (medium)
             if ((long long)node != oldHandle) {
-                Struct_140bc6940* newNode = node;  // src: GUESS (low)
+                BSResourceEntry* newNode = node;  // src: GUESS (low)
                 node = nullptr;
                 newRef.p = nullptr;
                 out->resourceHandle = (long long)newNode;
@@ -94,17 +94,17 @@ extern "C" unsigned char sub_140be1390(const Opaque_140be1390_key* key /* src: G
         }
         if (node) {
             Struct_140be1390_mgr* mgr = (Struct_140be1390_mgr*)BSResource_EntryDB_BShkbHkxDB_pInstance;  // src: GUESS (medium)
-            long cur = node->stateAndRefCount;  // src: GUESS (medium) refcount field
+            long cur = node->refCount;  // src: GUESS (medium) refcount field
             for (;;) {
                 long prev = cur;  // src: GUESS (low)
                 if (cur == 0x30000001) {
-                    cur = _InterlockedCompareExchange((volatile long*)&node->stateAndRefCount, 0x40000000, 0x30000001);
+                    cur = _InterlockedCompareExchange((volatile long*)&node->refCount, 0x40000000, 0x30000001);
                     if (cur == 0x30000001) {
                         BSResource_EntryQueue_Push_c8620(&mgr->releaseQueues, newRef.p, mgr->queueIndex + 1);
                         break;
                     }
                 } else {
-                    cur = _InterlockedCompareExchange((volatile long*)&node->stateAndRefCount, cur - 1, cur);
+                    cur = _InterlockedCompareExchange((volatile long*)&node->refCount, cur - 1, cur);
                     if (cur == prev) {
                         break;
                     }

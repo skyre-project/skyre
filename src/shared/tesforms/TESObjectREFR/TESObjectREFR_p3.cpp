@@ -17,7 +17,7 @@
 #include "types/ProcessLists.h"
 #include "types/LinkedRefListNode.h"
 #include "types/LOADED_REF_DATA.h"
-#include "types/Struct_1402ddd00.h"
+#include "types/REFR_LIGHT.h"
 #include "types/Struct_140179260.h"
 #include "types/Struct_1402e1430.h"
 #include "types/NiTimeController.h"
@@ -53,7 +53,7 @@
 #include "types/NiCollisionObject.h"
 #include <stdint.h>
 #include "types/PlayerCharacter.h"
-#include "types/Struct_1402e6e50.h"
+#include "types/ExtraSayToTopicInfo.h"
 #include "types/BSValueNode.h"
 #include "types/NiObject.h"
 #include "types/BGSAddonNode.h"
@@ -741,7 +741,7 @@ struct Struct_1402e0270_found {
 };
 static_assert(sizeof(Struct_1402e0270_found) == 0x78, "Struct_1402e0270_found layout");
 }
-extern "C" Struct_1402e6e50* ExtraDataList_GetExtraDataByType(char* self);  // 1401692e0
+extern "C" ExtraSayToTopicInfo* ExtraDataList_GetExtraDataByType(char* self);  // 1401692e0
 extern "C" float DAT_1420adbe0;
 namespace {
 // Struct_1402e5c00_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -1163,7 +1163,7 @@ void TESObjectREFR::ClearData() {
     unsigned* threadFlags = (unsigned*)(*(char**)(__readgsqword(0x58) + (unsigned long long)tlsSlot * 8) + 0x670);  // src: GUESS (medium)
     char* specialExtra58 = 0;  // src: GUESS (medium) (extra type 0x58)
     if (((*threadFlags >> 2) & 1) == 0) {
-        Struct_1402ddd00* cache = (Struct_1402ddd00*)ExtraDataList_GetLight((char*)&this->extraList);  // src: GUESS (medium) (cached object slot)
+        REFR_LIGHT* cache = (REFR_LIGHT*)ExtraDataList_GetLight((char*)&this->extraList);  // src: GUESS (medium) (cached object slot)
         if (cache) {
             if (cache->light) {
                 g_pMainShadowSceneNode->RemoveLight((NiPointLight*)cache->light);

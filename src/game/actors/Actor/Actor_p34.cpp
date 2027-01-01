@@ -1,6 +1,6 @@
 // Actor: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/Actor.h
-#include "types/Struct_14068fb70.h"
+#include "types/Crime.h"
 #include "types/NiRefObject.h"
 #include "types/TESFaction.h"
 #include "types/TESObjectREFR.h"
@@ -37,7 +37,7 @@ extern "C" float Calendar_GetHour(void* self);  // 140645fe0
 extern "C" char Actor_GetIgnoreCrime(long long* self, int param_2, long long volume, long long* filterRef, int baseLevel);  // 140676930
 extern "C" TESFaction* Actor_GetCrimeTrackingFaction(TESObjectREFR* self);  // 14067ea40
 extern "C" void Actor_AddFactionMajorCrime(TESObjectREFR* self, unsigned a2);  // 14069c930
-extern "C" void Actor_AddCrimeTrackingFactionCrimeGold(TESObjectREFR* self, Struct_14068fb70* crime);  // 14069d730
+extern "C" void Actor_AddCrimeTrackingFactionCrimeGold(TESObjectREFR* self, Crime* crime);  // 14069d730
 struct ProcessLists;
 extern "C" int Actor_RequestDetectionLevel(char* self, Actor* b, int c);  // 1406a2520
 extern "C" void ProcessLists_AlertWitnesses(ProcessLists* self, Ctx* ctx);  // 1406b8570
@@ -111,7 +111,7 @@ void Actor::WerewolfAlarm(Actor* target /* src: GUESS (medium) */) {
     if (((*(unsigned char*)&g_pPlayer->playerFlags.goToJailQueued) & 4) == 0)
         return;
 
-    Struct_14068fb70* crime = (Struct_14068fb70*)(new CrimeAlloc((char*)this, (char*)target));  // src: GUESS (medium)
+    Crime* crime = (Crime*)(new CrimeAlloc((char*)this, (char*)target));  // src: GUESS (medium)
     ProcessLists_AddtoGlobalCrimeList(ProcessLists_pInstance, (char*)crime);
     ++g_pPlayer->crimeCounts[6];
     *(void**)&crime->crimeFaction = Actor_GetCrimeTrackingFaction(this);
@@ -126,7 +126,7 @@ void Actor::WerewolfAlarm(Actor* target /* src: GUESS (medium) */) {
     RefGuard criminalGuard;  // src: GUESS (low) keeps first ref alive
     criminalGuard.p = ctx.p1;
 
-    unsigned targetHandle = crime->crimetargetHandle;  // src: GUESS (low) handle of crime's second ref
+    unsigned targetHandle = crime->crimeTargetHandle;  // src: GUESS (low) handle of crime's second ref
     ctx.p2 = nullptr;
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&targetHandle, &ctx.p2);
     RefGuard targetGuard;  // src: GUESS (low) keeps second ref alive

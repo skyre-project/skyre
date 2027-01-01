@@ -144,7 +144,7 @@ struct BSEffectShaderProperty : public BSShaderProperty {
     uint64_t unk98;                           // 98  std::uint64_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSEffectShaderProperty* Construct_141529a00();           // sub_141529a00
+    __declspec(noinline) BSEffectShaderProperty* Construct_141529a00();           // sub_141529a00
     SKD_METHOD void** Destruct();                       // sub_141529a80
     SKD_METHOD unsigned int SetupGeometry_141529b40(BSGeometry* geometry); // sub_141529b40
     SKD_METHOD __int64* GetRenderPasses_ShadowMapOrMask(BSGeometry* geometry /* src: GUESS (medium) */, int renderMode /* src: GUESS (high) */);           // sub_14152a0a0

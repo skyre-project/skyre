@@ -4,7 +4,7 @@
 #include "types/ActorEquipManager.h"
 #include "types/BGSEquipType.h"
 #include "types/MagicItem.h"
-#include "types/Struct_1406de5c0.h"
+#include "types/ActorEquipManager.h"
 #include "types/TESForm.h"
 #include "types/BaseExtraList.h"
 #include "types/TESBoundObject.h"
@@ -19,8 +19,8 @@
 extern "C" long DAT_143243eb0;
 extern "C" long DAT_143243eb4;
 extern "C" char ExtraDataList_IsWorn(BaseExtraList*, int, int, long long);  // 140164630
-extern "C" long long ActorEquipManager_GetDesiredEquipSlot(Struct_1406de5c0*, Actor*, TESBoundObject*);  // 1406dd610
-extern "C" void ActorEquipManager_EquipItemInternal(Struct_1406de5c0*, Actor*, TESForm*, void*);  // 1406de920
+extern "C" long long ActorEquipManager_GetDesiredEquipSlot(ActorEquipManager*, Actor*, TESBoundObject*);  // 1406dd610
+extern "C" void ActorEquipManager_EquipItemInternal(ActorEquipManager*, Actor*, TESForm*, void*);  // 1406de920
 __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
 __declspec(dllimport) void __stdcall Sleep(unsigned long);
 struct Ctx {
@@ -33,8 +33,8 @@ struct Ctx {
 extern "C" long _tls_index;
 extern "C" long long BGSEquipSlot_GetLeftHandSlot();  // 14038fa30
 extern "C" long long BGSEquipSlot_GetRightHandSlot();  // 14038fa40
-extern "C" long long ActorEquipManager_GetDesiredUnequipSlot(Struct_1406de5c0*, Actor*, long long);  // 1406dd720
-extern "C" void sub_1406df300(Struct_1406de5c0*, Actor*, TESBoundObject*, void*);
+extern "C" long long ActorEquipManager_GetDesiredUnequipSlot(ActorEquipManager*, Actor*, long long);  // 1406dd720
+extern "C" void sub_1406df300(ActorEquipManager*, Actor*, TESBoundObject*, void*);
 namespace {
 // Struct_1406dd610_form: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406dd610_form {
@@ -58,7 +58,7 @@ extern "C" long long AIProcess_GetEquippedRightHand(void*);  // 1406eb4b0
 // (sub_140164630).
 void ActorEquipManager::EquipObject(Actor* actor /* src: GUESS (medium) */, TESBoundObject* form /* src: GUESS (medium) */, BaseExtraList* filterRef /* src: GUESS (medium) */, unsigned extraData /* src: GUESS (low) */, long long handler /* src: GUESS (medium) */, unsigned char flagA /* src: GUESS (low) */, unsigned char flagB /* src: GUESS (low) */, unsigned char flagC /* src: GUESS (low) */, unsigned char flagD /* src: GUESS (low) */) {
     SKD_FN(1406dc310);
-    Struct_1406de5c0* owner /* src: GUESS (medium) */ = (Struct_1406de5c0*)this;
+    ActorEquipManager* owner /* src: GUESS (medium) */ = (ActorEquipManager*)this;
     if (actor == nullptr || form == nullptr)
         return;
     if (filterRef != nullptr && ExtraDataList_IsWorn(filterRef, 1, 0, (long long)filterRef) != '\0')
@@ -110,7 +110,7 @@ void ActorEquipManager::EquipObject(Actor* actor /* src: GUESS (medium) */, TESB
 // built arg record, then restore TLS and release the lock. Returns record+0x24.
 unsigned long long ActorEquipManager::UnequipObject(Actor* actor /* src: GUESS (medium) */, TESBoundObject* item /* src: GUESS (medium) */, BaseExtraList* list /* src: GUESS (medium) */, unsigned count /* src: GUESS (medium) */, long long handSlot /* src: GUESS (medium) */, unsigned char queue /* src: GUESS (medium) */, unsigned char force /* src: GUESS (medium) */, unsigned char silent /* src: GUESS (medium) */, unsigned char applyNow /* src: GUESS (medium) */, s64 slotToReplace /* src: GUESS (medium) */) {
     SKD_FN(1406dcb00);
-    Struct_1406de5c0* self /* src: GUESS (medium) */ = (Struct_1406de5c0*)this;
+    ActorEquipManager* self /* src: GUESS (medium) */ = (ActorEquipManager*)this;
     if (actor == nullptr || item == nullptr)
         return 0;
 
@@ -184,7 +184,7 @@ unsigned long long ActorEquipManager::UnequipObject(Actor* actor /* src: GUESS (
 // sub_1406dd610  name: ActorEquipManager::GetDesiredEquipSlot  // src: LE_MAP (?GetDesiredEquipSlot@ActorEquipManager@@IAEPBVBGSEquipSlot@@PAVActor@@PAVTESForm@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 BGSEquipSlot* ActorEquipManager::GetDesiredEquipSlot(Actor* actor /* src: GUESS (medium) */, TESBoundObject* form /* src: GUESS (medium) */) {
     SKD_FN(1406dd610);
-    Struct_1406de5c0* ctx /* src: GUESS (low) */ = (Struct_1406de5c0*)this;
+    ActorEquipManager* ctx /* src: GUESS (low) */ = (ActorEquipManager*)this;
     BGSEquipSlot* result;  // src: GUESS (medium) [retyped result -> BGSEquipSlot*: GUESS (confidence: low), read off the code]
     switch (form->formType) {
     case 0x1a: {

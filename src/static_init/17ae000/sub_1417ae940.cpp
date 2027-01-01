@@ -1,20 +1,10 @@
 // name: StaticInit_FreeGlobalBuffer  // src: GUESS (confidence: low) (frees a global pointer via MemoryManager::Deallocate, then nulls it; purpose of the global unknown)
-// sub_1417ae940: if g_ptr != null { ensure MM once-init; sub_140cde6a0(mm, g_ptr, false); g_ptr = null; }
-#include "types/MemoryManager.h"
-#include <windows.h>
+// Runs when the game ends: frees the block the global holds.
+#include "free_global_block.h"
 #include "global_names.h"  // global names
-struct Opaque_1417ae940_p;
 
 extern "C" void* DAT_143259c98;
 
 extern "C" void sub_1417ae940() {
-  try {
-    Opaque_1417ae940_p* p = (Opaque_1417ae940_p*)(Papyrus_Message_Show_static_ptr);
-    if (p) {
-      MemoryManager::Instance().Deallocate(p, false);
-      Papyrus_Message_Show_static_ptr = 0;
-    }
-  } catch (...) {
-    throw;
-  }
+    FreeGlobalBlock(Papyrus_Message_Show_static_ptr);
 }

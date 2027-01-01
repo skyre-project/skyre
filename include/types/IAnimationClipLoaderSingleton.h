@@ -35,7 +35,7 @@ struct IAnimationClipLoaderSingleton {
     // flat union member was: const IAnimationClipLoaderSingleton_vtbl* vtbl; // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD char* Construct_140be7170();             // sub_140be7170
+    __declspec(noinline) char* Construct_140be7170();             // sub_140be7170
     SKD_METHOD void Destruct_140be7300();               // sub_140be7300
     SKD_METHOD IAnimationClipLoaderSingleton* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140beb350
 };

@@ -118,11 +118,7 @@ void** bhkSphereShape::Destruct(void* flags /* src: GUESS (medium) */) {
     SKD_FN(141089970);
     // reset vtable to bhkSphereShape before base dtor runs
     (*(void**)this) = bhkSphereShape_vftable;
-    try {
-        this->bhkSerializable::Kill();
-    } catch (...) {
-        throw;
-    }
+    this->bhkSerializable::Kill();
     --bhkSphereShape_iCount;
     return this->bhkConvexShape::Destruct((__int64)flags);
 }

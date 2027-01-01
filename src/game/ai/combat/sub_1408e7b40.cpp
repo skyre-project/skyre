@@ -21,13 +21,13 @@ extern "C" int BSCRC32_GenerateCRC_e2240(void* out, const char* s, int mode);  /
 extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 
-extern "C" int sub_1408e7b40(void) {
+extern "C" int sub_1408e7b40(void) throw(...) {
     unsigned tlsSlot = g_tls_index;  // src: GUESS (medium) TLS index of this module's block
     char* tlsBlocks = (char*)__readgsqword(0x58);  // src: GUESS (medium) TEB thread-local storage array
     Struct_1408e7b40_tlsBlock* tlsBlock = (Struct_1408e7b40_tlsBlock*)*(char**)(tlsBlocks + (unsigned long long)tlsSlot * 8);  // src: GUESS (medium) per-thread data block
     if (GetCombatPathingGoalPolicyLocation_guard <= tlsBlock->initThreadEpoch)
         return GetCombatPathingGoalPolicyLocation_static_int;
-    try {
+    {
         crt_Init_thread_header(&GetCombatPathingGoalPolicyLocation_guard);
         if (GetCombatPathingGoalPolicyLocation_guard != -1)
             return GetCombatPathingGoalPolicyLocation_static_int;
@@ -36,7 +36,5 @@ extern "C" int sub_1408e7b40(void) {
         GetCombatPathingGoalPolicyLocation_static_int = policyLocation;
         crt_Init_thread_footer(&GetCombatPathingGoalPolicyLocation_guard);
         return GetCombatPathingGoalPolicyLocation_static_int;
-    } catch (...) {
-        throw;
     }
 }

@@ -17,12 +17,8 @@ Rec* BSPlatform_ContentId_ContentId_Copy(Rec* dst, const Rec* src);
 long long sub_1405aeed0(void* p);
 }
 
-extern "C" long long sub_1405ae1f0(Struct_1405ae1f0_a1* source /* src: GUESS (low) */) {
-    try {
-        Rec tmp;
-        void* v = BSPlatform_ContentId_ContentId_Copy(&tmp, (const Rec*)&source->contentId);
-        return sub_1405aeed0(v);
-    } catch (...) {
-        throw;
-    }
+extern "C" long long sub_1405ae1f0(Struct_1405ae1f0_a1* source /* src: GUESS (low) */) throw(...) {
+    Rec tmp;
+    void* v = BSPlatform_ContentId_ContentId_Copy(&tmp, (const Rec*)&source->contentId);
+    return sub_1405aeed0(v);
 }

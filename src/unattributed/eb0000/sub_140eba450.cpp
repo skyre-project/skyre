@@ -18,18 +18,14 @@ struct Struct_140eba450_owner {
 }
 
 // Release of ptr-at-*a1 + 0x180 refcounted object; calls vtbl[1] when count drops to zero.
-extern "C" long long sub_140eba450(Struct_140eba450_slot* slot /* src: GUESS (medium) */) {
-    try {
-        Struct_140eba450_owner* owner = (Struct_140eba450_owner*)slot->owner;  // src: GUESS (medium) owner whose embedded object is released
-        unsigned int previousCount;  // src: GUESS (medium) refcount value before decrement
-        if (owner) {
-            NiRefObject* refObj = &owner->refObject;  // src: GUESS (medium) embedded refcounted object
-            previousCount = _InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1);
-            if (previousCount == 1)
-                return ((long long (*)(NiRefObject*))(*(NiRefObject_vtbl**)refObj)->DeleteThis)(refObj);  // src: COMMONLIB (NiRefObject::DeleteThis, slot 1)
-        }
-        return previousCount;
-    } catch (...) {
-        throw;
+extern "C" long long sub_140eba450(Struct_140eba450_slot* slot /* src: GUESS (medium) */) throw(...) {
+    Struct_140eba450_owner* owner = (Struct_140eba450_owner*)slot->owner;  // src: GUESS (medium) owner whose embedded object is released
+    unsigned int previousCount;  // src: GUESS (medium) refcount value before decrement
+    if (owner) {
+        NiRefObject* refObj = &owner->refObject;  // src: GUESS (medium) embedded refcounted object
+        previousCount = _InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1);
+        if (previousCount == 1)
+            return ((long long (*)(NiRefObject*))(*(NiRefObject_vtbl**)refObj)->DeleteThis)(refObj);  // src: COMMONLIB (NiRefObject::DeleteThis, slot 1)
     }
+    return previousCount;
 }

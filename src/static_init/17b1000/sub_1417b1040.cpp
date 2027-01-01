@@ -9,13 +9,9 @@ struct Opaque_1417b1040_v;
 extern "C" char DAT_143275628;
 extern "C" void* DAT_1432755f0;
 
-extern "C" void sub_1417b1040() {
-  try {
+extern "C" void sub_1417b1040() throw(...) {
     DAT_143275628 = 0;
     Opaque_1417b1040_v* v = (Opaque_1417b1040_v*)(g_appTimer);
     MemoryManager::Instance().Deallocate(v, false);
     g_appTimer = nullptr;
-  } catch (...) {
-    throw;
-  }
 }

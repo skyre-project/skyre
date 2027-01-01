@@ -1,6 +1,6 @@
 // name: bnet::Mods::GetReleaseNotesRequest::OnResponse  // src: GUESS (confidence: medium) (slot 3 of its vtable, the answer handler: keeps the answer, checks the status and reads the JSON or fails; class from the error texts of its answer handler)
 // sub_14135b8c0: GetReleaseNotesRequest JSON response handler
-#include "types/Struct_14134a900.h"
+#include "bnet_http_response.h"
 #include <stdint.h>
 #include <stddef.h>
 #include <string.h>
@@ -87,14 +87,14 @@ struct ErrorMsgBuffer {
 
 }  // namespace
 
-extern "C" void** sub_14135b8c0(Struct_14135b8c0_a1* client /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, Struct_14134a900* reply /* src: GUESS (medium) */) {
+extern "C" void** sub_14135b8c0(Struct_14135b8c0_a1* client /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, HttpResponse* reply /* src: GUESS (medium) */) {
     void* jsonNode = out;
     sub_14135bc70(client, reply);
 
     long long status = bnet_Mods_MapError(
         reply->status,
-        reply->errorCode,
-        reply->errorContext);
+        reply->code,
+        reply->context);
 
     if (bnet_HttpResponse_HasError((char*)reply)) {
         (*(void (**)(void*, void**, long long))(*(char**)client + 0x20))(client, out, status);

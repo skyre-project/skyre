@@ -5,9 +5,9 @@
 #include <intrin.h>
 #include "skd_ints.h"
 extern "C" long long sub_14017bca0(Struct_14017bca0* slot /* src: GUESS (medium) pointer slot holding the refcounted object */);
-extern "C" long long sub_14017bca0(Struct_14017bca0* slot /* src: GUESS (medium) pointer slot holding the refcounted object */) {
+extern "C" long long sub_14017bca0(Struct_14017bca0* slot /* src: GUESS (medium) pointer slot holding the refcounted object */) throw(...) {
     s64 result;
-    try {
+    {
         TESObjectREFR* refObj = (TESObjectREFR*)slot->reference;  // src: GUESS (medium) ref-counted object pointed to by the slot
         result = 0;
         if (refObj) {
@@ -21,7 +21,5 @@ extern "C" long long sub_14017bca0(Struct_14017bca0* slot /* src: GUESS (medium)
             }
         }
         return result;
-    } catch (...) {
-        throw;
     }
 }

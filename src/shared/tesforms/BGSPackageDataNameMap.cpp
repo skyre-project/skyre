@@ -74,8 +74,6 @@ struct Struct_14044cc70_newEntry {
 };
 static_assert(sizeof(Struct_14044cc70_newEntry) == 0x10, "Struct_14044cc70_newEntry layout");
 }
-namespace {
-}
 struct IAllocatorFunctor;
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
 extern "C" unsigned char BSTArrayBase_SetAllocSize(void* minp, void* alloc, unsigned int cur, unsigned int req, int extra);  // 140ce0c10
@@ -89,15 +87,6 @@ struct AllocFrame {
 };
 }
 // Find-or-insert keyed table entry by byte key, then forward to sub_140eb1120 (tail call).
-namespace {
-// Struct_14044cf40_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14044cf40_table {
-    unsigned char _pad_0[0x8];
-    unsigned char nameMap[0x10];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BGSPackageDataNameMap)
-    unsigned int entryCount;                 // 18  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14044cf40_table) == 0x1C, "Struct_14044cf40_table layout");
-}
 typedef unsigned long long u64;
 extern "C" unsigned long long* BSFixedString_write(void* self, const char* str);  // 140eb1120
 extern "C" unsigned int BSTArray_AllocateSlot_4d2e0(void* self, unsigned long long a2, unsigned long long a3, unsigned long long a4);  // 14044d2e0
@@ -110,8 +99,6 @@ struct Struct_14044cfe0_entries {
     unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14044cfe0_entries) == 0x18, "Struct_14044cfe0_entries layout");
-}
-namespace {
 }
 namespace {
 // Struct_14044cfe0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -167,31 +154,15 @@ struct Struct_14044cea0_unk08_el {
 };
 static_assert(sizeof(Struct_14044cea0_unk08_el) == 0x10, "Struct_14044cea0_unk08_el layout");
 }
-namespace {
-// Struct_14044cea0_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14044cea0_table {
-    unsigned char _pad_0[0x8];
-    Struct_14044cea0_unk08_el* entries;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    unsigned int count;  // 18  src: GUESS (low)
-    unsigned char _pad_1C[0x4];
-};
-static_assert(sizeof(Struct_14044cea0_table) == 0x20, "Struct_14044cea0_table layout");
-}
-
 // sub_14049fcf0  name: BGSPackageDataNameMap::BGSPackageDataNameMap  // src: FO4_PDB (??0BGSPackageDataNameMap@@QEAA@XZ, matched within its source file (tools: small pool), confidence: high: second source: the LE pair found the same way)
 TESCustomPackageData* BGSPackageDataNameMap::Construct() {
     SKD_FN(14049fcf0);
     TESCustomPackageData* self = (TESCustomPackageData*)this;
-    try {
-        // Zeroes only the low dword of the vtable slot, as in the original.
-        *(int*)self = 0;
-        Struct_14049fcf0_dataList* dataList = (Struct_14049fcf0_dataList*)&self->data;  // src: GUESS (medium)
-        BSTArrayHeapAllocator_ctor(dataList);
-        BSTArrayBase_ctor(&dataList->unk10);
-    } catch (...) {
-        throw;
-    }
+    // Zeroes only the low dword of the vtable slot, as in the original.
+    *(int*)self = 0;
+    Struct_14049fcf0_dataList* dataList = (Struct_14049fcf0_dataList*)&self->data;  // src: GUESS (medium)
+    BSTArrayHeapAllocator_ctor(dataList);
+    BSTArrayBase_ctor(&dataList->unk10);
     return self;
 }
 
@@ -296,8 +267,8 @@ __int64 BGSPackageDataNameMap::Copy(void* src__p) {
 // Find-or-insert keyed table entry by byte key, then forward to sub_140eb1120 (tail call).
 u64* BGSPackageDataNameMap::SetName(char key /* src: GUESS (medium) */, const char* name /* src: GUESS (medium) */) {
     SKD_FN(14044cf40);
-    Struct_14044cf40_table* table /* src: GUESS (medium) */ = (Struct_14044cf40_table*)this;
-    unsigned int entryCount = table->entryCount;  // src: GUESS (medium) element count at +0x18
+    BGSPackageDataNameMap* table /* src: GUESS (medium) */ = (BGSPackageDataNameMap*)this;
+    unsigned int entryCount = table->nameMap.size;  // src: GUESS (medium) element count at +0x18
     char** buffer = (char**)&table->nameMap;  // src: GUESS (low) entry storage sub-object at +0x8
     unsigned int foundIdx = 0xFFFFFFFFu;  // src: GUESS (medium) 0xFFFFFFFF means not found
     unsigned int scanIdx = 0;  // src: GUESS (high) linear scan cursor
@@ -388,8 +359,8 @@ const char* BGSPackageDataNameMap::GetName(unsigned char byteKey /* src: GUESS (
 // sub_14044cea0  name: BGSPackageDataNameMap::SetPublic  // src: FO4_PDB (?SetPublic@BGSPackageDataNameMap@@QEAAXE_N@Z, best candidate within its source file (tools: small pool), confidence: low: score 7.6, 6.3 above the next one)
 void* BGSPackageDataNameMap::SetPublic(char key /* src: GUESS (low) */, char val /* src: GUESS (low) */) {
     SKD_FN(14044cea0);
-    Struct_14044cea0_table* table /* src: GUESS (medium) */ = (Struct_14044cea0_table*)this;
-    unsigned int count = table->count;  // src: GUESS (high) (entry count at +0x18)
+    BGSPackageDataNameMap* table /* src: GUESS (medium) */ = (BGSPackageDataNameMap*)this;
+    unsigned int count = (*(unsigned int*)&table->nameMap.size);  // src: GUESS (high) (entry count at +0x18)
     unsigned int found = 0xFFFFFFFFu;  // src: GUESS (medium) (matching slot index, or -1 if none)
     unsigned int i = 0;  // src: GUESS (high) (scan index)
     if (count) {
@@ -399,7 +370,7 @@ void* BGSPackageDataNameMap::SetPublic(char key /* src: GUESS (low) */, char val
             if (found != 0xFFFFFFFFu) break;
             found = i;
             // Each entry is 16 bytes; the key byte sits at +8 and the value byte at +9.
-            if (table->entries[(unsigned long long)i].unk08 != key)
+            if ((*(Struct_14044cea0_unk08_el**)&table->nameMap.data)[(unsigned long long)i].unk08 != key)
                 found = 0xFFFFFFFFu;
             i++;
             if (i >= count) break;
@@ -407,9 +378,9 @@ void* BGSPackageDataNameMap::SetPublic(char key /* src: GUESS (low) */, char val
     }
     if (found == 0xFFFFFFFFu) {
         // No matching entry: allocate a new slot and store the key there.
-        found = ((unsigned int (*)(void* rcx))BSTArray_AllocateSlot_4d2e0)(&table->entries);
-        table->entries[(unsigned long long)found].unk08 = key;
+        found = ((unsigned int (*)(void* rcx))BSTArray_AllocateSlot_4d2e0)(&(*(Struct_14044cea0_unk08_el**)&table->nameMap.data));
+        (*(Struct_14044cea0_unk08_el**)&table->nameMap.data)[(unsigned long long)found].unk08 = key;
     }
-    table->entries[(unsigned long long)found].unk09 = val;
-    return table->entries;
+    (*(Struct_14044cea0_unk08_el**)&table->nameMap.data)[(unsigned long long)found].unk09 = val;
+    return (*(Struct_14044cea0_unk08_el**)&table->nameMap.data);
 }

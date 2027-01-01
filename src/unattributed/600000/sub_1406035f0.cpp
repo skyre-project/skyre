@@ -6,17 +6,13 @@ extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 extern "C" void BSTArray_DestroyItems(void* p, unsigned int zero, unsigned int v);  // 1406039d0
 
-extern "C" void sub_1406035f0(clib::BSTArray<void>* self /* src: GUESS (high) */) {
+extern "C" void sub_1406035f0(clib::BSTArray<void>* self /* src: GUESS (high) */) throw(...) {
     char* handleSlot = (char*)&self->size;  // src: GUESS (medium) (field at offset 0x10 of self)
-    try {
-        if (self->data) {
-            BSTArray_DestroyItems(self, 0, *(unsigned int*)handleSlot);
-            BSTArrayHeapAllocator_Deallocate(self);
-            *(int*)handleSlot = 0;
-        }
-        BSTArrayBase_dtor_e0ca0(handleSlot);
-    } catch (...) {
-        throw;
+    if (self->data) {
+        BSTArray_DestroyItems(self, 0, *(unsigned int*)handleSlot);
+        BSTArrayHeapAllocator_Deallocate(self);
+        *(int*)handleSlot = 0;
     }
+    BSTArrayBase_dtor_e0ca0(handleSlot);
     BSTArrayHeapAllocator_dtor(self);
 }

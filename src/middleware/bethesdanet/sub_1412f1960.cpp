@@ -32,32 +32,28 @@ struct Frame {
 };
 }
 
-extern "C" void* sub_1412f1960(void* object /* src: GUESS (low) */, void* a2, void** factory /* src: GUESS (medium) */) {
+extern "C" void* sub_1412f1960(void* object /* src: GUESS (low) */, void* a2, void** factory /* src: GUESS (medium) */) throw(...) {
     Frame f;
-    try {
-        if (!bnet_Library_IsRunning(object)) {
-            void* obj = (*(void* (**)(void*, void*))(*(char**)factory + 0x18))(factory, &f.v14);
-            sub_1412f1770(object, 0x1000000000006ULL, obj);
-            if (f.v15)
-                f.v15(f.v14);
-            return object;
-        } else {
-            void* requestCallback = (*(void* (**)(void*, void*))(*(char**)factory + 0x18))(factory, &f.v16);
-            void* memory = g_bnet_ModDetails_dtor_pItem(0x23040);
-            f.v14 = bnet_TitleStorageRequest_ctor(memory, (long long)a2, (const wchar_t*)requestCallback);
-            f.v15 = (void (*)(void*))bnet_DeleteObject_f1640;
-            f.v18 = 0;
-            f.v19 = 0;
-            Struct_1412f1960_v13* globalContext = (Struct_1412f1960_v13*)bnet_GetGlobalContext();
-            bnet_Network_StartRequest(globalContext->network, object, &f.v14);
-            if (f.v15)
-                f.v15(f.v14);
-            f.v14 = 0;
-            if (f.v17)
-                f.v17(f.v16);
-            return object;
-        }
-    } catch (...) {
-        throw;
+    if (!bnet_Library_IsRunning(object)) {
+        void* obj = (*(void* (**)(void*, void*))(*(char**)factory + 0x18))(factory, &f.v14);
+        sub_1412f1770(object, 0x1000000000006ULL, obj);
+        if (f.v15)
+            f.v15(f.v14);
+        return object;
+    } else {
+        void* requestCallback = (*(void* (**)(void*, void*))(*(char**)factory + 0x18))(factory, &f.v16);
+        void* memory = g_bnet_ModDetails_dtor_pItem(0x23040);
+        f.v14 = bnet_TitleStorageRequest_ctor(memory, (long long)a2, (const wchar_t*)requestCallback);
+        f.v15 = (void (*)(void*))bnet_DeleteObject_f1640;
+        f.v18 = 0;
+        f.v19 = 0;
+        Struct_1412f1960_v13* globalContext = (Struct_1412f1960_v13*)bnet_GetGlobalContext();
+        bnet_Network_StartRequest(globalContext->network, object, &f.v14);
+        if (f.v15)
+            f.v15(f.v14);
+        f.v14 = 0;
+        if (f.v17)
+            f.v17(f.v16);
+        return object;
     }
 }

@@ -6,17 +6,16 @@
 #include "types/NiAVObject.h"
 #include "slot_call.h"
 #include "types/ShadowSceneNode.h"
-#include "types/Struct_1402ddd00.h"
+#include "types/REFR_LIGHT.h"
 #include "types/TESObjectCELL.h"
 #include "types/GarbageCollector.h"
-#include "types/Struct_1406e66a0.h"
 #include "types/AIProcess.h"
 #include "types/Actor.h"
 #include "types/TESForm.h"
 #include "types/TESObjectREFR.h"
 #include "mem_ref_release_array_helpers.h"
 #include "types/ProcessLists.h"
-#include "types/Struct_140195980.h"
+#include "types/ModelLoader.h"
 #include "types/BSFadeNode.h"
 #include "types/TESEffectShader.h"
 #include "types/BSTempEffect.h"
@@ -61,8 +60,8 @@ extern "C" void ProcessLists_AddReference(ProcessLists*, void*, int);  // 14077a
 extern "C" char TES_IsCellLoaded(void*, void*, int);  // 1401a2200
 extern "C" char ModelLoader_IsReferenceQueued(void*, void*);  // 140196600
 extern "C" void ProcessLists_AddActorToTempChangeList(void*, Actor*);  // 1407812e0
-extern "C" void ModelLoader_QueueReference(Struct_140195980*, TESObjectREFR*, int, int);  // 140195c90
-extern "C" Struct_1402ddd00* ExtraDataList_GetLight(void*);  // 140164450
+extern "C" void ModelLoader_QueueReference(ModelLoader*, TESObjectREFR*, int, int);  // 140195c90
+extern "C" REFR_LIGHT* ExtraDataList_GetLight(void*);  // 140164450
 extern "C" void Actor_ChangeProcessLevel_88740(Actor*, bool*, bool, bool);  // 140688740
 extern "C" void Actor_ForceMovementControllerToHigh(void*);  // 1406a5350
 extern "C" void Actor_ForceMovementControllerToNotHigh(void*);  // 1406a5360
@@ -209,7 +208,7 @@ void TESObjectREFR::Enable() {
             }
         }
         actor->boolFlags |= 0x10000000;
-        Struct_1406e66a0* mem = (Struct_1406e66a0*)MMAlloc(0x140);
+        AIProcess* mem = (AIProcess*)MMAlloc(0x140);
         actor->currentProcess = (AIProcess*)(mem ? AIProcess_ctor(mem) : 0);
         ProcessLists* lists = ProcessLists_pInstance;
         char newHandle[8];
@@ -225,13 +224,13 @@ void TESObjectREFR::Enable() {
             base = self_->parentCell;
         }
         if (!((unsigned char)(self_->formFlags >> 5) & 1)) {
-            Struct_140195980* q = (Struct_140195980*)ModelLoader_pInstance;
+            ModelLoader* q = (ModelLoader*)ModelLoader_pInstance;
             ModelLoader_QueueReference(q, this, g_tes->GetCellPriority(base, 0), 0);
             base = self_->parentCell;
         }
         if ((char)base->cellState == 7 && CallSlot<void*>(&TESObjectREFR_vtbl::Get3D2, this) && self_->data.objectReference &&  // class: GUESS (confidence: medium) (read, not recorded)
             self_->data.objectReference->formType == 0x1f) {
-            Struct_1402ddd00* e = ExtraDataList_GetLight(&this->extraList);
+            REFR_LIGHT* e = ExtraDataList_GetLight(&this->extraList);
             if (e && e->light) g_pMainShadowSceneNode->UpdateLight((NiPointLight*)e->light);
         }
     }

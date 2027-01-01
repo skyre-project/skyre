@@ -186,24 +186,20 @@ bool NiPSysSpawnModifier::IsEqual(NiObject* pkObject /* name src: FO4_PDB */) {
 // sub_140fb9740: NiPSysSpawnModifier init (vtable + fields from args), returns this
 NiPSysSpawnModifier* NiPSysSpawnModifier::Construct_140fb9740(const char* name /* src: GUESS (medium) */, short value30 /* src: GUESS (low) */, float value34 /* src: GUESS (low) */, short value38 /* src: GUESS (low) */, short value3A /* src: GUESS (low) */, float value3C /* src: GUESS (low) */, float value40 /* src: GUESS (low) */, float value44 /* src: GUESS (low) */, float value48 /* src: GUESS (low) */) {
     SKD_FN(140fb9740);
-    try {
-        NiPSysSpawnModifier* nameSlot /* src: GUESS (medium) */ = this;
-        char** nameRef /* src: GUESS (medium) */ = BSFixedString_ctor_b0f90((char**)&nameSlot, name);
-        this->Construct_140fa12f0(nameRef, 0x3E8);
-        BSFixedString_Release((clib::BSFixedString*)&nameSlot);
-        (*(void**)this) = NiPSysSpawnModifier_vftable;  // vtable pointer for NiPSysSpawnModifier
-        this->numSpawnGenerations = value30;  // uint16_t field, short param: raw store
-        this->percentageSpawned = value34;
-        this->minNumToSpawn = value38;
-        this->maxNumToSpawn = value3A;
-        this->spawnSpeedChaos = value3C;
-        this->spawnDirChaos = value40;
-        this->lifeSpan = value44;
-        this->lifeSpanVar = value48;
-        return this;
-    } catch (...) {
-        throw;
-    }
+    NiPSysSpawnModifier* nameSlot /* src: GUESS (medium) */ = this;
+    char** nameRef /* src: GUESS (medium) */ = BSFixedString_ctor_b0f90((char**)&nameSlot, name);
+    this->Construct_140fa12f0(nameRef, 0x3E8);
+    BSFixedString_Release((clib::BSFixedString*)&nameSlot);
+    (*(void**)this) = NiPSysSpawnModifier_vftable;  // vtable pointer for NiPSysSpawnModifier
+    this->numSpawnGenerations = value30;  // uint16_t field, short param: raw store
+    this->percentageSpawned = value34;
+    this->minNumToSpawn = value38;
+    this->maxNumToSpawn = value3A;
+    this->spawnSpeedChaos = value3C;
+    this->spawnDirChaos = value40;
+    this->lifeSpan = value44;
+    this->lifeSpanVar = value48;
+    return this;
 }
 
 // sub_140fb9820  name: NiPSysSpawnModifier::SpawnParticles  // src: LE_MAP (?SpawnParticles@NiPSysSpawnModifier@@UAEXMMGPAVNiParticleSystem@@PBVNiPoint3@@PBVNiColorA@@@Z, LE matcher vttail_head candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1, Diaphora SE-FO4 run 1)

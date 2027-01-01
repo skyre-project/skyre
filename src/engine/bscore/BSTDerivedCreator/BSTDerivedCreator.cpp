@@ -137,7 +137,7 @@
 #include "types/BGSProcedureDialogueActivateExecState.h"
 #include "types/BGSProcedureEscortExecState.h"
 #include "types/BGSProcedureFleeExecState.h"
-#include "types/Struct_14046f7f0.h"
+#include "types/BGSProcedureFollowExecState.h"
 #include "types/Struct_140476e90.h"
 #include "types/BGSProcedurePatrolExecState.h"
 #include "types/BGSProcedureShoutExecState.h"
@@ -1300,7 +1300,6 @@ extern "C" char DAT_1418c7790[];
 struct BGSProcedureTreeBranch;
 struct MovementHandlerAgent;
 extern "C" char DAT_1418c7238[];
-extern "C" char* BGSProcedureTreeBranch_ctor(BGSProcedureTreeBranch* self);  // 140456a90
 extern "C" char DAT_1418c7328[];
 namespace {
 struct ArrFunctor {
@@ -3434,26 +3433,25 @@ IProcedureTreeItem* BSTDerivedCreator::Create_BGSProcedureTreeProcedure() {
     return (IProcedureTreeItem*)new made::BGSProcedureTreeProcedure;
 }
 
+namespace made {
+namespace {
+struct BGSProcedureTreeRandom : BGSProcedureTreeBranch {
+    char more[0x8];
+
+    __forceinline BGSProcedureTreeRandom() {
+        ::BGSProcedureTreeRandom* procedure = (::BGSProcedureTreeRandom*)this;
+        *(void**)procedure = BGSProcedureTreeRandom_vftable;
+        procedure->tryEachBeforeRepeating = 1;
+    }
+};
+}
+}  // namespace made
+
 // sub_14045a010  name: BSTDerivedCreator<BGSProcedureTreeRandom,IProcedureTreeItem>::Create  // src: LE_MAP (?Create@?$BSTDerivedCreator@VBGSProcedureTreeRandom@@VIProcedureTreeItem@@@@UBEPAVIProcedureTreeItem@@XZ, pair by vtable; the FO4 pair, by vtable, has the same name; CommonLib: BSTDerivedCreator<BGSProcedureTreeRandom,IProcedureTreeItem>::CreateImpl)
 // BGSProcedureTreeRandom factory: alloc 0x38 from MM, base ctor, set vtable and flag, return object or null.
 IProcedureTreeItem* BSTDerivedCreator::Create_BGSProcedureTreeRandom() {
     SKD_FN(14045a010);
-    try {
-        // one-time MemoryManager init, state 2 means ready
-        // 0x38-byte object from MemoryManager
-        BGSProcedureTreeRandom* procedure = (BGSProcedureTreeRandom*)MemoryManager::Instance().Allocate(0x38, 0, false);  // src: GUESS (medium)
-        if (!procedure)
-            return 0;
-        // base-class constructor (BGSProcedureTreeBranch)
-        BGSProcedureTreeBranch_ctor((BGSProcedureTreeBranch*)procedure);
-        // install the derived vtable pointer
-        *(void**)procedure = BGSProcedureTreeRandom_vftable;
-        // flag at +0x30 set on creation
-        procedure->tryEachBeforeRepeating = 1;
-        return (IProcedureTreeItem*)(procedure);  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    return (IProcedureTreeItem*)new made::BGSProcedureTreeRandom;
 }
 
 // sub_14045a090  name: BSTDerivedCreator<BGSProcedureTreeRandomExecState,IProcedureTreeExecState>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<IProcedureTreeExecState>; the name our header has for it from CommonLib; LE: Create)
@@ -3506,22 +3504,26 @@ IProcedureTreeExecState* BSTDerivedCreator::Create_BGSProcedureTreeSequenceExecS
     return (IProcedureTreeExecState*)new made::BGSProcedureTreeSequenceExecState;
 }
 
+namespace made {
+namespace {
+struct BGSProcedureTreeSimultaneous : BGSProcedureTreeBranch {
+    char more[0x10];
+
+    __forceinline BGSProcedureTreeSimultaneous() {
+        ::BGSProcedureTreeSimultaneous* proc = (::BGSProcedureTreeSimultaneous*)this;
+        (*(void**)proc) = BGSProcedureTreeSimultaneous_vftable;
+        (*(unsigned long long*)&proc->flagOverrides) = 0;
+        proc->unk38 = 0;
+    }
+};
+}
+}  // namespace made
+
 // sub_14045a260  name: BSTDerivedCreator<BGSProcedureTreeSimultaneous,IProcedureTreeItem>::Create  // src: LE_MAP (?Create@?$BSTDerivedCreator@VBGSProcedureTreeSimultaneous@@VIProcedureTreeItem@@@@UBEPAVIProcedureTreeItem@@XZ, pair by vtable; the FO4 pair, by vtable, has the same name; CommonLib: BSTDerivedCreator<BGSProcedureTreeSimultaneous,IProcedureTreeItem>::CreateImpl)
 // Allocates and constructs a BGSProcedureTreeSimultaneous (0x40 bytes) from the MM singleton; returns null on failure.
 IProcedureTreeItem* BSTDerivedCreator::Create_BGSProcedureTreeSimultaneous() {
     SKD_FN(14045a260);
-    try {
-        BGSProcedureTreeSimultaneous* proc = (BGSProcedureTreeSimultaneous*)MemoryManager::Instance().Allocate(0x40, 0, 0);  // src: GUESS (medium)
-        if (!proc)
-            return 0;
-        ((BGSProcedureTreeBranch*)proc)->Construct();  // src: GUESS (low)
-        (*(void**)proc) = BGSProcedureTreeSimultaneous_vftable;
-        (*(unsigned long long*)&proc->flagOverrides) = 0;
-        proc->unk38 = 0;
-        return (IProcedureTreeItem*)(proc);  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    return (IProcedureTreeItem*)new made::BGSProcedureTreeSimultaneous;
 }
 
 // sub_14045a2e0  name: BSTDerivedCreator<BGSProcedureTreeSimultaneousExecState,IProcedureTreeExecState>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<IProcedureTreeExecState>; the name our header has for it from CommonLib; LE: Create)
@@ -3816,21 +3818,25 @@ void** BSTDerivedCreator::Create_BGSProcedureFollow() {
     return (void**)new made::BGSProcedureFollow;
 }
 
+namespace made {
+namespace {
+struct BGSProcedureFollowTo : BGSProcedureBase {
+    char more[0x8];
+
+    __forceinline BGSProcedureFollowTo() {
+        ::BGSProcedureFollowTo* procedure = (::BGSProcedureFollowTo*)this;
+        *(void**)procedure = BGSProcedureFollowTo_vftable;  // vtable pointer
+        procedure->protectLeader = 0;
+    }
+};
+}
+}  // namespace made
+
 // sub_140472810  name: BSTDerivedCreator<BGSProcedureFollowTo,IProcedure>::Create  // src: LE_MAP (?Create@?$BSTDerivedCreator@VBGSProcedureFollowTo@@VIProcedure@@@@UBEPAVIProcedure@@XZ, pair by vtable; the FO4 pair, by vtable, has the same name; CommonLib: BSTDerivedCreator<BGSProcedureFollowTo,IProcedure>::CreateImpl)
 // Allocates and constructs a BGSProcedureFollowTo object (0x40 bytes) via the MemoryManager singleton; returns it or null.
 IProcedure* BSTDerivedCreator::Create_BGSProcedureFollowTo() {
     SKD_FN(140472810);
-    try {
-        BGSProcedureFollowTo* procedure = (BGSProcedureFollowTo*)MemoryManager::Instance().Allocate(0x40ULL, 0u, false);  // src: GUESS (medium)
-        if (!procedure)
-            return 0;
-        procedure->Construct_14045eaa0();  // src: GUESS (low)
-        *(void**)procedure = BGSProcedureFollowTo_vftable;  // vtable pointer
-        procedure->protectLeader = 0;
-        return procedure;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    return (IProcedure*)new made::BGSProcedureFollowTo;
 }
 
 // sub_140473130  name: BSTDerivedCreator<BGSProcedureForceGreet,IProcedure>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<BGSProcedureForceGreet,IProcedure>::`scalar deleting destructor', vtable sim 0.73)
@@ -4345,13 +4351,13 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_PathingRequestClosestGoal(uns
     return this;
 }
 
-// sub_1404f3f80  name: BSTDerivedCreator<PathingRequestCover,BSPathingRequest>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<BSPathingRequest>; the name our header has for it from CommonLib; LE: Create)
-// sub_1404f3f80: allocate and initialise a PathingRequestCover object (0x140 bytes), returns it or null.
-BSPathingRequest* BSTDerivedCreator::CreateImpl_PathingRequestCover() {
-    SKD_FN(1404f3f80);
-    PathingRequestCover* pathingCover = (PathingRequestCover*)MemoryManager::Instance().Allocate(0x140, 0, false);  // src: GUESS (medium)
-    if (pathingCover) {
-        pathingCover->Construct_1404e3260();  // PathingRequest base init; src: GUESS (low)
+namespace made {
+namespace {
+struct PathingRequestCover : PathingRequest {
+    char more[0x40];
+
+    __forceinline PathingRequestCover() {
+        ::PathingRequestCover* pathingCover = (::PathingRequestCover*)this;
         *(char**)pathingCover = PathingRequestCover_vftable;  // vtable pointer
         *(unsigned long long*)&pathingCover->threatX = 0;
         pathingCover->threatZ = 0;
@@ -4374,9 +4380,16 @@ BSPathingRequest* BSTDerivedCreator::CreateImpl_PathingRequestCover() {
         pathingCover->actorLocation.x = NiPoint3_ZERO;
         pathingCover->actorLocation.y = g_HighProcessData_ctor_float;
         pathingCover->actorLocation.z = g_HighProcessData_ctor_float_2;
-        return pathingCover;  // src: GUESS (low)
     }
-    return pathingCover;  // src: GUESS (low)
+};
+}
+}  // namespace made
+
+// sub_1404f3f80  name: BSTDerivedCreator<PathingRequestCover,BSPathingRequest>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<BSPathingRequest>; the name our header has for it from CommonLib; LE: Create)
+// sub_1404f3f80: allocate and initialise a PathingRequestCover object (0x140 bytes), returns it or null.
+BSPathingRequest* BSTDerivedCreator::CreateImpl_PathingRequestCover() {
+    SKD_FN(1404f3f80);
+    return (BSPathingRequest*)new made::PathingRequestCover;
 }
 
 // sub_1404f4100  name: BSTDerivedCreator<PathingRequestCover,BSPathingRequest>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<PathingRequestCover,BSPathingRequest>::`scalar deleting destructor', vtable sim 0.73)
@@ -4389,22 +4402,25 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_PathingRequestCover(unsigned 
     return this;  // src: GUESS (low)
 }
 
+namespace made {
+namespace {
+struct PathingRequestFlee : PathingRequest {
+    char more[0x8];
+
+    __forceinline PathingRequestFlee() {
+        BSPathingRequest* obj = (BSPathingRequest*)this;
+        (*(void**)obj) = PathingRequestFlee_vftable;
+        ((Struct_1404f4d20_obj*)obj)->minFleeDistance = 0x43000000u;  // 128.0f
+    }
+};
+}
+}  // namespace made
+
 // sub_1404f4d20  name: BSTDerivedCreator<PathingRequestFlee,BSPathingRequest>::Create  // src: LE_MAP (?Create@?$BSTDerivedCreator@VPathingRequestFlee@@VBSPathingRequest@@@@UBEPAVBSPathingRequest@@XZ, pair by vtable; the FO4 pair, by vtable, has the same name; CommonLib: BSTDerivedCreator<PathingRequestFlee,BSPathingRequest>::CreateImpl)
 // sub_1404f4d20: lazy-init MM allocate 0x108 bytes, run base ctor, set vtable and +0x100 float (128.0f); returns object or null.
 BSPathingRequest* BSTDerivedCreator::Create_PathingRequestFlee() {
     SKD_FN(1404f4d20);
-    BSPathingRequest* obj;  // src: GUESS (medium)
-    try {
-        obj = (BSPathingRequest*)MemoryManager::Instance().Allocate(0x108, 0, false);  // src: GUESS (low)
-        if (!obj)
-            return nullptr;
-        ((PathingRequest*)obj)->Construct_1404e3260();  // src: GUESS (low)
-        (*(void**)obj) = PathingRequestFlee_vftable;
-        ((Struct_1404f4d20_obj*)obj)->minFleeDistance = 0x43000000u;  // 128.0f
-        return obj;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    return (BSPathingRequest*)new made::PathingRequestFlee;
 }
 
 // sub_1404f4dc0  name: BSTDerivedCreator<PathingRequestFlee,BSPathingRequest>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<PathingRequestFlee,BSPathingRequest>::`scalar deleting destructor', vtable sim 0.73)
@@ -4550,24 +4566,29 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_PathingRequestFlyOrbit(bool f
     return this;  // src: GUESS (low)
 }
 
+namespace made {
+namespace {
+struct PathingRequestFlyOrbit : PathingRequestFly {
+    char more[0x18];
+
+    __forceinline PathingRequestFlyOrbit() {
+        ::PathingRequestFlyOrbit* obj = (::PathingRequestFlyOrbit*)this;
+        *(void**)obj = PathingRequestFlyOrbit_vftable;
+        *(int*)&obj->radius = 0;
+        obj->direction = 6;
+        obj->unk130 = NiPoint3_ZERO;
+        obj->unk134 = g_HighProcessData_ctor_float;
+        obj->unk138 = g_HighProcessData_ctor_float_2;
+    }
+};
+}
+}  // namespace made
+
 // sub_1404f7230  name: BSTDerivedCreator<PathingRequestFlyOrbit,BSPathingRequest>::Create  // src: LE_MAP (?Create@?$BSTDerivedCreator@VPathingRequestFlyOrbit@@VBSPathingRequest@@@@UBEPAVBSPathingRequest@@XZ, pair by vtable; the FO4 pair, by vtable, has the same name; CommonLib: BSTDerivedCreator<PathingRequestFlyOrbit,BSPathingRequest>::CreateImpl)
 // sub_1404f7230: PathingRequestFlyOrbit factory. Guarded MM alloc(0x140), ctor, init fields; returns object or null.
 BSPathingRequest* BSTDerivedCreator::Create_PathingRequestFlyOrbit() {
     SKD_FN(1404f7230);
-    // 0x140-byte allocation; the header only covers the known prefix, so fields past 0x120 stay raw offsets
-    PathingRequestFlyOrbit* obj = (PathingRequestFlyOrbit*)MemoryManager::Instance().Allocate(0x140, 0, 0);  // src: GUESS (medium)
-    if (!obj)
-        return 0;
-    // PathingRequestFly base constructor (known name: PathingRequestFly::PathingRequestFly)
-    obj->Construct_1404f5230();  // src: GUESS (low)
-    // vtable store at offset 0
-    *(void**)obj = PathingRequestFlyOrbit_vftable;
-    *(int*)&obj->radius = 0;
-    obj->direction = 6;
-    obj->unk130 = NiPoint3_ZERO;
-    obj->unk134 = g_HighProcessData_ctor_float;
-    obj->unk138 = g_HighProcessData_ctor_float_2;
-    return obj;  // src: GUESS (low)
+    return (BSPathingRequest*)new made::PathingRequestFlyOrbit;
 }
 
 // sub_1404f7720  name: BSTDerivedCreator<PathingRequestFlyTakeOff,BSPathingRequest>::Create  // src: LE_MAP (?Create@?$BSTDerivedCreator@VPathingRequestFlyTakeOff@@VBSPathingRequest@@@@UBEPAVBSPathingRequest@@XZ, pair by vtable; the FO4 pair, by vtable, has the same name; CommonLib: BSTDerivedCreator<PathingRequestFlyTakeOff,BSPathingRequest>::CreateImpl)
@@ -4656,24 +4677,28 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_PathingRequestLOS(unsigned in
     return this;
 }
 
-// sub_1404f89f0  name: BSTDerivedCreator<PathingRequestOptimalLocation,BSPathingRequest>::Create  // src: LE_MAP (?Create@?$BSTDerivedCreator@VPathingRequestOptimalLocation@@VBSPathingRequest@@@@UBEPAVBSPathingRequest@@XZ, pair by vtable; the FO4 pair, by vtable, has the same name; CommonLib: BSTDerivedCreator<PathingRequestOptimalLocation,BSPathingRequest>::CreateImpl)
-// Allocates and constructs a PathingRequestOptimalLocation (0x110 bytes); returns it or null.
-BSPathingRequest* BSTDerivedCreator::Create_PathingRequestOptimalLocation() {
-    SKD_FN(1404f89f0);
-    try {
-        PathingRequestOptimalLocation* request = (PathingRequestOptimalLocation*)MemoryManager::Instance().Allocate(0x110, 0, false);  // src: GUESS (medium)
-        if (!request)
-            return nullptr;
-        request->Construct_1404e3260();  // src: GUESS (low)
+namespace made {
+namespace {
+struct PathingRequestOptimalLocation : PathingRequest {
+    char more[0x10];
+
+    __forceinline PathingRequestOptimalLocation() {
+        ::PathingRequestOptimalLocation* request = (::PathingRequestOptimalLocation*)this;
         *(char**)request = PathingRequestOptimalLocation_vftable;  // vtable store at offset 0
         request->minDistance = 128.0f;
         request->maxDistance = 2048.0f;
         request->absoluteMinDistance = 128.0f;
         request->absoluteMaxDistance = 2048.0f;
-        return request;  // src: GUESS (low)
-    } catch (...) {
-        throw;
     }
+};
+}
+}  // namespace made
+
+// sub_1404f89f0  name: BSTDerivedCreator<PathingRequestOptimalLocation,BSPathingRequest>::Create  // src: LE_MAP (?Create@?$BSTDerivedCreator@VPathingRequestOptimalLocation@@VBSPathingRequest@@@@UBEPAVBSPathingRequest@@XZ, pair by vtable; the FO4 pair, by vtable, has the same name; CommonLib: BSTDerivedCreator<PathingRequestOptimalLocation,BSPathingRequest>::CreateImpl)
+// Allocates and constructs a PathingRequestOptimalLocation (0x110 bytes); returns it or null.
+BSPathingRequest* BSTDerivedCreator::Create_PathingRequestOptimalLocation() {
+    SKD_FN(1404f89f0);
+    return (BSPathingRequest*)new made::PathingRequestOptimalLocation;
 }
 
 // sub_1404f8ab0  name: BSTDerivedCreator<PathingRequestOptimalLocation,BSPathingRequest>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<PathingRequestOptimalLocation,BSPathingRequest>::`scalar deleting destructor', vtable sim 0.73)
@@ -4686,23 +4711,23 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_PathingRequestOptimalLocation
     return this;  // src: GUESS (low)
 }
 
+namespace made {
+namespace {
+struct PathingRequestRotate : PathingRequest {
+    __forceinline PathingRequestRotate() {
+        ::PathingRequestRotate* request = (::PathingRequestRotate*)this;
+        *(void**)request = PathingRequestRotate_vftable;  // vtable pointer
+        *(unsigned*)((char*)request + 0xd0) |= 0x200u;
+    }
+};
+}
+}  // namespace made
+
 // sub_1404f8e60  name: BSTDerivedCreator<PathingRequestRotate,BSPathingRequest>::Create  // src: LE_MAP (?Create@?$BSTDerivedCreator@VPathingRequestRotate@@VBSPathingRequest@@@@UBEPAVBSPathingRequest@@XZ, pair by vtable; the FO4 pair, by vtable, has the same name; CommonLib: BSTDerivedCreator<PathingRequestRotate,BSPathingRequest>::CreateImpl)
 // Allocates a 0x100-byte PathingRequestRotate via the MM singleton, runs its ctor, sets vtable and flag 0x200.
 BSPathingRequest* BSTDerivedCreator::Create_PathingRequestRotate() {
     SKD_FN(1404f8e60);
-    try {
-        // One-time MM init guard; runs only until the once-flag reaches 2.
-        PathingRequestRotate* request = (PathingRequestRotate*)MemoryManager::Instance().Allocate(0x100, 0, 0);  // src: GUESS (medium)
-        if (!request)
-            return nullptr;
-        request->Construct_1404e3260();  // src: GUESS (low)
-        *(void**)request = PathingRequestRotate_vftable;  // vtable pointer
-        // Flag 0x200 at +0xd0 marks the request; offset has no header member, so raw access.
-        *(unsigned*)((char*)request + 0xd0) |= 0x200u;
-        return request;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    return (BSPathingRequest*)new made::PathingRequestRotate;
 }
 
 // sub_1404f8f00  name: BSTDerivedCreator<PathingRequestRotate,BSPathingRequest>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<PathingRequestRotate,BSPathingRequest>::`scalar deleting destructor', vtable sim 0.73)
@@ -4716,18 +4741,25 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_PathingRequestRotate(unsigned
     return this;  // src: GUESS (low)
 }
 
+MADE_BY(PathingRequestClosePoint, 0x148, 1404f2240);
+namespace made {
+namespace {
+struct PathingRequestSafeStraightLine : PathingRequestClosePoint {
+    __forceinline PathingRequestSafeStraightLine() {
+        ::PathingRequestSafeStraightLine* alloc = (::PathingRequestSafeStraightLine*)this;
+        ::PathingRequestSafeStraightLine* self = alloc;
+        *(void**)self = PathingRequestSafeStraightLine_vftable;  // vtable pointer store
+        self->target = 0;  // zero the derived-class field past the base layout
+    }
+};
+}
+}  // namespace made
+
 // sub_1404f9140  name: BSTDerivedCreator<PathingRequestSafeStraightLine,BSPathingRequest>::Create  // src: LE_MAP (?Create@?$BSTDerivedCreator@VPathingRequestSafeStraightLine@@VBSPathingRequest@@@@UBEPAVBSPathingRequest@@XZ, pair by vtable; the FO4 pair, by vtable, has the same name; CommonLib: BSTDerivedCreator<PathingRequestSafeStraightLine,BSPathingRequest>::CreateImpl)
 // sub_1404f9140: allocating ctor for PathingRequestSafeStraightLine (0x148 bytes); returns nullptr on alloc failure.
 BSPathingRequest* BSTDerivedCreator::Create_PathingRequestSafeStraightLine() {
     SKD_FN(1404f9140);
-    PathingRequestSafeStraightLine* alloc = (PathingRequestSafeStraightLine*)MemoryManager::Instance().Allocate(0x148, 0, 0);  // src: GUESS (high) (raw allocation result)
-    PathingRequestSafeStraightLine* self = alloc;  // src: GUESS (medium) (object being constructed)
-    if (!alloc)
-        return 0;
-    alloc->Construct_1404f2240();  // base-class init on the new object
-    *(void**)self = PathingRequestSafeStraightLine_vftable;  // vtable pointer store
-    self->target = 0;  // zero the derived-class field past the base layout
-    return self;
+    return (BSPathingRequest*)new made::PathingRequestSafeStraightLine;
 }
 
 // sub_1404f91e0  name: BSTDerivedCreator<PathingRequestSafeStraightLine,BSPathingRequest>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<PathingRequestSafeStraightLine,BSPathingRequest>::`scalar deleting destructor', vtable sim 0.73)
@@ -4942,22 +4974,27 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementHandlerAgentPlayerCon
     return this;  // src: GUESS (low)
 }
 
+MADE_BY(MovementHandlerAgent, 0x20, 141223f10);
+namespace made {
+namespace {
+struct MovementHandlerAgentPlayerControlsActionTrigger : MovementHandlerAgent {
+    char more[0x8];
+
+    __forceinline MovementHandlerAgentPlayerControlsActionTrigger() {
+        Struct_1407a5510_object* object = (Struct_1407a5510_object*)this;
+        object->vtbl = MovementHandlerAgentPlayerControlsActionTrigger_vftable;
+        object->unk18 = MovementHandlerAgentPlayerControlsActionTrigger_vftable_IMovementHandlerAgent;
+        object->myHandle = 0;
+    }
+};
+}
+}  // namespace made
+
 // sub_1407a5510  name: BSTDerivedCreator<MovementHandlerAgentPlayerControlsActionTrigger,MovementAgent>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<MovementAgent>; the name our header has for it from CommonLib; LE: Create)
 // Lazy-init MM singleton, allocate 0x28-byte object, run base ctor, set vtables; returns object or 0.
 MovementAgent* BSTDerivedCreator::CreateImpl_MovementHandlerAgentPlayerControlsActionTrigger() {
     SKD_FN(1407a5510);
-    try {
-        Struct_1407a5510_object* object = (Struct_1407a5510_object*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (medium) (allocated object)
-        if (!object)
-            return 0;
-        ((MovementHandlerAgent*)object)->Construct();  // base ctor; src: GUESS (low)
-        object->vtbl = MovementHandlerAgentPlayerControlsActionTrigger_vftable;
-        object->unk18 = MovementHandlerAgentPlayerControlsActionTrigger_vftable_IMovementHandlerAgent;
-        object->myHandle = 0;
-        return (MovementAgent*)(object);  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    return (MovementAgent*)new made::MovementHandlerAgentPlayerControlsActionTrigger;
 }
 
 // sub_1407a55c0  name: BSTDerivedCreator<MovementHandlerAgentPlayerControlsActionTrigger,MovementAgent>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<MovementHandlerAgentPlayerControlsActionTrigger,MovementAgent>::`scalar deleting destructor', vtable sim 0.73)
@@ -4971,27 +5008,30 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementHandlerAgentPlayerCon
     return this;  // src: GUESS (low)
 }
 
+namespace made {
+namespace {
+struct MovementHandlerAgentSprintActionTrigger : MovementHandlerAgent {
+    char more[0x20];
+
+    __forceinline MovementHandlerAgentSprintActionTrigger() {
+        ::MovementHandlerAgentSprintActionTrigger* trigger = (::MovementHandlerAgentSprintActionTrigger*)this;
+        *(void**)trigger = MovementHandlerAgentSprintActionTrigger_vftable;
+        ((Struct_1407a39d0_agent*)trigger)->unk18 = MovementHandlerAgentSprintActionTrigger_vftable_IMovementHandlerAgent;
+        *(void**)&static_cast<IMovementSetSprinting&>(*trigger) = MovementHandlerAgentSprintActionTrigger_vftable_IMovementSetSprinting;
+        *(unsigned long long*)&trigger->myID = 0;
+        trigger->registerInterface = 0;
+        trigger->state = 0;
+        *(unsigned short*)&trigger->wantSprinting = 0;
+    }
+};
+}
+}  // namespace made
+
 // sub_1407a58f0  name: BSTDerivedCreator<MovementHandlerAgentSprintActionTrigger,MovementAgent>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<MovementAgent>; the name our header has for it from CommonLib; LE: Create)
 // Allocates and constructs a MovementHandlerAgentSprintActionTrigger (0x40 bytes); returns it or null.
 MovementAgent* BSTDerivedCreator::CreateImpl_MovementHandlerAgentSprintActionTrigger() {
     SKD_FN(1407a58f0);
-    try {
-        MovementHandlerAgentSprintActionTrigger* trigger = (MovementHandlerAgentSprintActionTrigger*)MemoryManager::Instance().Allocate(0x40, 0, false);  // src: GUESS (medium)
-        if (trigger) {
-            trigger->Construct();  // src: GUESS (low)
-            *(void**)trigger = MovementHandlerAgentSprintActionTrigger_vftable;
-            ((Struct_1407a39d0_agent*)trigger)->unk18 = MovementHandlerAgentSprintActionTrigger_vftable_IMovementHandlerAgent;
-            *(void**)&static_cast<IMovementSetSprinting&>(*trigger) = MovementHandlerAgentSprintActionTrigger_vftable_IMovementSetSprinting;
-            *(unsigned long long*)&trigger->myID = 0;
-            trigger->registerInterface = 0;
-            trigger->state = 0;
-            *(unsigned short*)&trigger->wantSprinting = 0;
-            return (MovementAgent*)(trigger);  // src: GUESS (low)
-        }
-        return (MovementAgent*)(trigger);  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    return (MovementAgent*)new made::MovementHandlerAgentSprintActionTrigger;
 }
 
 // sub_1407a59b0  name: BSTDerivedCreator<MovementHandlerAgentSprintActionTrigger,MovementAgent>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<MovementHandlerAgentSprintActionTrigger,MovementAgent>::`scalar deleting destructor', vtable sim 0.73)
@@ -5005,22 +5045,26 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementHandlerAgentSprintAct
     return this;  // src: GUESS (low)
 }
 
+namespace made {
+namespace {
+struct MovementHandlerAgentStairsHelper : MovementHandlerAgent {
+    char more[0x10];
+
+    __forceinline MovementHandlerAgentStairsHelper() {
+        ::MovementHandlerAgentStairsHelper* helper = (::MovementHandlerAgentStairsHelper*)this;
+        *(void**)helper = MovementHandlerAgentStairsHelper_vftable;
+        helper->__vftable_IMovementHandlerAgent_ = MovementHandlerAgentStairsHelper_vftable_IMovementHandlerAgent;
+        helper->actor = nullptr;
+    }
+};
+}
+}  // namespace made
+
 // sub_1407a64a0  name: BSTDerivedCreator<MovementHandlerAgentStairsHelper,MovementAgent>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<MovementAgent>; the name our header has for it from CommonLib; LE: Create)
 // Lazy-init MM singleton, allocate 0x30-byte MovementHandlerAgentStairsHelper, construct it; null on failure.
 void** BSTDerivedCreator::CreateImpl_MovementHandlerAgentStairsHelper() {
     SKD_FN(1407a64a0);
-    try {
-        MovementHandlerAgentStairsHelper* helper = (MovementHandlerAgentStairsHelper*)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (medium)
-        if (!helper)
-            return nullptr;
-        helper->Construct();  // src: GUESS (low)
-        *(void**)helper = MovementHandlerAgentStairsHelper_vftable;
-        helper->__vftable_IMovementHandlerAgent_ = MovementHandlerAgentStairsHelper_vftable_IMovementHandlerAgent;
-        helper->actor = nullptr;
-        return (void**)helper;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    return (void**)new made::MovementHandlerAgentStairsHelper;
 }
 
 // sub_1407a6550  name: BSTDerivedCreator<MovementHandlerAgentStairsHelper,MovementAgent>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<MovementHandlerAgentStairsHelper,MovementAgent>::`scalar deleting destructor', vtable sim 0.73)
@@ -8145,22 +8189,28 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatAimController(unsigned 
     return this;  // src: GUESS (low)
 }
 
+namespace made {
+namespace {
+struct CombatTrackTargetAimController : NewObject<0x50> {
+    __forceinline CombatTrackTargetAimController() {
+        CombatObject* obj = (CombatObject*)this;
+        (*(void**)obj) = NiRefObject_vftable;
+        obj->_refCount = 0;
+        _InterlockedIncrement(&(*(volatile long*)&NiRefObject_ms_uiObjects));
+        ((Struct_1408098e0_obj*)obj)->targetLocation = 0;
+        ((Struct_1408098e0_obj*)obj)->unk20 = 0;
+        ((Struct_1408098e0_obj*)obj)->targetHandle = 0;
+        ((Struct_1408098e0_obj*)obj)->updateTimer = 0;
+        (*(void**)obj) = CombatTrackTargetAimController_vftable;
+    }
+};
+}
+}  // namespace made
+
 // sub_1408098e0  name: BSTDerivedCreator<CombatTrackTargetAimController,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
 CombatObject* BSTDerivedCreator::CreateImpl_CombatTrackTargetAimController() {
     SKD_FN(1408098e0);
-    CombatObject* obj = (CombatObject*)MemoryManager::Instance().Allocate(0x50, 0, false);  // src: GUESS (medium)
-    if (!obj)
-        return nullptr;
-    // first vtable is overwritten again at the end
-    (*(void**)obj) = NiRefObject_vftable;
-    obj->_refCount = 0;
-    _InterlockedIncrement(&(*(volatile long*)&NiRefObject_ms_uiObjects));
-    ((Struct_1408098e0_obj*)obj)->targetLocation = 0;
-    ((Struct_1408098e0_obj*)obj)->unk20 = 0;
-    ((Struct_1408098e0_obj*)obj)->targetHandle = 0;
-    ((Struct_1408098e0_obj*)obj)->updateTimer = 0;
-    (*(void**)obj) = CombatTrackTargetAimController_vftable;
-    return obj;  // src: GUESS (low)
+    return (CombatObject*)new made::CombatTrackTargetAimController;
 }
 
 // sub_140809980  name: BSTDerivedCreator<CombatTrackTargetAimController,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
@@ -8172,26 +8222,29 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatTrackTargetAimControlle
     return this;  // src: GUESS (low)
 }
 
+namespace made {
+namespace {
+struct CombatMeleeAimController : NewObject<0x58> {
+    __forceinline CombatMeleeAimController() {
+        ::CombatMeleeAimController* controller = (::CombatMeleeAimController*)this;
+        *(void**)controller = NiRefObject_vftable;
+        controller->_refCount = 0;
+        _InterlockedIncrement(&(*(volatile long*)&NiRefObject_ms_uiObjects));
+        *(void**)&controller->targetLocation.x = 0;
+        *(int*)&controller->targetLocation.z = 0;
+        controller->targetHandle = 0;
+        *(void**)&controller->updateTimer.startTime = 0;
+        *(void**)controller = CombatMeleeAimController_vftable;
+    }
+};
+}
+}  // namespace made
+
 // sub_140809a40  name: BSTDerivedCreator<CombatMeleeAimController,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
 // sub_140809a40: allocate and init CombatMeleeAimController (0x58 bytes); returns NULL on alloc failure
 CombatObject* BSTDerivedCreator::CreateImpl_CombatMeleeAimController() {
     SKD_FN(140809a40);
-    CombatMeleeAimController* controller;  // src: GUESS (medium)
-    controller = (CombatMeleeAimController*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (low)
-    if (!controller)
-        return 0;
-    // first vtable write, then fields zeroed
-    *(void**)controller = NiRefObject_vftable;
-    controller->_refCount = 0;
-    // bump a global counter (shared-state increment)
-    _InterlockedIncrement(&(*(volatile long*)&NiRefObject_ms_uiObjects));
-    *(void**)&controller->targetLocation.x = 0;
-    *(int*)&controller->targetLocation.z = 0;
-    controller->targetHandle = 0;
-    *(void**)&controller->updateTimer.startTime = 0;
-    // final vtable (overrides the first write)
-    *(void**)controller = CombatMeleeAimController_vftable;
-    return controller;  // src: GUESS (low)
+    return (CombatObject*)new made::CombatMeleeAimController;
 }
 
 // sub_140809ae0  name: BSTDerivedCreator<CombatMeleeAimController,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
@@ -8215,22 +8268,28 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatProjectileAimController
     return this;  // src: GUESS (low)
 }
 
+namespace made {
+namespace {
+struct CombatDisableAimController : NewObject<0x48> {
+    __forceinline CombatDisableAimController() {
+        ::CombatDisableAimController* controller = (::CombatDisableAimController*)this;
+        *(void**)controller = NiRefObject_vftable;
+        controller->_refCount = 0;
+        _InterlockedIncrement(&(*(volatile long*)&NiRefObject_ms_uiObjects));
+        *(u64*)&controller->targetLocation.x = 0;  // src: GUESS (confidence: medium) (read off the code: member u64)
+        *(int*)&controller->targetLocation.z = 0;
+        controller->targetHandle = 0;
+        *(u64*)&controller->updateTimer.startTime = 0;
+        *(void**)controller = CombatDisableAimController_vftable;
+    }
+};
+}
+}  // namespace made
+
 // sub_140809d60  name: BSTDerivedCreator<CombatDisableAimController,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
 CombatObject* BSTDerivedCreator::CreateImpl_CombatDisableAimController() {
     SKD_FN(140809d60);
-    CombatDisableAimController* controller;  // src: GUESS (medium)
-    controller = (CombatDisableAimController*)MemoryManager::Instance().Allocate(0x48, 0, 0);  // src: GUESS (low)
-    if (!controller)
-        return 0;
-    *(void**)controller = NiRefObject_vftable;
-    controller->_refCount = 0;
-    _InterlockedIncrement(&(*(volatile long*)&NiRefObject_ms_uiObjects));
-    *(u64*)&controller->targetLocation.x = 0;  // src: GUESS (confidence: medium) (read off the code: member u64)
-    *(int*)&controller->targetLocation.z = 0;
-    controller->targetHandle = 0;
-    *(u64*)&controller->updateTimer.startTime = 0;
-    *(void**)controller = CombatDisableAimController_vftable;
-    return controller;  // src: GUESS (low)
+    return (CombatObject*)new made::CombatDisableAimController;
 }
 
 // sub_140809e00  name: BSTDerivedCreator<CombatDisableAimController,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
@@ -8243,24 +8302,29 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatDisableAimController(un
     return this;  // src: GUESS (low)
 }
 
+namespace made {
+namespace {
+struct CombatAreaRadius : NewObject<0x50> {
+    __forceinline CombatAreaRadius() {
+        ::CombatAreaRadius* combatArea = (::CombatAreaRadius*)this;
+        *(void**)combatArea = NiRefObject_vftable;
+        combatArea->_refCount = 0;
+        _InterlockedIncrement(&NiRefObject_ms_uiObjects);
+        *(void**)&combatArea->updateTimer = 0;
+        *(void**)combatArea = CombatAreaRadius_vftable;
+        combatArea->location.x = NiPoint3_ZERO;
+        combatArea->location.y = g_HighProcessData_ctor_float;
+        combatArea->location.z = g_HighProcessData_ctor_float_2;
+        *(void**)&combatArea->locationSpace = 0;
+    }
+};
+}
+}  // namespace made
+
 // sub_14080f9b0  name: BSTDerivedCreator<CombatAreaRadius,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
 CombatObject* BSTDerivedCreator::CreateImpl_CombatAreaRadius() {
     SKD_FN(14080f9b0);
-    // one-time MM init guard (value 2 == initialised)
-    CombatAreaRadius* combatArea = (CombatAreaRadius*)MemoryManager::Instance().Allocate(0x50, 0, false);  // src: GUESS (medium)
-    if (!combatArea)
-        return 0;
-    // first vtable write, overwritten below with the final vtable
-    *(void**)combatArea = NiRefObject_vftable;
-    combatArea->_refCount = 0;
-    _InterlockedIncrement(&NiRefObject_ms_uiObjects);
-    *(void**)&combatArea->updateTimer = 0;
-    *(void**)combatArea = CombatAreaRadius_vftable;
-    combatArea->location.x = NiPoint3_ZERO;
-    combatArea->location.y = g_HighProcessData_ctor_float;
-    combatArea->location.z = g_HighProcessData_ctor_float_2;
-    *(void**)&combatArea->locationSpace = 0;
-    return combatArea;  // src: GUESS (low)
+    return (CombatObject*)new made::CombatAreaRadius;
 }
 
 // sub_14080fa70  name: BSTDerivedCreator<CombatAreaRadius,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
@@ -8437,19 +8501,26 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatCoverSearchDebugData(un
     return this;  // src: GUESS (low)
 }
 
+namespace made {
+namespace {
+struct CombatInventoryItemMelee : NewObject<0x38> {
+    __forceinline CombatInventoryItemMelee() {
+        ::CombatInventoryItemMelee* item = (::CombatInventoryItemMelee*)this;
+        *(void**)item = NiRefObject_vftable;
+        item->_refCount = 0;  // NiRefObject refcount init
+        _InterlockedIncrement(&NiRefObject_ms_uiObjects);
+        item->itemSlot.unk00 = 0;
+        item->itemSlot.unk08 = 0;
+        *(void**)item = CombatInventoryItemMelee_vftable;  // final vtable for the derived class
+    }
+};
+}
+}  // namespace made
+
 // sub_14082f360  name: BSTDerivedCreator<CombatInventoryItemMelee,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
 CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemMelee() {
     SKD_FN(14082f360);
-    CombatInventoryItemMelee* item = (CombatInventoryItemMelee*)MemoryManager::Instance().Allocate(0x38, 0, 0);  // src: GUESS (medium) (newly allocated object being built)
-    if (!item)
-        return 0;
-    *(void**)item = NiRefObject_vftable;
-    item->_refCount = 0;  // NiRefObject refcount init
-    _InterlockedIncrement(&NiRefObject_ms_uiObjects);
-    item->itemSlot.unk00 = 0;
-    item->itemSlot.unk08 = 0;
-    *(void**)item = CombatInventoryItemMelee_vftable;  // final vtable for the derived class
-    return item;  // src: GUESS (low)
+    return (CombatObject*)new made::CombatInventoryItemMelee;
 }
 
 // sub_14082f400  name: BSTDerivedCreator<CombatInventoryItemMelee,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
@@ -8462,20 +8533,26 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemMelee(unsi
     return this;  // src: GUESS (low)
 }
 
+namespace made {
+namespace {
+struct CombatInventoryItemRanged : NewObject<0x40> {
+    __forceinline CombatInventoryItemRanged() {
+        ::CombatInventoryItemRanged* item = (::CombatInventoryItemRanged*)this;
+        *(void**)item = NiRefObject_vftable;
+        item->_refCount = 0;
+        _InterlockedIncrement(&(*(volatile long*)&NiRefObject_ms_uiObjects));
+        item->itemSlot.unk00 = 0;
+        item->itemSlot.unk08 = 0;
+        *(void**)item = CombatInventoryItemRanged_vftable;
+    }
+};
+}
+}  // namespace made
+
 // sub_14082f4c0  name: BSTDerivedCreator<CombatInventoryItemRanged,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
 CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemRanged() {
     SKD_FN(14082f4c0);
-    CombatInventoryItemRanged* item = (CombatInventoryItemRanged*)MemoryManager::Instance().Allocate(0x40, 0, false);  // src: GUESS (medium)
-    if (!item)
-        return 0;
-    // first write sets the vtable pointer, then the object is initialised and the vtable is set again
-    *(void**)item = NiRefObject_vftable;
-    item->_refCount = 0;
-    _InterlockedIncrement(&(*(volatile long*)&NiRefObject_ms_uiObjects));
-    item->itemSlot.unk00 = 0;
-    item->itemSlot.unk08 = 0;
-    *(void**)item = CombatInventoryItemRanged_vftable;
-    return item;
+    return (CombatObject*)new made::CombatInventoryItemRanged;
 }
 
 // sub_14082f560  name: BSTDerivedCreator<CombatInventoryItemRanged,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
@@ -8489,21 +8566,26 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemRanged(uns
     return this;  // src: GUESS (low)
 }
 
+namespace made {
+namespace {
+struct CombatInventoryItemShield : NewObject<0x38> {
+    __forceinline CombatInventoryItemShield() {
+        ::CombatInventoryItemShield* item = (::CombatInventoryItemShield*)this;
+        *(void**)item = NiRefObject_vftable;
+        item->_refCount = 0;
+        _InterlockedIncrement(&NiRefObject_ms_uiObjects);
+        item->itemSlot.unk00 = 0;
+        item->itemSlot.unk08 = 0;
+        *(void**)item = CombatInventoryItemShield_vftable;
+    }
+};
+}
+}  // namespace made
+
 // sub_14082f620  name: BSTDerivedCreator<CombatInventoryItemShield,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
 CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemShield() {
     SKD_FN(14082f620);
-    CombatInventoryItemShield* item = (CombatInventoryItemShield*)MemoryManager::Instance().Allocate(0x38, 0, false);  // src: GUESS (medium)
-    if (!item)
-        return nullptr;
-    // first vtable is the base one; overwritten below with the shield's own vtable
-    *(void**)item = NiRefObject_vftable;
-    item->_refCount = 0;
-    // bump global instance counter
-    _InterlockedIncrement(&NiRefObject_ms_uiObjects);
-    item->itemSlot.unk00 = 0;
-    item->itemSlot.unk08 = 0;
-    *(void**)item = CombatInventoryItemShield_vftable;
-    return item;  // src: GUESS (low)
+    return (CombatObject*)new made::CombatInventoryItemShield;
 }
 
 // sub_14082f6c0  name: BSTDerivedCreator<CombatInventoryItemShield,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
@@ -8516,20 +8598,27 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemShield(uns
     return this;  // src: GUESS (low)
 }
 
+namespace made {
+namespace {
+struct CombatInventoryItemOneHandedBlock : NewObject<0x38> {
+    __forceinline CombatInventoryItemOneHandedBlock() {
+        ::CombatInventoryItemOneHandedBlock* block = (::CombatInventoryItemOneHandedBlock*)this;
+        *(char**)block = NiRefObject_vftable;
+        block->_refCount = 0;
+        _InterlockedIncrement(&NiRefObject_ms_uiObjects);  // refcount-style bump on global counter
+        block->itemSlot.unk00 = 0;
+        block->itemSlot.unk08 = 0;
+        *(char**)block = CombatInventoryItemOneHandedBlock_vftable;
+    }
+};
+}
+}  // namespace made
+
 // sub_14082f780  name: BSTDerivedCreator<CombatInventoryItemOneHandedBlock,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
 // Allocates and initializes a 0x38-byte CombatInventoryItemOneHandedBlock (NiRefObject-derived); returns null on alloc failure.
 CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemOneHandedBlock() {
     SKD_FN(14082f780);
-    CombatInventoryItemOneHandedBlock* block = (CombatInventoryItemOneHandedBlock*)MemoryManager::Instance().Allocate(0x38, 0, 0);  // src: GUESS (medium) new 0x38-byte block from memory manager
-    if (!block)
-        return 0;
-    *(char**)block = NiRefObject_vftable;
-    block->_refCount = 0;
-    _InterlockedIncrement(&NiRefObject_ms_uiObjects);  // refcount-style bump on global counter
-    block->itemSlot.unk00 = 0;
-    block->itemSlot.unk08 = 0;
-    *(char**)block = CombatInventoryItemOneHandedBlock_vftable;
-    return block;  // src: GUESS (low)
+    return (CombatObject*)new made::CombatInventoryItemOneHandedBlock;
 }
 
 // sub_14082f820  name: BSTDerivedCreator<CombatInventoryItemOneHandedBlock,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
@@ -8542,21 +8631,28 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemOneHandedB
     return this;  // src: GUESS (low)
 }
 
+namespace made {
+namespace {
+struct CombatInventoryItemTorch : NewObject<0x38> {
+    __forceinline CombatInventoryItemTorch() {
+        CombatObject* alloc_mem = (CombatObject*)this;
+        CombatObject* obj = alloc_mem;
+        (*(void**)obj) = NiRefObject_vftable;  // vtable pointer
+        obj->_refCount = 0;
+        _InterlockedIncrement(&(*(volatile long*)&NiRefObject_ms_uiObjects));
+        ((Struct_14082f8e0_obj*)obj)->unk20 = 0;
+        ((Struct_14082f8e0_obj*)obj)->unk28 = 0;
+        (*(void**)obj) = CombatInventoryItemTorch_vftable;  // final vtable for the concrete class
+    }
+};
+}
+}  // namespace made
+
 // sub_14082f8e0  name: BSTDerivedCreator<CombatInventoryItemTorch,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
 // sub_14082f8e0: CombatInventoryItemTorch factory; MM alloc 0x38 + init, returns obj or null
 CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemTorch() {
     SKD_FN(14082f8e0);
-    CombatObject* alloc_mem = (CombatObject*)MemoryManager::Instance().Allocate(0x38, 0, 0);  // src: GUESS (high) raw allocation result
-    if (!alloc_mem)
-        return nullptr;
-    CombatObject* obj = alloc_mem;  // src: GUESS (medium) newly constructed object
-    (*(void**)obj) = NiRefObject_vftable;  // vtable pointer
-    obj->_refCount = 0;
-    _InterlockedIncrement(&(*(volatile long*)&NiRefObject_ms_uiObjects));
-    ((Struct_14082f8e0_obj*)obj)->unk20 = 0;
-    ((Struct_14082f8e0_obj*)obj)->unk28 = 0;
-    (*(void**)obj) = CombatInventoryItemTorch_vftable;  // final vtable for the concrete class
-    return obj;  // src: GUESS (low)
+    return (CombatObject*)new made::CombatInventoryItemTorch;
 }
 
 // sub_14082f980  name: BSTDerivedCreator<CombatInventoryItemTorch,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
@@ -8598,19 +8694,26 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatMagicCasterReanimate(un
     return this;  // src: GUESS (low)
 }
 
-// sub_140830bd0  name: BSTDerivedCreator<CombatMagicCasterParalyze,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
-CombatObject* BSTDerivedCreator::CreateImpl_CombatMagicCasterParalyze() {
-    SKD_FN(140830bd0);
-    CombatObject* mem = (CombatObject*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium) (raw allocation from MemoryManager)
-    if (mem) {
-        CombatObject* obj = mem;  // src: GUESS (low) (object pointer cast for field writes)
+namespace made {
+namespace {
+struct CombatMagicCasterParalyze : NewObject<0x20> {
+    __forceinline CombatMagicCasterParalyze() {
+        CombatObject* mem = (CombatObject*)this;
+        CombatObject* obj = mem;
         obj->_refCount = 0;
         (*(void**)obj) = NiRefObject_vftable;  // first vtable store (base class vtable)
         _InterlockedIncrement(&(*(volatile long*)&NiRefObject_ms_uiObjects));
         (((Struct_140830bd0_obj_2*)obj)->unk10) = 0;
         (*(void**)obj) = CombatMagicCasterParalyze_vftable;  // final vtable store (derived class vtable)
     }
-    return mem;  // src: GUESS (low)
+};
+}
+}  // namespace made
+
+// sub_140830bd0  name: BSTDerivedCreator<CombatMagicCasterParalyze,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
+CombatObject* BSTDerivedCreator::CreateImpl_CombatMagicCasterParalyze() {
+    SKD_FN(140830bd0);
+    return (CombatObject*)new made::CombatMagicCasterParalyze;
 }
 
 // sub_140830c70  name: BSTDerivedCreator<CombatMagicCasterParalyze,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
@@ -8624,21 +8727,27 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatMagicCasterParalyze(uns
     return this;  // src: GUESS (low)
 }
 
+namespace made {
+namespace {
+struct CombatMagicCasterOffensive : NewObject<0x30> {
+    __forceinline CombatMagicCasterOffensive() {
+        Struct_140831510_caster* caster = (Struct_140831510_caster*)this;
+        caster->vtbl = NiRefObject_vftable;
+        caster->_refCount = 0;
+        _InterlockedIncrement(&(*(volatile long*)&NiRefObject_ms_uiObjects));
+        caster->inventoryItem = 0;
+        caster->vtbl = CombatMagicCasterOffensive_vftable;
+        caster->startCastTimer = 0;
+        caster->stopCastTimer = 0;
+    }
+};
+}
+}  // namespace made
+
 // sub_140831510  name: BSTDerivedCreator<CombatMagicCasterOffensive,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
 CombatObject* BSTDerivedCreator::CreateImpl_CombatMagicCasterOffensive() {
     SKD_FN(140831510);
-    Struct_140831510_caster* caster = (Struct_140831510_caster*)MemoryManager::Instance().Allocate(0x30, 0, false);  // src: GUESS (medium)
-    if (!caster)
-        return 0;
-    // First vtable is written, then overwritten below; the second value is the final one.
-    caster->vtbl = NiRefObject_vftable;
-    caster->_refCount = 0;
-    _InterlockedIncrement(&(*(volatile long*)&NiRefObject_ms_uiObjects));
-    caster->inventoryItem = 0;
-    caster->vtbl = CombatMagicCasterOffensive_vftable;
-    caster->startCastTimer = 0;
-    caster->stopCastTimer = 0;
-    return (CombatObject*)(caster);  // src: GUESS (low)
+    return (CombatObject*)new made::CombatMagicCasterOffensive;
 }
 
 // sub_1408315b0  name: BSTDerivedCreator<CombatMagicCasterOffensive,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
@@ -8651,21 +8760,27 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatMagicCasterOffensive(un
     return this;  // src: GUESS (low)
 }
 
-// sub_140831610  name: BSTDerivedCreator<CombatMagicCasterScript,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
-// sub_140831610: lazy-init MM, allocate 0x20-byte CombatMagicCasterScript, set vtables, bump global refcount.
-CombatObject* BSTDerivedCreator::CreateImpl_CombatMagicCasterScript() {
-    SKD_FN(140831610);
-    CombatObject* allocation = (CombatObject*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium)
-    if (allocation) {
-        CombatObject* obj = allocation;  // src: GUESS (medium)
-        // offset 0x8 cleared before the vtable pointers are written
+namespace made {
+namespace {
+struct CombatMagicCasterScript : NewObject<0x20> {
+    __forceinline CombatMagicCasterScript() {
+        CombatObject* allocation = (CombatObject*)this;
+        CombatObject* obj = allocation;
         obj->_refCount = 0;
         (*(void**)obj) = NiRefObject_vftable;
         _InterlockedIncrement(&NiRefObject_ms_uiObjects);
         (((Struct_140830bd0_obj_2*)obj)->unk10) = 0;
         (*(void**)obj) = CombatMagicCasterScript_vftable;
     }
-    return allocation;  // src: GUESS (low)
+};
+}
+}  // namespace made
+
+// sub_140831610  name: BSTDerivedCreator<CombatMagicCasterScript,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
+// sub_140831610: lazy-init MM, allocate 0x20-byte CombatMagicCasterScript, set vtables, bump global refcount.
+CombatObject* BSTDerivedCreator::CreateImpl_CombatMagicCasterScript() {
+    SKD_FN(140831610);
+    return (CombatObject*)new made::CombatMagicCasterScript;
 }
 
 // sub_1408316e0  name: BSTDerivedCreator<CombatMagicCasterScript,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
@@ -8678,19 +8793,26 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatMagicCasterScript(unsig
     return this;  // src: GUESS (low)
 }
 
+namespace made {
+namespace {
+struct CombatMagicCasterWard : NewObject<0x28> {
+    __forceinline CombatMagicCasterWard() {
+        Struct_1408326c0_ward* ward = (Struct_1408326c0_ward*)this;
+        ward->vtbl = NiRefObject_vftable;
+        ward->_refCount = 0;
+        _InterlockedIncrement(&(*(volatile long*)&NiRefObject_ms_uiObjects));
+        ward->inventoryItem = 0;
+        ward->vtbl = CombatMagicCasterWard_vftable;
+        ward->cooldownTimer = 0;
+    }
+};
+}
+}  // namespace made
+
 // sub_1408326c0  name: BSTDerivedCreator<CombatMagicCasterWard,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
 CombatObject* BSTDerivedCreator::CreateImpl_CombatMagicCasterWard() {
     SKD_FN(1408326c0);
-    Struct_1408326c0_ward* ward = (Struct_1408326c0_ward*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium)
-    if (!ward)
-        return 0;
-    ward->vtbl = NiRefObject_vftable;
-    ward->_refCount = 0;
-    _InterlockedIncrement(&(*(volatile long*)&NiRefObject_ms_uiObjects));
-    ward->inventoryItem = 0;
-    ward->vtbl = CombatMagicCasterWard_vftable;
-    ward->cooldownTimer = 0;
-    return (CombatObject*)(ward);  // src: GUESS (low)
+    return (CombatObject*)new made::CombatMagicCasterWard;
 }
 
 // sub_140832760  name: BSTDerivedCreator<CombatMagicCasterWard,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
@@ -8705,11 +8827,11 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatMagicCasterWard(unsigne
     return this;  // src: GUESS (low)
 }
 
-// sub_14083b2f0  name: BSTDerivedCreator<CombatMagicCasterRestore,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
-CombatObject* BSTDerivedCreator::CreateImpl_CombatMagicCasterRestore() {
-    SKD_FN(14083b2f0);
-    CombatMagicCasterRestore* restore = (CombatMagicCasterRestore*)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (medium) (allocated object, 0x30 bytes)
-    if (restore) {
+namespace made {
+namespace {
+struct CombatMagicCasterRestore : NewObject<0x30> {
+    __forceinline CombatMagicCasterRestore() {
+        ::CombatMagicCasterRestore* restore = (::CombatMagicCasterRestore*)this;
         restore->_refCount = 0;
         (*(void**)restore) = NiRefObject_vftable;
         _InterlockedIncrement(&(*(volatile long*)&NiRefObject_ms_uiObjects));
@@ -8717,7 +8839,14 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatMagicCasterRestore() {
         (*(void**)restore) = CombatMagicCasterRestore_vftable;
         *(unsigned int*)&restore->concentrationCastTimeStamp.timeStamp = 0xFF7FFFFF;
     }
-    return restore;  // src: GUESS (low)
+};
+}
+}  // namespace made
+
+// sub_14083b2f0  name: BSTDerivedCreator<CombatMagicCasterRestore,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
+CombatObject* BSTDerivedCreator::CreateImpl_CombatMagicCasterRestore() {
+    SKD_FN(14083b2f0);
+    return (CombatObject*)new made::CombatMagicCasterRestore;
 }
 
 // sub_14083b390  name: BSTDerivedCreator<CombatMagicCasterRestore,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
@@ -8732,18 +8861,25 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatMagicCasterRestore(unsi
     return this;  // src: GUESS (low)
 }
 
-// sub_14083bc90  name: BSTDerivedCreator<CombatMagicCasterSummon,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
-CombatObject* BSTDerivedCreator::CreateImpl_CombatMagicCasterSummon() {
-    SKD_FN(14083bc90);
-    Struct_140830bd0_obj* summon = (Struct_140830bd0_obj*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium)
-    if (summon) {
+namespace made {
+namespace {
+struct CombatMagicCasterSummon : NewObject<0x20> {
+    __forceinline CombatMagicCasterSummon() {
+        Struct_140830bd0_obj* summon = (Struct_140830bd0_obj*)this;
         summon->unk08 = 0;
         summon->vtbl = NiRefObject_vftable;  // first vtable
         _InterlockedIncrement(&NiRefObject_ms_uiObjects);
         summon->unk10 = 0;
         summon->vtbl = CombatMagicCasterSummon_vftable;  // final vtable
     }
-    return (CombatObject*)(summon);  // src: GUESS (low)
+};
+}
+}  // namespace made
+
+// sub_14083bc90  name: BSTDerivedCreator<CombatMagicCasterSummon,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
+CombatObject* BSTDerivedCreator::CreateImpl_CombatMagicCasterSummon() {
+    SKD_FN(14083bc90);
+    return (CombatObject*)new made::CombatMagicCasterSummon;
 }
 
 // sub_14083bd30  name: BSTDerivedCreator<CombatMagicCasterSummon,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
@@ -8757,19 +8893,26 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatMagicCasterSummon(unsig
     return this;  // src: GUESS (low)
 }
 
-// sub_14083cb00  name: BSTDerivedCreator<CombatMagicCasterStagger,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
-// sub_14083cb00: lazy-init MM, allocate 0x20-byte object, set vtables, bump refcount global
-CombatObject* BSTDerivedCreator::CreateImpl_CombatMagicCasterStagger() {
-    SKD_FN(14083cb00);
-    CombatObject* obj = (CombatObject*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (low)
-    if (obj) {
+namespace made {
+namespace {
+struct CombatMagicCasterStagger : NewObject<0x20> {
+    __forceinline CombatMagicCasterStagger() {
+        CombatObject* obj = (CombatObject*)this;
         obj->_refCount = 0;
         (*(void**)obj) = NiRefObject_vftable;
         _InterlockedIncrement(&NiRefObject_ms_uiObjects);
         ((Struct_1404dfe60_alloc*)obj)->unk10 = 0;
         (*(void**)obj) = CombatMagicCasterStagger_vftable;
     }
-    return obj;  // src: GUESS (low)
+};
+}
+}  // namespace made
+
+// sub_14083cb00  name: BSTDerivedCreator<CombatMagicCasterStagger,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
+// sub_14083cb00: lazy-init MM, allocate 0x20-byte object, set vtables, bump refcount global
+CombatObject* BSTDerivedCreator::CreateImpl_CombatMagicCasterStagger() {
+    SKD_FN(14083cb00);
+    return (CombatObject*)new made::CombatMagicCasterStagger;
 }
 
 // sub_14083cc20  name: BSTDerivedCreator<CombatMagicCasterStagger,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
@@ -8783,19 +8926,26 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatMagicCasterStagger(unsi
     return this;  // src: GUESS (low)
 }
 
-// sub_14083ef30  name: BSTDerivedCreator<CombatMagicCasterDisarm,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
-// sub_14083ef30: lazy-init MM, allocate 0x20-byte object, set NiRefObject then CombatMagicCasterDisarm vtable.
-CombatObject* BSTDerivedCreator::CreateImpl_CombatMagicCasterDisarm() {
-    SKD_FN(14083ef30);
-    CombatObject* creator = (CombatObject*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium) allocated object
-    if (creator) {
+namespace made {
+namespace {
+struct CombatMagicCasterDisarm : NewObject<0x20> {
+    __forceinline CombatMagicCasterDisarm() {
+        CombatObject* creator = (CombatObject*)this;
         creator->_refCount = 0;
         (*(void**)creator) = NiRefObject_vftable;
         _InterlockedIncrement(&(*(volatile long*)&NiRefObject_ms_uiObjects));
         ((Struct_14083ef30_creator*)creator)->unk10 = 0;
         (*(void**)creator) = CombatMagicCasterDisarm_vftable;
     }
-    return creator;  // src: GUESS (low)
+};
+}
+}  // namespace made
+
+// sub_14083ef30  name: BSTDerivedCreator<CombatMagicCasterDisarm,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
+// sub_14083ef30: lazy-init MM, allocate 0x20-byte object, set NiRefObject then CombatMagicCasterDisarm vtable.
+CombatObject* BSTDerivedCreator::CreateImpl_CombatMagicCasterDisarm() {
+    SKD_FN(14083ef30);
+    return (CombatObject*)new made::CombatMagicCasterDisarm;
 }
 
 // sub_14083f040  name: BSTDerivedCreator<CombatMagicCasterDisarm,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
@@ -8808,19 +8958,25 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatMagicCasterDisarm(unsig
     return this;  // src: GUESS (low)
 }
 
-// sub_1408414b0  name: BSTDerivedCreator<CombatMagicCasterCloak,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
-CombatObject* BSTDerivedCreator::CreateImpl_CombatMagicCasterCloak() {
-    SKD_FN(1408414b0);
-    Struct_1408414b0_cloak* cloak = (Struct_1408414b0_cloak*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium)
-    if (cloak) {
+namespace made {
+namespace {
+struct CombatMagicCasterCloak : NewObject<0x20> {
+    __forceinline CombatMagicCasterCloak() {
+        Struct_1408414b0_cloak* cloak = (Struct_1408414b0_cloak*)this;
         cloak->_refCount = 0;
-        // first vtable store, then refcount++ on the NiRefObject base
         cloak->vtbl = NiRefObject_vftable;
         _InterlockedIncrement(&NiRefObject_ms_uiObjects);
         cloak->inventoryItem = 0;
         cloak->vtbl = CombatMagicCasterCloak_vftable;
     }
-    return (CombatObject*)(cloak);  // src: GUESS (low)
+};
+}
+}  // namespace made
+
+// sub_1408414b0  name: BSTDerivedCreator<CombatMagicCasterCloak,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
+CombatObject* BSTDerivedCreator::CreateImpl_CombatMagicCasterCloak() {
+    SKD_FN(1408414b0);
+    return (CombatObject*)new made::CombatMagicCasterCloak;
 }
 
 // sub_140841720  name: BSTDerivedCreator<CombatMagicCasterCloak,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
@@ -8834,18 +8990,25 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatMagicCasterCloak(unsign
     return this;  // src: GUESS (low)
 }
 
-// sub_140843770  name: BSTDerivedCreator<CombatMagicCasterLight,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
-CombatObject* BSTDerivedCreator::CreateImpl_CombatMagicCasterLight() {
-    SKD_FN(140843770);
-    Struct_140830bd0_obj* obj = (Struct_140830bd0_obj*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium) new object from MM allocation
-    if (obj) {
+namespace made {
+namespace {
+struct CombatMagicCasterLight : NewObject<0x20> {
+    __forceinline CombatMagicCasterLight() {
+        Struct_140830bd0_obj* obj = (Struct_140830bd0_obj*)this;
         obj->unk08 = 0;
         obj->vtbl = NiRefObject_vftable;
         _InterlockedIncrement(&NiRefObject_ms_uiObjects);
         obj->unk10 = 0;
         obj->vtbl = CombatMagicCasterLight_vftable;
     }
-    return (CombatObject*)(obj);  // src: GUESS (low)
+};
+}
+}  // namespace made
+
+// sub_140843770  name: BSTDerivedCreator<CombatMagicCasterLight,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
+CombatObject* BSTDerivedCreator::CreateImpl_CombatMagicCasterLight() {
+    SKD_FN(140843770);
+    return (CombatObject*)new made::CombatMagicCasterLight;
 }
 
 // sub_140843850  name: BSTDerivedCreator<CombatMagicCasterLight,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
@@ -8858,18 +9021,25 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatMagicCasterLight(unsign
     return this;  // src: GUESS (low)
 }
 
-// sub_140845860  name: BSTDerivedCreator<CombatMagicCasterInvisibility,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
-CombatObject* BSTDerivedCreator::CreateImpl_CombatMagicCasterInvisibility() {
-    SKD_FN(140845860);
-    Struct_140830bd0_obj* instance = (Struct_140830bd0_obj*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium)
-    if (instance) {
+namespace made {
+namespace {
+struct CombatMagicCasterInvisibility : NewObject<0x20> {
+    __forceinline CombatMagicCasterInvisibility() {
+        Struct_140830bd0_obj* instance = (Struct_140830bd0_obj*)this;
         instance->unk08 = 0;
         instance->vtbl = NiRefObject_vftable;
         _InterlockedIncrement(&NiRefObject_ms_uiObjects);
         instance->unk10 = 0;
         instance->vtbl = CombatMagicCasterInvisibility_vftable;
     }
-    return (CombatObject*)(instance);  // src: GUESS (low)
+};
+}
+}  // namespace made
+
+// sub_140845860  name: BSTDerivedCreator<CombatMagicCasterInvisibility,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
+CombatObject* BSTDerivedCreator::CreateImpl_CombatMagicCasterInvisibility() {
+    SKD_FN(140845860);
+    return (CombatObject*)new made::CombatMagicCasterInvisibility;
 }
 
 // sub_140845970  name: BSTDerivedCreator<CombatMagicCasterInvisibility,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
@@ -8884,21 +9054,25 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatMagicCasterInvisibility
     return this;  // src: GUESS (low)
 }
 
-// sub_140847bf0  name: BSTDerivedCreator<CombatMagicCasterBoundItem,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
-CombatObject* BSTDerivedCreator::CreateImpl_CombatMagicCasterBoundItem() {
-    SKD_FN(140847bf0);
-    Struct_140830bd0_obj* obj;  // src: GUESS (medium) (freshly allocated 0x20-byte item)
-    // Run the one-time memory manager init unless the guard is already set (2).
-    obj = (Struct_140830bd0_obj*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (low)
-    if (obj) {
+namespace made {
+namespace {
+struct CombatMagicCasterBoundItem : NewObject<0x20> {
+    __forceinline CombatMagicCasterBoundItem() {
+        Struct_140830bd0_obj* obj = (Struct_140830bd0_obj*)this;
         obj->unk08 = 0;
-        // First vtable is the base-class one; it is replaced below by the final one.
         obj->vtbl = NiRefObject_vftable;
         _InterlockedIncrement(&NiRefObject_ms_uiObjects);
         obj->unk10 = 0;
         obj->vtbl = CombatMagicCasterBoundItem_vftable;
     }
-    return (CombatObject*)(obj);  // src: GUESS (low)
+};
+}
+}  // namespace made
+
+// sub_140847bf0  name: BSTDerivedCreator<CombatMagicCasterBoundItem,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
+CombatObject* BSTDerivedCreator::CreateImpl_CombatMagicCasterBoundItem() {
+    SKD_FN(140847bf0);
+    return (CombatObject*)new made::CombatMagicCasterBoundItem;
 }
 
 // sub_140847ce0  name: BSTDerivedCreator<CombatMagicCasterBoundItem,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
@@ -8912,19 +9086,26 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatMagicCasterBoundItem(un
     return this;  // src: GUESS (low)
 }
 
-// sub_140849870  name: BSTDerivedCreator<CombatMagicCasterArmor,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
-// sub_140849870: lazy-init MM alloc of 0x20-byte CombatMagicCasterArmor (NiRefObject base), bump global refcount.
-CombatObject* BSTDerivedCreator::CreateImpl_CombatMagicCasterArmor() {
-    SKD_FN(140849870);
-    Struct_140830bd0_obj* armor = (Struct_140830bd0_obj*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium)
-    if (armor) {
+namespace made {
+namespace {
+struct CombatMagicCasterArmor : NewObject<0x20> {
+    __forceinline CombatMagicCasterArmor() {
+        Struct_140830bd0_obj* armor = (Struct_140830bd0_obj*)this;
         armor->unk08 = 0;
         armor->vtbl = NiRefObject_vftable;  // vtable store
         _InterlockedIncrement((volatile long*)&(*(int*)&NiRefObject_ms_uiObjects));  // global refcount bump
         armor->unk10 = 0;
         armor->vtbl = CombatMagicCasterArmor_vftable;  // second vtable store, same slot
     }
-    return (CombatObject*)(armor);  // src: GUESS (low)
+};
+}
+}  // namespace made
+
+// sub_140849870  name: BSTDerivedCreator<CombatMagicCasterArmor,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
+// sub_140849870: lazy-init MM alloc of 0x20-byte CombatMagicCasterArmor (NiRefObject base), bump global refcount.
+CombatObject* BSTDerivedCreator::CreateImpl_CombatMagicCasterArmor() {
+    SKD_FN(140849870);
+    return (CombatObject*)new made::CombatMagicCasterArmor;
 }
 
 // sub_140849910  name: BSTDerivedCreator<CombatMagicCasterArmor,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
@@ -8936,19 +9117,25 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatMagicCasterArmor(unsign
     return this;  // src: GUESS (low)
 }
 
-// sub_14084a0f0  name: BSTDerivedCreator<CombatMagicCasterTargetEffect,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
-CombatObject* BSTDerivedCreator::CreateImpl_CombatMagicCasterTargetEffect() {
-    SKD_FN(14084a0f0);
-    Struct_140830bd0_obj* obj;  // src: GUESS (medium) newly allocated object returned to caller
-    obj = (Struct_140830bd0_obj*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (low)
-    if (obj) {
+namespace made {
+namespace {
+struct CombatMagicCasterTargetEffect : NewObject<0x20> {
+    __forceinline CombatMagicCasterTargetEffect() {
+        Struct_140830bd0_obj* obj = (Struct_140830bd0_obj*)this;
         obj->unk08 = 0;
         obj->vtbl = NiRefObject_vftable;
         _InterlockedIncrement((volatile long*)&(*(int*)&NiRefObject_ms_uiObjects));
         obj->unk10 = 0;
         obj->vtbl = CombatMagicCasterTargetEffect_vftable;
     }
-    return (CombatObject*)(obj);  // src: GUESS (low)
+};
+}
+}  // namespace made
+
+// sub_14084a0f0  name: BSTDerivedCreator<CombatMagicCasterTargetEffect,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
+CombatObject* BSTDerivedCreator::CreateImpl_CombatMagicCasterTargetEffect() {
+    SKD_FN(14084a0f0);
+    return (CombatObject*)new made::CombatMagicCasterTargetEffect;
 }
 
 // sub_14084a190  name: BSTDerivedCreator<CombatMagicCasterTargetEffect,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
@@ -9067,20 +9254,25 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatTargetSelectorStandard(
     return this;  // src: GUESS (low)
 }
 
-// sub_140862df0  name: BSTDerivedCreator<CombatTargetSelectorFixed,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
-CombatObject* BSTDerivedCreator::CreateImpl_CombatTargetSelectorFixed() {
-    SKD_FN(140862df0);
-    // allocate from MemoryManager (MemoryManager::GetThreadScrapHeap)
-    CombatTargetSelectorFixed* selector = (CombatTargetSelectorFixed*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium)
-    if (selector) {
-        // construct: zero the fields, set the base vtable, bump the ref count
+namespace made {
+namespace {
+struct CombatTargetSelectorFixed : NewObject<0x28> {
+    __forceinline CombatTargetSelectorFixed() {
+        ::CombatTargetSelectorFixed* selector = (::CombatTargetSelectorFixed*)this;
         selector->_refCount = 0;
         *(void**)selector = NiRefObject_vftable;
         _InterlockedIncrement(&NiRefObject_ms_uiObjects);
         selector->target = 0;
         *(void**)selector = CombatTargetSelectorFixed_vftable;
     }
-    return selector;  // src: GUESS (low)
+};
+}
+}  // namespace made
+
+// sub_140862df0  name: BSTDerivedCreator<CombatTargetSelectorFixed,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
+CombatObject* BSTDerivedCreator::CreateImpl_CombatTargetSelectorFixed() {
+    SKD_FN(140862df0);
+    return (CombatObject*)new made::CombatTargetSelectorFixed;
 }
 
 // sub_140862e90  name: BSTDerivedCreator<CombatTargetSelectorFixed,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
@@ -9094,31 +9286,37 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatTargetSelectorFixed(uns
     return this;  // src: GUESS (low)
 }
 
+namespace made {
+namespace {
+struct CombatThreat : NewObject<0x68> {
+    __forceinline CombatThreat() {
+        Struct_1408633b0_threat* threat = (Struct_1408633b0_threat*)this;
+        threat->vtbl = NiRefObject_vftable;
+        threat->refCount = 0;
+        _InterlockedIncrement(&NiRefObject_ms_uiObjects);
+        threat->unk10 = 0;
+        threat->vtbl = CombatThreat_vftable;
+        threat->unk18 = 0;
+        threat->unk20 = 0;
+        threat->unk28 = 0;
+        threat->unk30 = 0;
+        threat->unk40 = 0xFF7FFFFF;
+        threat->unk44 = 0;
+        threat->unk48 = 0;
+        threat->unk50 = 0;
+        threat->pointX = NiPoint3_ZERO;
+        threat->pointY = g_HighProcessData_ctor_float;
+        threat->pointZ = g_HighProcessData_ctor_float_2;
+        threat->unk64 = 0xFF7FFFFF;
+    }
+};
+}
+}  // namespace made
+
 // sub_1408633b0  name: BSTDerivedCreator<CombatThreat,CombatObject>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<CombatObject>; the name our header has for it from CommonLib; LE: Create)
 CombatObject* BSTDerivedCreator::CreateImpl_CombatThreat() {
     SKD_FN(1408633b0);
-    Struct_1408633b0_threat* threat;  // src: GUESS (medium)
-    threat = (Struct_1408633b0_threat*)MemoryManager::Instance().Allocate(0x68ULL, 0u, false);  // src: GUESS (low)
-    if (!threat)
-        return 0;
-    threat->vtbl = NiRefObject_vftable;
-    threat->refCount = 0;
-    _InterlockedIncrement(&NiRefObject_ms_uiObjects);
-    threat->unk10 = 0;
-    threat->vtbl = CombatThreat_vftable;
-    threat->unk18 = 0;
-    threat->unk20 = 0;
-    threat->unk28 = 0;
-    threat->unk30 = 0;
-    threat->unk40 = 0xFF7FFFFF;
-    threat->unk44 = 0;
-    threat->unk48 = 0;
-    threat->unk50 = 0;
-    threat->pointX = NiPoint3_ZERO;
-    threat->pointY = g_HighProcessData_ctor_float;
-    threat->pointZ = g_HighProcessData_ctor_float_2;
-    threat->unk64 = 0xFF7FFFFF;
-    return (CombatObject*)(threat);  // src: GUESS (low)
+    return (CombatObject*)new made::CombatThreat;
 }
 
 // sub_1408634a0  name: BSTDerivedCreator<CombatThreat,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
@@ -10072,14 +10270,13 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementMessageJump(unsigned 
     return this;
 }
 
-// sub_14121b540  name: BSTDerivedCreator<MovementPostUpdateArbiter,MovementArbiter>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<MovementArbiter>; the name our header has for it from CommonLib; LE: Create)
-// Allocates and initializes a MovementPostUpdateArbiter (0x60 bytes); returns it or null.
-MovementArbiter* BSTDerivedCreator::CreateImpl_MovementPostUpdateArbiter() {
-    SKD_FN(14121b540);
-    MovementPostUpdateArbiter* alloc = (MovementPostUpdateArbiter*)MemoryManager::Instance().Allocate(0x60, 0, 0);  // src: GUESS (medium)
-    MovementPostUpdateArbiter* arbiter = alloc;  // src: GUESS (medium)
-    if (alloc) {
-        alloc->MovementArbiter::Construct();  // src: GUESS (low)
+MADE_BY(MovementArbiter, 0x60, 1412207f0);
+namespace made {
+namespace {
+struct MovementPostUpdateArbiter : MovementArbiter {
+    __forceinline MovementPostUpdateArbiter() {
+        ::MovementPostUpdateArbiter* alloc = (::MovementPostUpdateArbiter*)this;
+        ::MovementPostUpdateArbiter* arbiter = alloc;
         (*(void**)arbiter) = MovementPostUpdateArbiter_vftable;  // vtable
         *(void**)&static_cast<IMovementQueryDeltas&>(*arbiter) = MovementPostUpdateArbiter_vftable_IMovementQueryDeltas;
         arbiter->stateMovementRotationX = NiPoint3_ZERO;
@@ -10104,9 +10301,16 @@ MovementArbiter* BSTDerivedCreator::CreateImpl_MovementPostUpdateArbiter() {
         arbiter->stateRotationSpeedY = g_HighProcessData_ctor_float;
         arbiter->stateRotationSpeedZ = g_HighProcessData_ctor_float_2;
         arbiter->registerInterface = 0;
-        return arbiter;  // src: GUESS (low)
     }
-    return alloc;  // src: GUESS (low)
+};
+}
+}  // namespace made
+
+// sub_14121b540  name: BSTDerivedCreator<MovementPostUpdateArbiter,MovementArbiter>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<MovementArbiter>; the name our header has for it from CommonLib; LE: Create)
+// Allocates and initializes a MovementPostUpdateArbiter (0x60 bytes); returns it or null.
+MovementArbiter* BSTDerivedCreator::CreateImpl_MovementPostUpdateArbiter() {
+    SKD_FN(14121b540);
+    return (MovementArbiter*)new made::MovementPostUpdateArbiter;
 }
 
 // sub_14121b6e0  name: BSTDerivedCreator<MovementPostUpdateArbiter,MovementArbiter>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<MovementPostUpdateArbiter,MovementArbiter>::`scalar deleting destructor', vtable sim 0.73)
@@ -10205,19 +10409,17 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementHandlerAgentTranslati
     return this;  // src: GUESS (low)
 }
 
-// sub_141221c80  name: BSTDerivedCreator<MovementTweenerAgentFixedDelta,MovementAgent>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<MovementAgent>; the name our header has for it from CommonLib; LE: Create)
-// Allocates and initialises a MovementTweenerAgentFixedDelta (0xB0 bytes) via the MM singleton.
-MovementAgent* BSTDerivedCreator::CreateImpl_MovementTweenerAgentFixedDelta() {
-    SKD_FN(141221c80);
-    // one-time MM init gate; 2 means initialised
-    MovementTweenerAgentFixedDelta* agent = (MovementTweenerAgentFixedDelta*)MemoryManager::Instance().Allocate(0xB0, 0, 0);  // src: GUESS (medium)
-    if (agent) {
-        agent->Construct();  // src: GUESS (low)
+namespace made {
+namespace {
+struct MovementTweenerAgentFixedDelta : MovementTweenerAgent {
+    char more[0x78];
+
+    __forceinline MovementTweenerAgentFixedDelta() {
+        ::MovementTweenerAgentFixedDelta* agent = (::MovementTweenerAgentFixedDelta*)this;
         *(void**)agent = MovementTweenerAgentFixedDelta_vftable;
         ((Struct_1407a39d0_agent*)agent)->unk18 = MovementTweenerAgentFixedDelta_vftable_IMovementTweenerAgent;
         *(void**)&static_cast<IMovementSetCorrectionData&>(*agent) = MovementTweenerAgentFixedDelta_vftable_IMovementSetCorrectionData;
         *(unsigned int*)&agent->currentTime = 0;
-        // 0x3F800000 is the bit pattern of 1.0f, stored as two packed floats
         *(unsigned long long*)&agent->rotationXX = 0x3F800000ULL;
         *(unsigned long long*)&agent->rotationXZ = 0;
         *(unsigned long long*)&agent->rotationYY = 0x3F800000ULL;
@@ -10245,7 +10447,15 @@ MovementAgent* BSTDerivedCreator::CreateImpl_MovementTweenerAgentFixedDelta() {
         *(unsigned int*)&agent->endTime = 0;
         agent->registerInterface = 0;
     }
-    return (MovementAgent*)(agent);  // src: GUESS (low)
+};
+}
+}  // namespace made
+
+// sub_141221c80  name: BSTDerivedCreator<MovementTweenerAgentFixedDelta,MovementAgent>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<MovementAgent>; the name our header has for it from CommonLib; LE: Create)
+// Allocates and initialises a MovementTweenerAgentFixedDelta (0xB0 bytes) via the MM singleton.
+MovementAgent* BSTDerivedCreator::CreateImpl_MovementTweenerAgentFixedDelta() {
+    SKD_FN(141221c80);
+    return (MovementAgent*)new made::MovementTweenerAgentFixedDelta;
 }
 
 // sub_141221e70  name: BSTDerivedCreator<MovementTweenerAgentFixedDelta,MovementAgent>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<MovementTweenerAgentFixedDelta,MovementAgent>::`scalar deleting destructor', vtable sim 0.73)
@@ -10446,7 +10656,6 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementAgentPathFollowerVirt
     return this;  // src: GUESS (low)
 }
 
-MADE_BY(MovementHandlerAgent, 0x20, 141223f10);
 namespace made {
 namespace {
 struct MovementHandlerAgentAngleController : MovementHandlerAgent {
@@ -10634,24 +10843,28 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementHandlerAgentStrafing(
     return this;  // src: GUESS (low)
 }
 
-// sub_14122cd20  name: BSTDerivedCreator<MovementHandlerAgentLargeDeltaIdle,MovementAgent>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<MovementAgent>; the name our header has for it from CommonLib; LE: Create)
-// sub_14122cd20: allocate and construct MovementHandlerAgentLargeDeltaIdle (0x30 bytes); returns nullptr on alloc failure.
-void** BSTDerivedCreator::CreateImpl_MovementHandlerAgentLargeDeltaIdle() {
-    SKD_FN(14122cd20);
-    try {
-        void** rawMem = (void**)MemoryManager::Instance().Allocate(0x30, 0, false);  // src: GUESS (medium) raw allocation from MemoryManager
-        Struct_14122cd20_handler* handler = (Struct_14122cd20_handler*)rawMem;  // src: GUESS (medium) object being constructed
-        if (!rawMem)
-            return nullptr;
-        ((MovementHandlerAgent*)rawMem)->Construct();
+namespace made {
+namespace {
+struct MovementHandlerAgentLargeDeltaIdle : MovementHandlerAgent {
+    char more[0x10];
+
+    __forceinline MovementHandlerAgentLargeDeltaIdle() {
+        void** rawMem = (void**)this;
+        Struct_14122cd20_handler* handler = (Struct_14122cd20_handler*)rawMem;
         *(void**)handler = MovementHandlerAgentLargeDeltaIdle_vftable;
         handler->movementHandlerAgentLargeDeltaIdleVtbl = MovementHandlerAgentLargeDeltaIdle_vftable_IMovementHandlerAgent;
         handler->movementControllerNPC = nullptr;
         handler->hasTriggeredIdle = 0;
-        return (void**)handler;  // src: GUESS (low)
-    } catch (...) {
-        throw;
     }
+};
+}
+}  // namespace made
+
+// sub_14122cd20  name: BSTDerivedCreator<MovementHandlerAgentLargeDeltaIdle,MovementAgent>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<MovementAgent>; the name our header has for it from CommonLib; LE: Create)
+// sub_14122cd20: allocate and construct MovementHandlerAgentLargeDeltaIdle (0x30 bytes); returns nullptr on alloc failure.
+void** BSTDerivedCreator::CreateImpl_MovementHandlerAgentLargeDeltaIdle() {
+    SKD_FN(14122cd20);
+    return (void**)new made::MovementHandlerAgentLargeDeltaIdle;
 }
 
 // sub_14122cdd0  name: BSTDerivedCreator<MovementHandlerAgentLargeDeltaIdle,MovementAgent>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<MovementAgent>; the LE vtable of the class has the same number of slots and this function there; 51 of 51 other sourced functions in this slot have the name)

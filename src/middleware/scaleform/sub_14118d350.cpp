@@ -1,7 +1,7 @@
 // name: GPrimitiveBufferD3D1x::CopyIndexedVertices  // src: GUESS (confidence: medium) (copies three vertices for each triangle by their indices, with a quick way for 4, 8 and 12 bytes)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Gather-copy of 3 indexed elements per row (stride 4/8/12 specialised, else memcpy), sub_14118d350.
-#include "types/Struct_14118b320.h"
+#include "types/GPrimitiveDeviceD3D1x.h"
 
 namespace {
 // Struct_14118d350_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -14,7 +14,7 @@ static_assert(sizeof(Struct_14118d350_a2) == 0x10, "Struct_14118d350_a2 layout")
 extern "C" void* crt_memcpy(void*, const void*, unsigned long long);  // 1415a97ec
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" unsigned __int64 sub_14118d350(Struct_14118b320* self /* src: GUESS (medium) */, Struct_14118d350_a2* object /* src: GUESS (low) */, int baseVertex /* src: GUESS (medium) */, int vertexSize /* src: GUESS (medium) */, int startIndex /* src: GUESS (medium) */, unsigned int indexCount /* src: GUESS (medium) */) {
+extern "C" unsigned __int64 sub_14118d350(GPrimitiveDeviceD3D1x* self /* src: GUESS (medium) */, Struct_14118d350_a2* object /* src: GUESS (low) */, int baseVertex /* src: GUESS (medium) */, int vertexSize /* src: GUESS (medium) */, int startIndex /* src: GUESS (medium) */, unsigned int indexCount /* src: GUESS (medium) */) {
     unsigned __int64 result;
     char* cursor = (char*)object;
     long long size = vertexSize;

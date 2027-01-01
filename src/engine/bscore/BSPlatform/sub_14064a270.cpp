@@ -1,6 +1,6 @@
 // name: BSFileWatcher::AllocateWatchSlot  // src: GUESS (confidence: low) (scans 0x80-byte slots for free handle -1, registers named callback, notifies sink on failure)
 // Scan a 0x80-byte slot table for a free handle, register a callback thunk, and notify the sink (result 4 on failure).
-#include "types/Struct_140648d70.h"
+#include "types/ContentUpdater.h"
 #include <windows.h>
 #include <intrin.h>
 #include <stdint.h>
@@ -23,7 +23,7 @@ extern "C" void BSPlatform_ClearUserContentEntries(void* p, char b);  // 14064ad
 extern "C" long long FileStreamRequests_Start(void* name, void* functor);  // 1405fe750
 extern "C" void std_Xbad_function_call();  // 1415a6bb3
 
-extern "C" unsigned int sub_14064a270(Struct_140648d70* self, unsigned long long a2) {
+extern "C" unsigned int sub_14064a270(ContentUpdater* self, unsigned long long a2) {
     unsigned int slotCount = self->entryCount;  // src: GUESS (medium)
     unsigned int slotIndex = 0;  // src: GUESS (high)
     if (slotCount) {

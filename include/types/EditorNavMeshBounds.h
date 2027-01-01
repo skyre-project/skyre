@@ -7,7 +7,7 @@
 #include "skd.h"
 
 struct EditorNavMeshBounds {
-    SKD_METHOD char* Construct_1411ed1d0();             // sub_1411ed1d0
+    __declspec(noinline) char* Construct_1411ed1d0();             // sub_1411ed1d0
     SKD_METHOD unsigned int MakeConvex(void* ctx__p);   // sub_1411ed4c0
     SKD_METHOD unsigned int Simplify();                 // sub_1411ed5d0
     SKD_METHOD void VertCollapse(void* old__p, void* replacement__p); // sub_1411ee4b0

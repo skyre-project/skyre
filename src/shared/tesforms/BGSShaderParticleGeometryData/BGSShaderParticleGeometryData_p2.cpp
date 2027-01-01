@@ -10,17 +10,13 @@ extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 // sub_1402a0a20: if (*a1) { ed0(a1); a1->+0x10 = 0; } ca0(a1+0x10); return f30(a1);
 void BGSShaderParticleGeometryData::Destruct_1402a0a20() {
     SKD_FN(1402a0a20);
-    try {
-        // vtable slot set: run the teardown helper and clear formFlags before the second helper
-        if ((*(BGSShaderParticleGeometryData_vtbl**)(this))) {
-            BSTArrayHeapAllocator_Deallocate(this);
-            this->formFlags = 0;
-            BSTArrayBase_dtor_e0ca0(&this->formFlags);
-        } else {
-            BSTArrayBase_dtor_e0ca0(&this->formFlags);
-        }
-        BSTArrayHeapAllocator_dtor(this);
-    } catch (...) {
-        throw;
+    // vtable slot set: run the teardown helper and clear formFlags before the second helper
+    if ((*(BGSShaderParticleGeometryData_vtbl**)(this))) {
+        BSTArrayHeapAllocator_Deallocate(this);
+        this->formFlags = 0;
+        BSTArrayBase_dtor_e0ca0(&this->formFlags);
+    } else {
+        BSTArrayBase_dtor_e0ca0(&this->formFlags);
     }
+    BSTArrayHeapAllocator_dtor(this);
 }

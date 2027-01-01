@@ -8,24 +8,20 @@ extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor();  // 140ce0f30
 
-extern "C" void sub_1417916d0() {
-  try {
+extern "C" void sub_1417916d0() throw(...) {
     char* p = (char*)g_pArrayElem;
     if (p) {
-      unsigned int n = g_MissingContent_CancelAndClear_BSTArrayBase;
-      if (n) {
-        do {
-          FreeBlockAndNull((void**)(p + 0x18));
-          FreeBlockAndNull((void**)p);
-          p += 0x30;
-        } while (--n);
-      }
-      BSTArrayHeapAllocator_Deallocate((void**)&g_pArrayElem);
-      g_MissingContent_CancelAndClear_BSTArrayBase = 0;
+  unsigned int n = g_MissingContent_CancelAndClear_BSTArrayBase;
+  if (n) {
+    do {
+      FreeBlockAndNull((void**)(p + 0x18));
+      FreeBlockAndNull((void**)p);
+      p += 0x30;
+    } while (--n);
+  }
+  BSTArrayHeapAllocator_Deallocate((void**)&g_pArrayElem);
+  g_MissingContent_CancelAndClear_BSTArrayBase = 0;
     }
     BSTArrayBase_dtor_e0ca0();
     BSTArrayHeapAllocator_dtor();
-  } catch (...) {
-    throw;
-  }
 }

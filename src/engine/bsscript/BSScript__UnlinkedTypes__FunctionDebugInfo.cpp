@@ -16,17 +16,13 @@ extern "C" void BSFixedString_Release(void* str);
 void BSScript__UnlinkedTypes__FunctionDebugInfo::Destruct_1414a8490() {
     SKD_FN(1414a8490);
     BSScript__UnlinkedTypes__FunctionDebugInfo* self /* src: GUESS (medium) */ = this;
-    try {
-        // Release the scrap array only when the pointer at +0x28 is set, then clear the count at +0x38.
-        if (self->unk28) {
-            BSScrapArrayAllocator_Deallocate(&self->instructionLineNumberA);
-            self->unk38 = 0;
-        }
-        BSTArrayBase_dtor_e0ca0(&self->unk38);
-        BSFixedString_Release(&self->functionName);
-        BSFixedString_Release(&self->stateName);
-        BSFixedString_Release(&self->objectName);
-    } catch (...) {
-        throw;
+    // Release the scrap array only when the pointer at +0x28 is set, then clear the count at +0x38.
+    if (self->unk28) {
+        BSScrapArrayAllocator_Deallocate(&self->instructionLineNumberA);
+        self->unk38 = 0;
     }
+    BSTArrayBase_dtor_e0ca0(&self->unk38);
+    BSFixedString_Release(&self->functionName);
+    BSFixedString_Release(&self->stateName);
+    BSFixedString_Release(&self->objectName);
 }

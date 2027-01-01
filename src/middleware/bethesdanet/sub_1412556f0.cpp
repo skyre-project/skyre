@@ -25,31 +25,27 @@ static_assert(sizeof(Struct_1412556f0_a2) == 0x40, "Struct_1412556f0_a2 layout")
 
 extern "C" long long BSPlatform_BSBethesdaPlatform_QuerySubscribed_be2b0(void* rcx, void* rdx);  // 1412be2b0
 
-extern "C" long long sub_1412556f0(Struct_1412556f0_a1* self /* src: GUESS (medium) */, Struct_1412556f0_a2* object /* src: GUESS (low) */) {
-    try {
-        long long subscribed = -1;
-        // (fix 2026-10-27 split-local: retail v9 @rsp+0x28 .. 0x40 bytes incl. v10 @+0x38 as ONE object)
-        alignas(16) unsigned char buf[0x40];
-        volatile long long& copy = *reinterpret_cast<volatile long long*>(buf + 0x38);
-        if (*(char*)&self->isEnabled) {
-            void* unkC8 = self->platform;
-            if (unkC8) {
-                copy = 0;
-                void* obj = object->callback;
-                if (obj) {
-                    copy = (*(long long (**)(void*, void*))(*(char**)obj + 0))(obj, buf);
-                    unkC8 = self->platform;
-                }
-                subscribed = BSPlatform_BSBethesdaPlatform_QuerySubscribed_be2b0(unkC8, buf);
+extern "C" long long sub_1412556f0(Struct_1412556f0_a1* self /* src: GUESS (medium) */, Struct_1412556f0_a2* object /* src: GUESS (low) */) throw(...) {
+    long long subscribed = -1;
+    // (fix 2026-10-27 split-local: retail v9 @rsp+0x28 .. 0x40 bytes incl. v10 @+0x38 as ONE object)
+    alignas(16) unsigned char buf[0x40];
+    volatile long long& copy = *reinterpret_cast<volatile long long*>(buf + 0x38);
+    if (*(char*)&self->isEnabled) {
+        void* unkC8 = self->platform;
+        if (unkC8) {
+            copy = 0;
+            void* obj = object->callback;
+            if (obj) {
+                copy = (*(long long (**)(void*, void*))(*(char**)obj + 0))(obj, buf);
+                unkC8 = self->platform;
             }
+            subscribed = BSPlatform_BSBethesdaPlatform_QuerySubscribed_be2b0(unkC8, buf);
         }
-        void* unk38 = object->callback;
-        if (unk38) {
-            (*(void (**)(void*, bool))(*(char**)unk38 + 0x20))(unk38, unk38 != object);
-            object->callback = 0;
-        }
-        return subscribed;
-    } catch (...) {
-        throw;
     }
+    void* unk38 = object->callback;
+    if (unk38) {
+        (*(void (**)(void*, bool))(*(char**)unk38 + 0x20))(unk38, unk38 != object);
+        object->callback = 0;
+    }
+    return subscribed;
 }

@@ -10,13 +10,9 @@ static_assert(sizeof(Struct_141026de0_objectSlot) == 0x8, "Struct_141026de0_obje
 }
 
 extern "C" void sub_141026de0(Struct_141026de0_objectSlot* objectSlot /* src: GUESS (medium) */) noexcept {
-    try {
-        void* obj = objectSlot->unk00;  // src: GUESS (medium)
-        if (obj) {
-            (*(void (**)(void*))(*(char**)obj + 0x10))(obj);
-            objectSlot->unk00 = 0;
-        }
-    } catch (...) {
-        throw;
+    void* obj = objectSlot->unk00;  // src: GUESS (medium)
+    if (obj) {
+        (*(void (**)(void*))(*(char**)obj + 0x10))(obj);
+        objectSlot->unk00 = 0;
     }
 }

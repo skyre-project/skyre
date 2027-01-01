@@ -48,7 +48,7 @@
 #include "types/Struct_14153df60.h"
 #include "types/BSImagespaceShader.h"
 #include "types/Struct_14100f6e0.h"
-#include "types/Struct_14101e4e0.h"
+#include "types/TemporalAAPass.h"
 #include "types/Struct_141537460.h"
 #include "types/RenderViewState.h"
 #include "types/BSSpinLockState.h"
@@ -1749,7 +1749,7 @@ void BSGraphics::DispatchVolumetricLightingCompute(void* ppTarget__p, Struct_141
 // with a Newton-refined reciprocal), sign terms and a few globals. Also latches 1/W, 1/H and the
 // snapped scales into a1 (+0x1c/+0x20/+0x24/+0x28). Returns the pointer at 0x1433d3d28.
 // static
-RenderViewState* BSGraphics::ComputeJitterConstants(Struct_14101e4e0* self /* src: GUESS (low) */, void* out__p, int mode /* src: GUESS (medium) */, float jitterX /* src: GUESS (medium) */, float jitterY /* src: GUESS (medium) */) {
+RenderViewState* BSGraphics::ComputeJitterConstants(TemporalAAPass* self /* src: GUESS (low) */, void* out__p, int mode /* src: GUESS (medium) */, float jitterX /* src: GUESS (medium) */, float jitterY /* src: GUESS (medium) */) {
     SKD_FN(1415455c0);
     __m128* out /* src: GUESS (medium) */ = (__m128*)out__p;
     float one = 1.0f;  // src: GUESS (high)

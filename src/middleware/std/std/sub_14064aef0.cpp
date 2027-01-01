@@ -1,6 +1,6 @@
 // name: std::_Func_impl_no_alloc::_Do_call_14064aef0  // src: EXE (RTTI: vtable slot 2 of std::_Func_impl_no_alloc<>)
 // sub_14064aef0: conditional counter decrement / scratch-buffer dispatch, then optional flush via sub_1406496c0.
-#include "types/Struct_140648d70.h"
+#include "types/ContentUpdater.h"
 #include <windows.h>
 
 namespace {
@@ -23,7 +23,7 @@ static_assert(sizeof(Struct_14064aef0_a1) == 0x10, "Struct_14064aef0_a1 layout")
 
 extern "C" void* BSPlatform_BSUserContent_ctor_84ba0(void* buf, void* a);  // 140584ba0
 extern "C" void BSPlatform_AddUserContentEntry(void* a, void* b);  // 14064a830
-extern "C" void BSPlatform_InvokeCompletionCallback(Struct_140648d70* a, int b);  // 1406496c0
+extern "C" void BSPlatform_InvokeCompletionCallback(ContentUpdater* a, int b);  // 1406496c0
 
 namespace {
 struct Scratch {
@@ -41,7 +41,7 @@ extern "C" void __fastcall sub_14064aef0(Struct_14064aef0_a1* self /* src: GUESS
     } else {
         --((Struct_14064aef0_unk08*)self->request)->expectedCount;
     }
-    Struct_140648d70* unk08 = (Struct_140648d70*)self->request;
+    ContentUpdater* unk08 = (ContentUpdater*)self->request;
     if ((int)unk08->entryCount == (int)unk08->detailRequestCount)
         BSPlatform_InvokeCompletionCallback(unk08, 0);
 }

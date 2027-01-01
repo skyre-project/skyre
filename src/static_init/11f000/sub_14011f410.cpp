@@ -53,42 +53,38 @@ extern "C" void     BSString_Set_0d710(void*, void*, long long);  // 14010d710
 
 struct Functor { void* vtbl; void* owner; };
 
-extern "C" void* sub_14011f410(long long* arrayRoot /* src: GUESS (medium) */, Struct_14011f410_param_2* sourceList /* src: GUESS (medium) */) {
+extern "C" void* sub_14011f410(long long* arrayRoot /* src: GUESS (medium) */, Struct_14011f410_param_2* sourceList /* src: GUESS (medium) */) throw(...) {
     Struct_14011f410_self* self = (Struct_14011f410_self*)arrayRoot;
-    try {
-        BSTArrayHeapAllocator_ctor(arrayRoot);
-        BSTArrayBase_ctor((char*)&self->count);
+    BSTArrayHeapAllocator_ctor(arrayRoot);
+    BSTArrayBase_ctor((char*)&self->count);
 
-        Functor f;
-        f.vtbl = &BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        f.owner = arrayRoot;
-        BSTArrayBase_InitialReserve((char*)&self->count, &f, sourceList->count, 0x28);
+    Functor f;
+    f.vtbl = &BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+    f.owner = arrayRoot;
+    BSTArrayBase_InitialReserve((char*)&self->count, &f, sourceList->count, 0x28);
 
-        unsigned count = sourceList->count;
-        if (count != 0) {
-            long long* src = (long long*)*(long long*)sourceList;
-            long long* end = src + (unsigned long long)count * 5;
-            for (; src != end; src += 5) {
-                f.vtbl = &BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-                f.owner = arrayRoot;
-                unsigned idx = BSTArrayBase_AddUninitialized((char*)&self->count, &f, self->capacity, 0x28);
-                f.vtbl = &BSTArrayBase_IAllocatorFunctor_vftable;
-                if (idx != 0xffffffff) {
-                    Struct_14011f410_dst* dst = (Struct_14011f410_dst*)((char*)*arrayRoot + (unsigned long long)idx * 0x28);
-                    dst->unk00 = 0;
-                    dst->unk08 = 0;
-                    void* s1 = (src[0] != 0) ? (void*)src[0] : (void*)&str_Empty_19;
-                    BSString_Set_0d710(dst, s1, 0);
-                    dst->unk10 = src[2];
-                    dst->unk18 = 0;
-                    dst->unk20 = 0;
-                    void* s2 = (src[3] != 0) ? (void*)src[3] : (void*)&str_Empty_19;
-                    BSString_Set_0d710((char*)&dst->unk18, s2, 0);
-                }
+    unsigned count = sourceList->count;
+    if (count != 0) {
+        long long* src = (long long*)*(long long*)sourceList;
+        long long* end = src + (unsigned long long)count * 5;
+        for (; src != end; src += 5) {
+            f.vtbl = &BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+            f.owner = arrayRoot;
+            unsigned idx = BSTArrayBase_AddUninitialized((char*)&self->count, &f, self->capacity, 0x28);
+            f.vtbl = &BSTArrayBase_IAllocatorFunctor_vftable;
+            if (idx != 0xffffffff) {
+                Struct_14011f410_dst* dst = (Struct_14011f410_dst*)((char*)*arrayRoot + (unsigned long long)idx * 0x28);
+                dst->unk00 = 0;
+                dst->unk08 = 0;
+                void* s1 = (src[0] != 0) ? (void*)src[0] : (void*)&str_Empty_19;
+                BSString_Set_0d710(dst, s1, 0);
+                dst->unk10 = src[2];
+                dst->unk18 = 0;
+                dst->unk20 = 0;
+                void* s2 = (src[3] != 0) ? (void*)src[3] : (void*)&str_Empty_19;
+                BSString_Set_0d710((char*)&dst->unk18, s2, 0);
             }
         }
-    } catch (...) {
-        throw;
     }
     return arrayRoot;
 }

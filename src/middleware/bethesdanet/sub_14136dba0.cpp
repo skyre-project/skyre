@@ -14,24 +14,20 @@ extern "C" void* DAT_143356370;
 extern "C" unsigned long long DAT_1420da488;
 
 // locals: src: GUESS (confidence: low) (named from their use)
-extern "C" void sub_14136dba0(char* object /* src: GUESS (low) */, const void* mid /* src: GUESS (medium) */, const char* idRef /* src: GUESS (low) */) {
+extern "C" void sub_14136dba0(char* object /* src: GUESS (low) */, const void* mid /* src: GUESS (medium) */, const char* idRef /* src: GUESS (low) */) throw(...) {
     unsigned long long textStorage[230];
-    try {
-        if (idRef[8]) {
-            JsonWriter_BeginMember(object);
-            JsonWriter_WriteKey(object, mid);
-            long long* numberText = (long long*)JsonText_FromUInt64(textStorage, *(const unsigned long long*)idRef);
-            long long numberChars = numberText[0];
-            if (numberText[2] == numberText[0])
-                numberChars = (long long)(numberText + 4);
-            FixedString_Append_8b8d0((Buf*)object, (const char*)numberChars);
-            if (textStorage[0] && g_bnet_ModDetails_dtor_pItem) {
-                void* fn = g_bnet_ModDetails_dtor_ptr;
-                if (fn)
-                    ((void (*)(unsigned long long))fn)(textStorage[0]);
-            }
+    if (idRef[8]) {
+        JsonWriter_BeginMember(object);
+        JsonWriter_WriteKey(object, mid);
+        long long* numberText = (long long*)JsonText_FromUInt64(textStorage, *(const unsigned long long*)idRef);
+        long long numberChars = numberText[0];
+        if (numberText[2] == numberText[0])
+            numberChars = (long long)(numberText + 4);
+        FixedString_Append_8b8d0((Buf*)object, (const char*)numberChars);
+        if (textStorage[0] && g_bnet_ModDetails_dtor_pItem) {
+            void* fn = g_bnet_ModDetails_dtor_ptr;
+            if (fn)
+                ((void (*)(unsigned long long))fn)(textStorage[0]);
         }
-    } catch (...) {
-        throw;
     }
 }

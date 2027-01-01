@@ -6,7 +6,7 @@
 // status 6 = exported). Does nothing when a1 is NULL.
 #include "types/GMemoryHeap.h"
 #include "types/Struct_140d70d40.h"
-#include "types/Struct_140cfe3d0.h"
+#include "types/GStringDH.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
 
@@ -248,8 +248,8 @@ extern "C" void sub_140dfa640(Opaque_140dfa640_log* log /* src: GUESS (high) */,
                             GString_AppendString_fdd30(list, ", ", -1);
                         Struct_140dfa640_ent* ent = (Struct_140dfa640_ent*)&((Struct_140dfa640_holder_el*)(*holder))[idx];
                         unsigned long long closeQuote[2], s2[2], s3[2];
-                        Struct_140cfe3d0* openQuote = (Struct_140cfe3d0*)GString_ctor_fc860(s3, "\"");
-                        Struct_140cfe3d0* nameText = (Struct_140cfe3d0*)Scaleform_String_add(openQuote, s2, &ent->name);
+                        GStringDH* openQuote = (GStringDH*)GString_ctor_fc860(s3, "\"");
+                        GStringDH* nameText = (GStringDH*)Scaleform_String_add(openQuote, s2, &ent->name);
                         void* quotedName = Scaleform_String_plus(nameText, closeQuote, "\"");
                         GString_add(list, quotedName);
                         relNode(closeQuote[0]);

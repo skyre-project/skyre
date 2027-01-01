@@ -1,6 +1,6 @@
 // name: ReleaseGlobalSharedNode  // src: GUESS (confidence: low) (clears global DAT_143204868 after releasing its child and refcounted object at +0x10)
 // sub_140558420: release the global shared node (drop child, release refcounted object, clear global).
-#include "types/Struct_140152b50.h"
+#include "types/BSResourceEntry.h"
 #include "types/NiRefObject.h"
 #include <windows.h>
 #include <intrin.h>
@@ -22,7 +22,7 @@ extern "C" char* DAT_143204868;
 extern "C" void sub_140558420(void) {
     Struct_140558420_node* node = (Struct_140558420_node*)g_ShakeData_ctor_ptr;  // src: GUESS (medium) global shared node
     if (node) {
-        Struct_140152b50* child = (Struct_140152b50*)node->modelEntry;  // src: GUESS (medium) child pointer at +0x8
+        BSResourceEntry* child = (BSResourceEntry*)node->modelEntry;  // src: GUESS (medium) child pointer at +0x8
         if (child) {
             node->modelEntry = 0;
             BSModelDB_ReleaseEntry(child);

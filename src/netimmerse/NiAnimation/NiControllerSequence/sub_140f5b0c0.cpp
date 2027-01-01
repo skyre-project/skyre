@@ -11,10 +11,6 @@ static_assert(sizeof(Struct_140f5b0c0_objRef) == 0x8, "Struct_140f5b0c0_objRef l
 
 extern "C" void crt_NiFree(const char* a);  // 140eaca30
 
-extern "C" void sub_140f5b0c0(Struct_140f5b0c0_objRef* objRef /* src: GUESS (low) */) {
-    try {
-        crt_NiFree((char*)objRef->buffer);
-    } catch (...) {
-        throw;
-    }
+extern "C" void sub_140f5b0c0(Struct_140f5b0c0_objRef* objRef /* src: GUESS (low) */) throw(...) {
+    crt_NiFree((char*)objRef->buffer);
 }

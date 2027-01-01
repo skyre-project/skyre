@@ -59,24 +59,20 @@ TESAnimGroup* TESAnimGroup::DeletingDtor(unsigned int deleteFlags /* src: GUESS 
 // sub_1403b07c0: ctor for NiRefObject-derived TESAnimGroup-like object; sets vtables, zero/default fields, calls sub_1403b1da0, returns this.
 TESAnimGroup* TESAnimGroup::Construct_1403b07c0(unsigned int animGroupId /* src: GUESS (medium) */) {
     SKD_FN(1403b07c0);
-    try {
-        (*(void**)this) = NiRefObject_vftable;
-        this->_refCount = 0;
-        _InterlockedIncrement(&(*(long*)&NiRefObject_ms_uiObjects));
-        (*(void**)this) = TESAnimGroup_vftable;
-        *(void**)&this->speed.x = 0;
-        *(void**)&this->speed.z = 0;
-        this->times = 0;
-        this->decal = 0;
-        this->speed.x = NiPoint3_ZERO;
-        this->speed.y = g_HighProcessData_ctor_float;
-        this->speed.z = g_HighProcessData_ctor_float_2;
-        this->parentName = 0;
-        sub_1403b1da0(this, animGroupId);
-        this->sounds = 0;
-        this->soundCount = 0;
-        return this;
-    } catch (...) {
-        throw;
-    }
+    (*(void**)this) = NiRefObject_vftable;
+    this->_refCount = 0;
+    _InterlockedIncrement(&(*(long*)&NiRefObject_ms_uiObjects));
+    (*(void**)this) = TESAnimGroup_vftable;
+    *(void**)&this->speed.x = 0;
+    *(void**)&this->speed.z = 0;
+    this->times = 0;
+    this->decal = 0;
+    this->speed.x = NiPoint3_ZERO;
+    this->speed.y = g_HighProcessData_ctor_float;
+    this->speed.z = g_HighProcessData_ctor_float_2;
+    this->parentName = 0;
+    sub_1403b1da0(this, animGroupId);
+    this->sounds = 0;
+    this->soundCount = 0;
+    return this;
 }

@@ -371,30 +371,26 @@ NiPSysMeshEmitter* NiPSysMeshEmitter::Construct() {
     NiPSysMeshEmitter* thisPtr /* src: GUESS (high) */ = this;
     // Struct view is needed: the tail stores are 64-bit / 32-bit writes at 0xA0-0xB0.
     Struct_140fb3780* const self_ = (Struct_140fb3780*)thisPtr;  // src: GUESS (medium)
-    try {
-        NiPSysMeshEmitter* self = thisPtr;  // src: GUESS (high)
-        self->Construct_140fa08a0();
-        (*(void**)(self)) = NiPSysMeshEmitter_vftable;
-        // Inline array sub-objects at 0x70 and 0x88.
-        Struct_140fb3780_arr* arr = (Struct_140fb3780_arr*)&self->geomEmitterArray;  // src: GUESS (low)
-        arr->vtbl = NiTArray_NiPointer_BSTriShape_NiTNewInterface_NiPointer_BSTriShape_vftable;
-        arr->capacity = 1;
-        arr->unk14 = 0x20000;
-        arr->items = sub_140fb4ef0(1);
-        arr->vtbl = NiTObjectArray_NiPointer_BSTriShape_vftable;
-        NiTObjectArray* arr2 = (NiTObjectArray*)&self->skinnedEmitterData;  // src: GUESS (low)
-        *(int*)&arr2->_capacity = 0;
-        *(int*)&arr2->_size = 0x10000;
-        arr2->_data = 0;
-        *(void**)arr2 = NiTObjectArray_NiPointer_NiGeometry_vftable;
-        self_->unkA0 = 0;
-        self_->unkA8 = g_BSCubeMapCamera_SetFace_float;
-        self_->unkAC = g_BSCubeMapCamera_SetFace_float_2;
-        self_->unkB0 = g_BSCubeMapCamera_SetFace_float_3;
-        return thisPtr;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    NiPSysMeshEmitter* self = thisPtr;  // src: GUESS (high)
+    self->Construct_140fa08a0();
+    (*(void**)(self)) = NiPSysMeshEmitter_vftable;
+    // Inline array sub-objects at 0x70 and 0x88.
+    Struct_140fb3780_arr* arr = (Struct_140fb3780_arr*)&self->geomEmitterArray;  // src: GUESS (low)
+    arr->vtbl = NiTArray_NiPointer_BSTriShape_NiTNewInterface_NiPointer_BSTriShape_vftable;
+    arr->capacity = 1;
+    arr->unk14 = 0x20000;
+    arr->items = sub_140fb4ef0(1);
+    arr->vtbl = NiTObjectArray_NiPointer_BSTriShape_vftable;
+    NiTObjectArray* arr2 = (NiTObjectArray*)&self->skinnedEmitterData;  // src: GUESS (low)
+    *(int*)&arr2->_capacity = 0;
+    *(int*)&arr2->_size = 0x10000;
+    arr2->_data = 0;
+    *(void**)arr2 = NiTObjectArray_NiPointer_NiGeometry_vftable;
+    self_->unkA0 = 0;
+    self_->unkA8 = g_BSCubeMapCamera_SetFace_float;
+    self_->unkAC = g_BSCubeMapCamera_SetFace_float_2;
+    self_->unkB0 = g_BSCubeMapCamera_SetFace_float_3;
+    return thisPtr;  // src: GUESS (low)
 }
 
 // sub_140fb3860  name: NiPSysMeshEmitter::ComputeInitialPositionAndVelocity  // src: LE_MAP (?ComputeInitialPositionAndVelocity@NiPSysMeshEmitter@@UAEXAAVNiPoint3@@0@Z, LE matcher vttail_head candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)

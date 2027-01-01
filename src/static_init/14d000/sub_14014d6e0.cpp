@@ -39,34 +39,30 @@ extern "C" TESDataHandler* DAT_14219ded8;
 extern "C" void* sub_14014d6e0(unsigned formId /* src: GUESS (low) */, void* file /* src: GUESS (medium) */, void* effectName /* src: GUESS (low) */, unsigned param_4,
                                unsigned param_5, unsigned param_6, int param_7, unsigned param_8,
                                unsigned param_9, unsigned param_10, unsigned param_11,
-                               unsigned param_12, unsigned param_13) {
+                               unsigned param_12, unsigned param_13) throw(...) {
     void* obj = 0;
     if (TESForm_GetFormByNumericID(formId) == 0) {
-        try {
-            void* mem = MMAlloc(0x198);
-            Struct_14014d6e0_p* p = (Struct_14014d6e0_p*)(mem ? (char*)EffectSetting_ctor(mem) : 0);
+        void* mem = MMAlloc(0x198);
+        Struct_14014d6e0_p* p = (Struct_14014d6e0_p*)(mem ? (char*)EffectSetting_ctor(mem) : 0);
 
-            void** vt = (void**)p->unk00;
-            ((void (*)(void*, unsigned, int))vt[0x1c0 / 8])(p, formId, 1);
-            ((void (*)(void*, void*))vt[0x198 / 8])(p, file);
+        void** vt = (void**)p->unk00;
+        ((void (*)(void*, unsigned, int))vt[0x1c0 / 8])(p, formId, 1);
+        ((void (*)(void*, void*))vt[0x198 / 8])(p, file);
 
-            p->unk68 = param_9;
-            EffectSetting_SetEffectName(p, effectName);
-            p->unk6C = param_5;
-            p->unkC4 = param_6;
-            p->unkE0 = param_7;
-            if (param_7 == -1) param_8 = 0;
-            p->unkBC = param_8;
-            p->unk78 = param_4;
-            p->unk7C = param_10;
-            p->unkC0 = param_11;
-            p->unkD8 = param_12;
-            p->unkDC = param_13;
-            g_pTESDataHandler->AddFormToDataHandler((BGSExplosion*)p);
-            obj = p;
-        } catch (...) {
-            throw;
-        }
+        p->unk68 = param_9;
+        EffectSetting_SetEffectName(p, effectName);
+        p->unk6C = param_5;
+        p->unkC4 = param_6;
+        p->unkE0 = param_7;
+        if (param_7 == -1) param_8 = 0;
+        p->unkBC = param_8;
+        p->unk78 = param_4;
+        p->unk7C = param_10;
+        p->unkC0 = param_11;
+        p->unkD8 = param_12;
+        p->unkDC = param_13;
+        g_pTESDataHandler->AddFormToDataHandler((BGSExplosion*)p);
+        obj = p;
     }
     return obj;
 }

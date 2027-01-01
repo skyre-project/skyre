@@ -1,6 +1,7 @@
 // BGSProcedureUseMagic: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedureUseMagic.h
 #include "types/BGSAIWorldLocationRefRadius.h"
+#include "types/BGSProcessContext.h"
 #include "types/BSRandom.h"
 #include "types/IAIWorldLocation.h"
 #include "types/BGSAIWorldLocationPointRadius.h"
@@ -11,7 +12,7 @@
 #include "types/BGSVisitProceduresInitActorLocation.h"
 #include "types/Actor.h"
 #include <stdint.h>
-#include "types/Struct_14044bcd0.h"
+#include "types/BGSPackageDataList.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -70,7 +71,7 @@ struct Struct_14048edf0_rec {
 };
 static_assert(sizeof(Struct_14048edf0_rec) == 0x60, "Struct_14048edf0_rec layout");
 }
-extern "C" void* BGSProcedureBase_ParameterArray_GetParam(char* a, unsigned b, Struct_14044bcd0* c);  // 14045c380
+extern "C" void* BGSProcedureBase_ParameterArray_GetParam(char* a, unsigned b, BGSPackageDataList* c);  // 14045c380
 extern "C" void* GetSharedRandomGenerator();  // 1401ea850
 extern "C" void BGSProcessContext_SetNodeFailed(char* a);  // 140496600
 extern "C" unsigned BSRandom_UnsignedInt(unsigned* rng, unsigned n);  // 140ce44e0
@@ -98,7 +99,7 @@ long long BGSProcedureUseMagic::InitExecState(long long** arContext /* name src:
             rec->unk38 = 0;
             rec->unk58 = 0;
             rec->unk14 = 2;
-            Struct_14044bcd0* lookupKey = (Struct_14044bcd0*)((*arContext)[2]);  // src: GUESS (low) key passed to both lookups
+            BGSPackageDataList* lookupKey = (BGSPackageDataList*)((*arContext)[2]);  // src: GUESS (low) key passed to both lookups
             Struct_14048edf0_statA* statA = (Struct_14048edf0_statA*)BGSProcedureBase_ParameterArray_GetParam((char*)&this->parameters, 8, lookupKey);  // src: GUESS (low) first lookup result
             Struct_14048edf0_statA* statB = (Struct_14048edf0_statA*)BGSProcedureBase_ParameterArray_GetParam((char*)&this->parameters, 9, lookupKey);  // src: GUESS (low) second lookup result
             int hiVal = statA->countBound;  // src: GUESS (low) upper bound candidate
@@ -116,7 +117,7 @@ long long BGSProcedureUseMagic::InitExecState(long long** arContext /* name src:
             if (rolled < 1)
                 rolled = 1;
             rec->rolled = rolled;
-            this->AllocateLocation((Struct_1404696e0*)arContext, 0, (s64*)&rec->proc);  // BGSProcedureBase::ReleaseAndRecreate
+            this->AllocateLocation((BGSProcessContext*)arContext, 0, (s64*)&rec->proc);  // BGSProcedureBase::ReleaseAndRecreate
             IAIWorldLocation* proc2 = (IAIWorldLocation*)rec->proc;  // src: GUESS (low) re-read dispatch object [retyped proc2 -> BGSAIWorldLocationPointRadius: GUESS (confidence: medium), read off the code]
             if (!proc2) {
                 BGSProcessContext_SetNodeFailed((char*)arContext);

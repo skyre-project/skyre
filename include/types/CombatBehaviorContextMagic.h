@@ -1,4 +1,4 @@
-// CombatBehaviorContextMagic -- the class owns functions of the original (names from its link map / debug information); its members are not known yet.
+// CombatBehaviorContextMagic -- the class owns functions of the original (names from its link map / debug information); its members are known in part (below).
 // Declares the methods of src/game/ai/combat/CombatBehaviorContextMagic.cpp;
 // keep it in step with the class file.
 #pragma once
@@ -23,4 +23,11 @@ struct CombatBehaviorContextMagic {
     SKD_METHOD float CalcDualCastMagicChance();         // sub_1408b4c40
     SKD_METHOD bool CheckDualCastCost();                // sub_1408b4dd0
     SKD_METHOD void SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */); // sub_1408b4f40
+
+    // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
+    void* magicCaster;                        // 00  // src: FO4_PDB (confidence: medium) (CombatBehaviorContextMagic::pMagicCaster)
+    void* magic;                              // 08  // src: FO4_PDB (confidence: medium) (CombatBehaviorContextMagic::pMagic)
+    void* combatMagicCaster;                  // 10  src: GUESS (medium)
+    void* aimController;                      // 18  src: GUESS (medium)
 };
+static_assert(offsetof(CombatBehaviorContextMagic, aimController) == 0x18, "CombatBehaviorContextMagic layout");

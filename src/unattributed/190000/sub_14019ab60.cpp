@@ -10,15 +10,11 @@ struct Struct_14019ab60_self {
 static_assert(sizeof(Struct_14019ab60_self) == 0x10, "Struct_14019ab60_self layout");
 }
 // sub_14019ab60 -- sub_140199a40(self+8, sub_14019cf60, true, passthroughTag) with -2 EH state + nop after call.
-extern "C" void EmptyFunction_9cf60(void*, void*);  // 14019cf60
-extern "C" void BSTHashMap_VisitAndClear(void* self, void* fn, bool flag, unsigned long long ignoredKey);  // 140199a40
+extern "C" void EmptyFunction_9cf60(void*, void*) throw(...);  // 14019cf60
+extern "C" void BSTHashMap_VisitAndClear(void* self, void* fn, bool flag, unsigned long long ignoredKey) throw(...);  // 140199a40
 
-extern "C" void sub_14019ab60(Struct_14019ab60_self* self, u64 unusedArg1 /* src: GUESS (low) */, u64 unusedArg2 /* src: GUESS (low) */, u64 passthroughTag /* src: GUESS (medium) */) {
+extern "C" void sub_14019ab60(Struct_14019ab60_self* self, u64 unusedArg1 /* src: GUESS (low) */, u64 unusedArg2 /* src: GUESS (low) */, u64 passthroughTag /* src: GUESS (medium) */) noexcept {
     (void)unusedArg1;
     (void)unusedArg2;
-    try {
-        BSTHashMap_VisitAndClear(&self->map, (void*)EmptyFunction_9cf60, true, passthroughTag);
-    } catch (...) {
-        throw;
-    }
+    BSTHashMap_VisitAndClear(&self->map, (void*)EmptyFunction_9cf60, true, passthroughTag);
 }

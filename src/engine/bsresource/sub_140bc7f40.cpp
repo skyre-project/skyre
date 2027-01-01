@@ -5,7 +5,7 @@
 // CAS, spin-lock the stripe, pop nodes via the next link at node+0x18 and hand
 // each to sub_140bc87e0(queue, node, idx)) so entries queued while draining
 // the first pass are also picked up.
-#include "types/BSResourceCacheEntry.h"
+#include "types/BSResourceEntry.h"
 #include <intrin.h>
 #include "skd_ints.h"
 
@@ -26,7 +26,6 @@ struct Struct_140bc7f40_queue_el {
     unsigned char tail[0x8];           // 10  src: GUESS (medium)
 };
 }
-struct BSResourceCacheEntry;
 
 namespace {
 // Struct_140bc7f40_first: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -39,7 +38,7 @@ static_assert(sizeof(Struct_140bc7f40_first) == 0x20, "Struct_140bc7f40_first la
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
 extern "C" char DrainStripedWorkQueue(void* queue);  // 140bc7e30
-extern "C" long long BSResource_EntryDB_RemoveEntry_c87e0(void* queue, BSResourceCacheEntry* node, int idx);  // 140bc87e0
+extern "C" long long BSResource_EntryDB_RemoveEntry_c87e0(void* queue, BSResourceEntry* node, int idx);  // 140bc87e0
 
 extern "C" char sub_140bc7f40(char* self /* src: GUESS (medium) queue owner */, char flag /* src: GUESS (medium) nonzero selects two-pass drain */) {
     char* queue = self + 0xd0;  // src: GUESS (high) embedded queue at this+0xd0
@@ -56,7 +55,7 @@ extern "C" char sub_140bc7f40(char* self /* src: GUESS (medium) queue owner */, 
             idx = *stripeIdx;
         } while (idx != (unsigned)_InterlockedCompareExchange((volatile long*)stripeIdx, (idx - 1) & 1, idx));
 
-        BSResourceCacheEntry* node = 0;  // src: GUESS (high) popped entry
+        BSResourceEntry* node = 0;  // src: GUESS (high) popped entry
         s64* head = (s64*)&((Struct_140bc7f40_queue_el*)((Struct_140bc7f40_queue_h*)queue)->lanes)[idx].head[0];  // src: GUESS (medium) stripe list head
         for (;;) {
             // spin-lock the stripe
@@ -65,7 +64,7 @@ extern "C" char sub_140bc7f40(char* self /* src: GUESS (medium) queue owner */, 
             _mm_mfence();
             Struct_140bc7f40_first* first = (Struct_140bc7f40_first*)(*head);  // src: GUESS (medium) first node in the stripe
             if (first) {
-                node = (BSResourceCacheEntry*)first;
+                node = (BSResourceEntry*)first;
                 *head = first->next;
                 popped = 1;
                 first->next = 0;

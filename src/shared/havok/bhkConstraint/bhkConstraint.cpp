@@ -23,7 +23,7 @@
 #include "types/BSStream.h"
 #include "types/hkpConstraintInstance.h"
 #include "mem_tag_ref_rwlock_spin_guards.h"
-#include "types/Struct_140aaf000.h"
+#include "types/hkOstream.h"
 #include "global_names.h"  // global names
 #include "types/NiCloningProcess.h"
 #include "skd_ints.h"
@@ -169,7 +169,7 @@ extern "C" void* DAT_14325a898;
 extern "C" char DAT_141a861a0[];
 extern "C" char DAT_141a86140[];
 extern "C" void hkOstream_hkOstream_FromMemory(char* self, char* buf, unsigned int n, bool f);  // 140aaed20
-extern "C" void* hkOstream_write_char_const(Struct_140aaf000* self, const char* a2);
+extern "C" void* hkOstream_write_char_const(hkOstream* self, const char* a2);
 extern "C" void hkOstream_dtor_aeed0(void** self);  // 140aaeed0
 extern "C" void* bhkWorld_GetFixedhkpRigidBody(bhkSerializable* self);  // 14104b6d0
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long idx);
@@ -427,7 +427,7 @@ unsigned int bhkConstraint::ProcessEntityB(bhkWorld* world /* src: GUESS (medium
                     void* logStr[3];  // src: GUESS (medium)
                     char logBuf[0x200];  // src: GUESS (medium)
                     hkOstream_hkOstream_FromMemory((char*)logStr, logBuf, 0x200u, true);
-                    hkOstream_write_char_const((Struct_140aaf000*)logStr, str_AConstraintIsBeingAddedToTheWorldBeforeIts);
+                    hkOstream_write_char_const((hkOstream*)logStr, str_AConstraintIsBeingAddedToTheWorldBeforeIts);
                     ((HavokError*)hkSingleton_hkError_s_instance)->message(1, 0x234f24fcu, logBuf, str_EBuildagentWorkF683c548f9575350Scripts_copy2, 0x2ee);
                     hkOstream_dtor_aeed0(logStr);
                     owner->ForceAdd(world);  // class: GUESS (confidence: medium) (read, not recorded)

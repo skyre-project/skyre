@@ -111,22 +111,18 @@ BSNonUniformScaleExtraData* BSNonUniformScaleExtraData::Create() {
 BSNonUniformScaleExtraData* BSNonUniformScaleExtraData::Create_141004e60() {
     SKD_FN(141004e60);
     BSNonUniformScaleExtraData* ret;  // src: GUESS (medium) (returned object, or null on allocation failure)
-    try {
-        // One-time init of the MemoryManager instance before first allocation.
-        BSNonUniformScaleExtraData* scaleExtra = (BSNonUniformScaleExtraData*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium) (BSNonUniformScaleExtraData instance)
-        ret = scaleExtra;
-        if (scaleExtra) {
-            scaleExtra->Construct_140ef9a70();
-            *(void**)scaleExtra = BSNonUniformScaleExtraData_vftable;
-            scaleExtra->scale.x = g_Explosion_TestExplosionUnderWater_float;
-            scaleExtra->scale.y = g_Explosion_TestExplosionUnderWater_float_2;
-            scaleExtra->scale.z = g_Explosion_TestExplosionUnderWater_float_3;
-            ((void* (*)(NiExtraData* a, void* name))NiExtraData_SetName)(scaleExtra, BSNonUniformScaleExtraData_TagS);
-        } else {
-            ret = 0;
-        }
-    } catch (...) {
-        throw;
+    // One-time init of the MemoryManager instance before first allocation.
+    BSNonUniformScaleExtraData* scaleExtra = (BSNonUniformScaleExtraData*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium) (BSNonUniformScaleExtraData instance)
+    ret = scaleExtra;
+    if (scaleExtra) {
+        scaleExtra->Construct_140ef9a70();
+        *(void**)scaleExtra = BSNonUniformScaleExtraData_vftable;
+        scaleExtra->scale.x = g_Explosion_TestExplosionUnderWater_float;
+        scaleExtra->scale.y = g_Explosion_TestExplosionUnderWater_float_2;
+        scaleExtra->scale.z = g_Explosion_TestExplosionUnderWater_float_3;
+        ((void* (*)(NiExtraData* a, void* name))NiExtraData_SetName)(scaleExtra, BSNonUniformScaleExtraData_TagS);
+    } else {
+        ret = 0;
     }
     ((void* (*)(NiExtraData* a, void* name))NiExtraData_SetName)(ret, g_EmptyFS);  // src: GUESS (low)
     return ret;  // src: GUESS (low)

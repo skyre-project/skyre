@@ -1,6 +1,7 @@
 // TrespassPackage: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TrespassPackage.h
 #include "types/BGSSaveFormBuffer.h"
+#include "types/PackageTarget.h"
 #include "types/TESPackage.h"
 #include "types/TrespassPackage.h"
 #include "types/TESObjectREFR.h"
@@ -77,7 +78,7 @@ TrespassPackage* TrespassPackage::Construct_1407c2e60(TESObjectREFR* owner /* sr
     {
         // Scoped target sub-object, released when the block ends
         Guard10 targetLoc;  // src: GUESS (medium)
-        this->SetPackageTarget((Struct_1404a5840*)targetLoc.d);
+        this->SetPackageTarget((PackageTarget*)targetLoc.d);
         this->procedureType = 0x12;
         PackageTarget_SetTargType((char*)this->packTarg, 0);
         PackageTarget_SetTargReference((char*)this->packTarg, owner);

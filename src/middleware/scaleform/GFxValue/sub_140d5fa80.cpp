@@ -1,6 +1,7 @@
 // name: GFx_SpriteCreateGradient  // src: SCALEFORM_SDK (the callees / constants / strings it shares with a function of a neighbour's object 0.278, 2 matched callees agree; declared void GFx_SpriteCreateGradient(GASFnCall const &,GFxFillStyle *))
 // sub_140d5fa80: Scaleform GAS DrawingAPI beginGradientFill handler
 #include "types/GASEnvironment.h"
+#include "types/GASGlobalContext.h"
 #include "types/Struct_140d57e90.h"
 #include "types/GASFnCall.h"
 #include "types/GMemoryHeap.h"
@@ -158,7 +159,7 @@ extern "C" void sub_140d5fa80(GASFnCall* call /* src: GUESS (low) */, char* fill
                             GASEnvironment* ctx = call->Env;
                             char valBuf[32];
                             valBuf[0] = 0;
-                            char* env_f0 = (char*)(Struct_140d67b60**)&ctx->StringContext_pContext;
+                            char* env_f0 = (char*)(GASGlobalContext**)&ctx->StringContext_pContext;
 
                             long long matObj = GASValue_ToObject(GASFnCall_Arg(call, 4), (long long*)ctx);
                             long long matObj20 = matObj + 0x20;

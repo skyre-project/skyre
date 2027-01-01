@@ -12,12 +12,8 @@ static_assert(sizeof(Struct_14011a3d0_a1) == 0x18, "Struct_14011a3d0_a1 layout")
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 
-extern "C" char* sub_14011a3d0(Struct_14011a3d0_a1* heapArray /* src: GUESS (medium) */) {
-  try {
+extern "C" char* sub_14011a3d0(Struct_14011a3d0_a1* heapArray /* src: GUESS (medium) */) throw(...) {
     BSTArrayHeapAllocator_ctor((char*)heapArray);
     BSTArrayBase_ctor((char*)&heapArray->count);
-  } catch (...) {
-    throw;
-  }
   return (char*)heapArray;
 }

@@ -4,9 +4,9 @@
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
-extern "C" void* sub_14136ad20(void** self /* src: GUESS (medium) */) {
+extern "C" void* sub_14136ad20(void** self /* src: GUESS (medium) */) throw(...) {
     void* result = 0;
-    try {
+    {
         if (self) {
             void* v = self[0];
             if (v) {
@@ -26,7 +26,5 @@ extern "C" void* sub_14136ad20(void** self /* src: GUESS (medium) */) {
             }
         }
         return result;
-    } catch (...) {
-        throw;
     }
 }

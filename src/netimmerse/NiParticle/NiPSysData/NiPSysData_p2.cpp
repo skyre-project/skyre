@@ -145,14 +145,10 @@ long long NiPSysData::CopyMembers(NiPSysData* pkDest /* name src: FO4_PDB */, Ni
 // sub_140fab300  name: NiPSysData::Replace  // src: FO4_PDB (?Replace@NiPSysData@@QEAAXPEAVNiParticleInfo@@@Z, matched within its source file (tools: small pool), confidence: medium: score 11.8, gap 11.8)
 void NiPSysData::Replace(NiParticleInfo* newInfo /* src: GUESS (medium) */) {
     SKD_FN(140fab300);
-    try {
-        // Old particle info is released through the memory manager after the swap-in is prepared.
-        NiParticleInfo* oldInfo = this->particleInfo;  // src: GUESS (high)
-        MemoryManager::Instance().Deallocate(oldInfo, false);
-        this->particleInfo = newInfo;
-    } catch (...) {
-        throw;
-    }
+    // Old particle info is released through the memory manager after the swap-in is prepared.
+    NiParticleInfo* oldInfo = this->particleInfo;  // src: GUESS (high)
+    MemoryManager::Instance().Deallocate(oldInfo, false);
+    this->particleInfo = newInfo;
 }
 
 // sub_140fab380  name: NiPSysData::ReplaceRotationSpeeds  // src: FO4_PDB (NiPSysData::ReplaceRotationSpeeds, Diaphora partial match (Local affinity, ratio 0.752), agrees with candidate rank 1)

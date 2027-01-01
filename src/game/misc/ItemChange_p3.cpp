@@ -5,7 +5,7 @@
 #include "types/InventoryEntryData.h"
 #include "types/BaseExtraList.h"
 #include "mem_tag_handle_ref_spin_guard.h"
-#include "types/Struct_140228200.h"
+#include "types/_nested.h"
 #include "types/BGSSaveGameBuffer.h"
 namespace {
 // Struct_14022a2c0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -128,10 +128,10 @@ void ItemChange::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */) {
     buf->WriteTag3((unsigned long long)list->object);
     buf->SaveDataEndian(&list->countDelta, 4);
     unsigned countPos = buf->StartVariableSizedValue();  // src: GUESS (low) stream position of the count field
-    Struct_140228200* node = (Struct_140228200*)list->extraLists;  // src: GUESS (medium) head of the node chain
+    clib::BSSimpleList<ExtraDataList*>* node = (clib::BSSimpleList<ExtraDataList*>*)list->extraLists;  // src: GUESS (medium) head of the node chain
     for (; node; node = node->next) {
-        if (node->extraList) {
-            ExtraDataList_SaveGame(node->extraList, buf);
+        if (node->item) {
+            ExtraDataList_SaveGame(node->item, buf);
             ++written;
         }
     }
@@ -144,13 +144,13 @@ void ItemChange::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */) {
 int ItemChange::GetExtraTotalDefaultCount() {
     SKD_FN(14022af40);
     InventoryEntryData* self = (InventoryEntryData*)this;
-    Struct_140228200* node = (Struct_140228200*)self->extraLists;  // src: GUESS (medium) list head at +8
+    clib::BSSimpleList<ExtraDataList*>* node = (clib::BSSimpleList<ExtraDataList*>*)self->extraLists;  // src: GUESS (medium) list head at +8
     int sum = 0;  // src: GUESS (medium) accumulated value
     for (;;) {
         char* entry;  // src: GUESS (medium) current list entry
         for (;;) {
             if (!node) return sum;
-            entry = (char*)node->extraList;
+            entry = (char*)node->item;
             if (!entry) return sum;
             if (ExtraDataList_IsInventoryStackable(entry, 1)) sum += ExtraDataList_GetCount_648f0(entry);  // IsInventoryStackable check
             node = node->next;
@@ -158,21 +158,21 @@ int ItemChange::GetExtraTotalDefaultCount() {
             break;
         }
         // entry has no owner: unlink it from the list, then free it
-        Struct_140228200* listHead = (Struct_140228200*)self->extraLists;  // src: GUESS (medium) list head
-        Struct_140228200* nextNode = listHead->next;  // src: GUESS (medium) second node
-        Struct_140228200* freeNode = 0;  // src: GUESS (medium) node to release
+        clib::BSSimpleList<ExtraDataList*>* listHead = (clib::BSSimpleList<ExtraDataList*>*)self->extraLists;  // src: GUESS (medium) list head
+        clib::BSSimpleList<ExtraDataList*>* nextNode = listHead->next;  // src: GUESS (medium) second node
+        clib::BSSimpleList<ExtraDataList*>* freeNode = 0;  // src: GUESS (medium) node to release
         bool doFree = false;  // src: GUESS (medium) whether freeNode must be released
-        if (nextNode != 0 || listHead->extraList != 0) {
-            Struct_140228200* cur = listHead;  // src: GUESS (medium) search cursor
-            Struct_140228200* prev = listHead;  // src: GUESS (medium) node before cursor
+        if (nextNode != 0 || listHead->item != 0) {
+            clib::BSSimpleList<ExtraDataList*>* cur = listHead;  // src: GUESS (medium) search cursor
+            clib::BSSimpleList<ExtraDataList*>* prev = listHead;  // src: GUESS (medium) node before cursor
             for (;;) {
-                if ((char*)cur->extraList == entry) {
+                if ((char*)cur->item == entry) {
                     if (cur == listHead) {
                         if (nextNode == 0) {
-                            listHead->extraList = 0;
+                            listHead->item = 0;
                         } else {
                             listHead->next = nextNode->next;
-                            listHead->extraList = nextNode->extraList;
+                            listHead->item = nextNode->item;
                             nextNode->next = 0;
                             freeNode = nextNode;
                             doFree = true;
@@ -193,7 +193,7 @@ int ItemChange::GetExtraTotalDefaultCount() {
         if (doFree) ExtraDataList_dtor_c6f30(freeNode, 1);
         ExtraDataList_dtor_57470(entry);
         operator_delete_sized(entry, 0x20);
-        node = (Struct_140228200*)self->extraLists;
+        node = (clib::BSSimpleList<ExtraDataList*>*)self->extraLists;
         sum = 0;
     }
 }

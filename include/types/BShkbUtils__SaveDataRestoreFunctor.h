@@ -29,7 +29,6 @@ static_assert(sizeof(BShkbUtils__SaveDataRestoreFunctor_vtbl) == 0x38, "BShkbUti
 struct BSSynchronizedClipGenerator;  // classhdr: method type
 struct hkbContext;  // classhdr: method type
 struct hkbStateMachine;  // classhdr: method type
-struct Struct_140c40020;  // classhdr: method type
 struct BShkbUtils__SaveDataRestoreFunctor : public BShkbUtils__GraphInspectionFunctor {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~BShkbUtils__SaveDataRestoreFunctor(); // slot 000
@@ -52,7 +51,7 @@ struct BShkbUtils__SaveDataRestoreFunctor : public BShkbUtils__GraphInspectionFu
     SKD_METHOD char sub_140c40660(char* ctx /* src: GUESS (low) */, char* unusedArg /* src: GUESS (low) */, char* record /* src: GUESS (low) */); // sub_140c40660
     SKD_METHOD bool sub_140c3f5e0(void* context__p, BSSynchronizedClipGenerator* generator /* src: GUESS (high) */); // sub_140c3f5e0
     SKD_METHOD bool sub_140c40020(hkbContext* context, hkbStateMachine* machine); // sub_140c40020
-    SKD_METHOD void SetMachineState(Struct_140c40020* state /* src: GUESS (medium) */, char* key /* src: GUESS (low) */, int flags /* src: GUESS (low) */); // sub_140c40d00
+    SKD_METHOD void SetMachineState(hkbContext* state /* src: GUESS (medium) */, char* key /* src: GUESS (low) */, int flags /* src: GUESS (low) */); // sub_140c40d00
 };
 
 static_assert(sizeof(BShkbUtils__SaveDataRestoreFunctor) == 0x10, "BShkbUtils__SaveDataRestoreFunctor layout");

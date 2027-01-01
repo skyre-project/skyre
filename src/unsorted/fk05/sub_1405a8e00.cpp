@@ -3,7 +3,7 @@
 #include "types/NiRefObject.h"
 #include "types/MarketplaceContent.h"
 #include "types/Struct_140593320.h"
-#include "types/Struct_140575800.h"
+#include "msvc_shared_ptr.h"
 #include <intrin.h>
 #include <stdint.h>
 #include "global_names.h"
@@ -84,11 +84,11 @@ struct TempStr {
 }  // namespace
 
 // locals: src: GUESS (confidence: low) (named from their use)
-extern "C" bool sub_1405a8e00(Struct_140575800* controlBlock /* src: GUESS (low) */, bool isForced /* src: GUESS (low) */) {
-    Struct_140593320* info = controlBlock->response;
+extern "C" bool sub_1405a8e00(msvc::SharedPointer* controlBlock /* src: GUESS (low) */, bool isForced /* src: GUESS (low) */) {
+    Struct_140593320* info = (*(Struct_140593320**)&controlBlock->object);
     int kind = info->resultCode;
     if (kind == 0x4B || kind == 0x31) {
-        NiRefObject* rep = (NiRefObject*)controlBlock->controlBlock;
+        NiRefObject* rep = (NiRefObject*)(*(void**)&controlBlock->count);
         if (rep) {
             if (_InterlockedExchangeAdd((volatile long*)&rep->_refCount, -1) == 1) {
                 ((void (*)(void*))(*(const NiRefObject_vtbl**)rep)->__vecDelDtor)(rep);  // FIX vcall0: retail `mov rax,[p]; call [rax]` = vtable slot 0, was calling the vtable pointer

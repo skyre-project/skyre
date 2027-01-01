@@ -312,22 +312,18 @@ struct TESWeatherObj : TESFormBase {
 // (Rewritten from the au01 draft, which referenced nonexistent dtor_* symbols and inlined the vector ctor.)
 TESWeather* TESWeather::Construct() {
     SKD_FN(140307dc0);
-    try {
-        this->TESForm::Construct();  // TESForm base ctor
-        *(void**)this = vtbl_14182b228;
-        EHVectorConstructorIterator(&this->cloudTextures, 0x10, 0x20, TESTexture1024_ctor, TESTexture_dtor_09c90);  // 0x20 TESTexture1024 cloud layers
-        this->sounds.unk00 = 0;
-        this->sounds.unk08 = 0;
-        clib::BSTArray<TESObjectSTAT*>* skyStaticsArr = &this->skyStatics;  // src: COMMONLIB (TESWeather::skyStatics)
-        BSTArrayHeapAllocator_ctor((char*)skyStaticsArr);  // heap allocator part (+0x00)
-        BSTArrayBase_ctor((char*)&skyStaticsArr->size);  // array base part (+0x10)
-        clib::BGSDirectionalAmbientLightingColors* modelSlot = this->directionalAmbientLightingColors;  // src: COMMONLIB (TESWeather::directionalAmbientLightingColors)
-        for (int i = 0; i < 4; ++i, ++modelSlot)
-            LightingColors_Init((char*)modelSlot);
-        TESModel_ctor(&this->aurora);  // aurora TESModel slot (TESModel::TESModel)
-    } catch (...) {
-        throw;
-    }
+    this->TESForm::Construct();  // TESForm base ctor
+    *(void**)this = vtbl_14182b228;
+    EHVectorConstructorIterator(&this->cloudTextures, 0x10, 0x20, TESTexture1024_ctor, TESTexture_dtor_09c90);  // 0x20 TESTexture1024 cloud layers
+    this->sounds.unk00 = 0;
+    this->sounds.unk08 = 0;
+    clib::BSTArray<TESObjectSTAT*>* skyStaticsArr = &this->skyStatics;  // src: COMMONLIB (TESWeather::skyStatics)
+    BSTArrayHeapAllocator_ctor((char*)skyStaticsArr);  // heap allocator part (+0x00)
+    BSTArrayBase_ctor((char*)&skyStaticsArr->size);  // array base part (+0x10)
+    clib::BGSDirectionalAmbientLightingColors* modelSlot = this->directionalAmbientLightingColors;  // src: COMMONLIB (TESWeather::directionalAmbientLightingColors)
+    for (int i = 0; i < 4; ++i, ++modelSlot)
+        LightingColors_Init((char*)modelSlot);
+    TESModel_ctor(&this->aurora);  // aurora TESModel slot (TESModel::TESModel)
     this->formType = 0x36;  // form type TESWeather
     this->numCloudLayers = 3;
     memset(&this->skyUpperSunriseColor, 0, 0x110);

@@ -11,16 +11,12 @@ static_assert(sizeof(Struct_141348570_a1) == 0x758, "Struct_141348570_a1 layout"
 }
 extern "C" void bnet_OperationQueues_Push(void* p, void**);  // 141383340
 
-extern "C" void* sub_141348570(Struct_141348570_a1* self /* src: GUESS (medium) */, void** task /* src: GUESS (medium) */) {
+extern "C" void* sub_141348570(Struct_141348570_a1* self /* src: GUESS (medium) */, void** task /* src: GUESS (medium) */) throw(...) {
     void* result;
-    try {
-        bnet_OperationQueues_Push(&self->operationQueues, task);
-        result = task[1];
-        if (result)
-            result = ((void* (*)(void*))result)(*task);
-        *task = 0;
-    } catch (...) {
-        throw;
-    }
+    bnet_OperationQueues_Push(&self->operationQueues, task);
+    result = task[1];
+    if (result)
+        result = ((void* (*)(void*))result)(*task);
+    *task = 0;
     return result;
 }

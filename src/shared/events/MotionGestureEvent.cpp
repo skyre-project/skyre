@@ -39,22 +39,18 @@ MotionGestureEvent* MotionGestureEvent::DeletingDtor(unsigned int deleteFlags /*
 // Copies the fields of src into dst and resets dst's embedded sub-object first.
 MotionGestureEvent* MotionGestureEvent::Construct(char* src /* src: GUESS (medium) */) {
     SKD_FN(140cfb230);
-    try {
-        this->device = 7;
-        this->next = nullptr;
-        this->userEvent.data = nullptr;
-        this->idCode = -1;
-        *(char**)this = MotionGestureEvent_vftable;  // vtable pointer
-        this->eventType = 7;
-        this->device = ((Struct_140cfb230_src*)src)->device;
-        this->idCode = ((Struct_140cfb230_src*)src)->idCode;
-        this->unk28 = ((Struct_140cfb230_src*)src)->unk28;
-        this->hand = ((Struct_140cfb230_src*)src)->hand;
-        *(unsigned char*)&this->isPressed = ((Struct_140cfb230_src*)src)->isPressed;
-        BSFixedString_assign_b11e0(&this->userEvent, src + 0x18);  // BSFixedString::operator= on userEvent
-        this->acceleration = ((Struct_140cfb230_src*)src)->acceleration;
-    } catch (...) {
-        throw;
-    }
+    this->device = 7;
+    this->next = nullptr;
+    this->userEvent.data = nullptr;
+    this->idCode = -1;
+    *(char**)this = MotionGestureEvent_vftable;  // vtable pointer
+    this->eventType = 7;
+    this->device = ((Struct_140cfb230_src*)src)->device;
+    this->idCode = ((Struct_140cfb230_src*)src)->idCode;
+    this->unk28 = ((Struct_140cfb230_src*)src)->unk28;
+    this->hand = ((Struct_140cfb230_src*)src)->hand;
+    *(unsigned char*)&this->isPressed = ((Struct_140cfb230_src*)src)->isPressed;
+    BSFixedString_assign_b11e0(&this->userEvent, src + 0x18);  // BSFixedString::operator= on userEvent
+    this->acceleration = ((Struct_140cfb230_src*)src)->acceleration;
     return this;  // src: GUESS (low)
 }

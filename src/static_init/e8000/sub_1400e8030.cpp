@@ -1,13 +1,10 @@
 // name: FixedString_Frame_Duration_Init  // src: EXE (constructs the BSFixedString at 143327840 from "Frame Duration")
-// sub_1400e8030 -- e20b static-init thunk (family A). desc=rdata desc_1417dfac0.
-#include <stdlib.h>
+#include "static_object.h"
 
-extern "C" void BSFixedString_ctor_b0f90(void* obj, const void* desc);  // 140eb0f90
-extern "C" void dtor_1417b2370(void);
 extern "C" char DAT_143327840[];
 extern "C" char desc_1417dfac0[];
+extern "C" void sub_1417b2370();
 
-extern "C" void sub_1400e8030(void) {
-  BSFixedString_ctor_b0f90(DAT_143327840, desc_1417dfac0);
-  atexit((void (*)(void))dtor_1417b2370);
+extern "C" void sub_1400e8030() {
+    static_object::String(DAT_143327840, desc_1417dfac0, sub_1417b2370);
 }

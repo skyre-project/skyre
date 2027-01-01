@@ -82,17 +82,6 @@ struct Actor;
 struct TESForm;
 struct TESObjectREFR;
 namespace {
-// Struct_1401868f0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1401868f0_self {
-    unsigned char _pad_0[0x10];
-    char* entries;  // 10  src: GUESS (medium)
-    unsigned char _pad_18[0x8];
-    int entryCount;  // 20  src: GUESS (medium)
-    unsigned char _pad_24[0x4];
-};
-static_assert(sizeof(Struct_1401868f0_self) == 0x28, "Struct_1401868f0_self layout");
-}
-namespace {
 // Struct_1401868f0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401868f0_entry {
     unsigned int formId;  // 00  src: GUESS (medium)
@@ -196,15 +185,15 @@ void ExtraGuardedRefData::RemoveGuard(const TESForm* form) {
 // sub_1401868f0 -- for each 12-byte entry (recent or flagged): resolve form, get its sub-object, if type '>' notify
 void ExtraGuardedRefData::NotifyGuardsAboutActivation(TESObjectREFR* ctxA /* src: GUESS (low) */, TESObjectREFR* ctxB /* src: GUESS (low) */) {
     SKD_FN(1401868f0);
-    Struct_1401868f0_self* self = (Struct_1401868f0_self*)this;
+    ExtraGuardedRefData* self = (ExtraGuardedRefData*)this;
     u64 idx = 0;  // src: GUESS (medium) entry index
     unsigned next;  // src: GUESS (medium) next index
-    if (self->entryCount != 0) {
+    if ((*(int*)&self->guards.size) != 0) {
         do {
-            Struct_1401868f0_entry* entry = (Struct_1401868f0_entry*)(self->entries + idx * 0xc);  // src: GUESS (high) 12-byte entry
+            Struct_1401868f0_entry* entry = (Struct_1401868f0_entry*)((*(char**)&self->guards.data) + idx * 0xc);  // src: GUESS (high) 12-byte entry
             TESForm* form;  // src: GUESS (medium) resolved form
             // entry is kept if its tag is recent (small delta) or its flag byte is set
-            if (((unsigned)(*(int*)(self->entries + 4 + idx * 0xc) - appTimer) < 500 || entry->isKept != 0) &&
+            if (((unsigned)(*(int*)((*(char**)&self->guards.data) + 4 + idx * 0xc) - appTimer) < 500 || entry->isKept != 0) &&
                 (form = TESForm_GetFormByNumericID(entry->formId)) != 0) {
                 // slot 0x2C of the vtable is AsReference2
                 TESObjectREFR* ref = form->AsReference2();  // src: GUESS (medium) referenced object
@@ -217,6 +206,6 @@ void ExtraGuardedRefData::NotifyGuardsAboutActivation(TESObjectREFR* ctxA /* src
             }
             next = (unsigned)idx + 1;
             idx = next;
-        } while (next < self->entryCount);
+        } while (next < (*(int*)&self->guards.size));
     }
 }

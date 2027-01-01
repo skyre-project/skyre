@@ -289,28 +289,24 @@ void BSSystemUtility::ReleaseHandles() {
     Struct_141599770_base* self /* src: GUESS (high) */ = (Struct_141599770_base*)this;
     Struct_141599770_base* base = self;  // src: GUESS (medium)
     // Each slot: free the buffer if set, zero its counter at +0x10 bytes further, then run the two cleanup helpers.
-    try {
-        if (base->unk30) {
-            BSTArrayHeapAllocator_Deallocate(&base->unk30);
-            base->unk40 = 0;
-        }
-        BSTArrayBase_dtor_e0ca0(&base->unk40);
-        BSTArrayHeapAllocator_dtor(&base->unk30);
-
-        if (base->unk18) {
-            BSTArrayHeapAllocator_Deallocate(&base->unk18);
-            base->unk28 = 0;
-        }
-        BSTArrayBase_dtor_e0ca0(&base->unk28);
-        BSTArrayHeapAllocator_dtor(&base->unk18);
-
-        if (base->unk00) {
-            BSTArrayHeapAllocator_Deallocate(base);
-            base->unk10 = 0;
-        }
-        BSTArrayBase_dtor_e0ca0(&base->unk10);
-        BSTArrayHeapAllocator_dtor(base);
-    } catch (...) {
-        throw;
+    if (base->unk30) {
+        BSTArrayHeapAllocator_Deallocate(&base->unk30);
+        base->unk40 = 0;
     }
+    BSTArrayBase_dtor_e0ca0(&base->unk40);
+    BSTArrayHeapAllocator_dtor(&base->unk30);
+
+    if (base->unk18) {
+        BSTArrayHeapAllocator_Deallocate(&base->unk18);
+        base->unk28 = 0;
+    }
+    BSTArrayBase_dtor_e0ca0(&base->unk28);
+    BSTArrayHeapAllocator_dtor(&base->unk18);
+
+    if (base->unk00) {
+        BSTArrayHeapAllocator_Deallocate(base);
+        base->unk10 = 0;
+    }
+    BSTArrayBase_dtor_e0ca0(&base->unk10);
+    BSTArrayHeapAllocator_dtor(base);
 }

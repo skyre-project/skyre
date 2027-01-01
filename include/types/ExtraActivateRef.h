@@ -41,9 +41,9 @@ struct ExtraActivateRef : public BSExtraData {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void* DeletingDtor(unsigned int freeFlag /* src: GUESS (high) */);       // sub_14017c100
-    SKD_METHOD void* Destruct();                        // sub_140182dc0
+    __declspec(noinline) void* Destruct();                        // sub_140182dc0
     SKD_METHOD int* GetData(TESObjectREFR* apRef /* name src: FO4_PDB */); // sub_140182fb0
-    SKD_METHOD unsigned long long IsNotEqual_140183090(BSExtraData* rhs); // sub_140183090
+    __declspec(noinline) unsigned long long IsNotEqual_140183090(BSExtraData* rhs); // sub_140183090
     SKD_METHOD void Copy(long long* srcExtra /* src: GUESS (medium) */); // sub_140182e10
     SKD_METHOD unsigned* GetData_140183020(TESObjectREFR* ref /* src: GUESS (low) */); // sub_140183020
 };

@@ -46,7 +46,7 @@ struct BGSQueuedTerrainDowngrade : public BGSQueuedTerrainUpdate {
     QueuedTerrainDowngradeLink* newChunk;     // 18  (retail code: QueuedTerrainDowngradeLink)  // src: FO4_PDB +0x18 (old: unk18)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BGSQueuedTerrainDowngrade* Construct(BGSTerrainNode* source /* src: FO4_PDB */ /* src: GUESS (medium) */);           // sub_14051abc0
+    __declspec(noinline) BGSQueuedTerrainDowngrade* Construct(BGSTerrainNode* source /* src: FO4_PDB */ /* src: GUESS (medium) */);           // sub_14051abc0
     SKD_METHOD long long Attach();                      // sub_14051ac60
     SKD_METHOD void Reset();                            // sub_14051acf0
     SKD_METHOD BGSQueuedTerrainDowngrade* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14051c340

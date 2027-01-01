@@ -69,15 +69,6 @@ static_assert(sizeof(Struct_140248100_defaultState) == 0x24, "Struct_140248100_d
 extern "C" float DAT_142079f58;
 // sub_140248130: offset +0x2c of the record +0x50 = position minus its +0x20 vector
 // Leaf without unwind data (no row in layout.csv), written from the retail asm (2026-11-25); it was a trap stub.
-namespace {
-// Struct_140248130_self: a record only this function uses, as far as it is known; src: SHAPE (used as LocalMapCamera by the code it comes from or goes to, field names from there)
-struct Struct_140248130_self {
-    unsigned char _pad_0[0x50];
-    void* defaultState;  // 50
-};
-static_assert(sizeof(Struct_140248130_self) == 0x58, "Struct_140248130_self layout");
-}
-
 // sub_140247d20  name: LocalMapCamera::Ctor  // src: COMMONLIB (CommonLibSSE-po3)
 // locals: src: GUESS (confidence: low) (named from their use)
 // sub_140247d20: LocalMapCamera constructor (0x68 bytes; TESCamera base built by sub_140558c80).
@@ -224,7 +215,7 @@ void LocalMapCamera::SetMinFrustum(float x, float y) {
 // Leaf without unwind data (no row in layout.csv), written from the retail asm (2026-11-25); it was a trap stub.
 void LocalMapCamera::FocusOnPosition(const float* pos /* src: GUESS (medium) */) {
     SKD_FN(140248130);
-    Struct_140248130_self* self = (Struct_140248130_self*)this;
+    LocalMapCamera* self = (LocalMapCamera*)this;
     float* p = (float*)self->defaultState;  // src: GUESS (low)
     float x = pos[0] - p[8];
     float y = pos[1] - p[9];

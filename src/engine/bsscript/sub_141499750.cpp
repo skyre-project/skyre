@@ -7,11 +7,7 @@
 struct Opaque_141499750_ptr;
 
 extern "C" void sub_141499750(Opaque_141499750_ptr* ptr /* src: GUESS (high) */) noexcept {
-    try {
-        // once-init of the singleton is skipped once the flag reads 2
-        // MemoryManager::Deallocate on the singleton, aligned = false
-        MemoryManager::Instance().Deallocate(ptr, false);
-    } catch (...) {
-        throw;
-    }
+    // once-init of the singleton is skipped once the flag reads 2
+    // MemoryManager::Deallocate on the singleton, aligned = false
+    MemoryManager::Instance().Deallocate(ptr, false);
 }

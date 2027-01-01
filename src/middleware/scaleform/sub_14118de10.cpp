@@ -1,6 +1,6 @@
 // name: GPrimitiveBufferD3D1x::PrepareVertexArray  // src: GUESS (confidence: medium) (works out whether the vertex and index data fit into the buffers and, when so, copies and binds them)
 // sub_14118de10: capture 16-byte header into +0x74, compute buffer sizing/alloc state (+0x88/+0x8c), copy buffers.
-#include "types/Struct_14118b320.h"
+#include "types/GPrimitiveDeviceD3D1x.h"
 #include <windows.h>
 #include <intrin.h>
 #include <string.h>
@@ -16,14 +16,14 @@ struct Struct_14118de10_a2 {
 static_assert(sizeof(Struct_14118de10_a2) == 0x18, "Struct_14118de10_a2 layout");
 }
 
-extern "C" long long GPrimitiveBufferD3D1x_UnlockAndBindVertices(Struct_14118b320* self);  // 141190210
-extern "C" long long GPrimitiveBufferD3D1x_UnlockAndBindIndices(Struct_14118b320* self);  // 1411901d0
-extern "C" void* D3D1xRenderer_LockVertices(Struct_14118b320* self, unsigned int a, unsigned int b);  // 14118d6b0
-extern "C" void* GPrimitiveBufferD3D1x_LockVertices(Struct_14118b320* self, unsigned int a, unsigned int b);  // 14118d610
+extern "C" long long GPrimitiveBufferD3D1x_UnlockAndBindVertices(GPrimitiveDeviceD3D1x* self);  // 141190210
+extern "C" long long GPrimitiveBufferD3D1x_UnlockAndBindIndices(GPrimitiveDeviceD3D1x* self);  // 1411901d0
+extern "C" void* D3D1xRenderer_LockVertices(GPrimitiveDeviceD3D1x* self, unsigned int a, unsigned int b);  // 14118d6b0
+extern "C" void* GPrimitiveBufferD3D1x_LockVertices(GPrimitiveDeviceD3D1x* self, unsigned int a, unsigned int b);  // 14118d610
 extern "C" void* crt_memcpy(void* dst, const void* src, unsigned long long n);  // 1415a97ec
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" char sub_14118de10(Struct_14118b320* self /* src: GUESS (medium) */, Struct_14118de10_a2* vertexFormat /* src: GUESS (medium) */) {
+extern "C" char sub_14118de10(GPrimitiveDeviceD3D1x* self /* src: GUESS (medium) */, Struct_14118de10_a2* vertexFormat /* src: GUESS (medium) */) {
     if (self->unk10)
         return 0;
     _mm_storeu_si128((__m128i*)&self->baseVertex, _mm_loadu_si128((const __m128i*)vertexFormat));

@@ -26,34 +26,30 @@ extern "C" unsigned long long bnet_GetGlobalContext();  // 1412fc5f0
 extern "C" void* bnet_Network_StartRequest(char* self, void* out, void* arg);  // 1413485b0
 extern "C" void* (*DAT_143356368)(unsigned int);
 
-extern "C" void* sub_1412e57f0(void* object /* src: GUESS (low) */, void* query /* src: GUESS (medium) */, void* factory /* src: GUESS (medium) */) {
-    try {
-        if (!bnet_Library_IsRunning(object)) {
-            Fn fn;
-            void* copy = (*(void* (**)(void*, Fn*))(*(char**)factory + 0x18))(factory, &fn);
-            bnet_client_MakeErrorResult_daa20(object, 0x1000000000006ULL, copy);
-            if (fn.f)
-                fn.f(fn.a);
-            return object;
-        } else {
-            Fn fn1;
-            Fn fn2;
-            void* requestCallback = (*(void* (**)(void*, Fn*))(*(char**)factory + 0x18))(factory, &fn2);
-            void* obj = g_bnet_ModDetails_dtor_pItem(0x23040);
-            fn1.a = (long long)bnet_Mods_SearchContentListRequest_ctor(obj, 0x11, query, requestCallback);
-            fn1.f = (void (*)(long long))bnet_DeleteObject_d7780;
-            long long copy = 0;
-            long long callableEnd = 0;
-            Struct_1412e57f0_s* s = (Struct_1412e57f0_s*)bnet_GetGlobalContext();
-            bnet_Network_StartRequest(s->network, object, &fn1);
-            if (fn1.f)
-                fn1.f(fn1.a);
-            fn1.a = 0;
-            if (fn2.f)
-                fn2.f(fn2.a);
-            return object;
-        }
-    } catch (...) {
-        throw;
+extern "C" void* sub_1412e57f0(void* object /* src: GUESS (low) */, void* query /* src: GUESS (medium) */, void* factory /* src: GUESS (medium) */) throw(...) {
+    if (!bnet_Library_IsRunning(object)) {
+        Fn fn;
+        void* copy = (*(void* (**)(void*, Fn*))(*(char**)factory + 0x18))(factory, &fn);
+        bnet_client_MakeErrorResult_daa20(object, 0x1000000000006ULL, copy);
+        if (fn.f)
+            fn.f(fn.a);
+        return object;
+    } else {
+        Fn fn1;
+        Fn fn2;
+        void* requestCallback = (*(void* (**)(void*, Fn*))(*(char**)factory + 0x18))(factory, &fn2);
+        void* obj = g_bnet_ModDetails_dtor_pItem(0x23040);
+        fn1.a = (long long)bnet_Mods_SearchContentListRequest_ctor(obj, 0x11, query, requestCallback);
+        fn1.f = (void (*)(long long))bnet_DeleteObject_d7780;
+        long long copy = 0;
+        long long callableEnd = 0;
+        Struct_1412e57f0_s* s = (Struct_1412e57f0_s*)bnet_GetGlobalContext();
+        bnet_Network_StartRequest(s->network, object, &fn1);
+        if (fn1.f)
+            fn1.f(fn1.a);
+        fn1.a = 0;
+        if (fn2.f)
+            fn2.f(fn2.a);
+        return object;
     }
 }

@@ -151,11 +151,7 @@ long long BSLightingShaderPropertyFloatController::LinkObject(BSStream* kStream 
     *slot = MC_RENDER_PROPERTY;
     long long result;  // src: GUESS (medium) value returned by the wrapped call
     // The tag is restored only on normal return; the catch rethrows unchanged.
-    try {
-        result = ((long long (*)(long long, long long))&NiFloatInterpController_LinkObject)((long long)this, (long long)kStream);
-    } catch (...) {
-        throw;
-    }
+    result = ((long long (*)(long long, long long))&NiFloatInterpController_LinkObject)((long long)this, (long long)kStream);
     *slot = old;
     return result;
 }

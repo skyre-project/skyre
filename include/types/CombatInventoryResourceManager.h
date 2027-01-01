@@ -13,7 +13,7 @@ struct CombatInventoryResourceManager {
     SKD_METHOD Struct_140824bb0* GetActorValueEntry(CombatInventoryItem* item /* src: GUESS (low) */, unsigned int key /* src: GUESS (medium) */); // sub_140829f30
     SKD_METHOD char DecayTargetRecord(CombatInventoryItem* target /* src: GUESS (medium) */); // sub_140829e10
     SKD_METHOD char CombatTryApplyIndexedDelta(CombatInventoryItem* source /* src: GUESS (low) */); // sub_140829eb0
-    SKD_METHOD unsigned AddEntry(int kind /* src: GUESS (low) */, float weight /* src: GUESS (low) */, float extra /* src: GUESS (low) */); // sub_14082a1c0
+    __declspec(noinline) unsigned AddEntry(int kind /* src: GUESS (low) */, float weight /* src: GUESS (low) */, float extra /* src: GUESS (low) */); // sub_14082a1c0
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     uint64_t actorValueArray;                // 00  // src: FO4_PDB (confidence: medium) CombatInventoryResourceManager::ActorValueArray (storage of the entry array at the start of the object)

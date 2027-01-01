@@ -20,16 +20,14 @@ extern "C" void bnet_AsyncOperation_ctor(void*);  // 1413744b0
 extern "C" void bnet_CriticalSection_ctor(void*);  // 1412ed460
 extern "C" void* (*DAT_143356368)(unsigned long long);
 
-extern "C" void** sub_141390450(void** self) {
+extern "C" void** sub_141390450(void** self) throw(...) {
     bnet_AsyncOperation_ctor(self);
     self[0] = vtbl_141ae8920;
     self[2] = 0;
     Struct_141390450_b* b = (Struct_141390450_b*)g_bnet_ModDetails_dtor_pItem(0x38);
     b->useCount = 1;
     b->vtbl = vtbl_141ae87c8;
-    try {
-        bnet_CriticalSection_ctor(&b->lock);
-    } catch (...) { throw; }
+    bnet_CriticalSection_ctor(&b->lock);
     self[3] = b;
     self[4] = 0;
     return self;

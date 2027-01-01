@@ -41,7 +41,7 @@ struct BGSVisitProceduresInitActorLocation : public IVisitProcedures {
     unsigned char _pad_21[0x7];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void Destruct();                         // sub_140496410
+    __declspec(noinline) void Destruct() noexcept;                         // sub_140496410
     SKD_METHOD long long Visit(BGSProcedurePatrol* apProcedure /* name src: FO4_PDB */, void** arContext /* name src: FO4_PDB */);           // sub_140496460
     SKD_METHOD void SetInitialLocation(char* source /* src: GUESS (medium) */); // sub_1404964b0
     SKD_METHOD void SetInitialRef(unsigned* handlePtr /* src: GUESS (medium) */); // sub_140496510

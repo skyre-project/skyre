@@ -4,7 +4,6 @@
 #include <windows.h>
 #include <stdint.h>
 #include <stddef.h>
-#include "types/Struct_14060a920.h"
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 
@@ -50,7 +49,7 @@ extern "C" void* BSString_Append_497e0(void* param_1_, const char* src);  // 140
 extern "C" int BSString_Format_c9390(char* self0, const char* fmt, ...);  // 1401c9390
 extern "C" bool TESFile_GetChecked(char* a);  // 1401ce510
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" unsigned* BSSystemFile_ctor_bfd70(unsigned* self, Struct_14060a920* a2, void* a3, void* a4, bool flag, void* a6);  // 140ebfd70
+extern "C" unsigned* BSSystemFile_ctor_bfd70(unsigned* self, const char* a2, void* a3, void* a4, bool flag, void* a6);  // 140ebfd70
 extern "C" void BSSystemFile_dtor(void* self);  // 140ebfdc0
 extern "C" unsigned BSResource_DeleteFile(const char* path);  // 140ec0250
 extern "C" int BSSystemFile_DoWrite(int* f, const void* buf, unsigned long n, unsigned long long* written);  // 140ec0600
@@ -90,7 +89,7 @@ extern "C" bool sub_1401c0550(Struct_1401c0550_pluginList* pluginList /* src: GU
     if (attr != INVALID_FILE_ATTRIBUTES) {
         const char* pPath2 = pathBuf.str.data ? pathBuf.str.data : str_Empty_19;  // src: GUESS (medium)
         SetFileAttributesA(pPath2, attr & ~1u);  // clear read-only bit before rewrite
-        const Struct_14060a920* pPath3 = (Struct_14060a920*)(pathBuf.str.data ? pathBuf.str.data : str_Empty_19);  // src: GUESS (medium)
+        const char* pPath3 = (const char*)(pathBuf.str.data ? pathBuf.str.data : str_Empty_19);  // src: GUESS (medium)
         if (BSResource_DeleteFile((const char*)pPath3) != 0) {
             pathBuf.str.data = nullptr;
             return false;
@@ -98,7 +97,7 @@ extern "C" bool sub_1401c0550(Struct_1401c0550_pluginList* pluginList /* src: GU
     }
 
     unsigned f[4];  // src: GUESS (medium)
-    Struct_14060a920* pOpenPath = (Struct_14060a920*)(pathBuf.str.data ? pathBuf.str.data : str_Empty_19);  // src: GUESS (medium)
+    const char* pOpenPath = (const char*)(pathBuf.str.data ? pathBuf.str.data : str_Empty_19);  // src: GUESS (medium)
     unsigned sizeArg = 2;  // src: GUESS (low) (open mode, later reused as length)
     BSSystemFile_ctor_bfd70(f, pOpenPath, (void*)(uintptr_t)sizeArg, (void*)(uintptr_t)sizeArg, false, nullptr);
     if ((f[0] & 0x5fffffff) == 0) {

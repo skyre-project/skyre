@@ -74,15 +74,11 @@ void BSDirectInputManager::GetDeviceData(void* manager /* src: GUESS (medium) */
 // sub_140cfadd0: if p->+8 is non-null, call its vslot 2 and null the field; then zero DAT_1432309d0; return 0.
 long long BSDirectInputManager::Shutdown() {
     SKD_FN(140cfadd0);
-    try {
-        void* child = this->diInterface;  // src: GUESS (medium)
-        if (child) {
-            // vslot 2 (+0x10) on the child, then drop our reference to it
-            ((void (*)(void*))(*(IUnknown_vtbl**)child)->Release)(child);
-            this->diInterface = 0;
-        }
-    } catch (...) {
-        throw;
+    void* child = this->diInterface;  // src: GUESS (medium)
+    if (child) {
+        // vslot 2 (+0x10) on the child, then drop our reference to it
+        ((void (*)(void*))(*(IUnknown_vtbl**)child)->Release)(child);
+        this->diInterface = 0;
     }
     g_pBSDirectInputManager = 0;
     return 0;

@@ -4,10 +4,6 @@
 extern "C" void BSReadWriteLock_UnlockForWrite(char* lock);  // 140ce3520: BSReadWriteLock::UnlockForWrite (known name, comment only)
 extern "C" char DAT_1433508f0[];
 
-extern "C" void sub_1411c12f0(void) {
-    try {
-        BSReadWriteLock_UnlockForWrite(g_BSPathing_ComputeApproximatePathingDistance_lock);
-    } catch (...) {
-        throw;  // rethrow unchanged; the EH frame is kept for the static-init path
-    }
+extern "C" void sub_1411c12f0(void) throw(...) {
+    BSReadWriteLock_UnlockForWrite(g_BSPathing_ComputeApproximatePathingDistance_lock);
 }

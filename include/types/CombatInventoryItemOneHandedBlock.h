@@ -62,7 +62,7 @@ struct CombatInventoryItemOneHandedBlock : public CombatInventoryItemShield {
     SKD_METHOD unsigned int CheckShouldEquip(Struct_14082e1e0* context /* src: GUESS (low) */); // sub_14082e1e0
     SKD_METHOD CombatInventoryItemOneHandedBlock* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14082f2e0
     SKD_METHOD float CalculateScore_14082e130();        // sub_14082e130
-    SKD_METHOD unsigned GetObjectType_14082fb50();      // sub_14082fb50
+    __declspec(noinline) unsigned GetObjectType_14082fb50();      // sub_14082fb50
 };
 
 static_assert(sizeof(CombatInventoryItemOneHandedBlock) == 0x38, "CombatInventoryItemOneHandedBlock layout");

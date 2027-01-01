@@ -1,6 +1,6 @@
 // name: ResolveNamedRequest  // src: GUESS (confidence: low) (reads a string override from request+0x18, checks a system-utility flag at 0x11f, then dispatches to)
 // sub_1405f56d0: resolves a string-keyed id via sub_141256480 and dispatches to sub_1405f7140 or sub_1405f6f50.
-#include "types/Struct_1405f3c30.h"
+#include "types/BNETRequester.h"
 #include "types/BSWin32SystemUtility.h"
 #include <windows.h>
 #include "skd_ints.h"
@@ -26,7 +26,7 @@ extern "C" void* sub_141256480(void* self, void* result, __int64 unk1, void* unk
 extern "C" void sub_1405fa3f0(int a1, void* a2);
 
 // Offset 0x11f is read raw here; it is not the header's unk120/unk121 fields, so it stays as-is.
-extern "C" __int64 sub_1405f56d0(Struct_1405f3c30* self /* src: GUESS (medium) */, unsigned id /* src: GUESS (medium) */, Struct_1405f56d0_request* request /* src: GUESS (medium) */, s64 keyArg /* src: GUESS (low) */) {
+extern "C" __int64 sub_1405f56d0(BNETRequester* self /* src: GUESS (medium) */, unsigned id /* src: GUESS (medium) */, Struct_1405f56d0_request* request /* src: GUESS (medium) */, s64 keyArg /* src: GUESS (low) */) {
     char* overrideName = (char*)request->overrideName;  // src: GUESS (low)
     char* resolvedName = overrideName ? overrideName : str_Empty_19;  // src: GUESS (low)
     if (*((char*)BSWin32SystemUtility_func() + 0x11f)) {

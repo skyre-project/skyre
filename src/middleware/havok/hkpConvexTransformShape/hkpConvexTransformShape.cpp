@@ -50,19 +50,6 @@ static_assert(sizeof(Struct_140b41880_src) == 0x38, "Struct_140b41880_src layout
 }
 
 namespace {
-// Struct_140b41880_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b41880_self {
-    void* unk00;  // 00
-    unsigned char _pad_8[0x38];
-    unsigned char firstColumn[0x10];          // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char secondColumn[0x10];          // 50  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char thirdColumn[0x10];          // 60  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char translation[0x8];           // 70  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b41880_self) == 0x78, "Struct_140b41880_self layout");
-}
-
-namespace {
 // Struct_140b41c60_Value: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b41c60_Value {
     unsigned char _pad_0[0x8];
@@ -157,12 +144,12 @@ void* hkpConvexTransformShape::Construct_140b41880(hkpConvexShape* convexShape, 
     SKD_FN(140b41880);
     hkpConvexTransformShapeBase_ctor((char*)this, 0xC, convexShape->radius, (char*)convexShape, flag);
     *(void**)this = hkpConvexTransformShape_vftable;
-    Struct_140b41880_self* self = (Struct_140b41880_self*)this;
+    hkpConvexTransformShape* self = (hkpConvexTransformShape*)this;
     Struct_140b41880_src* src = (Struct_140b41880_src*)transform;
-    (*(__m128*)&self->firstColumn) = *(__m128*)(src);
-    (*(__m128*)&self->secondColumn) = *(__m128*)src->secondColumn;
-    (*(__m128*)&self->thirdColumn) = *(__m128*)src->thirdColumn;
-    *(__m128*)&self->translation = *(__m128*)src->translation;
+    (*(__m128*)&self->transform) = *(__m128*)(src);
+    (*(__m128*)&self->transform.rotation.col1) = *(__m128*)src->secondColumn;
+    (*(__m128*)&self->transform.rotation.col2) = *(__m128*)src->thirdColumn;
+    *(__m128*)&self->transform.translation = *(__m128*)src->translation;
     return this;
 }
 

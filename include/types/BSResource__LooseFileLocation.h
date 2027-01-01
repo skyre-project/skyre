@@ -52,8 +52,8 @@ struct BSResource__LooseFileLocation : public BSResource__Location {
     uint16_t pad1E;                           // 1E  std::uint16_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void** Destruct_14020b1e0();             // sub_14020b1e0
-    SKD_METHOD BSResource__LooseFileLocation* Destruct_14020b360(unsigned flags /* src: GUESS (high) */); // sub_14020b360
+    __declspec(noinline) void** Destruct_14020b1e0();             // sub_14020b1e0
+    __declspec(noinline) BSResource__LooseFileLocation* Destruct_14020b360(unsigned flags /* src: GUESS (high) */) noexcept; // sub_14020b360
     SKD_METHOD long long OpenStreamFromPath(const char* path, long long streamFlags /* src: GUESS (low) (only forwarded to sub_140ed42a0) */, void* streamCtx /* src: GUESS (low) (only forwarded to sub_140ed42a0) */, unsigned char mode /* src: GUESS (low) (only forwarded to sub_140ed42a0) */); // sub_140ed4ab0
     SKD_METHOD int ResolvePathPrefix(char* path /* src: GUESS (medium) */, void* ctxA /* src: GUESS (low) */, void* ctxB /* src: GUESS (low) */, bool flagC /* src: GUESS (low) */); // sub_140ed4bb0
     SKD_METHOD int ProcessPath(long long path /* src: GUESS (medium) */, void* sink /* src: GUESS (medium) */); // sub_140ed4cc0

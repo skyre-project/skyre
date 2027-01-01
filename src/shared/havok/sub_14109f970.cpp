@@ -17,16 +17,16 @@ extern "C" int DAT_143337a98;
 extern "C" int DAT_143337a50;
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 struct MemoryManager;
 extern "C" int DAT_143338790;
 
-
-extern "C" bhkMouseSpringAction* sub_14109f970() {
-    AutoMemContext g(MC_HAVOK_ACTION);  // src: GUESS (low)
-    // allocation goes through the MemoryManager (sub_140cde250)
-    bhkAction* action = (bhkAction*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium)
-    if (action) {
-        action->Construct();  // src: GUESS (low)
+MADE_BY(bhkRefObject, 0x20, 141082510);
+namespace made {
+namespace {
+struct bhkMouseSpringAction : bhkRefObject {
+    __forceinline bhkMouseSpringAction() {
+        bhkAction* action = (bhkAction*)this;
         ((void**)action)[3] = 0;
         *(void**)action = bhkAction_vftable;
         ++bhkAction_iCount;
@@ -34,8 +34,12 @@ extern "C" bhkMouseSpringAction* sub_14109f970() {
         ++bhkUnaryAction_iCount;
         *(void**)action = bhkMouseSpringAction_vftable;
         ++bhkMouseSpringAction_iCount;
-    } else {
-        action = 0;
     }
-    return (bhkMouseSpringAction*)action;  // src: GUESS (low)
+};
+}
+}  // namespace made
+
+extern "C" bhkMouseSpringAction* sub_14109f970() throw(...) {
+    AutoMemContext context(MC_HAVOK_ACTION);
+    return (bhkMouseSpringAction*)new made::bhkMouseSpringAction;
 }

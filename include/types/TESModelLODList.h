@@ -36,8 +36,8 @@ struct TESModelLODList : public BaseFormComponent {
     clib::BSTArray<void> lodModels;           // 08  BSTArray<void>  // src: GUESS (confidence: medium) (array of new model texture swap objects, copied one by one from the source)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD TESModelLODList* Construct();            // sub_1401ec530
-    SKD_METHOD void** Destruct();                       // sub_1401ec590
+    __declspec(noinline) TESModelLODList* Construct();            // sub_1401ec530
+    __declspec(noinline) void** Destruct();                       // sub_1401ec590
     SKD_METHOD long long CopyFrom(void* input /* src: GUESS (low) */); // sub_1401ec8e0
     SKD_METHOD TESModelLODList* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1401ecb00
     SKD_METHOD long long Clear();                       // sub_1401eca50

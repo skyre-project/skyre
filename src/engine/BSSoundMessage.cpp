@@ -1,7 +1,6 @@
 // BSSoundMessage: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSSoundMessage.h
 #include "types/BSSoundMessage.h"
-#include "types/Struct_140ccdc90.h"
 #include "types/NiRefObject.h"
 #include <intrin.h>
 namespace {
@@ -61,7 +60,7 @@ extern "C" void BSSoundMessage_SetSPData(void* self, void* src);  // 140cd4510
 // value through sub_140eec430 (released afterwards), then replace the member with *src (add-ref new / release old).
 void BSSoundMessage::SetSPData(void* srcRef__p) {
     SKD_FN(140cd4510);
-    Struct_140ccdc90* self = (Struct_140ccdc90*)this;
+    BSSoundMessage* self = (BSSoundMessage*)this;
     Struct_140cd4510_srcRef* srcRef /* src: GUESS (high) */ = (Struct_140cd4510_srcRef*)srcRef__p;
     Struct_140cd4510_current* current = (Struct_140cd4510_current*)self->sharedPayload;  // src: GUESS (medium)
     if (current) {
@@ -83,9 +82,9 @@ void BSSoundMessage::SetSPData(void* srcRef__p) {
 
 // sub_140cd28f0  name: BSSoundMessage::operator=  // src: FO4_PDB (BSSoundMessage::operator=, confidence: medium; stands at the same place in 1 paired function; 6 neighbours of the same source file paired; size 0.81; callees same 1, other 0)
 // Copy-constructs an object at dst from src: copies header fields, calls sub_140cd4510 on the sub-object at +0x18, then copies the tail dwords.
-Struct_140ccdc90* BSSoundMessage::sub_140cd28f0(void* src__p) {
+BSSoundMessage* BSSoundMessage::sub_140cd28f0(void* src__p) {
     SKD_FN(140cd28f0);
-    Struct_140ccdc90* dst /* src: GUESS (medium) */ = (Struct_140ccdc90*)this;
+    BSSoundMessage* dst /* src: GUESS (medium) */ = (BSSoundMessage*)this;
     Struct_140cd28f0_src* src /* src: GUESS (medium) */ = (Struct_140cd28f0_src*)src__p;
     dst->messageType = src->messageType;
     dst->soundId = src->soundId;

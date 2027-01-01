@@ -116,14 +116,10 @@ struct MemoryManager;
 // bhkBallSocketConstraintChain scalar deleting dtor: vtable set, base dtor (a2 passed through), --counter, tail-call free helper.
 void** bhkBallSocketConstraintChain::Destruct(__int64 freeFlags /* src: GUESS (low) */) {
     SKD_FN(1410b6760);
-    try {
-        // install this class's vtable before running the base teardown
-        (*(void**)this) = bhkBallSocketConstraintChain_vftable;
-        ((void (*)(void**, __int64))bhkSerializable_Kill)((void**)this, freeFlags);
-        --g_bhkBallSocketConstraintChain_count;
-    } catch (...) {
-        throw;
-    }
+    // install this class's vtable before running the base teardown
+    (*(void**)this) = bhkBallSocketConstraintChain_vftable;
+    ((void (*)(void**, __int64))bhkSerializable_Kill)((void**)this, freeFlags);
+    --g_bhkBallSocketConstraintChain_count;
     return this->bhkConstraintChain::Destruct();
 }
 

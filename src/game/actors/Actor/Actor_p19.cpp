@@ -2,6 +2,7 @@
 // Layout: types/Actor.h
 // Part 19: methods whose helper headers / declarations cannot share a translation unit with Actor.cpp.
 #include "types/NiObject.h"
+#include "types/Crime.h"
 #include "types/BSHandleRefObject.h"
 #include "polymorphic_object.h"
 #include "types/ActorCrimeRecord.h"
@@ -48,7 +49,6 @@
 #include "types/ExtraDataList.h"
 #include "field_vcall_ref_lock_dyn_cast.h"
 #include "types/TESActionData.h"
-#include "types/Struct_1401bb0c0.h"
 #include "types/TESPackage.h"
 #include "types/Struct_14014b780.h"
 #include "types/NiRefObject.h"
@@ -451,7 +451,7 @@ extern "C" TESObjectWEAP* Actor_GetCurrentWeapon(void* a, int b);  // 1406ca140
 extern "C" char ActorState_DoGetMoveModeBits(void* a, unsigned int b);  // 1406e1530
 extern "C" char Actor_IsOnHorse(void* a);  // 140285a30
 extern "C" void HUDMenu_FlashMeter(int a);  // 14098dbe0
-extern "C" void SendHUDMessage_ShowHUDMessage(const char* text, Struct_1401bb0c0* ctx, bool dedupe);  // 140991a30
+extern "C" void SendHUDMessage_ShowHUDMessage(const char* text, const char* ctx, bool dedupe);  // 140991a30
 namespace {
 // Struct_1406ea020_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406ea020_self {
@@ -646,7 +646,7 @@ char Actor::MurderAlarm(TESForm* killer) {
             }
             *(char**)(Player() + 0xb18) = (char*)crime;
             *(unsigned char*)(Player() + 0xbeb) &= 0xbf;
-            this->currentProcess->CallforHelp(this, (Struct_14068fb70*)crime);
+            this->currentProcess->CallforHelp(this, (Crime*)crime);
         }
         RefRelease((char*)criminal);
         RefRelease((char*)victimRef);

@@ -8,18 +8,14 @@ extern "C" void* DAT_143356370;
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_14137cf10(void** ownedSlot /* src: GUESS (medium) */) noexcept {
-    try {
-        void* heldObject = ownedSlot[0];
-        if (heldObject) {
-            if (g_bnet_ModDetails_dtor_pItem) {
-                if (g_bnet_ModDetails_dtor_ptr)
-                    ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)(heldObject);
-            }
-            ownedSlot[0] = 0;
-            ownedSlot[1] = 0;
-            ownedSlot[2] = 0;
+    void* heldObject = ownedSlot[0];
+    if (heldObject) {
+        if (g_bnet_ModDetails_dtor_pItem) {
+            if (g_bnet_ModDetails_dtor_ptr)
+                ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)(heldObject);
         }
-    } catch (...) {
-        throw;
+        ownedSlot[0] = 0;
+        ownedSlot[1] = 0;
+        ownedSlot[2] = 0;
     }
 }

@@ -9,16 +9,6 @@
 struct BSInterpValueModifier;
 
 namespace {
-// Struct_140bb8240_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140bb8240_self {
-    void* vtbl;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x30];
-    unsigned char name[0x8];  // 38  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSInterpValueModifier)
-};
-static_assert(sizeof(Struct_140bb8240_self) == 0x40, "Struct_140bb8240_self layout");
-}
-
-namespace {
 // Struct_140bb83e0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140bb83e0_self {
     unsigned char _pad_0[0x8];
@@ -99,17 +89,17 @@ BSInterpValueModifier* BSInterpValueModifier::Construct_140bb81c0() {
 // sub_140bb8240: hkbNode-derived ctor init (BSInterpValueModifier); returns this.
 BSInterpValueModifier* BSInterpValueModifier::Construct_140bb8240() {
     SKD_FN(140bb8240);
-    Struct_140bb8240_self* self /* src: GUESS (high) */ = (Struct_140bb8240_self*)this;
+    BSInterpValueModifier* self /* src: GUESS (high) */ = (BSInterpValueModifier*)this;
     this->cachedBindables.capacityAndFlags = 0x80000000u;
     this->cachedBindables.data = 0;
     this->cachedBindables.size = 0;
     this->areBindablesCached = 0;
     // base vtable is set first, then the member init runs before the derived vtable is installed
-    self->vtbl = hkbNode_vftable;
+    (*(void**)self) = hkbNode_vftable;
     hkStringPtr_ctor_a77c0(&self->name);  // src: GUESS (low)
     this->userData |= 2ULL;
     this->id = 0xFFFF;
-    self->vtbl = BSInterpValueModifier_vftable;
+    (*(void**)self) = BSInterpValueModifier_vftable;
     return (BSInterpValueModifier*)self;  // src: GUESS (low)
 }
 

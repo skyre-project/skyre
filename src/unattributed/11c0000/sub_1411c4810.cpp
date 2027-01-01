@@ -22,16 +22,12 @@ extern "C" void BSScrapArray_dtor(void* self);  // 1404c3790
 extern "C" void BSTArrayBase_dtor_e0ca0(void* p);  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
 
-extern "C" void sub_1411c4810(Struct_1411c4810_self* self /* src: GUESS (medium) */) {
-    try {
-        BSScrapArray_dtor(&self->unk20);
-        if (self->entries) {
-            BSScrapArrayAllocator_Deallocate(self);
-            self->count = 0;
-        } else {
-            BSTArrayBase_dtor_e0ca0(&self->count);
-        }
-    } catch (...) {
-        throw;
+extern "C" void sub_1411c4810(Struct_1411c4810_self* self /* src: GUESS (medium) */) throw(...) {
+    BSScrapArray_dtor(&self->unk20);
+    if (self->entries) {
+        BSScrapArrayAllocator_Deallocate(self);
+        self->count = 0;
+    } else {
+        BSTArrayBase_dtor_e0ca0(&self->count);
     }
 }

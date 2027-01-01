@@ -452,15 +452,6 @@ extern "C" unsigned int DAT_1433363d0;
 extern "C" DebugText* DebugText_Instance(char);
 extern "C" long long GFxDrawTextManager_BeginDisplay(void* a, GViewport* b);
 extern "C" long long GFxDrawTextManager_EndDisplay(GFxDrawTextManager* a);
-namespace {
-// Struct_141179ff0_a1: a record only this function uses, as far as it is known; src: SHAPE (used as DebugText by the code it comes from or goes to, field names from there)
-struct Struct_141179ff0_a1 {
-    unsigned char _pad_0[0x10];
-    void* nodeTextTail;                        // 10
-    unsigned char floatingTextCount[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of DebugText)
-};
-static_assert(sizeof(Struct_141179ff0_a1) == 0x20, "Struct_141179ff0_a1 layout");
-}
 struct BSStr_141179ff0;
 struct GString;
 // Opaque_141178880_owner: an object the code only passes on; src: SHAPE (class not known)
@@ -1051,7 +1042,7 @@ int DebugText::Render() {
 // locals: src: GUESS (confidence: medium) (named from their use)
 __int64 DebugText::Destruct_141179ff0() {
     SKD_FN(141179ff0);
-    Struct_141179ff0_a1* debugText = (Struct_141179ff0_a1*)this;
+    DebugText* debugText = (DebugText*)this;
     try {
         ((bool (*)(void* self, const char* src, unsigned int reserve))BSString_Set_0d710)(&debugText->floatingTextCount, nullptr, 0);
         ((void (*)(void* pp))FreeBlockAndNull)(&debugText->floatingTextCount);

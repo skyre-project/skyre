@@ -67,7 +67,7 @@ struct CombatMagicCasterReanimate : public CombatMagicCaster {
     SKD_METHOD void* Destruct();                        // sub_1408376f0
     static SKD_METHOD bool IsTargetValid(CombatMagicCaster* self, void* context /* src: GUESS (low) */, Actor* target /* src: GUESS (medium) */); // sub_140837f30
     static SKD_METHOD unsigned int* FindTarget(unsigned int* outHandle /* src: GUESS (high) */, CombatController* apCombatController /* name src: FO4_PDB */, CombatInventoryItemMagic* apMagicItem /* name src: FO4_PDB */); // sub_140837d80
-    SKD_METHOD unsigned GetObjectType_140850bf0();      // sub_140850bf0
+    __declspec(noinline) unsigned GetObjectType_140850bf0();      // sub_140850bf0
     static SKD_METHOD bool CheckShouldEquip(CombatController* apCombatController /* name src: FO4_PDB */, CombatInventoryItemMagicT* apMagicItem /* name src: FO4_PDB */); // sub_1408377d0
     SKD_METHOD void** Construct_14084b8c0();            // sub_14084b8c0
 };

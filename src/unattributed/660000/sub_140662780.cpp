@@ -10,11 +10,7 @@ struct Opaque_140662780_hwnd;
 
 extern "C" __declspec(dllimport) long SHGetFolderPathA(void* hwnd, int csidl, void* hToken, unsigned long dwFlags, char* pszPath);
 
-extern "C" long sub_140662780(Opaque_140662780_hwnd* hwnd /* src: GUESS (high) */, int csidl /* src: GUESS (high) */, Opaque_140662780_hToken* hToken /* src: GUESS (high) */, DWORD dwFlags /* src: GUESS (high) */, LPSTR pszPath /* src: GUESS (high) */) {
-    try {
-        // Pure pass-through; the try/catch-rethrow is kept as compiled.
-        return SHGetFolderPathA(hwnd, csidl, hToken, dwFlags, pszPath);
-    } catch (...) {
-        throw;
-    }
+extern "C" long sub_140662780(Opaque_140662780_hwnd* hwnd /* src: GUESS (high) */, int csidl /* src: GUESS (high) */, Opaque_140662780_hToken* hToken /* src: GUESS (high) */, DWORD dwFlags /* src: GUESS (high) */, LPSTR pszPath /* src: GUESS (high) */) throw(...) {
+    // Pure pass-through; the try/catch-rethrow is kept as compiled.
+    return SHGetFolderPathA(hwnd, csidl, hToken, dwFlags, pszPath);
 }

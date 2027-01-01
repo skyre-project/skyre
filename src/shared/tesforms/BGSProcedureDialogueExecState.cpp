@@ -12,8 +12,8 @@
 #include "types/Actor.h"
 #include <intrin.h>
 #include <stdint.h>
-#include "types/Struct_14045c6b0.h"
-#include "types/Struct_14045c070.h"
+#include "types/BGSProcessParams.h"
+#include "types/BGSProcessContext.h"
 #include "global_names.h"  // global names
 struct BGSSaveGameBuffer;
 struct Opaque_140461e10_procTreeVtbl;
@@ -219,10 +219,10 @@ void BGSProcedureDialogueExecState::ProcessHigh(char*** procRef /* src: GUESS (m
 
 // sub_140462340  name: BGSProcedureDialogueExecState::ProcessLow  // src: FO4_PDB (order: between 140462030 and 140462510; bytes alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 223, here 230)
 // Conditional double-release of two ref-counted children at this+0xC/+0x10 after a vtable-gated sub-call.
-void BGSProcedureDialogueExecState::ProcessLow(Struct_14045c070* ctx /* src: GUESS (low) */) {
+void BGSProcedureDialogueExecState::ProcessLow(BGSProcessContext* ctx /* src: GUESS (low) */) {
     SKD_FN(140462340);
     BGSProcedureDialogueExecState* self /* src: GUESS (medium) */ = (BGSProcedureDialogueExecState*)this;
-    Struct_14045c6b0* obj = ctx->params;  // src: GUESS (low)
+    BGSProcessParams* obj = ctx->params;  // src: GUESS (low)
     Struct_140462340_vtbl* vtbl = (Struct_140462340_vtbl*)obj->processingActor;  // src: GUESS (medium) vtable pointer
     if (vtbl->currentProcess) {
         char* rawC = 0;  // src: GUESS (medium) out-param of GetSmartPointer for +0xC handle

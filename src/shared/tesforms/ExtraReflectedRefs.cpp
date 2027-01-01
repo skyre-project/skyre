@@ -54,15 +54,6 @@ struct Struct_140183280_src {
 };
 static_assert(sizeof(Struct_140183280_src) == 0x24, "Struct_140183280_src layout");
 }
-namespace {
-// Struct_140183280_dst: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140183280_dst {
-    unsigned char _pad_0[0x18];
-    long long capacity;                    // 18  src: GUESS (medium)
-    long long itemCount;                    // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140183280_dst) == 0x28, "Struct_140183280_dst layout");
-}
 extern "C" char DAT_1417e16e8[];
 extern "C" unsigned char BSTArrayBase_SetAllocSize(void*, void*, unsigned int, unsigned int, int);
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void*, void*, unsigned int, unsigned int);
@@ -73,15 +64,6 @@ struct AllocFunctorH {
 };
 // sub_1401833f0: cloned from sub_140183940 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_1401833f0: TLS tag scope (set 0x61) around conditional holder release at a1+0x10.
-namespace {
-// Struct_1401833f0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401833f0_self {
-    unsigned char _pad_0[0x10];
-    unsigned char refList[0x10];        // 10  src: SHAPE (embedded object: address only)  // src: FO4_PDB (confidence: high) (ExtraReflectedRefs::RefList)
-    unsigned int unk20;                 // 20
-};
-static_assert(sizeof(Struct_1401833f0_self) == 0x24, "Struct_1401833f0_self layout");
-}
 // sub_14017b3e0  name: ExtraReflectedRefs::ExtraReflectedRefs  // src: FO4_PDB (ExtraReflectedRefs::ExtraReflectedRefs, vtref sim 0.73)
 // sub_14017b3e0 -- extra-data object constructor: base fields (next=0, vptr), then two embedded members built by
 // sub_140ce0cb0 (+0x10) and sub_140ce0970 (+0x20). Returns `this`.
@@ -94,21 +76,17 @@ void* ExtraReflectedRefs::Construct() {
 // BSExtraData-style scalar deleting dtor: release holder, reset +0x20, set vptr, optional free(size 0x28).
 ExtraReflectedRefs* ExtraReflectedRefs::Destruct_14017d7f0(char flags /* src: GUESS (medium) */) {
     SKD_FN(14017d7f0);
-    try {
-        if (this->refs.data) {
-            BSTArrayHeapAllocator_Deallocate(&this->refs);  // src: GUESS (low)
-            this->refs.size = 0;
-        }
-        BSTArrayBase_dtor_e0ca0(&this->refs.size);
-        BSTArrayHeapAllocator_dtor(&this->refs);
-        *(void**)this = BSExtraData_vftable;
-        // bit 0 set: scalar deleting dtor frees the 0x28-byte object
-        if ((flags & 1) != 0)
-            operator_delete_sized(this, 0x28);
-        return this;  // src: GUESS (low)
-    } catch (...) {
-        throw;
+    if (this->refs.data) {
+        BSTArrayHeapAllocator_Deallocate(&this->refs);  // src: GUESS (low)
+        this->refs.size = 0;
     }
+    BSTArrayBase_dtor_e0ca0(&this->refs.size);
+    BSTArrayHeapAllocator_dtor(&this->refs);
+    *(void**)this = BSExtraData_vftable;
+    // bit 0 set: scalar deleting dtor frees the 0x28-byte object
+    if ((flags & 1) != 0)
+        operator_delete_sized(this, 0x28);
+    return this;  // src: GUESS (low)
 }
 
 // sub_140183280  name: ExtraReflectedRefs::Copy  // src: FO4_PDB (order: between 140183090 and 140183650; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 346, here 347)
@@ -117,7 +95,7 @@ ExtraReflectedRefs* ExtraReflectedRefs::Destruct_14017d7f0(char flags /* src: GU
 // array and append all of src's elements into it (growing as needed). AutoMemContext(0x61) + nested.
 void ExtraReflectedRefs::Copy(long long* src /* src: GUESS (medium) */) {
     SKD_FN(140183280);
-    Struct_140183280_dst* dst /* src: GUESS (medium) */ = (Struct_140183280_dst*)this;
+    ExtraReflectedRefs* dst /* src: GUESS (medium) */ = (ExtraReflectedRefs*)this;
     AutoMemContext tag(MC_GAME_EXTRADATA);
 
     int countA = ((long long (*)(long long*))(*(const ExtraReflectedRefs_vtbl**)dst)->GetType)((long long*)dst);  // src: GUESS (low)
@@ -129,15 +107,15 @@ void ExtraReflectedRefs::Copy(long long* src /* src: GUESS (medium) */) {
             AutoMemContext contextScope(MC_GAME_EXTRADATA);
             if (*data != 0) {
                 BSTArrayHeapAllocator_Deallocate(data);
-                *(int*)&dst->itemCount = 0;
+                *(int*)&dst->refs.size = 0;
             }
         }
-        unsigned total = (int)src[4] + (int)dst->itemCount;  // src: GUESS (medium)
-        if (total < *(unsigned int*)&dst->capacity) total = *(unsigned int*)&dst->capacity;
+        unsigned total = (int)src[4] + (int)dst->refs.size;  // src: GUESS (medium)
+        if (total < *(unsigned int*)&dst->refs.capacity) total = *(unsigned int*)&dst->refs.capacity;
         AllocFunctorH fn;
         fn.vtbl = &BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         fn.arr = data;
-        BSTArrayBase_SetAllocSize(&dst->itemCount, &fn, (int)dst->capacity, total, 4);
+        BSTArrayBase_SetAllocSize(&dst->refs.size, &fn, (int)dst->refs.capacity, total, 4);
         if ((int)src[4] != 0) {
             u64 i = 0;  // src: GUESS (medium)
             do {
@@ -145,7 +123,7 @@ void ExtraReflectedRefs::Copy(long long* src /* src: GUESS (medium) */) {
                 AllocFunctorH addFunctor;
                 addFunctor.vtbl = &BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
                 addFunctor.arr = data;
-                unsigned slot = BSTArrayBase_AddUninitialized(&dst->itemCount, &addFunctor, (int)dst->capacity, 4);  // src: GUESS (low)
+                unsigned slot = BSTArrayBase_AddUninitialized(&dst->refs.size, &addFunctor, (int)dst->refs.capacity, 4);  // src: GUESS (low)
                 if (slot != 0xffffffff)
                     *(unsigned*)(*data + (unsigned long long)slot * 4) = srcItems[i];
                 unsigned nextI = (unsigned)i + 1;  // src: GUESS (low)
@@ -160,12 +138,12 @@ void ExtraReflectedRefs::Copy(long long* src /* src: GUESS (medium) */) {
 // sub_1401833f0: TLS tag scope (set 0x61) around conditional holder release at a1+0x10.
 void ExtraReflectedRefs::ClearReferenceData() {
     SKD_FN(1401833f0);
-    Struct_1401833f0_self* self /* src: GUESS (medium) */ = (Struct_1401833f0_self*)this;
+    ExtraReflectedRefs* self /* src: GUESS (medium) */ = (ExtraReflectedRefs*)this;
     AutoMemContext tag(MC_GAME_EXTRADATA);  // src: GUESS (medium)
-    void** holder = (void**)&self->refList;  // src: GUESS (medium)
+    void** holder = (void**)&self->refs;  // src: GUESS (medium)
     if (*holder) {
         BSTArrayHeapAllocator_Deallocate(holder);
-        self->unk20 = 0;
+        self->refs.size = 0;
     }
 }
 

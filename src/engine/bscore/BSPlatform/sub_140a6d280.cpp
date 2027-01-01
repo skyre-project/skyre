@@ -15,20 +15,16 @@ extern "C" void* BSPlatform_FindEntryByNameAndKey(void* self, void* rec);  // 14
 extern "C" void BSPlatform_ContentId_dtor(void* self);  // 14125ad10
 extern "C" char DAT_141b58020[];
 
-extern "C" const char* sub_140a6d280(Struct_140a6caa0* self /* src: GUESS (high) */, Rec* rec /* src: GUESS (medium) */) {
-    try {
-        Rec recCopy;  // src: GUESS (medium) local copy of the record
-        Rec* copyPtr = (Rec*)BSPlatform_ContentId_ContentId_Copy(&recCopy, rec);  // src: GUESS (low)
-        Struct_140a6d280* nameRec = (Struct_140a6d280*)BSPlatform_FindEntryByNameAndKey(self, copyPtr);  // src: GUESS (medium)
-        const char* name = nullptr;  // src: GUESS (medium)
-        if (nameRec) {
-            const char* nameStr = (const char*)nameRec->title;  // src: GUESS (low)
-            name = str_Empty_19;  // default name string
-            if (nameStr) name = nameStr;
-        }
-        BSPlatform_ContentId_dtor(rec);
-        return name;  // src: GUESS (low)
-    } catch (...) {
-        throw;
+extern "C" const char* sub_140a6d280(Struct_140a6caa0* self /* src: GUESS (high) */, Rec* rec /* src: GUESS (medium) */) throw(...) {
+    Rec recCopy;  // src: GUESS (medium) local copy of the record
+    Rec* copyPtr = (Rec*)BSPlatform_ContentId_ContentId_Copy(&recCopy, rec);  // src: GUESS (low)
+    Struct_140a6d280* nameRec = (Struct_140a6d280*)BSPlatform_FindEntryByNameAndKey(self, copyPtr);  // src: GUESS (medium)
+    const char* name = nullptr;  // src: GUESS (medium)
+    if (nameRec) {
+        const char* nameStr = (const char*)nameRec->title;  // src: GUESS (low)
+        name = str_Empty_19;  // default name string
+        if (nameStr) name = nameStr;
     }
+    BSPlatform_ContentId_dtor(rec);
+    return name;  // src: GUESS (low)
 }

@@ -1,5 +1,6 @@
 // MovementHandlerArbiter: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MovementHandlerArbiter.h
+#include "static_fixed_name.h"
 #include "engine_slots.h"
 #include "types/IMovementAgentDataTracker.h"
 #include "types/MovementAgent.h"
@@ -40,7 +41,6 @@ struct Struct_141223960_pa {
 };
 static_assert(sizeof(Struct_141223960_pa) == 0x8, "Struct_141223960_pa layout");
 }
-
 
 // Opaque_141223b80_srcVec: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141223b80_srcVec;
@@ -173,8 +173,6 @@ extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int s
 extern "C" unsigned int DAT_14369a278;
 extern "C" int DAT_143350fd8;
 extern "C" char DAT_143350fd0[];
-extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb0f90
-extern "C" void BSFixedString_Release_On_b7300(void);  // 1417b7300
 // 1417b7300
 namespace {
 struct ArbGuard {
@@ -185,18 +183,6 @@ struct ArbGuard {
 struct Opaque_141223eb0_arg;
 // Opaque_141223eb0_localPtr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141223eb0_localPtr;
-namespace {
-// Struct_141223eb0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_141223eb0_self {
-    unsigned char _pad_0[0x48];
-    void* children;                        // 48  src: GUESS (low)
-    unsigned char _pad_50[0x8];
-    unsigned int agentCount;                 // 58  src: GUESS (medium)
-    unsigned char _pad_5C[0x4];
-};
-static_assert(sizeof(Struct_141223eb0_self) == 0x60, "Struct_141223eb0_self layout");
-}
-
 // sub_141223630  name: MovementHandlerArbiter::MovementHandlerArbiter  // src: GUESS (confidence: high) (placement-new of Arbiter at self, sets vtable, function-local static guards, folder class match)
 // MovementHandlerArbiter constructor (sub_141223630)
 void* MovementHandlerArbiter::Construct() {
@@ -459,37 +445,24 @@ unsigned int MovementHandlerArbiter::UpdateSmallDelta_141223dd0(unsigned int* sr
 }
 
 // sub_141223840  name: MovementHandlerArbiter::GetSingleton  // src: GUESS (confidence: medium) (static getter for "Handler Arbiter")
-// Thread-safe magic static getter for the "Handler Arbiter" singleton (TLS-checked fast path).
 // static
 MovementHandlerArbiter* MovementHandlerArbiter::GetSingleton() {
     SKD_FN(141223840);
-    ArbGuard guard;  // src: GUESS (low)
-    unsigned int tlsIndex = g_tls_index;  // src: GUESS (high)
-    ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[tlsIndex];  // src: GUESS (medium)
-    MovementHandlerArbiter* arbiter = (MovementHandlerArbiter*)MovementHandlerArbiter_GetSingleton_static_pMovementHandlerArbiter;  // src: GUESS (medium)
-    // Fast path: this thread's TLS slot already reflects the initialised guard.
-    if (MovementHandlerArbiter_GetSingleton_guard <= tlsBlock->initThreadEpoch)
-        return arbiter;  // src: GUESS (low)
-    ((void (*)(void* guard))crt_Init_thread_header)(&MovementHandlerArbiter_GetSingleton_guard);
-    if (MovementHandlerArbiter_GetSingleton_guard != -1)
-        return arbiter;  // src: GUESS (low)
-    BSFixedString_ctor_b0f90(arbiter, "Handler Arbiter");  // src: GUESS (low)
-    crt_atexit(BSFixedString_Release_On_b7300);
-    ((void (*)(void* guard))crt_Init_thread_footer)(&MovementHandlerArbiter_GetSingleton_guard);
-    return arbiter;  // src: GUESS (low)
+    static StaticFixedName name("Handler Arbiter");
+    return (MovementHandlerArbiter*)&name;
 }
 
 // sub_141223eb0  name: MovementHandlerArbiter::UpdateLargeDelta  // src: FO4_PDB (order: between 141223c90 and 141223f10; bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 117, here 85)
 void* MovementHandlerArbiter::UpdateLargeDelta_141223eb0(void* arg__p) {
     SKD_FN(141223eb0);
-    Struct_141223eb0_self* self = (Struct_141223eb0_self*)this;
+    MovementHandlerArbiter* self = (MovementHandlerArbiter*)this;
     Opaque_141223eb0_arg* arg /* src: GUESS (medium) */ = (Opaque_141223eb0_arg*)arg__p;
     __m128 localVec = _mm_loadu_ps((const float*)arg);  // src: GUESS (medium) copy of the 16-byte argument
     void* lastResult = &localVec;  // src: GUESS (medium) returned when there are no children
     Opaque_141223eb0_localPtr* localPtr = (Opaque_141223eb0_localPtr*)&localVec;  // src: GUESS (medium) address passed to each child's callback
     unsigned index = 0;  // src: GUESS (high) loop counter
-    for (; index < self->agentCount; index++) {
-        char** children = (char**)self->children;  // src: GUESS (medium) child pointer array
+    for (; index < self->agentsA.size; index++) {
+        char** children = (char**)self->agentsA.data;  // src: GUESS (medium) child pointer array
         char* child = children[index];  // src: GUESS (medium) current child object
         lastResult = (*(void* (**)(void*, void*))(*(char**)child + 0x18))(child, &localPtr);
     }

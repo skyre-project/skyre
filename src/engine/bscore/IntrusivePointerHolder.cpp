@@ -8,9 +8,5 @@ extern "C" void BSScript_BoundScript_DecRef(int* self);  // 140630200
 void IntrusivePointerHolder::Destruct_1409b7310() {
     SKD_FN(1409b7310);
     int** handle /* src: GUESS (low) */ = (int**)this;
-    try {
-        BSScript_BoundScript_DecRef(*handle);
-    } catch (...) {
-        throw;
-    }
+    BSScript_BoundScript_DecRef(*handle);
 }

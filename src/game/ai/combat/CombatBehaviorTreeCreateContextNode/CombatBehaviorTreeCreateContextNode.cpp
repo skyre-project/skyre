@@ -5,7 +5,7 @@
 #include "types/Struct_14080a650.h"
 #include "types/CombatAimController.h"
 #include "types/CombatController.h"
-#include "types/Struct_14055f110.h"
+#include "types/_nested.h"
 #include "types/MemoryManager.h"
 #include "types/NiRefObject.h"
 #include "types/CombatBehaviorTreeNode.h"
@@ -414,10 +414,10 @@ void CombatBehaviorTreeCreateContextNode::Enter_CombatBehaviorContextAcquireWeap
     record->unk30 = 0;
     __m128i savedHeader = _mm_loadu_si128((__m128i*)&((CombatBehaviorThread*)self)->currentContextPtr.stack);  // src: GUESS (medium)
     unsigned char outSlot[0x10];  // src: GUESS (low)
-    Struct_14055f110* slotPtr = (Struct_14055f110*)ByteBuffer_ReserveAdvance((void**)self, (void**)outSlot, 0x10);  // src: GUESS (medium)
+    clib::CombatBehaviorStack__ObjectPtr* slotPtr = (clib::CombatBehaviorStack__ObjectPtr*)ByteBuffer_ReserveAdvance((void**)self, (void**)outSlot, 0x10);  // src: GUESS (medium)
     char* dst = nullptr;  // src: GUESS (medium)
-    if (slotPtr->buffer)
-        dst = *(char**)(slotPtr->buffer) + slotPtr->offset;
+    if (slotPtr->stack)
+        dst = *(char**)(slotPtr->stack) + slotPtr->pos;
     _mm_storeu_si128((__m128i*)dst, savedHeader);
     unsigned long long savedField138 = ((Struct_140878fa0_self*)self)->currentNode;  // src: GUESS (medium)
     __m128i newHeader = _mm_loadu_si128((__m128i*)header);  // src: GUESS (medium)
@@ -449,11 +449,11 @@ void CombatBehaviorTreeCreateContextNode::Enter_CombatBehaviorContextDodgeThreat
     unsigned char scratch[24];  // src: GUESS (medium) output buffer for the lookup
     ByteBuffer_ReserveAdvance((void**)self, (void**)&saved, 1);
     __m128i record = _mm_loadu_si128((__m128i*)&((CombatBehaviorThread*)self)->currentContextPtr.stack);  // src: GUESS (medium) value at self+0x128
-    Struct_14055f110* slot = (Struct_14055f110*)ByteBuffer_ReserveAdvance((void**)self, (void**)scratch, 16);  // src: GUESS (medium) resolved slot pointer
+    clib::CombatBehaviorStack__ObjectPtr* slot = (clib::CombatBehaviorStack__ObjectPtr*)ByteBuffer_ReserveAdvance((void**)self, (void**)scratch, 16);  // src: GUESS (medium) resolved slot pointer
     char* dst;  // src: GUESS (medium) destination for the stored record
     Struct_14055ebd0* base = (Struct_14055ebd0*)*((void**)slot);  // src: GUESS (medium) base of the resolved slot
     if (base) {
-        dst = (char*)base->buffer + slot->offset;
+        dst = (char*)base->buffer + slot->pos;
     } else {
         dst = nullptr;
     }
@@ -535,10 +535,10 @@ char CombatBehaviorTreeCreateContextNode::ExchangeTransform(char* self /* src: G
     __m128i* xform /* src: GUESS (medium) */ = (__m128i*)xform__p;
     __m128i oldXform = _mm_loadu_si128((__m128i*)&((CombatBehaviorThread*)self)->currentContextPtr.stack);  // src: GUESS (medium)
     void* slotBuf[2];  // src: GUESS (low)
-    Struct_14055f110* slotRef = (Struct_14055f110*)ByteBuffer_ReserveAdvance((void**)self, slotBuf, 0x10);  // src: GUESS (low)
+    clib::CombatBehaviorStack__ObjectPtr* slotRef = (clib::CombatBehaviorStack__ObjectPtr*)ByteBuffer_ReserveAdvance((void**)self, slotBuf, 0x10);  // src: GUESS (low)
     Opaque_140892440_slotPtr* slotPtr;  // src: GUESS (medium)
     if (*(char**)slotRef)
-        slotPtr = (Opaque_140892440_slotPtr*)(*(char**)*((void**)slotRef) + slotRef->offset);
+        slotPtr = (Opaque_140892440_slotPtr*)(*(char**)*((void**)slotRef) + slotRef->pos);
     else
         slotPtr = 0;
     __m128i newXform = _mm_loadu_si128(xform);  // src: GUESS (medium)
@@ -609,15 +609,15 @@ void CombatBehaviorTreeCreateContextNode::Enter_CombatBehaviorContextFlankingMov
     __m128i rec;  // src: GUESS (medium) located 16-byte record
     __m128i saved;  // src: GUESS (medium) copy of the slot at +0x128
     unsigned char outBuf[24];  // src: GUESS (medium) scratch output for the locator
-    Struct_14055f110* slot;  // src: GUESS (medium) locator result
+    clib::CombatBehaviorStack__ObjectPtr* slot;  // src: GUESS (medium) locator result
     char* dst;  // src: GUESS (medium) destination of the record write
     ByteBuffer_ReserveAdvance((void**)apThread, (void**)&rec, 8);
     dst = 0;
     *(unsigned long long*)(*(char**)apThread + ((Struct_14089cf10_rec*)(&rec))->unk08) = 0;
     saved = _mm_loadu_si128((__m128i*)&((CombatBehaviorThread*)apThread)->currentContextPtr.stack);
-    slot = (Struct_14055f110*)ByteBuffer_ReserveAdvance((void**)apThread, (void**)outBuf, 0x10);
-    if (slot->buffer)
-        dst = *(char**)(slot->buffer) + slot->offset;
+    slot = (clib::CombatBehaviorStack__ObjectPtr*)ByteBuffer_ReserveAdvance((void**)apThread, (void**)outBuf, 0x10);
+    if (slot->stack)
+        dst = *(char**)(slot->stack) + slot->pos;
     _mm_storeu_si128((__m128i*)dst, saved);
     _mm_storeu_si128((__m128i*)&((CombatBehaviorThread*)apThread)->currentContextPtr.stack, rec);
     CombatBehaviorThread_Descend(apThread, 0);
@@ -657,10 +657,10 @@ void CombatBehaviorTreeCreateContextNode::Enter_CombatBehaviorContextFlee(void* 
     *(uint64_t*)((char*)self->buffer + ((Struct_1408a7070_slotA*)(&slotA))->offset) = 0;
     slotSaved = *(__m128i*)((Struct_1408a7070_self*)self)->currentNodeRef;
 
-    Struct_14055f110* resultSlot = (Struct_14055f110*)ByteBuffer_ReserveAdvance((void**)apThread, (void**)outBuf, 16);  // src: GUESS (medium)
+    clib::CombatBehaviorStack__ObjectPtr* resultSlot = (clib::CombatBehaviorStack__ObjectPtr*)ByteBuffer_ReserveAdvance((void**)apThread, (void**)outBuf, 16);  // src: GUESS (medium)
     char* dst = 0;  // src: GUESS (medium)
     if (*((void**)resultSlot))
-        dst = *(char**)(*((void**)resultSlot)) + resultSlot->offset;
+        dst = *(char**)(*((void**)resultSlot)) + resultSlot->pos;
 
     unsigned int tlsIndex = (g_tls_index);  // src: GUESS (medium)
     ModuleTlsBlock** tebTls = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
@@ -690,10 +690,10 @@ void CombatBehaviorTreeCreateContextNode::Enter_CombatBehaviorContextHide(char* 
     // zero the 8-byte slot reserved at keyPair.hi
     *(unsigned long long*)(*(char**)apThread + (unsigned)keyPair.hi) = 0;
     savedTail = *(OW*)((Struct_1408a7070_self*)apThread)->currentNodeRef;
-    Struct_14055f110* slot = (Struct_14055f110*)ByteBuffer_ReserveAdvance((void**)apThread, (void**)buf, 0x10);  // src: GUESS (low)
+    clib::CombatBehaviorStack__ObjectPtr* slot = (clib::CombatBehaviorStack__ObjectPtr*)ByteBuffer_ReserveAdvance((void**)apThread, (void**)buf, 0x10);  // src: GUESS (low)
     char* dst = 0;  // src: GUESS (low)
     if (*((void**)slot))
-        dst = *(char**)*((void**)slot) + slot->offset;
+        dst = *(char**)*((void**)slot) + slot->pos;
     // store the saved tail at dst, then install the new key pair at self+0x128
     *(OW*)dst = savedTail;
     *(OW*)((Struct_1408a7070_self*)apThread)->currentNodeRef = keyPair;
@@ -722,10 +722,10 @@ long long CombatBehaviorTreeCreateContextNode::Enter_CombatBehaviorContextRanged
     CombatTrackTargetAimController* newObj = nullptr;  // src: GUESS (medium)
     *(unsigned long long*)((*(char**)apThread) + pairOffset) = 0;
     __m128i savedPtrPair = _mm_loadu_si128((__m128i*)&((CombatBehaviorThread*)apThread)->currentContextPtr.stack);  // src: GUESS (medium)
-    Struct_14055f110* slotEntry = (Struct_14055f110*)ByteBuffer_ReserveAdvance((void**)apThread, (void**)scratch16, 16);  // src: GUESS (medium)
+    clib::CombatBehaviorStack__ObjectPtr* slotEntry = (clib::CombatBehaviorStack__ObjectPtr*)ByteBuffer_ReserveAdvance((void**)apThread, (void**)scratch16, 16);  // src: GUESS (medium)
     char* dst;  // src: GUESS (medium)
     if (*((void**)slotEntry))
-        dst = *(char**)*((void**)slotEntry) + slotEntry->offset;
+        dst = *(char**)*((void**)slotEntry) + slotEntry->pos;
     else
         dst = nullptr;
     _mm_storeu_si128((__m128i*)dst, savedPtrPair);
@@ -784,10 +784,10 @@ long long CombatBehaviorTreeCreateContextNode::Enter_CombatBehaviorContextSearch
     *(long long*)(offset + base) = 0;
     ((Struct_1408cf090_offset*)((char*)offset + base))->unk08 = 0;
     __m128 pair = _mm_loadu_ps((float*)&((CombatBehaviorThread*)self)->currentContextPtr.stack);  // src: GUESS (medium) saved self+0x128 pair
-    Struct_14055f110* handle = (Struct_14055f110*)ByteBuffer_ReserveAdvance((void**)self, (void**)rangeOut, 16);  // src: GUESS (low) returned handle
+    clib::CombatBehaviorStack__ObjectPtr* handle = (clib::CombatBehaviorStack__ObjectPtr*)ByteBuffer_ReserveAdvance((void**)self, (void**)rangeOut, 16);  // src: GUESS (low) returned handle
     char* dst = 0;  // src: GUESS (low) destination for pair store
     if (*((void**)handle))
-        dst = (char*)(*(long long*)(*((void**)handle)) + handle->offset);
+        dst = (char*)(*(long long*)(*((void**)handle)) + handle->pos);
     _mm_storeu_ps((float*)dst, pair);
     long long prevField = ((Struct_140889210_apThread*)self)->currentNode;  // src: GUESS (medium) value compared after the call
     __m128 pairCopy = _mm_loadu_ps((float*)slotRecord);  // src: GUESS (medium) copy of slot record
@@ -827,10 +827,10 @@ long long CombatBehaviorTreeCreateContextNode::Enter_CombatBehaviorContextCover(
     ByteBuffer_ReserveAdvance((void**)apThread, (void**)&keyBuf, 8);
     *(unsigned long long*)((unsigned long long)((Struct_1408d6ab0_keyBuf*)(&keyBuf))->bufferOffset + *(unsigned long long*)apThread) = 0;
     __m128i saved = _mm_loadu_si128((__m128i*)&((CombatBehaviorThread*)apThread)->currentContextPtr.stack);  // src: GUESS (medium) block at +0x128
-    Struct_14055f110* slot = (Struct_14055f110*)ByteBuffer_ReserveAdvance((void**)apThread, (void**)tmpBuf, 16);  // src: GUESS (low)
+    clib::CombatBehaviorStack__ObjectPtr* slot = (clib::CombatBehaviorStack__ObjectPtr*)ByteBuffer_ReserveAdvance((void**)apThread, (void**)tmpBuf, 16);  // src: GUESS (low)
     char* dst;  // src: GUESS (low) write destination
     if (*(void**)slot)
-        dst = (char*)(**(char***)slot) + slot->offset;
+        dst = (char*)(**(char***)slot) + slot->pos;
     else
         dst = 0;
     unsigned tlsIndex = (g_tls_index);  // src: GUESS (low)

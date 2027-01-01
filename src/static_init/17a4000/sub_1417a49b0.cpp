@@ -17,18 +17,14 @@ static_assert(sizeof(Struct_1417a49b0_p) == 0x2C, "Struct_1417a49b0_p layout");
 
 extern "C" void* DAT_143255c68;
 
-extern "C" __int64 sub_1417a49b0() {
-  try {
+extern "C" __int64 sub_1417a49b0() throw(...) {
     Struct_1417a49b0_p* p = (Struct_1417a49b0_p*)BookMenu_spBookREFR;
     unsigned int result = 0;
     if (p) {
-      char* v = (char*)&p->handleRefObject;
-      result = (unsigned int)_InterlockedExchangeAdd((volatile long*)&p->refCount, -1) - 1;
-      if ((result & 0x3ff) == 0)
-        return ((long long (*)(void *))(*(const NiRefObject_vtbl**)v)->DeleteThis)(v);
+  char* v = (char*)&p->handleRefObject;
+  result = (unsigned int)_InterlockedExchangeAdd((volatile long*)&p->refCount, -1) - 1;
+  if ((result & 0x3ff) == 0)
+    return ((long long (*)(void *))(*(const NiRefObject_vtbl**)v)->DeleteThis)(v);
     }
     return (__int64)result;
-  } catch (...) {
-    throw;
-  }
 }

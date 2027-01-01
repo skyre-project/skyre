@@ -12,7 +12,7 @@
 #include <math.h>
 #include <stdint.h>
 #include <windows.h>
-#include "types/Struct_140152b50.h"
+#include "types/BSResourceEntry.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -111,7 +111,7 @@ void* Stars::Destruct() {
             refMember->DeleteThis();
     }
     // global node ref, released via ReleasePooledNodeRef (sub_14020c650)
-    Struct_140152b50* node = (Struct_140152b50*)hStars;  // src: GUESS (medium)
+    BSResourceEntry* node = (BSResourceEntry*)hStars;  // src: GUESS (medium)
     if (node) {
         hStars = 0;
         BSModelDB_ReleaseEntry((char*)node);
@@ -267,7 +267,7 @@ long long Stars::LoadGeometry(char* name /* src: GUESS (medium) */) {
     SKD_FN(14041aa00);
     if (name && *name) {
         // release the previously cached global node before queueing a new mesh
-        Struct_140152b50* cachedNode = (Struct_140152b50*)hStars;  // src: GUESS (medium) previously cached global node
+        BSResourceEntry* cachedNode = (BSResourceEntry*)hStars;  // src: GUESS (medium) previously cached global node
         if (cachedNode) {
             hStars = 0;
             BSModelDB_ReleaseEntry((char*)cachedNode);
@@ -320,7 +320,7 @@ Stars* Stars::DeletingDtor(unsigned int deleteFlag /* src: GUESS (medium) */) {
         if (_InterlockedExchangeAdd((volatile long*)refCount + 2, -1) == 1)
             refCount->DeleteThis();
     }
-    Struct_140152b50* node = (Struct_140152b50*)hStars;  // src: GUESS (medium)
+    BSResourceEntry* node = (BSResourceEntry*)hStars;  // src: GUESS (medium)
     if (node) {
         hStars = 0;
         // ReleasePooledNodeRef (known name from call-site analysis)

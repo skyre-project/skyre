@@ -131,7 +131,7 @@ struct BSTriShape : public BSGeometry {
     SKD_METHOD BSTriShape* Construct_140ef2250();       // sub_140ef2250
     SKD_METHOD void Destruct_140ef2290();               // sub_140ef2290
     SKD_METHOD void Destruct_140ef24d0();               // sub_140ef24d0
-    SKD_METHOD BSTriShape* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_140ef25a0
+    __declspec(noinline) BSTriShape* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_140ef25a0
     SKD_METHOD long long CopyMembers(BSTriShape* pkDest /* name src: FO4_PDB */, NiCloningProcess* kCloning /* name src: FO4_PDB */); // sub_140ef1ba0
     static SKD_METHOD void* CreateObject();             // sub_140ef2130
 };

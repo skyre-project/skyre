@@ -90,7 +90,7 @@ struct CombatInventory {
     SKD_METHOD char RegisterEntryAndDispatchMatches(TESAmmo* newEntry /* src: GUESS (medium) */); // sub_140827510
     SKD_METHOD void UpdateTargetStateFromOwnerHandle(); // sub_140829b20
     SKD_METHOD void PeriodicUpdate();                   // sub_140824260
-    SKD_METHOD char CombatUtil_CanTargetWithClearLOS(MagicItem* other /* src: GUESS (low) */); // sub_140827e20
+    __declspec(noinline) char CombatUtil_CanTargetWithClearLOS(MagicItem* other /* src: GUESS (low) */); // sub_140827e20
 };
 
 static_assert(sizeof(CombatInventory) == 0x1C8, "CombatInventory layout");

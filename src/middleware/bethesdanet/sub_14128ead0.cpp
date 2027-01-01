@@ -16,16 +16,12 @@ struct Pair {
 };
 }
 
-extern "C" long long sub_14128ead0() {
-    try {
-        Pair s;
-        _mm_store_si128((__m128i*)&s, _mm_setzero_si128());
-        bnet_OwnedPointer_assign_8e890(g_bnet_AssertCallback, &s);
-        PairFn f = s.fn;
-        if (f)
-            return f(s.ctx);
-        return (long long)f;
-    } catch (...) {
-        throw;
-    }
+extern "C" long long sub_14128ead0() throw(...) {
+    Pair s;
+    _mm_store_si128((__m128i*)&s, _mm_setzero_si128());
+    bnet_OwnedPointer_assign_8e890(g_bnet_AssertCallback, &s);
+    PairFn f = s.fn;
+    if (f)
+        return f(s.ctx);
+    return (long long)f;
 }

@@ -45,69 +45,65 @@ extern "C" char DAT_141b59938[];
 extern "C" char DAT_141b5c690[];
 
 // locals: src: GUESS (confidence: low) (named from their use)
-extern "C" void* sub_141617af0(char* archive /* src: GUESS (low) */, void* anchor /* src: GUESS (low) */, Struct_141617af0_holderA* holderB /* src: GUESS (low) */, Struct_141617af0_holderA* holderA /* src: GUESS (low) */) {
+extern "C" void* sub_141617af0(char* archive /* src: GUESS (low) */, void* anchor /* src: GUESS (low) */, Struct_141617af0_holderA* holderB /* src: GUESS (low) */, Struct_141617af0_holderA* holderA /* src: GUESS (low) */) throw(...) {
     (void)archive;
-    try {
-        UI_DialogYesNo* dialog = (UI_DialogYesNo*)MemoryManager::Instance().Allocate(0x148, 0, false);  // src: GUESS (medium)
-        if (dialog) {
-            dialog->UI_Dialog::Construct();
-            *(void**)dialog = UI_DialogYesNo_vftable;
-            *(void**)&dialog->messageText = 0;
-            *(void**)&dialog->unkB8 = 0;
-            *(void**)&dialog->unkC0 = 0;
-            dialog->yesHandler = 0;
-            dialog->noHandler = 0;
-            dialog->unk50 = 7;
-        } else {
-            dialog = 0;
-        }
-        __m128 params = *(__m128*)kVec4_1320_630_2520_1530;  // src: GUESS (low)
-        struct alignas(8) v17_frame {  // frame_fix: retail frame object firstScratch (firstScratch,firstChild), class 25
-            char v17[56];               // 00
-            void* v18;                  // 38
-        } v17_ff;
-        typedef char v17_ff_t[56];
-        v17_ff_t& firstScratch = v17_ff.v17;
-        typedef void* v18_ff_t;
-        v18_ff_t& firstChild = v17_ff.v18;
-        struct alignas(8) v19_frame {  // frame_fix: retail frame object secondScratch (secondScratch,secondChild), class 25
-            char v19[56];               // 00
-            void* v20;                  // 38
-        } v19_ff;
-        typedef char v19_ff_t[56];
-        v19_ff_t& secondScratch = v19_ff.v19;
-        typedef void* v20_ff_t;
-        v20_ff_t& secondChild = v19_ff.v20;
-        firstChild = 0;
-        char* a4Child = (char*)holderA->callback;  // src: GUESS (medium)
-        if (a4Child)
-            firstChild = (*(void* (**)(void*, void*))(*(char**)a4Child + 0))(a4Child, firstScratch);
-        secondChild = 0;
-        char* a3Child = (char*)holderB->callback;  // src: GUESS (medium)
-        if (a3Child)
-            secondChild = (*(void* (**)(void*, void*))(*(char**)a3Child + 0))(a3Child, secondScratch);
-        void* lastResult = UI_DialogYesNo_InitChildWidgets(dialog, &params, anchor, secondScratch, firstScratch);  // src: GUESS (low)
-        UI_DialogYesNo* dialogItem = dialog;  // src: GUESS (medium)
-        Struct_141617af0_queue* queue = (Struct_141617af0_queue*)(g_MemoryManager_Shutdown_bb9b0_pGlobalMgr + 0x90);  // src: GUESS (medium)
-        Struct_141617af0_queueEnd* queueEnd = (Struct_141617af0_queueEnd*)queue->queueEnd;  // src: GUESS (medium)
-        if ((void**)queue->capacityEnd == (void**)queueEnd) {
-            lastResult = std_vector_EmplaceReallocate_2f9c0(queue, queueEnd, &dialogItem);  // src: GUESS (low)
-        } else {
-            *(void**)queueEnd = dialogItem;
-            queue->queueEnd = &queueEnd->unk08;
-        }
-        char* a3Child2 = (char*)holderB->callback;  // src: GUESS (medium)
-        if (a3Child2) {
-            lastResult = (*(void* (**)(void*, bool))(*(char**)a3Child2 + 0x20))(a3Child2, a3Child2 != (char*)holderB);
-            holderB->callback = 0;
-        }
-        char* a4Child2 = (char*)holderA->callback;  // src: GUESS (medium)
-        if (a4Child2) {
-            lastResult = (*(void* (**)(void*, bool))(*(char**)a4Child2 + 0x20))(a4Child2, a4Child2 != (char*)holderA);
-            holderA->callback = 0;
-        }
-        return lastResult;  // src: GUESS (low)
-    } catch (...) {
-        throw;
+    UI_DialogYesNo* dialog = (UI_DialogYesNo*)MemoryManager::Instance().Allocate(0x148, 0, false);  // src: GUESS (medium)
+    if (dialog) {
+        dialog->UI_Dialog::Construct();
+        *(void**)dialog = UI_DialogYesNo_vftable;
+        *(void**)&dialog->messageText = 0;
+        *(void**)&dialog->unkB8 = 0;
+        *(void**)&dialog->unkC0 = 0;
+        dialog->yesHandler = 0;
+        dialog->noHandler = 0;
+        dialog->unk50 = 7;
+    } else {
+        dialog = 0;
     }
+    __m128 params = *(__m128*)kVec4_1320_630_2520_1530;  // src: GUESS (low)
+    struct alignas(8) v17_frame {  // frame_fix: retail frame object firstScratch (firstScratch,firstChild), class 25
+        char v17[56];               // 00
+        void* v18;                  // 38
+    } v17_ff;
+    typedef char v17_ff_t[56];
+    v17_ff_t& firstScratch = v17_ff.v17;
+    typedef void* v18_ff_t;
+    v18_ff_t& firstChild = v17_ff.v18;
+    struct alignas(8) v19_frame {  // frame_fix: retail frame object secondScratch (secondScratch,secondChild), class 25
+        char v19[56];               // 00
+        void* v20;                  // 38
+    } v19_ff;
+    typedef char v19_ff_t[56];
+    v19_ff_t& secondScratch = v19_ff.v19;
+    typedef void* v20_ff_t;
+    v20_ff_t& secondChild = v19_ff.v20;
+    firstChild = 0;
+    char* a4Child = (char*)holderA->callback;  // src: GUESS (medium)
+    if (a4Child)
+        firstChild = (*(void* (**)(void*, void*))(*(char**)a4Child + 0))(a4Child, firstScratch);
+    secondChild = 0;
+    char* a3Child = (char*)holderB->callback;  // src: GUESS (medium)
+    if (a3Child)
+        secondChild = (*(void* (**)(void*, void*))(*(char**)a3Child + 0))(a3Child, secondScratch);
+    void* lastResult = UI_DialogYesNo_InitChildWidgets(dialog, &params, anchor, secondScratch, firstScratch);  // src: GUESS (low)
+    UI_DialogYesNo* dialogItem = dialog;  // src: GUESS (medium)
+    Struct_141617af0_queue* queue = (Struct_141617af0_queue*)(g_MemoryManager_Shutdown_bb9b0_pGlobalMgr + 0x90);  // src: GUESS (medium)
+    Struct_141617af0_queueEnd* queueEnd = (Struct_141617af0_queueEnd*)queue->queueEnd;  // src: GUESS (medium)
+    if ((void**)queue->capacityEnd == (void**)queueEnd) {
+        lastResult = std_vector_EmplaceReallocate_2f9c0(queue, queueEnd, &dialogItem);  // src: GUESS (low)
+    } else {
+        *(void**)queueEnd = dialogItem;
+        queue->queueEnd = &queueEnd->unk08;
+    }
+    char* a3Child2 = (char*)holderB->callback;  // src: GUESS (medium)
+    if (a3Child2) {
+        lastResult = (*(void* (**)(void*, bool))(*(char**)a3Child2 + 0x20))(a3Child2, a3Child2 != (char*)holderB);
+        holderB->callback = 0;
+    }
+    char* a4Child2 = (char*)holderA->callback;  // src: GUESS (medium)
+    if (a4Child2) {
+        lastResult = (*(void* (**)(void*, bool))(*(char**)a4Child2 + 0x20))(a4Child2, a4Child2 != (char*)holderA);
+        holderA->callback = 0;
+    }
+    return lastResult;  // src: GUESS (low)
 }

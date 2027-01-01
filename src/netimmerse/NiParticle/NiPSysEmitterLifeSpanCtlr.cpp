@@ -1,5 +1,6 @@
 // NiPSysEmitterLifeSpanCtlr: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiPSysEmitterLifeSpanCtlr.h
+#include "ni_target_modifier.h"
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/NiObjectNET.h"
@@ -13,14 +14,6 @@
 
 namespace {
 struct Struct_140faea20_chainNode;
-}
-namespace {
-// Struct_140faea20_subject: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140faea20_subject {
-    unsigned char _pad_0[0x168];
-    Struct_140faea20_chainNode* modifierList;  // 168  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140faea20_subject) == 0x170, "Struct_140faea20_subject layout");
 }
 
 namespace {
@@ -83,7 +76,6 @@ struct NiPSysEmitterLifeSpanCtlr : NiPSysModifierFloatCtlr {
 }  // namespace made
 extern "C" char DAT_141a637d0[];
 extern "C" void NiPSysModifierFloatCtlr_CopyMembers();  // 140fc0920
-extern "C" void** NiPSysModifierFloatCtlr_ctor(void** self);  // 140fc0d30
 extern "C" char DAT_14331f1a0[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" unsigned int DAT_14369a278;
@@ -96,18 +88,10 @@ struct NiPSysModifierFloatCtlr;
 // sub_140fae7e0: TLS-tagged allocate+construct NiPSysInitialRotAngleCtlr (0x60 bytes), call helper, restore tag.
 void** NiPSysEmitterLifeSpanCtlr::CreateClone(NiCloningProcess* data /* src: FO4_PDB */ /* src: GUESS (low) */) {
     SKD_FN(140fae7e0);
-    AutoMemContext g(MC_GB_PARTICLES);
-    void** obj = (void**)MemoryManager::Instance().Allocate(0x60ULL, 0, false);  // src: GUESS (medium)
-    void** result;  // src: GUESS (medium)
-    if (obj) {
-        ::NiPSysModifierFloatCtlr_ctor(obj);
-        *obj = NiPSysEmitterLifeSpanCtlr_vftable;
-        result = obj;
-    } else {
-        result = nullptr;
-    }
-    ((void (*)(char*, void*, void*))NiPSysModifierFloatCtlr_CopyMembers)((char*)this, result, data);
-    return result;
+    AutoMemContext context(MC_GB_PARTICLES);
+    void** clone = (void**)new made::NiPSysEmitterLifeSpanCtlr;
+    ((void (*)(char*, void*, void*))NiPSysModifierFloatCtlr_CopyMembers)((char*)this, clone, data);
+    return clone;
 }
 
 // sub_140fae9c0  name: NiPSysEmitterLifeSpanCtlr::NiPSysEmitterLifeSpanCtlr  // src: EXE (RTTI NiPSysEmitterLifeSpanCtlr; constructor stores vtbl_141a637d0)
@@ -130,36 +114,9 @@ NiPSysEmitterLifeSpanCtlr* NiPSysEmitterLifeSpanCtlr::Construct_140fae9f0() {
 }
 
 // sub_140faea20  name: NiPSysEmitterLifeSpanCtlr::InterpTargetIsCorrectType  // src: FNV_XBOX_PDB (vtable slot 0x3c of NiPSysEmitterLifeSpanCtlr, by order between named slots)
-// sub_140faea20: list search keyed on a1+0x50 via a2+0x168 chain, then sentinel walk on vcall result
 bool NiPSysEmitterLifeSpanCtlr::InterpTargetIsCorrectType(NiObjectNET* subject /* src: FO4_PDB */ /* src: GUESS (low) */) {
     SKD_FN(140faea20);
-    // base check first: the modifier-level test must pass before walking the list
-    if (!((NiPSysModifierCtlr*)this)->InterpTargetIsCorrectType((char*)subject))
-        return 0;
-    Struct_140faea20_chainNode* chainNode = ((Struct_140faea20_subject*)subject)->modifierList;  // src: GUESS (medium) head of list at subject+0x168
-    if (!chainNode)
-        return 0;
-    Struct_140faea20_entry* entry;  // src: GUESS (medium) list entry whose payload matches this->unk50
-    for (;;) {
-        entry = chainNode->modifier;
-        chainNode = chainNode->next;
-        if (entry) {
-            if (entry->name == *(void**)&this->modifierName)
-                break;
-        }
-        if (!chainNode)
-            return 0;
-    }
-    Struct_140faea20_resultObj* resultObj = (Struct_140faea20_resultObj*)(*(void* (**)(void*))(entry->vtbl)->unk10)(entry);  // src: GUESS (low) virtual getter on entry
-    if (!resultObj)
-        return 0;
-    // walk the next-link chain until it reaches the sentinel object
-    while ((void*)resultObj != (void*)NiPSysEmitter_ms_RTTI) {
-        resultObj = resultObj->next;
-        if (!resultObj)
-            return 0;
-    }
-    return 1;
+    return modifier_ctlr::TargetHasModifier(this, subject, NiPSysEmitter_ms_RTTI);
 }
 
 // sub_140faeb90  name: NiPSysEmitterLifeSpanCtlr::~NiPSysEmitterLifeSpanCtlr  // src: FNV_XBOX_PDB (vtable slot 0x0 of NiPSysEmitterLifeSpanCtlr, by order between named slots)

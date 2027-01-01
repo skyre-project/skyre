@@ -17,15 +17,11 @@ extern "C" char DAT_141b006c0[];
 extern "C" char DAT_141afd3e0[];
 
 extern "C" void* sub_1413909c0(Struct_1413909c0_self* self) noexcept {
-    try {
-        *(void**)self = bnet_BaseCallbackJob_Job_vftable;
-        void (*fn)(void*) = *(void (**)(void*))self->deleter;
-        if (fn)
-            fn(self->resource);
-        self->resource = 0;
-        *(void**)self = bnet_Job_vftable;
-        return bnet_Job_vftable;
-    } catch (...) {
-        throw;
-    }
+    *(void**)self = bnet_BaseCallbackJob_Job_vftable;
+    void (*fn)(void*) = *(void (**)(void*))self->deleter;
+    if (fn)
+        fn(self->resource);
+    self->resource = 0;
+    *(void**)self = bnet_Job_vftable;
+    return bnet_Job_vftable;
 }

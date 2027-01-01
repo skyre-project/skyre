@@ -7,7 +7,7 @@
 #include "types/TESBoundObject.h"
 #include <intrin.h>
 #include <stdint.h>
-#include "types/Struct_1406de5c0.h"
+#include "types/ActorEquipManager.h"
 #include "global_names.h"  // global names
 struct Actor;
 struct CombatInventoryItemRanged;
@@ -138,7 +138,7 @@ void CombatBehaviorEquipRangedWeapon::Enter() {
         unsigned long long curId = (unsigned long long)((TESObjectREFR*)obj)->GetCurrentAmmo();  // src: GUESS (low) (virtual getter on obj)
         TESBoundObject* wantId = (TESBoundObject*)CombatInventoryItemRanged_QAmmo((CombatInventoryItemRanged*)entry->rangedItem);  // src: GUESS (low)
         if (curId != (unsigned long long)wantId) {
-            Struct_1406de5c0* mgr = (Struct_1406de5c0*)ActorEquipManager_pInstance;  // src: GUESS (medium) (equip manager singleton)
+            ActorEquipManager* mgr = (ActorEquipManager*)ActorEquipManager_pInstance;  // src: GUESS (medium) (equip manager singleton)
             unsigned int itemCount = (unsigned int)(uintptr_t)PlayerCharacter_GetItemCount(obj, wantId);  // src: GUESS (low)
             ActorEquipManager_EquipObject_dc310(mgr, obj, wantId, 0, itemCount, 0, 1, 0, 1, 0);
         }

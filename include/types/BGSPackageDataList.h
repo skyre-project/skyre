@@ -1,10 +1,11 @@
-// BGSPackageDataList -- the class owns functions of the original (names from its link map / debug information); its members are not known yet.
+// BGSPackageDataList -- the class owns functions of the original (names from its link map / debug information); its members are known in part (below)
 // Declares the methods of src/shared/tesforms/BGSPackageDataList.cpp;
 // keep it in step with the class file.
 #pragma once
 #include <stddef.h>
 #include <stdint.h>
 #include "skd.h"
+#include "types/_nested.h"
 
 struct TESFile;  // classhdr: method type
 struct TESPackage;  // classhdr: method type
@@ -26,4 +27,14 @@ struct BGSPackageDataList {
     SKD_METHOD long long GetByUID(char key /* src: GUESS (medium) */); // sub_14044bcd0
     SKD_METHOD char GetUIDForData(__int64 needle /* src: GUESS (low) */); // sub_14044c140
     SKD_METHOD bool QUsesCurrLoc();                     // sub_14044c460
+
+    // members: what the code uses; offsets from the original's code, the end of the class is not known
+    int64_t data;                             // 00  // src: FO4_PDB (confidence: high) BGSPackageDataList::pDataA (GetByUID gives the entry of the same index)
+    int64_t uids;                             // 08  // src: FO4_PDB (confidence: high) BGSPackageDataList::pUIDsA (one byte per entry, searched by GetByUID)
+    uint16_t dataSize;                        // 10  // src: FO4_PDB (confidence: high) BGSPackageDataList::uiDataSize
+    uint8_t nextUID;                          // 12  // src: FO4_PDB (confidence: medium) BGSPackageDataList::ucNextUID
+    unsigned char _pad_13[0x5];
 };
+static_assert(offsetof(BGSPackageDataList, data) == 0x00, "BGSPackageDataList layout");
+static_assert(offsetof(BGSPackageDataList, uids) == 0x08, "BGSPackageDataList layout");
+static_assert(offsetof(BGSPackageDataList, dataSize) == 0x10, "BGSPackageDataList layout");

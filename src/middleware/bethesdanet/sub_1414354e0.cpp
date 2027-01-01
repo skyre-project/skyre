@@ -26,16 +26,12 @@ extern "C" void JsonWriter_BeginObject(char* self);  // 141301070
 extern "C" void JsonWriter_EndObject(Q* self);  // 1413010b0
 extern "C" void bnet_Request_AddMaskedField_d4330(long long self, void* text);  // 1413d4330
 
-extern "C" void* sub_1414354e0(Struct_1414354e0_a1* self, void* code /* src: GUESS (low) */, long long callback /* src: GUESS (medium) */) {
-    try {
-        SessionTokenRequest_ctor(self, str_gameCodeLogin, 0, callback, 0x10);
-        self->unk00 = DAT_141b16298;
-        bnet_Request_AddMaskedField_d4330((long long)self, str_code);
-        JsonWriter_BeginObject((char*)&self->jsonWriter);
-        JsonWriter_WriteTextMember(&self->jsonWriter, str_code, code);
-        JsonWriter_EndObject((Q*)&self->jsonWriter);
-    } catch (...) {
-        throw;
-    }
+extern "C" void* sub_1414354e0(Struct_1414354e0_a1* self, void* code /* src: GUESS (low) */, long long callback /* src: GUESS (medium) */) throw(...) {
+    SessionTokenRequest_ctor(self, str_gameCodeLogin, 0, callback, 0x10);
+    self->unk00 = DAT_141b16298;
+    bnet_Request_AddMaskedField_d4330((long long)self, str_code);
+    JsonWriter_BeginObject((char*)&self->jsonWriter);
+    JsonWriter_WriteTextMember(&self->jsonWriter, str_code, code);
+    JsonWriter_EndObject((Q*)&self->jsonWriter);
     return self;
 }

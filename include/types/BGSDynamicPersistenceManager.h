@@ -36,7 +36,7 @@ struct BGSDynamicPersistenceManager {
     SKD_METHOD void RunQueuedTasks();                   // sub_140205600
     SKD_METHOD void RemoveTask(void* target__p);        // sub_140204fd0
     SKD_METHOD unsigned Release();                      // sub_140205410
-    SKD_METHOD char* Construct_140204360();             // sub_140204360
+    __declspec(noinline) char* Construct_140204360();             // sub_140204360
 };
 
 static_assert(sizeof(BGSDynamicPersistenceManager) == 0x28, "BGSDynamicPersistenceManager layout");

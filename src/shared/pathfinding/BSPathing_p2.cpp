@@ -24,7 +24,7 @@
 #include "types/PathingRequestSafeStraightLine.h"
 #include <stddef.h>
 #include "types/Struct_1404e6a50.h"
-#include "types/Struct_14036d610.h"
+#include "types/BSScrapNavmeshInfoPath.h"
 #include "types/PathingDoor.h"
 #include "types/Struct_1402c31f0.h"
 #include "types/TESWorldSpace.h"
@@ -34,7 +34,6 @@
 #include "types/MemoryManager.h"
 #include "field_vcall_dyn_cast.h"
 #include "types/PathingSpace.h"
-#include "types/Struct_141207fd0.h"
 #include "types/BSPathingCellManager.h"
 #include "skd_ints.h"
 #include "global_names.h"  // global names
@@ -48,7 +47,7 @@
 #include "types/BSPathingRequest.h"
 #include "types/BSNavmeshSearchFilters.h"
 #include "types/_nested.h"
-#include "types/Struct_1411c7090.h"
+#include "types/BSPathingSolution.h"
 namespace {
 // Struct_1411b94c0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411b94c0_obj {
@@ -351,7 +350,7 @@ static_assert(sizeof(Splitter) == 0x68, "Splitter");
 }
 
 // sub_1411b94c0  name: BSPathing::FindClosestEdges  // src: FO4_PDB (?FindClosestEdges@BSPathing@@QEAA?AW4FIND_CLOSEST_EDGES_RESULT@1@AEAVBSPathingLocation@@EIAEAV?$BSScrapArray@UBSNavmeshEdgeLocation@@@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the LE pair found the same way)
-unsigned BSPathing::FindClosestEdges(Struct_141207fd0* self /* src: GUESS (medium) */, int flags /* src: GUESS (low) */, __int64 extra /* src: GUESS (low) */) {
+unsigned BSPathing::FindClosestEdges(BSPathingLocation* self /* src: GUESS (medium) */, int flags /* src: GUESS (low) */, __int64 extra /* src: GUESS (low) */) {
     SKD_FN(1411b94c0);
     Pathing* self_1411b94c0 = (Pathing*)this;
     TagScope_1411b94c0 tag;
@@ -1022,7 +1021,7 @@ bool BSPathing::ComputeApproximatePathingDistance(float* startPos /* src: GUESS 
 
 // sub_1411becf0  name: BSPathing::PathSmoother_SplitWaterAndLedges  // src: GUESS (confidence: medium) (runs the path pass sub_1411bf0c0 with a stack TrianglePathWaterAndLedgeSplitter (vtbl_141abc9f0, the actor radius from +0xc0) and a scratch array, then tears both down; returns the pass result)
 // Retail 0x1411becf0 (345 B). The splitter: {vtbl, owner, radius, sub-object (sub_141241940), two BSTArrays}.
-unsigned char BSPathing::BSPathing_PathSmoother_SplitWaterAndLedges(BSPathingRequest* owner /* src: GUESS (medium) */, Struct_1411c7090* solution /* src: GUESS (low) */, void* arg4__p, void* arg5__p, void* arg6__p, void* arg7__p) {
+unsigned char BSPathing::BSPathing_PathSmoother_SplitWaterAndLedges(BSPathingRequest* owner /* src: GUESS (medium) */, BSPathingSolution* solution /* src: GUESS (low) */, void* arg4__p, void* arg5__p, void* arg6__p, void* arg7__p) {
     SKD_FN(1411becf0);
     Pathing* pathCtx /* src: GUESS (low) */ = (Pathing*)this;
     Opaque_1411becf0_arg4* arg4 /* src: GUESS (low) */ = (Opaque_1411becf0_arg4*)arg4__p;

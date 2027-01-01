@@ -31,19 +31,15 @@ extern "C" unsigned int DAT_14325a844;
 extern "C" void* hkLifoAllocator_slowBlockFree(void* p, void* v, int n);  // 140aa3430
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void* sub_140bd8f20(Struct_140bd8f20_a1* self) {
-    try {
-        char* unk00 = (char*)self->buffer;
-        int alignedSize = (self->count * 6u + 0x7Fu) & 0xFFFFFF80u;
-        hkMemoryRouter* result = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        int size = (alignedSize + 0xF) & (int)0xFFFFFFF0;
-        if (alignedSize > result->stack.slabSize ||
-            unk00 + (long long)size != (char*)result->stack.cur ||
-            (char*)result->stack.firstNonLifoEnd == unk00)
-            return hkLifoAllocator_slowBlockFree(result, unk00, size);
-        result->stack.cur = unk00;
-        return result;
-    } catch (...) {
-        throw;
-    }
+extern "C" void* sub_140bd8f20(Struct_140bd8f20_a1* self) throw(...) {
+    char* unk00 = (char*)self->buffer;
+    int alignedSize = (self->count * 6u + 0x7Fu) & 0xFFFFFF80u;
+    hkMemoryRouter* result = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    int size = (alignedSize + 0xF) & (int)0xFFFFFFF0;
+    if (alignedSize > result->stack.slabSize ||
+        unk00 + (long long)size != (char*)result->stack.cur ||
+        (char*)result->stack.firstNonLifoEnd == unk00)
+        return hkLifoAllocator_slowBlockFree(result, unk00, size);
+    result->stack.cur = unk00;
+    return result;
 }

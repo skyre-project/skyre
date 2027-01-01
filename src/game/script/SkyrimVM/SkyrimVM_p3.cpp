@@ -1811,27 +1811,23 @@ void SkyrimVM::IndexFormByKey(unsigned long long key /* src: GUESS (low) */, TES
 unsigned long SkyrimVM::ReleaseRecursiveLock_1409da960(unsigned long long key /* src: GUESS (high) (what is erased) */) {
     SKD_FN(1409da960);
     Struct_1409da960_recLock* recLock = (Struct_1409da960_recLock*)&this->InventoryEventFilterMapLock;  // src: GUESS (high) recursive lock at +0x8950, not a header member
-    try {
-        BSRecursiveLock_Lock((unsigned*)recLock, 0);
-        BSTCRC32Map_Erase(&this->InventoryEventFilterMap, &key);
-        DWORD result = 0;
-        if (recLock) {
-            _mm_lfence();
-            result = GetCurrentThreadId();
-            if ((DWORD)recLock->owningThread == result) {
-                if ((DWORD)recLock->lockCount == 1) {
-                    recLock->owningThread = 0;
-                    _mm_mfence();
-                    return _InterlockedCompareExchange(&recLock->lockCount, 0, 1);
-                } else {
-                    _InterlockedDecrement(&recLock->lockCount);
-                }
+    BSRecursiveLock_Lock((unsigned*)recLock, 0);
+    BSTCRC32Map_Erase(&this->InventoryEventFilterMap, &key);
+    DWORD result = 0;
+    if (recLock) {
+        _mm_lfence();
+        result = GetCurrentThreadId();
+        if ((DWORD)recLock->owningThread == result) {
+            if ((DWORD)recLock->lockCount == 1) {
+                recLock->owningThread = 0;
+                _mm_mfence();
+                return _InterlockedCompareExchange(&recLock->lockCount, 0, 1);
+            } else {
+                _InterlockedDecrement(&recLock->lockCount);
             }
         }
-        return result;
-    } catch (...) {
-        throw;
     }
+    return result;
 }
 
 // sub_1409da9f0  name: SkyrimVM::UnregisterObjectHandle  // src: GUESS (confidence: medium) (removes a key from several lock-guarded sets and hash tables, notifies the listener at +0x338, then )

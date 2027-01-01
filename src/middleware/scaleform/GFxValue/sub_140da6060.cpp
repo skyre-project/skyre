@@ -2,14 +2,14 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140da6060: Rectangle-shape check on a 0x38-count array; resets two 0x20 temp objects via sub_140d0be30.
 #include "types/GASFnCall.h"
-#include "types/GVClass_141a327d8.h"
+#include "types/GASPointObject.h"
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" bool GASFnCall_CheckThisPtr(void** self, int id);  // 140d0c840
 extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
 extern "C" void GASFnCall_ThisPtrError(char* a, char* b, unsigned long long, void*);  // 140d0dd80
 extern "C" long long GASValue_ToObject(char* node, long long* ctx);  // 140d0e3b0
 extern "C" long long GASFnCall_Arg(char* self, int idx);  // 140d0c7f0
-extern "C" void GASPointObject_GetProperties_af2a0(GVClass_141a327d8* obj, long long ctx, double* out);  // 140daf2a0
+extern "C" void GASPointObject_GetProperties_af2a0(GASPointObject* obj, long long ctx, double* out);  // 140daf2a0
 extern "C" void GASRectangleObject_GetProperties_a8cf0(long long a, long long b, void* out);  // 140da8cf0
 extern "C" void GFxObject_GetPointProperties_af0a0(long long ctx, char* obj, void* out);  // 140daf0a0
 extern "C" char DAT_141a2d4e8[];
@@ -46,7 +46,7 @@ static_assert(sizeof(Struct_140da6060_a1) == 0x40, "Struct_140da6060_a1 layout")
 extern "C" void sub_140da6060(GASFnCall* fnCall) {
     if (fnCall->NArgs > 0) {
         long long pointArgValue = GASFnCall_Arg((char*)fnCall, 0);
-        GVClass_141a327d8* pointObject = (GVClass_141a327d8*)GASValue_ToObject((char*)pointArgValue, (long long*)fnCall->Env);
+        GASPointObject* pointObject = (GASPointObject*)GASValue_ToObject((char*)pointArgValue, (long long*)fnCall->Env);
         if (pointObject) {
             if (GASFnCall_CheckThisPtr((void**)fnCall, 0x11)) {
                 long long thisPtr = (long long)fnCall->ThisPtr;

@@ -1,18 +1,7 @@
-// name: BGSStoryManagerBranchNode_RegisterFactory  // src: GUESS (confidence: low) (sets a factory vtable, registers type index 0x70, then restores the IFormFactory vtable)
-// Factory init thunk: sets BGSStoryManagerBranchNode factory vtable, registers index 0x70, restores IFormFactory vtable.
-#include "global_names.h"  // global names
-extern "C" void IFormFactory_UnregisterFormFactory(unsigned char idx);  // 1401e2e40
-extern "C" char DAT_1418e7810[];
-extern "C" char DAT_1417df350[];
-extern "C" void* DAT_1420b3b48;
+// name: ConcreteFormFactory<BGSStoryManagerBranchNode, 112>::~ConcreteFormFactory  // src: EXE (the vtable it sets is the one of ConcreteFormFactory<BGSStoryManagerBranchNode, 112>, by its RTTI; called for the static object when the game ends)
+#include "form_factory.h"
 
-extern "C" void** sub_14178fbf0(void) {
-    try {
-        g_ConcreteFormFactory_BGSStoryManagerBranchNode_112 = (void*)ConcreteFormFactory_BGSStoryManagerBranchNode_112_vftable;
-        IFormFactory_UnregisterFormFactory((unsigned char)0x70);
-        g_ConcreteFormFactory_BGSStoryManagerBranchNode_112 = (void*)IFormFactory_vftable;
-        return (void**)IFormFactory_vftable;
-    } catch (...) {
-        throw;
-    }
-}
+extern "C" char DAT_1418e7810[];
+extern "C" form_factory::Factory<112, ConcreteFormFactory_BGSStoryManagerBranchNode_112_vftable> DAT_1420b3b48;
+
+extern "C" void sub_14178fbf0() throw(...) { g_ConcreteFormFactory_BGSStoryManagerBranchNode_112.~Factory(); }

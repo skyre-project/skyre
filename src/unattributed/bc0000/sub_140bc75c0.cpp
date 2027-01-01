@@ -3,7 +3,7 @@
 #include "global_names.h"  // global names
 extern "C" char DAT_1417ff7a0[];
 struct IAllocatorFunctor;
-extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
+extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg) throw(...);  // 140ce0a20
 
 namespace {
 struct AllocFunctor {
@@ -12,13 +12,9 @@ struct AllocFunctor {
 };
 }
 
-extern "C" unsigned sub_140bc75c0(unsigned* array /* src: GUESS (medium) */) {
-    try {
-        AllocFunctor f;  // src: GUESS (medium)
-        f.vt = (void**)BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_32_vftable;
-        f.self = array;
-        return BSTArrayBase_AddUninitialized(array + 0xA, &f, *array & 0x7FFFFFFFu, 0x10);
-    } catch (...) {
-        throw;
-    }
+extern "C" unsigned sub_140bc75c0(unsigned* array /* src: GUESS (medium) */) noexcept {
+    AllocFunctor f;  // src: GUESS (medium)
+    f.vt = (void**)BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_32_vftable;
+    f.self = array;
+    return BSTArrayBase_AddUninitialized(array + 0xA, &f, *array & 0x7FFFFFFFu, 0x10);
 }

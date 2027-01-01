@@ -1,6 +1,7 @@
 // BGSProcedureOrbit: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedureOrbit.h
 #include "mem_context.h"
+#include "types/BGSProcessContext.h"
 #include "types/IAIWorldLocation.h"
 #include "polymorphic_object.h"
 #include "types/BGSAIWorldLocationPointRadius.h"
@@ -27,6 +28,7 @@
 #include "types/PathingRequestFly.h"
 #include "types/IMovementControllerRegisterInterface.h"
 #include "types/IMovementQueryPathingState.h"
+#include "creator_managers.h"
 
 namespace {
 // Struct_140477f70_arContext: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -119,28 +121,16 @@ extern "C" void operator_delete_sized(void**, unsigned long long);  // 1415a743c
 // Opaque_140478010_creatorEntry: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140478010_creatorEntry;
 extern "C" unsigned long long BSTScatterTable_InsertOrAssign_5c9f0(long long table /* src: GUESS (medium) */, long long* key /* src: GUESS (medium) */, long long* value /* src: GUESS (medium) */);  // 14045c9f0
-extern "C" char** BSFixedString_ctor_b0f90(char** out /* src: GUESS (medium) */, const char* str /* src: GUESS (medium) */);  // 140eb0f90
-extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" char* BSFixedString_MoveAssign(char* dst /* src: GUESS (low) */, char* src /* src: GUESS (low) */);  // 140eb1250
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(int* guard /* src: GUESS (medium) */);  // 1415a7cac
 extern "C" void crt_Init_thread_header(int* guard /* src: GUESS (medium) */);  // 1415a7d0c
-extern "C" void* crt_memset(void* dst, int c, size_t n);  // 1415a97f8
-extern "C" void AtExit_ProcedureFactoryList(void);  // 14178b3f0
 extern "C" void StaticObjectAtExitDtor(void);  // 14178b850
 extern "C" char DAT_1418c88bc[];
 extern "C" char DAT_1418ce5d8[];
-extern "C" char DAT_1420b10b8[];
 extern "C" char DAT_1420b18c0[];
 extern "C" char DAT_1431ec8a8[];
-extern "C" char DAT_1431eae18[];
 extern "C" int DAT_14369a278;
 extern "C" int DAT_1431ec8b8;
-extern "C" int DAT_1431ec638;
-extern "C" long long DAT_1431eae1c;
-extern "C" int DAT_1431eae24;
-extern "C" void* DAT_1431eae28;
-extern "C" long long DAT_1431ec630;
 namespace {
 struct StrTemp {
     char* s;
@@ -394,7 +384,7 @@ char BGSProcedureOrbit::InitExecState(char* context /* src: GUESS (low) */) {
     char* child = outer->location;  // src: GUESS (medium) (second hop, virtual-checked)
     char flag = 0;  // src: GUESS (medium) (return value of the virtual check)
     if (!child || !(flag = ((IAIWorldLocation*)child)->IsValid())) {
-        this->AllocateLocation((Struct_1404696e0*)context, 0, (s64*)&outer->location);
+        this->AllocateLocation((BGSProcessContext*)context, 0, (s64*)&outer->location);
         IAIWorldLocation* retry = (IAIWorldLocation*)outer->location;  // src: GUESS (medium) (re-read after the call) [retyped retry -> BGSAIWorldLocationPointRadius: GUESS (confidence: medium), read off the code]
         if (!retry) {
             BGSProcessContext_SetNodeFailed(context);
@@ -531,20 +521,9 @@ void BGSProcedureOrbit::InitSDM() {
     if (BGSProcedureOrbit_InitSDM_guard > *tlsCounter) {
         crt_Init_thread_header(&BGSProcedureOrbit_InitSDM_guard);
         if (BGSProcedureOrbit_InitSDM_guard == -1) {
-            if (BGSProcedurePatrol_InitSDM_guard > *tlsCounter) {
-                crt_Init_thread_header(&BGSProcedurePatrol_InitSDM_guard);
-                if (BGSProcedurePatrol_InitSDM_guard == -1) {
-                    crt_memset(BGSProcedurePatrol_InitSDM_static_data_2, 0, 0x1820);
-                    BGSProcedurePatrol_InitSDM_static_qword = 0;
-                    BGSProcedurePatrol_InitSDM_static_int = 0;
-                    BGSProcedurePatrol_InitSDM_static_ptr = BGSProcedurePatrol_InitSDM_static_data;
-                    BGSProcedurePatrol_InitSDM_static_qword_2 = 0;
-                    crt_atexit(AtExit_ProcedureFactoryList);
-                    crt_Init_thread_footer(&BGSProcedurePatrol_InitSDM_guard);
-                }
-            }
+            creator_managers::Procedures* procedures = creator_managers::Procedures::GetSingleton();
             Opaque_140478010_creatorEntry* creatorEntry = (Opaque_140478010_creatorEntry*)&g_AutoRegisterFactory_BSFixedString_IProcedure_256_20;  // src: GUESS (low)
-            BSTScatterTable_InsertOrAssign_5c9f0((long long)BGSProcedurePatrol_InitSDM_static_data_2, (long long*)BGSProcedureTyped_BGSProcedureBase_kProcedureOrbitParamTypes_ProcedureTypeName, (long long*)&creatorEntry);
+            BSTScatterTable_InsertOrAssign_5c9f0((long long)&procedures->creators, (long long*)BGSProcedureTyped_BGSProcedureBase_kProcedureOrbitParamTypes_ProcedureTypeName, (long long*)&creatorEntry);
             *(void**)&g_AutoRegisterFactory_BSFixedString_IProcedure_256_20 = AutoRegisterCreator_BSFixedString_IProcedure_256_vftable_19;
             crt_atexit(StaticObjectAtExitDtor);
             crt_Init_thread_footer(&BGSProcedureOrbit_InitSDM_guard);

@@ -10,7 +10,7 @@
 #include "types/_nested.h"
 #include "types/NavMeshKeyTable.h"
 #include "types/BSNavmesh.h"
-#include "types/Struct_14124b080.h"
+#include "types/BSNavmeshObstacleCutter.h"
 #include "types/NiRefObject.h"
 #include "types/BSNavmeshObstacleUndoData.h"
 
@@ -260,7 +260,7 @@ __forceinline void relObj(char* o) {
 }
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" char sub_14124c220(Struct_14124b080* self_ /* src: GUESS (medium) */, char* mesh /* src: GUESS (medium) */, BSNavmeshObstacleUndoData* block /* src: GUESS (medium) */, clib::BSTArray<void>* borders /* src: GUESS (medium) */) {
+extern "C" char sub_14124c220(BSNavmeshObstacleCutter* self_ /* src: GUESS (medium) */, char* mesh /* src: GUESS (medium) */, BSNavmeshObstacleUndoData* block /* src: GUESS (medium) */, clib::BSTArray<void>* borders /* src: GUESS (medium) */) {
     *(char**)&self_->navmesh = mesh;
     *(char**)&self_->undoData = (char*)block;
 

@@ -14,7 +14,6 @@
 #include "types/BGSLoadGameBuffer.h"
 #include "types/InterfaceStrings.h"
 #include "types/BSTCommonStaticMessageQueue.h"
-#include "types/Struct_140378e80.h"
 #include "types/Struct_1409112b0.h"
 #include "types/MemoryManager.h"
 #include "types/FxDelegateArgs.h"

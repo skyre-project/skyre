@@ -18,15 +18,11 @@ struct Struct_141386870_a1 {
 };
 static_assert(sizeof(Struct_141386870_a1) == 0x10, "Struct_141386870_a1 layout");
 }
-extern "C" void bnet_CriticalSection_Unlock();  // 1412ed4a0
+extern "C" void bnet_CriticalSection_Unlock() throw(...);  // 1412ed4a0
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_141386870(Struct_141386870_a1* self /* src: GUESS (medium) */) {
-    try {
-        Struct_141386870_v1* lockedObject = (Struct_141386870_v1*)self->lockedObject;
-        if (lockedObject)
-            ((void (*)(void*))bnet_CriticalSection_Unlock)(&lockedObject->lock);
-    } catch (...) {
-        throw;
-    }
+extern "C" void sub_141386870(Struct_141386870_a1* self /* src: GUESS (medium) */) noexcept {
+    Struct_141386870_v1* lockedObject = (Struct_141386870_v1*)self->lockedObject;
+    if (lockedObject)
+        ((void (*)(void*))bnet_CriticalSection_Unlock)(&lockedObject->lock);
 }

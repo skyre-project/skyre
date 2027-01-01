@@ -27,40 +27,36 @@ extern "C" BSScaleformManager* DAT_14369b060;
 
 extern "C" __int64 sub_14059b480(unsigned long long key /* src: GUESS (medium) */,
                                  unsigned long long value /* src: GUESS (medium) */,
-                                 char* outStr /* src: GUESS (medium) */) {
+                                 char* outStr /* src: GUESS (medium) */) throw(...) {
     key = 0;
     value = 0;
-    try {
-        unsigned char vec[24];  // src: GUESS (medium) temp vector storage, 24 bytes
-        char utf8Buf[0x400];  // src: GUESS (medium) UTF-8 conversion buffer
+    unsigned char vec[24];  // src: GUESS (medium) temp vector storage, 24 bytes
+    char utf8Buf[0x400];  // src: GUESS (medium) UTF-8 conversion buffer
 
-        BSScaleformTranslator_GetCachedString(&key, L"$CreationsAllDownloaded", 0);
-        if (((unsigned char (*)(void*, void*, void*))sub_1411706c0)(BSScaleformManager_pInstance, &key, &value)) {
-            const WCHAR* wideStr = (const WCHAR*)BSFixedStringW_data(&value);  // src: GUESS (medium)
-            WideCharToMultiByte(0xFDE9u, 0, wideStr, 0xFFFFFFFF, utf8Buf, 0x400, nullptr, nullptr);
-        } else {
-            utf8Buf[0] = 0;
-        }
-        memset(vec, 0, sizeof(vec));
-        outStr = utf8Buf;
-        vector_void_ptr_Emplace_reallocate(vec, nullptr, &outStr);
-        BSPlatform_DispatchListenerEvent(0x10, vec, 0);
-
-        long long allocBegin = *(long long*)vec;  // src: GUESS (medium) vector begin pointer
-        long long freeTarget = allocBegin;  // src: GUESS (medium) pointer to release
-        if (freeTarget) {
-            // Large allocations store the real base pointer in the header slot before the data.
-            if ((unsigned long long)(8 * ((((Struct_14059b480_vec*)vec)->capacityEnd - allocBegin) >> 3)) >= 0x1000) {
-                freeTarget = *(long long*)(allocBegin - 8);
-                if ((unsigned long long)(allocBegin - freeTarget - 8) > 0x1F)
-                    _invalid_parameter_noinfo_noreturn();
-            }
-            ((void (*)(long long))operator_delete_sized)(freeTarget);
-            memset(vec, 0, sizeof(vec));
-        }
-        BSFixedStringW_dtor((BSStringPool__Entry*)&key);
-        return BSFixedStringW_dtor((BSStringPool__Entry*)&value);
-    } catch (...) {
-        throw;
+    BSScaleformTranslator_GetCachedString(&key, L"$CreationsAllDownloaded", 0);
+    if (((unsigned char (*)(void*, void*, void*))sub_1411706c0)(BSScaleformManager_pInstance, &key, &value)) {
+        const WCHAR* wideStr = (const WCHAR*)BSFixedStringW_data(&value);  // src: GUESS (medium)
+        WideCharToMultiByte(0xFDE9u, 0, wideStr, 0xFFFFFFFF, utf8Buf, 0x400, nullptr, nullptr);
+    } else {
+        utf8Buf[0] = 0;
     }
+    memset(vec, 0, sizeof(vec));
+    outStr = utf8Buf;
+    vector_void_ptr_Emplace_reallocate(vec, nullptr, &outStr);
+    BSPlatform_DispatchListenerEvent(0x10, vec, 0);
+
+    long long allocBegin = *(long long*)vec;  // src: GUESS (medium) vector begin pointer
+    long long freeTarget = allocBegin;  // src: GUESS (medium) pointer to release
+    if (freeTarget) {
+        // Large allocations store the real base pointer in the header slot before the data.
+        if ((unsigned long long)(8 * ((((Struct_14059b480_vec*)vec)->capacityEnd - allocBegin) >> 3)) >= 0x1000) {
+            freeTarget = *(long long*)(allocBegin - 8);
+            if ((unsigned long long)(allocBegin - freeTarget - 8) > 0x1F)
+                _invalid_parameter_noinfo_noreturn();
+        }
+        ((void (*)(long long))operator_delete_sized)(freeTarget);
+        memset(vec, 0, sizeof(vec));
+    }
+    BSFixedStringW_dtor((BSStringPool__Entry*)&key);
+    return BSFixedStringW_dtor((BSStringPool__Entry*)&value);
 }

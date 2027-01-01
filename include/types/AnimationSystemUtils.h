@@ -12,7 +12,6 @@ struct SimpleAnimationGraphManagerLoadingTask;  // classhdr: method type
 struct MovementWeightedPoseTrack;  // classhdr: method type
 struct Actor;
 // a namespace in the original
-struct Struct_140547a50;  // classhdr: method type
 struct AnimationSystemUtils {
     static SKD_METHOD bool QueueAnimationsForProject(const char* path, BSAutoQueuedResourceCollection* ctx /* src: GUESS (medium) */, long long* out /* src: GUESS (low) */); // sub_1405466d0
     static SKD_METHOD bool QueueAnimationsForProject(const char* path, SimpleAnimationGraphManagerLoadingTask* outCtx /* src: GUESS (low) */, char* outKey /* src: GUESS (low) */);           // sub_140546910
@@ -24,7 +23,7 @@ struct AnimationSystemUtils {
     static SKD_METHOD unsigned long long GetAnimationEndpoint(Actor* self, MovementWeightedPoseTrack* track /* src: GUESS (medium) */, float* scaledPos /* src: GUESS (medium) */, float* poseEuler /* src: GUESS (medium) */, float* currentTime /* src: GUESS (medium) */, float* scaledPos30 /* src: GUESS (medium) */, float* linVel /* src: GUESS (medium) */, float* euler30 /* src: GUESS (medium) */, float* angVel /* src: GUESS (medium) */); // sub_140548ec0
     static SKD_METHOD long long GetAnimationDataAtTime(MovementWeightedPoseTrack* accum /* src: GUESS (medium) */, float dt /* src: GUESS (high) */, float* pos, float* rot); // sub_140547cf0
     static SKD_METHOD float GetAnimationEndTime(MovementWeightedPoseTrack* self /* src: GUESS (medium) */); // sub_140548290
-    static SKD_METHOD unsigned char GetClipInfoFromEvent(Actor* self /* src: GUESS (medium) owner object */, void* param_2__p, Struct_140547a50* clipInfoOut /* src: GUESS (medium) verdict context */); // sub_1405477a0
+    static SKD_METHOD unsigned char GetClipInfoFromEvent(Actor* self /* src: GUESS (medium) owner object */, void* param_2__p, clib::BSScrapArray<void>* clipInfoOut /* src: GUESS (medium) verdict context */); // sub_1405477a0
     static SKD_METHOD bool GetTranslationFromClipData(void* self__p, float* accum /* src: GUESS (medium) */); // sub_1405485a0
     static SKD_METHOD void GetTranslationFromClipData_140548d60(void* owner__p, float scale /* src: GUESS (high) */, float* outVec /* src: GUESS (medium) */); // sub_140548d60
     static SKD_METHOD bool GetEventTimeFromClipData_481b0(MovementWeightedPoseTrack* self /* src: GUESS (medium) */, void* query /* src: GUESS (low) */, float* out /* src: GUESS (medium) */); // sub_1405481b0

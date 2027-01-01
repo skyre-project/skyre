@@ -22,17 +22,13 @@ struct Struct_1403aa740_fn {
     void* vtbl;                         // 00
     clib::BSTArray<void>* owner;        // 08
 };
-extern "C" bool sub_1403aa740(clib::BSTArray<void>* array /* src: GUESS (medium) */, unsigned index /* src: GUESS (medium) */, Struct_1403aa740_elem* elem /* src: GUESS (medium) */) {
+extern "C" bool sub_1403aa740(clib::BSTArray<void>* array /* src: GUESS (medium) */, unsigned index /* src: GUESS (medium) */, Struct_1403aa740_elem* elem /* src: GUESS (medium) */) throw(...) {
     Struct_1403aa740_fn allocator;  // src: GUESS (medium) (void**)&allocator functor vtable + owner array
-    try {
-        allocator.vtbl = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        allocator.owner = array;
-        // Grow/allocate as needed; the helper reports success.
-        bool inserted = BSTArrayBase_InsertUninitialized(&array->size, &allocator, array->data, array->capacity, index, 8);  // src: GUESS (medium)
-        if (inserted)
-            ((void**)array->data)[(unsigned long long)index] = elem->unk00;
-        return inserted;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    allocator.vtbl = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+    allocator.owner = array;
+    // Grow/allocate as needed; the helper reports success.
+    bool inserted = BSTArrayBase_InsertUninitialized(&array->size, &allocator, array->data, array->capacity, index, 8);  // src: GUESS (medium)
+    if (inserted)
+        ((void**)array->data)[(unsigned long long)index] = elem->unk00;
+    return inserted;  // src: GUESS (low)
 }

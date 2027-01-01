@@ -10,22 +10,18 @@ extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
 extern "C" void ICheckEndReachedFunctorMapper_dtor(void* a);  // 1412456c0
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
-extern "C" _A0xaf90dab6__CheckEndReachedFunctorMapper* sub_1411d2a50(_A0xaf90dab6__CheckEndReachedFunctorMapper* self /* src: GUESS (high) */, char deleteFlags /* src: GUESS (medium) */) {
+extern "C" _A0xaf90dab6__CheckEndReachedFunctorMapper* sub_1411d2a50(_A0xaf90dab6__CheckEndReachedFunctorMapper* self /* src: GUESS (high) */, char deleteFlags /* src: GUESS (medium) */) throw(...) {
     _A0xaf90dab6__CheckEndReachedFunctorMapper* obj = (_A0xaf90dab6__CheckEndReachedFunctorMapper*)self;  // src: GUESS (medium)
-    try {
-        (*(void**)obj) = CheckEndReachedFunctorMapper_vftable;
-        if (self->functors.data != nullptr) {
-            // sub_140ce11f0 is BSScrapArray::Clear
-            BSScrapArrayAllocator_Deallocate(&obj->unk08);  // src: GUESS (low)
-            self->functors.size = 0;
-        }
-        BSTArrayBase_dtor_e0ca0(&obj->functors.size);
-        ICheckEndReachedFunctorMapper_dtor(obj);  // src: GUESS (low)
-        // bit 0 of the flags requests the sized delete
-        if ((deleteFlags & 1) != 0)
-            operator_delete_sized(obj, 0x28);
-    } catch (...) {
-        throw;
+    (*(void**)obj) = CheckEndReachedFunctorMapper_vftable;
+    if (self->functors.data != nullptr) {
+        // sub_140ce11f0 is BSScrapArray::Clear
+        BSScrapArrayAllocator_Deallocate(&obj->unk08);  // src: GUESS (low)
+        self->functors.size = 0;
     }
+    BSTArrayBase_dtor_e0ca0(&obj->functors.size);
+    ICheckEndReachedFunctorMapper_dtor(obj);  // src: GUESS (low)
+    // bit 0 of the flags requests the sized delete
+    if ((deleteFlags & 1) != 0)
+        operator_delete_sized(obj, 0x28);
     return (_A0xaf90dab6__CheckEndReachedFunctorMapper*)obj;  // src: GUESS (low)
 }

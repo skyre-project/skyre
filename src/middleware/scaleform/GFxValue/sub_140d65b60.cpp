@@ -5,7 +5,7 @@
 #include "types/GMemoryHeap.h"
 #include "types/GFxMovieDefRootNode.h"
 #include "types/GFxSprite.h"
-#include "types/Struct_140d4fb80.h"
+#include "types/GFxFontHandle.h"
 #include "types/GFxMovieRoot.h"
 #include "global_names.h"
 
@@ -46,12 +46,12 @@ extern "C" void sub_140d65b60(GFxSprite* self, GFxFontResource* pfont) {
 
     if ((matchFontFlags >> 6) & 1) {
         long long pfontName = (*(long long (**)(char*))(*(char**)unk18 + 0x78))((char*)unk18);
-        Struct_140d4fb80* object = (Struct_140d4fb80*)GFxFontManager_CreateFontHandle(self->pRootNode->pFontManager, (const char*)pfontName, matchFontFlags, 0, 0);
+        GFxFontHandle* object = (GFxFontHandle*)GFxFontManager_CreateFontHandle(self->pRootNode->pFontManager, (const char*)pfontName, matchFontFlags, 0, 0);
         if (!object) return;
         char* obj = (char*)self->pRoot->pHeap;
         void* fontHandleCopy = ((GMemoryHeap*)obj)->vtbl->Alloc_A((GMemoryHeap*)obj, 0x40, 0);
         if (fontHandleCopy)
-            fontHandle = GFxFontHandle_ctor((unsigned*)fontHandleCopy, 0, (char*)object->font, str_IMECandidateListFont, 0, (char*)object->ownerDefinition);
+            fontHandle = GFxFontHandle_ctor((unsigned*)fontHandleCopy, 0, (char*)object->pFont, str_IMECandidateListFont, 0, (char*)(*(uint64_t*)&object->pSourceMovieDef));
         GFxFontHandle_Release((int*)object);
     } else {
         Struct_140d65b60_v7* unk28 = (Struct_140d65b60_v7*)pfont->pBinding;

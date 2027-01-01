@@ -5,8 +5,8 @@
 // worker sub_140d26750(scratch1, scratch2, target, ctx, count, depth, 0), pops the same number of
 // elements again (dtor each, growing back via sub_140cf69d0), and, if `extra` is non-null, finishes
 // with sub_140cf3700(*self, ctx, scratch2, extra).  Scratch records are destroyed on exit.
-#include "types/Struct_140cf5a40.h"
-#include "types/Struct_1401bb0c0.h"
+#include "types/GFxValue__ObjectInterface.h"
+#include "types/GASStringNode.h"
 
 namespace {
 // Struct_140cf6160_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -60,14 +60,14 @@ extern "C" void GASValue_ctor_0b700(void* elem, void* src);  // 140d0b700
 extern "C" unsigned char GAS_Invoke_26750(void*, void*, void*, void*, unsigned, int, long long);  // 140d26750
 extern "C" void GFxMovieRoot_ASValue2GFxValue(void* self, void* ctx, void* scratch, long long extra);  // 140cf3700
 
-extern "C" unsigned char sub_140cf6160(Struct_140cf5a40* self, Struct_1401bb0c0* slot2, long long extra, const char* name,
+extern "C" unsigned char sub_140cf6160(GFxValue__ObjectInterface* self, GASStringNode* slot2, long long extra, const char* name,
                                        char* recs, unsigned count, char resolve) {
     void** target = (void**)slot2;  // slot2's home slot is reused for the ref-counted lookup result
     if (resolve) {
-        Struct_140cf6160_owner* owner = (Struct_140cf6160_owner*)GFxCharacterHandle_ResolveCharacter(target, self->movieRoot);
+        Struct_140cf6160_owner* owner = (Struct_140cf6160_owner*)GFxCharacterHandle_ResolveCharacter(target, self->pMovieRoot);
         if (!owner || !(target = (void**)&owner->objectInterface)) return 0;
     }
-    Struct_140cf6160_ctx* ctx = (Struct_140cf6160_ctx*)((char* (*)(void*))(*(void***)(*(void***)&((Struct_140cf6160_unk00*)self->movieRoot)->levelMovie))[0xe0 / 8])(((Struct_140cf6160_unk00*)self->movieRoot)->levelMovie);
+    Struct_140cf6160_ctx* ctx = (Struct_140cf6160_ctx*)((char* (*)(void*))(*(void***)(*(void***)&((Struct_140cf6160_unk00*)self->pMovieRoot)->levelMovie))[0xe0 / 8])(((Struct_140cf6160_unk00*)self->pMovieRoot)->levelMovie);
     char s1[32];
     char s2[32];
     s1[0] = 0;
@@ -75,10 +75,10 @@ extern "C" unsigned char sub_140cf6160(Struct_140cf5a40* self, Struct_1401bb0c0*
     Struct_140cf6160_reg* reg = ctx->reg;
     long long len = -1;
     do { ++len; } while (name[len] != 0);
-    slot2 = (Struct_1401bb0c0*)GASStringManager_CreateConstStringNode(reg->stringManager, name, len, 0);
-    ++slot2->refCount;
+    slot2 = (GASStringNode*)GASStringManager_CreateConstStringNode(reg->stringManager, name, len, 0);
+    ++slot2->RefCount;
     char ok = ((char (*)(void*, void*, void*, void*))(*(void***)target)[0x58 / 8])(target, &ctx->reg, &slot2, s1);
-    if (--slot2->refCount == 0) GASStringNode_ReleaseNode(slot2);
+    if (--slot2->RefCount == 0) GASStringNode_ReleaseNode(slot2);
     unsigned char result;
     if (!ok) {
         result = 0;
@@ -90,7 +90,7 @@ extern "C" unsigned char sub_140cf6160(Struct_140cf5a40* self, Struct_1401bb0c0*
             unsigned long long n = (unsigned)(last + 1);
             recs += (long long)last * 0x18;
             do {
-                GFxMovieRoot_GFxValue2ASValue(self->movieRoot, recs, s0);
+                GFxMovieRoot_GFxValue2ASValue(self->pMovieRoot, recs, s0);
                 *(long long*)&ctx->stackTop += 0x20;
                 unsigned long long cur = (unsigned long long)ctx->stackTop;
                 if (cur >= ctx->pageEnd) {
@@ -109,7 +109,7 @@ extern "C" unsigned char sub_140cf6160(Struct_140cf5a40* self, Struct_1401bb0c0*
             *(long long*)&ctx->stackTop -= 0x20;
             if ((unsigned long long)ctx->stackTop < (unsigned long long)ctx->pageStart) GASPagedStack_GASValue_32_PopPage(&ctx->stackTop);
         }
-        if (extra) GFxMovieRoot_ASValue2GFxValue(self->movieRoot, ctx, s2, extra);
+        if (extra) GFxMovieRoot_ASValue2GFxValue(self->pMovieRoot, ctx, s2, extra);
         GASValue_dtor(s0);
     }
     GASValue_dtor(s2);

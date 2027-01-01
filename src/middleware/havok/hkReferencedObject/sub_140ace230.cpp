@@ -2,7 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Fetches the TLS-backed bump allocator, carves a block for v4 slots, marks flagged entries via vtable +0xD8 and index table, then commits or falls back.
 #include "types/hkMemoryRouter.h"
-#include "types/Struct_140acbb50.h"
+#include "types/_nested.h"
 #include "types/hkbBehaviorGraph.h"
 #include <windows.h>
 #include "global_names.h"  // global names
@@ -82,12 +82,12 @@ extern "C" char** sub_140ace230(hkbBehaviorGraph* self, float f, unsigned long l
         long long position = 0x90LL * nodeIndex;
         do {
             if (current[remaining]) {
-                Struct_140acbb50* activeNodes = self->activeNodes;
-                long long unk00 = (long long)activeNodes->nodes;
+                clib::hkArray* activeNodes = self->activeNodes;
+                long long unk00 = (long long)activeNodes->data;
                 Struct_140ace230_e* e = (Struct_140ace230_e*)((char*)unk00 + position);
                 if (e->isActive) {
-                    Struct_140acbb50* obj = (Struct_140acbb50*)e->node;
-                    (*(void (**)(void*, float))((Struct_140ace230_unk00*)obj->nodes)->unkD8)(obj, f);
+                    clib::hkArray* obj = (clib::hkArray*)e->node;
+                    (*(void (**)(void*, float))((Struct_140ace230_unk00*)obj->data)->unkD8)(obj, f);
                 }
                 int unk70 = e->childCount;
                 int i = 0;

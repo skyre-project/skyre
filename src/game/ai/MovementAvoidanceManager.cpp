@@ -394,22 +394,18 @@ IMovementAvoidanceManager* MovementAvoidanceManager::Construct() {
 void** MovementAvoidanceManager::Destruct() {
     SKD_FN(140793560);
     IMovementAvoidanceManager* self = (IMovementAvoidanceManager*)this;
-    try {
-        // install the derived vtable first, then release members before the base vtable
-        (*(void**)(self)) = MovementAvoidanceManager_vftable;
-        if (*(void**)&self->trackedActors) {
-            ((void (*)(void* holder))BSTArrayHeapAllocator_Deallocate)(&self->trackedActors);
-            self->trackedActorCount = 0;
-        }
-        BSTArrayBase_dtor_e0ca0(&self->trackedActorCount);
-        BSTArrayHeapAllocator_dtor(&self->trackedActors);
-        (*(void**)&g_pMovementAvoidanceManager) = 0;
-        (*(void**)(self)) = IMovementAvoidanceManager_vftable;
-        (*(void**)&IMovementAvoidanceManager_pInstance) = 0;
-        return (void**)IMovementAvoidanceManager_vftable;
-    } catch (...) {
-        throw;
+    // install the derived vtable first, then release members before the base vtable
+    (*(void**)(self)) = MovementAvoidanceManager_vftable;
+    if (*(void**)&self->trackedActors) {
+        ((void (*)(void* holder))BSTArrayHeapAllocator_Deallocate)(&self->trackedActors);
+        self->trackedActorCount = 0;
     }
+    BSTArrayBase_dtor_e0ca0(&self->trackedActorCount);
+    BSTArrayHeapAllocator_dtor(&self->trackedActors);
+    (*(void**)&g_pMovementAvoidanceManager) = 0;
+    (*(void**)(self)) = IMovementAvoidanceManager_vftable;
+    (*(void**)&IMovementAvoidanceManager_pInstance) = 0;
+    return (void**)IMovementAvoidanceManager_vftable;
 }
 
 // sub_1407935f0  name: MovementAvoidanceManager::Update  // src: FO4_PDB (MovementAvoidanceManager::Update, grow rv6 G3)

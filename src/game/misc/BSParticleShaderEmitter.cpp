@@ -343,15 +343,11 @@ uint64_t BSParticleShaderEmitter::UpdateParticles(float dt /* src: GUESS (low) *
 void** BSParticleShaderEmitter::Destruct() {
     SKD_FN(1415355b0);
     BSParticleShaderEmitter* self /* src: GUESS (high) */ = this;
-    try {
-        // vtable is reset to the derived class first, then the base vtable is set again below
-        (*(void**)self) = BSParticleShaderEmitter_vftable;
-        Opaque_1415355b0_allocPtr* allocPtr = (Opaque_1415355b0_allocPtr*)self->textureAnims;  // src: GUESS (medium)
-        MemoryManager::Instance().Deallocate(allocPtr, false);
-        (*(void**)self) = NiRefObject_vftable;
-        _InterlockedDecrement(&NiRefObject_ms_uiObjects);
-        return (void**)NiRefObject_vftable;
-    } catch (...) {
-        throw;
-    }
+    // vtable is reset to the derived class first, then the base vtable is set again below
+    (*(void**)self) = BSParticleShaderEmitter_vftable;
+    Opaque_1415355b0_allocPtr* allocPtr = (Opaque_1415355b0_allocPtr*)self->textureAnims;  // src: GUESS (medium)
+    MemoryManager::Instance().Deallocate(allocPtr, false);
+    (*(void**)self) = NiRefObject_vftable;
+    _InterlockedDecrement(&NiRefObject_ms_uiObjects);
+    return (void**)NiRefObject_vftable;
 }

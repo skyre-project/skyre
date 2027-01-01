@@ -1,6 +1,6 @@
 // name: InitTrailingEntries  // src: GUESS (confidence: low) (Grows the container via a helper, then zero-initialises 0x88-byte records from index count onward; t)
 // sub_140e43f10: reinitialise the trailing 0x88-byte records of a container, returning the last helper result.
-#include "types/Struct_140cfe3d0.h"
+#include "types/GStringDH.h"
 #include "types/Struct_140e43f10.h"
 #include "types/GMemoryHeap.h"
 #include "skd_ints.h"
@@ -65,7 +65,7 @@ extern "C" void* sub_140e43f10(Struct_140e43f10_container* container /* src: GUE
     Struct_140e43f10* const self_ = (Struct_140e43f10*)container;
     Struct_140e43f10_container* self = container;  // src: GUESS (medium)
     unsigned long long count = self_->unk08;  // src: GUESS (medium)
-    Struct_140cfe3d0* lastResult = (Struct_140cfe3d0*)BSTArray_SetSize_44e00(container, (void*)self_->unk18, count - 1);  // src: GUESS (medium)
+    GStringDH* lastResult = (GStringDH*)BSTArray_SetSize_44e00(container, (void*)self_->unk18, count - 1);  // src: GUESS (medium)
     if (count - 1 > count) {
         u64 remaining = 0xFFFFFFFFFFFFFFFFull;  // src: GUESS (low)
         char* rec = (char*)(self->entries)[count].unk00;  // src: GUESS (low)
@@ -78,7 +78,7 @@ extern "C" void* sub_140e43f10(Struct_140e43f10_container* container /* src: GUE
             ((Struct_140e43f10_fields_b*)fields)[-1].refCount = 1;
             void* descCopy = desc;  // src: GUESS (low)
             GFxValue_ctor_fcc30((char*)fields - 0x10, (GMemoryHeap*)desc);
-            lastResult = (Struct_140cfe3d0*)GFxValue_ctor_fcc30(fields, (GMemoryHeap*)descCopy);  // src: GUESS (low)
+            lastResult = (GStringDH*)GFxValue_ctor_fcc30(fields, (GMemoryHeap*)descCopy);  // src: GUESS (low)
             fields->unk10 = 0;
             rec += 0x88;
             fields->unk18 = 0;

@@ -7,12 +7,10 @@
 #include "skd.h"
 #include "skd_ints.h"
 
-struct Struct_14060a920;  // classhdr: method type
-struct Struct_140ec01e0;  // classhdr: method type
 struct Struct_140ec0590;  // classhdr: method type
 struct BSSystemFile {
-    SKD_METHOD unsigned* Construct_140ebfd70(Struct_14060a920* filePath /* src: GUESS (low) */, void* arg3__p, void* arg4__p, bool flag /* src: GUESS (medium) */, void* arg6__p); // sub_140ebfd70
-    SKD_METHOD void* sub_140ec01e0(Struct_140ec01e0* src /* src: GUESS (medium) source record */); // sub_140ec01e0
+    SKD_METHOD unsigned* Construct_140ebfd70(const char* filePath /* src: GUESS (low) */, void* arg3__p, void* arg4__p, bool flag /* src: GUESS (medium) */, void* arg6__p); // sub_140ebfd70
+    SKD_METHOD void* sub_140ec01e0(BSSystemFile* src /* src: GUESS (medium) source record */); // sub_140ec01e0
     static SKD_METHOD long long RenameFile(const char* lpExistingFileName, const char* lpNewFileName, char noReplace /* src: GUESS (medium) */); // sub_140ec02b0
     SKD_METHOD int DoGetSize(long long* out /* src: GUESS (medium) (file size result) */); // sub_140ec0710
     SKD_METHOD unsigned DoFlush();                      // sub_140ec0760

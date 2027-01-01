@@ -13,7 +13,6 @@
 #include "types/BSPathing.h"
 #include "types/PathingRequest.h"
 #include "polymorphic_object.h"
-#include "types/Struct_1408dc9d0.h"
 #include <intrin.h>
 #include <string.h>
 #include "skd_ints.h"
@@ -21,11 +20,10 @@
 #include "types/Struct_141203070.h"
 #include "types/BSNavmesh.h"
 #include <stddef.h>
-#include "types/Struct_1411c7090.h"
 #include "types/IPathSmootherRayCast.h"
 #include "types/PathSmootherRayCastUsePreferredTris.h"
 #include "types/BSPathingLocation.h"
-#include "types/Struct_14036d610.h"
+#include "types/BSScrapNavmeshInfoPath.h"
 #include "types/PathingLockData.h"
 #include <math.h>
 #include "types/BSPathingLocation.h"
@@ -34,8 +32,9 @@
 #include "types/_nested.h"
 #include "types/Struct_1411be520.h"
 #include "types/BSPathingRequest.h"
-#include "types/Struct_140502030.h"
+#include "types/BSPathingSolution.h"
 #include "global_names.h"  // global names
+#include "creator_managers.h"
 
 namespace {
 // Struct_Release_a0_8: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -249,35 +248,8 @@ static_assert(sizeof(Struct_1411c52e0_reserveScrap_arr) == 0x20, "Struct_1411c52
 struct BSPathing;
 struct MemoryManager;
 
-namespace {
-// Struct_1404d6b80_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1404d6b80_self {
-    unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
-    void* unk20;                        // 20
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1404d6b80_self) == 0x30, "Struct_1404d6b80_self layout");
-}
-
-namespace {
-// Struct_1404d6b80_table: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1404d6b80_table {
-    unsigned char _pad_0[0x10];
-    void* unk10;  // 10
-};
-static_assert(sizeof(Struct_1404d6b80_table) == 0x18, "Struct_1404d6b80_table layout");
-}
-
 // Opaque_1404d6b80_table: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1404d6b80_table;
-extern "C" void* DAT_1431df208;
-extern "C" void* DAT_1431eccb8;
-extern "C" char DAT_1418dcd70[];
-extern "C" char DAT_1418dcdd0[];
-extern "C" char DAT_1418dce20[];
-extern "C" char DAT_1418dce80[];
-extern "C" char DAT_1420b32a8[];
 extern "C" char DAT_1417e16e8[];
 extern "C" char DAT_1417e1408[];
 extern "C" BSPathing* BSPathing_ctor(void* sub /* src: GUESS (low) */);  // 1411b9070
@@ -298,21 +270,9 @@ struct Struct_1411b90f0_unk00 {
     unsigned char goalLocation[0x8];           // 58  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 }
-extern "C" extern int DAT_1431ee908;  // thread-safe-static guard
-extern "C" extern char DAT_1431ee5e8[];  // static handler map (0x320 bytes)
-extern "C" extern unsigned long long DAT_1431ee5ec;  // capacity / free (8 bytes at +4)
-extern "C" extern unsigned DAT_1431ee5f4;
-extern "C" extern char* DAT_1431ee5f8;  // sentinel
-extern "C" extern char* DAT_1431ee900;  // entries
-extern "C" extern char DAT_1420b32e4[];  // empty-sentinel object
-extern "C" void sub_14178ddd0(void);  // atexit cleanup
-extern "C" void crt_Init_thread_header(int*);  // 1415a7d0c
-extern "C" void crt_Init_thread_footer(int*);  // 1415a7cac
-extern "C" int crt_atexit(void*);  // 1415a7930
 extern "C" void BSCRC32_CRC_4Bytes(unsigned*, int);  // 140ce2570
 extern "C" void BSPathingLocation_ClearTriangleData(void*);  // 1411b7d80
 extern "C" bool BSPathingSolution_IsValid(void*);  // 1411d7a50
-extern "C" __declspec(thread) int _Init_thread_epoch;
 namespace {
 struct Ent {
     int key;
@@ -460,7 +420,7 @@ struct Struct_1411bef90_v16 {
 }
 extern "C" char DAT_141abc9f0[];
 extern "C" char* sub_141241940(char* a);
-extern "C" unsigned char BSPathing_PiecewiseSmoothPath_bf0c0(Pathing* self, long long a2, Struct_1411c7090* a3, IPathSmootherRayCast* a4, void* a5, long long a6, long long a7, long long a8, long long a9, long long a10);  // 1411bf0c0
+extern "C" unsigned char BSPathing_PiecewiseSmoothPath_bf0c0(Pathing* self, long long a2, BSPathingSolution* a3, IPathSmootherRayCast* a4, void* a5, long long a6, long long a7, long long a8, long long a9, long long a10);  // 1411bf0c0
 extern "C" void** TrianglePathWaterAndLedgeSplitter_dtor(char* self);  // 1411c0890
 namespace {
 // retail object at rsp+0x60, 0x70 bytes: +0 vtbl, +8 a2, +0x10 dword, +0x14 sub_141241940 member,
@@ -613,7 +573,7 @@ extern "C" void* BSPathSmootherPOVSearch_ctor(void* self, unsigned long long a2,
 extern "C" unsigned char BSPathSmootherPOVSearch_SmoothPath(char* self, char* start, char* goal);  // 141238340
 extern "C" long long BSPathSmootherPOVSearch_dtor_381e0(void* self);  // 1412381e0
 extern "C" int MovementMessageJump_GetClassType();  // 14121b360
-extern "C" char* BSPathingSolution_GetLastNode_c7090(Struct_1411c7090* a);
+extern "C" char* BSPathingSolution_GetLastNode_c7090(BSPathingSolution* a);
 extern "C" void sub_1411c4a10(char* self);
 namespace {
 struct ScrapArr_1411bf0c0 {
@@ -721,10 +681,10 @@ extern "C" void BSScrapNavmeshInfoPath_ctor(void*);  // 1411b8d60
 extern "C" void BSScrapArray_Assign(long long, void*);  // 1411c3ee0
 extern "C" void BSTArray_BSTSmartPointer_PathNode_Assign(long long, void*);  // 1411c40a0
 extern "C" void BSScrapArray_dtor(void*);  // 1404c3790
-extern "C" char BSPrecomputedNavmeshInfoPathUtils_ReversePath(void*, Struct_14036d610*);  // 1411f1030
-extern "C" char BSPrecomputedNavmeshInfoPathUtils_MergePaths_f12b0(void*, void*, Struct_14036d610*);  // 1411f12b0
+extern "C" char BSPrecomputedNavmeshInfoPathUtils_ReversePath(void*, BSScrapNavmeshInfoPath*);  // 1411f1030
+extern "C" char BSPrecomputedNavmeshInfoPathUtils_MergePaths_f12b0(void*, void*, BSScrapNavmeshInfoPath*);  // 1411f12b0
 extern "C" long long BSPrecomputedNavmeshInfoPathMap_GetPrecomputedPath(long long, long long, long long);  // 1411f0b00
-extern "C" char BSPrecomputedNavmeshInfoPathUtils_MergePaths_f1580(void*, long long, void*, Struct_14036d610*);  // 1411f1580
+extern "C" char BSPrecomputedNavmeshInfoPathUtils_MergePaths_f1580(void*, long long, void*, BSScrapNavmeshInfoPath*);  // 1411f1580
 extern "C" long long DAT_1433508f8;
 namespace {
 struct Walker {
@@ -949,21 +909,6 @@ struct FindClosestOpenEdgeFunctor {
 };
 
 }
-namespace {
-// Struct_1411b9f00_path: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1411b9f00_path {
-    unsigned char _pad_0[0x8];
-    void* unk08;  // 08
-    unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
-    unsigned char _pad_1C[0xC];
-    void* unk28;  // 28
-    unsigned char _pad_30[0x8];
-    unsigned int unk38;  // 38
-    unsigned char _pad_3C[0x4];
-};
-static_assert(sizeof(Struct_1411b9f00_path) == 0x40, "Struct_1411b9f00_path layout");
-}
 extern "C" void* BSPathingLocation_ctor_b65c0(void* self);  // 1411b65c0
 // 1411b6ab0
 namespace {
@@ -1031,7 +976,6 @@ static_assert(sizeof(Struct_1411bb0d0_heldObj) == 0x10, "Struct_1411bb0d0_heldOb
 struct Opaque_1411bb0d0_extraArg;
 // Opaque_1411bb0d0_queryData: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1411bb0d0_queryData;
-extern "C" unsigned int DAT_14369a278;
 // 1411b6f20
 namespace {
 struct Scratch {
@@ -1166,9 +1110,9 @@ struct Opaque_1411be8f0_extraArg;
 namespace {
 struct ScrapArray_1411be8f0;
 }
-extern "C" unsigned BSTArray_Add_f9830(Struct_140502030* self, void* a2, float* vec3);  // 1404f9830
+extern "C" unsigned BSTArray_Add_f9830(BSPathingSolution* self, void* a2, float* vec3);  // 1404f9830
 extern "C" char* BSPathingLocation_ctor_b6760(char* self, char* arLoc);  // 1411b6760
-extern "C" void sub_1411c1490(Struct_140502030* self, void* src);
+extern "C" void sub_1411c1490(BSPathingSolution* self, void* src);
 extern "C" void IPathSmootherRayCast_dtor_0aa60(void** a);  // 14120aa60
 extern "C" char PathSmootherActorWidthCast_TripleCheckSegmentAgainstNavMesh(void* walker, void* startPos, void* endPos, void* a4, char halfStepA, char halfStepB, char skipFirstPair, char stopAfterFirstPair, void* a9);  // 14120b260
 extern "C" void* sub_141241500(void* self, void* a2, void* a3, void* a4, void* a5, float a6, float a7);
@@ -1437,38 +1381,27 @@ BSPathing* BSPathing::DeletingDtor(unsigned int flags /* src: GUESS (medium) */)
 }
 
 // sub_1411b90f0  name: BSPathing::BuildPath  // src: FO4_PDB (order: between 1411b8f70 and 1411b92d0; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 308, here 472)
-bool BSPathing::BuildPath(Struct_1408dc9d0* movie /* src: GUESS (medium) */, long** req /* src: GUESS (medium) */) {
+bool BSPathing::BuildPath(BSPathingRequest** movie /* src: GUESS (medium) */, long** req /* src: GUESS (medium) */) {
     SKD_FN(1411b90f0);
     AutoMemContext tag(MC_NM_PATH);  // src: GUESS (low) -- RAII alloc-tag scope for the whole dispatch
     bool ok = false;  // src: GUESS (medium) -- success flag returned to the caller
-    if (!movie->ptr || !*req) return ok;
-    int type = ((PathingRequest*)movie->ptr)->GetType();  // src: GUESS (high) -- movie type id from vfunc +8
-    if (BSPathing_BuildPath_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&BSPathing_BuildPath_guard);
-        if (BSPathing_BuildPath_guard == -1) {
-            memset(BSPathing_BuildPath_static_data_2, 0, 0x320);
-            BSPathing_BuildPath_static_qword = 0;
-            BSPathing_BuildPath_static_int = 0;
-            BSPathing_BuildPath_static_ptr = BSPathing_BuildPath_static_data;
-            BSPathing_BuildPath_static_ptr_2 = 0;
-            crt_atexit((void*)sub_14178ddd0);
-            crt_Init_thread_footer(&BSPathing_BuildPath_guard);
-        }
-    }
+    if (!*movie || !*req) return ok;
+    int type = ((PathingRequest*)*movie)->GetType();  // src: GUESS (high) -- movie type id from vfunc +8
+    creator_managers::DerivedPathingTypes* derivedPathingTypes = creator_managers::DerivedPathingTypes::GetSingleton();
     unsigned h;  // src: GUESS (medium) -- hash of the type id
     BSCRC32_CRC_4Bytes(&h, type);
-    if (!BSPathing_BuildPath_static_ptr_2) return ok;
-    Ent* e = (Ent*)BSPathing_BuildPath_static_ptr_2 + (((unsigned)BSPathing_BuildPath_static_qword - 1) & h);  // src: GUESS (medium) -- bucket entry
+    if (!((char*)derivedPathingTypes->creators.entries)) return ok;
+    Ent* e = (Ent*)((char*)derivedPathingTypes->creators.entries) + ((derivedPathingTypes->creators.capacity - 1) & h);  // src: GUESS (medium) -- bucket entry
     if (!e->next) return ok;
-    char* sentinel = BSPathing_BuildPath_static_ptr;  // src: GUESS (medium) -- end-of-chain marker
+    char* sentinel = ((char*)derivedPathingTypes->creators.sentinel);  // src: GUESS (medium) -- end-of-chain marker
     while (e->key != type) {
         e = e->next;
         if ((char*)e == sentinel) return ok;
     }
     void** hd = e->handler;  // src: GUESS (medium) -- handler object registered for ((Pathing*)this) type
     if (!hd) return ok;
-    BSPathingLocation_ClearTriangleData(((Struct_1411b90f0_unk00*)movie->ptr)->start);
-    BSPathingLocation_ClearTriangleData(((Struct_1411b90f0_unk00*)movie->ptr)->goalLocation);
+    BSPathingLocation_ClearTriangleData(((Struct_1411b90f0_unk00*)*movie)->start);
+    BSPathingLocation_ClearTriangleData(((Struct_1411b90f0_unk00*)*movie)->goalLocation);
     long* r = *req;  // src: GUESS (medium) -- request reference handed to the handler
     if (r) _InterlockedIncrement(r);
     ok = ((bool (*)(void**, char**, long**))(*(const PathingRequest_vtbl**)hd)->GetType)(hd, (char**)movie, &r);
@@ -1757,7 +1690,7 @@ bool BSPathing::ComputeLineOfSightMapForLocation(Struct_1411bb8d0* target__p, St
 }
 
 // sub_1411bef90  name: BSPathing::PiecewiseSmoothPath  // src: FO4_PDB (order: between 1411b9360 and 1411c0a10; bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 290, here 293)
-unsigned char BSPathing::PiecewiseSmoothPath(PathingRequest* ctx /* src: GUESS (medium) */, Struct_1411c7090* solution /* src: GUESS (low) */, PathSmootherRayCastUsePreferredTris* rayCast /* src: GUESS (medium) */, long long a5, long long a6, long long a7, long long a8, long long a9) {
+unsigned char BSPathing::PiecewiseSmoothPath(PathingRequest* ctx /* src: GUESS (medium) */, BSPathingSolution* solution /* src: GUESS (low) */, PathSmootherRayCastUsePreferredTris* rayCast /* src: GUESS (medium) */, long long a5, long long a6, long long a7, long long a8, long long a9) {
     SKD_FN(1411bef90);
     Pathing* self = (Pathing*)this;
     Splitter s;
@@ -1805,7 +1738,7 @@ struct Struct_1411bf0c0_arr1_data_a {
 
 // sub_1411bf0c0  name: BSPathing::PiecewiseSmoothPath  // src: FO4_PDB (order: between 1411b9360 and 1411c0a10; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 2312, here 2439)
 // locals: src: GUESS (confidence: low) (named from their use)
-unsigned char BSPathing::PiecewiseSmoothPath(PathingRequest* request /* src: GUESS (low) */, Struct_1411c7090* solution /* src: GUESS (low) */, IPathSmootherRayCast* rayCast /* src: GUESS (low) */, char* splitter /* src: GUESS (low) */, unsigned* startPos /* src: GUESS (low) */, unsigned* endPos /* src: GUESS (low) */, long long a8, void* a9__p, void* a10__p) {
+unsigned char BSPathing::PiecewiseSmoothPath(PathingRequest* request /* src: GUESS (low) */, BSPathingSolution* solution /* src: GUESS (low) */, IPathSmootherRayCast* rayCast /* src: GUESS (low) */, char* splitter /* src: GUESS (low) */, unsigned* startPos /* src: GUESS (low) */, unsigned* endPos /* src: GUESS (low) */, long long a8, void* a9__p, void* a10__p) {
     SKD_FN(1411bf0c0);
     Struct_1411bf0c0_a10* a9 = (Struct_1411bf0c0_a10*)a9__p;
     Struct_1411bf0c0_a10* a10 = (Struct_1411bf0c0_a10*)a10__p;
@@ -1969,15 +1902,15 @@ unsigned char BSPathing::PiecewiseSmoothPath(PathingRequest* request /* src: GUE
                         }
                     }
                 } else {
-                    unsigned oldCount = solution->nodeCount;  // src: GUESS (medium) (piece count before ((Pathing*)this) append)
-                    char* pieceArr = (char*)&solution->unk90;  // src: GUESS (medium) (piece array base, solution+0x90)
-                    unsigned cap = solution->unk98;
+                    unsigned oldCount = solution->currentPathingNodes.size;  // src: GUESS (medium) (piece count before ((Pathing*)this) append)
+                    char* pieceArr = (char*)&solution->currentPathingNodes.data;  // src: GUESS (medium) (piece array base, solution+0x90)
+                    unsigned cap = solution->currentPathingNodes.capacity;
                     bool fail = false;
                     if (cap < pieceCount + oldCount) {
                         void* f[2];
                         f[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
                         f[1] = pieceArr;
-                        unsigned char ok = BSTArrayBase_SetAllocSize(&solution->nodeCount, f, cap, pieceCount + oldCount, 0x48);
+                        unsigned char ok = BSTArrayBase_SetAllocSize(&solution->currentPathingNodes.size, f, cap, pieceCount + oldCount, 0x48);
                         f[0] = BSTArrayBase_IAllocatorFunctor_vftable;
                         if (!ok)
                             fail = true;
@@ -1992,7 +1925,7 @@ unsigned char BSPathing::PiecewiseSmoothPath(PathingRequest* request /* src: GUE
                                 void* f[2];
                                 f[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
                                 f[1] = pieceArr;
-                                unsigned r = BSTArrayBase_AddUninitialized(&solution->nodeCount, f, solution->unk98, 0x48);
+                                unsigned r = BSTArrayBase_AddUninitialized(&solution->currentPathingNodes.size, f, solution->currentPathingNodes.capacity, 0x48);
                                 f[0] = BSTArrayBase_IAllocatorFunctor_vftable;
                                 if (r != 0xFFFFFFFFu)
                                     BSPathingNode_ctor_03c80((char*)&((Struct_1411bf0c0_pieceArr_el*)(*(char**)pieceArr))[r], src);
@@ -2000,7 +1933,7 @@ unsigned char BSPathing::PiecewiseSmoothPath(PathingRequest* request /* src: GUE
                             } while ((char*)src != end);
                         }
                     }
-                    unsigned last = solution->nodeCount - 1;
+                    unsigned last = solution->currentPathingNodes.size - 1;
                     BSPathingNode_SetActionAtNode((char*)&((Struct_1411bf0c0_pieceArr_el*)(*(char**)pieceArr))[oldCount], arr1.data + o + 0x20);
                     if (keepGoing)
                         BSPathingNode_SetActionAtNode((char*)&((Struct_1411bf0c0_pieceArr_el*)(*(char**)pieceArr))[last], arr1.data + o + 0x48);
@@ -2032,7 +1965,7 @@ unsigned char BSPathing::PiecewiseSmoothPath(PathingRequest* request /* src: GUE
 }
 
 // sub_1411c0530  name: BSPathing::BuildNavmeshInfoPathUsingPrecomputedPaths  // src: FO4_PDB (order: between 1411b9360 and 1411c0a10; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 625, here 643)
-bool BSPathing::BuildNavmeshInfoPathUsingPrecomputedPaths(PathingLockData* startA /* src: GUESS (low) */, long long goalB /* src: GUESS (low) */, long long goalB2 /* src: GUESS (low) */, long long startB /* src: GUESS (low) */, long long endA /* src: GUESS (low) */, Struct_14036d610* outPath /* src: GUESS (medium) */, int searchFlags /* src: GUESS (low) */) {
+bool BSPathing::BuildNavmeshInfoPathUsingPrecomputedPaths(PathingLockData* startA /* src: GUESS (low) */, long long goalB /* src: GUESS (low) */, long long goalB2 /* src: GUESS (low) */, long long startB /* src: GUESS (low) */, long long endA /* src: GUESS (low) */, BSScrapNavmeshInfoPath* outPath /* src: GUESS (medium) */, int searchFlags /* src: GUESS (low) */) {
     SKD_FN(1411c0530);
     Pathing* self = (Pathing*)this;
     Walker fwdWalker;  // src: GUESS (medium)
@@ -2283,7 +2216,7 @@ bool BSPathing::FindClosestOpenEdge(float* position /* src: GUESS (medium) */, f
 // sub_1411b9f00  name: BSPathing::ComputeApproxPathLengthFromInfoSearchResults  // src: FO4_PDB (order: between 1411b9360 and 1411c0a10; bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 569, here 573)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Path distance calculation with TLS alloc-tag guard (0x4B) and two 0x30-byte stack point records
-float BSPathing::ComputeApproxPathLengthFromInfoSearchResults(const float* startPt, const float* endPt, Struct_14036d610* path) {
+float BSPathing::ComputeApproxPathLengthFromInfoSearchResults(const float* startPt, const float* endPt, BSScrapNavmeshInfoPath* path) {
     SKD_FN(1411b9f00);
     (void)((void*)this);
     AutoMemContext tagGuard(MC_NM_SYSTEM);
@@ -2620,7 +2553,7 @@ void BSPathing::AdjustPathEndTangent(BSPathingRequest* request /* src: GUESS (me
 // sub_1411be8f0  name: BSPathing::BuildStraightPath  // src: LE_MAP (?BuildStraightPath@BSPathing@@QBE_NAAVBSPathingLocation@@0ABVBSPathingRequest@@AAUCheckLineOfSightFilter@1@AAVBSPathingSolution@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // locals: src: GUESS (confidence: high) (named from their use)
 // sub_1411be8f0: path-smoother raycast node builder for large Z deltas
-bool BSPathing::BuildStraightPath(float* startPos /* src: GUESS (medium) */, float* goalPos /* src: GUESS (medium) */, BSPathingRequest* request /* src: GUESS (medium) */, void* extraArg__p, Struct_140502030* outList /* src: GUESS (low) */) {
+bool BSPathing::BuildStraightPath(float* startPos /* src: GUESS (medium) */, float* goalPos /* src: GUESS (medium) */, BSPathingRequest* request /* src: GUESS (medium) */, void* extraArg__p, BSPathingSolution* outList /* src: GUESS (low) */) {
     SKD_FN(1411be8f0);
     Opaque_1411be8f0_extraArg* extraArg /* src: GUESS (low) */ = (Opaque_1411be8f0_extraArg*)extraArg__p;
     (void)((void*)((Pathing*)this));

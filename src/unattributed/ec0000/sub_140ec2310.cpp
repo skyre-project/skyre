@@ -1,6 +1,6 @@
 // name: WriteBTARRecord  // src: GUESS (confidence: medium) (writes "BTAR" tag with endian swap, then count and 16-byte entries via sub_140ec2f70)
 // sub_140ec2310: validate-and-write record header (tag "BTAR" + counts), then iterate 16-byte entries.
-#include "types/Struct_140ec2310.h"
+#include "types/BSStorageDefs__StreamBuffer.h"
 #include "types/BSStorage.h"
 #include <intrin.h>
 
@@ -37,7 +37,7 @@ extern "C" int sub_140ec2310(BSStorage* self /* src: GUESS (medium) */, Struct_1
     }
     if (BSStorage_PrepareStreamBuffer(self, 4))
         return 6;
-    Struct_140ec2310* writeCursor = self->streamBuffer;  // src: GUESS (medium)
+    BSStorageDefs__StreamBuffer* writeCursor = self->streamBuffer;  // src: GUESS (medium)
     *(unsigned int*)writeCursor->head = tag;
     *(unsigned long long*)&writeCursor->head += 4;
 LABEL_8:

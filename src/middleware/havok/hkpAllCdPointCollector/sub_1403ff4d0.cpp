@@ -22,19 +22,15 @@ static_assert(sizeof(Struct_1403ff4d0_p) == 0x230, "Struct_1403ff4d0_p layout");
 }
 extern "C" char DAT_141867190[];
 
-extern "C" void* sub_1403ff4d0(Struct_1403ff4d0_p* self /* src: GUESS (high) */) {
+extern "C" void* sub_1403ff4d0(Struct_1403ff4d0_p* self /* src: GUESS (high) */) throw(...) {
     Struct_1403ff4d0_p* p = self;
-    try {
-        p->vtbl = hkpAllCdPointCollector_vftable;
-        p->hits = &p->inlineHits;
-        p->capacityAndFlags = 0x80000008;
-        p->hitCount = 0;
-        p->earlyOutDistance = 0x7F7FFFEEu;
-        p->unk220 = 0;
-        p->unk228 = 0;
-        p->unk22C = 0;
-    } catch (...) {
-        throw;
-    }
+    p->vtbl = hkpAllCdPointCollector_vftable;
+    p->hits = &p->inlineHits;
+    p->capacityAndFlags = 0x80000008;
+    p->hitCount = 0;
+    p->earlyOutDistance = 0x7F7FFFEEu;
+    p->unk220 = 0;
+    p->unk228 = 0;
+    p->unk22C = 0;
     return p;
 }

@@ -83,21 +83,17 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 // sub_1401f2950 is the TESTexture::TESTexture ctor (known name, comment only).
 TESEyes* TESEyes::Construct() {
     SKD_FN(1403b2eb0);
-    try {
-        this->TESForm::Construct();
-        TESFullName* fullName = &static_cast<TESFullName&>(*this);  // src: GUESS (medium) TESFullName sub-object at +0x20
-        *(void**)fullName = vtbl_1417e1430;
-        BGSLocalizedString_ctor(&fullName->fullName);
-        TESTexture_ctor((char*)&static_cast<TESTexture&>(*this));  // TESTexture sub-object at +0x30
-        *(void**)this = vtbl_14185b858;
-        *(void**)fullName = vtbl_14185ba38;
-        *(void**)&static_cast<TESTexture&>(*this) = vtbl_14185ba70;
-        this->formType = 0xd;  // form type 0x0d (TESEyes)
-        this->flags = 0;
-        return this;
-    } catch (...) {
-        throw;
-    }
+    this->TESForm::Construct();
+    TESFullName* fullName = &static_cast<TESFullName&>(*this);  // src: GUESS (medium) TESFullName sub-object at +0x20
+    *(void**)fullName = vtbl_1417e1430;
+    BGSLocalizedString_ctor(&fullName->fullName);
+    TESTexture_ctor((char*)&static_cast<TESTexture&>(*this));  // TESTexture sub-object at +0x30
+    *(void**)this = vtbl_14185b858;
+    *(void**)fullName = vtbl_14185ba38;
+    *(void**)&static_cast<TESTexture&>(*this) = vtbl_14185ba70;
+    this->formType = 0xd;  // form type 0x0d (TESEyes)
+    this->flags = 0;
+    return this;
 }
 
 // sub_1403b2f40  name: TESEyes::~TESEyes  // src: LE_MAP (??1TESEyes@@UAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)

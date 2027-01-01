@@ -1,9 +1,9 @@
 // CombatPathManager: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatPathManager.h
 #include "types/CombatPathManager.h"
+struct BSPathingRequest;
 #include "polymorphic_object.h"
 #include "types/CombatPathT.h"
-#include "types/Struct_1408dc9d0.h"
 #include "types/MemoryManager.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -289,7 +289,7 @@ long long CombatPathManager::Destruct_1408dc9a0() {
 // constructed static container DAT_1431ecc98 keyed by *a3; on success take refs on the node and on *a3 into a local
 // record, run the insertion helper sub_1408dd390 under the lock at a1+4, then drop all temporary references.
 // Returns true if the container accepted the entry.
-unsigned char CombatPathManager::QueueRequest(CombatPathT* payload /* src: GUESS (low) */, Struct_1408dc9d0* keyPtr /* src: GUESS (medium) */) {
+unsigned char CombatPathManager::QueueRequest(CombatPathT* payload /* src: GUESS (low) */, BSPathingRequest** keyPtr /* src: GUESS (medium) */) {
     SKD_FN(1408dc9d0);  // src: GUESS (confidence: low) (read off the code: payload -> CombatPathT)
     unsigned char accepted = 0;  // src: GUESS (high) (returned as the result)
     Struct_1408dc9d0_node* node = (Struct_1408dc9d0_node*)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (medium) (new ref-counted node)
@@ -323,7 +323,7 @@ unsigned char CombatPathManager::QueueRequest(CombatPathT* payload /* src: GUESS
             _InterlockedIncrement((volatile long*)heldNode);
             h.node = heldNode;
         }
-        Struct_1408dc9d0_keyObj* keyObj = (Struct_1408dc9d0_keyObj*)keyPtr->ptr;  // src: GUESS (medium) (object the key points to)
+        Struct_1408dc9d0_keyObj* keyObj = (Struct_1408dc9d0_keyObj*)*keyPtr;  // src: GUESS (medium) (object the key points to)
         if (keyObj) {
             _InterlockedIncrement((volatile long*)&keyObj->refCount);
             h.key = (long long*)keyObj;

@@ -1,18 +1,10 @@
-// name: StaticInit_RegisterGlobalDtor  // src: GUESS (confidence: low) (one-shot init call with fixed count and descriptor, then atexitdtor registration; no named callers)
-// sub_1400c7ac0 -- static-initializer thunk: one-shot init helper call(s) on a global, then register the
-// global's atexit destructor. -2 EH frame modelled as try/catch(...){throw;} (small leaf thunk).
-#include <stdlib.h>
-#include "global_names.h"
+// name: SkyrimScript::ConcreteDelayFunctorFactory<SendPlayerToJailFunctor, 19>::StaticInit  // src: EXE (the object it constructs is the static one of SkyrimScript::ConcreteDelayFunctorFactory<SendPlayerToJailFunctor, 19>, by its RTTI)
+#include "delay_functor_factory.h"
 
-extern "C" void SkyrimScript_DelayFunctorFactory_RegisterFactory(unsigned int n, void* desc);  // 1409b2970
-extern "C" void dtor_1417af110(void);
-extern "C" char DAT_1420bcc18[];
+extern "C" char DAT_1419a3c20[];
+extern "C" delay_functor_factory::Factory<19, SkyrimScript_ConcreteDelayFunctorFactory_SkyrimScript_SendPlayerToJailFunctor_19_vftable> DAT_1420bcc18;
+extern "C" void SkyrimScript_ConcreteDelayFunctorFactory_dtor_af110();  // 1417af110
 
-extern "C" void sub_1400c7ac0(void) {
-  try {
-    SkyrimScript_DelayFunctorFactory_RegisterFactory(0x13, g_SkyrimScript_ConcreteDelayFunctorFactory_SkyrimScript_SendPlayerToJailFunctor_19);
-  } catch (...) {
-    throw;
-  }
-  atexit(dtor_1417af110);
+extern "C" void sub_1400c7ac0() {
+    g_SkyrimScript_ConcreteDelayFunctorFactory_SkyrimScript_SendPlayerToJailFunctor_19.ConstructStatic(SkyrimScript_ConcreteDelayFunctorFactory_dtor_af110);
 }

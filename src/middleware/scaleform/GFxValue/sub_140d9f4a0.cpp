@@ -1,6 +1,6 @@
 // name: GASColorProto::GetTransform  // src: GUESS (confidence: medium) (ActionScript Color.getTransform: an object with ra, rb, ga, gb, ba, bb, aa and ab)
 // sub_140d9f4a0: Scaleform GASColorProto::GetTransform
-#include "types/Struct_140d12200.h"
+#include "types/GASGlobalContext.h"
 #include "types/GASEnvironment.h"
 #include "types/GMemoryHeap.h"
 #include "types/GASObject.h"
@@ -146,8 +146,8 @@ extern "C" void sub_140d9f4a0(void** fnCall /* src: GUESS (medium) */) {
     Cxform cx = *(Cxform*)&colorTarget->colorTransform;
 
     GASEnvironment* env = (GASEnvironment*)fnCall[6];
-    Struct_140d12200* sc = (Struct_140d12200*)(*(int64_t*)&env->StringContext_pContext);
-    void* heap = sc->heap;
+    GASGlobalContext* sc = (GASGlobalContext*)(*(int64_t*)&env->StringContext_pContext);
+    void* heap = sc->pHeap;
     void** mem = (void**)((*(void*** (**)(void*, size_t, size_t))(*(char**)heap + 0x50))(heap, 0x68, 0));
     if (mem)
         obj = (GASObject*)GASObject_ctor_10f50(mem, env);

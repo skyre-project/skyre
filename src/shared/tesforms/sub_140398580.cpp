@@ -5,7 +5,7 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 
-extern "C" bool BSTArrayBase_InsertUninitialized(void* count, void* alloc, void* data, unsigned int cap, unsigned int index, int elem);  // 140ce0ab0
+extern "C" bool BSTArrayBase_InsertUninitialized(void* count, void* alloc, void* data, unsigned int cap, unsigned int index, int elem) throw(...);  // 140ce0ab0
 extern "C" char DAT_1417e16e8[];
 
 namespace {
@@ -15,13 +15,9 @@ struct AllocFunctor {
 };
 }
 
-extern "C" bool sub_140398580(clib::BSTArray<void>* self /* src: GUESS (medium) */, unsigned index /* src: GUESS (low) */) {
+extern "C" bool sub_140398580(clib::BSTArray<void>* self /* src: GUESS (medium) */, unsigned index /* src: GUESS (low) */) noexcept {
     AllocFunctor allocFunctor;  // src: GUESS (medium)
     allocFunctor.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     allocFunctor.self = self;
-    try {
-        return BSTArrayBase_InsertUninitialized(&self->size, &allocFunctor, self->data, self->capacity, index, 8);
-    } catch (...) {
-        throw;
-    }
+    return BSTArrayBase_InsertUninitialized(&self->size, &allocFunctor, self->data, self->capacity, index, 8);
 }

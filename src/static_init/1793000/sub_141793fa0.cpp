@@ -1,15 +1,10 @@
 // name: ReleaseCachedMMBlock  // src: GUESS (confidence: medium) (frees a cached global pointer via MemoryManager::Deallocate after once-guard init, then nulls it)
-// sub_141793fa0: if the cached MM block pointer is non-null, lazily init the MM once-guard, release the block via the MM, and clear the cached pointer.
-#include "types/MemoryManager.h"
+// Runs when the game ends: frees the block the global holds.
+#include "free_global_block.h"
 #include "global_names.h"  // global names
-struct Opaque_141793fa0_v0;
+
 extern "C" void* DAT_14322feb0;
 
-// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_141793fa0() {
-  Opaque_141793fa0_v0* saveBuf = (Opaque_141793fa0_v0*)(g_BGSSaveLoadManager_data);
-  if (saveBuf) {
-    MemoryManager::Instance().Deallocate(saveBuf, false);
-    g_BGSSaveLoadManager_data = 0;
-  }
+    FreeGlobalBlock(g_BGSSaveLoadManager_data);
 }

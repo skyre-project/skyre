@@ -19,21 +19,17 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size) thro
 // sub_140e12f90: BSMouseDevice-style ctor; sets fields/vtable, calls base ctor sub_140d6efd0, returns this.
 BSMouseDevice* BSMouseDevice::Construct() {
     SKD_FN(140e12f90);
-    try {
-        *(uint64_t*)&this->deviceButtons.capacity = 0;
-        this->deviceButtons.good = 0;
-        this->deviceButtons.sentinel = g_BSGamepadDevice_ctor_data_2;
-        this->deviceButtons.entries = nullptr;
-        *(uint64_t*)&this->buttonNameIDMap.capacity = 0;
-        this->buttonNameIDMap.good = 0;
-        this->buttonNameIDMap.sentinel = g_BSGamepadDevice_ctor_data;
-        this->buttonNameIDMap.entries = nullptr;
-        *(void**)this = BSMouseDevice_vftable;
-        this->device = 1;
-        this->LoadControlsDefinitionFile((char*)sMouseDefinitionFile);
-    } catch (...) {
-        throw;
-    }
+    *(uint64_t*)&this->deviceButtons.capacity = 0;
+    this->deviceButtons.good = 0;
+    this->deviceButtons.sentinel = g_BSGamepadDevice_ctor_data_2;
+    this->deviceButtons.entries = nullptr;
+    *(uint64_t*)&this->buttonNameIDMap.capacity = 0;
+    this->buttonNameIDMap.good = 0;
+    this->buttonNameIDMap.sentinel = g_BSGamepadDevice_ctor_data;
+    this->buttonNameIDMap.entries = nullptr;
+    *(void**)this = BSMouseDevice_vftable;
+    this->device = 1;
+    this->LoadControlsDefinitionFile((char*)sMouseDefinitionFile);
     return this;
 }
 

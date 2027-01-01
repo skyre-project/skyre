@@ -46,6 +46,13 @@ __forceinline void ReleaseAt(CountedObject* const& pointer) {
         pointer->DeletingDtor(1);
 }
 
+// The destructor of a smart pointer: drops the reference it holds, if it holds one.
+__forceinline void ReleaseHeld(NiRefObject* const* pointer) {
+    NiRefObject* const object = *pointer;
+    if (object)
+        Release(object);
+}
+
 // What an NiPointer does when it is assigned: the new object gains a reference before the old one loses its own.
 template <class T>
 __forceinline void Assign(T*& pointer, T* object) {

@@ -262,12 +262,8 @@ long long ObstacleTaskData::PrintDebugText(unsigned int channel /* src: GUESS (l
 // sub_1404d6730: init-then-finalize thunk on object at +0x10, tail-calls sub_140ce0f30(this)
 long long ObstacleTaskData::Destruct_1404d6730() {
     SKD_FN(1404d6730);
-    try {
-        BSTArray_Clear_d6960(this, true);
-        BSTArrayBase_dtor_e0ca0(&this->groupData);
-    } catch (...) {
-        throw;
-    }
+    BSTArray_Clear_d6960(this, true);
+    BSTArrayBase_dtor_e0ca0(&this->groupData);
     return ((long long (*)(void*))BSTArrayHeapAllocator_dtor)(this);
 }
 

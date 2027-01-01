@@ -24,14 +24,6 @@ struct Struct_141004a70_target {
 static_assert(sizeof(Struct_141004a70_target) == 0x78, "Struct_141004a70_target layout");
 }
 
-namespace {
-// Struct_141004a70_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141004a70_this {
-    unsigned char _pad_0[0x48];
-    float targetRotation;  // 48  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141004a70_this) == 0x4C, "Struct_141004a70_this layout");
-}
 extern "C" void NiQuaternion_FromRotation(float* q, const float* m);  // 140ef9250
 
 // sub_141004a70  name: BSLagBoneController::SetTargetLocalData  // src: LE_MAP (?SetTargetLocalData@BSLagBoneController@@IAEXXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
@@ -46,8 +38,8 @@ void BSLagBoneController::UpdateTargetTransform() {
         this->localPosition.x = px;
         this->localPosition.y = py;
         this->localPosition.z = pz;
-        // quaternion stored inline at this+0x48 (not a header member)
-        float* quat = &((Struct_141004a70_this*)this)->targetRotation;  // src: GUESS (medium)
+        // quaternion stored inline at this+0x48
+        float* quat = (float*)&this->localRotation;  // src: GUESS (medium)
         NiQuaternion_FromRotation(quat, &((Struct_141004a70_target_2*)target)->rotation);
         float lenSq = quat[0] * quat[0];  // src: GUESS (medium)
         lenSq = lenSq + quat[1] * quat[1];

@@ -86,7 +86,9 @@ struct BSGraphics__Renderer {
     unsigned char unk13A0[0x270];       // 13A0  src: SHAPE (its address only)
     unsigned char unk1610[0xC0];        // 1610  src: SHAPE (its address only)
     unsigned char unk16D0[0x8];         // 16D0  src: SHAPE (its address only)
-    unsigned char _pad_16D8[0x1110];
+    unsigned char _pad_16D8[0x1100];
+    unsigned char clearColor[0x8];            // 27D8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char _pad_27E0[0x8];
     bool stencilClearValue;                  // 27E8  // src: GUESS (confidence: high) (passed as the stencil value of ClearDepthStencilView)
 };
 static_assert(offsetof(BSGraphics__Renderer, stencilClearValue) == 0x27E8, "BSGraphics__Renderer layout");

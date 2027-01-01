@@ -5,7 +5,7 @@
 //   backoff after 10000 spins), fill it from the 12-byte descriptor and the scoped key object,
 //   retrying after a flush (sub_14020a740) while no slot is free; then append the entry to one of
 //   8 spin-locked tail-linked lists ((self[0x120] + bucket) & 7, stride 0x18 at +0x60).
-#include "types/Struct_140152b50.h"
+#include "types/BSResourceEntry.h"
 #include "types/Struct_14020ca20.h"
 #include <intrin.h>
 
@@ -64,7 +64,7 @@ static_assert(sizeof(Struct_14020ca20_bucketList) == 0x78, "Struct_14020ca20_buc
 extern "C" {
 __declspec(dllimport) void __stdcall Sleep(unsigned long);
 int sub_14020cc50(char*, char*, int*);  // BGSGrassManager-side lookup: SpinLock_AcquireWithBackoff
-void BSModelDB_ReleaseEntry(Struct_140152b50*);  // ReleasePooledNodeRef
+void BSModelDB_ReleaseEntry(BSResourceEntry*);  // ReleasePooledNodeRef
 void* BSFixedString_ctor_b0f90(void*, void*);  // detail::BSFixedString::ctor8
 void BSFixedString_ctor_b1040(void*, void*);
 void BSFixedString_Release(void*);  // BSFixedString::Release
@@ -93,7 +93,7 @@ extern "C" int sub_14020ca20(
     int ret;  // src: GUESS (medium)
     int status = 0;  // src: GUESS (medium)
     ret = sub_14020cc50(self, (char*)entry, &status);
-    Struct_140152b50* old = (Struct_140152b50*)owner->modelEntry;  // src: GUESS (medium) [retyped old -> Struct_140152b50: GUESS (confidence: low), read off the code]
+    BSResourceEntry* old = (BSResourceEntry*)owner->modelEntry;  // src: GUESS (medium) [retyped old -> BSResourceEntry: GUESS (confidence: low), read off the code]
     if ((char*)entry != (char*)old) {
         owner->modelEntry = entry;
         BSModelDB_ReleaseEntry(old);
@@ -137,7 +137,7 @@ extern "C" int sub_14020ca20(
                 }
                 done = true;
                 _mm_mfence();
-                ((Struct_140152b50*)entry)->openContext = exp;  // src: GUESS (confidence: low) (read off the code: member Struct_140152b50)
+                ((BSResourceEntry*)entry)->loadRequest = exp;  // src: GUESS (confidence: low) (read off the code: member BSResourceEntry)
                 exp->a = desc->a;
                 exp->b = desc->b;
                 exp->c = desc->c;

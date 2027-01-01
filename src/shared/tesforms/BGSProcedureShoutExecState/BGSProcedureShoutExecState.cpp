@@ -137,24 +137,20 @@ extern "C" void BSTEventSource_UnregisterSink_85830(void* a, void* b);  // 14048
 // BGSProcedureShoutExecState-style ctor: sets two vtables, zeroes fields, calls sub_140485650 on a sub-object.
 BGSProcedureShoutExecState* BGSProcedureShoutExecState::Construct() {
     SKD_FN(1404848a0);
-    try {
-        (*(void**)this) = BGSProcedureShoutExecState_vftable;
-        (*(void**)&static_cast<BSTEventSinkT<TESSpellCastEvent>&>(*this)) = BGSProcedureShoutExecState_vftable_BSTEventSink;
-        this->shoutPosition = 3;
-        this->shoutState = 0;
-        this->shoutLocation = 0;
-        this->travelState = 0;
-        this->shout = 0;
-        this->shoutObjectType = 0;
-        this->targetHandle = BSUntypedPointerHandle_16_10_hNull;
-        this->unk38 = 0;
-        this->shouterHandle = BSUntypedPointerHandle_16_10_hNull;
-        ScriptEventSourceHolder* holder = (ScriptEventSourceHolder*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (medium) (ScriptEventSourceHolder singleton)
-        // registers the event sink with the holder's event-source sub-object at +0xe18
-        ::BSTEventSource_RegisterSink_85650(&static_cast<BSTEventSourceT<TESSpellCastEvent>&>(*holder), &(*(void**)&static_cast<BSTEventSinkT<TESSpellCastEvent>&>(*this)));
-    } catch (...) {
-        throw;
-    }
+    (*(void**)this) = BGSProcedureShoutExecState_vftable;
+    (*(void**)&static_cast<BSTEventSinkT<TESSpellCastEvent>&>(*this)) = BGSProcedureShoutExecState_vftable_BSTEventSink;
+    this->shoutPosition = 3;
+    this->shoutState = 0;
+    this->shoutLocation = 0;
+    this->travelState = 0;
+    this->shout = 0;
+    this->shoutObjectType = 0;
+    this->targetHandle = BSUntypedPointerHandle_16_10_hNull;
+    this->unk38 = 0;
+    this->shouterHandle = BSUntypedPointerHandle_16_10_hNull;
+    ScriptEventSourceHolder* holder = (ScriptEventSourceHolder*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (medium) (ScriptEventSourceHolder singleton)
+    // registers the event sink with the holder's event-source sub-object at +0xe18
+    ::BSTEventSource_RegisterSink_85650(&static_cast<BSTEventSourceT<TESSpellCastEvent>&>(*holder), &(*(void**)&static_cast<BSTEventSinkT<TESSpellCastEvent>&>(*this)));
     return this;
 }
 

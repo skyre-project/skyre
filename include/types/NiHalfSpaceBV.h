@@ -61,11 +61,11 @@ struct NiHalfSpaceBV : public NiBoundingVolume {
     SKD_METHOD bool operator==(NiHalfSpaceBV* kABV /* name src: FO4_PDB */); // sub_140f3a000
     SKD_METHOD bool operator!=(void* other);            // sub_140f3a070
     SKD_METHOD NiHalfSpaceBV* DeletingDtor(unsigned int flags);       // sub_140f3bcb0
-    SKD_METHOD long long Create_140f3bce0();            // sub_140f3bce0
+    __declspec(noinline) long long Create_140f3bce0();            // sub_140f3bce0
     SKD_METHOD void SetPlane(const float* kPlane /* name src: FO4_PDB */);      // sub_140f39dd0
     static SKD_METHOD bool HalfSpaceTriTestIntersect(float thresholdScale /* src: GUESS (low) */, NiHalfSpaceBV* plane /* src: GUESS (medium) */, float* origin /* src: GUESS (medium) */, float* vertexA /* src: GUESS (low) */, float* vertexB /* src: GUESS (low) */, float* vertexC /* src: GUESS (low) */, float* segmentEnd /* src: GUESS (low) */); // sub_140f3a470
     static SKD_METHOD bool HalfSpaceHalfSpaceFindIntersect(float maxTime /* src: GUESS (medium) */, const float* planeA /* src: GUESS (medium) */, const float* startA /* src: GUESS (low) */, const float* planeB /* src: GUESS (medium) */, const float* startB /* src: GUESS (low) */, float* outTime /* src: GUESS (medium) */, float* outPoint /* src: GUESS (medium) */, bool wantNormals /* src: GUESS (medium) */, float* outNormalA /* src: GUESS (low) */, float* outNormalB /* src: GUESS (low) */); // sub_140f3b460
-    static SKD_METHOD NiHalfSpaceBV* CreateFromStream(long long arg /* src: GUESS (low) */); // sub_140f39cc0
+    static __declspec(noinline) NiHalfSpaceBV* CreateFromStream(long long arg /* src: GUESS (low) */); // sub_140f39cc0
 };
 
 static_assert(sizeof(NiHalfSpaceBV) == 0x28, "NiHalfSpaceBV layout");

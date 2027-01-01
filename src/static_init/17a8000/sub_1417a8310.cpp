@@ -6,15 +6,11 @@ extern "C" unsigned int DAT_143258260;
 extern "C" void* DAT_143258258;
 extern "C" void* DAT_143258268;
 
-extern "C" __int64 sub_1417a8310() {
-    try {
-        unsigned int r = g_MainMenu_dtor_57fd0_int >> 6;
-        if (r & 1) {
-            GFxValue_ObjectInterface_ObjectRelease(g_MainMenu_dtor_57fd0_data, (char*)&g_MainMenu_dtor_57fd0_data, (int*)g_MainMenu_Call_ptr);
-            g_MainMenu_dtor_57fd0_data = 0;
-        }
-        return (__int64)r;
-    } catch (...) {
-        throw;
+extern "C" __int64 sub_1417a8310() throw(...) {
+    unsigned int r = g_MainMenu_dtor_57fd0_int >> 6;
+    if (r & 1) {
+        GFxValue_ObjectInterface_ObjectRelease(g_MainMenu_dtor_57fd0_data, (char*)&g_MainMenu_dtor_57fd0_data, (int*)g_MainMenu_Call_ptr);
+        g_MainMenu_dtor_57fd0_data = 0;
     }
+    return (__int64)r;
 }

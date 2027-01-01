@@ -3,6 +3,7 @@
 // (sub_1404a3370/36b0 and sub_1404a5820), attach it, release the handle's pending item (sub_140496fb0) and notify
 // through virtual +0x6f8(rec, true, true).
 #include "types/AIProcess.h"
+#include "types/PackageTarget.h"
 #include "types/TESObjectREFR.h"
 #include "types/Actor.h"
 #include "types/TESPackage.h"
@@ -40,7 +41,7 @@ extern "C" void sub_1406ac730(Actor* self) {
         PackageLocation_SetLocReference((PackageLocation*)&helperA, self);
         pkg->SetPackageLocation((PackageLocation*)&helperA);
         B19 helperB;  // src: GUESS (low)
-        pkg->SetPackageTarget((Struct_1404a5840*)&helperB);
+        pkg->SetPackageTarget((PackageTarget*)&helperB);
         pkg->procedureType = 0x20;
         PackageTarget_SetTargType(pkg->packTarg, 0);
         PackageTarget_SetTargReference(pkg->packTarg, self);

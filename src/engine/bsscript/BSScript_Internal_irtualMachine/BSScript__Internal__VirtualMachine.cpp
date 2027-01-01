@@ -28,7 +28,6 @@
 #include "types/BSScript__StackFrame.h"
 #include "types/BSScript__Stack.h"
 #include "types/SkyrimScript__HandlePolicy.h"
-#include "types/Struct_141492010.h"
 #include "types/BSScript__Internal__VirtualMachine.h"
 #include <windows.h>
 #include <intrin.h>
@@ -106,15 +105,6 @@ struct Struct_1414b4e00_base {
     int memContext;  // 768  // src: LE_MAP (etMemContextS)
 };
 static_assert(sizeof(Struct_1414b4e00_base) == 0x76C, "Struct_1414b4e00_base layout");
-}
-
-namespace {
-// Struct_1414b5820_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1414b5820_self {
-    unsigned char _pad_0[0x9390];
-    unsigned int frozenStacks;  // 9390  src: GUESS (low) (field of BSScript__Internal__VirtualMachine)
-};
-static_assert(sizeof(Struct_1414b5820_self) == 0x9394, "Struct_1414b5820_self layout");
 }
 
 namespace {
@@ -975,8 +965,8 @@ __forceinline void ReleaseRecord(volatile long* rec /* src: GUESS (medium) ref-c
 }
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
 extern "C" void BSFixedString_write(void** fs, const char* s);  // 140eb1120
-extern "C" char BSScript_ObjectTypeInfo_GetStaticFunction(Struct_141492010* container, void** handleKey, void** outRef, char strict);  // 141492470
-extern "C" char BSScript_ObjectTypeInfo_GetStateFunction(Struct_141492010* type, void* const* stateName, void* const* fnName, void** out, bool flag);  // 1414928d0
+extern "C" char BSScript_ObjectTypeInfo_GetStaticFunction(BSScript__ObjectTypeInfo* container, void** handleKey, void** outRef, char strict);  // 141492470
+extern "C" char BSScript_ObjectTypeInfo_GetStateFunction(BSScript__ObjectTypeInfo* type, void* const* stateName, void* const* fnName, void** out, bool flag);  // 1414928d0
 extern "C" void* DAT_1433d3aa8;
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
 namespace {
@@ -1894,6 +1884,15 @@ struct LockGuard_1414bb1c0 {
 }
 extern "C" void BSScript_Internal_VirtualMachine_dtor(BSScript__Internal__VirtualMachine*);  // 1414afeb0
 
+namespace {
+// Struct_1414b5820_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1414b5820_self {
+    unsigned char _pad_0[0x9390];
+    unsigned int frozenStacks;  // 9390  src: GUESS (low) (field of BSScript__Internal__VirtualMachine)
+};
+static_assert(sizeof(Struct_1414b5820_self) == 0x9394, "Struct_1414b5820_self layout");
+}
+
 // sub_1414b0220  name: BSScript::Internal::VirtualMachine::Update  // src: FO4_PDB (order: between 1414afeb0 and 1414b1a80; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 1780, here 1630)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1414b0220: Papyrus VirtualMachine update tick, freeze/thaw transition, and pending cleanup queue processing
@@ -2768,7 +2767,7 @@ void BSScript__Internal__VirtualMachine::SetFunctionCallableFromTasklets(const c
                 if ((char*)entry == (char*)this->objectTypeMap.sentinel) goto miss;
             }
             {
-                Struct_141492010* typeObj = (Struct_141492010*)entry->typeObj;  // src: GUESS (medium) found type object
+                BSScript__ObjectTypeInfo* typeObj = (BSScript__ObjectTypeInfo*)entry->typeObj;  // src: GUESS (medium) found type object
                 if (!typeObj) goto miss;
                 _InterlockedIncrement((volatile long*)typeObj);
                 typeRef.p = (int*)typeObj;
@@ -3244,7 +3243,7 @@ unsigned int BSScript__Internal__VirtualMachine::DispatchStaticCall_1414b3ca0(vo
         AutoMemContext tag(MC_VM_SYSTEM);
 
         RefPtr_1414b3ca0 func;
-        BSScript_ObjectTypeInfo_GetStaticFunction((Struct_141492010*)typeInfo.p, funcName, (void**)&func.p, 1);
+        BSScript_ObjectTypeInfo_GetStaticFunction((BSScript__ObjectTypeInfo*)typeInfo.p, funcName, (void**)&func.p, 1);
         if ((*(bool (**)(RefObj_1414b3ca0*))(func.p->vtbl)->unk50)(func.p)) {
             void* cb = *callbackSlot;
             if (cb) {

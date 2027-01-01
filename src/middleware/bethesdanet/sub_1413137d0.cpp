@@ -33,18 +33,14 @@ extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserv
 extern "C" unsigned BSPlatform_ToEntitlementStatus(unsigned v);  // 1412b4b00
 extern "C" void sub_141326780(void* dst, void* src);
 
-extern "C" void* sub_1413137d0(void* self, Struct_1413137d0_s* s) {
+extern "C" void* sub_1413137d0(void* self, Struct_1413137d0_s* s) throw(...) {
     Struct_1413137d0_p* p = (Struct_1413137d0_p*)self;
-    try {
-        p->unk00 = s->unk5A0;
-        p->chars = 0;
-        p->length = 0;
-        BSString_Set_0d710((BSStr*)&p->chars, (const char*)&s->unk658, 0);
-        p->unk18 = s->unk758;
-        p->entitlementStatus = BSPlatform_ToEntitlementStatus(s->status);
-        sub_141326780(&p->unk28, s);
-    } catch (...) {
-        throw;
-    }
+    p->unk00 = s->unk5A0;
+    p->chars = 0;
+    p->length = 0;
+    BSString_Set_0d710((BSStr*)&p->chars, (const char*)&s->unk658, 0);
+    p->unk18 = s->unk758;
+    p->entitlementStatus = BSPlatform_ToEntitlementStatus(s->status);
+    sub_141326780(&p->unk28, s);
     return self;
 }

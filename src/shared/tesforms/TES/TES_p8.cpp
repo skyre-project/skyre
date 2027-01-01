@@ -1002,20 +1002,16 @@ int TES::GetExteriorAdjustedValue() {
 // static
 void* TES::InitGlobalFixedString() {
     SKD_FN(14025beb0);
-    try {
-        // Run the MemoryManager one-time init (MemoryManager::OneTimeInit) unless the once-flag is already 2.
-        Opaque_14025beb0_block* block = (Opaque_14025beb0_block*)(MemoryManager::Instance().Allocate(8, 0, false));  // src: GUESS (medium)
-        if (block) {
-            // Construct the string into the new 8-byte block (detail::BSFixedString::ctor8) and cache it globally.
-            block = (Opaque_14025beb0_block*)(BSFixedString_ctor_b0f90((char**)block, str_ASH));  // src: GUESS (low)
-            BGSAddonNodeSoundHandleExtra_pTag = block;
-        } else {
-            BGSAddonNodeSoundHandleExtra_pTag = 0;
-        }
-        return block;  // src: GUESS (low)
-    } catch (...) {
-        throw;
+    // Run the MemoryManager one-time init (MemoryManager::OneTimeInit) unless the once-flag is already 2.
+    Opaque_14025beb0_block* block = (Opaque_14025beb0_block*)(MemoryManager::Instance().Allocate(8, 0, false));  // src: GUESS (medium)
+    if (block) {
+        // Construct the string into the new 8-byte block (detail::BSFixedString::ctor8) and cache it globally.
+        block = (Opaque_14025beb0_block*)(BSFixedString_ctor_b0f90((char**)block, str_ASH));  // src: GUESS (low)
+        BGSAddonNodeSoundHandleExtra_pTag = block;
+    } else {
+        BGSAddonNodeSoundHandleExtra_pTag = 0;
     }
+    return block;  // src: GUESS (low)
 }
 
 // sub_1402b79a0  name: TES::UpdateGlobalManager  // src: GUESS (confidence: low) (calls a virtual slot on a global object, then falls back to a default-index callee; called from TES:)

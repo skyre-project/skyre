@@ -9,18 +9,14 @@ struct IAllocatorFunctor;
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
 extern "C" char DAT_1417e16e8[];
 
-extern "C" unsigned sub_140804e50(clib::BSTArray<void>* array /* src: GUESS (medium) */, unsigned* value /* src: GUESS (medium) */) {
+extern "C" unsigned sub_140804e50(clib::BSTArray<void>* array /* src: GUESS (medium) */, unsigned* value /* src: GUESS (medium) */) throw(...) {
     void* allocator[4];  // src: GUESS (medium)
-    try {
-        allocator[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        allocator[1] = array;
-        unsigned index = BSTArrayBase_AddUninitialized(&array->size, allocator, array->capacity, 4);  // src: GUESS (medium)
-        if (index != 0xFFFFFFFFu) {
-            unsigned* base = (unsigned int*)array->data;  // src: GUESS (medium)
-            base[index] = *value;
-        }
-        return index;  // src: GUESS (low)
-    } catch (...) {
-        throw;
+    allocator[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+    allocator[1] = array;
+    unsigned index = BSTArrayBase_AddUninitialized(&array->size, allocator, array->capacity, 4);  // src: GUESS (medium)
+    if (index != 0xFFFFFFFFu) {
+        unsigned* base = (unsigned int*)array->data;  // src: GUESS (medium)
+        base[index] = *value;
     }
+    return index;  // src: GUESS (low)
 }

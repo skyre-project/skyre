@@ -6,12 +6,8 @@ extern "C" char DAT_1417e1850[];
 extern "C" void EffectSettingCollection_ClearData(void* self);  // 14014d1d0
 extern "C" void* BSSimpleList_dtor_4c550(void* self);  // 14014c550
 
-extern "C" void* sub_14014d6a0(EffectSettingCollection* p) {
-    try {
-        *(void**)p = (void*)EffectSettingCollection_vftable;
-        EffectSettingCollection_ClearData((void*)p);
-        return BSSimpleList_dtor_4c550((char*)(void*)p + 8);
-    } catch (...) {
-        throw;
-    }
+extern "C" void* sub_14014d6a0(EffectSettingCollection* p) throw(...) {
+    *(void**)p = (void*)EffectSettingCollection_vftable;
+    EffectSettingCollection_ClearData((void*)p);
+    return BSSimpleList_dtor_4c550((char*)(void*)p + 8);
 }

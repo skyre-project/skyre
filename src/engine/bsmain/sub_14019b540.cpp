@@ -1,5 +1,5 @@
 // name: BSHandleRefObject::AcquireRefFromSlot  // src: GUESS (confidence: low) (locks slot+8, spin-CASes refcount at objPtr+0xC via 0x30000001/0x40000000 states, then tail-calls a )
-#include "types/Struct_140152b50.h"
+#include "types/BSResourceEntry.h"
 #include <intrin.h>
 #include "skd_ints.h"
 #include "global_names.h"  // global names
@@ -32,21 +32,21 @@ extern "C" char* DAT_14219dee8;
 extern "C" long long sub_14019b540(s64* slot /* src: GUESS (medium) */) {
     unsigned int res;  // src: GUESS (medium)
     BSFixedString_Release(((Struct_14019b540_slot*)slot)->name);
-    Struct_140152b50* objPtr = (Struct_140152b50*)(*slot);  // src: GUESS (medium)
+    BSResourceEntry* objPtr = (BSResourceEntry*)(*slot);  // src: GUESS (medium)
     if (objPtr) {
         Struct_14019b540_table* table = (Struct_14019b540_table*)BSResource_EntryDB_BSModelDB_D_pInstance;  // src: GUESS (medium)
-        res = objPtr->refCountAndState;
+        res = objPtr->refCount;
         do {
             for (;;) {
                 unsigned int prev = res;  // src: GUESS (medium)
                 if (res == 0x30000001) break;
                 res = _InterlockedCompareExchange(
-                    (volatile long*)&objPtr->refCountAndState, res - 1, res);
+                    (volatile long*)&objPtr->refCount, res - 1, res);
                 if (res == prev) return res;
             }
             // acquire: flip refcount state 0x30000001 -> 0x40000000
             res = _InterlockedCompareExchange(
-                (volatile long*)&objPtr->refCountAndState, 0x40000000, 0x30000001);
+                (volatile long*)&objPtr->refCount, 0x40000000, 0x30000001);
         } while (res != 0x30000001);
         return ((long long (*)(char*, char*, unsigned int))BSResource_EntryDB_QueueReleasedEntry)(
             (char*)&table->releaseQueue, (char*)objPtr, table->unk228 + 1);

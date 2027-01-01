@@ -1374,9 +1374,7 @@ char AIProcess::ProcessSleepOneHour_High(Actor* target /* src: GUESS (low) */) {
 // primary list (head inline at +0x60, next +0x68) unlinking/freeing each node, then drain the secondary list at +0x78.
 void AIProcess::ClearData() {
     SKD_FN(14071a3b0);
-    try {
-        body((char**)this);
-    } catch (...) { throw; }
+    body((char**)this);
 }
 
 // sub_140720700  name: AIProcess::GetLinkedQword220  // src: GUESS (confidence: low) (loads pointer at self+8, returns qword at +0x220 or 0 when null)

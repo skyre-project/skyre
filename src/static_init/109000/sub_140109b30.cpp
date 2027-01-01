@@ -1,14 +1,10 @@
 // name: FixedString_DirectionalSwMap_Init  // src: EXE (constructs the BSFixedString at 143698dd0 from "DirectionalSwMap")
-// sub_140109b30 -- static-initializer thunk (e23b tricks.md #1).
-// init(&global, desc) then atexit(dtor), tail-jumped to atexit. No -2 EH frame.
-#include <stdlib.h>
+#include "static_object.h"
 
-extern "C" void BSFixedString_ctor_b0f90(void* obj, const void* desc);  // 140eb0f90
-extern "C" void dtor_1417c6e20(void);
 extern "C" char DAT_143698dd0[];
 extern "C" char desc_1417f0bf0[];
+extern "C" void sub_1417c6e20();
 
-extern "C" void sub_140109b30(void) {
-  BSFixedString_ctor_b0f90(DAT_143698dd0, desc_1417f0bf0);
-  atexit(dtor_1417c6e20);
+extern "C" void sub_140109b30() {
+    static_object::String(DAT_143698dd0, desc_1417f0bf0, sub_1417c6e20);
 }

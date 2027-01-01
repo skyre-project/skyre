@@ -1,7 +1,7 @@
 // InventoryEntryData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/InventoryEntryData.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with InventoryEntryData.cpp.
-#include "types/Struct_140228200.h"
+#include "types/_nested.h"
 #include "mem_tag_scope_field64.h"
 #include "types/InventoryEntryData.h"
 extern "C" bool ExtraDataList_IsWorn(void*, char, char);  // 140164630
@@ -12,8 +12,8 @@ extern "C" bool ExtraDataList_IsWorn(void*, char, char);  // 140164630
 char InventoryEntryData::HasMatchingExtraList() {
     SKD_FN(140228d30);
     // list head lives at +8 (extraLists); nodes are walked as raw {item, next} pairs
-    for (Struct_140228200* node = (Struct_140228200*)this->extraLists; node && node->extraList; node = node->next) {  // src: GUESS (medium)
-        if (ExtraDataList_IsWorn(node->extraList, true, 0)) return 1;
+    for (clib::BSSimpleList<ExtraDataList*>* node = (clib::BSSimpleList<ExtraDataList*>*)this->extraLists; node && node->item; node = node->next) {  // src: GUESS (medium)
+        if (ExtraDataList_IsWorn(node->item, true, 0)) return 1;
     }
     return 0;
 }

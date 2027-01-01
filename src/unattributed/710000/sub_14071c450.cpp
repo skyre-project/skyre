@@ -32,21 +32,17 @@ struct Struct_14071c450_self {
 static_assert(sizeof(Struct_14071c450_self) == 0x18, "Struct_14071c450_self layout");
 }
 
-extern "C" long long sub_14071c450(Struct_14071c450_self* self /* src: GUESS (medium) */) {
+extern "C" long long sub_14071c450(Struct_14071c450_self* self /* src: GUESS (medium) */) throw(...) {
     long long newCount;  // src: GUESS (medium)
-    try {
-        Struct_14071c450_owner* owner = (Struct_14071c450_owner*)self->heldRef;  // src: GUESS (medium)
-        if (owner) {
-            // refObject sits at owner+0x20; its refcount lives at +8 (owner+0x28)
-            volatile Struct_14071c450_refObject* refObject = (Struct_14071c450_refObject*)&owner->refBase;  // src: GUESS (low)
-            newCount = (unsigned)(_InterlockedExchangeAdd((volatile long*)&refObject->refCount, -1) - 1);
-            // Only call the release hook when the count crosses a 0x400 boundary
-            if ((newCount & 0x3ff) == 0) {
-                return ((long long (*)(void*))(*(const NiRefObject_vtbl**)refObject)->DeleteThis)((void*)refObject);
-            }
+    Struct_14071c450_owner* owner = (Struct_14071c450_owner*)self->heldRef;  // src: GUESS (medium)
+    if (owner) {
+        // refObject sits at owner+0x20; its refcount lives at +8 (owner+0x28)
+        volatile Struct_14071c450_refObject* refObject = (Struct_14071c450_refObject*)&owner->refBase;  // src: GUESS (low)
+        newCount = (unsigned)(_InterlockedExchangeAdd((volatile long*)&refObject->refCount, -1) - 1);
+        // Only call the release hook when the count crosses a 0x400 boundary
+        if ((newCount & 0x3ff) == 0) {
+            return ((long long (*)(void*))(*(const NiRefObject_vtbl**)refObject)->DeleteThis)((void*)refObject);
         }
-    } catch (...) {
-        throw;
     }
     return newCount;  // src: GUESS (low)
 }

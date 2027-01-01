@@ -769,14 +769,6 @@ struct InventoryChanges;
 struct Owner;
 // sub_1402ef7d0 -- r = sub_140171370(p + 0x70); return r ? r->+0x18 (qword) : 0.
 namespace {
-// Struct_1402ef7d0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402ef7d0_self {
-    unsigned char _pad_0[0x70];
-    unsigned char extraList[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESObjectREFR)
-};
-static_assert(sizeof(Struct_1402ef7d0_self) == 0x78, "Struct_1402ef7d0_self layout");
-}
-namespace {
 // Struct_1402ef7d0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402ef7d0_entry {
     unsigned char _pad_0[0x18];
@@ -1766,15 +1758,11 @@ bool TESObjectREFR::IsPromoted() {
     SKD_FN(1402e4f00);
     BaseExtraList* container = (BaseExtraList*)&this->extraList;  // src: GUESS (low) (sub-table passed to lookup)
     unsigned* lock = &this->extraList._lock._writerThread;  // src: GUESS (medium) (BSReadWriteLock at +0x88)
-    try {
-        BSReadWriteLock_LockForRead(lock);
-        Struct_1402e4f00_result* result = (Struct_1402e4f00_result*)container->GetComponentByTypeId(0x8c);  // src: GUESS (medium) (lookup result)
-        if (lock)
-            BSReadWriteLock_UnlockForRead(lock);
-        return result && result->ownerCount != 0;
-    } catch (...) {
-        throw;
-    }
+    BSReadWriteLock_LockForRead(lock);
+    Struct_1402e4f00_result* result = (Struct_1402e4f00_result*)container->GetComponentByTypeId(0x8c);  // src: GUESS (medium) (lookup result)
+    if (lock)
+        BSReadWriteLock_UnlockForRead(lock);
+    return result && result->ownerCount != 0;
 }
 
 // sub_1402e51c0  name: TESObjectREFR::CanBeEnableParent  // src: FO4_PDB (?CanBeEnableParent@TESObjectREFR@@SA_NPEAV1@_J@Z, matched within its source file (tools: small pool), confidence: medium: score 15.7, gap 11.1)
@@ -2052,7 +2040,7 @@ void TESObjectREFR::PruneInventoryChanges() {
 // sub_1402ef7d0 -- r = sub_140171370(p + 0x70); return r ? r->+0x18 (qword) : 0.
 unsigned long long TESObjectREFR::GetDeathObject() {
     SKD_FN(1402ef7d0);
-    Struct_1402ef7d0_self* self /* src: GUESS (low) */ = (Struct_1402ef7d0_self*)this;
+    TESObjectREFR* self /* src: GUESS (low) */ = (TESObjectREFR*)this;
     Struct_1402ef7d0_entry* entry = (Struct_1402ef7d0_entry*)ExtraDataList_GetDismembermentExtra(&self->extraList);  // src: GUESS (low)
     if (entry)
         return entry->deathObject;
@@ -2208,12 +2196,8 @@ float TESObjectREFR::GetRandomizedBoundThreshold() {
     if (ImageSpaceEffectTemporalAA_Render_guard > _Init_thread_epoch) {
         ((void (*)(void* guard))crt_Init_thread_header)(&ImageSpaceEffectTemporalAA_Render_guard);
         if (ImageSpaceEffectTemporalAA_Render_guard == -1) {
-            try {
-                MersenneTwister_ctor(g_MersenneTwister);
-                ((int (*)(void (*func)(void)))crt_atexit)(AtExit_SharedRandomGenerator);
-            } catch (...) {
-                throw;
-            }
+            MersenneTwister_ctor(g_MersenneTwister);
+            ((int (*)(void (*func)(void)))crt_atexit)(AtExit_SharedRandomGenerator);
             ((void (*)(void* guard))crt_Init_thread_footer)(&ImageSpaceEffectTemporalAA_Render_guard);
         }
     }

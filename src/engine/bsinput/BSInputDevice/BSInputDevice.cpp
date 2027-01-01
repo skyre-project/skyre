@@ -136,17 +136,13 @@ struct TagScope {
 // BSInputDevice::~BSInputDevice (sub_140cfbfe0): vptr swaps, base/member dtor calls.
 void** BSInputDevice::Destruct() {
     SKD_FN(140cfbfe0);
-    try {
-        // install the BSInputDevice vtable before tearing down members
-        *(char**)this = BSInputDevice_vftable;
-        this->ClearButtonMaps();
-        BSInputDevice_FreeEntryTable((char*)SCATTER_BODY(&this->buttonNameIDMap));
-        BSTHashMap_dtor_fbf10((char*)SCATTER_BODY(&this->deviceButtons));
-        // reset to the base vtable
-        *(char**)this = BSIInputDevice_vftable;
-    } catch (...) {
-        throw;
-    }
+    // install the BSInputDevice vtable before tearing down members
+    *(char**)this = BSInputDevice_vftable;
+    this->ClearButtonMaps();
+    BSInputDevice_FreeEntryTable((char*)SCATTER_BODY(&this->buttonNameIDMap));
+    BSTHashMap_dtor_fbf10((char*)SCATTER_BODY(&this->deviceButtons));
+    // reset to the base vtable
+    *(char**)this = BSIInputDevice_vftable;
     return (void**)BSIInputDevice_vftable;
 }
 

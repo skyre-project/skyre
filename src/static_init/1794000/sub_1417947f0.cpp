@@ -6,7 +6,7 @@ extern "C" void IExplosionFactory_UnregisterFactory(bool a);  // 1407e35d0
 extern "C" char vtbl_14190de90[];
 extern "C" void* DAT_1420b5768;
 
-extern "C" void sub_1417947f0() {
+extern "C" void sub_1417947f0() throw(...) {
   try {
     g_ConcreteExplosionFactory_ChainExplosion_1 = (void*)vtbl_14190de90;
     IExplosionFactory_UnregisterFactory(true);

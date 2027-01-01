@@ -144,21 +144,17 @@ void* ExtraReservedMarkers::Construct() {
 // sub_1403043d0: BSExtraData-style ctor/dtor shell (conditional holder release, vtable set, optional free of 0x30 bytes)
 ExtraReservedMarkers* ExtraReservedMarkers::DeletingDtor(unsigned int flag) {
     SKD_FN(1403043d0);
-    try {
-        // Release the held buffer at +0x10 first, then reset its count at +0x20.
-        if (this->reservedMarkerArray.data) {
-            BSTArrayHeapAllocator_Deallocate((void**)&this->reservedMarkerArray);
-            this->reservedMarkerArray.size = 0;
-        }
-        BSTArrayBase_dtor_e0ca0();
-        BSTArrayHeapAllocator_dtor();
-        // Install this class's vtable pointer.
-        *(void**)this = BSExtraData_vftable;
-        // Bit 0 of flag requests freeing the object's storage (deleting-dtor path).
-        if (flag & 1)
-            operator_delete_sized((char*)this, 0x30);
-    } catch (...) {
-        throw;
+    // Release the held buffer at +0x10 first, then reset its count at +0x20.
+    if (this->reservedMarkerArray.data) {
+        BSTArrayHeapAllocator_Deallocate((void**)&this->reservedMarkerArray);
+        this->reservedMarkerArray.size = 0;
     }
+    BSTArrayBase_dtor_e0ca0();
+    BSTArrayHeapAllocator_dtor();
+    // Install this class's vtable pointer.
+    *(void**)this = BSExtraData_vftable;
+    // Bit 0 of flag requests freeing the object's storage (deleting-dtor path).
+    if (flag & 1)
+        operator_delete_sized((char*)this, 0x30);
     return this;
 }

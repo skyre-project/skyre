@@ -36,7 +36,7 @@ struct BSWin32GamerProfile : public BSGamerProfile {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSWin32GamerProfile* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140cfad30
-    static SKD_METHOD long long* GetSingleton();        // sub_140cfac80
+    static __declspec(noinline) long long* GetSingleton();        // sub_140cfac80
 };
 
 static_assert(sizeof(BSWin32GamerProfile) == 0xC0, "BSWin32GamerProfile layout");

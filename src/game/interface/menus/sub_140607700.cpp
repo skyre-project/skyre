@@ -1,7 +1,7 @@
 // name: CreationsMenu::OnDownloadsFinished  // src: GUESS (confidence: medium) (branches on success/failure flags, queues MessageBoxMenu messages, then clears the downloaded-record)
 // sub_140607700: creations download completion/failure handler and message box dispatch
 #include "polymorphic_object.h"
-#include "types/Struct_140352f10.h"
+#include "types/UI.h"
 #include "types/MemoryManager.h"
 #include <stdint.h>
 #include <stddef.h>
@@ -67,7 +67,7 @@ extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor();  // 140ce0f30
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
-extern "C" Struct_140352f10* SendUIMessage_6eb60(char* a1, int msgType, char payloadFlag);  // 14116eb60
+extern "C" void* SendUIMessage_6eb60(char* a1, int msgType, char payloadFlag);  // 14116eb60
 extern "C" void BSPlatform_ContentId_dtor(char* self);  // 14125ad10
 
 extern "C" char vtbl_1417e1408[];
@@ -189,7 +189,7 @@ struct SmartPtr {
 }
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" Struct_140352f10* sub_140607700(bool hasDownloads /* src: GUESS (medium) */, bool askConfirm /* src: GUESS (medium) */) {
+extern "C" void* sub_140607700(bool hasDownloads /* src: GUESS (medium) */, bool askConfirm /* src: GUESS (medium) */) {
     if (hasDownloads) {
         if (!askConfirm) {
             Struct_140607700_msgBox* msgBox = (Struct_140607700_msgBox*)(new MsgBoxData());  // src: GUESS (medium)

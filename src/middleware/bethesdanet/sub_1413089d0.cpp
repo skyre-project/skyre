@@ -28,21 +28,17 @@ extern "C" void bnet_SharedMutex_lock_shared();  // 141382200
 extern "C" void bnet_SharedMutex_unlock_shared();  // 141382260
 extern "C" char DAT_141b58020[];
 
-extern "C" const char* sub_1413089d0(Struct_1413089d0_a1* self /* src: GUESS (medium) */) {
+extern "C" const char* sub_1413089d0(Struct_1413089d0_a1* self /* src: GUESS (medium) */) throw(...) {
     char* unk18 = (char*)&self->lock;
-    try {
-        if (unk18) ((void (*)(void*))bnet_SharedMutex_lock_shared)(unk18);
-        Struct_1413089d0_p* p = (Struct_1413089d0_p*)self->state;
-        const char* unk48;
-        if (p) {
-            unk48 = p->heapText;
-            if ((const char*)p->heapTextEnd == unk48) unk48 = (char*)&p->inlineText;
-        } else {
-            unk48 = str_Empty_19;
-        }
-        if (unk18) ((void (*)(void*))bnet_SharedMutex_unlock_shared)(unk18);
-        return unk48;
-    } catch (...) {
-        throw;
+    if (unk18) ((void (*)(void*))bnet_SharedMutex_lock_shared)(unk18);
+    Struct_1413089d0_p* p = (Struct_1413089d0_p*)self->state;
+    const char* unk48;
+    if (p) {
+        unk48 = p->heapText;
+        if ((const char*)p->heapTextEnd == unk48) unk48 = (char*)&p->inlineText;
+    } else {
+        unk48 = str_Empty_19;
     }
+    if (unk18) ((void (*)(void*))bnet_SharedMutex_unlock_shared)(unk18);
+    return unk48;
 }

@@ -1,5 +1,5 @@
 // name: CombatGroup::PruneInvalidEntries  // src: GUESS (confidence: low) (loops over self+0x28 array, removes entries failing flag/state checks, releases refcounted ref, comp)
-#include "types/Struct_14124b080.h"
+#include "types/BSNavmeshObstacleCutter.h"
 #include <intrin.h>
 #include "types/NiRefObject.h"
 
@@ -33,7 +33,7 @@ static_assert(sizeof(Struct_14124e170_entry) == 0x30, "Struct_14124e170_entry la
 // sub_140ce0980 is ArrayBase::MoveElements (comment only; the call stays as sub_140ce0980).
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 
-extern "C" long long sub_14124e170(Struct_14124b080* self /* src: GUESS (medium) */) {
+extern "C" long long sub_14124e170(BSNavmeshObstacleCutter* self /* src: GUESS (medium) */) {
     unsigned int idx;  // src: GUESS (medium)
     for (idx = 0; idx < self->edgeCount; ++idx) {
         Struct_14124e170_entry* entry = (Struct_14124e170_entry*)((char**)*(char**)&self->edges)[idx];  // src: GUESS (low)

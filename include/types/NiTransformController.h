@@ -129,7 +129,7 @@ struct NiTransformController : public NiSingleInterpController {
     // flat union member was: const NiTransformController_vtbl* vtbl;       // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD NiTransformController* CreateAndAttach(void* kCloning /* name src: FO4_PDB */); // sub_140f69540
+    __declspec(noinline) NiTransformController* CreateAndAttach(void* kCloning /* name src: FO4_PDB */); // sub_140f69540
     SKD_METHOD bool IsEqual(NiSingleInterpController* pkObject /* name src: FO4_PDB */);                  // sub_140f69660
     SKD_METHOD NiTransformController* Construct();          // sub_140f69730
     SKD_METHOD void Update(const float* UpdateData /* name src: FO4_PDB */);           // sub_140f69760

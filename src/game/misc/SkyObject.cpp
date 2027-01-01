@@ -23,33 +23,27 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 SkyObject* SkyObject::Construct() {
     SKD_FN(14041a150);
     SkyObject* self = this;
-    try {
+    {
         *(char**)self = SkyObject_vftable;
         self->root = 0;
         return self;
-    } catch (...) {
-        throw;
     }
 }
 
 // sub_14041a180  name: SkyObject::~SkyObject  // src: GUESS (confidence: medium) (vtable store then refcount release on +8; callers are sky-component destructors Atmosphere, Clouds, )
 void SkyObject::Destruct() {
     SKD_FN(14041a180);
-    try {
-        ((void**)this)[0] = SkyObject_vftable;
-        NiRefObject* refObj = (NiRefObject*)((void**)this)[1];  // src: GUESS (medium)
-        if (refObj) {
-            ((void**)this)[1] = 0;
-            if (_InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) == 1)
-                refObj->DeleteThis();
-        }
-        refObj = (NiRefObject*)((void**)this)[1];
-        if (refObj) {
-            if (_InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) == 1)
-                refObj->DeleteThis();
-        }
-    } catch (...) {
-        throw;
+    ((void**)this)[0] = SkyObject_vftable;
+    NiRefObject* refObj = (NiRefObject*)((void**)this)[1];  // src: GUESS (medium)
+    if (refObj) {
+        ((void**)this)[1] = 0;
+        if (_InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) == 1)
+            refObj->DeleteThis();
+    }
+    refObj = (NiRefObject*)((void**)this)[1];
+    if (refObj) {
+        if (_InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) == 1)
+            refObj->DeleteThis();
     }
 }
 

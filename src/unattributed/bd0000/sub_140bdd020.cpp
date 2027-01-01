@@ -4,6 +4,7 @@
 #include "polymorphic_object.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "creator_managers.h"
 
 namespace {
 // Struct_140bdd020_record: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -25,19 +26,7 @@ static_assert(sizeof(Struct_140bdd020_keyStr) == 0x8, "Struct_140bdd020_keyStr l
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
 extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb0f90
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
-extern "C" void sub_141789060();
 
-extern "C" __declspec(thread) int _Init_thread_epoch;
-extern "C" int DAT_1431e1108;
-extern "C" char DAT_1431e0de8[];
-extern "C" unsigned long long DAT_1431e0dec;
-extern "C" unsigned int DAT_1431e0df4;
-extern "C" void* DAT_1431e0df8;
-extern "C" void* DAT_1431e1100;
-extern "C" char DAT_1420b02f0[];
 
 namespace {
 
@@ -66,27 +55,16 @@ extern "C" void* sub_140bdd020(Struct_140bdd020_record* record /* src: GUESS (me
     Obj* factoryInst /* src: GUESS (medium) */ = nullptr;
 
     // Lazy one-time init of the factory table, guarded by a TLS-relative counter.
-    if (CreateFactoryInstanceFromRecord_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&CreateFactoryInstanceFromRecord_guard);
-        if (CreateFactoryInstanceFromRecord_guard == -1) {
-            memset(CreateFactoryInstanceFromRecord_static_data_2, 0, 0x320);
-            CreateFactoryInstanceFromRecord_static_qword = 0;
-            CreateFactoryInstanceFromRecord_static_int = 0;
-            CreateFactoryInstanceFromRecord_static_pScatterEntry = CreateFactoryInstanceFromRecord_static_data;
-            CreateFactoryInstanceFromRecord_static_pScatterEntry_2 = nullptr;
-            crt_atexit(sub_141789060);
-            crt_Init_thread_footer(&CreateFactoryInstanceFromRecord_guard);
-        }
-    }
+    creator_managers::NonTransformControllers* nonTransformControllers = creator_managers::NonTransformControllers::GetSingleton();
 
     unsigned int keyHash /* src: GUESS (medium) */;
     BSCRC32_CRC_8Bytes(&keyHash, (unsigned long long)keyStr->targetKey);
-    Entry* bucketTable /* src: GUESS (medium) */ = (Entry*)CreateFactoryInstanceFromRecord_static_pScatterEntry_2;
+    Entry* bucketTable /* src: GUESS (medium) */ = (Entry*)((void*)nonTransformControllers->creators.entries);
     if (bucketTable) {
-        Entry* bucket /* src: GUESS (medium) */ = &bucketTable[keyHash & ((unsigned int)CreateFactoryInstanceFromRecord_static_qword - 1)];
+        Entry* bucket /* src: GUESS (medium) */ = &bucketTable[keyHash & (nonTransformControllers->creators.capacity - 1)];
         if (bucket->next != nullptr) {
             char* targetKey /* src: GUESS (medium) */ = (char*)keyStr->targetKey;
-            Entry* sentinel /* src: GUESS (medium) */ = (Entry*)CreateFactoryInstanceFromRecord_static_pScatterEntry;
+            Entry* sentinel /* src: GUESS (medium) */ = (Entry*)((void*)nonTransformControllers->creators.sentinel);
             while (bucket->key != targetKey) {
                 bucket = bucket->next;
                 if (bucket == sentinel)

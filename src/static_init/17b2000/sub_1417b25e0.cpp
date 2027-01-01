@@ -6,14 +6,10 @@
 
 extern "C" BSParticleSystemManager* DAT_14332e308;
 
-extern "C" void sub_1417b25e0() {
-  try {
+extern "C" void sub_1417b25e0() noexcept {
     BSParticleSystemManager* v = NiPointer_BSParticleSystemManager_BSParticleSystemManager_spInstance;
     if (v) {
-      if (_InterlockedExchangeAdd((volatile long*)&v->_refCount, -1) == 1)
-        ((NiRefObject*)v)->DeleteThis();
+  if (_InterlockedExchangeAdd((volatile long*)&v->_refCount, -1) == 1)
+    ((NiRefObject*)v)->DeleteThis();
     }
-  } catch (...) {
-    throw;
-  }
 }

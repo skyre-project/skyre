@@ -4,7 +4,7 @@
 #include "types/GFxLoaderImpl.h"
 #include "types/GMemoryHeap.h"
 #include <intrin.h>
-#include "types/GVClass_141a3dc40.h"
+#include "types/GMutex.h"
 #include "types/GFxResourceBinding.h"
 #include "global_names.h"  // global names
 
@@ -159,7 +159,7 @@ extern "C" long long* Scaleform_String_ctor(long long* self, const char* Src, co
 extern "C" void GFxResource_AddRef_077d0(void* p);  // 140d077d0
 extern "C" GFxResourceBinding* GFxResourceBinding_ctor(void* self, void* pheap);  // 140e152b0
 extern "C" void* GLock_ctor(void* cs, unsigned spin);  // 140d6eb10
-extern "C" GVClass_141a3dc40* GMutex_ctor(long long* self, unsigned char a, unsigned char b);  // 140e13690
+extern "C" GMutex* GMutex_ctor(long long* self, unsigned char a, unsigned char b);  // 140e13690
 extern "C" long long* GWaitCondition_ctor(long long* out);  // 140e13960
 extern "C" void sub_140cf9000(char* a, unsigned long long b);
 extern "C" long RefCountImpl_AddRef(char* self);  // 140cf31e0

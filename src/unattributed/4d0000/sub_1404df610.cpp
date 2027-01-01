@@ -4,23 +4,19 @@
 #include <windows.h>
 #include "global_names.h"  // global names
 extern "C" char DAT_1417efb40[];
-extern "C" bool BSTArrayBase_InsertUninitialized(void* count, void* alloc, void* data, unsigned int cap, unsigned int index, int elem);  // 140ce0ab0
+extern "C" bool BSTArrayBase_InsertUninitialized(void* count, void* alloc, void* data, unsigned int cap, unsigned int index, int elem) throw(...);  // 140ce0ab0
 namespace {
 struct ScrapFunctor {
     void* vt;
     char* owner;
 };
 }
-extern "C" bool sub_1404df610(clib::BSScrapArray<void>* self /* src: GUESS (medium) */, unsigned index /* src: GUESS (medium) */, unsigned* elem /* src: GUESS (medium) */) {
+extern "C" bool sub_1404df610(clib::BSScrapArray<void>* self /* src: GUESS (medium) */, unsigned index /* src: GUESS (medium) */, unsigned* elem /* src: GUESS (medium) */) noexcept {
     ScrapFunctor functor;  // src: GUESS (medium)
     functor.vt = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     functor.owner = (char*)self;
     bool ok;  // src: GUESS (high)
-    try {
-        ok = BSTArrayBase_InsertUninitialized(&self->size, &functor, self->data, self->capacity, index, 4);  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    ok = BSTArrayBase_InsertUninitialized(&self->size, &functor, self->data, self->capacity, index, 4);  // src: GUESS (low)
     // Store only when the helper reports the slot was obtained.
     if (ok)
         ((unsigned*)self->data)[(unsigned long long)index] = *elem;

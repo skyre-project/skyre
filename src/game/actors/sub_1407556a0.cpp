@@ -3,7 +3,7 @@
 #include "types/Actor.h"
 #include <intrin.h>
 #include "types/PlayerCharacter.h"
-#include "types/Struct_1406e8240.h"
+#include "types/AIProcess.h"
 #include "global_names.h"  // global names
 struct AIProcess;
 struct Actor;
@@ -62,7 +62,7 @@ extern "C" int sub_1407556a0() {
                 result = BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&entries[index], &entry);  // src: GUESS (low)
                 Struct_1407556a0_entryRef* entryRef = (Struct_1407556a0_entryRef*)entry;  // src: GUESS (medium) keeps refcount target after callbacks
                 if (entry) {
-                    Struct_1406e8240* target = (Struct_1406e8240*)entry->currentProcess;  // src: GUESS (low) callback target
+                    AIProcess* target = (AIProcess*)entry->currentProcess;  // src: GUESS (low) callback target
                     if (target) {
                         AIProcess_CheckforNewPackage((AIProcess*)target, entry, 1);
                         unsigned newCount = handleList->count;  // src: GUESS (low) re-read count

@@ -30,20 +30,16 @@ struct Variant;
 extern "C" void BSFixedString_Release(void*);  // 140eb1100
 extern "C" void BSScript_Variable_Cleanup(void* v);  // 141491a00
 
-extern "C" __int64 sub_1409c54f0(Struct_1409c54f0_self* self) {
-    try {
-        ((void (*)(void*))&BSFixedString_Release)(&self->requestName);
-        ((void (*)(void*))&BSFixedString_Release)(&self->marker);
-        ((void (*)(void*))&BSFixedString_Release)(&self->resolvedName);
-        BSScript_Variable_Cleanup(&self->variable);
-        Struct_1409c54f0_refObj* refObj = (Struct_1409c54f0_refObj*)self->resolver;  // src: GUESS (medium) refcounted object at +8
-        if (refObj) {
-            long refCount = _InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1);  // src: GUESS (high) refcount decremented at +8
-            if (refCount == 1)
-                return (*(__int64 (**)(char*, int))(refObj->vtbl))((char*)refObj, 1);
-        }
-        return 0;
-    } catch (...) {
-        throw;
+extern "C" __int64 sub_1409c54f0(Struct_1409c54f0_self* self) throw(...) {
+    ((void (*)(void*))&BSFixedString_Release)(&self->requestName);
+    ((void (*)(void*))&BSFixedString_Release)(&self->marker);
+    ((void (*)(void*))&BSFixedString_Release)(&self->resolvedName);
+    BSScript_Variable_Cleanup(&self->variable);
+    Struct_1409c54f0_refObj* refObj = (Struct_1409c54f0_refObj*)self->resolver;  // src: GUESS (medium) refcounted object at +8
+    if (refObj) {
+        long refCount = _InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1);  // src: GUESS (high) refcount decremented at +8
+        if (refCount == 1)
+            return (*(__int64 (**)(char*, int))(refObj->vtbl))((char*)refObj, 1);
     }
+    return 0;
 }

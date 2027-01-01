@@ -25,24 +25,20 @@ extern "C" char DAT_1417dfd20[];
 extern "C" void* TESBoundObject_ctor(char* self);  // 140276920
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void* sub_140146a80() {
-  try {
+extern "C" void* sub_140146a80() throw(...) {
     char* r = (char*)MemoryManager::Instance().Allocate(0x60, 0, false);
     Struct_140146a80_v1* dualCast = (Struct_140146a80_v1*)r;
     if (r) {
-      TESBoundObject_ctor(r);
-      dualCast->vtbl = (void*)BGSDualCastData_vftable;
-      dualCast->data = 0;
-      dualCast->unk38 = 0;
-      dualCast->unk40 = 0;
-      dualCast->unk48 = 0;
-      dualCast->unk50 = 0;
-      dualCast->unk58 = 0;
-      dualCast->formType = 0x81;
-      return dualCast;
+  TESBoundObject_ctor(r);
+  dualCast->vtbl = (void*)BGSDualCastData_vftable;
+  dualCast->data = 0;
+  dualCast->unk38 = 0;
+  dualCast->unk40 = 0;
+  dualCast->unk48 = 0;
+  dualCast->unk50 = 0;
+  dualCast->unk58 = 0;
+  dualCast->formType = 0x81;
+  return dualCast;
     }
     return r;
-  } catch (...) {
-    throw;
-  }
 }

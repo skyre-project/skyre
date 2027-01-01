@@ -1,24 +1,7 @@
-#include "global_names.h"
-// name: ConcreteFormFactory::~ConcreteFormFactory  // src: GUESS (confidence: medium) (atexit teardown of static factory; restores derived vtable, unregisters type 0x86, then base vtable)
-// sub_14174a130 -- atexit destructor of a static ConcreteFormFactory (DAT_14207e390, registered by the static
-// initialiser sub_14001ccf0): restore the derived factory vtable, unregister form type 0x86 from the factory
-// table (sub_1401e2e40), then drop to the IFormFactory base vtable. Not a function head in the Ghidra/IDA
-// databases; generated from the bytes (same shape as sub_141749970).
-extern "C" {
-extern char vtbl_141834700[];
-extern char vtbl_1417df350[];
-extern void* DAT_14207e390;
-void IFormFactory_UnregisterFormFactory(unsigned char formType);
-}
+// name: ConcreteFormFactory<BGSReverbParameters, 134>::~ConcreteFormFactory  // src: EXE (the vtable it sets is the one of ConcreteFormFactory<BGSReverbParameters, 134>, by its RTTI; called for the static object when the game ends)
+#include "form_factory.h"
 
-namespace {
-struct FactoryVptr {
-  ~FactoryVptr() { g_ConcreteFormFactory_BGSReverbParameters_134 = vtbl_1417df350; }
-};
-}
+extern "C" char DAT_141834700[];
+extern "C" form_factory::Factory<134, ConcreteFormFactory_BGSReverbParameters_134_vftable> DAT_14207e390;
 
-extern "C" void sub_14174a130(void) {
-  g_ConcreteFormFactory_BGSReverbParameters_134 = vtbl_141834700;
-  FactoryVptr base;
-  IFormFactory_UnregisterFormFactory(0x86);
-}
+extern "C" void sub_14174a130() throw(...) { g_ConcreteFormFactory_BGSReverbParameters_134.~Factory(); }

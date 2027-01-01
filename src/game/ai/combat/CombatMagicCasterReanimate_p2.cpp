@@ -5,7 +5,7 @@
 #include "types/NiRefObject.h"
 #include "types/Actor.h"
 #include "types/CombatController.h"
-#include "types/Struct_140563540.h"
+#include "types/CombatBlackboard.h"
 #include "types/MagicItem.h"
 #include "types/CombatInventoryItemMagicT.h"
 #include <intrin.h>
@@ -86,18 +86,18 @@ bool CombatMagicCasterReanimate::CheckShouldEquip(CombatController* apCombatCont
     }
     resolved[1] = (char*)handleObj;
     if (!(unsigned char)CombatController_IsFleeing(apCombatController) && (handleObj->actorState1.lifeState & 0x1E00000) != 0x800000) {
-        Struct_140563540* world = (Struct_140563540*)*(char**)&apCombatController->blackboard;  // src: GUESS (low)
+        CombatBlackboard* world = (CombatBlackboard*)*(char**)&apCombatController->blackboard;  // src: GUESS (low)
         u64 zeroKey = 0;  // src: GUESS (low)
         unsigned hashVal;  // src: GUESS (low)
         BSCRC32_CRC_8Bytes(&hashVal, reinterpret_cast<unsigned long long>(MagicReanimateRestrictionTimerKey));
-        char* bucket = (char*)world->buckets;  // src: GUESS (low)
+        char* bucket = (char*)world->mapEntries;  // src: GUESS (low)
         float* pos;  // src: GUESS (low)
         if (bucket) {
-            Struct_1408377d0_node* node = &((Struct_1408377d0_node*)bucket)[(hashVal & (unsigned)(world->capacity - 1))];  // src: GUESS (low)
+            Struct_1408377d0_node* node = &((Struct_1408377d0_node*)bucket)[(hashVal & (unsigned)(world->mapCapacity - 1))];  // src: GUESS (low)
             bool i;  // src: GUESS (low) (loop-termination flag over the bucket chain)
-            for (i = node->next == nullptr; !i; i = (char*)node == (char*)world->sentinel) {
+            for (i = node->next == nullptr; !i; i = (char*)node == (char*)world->mapSentinel) {
                 if (node->key == reinterpret_cast<unsigned long long>(MagicReanimateRestrictionTimerKey)) {
-                    pos = (float*)((char*)world->valueStorage + node->valueOffset);
+                    pos = (float*)((char*)world->stackBuffer + node->valueOffset);
                     goto LABEL_15;
                 }
                 node = (Struct_1408377d0_node*)node->next;

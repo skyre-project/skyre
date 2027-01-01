@@ -41,17 +41,13 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 // sub_14025cd90: BGSArtObject-style ctor (primary base at +0, secondary base at +0x30), returns this.
 BGSArtObject* BGSArtObject::Construct() {
     SKD_FN(14025cd90);
-    try {
-        this->TESBoundObject::Construct();
-        BGSModelMaterialSwap_ctor(&static_cast<TESModelTextureSwap&>(*this));
-        (*(void**)this) = BGSArtObject_vftable;
-        (*(void**)&static_cast<TESModelTextureSwap&>(*this)) = BGSArtObject_vftable_TESModelTextureSwap;
-        this->formType = 0x7d;
-        // data block at +0x68 is cleared as a 32-bit int
-        this->data.artType = 0;
-    } catch (...) {
-        throw;
-    }
+    this->TESBoundObject::Construct();
+    BGSModelMaterialSwap_ctor(&static_cast<TESModelTextureSwap&>(*this));
+    (*(void**)this) = BGSArtObject_vftable;
+    (*(void**)&static_cast<TESModelTextureSwap&>(*this)) = BGSArtObject_vftable_TESModelTextureSwap;
+    this->formType = 0x7d;
+    // data block at +0x68 is cleared as a 32-bit int
+    this->data.artType = 0;
     return this;
 }
 
@@ -137,19 +133,15 @@ void BGSArtObject::InitItemImpl() {
 // BGSArtObject scalar deleting dtor: reset vtables, destroy base/member, optionally free (flag&1, size 0x70).
 BGSArtObject* BGSArtObject::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14025d700);
-    try {
-        // primary vtable at offset 0x0
-        *(char**)this = BGSArtObject_vftable;
-        // embedded member vtable at offset 0x30 (__vftable_TESModelTextureSwap_)
-        (*(void**)&static_cast<TESModelTextureSwap&>(*this)) = BGSArtObject_vftable_TESModelTextureSwap;
-        ((void (*)(void*))TESForm_ClearData)(this);
-        BGSModelMaterialSwap_dtor(&(*(void**)&static_cast<TESModelTextureSwap&>(*this)));
-        TESObject_dtor_76980((void**)this);
-        // bit 0 set: free the object storage (size 0x70)
-        if ((flags & 1) != 0)
-            operator_delete_sized(this, 0x70);
-    } catch (...) {
-        throw;
-    }
+    // primary vtable at offset 0x0
+    *(char**)this = BGSArtObject_vftable;
+    // embedded member vtable at offset 0x30 (__vftable_TESModelTextureSwap_)
+    (*(void**)&static_cast<TESModelTextureSwap&>(*this)) = BGSArtObject_vftable_TESModelTextureSwap;
+    ((void (*)(void*))TESForm_ClearData)(this);
+    BGSModelMaterialSwap_dtor(&(*(void**)&static_cast<TESModelTextureSwap&>(*this)));
+    TESObject_dtor_76980((void**)this);
+    // bit 0 set: free the object storage (size 0x70)
+    if ((flags & 1) != 0)
+        operator_delete_sized(this, 0x70);
     return this;
 }

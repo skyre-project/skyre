@@ -1,6 +1,7 @@
 // CombatBehaviorCheckUnreachableTarget: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorCheckUnreachableTarget.h
 #include "types/CombatBehaviorCheckUnreachableTarget.h"
+#include "types/CombatSearchLocation.h"
 #include "polymorphic_object.h"
 #include "types/CombatController.h"
 #include "types/NiRefObject.h"
@@ -101,8 +102,6 @@ struct Struct_1408bbb40_tls {
     void* currentThread;  // 6A0  // src: LE_MAP (CombatBehaviorController::pCurrentThread)
 };
 static_assert(sizeof(Struct_1408bbb40_tls) == 0x6A8, "Struct_1408bbb40_tls layout");
-}
-namespace {
 }
 namespace {
 // Struct_1408bbb40_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -418,7 +417,7 @@ found_val:
             CombatController* sub20_e = (CombatController*)(tlsCurrent->behaviorContext)->unk20;
             unsigned int outBuf[16];
             unsigned int* pos = TESObjectREFR_GetWorldLocation(moveTarget, outBuf);
-            if (sub20_e->CheckMovement((Struct_1408c78c0*)pos, 0.0f)) {
+            if (sub20_e->CheckMovement((CombatSearchLocation*)pos, 0.0f)) {
                 long long res = CombatPathUtilities_CreatePath_ecc80(waitActor, (long long)moveTarget, val, 3);
                 BSTSmartPointer_CombatPath_Set((volatile long**)this, (volatile long*)res);
                 CombatPath* newCur = (CombatPath*)this->path;

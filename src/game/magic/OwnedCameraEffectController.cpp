@@ -96,9 +96,7 @@ OwnedCameraEffectController* OwnedCameraEffectController::DeletingDtor(unsigned 
 // sub_1405dc3b0  name: OwnedCameraEffectController::OwnedCameraEffectController  // src: FO4_PDB (order: between 1405dc2a0 and 1405dc480; position, no other candidate close, 2 direct neighbours paired; FO4 size 175, here 173)
 void* OwnedCameraEffectController::Construct(BGSArtObject* owner /* src: GUESS (medium) owner pointer passed to body */, unsigned char flag /* src: GUESS (medium) flag stored at +0x30 */) {
     SKD_FN(1405dc3b0);
-    try {
-        return body((char*)this, owner, flag);
-    } catch (...) { throw; }
+    return body((char*)this, owner, flag);
 }
 
 // sub_1405dc4a0  name: OwnedCameraEffectController::SaveGame  // src: LE_MAP (?SaveGame@OwnedCameraEffectController@@MAEXPAVBGSSaveGameBuffer@@@Z, matched by vtable slot 0x21 of OwnedCameraEffectController)

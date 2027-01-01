@@ -697,13 +697,9 @@ void BSShadowLight::RenderShadowMap(
 // sub_14155d7f0: dtor-style thunk: sub_14155d970(this,1); member dtor at +0x10; tail-jmp sub_140ce0f30(this)
 void BSShadowLight::Destruct_14155d7f0() {
     SKD_FN(14155d7f0);
-    try {
-        BSShadowLight_ClearShadowEntries(this, true);
-        // member at +0x10 is the luminance float
-        BSTArrayBase_dtor_e0ca0(&this->luminance);
-    } catch (...) {
-        throw;
-    }
+    BSShadowLight_ClearShadowEntries(this, true);
+    // member at +0x10 is the luminance float
+    BSTArrayBase_dtor_e0ca0(&this->luminance);
     BSTArrayHeapAllocator_dtor(this);
 }
 
@@ -711,20 +707,16 @@ void BSShadowLight::Destruct_14155d7f0() {
 // Releases refcounted ptrs at +0x48 and +0x40 (dispose via vtbl slot 1 on last ref).
 void BSShadowLight::ReleaseRefs() {
     SKD_FN(14155d830);
-    try {
-        NiLight* lightRef = this->light;  // src: GUESS (high)
-        if (lightRef) {
-            if (_InterlockedExchangeAdd(&*(volatile long*)&lightRef->_refCount, -1) == 1)
-                lightRef->DeleteThis();
-        }
-        // +0x40 is typed as uint32 in the header, so it is read through a raw pointer cast.
-        RefObj_14155d830* ref40 = *(RefObj_14155d830**)&this->lensFlareIndex;  // src: GUESS (low)
-        if (ref40) {
-            if (_InterlockedExchangeAdd(&ref40->rc, -1) == 1)
-                ((NiRefObject*)ref40)->DeleteThis();
-        }
-    } catch (...) {
-        throw;
+    NiLight* lightRef = this->light;  // src: GUESS (high)
+    if (lightRef) {
+        if (_InterlockedExchangeAdd(&*(volatile long*)&lightRef->_refCount, -1) == 1)
+            lightRef->DeleteThis();
+    }
+    // +0x40 is typed as uint32 in the header, so it is read through a raw pointer cast.
+    RefObj_14155d830* ref40 = *(RefObj_14155d830**)&this->lensFlareIndex;  // src: GUESS (low)
+    if (ref40) {
+        if (_InterlockedExchangeAdd(&ref40->rc, -1) == 1)
+            ((NiRefObject*)ref40)->DeleteThis();
     }
 }
 

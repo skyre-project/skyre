@@ -1,40 +1,7 @@
 // name: FreeLinkedNodeList  // src: GUESS (confidence: low) (walks list[1] unlinking nodes, calls cb or recursively frees each with size 0x10, clears head)
-// Walks a singly linked list at a1[1]: unlinks each node, then calls cb(node,arg) or recursively frees it (size 0x10).
-#include "types/LinkedNodeListEntry.h"
-#include <windows.h>
+#include "bs_simple_list_clear.h"
 
-// Opaque_1403f0b00_cbArg: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1403f0b00_cbArg;
-
-extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-
-typedef void (*cb_1403f0b00_t)(void*, void*);
-
-extern "C" void sub_1403f0b00(LinkedNodeListEntry* list /* src: GUESS (medium) */, cb_1403f0b00_t cb /* src: GUESS (medium) */, Opaque_1403f0b00_cbArg* cbArg /* src: GUESS (low) */) {
-    try {
-        LinkedNodeListEntry* node = list->next;  // src: GUESS (medium)
-        if (node) {
-            do {
-                // unlink the head node before handling it
-                void** nextSlot = (void**)&node->next;  // src: GUESS (medium)
-                node = (LinkedNodeListEntry*)*nextSlot;
-                *nextSlot = 0;
-                if (cb) {
-                    cb(list->next, cbArg);
-                } else {
-                    LinkedNodeListEntry* child = list->next;  // src: GUESS (medium)
-                    if (child) {
-                        sub_1403f0b00(child, 0, 0);
-                        operator_delete_sized(child, 0x10);
-                    }
-                }
-                list->next = node;
-            } while (node);
-            list->item = 0;
-        } else {
-            list->item = 0;
-        }
-    } catch (...) {
-        throw;
-    }
+extern "C" void sub_1403f0b00(void* list, simple_list::Removed* removed, void* argument) throw(...);
+extern "C" void sub_1403f0b00(void* list, simple_list::Removed* removed, void* argument) throw(...) {
+    simple_list::ClearNodes<sub_1403f0b00>(list, removed, argument);
 }

@@ -59,9 +59,9 @@ struct CommandEffect : public ActiveEffect {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~CommandEffect();                    // slot 000
     virtual void OnAdd(MagicTarget* target) override;   // slot 001  retail: sub_1405c48a0
-    virtual SKD_METHOD TESObjectREFR* GetVisualsTarget() override; // slot 003  sub_1405c4900
+    virtual __declspec(noinline) TESObjectREFR* GetVisualsTarget() override; // slot 003  sub_1405c4900
     virtual void Update(float delta) override;          // slot 004  retail: sub_1405c4970
-    virtual SKD_METHOD void SaveGame(BGSSaveGameBuffer* apSaveGameBuffer /* name src: FO4_PDB */) override; // slot 008  sub_1405c4a70
+    virtual __declspec(noinline) void SaveGame(BGSSaveGameBuffer* apSaveGameBuffer /* name src: FO4_PDB */) override; // slot 008  sub_1405c4a70
     virtual SKD_METHOD void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer /* name src: FO4_PDB */) override; // slot 009  sub_1405c4b10
     virtual SKD_METHOD unsigned long long FinishLoadGame(BGSLoadGameBuffer* buf /* src: COMMONLIB (vtable slot 0xa: BGSLoadFormBuffer* a_buf) */) override; // slot 00A  sub_1405c4bb0
     virtual SKD_METHOD void ClearTargetImpl() override; // slot 012  sub_1405c47a0
@@ -79,7 +79,7 @@ struct CommandEffect : public ActiveEffect {
     SKD_METHOD void Destruct();                         // sub_1405c4760
     SKD_METHOD unsigned int OnAdd_1405c48a0(MagicTarget* apOriginalTarget /* name src: FO4_PDB */); // sub_1405c48a0
     SKD_METHOD void Update();                           // sub_1405c4970
-    SKD_METHOD char Start_1405c4c90();                  // sub_1405c4c90
+    __declspec(noinline) char Start_1405c4c90();                  // sub_1405c4c90
     SKD_METHOD char Finish_1405c4d80();                 // sub_1405c4d80
     __declspec(noinline) CommandEffect* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_1405c4e40
 };

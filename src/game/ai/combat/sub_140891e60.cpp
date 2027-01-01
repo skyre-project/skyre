@@ -18,16 +18,12 @@ static_assert(sizeof(Struct_140891e60_self) == 0x28, "Struct_140891e60_self layo
 extern "C" void CombatPathingGoalPolicyFindAttackLocation_dtor(void* elementArray /* src: GUESS (medium) (ClearAndFreeElementArray takes the array at +0x20) */);  // 140891cd0
 
 extern "C" void sub_140891e60(Struct_140891e60_self* self) noexcept {
-    try {
-        CombatPathingGoalPolicyFindAttackLocation_dtor(&self->goalPolicy);
-        NiRefObject* obj = (NiRefObject*)self->unk00;  // src: GUESS (medium) (refcounted object pointer held at offset 0)
-        if (obj) {
-            // Refcount lives at obj+8; the last release calls the destructor slot (vtable +8).
-            if (_InterlockedExchangeAdd((volatile long*)&obj->_refCount, -1) == 1) {
-                obj->DeleteThis();
-            }
+    CombatPathingGoalPolicyFindAttackLocation_dtor(&self->goalPolicy);
+    NiRefObject* obj = (NiRefObject*)self->unk00;  // src: GUESS (medium) (refcounted object pointer held at offset 0)
+    if (obj) {
+        // Refcount lives at obj+8; the last release calls the destructor slot (vtable +8).
+        if (_InterlockedExchangeAdd((volatile long*)&obj->_refCount, -1) == 1) {
+            obj->DeleteThis();
         }
-    } catch (...) {
-        throw;
     }
 }

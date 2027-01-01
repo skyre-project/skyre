@@ -15,27 +15,23 @@ extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor();  // 140ce0f30
 
-extern "C" void sub_141050c80(Struct_141050c80_a1* self) {
-    try {
-        volatile long** cursor = (volatile long**)((void**)self)[0];
-        unsigned* unk10 = (unsigned*)&self->count;
-        if (((void**)self)[0]) {
-            if (*unk10) {
-                unsigned long long remaining = *unk10;
-                do {
-                    volatile long* object = *cursor;
-                    if (object && _InterlockedExchangeAdd(object + 2, -1) == 1)
-                        (*(void (**)(volatile long*))(*(char**)object + 8))(object);
-                    ++cursor;
-                    --remaining;
-                } while (remaining);
-            }
-            BSTArrayHeapAllocator_Deallocate((void**)self);
-            *unk10 = 0;
+extern "C" void sub_141050c80(Struct_141050c80_a1* self) throw(...) {
+    volatile long** cursor = (volatile long**)((void**)self)[0];
+    unsigned* unk10 = (unsigned*)&self->count;
+    if (((void**)self)[0]) {
+        if (*unk10) {
+            unsigned long long remaining = *unk10;
+            do {
+                volatile long* object = *cursor;
+                if (object && _InterlockedExchangeAdd(object + 2, -1) == 1)
+                    (*(void (**)(volatile long*))(*(char**)object + 8))(object);
+                ++cursor;
+                --remaining;
+            } while (remaining);
         }
-        ((void (*)(void*))BSTArrayBase_dtor_e0ca0)(&self->count);
-        ((void (*)(void*))BSTArrayHeapAllocator_dtor)(self);
-    } catch (...) {
-        throw;
+        BSTArrayHeapAllocator_Deallocate((void**)self);
+        *unk10 = 0;
     }
+    ((void (*)(void*))BSTArrayBase_dtor_e0ca0)(&self->count);
+    ((void (*)(void*))BSTArrayHeapAllocator_dtor)(self);
 }

@@ -2,7 +2,7 @@
 // Layout: types/BSScript__Internal__WritableTypeTable.h
 #include "types/BSScript__Internal__WritableTypeTable.h"
 #include "skd_ints.h"
-#include "types/Struct_1414aafe0.h"
+#include "types/BSScript__Internal__WritableStringTable.h"
 #include "types/BSScript__IVMSaveLoadInterface.h"
 #include "types/BSScript__ObjectTypeInfo.h"
 #include "types/MemoryManager.h"
@@ -85,7 +85,7 @@ long long BSScript__Internal__WritableTypeTable::AddToTypeTable(s64* nodeSlot /*
     SKD_FN(1414ac720);
     s64* setSlot /* src: GUESS (medium) */ = (s64*)this;
     long long ret;  // src: GUESS (low)
-    Struct_1414aafe0* outList = (Struct_1414aafe0*)((void* (*)(void*))(*(BSScript__IVMSaveLoadInterface_vtbl**)owner)->GetWritableStringTable2)(owner);  // src: GUESS (low)
+    BSScript__Internal__WritableStringTable* outList = (BSScript__Internal__WritableStringTable*)((void* (*)(void*))(*(BSScript__IVMSaveLoadInterface_vtbl**)owner)->GetWritableStringTable2)(owner);  // src: GUESS (low)
     ret = (long long)outList;
     BSScript__ObjectTypeInfo* node = (BSScript__ObjectTypeInfo*)(*nodeSlot);  // src: GUESS (medium)
     BSScript__ObjectTypeInfo* heldNode = node;  // src: GUESS (medium)

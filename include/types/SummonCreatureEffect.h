@@ -85,7 +85,7 @@ struct SummonCreatureEffect : public ActiveEffect {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD SummonCreatureEffect* Construct(TESObjectREFR* apCaster /* name src: FO4_PDB */, MagicItem* apSpell /* name src: FO4_PDB */, long long apEffect /* name src: FO4_PDB */);           // sub_1405e2ee0
-    SKD_METHOD void Destruct();                         // sub_1405e2fa0
+    __declspec(noinline) void Destruct();                         // sub_1405e2fa0
     SKD_METHOD int Finish_1405e3540();                  // sub_1405e3540
     SKD_METHOD void DoSummon();                         // sub_1405e3a50
     SKD_METHOD long long SaveGame_1405e41d0(BGSSaveGameBuffer* buf /* src: GUESS (high) */); // sub_1405e41d0

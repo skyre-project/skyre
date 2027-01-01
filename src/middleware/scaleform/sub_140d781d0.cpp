@@ -27,7 +27,7 @@ extern "C" void sub_140d781d0(GFxStream* self, GFile* pinput, GFxLog* plog, GFxP
     else
         parseFlags = 0;
     (self->ParseFlags) = parseFlags;
-    (self->CurrentByte) = 0;
+    *(unsigned short*)&self->CurrentByte = 0;  // this and the count of unused bits
     if (pinput) {
         const char* str = (const char*)(*(void* (**)(void*))(*(char**)pinput + 8))(pinput);
         BSFixedString_Set((unsigned long long*)&self->FileName_pData, str);

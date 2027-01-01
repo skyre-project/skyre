@@ -19,14 +19,10 @@ static_assert(sizeof(Struct_1403f9040_self) == 0x18, "Struct_1403f9040_self layo
 extern "C" unsigned int DAT_14369a278;
 extern "C" char bhkWorld_RemoveObjects(NiAVObject* obj, unsigned char b, unsigned char force);  // 14104ca70
 
-extern "C" void sub_1403f9040(Struct_1403f9040_self* self /* src: GUESS (medium) (object whose +0x10 child is used) */) {
-    try {
-        AutoMemContext tag(MC_HAVOK_CONSTRAINT);
-        NiNode* obj = (NiNode*)self->node;  // src: GUESS (medium) (child pointer at +0x10)
-        if (obj) {
-            bhkWorld_RemoveObjects(obj, 1, 1);
-        }
-    } catch (...) {
-        throw;
+extern "C" void sub_1403f9040(Struct_1403f9040_self* self /* src: GUESS (medium) (object whose +0x10 child is used) */) throw(...) {
+    AutoMemContext tag(MC_HAVOK_CONSTRAINT);
+    NiNode* obj = (NiNode*)self->node;  // src: GUESS (medium) (child pointer at +0x10)
+    if (obj) {
+        bhkWorld_RemoveObjects(obj, 1, 1);
     }
 }

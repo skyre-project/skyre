@@ -3,7 +3,7 @@
 #include "polymorphic_object.h"
 #include "types/NiBinaryStream.h"
 #include "types/BSResource__StreamBase.h"
-#include "types/Struct_140be0b90.h"
+#include "types/BSStaticStringT260.h"
 #include "types/MemoryManager.h"
 #include <stdint.h>
 #include <stddef.h>

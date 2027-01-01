@@ -6,13 +6,9 @@
 extern "C" long long DAT_143356368;  // allocator-hook enabled flag (tested != 0)
 extern "C" void (*DAT_143356370)(void*);  // allocator-hook free()
 
-extern "C" void sub_14134a3d0(long long* self) {
+extern "C" void sub_14134a3d0(long long* self) noexcept {
     if (*self != 0) {
-        try {
-            if (g_bnet_ModDetails_dtor_pItem != 0 && g_bnet_ModDetails_dtor_ptr) g_bnet_ModDetails_dtor_ptr((void*)*self);
-        } catch (...) {
-            throw;
-        }
+        if (g_bnet_ModDetails_dtor_pItem != 0 && g_bnet_ModDetails_dtor_ptr) g_bnet_ModDetails_dtor_ptr((void*)*self);
         *self = 0;
         self[1] = 0;
         self[2] = 0;

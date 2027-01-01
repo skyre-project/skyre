@@ -10,16 +10,6 @@ extern "C" Main* DAT_143230530;
 extern "C" SceneGraph* DAT_143230740;
 extern "C" void TESDataHandler_Init(void* a, void* b);  // 140655580
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-namespace {
-// Struct_14065efc0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14065efc0_obj {
-    unsigned char _pad_0[0x48];
-    unsigned char running;  // 48  src: GUESS (low)
-    unsigned char _pad_49[0x7];
-};
-static_assert(sizeof(Struct_14065efc0_obj) == 0x50, "Struct_14065efc0_obj layout");
-}
-
 // sub_14065ef90  name: InitTESThread::ThreadProc  // src: FO4_PDB (order: between 14065dde0 and 14065f530; position, no other candidate close, 1 direct neighbour paired; FO4 size 64, here 40)
 // sub_14065ef90: forward two globals to sub_140655580, clear byte at this+0x48, return 0
 long long InitTESThread::Shutdown() {
@@ -43,9 +33,9 @@ InitTESThread* InitTESThread::Destruct_140661d20(unsigned int flags /* src: GUES
 // sub_14065efc0: message pump loop, runs while byte [this+0x48] != 0; returns that byte
 __int64 InitTESThread::WaitFinished() {
     SKD_FN(14065efc0);
-    Struct_14065efc0_obj* self /* src: GUESS (high) */ = (Struct_14065efc0_obj*)this;
-    Struct_14065efc0_obj* obj = self;  // src: GUESS (medium)
-    unsigned __int64 running = obj->running;  // src: GUESS (medium)
+    InitTESThread* self /* src: GUESS (high) */ = (InitTESThread*)this;
+    InitTESThread* obj = self;  // src: GUESS (medium)
+    unsigned __int64 running = obj->initialized;  // src: GUESS (medium)
     while (running) {
         Sleep(0);
         MSG msg;  // src: GUESS (medium)
@@ -54,7 +44,7 @@ __int64 InitTESThread::WaitFinished() {
             TranslateMessage(&msg);
             DispatchMessageA(&msg);
         }
-        running = obj->running;
+        running = obj->initialized;
     }
     return (__int64)running;
 }

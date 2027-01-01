@@ -1,5 +1,6 @@
 // CombatTargetLocation: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatTargetLocation.h
+#include "static_name_hash.h"
 #include "types/NiRefObject.h"
 #include "types/CombatTargetLocation.h"
 #include "types/BGSSaveGameBuffer.h"
@@ -28,9 +29,6 @@ extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" int DAT_143254b3c;
 extern "C" int DAT_143254b38;
 extern "C" unsigned DAT_14369a278;
-extern "C" unsigned int BSCRC32_Hash(const char* s);
-extern "C" void crt_Init_thread_footer(void* guard);
-extern "C" void crt_Init_thread_header(void* guard);
 
 // sub_140858a40  name: CombatTargetLocation::~CombatTargetLocation  // src: FO4_PDB (order: between 1408589c0 and 140858cc0; position, no other candidate close, 1 direct neighbour paired; FO4 size 47, here 61)
 // sub_140858a40: CombatTargetLocation ctor-like init; sets vptr, calls helper on global+0x38, tail-calls base routine.
@@ -80,21 +78,8 @@ CombatTargetLocation* CombatTargetLocation::DeletingDtor(unsigned int flags /* s
 }
 
 // sub_1408611c0  name: CombatTargetLocation::GetObjectType  // src: LE_MAP (?GetObjectType@CombatTargetLocation@@UBEIXZ, LE matcher vtable pair, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 2)
-// sub_1408611c0: thread-safe static-init guard for "CombatTargetLocation" string lookup, TLS-cached value.
 unsigned CombatTargetLocation::GetObjectType_1408611c0() {
     SKD_FN(1408611c0);
-    try {
-        // Per-thread block indexed by the TLS slot; the field at +0x2a08 holds the thread's init generation.
-        ModuleTlsBlock* threadBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-        if (CombatTargetLocation_GetObjectType_611c0_guard <= threadBlock->initThreadEpoch)
-            return CombatTargetLocation_GetObjectType_611c0_static_int;
-        crt_Init_thread_header(&CombatTargetLocation_GetObjectType_611c0_guard);
-        if (CombatTargetLocation_GetObjectType_611c0_guard != -1)
-            return CombatTargetLocation_GetObjectType_611c0_static_int;
-        CombatTargetLocation_GetObjectType_611c0_static_int = BSCRC32_Hash("CombatTargetLocation");
-        crt_Init_thread_footer(&CombatTargetLocation_GetObjectType_611c0_guard);
-        return CombatTargetLocation_GetObjectType_611c0_static_int;
-    } catch (...) {
-        throw;
-    }
+    static const unsigned type = BSCRC32_Hash("CombatTargetLocation");
+    return type;
 }

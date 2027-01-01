@@ -41,17 +41,8 @@ extern "C" void NiBlendInterpolator_dtor_5e730(void* p);  // 140f5e730
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 extern "C" void operator_delete_array_sized(void* block, unsigned long long size);  // 1415a7f50
-extern "C" void** NiBlendInterpolator_ctor_5ccf0(void** self);  // 140f5ccf0
 extern "C" unsigned int DAT_14369a278;
 extern "C" char DAT_141a54ba0[];
-namespace {
-struct TagScope {
-    unsigned* p;
-    unsigned old;
-    TagScope(unsigned* q, unsigned v) : p(q), old(*q) { *q = v; }
-    ~TagScope() { *p = old; }
-};
-}
 extern "C" void NiBlendInterpolator_ComputeNormalizedWeights(void* self);  // 140f5c720
 namespace {
 struct NiQuaternion {
@@ -66,36 +57,26 @@ struct MemoryManager;
 // Vector deleting destructor (elem size 0x48, count stored at p[-1]); flag bit1 = array cookie path, bit0 = free.
 unsigned long long* NiBlendTransformInterpolator::DeletingDtor(char flags /* src: GUESS (high) */) {
     SKD_FN(140f5e740);
-    try {
-        if ((flags & 2) != 0) {
-            CRT_EHVectorDestructorIterator(this, 0x48, ((const ArrayHeader*)this)[-1].count, NiBlendInterpolator_dtor_5e730);
-            if ((flags & 1) != 0)
-                operator_delete_array_sized((unsigned long long*)this - 1, 0x48 * ((const ArrayHeader*)this)[-1].count + 8);
-            return (unsigned long long*)this - 1;
-        }
-        this->NiBlendInterpolator::Destruct();
+    if ((flags & 2) != 0) {
+        CRT_EHVectorDestructorIterator(this, 0x48, ((const ArrayHeader*)this)[-1].count, NiBlendInterpolator_dtor_5e730);
         if ((flags & 1) != 0)
-            operator_delete_sized(this, 0x48);
-        return ((unsigned long long*)this);
-    } catch (...) {
-        throw;
+            operator_delete_array_sized((unsigned long long*)this - 1, 0x48 * ((const ArrayHeader*)this)[-1].count + 8);
+        return (unsigned long long*)this - 1;
     }
+    this->NiBlendInterpolator::Destruct();
+    if ((flags & 1) != 0)
+        operator_delete_sized(this, 0x48);
+    return ((unsigned long long*)this);
 }
 
 // sub_140f67af0  name: NiBlendTransformInterpolator::CreateClone  // src: FO4_PDB (NiBlendTransformInterpolator::CreateClone, vttail_end sim 0.67)
 // sub_140f67af0: allocate 0x48-byte NiBlendTransformInterpolator under TLS tag 0x3F, vtable-init, call sub_140f5b7e0.
 void** NiBlendTransformInterpolator::CreateClone(NiCloningProcess* arg /* src: FO4_PDB */ /* src: GUESS (low) */) {
     SKD_FN(140f67af0);
-    TagScope tagScope((unsigned*)&tls_memContext, 0x3F);  // src: GUESS (medium)
-    void** cloneObj = (void**)MemoryManager::Instance().Allocate(0x48, 0, 0);  // src: GUESS (medium)
-    if (cloneObj) {
-        NiBlendInterpolator_ctor_5ccf0(cloneObj);  // src: GUESS (low)
-        *cloneObj = NiBlendTransformInterpolator_vftable;
-    } else {
-        cloneObj = 0;
-    }
-    this->CopyMembers((char*)cloneObj, (char*)arg);  // src: GUESS (low)
-    return cloneObj;  // src: GUESS (low)
+    AutoMemContext context(MC_GB_ANIMATION);
+    void** clone = (void**)new made::NiBlendTransformInterpolator;
+    this->CopyMembers((char*)clone, (char*)arg);  // src: GUESS (low)
+    return clone;
 }
 
 // sub_140f67c10  name: NiBlendTransformInterpolator::IsEqual  // src: LE_MAP (?IsEqual@NiBlendTransformInterpolator@@UAE_NPAVNiObject@@@Z, LE matcher vttail_end candidate, its LE name = the FO4 name (exact key); FO4 side agrees: Diaphora SE-FO4 run 2, Diaphora SE-FO4 run 1)

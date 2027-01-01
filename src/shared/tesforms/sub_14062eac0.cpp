@@ -17,18 +17,14 @@ struct AllocFunctor {
 
 extern "C" bool sub_14062eac0(clib::BSTArray<void>* array /* src: GUESS (medium) indexed set object */,
                               unsigned index /* src: GUESS (medium) slot to store into */,
-                              u64* value /* src: GUESS (medium) element to copy */) {
-    try {
-        AllocFunctor alloc_functor;  // src: GUESS (medium) allocator passed to the grow helper
-        alloc_functor.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        alloc_functor.arr = (char*)array;
-        bool ok = BSTArrayBase_InsertUninitialized(&array->size, &alloc_functor, array->data,  // src: GUESS (medium) grow success flag
-                                                   array->capacity, index, 8);  // src: GUESS (low) grow helper arguments
-        if (ok) {
-            ((unsigned long long*)(array->data))[index] = *value;
-        }
-        return ok;  // src: GUESS (low)
-    } catch (...) {
-        throw;
+                              u64* value /* src: GUESS (medium) element to copy */) throw(...) {
+    AllocFunctor alloc_functor;  // src: GUESS (medium) allocator passed to the grow helper
+    alloc_functor.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+    alloc_functor.arr = (char*)array;
+    bool ok = BSTArrayBase_InsertUninitialized(&array->size, &alloc_functor, array->data,  // src: GUESS (medium) grow success flag
+                                               array->capacity, index, 8);  // src: GUESS (low) grow helper arguments
+    if (ok) {
+        ((unsigned long long*)(array->data))[index] = *value;
     }
+    return ok;  // src: GUESS (low)
 }

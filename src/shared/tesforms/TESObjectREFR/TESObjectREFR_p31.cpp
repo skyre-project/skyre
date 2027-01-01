@@ -1,6 +1,7 @@
 // TESObjectREFR: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESObjectREFR.h
 #include "mem_context.h"
+struct BipedAnim;
 #include "engine_slots.h"
 #include "types/BSMapBase.h"
 #include "types/TESObjectCELL.h"
@@ -9,7 +10,6 @@
 #include "types/TESObjectLIGH.h"
 #include "types/NiControllerManager.h"
 #include "types/BSFadeNode.h"
-#include "types/Struct_1401944d0.h"
 #include "types/BSExtraData.h"
 #include "types/ExtraWaterData.h"
 #include "types/TESObjectREFR.h"
@@ -30,7 +30,7 @@
 #include "types/NiControllerSequence.h"
 #include "types/NiObjectNET.h"
 #include <stdint.h>
-#include "types/Struct_1402ddd00.h"
+#include "types/REFR_LIGHT.h"
 #include "types/BSLight.h"
 #include "types/BaseExtraList.h"
 #include "types/ScrapHeap.h"
@@ -328,7 +328,7 @@ struct UpdateCtx {
 }
 extern "C" float ExtraDataList_GetLightShadowDepthBias(long long extraList /* src: GUESS (medium) */);  // 14016c9c0
 extern "C" ShadowSceneNode* DAT_1420d68b0;
-extern "C" Struct_1402ddd00* ExtraDataList_GetLight(BaseExtraList* self);  // 140164450
+extern "C" REFR_LIGHT* ExtraDataList_GetLight(BaseExtraList* self);  // 140164450
 extern "C" void TESObjectREFR_SetLightScale(TESObjectREFR* self, float scale, long long param_3, long long param_4);  // 14016c830
 extern "C" unsigned char sub_14016cb90(void* self);
 extern "C" void* vtbl_14182a558[];
@@ -716,11 +716,11 @@ void TESObjectREFR::UpdateAnimation_GraphManager(float delta /* src: GUESS (medi
     ctx.q8 = 0;
 
     // biped array slot; the entry array is loaded through it
-    Struct_1401944d0* entriesPtr = (Struct_1401944d0*)this->GetBiped2();  // src: GUESS (low)
-    if (entriesPtr->biped) {
+    BipedAnim** entriesPtr = (BipedAnim**)this->GetBiped2();  // src: GUESS (low)
+    if (*entriesPtr) {
         Opaque_1402fdeb0_iter* iter;  // src: GUESS (low)
         UpdateAnimationBIPObjectVisitor_ctor((char*)&iter, (char*)&ctx);
-        char* entries = (char*)entriesPtr->biped;  // src: GUESS (medium)
+        char* entries = (char*)*entriesPtr;  // src: GUESS (medium)
         bool ok = true;
         unsigned int i = 0;
         do {
@@ -742,10 +742,10 @@ float TESObjectREFR::GetLightRadius_140300250() {
 
 // sub_140300270  name: TESObjectREFR::SetLightDimmer  // src: GUESS (confidence: medium) (base form type byte 0x1f kLight, pushes a float into the associated light's +0x540 field)
 // sub_140300270: if this->+0x40 object type byte==0x1f, call sub_14016c830, look up via sub_140164450, then if vfunc+0x18 returns true store a2 at obj+0x540.
-Struct_1402ddd00* TESObjectREFR::SetLightDimmer(float value /* src: GUESS (medium) */) {
+REFR_LIGHT* TESObjectREFR::SetLightDimmer(float value /* src: GUESS (medium) */) {
     SKD_FN(140300270);
     TESObjectREFR* obj = this;  // src: GUESS (medium)
-    Struct_1402ddd00* result = (Struct_1402ddd00*)obj->data.objectReference;
+    REFR_LIGHT* result = (REFR_LIGHT*)obj->data.objectReference;
     // 0x1f at offset 0x1a of the base form is the kLight form type.
     if (*((unsigned char*)((Struct_140300270_result*)result)->formType) == 0x1f) {
         BaseExtraList* subobj = (BaseExtraList*)&obj->extraList;  // src: GUESS (low)
@@ -757,7 +757,7 @@ Struct_1402ddd00* TESObjectREFR::SetLightDimmer(float value /* src: GUESS (mediu
                 BSLight* target = lookup;  // src: GUESS (low)
                 if (lookup) {
                     bool isValid = lookup->IsShadowLight();  // src: GUESS (low)
-                    result = (Struct_1402ddd00*)(size_t)isValid;
+                    result = (REFR_LIGHT*)(size_t)isValid;
                     // Only write the value back when the light's virtual check accepts it.
                     if (isValid)
                         ((Struct_140300270_target*)target)->shadowBiasScale = value;

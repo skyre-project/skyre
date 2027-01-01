@@ -20,18 +20,14 @@ extern "C" char DAT_1417c8638[];  // MSVCP140.dll ?rdbuf@?$basic_ios@DU?$char_tr
 typedef void* (*sub_10000000000000132_fn)(void*);
 #define sub_10000000000000132 ((sub_10000000000000132_fn) * (void**)import_rdbuf_basic_ios_DU_char_traits_D_std_std_QEBAPEAV_basic_streambuf_DU_char_traits_D_std_2_XZ)
 
-extern "C" void* sub_140383f00(Struct_140383f00_ostreamRef* ostreamRef /* src: GUESS (medium) */) {
-    try {
-        // _Osfx: sentry-style prefix on the stream
-        sub_10000000000000134(ostreamRef->stream);
-        // rdbuf reached through the vbase offset stored in the vtable
-        Opaque_140383f00_rdbuf* rdbuf = (Opaque_140383f00_rdbuf*)(sub_10000000000000132((char*)ostreamRef->stream + *(int*)(*(char**)ostreamRef->stream + 4)));  // src: GUESS (medium)
-        if (rdbuf) {
-            void* rdbuf2 = sub_10000000000000132((char*)ostreamRef->stream + *(int*)(*(char**)ostreamRef->stream + 4));  // src: GUESS (medium)
-            return (*(void* (**)(void*))(*(char**)rdbuf2 + 0x10))(rdbuf2);
-        }
-        return rdbuf;  // src: GUESS (low)
-    } catch (...) {
-        throw;
+extern "C" void* sub_140383f00(Struct_140383f00_ostreamRef* ostreamRef /* src: GUESS (medium) */) throw(...) {
+    // _Osfx: sentry-style prefix on the stream
+    sub_10000000000000134(ostreamRef->stream);
+    // rdbuf reached through the vbase offset stored in the vtable
+    Opaque_140383f00_rdbuf* rdbuf = (Opaque_140383f00_rdbuf*)(sub_10000000000000132((char*)ostreamRef->stream + *(int*)(*(char**)ostreamRef->stream + 4)));  // src: GUESS (medium)
+    if (rdbuf) {
+        void* rdbuf2 = sub_10000000000000132((char*)ostreamRef->stream + *(int*)(*(char**)ostreamRef->stream + 4));  // src: GUESS (medium)
+        return (*(void* (**)(void*))(*(char**)rdbuf2 + 0x10))(rdbuf2);
     }
+    return rdbuf;  // src: GUESS (low)
 }

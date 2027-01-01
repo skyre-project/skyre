@@ -10,23 +10,19 @@ extern "C" void operator_delete_array_sized(void* block, unsigned long long size
 extern "C" long long NiPointer_Release_20e30(void*);  // 140220e30
 
 // flag bit 2: array with a count header stored just before the data pointer; bit 1: also free the storage
-extern "C" volatile long** sub_140f531b0(volatile long** arr /* src: GUESS (medium) */, char flags /* src: GUESS (high) */) {
+extern "C" volatile long** sub_140f531b0(volatile long** arr /* src: GUESS (medium) */, char flags /* src: GUESS (high) */) throw(...) {
     volatile long* refObj;  // src: GUESS (medium)
-    try {
-        if ((flags & 2) != 0) {
-            CRT_EHVectorDestructorIterator(arr, 8, (unsigned long long)arr[-1], (void (*)(void*))NiPointer_Release_20e30);  // src: GUESS (low)
-            if ((flags & 1) != 0)
-                operator_delete_array_sized(arr - 1, 8ULL * (unsigned long long)arr[-1] + 8);
-            return arr - 1;
-        }
-        // drop one reference; release the object when the count reaches zero
-        refObj = *arr;
-        if (refObj && _InterlockedExchangeAdd(refObj + 2, -1) == 1)
-            ((NiRefObject*)refObj)->DeleteThis();
+    if ((flags & 2) != 0) {
+        CRT_EHVectorDestructorIterator(arr, 8, (unsigned long long)arr[-1], (void (*)(void*))NiPointer_Release_20e30);  // src: GUESS (low)
         if ((flags & 1) != 0)
-            operator_delete_sized(arr, 8ULL);
-        return arr;  // src: GUESS (low)
-    } catch (...) {
-        throw;
+            operator_delete_array_sized(arr - 1, 8ULL * (unsigned long long)arr[-1] + 8);
+        return arr - 1;
     }
+    // drop one reference; release the object when the count reaches zero
+    refObj = *arr;
+    if (refObj && _InterlockedExchangeAdd(refObj + 2, -1) == 1)
+        ((NiRefObject*)refObj)->DeleteThis();
+    if ((flags & 1) != 0)
+        operator_delete_sized(arr, 8ULL);
+    return arr;  // src: GUESS (low)
 }

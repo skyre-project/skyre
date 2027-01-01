@@ -52,7 +52,7 @@ struct BGSWaterCollisionManager__BGSWaterUpdateI {
     SKD_METHOD void ProcessWaterCollisions(float deltaTime /* src: GUESS (medium) */); // sub_140525280
     SKD_METHOD void ResetPendingWaterUpdates_140525740();         // sub_140525740
     SKD_METHOD unsigned int RegisterCollisionRef(char* collidablePointer); // sub_1405257f0
-    SKD_METHOD unsigned int RemoveCollisionEntry(char* entry /* src: GUESS (high) */); // sub_140525b10
+    __declspec(noinline) unsigned int RemoveCollisionEntry(char* entry /* src: GUESS (high) */); // sub_140525b10
     SKD_METHOD unsigned int IsActive();         // sub_140527440
     SKD_METHOD void UpdateCollisionPairs(bhkRefObject* refObj /* src: GUESS (medium) */); // sub_1405254b0
     static SKD_METHOD void SetAllEnabled(char disable /* src: GUESS (medium) */); // sub_140525090

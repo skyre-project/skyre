@@ -8,22 +8,18 @@
 struct Opaque_1407e9b40_result;
 extern "C" char DAT_1420bce08[];
 
-extern "C" void* sub_1407e9b40(clib::BSTArray<void>* arrayHeader /* src: GUESS (medium) */) {
+extern "C" void* sub_1407e9b40(clib::BSTArray<void>* arrayHeader /* src: GUESS (medium) */) throw(...) {
     Opaque_1407e9b40_result* result;  // src: GUESS (low)
-    try {
-        // header+0x8: element count, cleared before the buffer is released
-        arrayHeader->capacity = 0;
-        int capacityBits = arrayHeader->pad0C;  // src: GUESS (medium)
-        if (capacityBits >= 0) {
-            unsigned byteSize = ((unsigned)capacityBits & 0x3fffffffu) << 4;  // src: GUESS (medium)
-            result = (Opaque_1407e9b40_result*)((void* (*)(void*, void*, unsigned))(*(hkContainerHeapAllocator__Allocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)(
-                hkContainerHeapAllocator_s_alloc, arrayHeader->data, byteSize);
-        }
-        // header+0x0: buffer pointer cleared; header+0xc: flag word reset to "no buffer"
-        arrayHeader->data = 0;
-        arrayHeader->pad0C = 0x80000000u;
-    } catch (...) {
-        throw;
+    // header+0x8: element count, cleared before the buffer is released
+    arrayHeader->capacity = 0;
+    int capacityBits = arrayHeader->pad0C;  // src: GUESS (medium)
+    if (capacityBits >= 0) {
+        unsigned byteSize = ((unsigned)capacityBits & 0x3fffffffu) << 4;  // src: GUESS (medium)
+        result = (Opaque_1407e9b40_result*)((void* (*)(void*, void*, unsigned))(*(hkContainerHeapAllocator__Allocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)(
+            hkContainerHeapAllocator_s_alloc, arrayHeader->data, byteSize);
     }
+    // header+0x0: buffer pointer cleared; header+0xc: flag word reset to "no buffer"
+    arrayHeader->data = 0;
+    arrayHeader->pad0C = 0x80000000u;
     return result;
 }

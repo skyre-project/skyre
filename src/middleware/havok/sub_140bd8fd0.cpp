@@ -2,14 +2,10 @@
 // sub_140bd8fd0: if (*a1) sub_140aa2770(*a1); *a1 = 0;  (EH frame via rethrow wrapper)
 #include <windows.h>
 struct RefObj;
-extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
-extern "C" void sub_140bd8fd0(RefObj** a1) {
-    try {
-        RefObj* v = *a1;
-        if (v)
-            hkReferencedObject_RemoveReference(v);
-    } catch (...) {
-        throw;
-    }
+extern "C" void hkReferencedObject_RemoveReference(RefObj* obj) throw(...);  // 140aa2770
+extern "C" void sub_140bd8fd0(RefObj** a1) noexcept {
+    RefObj* v = *a1;
+    if (v)
+        hkReferencedObject_RemoveReference(v);
     *a1 = nullptr;
 }

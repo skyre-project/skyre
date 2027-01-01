@@ -284,7 +284,7 @@ struct SkyrimVM : public BSTSingletonSDM, public BSScript__IFreezeQuery, public 
     SKD_METHOD long long ProcessEvent(TESActiveEffectApplyRemoveEvent* event /* src: GUESS (low) */);         // sub_1409db230
     SKD_METHOD long long ProcessEvent(TESActorLocationChangeEvent* eventArgs /* src: GUESS (medium) */);              // sub_1409db370
     SKD_METHOD long long ProcessEvent(TESCellAttachDetachEvent* params /* src: GUESS (medium) */);              // sub_1409db6c0
-    SKD_METHOD __int64 ProcessEvent(TESCellFullyLoadedEvent* ownerRef /* src: GUESS (medium) */);  // sub_1409db8a0
+    __declspec(noinline) __int64 ProcessEvent(TESCellFullyLoadedEvent* ownerRef /* src: GUESS (medium) */);  // sub_1409db8a0
     SKD_METHOD long long ProcessEvent(TESCombatEvent* event /* src: GUESS (high) */);           // sub_1409db950
     SKD_METHOD long long ProcessEvent(TESContainerChangedEvent* changeRecord /* src: GUESS (medium) */);               // sub_1409dbac0
     SKD_METHOD long long SendDestructionStageChangedEvent(void** event /* src: GUESS (medium) */); // sub_1409dc1f0
@@ -323,7 +323,7 @@ struct SkyrimVM : public BSTSingletonSDM, public BSScript__IFreezeQuery, public 
     SKD_METHOD bool SaveStackCallback(void* stream__p, void** callbackSlot /* src: GUESS (medium) */); // sub_1409d7080
     SKD_METHOD bool QueuePostRenderCall(void** key /* src: GUESS (medium) */); // sub_1409dae10
     SKD_METHOD __int64 ProcessEvent(TESEquipEvent* evt__p);       // sub_1409dc4a0
-    SKD_METHOD int64_t ProcessEvent();                  // sub_1409dcfc0
+    __declspec(noinline) int64_t ProcessEvent();                  // sub_1409dcfc0
     SKD_METHOD __int64 ReceiveEvent(void* a2__p);       // sub_1409ddd80
     SKD_METHOD int ProcessEvent(TESQuestStageEvent* req__p);     // sub_1409de4c0
     SKD_METHOD __int64 SendEvent(void* req__p);         // sub_1409de930
@@ -342,7 +342,7 @@ struct SkyrimVM : public BSTSingletonSDM, public BSScript__IFreezeQuery, public 
     SKD_METHOD void RegisterEventKey(long long key /* src: GUESS (medium) */); // sub_1409da150
     SKD_METHOD void RegisterStatsEvent(long long handle /* src: GUESS (medium) */); // sub_1409da3a0
     SKD_METHOD void IndexFormByKey(unsigned long long key /* src: GUESS (low) */, TESBoundObject* object /* src: GUESS (medium) */); // sub_1409da5f0
-    SKD_METHOD unsigned long ReleaseRecursiveLock_1409da960(unsigned long long unused /* src: GUESS (low) */); // sub_1409da960
+    __declspec(noinline) unsigned long ReleaseRecursiveLock_1409da960(unsigned long long unused /* src: GUESS (low) */); // sub_1409da960
     SKD_METHOD unsigned UnregisterObjectHandle(void* key /* src: GUESS (medium) */); // sub_1409da9f0
     SKD_METHOD unsigned long Freeze(unsigned char flag /* src: GUESS (medium) */);             // sub_1409daee0
     SKD_METHOD __int64 IsFrozen();                      // sub_1409daf60

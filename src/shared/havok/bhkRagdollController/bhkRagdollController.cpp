@@ -653,19 +653,15 @@ bhkRagdollController* bhkRagdollController::Construct_14106c040(NiNode* source /
 // sub_14107b110: calls sub_14106c670(this), dispatches on flag bits 0x1/0x4 to init/cleanup helpers, returns this.
 bhkRagdollController* bhkRagdollController::DeletingDtor(unsigned flags /* src: GUESS (medium) */) {
     SKD_FN(14107b110);
-    try {
-        bhkRagdollController_dtor_6c670(this);
-        if ((((unsigned char)flags) & 1) == 0)
-            return this;
-        if ((((unsigned char)flags) & 4) != 0) {
-            crt_global_delete(this, 0x3a0);
-            return this;
-        }
-        MemoryManager::Instance().Deallocate(this, true);
+    bhkRagdollController_dtor_6c670(this);
+    if ((((unsigned char)flags) & 1) == 0)
         return this;
-    } catch (...) {
-        throw;
+    if ((((unsigned char)flags) & 4) != 0) {
+        crt_global_delete(this, 0x3a0);
+        return this;
     }
+    MemoryManager::Instance().Deallocate(this, true);
+    return this;
 }
 
 // sub_14106c670  name: bhkRagdollController::~bhkRagdollController  // src: EXE (RTTI bhkRagdollController; stores its vtable first and the base class's last)

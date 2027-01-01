@@ -18,7 +18,7 @@ struct BGSProcedureBase;
 
 struct TESFile;  // classhdr: method type
 struct Opaque_14045c240_newValue;  // classhdr: method type
-struct Struct_1404696e0;  // classhdr: method type
+struct BGSProcessContext;
 struct BGSProcedureBase_vtbl {
     /* 000 */ void* vf0;
     /* 001 */ void* GetProcedureLocation;
@@ -104,7 +104,7 @@ struct BGSProcedureBase : public IProcedure {
     SKD_METHOD void Destruct();                         // sub_14045cc90
     SKD_METHOD BGSProcedureBase* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14045ce60
     SKD_METHOD BGSProcedureBase* Construct_14045eaa0() noexcept; // sub_14045eaa0
-    SKD_METHOD long long* AllocateLocation(Struct_1404696e0* arContext /* name src: FO4_PDB */, unsigned int aiParamIndex /* name src: FO4_PDB */, long long* arpLocation /* name src: FO4_PDB */); // sub_14045c070
+    SKD_METHOD long long* AllocateLocation(BGSProcessContext* arContext /* name src: FO4_PDB */, unsigned int aiParamIndex /* name src: FO4_PDB */, long long* arpLocation /* name src: FO4_PDB */); // sub_14045c070
     SKD_METHOD char MountOrDismountHorse(char abMount /* name src: FO4_PDB */); // sub_14045c650
     SKD_METHOD void* GetFlagOverrides_14045d100();      // sub_14045d100
     SKD_METHOD bool GetSuccessCompletesPackage_14045d160(); // sub_14045d160

@@ -1,20 +1,7 @@
-// name: RegisterConcreteFormFactory_0x38  // src: GUESS (confidence: low) (static-init thunk; sets a vtable, registers size 0x38 via sub_1401e2e40, then sets and returns the I)
-// sub_141747fa0: form factory init thunk; sets ConcreteFormFactory<...,56> vtable, registers size 0x38, then sets IFormFactory vtable and returns it.
-#include <windows.h>
-#include "global_names.h"  // global names
+// name: ConcreteFormFactory<BGSShaderParticleGeometryData, 56>::~ConcreteFormFactory  // src: EXE (the vtable it sets is the one of ConcreteFormFactory<BGSShaderParticleGeometryData, 56>, by its RTTI; called for the static object when the game ends)
+#include "form_factory.h"
 
 extern "C" char DAT_14181da48[];
-extern "C" char DAT_1417df350[];
-extern "C" void* DAT_14207b780;
-extern "C" void IFormFactory_UnregisterFormFactory(unsigned char idx);  // 1401e2e40
+extern "C" form_factory::Factory<56, ConcreteFormFactory_BGSShaderParticleGeometryData_56_vftable> DAT_14207b780;
 
-extern "C" void** sub_141747fa0() {
-    try {
-        g_ConcreteFormFactory_BGSShaderParticleGeometryData_56 = (void*)ConcreteFormFactory_BGSShaderParticleGeometryData_56_vftable;
-        IFormFactory_UnregisterFormFactory(0x38);
-        g_ConcreteFormFactory_BGSShaderParticleGeometryData_56 = (void*)IFormFactory_vftable;
-        return (void**)IFormFactory_vftable;
-    } catch (...) {
-        throw;
-    }
-}
+extern "C" void sub_141747fa0() throw(...) { g_ConcreteFormFactory_BGSShaderParticleGeometryData_56.~Factory(); }

@@ -9,7 +9,7 @@
 #include "types/PathingRequestFlee.h"
 #include "types/BGSProcedureTravelExecState.h"
 #include "types/Actor.h"
-#include "types/Struct_14045c650.h"
+#include "types/BGSProcessParams.h"
 #include "types/BGSProcedureShout.h"
 #include "types/BGSAIWorldLocationRefRadius.h"
 #include <intrin.h>
@@ -20,7 +20,7 @@
 #include "types/NiAVObject.h"
 #include "types/TESShout.h"
 #include "global_names.h"  // global names
-#include "types/Struct_1404696e0.h"
+#include "types/BGSProcessContext.h"
 #include "types/Struct_14046f1f0.h"
 
 namespace {
@@ -342,7 +342,7 @@ void* BGSProcedureShout::InitExecState(char** args /* src: GUESS (low) */) {
             state->unk28 = 0;
             state->unk38 = 0;
             state->unk10 = 3;
-            this->AllocateLocation((Struct_1404696e0*)args, 0, (s64*)&state->handler);
+            this->AllocateLocation((BGSProcessContext*)args, 0, (s64*)&state->handler);
             IAIWorldLocation* handler2 = (IAIWorldLocation*)state->handler;  // src: GUESS (low)
             if (!handler2) {
                 ret = (char*)((void* (*)(char*))BGSProcessContext_SetNodeFailed)((char*)args);
@@ -387,8 +387,8 @@ char BGSProcedureShout::Process(void** args /* src: GUESS (low) */) {
         state = (unsigned)(guard - 1);
         // Only process levels 1-3 take the dispatch path below.
         if ((unsigned)(guard - 1) <= 2) {
-            Struct_14045c650* obj = (Struct_14045c650*)args[0];  // src: GUESS (low)
-            Actor* firstQword = (Actor*)obj->actor;  // src: GUESS (low)
+            BGSProcessParams* obj = (BGSProcessParams*)args[0];  // src: GUESS (low)
+            Actor* firstQword = (Actor*)obj->processingActor;  // src: GUESS (low)
             state = (unsigned long long)obj;
             if (firstQword->currentProcess) {
                 Struct_140483950_ctx* ctx = (Struct_140483950_ctx*)((Struct_140483950_args_b*)args)->execState;  // src: GUESS (low)
@@ -694,11 +694,11 @@ void BGSProcedureShout::ProcessHigh(void* context__p) {
 
 // sub_1404847a0  name: BGSProcedureShout::ProcessLow  // src: LE_MAP (?ProcessLow@BGSProcedureShout@@IBEXAAVBGSProcessContext@@@Z, matched within its source file (tools: small pool), confidence: medium: score 13.0, gap 10.3)
 // sub_1404847a0: vtable-gated dispatch on (a1, a2) with lazily-created child cached at rbx+0x20
-char BGSProcedureShout::ProcessLow(Struct_1404696e0* ctx /* src: GUESS (medium) */) {
+char BGSProcedureShout::ProcessLow(BGSProcessContext* ctx /* src: GUESS (medium) */) {
     SKD_FN(1404847a0);
     BGSProcedureShout* self /* src: GUESS (medium) */ = this;
-    Struct_14045c650* obj = (Struct_14045c650*)ctx->params;  // src: GUESS (medium)
-    Struct_14046f1f0* vtbl = (Struct_14046f1f0*)obj->actor;  // src: GUESS (medium)
+    BGSProcessParams* obj = (BGSProcessParams*)ctx->params;  // src: GUESS (medium)
+    Struct_14046f1f0* vtbl = (Struct_14046f1f0*)obj->processingActor;  // src: GUESS (medium)
     char result = (char)(unsigned long long)obj;  // src: GUESS (low)
     // a non-null slot at vtbl+0xf8 gates the whole lazy-child path
     if (vtbl->unkF8) {

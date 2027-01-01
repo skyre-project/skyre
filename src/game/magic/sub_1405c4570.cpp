@@ -17,29 +17,25 @@ struct ScrapArray;
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0: BSScrapArray::Clear
 
-extern "C" void* sub_1405c4570(Struct_1405c4570_self* self /* src: GUESS (medium) */) {
-    try {
-        char** entries = (char**)self->entries;  // src: GUESS (medium) entry array at +0x8
-        unsigned* countPtr = (unsigned*)&self->entryCount;  // src: GUESS (medium) entry count at +0x18
-        if (entries) {
-            if (*countPtr) {
-                unsigned remaining = *countPtr;  // src: GUESS (medium)
-                do {
-                    if (*entries) {
-                        char* obj = (char*)*entries + 0x20;  // src: GUESS (medium) refcounted object
-                        // release the object when its refcount drops to zero (low 10 bits)
-                        if (((_InterlockedExchangeAdd((volatile long*)((char*)*entries + 0x28), -1) - 1) & 0x3FF) == 0)
-                            ((NiRefObject*)obj)->DeleteThis();
-                    }
-                    entries++;
-                    remaining--;
-                } while (remaining);
-            }
-            BSScrapArrayAllocator_Deallocate(self);
-            *countPtr = 0;
+extern "C" void* sub_1405c4570(Struct_1405c4570_self* self /* src: GUESS (medium) */) throw(...) {
+    char** entries = (char**)self->entries;  // src: GUESS (medium) entry array at +0x8
+    unsigned* countPtr = (unsigned*)&self->entryCount;  // src: GUESS (medium) entry count at +0x18
+    if (entries) {
+        if (*countPtr) {
+            unsigned remaining = *countPtr;  // src: GUESS (medium)
+            do {
+                if (*entries) {
+                    char* obj = (char*)*entries + 0x20;  // src: GUESS (medium) refcounted object
+                    // release the object when its refcount drops to zero (low 10 bits)
+                    if (((_InterlockedExchangeAdd((volatile long*)((char*)*entries + 0x28), -1) - 1) & 0x3FF) == 0)
+                        ((NiRefObject*)obj)->DeleteThis();
+                }
+                entries++;
+                remaining--;
+            } while (remaining);
         }
-        return ((void* (*)(void*))BSTArrayBase_dtor_e0ca0)(countPtr);
-    } catch (...) {
-        throw;
+        BSScrapArrayAllocator_Deallocate(self);
+        *countPtr = 0;
     }
+    return ((void* (*)(void*))BSTArrayBase_dtor_e0ca0)(countPtr);
 }

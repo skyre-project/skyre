@@ -1,6 +1,6 @@
 // name: Actor::LookupAndRefCachedEntry  // src: GUESS (confidence: low) (spin-locks owner+0x110 table, FindSlot lookup, addrefs node, swaps *out and releases old entry)
 // Spin-lock (CAS + Sleep backoff) guarded lookup of a cached entry; swaps *out and releases the old entry.
-#include "types/Struct_140bc6940.h"
+#include "types/BSResourceEntry.h"
 #include <windows.h>
 #include <intrin.h>
 #include "skd_ints.h"
@@ -33,7 +33,7 @@ extern "C" char DAT_1420c5a50[];
 extern "C" bool sub_140beb520(Struct_140beb520_owner* owner /* src: GUESS (low) */, unsigned* key /* src: GUESS (medium) */, s64* out /* src: GUESS (medium) */) {
     Struct_140beb520_table* table = (Struct_140beb520_table*)&owner->entryTable;  // src: GUESS (medium)
     unsigned spins = 0;  // src: GUESS (medium)
-    Struct_140bc6940* found = 0;  // the found entry (a pointer; `long` is 32-bit on Windows) // src: GUESS (high) [retyped found -> Struct_140bc6940: GUESS (confidence: low), read off the code]
+    BSResourceEntry* found = 0;  // the found entry (a pointer; `long` is 32-bit on Windows) // src: GUESS (high) [retyped found -> BSResourceEntry: GUESS (confidence: low), read off the code]
     long lockState = table->lockState;  // src: GUESS (medium)
     for (;;) {
         long expected = lockState & 0x7fffffff;  // src: GUESS (low)
@@ -50,10 +50,10 @@ extern "C" bool sub_140beb520(Struct_140beb520_owner* owner /* src: GUESS (low) 
     }
     long long* entry = (long long*)HashTable_FindSlot(table, key, g_BSResource_EntryDB_GetOrCreateEntry_c70d0_pEntry);  // src: GUESS (medium)
     if (entry) {
-        Struct_140bc6940* node = (Struct_140bc6940*)*entry;  // src: GUESS (medium)
+        BSResourceEntry* node = (BSResourceEntry*)*entry;  // src: GUESS (medium)
         if (node) {
-            if ((long long)node != (long long)g_BSResource_EntryDB_GetOrCreateEntry_c70d0_pEntry && node->unk08 == key[2] && (long long)node->unk00 == *(long long*)key && (((node->stateAndRefCount & 0x70000000u) + 0xd0000000u) & 0xefffffffu) == 0) {
-                _InterlockedIncrement((volatile long*)&node->stateAndRefCount);
+            if ((long long)node != (long long)g_BSResource_EntryDB_GetOrCreateEntry_c70d0_pEntry && node->nameDir == key[2] && (long long)(*(int64_t*)&node->nameFile) == *(long long*)key && (((node->refCount & 0x70000000u) + 0xd0000000u) & 0xefffffffu) == 0) {
+                _InterlockedIncrement((volatile long*)&node->refCount);
                 ++*(long*)&table->foundCount;
                 found = node;
             }

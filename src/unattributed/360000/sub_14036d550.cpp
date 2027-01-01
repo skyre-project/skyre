@@ -5,17 +5,13 @@
 #include "global_names.h"  // global names
 struct AlchemyItem;
 
-extern "C" bool TESForm_IsCreated(char* self);  // 1401e6010
-extern "C" void BGSCreatedObjectManager_DecrementRef(void* owner, AlchemyItem* form);  // 14063f650
+extern "C" bool TESForm_IsCreated(char* self) throw(...);  // 1401e6010
+extern "C" void BGSCreatedObjectManager_DecrementRef(void* owner, AlchemyItem* form) throw(...);  // 14063f650
 extern "C" long long DAT_14219e588;
 
 extern "C" void sub_14036d550(s64* slot /* src: GUESS (low) */) noexcept {
     MagicItem* entry = (MagicItem*)(*slot);  // src: GUESS (medium) (value loaded from *slot)
-    try {
-        // the '.' check at +0x1A only runs after the predicate passes
-        if (entry && TESForm_IsCreated((char*)entry) && (char)entry->formType == 0x2e)
-            BGSCreatedObjectManager_DecrementRef((void*)BGSCreatedObjectManager_pInstance, (AlchemyItem*)entry);
-    } catch (...) {
-        throw;
-    }
+    // the '.' check at +0x1A only runs after the predicate passes
+    if (entry && TESForm_IsCreated((char*)entry) && (char)entry->formType == 0x2e)
+        BGSCreatedObjectManager_DecrementRef((void*)BGSCreatedObjectManager_pInstance, (AlchemyItem*)entry);
 }

@@ -13,7 +13,6 @@
 #include "mem_tag_field_vcall.h"
 #include "types/NiRefObject.h"
 #include "types/BSResourceEntry.h"
-#include "types/Struct_140152b50.h"
 #include "types/Struct_140fcb560.h"
 #include "global_names.h"  // global names
 
@@ -530,7 +529,7 @@ bool BSModelDB::GetCached(const char* apNameText /* name src: FO4_PDB */, void* 
     }
     _mm_mfence();
     _InterlockedDecrement(lock);
-    Struct_140152b50* old = (Struct_140152b50*)arResult->entry;  // src: GUESS (high) (previous occupant of *slot)
+    BSResourceEntry* old = (BSResourceEntry*)arResult->entry;  // src: GUESS (high) (previous occupant of *slot)
     if (found != old) {
         arResult->entry = found;
         BSModelDB_ReleaseEntry(old);

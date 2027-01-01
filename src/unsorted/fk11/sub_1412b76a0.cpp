@@ -20,11 +20,7 @@ __forceinline void ClearImpl(char* a1) noexcept {
         for (uint32_t i = *(uint32_t*)(a1 + 4); i; ++v2) {
             --i;
             if (v2->occupied != 0) {
-                try {
-                    EmptyFunction_b7840(v2, &v2->b);
-                } catch (...) {
-                    throw;
-                }
+                EmptyFunction_b7840(v2, &v2->b);
                 v2->occupied = 0;
             }
         }

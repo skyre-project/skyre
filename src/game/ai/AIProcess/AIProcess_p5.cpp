@@ -13,7 +13,7 @@
 #include "types/TESPackage.h"
 #include "types/TESObjectCELL.h"
 #include <intrin.h>
-#include "types/Struct_140195980.h"
+#include "types/ModelLoader.h"
 #include "task_msg_ref28_spin_guard.h"
 #include "types/TESGlobal.h"
 #include "types/TESForm.h"
@@ -38,7 +38,7 @@
 #include "types/WeaponAnimationLoadedCallback.h"
 #include "field_vcall_ref_lock_dyn_cast.h"
 #include "types/ProcessLists.h"
-#include "types/Struct_1407a9f20.h"
+#include "types/RefCountedArray.h"
 #include "types/TESRace.h"
 #include "types/PathingRequestFlee.h"
 #include "types/SpectatorPackage.h"
@@ -907,7 +907,7 @@ void AIProcess::Update(Actor* actor) {
                     }
                 }
             }
-            Struct_140195980* mgr = (Struct_140195980*)ModelLoader_pInstance;
+            ModelLoader* mgr = (ModelLoader*)ModelLoader_pInstance;
             int v = TES_GetCellPriority(g_tes, rsi, 0);
             ModelLoader_QueueReference(mgr, actor, v, 0);
             rbx = refObj;
@@ -2298,7 +2298,7 @@ volatile long** AIProcess::GetGreetingInfo(volatile long** outRef /* src: GUESS 
 
 namespace {
 
-void ReleaseAvoidArea(Struct_1407a9f20* area) {
+void ReleaseAvoidArea(RefCountedArray* area) {
     if (area && _InterlockedDecrement(&area->refCount) == 0) {
         BSTArray_dtor_6cf60((long long*)area);
         operator_delete_sized(area, sizeof(*area));
@@ -2334,9 +2334,9 @@ void StepBackFromEvent(Actor* actor, SpectatorPackage* package, clib::NiPoint3& 
     path->actorAttributes.data = (path->actorAttributes.data & ~kMayOpenDoors) | kBit3 | (actor->race->data.flags & kCantOpenDoors ? 0 : kMayOpenDoors);
     path->goal.goalRadius = 64.0f;
 
-    Struct_1407a9f20* const fighters = (Struct_1407a9f20*)package->CreateAvoidNodeArray();
+    RefCountedArray* const fighters = (RefCountedArray*)package->CreateAvoidNodeArray();
     if (fighters) _InterlockedIncrement(&fighters->refCount);
-    Struct_1407a9f20* const oldArea = (Struct_1407a9f20*)path->restrictions.avoidNodeArray;
+    RefCountedArray* const oldArea = (RefCountedArray*)path->restrictions.avoidNodeArray;
     if (oldArea != fighters) {
         if (fighters) _InterlockedIncrement(&fighters->refCount);
         path->restrictions.avoidNodeArray = fighters;

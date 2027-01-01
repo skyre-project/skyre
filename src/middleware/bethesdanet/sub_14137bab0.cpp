@@ -39,40 +39,36 @@ static_assert(sizeof(Struct_14137bab0_p) == 0x130, "Struct_14137bab0_p layout");
 extern "C" void bnet_FixedVector_bnet_Messages_Message_resize(void* p, void*);  // 14137eb50
 extern "C" char DAT_143356368[];
 
-extern "C" void* sub_14137bab0() {
+extern "C" void* sub_14137bab0() throw(...) {
     Struct_14137bab0_p* p;
-    try {
-        p = (Struct_14137bab0_p*)(*(void* (**)(unsigned int))g_bnet_ModDetails_dtor_pItem)(0x32B0);
-        p->firstBegin = 0;
-        p->firstEnd = 0;
-        p->unk10 = 0;
-        p->unk18 = 0;
-        p->unk20 = 0;
-        p->firstEnd = p->firstBegin;
-        p->secondBegin = 0;
-        p->secondEnd = 0;
-        p->unk70 = 0;
-        p->unk78 = 0;
-        p->unk80 = 0;
-        p->secondEnd = p->secondBegin;
-        p->unkB0 = 0x11;
-        p->thirdBegin = 0;
-        p->thirdEnd = 0;
-        p->unkC8 = 0;
-        p->unkD0 = 0;
-        p->unkD8 = 0;
-        p->thirdEnd = p->thirdBegin;
-        p->unkE8 = 0;
-        p->unkF0 = 0;
-        p->unkF8 = 0;
-        p->unk108 = 0;
-        p->messages = 0;
-        p->unk118 = 0;
-        p->unk120 = 0;
-        p->unk128 = 0;
-        bnet_FixedVector_bnet_Messages_Message_resize(&p->messages, 0);
-    } catch (...) {
-        throw;
-    }
+    p = (Struct_14137bab0_p*)(*(void* (**)(unsigned int))g_bnet_ModDetails_dtor_pItem)(0x32B0);
+    p->firstBegin = 0;
+    p->firstEnd = 0;
+    p->unk10 = 0;
+    p->unk18 = 0;
+    p->unk20 = 0;
+    p->firstEnd = p->firstBegin;
+    p->secondBegin = 0;
+    p->secondEnd = 0;
+    p->unk70 = 0;
+    p->unk78 = 0;
+    p->unk80 = 0;
+    p->secondEnd = p->secondBegin;
+    p->unkB0 = 0x11;
+    p->thirdBegin = 0;
+    p->thirdEnd = 0;
+    p->unkC8 = 0;
+    p->unkD0 = 0;
+    p->unkD8 = 0;
+    p->thirdEnd = p->thirdBegin;
+    p->unkE8 = 0;
+    p->unkF0 = 0;
+    p->unkF8 = 0;
+    p->unk108 = 0;
+    p->messages = 0;
+    p->unk118 = 0;
+    p->unk120 = 0;
+    p->unk128 = 0;
+    bnet_FixedVector_bnet_Messages_Message_resize(&p->messages, 0);
     return p;
 }

@@ -18,16 +18,12 @@ extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long siz
 extern "C" void dtor_140f1aee0(void*);
 extern "C" void* DAT_14331dbe8;
 
-extern "C" void sub_140f1a900() {
-    try {
-        Struct_140f1a900_ctx* ctx = (Struct_140f1a900_ctx*)g_GetOrCreateSingletonPool_ptr;  // src: GUESS (medium) global context object
-        if (ctx) {
-            DeleteCriticalSection((LPCRITICAL_SECTION)&ctx->lock);
-            CRT_EHVectorDestructorIterator(ctx, 0x18, 0x201, dtor_140f1aee0);
-            operator_delete_sized(ctx, 0x3100);
-        }
-        g_GetOrCreateSingletonPool_ptr = 0;
-    } catch (...) {
-        throw;
+extern "C" void sub_140f1a900() throw(...) {
+    Struct_140f1a900_ctx* ctx = (Struct_140f1a900_ctx*)g_GetOrCreateSingletonPool_ptr;  // src: GUESS (medium) global context object
+    if (ctx) {
+        DeleteCriticalSection((LPCRITICAL_SECTION)&ctx->lock);
+        CRT_EHVectorDestructorIterator(ctx, 0x18, 0x201, dtor_140f1aee0);
+        operator_delete_sized(ctx, 0x3100);
     }
+    g_GetOrCreateSingletonPool_ptr = 0;
 }

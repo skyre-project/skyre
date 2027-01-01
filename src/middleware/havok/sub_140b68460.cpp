@@ -1,7 +1,7 @@
 // name: hkpEntityCallbackUtil::fireEntityDeleted  // src: HAVOK_SDK (called from a matched function 0.833; the same declaration in the 2010.2.0-r1 x86 libraries; declared static void hkpEntityCallbackUtil::fireEntityDeleted(hkpEntity *))
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Reverse-iterates the handler list at obj+0x2b8, calling vfn+0x28 on each entry and logging TLS trace records around it.
-#include "types/Struct_140b4abb0.h"
+#include "types/hkpEntity__ExtendedListeners.h"
 #include "types/hkpEntity.h"
 #include <windows.h>
 #include <intrin.h>
@@ -56,11 +56,11 @@ extern "C" char DAT_1419c09c0[];
 extern "C" char DAT_1419f56c8[];
 
 extern "C" void sub_140b68460(hkpEntity* self) {
-    Struct_140b4abb0* extendedListeners = (Struct_140b4abb0*)self->extendedListeners;
+    hkpEntity__ExtendedListeners* extendedListeners = (hkpEntity__ExtendedListeners*)self->extendedListeners;
     if (extendedListeners) {
-        int lastIndex = extendedListeners->entityListenerCount - 1;
+        int lastIndex = extendedListeners->entityListeners.size - 1;
         for (long long i = lastIndex; i >= 0; --i) {
-            if (((void**)extendedListeners->entityListeners)[i]) {
+            if (((void**)extendedListeners->entityListeners.data)[i]) {
                 Struct_140b68460_Value* Value = (Struct_140b68460_Value*)TlsGetValue(hkMonitorStream_m_instance);
                 Struct_140b68460_v6* unk08 = (Struct_140b68460_v6*)Value->timerCursor;
                 if ((unsigned long long)unk08 < Value->timerEnd) {
@@ -69,7 +69,7 @@ extern "C" void sub_140b68460(hkpEntity* self) {
                     unk08->timeStamp = timeStamp;
                     Value->timerCursor = (unsigned long long)&unk08->unk10;
                 }
-                char* listener = (char*)((void**)extendedListeners->entityListeners)[i];
+                char* listener = (char*)((void**)extendedListeners->entityListeners.data)[i];
                 (*(void (**)(void*, void*, void*))(*(char**)listener + 0x28))(listener, self, Value);
                 Struct_140b68460_v9* monitorStream = (Struct_140b68460_v9*)TlsGetValue(hkMonitorStream_m_instance);
                 Struct_140b68460_v10* timerCommand = (Struct_140b68460_v10*)monitorStream->timerCommand;

@@ -2,7 +2,7 @@
 // Layout: types/BSAudioManager.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with BSAudioManager.cpp.
 #include "mem_context.h"
-#include "types/Struct_140ccdc90.h"
+#include "types/BSSoundMessage.h"
 #include "types/BSGameSound.h"
 #include "types/BSAudioManager.h"
 #include "types/NiAVObject.h"
@@ -157,11 +157,11 @@ void BSAudioManager::ComposeMessage(int kind /* src: GUESS (medium) */, int valu
     node[0] = kind;
     node[1] = valueA;
     node[2] = valueB;
-    ((Struct_140ccdc90*)node)->payload = payload;  // src: GUESS (confidence: low) (read off the code: member Struct_140ccdc90)
-    ((Struct_140ccdc90*)node)->sharedPayload = *payloadRef;
+    ((BSSoundMessage*)node)->payload = payload;  // src: GUESS (confidence: low) (read off the code: member BSSoundMessage)
+    ((BSSoundMessage*)node)->sharedPayload = *payloadRef;
     NiAVObject* ref = *payloadRef;  // src: COMMONLIB (a_spData)
     if (ref) _InterlockedIncrement((volatile long*)&ref->_refCount);
-    ((Struct_140ccdc90*)node)->sharedPayload = ref;
+    ((BSSoundMessage*)node)->sharedPayload = ref;
     node[0xc] = 0;
     node[0xd] = 0;
     node[0xe] = 0;

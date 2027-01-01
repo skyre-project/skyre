@@ -1,7 +1,7 @@
 // BSResource___A0x5f811faa__LooseFileStreamBase: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSResource___A0x5f811faa__LooseFileStreamBase.h
 #include "types/BSResource___A0x5f811faa__LooseFileStreamBase.h"
-#include "types/Struct_140ec01e0.h"
+#include "types/BSSystemFile.h"
 
 namespace {
 // Struct_140ed5610_this: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -33,7 +33,7 @@ void BSResource___A0x5f811faa__LooseFileStreamBase::Destruct_140ed5610() {
     *(void**)this = vtbl_141a45298;
     {
         Tmp emptyRec;  // src: GUESS (low) (temporary destroyed at scope end)
-        Struct_140ec01e0* newHandle = (Struct_140ec01e0*)BSSystemFile_ctor_c0190(&emptyRec);  // src: GUESS (low) (returned record moved into +0x20)
+        BSSystemFile* newHandle = (BSSystemFile*)BSSystemFile_ctor_c0190(&emptyRec);  // src: GUESS (low) (returned record moved into +0x20)
         BSSystemFile_assign(((Struct_140ed5610_this*)this)->file, newHandle);
     }
     BSSystemFile_dtor(((Struct_140ed5610_this*)this)->file);

@@ -7,7 +7,7 @@
 #include "types/Actor.h"
 #include "types/TESForm.h"
 #include <stdint.h>
-#include "types/Struct_1406de5c0.h"
+#include "types/ActorEquipManager.h"
 #include "global_names.h"  // global names
 struct BaseExtraList;
 
@@ -15,7 +15,7 @@ extern "C" BaseExtraList* InventoryEntryData_GetWornExtra(void* s, char flag);  
 extern "C" unsigned int InventoryEntryData_GetCountDelta(void* a);  // 140228e80
 extern "C" void BGSEquipSlot_GetLeftHandSlot();  // 14038fa30
 extern "C" void BGSEquipSlot_GetRightHandSlot();  // 14038fa40
-extern "C" unsigned long long ActorEquipManager_UnequipObject(Struct_1406de5c0* self, Actor* actor, long long item, BaseExtraList* list, unsigned count, long long handSlot, unsigned char queue, unsigned char force, unsigned char silent, unsigned char applyNow, long long slotToReplace);  // 1406dcb00
+extern "C" unsigned long long ActorEquipManager_UnequipObject(ActorEquipManager* self, Actor* actor, long long item, BaseExtraList* list, unsigned count, long long handSlot, unsigned char queue, unsigned char force, unsigned char silent, unsigned char applyNow, long long slotToReplace);  // 1406dcb00
 
 extern "C" void* DAT_1431a42f8;
 
@@ -34,7 +34,7 @@ __forceinline long long call_38fa40() {
 extern "C" uint64_t sub_1406df960(_A0x2e88eb60__nequipAllVisitor* self /* src: GUESS (low) */, InventoryEntryData* entry /* src: GUESS (low) */) {
     Actor* actor = (Actor*)self->actor;  // src: GUESS (low)
     InventoryEntryData* entryChars = entry;  // src: GUESS (low)
-    Struct_1406de5c0* ctx = (Struct_1406de5c0*)ActorEquipManager_pInstance;  // src: GUESS (low)
+    ActorEquipManager* ctx = (ActorEquipManager*)ActorEquipManager_pInstance;  // src: GUESS (low)
     if (!actor || !entry)
         return 1;
 

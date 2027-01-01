@@ -55,8 +55,8 @@ struct PatrolActorPackageData : public ActorPackageData {
     unsigned char _pad_3C[0x4];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void* Construct();                       // sub_1407bc0f0
-    SKD_METHOD void Destruct();                         // sub_1407bc160
+    __declspec(noinline) void* Construct();                       // sub_1407bc0f0
+    __declspec(noinline) void Destruct();                         // sub_1407bc160
     SKD_METHOD unsigned char Init(TESObjectREFR* refr /* src: GUESS (medium) */, int* srcValue /* src: GUESS (low) */, unsigned char mode /* src: GUESS (low) */, char runRoute /* src: GUESS (medium) */, unsigned char flag /* src: GUESS (low) */); // sub_1407bc200
     SKD_METHOD unsigned char SetNextReferenceForPatrol(char forward /* src: GUESS (medium) */, char doRefCheck /* src: GUESS (low) */); // sub_1407bc2c0
     SKD_METHOD uint32_t* GetCurrentReference(uint32_t* out /* src: GUESS (medium) */);   // sub_1407bc520
@@ -67,7 +67,7 @@ struct PatrolActorPackageData : public ActorPackageData {
     SKD_METHOD void StartAtNearestPoint(float* pos /* src: GUESS (medium) */, bool pingPong /* src: GUESS (low) */, bool force /* src: GUESS (low) */);    // sub_1407bcf70
     SKD_METHOD PatrolActorPackageData* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) bit 0 requests free of 0x40 bytes */);        // sub_1407bd2b0
     SKD_METHOD bool BuildReferenceArray(unsigned* handle /* src: GUESS (medium) */, bool recordIndex /* src: GUESS (low) */); // sub_1407bcbc0
-    SKD_METHOD int ClearReservedPatrolRef();            // sub_1407bcda0
+    __declspec(noinline) int ClearReservedPatrolRef();            // sub_1407bcda0
     SKD_METHOD bool QHasPatrolPoints();                 // sub_1407bc510
     static __declspec(noinline) unsigned* GetInitialReferenceForSetup(unsigned* out /* src: GUESS (high) */, TESObjectREFR* apActor /* name src: FO4_PDB */, TESPackage* apPack /* name src: FO4_PDB */); // sub_1407bcb10
 };

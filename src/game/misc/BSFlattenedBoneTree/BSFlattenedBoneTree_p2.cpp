@@ -622,48 +622,40 @@ unsigned long long BSFlattenedBoneTree::UpdateBoneArray() {
 // sub_140ef5480: if (self->+8) { sub_140ce11f0(self); self->+0x18 = 0; } sub_140ce0ca0(self+0x18);
 void BSFlattenedBoneTree::Reset() {
     SKD_FN(140ef5480);
-    try {
-        // +0x08 is tested as a pointer-sized value (spans _refCount and _pad0C); the +0x18 slot (controllers) is cleared as 32 bits
-        if (*(void**)&this->_refCount) {
-            BSScrapArrayAllocator_Deallocate(this);
-            *(unsigned*)&this->controllers = 0;
-        }
-        BSTArrayBase_dtor_e0ca0((char*)&this->controllers);
-    } catch (...) {
-        throw;
+    // +0x08 is tested as a pointer-sized value (spans _refCount and _pad0C); the +0x18 slot (controllers) is cleared as 32 bits
+    if (*(void**)&this->_refCount) {
+        BSScrapArrayAllocator_Deallocate(this);
+        *(unsigned*)&this->controllers = 0;
     }
+    BSTArrayBase_dtor_e0ca0((char*)&this->controllers);
 }
 
 // sub_140ef54c0  name: BSFlattenedBoneTree::ReleaseEntries  // src: GUESS (confidence: medium) (loops over 0x18-byte entries releasing string keys, frees the array via MemoryManager::Deallocate, t)
 // sub_140ef54c0: release each 0x18-byte entry of a1->[0x20] (count a1->[4]), then free the array and reset a1 fields.
 void BSFlattenedBoneTree::ReleaseEntries() {
     SKD_FN(140ef54c0);
-    try {
-        Struct_140ef54c0_entries* entries = (Struct_140ef54c0_entries*)this->extra;  // src: GUESS (medium) (array base from this->extra)
-        if (entries) {
-            int remaining = ((Struct_140ef54c0_this*)this)->count;  // src: GUESS (high) (loop counter, decremented per entry)
-            if (remaining) {
-                do {
-                    --remaining;
-                    if (entries->unk10) {
-                        ((void (*)(void*, void*))EmptyFunction_f5710)(entries, (char*)((Struct_140ef54c0_entries_2*)entries)->unk08);
-                        entries->unk10 = 0;
-                        BSFixedString_Release((clib::BSFixedString*)entries);  // retail 0x140ef550f: rcx = rbx = the entry (key string at +0)
-                    }
-                    ++entries;
-                } while (remaining);
-                entries = (Struct_140ef54c0_entries*)this->extra;
-            }
-            MemoryManager::Instance().Deallocate((char*)entries, false);
-            *(unsigned long long*)&((Struct_140ef54c0_this*)this)->count = 0;
-            this->extra = 0;
-            *(uint32_t*)&this->unk0C = 0;
-        } else {
-            *(unsigned long long*)&((Struct_140ef54c0_this*)this)->count = 0;
-            *(uint32_t*)&this->unk0C = 0;
+    Struct_140ef54c0_entries* entries = (Struct_140ef54c0_entries*)this->extra;  // src: GUESS (medium) (array base from this->extra)
+    if (entries) {
+        int remaining = ((Struct_140ef54c0_this*)this)->count;  // src: GUESS (high) (loop counter, decremented per entry)
+        if (remaining) {
+            do {
+                --remaining;
+                if (entries->unk10) {
+                    ((void (*)(void*, void*))EmptyFunction_f5710)(entries, (char*)((Struct_140ef54c0_entries_2*)entries)->unk08);
+                    entries->unk10 = 0;
+                    BSFixedString_Release((clib::BSFixedString*)entries);  // retail 0x140ef550f: rcx = rbx = the entry (key string at +0)
+                }
+                ++entries;
+            } while (remaining);
+            entries = (Struct_140ef54c0_entries*)this->extra;
         }
-    } catch (...) {
-        throw;
+        MemoryManager::Instance().Deallocate((char*)entries, false);
+        *(unsigned long long*)&((Struct_140ef54c0_this*)this)->count = 0;
+        this->extra = 0;
+        *(uint32_t*)&this->unk0C = 0;
+    } else {
+        *(unsigned long long*)&((Struct_140ef54c0_this*)this)->count = 0;
+        *(uint32_t*)&this->unk0C = 0;
     }
 }
 
@@ -672,22 +664,18 @@ void BSFlattenedBoneTree::ReleaseEntries() {
 void* BSFlattenedBoneTree::DeletingDtor_140ef5580(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140ef5580);
     Struct_140ef5580_base* base = (Struct_140ef5580_base*)this;  // src: GUESS (medium) object start, element count stored 8 bytes before
-    try {
-        if (flags & 2) {
-            // array case: count cookie lives at base - 8
-            CRT_EHVectorDestructorIterator(base, 0x80, *(unsigned long long*)((char*)base - 8), sub_140ef5070);  // src: GUESS (low)
-            if (flags & 1)
-                operator_delete_array_sized((char*)base - 8, (*(unsigned long long*)((char*)base - 8) << 7) + 8);
-            return (char*)base - 8;
-        } else {
-            // single case: destroy the member at +0x78 only
-            BSFixedString_Release((clib::BSFixedString*)&base->boneName);
-            if (flags & 1)
-                operator_delete_sized(base, 0x80);
-            return base;  // src: GUESS (low)
-        }
-    } catch (...) {
-        throw;
+    if (flags & 2) {
+        // array case: count cookie lives at base - 8
+        CRT_EHVectorDestructorIterator(base, 0x80, *(unsigned long long*)((char*)base - 8), sub_140ef5070);  // src: GUESS (low)
+        if (flags & 1)
+            operator_delete_array_sized((char*)base - 8, (*(unsigned long long*)((char*)base - 8) << 7) + 8);
+        return (char*)base - 8;
+    } else {
+        // single case: destroy the member at +0x78 only
+        BSFixedString_Release((clib::BSFixedString*)&base->boneName);
+        if (flags & 1)
+            operator_delete_sized(base, 0x80);
+        return base;  // src: GUESS (low)
     }
 }
 

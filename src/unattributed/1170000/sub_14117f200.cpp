@@ -16,15 +16,11 @@ struct Opaque_14117f200_ptr;
 
 
 extern "C" void sub_14117f200(Struct_14117f200_slot* slot /* src: GUESS (medium) */) noexcept {
-    try {
-        Opaque_14117f200_ptr* ptr = (Opaque_14117f200_ptr*)slot->buffer;  // src: GUESS (high)
-        if (ptr) {
-            // Lazily run the MemoryManager once-initialiser (state 2 means done).
-            // MemoryManager::Deallocate(mm, ptr, false)
-            MemoryManager::Instance().Deallocate(ptr, false);
-            slot->buffer = nullptr;
-        }
-    } catch (...) {
-        throw;
+    Opaque_14117f200_ptr* ptr = (Opaque_14117f200_ptr*)slot->buffer;  // src: GUESS (high)
+    if (ptr) {
+        // Lazily run the MemoryManager once-initialiser (state 2 means done).
+        // MemoryManager::Deallocate(mm, ptr, false)
+        MemoryManager::Instance().Deallocate(ptr, false);
+        slot->buffer = nullptr;
     }
 }

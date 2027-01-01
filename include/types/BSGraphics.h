@@ -14,7 +14,7 @@ struct Struct_1415312d0;  // classhdr: method type
 struct BSGraphicsMappedResource;  // classhdr: method type
 struct Struct_14100f6e0;  // classhdr: method type
 struct RenderViewState;  // classhdr: method type
-struct Struct_14101e4e0;  // classhdr: method type
+struct TemporalAAPass;
 struct BSSpinLockState;  // classhdr: method type
 struct BSGraphics {
     static SKD_METHOD void* CreateInputLayout(uint64_t desc /* src: GUESS (medium) */); // sub_141011750
@@ -49,7 +49,7 @@ struct BSGraphics {
     static SKD_METHOD void RefreshCameraViewport();     // sub_141537950
     static SKD_METHOD int ExecuteImagespacePass(void* effect__p, int lastFrameTarget, int target); // sub_14153df60
     static SKD_METHOD void DispatchVolumetricLightingCompute(void* ppTarget__p, Struct_14100f6e0* ctx /* src: GUESS (low) */, unsigned int sizeX /* src: GUESS (low) */, unsigned int sizeY /* src: GUESS (low) */, unsigned int sizeZ /* src: GUESS (low) */); // sub_1415416a0
-    static SKD_METHOD RenderViewState* ComputeJitterConstants(Struct_14101e4e0* self /* src: GUESS (low) */, void* out__p, int mode /* src: GUESS (medium) */, float jitterX /* src: GUESS (medium) */, float jitterY /* src: GUESS (medium) */); // sub_1415455c0
+    static SKD_METHOD RenderViewState* ComputeJitterConstants(TemporalAAPass* self /* src: GUESS (low) */, void* out__p, int mode /* src: GUESS (medium) */, float jitterX /* src: GUESS (medium) */, float jitterY /* src: GUESS (medium) */); // sub_1415455c0
     static SKD_METHOD BSSpinLockState* GetThreadRenderContext(); // sub_141555990
     static SKD_METHOD unsigned long long VolumetricLightingUpdateConstants(Struct_1415312d0* settings /* src: GUESS (high) */, NiCamera* camera /* src: GUESS (high) */); // sub_141531b30
     static SKD_METHOD int RenderImageSpaceEffect(void* blend__p, int source, unsigned int target); // sub_1415466e0

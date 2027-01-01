@@ -40,7 +40,7 @@ struct TESWindListener : public bhkWindListener {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD TESWindListener* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_1402d3a00
-    SKD_METHOD float GetRandom(float halfRange /* src: GUESS (medium) */);               // sub_140409b80
+    __declspec(noinline) float GetRandom(float halfRange /* src: GUESS (medium) */);               // sub_140409b80
 };
 
 static_assert(sizeof(TESWindListener) == 0x18, "TESWindListener layout");

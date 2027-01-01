@@ -1,12 +1,9 @@
 // name: FixedString_ZPrePassAccumReg_Init  // src: EXE (constructs the BSFixedString at 143203398 from "ZPrePassAccumReg")
-// sub_14008b780 -- static-initializer thunk; run the global's init helper, then register its atexit dtor.
-// 2-arg init(&g, "string literal") + atexit(dtor), tail-jumped to atexit. Template family
-// (tricks.md #1). No -2 EH frame, no TLS tag.
-extern "C" void BSFixedString_ctor_b0f90(void* obj, const void* desc);  // 140eb0f90
-extern "C" void dtor_14178e900(void);
-extern "C" char DAT_143203398[];
+#include "static_object.h"
 
-extern "C" void sub_14008b780(void) {
-  BSFixedString_ctor_b0f90(DAT_143203398, "ZPrePassAccumReg");
-  atexit((void (*)(void))dtor_14178e900);
+extern "C" char DAT_143203398[];
+extern "C" void sub_14178e900();
+
+extern "C" void sub_14008b780() {
+    static_object::String(DAT_143203398, "ZPrePassAccumReg", sub_14178e900);
 }

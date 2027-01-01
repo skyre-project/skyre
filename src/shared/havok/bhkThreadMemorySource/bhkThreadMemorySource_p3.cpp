@@ -1019,18 +1019,14 @@ unsigned long long* bhkThreadMemorySource::BaseBlockAllocate(size_t numBytes /* 
 void* bhkThreadMemorySource::BaseAllocate(size_t numBytes /* src: GUESS (medium) */, void* extraArg /* src: GUESS (low) */) {
     SKD_FN(1410e37d0);
     CRITICAL_SECTION* cs = (CRITICAL_SECTION*)&this->lock;  // lock is at +0x10 (src: GUESS (low))
-    try {
-        EnterCriticalSection(cs);
-        void* result = this->BaseBlockAllocate((numBytes + 0xF) & ~0xFULL, (unsigned int*)extraArg);  // src: GUESS (medium)
-        void* retval = result;  // src: GUESS (medium)
-        if (cs) {
-            LeaveCriticalSection(cs);
-            return retval;  // src: GUESS (low)
-        }
-        return result;
-    } catch (...) {
-        throw;
+    EnterCriticalSection(cs);
+    void* result = this->BaseBlockAllocate((numBytes + 0xF) & ~0xFULL, (unsigned int*)extraArg);  // src: GUESS (medium)
+    void* retval = result;  // src: GUESS (medium)
+    if (cs) {
+        LeaveCriticalSection(cs);
+        return retval;  // src: GUESS (low)
     }
+    return result;
 }
 
 // sub_1410e3850  name: bhkThreadMemorySource::BaseNonRowBlockFree  // src: FO4_PDB (bhkThreadMemorySource::BaseNonRowBlockFree, callgraph sim 0.93)

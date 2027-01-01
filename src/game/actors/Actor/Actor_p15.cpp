@@ -2,6 +2,7 @@
 // Layout: types/Actor.h
 // Part 15: methods whose helper headers / declarations cannot share a translation unit with Actor.cpp.
 #include "mem_context.h"
+struct BipedAnim;
 #include "types/MagicTarget.h"
 #include "types/ActorValueOwner.h"
 #include "types/RefrInteraction.h"
@@ -25,7 +26,6 @@
 #include "types/_enums.h"
 #include "types/TESForm.h"
 #include "field_vcall_ref_lock_dyn_cast.h"
-#include "types/Struct_1401bb0c0.h"
 #include "havok_object.h"
 #include "ref_handle.h"
 #include "ref_release.h"
@@ -57,7 +57,6 @@
 #include "types/EffectSetting.h"
 #include "types/ShadowSceneNode.h"
 #include "types/ActiveEffect.h"
-#include "types/Struct_1401944d0.h"
 #include "types/TESActionData.h"
 #include "types/Struct_140ebb1b0.h"
 #include "types/BSScript__IVirtualMachine.h"
@@ -136,7 +135,7 @@ extern "C" void* GetSharedRandomGenerator();  // 1401ea850
 extern "C" unsigned BSRandom_UnsignedInt(void*, int);  // 140ce44e0
 extern "C" float MagicFormulas_CalcDiseaseTransferChance(int);  // 140422080
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
-extern "C" void SendHUDMessage_ShowHUDMessage(const char* text, Struct_1401bb0c0* ctx, bool dedupe);  // 140991a30
+extern "C" void SendHUDMessage_ShowHUDMessage(const char* text, const char* ctx, bool dedupe);  // 140991a30
 extern "C" void* ContractedDisease_QEventSource();  // 1406d1660
 extern "C" void BSTEventSource_ContractedDisease_Event_Notify(void*, void*);  // 1406d0eb0
 extern "C" float sub_140727e50(AIProcess* p);
@@ -1894,8 +1893,8 @@ void Actor::PostReanimate() {
     if (this->currentProcess && AIProcess_GetReanimateCaster((long long)this->currentProcess)) {
         Actor_SetReanimated(this, true);
         this->actorState2.weaponState &= ~0x10u;
-        Struct_1401944d0* bipedHolder = (Struct_1401944d0*)this->GetBiped2();  // src: GUESS (low)
-        volatile long* refCount = (volatile long*)bipedHolder->biped;  // src: GUESS (medium)
+        BipedAnim** bipedHolder = (BipedAnim**)this->GetBiped2();  // src: GUESS (low)
+        volatile long* refCount = (volatile long*)*bipedHolder;  // src: GUESS (medium)
         volatile long* refCountCopy = refCount;  // src: GUESS (medium)
         if (refCount) {
             _InterlockedIncrement(refCount);

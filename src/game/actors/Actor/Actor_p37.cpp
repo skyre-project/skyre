@@ -16,7 +16,7 @@
 #include "types/NiRefObject.h"
 #include "types/TESNPC.h"
 #include <intrin.h>
-#include "types/Struct_1404a5840.h"
+#include "types/PackageTarget.h"
 #include "types/MovementControllerNPC.h"
 #include "types/ActorMover.h"
 #include "types/TESObjectCELL.h"
@@ -107,7 +107,7 @@ extern "C" void PackageTarget_SetTargReferenceHandle(char* a, char* b);  // 1404
 extern "C" void PackageTarget_SetTargValue(char* a, unsigned int b);  // 1404a5cf0
 extern "C" void AIProcess_SetCurrentPackage(char* self, void* a, Actor* b);  // 1406e9970
 extern "C" void GuardActorPackageData_SetWarnedActor(char* self, unsigned* id);  // 1407bbf00
-extern "C" void GuardActorPackageData_SetSuspiciousOf(char* self, Struct_1404a5840* src);  // 1407bbf70
+extern "C" void GuardActorPackageData_SetSuspiciousOf(char* self, PackageTarget* src);  // 1407bbf70
 namespace {
 
 struct RefGuard {
@@ -287,7 +287,7 @@ void Actor::InitiateSummonCreatureDefendPackage(TESForm* form /* src: GUESS (hig
 
 // sub_1406804d0  name: Actor::InitiateImmediateWarningGuardPackage  // src: FO4_PDB (order: between 14067fd10 and 140680b40; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 1096, here 996)
 // sub_1406804d0: setups or updates actor package / combat target procedure (type 0xE / 0x12)
-void Actor::InitiateImmediateWarningGuardPackage(unsigned* formId /* src: GUESS (medium) */, IAIWorldLocation* target /* src: GUESS (low) */, unsigned* handle /* src: GUESS (medium) */, float posX /* src: GUESS (low) */, float posY /* src: GUESS (low) */, float posZ /* src: GUESS (low) */, Struct_1404a5840* extra /* src: GUESS (low) */) {
+void Actor::InitiateImmediateWarningGuardPackage(unsigned* formId /* src: GUESS (medium) */, IAIWorldLocation* target /* src: GUESS (low) */, unsigned* handle /* src: GUESS (medium) */, float posX /* src: GUESS (low) */, float posY /* src: GUESS (low) */, float posZ /* src: GUESS (low) */, PackageTarget* extra /* src: GUESS (low) */) {
     SKD_FN(1406804d0);
     AutoMemContext tagScope(MC_AI_HIGH);
 
@@ -330,7 +330,7 @@ void Actor::InitiateImmediateWarningGuardPackage(unsigned* formId /* src: GUESS 
         }
 
         Obj45 obj45;  // src: GUESS (low)
-        package->SetPackageTarget((Struct_1404a5840*)obj45.data);
+        package->SetPackageTarget((PackageTarget*)obj45.data);
         package->procedureType = 0x27;
         PackageTarget_SetTargType((unsigned char*)obj45.data, 0);
         unsigned handleCopy = handleVal;  // src: GUESS (low)
@@ -428,7 +428,7 @@ void Actor::InitiateBumpReactionPackage(TESObjectREFR* bumpTarget /* src: GUESS 
     newPackage->SetPackageLocation((PackageLocation*)scratch18.data);
 
     Obj19 scratch19;  // src: GUESS (low) (ctor/dtor pair around sub_1404982d0)
-    newPackage->SetPackageTarget((Struct_1404a5840*)scratch19.data);
+    newPackage->SetPackageTarget((PackageTarget*)scratch19.data);
 
     PackageTarget_SetTargType((unsigned char*)(*(void**)&newPackage->packTarg), 0);
     PackageTarget_SetTargReference((char*)newPackage->packTarg, bumpTarget);

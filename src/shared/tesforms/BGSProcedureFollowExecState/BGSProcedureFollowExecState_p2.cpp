@@ -14,7 +14,7 @@
 #include "polymorphic_object.h"
 #include "types/BSPathingRequest.h"
 #include "types/BGSStoryTeller.h"
-#include "types/Struct_14045c070.h"
+#include "types/BGSProcessContext.h"
 #include "types/AIProcess.h"
 #include "types/BGSProcedureFollowExecState.h"
 #include "types/Actor.h"
@@ -30,7 +30,6 @@
 #include "types/TESForm.h"
 #include "skd_ints.h"
 #include "global_names.h"  // global names
-#include "types/Struct_14046f7f0.h"
 #include "types/_nested.h"
 
 namespace {
@@ -279,7 +278,7 @@ extern "C" char DAT_1418cc488[];
 
 // sub_14046fbc0  name: BGSProcedureFollowExecState::Process  // src: FO4_PDB (BGSProcedureFollowExecState::Process, tufill sim 0.94)
 // sub_14046fbc0: dispatch on sub_1406af250 result; updates float timer at +0x48 on the == 1 path
-void BGSProcedureFollowExecState::Process(Struct_14045c070* actorHolder /* src: GUESS (low) */, unsigned char mode /* src: GUESS (low) */) {
+void BGSProcedureFollowExecState::Process(BGSProcessContext* actorHolder /* src: GUESS (low) */, unsigned char mode /* src: GUESS (low) */) {
     SKD_FN(14046fbc0);
     Actor* actor = (Actor*)(*(char**)actorHolder->params);  // src: GUESS (medium) (cast of holder's first slot)
     AIProcess* process = actor->currentProcess;  // src: GUESS (medium) (AIProcess held by actor)
@@ -925,19 +924,19 @@ static_assert(sizeof(Struct_14046f7f0_p) == 0x41, "Struct_14046f7f0_p layout");
 
 // sub_14046f7f0  name: BGSProcedureFollowExecState::BGSProcedureFollowExecState  // src: GUESS (confidence: high) (Sets vtable 0x1418cc488 and zero-inits fields; the header comment names it as the ctor)
 // sub_14046f7f0: ctor for BGSProcedureFollowExecState (vtable 0x1418cc488).
-Struct_14046f7f0* BGSProcedureFollowExecState::Construct_14046f7f0() {
+BGSProcedureFollowExecState* BGSProcedureFollowExecState::Construct_14046f7f0() {
     SKD_FN(14046f7f0);
-    Struct_14046f7f0* self = (Struct_14046f7f0*)this;
+    BGSProcedureFollowExecState* self = (BGSProcedureFollowExecState*)this;
     char* p = (char*)self;
     ((void**)self)[0] = BGSProcedureFollowExecState_vftable;
-    self->unk08 = 0;
-    *(void**)&self->unk10 = 0;
-    *(void**)&self->unk18 = 0;
-    *(void**)&self->unk20 = 0;
-    *(void**)&self->unk28 = 0;
-    self->unk30 = 0;
+    self->targetHandle = 0;
+    *(void**)&(*(int64_t*)&self->endWhenFollowerAtLocation) = 0;
+    *(void**)&(*(int64_t*)&self->endWhenLeaderAtLocation) = 0;
+    *(void**)&(*(int64_t*)&self->endWhenLeaderLeavesLocation) = 0;
+    *(void**)&(*(int64_t*)&self->request) = 0;
+    (*(uint32_t*)&self->pursueTimer) = 0;
     ((Struct_14046f7f0_p*)p)->unk40 = 0;
-    self->unk34 = 0x43000000;
-    self->unk38 = 0x43800000ull;
+    (*(uint32_t*)&self->followRadiusMin) = 0x43000000;
+    (*(uint64_t*)&self->followRadiusMax) = 0x43800000ull;
     return self;
 }

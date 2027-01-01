@@ -11,21 +11,17 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 // HUDObject-style teardown: reset vptr, release flagged +0x10 handle, virtual-call +0x228 on +8.
 long long HUDObject::Teardown() {
     SKD_FN(14093ba60);
-    try {
-        *(void**)this = HUDObject_vftable;
-        s64 flagBits = this->root.type >> 6;  // src: GUESS (low)
-        if (this->root.type & 0x40) {
-            // flagged handle at +0x10 is released through the ObjectRelease helper
-            GFxValue_ObjectInterface_ObjectRelease(this->root.objectInterface, &this->root, (int*)this->root.value);
-            this->root.objectInterface = 0;
-        }
-        void* handle = this->view;  // src: GUESS (medium)
-        if (handle)
-            return (*(long long (**)(void*))(*(char**)handle + 0x228))(handle);
-        return flagBits;  // src: GUESS (low)
-    } catch (...) {
-        throw;
+    *(void**)this = HUDObject_vftable;
+    s64 flagBits = this->root.type >> 6;  // src: GUESS (low)
+    if (this->root.type & 0x40) {
+        // flagged handle at +0x10 is released through the ObjectRelease helper
+        GFxValue_ObjectInterface_ObjectRelease(this->root.objectInterface, &this->root, (int*)this->root.value);
+        this->root.objectInterface = 0;
     }
+    void* handle = this->view;  // src: GUESS (medium)
+    if (handle)
+        return (*(long long (**)(void*))(*(char**)handle + 0x228))(handle);
+    return flagBits;  // src: GUESS (low)
 }
 
 // sub_14093c120  name: HUDObject::~HUDObject  // src: COMMONLIB (vtable slot 0x0: virtual ~HUDObject())

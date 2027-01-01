@@ -4,10 +4,6 @@
 
 extern "C" void crt_NiFree(const char* a);  // 140eaca30
 
-extern "C" void sub_140f53190(s64* valuePtr /* src: GUESS (low) */) {
-    try {
-        crt_NiFree((char*)(*valuePtr));
-    } catch (...) {
-        throw;
-    }
+extern "C" void sub_140f53190(s64* valuePtr /* src: GUESS (low) */) throw(...) {
+    crt_NiFree((char*)(*valuePtr));
 }

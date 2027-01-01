@@ -407,15 +407,11 @@ __forceinline void EnsureSingletonInit() {
 // sub_14092a530: DialogueMenu-style ctor; sets vptrs, runs two member inits, tail-calls base ctor.
 void DialogueMenu::Construct_14092a530() {
     SKD_FN(14092a530);
-    try {
-        (*(void**)this) = DialogueMenu_vftable;
-        (*(void**)((char*)(this) + 0x30)) = DialogueMenu_vftable_BSTEventSink;
-        ::BSTEventSource_MenuOpenCloseEvent_UnregisterSink(UI_pInstance + 8, &(*(void**)((char*)(this) + 0x30)));
-        BSTArray_BSString_dtor((char*)&this->lastTopicTexts);
-        (*(void**)((char*)(this) + 0x30)) = BSTEventSink_MenuOpenCloseEvent_vftable;
-    } catch (...) {
-        throw;
-    }
+    (*(void**)this) = DialogueMenu_vftable;
+    (*(void**)((char*)(this) + 0x30)) = DialogueMenu_vftable_BSTEventSink;
+    ::BSTEventSource_MenuOpenCloseEvent_UnregisterSink(UI_pInstance + 8, &(*(void**)((char*)(this) + 0x30)));
+    BSTArray_BSString_dtor((char*)&this->lastTopicTexts);
+    (*(void**)((char*)(this) + 0x30)) = BSTEventSink_MenuOpenCloseEvent_vftable;
     return this->IMenu::Destruct();
 }
 

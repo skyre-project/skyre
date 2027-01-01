@@ -9,11 +9,7 @@ extern "C" unsigned long DAT_14325a844;
 
 extern "C" void sub_14107ae00(Opaque_14107ae00_payload* payload /* src: GUESS (low) */) noexcept {
     if (payload) {
-        try {
-            char* tlsSink = *(char**)((char*)TlsGetValue(hkMemoryRouter_s_memoryRouter) + 0x58);  // src: GUESS (low)
-            (*(void (**)(void*, void*, int))(*(char**)tlsSink + 0x10))(tlsSink, payload, 0x30);
-        } catch (...) {
-            throw;
-        }
+        char* tlsSink = *(char**)((char*)TlsGetValue(hkMemoryRouter_s_memoryRouter) + 0x58);  // src: GUESS (low)
+        (*(void (**)(void*, void*, int))(*(char**)tlsSink + 0x10))(tlsSink, payload, 0x30);
     }
 }

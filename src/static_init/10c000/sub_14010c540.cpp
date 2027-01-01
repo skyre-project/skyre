@@ -8,11 +8,7 @@
 extern "C" void sub_14010c540(void** pointerSlot /* src: GUESS (medium) */) noexcept {
   void* v = *pointerSlot;
   if (v) {
-    try {
       MemoryManager::Instance().Deallocate(v, false);
-    } catch (...) {
-      throw;
-    }
     *pointerSlot = 0;
   }
 }

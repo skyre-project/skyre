@@ -1,5 +1,5 @@
 // name: QuickSortEntries  // src: GUESS (confidence: medium) (recursive partition sort on 32-byte records keyed by float at +0x18, flag at +0x1C)
-#include "types/Struct_1409843b0.h"
+#include "types/SubtitleManager.h"
 
 namespace {
 // Struct_140984aa0_base: the fields this code uses; src: SHAPE (4 accesses, class not known)
@@ -32,10 +32,10 @@ struct Struct_140984aa0_cur {
 static_assert(sizeof(Struct_140984aa0_cur) == 0x20, "Struct_140984aa0_cur layout");
 }
 extern "C" void MemSwapViaTemp(void* a, void* b, void* c, unsigned int n);  // 140ce0f40
-extern "C" long long sub_140984aa0(Struct_140984aa0_list* list /* src: GUESS (medium) */, Struct_1409843b0* unusedCtx /* src: GUESS (low) */, unsigned first /* src: GUESS (medium) */, unsigned last /* src: GUESS (medium) */);
+extern "C" long long sub_140984aa0(Struct_140984aa0_list* list /* src: GUESS (medium) */, SubtitleManager* unusedCtx /* src: GUESS (low) */, unsigned first /* src: GUESS (medium) */, unsigned last /* src: GUESS (medium) */);
 
 // Recursive quicksort over 32-byte records: float key at +0x18, flag byte at +0x1C.
-extern "C" long long sub_140984aa0(Struct_140984aa0_list* list /* src: GUESS (low) */, Struct_1409843b0* unusedCtx /* src: GUESS (low) */, unsigned first /* src: GUESS (low) */, unsigned last /* src: GUESS (low) */) {
+extern "C" long long sub_140984aa0(Struct_140984aa0_list* list /* src: GUESS (low) */, SubtitleManager* unusedCtx /* src: GUESS (low) */, unsigned first /* src: GUESS (low) */, unsigned last /* src: GUESS (low) */) {
     long long result = 0;
     char pivotSave[32];  // src: GUESS (medium)  // holds the pivot record during the partition swap
     char swapTmp[32];  // src: GUESS (medium)  // scratch record for MemSwapViaTemp

@@ -2,7 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140daf2a0: fills two 32-byte stack records via vtable slot +0x58, stores two doubles into a3, then tears down both records via sub_140d0be30.
 #include "types/Struct_140dad2b0.h"
-#include "types/GVClass_141a327d8.h"
+#include "types/GASPointObject.h"
 #include "types/GASEnvironment.h"
 
 namespace {
@@ -26,7 +26,7 @@ struct Val;
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" double GASValue_ToNumber(Val* v, GASEnvironment* env);  // 140d0e090
 
-extern "C" void sub_140daf2a0(GVClass_141a327d8* self, GASEnvironment* environment, double* out /* src: GUESS (medium) */) {
+extern "C" void sub_140daf2a0(GASPointObject* self, GASEnvironment* environment, double* out /* src: GUESS (medium) */) {
     char vals[2][32];  // retail: ONE array rsp+0x20 .. +0x60, destroyed back to front (+96 lea rdi,[rsp+0x60])
     Struct_140dad2b0* unk20 = (Struct_140dad2b0*)self->objectInterface;
     char* objectInterface = (char*)&self->objectInterface;

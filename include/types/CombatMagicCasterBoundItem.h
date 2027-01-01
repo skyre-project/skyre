@@ -53,7 +53,7 @@ struct CombatMagicCasterBoundItem : public CombatMagicCaster {
     SKD_METHOD unsigned int CheckStartCast_140836e00(CombatController* combatController /* src: GUESS (medium) */); // sub_140836e00
     SKD_METHOD CombatMagicCasterBoundItem* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) noexcept;       // sub_14083fd30
     static SKD_METHOD bool CheckShouldEquip(CombatController* apCombatController /* name src: FO4_PDB */, CombatInventoryItemMagicT* apMagicItem /* name src: FO4_PDB */); // sub_140836c00
-    SKD_METHOD unsigned GetObjectType_140850870();      // sub_140850870
+    __declspec(noinline) unsigned GetObjectType_140850870();      // sub_140850870
 };
 
 static_assert(sizeof(CombatMagicCasterBoundItem) == 0x20, "CombatMagicCasterBoundItem layout");

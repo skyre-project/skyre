@@ -4,7 +4,6 @@
 #include "types/CombatThreat.h"
 #include "types/TESObjectREFR.h"
 #include "types/bhkWorldObject.h"
-#include "types/Struct_140863730.h"
 #include "types/NiAVObject.h"
 #include "types/Projectile.h"
 #include "types/bhkNiCollisionObject.h"
@@ -71,9 +70,9 @@ extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(void*, voi
 // its basis vector.
 void CombatThreat::UpdateThreatDirection(Projectile* projectile /* src: GUESS (medium) */) {
     SKD_FN(140863f50);
-    Struct_140863730* self = (Struct_140863730*)this;
-    if (AITimer_fTimer - self->unk64 > fCombatThreatCacheVelocityTime) {
-        float* dir = &self->unk58;  // src: GUESS (medium)
+    CombatThreat* self = (CombatThreat*)this;
+    if (AITimer_fTimer - (*(float*)&self->cachedLinearVelocityTimer) > fCombatThreatCacheVelocityTime) {
+        float* dir = &self->cachedLinearVelocity.x;  // src: GUESS (medium)
         dir[0] = NiPoint3_ZERO;
         dir[1] = g_HighProcessData_ctor_float;
         dir[2] = g_HighProcessData_ctor_float_2;
@@ -90,8 +89,8 @@ void CombatThreat::UpdateThreatDirection(Projectile* projectile /* src: GUESS (m
         } else {
             NiAVObject* node = projectile->Get3D2();  // src: GUESS (medium)
             if (node) {
-                if ((char*)self->projectileNode != (char*)node) {
-                    self->projectileNode = node;
+                if ((char*)self->cachedNode != (char*)node) {
+                    self->cachedNode = node;
                     bhkNiCollisionObject* collisionObj = node->GetCollisionObject();  // src: GUESS (medium)
                     if (collisionObj) {
                         bhkWorldObject* worldObj = collisionObj->body;  // src: GUESS (medium)
@@ -105,11 +104,11 @@ void CombatThreat::UpdateThreatDirection(Projectile* projectile /* src: GUESS (m
                                 }
                                 entry = (Struct_140863f50_entry*)entry->next;
                             }
-                            self->rigidBody = match ? worldObj : 0;
+                            self->cachedRigidBody = match ? worldObj : 0;
                         }
                     }
                 }
-                bhkWorldObject* cachedNode = (bhkWorldObject*)self->rigidBody;  // src: GUESS (medium)
+                bhkWorldObject* cachedNode = (bhkWorldObject*)self->cachedRigidBody;  // src: GUESS (medium)
                 if (cachedNode) {
                     Struct_140863f50_cachedBasis* cachedBasis = (Struct_140863f50_cachedBasis*)cachedNode->referencedObject;  // src: GUESS (medium)
                     float* basisVec = cachedBasis ? (float*)&cachedBasis->linearVelocity : kVec4_Zero_copy2;  // src: GUESS (medium)
@@ -118,8 +117,8 @@ void CombatThreat::UpdateThreatDirection(Projectile* projectile /* src: GUESS (m
                     dir[2] = basisVec[2] * 69.991249f;
                 }
             } else {
-                self->projectileNode = 0;
-                self->rigidBody = 0;
+                self->cachedNode = 0;
+                self->cachedRigidBody = 0;
             }
         }
     }

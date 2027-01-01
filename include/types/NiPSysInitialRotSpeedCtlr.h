@@ -126,7 +126,7 @@ struct NiPSysInitialRotSpeedCtlr : public NiPSysModifierFloatCtlr {
     // flat union member was: const NiPSysInitialRotSpeedCtlr_vtbl* vtbl;   // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void** CreateClone(NiCloningProcess* context /* src: FO4_PDB */ /* src: GUESS (low) */); // sub_140fb23e0
+    __declspec(noinline) void** CreateClone(NiCloningProcess* context /* src: FO4_PDB */ /* src: GUESS (low) */); // sub_140fb23e0
     SKD_METHOD NiPSysInitialRotSpeedCtlr* Construct_140fb25c0(const char* name /* src: GUESS (low) */); // sub_140fb25c0
     SKD_METHOD NiPSysInitialRotSpeedCtlr* Construct_140fb25f0(); // sub_140fb25f0
     SKD_METHOD bool InterpTargetIsCorrectType(NiObjectNET* owner__p /* src: FO4_PDB */ /* src: GUESS (low) */);           // sub_140fb2620

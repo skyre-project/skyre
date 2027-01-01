@@ -13,7 +13,7 @@
 #include "skd.h"
 #include "types/BSIntrusiveRefCounted.h"
 
-struct Struct_140ec2310;
+struct BSStorageDefs__StreamBuffer;
 struct BSStorage;
 
 struct BSStorage_vtbl {
@@ -40,7 +40,7 @@ struct BSStorage : public BSIntrusiveRefCounted {
     bool swapBytes;                           // 0C
     bool unk0D;                               // 0D
     uint16_t unk0E;                           // 0E
-    Struct_140ec2310* streamBuffer;           // 10  UnkData*  (retail code: Struct_140ec2310)  // src: FO4_PDB +0x10 (old: unk10)
+    BSStorageDefs__StreamBuffer* streamBuffer;           // 10  UnkData*  (retail code: BSStorageDefs__StreamBuffer)  // src: FO4_PDB +0x10 (old: unk10)
     uint8_t useStreamBuffer;                  // 18  std::uint8_t  // src: FO4_PDB +0x18 (old: unk18)
     unsigned char _pad_19[0x7];
 

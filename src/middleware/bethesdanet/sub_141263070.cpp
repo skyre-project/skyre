@@ -18,20 +18,16 @@ static_assert(sizeof(Struct_141263070_p) == 0x28, "Struct_141263070_p layout");
 
 extern "C" void FixedString_Assign_OrWarn_70950(void* self, long long v);  // 141270950
 
-extern "C" void* sub_141263070(void* self, long long* textPtr /* src: GUESS (medium) */) {
+extern "C" void* sub_141263070(void* self, long long* textPtr /* src: GUESS (medium) */) throw(...) {
     Struct_141263070_p* p = (Struct_141263070_p*)self;
-    try {
-        long long v = *textPtr;
-        p->begin = 0;
-        p->end = 0;
-        p->capacityEnd = 0;
-        p->length = 0;
-        p->inlineText = 0;
-        _ReadWriteBarrier();
-        p->end = p->begin;
-        FixedString_Assign_OrWarn_70950(self, v);
-    } catch (...) {
-        throw;
-    }
+    long long v = *textPtr;
+    p->begin = 0;
+    p->end = 0;
+    p->capacityEnd = 0;
+    p->length = 0;
+    p->inlineText = 0;
+    _ReadWriteBarrier();
+    p->end = p->begin;
+    FixedString_Assign_OrWarn_70950(self, v);
     return self;
 }

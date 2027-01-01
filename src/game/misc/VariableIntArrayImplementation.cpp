@@ -39,17 +39,6 @@ struct Struct_140c62670_array {
 };
 static_assert(sizeof(Struct_140c62670_array) == 0x10, "Struct_140c62670_array layout");
 
-// Struct_140c62670_varInt: the variable int array; two storages, one inline and one on the heap; src: SHAPE (class not known)
-struct Struct_140c62670_varInt {
-    unsigned char _pad_0[0x10];
-    int storageMode;  // 10  // src: GUESS (medium) (0 = inline storage with 4-byte entries, 1 = heap storage with 8-byte entries)
-    unsigned char _pad_14[0x4];
-    Struct_140c62670_array inlineArray;  // 18
-    Struct_140c62670_array heapArray;    // 28
-    void* alloc;                         // 38  // src: GUESS (medium) (the memory allocator the storage is grown with)
-};
-static_assert(sizeof(Struct_140c62670_varInt) == 0x40, "Struct_140c62670_varInt layout");
-static_assert(sizeof(Struct_140c62670_varInt) - 0x8 == 0x38, "alloc offset");
 }
 // 140aa36f0: hkArrayUtil::_reserve  // src: LE_MAP (?_reserve@hkArrayUtil@@SAXAAVhkMemoryAllocator@@PAXHH@Z)
 namespace {
@@ -247,11 +236,11 @@ unsigned VariableIntArrayImplementation::getSize_140c60f70() {
 // growing it to at least twice its current capacity when it has to grow.
 void VariableIntArrayImplementation::reserve(int count /* src: GUESS (high) */) {
     SKD_FN(140c62670);
-    Struct_140c62670_varInt* self /* src: GUESS (high) */ = (Struct_140c62670_varInt*)this;
-    if (self->storageMode == 0) {
-        ReserveArray(self->alloc, &self->inlineArray, count, 4);
-    } else if (self->storageMode == 1) {
-        ReserveArray(self->alloc, &self->heapArray, count, 8);
+    VariableIntArrayImplementation* self /* src: GUESS (high) */ = (VariableIntArrayImplementation*)this;
+    if ((*(int*)&self->arrayType) == 0) {
+        ReserveArray(self->allocator, &(*(Struct_140c62670_array*)&self->int32ArrayData), count, 4);
+    } else if ((*(int*)&self->arrayType) == 1) {
+        ReserveArray(self->allocator, &(*(Struct_140c62670_array*)&self->int64ArrayData), count, 8);
     }
 }
 

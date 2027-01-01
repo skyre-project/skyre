@@ -84,78 +84,73 @@ extern "C" unsigned BSTArrayBase_AddUninitialized(void* sizeField, AllocFunctor*
 
 static inline const char* cstr(const BSStr* s) { return s->data ? s->data : ""; }
 
-extern "C" char* sub_14011e180(Struct_14011e180_self* self, const char* src)
-{
-    try {
-        std_string_ctor_0cbc0(self, src);
-        std_string_ctor_0cbc0((char*)&self->unk20, src + 0x20);
-        std_string_ctor_0cbc0((char*)&self->unk40, src + 0x40);
+extern "C" char* sub_14011e180(Struct_14011e180_self* self, const char* src) throw(...) {
+    std_string_ctor_0cbc0(self, src);
+    std_string_ctor_0cbc0((char*)&self->unk20, src + 0x20);
+    std_string_ctor_0cbc0((char*)&self->unk40, src + 0x40);
 
-        BSStr* s60 = (BSStr*)&self->unk60;
-        s60->data = 0;
-        s60->lencap = 0;
-        BSString_Set_0d710(s60, cstr((const BSStr*)(src + 0x60)), 0);
+    BSStr* s60 = (BSStr*)&self->unk60;
+    s60->data = 0;
+    s60->lencap = 0;
+    BSString_Set_0d710(s60, cstr((const BSStr*)(src + 0x60)), 0);
 
-        Rec_ctor_e7ac0((char*)&self->unk70, src + 0x70);
-        FLD<char>(self, 0x88) = FLD<char>((void*)src, 0x88);
-        FLD<char>(self, 0x89) = FLD<char>((void*)src, 0x89);
-        FLD<char>(self, 0x8a) = FLD<char>((void*)src, 0x8a);
-        FLD<char>(self, 0x8b) = FLD<char>((void*)src, 0x8b);
-        FLD<char>(self, 0x8c) = FLD<char>((void*)src, 0x8c);
-        FLD<unsigned long long>(self, 0x90) = FLD<unsigned long long>((void*)src, 0x90);
-        FLD<unsigned long long>(self, 0x98) = FLD<unsigned long long>((void*)src, 0x98);
-        FLD<unsigned long long>(self, 0xa0) = FLD<unsigned long long>((void*)src, 0xa0);
-        FLD<unsigned long long>(self, 0xa8) = FLD<unsigned long long>((void*)src, 0xa8);
+    Rec_ctor_e7ac0((char*)&self->unk70, src + 0x70);
+    FLD<char>(self, 0x88) = FLD<char>((void*)src, 0x88);
+    FLD<char>(self, 0x89) = FLD<char>((void*)src, 0x89);
+    FLD<char>(self, 0x8a) = FLD<char>((void*)src, 0x8a);
+    FLD<char>(self, 0x8b) = FLD<char>((void*)src, 0x8b);
+    FLD<char>(self, 0x8c) = FLD<char>((void*)src, 0x8c);
+    FLD<unsigned long long>(self, 0x90) = FLD<unsigned long long>((void*)src, 0x90);
+    FLD<unsigned long long>(self, 0x98) = FLD<unsigned long long>((void*)src, 0x98);
+    FLD<unsigned long long>(self, 0xa0) = FLD<unsigned long long>((void*)src, 0xa0);
+    FLD<unsigned long long>(self, 0xa8) = FLD<unsigned long long>((void*)src, 0xa8);
 
-        // BSTArray<u64> at +0xb0
-        Struct_14011e180_arr1* arr1 = (Struct_14011e180_arr1*)&self->unkB0;
-        BSTArrayHeapAllocator_ctor(arr1);
-        BSTArrayBase_ctor((char*)&arr1->count);
-        {
-            AllocFunctor f(((char*)arr1));
-            BSTArrayBase_InitialReserve((char*)&arr1->count, &f, FLD<unsigned>((void*)src, 0xc0), 8);
-        }
-        if (FLD<unsigned>((void*)src, 0xc0) != 0) {
-            unsigned long long* p = FLD<unsigned long long*>((void*)src, 0xb0);
-            unsigned long long* e = p + FLD<unsigned>((void*)src, 0xc0);
-            for (; p != e; ++p) {
-                AllocFunctor f(((char*)arr1));
-                unsigned idx = BSTArrayBase_AddUninitialized((char*)&arr1->count, &f, FLD<unsigned>(arr1, 8), 8);
-                if (idx != 0xffffffff)
-                    FLD<unsigned long long*>(arr1, 0)[idx] = *p;
-            }
-        }
-
-        std_vector_T32_ctor((char*)&self->unkC8, src + 0xc8);
-
-        // BSTArray<Entry> at +0xe0
-        Struct_14011e180_arr2* arr2 = (Struct_14011e180_arr2*)&self->unkE0;
-        BSTArrayHeapAllocator_ctor(arr2);
-        BSTArrayBase_ctor((char*)&arr2->count);
-        {
-            AllocFunctor f(((char*)arr2));
-            BSTArrayBase_InitialReserve((char*)&arr2->count, &f, FLD<unsigned>((void*)src, 0xf0), 0x28);
-        }
-        if (FLD<unsigned>((void*)src, 0xf0) != 0) {
-            char* p = FLD<char*>((void*)src, 0xe0);
-            char* e = p + (unsigned long long)FLD<unsigned>((void*)src, 0xf0) * 0x28;
-            for (; p != e; p += 0x28) {
-                AllocFunctor f(((char*)arr2));
-                unsigned idx = BSTArrayBase_AddUninitialized((char*)&arr2->count, &f, FLD<unsigned>(arr2, 8), 0x28);
-                if (idx != 0xffffffff) {
-                    Struct_14011e180_d* d = (Struct_14011e180_d*)(FLD<char*>(arr2, 0) + (unsigned long long)idx * 0x28);
-                    ((BSStr*)d)->data = 0;
-                    ((BSStr*)d)->lencap = 0;
-                    BSString_Set_0d710(d, cstr((const BSStr*)p), 0);
-                    FLD<unsigned long long>(d, 0x10) = FLD<unsigned long long>(p, 0x10);
-                    ((BSStr*)&d->unk18)->data = 0;
-                    ((BSStr*)&d->unk18)->lencap = 0;
-                    BSString_Set_0d710((char*)&d->unk18, cstr((const BSStr*)(p + 0x18)), 0);
-                }
-            }
-        }
-        return (char*)self;
-    } catch (...) {
-        throw;
+    // BSTArray<u64> at +0xb0
+    Struct_14011e180_arr1* arr1 = (Struct_14011e180_arr1*)&self->unkB0;
+    BSTArrayHeapAllocator_ctor(arr1);
+    BSTArrayBase_ctor((char*)&arr1->count);
+    {
+        AllocFunctor f(((char*)arr1));
+        BSTArrayBase_InitialReserve((char*)&arr1->count, &f, FLD<unsigned>((void*)src, 0xc0), 8);
     }
+    if (FLD<unsigned>((void*)src, 0xc0) != 0) {
+        unsigned long long* p = FLD<unsigned long long*>((void*)src, 0xb0);
+        unsigned long long* e = p + FLD<unsigned>((void*)src, 0xc0);
+        for (; p != e; ++p) {
+            AllocFunctor f(((char*)arr1));
+            unsigned idx = BSTArrayBase_AddUninitialized((char*)&arr1->count, &f, FLD<unsigned>(arr1, 8), 8);
+            if (idx != 0xffffffff)
+                FLD<unsigned long long*>(arr1, 0)[idx] = *p;
+        }
+    }
+
+    std_vector_T32_ctor((char*)&self->unkC8, src + 0xc8);
+
+    // BSTArray<Entry> at +0xe0
+    Struct_14011e180_arr2* arr2 = (Struct_14011e180_arr2*)&self->unkE0;
+    BSTArrayHeapAllocator_ctor(arr2);
+    BSTArrayBase_ctor((char*)&arr2->count);
+    {
+        AllocFunctor f(((char*)arr2));
+        BSTArrayBase_InitialReserve((char*)&arr2->count, &f, FLD<unsigned>((void*)src, 0xf0), 0x28);
+    }
+    if (FLD<unsigned>((void*)src, 0xf0) != 0) {
+        char* p = FLD<char*>((void*)src, 0xe0);
+        char* e = p + (unsigned long long)FLD<unsigned>((void*)src, 0xf0) * 0x28;
+        for (; p != e; p += 0x28) {
+            AllocFunctor f(((char*)arr2));
+            unsigned idx = BSTArrayBase_AddUninitialized((char*)&arr2->count, &f, FLD<unsigned>(arr2, 8), 0x28);
+            if (idx != 0xffffffff) {
+                Struct_14011e180_d* d = (Struct_14011e180_d*)(FLD<char*>(arr2, 0) + (unsigned long long)idx * 0x28);
+                ((BSStr*)d)->data = 0;
+                ((BSStr*)d)->lencap = 0;
+                BSString_Set_0d710(d, cstr((const BSStr*)p), 0);
+                FLD<unsigned long long>(d, 0x10) = FLD<unsigned long long>(p, 0x10);
+                ((BSStr*)&d->unk18)->data = 0;
+                ((BSStr*)&d->unk18)->lencap = 0;
+                BSString_Set_0d710((char*)&d->unk18, cstr((const BSStr*)(p + 0x18)), 0);
+            }
+        }
+    }
+    return (char*)self;
 }

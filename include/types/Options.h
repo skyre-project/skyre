@@ -82,7 +82,7 @@ struct Options : public UI_page {
     SKD_METHOD Options* Construct();                    // sub_141606c50
     SKD_METHOD long long CreateYesNoDialog(long long labelText /* src: GUESS (medium) */, Struct_1416049c0* a3__p, void* a4__p); // sub_1416049c0
     SKD_METHOD void UpdateCreationsMusicText();         // sub_141604c00
-    SKD_METHOD long long RegisterCreationsSurePrompt(); // sub_141604e20
+    __declspec(noinline) long long RegisterCreationsSurePrompt(); // sub_141604e20
     SKD_METHOD void SelectPreviousEntry();              // sub_1416050d0
     SKD_METHOD long long InitWidgets(OptionsValueList* arg /* src: GUESS (medium) */); // sub_141606a20
     SKD_METHOD void AskUpdateAll();                     // sub_141604c70

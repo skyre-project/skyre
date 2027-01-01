@@ -44,95 +44,90 @@ static inline unsigned cmp(const Str* a, const Str* b)
     return (unsigned)r >> 31;
 }
 
-extern "C" Node** sub_1401129d0(Opaque_1401129d0_a1* treeRoot /* src: GUESS (medium) */, Node** out, Node* where, Str* key, Node* nn)
-{
-    try {
-        if (g_std_Tree_clear_10680_ptr == 0) {
-            std_Tree_Insert_at_130d0(treeRoot, out, 1, g_pNode_2, 0, nn);
+extern "C" Node** sub_1401129d0(Opaque_1401129d0_a1* treeRoot /* src: GUESS (medium) */, Node** out, Node* where, Str* key, Node* nn) throw(...) {
+    if (g_std_Tree_clear_10680_ptr == 0) {
+        std_Tree_Insert_at_130d0(treeRoot, out, 1, g_pNode_2, 0, nn);
+        return out;
+    }
+    if (where == g_pNode_2->left) {
+        // hint is begin()
+        if (cmp(key, &where->key)) {
+            std_Tree_Insert_at_130d0(treeRoot, out, 1, where, 0, nn);
             return out;
         }
-        if (where == g_pNode_2->left) {
-            // hint is begin()
-            if (cmp(key, &where->key)) {
-                std_Tree_Insert_at_130d0(treeRoot, out, 1, where, 0, nn);
-                return out;
-            }
-        } else if (where == g_pNode_2) {
-            // hint is end(): compare against the rightmost element
-            Node* last = g_pNode_2->right;
-            if (cmp(&last->key, key)) {
-                std_Tree_Insert_at_130d0(treeRoot, out, 0, last, 0, nn);
-                return out;
-            }
-        } else {
-            if (cmp(key, &where->key)) {
-                // --where
-                Node* prev;
-                if (where->isnil == 0) {
-                    Node* l = where->left;
-                    if (l->isnil == 0) {
-                        prev = l;
-                        Node* r = l->right;
-                        while (r->isnil == 0) {
-                            prev = r;
-                            r = r->right;
-                        }
-                    } else {
-                        Node* p = where->parent;
-                        Node* c = where;
-                        while (p->isnil == 0 && c == p->left) {
-                            c = p;
-                            p = p->parent;
-                        }
-                        prev = (c->isnil == 0) ? p : c;
-                    }
-                } else {
-                    prev = where->right;
-                }
-                if (cmp(&prev->key, key)) {
-                    if (prev->right->isnil != 0) {
-                        std_Tree_Insert_at_130d0(treeRoot, out, 0, prev, 0, nn);
-                        return out;
-                    }
-                    std_Tree_Insert_at_130d0(treeRoot, out, 1, where, 0, nn);
-                    return out;
-                }
-            }
-            if (cmp(&where->key, key)) {
-                // ++where
-                Node* next = where->right;
-                bool rightNil = next->isnil != 0;
-                if (!rightNil) {
-                    Node* c = next->left;
-                    while (c->isnil == 0) {
-                        next = c;
-                        c = c->left;
+    } else if (where == g_pNode_2) {
+        // hint is end(): compare against the rightmost element
+        Node* last = g_pNode_2->right;
+        if (cmp(&last->key, key)) {
+            std_Tree_Insert_at_130d0(treeRoot, out, 0, last, 0, nn);
+            return out;
+        }
+    } else {
+        if (cmp(key, &where->key)) {
+            // --where
+            Node* prev;
+            if (where->isnil == 0) {
+                Node* l = where->left;
+                if (l->isnil == 0) {
+                    prev = l;
+                    Node* r = l->right;
+                    while (r->isnil == 0) {
+                        prev = r;
+                        r = r->right;
                     }
                 } else {
                     Node* p = where->parent;
-                    Node* cur = where;
-                    next = p;
-                    while (p->isnil == 0 && cur == p->right) {
-                        cur = p;
+                    Node* c = where;
+                    while (p->isnil == 0 && c == p->left) {
+                        c = p;
                         p = p->parent;
-                        next = p;
                     }
+                    prev = (c->isnil == 0) ? p : c;
                 }
-                if (next == g_pNode_2 || cmp(key, &next->key)) {
-                    if (rightNil) {
-                        std_Tree_Insert_at_130d0(treeRoot, out, 0, where, 0, nn);
-                        return out;
-                    }
-                    std_Tree_Insert_at_130d0(treeRoot, out, 1, next, 0, nn);
+            } else {
+                prev = where->right;
+            }
+            if (cmp(&prev->key, key)) {
+                if (prev->right->isnil != 0) {
+                    std_Tree_Insert_at_130d0(treeRoot, out, 0, prev, 0, nn);
                     return out;
                 }
+                std_Tree_Insert_at_130d0(treeRoot, out, 1, where, 0, nn);
+                return out;
             }
         }
-        IterBool tmp;
-        IterBool* r = crt_Tree_InsertUnique(treeRoot, &tmp, 0, key, nn);
-        *out = r->it;
-        return out;
-    } catch (...) {
-        throw;
+        if (cmp(&where->key, key)) {
+            // ++where
+            Node* next = where->right;
+            bool rightNil = next->isnil != 0;
+            if (!rightNil) {
+                Node* c = next->left;
+                while (c->isnil == 0) {
+                    next = c;
+                    c = c->left;
+                }
+            } else {
+                Node* p = where->parent;
+                Node* cur = where;
+                next = p;
+                while (p->isnil == 0 && cur == p->right) {
+                    cur = p;
+                    p = p->parent;
+                    next = p;
+                }
+            }
+            if (next == g_pNode_2 || cmp(key, &next->key)) {
+                if (rightNil) {
+                    std_Tree_Insert_at_130d0(treeRoot, out, 0, where, 0, nn);
+                    return out;
+                }
+                std_Tree_Insert_at_130d0(treeRoot, out, 1, next, 0, nn);
+                return out;
+            }
+        }
     }
+    IterBool tmp;
+    IterBool* r = crt_Tree_InsertUnique(treeRoot, &tmp, 0, key, nn);
+    *out = r->it;
+    return out;
 }

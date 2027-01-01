@@ -34,7 +34,7 @@ struct SkyrimScript__QuestCallbackMgr {
     uint8_t unk28[8];                         // 28  src: SHAPE (embedded object: only its address is taken)
     uint8_t questStartCallbacks[4];           // 30  std::uint8_t [0x4]  // src: GUESS (confidence: medium) (callback table filled by WaitForQuestStartImpl under its own lock)
     uint32_t unk34;                           // 34  std::uint32_t
-    unsigned char _pad_38[0x4];
+    unsigned int unk38;                       // 38
     uint32_t unk3C;                           // 3C  std::uint32_t
     uint64_t unk40;                           // 40  std::uint64_t
     unsigned char _pad_48[0x8];
@@ -45,7 +45,7 @@ struct SkyrimScript__QuestCallbackMgr {
     uint8_t unk98[8];                         // 98  std::uint8_t [0x8]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
     uint8_t eventProcessedCallbacks[4];       // A0  std::uint8_t [0x4]  // src: GUESS (confidence: medium) (third saved callback table, served by the event processed handler)
     uint32_t unkA4;                           // A4  std::uint32_t
-    unsigned char _pad_A8[0x4];
+    unsigned int unkA8;                       // A8
     uint32_t unkAC;                           // AC  std::uint32_t
     uint64_t unkB0;                           // B0  std::uint64_t
     unsigned char _pad_B8[0x8];

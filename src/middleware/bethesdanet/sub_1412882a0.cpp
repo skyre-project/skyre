@@ -34,11 +34,9 @@ extern "C" void BSPlatform_CatalogItem_ctor(void* a, void* b);  // 141288a20
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned reserve);  // 14010d710
 extern "C" char DAT_141b58020[];
 
-extern "C" long long sub_1412882a0(void* unusedArg /* src: GUESS (low) */, Struct_1412882a0_a2* object /* src: GUESS (low) */, Struct_1412882a0_a3* source /* src: GUESS (medium) */) {
+extern "C" long long sub_1412882a0(void* unusedArg /* src: GUESS (low) */, Struct_1412882a0_a2* object /* src: GUESS (low) */, Struct_1412882a0_a3* source /* src: GUESS (medium) */) throw(...) {
     (void)unusedArg;
-    try {
-        BSPlatform_CatalogItem_ctor(object, source);
-    } catch (...) { throw; }
+    BSPlatform_CatalogItem_ctor(object, source);
     object->text = 0;
     object->textLength = 0;
     const char* v = source->text;

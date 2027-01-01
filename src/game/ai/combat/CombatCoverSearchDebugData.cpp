@@ -1,5 +1,6 @@
 // CombatCoverSearchDebugData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatCoverSearchDebugData.h
+#include "static_name_hash.h"
 #include "types/BSNavmeshInfoMap.h"
 #include "types/BGSSaveGameBuffer.h"
 #include "types/CombatCoverSearchDebugData.h"
@@ -83,9 +84,6 @@ struct Struct_140816d80_base {
 };
 static_assert(sizeof(Struct_140816d80_base) == 0x2A10, "Struct_140816d80_base layout");
 }
-extern "C" unsigned int BSCRC32_Hash(const char* s);  // 140854f50
-extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 extern "C" int DAT_1432543a8;
 extern "C" int DAT_1432543a4;
 extern "C" unsigned int DAT_14369a278;
@@ -187,22 +185,8 @@ CombatCoverSearchDebugData* CombatCoverSearchDebugData::DeletingDtor(unsigned in
 }
 
 // sub_140816d80  name: CombatCoverSearchDebugData::GetObjectType  // src: LE_MAP (?GetObjectType@CombatCoverSearchDebugData@@UBEIXZ, matched by vtable slot 0x2 of CombatCoverSearchDebugData)
-// sub_140816d80: thread-safe magic-static read of a per-thread-initialised cached value (CombatCoverSearchDebugData).
 unsigned CombatCoverSearchDebugData::GetObjectType_140816d80() {
     SKD_FN(140816d80);
-    try {
-        unsigned idx = g_tls_index;  // src: GUESS (medium) per-thread slot index
-        // TLS slot for this thread; the per-thread block holds the cached value at +0x2a08
-        Struct_140816d80_base* base = (Struct_140816d80_base*)*(char**)((char*)__readgsqword(0x58) + (size_t)idx * 8);  // src: GUESS (medium) thread-local block pointer
-        if (CombatCoverSearchDebugData_GetObjectType_16d80_guard <= base->initThreadEpoch)
-            return CombatCoverSearchDebugData_GetObjectType_16d80_static_int;
-        crt_Init_thread_header(&CombatCoverSearchDebugData_GetObjectType_16d80_guard);
-        if (CombatCoverSearchDebugData_GetObjectType_16d80_guard != -1)
-            return CombatCoverSearchDebugData_GetObjectType_16d80_static_int;
-        CombatCoverSearchDebugData_GetObjectType_16d80_static_int = BSCRC32_Hash(str_CombatCoverSearchDebugData);
-        crt_Init_thread_footer(&CombatCoverSearchDebugData_GetObjectType_16d80_guard);
-        return CombatCoverSearchDebugData_GetObjectType_16d80_static_int;
-    } catch (...) {
-        throw;
-    }
+    static const unsigned type = BSCRC32_Hash("CombatCoverSearchDebugData");
+    return type;
 }

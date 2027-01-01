@@ -15,16 +15,10 @@ struct Functor {
     __forceinline ~Functor() { vtbl = vtbl_1417e1408; }
 };
 }
-extern "C" long long sub_140bead90(clib::BSTArray<void>* self, unsigned capacity /* src: GUESS (medium) */) {
-    try {
-        BSTArrayHeapAllocator_ctor(self);
-    } catch (...) { throw; }
-    try {
-        BSTArrayBase_ctor(&self->size);
-    } catch (...) { throw; }
+extern "C" long long sub_140bead90(clib::BSTArray<void>* self, unsigned capacity /* src: GUESS (medium) */) throw(...) {
+    BSTArrayHeapAllocator_ctor(self);
+    BSTArrayBase_ctor(&self->size);
     Functor allocator((void*)self);  // src: GUESS (medium)
-    try {
-        BSTArrayBase_InitialReserve(&self->size, &allocator, capacity, 8);
-    } catch (...) { throw; }
+    BSTArrayBase_InitialReserve(&self->size, &allocator, capacity, 8);
     return (long long)self;
 }

@@ -17,20 +17,16 @@ struct AllocFunctor {
 };
 }
 
-extern "C" bool sub_140861340(clib::BSTArray<void>* self, unsigned index /* src: GUESS (medium) */, unsigned* value /* src: GUESS (medium) */) {
+extern "C" bool sub_140861340(clib::BSTArray<void>* self, unsigned index /* src: GUESS (medium) */, unsigned* value /* src: GUESS (medium) */) throw(...) {
     bool ok;  // src: GUESS (high)
-    try {
-        AllocFunctor allocator(((char*)self));  // src: GUESS (medium)
-        // the grow helper may reallocate the buffer, so the data pointer is re-read below
-        ok = BSTArrayBase_InsertUninitialized(&self->size, &allocator, self->data,
-                                              self->capacity, index, 4);
-        if (ok) {
-            char* data = (char*)self->data;  // src: GUESS (high)
-            unsigned elem = *value;  // src: GUESS (medium)
-            *(unsigned*)(data + 4 * (uint64_t)index) = elem;
-        }
-    } catch (...) {
-        throw;
+    AllocFunctor allocator(((char*)self));  // src: GUESS (medium)
+    // the grow helper may reallocate the buffer, so the data pointer is re-read below
+    ok = BSTArrayBase_InsertUninitialized(&self->size, &allocator, self->data,
+                                          self->capacity, index, 4);
+    if (ok) {
+        char* data = (char*)self->data;  // src: GUESS (high)
+        unsigned elem = *value;  // src: GUESS (medium)
+        *(unsigned*)(data + 4 * (uint64_t)index) = elem;
     }
     return ok;
 }

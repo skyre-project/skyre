@@ -1,15 +1,14 @@
 // name: CombatRayCastPath::BuildPath  // src: LE_MAP (matched by reading the code, confidence: high: overload from edge list to a location, runs now or queues for the tasklet thread; fits LE map overloads)
 // sub_1408de410: dispatches or queues a single-record + buffer operation depending on the current thread
-#include "types/Struct_140650a90.h"
+#include "types/BSPathManager.h"
 #include "polymorphic_object.h"
 #include "ref_release.h"
-#include "types/Struct_1408de410.h"
+#include "types/CombatRayCastPath.h"
 #include "types/BSWin32TaskletManager.h"
 #include <windows.h>
 #include <intrin.h>
 #include <stdint.h>
 #include <stddef.h>
-#include "types/Struct_1411f2e50.h"
 #include "types/Struct_1411f6c20.h"
 
 struct Rec {
@@ -25,7 +24,7 @@ struct ScrapArray {
     unsigned int pad1C;
 };
 
-extern "C" Struct_140650a90* BSPathManager_GetSingleton(void);  // 1404d45c0
+extern "C" BSPathManager* BSPathManager_GetSingleton(void);  // 1404d45c0
 extern "C" char BSTArray_CopyTo_f3240(void* src, void* dst);  // 1404f3240
 extern "C" void CombatRayCastPath_BuildPath_deb50(void* self, void* a2);  // 1408deb50
 extern "C" char BSTArray_CopyAssign_e2eb0(void* srcArr, void* dstArr);  // 1408e2eb0
@@ -132,7 +131,7 @@ struct QueuedCmd {
 
 }  // namespace
 
-extern "C" bool sub_1408de410(Struct_1408de410* self /* src: GUESS (medium) */, const Rec* src /* src: GUESS (medium) */, char* target /* src: GUESS (low) */) {
+extern "C" bool sub_1408de410(CombatRayCastPath* self /* src: GUESS (medium) */, const Rec* src /* src: GUESS (medium) */, char* target /* src: GUESS (low) */) {
     BSPathingLocation_assign(&self->startLocation[0], src);
     self->unk62 |= 2u;
     BSWin32TaskletManager* mgr = BSTaskletManager_QInstance();  // src: GUESS (medium)
@@ -142,7 +141,7 @@ extern "C" bool sub_1408de410(Struct_1408de410* self /* src: GUESS (medium) */, 
         ScrapRecArray scrap;  // src: GUESS (medium)
         {
             SmartPtr sp(((RefObj*)self->unk00));  // src: GUESS (medium)
-            Struct_140650a90* ctx = BSPathManager_GetSingleton();  // src: GUESS (low)
+            BSPathManager* ctx = BSPathManager_GetSingleton();  // src: GUESS (low)
             self->result = BSPathManager_GetRayCastPathToNavMesh(
                 ctx,
                 &sp.p,

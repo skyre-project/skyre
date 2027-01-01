@@ -5,7 +5,7 @@
 #include "polymorphic_object.h"
 #include "types/TESObjectREFR.h"
 #include "types/Struct_140bc7980.h"
-#include "types/BSResourceCacheEntry.h"
+#include "types/BSResourceEntry.h"
 #include "mem_tag_field_ref_release.h"
 struct Opaque_140bc8220_ctx;
 struct Opaque_140bc8220_hint;
@@ -44,7 +44,7 @@ struct Tmp {
 };
 }
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" unsigned sub_140bc8220(Struct_140bc7980* handle /* src: GUESS (low) */, BSResourceCacheEntry* target /* src: GUESS (medium) */,
+extern "C" unsigned sub_140bc8220(Struct_140bc7980* handle /* src: GUESS (low) */, BSResourceEntry* target /* src: GUESS (medium) */,
                                   Opaque_140bc8220_hint* hint /* src: GUESS (low) */, Opaque_140bc8220_ctx* ctx /* src: GUESS (low) */,
                                   int flags /* src: GUESS (medium) */) {
     Opaque_140bc8220_v6* hintRecord = (Opaque_140bc8220_v6*)(hint);  // src: GUESS (low)
@@ -54,7 +54,7 @@ extern "C" unsigned sub_140bc8220(Struct_140bc7980* handle /* src: GUESS (low) *
         result = BSQueuedResourceCollection_FindOrLoadResource(handle, target, hint, handle->unk160, &ref);
     } else {
         // take a counted reference on the target's object while the callee runs
-        Cnt* streamRef = (Cnt*)target->stream;  // src: GUESS (low)
+        Cnt* streamRef = (Cnt*)target->resourceStream;  // src: GUESS (low)
         Cnt* held = streamRef;  // src: GUESS (low)
         if (held) Inc(held);
         BSTAtomicSmartPointer_CompareExchange_569c0(target, &streamRef, &ref);
@@ -65,7 +65,7 @@ extern "C" unsigned sub_140bc8220(Struct_140bc7980* handle /* src: GUESS (low) *
         Tmp tmp;
         tmp.p = 0;  // src: GUESS (low)
         if (!hintRecord && ((unsigned char (*)(void*, void*))(*(const BSResource__Stream_vtbl**)ref)->DoGetName)(ref, &tmp.p)) hintRecord = (Opaque_140bc8220_v6*)(tmp.p);  // class: RECORDED (receiver seen in the original game)
-        BShkbHkxDB_DBTraits_Create(&ref, hintRecord, ctx, &target->havokObject, &target->poolSlot);
+        BShkbHkxDB_DBTraits_Create(&ref, hintRecord, ctx, &target->loadedObject, &target->loadRequest);
         result = 0;
         live = ref;
     }

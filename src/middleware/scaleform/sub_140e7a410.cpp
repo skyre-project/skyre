@@ -7,7 +7,7 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 #include "types/GFxGradientData.h"
-#include "types/Struct_140d271d0.h"
+#include "types/GFxStream.h"
 
 namespace {
 // Struct_140e7a410_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -49,44 +49,44 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 namespace {
 
 __forceinline unsigned char ReadU8(char* s) {
-    unsigned int pos = *(unsigned int*)&((Struct_140d271d0*)s)->bufferPosition;
-    int avail = *(int*)&((Struct_140d271d0*)s)->bufferedSize - (int)pos;
-    *(unsigned char*)&((Struct_140d271d0*)s)->unusedBitCount = 0;
+    unsigned int pos = *(unsigned int*)&((GFxStream*)s)->Pos;
+    int avail = *(int*)&((GFxStream*)s)->DataSize - (int)pos;
+    *(unsigned char*)&((GFxStream*)s)->UnusedBits = 0;
     if (avail < 1) {
         GFxStream_PopulateBuffer1(s);
-        pos = *(unsigned int*)&((Struct_140d271d0*)s)->bufferPosition;
+        pos = *(unsigned int*)&((GFxStream*)s)->Pos;
     }
-    unsigned char val = *(unsigned char*)(*(char**)&((Struct_140d271d0*)s)->buffer + pos);
-    *(unsigned int*)&((Struct_140d271d0*)s)->bufferPosition = pos + 1;
+    unsigned char val = *(unsigned char*)(*(char**)&((GFxStream*)s)->pBuffer + pos);
+    *(unsigned int*)&((GFxStream*)s)->Pos = pos + 1;
     return val;
 }
 
 __forceinline short ReadS16(char* s) {
-    unsigned int pos = *(unsigned int*)&((Struct_140d271d0*)s)->bufferPosition;
-    int avail = *(int*)&((Struct_140d271d0*)s)->bufferedSize - (int)pos;
-    *(unsigned char*)&((Struct_140d271d0*)s)->unusedBitCount = 0;
+    unsigned int pos = *(unsigned int*)&((GFxStream*)s)->Pos;
+    int avail = *(int*)&((GFxStream*)s)->DataSize - (int)pos;
+    *(unsigned char*)&((GFxStream*)s)->UnusedBits = 0;
     if (avail < 2) {
         GFxStream_PopulateBuffer(s, 2);
-        pos = *(unsigned int*)&((Struct_140d271d0*)s)->bufferPosition;
+        pos = *(unsigned int*)&((GFxStream*)s)->Pos;
     }
-    unsigned char* buf = *(unsigned char**)&((Struct_140d271d0*)s)->buffer;
+    unsigned char* buf = *(unsigned char**)&((GFxStream*)s)->pBuffer;
     unsigned short hi = buf[pos + 1];
     unsigned short lo = buf[pos];
-    *(unsigned int*)&((Struct_140d271d0*)s)->bufferPosition = pos + 2;
+    *(unsigned int*)&((GFxStream*)s)->Pos = pos + 2;
     return (hi << 8) | lo;
 }
 
 __forceinline unsigned int ReadU16(char* s) {
-    unsigned int pos = *(unsigned int*)&((Struct_140d271d0*)s)->bufferPosition;
-    int avail = *(int*)&((Struct_140d271d0*)s)->bufferedSize - (int)pos;
-    *(unsigned char*)&((Struct_140d271d0*)s)->unusedBitCount = 0;
+    unsigned int pos = *(unsigned int*)&((GFxStream*)s)->Pos;
+    int avail = *(int*)&((GFxStream*)s)->DataSize - (int)pos;
+    *(unsigned char*)&((GFxStream*)s)->UnusedBits = 0;
     if (avail < 2) {
         GFxStream_PopulateBuffer(s, 2);
-        pos = *(unsigned int*)&((Struct_140d271d0*)s)->bufferPosition;
+        pos = *(unsigned int*)&((GFxStream*)s)->Pos;
     }
-    unsigned char* buf = *(unsigned char**)&((Struct_140d271d0*)s)->buffer;
+    unsigned char* buf = *(unsigned char**)&((GFxStream*)s)->pBuffer;
     unsigned int val = ((unsigned int)buf[pos + 1] << 8) | (unsigned int)buf[pos];
-    *(unsigned int*)&((Struct_140d271d0*)s)->bufferPosition = pos + 2;
+    *(unsigned int*)&((GFxStream*)s)->Pos = pos + 2;
     return val;
 }
 

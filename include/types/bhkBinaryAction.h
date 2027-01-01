@@ -119,7 +119,7 @@ struct bhkBinaryAction : public bhkAction {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD bhkBinaryAction* DeletingDtor_1410bd120(unsigned int deleteFlags /* src: GUESS (high) */); // sub_1410bd120
     SKD_METHOD __int64 Deactivate(NiStream* stream /* src: GUESS (low) */); // sub_1410ed920
-    SKD_METHOD void** DeletingDtor_1410eda80(long long unused /* src: GUESS (low) */); // sub_1410eda80
+    __declspec(noinline) void** DeletingDtor_1410eda80(long long unused /* src: GUESS (low) */); // sub_1410eda80
     SKD_METHOD long long CopyMembers(bhkSerializable* ctx /* src: GUESS (low) */, void* map__p /* src: GUESS (medium) */);        // sub_1410edb40
     SKD_METHOD unsigned int UpdateWorldMembership(bhkWorld* target /* src: GUESS (low) */); // sub_1410edc80
     SKD_METHOD unsigned int RemoveFromWorld();          // sub_1410edd40

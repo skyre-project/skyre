@@ -88,7 +88,7 @@ struct AttackBlockHandler : public HeldStateHandler {
     SKD_METHOD void HandlePowerAttacks(float value /* src: GUESS (medium) */);            // sub_1407b41f0
     SKD_METHOD void SetHeldStateActive(bool enable); // sub_1407b4e20
     SKD_METHOD long long CastSpell(MagicCaster* caster /* src: GUESS (high) */, char isDirectCast /* src: GUESS (low) */); // sub_1407b1fb0
-    SKD_METHOD void CheckForDualAttackInput(void* a2__p, void* a3__p); // sub_1407b20d0
+    __declspec(noinline) void CheckForDualAttackInput(void* a2__p, void* a3__p); // sub_1407b20d0
 };
 
 static_assert(sizeof(AttackBlockHandler) == 0xC0, "AttackBlockHandler layout");

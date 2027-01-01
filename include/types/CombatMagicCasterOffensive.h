@@ -62,8 +62,8 @@ struct CombatMagicCasterOffensive : public CombatMagicCaster {
     SKD_METHOD CombatMagicCasterOffensive* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_14083def0
     SKD_METHOD CombatMagicCasterOffensive* Construct(volatile long* apMagicItem /* name src: FO4_PDB */);           // sub_14084ca70
     SKD_METHOD float CalcMagicHoldTime_140833de0(CombatController* data); // sub_140833de0
-    SKD_METHOD unsigned GetObjectType_140850af0();      // sub_140850af0
-    SKD_METHOD void** Construct_14084b4c0();            // sub_14084b4c0
+    __declspec(noinline) unsigned GetObjectType_140850af0();      // sub_140850af0
+    __declspec(noinline) void** Construct_14084b4c0();            // sub_14084b4c0
 };
 
 static_assert(sizeof(CombatMagicCasterOffensive) == 0x30, "CombatMagicCasterOffensive layout");

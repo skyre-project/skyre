@@ -117,7 +117,7 @@ struct bhkPlaneShape : public bhkHeightFieldShape {
     // flat union member was: const bhkPlaneShape_vtbl* vtbl;               // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD long long DeletingDtor_1410b1190(long long flags /* src: GUESS (low) */); // sub_1410b1190
+    __declspec(noinline) long long DeletingDtor_1410b1190(long long flags /* src: GUESS (low) */) noexcept; // sub_1410b1190
     SKD_METHOD long long ApplyScale(bhkShape* ctx /* src: GUESS (low) */, void* scaleSource /* src: GUESS (low) */); // sub_1410b13d0
     SKD_METHOD bhkSerializable* GetOrCreateSerializable(bool* wasNull /* src: GUESS (high) */); // sub_1410b1450
     __declspec(noinline) void KillCinfo(bool freeSerializable /* src: GUESS (medium) */);  // sub_1410b1540
@@ -126,7 +126,7 @@ struct bhkPlaneShape : public bhkHeightFieldShape {
     SKD_METHOD bhkPlaneShape* DeletingDtor_1410b1b70(int flags /* src: GUESS (medium) */) noexcept; // sub_1410b1b70
     SKD_METHOD void* CreateClone_1410b12c0(NiCloningProcess* cloningProcess); // sub_1410b12c0
     SKD_METHOD int64_t Init_1410b15f0(float* planeParams /* src: GUESS (medium) */);       // sub_1410b15f0
-    static SKD_METHOD bhkPlaneShape* Create_1410b11d0(); // sub_1410b11d0
+    static __declspec(noinline) bhkPlaneShape* Create_1410b11d0(); // sub_1410b11d0
     static __declspec(noinline) bhkPlaneShape* Create_1410b19f0(); // sub_1410b19f0
 };
 

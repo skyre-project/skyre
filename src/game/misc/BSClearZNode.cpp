@@ -16,23 +16,19 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 long long BSClearZNode::CreateClone(NiCloningProcess* ctx /* src: GUESS (low) */) {
     SKD_FN(141563ac0);
     BSClearZNode* node;  // src: GUESS (medium)
-    try {
-        BSClearZNode* mem = (BSClearZNode*)MemoryManager::Instance().Allocate(0x138u, 0, false);  // src: GUESS (medium)
-        node = mem;
-        if (mem) {
-            // NiNode base constructor runs first, then the derived vtable is installed.
-            NiNode_Ctor((Node*)mem, 0);
-            (*(void**)(node)) = BSClearZNode_vftable;
-            node->changeFarClip = 0;
-            node->nearClip = 0x42C80000u;
-            node->farClip = 0x488A9800u;
-        } else {
-            node = 0;
-        }
-        this->CopyMembers(node, ctx);
-    } catch (...) {
-        throw;
+    BSClearZNode* mem = (BSClearZNode*)MemoryManager::Instance().Allocate(0x138u, 0, false);  // src: GUESS (medium)
+    node = mem;
+    if (mem) {
+        // NiNode base constructor runs first, then the derived vtable is installed.
+        NiNode_Ctor((Node*)mem, 0);
+        (*(void**)(node)) = BSClearZNode_vftable;
+        node->changeFarClip = 0;
+        node->nearClip = 0x42C80000u;
+        node->farClip = 0x488A9800u;
+    } else {
+        node = 0;
     }
+    this->CopyMembers(node, ctx);
     return (long long)node;
 }
 

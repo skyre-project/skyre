@@ -39,7 +39,7 @@ struct BSScrapMap : public BSMapBase {
     void* scrapHeap;                          // 20  // src: GUESS (confidence: high) (the ScrapHeap that the bucket array is returned to)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void Destruct_1401edcb0();               // sub_1401edcb0
+    __declspec(noinline) void Destruct_1401edcb0();               // sub_1401edcb0
     SKD_METHOD long long* DeletingDtor_Int(unsigned int flag);   // sub_1401edeb0
     SKD_METHOD void Destruct_1402d0cf0();               // sub_1402d0cf0
     SKD_METHOD BSScrapMap* DeletingDtor_1402d34b0(unsigned int flags); // sub_1402d34b0

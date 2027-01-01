@@ -42,7 +42,7 @@ struct BSPointerListBase : public BSListBase {
     SKD_METHOD void* AllocateMemoryManagerBlock0x18();                   // sub_140408fc0
     SKD_METHOD void* NewItem_BSTempEffectDebris();      // sub_1404aa160
     SKD_METHOD BSPointerListBase* DeletingDtor_BSTempEffectDebris(unsigned int flags /* src: GUESS (medium) */); // sub_1404aa1c0
-    SKD_METHOD void** Destruct_1404aad90();             // sub_1404aad90
+    __declspec(noinline) void** Destruct_1404aad90();             // sub_1404aad90
 };
 
 static_assert(sizeof(BSPointerListBase) == 0x20, "BSPointerListBase layout");

@@ -6,21 +6,10 @@
 #include "task_msg_ref28_spin_guard.h"
 #include <windows.h>
 #include "global_names.h"  // global names
-#include "types/Struct_1406e2c00.h"
 #include "types/MemoryManager.h"
 #include "skd_ints.h"
 #include <stdint.h>
 #include <intrin.h>
-namespace {
-// Struct_1406e2b60_self: the fields this code uses; src: SHAPE (3 accesses, class not known)
-struct Struct_1406e2b60_self {
-    unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    unsigned char unk10[0x8];           // 10
-    void* unk18;                        // 18
-};
-static_assert(sizeof(Struct_1406e2b60_self) == 0x20, "Struct_1406e2b60_self layout");
-}
 extern "C" char desc_141b58020[];
 extern "C" void* BSFixedString_ctor_b0f90(void*, const char*);
 #define EHCALL(x) try { x; } catch (...) { throw; }
@@ -120,12 +109,12 @@ struct Rec_1406e3860 { unsigned a, b, c; };
 // sub_1406e2b60  name: ActorValueStorage::ActorValueStorage  // src: FO4_PDB (??0ActorValueStorage@@QEAA@XZ, matched within its source file (tools: small pool), confidence: medium: score 10.8, gap 10.6)
 void* ActorValueStorage::Construct_1406e2b60() {
     SKD_FN(1406e2b60);
-    Struct_1406e2b60_self* self /* src: GUESS (medium) */ = (Struct_1406e2b60_self*)this;
+    ActorValueStorage* self /* src: GUESS (medium) */ = (ActorValueStorage*)this;
   // two BSFixedString-sized slots, each initialised via detail::BSFixedString::ctor
   EHCALL(BSFixedString_ctor_b0f90(self, desc_141b58020));  // src: GUESS (low)
-  self->unk08 = nullptr;
+  self->baseValues = nullptr;
   EHCALL(BSFixedString_ctor_b0f90(self->unk10, desc_141b58020));  // src: GUESS (low)
-  self->unk18 = nullptr;
+  self->modifiers = nullptr;
   return self;  // src: GUESS (low)
 }
 
@@ -198,7 +187,7 @@ bool ActorValueStorage::GetBaseValueAt(char index /* src: GUESS (medium) */, flo
 // sub_1406e2bc0: destroys sub-objects at +0x0 and +0x10 of a1 (via sub_1406e3dc0 / sub_140eb1100), then tail-calls sub_140eb1100(a1).
 long long ActorValueStorage::DestroySubobjects() {
     SKD_FN(1406e2bc0);
-    Struct_1406e2c00* self /* src: GUESS (medium) */ = (Struct_1406e2c00*)this;
+    ActorValueStorage* self /* src: GUESS (medium) */ = (ActorValueStorage*)this;
     try {
         sub_1406e3dc0(self);
         BSFixedString_Release(&self->unk10[0]);
@@ -212,7 +201,7 @@ long long ActorValueStorage::DestroySubobjects() {
 // Copies a 4-byte-item array from other into self, reallocating self's buffer at offset 8.
 void ActorValueStorage::CopyFourByteArray(void* other__p) {
     SKD_FN(1406e2c00);
-    Struct_1406e2c00* self /* src: GUESS (medium) */ = (Struct_1406e2c00*)this;
+    ActorValueStorage* self /* src: GUESS (medium) */ = (ActorValueStorage*)this;
     Struct_1406e2c00_other* other /* src: GUESS (medium) */ = (Struct_1406e2c00_other*)other__p;
   ActorValueStorage_ClearBaseValues(self);
   BSFixedString_assign_b11e0(self, other);

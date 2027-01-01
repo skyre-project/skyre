@@ -1,6 +1,7 @@
 // MultiBoundMarkerData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MultiBoundMarkerData.h
 #include "types/TESFile.h"
+#include "types/_nested.h"
 #include <intrin.h>
 #include "types/MultiBoundMarkerData.h"
 #include "types/BSHandleRefObject.h"
@@ -76,7 +77,7 @@ unsigned long long MultiBoundMarkerData::MultiBoundIntersectsCell(long long hand
         float pz = ref->data.location.z;  // src: GUESS (low) ref position Z
 
         float b[9];  // src: GUESS (medium) ref rotation matrix, scaled by extents
-        ref->GetOrientation((Struct_1402da3d0*)b);
+        ref->GetOrientation((clib::NiMatrix3*)b);
         b[1] = y * b[1];
         b[4] = y * b[4];
         y = y * b[7];

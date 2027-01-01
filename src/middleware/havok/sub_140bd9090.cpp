@@ -17,16 +17,12 @@ static_assert(sizeof(Struct_140bd9090_a1) == 0x10, "Struct_140bd9090_a1 layout")
 
 
 
-extern "C" void sub_140bd9090(Struct_140bd9090_a1* self /* src: GUESS (high) */) {
-    try {
-        if (self->isBorrowed) {
-            self->allocation = 0;
-            return;
-        }
-        ScrapHeap* v2 = (ScrapHeap*)MemoryManager::Instance().GetThreadScrapHeap(nullptr);
-        v2->Deallocate(self->allocation);
+extern "C" void sub_140bd9090(Struct_140bd9090_a1* self /* src: GUESS (high) */) throw(...) {
+    if (self->isBorrowed) {
         self->allocation = 0;
-    } catch (...) {
-        throw;
+        return;
     }
+    ScrapHeap* v2 = (ScrapHeap*)MemoryManager::Instance().GetThreadScrapHeap(nullptr);
+    v2->Deallocate(self->allocation);
+    self->allocation = 0;
 }

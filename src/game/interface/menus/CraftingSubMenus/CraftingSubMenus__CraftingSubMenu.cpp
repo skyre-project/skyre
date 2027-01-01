@@ -265,79 +265,75 @@ struct InvEntry {
 CraftingSubMenus__CraftingSubMenu* CraftingSubMenus__CraftingSubMenu::CraftingSubMenu(long long* movieRef /* src: GUESS (high) */, long long ctxArg /* src: GUESS (medium) */, long long nameArg /* src: GUESS (medium) */) {
     SKD_FN(14091abb0);
     char* self /* src: GUESS (high) */ = (char*)this;
-    try {
-        *(void**)self = GRefCountImplCore_vftable;
-        this->_refCount = 1;
-        *(void**)self = CraftingSubMenus_CraftingSubMenu_vftable;
-        ((Struct_14091abb0_self*)self)->craftingSubMenusCraftingSubMenuVtbl = CraftingSubMenus_CraftingSubMenu_vftable_BSTEventSink;
-        if (*movieRef)
-            RefCountImpl_AddRef((void*)*movieRef);
-        *(long long*)&this->view = *movieRef;
-        *(long long*)&this->furniture = ctxArg;
-        this->craftingMenu.objectInterface = nullptr;
-        this->craftingMenu.type = 0;
-        this->itemList.objectInterface = nullptr;
-        this->itemList.type = 0;
-        this->entryList.objectInterface = nullptr;
-        this->entryList.type = 0;
-        this->itemInfo.objectInterface = nullptr;
-        this->itemInfo.type = 0;
-        this->bottomBarInfo.objectInterface = nullptr;
-        this->bottomBarInfo.type = 0;
-        this->additionalDescription.objectInterface = nullptr;
-        this->additionalDescription.type = 0;
-        this->menuName.objectInterface = nullptr;
-        this->menuName.type = 0;
-        long long* listValObj = (long long*)(self + 0xe0);  // src: GUESS (medium) (GFx value slot at +0xE0 used as obj handle)
-        *listValObj = 0;
-        this->buttonText.type = 0;
-        *(unsigned char*)&this->showsItemCardName = 1;
-        GETVAR(0x38, str_Menu);
-        GFxValue_ObjectInterface_Invoke((long long)this->craftingMenu.objectInterface, this->craftingMenu.value, 0, str_gotoAndStop, nameArg, 1,  // src: GUESS (low)
-                                        (this->craftingMenu.type & 0x8f) == 8);
-        ((GFxMovieView*)this->view)->vtbl->Advance((GFxMovieView*)this->view, 0.0f, 2);
-        GFxValue_ObjectInterface_Invoke((long long)this->craftingMenu.objectInterface, this->craftingMenu.value, 0, str_Initialize, 0, 0,  // src: GUESS (low)
-                                        (this->craftingMenu.type & 0x8f) == 8);
-        GETVAR(0x50, str_MenuItemList);
-        GETVAR(0x80, str_MenuItemInfo);
-        GETVAR(0x98, str_MenuBottomBarInfo);
-        GETVAR(0xb0, str_MenuAdditionalDescription);
-        GETVAR(0xc8, str_MenuMenuName);
-        GETVAR(0xe0, str_MenuButtonText);
-        Opaque_14091abb0_listMem* listMem = (Opaque_14091abb0_listMem*)MemoryManager::Instance().Allocate(0x40, 0, false);  // src: GUESS (low) (allocation of first helper)
-        void* helperA = 0;  // src: GUESS (low) (helper object stored at +0x28)
-        if (listMem)
-            helperA = ItemCard_ctor(listMem, self + 0x18);  // src: GUESS (low)
-        *(void**)&this->itemCard = helperA;
-        MenuItemEntry* helperMem = (MenuItemEntry*)MemoryManager::Instance().Allocate(0x18, 0, false);  // src: GUESS (low) (allocation of second helper)
-        MenuItemEntry* helperB = 0;  // src: GUESS (low) (helper object stored at +0x30)
-        if (helperMem)
-            helperB = (MenuItemEntry*)PlayerInfoUpdater_ctor(helperMem, self + 0x18);  // src: GUESS (low)
-        *(void**)&this->bottomBar = helperB;
-        if ((this->buttonText.type & 0x8f) == 7) {
-            {
-                GVal entry(sSelect);  // src: GUESS (medium) (list entry 0 seed)
-                GFxValue_ObjectInterface_SetElement(*listValObj, this->buttonText.value, 0, &entry);  // src: GUESS (low)
-            }
-            {
-                GVal entry(sExit);  // src: GUESS (medium) (list entry 1 seed)
-                GFxValue_ObjectInterface_SetElement(*listValObj, this->buttonText.value, 1, &entry);  // src: GUESS (low)
-            }
-            {
-                GVal entry(sCraft);  // src: GUESS (medium) (list entry 3 seed)
-                GFxValue_ObjectInterface_SetElement(*listValObj, this->buttonText.value, 3, &entry);  // src: GUESS (low)
-            }
+    *(void**)self = GRefCountImplCore_vftable;
+    this->_refCount = 1;
+    *(void**)self = CraftingSubMenus_CraftingSubMenu_vftable;
+    ((Struct_14091abb0_self*)self)->craftingSubMenusCraftingSubMenuVtbl = CraftingSubMenus_CraftingSubMenu_vftable_BSTEventSink;
+    if (*movieRef)
+        RefCountImpl_AddRef((void*)*movieRef);
+    *(long long*)&this->view = *movieRef;
+    *(long long*)&this->furniture = ctxArg;
+    this->craftingMenu.objectInterface = nullptr;
+    this->craftingMenu.type = 0;
+    this->itemList.objectInterface = nullptr;
+    this->itemList.type = 0;
+    this->entryList.objectInterface = nullptr;
+    this->entryList.type = 0;
+    this->itemInfo.objectInterface = nullptr;
+    this->itemInfo.type = 0;
+    this->bottomBarInfo.objectInterface = nullptr;
+    this->bottomBarInfo.type = 0;
+    this->additionalDescription.objectInterface = nullptr;
+    this->additionalDescription.type = 0;
+    this->menuName.objectInterface = nullptr;
+    this->menuName.type = 0;
+    long long* listValObj = (long long*)(self + 0xe0);  // src: GUESS (medium) (GFx value slot at +0xE0 used as obj handle)
+    *listValObj = 0;
+    this->buttonText.type = 0;
+    *(unsigned char*)&this->showsItemCardName = 1;
+    GETVAR(0x38, str_Menu);
+    GFxValue_ObjectInterface_Invoke((long long)this->craftingMenu.objectInterface, this->craftingMenu.value, 0, str_gotoAndStop, nameArg, 1,  // src: GUESS (low)
+                                    (this->craftingMenu.type & 0x8f) == 8);
+    ((GFxMovieView*)this->view)->vtbl->Advance((GFxMovieView*)this->view, 0.0f, 2);
+    GFxValue_ObjectInterface_Invoke((long long)this->craftingMenu.objectInterface, this->craftingMenu.value, 0, str_Initialize, 0, 0,  // src: GUESS (low)
+                                    (this->craftingMenu.type & 0x8f) == 8);
+    GETVAR(0x50, str_MenuItemList);
+    GETVAR(0x80, str_MenuItemInfo);
+    GETVAR(0x98, str_MenuBottomBarInfo);
+    GETVAR(0xb0, str_MenuAdditionalDescription);
+    GETVAR(0xc8, str_MenuMenuName);
+    GETVAR(0xe0, str_MenuButtonText);
+    Opaque_14091abb0_listMem* listMem = (Opaque_14091abb0_listMem*)MemoryManager::Instance().Allocate(0x40, 0, false);  // src: GUESS (low) (allocation of first helper)
+    void* helperA = 0;  // src: GUESS (low) (helper object stored at +0x28)
+    if (listMem)
+        helperA = ItemCard_ctor(listMem, self + 0x18);  // src: GUESS (low)
+    *(void**)&this->itemCard = helperA;
+    MenuItemEntry* helperMem = (MenuItemEntry*)MemoryManager::Instance().Allocate(0x18, 0, false);  // src: GUESS (low) (allocation of second helper)
+    MenuItemEntry* helperB = 0;  // src: GUESS (low) (helper object stored at +0x30)
+    if (helperMem)
+        helperB = (MenuItemEntry*)PlayerInfoUpdater_ctor(helperMem, self + 0x18);  // src: GUESS (low)
+    *(void**)&this->bottomBar = helperB;
+    if ((this->buttonText.type & 0x8f) == 7) {
+        {
+            GVal entry(sSelect);  // src: GUESS (medium) (list entry 0 seed)
+            GFxValue_ObjectInterface_SetElement(*listValObj, this->buttonText.value, 0, &entry);  // src: GUESS (low)
         }
-        unsigned typeBits = this->craftingMenu.type & 0x8f;  // src: GUESS (medium) (masked type field of the clip value)
-        if (typeBits - 6 <= 2)
-            GFxValue_ObjectInterface_Invoke((long long)this->craftingMenu.objectInterface, this->craftingMenu.value, 0, str_UpdateButtonText, 0, 0, typeBits == 8);  // src: GUESS (low)
-        ((Inventory3DManager*)g_pInventory3DManager)->Begin3D(1);
-        Struct_14091abb0_singleton* singleton = (Struct_14091abb0_singleton*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (medium) (UI singleton, registered at +0x528)
-        BSTEventSource_TESFurnitureEvent_RegisterSink((char*)&singleton->unk528, self + 0x10);  // src: GUESS (low)
-        return (CraftingSubMenus__CraftingSubMenu*)self;  // src: GUESS (low)
-    } catch (...) {
-        throw;
+        {
+            GVal entry(sExit);  // src: GUESS (medium) (list entry 1 seed)
+            GFxValue_ObjectInterface_SetElement(*listValObj, this->buttonText.value, 1, &entry);  // src: GUESS (low)
+        }
+        {
+            GVal entry(sCraft);  // src: GUESS (medium) (list entry 3 seed)
+            GFxValue_ObjectInterface_SetElement(*listValObj, this->buttonText.value, 3, &entry);  // src: GUESS (low)
+        }
     }
+    unsigned typeBits = this->craftingMenu.type & 0x8f;  // src: GUESS (medium) (masked type field of the clip value)
+    if (typeBits - 6 <= 2)
+        GFxValue_ObjectInterface_Invoke((long long)this->craftingMenu.objectInterface, this->craftingMenu.value, 0, str_UpdateButtonText, 0, 0, typeBits == 8);  // src: GUESS (low)
+    ((Inventory3DManager*)g_pInventory3DManager)->Begin3D(1);
+    Struct_14091abb0_singleton* singleton = (Struct_14091abb0_singleton*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (medium) (UI singleton, registered at +0x528)
+    BSTEventSource_TESFurnitureEvent_RegisterSink((char*)&singleton->unk528, self + 0x10);  // src: GUESS (low)
+    return (CraftingSubMenus__CraftingSubMenu*)self;  // src: GUESS (low)
 }
 
 // sub_14091c1f0  name: CraftingSubMenus::CraftingSubMenu::~CraftingSubMenu  // src: EXE (RTTI CraftingSubMenus::CraftingSubMenu; destructor stores vtbl_1419738b8)

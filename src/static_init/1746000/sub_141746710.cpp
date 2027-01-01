@@ -1,21 +1,7 @@
-// name: RegisterConcreteFormFactory_TESObjectANIO  // src: GUESS (confidence: medium) (Calls sub_1401e2e40 with form type 0x53 83 between two vtable-pointer global assignments; the commen)
-// sub_141746710: register ConcreteFormFactory<TESObjectANIO,83>, reset global to IFormFactory vtable, return it
-#include "global_names.h"  // global names
+// name: ConcreteFormFactory<TESObjectANIO, 83>::~ConcreteFormFactory  // src: EXE (the vtable it sets is the one of ConcreteFormFactory<TESObjectANIO, 83>, by its RTTI; called for the static object when the game ends)
+#include "form_factory.h"
+
 extern "C" char DAT_141815528[];
-extern "C" char DAT_1417df350[];
-extern "C" void* DAT_14207af20;
-extern "C" void IFormFactory_UnregisterFormFactory(unsigned char idx);  // 1401e2e40
+extern "C" form_factory::Factory<83, ConcreteFormFactory_TESObjectANIO_83_vftable> DAT_14207af20;
 
-namespace {
-struct Guard {
-    ~Guard() {}
-};
-}
-
-extern "C" void** sub_141746710() {
-    Guard g;
-    g_ConcreteFormFactory_TESObjectANIO_83 = (void*)ConcreteFormFactory_TESObjectANIO_83_vftable;
-    IFormFactory_UnregisterFormFactory(0x53);
-    g_ConcreteFormFactory_TESObjectANIO_83 = (void*)IFormFactory_vftable;
-    return (void**)IFormFactory_vftable;
-}
+extern "C" void sub_141746710() throw(...) { g_ConcreteFormFactory_TESObjectANIO_83.~Factory(); }

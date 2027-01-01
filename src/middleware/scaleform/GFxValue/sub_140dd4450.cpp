@@ -2,7 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Builds a 0x20-byte record from a2 via callees, links it into a list node at a1+0x18, then returns sub_140d3f180 over a local vector.
 #include "types/Struct_140dd3dc0.h"
-#include "types/Struct_140d4aca0.h"
+#include "types/GFxMovieRoot__ActionEntry.h"
 #include "types/GFxIMEManager.h"
 #include <windows.h>
 
@@ -104,21 +104,21 @@ extern "C" long long sub_140dd4450(GFxIMEManager* self, char* string) {
         GArrayDataBase_GASValue_ResizeNoConstruct(&v, &v, 1);
         GASValue_ctor_0b700((char*)v.data - 0x20 + (v.n << 5), &s.tag);
         GASValue_dtor(&s.tag);
-        Struct_140d4aca0* actionEntry = (Struct_140d4aca0*)GFxMovieRoot_ActionQueueType_InsertEntry((char*)((Struct_140dd4450_unk00*)impl->movieRoot)->ActionQueue, 4);
+        GFxMovieRoot__ActionEntry* actionEntry = (GFxMovieRoot__ActionEntry*)GFxMovieRoot_ActionQueueType_InsertEntry((char*)((Struct_140dd4450_unk00*)impl->movieRoot)->ActionQueue, 4);
         Struct_140dd4450_v9* unk58 = (Struct_140dd4450_v9*)((Struct_140dd4450_unk00*)impl->movieRoot)->mainMovie;
-        actionEntry->actionType = 4;
+        (*(int32_t*)&actionEntry->Type) = 4;
         if (unk58)
             ++unk58->refCount;
-        char* unk10 = (char*)actionEntry->character;
+        char* unk10 = (char*)actionEntry->pCharacter;
         if (unk10)
             GRefCountNTSImpl_Release(unk10);
-        actionEntry->character = unk58;
-        char* unk18 = (char*)actionEntry->unk18;
+        actionEntry->pCharacter = (GFxASCharacter*)unk58;
+        char* unk18 = (char*)actionEntry->pActionBuffer;
         if (unk18)
             GRefCountNTSImpl_Release(unk18);
-        actionEntry->unk18 = 0;
-        actionEntry->callback = (void*)sub_140dd5960;
-        GArray_GASValue_assign(&actionEntry->callArguments, &v);
+        actionEntry->pActionBuffer = 0;
+        (*(void**)&actionEntry->CFunction) = (void*)sub_140dd5960;
+        GArray_GASValue_assign(&(*(void**)&actionEntry->FunctionParams), &v);
         if (--stringRef->refCount == 0)
             GASStringNode_ReleaseNode((Obj*)stringRef);
     }

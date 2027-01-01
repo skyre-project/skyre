@@ -17,6 +17,7 @@
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "global_names.h"  // global names
 #include "types/bhkSphereShape.h"
+#include "new_object.h"
 
 namespace {
 // Struct_1410bc630_constraint: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
@@ -207,24 +208,29 @@ bhkBreakableConstraint* bhkBreakableConstraint::DeletingDtor(int flags /* src: G
     return this;
 }
 
-// sub_1410bc4f0  name: bhkBreakableConstraint::Create  // src: GUESS (confidence: medium) (TLS-tagged 0x20-byte allocation, bhkRefObject ctor call, vtable store, returns new object or null)
-// sub_1410bc4f0: TLS-tagged alloc of 0x20 bytes; constructs bhkBreakableConstraint (returns obj or null).
-// static
-bhkBreakableConstraint* bhkBreakableConstraint::Create_1410bc4f0() {
-    SKD_FN(1410bc4f0);
-    AutoMemContext tag(MC_HAVOK_CONSTRAINT);  // src: GUESS (medium) (TLS tag scoped to this allocation)
-    bhkConstraint* obj = (bhkConstraint*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium)
-    if (obj) {
-        obj->Construct();  // src: GUESS (low)
+MADE_BY(bhkRefObject, 0x20, 141082510);
+namespace made {
+namespace {
+struct bhkBreakableConstraint : bhkRefObject {
+    __forceinline bhkBreakableConstraint() {
+        bhkConstraint* obj = (bhkConstraint*)this;
         ((void**)obj)[3] = 0;
         *(void**)obj = bhkConstraint_vftable;
         ++bhkConstraint_iCount;
         *(void**)obj = bhkBreakableConstraint_vftable;
         ++g_bhkBreakableConstraint_count;
-    } else {
-        obj = 0;
     }
-    return (bhkBreakableConstraint*)obj;  // src: GUESS (low)
+};
+}
+}  // namespace made
+
+// sub_1410bc4f0  name: bhkBreakableConstraint::Create  // src: GUESS (confidence: medium) (TLS-tagged 0x20-byte allocation, bhkRefObject ctor call, vtable store, returns new object or null)
+// sub_1410bc4f0: TLS-tagged alloc of 0x20 bytes; constructs bhkBreakableConstraint (returns obj or null).
+// static
+bhkBreakableConstraint* bhkBreakableConstraint::Create_1410bc4f0() {
+    SKD_FN(1410bc4f0);
+    AutoMemContext context(MC_HAVOK_CONSTRAINT);
+    return (bhkBreakableConstraint*)new made::bhkBreakableConstraint;
 }
 
 // sub_1410bc630  name: bhkBreakableConstraint::Create  // src: GUESS (confidence: medium) (allocates 0x20 bytes via MemoryManager, runs bhkRefObject ctor, sets vtable, returns the new object )

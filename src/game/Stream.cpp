@@ -24,16 +24,6 @@ struct Stream_1402fedf0 {
     bool useBuf;
 };
 namespace {
-// Struct_1409bb300_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1409bb300_self {
-    unsigned char _pad_0[0xC];
-    unsigned char swapBytes[0x4];           // 0C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    void* streamBuffer;                        // 10  src: GUESS (medium)
-    unsigned char useStreamBuffer[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409bb300_self) == 0x20, "Struct_1409bb300_self layout");
-}
-namespace {
 // Struct_1409bb300_writer: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409bb300_writer {
     unsigned char _pad_0[0x10];
@@ -165,15 +155,15 @@ int Stream::WriteStringWithLength(const char* str /* src: GUESS (high) */, bool 
 int Stream::WriteU16(unsigned short value /* src: GUESS (medium) */) {
     SKD_FN(1409bb300);
     unsigned short out = value;  // src: GUESS (medium)
-    if (*((char*)((Struct_1409bb300_self*)this)->swapBytes))
+    if (*((char*)this->swapBytes))
         out = _byteswap_ushort(out);
     // Unbuffered path: hand the value to the stream's virtual write.
-    if (!*((char*)((Struct_1409bb300_self*)this)->useStreamBuffer) || !((Struct_1409bb300_self*)this)->streamBuffer)
+    if (!*((char*)this->useStreamBuffer) || !this->streamBuffer)
         return (*(int (**)(void*, unsigned long long, unsigned short*))(*(char**)this + 0x28))(this, 2, &out);
     int status = BSStorage_PrepareStreamBuffer(this, 2);  // src: GUESS (medium)
     if (!status) {
         // Buffered path: store at the write cursor and advance it by 2 bytes.
-        Struct_1409bb300_writer* writer = (Struct_1409bb300_writer*)*(char**)&((Struct_1409bb300_self*)this)->streamBuffer;  // src: GUESS (low)
+        Struct_1409bb300_writer* writer = (Struct_1409bb300_writer*)*(char**)&this->streamBuffer;  // src: GUESS (low)
         *(unsigned short*)writer->writePos = out;
         *(unsigned long long*)&writer->writePos += 2;
     }

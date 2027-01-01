@@ -12,7 +12,7 @@
 #include "types/NiTimeController.h"
 #include "types/MoviePlaybackEntry.h"
 #include "types/Struct_1409644d0.h"
-#include "types/Struct_140352f10.h"
+#include "types/UI.h"
 #include "types/BSLightingShaderProperty.h"
 #include "types/UIMessage.h"
 #include "types/MemoryManager.h"
@@ -43,7 +43,7 @@
 #include "types/TESModel.h"
 #include "types/TESModelTextureSwap.h"
 #include <windows.h>
-#include "types/Struct_140152b50.h"
+#include "types/BSResourceEntry.h"
 #include "types/ButtonEvent.h"
 
 namespace {
@@ -665,8 +665,8 @@ long long MistMenu::PostDisplay(long long unusedArg /* src: GUESS (low) */) {
     SKD_FN(140965180);
     // loading overlay flag (the sub_ comment calls this a1+0x137)
     if (this->isEffectStopped) {
-        Struct_140352f10* loadGlobal = (Struct_140352f10*)UI_pInstance;  // src: GUESS (low)
-        if (loadGlobal->unk164 != 0)
+        UI* loadGlobal = (UI*)UI_pInstance;  // src: GUESS (low)
+        if (loadGlobal->numItemMenus != 0)
             return (long long)loadGlobal;
     }
     // retail rsp+0x20..0x68: four zeroed xmm + a zeroed qword -- sub_1414ec730 saves 3 x 0x18 bytes of state here.
@@ -987,7 +987,7 @@ void* MistMenu::SetLogoNIF(TESModelTextureSwap* sourceModel /* src: GUESS (low) 
                         UI3DSceneManager_pInstance->DetachChild(child);
                 }
             }
-            Struct_140152b50* staleNode = (Struct_140152b50*)(((Struct_140965490_DAT_143258430*)(*(char**)&MistMenu_pMenu))->logoModel);  // src: GUESS (medium)
+            BSResourceEntry* staleNode = (BSResourceEntry*)(((Struct_140965490_DAT_143258430*)(*(char**)&MistMenu_pMenu))->logoModel);  // src: GUESS (medium)
             if (staleNode) {
                 ((Struct_140965490_DAT_143258430*)(*(char**)&MistMenu_pMenu))->logoModel = 0;
                 BSModelDB_ReleaseEntry(staleNode);

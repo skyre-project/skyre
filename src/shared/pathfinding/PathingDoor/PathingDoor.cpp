@@ -198,18 +198,14 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 PathingDoor* PathingDoor::Construct(int value /* src: GUESS (low) */) {
     SKD_FN(1404e0e00);
     // Byte view used for the embedded-member offsets (+0x18, +0x48).
-    try {
-        this->BSPathingDoor::_refCount = 0;
-        (*(void**)this) = PathingDoor_vftable;
-        this->doorID = value;
-        this->doorHandle = 0;
-        BSPathingLocation_ctor_b65c0(&this->thisSideDoorLoc[0]);
-        BSPathingLocation_ctor_b65c0(&this->otherSideDoorLoc[0]);
-        this->thisSideDoorLocFlags |= 2;
-        this->otherSideDoorLocFlags |= 2;
-    } catch (...) {
-        throw;
-    }
+    this->BSPathingDoor::_refCount = 0;
+    (*(void**)this) = PathingDoor_vftable;
+    this->doorID = value;
+    this->doorHandle = 0;
+    BSPathingLocation_ctor_b65c0(&this->thisSideDoorLoc[0]);
+    BSPathingLocation_ctor_b65c0(&this->otherSideDoorLoc[0]);
+    this->thisSideDoorLocFlags |= 2;
+    this->otherSideDoorLocFlags |= 2;
     return this;
 }
 

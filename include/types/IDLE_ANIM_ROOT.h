@@ -8,5 +8,5 @@
 
 struct NiFormArray;  // classhdr: method type
 struct IDLE_ANIM_ROOT {
-    SKD_METHOD NiFormArray* Construct(void* src /* src: GUESS (medium) */);           // sub_1403b82f0
+    __declspec(noinline) NiFormArray* Construct(void* src /* src: GUESS (medium) */);           // sub_1403b82f0
 };

@@ -309,11 +309,10 @@ extern "C" char* DAT_14219e5c0;
 // module TLS +0x768
 #include "skd_ints.h"
 #include "global_names.h"  // global names
-#include "types/Struct_1402e6e50.h"
+#include "types/ExtraSayToTopicInfo.h"
 #include "types/Struct_1403ef3c0_DAT_14209ce58_el.h"
 struct PlayerCharacter;
-struct Struct_14017be10;
-extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, Struct_14017be10* out);  // 14017ebe0
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, TESObjectREFR** out);  // 14017ebe0
 extern "C" InterfaceStrings* DAT_1421a05c8;  // class: InterfaceStrings (src: COMMONLIB InterfaceStrings::Singleton; layout checked against the original constructor)
 extern "C" void MenuTopicManager_SpeakerShutMenu(char* self, char* target, bool closeMenu);  // 1405f0ad0
 namespace {
@@ -883,7 +882,7 @@ long long MenuTopicManager::ProcessEvent(MenuOpenCloseEvent* request /* src: GUE
         if (*(char**)request == g_pInterfaceStrings->dialogueMenu.data && !*(&request->opening)) {
             Struct_1405ee850_outObj* outObj = 0;  // src: GUESS (medium) out param of lookup
             // resolve the speaker handle at +0x68 (BSPointerHandle::GetAndInvalidate)
-            BSPointerHandleManagerInterface_GetSmartPointer(&this->speaker, (Struct_14017be10*)&outObj);
+            BSPointerHandleManagerInterface_GetSmartPointer(&this->speaker, (TESObjectREFR**)&outObj);
             Struct_1405ee850_outObj* refObj = outObj;  // src: GUESS (medium) refcounted result
             if (outObj)
                 this->shutMenu = true;
@@ -925,7 +924,7 @@ void MenuTopicManager::ClearData() {
     AutoMemContext tag(MC_AI_DIALOGUE);
     HandleRef href;
     href.p = 0;
-    BSPointerHandleManagerInterface_GetSmartPointer(&this->speaker, (Struct_14017be10*)&href.p);
+    BSPointerHandleManagerInterface_GetSmartPointer(&this->speaker, (TESObjectREFR**)&href.p);
     Character* handle = (Character*)href.p;  // src: GUESS (medium) resolved owner handle [retyped handle -> Character: GUESS (confidence: medium), read off the code]
 
     bool resetOwner = false;
@@ -1022,7 +1021,7 @@ void MenuTopicManager::UpdateDialogueQueue(bool skipSort /* src: GUESS (low) */,
     SKD_FN(1405eee10);
     AutoMemContext tag(MC_AI_DIALOGUE);
     RefGuard actor;
-    BSPointerHandleManagerInterface_GetSmartPointer(&this->speaker, (Struct_14017be10*)&actor.p);
+    BSPointerHandleManagerInterface_GetSmartPointer(&this->speaker, (TESObjectREFR**)&actor.p);
     char* actorRef = actor.p;  // src: GUESS (medium)
     if (actorRef) {
         this->isGreetingPlayer = false;
@@ -1281,7 +1280,7 @@ void MenuTopicManager::AdvanceDialogue() {
     SKD_FN(1405efe90);
     RefGuard_1405efe90 speaker;  // releases the reference at the end
     CSGuard lock((LPCRITICAL_SECTION)this->criticalSection);
-    BSPointerHandleManagerInterface_GetSmartPointer(&this->speaker, (Struct_14017be10*)&speaker.p);
+    BSPointerHandleManagerInterface_GetSmartPointer(&this->speaker, (TESObjectREFR**)&speaker.p);
     if (speaker.p)
         Advance(this, (TESObjectREFR*)speaker.p);
     this->topicListPending = false;
@@ -1300,7 +1299,7 @@ long long MenuTopicManager::LoadNextTopicList() {
     TESTopicKeyEntry* cur = nullptr;  // src: GUESS (medium)
     Struct_1405f04b0_refObj* refHandle = 0;  // src: GUESS (medium)
     unsigned hash = 0;  // src: GUESS (medium)
-    BSPointerHandleManagerInterface_GetSmartPointer(&this->speaker, (Struct_14017be10*)&refHandle);
+    BSPointerHandleManagerInterface_GetSmartPointer(&this->speaker, (TESObjectREFR**)&refHandle);
     if (entry || (entry = (Struct_1405f04b0_entry*)this->lastSelectedDialogue) != nullptr) {
         extra = entry->extraData;
         if (!entry->unk48) {
@@ -1374,7 +1373,7 @@ void MenuTopicManager::SkipText() {
         if (owner)
             ownerBase = owner->topicInfo;
         char* refPtr = 0;  // src: GUESS (medium)
-        BSPointerHandleManagerInterface_GetSmartPointer(&self->speaker, (Struct_14017be10*)&refPtr);
+        BSPointerHandleManagerInterface_GetSmartPointer(&self->speaker, (TESObjectREFR**)&refPtr);
         RefGuard_1405f0820 g;
         g.p = refPtr;
         Actor* refTarget = 0;  // src: GUESS (low)
@@ -1383,7 +1382,7 @@ void MenuTopicManager::SkipText() {
             refTarget = refObj;
         // Owner-flag test; falls through to the state machine below when it fails.
         if ((ownerBase && ((ownerBase->unk3C >> 6) & 1)) || (self->lastSelectedDialogue && self->lastSelectedDialogue->topicRecord && self->lastSelectedDialogue->topicRecord->nextNode)) {
-            if (refObj && ((refTarget && Actor_IsTalking((char*)refTarget)) || (ExtraDataList_GetExtraDataByType((char*)&refObj->extraList) && !((Struct_1402e6e50*)(ExtraDataList_GetExtraDataByType((char*)&refObj->extraList)))->isVoicePaused))) {
+            if (refObj && ((refTarget && Actor_IsTalking((char*)refTarget)) || (ExtraDataList_GetExtraDataByType((char*)&refObj->extraList) && !((ExtraSayToTopicInfo*)(ExtraDataList_GetExtraDataByType((char*)&refObj->extraList)))->voicePaused))) {
                 ((void (*)(char*))(*(const Actor_vtbl**)refObj)->StopCurrentDialogue)((char*)refObj);
                 *(short*)&self->topicListPending = 0;
             } else {
@@ -1415,7 +1414,7 @@ void MenuTopicManager::SkipText() {
 bool MenuTopicManager::GetSpeakerAsActor(void** outObj /* src: GUESS (medium) */) {
     SKD_FN(1405f0a50);
     Struct_1405f0a50_foundObj* foundObj = 0;  // src: GUESS (medium) (object found by lookup at this+0x68)
-    BSPointerHandleManagerInterface_GetSmartPointer(&this->speaker, (Struct_14017be10*)&foundObj);
+    BSPointerHandleManagerInterface_GetSmartPointer(&this->speaker, (TESObjectREFR**)&foundObj);
     RefGuard_1405f0a50 lookupGuard;  // src: GUESS (medium) (releases the lookup reference on exit)
     lookupGuard.p = (char*)foundObj;
     char* storedObj = 0;  // src: GUESS (medium) (value stored to *outObj, null unless tag matches)
@@ -1433,7 +1432,7 @@ long long MenuTopicManager::SetTargetFromHandle(TESTopic* other /* src: GUESS (l
     try {
         Struct_1405f1110_validRef* validRef = 0;  // src: GUESS (medium) (set only when type byte at +0x1A is 0x3E)
         Struct_1405f0a50_foundObj* handleRef = 0;  // src: GUESS (medium) (ref resolved from this+0x68)
-        BSPointerHandleManagerInterface_GetSmartPointer(&this->speaker, (Struct_14017be10*)&handleRef);
+        BSPointerHandleManagerInterface_GetSmartPointer(&this->speaker, (TESObjectREFR**)&handleRef);
         long long result = (long long)handleRef;  // src: GUESS (low) (return value, defaults to the resolved ref)
         if (handleRef && handleRef->formType == 0x3E)
             validRef = (Struct_1405f1110_validRef*)handleRef;
@@ -1486,7 +1485,7 @@ long long MenuTopicManager::SetTargetFromHandle(TESTopic* other /* src: GUESS (l
 void* MenuTopicManager::CreateMenuTopic(TESTopic* topic /* src: GUESS (medium) */, Opaque_1405f1560_extra* extra /* src: GUESS (low) */, char tailFlag /* src: GUESS (low) */) {
     SKD_FN(1405f1560);
     Actor* key = 0;  // src: GUESS (low) -- out value of sub_14017ebe0 on this+0x68
-    BSPointerHandleManagerInterface_GetSmartPointer(&this->speaker, (Struct_14017be10*)&key);
+    BSPointerHandleManagerInterface_GetSmartPointer(&this->speaker, (TESObjectREFR**)&key);
     BGSDialogueBranch* branch = topic->ownerBranch;  // src: GUESS (medium) -- owner branch of topic
     Ref ref(((long long)key));
     char* ownerRef = 0;  // src: GUESS (low)

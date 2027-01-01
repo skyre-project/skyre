@@ -5,21 +5,17 @@
 #include "global_names.h"  // global names
 
 extern "C" char DAT_1420bce08[];
-extern "C" long long sub_1404031c0(clib::hkArray* p) {
+extern "C" long long sub_1404031c0(clib::hkArray* p) throw(...) {
     long long result;
-    try {
-        p->size = 0;
-        int n = p->capacityAndFlags;
-        if (n < 0) {
-            p->data = 0;
-            p->capacityAndFlags = 0x80000000;
-            return result;
-        }
-        result = ((long long (*)(hkMemoryAllocator*, void*, unsigned))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, p->data, 8 * (n & 0x3fffffff));
+    p->size = 0;
+    int n = p->capacityAndFlags;
+    if (n < 0) {
         p->data = 0;
         p->capacityAndFlags = 0x80000000;
-    } catch (...) {
-        throw;
+        return result;
     }
+    result = ((long long (*)(hkMemoryAllocator*, void*, unsigned))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, p->data, 8 * (n & 0x3fffffff));
+    p->data = 0;
+    p->capacityAndFlags = 0x80000000;
     return result;
 }

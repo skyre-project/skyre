@@ -8,9 +8,5 @@ struct Opaque_141051060_ptr;
 
 // sub_140cde6a0 is MemoryManager::Deallocate; the pointer is the block being freed.
 extern "C" void sub_141051060(Opaque_141051060_ptr* ptr /* src: GUESS (medium) */) noexcept {
-    try {
-        MemoryManager::Instance().Deallocate(ptr, true);
-    } catch (...) {
-        throw;
-    }
+    MemoryManager::Instance().Deallocate(ptr, true);
 }

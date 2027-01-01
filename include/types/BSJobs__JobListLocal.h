@@ -42,7 +42,7 @@ struct BSJobs__JobListLocal {
     int32_t jobCountHint;                    // BC  // src: GUESS (confidence: medium) (constructor argument used to size the job array reserve)
     int32_t maxRunsPerPass;                  // C0  // src: GUESS (confidence: medium) (run budget RunJobsInternal takes when limited)
     uint32_t lastSignalJob;                  // C4  // src: FO4_PDB (confidence: medium) (BSJobs::JobListLocal::LastSignalJob)
-    unsigned char _pad_C8[0x4];
+    uint32_t unkC8;                           // C8  std::uint32_t
     uint32_t usedThreads;                    // CC  // src: FO4_PDB (confidence: high) JobListLocal::UsedThreads (thread count capped at 32, stored beside flags and priority in both constructors)
     uint32_t flags;                          // D0  // src: FO4_PDB (confidence: medium) (BSJobs::JobListLocal::Flags)
     uint8_t overallPriority;                 // D4  // src: FO4_PDB (confidence: medium) (BSJobs::JobListLocal::OverallPriority)

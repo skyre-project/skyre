@@ -5,14 +5,10 @@
 #include <stddef.h>
 #include "global_names.h"  // global names
 
-extern "C" void crt_NiFree(const char* a);  // 140eaca30
+extern "C" void crt_NiFree(const char* a) throw(...);  // 140eaca30
 extern "C" char DAT_141a61030[];
 
-extern "C" void sub_140fa3c50(clib::NiTArray<void>* array /* src: GUESS (medium) */) {
-    try {
-        array->__vftable = NiTArray_NiPointer_NiAVObject_Ptr_vftable;
-        crt_NiFree((char*)array->data);
-    } catch (...) {
-        throw;
-    }
+extern "C" void sub_140fa3c50(clib::NiTArray<void>* array /* src: GUESS (medium) */) noexcept {
+    array->__vftable = NiTArray_NiPointer_NiAVObject_Ptr_vftable;
+    crt_NiFree((char*)array->data);
 }

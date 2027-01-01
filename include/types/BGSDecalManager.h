@@ -19,7 +19,7 @@ struct BSTriShape;  // classhdr: method type
 struct BGSLoadGameBuffer;  // classhdr: method type
 struct BGSDecalManager {
     static SKD_METHOD bool IsValidDecalImpact(TESObjectREFR* self); // sub_140200340
-    SKD_METHOD void AddDecalEmitter(void* entry__p);    // sub_1401ff090
+    __declspec(noinline) void AddDecalEmitter(void* entry__p);    // sub_1401ff090
     SKD_METHOD BGSDecalNode* FindBGSDecalNode(NiNode* parentNode /* src: GUESS (medium) */, char requireFlag /* src: GUESS (medium) */); // sub_1401ff700
     SKD_METHOD unsigned char RemoveDecal(unsigned formId /* src: GUESS (medium) */, char useAltLookup /* src: GUESS (medium) */); // sub_1401ff8e0
     SKD_METHOD void RemoveAllDecals(bool keepLive /* src: GUESS (medium) */); // sub_1401ff9d0

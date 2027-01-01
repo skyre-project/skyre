@@ -51,36 +51,32 @@ extern "C" void sub_140ce8350(void* self, int interval);
 extern "C" BSWin32SystemUtility* BSWin32SystemUtility_func(void);  // 141598ef0
 extern "C" BSGameDataSystemUtility* BSGameDataSystemUtility_QInstance(void);  // 1415999d0
 
-extern "C" char* sub_14060ffb0(Struct_14060ffb0_singleton* singleton /* src: GUESS (medium) */) {
-    try {
-        g_InitGlobalManager_ptr = (char*)singleton;
-        Struct_14060ffb0_self* self = (Struct_14060ffb0_self*)&singleton->entries;  // src: GUESS (medium) sub-object at +0x8
-        BSTArrayHeapAllocator_ctor(self);
-        BSTArrayBase_ctor(&self->count);
-        singleton->poolBlock = 0;
-        *(unsigned int*)&singleton->textLength = 0;  // src: GUESS (confidence: low) (read off the code: member Struct_14060ffb0_singleton)
-        char* poolBlock = (char*)MemoryManager::Instance().Allocate(1, 0, 0);  // src: GUESS (medium) allocation from pool
-        singleton->poolBlock = poolBlock;
-        singleton->textCapacity = poolBlock != 0;
-        if (poolBlock) {
-            if (poolBlock != str_Empty_19)
-                crt_memcpy_s_0c240(poolBlock, 1, str_Empty_19, 0);
-            *(char*)singleton->poolBlock = 0;
-            singleton->textLength = 0;
-        } else {
-            singleton->textLength = 0;
-        }
-        singleton->unk68 = 0;
-        singleton->unk70 = 0xBF800000u;
-        singleton->unk78 = 0;
-        singleton->unk9C = 0;
-        singleton->unkB0 = 0;
-        sub_140ce8350(&singleton->unk78, 0);  // src: GUESS (low)
-        BSWin32SystemUtility_func();
-        BSGameDataSystemUtility* target = BSGameDataSystemUtility_QInstance();  // src: GUESS (low) object whose +0x6D0 slot is patched
-        *(void**)&target->dlcAddedCallback = (void*)sub_140610950;
-        return (char*)singleton;  // src: GUESS (low)
-    } catch (...) {
-        throw;
+extern "C" char* sub_14060ffb0(Struct_14060ffb0_singleton* singleton /* src: GUESS (medium) */) throw(...) {
+    g_InitGlobalManager_ptr = (char*)singleton;
+    Struct_14060ffb0_self* self = (Struct_14060ffb0_self*)&singleton->entries;  // src: GUESS (medium) sub-object at +0x8
+    BSTArrayHeapAllocator_ctor(self);
+    BSTArrayBase_ctor(&self->count);
+    singleton->poolBlock = 0;
+    *(unsigned int*)&singleton->textLength = 0;  // src: GUESS (confidence: low) (read off the code: member Struct_14060ffb0_singleton)
+    char* poolBlock = (char*)MemoryManager::Instance().Allocate(1, 0, 0);  // src: GUESS (medium) allocation from pool
+    singleton->poolBlock = poolBlock;
+    singleton->textCapacity = poolBlock != 0;
+    if (poolBlock) {
+        if (poolBlock != str_Empty_19)
+            crt_memcpy_s_0c240(poolBlock, 1, str_Empty_19, 0);
+        *(char*)singleton->poolBlock = 0;
+        singleton->textLength = 0;
+    } else {
+        singleton->textLength = 0;
     }
+    singleton->unk68 = 0;
+    singleton->unk70 = 0xBF800000u;
+    singleton->unk78 = 0;
+    singleton->unk9C = 0;
+    singleton->unkB0 = 0;
+    sub_140ce8350(&singleton->unk78, 0);  // src: GUESS (low)
+    BSWin32SystemUtility_func();
+    BSGameDataSystemUtility* target = BSGameDataSystemUtility_QInstance();  // src: GUESS (low) object whose +0x6D0 slot is patched
+    *(void**)&target->dlcAddedCallback = (void*)sub_140610950;
+    return (char*)singleton;  // src: GUESS (low)
 }

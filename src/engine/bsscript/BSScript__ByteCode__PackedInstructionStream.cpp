@@ -76,11 +76,7 @@ extern "C" unsigned int BSCRC32_GenerateCRC_e2510(void* out /* src: GUESS (low) 
 void BSScript__ByteCode__PackedInstructionStream::Destruct_1414a3150() {
     SKD_FN(1414a3150);
     BSScript__ByteCode__PackedInstructionStream* instructionStream = this;
-    try {
-        BSScript_ByteCode_PackedInstructionStream_RemoveInstructions(instructionStream);
-    } catch (...) {
-        throw;
-    }
+    BSScript_ByteCode_PackedInstructionStream_RemoveInstructions(instructionStream);
 }
 
 // sub_1414a3170  name: BSScript::ByteCode::PackedInstructionStream::Adopt  // src: FO4_PDB (order: between 1414a29f0 and 1414a3350; same size, bytes alike, no other candidate close, callees or strings agree; FO4 size 75, here 75)

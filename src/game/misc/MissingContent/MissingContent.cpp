@@ -214,37 +214,33 @@ __int64 MissingContent::Shutdown() {
 // MissingContent teardown: reset vtable/fields, release buffers, run member cleanups, tail-call base cleanup.
 void MissingContent::Destruct() {
     SKD_FN(141621be0);
-    try {
-        (*(void**)this) = MissingContent_vftable;
-        this->eventHandler = 0;
-        Opaque_141621be0_buf* buf = (Opaque_141621be0_buf*)this->eventHandlerControl;  // src: GUESS (low) (pointer released via sub_14010bd30)
-        this->eventHandlerControl = 0;
-        if (buf)
-            SharedPtrControlBlock_Decref(buf);
-        buf = (Opaque_141621be0_buf*)this->eventHandlerControl;
-        if (buf)
-            SharedPtrControlBlock_Decref(buf);
-        uint64_t capacity = this->contentListCapacity;  // src: GUESS (medium) (compared against 0x10, 0xf reset)
-        if (capacity >= 0x10) {
-            char* data = (char*)(*(void**)&this->contentListString);  // src: GUESS (medium) (heap block pointer)
-            if (capacity + 1 >= 0x1000) {
-                // large block: the real allocation pointer is stored just before the data
-                if ((uint64_t)(data - *(char**)(data - 8) - 8) > 0x1f)
-                    _invalid_parameter_noinfo_noreturn();
-                data = *(char**)(data - 8);
-            }
-            ((void (*)(void*))operator_delete_sized)(data);
+    (*(void**)this) = MissingContent_vftable;
+    this->eventHandler = 0;
+    Opaque_141621be0_buf* buf = (Opaque_141621be0_buf*)this->eventHandlerControl;  // src: GUESS (low) (pointer released via sub_14010bd30)
+    this->eventHandlerControl = 0;
+    if (buf)
+        SharedPtrControlBlock_Decref(buf);
+    buf = (Opaque_141621be0_buf*)this->eventHandlerControl;
+    if (buf)
+        SharedPtrControlBlock_Decref(buf);
+    uint64_t capacity = this->contentListCapacity;  // src: GUESS (medium) (compared against 0x10, 0xf reset)
+    if (capacity >= 0x10) {
+        char* data = (char*)(*(void**)&this->contentListString);  // src: GUESS (medium) (heap block pointer)
+        if (capacity + 1 >= 0x1000) {
+            // large block: the real allocation pointer is stored just before the data
+            if ((uint64_t)(data - *(char**)(data - 8) - 8) > 0x1f)
+                _invalid_parameter_noinfo_noreturn();
+            data = *(char**)(data - 8);
         }
-        this->unkA8 = 0;
-        this->contentListCapacity = 0xf;  // empty small-buffer capacity
-        this->contentListString = 0;
-        BSTArray_ClearOwnedEntries((char**)(&this->contentNames[0]));
-        BSTArrayBase_dtor_e0ca0(&this->unk90[0]);
-        BSTArrayHeapAllocator_dtor(&this->contentNames[0]);
-        this->UI_element::Destruct();
-    } catch (...) {
-        throw;
+        ((void (*)(void*))operator_delete_sized)(data);
     }
+    this->unkA8 = 0;
+    this->contentListCapacity = 0xf;  // empty small-buffer capacity
+    this->contentListString = 0;
+    BSTArray_ClearOwnedEntries((char**)(&this->contentNames[0]));
+    BSTArrayBase_dtor_e0ca0(&this->unk90[0]);
+    BSTArrayHeapAllocator_dtor(&this->contentNames[0]);
+    this->UI_element::Destruct();
 }
 
 // sub_1416225f0  name: MissingContent::MissingContent  // src: GUESS (confidence: high) (folder class is MissingContent; placement-new constructs MissingContentObj in place, sets vtable, ba)

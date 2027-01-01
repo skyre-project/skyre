@@ -50,8 +50,8 @@ struct BSResource__Location {
     uint32_t pad0C;                           // 0C  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void** Location();                       // sub_14020b1b0
-    SKD_METHOD BSResource__Location* Destruct_14020b300(unsigned flags /* src: GUESS (high) */); // sub_14020b300
+    __declspec(noinline) void** Location();                       // sub_14020b1b0
+    __declspec(noinline) BSResource__Location* Destruct_14020b300(unsigned flags /* src: GUESS (high) */) noexcept; // sub_14020b300
     SKD_METHOD void Destruct_140ed07b0();               // sub_140ed07b0
 };
 

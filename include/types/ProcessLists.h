@@ -32,7 +32,6 @@ struct PlayerCharacter;  // classhdr: method type
 struct BSTempEffectWeaponBlood;  // classhdr: method type
 struct BGSLoadGameBuffer;  // classhdr: method type
 struct Projectile;  // classhdr: method type
-struct Struct_14074cec0;  // classhdr: method type
 struct Struct_1407ef290;  // classhdr: method type
 struct ProcessLists {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
@@ -205,7 +204,7 @@ struct ProcessLists {
     SKD_METHOD void AddTempEffect(BSTempEffect* data /* src: GUESS (low) */); // sub_140784ad0
     SKD_METHOD int UpdateLowListHelp(char flag /* src: GUESS (low) */); // sub_14077c1e0
     SKD_METHOD uint16_t GetCrimeIndex(int listSlot /* src: GUESS (high) */, void* crimeItem /* src: GUESS (high) */); // sub_140782870
-    SKD_METHOD Struct_14074cec0* GetCrimeByIndex(int bucket, uint16_t index); // sub_1407828c0
+    SKD_METHOD Crime* GetCrimeByIndex(int bucket, uint16_t index); // sub_1407828c0
     SKD_METHOD void NotifyHandleListeners(void* dispatcher__p); // sub_1407836e0
     SKD_METHOD void NotifyReferenceSetChanged(void* sink /* src: GUESS (low) */); // sub_140783f40
     SKD_METHOD void AddUniqueHandleToArray(unsigned* handle /* src: GUESS (medium) */); // sub_1407882b0

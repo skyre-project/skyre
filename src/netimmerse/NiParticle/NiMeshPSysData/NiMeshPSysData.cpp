@@ -682,11 +682,7 @@ void NiMeshPSysData::ProcessClone(long long cloning /* src: GUESS (medium) */) {
 // NiMeshPSysData::NiMeshPSysData() – base ctor call, then field and embedded-array init
 NiMeshPSysData* NiMeshPSysData::Construct() {
     SKD_FN(140fa3b50);
-    try {
-        this->NiPSysData::Construct();
-    } catch (...) {
-        throw;
-    }
+    this->NiPSysData::Construct();
     (*(void**)this) = NiMeshPSysData_vftable;
     this->particleMeshes = nullptr;
     this->fillPoolsOnLoad = false;

@@ -34,38 +34,34 @@ extern "C" void BSTHashMap_Clear_45040(void* self);  // 140245040
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" void sub_140244ea0(void* self);
 
-extern "C" void sub_140244f90(clib::BSTScatterTable* self /* src: GUESS (high) */) {
-    try {
-        Struct_140244f90_entries* entries = (Struct_140244f90_entries*)*(char**)&self->entries;  // src: GUESS (medium) entry array base
-        int count;  // src: GUESS (medium) live entry count
-        if (entries) {
-            count = self->capacity;
-            if (count) {
-                char* entry = (char*)&entries->next;  // src: GUESS (medium) key slot of the first entry
-                do {
-                    --count;
-                    if (*(long long*)entry) {
-                        Opaque_140244f90_payload* payload = (Opaque_140244f90_payload*)((Struct_140244f90_entry*)entry)[-1].heldMap;  // src: GUESS (medium) entry payload pointer
-                        if (payload) {
-                            // payload is a nested map: clear it, then sized-free the 0x38-byte block
-                            BSTHashMap_Clear_45040(payload);
-                            operator_delete_sized(payload, 0x38);
-                        }
-                        *(long long*)entry = 0;
+extern "C" void sub_140244f90(clib::BSTScatterTable* self /* src: GUESS (high) */) throw(...) {
+    Struct_140244f90_entries* entries = (Struct_140244f90_entries*)*(char**)&self->entries;  // src: GUESS (medium) entry array base
+    int count;  // src: GUESS (medium) live entry count
+    if (entries) {
+        count = self->capacity;
+        if (count) {
+            char* entry = (char*)&entries->next;  // src: GUESS (medium) key slot of the first entry
+            do {
+                --count;
+                if (*(long long*)entry) {
+                    Opaque_140244f90_payload* payload = (Opaque_140244f90_payload*)((Struct_140244f90_entry*)entry)[-1].heldMap;  // src: GUESS (medium) entry payload pointer
+                    if (payload) {
+                        // payload is a nested map: clear it, then sized-free the 0x38-byte block
+                        BSTHashMap_Clear_45040(payload);
+                        operator_delete_sized(payload, 0x38);
                     }
-                    entry += 0x18;
-                } while (count);
-                count = self->capacity;
-            }
-        } else {
-            self->capacity = 0;
-            count = 0;
+                    *(long long*)entry = 0;
+                }
+                entry += 0x18;
+            } while (count);
+            count = self->capacity;
         }
-        self->free = count;
-        self->good = count;
-    } catch (...) {
-        throw;
+    } else {
+        self->capacity = 0;
+        count = 0;
     }
+    self->free = count;
+    self->good = count;
     // tail call: BSResource_DestroyEntryArray on the embedded array at self+8
     sub_140244ea0(((Struct_140244f90_self*)self)->entryArray);
 }

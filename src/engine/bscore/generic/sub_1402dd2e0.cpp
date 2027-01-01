@@ -10,10 +10,10 @@ extern "C" unsigned int* CreateRefHandle(void* outHandle, TESObjectREFR* refr); 
 struct MemoryManager;
 struct TESObjectREFR;
 
-extern "C" long long sub_1402dd2e0() {
+extern "C" long long sub_1402dd2e0() throw(...) {
     TESObjectREFR* result;  // src: GUESS (medium) (wrapped object returned to caller)
     TESObjectREFR* allocated;  // src: GUESS (medium) (0xA0-byte MM allocation)
-    try {
+    {
         // One-time init of the MM singleton; state 2 means already initialised.
         allocated = (TESObjectREFR*)MemoryManager::Instance().Allocate(0xA0, 0, false);
         if (allocated)
@@ -21,8 +21,6 @@ extern "C" long long sub_1402dd2e0() {
         else
             result = 0;
         CreateRefHandle(&allocated, result);
-    } catch (...) {
-        throw;
     }
     return (long long)result;
 }

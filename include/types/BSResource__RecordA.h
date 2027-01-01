@@ -7,6 +7,6 @@
 #include "skd.h"
 
 struct BSResource__RecordA {
-    SKD_METHOD void Destruct_1401ae860();               // sub_1401ae860
-    SKD_METHOD void Destruct_140ed02b0();               // sub_140ed02b0
+    __declspec(noinline) void Destruct_1401ae860();               // sub_1401ae860
+    __declspec(noinline) void Destruct_140ed02b0();               // sub_140ed02b0
 };

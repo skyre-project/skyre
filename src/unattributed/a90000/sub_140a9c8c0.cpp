@@ -5,7 +5,7 @@
 // Tables: length_code, dist_code, extra_lbits, base_length, extra_dbits, base_dist. Each symbol is
 // emitted through the length/distance trees (ushort pairs Code,Len with stride 4). Structure is
 // the decompiled flow; the bit writer is inlined as in the binary.
-#include "types/Struct_140a97980.h"
+#include "types/deflate_state.h"
 #include "global_names.h"  // global names
 extern "C" unsigned char DAT_1419b9760[];
 extern "C" unsigned char DAT_1419b9860[];
@@ -42,7 +42,7 @@ inline void send_code(char* s /* src: GUESS (high) */, unsigned int c /* src: GU
 }
 }
 
-extern "C" void sub_140a9c8c0(Struct_140a97980* self /* src: GUESS (high) */, unsigned short* ltree /* src: GUESS (medium) */, unsigned short* dtree /* src: GUESS (medium) */) {
+extern "C" void sub_140a9c8c0(deflate_state* self /* src: GUESS (high) */, unsigned short* ltree /* src: GUESS (medium) */, unsigned short* dtree /* src: GUESS (medium) */) {
     unsigned int lx = 0;  // src: GUESS (medium) (match index)
     unsigned int n = self->literalCount;  // src: GUESS (medium) (match count)
     unsigned char* lit = (unsigned char*)self->literalBuffer;  // src: GUESS (medium) (literal buffer)

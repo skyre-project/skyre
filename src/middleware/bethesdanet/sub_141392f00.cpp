@@ -28,17 +28,13 @@ static_assert(sizeof(Struct_141392f00_a2) == 0x18, "Struct_141392f00_a2 layout")
 }
 extern "C" void bnet_FixedVector_0x20_8_push_back(void*, void*);  // 14139c5a0
 
-extern "C" void* sub_141392f00(Struct_141392f00_a1* self /* src: GUESS (medium) */, Struct_141392f00_a2* object /* src: GUESS (low) */) {
+extern "C" void* sub_141392f00(Struct_141392f00_a1* self /* src: GUESS (medium) */, Struct_141392f00_a2* object /* src: GUESS (low) */) throw(...) {
     typedef void* (*Fn)(void*);
-    try {
-        bnet_FixedVector_0x20_8_push_back(&self->entries, object);
-        Fn fn = *(Fn*)((Struct_141392f00_a2_2*)object)->deleter;
-        void* r = (void*)fn;
-        if (fn)
-            r = fn(object->resource);
-        object->resource = 0;
-        return r;
-    } catch (...) {
-        throw;
-    }
+    bnet_FixedVector_0x20_8_push_back(&self->entries, object);
+    Fn fn = *(Fn*)((Struct_141392f00_a2_2*)object)->deleter;
+    void* r = (void*)fn;
+    if (fn)
+        r = fn(object->resource);
+    object->resource = 0;
+    return r;
 }

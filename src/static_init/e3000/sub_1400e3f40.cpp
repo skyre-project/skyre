@@ -21,27 +21,23 @@ struct AllocFunctorLocal {
 }
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" int sub_1400e3f40() {
-    try {
-        BSResource_ID_ctor((long long*)DAT_143273b48, str_wav);
-        AllocFunctorLocal allocFunctor;
-        allocFunctor.vt = (void*)BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_36_vftable;
-        allocFunctor.pcap = &g_RegisterFuzFileExtension_data;
-        unsigned r = BSTArrayBase_AddUninitialized((unsigned*)g_InitGuardedStaticGlobal_BSTArrayBase, (IAllocatorFunctor*)&allocFunctor,
-                                   (unsigned)g_RegisterFuzFileExtension_data & 0x7FFFFFFFu, 12u);
-        unsigned res = r;
-        if (res != 0xFFFFFFFFu) {
-            int* base = g_RegisterFuzFileExtension_data >= 0 ? (int*)g_BSXAudio2DataSrc_DoQueuedSyncOpen_data : (int*)&g_BSXAudio2DataSrc_DoQueuedSyncOpen_data;
-            size_t idx = (size_t)r;
-            size_t k = idx + idx * 2;
-            base[k] = DAT_143273b48[0];
-            base[k + 1] = DAT_143273b4c;
-            int b = DAT_143273b50;
-            base[k + 2] = b;
-            res = (unsigned)b;
-        }
-        return (int)res;
-    } catch (...) {
-        throw;
+extern "C" int sub_1400e3f40() throw(...) {
+    BSResource_ID_ctor((long long*)DAT_143273b48, str_wav);
+    AllocFunctorLocal allocFunctor;
+    allocFunctor.vt = (void*)BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_36_vftable;
+    allocFunctor.pcap = &g_RegisterFuzFileExtension_data;
+    unsigned r = BSTArrayBase_AddUninitialized((unsigned*)g_InitGuardedStaticGlobal_BSTArrayBase, (IAllocatorFunctor*)&allocFunctor,
+                               (unsigned)g_RegisterFuzFileExtension_data & 0x7FFFFFFFu, 12u);
+    unsigned res = r;
+    if (res != 0xFFFFFFFFu) {
+        int* base = g_RegisterFuzFileExtension_data >= 0 ? (int*)g_BSXAudio2DataSrc_DoQueuedSyncOpen_data : (int*)&g_BSXAudio2DataSrc_DoQueuedSyncOpen_data;
+        size_t idx = (size_t)r;
+        size_t k = idx + idx * 2;
+        base[k] = DAT_143273b48[0];
+        base[k + 1] = DAT_143273b4c;
+        int b = DAT_143273b50;
+        base[k + 2] = b;
+        res = (unsigned)b;
     }
+    return (int)res;
 }

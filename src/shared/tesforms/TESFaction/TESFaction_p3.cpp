@@ -276,14 +276,6 @@ extern "C" char* SkipIDTagPrefix(void* p);  // 14020d100
 extern "C" unsigned int BGSLocalizedString_QLength(void* p);  // 14020d280
 extern "C" char DAT_14185c0c8[];
 namespace {
-// Struct_1403b4970_self: a record only this function uses, as far as it is known; src: SHAPE (used as TESFaction by the code it comes from or goes to, field names from there)
-struct Struct_1403b4970_self {
-    unsigned char _pad_0[0xE0];
-    unsigned char rankData[0x8];  // E0  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1403b4970_self) == 0xE8, "Struct_1403b4970_self layout");
-}
-namespace {
 // Struct_1403b4970_found: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403b4970_found {
     unsigned char _pad_0[0x18];
@@ -300,14 +292,6 @@ struct Struct_1403b4970_node {
 static_assert(sizeof(Struct_1403b4970_node) == 0x10, "Struct_1403b4970_node layout");
 }
 extern "C" long long BSFixedString_length(void* self);  // 140eb1380
-namespace {
-// Struct_1403b49f0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403b49f0_self {
-    unsigned char _pad_0[0xE0];
-    unsigned long long rankList;  // E0  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403b49f0_self) == 0xE8, "Struct_1403b49f0_self layout");
-}
 extern "C" unsigned long long* BSFixedString_write(void* self, const char* str);  // 140eb1120
 extern "C" unsigned DAT_14369a278;
 // sub_1403b51a0  name: TESFaction::SetCrimeGoldValue  // src: LE_MAP (?SetCrimeGoldValue@TESFaction@@QAEXPAVTESNPC@@I@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
@@ -480,33 +464,29 @@ void TESFaction::ResetResistArrestTimeStamp() {
 // sub_1403b5750: drain and free the node list at this+0xE0/+0xE8.
 void TESFaction::ClearRankDataList() {
     SKD_FN(1403b5750);
-    try {
-        for (;;) {
-            Struct_1403b5750_nextNode* nextNode = (Struct_1403b5750_nextNode*)this->rankData.next;  // src: GUESS (medium)
-            if (!nextNode && !this->rankData.item)
-                break;
-            Struct_1403b5750_rankItem* rankItem = (Struct_1403b5750_rankItem*)this->rankData.item;  // src: GUESS (medium)
-            if (rankItem) {
-                // TESTexture::~TESTexture on the texture member, then release two strings and free the block
-                TESTexture_dtor_f2a20((void**)&rankItem->textureInsignia);
-                BSFixedString_Release((clib::BSFixedString*)&rankItem->femaleTitle);
-                BSFixedString_Release((clib::BSFixedString*)rankItem);
-                operator_delete_sized(rankItem, 0x20);
-                nextNode = (Struct_1403b5750_nextNode*)this->rankData.next;
-            }
-            if (nextNode) {
-                // unlink the node from the list, then free it
-                *(char**)&this->rankData.next = (char*)nextNode->next;
-                *(char**)&this->rankData.item = (char*)nextNode->item;
-                nextNode->next = 0;
-                BSSimpleList_RANK_DATA_RemoveAll(nextNode, 0, 0);
-                operator_delete_sized(nextNode, 0x10);
-            } else {
-                this->rankData.item = nullptr;
-            }
+    for (;;) {
+        Struct_1403b5750_nextNode* nextNode = (Struct_1403b5750_nextNode*)this->rankData.next;  // src: GUESS (medium)
+        if (!nextNode && !this->rankData.item)
+            break;
+        Struct_1403b5750_rankItem* rankItem = (Struct_1403b5750_rankItem*)this->rankData.item;  // src: GUESS (medium)
+        if (rankItem) {
+            // TESTexture::~TESTexture on the texture member, then release two strings and free the block
+            TESTexture_dtor_f2a20((void**)&rankItem->textureInsignia);
+            BSFixedString_Release((clib::BSFixedString*)&rankItem->femaleTitle);
+            BSFixedString_Release((clib::BSFixedString*)rankItem);
+            operator_delete_sized(rankItem, 0x20);
+            nextNode = (Struct_1403b5750_nextNode*)this->rankData.next;
         }
-    } catch (...) {
-        throw;
+        if (nextNode) {
+            // unlink the node from the list, then free it
+            *(char**)&this->rankData.next = (char*)nextNode->next;
+            *(char**)&this->rankData.item = (char*)nextNode->item;
+            nextNode->next = 0;
+            BSSimpleList_RANK_DATA_RemoveAll(nextNode, 0, 0);
+            operator_delete_sized(nextNode, 0x10);
+        } else {
+            this->rankData.item = nullptr;
+        }
     }
 }
 
@@ -616,13 +596,9 @@ int TESFaction::ProcessReactions() {
 // sub_1403b5fc0: tears down three sub-objects at this+0x0, +0x8, +0x10 and returns this.
 TESFaction* TESFaction::Destruct_1403b5fc0() {
     SKD_FN(1403b5fc0);
-    try {
-        BGSLocalizedString_ctor(this);
-        BGSLocalizedString_ctor(&this->sourceFiles);
-        TESTexture_ctor((char*)&this->formFlags);
-    } catch (...) {
-        throw;
-    }
+    BGSLocalizedString_ctor(this);
+    BGSLocalizedString_ctor(&this->sourceFiles);
+    TESTexture_ctor((char*)&this->formFlags);
     return this;
 }
 
@@ -734,68 +710,64 @@ done:
 // sub_1403b5830: find key a2 in intrusive list at a1+0xE0, unlink and free matching node.
 __int64* TESFaction::RemoveRank(s64 key /* src: GUESS (high) */) {
     SKD_FN(1403b5830);
-    try {
-        __int64* link = (__int64*)&this->rankData;  // src: GUESS (medium) list head slot at +0xE0
-        Struct_1403b5830_after* prev = nullptr;  // src: GUESS (medium) node before link
-        Struct_1403b5830_after* node;  // src: GUESS (medium) candidate node
-        Struct_1403b5830_after* after;  // src: GUESS (medium) node after prev
-        __int64* pred;  // src: GUESS (medium) node before the match
-        bool linkNull = link == nullptr;  // src: GUESS (low) loop flag: current link is null
-        for (;; linkNull = node == nullptr) {
-            if (linkNull)
-                return link;  // src: GUESS (low)
-            node = (Struct_1403b5830_after*)link[1];
-            if (!node && !link[0])
-                return link;  // src: GUESS (low)
-            if (link[0] == key)
-                break;
-            prev = (Struct_1403b5830_after*)link;
-            link = (__int64*)link[1];
+    __int64* link = (__int64*)&this->rankData;  // src: GUESS (medium) list head slot at +0xE0
+    Struct_1403b5830_after* prev = nullptr;  // src: GUESS (medium) node before link
+    Struct_1403b5830_after* node;  // src: GUESS (medium) candidate node
+    Struct_1403b5830_after* after;  // src: GUESS (medium) node after prev
+    __int64* pred;  // src: GUESS (medium) node before the match
+    bool linkNull = link == nullptr;  // src: GUESS (low) loop flag: current link is null
+    for (;; linkNull = node == nullptr) {
+        if (linkNull)
+            return link;  // src: GUESS (low)
+        node = (Struct_1403b5830_after*)link[1];
+        if (!node && !link[0])
+            return link;  // src: GUESS (low)
+        if (link[0] == key)
+            break;
+        prev = (Struct_1403b5830_after*)link;
+        link = (__int64*)link[1];
+    }
+    if (!prev) {
+        if (!node) {
+            link[0] = 0;
+            return link;  // src: GUESS (low)
         }
-        if (!prev) {
-            if (!node) {
-                link[0] = 0;
+        link[1] = node->next;
+        link[0] = node->rankData;
+        node->next = 0;
+        BSSimpleList_RANK_DATA_RemoveAll(node, 0, 0);
+        return ((__int64* (*)(void*, int))operator_delete_sized)(node, 16);
+    }
+    if (key) {
+        after = (Struct_1403b5830_after*)prev->next;
+        if (after || prev->rankData) {
+            node = prev;
+            pred = (__int64*)prev;
+            while (node->rankData != key) {
+                pred = (__int64*)node;
+                node = (Struct_1403b5830_after*)node->next;
+                if (!node)
+                    return link;  // src: GUESS (low)
+            }
+            if (node == prev) {
+                if (after) {
+                    prev->next = after->next;
+                    prev->rankData = after->rankData;
+                    after->next = 0;
+                    BSSimpleList_RANK_DATA_RemoveAll(after, 0, 0);
+                    return ((__int64* (*)(void*, int))operator_delete_sized)(after, 16);
+                } else {
+                    prev->rankData = 0;
+                }
                 return link;  // src: GUESS (low)
             }
-            link[1] = node->next;
-            link[0] = node->rankData;
+            pred[1] = node->next;
             node->next = 0;
             BSSimpleList_RANK_DATA_RemoveAll(node, 0, 0);
             return ((__int64* (*)(void*, int))operator_delete_sized)(node, 16);
         }
-        if (key) {
-            after = (Struct_1403b5830_after*)prev->next;
-            if (after || prev->rankData) {
-                node = prev;
-                pred = (__int64*)prev;
-                while (node->rankData != key) {
-                    pred = (__int64*)node;
-                    node = (Struct_1403b5830_after*)node->next;
-                    if (!node)
-                        return link;  // src: GUESS (low)
-                }
-                if (node == prev) {
-                    if (after) {
-                        prev->next = after->next;
-                        prev->rankData = after->rankData;
-                        after->next = 0;
-                        BSSimpleList_RANK_DATA_RemoveAll(after, 0, 0);
-                        return ((__int64* (*)(void*, int))operator_delete_sized)(after, 16);
-                    } else {
-                        prev->rankData = 0;
-                    }
-                    return link;  // src: GUESS (low)
-                }
-                pred[1] = node->next;
-                node->next = 0;
-                BSSimpleList_RANK_DATA_RemoveAll(node, 0, 0);
-                return ((__int64* (*)(void*, int))operator_delete_sized)(node, 16);
-            }
-        }
-        return link;  // src: GUESS (low)
-    } catch (...) {
-        throw;
     }
+    return link;  // src: GUESS (low)
 }
 
 // sub_1403b3890  name: TESFaction::InitializeData  // src: COMMONLIB (vtable slot 0x4: void InitializeData() override)
@@ -852,7 +824,7 @@ char* TESFaction::GetRankName(int index /* src: GUESS (medium) */, Struct_14020d
 // sub_1403b4970  name: TESFaction::GetRankInsignia  // src: FO4_PDB (TESFaction::GetRankInsignia, Diaphora partial match (Local affinity, ratio 0.938), agrees with candidate rank 1)
 long long TESFaction::GetRankInsignia(int aiRank /* name src: FO4_PDB */) {
     SKD_FN(1403b4970);
-    Struct_1403b4970_self* self /* src: GUESS (high) */ = (Struct_1403b4970_self*)this;
+    TESFaction* self /* src: GUESS (high) */ = (TESFaction*)this;
     int i = 0;  // src: GUESS (medium)
     Struct_1403b4970_node* node = (Struct_1403b4970_node*)&self->rankData;  // src: GUESS (medium)
     Struct_1403b4970_found* found = 0;  // src: GUESS (medium)
@@ -884,10 +856,10 @@ LABEL_9: {
 // sub_1403b49f0: walk list at this+0xE0 to idx-th node; if found, call sub_140eb1120(node+0x18,str) with TLS tag 0x65 set.
 uint64_t* TESFaction::SetRankInsignia(int aiRank /* name src: FO4_PDB */, const char* apImageFile /* name src: FO4_PDB */) {
     SKD_FN(1403b49f0);
-    Struct_1403b49f0_self* self = (Struct_1403b49f0_self*)this;
+    TESFaction* self = (TESFaction*)this;
     int index = 0;  // src: GUESS (medium) (running node counter)
     uint64_t* match = 0;  // src: GUESS (medium) (node whose index equals idx)
-    uint64_t* cursor = &self->rankList;  // src: GUESS (medium) (list head at +0xE0)
+    uint64_t* cursor = (uint64_t*)&self->rankData;  // src: GUESS (medium) (list head at +0xE0)
     uint64_t next;  // src: GUESS (medium) (link to following node)
     if (cursor) {
         do {

@@ -29,26 +29,22 @@ struct IAllocatorFunctor;
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
 extern "C" char DAT_141ac7468[];
 
-extern "C" unsigned sub_141226780(Struct_141226780_self* self /* src: GUESS (low) */, float x /* src: GUESS (low) */, float y /* src: GUESS (low) */, char flag /* src: GUESS (low) */) {
+extern "C" unsigned sub_141226780(Struct_141226780_self* self /* src: GUESS (low) */, float x /* src: GUESS (low) */, float y /* src: GUESS (low) */, char flag /* src: GUESS (low) */) throw(...) {
     void* allocArgs[3];  // src: GUESS (medium)
     unsigned slotIndex;  // src: GUESS (medium)
-    try {
-        allocArgs[0] = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_120_vftable;
-        allocArgs[1] = self;
-        // Reserve a slot in the array at self+0x80; capacity is the low 31 bits of the first dword.
-        slotIndex = BSTArrayBase_AddUninitialized(&self->count, allocArgs,  // src: GUESS (low)
-                                                  self->capacityFlags & 0x7FFFFFFFu, 0xCu);
-        if (slotIndex != 0xFFFFFFFFu) {
-            char* records = (char*)&self->records;  // src: GUESS (medium)
-            if ((int)self->capacityFlags >= 0)
-                records = (char*)self->records;
-            unsigned long long recordOffset = 3ull * (unsigned long long)slotIndex;  // src: GUESS (medium)
-            ((Struct_141226780_records*)(&((unsigned int*)records)[recordOffset]))->positionX = x;
-            ((Struct_141226780_records*)(&((unsigned int*)records)[recordOffset]))->positionY = y;
-            ((Struct_141226780_records*)(&((unsigned int*)records)[recordOffset]))->flags = flag;
-        }
-    } catch (...) {
-        throw;
+    allocArgs[0] = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_120_vftable;
+    allocArgs[1] = self;
+    // Reserve a slot in the array at self+0x80; capacity is the low 31 bits of the first dword.
+    slotIndex = BSTArrayBase_AddUninitialized(&self->count, allocArgs,  // src: GUESS (low)
+                                              self->capacityFlags & 0x7FFFFFFFu, 0xCu);
+    if (slotIndex != 0xFFFFFFFFu) {
+        char* records = (char*)&self->records;  // src: GUESS (medium)
+        if ((int)self->capacityFlags >= 0)
+            records = (char*)self->records;
+        unsigned long long recordOffset = 3ull * (unsigned long long)slotIndex;  // src: GUESS (medium)
+        ((Struct_141226780_records*)(&((unsigned int*)records)[recordOffset]))->positionX = x;
+        ((Struct_141226780_records*)(&((unsigned int*)records)[recordOffset]))->positionY = y;
+        ((Struct_141226780_records*)(&((unsigned int*)records)[recordOffset]))->flags = flag;
     }
     return slotIndex;  // src: GUESS (low)
 }

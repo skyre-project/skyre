@@ -3,7 +3,7 @@
 // hkaPose-style lazy local->model update: marks bone a2 (and, when a3 != 0, its descendants) dirty/synced.
 // a1: [0]=skeleton (+0x18 int16 parent indices, +0x30 bone count), [1]=output transforms (0x30 stride),
 //     [3]=local transforms, [5]=per-bone flag words (1=dirty, 2=needs resolve, 4=synced).
-#include "types/Struct_140aa0a10.h"
+#include "types/hkaPose.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
 
@@ -55,7 +55,7 @@ struct Struct_140a9fc60_a1 {
 static_assert(sizeof(Struct_140a9fc60_a1) == 0x40, "Struct_140a9fc60_a1 layout");
 }
 
-extern "C" __m128* hkaPose_calculateBoneModelSpace(Struct_140aa0a10* pose, int bone);  // 140aa0650
+extern "C" __m128* hkaPose_calculateBoneModelSpace(hkaPose* pose, int bone);  // 140aa0650
 extern "C" __m128 DAT_1418ea790;  // sign-flip mask (xyz)
 extern "C" __m128 DAT_1419ba680;  // w lane fill for the scale row
 extern "C" __m128 DAT_1419ba520;  // constant row (-0.5 style bias)
@@ -112,7 +112,7 @@ __forceinline void mulInv(const __m128* P, const __m128* L, __m128* out) {
 }
 }
 
-extern "C" __m128* sub_140a9fc60(Struct_140aa0a10* self, int boneIdx, int propagateOrNot) {
+extern "C" __m128* sub_140a9fc60(hkaPose* self, int boneIdx, int propagateOrNot) {
     Struct_140a9fc60_skel* skel = (Struct_140a9fc60_skel*)self->skeleton;
     long long savedBoneIdx = boneIdx;
     if (!propagateOrNot) {

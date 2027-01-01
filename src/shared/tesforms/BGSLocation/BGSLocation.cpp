@@ -588,16 +588,6 @@ struct Arr {
     unsigned size;
 };
 }
-namespace {
-// Struct_14029bd10_src: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14029bd10_src {
-    void* elements;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    unsigned int count;  // 10  src: GUESS (low)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_14029bd10_src) == 0x18, "Struct_14029bd10_src layout");
-}
 extern "C" char DAT_1417e16e8[];
 extern "C" char DAT_1417e1408[];
 namespace {
@@ -1644,15 +1634,15 @@ notify:
 // grow helper's failure (0).
 char BGSLocation::FinishLoadingLocation(clib::BSTArray<void>* dst /* src: GUESS (medium) */) {
     SKD_FN(14029bd10);
-    Struct_14029bd10_src* src /* src: GUESS (medium) */ = (Struct_14029bd10_src*)this;
+    BGSLocation* src /* src: GUESS (medium) */ = (BGSLocation*)this;
     unsigned* dstSize = &dst->size;  // src: GUESS (medium)
-    unsigned srcCount = src->count;  // src: GUESS (medium)
+    unsigned srcCount = src->formFlags;  // src: GUESS (medium)
     if (*dstSize >= srcCount) {
         unsigned copied = 0;  // src: GUESS (low)
         unsigned* srcIt;  // src: GUESS (low)
         unsigned long long srcEnd;  // src: GUESS (low)
         if (srcCount) {
-            srcIt = (unsigned int*)src->elements;
+            srcIt = (unsigned int*)(*(void**)src);
             srcEnd = (unsigned long long)&((Struct_14029bd10_srcIt_el*)srcIt)[srcCount];
         } else {
             srcIt = 0;
@@ -1668,7 +1658,7 @@ char BGSLocation::FinishLoadingLocation(clib::BSTArray<void>* dst /* src: GUESS 
                 *dstElem = *srcIt++;
                 ++copyIdx;
             } while (copyIdx != elemCount);
-            srcCount = src->count;
+            srcCount = src->formFlags;
         }
         if (!srcCount)
             goto done;
@@ -1715,10 +1705,10 @@ char BGSLocation::FinishLoadingLocation(clib::BSTArray<void>* dst /* src: GUESS 
     {
         unsigned dstCount2 = *dstSize;  // src: GUESS (low)
         unsigned dstIdx = 0;  // src: GUESS (low)
-        unsigned long long srcCount2 = src->count;  // src: GUESS (low)
+        unsigned long long srcCount2 = src->formFlags;  // src: GUESS (low)
         if (!srcCount2)
             return 1;
-        unsigned* srcPtr = (unsigned int*)src->elements;  // src: GUESS (low)
+        unsigned* srcPtr = (unsigned int*)(*(void**)src);  // src: GUESS (low)
         unsigned* srcEnd2 = &((unsigned int*)srcPtr)[srcCount2];  // src: GUESS (low)
         if (srcPtr == srcEnd2)
             return 1;
@@ -1748,19 +1738,15 @@ char BGSLocation::FinishLoadingLocation(clib::BSTArray<void>* dst /* src: GUESS 
 // sub_14029c850: if (*(void**)a1) { sub_140ce0ed0(a1); *(int*)(a1+0x10)=0; } sub_140ce0ca0(a1+0x10); tail-call sub_140ce0f30(a1)
 void BGSLocation::Reset() {
     SKD_FN(14029c850);
-    try {
-        // Release the buffer at +0 when present, then reset the count at +0x10.
-        if (*(void**)this) {
-            BSTArrayHeapAllocator_Deallocate((void**)this);
-            this->formFlags = 0;
-            BSTArrayBase_dtor_e0ca0(&this->formFlags);
-        } else {
-            BSTArrayBase_dtor_e0ca0(&this->formFlags);
-        }
-        return BSTArrayHeapAllocator_dtor();
-    } catch (...) {
-        throw;
+    // Release the buffer at +0 when present, then reset the count at +0x10.
+    if (*(void**)this) {
+        BSTArrayHeapAllocator_Deallocate((void**)this);
+        this->formFlags = 0;
+        BSTArrayBase_dtor_e0ca0(&this->formFlags);
+    } else {
+        BSTArrayBase_dtor_e0ca0(&this->formFlags);
     }
+    return BSTArrayHeapAllocator_dtor();
 }
 
 // sub_14029b350  name: BGSLocation::GetUnreportedCrimeFactionForRef  // src: FO4_PDB (BGSLocation::GetUnreportedCrimeFactionForRef, loose hash (mnemonics + operand kinds), unique on both sides)

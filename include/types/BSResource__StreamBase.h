@@ -40,7 +40,7 @@ struct BSResource__StreamBase {
     SKD_METHOD BSResource__StreamBase* Destruct_140eca860(char flags); // sub_140eca860
     SKD_METHOD void Destruct_140ed5510();               // sub_140ed5510
     SKD_METHOD void LooseFileAsyncStream();             // sub_140ed5580
-    SKD_METHOD void LooseFileStream();                  // sub_140ed55c0
+    __declspec(noinline) void LooseFileStream();                  // sub_140ed55c0
     SKD_METHOD unsigned int GetTotalSize();             // sub_140ecc600
     SKD_METHOD void StreamBase();                       // sub_140eca1c0
 };

@@ -107,20 +107,16 @@ extern "C" TESForm* BGSDefaultObjectManager_GetDefaultObject(int index);
 // Formats "Point%02i", looks up via vtable slot +0x150 on a1->+0x80, then calls slot +0x18 on the result.
 NiNode* StatsMenu::GetSkillNode(int index /* src: GUESS (medium) */) {
     SKD_FN(14097f1c0);
-    try {
-        char pointName[48];  // src: GUESS (medium) formatted "Point%02i" string
-        char fixedStr[16];  // src: GUESS (medium) BSFixedString-sized temporary
-        crt_sprintf_s_18990(pointName, 0x20, "Point%02i", index);
-        BSFadeNode* pointList = this->skydomeNode;  // src: GUESS (medium) object at +0x80
-        char** nameRef = BSFixedString_ctor_b0f90((char**)fixedStr, pointName);  // src: GUESS (low)
-        NiAVObject* point = pointList->GetObjectByName(nameRef);  // src: GUESS (low) looked-up point
-        BSFixedString_Release((clib::BSFixedString*)fixedStr);
-        if (point)
-            return point->AsNode();
-        return nullptr;
-    } catch (...) {
-        throw;
-    }
+    char pointName[48];  // src: GUESS (medium) formatted "Point%02i" string
+    char fixedStr[16];  // src: GUESS (medium) BSFixedString-sized temporary
+    crt_sprintf_s_18990(pointName, 0x20, "Point%02i", index);
+    BSFadeNode* pointList = this->skydomeNode;  // src: GUESS (medium) object at +0x80
+    char** nameRef = BSFixedString_ctor_b0f90((char**)fixedStr, pointName);  // src: GUESS (low)
+    NiAVObject* point = pointList->GetObjectByName(nameRef);  // src: GUESS (low) looked-up point
+    BSFixedString_Release((clib::BSFixedString*)fixedStr);
+    if (point)
+        return point->AsNode();
+    return nullptr;
 }
 
 // sub_14097f250  name: StatsMenu::SelectNode  // src: LE_MAP (?SelectNode@StatsMenu@@IAE?AV?$BSTSmartPointer@VStatsNode@@UBSTSmartPointerIntrusiveRefCount@@@@MMAAPAVNiNode@@_N@Z, matched within its source file (tools: small pool), confidence: medium: score 13.6, gap 9.3)

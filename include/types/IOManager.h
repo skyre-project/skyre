@@ -74,12 +74,12 @@ struct IOManager : public BSTaskManager {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD IOManager* Construct();                  // sub_140fc6710
-    SKD_METHOD long long Destruct();                    // sub_140fc6830
+    __declspec(noinline) long long Destruct();                    // sub_140fc6830
     SKD_METHOD char AddTask(char* request /* src: GUESS (low) */);        // sub_140fc6b30
     SKD_METHOD void LoadQueuedPriority(int state /* src: GUESS (medium) */); // sub_140fc6be0
     SKD_METHOD long long Shutdown();                    // sub_140fc7040
     SKD_METHOD void Pause();                            // sub_140fc7090
-    SKD_METHOD long long DoOnPreRunTask(BSTaskManagerThread* userData /* src: GUESS (low) */);       // sub_140fc71a0
+    __declspec(noinline) long long DoOnPreRunTask(BSTaskManagerThread* userData /* src: GUESS (low) */);       // sub_140fc71a0
     SKD_METHOD bool DoOnPaused();                       // sub_140fc7220
     SKD_METHOD long long InitFlagWrapper();             // sub_140fc7250
     SKD_METHOD IOManager* DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) (bit 0 gates the delete call) */);       // sub_140fc73e0

@@ -26,7 +26,6 @@
 #include "types/BSScript__ObjectBindPolicy.h"
 #include "types/_nested.h"
 #include "types/BSScript__IFunction.h"
-#include "types/Struct_141492010.h"
 #include "types/BSScript__ObjectTypeInfo.h"
 #include "global_names.h"  // global names
 
@@ -880,7 +879,7 @@ void BSScript::SwapEntries(void** lhs /* src: GUESS (high) */, void** rhs /* src
 
 // sub_141495500  name: BSScript::ObjectTypeInfo::BinarySearch<BSTSmartPointer<BSScript::IFunction,BSTSmartPointerIntrusiveRefCount> >  // src: FO4_PDB (BSScript::ObjectTypeInfo::BinarySearch<BSTSmartPointer<BSScript::IFunction,BSTSmartPointerIntrusiveRefCount> >, confidence: high; stands at the same place in 4 paired functions; 6 neighbours of the same source file paired; size 0.96; callees same 0, other 0)
 // static
-void* BSScript::FindEntryByName(Struct_141492010* self /* src: GUESS (low) */, void** entries /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */, const char* name /* src: GUESS (medium) */) {
+void* BSScript::FindEntryByName(BSScript__ObjectTypeInfo* self /* src: GUESS (low) */, void** entries /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */, const char* name /* src: GUESS (medium) */) {
     SKD_FN(141495500);
     void** match = 0;  // src: GUESS (medium) slot of the matching entry, or null
     unsigned int upper = count;  // src: GUESS (medium)

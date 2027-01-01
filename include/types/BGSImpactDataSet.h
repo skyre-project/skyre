@@ -104,7 +104,7 @@ struct BGSImpactDataSet : public TESForm, public BGSPreloadable {
     clib::BSTScatterTable impactMap;          // 28  BSTHashMap<const BGSMaterialType*, BGSImpactData*>
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BGSImpactDataSet* Construct();           // sub_14031e120
+    __declspec(noinline) BGSImpactDataSet* Construct();           // sub_14031e120
     SKD_METHOD unsigned int InitItemImpl_14031e5f0();   // sub_14031e5f0
     SKD_METHOD long long GetImpactData(unsigned materialId /* src: GUESS (medium) */);      // sub_14031e710
     SKD_METHOD void QueueModelsImpl(Struct_14031e890* queuedModels /* src: GUESS (medium) */, unsigned int a3, Opaque_14031e890_a4* queueContext /* src: GUESS (medium) */);  // sub_14031e890

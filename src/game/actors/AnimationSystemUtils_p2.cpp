@@ -15,7 +15,7 @@
 #include "global_names.h"  // global names
 #include "types/IAnimationGraphManagerHolder.h"
 #include "polymorphic_object.h"
-#include "types/Struct_140547a50.h"
+#include "types/_nested.h"
 #include "types/BSAnimationGraphManager.h"
 #include "field_vcall_dyn_cast.h"
 
@@ -160,7 +160,7 @@ unsigned long long AnimationSystemUtils::GetAnimationEndpoint(Actor* self, Movem
 // then tears the scrap array down (per-element sub_140eb1100 + sub_140ce11f0 + sub_140ce0ca0).
 // Returns sub_140547a50's verdict (0 when no target).
 // static
-unsigned char AnimationSystemUtils::GetClipInfoFromEvent(Actor* self /* src: GUESS (medium) owner object */, void* param_2__p, Struct_140547a50* clipInfoOut /* src: GUESS (medium) verdict context */) {
+unsigned char AnimationSystemUtils::GetClipInfoFromEvent(Actor* self /* src: GUESS (medium) owner object */, void* param_2__p, clib::BSScrapArray<void>* clipInfoOut /* src: GUESS (medium) verdict context */) {
     SKD_FN(1405477a0);
     Opaque_1405477a0_param_2* eventName /* src: GUESS (medium) element to push */ = (Opaque_1405477a0_param_2*)param_2__p;
     // ONE 0x28 BSScrapArray (retail rsp0-0x40): sa.a / sa.b / local_30 (cap @+0x10) / sa.sz (size block

@@ -6,7 +6,7 @@
 // round-robin priority queue (8 spin-locked lists at +0x60, cursor +0x120). Finally append the request to
 // queue (cursor + prio) & 7. Returns the pre-check result.
 // EH unwind map: BSFixedString dtor sub_140eb1100.
-#include "types/Struct_140bc6940.h"
+#include "types/BSResourceEntry.h"
 #include "types/Struct_140546ee0.h"
 #include <intrin.h>
 
@@ -102,11 +102,11 @@ __forceinline bool takeAll(Queue* q /* src: GUESS (high) */, char*& head /* src:
 }
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned sub_140bc8d50(Struct_140bc8d50_mgr* mgr /* src: GUESS (medium) */, const char* name /* src: GUESS (medium) */,
-                                  Struct_140bc8d50_req* req /* src: GUESS (medium) */, Struct_140bc6940** last /* src: GUESS (medium) */,
+                                  Struct_140bc8d50_req* req /* src: GUESS (medium) */, BSResourceEntry** last /* src: GUESS (medium) */,
                                   int prio /* src: GUESS (medium) */, const Struct_140bc8d50_data* data /* src: GUESS (medium) */) {
     int status = 0;  // src: GUESS (medium) (out param of pre-check)
     unsigned r = sub_140bc90b0(mgr, req, &status);  // src: GUESS (medium) (pre-check result)
-    Struct_140bc6940* prev = *last;  // src: GUESS (medium) (previous request) [retyped prev -> Struct_140bc6940: GUESS (confidence: low), read off the code]
+    BSResourceEntry* prev = *last;  // src: GUESS (medium) (previous request) [retyped prev -> BSResourceEntry: GUESS (confidence: low), read off the code]
     if ((char*)req != (char*)prev) {
         *(char**)last = (char*)req;
         BSResource_DecRefAndRelease(prev);

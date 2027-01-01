@@ -93,11 +93,11 @@ struct BSDistantObjectLargeRefExtraData : public NiBooleanExtraData {
     // flat union member was: const BSDistantObjectLargeRefExtraData_vtbl* vtbl; // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSDistantObjectLargeRefExtraData* Construct_140ff6cd0(); // sub_140ff6cd0
-    SKD_METHOD BSDistantObjectLargeRefExtraData* Construct_140ff6d20(char flag /* src: GUESS (medium) */); // sub_140ff6d20
+    __declspec(noinline) BSDistantObjectLargeRefExtraData* Construct_140ff6cd0(); // sub_140ff6cd0
+    __declspec(noinline) BSDistantObjectLargeRefExtraData* Construct_140ff6d20(char flag /* src: GUESS (medium) */); // sub_140ff6d20
     SKD_METHOD BSDistantObjectLargeRefExtraData* DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */);       // sub_140ff6ec0
-    static SKD_METHOD BSDistantObjectLargeRefExtraData* Create(); // sub_140ff6c30
-    static SKD_METHOD BSDistantObjectLargeRefExtraData* Create_140ff6e20(); // sub_140ff6e20
+    static __declspec(noinline) BSDistantObjectLargeRefExtraData* Create(); // sub_140ff6c30
+    static __declspec(noinline) BSDistantObjectLargeRefExtraData* Create_140ff6e20(); // sub_140ff6e20
 };
 
 static_assert(sizeof(BSDistantObjectLargeRefExtraData) == 0x20, "BSDistantObjectLargeRefExtraData layout");

@@ -72,14 +72,6 @@ struct Struct_140669050_b {
 static_assert(sizeof(Struct_140669050_b) == 0x28, "Struct_140669050_b layout");
 }
 struct ShaderReferenceEffect;
-namespace {
-// Struct_14066bfc0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14066bfc0_self {
-    unsigned char _pad_0[0x10];
-    void* vobj;  // 10  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14066bfc0_self) == 0x18, "Struct_14066bfc0_self layout");
-}
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
 struct SpinLock {
@@ -224,12 +216,12 @@ void TaskQueueInterface::QueueAttachDetachCastingAudioVisuals(Actor* obj /* src:
 // else --count; }.
 void TaskQueueInterface::TryQueueTask(ShaderReferenceEffect* arg /* src: GUESS (medium) (opaque op argument passed to vfn and fallback) */) {
     SKD_FN(14066bfc0);
-    Struct_14066bfc0_self* self = (Struct_14066bfc0_self*)this;
+    TaskQueueInterface* self = (TaskQueueInterface*)this;
     if (g_TESDataHandler_ClearData_flag) {
         bool ok;  // src: GUESS (medium) (virtual op success flag)
         {
             LockGuard g(&g_TaskQueueInterface_RunQueuedTasks_data);  // src: GUESS (high) (RAII guard over the global lock)
-            VObj* vobj = (VObj*)self->vobj;  // src: GUESS (medium) (object held at self+0x10)
+            VObj* vobj = (VObj*)self->activeQueue;  // src: GUESS (medium) (object held at self+0x10)
             ok = ((BSTMessageQueue*)vobj)->Push((void*)arg);
         }
         if (ok)

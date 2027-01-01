@@ -23,7 +23,7 @@ struct TOStream {
     clib::BSFixedString fileName;             // 18  BSFixedString  // src: FO4_PDB +0x18 (old: unk18)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD TOStream* Construct(void** src /* src: GUESS (high) */);           // sub_140fe4bd0
+    __declspec(noinline) TOStream* Construct(void** src /* src: GUESS (high) */);           // sub_140fe4bd0
     SKD_METHOD unsigned int Destruct();                 // sub_140fe4cc0
     SKD_METHOD TOStream* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);  // sub_140fe4dd0
 };

@@ -135,7 +135,7 @@ struct NiExtraDataController : public NiSingleInterpController {
     SKD_METHOD void Destruct_140f96f40();               // sub_140f96f40
     SKD_METHOD unsigned long long ProcessClone(NiCloningProcess* map /* src: GUESS (medium) */);     // sub_140f97060
     SKD_METHOD void PostLinkObject();                   // sub_140f97180
-    SKD_METHOD NiExtraDataController* Construct_140f97200(char** other /* src: GUESS (low) */); // sub_140f97200
+    __declspec(noinline) NiExtraDataController* Construct_140f97200(char** other /* src: GUESS (low) */); // sub_140f97200
     __declspec(noinline) NiExtraDataController* CControlRectTracker(); // sub_140f97260
     SKD_METHOD char InterpTargetIsCorrectType(char* pkTarget__p /* name src: FO4_PDB */);           // sub_140f972a0
     SKD_METHOD void Destruct_140f97360();               // sub_140f97360

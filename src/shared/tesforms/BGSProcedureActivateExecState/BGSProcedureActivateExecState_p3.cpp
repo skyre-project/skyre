@@ -4,7 +4,7 @@
 #include "mem_context.h"
 #include "types/IAITarget.h"
 #include "types/BGSPackageDataRef.h"
-#include "types/Struct_14045c070.h"
+#include "types/BGSProcessContext.h"
 #include "types/BGSProcedureActivateExecState.h"
 #include "types/AIProcess.h"
 #include "types/Actor.h"
@@ -22,9 +22,9 @@ extern "C" long long BGSProcedureActivateExecState_SetLocationFromTarget(BGSProc
 extern "C" void* BGSProcessContext_SetNodeSucceeded(long long** a);  // 1404965e0
 // sub_140461550  name: BGSProcedureActivateExecState::AdvanceToNextTargetOrSetProcedureComplete  // src: FO4_PDB (order: between 14045f6c0 and 1404617b0; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 286, here 294)
 // TLS-tag-guarded dispatch: vtable-driven fill of a1+0x10 then sub_1406e9750/sub_1404612e0, else fallback path.
-long long BGSProcedureActivateExecState::AdvanceToNextTargetOrSetProcedureComplete(Struct_14045c070* args /* src: GUESS (low) */) {
+long long BGSProcedureActivateExecState::AdvanceToNextTargetOrSetProcedureComplete(BGSProcessContext* args /* src: GUESS (low) */) {
     SKD_FN(140461550);
-    Struct_14045c070* argsPtr = args;  // src: GUESS (low)
+    BGSProcessContext* argsPtr = args;  // src: GUESS (low)
     // DAT_14369a278 is the TLS index; the per-thread slot table is read from GS:[0x58].
     AutoMemContext tg(MC_AI_PROCESS);
     Actor* form = (Actor*)(*(long long*)args->params);  // src: GUESS (medium)

@@ -9,5 +9,5 @@
 struct BGSConstructedForms {
     SKD_METHOD void Clear();                            // sub_1401fb4a0
     SKD_METHOD bool FindForm(unsigned id /* src: GUESS (medium) */); // sub_1401fb560
-    SKD_METHOD void* Destruct_1401fd470();              // sub_1401fd470
+    __declspec(noinline) void* Destruct_1401fd470();              // sub_1401fd470
 };

@@ -17,38 +17,34 @@ extern "C" int DAT_143255584;
 extern "C" int DAT_143255080;
 extern "C" int DAT_14325507c;
 
-extern "C" unsigned sub_1408c1f10(void) {
-    try {
-        unsigned tlsSlot = g_tls_index;  // src: GUESS (low)
-        char* threadBlock = (char*)__readgsqword(0x58);  // src: GUESS (medium)
-        int* threadGen = (int*)(*(char**)(threadBlock + (size_t)tlsSlot * 8) + 0x2a08);  // src: GUESS (low)
-        if (CombatPathT_GetObjectType_c1f10_guard > *threadGen) {
-            crt_Init_thread_header(&CombatPathT_GetObjectType_c1f10_guard);
-            if (CombatPathT_GetObjectType_c1f10_guard == -1) {
-                if (CombatPathT_GetObjectType_c1f10_guard_2 > *threadGen) {
-                    crt_Init_thread_header(&CombatPathT_GetObjectType_c1f10_guard_2);
-                    if (CombatPathT_GetObjectType_c1f10_guard_2 == -1) {
-                        unsigned hoverSeed = BSCRC32_Hash("CombatPathRequestHover");  // src: GUESS (low)
-                        unsigned hoverMix = hoverSeed ^ (unsigned)CombatPathingGoalPolicyReturnToCombatArea_GetClassType();  // src: GUESS (low)
-                        CombatPathT_GetObjectType_c1f10_static_int = CombatNavmeshSearch_GetSearchPolicy() ^ hoverMix;
-                        crt_Init_thread_footer(&CombatPathT_GetObjectType_c1f10_guard_2);
-                    }
+extern "C" unsigned sub_1408c1f10(void) throw(...) {
+    unsigned tlsSlot = g_tls_index;  // src: GUESS (low)
+    char* threadBlock = (char*)__readgsqword(0x58);  // src: GUESS (medium)
+    int* threadGen = (int*)(*(char**)(threadBlock + (size_t)tlsSlot * 8) + 0x2a08);  // src: GUESS (low)
+    if (CombatPathT_GetObjectType_c1f10_guard > *threadGen) {
+        crt_Init_thread_header(&CombatPathT_GetObjectType_c1f10_guard);
+        if (CombatPathT_GetObjectType_c1f10_guard == -1) {
+            if (CombatPathT_GetObjectType_c1f10_guard_2 > *threadGen) {
+                crt_Init_thread_header(&CombatPathT_GetObjectType_c1f10_guard_2);
+                if (CombatPathT_GetObjectType_c1f10_guard_2 == -1) {
+                    unsigned hoverSeed = BSCRC32_Hash("CombatPathRequestHover");  // src: GUESS (low)
+                    unsigned hoverMix = hoverSeed ^ (unsigned)CombatPathingGoalPolicyReturnToCombatArea_GetClassType();  // src: GUESS (low)
+                    CombatPathT_GetObjectType_c1f10_static_int = CombatNavmeshSearch_GetSearchPolicy() ^ hoverMix;
+                    crt_Init_thread_footer(&CombatPathT_GetObjectType_c1f10_guard_2);
                 }
-                int hoverHash = CombatPathT_GetObjectType_c1f10_static_int;  // src: GUESS (low)
-                if (CombatPathT_GetDestinationLocationHash_guard > *threadGen) {
-                    crt_Init_thread_header(&CombatPathT_GetDestinationLocationHash_guard);
-                    if (CombatPathT_GetDestinationLocationHash_guard == -1) {
-                        CombatPathT_GetDestinationLocationHash_static_int = BSCRC32_Hash("CombatPathDestinationLocation");
-                        crt_Init_thread_footer(&CombatPathT_GetDestinationLocationHash_guard);
-                    }
-                }
-                unsigned destHash = CombatPathT_GetDestinationLocationHash_static_int;  // src: GUESS (low)
-                g_CombatPathT_GetObjectType_c1f10_int = (unsigned)hoverHash ^ destHash ^ BSCRC32_Hash("CombatPathT");
-                crt_Init_thread_footer(&CombatPathT_GetObjectType_c1f10_guard);
             }
+            int hoverHash = CombatPathT_GetObjectType_c1f10_static_int;  // src: GUESS (low)
+            if (CombatPathT_GetDestinationLocationHash_guard > *threadGen) {
+                crt_Init_thread_header(&CombatPathT_GetDestinationLocationHash_guard);
+                if (CombatPathT_GetDestinationLocationHash_guard == -1) {
+                    CombatPathT_GetDestinationLocationHash_static_int = BSCRC32_Hash("CombatPathDestinationLocation");
+                    crt_Init_thread_footer(&CombatPathT_GetDestinationLocationHash_guard);
+                }
+            }
+            unsigned destHash = CombatPathT_GetDestinationLocationHash_static_int;  // src: GUESS (low)
+            g_CombatPathT_GetObjectType_c1f10_int = (unsigned)hoverHash ^ destHash ^ BSCRC32_Hash("CombatPathT");
+            crt_Init_thread_footer(&CombatPathT_GetObjectType_c1f10_guard);
         }
-        return g_CombatPathT_GetObjectType_c1f10_int;
-    } catch (...) {
-        throw;
     }
+    return g_CombatPathT_GetObjectType_c1f10_int;
 }

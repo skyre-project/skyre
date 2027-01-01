@@ -52,9 +52,7 @@ NativeFunction3* NativeFunction3::Construct(long long name /* src: GUESS (medium
     NativeFunction3* thisObj /* src: GUESS (high) */ = this;
     Struct_140a0c100* const self_ = (Struct_140a0c100*)thisObj;
     NativeFunction3* self = thisObj;  // src: GUESS (low)
-    try {
-        BSScript_NF_util_NativeFunctionBase_ctor(thisObj /* src: GUESS (low) */, (const char*)name, (const char*)cls, 0, 3);
-    } catch (...) { throw; }
+    BSScript_NF_util_NativeFunctionBase_ctor(thisObj /* src: GUESS (low) */, (const char*)name, (const char*)cls, 0, 3);
     *(char**)self = vtbl_141996728;
     self_->unk50 = stored;
     AutoMemContext tag(MC_VM_SYSTEM);
@@ -80,9 +78,7 @@ NativeFunction3* NativeFunction3::Construct_TESFaction(long long funcName /* src
     SKD_FN(140a36160);
     NativeFunction3* thisObj /* src: GUESS (high) */ = this;
     Struct_140a36160_self* self = (Struct_140a36160_self*)thisObj;  // src: GUESS (low)
-    try {
-        BSScript_NF_util_NativeFunctionBase_ctor(thisObj /* src: GUESS (low) */, (const char*)funcName, (const char*)funcClass, 0, 3);
-    } catch (...) { throw; }
+    BSScript_NF_util_NativeFunctionBase_ctor(thisObj /* src: GUESS (low) */, (const char*)funcName, (const char*)funcClass, 0, 3);
     self->vtbl = vtbl_1419a48f0;
     self->stub = owner;
     AutoMemContext tag(MC_VM_SYSTEM);

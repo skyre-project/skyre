@@ -1,7 +1,7 @@
 // name: GRendererD3D1xImpl::DisableMask  // src: SCALEFORM_SDK (slot 42 of the vtable 141ab7768, where the header GRenderer.h has GRenderer::DisableMask)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_141189c30: flag-gated reset of +0x4a0/+0x4a4, two vtable dispatches on +0x498, stores +0x468 into +0x4a8.
-#include "types/GVClass_141ab7768.h"
+#include "types/GRendererD3D1xImpl.h"
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
@@ -19,7 +19,7 @@ extern "C" void crt_security_check_cookie(unsigned long long cookie);  // 1415a8
 extern "C" int DAT_141aafc58[];
 extern "C" char DAT_141829440[];
 
-extern "C" void sub_141189c30(GVClass_141ab7768* self /* src: GUESS (medium) */) {
+extern "C" void sub_141189c30(GRendererD3D1xImpl* self /* src: GUESS (medium) */) {
     if (self->isInitialized) {
         unsigned unk720 = self->blendMode;
         unsigned blendState = 0;

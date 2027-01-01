@@ -17,17 +17,6 @@ struct Struct_140bb2370_unk00 {
 static_assert(sizeof(Struct_140bb2370_unk00) == 0x88, "Struct_140bb2370_unk00 layout");
 }
 
-namespace {
-// Struct_140bb1d00_self: a record only this function uses, as far as it is known; src: SHAPE (used as BSRagdollContactListenerModifier by the code it comes from or goes to, field names from there)
-struct Struct_140bb1d00_self {
-    void* vtbl;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x30];
-    unsigned char unk38[0x18];          // 38  src: SHAPE (embedded object: address only)
-    void* __vftable_hkpContactListener_;                        // 50
-};
-static_assert(sizeof(Struct_140bb1d00_self) == 0x58, "Struct_140bb1d00_self layout");
-}
-
 // Opaque_140bb28d0_ctx: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140bb28d0_ctx;
 
@@ -85,20 +74,20 @@ extern "C" void crt_global_delete(void* block, unsigned int size);  // 141177a80
 // sub_140bb1d00  name: BSRagdollContactListenerModifier::BSRagdollContactListenerModifier  // src: LE_MAP (??0BSRagdollContactListenerModifier@@QAE@XZ, best candidate within its source file (tools: small pool), confidence: medium: score 11.0, 2.1 above the next one)
 BSRagdollContactListenerModifier* BSRagdollContactListenerModifier::Construct_140bb1d00() {
     SKD_FN(140bb1d00);
-    Struct_140bb1d00_self* self /* src: GUESS (high) */ = (Struct_140bb1d00_self*)this;
+    BSRagdollContactListenerModifier* self /* src: GUESS (high) */ = (BSRagdollContactListenerModifier*)this;
     this->memSizeAndFlags = 0x1FFFF;
     this->variableBindingSet = 0;
     this->cachedBindablesData = 0;
     this->cachedBindablesSize = 0;
     this->cachedBindablesCapacityAndFlags = 0x80000000;
     this->areBindablesCached = 0;
-    self->vtbl = hkbNode_vftable;
+    (*(void**)self) = hkbNode_vftable;
     this->userData = 0;
-    hkStringPtr_ctor_a76c0((char*)&self->unk38);  // src: GUESS (low)
+    hkStringPtr_ctor_a76c0((char*)&self->name);  // src: GUESS (low)
     this->id = 0xFFFF;
     this->cloneState = 0;
     this->enable = 1;
-    self->vtbl = BSRagdollContactListenerModifier_vftable;
+    (*(void**)self) = BSRagdollContactListenerModifier_vftable;
     self->__vftable_hkpContactListener_ = BSRagdollContactListenerModifier_vftable_hkpContactListener;
     this->contactEventId = 0xFFFFFFFF;
     this->contactEventPayload = 0;

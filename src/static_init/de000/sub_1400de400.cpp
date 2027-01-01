@@ -16,16 +16,12 @@ extern "C" void __cdecl sub_140bd72b0(void* p);
 extern "C" void __cdecl NiPointer_Release_55d00(void* p);  // 140555d00
 extern "C" void bhkIWorldStepListener_Init(void);  // 1417b0a60
 
-extern "C" int sub_1400de400() {
-    try {
-        BSReadWriteLock_ctor((unsigned int*)DAT_1420c5b48);
-        DAT_1420c5b50 = 0;
-        EHVectorConstructorIterator((void*)DAT_1420c5b58, 8, 0x1E, sub_140bd72b0, NiPointer_Release_55d00);
-        BSTArrayHeapAllocator_ctor(DAT_1420c5c48);
-        BSTArrayBase_ctor(DAT_1420c5c58);
-        DAT_1420c5c60 = 0;
-        return crt_atexit(bhkIWorldStepListener_Init);
-    } catch (...) {
-        throw;
-    }
+extern "C" int sub_1400de400() throw(...) {
+    BSReadWriteLock_ctor((unsigned int*)DAT_1420c5b48);
+    DAT_1420c5b50 = 0;
+    EHVectorConstructorIterator((void*)DAT_1420c5b58, 8, 0x1E, sub_140bd72b0, NiPointer_Release_55d00);
+    BSTArrayHeapAllocator_ctor(DAT_1420c5c48);
+    BSTArrayBase_ctor(DAT_1420c5c58);
+    DAT_1420c5c60 = 0;
+    return crt_atexit(bhkIWorldStepListener_Init);
 }

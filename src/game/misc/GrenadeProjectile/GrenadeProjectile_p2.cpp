@@ -100,22 +100,6 @@ struct Struct_1407ebe00_contact {
 };
 static_assert(sizeof(Struct_1407ebe00_contact) == 0x58, "Struct_1407ebe00_contact layout");
 }
-namespace {
-// Struct_1407ebe00_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1407ebe00_self {
-    unsigned long long unk00;  // 00
-    unsigned char _pad_8[0x38];
-    Struct_1407ebe00_ownerInfo* ownerInfo;  // 40  src: GUESS (low)
-    unsigned char _pad_48[0xE0];
-    unsigned int shooter;  // 128  src: GUESS (low) (field of GrenadeProjectile)
-    unsigned char _pad_12C[0x1C];
-    void* aimTargetHandle;  // 148  src: GUESS (low) (field of GrenadeProjectile)
-    unsigned char _pad_150[0x58];
-    float hitTime;  // 1A8  src: GUESS (low)
-    unsigned char _pad_1AC[0x4];
-};
-static_assert(sizeof(Struct_1407ebe00_self) == 0x1B0, "Struct_1407ebe00_self layout");
-}
 typedef void* P;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
 extern "C" P TESObjectREFR_FindReferenceFor3D(P node);  // 1402eece0
@@ -253,7 +237,7 @@ long long GrenadeProjectile::AddImpact(TESObjectREFR* ref, int* targetLoc /* src
 // Reconstruct sub_1407ebe00 (physics contact / collision handler for actors/references)
 void GrenadeProjectile::ReportCollision_ebe00(void* contact__p) {
     SKD_FN(1407ebe00);
-    Struct_1407ebe00_self* self /* src: GUESS (medium) */ = (Struct_1407ebe00_self*)this;
+    GrenadeProjectile* self /* src: GUESS (medium) */ = (GrenadeProjectile*)this;
     Struct_1407ebe00_contact* contact /* src: GUESS (medium) */ = (Struct_1407ebe00_contact*)contact__p;
     unsigned refHandle1 = self->shooter;  // src: GUESS (high) (handle fed to GetSmartPointer)
     RefPtr ownerRef;  // src: GUESS (medium) (ref resolved from self+0x128)
@@ -262,11 +246,11 @@ void GrenadeProjectile::ReportCollision_ebe00(void* contact__p) {
     if (ownerRef.p) {
         Opaque_1407ebe00_ownerActor* ownerActor = (Opaque_1407ebe00_ownerActor*)((ownerRef.p[0x1A] == 0x3E) ? ownerRef.p : nullptr);  // src: GUESS (medium) (type byte check 0x3E)
         if (ownerActor) {
-            Struct_1407ebe00_ownerInfo* ownerInfo = self->ownerInfo;  // src: GUESS (low) (sub-object at self+0x40)
+            Struct_1407ebe00_ownerInfo* ownerInfo = (*(Struct_1407ebe00_ownerInfo**)&self->data.objectReference);  // src: GUESS (low) (sub-object at self+0x40)
             if (ownerInfo->unkA4 == 0.0f) {
                 float hitTime = sub_1404202f0();  // src: GUESS (low) (value compared against self+0x1A8)
-                if (self->hitTime > hitTime) {
-                    self->hitTime = hitTime;
+                if ((*(float*)&self->explosionTimer) > hitTime) {
+                    (*(float*)&self->explosionTimer) = hitTime;
                 }
             }
         }
@@ -314,7 +298,7 @@ void GrenadeProjectile::ReportCollision_ebe00(void* contact__p) {
         }
     }
 
-    (*(void(__fastcall**)(char*, char*, Vec3_1407ebe00*, Vec3_1407ebe00*, char*, unsigned int, char))((uintptr_t)self->unk00 + 0x5E8))(
+    (*(void(__fastcall**)(char*, char*, Vec3_1407ebe00*, Vec3_1407ebe00*, char*, unsigned int, char))((uintptr_t)(*(unsigned long long*)self) + 0x5E8))(
         (char*)self, targetRef, &pos, &norm, contactInfo, shapeKey, 0);
 
     if (targetRef) {
@@ -348,7 +332,7 @@ void GrenadeProjectile::ReportCollision_ebe00(void* contact__p) {
             if (updateTime) {
                 float t = fVATSGrenadeSuccessExplodeTimer;  // src: GUESS (low) (new time value, applied if non-negative)
                 if (t >= 0.0f) {
-                    self->hitTime = t;
+                    (*(float*)&self->explosionTimer) = t;
                 }
             }
         }

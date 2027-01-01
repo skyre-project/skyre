@@ -20,16 +20,12 @@ static_assert(sizeof(Struct_1415a6d98_self) == 0x10, "Struct_1415a6d98_self layo
 }
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
-extern "C" void* sub_1415a6d98(Struct_1415a6d98_self* self /* src: GUESS (high) */, char freeSelf /* src: GUESS (medium) */) {
-    try {
-        Struct_1415a6d98_child* inner = (Struct_1415a6d98_child*)self->unk08;  // src: GUESS (medium)
-        Struct_1415a6d98_child* child = (Struct_1415a6d98_child*)((void* (*)(void*))(((void**)inner->unk00)[2]))(inner);  // src: GUESS (low)
-        if (child)
-            ((PolymorphicObject*)child)->DeletingDtor(1);
-        if ((freeSelf & 1) != 0)
-            operator_delete_sized(self, 0x10);
-    } catch (...) {
-        throw;
-    }
+extern "C" void* sub_1415a6d98(Struct_1415a6d98_self* self /* src: GUESS (high) */, char freeSelf /* src: GUESS (medium) */) throw(...) {
+    Struct_1415a6d98_child* inner = (Struct_1415a6d98_child*)self->unk08;  // src: GUESS (medium)
+    Struct_1415a6d98_child* child = (Struct_1415a6d98_child*)((void* (*)(void*))(((void**)inner->unk00)[2]))(inner);  // src: GUESS (low)
+    if (child)
+        ((PolymorphicObject*)child)->DeletingDtor(1);
+    if ((freeSelf & 1) != 0)
+        operator_delete_sized(self, 0x10);
     return self;  // src: GUESS (low)
 }

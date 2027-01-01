@@ -1,6 +1,6 @@
 // name: bnet::Entitlements::FulfillFirstPartyRequest::FulfillFirstPartyRequest_141487cb0  // src: GUESS (confidence: medium) (constructor: sets up the base request, sets the vtable 141b214f8 and stores the arguments; class from url /fulfillment/update_first_party_entitlements)
 // sub_141487cb0: builds the /fulfillment/update_first_party_entitlements request (token auth, JSON Accept header) on self, copies a4 pair into self+0x23028, appends token from a3, returns self.
-#include "types/Struct_14134dc00.h"
+#include "bnet_request_object.h"
 #include <windows.h>
 #include "global_names.h"
 
@@ -40,22 +40,22 @@ extern "C" void bnet_Request_AddMaskedField_d4330(long long self, void* text);  
 extern "C" void* bnet_Request_AddHeader_d4890(void* self, void* token);  // 1413d4890
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void* sub_141487cb0(Struct_14134dc00* self, void* token /* src: GUESS (medium) */, Struct_141487cb0_a3* object /* src: GUESS (low) */, void** tokenPair /* src: GUESS (medium) */) {
+extern "C" void* sub_141487cb0(bnet::JsonRequest* self, void* token /* src: GUESS (medium) */, Struct_141487cb0_a3* object /* src: GUESS (low) */, void** tokenPair /* src: GUESS (medium) */) {
     void* unk10;
     const wchar_t* headerText;
 
     bnet_Request_ctor_d39a0(self, 0x13, "/fulfillment/update_first_party_entitlements", 1, 0, 1);
-    self->unk00 = bnet_HttpRequest_void_t_vftable;
-    JsonWriter_ctor_ffec0(&self->jsonWriter);
-    self->callback = tokenPair[0];
-    self->callbackDeleter = tokenPair[1];
+    bnet::SetVtbl(self, bnet_HttpRequest_void_t_vftable);
+    JsonWriter_ctor_ffec0(bnet::WriterOf(self));
+    self->callback.object = tokenPair[0];
+    self->callback.deleter = (void (*)(void*))tokenPair[1];
     tokenPair[0] = 0;
     tokenPair[1] = 0;
     self->error = 0;
     bnet_Request_AddAgentHeader_4a520(self);
     headerText = L"application/json";
     bnet_Request_AddHeader_49740((char*)self, L"Accept", (void**)&headerText);
-    self->unk00 = DAT_141b214f8;
+    bnet::SetVtbl(self, DAT_141b214f8);
     bnet_Request_AddMaskedField_d4330((long long)self, "token");
     bnet_Request_AddStandardHeaders(self);
     sub_1413d4070();
@@ -64,8 +64,8 @@ extern "C" void* sub_141487cb0(Struct_14134dc00* self, void* token /* src: GUESS
     unk10 = object->bufferStart;
     if (object->bufferEnd == unk10)
         unk10 = &object->inlineBuffer;
-    JsonWriter_BeginObject((char*)&self->jsonWriter);
-    JsonWriter_WriteTextMember(&self->jsonWriter, "token", unk10);
-    JsonWriter_EndObject((Q*)&self->jsonWriter);
+    JsonWriter_BeginObject((char*)bnet::WriterOf(self));
+    JsonWriter_WriteTextMember(bnet::WriterOf(self), "token", unk10);
+    JsonWriter_EndObject((Q*)bnet::WriterOf(self));
     return self;
 }

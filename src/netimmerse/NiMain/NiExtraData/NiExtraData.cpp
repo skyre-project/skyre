@@ -79,14 +79,10 @@ NiExtraData* NiExtraData::Construct_140ef9a70() {
 // sub_140eb11e0(this+0x10, name). Returns this.
 NiExtraData* NiExtraData::Construct_140ef9aa0(void* name /* src: GUESS (medium) */) {
     SKD_FN(140ef9aa0);
-    try {
-        NiObject_ctor(this);
-    } catch (...) { throw; }
+    NiObject_ctor(this);
     (*(void**)this) = vtbl_141a49cc8;
     this->name.data = nullptr;
-    try {
-        BSFixedString_assign_b11e0(&this->name, name);
-    } catch (...) { throw; }
+    BSFixedString_assign_b11e0(&this->name, name);
     return this;
 }
 

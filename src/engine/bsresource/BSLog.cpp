@@ -1,8 +1,7 @@
 // BSLog: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSLog.h
 #include "types/BSLog.h"
-#include "types/Struct_140ff9de0.h"
-#include "types/Struct_140ec01e0.h"
+#include "types/BSSystemFile.h"
 #include <windows.h>
 #include <intrin.h>
 #include <string.h>
@@ -50,7 +49,7 @@ extern "C" char CreateFolderAndParents(const char* name);  // 140ffaa40
 typedef unsigned long long u64;
 extern "C" void* MemoryManager_func_0b9b0(void);  // 14010b9b0
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
-extern "C" void BSLog_WriteData(Struct_140ff9de0* self, char* buf, unsigned int len, unsigned char flag);  // 140ffa3f0
+extern "C" void BSLog_WriteData(BSLog* self, char* buf, unsigned int len, unsigned char flag);  // 140ffa3f0
 extern "C" __declspec(dllimport) long long _time64(long long* t);
 extern "C" __declspec(dllimport) int _localtime64_s(void* tm, const long long* t);
 extern "C" __declspec(dllimport) unsigned long long strftime(char* s, unsigned long long max, const char* fmt, const void* tm);
@@ -109,7 +108,7 @@ extern "C" int BSLog_GetBufferFreeSpace(ScriptLogRingBuffer* self);  // 140ffa6f
 signed int BSLog::CycleLog() {
     SKD_FN(140ff9f50);
     const char** owner /* src: GUESS (low) */ = (const char**)this;
-    Struct_140ff9de0* self = (Struct_140ff9de0*)owner;  // src: GUESS (medium) (object base used as byte array)
+    BSLog* self = (BSLog*)owner;  // src: GUESS (medium) (object base used as byte array)
     char tmpPathBuf[16];  // src: GUESS (low)
     char errBuf[16];  // src: GUESS (low)
     char errBuf2[24];  // src: GUESS (low)
@@ -124,7 +123,7 @@ signed int BSLog::CycleLog() {
 
     if (self->isOpen) {
         BSLog_WriteEntry(owner, "Log cycled closed", true);
-        Struct_140ec01e0* tmpPath = (Struct_140ec01e0*)BSSystemFile_ctor_c0190(tmpPathBuf);  // src: GUESS (medium) (path returned for the old log)
+        BSSystemFile* tmpPath = (BSSystemFile*)BSSystemFile_ctor_c0190(tmpPathBuf);  // src: GUESS (medium) (path returned for the old log)
         BSSystemFile_assign(&self->logFile, tmpPath);
         BSSystemFile_dtor(tmpPathBuf);
         self->isOpen = 0;
@@ -149,12 +148,12 @@ signed int BSLog::CycleLog() {
         }
     }
 
-    Struct_140ec01e0* handle = (Struct_140ec01e0*)BSSystemFile_ctor_bfd70(errBuf2, destPath, (void*)2, (void*)2, false, nullptr);  // src: GUESS (medium)
+    BSSystemFile* handle = (BSSystemFile*)BSSystemFile_ctor_bfd70(errBuf2, destPath, (void*)2, (void*)2, false, nullptr);  // src: GUESS (medium)
     BSSystemFile_assign(&self->logFile, handle);
     BSSystemFile_dtor(errBuf2);
 
     if ((self->logFile & 0x5FFFFFFFu) != 0) {
-        Struct_140ec01e0* errStr = (Struct_140ec01e0*)BSSystemFile_ctor_c0190(errBuf);  // src: GUESS (medium)
+        BSSystemFile* errStr = (BSSystemFile*)BSSystemFile_ctor_c0190(errBuf);  // src: GUESS (medium)
         BSSystemFile_assign(&self->logFile, errStr);
         BSSystemFile_dtor(errBuf);
         status = 0;
@@ -189,7 +188,7 @@ signed int BSLog::CycleLog() {
 // sub_140ffa1a0: formats an optional timestamp + message, forwards it to sub_140ffa3f0 under a lock-guarded scope.
 char BSLog::WriteEntry(const char* msg /* src: GUESS (medium) */, unsigned char flag /* src: GUESS (low) */) {
     SKD_FN(140ffa1a0);
-    Struct_140ff9de0* self /* src: GUESS (low) */ = (Struct_140ff9de0*)this;
+    BSLog* self /* src: GUESS (low) */ = (BSLog*)this;
     LockGuard g((char*)&self->unk18[0]);  // src: GUESS (medium)
     if (self->isOpen && msg) {
         u64 tsLen = 0xFFFFFFFFFFFFFFFFULL;  // src: GUESS (medium)
@@ -243,7 +242,7 @@ char BSLog::WriteEntry(const char* msg /* src: GUESS (medium) */, unsigned char 
 // Buffer write/commit helper: optional commit path (a4) or ring-buffer write of a3 bytes from a2 into a1.
 char BSLog::WriteData(char* input /* src: GUESS (medium) */, unsigned int size /* src: GUESS (medium) */, bool commit /* src: GUESS (medium) */) {
     SKD_FN(140ffa3f0);
-    Struct_140ff9de0* self /* src: GUESS (medium) */ = (Struct_140ff9de0*)this;
+    BSLog* self /* src: GUESS (medium) */ = (BSLog*)this;
     unsigned int bufSize = self->bufferSizeC;  // src: GUESS (medium)
     unsigned int count = size;  // src: GUESS (medium)
     char* cursor = input;  // src: GUESS (medium)

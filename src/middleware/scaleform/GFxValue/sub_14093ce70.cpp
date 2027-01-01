@@ -24,56 +24,52 @@ struct Arr {
 };
 }  // namespace
 
-extern "C" bool sub_14093ce70(Arr* arrayBase /* src: GUESS (medium) */, unsigned int want /* src: GUESS (medium) */) {
+extern "C" bool sub_14093ce70(Arr* arrayBase /* src: GUESS (medium) */, unsigned int want /* src: GUESS (medium) */) throw(...) {
     bool res = true;
-    try {
-        if (!want) {
-            Elem* p = arrayBase->data;
-            if (p) {
-                unsigned int n = arrayBase->size;
-                if (n) {
-                    uintptr_t cnt = n;
-                    do {
-                        if ((unsigned char)(p->flags >> 6) & 1) {
-                            GFxValue_ObjectInterface_ObjectRelease(p->p0, (char*)p, p->p10);
-                            p->p0 = nullptr;
-                        }
-                        ++p;
-                        --cnt;
-                    } while (cnt);
-                }
+    if (!want) {
+        Elem* p = arrayBase->data;
+        if (p) {
+            unsigned int n = arrayBase->size;
+            if (n) {
+                uintptr_t cnt = n;
+                do {
+                    if ((unsigned char)(p->flags >> 6) & 1) {
+                        GFxValue_ObjectInterface_ObjectRelease(p->p0, (char*)p, p->p10);
+                        p->p0 = nullptr;
+                    }
+                    ++p;
+                    --cnt;
+                } while (cnt);
             }
-            arrayBase->size = want;
-            return res;
         }
+        arrayBase->size = want;
+        return res;
+    }
 
-        unsigned int curSize = arrayBase->size;
-        if (want == curSize) {
+    unsigned int curSize = arrayBase->size;
+    if (want == curSize) {
+        arrayBase->size = want;
+        return true;
+    }
+
+    unsigned int cap = arrayBase->cap;
+    if (want > cap) {
+        if (cap)
+            res = BSTArrayHeapAllocator_Reallocate((void**)arrayBase, want, curSize, 0, 0, 0x18);
+        else
+            res = BSTArrayHeapAllocator_Allocate((void**)arrayBase, want, 0x18);
+
+        if (res) {
+            ClearArrayEntries((char**)arrayBase, arrayBase->size, want - arrayBase->size);
             arrayBase->size = want;
-            return true;
         }
-
-        unsigned int cap = arrayBase->cap;
-        if (want > cap) {
-            if (cap)
-                res = BSTArrayHeapAllocator_Reallocate((void**)arrayBase, want, curSize, 0, 0, 0x18);
-            else
-                res = BSTArrayHeapAllocator_Allocate((void**)arrayBase, want, 0x18);
-
-            if (res) {
-                ClearArrayEntries((char**)arrayBase, arrayBase->size, want - arrayBase->size);
-                arrayBase->size = want;
-            }
+    } else {
+        if (want >= curSize) {
+            ClearArrayEntries((char**)arrayBase, curSize, want - curSize);
         } else {
-            if (want >= curSize) {
-                ClearArrayEntries((char**)arrayBase, curSize, want - curSize);
-            } else {
-                BSTArray_GFxValue_ConstructElements((__int64*)arrayBase, want, curSize - want);
-            }
-            arrayBase->size = want;
+            BSTArray_GFxValue_ConstructElements((__int64*)arrayBase, want, curSize - want);
         }
-    } catch (...) {
-        throw;
+        arrayBase->size = want;
     }
     return res;
 }

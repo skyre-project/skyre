@@ -9,22 +9,18 @@ extern "C" void* BSPlatform_ContentId_ContentId_Copy(void* dst, const void* src)
 extern "C" void* FindEntryByNameAndId(void* a, void* b);  // 140a76d00
 extern "C" void BSPlatform_ContentId_dtor(void* self);  // 14125ad10
 
-extern "C" unsigned int sub_140a68fd0(char* self, Rec* rec /* src: GUESS (medium) */) {
+extern "C" unsigned int sub_140a68fd0(char* self, Rec* rec /* src: GUESS (medium) */) throw(...) {
     alignas(8) char keyRecA[0x28];  // src: GUESS (medium) 0x28 object {ids; BSString @+8; BSString @+0x18}: sub_14125ac80 / sub_140584b00 write to +0x24 (retail room 0x28)
     char keyRecB[56];  // src: GUESS (medium) second scratch record for the fallback key
-    try {
-        Struct_140a68fd0* found = (Struct_140a68fd0*)FindEntryByNameAndId(BSPlatform_ContentId_ContentId_Copy(keyRecA, rec), self + 0x10);  // src: GUESS (low)
+    Struct_140a68fd0* found = (Struct_140a68fd0*)FindEntryByNameAndId(BSPlatform_ContentId_ContentId_Copy(keyRecA, rec), self + 0x10);  // src: GUESS (low)
+    if (!found) {
+        found = (Struct_140a68fd0*)FindEntryByNameAndId(BSPlatform_ContentId_ContentId_Copy(keyRecB, rec), self + 0x28);  // src: GUESS (low)
         if (!found) {
-            found = (Struct_140a68fd0*)FindEntryByNameAndId(BSPlatform_ContentId_ContentId_Copy(keyRecB, rec), self + 0x28);  // src: GUESS (low)
-            if (!found) {
-                BSPlatform_ContentId_dtor(rec);
-                return 0xFFFFFFFFu;
-            }
+            BSPlatform_ContentId_dtor(rec);
+            return 0xFFFFFFFFu;
         }
-        unsigned int value = found->unk90;  // src: GUESS (low) dword at +0x90 of the found record
-        BSPlatform_ContentId_dtor(rec);
-        return value;  // src: GUESS (low)
-    } catch (...) {
-        throw;
     }
+    unsigned int value = found->unk90;  // src: GUESS (low) dword at +0x90 of the found record
+    BSPlatform_ContentId_dtor(rec);
+    return value;  // src: GUESS (low)
 }

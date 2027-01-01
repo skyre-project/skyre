@@ -1,9 +1,7 @@
 // name: ResolveObjectHandle  // src: GUESS (confidence: low) (resolves handle key through global manager table at +0xd0, writes out-ptr, releases prior stored obj)
 // sub_140bc5420 -- resolve a 64-bit handle key through the global manager's table and fetch/ack; clears out-ptr on failure paths.
-#include "types/BSResourceCacheEntry.h"
-#include "types/Struct_140bc6940.h"
+#include "types/BSResourceEntry.h"
 #include "global_names.h"  // global names
-struct BSResourceCacheEntry;
 
 namespace {
 // Struct_140bc5420_manager: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -27,18 +25,18 @@ static_assert(sizeof(Struct_140bc5420_handleKey) == 0x10, "Struct_140bc5420_hand
 }
 extern "C" char ReturnFalse_cdbb0();  // 140ecdbb0
 extern "C" char BSResource_EntryCache_FindOrCreateEntry(void*, void*, void*, unsigned char);  // 140bc80a0
-extern "C" unsigned int sub_140bc7980(void*, void*, BSResourceCacheEntry*, void*, void*);
+extern "C" unsigned int sub_140bc7980(void*, void*, BSResourceEntry*, void*, void*);
 extern "C" unsigned int BSResource_EntryDB_BShkbHkxDB_DBTraits_RequestEntry(void*, const char*, void*, void*, int, const void*);  // 140bc8d50
 extern "C" int sub_140bc94a0(void*, void*, bool);
 extern "C" void BSResource_DecRefAndRelease(void*);  // 140bc8780
 extern "C" void* DAT_1432045f0;
 extern "C" void (*DAT_142079500)();
-extern "C" int sub_140bc5420(Struct_140bc5420_handleKey* handleKey /* src: GUESS (medium) */, Struct_140bc6940** outPtr /* src: GUESS (medium) */, unsigned char flags /* src: GUESS (low) */, Opaque_140bc5420_ctx* ctx /* src: GUESS (low) */) {
+extern "C" int sub_140bc5420(Struct_140bc5420_handleKey* handleKey /* src: GUESS (medium) */, BSResourceEntry** outPtr /* src: GUESS (medium) */, unsigned char flags /* src: GUESS (low) */, Opaque_140bc5420_ctx* ctx /* src: GUESS (low) */) {
     int rc = 1;  // src: GUESS (medium) result code, 1 = default success
     if (handleKey->keyLow != 0 || (int)handleKey->keyHigh != 0) {
         char isAltMode = ReturnFalse_cdbb0();  // src: GUESS (low)
         Struct_140bc5420_manager* manager = (Struct_140bc5420_manager*)BSResource_EntryDB_BShkbHkxDB_pInstance;  // src: GUESS (medium) global manager, table at +0xd0
-        BSResourceCacheEntry* resolved = 0;  // src: GUESS (medium)
+        BSResourceEntry* resolved = 0;  // src: GUESS (medium)
         if (isAltMode == 0) {
             if (BSResource_EntryCache_FindOrCreateEntry(&manager->entryCache, handleKey, &resolved, flags))
                 rc = sub_140bc7980(&manager->entryCache, 0, resolved, outPtr, ctx);
@@ -50,7 +48,7 @@ extern "C" int sub_140bc5420(Struct_140bc5420_handleKey* handleKey /* src: GUESS
             if (rc == 6) rc = sub_140bc94a0(BSResource_EntryDB_BShkbHkxDB_pInstance, outPtr, 0);
         }
         if (rc != 0 && (*outPtr) != nullptr) {
-            Struct_140bc6940* staleObj = *outPtr;  // src: GUESS (medium) object previously stored in out-ptr
+            BSResourceEntry* staleObj = *outPtr;  // src: GUESS (medium) object previously stored in out-ptr
             *outPtr = 0;
             BSResource_DecRefAndRelease(staleObj);
         }

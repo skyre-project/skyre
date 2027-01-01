@@ -1010,31 +1010,27 @@ void MagicMenu::SelectCategory(double categoryIndex /* src: GUESS (low) */, void
 // sub_140956600: MagicMenu::~MagicMenu (scalar deleting variant, flag bit 1 = delete, bit 4 = sized free)
 MagicMenu* MagicMenu::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140956600);
-    try {
-        // Install this class's vtable as the object's first pointer.
-        (*(void**)this) = MagicMenu_vftable;
-        ((char*)g_pInventory3DManager)[0x161] = 1;
-        UIBlurManager_DecrementBlurCount(g_pUIBlurManager);
-        SendHUDMessage_PopHUDMode(str_InventoryMode);
-        ((void (*)(long long, char))ModelLoader_ClearUnusedModels)(ModelLoader_pInstance, 1);
-        // Bit 6 of the flags word at +0x50 marks an owned pointer at +0x48 that must be released.
-        if ((this->root.type >> 6) & 1) {
-            GFxValue_ObjectInterface_ObjectRelease(this->root.objectInterface, (char*)&this->root, (int*)this->root.value);
-            this->root.objectInterface = 0;
-        }
-        this->IMenu::Destruct();
-        // Bit 1 of flags requests deletion; bit 4 selects the sized free path.
-        if (flags & 1) {
-            if (!(flags & 4)) {
-                ((GMemoryHeap*)(*(char**)&GMemory_pGlobalHeap))->vtbl->Free((GMemoryHeap*)(*(char**)&GMemory_pGlobalHeap), this);
-                return this;
-            }
-            crt_global_delete(this, 0x68);
-        }
-        return this;
-    } catch (...) {
-        throw;
+    // Install this class's vtable as the object's first pointer.
+    (*(void**)this) = MagicMenu_vftable;
+    ((char*)g_pInventory3DManager)[0x161] = 1;
+    UIBlurManager_DecrementBlurCount(g_pUIBlurManager);
+    SendHUDMessage_PopHUDMode(str_InventoryMode);
+    ((void (*)(long long, char))ModelLoader_ClearUnusedModels)(ModelLoader_pInstance, 1);
+    // Bit 6 of the flags word at +0x50 marks an owned pointer at +0x48 that must be released.
+    if ((this->root.type >> 6) & 1) {
+        GFxValue_ObjectInterface_ObjectRelease(this->root.objectInterface, (char*)&this->root, (int*)this->root.value);
+        this->root.objectInterface = 0;
     }
+    this->IMenu::Destruct();
+    // Bit 1 of flags requests deletion; bit 4 selects the sized free path.
+    if (flags & 1) {
+        if (!(flags & 4)) {
+            ((GMemoryHeap*)(*(char**)&GMemory_pGlobalHeap))->vtbl->Free((GMemoryHeap*)(*(char**)&GMemory_pGlobalHeap), this);
+            return this;
+        }
+        crt_global_delete(this, 0x68);
+    }
+    return this;
 }
 
 // sub_1409547b0  name: MagicMenu::RestoreIndices  // src: GUESS (confidence: medium) (builds GFx args from index globals, invokes "RestoreIndices" on uiMovie, called from MagicMenu::Proc)

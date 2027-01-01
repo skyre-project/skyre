@@ -2,7 +2,7 @@
 // Constructor: initializes object at a1 from context a2 and returns a1.
 #include "types/GASEnvironment.h"
 #include "types/GASObject.h"
-#include "types/GVClass_141a2c670.h"
+#include "types/GASArrayObject.h"
 #include "global_names.h"
 extern "C" void GASObject_ctor_10f50(void** self, char* ctx);  // 140d10f50
 extern "C" void GASEnvironment_GetLog(char* a);  // 140d27ac0
@@ -12,17 +12,17 @@ extern "C" void GASObject_Set_proto(void** self, long long* ctx, char* ref);  //
 extern "C" char DAT_141a2c670[];
 extern "C" char DAT_141a2c6b8[];
 
-extern "C" GVClass_141a2c670* sub_140d6aaf0(GVClass_141a2c670* self, GASEnvironment* environment) {
+extern "C" GASArrayObject* sub_140d6aaf0(GASArrayObject* self, GASEnvironment* environment) {
     GASObject_ctor_10f50((void**)self, (char*)environment);
     *(void**)self = GASArrayObject_vftable;
     self->unk20 = GASArrayObject_vftable_GASObjectInterface;
-    self->log = ((void* (*)(char*))GASEnvironment_GetLog)((char*)environment);
+    self->unk68 = (char*)((void* (*)(char*))GASEnvironment_GetLog)((char*)environment);
     self->elements = 0;
     self->elementCount = 0;
-    self->unk80 = 0;
+    self->elementCapacity = 0;
     GStringLH_ctor_fd1b0((char*)&self->unk88);
-    self->unk90 = 0;
-    self->unk94 = 0;
+    self->recursionDepth = 0;
+    self->hasOwnLength = 0;
     GASObject* protoObj = (GASObject*)(GASGlobalContext_GetPrototype((char*)(*(int64_t*)&environment->StringContext_pContext), 2));
     GASObject_Set_proto(&self->unk20, (long long*)&environment->StringContext_pContext, (char*)protoObj);
     return self;

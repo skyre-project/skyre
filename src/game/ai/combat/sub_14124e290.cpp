@@ -1,6 +1,6 @@
 // name: CombatGroup::BuildPairwiseEntries  // src: GUESS (confidence: low) (nested loop over entries at +0x10, filters pairs, appends created entry to BSTArray at +0x28 via Res)
 // sub_14124e290: pair-wise filter and append created entries into BSTArray at +0x28
-#include "types/Struct_14124b080.h"
+#include "types/BSNavmeshObstacleCutter.h"
 #include <stdint.h>
 
 namespace {
@@ -57,7 +57,7 @@ IAllocatorFunctor::~IAllocatorFunctor() {
 }
 
 }  // namespace
-extern "C" void sub_14124e290(Struct_14124b080* self /* src: GUESS (medium) */) {
+extern "C" void sub_14124e290(BSNavmeshObstacleCutter* self /* src: GUESS (medium) */) {
     uint32_t i = 0;  // src: GUESS (medium) outer loop index
     uint32_t count = self->cutVertexCount;  // src: GUESS (medium) entry count at +0x20
     if (!count)

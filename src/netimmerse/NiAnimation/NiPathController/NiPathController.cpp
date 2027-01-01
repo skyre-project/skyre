@@ -648,27 +648,23 @@ long long NiPathController::ProcessClone(NiCloningProcess* kCloning /* name src:
 // sub_140f831b0  name: NiPathController::NiPathController  // src: GUESS (confidence: medium) (ctor body sets vptr, refcounted members, defaults)
 NiPathController* NiPathController::Construct(char* pkPathData /* name src: FO4_PDB */ /* src: GUESS (low) */, char* pkPctData /* name src: FO4_PDB */ /* src: GUESS (low) */) {
     SKD_FN(140f831b0);
-    try {
-        this->NiTimeController::Construct();
-        (*(void**)this) = NiPathController_vftable;
-        this->pathData = pkPathData;
-        if (pkPathData)
-            _InterlockedIncrement((volatile long*)(pkPathData + 8));  // addref held by unk58
-        *(void**)&this->pctData = pkPctData;
-        if (pkPctData)
-            _InterlockedIncrement((volatile long*)(pkPctData + 8));  // addref held by unk60
-        *(unsigned long long*)&this->lastPathIdx = 0;  // zeroes unk4C and its padding
-        *(unsigned long long*)&this->maxBankAngle = 0;  // zeroes unk74 and unk78
-        this->bankDir = 1;
-        this->followAxis = 0;
-        *(unsigned int*)&this->maxCurvature = 0;  // raw bit store of float 0.0
-        this->pfPartialLength = nullptr;
-        *(unsigned int*)&this->totalLength = 0xBF800000u;  // float -1.0 bit pattern
-        this->pathFlags = 3;
-        return this;
-    } catch (...) {
-        throw;
-    }
+    this->NiTimeController::Construct();
+    (*(void**)this) = NiPathController_vftable;
+    this->pathData = pkPathData;
+    if (pkPathData)
+        _InterlockedIncrement((volatile long*)(pkPathData + 8));  // addref held by unk58
+    *(void**)&this->pctData = pkPctData;
+    if (pkPctData)
+        _InterlockedIncrement((volatile long*)(pkPctData + 8));  // addref held by unk60
+    *(unsigned long long*)&this->lastPathIdx = 0;  // zeroes unk4C and its padding
+    *(unsigned long long*)&this->maxBankAngle = 0;  // zeroes unk74 and unk78
+    this->bankDir = 1;
+    this->followAxis = 0;
+    *(unsigned int*)&this->maxCurvature = 0;  // raw bit store of float 0.0
+    this->pfPartialLength = nullptr;
+    *(unsigned int*)&this->totalLength = 0xBF800000u;  // float -1.0 bit pattern
+    this->pathFlags = 3;
+    return this;
 }
 
 // sub_140f84690  name: NiPathController::`scalar deleting destructor'  // src: LE_MAP (??_GNiPathController@@UAEPAXI@Z, matched by vtable slot 0x0 of NiPathController; was: NiPathController::~NiPathController (src: FNV_XBOX_PDB))
@@ -722,28 +718,24 @@ bool NiPathController::TargetIsRequiredType() {
 // static
 NiPathController* NiPathController::CreateObject() {
     SKD_FN(140f828e0);
-    try {
-        AutoMemContext scope(MC_GB_ANIMATION);
-        NiPathController* controller = (NiPathController*)MemoryManager::Instance().Allocate(0x88, 0, false);  // src: GUESS (medium)
-        if (controller) {
-            controller->NiTimeController::Construct();  // src: GUESS (low)
-            (*(void**)controller) = NiPathController_vftable;
-            // The zeroed spans below are wider than the members they cover, so they stay as raw stores.
-            controller->pathData = nullptr;
-            controller->pctData = nullptr;
-            *(unsigned long long*)&controller->lastPathIdx = 0;
-            *(unsigned long long*)&controller->maxBankAngle = 0;
-            controller->bankDir = 1;
-            controller->followAxis = 0;
-            *(unsigned int*)&controller->maxCurvature = 0;
-            controller->pfPartialLength = nullptr;
-            controller->totalLength = -1.0f;
-            controller->pathFlags = 3;
-        }
-        return controller;  // src: GUESS (low)
-    } catch (...) {
-        throw;
+    AutoMemContext scope(MC_GB_ANIMATION);
+    NiPathController* controller = (NiPathController*)MemoryManager::Instance().Allocate(0x88, 0, false);  // src: GUESS (medium)
+    if (controller) {
+        controller->NiTimeController::Construct();  // src: GUESS (low)
+        (*(void**)controller) = NiPathController_vftable;
+        // The zeroed spans below are wider than the members they cover, so they stay as raw stores.
+        controller->pathData = nullptr;
+        controller->pctData = nullptr;
+        *(unsigned long long*)&controller->lastPathIdx = 0;
+        *(unsigned long long*)&controller->maxBankAngle = 0;
+        controller->bankDir = 1;
+        controller->followAxis = 0;
+        *(unsigned int*)&controller->maxCurvature = 0;
+        controller->pfPartialLength = nullptr;
+        controller->totalLength = -1.0f;
+        controller->pathFlags = 3;
     }
+    return controller;  // src: GUESS (low)
 }
 
 // sub_140f832e0  name: NiPathController::CalcRefFrame  // src: LE_MAP (?CalcRefFrame@NiPathController@@IAEXIIMAAVNiMatrix3@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
@@ -869,27 +861,23 @@ void* NiPathController::GetLoc(float fTime /* name src: FO4_PDB */, unsigned int
 // static
 NiPathController* NiPathController::Create() {
     SKD_FN(140f84490);
-    try {
-        // Restores the previous alloc tag on scope exit.
-        AutoMemContext scope(MC_GB_ANIMATION);  // src: GUESS (high)
-        NiPathController* controller = (NiPathController*)MemoryManager::Instance().Allocate(0x88, 0, false);  // src: GUESS (medium)
-        if (controller) {
-            controller->NiTimeController::Construct();  // src: GUESS (low)
-            (*(void**)controller) = NiPathController_vftable;
-            // 8-byte zero stores below cover adjacent fields; keep as raw writes
-            controller->pathData = 0;
-            controller->pctData = 0;
-            *(unsigned long long*)&controller->lastPathIdx = 0;
-            *(unsigned long long*)&controller->maxBankAngle = 0;
-            controller->bankDir = 1;
-            controller->followAxis = 0;
-            *(unsigned int*)&controller->maxCurvature = 0;
-            controller->pfPartialLength = 0;
-            controller->totalLength = -1.0f;
-            controller->pathFlags = 3;
-        }
-        return controller;  // src: GUESS (low)
-    } catch (...) {
-        throw;
+    // Restores the previous alloc tag on scope exit.
+    AutoMemContext scope(MC_GB_ANIMATION);  // src: GUESS (high)
+    NiPathController* controller = (NiPathController*)MemoryManager::Instance().Allocate(0x88, 0, false);  // src: GUESS (medium)
+    if (controller) {
+        controller->NiTimeController::Construct();  // src: GUESS (low)
+        (*(void**)controller) = NiPathController_vftable;
+        // 8-byte zero stores below cover adjacent fields; keep as raw writes
+        controller->pathData = 0;
+        controller->pctData = 0;
+        *(unsigned long long*)&controller->lastPathIdx = 0;
+        *(unsigned long long*)&controller->maxBankAngle = 0;
+        controller->bankDir = 1;
+        controller->followAxis = 0;
+        *(unsigned int*)&controller->maxCurvature = 0;
+        controller->pfPartialLength = 0;
+        controller->totalLength = -1.0f;
+        controller->pathFlags = 3;
     }
+    return controller;  // src: GUESS (low)
 }

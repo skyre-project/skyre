@@ -12,7 +12,7 @@
 #include <intrin.h>
 #include "types/SkyrimScript__DelayFunctor.h"
 #include "types/SkyrimVM.h"
-#include "types/Struct_140195980.h"
+#include "types/ModelLoader.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -31,7 +31,7 @@ extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle
 extern "C" void* BSScript_GetNoneVariable(void);  // 1409f1e30
 extern "C" void BSScript_Variable_Assign(unsigned long long* dst, unsigned long long* src);  // 141491b00
 extern "C" void TESObjectREFR_TrySet3D(TESObjectREFR* self, void* a, bool b);  // 14017fcd0
-extern "C" void ModelLoader_QueueReference(Struct_140195980* self, long long* ref, unsigned lodLevel, char param_4);  // 140195c90
+extern "C" void ModelLoader_QueueReference(ModelLoader* self, long long* ref, unsigned lodLevel, char param_4);  // 140195c90
 extern "C" unsigned char TES_IsCellLoaded(long long, TESObjectCELL* obj, unsigned char flag);  // 1401a2200
 extern "C" unsigned long long TESObjectREFR_MoveToEditorLocation(long long* self, void* param_2, char forceCommit);  // 1402dfbd0
 extern "C" void TESObjectREFR_SetLocationOnReference(TESObjectREFR* self, const float* pos);  // 1402f0ef0
@@ -110,7 +110,7 @@ unsigned long long* SkyrimScript___A0xa72c052e__ResetFunctor::Reset(unsigned lon
                 TESObjectREFR_TrySet3D(self, nullptr, true);
             } else if (!self->Get3D2() &&
                        TES_IsCellLoaded(g_tes, parentCell, 0)) {
-                Struct_140195980* soundHandle = (Struct_140195980*)ModelLoader_pInstance;  // src: GUESS (low)
+                ModelLoader* soundHandle = (ModelLoader*)ModelLoader_pInstance;  // src: GUESS (low)
                 unsigned int soundId = ((TES*)g_tes)->GetCellPriority(parentCell, nullptr);  // src: GUESS (low)
                 ModelLoader_QueueReference(soundHandle, (long long*)self, soundId, 0);
             }

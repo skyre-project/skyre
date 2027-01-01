@@ -95,7 +95,7 @@ struct bhkThreadMemorySource : public hkMemoryAllocator, public IMemoryHeap {
     SKD_METHOD unsigned long long* AllocLargeBlock(unsigned long long size /* src: GUESS (high) */, unsigned* outChunkSize /* src: GUESS (high) */); // sub_1410e31d0
     SKD_METHOD void* BaseRowBlockAllocate(void* slab__p, int* outNodeSize /* src: GUESS (medium) */, unsigned char flag /* src: GUESS (low) */); // sub_1410e3450
     SKD_METHOD unsigned long long* BaseBlockAllocate(size_t numBytes /* src: GUESS (medium) */, unsigned int* outSize /* src: GUESS (medium) */);  // sub_1410e3660
-    SKD_METHOD void* BaseAllocate(size_t numBytes /* src: GUESS (medium) */, void* extraArg /* src: GUESS (low) */);         // sub_1410e37d0
+    __declspec(noinline) void* BaseAllocate(size_t numBytes /* src: GUESS (medium) */, void* extraArg /* src: GUESS (low) */);         // sub_1410e37d0
     SKD_METHOD void BaseNonRowBlockFree(char* block /* src: GUESS (medium) */); // sub_1410e3850
     SKD_METHOD void BaseFree(void* ptr /* src: GUESS (low) */, size_t numBytes /* src: GUESS (medium) */);   // sub_1410e3ab0
     SKD_METHOD char AddFreeBlock(void* block__p, size_t size /* src: GUESS (high) */);    // sub_1410e3b80

@@ -1,7 +1,7 @@
 // name: GFxIMEManager::BroadcastSetCurrentInputLanguage  // src: SCALEFORM_SDK (slot 10 of vtable 141a389d0 = GFxIMEManager (sf_vdecls.csv: slot count, pure / implemented pattern and inline bodies agree with the GFx 3.3.94 headers), declared by GFxIMEManager)
 // locals: src: GUESS (confidence: medium) (named from their use)
 #include "types/Struct_140dd3dc0.h"
-#include "types/Struct_140d4aca0.h"
+#include "types/GFxMovieRoot__ActionEntry.h"
 #include "types/GFxIMEManager.h"
 #include <windows.h>
 
@@ -91,22 +91,22 @@ extern "C" long long sub_140dd41b0(GFxIMEManager* self, void* string) {
         GArrayDataBase_GASValue_ResizeNoConstruct(&vec, &vec, 1);
         GASValue_ctor_0b700((char*)vec.data - 0x20 + (vec.n << 5), frameBuffer);
         GASValue_dtor(frameBuffer);
-        Struct_140d4aca0* actionEntry = (Struct_140d4aca0*)GFxMovieRoot_ActionQueueType_InsertEntry(((Struct_140dd41b0_unk00*)impl->movieRoot)->ActionQueue, 4);
-        Struct_140d4aca0* actionData = actionEntry;
+        GFxMovieRoot__ActionEntry* actionEntry = (GFxMovieRoot__ActionEntry*)GFxMovieRoot_ActionQueueType_InsertEntry(((Struct_140dd41b0_unk00*)impl->movieRoot)->ActionQueue, 4);
+        GFxMovieRoot__ActionEntry* actionData = actionEntry;
         Struct_140dd41b0_v9* unk58 = (Struct_140dd41b0_v9*)((Struct_140dd41b0_unk00*)impl->movieRoot)->mainMovie;
-        actionEntry->actionType = 4;
+        (*(int32_t*)&actionEntry->Type) = 4;
         if (unk58)
             ++unk58->refCount;
-        void* unk10 = actionEntry->character;
+        void* unk10 = actionEntry->pCharacter;
         if (unk10)
             GRefCountNTSImpl_Release(unk10);
-        actionData->character = unk58;
-        void* unk18 = actionData->unk18;
+        actionData->pCharacter = (GFxASCharacter*)unk58;
+        void* unk18 = actionData->pActionBuffer;
         if (unk18)
             GRefCountNTSImpl_Release(unk18);
-        actionData->unk18 = 0;
-        actionData->callback = (void*)sub_140dd5880;
-        GArray_GASValue_assign(&actionData->callArguments, &vec);
+        actionData->pActionBuffer = 0;
+        (*(void**)&actionData->CFunction) = (void*)sub_140dd5880;
+        GArray_GASValue_assign(&(*(void**)&actionData->FunctionParams), &vec);
         if (--object->refCount == 0)
             GASStringNode_ReleaseNode((Obj*)object);
     }

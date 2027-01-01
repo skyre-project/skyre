@@ -1,6 +1,6 @@
 // name: GASTextFieldCtorFunction::CreateNewObject  // src: SCALEFORM_SDK (slot 15 of GASTextFieldCtorFunction's vtable 141a2fa10 in the GFx 3.3.94 library)
 // sub_140d907d0: allocate 0x78-byte object via MM vtable, construct it, init vptrs and fields, bind to ctx.
-#include "types/Struct_140d12200.h"
+#include "types/GASGlobalContext.h"
 #include "types/GASEnvironment.h"
 #include "types/GASTextFieldObject.h"
 #include <windows.h>
@@ -18,8 +18,8 @@ extern "C" void** GASObject_ctor_10f50(void** self, GASEnvironment* ctx);  // 14
 extern "C" unsigned long long GASGlobalContext_GetPrototype(char* self, int key);  // 140d27de0
 
 extern "C" GASTextFieldObject* sub_140d907d0(long long a1, GASEnvironment* environment /* src: GUESS (medium) */) {
-    Struct_140d12200* obj = (Struct_140d12200*)(*(int64_t*)&environment->StringContext_pContext);
-    char* mm = (char*)obj->heap;
+    GASGlobalContext* obj = (GASGlobalContext*)(*(int64_t*)&environment->StringContext_pContext);
+    char* mm = (char*)obj->pHeap;
     GASTextFieldObject* r = (GASTextFieldObject*)(*(void* (**)(void*, int, int))(*(char**)mm + 0x50))(mm, 0x78, 0);
     if (r) {
         GASObject_ctor_10f50((void**)r, environment);

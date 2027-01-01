@@ -31,7 +31,7 @@ struct MemoryManager;
 void* BSMultiBoundCapsule::CreateClone(NiCloningProcess* extra /* src: GUESS (low) */) {
     SKD_FN(1410023a0);
     BSMultiBoundCapsule* capsule;  // this: GUESS (medium)
-    try {
+    {
         // one-time init guard for the memory manager
         BSMultiBoundAABB* allocated = (BSMultiBoundAABB*)MemoryManager::Instance().Allocate(0x38, 0, 0);  // this: GUESS (medium)
         capsule = (BSMultiBoundCapsule*)allocated;
@@ -54,8 +54,6 @@ void* BSMultiBoundCapsule::CreateClone(NiCloningProcess* extra /* src: GUESS (lo
         capsule->pointB.z = this->pointB.z;
         capsule->radius = this->radius;
         return capsule;  // this: GUESS (low)
-    } catch (...) {
-        throw;
     }
 }
 

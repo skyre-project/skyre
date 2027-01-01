@@ -1143,16 +1143,12 @@ PathingDoor* Pathing::MakePathingDoor_1404db6f0(void* request__p) {
     SKD_FN(1404db6f0);
     s64 reserved /* src: GUESS (low) */ = (s64)this;
     Struct_1404db6f0_request* request /* src: GUESS (medium) */ = (Struct_1404db6f0_request*)request__p;
-    try {
-        // Initialise the MM singleton once (state 2 means ready).
-        PathingDoor* alloc = (PathingDoor*)MemoryManager::Instance().Allocate(0x78, 0, false);  // src: GUESS (medium)
-        if (alloc)
-            // Forward into sub_1404e0e00 (PathingDoor ctor), passing request->+0x14.
-            return alloc->Construct(request->doorID);
-        return nullptr;
-    } catch (...) {
-        throw;
-    }
+    // Initialise the MM singleton once (state 2 means ready).
+    PathingDoor* alloc = (PathingDoor*)MemoryManager::Instance().Allocate(0x78, 0, false);  // src: GUESS (medium)
+    if (alloc)
+        // Forward into sub_1404e0e00 (PathingDoor ctor), passing request->+0x14.
+        return alloc->Construct(request->doorID);
+    return nullptr;
 }
 
 // sub_1404db7e0  name: Pathing::GetPathingDoorFromCollision  // src: COMMONLIB (vtable slot 0x8: virtual bool GetPathingDoorFromCollision(NiAVObject* a_object, BSTSmartPointer<BSPathingDoor>& a_retDoor) = 0)

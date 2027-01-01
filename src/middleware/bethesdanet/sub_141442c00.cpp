@@ -16,22 +16,20 @@ static_assert(sizeof(Struct_141442c00_e) == 0x60, "Struct_141442c00_e layout");
 extern "C" void* (*DAT_143356368)(unsigned long long);
 extern "C" void (*DAT_143356370)(void*);
 
-extern "C" void sub_141442c00(void* unused, char* first, char* last) {
+extern "C" void sub_141442c00(void* unused, char* first, char* last) throw(...) {
     if (first == last) return;
-    try {
-        Struct_141442c00_e* e = (Struct_141442c00_e*)first;
-        do {
-            if (e) {
-                void* buf = e->buffer;
-                if (buf) {
-                    if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
-                        g_bnet_ModDetails_dtor_ptr(buf);
-                    e->buffer = 0;
-                    e->unk10 = 0;
-                    e->unk18 = 0;
-                }
+    Struct_141442c00_e* e = (Struct_141442c00_e*)first;
+    do {
+        if (e) {
+            void* buf = e->buffer;
+            if (buf) {
+                if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
+                    g_bnet_ModDetails_dtor_ptr(buf);
+                e->buffer = 0;
+                e->unk10 = 0;
+                e->unk18 = 0;
             }
-            ++e;
-        } while ((char*)e != last);
-    } catch (...) { throw; }
+        }
+        ++e;
+    } while ((char*)e != last);
 }

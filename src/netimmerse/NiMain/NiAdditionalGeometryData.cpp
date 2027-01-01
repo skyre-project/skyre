@@ -14,6 +14,7 @@
 #include <windows.h>
 #include <string.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 
 namespace {
 // Struct_140f1b910_unk18_el: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -332,46 +333,42 @@ bool NiAdditionalGeometryData::IsEqual(NiObject* other__p /* src: GUESS (high) *
 // NiAdditionalGeometryData teardown: resets fields and entries, frees buffer, restores NiRefObject vptr, decrements global count.
 void** NiAdditionalGeometryData::Destruct() {
     SKD_FN(140f1c110);
-    try {
-        *(void***)this = (void**)NiAdditionalGeometryData_vftable;
-        char* owned = (char*)this->dataBlockPucDataBlock;  // src: GUESS (medium)
-        if (owned && this->dataBlockOwnData)
-            crt_NiFree(owned);
-        this->dataBlockPucDataBlock = 0;
-        this->dataBlockDataBlockSize = 0;
-        *(unsigned short*)&this->dataBlockBsHeap = 0;
-        this->dataBlockOwnData = 0;
-        unsigned index = 0;  // src: GUESS (medium)
-        unsigned char count = (unsigned char)(char)this->dataStreamCount;  // src: GUESS (medium)
-        unsigned char prevCount;  // src: GUESS (medium)
-        if (count) {
-            do {
-                prevCount = count;
-                if (index < count) {
-                    // clear each 12-byte entry in the table
-                    char* entries = (char*)this->dataStreamEntries;  // src: GUESS (medium)
-                    if (entries) {
-                        size_t entryOffset = 3 * (size_t)index;  // src: GUESS (medium)
-                        *(unsigned short*)(entries + 4 * entryOffset + 1) = 0;
-                        *(unsigned long long*)(entries + 4 * entryOffset + 4) = 0;
-                        entries[4 * entryOffset + 3] = 0;
-                        prevCount = (unsigned char)(char)this->dataStreamCount;
-                    }
+    *(void***)this = (void**)NiAdditionalGeometryData_vftable;
+    char* owned = (char*)this->dataBlockPucDataBlock;  // src: GUESS (medium)
+    if (owned && this->dataBlockOwnData)
+        crt_NiFree(owned);
+    this->dataBlockPucDataBlock = 0;
+    this->dataBlockDataBlockSize = 0;
+    *(unsigned short*)&this->dataBlockBsHeap = 0;
+    this->dataBlockOwnData = 0;
+    unsigned index = 0;  // src: GUESS (medium)
+    unsigned char count = (unsigned char)(char)this->dataStreamCount;  // src: GUESS (medium)
+    unsigned char prevCount;  // src: GUESS (medium)
+    if (count) {
+        do {
+            prevCount = count;
+            if (index < count) {
+                // clear each 12-byte entry in the table
+                char* entries = (char*)this->dataStreamEntries;  // src: GUESS (medium)
+                if (entries) {
+                    size_t entryOffset = 3 * (size_t)index;  // src: GUESS (medium)
+                    *(unsigned short*)(entries + 4 * entryOffset + 1) = 0;
+                    *(unsigned long long*)(entries + 4 * entryOffset + 4) = 0;
+                    entries[4 * entryOffset + 3] = 0;
+                    prevCount = (unsigned char)(char)this->dataStreamCount;
                 }
-                ++index;
-                count = prevCount;
-            } while (index < prevCount);
-        }
-        Opaque_140f1b910_table* buffer = (Opaque_140f1b910_table*)this->dataStreamEntries;  // src: GUESS (medium)
-        if (buffer) {
-            MemoryManager::Instance().Deallocate(buffer, false);
-        }
-        *(void***)this = (void**)NiRefObject_vftable;
-        _InterlockedDecrement(&NiRefObject_ms_uiObjects);
-        return (void**)NiRefObject_vftable;
-    } catch (...) {
-        throw;
+            }
+            ++index;
+            count = prevCount;
+        } while (index < prevCount);
     }
+    Opaque_140f1b910_table* buffer = (Opaque_140f1b910_table*)this->dataStreamEntries;  // src: GUESS (medium)
+    if (buffer) {
+        MemoryManager::Instance().Deallocate(buffer, false);
+    }
+    *(void***)this = (void**)NiRefObject_vftable;
+    _InterlockedDecrement(&NiRefObject_ms_uiObjects);
+    return (void**)NiRefObject_vftable;
 }
 
 // sub_140f1d5e0  name: NiAdditionalGeometryData::`scalar deleting destructor'  // src: LE_MAP (??_GNiAdditionalGeometryData@@UAEPAXI@Z, matched by vtable slot 0x0 of NiAdditionalGeometryData; was: NiAdditionalGeometryData::~NiAdditionalGeometryData (src: FNV_XBOX_PDB))
@@ -417,25 +414,32 @@ NiAdditionalGeometryData* NiAdditionalGeometryData::DeletingDtor(unsigned int fl
     return this;  // src: GUESS (low)
 }
 
+MADE_BY(NiObject, 0x38, 140edcbc0);
+namespace made {
+namespace {
+struct NiAdditionalGeometryData : NiObject {
+    __forceinline NiAdditionalGeometryData() {
+        NiObject* geomData = (NiObject*)this;
+        ::NiAdditionalGeometryData* geom = (::NiAdditionalGeometryData*)geomData;
+        *(void**)geom = NiAdditionalGeometryData_vftable;
+        geom->dataBlockDataBlockSize = 0;
+        geom->dataBlockPucDataBlock = nullptr;
+        *(short*)&geom->dataBlockOwnData = 0;
+        geom->unk32 = 0;
+        *(void**)&geom->revID = nullptr;
+        geom->dataStreamEntries = nullptr;
+    }
+};
+}
+}  // namespace made
+
 // sub_140f1c040  name: NiAdditionalGeometryData::CreateObject  // src: FO4_PDB (order: between 140f1bf50 and 140f1d330; bytes partly alike, no other candidate close, 2 direct neighbours paired; FO4 size 189, here 195)
 // sub_140f1c040: save/set TLS tag 0x3D at +0x768, lazily init MM, allocate+construct NiAdditionalGeometryData (0x38), restore tag.
 // static
 NiAdditionalGeometryData* NiAdditionalGeometryData::CreateObject() {
     SKD_FN(140f1c040);
-    AutoMemContext tag(MC_GB_SYSTEM);  // src: GUESS (medium)
-    NiObject* geomData = (NiObject*)MemoryManager::Instance().Allocate(0x38, 0, false);  // src: GUESS (medium)
-    if (!geomData)
-        return nullptr;
-    NiObject_ctor(geomData);  // src: GUESS (low)
-    NiAdditionalGeometryData* geom = (NiAdditionalGeometryData*)geomData;  // src: GUESS (low)
-    *(void**)geom = NiAdditionalGeometryData_vftable;
-    geom->dataBlockDataBlockSize = 0;
-    geom->dataBlockPucDataBlock = nullptr;
-    *(short*)&geom->dataBlockOwnData = 0;
-    geom->unk32 = 0;
-    *(void**)&geom->revID = nullptr;
-    geom->dataStreamEntries = nullptr;
-    return (NiAdditionalGeometryData*)geomData;  // src: GUESS (low)
+    AutoMemContext context(MC_GB_SYSTEM);
+    return (NiAdditionalGeometryData*)new made::NiAdditionalGeometryData;
 }
 
 // sub_140f1c210  name: NiAdditionalGeometryData::SetDataBlock  // src: FO4_PDB (?SetDataBlock@NiAdditionalGeometryData@@QEAA_NPEAEI_N@Z, matched within its source file (tools: small pool), confidence: medium: score 11.4, gap 10.2)

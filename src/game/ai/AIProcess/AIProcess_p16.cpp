@@ -2,6 +2,8 @@
 // Layout: types/AIProcess.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with AIProcess.cpp.
 #include "mem_context.h"
+struct TESObjectREFR;
+#include "types/PackageTarget.h"
 #include "types/BSPathingRequest.h"
 #include "types/ActorState.h"
 #include "polymorphic_object.h"
@@ -58,9 +60,8 @@ extern char* DAT_143230778;  // PlayerCharacter
 extern float DAT_143244174;
 extern int DAT_14324417c;
 extern int DAT_1420b6ec8;
-struct Struct_14017be10;
 extern signed char DAT_143244178;
-bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, Struct_14017be10* out);
+bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, TESObjectREFR** out);
 bool Actor_IsInSittingSleepingState(void*, int);
 char* TESPackage_CreatePackage(int);
 int TESPackage_GetEscortFollowDistance(void*);
@@ -268,7 +269,7 @@ struct TESActionData : BGSActionData {
 void AIProcess::CreateFollowforEscort(Actor* actor /* src: GUESS (medium) */, TESPackage* pkg /* src: GUESS (medium) */) {
     SKD_FN(1406e9350);
     RefPtr target;  // src: GUESS (medium) -- ref-counted handle resolved from this+0x114
-    BSPointerHandleManagerInterface_GetSmartPointer(&this->target, (Struct_14017be10*)&target);
+    BSPointerHandleManagerInterface_GetSmartPointer(&this->target, (TESObjectREFR**)&target);
     if (!target.p) return;
     Character* t = (Character*)(target.p[0x1a] == 0x3e ? target.p : 0);  // src: GUESS (medium) -- target actor, form type 0x3e check
     if ((char*)t == ((char*)actor) || !t || (char*)t == g_pPlayer) return;
@@ -281,7 +282,7 @@ void AIProcess::CreateFollowforEscort(Actor* actor /* src: GUESS (medium) */, TE
         void* d = np->packLoc;  // src: GUESS (low)
         PackageLocation_SetRadius(d, TESPackage_GetEscortFollowDistance(pkg));
     }
-    np->SetPackageTarget((Struct_1404a5840*)this->currentPackage.package->packTarg);
+    np->SetPackageTarget((PackageTarget*)this->currentPackage.package->packTarg);
     np->procedureType = 6;
     PackageTarget_SetTargType(np->packTarg, 0);
     PackageTarget_SetTargReference(np->packTarg, actor);
@@ -296,7 +297,7 @@ void AIProcess::CreateFollowforEscort(Actor* actor /* src: GUESS (medium) */, TE
     TESPackage* cur = proc->currentPackage.package;  // src: GUESS (medium) -- current package
     if (cur && !TESPackage_GetIsCreated(cur)) {
         RefPtr targetGuard;  // src: GUESS (low)
-        BSPointerHandleManagerInterface_GetSmartPointer(&proc->target, (Struct_14017be10*)&targetGuard);
+        BSPointerHandleManagerInterface_GetSmartPointer(&proc->target, (TESObjectREFR**)&targetGuard);
         ProcFlags f = *(ProcFlags*)&proc->lowProcessFlags;  // src: GUESS (low) -- process flag bits
         unsigned h = proc->target;  // src: GUESS (low)
         ExtraDataList_SetPackageExtra(&t->extraList, proc->currentPackage.package, proc->currentPackage.currentProcedureIndex, &h, f.b1, f.b0, f.b5);
@@ -454,7 +455,7 @@ bool AIProcess::ProcessGetUp(Actor* actor /* src: GUESS (medium) */) {
     unsigned* occupiedFurnitureRef = &this->middleHigh->occupiedFurniture;  // src: GUESS (medium)
     RefGuard furnGuard;  // src: GUESS (low)
     char* furnOut = nullptr;  // src: GUESS (medium)
-    BSPointerHandleManagerInterface_GetSmartPointer(occupiedFurnitureRef, (Struct_14017be10*)&furnOut);
+    BSPointerHandleManagerInterface_GetSmartPointer(occupiedFurnitureRef, (TESObjectREFR**)&furnOut);
     Struct_140722e10_furnOut* furnRef = (Struct_140722e10_furnOut*)furnOut;  // src: GUESS (medium)
     furnGuard.p = furnOut;
 

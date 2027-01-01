@@ -20,29 +20,25 @@ extern "C" void* DAT_143220b48;
 extern "C" unsigned int DAT_143220b58;
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_141793400(void) {
-  try {
+extern "C" void sub_141793400(void) throw(...) {
     Struct_141793400_rbx* rbx = (Struct_141793400_rbx*)g_BNetLogin_Waiters;
     if (rbx) {
-      unsigned int n = g_BNetLogin_WaitersSize;
-      if (n) {
-        do {
-          void* waiterFn = rbx->waiterFn;
-          if (waiterFn) {
-            bool b = waiterFn != (void*)rbx;
-            ((void (*)(void *, bool))(*(StdFunctionImpl_vtbl**)waiterFn)->DeleteThis)(waiterFn, b);  // class: GUESS (confidence: medium) (read, not recorded)
-            rbx->waiterFn = 0;
-          }
-          ++rbx;
-          --n;
-        } while (n);
+  unsigned int n = g_BNetLogin_WaitersSize;
+  if (n) {
+    do {
+      void* waiterFn = rbx->waiterFn;
+      if (waiterFn) {
+        bool b = waiterFn != (void*)rbx;
+        ((void (*)(void *, bool))(*(StdFunctionImpl_vtbl**)waiterFn)->DeleteThis)(waiterFn, b);  // class: GUESS (confidence: medium) (read, not recorded)
+        rbx->waiterFn = 0;
       }
-      BSTArrayHeapAllocator_Deallocate((void**)&g_BNetLogin_Waiters);
-      g_BNetLogin_WaitersSize = 0;
+      ++rbx;
+      --n;
+    } while (n);
+  }
+  BSTArrayHeapAllocator_Deallocate((void**)&g_BNetLogin_Waiters);
+  g_BNetLogin_WaitersSize = 0;
     }
     BSTArrayBase_dtor_e0ca0((void*)&g_BNetLogin_WaitersSize);
     BSTArrayHeapAllocator_dtor((void*)&g_BNetLogin_Waiters);
-  } catch (...) {
-    throw;
-  }
 }

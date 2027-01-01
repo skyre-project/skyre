@@ -1,7 +1,7 @@
 // name: GFxButtonCharacter::OnButtonEvent  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.667, 5 matched callees agree; declared bool GFxButtonCharacter::OnButtonEvent(GFxEventId const &))
 // sub_140dd8cb0: Scaleform GFx sprite/button input event handler (state transitions + action queueing)
 #include "types/GFxEventId.h"
-#include "types/Struct_140d4aca0.h"
+#include "types/GFxMovieRoot__ActionEntry.h"
 #include "types/GFxButtonCharacter.h"
 #include <stdint.h>
 #include <stddef.h>
@@ -220,20 +220,20 @@ extern "C" unsigned int sub_140dd8cb0(GFxButtonCharacter* buttonCharacter /* src
             if ((*(uint8_t (**)(void*, char**, unsigned long long*, char*))(*(char**)subObj + 0x58))(subObj, envPtr, &strObj, localBuf)) {
                 handled = true;
                 Struct_140dd8cb0_mgr* mgr = (Struct_140dd8cb0_mgr*)((char* (*)(char*))((const GFxButtonCharacter_vtbl*)buttonCharacter->__vftable)->GetMovieRoot)((char*)buttonCharacter);
-                Struct_140d4aca0* qentry = (Struct_140d4aca0*)GFxMovieRoot_ActionQueueType_InsertEntry((char*)&mgr->ActionQueue, 4);
+                GFxMovieRoot__ActionEntry* qentry = (GFxMovieRoot__ActionEntry*)GFxMovieRoot_ActionQueueType_InsertEntry((char*)&mgr->ActionQueue, 4);
                 if (qentry) {
                     __m128i evCopy = _mm_loadu_si128((const __m128i*)keyEvent);
-                    qentry->actionType = 2;
+                    (*(int32_t*)&qentry->Type) = 2;
                     buttonCharacter->RefCount += 1;
-                    void* old10 = qentry->character;
+                    void* old10 = qentry->pCharacter;
                     if (old10)
                         GRefCountNTSImpl_Release(old10);
-                    qentry->character = buttonCharacter;
-                    void* old18 = qentry->unk18;
+                    qentry->pCharacter = (GFxASCharacter*)buttonCharacter;
+                    void* old18 = qentry->pActionBuffer;
                     if (old18)
                         GRefCountNTSImpl_Release(old18);
-                    qentry->unk18 = 0;
-                    _mm_storeu_si128((__m128i*)&qentry->eventId, evCopy);
+                    qentry->pActionBuffer = 0;
+                    _mm_storeu_si128((__m128i*)&(*(void**)&qentry->EventId), evCopy);
                 }
             }
             GASValue_dtor(localBuf);

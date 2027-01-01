@@ -156,21 +156,17 @@ NiPSysEmitterCtlrData* NiPSysEmitterCtlrData::Construct() {
 // Scalar deleting destructor: reset vtables, release children via table, decrement global count, optional free.
 NiPSysEmitterCtlrData* NiPSysEmitterCtlrData::DeletingDtor(unsigned int flags) {
     SKD_FN(140fadb30);
-    try {
-        (*(void**)this) = NiPSysEmitterCtlrData_vftable;
-        NiFloatKey* birthKeys = this->pkBirthRateKeys;  // src: GUESS (low)
-        if (birthKeys)
-            ((void (*)(void*))((void**)NiAnimationKey_ms_deletes)[this->birthRateKeyType])(birthKeys);
-        Opaque_140fad900_emitterActiveKeys* activeKeys = (Opaque_140fad900_emitterActiveKeys*)this->pkEmitterActiveKeys;  // src: GUESS (low)
-        if (activeKeys)
-            ((void (*)(void*))((void**)NiAnimationKey_ms_deletes)[this->emitterActiveKeyType + 0x1E])(activeKeys);
-        (*(void**)this) = NiRefObject_vftable;
-        _InterlockedDecrement((volatile long*)NiRefObject_ms_uiObjects);
-        if ((flags & 1) != 0)
-            ((void (*)(void*, unsigned long long))operator_delete_sized)(this, 0x40);
-    } catch (...) {
-        throw;
-    }
+    (*(void**)this) = NiPSysEmitterCtlrData_vftable;
+    NiFloatKey* birthKeys = this->pkBirthRateKeys;  // src: GUESS (low)
+    if (birthKeys)
+        ((void (*)(void*))((void**)NiAnimationKey_ms_deletes)[this->birthRateKeyType])(birthKeys);
+    Opaque_140fad900_emitterActiveKeys* activeKeys = (Opaque_140fad900_emitterActiveKeys*)this->pkEmitterActiveKeys;  // src: GUESS (low)
+    if (activeKeys)
+        ((void (*)(void*))((void**)NiAnimationKey_ms_deletes)[this->emitterActiveKeyType + 0x1E])(activeKeys);
+    (*(void**)this) = NiRefObject_vftable;
+    _InterlockedDecrement((volatile long*)NiRefObject_ms_uiObjects);
+    if ((flags & 1) != 0)
+        ((void (*)(void*, unsigned long long))operator_delete_sized)(this, 0x40);
     return this;
 }
 

@@ -438,28 +438,24 @@ char NiMultiTargetTransformController::ResetTimeExtrema_140f5df30() {
 // sub_140f5e150: build a 7-float block from record fields and call sub_140f637d0 on a fresh 0x48-byte MM allocation.
 NiInterpolator* NiMultiTargetTransformController::CreatePoseInterpolator(unsigned short index /* src: GUESS (medium) */) {
     SKD_FN(140f5e150);
-    try {
-        NiAVObject* record = this->targets[index];  // src: GUESS (medium)
-        float rot[4];  // src: GUESS (medium)
-        NiQuaternion_FromRotation(rot, (const float*)&(*(unsigned char(*)[36])(&record->local.rotate.entry[0])));
-        float scale = record->local.scale;  // src: GUESS (low)
-        float tx = record->local.translate.x;  // src: GUESS (low)
-        float ty = record->local.translate.y;  // src: GUESS (low)
-        float tz = record->local.translate.z;  // src: GUESS (low)
-        __m128 rotVec = _mm_loadu_ps(rot);  // src: GUESS (medium)
-        NiTransformInterpolator* block = (NiTransformInterpolator*)MemoryManager::Instance().Allocate(0x48, 0, 0);  // src: GUESS (medium)
-        if (!block)
-            return nullptr;
-        Blk blk;  // src: GUESS (medium)
-        blk.a[0] = tx;
-        blk.a[1] = ty;
-        blk.a[2] = tz;
-        _mm_storeu_ps(blk.q, rotVec);
-        blk.d = scale;
-        return block->Construct_140f637d0(&blk);
-    } catch (...) {
-        throw;
-    }
+    NiAVObject* record = this->targets[index];  // src: GUESS (medium)
+    float rot[4];  // src: GUESS (medium)
+    NiQuaternion_FromRotation(rot, (const float*)&(*(unsigned char(*)[36])(&record->local.rotate.entry[0])));
+    float scale = record->local.scale;  // src: GUESS (low)
+    float tx = record->local.translate.x;  // src: GUESS (low)
+    float ty = record->local.translate.y;  // src: GUESS (low)
+    float tz = record->local.translate.z;  // src: GUESS (low)
+    __m128 rotVec = _mm_loadu_ps(rot);  // src: GUESS (medium)
+    NiTransformInterpolator* block = (NiTransformInterpolator*)MemoryManager::Instance().Allocate(0x48, 0, 0);  // src: GUESS (medium)
+    if (!block)
+        return nullptr;
+    Blk blk;  // src: GUESS (medium)
+    blk.a[0] = tx;
+    blk.a[1] = ty;
+    blk.a[2] = tz;
+    _mm_storeu_ps(blk.q, rotVec);
+    blk.d = scale;
+    return block->Construct_140f637d0(&blk);
 }
 
 // sub_140f5e280  name: NiMultiTargetTransformController::GuaranteeTimeRange  // src: COMMONLIB (vtable slot 0x3a: void GuaranteeTimeRange(float a_startTime, float a_endTime) override)

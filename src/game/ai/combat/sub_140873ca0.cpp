@@ -16,17 +16,13 @@ static_assert(sizeof(Struct_140873ca0_self) == 0x110, "Struct_140873ca0_self lay
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(void* rec);  // 140ce2900
 
-extern "C" void sub_140873ca0(Struct_140873ca0_self* self /* src: GUESS (medium) */) {
-    try {
-        char* target = (char*)&self->entries;  // src: GUESS (low)
-        if (self->capacity >= 0) target = (char*)self->entries;
-        if (target) {
-            // ReleaseOwnedBuffer frees the owned record, then the slot is cleared.
-            BSTSmallArrayHeapAllocatorCore_Deallocate(self);
-            self->count = 0;
-        }
-        BSTArrayBase_dtor_e0ca0(&self->count);
-    } catch (...) {
-        throw;
+extern "C" void sub_140873ca0(Struct_140873ca0_self* self /* src: GUESS (medium) */) throw(...) {
+    char* target = (char*)&self->entries;  // src: GUESS (low)
+    if (self->capacity >= 0) target = (char*)self->entries;
+    if (target) {
+        // ReleaseOwnedBuffer frees the owned record, then the slot is cleared.
+        BSTSmallArrayHeapAllocatorCore_Deallocate(self);
+        self->count = 0;
     }
+    BSTArrayBase_dtor_e0ca0(&self->count);
 }

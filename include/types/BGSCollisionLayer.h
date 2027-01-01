@@ -109,7 +109,7 @@ struct BGSCollisionLayer : public TESForm, public TESDescription {
     SKD_METHOD BGSCollisionLayer* Construct();           // sub_14031a2e0
     SKD_METHOD uint64_t GenerateBitField();             // sub_14031aa50
     SKD_METHOD BGSCollisionLayer* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_14031ae40
-    SKD_METHOD void ReleaseData();                      // sub_14031acb0
+    __declspec(noinline) void ReleaseData();                      // sub_14031acb0
     SKD_METHOD void Destruct();                         // sub_14031a370
     __declspec(noinline) void ReleaseEntries() noexcept;       // sub_14031ad00
 };

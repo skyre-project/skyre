@@ -69,43 +69,35 @@ static_assert(sizeof(Struct_141226870_obj) == 0x10, "Struct_141226870_obj layout
 void ScrapArray::Clear() {
     SKD_FN(14082b780);
     Struct_14082b780_base* base = (Struct_14082b780_base*)this;  // src: GUESS (high)
-    try {
-        if (base->entries) {
-            BSScrapArrayAllocator_Deallocate(this);
-            base->entryCount = 0;
-        }
-        BSTArrayBase_dtor_e0ca0(&base->entryCount);
-    } catch (...) {
-        throw;
+    if (base->entries) {
+        BSScrapArrayAllocator_Deallocate(this);
+        base->entryCount = 0;
     }
+    BSTArrayBase_dtor_e0ca0(&base->entryCount);
 }
 
 // sub_1409c5200  name: ScrapArray::Destroy  // src: GUESS (confidence: medium) (releases each Variant element, frees storage via sub_140ce11f0, zeroes count, then tail-calls a fina)
 void ScrapArray::Destroy() {
     SKD_FN(1409c5200);
     ScrapArray_1409c5200* self /* src: GUESS (high) */ = (ScrapArray_1409c5200*)this;
-    try {
-        Variant* elem = self->data;  // src: GUESS (high)
-        unsigned* countPtr = &self->count;  // src: GUESS (medium)
-        if (elem) {
-            if (*countPtr) {
-                u64 remaining = *countPtr;  // src: GUESS (medium) [retyped remaining -> u64: GUESS (confidence: low), read off the code]
-                do {
-                    // release each element in turn
-                    BSScript_Variable_Cleanup(elem);
-                    elem++;
-                    --remaining;
-                } while (remaining);
-            }
-            // free the element storage
-            ((void (*)(ScrapArray_1409c5200* arr))BSScrapArrayAllocator_Deallocate)(self);
-            *countPtr = 0;
+    Variant* elem = self->data;  // src: GUESS (high)
+    unsigned* countPtr = &self->count;  // src: GUESS (medium)
+    if (elem) {
+        if (*countPtr) {
+            u64 remaining = *countPtr;  // src: GUESS (medium) [retyped remaining -> u64: GUESS (confidence: low), read off the code]
+            do {
+                // release each element in turn
+                BSScript_Variable_Cleanup(elem);
+                elem++;
+                --remaining;
+            } while (remaining);
         }
-        // tail call into finalizer
-        BSTArrayBase_dtor_e0ca0(&self->count);
-    } catch (...) {
-        throw;
+        // free the element storage
+        ((void (*)(ScrapArray_1409c5200* arr))BSScrapArrayAllocator_Deallocate)(self);
+        *countPtr = 0;
     }
+    // tail call into finalizer
+    BSTArrayBase_dtor_e0ca0(&self->count);
 }
 
 // sub_14116c380  name: ScrapArray::Clear  // src: GUESS (confidence: medium) (frees each non-null entry, runs cleanup helper, zeroes count field)
@@ -113,24 +105,20 @@ void ScrapArray::Destroy() {
 void ScrapArray::Clear_14116c380() {
     SKD_FN(14116c380);
     Struct_14116c380_self* self = (Struct_14116c380_self*)this;  // src: GUESS (high)
-    try {
-        void** entries = (void**)self->entries;  // src: GUESS (medium)
-        unsigned int* countPtr = (unsigned int*)&self->size;  // src: GUESS (medium)
-        if (entries) {
-            if (*countPtr) {
-                unsigned int remaining = *countPtr;  // src: GUESS (medium)
-                do {
-                    if (*entries)
-                        RefCountImpl_Release(*entries);
-                    ++entries;
-                    --remaining;
-                } while (remaining);
-            }
-            BSScrapArrayAllocator_Deallocate(this);
-            *countPtr = 0;
+    void** entries = (void**)self->entries;  // src: GUESS (medium)
+    unsigned int* countPtr = (unsigned int*)&self->size;  // src: GUESS (medium)
+    if (entries) {
+        if (*countPtr) {
+            unsigned int remaining = *countPtr;  // src: GUESS (medium)
+            do {
+                if (*entries)
+                    RefCountImpl_Release(*entries);
+                ++entries;
+                --remaining;
+            } while (remaining);
         }
-    } catch (...) {
-        throw;
+        BSScrapArrayAllocator_Deallocate(this);
+        *countPtr = 0;
     }
     ((void (*)())BSTArrayBase_dtor_e0ca0)();
 }

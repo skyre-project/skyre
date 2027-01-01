@@ -463,25 +463,21 @@ char* CraftingSubMenus__ConstructibleObjectMenu::ConstructibleObjectMenu(long lo
 // sub_14091d220: releases the member pair at +0x100/+0x110, runs sub_14091c1f0, then conditionally dispatches via vtable slot 0x60 or sub_141177a80(0x160).
 long long CraftingSubMenus__ConstructibleObjectMenu::Destruct_14091d220(char flags /* src: GUESS (medium) */) {
     SKD_FN(14091d220);
-    try {
-        BSTHashMap_dtor_93b10((char*)SCATTER_BODY(&this->materialFilterFlags));  // src: GUESS (low)
-        if (this->recipes.data) {
-            BSTArrayHeapAllocator_Deallocate((void**)&this->recipes);  // src: GUESS (low)
-            this->recipes.size = 0;
+    BSTHashMap_dtor_93b10((char*)SCATTER_BODY(&this->materialFilterFlags));  // src: GUESS (low)
+    if (this->recipes.data) {
+        BSTArrayHeapAllocator_Deallocate((void**)&this->recipes);  // src: GUESS (low)
+        this->recipes.size = 0;
+    }
+    BSTArrayBase_dtor_e0ca0(&this->recipes.size);
+    BSTArrayHeapAllocator_dtor(&this->recipes);
+    this->Destruct_14091c1f0();
+    if ((flags & 1) != 0) {
+        if ((flags & 4) == 0) {
+            GMemoryHeap* obj = GMemory_pGlobalHeap;  // global dispatch target
+            obj->vtbl->Free(obj, this);
+            return (long long)this;
         }
-        BSTArrayBase_dtor_e0ca0(&this->recipes.size);
-        BSTArrayHeapAllocator_dtor(&this->recipes);
-        this->Destruct_14091c1f0();
-        if ((flags & 1) != 0) {
-            if ((flags & 4) == 0) {
-                GMemoryHeap* obj = GMemory_pGlobalHeap;  // global dispatch target
-                obj->vtbl->Free(obj, this);
-                return (long long)this;
-            }
-            crt_global_delete(this, 0x160);
-        }
-    } catch (...) {
-        throw;
+        crt_global_delete(this, 0x160);
     }
     return (long long)this;
 }
@@ -545,32 +541,28 @@ __int64 CraftingSubMenus__ConstructibleObjectMenu::SetItemTypeProperty(Struct_14
     static_assert(sizeof(slf_v5_t1) <= 0x4, "splitlocal_fix: v6 overruns its retail slot");
     // GFxValue member +0x10 (retail keeps it in the record; as a separate local the callee read garbage and wrote past the record)
     double& typeDefault = *reinterpret_cast<double*>(slf_v5 + 0x8 + 0x10);  // src: GUESS (low) (constant DAT_141974198 reinterpreted as int*)
-    try {
-        __int64* slotTable = *(__int64**)(&this->recipes);  // src: GUESS (low)
-        unsigned long long slotIndex = this->currentIndex;
-        ret = (Struct_140923fa0_ret*)slotTable[slotIndex * 2];
+    __int64* slotTable = *(__int64**)(&this->recipes);  // src: GUESS (low)
+    unsigned long long slotIndex = this->currentIndex;
+    ret = (Struct_140923fa0_ret*)slotTable[slotIndex * 2];
+    if (ret) {
+        ret = (Struct_140923fa0_ret*)ret->createdItem;
         if (ret) {
-            ret = (Struct_140923fa0_ret*)ret->createdItem;
-            if (ret) {
-                target = (ret->formType == 0x1A) ? (void*)ret : (void*)0;
-                if (target) {
-                    ret = (Struct_140923fa0_ret*)(*(__int64 (**)(void*))(*(char**)target + 0xC8))(target);
-                    if (!(char)(__int64)ret) {
-                        slotValue = 0;
-                        flags = 3;
-                        typeDefault = kDouble_16;
-                        // Write the "type" member; resolve flag comes from query's flag bits.
-                        GFxValue_ObjectInterface_SetMember((void**)query->unk00, (char*)query->unk10, "type", &slotValue,
-                                                           (query->unk08 & 0x8F) == 8);
-                        ret = (Struct_140923fa0_ret*)(flags >> 6);
-                        if (flags & 0x40)
-                            GFxValue_ObjectInterface_ObjectRelease((void*)slotValue, (char*)&slotValue, *(int**)&typeDefault);
-                    }
+            target = (ret->formType == 0x1A) ? (void*)ret : (void*)0;
+            if (target) {
+                ret = (Struct_140923fa0_ret*)(*(__int64 (**)(void*))(*(char**)target + 0xC8))(target);
+                if (!(char)(__int64)ret) {
+                    slotValue = 0;
+                    flags = 3;
+                    typeDefault = kDouble_16;
+                    // Write the "type" member; resolve flag comes from query's flag bits.
+                    GFxValue_ObjectInterface_SetMember((void**)query->unk00, (char*)query->unk10, "type", &slotValue,
+                                                       (query->unk08 & 0x8F) == 8);
+                    ret = (Struct_140923fa0_ret*)(flags >> 6);
+                    if (flags & 0x40)
+                        GFxValue_ObjectInterface_ObjectRelease((void*)slotValue, (char*)&slotValue, *(int**)&typeDefault);
                 }
             }
         }
-    } catch (...) {
-        throw;
     }
     return (__int64)ret;  // src: GUESS (low)
 }

@@ -15,36 +15,32 @@ extern "C" void* DAT_143356368;
 extern "C" void (*DAT_143356370)(void*);
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_1413acba0(void* rcx) {
+extern "C" void sub_1413acba0(void* rcx) throw(...) {
     if (!rcx)
         return;
     Struct_1413acba0_self* self = (Struct_1413acba0_self*)rcx;
-    try {
-        void* stringBuffer = self->stringBuffer;
-        if (stringBuffer) {
-            if (g_bnet_ModDetails_dtor_pItem) {
-                if (g_bnet_ModDetails_dtor_ptr)
-                    g_bnet_ModDetails_dtor_ptr(stringBuffer);
-            }
-            self->stringBuffer = 0;
-            self->unk428 = 0;
-            self->unk430 = 0;
-        }
-        void** pb = (void**)self;
-        if (*pb) {
-            if (g_bnet_ModDetails_dtor_pItem) {
-                if (g_bnet_ModDetails_dtor_ptr)
-                    g_bnet_ModDetails_dtor_ptr(*pb);
-            }
-            pb[0] = 0;
-            pb[1] = 0;
-            pb[2] = 0;
-        }
+    void* stringBuffer = self->stringBuffer;
+    if (stringBuffer) {
         if (g_bnet_ModDetails_dtor_pItem) {
             if (g_bnet_ModDetails_dtor_ptr)
-                g_bnet_ModDetails_dtor_ptr(self);
+                g_bnet_ModDetails_dtor_ptr(stringBuffer);
         }
-    } catch (...) {
-        throw;
+        self->stringBuffer = 0;
+        self->unk428 = 0;
+        self->unk430 = 0;
+    }
+    void** pb = (void**)self;
+    if (*pb) {
+        if (g_bnet_ModDetails_dtor_pItem) {
+            if (g_bnet_ModDetails_dtor_ptr)
+                g_bnet_ModDetails_dtor_ptr(*pb);
+        }
+        pb[0] = 0;
+        pb[1] = 0;
+        pb[2] = 0;
+    }
+    if (g_bnet_ModDetails_dtor_pItem) {
+        if (g_bnet_ModDetails_dtor_ptr)
+            g_bnet_ModDetails_dtor_ptr(self);
     }
 }

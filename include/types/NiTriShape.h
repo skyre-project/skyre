@@ -127,8 +127,8 @@ struct NiTriShape : public NiTriBasedGeom {
     // flat union member was: const NiTriShape_vtbl* vtbl;                  // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void* Construct_140f17ca0(unsigned short flags /* src: GUESS (low) */, NiPoint3* point3 /* src: GUESS (low) */, NiPoint3* point /* src: GUESS (low) */, long long colors /* src: GUESS (low) */, long long texcoords /* src: GUESS (low) */, int textureSets /* src: GUESS (low) */, unsigned short triangleCount /* src: GUESS (low) */, long long triangleList /* src: GUESS (low) */); // sub_140f17ca0
-    SKD_METHOD NiTriShape* Construct_140f182d0(unsigned short initA /* src: GUESS (low) */, NiPoint3* initB /* src: GUESS (low) */, unsigned short initC /* src: GUESS (low) */, long long initD /* src: GUESS (low) */); // sub_140f182d0
+    __declspec(noinline) void* Construct_140f17ca0(unsigned short flags /* src: GUESS (low) */, NiPoint3* point3 /* src: GUESS (low) */, NiPoint3* point /* src: GUESS (low) */, long long colors /* src: GUESS (low) */, long long texcoords /* src: GUESS (low) */, int textureSets /* src: GUESS (low) */, unsigned short triangleCount /* src: GUESS (low) */, long long triangleList /* src: GUESS (low) */); // sub_140f17ca0
+    __declspec(noinline) NiTriShape* Construct_140f182d0(unsigned short initA /* src: GUESS (low) */, NiPoint3* initB /* src: GUESS (low) */, unsigned short initC /* src: GUESS (low) */, long long initD /* src: GUESS (low) */); // sub_140f182d0
     SKD_METHOD NiTriShape* Construct_140f18390(NiSkinInstance* pkModelData /* name src: FO4_PDB */); // sub_140f18390
     SKD_METHOD NiTriShape* Construct_140f183f0();       // sub_140f183f0
     SKD_METHOD void** DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140f184d0

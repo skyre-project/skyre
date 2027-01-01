@@ -310,16 +310,12 @@ bhkWorldObject* bhkWorldObject::Construct() {
 // sub_141047ae0: bhkWorldObject deleting-style teardown: set vtable, base dtor, dec global, tail-call free.
 void* bhkWorldObject::Destruct() {
     SKD_FN(141047ae0);
-    try {
-        // Install the bhkWorldObject vtable before the base teardown runs.
-        (*(void**)this) = bhkWorldObject_vftable;
-        // sub_141082b90 is bhkSerializable::Unk_30; it takes the object's vtable slot as void**.
-        this->bhkSerializable::Kill();
-        --bhkWorldObject_iCount;
-        return this->bhkSerializable::Destruct();
-    } catch (...) {
-        throw;
-    }
+    // Install the bhkWorldObject vtable before the base teardown runs.
+    (*(void**)this) = bhkWorldObject_vftable;
+    // sub_141082b90 is bhkSerializable::Unk_30; it takes the object's vtable slot as void**.
+    this->bhkSerializable::Kill();
+    --bhkWorldObject_iCount;
+    return this->bhkSerializable::Destruct();
 }
 
 // sub_141047cc0  name: bhkWorldObject::GetWorld1  // src: COMMONLIB (vtable slot 0x27: hkpWorld* GetWorld1() override)

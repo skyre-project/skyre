@@ -113,7 +113,7 @@ struct bhkBallSocketConstraintChain : public bhkConstraintChain {
     // flat union member was: const bhkBallSocketConstraintChain_vtbl* vtbl; // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void** Destruct(__int64 freeFlags /* src: GUESS (low) */);           // sub_1410b6760
+    __declspec(noinline) void** Destruct(__int64 freeFlags /* src: GUESS (low) */);           // sub_1410b6760
     SKD_METHOD void** CreateChainData(void* owner /* src: GUESS (low) */); // sub_1410b6880
     SKD_METHOD bhkSerializable* GetOrCreateCinfo(bool* created /* src: GUESS (high) */); // sub_1410b6990
     __declspec(noinline) void ReleaseSerializable(char releaseFlag /* src: GUESS (medium) */); // sub_1410b6b70

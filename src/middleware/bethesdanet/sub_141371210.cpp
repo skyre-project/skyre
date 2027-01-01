@@ -1,7 +1,7 @@
 // name: bnet::Mods::VerifiedCreatorCheckRequest::VerifiedCreatorCheckRequest  // src: GUESS (confidence: medium) (constructor: sets up the base request, sets the vtable 141afa158 and stores the arguments; class as in its named functions)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_141371210: builds the verified-creator partner request (JSON Accept header, product_group validation); returns this.
-#include "types/Struct_14134dc00.h"
+#include "bnet_request_object.h"
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"
@@ -68,19 +68,19 @@ extern "C" void FixedString_Append_8baf0(char* self, const void* src, unsigned l
 extern "C" void JsonWriter_WriteTextMember(void* self, void* a, void* b);  // 14128ab20
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void* sub_141371210(Struct_14134dc00* result, SP* object /* src: GUESS (low) */, long long* groupName /* src: GUESS (medium) */, SP* callback /* src: GUESS (medium) */) {
+extern "C" void* sub_141371210(bnet::JsonRequest* result, SP* object /* src: GUESS (low) */, long long* groupName /* src: GUESS (medium) */, SP* callback /* src: GUESS (medium) */) {
     bnet_Request_ctor_d39a0(result, 10, str_ugcmodsV1PartnerVerifiedCreator, 1, 0, 0);
-    result->unk00 = bnet_Mods_VerifiedCreatorCheckRequest_Base_vftable;
-    JsonWriter_ctor_ffec0(&result->jsonWriter);
-    result->callback = callback->p;
-    result->callbackDeleter = callback->c;
+    bnet::SetVtbl(result, bnet_Mods_VerifiedCreatorCheckRequest_Base_vftable);
+    JsonWriter_ctor_ffec0(bnet::WriterOf(result));
+    result->callback.object = callback->p;
+    result->callback.deleter = (void (*)(void*))callback->c;
     callback->p = 0;
     callback->c = 0;
     result->error = 0;
     bnet_Request_AddAgentHeader_71570((char*)result);
     void* acceptType = wstr_ApplicationJson;
     bnet_Request_AddHeader_49740((char*)result, wstr_Accept, &acceptType);
-    result->unk00 = DAT_141afa158;
+    bnet::SetVtbl(result, DAT_141afa158);
     bnet_Request_AddStandardHeaders(result);
     SP tmp = {0, 0};
     Struct_141371210_c* c = (Struct_141371210_c*)object->c;
@@ -92,8 +92,8 @@ extern "C" void* sub_141371210(Struct_14134dc00* result, SP* object /* src: GUES
     bnet_Request_AddSessionToken((Client*)result, tmp, 0);
     bnet_Request_AddHeader_d4050(result, str_ApplicationJson);
     if (bnet_IsNullOrEmpty((char*)*groupName)) {
-        *(long long*)&result->error = 0x1000000000001LL;
-        Struct_141371210_rbx* rbx = (Struct_141371210_rbx*)result->callback;
+        *(long long*)&result->error = (long long)0x1000000000001LL;
+        Struct_141371210_rbx* rbx = (Struct_141371210_rbx*)result->callback.object;
         if (rbx->errorLength == 0) {
             *(void**)&rbx->errorLength = 0;
             ((char*)rbx)[0x2b8] = 0;
@@ -101,11 +101,11 @@ extern "C" void* sub_141371210(Struct_14134dc00* result, SP* object /* src: GUES
             FixedString_Append_8baf0((char*)&rbx->errorText, str_InvalidProductGroup, n);
         }
     } else {
-        JsonWriter_BeginObject((char*)&result->jsonWriter);
-        JsonWriter_BeginObject_Named((char*)&result->jsonWriter, str_application);
-        JsonWriter_WriteTextMember(&result->jsonWriter, str_productGroup, (void*)*groupName);
-        JsonWriter_EndObject((Q*)&result->jsonWriter);
-        JsonWriter_EndObject((Q*)&result->jsonWriter);
+        JsonWriter_BeginObject((char*)bnet::WriterOf(result));
+        JsonWriter_BeginObject_Named((char*)bnet::WriterOf(result), str_application);
+        JsonWriter_WriteTextMember(bnet::WriterOf(result), str_productGroup, (void*)*groupName);
+        JsonWriter_EndObject((Q*)bnet::WriterOf(result));
+        JsonWriter_EndObject((Q*)bnet::WriterOf(result));
     }
     Struct_141371210_v11* controlBlock = (Struct_141371210_v11*)object->c;
     if (controlBlock) {

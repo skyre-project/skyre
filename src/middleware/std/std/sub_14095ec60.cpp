@@ -9,10 +9,6 @@ struct Struct_14095ec60_a1 {
 };
 static_assert(sizeof(Struct_14095ec60_a1) == 0x10, "Struct_14095ec60_a1 layout");
 }
-extern "C" long long sub_14095ec60(Struct_14095ec60_a1* self /* src: GUESS (medium) */, unsigned int* keyId /* src: GUESS (low) */, bool* flag /* src: GUESS (medium) */) {
-    try {
-        return (*(long long(__fastcall**)(unsigned int, unsigned int))self->callback)(*keyId, *flag);
-    } catch (...) {
-        throw;
-    }
+extern "C" long long sub_14095ec60(Struct_14095ec60_a1* self /* src: GUESS (medium) */, unsigned int* keyId /* src: GUESS (low) */, bool* flag /* src: GUESS (medium) */) noexcept {
+    return (*(long long(__fastcall**)(unsigned int, unsigned int))self->callback)(*keyId, *flag);
 }

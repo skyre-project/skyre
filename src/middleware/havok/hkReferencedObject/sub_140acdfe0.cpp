@@ -1,7 +1,7 @@
 // name: hkbBehaviorGraph::setActiveGeneratorLocalTime  // src: GUESS (confidence: medium) (sets a generator's local time and passes it on to the active nodes below it, with flags on the stack allocator)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140acdfe0: TLS arena alloc of (n+0x80)&~0x7F bytes, per-node flag/float propagation over a1[0x13..0x15] graph, then arena free/bump-back.
-#include "types/Struct_140acbb50.h"
+#include "types/_nested.h"
 #include "types/hkMemoryRouter.h"
 #include "types/hkbBehaviorGraph.h"
 #include <windows.h>
@@ -128,15 +128,15 @@ extern "C" char** sub_140acdfe0(hkbBehaviorGraph* self, unsigned long long key /
         __int64 position = 0x90LL * templateIndex;
         do {
             if (current[remaining]) {
-                Struct_140acbb50* activeNodes = self->activeNodes;
-                __int64 unk00 = (long long)activeNodes->nodes;
-                Struct_140acdfe0_v14* nodeInfo = (Struct_140acdfe0_v14*)(position + (long long)activeNodes->nodes);
+                clib::hkArray* activeNodes = self->activeNodes;
+                __int64 unk00 = (long long)activeNodes->data;
+                Struct_140acdfe0_v14* nodeInfo = (Struct_140acdfe0_v14*)(position + (long long)activeNodes->data);
                 if (nodeInfo->isActive) {
                     Struct_140acdfe0_v15* object;
                     if (nodeInfo->isDelegated)
                         object = (Struct_140acdfe0_v15*)&((Struct_140acbb50_unk00_el*)unk00)[nodeInfo->delegateIndex];
                     else
-                        object = (Struct_140acdfe0_v15*)(position + (long long)activeNodes->nodes);
+                        object = (Struct_140acdfe0_v15*)(position + (long long)activeNodes->data);
                     if (remaining == startIndex) {
                         object->localTime = value;
                     } else {

@@ -453,15 +453,6 @@ struct AllocObj {
 
 }
 namespace {
-// Struct_140824610_a1: a record only this function uses, as far as it is known; src: SHAPE (used as CombatInventory by the code it comes from or goes to, field names from there)
-struct Struct_140824610_a1 {
-    void* combatController;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x170];
-    unsigned char equippedItemArray[0x8];  // 178  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140824610_a1) == 0x180, "Struct_140824610_a1 layout");
-}
-namespace {
 struct Elem_140824610 {
     void* ptr;
     float val;
@@ -1413,18 +1404,6 @@ struct Struct_1408299d0_owner {
 };
 static_assert(sizeof(Struct_1408299d0_owner) == 0xD8, "Struct_1408299d0_owner layout");
 }
-namespace {
-// Struct_1408299d0_s: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1408299d0_s {
-    Struct_1408299d0_owner* controller;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x170];
-    Struct_1408299d0_unk178_el* equippedItems;  // 178  src: GUESS (medium)
-    unsigned char _pad_180[0x8];
-    unsigned int equippedCount;  // 188  src: GUESS (medium)
-    unsigned char _pad_18C[0x4];
-};
-static_assert(sizeof(Struct_1408299d0_s) == 0x190, "Struct_1408299d0_s layout");
-}
 extern "C" TESBoundObject* AIProcess_GetEquippedItem(AIProcess* self, BGSEquipSlot* key);  // 1406eaf60
 namespace {
 struct RefGuard_1408299d0 {
@@ -1686,7 +1665,7 @@ void CombatInventory::Init() {
 // sub_140824610: replaces conflicting mask entries and appends a refcounted item to the array at +0x178
 void CombatInventory::Equip(int slotIndex /* src: GUESS (medium) */, CombatInventoryItem* newItem /* src: GUESS (medium) */) {
     SKD_FN(140824610);
-    Struct_140824610_a1* inventory = (Struct_140824610_a1*)this;
+    CombatInventory* inventory = (CombatInventory*)this;
     Array* arr = (Array*)&inventory->equippedItemArray;
     unsigned idx = 0xFFFFFFFF;
     unsigned n = arr->size;
@@ -3643,9 +3622,9 @@ void CombatInventory::DetermineEquipment() {
 // Resolves owner handle and removes entries at +0x178 whose looked-up value does not match.
 void CombatInventory::VerifyEquippedItems() {
     SKD_FN(1408299d0);
-    Struct_1408299d0_s* self = (Struct_1408299d0_s*)this;
-    Struct_1408299d0_s* s = self;  // src: GUESS (medium) (self viewed as raw bytes for offset access)
-    Struct_1408299d0_owner* owner = s->controller;  // src: GUESS (medium) (first field of self is the owner)
+    CombatInventory* self = (CombatInventory*)this;
+    CombatInventory* s = self;  // src: GUESS (medium) (self viewed as raw bytes for offset access)
+    Struct_1408299d0_owner* owner = (*(Struct_1408299d0_owner**)&s->combatController);  // src: GUESS (medium) (first field of self is the owner)
     Struct_1408299d0_resolvedObj* resolvedObj;  // src: GUESS (medium) (object resolved from owner)
     unsigned handle;  // src: GUESS (medium) (owner handle, zero when unresolved)
     if (owner->cacheCount != 0) {
@@ -3674,16 +3653,16 @@ void CombatInventory::VerifyEquippedItems() {
     typedef void* (*CheckFn)(void*);
     CheckFn checkFn = (CheckFn)&BGSEquipType_GetEquipSlotForForm;  // src: GUESS (low) (type-punned callback used as predicate)
 
-    for (unsigned idx = 0; idx < s->equippedCount; ++idx) {  // src: GUESS (medium) (loop over +0x178 array)
-        EntrySlot* slot = (EntrySlot*)(s->equippedItems)[idx].unk00;  // src: GUESS (medium)
+    for (unsigned idx = 0; idx < (*(unsigned int*)&s->equippedItemArray.size); ++idx) {  // src: GUESS (medium) (loop over +0x178 array)
+        EntrySlot* slot = (EntrySlot*)((*(Struct_1408299d0_unk178_el**)&s->equippedItemArray.data))[idx].unk00;  // src: GUESS (medium)
         if (checkFn(slot->node->val10)) {
             void* v = slot->node->val10;  // src: GUESS (low)
             void* expected = (v != pUnarmed) ? v : nullptr;  // src: GUESS (low)
             TESBoundObject* actual = AIProcess_GetEquippedItem((AIProcess*)resolvedObj->currentProcess, (BGSEquipSlot*)slot->node->key20);  // src: GUESS (low)
             if (actual != expected) {
                 EntryNode* node = slot->node;  // src: GUESS (medium)
-                (*(void (**)(void*, void*))(*(char**)node + 0x90))(node, s->controller);
-                BSTArray_NiPointer_EraseRange(&s->equippedItems, idx, 1);
+                (*(void (**)(void*, void*))(*(char**)node + 0x90))(node, (*(Struct_1408299d0_owner**)&s->combatController));
+                BSTArray_NiPointer_EraseRange(&(*(Struct_1408299d0_unk178_el**)&s->equippedItemArray.data), idx, 1);
                 --idx;
             }
         }

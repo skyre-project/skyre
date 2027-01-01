@@ -1,16 +1,10 @@
-// name: StaticInit_RegisterFormFactory_Type8  // src: GUESS (confidence: medium) (calls sub_1404a97608, vtable to register a form factory, then atexitdtor; compiler-generated static )
-// sub_%(h)s (SkyrimSE.exe 1.7.104.0, %(size)s bytes): compiler-generated static-initializer thunk.
-// Form-factory registration: sub_1404a9760(formType=8, &vftable @ 0x1420b49a0), then atexit() of the
-// destructor stub.  The call carries a -2 EH state frame in retail, modelled with a rethrowing try.
-extern "C" {
-void ITempEffectFactory_RegisterFactory(char type, const void* slot);
-extern char vtbl_1420b49a0[];
-void dtor_141791f70();
-int atexit(void (*)());
-}
+// name: StaticInit_TempEffectFactory_ReferenceEffect  // src: GUESS (confidence: high: the vtable and the function that is called)
+#include "temp_effect_factory.h"
 
-extern "C" void sub_140092b40()
-{
-    try { ITempEffectFactory_RegisterFactory(8, vtbl_1420b49a0); } catch (...) { throw; }
-    atexit(dtor_141791f70);
+extern "C" char DAT_1418fa418[];  // ConcreteTempEffectFactory_ReferenceEffect_8_vftable
+extern "C" temp_effect_factory::Factory<8, ConcreteTempEffectFactory_ReferenceEffect_8_vftable> DAT_1420b49a0;
+extern "C" void sub_141791f70();
+
+extern "C" void sub_140092b40() {
+    g_ConcreteTempEffectFactory_ReferenceEffect_8.ConstructStatic(sub_141791f70);
 }

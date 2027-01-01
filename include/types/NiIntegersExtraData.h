@@ -100,14 +100,14 @@ struct NiIntegersExtraData : public NiExtraData {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void LoadBinary_140f12590(NiStream* stream); // sub_140f12590
     SKD_METHOD NiIntegersExtraData* DeletingDtor(unsigned int flags /* src: GUESS (high) */) noexcept;       // sub_140f12af0
-    SKD_METHOD void Destruct_141002160();               // sub_141002160
-    SKD_METHOD void Destruct_1410022f0();               // sub_1410022f0
+    __declspec(noinline) void Destruct_141002160();               // sub_141002160
+    __declspec(noinline) void Destruct_1410022f0();               // sub_1410022f0
     SKD_METHOD NiIntegersExtraData* Construct(unsigned int count /* src: GUESS (high) */, void* src /* src: GUESS (high) */);           // sub_140f12830
     SKD_METHOD long long CopyMembers(NiIntegersExtraData* pDest /* name src: FO4_PDB */, NiCloningProcess* kCloning /* name src: FO4_PDB */); // sub_140f12500
     SKD_METHOD void SetArray(unsigned int count /* src: GUESS (high) */, const int* src /* src: GUESS (medium) */); // sub_140f128e0
     static __declspec(noinline) NiIntegersExtraData* CreateObject_140f12770(); // sub_140f12770
     static __declspec(noinline) NiIntegersExtraData* Create();    // sub_140f129b0
-    static SKD_METHOD NiIntegersExtraData* Create_141002250(); // sub_141002250
+    static __declspec(noinline) NiIntegersExtraData* Create_141002250(); // sub_141002250
 };
 
 static_assert(sizeof(NiIntegersExtraData) == 0x28, "NiIntegersExtraData layout");

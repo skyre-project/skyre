@@ -40,43 +40,39 @@ extern "C" void LoadOrder_RenameMod(void* mgr, void* p);  // 1415eeeb0
 extern "C" char DAT_141b58020[];
 extern "C" void* DAT_14369acb8;
 
-extern "C" void sub_1415d26a0(int mode /* src: GUESS (low) */, char**** ctx /* src: GUESS (low) */, unsigned flags /* src: GUESS (low) */) {
-    try {
-        Struct_1415d26a0_names* names = (Struct_1415d26a0_names*)**ctx;  // src: GUESS (medium)
-        char* deferredName = 0;  // src: GUESS (medium)
-        if (mode == 5) {
-            // Mode 5 replaces the context's name table with a freshly resolved entry.
-            BSStr nameBuf = {0, 0};  // src: GUESS (low)
-            char* primary = (char*)names->primary;  // src: GUESS (medium)
-            Opaque_1415d26a0_primary* resolved = (Opaque_1415d26a0_primary*)(primary ? primary : str_Empty_19);  // src: GUESS (medium)
-            BSString_Set_0d710(&nameBuf, (char*)resolved, 0);  // src: GUESS (low)
-            names = (Struct_1415d26a0_names*)FindMarketplaceItem_e2cc0(&nameBuf);  // src: GUESS (low)
+extern "C" void sub_1415d26a0(int mode /* src: GUESS (low) */, char**** ctx /* src: GUESS (low) */, unsigned flags /* src: GUESS (low) */) throw(...) {
+    Struct_1415d26a0_names* names = (Struct_1415d26a0_names*)**ctx;  // src: GUESS (medium)
+    char* deferredName = 0;  // src: GUESS (medium)
+    if (mode == 5) {
+        // Mode 5 replaces the context's name table with a freshly resolved entry.
+        BSStr nameBuf = {0, 0};  // src: GUESS (low)
+        char* primary = (char*)names->primary;  // src: GUESS (medium)
+        Opaque_1415d26a0_primary* resolved = (Opaque_1415d26a0_primary*)(primary ? primary : str_Empty_19);  // src: GUESS (medium)
+        BSString_Set_0d710(&nameBuf, (char*)resolved, 0);  // src: GUESS (low)
+        names = (Struct_1415d26a0_names*)FindMarketplaceItem_e2cc0(&nameBuf);  // src: GUESS (low)
+    }
+    if (flags) {
+        // Nonzero flags: forward them to the object's virtual handler at slot 0x90.
+        OfflineLoadOrder* obj = (OfflineLoadOrder*)((Struct_1415d26a0_DAT_14369acb8*)g_MemoryManager_Shutdown_bb9b0_pGlobalMgr)->loadOrder;  // src: GUESS (medium)
+        ((void (*)(void*, unsigned))(*(OfflineLoadOrder_vtbl**)obj)->vf12)(obj, flags);
+    } else {
+        BSStr nameBuf2 = {0, 0};  // src: GUESS (low)
+        char* fallback = (char*)names->fallback;  // src: GUESS (medium)
+        Opaque_1415d26a0_fallback* fallbackResolved = (Opaque_1415d26a0_fallback*)(fallback ? fallback : str_Empty_19);  // src: GUESS (medium)
+        BSString_Set_0d710(&nameBuf2, (char*)fallbackResolved, 0);  // src: GUESS (low)
+        BSStr nameBuf = {0, 0};  // src: GUESS (low)
+        char* src2 = nameBuf2.p;  // src: GUESS (medium)
+        if (nameBuf2.p)
+            deferredName = nameBuf2.p;
+        else
+            src2 = str_Empty_19;
+        BSString_Set_0d710(&nameBuf, src2, 0);  // src: GUESS (low)
+        Struct_1415f8750* result = (Struct_1415f8750*)FindMarketplaceItem_e2cc0(&nameBuf);  // src: GUESS (medium)
+        if (result)
+            LoadOrder_RenameMod(g_MemoryManager_Shutdown_bb9b0_pGlobalMgr, result);
+        if (deferredName) {
+            // Lazily initialise the once-flag before releasing the deferred name.
+            MemoryManager::Instance().Deallocate(deferredName, 0);
         }
-        if (flags) {
-            // Nonzero flags: forward them to the object's virtual handler at slot 0x90.
-            OfflineLoadOrder* obj = (OfflineLoadOrder*)((Struct_1415d26a0_DAT_14369acb8*)g_MemoryManager_Shutdown_bb9b0_pGlobalMgr)->loadOrder;  // src: GUESS (medium)
-            ((void (*)(void*, unsigned))(*(OfflineLoadOrder_vtbl**)obj)->vf12)(obj, flags);
-        } else {
-            BSStr nameBuf2 = {0, 0};  // src: GUESS (low)
-            char* fallback = (char*)names->fallback;  // src: GUESS (medium)
-            Opaque_1415d26a0_fallback* fallbackResolved = (Opaque_1415d26a0_fallback*)(fallback ? fallback : str_Empty_19);  // src: GUESS (medium)
-            BSString_Set_0d710(&nameBuf2, (char*)fallbackResolved, 0);  // src: GUESS (low)
-            BSStr nameBuf = {0, 0};  // src: GUESS (low)
-            char* src2 = nameBuf2.p;  // src: GUESS (medium)
-            if (nameBuf2.p)
-                deferredName = nameBuf2.p;
-            else
-                src2 = str_Empty_19;
-            BSString_Set_0d710(&nameBuf, src2, 0);  // src: GUESS (low)
-            Struct_1415f8750* result = (Struct_1415f8750*)FindMarketplaceItem_e2cc0(&nameBuf);  // src: GUESS (medium)
-            if (result)
-                LoadOrder_RenameMod(g_MemoryManager_Shutdown_bb9b0_pGlobalMgr, result);
-            if (deferredName) {
-                // Lazily initialise the once-flag before releasing the deferred name.
-                MemoryManager::Instance().Deallocate(deferredName, 0);
-            }
-        }
-    } catch (...) {
-        throw;
     }
 }

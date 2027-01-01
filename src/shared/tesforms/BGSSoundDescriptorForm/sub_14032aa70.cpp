@@ -33,31 +33,27 @@ static_assert(sizeof(Struct_14032aa70_self) == 0xE0, "Struct_14032aa70_self layo
 }
 extern "C" void EmptyFunction_2ac80(void*, void*);  // 14032ac80
 
-extern "C" void sub_14032aa70(Struct_14032aa70_self* self /* src: GUESS (low) */) {
-    try {
-        // Element array at +0xD8; each element is 0x18 bytes, with a pointer-sized field at +0x10.
-        Struct_14032aa70_entries* entries = (Struct_14032aa70_entries*)self->entries;  // src: GUESS (low)
-        if (entries) {
-            unsigned int count = self->count;  // src: GUESS (low)
-            if (count) {
-                do {
-                    --count;
-                    if (entries->next) {
-                        // Callee releases the entry's owned pointer; its name is not known yet.
-                        EmptyFunction_2ac80(entries, ((Struct_14032aa70_entries_2*)entries)->unk08);
-                        entries->next = 0;
-                    }
-                    ++entries;
-                } while (count);
-            }
-            *(long long*)&self->count = 0;
-            self->entries = 0;
-            self->unk0C = 0;
-        } else {
-            *(long long*)&self->count = 0;
-            self->unk0C = 0;
+extern "C" void sub_14032aa70(Struct_14032aa70_self* self /* src: GUESS (low) */) throw(...) {
+    // Element array at +0xD8; each element is 0x18 bytes, with a pointer-sized field at +0x10.
+    Struct_14032aa70_entries* entries = (Struct_14032aa70_entries*)self->entries;  // src: GUESS (low)
+    if (entries) {
+        unsigned int count = self->count;  // src: GUESS (low)
+        if (count) {
+            do {
+                --count;
+                if (entries->next) {
+                    // Callee releases the entry's owned pointer; its name is not known yet.
+                    EmptyFunction_2ac80(entries, ((Struct_14032aa70_entries_2*)entries)->unk08);
+                    entries->next = 0;
+                }
+                ++entries;
+            } while (count);
         }
-    } catch (...) {
-        throw;
+        *(long long*)&self->count = 0;
+        self->entries = 0;
+        self->unk0C = 0;
+    } else {
+        *(long long*)&self->count = 0;
+        self->unk0C = 0;
     }
 }

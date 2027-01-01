@@ -1,5 +1,6 @@
 // NiPSysFieldAttenuationCtlr: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiPSysFieldAttenuationCtlr.h
+#include "ni_target_modifier.h"
 #include "mem_context.h"
 #include "types/NiObjectNET.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
@@ -25,14 +26,6 @@ struct NiPSysFieldAttenuationCtlr : NiPSysModifierFloatCtlr {
 
 namespace {
 struct Struct_140fafa20_node;
-}
-namespace {
-// Struct_140fafa20_ctx: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140fafa20_ctx {
-    unsigned char _pad_0[0x168];
-    Struct_140fafa20_node* modifierList;  // 168  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140fafa20_ctx) == 0x170, "Struct_140fafa20_ctx layout");
 }
 
 namespace {
@@ -83,13 +76,6 @@ static_assert(sizeof(Struct_140fafa20_entry) == 0x18, "Struct_140fafa20_entry la
 extern "C" void NiPSysModifierFloatCtlr_CopyMembers();  // 140fc0920
 extern "C" char DAT_141a641d0[];
 extern "C" unsigned int DAT_14369a278;
-namespace {
-struct TlsRestore {
-    volatile int* p;
-    int v;
-    ~TlsRestore() { *p = v; }
-};
-}
 extern "C" char DAT_14331f530[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct MemoryManager;
@@ -99,20 +85,10 @@ struct NiPSysModifierFloatCtlr;
 // sub_140faf7e0: TLS-tagged alloc (0x60) + ctor + vtable store, then sub_140fc0920(a1, obj, a2); returns obj. (src: GUESS (low))
 NiPSysFieldAttenuationCtlr* NiPSysFieldAttenuationCtlr::CreateClone(long long initArg /* src: GUESS (low) */) {
     SKD_FN(140faf7e0);
-    volatile int* tlsSlot = (volatile int*)&tls_memContext;  // src: GUESS (medium)
-    int savedSlot = *tlsSlot;  // src: GUESS (medium)
-    TlsRestore restore = {tlsSlot, savedSlot};  // src: GUESS (medium)
-    *tlsSlot = 0x42;
-    NiPSysFieldAttenuationCtlr* allocated = (NiPSysFieldAttenuationCtlr*)MemoryManager::Instance().Allocate(0x60, 0, false);  // src: GUESS (medium)
-    NiPSysFieldAttenuationCtlr* obj = allocated;  // src: GUESS (medium)
-    if (allocated) {
-        allocated->Construct();
-        (*(void**)(obj)) = NiPSysFieldAttenuationCtlr_vftable;  // vtable store at offset 0
-    } else {
-        obj = nullptr;
-    }
-    ((void (*)(char*, void**, long long))NiPSysModifierFloatCtlr_CopyMembers)((char*)this, (void**)obj, initArg);
-    return obj;  // src: GUESS (low)
+    AutoMemContext context(MC_GB_PARTICLES);
+    NiPSysFieldAttenuationCtlr* clone = (NiPSysFieldAttenuationCtlr*)new made::NiPSysFieldAttenuationCtlr;
+    ((void (*)(char*, void**, long long))NiPSysModifierFloatCtlr_CopyMembers)((char*)this, (void**)clone, initArg);
+    return clone;
 }
 
 // sub_140faf9c0  name: NiPSysFieldAttenuationCtlr::NiPSysFieldAttenuationCtlr  // src: FO4_PDB (order: between 140faf7e0 and 140fafa20; same size, bytes alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 33, here 33)
@@ -134,38 +110,9 @@ NiPSysFieldAttenuationCtlr* NiPSysFieldAttenuationCtlr::Construct_140faf9f0() {
 }
 
 // sub_140fafa20  name: NiPSysFieldAttenuationCtlr::InterpTargetIsCorrectType  // src: FNV_XBOX_PDB (vtable slot 0x3c of NiPSysFieldAttenuationCtlr, by order between named slots)
-// sub_140fafa20: gate on sub_140fa0d30, scan a2+0x168 list for key a1+0x50, call vfunc+0x10, walk chain to DAT_14331f530.
 bool NiPSysFieldAttenuationCtlr::InterpTargetIsCorrectType(NiObjectNET* ctx /* src: FO4_PDB */ /* src: GUESS (low) */) {
     SKD_FN(140fafa20);
-    Struct_140fafa20_node* node;  // src: GUESS (medium)
-    Struct_140fafa20_entry* entry;  // src: GUESS (medium)
-    Struct_140fafa20_chain* chain;  // src: GUESS (medium)
-    if (!((NiPSysModifierCtlr*)this)->InterpTargetIsCorrectType((char*)ctx))
-        goto L6;
-    node = ((Struct_140fafa20_ctx*)ctx)->modifierList;
-    if (!node)
-        goto L6;
-    while (1) {
-        entry = node->modifier;
-        node = node->next;
-        if (entry) {
-            if ((char*)entry->name == (char*)(*(void**)&this->modifierName))
-                break;
-        }
-        if (!node)
-            goto L6;
-    }
-    chain = (Struct_140fafa20_chain*)(*(void* (**)(void*))(entry->vtbl)->unk10)(entry);
-    if (chain) {
-        while (chain != (void*)NiPSysFieldModifier_ms_RTTI) {
-            chain = chain->next;
-            if (!chain)
-                return 0;
-        }
-        return 1;
-    }
-L6:
-    return 0;
+    return modifier_ctlr::TargetHasModifier(this, ctx, NiPSysFieldModifier_ms_RTTI);
 }
 
 // sub_140fafb90  name: NiPSysFieldAttenuationCtlr::~NiPSysFieldAttenuationCtlr  // src: FNV_XBOX_PDB (vtable slot 0x0 of NiPSysFieldAttenuationCtlr, by order between named slots)

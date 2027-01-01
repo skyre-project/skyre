@@ -65,9 +65,9 @@ struct TESActorBaseData : public BaseFormComponent {
     SKD_METHOD long long SaveGame(char* obj /* src: GUESS (medium) */); // sub_1401dda10
     SKD_METHOD void LoadGame(char* loadBuffer /* src: GUESS (medium) */); // sub_1401ddaf0
     SKD_METHOD unsigned char HasUnflaggedFactionEntry(TESFaction* key); // sub_1401ddf00
-    SKD_METHOD TESActorBaseData* DeletingDtor(unsigned int flags /* src: GUESS (high) */);  // sub_1401de460
+    __declspec(noinline) TESActorBaseData* DeletingDtor(unsigned int flags /* src: GUESS (high) */);  // sub_1401de460
     SKD_METHOD unsigned char GetFactionRank(TESFaction* target /* src: GUESS (high) */, bool strict /* src: GUESS (medium) */);    // sub_1401dd650
-    SKD_METHOD void** Destruct();                       // sub_1401dc550
+    __declspec(noinline) void** Destruct();                       // sub_1401dc550
     SKD_METHOD void InitComponent(TESNPC* ctx);         // sub_1401dc840
     SKD_METHOD void CalcTemplateForRef(void** ref, bool keepState); // sub_1401dcba0
     static SKD_METHOD TESForm* CreateTemplateActorBase(TESNPC* self, TESNPC* baseTemplate /* src: GUESS (medium) */); // sub_1401dcf40

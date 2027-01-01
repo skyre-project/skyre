@@ -7,15 +7,11 @@
 extern "C" void* DAT_1433d3ca0;
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_1417c0c80() {
-    try {
-        NiRefObject* fadeRef = (NiRefObject*)NiPointer_BSFadeNode_BSFadeNode_spNullFadeNode;  // src: GUESS (confidence: low) (read off the code: fadeRef -> NiRefObject)
-        if (fadeRef) {
-            long r = _InterlockedExchangeAdd((volatile long*)&fadeRef->_refCount, -1);
-            if (r == 1)
-                fadeRef->DeleteThis();
-        }
-    } catch (...) {
-        throw;
+extern "C" void sub_1417c0c80() noexcept {
+    NiRefObject* fadeRef = (NiRefObject*)NiPointer_BSFadeNode_BSFadeNode_spNullFadeNode;  // src: GUESS (confidence: low) (read off the code: fadeRef -> NiRefObject)
+    if (fadeRef) {
+        long r = _InterlockedExchangeAdd((volatile long*)&fadeRef->_refCount, -1);
+        if (r == 1)
+            fadeRef->DeleteThis();
     }
 }

@@ -20,34 +20,30 @@ static_assert(sizeof(Struct_1413f9860_self) == 0x21, "Struct_1413f9860_self layo
 }
 extern "C" void FixedString_Append_fc410(unsigned long long* self, const char* text, unsigned long long length);  // 1413fc410
 
-extern "C" void* sub_1413f9860(void* dest /* src: GUESS (medium) */, void* other /* src: GUESS (medium) */) {
-    try {
-        Struct_1413f9860_self* self = (Struct_1413f9860_self*)dest;
-        Struct_1413f9860_o* o = (Struct_1413f9860_o*)other;
-        ((unsigned long long*)self)[0] = 0;
-        ((unsigned long long*)self)[1] = 0;
-        ((unsigned long long*)self)[2] = 0;
-        ((unsigned long long*)self)[3] = 0;
-        self->inlineBuffer = 0;
-        ((unsigned long long*)self)[1] = ((unsigned long long*)self)[0];
-        if (((unsigned long long*)o)[2] == ((unsigned long long*)o)[0]) {
-            FixedString_Append_fc410((unsigned long long*)self, &o->inlineBuffer, ((unsigned long long*)o)[3]);
-        } else {
-            if ((unsigned long long*)self != (unsigned long long*)o) {
-                ((unsigned long long*)self)[0] = ((unsigned long long*)o)[0];
-                ((unsigned long long*)self)[1] = ((unsigned long long*)o)[1];
-                ((unsigned long long*)self)[2] = ((unsigned long long*)o)[2];
-                ((unsigned long long*)o)[0] = 0;
-                ((unsigned long long*)o)[1] = 0;
-                ((unsigned long long*)o)[2] = 0;
-            }
-            ((unsigned long long*)self)[3] = ((unsigned long long*)o)[3];
+extern "C" void* sub_1413f9860(void* dest /* src: GUESS (medium) */, void* other /* src: GUESS (medium) */) throw(...) {
+    Struct_1413f9860_self* self = (Struct_1413f9860_self*)dest;
+    Struct_1413f9860_o* o = (Struct_1413f9860_o*)other;
+    ((unsigned long long*)self)[0] = 0;
+    ((unsigned long long*)self)[1] = 0;
+    ((unsigned long long*)self)[2] = 0;
+    ((unsigned long long*)self)[3] = 0;
+    self->inlineBuffer = 0;
+    ((unsigned long long*)self)[1] = ((unsigned long long*)self)[0];
+    if (((unsigned long long*)o)[2] == ((unsigned long long*)o)[0]) {
+        FixedString_Append_fc410((unsigned long long*)self, &o->inlineBuffer, ((unsigned long long*)o)[3]);
+    } else {
+        if ((unsigned long long*)self != (unsigned long long*)o) {
+            ((unsigned long long*)self)[0] = ((unsigned long long*)o)[0];
+            ((unsigned long long*)self)[1] = ((unsigned long long*)o)[1];
+            ((unsigned long long*)self)[2] = ((unsigned long long*)o)[2];
+            ((unsigned long long*)o)[0] = 0;
+            ((unsigned long long*)o)[1] = 0;
+            ((unsigned long long*)o)[2] = 0;
         }
-        ((unsigned long long*)o)[3] = 0;
-        o->inlineBuffer = 0;
-        ((unsigned long long*)o)[1] = ((unsigned long long*)o)[0];
-        return dest;
-    } catch (...) {
-        throw;
+        ((unsigned long long*)self)[3] = ((unsigned long long*)o)[3];
     }
+    ((unsigned long long*)o)[3] = 0;
+    o->inlineBuffer = 0;
+    ((unsigned long long*)o)[1] = ((unsigned long long*)o)[0];
+    return dest;
 }

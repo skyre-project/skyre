@@ -3,6 +3,7 @@
 #include "types/BGSLoadGameBuffer.h"
 #include "types/CombatProjectileAimController.h"
 #include "global_names.h"  // global names
+#include "creator_managers.h"
 
 namespace {
 // Struct_140855090_DAT_143252a88: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -49,18 +50,12 @@ static_assert(sizeof(Struct_140855090_e) == 0x18, "Struct_140855090_e layout");
 // Opaque_140855090_ctx: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140855090_ctx;
 extern "C" {
-extern __declspec(thread) int _Init_thread_epoch;
-void __cdecl _Init_thread_header(int* guard);
-void __cdecl _Init_thread_footer(int* guard);
 int atexit(void(__cdecl*)(void));
 void BGSLoadGameBuffer_LoadDataEndian(void* stream, void* dst, unsigned n, unsigned n2);  // 4th arg (r9d) is passed by retail callers (= n)
 void BSCRC32_CRC_4Bytes(unsigned* out, int key);
 void* BSTScatterTable_Lookup_55450(void* ctx, unsigned tag);
 void CombatObjectSaveLoadManager_SetObject(void* ctx, unsigned tag, void* obj);
 void dtor_1417a1240(void);
-extern char DAT_143252a88[0x1820];  // factory hash map object
-extern int DAT_1432542a8;  // its thread-safe-static guard
-extern char DAT_1420b96b0[];  // chain sentinel
 void* memset(void*, int, unsigned long long);
 }
 extern "C" __declspec(thread) void* tls_combatObjectSaveLoadManager;
@@ -90,23 +85,12 @@ CombatProjectileAimController* BGSLoadGameBuffer::ReadTaggedObject() {
             int id = 0;  // src: GUESS (high) (factory lookup key)
             BGSLoadGameBuffer_LoadDataEndian(this, &id, 4, 4);
             Opaque_140855090_ctx* ctx = (Opaque_140855090_ctx*)tls_combatObjectSaveLoadManager;  // src: GUESS (medium) (load context passed to sub_140855790)
-            if (AutoRegisterCombatPathingRequestGeneric_ctor_d6380_guard > _Init_thread_epoch) {
-                _Init_thread_header(&AutoRegisterCombatPathingRequestGeneric_ctor_d6380_guard);
-                if (AutoRegisterCombatPathingRequestGeneric_ctor_d6380_guard == -1) {
-                    memset(AutoRegisterCombatPathingRequestGeneric_ctor_d6380_static_data_2, 0, 0x1820);
-                    *(long long*)&((Struct_140855090_DAT_143252a88*)AutoRegisterCombatPathingRequestGeneric_ctor_d6380_static_data_2)->capacity = 0;
-                    ((Struct_140855090_DAT_143252a88*)AutoRegisterCombatPathingRequestGeneric_ctor_d6380_static_data_2)->sentinel = AutoRegisterCombatPathingRequestGeneric_ctor_d6380_static_data;
-                    ((Struct_140855090_DAT_143252a88*)AutoRegisterCombatPathingRequestGeneric_ctor_d6380_static_data_2)->lastFreeIndex = 0;
-                    ((Struct_140855090_DAT_143252a88*)AutoRegisterCombatPathingRequestGeneric_ctor_d6380_static_data_2)->entries = 0;
-                    atexit(dtor_1417a1240);
-                    _Init_thread_footer(&AutoRegisterCombatPathingRequestGeneric_ctor_d6380_guard);
-                }
-            }
+            creator_managers::CombatObjects* combatObjects = creator_managers::CombatObjects::GetSingleton();
             unsigned h;  // src: GUESS (medium) (hash of id)
             BSCRC32_CRC_4Bytes(&h, id);
-            char* buckets = (char*)((Struct_140855090_DAT_143252a88*)AutoRegisterCombatPathingRequestGeneric_ctor_d6380_static_data_2)->entries;  // src: GUESS (medium) (bucket array)
+            char* buckets = (char*)((Struct_140855090_DAT_143252a88*)&combatObjects->creators)->entries;  // src: GUESS (medium) (bucket array)
             if (buckets != 0) {
-                unsigned long long ix = ((Struct_140855090_DAT_143252a88*)AutoRegisterCombatPathingRequestGeneric_ctor_d6380_static_data_2)->capacity - 1U & h;  // src: GUESS (medium) (bucket index)
+                unsigned long long ix = ((Struct_140855090_DAT_143252a88*)&combatObjects->creators)->capacity - 1U & h;  // src: GUESS (medium) (bucket index)
                 Struct_140855090_e* e = (Struct_140855090_e*)(buckets + ix * 0x18);  // src: GUESS (medium) (chain entry)
                 if (*(long long*)(buckets + 0x10 + ix * 0x18) != 0) {
                     do {
@@ -117,7 +101,7 @@ CombatProjectileAimController* BGSLoadGameBuffer::ReadTaggedObject() {
                             break;
                         }
                         e = (Struct_140855090_e*)e->next;
-                    } while (&e->key != (int*)((Struct_140855090_DAT_143252a88*)AutoRegisterCombatPathingRequestGeneric_ctor_d6380_static_data_2)->sentinel);
+                    } while (&e->key != (int*)((Struct_140855090_DAT_143252a88*)&combatObjects->creators)->sentinel);
                 }
             }
             CombatObjectSaveLoadManager_SetObject(ctx, tag & 0xfffffffeu, obj);

@@ -40,7 +40,7 @@ static_assert(sizeof(BSLightingShaderMaterialHairTint_vtbl) == 0x70, "BSLighting
 struct BSLightingShaderMaterialHairTint : public BSLightingShaderMaterialBase {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~BSLightingShaderMaterialHairTint(); // slot 000
-    virtual SKD_METHOD void* Create() override;         // slot 001  sub_1415270a0
+    virtual __declspec(noinline) void* Create() override;         // slot 001  sub_1415270a0
     virtual SKD_METHOD void CopyMembers(BSShaderMaterial* other /* src: GUESS (medium) */) override; // slot 002  sub_141527140
     virtual SKD_METHOD unsigned ComputeCRC32(int seed /* src: GUESS (low) */) override; // slot 004  sub_141527190
     virtual uint32_t GetFeature() override;             // slot 006  retail: sub_1415271e0

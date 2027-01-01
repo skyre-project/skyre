@@ -9,10 +9,6 @@ struct Struct_1405fde50_a1 {
 };
 static_assert(sizeof(Struct_1405fde50_a1) == 0x10, "Struct_1405fde50_a1 layout");
 }
-extern "C" __int64 sub_1405fde50(Struct_1405fde50_a1* self /* src: GUESS (medium) */, unsigned int* keyArg /* src: GUESS (low) */, unsigned long long* payloadArg /* src: GUESS (low) */, __int64 extraArg /* src: GUESS (low) */) {
-    try {
-        return (*(__int64(__fastcall**)(unsigned int, unsigned long long, __int64))self->callback)(*keyArg, *payloadArg, extraArg);
-    } catch (...) {
-        throw;
-    }
+extern "C" __int64 sub_1405fde50(Struct_1405fde50_a1* self /* src: GUESS (medium) */, unsigned int* keyArg /* src: GUESS (low) */, unsigned long long* payloadArg /* src: GUESS (low) */, __int64 extraArg /* src: GUESS (low) */) noexcept {
+    return (*(__int64(__fastcall**)(unsigned int, unsigned long long, __int64))self->callback)(*keyArg, *payloadArg, extraArg);
 }

@@ -10,12 +10,8 @@ struct Struct_141281f80_self {
 };
 static_assert(sizeof(Struct_141281f80_self) == 0x18, "Struct_141281f80_self layout");
 }
-extern "C" void std_shared_ptr_dtor_84e80(void* p);  // 141284e80
+extern "C" void std_shared_ptr_dtor_84e80(void* p) throw(...);  // 141284e80
 
-extern "C" void sub_141281f80(Struct_141281f80_self* self) {
-    try {
-        std_shared_ptr_dtor_84e80(&self->unk10);
-    } catch (...) {
-        throw;
-    }
+extern "C" void sub_141281f80(Struct_141281f80_self* self) noexcept {
+    std_shared_ptr_dtor_84e80(&self->unk10);
 }

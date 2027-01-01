@@ -19,16 +19,12 @@ extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 
 // Offsets fall inside padding and BSSpinLock, so the object stays as char*.
-extern "C" void sub_140beb110(Struct_140beb110_self* self /* src: GUESS (medium) */) {
-    try {
-        BSTArray_dtor_1bff0(&self->unk20);
-        if (self->entries) {
-            BSTArrayHeapAllocator_Deallocate(&self->entries);
-            self->size = 0;
-        }
-        BSTArrayBase_dtor_e0ca0(&self->size);
-        BSTArrayHeapAllocator_dtor(&self->entries);
-    } catch (...) {
-        throw;
+extern "C" void sub_140beb110(Struct_140beb110_self* self /* src: GUESS (medium) */) throw(...) {
+    BSTArray_dtor_1bff0(&self->unk20);
+    if (self->entries) {
+        BSTArrayHeapAllocator_Deallocate(&self->entries);
+        self->size = 0;
     }
+    BSTArrayBase_dtor_e0ca0(&self->size);
+    BSTArrayHeapAllocator_dtor(&self->entries);
 }

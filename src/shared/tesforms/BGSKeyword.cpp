@@ -62,14 +62,10 @@ BGSKeyword* BGSKeyword::Construct() {
 // BGSKeyword dtor thunk: set vptr, base dtor, member dtor at +0x20, tail-jump to parent dtor.
 void** BGSKeyword::Destruct() {
     SKD_FN(140391fa0);
-    try {
-        *((void**)this) = BGSKeyword_vftable;
-        ((void (*)(void*))TESForm_ClearData)(this);
-        BSFixedString_Release(&this->formEditorID);
-        return (void**)this->TESForm::Destruct();
-    } catch (...) {
-        throw;
-    }
+    *((void**)this) = BGSKeyword_vftable;
+    ((void (*)(void*))TESForm_ClearData)(this);
+    BSFixedString_Release(&this->formEditorID);
+    return (void**)this->TESForm::Destruct();
 }
 
 // sub_140391fe0  name: BGSKeyword::Load  // src: COMMONLIB (vtable slot 0x6: bool Load(TESFile* a_mod) override)
@@ -106,17 +102,13 @@ bool BGSKeyword::Load(TESFile* mod /* src: GUESS (high) */) {
 // BGSKeyword scalar deleting dtor (sub_140392150): vptr set, base/member dtors, optional delete(this, 0x28).
 BGSKeyword* BGSKeyword::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140392150);
-    try {
-        *((void**)this) = BGSKeyword_vftable;
-        TESForm_ClearData();
-        BSFixedString_Release(&this->formEditorID);
-        this->TESForm::Destruct();
-        // bit 0 of flags requests freeing the 0x28-byte object
-        if (flags & 1)
-            operator_delete_sized(this, 0x28);
-    } catch (...) {
-        throw;
-    }
+    *((void**)this) = BGSKeyword_vftable;
+    TESForm_ClearData();
+    BSFixedString_Release(&this->formEditorID);
+    this->TESForm::Destruct();
+    // bit 0 of flags requests freeing the 0x28-byte object
+    if (flags & 1)
+        operator_delete_sized(this, 0x28);
     return this;
 }
 

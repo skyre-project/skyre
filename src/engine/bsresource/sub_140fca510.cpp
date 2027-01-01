@@ -36,37 +36,33 @@ extern "C" void sub_140fca5c0(void* p);
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" long long BSResourceEntryArray_Destroy(void* p);  // 140fca3b0
 
-extern "C" __int64 sub_140fca510(clib::BSTScatterTable* self /* src: GUESS (medium) */) {
-    try {
-        Struct_140fca510_entries* entries = (Struct_140fca510_entries*)*(char**)&self->entries;  // src: GUESS (medium) entry table pointer at +0x28
-        unsigned count;  // src: GUESS (medium) entry count at +0xC
-        if (entries) {
-            count = self->capacity;
-            if (count) {
-                char* entry = (char*)&entries->next;  // src: GUESS (medium) walks 0x18-stride entries
-                Opaque_140fca510_zero* zero = 0;  // src: GUESS (high) null value stored into cleared entries
-                do {
-                    --count;
-                    if (*(void**)entry) {
-                        Opaque_140fca510_owned* owned = (Opaque_140fca510_owned*)((Struct_140fca510_entry*)entry)[-1].heldArray;  // src: GUESS (medium) object owned by entry
-                        if (owned) {
-                            sub_140fca5c0(owned);
-                            operator_delete_sized(owned, 0x38);
-                        }
-                        *(void**)entry = zero;
+extern "C" __int64 sub_140fca510(clib::BSTScatterTable* self /* src: GUESS (medium) */) throw(...) {
+    Struct_140fca510_entries* entries = (Struct_140fca510_entries*)*(char**)&self->entries;  // src: GUESS (medium) entry table pointer at +0x28
+    unsigned count;  // src: GUESS (medium) entry count at +0xC
+    if (entries) {
+        count = self->capacity;
+        if (count) {
+            char* entry = (char*)&entries->next;  // src: GUESS (medium) walks 0x18-stride entries
+            Opaque_140fca510_zero* zero = 0;  // src: GUESS (high) null value stored into cleared entries
+            do {
+                --count;
+                if (*(void**)entry) {
+                    Opaque_140fca510_owned* owned = (Opaque_140fca510_owned*)((Struct_140fca510_entry*)entry)[-1].heldArray;  // src: GUESS (medium) object owned by entry
+                    if (owned) {
+                        sub_140fca5c0(owned);
+                        operator_delete_sized(owned, 0x38);
                     }
-                    entry += 0x18;
-                } while (count);
-                count = self->capacity;
-            }
-        } else {
-            self->capacity = 0;
-            count = 0;
+                    *(void**)entry = zero;
+                }
+                entry += 0x18;
+            } while (count);
+            count = self->capacity;
         }
-        self->free = count;
-        self->good = count;
-    } catch (...) {
-        throw;
+    } else {
+        self->capacity = 0;
+        count = 0;
     }
+    self->free = count;
+    self->good = count;
     return BSResourceEntryArray_Destroy(((Struct_140fca510_self*)self)->entryArray);
 }

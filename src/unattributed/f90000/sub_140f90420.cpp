@@ -11,14 +11,10 @@ extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long siz
 extern "C" void operator_delete_array_sized(void* block, unsigned long long size);  // 1415a7f50
 extern "C" void EmptyFunction_a8ba0(void* p);  // 1402a8ba0
 
-extern "C" void sub_140f90420(void* ptr /* src: GUESS (medium) */) {
-    try {
-        if (ptr) {
-            unsigned long long* cookie = (unsigned long long*)((char*)ptr - 8);  // src: GUESS (medium) count cookie block
-            CRT_EHVectorDestructorIterator(ptr, 0x14, ((Struct_140f90420_ptr*)ptr)[-1].count, EmptyFunction_a8ba0);
-            operator_delete_array_sized(cookie, 0x14ULL * *cookie + 8);
-        }
-    } catch (...) {
-        throw;
+extern "C" void sub_140f90420(void* ptr /* src: GUESS (medium) */) throw(...) {
+    if (ptr) {
+        unsigned long long* cookie = (unsigned long long*)((char*)ptr - 8);  // src: GUESS (medium) count cookie block
+        CRT_EHVectorDestructorIterator(ptr, 0x14, ((Struct_140f90420_ptr*)ptr)[-1].count, EmptyFunction_a8ba0);
+        operator_delete_array_sized(cookie, 0x14ULL * *cookie + 8);
     }
 }

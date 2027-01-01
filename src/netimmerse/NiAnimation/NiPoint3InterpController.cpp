@@ -55,20 +55,16 @@ extern "C" long long NiSingleInterpController_CopyMembers(void*, void*, void*); 
 // Vtable+0x1e8 fills a float[3]; allocates 0x38 bytes from MM singleton and calls sub_140f84ca0 with a copy of the vector.
 NiInterpolator* NiPoint3InterpController::CreatePoseInterpolator(uint16_t index) {
     SKD_FN(140f97c20);
-    try {
-        float vec[3] = {0.0f, 0.0f, 0.0f};  // src: GUESS (medium) (vector filled by vtbl slot 0x3D)
-        ((void (*)(void*, float*))(*(const NiPoint3InterpController_vtbl**)this)->GetTargetPoint3Value)(this, vec);
-        NiPoint3Interpolator* interp = (NiPoint3Interpolator*)MemoryManager::Instance().Allocate(0x38, 0, false);  // src: GUESS (medium) (new 0x38-byte object)
-        if (!interp)
-            return nullptr;
-        float vecCopy[3];  // src: GUESS (medium) (copy of vec passed to the constructor)
-        vecCopy[0] = vec[0];
-        vecCopy[1] = vec[1];
-        vecCopy[2] = vec[2];
-        return interp->Construct_140f84ca0((unsigned int*)vecCopy);
-    } catch (...) {
-        throw;
-    }
+    float vec[3] = {0.0f, 0.0f, 0.0f};  // src: GUESS (medium) (vector filled by vtbl slot 0x3D)
+    ((void (*)(void*, float*))(*(const NiPoint3InterpController_vtbl**)this)->GetTargetPoint3Value)(this, vec);
+    NiPoint3Interpolator* interp = (NiPoint3Interpolator*)MemoryManager::Instance().Allocate(0x38, 0, false);  // src: GUESS (medium) (new 0x38-byte object)
+    if (!interp)
+        return nullptr;
+    float vecCopy[3];  // src: GUESS (medium) (copy of vec passed to the constructor)
+    vecCopy[0] = vec[0];
+    vecCopy[1] = vec[1];
+    vecCopy[2] = vec[2];
+    return interp->Construct_140f84ca0((unsigned int*)vecCopy);
 }
 
 // sub_140f97cd0  name: NiPoint3InterpController::SynchronizePoseInterpolator  // src: FNV_XBOX_PDB (vtable slot 0x38 of NiPoint3InterpController, by order between named slots)

@@ -1,6 +1,6 @@
 // name: hkbClipGenerator::UpdateSync  // src: COMMONLIB (vtable slot 0x19: void UpdateSync(const hkbContext& a_context) override)
 // sub_140ae8d00: hkbClipGenerator::updateSync
-#include "types/Struct_140acbb50.h"
+#include "types/_nested.h"
 #include "types/hkbBehaviorGraphData.h"
 #include "types/hkbBehaviorGraph.h"
 #include "types/hkbCharacter.h"
@@ -119,8 +119,8 @@ extern "C" void sub_140ae8d00(hkbClipGenerator* self, hkbContext* context /* src
         hkbCharacter* b0 = context->character;
         hkbBehaviorGraph* b1 = b0->behaviorGraph;
         int64_t idx = syncOut->index;
-        Struct_140acbb50* b2 = b1->activeNodes;
-        syncOut = &((Struct_140ae8d00_a3*)b2->nodes)[idx];
+        clib::hkArray* b2 = b1->activeNodes;
+        syncOut = &((Struct_140ae8d00_a3*)b2->data)[idx];
     }
 
     syncOut->numPoints = 0;

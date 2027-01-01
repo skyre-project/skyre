@@ -15,14 +15,6 @@ struct Struct_140e41530_self_2 {
 static_assert(sizeof(Struct_140e41530_self_2) == 0x20, "Struct_140e41530_self_2 layout");
 }
 namespace {
-// Struct_140e41530_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140e41530_self {
-    unsigned char _pad_0[0x20];
-    unsigned long long searchLength;  // 20  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140e41530_self) == 0x28, "Struct_140e41530_self layout");
-}
-namespace {
 // Struct_140e41530_segList: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e41530_segList {
     unsigned char _pad_0[0x8];
@@ -55,7 +47,7 @@ extern "C" char GFxWStringBuffer_Resize(void* strObj /* src: GUESS (low) */, uns
 // Copies a [start,end) wide-char range out of a segment list into the out-string buffer, NUL-terminated.
 __int64 GStyledText::GetText(Struct_140e2e6d0* outStr /* src: GUESS (low) */, u64 start /* src: GUESS (medium) */, s64 end /* src: GUESS (medium) */) {
     SKD_FN(140e41530);
-    Struct_140e41530_self* self /* src: GUESS (medium) */ = (Struct_140e41530_self*)this;
+    GStyledText* self /* src: GUESS (medium) */ = (GStyledText*)this;
     __int64 endIndex = end;  // src: GUESS (medium)
     if (end == -1)
         endIndex = StyledText_GetTextLength(self);

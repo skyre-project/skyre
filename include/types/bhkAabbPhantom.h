@@ -119,7 +119,7 @@ struct bhkAabbPhantom : public bhkPhantom {
     SKD_METHOD bhkSerializable* GetOrCreateCinfo(bool* created /* src: GUESS (high) */); // sub_141083610
     SKD_METHOD void ReleaseSerializable(char freeBuffer /* src: GUESS (low) */); // sub_1410837a0
     SKD_METHOD void Init(unsigned* desc /* src: GUESS (medium) (init data: size at [0], payload at +0x30) */);             // sub_1410838a0
-    static SKD_METHOD bhkAabbPhantom* Create_1410832e0(); // sub_1410832e0
+    static __declspec(noinline) bhkAabbPhantom* Create_1410832e0(); // sub_1410832e0
     static SKD_METHOD bhkAabbPhantom* Create_141083a30(); // sub_141083a30
 };
 

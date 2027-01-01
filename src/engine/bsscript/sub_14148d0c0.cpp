@@ -14,13 +14,9 @@ static_assert(sizeof(Struct_14148d0c0_state) == 0x10, "Struct_14148d0c0_state la
 }
 extern "C" void BSScript_BoundScript_DecRef(void* self /* src: GUESS (medium) */);  // 140630200
 
-extern "C" long long sub_14148d0c0(Struct_14148d0c0_state* state /* src: GUESS (low) */) {
-    try {
-        s64 ret;  // src: GUESS (medium) (uninitialised on the else path, as in the original)
-        if (state->kind == 1)
-            BSScript_BoundScript_DecRef(state->boundScript);
-        return ret;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+extern "C" long long sub_14148d0c0(Struct_14148d0c0_state* state /* src: GUESS (low) */) throw(...) {
+    s64 ret;  // src: GUESS (medium) (uninitialised on the else path, as in the original)
+    if (state->kind == 1)
+        BSScript_BoundScript_DecRef(state->boundScript);
+    return ret;  // src: GUESS (low)
 }

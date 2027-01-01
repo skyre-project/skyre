@@ -21,32 +21,28 @@ extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor();  // 140ce0f30
 
-extern "C" void sub_14179d400() {
-  try {
+extern "C" void sub_14179d400() throw(...) {
     char* p = g_ProcessLists_RunActorUpdates_data;
     if (p) {
-      unsigned int n = g_ProcessLists_dtor_BSTArrayBase;
-      if (n) {
-        char* e = p;
-        unsigned int i = n;
-        do {
-          Struct_14179d400_obj* obj = (Struct_14179d400_obj*)*(char**)e;
-          if (obj) {
-            char* o = (char*)&obj->handleRefObject;
-            long r = _InterlockedDecrement((volatile long*)&obj->refCount);
-            if ((r & 0x3FF) == 0)
-              ((NiRefObject*)o)->DeleteThis();
-          }
-          e += 0x10;
-          --i;
-        } while (i);
+  unsigned int n = g_ProcessLists_dtor_BSTArrayBase;
+  if (n) {
+    char* e = p;
+    unsigned int i = n;
+    do {
+      Struct_14179d400_obj* obj = (Struct_14179d400_obj*)*(char**)e;
+      if (obj) {
+        char* o = (char*)&obj->handleRefObject;
+        long r = _InterlockedDecrement((volatile long*)&obj->refCount);
+        if ((r & 0x3FF) == 0)
+          ((NiRefObject*)o)->DeleteThis();
       }
-      BSTArrayHeapAllocator_Deallocate((void**)&g_ProcessLists_RunActorUpdates_data);
-      g_ProcessLists_dtor_BSTArrayBase = 0;
+      e += 0x10;
+      --i;
+    } while (i);
+  }
+  BSTArrayHeapAllocator_Deallocate((void**)&g_ProcessLists_RunActorUpdates_data);
+  g_ProcessLists_dtor_BSTArrayBase = 0;
     }
     BSTArrayBase_dtor_e0ca0();
     BSTArrayHeapAllocator_dtor();
-  } catch (...) {
-    throw;
-  }
 }

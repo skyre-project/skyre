@@ -43,7 +43,7 @@ struct CombatCoverSearchDebugData : public CombatObject {
     SKD_METHOD void Save(BGSSaveGameBuffer* buf /* src: GUESS (medium) */); // sub_140815e50
     SKD_METHOD void Load(BGSLoadGameBuffer* reader /* src: GUESS (medium) */); // sub_140815f70
     SKD_METHOD CombatCoverSearchDebugData* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1408162b0
-    SKD_METHOD unsigned GetObjectType_140816d80();      // sub_140816d80
+    __declspec(noinline) unsigned GetObjectType_140816d80();      // sub_140816d80
 };
 
 static_assert(sizeof(CombatCoverSearchDebugData) == 0x30, "CombatCoverSearchDebugData layout");

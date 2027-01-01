@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_14010db70_v) == 0x14, "Struct_14010db70_v layout");
 
 extern "C" void BSTArrayHeapAllocator_Deallocate(void*);  // 140ce0ed0
 
-extern "C" void sub_14010db70(Struct_14010db70_v* v, bool release) {
+extern "C" void sub_14010db70(Struct_14010db70_v* v, bool release) throw(...) {
   void** rec = (void**)*(void**)v;
   if (rec == 0) return;
   unsigned n = v->count;
@@ -24,11 +24,7 @@ extern "C" void sub_14010db70(Struct_14010db70_v* v, bool release) {
     do {
       void* p = *rec;
       if (p) {
-        try {
           MMFree(p);
-        } catch (...) {
-          throw;
-        }
         *rec = 0;
       }
       rec += 2;

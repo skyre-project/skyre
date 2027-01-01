@@ -23,14 +23,10 @@ static_assert(sizeof(Struct_1413908e0_a1) == 0x80, "Struct_1413908e0_a1 layout")
 extern "C" void bnet_Response_dtor(void* p);  // 141390aa0
 
 extern "C" void* sub_1413908e0(Struct_1413908e0_a1* self /* src: GUESS (medium) */) noexcept {
-    try {
-        bnet_Response_dtor(&self->response);
-        void* (*r)(void*) = *(void* (**)(void*))((Struct_1413908e0_a1_2*)self)->deleter;
-        if (r)
-            r = (void* (*)(void*))r(self->resource);
-        self->resource = 0;
-        return (void*)r;
-    } catch (...) {
-        throw;
-    }
+    bnet_Response_dtor(&self->response);
+    void* (*r)(void*) = *(void* (**)(void*))((Struct_1413908e0_a1_2*)self)->deleter;
+    if (r)
+        r = (void* (*)(void*))r(self->resource);
+    self->resource = 0;
+    return (void*)r;
 }

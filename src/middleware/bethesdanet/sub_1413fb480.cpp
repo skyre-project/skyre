@@ -48,21 +48,17 @@ __forceinline void Take(Str* d, Str* s, CopyFn copy) {
 }
 }
 
-extern "C" long long sub_1413fb480(MediaInfo* dst /* src: GUESS (medium) */, MediaInfo* other /* src: GUESS (medium) */) {
-    try {
-        FixedString_FixedString_Move_0c6e0((long long*)dst, (long long*)other);
-        dst->classification = other->classification;
-        dst->mediaStatus = other->mediaStatus;
-        FixedString_FixedString_Move_7c470((char*)&dst->storageBucket, (char*)&other->storageBucket);
-        Take((Str*)&dst->storageKey, (Str*)&other->storageKey, FixedString_Append_70e50);
-        Take((Str*)&dst->fileName, (Str*)&other->fileName, FixedString_Append_71380);
-        Take((Str*)&dst->fileType, (Str*)&other->fileType, FixedString_Append_70130);
-        dst->width = other->width;
-        dst->height = other->height;
-        dst->order = other->order;
-        dst->isDraftDeleted = other->isDraftDeleted;
-        return (long long)dst;
-    } catch (...) {
-        throw;
-    }
+extern "C" long long sub_1413fb480(MediaInfo* dst /* src: GUESS (medium) */, MediaInfo* other /* src: GUESS (medium) */) throw(...) {
+    FixedString_FixedString_Move_0c6e0((long long*)dst, (long long*)other);
+    dst->classification = other->classification;
+    dst->mediaStatus = other->mediaStatus;
+    FixedString_FixedString_Move_7c470((char*)&dst->storageBucket, (char*)&other->storageBucket);
+    Take((Str*)&dst->storageKey, (Str*)&other->storageKey, FixedString_Append_70e50);
+    Take((Str*)&dst->fileName, (Str*)&other->fileName, FixedString_Append_71380);
+    Take((Str*)&dst->fileType, (Str*)&other->fileType, FixedString_Append_70130);
+    dst->width = other->width;
+    dst->height = other->height;
+    dst->order = other->order;
+    dst->isDraftDeleted = other->isDraftDeleted;
+    return (long long)dst;
 }

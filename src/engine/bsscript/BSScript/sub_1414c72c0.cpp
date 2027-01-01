@@ -10,12 +10,8 @@ struct Struct_1414c72c0_self {
 };
 static_assert(sizeof(Struct_1414c72c0_self) == 0x10, "Struct_1414c72c0_self layout");
 }
-extern "C" void BSTScatterTableKernel_NoOpFunctor_ca8e0(void*, void*);  // a code address (was DAT_1414ca8e0, a zero data stub)
-extern "C" void sub_1414c4c30(void* self, void* fn, bool flag);
-extern "C" void sub_1414c72c0(Struct_1414c72c0_self* self /* src: GUESS (medium) */) {
-    try {
-        sub_1414c4c30(&self->hashMap, ((char*)&BSTScatterTableKernel_NoOpFunctor_ca8e0), true);  // self+8 is the embedded subobject
-    } catch (...) {
-        throw;
-    }
+extern "C" void BSTScatterTableKernel_NoOpFunctor_ca8e0(void*, void*) throw(...);  // a code address (was DAT_1414ca8e0, a zero data stub)
+extern "C" void sub_1414c4c30(void* self, void* fn, bool flag) throw(...);
+extern "C" void sub_1414c72c0(Struct_1414c72c0_self* self /* src: GUESS (medium) */) noexcept {
+    sub_1414c4c30(&self->hashMap, ((char*)&BSTScatterTableKernel_NoOpFunctor_ca8e0), true);  // self+8 is the embedded subobject
 }

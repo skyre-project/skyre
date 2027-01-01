@@ -468,23 +468,19 @@ NiObject* BSMultiStreamInstanceTriShape::CreateClone(void* cloningProcess /* src
 // sub_140fe2380: BSMultiStreamInstanceTriShape ctor; runs base ctor, sets vptr, inits members, returns this.
 char* BSMultiStreamInstanceTriShape::Construct_140fe2380() {
     SKD_FN(140fe2380);
-    try {
-        this->Construct_140ef2250();
-        (*(void**)this) = BSMultiStreamInstanceTriShape_vftable;
-        // instanceGroups sub-object (BSTArray); sub-calls take the raw address
-        Struct_140fe2380_groupArray* groupArray = (Struct_140fe2380_groupArray*)(&this->instanceGroups);  // src: GUESS (medium)
-        BSTArrayHeapAllocator_ctor((char*)groupArray);
-        BSTArrayBase_ctor((char*)&groupArray->arraySize);
-        // 0x178 and 0x190 are cleared as 8-byte pointers; their header types are 4-byte, so keep raw writes
-        *(void**)(reinterpret_cast<char*>(this) + 0x178) = 0;
-        this->groupAlloc = 0;
-        *(void**)(reinterpret_cast<char*>(this) + 0x190) = 0;
-        this->activeGroupCount = 0;
-        this->type = 0x0A;
-        return reinterpret_cast<char*>(this);
-    } catch (...) {
-        throw;
-    }
+    this->Construct_140ef2250();
+    (*(void**)this) = BSMultiStreamInstanceTriShape_vftable;
+    // instanceGroups sub-object (BSTArray); sub-calls take the raw address
+    Struct_140fe2380_groupArray* groupArray = (Struct_140fe2380_groupArray*)(&this->instanceGroups);  // src: GUESS (medium)
+    BSTArrayHeapAllocator_ctor((char*)groupArray);
+    BSTArrayBase_ctor((char*)&groupArray->arraySize);
+    // 0x178 and 0x190 are cleared as 8-byte pointers; their header types are 4-byte, so keep raw writes
+    *(void**)(reinterpret_cast<char*>(this) + 0x178) = 0;
+    this->groupAlloc = 0;
+    *(void**)(reinterpret_cast<char*>(this) + 0x190) = 0;
+    this->activeGroupCount = 0;
+    this->type = 0x0A;
+    return reinterpret_cast<char*>(this);
 }
 
 // sub_140fe2410  name: BSMultiStreamInstanceTriShape::BSMultiStreamInstanceTriShape  // src: FO4_PDB (order: between 140fe21f0 and 140fe2710; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 370, here 331)
@@ -524,23 +520,19 @@ BSMultiStreamInstanceTriShape* BSMultiStreamInstanceTriShape::Construct_140fe241
 // BSMultiStreamInstanceTriShape ctor: base init, vtable, members, virtual-call result store.
 BSMultiStreamInstanceTriShape* BSMultiStreamInstanceTriShape::Construct_140fe2570(long long arg2 /* src: GUESS (low) */, long long arg3 /* src: GUESS (low) */, long long arg4 /* src: GUESS (low) */, unsigned int arg5 /* src: GUESS (low) */, unsigned int arg6 /* src: GUESS (low) */) {
     SKD_FN(140fe2570);
-    try {
-        this->Construct_140ef2200(arg2, arg3, arg4, arg5);
-        (*(void**)this) = BSMultiStreamInstanceTriShape_vftable;
-        // instanceGroups array sub-object at +0x160; sub-calls take raw char*
-        Struct_140fe2570_instanceGroupsArray* instanceGroupsArray = (Struct_140fe2570_instanceGroupsArray*)&this->instanceGroups;  // src: GUESS (medium)
-        BSTArrayHeapAllocator_ctor((char*)instanceGroupsArray);
-        BSTArrayBase_ctor((char*)&instanceGroupsArray->arraySize);
-        // renderDistance (float at +0x180) is zeroed with an integer store
-        *(unsigned int*)&this->renderDistance = 0;
-        this->groupAlloc = nullptr;
-        this->type = 0xA;
-        // result of the virtual call (slot 0x21) is stored as the max instances per group
-        this->maxInstancesPerGroup = (*(int (**)(void*, char*, unsigned int))(*(char**)(*(void**)&IRendererResourceManager_pInstance) + 0x108))(IRendererResourceManager_pInstance, (char*)this, arg6);
-        return this;
-    } catch (...) {
-        throw;
-    }
+    this->Construct_140ef2200(arg2, arg3, arg4, arg5);
+    (*(void**)this) = BSMultiStreamInstanceTriShape_vftable;
+    // instanceGroups array sub-object at +0x160; sub-calls take raw char*
+    Struct_140fe2570_instanceGroupsArray* instanceGroupsArray = (Struct_140fe2570_instanceGroupsArray*)&this->instanceGroups;  // src: GUESS (medium)
+    BSTArrayHeapAllocator_ctor((char*)instanceGroupsArray);
+    BSTArrayBase_ctor((char*)&instanceGroupsArray->arraySize);
+    // renderDistance (float at +0x180) is zeroed with an integer store
+    *(unsigned int*)&this->renderDistance = 0;
+    this->groupAlloc = nullptr;
+    this->type = 0xA;
+    // result of the virtual call (slot 0x21) is stored as the max instances per group
+    this->maxInstancesPerGroup = (*(int (**)(void*, char*, unsigned int))(*(char**)(*(void**)&IRendererResourceManager_pInstance) + 0x108))(IRendererResourceManager_pInstance, (char*)this, arg6);
+    return this;
 }
 
 // sub_140fe2750  name: BSMultiStreamInstanceTriShape::BeginAddingInstances  // src: COMMONLIB (vtable slot 0x38: void BeginAddingInstances(std::uint32_t a_numFloatsPerInstance) override)

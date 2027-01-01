@@ -5,7 +5,7 @@
 #include "bst_array_push.h"
 #include "a_star_search.h"
 #include "types/GroundPathPathingNodeGenerator.h"
-#include "types/Struct_1407a9f20.h"
+#include "types/RefCountedArray.h"
 #include "types/Struct_141238fb0.h"
 #include "types/PathingRequest.h"
 #include "types/MemoryManager.h"
@@ -310,7 +310,7 @@ unsigned char BSPathSmootherPOVSearch::SmoothPath(char* start /* src: GUESS (hig
     const auto edgeCount = [&] { return this->edges->unk18; };
     SetCapacity(search->leftPovs, edgeCount());
     SetCapacity(search->rightPovs, edgeCount());
-    const Struct_1407a9f20* const avoided = (const Struct_1407a9f20*)((clib::BSPathingRestrictions*)&this->request->restrictions)->avoidNodeArray;
+    const RefCountedArray* const avoided = (const RefCountedArray*)((clib::BSPathingRestrictions*)&this->request->restrictions)->avoidNodeArray;
     SetCapacity(search->avoidNodePovs, avoided ? 2 * avoided->entryCount : 0);
     SetCapacity(search->startEdgeHelperPovs, 2);
     SetCapacity(search->goalEdgeHelperPovs, 2);

@@ -474,21 +474,17 @@ LABEL_7:
 // sub_140fbaf10  name: NiPSysSphericalCollider::~NiPSysSphericalCollider  // src: FNV_XBOX_PDB (vtable slot 0x0 of NiPSysSphericalCollider, by order between named slots)
 NiPSysSphericalCollider* NiPSysSphericalCollider::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140fbaf10);
-    try {
-        // Release the shared object at +0x38 (refcount at +8) if this was the last reference.
-        NiPSysPlanarCollider* ownerObj = this->next;  // src: GUESS (low)
-        if (ownerObj && _InterlockedExchangeAdd((volatile long*)&ownerObj->_refCount, -1) == 1)
-            ownerObj->DeleteThis();
-        // Reset the vtable to the base class before the object is torn down.
-        (*(void**)this) = NiRefObject_vftable;
-        _InterlockedDecrement(&NiRefObject_ms_uiObjects);
-        // Bit 0 requests freeing the object itself (size 0xC8).
-        if (flags & 1)
-            operator_delete_sized(this, 0xc8);
-        return this;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    // Release the shared object at +0x38 (refcount at +8) if this was the last reference.
+    NiPSysPlanarCollider* ownerObj = this->next;  // src: GUESS (low)
+    if (ownerObj && _InterlockedExchangeAdd((volatile long*)&ownerObj->_refCount, -1) == 1)
+        ownerObj->DeleteThis();
+    // Reset the vtable to the base class before the object is torn down.
+    (*(void**)this) = NiRefObject_vftable;
+    _InterlockedDecrement(&NiRefObject_ms_uiObjects);
+    // Bit 0 requests freeing the object itself (size 0xC8).
+    if (flags & 1)
+        operator_delete_sized(this, 0xc8);
+    return this;  // src: GUESS (low)
 }
 
 // sub_140fba400  name: NiPSysSphericalCollider::CreateObject  // src: FO4_PDB (NiPSysSphericalCollider::CreateObject, grow rv6 G3)

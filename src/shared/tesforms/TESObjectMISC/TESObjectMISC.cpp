@@ -233,15 +233,11 @@ long long TESObjectMISC::GetDefaultKeyword_140286e20() {
     Struct_140286e20_tlsBlock* tlsBlock = (Struct_140286e20_tlsBlock*)*(char**)((char*)__readgsqword(0x58) + tlsSlot * 8);  // src: GUESS (medium)
     // Epoch check: re-run the one-time init when this thread's epoch is stale
     if (Papyrus_ObjectReference_Say_guard > tlsBlock->initThreadEpoch) {
-        try {
-            crt_Init_thread_header(&Papyrus_ObjectReference_Say_guard);
-            if (Papyrus_ObjectReference_Say_guard == -1) {
-                BGSDefaultObjectManager_ctor((void**)g_BGSDefaultObjectManager);
-                crt_atexit(DestroyDefaultObjectManagerAtExit);
-                crt_Init_thread_footer(&Papyrus_ObjectReference_Say_guard);
-            }
-        } catch (...) {
-            throw;
+        crt_Init_thread_header(&Papyrus_ObjectReference_Say_guard);
+        if (Papyrus_ObjectReference_Say_guard == -1) {
+            BGSDefaultObjectManager_ctor((void**)g_BGSDefaultObjectManager);
+            crt_atexit(DestroyDefaultObjectManagerAtExit);
+            crt_Init_thread_footer(&Papyrus_ObjectReference_Say_guard);
         }
     }
     // Cached keyword pointer, valid only once the init flag byte is set

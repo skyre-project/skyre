@@ -23,20 +23,16 @@ struct Struct_1403de8d0_self {
 static_assert(sizeof(Struct_1403de8d0_self) == 0x28, "Struct_1403de8d0_self layout");
 }
 
-extern "C" long long sub_1403de8d0(Struct_1403de8d0_self* self /* src: GUESS (medium) */) {
-    try {
-        Struct_1403de8d0_holder* holder = (Struct_1403de8d0_holder*)self->refr;  // src: GUESS (low)
-        if (holder) {
-            char* heldObj = (char*)&holder->handleRefObject;  // src: GUESS (low)
-            long refCount = _InterlockedExchangeAdd((volatile long*)&holder->refCount, -1) - 1;  // src: GUESS (medium)
-            // Only every 1024th release reaches the held object's slot 1 (cleanup hook).
-            if ((refCount & 0x3FF) == 0) {
-                return ((long long (*)(void*))(*(const NiRefObject_vtbl**)heldObj)->DeleteThis)(heldObj);
-            }
-            return refCount;
+extern "C" long long sub_1403de8d0(Struct_1403de8d0_self* self /* src: GUESS (medium) */) throw(...) {
+    Struct_1403de8d0_holder* holder = (Struct_1403de8d0_holder*)self->refr;  // src: GUESS (low)
+    if (holder) {
+        char* heldObj = (char*)&holder->handleRefObject;  // src: GUESS (low)
+        long refCount = _InterlockedExchangeAdd((volatile long*)&holder->refCount, -1) - 1;  // src: GUESS (medium)
+        // Only every 1024th release reaches the held object's slot 1 (cleanup hook).
+        if ((refCount & 0x3FF) == 0) {
+            return ((long long (*)(void*))(*(const NiRefObject_vtbl**)heldObj)->DeleteThis)(heldObj);
         }
-        return 0;
-    } catch (...) {
-        throw;
+        return refCount;
     }
+    return 0;
 }

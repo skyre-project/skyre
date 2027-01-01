@@ -18,7 +18,6 @@
 #include "field_vcall_fixed_strings_ref.h"
 #include "types/Actor.h"
 #include "skd_ints.h"
-#include "types/Struct_1401bb0c0.h"
 #include "types/MemoryManager.h"
 #include "types/InventoryChanges.h"
 #include <stdint.h>
@@ -451,7 +450,7 @@ struct LockGuard {
 };
 }
 extern "C" void* MagicSystem_GetCannotCastString(int);  // 1401537e0
-extern "C" void SendHUDMessage_ShowHUDMessage(void*, Struct_1401bb0c0*, bool);  // 140991a30
+extern "C" void SendHUDMessage_ShowHUDMessage(void*, const char*, bool);  // 140991a30
 extern "C" void TutorialMenu_OpenTutorialMenu(int);  // 140987240
 extern "C" void BSPointerHandleManager_GetHandle(void*, TESObjectREFR*);  // 14017e4b0
 extern "C" void* ExtraDataList_GetInventoryChanges(void*);  // 140164c20
@@ -482,14 +481,6 @@ extern "C" Actor* MagicTarget_GetTargetAsActor(void*);  // 1405d26e0
 struct Actor;
 struct NiCollisionObject;
 struct TESObjectREFR;
-namespace {
-// Struct_140755a60_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140755a60_ref {
-    unsigned char _pad_0[0x5C];
-    float positionZ;  // 5C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140755a60_ref) == 0x60, "Struct_140755a60_ref layout");
-}
 extern "C" unsigned char TESObjectREFR_IsFurniture_ffa40(TESObjectREFR* a);  // 1402ffa40
 // 1402ffa40
 namespace {
@@ -801,7 +792,7 @@ bool PlayerCharacter::AllowHitEffects(ActiveEffect* self) {
 // sub_140755a60  name: PlayerCharacter::IsStandingOnFurniture  // src: FO4_PDB (?IsStandingOnFurniture@PlayerCharacter@@QEAA_NXZ, matched within its source file (tools: small pool), confidence: medium: score 16.3, gap 12.9)
 bool PlayerCharacter::IsStandingOnFurniture() {
     SKD_FN(140755a60);
-    Struct_140755a60_ref* ref /* src: GUESS (low) */ = (Struct_140755a60_ref*)this;
+    PlayerCharacter* ref /* src: GUESS (low) */ = (PlayerCharacter*)this;
     RelGuard g;  // src: GUESS (medium)
     bool below = false;  // src: GUESS (medium)
     bhkCharacterController* handle = ((bhkCharacterController * (*)(Actor * a)) Actor_GetCharController)((Actor*)ref);  // src: GUESS (low)
@@ -818,7 +809,7 @@ bool PlayerCharacter::IsStandingOnFurniture() {
         if (refr) {
             _InterlockedIncrement((long*)&refr->_refCount);
             if (TESObjectREFR_IsFurniture_ffa40(refr))
-                below = (float)(refr->data.location.z + 20.0f) < ref->positionZ;
+                below = (float)(refr->data.location.z + 20.0f) < ref->data.location.z;
         }
     }
     return below;  // src: GUESS (low)

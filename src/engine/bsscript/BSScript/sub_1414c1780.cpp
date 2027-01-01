@@ -1,7 +1,7 @@
 // name: BSScript::Internal::VirtualMachine::SaveFuncMsgQueue  // src: FO4_PDB (BSScript::Internal::VirtualMachine::SaveFuncMsgQueue, tufill sim 0.74)
 // sub_1414c1780: writes function call/return message count and tables to save stream.
 #include "types/BSScript__Internal__VirtualMachine.h"
-#include "types/Struct_140ec2310.h"
+#include "types/BSStorageDefs__StreamBuffer.h"
 #include "types/BSStorage.h"
 #include <stdint.h>
 #include <intrin.h>
@@ -51,7 +51,7 @@ extern "C" bool sub_1414c1780(Struct_1414c1780_vm* vm /* src: GUESS (medium) */,
         err = BSStorage_PrepareStreamBuffer(akStorage, 4);
         if (err != 0)
             return err == 0;
-        Struct_140ec2310* buf = akStorage->streamBuffer;  // src: GUESS (medium)
+        BSStorageDefs__StreamBuffer* buf = akStorage->streamBuffer;  // src: GUESS (medium)
         *(uint32_t*)buf->head = val;
         *(uint64_t*)&buf->head += 4;
     } else {

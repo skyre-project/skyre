@@ -5,10 +5,10 @@
 #include "types/SpellItem.h"
 #include "slot_call.h"
 #include "types/TESForm.h"
-#include "types/Struct_14044bcd0.h"
+#include "types/BGSPackageDataList.h"
 #include "types/MagicCaster.h"
 #include "types/BGSKeyword.h"
-#include "types/Struct_1404696e0.h"
+#include "types/BGSProcessContext.h"
 #include "types/BGSProcedureTravelExecState.h"
 #include "types/BGSAIWorldLocationRefRadius.h"
 #include "types/ProcedureMagicCastSlot.h"
@@ -235,7 +235,7 @@ typedef unsigned long long u64;
 // Resolves the spell (data+0x38/+0x40) and the target handle (data+0x48), equips the spell into the caster,
 // aims/turns, then runs the cast state machine (data+0x14: 1 equip, 2 start, 3 casting, 4 cooldown, 5 release,
 // 6 action wait). Ends by setting the process target (sub_1406fe730) to the target actor or null.
-void BGSProcedureUseMagic::ProcessHigh(Struct_1404696e0* ctx /* src: GUESS (high) */) {
+void BGSProcedureUseMagic::ProcessHigh(BGSProcessContext* ctx /* src: GUESS (high) */) {
     SKD_FN(14048f1d0);
     Actor* actor = (Actor*)(*(char**)ctx->params);
     AIProcess* proc = (AIProcess*)(*(char**)&actor->currentProcess);
@@ -256,7 +256,7 @@ void BGSProcedureUseMagic::ProcessHigh(Struct_1404696e0* ctx /* src: GUESS (high
             ((void (*)(char*))vt((char*)actor)[0x6F0 / 8])((char*)actor);
             goto early_exit;
         }
-        Struct_14044bcd0* key = (Struct_14044bcd0*)((char**)ctx->params)[2];
+        BGSPackageDataList* key = (BGSPackageDataList*)((char**)ctx->params)[2];
         BGSAIWorldLocationRefRadius* cond = (BGSAIWorldLocationRefRadius*)data->castLocation;
         if (!cond || !((VBool)vt((char*)cond)[0x90 / 8])((char*)cond)) {
             ((void (*)(char*, char**))vt((char*)this)[0x48 / 8])((char*)this, (char**)ctx);

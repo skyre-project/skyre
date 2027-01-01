@@ -36,33 +36,29 @@ static_assert(sizeof(Struct_14079a380_entry) == 0x18, "Struct_14079a380_entry la
 extern "C" void EmptyFunction_9ad00();  // 14079ad00
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 
-extern "C" void sub_14079a380(Struct_14079a380_self* owner /* src: GUESS (medium) */) {
-    try {
-        Struct_14079a380_self* self = owner;  // src: GUESS (medium)
-        // entry list starts at +0x318; count is at +4
-        Struct_14079a380_entry* entry = (Struct_14079a380_entry*)self->entries;  // src: GUESS (medium)
-        if (entry) {
-            unsigned int count = self->count;  // src: GUESS (medium)
-            if (count) {
-                do {
-                    --count;
-                    // a live entry has a non-null pointer at +0x10; release it before clearing
-                    if (entry->next) {
-                        ((void (*)(void*, void*))EmptyFunction_9ad00)(entry, ((Struct_14079a380_entry_2*)entry)->mappedItem);
-                        entry->next = 0;
-                        BSFixedString_Release(entry);
-                    }
-                    ++entry;
-                } while (count);
-            }
-            *(unsigned long long*)&self->count = 0;
-            self->entries = 0;
-            self->freeCursor = 0;
-        } else {
-            *(unsigned long long*)&self->count = 0;
-            self->freeCursor = 0;
+extern "C" void sub_14079a380(Struct_14079a380_self* owner /* src: GUESS (medium) */) throw(...) {
+    Struct_14079a380_self* self = owner;  // src: GUESS (medium)
+    // entry list starts at +0x318; count is at +4
+    Struct_14079a380_entry* entry = (Struct_14079a380_entry*)self->entries;  // src: GUESS (medium)
+    if (entry) {
+        unsigned int count = self->count;  // src: GUESS (medium)
+        if (count) {
+            do {
+                --count;
+                // a live entry has a non-null pointer at +0x10; release it before clearing
+                if (entry->next) {
+                    ((void (*)(void*, void*))EmptyFunction_9ad00)(entry, ((Struct_14079a380_entry_2*)entry)->mappedItem);
+                    entry->next = 0;
+                    BSFixedString_Release(entry);
+                }
+                ++entry;
+            } while (count);
         }
-    } catch (...) {
-        throw;
+        *(unsigned long long*)&self->count = 0;
+        self->entries = 0;
+        self->freeCursor = 0;
+    } else {
+        *(unsigned long long*)&self->count = 0;
+        self->freeCursor = 0;
     }
 }

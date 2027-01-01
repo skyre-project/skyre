@@ -3,7 +3,7 @@
 #include "types/hkError.h"
 #include <stdint.h>
 #include <intrin.h>
-#include "types/Struct_140aaf000.h"
+#include "types/hkOstream.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -95,7 +95,7 @@ extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* bu
 extern "C" void** hkErrStream_ctor(void** self, char* buf, int size);  // 140aa6e90
 extern "C" void hkOstream_dtor_aeed0(void** self);  // 140aaeed0
 extern "C" void* hkOstream_write_char_const(char* self, const char*);  // 140aaf000
-extern "C" Struct_140aaf000* hkOstream_write_int(char* self, unsigned arg);  // 140aaf0d0
+extern "C" hkOstream* hkOstream_write_int(char* self, unsigned arg);  // 140aaf0d0
 extern "C" char* sub_1411104c0(char* a, char* b);
 extern "C" void sub_1411104e0(void* dest, void* source);
 extern "C" void hkGeometryUtils_Node_Triangle_ctor(void* self, unsigned int a2, unsigned int a3, unsigned int a4);  // 141110840
@@ -274,9 +274,9 @@ extern "C" void sub_14110d960(Struct_14110d960_a1* meshIn /* src: GUESS (low) */
         hkErrStream_ctor(triangle, buf, 0x200);
         unsigned int totalTris = meshIn->triangleCount;
         void* s1 = call_aaf000(triangle, "Removed ");
-        Struct_140aaf000* s2 = hkOstream_write_int((char*)s1, removedCount);
+        hkOstream* s2 = hkOstream_write_int((char*)s1, removedCount);
         void* s3 = call_aaf000(s2, " duplicate triangles out of a total of ");
-        Struct_140aaf000* s4 = hkOstream_write_int((char*)s3, totalTris);
+        hkOstream* s4 = hkOstream_write_int((char*)s3, totalTris);
         call_aaf000(s4, " triangles.");
         void* errObj = hkSingleton_hkError_s_instance;
         ((void (*)(hkError*, int, unsigned int, char*, const char*, int))(*(const hkError_vtbl**)errObj)->message)((hkError*)errObj, 0, 0xFFFFFFFFu, buf, "Misc\\hkGeometryUtils.cpp", 0x25C);

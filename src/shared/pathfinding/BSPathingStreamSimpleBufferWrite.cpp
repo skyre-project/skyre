@@ -22,19 +22,6 @@ struct BufferStream {
 };
 }
 namespace {
-// Struct_1411eb910_buffer: the simple write buffer this function uses; src: SHAPE (a view, class not known)
-struct Struct_1411eb910_buffer {
-    unsigned char _pad_0[0x8];
-    char* bufferStart;                  // 08  src: GUESS (confidence: high) (first byte of the buffer)
-    char* writePos;                     // 10  src: GUESS (confidence: high) (next byte to write, advanced by each write)
-    unsigned int bufferSize;            // 18  src: GUESS (confidence: high) (number of bytes in the buffer)
-};
-static_assert(sizeof(Struct_1411eb910_buffer) == 0x20, "Struct_1411eb910_buffer layout");
-static_assert(offsetof(Struct_1411eb910_buffer, bufferStart) == 0x08, "bufferStart offset");
-static_assert(offsetof(Struct_1411eb910_buffer, writePos) == 0x10, "writePos offset");
-static_assert(offsetof(Struct_1411eb910_buffer, bufferSize) == 0x18, "bufferSize offset");
-}
-namespace {
 // Struct_1411eb940_stream: the fields this function uses of the simple buffer stream (unk<offset>), size is the known prefix; src: SHAPE (a view, used as BSPathingStreamSimpleBufferWrite by the code it comes from or goes to, field names from there)
 struct Struct_1411eb940_stream {
     void* unk00;                        // 00  vtable
@@ -72,18 +59,6 @@ struct StreamBuf {
 };
 }
 // sub_1411ebac0: appends one 32-bit value to a simple write buffer if four more bytes fit; returns whether it fit.
-namespace {
-// Struct_1411ebac0_stream: the fields of the simple buffer stream this function uses (unk<offset>); src: SHAPE (no class identity beyond the FO4 name)
-struct Struct_1411ebac0_stream {
-    unsigned char _pad_0[0x8];
-    unsigned char* bufferStart;         // 08  start of the buffer
-    unsigned char* writePos;            // 10  next free byte
-    unsigned int bufferSize;            // 18  size of the buffer in bytes
-    unsigned char _pad_1C[0x4];
-};
-static_assert(sizeof(Struct_1411ebac0_stream) == 0x20, "Struct_1411ebac0_stream layout");
-}
-
 // sub_1407a1fb0  name: BSPathingStreamSimpleBufferWrite::`scalar deleting destructor'  // src: FO4_PDB (BSPathingStreamSimpleBufferWrite::`scalar deleting destructor', vtable sim 0.73)
 // BSPathingStreamWrite scalar deleting dtor: set vptr, optionally free (size 0x20).
 BSPathingStreamSimpleBufferWrite* BSPathingStreamSimpleBufferWrite::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
@@ -141,14 +116,14 @@ unsigned int BSPathingStreamSimpleBufferWrite::DoWrite(char val) {
 // sub_1411eb910: appends one byte to a simple fixed-size write buffer. Returns true and advances the write position when the byte fits, otherwise returns false and writes nothing.
 bool BSPathingStreamSimpleBufferWrite::DoWrite_1411eb910(char value /* src: GUESS (high) */) {
     SKD_FN(1411eb910);
-    Struct_1411eb910_buffer* self /* src: GUESS (high) */ = (Struct_1411eb910_buffer*)this;
+    BSPathingStreamSimpleBufferWrite* self /* src: GUESS (high) */ = (BSPathingStreamSimpleBufferWrite*)this;
     // The last byte the buffer holds; computed as the retail code does, so an empty buffer wraps the same way.
     const unsigned long long lastByte =
-        (unsigned long long)self->bufferStart + self->bufferSize - 1;
-    const bool hasRoom = (unsigned long long)self->writePos <= lastByte;
+        (unsigned long long)(*(char**)&self->buffer) + self->bufferSize - 1;
+    const bool hasRoom = (unsigned long long)(*(char**)&self->pointer) <= lastByte;
     if (hasRoom) {
-        *self->writePos = value;
-        ++self->writePos;
+        *(*(char**)&self->pointer) = value;
+        ++(*(char**)&self->pointer);
     }
     return hasRoom;
 }
@@ -281,13 +256,13 @@ bool BSPathingStreamSimpleBufferWrite::DoWrite_1411eba90(float value) {
 // sub_1411ebac0: appends one 32-bit value to a simple write buffer if four more bytes fit; returns whether it fit.
 bool BSPathingStreamSimpleBufferWrite::DoWriteNumericID_1411ebac0(unsigned int value /* src: GUESS (high) */) {
     SKD_FN(1411ebac0);
-    Struct_1411ebac0_stream* self /* src: GUESS (high) */ = (Struct_1411ebac0_stream*)this;
+    BSPathingStreamSimpleBufferWrite* self /* src: GUESS (high) */ = (BSPathingStreamSimpleBufferWrite*)this;
     // The write fits when the position is not past the last four bytes of the buffer.
-    unsigned char* lastFit = self->bufferStart + self->bufferSize - 4;
-    bool fits = self->writePos <= lastFit;
+    unsigned char* lastFit = (*(unsigned char**)&self->buffer) + self->bufferSize - 4;
+    bool fits = (*(unsigned char**)&self->pointer) <= lastFit;
     if (fits) {
-        *(unsigned int*)self->writePos = value;
-        self->writePos += 4;
+        *(unsigned int*)(*(unsigned char**)&self->pointer) = value;
+        (*(unsigned char**)&self->pointer) += 4;
     }
     return fits;
 }

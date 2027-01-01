@@ -139,7 +139,7 @@ struct TESFlora : public TESObjectACTI, public TESProduceForm {
     using TESObjectACTI::pad1C;              // inherit.py: the flat header's `pad1C` (other bases have the name too)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD TESFlora* Construct();                   // sub_14026d7c0
+    __declspec(noinline) TESFlora* Construct();                   // sub_14026d7c0
     SKD_METHOD unsigned int InitItemImpl_14026da40();   // sub_14026da40
     SKD_METHOD TESFlora* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14026dc90
     SKD_METHOD long long Construct_14026d870();         // sub_14026d870

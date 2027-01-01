@@ -2,6 +2,7 @@
 // Layout: types/Actor.h
 // Part 16: methods whose helper headers / declarations cannot share a translation unit with Actor.cpp.
 #include "types/CombatState.h"
+#include "types/CombatSearchLocation.h"
 #include "types/RefrInteraction.h"
 #include <xmmintrin.h>
 #include <float.h>
@@ -10,7 +11,7 @@
 #include "field_vcall_array_lock_bit_helpers.h"
 #include "types/MiddleHighProcessData.h"
 #include "types/TES.h"
-#include "types/Struct_1401d3420.h"
+#include "types/TESFileArray.h"
 #include "types/TESObjectCELL.h"
 #include "types/NiLight.h"
 #include "types/BSLight.h"
@@ -36,7 +37,6 @@
 #include "types/BGSTerrainManager.h"
 #include "types/TESWorldSpace.h"
 #include "types/NiRefObject.h"
-#include "types/Struct_1401bb0c0.h"
 #include "types/BSHandleRefObject.h"
 #include <stddef.h>
 #include "types/AIProcess.h"
@@ -44,7 +44,7 @@
 #include <math.h>
 #include "types/IPostAnimationChannelUpdateFunctor.h"
 #include "types/BSTEventSource.h"
-#include "types/Struct_140547a50.h"
+#include "types/_nested.h"
 #include "types/TESBoundObject.h"
 #include "types/TESObjectARMO.h"
 #include "types/InventoryEntryData.h"
@@ -54,7 +54,7 @@
 #include "types/bhkCollisionFilter.h"
 #include "types/CombatController.h"
 #include "types/TESCombatStyle.h"
-#include "types/Struct_140563540.h"
+#include "types/CombatBlackboard.h"
 #include "global_names.h"  // global names
 #include "types/CombatUtilities.h"
 #include "types/MiddleHighUtil.h"
@@ -307,7 +307,7 @@ static_assert(sizeof(Struct_140762fb0_resultBits) == 0x28, "Struct_140762fb0_res
 }
 extern "C" void Actor_Dismount_5db50(void* a, int b);  // 14075db50
 extern "C" void PlayerCharacter_MoveDragonPatrolMarker(int p1);  // 140762950
-extern "C" void SendHUDMessage_ShowHUDMessage(const char* text, Struct_1401bb0c0* ctx, bool dedupe);  // 140991a30
+extern "C" void SendHUDMessage_ShowHUDMessage(const char* text, const char* ctx, bool dedupe);  // 140991a30
 extern "C" float DAT_143244a88;
 extern "C" char DAT_1420b7160;
 extern "C" const char* DAT_1420af548;
@@ -752,7 +752,7 @@ struct Struct_1408f3030_entry {
 };
 static_assert(sizeof(Struct_1408f3030_entry) == 0x18, "Struct_1408f3030_entry layout");
 }
-extern "C" float BSTCRC32Map_GetFloat(Struct_140563540* obj, void* key);  // 1405642e0
+extern "C" float BSTCRC32Map_GetFloat(CombatBlackboard* obj, void* key);  // 1405642e0
 extern "C" float CombatUtilities_CalculateAttackRange(Actor* actor /* src: GUESS (medium) */, char* flag /* src: GUESS (low) */);  // 14086b240
 extern "C" bool CombatUtilities_IsActorUsingUnarmed(Actor* self);  // 140868da0
 extern "C" char DAT_1420b9d48[];
@@ -781,14 +781,6 @@ struct Struct_140688470_a1_2 {
     unsigned char actorValueOwner[0x8];  // B8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140688470_a1_2) == 0xC0, "Struct_140688470_a1_2 layout");
-}
-namespace {
-// Struct_140688470_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140688470_a1 {
-    unsigned char _pad_0[0x40];
-    char* actorBase;  // 40  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140688470_a1) == 0x48, "Struct_140688470_a1 layout");
 }
 namespace {
 // Struct_140688470_DAT_143230778: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -1450,7 +1442,7 @@ char Actor::SetProcessValue(unsigned* valueRef /* src: GUESS (low) */, char with
 // DAT_141b58020 (ctor sub_140eb0f90, atexit dtor_14173dc40), copied to a stack temp (sub_140eb1040 / dtor sub_140eb1100),
 // and used for the two-stage test sub_1407db1c0(a, b, &tmp) && sub_1405477a0(a, &tmp, c). Uses retail's own object and
 // guard (a private function-local static would split it from other code that reads DAT_14219e540).
-bool Actor::CanSendInteractionStopEvent(void* actionTarget__p, Struct_140547a50* dispatchArg /* src: GUESS (low) */) {
+bool Actor::CanSendInteractionStopEvent(void* actionTarget__p, clib::BSScrapArray<void>* dispatchArg /* src: GUESS (low) */) {
     SKD_FN(1407d9cd0);
     Opaque_1407d9cd0_actionTarget* actionTarget /* src: GUESS (low) */ = (Opaque_1407d9cd0_actionTarget*)actionTarget__p;
     if (PathFollowerStatePlayIdle_LoadGame_guard > _Init_thread_epoch) {
@@ -1882,7 +1874,7 @@ char Actor::UpdateCombatController(Actor* ctx /* src: GUESS (low) */) {
     CombatController* combat = this->combatController;  // src: GUESS (medium) (combat controller, passed as obj to callee)
     unsigned char buf[32];  // src: GUESS (low) (scratch output buffer)
     unsigned* result = ctx->GetWorldLocation(buf);  // src: GUESS (medium) (returned pointer)
-    return combat->CheckMovement((Struct_1408c78c0*)result, 0.0f);
+    return combat->CheckMovement((CombatSearchLocation*)result, 0.0f);
 }
 
 // sub_1408ae7d0  name: ShouldAttackerTakeOff  // src: LE_MAP (?ShouldAttackerTakeOff@@YA_NPAVActor@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
@@ -1924,20 +1916,20 @@ float Actor::GetCombatControllerValue_1408f2d80() {
     CombatController* controller = this->combatController;  // src: GUESS (medium)
     float value;  // src: GUESS (medium)
     if (controller) {
-        Struct_140563540* table = controller->blackboard;  // src: GUESS (medium)
+        CombatBlackboard* table = controller->blackboard;  // src: GUESS (medium)
         OutPair slot;  // src: GUESS (medium)
         slot.zero = 0;
         char* keyAddr = off_1420b9ff0;  // src: GUESS (low)
         BSCRC32_CRC_8Bytes(&slot.hash, (unsigned long long)keyAddr);
-        char* buckets = (char*)table->buckets;  // src: GUESS (low)
+        char* buckets = (char*)table->mapEntries;  // src: GUESS (low)
         Struct_1408f2d80_node* node;  // src: GUESS (low)
-        if (buckets && (node = &((Struct_1408f2d80_node*)buckets)[(slot.hash & (table->capacity - 1))], *(char**)&node->next)) {
+        if (buckets && (node = &((Struct_1408f2d80_node*)buckets)[(slot.hash & (table->mapCapacity - 1))], *(char**)&node->next)) {
             while ((char*)node->key != keyAddr) {
                 node = (Struct_1408f2d80_node*)node->next;
-                if ((char*)node == (char*)table->sentinel)
+                if ((char*)node == (char*)table->mapSentinel)
                     goto L6;
             }
-            value = *(float*)((uintptr_t)table->valueStorage + node->valueOffset);
+            value = *(float*)((uintptr_t)table->stackBuffer + node->valueOffset);
         } else {
         L6:
             value = 0.0f;
@@ -1958,20 +1950,20 @@ void Actor::GetCombatMovementWeights(float* outFloat0 /* src: GUESS (low) */, fl
     *(unsigned*)outFloat0 = 0;
     *(unsigned*)outFloat1 = 0;
     if (combatCtrl) {
-        Struct_140563540* ctrlState = combatCtrl->blackboard;  // src: GUESS (low)
+        CombatBlackboard* ctrlState = combatCtrl->blackboard;  // src: GUESS (low)
         unsigned sentinel = 0;  // src: GUESS (low)
         unsigned hash;  // src: GUESS (low)
         BSCRC32_CRC_8Bytes(&hash, (unsigned long long)g_CombatBlackboardKey_AITimeStamp);
-        char* table = (char*)ctrlState->buckets;  // src: GUESS (low)
+        char* table = (char*)ctrlState->mapEntries;  // src: GUESS (low)
         Struct_1408f3030_entry* entry = 0;  // src: GUESS (low)
         float* valuePtr;  // src: GUESS (low)
-        if (table && (entry = &((Struct_1408f3030_entry*)table)[(hash & (unsigned)(ctrlState->capacity - 1))], *(char**)&entry->next)) {
+        if (table && (entry = &((Struct_1408f3030_entry*)table)[(hash & (unsigned)(ctrlState->mapCapacity - 1))], *(char**)&entry->next)) {
             while (entry->key != (void*)g_CombatBlackboardKey_AITimeStamp) {
                 entry = (Struct_1408f3030_entry*)entry->next;
-                if ((char*)entry == (char*)ctrlState->sentinel)
+                if ((char*)entry == (char*)ctrlState->mapSentinel)
                     goto LABEL_6;
             }
-            valuePtr = (float*)((char*)ctrlState->valueStorage + entry->valueOffset);
+            valuePtr = (float*)((char*)ctrlState->stackBuffer + entry->valueOffset);
         } else {
         LABEL_6:
             valuePtr = (float*)&sentinel;
@@ -2028,14 +2020,14 @@ float Actor::GetCombatScore() {
 // sub_140688470: computes an integer actor-value/level formula (powf + perk entry 0x2E) against the player singleton.
 int64_t Actor::CalculateBribeAmount() {
     SKD_FN(140688470);
-    Struct_140688470_a1* actor = (Struct_140688470_a1*)this;
+    Actor* actor = (Actor*)this;
     typedef float(__fastcall * GetAVFn)(void*, int);
 
     void* avTarget = ((Struct_140688470_a1_2*)actor)->actorValueOwner;
     float mult = (*(GetAVFn*)(*(char**)avTarget + 0x8))(avTarget, 3) * fBribeMoralityMult + 1.0f;
 
     uint16_t playerLvl = TESActorBaseData_func((const Obj1dd3b0*)((char*)(*(PlayerCharacter**)&g_pPlayer)->data.objectReference + 0x30));
-    uint16_t targetLvl = TESActorBaseData_func((const Obj1dd3b0*)(actor->actorBase + 0x30));
+    uint16_t targetLvl = TESActorBaseData_func((const Obj1dd3b0*)((*(char**)&actor->data) + 0x30));
 
     float fPlayerLvl = (float)(int)playerLvl;
     float fTargetLvl = (float)(int)targetLvl * fBribeNPCLevelMult + fPlayerLvl;

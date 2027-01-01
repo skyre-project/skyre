@@ -225,22 +225,18 @@ IOManager* IOManager::Construct() {
 // sub_140fc6830: IOManager-style dtor body; clears vtable, releases optional holder at +0xC0, then tail-calls base cleanup.
 long long IOManager::Destruct() {
     SKD_FN(140fc6830);
-    try {
-        // Vtable is reset first so the rest of the teardown runs as the base type.
-        (*(void**)this) = IOManager_vftable;
-        SynchronizedPriorityQueue* unkE0Obj = this->postProcessQueue;  // src: GUESS (medium) object held at +0xE0 with a virtual dtor
-        if (unkE0Obj)
-            ((PolymorphicObject*)unkE0Obj)->DeletingDtor(1);
-        if (*(void**)&this->resourceDBA) {
-            BSTArrayHeapAllocator_Deallocate((void**)&this->resourceDBA);
-            this->resourceDBA.size = 0;
-        }
-        BSTArrayBase_dtor_e0ca0(&this->resourceDBA.size);
-        BSTArrayHeapAllocator_dtor(&this->resourceDBA);
-        return this->BSTaskManager::Destruct();
-    } catch (...) {
-        throw;
+    // Vtable is reset first so the rest of the teardown runs as the base type.
+    (*(void**)this) = IOManager_vftable;
+    SynchronizedPriorityQueue* unkE0Obj = this->postProcessQueue;  // src: GUESS (medium) object held at +0xE0 with a virtual dtor
+    if (unkE0Obj)
+        ((PolymorphicObject*)unkE0Obj)->DeletingDtor(1);
+    if (*(void**)&this->resourceDBA) {
+        BSTArrayHeapAllocator_Deallocate((void**)&this->resourceDBA);
+        this->resourceDBA.size = 0;
     }
+    BSTArrayBase_dtor_e0ca0(&this->resourceDBA.size);
+    BSTArrayHeapAllocator_dtor(&this->resourceDBA);
+    return this->BSTaskManager::Destruct();
 }
 
 // sub_140fc6b30  name: IOManager::AddTask  // src: LE_MAP (?AddTask@IOManager@@UAE_NPAVBSTask@@@Z, matched by vtable slot 0x11 of IOManager)
@@ -338,27 +334,23 @@ void IOManager::Pause() {
 // sub_140fc71a0: IOManager DoOnPreRunTask Pauser - store flag, invoke Pauser callback on each registered entry
 long long IOManager::DoOnPreRunTask(BSTaskManagerThread* userData /* src: GUESS (low) */) {
     SKD_FN(140fc71a0);
-    try {
-        void* callbackArgs[2];  // src: GUESS (medium)
-        callbackArgs[0] = IOManager_DoOnPreRunTask_2_Pauser_vftable;
-        callbackArgs[1] = userData;
-        unsigned count = this->resourceDBA.size;  // src: GUESS (medium)
-        long long result = count;  // src: GUESS (medium)
-        if (count) {
-            long long** entries = (long long**)(*(void**)&this->resourceDBA);  // src: GUESS (medium)
-            long long** entriesEnd = entries + count;  // src: GUESS (medium)
-            if (entries != entriesEnd) {
-                BSResource_IEntryDB_bPrimaryLoadingThreadActive = 1;  // pause flag raised before dispatching to the entries
-                do {
-                    result = reinterpret_cast<int (*)(void*, void*)>(&BSQueuedResourceCollection_ProcessDeferredJobs)(*entries, callbackArgs);
-                    entries++;
-                } while (entries != entriesEnd);
-            }
+    void* callbackArgs[2];  // src: GUESS (medium)
+    callbackArgs[0] = IOManager_DoOnPreRunTask_2_Pauser_vftable;
+    callbackArgs[1] = userData;
+    unsigned count = this->resourceDBA.size;  // src: GUESS (medium)
+    long long result = count;  // src: GUESS (medium)
+    if (count) {
+        long long** entries = (long long**)(*(void**)&this->resourceDBA);  // src: GUESS (medium)
+        long long** entriesEnd = entries + count;  // src: GUESS (medium)
+        if (entries != entriesEnd) {
+            BSResource_IEntryDB_bPrimaryLoadingThreadActive = 1;  // pause flag raised before dispatching to the entries
+            do {
+                result = reinterpret_cast<int (*)(void*, void*)>(&BSQueuedResourceCollection_ProcessDeferredJobs)(*entries, callbackArgs);
+                entries++;
+            } while (entries != entriesEnd);
         }
-        return result;
-    } catch (...) {
-        throw;
     }
+    return result;
 }
 
 // sub_140fc7220  name: IOManager::DoOnPaused  // src: LE_MAP (?DoOnPaused@IOManager@@EAEXPAVBSTaskThread@@@Z, matched by vtable slot 0x16 of IOManager)

@@ -17,24 +17,20 @@ extern "C" void* BSResource_WaitForStreamReady(void* self, bool flag);
 long long BGSBtoDB__DBTraits__ArgsType::ArgsType(long long owner /* src: GUESS (medium) */, short x /* src: GUESS (low) */, short y /* src: GUESS (low) */) {
     SKD_FN(1405046c0);
     BGSBtoDB__DBTraits__ArgsType* record /* src: GUESS (medium) */ = this;
-    try {
-        record->node = owner;
-        record->cellX = x;
-        record->cellY = y;
-        record->diffuse = 0;
-        record->normal = 0;
-        TESForm* nameSource = *(TESForm**)(*(char**)owner + 0x8);  // src: GUESS (medium)
-        // scratch buffer that holds each generated name before it is interned
-        char nameBuf[0x110];  // src: GUESS (medium)
-        long long firstKey = (long long)nameSource->GetFormEditorID();  // src: GUESS (low)
-        BuildTerrainObjectsDDSPath(nameBuf, 0x104, (const char*)firstKey);
-        BSTextureDB_Request(nameBuf, &record->diffuse, true, 0, 3, 0, 0);
-        long long secondKey = (long long)nameSource->GetFormEditorID();  // src: GUESS (low)
-        BuildTerrainNormalMapPath(nameBuf, 0x104, (const char*)secondKey);
-        BSTextureDB_Request(nameBuf, &record->normal, true, 0, 3, 0, 0);
-    } catch (...) {
-        throw;
-    }
+    record->node = owner;
+    record->cellX = x;
+    record->cellY = y;
+    record->diffuse = 0;
+    record->normal = 0;
+    TESForm* nameSource = *(TESForm**)(*(char**)owner + 0x8);  // src: GUESS (medium)
+    // scratch buffer that holds each generated name before it is interned
+    char nameBuf[0x110];  // src: GUESS (medium)
+    long long firstKey = (long long)nameSource->GetFormEditorID();  // src: GUESS (low)
+    BuildTerrainObjectsDDSPath(nameBuf, 0x104, (const char*)firstKey);
+    BSTextureDB_Request(nameBuf, &record->diffuse, true, 0, 3, 0, 0);
+    long long secondKey = (long long)nameSource->GetFormEditorID();  // src: GUESS (low)
+    BuildTerrainNormalMapPath(nameBuf, 0x104, (const char*)secondKey);
+    BSTextureDB_Request(nameBuf, &record->normal, true, 0, 3, 0, 0);
     return (long long)record;
 }
 

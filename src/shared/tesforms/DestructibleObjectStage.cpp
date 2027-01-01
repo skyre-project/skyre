@@ -26,16 +26,12 @@ extern "C" long long BSFixedString_length(void* self);
 void DestructibleObjectStage::CreateReplacementModel() {
     SKD_FN(1401d2410);
     DestructibleObjectStage* self = this;
-    try {
-        // Slot at +0x20 is created on first use only.
-        if (!self->replacementModel) {
-            TESModelTextureSwap* obj = (TESModelTextureSwap*)MemoryManager::Instance().Allocate(0x38, 0, false);  // src: GUESS (medium)
-            if (obj)
-                obj = BGSModelMaterialSwap_ctor(obj);
-            self->replacementModel = obj;
-        }
-    } catch (...) {
-        throw;
+    // Slot at +0x20 is created on first use only.
+    if (!self->replacementModel) {
+        TESModelTextureSwap* obj = (TESModelTextureSwap*)MemoryManager::Instance().Allocate(0x38, 0, false);  // src: GUESS (medium)
+        if (obj)
+            obj = BGSModelMaterialSwap_ctor(obj);
+        self->replacementModel = obj;
     }
 }
 

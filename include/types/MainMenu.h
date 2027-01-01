@@ -49,7 +49,8 @@ struct MainMenu : public IMenu, public BSTEventSinkT<BSSystemEvent>, public BSTE
     // flat union member was: const MainMenu_vtbl* vtbl;                    // classhdr: vtable access
 
     void* __vftable_GFxFunctionHandler_;      // 40
-    unsigned char _pad_48[0x8];
+    unsigned int refCount;                    // 48  src: GUESS (medium)
+    unsigned char _pad_4C[0x4];
     clib::BSScaleformExternalTexture gamerIconTexture; // 50  BSScaleformExternalTexture
     uint32_t dlcLoadState;                    // 68  std::uint32_t  // src: GUESS (confidence: medium) (Set to 2 after DoneLoadingDLC is sent; 1 makes the menu ignore a message)
     uint8_t unk6C;                            // 6C  std::uint8_t
@@ -65,7 +66,7 @@ struct MainMenu : public IMenu, public BSTEventSinkT<BSSystemEvent>, public BSTE
     SKD_METHOD MainMenu* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_14095e400
     static SKD_METHOD void DoLoadDLCPlugins();          // sub_140959770
     virtual SKD_METHOD BSEventNotifyControl ProcessEvent(const BSSystemEvent* event_ /* src: GUESS (medium) */, BSTEventSourceT<BSSystemEvent>* a_eventSource) override; // base BSTEventSink<BSSystemEvent> at 30, slot 001  sub_140958340
-    SKD_METHOD long long Call(Struct_14095b130* params /* src: GUESS (medium) */); // sub_14095b130
+    __declspec(noinline) long long Call(Struct_14095b130* params /* src: GUESS (medium) */); // sub_14095b130
     SKD_METHOD BSEventNotifyControl ProcessEvent_1409585b0(void* query__p); // sub_1409585b0
     static SKD_METHOD void CONTINUE();                  // sub_140958de0
     static SKD_METHOD void DoDeleteSaveUISanityCheck(); // sub_1409598c0

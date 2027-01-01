@@ -304,9 +304,7 @@ struct HandlePair_140874360 {
 CombatBehaviorTree* CombatBehaviorTree::Construct(Opaque_140873f20_name* name /* src: GUESS (medium) */) {
     SKD_FN(140873f20);
     (*(void**)(this)) = vtbl_1419574d8;
-    try {
-        BSFixedString_ctor_b0f90((char**)&this->name, (const char*)name);
-    } catch (...) { throw; }
+    BSFixedString_ctor_b0f90((char**)&this->name, (const char*)name);
     this->root = nullptr;
     if (CombatBehaviorTree_ctor_guard > _Init_thread_epoch) {
         _Init_thread_header(&CombatBehaviorTree_ctor_guard);
@@ -324,9 +322,7 @@ CombatBehaviorTree* CombatBehaviorTree::Construct(Opaque_140873f20_name* name /*
             _Init_thread_footer(&CombatBehaviorTree_ctor_guard);
         }
     }
-    try {
-        BSTHashMap_Find_74540(g_CombatBehaviorTreeManager_func_data, this);
-    } catch (...) { throw; }
+    BSTHashMap_Find_74540(g_CombatBehaviorTreeManager_func_data, this);
     return this;
 }
 

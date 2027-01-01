@@ -67,7 +67,7 @@ extern "C" unsigned long long* std_Tree_std_string_Json_Value_Insert_at(void* se
 // stackFlag (stack byte) is passed on as sub_140a79ef0's 6th argument. sub_140a79ef0's 2nd argument is an OUT iterator
 // slot (retail: a1's home slot / rsp+0x38), not the tree -- passing treeRef there overwrote the tree's head pointer.
 // locals: src: GUESS (confidence: low) (named from their use)
-extern "C" void* sub_140a7a6a0(void** treeRef /* src: GUESS (low) */, Struct_140a7a6a0_a2* out /* src: GUESS (medium) */, bool insertLeft /* src: GUESS (medium) */, void* object /* src: GUESS (low) */, bool stackFlag /* src: GUESS (low) */) {
+extern "C" void* sub_140a7a6a0(void** treeRef /* src: GUESS (low) */, Struct_140a7a6a0_a2* out /* src: GUESS (medium) */, bool insertLeft /* src: GUESS (medium) */, void* object /* src: GUESS (low) */, bool stackFlag /* src: GUESS (low) */) throw(...) {
     void* it;
     char* treeBase = (char*)treeRef;
     Struct_140a7a6a0_v8* headNode = (Struct_140a7a6a0_v8*)*treeRef;
@@ -91,53 +91,49 @@ extern "C" void* sub_140a7a6a0(void** treeRef /* src: GUESS (low) */, Struct_140
         } while (!unk08->isNil);
         treeBase = (char*)treeRef;
     }
-    try {
-        Struct_140a7a6a0_v14* unk10 = (Struct_140a7a6a0_v14*)parentNode;
-        Struct_140a7a6a0_v15* copy = (Struct_140a7a6a0_v15*)parentNode;
-        if (goLeft) {
-            if ((char*)parentNode == (char*)headNode->leftmost) {
-                out->iterator = *std_Tree_std_string_Json_Value_Insert_at(treeBase, &it, true, parentNode, object, stackFlag);
-                out->isInserted = 1;
-                return out;
-            }
-            if (parentNode->isNil) {
-                unk10 = (Struct_140a7a6a0_v14*)parentNode->right;
-            } else {
-                if (*((char*)((Struct_140a7a6a0_unk00*)parentNode->left)->isNil)) {
-                    Struct_140a7a6a0* rightChild = (Struct_140a7a6a0*)parentNode->unk08;
-                    if (!rightChild->isNil) {
-                        char* insertNode = (char*)parentNode;
-                        do {
-                            copy = (Struct_140a7a6a0_v15*)insertNode;
-                            if (insertNode != (char*)rightChild->left) break;
-                            unk10 = (Struct_140a7a6a0_v14*)rightChild;
-                            rightChild = (Struct_140a7a6a0*)rightChild->unk08;
-                            insertNode = (char*)unk10;
-                            copy = (Struct_140a7a6a0_v15*)unk10;
-                        } while (!rightChild->isNil);
-                    }
-                    if (!*(char*)&unk10->isNil) {
-                        unk10 = (Struct_140a7a6a0_v14*)rightChild;
-                        copy = (Struct_140a7a6a0_v15*)rightChild;
-                    }
-                    goto LABEL_25;
-                }
-                unk10 = (Struct_140a7a6a0_v14*)parentNode->left;
-                for (Struct_140a7a6a0* i = (Struct_140a7a6a0*)((Struct_140a7a6a0_unk00*)parentNode->left)->right; !i->isNil; i = (Struct_140a7a6a0*)i->right)
-                    unk10 = (Struct_140a7a6a0_v14*)i;
-            }
-            copy = (Struct_140a7a6a0_v15*)unk10;
-        }
-    LABEL_25:
-        if (std_string_compare_10870(&copy->key, object) >= 0) {
-            out->iterator = (unsigned long long)unk10;
-            out->isInserted = 0;
-        } else {
-            out->iterator = *std_Tree_std_string_Json_Value_Insert_at(treeBase, &it, goLeft, parentNode, object, stackFlag);
+    Struct_140a7a6a0_v14* unk10 = (Struct_140a7a6a0_v14*)parentNode;
+    Struct_140a7a6a0_v15* copy = (Struct_140a7a6a0_v15*)parentNode;
+    if (goLeft) {
+        if ((char*)parentNode == (char*)headNode->leftmost) {
+            out->iterator = *std_Tree_std_string_Json_Value_Insert_at(treeBase, &it, true, parentNode, object, stackFlag);
             out->isInserted = 1;
+            return out;
         }
-        return out;
-    } catch (...) {
-        throw;
+        if (parentNode->isNil) {
+            unk10 = (Struct_140a7a6a0_v14*)parentNode->right;
+        } else {
+            if (*((char*)((Struct_140a7a6a0_unk00*)parentNode->left)->isNil)) {
+                Struct_140a7a6a0* rightChild = (Struct_140a7a6a0*)parentNode->unk08;
+                if (!rightChild->isNil) {
+                    char* insertNode = (char*)parentNode;
+                    do {
+                        copy = (Struct_140a7a6a0_v15*)insertNode;
+                        if (insertNode != (char*)rightChild->left) break;
+                        unk10 = (Struct_140a7a6a0_v14*)rightChild;
+                        rightChild = (Struct_140a7a6a0*)rightChild->unk08;
+                        insertNode = (char*)unk10;
+                        copy = (Struct_140a7a6a0_v15*)unk10;
+                    } while (!rightChild->isNil);
+                }
+                if (!*(char*)&unk10->isNil) {
+                    unk10 = (Struct_140a7a6a0_v14*)rightChild;
+                    copy = (Struct_140a7a6a0_v15*)rightChild;
+                }
+                goto LABEL_25;
+            }
+            unk10 = (Struct_140a7a6a0_v14*)parentNode->left;
+            for (Struct_140a7a6a0* i = (Struct_140a7a6a0*)((Struct_140a7a6a0_unk00*)parentNode->left)->right; !i->isNil; i = (Struct_140a7a6a0*)i->right)
+                unk10 = (Struct_140a7a6a0_v14*)i;
+        }
+        copy = (Struct_140a7a6a0_v15*)unk10;
     }
+    LABEL_25:
+    if (std_string_compare_10870(&copy->key, object) >= 0) {
+        out->iterator = (unsigned long long)unk10;
+        out->isInserted = 0;
+    } else {
+        out->iterator = *std_Tree_std_string_Json_Value_Insert_at(treeBase, &it, goLeft, parentNode, object, stackFlag);
+        out->isInserted = 1;
+    }
+    return out;
 }

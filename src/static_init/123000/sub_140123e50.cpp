@@ -26,11 +26,7 @@ static inline void msvc_free_block(char* p, size_t n) {
     operator_delete_sized(q, n);
 }
 
-extern "C" void RefCountImpl_Release(void* p);  // 140cf3250
-extern "C" void sub_140123e50(void** p) {
-    try {
-        if (*p) RefCountImpl_Release(*p);
-    } catch (...) {
-        throw;
-    }
+extern "C" void RefCountImpl_Release(void* p) throw(...);  // 140cf3250
+extern "C" void sub_140123e50(void** p) noexcept {
+    if (*p) RefCountImpl_Release(*p);
 }

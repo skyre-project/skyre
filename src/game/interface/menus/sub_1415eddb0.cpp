@@ -47,44 +47,40 @@ extern "C" char* DAT_14369acb8;
 extern "C" char DAT_141b5aec8[];
 extern "C" char DAT_141b5c670[];
 
-extern "C" long long* sub_1415eddb0(UI_DialogDownloadCC* ctx /* src: GUESS (medium) */, char* unusedA2 /* src: GUESS (low) */, Struct_1415eddb0_srcPtr* srcPtr /* src: GUESS (medium) */) {
-    try {
-        __m128i initParams = _mm_load_si128((__m128i*)kVec4_1220_680_2620_1480);  // src: GUESS (medium)
-        long long* ret = (long long*)srcPtr->unk00;  // src: GUESS (medium)
-        long long paramVal = *(long long*)srcPtr->unk00;  // src: GUESS (medium)
-        if (g_UI_DialogDownloadCC_pUI_DialogDownloadCC == 0) {
-            // First call: run the one-time init, then allocate and construct the singleton.
-            UI_DialogDownloadCC* alloc = (UI_DialogDownloadCC*)MemoryManager::Instance().Allocate(0xD8, 0, false);  // src: GUESS (medium)
-            UI_DialogDownloadCC* obj = alloc;  // src: GUESS (medium)
-            long long listEntry = (long long)alloc;  // src: GUESS (medium)
-            if (alloc) {
-                alloc->UI_Dialog::Construct();
-                *(void**)obj = UI_DialogDownloadCC_vftable;
-                obj->textWidget = 0;
-                obj->imageWidget = 0;
-                obj->unkB8 = 0;
-                BSTArrayHeapAllocator_ctor(&obj->downloads);
-                BSTArrayBase_ctor(&obj->downloads.size);
-                obj->unk50 = 7;
-                obj->unkA0 = 0;
-            } else {
-                obj = 0;
-            }
-            g_UI_DialogDownloadCC_pUI_DialogDownloadCC = (long long)obj;
-            ret = (long long*)UI_DialogDownloadCC_CreateChildWidgets((char*)ctx, &initParams, paramVal);  // src: GUESS (low)
-            listEntry = g_UI_DialogDownloadCC_pUI_DialogDownloadCC;
-            // Register the singleton in the list at DAT_14369acb8+0x90; grow it if the end pointer is full.
-            Struct_1415eddb0_list* list = (Struct_1415eddb0_list*)(g_MemoryManager_Shutdown_bb9b0_pGlobalMgr + 0x90);  // src: GUESS (medium)
-            char* listEnd = ((Struct_1415eddb0_DAT_14369acb8*)g_MemoryManager_Shutdown_bb9b0_pGlobalMgr)->dialogsEnd;  // src: GUESS (medium)
-            if (((Struct_1415eddb0_DAT_14369acb8*)g_MemoryManager_Shutdown_bb9b0_pGlobalMgr)->dialogsCapacityEnd == listEnd) {
-                return (long long*)std_vector_EmplaceReallocate_2f9c0(list, listEnd, &listEntry);
-            } else {
-                *(long long*)listEnd = g_UI_DialogDownloadCC_pUI_DialogDownloadCC;
-                list->last += 8;
-            }
+extern "C" long long* sub_1415eddb0(UI_DialogDownloadCC* ctx /* src: GUESS (medium) */, char* unusedA2 /* src: GUESS (low) */, Struct_1415eddb0_srcPtr* srcPtr /* src: GUESS (medium) */) throw(...) {
+    __m128i initParams = _mm_load_si128((__m128i*)kVec4_1220_680_2620_1480);  // src: GUESS (medium)
+    long long* ret = (long long*)srcPtr->unk00;  // src: GUESS (medium)
+    long long paramVal = *(long long*)srcPtr->unk00;  // src: GUESS (medium)
+    if (g_UI_DialogDownloadCC_pUI_DialogDownloadCC == 0) {
+        // First call: run the one-time init, then allocate and construct the singleton.
+        UI_DialogDownloadCC* alloc = (UI_DialogDownloadCC*)MemoryManager::Instance().Allocate(0xD8, 0, false);  // src: GUESS (medium)
+        UI_DialogDownloadCC* obj = alloc;  // src: GUESS (medium)
+        long long listEntry = (long long)alloc;  // src: GUESS (medium)
+        if (alloc) {
+            alloc->UI_Dialog::Construct();
+            *(void**)obj = UI_DialogDownloadCC_vftable;
+            obj->textWidget = 0;
+            obj->imageWidget = 0;
+            obj->unkB8 = 0;
+            BSTArrayHeapAllocator_ctor(&obj->downloads);
+            BSTArrayBase_ctor(&obj->downloads.size);
+            obj->unk50 = 7;
+            obj->unkA0 = 0;
+        } else {
+            obj = 0;
         }
-        return ret;  // src: GUESS (low)
-    } catch (...) {
-        throw;
+        g_UI_DialogDownloadCC_pUI_DialogDownloadCC = (long long)obj;
+        ret = (long long*)UI_DialogDownloadCC_CreateChildWidgets((char*)ctx, &initParams, paramVal);  // src: GUESS (low)
+        listEntry = g_UI_DialogDownloadCC_pUI_DialogDownloadCC;
+        // Register the singleton in the list at DAT_14369acb8+0x90; grow it if the end pointer is full.
+        Struct_1415eddb0_list* list = (Struct_1415eddb0_list*)(g_MemoryManager_Shutdown_bb9b0_pGlobalMgr + 0x90);  // src: GUESS (medium)
+        char* listEnd = ((Struct_1415eddb0_DAT_14369acb8*)g_MemoryManager_Shutdown_bb9b0_pGlobalMgr)->dialogsEnd;  // src: GUESS (medium)
+        if (((Struct_1415eddb0_DAT_14369acb8*)g_MemoryManager_Shutdown_bb9b0_pGlobalMgr)->dialogsCapacityEnd == listEnd) {
+            return (long long*)std_vector_EmplaceReallocate_2f9c0(list, listEnd, &listEntry);
+        } else {
+            *(long long*)listEnd = g_UI_DialogDownloadCC_pUI_DialogDownloadCC;
+            list->last += 8;
+        }
     }
+    return ret;  // src: GUESS (low)
 }

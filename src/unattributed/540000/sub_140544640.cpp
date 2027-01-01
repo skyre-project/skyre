@@ -20,28 +20,24 @@ extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 
-extern "C" long long sub_140544640(clib::BSTArray<void>* array /* src: GUESS (high) */) {
+extern "C" long long sub_140544640(clib::BSTArray<void>* array /* src: GUESS (high) */) throw(...) {
     unsigned int* count = (unsigned int*)((Struct_140544640_array*)array)->count;  // src: GUESS (high) element count at +0x10
-    try {
-        char* element = (char*)array->data;  // src: GUESS (high) first element of buffer
-        if (element) {
-            if (*count) {
-                unsigned int remaining = *count;  // src: GUESS (high) loop counter
-                do {
-                    sub_1405446e0(element + 0x70);
-                    sub_140544a10(element + 0x30);
-                    ReleaseElementArray(element + 0x18);
-                    BSTSmallArray_Clear_44820(element);
-                    element += 0x88;
-                    --remaining;
-                } while (remaining);
-            }
-            BSTArrayHeapAllocator_Deallocate(array);
-            *count = 0;
+    char* element = (char*)array->data;  // src: GUESS (high) first element of buffer
+    if (element) {
+        if (*count) {
+            unsigned int remaining = *count;  // src: GUESS (high) loop counter
+            do {
+                sub_1405446e0(element + 0x70);
+                sub_140544a10(element + 0x30);
+                ReleaseElementArray(element + 0x18);
+                BSTSmallArray_Clear_44820(element);
+                element += 0x88;
+                --remaining;
+            } while (remaining);
         }
-        BSTArrayBase_dtor_e0ca0(count);
-        return ((long long (*)(void*))&BSTArrayHeapAllocator_dtor)(array);
-    } catch (...) {
-        throw;
+        BSTArrayHeapAllocator_Deallocate(array);
+        *count = 0;
     }
+    BSTArrayBase_dtor_e0ca0(count);
+    return ((long long (*)(void*))&BSTArrayHeapAllocator_dtor)(array);
 }

@@ -1,18 +1,10 @@
-// name: ConcreteDelayFunctorFactory_SetMotionTypeFunctor_Init  // src: GUESS (confidence: medium) (registers DAT_1420bcca0 in handler table at idx 8; callee installs SetMotionTypeFunctor factory vtable; atexit)
-// sub_1400c8e90 -- static-initializer thunk: one-shot init helper call(s) on a global, then register the
-// global's atexit destructor. -2 EH frame modelled as try/catch(...){throw;} (small leaf thunk).
-#include <stdlib.h>
-#include "global_names.h"
+// name: SkyrimScript::ConcreteDelayFunctorFactory<SetMotionTypeFunctor, 8>::StaticInit  // src: EXE (the object it constructs is the static one of SkyrimScript::ConcreteDelayFunctorFactory<SetMotionTypeFunctor, 8>, by its RTTI)
+#include "delay_functor_factory.h"
 
-extern "C" void SkyrimScript_DelayFunctorFactory_RegisterFactory(unsigned int n, void* desc);  // 1409b2970
-extern "C" void dtor_1417af950(void);
-extern "C" char DAT_1420bcca0[];
+extern "C" char DAT_1419a8f30[];
+extern "C" delay_functor_factory::Factory<8, SkyrimScript_ConcreteDelayFunctorFactory_SkyrimScript_SetMotionTypeFunctor_8_vftable> DAT_1420bcca0;
+extern "C" void SkyrimScript_ConcreteDelayFunctorFactory_dtor_af950();  // 1417af950
 
-extern "C" void sub_1400c8e90(void) {
-  try {
-    SkyrimScript_DelayFunctorFactory_RegisterFactory(0x8, g_SkyrimScript_ConcreteDelayFunctorFactory_SkyrimScript_SetMotionTypeFunctor_8);
-  } catch (...) {
-    throw;
-  }
-  atexit(dtor_1417af950);
+extern "C" void sub_1400c8e90() {
+    g_SkyrimScript_ConcreteDelayFunctorFactory_SkyrimScript_SetMotionTypeFunctor_8.ConstructStatic(SkyrimScript_ConcreteDelayFunctorFactory_dtor_af950);
 }

@@ -9,7 +9,7 @@
 #include "types/Struct_140d17480.h"
 #include "types/GASObject.h"
 #include "types/GFxValueSlot.h"
-#include "types/GVClass_141a2c670.h"
+#include "types/GASArrayObject.h"
 #include "types/GVClass_141a288b0.h"
 #include <string.h>
 
@@ -314,7 +314,7 @@ extern "C" GASObject* GASObject_ctor_10ed0(char* self, void* a2);  // 140d10ed0
 extern "C" void GASFunctionRefBase_SetLocalFrame(char* v, char* ref, char weak);  // 140d17890
 extern "C" char GASValue_SetAsObjectInterface(char* self, char* a2);  // 140d0d810
 extern "C" void GASValue_DropRefs(void* self);  // 140d0cd70
-extern "C" GVClass_141a2c670* GASArrayObject_ctor_6aaf0(char* self, char* environment);  // 140d6aaf0
+extern "C" GASArrayObject* GASArrayObject_ctor_6aaf0(char* self, char* environment);  // 140d6aaf0
 extern "C" void GASArrayObject_Resize(char* self, int newLength);  // 140d6d6a0
 extern "C" void GASArrayObject_SetElement(char* self, int a2, void* src);  // 140d6d860
 extern "C" void GASValue_SetAsObject(char* var, char* obj);  // 140d0d6d0
@@ -556,7 +556,7 @@ extern "C" void sub_140d17b10(long long* callFrame /* src: GUESS (medium) */) {
             GASLocalFrame_SetLocal((char*)callFrame[1], ((Struct_140d17b10_a1_c*)callFrame[1])->globalContext + 0x1F8, &thisIfaceCopy);
             GASValue_dtor(&thisIfaceCopy);
         }
-        GVClass_141a2c670* arrayObject = 0;
+        GASArrayObject* arrayObject = 0;
         unsigned short argumentFlags = ((Struct_140d17b10_a1_b*)callFrame[0])->functionFlags;
         if ((argumentFlags & 4) != 0 || (argumentFlags & 8) == 0) {
             char* arrayMem = ((char* (*)(void*, int, int))VT(contextHeap, 0x50))(contextHeap, 0x98, 0);

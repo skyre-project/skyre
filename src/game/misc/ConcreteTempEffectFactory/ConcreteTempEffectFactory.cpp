@@ -16,6 +16,7 @@
 #include <new>
 #include "global_names.h"  // global names
 #include "new_object.h"
+#include "temp_effect_factory.h"
 
 namespace {
 // Struct_1404b6940_part: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -56,7 +57,6 @@ static_assert(sizeof(Struct_1404b4ae0_effect) == 0x50, "Struct_1404b4ae0_effect 
 }
 extern "C" char DAT_1418d6978[];
 extern "C" NiObject* NiObject_ctor(NiObject* self);  // 140edcbc0
-extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 extern "C" char DAT_1431eca74[];
 extern "C" char DAT_1431ecac0[];
 extern "C" long long DAT_1431ecad8;
@@ -64,7 +64,6 @@ struct TESObjectCELL;
 extern "C" char DAT_1418d6780[];
 extern "C" char DAT_1418d7db0[];
 extern "C" char DAT_1418d7c30[];
-extern "C" void* ITempEffectFactory_UnregisterFactory(unsigned char slot) throw(...);  // 1404a97c0
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" void BSTEventSource_PositionPlayerEvent_RegisterSink(char* self, void* obj);  // 1404b8a50
@@ -192,24 +191,20 @@ extern "C" char DAT_1418fbc68[];
 // BSTempEffect factory: allocate 0x30 bytes from MM, base-construct, set vtable and zero fields.
 BSTempEffect* ConcreteTempEffectFactory::Create() {
     SKD_FN(1404a9100);
-    try {
-        NiObject* memory = (NiObject*)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (medium)
-        BSTempEffect* tempEffect = (BSTempEffect*)memory;  // src: GUESS (medium)
-        if (memory) {
-            NiObject_ctor(memory);  // src: GUESS (low)
-            // vtable pointer lives at offset 0
-            *(void**)tempEffect = BSTempEffect_vftable;
-            *(int*)&tempEffect->lifetime = 0;
-            tempEffect->cell = 0;
-            *(int*)&tempEffect->age = 0;
-            tempEffect->initialized = 0;
-            tempEffect->effectID = 0;
-            return tempEffect;  // src: GUESS (low)
-        }
-        return (BSTempEffect*)(memory);  // src: GUESS (low)
-    } catch (...) {
-        throw;
+    NiObject* memory = (NiObject*)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (medium)
+    BSTempEffect* tempEffect = (BSTempEffect*)memory;  // src: GUESS (medium)
+    if (memory) {
+        NiObject_ctor(memory);  // src: GUESS (low)
+        // vtable pointer lives at offset 0
+        *(void**)tempEffect = BSTempEffect_vftable;
+        *(int*)&tempEffect->lifetime = 0;
+        tempEffect->cell = 0;
+        *(int*)&tempEffect->age = 0;
+        tempEffect->initialized = 0;
+        tempEffect->effectID = 0;
+        return tempEffect;  // src: GUESS (low)
     }
+    return (BSTempEffect*)(memory);  // src: GUESS (low)
 }
 
 MADE_BY(NiObject, 0x30, 140edcbc0);
@@ -282,21 +277,17 @@ void* ConcreteTempEffectFactory::CreateEffect() {
 // Allocates and initializes a BSTempEffectSPG (0x50 bytes); returns it or null.
 BSTempEffect* ConcreteTempEffectFactory::Create_BSTempEffectSPG() {
     SKD_FN(1404b4ae0);
-    try {
-        BSTempEffect* effect = (BSTempEffect*)MemoryManager::Instance().Allocate(0x50, 0, false);  // src: GUESS (medium)
-        if (effect) {
-            effect->Construct_1404a9860(0, 0.0f);  // src: GUESS (low)
-            (*(void**)effect) = BSTempEffectSPG_vftable;
-            ((Struct_1404b4ae0_effect*)effect)->data = 0;
-            ((Struct_1404b4ae0_effect*)effect)->unk38 = 0;
-            ((Struct_1404b4ae0_effect*)effect)->totalFadeTime = 0;
-            ((Struct_1404b4ae0_effect*)effect)->fadeIn = 0;
-            return effect;  // src: GUESS (low)
-        }
+    BSTempEffect* effect = (BSTempEffect*)MemoryManager::Instance().Allocate(0x50, 0, false);  // src: GUESS (medium)
+    if (effect) {
+        effect->Construct_1404a9860(0, 0.0f);  // src: GUESS (low)
+        (*(void**)effect) = BSTempEffectSPG_vftable;
+        ((Struct_1404b4ae0_effect*)effect)->data = 0;
+        ((Struct_1404b4ae0_effect*)effect)->unk38 = 0;
+        ((Struct_1404b4ae0_effect*)effect)->totalFadeTime = 0;
+        ((Struct_1404b4ae0_effect*)effect)->fadeIn = 0;
         return effect;  // src: GUESS (low)
-    } catch (...) {
-        throw;
     }
+    return effect;  // src: GUESS (low)
 }
 
 namespace {
@@ -456,39 +447,31 @@ ConcreteTempEffectFactory* ConcreteTempEffectFactory::DeletingDtor_ModelReferenc
 // sub_1405daee0: lazily allocate and construct a 0x48-byte ReferenceEffect (returns null on failure)
 ReferenceEffect* ConcreteTempEffectFactory::Create_ReferenceEffect() {
     SKD_FN(1405daee0);
-    try {
-        ReferenceEffect* effect = (ReferenceEffect*)MemoryManager::Instance().Allocate(0x48, 0, false);  // src: GUESS (medium)
-        if (effect) {
-            effect->Construct_1404a9860(nullptr, 0.0f);  // src: GUESS (low)
-            // overwrite vtable after base construction, then clear trailing fields
-            (*(void**)effect) = ReferenceEffect_vftable;
-            effect->controller = nullptr;  // src: GUESS (low)
-            *(void**)&effect->target = nullptr;  // src: GUESS (low) [retyped member ReferenceEffect: GUESS (confidence: medium), read off the code]
-            *(unsigned short*)&effect->finished = 0;  // src: GUESS (low)
-            *(unsigned int*)&effect->lifetime = 0x7F7FFFFF;  // FLT_MAX bits stored into lifetime slot
-            return effect;  // src: GUESS (low)
-        }
+    ReferenceEffect* effect = (ReferenceEffect*)MemoryManager::Instance().Allocate(0x48, 0, false);  // src: GUESS (medium)
+    if (effect) {
+        effect->Construct_1404a9860(nullptr, 0.0f);  // src: GUESS (low)
+        // overwrite vtable after base construction, then clear trailing fields
+        (*(void**)effect) = ReferenceEffect_vftable;
+        effect->controller = nullptr;  // src: GUESS (low)
+        *(void**)&effect->target = nullptr;  // src: GUESS (low) [retyped member ReferenceEffect: GUESS (confidence: medium), read off the code]
+        *(unsigned short*)&effect->finished = 0;  // src: GUESS (low)
+        *(unsigned int*)&effect->lifetime = 0x7F7FFFFF;  // FLT_MAX bits stored into lifetime slot
         return effect;  // src: GUESS (low)
-    } catch (...) {
-        throw;
     }
+    return effect;  // src: GUESS (low)
 }
 
 // sub_1405daf70  name: ConcreteTempEffectFactory<ReferenceEffect,8>::`scalar deleting destructor'  // src: LE_MAP (??_G?$ConcreteTempEffectFactory@VReferenceEffect@@$07@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$ConcreteTempEffectFactory@VReferenceEffect@@$07)
 // sub_1405daf70: ConcreteTempEffectFactory<ReferenceEffect,8> dtor; conditional sized delete when flags&1.
 ConcreteTempEffectFactory* ConcreteTempEffectFactory::DeletingDtor_ReferenceEffect(int flags /* src: GUESS (medium) */) {
     SKD_FN(1405daf70);
-    try {
-        // Reset the vtable to the base factory before tearing down the rest.
-        *(void**)this = ConcreteTempEffectFactory_ReferenceEffect_8_vftable;
-        ITempEffectFactory_UnregisterFactory(8);
-        *(void**)this = ITempEffectFactory_vftable;
-        // Bit 0 requests a sized delete of the object (size 8).
-        if (flags & 1)
-            operator_delete_sized(this, 8);
-    } catch (...) {
-        throw;
-    }
+    // Reset the vtable to the base factory before tearing down the rest.
+    *(void**)this = ConcreteTempEffectFactory_ReferenceEffect_8_vftable;
+    ITempEffectFactory_UnregisterFactory(8);
+    *(void**)this = ITempEffectFactory_vftable;
+    // Bit 0 requests a sized delete of the object (size 8).
+    if (flags & 1)
+        operator_delete_sized(this, 8);
     return this;  // src: GUESS (low)
 }
 
@@ -526,17 +509,9 @@ ConcreteTempEffectFactory* ConcreteTempEffectFactory::DeletingDtor_ShaderReferen
 }
 
 // sub_1405e1be0  name: ConcreteTempEffectFactory<ShaderReferenceEffect,10>::~ConcreteTempEffectFactory  // src: EXE (stores the vtables ConcreteTempEffectFactory<ShaderReferenceEffect,10> -> ITempEffectFactory into its object in this order (RTTI))
-// sub_1405e1be0: ConcreteTempEffectFactory<ShaderReferenceEffect,10> ctor (sets vptr, calls base init(10), resets vptr)
-void* ConcreteTempEffectFactory::Destruct_ShaderReferenceEffect() {
+void ConcreteTempEffectFactory::Destruct_ShaderReferenceEffect() {
     SKD_FN(1405e1be0);
-    try {
-        ((void**)this)[0] = ConcreteTempEffectFactory_ShaderReferenceEffect_10_vftable;
-        ITempEffectFactory_UnregisterFactory(10);
-        ((void**)this)[0] = ITempEffectFactory_vftable;
-    } catch (...) {
-        throw;
-    }
-    return ITempEffectFactory_vftable;
+    ((temp_effect_factory::Factory<10, ConcreteTempEffectFactory_ShaderReferenceEffect_10_vftable>*)this)->~Factory();
 }
 
 namespace {
@@ -567,16 +542,7 @@ ConcreteTempEffectFactory* ConcreteTempEffectFactory::DeletingDtor_SummonPlaceme
 }
 
 // sub_1405e51a0  name: ConcreteTempEffectFactory<SummonPlacementEffect,11>::~ConcreteTempEffectFactory  // src: EXE (stores the vtables ConcreteTempEffectFactory<SummonPlacementEffect,11> -> ITempEffectFactory into its object in this order (RTTI))
-// sub_1405e51a0: ConcreteTempEffectFactory<SummonPlacementEffect,11> ctor; sets vptr, calls sub_1404a97c0(11), rebinds to ITempEffectFactory vptr.
-void** ConcreteTempEffectFactory::Destruct_SummonPlacementEffect() {
+void ConcreteTempEffectFactory::Destruct_SummonPlacementEffect() {
     SKD_FN(1405e51a0);
-    // Concrete vptr is installed first, then the ITempEffectFactory vptr once the base init has run.
-    *((void**)this) = ConcreteTempEffectFactory_SummonPlacementEffect_11_vftable;
-    try {
-        ITempEffectFactory_UnregisterFactory(0xB);
-    } catch (...) {
-        throw;
-    }
-    *((void**)this) = ITempEffectFactory_vftable;
-    return (void**)ITempEffectFactory_vftable;
+    ((temp_effect_factory::Factory<11, ConcreteTempEffectFactory_SummonPlacementEffect_11_vftable>*)this)->~Factory();
 }

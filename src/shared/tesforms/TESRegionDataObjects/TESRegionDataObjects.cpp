@@ -82,18 +82,14 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 // sub_140252110  name: TESRegionDataObjects::TESRegionDataObjects  // src: FO4_PDB (??0TESRegionDataObjects@@QEAA@XZ, best candidate within its source file (tools: small pool), confidence: medium: score 8.3, 8.3 above the next one)
 TESRegionDataObjects* TESRegionDataObjects::Construct_140252110() {
     SKD_FN(140252110);
-    try {
-        this->Construct();  // src: GUESS (low)
-        (*(void**)this) = TESRegionDataObjects_vftable;
-        TESRegionObjectList* allocated = (TESRegionObjectList*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium)
-        if (allocated)
-            allocated = (TESRegionObjectList*)TESRegionObjectList_ctor(allocated, true);
-        this->objects = allocated;
-        this->generatedObjects = false;  // clear flag byte at +0x18
-        return this;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    this->Construct();  // src: GUESS (low)
+    (*(void**)this) = TESRegionDataObjects_vftable;
+    TESRegionObjectList* allocated = (TESRegionObjectList*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium)
+    if (allocated)
+        allocated = (TESRegionObjectList*)TESRegionObjectList_ctor(allocated, true);
+    this->objects = allocated;
+    this->generatedObjects = false;  // clear flag byte at +0x18
+    return this;  // src: GUESS (low)
 }
 
 // sub_1402521a0  name: TESRegionDataObjects::TESRegionDataObjects  // src: FO4_PDB (order: between 140251f50 and 1402522c0; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 67, here 82)

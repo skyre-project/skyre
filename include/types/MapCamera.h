@@ -52,7 +52,7 @@ struct MapCamera : public TESCamera {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD MapCamera* Construct(IMapCameraCallbacks* callbacks /* src: GUESS (medium) */);           // sub_1409962b0
     SKD_METHOD void Init();                             // sub_140996390
-    SKD_METHOD void Destruct_1409966a0();                         // sub_1409966a0
+    __declspec(noinline) void Destruct_1409966a0();                         // sub_1409966a0
     SKD_METHOD MapCamera* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140997240
     SKD_METHOD void SetPlayerVisible(bool flag /* src: GUESS (medium) */); // sub_140996b00
     SKD_METHOD float* GetMapPosition(void* outPos__p, unsigned* handle /* src: GUESS (medium) (passed to sub_14017ebe0) */); // sub_140996b90

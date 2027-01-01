@@ -5,7 +5,7 @@
 #include "types/IProcedure.h"
 #include "types/IAIWorldLocation.h"
 #include "types/IBSTCreator.h"
-#include "types/Struct_14044bcd0.h"
+#include "types/BGSPackageDataList.h"
 #include "types/MemoryManager.h"
 #include "types/TESFile.h"
 #include "types/BGSProcedureBase.h"
@@ -14,11 +14,10 @@
 #include <stddef.h>
 #include "skd_ints.h"
 #include "types/IAIWorldLocationHandle.h"
-#include "types/Struct_1404696e0.h"
+#include "types/BGSProcessContext.h"
 #include <string.h>
-#include "types/Struct_140479f20.h"
 #include "types/Struct_1404797c0.h"
-#include "types/Struct_14045c650.h"
+#include "types/BGSProcessParams.h"
 #include "types/Actor.h"
 #include "global_names.h"  // global names
 
@@ -84,7 +83,7 @@ struct PFORData {
 };
 
 }
-extern "C" long long BGSPackageDataList_GetByUID(Struct_14044bcd0* self, char key);
+extern "C" long long BGSPackageDataList_GetByUID(BGSPackageDataList* self, char key);
 extern "C" char BGSPackageDataList_GetUIDForData(long long* owner /* src: GUESS (medium) */, long long ptr /* src: GUESS (medium) */);  // 14044c140
 extern "C" char* sub_14044d790(char* a, char* b, char* c);
 typedef uint64_t u64;
@@ -257,7 +256,7 @@ void BGSProcedureBase::SetParameterListToPointerMode(char* aPackageDataList /* n
         long long* it = (long long*)(*(void**)&this->parameters);  // param array, index bytes before bind  // src: GUESS (high)
         long long* end = it + count;  // src: GUESS (high)
         for (; it != end; ++it)
-            *it = BGSPackageDataList_GetByUID((Struct_14044bcd0*)aPackageDataList, *(unsigned char*)it);
+            *it = BGSPackageDataList_GetByUID((BGSPackageDataList*)aPackageDataList, *(unsigned char*)it);
     } else {
         if (this->parametersPointerMode == 0)
             return;
@@ -291,7 +290,7 @@ bool BGSProcedureBase::Validate(void** arContext /* name src: FO4_PDB */ /* src:
     Struct_14045bf20_records* records = (Struct_14045bf20_records*)*arContext;  // src: GUESS (low) -- record pointer read from *a2
     const unsigned count = this->parameters.size;  // src: GUESS (medium) -- loop bound from unk18
     bool valid = true;  // src: GUESS (medium) -- final success flag
-    Struct_14044bcd0* resolver = (Struct_14044bcd0*)records->resolver;  // src: GUESS (low) -- passed as the first arg of sub_14044bcd0
+    BGSPackageDataList* resolver = (BGSPackageDataList*)records->resolver;  // src: GUESS (low) -- passed as the first arg of sub_14044bcd0
     Validator_14045bf20 local(records);  // src: GUESS (low) -- 0x10-byte validator, built by sub_14044d790
     for (unsigned i = 0; i < count; ++i) {
         if (((bool (*)(void*, unsigned))(*(const BGSProcedureBase_vtbl**)this)->GetParamRequired)(this, i)) {
@@ -389,7 +388,7 @@ BGSProcedureBase* BGSProcedureBase::Construct_14045eaa0() noexcept {
 // sub_14045c070  name: BGSProcedureBase::AllocateLocation  // src: LE_MAP (?AllocateLocation@BGSProcedureBase@@QBEPBVIPackageDataAIWorldLocationHandle@@AAVBGSProcessContext@@IAAPBVIAIWorldLocation@@@Z, matched by call graph: the one unmatched callee of a matched caller)
 // sub_14045c070: release the cached object in *slot via a lazily-built registry, then
 // look up the replacement from the table at a1 and construct/return it.
-long long* BGSProcedureBase::AllocateLocation(Struct_1404696e0* arContext /* name src: FO4_PDB */, unsigned int aiParamIndex /* name src: FO4_PDB */, s64* arpLocation /* name src: FO4_PDB */) {
+long long* BGSProcedureBase::AllocateLocation(BGSProcessContext* arContext /* name src: FO4_PDB */, unsigned int aiParamIndex /* name src: FO4_PDB */, s64* arpLocation /* name src: FO4_PDB */) {
     SKD_FN(14045c070);
     long long cached = *arpLocation;  // src: GUESS (medium)
     if (cached) {
@@ -447,7 +446,7 @@ done:
 char BGSProcedureBase::MountOrDismountHorse(char abMount /* name src: FO4_PDB */) {
     SKD_FN(14045c650);
     Struct_1404797c0* arContext /* name src: FO4_PDB */ = (Struct_1404797c0*)this;
-    Struct_140479f20* obj = arContext->params;  // src: GUESS (medium)
+    BGSProcessParams* obj = arContext->params;  // src: GUESS (medium)
     Actor* actor = (Actor*)(obj->processingActor);  // src: GUESS (medium)
     if (abMount) {
         // flag set: only act when sub_1406acc10 accepts the actor

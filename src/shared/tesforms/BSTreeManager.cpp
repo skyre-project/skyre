@@ -506,21 +506,6 @@ struct Struct_14043eca0_p2 {
 };
 static_assert(sizeof(Struct_14043eca0_p2) == 0xC0, "Struct_14043eca0_p2 layout");
 }
-namespace {
-// Struct_14043eca0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14043eca0_self {
-    unsigned char _pad_0[0x10];
-    unsigned long treeNodeLock;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-    unsigned char objectLock[0x8];           // 18  src: GUESS (medium)
-    unsigned char treeNodes[0x30];          // 20  src: GUESS (medium)
-    void* refObjects;                        // 50  src: GUESS (medium)
-    unsigned char _pad_58[0x8];
-    unsigned int count;  // 60  src: GUESS (low)
-    unsigned char _pad_64[0x4];
-};
-static_assert(sizeof(Struct_14043eca0_self) == 0x68, "Struct_14043eca0_self layout");
-}
 extern "C" char DAT_1433d3cd8[];
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 // 140ce0980
@@ -1028,21 +1013,17 @@ void BSTreeManager::UpdateTreeAnimations(float dt /* src: GUESS (medium) */) {
 long long BSTreeManager::Destruct_14043e460() {
     SKD_FN(14043e460);
     Struct_14043e460* self = (Struct_14043e460*)this;
-    try {
-        BSTreeManager_RemoveAllTrees(self);
-        BSTArray_NiPointer_BSLeafAnimNode_BSTArrayHeapAllocator_dtor(&self->leafAnimNodes);
-        if (self->visibleTrees) {
-            ((void (*)(void* holder))BSTArrayHeapAllocator_Deallocate)(&self->visibleTrees);
-            self->visibleTreeCount = 0;
-        }
-        BSTArrayBase_dtor_e0ca0(&self->visibleTreeCount);
-        BSTArrayHeapAllocator_dtor();
-        BSTArray_NiPointer_BSTreeNode_BSTArrayHeapAllocator_dtor(&self->treeNodes);
-        BSTSingletonSDMBase_QInstancePtr_pinstanceS = 0;
-        return 0;
-    } catch (...) {
-        throw;
+    BSTreeManager_RemoveAllTrees(self);
+    BSTArray_NiPointer_BSLeafAnimNode_BSTArrayHeapAllocator_dtor(&self->leafAnimNodes);
+    if (self->visibleTrees) {
+        ((void (*)(void* holder))BSTArrayHeapAllocator_Deallocate)(&self->visibleTrees);
+        self->visibleTreeCount = 0;
     }
+    BSTArrayBase_dtor_e0ca0(&self->visibleTreeCount);
+    BSTArrayHeapAllocator_dtor();
+    BSTArray_NiPointer_BSTreeNode_BSTArrayHeapAllocator_dtor(&self->treeNodes);
+    BSTSingletonSDMBase_QInstancePtr_pinstanceS = 0;
+    return 0;
 }
 
 // sub_14043eb50  name: BSTreeManager::AddTree  // src: FO4_PDB (?AddTree@BSTreeManager@@QEAAXPEAVBSLeafAnimNode@@@Z, best candidate within its source file (tools: small pool), confidence: low: score 7.6, 6.5 above the next one)
@@ -1092,7 +1073,7 @@ void BSTreeManager::AddTree(BSLeafAnimNode* target /* src: GUESS (medium) */) {
 // sub_14043eca0: removes an object from the manager's primary or secondary array under spinlock
 void BSTreeManager::RemoveTree(NiAVObject* obj) {
     SKD_FN(14043eca0);
-    Struct_14043eca0_self* self = (Struct_14043eca0_self*)this;
+    BSTreeManager* self = (BSTreeManager*)this;
     if (obj && obj->GetRTTI() == BSTreeNode_ms_RTTI) {
         LockGuard1 guard((volatile unsigned long*)&self->treeNodeLock);
         PtrArray* arr = (PtrArray*)&self->treeNodes;
@@ -1123,7 +1104,7 @@ void BSTreeManager::RemoveTree(NiAVObject* obj) {
             uint32_t idx = 0;
             uint32_t count = self->count;
             if (count > 0) {
-                void** base = (void**)self->refObjects;
+                void** base = (void**)(*(void**)&self->trees);
                 NiRefObject* cur;  // src: GUESS (confidence: low) (read off the code: cur -> NiRefObject)
                 while (true) {
                     cur = (NiRefObject*)base[idx];
@@ -1147,7 +1128,7 @@ void BSTreeManager::RemoveTree(NiAVObject* obj) {
                         cur->DeleteThis();
                     }
                     int moveCount = self->count - idx - 1;
-                    BSTArrayBase_MoveItems(&self->count, self->refObjects, idx, idx + 1, moveCount, 8);
+                    BSTArrayBase_MoveItems(&self->count, (*(void**)&self->trees), idx, idx + 1, moveCount, 8);
                     --self->count;
                 }
             }

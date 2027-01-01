@@ -48,7 +48,7 @@ struct AutoRegisterCombatPathingRequestGeneric : public AutoRegisterSmartPtrDeri
     SKD_METHOD unsigned long long* DeletingDtor_CombatPathingGoalPolicyFlankDistant(unsigned int flags /* src: GUESS (low) */); // sub_140893e30
     SKD_METHOD AutoRegisterCombatPathingRequestGeneric* DeletingDtor_CombatPathingGoalPolicyReturnToCombatArea(unsigned int flags /* src: GUESS (medium) */); // sub_1408bdaf0
     SKD_METHOD AutoRegisterCombatPathingRequestGeneric* Construct_140860230(); // sub_140860230
-    SKD_METHOD AutoRegisterCombatPathingRequestGeneric* Construct_CombatPathingGoalPolicyFindCover(); // sub_1408d6380
+    __declspec(noinline) AutoRegisterCombatPathingRequestGeneric* Construct_CombatPathingGoalPolicyFindCover(); // sub_1408d6380
 };
 
 static_assert(sizeof(AutoRegisterCombatPathingRequestGeneric) == 0x40, "AutoRegisterCombatPathingRequestGeneric layout");

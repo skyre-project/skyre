@@ -13,13 +13,9 @@ static_assert(sizeof(Struct_14057fb30_g) == 0x58, "Struct_14057fb30_g layout");
 extern "C" char* DAT_143210df0;
 extern "C" void SetMarketplaceContentInstalled(char* self, int a, int b);  // 1405890b0
 extern "C" void BSPlatform_ContentId_dtor(char* self);  // 14125ad10
-extern "C" void sub_14057fb30(char* contentIdObj /* src: GUESS (medium) */) {
-    try {
-        Struct_14057fb30_g* g = (Struct_14057fb30_g*)g_MarketplaceMenu_ctor_ptr;
-        if (g && g->unk50)
-            SetMarketplaceContentInstalled(contentIdObj, 0, 0);
-    } catch (...) {
-        throw;
-    }
+extern "C" void sub_14057fb30(char* contentIdObj /* src: GUESS (medium) */) throw(...) {
+    Struct_14057fb30_g* g = (Struct_14057fb30_g*)g_MarketplaceMenu_ctor_ptr;
+    if (g && g->unk50)
+        SetMarketplaceContentInstalled(contentIdObj, 0, 0);
     BSPlatform_ContentId_dtor(contentIdObj);
 }

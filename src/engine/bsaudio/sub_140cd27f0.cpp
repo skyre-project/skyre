@@ -26,17 +26,13 @@ static_assert(sizeof(Struct_140cd27f0_self) == 0x20, "Struct_140cd27f0_self layo
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(void* rec);  // 140ce2900
 
-extern "C" void sub_140cd27f0(Struct_140cd27f0_self* self /* src: GUESS (low) */) {
-    try {
-        Struct_140cd27f0_record* record = (Struct_140cd27f0_record*)&self->capacityAndFlags;  // src: GUESS (medium)
-        Opaque_140cd27f0_liveRecord* liveRecord = (Opaque_140cd27f0_liveRecord*)((self->capacityAndFlags >= 0) ? self->entries : (void*)&self->entries);  // src: GUESS (medium)
-        // reset the record only when it is live
-        if (liveRecord) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(record);
-            record->count = 0;
-        }
-        BSTArrayBase_dtor_e0ca0(&record->count);
-    } catch (...) {
-        throw;
+extern "C" void sub_140cd27f0(Struct_140cd27f0_self* self /* src: GUESS (low) */) throw(...) {
+    Struct_140cd27f0_record* record = (Struct_140cd27f0_record*)&self->capacityAndFlags;  // src: GUESS (medium)
+    Opaque_140cd27f0_liveRecord* liveRecord = (Opaque_140cd27f0_liveRecord*)((self->capacityAndFlags >= 0) ? self->entries : (void*)&self->entries);  // src: GUESS (medium)
+    // reset the record only when it is live
+    if (liveRecord) {
+        BSTSmallArrayHeapAllocatorCore_Deallocate(record);
+        record->count = 0;
     }
+    BSTArrayBase_dtor_e0ca0(&record->count);
 }

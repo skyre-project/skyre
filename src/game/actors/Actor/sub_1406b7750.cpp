@@ -16,19 +16,15 @@ static_assert(sizeof(Struct_1406b7750_arr) == 0x14, "Struct_1406b7750_arr layout
 extern "C" unsigned char BSTArrayBase_SetAllocSize(void* minp, void* alloc, unsigned int cur, unsigned int req, int extra);  // 140ce0c10
 extern "C" char DAT_141835d38[];
 
-extern "C" long long sub_1406b7750(Struct_1406b7750_arr* arr /* src: GUESS (medium) */, int count /* src: GUESS (medium) */) {
+extern "C" long long sub_1406b7750(Struct_1406b7750_arr* arr /* src: GUESS (medium) */, int count /* src: GUESS (medium) */) throw(...) {
     unsigned requested = (unsigned)count + arr->count;  // src: GUESS (medium) -- size + n
     unsigned capacity = arr->capacity & 0x7FFFFFFF;  // src: GUESS (medium) -- high bit is a flag, masked off
     if (requested > capacity) {
         void* allocFunctor[4];  // src: GUESS (low) -- 4-slot allocator functor
         allocFunctor[0] = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_8_vftable;
         allocFunctor[1] = arr;
-        try {
-            // Known callee: BSTArray_ResizeCapacity
-            return BSTArrayBase_SetAllocSize(&arr->count, &allocFunctor[0], capacity, requested, 8);
-        } catch (...) {
-            throw;
-        }
+        // Known callee: BSTArray_ResizeCapacity
+        return BSTArrayBase_SetAllocSize(&arr->count, &allocFunctor[0], capacity, requested, 8);
     }
     return 0;
 }

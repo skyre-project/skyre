@@ -11,20 +11,10 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
-struct MemoryManager;
-namespace {
-struct OrderedNode {
-    char d[0x140];
-    void* operator new(size_t n) {
-        return MemoryManager::Instance().Allocate(n, 0, 0);
-    }
-    void operator delete(void*) {}
-    OrderedNode() {}
-};
-}
-extern "C" NiObject* /* src: FO4_PDB */ sub_141570490() {
-    AutoMemContext guard(MC_GB_SYSTEM);
-    BSOrderedNode* node = (BSOrderedNode*)OrderedNode::operator new(sizeof(OrderedNode));  // src: GUESS (medium) raw allocation, later the BSOrderedNode
-    if (node) node = node->Construct_141570530();  // src: GUESS (low)
-    return node;  // src: GUESS (low)
+#include "new_object.h"
+MADE_BY(BSOrderedNode, 0x140, 141570530);
+
+extern "C" NiObject* /* src: FO4_PDB */ sub_141570490() throw(...) {
+    AutoMemContext context(MC_GB_SYSTEM);
+    return (NiObject*)new made::BSOrderedNode;
 }

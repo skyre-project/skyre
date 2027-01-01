@@ -25,7 +25,7 @@
 #include "types/Actor.h"
 #include <intrin.h>
 #include <math.h>
-#include "types/Struct_140195980.h"
+#include "types/ModelLoader.h"
 #include "types/BaseExtraList.h"
 #include "types/TESWorldSpace.h"
 #include "global_names.h"  // global names
@@ -358,7 +358,7 @@ extern "C" void* TESObjectREFR_GetWorldSpace(char* self);  // 1402f3e00
 extern "C" void AIProcess_ClearAll3DUpdateFlags(char* a);  // 140724640
 extern "C" unsigned char TES_IsCellLoaded(long long, TESObjectCELL* obj, unsigned char flag);  // 1401a2200
 extern "C" void TESObjectREFR_TrySet3D(TESObjectREFR* self, void* a, bool b);  // 14017fcd0
-extern "C" void ModelLoader_QueueReference(Struct_140195980* self, TESObjectREFR* ref, unsigned lodLevel, char p4);  // 140195c90
+extern "C" void ModelLoader_QueueReference(ModelLoader* self, TESObjectREFR* ref, unsigned lodLevel, char p4);  // 140195c90
 extern "C" bool Actor_IsTalking(Actor* self);  // 1406754b0
 extern "C" void Actor_ClearPath(Actor* self);  // 1406a61f0
 extern "C" void AIProcess_ReactToCrime(char* self, Actor* witness);  // 140703ca0
@@ -611,7 +611,7 @@ L19f: {
         TESObjectCELL* actorCell = (TESObjectCELL*)(*(char**)&actor->parentCell);
         if (actorCell && TES_IsCellLoaded((long long)g_tes, actorCell, 0)) {
             TESObjectREFR_TrySet3D(actor, 0, false);
-            Struct_140195980* q = (Struct_140195980*)(*(char**)ModelLoader_pInstance);
+            ModelLoader* q = (ModelLoader*)(*(char**)ModelLoader_pInstance);
             int e = g_tes->GetCellPriority(actorCell, 0);
             ModelLoader_QueueReference(q, actor, e, 0);
         }

@@ -2,7 +2,6 @@
 // sub_140a1f570: if sub_140eb1380(a4) != 0, tail-call sub_140991a30(*a4, NULL, true)
 #include "types/_nested.h"
 #include "types/BSScript__Internal__VirtualMachine.h"
-#include "types/Struct_1401bb0c0.h"
 #include "skd_ints.h"
 extern "C" void SendHUDMessage_ShowHUDMessage(const char* text, void* ctx, bool dedupe);  // 140991a30
 extern "C" long long BSFixedString_length(void* self);  // 140eb1380

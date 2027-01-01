@@ -102,7 +102,7 @@ struct NiSkinData : public NiObject {
     SKD_METHOD long long SaveBinary_140f0db80(NiStream* stream); // sub_140f0db80
     SKD_METHOD NiSkinData* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140f0ebc0
     SKD_METHOD void** Destruct_140f0e240();             // sub_140f0e240
-    SKD_METHOD void FreeBoneVertData();                 // sub_140f0e720
+    __declspec(noinline) void FreeBoneVertData();                 // sub_140f0e720
     static SKD_METHOD void* InitRTTI();                 // sub_1400e5540
     static __declspec(noinline) void* Create();                   // sub_140f0dea0
     static SKD_METHOD NiSkinData* Create_140f0eab0();   // sub_140f0eab0

@@ -1,6 +1,6 @@
 // name: MessageBoxMenu::ShowMessage  // src: GUESS (confidence: medium) (constructs a 0x50-byte MessageBoxData, fills text fields, then calls QueueMessage)
 // sub_140606750: init a 0x50-byte object (when a3 != 0), swap in a refcounted block at +0x40, then tail-call sub_140607700(0,0).
-#include "types/Struct_140352f10.h"
+#include "types/UI.h"
 #include "types/downloadConfirmResetCallback.h"
 #include "types/IMessageBoxCallback.h"
 #include "types/MemoryManager.h"
@@ -19,9 +19,9 @@ extern "C" void MainMenu_SendMenuProperties_On_5b110();  // 14095b110
 #include <stdint.h>
 #include "global_names.h"  // global names
 extern "C" unsigned char MessageBoxMenu_QueueMessage(long long self);  // 140962a90
-extern "C" Struct_140352f10* CreationsMenu_OnDownloadsFinished(long long, long long);  // 140607700
+extern "C" void* CreationsMenu_OnDownloadsFinished(long long, long long);  // 140607700
 
-extern "C" Struct_140352f10* sub_140606750(s64 reserved0 /* src: GUESS (low) */, s64 reserved1 /* src: GUESS (low) */, int doInit /* src: GUESS (medium) */) {
+extern "C" void* sub_140606750(s64 reserved0 /* src: GUESS (low) */, s64 reserved1 /* src: GUESS (low) */, int doInit /* src: GUESS (medium) */) {
     MainMenu_SendMenuProperties_On_5b110();
     if (doInit) {
         MessageBoxData* mem = (MessageBoxData*)MemoryManager::Instance().Allocate(0x50, 0, 0);  // src: GUESS (medium)

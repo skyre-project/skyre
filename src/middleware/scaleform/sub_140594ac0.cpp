@@ -25,17 +25,13 @@ struct Slot {
 };
 }
 
-extern "C" void sub_140594ac0(void* a1, Struct_140594ac0_a2* requestRec /* src: GUESS (medium) */) {
-    try {
-        Slot s;
-        s.fn = BSPlatform_BSBethesdaPlatform_SearchDefault;
-        s.v = 0;
-        BNETRequester_StartRequest_f50c0(g_pRequester, 3, &s, *(unsigned int*)requestRec);
-        s.fn = BSPlatform_BSBethesdaPlatform_SearchPlayerContent;
-        s.v = 0;
-        BNETRequester_StartRequest_f50c0(g_pRequester, 3, &s, *(unsigned int*)requestRec);
-    } catch (...) {
-        throw;
-    }
+extern "C" void sub_140594ac0(void* a1, Struct_140594ac0_a2* requestRec /* src: GUESS (medium) */) throw(...) {
+    Slot s;
+    s.fn = BSPlatform_BSBethesdaPlatform_SearchDefault;
+    s.v = 0;
+    BNETRequester_StartRequest_f50c0(g_pRequester, 3, &s, *(unsigned int*)requestRec);
+    s.fn = BSPlatform_BSBethesdaPlatform_SearchPlayerContent;
+    s.v = 0;
+    BNETRequester_StartRequest_f50c0(g_pRequester, 3, &s, *(unsigned int*)requestRec);
     FreeBlockAndNull((void**)requestRec->unk08);
 }

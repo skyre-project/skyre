@@ -2,7 +2,6 @@
 // Allocates a 0x18-byte MemoryManagerFile object, constructs it via sub_140ebfd70, stores it to *a3, returns non-null-ness.
 #include "mem_context.h"
 #include "mem_context.h"
-#include "types/Struct_14060a920.h"
 #include "types/MemoryManagerFile.h"
 #include "types/MemoryManager.h"
 #include "types/_A0x3b6c7024__MemoryManagerFileFactory.h"
@@ -24,7 +23,7 @@ extern "C" char DAT_141914a50[];
 
 extern "C" unsigned int* BSSystemFile_ctor_bfd70(void* self, const void* a2, void* a3, void* a4, bool flag, void* a6);  // 140ebfd70
 
-extern "C" bool sub_140665080(_A0x3b6c7024__MemoryManagerFileFactory* ctx /* src: GUESS (low) unused by body */, Struct_14060a920* initArg /* src: GUESS (low) forwarded to constructor */, Struct_140665080_outPtr* outPtr /* src: GUESS (high) receives new object */) {
+extern "C" bool sub_140665080(_A0x3b6c7024__MemoryManagerFileFactory* ctx /* src: GUESS (low) unused by body */, const char* initArg /* src: GUESS (low) forwarded to constructor */, Struct_140665080_outPtr* outPtr /* src: GUESS (high) receives new object */) {
     AutoMemContext tag(MC_FILE_SYSTEM);  // src: GUESS (medium) scoped memory tag
     MemoryManagerFile* file = (MemoryManagerFile*)MemoryManager::Instance().Allocate(0x18, 0, false);  // src: GUESS (medium) MemoryManagerFile allocation
     if (file) {

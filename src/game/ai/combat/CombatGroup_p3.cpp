@@ -7,7 +7,6 @@
 #include "types/NiRefObject.h"
 #include "types/Actor.h"
 #include "types/NiObject.h"
-#include "types/Struct_140818d00.h"
 #include "types/TESObjectREFR.h"
 #include "field_vcall_dyn_cast.h"
 #include "global_names.h"  // global names
@@ -234,17 +233,17 @@ __forceinline void RcRelease(char* p) {
 unsigned long long CombatGroup::AddMember(TESObjectREFR* newObj /* src: GUESS (medium) */) {
     SKD_FN(140818f00);
     if (newObj == 0) return 0;
-    if (CombatGroup_FindRecordByKey(((Struct_140818d00*)this), (Actor*)newObj) != 0) return 1;
+    if (CombatGroup_FindRecordByKey(((CombatGroup*)this), (Actor*)newObj) != 0) return 1;
 
-    unsigned* lock = (unsigned*)((Struct_140818d00*)this) + 0x58;  // src: GUESS (medium) -- lock at +0x160
+    unsigned* lock = (unsigned*)((CombatGroup*)this) + 0x58;  // src: GUESS (medium) -- lock at +0x160
     BSReadWriteLock_LockForRead(lock);
-    unsigned entryCount = ((Struct_140818d00*)this)->targetCount;  // src: GUESS (medium) -- record count
+    unsigned entryCount = ((CombatGroup*)this)->targetArray.size;  // src: GUESS (medium) -- record count
     if (entryCount != 0) {
         long long recordOff = 0;  // src: GUESS (medium) -- byte offset, stride 0xa8
         unsigned index = 0;  // src: GUESS (high)
         do {
             unsigned scanId[2];  // src: GUESS (medium) -- record id key
-            scanId[0] = *(unsigned*)(recordOff + (long long)((Struct_140818d00*)this)->targets);
+            scanId[0] = *(unsigned*)(recordOff + (long long)((CombatGroup*)this)->targetArray.data);
             Actor* scanObj = 0;  // src: GUESS (medium) -- resolved record [retyped scanObj -> Actor: GUESS (confidence: low), read off the code]
             BSPointerHandleManagerInterface_GetSmartPointer_8ff80(scanId, &scanObj);
             long long scanRef = (long long)scanObj;  // src: GUESS (medium)
@@ -260,7 +259,7 @@ unsigned long long CombatGroup::AddMember(TESObjectREFR* newObj /* src: GUESS (m
     }
     BSReadWriteLock_UnlockForRead(lock);
 
-    if (CombatGroup_IsTarget_18c50(((Struct_140818d00*)this), (Character*)newObj) != 0) return 0;
+    if (CombatGroup_IsTarget_18c50(((CombatGroup*)this), (Character*)newObj) != 0) return 0;
 
     BSReadWriteLock_LockForWrite(lock);
     unsigned handle = BSUntypedPointerHandle_16_10_hNull;  // src: GUESS (medium) -- default handle
@@ -272,15 +271,15 @@ unsigned long long CombatGroup::AddMember(TESObjectREFR* newObj /* src: GUESS (m
     struct {
         void* vt;
         unsigned* arr;
-    } functor = {vtbl_1417e16e8, (unsigned int*)&((Struct_140818d00*)this)->members};  // src: GUESS (medium) -- array allocator functor
-    unsigned newIndex = BSTArrayBase_AddUninitialized(&((Struct_140818d00*)this)->unk30, &functor, ((unsigned*)(this))[10], 0xc);  // src: GUESS (medium) -- appended slot
-    long long entries = (long long)((Struct_140818d00*)this)->members;  // src: GUESS (medium) -- record array base
+    } functor = {vtbl_1417e16e8, (unsigned int*)&((CombatGroup*)this)->memberArray.data};  // src: GUESS (medium) -- array allocator functor
+    unsigned newIndex = BSTArrayBase_AddUninitialized(&((CombatGroup*)this)->memberArray.size, &functor, ((unsigned*)(this))[10], 0xc);  // src: GUESS (medium) -- appended slot
+    long long entries = (long long)((CombatGroup*)this)->memberArray.data;  // src: GUESS (medium) -- record array base
     unsigned long long slot = newIndex;  // src: GUESS (medium)
     *(unsigned*)&((Struct_140818d00_unk20_el*)entries)[slot].unk00 = handle;
     *(unsigned*)&((Struct_140818d00_unk20_el*)entries)[slot].unk04 = 0xbf800000;  // -1.0f
     *(unsigned*)&((Struct_140818d00_unk20_el*)entries)[slot].unk08 = 0xbf800000;  // -1.0f
 
-    CombatManager_NotifyCombatGroupAddedMember((*(char**)pCombatManager), ((Struct_140818d00*)this), (Actor*)newObj);
+    CombatManager_NotifyCombatGroupAddedMember((*(char**)pCombatManager), ((CombatGroup*)this), (Actor*)newObj);
     if (bDebugCombatGroups_Combat != 0) {
         long long node = (long long)newObj->Get3D2();  // src: GUESS (medium)
         if (node != 0) {
@@ -295,7 +294,7 @@ unsigned long long CombatGroup::AddMember(TESObjectREFR* newObj /* src: GUESS (m
             TintScenegraph(node2, &tint);
         }
     }
-    CombatGroup_AddDetectionListenerForMember(((Struct_140818d00*)this), (Actor*)newObj);
+    CombatGroup_AddDetectionListenerForMember(((CombatGroup*)this), (Actor*)newObj);
     BSReadWriteLock_UnlockForWrite(lock);
     return 1;
 }

@@ -4,7 +4,7 @@
 #include "mem_context.h"
 #include "types/BGSMaterialObject.h"
 #include "types/TESObjectSTAT.h"
-#include "types/Struct_14021eab0.h"
+#include "types/BSTObjectArena.h"
 #include "types/TESObject.h"
 #include "types/TESObjectREFR.h"
 #include <intrin.h>
@@ -187,58 +187,58 @@ void TESObject::UnClone3D(TESObjectREFR* ref /* src: GUESS (high) */) {
     Struct_140275b60_base* base = (Struct_140275b60_base*)ref->loadedData;  // src: GUESS (medium)
     if (!base)
         return;
-    Struct_14021eab0* listHdr = (Struct_14021eab0*)&base->releaseQueue;  // list header: {+0 head, +8 self, +0x10 mark, +0x18 free, ...}  // src: GUESS (medium)
+    BSTObjectArena* listHdr = (BSTObjectArena*)&base->releaseQueue;  // list header: {+0 head, +8 self, +0x10 mark, +0x18 free, ...}  // src: GUESS (medium)
     Struct_140218000* cur;  // src: GUESS (low) [retyped cur -> Struct_140218000: GUESS (confidence: low), read off the code]
-    if (listHdr->count != 0) {
+    if ((*(uint32_t*)&listHdr->size) != 0) {
         do {
-            NiPointer_Release_9adc0((char**)listHdr->readCursor);
-            *(long long*)&listHdr->readCursor += 8;
-            Struct_140218000* head = listHdr->headBlock;  // src: GUESS (medium)
+            NiPointer_Release_9adc0((char**)(*(Struct_140218000**)&listHdr->currentHeadPos));
+            *(long long*)&(*(Struct_140218000**)&listHdr->currentHeadPos) += 8;
+            Struct_140218000* head = (*(Struct_140218000**)&listHdr->head);  // src: GUESS (medium)
             char* lim = (char*)&head->nextPage;  // src: GUESS (medium)
-            if ((unsigned long long)listHdr->readCursor >= (unsigned long long)lim) {
+            if ((unsigned long long)(*(Struct_140218000**)&listHdr->currentHeadPos) >= (unsigned long long)lim) {
                 cur = *(Struct_140218000**)lim;
-                if ((char*)head == (char*)listHdr->tailBlock) {
-                    listHdr->unk20 = 0;
-                    listHdr->readCursor = 0;
-                    listHdr->tailLink = listHdr;
-                    listHdr->tailBlock = 0;
+                if ((char*)head == (char*)(*(void**)&listHdr->current)) {
+                    (*(void**)&listHdr->currentAddPos) = 0;
+                    (*(Struct_140218000**)&listHdr->currentHeadPos) = 0;
+                    listHdr->tail = listHdr;
+                    (*(void**)&listHdr->current) = 0;
                 } else {
-                    listHdr->readCursor = cur;
+                    (*(Struct_140218000**)&listHdr->currentHeadPos) = cur;
                 }
                 Free_e3eb0(listHdr, head);
-                listHdr->headBlock = cur;
+                (*(Struct_140218000**)&listHdr->head) = cur;
             } else {
                 cur = head;
             }
-        } while ((listHdr->count)-- != 1);
+        } while (((*(uint32_t*)&listHdr->size))-- != 1);
     } else {
-        cur = listHdr->headBlock;
+        cur = (*(Struct_140218000**)&listHdr->head);
     }
     while (cur) {
         Struct_140218000* nxt = cur->nextPage;  // src: GUESS (medium)
-        if ((char*)cur == (char*)listHdr->tailBlock) {
-            listHdr->unk20 = 0;
-            listHdr->readCursor = 0;
-            listHdr->tailLink = listHdr;
-            listHdr->tailBlock = 0;
+        if ((char*)cur == (char*)(*(void**)&listHdr->current)) {
+            (*(void**)&listHdr->currentAddPos) = 0;
+            (*(Struct_140218000**)&listHdr->currentHeadPos) = 0;
+            listHdr->tail = listHdr;
+            (*(void**)&listHdr->current) = 0;
         } else {
-            listHdr->readCursor = nxt;
+            (*(Struct_140218000**)&listHdr->currentHeadPos) = nxt;
         }
         Free_e3eb0(listHdr, cur);
-        listHdr->headBlock = nxt;
+        (*(Struct_140218000**)&listHdr->head) = nxt;
         cur = nxt;
     }
-    listHdr->tailLink = listHdr;
-    listHdr->tailBlock = 0;
-    listHdr->unk20 = 0;
-    listHdr->readCursor = 0;
-    if (listHdr->freeBlocks) {
+    listHdr->tail = listHdr;
+    (*(void**)&listHdr->current) = 0;
+    (*(void**)&listHdr->currentAddPos) = 0;
+    (*(Struct_140218000**)&listHdr->currentHeadPos) = 0;
+    if ((*(Struct_140218000**)&listHdr->available)) {
         Struct_140218000* node;  // src: GUESS (low)
         do {
-            node = listHdr->freeBlocks;
+            node = (*(Struct_140218000**)&listHdr->available);
             Struct_140218000* nxt = node->nextPage;  // src: GUESS (medium)
             Free_e3eb0(listHdr, node);
-            listHdr->freeBlocks = nxt;
+            (*(Struct_140218000**)&listHdr->available) = nxt;
             node = nxt;
         } while (node);
     }

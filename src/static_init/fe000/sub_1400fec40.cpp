@@ -1,15 +1,9 @@
 // name: FixedString_State_Init  // src: EXE (constructs the BSFixedString at 1433d3ab0 from "::State")
-// Registers atexit destructor for the "::State" global (init thunk, tail-jumps to atexit).
-extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" char DAT_1433d3ab0[];
-extern "C" void dtor_1417c0990(void);
+#include "static_object.h"
 
-extern "C" int sub_1400fec40(void) {
-  try {
-    BSFixedString_ctor_b0f90((char**)DAT_1433d3ab0, "::State");
-  } catch (...) {
-    throw;
-  }
-  return crt_atexit(dtor_1417c0990);
+extern "C" char DAT_1433d3ab0[];
+extern "C" void sub_1417c0990();
+
+extern "C" void sub_1400fec40() {
+    static_object::StringNoexcept(DAT_1433d3ab0, "::State", sub_1417c0990);
 }

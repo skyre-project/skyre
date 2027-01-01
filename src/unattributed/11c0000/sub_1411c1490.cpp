@@ -1,7 +1,7 @@
 // name: BSTArray<BSPathingNode,BSScrapArrayAllocator>::AppendTo<BSPathingNode,BSTArrayHeapAllocator>  // src: FO4_PDB (??$AppendTo@VBSPathingNode@@VBSTArrayHeapAllocator@@@?$BSTArray@VBSPathingNode@@VBSScrapArrayAllocator@@@@QEBA_NAEAV?$BSTArray@VBSPathingNode@@VBSTArrayHeapAllocator@@@@@Z, best candidate within its source file (tools: small pool), confidence: low: score 27.2, 4.4 above the next one)
 // sub_1411c1490: append-copy all 0x48-byte elements of src's array (+8, count +0x18) onto this->arr (+0x90, heap
 // BSTArray: data +0, cap +8, size +0x10), growing first; returns the new last index (size - 1).
-#include "types/Struct_140502030.h"
+#include "types/BSPathingSolution.h"
 #include "types/BSPathingLocation.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
@@ -50,8 +50,8 @@ struct HeapFunctor {
 };
 }
 
-extern "C" unsigned sub_1411c1490(Struct_140502030* self, Struct_1411c1490_src* src) {
-    Struct_1411c1490_arr* arr = (Struct_1411c1490_arr*)&self->pathPoints;  // src: GUESS (medium) BSTArray header at +0x90
+extern "C" unsigned sub_1411c1490(BSPathingSolution* self, Struct_1411c1490_src* src) {
+    Struct_1411c1490_arr* arr = (Struct_1411c1490_arr*)&self->currentPathingNodes.data;  // src: GUESS (medium) BSTArray header at +0x90
     unsigned requiredCount = src->count + arr->count;  // src: GUESS (medium) existing size + incoming count
     unsigned capacity = arr->capacity;  // src: GUESS (high) BSTArray capacity
     bool grown = true;  // src: GUESS (medium) false if the grow call fails
@@ -72,5 +72,5 @@ extern "C" unsigned sub_1411c1490(Struct_140502030* self, Struct_1411c1490_src* 
             }
         }
     }
-    return self->pathPointCount - 1;
+    return self->currentPathingNodes.size - 1;
 }

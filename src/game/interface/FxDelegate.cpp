@@ -104,17 +104,13 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 
 // sub_14117a990  name: FxDelegate::UnregisterHandler  // src: LE_MAP (matched by hand, confidence: medium: object order, body, callers; FxDelegate::UnregisterHandler: goes over a handler's callbacks with a visitor that takes them out of the map; the menus call it in their destructors)
 // sub_14117a990: build RemoveCallbackVisitor{vtbl, owner+0x18} on stack and dispatch via menu->vtbl->Accept.
-__int64 FxDelegate::UnregisterHandler(IMenu* menu /* src: GUESS (medium) */) {
+__int64 FxDelegate::UnregisterHandler(IMenu* menu /* src: GUESS (medium) */) noexcept {
     SKD_FN(14117a990);
-    try {
-        RemoveCbVis visitor;  // src: GUESS (medium) stack-built callback visitor
-        visitor.vt = RemoveCallbackVisitor_vftable;
-        visitor.self = (char*)&this->callbacks;
-        // Accept's real return is void; the __int64 cast is kept to match the emitted code.
-        return ((__int64 (*)(IMenu*, void*))(*(const IMenu_vtbl**)(menu))->Accept)(menu, &visitor);
-    } catch (...) {
-        throw;
-    }
+    RemoveCbVis visitor;  // src: GUESS (medium) stack-built callback visitor
+    visitor.vt = RemoveCallbackVisitor_vftable;
+    visitor.self = (char*)&this->callbacks;
+    // Accept's real return is void; the __int64 cast is kept to match the emitted code.
+    return ((__int64 (*)(IMenu*, void*))(*(const IMenu_vtbl**)(menu))->Accept)(menu, &visitor);
 }
 
 // sub_14117aad0  name: FxDelegate::Callback  // src: COMMONLIB (vtable slot 0x1: virtual void Callback(GFxMovieView* a_movieView, const char* a_methodName, const GFxValue* a_args, std::uint32_t a_argCount) override)

@@ -41,31 +41,19 @@ struct Struct_14116e2d0_node {
 };
 static_assert(sizeof(Struct_14116e2d0_node) == 0x18, "Struct_14116e2d0_node layout");
 }
-extern "C" __declspec(thread) int _Init_thread_epoch;
 
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "creator_managers.h"
 extern "C" void BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" void BSTArrayHeapAllocator_ctor(void* obj);  // 140ce0cb0
 extern "C" void BSTArrayBase_ctor(void* arr);  // 140ce0970
 extern "C" void BSTArrayBase_InitialReserve(void* arr, void* functor, unsigned count, unsigned elemSize);  // 140ce09f0
 extern "C" unsigned BSTArrayBase_AddUninitialized(void* arr, void* functor, unsigned size, unsigned elemSize);  // 140ce0a20
 extern "C" long long BSTCRC32Map_Insert(clib::BSTScatterTableBody* tbl, unsigned long long* key, void* rec, void* hash);  // 14116e580
-extern "C" void crt_Init_thread_header(volatile int* guard);  // 1415a7d0c
-extern "C" void crt_Init_thread_footer(volatile int* guard);  // 1415a7cac
-extern "C" void* crt_memset(void* dst, int v, unsigned long long n);  // 1415a97f8
-extern "C" int crt_atexit(void (*fn)());  // 1415a7930
-extern "C" void BSTScatterTable_Clear_On();  // 14174a6d0
 
 extern "C" char vtbl_1417e16e8[];
 extern "C" char vtbl_1417e1408[];
-extern "C" char DAT_1431dff88[];
-extern "C" unsigned long long DAT_1431dff8c;
-extern "C" unsigned DAT_1431dff94;
-extern "C" char* DAT_1431dff98;
-extern "C" char DAT_14207e584[];
-extern "C" char* DAT_1431e0120;
-extern "C" volatile int DAT_1431e0128;
 
 namespace {
 struct Functor {
@@ -76,85 +64,70 @@ struct Functor {
 
 extern "C" long long sub_14116e2d0(Struct_14116e2d0_self* self /* src: GUESS (medium) */,
                                    clib::BSFixedString* key /* src: GUESS (medium) */,
-                                   unsigned slotCount /* src: GUESS (medium) */) {
-    try {
-        u64 remaining = slotCount;  // src: GUESS (medium)
-        clib::BSTScatterTableBody* table = (clib::BSTScatterTableBody*)&self->messagePools;  // src: GUESS (medium) [retyped table -> clib::BSTScatterTableBody: GUESS (confidence: medium), read off the code]
-        union {
-            unsigned hash;
-            void* ptr;
-        } hashOut;  // src: GUESS (medium)
-        hashOut.ptr = 0;
-        BSCRC32_CRC_8Bytes(&hashOut.hash, (uint64_t)key->data);
-        char* buckets = (char*)self->buckets;
-        if (buckets) {
-            Struct_14116e2d0_bucket* bucket =
-                &((Struct_14116e2d0_bucket*)buckets)[(unsigned long long)(hashOut.hash & (self->capacity - 1))];
-            if (bucket->next) {
-                unsigned long long keyVal = (uint64_t)key->data;
-                while (bucket->key != keyVal) {
-                    bucket = (Struct_14116e2d0_bucket*)bucket->next;
-                    if ((char*)bucket == (char*)self->endEntry)
-                        goto miss;
-                }
-                return keyVal;
+                                   unsigned slotCount /* src: GUESS (medium) */) throw(...) {
+    u64 remaining = slotCount;  // src: GUESS (medium)
+    clib::BSTScatterTableBody* table = (clib::BSTScatterTableBody*)&self->messagePools;  // src: GUESS (medium) [retyped table -> clib::BSTScatterTableBody: GUESS (confidence: medium), read off the code]
+    union {
+        unsigned hash;
+        void* ptr;
+    } hashOut;  // src: GUESS (medium)
+    hashOut.ptr = 0;
+    BSCRC32_CRC_8Bytes(&hashOut.hash, (uint64_t)key->data);
+    char* buckets = (char*)self->buckets;
+    if (buckets) {
+        Struct_14116e2d0_bucket* bucket =
+            &((Struct_14116e2d0_bucket*)buckets)[(unsigned long long)(hashOut.hash & (self->capacity - 1))];
+        if (bucket->next) {
+            unsigned long long keyVal = (uint64_t)key->data;
+            while (bucket->key != keyVal) {
+                bucket = (Struct_14116e2d0_bucket*)bucket->next;
+                if ((char*)bucket == (char*)self->endEntry)
+                    goto miss;
             }
+            return keyVal;
         }
-    miss:
-        clib::BSTArray<void>* rec = (clib::BSTArray<void>*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium)
-        hashOut.ptr = rec;
-        if (rec) {
-            BSTArrayHeapAllocator_ctor(rec);
-            BSTArrayBase_ctor(&rec->size);
-            Functor functor = {vtbl_1417e16e8, (char*)rec};
-            BSTArrayBase_InitialReserve(&rec->size, &functor, slotCount, 8);
-        } else {
-            rec = 0;
-        }
-        char* recs[2];  // src: GUESS (medium)
-        recs[0] = (char*)rec;
-        if (slotCount) {
-            do {
-                char* entry = 0;  // src: GUESS (medium)
-                if (MenuManager_FindOrCreateMenuRecord_guard > _Init_thread_epoch) {
-                    crt_Init_thread_header(&MenuManager_FindOrCreateMenuRecord_guard);
-                    if (MenuManager_FindOrCreateMenuRecord_guard == -1) {
-                        crt_memset(MenuManager_FindOrCreateMenuRecord_static_data_2, 0, 0x1A0);
-                        MenuManager_FindOrCreateMenuRecord_static_qword = 0;
-                        MenuManager_FindOrCreateMenuRecord_static_int = 0;
-                        MenuManager_FindOrCreateMenuRecord_static_pFactoryEntry = MenuManager_FindOrCreateMenuRecord_static_data;
-                        MenuManager_FindOrCreateMenuRecord_static_pFactoryEntry_2 = 0;
-                        crt_atexit(BSTScatterTable_Clear_On);
-                        crt_Init_thread_footer(&MenuManager_FindOrCreateMenuRecord_guard);
-                    }
-                }
-                BSCRC32_CRC_8Bytes(&hashOut.hash, (uint64_t)key->data);
-                if (MenuManager_FindOrCreateMenuRecord_static_pFactoryEntry_2) {
-                    Struct_14116e2d0_node* node =  // src: GUESS (medium)
-                        &((Struct_14116e2d0_node*)MenuManager_FindOrCreateMenuRecord_static_pFactoryEntry_2)[(unsigned long long)(hashOut.hash & ((unsigned)MenuManager_FindOrCreateMenuRecord_static_qword - 1))];
-                    if (node->next) {
-                        while (node->key != (uint64_t)key->data) {
-                            node = (Struct_14116e2d0_node*)node->next;
-                            if ((char*)node == MenuManager_FindOrCreateMenuRecord_static_pFactoryEntry)
-                                goto found;
-                        }
-                        char* obj = (char*)node->creator;  // src: GUESS (medium)
-                        if (obj)
-                            entry = (char*)(long long)((IBSTCreator*)obj)->CreateImpl();
-                    }
-                }
-            found:
-                entry[9] = 1;
-                Functor functor = {vtbl_1417e16e8, (char*)rec};
-                unsigned idx = BSTArrayBase_AddUninitialized(&rec->size, &functor, rec->capacity, 8);  // src: GUESS (medium)
-                functor.vtbl = vtbl_1417e1408;
-                if (idx != 0xFFFFFFFFu)
-                    ((char**)rec->data)[idx] = entry;
-                --remaining;
-            } while (remaining);
-        }
-        return BSTCRC32Map_Insert(table, (unsigned long long*)key, recs, &hashOut);
-    } catch (...) {
-        throw;
     }
+    miss:
+    clib::BSTArray<void>* rec = (clib::BSTArray<void>*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium)
+    hashOut.ptr = rec;
+    if (rec) {
+        BSTArrayHeapAllocator_ctor(rec);
+        BSTArrayBase_ctor(&rec->size);
+        Functor functor = {vtbl_1417e16e8, (char*)rec};
+        BSTArrayBase_InitialReserve(&rec->size, &functor, slotCount, 8);
+    } else {
+        rec = 0;
+    }
+    char* recs[2];  // src: GUESS (medium)
+    recs[0] = (char*)rec;
+    if (slotCount) {
+        do {
+            char* entry = 0;  // src: GUESS (medium)
+            creator_managers::UIMessageData* messageData = creator_managers::UIMessageData::GetSingleton();
+            BSCRC32_CRC_8Bytes(&hashOut.hash, (uint64_t)key->data);
+            if (((char*)messageData->creators.entries)) {
+                Struct_14116e2d0_node* node =  // src: GUESS (medium)
+                    &((Struct_14116e2d0_node*)((char*)messageData->creators.entries))[(unsigned long long)(hashOut.hash & (messageData->creators.capacity - 1))];
+                if (node->next) {
+                    while (node->key != (uint64_t)key->data) {
+                        node = (Struct_14116e2d0_node*)node->next;
+                        if ((char*)node == ((char*)messageData->creators.sentinel))
+                            goto found;
+                    }
+                    char* obj = (char*)node->creator;  // src: GUESS (medium)
+                    if (obj)
+                        entry = (char*)(long long)((IBSTCreator*)obj)->CreateImpl();
+                }
+            }
+        found:
+            entry[9] = 1;
+            Functor functor = {vtbl_1417e16e8, (char*)rec};
+            unsigned idx = BSTArrayBase_AddUninitialized(&rec->size, &functor, rec->capacity, 8);  // src: GUESS (medium)
+            functor.vtbl = vtbl_1417e1408;
+            if (idx != 0xFFFFFFFFu)
+                ((char**)rec->data)[idx] = entry;
+            --remaining;
+        } while (remaining);
+    }
+    return BSTCRC32Map_Insert(table, (unsigned long long*)key, recs, &hashOut);
 }

@@ -6,7 +6,7 @@ extern "C" void bnet_UserRegistry_FindSession(void* out, void* a);  // 141306f00
 extern "C" const char* bnet_Session_GetTextOf30_Locked_089d0(long long p);  // 1413089d0
 extern "C" char DAT_141b58020[];
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" const char* sub_141290260(void* a) {
+extern "C" const char* sub_141290260(void* a) throw(...) {
     struct Str {
         long long p;
         volatile long* rc;
@@ -19,7 +19,7 @@ extern "C" const char* sub_141290260(void* a) {
     Str s;
     const char* sessionText;
     Obj* refBlock;
-    try {
+    {
         bnet_UserRegistry_FindSession(&s, a);
         if (s.p)
             sessionText = bnet_Session_GetTextOf30_Locked_089d0(s.p);
@@ -34,7 +34,5 @@ extern "C" const char* sub_141290260(void* a) {
             }
         }
         return sessionText;
-    } catch (...) {
-        throw;
     }
 }

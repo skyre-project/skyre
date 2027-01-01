@@ -12,7 +12,7 @@
 #include <stdint.h>
 #include "types/hkbExpressionDataArray.h"
 #include "types/hkbExpressionData.h"
-#include "types/Struct_140ab59a0.h"
+#include "types/hkCachedHashMap.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/Struct_140b084a0.h"
 
@@ -194,7 +194,7 @@ extern "C" char DAT_1420bce00[];
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" __int64 hkContainerTempAllocator_Allocator_bufFree(__int64 a1, __int64 buffer, unsigned int a3);  // 140aa3b30
 extern "C" hkStringBuf* hkStringBuf_ctor_ad430(char* dest, unsigned long long* a2);  // 140aad430
-extern "C" Struct_140ab59a0* hkCachedHashMap_ctor_b5560(void** out);  // 140ab5560
+extern "C" hkCachedHashMap* hkCachedHashMap_ctor_b5560(void** out);  // 140ab5560
 extern "C" void hkCachedHashMap_dtor_b55b0(char* a);  // 140ab55b0
 extern "C" void hkCachedHashMap_insert_b5b10(Tab140ab5b10* t, const char* key, void* val);
 extern "C" void hkbEvaluateExpressionModifier_parseLHS(void* expression, void* errorStr, void* assignmentEventIndex, void* assignmentVariableIndex, void* context, void* varNameToIdMap);  // 140b08c90

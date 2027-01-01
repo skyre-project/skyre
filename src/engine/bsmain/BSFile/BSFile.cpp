@@ -125,16 +125,6 @@ struct Struct_140ebe820_outLocalTime {
 };
 static_assert(sizeof(Struct_140ebe820_outLocalTime) == 0x10, "Struct_140ebe820_outLocalTime layout");
 }
-namespace {
-// Struct_140ebe820_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140ebe820_self {
-    unsigned char _pad_0[0x38];
-    long long file;  // 38  src: GUESS (low) (field of BSFile)
-    unsigned char _pad_40[0x24];
-    unsigned char fileName[0x4];  // 64  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSFile)
-};
-static_assert(sizeof(Struct_140ebe820_self) == 0x68, "Struct_140ebe820_self layout");
-}
 extern "C" void WStr_Assign(void*, const void*, unsigned);
 extern "C" int crt_memmove_s_0c1d0(void*, unsigned long long, const void*, unsigned long long);
 extern "C" int crt_memcpy_s_0c240(void*, unsigned long long, const void*, unsigned long long);
@@ -487,7 +477,7 @@ unsigned long long BSFile::WriteUnswapped(void* buf__p, size_t n /* src: GUESS (
 // Finds a file's last-write time (or zeroes the out-struct if no path), converts it to local SYSTEMTIME into a2.
 long long BSFile::GetLastWriteLocalTime(void* outLocalTime__p) {
     SKD_FN(140ebe820);
-    Struct_140ebe820_self* self /* src: GUESS (medium) */ = (Struct_140ebe820_self*)this;
+    BSFile* self /* src: GUESS (medium) */ = (BSFile*)this;
     Struct_140ebe820_outLocalTime* outLocalTime /* src: GUESS (medium) */ = (Struct_140ebe820_outLocalTime*)outLocalTime__p;
     if (self->file == 0) {
         outLocalTime->unk00 = 0;

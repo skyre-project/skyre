@@ -54,7 +54,7 @@ struct CombatMagicCasterCloak : public CombatMagicCaster {
     SKD_METHOD CombatMagicCasterCloak* DeletingDtor(unsigned int flags /* src: GUESS (medium) */) noexcept;       // sub_14083f2f0
     static SKD_METHOD bool CheckShouldEquip(CombatController* apCombatController /* name src: FO4_PDB */, CombatInventoryItemMagicT* apMagicItem /* name src: FO4_PDB */); // sub_1408362c0
     SKD_METHOD unsigned int CheckStopCast_1408366c0(CombatController* controller /* src: GUESS (medium) */); // sub_1408366c0
-    SKD_METHOD unsigned GetObjectType_1408508f0();      // sub_1408508f0
+    __declspec(noinline) unsigned GetObjectType_1408508f0();      // sub_1408508f0
 };
 
 static_assert(sizeof(CombatMagicCasterCloak) == 0x20, "CombatMagicCasterCloak layout");

@@ -46,33 +46,29 @@ extern "C" int BSPlatform_GetBNetResultFromError(void* p);  // 1412b4840
 extern "C" void NameList_Add(void* a, void* b);  // 1412cdfa0
 extern "C" void sub_1412ccb50(void* p);
 
-extern "C" long long sub_1412ce510(Struct_1412ce510_a1* self /* src: GUESS (medium) */, char* other /* src: GUESS (medium) */) {
+extern "C" long long sub_1412ce510(Struct_1412ce510_a1* self /* src: GUESS (medium) */, char* other /* src: GUESS (medium) */) throw(...) {
     char paramsStorage[0x458];
-    try {
-        Struct_1412ce510_v3* callbackParams = (Struct_1412ce510_v3*)bnet_CallbackParams_ctor_cd910(paramsStorage, other);
-        ((void (*)(void*, void*, void*))BSPlatform_LogOperationResult_Stripped)(*(void**)callbackParams, callbackParams->error, &callbackParams->unk20);
-        ((Struct_1412ce510_unk08*)self->categoryState)->bnetResult = BSPlatform_GetBNetResultFromError(callbackParams->error);
-        if (!callbackParams->error) {
-            __int64* categoryVector = (long long*)callbackParams->categoryVector;
-            char* cursor = (char*)categoryVector[0];
-            char* categoriesEnd = (char*)(categoryVector[0] + 0x70 * ((categoryVector[1] - categoryVector[0]) / 0x70));
-            if ((char*)categoryVector[0] != categoriesEnd) {
-                do {
-                    NameList_Add(cursor + 0x10, self->categoryState + 0x28);
-                    cursor += 0x70;
-                } while (cursor != categoriesEnd);
-            }
+    Struct_1412ce510_v3* callbackParams = (Struct_1412ce510_v3*)bnet_CallbackParams_ctor_cd910(paramsStorage, other);
+    ((void (*)(void*, void*, void*))BSPlatform_LogOperationResult_Stripped)(*(void**)callbackParams, callbackParams->error, &callbackParams->unk20);
+    ((Struct_1412ce510_unk08*)self->categoryState)->bnetResult = BSPlatform_GetBNetResultFromError(callbackParams->error);
+    if (!callbackParams->error) {
+        __int64* categoryVector = (long long*)callbackParams->categoryVector;
+        char* cursor = (char*)categoryVector[0];
+        char* categoriesEnd = (char*)(categoryVector[0] + 0x70 * ((categoryVector[1] - categoryVector[0]) / 0x70));
+        if ((char*)categoryVector[0] != categoriesEnd) {
+            do {
+                NameList_Add(cursor + 0x10, self->categoryState + 0x28);
+                cursor += 0x70;
+            } while (cursor != categoriesEnd);
         }
-        Struct_1412ce510_v7* unk08 = (Struct_1412ce510_v7*)self->categoryState;
-        unk08->requestId = -1;
-        sub_1412ccb50(unk08);
-        long long (*fn)(void*) = *(long long (**)(void*))(&callbackParams->destroyFn);
-        long long result = (long long)fn;
-        if (fn)
-            result = fn(callbackParams->categoryVector);
-        callbackParams->categoryVector = nullptr;
-        return result;
-    } catch (...) {
-        throw;
     }
+    Struct_1412ce510_v7* unk08 = (Struct_1412ce510_v7*)self->categoryState;
+    unk08->requestId = -1;
+    sub_1412ccb50(unk08);
+    long long (*fn)(void*) = *(long long (**)(void*))(&callbackParams->destroyFn);
+    long long result = (long long)fn;
+    if (fn)
+        result = fn(callbackParams->categoryVector);
+    callbackParams->categoryVector = nullptr;
+    return result;
 }

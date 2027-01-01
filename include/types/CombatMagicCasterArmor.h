@@ -57,7 +57,7 @@ struct CombatMagicCasterArmor : public CombatMagicCaster {
     SKD_METHOD CombatMagicCasterArmor* Construct(volatile long* refObj /* src: GUESS (medium) refcounted object held by the armor */);           // sub_14084c7d0
     static SKD_METHOD float CalculatePhysicalAttackRange(Actor* self, Actor* other /* src: GUESS (low) */); // sub_140837350
     static SKD_METHOD bool CheckShouldEquip(CombatController* apCombatController /* name src: FO4_PDB */, CombatInventoryItemMagicT* apMagicItem /* name src: FO4_PDB */); // sub_140836f60
-    SKD_METHOD unsigned GetObjectType_1408507f0();      // sub_1408507f0
+    __declspec(noinline) unsigned GetObjectType_1408507f0();      // sub_1408507f0
 };
 
 static_assert(sizeof(CombatMagicCasterArmor) == 0x20, "CombatMagicCasterArmor layout");

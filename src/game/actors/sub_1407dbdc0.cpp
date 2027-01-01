@@ -23,27 +23,23 @@ struct Struct_1407dbdc0_payload {
 };
 static_assert(sizeof(Struct_1407dbdc0_payload) == 0xB0, "Struct_1407dbdc0_payload layout");
 }
-extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
-extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(void* rec);  // 140ce2900
+extern "C" void BSTArrayBase_dtor_e0ca0(void* self) throw(...);  // 140ce0ca0
+extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(void* rec) throw(...);  // 140ce2900
 extern "C" void* DAT_143243338;
 
 extern "C" void sub_1407dbdc0(Struct_1407dbdc0_self* self /* src: GUESS (medium) */) noexcept {
-    try {
-        Struct_1407dbdc0_payload* payload = (Struct_1407dbdc0_payload*)&self->smallArray;  // src: GUESS (low)
-        char* slot;  // src: GUESS (low)
-        long long target;  // src: GUESS (low)
-        // Payload's first dword < 0 means the 8-byte value is inline, not a pointer.
-        target = (payload->capacityFlags < 0) ? (long long)&payload->heapData : payload->heapData;
-        if (target) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(payload);
-            slot = (char*)&payload->size;
-            *(int*)slot = 0;
-        } else {
-            slot = (char*)&self->size;
-        }
-        BSTArrayBase_dtor_e0ca0(slot);
-        g_BGSAnimationSystemUtils_InitSDM_ptr = 0;
-    } catch (...) {
-        throw;
+    Struct_1407dbdc0_payload* payload = (Struct_1407dbdc0_payload*)&self->smallArray;  // src: GUESS (low)
+    char* slot;  // src: GUESS (low)
+    long long target;  // src: GUESS (low)
+    // Payload's first dword < 0 means the 8-byte value is inline, not a pointer.
+    target = (payload->capacityFlags < 0) ? (long long)&payload->heapData : payload->heapData;
+    if (target) {
+        BSTSmallArrayHeapAllocatorCore_Deallocate(payload);
+        slot = (char*)&payload->size;
+        *(int*)slot = 0;
+    } else {
+        slot = (char*)&self->size;
     }
+    BSTArrayBase_dtor_e0ca0(slot);
+    g_BGSAnimationSystemUtils_InitSDM_ptr = 0;
 }

@@ -1,7 +1,8 @@
 // name: GRendererD3D1xImpl::CreateTexture  // src: SCALEFORM_SDK (slot 2 of the vtable 141ab7768, where the header GRenderer.h has GRenderer::CreateTexture)
 // sub_141189a80: lock self+0x640, allocate 0x80-byte object via vtable+0x50, init it (vptr, self backref, sub-init), unlock; returns object or null
 #include "types/GMemoryHeap.h"
-#include "types/GVClass_141ab7618.h"
+#include "types/GRendererD3D1xImpl.h"
+#include "types/GTextureD3D1x.h"
 #include <windows.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
@@ -22,15 +23,15 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" char DAT_141ab7618[];
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" GVClass_141ab7618* sub_141189a80(void* self) {
+extern "C" GTextureD3D1x* sub_141189a80(void* self) {
     Struct_141189a80_p* p = (Struct_141189a80_p*)self;
-    GVClass_141ab7618* newNode;
+    GTextureD3D1x* newNode;
     GRendererD3D1xImpl_ReleaseQueuedResources(self);
     EnterCriticalSection((LPCRITICAL_SECTION)&p->lock);
-    newNode = (GVClass_141ab7618*)GMemory_pGlobalHeap->vtbl->Alloc_A(GMemory_pGlobalHeap, 0x80, 0);
+    newNode = (GTextureD3D1x*)GMemory_pGlobalHeap->vtbl->Alloc_A(GMemory_pGlobalHeap, 0x80, 0);
     if (newNode) {
         GRendererNode_LinkIntoList(newNode, &p->textureList);
-        newNode->renderer = (GVClass_141ab7768*)self;
+        newNode->renderer = (GRendererD3D1xImpl*)self;
         *(void**)newNode = GTextureD3D1x_vftable;
         newNode->texture = 0;
         newNode->shaderResourceView = 0;

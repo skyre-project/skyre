@@ -263,34 +263,30 @@ void NiPathInterpolator::SaveBinary(NiStream* a2__p) {
 // sub_140f64f40: NiPathInterpolator-style ctor (base ctor, vtable, two refcounted ptrs, default fields).
 NiPathInterpolator* NiPathInterpolator::Construct(NiPosData* posData /* src: GUESS (medium) */, NiFloatData* floatData /* src: GUESS (medium) */) {
     SKD_FN(140f64f40);
-    try {
-        // base NiInterpolator ctor runs first, then the vtable is overwritten
-        this->Construct_140f6e9c0();
-        *(void**)this = NiPathInterpolator_vftable;
-        this->pathData = posData;
-        // take a reference on each non-null data object
-        if (posData)
-            _InterlockedIncrement(&posData->_refCount);
-        this->pctData = floatData;
-        if (floatData)
-            _InterlockedIncrement(&floatData->_refCount);
-        _mm_storeu_ps((float*)&this->rotation[0], _mm_loadu_ps((const float*)g_NiQuaternion_2));
-        this->position.x = (*(float*)&NiInterpolator_INVALID_POINT3);
-        this->position.y = (*(float*)&g_NiBlendPoint3Interpolator_Update3_float);
-        this->position.z = (*(float*)&g_NiBlendPoint3Interpolator_Update3_float_2);
-        *(unsigned long long*)&this->lastPathIdx = 0;
-        *(unsigned long long*)&this->maxBankAngle = 0;
-        this->bankDir = 1;
-        this->followAxis = 0;
-        *(unsigned int*)&this->maxCurvature = 0;
-        this->pfPartialLength = nullptr;
-        *(unsigned int*)&this->totalLength = 0xBF800000u;
-        this->flags = 3;
-        this->lastComputedTime = 0xFF7FFFFFu;
-        return this;
-    } catch (...) {
-        throw;
-    }
+    // base NiInterpolator ctor runs first, then the vtable is overwritten
+    this->Construct_140f6e9c0();
+    *(void**)this = NiPathInterpolator_vftable;
+    this->pathData = posData;
+    // take a reference on each non-null data object
+    if (posData)
+        _InterlockedIncrement(&posData->_refCount);
+    this->pctData = floatData;
+    if (floatData)
+        _InterlockedIncrement(&floatData->_refCount);
+    _mm_storeu_ps((float*)&this->rotation[0], _mm_loadu_ps((const float*)g_NiQuaternion_2));
+    this->position.x = (*(float*)&NiInterpolator_INVALID_POINT3);
+    this->position.y = (*(float*)&g_NiBlendPoint3Interpolator_Update3_float);
+    this->position.z = (*(float*)&g_NiBlendPoint3Interpolator_Update3_float_2);
+    *(unsigned long long*)&this->lastPathIdx = 0;
+    *(unsigned long long*)&this->maxBankAngle = 0;
+    this->bankDir = 1;
+    this->followAxis = 0;
+    *(unsigned int*)&this->maxCurvature = 0;
+    this->pfPartialLength = nullptr;
+    *(unsigned int*)&this->totalLength = 0xBF800000u;
+    this->flags = 3;
+    this->lastComputedTime = 0xFF7FFFFFu;
+    return this;
 }
 
 // sub_140f65010  name: NiPathInterpolator::~NiPathInterpolator  // src: EXE (RTTI NiPathInterpolator; destructor stores vtbl_141a54380)
@@ -563,32 +559,28 @@ NiPathInterpolator* NiPathInterpolator::DeletingDtor(unsigned int deleteFlags /*
 // static
 NiPathInterpolator* NiPathInterpolator::CreateObject() {
     SKD_FN(140f64e20);
-    try {
-        AutoMemContext scope(MC_GB_ANIMATION);  // src: GUESS (low)
-        NiPathInterpolator* self = (NiPathInterpolator*)MemoryManager::Instance().Allocate(0x78, 0, false);  // src: GUESS (medium)
-        if (self) {
-            self->Construct_140f6e9c0();
-            (*(const NiPathInterpolator_vtbl**)(self)) = (const NiPathInterpolator_vtbl*)NiPathInterpolator_vftable;
-            self->pathData = nullptr;
-            self->pctData = nullptr;
-            _mm_storeu_ps((float*)&self->rotation[0], _mm_loadu_ps((float*)g_NiQuaternion_2));
-            self->position.x = (*(float*)&NiInterpolator_INVALID_POINT3);
-            self->position.y = (*(float*)&g_NiBlendPoint3Interpolator_Update3_float);
-            self->position.z = (*(float*)&g_NiBlendPoint3Interpolator_Update3_float_2);
-            *(unsigned long long*)&self->lastPathIdx = 0;
-            *(unsigned long long*)&self->maxBankAngle = 0;
-            self->bankDir = 1;
-            self->followAxis = 0;
-            *(unsigned int*)&self->maxCurvature = 0;
-            self->pfPartialLength = nullptr;
-            self->totalLength = -1.0f;
-            self->flags = 3;
-            self->lastComputedTime = 0xFF7FFFFF;
-        }
-        return self;
-    } catch (...) {
-        throw;
+    AutoMemContext scope(MC_GB_ANIMATION);  // src: GUESS (low)
+    NiPathInterpolator* self = (NiPathInterpolator*)MemoryManager::Instance().Allocate(0x78, 0, false);  // src: GUESS (medium)
+    if (self) {
+        self->Construct_140f6e9c0();
+        (*(const NiPathInterpolator_vtbl**)(self)) = (const NiPathInterpolator_vtbl*)NiPathInterpolator_vftable;
+        self->pathData = nullptr;
+        self->pctData = nullptr;
+        _mm_storeu_ps((float*)&self->rotation[0], _mm_loadu_ps((float*)g_NiQuaternion_2));
+        self->position.x = (*(float*)&NiInterpolator_INVALID_POINT3);
+        self->position.y = (*(float*)&g_NiBlendPoint3Interpolator_Update3_float);
+        self->position.z = (*(float*)&g_NiBlendPoint3Interpolator_Update3_float_2);
+        *(unsigned long long*)&self->lastPathIdx = 0;
+        *(unsigned long long*)&self->maxBankAngle = 0;
+        self->bankDir = 1;
+        self->followAxis = 0;
+        *(unsigned int*)&self->maxCurvature = 0;
+        self->pfPartialLength = nullptr;
+        self->totalLength = -1.0f;
+        self->flags = 3;
+        self->lastComputedTime = 0xFF7FFFFF;
     }
+    return self;
 }
 
 // sub_140f65430  name: NiPathInterpolator::ReplacePathKeys  // src: FO4_PDB (order: between 140f64c70 and 140f657d0; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 381, here 366)

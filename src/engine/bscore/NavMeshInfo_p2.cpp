@@ -4,7 +4,7 @@
 #include "types/NavMeshInfo.h"
 #include "types/BSNavmeshInfoMap.h"
 #include "polymorphic_object.h"
-#include "types/Struct_1411ecb00.h"
+#include "types/BSCompressedNavmeshBounds.h"
 #include "types/Pathing.h"
 #include "types/MemoryManager.h"
 #include "types/NavMesh.h"

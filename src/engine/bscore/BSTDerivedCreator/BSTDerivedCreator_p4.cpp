@@ -312,14 +312,13 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_14085e210(unsigned int flags 
     return this;  // src: GUESS (low)
 }
 
-// sub_14088f400  name: BSTDerivedCreator<CombatPathingRequestGeneric<CombatPathingGoalPolicyFindAttackLocation,CombatPathingSearchPolicyStandard>,BSPathingRequest>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<BSPathingRequest>; the name our header has for it from CommonLib; LE: Create)
-// Lazy-init MM singleton, allocate 0x170-byte CombatPathingRequestGeneric, construct and initialise its fields.
-// Fields at 0x118 and beyond lie past the known CombatPathingRequest prefix, so they stay as raw offsets.
-BSPathingRequest* BSTDerivedCreator::CreateImpl_14088f400() {
-    SKD_FN(14088f400);
-    Struct_14088f400_request* request = (Struct_14088f400_request*)MemoryManager::Instance().Allocate(0x170, 0, false);  // src: GUESS (medium)
-    if (request) {
-        CombatPathingRequest_ctor_e4d90((void**)request);  // src: GUESS (low)
+namespace made {
+namespace {
+struct CombatPathingRequestGeneric_CombatPathingRequestGeneric_CombatPathingGoalPolicyFindAttackLocat : CombatPathingRequest {
+    char more[0x18];
+
+    __forceinline CombatPathingRequestGeneric_CombatPathingRequestGeneric_CombatPathingGoalPolicyFindAttackLocat() {
+        Struct_14088f400_request* request = (Struct_14088f400_request*)this;
         request->_refCount = CombatPathingRequestGeneric_CombatPathingRequestGeneric_CombatPathingGoalPolicyFindAttackLocat_vftable;
         request->unk118 = 0;
         request->unk120 = 0;
@@ -331,9 +330,17 @@ BSPathingRequest* BSTDerivedCreator::CreateImpl_14088f400() {
         request->unk160 = 0;
         request->unk168 = 0;
         request->unk16B = 0;
-        return (BSPathingRequest*)(request);  // src: GUESS (low)
     }
-    return (BSPathingRequest*)(request);  // src: GUESS (low)
+};
+}
+}  // namespace made
+
+// sub_14088f400  name: BSTDerivedCreator<CombatPathingRequestGeneric<CombatPathingGoalPolicyFindAttackLocation,CombatPathingSearchPolicyStandard>,BSPathingRequest>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<BSPathingRequest>; the name our header has for it from CommonLib; LE: Create)
+// Lazy-init MM singleton, allocate 0x170-byte CombatPathingRequestGeneric, construct and initialise its fields.
+// Fields at 0x118 and beyond lie past the known CombatPathingRequest prefix, so they stay as raw offsets.
+BSPathingRequest* BSTDerivedCreator::CreateImpl_14088f400() {
+    SKD_FN(14088f400);
+    return (BSPathingRequest*)new made::CombatPathingRequestGeneric_CombatPathingRequestGeneric_CombatPathingGoalPolicyFindAttackLocat;
 }
 
 // sub_14088f4e0  name: BSTDerivedCreator<CombatPathingRequestGeneric<CombatPathingGoalPolicyFindAttackLocation,CombatPathingSearchPolicyStandard>,BSPathingRequest>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<CombatPathingRequestGeneric<CombatPathingGoalPolicyFindAttackLocation,CombatPathingSearchPolicyStandard>,BSPathingRequest>::`scalar deleting destructor', vtable sim 0.73)
@@ -346,37 +353,38 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_14088f4e0(unsigned int delete
     return this;  // src: GUESS (low)
 }
 
+namespace made {
+namespace {
+struct CombatPathingRequestGeneric_CombatPathingRequestGeneric_CombatPathingGoalPolicyFlank_CombatPat : CombatPathingRequest {
+    char more[0x50];
+
+    __forceinline CombatPathingRequestGeneric_CombatPathingRequestGeneric_CombatPathingGoalPolicyFlank_CombatPat() {
+        CombatPathingRequest* request = (CombatPathingRequest*)this;
+        (*(void**)request) = CombatPathingRequestGeneric_CombatPathingRequestGeneric_CombatPathingGoalPolicyFlank_CombatPat_vftable;
+        ((Struct_140893470_request*)request)->unk128 = 0;
+        ((Struct_140893470_request*)request)->unk130 = 0;
+        ((Struct_140893470_request*)request)->unk138 = 0;
+        ((Struct_140893470_request*)request)->unk140 = 0;
+        ((Struct_140893470_request*)request)->unk148 = 0;
+        ((Struct_140893470_request*)request)->unk150 = 0;
+        ((Struct_140893470_request*)request)->unk158 = 0;
+        ((Struct_140893470_request*)request)->unk15B = 0;
+        ((Struct_140893470_request*)request)->unk160 = 0;
+        ((Struct_140893470_request*)request)->unk168 = 0;
+        *(unsigned long long*)((Struct_140893470_request*)request)->unk17C = 0;
+        ((Struct_140893470_request*)request)->unk184 = 0;
+        _ReadWriteBarrier();  // publish the zeroed fields before the vtable swap below
+        ((Struct_140893470_request*)request)->unk188 = g_BSTDerivedCreator_CreateImpl_93470_data;
+        ((Struct_140893470_request*)request)->unk198 = 0;
+    }
+};
+}
+}  // namespace made
+
 // sub_140893470  name: BSTDerivedCreator<CombatPathingRequestGeneric<CombatPathingGoalPolicyFlank,CombatPathingSearchPolicyFlank>,BSPathingRequest>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<BSPathingRequest>; the name our header has for it from CommonLib; LE: Create)
 BSPathingRequest* BSTDerivedCreator::CreateImpl_CombatPathingGoalPolicyFlank_CombatPathingSearchPolicyFlank_BSPathingRequest() {
     SKD_FN(140893470);
-    try {
-        // the allocated object is larger than CombatPathingRequest; fields past 0x118 are written by offset
-        CombatPathingRequest* request = (CombatPathingRequest*)MemoryManager::Instance().Allocate(0x1a8, 0, false);  // src: GUESS (medium)
-        if (request) {
-            request->Construct();  // src: GUESS (low)
-            // vtable pointer of the generic subclass (offset 0 is _refCount in the base layout)
-            (*(void**)request) = CombatPathingRequestGeneric_CombatPathingRequestGeneric_CombatPathingGoalPolicyFlank_CombatPat_vftable;
-            ((Struct_140893470_request*)request)->unk128 = 0;
-            ((Struct_140893470_request*)request)->unk130 = 0;
-            ((Struct_140893470_request*)request)->unk138 = 0;
-            ((Struct_140893470_request*)request)->unk140 = 0;
-            ((Struct_140893470_request*)request)->unk148 = 0;
-            ((Struct_140893470_request*)request)->unk150 = 0;
-            ((Struct_140893470_request*)request)->unk158 = 0;
-            ((Struct_140893470_request*)request)->unk15B = 0;
-            ((Struct_140893470_request*)request)->unk160 = 0;
-            ((Struct_140893470_request*)request)->unk168 = 0;
-            *(unsigned long long*)((Struct_140893470_request*)request)->unk17C = 0;
-            ((Struct_140893470_request*)request)->unk184 = 0;
-            _ReadWriteBarrier();  // publish the zeroed fields before the vtable swap below
-            ((Struct_140893470_request*)request)->unk188 = g_BSTDerivedCreator_CreateImpl_93470_data;
-            ((Struct_140893470_request*)request)->unk198 = 0;
-            return request;  // src: GUESS (low)
-        }
-        return request;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    return (BSPathingRequest*)new made::CombatPathingRequestGeneric_CombatPathingRequestGeneric_CombatPathingGoalPolicyFlank_CombatPat;
 }
 
 // sub_140893570  name: BSTDerivedCreator<CombatPathingRequestGeneric<CombatPathingGoalPolicyFlank,CombatPathingSearchPolicyFlank>,BSPathingRequest>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<CombatPathingRequestGeneric<CombatPathingGoalPolicyFlank,CombatPathingSearchPolicyFlank>,BSPathingRequest>::`scalar deleting destructor', vtable sim 0.73)
@@ -389,31 +397,32 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatPathingGoalPolicyFlank_
     return this;  // src: GUESS (low)
 }
 
+MADE_BY(CombatPathingRequest_Base, 0x118, 1408e4d90);
+namespace made {
+namespace {
+struct CombatPathingRequestGeneric_CombatPathingRequestGeneric_CombatPathingGoalPolicyFlankDistant_Co : CombatPathingRequest_Base {
+    char more[0x30];
+
+    __forceinline CombatPathingRequestGeneric_CombatPathingRequestGeneric_CombatPathingGoalPolicyFlankDistant_Co() {
+        CombatPathingRequest* rawMemory = (CombatPathingRequest*)this;
+        Struct_1408939c0_request* request = (Struct_1408939c0_request*)rawMemory;
+        request->vtbl = CombatPathingRequestGeneric_CombatPathingRequestGeneric_CombatPathingGoalPolicyFlankDistant_Co_vftable;
+        request->unk118 = 0;
+        request->unk120 = 0;
+        request->unk128 = 0;
+        request->unk138 = 0;
+        request->unk140 = 0;
+        request->unk143 = 0;
+    }
+};
+}
+}  // namespace made
+
 // sub_1408939c0  name: BSTDerivedCreator<CombatPathingRequestGeneric<CombatPathingGoalPolicyFlankDistant,CombatPathingSearchPolicyStandard>,BSPathingRequest>::Create  // src: LE_MAP (?Create@?$BSTDerivedCreator@V?$CombatPathingRequestGeneric@VCombatPathingGoalPolicyFlankDistant@@VCombatPathingSearchPolicyStandard@@@@VBSPathingRequest@@@@UBEPAVBSPathingRequest@@XZ, pair by vtable; the FO4 pair, by vtable, has the same name; CommonLib: BSTDerivedCreator<CombatPathingRequestGeneric<CombatPathingGoalPolicyFlankDistant,CombatPathingSearchPolicyStandard>,BSPathingRequest>::CreateImpl)
 // Allocates and constructs a 0x148-byte CombatPathingRequestGeneric (flank-distant goal / standard search policy); returns it or null.
 BSPathingRequest* BSTDerivedCreator::Create_CombatPathingGoalPolicyFlankDistant() {
     SKD_FN(1408939c0);
-    try {
-        // one-time init of the memory manager singleton
-        CombatPathingRequest* rawMemory = (CombatPathingRequest*)MemoryManager::Instance().Allocate(0x148, 0, false);  // src: GUESS (medium)
-        Struct_1408939c0_request* request = (Struct_1408939c0_request*)rawMemory;  // src: GUESS (medium)
-        if (rawMemory) {
-            // constructor helper runs on the fresh block before the fields below are set
-            rawMemory->Construct();  // src: GUESS (low)
-            // vtable-style pointer at offset 0, then zero the tail fields
-            request->vtbl = CombatPathingRequestGeneric_CombatPathingRequestGeneric_CombatPathingGoalPolicyFlankDistant_Co_vftable;
-            request->unk118 = 0;
-            request->unk120 = 0;
-            request->unk128 = 0;
-            request->unk138 = 0;
-            request->unk140 = 0;
-            request->unk143 = 0;
-            return (BSPathingRequest*)(request);  // src: GUESS (low)
-        }
-        return rawMemory;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    return (BSPathingRequest*)new made::CombatPathingRequestGeneric_CombatPathingRequestGeneric_CombatPathingGoalPolicyFlankDistant_Co;
 }
 
 // sub_140893a80  name: BSTDerivedCreator<CombatPathingRequestGeneric<CombatPathingGoalPolicyFlankDistant,CombatPathingSearchPolicyStandard>,BSPathingRequest>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<CombatPathingRequestGeneric<CombatPathingGoalPolicyFlankDistant,CombatPathingSearchPolicyStandard>,BSPathingRequest>::`scalar deleting destructor', vtable sim 0.73)
@@ -431,22 +440,18 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_140893a80(unsigned int flags 
 BSPathingRequest* BSTDerivedCreator::CreateImpl_1408a21e0() {
     SKD_FN(1408a21e0);
     Struct_1408a21e0_request* request;  // src: GUESS (medium)
-    try {
-        request = (Struct_1408a21e0_request*)MemoryManager::Instance().Allocate(0x130, 0, 0);  // src: GUESS (low)
-        if (!request)
-            return 0;
-        CombatPathingRequest_ctor_e4d90((void**)request);  // src: GUESS (low)
-        // vtable pointer at offset 0 of the generic request
-        request->vtbl = CombatPathingRequestGeneric_CombatPathingRequestGeneric_CombatPathingGoalPolicyFindHideCover_C_vftable;
-        // tail fields lie past the header's known prefix (0x118+), so they stay raw offsets
-        request->unk118 = 0;
-        request->unk120 = 0;
-        request->unk128 = 0;
-        request->unk12B = 0;
-        return (BSPathingRequest*)(request);  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    request = (Struct_1408a21e0_request*)MemoryManager::Instance().Allocate(0x130, 0, 0);  // src: GUESS (low)
+    if (!request)
+        return 0;
+    CombatPathingRequest_ctor_e4d90((void**)request);  // src: GUESS (low)
+    // vtable pointer at offset 0 of the generic request
+    request->vtbl = CombatPathingRequestGeneric_CombatPathingRequestGeneric_CombatPathingGoalPolicyFindHideCover_C_vftable;
+    // tail fields lie past the header's known prefix (0x118+), so they stay raw offsets
+    request->unk118 = 0;
+    request->unk120 = 0;
+    request->unk128 = 0;
+    request->unk12B = 0;
+    return (BSPathingRequest*)(request);  // src: GUESS (low)
 }
 
 // sub_1408a22a0  name: BSTDerivedCreator<CombatPathingRequestGeneric<CombatPathingGoalPolicyFindHideCover,CombatPathingSearchPolicyStandard>,BSPathingRequest>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<BSPathingRequest>; the LE vtable of the class has the same number of slots and this function there; 120 of 120 other sourced functions in this slot have the name)
@@ -460,16 +465,13 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_1408a22a0(unsigned int freeFl
     return this;  // src: GUESS (low)
 }
 
-// sub_1408a3dd0  name: BSTDerivedCreator<CombatPathingRequestGeneric<CombatPathingGoalPolicyFlee,CombatPathingSearchPolicyStandard>,BSPathingRequest>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<BSPathingRequest>; the name our header has for it from CommonLib; LE: Create)
-// sub_1408a3dd0: guarded alloc of 0x140-byte CombatPathingRequestGeneric<Flee,Standard>, init fields, return it (or null)
-BSPathingRequest* BSTDerivedCreator::CreateImpl_CombatPathingGoalPolicyFlee_CombatPathingSearchPolicyStandard_BSPathingRequest() {
-    SKD_FN(1408a3dd0);
-    // one-time init of the memory manager before the first allocation
-    Struct_1408a3dd0_request* request = (Struct_1408a3dd0_request*)MemoryManager::Instance().Allocate(0x140, 0, false);  // src: GUESS (medium)
-    if (request) {
-        // runs the CombatPathingRequest base constructor on the fresh block
-        CombatPathingRequest_ctor_e4d90((void**)request);  // src: GUESS (low)
-        // store vtable pointer of the generic request type
+namespace made {
+namespace {
+struct CombatPathingRequestGeneric_CombatPathingRequestGeneric_CombatPathingGoalPolicyFlee_CombatPath : CombatPathingRequest_Base {
+    char more[0x28];
+
+    __forceinline CombatPathingRequestGeneric_CombatPathingRequestGeneric_CombatPathingGoalPolicyFlee_CombatPath() {
+        Struct_1408a3dd0_request* request = (Struct_1408a3dd0_request*)this;
         request->vtbl = CombatPathingRequestGeneric_CombatPathingRequestGeneric_CombatPathingGoalPolicyFlee_CombatPath_vftable;
         request->unk118 = NiPoint3_ZERO;
         request->unk11C = g_HighProcessData_ctor_float;
@@ -479,9 +481,16 @@ BSPathingRequest* BSTDerivedCreator::CreateImpl_CombatPathingGoalPolicyFlee_Comb
         request->unk130 = 0;
         request->unk138 = 0;
         request->unk13B = 0;
-        return (BSPathingRequest*)(request);  // src: GUESS (low)
     }
-    return (BSPathingRequest*)(request);  // src: GUESS (low)
+};
+}
+}  // namespace made
+
+// sub_1408a3dd0  name: BSTDerivedCreator<CombatPathingRequestGeneric<CombatPathingGoalPolicyFlee,CombatPathingSearchPolicyStandard>,BSPathingRequest>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<BSPathingRequest>; the name our header has for it from CommonLib; LE: Create)
+// sub_1408a3dd0: guarded alloc of 0x140-byte CombatPathingRequestGeneric<Flee,Standard>, init fields, return it (or null)
+BSPathingRequest* BSTDerivedCreator::CreateImpl_CombatPathingGoalPolicyFlee_CombatPathingSearchPolicyStandard_BSPathingRequest() {
+    SKD_FN(1408a3dd0);
+    return (BSPathingRequest*)new made::CombatPathingRequestGeneric_CombatPathingRequestGeneric_CombatPathingGoalPolicyFlee_CombatPath;
 }
 
 // sub_1408a3ec0  name: BSTDerivedCreator<CombatPathingRequestGeneric<CombatPathingGoalPolicyFlee,CombatPathingSearchPolicyStandard>,BSPathingRequest>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<CombatPathingRequestGeneric<CombatPathingGoalPolicyFlee,CombatPathingSearchPolicyStandard>,BSPathingRequest>::`scalar deleting destructor', vtable sim 0.73)
@@ -496,15 +505,13 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_1408a3ec0(unsigned int flags 
     return this;  // src: GUESS (low)
 }
 
-// sub_1408bd660  name: BSTDerivedCreator<CombatPathingRequestGeneric<CombatPathingGoalPolicyReturnToCombatArea,CombatPathingSearchPolicyStandard>,BSPathingRequest>::Create  // src: LE_MAP (?Create@?$BSTDerivedCreator@V?$CombatPathingRequestGeneric@VCombatPathingGoalPolicyReturnToCombatArea@@VCombatPathingSearchPolicyStandard@@@@VBSPathingRequest@@@@UBEPAVBSPathingRequest@@XZ, pair by vtable; the FO4 pair, by vtable, has the same name; CommonLib: BSTDerivedCreator<CombatPathingRequestGeneric<CombatPathingGoalPolicyReturnToCombatArea,CombatPathingSearchPolicyStandard>,BSPathingRequest>::CreateImpl)
-// sub_1408bd660: lazy-init MM guard, allocate 0x160-byte CombatPathingRequestGeneric, run base ctor, set vtable, zero fields; returns object or null.
-BSPathingRequest* BSTDerivedCreator::Create_CombatPathingGoalPolicyReturnToCombatArea() {
-    SKD_FN(1408bd660);
-    // Offsets past the known prefix (0x128+) are not in the header, so they are written through a char* cast.
-    CombatPathingRequest* request;  // src: GUESS (medium)
-    request = (CombatPathingRequest*)MemoryManager::Instance().Allocate(0x160, 0, false);  // src: GUESS (low)
-    if (request) {
-        request->Construct();  // src: GUESS (low)
+namespace made {
+namespace {
+struct CombatPathingRequestGeneric_CombatPathingRequestGeneric_CombatPathingGoalPolicyReturnToCombatA : CombatPathingRequest {
+    char more[0x8];
+
+    __forceinline CombatPathingRequestGeneric_CombatPathingRequestGeneric_CombatPathingGoalPolicyReturnToCombatA() {
+        CombatPathingRequest* request = (CombatPathingRequest*)this;
         *(void**)request = CombatPathingRequestGeneric_CombatPathingRequestGeneric_CombatPathingGoalPolicyReturnToCombatA_vftable;
         ((Struct_1408bd660_request*)request)->unk128 = 0;
         ((Struct_1408bd660_request*)request)->unk130 = 0;
@@ -514,9 +521,16 @@ BSPathingRequest* BSTDerivedCreator::Create_CombatPathingGoalPolicyReturnToComba
         ((Struct_1408bd660_request*)request)->unk150 = 0;
         ((Struct_1408bd660_request*)request)->unk158 = 0;
         ((Struct_1408bd660_request*)request)->unk15B = 0;
-        return request;  // src: GUESS (low)
     }
-    return request;  // src: GUESS (low)
+};
+}
+}  // namespace made
+
+// sub_1408bd660  name: BSTDerivedCreator<CombatPathingRequestGeneric<CombatPathingGoalPolicyReturnToCombatArea,CombatPathingSearchPolicyStandard>,BSPathingRequest>::Create  // src: LE_MAP (?Create@?$BSTDerivedCreator@V?$CombatPathingRequestGeneric@VCombatPathingGoalPolicyReturnToCombatArea@@VCombatPathingSearchPolicyStandard@@@@VBSPathingRequest@@@@UBEPAVBSPathingRequest@@XZ, pair by vtable; the FO4 pair, by vtable, has the same name; CommonLib: BSTDerivedCreator<CombatPathingRequestGeneric<CombatPathingGoalPolicyReturnToCombatArea,CombatPathingSearchPolicyStandard>,BSPathingRequest>::CreateImpl)
+// sub_1408bd660: lazy-init MM guard, allocate 0x160-byte CombatPathingRequestGeneric, run base ctor, set vtable, zero fields; returns object or null.
+BSPathingRequest* BSTDerivedCreator::Create_CombatPathingGoalPolicyReturnToCombatArea() {
+    SKD_FN(1408bd660);
+    return (BSPathingRequest*)new made::CombatPathingRequestGeneric_CombatPathingRequestGeneric_CombatPathingGoalPolicyReturnToCombatA;
 }
 
 // sub_1408bd730  name: BSTDerivedCreator<CombatPathingRequestGeneric<CombatPathingGoalPolicyReturnToCombatArea,CombatPathingSearchPolicyStandard>,BSPathingRequest>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<CombatPathingRequestGeneric<CombatPathingGoalPolicyReturnToCombatArea,CombatPathingSearchPolicyStandard>,BSPathingRequest>::`scalar deleting destructor', vtable sim 0.73)
@@ -567,22 +581,18 @@ BSTDerivedCreator* BSTDerivedCreator::VBSPathingRequest(char flags) {
 // sub_1408cbaa0: lazy MM init, allocate 0x168-byte CombatPathingRequestGeneric, construct, zero tail fields.
 BSPathingRequest* BSTDerivedCreator::CreateImpl_CombatPathingGoalPolicySearch() {
     SKD_FN(1408cbaa0);
-    try {
-        // MemoryManager returns untyped storage; the request object is built in place below
-        CombatPathingRequest* obj = (CombatPathingRequest*)MemoryManager::Instance().Allocate(0x168, 0, false);  // src: GUESS (high) (allocation result is the returned object)
-        Struct_1408cbaa0_req* req = (Struct_1408cbaa0_req*)obj;  // src: GUESS (medium) (same allocation viewed as raw bytes for tail-field writes)
-        if (!obj)
-            return 0;
-        obj->Construct();  // src: GUESS (low)
-        req->vtbl = CombatPathingRequestGeneric_CombatPathingRequestGeneric_CombatPathingGoalPolicySearch_CombatPa_vftable;
-        CombatPathingRequestGeneric_ctor(&req->unk118);
-        req->unk158 = 0;
-        req->unk160 = 0;
-        req->unk163 = 0;
-        return obj;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    // MemoryManager returns untyped storage; the request object is built in place below
+    CombatPathingRequest* obj = (CombatPathingRequest*)MemoryManager::Instance().Allocate(0x168, 0, false);  // src: GUESS (high) (allocation result is the returned object)
+    Struct_1408cbaa0_req* req = (Struct_1408cbaa0_req*)obj;  // src: GUESS (medium) (same allocation viewed as raw bytes for tail-field writes)
+    if (!obj)
+        return 0;
+    obj->Construct();  // src: GUESS (low)
+    req->vtbl = CombatPathingRequestGeneric_CombatPathingRequestGeneric_CombatPathingGoalPolicySearch_CombatPa_vftable;
+    CombatPathingRequestGeneric_ctor(&req->unk118);
+    req->unk158 = 0;
+    req->unk160 = 0;
+    req->unk163 = 0;
+    return obj;  // src: GUESS (low)
 }
 
 // sub_1408cbb60  name: BSTDerivedCreator<CombatPathingRequestGeneric<CombatPathingGoalPolicySearch,CombatPathingSearchPolicyStandard>,BSPathingRequest>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<CombatPathingRequestGeneric<CombatPathingGoalPolicySearch,CombatPathingSearchPolicyStandard>,BSPathingRequest>::`scalar deleting destructor', vtable sim 0.73)
@@ -634,21 +644,17 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_1408cc1a0(unsigned int flags 
 // Allocates and constructs a CombatPathingRequestGeneric<FindCover,Standard> (0x130 bytes); returns null on alloc failure.
 BSPathingRequest* BSTDerivedCreator::Create_CombatPathingGoalPolicyFindCover() {
     SKD_FN(1408d4f70);
-    try {
-        CombatPathingRequest* request = (CombatPathingRequest*)MemoryManager::Instance().Allocate(0x130, 0, false);  // src: GUESS (medium)
-        if (!request)
-            return 0;
-        request->Construct();  // src: GUESS (low)
-        *(void**)request = CombatPathingRequestGeneric_CombatPathingRequestGeneric_CombatPathingGoalPolicyFindCover_Comba_vftable;
-        // Trailing fields past the inferred prefix (0x118..0x12B) are zeroed by the caller's contract.
-        ((Struct_1408d4f70_request*)request)->unk118 = 0;
-        ((Struct_1408d4f70_request*)request)->unk120 = 0;
-        ((Struct_1408d4f70_request*)request)->unk128 = 0;
-        ((Struct_1408d4f70_request*)request)->unk12B = 0;
-        return request;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    CombatPathingRequest* request = (CombatPathingRequest*)MemoryManager::Instance().Allocate(0x130, 0, false);  // src: GUESS (medium)
+    if (!request)
+        return 0;
+    request->Construct();  // src: GUESS (low)
+    *(void**)request = CombatPathingRequestGeneric_CombatPathingRequestGeneric_CombatPathingGoalPolicyFindCover_Comba_vftable;
+    // Trailing fields past the inferred prefix (0x118..0x12B) are zeroed by the caller's contract.
+    ((Struct_1408d4f70_request*)request)->unk118 = 0;
+    ((Struct_1408d4f70_request*)request)->unk120 = 0;
+    ((Struct_1408d4f70_request*)request)->unk128 = 0;
+    ((Struct_1408d4f70_request*)request)->unk12B = 0;
+    return request;  // src: GUESS (low)
 }
 
 // sub_1408d5030  name: BSTDerivedCreator<CombatPathingRequestGeneric<CombatPathingGoalPolicyFindCover,CombatPathingSearchPolicyStandard>,BSPathingRequest>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<CombatPathingRequestGeneric<CombatPathingGoalPolicyFindCover,CombatPathingSearchPolicyStandard>,BSPathingRequest>::`scalar deleting destructor', vtable sim 0.73)

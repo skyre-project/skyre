@@ -36,28 +36,24 @@ extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long lon
 extern "C" void __cdecl std_vector_ctor_4f4c0(void* p);  // 14134f4c0
 extern "C" void __cdecl std_vector_dtor_6e7a0(void* p);  // 14126e7a0
 
-extern "C" void* sub_14134f370() {
-    try {
-        Struct_14134f370_p* p = (Struct_14134f370_p*)g_bnet_ModDetails_dtor_pItem(0xAB58);
-        crt_memset(p, 0, 0xAB58);
-        bnet_Mods_ContentBase_ctor(p);
-        crt_memset(&p->mediaInfo, 0, 0x5A8);
-        bnet_Mods_MediaInfo_ctor(&p->mediaInfo);
-        p->unk5CF8 = 0;
-        p->unk5D00 = 0;
-        p->unk5D08 = 0;
-        p->unk5D10 = 0;
-        p->unkA0F8 = 0;
-        p->unkA100 = 0;
-        p->unkA108 = 0;
-        p->unkA110 = 0;
-        EHVectorConstructorIterator(&p->lists, 0x18, 0xC, std_vector_ctor_4f4c0, std_vector_dtor_6e7a0);
-        p->unkAB38 = 0;
-        p->unkAB40 = 0;
-        p->unkAB48 = 0;
-        p->unkAB50 = 0;
-        return p;
-    } catch (...) {
-        throw;
-    }
+extern "C" void* sub_14134f370() throw(...) {
+    Struct_14134f370_p* p = (Struct_14134f370_p*)g_bnet_ModDetails_dtor_pItem(0xAB58);
+    crt_memset(p, 0, 0xAB58);
+    bnet_Mods_ContentBase_ctor(p);
+    crt_memset(&p->mediaInfo, 0, 0x5A8);
+    bnet_Mods_MediaInfo_ctor(&p->mediaInfo);
+    p->unk5CF8 = 0;
+    p->unk5D00 = 0;
+    p->unk5D08 = 0;
+    p->unk5D10 = 0;
+    p->unkA0F8 = 0;
+    p->unkA100 = 0;
+    p->unkA108 = 0;
+    p->unkA110 = 0;
+    EHVectorConstructorIterator(&p->lists, 0x18, 0xC, std_vector_ctor_4f4c0, std_vector_dtor_6e7a0);
+    p->unkAB38 = 0;
+    p->unkAB40 = 0;
+    p->unkAB48 = 0;
+    p->unkAB50 = 0;
+    return p;
 }

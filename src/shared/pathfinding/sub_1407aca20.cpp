@@ -12,15 +12,11 @@ struct Struct_1407aca20_slot {
 static_assert(sizeof(Struct_1407aca20_slot) == 0x8, "Struct_1407aca20_slot layout");
 }
 
-extern "C" void sub_1407aca20(Struct_1407aca20_slot* slot /* src: GUESS (medium) */) {
-    try {
-        void* obj = slot->target;  // src: GUESS (medium)
-        if (obj) {
-            // vfunc 0x18 is a query; vfunc 0 is called with 1 only when it reports false
-            if (!(*(unsigned (**)(void*))(*(char**)obj + 0x18))(obj))
-                ((PolymorphicObject*)obj)->DeletingDtor(1);
-        }
-    } catch (...) {
-        throw;
+extern "C" void sub_1407aca20(Struct_1407aca20_slot* slot /* src: GUESS (medium) */) throw(...) {
+    void* obj = slot->target;  // src: GUESS (medium)
+    if (obj) {
+        // vfunc 0x18 is a query; vfunc 0 is called with 1 only when it reports false
+        if (!(*(unsigned (**)(void*))(*(char**)obj + 0x18))(obj))
+            ((PolymorphicObject*)obj)->DeletingDtor(1);
     }
 }

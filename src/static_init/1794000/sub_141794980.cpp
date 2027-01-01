@@ -5,15 +5,11 @@
 
 extern "C" void* DAT_143230760;
 
-extern "C" void sub_141794980(void) {
-  try {
+extern "C" void sub_141794980(void) noexcept {
     NiRefObject* obj = (NiRefObject*)Main_spWeatherRoot;
     if (obj) {
-      if (_InterlockedExchangeAdd((volatile long*)&obj->_refCount, -1) == 1) {
-        obj->DeleteThis();
-      }
-    }
-  } catch (...) {
-    throw;
+  if (_InterlockedExchangeAdd((volatile long*)&obj->_refCount, -1) == 1) {
+    obj->DeleteThis();
   }
+    }
 }

@@ -127,7 +127,7 @@ struct NiPSysEmitterLifeSpanCtlr : public NiPSysModifierFloatCtlr {
     // flat union member was: const NiPSysEmitterLifeSpanCtlr_vtbl* vtbl;   // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void** CreateClone(NiCloningProcess* data /* src: FO4_PDB */ /* src: GUESS (low) */);               // sub_140fae7e0
+    __declspec(noinline) void** CreateClone(NiCloningProcess* data /* src: FO4_PDB */ /* src: GUESS (low) */);               // sub_140fae7e0
     SKD_METHOD NiPSysEmitterLifeSpanCtlr* Construct_140fae9c0(const char* name /* src: GUESS (low) */); // sub_140fae9c0
     SKD_METHOD NiPSysEmitterLifeSpanCtlr* Construct_140fae9f0(); // sub_140fae9f0
     SKD_METHOD bool InterpTargetIsCorrectType(NiObjectNET* subject /* src: FO4_PDB */ /* src: GUESS (low) */);           // sub_140faea20

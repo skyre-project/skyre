@@ -1,7 +1,6 @@
 // ActorPackage: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ActorPackage.h
 #include "types/ActorPackage.h"
-#include "types/Struct_1406e01d0.h"
 #include "types/TESPackage.h"
 #include "types/BGSLoadGameBuffer.h"
 #include "types/TESForm.h"
@@ -40,8 +39,8 @@ extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" void TESPackage_SetPackType(TESPackage* self, int packType);  // 140497810
 extern "C" bool BGSSaveLoadGame_AddChangedFormID(long long self, unsigned int oldFormId, unsigned int newFormId);  // 140618000
 extern "C" void BGSLoadGameBuffer_LoadDataEndian(BGSLoadGameBuffer* s, void* dst, unsigned n);  // 140637e70
-extern "C" void ActorPackage_NullOut(Struct_1406e01d0* self);  // 1406e0300
-extern "C" void ActorPackage_SetPackageData(Struct_1406e01d0* self, void** n);  // 1406e0f50
+extern "C" void ActorPackage_NullOut(ActorPackage* self);  // 1406e0300
+extern "C" void ActorPackage_SetPackageData(ActorPackage* self, void** n);  // 1406e0f50
 extern "C" void* ActorPackageData_CreateActorPackageData(char* self);  // 1406e1000
 extern "C" void* ActorPackageData_CreateActorPackageDataFromType(int a1);  // 1406e1210
 extern "C" void* RTDynamicCast_a97da(void* p, long offset, void* fromType, void* toType, int isReference);  // 1415a97da
@@ -100,7 +99,7 @@ extern "C" char* off_1420B2A50[];
 extern "C" char str_14191e3b0[];
 // Opaque_1406e0e20_arg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1406e0e20_arg;
-extern "C" void ActorPackage_ClearPackage(Struct_1406e01d0* self, BGSTypedItem* obj, Opaque_1406e0e20_arg* arg);  // 1406e0e60
+extern "C" void ActorPackage_ClearPackage(ActorPackage* self, BGSTypedItem* obj, Opaque_1406e0e20_arg* arg);  // 1406e0e60
 namespace {
 // Struct_1406e0e60_ownedRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406e0e60_ownedRef {
@@ -116,7 +115,7 @@ extern "C" char TESPackage_GetIsCreated(void*);  // 140497360
 // sub_1406e08a0: deserializes an active effect/hazard object and resolves its form and target handle
 void ActorPackage::LoadGame(BGSLoadGameBuffer* loadBuffer /* src: GUESS (medium) */) {
     SKD_FN(1406e08a0);
-    ActorPackage_NullOut(((Struct_1406e01d0*)this));
+    ActorPackage_NullOut(((ActorPackage*)this));
 
     int rawFormId = 0;  // src: GUESS (medium) read from the stream
     bool readOk = loadBuffer->ReadTag3(&rawFormId);  // src: GUESS (medium)
@@ -129,21 +128,21 @@ void ActorPackage::LoadGame(BGSLoadGameBuffer* loadBuffer /* src: GUESS (medium)
         loadBuffer->LoadDataEndian(&cpackType, 1u);
         if ((unsigned char)cpackType == 0xFF) {
             storedAsRawId = true;
-            *(uintptr_t*)&((Struct_1406e01d0*)this)->package = (unsigned int)rawFormId;
+            *(uintptr_t*)&((ActorPackage*)this)->package = (unsigned int)rawFormId;
         } else {
             TESForm* form = (TESForm*)TESPackage::CreatePackage((unsigned int)(int)cpackType, 0, 0, 0);  // src: GUESS (medium)
-            ((Struct_1406e01d0*)this)->package = form;
+            ((ActorPackage*)this)->package = form;
             BGSSaveLoadGame_AddChangedFormID(pSaveLoadGame, rawFormId, form->formID);
-            TESForm* obj = (TESForm*)((Struct_1406e01d0*)this)->package;
+            TESForm* obj = (TESForm*)((ActorPackage*)this)->package;
             obj->LoadGame((BGSLoadFormBuffer*)loadBuffer);
-            char* refObj = (char*)((Struct_1406e01d0*)this)->package;  // src: GUESS (low)
+            char* refObj = (char*)((ActorPackage*)this)->package;  // src: GUESS (low)
             _InterlockedIncrement((volatile long*)(refObj + 0xDC));
         }
     } else {
         Struct_1406e08a0_refObj* refObj = (Struct_1406e08a0_refObj*)TESForm_GetFormByNumericID(rawFormId);  // src: GUESS (low)
         if (!refObj || refObj->formType != 0x4F)
             refObj = nullptr;
-        ((Struct_1406e01d0*)this)->package = refObj;
+        ((ActorPackage*)this)->package = refObj;
         if (refObj)
             _InterlockedIncrement((volatile long*)((Struct_1406e08a0_refObj_2*)refObj)->refCount);
     }
@@ -151,27 +150,27 @@ void ActorPackage::LoadGame(BGSLoadGameBuffer* loadBuffer /* src: GUESS (medium)
     signed char cpackDataType /* name src: FO4_PDB */ = -1;  // name was: kindOrNone (GUESS medium) -1 means no secondary handler is stored
     loadBuffer->LoadDataEndian(&cpackDataType, 1u);
     if ((unsigned char)cpackDataType != 0xFF) {
-        ActorPackage_SetPackageData(((Struct_1406e01d0*)this), nullptr);
-        TESPackage* cachedObj = (TESPackage*)((Struct_1406e01d0*)this)->package;  // src: GUESS (low)
+        ActorPackage_SetPackageData(((ActorPackage*)this), nullptr);
+        TESPackage* cachedObj = (TESPackage*)((ActorPackage*)this)->package;  // src: GUESS (low)
         if (cachedObj) {
             cachedObj->SetPackType(cpackDataType);  // src: GUESS (low)
-            void** handler = (void**)ActorPackageData_CreateActorPackageData((char*)((Struct_1406e01d0*)this)->package);  // src: GUESS (low)
-            ActorPackage_SetPackageData(((Struct_1406e01d0*)this), handler);
+            void** handler = (void**)ActorPackageData_CreateActorPackageData((char*)((ActorPackage*)this)->package);  // src: GUESS (low)
+            ActorPackage_SetPackageData(((ActorPackage*)this), handler);
             if (handler)
                 (*(void(__fastcall**)(void**, char*))(*(uintptr_t*)handler + 0x30))(handler, (char*)loadBuffer);
             goto LABEL_20;
         }
         void** handler2 = (void**)ActorPackageData_CreateActorPackageDataFromType(cpackDataType);  // src: GUESS (low)
-        ActorPackage_SetPackageData(((Struct_1406e01d0*)this), handler2);
+        ActorPackage_SetPackageData(((ActorPackage*)this), handler2);
         if (handler2)
             (*(void(__fastcall**)(void**, char*))(*(uintptr_t*)handler2 + 0x30))(handler2, (char*)loadBuffer);
     }
-    ActorPackage_SetPackageData(((Struct_1406e01d0*)this), nullptr);
+    ActorPackage_SetPackageData(((ActorPackage*)this), nullptr);
 
 LABEL_20:
-    BGSLoadGameBuffer_LoadDataEndian(loadBuffer, &((Struct_1406e01d0*)this)->currentProcedureIndex, 4u);
-    loadBuffer->LoadDataEndian(&((Struct_1406e01d0*)this)->packageStartTime, 4u);
-    loadBuffer->LoadDataEndian(&((Struct_1406e01d0*)this)->modifiedPackageFlag, 4u);
+    BGSLoadGameBuffer_LoadDataEndian(loadBuffer, &((ActorPackage*)this)->currentProcedureIndex, 4u);
+    loadBuffer->LoadDataEndian(&((ActorPackage*)this)->packageStartTime, 4u);
+    loadBuffer->LoadDataEndian(&((ActorPackage*)this)->modifiedPackageFlag, 4u);
     loadBuffer->LoadDataEndian(((unsigned char*)&((clib::ActorPackage*)this)->modifiedInterruptFlag), 2u);
     loadBuffer->LoadDataEndian(&(*(unsigned char*)&((clib::ActorPackage*)this)->actorPackageFlags), 1u);
     loadBuffer->LoadDataEndian(((unsigned char*)&((clib::ActorPackage*)this)->preferredSpeed), 1u);
@@ -190,11 +189,11 @@ LABEL_20:
         handleVal = handleOut;
     }
 
-    ((Struct_1406e01d0*)this)->unk18 = handleVal;
+    ((ActorPackage*)this)->unk18 = handleVal;
     if (storedAsRawId)
         (*(unsigned char*)&((clib::ActorPackage*)this)->actorPackageFlags) |= 1u;
     if (readOk)
-        ActorPackage_NullOut(((Struct_1406e01d0*)this));
+        ActorPackage_NullOut(((ActorPackage*)this));
 }
 
 // sub_1406e0b40  name: ActorPackage::InitLoadGame  // src: FO4_PDB (ActorPackage::InitLoadGame, obj order: same position between paired neighbours, sim 0.84)
@@ -260,7 +259,7 @@ int ActorPackage::InitLoadGame(BGSLoadGameBuffer* apLoadGameBuffer /* name src: 
 // sub_1406e0c90: package state update; clears flag bit 0 at +0x2A, dispatches virtual calls, logs and replaces package data on type change.
 char ActorPackage::FinishLoadGame(BGSLoadGameBuffer* apLoadGameBuffer /* name src: FO4_PDB */) {
     SKD_FN(1406e0c90);
-    Struct_1406e01d0* self /* src: GUESS (high) */ = (Struct_1406e01d0*)this;
+    ActorPackage* self /* src: GUESS (high) */ = (ActorPackage*)this;
     unsigned char flags = (((Struct_1406e0c90_self_2*)self)->flags);  // src: GUESS (high)
     char result = 0;  // src: GUESS (high)
     TESPackage* data;  // src: GUESS (medium) (formID at +0x14, packData.packType at +0x24, slots FinishLoadGame / GetFormEditorID)
@@ -304,7 +303,7 @@ char ActorPackage::FinishLoadGame(BGSLoadGameBuffer* apLoadGameBuffer /* name sr
 // sub_1406e0e20: if a4 != self->+8, call sub_1406e0e60, interlocked-increment a4->+0xDC, store a4 into self->+8.
 void ActorPackage::SetPackage(BGSTypedItem* apOldExecState /* name src: FO4_PDB */, void* arContext__p, TESPackage* newRef /* src: FO4_PDB */ /* src: GUESS (medium) */) {
     SKD_FN(1406e0e20);
-    Struct_1406e01d0* self /* src: GUESS (medium) */ = (Struct_1406e01d0*)this;
+    ActorPackage* self /* src: GUESS (medium) */ = (ActorPackage*)this;
     Opaque_1406e0e20_arg* arContext /* name src: FO4_PDB */ = (Opaque_1406e0e20_arg*)arContext__p;
     // Only swap when the stored pointer changes; the new target gets an addref at +0xDC.
     if (newRef != self->package) {
@@ -320,7 +319,7 @@ void ActorPackage::SetPackage(BGSTypedItem* apOldExecState /* name src: FO4_PDB 
 // atomically decrement its count (+0xdc) and on the last reference destroy it (sub_140497360 gate, vfunc[0](p,1)).
 void ActorPackage::ClearPackage(BGSTypedItem* obj /* src: GUESS (medium) */, void* arg__p) {
     SKD_FN(1406e0e60);
-    Struct_1406e01d0* self = (Struct_1406e01d0*)this;
+    ActorPackage* self = (ActorPackage*)this;
     Opaque_1406e0e20_arg* arg /* src: GUESS (low) */ = (Opaque_1406e0e20_arg*)arg__p;
     if (obj) ((void (*)(void*, void*))(*(const BGSTypedItem_vtbl**)obj)->vf1)(obj, arg);  // class: RECORDED (receiver seen in the original game)
     SpinG lock;  // src: GUESS (medium) -- recursive lock guarding self
@@ -349,7 +348,7 @@ void ActorPackage::ClearPackage(BGSTypedItem* obj /* src: GUESS (medium) */, voi
 // vtable slot 0 with arg 1 when it differs).
 void ActorPackage::SetPackageData(void** newChild /* src: GUESS (medium) */) {
     SKD_FN(1406e0f50);
-    Struct_1406e01d0* self = (Struct_1406e01d0*)this;
+    ActorPackage* self = (ActorPackage*)this;
     SpinG19 guard;  // src: GUESS (medium)
     BSAutoLock_BSSpinLock_ctor(&guard.l, self);
     void** oldChild = (void**)self->packageData;  // src: GUESS (medium)

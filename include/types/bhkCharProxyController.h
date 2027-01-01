@@ -139,7 +139,7 @@ struct bhkCharProxyController {
     SKD_METHOD void* GetWorldImpl();                    // sub_1410987c0
     SKD_METHOD void SetPositionImpl(char* pos /* src: GUESS (high) */, bool applyCenterOffset /* src: GUESS (medium) */); // sub_141098800
     SKD_METHOD void GetPositionImpl(char* outPos /* src: GUESS (high) */, char applyCenterOffset /* src: GUESS (high) */); // sub_141098920
-    SKD_METHOD __int64 SetTransformImpl(void* transform /* src: GUESS (medium) */); // sub_141098a80
+    __declspec(noinline) __int64 SetTransformImpl(void* transform /* src: GUESS (medium) */); // sub_141098a80
     SKD_METHOD void GetLinearVelocityImpl(void* outVelocity /* src: COMMONLIB (a_velocity, hkVector4& out) */); // sub_141098b20
     SKD_METHOD unsigned int* GetCollisionFilterInfo(unsigned int* outFilter /* src: GUESS (medium) */); // sub_141098b80
     SKD_METHOD void SetCollisionFilterImpl(unsigned int value /* src: GUESS (low) */); // sub_141098c10
@@ -148,7 +148,7 @@ struct bhkCharProxyController {
     SKD_METHOD void CheckSupportImpl();                 // sub_141098e90
     __declspec(noinline) char GetCurrentCollisionsImpl(char* out__p /* src: GUESS (low) */); // sub_141098fa0
     SKD_METHOD unsigned int CheckPenetrationImpl();     // sub_141099080
-    SKD_METHOD bhkCharProxyController* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_141099420
+    __declspec(noinline) bhkCharProxyController* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_141099420
     SKD_METHOD void Destruct();                         // sub_141097430
     SKD_METHOD void contactPointRemovedCallback_141098140(hkpCharacterProxy* proxy, void* a3__p); // sub_141098140
     SKD_METHOD hkReferencedObject* GetBodyImpl();       // sub_141098710

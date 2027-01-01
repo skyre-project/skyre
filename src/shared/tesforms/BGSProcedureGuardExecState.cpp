@@ -82,23 +82,19 @@ BGSProcedureGuardExecState* BGSProcedureGuardExecState::DeletingDtor(unsigned in
 // BGSProcedureGuardExecState dtor-like reset: notify child exec state, then rebase vptr to IProcedureTreeExecState.
 void** BGSProcedureGuardExecState::Destruct() {
     SKD_FN(140473ae0);
-    try {
-        (*(void**)this) = BGSProcedureGuardExecState_vftable;
-        IAIWorldLocation* child = this->warnAndAttackArea;  // src: GUESS (medium)
-        if (child) {
-            // vtbl slot 0x98: returns the key used to look up the notify target
-            Opaque_140473ae0_key* key = (Opaque_140473ae0_key*)((unsigned long long (*)(void*))(*(IAIWorldLocation_vtbl**)child)->QType)(child);  // src: GUESS (medium)
-            Opaque_140473ae0_manager* manager = (Opaque_140473ae0_manager*)BSTSingletonImplicit_QInstance();  // src: GUESS (low)
-            BSTDerivedCreator* result = (BSTDerivedCreator*)BSTFactoryManager_GetFactory((char*)manager, (unsigned long long*)key);  // src: GUESS (medium)
-            if (result)
-                result->Destroy(child);
-        }
-        this->warnAndAttackArea = 0;
-        (*(void**)this) = IProcedureTreeExecState_vftable;
-        return (void**)IProcedureTreeExecState_vftable;
-    } catch (...) {
-        throw;
+    (*(void**)this) = BGSProcedureGuardExecState_vftable;
+    IAIWorldLocation* child = this->warnAndAttackArea;  // src: GUESS (medium)
+    if (child) {
+        // vtbl slot 0x98: returns the key used to look up the notify target
+        Opaque_140473ae0_key* key = (Opaque_140473ae0_key*)((unsigned long long (*)(void*))(*(IAIWorldLocation_vtbl**)child)->QType)(child);  // src: GUESS (medium)
+        Opaque_140473ae0_manager* manager = (Opaque_140473ae0_manager*)BSTSingletonImplicit_QInstance();  // src: GUESS (low)
+        BSTDerivedCreator* result = (BSTDerivedCreator*)BSTFactoryManager_GetFactory((char*)manager, (unsigned long long*)key);  // src: GUESS (medium)
+        if (result)
+            result->Destroy(child);
     }
+    this->warnAndAttackArea = 0;
+    (*(void**)this) = IProcedureTreeExecState_vftable;
+    return (void**)IProcedureTreeExecState_vftable;
 }
 
 // sub_140473b70  name: BGSProcedureGuardExecState::RecycleChildren  // src: LE_MAP (by vtable slot, confidence: high: slot 0x2 of IProcedureTreeExecState; the LE vtable of the class has the same number of slots and this function there; 23 of 23 other sourced functions in this slot have the name)

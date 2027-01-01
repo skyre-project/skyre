@@ -131,14 +131,6 @@ static_assert(sizeof(Struct_1411b6df0_req) == 0x20, "Struct_1411b6df0_req layout
 extern "C" char BSTArray_CopyTo_b8840(void* src, void* dst);
 extern "C" void BSTScrapArray_Push_b8a50(void* arr, void* val);
 namespace {
-// Struct_1411b6e50_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1411b6e50_self {
-    unsigned char _pad_0[0x10];
-    void* navMesh;  // 10  // src: FO4_PDB (confidence: high) (BSPathingLocation::pNavMesh)
-};
-static_assert(sizeof(Struct_1411b6e50_self) == 0x18, "Struct_1411b6e50_self layout");
-}
-namespace {
 // Struct_1411b6e50_held: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411b6e50_held {
     void* unk00;                        // 00
@@ -283,7 +275,7 @@ bool BSPathingLocation::GetNavMeshInfos(void* req__p) {
 // sub_1411b6e50 -- release *pp (refcounted), refill it from the +0x10 provider; return whether *pp is set
 bool BSPathingLocation::GetNavMesh(void* pp__p) {
     SKD_FN(1411b6e50);
-    Struct_1411b6e50_self* self = (Struct_1411b6e50_self*)this;
+    BSPathingLocation* self = (BSPathingLocation*)this;
     Struct_1411b6e50_pp* pp /* src: GUESS (medium) */ = (Struct_1411b6e50_pp*)pp__p;
     Struct_1411b6e50_held* held = (Struct_1411b6e50_held*)pp->ptr;  // src: GUESS (medium)
     if (held != 0) {

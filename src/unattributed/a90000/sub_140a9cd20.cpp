@@ -4,7 +4,7 @@
 //   static_len at +0x1704. desc: {dyn_tree, max_code, stat_desc*} with stat_desc {static_tree, extra_bits,
 //   extra_base, max_length}. Nodes are 4-byte {freq/code, dad/len}. Lengths exceeding max_length are
 //   clamped and the resulting Kraft-sum overflow repaired by splitting leaves one level down.
-#include "types/Struct_140a97980.h"
+#include "types/deflate_state.h"
 
 namespace {
 // Struct_140a9cd20_treeDesc: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -33,7 +33,7 @@ struct Ct {
 };
 }  // namespace
 
-extern "C" void sub_140a9cd20(Struct_140a97980* self /* src: GUESS (high) deflate_state */, Struct_140a9cd20_treeDesc* treeDesc /* src: GUESS (high) tree_desc */) {
+extern "C" void sub_140a9cd20(deflate_state* self /* src: GUESS (high) deflate_state */, Struct_140a9cd20_treeDesc* treeDesc /* src: GUESS (high) tree_desc */) {
     Struct_140a9cd20_statDesc* statDesc = (Struct_140a9cd20_statDesc*)treeDesc->statDesc;  // src: GUESS (medium) stat_desc pointer
     Ct* tree = (Ct*)treeDesc->tree;  // src: GUESS (medium) dyn_tree nodes
     int maxCode = treeDesc->maxCode;  // src: GUESS (medium) max_code

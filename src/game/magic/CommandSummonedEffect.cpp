@@ -70,22 +70,18 @@ void CommandSummonedEffect::Start() {
     unsigned handle;  // src: GUESS (medium)
     Struct_1405c4fb0_held* refObj;  // src: GUESS (medium)
     long long ret;  // src: GUESS (low)
-    try {
-        handle = this->caster;
-        refObj = 0;
-        // BSPointerHandle::get: resolves the handle into a refcounted object.
-        BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handle, &refObj);
-        Actor* target = MagicTarget_GetTargetAsActor(this->target);  // src: GUESS (medium)
-        Struct_1405c4fb0_held* held = refObj;  // src: GUESS (medium)
-        ret = Actor_TransferCommandedActor(target, refObj);  // src: GUESS (low)
-        if (held) {
-            // Release the refcounted object returned by the handle lookup.
-            ret = (unsigned)_InterlockedDecrement((volatile long*)&held->refCount);
-            if ((ret & 0x3FF) == 0)
-                return (void)(((long long (*)(void*))(*(const NiRefObject_vtbl**)&held->handleRefObject)->DeleteThis)(&held->handleRefObject));
-        }
-    } catch (...) {
-        throw;
+    handle = this->caster;
+    refObj = 0;
+    // BSPointerHandle::get: resolves the handle into a refcounted object.
+    BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handle, &refObj);
+    Actor* target = MagicTarget_GetTargetAsActor(this->target);  // src: GUESS (medium)
+    Struct_1405c4fb0_held* held = refObj;  // src: GUESS (medium)
+    ret = Actor_TransferCommandedActor(target, refObj);  // src: GUESS (low)
+    if (held) {
+        // Release the refcounted object returned by the handle lookup.
+        ret = (unsigned)_InterlockedDecrement((volatile long*)&held->refCount);
+        if ((ret & 0x3FF) == 0)
+            return (void)(((long long (*)(void*))(*(const NiRefObject_vtbl**)&held->handleRefObject)->DeleteThis)(&held->handleRefObject));
     }
     return;  // src: GUESS (low)
 }

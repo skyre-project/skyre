@@ -1,7 +1,7 @@
 // name: PathBuilderFlight::CalculateTangents  // src: LE_MAP (?CalculateTangents@PathBuilderFlight@@YAXABV?$BSTSmartPointer@VBSPathingSolution@@UBSTSmartPointerIntrusiveRefCount@@@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_140502330: fill in missing per-point tangent directions (vec at +0x38 of each 0x48-byte point) as
 // pos[next] - pos[prev] with clamped neighbours; main loop is unrolled 4x, tail handles the remainder.
-#include "types/Struct_140502030.h"
+#include "types/BSPathingSolution.h"
 #include "global_names.h"  // global names
 extern "C" float DAT_14331c458[3];  // "unset" sentinel vector
 
@@ -30,13 +30,13 @@ __forceinline void Fix(Pt* pts /* src: GUESS (medium) */, Pt* p /* src: GUESS (m
 }
 }
 
-extern "C" void sub_140502330(Struct_140502030** ref /* src: GUESS (low) */) {
-    Struct_140502030* obj = *ref;  // src: GUESS (medium)
-    unsigned n = obj->pathPointCount;  // src: GUESS (medium)
+extern "C" void sub_140502330(BSPathingSolution** ref /* src: GUESS (low) */) {
+    BSPathingSolution* obj = *ref;  // src: GUESS (medium)
+    unsigned n = obj->currentPathingNodes.size;  // src: GUESS (medium)
     if (n >= 2) {
         unsigned i = 0;  // src: GUESS (medium)
         if (n >= 4) {
-            Pt* pts = (Pt*)obj->pathPoints;  // src: GUESS (medium)
+            Pt* pts = (Pt*)obj->currentPathingNodes.data;  // src: GUESS (medium)
             Pt* p = pts;  // src: GUESS (medium)
             do {
                 Fix(pts, p, n, i);
@@ -48,7 +48,7 @@ extern "C" void sub_140502330(Struct_140502030** ref /* src: GUESS (low) */) {
             } while (i < n - 3);
         }
         if (i < n) {
-            Pt* pts = (Pt*)obj->pathPoints;  // src: GUESS (medium)
+            Pt* pts = (Pt*)obj->currentPathingNodes.data;  // src: GUESS (medium)
             Pt* p = pts + i;  // src: GUESS (medium)
             do {
                 Fix(pts, p, n, i);

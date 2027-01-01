@@ -5,7 +5,7 @@
 // at a1+0x110 into them.
 #include "types/GFxTextFormat.h"
 #include "types/Struct_140d8d660.h"
-#include "types/Struct_140d4fb80.h"
+#include "types/GFxFontHandle.h"
 #include "types/GFxEditTextCharacter.h"
 #include "global_names.h"  // global names
 #include "types/GFxResourceBinding.h"
@@ -135,33 +135,33 @@ extern "C" long long sub_140d92310(GFxEditTextCharacter* textField /* src: GUESS
         GFxResourceBinding_GetResourceData((long long)textField->resourceBinding, &resource, (long long)&fontDef->fontBinding);
         if (resource) {
             if (((*(VFn0*)((char*)*resource + 0x10))(resource) & 0xFF00) == 0x200) {
-                Struct_140d4fb80* fontRes = (Struct_140d4fb80*)resource;  // src: GUESS (medium)
+                GFxFontHandle* fontRes = (GFxFontHandle*)resource;  // src: GUESS (medium)
                 if (!resource)
                     goto LABEL_21;
                 void* fontObj = resource[3];
                 long long fontHandle = (*(VFn0*)(*(char**)fontObj + 0x78))(fontObj);  // src: GUESS (low)
                 GFxTextFormat_SetFontName(effectRec, fontHandle, -1ll);
                 if (*(char*)&((Struct_GFxEditTextCharacter_unk110*)textField->textDefinition)->unk70 >= 0) {
-                    Struct_140d92310_fontFlagsObj* fontFlagsObj = (Struct_140d92310_fontFlagsObj*)fontRes->fontName;  // src: GUESS (low)
+                    Struct_140d92310_fontFlagsObj* fontFlagsObj = (Struct_140d92310_fontFlagsObj*)(*(uint64_t*)&fontRes->FontName);  // src: GUESS (low)
                     GFxTextFormat_SetEnabled(effectRec, (fontFlagsObj->fontFlags & 2) != 0);
-                    GFxTextFormat_SetItalic(effectRec, *(unsigned char*)&((Struct_140d4fb80_unk18*)fontRes->fontName)->unk1C & 1);
+                    GFxTextFormat_SetItalic(effectRec, *(unsigned char*)&((Struct_140d4fb80_unk18*)(*(uint64_t*)&fontRes->FontName))->unk1C & 1);
                     if ((((Struct_GFxEditTextCharacter_unk110*)textField->textDefinition)->unk71 & 1) == 0 &&
-                        (*(unsigned*)&((Struct_140d4fb80_unk18*)fontRes->fontName)->unk1C & 0x40) == 0) {
+                        (*(unsigned*)&((Struct_140d4fb80_unk18*)(*(uint64_t*)&fontRes->FontName))->unk1C & 0x40) == 0) {
                         int tag = 0x146;
                         void* heap = GMemory_pGlobalHeap;
-                        Struct_140d4fb80* record = (Struct_140d4fb80*)(*(AllocFn*)(*(char**)heap + 0x70))(heap, (char*)textField, 0x40, &tag);  // src: GUESS (medium)
+                        GFxFontHandle* record = (GFxFontHandle*)(*(AllocFn*)(*(char**)heap + 0x70))(heap, (char*)textField, 0x40, &tag);  // src: GUESS (medium)
                         if (record) {
                             long long parentObj = *(long long*)&textField->resourceBinding->pOwnerDefRes;  // src: GUESS (low)
-                            record->unk00 = 1;
-                            record->fontManager = 0;
-                            record->unk10 = 0;
-                            GStringLH_ctor_fd1b0(&record->fontName);
-                            (record->unk20) = 0x3F800000;
+                            (*(uint32_t*)&record->RefCount) = 1;
+                            (*(uint64_t*)&record->pFontManager) = 0;
+                            record->OverridenFontFlags = 0;
+                            GStringLH_ctor_fd1b0(&(*(uint64_t*)&record->FontName));
+                            ((*(uint32_t*)&record->FontScaleFactor)) = 0x3F800000;
                             GFxResource_AddRef_077d0((long long)fontRes);
-                            record->font = fontRes;
+                            record->pFont = (GFxFontResource*)fontRes;
                             if (parentObj)
                                 GFxResource_AddRef_077d0(parentObj);
-                            record->ownerDefinition = parentObj;
+                            (*(uint64_t*)&record->pSourceMovieDef) = parentObj;
                             *(long long*)((Struct_140d92310_record*)record)->unk24 = 0;
                         } else {
                             record = 0;

@@ -37,7 +37,7 @@ struct BSScaleformTranslator {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void GetCachedString(const wchar_t* str); // sub_140eb1d20
-    SKD_METHOD long long DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1411723b0
+    __declspec(noinline) long long DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1411723b0
     SKD_METHOD void Shutdown();                         // sub_14117e540
     SKD_METHOD void AddTranslations(void* reader__p);   // sub_14117e640
     SKD_METHOD void** AddTranslations_14117bc50(void* listener /* src: GUESS (medium) */); // sub_14117bc50

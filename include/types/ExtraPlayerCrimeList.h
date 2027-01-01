@@ -34,7 +34,7 @@ struct ExtraPlayerCrimeList : public BSExtraData {
     clib::BSSimpleList<Crime*>* crimes;       // 10  BSSimpleList<Crime*>*
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD ExtraPlayerCrimeList* Construct_140181b00(); // sub_140181b00
+    __declspec(noinline) ExtraPlayerCrimeList* Construct_140181b00(); // sub_140181b00
     SKD_METHOD ExtraPlayerCrimeList* Construct_140181c40(Crime* entry /* src: GUESS (medium) */); // sub_140181c40
     SKD_METHOD ExtraPlayerCrimeList* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14018f6a0
     SKD_METHOD void* Destruct();                        // sub_140181b90

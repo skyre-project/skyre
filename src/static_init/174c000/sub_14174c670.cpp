@@ -1,15 +1,7 @@
-// name: RegisterFormFactoryType_4D  // src: GUESS (confidence: low) (swaps factory vtable global, calls registrar with 0x4d, restores, returns vtable)
-// sub_14174c670: swap factory vtable global around call to sub_1401e2e40(0x4d); returns IFormFactory vtable.
-#include "global_names.h"  // global names
-extern "C" void IFormFactory_UnregisterFormFactory(unsigned char idx) throw(...);  // 1401e2e40
+// name: ConcreteFormFactory<TESQuest, 77>::~ConcreteFormFactory  // src: EXE (the vtable it sets is the one of ConcreteFormFactory<TESQuest, 77>, by its RTTI; called for the static object when the game ends)
+#include "form_factory.h"
+
 extern "C" char DAT_14185fc38[];
-extern "C" char DAT_1417df350[];
-extern "C" void* DAT_14209cc70;
+extern "C" form_factory::Factory<77, ConcreteFormFactory_TESQuest_77_vftable> DAT_14209cc70;
 
-#include "static_form_factory.h"
-
-extern "C" void sub_14174c670() {
-    StaticFormFactory<0x4d>* factory = (StaticFormFactory<0x4d>*)&g_ConcreteFormFactory_TESQuest_77;
-    factory->vtbl = ConcreteFormFactory_TESQuest_77_vftable;
-    factory->~StaticFormFactory();
-}
+extern "C" void sub_14174c670() throw(...) { g_ConcreteFormFactory_TESQuest_77.~Factory(); }

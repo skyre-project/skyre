@@ -31,14 +31,10 @@ extern "C" char DAT_141b3f040[];
 // sub_1401edc50: BSMapBase-like dtor; sets vtable, frees a1[2] via MM if non-null.
 void BSMapBase::Destruct_1401edc50() {
     SKD_FN(1401edc50);
-    try {
-        *(char**)this = BSMapBase_int_TEX_SWAP_Ptr_vftable;
-        char* heapBuffer = (char*)this->buckets;  // src: GUESS (medium) (pointer at +0x10 freed by MM)
-        if (heapBuffer) {
-            MemoryManager::Instance().Deallocate(heapBuffer, false);  // MemoryManager::Deallocate
-        }
-    } catch (...) {
-        throw;
+    *(char**)this = BSMapBase_int_TEX_SWAP_Ptr_vftable;
+    char* heapBuffer = (char*)this->buckets;  // src: GUESS (medium) (pointer at +0x10 freed by MM)
+    if (heapBuffer) {
+        MemoryManager::Instance().Deallocate(heapBuffer, false);  // MemoryManager::Deallocate
     }
 }
 
@@ -62,18 +58,14 @@ BSMapBase* BSMapBase::DeletingDtor_Int(unsigned int flags /* src: GUESS (medium)
 // sub_1402d0c00: BSMapBase-derived dtor-like thunk; sets vtable, frees ptr at +0x10 via MM if non-null.
 void** BSMapBase::Destruct_1402d0c00() {
     SKD_FN(1402d0c00);
-    try {
-        void** vtable = (void**)BSMapBase_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_20_6_bool_vftable;  // src: GUESS (medium)
-        (*(void**)this) = BSMapBase_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_20_6_bool_vftable;  // vtable slot at +0x00
-        void* heapPtr = ((void**)this)[2];  // src: GUESS (medium) (ptr at +0x10, freed below)
-        if (heapPtr) {
-            MemoryManager::Instance().Deallocate(heapPtr, false);
-            return vtable;  // src: GUESS (low)
-        }
+    void** vtable = (void**)BSMapBase_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_20_6_bool_vftable;  // src: GUESS (medium)
+    (*(void**)this) = BSMapBase_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_20_6_bool_vftable;  // vtable slot at +0x00
+    void* heapPtr = ((void**)this)[2];  // src: GUESS (medium) (ptr at +0x10, freed below)
+    if (heapPtr) {
+        MemoryManager::Instance().Deallocate(heapPtr, false);
         return vtable;  // src: GUESS (low)
-    } catch (...) {
-        throw;
     }
+    return vtable;  // src: GUESS (low)
 }
 
 // sub_1402d3420  name: BSMapBase::~BSMapBase  // src: GUESS (confidence: medium) (resets vtable, frees buffer at +0x10 via MemoryManager::Deallocate, then conditionally frees self fl)
@@ -97,15 +89,13 @@ void** BSMapBase::Destruct_140303f90() {
     SKD_FN(140303f90);
     BSMapBase* self /* src: GUESS (high) */ = this;
     void** vtbl = (void**)BSMapBase_int_bool_vftable;  // src: GUESS (medium) vtable address written to +0x00
-    try {
+    {
         (*(void**)self) = vtbl;
         Opaque_140303f90_buffer* buffer = (Opaque_140303f90_buffer*)self->buckets;  // src: GUESS (medium) owned allocation at +0x10
         if (buffer) {
             MemoryManager::Instance().Deallocate(buffer, false);
         }
         return vtbl;  // src: GUESS (low)
-    } catch (...) {
-        throw;
     }
 }
 
@@ -113,7 +103,7 @@ void** BSMapBase::Destruct_140303f90() {
 void** BSMapBase::sub_140303ff0() {
     SKD_FN(140303ff0);
     void** vtable = (void**)BSMapBase_TESObjectREFR_Ptr_bool_vftable;  // src: GUESS (high) (stored into this[0] as vtable)
-    try {
+    {
         *((void**)this) = vtable;
         void* heap = ((void**)this)[2];  // src: GUESS (medium) (+0x10 owned allocation, freed below)
         if (heap) {
@@ -122,8 +112,6 @@ void** BSMapBase::sub_140303ff0() {
             return vtable;  // src: GUESS (low)
         }
         return vtable;  // src: GUESS (low)
-    } catch (...) {
-        throw;
     }
 }
 
@@ -176,18 +164,14 @@ void FreeBlock_1403042c0(void* block) noexcept {
 // sub_1403042c0  name: BSMapBase<TESObjectREFR*,bool>::~BSMapBase  // src: GUESS (confidence: medium) (scalar deleting dtor: resets vtbl, frees buffer, optional delete)
 // BSMapBase<TESObjectREFR*,bool> scalar deleting dtor: reset vtbl, free buffer at +0x10, optional delete(this,0x20).
 // body: MUDCRAB (unmapped/support/Obj3042c0.cpp)
-BSMapBase* BSMapBase::DeletingDtor_TESObjectREFR(unsigned int flags /* src: GUESS (high) */) {
+BSMapBase* BSMapBase::DeletingDtor_TESObjectREFR(unsigned int flags /* src: GUESS (high) */) noexcept {
     SKD_FN(1403042c0);
-    try {
-        *(void**)this = BSMapBase_TESObjectREFR_Ptr_bool_vftable;
-        void* buffer = ((void**)this)[2];  // src: GUESS (medium) (buffer at +0x10)
-        if (buffer)
-            FreeBlock_1403042c0(buffer);
-        if (flags & 1)
-            operator_delete_sized(this, 0x20);
-    } catch (...) {
-        throw;
-    }
+    *(void**)this = BSMapBase_TESObjectREFR_Ptr_bool_vftable;
+    void* buffer = ((void**)this)[2];  // src: GUESS (medium) (buffer at +0x10)
+    if (buffer)
+        FreeBlock_1403042c0(buffer);
+    if (flags & 1)
+        operator_delete_sized(this, 0x20);
     return this;  // src: GUESS (low)
 }
 
@@ -195,33 +179,25 @@ BSMapBase* BSMapBase::DeletingDtor_TESObjectREFR(unsigned int flags /* src: GUES
 // Resets BSMapBase<BGSImpactData*,bool> vtable and frees held node via MM singleton if non-null.
 void** BSMapBase::Reset() {
     SKD_FN(14031f130);
-    try {
-        void** vtbl = (void**)BSMapBase_BGSImpactData_Ptr_bool_vftable;  // src: GUESS (medium) (vtable address value returned to caller)
-        *((void**)this) = BSMapBase_BGSImpactData_Ptr_bool_vftable;
-        void* node = ((void**)this)[2];  // src: GUESS (medium) (held node pointer freed below)
-        if (node) {
-            MemoryManager::Instance().Deallocate(node, false);  // MemoryManager::Deallocate
-        }
-        return vtbl;  // src: GUESS (low)
-    } catch (...) {
-        throw;
+    void** vtbl = (void**)BSMapBase_BGSImpactData_Ptr_bool_vftable;  // src: GUESS (medium) (vtable address value returned to caller)
+    *((void**)this) = BSMapBase_BGSImpactData_Ptr_bool_vftable;
+    void* node = ((void**)this)[2];  // src: GUESS (medium) (held node pointer freed below)
+    if (node) {
+        MemoryManager::Instance().Deallocate(node, false);  // MemoryManager::Deallocate
     }
+    return vtbl;  // src: GUESS (low)
 }
 
 // sub_14031f190  name: BSMapBase::~BSMapBase  // src: GUESS (confidence: low) (resets vptr, frees the +0x10 buffer via MemoryManager::Deallocate if non-null; class identity unconf)
 // sub_14031f190: BSMapBase-style dtor; set vptr, free +0x10 via MM if non-null.
 void BSMapBase::Destruct_14031f190() {
     SKD_FN(14031f190);
-    try {
-        // reset vtable pointer
-        *(void**)this = BSMapBase_BGSTextureSet_Ptr_bool_vftable;
-        void* heapBlock = this->buckets;  // src: GUESS (medium) buffer pointer at +0x10, freed below
-        if (heapBlock) {
-            // MemoryManager::Deallocate(heapBlock, false)
-            MemoryManager::Instance().Deallocate(heapBlock, false);
-        }
-    } catch (...) {
-        throw;
+    // reset vtable pointer
+    *(void**)this = BSMapBase_BGSTextureSet_Ptr_bool_vftable;
+    void* heapBlock = this->buckets;  // src: GUESS (medium) buffer pointer at +0x10, freed below
+    if (heapBlock) {
+        // MemoryManager::Deallocate(heapBlock, false)
+        MemoryManager::Instance().Deallocate(heapBlock, false);
     }
 }
 
@@ -271,14 +247,10 @@ BSMapBase* BSMapBase::DeletingDtor_BGSTextureSet(unsigned int shouldFree /* src:
 void** BSMapBase::Destruct_TESGlobal() {
     SKD_FN(14061e760);
     void** vtable = (void**)BSMapBase_TESGlobal_Ptr_bool_vftable;  // src: GUESS (high) vtable address stored at offset 0
-    try {
-        *((void**)this) = vtable;
-        void* buffer = ((void**)this)[2];  // src: GUESS (medium) pointer at offset 0x10, freed if set
-        if (buffer) {
-            MemoryManager::Instance().Deallocate(buffer, false);
-        }
-    } catch (...) {
-        throw;
+    *((void**)this) = vtable;
+    void* buffer = ((void**)this)[2];  // src: GUESS (medium) pointer at offset 0x10, freed if set
+    if (buffer) {
+        MemoryManager::Instance().Deallocate(buffer, false);
     }
     return vtable;  // src: GUESS (low)
 }
@@ -317,14 +289,10 @@ BSMapBase* BSMapBase::DeletingDtor_TESGlobal(unsigned int freeSelf /* src: GUESS
 // sub_14086f000: sets BSMapBase vtable at +0; if +0x10 non-null, once-init (if needed) then release via mm singleton.
 void BSMapBase::Destruct_14086f000() {
     SKD_FN(14086f000);
-    try {
-        *(void**)this = BSMapBase_int_CombatBehaviorThread_Ptr_vftable;
-        void* buffer = this->buckets;  // src: GUESS (low) (heap pointer at +0x10, released below)
-        if (buffer) {
-            MemoryManager::Instance().Deallocate(buffer, false);  // MemoryManager::Deallocate
-        }
-    } catch (...) {
-        throw;
+    *(void**)this = BSMapBase_int_CombatBehaviorThread_Ptr_vftable;
+    void* buffer = this->buckets;  // src: GUESS (low) (heap pointer at +0x10, released below)
+    if (buffer) {
+        MemoryManager::Instance().Deallocate(buffer, false);  // MemoryManager::Deallocate
     }
 }
 
@@ -365,12 +333,8 @@ void** BSMapBase::Destruct_1409959e0() {
     void** vtbl = (void**)BSMapBase_int_int_vftable;  // src: GUESS (medium) (vtable value written to offset 0)
     (*(void**)this) = BSMapBase_int_int_vftable;
     void* bucketArray = ((void**)this)[2];  // src: GUESS (medium) (bucket array pointer at offset 16)
-    try {
-        if (bucketArray) {
-            MemoryManager::Instance().Deallocate(bucketArray, false);
-        }
-    } catch (...) {
-        throw;
+    if (bucketArray) {
+        MemoryManager::Instance().Deallocate(bucketArray, false);
     }
     return vtbl;  // src: GUESS (low)
 }
@@ -412,15 +376,11 @@ BSMapBase* BSMapBase::DeletingDtor(unsigned int freeSelf /* src: GUESS (medium) 
 // sub_141521a70: BSMapBase-style dtor; sets vtable, frees owned ptr at +0x10 via MM singleton.
 void BSMapBase::Destruct_141521a70() {
     SKD_FN(141521a70);
-    try {
-        *(void**)this = BSMapBase_BSFadeNode_Ptr_int_vftable;
-        void* ownedPtr = this->buckets;  // src: GUESS (medium) (pointer at +0x10 that is freed in dtor)
-        if (ownedPtr) {
-            // one-time init of the MM singleton before the free
-            MemoryManager::Instance().Deallocate(ownedPtr, false);
-        }
-    } catch (...) {
-        throw;
+    *(void**)this = BSMapBase_BSFadeNode_Ptr_int_vftable;
+    void* ownedPtr = this->buckets;  // src: GUESS (medium) (pointer at +0x10 that is freed in dtor)
+    if (ownedPtr) {
+        // one-time init of the MM singleton before the free
+        MemoryManager::Instance().Deallocate(ownedPtr, false);
     }
 }
 

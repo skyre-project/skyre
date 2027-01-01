@@ -11,7 +11,7 @@
 #include "types/bhkCharacterController.h"
 #include "types/hkpBroadPhase.h"
 #include "types/bhkSerializable.h"
-#include "types/Struct_14068fb70.h"
+#include "types/Crime.h"
 #include "types/TES.h"
 #include "types/TESObjectCELL.h"
 #include "types/TESObjectREFR.h"
@@ -30,7 +30,6 @@
 #include "types/TESPackage.h"
 #include "types/NiNode.h"
 #include "types/TESNPC.h"
-#include "types/Struct_1401bb0c0.h"
 #include "global_names.h"  // global names
 #include "types/BGSScene.h"
 #include "types/CombatController.h"
@@ -490,7 +489,7 @@ extern "C" void AIProcess_SetEndAlarm(void*, int);  // 1406eb4f0
 extern "C" bool Crime_IsCrimeViolent(void*);  // 1407b7810
 extern "C" void TESFaction_SetPCAnEnemy(void*, bool);  // 1403b4b40
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
-extern "C" void SendHUDMessage_ShowHUDMessage(const char* text, Struct_1401bb0c0* ctx, bool dedupe);  // 140991a30
+extern "C" void SendHUDMessage_ShowHUDMessage(const char* text, const char* ctx, bool dedupe);  // 140991a30
 namespace {
 struct ActorPtr_14069d730 {
     char* p;
@@ -532,21 +531,21 @@ void Actor::TrespassAlarm(TESObjectREFR* target /* src: GUESS (medium) */, char*
     if ((char*)actor != TESObjectREFR_pPlayerRefr) return;
     if (!(((PlayerCharacter*)g_pPlayer)->playerFlags.goToJailQueued & 4)) return;
     if (!actor->currentProcess) return;
-    Struct_14068fb70* crime;  // src: GUESS (medium)
+    Crime* crime;  // src: GUESS (medium)
     if (crimeId == -1) {
         Struct_1407b6d60* mem = (Struct_1407b6d60*)MemoryManager_Allocate_0b9f0(0x78);  // src: GUESS (medium)
         crime = 0;
         if (mem) {
             char actorHandle[4], t2[4];  // src: GUESS (low)
-            crime = (Struct_14068fb70*)Crime_ctor_b6d60(mem, 2, BSPointerHandleManagerInterface_GetHandle(t2, target), TESObjectREFR_GetHandle_6d8a0(actorHandle, actor), 0, 0, 0);
+            crime = (Crime*)Crime_ctor_b6d60(mem, 2, BSPointerHandleManagerInterface_GetHandle(t2, target), TESObjectREFR_GetHandle_6d8a0(actorHandle, actor), 0, 0, 0);
         }
         ProcessLists_AddtoGlobalCrimeList(ProcessLists_pInstance, crime);
         if (ExtraDataList_GetTrespassPackage(&actor->extraList)) {
-            unsigned v = (crime->unk48);  // src: GUESS (low)
+            unsigned v = (crime->crimeNumber);  // src: GUESS (low)
             ((TrespassPackage*)(ExtraDataList_GetTrespassPackage(&actor->extraList)))->crimeNumber = v;
         }
     } else {
-        crime = (Struct_14068fb70*)ProcessLists_GetCrimeinGlobalCrimeList_82700(ProcessLists_pInstance, 2, crimeId);
+        crime = (Crime*)ProcessLists_GetCrimeinGlobalCrimeList_82700(ProcessLists_pInstance, 2, crimeId);
     }
     if (!crime) return;
     if ((char*)actor == (char*)g_pPlayer) ++(*(int*)&((uint32_t*)&g_pPlayer->defaultClass)[6]);
@@ -579,7 +578,7 @@ void Actor::TrespassAlarm(TESObjectREFR* target /* src: GUESS (medium) */, char*
                     TESFaction* fac = (TESFaction*)*(char**)&((Struct_140683c70_victim*)victim)->crimeFaction;  // src: GUESS (medium)
                     if (fac) {
                         unsigned short gold = Actor_CalculateCrimeGold(actor, crime->crimeType, fac, Crime_CalculateValueofStolenItem(crime));  // src: GUESS (medium)
-                        crime->unk58 = gold;
+                        crime->crimeGoldAdded = gold;
                         *(void**)&crime->crimeFaction = fac;
                         fac->ModCrimeGoldValue((TESBoundObject*)victim, gold);
                     }
@@ -620,7 +619,7 @@ void Actor::TrespassAlarm(TESObjectREFR* target /* src: GUESS (medium) */, char*
             }
         }
     }
-    char flag = crime->bguardrespond;  // src: GUESS (medium)
+    char flag = (*(uint8_t*)&crime->guardResponded);  // src: GUESS (medium)
     char ev[0x18];  // src: GUESS (medium)
     BGSTrespassEvent_ctor(ev, target, actor, TESObjectREFR_GetCurrentLocation(actor), flag);
     BGSStoryEventManager_AddEvent_Impl(BGSStoryEventManager_func(), BGSTrespassEvent_uiIndex, ev);
@@ -1073,7 +1072,7 @@ void Actor::DoReset3D(bool update) {
 // is the player the bounty (sub_14069dab0 from crime type +4 and sub_1407b7de0) is stored at
 // +0x58, applied via player vfunc 0x5b0 (violent flag sub_1407b7810 also marks the faction,
 // sub_1403b4b40) and a "<gold> crimegold added to <faction>" notification is shown.
-void Actor::AddCrimeTrackingFactionCrimeGold(Struct_14068fb70* crime /* src: GUESS (medium) */) {
+void Actor::AddCrimeTrackingFactionCrimeGold(Crime* crime /* src: GUESS (medium) */) {
     SKD_FN(14069d730);
     if (!crime) return;
     char* faction = ((char*)crime->crimeFaction);  // src: GUESS (medium)
@@ -1108,7 +1107,7 @@ void Actor::AddCrimeTrackingFactionCrimeGold(Struct_14068fb70* crime /* src: GUE
             // player is the criminal: store and apply the bounty
             unsigned short bounty = Actor_CalculateCrimeGold(this, crime->crimeType, ((void*)crime->crimeFaction), Crime_CalculateValueofStolenItem(crime));  // src: GUESS (medium)
             bool violent = Crime_IsCrimeViolent(crime);  // src: GUESS (medium)
-            crime->unk58 = bounty;
+            crime->crimeGoldAdded = bounty;
             ((Vf5b0)(((void**)criminalRef->unk00))[0x5b0 / 8])(criminalRef, faction, violent, bounty);
             if (violent) TESFaction_SetPCAnEnemy(faction, true);
             if (bounty) {

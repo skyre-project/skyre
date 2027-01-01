@@ -5,6 +5,7 @@
 // reference a {ref, position} waypoint — and record the start/end points. If no path was
 // found and fallback is allowed, use the straight-line fallback planner instead.
 #include "types/PathingLockData.h"
+#include "types/BSScrapNavmeshInfoPath.h"
 #include "ref_release.h"
 #include "types/PathingDoor.h"
 #include "types/Pathing.h"
@@ -136,7 +137,7 @@ extern "C" bool sub_1404d9c30(Pathing* self, Loc* from, Loc* to, Path* out, Path
     bool found = false;
     if (BSPathingLocation_ResolveNavMeshInfo_b70b0(from) && BSPathingLocation_ResolveNavMeshInfo_b70b0(to)) {
         SearchResult res;
-        found = ((BSPathing*)self)->BuildNavmeshInfoPathUsingPrecomputedPaths(actor, (long long)from, (long long)from->cell, (long long)to, (long long)to->cell, (Struct_14036d610*)&res, flags);
+        found = ((BSPathing*)self)->BuildNavmeshInfoPathUsingPrecomputedPaths(actor, (long long)from, (long long)from->cell, (long long)to, (long long)to->cell, (BSScrapNavmeshInfoPath*)&res, flags);
         if (found) {
             Opaque_1404d9c30_tri* tri = (Opaque_1404d9c30_tri*)((Struct_1404d9c30_tris*)res.tris[0])->unk38;
             push(&out->nodes, makeNode(tri));

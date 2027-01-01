@@ -14,21 +14,17 @@ static_assert(sizeof(Struct_1405dd940_owner) == 0x2C, "Struct_1405dd940_owner la
 }
 
 // Refcount release on *slot's +0x20 subobject; when (newcount & 0x3FF)==0, calls its vslot 1.
-extern "C" __int64 sub_1405dd940(s64* slot /* src: GUESS (medium) */) {
+extern "C" __int64 sub_1405dd940(s64* slot /* src: GUESS (medium) */) throw(...) {
     __int64 newCount;  // src: GUESS (medium)
-    try {
-        Struct_1405dd940_owner* owner = (Struct_1405dd940_owner*)(*slot);  // src: GUESS (medium)
-        if (owner) {
-            volatile long* refcount = (volatile long*)&owner->refCount;  // src: GUESS (medium)
-            newCount = (unsigned int)(_InterlockedExchangeAdd(refcount, -1) - 1);
-            if ((newCount & 0x3FF) == 0) {
-                char* subobj = (char*)&owner->handleRefObject;  // src: GUESS (medium)
-                return ((long long (*)(void*))(*(const NiRefObject_vtbl**)subobj)->DeleteThis)(subobj);
-            }
-            return newCount;  // src: GUESS (low)
+    Struct_1405dd940_owner* owner = (Struct_1405dd940_owner*)(*slot);  // src: GUESS (medium)
+    if (owner) {
+        volatile long* refcount = (volatile long*)&owner->refCount;  // src: GUESS (medium)
+        newCount = (unsigned int)(_InterlockedExchangeAdd(refcount, -1) - 1);
+        if ((newCount & 0x3FF) == 0) {
+            char* subobj = (char*)&owner->handleRefObject;  // src: GUESS (medium)
+            return ((long long (*)(void*))(*(const NiRefObject_vtbl**)subobj)->DeleteThis)(subobj);
         }
-    } catch (...) {
-        throw;
+        return newCount;  // src: GUESS (low)
     }
     return newCount;  // src: GUESS (low)
 }

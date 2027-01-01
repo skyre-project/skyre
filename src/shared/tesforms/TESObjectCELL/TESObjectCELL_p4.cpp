@@ -2,6 +2,8 @@
 // Layout: types/TESObjectCELL.h
 // Part 4: methods whose helper headers / declarations cannot share a translation unit with TESObjectCELL.cpp.
 #include "mem_context.h"
+struct TESObjectREFR;
+#include "types/_nested.h"
 #include "types/BSFadeNode.h"
 #include "array_element.h"
 #include "types/TESObject.h"
@@ -20,7 +22,7 @@
 #include "types/TESForm.h"
 #include "types/TESObjectCELL.h"
 #include "mem_tag_field_vcall.h"
-#include "types/Struct_140666870.h"
+#include "types/IntSeenData.h"
 #include <stdint.h>
 #include <stddef.h>
 #include <intrin.h>
@@ -247,7 +249,6 @@ static_assert(sizeof(Struct_1402d77d0_dn) == 0x8, "Struct_1402d77d0_dn layout");
 extern "C" TESForm* ExtraDataList_GetOwner(void*);  // 140164570
 extern "C" void* ExtraDataList_GetEncounterZone(void*);  // 14016a0a0
 extern "C" char* DAT_1431a5728;
-struct Struct_14017be10;
 extern "C" long long DAT_1421a3690;
 extern "C" void BSRecursiveLock_Lock(unsigned* lock, unsigned spins);  // 1401b4d80
 extern "C" unsigned BSRecursiveLock_Unlock_cbef0(TESObjectCELL* self);  // 1402cbef0
@@ -255,7 +256,7 @@ extern "C" void TESObjectCELL_FillLootBag(char* self, __int64*** pp);  // 1402cf
 extern "C" void* MemoryManager_Allocate_0b9f0(size_t size);  // 14010b9f0
 extern "C" unsigned long long ExtraDataList_GetSeenData(void* self);  // 14016e590
 extern "C" void ExtraDataList_SetSeenData(void* self, long long seenNode /* src: GUESS (medium) */);  // 14016e5c0
-extern "C" void* IntSeenData_ctor(Struct_140666870* mem, uint8_t x /* src: GUESS (medium) */, uint8_t y /* src: GUESS (medium) */);
+extern "C" void* IntSeenData_ctor(IntSeenData* mem, uint8_t x /* src: GUESS (medium) */, uint8_t y /* src: GUESS (medium) */);
 extern "C" char desc_1420e4fe8[];
 extern "C" char desc_1420e5008[];
 namespace {
@@ -273,7 +274,7 @@ struct IntSeenDataNode {
     static void operator delete(void*, size_t) noexcept {}
 
     __forceinline IntSeenDataNode(uint8_t px /* src: GUESS (medium) */, uint8_t py /* src: GUESS (medium) */) {
-        IntSeenData_ctor((Struct_140666870*)this, px, py);
+        IntSeenData_ctor((IntSeenData*)this, px, py);
     }
 };
 }
@@ -281,7 +282,7 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void
 extern "C" void sub_140301bc0(void*);
 extern "C" void LOADED_CELL_DATA_dtor(void*);  // 1402d1700
 extern "C" void BSSimpleList_Clear_7f760(void*, void*, Opaque_14017f760_arg*);
-extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, Struct_14017be10* out);  // 14017ebe0
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, TESObjectREFR** out);  // 14017ebe0
 extern "C" void operator_delete_sized(void*, unsigned);  // 1415a743c
 namespace {
 struct Lock {
@@ -514,7 +515,7 @@ void* TESObjectCELL::GetIntSeenSection(uint8_t x /* src: GUESS (high) */, uint8_
         } else {
         create_label:
             if (create) {
-                Struct_140666870* nodeMem = (Struct_140666870*)MemoryManager_Allocate_0b9f0(0x38);  // src: GUESS (medium)
+                IntSeenData* nodeMem = (IntSeenData*)MemoryManager_Allocate_0b9f0(0x38);  // src: GUESS (medium)
                 if (prev) {
                     node = nodeMem ? (IntSeenDataNode*)IntSeenData_ctor(nodeMem, x, y) : nullptr;  // src: GUESS (low)
                     prev->next = node;
@@ -611,7 +612,7 @@ void TESObjectCELL::FreeLoadedData() {
                     }
                 }
                 OutRef out;
-                BSPointerHandleManagerInterface_GetSmartPointer(&key, (Struct_14017be10*)&out.p);
+                BSPointerHandleManagerInterface_GetSmartPointer(&key, (TESObjectREFR**)&out.p);
                 if (out.p && v.p && v.p->st->kind == 2) sub_140301bc0(out.p);
             } while (nd);
         }
@@ -771,7 +772,7 @@ void TESObjectCELL::AttachReference3D(TESObjectREFR* placedRef /* src: GUESS (me
                     ((Struct_1402d77d0_lVar11*)lVar11)->positionY = *(long long*)&placedRef->data.location.y;
                     ((Struct_1402d77d0_lVar11*)lVar11)->unk18 = *(unsigned int*)&placedRef->data.location.z;
                     ((Struct_1402d77d0_lVar11*)lVar11)->unk44 = 1;
-                    int* m = (int*)placedRef->GetOrientation((Struct_1402da3d0*)orientation);
+                    int* m = (int*)placedRef->GetOrientation((clib::NiMatrix3*)orientation);
                     for (int z = 0; z < 9; ++z) *(unsigned*)ARRAY_ELEMENT(Struct_1402d77d0_lVar11_a_e1C, ((Struct_1402d77d0_lVar11_a*)lVar11)->rotation, z)->unk00 = m[z];
                     ExtraDataList_SetPortal((long long*)&placedRef->extraList, lVar11);
                     long long a = (long long)MemoryManager_Allocate_0b9f0(0x148);
@@ -790,7 +791,7 @@ void TESObjectCELL::AttachReference3D(TESObjectREFR* placedRef /* src: GUESS (me
                             int pointerHandle = BSUntypedPointerHandle_16_10_hNull;
                             long long linkedRef = 0;
                             BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&pointerHandle, &linkedRef);
-                            BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)(lst + i), (Struct_14017be10*)&linkedRef);
+                            BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)(lst + i), (TESObjectREFR**)&linkedRef);
                             s64 cur = linkedRef;
                             if (linkedRef == 0) {
                                 BSPortalGraph* portalGraph = (BSPortalGraph*)TESObjectCELL_GetPortalGraph((long long)this);
@@ -840,7 +841,7 @@ void TESObjectCELL::AttachReference3D(TESObjectREFR* placedRef /* src: GUESS (me
                     Struct_1402d77d0_dst* dst = (Struct_1402d77d0_dst*)(((long long (*)(void*))(*(const BGSPrimitivePlane_vtbl**)shapeSource)->MakeOcclusionPlane)(shapeSource));
                     ExtraDataList_SetOcclusionShape((long long*)&placedRef->extraList, (long long)dst);
                     char planeOrientation[40];
-                    long long* m = (long long*)placedRef->GetOrientation((Struct_1402da3d0*)planeOrientation);
+                    long long* m = (long long*)placedRef->GetOrientation((clib::NiMatrix3*)planeOrientation);
                     *(long long*)dst->rotation = m[0];
                     *(long long*)dst->unk24 = m[1];
                     *(long long*)dst->unk2C = m[2];
@@ -863,7 +864,7 @@ void TESObjectCELL::AttachReference3D(TESObjectREFR* placedRef /* src: GUESS (me
                         Struct_1402d77d0_dst* dst = (Struct_1402d77d0_dst*)(((long long (*)(long long*, int*))(*(const NiObject_vtbl**)shapeSource)->AsFadeNode)(shapeSource, key));
                         ExtraDataList_SetOcclusionShape((long long*)&placedRef->extraList, (long long)dst);
                         char shapeOrientation[40];
-                        long long* m = (long long*)placedRef->GetOrientation((Struct_1402da3d0*)shapeOrientation);
+                        long long* m = (long long*)placedRef->GetOrientation((clib::NiMatrix3*)shapeOrientation);
                         *(long long*)dst->rotation = m[0];
                         *(long long*)dst->unk24 = m[1];
                         *(long long*)dst->unk2C = m[2];
@@ -947,7 +948,7 @@ void TESObjectCELL::AttachReference3D(TESObjectREFR* placedRef /* src: GUESS (me
                 long long u = (long long)placedRef->GetHandle((unsigned*)npcRefHandle);
                 AutoMemContext tag(MC_GAME_CELL);
                 long long* npcRef = 0;
-                BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)u, (Struct_14017be10*)&npcRef);
+                BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)u, (TESObjectREFR**)&npcRef);
                 long long* shapeSource = npcRef;
                 if (this->loadedData != nullptr && npcRef != 0 &&
                     (long long)((TESObjectREFR*)npcRef)->Get3D2() != 0) {
@@ -1052,7 +1053,7 @@ afterShadow:
         {
             AutoMemContext tag(MC_GAME_CELL);
             Struct_1402d77d0_dn* decalRef = 0;
-            BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)u, (Struct_14017be10*)&decalRef);
+            BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)u, (TESObjectREFR**)&decalRef);
             Struct_1402d77d0_dn* decalRoot = decalRef;
             if (this->loadedData != nullptr && decalRef != 0 &&
                 (long long)((TESObjectREFR*)decalRef)->Get3D2() != 0) {

@@ -18,19 +18,15 @@ struct RcObj {
 };
 }
 
-extern "C" void sub_140f5b120(void** members /* src: GUESS (medium) */) {
-    try {
-        RcObj* second = (RcObj*)((Struct_140f5b120_a0*)members)->unk08;  // src: GUESS (medium)
-        if (second) {
-            if (_InterlockedExchangeAdd(&second->rc, -1) == 1)
-                ((NiRefObject*)second)->DeleteThis();
-        }
-        RcObj* first = (RcObj*)members[0];  // src: GUESS (medium)
-        if (first) {
-            if (_InterlockedExchangeAdd(&first->rc, -1) == 1)
-                ((NiRefObject*)first)->DeleteThis();
-        }
-    } catch (...) {
-        throw;
+extern "C" void sub_140f5b120(void** members /* src: GUESS (medium) */) throw(...) {
+    RcObj* second = (RcObj*)((Struct_140f5b120_a0*)members)->unk08;  // src: GUESS (medium)
+    if (second) {
+        if (_InterlockedExchangeAdd(&second->rc, -1) == 1)
+            ((NiRefObject*)second)->DeleteThis();
+    }
+    RcObj* first = (RcObj*)members[0];  // src: GUESS (medium)
+    if (first) {
+        if (_InterlockedExchangeAdd(&first->rc, -1) == 1)
+            ((NiRefObject*)first)->DeleteThis();
     }
 }

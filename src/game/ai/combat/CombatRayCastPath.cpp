@@ -1,8 +1,7 @@
 // CombatRayCastPath: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatRayCastPath.h
 #include "types/CombatRayCastPath.h"
-#include "types/Struct_140650a90.h"
-#include "types/Struct_1408de410.h"
+#include "types/BSPathManager.h"
 #include "types/BSWin32TaskletManager.h"
 #include <windows.h>
 #include <intrin.h>
@@ -10,7 +9,6 @@
 #include <stddef.h>
 #include <new>
 #include "polymorphic_object.h"
-#include "types/Struct_1411f2e50.h"
 #include <string.h>
 
 namespace {
@@ -33,7 +31,7 @@ struct ScrapArray {
     unsigned int pad1c;
 };
 }
-extern "C" Struct_140650a90* BSPathManager_GetSingleton(void);  // 1404d45c0
+extern "C" BSPathManager* BSPathManager_GetSingleton(void);  // 1404d45c0
 extern "C" char BSTArray_CopyTo_f3240(void* src, void* dst);  // 1404f3240
 extern "C" void CombatRayCastPath_BuildPath_deb50(void* self, void* a2);  // 1408deb50
 extern "C" char BSTArray_CopyAssign_e2eb0(void* srcArr, void* dstArr);  // 1408e2eb0
@@ -210,7 +208,7 @@ struct Obj8e3330 {
 // sub_1408de640: executes or queues a decal/geometry task depending on whether the caller is on the main thread
 bool CombatRayCastPath::BuildPath(char* payload /* src: GUESS (low) */, void* rec__p) {
     SKD_FN(1408de640);
-    Struct_1408de410* self /* src: GUESS (high) */ = (Struct_1408de410*)this;
+    CombatRayCastPath* self /* src: GUESS (high) */ = (CombatRayCastPath*)this;
     const Rec* rec /* src: GUESS (medium) */ = (const Rec*)rec__p;
     // flag bit 2 set before the task is either run now or queued
     self->flags |= 2u;
@@ -249,7 +247,7 @@ bool CombatRayCastPath::BuildPath(char* payload /* src: GUESS (low) */, void* re
 // Lazy-init: builds two scrap arrays, binds via sub_1411f36e0, tail-calls sub_1411b6ae0 when state==1; returns state==1.
 bool CombatRayCastPath::GetResult(void* out__p) {
     SKD_FN(1408de880);
-    Struct_1408de410* self = (Struct_1408de410*)this;
+    CombatRayCastPath* self = (CombatRayCastPath*)this;
     Rec_1408de880* out /* src: GUESS (medium) */ = (Rec_1408de880*)out__p;
     if (self->result == 0) {
         ScrapGuard g = {nullptr};
@@ -291,7 +289,7 @@ bool CombatRayCastPath::GetResult(void* out__p) {
             flags = self->flags;
         }
         bool noFlag2 = (flags & 2) == 0;  // src: GUESS (medium) passed as final flag to sub_1411f36e0
-        Struct_1411f2e50* mgr = (Struct_1411f2e50*)BSPathManager_GetSingleton();  // src: GUESS (low) manager singleton
+        BSPathManager* mgr = (BSPathManager*)BSPathManager_GetSingleton();  // src: GUESS (low) manager singleton
         // sub_1411f36e0 is FindEntryByKeyAndDispatch
         self->result = BSPathManager_GetRayCastPathToNavMesh(mgr, &shared, &sa18, field, &sa15, noFlag2);
         void* sharedCopy = shared;  // src: GUESS (medium) release target
@@ -334,7 +332,7 @@ bool CombatRayCastPath::GetResult(void* out__p) {
 // sub_1408deb50: init two locals, loop sub_14123fe30 until nonzero, store result at this+0x68, then finalize and return sub_1404f3660(pathList).
 void CombatRayCastPath::BuildPath_1408deb50(void* a2__p) {
     SKD_FN(1408deb50);
-    Struct_1408de410* object /* src: GUESS (low) */ = (Struct_1408de410*)this;
+    CombatRayCastPath* object /* src: GUESS (low) */ = (CombatRayCastPath*)this;
     Struct_1408deb50_a2* rayRequest = (Struct_1408deb50_a2*)a2__p;
     // ONE 0x28 object (retail rsp0-0x108): v6 (+0x0), array pathList (+0x8) and its size block v8 (+0x18); sub_14123fe30
     // writes it through r8 (they were separate locals)

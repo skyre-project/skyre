@@ -136,7 +136,7 @@ long long BGSProcedureFind::InitActorAnimPose(Struct_140468360* arContext /* nam
 
 namespace find_targets {
 
-struct ProcessParams {  // BGSProcessParams; src: FO4_PDB (the names)
+struct ProcessParams {  // BGSPackageDataList; src: FO4_PDB (the names)
     Actor* actor;
     TESQuest* quest;
     void* packageData;

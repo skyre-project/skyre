@@ -35,22 +35,18 @@ extern "C" void bnet_TaskList_dtor(void** self) noexcept;  // 1413825b0
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 
 extern "C" void sub_141470580(Struct_141470580_self* self) noexcept {
-    try {
-        *(void**)self = DAT_141b1e0f0;
-        self->jobCollectionVtable = DAT_141b1e140;
-        self->observable = DAT_141b1e150;
-        bnet_Subscription_Detach((char*)&self->observable);
-        void (*fn)(void*) = *(void (**)(void*))(&self->callbackDeleter);
-        if (fn)
-            fn(self->callback);
-        self->callback = nullptr;
-        bnet_Operation_dtor_03f90((void**)&self->operation);
-        self->observable = bnet_impl_Observable_AsyncOperation_vftable;
-        bnet_Subscription_Detach((char*)&self->observable);
-        CRT_EHVectorDestructorIterator(&self->taskLists, 0x18, 2, std_vector_dtor_0a340);
-        self->queueJobVtable = bnet_IProducerConsumerQueue_Job_vftable;
-    } catch (...) {
-        throw;
-    }
+    *(void**)self = DAT_141b1e0f0;
+    self->jobCollectionVtable = DAT_141b1e140;
+    self->observable = DAT_141b1e150;
+    bnet_Subscription_Detach((char*)&self->observable);
+    void (*fn)(void*) = *(void (**)(void*))(&self->callbackDeleter);
+    if (fn)
+        fn(self->callback);
+    self->callback = nullptr;
+    bnet_Operation_dtor_03f90((void**)&self->operation);
+    self->observable = bnet_impl_Observable_AsyncOperation_vftable;
+    bnet_Subscription_Detach((char*)&self->observable);
+    CRT_EHVectorDestructorIterator(&self->taskLists, 0x18, 2, std_vector_dtor_0a340);
+    self->queueJobVtable = bnet_IProducerConsumerQueue_Job_vftable;
     bnet_TaskList_dtor((void**)self);
 }

@@ -9,7 +9,7 @@
 
 struct MemoryManager__AutoScrapBuffer {
     SKD_METHOD unsigned long long* AutoScrapBuffer(size_t auiSize /* name src: FO4_PDB */, unsigned long long auiAlignment /* name src: FO4_PDB */); // sub_140cddf40
-    SKD_METHOD void Destruct_140cddfd0();               // sub_140cddfd0
+    __declspec(noinline) void Destruct_140cddfd0();               // sub_140cddfd0
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     void* ptr;                               // 00  // src: FO4_PDB (confidence: medium) (MemoryManager::AutoScrapBuffer::pPtr)

@@ -258,14 +258,6 @@ struct Struct_14100d7e0_result {
 };
 static_assert(sizeof(Struct_14100d7e0_result) == 0x10, "Struct_14100d7e0_result layout");
 }
-namespace {
-// Struct_14100d7e0_self: a record only this function uses, as far as it is known; src: SHAPE (used as BSGraphics::Renderer by the code it comes from or goes to, field names from there)
-struct Struct_14100d7e0_self {
-    unsigned char _pad_0[0x48];
-    void* device;  // 48
-};
-static_assert(sizeof(Struct_14100d7e0_self) == 0x50, "Struct_14100d7e0_self layout");
-}
 struct Opaque_14100d7e0_context;
 namespace {
 struct Blob {
@@ -943,7 +935,7 @@ SkinPartitionIndexBuffer* BSGraphics__Renderer::Create(Struct_14100bac0* srcData
 // sub_14100d7e0: guarded 0x10-byte MM alloc, vtable+0x18 dispatch on this+0x48, set result[2]=1.
 void* BSGraphics__Renderer::CreateIndexBuffer_0d7e0(int scale /* src: GUESS (low) */, void* context__p) {
     SKD_FN(14100d7e0);
-    Struct_14100d7e0_self* self = (Struct_14100d7e0_self*)this;
+    BSGraphics__Renderer* self = (BSGraphics__Renderer*)this;
     Opaque_14100d7e0_context* context /* src: GUESS (low) */ = (Opaque_14100d7e0_context*)context__p;
     Blob blob;  // src: GUESS (low) parameter block passed to the visitor by address
     blob.c = 2;

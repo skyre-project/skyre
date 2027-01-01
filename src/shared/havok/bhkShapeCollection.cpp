@@ -52,15 +52,11 @@ bhkShapeCollection* bhkShapeCollection::DeletingDtor_141069b10(bool flag /* src:
 
 // sub_1410c9b50  name: bhkShapeCollection::~bhkShapeCollection  // src: GUESS (confidence: high) (sets the class's vtable, calls the base destructors and counts the instances down; the derived shapes' destructors end with it)
 // bhkShapeCollection deleting-chain dtor thunk: set vtable, base dtor, --counter, tail-call sub_141082e30.
-void** bhkShapeCollection::DeletingDtor_1410c9b50(long long unused /* src: GUESS (low) */) {
+void** bhkShapeCollection::DeletingDtor_1410c9b50(long long unused /* src: GUESS (low) */) noexcept {
     SKD_FN(1410c9b50);
     bhkShape* self /* src: GUESS (high) */ = this;
     *((void**)self) = bhkShapeCollection_vftable;
-    try {
-        self->bhkSerializable::Kill();
-    } catch (...) {
-        throw;
-    }
+    self->bhkSerializable::Kill();
     --g_bhkListShape_ctor_count;
     return bhkShape_dtor_82e30(self);
 }

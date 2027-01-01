@@ -32,27 +32,23 @@ extern "C" bool BaseExtraList_HasExtra(BaseExtraList* self /* src: GUESS (medium
 extern "C" void BSReadWriteLock_LockForRead(void* lock /* src: GUESS (medium) */);  // 140ce3250: BSReadWriteLock::LockForRead
 extern "C" void BSReadWriteLock_UnlockForRead(void* p /* src: GUESS (medium) */);  // 140ce3510: BSReadWriteLock::UnlockForRead
 
-extern "C" char sub_140338420(TESObjectREFR* self /* src: GUESS (medium) */, Opaque_140338420_ctx* ctx /* src: GUESS (low) */, Opaque_140338420_ctx2* ctx2 /* src: GUESS (low) */, double* outValue /* src: GUESS (medium) */) {
-    try {
-        TESObjectREFR* target = 0;  // src: GUESS (medium)
-        *((unsigned long long*)outValue) = 0;
-        if (self) {
-            // type byte 0x1A must be 0x3E for the object to qualify
-            if (self->formType == 0x3E)
-                target = self;
-            if (target && ((((((Struct_140338420_target_2*)target)->stateFlags)) >> 1) & 1)) {
-                BaseExtraList* sub = (BaseExtraList*)&target->extraList;  // src: GUESS (medium)
-                char* lock = (char*)&((ExtraDataList*)sub)->_lock;  // src: GUESS (medium)
-                BSReadWriteLock_LockForRead(lock);
-                bool ok = BaseExtraList_HasExtra(sub, 0xA9u);  // src: GUESS (low)
-                if (lock)
-                    BSReadWriteLock_UnlockForRead(lock);
-                if (ok)
-                    *((unsigned long long*)outValue) = 0x3FF0000000000000ULL;  // 1.0 as double bits
-            }
+extern "C" char sub_140338420(TESObjectREFR* self /* src: GUESS (medium) */, Opaque_140338420_ctx* ctx /* src: GUESS (low) */, Opaque_140338420_ctx2* ctx2 /* src: GUESS (low) */, double* outValue /* src: GUESS (medium) */) throw(...) {
+    TESObjectREFR* target = 0;  // src: GUESS (medium)
+    *((unsigned long long*)outValue) = 0;
+    if (self) {
+        // type byte 0x1A must be 0x3E for the object to qualify
+        if (self->formType == 0x3E)
+            target = self;
+        if (target && ((((((Struct_140338420_target_2*)target)->stateFlags)) >> 1) & 1)) {
+            BaseExtraList* sub = (BaseExtraList*)&target->extraList;  // src: GUESS (medium)
+            char* lock = (char*)&((ExtraDataList*)sub)->_lock;  // src: GUESS (medium)
+            BSReadWriteLock_LockForRead(lock);
+            bool ok = BaseExtraList_HasExtra(sub, 0xA9u);  // src: GUESS (low)
+            if (lock)
+                BSReadWriteLock_UnlockForRead(lock);
+            if (ok)
+                *((unsigned long long*)outValue) = 0x3FF0000000000000ULL;  // 1.0 as double bits
         }
-        return 1;
-    } catch (...) {
-        throw;
     }
+    return 1;
 }

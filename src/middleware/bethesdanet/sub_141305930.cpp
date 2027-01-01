@@ -26,24 +26,20 @@ static_assert(sizeof(Struct_141305930_a1) == 0x20, "Struct_141305930_a1 layout")
 extern "C" void bnet_SharedMutex_lock_shared();  // 141382200
 extern "C" void bnet_SharedMutex_unlock_shared();  // 141382260
 
-extern "C" void** sub_141305930(Struct_141305930_a1* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */) {
-    try {
-        char* unk08 = (char*)&self->lock;
-        if (unk08)
-            ((void (*)(void*))bnet_SharedMutex_lock_shared)(unk08);
-        out[0] = nullptr;
-        out[1] = nullptr;
-        volatile Struct_141305930_Ptr* Ptr = (Struct_141305930_Ptr*)self->sharedControl;
-        if (Ptr) {
-            _InterlockedIncrement((volatile long*)&Ptr->refCount);
-            Ptr = (Struct_141305930_Ptr*)self->sharedControl;
-        }
-        out[0] = self->resource;
-        out[1] = (void*)Ptr;
-        if (unk08)
-            ((void (*)(void*))bnet_SharedMutex_unlock_shared)(unk08);
-        return out;
-    } catch (...) {
-        throw;
+extern "C" void** sub_141305930(Struct_141305930_a1* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */) throw(...) {
+    char* unk08 = (char*)&self->lock;
+    if (unk08)
+        ((void (*)(void*))bnet_SharedMutex_lock_shared)(unk08);
+    out[0] = nullptr;
+    out[1] = nullptr;
+    volatile Struct_141305930_Ptr* Ptr = (Struct_141305930_Ptr*)self->sharedControl;
+    if (Ptr) {
+        _InterlockedIncrement((volatile long*)&Ptr->refCount);
+        Ptr = (Struct_141305930_Ptr*)self->sharedControl;
     }
+    out[0] = self->resource;
+    out[1] = (void*)Ptr;
+    if (unk08)
+        ((void (*)(void*))bnet_SharedMutex_unlock_shared)(unk08);
+    return out;
 }

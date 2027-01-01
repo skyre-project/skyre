@@ -1,6 +1,7 @@
 // BGSModelMaterialSwap: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSModelMaterialSwap.h
 #include "types/BGSModelMaterialSwap.h"
+struct BipedAnim;
 #include "types/TESModelTextureSwap.h"
 #include <new>
 #include "types/TESModel.h"
@@ -17,7 +18,6 @@
 #include "types/TESSound.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/Struct_14021b950.h"
-#include "types/Struct_1401944d0.h"
 #include "types/Struct_140559d00.h"
 #include "types/TESBipedModelForm.h"
 #include "types/MemoryManager.h"
@@ -57,7 +57,6 @@
 #include "types/ExtraReservedMarkers.h"
 #include "types/Struct_1401820a0.h"
 #include "types/Actor.h"
-#include "types/Struct_1406e66a0.h"
 #include "types/ConsoleLog.h"
 #include "types/TESFurniture.h"
 #include <math.h>

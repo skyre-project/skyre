@@ -22,15 +22,6 @@ struct Struct_14043fa50_owner {
 static_assert(sizeof(Struct_14043fa50_owner) == 0x90, "Struct_14043fa50_owner layout");
 }
 namespace {
-// Struct_14043fa50_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14043fa50_self {
-    unsigned char _pad_0[0x78];
-    float windMagnitude;  // 78  src: GUESS (low)
-    unsigned char _pad_7C[0x4];
-};
-static_assert(sizeof(Struct_14043fa50_self) == 0x80, "Struct_14043fa50_self layout");
-}
-namespace {
 // Struct_14043fa50_params: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14043fa50_params {
     unsigned char _pad_0[0x8];
@@ -73,7 +64,7 @@ void BSTreeManager::SetTreeFlexibility(void* flex__p, float value /* src: GUESS 
 // Thunk: forwards to sub_140440330(a2, a3+0x88, a4->[+8], a4->[+0x20], a1->float[+0x78]).
 long long BSTreeManager::UpdateBranchAnimations(BSTreeNode* ctx /* src: GUESS (low) */, void* owner__p, void* params__p) {
     SKD_FN(14043fa50);
-    Struct_14043fa50_self* self /* src: GUESS (high) */ = (Struct_14043fa50_self*)this;
+    BSTreeManager* self /* src: GUESS (high) */ = (BSTreeManager*)this;
     Struct_14043fa50_owner* owner /* src: GUESS (medium) */ = (Struct_14043fa50_owner*)owner__p;
     Struct_14043fa50_params* params /* src: GUESS (medium) */ = (Struct_14043fa50_params*)params__p;
     return UpdateBranchAnimations_Impl(ctx, &owner->data, params->unk08, params->unk20, self->windMagnitude);

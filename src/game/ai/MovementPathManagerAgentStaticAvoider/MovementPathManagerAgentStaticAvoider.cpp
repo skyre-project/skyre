@@ -1,5 +1,6 @@
 // MovementPathManagerAgentStaticAvoider: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MovementPathManagerAgentStaticAvoider.h
+#include "static_fixed_name.h"
 #include "types/IMovementSetStaticAvoider.h"
 #include "ref_release.h"
 #include "slot_call.h"
@@ -12,7 +13,7 @@
 #include "types/BSPathingRequest.h"
 #include "types/IMovementControllerRegisterInterface.h"
 #include "types/IMovementState.h"
-#include "types/Struct_14121c9e0.h"
+#include "types/MovementManager.h"
 #include "types/PathingRequest.h"
 #include "types/MemoryManager.h"
 #include "types/MovementPathManagerAgent.h"
@@ -257,9 +258,9 @@ extern "C" char DAT_141ac57e0[];
 extern "C" char DAT_141ac5800[];
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(int* rec);  // 140ce2900
-extern "C" void MovementSampleTrail_dtor(void* p);  // 141250d40
+extern "C" void BSTArray_dtor_50d40(void* p);  // 141250d40
 extern "C" void IMovementInterface_dtor_15fa0(void** a);  // 141215fa0
-extern "C" void* MovementPathManagerAgent_dtor_d3130(MovementPathManagerAgent* p);
+extern "C" void* MovementPathManagerAgent_dtor_d3130(MovementPathManagerAgent* p);  // 1411d3130
 namespace {
 // Struct_14121cff0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14121cff0_self {
@@ -298,34 +299,25 @@ static_assert(sizeof(Struct_14121c660_tlsBlock) == 0x2A10, "Struct_14121c660_tls
 extern "C" char DAT_143350b20[];
 extern "C" int DAT_143350b28;
 extern "C" unsigned int DAT_14369a278;
-extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);
-extern "C" int crt_atexit(void (*func)(void));
-extern "C" void crt_Init_thread_footer(void* guard);
-extern "C" void crt_Init_thread_header(void* guard);
-extern "C" void BSFixedString_Release_On_b6dd0(void);
 
 // sub_14121c470  name: MovementPathManagerAgentStaticAvoider::MovementPathManagerAgentStaticAvoider  // src: FO4_PDB (order: between 14121c400 and 14121c720; bytes partly alike, no other candidate close, 2 direct neighbours paired; FO4 size 132, here 153)
 // MovementPathManagerAgentStaticAvoider ctor: base init, vtables, field zeroing; returns this.
 MovementPathManagerAgentStaticAvoider* MovementPathManagerAgentStaticAvoider::Construct_14121c470() {
     SKD_FN(14121c470);
-    try {
-        this->Construct();
-        (*(void**)this) = MovementPathManagerAgentStaticAvoider_vftable;
-        this->__vftable_IMovementPathManagerAgent_ = MovementPathManagerAgentStaticAvoider_vftable;
-        (*(void**)&static_cast<IMovementQueryStaticAvoider&>(*this)) = MovementPathManagerAgentStaticAvoider_vftable;
-        (*(void**)&static_cast<IMovementSetStaticAvoider&>(*this)) = MovementPathManagerAgentStaticAvoider_vftable;
-        this->myID = 0;
-        this->registerInterface = nullptr;
-        MovementSampleTrail_ctor(&this->sampleTrail[0]);
-        this->avoidNodeCapacity = 0x80000000u;
-        BSTArrayBase_ctor((char*)&this->avoidNodesSize);
-        this->request = nullptr;
-        *(unsigned long long*)&this->errorDistanceThreshold = 0;  // zeroes unkB0 and unkB4 together
-        this->state = 0;
-        return this;
-    } catch (...) {
-        throw;
-    }
+    this->Construct();
+    (*(void**)this) = MovementPathManagerAgentStaticAvoider_vftable;
+    this->__vftable_IMovementPathManagerAgent_ = MovementPathManagerAgentStaticAvoider_vftable;
+    (*(void**)&static_cast<IMovementQueryStaticAvoider&>(*this)) = MovementPathManagerAgentStaticAvoider_vftable;
+    (*(void**)&static_cast<IMovementSetStaticAvoider&>(*this)) = MovementPathManagerAgentStaticAvoider_vftable;
+    this->myID = 0;
+    this->registerInterface = nullptr;
+    MovementSampleTrail_ctor(&this->sampleTrail[0]);
+    this->avoidNodeCapacity = 0x80000000u;
+    BSTArrayBase_ctor((char*)&this->avoidNodesSize);
+    this->request = nullptr;
+    *(unsigned long long*)&this->errorDistanceThreshold = 0;  // zeroes unkB0 and unkB4 together
+    this->state = 0;
+    return this;
 }
 
 // sub_14121c720  name: MovementPathManagerAgentStaticAvoider::Activate  // src: FO4_PDB (MovementPathManagerAgentStaticAvoider::Activate, Diaphora best match (Equal assembly, ratio 1.000), agrees with candidate rank 1)
@@ -750,7 +742,7 @@ MovementPathManagerAgentStaticAvoider* MovementPathManagerAgentStaticAvoider::De
     } else {
         BSTArrayBase_dtor_e0ca0(&this->avoidNodesSize);
     }
-    MovementSampleTrail_dtor(&this->sampleTrail[0]);
+    BSTArray_dtor_50d40(&this->sampleTrail[0]);
     (*(void**)&static_cast<IMovementSetStaticAvoider&>(*this)) = IMovementSetStaticAvoider_vftable;
     IMovementInterface_dtor_15fa0(&(*(void**)&static_cast<IMovementSetStaticAvoider&>(*this)));
     (*(void**)&static_cast<IMovementQueryStaticAvoider&>(*this)) = IMovementQueryStaticAvoider_vftable;
@@ -794,7 +786,7 @@ long long MovementPathManagerAgentStaticAvoider::Destruct_14121c510() {
         ((void (*)())BSTArrayBase_dtor_e0ca0)();
     }
 
-    MovementSampleTrail_dtor(&this->sampleTrail[0]);
+    BSTArray_dtor_50d40(&this->sampleTrail[0]);
     (*(void**)((char*)(this) + 0x28)) = IMovementSetStaticAvoider_vftable;
     ((void (*)(void* a))IMovementInterface_dtor_15fa0)(&(*(void**)((char*)(this) + 0x28)));
     (*(void**)((char*)(this) + 0x20)) = IMovementQueryStaticAvoider_vftable;
@@ -840,21 +832,6 @@ void MovementPathManagerAgentStaticAvoider::Init() {
 // static
 char** MovementPathManagerAgentStaticAvoider::GetStaticAvoiderString() {
     SKD_FN(14121c660);
-    try {
-        ModuleTlsBlock** tlsBlocks = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) (TLS block array from gs:[0x58])
-        Struct_14121c660_tlsBlock* tlsBlock = (Struct_14121c660_tlsBlock*)tlsBlocks[g_tls_index];  // src: GUESS (medium) (per-thread block for this module's TLS slot)
-        if (MovementPathManagerAgentStaticAvoider_GetStaticAvoiderString_guard <= tlsBlock->initThreadEpoch)
-            return (char**)MovementPathManagerAgentStaticAvoider_GetStaticAvoiderString_static_data;
-        crt_Init_thread_header(&MovementPathManagerAgentStaticAvoider_GetStaticAvoiderString_guard);
-        if (MovementPathManagerAgentStaticAvoider_GetStaticAvoiderString_guard != -1)
-            return (char**)MovementPathManagerAgentStaticAvoider_GetStaticAvoiderString_static_data;
-        BSFixedString_ctor_b0f90(MovementPathManagerAgentStaticAvoider_GetStaticAvoiderString_static_data, "Static Avoider");
-        try {
-            crt_atexit(BSFixedString_Release_On_b6dd0);
-        } catch (...) { throw; }
-        crt_Init_thread_footer(&MovementPathManagerAgentStaticAvoider_GetStaticAvoiderString_guard);
-        return (char**)MovementPathManagerAgentStaticAvoider_GetStaticAvoiderString_static_data;
-    } catch (...) {
-        throw;
-    }
+    static StaticFixedName name("Static Avoider");
+    return (char**)&name;
 }

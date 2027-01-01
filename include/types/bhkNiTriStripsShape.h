@@ -136,7 +136,7 @@ struct bhkNiTriStripsShape : public bhkShapeCollection {
     SKD_METHOD bhkNiTriStripsShape* Construct(char* src /* src: GUESS (medium) */);           // sub_141083d50
     SKD_METHOD unsigned int QSubMaterial_14108b2e0(unsigned int index); // sub_14108b2e0
     static SKD_METHOD bhkNiTriStripsShape* Create_14108ab20(); // sub_14108ab20
-    static SKD_METHOD bhkNiTriStripsShape* Create_14108b670(); // sub_14108b670
+    static __declspec(noinline) bhkNiTriStripsShape* Create_14108b670(); // sub_14108b670
     SKD_METHOD long long CopyCinfo(unsigned int* dst /* src: GUESS (low) */); // sub_14108b610
 };
 

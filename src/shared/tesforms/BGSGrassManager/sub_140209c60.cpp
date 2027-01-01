@@ -6,7 +6,7 @@
 #include "types/NiObject.h"
 #include "types/BSTriShape.h"
 #include "types/BSShaderProperty.h"
-#include "types/Struct_140206b80.h"
+#include "types/BGSGrassManager.h"
 #include "types/NiAlphaProperty.h"
 #include "types/MemoryManager.h"
 #include "types/BSResource__ID.h"
@@ -380,7 +380,7 @@ __forceinline void* MMAlloc(unsigned long long size) {
 }
 }
 
-extern "C" BSMultiStreamInstanceTriShape* sub_140209c60(Struct_140206b80* cache /* src: GUESS (medium) */, Struct_140209c60_srcDesc* srcDesc /* src: GUESS (medium) */, int gridX /* src: GUESS (medium) */, int gridY /* src: GUESS (medium) */, Struct_140209c60_outKey* outKey /* src: GUESS (medium) */, char** outPath /* src: GUESS (medium) */) {
+extern "C" BSMultiStreamInstanceTriShape* sub_140209c60(BGSGrassManager* cache /* src: GUESS (medium) */, Struct_140209c60_srcDesc* srcDesc /* src: GUESS (medium) */, int gridX /* src: GUESS (medium) */, int gridY /* src: GUESS (medium) */, Struct_140209c60_outKey* outKey /* src: GUESS (medium) */, char** outPath /* src: GUESS (medium) */) {
     AutoMemContext tagScope(MC_RENDER_GRASS);
     LockScope lockScope((char*)&cache->shapeTableLock[0]);
 

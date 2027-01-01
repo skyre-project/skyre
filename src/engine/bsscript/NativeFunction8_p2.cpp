@@ -33,9 +33,7 @@ static __forceinline void SetTmp(NativeFunction8* bytes /* src: GUESS (medium) *
 NativeFunction8* NativeFunction8::Construct_140a544e0(long long name /* src: GUESS (medium) */, long long cls /* src: GUESS (medium) */, long long userData /* src: GUESS (low) */, volatile int** outRef /* src: GUESS (medium) */) {
     SKD_FN(140a544e0);
     NativeFunction8* bytes = this;  // src: GUESS (low) raw view for the vtable slot at +0
-    try {
-        ((BSScript__NF_util__NativeFunctionBase*)this)->NativeFunctionBase_1414aa0f0((const char*)name, (const char*)cls, 0, 8);
-    } catch (...) { throw; }
+    ((BSScript__NF_util__NativeFunctionBase*)this)->NativeFunctionBase_1414aa0f0((const char*)name, (const char*)cls, 0, 8);
     *(char**)bytes = vtbl_1419ae500;
     (this->stub) = userData;
     AutoMemContext tag(MC_VM_SYSTEM);

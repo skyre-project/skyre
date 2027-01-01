@@ -6,7 +6,7 @@
 #include "types/Actor.h"
 #include "global_names.h"  // global names
 #include "types/Struct_140218000.h"
-#include "types/Struct_14021eab0.h"
+#include "types/BSTObjectArena.h"
 #include "types/NiAVObject.h"
 #include "types/BSShaderProperty.h"
 #include <intrin.h>
@@ -60,7 +60,7 @@ struct Struct_140671c80_handle {
 static_assert(sizeof(Struct_140671c80_handle) == 0x8, "Struct_140671c80_handle layout");
 }
 extern "C" void TransferQueueItems(void* srcListPtr, void* dstListPtr);  // 1406b77a0
-extern "C" void Free_e3eb0(Struct_14021eab0* unused, Struct_140218000* p);  // 140ce3eb0
+extern "C" void Free_e3eb0(BSTObjectArena* unused, Struct_140218000* p);  // 140ce3eb0
 extern "C" void NiPointer_Release_9adc0(void* p);  // 14019adc0
 namespace {
 // Struct_140671ed0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -140,14 +140,6 @@ __forceinline float get_radius(Actor* self) {
 
 }
 namespace {
-// Struct_1406738f0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406738f0_self {
-    unsigned char _pad_0[0x1F8];
-    long long race;  // 1F8  src: GUESS (low) (field of Actor)
-};
-static_assert(sizeof(Struct_1406738f0_self) == 0x200, "Struct_1406738f0_self layout");
-}
-namespace {
 // Struct_1406738f0_record: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406738f0_record {
     unsigned char _pad_0[0x108];
@@ -187,16 +179,6 @@ struct Struct_14069c5f0_list {
     unsigned char factions[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14069c5f0_list) == 0x78, "Struct_14069c5f0_list layout");
-}
-namespace {
-// Struct_14069c5f0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14069c5f0_self {
-    unsigned char _pad_0[0x40];
-    char* list;  // 40  src: GUESS (low)
-    unsigned char _pad_48[0x28];
-    unsigned char extraList[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of Actor)
-};
-static_assert(sizeof(Struct_14069c5f0_self) == 0x78, "Struct_14069c5f0_self layout");
 }
 namespace {
 // Struct_14069c5f0_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -266,16 +248,6 @@ struct Struct_14069c700_refData {
     unsigned char factions[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14069c700_refData) == 0x78, "Struct_14069c700_refData layout");
-}
-namespace {
-// Struct_14069c700_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14069c700_self {
-    unsigned char _pad_0[0x40];
-    char* refData;  // 40  src: GUESS (low)
-    unsigned char _pad_48[0x28];
-    unsigned char extraList[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of Actor)
-};
-static_assert(sizeof(Struct_14069c700_self) == 0x78, "Struct_14069c700_self layout");
 }
 namespace {
 // Struct_14069c700_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -707,14 +679,6 @@ static __forceinline FixedStr_1406c8690* Addr(FixedStr_1406c8690&& f) { return &
 // sub_1406cb820 -- the pointer at +0x190 of (*(a1+0xf8))->+0x8, 0 when either link is null.
 // asm2cpp could not translate it: it tail-jumps into a shared tail inside another function's body (0x140727970).
 namespace {
-// Struct_1406cb820_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1406cb820_self {
-    unsigned char _pad_0[0xF8];
-    char* currentProcess;  // F8  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1406cb820_self) == 0x100, "Struct_1406cb820_self layout");
-}
-namespace {
 struct Struct_1406cb820_second;
 }
 namespace {
@@ -743,14 +707,6 @@ static_assert(sizeof(Struct_1406ccbd0_self) == 0x40, "Struct_1406ccbd0_self layo
 }
 extern "C" unsigned int* AIProcess_GetBleedoutAttacker(void* rcx, void* rdx);  // 140727eb0
 extern "C" unsigned int DAT_14219e55c;
-namespace {
-// Struct_1406d4d40_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406d4d40_self {
-    unsigned char _pad_0[0x188];
-    void* next;  // 188  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1406d4d40_self) == 0x190, "Struct_1406d4d40_self layout");
-}
 extern "C" void operator_delete_sized(__int64 aw1, unsigned long long);  // 1415a743c
 namespace {
 struct Node {
@@ -761,14 +717,6 @@ struct Node {
 }
 // sub_1406d84d0 -- the dword at +0xf0 of (*(a1+0xf8))->+0x8, 0 when either link is null.
 // asm2cpp could not translate it: it tail-jumps into a shared tail inside another function's body (0x140727f80).
-namespace {
-// Struct_1406d84d0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1406d84d0_self {
-    unsigned char _pad_0[0xF8];
-    char* link;  // F8  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1406d84d0_self) == 0x100, "Struct_1406d84d0_self layout");
-}
 namespace {
 struct Struct_1406d84d0_inner;
 }
@@ -968,7 +916,7 @@ void Actor::InitRagdollShapes_140671fe0() {
 // sub_14031e680 is BGSImpactDataSet::GetImpactData (known name, comment only)
 BGSTextureSet* Actor::GetBloodDecalTexture(BGSImpactDataSet* key /* src: GUESS (high) */) {
     SKD_FN(1406738f0);
-    Struct_1406738f0_self* self /* src: GUESS (high) */ = (Struct_1406738f0_self*)this;
+    Actor* self /* src: GUESS (high) */ = (Actor*)this;
     if (key) {
         Struct_1406738f0_record* record = (Struct_1406738f0_record*)self->race;  // src: GUESS (medium)
         if ((record->decalFlags & 0x4000) == 0) {  // src: GUESS (low)
@@ -1014,11 +962,11 @@ void Actor::CallCurrentProcess(void* b) {
 // sub_14069c5f0: sums field +0xF4 over collected array elements
 unsigned int Actor::SumCollectedElementCounts() {
     SKD_FN(14069c5f0);
-    Struct_14069c5f0_self* self /* src: GUESS (medium) */ = (Struct_14069c5f0_self*)this;
+    Actor* self /* src: GUESS (medium) */ = (Actor*)this;
     unsigned int sum = 0;  // src: GUESS (high)
     TempArray arr;  // src: GUESS (medium)
 
-    Struct_14069c5f0_list* list = (Struct_14069c5f0_list*)self->list;  // src: GUESS (low)
+    Struct_14069c5f0_list* list = (Struct_14069c5f0_list*)(*(char**)&self->data);  // src: GUESS (low)
     typedef char* (*Fn171100)(char*);
     Struct_14069c5f0_found* found = (Struct_14069c5f0_found*)((Fn171100)(uintptr_t)&ExtraDataList_GetFactionChangesExtra)((char*)&self->extraList);  // src: GUESS (low)
     if (found) {
@@ -1041,11 +989,11 @@ unsigned int Actor::SumCollectedElementCounts() {
 // sub_14069c700: sums field +0xF0 over collected array elements
 unsigned int Actor::GetTotalInventoryValue() {
     SKD_FN(14069c700);
-    Struct_14069c700_self* self /* src: GUESS (high) */ = (Struct_14069c700_self*)this;
+    Actor* self /* src: GUESS (high) */ = (Actor*)this;
     unsigned int total = 0;  // src: GUESS (medium)
     TempArray collected;  // src: GUESS (medium)
 
-    Struct_14069c700_refData* refData = (Struct_14069c700_refData*)self->refData;  // src: GUESS (low)
+    Struct_14069c700_refData* refData = (Struct_14069c700_refData*)(*(char**)&self->data);  // src: GUESS (low)
     typedef char* (*Fn171100)(char*);
     Struct_14069c700_found* found = (Struct_14069c700_found*)((Fn171100)(uintptr_t)&ExtraDataList_GetFactionChangesExtra)((char*)&self->extraList);  // src: GUESS (low)
     if (found) {
@@ -1366,7 +1314,7 @@ void Actor::AdjustArrowsInQuiver(char** root3D /* src: GUESS (medium) */, NiNode
 // asm2cpp could not translate it: it tail-jumps into a shared tail inside another function's body (0x140727970).
 void* Actor::GetLastHitData() {
     SKD_FN(1406cb820);
-    Struct_1406cb820_self* self /* src: GUESS (medium) */ = (Struct_1406cb820_self*)this;
+    Actor* self /* src: GUESS (medium) */ = (Actor*)this;
     Struct_1406cb820_first* first = (Struct_1406cb820_first*)self->currentProcess;  // src: GUESS (low)
     if (!first) return 0;
     Struct_1406cb820_second* second = first->unk08;  // src: GUESS (low)
@@ -1405,10 +1353,10 @@ unsigned int* Actor::GetBleedoutAttacker(unsigned int* out /* src: GUESS (medium
 // sub_1406d4d40: remove matching node from singly-linked list at a1+0x188 under TLS tag 0x5F
 void Actor::RemoveCastPower(uint64_t key /* src: GUESS (high) */) {
     SKD_FN(1406d4d40);
-    Struct_1406d4d40_self* self /* src: GUESS (medium) */ = (Struct_1406d4d40_self*)this;
+    Actor* self /* src: GUESS (medium) */ = (Actor*)this;
     AutoMemContext tag(MC_GAME_EFFECTS);
 
-    Node* cur = (Node*)self->next;  // src: GUESS (medium) (head of the node list)
+    Node* cur = (Node*)(*(void**)&self->castPowerItems);  // src: GUESS (medium) (head of the node list)
     Node* prev = nullptr;  // src: GUESS (medium) (node preceding cur)
     if (cur) {
         while (true) {
@@ -1424,7 +1372,7 @@ void Actor::RemoveCastPower(uint64_t key /* src: GUESS (high) */) {
         if (prev)
             prev->next = cur->next;
         else
-            self->next = cur->next;
+            (*(void**)&self->castPowerItems) = cur->next;
         operator_delete_sized((__int64)cur, 0x18);
     }
 }
@@ -1434,8 +1382,8 @@ void Actor::RemoveCastPower(uint64_t key /* src: GUESS (high) */) {
 // asm2cpp could not translate it: it tail-jumps into a shared tail inside another function's body (0x140727f80).
 int Actor::GetWardState() {
     SKD_FN(1406d84d0);
-    Struct_1406d84d0_self* self /* src: GUESS (low) */ = (Struct_1406d84d0_self*)this;
-    Struct_1406d84d0_link* link = (Struct_1406d84d0_link*)self->link;  // src: GUESS (low)
+    Actor* self /* src: GUESS (low) */ = (Actor*)this;
+    Struct_1406d84d0_link* link = (Struct_1406d84d0_link*)self->currentProcess;  // src: GUESS (low)
     if (!link) return 0;
     Struct_1406d84d0_inner* inner = link->unk08;  // src: GUESS (low)
     if (!inner) return 0;

@@ -27,7 +27,6 @@
 #include "types/Effect.h"
 #include "types/BSStringPool__Entry.h"
 #include "types/ShaderReferenceEffect.h"
-#include "types/Struct_140228200.h"
 #include "types/ProcessLists.h"
 #include "types/MemoryManager.h"
 #include "types/NiAVObject.h"
@@ -969,12 +968,12 @@ unsigned TaskQueueInterface::TaskUnpackFunc(ShaderReferenceEffect* a1) {
                 AIProcess_SetCurrentWeapon(actor->proc, 0, false, 0);
             InventoryEntryData* mem2 = (InventoryEntryData*)MemoryManager_Allocate_0b9f0(0x18);
             InventoryEntryData* entry = (InventoryEntryData*)(mem2 ? InventoryEntryData_ctor(mem2, item, 1) : 0);
-            Struct_140228200* list = (Struct_140228200*)entry->extraLists;
+            clib::BSSimpleList<ExtraDataList*>* list = (clib::BSSimpleList<ExtraDataList*>*)entry->extraLists;
             if (xlist) {
-                if (list->extraList) {
+                if (list->item) {
                     char** node = (char**)MemoryManager::Instance().Allocate(0x10, 0, false);
                     if (node) {
-                        node[0] = (char*)list->extraList;
+                        node[0] = (char*)list->item;
                         node[1] = 0;
                     } else {
                         node = 0;
@@ -982,7 +981,7 @@ unsigned TaskQueueInterface::TaskUnpackFunc(ShaderReferenceEffect* a1) {
                     node[1] = (char*)list->next;
                     *(char**)&list->next = (char*)node;
                 }
-                list->extraList = xlist;
+                list->item = (ExtraDataList*)xlist;
             }
             char* proc = actor->proc;
             Opaque_140669920_hand* hand = (Opaque_140669920_hand*)((void* (*)(char*))VF((char*)actor, SlotOf(Actor, Get3D2)))((char*)actor);  // class: GUESS (confidence: medium) (read, not recorded)

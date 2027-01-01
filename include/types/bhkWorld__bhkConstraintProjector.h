@@ -42,7 +42,7 @@ struct bhkWorld__bhkConstraintProjector : public hkpConstraintListener {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void AddConstraint(hkpConstraintInstance* constraint /* src: GUESS (medium) */); // sub_141050610
-    SKD_METHOD bhkWorld__bhkConstraintProjector* Destruct_141051510(unsigned int flags /* src: GUESS (medium) */); // sub_141051510
+    __declspec(noinline) bhkWorld__bhkConstraintProjector* Destruct_141051510(unsigned int flags /* src: GUESS (medium) */); // sub_141051510
 };
 
 static_assert(sizeof(bhkWorld__bhkConstraintProjector) == 0x28, "bhkWorld__bhkConstraintProjector layout");

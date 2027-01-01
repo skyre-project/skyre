@@ -2,6 +2,7 @@
 // Layout: types/Actor.h
 // Part 14: methods whose helper headers / declarations cannot share a translation unit with Actor.cpp.
 #include "mem_context.h"
+struct BipedAnim;
 #include "types/BGSDefaultObjectManager.h"
 #include "types/BSPathingRequest.h"
 #include "types/NiInterpController.h"
@@ -71,13 +72,13 @@
 #include "types/CombatController.h"
 #include "types/InventoryEntryData.h"
 #include "types/Struct_14021b950.h"
-#include "types/Struct_1401944d0.h"
 #include "field_vcall_ref_lock_dyn_cast.h"
 #include "types/BSLightingShaderProperty.h"
 #include "global_names.h"  // global names
 #include "win_macro_names.h"
 #include "array_element.h"
 #include "types/BSAnimationGraphManager.h"
+#include "creator_managers.h"
 
 namespace {
 // Struct_RefHold_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -235,7 +236,6 @@ extern "C" int AIProcess_GetCurrentHeadTrackType(AIProcess* self);  // 1406ff0e0
 extern "C" bool ActorMover_IsPathing(ActorMover* self);  // 140791c00
 extern "C" bool sub_1407be890(SandBoxActorPackageData* self, Actor* obj);
 extern "C" char* sub_1407bf310(char* a, char* b);
-extern "C" float DAT_141b5bf00;
 extern "C" char* DAT_1431df270;
 extern "C" char* DAT_1431df300;
 extern "C" char* DAT_143230778;
@@ -253,7 +253,6 @@ struct Struct_1406b5240_oldObj {
 static_assert(sizeof(Struct_1406b5240_oldObj) == 0x10, "Struct_1406b5240_oldObj layout");
 }
 extern "C" void sub_140702560(char* a);
-extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" char DAT_143350a40[];
 extern "C" char DAT_14191c7f0[];
 namespace {
@@ -361,24 +360,12 @@ static_assert(sizeof(Struct_1406b6a90_entry) == 0x18, "Struct_1406b6a90_entry la
 struct Self;
 struct T;
 struct Rec;
-extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" bool ActorMover_GetCurrentRequest(ActorMover* self, void** out);  // 140792040
 extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned long long key);  // 140ce2570
 extern "C" void* Pathing_MakePathingLocation_d71a0(Self* self, T* out, Actor* key);  // 1404d71a0
 extern "C" Rec* BSPathingLocation_assign(Rec* self, const Rec* src);  // 1411b6ae0
 extern "C" void BSPathingLocation_dtor_b6ab0(void* self);  // 1411b6ab0
 extern "C" unsigned char ActorMover_SetGoal_8fca0(ActorMover* self, void* a);  // 14078fca0
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void sub_14178dd40(void);
-extern "C" int DAT_1431ee5a8;
-extern "C" char DAT_1431edf88[];
-extern "C" unsigned long long DAT_1431edf8c;
-extern "C" int DAT_1431edf94;
-extern "C" char* DAT_1431edf98;
-extern "C" char* DAT_1431ee5a0;
-extern "C" char DAT_1420b32b8[];
 extern "C" Pathing* DAT_1431df208;
 namespace {
 // Struct_1406b6cb0_pkgData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -497,14 +484,6 @@ struct Struct_1406b72c0_baseForm {
 static_assert(sizeof(Struct_1406b72c0_baseForm) == 0x1F0, "Struct_1406b72c0_baseForm layout");
 }
 namespace {
-// Struct_1406b72c0_itemBase2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1406b72c0_itemBase2 {
-    unsigned char _pad_0[0x208];
-    unsigned char unk208[0x8];  // 208  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1406b72c0_itemBase2) == 0x210, "Struct_1406b72c0_itemBase2 layout");
-}
-namespace {
 // Struct_1406b72c0_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406b72c0_elem {
     unsigned char _pad_0[0x8];
@@ -613,14 +592,6 @@ struct LockGuard_1406be200 {
         if (lk) BSReadWriteLock_UnlockForRead(lk);
     }
 };
-}
-namespace {
-// Struct_1406c44f0_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1406c44f0_owner {
-    unsigned char _pad_0[0x50];
-    void* unk50;  // 50
-};
-static_assert(sizeof(Struct_1406c44f0_owner) == 0x58, "Struct_1406c44f0_owner layout");
 }
 namespace {
 // Struct_1406c47f0_e: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -1502,28 +1473,17 @@ long long Actor::Repath() {
     ref = (Struct_1406b6a90_ref*)outRef;
     if (outRef) {
         formId = (*(unsigned (**)(void*))((char*)*outRef + 8))(outRef);
-        if (AutoRegisterCombatPathingRequestGeneric_ctor_ee790_guard > _Init_thread_epoch) {
-            crt_Init_thread_header(&AutoRegisterCombatPathingRequestGeneric_ctor_ee790_guard);
-            if (AutoRegisterCombatPathingRequestGeneric_ctor_ee790_guard == -1) {
-                memset(AutoRegisterCombatPathingRequestGeneric_ctor_ee790_static_data_2, 0, 0x620);
-                AutoRegisterCombatPathingRequestGeneric_ctor_ee790_static_qword = 0;
-                AutoRegisterCombatPathingRequestGeneric_ctor_ee790_static_int = 0;
-                AutoRegisterCombatPathingRequestGeneric_ctor_ee790_static_pScatterEntry = AutoRegisterCombatPathingRequestGeneric_ctor_ee790_static_data;
-                AutoRegisterCombatPathingRequestGeneric_ctor_ee790_static_pScatterEntry_2 = 0;
-                crt_atexit(sub_14178dd40);
-                crt_Init_thread_footer(&AutoRegisterCombatPathingRequestGeneric_ctor_ee790_guard);
-            }
-        }
+        creator_managers::PathingRequests* pathingRequests = creator_managers::PathingRequests::GetSingleton();
         BSCRC32_CRC_4Bytes(&hashKey, formId);
         // bucket lookup: table size is a power of two, so (size - 1) & hash picks the bucket
-        if (AutoRegisterCombatPathingRequestGeneric_ctor_ee790_static_pScatterEntry_2) {
-            unsigned dec = (unsigned)AutoRegisterCombatPathingRequestGeneric_ctor_ee790_static_qword - 1;  // src: GUESS (high)
+        if (((char*)pathingRequests->creators.entries)) {
+            unsigned dec = pathingRequests->creators.capacity - 1;  // src: GUESS (high)
             unsigned long long idx = dec & hashKey;  // src: GUESS (high)
-            Struct_1406b6a90_entry* entry = (Struct_1406b6a90_entry*)(AutoRegisterCombatPathingRequestGeneric_ctor_ee790_static_pScatterEntry_2 + idx * 0x18);  // src: GUESS (medium)
+            Struct_1406b6a90_entry* entry = (Struct_1406b6a90_entry*)(((char*)pathingRequests->creators.entries) + idx * 0x18);  // src: GUESS (medium)
             if (entry->next) {
                 while (entry->formId != formId) {
                     entry = (Struct_1406b6a90_entry*)entry->next;
-                    if ((char*)entry == AutoRegisterCombatPathingRequestGeneric_ctor_ee790_static_pScatterEntry)
+                    if ((char*)entry == ((char*)pathingRequests->creators.sentinel))
                         goto LABEL_10;
                 }
                 void* entryData = entry->entryData;  // src: GUESS (medium)
@@ -2060,9 +2020,9 @@ TESForm* Actor::GetEquippedWeaponEnchantment_ca170(void* param2__p) {
 // sub_1406ca230 -- resolve vfunc[0x7f]()'s handle slot to its target object's first word, else null.
 TESObjectARMO* Actor::GetEquippedShieldObject() {
     SKD_FN(1406ca230);
-    Struct_1401944d0* handleSlot = (Struct_1401944d0*)this->GetBiped2();  // src: GUESS (medium)
-    if (handleSlot->biped) {
-        Struct_14021b950* shieldObj = (Struct_14021b950*)BipedAnim_GetShieldObject(handleSlot->biped);  // src: GUESS (medium)
+    BipedAnim** handleSlot = (BipedAnim**)this->GetBiped2();  // src: GUESS (medium)
+    if (*handleSlot) {
+        Struct_14021b950* shieldObj = (Struct_14021b950*)BipedAnim_GetShieldObject(*handleSlot);  // src: GUESS (medium)
         if (shieldObj) return (TESObjectARMO*)(shieldObj->unk00);
     }
     return nullptr;

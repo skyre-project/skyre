@@ -8,16 +8,6 @@
 #include <windows.h>
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_140bb5a50_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140bb5a50_self {
-    void* vtbl;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x30];
-    unsigned char name[0x8];  // 38  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSComputeAddBoneAnimModifier)
-};
-static_assert(sizeof(Struct_140bb5a50_self) == 0x40, "Struct_140bb5a50_self layout");
-}
-
 // Opaque_140bb5ab0_context: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140bb5ab0_context;
 
@@ -80,19 +70,19 @@ BSComputeAddBoneAnimModifier* BSComputeAddBoneAnimModifier::Construct_140bb59b0(
 // sub_140bb5a50  name: BSComputeAddBoneAnimModifier::BSComputeAddBoneAnimModifier  // src: LE_MAP (??0BSComputeAddBoneAnimModifier@@QAE@VhkFinishLoadedObjectFlag@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 BSComputeAddBoneAnimModifier* BSComputeAddBoneAnimModifier::Construct_140bb5a50() {
     SKD_FN(140bb5a50);
-    Struct_140bb5a50_self* self /* src: GUESS (medium) */ = (Struct_140bb5a50_self*)this;
+    BSComputeAddBoneAnimModifier* self /* src: GUESS (medium) */ = (BSComputeAddBoneAnimModifier*)this;
     // Reset the fields at +0x18..+0x28, then set the first pointer to the initial vtable.
     this->cachedBindables.capacityAndFlags = 0x80000000u;
     this->cachedBindables.data = 0;
     this->cachedBindables.size = 0;
     this->areBindablesCached = 0;
-    self->vtbl = hkbNode_vftable;
+    (*(void**)self) = hkbNode_vftable;
     // Sub-object at +0x38 is initialised by a helper.
     hkStringPtr_ctor_a77c0((char*)&self->name);  // src: GUESS (low)
     this->userData |= 1ULL;
     this->id = 0xFFFF;
     // Final vtable for the finished object.
-    self->vtbl = BSComputeAddBoneAnimModifier_vftable;
+    (*(void**)self) = BSComputeAddBoneAnimModifier_vftable;
     return (BSComputeAddBoneAnimModifier*)self;  // src: GUESS (low)
 }
 

@@ -4,14 +4,10 @@
 
 extern "C" long long RefCountImpl_Release(void*);  // 140cf3250
 
-extern "C" long long sub_141172170(s64* handle /* src: GUESS (low) */) {
+extern "C" long long sub_141172170(s64* handle /* src: GUESS (low) */) throw(...) {
     long long object = *handle;  // src: GUESS (medium)
     s64 result;
-    try {
-        if (object)
-            return RefCountImpl_Release((void*)object);
-    } catch (...) {
-        throw;
-    }
+    if (object)
+        return RefCountImpl_Release((void*)object);
     return result;
 }

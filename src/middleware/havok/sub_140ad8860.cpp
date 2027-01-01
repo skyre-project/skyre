@@ -2,7 +2,7 @@
 // sub_140ad8860: dispatches pose data directly or via LIFO-allocated retargeted buffer
 #include "types/hkMemoryRouter.h"
 #include "types/hkaSkeletonMapper.h"
-#include "types/Struct_140ad84b0.h"
+#include "types/hkbGeneratorOutput__Tracks.h"
 #include "types/hkaSkeleton.h"
 #include <windows.h>
 #include <stdint.h>
@@ -68,8 +68,8 @@ extern "C" void** DAT_1420bce08;
 struct Opaque_140ad8860_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_140ad8860_a4;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_140ad8860(Opaque_140ad8860_a1* poseA /* src: GUESS (medium) */, Struct_140ad84b0** outputRef /* src: GUESS (medium) */, hkaSkeletonMapper* mapper /* src: GUESS (medium) */, Opaque_140ad8860_a4* poseOut /* src: GUESS (medium) */) {
-    Struct_140ad84b0* v7 = *outputRef;
+extern "C" void sub_140ad8860(Opaque_140ad8860_a1* poseA /* src: GUESS (medium) */, hkbGeneratorOutput__Tracks** outputRef /* src: GUESS (medium) */, hkaSkeletonMapper* mapper /* src: GUESS (medium) */, Opaque_140ad8860_a4* poseOut /* src: GUESS (medium) */) {
+    hkbGeneratorOutput__Tracks* v7 = *outputRef;
     int keyCount = (v7->trackCount > 2) ? (int16_t)(unsigned short)v7->boneCount : 0;
     hkaSkeleton* skeleton = mapper->mapping.skeletonB;
     char* poseBLocal = (char*)v7 + (int16_t)v7->poseOffset;

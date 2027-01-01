@@ -8,12 +8,8 @@ struct Opaque_140216020_c;
 // Opaque_140216020_d: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140216020_d;
 extern "C" void BSSimpleList_ClearWithCallback(BSSimpleListNode*, void*, void*, void*, long long);  // 1402166e0
-extern "C" void sub_140216020(BSSimpleListNode* a, Opaque_140216020_b* b, Opaque_140216020_c* c, Opaque_140216020_d* d) {
+extern "C" void sub_140216020(BSSimpleListNode* a, Opaque_140216020_b* b, Opaque_140216020_c* c, Opaque_140216020_d* d) throw(...) {
     (void)b;
     (void)c;
-    try {
-        BSSimpleList_ClearWithCallback(a, 0, 0, d, -2);
-    } catch (...) {
-        throw;
-    }
+    BSSimpleList_ClearWithCallback(a, 0, 0, d, -2);
 }

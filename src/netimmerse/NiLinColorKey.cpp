@@ -35,16 +35,6 @@ struct OldGuard {
 };
 }
 // sub_1402a8ae0 -- constructor: zero the two unaligned qwords at +4 and +0xC.
-namespace {
-// Struct_1402a8ae0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1402a8ae0_self {
-    unsigned char _pad_0[0x4];
-    unsigned char unk04[0x8];           // 04  src: SHAPE (embedded object: address only)
-    unsigned char unk0C[0x4];           // 0C  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1402a8ae0_self) == 0x10, "Struct_1402a8ae0_self layout");
-}
-
 // sub_140f901d0  name: NiLinColorKey::CreateFromStream  // src: LE_MAP (?CreateFromStream@NiLinColorKey@@KAPAVNiAnimationKey@@AAVNiStream@@I@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_140f901d0: allocate header+array of n 0x14-byte records, store n, array-construct, then init each element with a1.
 // static
@@ -104,25 +94,21 @@ __int64 NiLinColorKey::SaveToStream(__int64 self /* src: GUESS (low) */, __int64
 // static
 unsigned long long* NiLinColorKey::CreateArray(unsigned int count /* src: GUESS (high) */) {
     SKD_FN(140f90360);
-    try {
-        u64 count64 = count;  // src: GUESS (medium) widened element count
-        u64 mulHi;  // src: GUESS (medium) high half of 20 * count
-        unsigned long long bytes = _umul128(0x14ULL, count64, &mulHi);  // src: GUESS (medium) element bytes
-        if (mulHi)
-            bytes = 0xFFFFFFFFFFFFFFFFULL;  // overflow saturates
-        u64 allocSize = bytes + 8;  // src: GUESS (medium) includes 8-byte count header
-        if (allocSize < bytes)
-            allocSize = 0xFFFFFFFFFFFFFFFFULL;
-        unsigned long long* header = (unsigned long long*)MemoryManager::Instance().Allocate(allocSize, 0, false);  // src: GUESS (medium) raw block with count header
-        if (!header)
-            return nullptr;
-        *header = count64;
-        unsigned long long* elements = header + 1;  // src: GUESS (medium) first element after header
-        EHVectorConstructorIterator(header + 1, 0x14, count64, NiLinColorKey_ctor, EmptyFunction_a8ba0);
-        return elements;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    u64 count64 = count;  // src: GUESS (medium) widened element count
+    u64 mulHi;  // src: GUESS (medium) high half of 20 * count
+    unsigned long long bytes = _umul128(0x14ULL, count64, &mulHi);  // src: GUESS (medium) element bytes
+    if (mulHi)
+        bytes = 0xFFFFFFFFFFFFFFFFULL;  // overflow saturates
+    u64 allocSize = bytes + 8;  // src: GUESS (medium) includes 8-byte count header
+    if (allocSize < bytes)
+        allocSize = 0xFFFFFFFFFFFFFFFFULL;
+    unsigned long long* header = (unsigned long long*)MemoryManager::Instance().Allocate(allocSize, 0, false);  // src: GUESS (medium) raw block with count header
+    if (!header)
+        return nullptr;
+    *header = count64;
+    unsigned long long* elements = header + 1;  // src: GUESS (medium) first element after header
+    EHVectorConstructorIterator(header + 1, 0x14, count64, NiLinColorKey_ctor, EmptyFunction_a8ba0);
+    return elements;  // src: GUESS (low)
 }
 
 // sub_140f90470  name: NiLinColorKey::Insert  // src: FO4_PDB (?Insert@NiLinColorKey@@KA_NMAEAPEAVNiAnimationKey@@AEAI@Z, matched within its source file (tools: small pool), confidence: high: second source: the LE pair found the same way)
@@ -205,7 +191,7 @@ void NiLinColorKey::Interpolate(float t /* src: GUESS (medium) */, const char* a
 // sub_1402a8ae0 -- constructor: zero the two unaligned qwords at +4 and +0xC.
 char* NiLinColorKey::ctor() {
     SKD_FN(1402a8ae0);
-    Struct_1402a8ae0_self* self = (Struct_1402a8ae0_self*)this;
+    NiLinColorKey* self = (NiLinColorKey*)this;
     *(unsigned long long*)self->unk04 = 0;
     *(unsigned long long*)self->unk0C = 0;
     return (char*)self;

@@ -7,7 +7,7 @@
 #include "global_names.h"  // global names
 
 extern "C" char DAT_1417efb40[];
-extern "C" unsigned char BSTArrayBase_SetAllocSize(void* minp /* src: GUESS (low) */, void* alloc /* src: GUESS (low) */, unsigned int cur /* src: GUESS (low) */, unsigned int req /* src: GUESS (low) */, int extra /* src: GUESS (low) */);
+extern "C" unsigned char BSTArrayBase_SetAllocSize(void* minp /* src: GUESS (low) */, void* alloc /* src: GUESS (low) */, unsigned int cur /* src: GUESS (low) */, unsigned int req /* src: GUESS (low) */, int extra /* src: GUESS (low) */) throw(...);
 
 namespace {
 struct AllocFunctor {
@@ -16,14 +16,10 @@ struct AllocFunctor {
 };
 }
 
-extern "C" char sub_1414af250(clib::BSScrapArray<void>* self /* src: GUESS (medium) */, unsigned requested /* src: GUESS (medium) */) {
-    try {
-        AllocFunctor allocFunctor;  // src: GUESS (medium)
-        allocFunctor.vt = (void**)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-        allocFunctor.arr = self;  // functor+8 = the array (retail: the first argument)
-        return BSTArrayBase_SetAllocSize(&self->size, &allocFunctor,
-                                         self->capacity, requested, 4);
-    } catch (...) {
-        throw;
-    }
+extern "C" char sub_1414af250(clib::BSScrapArray<void>* self /* src: GUESS (medium) */, unsigned requested /* src: GUESS (medium) */) noexcept {
+    AllocFunctor allocFunctor;  // src: GUESS (medium)
+    allocFunctor.vt = (void**)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
+    allocFunctor.arr = self;  // functor+8 = the array (retail: the first argument)
+    return BSTArrayBase_SetAllocSize(&self->size, &allocFunctor,
+                                     self->capacity, requested, 4);
 }

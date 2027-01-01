@@ -75,7 +75,7 @@ struct StatsNode : public SimpleAnimationGraphManagerHolder {
     SKD_METHOD bool IsValidated();                      // sub_140980760
     SKD_METHOD void ClearLoadingTasks();                // sub_1409807d0
     SKD_METHOD __int64 ResetChildStats(float value /* src: GUESS (low) */); // sub_140980710
-    SKD_METHOD void Update();                           // sub_140980820
+    __declspec(noinline) void Update();                           // sub_140980820
 };
 
 static_assert(sizeof(StatsNode) == 0x68, "StatsNode layout");

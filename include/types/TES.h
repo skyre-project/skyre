@@ -251,7 +251,7 @@ struct TES : public ICellAttachDetachEventSource, public BSTEventSinkT<BSResourc
     SKD_METHOD void InsertIntoExteriorBuffer(TESObjectCELL* entry /* src: GUESS (low) */); // sub_1401ab750
     SKD_METHOD unsigned int VisitCellsInRadius_1401ac3d0(long long extra /* src: GUESS (low) */, float* pos /* src: GUESS (medium) */, float radius /* src: GUESS (medium) */, float bx /* src: GUESS (low) */, float by /* src: GUESS (low) */); // sub_1401ac3d0
     static SKD_METHOD int GetExteriorAdjustedValue();   // sub_140215a40
-    static SKD_METHOD void* InitGlobalFixedString();    // sub_14025beb0
+    static __declspec(noinline) void* InitGlobalFixedString();    // sub_14025beb0
     static SKD_METHOD int UpdateGlobalManager();        // sub_1402b79a0
     static SKD_METHOD void InitGlobalTable();           // sub_1405106b0
     static SKD_METHOD long long FlushLoadingQueues();   // sub_140516ef0

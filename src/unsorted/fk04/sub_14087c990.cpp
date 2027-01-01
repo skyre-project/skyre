@@ -1,7 +1,7 @@
 // name: CombatBehaviorTreeNodeObject2<CombatBehaviorSpawnParallel,unsigned int,CombatBehaviorParallel::FLAGS>::Enter  // src: LE_MAP (?Enter@?$CombatBehaviorTreeNodeObject2@VCombatBehaviorSpawnParallel@@IW4FLAGS@CombatBehaviorParallel@@@@UBEXPAVCombatBehaviorThread@@@Z, matched by vtable slot 0x2 of ?$CombatBehaviorTreeNodeObject2@VCombatBehaviorSpawnParallel@@IW4FLAGS@CombatBehaviorParallel@@)
 // sub_14087c990: allocates a 0x28-byte record in a2, placement-constructs it from a1 fields, and links it via sub_1408708a0.
-#include "types/Struct_14055ebd0.h"
-#include "types/Struct_14055f110.h"
+#include "types/CombatBehaviorThread.h"
+#include "types/_nested.h"
 #include "types/CombatBehaviorTreeNodeObject2.h"
 #include <stddef.h>
 #include <new>
@@ -55,11 +55,11 @@ struct Node28 {
 
 }  // namespace
 
-extern "C" long long sub_14087c990(CombatBehaviorTreeNodeObject2* treeNodeObject, Struct_14055ebd0* thread /* src: GUESS (medium) */) {
+extern "C" long long sub_14087c990(CombatBehaviorTreeNodeObject2* treeNodeObject, CombatBehaviorThread* thread /* src: GUESS (medium) */) {
     OutPair out;
     ByteBuffer_ReserveAdvance(thread, &out, 0x28);
-    char* p = (char*)thread->buffer + out.off;
+    char* p = (char*)(*(void**)&thread->stack.buffer) + out.off;
     __assume(p != 0);
     new (p) Node28(((Struct_14087c990_a1*)treeNodeObject)->unk28, ((Struct_14087c990_a1*)treeNodeObject)->unk2C);
-    return CombatBehaviorTreeNodeObjectBase_CreateChildThreads((char*)thread->buffer + thread->currentOffset);
+    return CombatBehaviorTreeNodeObjectBase_CreateChildThreads((char*)(*(void**)&thread->stack.buffer) + thread->stackPos);
 }

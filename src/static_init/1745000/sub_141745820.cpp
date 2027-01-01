@@ -1,18 +1,7 @@
-// name: InitBGSDebrisFormFactory  // src: GUESS (confidence: medium) (installs BGSDebris factory vtable, allocates 0x58 via sub_1401e2e40, then resets the global to the I)
-// sub_141745820: install BGSDebris concrete form factory vtable, allocate 0x58 via sub_1401e2e40, then reset slot to IFormFactory vtable and return it.
-#include "global_names.h"  // global names
-extern "C" char DAT_14180bfe8[];
-extern "C" char DAT_1417df350[];
-extern "C" void* DAT_14207a808;
-extern "C" void IFormFactory_UnregisterFormFactory(unsigned char idx);  // 1401e2e40
+// name: ConcreteFormFactory<BGSDebris, 88>::~ConcreteFormFactory  // src: EXE (the vtable it sets is the one of ConcreteFormFactory<BGSDebris, 88>, by its RTTI; called for the static object when the game ends)
+#include "form_factory.h"
 
-extern "C" void **sub_141745820() {
-  try {
-    g_ConcreteFormFactory_BGSDebris_88 = ConcreteFormFactory_BGSDebris_88_vftable;
-    IFormFactory_UnregisterFormFactory(0x58);
-    g_ConcreteFormFactory_BGSDebris_88 = IFormFactory_vftable;
-    return (void **)IFormFactory_vftable;
-  } catch (...) {
-    throw;
-  }
-}
+extern "C" char DAT_14180bfe8[];
+extern "C" form_factory::Factory<88, ConcreteFormFactory_BGSDebris_88_vftable> DAT_14207a808;
+
+extern "C" void sub_141745820() throw(...) { g_ConcreteFormFactory_BGSDebris_88.~Factory(); }

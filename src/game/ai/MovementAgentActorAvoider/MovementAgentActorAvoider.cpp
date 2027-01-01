@@ -8,7 +8,7 @@
 #include "types/IMovementPlannerSetArbitration.h"
 #include "types/IMovementParameters.h"
 #include "polymorphic_object.h"
-#include "types/Struct_1407a9f20.h"
+#include "types/RefCountedArray.h"
 #include "types/IMovementInterface.h"
 #include "types/BSPathingRequest.h"
 #include "types/IMovementControllerRegisterInterface.h"
@@ -39,14 +39,6 @@ struct Struct_14121ddc0_unk00_el {
 }
 
 namespace {
-// Struct_14121df60_this_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14121df60_this_b {
-    unsigned char _pad_0[0x28];
-    char* unk28;  // 28
-};
-}
-
-namespace {
 // Struct_14121dd60_self_b: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_14121dd60_self_b {
     void* unk00;  // 00
@@ -58,16 +50,6 @@ namespace {
 struct Struct_14121ddc0_unk00 {
     unsigned char unk00[0x8];           // 00
     unsigned char refCount[0x8];           // 08  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_14121df60_a0: the fields this code uses; src: SHAPE (5 accesses, class not known)
-struct Struct_14121df60_a0 {
-    unsigned char _pad_0[0x18];
-    void* unk18;                        // 18
-    char* unk20;                        // 20
-    char* unk28;                        // 28
 };
 }
 
@@ -405,6 +387,22 @@ extern "C" void IMovementInterface_dtor_15fa0(void** a);  // 141215fa0
 extern "C" void IPipelineStageInterface_dtor(void** a);  // 141215fc0
 extern "C" void MovementAgent_dtor_200c0(void** a);  // 1412200c0
 
+namespace {
+// Struct_14121df60_this_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_14121df60_this_b {
+    unsigned char _pad_0[0x28];
+    char* unk28;  // 28
+};
+
+// Struct_14121df60_a0: the fields this code uses; src: SHAPE (5 accesses, class not known)
+struct Struct_14121df60_a0 {
+    unsigned char _pad_0[0x18];
+    void* unk18;                        // 18
+    char* unk20;                        // 20
+    char* unk28;                        // 28
+};
+}
+
 // sub_14121d9a0  name: MovementAgentActorAvoider::MovementAgentActorAvoider  // src: FO4_PDB (order: between 14121d950 and 14121dba0; bytes partly alike, no other candidate close, 2 direct neighbours paired; FO4 size 127, here 152)
 // ctor: MovementAgentActorAvoider::MovementAgentActorAvoider  // src: GUESS (confidence: high) (base ctor, vtable stores, member ctors, returns this)
 // MovementAgentActorAvoider ctor: base ctor, vtable stores, member ctors, field init; returns this.
@@ -550,7 +548,7 @@ long long MovementAgentActorAvoider::SetNewPath(long long* objRef /* src: GUESS 
         }
         if (!count) {
             result = (Struct_14121ddc0_result*)*objRef;  // src: GUESS (medium)
-            Struct_1407a9f20* arrayToFree = (Struct_1407a9f20*)result->arrayToFree;  // src: GUESS (medium)
+            RefCountedArray* arrayToFree = (RefCountedArray*)result->arrayToFree;  // src: GUESS (medium)
             if (arrayToFree) {
                 result->arrayToFree = 0;
                 if (_InterlockedExchangeAdd((volatile long*)&arrayToFree->refCount, -1) == 1) {

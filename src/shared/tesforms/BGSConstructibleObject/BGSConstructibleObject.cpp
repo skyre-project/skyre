@@ -123,21 +123,17 @@ extern "C" float DAT_1420aac10;
 // BGSConstructibleObject ctor: base init, vtable store, member ctors, field defaults, virtcall on +0x20.
 BGSConstructibleObject* BGSConstructibleObject::Construct() {
     SKD_FN(14025dd80);
-    try {
-        // base TESForm ctor runs first, then the vtable is replaced with the derived one
-        this->TESForm::Construct();
-        *(char**)this = BGSConstructibleObject_vftable;
-        TESContainer_ctor((char*)&this->requiredItems);
-        TESCondition_ctor((char*)&this->conditions);
-        *(unsigned short*)&this->data = 1;
-        this->formType = 0x31;
-        this->createdItem = nullptr;
-        this->benchKeyword = nullptr;
-        // call slot 1 of the requiredItems sub-object's vtable
-        (*(void (**)(char*))(*(char**)&this->requiredItems + 8))((char*)&this->requiredItems);
-    } catch (...) {
-        throw;
-    }
+    // base TESForm ctor runs first, then the vtable is replaced with the derived one
+    this->TESForm::Construct();
+    *(char**)this = BGSConstructibleObject_vftable;
+    TESContainer_ctor((char*)&this->requiredItems);
+    TESCondition_ctor((char*)&this->conditions);
+    *(unsigned short*)&this->data = 1;
+    this->formType = 0x31;
+    this->createdItem = nullptr;
+    this->benchKeyword = nullptr;
+    // call slot 1 of the requiredItems sub-object's vtable
+    (*(void (**)(char*))(*(char**)&this->requiredItems + 8))((char*)&this->requiredItems);
     return this;
 }
 
@@ -306,7 +302,7 @@ char BGSConstructibleObject::CanBeCreatedOnWorkbench(char* furnitureObject /* sr
 BGSConstructibleObject* BGSConstructibleObject::DeletingDtor(unsigned int flag) {
     SKD_FN(14025e7a0);
     BGSConstructibleObject* self = this;
-    try {
+    {
         *(void**)self = BGSConstructibleObject_vftable;
         ((BaseFormComponent*)&self->requiredItems)->ClearDataComponent();
         TESCondition_ClearAllConditionItems(&self->conditions);
@@ -316,8 +312,6 @@ BGSConstructibleObject* BGSConstructibleObject::DeletingDtor(unsigned int flag) 
         if ((flag & 1) != 0)
             operator_delete_sized(self, 0x58u);
         return self;
-    } catch (...) {
-        throw;
     }
 }
 

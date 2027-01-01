@@ -293,14 +293,6 @@ struct RefNodeGuard {
     }
 };
 }
-namespace {
-// Struct_1409dbf40_vmBase: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1409dbf40_vmBase {
-    unsigned char _pad_0[0x1C0];
-    void* virtualMachine;  // 1C0  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1409dbf40_vmBase) == 0x1C8, "Struct_1409dbf40_vmBase layout");
-}
 extern "C" void SkyrimVM_RelayEvent(long long self, void* p2, void* p3, void* p4, void* p5);  // 1409e3580
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" void BSScript_IFunctionArguments_dtor(void** a);  // 141496cd0
@@ -1170,6 +1162,15 @@ struct Entry {
         }
     }
 };
+}
+
+namespace {
+// Struct_1409dbf40_vmBase: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1409dbf40_vmBase {
+    unsigned char _pad_0[0x1C0];
+    void* virtualMachine;  // 1C0  src: GUESS (low)
+};
+static_assert(sizeof(Struct_1409dbf40_vmBase) == 0x1C8, "Struct_1409dbf40_vmBase layout");
 }
 
 // sub_1409d6f20  name: SkyrimVM::BeginShutdown  // src: LE_MAP (?BeginShutdown@SkyrimVM@@QAEXXZ, matched by unique string "Warning: Aborting shutdown freeze - timer expire...")

@@ -97,97 +97,93 @@ __forceinline void ZeroElems(char* dst, unsigned long long n) {
 }
 }
 
-extern "C" char sub_1408e2eb0(Struct_1408e2eb0_srcArr* srcArr /* src: GUESS (medium) */, clib::BSTArray<void>* dstArr /* src: GUESS (medium) */) {
+extern "C" char sub_1408e2eb0(Struct_1408e2eb0_srcArr* srcArr /* src: GUESS (medium) */, clib::BSTArray<void>* dstArr /* src: GUESS (medium) */) throw(...) {
     unsigned srcCount = srcArr->count;  // src: GUESS (medium)
-    try {
-        if (dstArr->size >= srcCount) {
-            unsigned copied = 0;  // src: GUESS (medium)
+    if (dstArr->size >= srcCount) {
+        unsigned copied = 0;  // src: GUESS (medium)
+        if (srcCount) {
+            char* srcData = (char*)srcArr->elements;  // src: GUESS (medium)
+            char* srcEnd = (char*)&((Struct_1408e2eb0_srcData2_el*)srcData)[srcCount];  // src: GUESS (medium)
+            if (srcData != srcEnd) {
+                char* srcElem = srcData;  // src: GUESS (medium)
+                do {
+                    unsigned long long dstIdx5 = 5ull * copied;  // src: GUESS (medium)
+                    char* dstData = (char*)dstArr->data;  // src: GUESS (medium)
+                    ++copied;
+                    CopyElem((char*)&((Struct_1408e2eb0_a0_el*)dstData)[dstIdx5], srcElem);
+                    srcElem += 0x28;
+                } while (srcElem != srcEnd);
+                srcCount = srcArr->count;
+            }
             if (srcCount) {
-                char* srcData = (char*)srcArr->elements;  // src: GUESS (medium)
-                char* srcEnd = (char*)&((Struct_1408e2eb0_srcData2_el*)srcData)[srcCount];  // src: GUESS (medium)
-                if (srcData != srcEnd) {
-                    char* srcElem = srcData;  // src: GUESS (medium)
-                    do {
-                        unsigned long long dstIdx5 = 5ull * copied;  // src: GUESS (medium)
-                        char* dstData = (char*)dstArr->data;  // src: GUESS (medium)
-                        ++copied;
-                        CopyElem((char*)&((Struct_1408e2eb0_a0_el*)dstData)[dstIdx5], srcElem);
-                        srcElem += 0x28;
-                    } while (srcElem != srcEnd);
-                    srcCount = srcArr->count;
-                }
-                if (srcCount) {
-                    unsigned dstSize = dstArr->size;  // src: GUESS (medium)
-                    if (srcCount != dstSize) {
-                        unsigned dstCap = dstArr->capacity;  // src: GUESS (medium)
-                        if (srcCount <= dstCap) {
-                            if (srcCount >= dstSize) {
-                                u64 zeroCount2 = srcCount - dstSize;  // src: GUESS (low)
-                                if (srcCount != dstSize)
-                                    ZeroElems((char*)((Struct_1408e2eb0_data_el*)dstArr->data)[dstSize].unk00, zeroCount2);
-                            }
-                        } else {
-                            char grew;  // src: GUESS (medium)
-                            if (dstCap)
-                                grew = BSTArrayHeapAllocator_Reallocate(dstArr, srcCount, dstSize, 0, 0, 0x28);
-                            else
-                                grew = BSTArrayHeapAllocator_Allocate(dstArr, srcCount, 0x28);
-                            if (!grew)
-                                return 1;
-                            unsigned dstSize2 = dstArr->size;  // src: GUESS (medium)
-                            u64 zeroCount = srcCount - dstSize2;  // src: GUESS (medium)
-                            if (srcCount != dstSize2) {
-                                ZeroElems((char*)((Struct_1408e2eb0_data_el*)dstArr->data)[dstSize2].unk00, zeroCount);
-                                dstArr->size = srcCount;
-                                return 1;
-                            }
+                unsigned dstSize = dstArr->size;  // src: GUESS (medium)
+                if (srcCount != dstSize) {
+                    unsigned dstCap = dstArr->capacity;  // src: GUESS (medium)
+                    if (srcCount <= dstCap) {
+                        if (srcCount >= dstSize) {
+                            u64 zeroCount2 = srcCount - dstSize;  // src: GUESS (low)
+                            if (srcCount != dstSize)
+                                ZeroElems((char*)((Struct_1408e2eb0_data_el*)dstArr->data)[dstSize].unk00, zeroCount2);
+                        }
+                    } else {
+                        char grew;  // src: GUESS (medium)
+                        if (dstCap)
+                            grew = BSTArrayHeapAllocator_Reallocate(dstArr, srcCount, dstSize, 0, 0, 0x28);
+                        else
+                            grew = BSTArrayHeapAllocator_Allocate(dstArr, srcCount, 0x28);
+                        if (!grew)
+                            return 1;
+                        unsigned dstSize2 = dstArr->size;  // src: GUESS (medium)
+                        u64 zeroCount = srcCount - dstSize2;  // src: GUESS (medium)
+                        if (srcCount != dstSize2) {
+                            ZeroElems((char*)((Struct_1408e2eb0_data_el*)dstArr->data)[dstSize2].unk00, zeroCount);
+                            dstArr->size = srcCount;
+                            return 1;
                         }
                     }
                 }
             }
-            dstArr->size = srcCount;
-            return 1;
         }
-        unsigned dstCap2 = dstArr->capacity;  // src: GUESS (medium)
-        char ret;  // src: GUESS (medium)
-        Functor allocFunctor;  // src: GUESS (medium)
-        allocFunctor.vtbl = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        allocFunctor.arr = dstArr;
-        if (dstCap2 >= srcCount || (ret = BSTArrayBase_SetAllocSize(&dstArr->size, &allocFunctor, dstCap2, srcCount, 0x28)) != 0) {
-            unsigned dstSize3 = dstArr->size;  // src: GUESS (medium)
-            unsigned long long dstIdx = 0;  // src: GUESS (medium)
-            unsigned long long srcCount2 = srcArr->count;  // src: GUESS (medium)
-            if (!(unsigned)srcCount2)
-                return 1;
-            char* srcData2 = (char*)srcArr->elements;  // src: GUESS (medium)
-            char* srcEnd2 = (char*)&((Struct_1408e2eb0_srcData2_el*)srcData2)[srcCount2];  // src: GUESS (medium)
-            if (srcData2 == srcEnd2)
-                return 1;
-            char* srcElem2 = srcData2;  // src: GUESS (medium)
-            do {
-                unsigned long long dstIdx2;  // src: GUESS (medium)
-                if ((unsigned)dstIdx >= dstSize3) {
-                    Functor allocFunctor2;  // src: GUESS (medium)
-                    allocFunctor2.vtbl = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-                    allocFunctor2.arr = dstArr;
-                    unsigned freeIdx = BSTArrayBase_AddUninitialized(&dstArr->size, &allocFunctor2, dstArr->capacity, 0x28);  // src: GUESS (medium)
-                    allocFunctor2.vtbl = BSTArrayBase_IAllocatorFunctor_vftable;
-                    if (freeIdx == 0xFFFFFFFFu) {
-                        srcElem2 += 0x28;
-                        continue;
-                    }
-                    dstIdx2 = 5ull * freeIdx;
-                } else {
-                    dstIdx2 = 5 * dstIdx;
-                    dstIdx = (unsigned)(dstIdx + 1);
-                }
-                CopyElem((char*)&((unsigned long long*)dstArr->data)[dstIdx2], srcElem2);
-                srcElem2 += 0x28;
-            } while (srcElem2 != srcEnd2);
-            return 1;
-        }
-        return ret;  // src: GUESS (low)
-    } catch (...) {
-        throw;
+        dstArr->size = srcCount;
+        return 1;
     }
+    unsigned dstCap2 = dstArr->capacity;  // src: GUESS (medium)
+    char ret;  // src: GUESS (medium)
+    Functor allocFunctor;  // src: GUESS (medium)
+    allocFunctor.vtbl = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+    allocFunctor.arr = dstArr;
+    if (dstCap2 >= srcCount || (ret = BSTArrayBase_SetAllocSize(&dstArr->size, &allocFunctor, dstCap2, srcCount, 0x28)) != 0) {
+        unsigned dstSize3 = dstArr->size;  // src: GUESS (medium)
+        unsigned long long dstIdx = 0;  // src: GUESS (medium)
+        unsigned long long srcCount2 = srcArr->count;  // src: GUESS (medium)
+        if (!(unsigned)srcCount2)
+            return 1;
+        char* srcData2 = (char*)srcArr->elements;  // src: GUESS (medium)
+        char* srcEnd2 = (char*)&((Struct_1408e2eb0_srcData2_el*)srcData2)[srcCount2];  // src: GUESS (medium)
+        if (srcData2 == srcEnd2)
+            return 1;
+        char* srcElem2 = srcData2;  // src: GUESS (medium)
+        do {
+            unsigned long long dstIdx2;  // src: GUESS (medium)
+            if ((unsigned)dstIdx >= dstSize3) {
+                Functor allocFunctor2;  // src: GUESS (medium)
+                allocFunctor2.vtbl = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+                allocFunctor2.arr = dstArr;
+                unsigned freeIdx = BSTArrayBase_AddUninitialized(&dstArr->size, &allocFunctor2, dstArr->capacity, 0x28);  // src: GUESS (medium)
+                allocFunctor2.vtbl = BSTArrayBase_IAllocatorFunctor_vftable;
+                if (freeIdx == 0xFFFFFFFFu) {
+                    srcElem2 += 0x28;
+                    continue;
+                }
+                dstIdx2 = 5ull * freeIdx;
+            } else {
+                dstIdx2 = 5 * dstIdx;
+                dstIdx = (unsigned)(dstIdx + 1);
+            }
+            CopyElem((char*)&((unsigned long long*)dstArr->data)[dstIdx2], srcElem2);
+            srcElem2 += 0x28;
+        } while (srcElem2 != srcEnd2);
+        return 1;
+    }
+    return ret;  // src: GUESS (low)
 }

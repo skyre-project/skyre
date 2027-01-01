@@ -53,7 +53,7 @@ struct LoadingMenu : public IMenu {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void* Construct();                       // sub_14094b4e0
-    SKD_METHOD long long Accept(void** processor /* src: GUESS (medium) */);           // sub_14094b5b0
+    __declspec(noinline) long long Accept(void** processor /* src: GUESS (medium) */);           // sub_14094b5b0
     SKD_METHOD int ProcessMessage_14094b680(UIMessage* request /* src: GUESS (medium) */); // sub_14094b680
     SKD_METHOD LoadingMenu* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_14094cac0
     SKD_METHOD void PopulateLoadScreens();              // sub_14094bee0

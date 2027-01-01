@@ -71,7 +71,6 @@
 #include "types/MemoryManager.h"
 #include "types/NiObject.h"
 #include "types/BSFaceGenNiNode.h"
-#include "types/Struct_1401f2c80.h"
 
 namespace {
 // Struct_14043c530_a0_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
@@ -1117,10 +1116,10 @@ char* BSFaceGenUtils::GetAsNIFFile(char* apDest /* name src: FO4_PDB */, const c
     if (!srcPath)
         return 0;
     strcpy_s(pathCopy, 0x104u, srcPath);
-    Struct_1401f2c80* dotPos = (Struct_1401f2c80*)crt_strrchr_a97fe(pathCopy, 0x2e);  // src: GUESS (high) last '.' in the copy (0x2e); strrchr-style lookup
+    char* dotPos = (char*)crt_strrchr_a97fe(pathCopy, 0x2e);  // src: GUESS (high) last '.' in the copy (0x2e); strrchr-style lookup
     if (!dotPos)
         return 0;
-    dotPos->separatorChar = 0;
+    dotPos[0] = 0;
     crt_sprintf_s_18990(apDest, 0x104u, str_SSS, pathCopy, str_Empty_19, str_Nif);  // src: GUESS (low) sprintf_s-style format call
     return apDest;  // src: GUESS (low) the formatted output buffer
 }
@@ -1152,11 +1151,11 @@ char* BSFaceGenUtils::GetAsDDSFile(char* apDest /* name src: FO4_PDB */, const c
     if (!apModel)
         return 0;
     strcpy_s(Destination, 0x104, apModel);
-    Struct_1401f2c80* dotPos = (Struct_1401f2c80*)crt_strrchr_a97fe(Destination, 0x2e);  // src: GUESS (high) (called with '.', 0x2e)
+    char* dotPos = (char*)crt_strrchr_a97fe(Destination, 0x2e);  // src: GUESS (high) (called with '.', 0x2e)
     if (!dotPos)
         return 0;
     // Truncate at the extension so the ".dds" suffix can be appended.
-    dotPos->separatorChar = 0;
+    dotPos[0] = 0;
     crt_sprintf_s_18990(apDest, 0x104, str_SSS, Destination, str_Empty_19, str_Dds);
     return apDest;
 }
@@ -1168,7 +1167,7 @@ char BSFaceGenUtils::VerifyFileOkay(void* Source__p, char mustVerify /* src: GUE
     SKD_FN(14043d250);
     Opaque_14043d250_Source* Source = (Opaque_14043d250_Source*)Source__p;
     const char* nifPath;  // src: GUESS (medium) output buffer name, NULL when no dot
-    Struct_1401f2c80* dot;  // src: GUESS (high) position of the extension dot
+    char* dot;  // src: GUESS (high) position of the extension dot
     // splitlocal_fix: retail stack record rsp+0x30..0x3c {v5 +0x0, v6 +0x8} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v5[0x0 + 0x10];
     using slf_v5_t0 = unsigned long long;
@@ -1189,9 +1188,9 @@ char BSFaceGenUtils::VerifyFileOkay(void* Source__p, char mustVerify /* src: GUE
     if (!mustVerify)
         return 1;
     strcpy_s(Destination, 0x104, (char*)Source);
-    dot = (Struct_1401f2c80*)crt_strrchr_a97fe(Destination, 0x2e);
+    dot = (char*)crt_strrchr_a97fe(Destination, 0x2e);
     if (dot) {
-        dot->separatorChar = 0;
+        dot[0] = 0;
         crt_sprintf_s_18990(Buffer, 0x104, str_SSS, Destination, str_Empty_19, str_Nif);
         nifPath = Buffer;
     }

@@ -6,7 +6,7 @@
 #include "types/TESForm.h"
 #include <stdint.h>
 #include <windows.h>
-#include "types/Struct_1406385f0.h"
+#include "types/BGSSaveLoadBuffer.h"
 #include "types/BGSSaveGameBuffer.h"
 #include "skd_ints.h"
 #include "types/BGSLoadGameBuffer.h"
@@ -220,7 +220,7 @@ void BGSLoadGameSubBuffer::LoadHavokData(TESObjectREFR* apForm /* name src: FO4_
 // sub_1406383c0: sibling of sub_1406384a0 (BGSLoadGameSubBuffer::SaveAnimation): same flow, but the save call is sub_1402fc3e0.
 void BGSLoadGameSubBuffer::SaveAnimation(TESForm* form /* src: GUESS (high) */) {
     SKD_FN(1406383c0);
-    Struct_1406385f0* self /* src: GUESS (medium) */ = (Struct_1406385f0*)this;
+    BGSSaveLoadBuffer* self /* src: GUESS (medium) */ = (BGSSaveLoadBuffer*)this;
     TESObjectREFR* obj = form->AsReference2();  // src: GUESS (low)
     if (obj) {
         Blob b;  // src: GUESS (low)
@@ -242,7 +242,7 @@ void BGSLoadGameSubBuffer::SaveAnimation(TESForm* form /* src: GUESS (high) */) 
 // sub_1406384a0: BGSLoadGameSubBuffer::SaveAnimation - saves a reference's animation, else logs an error.
 void BGSLoadGameSubBuffer::SaveHavokData(TESForm* form /* src: GUESS (high) */) {
     SKD_FN(1406384a0);
-    Struct_1406385f0* self /* src: GUESS (high) */ = (Struct_1406385f0*)this;
+    BGSSaveLoadBuffer* self /* src: GUESS (high) */ = (BGSSaveLoadBuffer*)this;
     TESObjectREFR* animRef = form->AsReference2();  // src: GUESS (medium) reference whose animation is saved
     if (animRef) {
         Blob_1406384a0 b;
@@ -277,7 +277,7 @@ void BGSLoadGameSubBuffer::SaveGame(BGSSaveGameBuffer* obj /* src: GUESS (medium
 // sub_1406385f0: emit a length-prefixed record from a2's stream into *a1, advance a2+0x24.
 unsigned long long BGSLoadGameSubBuffer::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */) {
     SKD_FN(1406385f0);
-    Struct_1406385f0* out /* src: GUESS (medium) */ = (Struct_1406385f0*)this;  // src: GUESS (confidence: low) (read off the code: out -> Struct_1406385f0)
+    BGSSaveLoadBuffer* out /* src: GUESS (medium) */ = (BGSSaveLoadBuffer*)this;  // src: GUESS (confidence: low) (read off the code: out -> BGSSaveLoadBuffer)
     unsigned long long retValue = stream->ReadVarCount();  // src: GUESS (low)
     unsigned len = retValue;  // src: GUESS (medium) record payload length
     if (len) {
@@ -343,7 +343,7 @@ void BGSLoadGameSubBuffer::CreateLoadFormData(BGSLoadFormBuffer* recordPtr /* sr
 // sub_140638800: serialize typed payload buffer under TLS alloc tag 0x5B
 void BGSLoadGameSubBuffer::CopyBuffer(void* src__p) {
     SKD_FN(140638800);
-    Struct_1406385f0* out /* src: GUESS (medium) */ = (Struct_1406385f0*)this;
+    BGSSaveLoadBuffer* out /* src: GUESS (medium) */ = (BGSSaveLoadBuffer*)this;
     const Struct_140638800_src* src /* src: GUESS (medium) */ = (const Struct_140638800_src*)src__p;
     AutoMemContext tag(MC_GAME_SAVELOAD);  // src: GUESS (low) RAII alloc-tag restore
     unsigned len = src->length;  // src: GUESS (medium) payload length at +0x14

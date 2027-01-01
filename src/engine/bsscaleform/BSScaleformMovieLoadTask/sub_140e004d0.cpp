@@ -1,5 +1,5 @@
 // name: SetMovieName  // src: GUESS (confidence: low) (caches name at +8 via BSFixedString-style handle, releases old handle at +0x30, flags 0x1000 when a )
-#include "types/Struct_140d4fb80.h"
+#include "types/GFxFontHandle.h"
 #include "types/GFxTextFormatRecord.h"
 #include <string.h>
 // sub_140e004d0: validate/refresh cached name at this+8 with flag bits at +0x42; returns strchr(name,',') result
@@ -39,7 +39,7 @@ extern "C" char* sub_140e004d0(GFxTextFormatRecord* self /* src: GUESS (low) */,
     unsigned long long len = nameLen;  // src: GUESS (medium)
     u64 charIdx;  // src: GUESS (medium)
     int prevChar;  // src: GUESS (low)
-    Struct_140d4fb80* oldHandle;  // src: GUESS (low) [retyped oldHandle -> Struct_140d4fb80: GUESS (confidence: low), read off the code]
+    GFxFontHandle* oldHandle;  // src: GUESS (low) [retyped oldHandle -> GFxFontHandle: GUESS (confidence: low), read off the code]
     unsigned long long handle;  // src: GUESS (low)
     char* commaPos;  // src: GUESS (medium)
     unsigned short flags, flagsSet, flagsClr;  // src: GUESS (low)
@@ -61,7 +61,7 @@ extern "C" char* sub_140e004d0(GFxTextFormatRecord* self /* src: GUESS (low) */,
             }
         }
         // drop the old handle and clear the 0x800 flag
-        oldHandle = (Struct_140d4fb80*)self->fontHandle;
+        oldHandle = (GFxFontHandle*)self->fontHandle;
         if (oldHandle)
             GFxFontHandle_Release(oldHandle);
         self->fontHandle = 0;

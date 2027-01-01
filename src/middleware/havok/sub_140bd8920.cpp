@@ -20,9 +20,9 @@ extern "C" __int64 hkStringPtr_dtor(void* p);  // 140aa77d0
 extern "C" char DAT_1420bce08[];
 
 // locals: src: GUESS (confidence: high) (named from their use)
-extern "C" __int64 sub_140bd8920(Struct_140bd8920_a1* self /* src: GUESS (high) */, __int64 a2, __int64 a3, __int64 a4) {
+extern "C" __int64 sub_140bd8920(Struct_140bd8920_a1* self /* src: GUESS (high) */, __int64 a2, __int64 a3, __int64 a4) throw(...) {
     __int64 result;
-    try {
+    {
         int i = self->size - 1;
         if (i >= 0) {
             __int64 cursor = self->data + 8LL * i;
@@ -41,7 +41,5 @@ extern "C" __int64 sub_140bd8920(Struct_140bd8920_a1* self /* src: GUESS (high) 
         self->capacityAndFlags = 0x80000000;
         self->data = 0;
         return result;
-    } catch (...) {
-        throw;
     }
 }

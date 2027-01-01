@@ -27,28 +27,24 @@ static_assert(sizeof(Struct_141410ce0_p) == 0x28, "Struct_141410ce0_p layout");
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
-extern "C" void sub_141410ce0(void* self /* src: GUESS (high) */) {
+extern "C" void sub_141410ce0(void* self /* src: GUESS (high) */) throw(...) {
     unsigned long long i = 0;
     Struct_141410ce0_p* p = (Struct_141410ce0_p*)self;
-    try {
-        if (p->count) {
-            Struct_141410ce0_e* e = (Struct_141410ce0_e*)&p->entries;
-            do {
-                if (*(void**)e) {
-                    if (g_bnet_ModDetails_dtor_pItem) {
-                        void* f = g_bnet_ModDetails_dtor_ptr;
-                        if (f)
-                            ((void (*)(void*))f)(*(void**)e);
-                    }
-                    *(void**)e = 0;
-                    e->last = 0;
-                    e->end = 0;
+    if (p->count) {
+        Struct_141410ce0_e* e = (Struct_141410ce0_e*)&p->entries;
+        do {
+            if (*(void**)e) {
+                if (g_bnet_ModDetails_dtor_pItem) {
+                    void* f = g_bnet_ModDetails_dtor_ptr;
+                    if (f)
+                        ((void (*)(void*))f)(*(void**)e);
                 }
-                ++i;
-                ++e;
-            } while (i < p->count);
-        }
-    } catch (...) {
-        throw;
+                *(void**)e = 0;
+                e->last = 0;
+                e->end = 0;
+            }
+            ++i;
+            ++e;
+        } while (i < p->count);
     }
 }

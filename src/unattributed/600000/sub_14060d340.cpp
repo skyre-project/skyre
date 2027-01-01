@@ -1,7 +1,6 @@
 // name: SaveFileList_FlushRecords  // src: GUESS (confidence: medium) (iterates recList, dispatches each match to SumSizesAndDispatch, erases map entries, tail-calls sub_1)
 // sub_14060d340: when a2==0, for each record in a4 found in the map *a1, call sub_14060c550 and erase the map entry (then free it); finally tail-call sub_14060c100.
 #include "types/_nested.h"
-#include "types/Struct_14060a920.h"
 #include "global_names.h"  // global names
 
 namespace {

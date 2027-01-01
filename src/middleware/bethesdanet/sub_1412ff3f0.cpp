@@ -16,22 +16,18 @@ struct TreeNode {
 };
 }
 
-extern "C" void sub_1412ff3f0(void* self, void* node_in) {
-    try {
-        TreeNode* cur = (TreeNode*)node_in;
-        TreeNode* i = cur;
-        while (!i->is_nil) {
-            sub_1412ff3f0(self, i->right);
-            i = i->left;
-            if (g_bnet_ModDetails_dtor_pItem) {
-                void (*free_fn)(void*) = g_bnet_ModDetails_dtor_ptr;
-                if (free_fn) {
-                    free_fn(cur);
-                }
+extern "C" void sub_1412ff3f0(void* self, void* node_in) throw(...) {
+    TreeNode* cur = (TreeNode*)node_in;
+    TreeNode* i = cur;
+    while (!i->is_nil) {
+        sub_1412ff3f0(self, i->right);
+        i = i->left;
+        if (g_bnet_ModDetails_dtor_pItem) {
+            void (*free_fn)(void*) = g_bnet_ModDetails_dtor_ptr;
+            if (free_fn) {
+                free_fn(cur);
             }
-            cur = i;
         }
-    } catch (...) {
-        throw;
+        cur = i;
     }
 }

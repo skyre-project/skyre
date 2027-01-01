@@ -54,43 +54,39 @@ static_assert(sizeof(Struct_140a7b6b0_v3) == 0x10, "Struct_140a7b6b0_v3 layout")
 }
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
 
-extern "C" char* sub_140a7b6b0(Struct_140a7b6b0_a1* self) {
-    try {
-        self->memory = 0;
-        self->unk08 = 0;
-        self->unk10 = 0;
-        self->unk18 = 0;
-        self->unk20 = 0;
-        Struct_140a7b6b0_v2* memory = (Struct_140a7b6b0_v2*)MemoryManager_Allocate_0b9f0(0x10);
-        self->memory = memory;
-        memory->owner = 0;
-        memory->firstIterator = 0;
-        *(void**)self->memory = self;
-        self->errors_proxy = 0;
-        self->errors_map = 0;
-        self->errors_mapSize = 0;
-        self->errors_offset = 0;
-        self->errors_size = 0;
-        Struct_140a7b6b0_v3* unk28 = (Struct_140a7b6b0_v3*)MemoryManager_Allocate_0b9f0(0x10);
-        self->errors_proxy = unk28;
-        unk28->owner = 0;
-        unk28->firstIterator = 0;
-        *(void**)self->errors_proxy = &self->errors_proxy;
-        self->documentLength = 0;
-        self->documentCapacity = 0xF;
-        self->documentText = 0;
-        self->begin = 0;
-        self->end = 0;
-        self->current = 0;
-        self->lastValueEnd = 0;
-        self->lastValue = 0;
-        self->commentLength = 0;
-        self->commentCapacity = 0xF;
-        self->commentText = 0;
-        self->features = 1;
-        self->collectComments = 0;
-        return (char*)self;
-    } catch (...) {
-        throw;
-    }
+extern "C" char* sub_140a7b6b0(Struct_140a7b6b0_a1* self) throw(...) {
+    self->memory = 0;
+    self->unk08 = 0;
+    self->unk10 = 0;
+    self->unk18 = 0;
+    self->unk20 = 0;
+    Struct_140a7b6b0_v2* memory = (Struct_140a7b6b0_v2*)MemoryManager_Allocate_0b9f0(0x10);
+    self->memory = memory;
+    memory->owner = 0;
+    memory->firstIterator = 0;
+    *(void**)self->memory = self;
+    self->errors_proxy = 0;
+    self->errors_map = 0;
+    self->errors_mapSize = 0;
+    self->errors_offset = 0;
+    self->errors_size = 0;
+    Struct_140a7b6b0_v3* unk28 = (Struct_140a7b6b0_v3*)MemoryManager_Allocate_0b9f0(0x10);
+    self->errors_proxy = unk28;
+    unk28->owner = 0;
+    unk28->firstIterator = 0;
+    *(void**)self->errors_proxy = &self->errors_proxy;
+    self->documentLength = 0;
+    self->documentCapacity = 0xF;
+    self->documentText = 0;
+    self->begin = 0;
+    self->end = 0;
+    self->current = 0;
+    self->lastValueEnd = 0;
+    self->lastValue = 0;
+    self->commentLength = 0;
+    self->commentCapacity = 0xF;
+    self->commentText = 0;
+    self->features = 1;
+    self->collectComments = 0;
+    return (char*)self;
 }

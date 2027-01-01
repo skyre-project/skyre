@@ -21,19 +21,15 @@ extern "C" void hkConstraintCinfo_SetData(char* a, char* b);  // 141091250
 extern "C" char DAT_1420bce08[];
 extern "C" char DAT_141864f48[];
 
-extern "C" void sub_1410b6df0(HavokConstraintCinfoRecord* self) {
-    try {
-        self->elementCount = 0;
-        int flags = self->flags;
-        if (flags >= 0) {
-            char* alloc = hkContainerHeapAllocator_s_alloc;
-            ((hkMemoryAllocator*)alloc)->bufFree((void*)self->unk28, (unsigned int)((flags & 0x3fffffff) * 8));
-        }
-        *(void**)&self->unk28 = 0;
-        self->flags = 0x80000000u;
-        (*(void**)self) = hkConstraintCinfo_vftable;
-        hkConstraintCinfo_SetData((char*)self, 0);
-    } catch (...) {
-        throw;
+extern "C" void sub_1410b6df0(HavokConstraintCinfoRecord* self) throw(...) {
+    self->elementCount = 0;
+    int flags = self->flags;
+    if (flags >= 0) {
+        char* alloc = hkContainerHeapAllocator_s_alloc;
+        ((hkMemoryAllocator*)alloc)->bufFree((void*)self->unk28, (unsigned int)((flags & 0x3fffffff) * 8));
     }
+    *(void**)&self->unk28 = 0;
+    self->flags = 0x80000000u;
+    (*(void**)self) = hkConstraintCinfo_vftable;
+    hkConstraintCinfo_SetData((char*)self, 0);
 }

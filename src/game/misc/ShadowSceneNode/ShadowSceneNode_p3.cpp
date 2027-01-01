@@ -1463,14 +1463,10 @@ void ShadowSceneNode::RemoveQueuedObject(BSGeometry* node /* src: GUESS (medium)
 void ShadowSceneNode::Destruct_141514100() {
     SKD_FN(141514100);
     clib::BSTArray<void>* holder /* src: GUESS (low) */ = (clib::BSTArray<void>*)this;
-    try {
-        if (holder->data) {
-            BSTArrayHeapAllocator_Deallocate(holder);
-            holder->size = 0;
-        }
-        BSTArrayBase_dtor_e0ca0((char*)holder + 0x10);
-    } catch (...) {
-        throw;
+    if (holder->data) {
+        BSTArrayHeapAllocator_Deallocate(holder);
+        holder->size = 0;
     }
+    BSTArrayBase_dtor_e0ca0((char*)holder + 0x10);
     BSTArrayHeapAllocator_dtor(holder);
 }

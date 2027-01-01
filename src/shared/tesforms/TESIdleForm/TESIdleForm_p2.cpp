@@ -162,41 +162,37 @@ unsigned long long TESIdleForm::GetChildIdleToPlay(Opaque_1403b78d0_arg* argA /*
 void TESIdleForm::LinkChildIdle(unsigned int idx /* src: GUESS (high) */, TESIdleForm* node /* src: GUESS (high) */) {
     SKD_FN(1403b7bc0);
     if (node) {
-        try {
-            NiFormArray* arr = this->childIdles;  // src: GUESS (medium)
-            TESIdleForm* prevNode = 0;  // src: GUESS (medium)
-            if (!arr) {
-                arr = (NiFormArray*)MemoryManager::Instance().Allocate(0x20, 0, 0);
-                if (arr) {
-                    *(void**)&arr->_capacity = 0;
-                    arr->_growthSize = 1;
-                    arr->_size = 0;
-                    arr->_data = 0;
-                    *(void**)arr = NiFormArray_vftable;
-                } else {
-                    arr = 0;
-                }
-                this->childIdles = arr;
+        NiFormArray* arr = this->childIdles;  // src: GUESS (medium)
+        TESIdleForm* prevNode = 0;  // src: GUESS (medium)
+        if (!arr) {
+            arr = (NiFormArray*)MemoryManager::Instance().Allocate(0x20, 0, 0);
+            if (arr) {
+                *(void**)&arr->_capacity = 0;
+                arr->_growthSize = 1;
+                arr->_size = 0;
+                arr->_data = 0;
+                *(void**)arr = NiFormArray_vftable;
+            } else {
+                arr = 0;
             }
-            if (idx == 0xFFFFFFFFu)
-                idx = arr->_freeIdx + 1;
-            node->parentIdle = this;
-            if (idx) {
-                NiFormArray* arr2 = this->childIdles;  // src: GUESS (medium)
-                if (arr2)
-                    prevNode = arr2->GetFormAt(idx - 1);
-            }
-            node->prevIdle = prevNode;
-            NiFormArray* arr3 = this->childIdles;  // src: GUESS (medium)
-            if (arr3) {
-                TESIdleForm* cur = arr3->GetFormAt(idx);  // src: GUESS (medium)
-                if (cur)
-                    cur->prevIdle = node;
-            }
-            this->childIdles->InsertFormAt(idx, (BGSCameraPath*)node);
-        } catch (...) {
-            throw;
+            this->childIdles = arr;
         }
+        if (idx == 0xFFFFFFFFu)
+            idx = arr->_freeIdx + 1;
+        node->parentIdle = this;
+        if (idx) {
+            NiFormArray* arr2 = this->childIdles;  // src: GUESS (medium)
+            if (arr2)
+                prevNode = arr2->GetFormAt(idx - 1);
+        }
+        node->prevIdle = prevNode;
+        NiFormArray* arr3 = this->childIdles;  // src: GUESS (medium)
+        if (arr3) {
+            TESIdleForm* cur = arr3->GetFormAt(idx);  // src: GUESS (medium)
+            if (cur)
+                cur->prevIdle = node;
+        }
+        this->childIdles->InsertFormAt(idx, (BGSCameraPath*)node);
     }
 }
 

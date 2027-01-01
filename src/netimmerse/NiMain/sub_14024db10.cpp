@@ -22,32 +22,28 @@ extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
 
-extern "C" void* sub_14024db10() {
+extern "C" void* sub_14024db10() throw(...) {
     if (GetStaticElementArray_guard <= _Init_thread_epoch)
         return GetStaticElementArray_static_data;
     crt_Init_thread_header(&GetStaticElementArray_guard);
     if (GetStaticElementArray_guard != -1)
         return GetStaticElementArray_static_data;
-    try {
-        u64 remaining = 3;  // src: GUESS (medium) element countdown for the init loop
-        EHVectorConstructorIterator(GetStaticElementArray_static_data, 8, 3, (void(__cdecl*)(void*))sub_14024da50, (void(__cdecl*)(void*))BSTSmartPointer_Release_4da80);
-        char* flag = GetStaticElementArray_static_data_2;  // src: GUESS (medium) parallel byte array cleared per element
-        unsigned long long* slot = (unsigned long long*)GetStaticElementArray_static_data;  // src: GUESS (medium) cursor over the 8-byte elements
-        do {
-            NiRefObject* node = (NiRefObject*)(*slot);  // src: GUESS (medium) element value, nonzero means it needs teardown
-            if (node) {
-                *slot = 0;
-                ReleasePooledNodeRef(node);
-            }
-            *flag = 0;
-            ++slot;
-            ++flag;
-            --remaining;
-        } while (remaining);
-        crt_atexit(AtExit_StaticElementArray);
-        crt_Init_thread_footer(&GetStaticElementArray_guard);
-    } catch (...) {
-        throw;
-    }
+    u64 remaining = 3;  // src: GUESS (medium) element countdown for the init loop
+    EHVectorConstructorIterator(GetStaticElementArray_static_data, 8, 3, (void(__cdecl*)(void*))sub_14024da50, (void(__cdecl*)(void*))BSTSmartPointer_Release_4da80);
+    char* flag = GetStaticElementArray_static_data_2;  // src: GUESS (medium) parallel byte array cleared per element
+    unsigned long long* slot = (unsigned long long*)GetStaticElementArray_static_data;  // src: GUESS (medium) cursor over the 8-byte elements
+    do {
+        NiRefObject* node = (NiRefObject*)(*slot);  // src: GUESS (medium) element value, nonzero means it needs teardown
+        if (node) {
+            *slot = 0;
+            ReleasePooledNodeRef(node);
+        }
+        *flag = 0;
+        ++slot;
+        ++flag;
+        --remaining;
+    } while (remaining);
+    crt_atexit(AtExit_StaticElementArray);
+    crt_Init_thread_footer(&GetStaticElementArray_guard);
     return GetStaticElementArray_static_data;
 }

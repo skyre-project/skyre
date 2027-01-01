@@ -1,6 +1,7 @@
 // CombatMagicCasterSummon: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatMagicCasterSummon.h
-#include "types/Struct_140563540.h"
+#include "static_name_hash.h"
+#include "types/CombatBlackboard.h"
 #include "types/CombatController.h"
 #include "types/CombatInventoryItemMagic.h"
 #include "types/MagicItem.h"
@@ -103,16 +104,13 @@ extern "C" bool CombatMagicCaster_CheckCost(CombatController* a, float* b);  // 
 extern "C" unsigned DAT_14369a278;
 extern "C" int DAT_1432546e4;
 extern "C" unsigned DAT_1432546e0;
-extern "C" unsigned int BSCRC32_Hash(const char* s);  // 140854f50
-extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 
 // sub_1408358a0  name: CombatMagicCasterSummon::CheckStartCast  // src: COMMONLIB (vtable slot 0x6: bool CheckStartCast(CombatController* a_combatController) override)
 // sub_1408358a0: hashed cache lookup at a2+0x18, conditional threshold test, refcounted handle release
 unsigned int CombatMagicCasterSummon::CheckStartCast_1408358a0(CombatController* apCombatController /* name src: FO4_PDB */) {
     SKD_FN(1408358a0);
     unsigned char castResult = 0;  // src: GUESS (medium)
-    Struct_140563540* hashCache = apCombatController->blackboard;  // src: GUESS (low)
+    CombatBlackboard* hashCache = apCombatController->blackboard;  // src: GUESS (low)
     u64 zeroValue = 0;  // src: GUESS (low)
     unsigned hashKey;  // src: GUESS (medium)
     Hold handleHold = {0};  // src: GUESS (medium)
@@ -121,17 +119,17 @@ unsigned int CombatMagicCasterSummon::CheckStartCast_1408358a0(CombatController*
     Pair formPair;  // src: GUESS (medium)
 
     BSCRC32_CRC_8Bytes(&hashKey, (unsigned long long)MagicSummonRestrictionTimerKey);
-    char* hashBucket = (char*)hashCache->buckets;  // src: GUESS (low)
+    char* hashBucket = (char*)hashCache->mapEntries;  // src: GUESS (low)
     if (hashBucket) {
-        Struct_1408358a0_hashEntry* hashEntry = &((Struct_1408358a0_hashEntry*)hashBucket)[(size_t)(hashKey & (hashCache->capacity - 1))];  // src: GUESS (low)
+        Struct_1408358a0_hashEntry* hashEntry = &((Struct_1408358a0_hashEntry*)hashBucket)[(size_t)(hashKey & (hashCache->mapCapacity - 1))];  // src: GUESS (low)
         if (hashEntry->next != nullptr) {
             do {
                 if (hashEntry->key == (void*)MagicSummonRestrictionTimerKey) {
-                    cacheValue = (float*)((char*)hashCache->valueStorage + hashEntry->valueOffset);
+                    cacheValue = (float*)((char*)hashCache->stackBuffer + hashEntry->valueOffset);
                     goto found;
                 }
                 hashEntry = (Struct_1408358a0_hashEntry*)hashEntry->next;
-            } while ((char*)hashEntry != (char*)hashCache->sentinel);
+            } while ((char*)hashEntry != (char*)hashCache->mapSentinel);
         }
     }
     zeroValue = 0;
@@ -175,7 +173,7 @@ void CombatMagicCasterSummon::NotifyStopCast(CombatController* apCombatControlle
         float x;
         float y;
     } floatPair;  // src: GUESS (low) -- stack pair passed by pointer
-    Struct_140563540* controllerField = combatController->blackboard;  // src: GUESS (low) -- field at +0x18 of the controller
+    CombatBlackboard* controllerField = combatController->blackboard;  // src: GUESS (low) -- field at +0x18 of the controller
     floatPair.x = AITimer_fTimer;
     floatPair.y = fCombatMagicSummonRestrictTime;
     return (void)(BSTPointerHashMap_FindOrInsert(controllerField, (CombatBlackboardKey*)MagicSummonRestrictionTimerKey, &floatPair));
@@ -203,7 +201,7 @@ __int64 CombatMagicCasterSummon::CheckShouldEquip(CombatController* apCombatCont
     unsigned char result = 0;  // src: GUESS (medium) returned flag byte
     unsigned hash;  // src: GUESS (low) CRC of the cache key
     u64 zeroPair;  // src: GUESS (medium) fallback float pair storage
-    Struct_140563540* table;  // src: GUESS (medium) cache table owned by self
+    CombatBlackboard* table;  // src: GUESS (medium) cache table owned by self
     Opaque_1408356e0_bucketHead* bucketHead;  // src: GUESS (low) bucket array head
     char* bucketBase;  // src: GUESS (low) bucket array base
     Struct_1408356e0_node* node;  // src: GUESS (low) cache list node
@@ -234,12 +232,12 @@ __int64 CombatMagicCasterSummon::CheckShouldEquip(CombatController* apCombatCont
         handleRef = 0;
         zeroPair = 0;
         ((void (*)(unsigned* out, unsigned long long key))BSCRC32_CRC_8Bytes)(&hash, (unsigned long long)MagicSummonRestrictionTimerKey);
-        bucketBase = (char*)table->buckets;
+        bucketBase = (char*)table->mapEntries;
         if (bucketBase) {
-            node = &((Struct_1408356e0_node*)bucketBase)[(unsigned long long)(hash & (table->capacity - 1))];
-            for (atEnd = node->next == nullptr; !atEnd; atEnd = (char*)node == (char*)table->sentinel) {
+            node = &((Struct_1408356e0_node*)bucketBase)[(unsigned long long)(hash & (table->mapCapacity - 1))];
+            for (atEnd = node->next == nullptr; !atEnd; atEnd = (char*)node == (char*)table->mapSentinel) {
                 if ((char*)node->key == MagicSummonRestrictionTimerKey) {
-                    cachedPair = (float*)((char*)table->valueStorage + node->dataOffset);
+                    cachedPair = (float*)((char*)table->stackBuffer + node->dataOffset);
                     goto LABEL9;
                 }
                 node = (Struct_1408356e0_node*)node->next;
@@ -284,23 +282,8 @@ __int64 CombatMagicCasterSummon::CheckShouldEquip(CombatController* apCombatCont
 }
 
 // sub_140850df0  name: CombatMagicCasterSummon::GetObjectType  // src: LE_MAP (?GetObjectType@CombatMagicCasterSummon@@UBEIXZ, LE matcher vtable pair, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 2)
-// sub_140850df0: function-local magic static (TLS-gated fast path, one-time init of CombatMagicCasterSummon tag)
 unsigned CombatMagicCasterSummon::GetObjectType_140850df0() {
     SKD_FN(140850df0);
-    // per-thread block indexed by DAT_14369a278 (TLS slot)
-    ModuleTlsBlock* tlsData = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-    // fast path: cached hash already published for this thread's init state
-    if (CombatMagicCasterSummon_GetObjectType_50df0_guard <= tlsData->initThreadEpoch)
-        return CombatMagicCasterSummon_GetObjectType_50df0_static_int;
-    try {
-        crt_Init_thread_header(&CombatMagicCasterSummon_GetObjectType_50df0_guard);
-        // another thread finished the one-time init while we waited on the guard
-        if (CombatMagicCasterSummon_GetObjectType_50df0_guard != -1)
-            return CombatMagicCasterSummon_GetObjectType_50df0_static_int;
-        CombatMagicCasterSummon_GetObjectType_50df0_static_int = BSCRC32_Hash("CombatMagicCasterSummon");
-        crt_Init_thread_footer(&CombatMagicCasterSummon_GetObjectType_50df0_guard);
-    } catch (...) {
-        throw;
-    }
-    return CombatMagicCasterSummon_GetObjectType_50df0_static_int;
+    static const unsigned type = BSCRC32_Hash("CombatMagicCasterSummon");
+    return type;
 }

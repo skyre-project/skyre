@@ -1,6 +1,6 @@
 // name: BSTHashMap_ULong64::Erase  // src: GUESS (confidence: medium) (locks table+8, hashes the 64-bit key, unlinks a bucket-chain node, frees its value and bumps a count)
 // Hash-table erase of key *key under recursive lock at table+8 (sub_1409c39a0).
-#include "types/Struct_140ff9de0.h"
+#include "types/BSLog.h"
 #include "types/Struct_1409c33f0.h"
 #include <windows.h>
 #include <intrin.h>
@@ -57,7 +57,7 @@ extern "C" void sub_1409c39a0(Struct_1409c33f0* table /* src: GUESS (medium) */,
                 node = node->next;
                 if ((char*)node == (char*)table->scriptTableChainEnd) goto done;
             }
-            Struct_140ff9de0* entryValue = (Struct_140ff9de0*)node->entryValue;  // src: GUESS (medium)
+            BSLog* entryValue = (BSLog*)node->entryValue;  // src: GUESS (medium)
             if (entryValue) {
                 SkyrimScript_Log_Close(entryValue);
                 operator_delete_sized(entryValue, 0x58);  // retail frees (p, size); this was sub_1415a743c() with no arguments

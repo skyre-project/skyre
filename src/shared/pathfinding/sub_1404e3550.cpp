@@ -34,30 +34,26 @@ static_assert(sizeof(Struct_1404e3550_self) == 0x620, "Struct_1404e3550_self lay
 }
 extern "C" void EmptyFunction_e3630(void*, void*);  // 1404e3630
 
-extern "C" void sub_1404e3550(Struct_1404e3550_self* self /* src: GUESS (medium) */) {
-    try {
-        Struct_1404e3550_entry* entry = (Struct_1404e3550_entry*)self->entries;  // src: GUESS (medium)
-        if (entry) {
-            int remaining = self->capacity;  // src: GUESS (medium)
-            if (remaining) {
-                do {
-                    --remaining;
-                    // only live entries (non-zero field at +0x10) need teardown
-                    if (entry->next) {
-                        EmptyFunction_e3630(entry, ((Struct_1404e3550_entry_2*)entry)->payload);
-                        entry->next = 0;
-                    }
-                    ++entry;
-                } while (remaining);
-            }
-            *(long long*)&self->capacity = 0;
-            self->entries = 0;
-            self->lastFreeIndex = 0;
-        } else {
-            *(long long*)&self->capacity = 0;
-            self->lastFreeIndex = 0;
+extern "C" void sub_1404e3550(Struct_1404e3550_self* self /* src: GUESS (medium) */) throw(...) {
+    Struct_1404e3550_entry* entry = (Struct_1404e3550_entry*)self->entries;  // src: GUESS (medium)
+    if (entry) {
+        int remaining = self->capacity;  // src: GUESS (medium)
+        if (remaining) {
+            do {
+                --remaining;
+                // only live entries (non-zero field at +0x10) need teardown
+                if (entry->next) {
+                    EmptyFunction_e3630(entry, ((Struct_1404e3550_entry_2*)entry)->payload);
+                    entry->next = 0;
+                }
+                ++entry;
+            } while (remaining);
         }
-    } catch (...) {
-        throw;
+        *(long long*)&self->capacity = 0;
+        self->entries = 0;
+        self->lastFreeIndex = 0;
+    } else {
+        *(long long*)&self->capacity = 0;
+        self->lastFreeIndex = 0;
     }
 }

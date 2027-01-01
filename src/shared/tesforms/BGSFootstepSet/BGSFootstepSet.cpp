@@ -130,15 +130,11 @@ extern "C" void BSTArrayHeapAllocator_dtor(void* self);
 long long BGSFootstepSet::Construct() {
     SKD_FN(14031cc70);
     TESForm* self = this;  // src: GUESS (medium)
-    try {
-        self->TESForm::Construct();  // base ctor (TESForm)
-        (*(void**)self) = BGSFootstepSet_vftable;  // BGSFootstepSet vtable
-        // +0x20: array of 5 elements, 0x18 bytes each, built through the EH vector ctor/dtor pair
-        EHVectorConstructorIterator(((Struct_14031cc70_self*)self)->entries, 0x18, 5, sub_14031d250, BGSFootstepSet_dtor_1d290);
-        self->formType = 0x6f;
-    } catch (...) {
-        throw;
-    }
+    self->TESForm::Construct();  // base ctor (TESForm)
+    (*(void**)self) = BGSFootstepSet_vftable;  // BGSFootstepSet vtable
+    // +0x20: array of 5 elements, 0x18 bytes each, built through the EH vector ctor/dtor pair
+    EHVectorConstructorIterator(((Struct_14031cc70_self*)self)->entries, 0x18, 5, sub_14031d250, BGSFootstepSet_dtor_1d290);
+    self->formType = 0x6f;
     return ((long long)this);  // src: GUESS (low)
 }
 
@@ -299,15 +295,11 @@ long long BGSFootstepSet::InitItemImpl_14031d180() {
 // Scalar deleting dtor: destroy 5-element array at +0x20, base dtor, conditional free(0x98).
 BGSFootstepSet* BGSFootstepSet::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14031d370);
-    try {
-        // Destroy the embedded array of 5 entries (0x18 bytes each) at +0x20.
-        CRT_EHVectorDestructorIterator(this->entries, 0x18, 5, BGSFootstepSet_dtor_1d290);
-        this->Destruct();
-        if (flags & 1)
-            operator_delete_sized(this, 0x98);
-    } catch (...) {
-        throw;
-    }
+    // Destroy the embedded array of 5 entries (0x18 bytes each) at +0x20.
+    CRT_EHVectorDestructorIterator(this->entries, 0x18, 5, BGSFootstepSet_dtor_1d290);
+    this->Destruct();
+    if (flags & 1)
+        operator_delete_sized(this, 0x98);
     return this;
 }
 
@@ -340,17 +332,13 @@ BGSFootstep* BGSFootstepSet::FindFootstep(unsigned bucketIndex /* src: GUESS (me
 void BGSFootstepSet::Destruct_14031d290() {
     SKD_FN(14031d290);
     clib::BSTArray<void>* self = (clib::BSTArray<void>*)this;
-    try {
-        // Free the buffer only when it is allocated, then clear the +0x10 member.
-        if (self->data) {
-            BSTArrayHeapAllocator_Deallocate(self);
-            self->size = 0;
-            BSTArrayBase_dtor_e0ca0(&self->size);
-        } else {
-            BSTArrayBase_dtor_e0ca0(&self->size);
-        }
-    } catch (...) {
-        throw;
+    // Free the buffer only when it is allocated, then clear the +0x10 member.
+    if (self->data) {
+        BSTArrayHeapAllocator_Deallocate(self);
+        self->size = 0;
+        BSTArrayBase_dtor_e0ca0(&self->size);
+    } else {
+        BSTArrayBase_dtor_e0ca0(&self->size);
     }
     BSTArrayHeapAllocator_dtor(self);
 }

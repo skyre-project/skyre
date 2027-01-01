@@ -9,14 +9,10 @@ struct Struct_1405fdf60_a1 {
 };
 static_assert(sizeof(Struct_1405fdf60_a1) == 0x10, "Struct_1405fdf60_a1 layout");
 }
-extern "C" long long sub_1405fdf60(Struct_1405fdf60_a1* self /* src: GUESS (medium) */, unsigned int* keyArg /* src: GUESS (low) */, unsigned long long* payloadArg /* src: GUESS (low) */, unsigned long long* extraArg /* src: GUESS (low) */) {
+extern "C" long long sub_1405fdf60(Struct_1405fdf60_a1* self /* src: GUESS (medium) */, unsigned int* keyArg /* src: GUESS (low) */, unsigned long long* payloadArg /* src: GUESS (low) */, unsigned long long* extraArg /* src: GUESS (low) */) noexcept {
     typedef long long (*Fn)(unsigned int, unsigned long long, unsigned long long);
-    try {
-        unsigned long long c = *extraArg;
-        unsigned long long b = *payloadArg;
-        unsigned int e = *keyArg;
-        return ((Fn)self->callback)(e, b, c);
-    } catch (...) {
-        throw;
-    }
+    unsigned long long c = *extraArg;
+    unsigned long long b = *payloadArg;
+    unsigned int e = *keyArg;
+    return ((Fn)self->callback)(e, b, c);
 }

@@ -9,7 +9,7 @@
 struct TESObjectREFR;  // classhdr: method type
 struct BGSRemoveFromPlayerEvent {
     SKD_METHOD char* Construct_140530680(TESObjectREFR* refA /* src: GUESS (low) */, TESObjectREFR* refB /* src: GUESS (low) */, long long dataA /* src: GUESS (low) */, long long dataB /* src: GUESS (low) */, int flags /* src: GUESS (low) */); // sub_140530680
-    static SKD_METHOD long long CreateMembers();        // sub_1405322f0
+    static __declspec(noinline) long long CreateMembers();        // sub_1405322f0
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     uint32_t ownerRefHandle;                 // 00  // src: FO4_PDB (confidence: high) BGSRemoveFromPlayerEvent::hOwnerRef (zeroed first, then the two ref handles filled in the constructor)

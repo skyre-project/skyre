@@ -32,36 +32,32 @@ struct Ref {
 // BSAnimNoteReceiver ctor-dtor body: reset vtable, drain note-slot array, release array.
 void** BSAnimNoteReceiver::Destruct() {
     SKD_FN(140220f10);
-    try {
-        *(void***)this = (void**)BSAnimNoteReceiver_vftable;
-        unsigned short count = this->receiverTypeCount;  // src: GUESS (medium)
-        if (count) {
-            s64 remaining = count;  // src: GUESS (medium)
-            do {
-                unsigned short slotCount = this->receiverTypeCount;  // src: GUESS (medium)
-                Opaque_140220f10_item* item;  // src: GUESS (medium)
-                if (slotCount) {
-                    unsigned short newCount = slotCount - 1;  // src: GUESS (medium)
-                    this->receiverTypeCount = newCount;
-                    void** slots = (void**)this->receiverTypeEntries;  // src: GUESS (medium)
-                    item = (Opaque_140220f10_item*)slots[newCount];
-                    slots[newCount] = 0;
-                    if (item)
-                        this->receiverTypeUsedCount += 0xffff;
-                } else {
-                    item = 0;
-                }
-                operator_delete_sized(item, 0x10);
-                --remaining;
-            } while (remaining);
-        }
-        *(void***)&this->animNoteReceiverTypes = (void**)NiTArray_BSAnimNoteReceiver_BSAnimNoteReceiverType_Ptr_vftable;
-        crt_NiFree((char*)this->receiverTypeEntries);
-        *(void***)this = (void**)IBSAnimNoteReceiver_vftable;
-        return (void**)IBSAnimNoteReceiver_vftable;
-    } catch (...) {
-        throw;
+    *(void***)this = (void**)BSAnimNoteReceiver_vftable;
+    unsigned short count = this->receiverTypeCount;  // src: GUESS (medium)
+    if (count) {
+        s64 remaining = count;  // src: GUESS (medium)
+        do {
+            unsigned short slotCount = this->receiverTypeCount;  // src: GUESS (medium)
+            Opaque_140220f10_item* item;  // src: GUESS (medium)
+            if (slotCount) {
+                unsigned short newCount = slotCount - 1;  // src: GUESS (medium)
+                this->receiverTypeCount = newCount;
+                void** slots = (void**)this->receiverTypeEntries;  // src: GUESS (medium)
+                item = (Opaque_140220f10_item*)slots[newCount];
+                slots[newCount] = 0;
+                if (item)
+                    this->receiverTypeUsedCount += 0xffff;
+            } else {
+                item = 0;
+            }
+            operator_delete_sized(item, 0x10);
+            --remaining;
+        } while (remaining);
     }
+    *(void***)&this->animNoteReceiverTypes = (void**)NiTArray_BSAnimNoteReceiver_BSAnimNoteReceiverType_Ptr_vftable;
+    crt_NiFree((char*)this->receiverTypeEntries);
+    *(void***)this = (void**)IBSAnimNoteReceiver_vftable;
+    return (void**)IBSAnimNoteReceiver_vftable;
 }
 
 // sub_1402212d0  name: BSAnimNoteReceiver::Update  // src: LE_MAP (?Update@BSAnimNoteReceiver@@UAEXPAVBSAnimNote@@@Z, matched by vtable slot 0x1 of BSAnimNoteReceiver)
@@ -86,39 +82,35 @@ void BSAnimNoteReceiver::Update(Struct_1402212d0* anim /* src: GUESS (low) */) {
 // BSAnimNoteReceiver scalar deleting dtor: drain note-receiver array, free array, optional sized delete.
 BSAnimNoteReceiver* BSAnimNoteReceiver::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140221470);
-    try {
-        *(char**)this = BSAnimNoteReceiver_vftable;
-        unsigned short noteCount = this->receiverTypeCount;  // src: GUESS (medium)
-        if (noteCount) {
-            u64 remaining = noteCount;  // src: GUESS (medium)
-            do {
-                unsigned short curCount = this->receiverTypeCount;  // src: GUESS (medium)
-                Opaque_140221470_note* note;  // src: GUESS (medium)
-                if (curCount) {
-                    unsigned short newCount = curCount - 1;  // src: GUESS (medium)
-                    this->receiverTypeCount = newCount;
-                    char* noteArray = (char*)this->receiverTypeEntries;  // src: GUESS (medium)
-                    note = (Opaque_140221470_note*)*(char**)(noteArray + 8 * newCount);
-                    *(char**)(noteArray + 8 * newCount) = 0;
-                    // a popped note is live, so drop the live count kept at 0x24
-                    if (note)
-                        this->receiverTypeUsedCount = this->receiverTypeUsedCount - 1;
-                } else {
-                    note = 0;
-                }
-                // release each popped note receiver (size 0x10)
-                operator_delete_sized(note, 0x10);
-                --remaining;
-            } while (remaining);
-        }
-        *(char**)&this->animNoteReceiverTypes = NiTArray_BSAnimNoteReceiver_BSAnimNoteReceiverType_Ptr_vftable;
-        crt_NiFree((char*)this->receiverTypeEntries);  // src: GUESS (low)
-        *(char**)this = IBSAnimNoteReceiver_vftable;
-        // bit 0 set: sized delete of this object (size 0x28)
-        if ((flags & 1) != 0)
-            operator_delete_sized(this, 0x28);
-    } catch (...) {
-        throw;
+    *(char**)this = BSAnimNoteReceiver_vftable;
+    unsigned short noteCount = this->receiverTypeCount;  // src: GUESS (medium)
+    if (noteCount) {
+        u64 remaining = noteCount;  // src: GUESS (medium)
+        do {
+            unsigned short curCount = this->receiverTypeCount;  // src: GUESS (medium)
+            Opaque_140221470_note* note;  // src: GUESS (medium)
+            if (curCount) {
+                unsigned short newCount = curCount - 1;  // src: GUESS (medium)
+                this->receiverTypeCount = newCount;
+                char* noteArray = (char*)this->receiverTypeEntries;  // src: GUESS (medium)
+                note = (Opaque_140221470_note*)*(char**)(noteArray + 8 * newCount);
+                *(char**)(noteArray + 8 * newCount) = 0;
+                // a popped note is live, so drop the live count kept at 0x24
+                if (note)
+                    this->receiverTypeUsedCount = this->receiverTypeUsedCount - 1;
+            } else {
+                note = 0;
+            }
+            // release each popped note receiver (size 0x10)
+            operator_delete_sized(note, 0x10);
+            --remaining;
+        } while (remaining);
     }
+    *(char**)&this->animNoteReceiverTypes = NiTArray_BSAnimNoteReceiver_BSAnimNoteReceiverType_Ptr_vftable;
+    crt_NiFree((char*)this->receiverTypeEntries);  // src: GUESS (low)
+    *(char**)this = IBSAnimNoteReceiver_vftable;
+    // bit 0 set: sized delete of this object (size 0x28)
+    if ((flags & 1) != 0)
+        operator_delete_sized(this, 0x28);
     return this;  // src: GUESS (low)
 }

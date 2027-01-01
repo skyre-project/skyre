@@ -1,6 +1,6 @@
 // BSPathBuilder: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSPathBuilder.h
-#include "types/Struct_141207fd0.h"
+#include "types/BSPathingLocation.h"
 #include "types/Struct_141204a20.h"
 #include "types/NullPathBuilderTracker.h"
 #include "types/BSPathBuilder.h"
@@ -33,11 +33,11 @@ __forceinline unsigned FindNode(char* nodes /* src: GUESS (medium) */, unsigned 
 
 // sub_1412081e0  name: BSPathBuilder::GetEndLocation  // src: LE_MAP (?GetEndLocation@BSPathBuilder@@AAE_NPAVBSVirtualPathingNode@@0PAVBSPathingLocation@@@Z, matched by unique string "VirtualNode %d has no location, Attempting to Fi...")
 // VirtualNode navmesh fallback: locate node indices and dispatch the exit-point / closest-edge searches.
-char BSPathBuilder::GetEndLocation(Struct_141207fd0* apCurrentNode /* name src: FO4_PDB */, Struct_141207fd0* apNextNode /* name src: FO4_PDB */, Opaque_1412081e0_context* apRetPathingLocation /* name src: FO4_PDB */) {
+char BSPathBuilder::GetEndLocation(BSPathingLocation* apCurrentNode /* name src: FO4_PDB */, BSPathingLocation* apNextNode /* name src: FO4_PDB */, Opaque_1412081e0_context* apRetPathingLocation /* name src: FO4_PDB */) {
     SKD_FN(1412081e0);
     unsigned result = 0;  // src: GUESS (medium)
     if (apNextNode) {
-        if ((unsigned char)apNextNode->locationFlags & 1) {
+        if ((unsigned char)(*(char*)&apNextNode->clientData) & 1) {
             Struct_141204a20* nodeArray = this->solution;  // src: GUESS (medium)
             unsigned nodeCount = nodeArray->virtualNodeCount;  // src: GUESS (medium)
             unsigned idxA = FindNode((char*)nodeArray, nodeCount, (char*)apNextNode);  // src: GUESS (low)
@@ -47,7 +47,7 @@ char BSPathBuilder::GetEndLocation(Struct_141207fd0* apCurrentNode /* name src: 
             IPathBuilderTracker_Message(pathSink, str_VirtualNodeDHasNoLocationAttemptingToFindAn_copy2, idxA2, idxB, idxA);
             if (BSPathBuilder_FindExitPoint(this, apCurrentNode, apNextNode, apRetPathingLocation)) return 1;
         }
-        if ((unsigned char)apNextNode->locationFlags & 2) {
+        if ((unsigned char)(*(char*)&apNextNode->clientData) & 2) {
             int edgeIdxA = BSPathingSolution_GetVirtualPathingNodeIndex(this->solution, apNextNode);  // src: GUESS (low)
             int edgeIdxB = BSPathingSolution_GetVirtualPathingNodeIndex(this->solution, apCurrentNode);  // src: GUESS (low)
             NullPathBuilderTracker* pathSink2 = (NullPathBuilderTracker*)this->GetNullPathTracker();  // src: GUESS (low)  // GetNullPathTracker
@@ -55,7 +55,7 @@ char BSPathBuilder::GetEndLocation(Struct_141207fd0* apCurrentNode /* name src: 
             if (BSPathBuilder_FindNearestOpenEdge(this, apCurrentNode, apNextNode, apRetPathingLocation, 0)) return 1;
         }
     }
-    if (((unsigned char)apCurrentNode->locationFlags & 2) == 0) return 0;
+    if (((unsigned char)(*(char*)&apCurrentNode->clientData) & 2) == 0) return 0;
     Struct_141204a20* nodeArray2 = this->solution;  // src: GUESS (medium)
     unsigned nodeCount2 = nodeArray2->virtualNodeCount;  // src: GUESS (medium)
     result = FindNode((char*)nodeArray2, nodeCount2, (char*)apCurrentNode);

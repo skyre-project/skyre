@@ -359,19 +359,15 @@ void BGSDistantObjectBlock::Prepare() {
 // Releases the refcounted object at [p+8] twice (clearing the slot first); vtable slot +8 is destroy.
 void BGSDistantObjectBlock::ReleaseNode() {
     SKD_FN(140505580);
-    try {
-        NiNode* v = this->node;  // src: GUESS (medium) refcounted node at +8
-        if (v) {
-            this->node = 0;
-            if (_InterlockedExchangeAdd((volatile long*)v + 2, -1) == 1)
-                v->DeleteThis();
-        }
-        NiNode* w = this->node;  // src: GUESS (medium) re-read of the same slot
-        if (w) {
-            if (_InterlockedExchangeAdd((volatile long*)w + 2, -1) == 1)
-                w->DeleteThis();
-        }
-    } catch (...) {
-        throw;
+    NiNode* v = this->node;  // src: GUESS (medium) refcounted node at +8
+    if (v) {
+        this->node = 0;
+        if (_InterlockedExchangeAdd((volatile long*)v + 2, -1) == 1)
+            v->DeleteThis();
+    }
+    NiNode* w = this->node;  // src: GUESS (medium) re-read of the same slot
+    if (w) {
+        if (_InterlockedExchangeAdd((volatile long*)w + 2, -1) == 1)
+            w->DeleteThis();
     }
 }

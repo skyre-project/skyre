@@ -147,22 +147,18 @@ void FaderMenu::AdvanceMovie(double interval /* src: GUESS (medium) */, unsigned
 // sub_14092bfb0: query via vtable+8 into a tagged ref, drop refcount, call global vtbl+0x60 on last release
 long long FaderMenu::Accept_14092bfb0(FxDelegateHandler__CallbackProcessor* processor /* src: GUESS (high) */) {
     SKD_FN(14092bfb0);
-    try {
-        Opaque_14092bfb0_taggedRef* taggedRef;  // src: GUESS (medium)
-        GString_ctor_fc860((void**)&taggedRef, str_FadeDone);
-        // processor is the CallbackProcessor; vtable+8 fills taggedRef with a tagged pointer
-        processor->Process(&taggedRef, (void*)FaderMenu_FadeDone);
-        // low 2 bits are tag bits; the refcount lives at +8 of the untagged object
-        long refCountBefore = _InterlockedExchangeAdd((volatile long*)&((TaggedRef*)((unsigned long long)taggedRef & ~3ULL))->refCount, -1);  // src: GUESS (medium)
-        if (refCountBefore == 1) {
-            // last reference released: hand the object to the global handler
-            GMemoryHeap* handler = GMemory_pGlobalHeap;  // src: GUESS (low)
-            return ((long long (*)(void*, void*))handler->vtbl->Free)(handler, (void*)((unsigned long long)taggedRef & ~3ULL));
-        }
-        return refCountBefore;  // src: GUESS (low)
-    } catch (...) {
-        throw;
+    Opaque_14092bfb0_taggedRef* taggedRef;  // src: GUESS (medium)
+    GString_ctor_fc860((void**)&taggedRef, str_FadeDone);
+    // processor is the CallbackProcessor; vtable+8 fills taggedRef with a tagged pointer
+    processor->Process(&taggedRef, (void*)FaderMenu_FadeDone);
+    // low 2 bits are tag bits; the refcount lives at +8 of the untagged object
+    long refCountBefore = _InterlockedExchangeAdd((volatile long*)&((TaggedRef*)((unsigned long long)taggedRef & ~3ULL))->refCount, -1);  // src: GUESS (medium)
+    if (refCountBefore == 1) {
+        // last reference released: hand the object to the global handler
+        GMemoryHeap* handler = GMemory_pGlobalHeap;  // src: GUESS (low)
+        return ((long long (*)(void*, void*))handler->vtbl->Free)(handler, (void*)((unsigned long long)taggedRef & ~3ULL));
     }
+    return refCountBefore;  // src: GUESS (low)
 }
 
 // sub_14092c4a0  name: FaderMenu::~FaderMenu  // src: EXE (RTTI FaderMenu; destructor stores vtbl_141974c00)

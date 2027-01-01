@@ -181,27 +181,23 @@ bool NiPSysRotationModifier::IsEqual(NiObject* pkObject /* name src: FO4_PDB */)
 // sub_140fb8bb0  name: NiPSysRotationModifier::NiPSysRotationModifier  // src: FO4_PDB (NiPSysRotationModifier::NiPSysRotationModifier, obj order: same position between paired neighbours, sim 0.76)
 NiPSysRotationModifier* NiPSysRotationModifier::Construct_140fb8bb0(const char* name /* src: GUESS (high) */, float unk30Init /* src: GUESS (low) */, float unk34Init /* src: GUESS (low) */, char unk4DInit /* src: GUESS (low) */, float unk38Init /* src: GUESS (low) */, float unk3CInit /* src: GUESS (low) */, char unk4CInit /* src: GUESS (low) */, unsigned int* unk40Init /* src: GUESS (low) */) {
     SKD_FN(140fb8bb0);
-    try {
-        // self is the object being constructed; ((char*)this) is reused as a scratch slot for the ctor calls
-        NiPSysRotationModifier* self = this;
-        char** fixedName /* src: GUESS (medium) */ = BSFixedString_ctor_b0f90(&((char*)this), name);
-        self->Construct_140fa12f0(fixedName, 0xBB8);
-        BSFixedString_Release((clib::BSFixedString*)&((char*)this));
-        (*(void**)(self)) = NiPSysRotationModifier_vftable;
-        self->initialRotSpeed = unk30Init;
-        self->initialRotSpeedVar = unk34Init;
-        self->initialRotAngle = unk38Init;
-        self->initialRotAngleVar = unk3CInit;
-        // 0x40..0x48 are written as raw dwords (header types them as float)
-        *(unsigned int*)&self->initialAxis.x = unk40Init[0];
-        *(unsigned int*)&self->initialAxis.y = unk40Init[1];
-        *(unsigned int*)&self->initialAxis.z = unk40Init[2];
-        self->randomInitialAxis = unk4CInit;
-        self->randomRotSpeedSign = unk4DInit;
-        return self;
-    } catch (...) {
-        throw;
-    }
+    // self is the object being constructed; ((char*)this) is reused as a scratch slot for the ctor calls
+    NiPSysRotationModifier* self = this;
+    char** fixedName /* src: GUESS (medium) */ = BSFixedString_ctor_b0f90(&((char*)this), name);
+    self->Construct_140fa12f0(fixedName, 0xBB8);
+    BSFixedString_Release((clib::BSFixedString*)&((char*)this));
+    (*(void**)(self)) = NiPSysRotationModifier_vftable;
+    self->initialRotSpeed = unk30Init;
+    self->initialRotSpeedVar = unk34Init;
+    self->initialRotAngle = unk38Init;
+    self->initialRotAngleVar = unk3CInit;
+    // 0x40..0x48 are written as raw dwords (header types them as float)
+    *(unsigned int*)&self->initialAxis.x = unk40Init[0];
+    *(unsigned int*)&self->initialAxis.y = unk40Init[1];
+    *(unsigned int*)&self->initialAxis.z = unk40Init[2];
+    self->randomInitialAxis = unk4CInit;
+    self->randomRotSpeedSign = unk4DInit;
+    return self;
 }
 
 // sub_140fb8c80  name: NiPSysRotationModifier::Update  // src: COMMONLIB (slot 0x25 of vtbl_141a66a20 (RTTI NiPSysRotationModifier) = NiPSysModifier::Update in include/RE/N/NiPSysModifier.h)

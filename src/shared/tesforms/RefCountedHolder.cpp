@@ -9,9 +9,5 @@ extern "C" void ReleaseAnimationProjectData(long long);  // 1403ec3b0
 void RefCountedHolder::Destruct_1403eb5c0() {
     SKD_FN(1403eb5c0);
     s64* valuePtr /* src: GUESS (low) */ = (s64*)this;
-    try {
-        ReleaseAnimationProjectData(*valuePtr);
-    } catch (...) {
-        throw;
-    }
+    ReleaseAnimationProjectData(*valuePtr);
 }

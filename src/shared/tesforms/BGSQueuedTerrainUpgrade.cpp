@@ -24,16 +24,6 @@ struct Struct_14051a9b0_handleSlot {
 }
 
 namespace {
-// Struct_14051c4b0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14051c4b0_self {
-    void* vtbl;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x10];
-    unsigned char newChunks[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BGSQueuedTerrainUpgrade)
-};
-static_assert(sizeof(Struct_14051c4b0_self) == 0x20, "Struct_14051c4b0_self layout");
-}
-
-namespace {
 // Struct_14051a9b0_unk08: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14051a9b0_unk08 {
     unsigned char _pad_0[0x30];
@@ -300,8 +290,8 @@ void BGSQueuedTerrainUpgrade::ReleaseSlots() {
 namespace {
 // the base-class part of the destructor: its destructor installs the base vtable when the scope ends
 struct BaseDtor_14051c4b0 {
-    Struct_14051c4b0_self* self;
-    ~BaseDtor_14051c4b0() noexcept { self->vtbl = BGSQueuedTerrainUpdate_vftable; }
+    BGSQueuedTerrainUpgrade* self;
+    ~BaseDtor_14051c4b0() noexcept { (*(void**)self) = BGSQueuedTerrainUpdate_vftable; }
 };
 }
 
@@ -310,7 +300,7 @@ struct BaseDtor_14051c4b0 {
 // body: MUDCRAB (leaves/MemberArrayDeletingDtor.cpp)
 BGSQueuedTerrainUpgrade* BGSQueuedTerrainUpgrade::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) noexcept {
     SKD_FN(14051c4b0);
-    Struct_14051c4b0_self* self = (Struct_14051c4b0_self*)this;  // byte view: array sits at +0x18, struct size is not fully known
+    BGSQueuedTerrainUpgrade* self = (BGSQueuedTerrainUpgrade*)this;  // byte view: array sits at +0x18, struct size is not fully known
     {
         // the member array is destroyed while this object is alive; its destructor stores the vtable afterwards
         BaseDtor_14051c4b0 base = {self};

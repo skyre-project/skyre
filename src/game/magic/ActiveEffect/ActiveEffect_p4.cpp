@@ -128,19 +128,8 @@ static_assert(sizeof(Struct_1405bdb00_baseForm) == 0xC8, "Struct_1405bdb00_baseF
 }
 // Effect in sub_1405bdb00: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 namespace {
-// Struct_1405bdb00_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// ActiveEffect: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of ActiveEffect at the same offsets
-struct Struct_1405bdb00_self {
-    Struct_1405bdb00_unk00* unk00;  // 00
-    unsigned char _pad_8[0x2C];
-    unsigned int caster;  // 34
-    unsigned char _pad_38[0x8];
-    void* spell;                        // 40  // src: FO4_PDB (confidence: high) (ActiveEffect::pSpell)
-    Effect* effect;  // 48
-    unsigned char _pad_50[0x2C];
-    unsigned int flags;  // 7C
-};
-static_assert(sizeof(Struct_1405bdb00_self) == 0x80, "Struct_1405bdb00_self layout");
 }
 extern "C" unsigned int DAT_142076028[];
 namespace {
@@ -255,20 +244,16 @@ void ActiveEffect::Restart() {
 // sub_1405bb350: FindAppropriateDisplaceEffect visitor dispatch on this+0x50, returns visitor flag
 char ActiveEffect::CheckDisplacementSpellOnTarget() {
     SKD_FN(1405bb350);
-    try {
-        MagicTarget* target = this->target;  // src: GUESS (high) (visitor dispatched on this+0x50)
-        if (!target)
-            return 0;
-        DisplaceVisitor visitor;  // src: GUESS (medium) (local visitor object)
-        visitor.vt = FindAppropriateDisplaceEffect_vftable;
-        visitor.f68 = this->displacementSpell;
-        visitor.f40 = this->spell;
-        visitor.flag = 0;
-        target->VisitEffects((SkyrimVM__EffectEventRelayFunctor*)&visitor);
-        return visitor.flag;
-    } catch (...) {
-        throw;
-    }
+    MagicTarget* target = this->target;  // src: GUESS (high) (visitor dispatched on this+0x50)
+    if (!target)
+        return 0;
+    DisplaceVisitor visitor;  // src: GUESS (medium) (local visitor object)
+    visitor.vt = FindAppropriateDisplaceEffect_vftable;
+    visitor.f68 = this->displacementSpell;
+    visitor.f40 = this->spell;
+    visitor.flag = 0;
+    target->VisitEffects((SkyrimVM__EffectEventRelayFunctor*)&visitor);
+    return visitor.flag;
 }
 
 // sub_1405bb750  name: ActiveEffect::ShouldUpdate  // src: FO4_PDB (order: between 1405bb3b0 and 1405bb9d0; bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 180, here 152)
@@ -415,7 +400,7 @@ void ActiveEffect::GetDescription(void* outStr__p, void* ctxA /* src: GUESS (low
 // sub_1405bdb00: checks table flag bit 7 for the object's type, resolves a ref-counted handle and tests the result.
 bool ActiveEffect::CheckSkillUseConditions() {
     SKD_FN(1405bdb00);
-    Struct_1405bdb00_self* self /* src: GUESS (medium) */ = (Struct_1405bdb00_self*)this;
+    ActiveEffect* self /* src: GUESS (medium) */ = (ActiveEffect*)this;
     Effect* container = self->effect;  // src: GUESS (low)
     Struct_1405bdb00_baseForm* baseForm = (Struct_1405bdb00_baseForm*)container->baseEffect;  // src: GUESS (low)
     unsigned long long formType = baseForm->formType;  // src: GUESS (medium)

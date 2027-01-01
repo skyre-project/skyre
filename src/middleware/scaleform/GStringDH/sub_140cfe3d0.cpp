@@ -4,7 +4,7 @@
 // else out[0] = sub_140cfda50(out, p, len, flag, rec+0xc, len) | 2.
 #include "types/GString__DataDesc.h"
 #include "types/GMemoryHeap.h"
-#include "types/Struct_140cfe3d0.h"
+#include "types/GStringDH.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
 
@@ -17,10 +17,10 @@ struct Struct_140cfe3d0_in {
 static_assert(sizeof(Struct_140cfe3d0_in) == 0x10, "Struct_140cfe3d0_in layout");
 }
 extern "C" void** DAT_143275ae0;
-extern "C" unsigned long long GString_AllocDataCopy1(Struct_140cfe3d0* out, void* pool, unsigned long long len, unsigned long long flag, const void* data, unsigned long long len2);  // 140cfda50
+extern "C" unsigned long long GString_AllocDataCopy1(GStringDH* out, void* pool, unsigned long long len, unsigned long long flag, const void* data, unsigned long long len2);  // 140cfda50
 
-extern "C" unsigned long long sub_140cfe3d0(Struct_140cfe3d0* out /* src: GUESS (medium) */, Struct_140cfe3d0* in /* src: GUESS (medium) */, GMemoryHeap* targetPool /* src: GUESS (medium) */) {
-    unsigned long long rawHandle = in->unk00;  // src: GUESS (medium) raw tagged handle word
+extern "C" unsigned long long sub_140cfe3d0(GStringDH* out /* src: GUESS (medium) */, GStringDH* in /* src: GUESS (medium) */, GMemoryHeap* targetPool /* src: GUESS (medium) */) {
+    unsigned long long rawHandle = in->HeapTypeBits;  // src: GUESS (medium) raw tagged handle word
     GString__DataDesc* rec = (GString__DataDesc*)(rawHandle & ~3ull);  // src: GUESS (medium) record pointer, tag bits stripped
     unsigned poolKind = (unsigned)rawHandle & 3;  // src: GUESS (medium) pool kind from low 2 bits
     void* pool = nullptr;  // src: GUESS (medium) source pool
@@ -29,22 +29,22 @@ extern "C" unsigned long long sub_140cfe3d0(Struct_140cfe3d0* out /* src: GUESS 
             pool = ((void* (*)(void*))(*(void***)GMemory_pGlobalHeap)[0x78 / 8])(GMemory_pGlobalHeap);
         } else {
             pool = nullptr;
-            if (poolKind == 2) pool = (void*)in->unk08;
+            if (poolKind == 2) pool = (void*)(*(unsigned long long*)&in->pHeap);
         }
     } else {
         pool = GMemory_pGlobalHeap;
     }
     if (targetPool == nullptr) targetPool = (GMemoryHeap*)pool;
-    out->unk08 = (unsigned long long)targetPool;
+    (*(unsigned long long*)&out->pHeap) = (unsigned long long)targetPool;
     if (pool == targetPool) {
         unsigned prevRefCount = _InterlockedExchangeAdd((volatile long*)(int*)&rec->RefCount, 1);  // src: GUESS (medium) previous refcount
-        out->unk00 = (unsigned long long)rec | 2;
+        out->HeapTypeBits = (unsigned long long)rec | 2;
         return prevRefCount;  // src: GUESS (low)
     }
     unsigned long long header = rec->Size;  // src: GUESS (medium) record header: length in low bits, flag in top bit
     unsigned long long strLen = header & 0x7fffffffffffffffull;  // src: GUESS (medium) string length
     unsigned long long headerFlag = header & 0x8000000000000000ull;  // src: GUESS (medium) header flag bit
     unsigned long long copyResult = GString_AllocDataCopy1(out, targetPool, strLen, headerFlag, &rec->Data[0], strLen);  // src: GUESS (medium) copy result
-    out->unk00 = copyResult | 2;
+    out->HeapTypeBits = copyResult | 2;
     return copyResult | 2;
 }

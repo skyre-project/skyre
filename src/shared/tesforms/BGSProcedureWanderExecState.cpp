@@ -7,7 +7,7 @@
 #include "types/BSPathingRequest.h"
 #include "types/BSTDerivedCreator.h"
 #include "types/Struct_14046f1f0.h"
-#include "types/Struct_14045c650.h"
+#include "types/BGSProcessParams.h"
 #include "types/Struct_140495d10.h"
 #include "types/BGSProcedureWanderExecState.h"
 #include <windows.h>
@@ -312,10 +312,10 @@ struct ScatterEntry {
 // passed on). Retail +0 `mov r9,[rdx]`, +3 `mov rax,[r9]`, +6 `cmp qword [rax+0xf8],0`, +0x10 `mov eax,[r9+0x34]`.
 long long BGSProcedureWanderExecState::Process(char*** recPtr /* src: GUESS (medium) */, long long passThrough /* src: GUESS (low) */) {
     SKD_FN(140494ec0);
-    Struct_14045c650* rec = (Struct_14045c650*)*recPtr;  // src: GUESS (high) execution record behind recPtr
-    Struct_14046f1f0* actor = (Struct_14046f1f0*)rec->actor;  // src: GUESS (high) actor is record +0
+    BGSProcessParams* rec = (BGSProcessParams*)*recPtr;  // src: GUESS (high) execution record behind recPtr
+    Struct_14046f1f0* actor = (Struct_14046f1f0*)rec->processingActor;  // src: GUESS (high) actor is record +0
     if (actor->unkF8) {  // process present: dispatch on mode
-        unsigned mode = rec->unk34;  // src: GUESS (high) mode dword at record +0x34
+        unsigned mode = rec->processLevel;  // src: GUESS (high) mode dword at record +0x34
         if (mode == 0) return ::BGSProcedureWanderExecState_ProcessHigh((char*)this, recPtr, passThrough);
         if (mode - 1 <= 2) return BGSProcedureWanderExecState_ProcessLow((char*)this, recPtr, passThrough);
         return mode - 1;
@@ -586,9 +586,9 @@ char BGSProcedureWanderExecState::ProcessHigh(char*** actorHandle /* src: GUESS 
                     ((PolymorphicObject*)pathingRequestClosePoint)->DeletingDtor(1);
             }
         } else {
-            Struct_14045c650* p = (Struct_14045c650*)*actorHandle;
+            BGSProcessParams* p = (BGSProcessParams*)*actorHandle;
             r = (char)(long long)p;
-            this->delayTimer = retryTimer - p->unk30;
+            this->delayTimer = retryTimer - p->seconds;
         }
     } else {
         r = BGSProcedureBase_MountOrDismountHorse((char**)actorHandle, flag);

@@ -11,15 +11,11 @@ struct Struct_1404c0150_handleSlot {
 static_assert(sizeof(Struct_1404c0150_handleSlot) == 0x8, "Struct_1404c0150_handleSlot layout");
 }
 
-extern "C" void sub_1404c0150(Struct_1404c0150_handleSlot* handleSlot /* src: GUESS (medium) */) {
-    try {
-        NiRefObject* obj = (NiRefObject*)handleSlot->refObject;  // src: GUESS (medium) refcounted object held in the slot
-        if (obj) {
-            // refcount lives at +0x8; the last release calls the destroy vfunc (slot 1)
-            if (_InterlockedExchangeAdd((volatile long*)&obj->_refCount, -1) == 1)
-                obj->DeleteThis();
-        }
-    } catch (...) {
-        throw;
+extern "C" void sub_1404c0150(Struct_1404c0150_handleSlot* handleSlot /* src: GUESS (medium) */) noexcept {
+    NiRefObject* obj = (NiRefObject*)handleSlot->refObject;  // src: GUESS (medium) refcounted object held in the slot
+    if (obj) {
+        // refcount lives at +0x8; the last release calls the destroy vfunc (slot 1)
+        if (_InterlockedExchangeAdd((volatile long*)&obj->_refCount, -1) == 1)
+            obj->DeleteThis();
     }
 }

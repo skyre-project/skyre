@@ -50,30 +50,26 @@ extern "C" char bnet_Endpoint_Set(const void* address, short port, int kind, cha
 extern "C" char bnet_ServerAddress_Set(void* Buf1, unsigned short port, char* self);  // 1413851e0
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void* sub_141383eb0(char* dest /* src: GUESS (medium) */, Struct_141383eb0_a2* source /* src: GUESS (medium) */) {
-    try {
-        EHVectorConstructorIterator(dest, 0x448, 0x14, (void(__cdecl*)(void*))bnet_ServerAddress_ctor, (void(__cdecl*)(void*))bnet_ServerAddress_dtor);
-        Struct_141383eb0_p* p = (Struct_141383eb0_p*)&source->hostNames;
-        unsigned long long i = 0;
-        do {
-            Struct_141383eb0_v6* endpoint = (Struct_141383eb0_v6*)(dest + 0x448LL * (int)i);
-            if (*((char*)((Struct_141383eb0_p_2*)p)->isEndpoint)) {
-                unsigned int ebp = p->ebp;
-                unsigned short r14 = p->port;
-                unsigned long long n = bnet_StringLength(p);
-                FixedStringW_Assign_84e20(&endpoint->hostName, p, n + 1);
-                bnet_Endpoint_Set((char*)p - 0x810, r14, ebp, (char*)endpoint);
-            } else {
-                unsigned short bp = p->port;
-                unsigned long long n = bnet_StringLength(p);
-                FixedStringW_Assign_84e20(&endpoint->hostName, p, n + 1);
-                bnet_ServerAddress_Set((char*)p - 0x810, bp, (char*)endpoint);
-            }
-            ++i;
-            ++p;
-        } while (i < 0x14);
-        return dest;
-    } catch (...) {
-        throw;
-    }
+extern "C" void* sub_141383eb0(char* dest /* src: GUESS (medium) */, Struct_141383eb0_a2* source /* src: GUESS (medium) */) throw(...) {
+    EHVectorConstructorIterator(dest, 0x448, 0x14, (void(__cdecl*)(void*))bnet_ServerAddress_ctor, (void(__cdecl*)(void*))bnet_ServerAddress_dtor);
+    Struct_141383eb0_p* p = (Struct_141383eb0_p*)&source->hostNames;
+    unsigned long long i = 0;
+    do {
+        Struct_141383eb0_v6* endpoint = (Struct_141383eb0_v6*)(dest + 0x448LL * (int)i);
+        if (*((char*)((Struct_141383eb0_p_2*)p)->isEndpoint)) {
+            unsigned int ebp = p->ebp;
+            unsigned short r14 = p->port;
+            unsigned long long n = bnet_StringLength(p);
+            FixedStringW_Assign_84e20(&endpoint->hostName, p, n + 1);
+            bnet_Endpoint_Set((char*)p - 0x810, r14, ebp, (char*)endpoint);
+        } else {
+            unsigned short bp = p->port;
+            unsigned long long n = bnet_StringLength(p);
+            FixedStringW_Assign_84e20(&endpoint->hostName, p, n + 1);
+            bnet_ServerAddress_Set((char*)p - 0x810, bp, (char*)endpoint);
+        }
+        ++i;
+        ++p;
+    } while (i < 0x14);
+    return dest;
 }

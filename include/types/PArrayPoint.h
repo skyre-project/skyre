@@ -90,7 +90,7 @@ struct PArrayPoint : public NiExtraData {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD PArrayPoint* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140fe1c40
-    static SKD_METHOD NiExtraData* CreateObject_140fe08d0(); // sub_140fe08d0
+    static __declspec(noinline) NiExtraData* CreateObject_140fe08d0(); // sub_140fe08d0
 };
 
 static_assert(sizeof(PArrayPoint) == 0x18, "PArrayPoint layout");

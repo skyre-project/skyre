@@ -3,7 +3,7 @@
 // position, pop the top of a stack and restore its saved camera angles, then refresh the HUD/UI state.
 #include "types/NiNode.h"
 #include "types/PlayerCamera.h"
-#include "types/Struct_140352f10.h"
+#include "types/UI.h"
 #include "types/IOManager.h"
 #include "types/BGSSaveLoadFileEntry.h"
 #include "types/TESForm.h"
@@ -62,7 +62,7 @@ struct PlaceRequest {
 
 extern "C" bool Main_InitStartCell(long long* out);  // 14065e0b0
 extern "C" TESForm* BGSDefaultObjectManager_GetDefaultObject(int id);  // 140154440
-extern "C" Struct_140352f10* SendUIMessage_6eb60(char* obj, int a, char b);  // 14116eb60
+extern "C" void* SendUIMessage_6eb60(char* obj, int a, char b);  // 14116eb60
 extern "C" void TESObjectCELL_GetCOCPlacementInfo(char* ref, float* a, float* b, char c);  // 1402c35c0
 extern "C" long long* GridCellArray_Get(char* a, unsigned b, unsigned c);  // 140227120
 extern "C" long long PlayerCharacter_RequestPositionPlayer(char* a, PlaceRequest* req);  // 140743e50

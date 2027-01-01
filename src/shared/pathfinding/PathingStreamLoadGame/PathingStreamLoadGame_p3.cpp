@@ -5,23 +5,12 @@
 #include <string.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "creator_managers.h"
 struct MovementControllerAI;
-extern "C" __declspec(thread) int _Init_thread_epoch;
-extern "C" int DAT_1432504e8;
-extern "C" char DAT_14324fec8[];
-extern "C" uint64_t DAT_14324fecc;
-extern "C" uint32_t DAT_14324fed4;
-extern "C" void* DAT_14324fed8;
-extern "C" void* DAT_1432504e0;
-extern "C" char DAT_1420b8288[];
 extern "C" void BSCRC32_CRC_4Bytes(void* out, unsigned long long key);  // 140ce2570
 extern "C" void BSPathingSolution_dtor(MovementControllerAI* self);  // 1411d7300
 extern "C" void sub_1411d7440(void* self, PathingStreamLoadGame* stream);
 extern "C" void operator_delete_sized(void* aw1, unsigned long long size);  // 1415a743c
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
-extern "C" void sub_14179e230();
 namespace {
 struct Factory {
     void** vtbl;
@@ -47,25 +36,14 @@ bool PathingStreamLoadGame::sub_1407acda0(volatile long** outRef /* src: GUESS (
     if (lookupKey != 0) {
         volatile long* newObj = nullptr;  // src: GUESS (medium)
         // One-time guarded initialisation of the factory table.
-        if (ResolveFactoryObjectRef_guard > _Init_thread_epoch) {
-            crt_Init_thread_header(&ResolveFactoryObjectRef_guard);
-            if (ResolveFactoryObjectRef_guard == -1) {
-                memset(ResolveFactoryObjectRef_static_data_2, 0, 0x620);
-                ResolveFactoryObjectRef_static_qword = 0;
-                ResolveFactoryObjectRef_static_pEntry = ResolveFactoryObjectRef_static_data;
-                ResolveFactoryObjectRef_static_int = 0;
-                ResolveFactoryObjectRef_static_pEntry_2 = nullptr;
-                crt_atexit(sub_14179e230);
-                crt_Init_thread_footer(&ResolveFactoryObjectRef_guard);
-            }
-        }
+        creator_managers::PathingSolutions* pathingSolutions = creator_managers::PathingSolutions::GetSingleton();
         BSCRC32_CRC_4Bytes(&keyHash, lookupKey);
-        Entry* table = (Entry*)ResolveFactoryObjectRef_static_pEntry_2;  // src: GUESS (medium)
+        Entry* table = (Entry*)((void*)pathingSolutions->creators.entries);  // src: GUESS (medium)
         if (table) {
-            uint64_t bucketIdx = (uint32_t)((uint32_t)ResolveFactoryObjectRef_static_qword - 1) & keyHash;  // src: GUESS (low)
+            uint64_t bucketIdx = (uint32_t)((uint32_t)(*(uint64_t*)&pathingSolutions->creators.capacity) - 1) & keyHash;  // src: GUESS (low)
             Entry* bucket = &table[bucketIdx];  // src: GUESS (medium)
             if (bucket->next != nullptr) {
-                Entry* sentinel = (Entry*)ResolveFactoryObjectRef_static_pEntry;  // src: GUESS (medium)
+                Entry* sentinel = (Entry*)((void*)pathingSolutions->creators.sentinel);  // src: GUESS (medium)
                 // Walk the chain until the matching key; stop at the sentinel (no match).
                 while (bucket->key != lookupKey) {
                     bucket = bucket->next;

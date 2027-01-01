@@ -22,15 +22,6 @@
 #include "types/NiAVObject.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_1402a7bc0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1402a7bc0_this {
-    unsigned char _pad_0[0x28];
-    unsigned char keyCounts[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402a7bc0_this) == 0x30, "Struct_1402a7bc0_this layout");
-}
-
 // Opaque_1402a3bc0_extra: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1402a3bc0_extra;
 
@@ -187,14 +178,6 @@ extern "C" void* crt_memcpy(void* d, const void* s, unsigned long long n);  // 1
 extern "C" unsigned char NiAnimationKey_OkayToInsert(float step, char* data, int count, unsigned int* outIdx, unsigned char flag);  // 140f60810
 extern "C" float DAT_1431a5810;
 extern "C" char DAT_14181fb48[];
-namespace {
-// Struct_1402a83e0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1402a83e0_self {
-    unsigned char _pad_0[0x28];
-    unsigned long long keyCounts;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402a83e0_self) == 0x30, "Struct_1402a83e0_self layout");
-}
 struct ImageSpaceManager;
 extern "C" void ImageSpaceManager_ApplyModDataLimited(ImageSpaceManager* self, void* firstArg, void* sharedArg, void* secondArg, float f);  // 1414eeca0
 extern "C" __int64 ImageSpaceManager_GetRadialBlurCenterFromWorldBound(__int64 a1, __int64 a2);  // 1414eed20
@@ -220,13 +203,9 @@ long long* TESImageSpaceModifier::Construct() {
     SKD_FN(1402a6bc0);
     TESImageSpaceModifier* base = this;  // src: GUESS (medium)
     TESImageSpaceModifier* ims = base;  // src: GUESS (medium)
-    try {
-        this->TESForm::Construct();
-    } catch (...) { throw; }
+    this->TESForm::Construct();
     *(char**)base = TESImageSpaceModifier_vftable;  // vtable store
-    try {
-        EHVectorConstructorIterator(&base->hdr, 8, 0x2A, sub_1402a8a70, RefCountedPtr_Release_a8b70);
-    } catch (...) { throw; }
+    EHVectorConstructorIterator(&base->hdr, 8, 0x2A, sub_1402a8a70, RefCountedPtr_Release_a8b70);
     // NiPointer members of the modifier
     ims->blurRadius = 0;
     ims->doubleVisionStrength = 0;
@@ -385,7 +364,7 @@ bool TESImageSpaceModifier::Load(TESFile* mod) {
             if (tag - 0x44414900u <= 0xFFu) {
                 int subIdx = ((int)tag >> 6) & 3;
                 s64 idx = subIdx + 2LL * (tag & 0x3F);
-                RefObj* res = (RefObj*)LoadChunk(mod, &((unsigned int*)(((Struct_1402a7bc0_this*)this)->keyCounts))[idx], (this->data).animatable, TESImageSpaceModifier_fOpDefault[subIdx]);
+                RefObj* res = (RefObj*)LoadChunk(mod, &((unsigned int*)(&this->data.hdr))[idx], (this->data).animatable, TESImageSpaceModifier_fOpDefault[subIdx]);
                 AssignRef(&((RefObj**)(&this->hdr))[idx], res);
             }
             break;
@@ -585,7 +564,7 @@ char TESImageSpaceModifier::RemoveKeyAtStep(void* ownerHolder__p) {
 // body: MUDCRAB (unmapped/support/TESImageSpaceModifier_2a83e0.cpp)
 void TESImageSpaceModifier::SetupDefaultInterpolators() {
     SKD_FN(1402a83e0);
-    unsigned int (*keyCounts)[2] = (unsigned int (*)[2])&((Struct_1402a83e0_self*)this)->keyCounts;
+    unsigned int (*keyCounts)[2] = (unsigned int (*)[2])&this->data.hdr.eyeAdaptSpeed;
     for (unsigned int k = 0; k < 21; ++k) {
         for (unsigned int n = 0; n < 2; ++n)
             keyCounts[k][n] = 0;

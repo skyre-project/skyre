@@ -5,14 +5,10 @@ struct BSStr { void* p; unsigned n; };
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
 extern "C" char DAT_141b58020[];
 
-extern "C" void* sub_14010c360(void* textBuffer /* src: GUESS (medium) */) {
+extern "C" void* sub_14010c360(void* textBuffer /* src: GUESS (medium) */) throw(...) {
   BSStr* s = (BSStr*)textBuffer;
-  try {
     s->p = 0;
     s->n = 0;
     BSString_Set_0d710(s, str_Empty_19, 0);
-  } catch (...) {
-    throw;
-  }
   return textBuffer;
 }

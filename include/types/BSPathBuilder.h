@@ -22,7 +22,7 @@ struct Opaque_141207fd0_extra;  // classhdr: method type
 struct Struct_1411fee00;  // classhdr: method type
 struct NavmeshPathResult;  // classhdr: method type
 struct Struct_1411ff100;  // classhdr: method type
-struct Struct_141207fd0;  // classhdr: method type
+struct BSPathingLocation;
 struct Opaque_1412081e0_context;  // classhdr: method type
 struct BSPathBuilder_vtbl {
     /* 000 */ void* vf0;
@@ -63,7 +63,7 @@ struct BSPathBuilder : public IPathBuilder {
     SKD_METHOD unsigned int BuildPathFromNavMeshSearchGoal(unsigned int goalIndex /* src: GUESS (medium) */, char* outResult /* src: GUESS (medium) */, __int64 resultList__p /* src: GUESS (low) */); // sub_141207840
     SKD_METHOD void** Destruct();                       // sub_141204600
     SKD_METHOD char BuildStraightPathForVirtualNodes(unsigned firstIdx /* src: GUESS (medium) */, unsigned lastIdx /* src: GUESS (medium) */); // sub_141207430
-    SKD_METHOD char GetEndLocation(Struct_141207fd0* apCurrentNode /* name src: FO4_PDB */, Struct_141207fd0* apNextNode /* name src: FO4_PDB */, Opaque_1412081e0_context* apRetPathingLocation /* name src: FO4_PDB */);         // sub_1412081e0
+    SKD_METHOD char GetEndLocation(BSPathingLocation* apCurrentNode /* name src: FO4_PDB */, BSPathingLocation* apNextNode /* name src: FO4_PDB */, Opaque_1412081e0_context* apRetPathingLocation /* name src: FO4_PDB */);         // sub_1412081e0
     SKD_METHOD char BuildHighLevelPath(int* start /* src: GUESS (medium) */, char* goal /* src: GUESS (medium) */); // sub_1412051a0
     SKD_METHOD long long UpdatePathMoveToLow();         // sub_141204c60
     SKD_METHOD unsigned BuildPathToValidNavMeshTriangle(char* req /* src: GUESS (medium) */, char* out /* src: GUESS (medium) */, unsigned char flagIn /* src: GUESS (low) */, char* aux /* src: GUESS (low) */); // sub_141207b30

@@ -6,7 +6,6 @@
 #include "types/MemoryManager.h"
 #include <windows.h>
 #include "types/BSGameDataSystemUtility.h"
-#include "types/Struct_1401f2c80.h"
 #include "types/TESFile.h"
 #include <string.h>
 #include <stddef.h>
@@ -305,9 +304,9 @@ unsigned int InstalledContent::AddEntry(void* inputs__p, void* srcRec__p, char* 
 
     // strip any directory part from each input path
     for (unsigned int i = 0; i < inputs->size; ++i) {
-        Struct_1401f2c80* slash = (Struct_1401f2c80*)crt_strrchr_a97fe(inputs->data[i], '/');
-        if ((&slash->textAfterSeparator)) {
-            TempStr ts((char*)&slash->textAfterSeparator);
+        char* slash = (char*)crt_strrchr_a97fe(inputs->data[i], '/');
+        if ((&slash[1])) {
+            TempStr ts((char*)&slash[1]);
             BSFixedString_MoveAssign((char*)&inputs->data[i], (char*)&ts.p);
         }
     }

@@ -1,6 +1,6 @@
 // name: BSQueuedResourceCollection::FindOrLoadResource  // src: GUESS (confidence: medium) (looks up id via EntryDB::FindById, falls back to loader vtbl Load, returns refcounted smart pointer)
 // sub_1405471e0: atomic smart-pointer lookup/create helper with 0x1000-step refcount
-#include "types/BSResourceCacheEntry.h"
+#include "types/BSResourceEntry.h"
 #include "polymorphic_object.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -91,14 +91,14 @@ struct Loader {
 }  // namespace
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" unsigned int sub_1405471e0(Opaque_1405471e0_a1* a1, BSResourceCacheEntry* cacheEntry /* src: GUESS (medium) */, Opaque_1405471e0_a3* loadRequest /* src: GUESS (medium) */, Loader* resourceLoader /* src: GUESS (medium) */, SmartPtr* outHandle /* src: GUESS (medium) */) {
+extern "C" unsigned int sub_1405471e0(Opaque_1405471e0_a1* a1, BSResourceEntry* cacheEntry /* src: GUESS (medium) */, Opaque_1405471e0_a3* loadRequest /* src: GUESS (medium) */, Loader* resourceLoader /* src: GUESS (medium) */, SmartPtr* outHandle /* src: GUESS (medium) */) {
     (void)a1;
     unsigned int res = 1;
     SmartPtr existingStream;
     SmartPtr foundEntry;
-    SmartPtr candidateStream(((RefObj*)cacheEntry->stream));
+    SmartPtr candidateStream(((RefObj*)cacheEntry->resourceStream));
 
-    while (!BSTSmartPointer_CompareExchange_51e20(&cacheEntry->stream, &candidateStream.p, &existingStream.p) || !candidateStream.p) {
+    while (!BSTSmartPointer_CompareExchange_51e20(&cacheEntry->resourceStream, &candidateStream.p, &existingStream.p) || !candidateStream.p) {
         if (existingStream.p) {
             *outHandle = existingStream;
             return 0;

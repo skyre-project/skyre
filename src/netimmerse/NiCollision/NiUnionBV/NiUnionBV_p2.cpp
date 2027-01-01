@@ -12,16 +12,12 @@ extern "C" char DAT_141a50e10[];
 // sub_140f3d600  name: NiUnionBV::~NiUnionBV  // src: FO4_PDB (order: between 140f3d580 and 140f3d7b0; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 60, here 71)
 void** NiUnionBV::Destruct() {
     SKD_FN(140f3d600);
-    try {
-        (*(void**)this) = NiUnionBV_vftable;
-        this->RemoveAllBoundingVolumes();
-        ((void**)this)[1] = NiTArray_NiBoundingVolume_Ptr_NiTMallocInterface_NiBoundingVolume_Ptr_vftable;  // +8 is unnamed padding in the header
-        crt_NiFree((char*)(this->boundingVolume.data));
-        (*(void**)this) = NiBoundingVolume_vftable;
-        return (void**)NiBoundingVolume_vftable;
-    } catch (...) {
-        throw;
-    }
+    (*(void**)this) = NiUnionBV_vftable;
+    this->RemoveAllBoundingVolumes();
+    ((void**)this)[1] = NiTArray_NiBoundingVolume_Ptr_NiTMallocInterface_NiBoundingVolume_Ptr_vftable;  // +8 is unnamed padding in the header
+    crt_NiFree((char*)(this->boundingVolume.data));
+    (*(void**)this) = NiBoundingVolume_vftable;
+    return (void**)NiBoundingVolume_vftable;
 }
 
 // sub_140f3d7b0  name: NiUnionBV::RemoveAllBoundingVolumes  // src: FO4_PDB (NiUnionBV::RemoveAllBoundingVolumes, Diaphora partial match (Same nodes, edges, loops and strongly connected components, ratio 0.885), agrees with candidate rank 1)

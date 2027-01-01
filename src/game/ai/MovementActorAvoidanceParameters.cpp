@@ -76,15 +76,11 @@ void MovementActorAvoidanceParameters::Destruct_141244d20() {
     char* record = (char*)&request->entries;  // src: GUESS (medium)
     if (request->capacity >= 0)  // sign of first dword selects inline vs. pointed-to record
         record = (char*)request->entries;
-    try {
-        if (record) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(request);
-            request->count = 0;
-        }
-        ((void (*)())BSTArrayBase_dtor_e0ca0)();
-    } catch (...) {
-        throw;
+    if (record) {
+        BSTSmallArrayHeapAllocatorCore_Deallocate(request);
+        request->count = 0;
     }
+    ((void (*)())BSTArrayBase_dtor_e0ca0)();
 }
 
 // sub_141244e70  name: MovementActorAvoidanceParameters::ShouldAvoidActor  // src: LE_MAP (?ShouldAvoidActor@MovementActorAvoidanceParameters@@QBE_NIABVMovementAvoidancePriority@@I0@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)

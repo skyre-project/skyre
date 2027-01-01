@@ -17,22 +17,17 @@ extern "C" void BSTScatterTable_Insert_a6be0(char* p, unsigned* id, void** pv, c
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" int sub_1400f5970(void* singletonSrc /* src: GUESS (medium) */)
-{
-    try {
-        unsigned savedID = MovementMessagePathFailed_GetClassType_icrc;
-        if (!savedID) {
-            BSCRC32_GenerateCRC_e2240(&MovementMessagePathFailed_GetClassType_icrc, str_MovementMessagePathFailed, 0);
-            savedID = MovementMessagePathFailed_GetClassType_icrc;
-        }
-        unsigned typeID = savedID;
-        DAT_1433511d8 = (void*)AutoRegisterFactory_BSTDerivedCreator_MovementMessagePathFailed_MovementMessage_BSTSmartPointerPathingFactoryM;
-        void* factory = &DAT_1433511d8;
-        char inserted;
-        BSTScatterTable_Insert_a6be0((char*)BSTSingletonImplicit_QInstance_a6e20(singletonSrc) + 8, &typeID, &factory, &inserted);
-        DAT_1433511d8 = (void*)AutoRegisterPathing_MovementMessagePathFailed_BSTSmartPointerPathingFactoryManager_MovementMessage_64_vftable;
-        return crt_atexit(sub_1417b79b0);
-    } catch (...) {
-        throw;
+extern "C" int sub_1400f5970(void* singletonSrc /* src: GUESS (medium) */) throw(...) {
+    unsigned savedID = MovementMessagePathFailed_GetClassType_icrc;
+    if (!savedID) {
+        BSCRC32_GenerateCRC_e2240(&MovementMessagePathFailed_GetClassType_icrc, str_MovementMessagePathFailed, 0);
+        savedID = MovementMessagePathFailed_GetClassType_icrc;
     }
+    unsigned typeID = savedID;
+    DAT_1433511d8 = (void*)AutoRegisterFactory_BSTDerivedCreator_MovementMessagePathFailed_MovementMessage_BSTSmartPointerPathingFactoryM;
+    void* factory = &DAT_1433511d8;
+    char inserted;
+    BSTScatterTable_Insert_a6be0((char*)BSTSingletonImplicit_QInstance_a6e20(singletonSrc) + 8, &typeID, &factory, &inserted);
+    DAT_1433511d8 = (void*)AutoRegisterPathing_MovementMessagePathFailed_BSTSmartPointerPathingFactoryManager_MovementMessage_64_vftable;
+    return crt_atexit(sub_1417b79b0);
 }

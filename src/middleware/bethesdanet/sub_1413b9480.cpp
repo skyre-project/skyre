@@ -1,6 +1,6 @@
 // name: bnet::Account::DeviceAuthStatusRequest::DeviceAuthStatusRequest  // src: GUESS (confidence: medium) (constructor: sets up the base request, sets the vtable 141b06458 and stores the arguments; class from url /v1/device-auth with a token)
 // Builds the /v1/device-auth request object: sets up headers, vtables, and the token field.
-#include "types/Struct_14134dc00.h"
+#include "bnet_request_object.h"
 #include <windows.h>
 #include "global_names.h"
 
@@ -40,30 +40,30 @@ extern "C" void JsonWriter_WriteTextMember(void* self, void* a, void* b);  // 14
 extern "C" void JsonWriter_EndObject(Q* self);  // 1413010b0
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void* sub_1413b9480(Struct_14134dc00* self, Struct_1413b9480_a2* object /* src: GUESS (low) */, void** ownedSlot /* src: GUESS (medium) */) {
+extern "C" void* sub_1413b9480(bnet::JsonRequest* self, Struct_1413b9480_a2* object /* src: GUESS (low) */, void** ownedSlot /* src: GUESS (medium) */) {
     try {
         bnet_Request_ctor_d39a0(self, 4, str_v1DeviceAuth, 1, 0, 1);
-        self->unk00 = bnet_Account_DeviceAuthRequest_Base_vftable;
-        JsonWriter_ctor_ffec0(&self->jsonWriter);
-        self->callback = ownedSlot[0];
-        self->callbackDeleter = ownedSlot[1];
+        bnet::SetVtbl(self, bnet_Account_DeviceAuthRequest_Base_vftable);
+        JsonWriter_ctor_ffec0(bnet::WriterOf(self));
+        self->callback.object = ownedSlot[0];
+        self->callback.deleter = (void (*)(void*))ownedSlot[1];
         ownedSlot[0] = 0;
         ownedSlot[1] = 0;
         self->error = 0;
         bnet_Request_AddAgentHeader_b9750((char*)self);
         void* contentType = wstr_ApplicationJson;
         bnet_Request_AddHeader_49740((char*)self, wstr_Accept, &contentType);
-        self->unk00 = DAT_141b06458;
+        bnet::SetVtbl(self, DAT_141b06458);
         bnet_Request_AddStandardHeaders(self);
         ((void (*)(void*))sub_1413d4070)(self);
         bnet_Request_AddHeader_d4050(self, str_ApplicationJson);
         bnet_Request_AddMaskedField_d4330((long long)self, str_token);
-        JsonWriter_BeginObject((char*)&self->jsonWriter);
+        JsonWriter_BeginObject((char*)bnet::WriterOf(self));
         void* unk10 = object->bufferStart;
         if (object->bufferEnd == unk10)
             unk10 = &object->inlineBuffer;
-        JsonWriter_WriteTextMember(&self->jsonWriter, str_token, unk10);
-        JsonWriter_EndObject((Q*)&self->jsonWriter);
+        JsonWriter_WriteTextMember(bnet::WriterOf(self), str_token, unk10);
+        JsonWriter_EndObject((Q*)bnet::WriterOf(self));
         return self;
     } catch (...) {
         throw;

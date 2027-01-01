@@ -63,16 +63,12 @@ struct TextureSet {
 // NiRefObject-derived scalar deleting destructor (sub_14032df20)
 BSShaderTextureSet* BSShaderTextureSet::DeletingDtor(unsigned int flags /* src: GUESS (high) (bit 0 selects freeing the object) */) {
     SKD_FN(14032df20);
-    try {
-        // destroys the 9-element array of 8-byte entries at +0x10 (BSFixedString::Release each)
-        CRT_EHVectorDestructorIterator(&this->textureNames[0], 8, 9, (void (*)(void*))BSFixedString_Release);
-        *(void**)this = NiRefObject_vftable;
-        _InterlockedDecrement(&NiRefObject_ms_uiObjects);
-        if ((flags & 1) != 0)
-            operator_delete_sized(this, 0x58);
-    } catch (...) {
-        throw;
-    }
+    // destroys the 9-element array of 8-byte entries at +0x10 (BSFixedString::Release each)
+    CRT_EHVectorDestructorIterator(&this->textureNames[0], 8, 9, (void (*)(void*))BSFixedString_Release);
+    *(void**)this = NiRefObject_vftable;
+    _InterlockedDecrement(&NiRefObject_ms_uiObjects);
+    if ((flags & 1) != 0)
+        operator_delete_sized(this, 0x58);
     return this;
 }
 

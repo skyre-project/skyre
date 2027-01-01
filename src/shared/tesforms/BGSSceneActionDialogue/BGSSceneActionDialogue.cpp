@@ -1,7 +1,7 @@
 // BGSSceneActionDialogue: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSSceneActionDialogue.h
 #include "types/NiRefObject.h"
-#include "types/Struct_1402e6e50.h"
+#include "types/ExtraSayToTopicInfo.h"
 #include "types/BGSSceneActionDialogue.h"
 #include "types/BGSSceneAction.h"
 #include "types/TESFile.h"
@@ -337,9 +337,9 @@ char BGSSceneActionDialogue::EndAction(BGSScene* scene /* src: GUESS (medium) */
         if (((TESForm*)resolved)->formType == 0x3E)
             target = (char*)resolved;
         if (!target && (this->runStateFlags & 2) != 0) {
-            Struct_1402e6e50* notify = (Struct_1402e6e50*)ExtraDataList_GetExtraDataByType((char*)((Struct_1403ab8b0_resolved_2*)resolved)->extraList);  // src: GUESS (low)
+            ExtraSayToTopicInfo* notify = (ExtraSayToTopicInfo*)ExtraDataList_GetExtraDataByType((char*)((Struct_1403ab8b0_resolved_2*)resolved)->extraList);  // src: GUESS (low)
             if (notify) {
-                notify->isVoicePaused = 1;
+                (*(char*)&notify->voicePaused) = 1;
                 ((TESObjectREFR*)resolved)->UpdateSoundCallBack();  // class: GUESS (confidence: medium) (read, not recorded)
             }
         }

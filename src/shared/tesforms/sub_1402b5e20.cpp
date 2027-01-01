@@ -18,29 +18,25 @@ struct AllocFunctor {
 }
 
 // Find *key in the 8-byte-entry array at list (count +0x18, data +8); append via allocator if absent. Returns index or -1.
-extern "C" unsigned sub_1402b5e20(clib::BSScrapArray<void>* list /* src: GUESS (medium) */, u64* key /* src: GUESS (medium) */) {
-    try {
-        unsigned found = 0xFFFFFFFFu;  // src: GUESS (medium) (-1 sentinel for not found)
-        unsigned count = list->size;  // src: GUESS (medium)
-        unsigned index = 0;  // src: GUESS (medium)
-        if (count) {
-            do {
-                if (found != 0xFFFFFFFFu) break;
-                found = index;
-                if (((unsigned long long*)list->data)[index] != *key) found = 0xFFFFFFFFu;
-                index++;
-            } while (index < count);
-        }
-        if (found == 0xFFFFFFFFu) {
-            AllocFunctor f;  // src: GUESS (low)
-            f.vt = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-            f.arr = (char*)list;
-            found = BSTArrayBase_AddUninitialized(&list->size, &f, list->capacity, 8u);  // src: GUESS (low)
-            if (found != 0xFFFFFFFFu)
-                ((unsigned long long*)list->data)[found] = *key;
-        }
-        return found;  // src: GUESS (low)
-    } catch (...) {
-        throw;
+extern "C" unsigned sub_1402b5e20(clib::BSScrapArray<void>* list /* src: GUESS (medium) */, u64* key /* src: GUESS (medium) */) throw(...) {
+    unsigned found = 0xFFFFFFFFu;  // src: GUESS (medium) (-1 sentinel for not found)
+    unsigned count = list->size;  // src: GUESS (medium)
+    unsigned index = 0;  // src: GUESS (medium)
+    if (count) {
+        do {
+            if (found != 0xFFFFFFFFu) break;
+            found = index;
+            if (((unsigned long long*)list->data)[index] != *key) found = 0xFFFFFFFFu;
+            index++;
+        } while (index < count);
     }
+    if (found == 0xFFFFFFFFu) {
+        AllocFunctor f;  // src: GUESS (low)
+        f.vt = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
+        f.arr = (char*)list;
+        found = BSTArrayBase_AddUninitialized(&list->size, &f, list->capacity, 8u);  // src: GUESS (low)
+        if (found != 0xFFFFFFFFu)
+            ((unsigned long long*)list->data)[found] = *key;
+    }
+    return found;  // src: GUESS (low)
 }

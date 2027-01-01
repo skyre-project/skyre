@@ -230,23 +230,19 @@ unsigned int ObjectListItem::IsRefAtLocation(void** fallbackPtr /* src: GUESS (l
 __int64 ObjectListItem::GetAcquireType(__int64 context /* src: GUESS (low) */) {
     SKD_FN(140451080);
     __int64 result;  // src: GUESS (medium)
-    try {
-        result = (int64_t)this->object;
-        if (!result) {
-            char tempBuf;  // src: GUESS (low)
-            unsigned* handle = (unsigned*)this->GetObjectA((void*)&tempBuf, (void*)context);  // src: GUESS (medium)
-            Struct_140451080_refObj* refObj = 0;  // src: GUESS (low)
-            BSPointerHandleManagerInterface_GetSmartPointer_7ed00(handle, (char**)&refObj);
-            if (refObj) {
-                result = refObj->baseObject;
-                char* refHolder = (char*)&refObj->handleRefObject;  // src: GUESS (low)
-                // Release the temp ref; the object is freed when the count drops to zero.
-                if ((_InterlockedDecrement((volatile long*)&refObj->refCount) & 0x3FF) == 0)
-                    ((NiRefObject*)refHolder)->DeleteThis();
-            }
+    result = (int64_t)this->object;
+    if (!result) {
+        char tempBuf;  // src: GUESS (low)
+        unsigned* handle = (unsigned*)this->GetObjectA((void*)&tempBuf, (void*)context);  // src: GUESS (medium)
+        Struct_140451080_refObj* refObj = 0;  // src: GUESS (low)
+        BSPointerHandleManagerInterface_GetSmartPointer_7ed00(handle, (char**)&refObj);
+        if (refObj) {
+            result = refObj->baseObject;
+            char* refHolder = (char*)&refObj->handleRefObject;  // src: GUESS (low)
+            // Release the temp ref; the object is freed when the count drops to zero.
+            if ((_InterlockedDecrement((volatile long*)&refObj->refCount) & 0x3FF) == 0)
+                ((NiRefObject*)refHolder)->DeleteThis();
         }
-    } catch (...) {
-        throw;
     }
     return result;
 }

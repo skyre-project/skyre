@@ -45,63 +45,58 @@ static inline unsigned cmp(const Str* a, const Str* b)
     return (unsigned)r >> 31;
 }
 
-extern "C" IterBool* sub_1401133a0(Opaque_1401133a0_a1* treeRoot /* src: GUESS (medium) */, IterBool* out, Opaque_1401133a0_unusedArg*, Str* key, Node* nn)
-{
-    try {
-        Node* head = g_pNode_2;
-        Node* y = head;
-        Node* x = head->parent;
-        bool addleft = true;
-        while (x->isnil == 0) {
-            y = x;
-            addleft = cmp(key, &y->key);
-            x = addleft ? y->left : y->right;
-        }
-        Node* where = y;
-        if (addleft) {
-            if (y == g_pNode_2->left) {
-                Node* tmp;
-                Node* r = *std_Tree_Insert_at_130d0(treeRoot, &tmp, 1, y, 0, nn);
-                out->it = r;
-                out->ok = 1;
-                return out;
-            }
-            // --where
-            if (y->isnil == 0) {
-                Node* l = y->left;
-                if (l->isnil == 0) {
-                    where = l;
-                    Node* r = l->right;
-                    while (r->isnil == 0) {
-                        where = r;
-                        r = r->right;
-                    }
-                } else {
-                    Node* p = y->parent;
-                    Node* c = y;
-                    while (p->isnil == 0 && c == p->left) {
-                        c = p;
-                        p = p->parent;
-                    }
-                    if (c->isnil == 0) where = p;
-                    else where = c;
-                }
-            } else {
-                where = y->right;
-            }
-        }
-        if (cmp(&where->key, key)) {
+extern "C" IterBool* sub_1401133a0(Opaque_1401133a0_a1* treeRoot /* src: GUESS (medium) */, IterBool* out, Opaque_1401133a0_unusedArg*, Str* key, Node* nn) throw(...) {
+    Node* head = g_pNode_2;
+    Node* y = head;
+    Node* x = head->parent;
+    bool addleft = true;
+    while (x->isnil == 0) {
+        y = x;
+        addleft = cmp(key, &y->key);
+        x = addleft ? y->left : y->right;
+    }
+    Node* where = y;
+    if (addleft) {
+        if (y == g_pNode_2->left) {
             Node* tmp;
-            Node* r = *std_Tree_Insert_at_130d0(treeRoot, &tmp, addleft, y, 0, nn);
+            Node* r = *std_Tree_Insert_at_130d0(treeRoot, &tmp, 1, y, 0, nn);
             out->it = r;
             out->ok = 1;
             return out;
         }
-        std_string_Tidy_12f30(0, nn);
-        out->it = where;
-        out->ok = 0;
-        return out;
-    } catch (...) {
-        throw;
+        // --where
+        if (y->isnil == 0) {
+            Node* l = y->left;
+            if (l->isnil == 0) {
+                where = l;
+                Node* r = l->right;
+                while (r->isnil == 0) {
+                    where = r;
+                    r = r->right;
+                }
+            } else {
+                Node* p = y->parent;
+                Node* c = y;
+                while (p->isnil == 0 && c == p->left) {
+                    c = p;
+                    p = p->parent;
+                }
+                if (c->isnil == 0) where = p;
+                else where = c;
+            }
+        } else {
+            where = y->right;
+        }
     }
+    if (cmp(&where->key, key)) {
+        Node* tmp;
+        Node* r = *std_Tree_Insert_at_130d0(treeRoot, &tmp, addleft, y, 0, nn);
+        out->it = r;
+        out->ok = 1;
+        return out;
+    }
+    std_string_Tidy_12f30(0, nn);
+    out->it = where;
+    out->ok = 0;
+    return out;
 }

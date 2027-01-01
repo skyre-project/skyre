@@ -1937,13 +1937,9 @@ void MagicCaster::FindExplosionTargets(void* buffer__p, void* target /* src: GUE
             radius *= (fMagicUnitsPerFoot);
         }
         Actor* owner = this->GetCasterAsActor();  // src: GUESS (low)
-        try {
-            // filter lives on the stack for the duration of the query call
-            ActorTargetCheck check(target, owner, flag);  // src: GUESS (medium)
-            ProcessLists_GetActorsWithinRangeOfPointFilter_87d30(ProcessLists_pInstance, target, radius, (char*)buffer, &check, 0);
-        } catch (...) {
-            throw;
-        }
+        // filter lives on the stack for the duration of the query call
+        ActorTargetCheck check(target, owner, flag);  // src: GUESS (medium)
+        ProcessLists_GetActorsWithinRangeOfPointFilter_87d30(ProcessLists_pInstance, target, radius, (char*)buffer, &check, 0);
     }
 }
 

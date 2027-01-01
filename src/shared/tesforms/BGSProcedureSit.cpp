@@ -1,6 +1,7 @@
 // BGSProcedureSit: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedureSit.h
 #include "types/ProcedureFactory.h"
+#include "types/BGSPackageDataList.h"
 #include "types/NiRefObject.h"
 #include "types/IBSTCreator.h"
 #include "types/TESObjectCELL.h"
@@ -100,7 +101,6 @@ extern "C" u64 BSTScatterTable_Lookup_5d070(char* self, u64* keyPtr);  // 14045d
 extern "C" char DAT_1431ec960[];
 extern "C" unsigned char TESObjectREFR_IsFurniture_ffa40(char* a);  // 1402ffa40
 extern "C" unsigned char TESObjectREFR_IsFurniture_ffa60(char* a);  // 1402ffa60
-struct Struct_14044bcd0;
 extern "C" unsigned* AIProcess_GetOccupiedFurniture(AIProcess* self, unsigned* out);  // 140725300
 extern "C" unsigned* TESObjectREFR_GetMarkerUser(char* self, unsigned* out, unsigned a, unsigned char flag);  // 1402ff140
 extern "C" unsigned TESObjectREFR_GetFirstFreeMarkerIndex(char* self, char* targetRef, char p3);  // 1402ff700
@@ -117,7 +117,7 @@ inline void ReleaseRef(char* p) {
     if (((old - 1) & 0x3ff) == 0) ((NiRefObject*)rc)->DeleteThis();
 }
 }
-extern "C" long long BGSProcedureBase_ParameterArray_GetParam(char* self, unsigned index, Struct_14044bcd0* ctx);  // 14045c380
+extern "C" long long BGSProcedureBase_ParameterArray_GetParam(char* self, unsigned index, BGSPackageDataList* ctx);  // 14045c380
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
 extern "C" void BGSVisitProceduresInitActorLocation_SetInitialTarget(char* a, char* b);  // 1404964f0
@@ -284,7 +284,7 @@ void BGSProcedureSit::InitExecState(Struct_140485e10* arContext /* name src: FO4
     SKD_FN(140485e10);
     Struct_140485a50_st* slot = (Struct_140485a50_st*)arContext->execState;  // src: GUESS (medium) (second element of the pair, holds a link at +8)
     if (!slot->furnitureTarget) {
-        char* found = (char*)BGSProcedureBase_ParameterArray_GetParam((char*)&this->parameters, 0, (Struct_14044bcd0*)((Struct_140485e10_unk00*)arContext->unk00)->packageData);  // src: GUESS (medium) (lookup result, offset back by 8 when stored)
+        char* found = (char*)BGSProcedureBase_ParameterArray_GetParam((char*)&this->parameters, 0, (BGSPackageDataList*)((Struct_140485e10_unk00*)arContext->unk00)->packageData);  // src: GUESS (medium) (lookup result, offset back by 8 when stored)
         if (found) {
             slot->isAlternateMode = 0;
             slot->furnitureTarget = found - 8;
@@ -316,7 +316,7 @@ char BGSProcedureSit::InitActorLocation(void** ownerPair /* src: GUESS (low) */,
     status = (long long)((TESObjectREFR*)(*(long long*)(*ownerPair)))->GetCurrent3D();
     if (!status) {
         // Resolve the furniture entry from the marker list; bail if none.
-        status = BGSProcedureBase_ParameterArray_GetParam((char*)&this->parameters, 0, (Struct_14044bcd0*)(((long long*)(*ownerPair)))[2]);
+        status = BGSProcedureBase_ParameterArray_GetParam((char*)&this->parameters, 0, (BGSPackageDataList*)(((long long*)(*ownerPair)))[2]);
         if (status) {
             furnitureEntry = (char*)(status - 8);
             if (status != 8) {
@@ -370,7 +370,7 @@ __int64 BGSProcedureSit::Process(__int64* arContext /* name src: FO4_PDB */) {
     BGSProcedureSitSleepExecState* cursor = (BGSProcedureSitSleepExecState*)((BGSProcessContext*)arContext)->execState;  // src: GUESS (medium) (record pointer taken from ctx[1])
     __int64 lookup;  // src: GUESS (low)
     if (!cursor->furniture) {
-        lookup = BGSProcedureBase_ParameterArray_GetParam((char*)&this->parameters, 0, (Struct_14044bcd0*)((Struct_140486000_arContext*)arContext[0])->packageData);
+        lookup = BGSProcedureBase_ParameterArray_GetParam((char*)&this->parameters, 0, (BGSPackageDataList*)((Struct_140486000_arContext*)arContext[0])->packageData);
         if (lookup)
             lookup -= 8;
         *(long long*)&cursor->furniture = lookup;

@@ -98,9 +98,9 @@ struct BSNodeReferences : public NiObject {
     SKD_METHOD unsigned LoadBinary_141000380(NiStream* target /* src: GUESS (low) (forwarded to sub_140ee51a0) */); // sub_141000380
     SKD_METHOD __int64 LinkObject_1410003b0(NiStream* stream /* src: GUESS (medium) */); // sub_1410003b0
     SKD_METHOD void ProcessNodeReferences(NiStream* ctx /* src: FO4_PDB */ /* src: GUESS (low) */); // sub_141000450
-    static SKD_METHOD BSNodeReferences* CreateObject(); // sub_141000510
+    static __declspec(noinline) BSNodeReferences* CreateObject(); // sub_141000510
     SKD_METHOD char AddParentRef(BSStream* arStream /* name src: FO4_PDB */, NiObject* apObject /* name src: FO4_PDB */); // sub_1410005b0
-    static SKD_METHOD BSNodeReferences* Create();       // sub_141000730
+    static __declspec(noinline) BSNodeReferences* Create();       // sub_141000730
 };
 
 static_assert(sizeof(BSNodeReferences) == 0x28, "BSNodeReferences layout");

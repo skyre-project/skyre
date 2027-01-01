@@ -108,15 +108,15 @@ struct MovementPathManagerArbiter : public MovementArbiter, public IMovementSetG
     SKD_METHOD void CompletePath();                     // sub_1411d4f60
     SKD_METHOD MovementPathManagerArbiter* DeletingDtor(unsigned int flags /* src: GUESS (medium) bit 0 selects delete */);       // sub_1411d5b20
     SKD_METHOD void UpdateProcessingPath(Opaque_1411d4650_arg* context /* src: GUESS (low) */); // sub_1411d4880
-    SKD_METHOD void SetStaticPathState(unsigned char key /* src: GUESS (low) */); // sub_1411d4e50
+    __declspec(noinline) void SetStaticPathState(unsigned char key /* src: GUESS (low) */); // sub_1411d4e50
     SKD_METHOD void ClearPath(char flag /* src: GUESS (medium) */);           // sub_1411d50c0
-    SKD_METHOD void Destruct();                         // sub_1411d56f0
+    __declspec(noinline) void Destruct();                         // sub_1411d56f0
     SKD_METHOD void ProcessAgentResult(int action /* src: GUESS (medium) */, bool* handled /* src: GUESS (medium) */);     // sub_1411d4c30
     SKD_METHOD void Update_1411d4650(Opaque_1411d4650_arg* arg /* src: GUESS (medium) */); // sub_1411d4650
     SKD_METHOD long long SetCurrentPath(volatile long** pathRef /* src: GUESS (medium) */);    // sub_1411d4a80
     SKD_METHOD uint32_t GetRequestState_1411d42a0(const unsigned long long* requestHandle /* src: GUESS (medium) */); // sub_1411d42a0
     SKD_METHOD void UpdateBuildingPath();               // sub_1411d47c0
-    static SKD_METHOD void* GetStaticName();            // sub_1411d34e0
+    static __declspec(noinline) void* GetStaticName();            // sub_1411d34e0
     SKD_METHOD char* Construct_1411d5690();             // sub_1411d5690
 };
 

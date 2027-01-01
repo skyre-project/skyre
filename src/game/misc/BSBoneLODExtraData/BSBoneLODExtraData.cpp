@@ -172,17 +172,6 @@ struct Struct_140fff310_dstArr {
 };
 static_assert(sizeof(Struct_140fff310_dstArr) == 0x18, "Struct_140fff310_dstArr layout");
 }
-namespace {
-// Struct_140fff310_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140fff310_self {
-    unsigned char _pad_0[0x18];
-    Struct_140fff310_unk18_el* entries;  // 18  src: GUESS (medium)
-    unsigned char _pad_20[0x8];
-    unsigned int entryCount;  // 28  src: GUESS (medium)
-    unsigned char _pad_2C[0x4];
-};
-static_assert(sizeof(Struct_140fff310_self) == 0x30, "Struct_140fff310_self layout");
-}
 extern "C" void NiExtraData_CopyMembers(NiExtraData* src, NiExtraData* dst, NiCloningProcess* aw3);  // 140ef9840
 extern "C" char vtbl_1417e1408[];
 extern "C" char vtbl_1417e16e8[];
@@ -420,13 +409,13 @@ BSBoneLODExtraData* BSBoneLODExtraData::Create() {
 // sub_140fff310: sorted-array copy/merge of (uint32, BSFixedString) pairs
 void BSBoneLODExtraData::MergeSortedKeyStringPairs(NiExtraData* dstSet /* src: GUESS (medium) */, NiCloningProcess* extra /* src: GUESS (low) */) {
     SKD_FN(140fff310);
-    Struct_140fff310_self* self /* src: GUESS (medium) */ = (Struct_140fff310_self*)this;
+    BSBoneLODExtraData* self /* src: GUESS (medium) */ = (BSBoneLODExtraData*)this;
     NiExtraData_CopyMembers((NiExtraData*)self, dstSet, extra);
     unsigned int i = 0;  // src: GUESS (medium) loop index over source entries
-    if (self->entryCount > 0) {
+    if ((*(unsigned int*)&self->boneLODA.size) > 0) {
         Struct_140fff310_dstArr* dstArr = (Struct_140fff310_dstArr*)((Struct_140fff310_dstSet*)dstSet)->entries;  // src: GUESS (medium) destination array field
         do {
-            Entry* src = (Entry*)(self->entries)[i].unk00;  // src: GUESS (medium)
+            Entry* src = (Entry*)((*(Struct_140fff310_unk18_el**)&self->boneLODA.data))[i].unk00;  // src: GUESS (medium)
             Entry tmp1(*src);  // src: GUESS (low) copy of source entry
             Entry tmp2(tmp1);  // src: GUESS (low) copy used for insertion
 
@@ -479,6 +468,6 @@ void BSBoneLODExtraData::MergeSortedKeyStringPairs(NiExtraData* dstSet /* src: G
         }
         next_iter:
             ++i;
-        } while (i < self->entryCount);
+        } while (i < (*(unsigned int*)&self->boneLODA.size));
     }
 }

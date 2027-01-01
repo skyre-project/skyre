@@ -1,6 +1,7 @@
 // CombatPathingDebugData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatPathingDebugData.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with CombatPathingDebugData.cpp.
+#include "static_name_hash.h"
 #include "types/BSNavmeshInfoMap.h"
 #include "polymorphic_object.h"
 #include "types/BGSLoadGameBuffer.h"
@@ -186,9 +187,6 @@ extern "C" int DAT_143255918;
 extern "C" int DAT_143255914;
 extern "C" unsigned DAT_14369a278;
 extern "C" char DAT_1419690f0[];
-extern "C" unsigned int BSCRC32_Hash(const char* s);
-extern "C" void crt_Init_thread_footer(void* guard);
-extern "C" void crt_Init_thread_header(void* guard);
 
 // sub_1408e61a0  name: CombatPathingDebugData::LoadGame  // src: COMMONLIB (slot 0x4 of CombatObject: virtual void LoadGame(BGSLoadGameBuffer* a_buf); class CombatPathingDebugData by the exe's RTTI, vtbl_1419690c8+0x20)
 // locals: src: GUESS (confidence: medium) (named from their use)
@@ -508,21 +506,8 @@ void CombatPathingDebugData::SaveGame(BGSSaveGameBuffer* buf) {
 }
 
 // sub_1408e7ac0  name: CombatPathingDebugData::GetObjectType  // src: LE_MAP (?GetObjectType@CombatPathingDebugData@@UBEIXZ, LE matcher vtable pair, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 2)
-// sub_1408e7ac0: function-local static (TLS-slot fast path) caching sub_140854f50("CombatPathingDebugData").
 unsigned CombatPathingDebugData::GetObjectType_1408e7ac0() {
     SKD_FN(1408e7ac0);
-    // Fast path: the per-thread TLS block already reached this slot's init level, so return the cached value.
-    if (CombatPathingDebugData_GetObjectType_e7ac0_guard <= *(int*)(*((char**)__readgsqword(0x58) + g_tls_index) + 0x2a08))
-        return CombatPathingDebugData_GetObjectType_e7ac0_static_int;
-    try {
-        // Slow path: take the init guard, then initialise the cached value once.
-        crt_Init_thread_header(&CombatPathingDebugData_GetObjectType_e7ac0_guard);
-        if (CombatPathingDebugData_GetObjectType_e7ac0_guard != -1)
-            return CombatPathingDebugData_GetObjectType_e7ac0_static_int;
-        CombatPathingDebugData_GetObjectType_e7ac0_static_int = BSCRC32_Hash(str_CombatPathingDebugData);
-        crt_Init_thread_footer(&CombatPathingDebugData_GetObjectType_e7ac0_guard);
-    } catch (...) {
-        throw;
-    }
-    return CombatPathingDebugData_GetObjectType_e7ac0_static_int;
+    static const unsigned type = BSCRC32_Hash("CombatPathingDebugData");
+    return type;
 }

@@ -9,7 +9,7 @@ struct Setting;
 extern "C" char DAT_1417e0360[];
 extern "C" void* DAT_1420acb88;
 
-extern "C" void sub_14177f600(void) {
+extern "C" void sub_14177f600(void) throw(...) {
   try {
     sFootstepsVolume_Setting = SettingT_GameSettingCollection_vftable;
     Opaque_14177f600_v* v = (Opaque_14177f600_v*)(GameSettingCollection_GetSingleton());

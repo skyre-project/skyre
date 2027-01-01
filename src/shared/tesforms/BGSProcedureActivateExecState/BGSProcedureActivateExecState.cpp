@@ -34,7 +34,7 @@
 #include "types/Actor.h"
 #include "types/AIProcess.h"
 #include "types/TESObjectCELL.h"
-#include "types/Struct_14045c070.h"
+#include "types/BGSProcessContext.h"
 #include "global_names.h"  // global names
 #include "types/IProcedureTreeExecState.h"
 
@@ -1378,7 +1378,7 @@ BGSProcedureActivateExecState* BGSProcedureActivateExecState::DeletingDtor(unsig
 // sub_1404612e0  name: BGSProcedureActivateExecState::SetLocationFromTarget  // src: FO4_PDB (order: between 14045f6c0 and 1404617b0; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 457, here 610)
 // sub_1404612e0: find the first valid referenced form for the 16-byte key in **a2 by iterating the provider at a1+8 (vfuncs
 // +0x20/+0x40/+0x48), then (re)create the visual at a1+0x18 from the resolved object's timing window; TLS alloc tag 0x73.
-void BGSProcedureActivateExecState::SetLocationFromTarget(Struct_14045c070* keyRef /* src: GUESS (medium) */) {
+void BGSProcedureActivateExecState::SetLocationFromTarget(BGSProcessContext* keyRef /* src: GUESS (medium) */) {
     SKD_FN(1404612e0);
     AutoMemContext tag(MC_AI_PROCESS);
     long long lookupKey[3];  // src: GUESS (medium)

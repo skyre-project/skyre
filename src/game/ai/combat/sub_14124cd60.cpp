@@ -8,7 +8,7 @@
 #include "types/Struct_140cdca30.h"
 #include "types/Struct_14124cc60.h"
 #include "types/BSNavmesh.h"
-#include "types/Struct_14124b080.h"
+#include "types/BSNavmeshObstacleCutter.h"
 #include "types/_nested.h"
 #include <intrin.h>
 
@@ -57,7 +57,7 @@ static_assert(sizeof(Struct_14124cd60_tri) == 0x10, "Struct_14124cd60_tri layout
 extern "C" bool BSTArrayHeapAllocator_Reallocate(void** arr, unsigned want, unsigned front, unsigned gap, unsigned tail, unsigned elemSz);  // 140ce0d50
 extern "C" bool BSTArrayHeapAllocator_Allocate(void** arr, unsigned want, int elemSize);  // 140ce0cd0
 
-extern "C" void sub_14124cd60(Struct_14124b080* self /* src: GUESS (medium) */, Struct_140cdca30* out /* src: GUESS (medium) */) {
+extern "C" void sub_14124cd60(BSNavmeshObstacleCutter* self /* src: GUESS (medium) */, Struct_140cdca30* out /* src: GUESS (medium) */) {
     for (unsigned i = 0; i < ((BSNavmeshObstacleUndoData*)self->undoData)->touchedTriangles.size; ++i) {  // src: GUESS (high) loop index over triangle list
         BSNavmeshObstacleUndoData* list = (BSNavmeshObstacleUndoData*)self->undoData;  // src: GUESS (medium) triangle id list
         Struct_14124cd60_tri* tri = (Struct_14124cd60_tri*)&((clib::BSNavmeshTriangle*)(((BSNavmesh*)self->navmesh)->triangles.data))[((unsigned short*)list->touchedTriangles.data)[i]];  // src: GUESS (medium) current triangle record

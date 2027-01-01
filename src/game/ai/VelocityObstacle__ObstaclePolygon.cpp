@@ -75,19 +75,15 @@ unsigned int* VelocityObstacle__ObstaclePolygon::ObstaclePolygon() {
 void VelocityObstacle__ObstaclePolygon::Destruct_141247d70() {
     SKD_FN(141247d70);
     VelocityObstacle__ObstaclePolygon* self /* src: GUESS (high) */ = this;
-    try {
-        int* recordSlot = &self->unk18;  // src: GUESS (medium) record slot at +0x18
-        char* recordData = (char*)&self->unk20;  // src: GUESS (low) fallback pointer when slot is not indexed
-        if (self->unk18 >= 0)
-            recordData = (char*)self->unk20;
-        if (recordData) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(recordSlot);
-            self->unk98 = 0;
-        }
-        BSTArrayBase_dtor_e0ca0(&self->unk98);
-    } catch (...) {
-        throw;
+    int* recordSlot = &self->unk18;  // src: GUESS (medium) record slot at +0x18
+    char* recordData = (char*)&self->unk20;  // src: GUESS (low) fallback pointer when slot is not indexed
+    if (self->unk18 >= 0)
+        recordData = (char*)self->unk20;
+    if (recordData) {
+        BSTSmallArrayHeapAllocatorCore_Deallocate(recordSlot);
+        self->unk98 = 0;
     }
+    BSTArrayBase_dtor_e0ca0(&self->unk98);
 }
 
 // sub_141247dd0  name: VelocityObstacle::ObstaclePolygon::CheckVelocity  // src: FO4_PDB (?CheckVelocity@ObstaclePolygon@VelocityObstacle@@QEBA_NAEBVNiPoint3@@0AEAM1@Z, matched within its source file (tools: small pool), confidence: medium: score 18.6, gap 18.6)

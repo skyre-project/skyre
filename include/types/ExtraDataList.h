@@ -59,8 +59,7 @@ struct CustomActorPackageData;  // classhdr: method type
 struct BGSListForm;  // classhdr: method type
 struct TESWaterForm;  // classhdr: method type
 struct BGSMessage;  // classhdr: method type
-struct Struct_1402ddd00;  // classhdr: method type
-struct Struct_140339670;  // classhdr: method type
+struct REFR_LIGHT;
 struct Struct_1402f3330;  // classhdr: method type
 struct LinkedRefListNode;  // classhdr: method type
 struct BGSLocation;  // classhdr: method type
@@ -79,7 +78,7 @@ struct bhkWorld;  // classhdr: method type
 struct CellGrassArray;  // classhdr: method type
 struct SkyrimVM__EventRelayFunctor;  // classhdr: method type
 struct Struct_1401806a0;  // classhdr: method type
-struct Struct_1402e6e50;  // classhdr: method type
+struct ExtraSayToTopicInfo;
 struct ExtraMissingLinkedRefIDs;  // classhdr: method type
 struct ExtraDataList {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
@@ -111,7 +110,7 @@ struct ExtraDataList {
     SKD_METHOD void GetAttachRef(void* outRef__p);         // sub_140165bb0
     __declspec(noinline) bool RestoreSavedAnimation(TESObjectREFR* out /* src: GUESS (low) */); // sub_14016fec0
     SKD_METHOD void SetCount(unsigned short v /* src: GUESS (medium) */); // sub_140160760
-    SKD_METHOD BaseExtraList* Construct();              // sub_140157420
+    __declspec(noinline) BaseExtraList* Construct();              // sub_140157420
     SKD_METHOD bool IsWorn(char checkBoth /* src: GUESS (medium) */, char wantBit7 /* src: GUESS (medium) */); // sub_140164630
     SKD_METHOD bool HasLeveledCreatureExtra();          // sub_140169600
     SKD_METHOD void SetLeveledCreature(TESNPC* valueA /* src: GUESS (medium) */, TESNPC* valueB /* src: GUESS (medium) */); // sub_1401696d0
@@ -274,7 +273,7 @@ struct ExtraDataList {
     SKD_METHOD void FinishLoadGame(char* apLoadGameBuffer /* name src: FO4_PDB */); // sub_140179260
     SKD_METHOD bool GetTransCellCount();                // sub_1401639a0
     SKD_METHOD void* GetFriendHitCount();               // sub_140163df0
-    SKD_METHOD Struct_1402ddd00* GetLight();            // sub_140164450
+    SKD_METHOD REFR_LIGHT* GetLight();            // sub_140164450
     SKD_METHOD void* GetTeleport();                     // sub_1401644b0
     SKD_METHOD unsigned char GetGhost();                // sub_140164790
     SKD_METHOD unsigned int GetCount();                 // sub_1401648f0
@@ -283,7 +282,7 @@ struct ExtraDataList {
     SKD_METHOD void GetCreatureAwakeSound(void* outTuple__p); // sub_140164a90
     SKD_METHOD void GetWeaponAttackSound(unsigned* out /* src: GUESS (medium) */); // sub_140164b80
     SKD_METHOD TrespassPackage* GetTrespassPackage();   // sub_140164d50
-    SKD_METHOD Struct_140339670* GetPlayerCrimeList();  // sub_140164df0
+    SKD_METHOD clib::BSSimpleList<void*>* GetPlayerCrimeList();  // sub_140164df0
     SKD_METHOD bool IsInRunOnceDayPackageList(TESPackage* key /* src: GUESS (medium) */); // sub_140165460
     SKD_METHOD unsigned* GetEnableStateParent(unsigned* out /* src: GUESS (medium) */); // sub_140165560
     SKD_METHOD long long GetItemDropper();              // sub_1401660c0
@@ -328,8 +327,8 @@ struct ExtraDataList {
     SKD_METHOD unsigned* GetAshPileRef(unsigned* out /* src: GUESS (high) */); // sub_1401672a0
     SKD_METHOD bool GetAction(unsigned mask /* src: GUESS (medium) */); // sub_140170940
     SKD_METHOD float GetObjectHealth();                 // sub_140170dc0
-    SKD_METHOD TESObjectREFR* GetLinkedRef(BGSKeyword* key /* src: GUESS (low) */); // sub_140167450
-    SKD_METHOD void* GetActivateData(TESForm* form /* src: GUESS (high) */); // sub_1401680a0
+    __declspec(noinline) TESObjectREFR* GetLinkedRef(BGSKeyword* key /* src: GUESS (low) */); // sub_140167450
+    __declspec(noinline) void* GetActivateData(TESForm* form /* src: GUESS (high) */); // sub_1401680a0
     SKD_METHOD void SetOpenCloseActivateRef(unsigned* handle /* src: GUESS (low) */); // sub_140169170
     SKD_METHOD BGSLocation* GetEditorLocation();        // sub_14016a340
     SKD_METHOD unsigned long long GetPortal();          // sub_14016abc0
@@ -380,7 +379,7 @@ struct ExtraDataList {
     SKD_METHOD void Load(TESFile* file, TESForm* ctx);  // sub_14015b040
     SKD_METHOD long long SetScale(float scale /* src: GUESS (medium) */); // sub_140160c70
     SKD_METHOD unsigned int* GetHeadTrackTargetExtra(unsigned int* out /* src: GUESS (high) */); // sub_140163fd0
-    SKD_METHOD void RemoveOriginalReferenceExtra();     // sub_140164230
+    __declspec(noinline) void RemoveOriginalReferenceExtra();     // sub_140164230
     SKD_METHOD long long GetCreatureMovementSound(void* outValue__p); // sub_140164ae0
     SKD_METHOD char* GetPackageStartLocation();         // sub_140164c50
     SKD_METHOD TESObjectCELL* GetPersistentCell();      // sub_140164e50
@@ -427,10 +426,10 @@ struct ExtraDataList {
     SKD_METHOD void RefreshExtraDataOfType();           // sub_14016fd20
     SKD_METHOD void* GetSavedAnimation();               // sub_14016fe90
     SKD_METHOD long long GetKeyedExtraEntry(TESObjectREFR* key /* src: GUESS (low) */); // sub_1401705e0
-    SKD_METHOD void RemoveDismembermentExtra();         // sub_140171380
+    __declspec(noinline) void RemoveDismembermentExtra();         // sub_140171380
     SKD_METHOD void SetType96Byte(bool set /* src: GUESS (high) */, char value /* src: GUESS (medium) */); // sub_1401602c0
     SKD_METHOD void MoveExtraTypes(BaseExtraList* src /* src: GUESS (high) */, bool removeFromSrc /* src: GUESS (high) */); // sub_14015a2f0
-    SKD_METHOD Struct_1402e6e50* GetExtraDataByType();  // sub_1401692e0
+    SKD_METHOD ExtraSayToTopicInfo* GetExtraDataByType();  // sub_1401692e0
     SKD_METHOD void SetExtraFlags(unsigned flags /* src: GUESS (medium) */); // sub_140170a50
     SKD_METHOD void SetUniqueID(short word /* src: GUESS (medium) */, int identifier /* src: GUESS (medium) */); // sub_140171ee0
     SKD_METHOD ExtraMissingLinkedRefIDs* GetOrCreateExtraMissingLinkedRefIDs(); // sub_1401670e0

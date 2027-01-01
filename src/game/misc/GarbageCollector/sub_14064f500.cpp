@@ -41,7 +41,7 @@ struct AllocFunctor {
 };
 }
 
-extern "C" unsigned sub_14064f500(Struct_14064f500_self* self) {
+extern "C" unsigned sub_14064f500(Struct_14064f500_self* self) throw(...) {
     if (self->bipedAnimCount == 0) return 0;
     unsigned last = self->bipedAnimCount - 1;  // src: GUESS (medium) (index of the last element)
     PtrArray* arr = (PtrArray*)&self->bipedAnims;  // src: GUESS (medium) (embedded BSTArray at +0x68)
@@ -57,14 +57,10 @@ extern "C" unsigned sub_14064f500(Struct_14064f500_self* self) {
     --arr->size;
     if (self->bipedAnimCount == 0) {
         // array became empty: shrink its storage
-        try {
-            AllocFunctor f;  // src: GUESS (high) (allocator functor passed to the shrink call)
-            f.vtbl = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-            f.array = arr;
-            BSTArrayBase_SetAllocSize(&arr->size, &f, arr->capacity, 0x32, 8);
-        } catch (...) {
-            throw;
-        }
+        AllocFunctor f;  // src: GUESS (high) (allocator functor passed to the shrink call)
+        f.vtbl = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+        f.array = arr;
+        BSTArrayBase_SetAllocSize(&arr->size, &f, arr->capacity, 0x32, 8);
     }
     return 1;
 }

@@ -10,19 +10,15 @@ struct CopyState {
 };
 }
 
-extern "C" char* sub_14011fb30(const char* first, const char* last, char* dest, char* extra) {
+extern "C" char* sub_14011fb30(const char* first, const char* last, char* dest, char* extra) throw(...) {
     CopyState st;
     st.a = dest;
     st.b = dest;
     st.c = extra;
-    try {
-        for (const char* i = first; i != last; i += 0xF8) {
-            sub_14011e180(dest, i);
-            dest += 0xF8;
-            st.b = dest;
-        }
-    } catch (...) {
-        throw;
+    for (const char* i = first; i != last; i += 0xF8) {
+        sub_14011e180(dest, i);
+        dest += 0xF8;
+        st.b = dest;
     }
     return dest;
 }

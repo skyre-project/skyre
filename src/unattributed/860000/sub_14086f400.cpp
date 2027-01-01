@@ -23,19 +23,15 @@ struct AllocFunctor {
 };
 }
 
-extern "C" bool sub_14086f400(clib::BSTArray<void>* self, unsigned index /* src: GUESS (medium) */, Struct_14086f400_val* val /* src: GUESS (medium) */) {
-    try {
-        AllocFunctor functor;  // src: GUESS (medium) allocator callback passed to reserve
-        functor.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        functor.self = self;
-        bool reserved = BSTArrayBase_InsertUninitialized(&self->size, &functor, self->data,  // src: GUESS (medium) reserve succeeded
-                                                         self->capacity, index, 8);
-        if (reserved) {
-            // store value into array slot after a successful reserve
-            ((void**)self->data)[(size_t)index] = val->unk00;
-        }
-        return reserved;  // src: GUESS (low)
-    } catch (...) {
-        throw;
+extern "C" bool sub_14086f400(clib::BSTArray<void>* self, unsigned index /* src: GUESS (medium) */, Struct_14086f400_val* val /* src: GUESS (medium) */) throw(...) {
+    AllocFunctor functor;  // src: GUESS (medium) allocator callback passed to reserve
+    functor.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+    functor.self = self;
+    bool reserved = BSTArrayBase_InsertUninitialized(&self->size, &functor, self->data,  // src: GUESS (medium) reserve succeeded
+                                                     self->capacity, index, 8);
+    if (reserved) {
+        // store value into array slot after a successful reserve
+        ((void**)self->data)[(size_t)index] = val->unk00;
     }
+    return reserved;  // src: GUESS (low)
 }

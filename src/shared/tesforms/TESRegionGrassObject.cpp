@@ -117,24 +117,20 @@ TESRegionGrassObject* TESRegionGrassObject::Construct(unsigned* formKeys /* src:
 // sub_140254100: return a2 if set; else lazily init pool, alloc 0x18 record {vtbl, vcall+0x10, vcall+0x18}
 TESRegionGrassObject* TESRegionGrassObject::Copy(TESRegionGrassObject* existing /* src: FO4_PDB */ /* src: GUESS (medium) */) {
     SKD_FN(140254100);
-    try {
-        // Reuse the caller's record when one is supplied.
-        if (existing)
-            return existing;  // src: GUESS (low)
-        // Lazily initialise the allocator once (state 2 means ready).
-        // MemoryManager::GetThreadScrapHeap: allocate the 0x18-byte record.
-        TESRegionGrassObject* record = (TESRegionGrassObject*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium)
-        if (!record)
-            return nullptr;
-        Opaque_140254100_vf3Result* vf3Result = (Opaque_140254100_vf3Result*)((void* (*)(void*))(*(const TESRegionGrassObject_vtbl**)this)->GetParentTexture)(this);  // src: GUESS (low)
-        void* vf2Result = ((void* (*)(void*))(*(const TESRegionGrassObject_vtbl**)this)->GetObjectA)(this);  // src: GUESS (low)
-        *(void**)record = TESRegionGrassObject_vftable;
-        record->object = vf2Result;
-        *(void**)&record->parent = vf3Result;
-        return record;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    // Reuse the caller's record when one is supplied.
+    if (existing)
+        return existing;  // src: GUESS (low)
+    // Lazily initialise the allocator once (state 2 means ready).
+    // MemoryManager::GetThreadScrapHeap: allocate the 0x18-byte record.
+    TESRegionGrassObject* record = (TESRegionGrassObject*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium)
+    if (!record)
+        return nullptr;
+    Opaque_140254100_vf3Result* vf3Result = (Opaque_140254100_vf3Result*)((void* (*)(void*))(*(const TESRegionGrassObject_vtbl**)this)->GetParentTexture)(this);  // src: GUESS (low)
+    void* vf2Result = ((void* (*)(void*))(*(const TESRegionGrassObject_vtbl**)this)->GetObjectA)(this);  // src: GUESS (low)
+    *(void**)record = TESRegionGrassObject_vftable;
+    record->object = vf2Result;
+    *(void**)&record->parent = vf3Result;
+    return record;  // src: GUESS (low)
 }
 
 // sub_1402541c0  name: TESRegionGrassObject::GetGenerateChance  // src: LE_MAP (?GetGenerateChance@TESRegionGrassObject@@UAEMABVNiPoint3@@PAVTESWorldSpace@@_N@Z, matched by vtable slot 0x6 of TESRegionGrassObject)

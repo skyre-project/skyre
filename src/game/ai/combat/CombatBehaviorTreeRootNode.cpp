@@ -1,5 +1,6 @@
 // CombatBehaviorTreeRootNode: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorTreeRootNode.h
+#include "static_fixed_name.h"
 #include "types/CombatBehaviorTreeNode.h"
 #include "types/CombatBehaviorTreeRootNode.h"
 #include <windows.h>
@@ -33,10 +34,7 @@ extern "C" char DAT_143254c80[];
 extern "C" int DAT_143254c88;
 extern "C" unsigned int DAT_14369a278;
 extern "C" void dtor_1417a1e40(void);
-extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb0f90
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 namespace {
 struct InitFooter {
     int* g;
@@ -74,23 +72,10 @@ int64_t CombatBehaviorTreeRootNode::LoadGame(void* ctx /* src: GUESS (low) */) {
 }
 
 // sub_1408757a0  name: CombatBehaviorTreeRootNode::GetType  // src: LE_MAP (?GetType@CombatBehaviorTreeRootNode@@UBEABVBSFixedString@@XZ, matched by vtable slot 0x9 of CombatBehaviorTreeRootNode)
-// sub_1408757a0: thread-safe function-local static init returning &DAT_143254c80 (CombatBehaviorTreeRootNode)
 void* CombatBehaviorTreeRootNode::GetSingleton() {
     SKD_FN(1408757a0);
-    // Fast path: the guard is already at or past this thread's per-TLS epoch, so the object is ready.
-    if (CombatBehaviorTreeRootNode_GetType_guard <= *(int*)((char*)((void**)__readgsqword(0x58))[g_tls_index] + 0x2a08))
-        return CombatBehaviorTreeRootNode_GetType_static_data;
-    // Slow path: take the init lock before constructing the static.
-    crt_Init_thread_header(&CombatBehaviorTreeRootNode_GetType_guard);
-    if (CombatBehaviorTreeRootNode_GetType_guard != -1)
-        return CombatBehaviorTreeRootNode_GetType_static_data;
-    {
-        // Scope guard releases the init lock on exit; the atexit-style dtor is registered after construction.
-        InitFooter f = {&CombatBehaviorTreeRootNode_GetType_guard};
-        BSFixedString_ctor_b0f90(CombatBehaviorTreeRootNode_GetType_static_data, "CombatBehaviorTreeRootNode");
-        crt_atexit(dtor_1417a1e40);
-    }
-    return CombatBehaviorTreeRootNode_GetType_static_data;
+    static StaticFixedName name("CombatBehaviorTreeRootNode");
+    return (void*)&name;
 }
 
 // sub_140875700  name: CombatBehaviorTreeRootNode::Update  // src: LE_MAP (?Update@CombatBehaviorTreeRootNode@@UBEXPAVCombatBehaviorThread@@@Z, matched by vtable slot 0x4 of CombatBehaviorTreeRootNode)

@@ -1,4 +1,4 @@
-#include "types/Struct_140e8db10.h"
+#include "types/GTessellator.h"
 // name: GTessellator::intersectScanbeam  // src: GUESS (confidence: low) (goes over the active edges of a scan beam, finds the crossings and sorts them)
 // sub_140e91620: Scaleform tessellator scanline step (a1 = tessellator, y0 = a2, y1 = a3). Advances the active edge
 // list (+0x110/+0x118) across the band [y0,y1]: edges ending at y0 move to their next segment (+0x10 of the segment),
@@ -188,7 +188,7 @@ extern "C" long long GArrayPagedBase_allocatePage_8ee60(void* self, unsigned lon
 
 namespace {
 inline float* vpos(char* a1, unsigned v) {
-    char** pages = *(char***)&((Struct_140e8db10*)a1)->vertexPages;
+    char** pages = *(char***)&((GTessellator*)a1)->Vertices_Pages;
     return (float*)&((Struct_vpos_v_el*)(pages[v >> 10]))[(v & 0x3FF)];
 }
 
@@ -203,8 +203,8 @@ inline float segX(char* a1, char* seg, float y) {
 
 inline void trackId(char* a1, unsigned id) {
     if (id) {
-        if (id < *(unsigned*)&((Struct_140e8db10*)a1)->lowestStyle) *(unsigned*)&((Struct_140e8db10*)a1)->lowestStyle = id;
-        if (id > *(unsigned*)&((Struct_140e8db10*)a1)->highestStyle) *(unsigned*)&((Struct_140e8db10*)a1)->highestStyle = id;
+        if (id < *(unsigned*)&((GTessellator*)a1)->MinStyle) *(unsigned*)&((GTessellator*)a1)->MinStyle = id;
+        if (id > *(unsigned*)&((GTessellator*)a1)->MaxStyle) *(unsigned*)&((GTessellator*)a1)->MaxStyle = id;
     }
 }
 }  // namespace

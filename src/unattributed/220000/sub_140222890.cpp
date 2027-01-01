@@ -15,21 +15,17 @@ extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void* obj, unsigned int n, unsigned int a);  // 140ce09f0
 extern "C" char DAT_1417e16e8[];
 
-extern "C" char* sub_140222890(Struct_140222890_self* self /* src: GUESS (high) */, unsigned int n /* src: GUESS (medium) */) {
+extern "C" char* sub_140222890(Struct_140222890_self* self /* src: GUESS (high) */, unsigned int n /* src: GUESS (medium) */) throw(...) {
     struct Functor {
         void** vt;
         char* self;
     };
-    try {
-        BSTArrayHeapAllocator_ctor(self);
-        BSTArrayBase_ctor(&self->count);
-        Functor functor;  // src: GUESS (medium)
-        functor.vt = (void**)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        functor.self = (char*)self;
-        // array init with align 8 via allocator functor
-        BSTArrayBase_InitialReserve(&self->count, &functor, n, 8);
-    } catch (...) {
-        throw;
-    }
+    BSTArrayHeapAllocator_ctor(self);
+    BSTArrayBase_ctor(&self->count);
+    Functor functor;  // src: GUESS (medium)
+    functor.vt = (void**)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+    functor.self = (char*)self;
+    // array init with align 8 via allocator functor
+    BSTArrayBase_InitialReserve(&self->count, &functor, n, 8);
     return (char*)self;
 }

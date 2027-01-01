@@ -98,18 +98,14 @@ bool TESGlobal::Load(TESFile* mod) {
 // sub_140340b80: TESGlobal-style scalar deleting dtor (vptr store, member dtor at +0x20, base dtor, optional sized delete 0x38)
 TESGlobal* TESGlobal::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140340b80);
-    try {
-        // reset the vptr to TESGlobal's vtable before tearing down members
-        (*(void**)this) = TESGlobal_vftable;
-        ((void (*)(void*))TESForm_ClearData)(this);
-        FreeBlockAndNull(&this->formEditorID);
-        this->TESForm::Destruct();
-        // bit 0 requests the sized operator delete
-        if ((flags & 1) != 0)
-            operator_delete_sized(this, 0x38u);
-    } catch (...) {
-        throw;
-    }
+    // reset the vptr to TESGlobal's vtable before tearing down members
+    (*(void**)this) = TESGlobal_vftable;
+    ((void (*)(void*))TESForm_ClearData)(this);
+    FreeBlockAndNull(&this->formEditorID);
+    this->TESForm::Destruct();
+    // bit 0 requests the sized operator delete
+    if ((flags & 1) != 0)
+        operator_delete_sized(this, 0x38u);
     return this;
 }
 

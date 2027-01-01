@@ -1,11 +1,9 @@
 // name: FixedString_Refraction_Init  // src: EXE (constructs the BSFixedString at 1431e0d08 from "Refraction")
-// sub_1400240b0 -- static-initializer thunk (string-literal descriptor): run the global's init helper, then
-// register the global's atexit destructor. Template family (see tricks.md).
-extern "C" void BSFixedString_ctor_b0f90(void* obj, const void* desc);  // 140eb0f90
-extern "C" void dtor_14174e260(void);
-extern "C" char DAT_1431e0d08[];
+#include "static_object.h"
 
-extern "C" void sub_1400240b0(void) {
-  BSFixedString_ctor_b0f90(DAT_1431e0d08, "Refraction");
-  atexit(dtor_14174e260);
+extern "C" char DAT_1431e0d08[];
+extern "C" void sub_14174e260();
+
+extern "C" void sub_1400240b0() {
+    static_object::String(DAT_1431e0d08, "Refraction", sub_14174e260);
 }

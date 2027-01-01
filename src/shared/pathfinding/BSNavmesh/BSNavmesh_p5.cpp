@@ -626,16 +626,6 @@ struct Struct_RefHold_p {
 }
 struct BSNavmesh;
 namespace {
-// Struct_1411e0010_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1411e0010_self {
-    unsigned char _pad_0[0x8];
-    unsigned short triangle;  // 08  src: GUESS (medium)
-    unsigned char _pad_A[0x6];
-    unsigned int edge;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1411e0010_self) == 0x14, "Struct_1411e0010_self layout");
-}
-namespace {
 // Struct_1411e0010_outRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411e0010_outRef {
     unsigned char _pad_0[0x110];
@@ -1779,11 +1769,11 @@ bool BSNavmesh::GetMatchingEdge_1411e0010(BSNavmeshTriHandle* out /* src: GUESS 
     bool found = false;  // src: GUESS (medium) return flag
     unsigned short outFlags;  // src: GUESS (low) 16-bit result copied to out+8
     unsigned outCount;  // src: GUESS (low) 32-bit result copied to out+0x10
-    if (BSNavmeshInfo_GetNavMesh(*(char**)((Struct_1411e0010_self*)this), &holder.p)) {
+    if (BSNavmeshInfo_GetNavMesh(*(char**)((BSNavmesh*)this), &holder.p)) {
         Struct_1411e0010_outRef* outRef = 0;  // src: GUESS (low) object pointer returned by sub_1411dfdd0
         outFlags = 0xFFFF;
         outCount = 0xFFFFFFFF;
-        if (BSNavmesh_GetMatchingEdge_dfdd0((BSNavmesh*)holder.p, ((Struct_1411e0010_self*)this)->triangle, ((Struct_1411e0010_self*)this)->edge,
+        if (BSNavmesh_GetMatchingEdge_dfdd0((BSNavmesh*)holder.p, (*(unsigned short*)&this->_refCount), (*(unsigned int*)&this->vertices),
                                             &outRef, &outFlags, &outCount)) {
             Struct_1411e0010_outRef* ref = outRef;  // src: GUESS (low) object whose +0x110 field is copied
             out->navMeshInfo = ref->navMeshInfo;

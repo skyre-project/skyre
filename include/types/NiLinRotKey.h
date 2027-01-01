@@ -11,6 +11,6 @@ struct NiStream;
 struct NiLinRotKey {
     static SKD_METHOD unsigned long long* CreateFromStream(BSStream* self /* src: GUESS (low) */, unsigned int count /* src: GUESS (medium) */); // sub_140f915a0
     static SKD_METHOD __int64 SaveToStream(NiStream* context /* src: GUESS (low) */, __int64 records /* src: GUESS (medium) */, unsigned int count /* src: GUESS (high) */); // sub_140f916b0
-    static SKD_METHOD unsigned long long* CreateArray(unsigned int elementCount /* src: GUESS (high) */); // sub_140f91730
+    static __declspec(noinline) unsigned long long* CreateArray(unsigned int elementCount /* src: GUESS (high) */); // sub_140f91730
     static SKD_METHOD bool Insert(float keyTime /* src: GUESS (medium) */, void* elemsRef__p, unsigned int* numElems /* src: GUESS (medium) */); // sub_140f91840
 };

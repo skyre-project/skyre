@@ -62,34 +62,26 @@ NiObject* NiTriShape::CreateClone(void* kCloning /* name src: FO4_PDB */) {
 // NiTriShape ctor: static-guard init, alloc 0x80 from MM, init shape via sub_140f17410, set vtable; returns this.
 void* NiTriShape::Construct_140f17ca0(unsigned short flags /* src: GUESS (low) */, NiPoint3* point /* src: GUESS (low) */, NiPoint3* normals /* src: GUESS (low) */, long long colors /* src: GUESS (low) */, long long texcoords /* src: GUESS (low) */, int a7 /* src: GUESS (low) */, unsigned short triangleCount /* src: GUESS (low) */, long long triangleList /* src: GUESS (low) */) {
     SKD_FN(140f17ca0);
-    try {
-        void** slot = (void**)&((void*)this);  // src: GUESS (high) (address of this, read and written back below)
-        void* shape = MemoryManager::Instance().Allocate(0x80, 0, 0);  // src: GUESS (medium) (MemoryManager alloc of 0x80 bytes)
-        if (shape)
-            shape = NiTriShapeData_ctor(shape, flags, point, normals, colors, texcoords, a7, triangleCount, triangleList);
-        NiTriBasedGeom_ctor_1f420(*slot, shape);  // src: GUESS (low)
-        *slot = NiTriShape_vftable;  // vtable for NiTriShape
-        return *slot;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    void** slot = (void**)&((void*)this);  // src: GUESS (high) (address of this, read and written back below)
+    void* shape = MemoryManager::Instance().Allocate(0x80, 0, 0);  // src: GUESS (medium) (MemoryManager alloc of 0x80 bytes)
+    if (shape)
+        shape = NiTriShapeData_ctor(shape, flags, point, normals, colors, texcoords, a7, triangleCount, triangleList);
+    NiTriBasedGeom_ctor_1f420(*slot, shape);  // src: GUESS (low)
+    *slot = NiTriShape_vftable;  // vtable for NiTriShape
+    return *slot;  // src: GUESS (low)
 }
 
 // sub_140f182d0  name: NiTriShape::NiTriShape  // src: FO4_PDB (??0NiTriShape@@QEAA@GV?$TPtrAllocation@VNiPoint3@@@NiGeometryData@@GPEAG@Z, matched within its source file (tools: small pool), confidence: medium: score 16.9, gap 6.5)
 // sub_140f182d0: NiTriShape factory - guarded 0x80-byte alloc, init via sub_140f17780, placement init, vtable set.
 NiTriShape* NiTriShape::Construct_140f182d0(unsigned short initA /* src: GUESS (low) */, NiPoint3* initB /* src: GUESS (low) */, unsigned short initC /* src: GUESS (low) */, long long initD /* src: GUESS (low) */) {
     SKD_FN(140f182d0);
-    try {
-        // one-time init guard for the memory manager
-        NiTriShapeData* shape = (NiTriShapeData*)MemoryManager::Instance().Allocate(0x80, 0, 0);  // src: GUESS (medium)
-        if (shape)
-            shape = NiTriShapeData_ctor_17780(shape, initA, initB, initC, initD);
-        this->Construct_140f1f420((NiSkinInstance*)shape);
-        *(void**)this = NiTriShape_vftable;
-        return this;
-    } catch (...) {
-        throw;
-    }
+    // one-time init guard for the memory manager
+    NiTriShapeData* shape = (NiTriShapeData*)MemoryManager::Instance().Allocate(0x80, 0, 0);  // src: GUESS (medium)
+    if (shape)
+        shape = NiTriShapeData_ctor_17780(shape, initA, initB, initC, initD);
+    this->Construct_140f1f420((NiSkinInstance*)shape);
+    *(void**)this = NiTriShape_vftable;
+    return this;
 }
 
 // sub_140f18390  name: NiTriShape::NiTriShape  // src: LE_MAP (??0NiTriShape@@QAE@PAVNiTriShapeData@@@Z, matched within its source file (tools: small pool), confidence: medium: score 10.5, gap 5.9)

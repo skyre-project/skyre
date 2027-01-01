@@ -1,4 +1,4 @@
-// CombatBehaviorContextMelee -- the class owns functions of the original (names from its link map / debug information); its members are not known yet.
+// CombatBehaviorContextMelee -- the class owns functions of the original (names from its link map / debug information); its members are known in part (below).
 // Declares the methods of src/game/ai/combat/CombatBehaviorContextMelee.cpp;
 // keep it in step with the class file.
 #pragma once
@@ -20,4 +20,16 @@ struct CombatBehaviorContextMelee {
     SKD_METHOD void Destruct_1408b7cd0();               // sub_1408b7cd0
     SKD_METHOD char SelectAndExecuteAction();           // sub_1408b7d60
     SKD_METHOD void FinishedAttack_b8b40();                   // sub_1408b8b40
+
+    // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
+    float reach;                              // 00  src: GUESS (low)
+    int attackType;                           // 04  src: GUESS (medium)
+    unsigned long long lastAttackTime;        // 08  src: GUESS (low)
+    unsigned long long unk10;                 // 10
+    unsigned char entries[0x10];              // 18  src: GUESS (medium)
+    unsigned char entryCount[0x8];            // 28  src: GUESS (medium)
+    unsigned int extraReach;                  // 30  src: GUESS (low)
+    float weaponSpeedScale;                   // 34  src: GUESS (medium)
+    void* aimController;                      // 38  src: GUESS (medium)
 };
+static_assert(offsetof(CombatBehaviorContextMelee, aimController) == 0x38, "CombatBehaviorContextMelee layout");

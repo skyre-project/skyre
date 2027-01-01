@@ -69,16 +69,12 @@ long long NiPSysMeshEmitter::CreateClone(volatile long* refObj /* src: GUESS (me
     SKD_FN(140fb3610);
     long long prevRefCount = 0;  // src: GUESS (medium) (value returned by the release decrement)
     if (refObj) {
-        try {
-            volatile long* refHandoff = refObj;  // local copy handed to the callee by address  // src: GUESS (low)
-            _InterlockedIncrement(refObj + 2);
-            NiTObjectArray_NiPointer_AddFirstEmpty(&this->skinnedEmitterData, &refHandoff);
-            prevRefCount = (unsigned int)_InterlockedExchangeAdd(refObj + 2, -1);
-            if ((unsigned int)prevRefCount == 1)
-                return ((long long (*)(volatile long*))(*(const NiRefObject_vtbl**)refObj)->DeleteThis)(refObj);
-        } catch (...) {
-            throw;
-        }
+        volatile long* refHandoff = refObj;  // local copy handed to the callee by address  // src: GUESS (low)
+        _InterlockedIncrement(refObj + 2);
+        NiTObjectArray_NiPointer_AddFirstEmpty(&this->skinnedEmitterData, &refHandoff);
+        prevRefCount = (unsigned int)_InterlockedExchangeAdd(refObj + 2, -1);
+        if ((unsigned int)prevRefCount == 1)
+            return ((long long (*)(volatile long*))(*(const NiRefObject_vtbl**)refObj)->DeleteThis)(refObj);
     }
     return prevRefCount;  // src: GUESS (low)
 }

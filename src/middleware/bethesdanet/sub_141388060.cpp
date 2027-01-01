@@ -22,7 +22,7 @@ static_assert(sizeof(Struct_141388060_a1) == 0x18, "Struct_141388060_a1 layout")
 extern "C" void bnet_CriticalSection_Lock();  // 1412ed490
 extern "C" void bnet_CriticalSection_Unlock();  // 1412ed4a0
 
-extern "C" void sub_141388060(Struct_141388060_a1* self /* src: GUESS (medium) */) {
+extern "C" void sub_141388060(Struct_141388060_a1* self /* src: GUESS (medium) */) throw(...) {
     try {
         Struct_141388060_rbx* rbx = (Struct_141388060_rbx*)self->sharedState;
         char* rdi;

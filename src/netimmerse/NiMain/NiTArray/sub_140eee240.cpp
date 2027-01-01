@@ -3,14 +3,10 @@
 #include "types/_nested.h"
 #include <windows.h>
 #include "global_names.h"  // global names
-extern "C" void crt_NiFree(const char* a);  // 140eaca30
+extern "C" void crt_NiFree(const char* a) throw(...);  // 140eaca30
 extern "C" char DAT_141a480a8[];
-extern "C" void sub_140eee240(clib::NiTArray<void>* self /* src: GUESS (medium) */) {
-    try {
-        // self[0] is the vftable slot; self[1] is passed to the callee.
-        self->__vftable = NiTArray_int_NiTMallocInterface_int_vftable;
-        crt_NiFree((char*)self->data);
-    } catch (...) {
-        throw;
-    }
+extern "C" void sub_140eee240(clib::NiTArray<void>* self /* src: GUESS (medium) */) noexcept {
+    // self[0] is the vftable slot; self[1] is passed to the callee.
+    self->__vftable = NiTArray_int_NiTMallocInterface_int_vftable;
+    crt_NiFree((char*)self->data);
 }

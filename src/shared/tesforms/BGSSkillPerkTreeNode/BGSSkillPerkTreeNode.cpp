@@ -211,21 +211,17 @@ LABEL_5:
 // pairs, trailing fields, owner (a3) at +0x58.
 BGSSkillPerkTreeNode* BGSSkillPerkTreeNode::Construct(int id /* src: GUESS (medium) */, ActorValueInfo* owner /* src: GUESS (medium) */) {
     SKD_FN(140446920);
-    try {
-        *(char**)this = vtbl_1418c2988;
-        this->index = id;
-        BSTArrayHeapAllocator_ctor((char*)&this->children);  // src: GUESS (low)
-        BSTArrayBase_ctor((char*)&this->children.size);  // src: GUESS (low)
-        BSTArrayHeapAllocator_ctor((char*)&this->parents);  // src: GUESS (low)
-        BSTArrayBase_ctor((char*)&this->parents.size);  // src: GUESS (low)
-        this->perk = nullptr;
-        *(long long*)&this->unk48 = 1;
-        this->perkGridY = 0;
-        this->associatedSkill = owner;
-        *(long long*)&this->horizontalPosition = 0;
-    } catch (...) {
-        throw;
-    }
+    *(char**)this = vtbl_1418c2988;
+    this->index = id;
+    BSTArrayHeapAllocator_ctor((char*)&this->children);  // src: GUESS (low)
+    BSTArrayBase_ctor((char*)&this->children.size);  // src: GUESS (low)
+    BSTArrayHeapAllocator_ctor((char*)&this->parents);  // src: GUESS (low)
+    BSTArrayBase_ctor((char*)&this->parents.size);  // src: GUESS (low)
+    this->perk = nullptr;
+    *(long long*)&this->unk48 = 1;
+    this->perkGridY = 0;
+    this->associatedSkill = owner;
+    *(long long*)&this->horizontalPosition = 0;
     return this;  // src: GUESS (low)
 }
 
@@ -243,24 +239,20 @@ BGSSkillPerkTreeNode* BGSSkillPerkTreeNode::DeletingDtor(unsigned int deleteFlag
 // BGSSkillPerkTreeNode: set vtable, tear down two holder members (+0x28/+0x38, +0x10/+0x20).
 void BGSSkillPerkTreeNode::Destruct() {
     SKD_FN(140645320);
-    try {
-        // Install the BGSSkillPerkTreeNode vtable at offset 0.
-        (*(const BGSSkillPerkTreeNode_vtbl**)this) = (const BGSSkillPerkTreeNode_vtbl*)BGSSkillPerkTreeNode_vftable;
-        if (this->parents.data) {
-            BSTArrayHeapAllocator_Deallocate((void**)&this->parents);
-            this->parents.size = 0;
-        }
-        BSTArrayBase_dtor_e0ca0(&this->parents.size);
-        BSTArrayHeapAllocator_dtor(&this->parents);
-        if (this->children.data) {
-            BSTArrayHeapAllocator_Deallocate((void**)&this->children);
-            this->children.size = 0;
-        }
-        BSTArrayBase_dtor_e0ca0(&this->children.size);
-        BSTArrayHeapAllocator_dtor(&this->children);
-    } catch (...) {
-        throw;
+    // Install the BGSSkillPerkTreeNode vtable at offset 0.
+    (*(const BGSSkillPerkTreeNode_vtbl**)this) = (const BGSSkillPerkTreeNode_vtbl*)BGSSkillPerkTreeNode_vftable;
+    if (this->parents.data) {
+        BSTArrayHeapAllocator_Deallocate((void**)&this->parents);
+        this->parents.size = 0;
     }
+    BSTArrayBase_dtor_e0ca0(&this->parents.size);
+    BSTArrayHeapAllocator_dtor(&this->parents);
+    if (this->children.data) {
+        BSTArrayHeapAllocator_Deallocate((void**)&this->children);
+        this->children.size = 0;
+    }
+    BSTArrayBase_dtor_e0ca0(&this->children.size);
+    BSTArrayHeapAllocator_dtor(&this->children);
 }
 
 // sub_140645710  name: BGSSkillPerkTreeNode::LinkChildren  // src: GUESS (confidence: medium) (resolves child form IDs to object pointers by scanning a form array, then links each pair)

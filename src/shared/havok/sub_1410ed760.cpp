@@ -4,19 +4,15 @@
 #include "global_names.h"  // global names
 extern "C" char DAT_1420bce08[];
 
-extern "C" void sub_1410ed760(clib::BSTArray<void>* self /* src: GUESS (low) */) {
-    try {
-        self->capacity = 0;
-        int packedCount = self->pad0C;  // src: GUESS (medium) high bit set = not owned
-        if (packedCount >= 0) {
-            unsigned bytes = ((unsigned)packedCount & 0x3fffffffu) << 3;  // src: GUESS (medium) count * 8-byte entries
-            typedef void* (*fn_t)(void*, void*, unsigned);
-            fn_t freeFn = *(fn_t*)(*(char**)hkContainerHeapAllocator_s_alloc + 0x20);  // src: GUESS (medium) allocator free slot
-            freeFn(hkContainerHeapAllocator_s_alloc, self->data, bytes);
-        }
-        self->data = 0;
-        self->pad0C = 0x80000000u;
-    } catch (...) {
-        throw;
+extern "C" void sub_1410ed760(clib::BSTArray<void>* self /* src: GUESS (low) */) throw(...) {
+    self->capacity = 0;
+    int packedCount = self->pad0C;  // src: GUESS (medium) high bit set = not owned
+    if (packedCount >= 0) {
+        unsigned bytes = ((unsigned)packedCount & 0x3fffffffu) << 3;  // src: GUESS (medium) count * 8-byte entries
+        typedef void* (*fn_t)(void*, void*, unsigned);
+        fn_t freeFn = *(fn_t*)(*(char**)hkContainerHeapAllocator_s_alloc + 0x20);  // src: GUESS (medium) allocator free slot
+        freeFn(hkContainerHeapAllocator_s_alloc, self->data, bytes);
     }
+    self->data = 0;
+    self->pad0C = 0x80000000u;
 }

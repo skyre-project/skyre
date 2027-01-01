@@ -318,22 +318,18 @@ long long BGSDebris::Load3D() {
     SKD_FN(14025f240);
     unsigned demandParams[3];  // src: GUESS (low) -- three option words passed to the demand call
     NiRefObject* refHolder = nullptr;  // src: GUESS (medium) -- refcounted object; refcount at +8, dtor via vtable slot 1
-    try {
-        demandParams[0] = 0;
-        demandParams[1] = 3;
-        demandParams[2] = 0x1010001;
-        BSModelDB_Demand_c92c0((char*)this, &((char*)refHolder), (long long)demandParams);
-        long long ret = BGSDebris_HasValidCollisionBody(refHolder);  // src: GUESS (low)
-        // Drop our reference; destroy the object when the count hits zero.
-        if (refHolder) {
-            ret = (unsigned)_InterlockedExchangeAdd((volatile long*)&refHolder->_refCount, -1);
-            if ((int)ret == 1)
-                refHolder->DeleteThis();
-        }
-        return ret;  // src: GUESS (low)
-    } catch (...) {
-        throw;
+    demandParams[0] = 0;
+    demandParams[1] = 3;
+    demandParams[2] = 0x1010001;
+    BSModelDB_Demand_c92c0((char*)this, &((char*)refHolder), (long long)demandParams);
+    long long ret = BGSDebris_HasValidCollisionBody(refHolder);  // src: GUESS (low)
+    // Drop our reference; destroy the object when the count hits zero.
+    if (refHolder) {
+        ret = (unsigned)_InterlockedExchangeAdd((volatile long*)&refHolder->_refCount, -1);
+        if ((int)ret == 1)
+            refHolder->DeleteThis();
     }
+    return ret;  // src: GUESS (low)
 }
 
 // sub_14025f9b0  name: BGSDebris::AddDebrisData  // src: FO4_PDB (order: between 14025f830 and 1402601a0; position, no other candidate close, 1 direct neighbour paired; FO4 size 218, here 296)
@@ -467,16 +463,12 @@ char BGSDebris::AddDebrisData(Struct_14025ea10* node /* src: GUESS (medium) */) 
 // sub_14025fec0: if (*self) { ed0(self); self->i32[+0x10]=0; ca0(&self->+0x10); } else ca0(&self->+0x10); tail f30(self)
 void BGSDebris::Destruct_14025fec0() {
     SKD_FN(14025fec0);
-    try {
-        if ((*(BGSDebris_vtbl**)(this))) {
-            BSTArrayHeapAllocator_Deallocate((void**)this);
-            this->formFlags = 0;
-            BSTArrayBase_dtor_e0ca0(&this->formFlags);
-        } else {
-            BSTArrayBase_dtor_e0ca0(&this->formFlags);
-        }
-    } catch (...) {
-        throw;
+    if ((*(BGSDebris_vtbl**)(this))) {
+        BSTArrayHeapAllocator_Deallocate((void**)this);
+        this->formFlags = 0;
+        BSTArrayBase_dtor_e0ca0(&this->formFlags);
+    } else {
+        BSTArrayBase_dtor_e0ca0(&this->formFlags);
     }
     BSTArrayHeapAllocator_dtor(this);
 }

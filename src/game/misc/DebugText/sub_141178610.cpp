@@ -4,7 +4,6 @@
 #include "mem_context.h"
 #include "types/UIMessageQueue.h"
 #include "types/InterfaceStrings.h"
-#include "types/Struct_140378e80.h"
 #include "types/MemoryManager.h"
 #include "types/DebugText.h"
 #include <windows.h>

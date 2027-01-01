@@ -1,6 +1,7 @@
 // BGSProcedureHover: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedureHover.h
 #include "types/ProcedureFactory.h"
+#include "types/BGSProcessContext.h"
 #include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/Struct_140474aa0.h"
@@ -27,6 +28,7 @@
 #include "types/TESForm.h"
 #include <stddef.h>
 #include "global_names.h"  // global names
+#include "creator_managers.h"
 
 namespace {
 // Struct_140474830_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -97,35 +99,16 @@ extern "C" long long BGSProcedureHover_ProcessLow(char* a, char** b);  // 140475
 extern "C" long long BGSProcedureHover_ProcessHigh(char* a, char** b);  // 140474d60
 extern "C" char DAT_1418cd320[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-namespace {
-// Struct_140474c00_DAT_1431eae18: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140474c00_DAT_1431eae18 {
-    unsigned char _pad_0[0x4];
-    unsigned char unk04[0x8];           // 04  src: SHAPE (embedded object: address only)
-    int freeCount;                          // 0C  src: GUESS (low)
-    char* sentinel;                        // 10  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140474c00_DAT_1431eae18) == 0x18, "Struct_140474c00_DAT_1431eae18 layout");
-}
 // Opaque_140474c00_factoryRef: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140474c00_factoryRef;
 extern "C" unsigned long long BSTScatterTable_InsertOrAssign_5c9f0(ProcedureFactory::CreatorMap* self, clib::BSFixedString* key, long long* value);
 struct BSStringPool__Entry;
-extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
-extern "C" void BSFixedString_Release(void* self);  // 140eb1100
 extern "C" char* BSFixedString_MoveAssign(char* a, char* b);  // 140eb1250
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void* crt_memset(void*, int, size_t);  // 1415a97f8
-extern "C" void AtExit_ProcedureFactoryList(void);  // 14178b3f0
 extern "C" void AtExit_AutoRegisterFactory_8b7a0(void);  // 14178b7a0
 extern "C" char DAT_1431ec858[];
 extern "C" int DAT_1431ec868;
-extern "C" int DAT_1431ec638;
-extern "C" long long DAT_1431ec630;
-extern "C" char DAT_1431eae18[];
-extern "C" char DAT_1420b10b8[];
 extern "C" void* DAT_1420b1778;
 extern "C" char DAT_1418cd520[];
 extern "C" unsigned int DAT_14369a278;
@@ -319,7 +302,7 @@ char BGSProcedureHover::InitExecState(char* context /* src: GUESS (low) */) {
     IAIWorldLocation* pred = node->location;  // src: GUESS (medium)
     char ok = 0;  // src: GUESS (high)
     if (!pred || (ok = ((char (*)(char*))(*(IAIWorldLocation_vtbl**)pred)->IsValid)((char*)pred), !ok)) {
-        this->AllocateLocation((Struct_1404696e0*)context, 0, (s64*)&node->location);
+        this->AllocateLocation((BGSProcessContext*)context, 0, (s64*)&node->location);
         IAIWorldLocation* next = node->location;  // src: GUESS (medium)
         if (!next) {
             BGSProcessContext_SetNodeFailed(context);
@@ -464,7 +447,7 @@ int BGSProcedureHover::InitSDM() {
     char* creatorOut;  // src: GUESS (low) (output slot filled by sub_14045c9f0)
     {
         Tmp tmpName;  // src: GUESS (medium) (temporary string destroyed at scope exit)
-        char** strRef = BSFixedString_ctor_b0f90((char**)&tmpName, "Hover");  // src: GUESS (medium) (string literal "Hover")
+        char** strRef = (char**)BSFixedString_ctor_b0f90((char**)&tmpName, "Hover");  // src: GUESS (medium) (string literal "Hover")
         BSFixedString_MoveAssign(BGSProcedureTyped_BGSProcedureBase_kProcedureHoverParamTypes_ProcedureTypeName, (char*)strRef);
     }
     // Per-thread block from the TEB TLS array (gs:0x58), indexed by DAT_14369a278.
@@ -475,22 +458,10 @@ int BGSProcedureHover::InitSDM() {
     if (BGSProcedureHover_InitSDM_guard > threadGen) {
         crt_Init_thread_header(&BGSProcedureHover_InitSDM_guard);
         if (BGSProcedureHover_InitSDM_guard == -1) {
-            if (BGSProcedurePatrol_InitSDM_guard > *threadGenPtr) {
-                crt_Init_thread_header(&BGSProcedurePatrol_InitSDM_guard);
-                if (BGSProcedurePatrol_InitSDM_guard == -1) {
-                    // Zero the 0x1820-byte creator object, then set its fields.
-                    crt_memset(BGSProcedurePatrol_InitSDM_static_data_2, 0, 0x1820);
-                    *(long long*)((Struct_140474c00_DAT_1431eae18*)BGSProcedurePatrol_InitSDM_static_data_2)->unk04 = 0;
-                    ((Struct_140474c00_DAT_1431eae18*)BGSProcedurePatrol_InitSDM_static_data_2)->freeCount = 0;
-                    ((Struct_140474c00_DAT_1431eae18*)BGSProcedurePatrol_InitSDM_static_data_2)->sentinel = BGSProcedurePatrol_InitSDM_static_data;
-                    BGSProcedurePatrol_InitSDM_static_qword_2 = 0;
-                    crt_atexit(AtExit_ProcedureFactoryList);
-                    crt_Init_thread_footer(&BGSProcedurePatrol_InitSDM_guard);
-                }
-            }
+            creator_managers::Procedures* procedures = creator_managers::Procedures::GetSingleton();
             Opaque_140474c00_factoryRef* factoryRef = (Opaque_140474c00_factoryRef*)&g_AutoRegisterFactory_BSFixedString_IProcedure_256_16;  // src: GUESS (low) (address of factory global)
             ((unsigned long long (*)(long long, long long*, long long*, long long*))BSTScatterTable_InsertOrAssign_5c9f0)(
-                (long long)BGSProcedurePatrol_InitSDM_static_data_2, (long long*)BGSProcedureTyped_BGSProcedureBase_kProcedureHoverParamTypes_ProcedureTypeName, (long long*)&factoryRef, (long long*)&creatorOut);
+                (long long)&procedures->creators, (long long*)BGSProcedureTyped_BGSProcedureBase_kProcedureHoverParamTypes_ProcedureTypeName, (long long*)&factoryRef, (long long*)&creatorOut);
             g_AutoRegisterFactory_BSFixedString_IProcedure_256_16 = AutoRegisterCreator_BSFixedString_IProcedure_256_vftable_16;
             crt_atexit(AtExit_AutoRegisterFactory_8b7a0);
             crt_Init_thread_footer(&BGSProcedureHover_InitSDM_guard);

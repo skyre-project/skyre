@@ -4,7 +4,7 @@
 // size, the half jitter, the four normalised tent-filter weights, the jitter texel step, four tuning constants and
 // {two floats of the graphics state, "a menu pauses the game", 0.1}. Also stores 1/w, 1/h and the scaled size in a1.
 // Written from the retail asm (2026-11-17); every block below names its retail offset.
-#include "types/Struct_14101e4e0.h"
+#include "types/TemporalAAPass.h"
 #include "types/NiCamera.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -65,7 +65,7 @@ __forceinline float TruncU32(float x) {
 }  // namespace
 
 // locals: src: GUESS (confidence: low) (named from their use)
-extern "C" void sub_141545ab0(Struct_14101e4e0* owner /* src: GUESS (high) */, float* out /* src: GUESS (high) */,
+extern "C" void sub_141545ab0(TemporalAAPass* owner /* src: GUESS (high) */, float* out /* src: GUESS (high) */,
                               int rtIndex /* src: GUESS (high) */, float jitterX /* src: GUESS (high) */,
                               float jitterY /* src: GUESS (high) */) {
     const unsigned* desc = (const unsigned*)&((Struct_14100ef50_DAT_143335600_el*)BSGraphics_gRenderTargetManager)[(long long)rtIndex];  // src: GUESS (medium)

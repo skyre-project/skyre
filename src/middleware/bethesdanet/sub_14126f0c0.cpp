@@ -15,13 +15,9 @@ static_assert(sizeof(Struct_14126f0c0_a1) == 0x28, "Struct_14126f0c0_a1 layout")
 extern "C" void bnet_Optional_Reset_Checked8(void* p);  // 141272550
 extern "C" void bnet_Optional_Reset_Checked4(void* p);  // 141272730
 
-extern "C" void sub_14126f0c0(Struct_14126f0c0_a1* self /* src: GUESS (medium) */) {
-    try {
-        if (*(char*)&self->hasData)
-            bnet_Optional_Reset_Checked4(&self->unk20);
-        if (*(char*)&self->hasWideData)
-            bnet_Optional_Reset_Checked8(&self->unk10);
-    } catch (...) {
-        throw;
-    }
+extern "C" void sub_14126f0c0(Struct_14126f0c0_a1* self /* src: GUESS (medium) */) throw(...) {
+    if (*(char*)&self->hasData)
+        bnet_Optional_Reset_Checked4(&self->unk20);
+    if (*(char*)&self->hasWideData)
+        bnet_Optional_Reset_Checked8(&self->unk10);
 }

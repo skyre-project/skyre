@@ -915,14 +915,6 @@ static_assert(sizeof(Struct_1414ed950_base) == 0xC8, "Struct_1414ed950_base layo
 }
 // sub_1414edb20: for each 8-byte slot in the table at [a1+0x28] (0x110 bytes), call vfunc+0x10 with (slot, a1, 0) if non-null.
 namespace {
-// Struct_1414edb20_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1414edb20_self {
-    unsigned char _pad_0[0x28];
-    void* table;  // 28  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1414edb20_self) == 0x30, "Struct_1414edb20_self layout");
-}
-namespace {
 // Struct_1414edfd0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414edfd0_self {
     unsigned char _pad_0[0x180];
@@ -946,14 +938,6 @@ struct Struct_1414ee2b0_paramBlock {
     unsigned int unk08;  // 08
 };
 static_assert(sizeof(Struct_1414ee2b0_paramBlock) == 0xC, "Struct_1414ee2b0_paramBlock layout");
-}
-namespace {
-// Struct_1414ee2b0_ctx: the part of an object this function uses; src: SHAPE (a view, used as ImageSpaceManager by the code it comes from or goes to, field names from there)
-struct Struct_1414ee2b0_ctx {
-    unsigned char _pad_0[0x58];
-    char useAlternateShape;  // 58
-};
-static_assert(sizeof(Struct_1414ee2b0_ctx) == 0x59, "Struct_1414ee2b0_ctx layout");
 }
 namespace {
 
@@ -1681,9 +1665,9 @@ __int64 ImageSpaceManager::InitGeometry() {
 // sub_1414edb20: for each 8-byte slot in the table at [a1+0x28] (0x110 bytes), call vfunc+0x10 with (slot, a1, 0) if non-null.
 void ImageSpaceManager::SetupEffects() {
     SKD_FN(1414edb20);
-    Struct_1414edb20_self* self /* src: GUESS (medium) */ = (Struct_1414edb20_self*)this;
+    ImageSpaceManager* self /* src: GUESS (medium) */ = (ImageSpaceManager*)this;
     for (long long offset = 0; offset < 0x110; offset += 8) {  // 0x110 bytes = 34 slots
-        char* table = (char*)self->table;  // table pointer stored at +0x28 (src: GUESS (low))
+        char* table = (char*)self->effects.data;  // table pointer stored at +0x28 (src: GUESS (low))
         void* slot = *(void**)(table + offset);  // src: GUESS (medium)
         if (slot)
             (*(void (**)(void*, void*, int))(*(char**)slot + 0x10))(slot, self, 0);  // slot vfunc +0x10 (vtbl slot 2)
@@ -1708,7 +1692,7 @@ void ImageSpaceManager::ValidateResourceId(s64 key /* src: GUESS (low) */, int e
 // Binds two resource entries at slots 0 and 1 and invokes the shader stage virtual call.
 void ImageSpaceManager::RenderShapeWithBoundResources(ImageSpaceEffect* imageSpaceEffect /* src: GUESS (high) */, unsigned int argA /* src: GUESS (low) */, unsigned int argB /* src: GUESS (low) */, void* paramBlock__p) {
     SKD_FN(1414ee2b0);
-    Struct_1414ee2b0_ctx* ctx /* src: GUESS (low) */ = (Struct_1414ee2b0_ctx*)this;
+    ImageSpaceManager* ctx /* src: GUESS (low) */ = (ImageSpaceManager*)this;
     Struct_1414ee2b0_paramBlock* paramBlock /* src: GUESS (medium) */ = (Struct_1414ee2b0_paramBlock*)paramBlock__p;
     AutoMemContext tag(MC_RENDER_IMAGESPACE);  // src: GUESS (low) (allocation tag scoped to this call)
     EntryRaw firstEntry;  // src: GUESS (low)

@@ -22,17 +22,13 @@ static_assert(sizeof(Struct_140bd94b0_self) == 0x28, "Struct_140bd94b0_self layo
 extern "C" unsigned long DAT_14325a844;
 
 extern "C" void sub_140bd94b0(Struct_140bd94b0_self* self /* src: GUESS (medium) */) noexcept {
-    try {
-        self->unk18 = 0;
-        self->unk20 = 0;
-        int count = self->count;  // src: GUESS (medium)
-        if (count) {
-            Opaque_140bd94b0_data* data = (Opaque_140bd94b0_data*)self->entries;  // src: GUESS (low)
-            // TLS slot holds the per-thread context; its +0x58 field is the dispatch target
-            void* handler = *(void**)((char*)TlsGetValue(hkMemoryRouter_s_memoryRouter) + 0x58);  // src: GUESS (low)
-            (*(void (**)(void*, void*, unsigned int))(*(char**)handler + 0x10))(handler, data, 0x18 * count);
-        }
-    } catch (...) {
-        throw;
+    self->unk18 = 0;
+    self->unk20 = 0;
+    int count = self->count;  // src: GUESS (medium)
+    if (count) {
+        Opaque_140bd94b0_data* data = (Opaque_140bd94b0_data*)self->entries;  // src: GUESS (low)
+        // TLS slot holds the per-thread context; its +0x58 field is the dispatch target
+        void* handler = *(void**)((char*)TlsGetValue(hkMemoryRouter_s_memoryRouter) + 0x58);  // src: GUESS (low)
+        (*(void (**)(void*, void*, unsigned int))(*(char**)handler + 0x10))(handler, data, 0x18 * count);
     }
 }

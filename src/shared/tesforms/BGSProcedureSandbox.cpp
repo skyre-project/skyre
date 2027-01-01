@@ -1,6 +1,7 @@
 // BGSProcedureSandbox: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedureSandbox.h
 #include "types/ProcedureFactory.h"
+#include "types/BGSPackageDataList.h"
 #include "types/NiRefObject.h"
 #include "types/IAIWorldLocation.h"
 #include "types/Actor.h"
@@ -45,9 +46,6 @@ struct Struct_14047da90_ret {
     unsigned char _pad_0[0xC8];
     unsigned int lifeState;  // C8  src: GUESS (medium)
 };
-}
-
-namespace {
 }
 
 namespace {
@@ -168,8 +166,7 @@ static_assert(sizeof(Struct_14047d660_pkgData) == 0xB8, "Struct_14047d660_pkgDat
 extern "C" TESObjectREFR* ExtraDataList_GetLinkedRef(char* self, long long param_2);  // 140167450
 extern "C" void* ExtraDataList_GetPatrolRefData(void* self);  // 14016d980
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
-struct Struct_14044bcd0;
-extern "C" long long BGSProcedureBase_ParameterArray_GetParam(void* self, unsigned index, Struct_14044bcd0* ctx);  // 14045c380
+extern "C" long long BGSProcedureBase_ParameterArray_GetParam(void* self, unsigned index, BGSPackageDataList* ctx);  // 14045c380
 extern "C" void BGSProcessContext_SetNodeFailed(char* a);  // 140496600
 extern "C" unsigned int Actor_GetActorBaseEnergyLevel(TESObjectREFR* self);  // 140679c80
 extern "C" float DAT_14209fb48;
@@ -190,7 +187,7 @@ struct RefGuard {
 };
 
 __forceinline bool CheckPropBool(char* base, unsigned int idx, long long ctx) {
-    Struct_14047d660_CheckPropBool_res* res = (Struct_14047d660_CheckPropBool_res*)BGSProcedureBase_ParameterArray_GetParam(base, idx, (Struct_14044bcd0*)ctx);
+    Struct_14047d660_CheckPropBool_res* res = (Struct_14047d660_CheckPropBool_res*)BGSProcedureBase_ParameterArray_GetParam(base, idx, (BGSPackageDataList*)ctx);
     if (res) {
         return ((res->unk08) >> 1) & 1;
     }
@@ -198,7 +195,7 @@ __forceinline bool CheckPropBool(char* base, unsigned int idx, long long ctx) {
 }
 
 __forceinline bool CheckPropBoolDef(char* base, unsigned int idx, long long ctx, bool defVal) {
-    Struct_14047d660_CheckPropBoolDef_res* res = (Struct_14047d660_CheckPropBoolDef_res*)BGSProcedureBase_ParameterArray_GetParam(base, idx, (Struct_14044bcd0*)ctx);
+    Struct_14047d660_CheckPropBoolDef_res* res = (Struct_14047d660_CheckPropBoolDef_res*)BGSProcedureBase_ParameterArray_GetParam(base, idx, (BGSPackageDataList*)ctx);
     if (res) {
         return ((res->unk08) >> 1) & 1;
     }
@@ -206,7 +203,7 @@ __forceinline bool CheckPropBoolDef(char* base, unsigned int idx, long long ctx,
 }
 
 __forceinline float CheckPropFloat(char* base, unsigned int idx, long long ctx, float defVal) {
-    Struct_14047d660_CheckPropFloat_res* res = (Struct_14047d660_CheckPropFloat_res*)BGSProcedureBase_ParameterArray_GetParam(base, idx, (Struct_14044bcd0*)ctx);
+    Struct_14047d660_CheckPropFloat_res* res = (Struct_14047d660_CheckPropFloat_res*)BGSProcedureBase_ParameterArray_GetParam(base, idx, (BGSPackageDataList*)ctx);
     if (res) {
         return res->unk10;
     }
@@ -263,7 +260,7 @@ void BGSProcedureSandbox::InitExecState(long long** args /* src: GUESS (medium) 
     Struct_14047d660_pkgData* pkgData = (Struct_14047d660_pkgData*)args[1];  // src: GUESS (medium) per-package data block, flags at +0x38
     IAIWorldLocation* linkedObj = (IAIWorldLocation*)pkgData->location;  // src: GUESS (medium)
     if (!linkedObj || !linkedObj->IsValid()) {
-        this->AllocateLocation((Struct_1404696e0*)args, 0, (s64*)&pkgData->location);
+        this->AllocateLocation((BGSProcessContext*)args, 0, (s64*)&pkgData->location);
         IAIWorldLocation* linked = (IAIWorldLocation*)pkgData->location;  // src: GUESS (medium)
         if (linked && linked->IsValid()) {
             char* propBase = (char*)&this->parameters;  // src: GUESS (medium) property container
@@ -437,7 +434,7 @@ L14:
 long long BGSProcedureSandbox::Process(void** arContext /* name src: FO4_PDB */) {
     SKD_FN(14047dc00);
     BGSProcedureSandboxExecState* target = (BGSProcedureSandboxExecState*)(((BGSProcessContext*)arContext)->execState);  // src: GUESS (low)
-    Struct_14047dc00_handle* handle = (Struct_14047dc00_handle*)BGSProcedureBase_ParameterArray_GetParam(&this->parameters, 3u, (Struct_14044bcd0*)((Struct_14047dc00_arContext*)arContext[0])->packageData);  // src: GUESS (medium)
+    Struct_14047dc00_handle* handle = (Struct_14047dc00_handle*)BGSProcedureBase_ParameterArray_GetParam(&this->parameters, 3u, (BGSPackageDataList*)((Struct_14047dc00_arContext*)arContext[0])->packageData);  // src: GUESS (medium)
     if (handle && (handle->boolFlags & 2)) {
         ((Struct_14047dc00_x18*)(((Struct_14047dc00_arContext_b*)arContext[0])->packageState))->flags |= 2;
     }

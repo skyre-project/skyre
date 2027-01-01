@@ -20,7 +20,7 @@ extern "C" void* std_Uninitialized_move_f8280(char* begin, char* end, char* dst,
 extern "C" void sub_1413f8f40(void* self, char* elem);
 extern "C" long long std_vector_Change_array_02130(char* self, char* buf, long long n1, long long n2);  // 141402130
 
-extern "C" char* sub_1413f4ec0(char** allocator /* src: GUESS (medium) */, char* last /* src: GUESS (medium) */) {
+extern "C" char* sub_1413f4ec0(char** allocator /* src: GUESS (medium) */, char* last /* src: GUESS (medium) */) throw(...) {
     ptrdiff_t idx = (last - allocator[0]) / 0x108;
     ptrdiff_t old_size = (allocator[1] - allocator[0]) / 0x108;
     if (old_size == 0xF83E0F83E0F83ELL)
@@ -43,21 +43,17 @@ extern "C" char* sub_1413f4ec0(char** allocator /* src: GUESS (medium) */, char*
     Struct_1413f4ec0_elem* elem = (Struct_1413f4ec0_elem*)(new_vec + off_bytes);
     char* after_elem = (char*)&elem->unk108;
 
-    try {
-        sub_1413f8f40(allocator, (char*)elem);
-        char* old_end = allocator[1];
-        char* dst = new_vec;
-        char* src = allocator[0];
-        if (last != old_end) {
-            std_Uninitialized_move_f8280(src, last, new_vec, allocator);
-            dst = after_elem;
-            old_end = allocator[1];
-            src = last;
-        }
-        std_Uninitialized_move_f8280(src, old_end, dst, allocator);
-    } catch (...) {
-        throw;
+    sub_1413f8f40(allocator, (char*)elem);
+    char* old_end = allocator[1];
+    char* dst = new_vec;
+    char* src = allocator[0];
+    if (last != old_end) {
+        std_Uninitialized_move_f8280(src, last, new_vec, allocator);
+        dst = after_elem;
+        old_end = allocator[1];
+        src = last;
     }
+    std_Uninitialized_move_f8280(src, old_end, dst, allocator);
 
     std_vector_Change_array_02130((char*)allocator, new_vec, new_size, new_cap);
     return allocator[0] + off_bytes;

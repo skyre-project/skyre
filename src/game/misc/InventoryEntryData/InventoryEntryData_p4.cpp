@@ -5,7 +5,7 @@
 #include "types/TESForm.h"
 #include "types/InventoryEntryData.h"
 #include "mem_tag_field_vcall.h"
-#include "types/Struct_140228200.h"
+#include "types/_nested.h"
 #include "types/BaseExtraList.h"
 #include "types/ExtraDataList.h"
 #include "global_names.h"  // global names
@@ -34,11 +34,11 @@ InventoryEntryData* InventoryEntryData::EntryData(TESForm* entryList /* src: GUE
 // sub_140228e10 -- first form in the list at +8 (items {form@0,next@8}) for which sub_140164630(form, 0, flag) is true (stops at null forms).
 BaseExtraList* InventoryEntryData::GetWornExtra(char flag /* src: GUESS (medium) */) {
     SKD_FN(140228e10);
-    Struct_140228200* node = (Struct_140228200*)(*(char***)&this->extraLists);  // src: GUESS (medium) list head at +8
+    clib::BSSimpleList<ExtraDataList*>* node = (clib::BSSimpleList<ExtraDataList*>*)(*(char***)&this->extraLists);  // src: GUESS (medium) list head at +8
     BaseExtraList* result = 0;  // src: GUESS (medium) first matching form [retyped result -> BaseExtraList: GUESS (confidence: low), read off the code]
     for (;;) {
         if (node == 0) break;
-        BaseExtraList* form = (BaseExtraList*)(node->extraList);  // src: GUESS (medium) list item at offset 0
+        BaseExtraList* form = (BaseExtraList*)(node->item);  // src: GUESS (medium) list item at offset 0
         if (form == 0) break;
         char matches = ((ExtraDataList*)form)->IsWorn(0, flag);  // src: GUESS (medium) predicate result
         node = node->next;

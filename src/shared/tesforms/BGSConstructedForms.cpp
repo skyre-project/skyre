@@ -65,17 +65,13 @@ bool BGSConstructedForms::FindForm(unsigned id /* src: GUESS (medium) */) {
 void* BGSConstructedForms::Destruct_1401fd470() {
     SKD_FN(1401fd470);
     clib::BSTArray<void>* self /* src: GUESS (high) */ = (clib::BSTArray<void>*)this;
-    try {
-        // Release the held buffer first, then clear the array header if it was populated.
-        if (self->data) {
-            BSTArrayHeapAllocator_Deallocate(self);
-            self->size = 0;
-            BSTArrayBase_dtor_e0ca0(&self->size);
-        } else {
-            BSTArrayBase_dtor_e0ca0(&self->size);
-        }
-        return ((void* (*)(void*))BSTArrayHeapAllocator_dtor)(self);
-    } catch (...) {
-        throw;
+    // Release the held buffer first, then clear the array header if it was populated.
+    if (self->data) {
+        BSTArrayHeapAllocator_Deallocate(self);
+        self->size = 0;
+        BSTArrayBase_dtor_e0ca0(&self->size);
+    } else {
+        BSTArrayBase_dtor_e0ca0(&self->size);
     }
+    return ((void* (*)(void*))BSTArrayHeapAllocator_dtor)(self);
 }

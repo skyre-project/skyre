@@ -43,43 +43,39 @@ extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 
-extern "C" void sub_140bc5e90(clib::BSTArray<void>* holder /* src: GUESS (medium) */) {
+extern "C" void sub_140bc5e90(clib::BSTArray<void>* holder /* src: GUESS (medium) */) throw(...) {
     unsigned* count = &holder->size;  // src: GUESS (medium) (count at +0x10)
-    try {
-        if (holder->data) {
-            if (*count) {
-                char* slot = (char*)((Struct_140bc5e90_data*)holder->data)->resourceEntry;  // src: GUESS (medium) (first 0x20-stride entry)
-                long long remaining = *count;  // src: GUESS (medium) (loop counter)
-                do {
-                    Opaque_140bc5e90_entry* entry = (Opaque_140bc5e90_entry*)*(void**)slot;  // src: GUESS (medium) (refcounted object)
-                    if (entry) {
-                        Struct_140bc5e90_mgr* mgr = (Struct_140bc5e90_mgr*)BSResource_EntryDB_BShkbHkxDB_pInstance;  // src: GUESS (low) (global manager used for release)
-                        volatile long* refCount = (volatile long*)((Struct_140bc5e90_entry*)entry)->stateAndRefCount;  // src: GUESS (medium) (refcount at +0xc)
-                        long observed = *(volatile long*)refCount;  // src: GUESS (medium) (current refcount value)
-                        do {
-                            for (;;) {
-                                long expected = observed;  // src: GUESS (medium) (previous value for CAS compare)
-                                if (observed == 0x30000001) break;
-                                observed = _InterlockedCompareExchange(refCount, observed - 1, observed);
-                                if (observed == expected) goto LABEL_9;
-                            }
-                            observed = _InterlockedCompareExchange(refCount, 0x40000000, 0x30000001);
-                        } while (observed != 0x30000001);
-                        // last reference: hand off to AnimationFileManagerSingleton::QueueEntry
-                        BSResource_EntryQueue_Push_c8620(&mgr->releaseQueue, entry, mgr->queueSelector + 1);
-                    }
-                LABEL_9:
-                    slot += 0x20;
-                    --remaining;
-                } while (remaining);
-            }
-            // BSTArrayBase::FreeBuffer
-            BSTArrayHeapAllocator_Deallocate(holder);
-            *count = 0;
+    if (holder->data) {
+        if (*count) {
+            char* slot = (char*)((Struct_140bc5e90_data*)holder->data)->resourceEntry;  // src: GUESS (medium) (first 0x20-stride entry)
+            long long remaining = *count;  // src: GUESS (medium) (loop counter)
+            do {
+                Opaque_140bc5e90_entry* entry = (Opaque_140bc5e90_entry*)*(void**)slot;  // src: GUESS (medium) (refcounted object)
+                if (entry) {
+                    Struct_140bc5e90_mgr* mgr = (Struct_140bc5e90_mgr*)BSResource_EntryDB_BShkbHkxDB_pInstance;  // src: GUESS (low) (global manager used for release)
+                    volatile long* refCount = (volatile long*)((Struct_140bc5e90_entry*)entry)->stateAndRefCount;  // src: GUESS (medium) (refcount at +0xc)
+                    long observed = *(volatile long*)refCount;  // src: GUESS (medium) (current refcount value)
+                    do {
+                        for (;;) {
+                            long expected = observed;  // src: GUESS (medium) (previous value for CAS compare)
+                            if (observed == 0x30000001) break;
+                            observed = _InterlockedCompareExchange(refCount, observed - 1, observed);
+                            if (observed == expected) goto LABEL_9;
+                        }
+                        observed = _InterlockedCompareExchange(refCount, 0x40000000, 0x30000001);
+                    } while (observed != 0x30000001);
+                    // last reference: hand off to AnimationFileManagerSingleton::QueueEntry
+                    BSResource_EntryQueue_Push_c8620(&mgr->releaseQueue, entry, mgr->queueSelector + 1);
+                }
+            LABEL_9:
+                slot += 0x20;
+                --remaining;
+            } while (remaining);
         }
-        BSTArrayBase_dtor_e0ca0(count);
-    } catch (...) {
-        throw;
+        // BSTArrayBase::FreeBuffer
+        BSTArrayHeapAllocator_Deallocate(holder);
+        *count = 0;
     }
+    BSTArrayBase_dtor_e0ca0(count);
     BSTArrayHeapAllocator_dtor(holder);
 }

@@ -16,7 +16,7 @@ struct Actor;  // classhdr: method type
 struct BGSLoadGameBuffer;  // classhdr: method type
 struct BGSSaveGameBuffer;  // classhdr: method type
 struct CombatThreatMap {
-    SKD_METHOD CombatThreatMap* Construct();               // sub_140864150
+    __declspec(noinline) CombatThreatMap* Construct();               // sub_140864150
     SKD_METHOD void UpdateThreats();                    // sub_140864270
     SKD_METHOD void RemoveThreat(TESForm* form /* src: GUESS (high) */); // sub_140864490
     SKD_METHOD void AddThreat(Projectile* obj /* src: GUESS (medium) */); // sub_140864600

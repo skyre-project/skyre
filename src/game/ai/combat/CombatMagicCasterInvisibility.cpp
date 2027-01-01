@@ -1,5 +1,6 @@
 // CombatMagicCasterInvisibility: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatMagicCasterInvisibility.h
+#include "static_name_hash.h"
 #include "types/CombatInventoryItemMagic.h"
 #include "types/CombatMagicCasterInvisibility.h"
 #include "types/NiRefObject.h"
@@ -12,6 +13,7 @@
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/Struct_14084c990.h"
 #include "global_names.h"  // global names
+#include "creator_managers.h"
 struct CombatController;
 struct CombatMagicCaster;
 extern "C" bool CombatMagicCaster_CheckStartCast_339f0(CombatMagicCaster* self, const CombatController* apCombatController);  // 1408339f0
@@ -36,26 +38,7 @@ extern "C" bool CombatController_IsTargetReachable(CombatController* a, float b)
 extern "C" char CombatMagicCaster_CheckAlreadyCast_338f0(Actor* a, MagicItem* b);  // 1408338f0
 extern "C" char CombatMagicCaster_CheckCost(void* a, CombatInventoryItemMagicT* b);  // 140833660
 extern "C" char DAT_1420a2ea8[];
-extern "C" int DAT_14325470c;
-extern "C" unsigned DAT_143254708;
-extern "C" int DAT_14369a278;
-extern "C" char DAT_141953860[];
-extern "C" unsigned int BSCRC32_Hash(const char* s);  // 140854f50
-extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 // sub_14084b0c0: CombatMagicCasterInvisibility-style object init; registers six factory/combat slots, returns this.
-namespace {
-// Struct_14084b0c0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14084b0c0_self {
-    void* registrationCaster;                        // 00  src: GUESS (medium) (holds the method table that registers this class)
-    void* unk08;                        // 08
-    void* unk10;                        // 10
-    void* unk18;                        // 18
-    void* unk20;                        // 20
-    void* unk28;                        // 28
-};
-static_assert(sizeof(Struct_14084b0c0_self) == 0x30, "Struct_14084b0c0_self layout");
-}
 typedef unsigned long long u64;
 struct Map;
 extern "C" unsigned int CombatMagicCasterInvisibility_GetObjectType_509f0(void* self);  // 1408509f0
@@ -64,8 +47,6 @@ extern "C" unsigned int CombatInventoryItemMagicT_GetObjectType_4f6d0(void);  //
 extern "C" unsigned int CombatInventoryItemMagicT_GetObjectType_4ff40(void);  // 14084ff40
 extern "C" unsigned int CombatInventoryItemMagicT_GetObjectType_4e5f0(void);  // 14084e5f0
 extern "C" unsigned int CombatInventoryItemMagicT_GetObjectType_4ee60(void);  // 14084ee60
-extern "C" bool BSScatterTable_Insert_0d6f0(Map* m, int* pkey, u64* pval);  // 14080d6f0
-extern "C" void* BSTSingletonImplicit_QInstance_0dc90(void);  // 14080dc90
 extern "C" char DAT_14194e118[];
 extern "C" char DAT_14194e218[];
 extern "C" char DAT_14194e318[];
@@ -189,82 +170,35 @@ bool CombatMagicCasterInvisibility::CheckShouldEquip(CombatController* apCombatC
 }
 
 // sub_1408509f0  name: CombatMagicCasterInvisibility::GetObjectType  // src: LE_MAP (?GetObjectType@CombatMagicCasterInvisibility@@UBEIXZ, LE matcher vtable pair, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 3)
-// Thread-safe lazy init of cached unsigned from "CombatMagicCasterInvisibility" (sub_1408509f0)
 unsigned CombatMagicCasterInvisibility::GetObjectType_1408509f0() {
     SKD_FN(1408509f0);
-    try {
-        ModuleTlsBlock** tlsSlots = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) (TLS array pointer from gs:[0x58])
-        int tlsIndex = g_tls_index;  // src: GUESS (medium) (per-thread slot index)
-        // Fast path: cached value is valid once the guard is at or below this thread's counter
-        if (CombatMagicCasterInvisibility_GetObjectType_509f0_guard <= tlsSlots[tlsIndex]->initThreadEpoch)
-            return CombatMagicCasterInvisibility_GetObjectType_509f0_static_int;
-        crt_Init_thread_header(&CombatMagicCasterInvisibility_GetObjectType_509f0_guard);
-        // Another thread already finished initialising the cache
-        if (CombatMagicCasterInvisibility_GetObjectType_509f0_guard != -1)
-            return CombatMagicCasterInvisibility_GetObjectType_509f0_static_int;
-        CombatMagicCasterInvisibility_GetObjectType_509f0_static_int = BSCRC32_Hash(str_CombatMagicCasterInvisibility);
-        crt_Init_thread_footer(&CombatMagicCasterInvisibility_GetObjectType_509f0_guard);
-        return CombatMagicCasterInvisibility_GetObjectType_509f0_static_int;
-    } catch (...) {
-        throw;
-    }
+    static const unsigned type = BSCRC32_Hash("CombatMagicCasterInvisibility");
+    return type;
 }
 
 // sub_14084b0c0  name: CombatMagicCasterInvisibility::CombatMagicCasterInvisibility  // src: GUESS (confidence: medium) (writes vtables into self and five embedded slots, registers each in a global map, returns self)
 // sub_14084b0c0: CombatMagicCasterInvisibility-style object init; registers six factory/combat slots, returns this.
 void* CombatMagicCasterInvisibility::Construct_14084b0c0() {
     SKD_FN(14084b0c0);
-    Struct_14084b0c0_self* self /* src: GUESS (high) */ = (Struct_14084b0c0_self*)this;
-    // Each step: set the vtable, register self's slot in the global map under a type hash, then set the final vtable.
-    int key;  // src: GUESS (medium)
-    u64 value;  // src: GUESS (medium)
-    key = CombatMagicCasterInvisibility_GetObjectType_509f0(self);
-    self->registrationCaster = AutoRegisterFactory_int_CombatObject_256_vftable_70;
-    value = (u64)self;
-    BSScatterTable_Insert_0d6f0((Map*)((char*)BSTSingletonImplicit_QInstance_0dc90() + 8), &key, &value);
-    self->registrationCaster = AutoRegisterCombatObject_CombatMagicCasterInvisibility_vftable;
-
-    void** slot1 = &self->unk08;  // src: GUESS (medium)
-    key = CombatInventoryItemMagicT_GetObjectType_4dd80();
-    *slot1 = AutoRegisterFactory_int_CombatObject_256_vftable_71;
-    value = (u64)slot1;
-    BSScatterTable_Insert_0d6f0((Map*)((char*)BSTSingletonImplicit_QInstance_0dc90() + 8), &key, &value);
-    *slot1 = AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemMagic_CombatMagicCast_vftable_12;
-
-    void** slot2 = &self->unk10;  // src: GUESS (medium)
-    key = CombatInventoryItemMagicT_GetObjectType_4f6d0();
-    *slot2 = AutoRegisterFactory_int_CombatObject_256_vftable_72;
-    value = (u64)slot2;
-    BSScatterTable_Insert_0d6f0((Map*)((char*)BSTSingletonImplicit_QInstance_0dc90() + 8), &key, &value);
-    *slot2 = AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemShout_CombatMagicCast_vftable_13;
-
-    void** slot3 = &self->unk18;  // src: GUESS (medium)
-    key = CombatInventoryItemMagicT_GetObjectType_4ff40();
-    *slot3 = AutoRegisterFactory_int_CombatObject_256_vftable_73;
-    value = (u64)slot3;
-    BSScatterTable_Insert_0d6f0((Map*)((char*)BSTSingletonImplicit_QInstance_0dc90() + 8), &key, &value);
-    *slot3 = AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemStaff_CombatMagicCast_vftable_13;
-
-    void** slot4 = &self->unk20;  // src: GUESS (medium)
-    key = CombatInventoryItemMagicT_GetObjectType_4e5f0();
-    *slot4 = AutoRegisterFactory_int_CombatObject_256_vftable_74;
-    value = (u64)slot4;
-    BSScatterTable_Insert_0d6f0((Map*)((char*)BSTSingletonImplicit_QInstance_0dc90() + 8), &key, &value);
-    *slot4 = AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemPotion_CombatMagicCas_vftable_13;
-
-    void** slot5 = &self->unk28;  // src: GUESS (medium)
-    key = CombatInventoryItemMagicT_GetObjectType_4ee60();
-    *slot5 = AutoRegisterFactory_int_CombatObject_256_vftable_75;
-    value = (u64)slot5;
-    BSScatterTable_Insert_0d6f0((Map*)((char*)BSTSingletonImplicit_QInstance_0dc90() + 8), &key, &value);
-
-    self->registrationCaster = AutoRegisterCombatMagicCaster_CombatMagicCasterInvisibility_vftable;
-    self->unk08 = AutoRegisterCombatMagicCaster_CombatMagicCasterInvisibility_vftable_AutoRegisterCombatObject;
-    self->unk10 = AutoRegisterCombatMagicCaster_CombatMagicCasterInvisibility_vftable_AutoRegisterCombatObject_2;
-    self->unk18 = AutoRegisterCombatMagicCaster_CombatMagicCasterInvisibility_vftable_AutoRegisterCombatObject_3;
-    self->unk20 = AutoRegisterCombatMagicCaster_CombatMagicCasterInvisibility_vftable_AutoRegisterCombatObject_4;
-    self->unk28 = AutoRegisterCombatMagicCaster_CombatMagicCasterInvisibility_vftable_AutoRegisterCombatObject_5;
-    return self;
+    auto_register::Creator* creators = (auto_register::Creator*)this;
+    creator_managers::RegisterCombatObject(creators[0], CombatMagicCasterInvisibility_GetObjectType_509f0(this), AutoRegisterFactory_int_CombatObject_256_vftable_70,
+                                           AutoRegisterCombatObject_CombatMagicCasterInvisibility_vftable);
+    creator_managers::RegisterCombatObject(creators[1], CombatInventoryItemMagicT_GetObjectType_4dd80(), AutoRegisterFactory_int_CombatObject_256_vftable_71,
+                                           AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemMagic_CombatMagicCast_vftable_12);
+    creator_managers::RegisterCombatObject(creators[2], CombatInventoryItemMagicT_GetObjectType_4f6d0(), AutoRegisterFactory_int_CombatObject_256_vftable_72,
+                                           AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemShout_CombatMagicCast_vftable_13);
+    creator_managers::RegisterCombatObject(creators[3], CombatInventoryItemMagicT_GetObjectType_4ff40(), AutoRegisterFactory_int_CombatObject_256_vftable_73,
+                                           AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemStaff_CombatMagicCast_vftable_13);
+    creator_managers::RegisterCombatObject(creators[4], CombatInventoryItemMagicT_GetObjectType_4e5f0(), AutoRegisterFactory_int_CombatObject_256_vftable_74,
+                                           AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemPotion_CombatMagicCas_vftable_13);
+    creator_managers::RegisterCombatObject(creators[5], CombatInventoryItemMagicT_GetObjectType_4ee60(), AutoRegisterFactory_int_CombatObject_256_vftable_75);
+    creators[0].vftable = AutoRegisterCombatMagicCaster_CombatMagicCasterInvisibility_vftable;
+    creators[1].vftable = AutoRegisterCombatMagicCaster_CombatMagicCasterInvisibility_vftable_AutoRegisterCombatObject;
+    creators[2].vftable = AutoRegisterCombatMagicCaster_CombatMagicCasterInvisibility_vftable_AutoRegisterCombatObject_2;
+    creators[3].vftable = AutoRegisterCombatMagicCaster_CombatMagicCasterInvisibility_vftable_AutoRegisterCombatObject_3;
+    creators[4].vftable = AutoRegisterCombatMagicCaster_CombatMagicCasterInvisibility_vftable_AutoRegisterCombatObject_4;
+    creators[5].vftable = AutoRegisterCombatMagicCaster_CombatMagicCasterInvisibility_vftable_AutoRegisterCombatObject_5;
+    return this;
 }
 
 // sub_14084c990  name: CombatMagicCasterInvisibility::CombatMagicCasterInvisibility  // src: GUESS (confidence: high) (writes vtable chain to self, stores item at +0x10 with refcount take, fills +0x18 via vfunc)
@@ -273,7 +207,7 @@ Struct_14084c990* CombatMagicCasterInvisibility::Construct_14084c990(CombatInven
     SKD_FN(14084c990);
     Struct_14084c990* self /* src: GUESS (high) */ = (Struct_14084c990*)this;
     Struct_14084c990* base = self;  // src: GUESS (medium) alias of self, returned at the end
-    try {
+    {
         // vtable chain: base class, then derived class, then the final one
         self->unk00 = NiRefObject_vftable;
         self->_refCount = 0;
@@ -289,7 +223,5 @@ Struct_14084c990* CombatMagicCasterInvisibility::Construct_14084c990(CombatInven
         self->magicItem = item->GetMagic();
         self->unk00 = CombatMagicCasterInvisibility_vftable;
         return base;  // src: GUESS (low)
-    } catch (...) {
-        throw;
     }
 }

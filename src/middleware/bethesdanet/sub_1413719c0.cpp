@@ -19,16 +19,12 @@ struct Struct_1413719c0_self {
 static_assert(sizeof(Struct_1413719c0_self) == 0x23030, "Struct_1413719c0_self layout");
 }
 extern "C" void* bnet_DeleteObject_09e30(void* p);  // 141309e30
-extern "C" void* sub_1413719c0(Struct_1413719c0_self* self, void** out, void* status /* src: GUESS (medium) */) {
-    try {
-        Struct_1413719c0_obj* obj = (Struct_1413719c0_obj*)self->callback;
-        obj->status = status;
-        void* v = self->callback;
-        self->callback = 0;
-        out[0] = v;
-        out[1] = (void*)bnet_DeleteObject_09e30;
-        return out;
-    } catch (...) {
-        throw;
-    }
+extern "C" void* sub_1413719c0(Struct_1413719c0_self* self, void** out, void* status /* src: GUESS (medium) */) throw(...) {
+    Struct_1413719c0_obj* obj = (Struct_1413719c0_obj*)self->callback;
+    obj->status = status;
+    void* v = self->callback;
+    self->callback = 0;
+    out[0] = v;
+    out[1] = (void*)bnet_DeleteObject_09e30;
+    return out;
 }

@@ -14,19 +14,15 @@ extern "C" char DAT_141867170[];
 extern "C" char DAT_1420bce08[];
 
 // locals: src: GUESS (confidence: high) (named from their use)
-extern "C" void** sub_1403ffbe0(bhkCharacterPointCollector* self) {
-    try {
-        *(void**)self = hkpAllCdPointCollector_vftable;
-        self->hits.size = 0;
-        int capFlags = self->hits.capacityAndFlags;
-        if (capFlags >= 0) {
-            ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(*(void**)&self->hits, (unsigned)(capFlags << 6));
-        }
-        *(void**)&self->hits = 0;
-        self->hits.capacityAndFlags = 0x80000000u;
-        *(void**)self = hkpCdPointCollector_vftable;
-        return (void**)hkpCdPointCollector_vftable;
-    } catch (...) {
-        throw;
+extern "C" void** sub_1403ffbe0(bhkCharacterPointCollector* self) throw(...) {
+    *(void**)self = hkpAllCdPointCollector_vftable;
+    self->hits.size = 0;
+    int capFlags = self->hits.capacityAndFlags;
+    if (capFlags >= 0) {
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(*(void**)&self->hits, (unsigned)(capFlags << 6));
     }
+    *(void**)&self->hits = 0;
+    self->hits.capacityAndFlags = 0x80000000u;
+    *(void**)self = hkpCdPointCollector_vftable;
+    return (void**)hkpCdPointCollector_vftable;
 }

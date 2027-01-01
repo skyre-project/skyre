@@ -30,9 +30,9 @@ struct MagicTarget__ForEachActiveEffectVisitor {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void** Destruct_140383d50();             // sub_140383d50
     SKD_METHOD void* Destruct_140384a70(char flags /* src: GUESS (medium) */); // sub_140384a70
-    SKD_METHOD char* Destruct_1405be3a0();              // sub_1405be3a0
-    SKD_METHOD void** Destruct_1405d4030();             // sub_1405d4030
-    SKD_METHOD void** Destruct_1405d4120();             // sub_1405d4120
+    __declspec(noinline) char* Destruct_1405be3a0();              // sub_1405be3a0
+    __declspec(noinline) void** Destruct_1405d4030();             // sub_1405d4030
+    __declspec(noinline) void** Destruct_1405d4120();             // sub_1405d4120
     SKD_METHOD void** Destruct_140955ba0();             // sub_140955ba0
     SKD_METHOD void** ForEachActiveEffectVisitor();     // sub_1409ecf30
     SKD_METHOD _A0x9a252de4__DispelBoundItemEffects* Destruct_1405d46c0(char flags /* src: GUESS (high) bit 0 selects delete */); // sub_1405d46c0

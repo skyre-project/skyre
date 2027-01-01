@@ -2,6 +2,7 @@
 // Layout: types/BGSSynchronizedAnimationInstance.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BGSSynchronizedAnimationInstance.cpp.
 #include "polymorphic_object.h"
+struct TESObjectREFR;
 #include "types/BSHandleRefObject.h"
 #include "types/NiRefObject.h"
 #include <windows.h>
@@ -108,7 +109,6 @@ struct Struct_14054d400_owned {
 static_assert(sizeof(Struct_14054d400_owned) == 0x78, "Struct_14054d400_owned layout");
 }
 
-struct Struct_14017be10;
 namespace {
 // Struct_14054dd10_clip: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14054dd10_clip {
@@ -117,7 +117,7 @@ struct Struct_14054dd10_clip {
 };
 static_assert(sizeof(Struct_14054dd10_clip) == 0x40, "Struct_14054dd10_clip layout");
 }
-extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, Struct_14017be10* out);  // 14017ebe0
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, TESObjectREFR** out);  // 14017ebe0
 extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
 extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(int* rec);  // 140ce2900
 extern "C" char DAT_1418ea810[];
@@ -145,7 +145,7 @@ struct Ref {
     long long p;
     explicit Ref(unsigned* id) {
         p = 0;
-        BSPointerHandleManagerInterface_GetSmartPointer(id, (Struct_14017be10*)&p);
+        BSPointerHandleManagerInterface_GetSmartPointer(id, (TESObjectREFR**)&p);
     }
     ~Ref() {
         if (p) relObj(p);
@@ -582,7 +582,7 @@ void** BGSSynchronizedAnimationInstance::Destruct() {
             if (this->characterHandlesCapacity >= 0)
                 arr = (char*)this->characterHandles;
             char* handle = 0;  // src: GUESS (low)
-            BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)(arr + 4 * i), (Struct_14017be10*)&handle);
+            BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)(arr + 4 * i), (TESObjectREFR**)&handle);
             Struct_14054cfb0_obj* obj = (Struct_14054cfb0_obj*)handle;  // src: GUESS (medium)
             if (obj) {
                 Struct_14054cfb0_target* target = 0;  // src: GUESS (low)
@@ -823,7 +823,7 @@ void BGSSynchronizedAnimationInstance::SaveGame(BGSSaveGameBuffer* stream /* src
         unsigned handle = cur->handle;  // src: GUESS (medium) form ID of the clip owner
         RefGuard ref;
         ref.p = nullptr;
-        BSPointerHandleManagerInterface_GetSmartPointer(&handle, (Struct_14017be10*)&ref.p);
+        BSPointerHandleManagerInterface_GetSmartPointer(&handle, (TESObjectREFR**)&ref.p);
         char* owner = ref.p;  // src: GUESS (medium) resolved owner ref
         if (owner) {
             unsigned found = 0xFFFFFFFFu;
@@ -861,7 +861,7 @@ void BGSSynchronizedAnimationInstance::SaveGame(BGSSaveGameBuffer* stream /* src
         Struct_14054dd10_clip* clip = it->clip;
         RefGuard ref;
         ref.p = nullptr;
-        BSPointerHandleManagerInterface_GetSmartPointer(&handle, (Struct_14017be10*)&ref.p);
+        BSPointerHandleManagerInterface_GetSmartPointer(&handle, (TESObjectREFR**)&ref.p);
         char* owner = ref.p;  // src: GUESS (medium) resolved owner ref
         BGSSaveGameBuffer_SaveFormID_39b00(stream, (unsigned long long)owner, 0);
 

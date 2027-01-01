@@ -61,7 +61,7 @@ struct BSLightingShaderMaterialLODLandscape : public BSLightingShaderMaterialBas
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSLightingShaderMaterialLODLandscape* Ctor(); // sub_141527a90
     SKD_METHOD void Destruct();                         // sub_141527ae0
-    SKD_METHOD BSLightingShaderMaterialLODLandscape* Create_141527c00(); // sub_141527c00
+    __declspec(noinline) BSLightingShaderMaterialLODLandscape* Create_141527c00(); // sub_141527c00
     SKD_METHOD __int64 ClearTextures_141527db0();       // sub_141527db0
     SKD_METHOD void* ReceiveValuesFromRootMaterial(char a_skinned /* src: GUESS (high) */, char a_rimLighting /* src: GUESS (high) */, char a_softLighting /* src: GUESS (high) */, unsigned char a_backLighting /* src: GUESS (high) */, char a_MSN /* src: GUESS (high) */, void* unkArg7 /* src: GUESS (low) */, void* unkArg8 /* src: GUESS (low) */);           // sub_141527e60
     SKD_METHOD void* DeletingDtor(unsigned flags);       // sub_141528ff0

@@ -158,13 +158,9 @@ TESTopic* TESTopic::Construct(char type /* name src: FO4_PDB */) {
     SKD_FN(1403ed7e0);
     Struct_1403ed7e0* self /* src: GUESS (high) */ = (Struct_1403ed7e0*)this;
     TESTopic* base = (TESTopic*)self;  // src: GUESS (high) byte view of this for field offsets
-    try {
-        TESForm_ctor((long long*)self);
-        self->unk20 = TESFullName_vftable;
-        BGSLocalizedString_ctor(&base->fullName);
-    } catch (...) {
-        throw;
-    }
+    TESForm_ctor((long long*)self);
+    self->unk20 = TESFullName_vftable;
+    BGSLocalizedString_ctor(&base->fullName);
     *(void**)base = TESTopic_vftable;
     self->unk20 = TESTopic_vftable_TESFullName;
     self->ownerBranch = 0;

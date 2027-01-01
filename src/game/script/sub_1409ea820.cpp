@@ -36,36 +36,32 @@ static_assert(sizeof(Struct_1409ea820_taskList) == 0x18, "Struct_1409ea820_taskL
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);
 extern "C" void BSFixedString_Release(void* str);  // 140118990: BSFixedString::Release
 
-extern "C" void sub_1409ea820(Struct_1409ea820_taskList* taskList /* src: GUESS (low) */, Struct_1409ea820_sink* sink /* src: GUESS (low) */) {
-    try {
-        char Buffer[1056];  // src: GUESS (medium) (output line buffer, 0x400 cap passed to sprintf_s)
-        long long& ownerName = *(long long*)&taskList;  // reference into the parameter slot; name from use as the output string  // src: GUESS (medium)
-        unsigned int count = taskList->count;  // src: GUESS (medium)
-        if (count) {
-            long long** entry = (long long**)taskList->entries;  // src: GUESS (medium)
-            long long** entryEnd = entry + count;  // src: GUESS (medium)
-            if (entry != entryEnd) {
-                do {
-                    Struct_1409ea820_item* item = (Struct_1409ea820_item*)*entry;  // src: GUESS (medium)
-                    if (item) {
-                        ownerName = 0;
-                        void* obj = sink->handlePolicy;  // src: GUESS (medium)
-                        (*(void (**)(void*, void*, long long*))(*(char**)obj + 0x58))(
-                            obj, item->handle, &ownerName);
-                        float interval = item->interval;  // src: GUESS (medium)
-                        if (sink->isGameTime)
-                            crt_sprintf_s_18990(Buffer, 0x400u, "\t%s - Every %.2f hours", ownerName, (double)(interval * 0.024f));
-                        else
-                            crt_sprintf_s_18990(Buffer, 0x400u, "\t%s - Every %.2f seconds", ownerName, (double)(interval * 0.001f));
-                        void* out = sink->logger;  // src: GUESS (medium)
-                        (*(void (**)(void*, char*, void*))(*(char**)out + 0x18))(out, Buffer, nullptr);
-                        BSFixedString_Release(&ownerName);
-                    }
-                    ++entry;
-                } while (entry != entryEnd);
-            }
+extern "C" void sub_1409ea820(Struct_1409ea820_taskList* taskList /* src: GUESS (low) */, Struct_1409ea820_sink* sink /* src: GUESS (low) */) throw(...) {
+    char Buffer[1056];  // src: GUESS (medium) (output line buffer, 0x400 cap passed to sprintf_s)
+    long long& ownerName = *(long long*)&taskList;  // reference into the parameter slot; name from use as the output string  // src: GUESS (medium)
+    unsigned int count = taskList->count;  // src: GUESS (medium)
+    if (count) {
+        long long** entry = (long long**)taskList->entries;  // src: GUESS (medium)
+        long long** entryEnd = entry + count;  // src: GUESS (medium)
+        if (entry != entryEnd) {
+            do {
+                Struct_1409ea820_item* item = (Struct_1409ea820_item*)*entry;  // src: GUESS (medium)
+                if (item) {
+                    ownerName = 0;
+                    void* obj = sink->handlePolicy;  // src: GUESS (medium)
+                    (*(void (**)(void*, void*, long long*))(*(char**)obj + 0x58))(
+                        obj, item->handle, &ownerName);
+                    float interval = item->interval;  // src: GUESS (medium)
+                    if (sink->isGameTime)
+                        crt_sprintf_s_18990(Buffer, 0x400u, "\t%s - Every %.2f hours", ownerName, (double)(interval * 0.024f));
+                    else
+                        crt_sprintf_s_18990(Buffer, 0x400u, "\t%s - Every %.2f seconds", ownerName, (double)(interval * 0.001f));
+                    void* out = sink->logger;  // src: GUESS (medium)
+                    (*(void (**)(void*, char*, void*))(*(char**)out + 0x18))(out, Buffer, nullptr);
+                    BSFixedString_Release(&ownerName);
+                }
+                ++entry;
+            } while (entry != entryEnd);
         }
-    } catch (...) {
-        throw;
     }
 }

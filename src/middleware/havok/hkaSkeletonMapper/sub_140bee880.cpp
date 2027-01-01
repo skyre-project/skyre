@@ -5,7 +5,7 @@
 #include "types/hkaSkeletonMapperData.h"
 #include <stdint.h>
 #include <intrin.h>
-#include "types/Struct_140aaf000.h"
+#include "types/hkOstream.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -74,7 +74,7 @@ extern "C" void** hkErrStream_ctor(void** self, char* buf, int size);  // 140aa6
 extern "C" void hkOstream_dtor_aeed0(void** self);  // 140aaeed0
 extern "C" void* hkOstream_write_char_const(char* self, __int64 aw2);  // 140aaf000
 extern "C" char* hkOstream_write_af170(char* ostream, float f);  // 140aaf170
-extern "C" Struct_140aaf000* hkOstream_write_hkStringPtr_const(char* ostream, unsigned long long* text);  // 140aaf270
+extern "C" hkOstream* hkOstream_write_hkStringPtr_const(char* ostream, unsigned long long* text);  // 140aaf270
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140bee880(hkaSkeletonMapperData* m_mapping /* name src: FO4_PDB */) {
@@ -108,9 +108,9 @@ extern "C" void sub_140bee880(hkaSkeletonMapperData* m_mapping /* name src: FO4_
                     if (err > thresh) {
                         hkErrStream_ctor(errStream, assertBuf, 0x200);
                         void* s1 = hkOstream_write_char_const((char*)errStream, (__int64)"Bones A:");
-                        Struct_140aaf000* s2 = hkOstream_write_hkStringPtr_const((char*)s1, text);
+                        hkOstream* s2 = hkOstream_write_hkStringPtr_const((char*)s1, text);
                         void* s3 = hkOstream_write_char_const((char*)s2, (__int64)" and B:");
-                        Struct_140aaf000* s4 = hkOstream_write_hkStringPtr_const((char*)s3, (unsigned long long*)boneB);
+                        hkOstream* s4 = hkOstream_write_hkStringPtr_const((char*)s3, (unsigned long long*)boneB);
                         void* s5 = hkOstream_write_char_const((char*)s4, (__int64)" are not fully aligned (error :");
                         char* s6 = hkOstream_write_af170((char*)s5, err);
                         hkOstream_write_char_const(s6, (__int64)").");

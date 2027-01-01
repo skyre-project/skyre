@@ -9,14 +9,10 @@ struct Struct_141026cf0_p {
 static_assert(sizeof(Struct_141026cf0_p) == 0x8, "Struct_141026cf0_p layout");
 }
 
-extern "C" void sub_141026cf0(Struct_141026cf0_p* p) {
-    try {
-        void* o = p->unk00;
-        if (o) {
-            (*(void (**)(void*))(*(char**)o + 0x10))(o);
-        }
-        p->unk00 = 0;
-    } catch (...) {
-        throw;
+extern "C" void sub_141026cf0(Struct_141026cf0_p* p) throw(...) {
+    void* o = p->unk00;
+    if (o) {
+        (*(void (**)(void*))(*(char**)o + 0x10))(o);
     }
+    p->unk00 = 0;
 }

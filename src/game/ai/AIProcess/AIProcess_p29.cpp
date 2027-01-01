@@ -31,21 +31,11 @@
 #include "types/NiObjectNET.h"
 #include "types/FixedStrings.h"
 #include "types/Struct_140721f50.h"
-#include "types/Struct_1406e8240.h"
 #include "types/BSFadeNode.h"
 #include "types/InventoryEntryData.h"
 #include "types/ReanimateEffect.h"
 #include <stddef.h>
 #pragma optimize("t", on)
-namespace {
-// Struct_1406ea970_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406ea970_self {
-    unsigned char _pad_0[0x118];
-    unsigned int genericLocationHandle;  // 118  // src: FO4_PDB (confidence: medium) (AIProcess::hGenericLocation)
-    unsigned char _pad_11C[0x4];
-};
-static_assert(sizeof(Struct_1406ea970_self) == 0x120, "Struct_1406ea970_self layout");
-}
 extern "C" unsigned* CreateRefHandle(unsigned int* outHandle /* src: GUESS (medium) */, TESObjectREFR* ref /* src: GUESS (medium) */);  // 14017e640
 extern "C" unsigned int DAT_14219e55c;
 struct TESDataHandler;
@@ -338,14 +328,6 @@ struct Opaque_1406fe110_p3;
 // Opaque_1406fe110_p4: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1406fe110_p4;
 // HighProcessData in sub_1406fe110: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
-namespace {
-// Struct_1406fe110_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1406fe110_self {
-    unsigned char _pad_0[0x10];
-    HighProcessData* stateBlock;  // 10  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1406fe110_self) == 0x18, "Struct_1406fe110_self layout");
-}
 extern "C" float DAT_141b5be28;
 namespace {
 // Struct_1406ffe80_p_2: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -512,14 +494,6 @@ extern "C" bool RemoveScabbard_237f0(void* node);  // 1402237f0
 extern "C" unsigned long long BSUtilities_GetObjectByName(Obj* obj, void* key, bool fallback);  // 140fddac0
 struct BSFadeNode;
 struct TESObjectREFR;
-namespace {
-// Struct_140722da0_owner: a record only this function uses, as far as it is known; src: SHAPE (used as AIProcess by the code it comes from or goes to, field names from there)
-struct Struct_140722da0_owner {
-    unsigned char _pad_0[0x8];
-    long long middleHigh;  // 08
-};
-static_assert(sizeof(Struct_140722da0_owner) == 0x10, "Struct_140722da0_owner layout");
-}
 extern "C" long long BSFadeNode_GetFurnitureMarkerAt(BSFadeNode* obj, unsigned int idx);  // 14026eb30
 extern "C" unsigned char TESObjectREFR_IsFurniture_ffa60(TESObjectREFR* a);  // 1402ffa60
 namespace {
@@ -529,14 +503,6 @@ struct Struct_1407233b0_inner {
     unsigned char rotation[0x8];  // B0  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1407233b0_inner) == 0xB8, "Struct_1407233b0_inner layout");
-}
-namespace {
-// Struct_1407233b0_owner: a record only this function uses, as far as it is known; src: SHAPE (used as AIProcess by the code it comes from or goes to, field names from there)
-struct Struct_1407233b0_owner {
-    unsigned char _pad_0[0x8];
-    void* middleHigh;  // 08
-};
-static_assert(sizeof(Struct_1407233b0_owner) == 0x10, "Struct_1407233b0_owner layout");
 }
 namespace {
 // Struct_140724430_formData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -622,16 +588,16 @@ void AIProcess::SetFollower(bool enable /* src: GUESS (medium) */) {
 // Resolves a 32-bit value from ref (or global fallback) and stores it at self+0x118.
 unsigned int AIProcess::SetGenericLocation(TESObjectREFR* ref /* src: GUESS (medium) */) {
     SKD_FN(1406ea970);
-    Struct_1406ea970_self* self /* src: GUESS (low) */ = (Struct_1406ea970_self*)this;
+    AIProcess* self /* src: GUESS (low) */ = (AIProcess*)this;
     unsigned int refHandle;  // src: GUESS (medium)
     if (!((long long)ref) || (ref->_refCount & 0x3FF) != 0) {
         unsigned int handle;  // src: GUESS (medium)
         CreateRefHandle(&handle, ref);
         refHandle = handle;
-        self->genericLocationHandle = handle;
+        self->arrestTarget = handle;
     } else {
         refHandle = BSUntypedPointerHandle_16_10_hNull;
-        self->genericLocationHandle = BSUntypedPointerHandle_16_10_hNull;
+        self->arrestTarget = BSUntypedPointerHandle_16_10_hNull;
     }
     return refHandle;  // src: GUESS (low)
 }
@@ -846,16 +812,16 @@ float AIProcess::ActorProcessData_GetFloat3AC() {
 // sub_1406fe110: updates state on self->stateBlock (+0x130, +0x134, +0x138) and tail-calls sub_1406a6050
 void AIProcess::FadeAndDisable(Actor* actor, void* p3__p, void* p4__p) {
     SKD_FN(1406fe110);
-    Struct_1406fe110_self* self = (Struct_1406fe110_self*)this;
+    AIProcess* self = (AIProcess*)this;
     Opaque_1406fe110_p3* moveArgA = (Opaque_1406fe110_p3*)p3__p;
     Opaque_1406fe110_p4* moveArgB = (Opaque_1406fe110_p4*)p4__p;
-    HighProcessData* p = self->stateBlock;
+    HighProcessData* p = self->high;
     if (p) {
         p->fadeState = 5;
         _ReadWriteBarrier();
-        self->stateBlock->fadeTrigger = 0;
+        self->high->fadeTrigger = 0;
         _ReadWriteBarrier();
-        HighProcessData* stateBlock = self->stateBlock;
+        HighProcessData* stateBlock = self->high;
         if (stateBlock->fadeAlpha <= 0.0f) {
             stateBlock->fadeAlpha = 1.0f;
         }
@@ -1089,8 +1055,8 @@ void AIProcess::StoreBonePointers(void* sourceObj__p, NiAVObject* keyObj /* src:
 // sub_140721f50: returns *(a1+8)->+0x60, or null when the +8 member is null.
 TESPackage* AIProcess::GetRunOncePackage() {
     SKD_FN(140721f50);
-    Struct_1406e8240* owner /* src: GUESS (low) */ = (Struct_1406e8240*)this;
-    Struct_140721f50* inner = owner->middleHigh;  // src: GUESS (medium) holds the +8 member, class not in shown headers
+    AIProcess* owner /* src: GUESS (low) */ = (AIProcess*)this;
+    Struct_140721f50* inner = (Struct_140721f50*)owner->middleHigh;  // src: GUESS (medium) holds the +8 member, class not in shown headers
     if (inner)
         return (TESPackage*)inner->unk60;
     return (TESPackage*)inner;
@@ -1100,7 +1066,7 @@ TESPackage* AIProcess::GetRunOncePackage() {
 // sub_140722da0: if a1->[+8] and a2 are non-null, return sub_1402ffa60(a2) || sub_14026eb30(a2->vfn[0x380](), a3).
 bool AIProcess::ShouldDisableCharController(TESObjectREFR* target /* src: GUESS (low) */, unsigned int slot /* src: GUESS (low) */) {
     SKD_FN(140722da0);
-    Struct_140722da0_owner* owner /* src: GUESS (low) */ = (Struct_140722da0_owner*)this;
+    AIProcess* owner /* src: GUESS (low) */ = (AIProcess*)this;
     bool result = false;
     if (owner->middleHigh) {
         if (target) {
@@ -1117,7 +1083,7 @@ bool AIProcess::ShouldDisableCharController(TESObjectREFR* target /* src: GUESS 
 // sub_1407233b0: returns pointer to field at +0xB0 of [a1+8], or fallback global DAT_14331c458
 void* AIProcess::GetMovementRotation() {
     SKD_FN(1407233b0);
-    Struct_1407233b0_owner* owner /* src: GUESS (low) */ = (Struct_1407233b0_owner*)this;
+    AIProcess* owner /* src: GUESS (low) */ = (AIProcess*)this;
     Struct_1407233b0_inner* inner = (Struct_1407233b0_inner*)owner->middleHigh;  // src: GUESS (medium)
     if (inner)
         return &inner->rotation;

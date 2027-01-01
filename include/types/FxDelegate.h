@@ -32,9 +32,9 @@ struct FxDelegate {
     clib::BV_FxDelegate_callbacks callbacks;  // 18  CallbackHash (view: our accesses)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD __int64 UnregisterHandler(IMenu* menu /* src: GUESS (medium) */); // sub_14117a990
+    __declspec(noinline) __int64 UnregisterHandler(IMenu* menu /* src: GUESS (medium) */) noexcept; // sub_14117a990
     SKD_METHOD FxDelegate* DeletingDtor(unsigned int flags /* src: GUESS (low) */);       // sub_14117b270
-    SKD_METHOD long long RegisterHandler(IMenu* menu /* src: GUESS (medium) */); // sub_14117a940
+    __declspec(noinline) long long RegisterHandler(IMenu* menu /* src: GUESS (medium) */) noexcept; // sub_14117a940
 };
 
 static_assert(sizeof(FxDelegate) == 0x20, "FxDelegate layout");

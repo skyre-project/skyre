@@ -7,8 +7,8 @@
 #include "types/Actor.h"
 #include "types/BSHandleRefObject.h"
 #include "types/BGSSoundDescriptorForm.h"
-#include "types/Struct_140152b50.h"
-#include "types/Struct_140667100.h"
+#include "types/BSResourceEntry.h"
+#include "types/TaskQueueInterface.h"
 #include "types/NiObject.h"
 #include "types/TESObjectREFR.h"
 #include "types/EffectShaderRuntimeData.h"
@@ -1908,7 +1908,7 @@ void ShaderReferenceEffect::StartParticleShaders() {
                             loaded = nullptr;
                         }
                     }
-                    Struct_140152b50* toFree = (Struct_140152b50*)loaded;
+                    BSResourceEntry* toFree = (BSResourceEntry*)loaded;
                     cur = (Struct_1405e07b0_cur*)cur->next;
                     BSModelDB_ReleaseEntry((char*)toFree);
                 }
@@ -1932,12 +1932,12 @@ void ShaderReferenceEffect::StartParticleShaders() {
                             }
                             unsigned r = BSRandom_UnsignedInt(g_MersenneTwister, tw);
                             unsigned k = 0;
-                            Struct_140152b50* chosen = nullptr;
+                            BSResourceEntry* chosen = nullptr;
                             if (table.count) {
                                 while (true) {
                                     unsigned w = table.weights[k];
                                     if (r < w) {
-                                        chosen = (Struct_140152b50*)table.ptrs[k];
+                                        chosen = (BSResourceEntry*)table.ptrs[k];
                                         table.ptrs[k] = nullptr;
                                         break;
                                     }
@@ -1953,7 +1953,7 @@ void ShaderReferenceEffect::StartParticleShaders() {
                             BSModelDB_ReleaseEntry(nullptr);
 
                             if (chosen) {
-                                NiAVObject* chosenModel = (NiAVObject*)chosen->resource;
+                                NiAVObject* chosenModel = (NiAVObject*)chosen->loadedObject;
                                 if (chosenModel) {
                                     CloneParams cp;
                                     cp.a1 = 0;
@@ -1972,7 +1972,7 @@ void ShaderReferenceEffect::StartParticleShaders() {
 
                                     NiAVObject* clonedModel = (NiAVObject*)NiObject_Clone_dc920(chosenModel, &cp);
                                     if (TaskQueueInterface_ShouldUseTaskQueue()) {
-                                        Struct_140667100* taskQueue = (Struct_140667100*)(*(void**)&TaskQueueInterface_pInstance);
+                                        TaskQueueInterface* taskQueue = (TaskQueueInterface*)(*(void**)&TaskQueueInterface_pInstance);
                                         char* parentNode = (char *)((NiObject*)targetNode)->AsNode();  // class: GUESS (confidence: medium) (read, not recorded)
                                         TaskQueueInterface_QueueNodeAttach(taskQueue, (char*)clonedModel, parentNode, 1, 0);
                                     } else {

@@ -4,7 +4,7 @@
 #include "types/GFxLoadProcess.h"
 #include "types/GFxFontDataCompactedSwf.h"
 #include "types/GMemoryHeap.h"
-#include "types/Struct_140d271d0.h"
+#include "types/GFxStream.h"
 #include <stdint.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
@@ -44,10 +44,10 @@ extern "C" void GArrayDataBase_Reserve_6d3a0(void** self, void* pheapAddr, unsig
 extern "C" int GFxStream_GetTagEndPosition(char* a);  // 140d78120
 extern "C" bool GFxStream_IsVerboseParse(char* a);  // 140d782a0
 extern "C" void GFxStream_PopulateBuffer1(char* a);  // 140d78530
-extern "C" bool GFxStream_PopulateBuffer(Struct_140d271d0* self, int need);  // 140d78540
-extern "C" int GFxStream_ReadRect(Struct_140d271d0* self, float* rect);  // 140d79150
-extern "C" char GFxStream_ReadStringWithLength_79810(Struct_140d271d0* self, unsigned long long* string);  // 140d79810
-extern "C" unsigned int GFxStream_ReadUInt(Struct_140d271d0* self, int numBits);  // 140d79a00
+extern "C" bool GFxStream_PopulateBuffer(GFxStream* self, int need);  // 140d78540
+extern "C" int GFxStream_ReadRect(GFxStream* self, float* rect);  // 140d79150
+extern "C" char GFxStream_ReadStringWithLength_79810(GFxStream* self, unsigned long long* string);  // 140d79810
+extern "C" unsigned int GFxStream_ReadUInt(GFxStream* self, int numBits);  // 140d79a00
 extern "C" long long GFxStream_SetPosition(char* self, int position);  // 140d79cc0
 extern "C" void GFxCompactedFont_AcquireFont_18c40(void* self, int offset);  // 140e18c40
 extern "C" __int64 GFxSwfPathData_EdgesIterator_ctor(__int64 self, __int64 paths);  // 140e246c0
@@ -122,9 +122,9 @@ struct PathData {
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140e1c5b0(GFxFontDataCompactedSwf* a1, GFxLoadProcess* a2, int* a3) {
-    Struct_140d271d0* stream = (Struct_140d271d0*)a2->pAltStream;
+    GFxStream* stream = (GFxStream*)a2->pAltStream;
     if (!stream)
-        stream = (Struct_140d271d0*)&a2->ProcessInfo.Stream;
+        stream = (GFxStream*)&a2->ProcessInfo.Stream;
 
     int tagType = *a3;
     char hasOffsets = 1;
@@ -191,30 +191,30 @@ extern "C" void sub_140e1c5b0(GFxFontDataCompactedSwf* a1, GFxLoadProcess* a2, i
         flags &= ~2u;
     a1->Flags = flags;
 
-    int pos = stream->bufferPosition;
-    int avail = stream->bufferedSize - pos;
-    stream->unusedBitCount = 0;
+    int pos = stream->Pos;
+    int avail = stream->DataSize - pos;
+    stream->UnusedBits = 0;
     if (avail < 1) {
         GFxStream_PopulateBuffer1((char*)stream);
-        pos = stream->bufferPosition;
+        pos = stream->Pos;
     }
-    unsigned char langCode = *(unsigned char*)((char*)stream->buffer + (unsigned int)pos);
-    stream->bufferPosition = pos + 1;
+    unsigned char langCode = *(unsigned char*)((char*)stream->pBuffer + (unsigned int)pos);
+    stream->Pos = pos + 1;
 
     unsigned long long fontName = 0;
     GString_ctor_fc9d0(&fontName);
     GFxStream_ReadStringWithLength_79810(stream, &fontName);
 
-    unsigned int pos2 = stream->bufferPosition;
-    int avail2 = stream->bufferedSize - pos2;
-    stream->unusedBitCount = 0;
+    unsigned int pos2 = stream->Pos;
+    int avail2 = stream->DataSize - pos2;
+    stream->UnusedBits = 0;
     if (avail2 < 2) {
         GFxStream_PopulateBuffer(stream, 2);
-        pos2 = stream->bufferPosition;
+        pos2 = stream->Pos;
     }
-    unsigned char* buf = (unsigned char*)stream->buffer;
+    unsigned char* buf = (unsigned char*)stream->pBuffer;
     int numGlyphs = (buf[pos2 + 1] << 8) | buf[pos2];
-    stream->bufferPosition = pos2 + 2;
+    stream->Pos = pos2 + 2;
     a1->NumGlyphs = numGlyphs;
 
     if (GFxStream_IsVerboseParse((char*)stream)) {
@@ -231,10 +231,10 @@ extern "C" void sub_140e1c5b0(GFxFontDataCompactedSwf* a1, GFxLoadProcess* a2, i
         GFxLogBase_LogParse_634c0(stream, str_LangCode, (int)langCode);
     }
 
-    int curPos = stream->bufferPosition;
-    int curEnd = stream->bufferedSize;
+    int curPos = stream->Pos;
+    int curEnd = stream->DataSize;
     int tableCount = a1->NumGlyphs;
-    int baseOffset = stream->filePosition + curPos - curEnd;
+    int baseOffset = stream->FilePos + curPos - curEnd;
 
     int* offsetsData = nullptr;
     uint64_t offsetsSize = 0;
@@ -243,25 +243,25 @@ extern "C" void sub_140e1c5b0(GFxFontDataCompactedSwf* a1, GFxLoadProcess* a2, i
 
     if (tableCount) {
         int rem = curEnd - curPos;
-        stream->unusedBitCount = 0;
+        stream->UnusedBits = 0;
         int firstOff;
         unsigned int nextPos;
         if (wideOffsets) {
             if (rem < 4)
                 GFxStream_PopulateBuffer(stream, 4);
-            unsigned int p = stream->bufferPosition;
-            unsigned char* b = (unsigned char*)stream->buffer;
+            unsigned int p = stream->Pos;
+            unsigned char* b = (unsigned char*)stream->pBuffer;
             firstOff = b[p] | ((b[p + 1] | ((b[p + 2] | (b[p + 3] << 8)) << 8)) << 8);
             nextPos = p + 4;
         } else {
             if (rem < 2)
                 GFxStream_PopulateBuffer(stream, 2);
-            unsigned int p = stream->bufferPosition;
-            unsigned char* b = (unsigned char*)stream->buffer;
+            unsigned int p = stream->Pos;
+            unsigned char* b = (unsigned char*)stream->pBuffer;
             firstOff = b[p] | (b[p + 1] << 8);
             nextPos = p + 2;
         }
-        stream->bufferPosition = nextPos;
+        stream->Pos = nextPos;
         if (firstOff) {
             uint64_t newSize = offsetsSize + 1;
             GArrayDataBase_Reserve_6d3a0((void**)&arr, &arr, newSize + (newSize >> 2));
@@ -280,17 +280,17 @@ extern "C" void sub_140e1c5b0(GFxFontDataCompactedSwf* a1, GFxLoadProcess* a2, i
     if (wideOffsets) {
         if (tableCount > 1) {
             for (uint64_t i = (unsigned int)(tableCount - 1); i; --i) {
-                unsigned int p = stream->bufferPosition;
-                int rem = stream->bufferedSize - p;
-                stream->unusedBitCount = 0;
+                unsigned int p = stream->Pos;
+                int rem = stream->DataSize - p;
+                stream->UnusedBits = 0;
                 if (rem < 4) {
                     GFxStream_PopulateBuffer(stream, 4);
-                    p = stream->bufferPosition;
+                    p = stream->Pos;
                 }
-                unsigned char* b = (unsigned char*)stream->buffer;
+                unsigned char* b = (unsigned char*)stream->pBuffer;
                 uint64_t nextSz = offsetsSize + 1;
                 int val = b[p] | ((b[p + 1] | ((b[p + 2] | (b[p + 3] << 8)) << 8)) << 8);
-                stream->bufferPosition = p + 4;
+                stream->Pos = p + 4;
                 if (nextSz < offsetsSize) {
                     if (nextSz < (offsetsCap >> 1)) {
                         GArrayDataBase_Reserve_6d3a0((void**)&arr, &arr, nextSz);
@@ -307,32 +307,32 @@ extern "C" void sub_140e1c5b0(GFxFontDataCompactedSwf* a1, GFxLoadProcess* a2, i
                 offsetsData[nextSz - 1] = val;
             }
         }
-        unsigned int p = stream->bufferPosition;
-        int rem = stream->bufferedSize - p;
-        stream->unusedBitCount = 0;
+        unsigned int p = stream->Pos;
+        int rem = stream->DataSize - p;
+        stream->UnusedBits = 0;
         if (rem < 4) {
             GFxStream_PopulateBuffer(stream, 4);
-            p = stream->bufferPosition;
+            p = stream->Pos;
         }
-        unsigned char* b = (unsigned char*)stream->buffer;
+        unsigned char* b = (unsigned char*)stream->pBuffer;
         int hi = b[p + 1] | ((b[p + 2] | (b[p + 3] << 8)) << 8);
         int lo = b[p];
-        stream->bufferPosition = p + 4;
+        stream->Pos = p + 4;
         codeTableOffset = lo | (hi << 8);
     } else {
         if (tableCount > 1) {
             for (uint64_t i = (unsigned int)(tableCount - 1); i; --i) {
-                unsigned int p = stream->bufferPosition;
-                int rem = stream->bufferedSize - p;
-                stream->unusedBitCount = 0;
+                unsigned int p = stream->Pos;
+                int rem = stream->DataSize - p;
+                stream->UnusedBits = 0;
                 if (rem < 2) {
                     GFxStream_PopulateBuffer(stream, 2);
-                    p = stream->bufferPosition;
+                    p = stream->Pos;
                 }
-                unsigned char* b = (unsigned char*)stream->buffer;
+                unsigned char* b = (unsigned char*)stream->pBuffer;
                 uint64_t nextSz = offsetsSize + 1;
                 int val = b[p] | (b[p + 1] << 8);
-                stream->bufferPosition = p + 2;
+                stream->Pos = p + 2;
                 if (nextSz < offsetsSize) {
                     if (nextSz < (offsetsCap >> 1)) {
                         GArrayDataBase_Reserve_6d3a0((void**)&arr, &arr, nextSz);
@@ -349,17 +349,17 @@ extern "C" void sub_140e1c5b0(GFxFontDataCompactedSwf* a1, GFxLoadProcess* a2, i
                 offsetsData[nextSz - 1] = val;
             }
         }
-        unsigned int p = stream->bufferPosition;
-        int rem = stream->bufferedSize - p;
-        stream->unusedBitCount = 0;
+        unsigned int p = stream->Pos;
+        int rem = stream->DataSize - p;
+        stream->UnusedBits = 0;
         if (rem < 2) {
             GFxStream_PopulateBuffer(stream, 2);
-            p = stream->bufferPosition;
+            p = stream->Pos;
         }
-        unsigned char* b = (unsigned char*)stream->buffer;
+        unsigned char* b = (unsigned char*)stream->pBuffer;
         int hi = b[p + 1];
         int lo = b[p];
-        stream->bufferPosition = p + 2;
+        stream->Pos = p + 2;
         codeTableOffset = lo | (hi << 8);
     }
 
@@ -459,7 +459,7 @@ extern "C" void sub_140e1c5b0(GFxFontDataCompactedSwf* a1, GFxLoadProcess* a2, i
             ((GMemoryHeap*)h)->vtbl->Free((GMemoryHeap*)h, memPool);
         }
 
-        int curStreamOff = stream->filePosition + (int)stream->bufferPosition - stream->bufferedSize;
+        int curStreamOff = stream->FilePos + (int)stream->Pos - stream->DataSize;
         if (baseOffset + codeTableOffset != curStreamOff)
             goto cleanup;
     } else {
@@ -473,36 +473,36 @@ extern "C" void sub_140e1c5b0(GFxFontDataCompactedSwf* a1, GFxLoadProcess* a2, i
     GFxLogBase_LogParse_634c0(
         stream,
         str_readingCodeTableAtOffset,
-        stream->filePosition + (int)stream->bufferPosition - stream->bufferedSize);
+        stream->FilePos + (int)stream->Pos - stream->DataSize);
 
     {
         uint64_t gCount = a1->NumGlyphs;
         if ((a1->Flags & 0x4000) != 0) {
             for (uint64_t i = 0; i < gCount; ++i) {
-                unsigned int p = stream->bufferPosition;
-                int rem = stream->bufferedSize - p;
-                stream->unusedBitCount = 0;
+                unsigned int p = stream->Pos;
+                int rem = stream->DataSize - p;
+                stream->UnusedBits = 0;
                 if (rem < 2) {
                     GFxStream_PopulateBuffer(stream, 2);
-                    p = stream->bufferPosition;
+                    p = stream->Pos;
                 }
-                unsigned char* b = (unsigned char*)stream->buffer;
+                unsigned char* b = (unsigned char*)stream->pBuffer;
                 short code = b[p] | (b[p + 1] << 8);
-                stream->bufferPosition = p + 2;
+                stream->Pos = p + 2;
                 GFxFontCompactor_AssignGlyphCode((long long*)compactor, i, code);
             }
         } else {
             for (uint64_t i = 0; i < gCount; ++i) {
-                unsigned int p = stream->bufferPosition;
-                int rem = stream->bufferedSize - p;
-                stream->unusedBitCount = 0;
+                unsigned int p = stream->Pos;
+                int rem = stream->DataSize - p;
+                stream->UnusedBits = 0;
                 if (rem < 1) {
                     GFxStream_PopulateBuffer1((char*)stream);
-                    p = stream->bufferPosition;
+                    p = stream->Pos;
                 }
-                unsigned char* b = (unsigned char*)stream->buffer;
+                unsigned char* b = (unsigned char*)stream->pBuffer;
                 short code = b[p];
-                stream->bufferPosition = p + 1;
+                stream->Pos = p + 1;
                 GFxFontCompactor_AssignGlyphCode((long long*)compactor, i, code);
             }
         }
@@ -511,43 +511,43 @@ extern "C" void sub_140e1c5b0(GFxFontDataCompactedSwf* a1, GFxLoadProcess* a2, i
     if (hasLayout) {
         float layoutScale = (*a3 == 0x4B) ? kFloat_0p05 : kFloat_1_copy10;
 
-        unsigned int p = stream->bufferPosition;
-        if (stream->bufferedSize - (int)p < 2) {
-            stream->unusedBitCount = 0;
+        unsigned int p = stream->Pos;
+        if (stream->DataSize - (int)p < 2) {
+            stream->UnusedBits = 0;
             GFxStream_PopulateBuffer(stream, 2);
-            p = stream->bufferPosition;
+            p = stream->Pos;
         } else {
-            stream->unusedBitCount = 0;
+            stream->UnusedBits = 0;
         }
-        unsigned char* b = (unsigned char*)stream->buffer;
+        unsigned char* b = (unsigned char*)stream->pBuffer;
         short rawAscent = b[p] | (b[p + 1] << 8);
-        stream->bufferPosition = p + 2;
+        stream->Pos = p + 2;
         a1->Ascent = (float)rawAscent * layoutScale;
 
-        p = stream->bufferPosition;
-        if (stream->bufferedSize - (int)p < 2) {
-            stream->unusedBitCount = 0;
+        p = stream->Pos;
+        if (stream->DataSize - (int)p < 2) {
+            stream->UnusedBits = 0;
             GFxStream_PopulateBuffer(stream, 2);
-            p = stream->bufferPosition;
+            p = stream->Pos;
         } else {
-            stream->unusedBitCount = 0;
+            stream->UnusedBits = 0;
         }
-        b = (unsigned char*)stream->buffer;
+        b = (unsigned char*)stream->pBuffer;
         short rawDescent = b[p] | (b[p + 1] << 8);
-        stream->bufferPosition = p + 2;
+        stream->Pos = p + 2;
         a1->Descent = (float)rawDescent * layoutScale;
 
-        p = stream->bufferPosition;
-        if (stream->bufferedSize - (int)p < 2) {
-            stream->unusedBitCount = 0;
+        p = stream->Pos;
+        if (stream->DataSize - (int)p < 2) {
+            stream->UnusedBits = 0;
             GFxStream_PopulateBuffer(stream, 2);
-            p = stream->bufferPosition;
+            p = stream->Pos;
         } else {
-            stream->unusedBitCount = 0;
+            stream->UnusedBits = 0;
         }
-        b = (unsigned char*)stream->buffer;
+        b = (unsigned char*)stream->pBuffer;
         short rawLeading = b[p] | (b[p + 1] << 8);
-        stream->bufferPosition = p + 2;
+        stream->Pos = p + 2;
         float leading = (float)rawLeading * layoutScale;
         a1->Leading = leading;
 
@@ -568,16 +568,16 @@ extern "C" void sub_140e1c5b0(GFxFontDataCompactedSwf* a1, GFxLoadProcess* a2, i
 
         uint64_t gCount = a1->NumGlyphs;
         for (uint64_t i = 0; i < gCount; ++i) {
-            unsigned int ap = stream->bufferPosition;
-            int rem = stream->bufferedSize - ap;
-            stream->unusedBitCount = 0;
+            unsigned int ap = stream->Pos;
+            int rem = stream->DataSize - ap;
+            stream->UnusedBits = 0;
             if (rem < 2) {
                 GFxStream_PopulateBuffer(stream, 2);
-                ap = stream->bufferPosition;
+                ap = stream->Pos;
             }
-            unsigned char* ab = (unsigned char*)stream->buffer;
+            unsigned char* ab = (unsigned char*)stream->pBuffer;
             int advRaw = ab[ap] | (ab[ap + 1] << 8);
-            stream->bufferPosition = ap + 2;
+            stream->Pos = ap + 2;
             int advScaled = ((int)((float)advRaw * layoutScale) * nominalSize) / 1024;
             sub_140e7d920((char*)compactor, (char*)(uintptr_t)(unsigned int)i, (char*)(uintptr_t)(unsigned int)advScaled);
         }
@@ -588,16 +588,16 @@ extern "C" void sub_140e1c5b0(GFxFontDataCompactedSwf* a1, GFxLoadProcess* a2, i
             GFxStream_ReadRect(stream, dummyRect);
         }
 
-        unsigned int kp = stream->bufferPosition;
-        int krem = stream->bufferedSize - kp;
-        stream->unusedBitCount = 0;
+        unsigned int kp = stream->Pos;
+        int krem = stream->DataSize - kp;
+        stream->UnusedBits = 0;
         if (krem < 2) {
             GFxStream_PopulateBuffer(stream, 2);
-            kp = stream->bufferPosition;
+            kp = stream->Pos;
         }
-        unsigned char* kb = (unsigned char*)stream->buffer;
+        unsigned char* kb = (unsigned char*)stream->pBuffer;
         unsigned int kernCount = kb[kp] | (kb[kp + 1] << 8);
-        stream->bufferPosition = kp + 2;
+        stream->Pos = kp + 2;
 
         if (GFxStream_IsVerboseParse((char*)stream)) {
             GFxLogBase_LogParse_634c0(stream, str_KerningCount, kernCount);
@@ -605,54 +605,54 @@ extern "C" void sub_140e1c5b0(GFxFontDataCompactedSwf* a1, GFxLoadProcess* a2, i
 
         for (uint64_t k = kernCount; k; --k) {
             unsigned int f = a1->Flags;
-            stream->unusedBitCount = 0;
-            int rem1 = stream->bufferedSize - (int)stream->bufferPosition;
+            stream->UnusedBits = 0;
+            int rem1 = stream->DataSize - (int)stream->Pos;
             unsigned short code1, code2;
             unsigned int nextP;
             if ((f & 0x4000) != 0) {
                 if (rem1 < 2)
                     GFxStream_PopulateBuffer(stream, 2);
-                unsigned int p1 = stream->bufferPosition;
-                unsigned char* b1 = (unsigned char*)stream->buffer;
+                unsigned int p1 = stream->Pos;
+                unsigned char* b1 = (unsigned char*)stream->pBuffer;
                 code1 = b1[p1] | (b1[p1 + 1] << 8);
-                stream->bufferPosition = p1 + 2;
-                int rem2 = stream->bufferedSize - (p1 + 2);
-                stream->unusedBitCount = 0;
+                stream->Pos = p1 + 2;
+                int rem2 = stream->DataSize - (p1 + 2);
+                stream->UnusedBits = 0;
                 if (rem2 < 2) {
                     GFxStream_PopulateBuffer(stream, 2);
-                    b1 = (unsigned char*)stream->buffer;
+                    b1 = (unsigned char*)stream->pBuffer;
                 }
-                unsigned int p2 = stream->bufferPosition;
+                unsigned int p2 = stream->Pos;
                 code2 = b1[p2] | (b1[p2 + 1] << 8);
                 nextP = p2 + 2;
             } else {
                 if (rem1 < 1)
                     GFxStream_PopulateBuffer1((char*)stream);
-                unsigned int p1 = stream->bufferPosition;
-                unsigned char* b1 = (unsigned char*)stream->buffer;
+                unsigned int p1 = stream->Pos;
+                unsigned char* b1 = (unsigned char*)stream->pBuffer;
                 code1 = b1[p1];
                 unsigned int p2 = p1 + 1;
-                int rem2 = stream->bufferedSize - p2;
-                stream->bufferPosition = p2;
-                stream->unusedBitCount = 0;
+                int rem2 = stream->DataSize - p2;
+                stream->Pos = p2;
+                stream->UnusedBits = 0;
                 if (rem2 < 1) {
                     GFxStream_PopulateBuffer1((char*)stream);
-                    b1 = (unsigned char*)stream->buffer;
-                    p2 = stream->bufferPosition;
+                    b1 = (unsigned char*)stream->pBuffer;
+                    p2 = stream->Pos;
                 }
                 code2 = b1[p2];
                 nextP = p2 + 1;
             }
-            int rem3 = stream->bufferedSize - nextP;
-            stream->bufferPosition = nextP;
-            stream->unusedBitCount = 0;
+            int rem3 = stream->DataSize - nextP;
+            stream->Pos = nextP;
+            stream->UnusedBits = 0;
             if (rem3 < 2) {
                 GFxStream_PopulateBuffer(stream, 2);
-                nextP = stream->bufferPosition;
+                nextP = stream->Pos;
             }
-            unsigned char* b3 = (unsigned char*)stream->buffer;
+            unsigned char* b3 = (unsigned char*)stream->pBuffer;
             short adjRaw = b3[nextP] | (b3[nextP + 1] << 8);
-            stream->bufferPosition = nextP + 2;
+            stream->Pos = nextP + 2;
             int adj = (float)adjRaw * layoutScale;
             if (GFxStream_IsVerboseParse((char*)stream)) {
                 GFxLogBase_LogParse_634c0(stream, str_PairAdj, (int)code1, (int)code2, adj);

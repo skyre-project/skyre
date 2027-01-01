@@ -1,16 +1,10 @@
-// name: ITempEffectFactory_Init  // src: GUESS (confidence: medium) (atexit-registers sub_14178d410, which returns ITempEffectFactory vtable; registers the vtable slot via sub_140)
-// sub_140087980 (44 bytes): compiler-generated static-initializer thunk (form-factory registration).
-// Calls the factory-registration function sub_1404a9760(formType=0x0, &vftable-slot) and atexit()s
-// the destructor stub.  The call carries a -2 EH state frame in retail, modelled with a rethrowing try.
-extern "C" {
-void ITempEffectFactory_RegisterFactory(char type, const void* slot);
-extern char vtbl_1420b2ff0[];
-void dtor_14178d410();
-int atexit(void (*)());
-}
+// name: StaticInit_TempEffectFactory_BSTerrainEffect  // src: GUESS (confidence: high: the vtable and the function that is called)
+#include "temp_effect_factory.h"
 
-extern "C" void sub_140087980()
-{
-    try { ITempEffectFactory_RegisterFactory(0, vtbl_1420b2ff0); } catch (...) { throw; }
-    atexit(dtor_14178d410);
+extern "C" char DAT_1418d8468[];  // ConcreteTempEffectFactory_BSTerrainEffect_0_vftable
+extern "C" temp_effect_factory::Factory<0, ConcreteTempEffectFactory_BSTerrainEffect_0_vftable> DAT_1420b2ff0;
+extern "C" void sub_14178d410();
+
+extern "C" void sub_140087980() {
+    g_ConcreteTempEffectFactory_BSTerrainEffect_0.ConstructStatic(sub_14178d410);
 }

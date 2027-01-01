@@ -118,15 +118,6 @@ struct Struct_1408dbda0_obj {
 };
 static_assert(sizeof(Struct_1408dbda0_obj) == 0x1C, "Struct_1408dbda0_obj layout");
 }
-namespace {
-// Struct_1408dbda0_self: a record only this function uses, as far as it is known; src: SHAPE (used as CombatPathDestinationRef by the code it comes from or goes to, field names from there)
-struct Struct_1408dbda0_self {
-    unsigned char _pad_0[0x8];
-    unsigned char destination[0x18];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of CombatPathDestinationRef)
-    float destinationRadius;                        // 20
-};
-static_assert(sizeof(Struct_1408dbda0_self) == 0x24, "Struct_1408dbda0_self layout");
-}
 struct Pathing;
 extern "C" Pathing* DAT_1431df208;
 extern "C" void* Pathing_MakePathingLocation_d7630(void* ctx, void* buf, float* pos);  // 1404d7630
@@ -293,7 +284,7 @@ uint8_t CombatPathDestinationRef::UpdateRef(CombatPathT* srcRec /* src: GUESS (l
 // the handle in a1 and forward its value to sub_1411cbef0 when the object type is 0x3E; releases the lookup ref.
 void CombatPathDestinationRef::SetupRequest(int* owner /* src: GUESS (low) */) {
     SKD_FN(1408dbda0);
-    Struct_1408dbda0_self* self /* src: GUESS (low) */ = (Struct_1408dbda0_self*)this;
+    CombatPathDestinationRef* self /* src: GUESS (low) */ = (CombatPathDestinationRef*)this;
     BSPathingRequest* target = (BSPathingRequest*)((CombatPath*)owner)->GetRequest();  // src: GUESS (medium) resolved via vtable+0x28
     {
         Tmp t;  // src: GUESS (low) scratch buffer for lookup

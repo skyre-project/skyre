@@ -36,37 +36,33 @@ extern "C" void BSResource_EntryArray_Clear_06ee0(void* p);  // 140506ee0
 extern "C" long long BSResource_ClearEntries_06d40(void* p);  // 140506d40
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
-extern "C" __int64 sub_140506e30(clib::BSTScatterTable* self) {
-    try {
-        Struct_140506e30_table* table = (Struct_140506e30_table*)*(char**)&self->entries;  // src: GUESS (medium)
-        int count;  // src: GUESS (medium)
-        if (table) {
-            count = self->capacity;
-            if (count) {
-                char* entry = (char*)&table->next;  // src: GUESS (medium) entry pointer lives at +0x10 of each 0x18 stride
-                Opaque_140506e30_nullPtr* nullPtr = 0;  // src: GUESS (high)
-                do {
-                    --count;
-                    if (*(void**)entry) {
-                        Opaque_140506e30_obj* obj = (Opaque_140506e30_obj*)((Struct_140506e30_entry*)entry)[-1].heldArray;  // src: GUESS (low)
-                        if (obj) {
-                            BSResource_EntryArray_Clear_06ee0(obj);
-                            operator_delete_sized(obj, 0x38);
-                        }
-                        *(void**)entry = nullPtr;
+extern "C" __int64 sub_140506e30(clib::BSTScatterTable* self) throw(...) {
+    Struct_140506e30_table* table = (Struct_140506e30_table*)*(char**)&self->entries;  // src: GUESS (medium)
+    int count;  // src: GUESS (medium)
+    if (table) {
+        count = self->capacity;
+        if (count) {
+            char* entry = (char*)&table->next;  // src: GUESS (medium) entry pointer lives at +0x10 of each 0x18 stride
+            Opaque_140506e30_nullPtr* nullPtr = 0;  // src: GUESS (high)
+            do {
+                --count;
+                if (*(void**)entry) {
+                    Opaque_140506e30_obj* obj = (Opaque_140506e30_obj*)((Struct_140506e30_entry*)entry)[-1].heldArray;  // src: GUESS (low)
+                    if (obj) {
+                        BSResource_EntryArray_Clear_06ee0(obj);
+                        operator_delete_sized(obj, 0x38);
                     }
-                    entry += 0x18;
-                } while (count);
-                count = self->capacity;
-            }
-        } else {
-            self->capacity = 0;
-            count = 0;
+                    *(void**)entry = nullPtr;
+                }
+                entry += 0x18;
+            } while (count);
+            count = self->capacity;
         }
-        self->free = count;
-        self->good = count;
-        return BSResource_ClearEntries_06d40(((Struct_140506e30_self*)self)->entryArray);
-    } catch (...) {
-        throw;
+    } else {
+        self->capacity = 0;
+        count = 0;
     }
+    self->free = count;
+    self->good = count;
+    return BSResource_ClearEntries_06d40(((Struct_140506e30_self*)self)->entryArray);
 }

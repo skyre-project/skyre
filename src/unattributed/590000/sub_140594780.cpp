@@ -12,16 +12,12 @@ static_assert(sizeof(Struct_140594780_strField) == 0xC, "Struct_140594780_strFie
 struct BSStr;
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
 
-extern "C" unsigned* sub_140594780(unsigned* dst /* src: GUESS (medium) */, unsigned** src /* src: GUESS (medium) */) {
-    try {
-        Struct_140594780_strField* strField = (Struct_140594780_strField*)(dst + 2);  // src: GUESS (medium) BSString member at +8
-        *(unsigned long long*)strField = 0;  // zero the string header before the copy
-        strField->unk08 = 0;
-        *dst = **src;  // key dword
-        BSString_Set_0d710(strField, *(const char**)((char*)*src + 8), 0);
-        dst[6] = (*src)[4];  // dword at +0x18
-    } catch (...) {
-        throw;
-    }
+extern "C" unsigned* sub_140594780(unsigned* dst /* src: GUESS (medium) */, unsigned** src /* src: GUESS (medium) */) throw(...) {
+    Struct_140594780_strField* strField = (Struct_140594780_strField*)(dst + 2);  // src: GUESS (medium) BSString member at +8
+    *(unsigned long long*)strField = 0;  // zero the string header before the copy
+    strField->unk08 = 0;
+    *dst = **src;  // key dword
+    BSString_Set_0d710(strField, *(const char**)((char*)*src + 8), 0);
+    dst[6] = (*src)[4];  // dword at +0x18
     return dst;  // src: GUESS (low)
 }

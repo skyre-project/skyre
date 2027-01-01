@@ -11,19 +11,15 @@ extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor();  // 140ce0f30
 
-extern "C" void** sub_1417acbb0() {
-    try {
-        g_FavoriteItemHandler_TESShout_ShoutAttack_Event = FavoriteShoutHandler_vftable;
-        ShoutAttack_UnregisterSink(&g_FavoriteItemHandler_TESShout_ShoutAttack_Event);
-        if (g_InitFavoriteShoutHandlerStatics_data) {
-            BSTArrayHeapAllocator_Deallocate(&g_InitFavoriteShoutHandlerStatics_data);
-            g_Journal_StatsTab_LoadGame_BSTArrayBase_3 = 0;
-        }
-        BSTArrayBase_dtor_e0ca0();
-        BSTArrayHeapAllocator_dtor();
-        g_FavoriteItemHandler_TESShout_ShoutAttack_Event = BSTEventSink_ShoutAttack_Event_vftable;
-        return (void**)BSTEventSink_ShoutAttack_Event_vftable;
-    } catch (...) {
-        throw;
+extern "C" void** sub_1417acbb0() throw(...) {
+    g_FavoriteItemHandler_TESShout_ShoutAttack_Event = FavoriteShoutHandler_vftable;
+    ShoutAttack_UnregisterSink(&g_FavoriteItemHandler_TESShout_ShoutAttack_Event);
+    if (g_InitFavoriteShoutHandlerStatics_data) {
+        BSTArrayHeapAllocator_Deallocate(&g_InitFavoriteShoutHandlerStatics_data);
+        g_Journal_StatsTab_LoadGame_BSTArrayBase_3 = 0;
     }
+    BSTArrayBase_dtor_e0ca0();
+    BSTArrayHeapAllocator_dtor();
+    g_FavoriteItemHandler_TESShout_ShoutAttack_Event = BSTEventSink_ShoutAttack_Event_vftable;
+    return (void**)BSTEventSink_ShoutAttack_Event_vftable;
 }

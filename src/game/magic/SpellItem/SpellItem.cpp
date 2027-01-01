@@ -447,24 +447,20 @@ void SpellItem::LoadMagicItemChunk(TESFile* mod /* src: GUESS (high) */, unsigne
 // SpellItem ctor (sub_140155c20): vtable setup, base/member init, optional deleting dtor (size 0xe8).
 SpellItem* SpellItem::DeletingDtor(unsigned int flag /* src: GUESS (medium) */) {
     SKD_FN(140155c20);
-    try {
-        // vtables of each embedded base are set in sequence
-        (*(void**)this) = SpellItem_vftable;
-        (*(void**)&static_cast<TESFullName&>(*this)) = SpellItem_vftable_TESFullName;
-        (*(void**)&static_cast<BGSKeywordForm&>(*this)) = SpellItem_vftable_BGSKeywordForm;
-        (*(void**)&static_cast<BGSEquipType&>(*this)) = SpellItem_vftable_BGSEquipType;
-        (*(void**)&static_cast<BGSMenuDisplayObject&>(*this)) = SpellItem_vftable_BGSMenuDisplayObject;
-        (*(void**)&static_cast<TESDescription&>(*this)) = SpellItem_vftable_TESDescription;
-        this->ClearEffects();
-        (*(void**)&static_cast<TESDescription&>(*this)) = BaseFormComponent_vftable;
-        BaseFormComponent_dtor_d8f60(&(*(void**)&static_cast<BGSMenuDisplayObject&>(*this)));
-        (*(void**)&static_cast<BGSEquipType&>(*this)) = BaseFormComponent_vftable;
-        this->MagicItem::Destruct();
-        if (flag & 1)
-            operator_delete_sized(this, 0xe8);
-    } catch (...) {
-        throw;
-    }
+    // vtables of each embedded base are set in sequence
+    (*(void**)this) = SpellItem_vftable;
+    (*(void**)&static_cast<TESFullName&>(*this)) = SpellItem_vftable_TESFullName;
+    (*(void**)&static_cast<BGSKeywordForm&>(*this)) = SpellItem_vftable_BGSKeywordForm;
+    (*(void**)&static_cast<BGSEquipType&>(*this)) = SpellItem_vftable_BGSEquipType;
+    (*(void**)&static_cast<BGSMenuDisplayObject&>(*this)) = SpellItem_vftable_BGSMenuDisplayObject;
+    (*(void**)&static_cast<TESDescription&>(*this)) = SpellItem_vftable_TESDescription;
+    this->ClearEffects();
+    (*(void**)&static_cast<TESDescription&>(*this)) = BaseFormComponent_vftable;
+    BaseFormComponent_dtor_d8f60(&(*(void**)&static_cast<BGSMenuDisplayObject&>(*this)));
+    (*(void**)&static_cast<BGSEquipType&>(*this)) = BaseFormComponent_vftable;
+    this->MagicItem::Destruct();
+    if (flag & 1)
+        operator_delete_sized(this, 0xe8);
     return this;
 }
 

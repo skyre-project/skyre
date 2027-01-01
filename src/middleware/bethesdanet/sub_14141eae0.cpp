@@ -16,13 +16,9 @@ extern "C" void* bnet_CallbackParams_CallbackParams_MessageMove(void* out, void*
 extern "C" void sub_14141e1b0(void* p, void* obj);
 extern "C" void bnet_ReceivedMessage_dtor(void* obj);  // 14141d410
 
-extern "C" void sub_14141eae0(Struct_14141eae0_a1* self /* src: GUESS (medium) */, void* sourceMessage /* src: GUESS (medium) */) {
+extern "C" void sub_14141eae0(Struct_14141eae0_a1* self /* src: GUESS (medium) */, void* sourceMessage /* src: GUESS (medium) */) throw(...) {
     char paramsStorage[720];
-    try {
-        void* message = bnet_CallbackParams_CallbackParams_MessageMove(paramsStorage, sourceMessage);
-        sub_14141e1b0(&self->unk08, message);
-        bnet_ReceivedMessage_dtor(message);
-    } catch (...) {
-        throw;
-    }
+    void* message = bnet_CallbackParams_CallbackParams_MessageMove(paramsStorage, sourceMessage);
+    sub_14141e1b0(&self->unk08, message);
+    bnet_ReceivedMessage_dtor(message);
 }

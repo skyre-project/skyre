@@ -55,22 +55,8 @@ __forceinline ScrapHeap* get_scrap_heap() {
 }
 }
 namespace {
-// Struct_1411ec200_bounds: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// BSNavmeshBounds: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of BSNavmeshBounds at the same offsets
-struct Struct_1411ec200_bounds {
-    unsigned int maxX;                 // 00  src: GUESS (low)
-    unsigned int maxY;                 // 04  src: GUESS (low)
-    unsigned int maxZ;                 // 08  src: GUESS (low)
-    unsigned int minX;                 // 0C  src: GUESS (low)
-    unsigned int minY;                 // 10  src: GUESS (low)
-    unsigned int minZ;                 // 14  src: GUESS (low)
-    unsigned long long triangles;       // 18  // src: FO4_PDB (confidence: medium) (BSNavmeshBounds::pTriangles)
-    unsigned long long vertices;        // 20  // src: FO4_PDB (confidence: medium) (BSNavmeshBounds::pVertices)
-    unsigned short numTriangles;               // 28
-    unsigned short numVertices;               // 2A
-    unsigned char _pad_2C[0x4];
-};
-static_assert(sizeof(Struct_1411ec200_bounds) == 0x30, "Struct_1411ec200_bounds layout");
 }
 namespace {
 // Struct_1411ec460_out: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -120,27 +106,23 @@ void* BSNavmeshBounds::Construct_1411ebd20() {
 void BSNavmeshBounds::Destruct_1411ebd60() {
     SKD_FN(1411ebd60);
     Struct_1411ebd60* self = (Struct_1411ebd60*)this;
-    try {
-        u64 handle18 = (u64)self->triangles;  // src: GUESS (low)
-        if (handle18) {
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                handle18 = (u64)self->triangles;
-            }
-            ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium)
-            heap->Deallocate(handle18);
+    u64 handle18 = (u64)self->triangles;  // src: GUESS (low)
+    if (handle18) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
+            handle18 = (u64)self->triangles;
         }
-        u64 handle20 = (u64)self->vertices;  // src: GUESS (low)
-        if (handle20) {
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                handle20 = (u64)self->vertices;
-            }
-            ScrapHeap* heap2 = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium)
-            heap2->Deallocate(handle20);
+        ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium)
+        heap->Deallocate(handle18);
+    }
+    u64 handle20 = (u64)self->vertices;  // src: GUESS (low)
+    if (handle20) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
+            handle20 = (u64)self->vertices;
         }
-    } catch (...) {
-        throw;
+        ScrapHeap* heap2 = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium)
+        heap2->Deallocate(handle20);
     }
 }
 
@@ -234,31 +216,31 @@ void BSNavmeshBounds::Write(void* archive /* src: GUESS (medium) */) {
 // Resets a 6-float bounds block at +0 and releases the pointers at +0x18 and +0x20 via the manager heap.
 void BSNavmeshBounds::Clear() {
     SKD_FN(1411ec200);
-    Struct_1411ec200_bounds* bounds /* src: GUESS (medium) */ = (Struct_1411ec200_bounds*)this;
+    BSNavmeshBounds* bounds /* src: GUESS (medium) */ = (BSNavmeshBounds*)this;
     // 0xFF7FFFFF = -FLT_MAX, 0x7F7FFFFF = FLT_MAX (min/max sentinels)
-    bounds->maxX = 0xFF7FFFFF;
-    bounds->maxY = 0xFF7FFFFF;
-    bounds->maxZ = 0xFF7FFFFF;
-    bounds->minX = 0x7F7FFFFF;
-    bounds->minY = 0x7F7FFFFF;
-    bounds->minZ = 0x7F7FFFFF;
-    u64 block18 = bounds->triangles;  // src: GUESS (low)
+    (*(unsigned int*)&bounds->boundingBoxMin.x) = 0xFF7FFFFF;
+    (*(unsigned int*)&bounds->boundingBoxMin.y) = 0xFF7FFFFF;
+    (*(unsigned int*)&bounds->boundingBoxMin.z) = 0xFF7FFFFF;
+    (*(unsigned int*)&bounds->boundingBoxMax.x) = 0x7F7FFFFF;
+    (*(unsigned int*)&bounds->boundingBoxMax.y) = 0x7F7FFFFF;
+    (*(unsigned int*)&bounds->boundingBoxMax.z) = 0x7F7FFFFF;
+    u64 block18 = (u64)bounds->triangles;  // src: GUESS (low)
     if (block18) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            block18 = bounds->triangles;
+            block18 = (u64)bounds->triangles;
         }
         // Heap lookup goes through the manager; the block is freed via the heap.
         ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);  // src: GUESS (medium)
         heap->Deallocate(block18);
     }
-    u64 block20 = bounds->vertices;  // src: GUESS (low)
+    u64 block20 = (u64)bounds->vertices;  // src: GUESS (low)
     bounds->triangles = 0;
     bounds->numTriangles = 0;
     if (block20) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            block20 = bounds->vertices;
+            block20 = (u64)bounds->vertices;
         }
         ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);  // src: GUESS (medium)
         heap->Deallocate(block20);

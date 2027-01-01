@@ -144,7 +144,7 @@ struct StatsMenu : public IMenu {
     SKD_METHOD void RotateSkills(float input);           // sub_14097d350
     SKD_METHOD void SendDirectionToMovie();             // sub_14097d860
     SKD_METHOD unsigned GetAvailablePerkCount();        // sub_14097e710
-    SKD_METHOD NiNode* GetSkillNode(int index /* src: GUESS (medium) */);    // sub_14097f1c0
+    __declspec(noinline) NiNode* GetSkillNode(int index /* src: GUESS (medium) */);    // sub_14097f1c0
     SKD_METHOD long long* SelectNode(int64_t* outRef /* src: GUESS (medium) */, float dirX /* src: GUESS (low) */, float dirY /* src: GUESS (low) */, long long* outResult /* src: GUESS (medium) */, char useAltSource /* src: GUESS (low) */);    // sub_14097f250
     SKD_METHOD long long UpdateCurrentSkill();             // sub_14097f700
     SKD_METHOD void SelectPerk();                       // sub_1409790a0

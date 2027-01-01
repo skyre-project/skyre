@@ -20,34 +20,30 @@ struct Struct_14137c260_a1 {
 static_assert(sizeof(Struct_14137c260_a1) == 0x28, "Struct_14137c260_a1 layout");
 }
 extern "C" void bnet_impl_detail_FixedString_Append(void* dst, void* src, unsigned long long n);  // 14137d7c0
-extern "C" void* sub_14137c260(Struct_14137c260_a1* self, void* object /* src: GUESS (low) */) {
+extern "C" void* sub_14137c260(Struct_14137c260_a1* self, void* object /* src: GUESS (low) */) throw(...) {
     unsigned long long* p = (unsigned long long*)self;
     unsigned long long* q = (unsigned long long*)object;
-    try {
-        p[0] = 0;
-        p[1] = 0;
-        p[2] = 0;
-        p[3] = 0;
-        *(unsigned char*)&self->inlineBuffer = 0;
-        p[1] = p[0];
-        if (q[2] == q[0]) {
-            bnet_impl_detail_FixedString_Append(self, ((Struct_14137c260_a2*)object)->inlineBuffer, q[3]);
-        } else {
-            if (self != object) {
-                p[0] = q[0];
-                p[1] = q[1];
-                p[2] = q[2];
-                q[0] = 0;
-                q[1] = 0;
-                q[2] = 0;
-            }
-            p[3] = q[3];
+    p[0] = 0;
+    p[1] = 0;
+    p[2] = 0;
+    p[3] = 0;
+    *(unsigned char*)&self->inlineBuffer = 0;
+    p[1] = p[0];
+    if (q[2] == q[0]) {
+        bnet_impl_detail_FixedString_Append(self, ((Struct_14137c260_a2*)object)->inlineBuffer, q[3]);
+    } else {
+        if (self != object) {
+            p[0] = q[0];
+            p[1] = q[1];
+            p[2] = q[2];
+            q[0] = 0;
+            q[1] = 0;
+            q[2] = 0;
         }
-        q[3] = 0;
-        *((unsigned char*)((Struct_14137c260_a2*)object)->inlineBuffer) = 0;
-        q[1] = q[0];
-        return self;
-    } catch (...) {
-        throw;
+        p[3] = q[3];
     }
+    q[3] = 0;
+    *((unsigned char*)((Struct_14137c260_a2*)object)->inlineBuffer) = 0;
+    q[1] = q[0];
+    return self;
 }

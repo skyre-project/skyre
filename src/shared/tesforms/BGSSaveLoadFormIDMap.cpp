@@ -124,21 +124,17 @@ extern "C" char* DAT_14219ded8;
 char* BGSSaveLoadFormIDMap::Construct_140614ae0() {
     SKD_FN(140614ae0);
     Struct_140614ae0_self* self = (Struct_140614ae0_self*)this;
-    try {
-        (*(unsigned long long*)&self->formIdCapacity) = 0;
-        self->unk14 = 0;
-        self->formIdSentinel = BSTScatterTableKernel_QTerminatorAddr_deadbeef_2;
-        self->formIdEntries = 0;
-        (*(unsigned long long*)&self->indexCapacity) = 0;
-        self->unk44 = 0;
-        self->indexSentinel = BSTScatterTableKernel_QTerminatorAddr_deadbeef_2;
-        self->indexEntries = 0;
-        self->nextIndex = 0;
-        // Final call with key 0; its return value is ignored.
-        BGSSaveLoadFormIDMap_AddFormID((FormIdNumericIndex*)self, 0);
-    } catch (...) {
-        throw;
-    }
+    (*(unsigned long long*)&self->formIdCapacity) = 0;
+    self->unk14 = 0;
+    self->formIdSentinel = BSTScatterTableKernel_QTerminatorAddr_deadbeef_2;
+    self->formIdEntries = 0;
+    (*(unsigned long long*)&self->indexCapacity) = 0;
+    self->unk44 = 0;
+    self->indexSentinel = BSTScatterTableKernel_QTerminatorAddr_deadbeef_2;
+    self->indexEntries = 0;
+    self->nextIndex = 0;
+    // Final call with key 0; its return value is ignored.
+    BGSSaveLoadFormIDMap_AddFormID((FormIdNumericIndex*)self, 0);
     return (char*)self;
 }
 

@@ -17,26 +17,6 @@ struct Struct_140e75590_rgb {
 };
 static_assert(sizeof(Struct_140e75590_rgb) == 0x8, "Struct_140e75590_rgb layout");
 }
-namespace {
-// Struct_140e75b30_out: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140e75b30_out {
-    unsigned char blue;                // 00  src: GUESS (medium)
-    unsigned char green;                // 01  src: GUESS (medium)
-    unsigned char red;                // 02  src: GUESS (medium)
-    unsigned char _pad_3[0x5];
-};
-static_assert(sizeof(Struct_140e75b30_out) == 0x8, "Struct_140e75b30_out layout");
-}
-namespace {
-// Struct_140e75c80_bgr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140e75c80_bgr {
-    unsigned char blue;                // 00  src: GUESS (medium)
-    unsigned char green;                // 01  src: GUESS (medium)
-    unsigned char red;                // 02  src: GUESS (medium)
-    unsigned char _pad_3[0x5];
-};
-static_assert(sizeof(Struct_140e75c80_bgr) == 0x8, "Struct_140e75c80_bgr layout");
-}
 extern "C" float DAT_141b5be28;
 extern "C" double DAT_141977c40;
 extern "C" float DAT_141b5bf6c;
@@ -106,7 +86,7 @@ long long GColor::GetHSV(unsigned int* hue /* src: GUESS (medium) */, unsigned i
 // Decodes packed time/angle pair (a2,a3,a4) into three result bytes at a1[0..2].
 long long GColor::SetHSV(int angle /* src: GUESS (medium) */, int weight /* src: GUESS (low) */, int scale /* src: GUESS (low) */) {
     SKD_FN(140e75b30);
-    Struct_140e75b30_out* out /* src: GUESS (medium) */ = (Struct_140e75b30_out*)this;
+    GColor* out /* src: GUESS (medium) */ = (GColor*)this;
     int wrapped_angle;  // src: GUESS (medium)
     int segment;  // src: GUESS (medium)
     int minute;  // src: GUESS (medium)
@@ -194,7 +174,7 @@ L19:
 // Float HSV to 8-bit BGR color conversion.
 void GColor::SetHSV_140e75c80(float h, float s, float v) {
     SKD_FN(140e75c80);
-    Struct_140e75c80_bgr* bgr = (Struct_140e75c80_bgr*)this;
+    GColor* bgr = (GColor*)this;
     float hueSector = 0.0f;  // src: GUESS (medium) hue scaled to a 0..6 sector range
     float r, g, b;
     if (s == 0.0f) {

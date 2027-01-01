@@ -1,6 +1,6 @@
 // name: deflate_stored  // src: GUESS (confidence: high) (zlib stored-block logic: 0xffff cap, 0x106 lookahead, flush==4 finish, _tr_flush_block calls)
 // sub_140a97980: zlib deflate_stored(deflate_state *s, int flush)
-#include "types/Struct_140a97980.h"
+#include "types/deflate_state.h"
 #include <stdint.h>
 #include <string.h>
 
@@ -44,7 +44,7 @@ __forceinline void flush_pending_inline(ZStream* strm /* src: GUESS (medium) out
 
 }  // namespace
 
-extern "C" int sub_140a97980(Struct_140a97980* self /* src: GUESS (high) deflate_state* */, int flush /* src: GUESS (high) zlib flush mode */) {
+extern "C" int sub_140a97980(deflate_state* self /* src: GUESS (high) deflate_state* */, int flush /* src: GUESS (high) zlib flush mode */) {
     u32 max_block_size = 0xffff;  // src: GUESS (medium) stored block limit, capped at 64K-1
     if ((u32)self->unk18 - 5 < max_block_size)
         max_block_size = (u32)self->unk18 - 5;

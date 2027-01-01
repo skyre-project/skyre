@@ -4,7 +4,7 @@
 #include <windows.h>
 #include "global_names.h"  // global names
 
-extern "C" bool BSTArrayBase_InsertUninitialized(void* count, void* alloc, void* data, unsigned int cap, unsigned int index, int elem);  // 140ce0ab0
+extern "C" bool BSTArrayBase_InsertUninitialized(void* count, void* alloc, void* data, unsigned int cap, unsigned int index, int elem) throw(...);  // 140ce0ab0
 extern "C" char DAT_1417efb40[];
 
 namespace {
@@ -14,15 +14,11 @@ struct ScrapArrayAllocFunctor {  // src: GUESS (low)
 };
 }
 
-extern "C" bool sub_14076b010(clib::BSScrapArray<void>* scrapArray /* src: GUESS (high) */, int index /* src: GUESS (high) */) {
+extern "C" bool sub_14076b010(clib::BSScrapArray<void>* scrapArray /* src: GUESS (high) */, int index /* src: GUESS (high) */) noexcept {
     ScrapArrayAllocFunctor allocFunctor;  // src: GUESS (medium)
     allocFunctor.vt = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     allocFunctor.owner = scrapArray;
-    try {
-        return BSTArrayBase_InsertUninitialized(&scrapArray->size, &allocFunctor,
-                                                scrapArray->data,
-                                                scrapArray->capacity, index, 8);
-    } catch (...) {
-        throw;
-    }
+    return BSTArrayBase_InsertUninitialized(&scrapArray->size, &allocFunctor,
+                                            scrapArray->data,
+                                            scrapArray->capacity, index, 8);
 }

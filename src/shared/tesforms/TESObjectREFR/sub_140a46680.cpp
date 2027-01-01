@@ -2,7 +2,7 @@
 // sub_140a46680: Papyrus TESObjectREFR MoveTo interaction marker native function
 #include "types/TESForm.h"
 #include "types/NiExtraData.h"
-#include "types/Struct_1402da3d0.h"
+#include "types/_nested.h"
 #include "types/SkyrimVM.h"
 #include "types/_enums.h"
 #include "types/NiObjectNET.h"
@@ -158,7 +158,7 @@ extern "C" bool sub_140a46680(VObj* vm /* src: GUESS (medium) */, unsigned int s
                 errObj = targetRef;
                 if (marker) {
                     char transformBuf[112];
-                    float* mat = (float*)targetRef->GetOrientation((Struct_1402da3d0*)transformBuf);  // src: GUESS (medium)
+                    float* mat = (float*)targetRef->GetOrientation((clib::NiMatrix3*)transformBuf);  // src: GUESS (medium)
 
                     float mx = marker->offsetX;  // src: GUESS (low)
                     float my = marker->offsetY;  // src: GUESS (low)

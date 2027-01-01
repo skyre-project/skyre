@@ -14,29 +14,25 @@ static_assert(sizeof(Struct_141453bb0_a1) == 0x28, "Struct_141453bb0_a1 layout")
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
-extern "C" void* sub_141453bb0(Struct_141453bb0_a1* self /* src: GUESS (high) */) {
+extern "C" void* sub_141453bb0(Struct_141453bb0_a1* self /* src: GUESS (high) */) throw(...) {
     unsigned long long i = 0;
     void* result = 0;
-    try {
-        if (self->entryCount) {
-            void** p = (void**)&self->inlineEntries;
-            do {
-                if (*p) {
-                    if (g_bnet_ModDetails_dtor_pItem) {
-                        result = g_bnet_ModDetails_dtor_ptr;
-                        if (result)
-                            result = ((void* (*)(void*))g_bnet_ModDetails_dtor_ptr)(*p);
-                    }
-                    *p = 0;
-                    p[1] = 0;
-                    p[2] = 0;
+    if (self->entryCount) {
+        void** p = (void**)&self->inlineEntries;
+        do {
+            if (*p) {
+                if (g_bnet_ModDetails_dtor_pItem) {
+                    result = g_bnet_ModDetails_dtor_ptr;
+                    if (result)
+                        result = ((void* (*)(void*))g_bnet_ModDetails_dtor_ptr)(*p);
                 }
-                ++i;
-                p += 0xE;
-            } while (i < self->entryCount);
-        }
-    } catch (...) {
-        throw;
+                *p = 0;
+                p[1] = 0;
+                p[2] = 0;
+            }
+            ++i;
+            p += 0xE;
+        } while (i < self->entryCount);
     }
     return result;
 }

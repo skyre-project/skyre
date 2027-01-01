@@ -3,12 +3,10 @@
 #include <intrin.h>
 #include "global_names.h"  // global names
 extern "C" void* DAT_14331db28;
-extern "C" void sub_1417b2030() {
-  try {
+extern "C" void sub_1417b2030() noexcept {
     NiRefObject* o = (NiRefObject*)NiTArray_NiPointer_SetAt_static_pNiRefObject;  // src: GUESS (confidence: low) (read off the code: o -> NiRefObject)
     if (o) {
-      if (_InterlockedExchangeAdd((volatile long*)((char*)&o->_refCount), -1) == 1)
-        o->DeleteThis();
+  if (_InterlockedExchangeAdd((volatile long*)((char*)&o->_refCount), -1) == 1)
+    o->DeleteThis();
     }
-  } catch (...) { throw; }
 }

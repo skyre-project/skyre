@@ -18,14 +18,10 @@ struct Opaque_1414a1410_object;
 
 extern "C" void sub_1414a1410(Struct_1414a1410_slot* slot /* src: GUESS (medium) */) noexcept {
     Opaque_1414a1410_object* object;  // src: GUESS (low)
-    try {
-        object = (Opaque_1414a1410_object*)slot->allocation;
-        if (object) {
-            // Lazy one-time init of the memory manager; once == 2 means already initialised.
-            // MemoryManager::Deallocate(mm, object, false)
-            MemoryManager::Instance().Deallocate(object, false);
-        }
-    } catch (...) {
-        throw;
+    object = (Opaque_1414a1410_object*)slot->allocation;
+    if (object) {
+        // Lazy one-time init of the memory manager; once == 2 means already initialised.
+        // MemoryManager::Deallocate(mm, object, false)
+        MemoryManager::Instance().Deallocate(object, false);
     }
 }

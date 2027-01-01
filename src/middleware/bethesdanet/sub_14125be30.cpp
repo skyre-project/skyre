@@ -40,24 +40,20 @@ extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void*** obj, unsigned int n, unsigned int a);  // 140ce09f0
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 
-extern "C" char* sub_14125be30(Struct_14125be30_a1* self) {
-    try {
-        self->text = nullptr;
-        self->textSize = 0;
-        BSString_Set_0d710((BSStr*)self, str_Empty_19, 0);
-        self->otherText = nullptr;
-        self->otherTextSize = 0;
-        BSString_Set_0d710((BSStr*)&self->otherText, str_Empty_19, 0);
-        self->unk20 = 0;
-        Struct_14125be30_rbx* rbx = (Struct_14125be30_rbx*)&self->entries;
-        BSTArrayHeapAllocator_ctor((char*)rbx);
-        BSTArrayBase_ctor((char*)&rbx->count);
-        void** allocator[2];
-        allocator[0] = (void**)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        allocator[1] = (void**)rbx;
-        BSTArrayBase_InitialReserve(&rbx->count, allocator, 10, 4);
-    } catch (...) {
-        throw;
-    }
+extern "C" char* sub_14125be30(Struct_14125be30_a1* self) throw(...) {
+    self->text = nullptr;
+    self->textSize = 0;
+    BSString_Set_0d710((BSStr*)self, str_Empty_19, 0);
+    self->otherText = nullptr;
+    self->otherTextSize = 0;
+    BSString_Set_0d710((BSStr*)&self->otherText, str_Empty_19, 0);
+    self->unk20 = 0;
+    Struct_14125be30_rbx* rbx = (Struct_14125be30_rbx*)&self->entries;
+    BSTArrayHeapAllocator_ctor((char*)rbx);
+    BSTArrayBase_ctor((char*)&rbx->count);
+    void** allocator[2];
+    allocator[0] = (void**)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+    allocator[1] = (void**)rbx;
+    BSTArrayBase_InitialReserve(&rbx->count, allocator, 10, 4);
     return (char*)self;
 }

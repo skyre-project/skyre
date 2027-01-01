@@ -30,19 +30,15 @@ static_assert(sizeof(Struct_1405f3580_self) == 0x40, "Struct_1405f3580_self layo
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
 extern "C" char* BSTArray_ModListRecord_ctor(void* self, void* arg);  // 1405fbd30
 
-extern "C" void* sub_1405f3580(Struct_1405f3580_self* self /* src: GUESS (high) */, int kind /* src: GUESS (low) */, const char* srcStr /* src: GUESS (medium) */, int value /* src: GUESS (low) */, Struct_1405fbd30* arg /* src: GUESS (low) */) {
-    try {
-        self->typeId = kind;
-        Struct_1405f3580_str* str = (Struct_1405f3580_str*)&self->name;  // BSString field at +8 (src: GUESS (low))
-        str->chars = 0;
-        str->length = 0;
-        BSString_Set_0d710(str, srcStr, 0);  // src: GUESS (low)
-        self->initialValue = value;
-        self->unk28 = 0;
-        self->unk30 = 0;
-        BSTArray_ModListRecord_ctor(&self->modRecords, arg);  // sub-object init
-    } catch (...) {
-        throw;
-    }
+extern "C" void* sub_1405f3580(Struct_1405f3580_self* self /* src: GUESS (high) */, int kind /* src: GUESS (low) */, const char* srcStr /* src: GUESS (medium) */, int value /* src: GUESS (low) */, Struct_1405fbd30* arg /* src: GUESS (low) */) throw(...) {
+    self->typeId = kind;
+    Struct_1405f3580_str* str = (Struct_1405f3580_str*)&self->name;  // BSString field at +8 (src: GUESS (low))
+    str->chars = 0;
+    str->length = 0;
+    BSString_Set_0d710(str, srcStr, 0);  // src: GUESS (low)
+    self->initialValue = value;
+    self->unk28 = 0;
+    self->unk30 = 0;
+    BSTArray_ModListRecord_ctor(&self->modRecords, arg);  // sub-object init
     return self;
 }

@@ -8,6 +8,7 @@
 #include <windows.h>
 #include "global_names.h"  // global names
 #include "types/BGSLoadGameBuffer.h"
+#include "new_object.h"
 namespace {
 // Struct_140870fc0_tlsBase: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140870fc0_tlsBase {
@@ -34,7 +35,6 @@ extern "C" void CombatBehaviorThread_SetStatus(void* combatMgr /* src: GUESS (me
 extern "C" char DAT_1418ed270[];
 struct CombatBehaviorTreeNode;
 struct MemoryManager;
-extern "C" CombatBehaviorTreeNode* CombatBehaviorTreeNode_ctor(CombatBehaviorTreeNode* a);
 extern "C" void AITimer_LoadGame(float* self, BGSLoadGameBuffer* stream);
 
 // sub_140870fc0  name: CombatBehaviorRepeat::Update  // src: LE_MAP (matched by hand, confidence: high: object order, vtable slot of the function that jumps to it; CombatBehaviorRepeat::Update: slot 4, Update, of CombatBehaviorTreeNodeObjectBase<CombatBehaviorRepeat> jumps to it)
@@ -77,27 +77,27 @@ void CombatBehaviorRepeat::Update() {
     }
 }
 
+MADE_BY(CombatBehaviorTreeNode_Base, 0x28, 1408752f0);
+namespace made {
+namespace {
+// zeroed before its constructor runs
+struct CombatBehaviorTreeNode : CombatBehaviorTreeNode_Base {};
+}
+}  // namespace made
+namespace made {
+namespace {
+struct CombatBehaviorTreeNodeObject_CombatBehaviorRepeat : CombatBehaviorTreeNode {
+    __forceinline CombatBehaviorTreeNodeObject_CombatBehaviorRepeat() : CombatBehaviorTreeNode() { vtable = CombatBehaviorTreeNodeObject_CombatBehaviorRepeat_vftable; }
+};
+}
+}  // namespace made
+
 // sub_14087bf20  name: CombatBehaviorRepeat::Create  // src: GUESS (confidence: medium) (allocates 0x28-byte node from MemoryManager, runs the BehaviorTreeNode ctor, sets vtable, returns it)
 // sub_14087bf20: lazy-init MM, allocate 0x28-byte CombatBehaviorRepeat node, zero fields, run ctor, set vtable.
 // static
 unsigned long long* CombatBehaviorRepeat::Create() {
     SKD_FN(14087bf20);
-    try {
-        // one-time init of the memory manager before the first allocation
-        CombatBehaviorTreeNodeObject* node = (CombatBehaviorTreeNodeObject*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium)
-        if (!node)
-            return nullptr;
-        ((unsigned long long*)node)[0] = 0;
-        node->name.data = 0;
-        node->parent = 0;
-        node->children = 0;
-        *(unsigned long long*)&node->childCount = 0;
-        CombatBehaviorTreeNode_ctor(node);  // src: GUESS (low)
-        *(char**)node = CombatBehaviorTreeNodeObject_CombatBehaviorRepeat_vftable;
-        return (unsigned long long*)node;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    return (unsigned long long*)new made::CombatBehaviorTreeNodeObject_CombatBehaviorRepeat;
 }
 
 // sub_140871130  name: CombatBehaviorRepeat::LoadGame  // src: FO4_PDB (order: between 140870c60 and 1408712e0; bytes alike, no other candidate close, callees or strings agree; FO4 size 64, here 79)

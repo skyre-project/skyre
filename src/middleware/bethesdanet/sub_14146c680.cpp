@@ -54,50 +54,48 @@ static __forceinline void freeTmp(WTmp& t) {
         g_bnet_ModDetails_dtor_ptr(t.begin);
 }
 
-extern "C" unsigned long long sub_14146c680(CFixed* self /* src: GUESS (high) */, void* text /* src: GUESS (medium) */, unsigned long long length /* src: GUESS (medium) */) {
-    try {
-        self->len = 0;
-        char* dst = self->inl;
-        self->inl[0] = 0;
-        unsigned long long r = (unsigned long long)self->begin;
-        self->end = self->begin;
-        if (length) {
-            WTmp t;
-            t.begin = 0;
-            t.cap = 0;
-            t.len = 0;
-            t.inl[0] = 0;
-            t.end = 0;
-            FixedString_Append_64260(&t, text, length);
-            unsigned long long n = bnet_WideToUtf8(0, 0, tdata(t), length);
-            if (n == 0xFFFFFFFFFFFFFFFFULL) {
-                reportFail(t, "FixedString Error: StringUtil::WCharToChar() count failed: Dump: %ls", true);
-                freeTmp(t);
-            } else {
-                if (self->cap == self->begin) {
-                    if (n <= 0x7F) {
-                        unsigned long long cur = self->len;
-                        if (n <= cur)
-                            self->inl[n] = 0;
-                        else
-                            memset(self->inl + cur, 0, n - cur + 1);
-                    } else {
-                        FixedString_resize_68070(self, n + 1);
-                        crt_memcpy_s_6e6c0(self->begin, self->cap - self->begin, self->inl, self->len + 1);
-                    }
+extern "C" unsigned long long sub_14146c680(CFixed* self /* src: GUESS (high) */, void* text /* src: GUESS (medium) */, unsigned long long length /* src: GUESS (medium) */) throw(...) {
+    self->len = 0;
+    char* dst = self->inl;
+    self->inl[0] = 0;
+    unsigned long long r = (unsigned long long)self->begin;
+    self->end = self->begin;
+    if (length) {
+        WTmp t;
+        t.begin = 0;
+        t.cap = 0;
+        t.len = 0;
+        t.inl[0] = 0;
+        t.end = 0;
+        FixedString_Append_64260(&t, text, length);
+        unsigned long long n = bnet_WideToUtf8(0, 0, tdata(t), length);
+        if (n == 0xFFFFFFFFFFFFFFFFULL) {
+            reportFail(t, "FixedString Error: StringUtil::WCharToChar() count failed: Dump: %ls", true);
+            freeTmp(t);
+        } else {
+            if (self->cap == self->begin) {
+                if (n <= 0x7F) {
+                    unsigned long long cur = self->len;
+                    if (n <= cur)
+                        self->inl[n] = 0;
+                    else
+                        memset(self->inl + cur, 0, n - cur + 1);
                 } else {
                     FixedString_resize_68070(self, n + 1);
+                    crt_memcpy_s_6e6c0(self->begin, self->cap - self->begin, self->inl, self->len + 1);
                 }
-                self->len = n;
-                const wchar_t* src = tdata(t);
-                if (self->cap != self->begin)
-                    dst = self->begin;
-                r = bnet_WideToUtf8(dst, n + 1, src, length);
-                if (r == 0xFFFFFFFFFFFFFFFFULL)
-                    reportFail(t, "FixedString Error: StringUtil::WCharToChar() failed: Dump: %ls", false);
-                freeTmp(t);
+            } else {
+                FixedString_resize_68070(self, n + 1);
             }
+            self->len = n;
+            const wchar_t* src = tdata(t);
+            if (self->cap != self->begin)
+                dst = self->begin;
+            r = bnet_WideToUtf8(dst, n + 1, src, length);
+            if (r == 0xFFFFFFFFFFFFFFFFULL)
+                reportFail(t, "FixedString Error: StringUtil::WCharToChar() failed: Dump: %ls", false);
+            freeTmp(t);
         }
-        return r;
-    } catch (...) { throw; }
+    }
+    return r;
 }

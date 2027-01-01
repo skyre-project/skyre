@@ -32,7 +32,7 @@ struct BSNavmeshReferenceObstacleArray : public NiRefObject {
     clib::BSTArray<void> obstacles;           // 18  BSTArray<void>  // src: FO4_PDB +0x18 (old: unk18)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSNavmeshReferenceObstacleArray* Construct();           // sub_1404d2980
+    __declspec(noinline) BSNavmeshReferenceObstacleArray* Construct();           // sub_1404d2980
     SKD_METHOD void** Destruct();                       // sub_1404d3110
     SKD_METHOD BSNavmeshReferenceObstacleArray* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1404d38a0
 };

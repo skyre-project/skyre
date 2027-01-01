@@ -15,19 +15,15 @@ static_assert(sizeof(Struct_1410b1020_arrayHeader) == 0x18, "Struct_1410b1020_ar
 }
 extern "C" char DAT_1420bce08[];
 
-extern "C" long long sub_1410b1020(Struct_1410b1020_arrayHeader* arrayHeader /* src: GUESS (high) */) {
+extern "C" long long sub_1410b1020(Struct_1410b1020_arrayHeader* arrayHeader /* src: GUESS (high) */) throw(...) {
     long long callResult;  // src: GUESS (medium)
     // reset element count
     arrayHeader->count = 0;
     int capacity = arrayHeader->capacity;  // src: GUESS (medium)
-    try {
-        // a non-negative capacity means the buffer is owned and must be freed
-        if (capacity >= 0) {
-            unsigned allocSize = (unsigned)(capacity & 0x3fffffff) << 4;  // src: GUESS (medium)
-            callResult = ((long long (*)(void*, void*, unsigned))(*(hkContainerHeapAllocator__Allocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)(hkContainerHeapAllocator_s_alloc, arrayHeader->entries, allocSize);
-        }
-    } catch (...) {
-        throw;
+    // a non-negative capacity means the buffer is owned and must be freed
+    if (capacity >= 0) {
+        unsigned allocSize = (unsigned)(capacity & 0x3fffffff) << 4;  // src: GUESS (medium)
+        callResult = ((long long (*)(void*, void*, unsigned))(*(hkContainerHeapAllocator__Allocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)(hkContainerHeapAllocator_s_alloc, arrayHeader->entries, allocSize);
     }
     arrayHeader->entries = 0;
     arrayHeader->capacity = 0x80000000u;

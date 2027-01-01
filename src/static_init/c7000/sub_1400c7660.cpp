@@ -1,18 +1,10 @@
-// name: StaticInit_InitArray22AndRegisterAtExit  // src: GUESS (confidence: low) (static-init thunk; calls helper with count 0x16 and a global descriptor, then atexitdtor)
-// sub_1400c7660 -- static-initializer thunk: run an init helper with (count, descriptor),
-// then register the global's atexit destructor. EH scope modelled as try/catch(...){throw;}.
-#include <stdlib.h>
-#include "global_names.h"
+// name: SkyrimScript::ConcreteDelayFunctorFactory<CastFunctor, 22>::StaticInit  // src: EXE (the object it constructs is the static one of SkyrimScript::ConcreteDelayFunctorFactory<CastFunctor, 22>, by its RTTI)
+#include "delay_functor_factory.h"
 
-extern "C" void SkyrimScript_DelayFunctorFactory_RegisterFactory(unsigned int n, void* desc);  // 1409b2970
-extern "C" void dtor_1417aefc0(void);
-extern "C" char DAT_1420bcc10[];
+extern "C" char DAT_1419a2f00[];
+extern "C" delay_functor_factory::Factory<22, SkyrimScript_ConcreteDelayFunctorFactory_SkyrimScript_CastFunctor_22_vftable> DAT_1420bcc10;
+extern "C" void SkyrimScript_ConcreteDelayFunctorFactory_CastFunctor_22_dtor();  // 1417aefc0
 
-extern "C" void sub_1400c7660(void) {
-  try {
-    SkyrimScript_DelayFunctorFactory_RegisterFactory(0x16, g_SkyrimScript_ConcreteDelayFunctorFactory_SkyrimScript_CastFunctor_22);
-  } catch (...) {
-    throw;
-  }
-  atexit(dtor_1417aefc0);
+extern "C" void sub_1400c7660() {
+    g_SkyrimScript_ConcreteDelayFunctorFactory_SkyrimScript_CastFunctor_22.ConstructStatic(SkyrimScript_ConcreteDelayFunctorFactory_CastFunctor_22_dtor);
 }

@@ -145,7 +145,7 @@ struct TESWaterForm : public TESForm, public TESFullName, public TESAttackDamage
     clib::NiPoint3 angularVelocity;           // 254  NiPoint3
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD TESWaterForm* Construct();               // sub_1403060e0
+    __declspec(noinline) TESWaterForm* Construct();               // sub_1403060e0
     SKD_METHOD void Destruct();                         // sub_140306300
     SKD_METHOD long long GetNoiseTexture(int idx /* src: GUESS (high) */); // sub_140307100
     SKD_METHOD TESWaterForm* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_1403078e0

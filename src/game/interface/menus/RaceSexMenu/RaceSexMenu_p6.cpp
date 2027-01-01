@@ -64,17 +64,6 @@ struct CbRec {
 }
 struct BSFaceGenNiNode;
 struct TESNPC;
-namespace {
-// Struct_14096c470_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14096c470_self {
-    unsigned char _pad_0[0x188];
-    unsigned int subIndex;  // 188  src: GUESS (low)
-    unsigned char _pad_18C[0xC];
-    unsigned int typeIndex;  // 198  src: GUESS (low)
-    unsigned char _pad_19C[0x4];
-};
-static_assert(sizeof(Struct_14096c470_self) == 0x1A0, "Struct_14096c470_self layout");
-}
 extern "C" void* DAT_14219e5e0;
 extern "C" float sub_1403bf300(void* a, void* b);
 extern "C" void* TESNPC_GetMorphNameForSlider(int a, float b);  // 1403bf460
@@ -152,14 +141,14 @@ unsigned long long RaceSexMenu::ShowVirtualKeyboard() {
 // scales/stores a per-slot float value via the runtime tables.
 void RaceSexMenu::ChangePreset_14096c470(float value /* src: GUESS (medium) */, unsigned int slotIndex /* src: GUESS (medium) */) {
     SKD_FN(14096c470);
-    Struct_14096c470_self* self /* src: GUESS (high) */ = (Struct_14096c470_self*)this;
+    RaceSexMenu* self /* src: GUESS (high) */ = (RaceSexMenu*)this;
     unsigned floatMaxBits = 0x7F7FFFFFu;  // src: GUESS (high) FLT_MAX bit pattern, used as "no value" sentinel
     TESNPC* ctxA = (TESNPC*)((unsigned long long (*)(char* a))Actor_GetActorBase)((char*)g_pPlayer);  // src: GUESS (low)
     BSFaceGenNiNode* ctxB = g_pPlayer->GetFaceNodeSkinned();  // src: GUESS (low)
     unsigned long long slotOffset = (unsigned long long)slotIndex * 0x138ull;  // src: GUESS (medium)
-    unsigned long long typeIndex = self->typeIndex;  // src: GUESS (medium)
+    unsigned long long typeIndex = (*(unsigned int*)&self->sex);  // src: GUESS (medium)
     char* tableA = *(char**)((char*)self + typeIndex * 0x18ull + 0x140);  // src: GUESS (low)
-    unsigned long long subIndex = self->subIndex;  // src: GUESS (low)
+    unsigned long long subIndex = (*(unsigned int*)&self->raceIndex);  // src: GUESS (low)
     char* entry = *(char**)(tableA + subIndex * 0x28ull + 8);  // src: GUESS (low)
     unsigned int slotId = *(unsigned int*)(entry + slotOffset + 0x124);  // src: GUESS (medium)
     unsigned long long ctxC = ((unsigned long long (*)(char* a))Actor_GetActorBase)((char*)g_pPlayer);  // src: GUESS (low)
@@ -172,9 +161,9 @@ void RaceSexMenu::ChangePreset_14096c470(float value /* src: GUESS (medium) */, 
     BSFaceGenManager_ApplyCharGenMorphToHead_329a0(BSFaceGenManager_pInstance, ctxB, ctxA, &strResult, fabsf(value) - fabsf(scaledValue));  // Menu_DispatchWithFrame
     TESNPC* ctxD = (TESNPC*)((unsigned long long (*)(char* a))Actor_GetActorBase)((char*)g_pPlayer);  // src: GUESS (low)
     ctxD->SetFaceMorphValue(slotId, value);  // TESNPC::SetFaceMorphValue
-    typeIndex = self->typeIndex;
+    typeIndex = (*(unsigned int*)&self->sex);
     tableA = *(char**)((char*)self + typeIndex * 0x18ull + 0x140);
-    subIndex = self->subIndex;
+    subIndex = (*(unsigned int*)&self->raceIndex);
     entry = *(char**)(tableA + subIndex * 0x28ull + 8);
     *(float*)(entry + slotOffset + 0x130) = value;
     BSFixedString_Release(&strResult);  // BSFixedString::Release

@@ -4,7 +4,7 @@
 #include "types/BSRandom.h"
 #include "types/TESObjectREFR.h"
 #include "types/Actor.h"
-#include "types/Struct_140877130.h"
+#include "types/CombatController.h"
 #include "types/CombatPathT.h"
 #include "types/MemoryManager.h"
 #include "types/NiRefObject.h"
@@ -141,7 +141,7 @@ void CombatBehaviorDiveBomb::Enter() {
     SKD_FN(1408a9550);
     CombatBehaviorDiveBomb* ctrlSlot /* src: GUESS (medium) */ = this;
     // first actor pair comes from the per-thread combat context
-    Struct_140877130* actorCtx1 = (Struct_140877130*)*(char**)(((Struct_1408a9550_currentThread*)tls_currentThread)->controller + 0x20);  // src: GUESS (medium)
+    CombatController* actorCtx1 = (CombatController*)*(char**)(((Struct_1408a9550_currentThread*)tls_currentThread)->controller + 0x20);  // src: GUESS (medium)
     Actor* targetActor;  // src: GUESS (low)
     unsigned handle1;  // src: GUESS (high)
     if (actorCtx1->cacheCount) {
@@ -164,7 +164,7 @@ void CombatBehaviorDiveBomb::Enter() {
     guard1.p2 = (char*)targetActor;
 
     // second actor pair, same resolution path
-    Struct_140877130* actorCtx2 = (Struct_140877130*)*(char**)(((Struct_1408a9550_currentThread*)tls_currentThread)->controller + 0x20);  // src: GUESS (medium)
+    CombatController* actorCtx2 = (CombatController*)*(char**)(((Struct_1408a9550_currentThread*)tls_currentThread)->controller + 0x20);  // src: GUESS (medium)
     TESObjectREFR* selfActor;  // src: GUESS (low) [retyped selfActor -> TESObjectREFR: GUESS (confidence: medium), read off the code]
     unsigned handle2;  // src: GUESS (high)
     if (actorCtx2->cacheCount) {

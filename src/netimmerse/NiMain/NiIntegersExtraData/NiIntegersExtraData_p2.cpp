@@ -127,21 +127,17 @@ NiIntegersExtraData* NiIntegersExtraData::Create() {
 NiIntegersExtraData* NiIntegersExtraData::Create_141002250() {
     SKD_FN(141002250);
     BSWArray* obj;  // src: GUESS (medium)
-    try {
-        BSWArray* mem = (BSWArray*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (high)
-        obj = mem;
-        if (mem) {
-            mem->Construct_140ef9a70();
-            obj->value = 0;
-            obj->size = 0;
-            (*(void**)obj) = BSWArray_vftable;
-            NiExtraData_SetName(obj, BSWArray_TagS);
-        } else {
-            obj = 0;
-        }
-        NiExtraData_SetName(obj, g_EmptyFS);
-    } catch (...) {
-        throw;
+    BSWArray* mem = (BSWArray*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (high)
+    obj = mem;
+    if (mem) {
+        mem->Construct_140ef9a70();
+        obj->value = 0;
+        obj->size = 0;
+        (*(void**)obj) = BSWArray_vftable;
+        NiExtraData_SetName(obj, BSWArray_TagS);
+    } else {
+        obj = 0;
     }
+    NiExtraData_SetName(obj, g_EmptyFS);
     return obj;  // src: GUESS (low)
 }

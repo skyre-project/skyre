@@ -7,7 +7,7 @@
 
 extern "C" char DAT_1420bce08[];
 
-extern "C" void sub_141061500(clib::BSTArray<void>* header /* src: GUESS (medium) */) {
+extern "C" void sub_141061500(clib::BSTArray<void>* header /* src: GUESS (medium) */) throw(...) {
     header->capacity = 0;
     int capacity = header->pad0C;  // src: GUESS (medium)
     if (capacity < 0) {
@@ -15,12 +15,8 @@ extern "C" void sub_141061500(clib::BSTArray<void>* header /* src: GUESS (medium
         header->pad0C = 0x80000000u;
         return;
     }
-    try {
-        ((void (*)(void*, void*, unsigned int))(*(hkContainerHeapAllocator__Allocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)(
-            hkContainerHeapAllocator_s_alloc, header->data, 4u * ((unsigned int)capacity & 0x3fffffffu));
-    } catch (...) {
-        throw;
-    }
+    ((void (*)(void*, void*, unsigned int))(*(hkContainerHeapAllocator__Allocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)(
+        hkContainerHeapAllocator_s_alloc, header->data, 4u * ((unsigned int)capacity & 0x3fffffffu));
     header->data = 0;
     header->pad0C = 0x80000000u;
 }

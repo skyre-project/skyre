@@ -41,7 +41,7 @@ static_assert(sizeof(BleedoutCameraState_vtbl) == 0x80, "BleedoutCameraState vta
 struct BleedoutCameraState : public ThirdPersonState {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~BleedoutCameraState();              // slot 000
-    virtual SKD_METHOD void Begin() override;           // slot 001  sub_1408f3b90
+    virtual __declspec(noinline) void Begin() override;           // slot 001  sub_1408f3b90
     virtual SKD_METHOD void End() override;             // slot 002  sub_1408f3cd0
     virtual void Update(void* nextState) override;      // slot 003  retail: sub_1408f3d40
 

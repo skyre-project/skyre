@@ -37,7 +37,7 @@ struct BGSDistantTreeBlock {
     SKD_METHOD void Read(Opaque_14050b670_stream__p* stream__p);          // sub_14050b670
     SKD_METHOD __int64 UpdateShaderProperties();        // sub_14050bc00
     SKD_METHOD void SetupInstanceVB(BSInstanceTriShape* input__p);     // sub_14050c6d0
-    SKD_METHOD void Destruct_14050ac70();               // sub_14050ac70
+    __declspec(noinline) void Destruct_14050ac70();               // sub_14050ac70
     static SKD_METHOD void ReadTypes(void* stream__p);  // sub_14050b8b0
     SKD_METHOD void UpdateTreeVisibility();             // sub_14050bc80
     static SKD_METHOD unsigned int DeallocateStaticData(); // sub_14050bfa0

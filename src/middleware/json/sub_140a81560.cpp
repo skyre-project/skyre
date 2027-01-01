@@ -36,19 +36,15 @@ struct Struct_140a81560_a1 {
 };
 static_assert(sizeof(Struct_140a81560_a1) == 0x10, "Struct_140a81560_a1 layout");
 }
-extern "C" void std_Tree_Erase_7e770(void* self, void* next);  // 140a7e770
+extern "C" void std_Tree_Erase_7e770(void* self, void* next) throw(...);  // 140a7e770
 
 extern "C" long long sub_140a81560(Struct_140a81560_a1* self /* src: GUESS (medium) */) noexcept {
-    try {
-        Struct_140a81560_v2* unk00 = (Struct_140a81560_v2*)self->head;
-        std_Tree_Erase_7e770(self, unk00->parent);
-        ((Struct_140a81560_unk00*)self->head)->parent = (long long)unk00;
-        *(long long*)(self->head) = (long long)unk00;
-        Struct_140a81560_result* result = (Struct_140a81560_result*)self->head;
-        result->right = (long long)unk00;
-        self->size = 0;
-        return (long long)result;
-    } catch (...) {
-        throw;
-    }
+    Struct_140a81560_v2* unk00 = (Struct_140a81560_v2*)self->head;
+    std_Tree_Erase_7e770(self, unk00->parent);
+    ((Struct_140a81560_unk00*)self->head)->parent = (long long)unk00;
+    *(long long*)(self->head) = (long long)unk00;
+    Struct_140a81560_result* result = (Struct_140a81560_result*)self->head;
+    result->right = (long long)unk00;
+    self->size = 0;
+    return (long long)result;
 }

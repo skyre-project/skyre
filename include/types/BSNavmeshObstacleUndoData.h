@@ -44,7 +44,7 @@ struct BSNavmeshObstacleUndoData : public NiRefObject {
     clib::BSTArray<void> addedDisabledLinks;  // A8  BSTArray<void>  // src: GUESS (confidence: high) (link ids added to the navmesh disabled list and removed again)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSNavmeshObstacleUndoData* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_141250330
+    __declspec(noinline) BSNavmeshObstacleUndoData* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_141250330
 };
 
 static_assert(sizeof(BSNavmeshObstacleUndoData) == 0xC0, "BSNavmeshObstacleUndoData layout");

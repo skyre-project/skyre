@@ -1,7 +1,7 @@
 // name: MainMenu::OpenMainMenu  // src: GUESS (confidence: high) (shows the fader if needed and queues the show message for the main menu; bool goes into the message)
 // Frame-update pass: gates on global state, resolves handle array entries, rebuilds the list and tears down temporaries.
 #include "types/TESDataHandler.h"
-#include "types/Struct_140352f10.h"
+#include "types/UI.h"
 #include "types/TESFile.h"
 #include "types/BSWin32SystemUtility.h"
 #include "types/InterfaceStrings.h"
@@ -41,7 +41,7 @@ extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* a);  // 140ce0f30
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" bool UI_GetMenuOpen_69530(char* self, Struct_141169d20* lookupKey);  // 141169530
-extern "C" Struct_140352f10* SendUIMessage_6eb60(char* a1, int msgType, char payloadFlag);  // 14116eb60
+extern "C" void* SendUIMessage_6eb60(char* a1, int msgType, char payloadFlag);  // 14116eb60
 extern "C" BSWin32SystemUtility* BSWin32SystemUtility_func(void);  // 141598ef0
 extern "C" bool BSSystemUtility_CallVirtualSlot8(void* a);  // 1415993d0
 extern "C" bool ReturnFalse_99440(void* a);  // 141599440

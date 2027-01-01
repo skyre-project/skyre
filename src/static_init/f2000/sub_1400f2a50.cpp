@@ -15,22 +15,18 @@ extern "C" int BSCRC32_GenerateCRC_e2240(unsigned* out, const char* s, int mode)
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" int sub_1400f2a50(void* singletonSrc /* src: GUESS (medium) */) {
-    try {
-        int savedID = MovementMessageWarpToLocation_GetClassType_icrc;
-        if (!savedID) {
-            BSCRC32_GenerateCRC_e2240((unsigned*)&MovementMessageWarpToLocation_GetClassType_icrc, "MovementMessageWarpToLocation", 0);
-            savedID = MovementMessageWarpToLocation_GetClassType_icrc;
-        }
-        int typeID = savedID;
-        DAT_143350a78 = (void*)AutoRegisterFactory_BSTDerivedCreator_MovementMessageWarpToLocation_MovementMessage_BSTSmartPointerPathingFact;
-        void** factory = &DAT_143350a78;
-        Struct_1407a6be0* factoryTable = (Struct_1407a6be0*)((char*)BSTSingletonImplicit_QInstance_a6e20(singletonSrc) + 8);  // src: GUESS (confidence: low) (read off the code: v2 -> Struct_1407a6be0)
-        char inserted;
-        BSTScatterTable_Insert_a6be0(factoryTable, (unsigned*)&typeID, (void**)&factory, &inserted);
-        DAT_143350a78 = (void*)AutoRegisterPathing_MovementMessageWarpToLocation_BSTSmartPointerPathingFactoryManager_MovementMessage_64_vfta;
-        return crt_atexit(sub_1417b6a80);
-    } catch (...) {
-        throw;
+extern "C" int sub_1400f2a50(void* singletonSrc /* src: GUESS (medium) */) throw(...) {
+    int savedID = MovementMessageWarpToLocation_GetClassType_icrc;
+    if (!savedID) {
+        BSCRC32_GenerateCRC_e2240((unsigned*)&MovementMessageWarpToLocation_GetClassType_icrc, "MovementMessageWarpToLocation", 0);
+        savedID = MovementMessageWarpToLocation_GetClassType_icrc;
     }
+    int typeID = savedID;
+    DAT_143350a78 = (void*)AutoRegisterFactory_BSTDerivedCreator_MovementMessageWarpToLocation_MovementMessage_BSTSmartPointerPathingFact;
+    void** factory = &DAT_143350a78;
+    Struct_1407a6be0* factoryTable = (Struct_1407a6be0*)((char*)BSTSingletonImplicit_QInstance_a6e20(singletonSrc) + 8);  // src: GUESS (confidence: low) (read off the code: v2 -> Struct_1407a6be0)
+    char inserted;
+    BSTScatterTable_Insert_a6be0(factoryTable, (unsigned*)&typeID, (void**)&factory, &inserted);
+    DAT_143350a78 = (void*)AutoRegisterPathing_MovementMessageWarpToLocation_BSTSmartPointerPathingFactoryManager_MovementMessage_64_vfta;
+    return crt_atexit(sub_1417b6a80);
 }

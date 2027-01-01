@@ -1,7 +1,7 @@
 // name: bnet::Mods::CollectionMediaRequest::OnResponse  // src: GUESS (confidence: medium) (slot 3 of its vtable, the answer handler: keeps the answer, checks the status and reads the JSON or fails; class from error text of MediaUploadStatusRequest, url /ugcmods/v2/collection)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14134bcf0: MediaUploadStatusRequest JSON response parser and handler
-#include "types/Struct_14134a900.h"
+#include "bnet_http_response.h"
 #include <stdint.h>
 #include <string.h>
 #include <intrin.h>
@@ -101,10 +101,10 @@ struct FullObj : Base5A8 {
 }  // namespace
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void** sub_14134bcf0(Struct_14134bcf0_a1* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, Struct_14134a900* object /* src: GUESS (low) */) {
+extern "C" void** sub_14134bcf0(Struct_14134bcf0_a1* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, HttpResponse* object /* src: GUESS (low) */) {
     const char* platform = (const char*)out;
     bnet_Request_KeepResponse_4c0c0(self, object);
-    long long errorCode = bnet_Mods_MapError(object->status, object->errorCode, object->errorContext);
+    long long errorCode = bnet_Mods_MapError(object->status, object->code, object->context);
     if (bnet_HttpResponse_HasError((char*)object)) {
         (*(void (**)(char*, void**, long long))(*(long long*)self + 0x20))((char*)self, out, errorCode);
     } else {

@@ -66,7 +66,7 @@ struct BGSProcedureTreeBranch : public BGSProcedureTreeConditionalItem {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BGSProcedureTreeBranch* Construct();           // sub_140456a90
     SKD_METHOD long long DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);         // sub_140458eb0
-    SKD_METHOD void** Destruct();                       // sub_14048a880
+    __declspec(noinline) void** Destruct();                       // sub_14048a880
 };
 
 static_assert(sizeof(BGSProcedureTreeBranch) == 0x30, "BGSProcedureTreeBranch layout");

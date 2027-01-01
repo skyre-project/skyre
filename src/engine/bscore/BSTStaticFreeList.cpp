@@ -569,31 +569,27 @@ BSTStaticFreeList* BSTStaticFreeList::Construct_1409ec060() {
     SKD_FN(1409ec060);
     BSTStaticFreeList* listPtr /* src: GUESS (medium) */ = this;
     BSTStaticFreeList* self = listPtr;  // src: GUESS (low)
-    try {
-        self->lock = 0;
-        self->free = 0;
-        *(void**)self = BSTStaticFreeList_DelayFunctor_BSTSmartPointerIntrusiveRefCount_512_vftable;
-        char* pool = (char*)((Struct_1409ec060_self*)self)->pool;  // src: GUESS (medium) inline node storage starts at +0x18
-        EHVectorConstructorIterator(pool, 0x10, 0x200, sub_1409ebf50, EmptyFunction_ec880);
-        self->free = pool;
-        // spin lock at +8 guards the free list
-        while (_InterlockedCompareExchange((volatile long*)&self->lock, 1, 0)) {
-        }
-        _mm_mfence();
-        u64 remaining = 0x1ff;  // src: GUESS (medium) nodes left to link after the first
-        Struct_1409ec060_node* node = (Struct_1409ec060_node*)pool;  // src: GUESS (medium) current node while chaining
-        do {
-            char* next = (char*)&node->unk10;  // src: GUESS (low)
-            node->next = next;
-            node = (Struct_1409ec060_node*)next;
-            --remaining;
-        } while (remaining);
-        node->next = 0;
-        _mm_mfence();
-        _InterlockedCompareExchange((volatile long*)&self->lock, 0, 1);
-    } catch (...) {
-        throw;
+    self->lock = 0;
+    self->free = 0;
+    *(void**)self = BSTStaticFreeList_DelayFunctor_BSTSmartPointerIntrusiveRefCount_512_vftable;
+    char* pool = (char*)((Struct_1409ec060_self*)self)->pool;  // src: GUESS (medium) inline node storage starts at +0x18
+    EHVectorConstructorIterator(pool, 0x10, 0x200, sub_1409ebf50, EmptyFunction_ec880);
+    self->free = pool;
+    // spin lock at +8 guards the free list
+    while (_InterlockedCompareExchange((volatile long*)&self->lock, 1, 0)) {
     }
+    _mm_mfence();
+    u64 remaining = 0x1ff;  // src: GUESS (medium) nodes left to link after the first
+    Struct_1409ec060_node* node = (Struct_1409ec060_node*)pool;  // src: GUESS (medium) current node while chaining
+    do {
+        char* next = (char*)&node->unk10;  // src: GUESS (low)
+        node->next = next;
+        node = (Struct_1409ec060_node*)next;
+        --remaining;
+    } while (remaining);
+    node->next = 0;
+    _mm_mfence();
+    _InterlockedCompareExchange((volatile long*)&self->lock, 0, 1);
     return listPtr;  // src: GUESS (low)
 }
 

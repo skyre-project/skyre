@@ -1,7 +1,7 @@
 // name: ResizeIntFloatArray  // src: GUESS (confidence: low) (resizes {int,float} array with 25% growth, fills new slots, populates from two callees)
 // sub_140e0a190: resize {int,float} array to n (capacity growth via sub_140e0a3c0), fill new slots, populate values from callees.
 #include "types/Struct_140e0a190.h"
-#include "types/Struct_140d271d0.h"
+#include "types/GFxStream.h"
 #include "skd_ints.h"
 
 namespace {
@@ -26,7 +26,7 @@ extern "C" unsigned long long ResizePooledBuffer(Struct_140e0a190* self, void* s
 extern "C" unsigned int GFxStream_ReadUInt(void* a, int b);  // 140d79a00
 extern "C" unsigned int ReadSBits(void* a, int b);  // 140d79400
 
-extern "C" unsigned long long sub_140e0a190(Struct_140e0a190* self, Struct_140d271d0* ctx /* src: GUESS (low) */, int newCount /* src: GUESS (medium) */, int argA /* src: GUESS (low) */, int argB /* src: GUESS (low) */) {
+extern "C" unsigned long long sub_140e0a190(Struct_140e0a190* self, GFxStream* ctx /* src: GUESS (low) */, int newCount /* src: GUESS (medium) */, int argA /* src: GUESS (low) */, int argB /* src: GUESS (low) */) {
     Struct_140e0a190* arr = self;  // src: GUESS (medium) array header: +0 data, +8 size, +0x10 capacity
     unsigned long long size = arr->unk08;  // src: GUESS (medium) current element count
     unsigned long long cap = arr->capacity;  // src: GUESS (medium) current capacity

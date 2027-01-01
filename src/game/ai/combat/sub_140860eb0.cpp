@@ -16,37 +16,33 @@ extern "C" unsigned DAT_143254b10;
 extern "C" unsigned DAT_143254b18;
 extern "C" unsigned DAT_143254b30;
 
-extern "C" unsigned sub_140860eb0() {
-    try {
-        // per-thread TLS block; counter at +0x2A08 is compared against each guard
-        int* tlsCounter = (int*)(*((char**)__readgsqword(0x58) + g_tls_index) + 0x2A08);  // src: GUESS (medium)
-        if (CombatPathT_GetObjectType_60eb0_guard > *tlsCounter) {
-            crt_Init_thread_header(&CombatPathT_GetObjectType_60eb0_guard);
-            if (CombatPathT_GetObjectType_60eb0_guard == -1) {
-                if (CombatPathT_GetObjectType_60eb0_guard_2 > *tlsCounter) {
-                    crt_Init_thread_header(&CombatPathT_GetObjectType_60eb0_guard_2);
-                    if (CombatPathT_GetObjectType_60eb0_guard_2 == -1) {
-                        unsigned hashRequest = BSCRC32_Hash("CombatPathRequestHover");  // src: GUESS (medium)
-                        unsigned hashMixed = CombatPathingGoalPolicyFindTargetLocation_GetClassType() ^ hashRequest;  // src: GUESS (low)
-                        CombatPathT_GetObjectType_60eb0_static_int = hashMixed ^ CombatNavmeshSearch_GetSearchPolicy();
-                        crt_Init_thread_footer(&CombatPathT_GetObjectType_60eb0_guard_2);
-                    }
+extern "C" unsigned sub_140860eb0() throw(...) {
+    // per-thread TLS block; counter at +0x2A08 is compared against each guard
+    int* tlsCounter = (int*)(*((char**)__readgsqword(0x58) + g_tls_index) + 0x2A08);  // src: GUESS (medium)
+    if (CombatPathT_GetObjectType_60eb0_guard > *tlsCounter) {
+        crt_Init_thread_header(&CombatPathT_GetObjectType_60eb0_guard);
+        if (CombatPathT_GetObjectType_60eb0_guard == -1) {
+            if (CombatPathT_GetObjectType_60eb0_guard_2 > *tlsCounter) {
+                crt_Init_thread_header(&CombatPathT_GetObjectType_60eb0_guard_2);
+                if (CombatPathT_GetObjectType_60eb0_guard_2 == -1) {
+                    unsigned hashRequest = BSCRC32_Hash("CombatPathRequestHover");  // src: GUESS (medium)
+                    unsigned hashMixed = CombatPathingGoalPolicyFindTargetLocation_GetClassType() ^ hashRequest;  // src: GUESS (low)
+                    CombatPathT_GetObjectType_60eb0_static_int = hashMixed ^ CombatNavmeshSearch_GetSearchPolicy();
+                    crt_Init_thread_footer(&CombatPathT_GetObjectType_60eb0_guard_2);
                 }
-                unsigned hashPathWord = CombatPathT_GetObjectType_60eb0_static_int;  // src: GUESS (medium)
-                if (GetCombatPathDestinationRefID_guard > *tlsCounter) {
-                    crt_Init_thread_header(&GetCombatPathDestinationRefID_guard);
-                    if (GetCombatPathDestinationRefID_guard == -1) {
-                        GetCombatPathDestinationRefID_static_int = BSCRC32_Hash("CombatPathDestinationRef");
-                        crt_Init_thread_footer(&GetCombatPathDestinationRefID_guard);
-                    }
-                }
-                unsigned hashDest = GetCombatPathDestinationRefID_static_int;  // src: GUESS (medium)
-                g_CombatPathT_GetObjectType_60eb0_int = hashPathWord ^ hashDest ^ BSCRC32_Hash("CombatPathT");
-                crt_Init_thread_footer(&CombatPathT_GetObjectType_60eb0_guard);
             }
+            unsigned hashPathWord = CombatPathT_GetObjectType_60eb0_static_int;  // src: GUESS (medium)
+            if (GetCombatPathDestinationRefID_guard > *tlsCounter) {
+                crt_Init_thread_header(&GetCombatPathDestinationRefID_guard);
+                if (GetCombatPathDestinationRefID_guard == -1) {
+                    GetCombatPathDestinationRefID_static_int = BSCRC32_Hash("CombatPathDestinationRef");
+                    crt_Init_thread_footer(&GetCombatPathDestinationRefID_guard);
+                }
+            }
+            unsigned hashDest = GetCombatPathDestinationRefID_static_int;  // src: GUESS (medium)
+            g_CombatPathT_GetObjectType_60eb0_int = hashPathWord ^ hashDest ^ BSCRC32_Hash("CombatPathT");
+            crt_Init_thread_footer(&CombatPathT_GetObjectType_60eb0_guard);
         }
-    } catch (...) {
-        throw;
     }
     return g_CombatPathT_GetObjectType_60eb0_int;
 }

@@ -17,6 +17,7 @@
 #include "types/BSGeometry.h"
 #include <stddef.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 
 // Opaque_140f622e0_cloning: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140f622e0_cloning;
@@ -236,24 +237,29 @@ NiColorInterpolator* NiColorInterpolator::DeletingDtor(unsigned int flags) {
     return this;
 }
 
+MADE_BY(NiKeyBasedInterpolator, 0x38, 140f6e9c0);
+namespace made {
+namespace {
+struct NiColorInterpolator : NiKeyBasedInterpolator {
+    __forceinline NiColorInterpolator() {
+        ::NiColorInterpolator* obj = (::NiColorInterpolator*)this;
+        *(void**)obj = NiColorInterpolator_vftable;
+        _mm_storeu_ps((float*)&obj->colorValue, _mm_loadu_ps((const float*)g_NiBlendColorInterpolator_float));
+        obj->colorData = 0;
+        obj->lastIndex = 0;
+    }
+};
+}
+}  // namespace made
+
 // sub_140f62610  name: NiColorInterpolator::CreateObject  // src: FO4_PDB (NiColorInterpolator::CreateObject, grow rv6 G3)
 // sub_140f62610: cloned from sub_140f856a0 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_140f62610: TLS-tag-guarded allocation + NiQuaternionInterpolator ctor (0x38 bytes); returns object or null.
 // static
 NiColorInterpolator* NiColorInterpolator::CreateObject() {
     SKD_FN(140f62610);
-    AutoMemContext tag(MC_GB_ANIMATION);  // src: GUESS (medium)
-    NiColorInterpolator* obj = (NiColorInterpolator*)MemoryManager::Instance().Allocate(0x38, 0, false);  // src: GUESS (medium)
-    if (obj) {
-        obj->Construct_140f6e9c0();  // src: GUESS (low)
-        *(void**)obj = NiColorInterpolator_vftable;
-        _mm_storeu_ps((float*)&obj->colorValue, _mm_loadu_ps((const float*)g_NiBlendColorInterpolator_float));
-        obj->colorData = 0;
-        obj->lastIndex = 0;
-    } else {
-        obj = nullptr;
-    }
-    return obj;  // src: GUESS (low)
+    AutoMemContext context(MC_GB_ANIMATION);
+    return (NiColorInterpolator*)new made::NiColorInterpolator;
 }
 
 // sub_140f62930  name: NiColorInterpolator::GetKeyCount  // src: COMMONLIB (vtable slot 0x3a: std::uint32_t GetKeyCount(std::uint16_t a_channel) const override)

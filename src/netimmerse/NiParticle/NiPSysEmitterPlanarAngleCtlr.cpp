@@ -1,5 +1,6 @@
 // NiPSysEmitterPlanarAngleCtlr: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiPSysEmitterPlanarAngleCtlr.h
+#include "ni_target_modifier.h"
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/NiObjectNET.h"
@@ -35,25 +36,7 @@ static_assert(sizeof(Struct_140faee20_unk00) == 0x18, "Struct_140faee20_unk00 la
 }
 
 namespace {
-// Struct_140faee20_rtti: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140faee20_rtti {
-    unsigned char _pad_0[0x8];
-    Struct_140faee20_rtti* next;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140faee20_rtti) == 0x10, "Struct_140faee20_rtti layout");
-}
-
-namespace {
 struct Struct_140faee20_node;
-}
-
-namespace {
-// Struct_140faee20_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140faee20_ctx {
-    unsigned char _pad_0[0x168];
-    Struct_140faee20_node* modifierList;  // 168  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140faee20_ctx) == 0x170, "Struct_140faee20_ctx layout");
 }
 
 namespace {
@@ -89,16 +72,10 @@ struct NiPSysModifierFloatCtlr;
 // sub_140faebe0  name: NiPSysEmitterPlanarAngleCtlr::CreateClone  // src: FO4_PDB (NiPSysEmitterPlanarAngleCtlr::CreateClone, vttail_end sim 0.67)
 void** NiPSysEmitterPlanarAngleCtlr::CreateClone(NiCloningProcess* hookArg /* src: FO4_PDB */ /* src: GUESS (low) */) {
     SKD_FN(140faebe0);
-    AutoMemContext scope(MC_GB_PARTICLES);  // src: GUESS (low)
-    NiPSysEmitterPlanarAngleCtlr* block = (NiPSysEmitterPlanarAngleCtlr*)MemoryManager::Instance().Allocate(0x60, 0, false);  // src: GUESS (medium) (the new controller: base ctor + this class's vtable)
-    if (block) {
-        block->Construct();  // src: GUESS (low)
-        *(void**)block = NiPSysEmitterPlanarAngleCtlr_vftable;
-    } else {
-        block = nullptr;
-    }
-    ((void (*)(char*, void**, void*))NiPSysModifierFloatCtlr_CopyMembers)((char*)this, (void**)block, hookArg);
-    return (void**)block;  // src: GUESS (low)
+    AutoMemContext context(MC_GB_PARTICLES);
+    NiPSysEmitterPlanarAngleCtlr* clone = (NiPSysEmitterPlanarAngleCtlr*)new made::NiPSysEmitterPlanarAngleCtlr;
+    ((void (*)(char*, void**, void*))NiPSysModifierFloatCtlr_CopyMembers)((char*)this, (void**)clone, hookArg);
+    return (void**)clone;
 }
 
 // sub_140faedc0  name: NiPSysEmitterPlanarAngleCtlr::NiPSysEmitterPlanarAngleCtlr  // src: FO4_PDB (order: between 140faebe0 and 140faee20; same size, bytes alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 33, here 33)
@@ -122,29 +99,7 @@ NiPSysEmitterPlanarAngleCtlr* NiPSysEmitterPlanarAngleCtlr::Construct_140faedf0(
 // sub_140faee20  name: NiPSysEmitterPlanarAngleCtlr::InterpTargetIsCorrectType  // src: FNV_XBOX_PDB (vtable slot 0x3c of NiPSysEmitterPlanarAngleCtlr, by order between named slots)
 bool NiPSysEmitterPlanarAngleCtlr::InterpTargetIsCorrectType(NiObjectNET* ctx__p /* src: FO4_PDB */ /* src: GUESS (low) */) {
     SKD_FN(140faee20);
-    Struct_140faee20_ctx* ctx = (Struct_140faee20_ctx*)ctx__p;
-    if (!((NiPSysModifierCtlr*)this)->InterpTargetIsCorrectType((char*)ctx)) goto fail;
-    Struct_140faee20_node* node = ctx->modifierList;  // src: GUESS (low)
-    if (!node) goto fail;
-    Struct_140faee20_entry* entry;  // src: GUESS (low)
-    for (;;) {
-        // walk the list until an entry whose +0x10 matches this controller's unk50
-        entry = node->modifier;
-        node = node->next;
-        if (entry) {
-            if ((char*)entry->name == (char*)(*(void**)&this->modifierName)) break;
-        }
-        if (!node) goto fail;
-    }
-    Struct_140faee20_rtti* rtti = (Struct_140faee20_rtti*)(*(void* (**)(void*))(entry->vtbl)->unk10)(entry);  // src: GUESS (low)
-    if (!rtti) goto fail;
-    while ((char*)rtti != NiPSysEmitter_ms_RTTI) {
-        rtti = rtti->next;
-        if (!rtti) return 0;
-    }
-    return 1;
-fail:
-    return 0;
+    return modifier_ctlr::TargetHasModifier(this, ctx__p, NiPSysEmitter_ms_RTTI);
 }
 
 // sub_140faef90  name: NiPSysEmitterPlanarAngleCtlr::~NiPSysEmitterPlanarAngleCtlr  // src: FNV_XBOX_PDB (vtable slot 0x0 of NiPSysEmitterPlanarAngleCtlr, by order between named slots)

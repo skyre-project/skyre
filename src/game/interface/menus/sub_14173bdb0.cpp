@@ -5,13 +5,11 @@
 extern "C" void* DAT_14369ade0;
 extern "C" long long GRefCountNTSImpl_Release(void*);  // 140cf3270
 
-extern "C" long long sub_14173bdb0() {
+extern "C" long long sub_14173bdb0() throw(...) {
     s64 result;
-    try {
+    {
         if (g_pGFxDrawTextManager)
             return GRefCountNTSImpl_Release(g_pGFxDrawTextManager);
         return result;
-    } catch (...) {
-        throw;
     }
 }

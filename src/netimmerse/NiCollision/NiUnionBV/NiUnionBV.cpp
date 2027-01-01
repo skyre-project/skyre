@@ -425,18 +425,14 @@ bool NiUnionBV::operator!=(void* other /* src: GUESS (low) (second volume passed
 // sub_140f3e2f0: NiUnionBV scalar-deleting-style ctor/dtor body; optional free(this, 0x28) when bit0 of flags set.
 NiUnionBV* NiUnionBV::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140f3e2f0);
-    try {
-        (*(void**)this) = NiUnionBV_vftable;
-        this->RemoveAllBoundingVolumes();
-        // offset 8 lies in the padding block; written as a raw slot
-        ((void**)this)[1] = NiTArray_NiBoundingVolume_Ptr_NiTMallocInterface_NiBoundingVolume_Ptr_vftable;
-        crt_NiFree((char*)(this->boundingVolume.data));
-        (*(void**)this) = NiBoundingVolume_vftable;
-        if (flags & 1)
-            operator_delete_sized(this, 0x28);
-    } catch (...) {
-        throw;
-    }
+    (*(void**)this) = NiUnionBV_vftable;
+    this->RemoveAllBoundingVolumes();
+    // offset 8 lies in the padding block; written as a raw slot
+    ((void**)this)[1] = NiTArray_NiBoundingVolume_Ptr_NiTMallocInterface_NiBoundingVolume_Ptr_vftable;
+    crt_NiFree((char*)(this->boundingVolume.data));
+    (*(void**)this) = NiBoundingVolume_vftable;
+    if (flags & 1)
+        operator_delete_sized(this, 0x28);
     return this;
 }
 

@@ -14,7 +14,7 @@
 #include "types/IPathBuilder.h"
 
 struct CombatPathingRequest;
-struct Struct_1408ded50;
+struct BSPathingSolution;
 struct CombatPathBuilder;
 
 struct Opaque_1408def00_out__p;  // classhdr: method type
@@ -40,7 +40,7 @@ struct CombatPathBuilder : public IPathBuilder {
     // flat union member was: const CombatPathBuilder_vtbl* vtbl;           // classhdr: vtable access
 
     CombatPathingRequest* request;            // 08  (retail code: CombatPathingRequest)  // src: FO4_PDB +0x8 (old: unk08)
-    Struct_1408ded50* solution;               // 10  (retail code: Struct_1408ded50)  // src: FO4_PDB +0x10 (old: unk10)
+    BSPathingSolution* solution;               // 10  (retail code: BSPathingSolution)  // src: FO4_PDB +0x10 (old: unk10)
     uint8_t startLocation[16];                // 18  std::uint8_t [0x10]  // src: FO4_PDB (confidence: high) CombatPathBuilder::StartLocation (old: unk18)
     void* startLocationNavMesh;               // 28  // src: FO4_PDB (confidence: high) CombatPathBuilder::StartLocation.pNavMesh (passed to FindConnectedNavmeshes in FindCloseEdges in both games)
     unsigned char _pad_30[0x18];

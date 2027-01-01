@@ -50,7 +50,7 @@ struct BGSProcedureKeepAnEyeOnExecState : public BGSTypedItem {
     SKD_METHOD void** Destruct();                       // sub_140476270
     SKD_METHOD long long RecycleChildren();             // sub_140476340
     SKD_METHOD void SaveGame(BGSSaveGameBuffer* stream /* src: GUESS (medium) */); // sub_1404763f0
-    SKD_METHOD void LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (high) */); // sub_1404764d0
+    __declspec(noinline) void LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (high) */); // sub_1404764d0
 };
 
 static_assert(sizeof(BGSProcedureKeepAnEyeOnExecState) == 0x18, "BGSProcedureKeepAnEyeOnExecState layout");

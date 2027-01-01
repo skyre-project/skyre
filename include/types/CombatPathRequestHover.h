@@ -9,12 +9,15 @@
 struct CombatPathT;  // classhdr: method type
 struct BGSSaveGameBuffer;  // classhdr: method type
 struct CombatPathRequestHover {
-    SKD_METHOD char* Construct_1408db2c0();             // sub_1408db2c0
+    __declspec(noinline) char* Construct_1408db2c0();             // sub_1408db2c0
     SKD_METHOD void SetupRequest(CombatPathT* src /* src: GUESS (medium) */); // sub_1408db470
     SKD_METHOD void SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */); // sub_1408db520
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     int64_t unk00;                           // 00
     unsigned char goals[0x8];                // 08  // src: GUESS (confidence: high) (array of 0x50-byte BSPathingGoal entries copied into the request)
+    unsigned char _pad_10[0x8];
+    unsigned int goalCount;                   // 18  src: GUESS (medium)
 };
+static_assert(offsetof(CombatPathRequestHover, goalCount) == 0x18, "CombatPathRequestHover layout");
 static_assert(offsetof(CombatPathRequestHover, goals) == 0x8, "CombatPathRequestHover layout");

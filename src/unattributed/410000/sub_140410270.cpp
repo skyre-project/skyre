@@ -12,14 +12,10 @@ static_assert(sizeof(Struct_140410270_slot) == 0x8, "Struct_140410270_slot layou
 // Opaque_140410270_object: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140410270_object;
 
-extern "C" void BSGraphics_Renderer_Unlock(void* a);  // 141009d10
+extern "C" void BSGraphics_Renderer_Unlock(void* a) throw(...);  // 141009d10
 
-extern "C" void sub_140410270(Struct_140410270_slot* slot /* src: GUESS (low) */) {
-    try {
-        Opaque_140410270_object* object = (Opaque_140410270_object*)slot->renderer;  // src: GUESS (medium)
-        if (object)
-            BSGraphics_Renderer_Unlock(object);
-    } catch (...) {
-        throw;
-    }
+extern "C" void sub_140410270(Struct_140410270_slot* slot /* src: GUESS (low) */) noexcept {
+    Opaque_140410270_object* object = (Opaque_140410270_object*)slot->renderer;  // src: GUESS (medium)
+    if (object)
+        BSGraphics_Renderer_Unlock(object);
 }

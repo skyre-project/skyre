@@ -82,17 +82,11 @@ extern "C" void* DAT_14332def0;
 // sub_140fdc660: MessageHandler ctor: base ctor, vptr, member ctors at +8/+0x18, flag at +0x20, publish to global singleton.
 MessageHandler* MessageHandler::Construct(char flag /* src: GUESS (medium) */) {
     SKD_FN(140fdc660);
-    try {
-        BSCoreMessage_ctor(this /* src: GUESS (low) */);
-    } catch (...) { throw; }
+    BSCoreMessage_ctor(this /* src: GUESS (low) */);
     *(char**)this = MessageHandler_vftable;
     Struct_140fdc660_subobject* subobject = (Struct_140fdc660_subobject*)&this->handlers;  // src: GUESS (medium) // member at +8
-    try {
-        BSTArrayHeapAllocator_ctor(subobject);
-    } catch (...) { throw; }
-    try {
-        BSTArrayBase_ctor(&subobject->arraySize);
-    } catch (...) { throw; }
+    BSTArrayHeapAllocator_ctor(subobject);
+    BSTArrayBase_ctor(&subobject->arraySize);
     ((char*)this)[0x20] = flag;  // +0x20 flag
     g_pCondDelObj = (char*)this;  // publish singleton
     return this;  // src: GUESS (low)

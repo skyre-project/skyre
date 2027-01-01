@@ -5,7 +5,6 @@
 #include "types/BSTEventSource.h"
 #include "types/TESFullName.h"
 #include "types/MagicItem.h"
-#include "types/Struct_1401bb0c0.h"
 #include "types/ActorValueOwner.h"
 #include "types/BGSLoadFormBuffer.h"
 #include "types/BGSSaveFormBuffer.h"  // sigunify retype: slot parameter type
@@ -41,24 +40,6 @@ struct Struct_14027f520_subobj {
     unsigned char fullName[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14027f520_subobj) == 0x10, "Struct_14027f520_subobj layout");
-}
-
-namespace {
-// Struct_14027f520_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14027f520_this {
-    unsigned char _pad_0[0x118];
-    unsigned long long teachesSpell;  // 118  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14027f520_this) == 0x120, "Struct_14027f520_this layout");
-}
-
-namespace {
-// Struct_14027fcc0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14027fcc0_this {
-    unsigned char _pad_0[0x118];
-    unsigned int teachesSpell;  // 118  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14027fcc0_this) == 0x11C, "Struct_14027fcc0_this layout");
 }
 
 namespace {
@@ -206,14 +187,6 @@ extern "C" long long TESValueForm_SaveGame(void* a, void* b);  // 1401f3660
 extern "C" unsigned int TESValueForm_LoadGame(char* a, char* b);  // 1401f36a0
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 namespace {
-// Struct_14027fed0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14027fed0_self {
-    unsigned char _pad_0[0x118];
-    int actorValueToAdvance;  // 118  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14027fed0_self) == 0x11C, "Struct_14027fed0_self layout");
-}
-namespace {
 // Struct_14027fed0_flag: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14027fed0_flag {
     unsigned char bookFlags;  // 00  src: GUESS (medium)
@@ -223,17 +196,6 @@ static_assert(sizeof(Struct_14027fed0_flag) == 0x8, "Struct_14027fed0_flag layou
 }
 struct SpellItem;
 // Returns the pointer at +0x118 if bit 2 at +0x110 is set, otherwise null.
-namespace {
-// Struct_14027ff40_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14027ff40_a1 {
-    unsigned char _pad_0[0x110];
-    char bookFlags;  // 110  src: GUESS (medium)
-    unsigned char _pad_111[0x7];
-    unsigned long long taughtForm;  // 118  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14027ff40_a1) == 0x120, "Struct_14027ff40_a1 layout");
-}
-
 // sub_14027f520  name: TESObjectBOOK::TESObjectBOOK  // src: LE_MAP (??0TESObjectBOOK@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // TESObjectBOOK-family constructor: base ctors, vtable stores, then field init.
 TESObjectBOOK* TESObjectBOOK::Construct() {
@@ -267,7 +229,7 @@ TESObjectBOOK* TESObjectBOOK::Construct() {
     TESDescription_ctor((char*)&this->itemCardDescription);
     ((TESBoundObject*)this)->formType = 0x1B;  // book form type byte at +0x1A
     *(unsigned long long*)&this->data_110.flags = 0;
-    ((Struct_14027f520_this*)this)->teachesSpell = 0;
+    (*(unsigned long long*)&this->data_110.teaches) = 0;
     this->inventoryModel = nullptr;
     TESForm_InitializeData();
     return this;
@@ -398,7 +360,7 @@ bool TESObjectBOOK::Load(TESFile* mod /* src: COMMONLIB (vtable slot 0x6 a_mod) 
         }
 
         if (*(uint8_t*)&mod->isBigEndian && sig == 0x41544144) {
-            ((Struct_14027f520_this*)this)->teachesSpell = _byteswap_uint64(((Struct_14027f520_this*)this)->teachesSpell);
+            (*(unsigned long long*)&this->data_110.teaches) = _byteswap_uint64((*(unsigned long long*)&this->data_110.teaches));
         }
 
         if (!mod->NextChunk())
@@ -428,16 +390,16 @@ long long TESObjectBOOK::InitItemImpl_14027fcc0() {
     }
     unsigned char dataFlags = ((unsigned char*)&this->data_110)[0];  // src: GUESS (medium)
     if (dataFlags & 4) {
-        inventoryFormID = ((Struct_14027fcc0_this*)this)->teachesSpell;
+        inventoryFormID = (*(unsigned int*)&this->data_110.teaches);
         if (inventoryFormID) {
             TESFile* file = TESForm_GetFile(this, -1);  // src: GUESS (medium)
             TESForm_AddCompileIndex(&inventoryFormID, file);
             TESForm* form = TESForm_GetFormByNumericID(inventoryFormID);  // src: GUESS (medium)
-            *(void**)&((Struct_14027fcc0_this*)this)->teachesSpell = RTDynamicCast_a97da(form, 0, TESForm_TypeDescriptor, SpellItem_TypeDescriptor, 0);
+            *(void**)&(*(unsigned int*)&this->data_110.teaches) = RTDynamicCast_a97da(form, 0, TESForm_TypeDescriptor, SpellItem_TypeDescriptor, 0);
             return TESForm_SetInitialized((char*)this, (char*)1);
         }
-    } else if ((dataFlags & 1) && (unsigned)(((Struct_14027fcc0_this*)this)->teachesSpell - 6) > 0x12) {
-        ((Struct_14027fcc0_this*)this)->teachesSpell = 0xffffffff;
+    } else if ((dataFlags & 1) && (unsigned)((*(unsigned int*)&this->data_110.teaches) - 6) > 0x12) {
+        (*(unsigned int*)&this->data_110.teaches) = 0xffffffff;
         this->data_110.flags = dataFlags & 0xfe;
     }
     return TESForm_SetInitialized((char*)this, (char*)1);
@@ -589,7 +551,7 @@ unsigned char TESObjectBOOK::Read(char* playerRef /* src: GUESS (high) */, bool 
     } evt;  // src: GUESS (low)
     float fdelta /* name src: FO4_PDB */;  // name was: scaled (GUESS low)
     const char* hudText;  // src: GUESS (low)
-    const Struct_1401bb0c0* hudCtx;  // src: GUESS (low)
+    const char* hudCtx;  // src: GUESS (low)
     fmtOut.s = nullptr;
     fmtOut.n = 0;
     if (!playerRef || playerRef != ((char*)TESObjectREFR_pPlayerRefr)) goto LABEL_33;
@@ -598,7 +560,7 @@ unsigned char TESObjectBOOK::Read(char* playerRef /* src: GUESS (high) */, bool 
         learnIndex = 0xFFFFFFFFu;
         goto LABEL_12;
     }
-    learnIndex = ((Struct_14027fcc0_this*)this)->teachesSpell;
+    learnIndex = (*(unsigned int*)&this->data_110.teaches);
     if (learnIndex - 6 > 0x11) goto LABEL_12;
     {
         ActorValueOwner* owner = (ActorValueOwner*)(g_pPlayer + 0xB8);  // src: GUESS (low)
@@ -617,7 +579,7 @@ unsigned char TESObjectBOOK::Read(char* playerRef /* src: GUESS (high) */, bool 
     }
 LABEL_12:
     if (flags & 4) {
-        spell = (MagicItem*)*(char**)&((Struct_14027fcc0_this*)this)->teachesSpell;
+        spell = (MagicItem*)*(char**)&(*(unsigned int*)&this->data_110.teaches);
         if (spell) {
             learned = Actor_AddSpell(g_pPlayer, spell);  // src: GUESS (low)
             spellSub = &static_cast<TESFullName&>(*spell);
@@ -647,7 +609,7 @@ LABEL_18:
         if (learned) {
             hudText = str_Empty_19;
             if (msgText) hudText = msgText;
-            hudCtx = (Struct_1401bb0c0*)str_UISpellLearned;
+            hudCtx = (const char*)str_UISpellLearned;
         } else {
             hudText = str_Empty_19;
             if (msgText) hudText = msgText;
@@ -729,7 +691,7 @@ void TESObjectBOOK::SetActorValueToAdvance(int cachedValue /* src: GUESS (low) *
     SKD_FN(14027fed0);
     Struct_14027fed0_flag* flag = ((Struct_14027fed0_flag*)&this->data_110);  // src: GUESS (medium) -- flag byte at 0x110
     if ((unsigned int)(cachedValue - 6) < 0x13u) {
-        ((Struct_14027fed0_self*)this)->actorValueToAdvance = cachedValue;  // no typed member at 0x118
+        (*(int*)&this->data_110.teaches) = cachedValue;  // no typed member at 0x118
         flag->bookFlags = flag->bookFlags | 1;
         int i = 0;  // src: GUESS (low) -- loop counter
         do {
@@ -741,7 +703,7 @@ void TESObjectBOOK::SetActorValueToAdvance(int cachedValue /* src: GUESS (low) *
         return;
     }
     if ((flag->bookFlags & 1) != 0 && cachedValue == -1) {
-        ((Struct_14027fed0_self*)this)->actorValueToAdvance = -1;
+        (*(int*)&this->data_110.teaches) = -1;
         flag->bookFlags = flag->bookFlags & 0xfe;
     }
 }
@@ -769,9 +731,9 @@ void TESObjectBOOK::SetTeaches(SpellItem* spell) {
 // Returns the pointer at +0x118 if bit 2 at +0x110 is set, otherwise null.
 void* TESObjectBOOK::ItemCard_GetFlaggedPointer() {
     SKD_FN(14027ff40);
-    const Struct_14027ff40_a1* book = (const Struct_14027ff40_a1*)this;
-    if (((const char)book->bookFlags & 4) != 0)
-        return (void* const)book->taughtForm;
+    const TESObjectBOOK* book = (const TESObjectBOOK*)this;
+    if (((const char)book->data_110.flags & 4) != 0)
+        return (void* const)book->data_110.teaches;
     else
         return nullptr;
 }

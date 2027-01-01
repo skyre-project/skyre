@@ -117,11 +117,7 @@ unsigned int ActiveEffectReferenceEffectController::GetGoryVisuals_1405dc830() {
 TESObjectREFR* ActiveEffectReferenceEffectController::GetTargetReference() {
     SKD_FN(1405dc8e0);
     TESObjectREFR* smartPtr = 0;  // src: GUESS (medium) ref-counted object resolved from the handle
-    try {
-        BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&this->target, (char**)&smartPtr);  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&this->target, (char**)&smartPtr);  // src: GUESS (low)
     if (smartPtr) {
         BSHandleRefObject* holder = &static_cast<BSHandleRefObject&>(*smartPtr);  // src: GUESS (low) embedded sub-object with its own vtable
         if (((_InterlockedExchangeAdd((volatile long*)&smartPtr->_refCount, -1) - 1) & 0x3FF) == 0)
@@ -173,24 +169,20 @@ bool ActiveEffectReferenceEffectController::EffectShouldFaceTarget() {
 // Fetch handle-keyed object via sub_1402676c0 into out-param, release refcount, return it.
 TESObjectREFR* ActiveEffectReferenceEffectController::GetFacingTarget() {
     SKD_FN(1405dca40);
-    try {
-        ActiveEffect* effect = this->effect;
-        int handle;  // src: GUESS (medium) (object handle, from effect->caster or default global)
-        if (effect)
-            handle = effect->caster;
-        else
-            handle = (BSUntypedPointerHandle_16_10_hNull);
-        TESObjectREFR* refr = 0;  // src: GUESS (medium) (refcounted object resolved from handle)
-        BSPointerHandleManagerInterface_GetSmartPointer_676c0((unsigned*)&handle, (char**)&refr);  // src: GUESS (low)
-        if (refr) {
-            // drop the reference taken by the handle lookup; destroy when it hits zero
-            if ((_InterlockedDecrement((volatile long*)&refr->_refCount) & 0x3ff) == 0)
-                static_cast<BSHandleRefObject&>(*refr).DeleteThis();  // src: COMMONLIB (NiRefObject::DeleteThis, slot 1)
-        }
-        return refr;  // src: GUESS (low)
-    } catch (...) {
-        throw;
+    ActiveEffect* effect = this->effect;
+    int handle;  // src: GUESS (medium) (object handle, from effect->caster or default global)
+    if (effect)
+        handle = effect->caster;
+    else
+        handle = (BSUntypedPointerHandle_16_10_hNull);
+    TESObjectREFR* refr = 0;  // src: GUESS (medium) (refcounted object resolved from handle)
+    BSPointerHandleManagerInterface_GetSmartPointer_676c0((unsigned*)&handle, (char**)&refr);  // src: GUESS (low)
+    if (refr) {
+        // drop the reference taken by the handle lookup; destroy when it hits zero
+        if ((_InterlockedDecrement((volatile long*)&refr->_refCount) & 0x3ff) == 0)
+            static_cast<BSHandleRefObject&>(*refr).DeleteThis();  // src: COMMONLIB (NiRefObject::DeleteThis, slot 1)
     }
+    return refr;  // src: GUESS (low)
 }
 
 // sub_1405dcaf0  name: ActiveEffectReferenceEffectController::GetAllowNo3D  // src: COMMONLIB (vtable slot 0x20: bool GetAllowNo3D() override)

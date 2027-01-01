@@ -7,13 +7,9 @@
 #include "global_names.h"  // global names
 
 
-extern "C" void sub_1404adad0(u64* request /* src: GUESS (low) */) {
-    try {
-        // lookup returns the ScrapHeap that the deallocate call below frees into
-        ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(0);  // src: GUESS (medium)
-        // ScrapHeap::Deallocate
-        heap->Deallocate(*request);
-    } catch (...) {
-        throw;
-    }
+extern "C" void sub_1404adad0(u64* request /* src: GUESS (low) */) throw(...) {
+    // lookup returns the ScrapHeap that the deallocate call below frees into
+    ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(0);  // src: GUESS (medium)
+    // ScrapHeap::Deallocate
+    heap->Deallocate(*request);
 }

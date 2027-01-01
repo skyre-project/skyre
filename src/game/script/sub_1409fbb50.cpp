@@ -21,20 +21,16 @@ struct Opaque_1409fbb50_unused2;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(void* handle, void* out);  // 1402676c0: BSPointerHandle::get
 
 // Reads a key from self->pad34, looks up a refcounted object, releases one ref, returns the pointer.
-extern "C" void* sub_1409fbb50(BSScript__Internal__VirtualMachine* unused1 /* src: GUESS (low) */, Opaque_1409fbb50_unused2* unused2 /* src: GUESS (low) */, ActiveEffect* self /* src: GUESS (medium) */) {
-    try {
-        uint32_t handle = (self->caster);  // src: GUESS (medium) (handle read from +0x34)
-        Struct_1409fbb50_object* object = 0;  // src: GUESS (medium) (out param of BSPointerHandle::get)
-        BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handle, &object);  // src: GUESS (low)
-        if (object) {
-            void* ctrlBlock = &object->handleRefObject;  // src: GUESS (low) (embedded control block)
-            long prevCount = _InterlockedExchangeAdd((volatile long*)&object->refCount, -1);  // src: GUESS (medium) (refcount at +0x28)
-            if (((prevCount - 1) & 0x3FF) == 0)
-                ((NiRefObject*)ctrlBlock)->DeleteThis();
-            return object;  // src: GUESS (low)
-        }
+extern "C" void* sub_1409fbb50(BSScript__Internal__VirtualMachine* unused1 /* src: GUESS (low) */, Opaque_1409fbb50_unused2* unused2 /* src: GUESS (low) */, ActiveEffect* self /* src: GUESS (medium) */) throw(...) {
+    uint32_t handle = (self->caster);  // src: GUESS (medium) (handle read from +0x34)
+    Struct_1409fbb50_object* object = 0;  // src: GUESS (medium) (out param of BSPointerHandle::get)
+    BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handle, &object);  // src: GUESS (low)
+    if (object) {
+        void* ctrlBlock = &object->handleRefObject;  // src: GUESS (low) (embedded control block)
+        long prevCount = _InterlockedExchangeAdd((volatile long*)&object->refCount, -1);  // src: GUESS (medium) (refcount at +0x28)
+        if (((prevCount - 1) & 0x3FF) == 0)
+            ((NiRefObject*)ctrlBlock)->DeleteThis();
         return object;  // src: GUESS (low)
-    } catch (...) {
-        throw;
     }
+    return object;  // src: GUESS (low)
 }

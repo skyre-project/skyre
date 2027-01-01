@@ -25,7 +25,7 @@
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "global_names.h"  // global names
 #include "types/QueuedCharacter.h"
-#include "types/Struct_140195980.h"
+#include "types/ModelLoader.h"
 
 namespace {
 // Struct_14021b950_objects_el: the fields this code uses; src: SHAPE (1 accesses, class not known)

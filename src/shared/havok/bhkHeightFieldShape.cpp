@@ -20,14 +20,10 @@ bhkHeightFieldShape* bhkHeightFieldShape::DeletingDtor(unsigned int deleteFlags 
 }
 
 // sub_1410ec530  name: bhkSerializable::~bhkSerializable  // src: GUESS (confidence: medium) (resets vtable, calls Unk_30, then tail-calls base dtor)
-void** bhkHeightFieldShape::Destruct_1410ec530() {
+void** bhkHeightFieldShape::Destruct_1410ec530() noexcept {
     SKD_FN(1410ec530);
-    try {
-        *((void**)this) = bhkHeightFieldShape_vftable;
-        this->bhkSerializable::Kill();
-    } catch (...) {
-        throw;
-    }
+    *((void**)this) = bhkHeightFieldShape_vftable;
+    this->bhkSerializable::Kill();
     --g_bhkPlaneShape_count_2;
     return bhkShape_dtor_82e30(this);
 }

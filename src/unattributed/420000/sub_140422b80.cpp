@@ -36,32 +36,28 @@ static_assert(sizeof(Struct_140422b80_entry) == 0x18, "Struct_140422b80_entry la
 extern "C" void EmptyFunction_22c60();  // 140422c60
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 
-extern "C" void sub_140422b80(Struct_140422b80_self* owner /* src: GUESS (low) */) {
-    try {
-        Struct_140422b80_self* self = owner;  // src: GUESS (medium)
-        Struct_140422b80_entry* entry = (Struct_140422b80_entry*)self->entries;  // src: GUESS (medium)
-        if (entry) {
-            unsigned int remaining = self->capacity;  // src: GUESS (medium)
-            if (remaining) {
-                do {
-                    --remaining;
-                    if (entry->next) {
-                        // release the entry's payload, then the entry itself
-                        ((void (*)(void*, void*))EmptyFunction_22c60)(entry, ((Struct_140422b80_entry_2*)entry)->mappedValue);
-                        entry->next = 0;
-                        BSFixedString_Release(entry);
-                    }
-                    ++entry;
-                } while (remaining);
-            }
-            *(unsigned long long*)&self->capacity = 0;
-            self->entries = 0;
-            self->freeIndex = 0;
-        } else {
-            *(unsigned long long*)&self->capacity = 0;
-            self->freeIndex = 0;
+extern "C" void sub_140422b80(Struct_140422b80_self* owner /* src: GUESS (low) */) throw(...) {
+    Struct_140422b80_self* self = owner;  // src: GUESS (medium)
+    Struct_140422b80_entry* entry = (Struct_140422b80_entry*)self->entries;  // src: GUESS (medium)
+    if (entry) {
+        unsigned int remaining = self->capacity;  // src: GUESS (medium)
+        if (remaining) {
+            do {
+                --remaining;
+                if (entry->next) {
+                    // release the entry's payload, then the entry itself
+                    ((void (*)(void*, void*))EmptyFunction_22c60)(entry, ((Struct_140422b80_entry_2*)entry)->mappedValue);
+                    entry->next = 0;
+                    BSFixedString_Release(entry);
+                }
+                ++entry;
+            } while (remaining);
         }
-    } catch (...) {
-        throw;
+        *(unsigned long long*)&self->capacity = 0;
+        self->entries = 0;
+        self->freeIndex = 0;
+    } else {
+        *(unsigned long long*)&self->capacity = 0;
+        self->freeIndex = 0;
     }
 }

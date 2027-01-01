@@ -85,7 +85,7 @@ struct SkyrimScript__ObjectBindPolicy : public BSScript__ObjectBindPolicy {
     SKD_METHOD int HandleObjectDeletion(unsigned long long key /* src: GUESS (medium) */); // sub_1409bc750
     SKD_METHOD void InitScriptsImpl(unsigned long long thing /* src: GUESS (high) */, void* scriptList__p); // sub_1409bd960
     SKD_METHOD unsigned long StartSaveLoad();           // sub_1409bc300
-    SKD_METHOD unsigned int ProcessAllBindings();       // sub_1409bc3f0
+    __declspec(noinline) unsigned int ProcessAllBindings();       // sub_1409bc3f0
     SKD_METHOD __int64 ReadAliases(unsigned short flags /* src: GUESS (low) */, SkyrimScript__DataFileHandleReaderWriter* buffer /* src: GUESS (low) */, BSMemStorage* reader /* src: GUESS (medium) */); // sub_1409be180
 };
 

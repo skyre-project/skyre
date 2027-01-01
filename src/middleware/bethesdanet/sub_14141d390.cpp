@@ -22,16 +22,12 @@ static_assert(sizeof(Struct_14141d390_a1) == 0x80, "Struct_14141d390_a1 layout")
 }
 extern "C" void bnet_ReceivedMessage_dtor(void* p);  // 14141d410
 
-extern "C" void* sub_14141d390(Struct_14141d390_a1* self /* src: GUESS (high) */) {
-    try {
-        bnet_ReceivedMessage_dtor(&self->message);
-        void* (*f)(void*) = *(void* (**)(void*))((Struct_14141d390_a1_2*)self)->deleter;
-        void* result = 0;
-        if (f)
-            result = f(self->resource);
-        self->resource = 0;
-        return result;
-    } catch (...) {
-        throw;
-    }
+extern "C" void* sub_14141d390(Struct_14141d390_a1* self /* src: GUESS (high) */) throw(...) {
+    bnet_ReceivedMessage_dtor(&self->message);
+    void* (*f)(void*) = *(void* (**)(void*))((Struct_14141d390_a1_2*)self)->deleter;
+    void* result = 0;
+    if (f)
+        result = f(self->resource);
+    self->resource = 0;
+    return result;
 }

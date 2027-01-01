@@ -129,7 +129,7 @@ struct BSTempEffectParticle : public BSTempEffect {
     uint32_t unkEC;                           // EC  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSTempEffectParticle* Construct();           // sub_1404ae570
+    __declspec(noinline) BSTempEffectParticle* Construct();           // sub_1404ae570
     SKD_METHOD bool CheckAttachParticleObject();        // sub_1404af5c0
     SKD_METHOD BSTempEffectParticle* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1404b03b0
     SKD_METHOD bool StopSounds();                       // sub_1404afa60

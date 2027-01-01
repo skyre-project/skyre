@@ -4,7 +4,6 @@
 // +0x112) rebuilt every iteration (reset without a destructor call, as retail) and appended with an inlined
 // operator+= (grow via sub_14019ebc0, memmove_s when the source overlaps the tail, else memcpy_s). Retail has 6
 // EH states; the unwind cleanup is not reproduced.
-#include "types/Struct_14060a920.h"
 #include "types/BSGameDataSystemUtility.h"
 #include "skd_ints.h"
 #include "global_names.h"  // global names
@@ -107,7 +106,7 @@ inline void Append(PathStr& s /* src: GUESS (medium) */, const char* name /* src
 }
 }
 
-extern "C" void sub_14060c550(void** catalog /* src: GUESS (low) */, Struct_14060a920* listPath /* src: GUESS (low) */, Struct_14060c550_a3* keyRec /* src: GUESS (low) */, void* recBuf /* src: GUESS (low) */, unsigned long long sizeLimit /* src: GUESS (low) */, bool keepFlag /* src: GUESS (low) */) {
+extern "C" void sub_14060c550(void** catalog /* src: GUESS (low) */, const char* listPath /* src: GUESS (low) */, Struct_14060c550_a3* keyRec /* src: GUESS (low) */, void* recBuf /* src: GUESS (low) */, unsigned long long sizeLimit /* src: GUESS (low) */, bool keepFlag /* src: GUESS (low) */) {
     NameArray names;  // src: GUESS (medium)
     names.a = 0;
     names.data = nullptr;
@@ -126,8 +125,8 @@ extern "C" void sub_14060c550(void** catalog /* src: GUESS (low) */, Struct_1406
         if (name) Append(path, name);
 
         long long size = 0;  // src: GUESS (medium)
-        const Struct_14060a920* p = (Struct_14060a920*)str_Empty_19;  // src: GUESS (medium)
-        if (path.data) p = (Struct_14060a920*)path.data;
+        const char* p = (const char*)str_Empty_19;  // src: GUESS (medium)
+        if (path.data) p = (const char*)path.data;
         int err;  // src: GUESS (medium)
         {
             Stream st;  // src: GUESS (medium)

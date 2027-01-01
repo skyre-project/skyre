@@ -1,8 +1,8 @@
 // name: DispatchRecordRects  // src: GUESS (confidence: low) (loops six-int records into rects, then calls vfunc +0x180 on a sub-object of self+0x68)
 // Loops over a3 six-int records, computing a rect and dispatching a vfunc (+0x180) on a1->0x68->0x498.
 #include "d3d11_slots.h"
-#include "types/GVClass_141ab7768.h"
-#include "types/GVClass_141ab7618.h"
+#include "types/GRendererD3D1xImpl.h"
+#include "types/GTextureD3D1x.h"
 #include "skd_ints.h"
 
 namespace {
@@ -27,7 +27,7 @@ static_assert(sizeof(Struct_141190320_params) == 0x18, "Struct_141190320_params 
 extern "C" int sub_140e6a430(int v);
 extern "C" void crt_security_check_cookie(unsigned long long cookie);  // 1415a89e0
 
-extern "C" void sub_141190320(GVClass_141ab7618* self /* src: GUESS (medium) */, unsigned int mode /* src: GUESS (low) */, int recordCount /* src: GUESS (medium) */, Struct_141190320_records* records /* src: GUESS (low) */, Struct_141190320_params* params /* src: GUESS (low) */) {
+extern "C" void sub_141190320(GTextureD3D1x* self /* src: GUESS (medium) */, unsigned int mode /* src: GUESS (low) */, int recordCount /* src: GUESS (medium) */, Struct_141190320_records* records /* src: GUESS (low) */, Struct_141190320_params* params /* src: GUESS (low) */) {
     if (self->texture && recordCount > 0) {
         int* rec = &records->top;  // src: GUESS (medium)
         u64 remaining = (unsigned int)recordCount;  // src: GUESS (medium)

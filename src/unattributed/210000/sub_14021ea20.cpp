@@ -20,28 +20,24 @@ struct ScrapArray;
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
 
-extern "C" void sub_14021ea20(Struct_14021ea20_self* self /* src: GUESS (medium) */) {
-    try {
-        volatile long** entries = (volatile long**)self->entries;  // src: GUESS (medium)
-        unsigned int* count = (unsigned int*)&self->count;  // src: GUESS (medium)
-        if (entries) {
-            if (*count) {
-                unsigned long long remaining = *count;  // src: GUESS (medium)
-                do {
-                    NiRefObject* entry = (NiRefObject*)*entries;  // src: GUESS (medium)
-                    // Drop one reference; release through the vtable when it was the last.
-                    if (entry && _InterlockedExchangeAdd((volatile long*)&entry->_refCount, -1) == 1)
-                        entry->DeleteThis();
-                    ++entries;
-                    --remaining;
-                } while (remaining);
-            }
-            // Clear the backing storage via the scrap array helper, then reset the count.
-            BSScrapArrayAllocator_Deallocate(self);
-            *count = 0;
+extern "C" void sub_14021ea20(Struct_14021ea20_self* self /* src: GUESS (medium) */) throw(...) {
+    volatile long** entries = (volatile long**)self->entries;  // src: GUESS (medium)
+    unsigned int* count = (unsigned int*)&self->count;  // src: GUESS (medium)
+    if (entries) {
+        if (*count) {
+            unsigned long long remaining = *count;  // src: GUESS (medium)
+            do {
+                NiRefObject* entry = (NiRefObject*)*entries;  // src: GUESS (medium)
+                // Drop one reference; release through the vtable when it was the last.
+                if (entry && _InterlockedExchangeAdd((volatile long*)&entry->_refCount, -1) == 1)
+                    entry->DeleteThis();
+                ++entries;
+                --remaining;
+            } while (remaining);
         }
-    } catch (...) {
-        throw;
+        // Clear the backing storage via the scrap array helper, then reset the count.
+        BSScrapArrayAllocator_Deallocate(self);
+        *count = 0;
     }
     // Tail cleanup on the count member (sub_140ce0ca0 has no known signature).
     BSTArrayBase_dtor_e0ca0(&self->count);

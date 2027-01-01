@@ -26,19 +26,15 @@ static_assert(sizeof(Struct_14174b300_p) == 0x28, "Struct_14174b300_p layout");
 
 extern "C" void* DAT_1431e0208;
 
-extern "C" unsigned int sub_14174b300() {
-    try {
-        Struct_14174b300_p* p = (Struct_14174b300_p*)spTempConditionsRefG;
-        if (p) {
-            Struct_14174b300_o* o = (Struct_14174b300_o*)&p->handleRefObject;
-            unsigned int r = (unsigned int)_InterlockedExchangeAdd((volatile long*)&o->refCount, -1) - 1;
-            if ((r & 0x3ff) == 0) {
-                return ((unsigned int (*)(void *))(*(const NiRefObject_vtbl**)o)->DeleteThis)(o);
-            }
-            return r;
+extern "C" unsigned int sub_14174b300() throw(...) {
+    Struct_14174b300_p* p = (Struct_14174b300_p*)spTempConditionsRefG;
+    if (p) {
+        Struct_14174b300_o* o = (Struct_14174b300_o*)&p->handleRefObject;
+        unsigned int r = (unsigned int)_InterlockedExchangeAdd((volatile long*)&o->refCount, -1) - 1;
+        if ((r & 0x3ff) == 0) {
+            return ((unsigned int (*)(void *))(*(const NiRefObject_vtbl**)o)->DeleteThis)(o);
         }
-        return 0;
-    } catch (...) {
-        throw;
+        return r;
     }
+    return 0;
 }

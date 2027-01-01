@@ -1,19 +1,7 @@
-// name: TESCombatStyle::InitFormFactory  // src: GUESS (confidence: medium) (sets ConcreteFormFactory<TESCombatStyle,80> vtable, calls sub_1401e2e400x50 to register it, restores)
-// Stores ConcreteFormFactory<TESCombatStyle,80> vtable, calls sub_1401e2e40(0x50), restores IFormFactory vtable and returns it.
-#include <stddef.h>
-#include "global_names.h"  // global names
-extern "C" char DAT_1418100b8[];
-extern "C" char DAT_1417df350[];
-extern "C" void* DAT_14207abb8;
-extern "C" void IFormFactory_UnregisterFormFactory(unsigned char idx);  // 1401e2e40
+// name: ConcreteFormFactory<TESCombatStyle, 80>::~ConcreteFormFactory  // src: EXE (the vtable it sets is the one of ConcreteFormFactory<TESCombatStyle, 80>, by its RTTI; called for the static object when the game ends)
+#include "form_factory.h"
 
-extern "C" void** sub_141745e40() {
-  try {
-    g_ConcreteFormFactory_TESCombatStyle_80 = ConcreteFormFactory_TESCombatStyle_80_vftable;
-    IFormFactory_UnregisterFormFactory(0x50);
-    g_ConcreteFormFactory_TESCombatStyle_80 = IFormFactory_vftable;
-    return (void**)IFormFactory_vftable;
-  } catch (...) {
-    throw;
-  }
-}
+extern "C" char DAT_1418100b8[];
+extern "C" form_factory::Factory<80, ConcreteFormFactory_TESCombatStyle_80_vftable> DAT_14207abb8;
+
+extern "C" void sub_141745e40() throw(...) { g_ConcreteFormFactory_TESCombatStyle_80.~Factory(); }

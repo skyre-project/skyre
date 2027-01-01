@@ -9,15 +9,11 @@ extern "C" void* DAT_143356368;
 extern "C" void (*DAT_143356370)(void*);
 
 extern "C" void** sub_1413e3720(void** self /* src: GUESS (medium) */, unsigned flags /* src: GUESS (medium) */) noexcept {
-    try {
-        *self = bnet_FreeLessHeap_vftable;
-        if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
-            g_bnet_ModDetails_dtor_ptr(self[1]);
-        *self = bnet_impl_IPool_vftable;
-        if (flags & 1)
-            ((void (*)(void*, int))operator_delete_sized)(self, 0x20);
-    } catch (...) {
-        throw;
-    }
+    *self = bnet_FreeLessHeap_vftable;
+    if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
+        g_bnet_ModDetails_dtor_ptr(self[1]);
+    *self = bnet_impl_IPool_vftable;
+    if (flags & 1)
+        ((void (*)(void*, int))operator_delete_sized)(self, 0x20);
     return self;
 }

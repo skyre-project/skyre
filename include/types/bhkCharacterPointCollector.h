@@ -36,7 +36,7 @@ struct bhkCharacterPointCollector : public hkpAllCdPointCollector {
     clib::BSTArray<void> collisions;          // 228  BSTArray<void>  // src: FO4_PDB (confidence: high) bhkCharacterPointCollector::CollisionA (aligned array constructed at the same point of the constructor)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD bhkCharacterPointCollector* Construct(bhkCharacterPointCollector* target /* src: GUESS (low) */);           // sub_1410dd3d0
+    __declspec(noinline) bhkCharacterPointCollector* Construct(bhkCharacterPointCollector* target /* src: GUESS (low) */);           // sub_1410dd3d0
     SKD_METHOD void* Destruct();                        // sub_1410dd460
     SKD_METHOD long long ProcessContactEvents();        // sub_1410dd8a0
     SKD_METHOD unsigned filterOutEdgeHits();            // sub_1410ddad0

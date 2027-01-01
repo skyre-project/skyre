@@ -46,15 +46,6 @@ struct Struct_140962a90_a0 {
 };
 }
 
-namespace {
-// Struct_1409624b0_self: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of IMenu, field names from there)
-struct Struct_1409624b0_self {
-    void* vtbl;                        // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    unsigned char uiMovie[0x8];           // 10  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1409624b0_self) == 0x18, "Struct_1409624b0_self layout");
-}
 struct UIMessageQueue;
 
 // Opaque_140962940_buttons: an object the code only passes on; src: SHAPE (class not known)
@@ -180,10 +171,10 @@ struct PtrGuard {
 // sub_1409624b0: MessageBoxMenu constructor (base ctor, vtable, manager register, flags, global store)
 MessageBoxMenu* MessageBoxMenu::Construct() {
     SKD_FN(1409624b0);
-    Struct_1409624b0_self* self /* src: GUESS (high) */ = (Struct_1409624b0_self*)this;
+    MessageBoxMenu* self /* src: GUESS (high) */ = (MessageBoxMenu*)this;
     IMenu_ctor((char*)self);
     // vtable pointer set after base ctor
-    self->vtbl = MessageBoxMenu_vftable;
+    (*(void**)self) = MessageBoxMenu_vftable;
     ((char*)self)[0x30] = 0;
     // register this menu with the Scaleform manager
     BSScaleformManager_pInstance->LoadMovie((IMenu*)self, (void**)&self->uiMovie, str_MessageBox, 2, 0.0f);
@@ -225,28 +216,24 @@ unsigned char MessageBoxMenu::Create(Opaque_140962940_buttons* buttons /* src: G
 long long MessageBoxMenu::Accept_140962e80(FxDelegateHandler__CallbackProcessor* processor /* src: GUESS (high) */) {
     SKD_FN(140962e80);
   (void)((void*)((IMenu*)this));
-  try {
     void* methodNameHandle;  // src: GUESS (medium)
     GString_ctor_fc860(&methodNameHandle, str_buttonPress);
     processor->Process(&methodNameHandle, (void*)MessageBoxMenu_buttonPress);
     // Handle pointer is tagged in its low 2 bits; strip before touching the refcount.
     char* strPtr = (char*)((uintptr_t)methodNameHandle & ~(uintptr_t)3);  // src: GUESS (low)
     if (_InterlockedExchangeAdd((volatile long*)&((Struct_140962e80_strPtr*)strPtr)->refCount[0], -1) == 1) {
-      void* mgr = GMemory_pGlobalHeap;  // src: GUESS (low)
-      ((GMemoryHeap*)mgr)->vtbl->Free((GMemoryHeap*)mgr, strPtr);
+  void* mgr = GMemory_pGlobalHeap;  // src: GUESS (low)
+  ((GMemoryHeap*)mgr)->vtbl->Free((GMemoryHeap*)mgr, strPtr);
     }
     void* methodNameHandle2;  // src: GUESS (medium)
     GString_ctor_fc860(&methodNameHandle2, str_PlaySound);
     long long result = ((long long (*)(void*, void*, void*))(*(FxDelegateHandler__CallbackProcessor_vtbl**)(processor))->Process)(processor, &methodNameHandle2, (void*)PlayMenuAcceptSound);
     char* strPtr2 = (char*)((uintptr_t)methodNameHandle2 & ~(uintptr_t)3);  // src: GUESS (low)
     if (_InterlockedExchangeAdd((volatile long*)&((Struct_140962e80_strPtr2*)strPtr2)->refCount[0], -1) == 1) {
-      void* mgr = GMemory_pGlobalHeap;  // src: GUESS (low)
-      return ((long long (*)(void *, void *))(*(const GMemoryHeap_vtbl**)mgr)->Free)(mgr, strPtr2);
+  void* mgr = GMemory_pGlobalHeap;  // src: GUESS (low)
+  return ((long long (*)(void *, void *))(*(const GMemoryHeap_vtbl**)mgr)->Free)(mgr, strPtr2);
     }
     return result;
-  } catch (...) {
-    throw;
-  }
 }
 
 // sub_140963050  name: MessageBoxMenu::ProcessMessage  // src: COMMONLIB (vtable slot 0x4: UI_MESSAGE_RESULTS ProcessMessage(UIMessage& a_message) override)

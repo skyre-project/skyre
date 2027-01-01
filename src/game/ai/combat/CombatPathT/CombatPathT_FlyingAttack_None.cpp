@@ -2,6 +2,7 @@
 // retail proves their `this` is a CombatPathT_FlyingAttack_None (it reaches members CombatPathT_FlyingAttack_None has beyond its CombatPathT part, or passes
 // `this` to such a method). Methods of CombatPathT's class files keep their address tags and SKD_FN markers.
 #include "polymorphic_object.h"
+struct BSPathingRequest;
 #include "types/MemoryManager.h"
 #include "types/BGSSaveGameBuffer.h"
 #include "types/CombatPath.h"
@@ -41,9 +42,8 @@ static_assert(sizeof(Struct_1408ec400_oldObj) == 0x10, "Struct_1408ec400_oldObj 
 extern "C" void CombatPath_Queue(CombatPath* self);  // 1408d8fd0
 extern "C" void CombatPath_dtor_d8c20(CombatPath* self);  // 1408d8c20: CombatPath::Destruct
 extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
-struct Struct_1408dc9d0;
 extern "C" void* DAT_143254a80;
-extern "C" unsigned char CombatPathManager_QueueRequest(long long owner, long long payload, Struct_1408dc9d0* keyPtr);
+extern "C" unsigned char CombatPathManager_QueueRequest(long long owner, long long payload, BSPathingRequest** keyPtr);
 extern "C" void BSPathingRequest_CopyTo(long long src, BSPathingRequest* dst);  // 1411cbb10
 extern "C" void sub_1408db7a0(char* self, BGSSaveGameBuffer* buf /* src: GUESS (medium) */);
 extern "C" long long CombatPathRequestFlyingAttack_LoadGame(void* self, BGSLoadGameBuffer* r);  // 1408db7e0
@@ -95,7 +95,7 @@ unsigned int CombatPathT_FlyingAttack_None::RequestPath() {
     Hold3 g3((char*)target);  // src: GUESS (medium) (RAII hold on target)
     BSPathingRequest_CopyTo((long long)this->request, target);
     Hold7 holdGuard((char*)target);  // src: GUESS (medium) (RAII hold on target)
-    unsigned char result = CombatPathManager_QueueRequest((long long)CombatPathManager_pInstance, (long long)this, (Struct_1408dc9d0*)&holdGuard.p);  // src: GUESS (low) (return flag)
+    unsigned char result = CombatPathManager_QueueRequest((long long)CombatPathManager_pInstance, (long long)this, (BSPathingRequest**)&holdGuard.p);  // src: GUESS (low) (return flag)
     return (unsigned int)(unsigned char)(result);
 }
 // sub_1408ec400  name: CombatPathT<CombatPathRequestFlyingAttack,CombatPathDestinationNone>::CreateRequest  // src: LE_MAP (?CreateRequest@?$CombatPathT@VCombatPathRequestFlyingAttack@@VCombatPathDestinationNone@@@@MAEPAVCombatPathingRequest@@XZ, matched by vtable slot 0xb of ?$CombatPathT@VCombatPathRequestFlyingAttack@@VCombatPathDestinationNone@@)

@@ -10,16 +10,12 @@ struct Struct_14013e1e0_vt {
 static_assert(sizeof(Struct_14013e1e0_vt) == 0x8, "Struct_14013e1e0_vt layout");
 }
 // locals: src: GUESS (confidence: low) (named from their use)
-extern "C" long long sub_14013e1e0(long long** handle /* src: GUESS (low) */) {
-    try {
-        char* obj = (char*)*handle;
-        Struct_14013e1e0_vt* vt = (Struct_14013e1e0_vt*)*(char**)obj;
-        long long result = (long long)vt;
-        long long tiedObj = *(long long*)(obj + vt->baseOffset + 0x48);
-        if (tiedObj)
-            return (*(long long(**)(long long))(*(char**)tiedObj + 0x10))(tiedObj);
-        return result;
-    } catch (...) {
-        throw;
-    }
+extern "C" long long sub_14013e1e0(long long** handle /* src: GUESS (low) */) throw(...) {
+    char* obj = (char*)*handle;
+    Struct_14013e1e0_vt* vt = (Struct_14013e1e0_vt*)*(char**)obj;
+    long long result = (long long)vt;
+    long long tiedObj = *(long long*)(obj + vt->baseOffset + 0x48);
+    if (tiedObj)
+        return (*(long long(**)(long long))(*(char**)tiedObj + 0x10))(tiedObj);
+    return result;
 }

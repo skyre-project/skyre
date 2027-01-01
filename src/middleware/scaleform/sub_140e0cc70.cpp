@@ -2,7 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Scale9Grid loader: reads a 4-float rect + id, validates it, and stores the rect into a cached 0x10-byte record.
 #include "types/GMemoryHeap.h"
-#include "types/Struct_140d271d0.h"
+#include "types/GFxStream.h"
 #include <windows.h>
 #include "global_names.h"  // global names
 #pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
@@ -43,8 +43,8 @@ static_assert(sizeof(Struct_140e0cc70_v11) == 0x60, "Struct_140e0cc70_v11 layout
 extern "C" void GFxResource_Release_07fb0(void** self);  // 140d07fb0
 extern "C" void GFxLogBase_LogParse_2b8b0(void*, void*, ...);  // 140d2b8b0
 extern "C" bool GFxStream_IsVerboseParse(char* a);  // 140d782a0
-extern "C" bool GFxStream_PopulateBuffer(Struct_140d271d0* self, int need);  // 140d78540
-extern "C" void GFxStream_ReadRect(Struct_140d271d0* self, float* out);  // 140d79150
+extern "C" bool GFxStream_PopulateBuffer(GFxStream* self, int need);  // 140d78540
+extern "C" void GFxStream_ReadRect(GFxStream* self, float* out);  // 140d79150
 extern "C" bool GFxMovieDataDef_LoadTaskData_GetResourceHandle(char* self, void* out, int* key);  // 140d80f70
 extern "C" __int64 GFxLogBase_GFxLoadProcess_LogWarning(void*, const char*, ...);  // 140e0ec00
 extern "C" GMemoryHeap* DAT_143275ae0;
@@ -56,21 +56,21 @@ extern "C" __int64 sub_140e0cc70(Struct_140e0cc70_a1* loadProcess /* src: GUESS 
         int pad;
         Struct_140e0cc70_v11* obj;
     };
-    Struct_140d271d0* unk3E8 = (Struct_140d271d0*)loadProcess->altStream;
+    GFxStream* unk3E8 = (GFxStream*)loadProcess->altStream;
     if (!unk3E8)
-        unk3E8 = (Struct_140d271d0*)&loadProcess->stream;
+        unk3E8 = (GFxStream*)&loadProcess->stream;
     float gridRect[4] = {0.0f, 0.0f, 0.0f, 0.0f};
-    unsigned unk4C = unk3E8->bufferPosition;
-    int bytesLeft = unk3E8->bufferedSize - (int)unk4C;
-    unk3E8->unusedBitCount = 0;
+    unsigned unk4C = unk3E8->Pos;
+    int bytesLeft = unk3E8->DataSize - (int)unk4C;
+    unk3E8->UnusedBits = 0;
     if (bytesLeft < 2) {
         GFxStream_PopulateBuffer(unk3E8, 2);
-        unk4C = unk3E8->bufferPosition;
+        unk4C = unk3E8->Pos;
     }
-    char* unk60 = (char*)unk3E8->buffer;
+    char* unk60 = (char*)unk3E8->pBuffer;
     int highByte = (int)((unsigned char)unk60[unk4C + 1]) << 8;
     int lowByte = (unsigned char)unk60[unk4C];
-    unk3E8->bufferPosition = unk4C + 2;
+    unk3E8->Pos = unk4C + 2;
     int characterId = lowByte | highByte;
     GFxStream_ReadRect(unk3E8, gridRect);
     if (GFxStream_IsVerboseParse((char*)unk3E8)) {

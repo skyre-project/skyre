@@ -1,4 +1,4 @@
-// NiSkinPartition__Partition -- the class owns functions of the original (names from its link map / debug information); its members are not known yet.
+// NiSkinPartition__Partition -- the class owns functions of the original (names from its link map / debug information); its members are known in part (below).
 // Declares the methods of src/netimmerse/NiMain/NiSkinPartition__Partition.cpp;
 // keep it in step with the class file.
 #pragma once
@@ -15,8 +15,22 @@ struct NiSkinPartition__Partition {
     SKD_METHOD bool IsEqual(void* rhs__p);              // sub_140f07f70
     SKD_METHOD unsigned GetStripLengthSum();            // sub_140f08160
     SKD_METHOD void CreateTriangleList(int value /* src: GUESS (high) */, unsigned int* items /* src: GUESS (high) */, unsigned int count /* src: GUESS (high) */); // sub_140f08e30
-    SKD_METHOD void* Destruct_140f09050(unsigned int flags /* src: GUESS (high) */); // sub_140f09050
-    SKD_METHOD void ReleaseBuffers();                   // sub_140f074d0
+    __declspec(noinline) void* Destruct_140f09050(unsigned int flags /* src: GUESS (high) */); // sub_140f09050
+    __declspec(noinline) void ReleaseBuffers();                   // sub_140f074d0
     SKD_METHOD void MakeGlobalIndex();                  // sub_140f075a0
     SKD_METHOD void PostPrecache(char skipOptional /* src: GUESS (low) */); // sub_140f080f0
+
+    // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
+    unsigned char _pad_0[0x8];
+    unsigned long long unk08;                 // 08
+    unsigned long long unk10;                 // 10
+    unsigned long long unk18;                 // 18
+    unsigned long long unk20;                 // 20
+    unsigned long long unk28;                 // 28
+    unsigned long long unk30;                 // 30
+    unsigned int counts;                      // 38  src: GUESS (medium)
+    unsigned char unk3C[0x8];                 // 3C
+    unsigned char _pad_44[0x4];
+    unsigned long long rendererBuffer;        // 48  src: GUESS (medium)
 };
+static_assert(offsetof(NiSkinPartition__Partition, rendererBuffer) == 0x48, "NiSkinPartition__Partition layout");

@@ -52,7 +52,7 @@ struct HorseCameraState : public ThirdPersonState {
     virtual void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer /* name src: FO4_PDB */) override; // slot 007  retail: sub_1408f6eb0
     virtual SKD_METHOD void Revert(BGSLoadGameBuffer* buf) override; // slot 008  sub_1408f6fd0
     virtual void SetCameraHandle(void* handle) override; // slot 009  retail: sub_1408f7100
-    virtual SKD_METHOD unsigned long long Init() override; // slot 00A  sub_1408f7110
+    virtual __declspec(noinline) unsigned long long Init() override; // slot 00A  sub_1408f7110
     virtual SKD_METHOD void ProcessWeaponDrawnChange(bool drawn /* src: COMMONLIB (vtable slot 0xb: ProcessWeaponDrawnChange(bool a_drawn)) */) override; // slot 00B  sub_1408f7010
     virtual bool GetFreeRotationMode() override;        // slot 00C  retail: sub_1408f76a0
     virtual __int64 SetFreeRotationMode(char enableFree /* src: GUESS (medium) */) override; // slot 00D  retail: sub_1408f6d10

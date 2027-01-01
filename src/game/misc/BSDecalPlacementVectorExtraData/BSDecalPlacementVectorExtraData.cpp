@@ -2,6 +2,7 @@
 // Layout: types/BSDecalPlacementVectorExtraData.h
 #include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
+struct NiAVObject;
 #include "types/MemoryManager.h"
 #include "types/NiExtraData.h"
 #include "types/BSDecalPlacementVectorExtraData.h"
@@ -13,7 +14,6 @@
 #include "types/NiIntegerExtraData.h"
 #include "global_names.h"  // global names
 #include "types/NiObject.h"
-#include "types/Struct_1401eeb10.h"
 #include "types/NiNode.h"
 
 // Opaque_141000e60_elemTable: an object the code only passes on; src: SHAPE (class not known)
@@ -393,7 +393,7 @@ unsigned int BSDecalPlacementVectorExtraData::TraverseSceneGraphForDecalTarget(B
         do {
             if (status == 1)
                 break;
-            Struct_1401eeb10* children = (Struct_1401eeb10*)childNode->children.data;  // src: GUESS (medium)
+            NiAVObject** children = (NiAVObject**)childNode->children.data;  // src: GUESS (medium)
             if (*(void**)((char*)children + offset))
                 status = ((unsigned int (*)(NiObject* self /* src: GUESS (medium) */, BSDecalPlacementVectorExtraData* target /* src: GUESS (low) */))sub_1410012c0)((NiObject*)(*(void**)((char*)children + offset)), target);  // src: GUESS (low)
             ++index;

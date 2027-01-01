@@ -6,7 +6,7 @@
 
 struct IAllocatorFunctor;
 
-extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
+extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg) throw(...);  // 140ce0a20
 extern "C" char DAT_1417ff7a0[];
 
 namespace {
@@ -16,14 +16,10 @@ struct ArrayAllocFunctor {
 };
 }
 
-extern "C" unsigned sub_140cdc920(unsigned* owner /* src: GUESS (medium) */) {
-    try {
-        ArrayAllocFunctor f;  // src: GUESS (low)
-        f.vt = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_32_vftable;
-        f.self = owner;
-        unsigned cap = *owner & 0x7FFFFFFFu;  // src: GUESS (high)
-        return BSTArrayBase_AddUninitialized(owner + 0xA, &f, cap, 8);
-    } catch (...) {
-        throw;
-    }
+extern "C" unsigned sub_140cdc920(unsigned* owner /* src: GUESS (medium) */) noexcept {
+    ArrayAllocFunctor f;  // src: GUESS (low)
+    f.vt = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_32_vftable;
+    f.self = owner;
+    unsigned cap = *owner & 0x7FFFFFFFu;  // src: GUESS (high)
+    return BSTArrayBase_AddUninitialized(owner + 0xA, &f, cap, 8);
 }

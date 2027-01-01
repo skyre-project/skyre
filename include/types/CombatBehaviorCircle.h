@@ -15,7 +15,7 @@ struct CombatBehaviorCircle {
     SKD_METHOD void Update();                           // sub_1408850a0
     SKD_METHOD void SaveGame(BGSSaveGameBuffer* stream /* src: GUESS (medium) */); // sub_140885410
     SKD_METHOD __int64 LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */); // sub_140885450
-    static SKD_METHOD CombatBehaviorTreeNodeObject* Create(); // sub_1408c58f0
+    static __declspec(noinline) CombatBehaviorTreeNodeObject* Create(); // sub_1408c58f0
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     void* path;                              // 00  // src: FO4_PDB (confidence: high) CombatBehaviorCircle::spPath (path saved and loaded after the timer, as in FO4)

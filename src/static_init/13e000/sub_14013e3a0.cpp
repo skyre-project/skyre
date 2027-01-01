@@ -10,15 +10,11 @@ struct Struct_14013e3a0_vt {
 };
 static_assert(sizeof(Struct_14013e3a0_vt) == 0x8, "Struct_14013e3a0_vt layout");
 }
-extern "C" void* sub_14013e3a0(char** handle /* src: GUESS (low) */) {
-    try {
-        char* obj = *handle;
-        Struct_14013e3a0_vt* vt = (Struct_14013e3a0_vt*)*(void***)obj;
-        char* streamBuffer = *(char**)(obj + vt->baseOffset + 0x48);
-        if (streamBuffer)
-            return (*(void* (**)(void*))(*(char**)streamBuffer + 0x10))(streamBuffer);
-        return vt;
-    } catch (...) {
-        throw;
-    }
+extern "C" void* sub_14013e3a0(char** handle /* src: GUESS (low) */) throw(...) {
+    char* obj = *handle;
+    Struct_14013e3a0_vt* vt = (Struct_14013e3a0_vt*)*(void***)obj;
+    char* streamBuffer = *(char**)(obj + vt->baseOffset + 0x48);
+    if (streamBuffer)
+        return (*(void* (**)(void*))(*(char**)streamBuffer + 0x10))(streamBuffer);
+    return vt;
 }

@@ -20,33 +20,29 @@ static_assert(sizeof(Struct_14141af00_a1) == 0x60, "Struct_14141af00_a1 layout")
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
-extern "C" void* sub_14141af00(Struct_14141af00_a1* self /* src: GUESS (high) */) {
+extern "C" void* sub_14141af00(Struct_14141af00_a1* self /* src: GUESS (high) */) throw(...) {
     void* result = 0;
-    try {
-        void* p = self->unk48;
-        if (p) {
-            if (g_bnet_ModDetails_dtor_pItem) {
-                result = g_bnet_ModDetails_dtor_ptr;
-                if (g_bnet_ModDetails_dtor_ptr)
-                    result = ((void* (*)(void*))g_bnet_ModDetails_dtor_ptr)(p);
-            }
-            self->unk48 = 0;
-            self->unk50 = 0;
-            self->unk58 = 0;
+    void* p = self->unk48;
+    if (p) {
+        if (g_bnet_ModDetails_dtor_pItem) {
+            result = g_bnet_ModDetails_dtor_ptr;
+            if (g_bnet_ModDetails_dtor_ptr)
+                result = ((void* (*)(void*))g_bnet_ModDetails_dtor_ptr)(p);
         }
-        p = self->unk00;
-        if (p) {
-            if (g_bnet_ModDetails_dtor_pItem) {
-                result = g_bnet_ModDetails_dtor_ptr;
-                if (g_bnet_ModDetails_dtor_ptr)
-                    result = ((void* (*)(void*))g_bnet_ModDetails_dtor_ptr)(p);
-            }
-            self->unk00 = 0;
-            self->unk08 = 0;
-            self->unk10 = 0;
+        self->unk48 = 0;
+        self->unk50 = 0;
+        self->unk58 = 0;
+    }
+    p = self->unk00;
+    if (p) {
+        if (g_bnet_ModDetails_dtor_pItem) {
+            result = g_bnet_ModDetails_dtor_ptr;
+            if (g_bnet_ModDetails_dtor_ptr)
+                result = ((void* (*)(void*))g_bnet_ModDetails_dtor_ptr)(p);
         }
-    } catch (...) {
-        throw;
+        self->unk00 = 0;
+        self->unk08 = 0;
+        self->unk10 = 0;
     }
     return result;
 }

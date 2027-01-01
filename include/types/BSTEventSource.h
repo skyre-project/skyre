@@ -41,15 +41,15 @@ struct BSTEventSource {
     SKD_METHOD void ArrayRemoveRange(int index /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */); // sub_1406c2640
     SKD_METHOD void RemoveRange(int pos /* src: GUESS (medium) */, unsigned n /* src: GUESS (medium) */); // sub_1406c28e0
     SKD_METHOD void BSTArrayBase_RemoveRange(int index /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */); // sub_1405b9980
-    SKD_METHOD void sub_141068e50();                    // sub_141068e50
-    SKD_METHOD void Notify_6d890(char* other /* src: GUESS (low) */); // sub_14076d890
-    SKD_METHOD __int64 Reset();                         // sub_1401b0b90
+    __declspec(noinline) void sub_141068e50();                    // sub_141068e50
+    __declspec(noinline) void Notify_6d890(char* other /* src: GUESS (low) */); // sub_14076d890
+    __declspec(noinline) __int64 Reset();                         // sub_1401b0b90
     SKD_METHOD void RemoveEventSink(void* entry /* src: GUESS (medium) */); // sub_1405eba40
     SKD_METHOD unsigned long SendEvent_140cf2b60(void* event__p); // sub_140cf2b60
-    SKD_METHOD void SendEvent_140cfa8f0(void* event__p); // sub_140cfa8f0
-    SKD_METHOD void FlushPendingChanges(void* arg__p);  // sub_14116cf60
-    SKD_METHOD void ProcessPendingListeners(char* ctx /* src: GUESS (low) */); // sub_14116d200
-    SKD_METHOD void SendEvent_14116d4a0(char* evt /* src: GUESS (low) */); // sub_14116d4a0
+    __declspec(noinline) void SendEvent_140cfa8f0(void* event__p); // sub_140cfa8f0
+    __declspec(noinline) void FlushPendingChanges(void* arg__p);  // sub_14116cf60
+    __declspec(noinline) void ProcessPendingListeners(char* ctx /* src: GUESS (low) */); // sub_14116d200
+    __declspec(noinline) void SendEvent_14116d4a0(char* evt /* src: GUESS (low) */); // sub_14116d4a0
     SKD_METHOD void SendEventImpl(void* event__p);      // sub_140ffe5c0
 };
 

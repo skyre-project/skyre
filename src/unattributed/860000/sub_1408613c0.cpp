@@ -7,17 +7,13 @@
 extern "C" bool BSTArrayBase_InsertUninitialized(void* count, void* alloc, void* data, unsigned int cap, unsigned int index, int elem);  // 140ce0ab0
 extern "C" char DAT_1417efb40[];
 
-extern "C" bool sub_1408613c0(clib::BSScrapArray<void>* owner /* src: GUESS (medium) */, unsigned index /* src: GUESS (medium) */, unsigned* value /* src: GUESS (medium) */) {
+extern "C" bool sub_1408613c0(clib::BSScrapArray<void>* owner /* src: GUESS (medium) */, unsigned index /* src: GUESS (medium) */, unsigned* value /* src: GUESS (medium) */) throw(...) {
     size_t index64 = index;  // src: GUESS (medium) widened copy of index
     void* alloc[4];  // src: GUESS (low) allocator context passed to sub_140ce0ab0
     bool ok;  // src: GUESS (high) reserve result
     alloc[0] = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     alloc[1] = owner;
-    try {
-        ok = BSTArrayBase_InsertUninitialized(&owner->size, alloc, owner->data, owner->capacity, index, 8);  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    ok = BSTArrayBase_InsertUninitialized(&owner->size, alloc, owner->data, owner->capacity, index, 8);  // src: GUESS (low)
     if (ok) {
         char* data = (char*)owner->data;  // src: GUESS (medium) scrap array storage
         *(unsigned*)(data + index64 * 8) = value[0];

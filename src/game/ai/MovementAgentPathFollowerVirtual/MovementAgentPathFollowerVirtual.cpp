@@ -1,5 +1,6 @@
 // MovementAgentPathFollowerVirtual: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MovementAgentPathFollowerVirtual.h
+#include "static_fixed_name.h"
 #include "types/IMovementMessageInterface.h"
 #include "types/IMovementState.h"
 #include "polymorphic_object.h"
@@ -120,16 +121,6 @@ struct Struct_14122a080_self {
     void* secondPtr;                        // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14122a080_self) == 0x38, "Struct_14122a080_self layout");
-}
-
-namespace {
-// Struct_14122a3f0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14122a3f0_self {
-    unsigned char _pad_0[0x10];
-    unsigned char movementState[0x8];   // 10  src: SHAPE (embedded object: address only)  // src: FO4_PDB (confidence: medium) (MovementAgent::pMovementState)
-    int unk18;                          // 18
-};
-static_assert(sizeof(Struct_14122a3f0_self) == 0x1C, "Struct_14122a3f0_self layout");
 }
 
 // Opaque_141229fe0_ctx: an object the code only passes on; src: SHAPE (class not known)
@@ -259,11 +250,16 @@ extern "C" void MovementAgent_dtor_200c0(void** a);  // 1412200c0
 extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" int DAT_143351080;
 extern "C" char DAT_143351078[];
-extern "C" void BSFixedString_ctor_b0f90(void* self, const char* str);
-extern "C" int crt_atexit(void (*func)(void));
-extern "C" void crt_Init_thread_footer(int* guard);
-extern "C" void crt_Init_thread_header(int* guard);
-extern "C" void BSFixedString_Release_On_b7500(void);
+
+namespace {
+// Struct_14122a3f0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14122a3f0_self {
+    unsigned char _pad_0[0x10];
+    unsigned char movementState[0x8];   // 10  src: SHAPE (embedded object: address only)  // src: FO4_PDB (confidence: medium) (MovementAgent::pMovementState)
+    int unk18;                          // 18
+};
+static_assert(sizeof(Struct_14122a3f0_self) == 0x1C, "Struct_14122a3f0_self layout");
+}
 
 // sub_141229c00  name: MovementAgentPathFollowerVirtual::MovementAgentPathFollowerVirtual  // src: FO4_PDB (??0MovementAgentPathFollowerVirtual@@QEAA@XZ, best candidate within its source file (tools: small pool), confidence: medium: score 8.3, 6.7 above the next one)
 MovementAgentPathFollowerVirtual* MovementAgentPathFollowerVirtual::Construct() {
@@ -798,22 +794,9 @@ void** MovementAgentPathFollowerVirtual::DeletingDtor(unsigned int freeFlag /* s
 }
 
 // sub_141229ed0  name: MovementAgentPathFollowerVirtual::GetPathFollowerName  // src: GUESS (confidence: medium) (static string "Virtual Path Follower" built once under a guard)
-// Thread-safe magic-static accessor for the "Virtual Path Follower" string-like singleton at DAT_143351078.
 // static
 void* MovementAgentPathFollowerVirtual::GetPathFollowerName() {
     SKD_FN(141229ed0);
-    try {
-        // Fast path: guard already initialised for this thread.
-        if (MovementAgentPathFollowerVirtual_GetPathFollowerName_guard <= _Init_thread_epoch)
-            return MovementAgentPathFollowerVirtual_GetPathFollowerName_static_data;
-        crt_Init_thread_header(&MovementAgentPathFollowerVirtual_GetPathFollowerName_guard);
-        if (MovementAgentPathFollowerVirtual_GetPathFollowerName_guard != -1)
-            return MovementAgentPathFollowerVirtual_GetPathFollowerName_static_data;
-        BSFixedString_ctor_b0f90(MovementAgentPathFollowerVirtual_GetPathFollowerName_static_data, "Virtual Path Follower");
-        crt_atexit(BSFixedString_Release_On_b7500);
-        crt_Init_thread_footer(&MovementAgentPathFollowerVirtual_GetPathFollowerName_guard);
-        return MovementAgentPathFollowerVirtual_GetPathFollowerName_static_data;
-    } catch (...) {
-        throw;
-    }
+    static StaticFixedName name("Virtual Path Follower");
+    return (void*)&name;
 }

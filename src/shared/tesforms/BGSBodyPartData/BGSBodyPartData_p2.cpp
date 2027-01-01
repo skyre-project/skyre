@@ -311,19 +311,15 @@ extern "C" void* DAT_1431e0180;
 // sub_140389de0: virtual-dispatch teardown of sub-objects at a1+0x28/+0x50, then release of a1+0x20/+0x18/+0x10/+0x8 and a1.
 void BGSBodyPartData::Destruct_140389de0() {
     SKD_FN(140389de0);
-    try {
-        ((BaseFormComponent*)&this->model)->ClearDataComponent();
-        ((BaseFormComponent*)this->parts)->ClearDataComponent();
-        TESModel_dtor_ea9e0((void**)&this->parts[0]);
-        TESModel_dtor_ea9e0((void**)&this->model);
-        BSFixedString_Release((clib::BSFixedString*)(&static_cast<TESModel&>(*this)));
-        BSFixedString_Release((clib::BSFixedString*)&this->inGameFormFlags);
-        BSFixedString_Release((clib::BSFixedString*)&this->formFlags);
-        BSFixedString_Release((clib::BSFixedString*)&this->sourceFiles);
-        BSFixedString_Release((clib::BSFixedString*)this);
-    } catch (...) {
-        throw;
-    }
+    ((BaseFormComponent*)&this->model)->ClearDataComponent();
+    ((BaseFormComponent*)this->parts)->ClearDataComponent();
+    TESModel_dtor_ea9e0((void**)&this->parts[0]);
+    TESModel_dtor_ea9e0((void**)&this->model);
+    BSFixedString_Release((clib::BSFixedString*)(&static_cast<TESModel&>(*this)));
+    BSFixedString_Release((clib::BSFixedString*)&this->inGameFormFlags);
+    BSFixedString_Release((clib::BSFixedString*)&this->formFlags);
+    BSFixedString_Release((clib::BSFixedString*)&this->sourceFiles);
+    BSFixedString_Release((clib::BSFixedString*)this);
 }
 
 // sub_14038b1a0  name: BGSBodyPartData::~BGSBodyPartData  // src: LE_MAP (??1BGSBodyPartData@@UAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)

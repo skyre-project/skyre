@@ -2,7 +2,6 @@
 // Layout: types/AIProcess.h
 // Part 12: methods whose helper headers / declarations cannot share a translation unit with AIProcess.cpp.
 #include "mem_context.h"
-#include "types/Struct_1406e8240.h"
 #include "types/Actor.h"
 #include "types/AIProcess.h"
 #include "types/TESObjectREFR.h"
@@ -1102,13 +1101,13 @@ void* AIProcess::Construct_1406e66a0() {
 // else run sub_1406ece20 and report whether it succeeded.
 bool AIProcess::CheckforNewPackage(Actor* ctx /* src: GUESS (low) */, unsigned char force /* src: GUESS (medium) */) {
     SKD_FN(1406e8240);
-    Struct_1406e8240* self = (Struct_1406e8240*)this;
-    if ((long long)self->unk10 != 0) return AIProcess_CheckforNewPackage_High(self, ctx, force);
+    AIProcess* self = (AIProcess*)this;
+    if ((long long)(*(int64_t*)&self->high) != 0) return AIProcess_CheckforNewPackage_High(self, ctx, force);
     if (self->middleHigh == nullptr) {
         if (self->middleLow != nullptr) {
             float stamp = Calendar_GetHour(Calendar_pInstance);  // src: GUESS (medium) (cached stamp value)
             // cached stamp check: skip only when not forced and the slot is set and the stamp matches
-            if (force == 0 && (long long)self->unk20 != 0 && *(int*)self->middleLow == (int)stamp) return false;
+            if (force == 0 && (long long)(*(int64_t*)&self->currentPackage.package) != 0 && *(int*)self->middleLow == (int)stamp) return false;
         }
         if (AIProcess_CheckforNewPackage_Priv((long long*)self, ctx, force) == 0) return false;
         return true;

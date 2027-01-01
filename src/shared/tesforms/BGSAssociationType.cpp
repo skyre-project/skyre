@@ -55,15 +55,11 @@ BGSAssociationType* BGSAssociationType::Construct() {
 // sub_1403893e0: dtor - set vptr, nullsub, destroy 4x array at +0x20, tail-call base dtor
 void BGSAssociationType::sub_1403893e0() {
     SKD_FN(1403893e0);
-    try {
-        // reset vptr to this class's vtable before member teardown
-        *((void**)this) = BGSAssociationType_vftable;
-        TESForm_ClearData();
-        // destroy the inline array of 4 elements (8 bytes each) at +0x20
-        CRT_EHVectorDestructorIterator((char*)this + 0x20, 8, 4, (void (*)(void*))BSFixedString_Release);
-    } catch (...) {
-        throw;
-    }
+    // reset vptr to this class's vtable before member teardown
+    *((void**)this) = BGSAssociationType_vftable;
+    TESForm_ClearData();
+    // destroy the inline array of 4 elements (8 bytes each) at +0x20
+    CRT_EHVectorDestructorIterator((char*)this + 0x20, 8, 4, (void (*)(void*))BSFixedString_Release);
     // tail-call the base class destructor
     return TESForm_dtor_e3350(this);
 }

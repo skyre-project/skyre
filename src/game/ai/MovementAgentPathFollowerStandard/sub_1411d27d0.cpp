@@ -17,17 +17,13 @@ extern "C" void BSTArrayBase_dtor_e0ca0(void* p);  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
 extern "C" void ICheckEndReachedFunctorMapper_dtor(void* a);  // 1412456c0
 
-extern "C" void sub_1411d27d0(MovementAgentPathFollowerStandard* self) {
-    try {
-        (*(void**)self) = CheckEndReachedFunctorMapper_vftable;  // reset to this class's vtable
-        if (self->movementState) {
-            BSScrapArrayAllocator_Deallocate(&self->_refCount);
-            ((Struct_1411d27d0_self*)self)->entryCount = 0;
-        } else {
-            BSTArrayBase_dtor_e0ca0(&((Struct_1411d27d0_self*)self)->entryCount);
-        }
-        ICheckEndReachedFunctorMapper_dtor(self);
-    } catch (...) {
-        throw;
+extern "C" void sub_1411d27d0(MovementAgentPathFollowerStandard* self) throw(...) {
+    (*(void**)self) = CheckEndReachedFunctorMapper_vftable;  // reset to this class's vtable
+    if (self->movementState) {
+        BSScrapArrayAllocator_Deallocate(&self->_refCount);
+        ((Struct_1411d27d0_self*)self)->entryCount = 0;
+    } else {
+        BSTArrayBase_dtor_e0ca0(&((Struct_1411d27d0_self*)self)->entryCount);
     }
+    ICheckEndReachedFunctorMapper_dtor(self);
 }

@@ -5,7 +5,7 @@
 #include "types/GMemoryHeap.h"
 #include "types/GASEnvironment.h"
 #include "types/GASFnCall.h"
-#include "types/GVClass_141a2c670.h"
+#include "types/GASArrayObject.h"
 #include "types/GASGlobalContext.h"
 #include "global_names.h"
 
@@ -73,7 +73,7 @@ extern "C" void** GASStringManager_CreateStringNode_0a130(long long self, char* 
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" void GASValue_SetAsObject(char* var, char* obj);  // 140d0d6d0
-extern "C" GVClass_141a2c670* GASArrayObject_ctor_6aaf0(void* p, char* q);  // 140d6aaf0
+extern "C" GASArrayObject* GASArrayObject_ctor_6aaf0(void* p, char* q);  // 140d6aaf0
 extern "C" void GASArrayObject_PushBack_6cd40(char* self, char* v);  // 140d6cd40
 extern "C" void RefCountImpl_Release(void* p);  // 140cf3250
 extern "C" void GFxFontLib_LoadFontNames(void* p, long long* v);  // 140e2f070
@@ -103,7 +103,7 @@ extern "C" long long sub_140d88e50(GASFnCall* fnCall) {
 
     GMemoryHeap* c = (GMemoryHeap*)(*(char**)&fnCall->Env->StringContext_pContext->pHeap);
     void* arrayMemory = c->vtbl->Alloc_A(c, 0x98, 0);
-    GVClass_141a2c670* arrayObject;
+    GASArrayObject* arrayObject;
     if (arrayMemory)
         arrayObject = GASArrayObject_ctor_6aaf0(arrayMemory, (char*)fnCall->Env);
     else

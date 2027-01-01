@@ -2,7 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 #include "types/hkError.h"
 #include "types/hkxAttributeGroup.h"
-#include "types/Struct_140aaf000.h"
+#include "types/hkOstream.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -19,7 +19,7 @@ extern "C" void* sub_140cc6f30(char* a, void* b);
 extern "C" void** hkErrStream_ctor(void** self, char* buf, int size);  // 140aa6e90
 extern "C" void hkOstream_dtor_aeed0(void** self);  // 140aaeed0
 extern "C" void* hkOstream_write_char_const(char* self, void* s);  // 140aaf000
-extern "C" Struct_140aaf000* hkOstream_write_hkStringPtr_const(char* ostream, unsigned long long* text);  // 140aaf270
+extern "C" hkOstream* hkOstream_write_hkStringPtr_const(char* ostream, unsigned long long* text);  // 140aaf270
 extern "C" char DAT_141a1efa0[];
 extern "C" char DAT_141a1efb0[];
 extern "C" char DAT_141a1efc0[];

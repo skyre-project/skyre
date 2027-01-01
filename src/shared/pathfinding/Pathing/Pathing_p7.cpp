@@ -1,9 +1,9 @@
 // Pathing: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/Pathing.h
 #include "types/PathingRequest.h"
+struct BSPathingRequest;
 #include "types/Struct_1411bb8d0.h"
 #include "polymorphic_object.h"
-#include "types/Struct_1408dc9d0.h"
 #include "types/Pathing.h"
 #include <intrin.h>
 #include <string.h>

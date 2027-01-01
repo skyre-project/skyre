@@ -26,25 +26,21 @@ static_assert(sizeof(Struct_14079a000_self) == 0x20, "Struct_14079a000_self layo
 extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 
-extern "C" void* sub_14079a000(Struct_14079a000_self* self /* src: GUESS (medium) */) {
-    try {
-        Struct_14079a000_entries* entries = (Struct_14079a000_entries*)self->entries;  // src: GUESS (medium)
-        int* count = (int*)&self->count;  // src: GUESS (medium)
-        if (entries) {
-            if (*count) {
-                char* entry = (char*)&entries->name;  // src: GUESS (medium)
-                unsigned long long remaining = (unsigned)*count;  // src: GUESS (medium)
-                do {
-                    BSFixedString_Release(entry);
-                    entry += 0x68;
-                    --remaining;
-                } while (remaining);
-            }
-            BSScrapArrayAllocator_Deallocate(self);
-            *count = 0;
+extern "C" void* sub_14079a000(Struct_14079a000_self* self /* src: GUESS (medium) */) throw(...) {
+    Struct_14079a000_entries* entries = (Struct_14079a000_entries*)self->entries;  // src: GUESS (medium)
+    int* count = (int*)&self->count;  // src: GUESS (medium)
+    if (entries) {
+        if (*count) {
+            char* entry = (char*)&entries->name;  // src: GUESS (medium)
+            unsigned long long remaining = (unsigned)*count;  // src: GUESS (medium)
+            do {
+                BSFixedString_Release(entry);
+                entry += 0x68;
+                --remaining;
+            } while (remaining);
         }
-        return ((void* (*)(void*))BSTArrayBase_dtor_e0ca0)(count);
-    } catch (...) {
-        throw;
+        BSScrapArrayAllocator_Deallocate(self);
+        *count = 0;
     }
+    return ((void* (*)(void*))BSTArrayBase_dtor_e0ca0)(count);
 }

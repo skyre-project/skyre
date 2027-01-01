@@ -20,36 +20,32 @@ extern "C" unsigned CombatPathingGoalPolicyFindCover_GetClassType(void);  // 140
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 
-extern "C" unsigned sub_1408d6ff0(void) {
-    try {
-        int* epoch = &_Init_thread_epoch;  // src: GUESS (medium) TLS init epoch used for once-init gating
-        if (CombatPathT_GetObjectType_d6ff0_guard_2 > *epoch) {
-            crt_Init_thread_header(&CombatPathT_GetObjectType_d6ff0_guard_2);
-            if (CombatPathT_GetObjectType_d6ff0_guard_2 == -1) {
-                if (CombatPathT_GetObjectType_d6ff0_guard_3 > *epoch) {
-                    crt_Init_thread_header(&CombatPathT_GetObjectType_d6ff0_guard_3);
-                    if (CombatPathT_GetObjectType_d6ff0_guard_3 == -1) {
-                        unsigned nameHashA = BSCRC32_Hash(str_CombatPathRequestHover);  // src: GUESS (low) hash of first type name
-                        unsigned nameHashB = CombatPathingGoalPolicyFindCover_GetClassType() ^ nameHashA;  // src: GUESS (low) combined with CombatPathing goal FindCoverId
-                        CombatPathT_GetObjectType_d6ff0_static_int_2 = CombatNavmeshSearch_GetSearchPolicy() ^ nameHashB;
-                        crt_Init_thread_footer(&CombatPathT_GetObjectType_d6ff0_guard_3);
-                    }
+extern "C" unsigned sub_1408d6ff0(void) throw(...) {
+    int* epoch = &_Init_thread_epoch;  // src: GUESS (medium) TLS init epoch used for once-init gating
+    if (CombatPathT_GetObjectType_d6ff0_guard_2 > *epoch) {
+        crt_Init_thread_header(&CombatPathT_GetObjectType_d6ff0_guard_2);
+        if (CombatPathT_GetObjectType_d6ff0_guard_2 == -1) {
+            if (CombatPathT_GetObjectType_d6ff0_guard_3 > *epoch) {
+                crt_Init_thread_header(&CombatPathT_GetObjectType_d6ff0_guard_3);
+                if (CombatPathT_GetObjectType_d6ff0_guard_3 == -1) {
+                    unsigned nameHashA = BSCRC32_Hash(str_CombatPathRequestHover);  // src: GUESS (low) hash of first type name
+                    unsigned nameHashB = CombatPathingGoalPolicyFindCover_GetClassType() ^ nameHashA;  // src: GUESS (low) combined with CombatPathing goal FindCoverId
+                    CombatPathT_GetObjectType_d6ff0_static_int_2 = CombatNavmeshSearch_GetSearchPolicy() ^ nameHashB;
+                    crt_Init_thread_footer(&CombatPathT_GetObjectType_d6ff0_guard_3);
                 }
-                int hashC = CombatPathT_GetObjectType_d6ff0_static_int_2;  // src: GUESS (medium) cached combined hash
-                if (CombatPathT_GetObjectType_d6ff0_guard > *epoch) {
-                    crt_Init_thread_header(&CombatPathT_GetObjectType_d6ff0_guard);
-                    if (CombatPathT_GetObjectType_d6ff0_guard == -1) {
-                        CombatPathT_GetObjectType_d6ff0_static_int = BSCRC32_Hash(str_CombatPathDestinationNone);
-                        crt_Init_thread_footer(&CombatPathT_GetObjectType_d6ff0_guard);
-                    }
-                }
-                int hashD = CombatPathT_GetObjectType_d6ff0_static_int;  // src: GUESS (medium) cached type-name hash
-                g_CombatPathT_GetObjectType_d6ff0_int = BSCRC32_Hash(str_CombatPathT) ^ hashD ^ hashC;
-                crt_Init_thread_footer(&CombatPathT_GetObjectType_d6ff0_guard_2);
             }
+            int hashC = CombatPathT_GetObjectType_d6ff0_static_int_2;  // src: GUESS (medium) cached combined hash
+            if (CombatPathT_GetObjectType_d6ff0_guard > *epoch) {
+                crt_Init_thread_header(&CombatPathT_GetObjectType_d6ff0_guard);
+                if (CombatPathT_GetObjectType_d6ff0_guard == -1) {
+                    CombatPathT_GetObjectType_d6ff0_static_int = BSCRC32_Hash(str_CombatPathDestinationNone);
+                    crt_Init_thread_footer(&CombatPathT_GetObjectType_d6ff0_guard);
+                }
+            }
+            int hashD = CombatPathT_GetObjectType_d6ff0_static_int;  // src: GUESS (medium) cached type-name hash
+            g_CombatPathT_GetObjectType_d6ff0_int = BSCRC32_Hash(str_CombatPathT) ^ hashD ^ hashC;
+            crt_Init_thread_footer(&CombatPathT_GetObjectType_d6ff0_guard_2);
         }
-        return g_CombatPathT_GetObjectType_d6ff0_int;
-    } catch (...) {
-        throw;
     }
+    return g_CombatPathT_GetObjectType_d6ff0_int;
 }

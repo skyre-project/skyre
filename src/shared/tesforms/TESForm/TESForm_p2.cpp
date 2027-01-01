@@ -1264,20 +1264,16 @@ unsigned TESForm::GetNextAvailableID() {
 // sub_14028e2a0: conditional scrap-array reset (clear count at +0x18, then tail-call nullsub_391).
 void TESForm::ResetSourceFiles() {
     SKD_FN(14028e2a0);
-    try {
-        char* countSlot;  // src: GUESS (low)
-        // clear the count only when the array has entries
-        if (this->sourceFiles.array) {
-            BSScrapArrayAllocator_Deallocate((ScrapArray*)this);
-            countSlot = (char*)&this->inGameFormFlags;
-            *(unsigned int*)&this->inGameFormFlags = 0;
-        } else {
-            countSlot = (char*)&this->inGameFormFlags;
-        }
-        BSTArrayBase_dtor_e0ca0(countSlot);
-    } catch (...) {
-        throw;
+    char* countSlot;  // src: GUESS (low)
+    // clear the count only when the array has entries
+    if (this->sourceFiles.array) {
+        BSScrapArrayAllocator_Deallocate((ScrapArray*)this);
+        countSlot = (char*)&this->inGameFormFlags;
+        *(unsigned int*)&this->inGameFormFlags = 0;
+    } else {
+        countSlot = (char*)&this->inGameFormFlags;
     }
+    BSTArrayBase_dtor_e0ca0(countSlot);
 }
 
 // sub_1402a17c0  name: TESForm::InitGlobalFormTable  // src: GUESS (confidence: low) (lazy-init global guarded by a flag; allocates header plus pow2 capacity entry array, zeroes keys)
@@ -1471,19 +1467,15 @@ float TESForm::GetIndexedFloatValue() {
 // sub_1403cbfd0: reserve a slot via scrap-array allocator; if ok, store *value into data[slot].
 unsigned TESForm::AddSourceFile(void** value /* src: GUESS (medium) */) {
     SKD_FN(1403cbfd0);
-    try {
-        void* allocCtx[4];  // src: GUESS (low) -- allocator context: [0]=vtable-like global, [1]=owner
-        allocCtx[0] = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-        allocCtx[1] = this;
-        unsigned slot = BSTArrayBase_AddUninitialized((unsigned*)&this->inGameFormFlags,  // src: GUESS (medium) -- same address as the 0x18 field
-                                                      (IAllocatorFunctor*)allocCtx,
-                                                      this->formFlags, 8);  // src: GUESS (low) -- formFlags used as capacity
-        if (slot != 0xFFFFFFFFu)
-            *(void**)((char*)this->sourceFiles.array + 8 * slot) = *value;
-        return slot;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    void* allocCtx[4];  // src: GUESS (low) -- allocator context: [0]=vtable-like global, [1]=owner
+    allocCtx[0] = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
+    allocCtx[1] = this;
+    unsigned slot = BSTArrayBase_AddUninitialized((unsigned*)&this->inGameFormFlags,  // src: GUESS (medium) -- same address as the 0x18 field
+                                                  (IAllocatorFunctor*)allocCtx,
+                                                  this->formFlags, 8);  // src: GUESS (low) -- formFlags used as capacity
+    if (slot != 0xFFFFFFFFu)
+        *(void**)((char*)this->sourceFiles.array + 8 * slot) = *value;
+    return slot;  // src: GUESS (low)
 }
 
 // sub_14043d670  name: BSFaceGenUtils::RemoveHeadPartOnActor  // src: FO4_PDB (order: between 14043d250 and 1404411f0; same size, bytes alike, no other candidate close; FO4 size 96, here 96)
@@ -1631,19 +1623,15 @@ __int64 TESForm::DispatchActionToReferences(int* actionCode /* src: GUESS (low) 
 // sub_1406baa70: conditional reset of record at +0x10 (via sub_140ce2900), then sub_140ce0ca0(a1+0x10)
 void TESForm::ResetRecord() {
     SKD_FN(1406baa70);
-    try {
-        // Pick the source-file list head, or the inline container address when the high bit is clear.
-        __int64 fileList = (__int64)this + 8;  // src: GUESS (low)
-        if (*(int*)this >= 0)
-            fileList = (long long)this->sourceFiles.array;
-        if (fileList) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate((int*)this);
-            this->formFlags = 0;
-        }
-        ((void (*)())BSTArrayBase_dtor_e0ca0)();
-    } catch (...) {
-        throw;
+    // Pick the source-file list head, or the inline container address when the high bit is clear.
+    __int64 fileList = (__int64)this + 8;  // src: GUESS (low)
+    if (*(int*)this >= 0)
+        fileList = (long long)this->sourceFiles.array;
+    if (fileList) {
+        BSTSmallArrayHeapAllocatorCore_Deallocate((int*)this);
+        this->formFlags = 0;
     }
+    ((void (*)())BSTArrayBase_dtor_e0ca0)();
 }
 
 // sub_1406efd80  name: `anonymous namespace'::AddIf_Helper  // src: LE_MAP (?AddIf_Helper@?A0xe93ff110@@YAXPAUEvaluateForAcquire_Results@@PAVTESBoundObject@@PAVTESObjectREFR@@PAVExtraDataList@@@Z, matched within its source file (tools: small pool), confidence: medium: score 12.4, gap 10.5)

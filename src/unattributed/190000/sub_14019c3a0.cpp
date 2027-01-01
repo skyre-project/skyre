@@ -3,7 +3,7 @@
 #include "types/SynchronizedPriorityQueue.h"
 #include "types/BackgroundProcessThread.h"
 #include "types/SynchronizedQueue.h"
-#include "types/Struct_140195980.h"
+#include "types/ModelLoader.h"
 #include "types/QueuedReference.h"
 #include <windows.h>
 #include <intrin.h>
@@ -23,8 +23,8 @@ extern "C" void* SynchronizedQueue_GetThreadInterface_9cdb0(SynchronizedQueue* s
 extern "C" void SignalWorkerThread_At50(void* ctx /* src: GUESS (low) */);  // 140fc27b0
 extern "C" void sub_14019d530(void* helper /* src: GUESS (low) */, void** refPtr /* src: GUESS (low) */);
 
-extern "C" void sub_14019c3a0(Struct_140195980* owner /* src: GUESS (low) */, QueuedReference* ref /* src: GUESS (medium) */) {
-    BackgroundProcessThread* ctx = (BackgroundProcessThread*)owner->backgroundThread;  // [0xB0] of owner; passed to the tail call (src: GUESS (low))
+extern "C" void sub_14019c3a0(ModelLoader* owner /* src: GUESS (low) */, QueuedReference* ref /* src: GUESS (medium) */) {
+    BackgroundProcessThread* ctx = (BackgroundProcessThread*)owner->backgroundProcessThread;  // [0xB0] of owner; passed to the tail call (src: GUESS (low))
     QueuedReference* refPtr = ref;  // copy of ref whose address is passed on (src: GUESS (low))
     if (ref)
         _InterlockedIncrement((volatile long*)&ref->refCount);

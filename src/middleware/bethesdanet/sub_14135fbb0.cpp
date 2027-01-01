@@ -1,7 +1,7 @@
 // name: bnet::Mods::ListCategoriesRequest::ListCategoriesRequest  // src: GUESS (confidence: medium) (constructor: sets up the base request, sets the vtable 141af6590 and stores the arguments; class from the error texts of its answer handler)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Builds the /ugcmods/v2/categories request object; sets Accept header and records invalid-product error.
-#include "types/Struct_14134dc00.h"
+#include "bnet_request_object.h"
 #include <string.h>
 #include "global_names.h"  // global names
 
@@ -71,7 +71,7 @@ extern "C" unsigned long long bnet_StringLength(char* a);  // 14128eb90
 extern "C" void FixedString_Append_8baf0(char* self, const void* src, unsigned long long n);  // 14128baf0
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" char* sub_14135fbb0(Struct_14134dc00* self, Struct_14135fbb0_a2* object /* src: GUESS (low) */, Struct_14135fbb0_a3* callbackRef /* src: GUESS (medium) */) {
+extern "C" char* sub_14135fbb0(bnet::JsonRequest* self, Struct_14135fbb0_a2* object /* src: GUESS (low) */, Struct_14135fbb0_a3* callbackRef /* src: GUESS (medium) */) {
     void* acceptType[3];
     void* destination[506];
     acceptType[1] = (void*)0xFFFFFFFFFFFFFFFEULL;
@@ -86,10 +86,10 @@ extern "C" char* sub_14135fbb0(Struct_14134dc00* self, Struct_14135fbb0_a2* obje
     if (url->capacityEnd == url->begin)
         unk00 = &url->inlineBuffer;
     bnet_Request_ctor_d39a0(self, 0xA, unk00, 0, 0, 0);
-    self->unk00 = bnet_Mods_ListCategoriesRequest_Base_vftable;
-    JsonWriter_ctor_ffec0((char*)&self->jsonWriter);
-    self->callback = callbackRef->callback;
-    self->callbackDeleter = callbackRef->destroyFn;
+    bnet::SetVtbl(self, bnet_Mods_ListCategoriesRequest_Base_vftable);
+    JsonWriter_ctor_ffec0((char*)bnet::WriterOf(self));
+    self->callback.object = callbackRef->callback;
+    self->callback.deleter = (void (*)(void*))callbackRef->destroyFn;
     callbackRef->callback = 0;
     callbackRef->destroyFn = 0;
     self->error = 0;
@@ -101,11 +101,11 @@ extern "C" char* sub_14135fbb0(Struct_14134dc00* self, Struct_14135fbb0_a2* obje
             ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)(destination[0]);
         memset(destination, 0, 0x18);
     }
-    self->unk00 = DAT_141af6590;
+    bnet::SetVtbl(self, DAT_141af6590);
     bnet_Request_AddStandardHeaders(self);
     if (bnet_IsNullOrEmpty((char*)object->product)) {
-        *(unsigned long long*)&self->error = 0x1000000000001ULL;
-        Struct_14135fbb0_rbx* rbx = (Struct_14135fbb0_rbx*)self->callback;
+        *(unsigned long long*)&self->error = (long long)0x1000000000001ULL;
+        Struct_14135fbb0_rbx* rbx = (Struct_14135fbb0_rbx*)self->callback.object;
         if (rbx->errorDetailLength == 0) {
             rbx->errorDetailLength = 0;
             rbx->errorDetailChars = 0;

@@ -1,17 +1,7 @@
-// name: RegisterTESObjectLANDFormFactory  // src: GUESS (confidence: medium) (swaps global factory vtable to ConcreteFormFactory<TESObjectLAND,72>, calls registration with 0x48, )
-// sub_1417486e0: set off_14207B850 to ConcreteFormFactory<TESObjectLAND,72> vtable, call factory init(0x48), reset to IFormFactory vtable and return it.
-#include <windows.h>
-#include "global_names.h"  // global names
+// name: ConcreteFormFactory<TESObjectLAND, 72>::~ConcreteFormFactory  // src: EXE (the vtable it sets is the one of ConcreteFormFactory<TESObjectLAND, 72>, by its RTTI; called for the static object when the game ends)
+#include "form_factory.h"
 
-extern "C" void IFormFactory_UnregisterFormFactory(unsigned char idx) throw(...);  // 1401e2e40
 extern "C" char DAT_14181fe98[];
-extern "C" char DAT_1417df350[];
-extern "C" void* DAT_14207b850;
+extern "C" form_factory::Factory<72, ConcreteFormFactory_TESObjectLAND_72_vftable> DAT_14207b850;
 
-#include "static_form_factory.h"
-
-extern "C" void sub_1417486e0() {
-    StaticFormFactory<0x48>* factory = (StaticFormFactory<0x48>*)&g_ConcreteFormFactory_TESObjectLAND_72;
-    factory->vtbl = ConcreteFormFactory_TESObjectLAND_72_vftable;
-    factory->~StaticFormFactory();
-}
+extern "C" void sub_1417486e0() throw(...) { g_ConcreteFormFactory_TESObjectLAND_72.~Factory(); }

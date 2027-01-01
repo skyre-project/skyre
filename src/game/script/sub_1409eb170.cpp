@@ -1,6 +1,6 @@
 // name: WriteActiveStringRecords  // src: GUESS (confidence: low) (iterates 0x18-byte records skipping null-pointer slots, writes each string via length-prefixed or ra)
 // sub_1409eb170: iterate active string records of a table, emitting each to a stream (length-prefixed or raw); returns 1 on success, else the failing status.
-#include "types/Struct_140ec2310.h"
+#include "types/BSStorageDefs__StreamBuffer.h"
 #include "types/SaveStorageWrapper.h"
 #include <stddef.h>
 #include <intrin.h>
@@ -89,9 +89,9 @@ extern "C" unsigned int sub_1409eb170(Struct_1409eb170_table* table /* src: GUES
     unsigned char ok;  // src: GUESS (medium) (per-record success flag)
     unsigned int len32;  // src: GUESS (medium) (32-bit length, possibly byte-swapped)
     unsigned int n;  // src: GUESS (low) (32-bit copy length)
-    Struct_140ec2310* buf;  // src: GUESS (low) (sink buffer cursor)
+    BSStorageDefs__StreamBuffer* buf;  // src: GUESS (low) (sink buffer cursor)
     char* dst;  // src: GUESS (low) (write position)
-    Struct_140ec2310* buf2;  // src: GUESS (low) (sink buffer cursor, raw path)
+    BSStorageDefs__StreamBuffer* buf2;  // src: GUESS (low) (sink buffer cursor, raw path)
 
     if (records) {
         cur = (Struct_1409eb170_cur*)records;

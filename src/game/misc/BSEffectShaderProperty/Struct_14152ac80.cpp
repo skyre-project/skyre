@@ -8,12 +8,8 @@ extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 // Constructor: base ctor, member ctor at +0x10, then init fields at +0x18/+0x1c/+0x20.
 Struct_14152ac80* Struct_14152ac80::Construct() {
     SKD_FN(14152ac80);
-    try {
-        BSTArrayHeapAllocator_ctor(this);
-        BSTArrayBase_ctor(&this->unk10[0]);
-    } catch (...) {
-        throw;
-    }
+    BSTArrayHeapAllocator_ctor(this);
+    BSTArrayBase_ctor(&this->unk10[0]);
     this->unk18 = -1;
     this->unk1C = 0;
     this->unk20 = 0;

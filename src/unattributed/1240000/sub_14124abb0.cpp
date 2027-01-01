@@ -14,7 +14,7 @@ static_assert(sizeof(Struct_14124abb0_arr) == 0x84, "Struct_14124abb0_arr layout
 
 extern "C" char DAT_141ac7468[];
 struct IAllocatorFunctor;
-extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
+extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg) throw(...);  // 140ce0a20
 
 namespace {
 struct FunctorObj {
@@ -23,13 +23,9 @@ struct FunctorObj {
 };
 }
 
-extern "C" unsigned sub_14124abb0(Struct_14124abb0_arr* arr /* src: GUESS (low) */) {
+extern "C" unsigned sub_14124abb0(Struct_14124abb0_arr* arr /* src: GUESS (low) */) noexcept {
     FunctorObj allocFunctor;  // src: GUESS (medium)
-    try {
-        allocFunctor.vt = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_120_vftable;
-        allocFunctor.self = (unsigned*)arr;
-        return BSTArrayBase_AddUninitialized(&arr->count, &allocFunctor, *(unsigned*)arr & 0x7FFFFFFF, 0xC);
-    } catch (...) {
-        throw;
-    }
+    allocFunctor.vt = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_120_vftable;
+    allocFunctor.self = (unsigned*)arr;
+    return BSTArrayBase_AddUninitialized(&arr->count, &allocFunctor, *(unsigned*)arr & 0x7FFFFFFF, 0xC);
 }

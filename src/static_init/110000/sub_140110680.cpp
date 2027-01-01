@@ -24,9 +24,8 @@ static_assert(sizeof(Struct_140110680_v1) == 0x10, "Struct_140110680_v1 layout")
 }
 extern "C" void* DAT_14369ad10;
 extern "C" void* DAT_14369ad18;
-extern "C" void std_Tree_Erase_10a30(void* root, long long* node);  // 140110a30
+extern "C" void std_Tree_Erase_10a30(void* root, long long* node) throw(...);  // 140110a30
 extern "C" void* sub_140110680(void* object /* src: GUESS (low) */) noexcept {
-  try {
     Struct_140110680_v1* unk08 = (Struct_140110680_v1*)g_pNode_2;
     std_Tree_Erase_10a30(object, (long long*)unk08->root);
     ((Struct_140110680_DAT_14369ad10*)g_pNode_2)->root = unk08;
@@ -35,7 +34,4 @@ extern "C" void* sub_140110680(void* object /* src: GUESS (low) */) noexcept {
     ((Struct_140110680_DAT_14369ad10*)g_pNode_2)->rightmost = unk08;
     g_std_Tree_clear_10680_ptr = 0;
     return result;
-  } catch (...) {
-    throw;
-  }
 }

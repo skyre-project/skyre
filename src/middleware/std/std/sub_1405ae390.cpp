@@ -9,12 +9,8 @@ struct Struct_1405ae390_a1 {
 };
 static_assert(sizeof(Struct_1405ae390_a1) == 0x10, "Struct_1405ae390_a1 layout");
 }
-extern "C" void sub_1405ad830(void* p);
+extern "C" void sub_1405ad830(void* p) throw(...);
 
-extern "C" void sub_1405ae390(Struct_1405ae390_a1* target /* src: GUESS (low) */) {
-    try {
-        sub_1405ad830(&target->unk08);
-    } catch (...) {
-        throw;
-    }
+extern "C" void sub_1405ae390(Struct_1405ae390_a1* target /* src: GUESS (low) */) noexcept {
+    sub_1405ad830(&target->unk08);
 }

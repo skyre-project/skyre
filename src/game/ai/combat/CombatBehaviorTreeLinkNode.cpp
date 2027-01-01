@@ -1,5 +1,6 @@
 // CombatBehaviorTreeLinkNode: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorTreeLinkNode.h
+#include "static_fixed_name.h"
 #include "types/Struct_140874660.h"
 #include "types/CombatBehaviorTree.h"
 #include "types/CombatBehaviorThread.h"
@@ -25,11 +26,6 @@ extern "C" long long BSTHashMap_Find_745d0(char* self, long long* k);  // 140874
 extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" char* DAT_143254c90;
 extern "C" int DAT_143254c98;
-extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);
-extern "C" int crt_atexit(void (*func)(void));
-extern "C" void crt_Init_thread_footer(int* guard);
-extern "C" void crt_Init_thread_header(int* guard);
-extern "C" void BSFixedString_Release_On_a1e30();
 
 // sub_140874480  name: CombatBehaviorTreeLinkNode::~CombatBehaviorTreeLinkNode  // src: COMMONLIB (vtable slot 0x0: virtual ~CombatBehaviorTreeNode() = default)
 // Calls sub_140eb1100(this+0x28), sub_140875320(this), optionally sub_1415a743c(this,0x30) when flag bit0 set; returns this.
@@ -71,21 +67,9 @@ unsigned int CombatBehaviorTreeLinkNode::Validate_1408758b0(CombatBehaviorTreeNo
 }
 
 // sub_140875900  name: CombatBehaviorTreeLinkNode::GetType  // src: COMMONLIB (vtable slot 0x9: const BSFixedString& GetType() override)
-// sub_140875900: thread-safe static BSFixedString initializer for "CombatBehaviorTreeLinkNode"
 // static
 char** CombatBehaviorTreeLinkNode::GetType_140875900() {
     SKD_FN(140875900);
-    if (CombatBehaviorTreeLinkNode_GetType_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&CombatBehaviorTreeLinkNode_GetType_guard);
-        if (CombatBehaviorTreeLinkNode_GetType_guard == -1) {
-            try {
-                BSFixedString_ctor_b0f90(&CombatBehaviorTreeLinkNode_GetType_static_data, "CombatBehaviorTreeLinkNode");
-                crt_atexit(BSFixedString_Release_On_a1e30);
-            } catch (...) {
-                throw;
-            }
-            crt_Init_thread_footer(&CombatBehaviorTreeLinkNode_GetType_guard);
-        }
-    }
-    return &CombatBehaviorTreeLinkNode_GetType_static_data;
+    static StaticFixedName name("CombatBehaviorTreeLinkNode");
+    return (char**)&name;
 }

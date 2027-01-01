@@ -2,7 +2,7 @@
 // Writes the code lengths of a Huffman tree to the compressed data, itself coded with the tree of the code lengths.
 // Runs of the same length are written as one repeat code with the number of repeats (sub_140a9d340 counts the same runs).
 // locals: src: GUESS (confidence: high) (named from their use)
-#include "types/Struct_140a97980.h"
+#include "types/deflate_state.h"
 
 namespace deflate {
 struct TreeEntry {
@@ -16,12 +16,12 @@ enum LengthCode {
     kRepeatZeroLong = 18,               // 11 to 138 times, 7 bits
 };
 
-__forceinline const TreeEntry* LengthTree(const Struct_140a97980* state) { return (const TreeEntry*)((const char*)state + 0xAA4); }
+__forceinline const TreeEntry* LengthTree(const deflate_state* state) { return (const TreeEntry*)((const char*)state + 0xAA4); }
 
-__forceinline void PutByte(Struct_140a97980* state, unsigned char value) { ((unsigned char*)state->pendingBuffer)[state->pendingCount++] = value; }
+__forceinline void PutByte(deflate_state* state, unsigned char value) { ((unsigned char*)state->pendingBuffer)[state->pendingCount++] = value; }
 
 // Adds bits to the 16-bit buffer, the lowest first; a full buffer goes to the output.
-__forceinline void SendBits(Struct_140a97980* state, unsigned value, int length) {
+__forceinline void SendBits(deflate_state* state, unsigned value, int length) {
     const int kBufferBits = 16;
     const int used = (int)state->bitCount;
     const unsigned short bits = (unsigned short)value;
@@ -36,7 +36,7 @@ __forceinline void SendBits(Struct_140a97980* state, unsigned value, int length)
     }
 }
 
-__forceinline void SendLength(Struct_140a97980* state, int length) {
+__forceinline void SendLength(deflate_state* state, int length) {
     const TreeEntry& entry = LengthTree(state)[length];
     SendBits(state, entry.code, entry.length);
 }
@@ -54,7 +54,7 @@ __forceinline RunLimits LimitsAfter(int current, int next) {
 }
 }
 
-extern "C" void sub_140a9d6c0(Struct_140a97980* state, deflate::TreeEntry* tree, int maxCode) {
+extern "C" void sub_140a9d6c0(deflate_state* state, deflate::TreeEntry* tree, int maxCode) {
     using namespace deflate;
     int previous = -1;
     int next = tree[0].length;

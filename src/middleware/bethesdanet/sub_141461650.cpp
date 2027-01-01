@@ -16,16 +16,12 @@ extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_141461650(Struct_141461650_self* self) {
+extern "C" void sub_141461650(Struct_141461650_self* self) noexcept {
     void* buffer = self->buffer;
     if (buffer) {
-        try {
-            if (g_bnet_ModDetails_dtor_pItem) {
-                if (g_bnet_ModDetails_dtor_ptr)
-                    ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)(buffer);
-            }
-        } catch (...) {
-            throw;
+        if (g_bnet_ModDetails_dtor_pItem) {
+            if (g_bnet_ModDetails_dtor_ptr)
+                ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)(buffer);
         }
         self->buffer = 0;
         self->unk28 = 0;

@@ -1,6 +1,6 @@
 // name: GRendererD3D1xImpl::PopBlendMode  // src: SCALEFORM_SDK (slot 18 of the vtable 141ab7768, where the header GRenderer.h has GRenderer::PopBlendMode)
 // sub_14118d9a0: pop state stack and update controller cursor/state
-#include "types/GVClass_141ab7768.h"
+#include "types/GRendererD3D1xImpl.h"
 #include <stdint.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
@@ -19,7 +19,7 @@ extern "C" __m128 DAT_141829440;
 extern "C" int32_t DAT_141aafc58[];
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_14118d9a0(GVClass_141ab7768* self) {
+extern "C" void sub_14118d9a0(GRendererD3D1xImpl* self) {
     uint64_t count = self->blendModeCount;
     if (!count)
         return;

@@ -20,15 +20,11 @@ struct EffectSettingT;
 
 extern "C" EffectSettingT* EffectSetting_ctor(EffectSettingT* self);  // 140149d30
 
-extern "C" void* sub_14014b320() {
-  try {
+extern "C" void* sub_14014b320() throw(...) {
     Struct_14014b320_r* r = (Struct_14014b320_r*)MemoryManager::Instance().Allocate(0x198, 0, 0);
     if (r)
-      r = (Struct_14014b320_r*)EffectSetting_ctor((EffectSettingT*)r);
+  r = (Struct_14014b320_r*)EffectSetting_ctor((EffectSettingT*)r);
     r->unk68 = 0;
     r->unk78 = -1;
     return r;
-  } catch (...) {
-    throw;
-  }
 }

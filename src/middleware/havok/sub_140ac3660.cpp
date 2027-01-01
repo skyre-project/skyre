@@ -5,7 +5,7 @@
 #include "types/hkTrackerLayoutCalculator.h"
 #include <windows.h>
 #include <stdint.h>
-#include "types/Struct_140ab59a0.h"
+#include "types/hkCachedHashMap.h"
 #include "global_names.h"  // global names
 #include "types/hkMemoryRouter.h"
 
@@ -28,7 +28,7 @@ extern "C" char DAT_1419c0680[];
 extern "C" unsigned int DAT_14325a844;
 
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
-extern "C" Struct_140ab59a0* hkCachedHashMap_ctor_b5560(void** out);  // 140ab5560
+extern "C" hkCachedHashMap* hkCachedHashMap_ctor_b5560(void** out);  // 140ab5560
 extern "C" void hkTrackerLayoutCalculator_addHandler(void* self, const char* name, void* h);  // 140ac24c0
 
 namespace {

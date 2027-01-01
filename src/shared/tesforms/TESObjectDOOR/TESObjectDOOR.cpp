@@ -56,15 +56,6 @@ struct Struct_RefRel_p {
 }
 
 namespace {
-// Struct_140283f00_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140283f00_self {
-    unsigned char _pad_0[0x28];
-    unsigned char doorFlags[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140283f00_self) == 0x30, "Struct_140283f00_self layout");
-}
-
-namespace {
 // Struct_140285080_otherNodeData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140285080_otherNodeData {
     unsigned char _pad_0[0x48];
@@ -665,6 +656,15 @@ __forceinline uint32_t FindInArray(const PtrArray* a, void* const& val) {
     }
     return idx;
 }
+}
+
+namespace {
+// Struct_140283f00_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140283f00_self {
+    unsigned char _pad_0[0x28];
+    unsigned char doorFlags[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+};
+static_assert(sizeof(Struct_140283f00_self) == 0x30, "Struct_140283f00_self layout");
 }
 
 // sub_140282a60  name: TESObjectDOOR::ClearData  // src: COMMONLIB (vtable slot 0x5: void ClearData() override)

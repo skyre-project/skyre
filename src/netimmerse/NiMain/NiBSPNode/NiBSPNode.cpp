@@ -1,7 +1,7 @@
 // NiBSPNode: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiBSPNode.h
 #include "mem_context.h"
-#include "types/Struct_1401eeb10.h"
+struct NiAVObject;
 #include "types/MemoryManager.h"
 #include "types/NiBSPNode.h"
 #include <stddef.h>
@@ -127,10 +127,10 @@ void* NiBSPNode::OnVisible(NiCullingProcess* kCuller /* name src: FO4_PDB */) {
         side = 2;
     }
     // node pair stored at +0x118; order of visits depends on side
-    Struct_1401eeb10* pair = (Struct_1401eeb10*)this->children.data;  // src: GUESS (medium)
-    NiAVObject* first = (NiAVObject*)(pair->firstChild);  // src: GUESS (medium)
-    NiAVObject* second = (NiAVObject*)(pair->unk08);  // src: GUESS (medium)
-    Struct_1401eeb10* ret = pair;  // src: GUESS (medium)
+    NiAVObject** pair = (NiAVObject**)this->children.data;  // src: GUESS (medium)
+    NiAVObject* first = (NiAVObject*)(pair[0]);  // src: GUESS (medium)
+    NiAVObject* second = (NiAVObject*)(pair[1]);  // src: GUESS (medium)
+    NiAVObject** ret = pair;  // src: GUESS (medium)
     if (side == 2) {
         if (second)
             NiAVObject_Cull(second, kCuller, 0xffffffff);

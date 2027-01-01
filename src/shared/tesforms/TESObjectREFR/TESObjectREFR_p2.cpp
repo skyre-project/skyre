@@ -14,9 +14,7 @@
 #include "types/BSScript__IVirtualMachine.h"
 #include "types/BaseExtraList.h"
 #include "types/MemoryManager.h"
-#include "types/Struct_1402da3d0.h"
 #include "types/Character.h"
-#include "types/Struct_140ef51b0.h"
 #include "types/Struct_140802310.h"
 #include "types/Struct_140468a20.h"
 #include "types/Struct_14024b340.h"
@@ -35,8 +33,8 @@
 #include "types/CombatTargetLocation.h"
 #include "types/BGSExplosion.h"
 #include "types/DialogueSoundQueueNode.h"
-#include "types/Struct_14068ddc0.h"
-#include "types/Struct_1402e6e50.h"
+#include "types/DialogueResponse.h"
+#include "types/ExtraSayToTopicInfo.h"
 #include "types/TESTopic.h"
 #include "types/NiCollisionObject.h"
 #include "types/FORM_GROUP.h"
@@ -1305,7 +1303,7 @@ void TESObjectREFR::CreateGroupData(FORM* outRecord__p /* src: GUESS (medium) */
 // several helper-level side effects are opaque here.
 void TESObjectREFR::UpdateSoundCallBack() {
     SKD_FN(1402e02d0);
-    Struct_1402e6e50* speechState = (Struct_1402e6e50*)ExtraDataList_GetExtraDataByType(&this->extraList);
+    ExtraSayToTopicInfo* speechState = (ExtraSayToTopicInfo*)ExtraDataList_GetExtraDataByType(&this->extraList);
     if (!speechState) {
         if (!MenuTopicManager_pInstance[0xbb] && MenuTopicManager_pInstance[0xb3])
             MenuTopicManager_SpeakerShutMenu(MenuTopicManager_pInstance, this, 1);
@@ -1316,7 +1314,7 @@ void TESObjectREFR::UpdateSoundCallBack() {
         return;
     }
 
-    if (speechState->isVoicePaused) {
+    if ((*(char*)&speechState->voicePaused)) {
         int speakerHandle = *(int*)BSUntypedPointerHandle_16_10_hNull;
         if (!this || (this->_refCount & 0x3ff)) {
             int id = 0;
@@ -1334,7 +1332,7 @@ void TESObjectREFR::UpdateSoundCallBack() {
             if (topicInfo) {
                 DialogueItem* dialogueItem = (DialogueItem*)ExtraSayToTopicInfo_GetTopic(speechState);
                 if (DialogueItem_GetCurrentResponse(dialogueItem)) {
-                    speechState->isVoicePaused = 0;
+                    (*(char*)&speechState->voicePaused) = 0;
                     return;
                 }
             }
@@ -1344,12 +1342,12 @@ void TESObjectREFR::UpdateSoundCallBack() {
         }
         DialogueItem* r = (DialogueItem*)(sub_14016e0c0((BaseExtraList*)&this->extraList));
         if (r) {
-            Struct_14068ddc0* response = (Struct_14068ddc0*)DialogueItem_GetCurrentResponse(r);
+            DialogueResponse* response = (DialogueResponse*)DialogueItem_GetCurrentResponse(r);
             if (response) {
-                Struct_14068ddc0* responseAgain = (Struct_14068ddc0*)DialogueItem_GetCurrentResponse(r);
+                DialogueResponse* responseAgain = (DialogueResponse*)DialogueItem_GetCurrentResponse(r);
                 if (!responseAgain)
                     return;
-                speechState->isVoicePaused = 0;
+                (*(char*)&speechState->voicePaused) = 0;
                 SubtitleManager_HideSubtitle(SubtitleManager_pInstance, this);
                 unsigned char rec[12] = {0};
                 *(int*)rec = -1;
@@ -1374,15 +1372,15 @@ void TESObjectREFR::UpdateSoundCallBack() {
         speechState->subtitleSpeechDelay = v;
         if (v > 0.0f)
             return;
-        speechState->isVoicePaused = 1;
+        (*(char*)&speechState->voicePaused) = 1;
         return;
     }
 
-    int speakerHandle = BSSoundHandle_GetDuration(&speechState->soundId);
+    int speakerHandle = BSSoundHandle_GetDuration(&speechState->sound.soundID);
     if (speakerHandle == 0 || speechState->subtitleSpeechDelay != -1.0f) {
-        if (BSSoundHandle_IsValid(&speechState->soundId))
+        if (BSSoundHandle_IsValid(&speechState->sound.soundID))
             return;
-        if (speechState->isVoicePaused)
+        if ((*(char*)&speechState->voicePaused))
             return;
     }
 
@@ -1396,7 +1394,7 @@ void TESObjectREFR::UpdateSoundCallBack() {
         }
     }
     float countdown = *(float*)fGameplayVoiceFilePadding;
-    speakerHandle = BSSoundHandle_GetDuration(&speechState->soundId);
+    speakerHandle = BSSoundHandle_GetDuration(&speechState->sound.soundID);
     countdown = (float)speakerHandle * 0.001f + countdown;
     speechState->subtitleSpeechDelay = countdown;
     if (countdown > 0.0f)
@@ -1440,7 +1438,7 @@ char TESObjectREFR::UpdateInDialogue(char* record__p /* src: GUESS (high) */) {
     DialogueSoundQueueNode* record = (DialogueSoundQueueNode*)record__p;
     SKD_FN(1402e6af0);
     AutoMemContext ts(MC_AI_DIALOGUE);
-    Struct_1402e6e50* extraRec = (Struct_1402e6e50*)ExtraDataList_GetExtraDataByType(&this->extraList);  // src: GUESS (medium) extra-data link of this+0x70
+    ExtraSayToTopicInfo* extraRec = (ExtraSayToTopicInfo*)ExtraDataList_GetExtraDataByType(&this->extraList);  // src: GUESS (medium) extra-data link of this+0x70
     char result = 0;  // src: GUESS (medium) return value, set once record is non-null
     TESTopic* owner = nullptr;  // src: GUESS (medium) owner taken from the current topic info
     TESTopicInfo* topicInfo = (TESTopicInfo*)(*(char**)&((MenuTopicManager*)MenuTopicManager_pInstance)->currentTopicInfo);  // src: GUESS (medium) current topic info
@@ -1453,7 +1451,7 @@ char TESObjectREFR::UpdateInDialogue(char* record__p /* src: GUESS (high) */) {
             DialogueItem* audioOwner = owner->CreateDialogueItem((Actor*)this, (Actor*)g_pPlayer, 0, 0, 0);  // src: GUESS (low) new audio owner
             this->SetSayToTopic(owner);
             this->SetSayToTopicInfo(audioOwner);
-            extraRec = (Struct_1402e6e50*)ExtraDataList_GetExtraDataByType(&this->extraList);
+            extraRec = (ExtraSayToTopicInfo*)ExtraDataList_GetExtraDataByType(&this->extraList);
         }
         Struct_1402e6af0_descriptor* descriptor = (Struct_1402e6af0_descriptor*)record->unk30;  // src: GUESS (medium) record's sound descriptor
         Handle handle2;  // src: GUESS (medium) second sound handle, attached to the 3D node
@@ -1514,14 +1512,14 @@ char TESObjectREFR::UpdateInDialogue(char* record__p /* src: GUESS (high) */) {
         result = 1;
         if (extraRec) {
             DialogueItem_NextResponse(ExtraSayToTopicInfo_GetTopic(extraRec));
-            extraRec->isVoicePaused = 0;
-            extraRec->soundId = handle2.id;
-            extraRec->assumeSuccess = handle2.flag;
-            extraRec->soundState = handle2.state;
+            (*(char*)&extraRec->voicePaused) = 0;
+            extraRec->sound.soundID = handle2.id;
+            (*(char*)&extraRec->sound.assumeSuccess) = handle2.flag;
+            (*(int32_t*)&extraRec->sound.state) = handle2.state;
             *(unsigned int*)&extraRec->subtitleSpeechDelay = 0xbf800000u;
-            extraRec->soundId = handle2.id;
-            extraRec->assumeSuccess = handle2.flag;
-            extraRec->soundState = handle2.state;
+            extraRec->sound.soundID = handle2.id;
+            (*(char*)&extraRec->sound.assumeSuccess) = handle2.flag;
+            (*(int32_t*)&extraRec->sound.state) = handle2.state;
         }
     }
     if (*(char*)&((MenuTopicManager*)MenuTopicManager_pInstance)->shutMenu && !extraRec)
@@ -2240,7 +2238,7 @@ void TESObjectREFR::SetHandNodesMagnitude(NiAVObject* node /* src: GUESS (medium
             }
         }
         NiNode* parentNode = node->parent;  // src: GUESS (medium)
-        Struct_140ef51b0* parentName = (Struct_140ef51b0*)parentNode->name.data;  // src: GUESS (low)
+        const char* parentName = (const char*)parentNode->name.data;  // src: GUESS (low)
         NiNode* grandParent;  // src: GUESS (low)
         const char* grandParentName;  // src: GUESS (low)
         if (parentName == g_strNPCRHandRHnd || parentName == g_strNPCLHandLHnd || ((grandParent = parentNode->parent) != 0 && ((grandParentName = grandParent->name.data) == g_strNPCRHandRHnd || grandParentName == g_strNPCLHandLHnd))) {
@@ -2974,10 +2972,10 @@ void TESObjectREFR::MoveTo_Impl(unsigned int* destHandle /* src: GUESS (medium) 
                 targetNode->local.translate.y = this->data.location.y;
                 targetNode->local.translate.z = this->data.location.z;
                 char orientBuffer[56];
-                Struct_1402da3d0* orientation = this->GetOrientation((Struct_1402da3d0*)orientBuffer);  // src: GUESS (confidence: low) (read off the code: orientation -> Struct_1402da3d0)
+                clib::NiMatrix3* orientation = this->GetOrientation((clib::NiMatrix3*)orientBuffer);  // src: GUESS (confidence: low) (read off the code: orientation -> clib::NiMatrix3)
                 _mm_storeu_ps((float*)&targetNode->local, _mm_loadu_ps((const float*)orientation));
-                _mm_storeu_ps(&targetNode->local.rotate.entry[1][1], _mm_loadu_ps((const float*)&orientation->rotationYy));
-                *(unsigned int*)&targetNode->local.rotate.entry[2][2] = orientation->rotationZz;
+                _mm_storeu_ps(&targetNode->local.rotate.entry[1][1], _mm_loadu_ps((const float*)&(*(unsigned*)&orientation->entry[1][1])));
+                *(unsigned int*)&targetNode->local.rotate.entry[2][2] = (*(int*)&orientation->entry[2][2]);
                 bhkNiCollisionObject_ResetSim(targetNode, 1);
                 Vec2 zeroVec;
                 zeroVec.x = 0.0f;

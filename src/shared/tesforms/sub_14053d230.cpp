@@ -30,20 +30,16 @@ struct AllocFn {
 };
 }
 
-extern "C" unsigned int sub_14053d230(clib::BSTArray<void>* array /* src: GUESS (medium) */, Opaque_14053d230_arg* arg /* src: GUESS (low) */) {
+extern "C" unsigned int sub_14053d230(clib::BSTArray<void>* array /* src: GUESS (medium) */, Opaque_14053d230_arg* arg /* src: GUESS (low) */) throw(...) {
     unsigned int index;  // src: GUESS (medium)
-    try {
-        AllocFn allocFn;  // src: GUESS (medium)
-        allocFn.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        allocFn.self = array;
-        // BSTArrayBase::ReserveSlot (known name, comment only)
-        index = BSTArrayBase_AddUninitialized(&array->size, &allocFn, array->capacity, 0x38);  // src: GUESS (low)
-        allocFn.vt = BSTArrayBase_IAllocatorFunctor_vftable;
-        // index 0xFFFFFFFF means not found
-        if (index != 0xFFFFFFFFu)
-            BGSStoryEvent_ctor_32790((QuestAliasLoadContext*)&((Struct_14053d230_array_el*)(*(char**)array))[(size_t)index], arg);  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    AllocFn allocFn;  // src: GUESS (medium)
+    allocFn.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+    allocFn.self = array;
+    // BSTArrayBase::ReserveSlot (known name, comment only)
+    index = BSTArrayBase_AddUninitialized(&array->size, &allocFn, array->capacity, 0x38);  // src: GUESS (low)
+    allocFn.vt = BSTArrayBase_IAllocatorFunctor_vftable;
+    // index 0xFFFFFFFF means not found
+    if (index != 0xFFFFFFFFu)
+        BGSStoryEvent_ctor_32790((QuestAliasLoadContext*)&((Struct_14053d230_array_el*)(*(char**)array))[(size_t)index], arg);  // src: GUESS (low)
     return index;  // src: GUESS (low)
 }

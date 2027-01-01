@@ -55,7 +55,7 @@ struct BGSProcedureShout_vtbl {
 };
 static_assert(sizeof(BGSProcedureShout_vtbl) == 0x118, "BGSProcedureShout vtable");
 
-struct Struct_1404696e0;  // classhdr: method type
+struct BGSProcessContext;
 struct BGSProcedureShout : public BGSProcedureTyped {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~BGSProcedureShout();                // slot 000
@@ -73,7 +73,7 @@ struct BGSProcedureShout : public BGSProcedureTyped {
     SKD_METHOD char Process(void** args /* src: GUESS (low) */);                // sub_140483950
     SKD_METHOD BGSProcedureShout* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1404852f0
     SKD_METHOD void ProcessHigh(void* context__p);      // sub_140483b70
-    SKD_METHOD char ProcessLow(Struct_1404696e0* ctx /* src: GUESS (medium) */); // sub_1404847a0
+    SKD_METHOD char ProcessLow(BGSProcessContext* ctx /* src: GUESS (medium) */); // sub_1404847a0
 };
 
 static_assert(sizeof(BGSProcedureShout) == 0x38, "BGSProcedureShout layout");

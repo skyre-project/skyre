@@ -77,7 +77,7 @@ struct BSGeometryListCullingProcess : public BSCullingProcess {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~BSGeometryListCullingProcess();     // slot 000
     virtual void* vecDelDtor_15(unsigned int flags) override; // slot 015  retail: sub_140410290
-    virtual SKD_METHOD long long AppendNonAccum(NiAVObject* object) override; // slot 019  sub_140ff5bf0
+    virtual __declspec(noinline) long long AppendNonAccum(NiAVObject* object) override; // slot 019  sub_140ff5bf0
 
     // flat union member was: const BSGeometryListCullingProcess_vtbl* vtbl; // classhdr: vtable access
 

@@ -2,7 +2,7 @@
 // sub_14124b080: init two BSTArray-backed slots at a1+0x10/a1+0x28 and allocate two 0x40-byte nodes into a1[0], a1[1].
 #include "types/Struct_14124fc10.h"
 #include "types/MemoryManager.h"
-#include "types/Struct_14124b080.h"
+#include "types/BSNavmeshObstacleCutter.h"
 
 namespace {
 // Struct_14124b080_slotA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -39,7 +39,7 @@ extern "C" void* MemoryManager_GetThreadScrapHeap_e3f00(void* out);  // 140ce3f0
 extern "C" char DAT_1417e16e8[];
 extern "C" char DAT_1417e1408[];
 
-extern "C" Struct_14124b080* sub_14124b080(Struct_14124b080* self /* src: GUESS (medium) */) {
+extern "C" BSNavmeshObstacleCutter* sub_14124b080(BSNavmeshObstacleCutter* self /* src: GUESS (medium) */) {
     Struct_14124b080_slotA* slotA = (Struct_14124b080_slotA*)&self->cutVertices;  // src: GUESS (medium)
     struct Fn {
         void** vt;

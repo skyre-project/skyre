@@ -34,7 +34,7 @@ struct ModManager__DeleteLibraryModConfirmCallback : public IMessageBoxCallback 
     void* unk20;                              // 20
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD ModManager__DeleteLibraryModConfirmCallback* Destruct_1405b7b80(char deleteFlags /* src: GUESS (medium) */); // sub_1405b7b80
+    __declspec(noinline) ModManager__DeleteLibraryModConfirmCallback* Destruct_1405b7b80(char deleteFlags /* src: GUESS (medium) */); // sub_1405b7b80
 };
 
 static_assert(sizeof(ModManager__DeleteLibraryModConfirmCallback) == 0x28, "ModManager__DeleteLibraryModConfirmCallback layout");

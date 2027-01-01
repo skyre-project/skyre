@@ -17,15 +17,13 @@ static_assert(sizeof(Struct_1403ff530_self) == 0x228, "Struct_1403ff530_self lay
 }
 extern "C" char vtbl_141867190[];
 extern "C" void bhkCharacterPointCollector_CreateSpherePhantom(void*, float, int);  // 1403ff650
-extern "C" void* sub_1403ff530(Struct_1403ff530_self* self, float radius /* src: GUESS (medium) */, int filterInfo /* src: GUESS (medium) */) {
+extern "C" void* sub_1403ff530(Struct_1403ff530_self* self, float radius /* src: GUESS (medium) */, int filterInfo /* src: GUESS (medium) */) throw(...) {
     self->vtbl = vtbl_141867190;
     self->hits = (char*)&self->inlineHits;
     self->capacityAndFlags = 0x80000008;
     self->hitCount = 0;
     self->earlyOutDistance = 0x7f7fffee;
     self->unk220 = 0;
-    try {
-        bhkCharacterPointCollector_CreateSpherePhantom(self, radius, filterInfo);
-    } catch (...) { throw; }
+    bhkCharacterPointCollector_CreateSpherePhantom(self, radius, filterInfo);
     return self;
 }

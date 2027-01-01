@@ -1,8 +1,9 @@
 // CombatMagicCasterDisarm: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatMagicCasterDisarm.h
+#include "static_name_hash.h"
 #include "types/CombatInventoryItemMagic.h"
 #include "types/Actor.h"
-#include "types/Struct_140563540.h"
+#include "types/CombatBlackboard.h"
 #include "types/CombatController.h"
 #include "types/CombatMagicCasterDisarm.h"
 #include "types/TESObjectWEAP.h"
@@ -134,9 +135,6 @@ struct Struct_140850970_threadBlock {
 };
 static_assert(sizeof(Struct_140850970_threadBlock) == 0x2A10, "Struct_140850970_threadBlock layout");
 }
-extern "C" unsigned int BSCRC32_Hash(const char* s /* src: GUESS (high) */);  // 140854f50
-extern "C" void crt_Init_thread_footer(void* guard /* src: GUESS (medium) */);  // 1415a7cac
-extern "C" void crt_Init_thread_header(void* guard /* src: GUESS (medium) */);  // 1415a7d0c
 extern "C" unsigned int DAT_14369a278;
 extern "C" int DAT_1432546f4;
 extern "C" unsigned DAT_1432546f0;
@@ -146,20 +144,20 @@ extern "C" unsigned DAT_1432546f0;
 unsigned int CombatMagicCasterDisarm::CheckStartCast_140835fb0(CombatController* apCombatController /* name src: FO4_PDB */) {
     SKD_FN(140835fb0);
     bool res = false;  // src: GUESS (medium) (result of the gate, returned as bool)
-    Struct_140563540* scatterTable = apCombatController->blackboard;  // src: GUESS (medium) (scatter table read from controller)
+    CombatBlackboard* scatterTable = apCombatController->blackboard;  // src: GUESS (medium) (scatter table read from controller)
     unsigned long long defaultValue = 0;  // src: GUESS (medium) (fallback timer payload)
     unsigned int keyHash = 0;  // src: GUESS (medium) (hash of the DAT_143254a30 key)
     BSCRC32_CRC_8Bytes(&keyHash, (unsigned long long)MagicDisarmRestrictionTimerKey);
 
     float* timerValues;  // src: GUESS (medium) (pair of floats read from the table)
-    char* buckets = (char*)scatterTable->buckets;
+    char* buckets = (char*)scatterTable->mapEntries;
     if (buckets) {
-        Struct_140835fb0_entry* entry = (Struct_140835fb0_entry*)(buckets + 0x18ULL * (keyHash & (scatterTable->capacity - 1)));
+        Struct_140835fb0_entry* entry = (Struct_140835fb0_entry*)(buckets + 0x18ULL * (keyHash & (scatterTable->mapCapacity - 1)));
         if (entry->next != nullptr) {
-            char* sentinel = (char*)scatterTable->sentinel;
+            char* sentinel = (char*)scatterTable->mapSentinel;
             do {
                 if ((char*)entry->key == MagicDisarmRestrictionTimerKey) {
-                    timerValues = (float*)((char*)scatterTable->valueStorage + entry->valueOffset);
+                    timerValues = (float*)((char*)scatterTable->stackBuffer + entry->valueOffset);
                     goto found;
                 }
                 entry = (Struct_140835fb0_entry*)entry->next;
@@ -233,7 +231,7 @@ void CombatMagicCasterDisarm::NotifyStopCast(CombatController* apCombatControlle
     SKD_FN(140836230);
     CombatController* a_combatController = apCombatController;
     float pair[2];  // src: GUESS (low) two globals packed into a stack array
-    Struct_140563540* target = a_combatController->blackboard;  // src: GUESS (low) field at +0x18 passed as first arg
+    CombatBlackboard* target = a_combatController->blackboard;  // src: GUESS (low) field at +0x18 passed as first arg
     pair[0] = AITimer_fTimer;
     pair[1] = fCombatMagicDisarmRestrictTime;
     return (void)(BSTPointerHashMap_FindOrInsert(target, MagicDisarmRestrictionTimerKey, pair));
@@ -337,18 +335,6 @@ bool CombatMagicCasterDisarm::CheckShouldEquip(CombatInventoryItemMagicT* self, 
 // sub_140850970  name: CombatMagicCasterDisarm::GetObjectType  // src: LE_MAP (?GetObjectType@CombatMagicCasterDisarm@@UBEIXZ, LE matcher vtable pair, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 2)
 unsigned CombatMagicCasterDisarm::GetObjectType_140850970() {
     SKD_FN(140850970);
-    try {
-        char* tlsBase = (char*)__readgsqword(0x58);  // src: GUESS (medium) (TEB thread-local storage pointer)
-        Struct_140850970_threadBlock* threadBlock = (Struct_140850970_threadBlock*)*(char**)(tlsBase + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium) (per-thread slot block for this TLS index)
-        if (CombatMagicCasterDisarm_GetObjectType_50970_guard <= threadBlock->initThreadEpoch)  // already initialised for this thread
-            return CombatMagicCasterDisarm_GetObjectType_50970_static_int;
-        crt_Init_thread_header(&CombatMagicCasterDisarm_GetObjectType_50970_guard);
-        if (CombatMagicCasterDisarm_GetObjectType_50970_guard != -1)
-            return CombatMagicCasterDisarm_GetObjectType_50970_static_int;
-        CombatMagicCasterDisarm_GetObjectType_50970_static_int = BSCRC32_Hash("CombatMagicCasterDisarm");
-        crt_Init_thread_footer(&CombatMagicCasterDisarm_GetObjectType_50970_guard);
-        return CombatMagicCasterDisarm_GetObjectType_50970_static_int;
-    } catch (...) {
-        throw;
-    }
+    static const unsigned type = BSCRC32_Hash("CombatMagicCasterDisarm");
+    return type;
 }

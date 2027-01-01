@@ -53,17 +53,13 @@ extern "C" char DAT_1418e3018[];
 // sub_14051b280  name: BGSQueuedObjectDowngrade::BGSQueuedObjectDowngrade  // src: GUESS (confidence: low) (constructor sets vptr, stores form at +8, state 2 at +0x10, calls sub_140504da0 with form fields)
 BGSQueuedObjectDowngrade* BGSQueuedObjectDowngrade::Construct(BGSTerrainNode* form /* src: FO4_PDB */ /* src: GUESS (medium) */) {
     SKD_FN(14051b280);
-    try {
-        this->cancelled = 0;
-        *(void**)this = BGSQueuedObjectDowngrade_vftable;
-        this->newBlock = 0;
-        this->contentType = 2;
-        *(void**)&this->node = form;
-        BGSBtoDB_Request(&this->newBlock, form, (form->nodeState >> 0x15) & 0x3fc,
-                         form->baseCellX, form->baseCellY);
-    } catch (...) {
-        throw;
-    }
+    this->cancelled = 0;
+    *(void**)this = BGSQueuedObjectDowngrade_vftable;
+    this->newBlock = 0;
+    this->contentType = 2;
+    *(void**)&this->node = form;
+    BGSBtoDB_Request(&this->newBlock, form, (form->nodeState >> 0x15) & 0x3fc,
+                     form->baseCellX, form->baseCellY);
     return this;
 }
 

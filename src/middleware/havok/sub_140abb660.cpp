@@ -3,7 +3,7 @@
 #include "types/hkTrackerTypeTreeNode.h"
 #include "types/hkOstream.h"
 #include <stdint.h>
-#include "types/Struct_140aaf000.h"
+#include "types/hkOstream.h"
 
 namespace {
 // Struct_140abb660_i: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -14,9 +14,9 @@ struct Struct_140abb660_i {
 static_assert(sizeof(Struct_140abb660_i) == 0x30, "Struct_140abb660_i layout");
 }
 
-extern "C" Struct_140aaf000* hkOstream_write_char_aefd0(char* self, char ch);  // 140aaefd0
+extern "C" hkOstream* hkOstream_write_char_aefd0(char* self, char ch);  // 140aaefd0
 extern "C" void* hkOstream_write_char_const(char* self, const char* str);  // 140aaf000
-extern "C" Struct_140aaf000* hkOstream_write_int(char* self, unsigned arg);  // 140aaf0d0
+extern "C" hkOstream* hkOstream_write_int(char* self, unsigned arg);  // 140aaf0d0
 extern "C" char* write_hkOstream_hkSubString_const(char* a, char* b);  // 140abb550
 
 extern "C" void sub_140abb660(hkTrackerTypeTreeNode* self, hkOstream* out) {

@@ -34,13 +34,6 @@ static_assert(sizeof(Struct_140f69300_cur) == 0x10, "Struct_140f69300_cur layout
 }
 extern "C" unsigned int DAT_14369a278;
 extern "C" char DAT_141a550c0[];
-namespace {
-struct TagRestore {
-    unsigned* slot;
-    unsigned old;
-    ~TagRestore() { *slot = old; }
-};
-}
 extern "C" float DAT_141a53190;
 namespace {
 __forceinline bool test_bit(uint16_t f, int shift) {
@@ -55,21 +48,10 @@ struct MemoryManager;
 // sub_140f68f90: TLS-tagged alloc of 0x60-byte NiFloatExtraDataController, init, then sub_140f96db0(owner, obj, initArg); returns obj. (src: GUESS (low))
 NiFloatExtraDataController* NiFloatExtraDataController::CreateClone(char* kCloning /* name src: FO4_PDB */) {
     SKD_FN(140f68f90);
-    // Per-thread tag set while allocating; restored by TagRestore on return.
-    unsigned* slot = &tls_memContext;  // src: GUESS (low)
-    int old = *slot;  // src: GUESS (low)
-    *slot = MC_GB_ANIMATION;
-    TagRestore g = {slot, old};  // src: GUESS (low)
-    NiFloatExtraDataController* obj = (NiFloatExtraDataController*)MemoryManager::Instance().Allocate(0x60, 0, false);  // src: GUESS (medium)
-    if (obj) {
-        obj->CControlRectTracker();  // src: GUESS (low)
-        // Base-class init has run; install the derived vtable.
-        (*(void**)(obj)) = NiFloatExtraDataController_vftable;
-    } else {
-        obj = nullptr;
-    }
-    ((NiExtraDataController*)this)->CopyMembers(obj, kCloning);  // src: GUESS (low)
-    return obj;  // src: GUESS (low)
+    AutoMemContext context(MC_GB_ANIMATION);
+    NiFloatExtraDataController* clone = (NiFloatExtraDataController*)new made::NiFloatExtraDataController;
+    ((NiExtraDataController*)this)->CopyMembers(clone, kCloning);  // src: GUESS (low)
+    return clone;
 }
 
 // sub_140f69170  name: NiFloatExtraDataController::NiFloatExtraDataController  // src: FO4_PDB (order: between 140f68f90 and 140f691a0; same size, bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 33, here 33)
@@ -135,15 +117,11 @@ void NiFloatExtraDataController::Update(float* time /* src: GUESS (high) */) {
 // sub_140f69280: lazy-init MM singleton, allocate 0x30 bytes, forward to sub_140f61650 with float field; else return 0.
 void* NiFloatExtraDataController::CreatePoseInterpolator() {
     SKD_FN(140f69280);
-    try {
-        // 0x30-byte block from the memory manager; null means allocation failed
-        NiFloatInterpolator* allocated = (NiFloatInterpolator*)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (medium)
-        if (allocated)
-            return allocated->Construct_140f61650(this->extraData->value);
-        return 0;
-    } catch (...) {
-        throw;
-    }
+    // 0x30-byte block from the memory manager; null means allocation failed
+    NiFloatInterpolator* allocated = (NiFloatInterpolator*)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (medium)
+    if (allocated)
+        return allocated->Construct_140f61650(this->extraData->value);
+    return 0;
 }
 
 // sub_140f69300  name: NiFloatExtraDataController::SynchronizePoseInterpolator  // src: FNV_XBOX_PDB (vtable slot 0x38 of NiFloatExtraDataController, by order between named slots)
@@ -176,15 +154,11 @@ void NiFloatExtraDataController::SynchronizePoseInterpolator(char* obj /* src: G
 // The 0x50 request is presumably sizeof(NiBlendFloatInterpolator).
 void* NiFloatExtraDataController::CreateBlendInterpolator(void* index /* src: GUESS (low) */, bool managerControlled, void* accumulateAnimations, float weightThreshold, unsigned char arraySize) {
     SKD_FN(140f69370);
-    try {
-        // Lazily initialise the memory manager once (state word 2 = ready).
-        NiBlendFloatInterpolator* blendInterp = (NiBlendFloatInterpolator*)MemoryManager::Instance().Allocate(0x50, 0, false);  // src: GUESS (medium)
-        if (blendInterp)
-            return blendInterp->Construct_140f689d0(managerControlled, weightThreshold, arraySize);
-        return 0;
-    } catch (...) {
-        throw;
-    }
+    // Lazily initialise the memory manager once (state word 2 = ready).
+    NiBlendFloatInterpolator* blendInterp = (NiBlendFloatInterpolator*)MemoryManager::Instance().Allocate(0x50, 0, false);  // src: GUESS (medium)
+    if (blendInterp)
+        return blendInterp->Construct_140f689d0(managerControlled, weightThreshold, arraySize);
+    return 0;
 }
 
 // sub_140f693f0  name: NiFloatExtraDataController::NiFloatExtraDataController  // src: FO4_PDB (order: between 140f69370 and 140f694f0; same size, bytes alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 33, here 33)

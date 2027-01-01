@@ -8,19 +8,15 @@ extern "C" void operator_delete_array_sized(void* block, unsigned long long size
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // buf points just past an 8-byte element count (the cookie) when flag bit 2 is set.
-extern "C" void* sub_1402a8ce0(char* buf /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
-    try {
-        if ((flags & 2) != 0) {
-            CRT_EHVectorDestructorIterator(buf, 8, *(unsigned long long*)(buf - 8), EmptyFunction_a8bb0);  // src: GUESS (low)
-            if ((flags & 1) != 0)
-                operator_delete_array_sized(buf - 8, 8 * *(unsigned long long*)(buf - 8) + 8);
-            return buf - 8;
-        } else {
-            if ((flags & 1) != 0)
-                operator_delete_sized(buf, 8);
-            return buf;  // src: GUESS (low)
-        }
-    } catch (...) {
-        throw;
+extern "C" void* sub_1402a8ce0(char* buf /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) throw(...) {
+    if ((flags & 2) != 0) {
+        CRT_EHVectorDestructorIterator(buf, 8, *(unsigned long long*)(buf - 8), EmptyFunction_a8bb0);  // src: GUESS (low)
+        if ((flags & 1) != 0)
+            operator_delete_array_sized(buf - 8, 8 * *(unsigned long long*)(buf - 8) + 8);
+        return buf - 8;
+    } else {
+        if ((flags & 1) != 0)
+            operator_delete_sized(buf, 8);
+        return buf;  // src: GUESS (low)
     }
 }

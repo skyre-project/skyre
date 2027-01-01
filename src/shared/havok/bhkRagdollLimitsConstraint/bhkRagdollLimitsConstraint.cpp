@@ -16,6 +16,7 @@
 #include <windows.h>
 #include <new>
 #include "global_names.h"  // global names
+#include "new_object.h"
 
 namespace {
 // Struct_1410ba570_cinfo: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -76,7 +77,6 @@ void** bhkRagdollLimitsConstraint::Destruct() {
 void** bhkRagdollLimitsConstraint::CreateAndAttachRuntimeObject(void* context /* src: GUESS (low) */) {
     SKD_FN(1410ba470);
     AutoMemContext tag(MC_HAVOK_CONSTRAINT);
-
 
     bhkConstraint* obj = (bhkConstraint*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium)
     if (obj) {
@@ -177,24 +177,29 @@ bhkRagdollLimitsConstraint* bhkRagdollLimitsConstraint::DeletingDtor(unsigned in
     return this;
 }
 
-// sub_1410ba3a0  name: bhkRagdollLimitsConstraint::Create  // src: GUESS (confidence: medium) (allocates 0x20-byte object via MM, runs bhkRefObject ctor, sets vtable, returns instance or null)
-// sub_1410ba3a0: TLS-tagged MM allocation of a 0x20-byte bhkRagdollLimitsConstraint (null on failure).
-// static
-bhkRagdollLimitsConstraint* bhkRagdollLimitsConstraint::Create_1410ba3a0() {
-    SKD_FN(1410ba3a0);
-    AutoMemContext tag(MC_HAVOK_CONSTRAINT);
-    bhkRagdollLimitsConstraint* constraint = (bhkRagdollLimitsConstraint*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium) (0x20-byte allocation)
-    if (constraint) {
-        constraint->Construct();
+MADE_BY(bhkRefObject, 0x20, 141082510);
+namespace made {
+namespace {
+struct bhkRagdollLimitsConstraint : bhkRefObject {
+    __forceinline bhkRagdollLimitsConstraint() {
+        ::bhkRagdollLimitsConstraint* constraint = (::bhkRagdollLimitsConstraint*)this;
         constraint->serializable = nullptr;
         (*(void**)constraint) = bhkConstraint_vftable;
         ++bhkConstraint_iCount;
         (*(void**)constraint) = bhkRagdollLimitsConstraint_vftable;
         ++g_bhkRagdollLimitsConstraint_count;
-    } else {
-        constraint = nullptr;
     }
-    return constraint;
+};
+}
+}  // namespace made
+
+// sub_1410ba3a0  name: bhkRagdollLimitsConstraint::Create  // src: GUESS (confidence: medium) (allocates 0x20-byte object via MM, runs bhkRefObject ctor, sets vtable, returns instance or null)
+// sub_1410ba3a0: TLS-tagged MM allocation of a 0x20-byte bhkRagdollLimitsConstraint (null on failure).
+// static
+bhkRagdollLimitsConstraint* bhkRagdollLimitsConstraint::Create_1410ba3a0() {
+    SKD_FN(1410ba3a0);
+    AutoMemContext context(MC_HAVOK_CONSTRAINT);
+    return (bhkRagdollLimitsConstraint*)new made::bhkRagdollLimitsConstraint;
 }
 
 namespace {

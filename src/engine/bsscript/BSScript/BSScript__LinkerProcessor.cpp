@@ -4,7 +4,6 @@
 #include "types/BSScript__LinkerProcessor.h"
 #include <intrin.h>
 #include <windows.h>
-#include "types/Struct_141492010.h"
 #include "skd_ints.h"
 #include "polymorphic_object.h"
 
@@ -181,9 +180,9 @@ static __forceinline unsigned& F20(BSScript__ObjectTypeInfo* o) { return o->link
 static __forceinline bool Loaded(char* o) { return (F20((BSScript__ObjectTypeInfo*)o) & 3) == 3; }
 }
 struct BSScript__LinkerProcessor;
-extern "C" char BSScript_ObjectTypeInfo_GetStateFunction(Struct_141492010*, void*, void*, void*, bool);  // 1414928d0
+extern "C" char BSScript_ObjectTypeInfo_GetStateFunction(BSScript__ObjectTypeInfo*, void*, void*, void*, bool);  // 1414928d0
 extern "C" bool BSScript_LinkerProcessor_FunctionSignaturesMatch(BSScript__LinkerProcessor*, void*, void*);  // 1414e1900
-extern "C" bool BSScript_LinkerProcessor_InheritedFunctionMatch(BSScript__LinkerProcessor*, void*, Struct_141492010*, unsigned char);  // 1414e1790
+extern "C" bool BSScript_LinkerProcessor_InheritedFunctionMatch(BSScript__LinkerProcessor*, void*, BSScript__ObjectTypeInfo*, unsigned char);  // 1414e1790
 namespace {
 struct RefGuard {
     void* p;
@@ -463,7 +462,7 @@ void BSScript__LinkerProcessor::TypeCheckObjects() {
                         if (memberOk != 1) break;
                         memberOk = BSScript_ParentTypeCheck_call(&memberFunctor, *memberBeg);
                     }
-                    Struct_141492010* parentObj = (Struct_141492010*)info->parentTypeInfo;  // src: GUESS (medium)
+                    BSScript__ObjectTypeInfo* parentObj = (BSScript__ObjectTypeInfo*)info->parentTypeInfo;  // src: GUESS (medium)
                     if (parentObj && memberOk == 1) BSScript_ObjectTypeInfo_ForEachStateFunction(parentObj, sEmptyStateNameC_3, &memberFunctor, 2);
                     if (memberFunctor.flag && Loaded((char*)info)) F20((BSScript__ObjectTypeInfo*)info) = (F20((BSScript__ObjectTypeInfo*)info) & 0xFFFFFFFEu) | 2;
                 }
@@ -481,7 +480,7 @@ void BSScript__LinkerProcessor::TypeCheckObjects() {
 }
 
 // sub_1414e1790  name: BSScript::LinkerProcessor::InheritedFunctionMatch  // src: LE_MAP (?InheritedFunctionMatch@LinkerProcessor@BSScript@@IAE_NABVIFunction@2@ABVObjectTypeInfo@2@_N@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-bool BSScript__LinkerProcessor::InheritedFunctionMatch(void* ref /* src: GUESS (medium) */, Struct_141492010* holder /* src: GUESS (medium) */, unsigned char requireAll /* src: GUESS (medium) */) {
+bool BSScript__LinkerProcessor::InheritedFunctionMatch(void* ref /* src: GUESS (medium) */, BSScript__ObjectTypeInfo* holder /* src: GUESS (medium) */, unsigned char requireAll /* src: GUESS (medium) */) {
     SKD_FN(1414e1790);
     unsigned char foundMatch = 0;  // src: GUESS (medium)
     unsigned char innerResult = 0;  // src: GUESS (medium)
@@ -497,7 +496,7 @@ bool BSScript__LinkerProcessor::InheritedFunctionMatch(void* ref /* src: GUESS (
         innerResult = guard.p && BSScript_LinkerProcessor_FunctionSignaturesMatch(this, ref, guard.p);
     }
     releasedObj = 0;
-    volatile long* candidate = *(volatile long**)&holder->parentType;  // src: GUESS (medium)
+    volatile long* candidate = *(volatile long**)&(*(uint64_t*)&holder->parentTypeInfo);  // src: GUESS (medium)
     if (candidate) {
         ownedCount = candidate;
         _InterlockedIncrement(candidate);
@@ -505,7 +504,7 @@ bool BSScript__LinkerProcessor::InheritedFunctionMatch(void* ref /* src: GUESS (
     }
     // no direct match: recurse on the candidate
     if (!foundMatch && ownedCount) {
-        innerResult = BSScript_LinkerProcessor_InheritedFunctionMatch(this, ref, (Struct_141492010*)ownedCount, requireAll);
+        innerResult = BSScript_LinkerProcessor_InheritedFunctionMatch(this, ref, (BSScript__ObjectTypeInfo*)ownedCount, requireAll);
         foundMatch = innerResult;
     }
     if (requireAll) {

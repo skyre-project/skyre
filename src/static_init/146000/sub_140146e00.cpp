@@ -6,12 +6,8 @@ extern "C" char DAT_1417dfd20[];
 extern "C" void TESForm_ClearData();  // 1401e36b0
 extern "C" void TESObject_dtor_76980(void** a);  // 140276980
 
-extern "C" void sub_140146e00(BGSDualCastData* self) {
-  try {
+extern "C" void sub_140146e00(BGSDualCastData* self) throw(...) {
     *((void**)self) = (void*)BGSDualCastData_vftable;
     TESForm_ClearData();
     return TESObject_dtor_76980((void**)self);
-  } catch (...) {
-    throw;
-  }
 }

@@ -124,7 +124,7 @@ struct bhkTransformShape : public bhkShape {
     SKD_METHOD void LinkObject(BSStream* key /* src: GUESS (low) */);             // sub_1410b3730
     SKD_METHOD long long DetachChildShape(NiStream* extra /* src: GUESS (low) */); // sub_1410b3850
     SKD_METHOD __int64 SaveBinary_1410b38a0(NiStream* stream /* src: GUESS (high) (SaveBinary callee takes stream) */); // sub_1410b38a0
-    SKD_METHOD void** Destruct();                       // sub_1410b3b20
+    __declspec(noinline) void** Destruct();                       // sub_1410b3b20
     SKD_METHOD void* Create(void* initArg /* src: GUESS (low) */); // sub_1410b3b60
     SKD_METHOD long long GetOrCreateSerializable(bool* outWasNull /* src: GUESS (medium) */); // sub_1410b3c60
     __declspec(noinline) void ReleaseSerializable(char release /* src: GUESS (medium) */); // sub_1410b3d70
@@ -133,7 +133,7 @@ struct bhkTransformShape : public bhkShape {
     SKD_METHOD char ForwardQueryToChildShape(float* query /* src: GUESS (low) */); // sub_1410b4050
     SKD_METHOD void UpdateReferencedObjectRef(bool acquire /* src: GUESS (medium) */); // sub_1410b4160
     SKD_METHOD bhkTransformShape* DeletingDtor(unsigned int flags /* src: GUESS (medium) */) noexcept;       // sub_1410b4460
-    static SKD_METHOD void** Create_1410b4330();        // sub_1410b4330
+    static __declspec(noinline) void** Create_1410b4330();        // sub_1410b4330
     SKD_METHOD void* GetTransform_1410b4230(Struct_1410b4230* out /* src: GUESS (medium) */); // sub_1410b4230
 };
 

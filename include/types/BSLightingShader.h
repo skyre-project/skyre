@@ -57,7 +57,7 @@ struct BSLightingShader : public BSShader {
     uint8_t padF1[7];                         // F1  std::uint8_t [7]
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSLightingShader* Construct();           // sub_141547210
+    __declspec(noinline) BSLightingShader* Construct();           // sub_141547210
     SKD_METHOD void* Shutdown();                        // sub_1415474a0
     SKD_METHOD unsigned int SetupTechnique(int rawTechnique /* src: GUESS (medium) */);           // sub_141547d20
     SKD_METHOD long long SetupGeometry(char* pass__p /* src: COMMONLIB (a_currentPass) */, unsigned int flags /* src: COMMONLIB (a_flags) */);           // sub_141549550

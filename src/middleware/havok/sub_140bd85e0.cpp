@@ -6,21 +6,17 @@
 
 extern "C" char DAT_1420bce08[];
 
-extern "C" void* sub_140bd85e0(clib::hkArray* self /* src: GUESS (high) */) {
-    try {
-        self->size = 0;
-        int v2 = self->capacityAndFlags;
-        if (v2 >= 0) {
-            void* r = ((void* (*)(hkMemoryAllocator*, void*, unsigned))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, self->data, 2u * ((unsigned)v2 & 0x3FFFFFFFu));
-            self->data = 0;
-            self->capacityAndFlags = 0x80000000u;
-            return r;
-        }
+extern "C" void* sub_140bd85e0(clib::hkArray* self /* src: GUESS (high) */) throw(...) {
+    self->size = 0;
+    int v2 = self->capacityAndFlags;
+    if (v2 >= 0) {
+        void* r = ((void* (*)(hkMemoryAllocator*, void*, unsigned))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, self->data, 2u * ((unsigned)v2 & 0x3FFFFFFFu));
         self->data = 0;
         self->capacityAndFlags = 0x80000000u;
-        void* z;
-        return z;
-    } catch (...) {
-        throw;
+        return r;
     }
+    self->data = 0;
+    self->capacityAndFlags = 0x80000000u;
+    void* z;
+    return z;
 }

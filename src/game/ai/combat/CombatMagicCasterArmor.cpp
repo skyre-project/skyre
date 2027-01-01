@@ -1,5 +1,6 @@
 // CombatMagicCasterArmor: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatMagicCasterArmor.h
+#include "static_name_hash.h"
 #include "types/CombatInventoryItemMagic.h"
 #include "types/CombatMagicCasterArmor.h"
 #include "types/NiRefObject.h"
@@ -146,9 +147,6 @@ struct RefGuard_1408371b0 {
 extern "C" int DAT_14325471c;
 extern "C" unsigned int DAT_143254718;
 extern "C" unsigned int DAT_14369a278;
-extern "C" unsigned int BSCRC32_Hash(const char* s);  // 140854f50
-extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 
 // sub_140837140  name: CombatMagicCasterArmor::CheckStartCast  // src: LE_MAP (?CheckStartCast@CombatMagicCasterArmor@@UAE_NPBVCombatController@@@Z, API3 amb_w1 Haiku 5.5 pick c1 (vtable, matcher candidates, single-name LE address; class precision on held-out truth 588/588 with truth among candidates, 625/625 counting CommonLib-vs-LE naming differences))
 // sub_140837140: returns sub_1408339f0(a1,a2) && !sub_140833bb0(a1,a2)
@@ -349,19 +347,6 @@ bool CombatMagicCasterArmor::CheckStopCast(CombatController* rec /* src: GUESS (
 // sub_1408507f0  name: CombatMagicCasterArmor::GetObjectType  // src: LE_MAP (?GetObjectType@CombatMagicCasterArmor@@UBEIXZ, LE matcher vtable pair, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 2)
 unsigned CombatMagicCasterArmor::GetObjectType_1408507f0() {
     SKD_FN(1408507f0);
-    try {
-        unsigned int tlsSlot = g_tls_index;  // src: GUESS (medium) (TLS slot index for the per-thread block)
-        ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + tlsSlot * 8);  // src: GUESS (medium) (per-thread data block)
-        // Fast path: this thread's generation already covers the cached value.
-        if (CombatMagicCasterArmor_GetObjectType_507f0_guard <= tlsBlock->initThreadEpoch)
-            return CombatMagicCasterArmor_GetObjectType_507f0_static_int;
-        crt_Init_thread_header(&CombatMagicCasterArmor_GetObjectType_507f0_guard);
-        if (CombatMagicCasterArmor_GetObjectType_507f0_guard != -1)
-            return CombatMagicCasterArmor_GetObjectType_507f0_static_int;
-        CombatMagicCasterArmor_GetObjectType_507f0_static_int = BSCRC32_Hash("CombatMagicCasterArmor");
-        crt_Init_thread_footer(&CombatMagicCasterArmor_GetObjectType_507f0_guard);
-        return CombatMagicCasterArmor_GetObjectType_507f0_static_int;
-    } catch (...) {
-        throw;
-    }
+    static const unsigned type = BSCRC32_Hash("CombatMagicCasterArmor");
+    return type;
 }

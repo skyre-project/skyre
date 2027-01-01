@@ -1,7 +1,7 @@
 // name: PagePool::Allocate  // src: GUESS (confidence: medium) (header comment: page-pool allocate, 0x60-byte slots from 0xc000-byte pages)
 // sub_1404ea810 -- page-pool allocate: hand out the next 0x60-byte slot of the current 0xc000-byte
 // page, linking in a fresh page (recycled from the free list or newly allocated) when it is full.
-#include "types/Struct_14021fd70.h"
+#include "types/BSTObjectArena.h"
 #include "types/NavSearchNodePage.h"
 #include "mem_tag_scope_field64.h"
 
@@ -51,22 +51,22 @@ static_assert(sizeof(Struct_1404ea810_self) == 0x38, "Struct_1404ea810_self layo
 extern "C" void* DefaultAllocator_Allocate(void*, unsigned long long);  // 140ce3e60
 
 // body: MUDCRAB (unmapped/support/FreeFunction_4ea810.cpp)
-extern "C" NavSearchNodePage* sub_1404ea810(Struct_14021fd70* self) {
-    if (!self->lastPage || self->nextFreeSlot == (char*)((Struct_1404ea810_unk10*)self->lastPage)->nextPage) {
+extern "C" NavSearchNodePage* sub_1404ea810(BSTObjectArena* self) {
+    if (!self->current || self->currentAddPos == (char*)((Struct_1404ea810_unk10*)self->current)->nextPage) {
         // the current page is full or missing: reuse a recycled page or allocate one, then append it to the page list
-        Struct_1404ea810_page* block = (Struct_1404ea810_page*)self->freePages;
+        Struct_1404ea810_page* block = (Struct_1404ea810_page*)self->available;
         if (block) {
-            self->freePages = *(void**)&block->nextPage;
+            self->available = *(void**)&block->nextPage;
         } else {
             block = (Struct_1404ea810_page*)DefaultAllocator_Allocate(self, 0xc008);
         }
-        ((BlockList_1404ea810*)&self->firstPage)->Append(block);
-        self->lastPage = block;
-        self->nextFreeSlot = block;
-        if (self->firstElement == 0) self->firstElement = block;
+        ((BlockList_1404ea810*)&self->head)->Append(block);
+        self->current = block;
+        self->currentAddPos = block;
+        if (self->currentHeadPos == 0) self->currentHeadPos = block;
     }
-    Struct_1404ea810_page* page = (Struct_1404ea810_page*)self->nextFreeSlot;  // src: GUESS (medium) (current slot pointer)
-    self->elementCount = self->elementCount + 1;  // allocation count
-    self->nextFreeSlot = &page->remainingNodes;
+    Struct_1404ea810_page* page = (Struct_1404ea810_page*)self->currentAddPos;  // src: GUESS (medium) (current slot pointer)
+    self->size = self->size + 1;  // allocation count
+    self->currentAddPos = &page->remainingNodes;
     return (NavSearchNodePage*)page;
 }

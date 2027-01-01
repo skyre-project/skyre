@@ -326,18 +326,14 @@ long long WeaponEnchantmentController::SetAttachRoot() {
 // sub_1405dd250  name: WeaponEnchantmentController::~WeaponEnchantmentController  // src: COMMONLIB (vtable slot 0x0: virtual ~WeaponEnchantmentController() = default)
 WeaponEnchantmentController* WeaponEnchantmentController::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1405dd250);
-    try {
-        *((void**)this) = WeaponEnchantmentController_vftable;
-        NiAVObject* sharedRef = this->attachRoot;  // src: GUESS (medium) attachRoot (NiPointer) at +0x28
-        if (sharedRef && _InterlockedExchangeAdd((volatile long*)sharedRef + 2, -1) == 1)
-            sharedRef->DeleteThis();
-        *((void**)this) = ReferenceEffectController_vftable;
-        if (flags & 1)
-            operator_delete_sized(this, 0x40);
-        return this;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    *((void**)this) = WeaponEnchantmentController_vftable;
+    NiAVObject* sharedRef = this->attachRoot;  // src: GUESS (medium) attachRoot (NiPointer) at +0x28
+    if (sharedRef && _InterlockedExchangeAdd((volatile long*)sharedRef + 2, -1) == 1)
+        sharedRef->DeleteThis();
+    *((void**)this) = ReferenceEffectController_vftable;
+    if (flags & 1)
+        operator_delete_sized(this, 0x40);
+    return this;  // src: GUESS (low)
 }
 
 // sub_1405dccc0  name: WeaponEnchantmentController::GetTargetReference  // src: COMMONLIB (vtable slot 0xb)

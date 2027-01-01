@@ -124,7 +124,7 @@ struct BSLines : public BSGeometry {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSLines* Construct_141570bc0(void* ctorArg1 /* src: GUESS (low) */, void* ctorArg2 /* src: GUESS (low) */, short value15a /* src: GUESS (medium) */, short value158 /* src: GUESS (medium) */); // sub_141570bc0
     SKD_METHOD BSLines* Construct_141570c10();          // sub_141570c10
-    SKD_METHOD void Destruct();                         // sub_141570c50
+    __declspec(noinline) void Destruct();                         // sub_141570c50
     SKD_METHOD BSLines* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_141570cb0
     SKD_METHOD __int64 CopyMembers_141570b30(Struct_140efc040* dst /* src: GUESS (low) */, NiCloningProcess* extra /* src: GUESS (low) */); // sub_141570b30
     SKD_METHOD void* CreateClone_1415709f0(NiCloningProcess* cloningProcess /* src: GUESS (high) */); // sub_1415709f0

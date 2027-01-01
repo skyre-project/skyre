@@ -33,16 +33,6 @@ struct Struct_14014b6a0_p {
 };
 static_assert(sizeof(Struct_14014b6a0_p) == 0x38, "Struct_14014b6a0_p layout");
 }
-namespace {
-// Struct_14014b6a0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14014b6a0_self {
-    unsigned char _pad_0[0xC8];
-    unsigned long long projectile;  // C8  src: GUESS (medium)
-    unsigned char _pad_D0[0x38];
-    unsigned long long dualCastData;  // 108  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14014b6a0_self) == 0x110, "Struct_14014b6a0_self layout");
-}
 struct Opaque_14014b6d0_overridePtr;
 struct Opaque_14014b700_result;
 struct Opaque_14014b700_over;
@@ -87,10 +77,10 @@ BGSSoundDescriptorForm* EffectSetting::GetSound(uint32_t key) {
 // sub_14014b6a0: returns *(this + 0xC8), or *(*(this + 0x108) + 0x30) when flag is set and non-null
 BGSProjectile* EffectSetting::GetProjectile(bool useOverride) {
     SKD_FN(14014b6a0);
-    const Struct_14014b6a0_self* self = (const Struct_14014b6a0_self*)this;
-    BGSProjectile* result = (BGSProjectile*)self->projectile;  // src: GUESS (confidence: low) (read off the code: result -> BGSProjectile)
+    const EffectSetting* self = (const EffectSetting*)this;
+    BGSProjectile* result = (BGSProjectile*)self->data.projectileBase;  // src: GUESS (confidence: low) (read off the code: result -> BGSProjectile)
     if (useOverride) {
-        const Struct_14014b6a0_p* p = (Struct_14014b6a0_p*)self->dualCastData;
+        const Struct_14014b6a0_p* p = (Struct_14014b6a0_p*)self->data.dualCastData;
         if (p) {
             BGSProjectile* alt = (BGSProjectile*)p->alt;
             if (alt)

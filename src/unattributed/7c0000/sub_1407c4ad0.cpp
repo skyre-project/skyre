@@ -7,7 +7,7 @@
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 
 // Release refcounted entries [idx, idx+count) (or all when count==size), then compact the tail.
-extern "C" void sub_1407c4ad0(clib::BSTArray<void>* self, unsigned int idx /* src: GUESS (medium) first index of the released range */, unsigned int count /* src: GUESS (medium) number of entries to release */) {
+extern "C" void sub_1407c4ad0(clib::BSTArray<void>* self, unsigned int idx /* src: GUESS (medium) first index of the released range */, unsigned int count /* src: GUESS (medium) number of entries to release */) throw(...) {
     unsigned int size = self->size;  // src: GUESS (medium) entry count
     if (count == size) {
         char* data = (char*)self->data;  // src: GUESS (medium) entry array base
@@ -18,9 +18,7 @@ extern "C" void sub_1407c4ad0(clib::BSTArray<void>* self, unsigned int idx /* sr
                 do {
                     char* obj = *slot;  // src: GUESS (medium) refcounted entry
                     if (obj && _InterlockedExchangeAdd((volatile long*)(obj + 8), -1) == 1)
-                        try {
-                            ((NiRefObject*)obj)->DeleteThis();
-                        } catch (...) { throw; }
+                        ((NiRefObject*)obj)->DeleteThis();
                     ++slot;
                     --remaining;
                 } while (remaining);
@@ -35,9 +33,7 @@ extern "C" void sub_1407c4ad0(clib::BSTArray<void>* self, unsigned int idx /* sr
             do {
                 char* obj = *slot;  // src: GUESS (medium) refcounted entry
                 if (obj && _InterlockedExchangeAdd((volatile long*)(obj + 8), -1) == 1)
-                    try {
-                        ((NiRefObject*)obj)->DeleteThis();
-                    } catch (...) { throw; }
+                    ((NiRefObject*)obj)->DeleteThis();
                 ++slot;
                 --remaining;
             } while (remaining);

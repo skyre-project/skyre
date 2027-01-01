@@ -13,7 +13,7 @@
 #include "types/BSISoundOutputModel__BSIAttenuationCharacteristics.h"
 #include "types/Struct_140672e30.h"
 #include "types/AIProcess.h"
-#include "types/Struct_14068ddc0.h"
+#include "types/DialogueResponse.h"
 #include "types/DialogueItem.h"
 #include "types/TESTopic.h"
 #include "types/TESTopicInfo.h"
@@ -196,11 +196,11 @@ __forceinline bool CanBeHeard(const Actor* speaker, int type, int subtype) {
     return !(range * scale * range * scale < y * y + x * x + z * z);
 }
 
-__forceinline unsigned int Length(const Struct_14068ddc0* text) {
+__forceinline unsigned int Length(const DialogueResponse* text) {
     const unsigned short kLong = 0xFFFF;  // too long for the field
-    if (text->unk08 != kLong)
-        return text->unk08;
-    return (unsigned int)strlen((const char*)text->responseText);
+    if ((*(uint16_t*)&text->text.size) != kLong)
+        return (*(uint16_t*)&text->text.size);
+    return (unsigned int)strlen((const char*)text->text.data);
 }
 
 __forceinline void PlayerSays(Actor* speaker, Actor* target, TESTopicInfo* info) {
@@ -208,7 +208,7 @@ __forceinline void PlayerSays(Actor* speaker, Actor* target, TESTopicInfo* info)
     DialogueItem* const item = topic->CreateDialogueItem(speaker, target, info, topic, 0);
     if (!item)
         return;
-    const Struct_14068ddc0* const response = DialogueItem_FirstResponse(item) ? (const Struct_14068ddc0*)DialogueItem_GetCurrentResponse(item) : nullptr;
+    const DialogueResponse* const response = DialogueItem_FirstResponse(item) ? (const DialogueResponse*)DialogueItem_GetCurrentResponse(item) : nullptr;
     if (response) {
         g_pPlayer->StopCurrentDialogue();
         *(unsigned char*)&g_pPlayer->playerFlags.greetingPlayer |= 2;
@@ -223,10 +223,10 @@ __forceinline void PlayerSays(Actor* speaker, Actor* target, TESTopicInfo* info)
         voice.flag = playing->flag;
         voice.state = playing->state;
         const unsigned int length = Length(response);
-        const int emotion = (int)response->unk10;  // src: GUESS (low), like the next one
-        const unsigned int emotionValue = *((const unsigned int*)&response->unk10 + 1);
+        const int emotion = (int)(*(int64_t*)&response->animFaceArchType);  // src: GUESS (low), like the next one
+        const unsigned int emotionValue = *((const unsigned int*)&(*(int64_t*)&response->animFaceArchType) + 1);
         const long long sound = BSTHashMap_Find_f2930(info);
-        Actor_SpeakSoundFunction(speaker, (long long)response->voicePath, &voice, emotion, emotionValue, length, 0, 0, 0, 0, sound, 0, 0, 1);
+        Actor_SpeakSoundFunction(speaker, (long long)response->voice.data, &voice, emotion, emotionValue, length, 0, 0, 0, 0, sound, 0, 0, 1);
         DialogueItem_RunResult(item, 0, 0);
     }
     DialogueItem_dtor(item);

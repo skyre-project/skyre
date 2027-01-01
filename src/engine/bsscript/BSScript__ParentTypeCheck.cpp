@@ -3,7 +3,7 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/BSScript__ParentTypeCheck.h"
-#include "types/Struct_141492010.h"
+#include "types/BSScript__ObjectTypeInfo.h"
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
@@ -60,19 +60,19 @@ long long BSScript__ParentTypeCheck::sub_1414e3750(char* func /* src: GUESS (med
     SKD_FN(1414e3750);
     Struct_1414e3750_ctx* ctx /* src: GUESS (low) */ = (Struct_1414e3750_ctx*)this;
     char errorMsg[1024];  // src: GUESS (medium)
-    Struct_141492010* refHeld = 0;  // src: GUESS (medium) [retyped refHeld -> Struct_141492010: GUESS (confidence: low), read off the code]
+    BSScript__ObjectTypeInfo* refHeld = 0;  // src: GUESS (medium) [retyped refHeld -> BSScript__ObjectTypeInfo: GUESS (confidence: low), read off the code]
     RefRel guard;  // src: GUESS (medium)
     guard.p = 0;
     Struct_1414e3750_entryB* entryB = ctx->entryB;  // src: GUESS (low)
     volatile long* refCounted = (volatile long*)entryB->parentTypeInfo;  // src: GUESS (low)
     if (refCounted) {
-        refHeld = (Struct_141492010*)refCounted;
+        refHeld = (BSScript__ObjectTypeInfo*)refCounted;
         _InterlockedIncrement(refCounted);
         guard.p = (char*)refHeld;
     }
     if (!BSScript_LinkerProcessor_InheritedFunctionMatch((BSScript__LinkerProcessor*)ctx->linker, func, refHeld, 0)) {
         AutoMemContext tag(MC_VM_SYSTEM);
-        const char* parentName = (const char*)refHeld->unk08;  // src: GUESS (medium)
+        const char* parentName = (const char*)(*(uint64_t*)&refHeld->name);  // src: GUESS (medium)
         const char* childName = *(const char**)(((char*)ctx->entryB) + 8);  // src: GUESS (medium)
         const char** funcNamePtr = (const char**)(*(const char* (**)(char*))(*(char**)func + 8))(func);  // src: GUESS (medium)
         crt_sprintf_s_18990(errorMsg, 0x400, "Error: Overridden function \"%s\" in object \"%s\" does not have the same signature as in parent object \"%s\".", *funcNamePtr, childName, parentName);

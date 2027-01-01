@@ -2,6 +2,7 @@
 // Layout: types/Actor.h
 // Part 18: methods whose helper headers / declarations cannot share a translation unit with Actor.cpp.
 #include "mem_context.h"
+#include "types/PackageTarget.h"
 #include "mem_context.h"
 #include "types/MenuTopicManager.h"
 #include "types/PlayerCharacter.h"
@@ -35,8 +36,7 @@
 #include "field_vcall_ref_extra_handle.h"
 #include "types/NiNode.h"
 #include "types/BGSScene.h"
-#include "types/Struct_1401bb0c0.h"
-#include "types/Struct_140339670.h"
+#include "types/_nested.h"
 #include "types/TESRace.h"
 #include "types/DetectionState.h"
 #include "types/ActorKnowledge.h"
@@ -284,7 +284,7 @@ struct TagScope_140690940 {
 }
 struct MenuTopicManager;
 extern "C" bool sub_1403a7630(BGSScene* self, TESObjectREFR* unused, unsigned bit);
-extern "C" void SendHUDMessage_ShowHUDMessage(const char* text, Struct_1401bb0c0* ctx, bool dedupe);  // 140991a30
+extern "C" void SendHUDMessage_ShowHUDMessage(const char* text, const char* ctx, bool dedupe);  // 140991a30
 extern "C" MenuTopicManager* DAT_1431df408;
 extern "C" void* DAT_1420af860;
 namespace {
@@ -303,7 +303,7 @@ struct Struct_14069d340_unk00 {
 };
 static_assert(sizeof(Struct_14069d340_unk00) == 0x68, "Struct_14069d340_unk00 layout");
 }
-extern "C" Struct_140339670* ExtraDataList_GetPlayerCrimeList(void* self);  // 140164df0
+extern "C" clib::BSSimpleList<void*>* ExtraDataList_GetPlayerCrimeList(void* self);  // 140164df0
 extern "C" void TESFaction_SetPCAnEnemy(TESFaction* s, char on);  // 1403b4b40
 extern "C" char* AIProcess_GetActorKnowledge(void* process, void* target);  // 1406ff530
 extern "C" bool Actor_CanMove(Actor* self);  // 1406878c0
@@ -521,7 +521,7 @@ void Actor::InitiateAggroRadiusGuardPackage(unsigned* handle /* src: GUESS (medi
         node->SetPackageLocation((PackageLocation*)obj20.data);
 
         ObjA5820 obj21;
-        node->SetPackageTarget((Struct_1404a5840*)obj21.data);
+        node->SetPackageTarget((PackageTarget*)obj21.data);
 
         node->procedureType = 0x27;
         PackageTarget_SetTargType((char*)node->packTarg, 0);
@@ -593,7 +593,7 @@ unsigned char Actor::InitiateAvoidPackage(TESObjectREFR* ctx /* src: GUESS (low)
         PackageLocation_SetLocReference(locationData, this);
         package->SetPackageLocation((PackageLocation*)locationData);
         PackageTarget_ctor(targetData);
-        package->SetPackageTarget((Struct_1404a5840*)targetData);
+        package->SetPackageTarget((PackageTarget*)targetData);
         ((void (*)(char* self, int b))PackageTarget_SetTargType)((char*)package->packTarg, 0);
         PackageTarget_SetTargReference((char*)package->packTarg, ctx);
         TESObjectREFR_SetTargeted(ctx, true);
@@ -867,7 +867,7 @@ void** Actor::InitiatePickPocketWarning(TESObjectREFR* targetRef /* src: GUESS (
         PackageLocation_SetLocReference(locBuf, targetRef);
         newPkg->SetPackageLocation((PackageLocation*)locBuf);
         PackageTarget_ctor(targBuf);
-        newPkg->SetPackageTarget((Struct_1404a5840*)targBuf);
+        newPkg->SetPackageTarget((PackageTarget*)targBuf);
         newPkg->procedureType = 0x29;
         PackageTarget_SetTargType((char*)newPkg->packTarg, 0);
         PackageTarget_SetTargReference((char*)newPkg->packTarg, targetRef);
@@ -931,7 +931,7 @@ long long Actor::RemoveEnemyFlagFromAllFactions() {
     SKD_FN(14069d340);
     Actor* self /* src: GUESS (medium) */ = this;
     // Walk the pending list at +0x70 and notify each entry's object.
-    Struct_140339670* node = ExtraDataList_GetPlayerCrimeList(((Struct_14069d340_self_2*)self)->extraList);  // src: GUESS (medium) list head at +0x70
+    clib::BSSimpleList<void*>* node = ExtraDataList_GetPlayerCrimeList(((Struct_14069d340_self_2*)self)->extraList);  // src: GUESS (medium) list head at +0x70
     while (node) {
         if (!node->item) break;
         TESFaction* obj = (TESFaction*)((Struct_14069d340_unk00*)node->item)->faction;  // src: GUESS (medium) node payload object

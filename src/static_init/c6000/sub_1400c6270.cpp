@@ -1,20 +1,11 @@
 // name: FixedString_State_Init  // src: EXE (constructs the BSFixedString at 143259c68 from "::State")
-// sub_1400c6270 -- static-initializer thunk: run one global's init helper with its
-// (object, descriptor) pair, then register the global's atexit destructor.
-// Retail wraps the call in an EH scope (-2 state frame): modelled as try/catch(...){throw;}.
-#include <stdlib.h>
-#include "global_names.h"
+#include "static_object.h"
+#include "global_names.h"  // global names
 
-extern "C" void BSFixedString_ctor_b0f90(void* obj, void* desc);  // 140eb0f90
-extern "C" void dtor_1417ae8f0(void);
 extern "C" char DAT_143259c68[];
 extern "C" char DAT_1417f4a70[];
+extern "C" void sub_1417ae8f0();
 
-extern "C" void sub_1400c6270(void) {
-  try {
-    BSFixedString_ctor_b0f90(DAT_143259c68, str_State);
-  } catch (...) {
-    throw;
-  }
-  atexit(dtor_1417ae8f0);
+extern "C" void sub_1400c6270() {
+    static_object::StringNoexcept(DAT_143259c68, str_State, sub_1417ae8f0);
 }

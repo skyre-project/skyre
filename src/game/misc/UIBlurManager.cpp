@@ -30,17 +30,13 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 BSEventNotifyControl UIBlurManager::ProcessEvent() {
     SKD_FN(14098c9c0);
     UIBlurManager* const self_ = this;
-    try {
-        if (Papyrus_ObjectReference_Say_guard > _Init_thread_epoch) {
-            crt_Init_thread_header(&Papyrus_ObjectReference_Say_guard);
-            if (Papyrus_ObjectReference_Say_guard == -1) {
-                BGSDefaultObjectManager_ctor(&g_BGSDefaultObjectManager);
-                crt_atexit(dtor_14173c080);
-                crt_Init_thread_footer(&Papyrus_ObjectReference_Say_guard);
-            }
+    if (Papyrus_ObjectReference_Say_guard > _Init_thread_epoch) {
+        crt_Init_thread_header(&Papyrus_ObjectReference_Say_guard);
+        if (Papyrus_ObjectReference_Say_guard == -1) {
+            BGSDefaultObjectManager_ctor(&g_BGSDefaultObjectManager);
+            crt_atexit(dtor_14173c080);
+            crt_Init_thread_footer(&Papyrus_ObjectReference_Say_guard);
         }
-    } catch (...) {
-        throw;
     }
     Opaque_14098c9c0_value* value = nullptr;  // src: GUESS (medium) (stored to this + 0x10)
     if (g_UIBlurManager_ProcessEvent_flag != 0) {
@@ -54,16 +50,12 @@ BSEventNotifyControl UIBlurManager::ProcessEvent() {
 // sub_14098cb10: ~BSTEventSink<DefaultObjectsReadyEvent::Event> (scalar deleting dtor, size 0x20 free when a2&1)
 UIBlurManager* UIBlurManager::DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */) {
     SKD_FN(14098cb10);
-    try {
-        *(void**)this = UIBlurManager_vftable;
-        DefaultObjectsReadyEvent_UnregisterSink(this);  // src: GUESS (low)
-        *(void**)this = BSTEventSink_DefaultObjectsReadyEvent_Event_vftable;
-        g_pUIBlurManager = 0;
-        // deleting-dtor variant: bit 0 requests freeing the 0x20-byte object
-        if (freeFlags & 1)
-            operator_delete_sized(this, 0x20);
-        return this;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    *(void**)this = UIBlurManager_vftable;
+    DefaultObjectsReadyEvent_UnregisterSink(this);  // src: GUESS (low)
+    *(void**)this = BSTEventSink_DefaultObjectsReadyEvent_Event_vftable;
+    g_pUIBlurManager = 0;
+    // deleting-dtor variant: bit 0 requests freeing the 0x20-byte object
+    if (freeFlags & 1)
+        operator_delete_sized(this, 0x20);
+    return this;  // src: GUESS (low)
 }

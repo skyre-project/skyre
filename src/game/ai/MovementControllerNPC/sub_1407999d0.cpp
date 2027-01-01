@@ -5,6 +5,7 @@
 #include <string.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
+#include "creator_managers.h"
 
 namespace {
 // Struct_1407999d0_vftable: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -27,19 +28,7 @@ extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long k
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" bool MovementControllerAI_GetMovementArbiter(void* self, void* a2, void* resultRef);  // 1412154f0
 extern "C" unsigned char MovementArbiter_GetTypeFromSaveType(char key, void* outValue);  // 1412209b0
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
-extern "C" void sub_14179da60();
 
-extern "C" __declspec(thread) int _Init_thread_epoch;
-extern "C" char DAT_1420b80b0[];
-extern "C" char DAT_14324f0e8[];
-extern "C" unsigned long long DAT_14324f0ec;
-extern "C" unsigned int DAT_14324f0f4;
-extern "C" void* DAT_14324f0f8;
-extern "C" unsigned long long DAT_14324f400;
-extern "C" int DAT_14324f408;
 
 namespace {
 
@@ -113,26 +102,15 @@ extern "C" void sub_1407999d0(Struct_1407999d0_lookupCtx* lookupCtx /* src: GUES
             SmartPtr obj;
             if (!MovementControllerAI_GetMovementArbiter(lookupCtx->controller, &name, &obj.p)) {
                 RefObject* created = nullptr;
-                if (MovementControllerAI_LoadSet_guard > _Init_thread_epoch) {
-                    crt_Init_thread_header(&MovementControllerAI_LoadSet_guard);
-                    if (MovementControllerAI_LoadSet_guard == -1) {
-                        memset(MovementControllerAI_LoadSet_static_data_3, 0, 0x320);
-                        MovementControllerAI_LoadSet_static_ptr = 0;
-                        MovementControllerAI_LoadSet_static_int = 0;
-                        MovementControllerAI_LoadSet_static_ptr_2 = MovementControllerAI_LoadSet_static_data;
-                        MovementControllerAI_LoadSet_static_ptr_3 = 0;
-                        crt_atexit(sub_14179da60);
-                        crt_Init_thread_footer(&MovementControllerAI_LoadSet_guard);
-                    }
-                }
+                creator_managers::MovementArbiters* movementArbiters = creator_managers::MovementArbiters::GetSingleton();
 
                 unsigned int hash = 0;
                 BSCRC32_CRC_8Bytes(&hash, reinterpret_cast<unsigned long long>(name.data));
-                TableEntry* table = reinterpret_cast<TableEntry*>(MovementControllerAI_LoadSet_static_ptr_3);
+                TableEntry* table = reinterpret_cast<TableEntry*>(((unsigned long long)movementArbiters->creators.entries));
                 if (table) {
-                    TableEntry* entry = &table[hash & (static_cast<unsigned int>(MovementControllerAI_LoadSet_static_ptr) - 1)];
+                    TableEntry* entry = &table[hash & (movementArbiters->creators.capacity - 1)];
                     if (entry->next != nullptr) {
-                        TableEntry* sentinel = static_cast<TableEntry*>(MovementControllerAI_LoadSet_static_ptr_2);
+                        TableEntry* sentinel = static_cast<TableEntry*>(((void*)movementArbiters->creators.sentinel));
                         while (entry->key != name.data) {
                             entry = entry->next;
                             if (entry == sentinel) {

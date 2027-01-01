@@ -10,16 +10,12 @@ struct Opaque_1401e7110_block;
 
 extern "C" void* DAT_1421a3c68;
 
-extern "C" void sub_1401e7110() {
-    try {
-        AutoMemContext tag(MC_GAME_FORMS);
-        Opaque_1401e7110_block* block = (Opaque_1401e7110_block*)g_FreeStaticMemoryBlock_ptr;  // src: GUESS (low)
-        // Lazily initialise the MM once-guard before first use.
-        MemoryManager::Instance().Deallocate(block, false);
-        // Clear the global so the block is not freed twice.
-        g_FreeStaticMemoryBlock_ptr = 0;
-        // Restore the caller's TLS tag.
-    } catch (...) {
-        throw;
-    }
+extern "C" void sub_1401e7110() throw(...) {
+    AutoMemContext tag(MC_GAME_FORMS);
+    Opaque_1401e7110_block* block = (Opaque_1401e7110_block*)g_FreeStaticMemoryBlock_ptr;  // src: GUESS (low)
+    // Lazily initialise the MM once-guard before first use.
+    MemoryManager::Instance().Deallocate(block, false);
+    // Clear the global so the block is not freed twice.
+    g_FreeStaticMemoryBlock_ptr = 0;
+    // Restore the caller's TLS tag.
 }

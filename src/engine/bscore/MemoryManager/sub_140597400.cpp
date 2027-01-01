@@ -1,6 +1,6 @@
 // name: ResolveRefAndRequestAction  // src: GUESS (confidence: low) (resolves object by handle, reads its name via vtable slot, calls a validator, maps result codes, fre)
 // sub_140597400: resolve object via sub_1405869a0, query name via vtbl+0x18, call sub_140608d30, map result to status code.
-#include "types/Struct_1405869a0.h"
+#include "types/BSPlatform__ContentId.h"
 #include "types/MarketplaceContent.h"
 #include "types/MemoryManager.h"
 #include "global_names.h"  // global names
@@ -15,7 +15,7 @@ extern "C" unsigned int InstalledContent_AddEntry(InstalledContent* ctx, void* a
 extern "C" void* DAT_143210eb0;
 extern "C" char DAT_141b58020[];
 
-extern "C" int sub_140597400(Struct_1405869a0* owner /* src: GUESS (low) */, long long reqCtx /* src: GUESS (low) */) {
+extern "C" int sub_140597400(BSPlatform__ContentId* owner /* src: GUESS (low) */, long long reqCtx /* src: GUESS (low) */) {
     unsigned int status = 0;  // src: GUESS (medium)
     MarketplaceContent* target = FindMarketplaceContent(owner);  // src: GUESS (medium) [retyped target -> MarketplaceContent: GUESS (confidence: medium), read off the code]
     if (!target)

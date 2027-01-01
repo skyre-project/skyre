@@ -118,7 +118,7 @@ struct TESFile {
     SKD_METHOD bool NextChunk();                        // sub_1401cdc60
     SKD_METHOD TESFile* Construct(const char* dir /* src: GUESS (medium) */, const char* name /* src: GUESS (medium) */, unsigned bufSize /* src: GUESS (medium) */, unsigned mode /* src: GUESS (medium) */, TESFile* parent /* src: GUESS (medium) */);           // sub_1401c9b20
     SKD_METHOD void Destruct_1401c9d00() noexcept;      // sub_1401c9d00
-    SKD_METHOD bool Delete();                           // sub_1401caeb0
+    __declspec(noinline) bool Delete();                           // sub_1401caeb0
     SKD_METHOD bool IsOpen();                           // sub_1401caf60
     SKD_METHOD char FindForm(TESForm* target /* src: GUESS (medium) */);           // sub_1401ccd50
     SKD_METHOD void StartAndEndGroupsForForm(TESForm* reader /* src: GUESS (low) */); // sub_1401ccf10

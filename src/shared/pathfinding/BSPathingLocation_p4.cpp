@@ -6,7 +6,6 @@
 #include "mem_tag_scope_field64.h"
 #include "polymorphic_object.h"
 #include "field_vcall_fixed_strings_ref.h"
-#include "types/Struct_141207fd0.h"
 #include "types/BSPathingCellManager.h"
 #include "global_names.h"  // global names
 #include "placeholder_slots.h"
@@ -207,7 +206,7 @@ bool BSPathingLocation::GetFastNavMeshTriLocation(void* out__p) {
 // sub_1411b81a0  name: BSPathingLocation::IsCloseTo  // src: FO4_PDB (BSPathingLocation::IsCloseTo, Diaphora partial match (Local affinity, ratio 0.925), agrees with candidate rank 1)
 // sub_1411b81a0: forwards (a1, a1+0x20, a2, a2+0x20, float bits) to vtable slot +0x10 of the global object.
 // body: MUDCRAB (unmapped/support/Obj11b81a0.cpp)
-long long BSPathingLocation::IsCloseTo(Struct_141207fd0* aOtherLoc /* name src: FO4_PDB */, float afTolerance /* name src: FO4_PDB */) {
+long long BSPathingLocation::IsCloseTo(BSPathingLocation* aOtherLoc /* name src: FO4_PDB */, float afTolerance /* name src: FO4_PDB */) {
     SKD_FN(1411b81a0);
     BSPathingLocation* fromPos /* src: GUESS (medium) */ = this;
     BSPathingCellManager* obj = (BSPathingCellManager*)BSPathingCellManager_pInstance;  // src: GUESS (high) global agent object

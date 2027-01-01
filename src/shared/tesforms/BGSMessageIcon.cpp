@@ -66,13 +66,9 @@ struct TagScope_1401d92f0 {
 // sub_1401d9150: BGSMessageIcon-style ctor; sets vptr, inits member at +8, calls member vfunc slot 1, returns this.
 BGSMessageIcon* BGSMessageIcon::Construct() {
     SKD_FN(1401d9150);
-    try {
-        (*(const BGSMessageIcon_vtbl**)this) = (const BGSMessageIcon_vtbl*)BGSMessageIcon_vftable;
-        TESIcon_ctor((TESIcon*)&this->icon);  // TESIcon::TESIcon on the embedded icon at +8
-        ((void (*)(void*))(*(const BaseFormComponent_vtbl**)&this->icon)->InitializeDataComponent)(&this->icon);  // vtbl slot 1 of the TESIcon at +8
-    } catch (...) {
-        throw;
-    }
+    (*(const BGSMessageIcon_vtbl**)this) = (const BGSMessageIcon_vtbl*)BGSMessageIcon_vftable;
+    TESIcon_ctor((TESIcon*)&this->icon);  // TESIcon::TESIcon on the embedded icon at +8
+    ((void (*)(void*))(*(const BaseFormComponent_vtbl**)&this->icon)->InitializeDataComponent)(&this->icon);  // vtbl slot 1 of the TESIcon at +8
     return this;
 }
 

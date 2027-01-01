@@ -8,21 +8,17 @@ extern "C" void crt_global_delete();  // 141177a80
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern "C" unsigned long DAT_14325a844;
 
-extern "C" void* sub_141061bd0(hkpAllRayHitCollector* self, unsigned int flags) {
-    try {
-        hkpAllRayHitCollector_dtor_61760(self);
-        if (!(flags & 1))
-            return self;
-        if (flags & 4) {
-            ((void (*)(void*, unsigned))crt_global_delete)(self, 0x320);
-            return self;
-        }
-        if (self) {
-            hkMemoryAllocator* obj = *(hkMemoryAllocator**)((char*)TlsGetValue(hkMemoryRouter_s_memoryRouter) + 0x58);
-            obj->blockFree(self, 0x320);
-        }
-    } catch (...) {
-        throw;
+extern "C" void* sub_141061bd0(hkpAllRayHitCollector* self, unsigned int flags) throw(...) {
+    hkpAllRayHitCollector_dtor_61760(self);
+    if (!(flags & 1))
+        return self;
+    if (flags & 4) {
+        ((void (*)(void*, unsigned))crt_global_delete)(self, 0x320);
+        return self;
+    }
+    if (self) {
+        hkMemoryAllocator* obj = *(hkMemoryAllocator**)((char*)TlsGetValue(hkMemoryRouter_s_memoryRouter) + 0x58);
+        obj->blockFree(self, 0x320);
     }
     return self;
 }

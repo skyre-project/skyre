@@ -58,33 +58,29 @@ struct FunctorObj {
 }
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" unsigned sub_1401118b0(Struct_1401118b0_a1* stringArray /* src: GUESS (medium) */, Struct_1401118b0_a2* source /* src: GUESS (medium) */) {
+extern "C" unsigned sub_1401118b0(Struct_1401118b0_a1* stringArray /* src: GUESS (medium) */, Struct_1401118b0_a2* source /* src: GUESS (medium) */) throw(...) {
     FunctorObj f;
     unsigned slotIndex;
-    try {
-        f.vt = (void*)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        f.owner = (char*)stringArray;
-        slotIndex = BSTArrayBase_AddUninitialized((unsigned*)&stringArray->count, (IAllocatorFunctor*)&f,
-                           stringArray->capacity, 0x28);
-        f.vt = (void*)BSTArrayBase_IAllocatorFunctor_vftable;
-        if (slotIndex != 0xFFFFFFFFu) {
-            Struct_1401118b0_e* e = (Struct_1401118b0_e*)(*(char**)stringArray + (size_t)slotIndex * 5 * 8);
-            e->unk00 = 0;
-            e->unk08 = 0;
-            const char* s1 = str_Empty_19;
-            if (source->unk00)
-                s1 = (const char*)source->unk00;
-            BSString_Set_0d710((BSStr*)e, s1, 0);
-            e->unk10 = source->unk10;
-            e->unk18 = 0;
-            e->unk20 = 0;
-            const char* s2 = str_Empty_19;
-            if (source->unk18)
-                s2 = (const char*)source->unk18;
-            BSString_Set_0d710((BSStr*)&e->unk18, s2, 0);
-        }
-    } catch (...) {
-        throw;
+    f.vt = (void*)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+    f.owner = (char*)stringArray;
+    slotIndex = BSTArrayBase_AddUninitialized((unsigned*)&stringArray->count, (IAllocatorFunctor*)&f,
+                       stringArray->capacity, 0x28);
+    f.vt = (void*)BSTArrayBase_IAllocatorFunctor_vftable;
+    if (slotIndex != 0xFFFFFFFFu) {
+        Struct_1401118b0_e* e = (Struct_1401118b0_e*)(*(char**)stringArray + (size_t)slotIndex * 5 * 8);
+        e->unk00 = 0;
+        e->unk08 = 0;
+        const char* s1 = str_Empty_19;
+        if (source->unk00)
+            s1 = (const char*)source->unk00;
+        BSString_Set_0d710((BSStr*)e, s1, 0);
+        e->unk10 = source->unk10;
+        e->unk18 = 0;
+        e->unk20 = 0;
+        const char* s2 = str_Empty_19;
+        if (source->unk18)
+            s2 = (const char*)source->unk18;
+        BSString_Set_0d710((BSStr*)&e->unk18, s2, 0);
     }
     return slotIndex;
 }

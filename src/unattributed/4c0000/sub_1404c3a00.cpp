@@ -7,13 +7,9 @@
 extern "C" bool BSTArrayBase_InsertUninitialized(void* count, void* alloc, void* data, unsigned int cap, unsigned int index, int elem);  // 140ce0ab0
 extern "C" char DAT_1417efb40[];
 
-extern "C" bool sub_1404c3a00(clib::BSScrapArray<void>* array /* src: GUESS (low) (array fields read at +0x8, +0x10, +0x18) */, unsigned index /* src: GUESS (medium) (forwarded as element index) */) {
+extern "C" bool sub_1404c3a00(clib::BSScrapArray<void>* array /* src: GUESS (low) (array fields read at +0x8, +0x10, +0x18) */, unsigned index /* src: GUESS (medium) (forwarded as element index) */) throw(...) {
     void* allocator[4];  // src: GUESS (medium) (scrap allocator functor passed to callee)
     allocator[0] = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     allocator[1] = array;
-    try {
-        return BSTArrayBase_InsertUninitialized(&array->size, allocator, array->data, array->capacity, index, 4);
-    } catch (...) {
-        throw;
-    }
+    return BSTArrayBase_InsertUninitialized(&array->size, allocator, array->data, array->capacity, index, 4);
 }

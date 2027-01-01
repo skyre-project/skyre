@@ -44,7 +44,7 @@ struct MagicItemDataCollector : public MagicItemTraversalFunctor {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD MagicItemDataCollector* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_1405c2a80
     SKD_METHOD unsigned int operator()(char* apItem /* name src: FO4_PDB */);    // sub_1405d5c80
-    SKD_METHOD void** Destruct_1405c2790();             // sub_1405c2790
+    __declspec(noinline) void** Destruct_1405c2790();             // sub_1405c2790
 };
 
 static_assert(sizeof(MagicItemDataCollector) == 0x50, "MagicItemDataCollector layout");

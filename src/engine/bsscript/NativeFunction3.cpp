@@ -742,64 +742,60 @@ char NativeFunction3::MarshallAndDispatch(unsigned* ctx /* src: GUESS (low) */, 
     BSScript__StackFrame* frame = (BSScript__StackFrame*)frame__p;
     SKD_FN(140a5ab00);
     typedef void* (*VFn)(void*, unsigned, void*, void*, int, void*);
-    try {
-        unsigned long long tmp[3];  // src: GUESS (low) scratch for the finalized result
-        unsigned idx = BSScript_Stack_GetPageForFrame((BSScript__Stack*)frame->parent, (unsigned long long)(frame));  // src: GUESS (low)
-        long long ctxHandle = BSScript_TypeTraits_TESNPC_GetFromStackFrame(frame, 0, idx, target);  // src: GUESS (low)
-        unsigned count = frame->size;  // src: GUESS (medium) argument count
-        int intArg = 0;  // src: GUESS (low)
-        Opaque_140a5ab00_ptrArg* ptrArg = 0;  // src: GUESS (low)
-        if (count > 1) {
-            int* tagA = (int*)((BSScript__Stack*)frame->parent)->GetStackFrameVariable(frame, (void*)1, idx);  // src: GUESS (low)
-            int tagAType = *tagA;  // src: GUESS (low)
-            if ((unsigned)*tagA >= 0x10) {
-                bool needsRemap = (unsigned)(tagAType - 0xB) <= 4 || (tagAType & 1) != 0;  // src: GUESS (low)
-                tagAType = 1;
-                if (needsRemap)
-                    tagAType = 0xB;
-            }
-            if (tagAType == 3) {
-                if (tagA[2] >= 0)
-                    intArg = tagA[2];
-            }
+    unsigned long long tmp[3];  // src: GUESS (low) scratch for the finalized result
+    unsigned idx = BSScript_Stack_GetPageForFrame((BSScript__Stack*)frame->parent, (unsigned long long)(frame));  // src: GUESS (low)
+    long long ctxHandle = BSScript_TypeTraits_TESNPC_GetFromStackFrame(frame, 0, idx, target);  // src: GUESS (low)
+    unsigned count = frame->size;  // src: GUESS (medium) argument count
+    int intArg = 0;  // src: GUESS (low)
+    Opaque_140a5ab00_ptrArg* ptrArg = 0;  // src: GUESS (low)
+    if (count > 1) {
+        int* tagA = (int*)((BSScript__Stack*)frame->parent)->GetStackFrameVariable(frame, (void*)1, idx);  // src: GUESS (low)
+        int tagAType = *tagA;  // src: GUESS (low)
+        if ((unsigned)*tagA >= 0x10) {
+            bool needsRemap = (unsigned)(tagAType - 0xB) <= 4 || (tagAType & 1) != 0;  // src: GUESS (low)
+            tagAType = 1;
+            if (needsRemap)
+                tagAType = 0xB;
         }
-        if (count > 2) {
-            int* tagB = (int*)((BSScript__Stack*)frame->parent)->GetStackFrameVariable(frame, (void*)2, idx);  // src: GUESS (low)
-            int tagBType = *tagB;  // src: GUESS (low)
-            if ((unsigned)*tagB >= 0x10) {
-                bool needsRemap2 = (unsigned)(tagBType - 0xB) <= 4 || (tagBType & 1) != 0;  // src: GUESS (low)
-                tagBType = 1;
-                if (needsRemap2)
-                    tagBType = 0xB;
-            }
-            if (tagBType == 1) {
-                BSScript__Object* formId = (BSScript__Object*)(*(unsigned long long*)BSScript_Variable_AsObjectReference((unsigned*)tagB));  // src: GUESS (low)
-                if (formId) {
-                    void* obj = formId->GetHandle();  // src: GUESS (low)
-                    if (((SkyrimScript__HandlePolicy*)BSScript_Object_pHandlePolicy)->HandleIsType(0x67, (uint64_t)obj)) {
-                        BSScript__Object* formId2 = (BSScript__Object*)(*(unsigned long long*)BSScript_Variable_AsObjectReference((unsigned*)tagB));  // src: GUESS (low)
-                        if (formId2) {
-                            void* obj2 = formId2->GetHandle();  // src: GUESS (low)
-                            if (((SkyrimScript__HandlePolicy*)BSScript_Object_pHandlePolicy)->IsHandleLoaded((uint64_t)obj2))  // class: GUESS (confidence: medium) (read, not recorded)
-                                ptrArg = (Opaque_140a5ab00_ptrArg*)((SkyrimScript__HandlePolicy*)BSScript_Object_pHandlePolicy)->GetObjectForHandle(0x67, (uint64_t)obj2);
-                        }
+        if (tagAType == 3) {
+            if (tagA[2] >= 0)
+                intArg = tagA[2];
+        }
+    }
+    if (count > 2) {
+        int* tagB = (int*)((BSScript__Stack*)frame->parent)->GetStackFrameVariable(frame, (void*)2, idx);  // src: GUESS (low)
+        int tagBType = *tagB;  // src: GUESS (low)
+        if ((unsigned)*tagB >= 0x10) {
+            bool needsRemap2 = (unsigned)(tagBType - 0xB) <= 4 || (tagBType & 1) != 0;  // src: GUESS (low)
+            tagBType = 1;
+            if (needsRemap2)
+                tagBType = 0xB;
+        }
+        if (tagBType == 1) {
+            BSScript__Object* formId = (BSScript__Object*)(*(unsigned long long*)BSScript_Variable_AsObjectReference((unsigned*)tagB));  // src: GUESS (low)
+            if (formId) {
+                void* obj = formId->GetHandle();  // src: GUESS (low)
+                if (((SkyrimScript__HandlePolicy*)BSScript_Object_pHandlePolicy)->HandleIsType(0x67, (uint64_t)obj)) {
+                    BSScript__Object* formId2 = (BSScript__Object*)(*(unsigned long long*)BSScript_Variable_AsObjectReference((unsigned*)tagB));  // src: GUESS (low)
+                    if (formId2) {
+                        void* obj2 = formId2->GetHandle();  // src: GUESS (low)
+                        if (((SkyrimScript__HandlePolicy*)BSScript_Object_pHandlePolicy)->IsHandleLoaded((uint64_t)obj2))  // class: GUESS (confidence: medium) (read, not recorded)
+                            ptrArg = (Opaque_140a5ab00_ptrArg*)((SkyrimScript__HandlePolicy*)BSScript_Object_pHandlePolicy)->GetObjectForHandle(0x67, (uint64_t)obj2);
                     }
                 }
             }
         }
-        VFn invoke = (VFn)this->stub;  // src: GUESS (medium) vfn slot +0x50
-        long long ownerRef = ((long long (*)(unsigned*, void*))BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable)(ctx, target);  // src: GUESS (low)
-        if (ownerRef) {
-            Actor* ret = (Actor*)invoke(target, flags, (void*)ownerRef, (void*)ctxHandle, intArg, ptrArg);  // src: GUESS (low)
-            sub_140a51da0(tmp, ret, target);
-            BSScript_Variable_Assign((unsigned long long*)outVariant, tmp);
-            BSScript_Variable_Cleanup((Variant*)tmp);
-            return 1;
-        }
-        return 0;
-    } catch (...) {
-        throw;
     }
+    VFn invoke = (VFn)this->stub;  // src: GUESS (medium) vfn slot +0x50
+    long long ownerRef = ((long long (*)(unsigned*, void*))BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable)(ctx, target);  // src: GUESS (low)
+    if (ownerRef) {
+        Actor* ret = (Actor*)invoke(target, flags, (void*)ownerRef, (void*)ctxHandle, intArg, ptrArg);  // src: GUESS (low)
+        sub_140a51da0(tmp, ret, target);
+        BSScript_Variable_Assign((unsigned long long*)outVariant, tmp);
+        BSScript_Variable_Cleanup((Variant*)tmp);
+        return 1;
+    }
+    return 0;
 }
 
 // sub_140a5ad20  name: BSScript::NativeFunction3<TESObjectREFR,void,TESObjectREFR *,bool,bool>::MarshallAndDispatch  // src: LE_MAP (by vtable slot, confidence: high: slot 0x16 of BSScript::NF_util::NativeFunctionBase; 184 of 184 other sourced functions in this slot have the name)

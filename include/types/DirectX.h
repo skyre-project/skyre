@@ -13,7 +13,7 @@ struct Struct_141022740;  // classhdr: method type
 struct Struct_141027c10;  // classhdr: method type
 struct Struct_141028970;  // classhdr: method type
 struct Struct_14102bc90;  // classhdr: method type
-struct Struct_141020b60;  // classhdr: method type
+struct DirectX__ScratchImage;
 struct Struct_14102fc40;  // classhdr: method type
 struct Struct_1410250e0;  // classhdr: method type
 struct DirectX {
@@ -38,7 +38,7 @@ struct DirectX {
     static SKD_METHOD int ComputeMSE(Struct_141028970* self /* src: GUESS (medium) */, Struct_141028970* image2 /* src: GUESS (medium) */, void* mse__p, void* mseV__p); // sub_1410291b0
     static SKD_METHOD bool IsSupportedTexture(void* device /* src: GUESS (high) */, void* desc__p); // sub_1410296d0
     static SKD_METHOD int Convert(Struct_14102bc90* self /* src: GUESS (low) */, int targetId /* src: GUESS (medium) */, unsigned flags /* src: GUESS (low) */, float scale /* src: GUESS (low) */, void* ctx__p); // sub_14102bc90
-    static SKD_METHOD int Convert_14102be80(void* srcImages__p, size_t nimages /* src: GUESS (high) */, void* metadata__p, unsigned int format /* src: GUESS (high) */, unsigned int filter /* src: GUESS (medium) */, float threshold /* src: GUESS (medium) */, Struct_141020b60* image /* src: GUESS (medium) */); // sub_14102be80
+    static SKD_METHOD int Convert_14102be80(void* srcImages__p, size_t nimages /* src: GUESS (high) */, void* metadata__p, unsigned int format /* src: GUESS (high) */, unsigned int filter /* src: GUESS (medium) */, float threshold /* src: GUESS (medium) */, DirectX__ScratchImage* image /* src: GUESS (medium) */); // sub_14102be80
     static SKD_METHOD unsigned int _GetConvertFlags(int key /* src: GUESS (high) */); // sub_14102c160
     static SKD_METHOD void _CopyScanline(unsigned* dst /* src: GUESS (medium) */, size_t dstSize /* src: GUESS (medium) */, unsigned* src /* src: GUESS (medium) */, size_t srcCount /* src: GUESS (medium) */, int fmt /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */); // sub_14102c1c0
     static SKD_METHOD long long _SwizzleScanline(unsigned* dst /* src: GUESS (high) */, unsigned long long dstSize /* src: GUESS (high) */, unsigned* src /* src: GUESS (high) */, unsigned long long srcSize /* src: GUESS (high) */, int format /* src: GUESS (medium) */, int flags /* src: GUESS (medium) */); // sub_14102c560

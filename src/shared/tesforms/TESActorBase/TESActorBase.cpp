@@ -300,24 +300,20 @@ PlayerCharacter* TESActorBase::Reset3DForLoadedActors(unsigned char flag /* src:
     TESNPC* self = (TESNPC*)this;
     PlayerCharacter* result = 0;  // src: GUESS (high)
     if (flag) {
-        try {
-            IterLocal iterState;  // src: GUESS (medium)
-            iterState.vt = Reset3DMobIterator_vftable;
-            iterState.obj = self;
-            iterState.flag = flag;
-            iterState.state = 0;
-            ProcessLists_IterateMobs(ProcessLists_pInstance, &iterState);
-            iterState.state = 1;
-            ProcessLists_IterateMobs(ProcessLists_pInstance, &iterState);
-            result = g_pPlayer;
-            // Dispatch only when the player's tracked reference matches the target.
-            if ((char*)g_pPlayer->data.objectReference == (char*)self) {
-                AIProcess* currentProcess = g_pPlayer->currentProcess;
-                if (currentProcess)
-                    AIProcess_Set3DUpdateFlag((char*)currentProcess, (char*)(size_t)flag);
-            }
-        } catch (...) {
-            throw;
+        IterLocal iterState;  // src: GUESS (medium)
+        iterState.vt = Reset3DMobIterator_vftable;
+        iterState.obj = self;
+        iterState.flag = flag;
+        iterState.state = 0;
+        ProcessLists_IterateMobs(ProcessLists_pInstance, &iterState);
+        iterState.state = 1;
+        ProcessLists_IterateMobs(ProcessLists_pInstance, &iterState);
+        result = g_pPlayer;
+        // Dispatch only when the player's tracked reference matches the target.
+        if ((char*)g_pPlayer->data.objectReference == (char*)self) {
+            AIProcess* currentProcess = g_pPlayer->currentProcess;
+            if (currentProcess)
+                AIProcess_Set3DUpdateFlag((char*)currentProcess, (char*)(size_t)flag);
         }
     }
     return result;

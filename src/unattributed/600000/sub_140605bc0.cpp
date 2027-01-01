@@ -1,7 +1,7 @@
 // name: DownloadAll::SetCallbacks  // src: GUESS (confidence: medium) (Copies two std::function arguments into the DownloadAll object, refreshes its texts, destroys the arguments)
 // Moves two held callable slots from srcA/srcB into self (+0x8 / +0x48 lists), clears self state, then destroys the source slots.
 #include "public_slots.h"
-#include "types/Struct_140605670.h"
+#include "types/DownloadAll.h"
 #include <windows.h>
 #include <intrin.h>
 #include <string.h>
@@ -19,7 +19,7 @@ static_assert(sizeof(Struct_140605bc0_slotListA) == 0x40, "Struct_140605bc0_slot
 
 extern "C" void std_Func_class_Reset_move_075d0(void* dst, void* src);  // 1406075d0
 extern "C" void std_Func_class_Reset_move_07640(void* dst, void* src);  // 140607640
-extern "C" long long sub_140606460(Struct_140605670* self);
+extern "C" long long sub_140606460(DownloadAll* self);
 
 namespace {
 __forceinline void destroy_slot(char* o, char* sentinel) {
@@ -30,7 +30,7 @@ __forceinline char* clone_slot(char* o, char* buf) {
 }
 }
 
-extern "C" long long sub_140605bc0(Struct_140605670* self /* src: GUESS (medium) */, Struct_140605bc0_slotListA* srcA /* src: GUESS (medium) */, Struct_140605bc0_slotListA* srcB /* src: GUESS (medium) */) {
+extern "C" long long sub_140605bc0(DownloadAll* self /* src: GUESS (medium) */, Struct_140605bc0_slotListA* srcA /* src: GUESS (medium) */, Struct_140605bc0_slotListA* srcB /* src: GUESS (medium) */) {
     char tmpBuf[64];  // src: GUESS (medium) // scratch slot; sub_1406075d0 / sub_140607640 also move the +0x38 pointer
     char tmpBuf2[64];  // src: GUESS (medium)
     char*& held = *(char**)&tmpBuf[0x38];  // the pointer of the std::function in tmpBuf

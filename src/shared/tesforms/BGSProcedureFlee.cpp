@@ -14,8 +14,8 @@
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include <intrin.h>
 #include "types/_nested.h"
-#include "types/Struct_1404696e0.h"
-#include "types/Struct_14045c650.h"
+#include "types/BGSProcessContext.h"
+#include "types/BGSProcessParams.h"
 #include "types/Struct_140462800.h"
 #include <stdint.h>
 #include "types/TESObjectREFR.h"
@@ -307,12 +307,12 @@ void BGSProcedureFlee::InitSDM() {
 
 // sub_140469c20  name: BGSProcedureFlee::ProcessHigh  // src: FO4_PDB (?ProcessHigh@BGSProcedureFlee@@IEBAXAEAVBGSProcessContext@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the LE pair found the same way)
 // sub_140469c20: object-dispatch helper (lazy sub-object creation, vcall +0x6f0 / tail calls into 0x140488530 / 0x14046a120)
-void* BGSProcedureFlee::ProcessHigh(Struct_1404696e0* ctx /* src: GUESS (medium) */) {
+void* BGSProcedureFlee::ProcessHigh(BGSProcessContext* ctx /* src: GUESS (medium) */) {
     SKD_FN(140469c20);
     void* ret = ctx->params;  // src: GUESS (low)
     Actor* obj = (Actor*)(*(char**)ctx->params);  // src: GUESS (medium)
     if (obj->currentProcess) {  // AIProcess pointer at +0xF8
-        BGSProcedureFleeExecState* holder = ctx->execState;  // src: GUESS (medium)
+        BGSProcedureFleeExecState* holder = (BGSProcedureFleeExecState*)ctx->execState;  // src: GUESS (medium)
         ((void (*)(BGSProcedureFlee* self, void** a2))BGSProcedureFlee_UpdateExecState)(this, (void**)ctx);
         unsigned int flags = obj->actorState1.lifeState;  // src: GUESS (medium)
         if (Actor_IsInSittingSleepingState(obj, 0)) {
@@ -337,9 +337,9 @@ void* BGSProcedureFlee::ProcessHigh(Struct_1404696e0* ctx /* src: GUESS (medium)
             Struct_140469c20_rec* rec = (Struct_140469c20_rec*)BGSProcedureBase_ParameterArray_GetParam((char*)&this->parameters, 6u, ((Struct_140469c20_unk00*)ctx->params)->package);  // src: GUESS (low)
             if (rec) {
                 bool flag = (rec->flags >> 1) & 1;  // src: GUESS (low)
-                return ((void* (*)(char* self, Struct_1404696e0* a2, bool flag))BGSProcedureTravelExecState_Process)((char*)holder->travelExecState, ctx, flag);
+                return ((void* (*)(char* self, BGSProcessContext* a2, bool flag))BGSProcedureTravelExecState_Process)((char*)holder->travelExecState, ctx, flag);
             }
-            return ((void* (*)(char* self, Struct_1404696e0* a2, bool flag))BGSProcedureTravelExecState_Process)((char*)holder->travelExecState, ctx, false);
+            return ((void* (*)(char* self, BGSProcessContext* a2, bool flag))BGSProcedureTravelExecState_Process)((char*)holder->travelExecState, ctx, false);
         } else if ((flags & 0x3C000) == 0) {
             Struct_140469c20_rec* rec2 = (Struct_140469c20_rec*)BGSProcedureBase_ParameterArray_GetParam((char*)&this->parameters, 6u, ((Struct_140469c20_unk00*)ctx->params)->package);  // src: GUESS (low)
             bool flag = false;  // src: GUESS (low)
@@ -354,11 +354,11 @@ void* BGSProcedureFlee::ProcessHigh(Struct_1404696e0* ctx /* src: GUESS (medium)
 
 // sub_140469970  name: BGSProcedureFlee::UpdateExecState  // src: LE_MAP (order: between 1404696e0 and 140469ee0, callees or strings agree)
 // Reconstruct sub_140469970: initializes and updates instance state and properties from node parameters
-void BGSProcedureFlee::UpdateExecState(Struct_1404696e0* params /* src: GUESS (medium) */) {
+void BGSProcedureFlee::UpdateExecState(BGSProcessContext* params /* src: GUESS (medium) */) {
     SKD_FN(140469970);
-    Struct_14045c650* node_params = (Struct_14045c650*)params->params;  // src: GUESS (medium) first element of params
-    BGSProcedureFleeExecState* inst = params->execState;  // src: GUESS (medium) instance state block
-    long long key_a = (long long)node_params->actor;  // src: GUESS (low) lookup key
+    BGSProcessParams* node_params = (BGSProcessParams*)params->params;  // src: GUESS (medium) first element of params
+    BGSProcedureFleeExecState* inst = (BGSProcedureFleeExecState*)params->execState;  // src: GUESS (medium) instance state block
+    long long key_a = (long long)node_params->processingActor;  // src: GUESS (low) lookup key
     long long key_b = (long long)node_params->packageData;  // src: GUESS (low) lookup key
 
     unsigned int handle;  // src: GUESS (medium) out handle
@@ -446,13 +446,13 @@ void BGSProcedureFlee::UpdateExecState(Struct_1404696e0* params /* src: GUESS (m
 
 // sub_140469db0  name: BGSProcedureFlee::ProcessLow  // src: FO4_PDB (?ProcessLow@BGSProcedureFlee@@IEBAXAEAVBGSProcessContext@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the LE pair found the same way)
 // sub_140469db0: guarded lazy-create of a child object at v6[2], then dispatch into sub_140488530 / sub_1406a5bc0.
-void* BGSProcedureFlee::ProcessLow(Struct_1404696e0* ctx /* src: GUESS (medium) */) {
+void* BGSProcedureFlee::ProcessLow(BGSProcessContext* ctx /* src: GUESS (medium) */) {
     SKD_FN(140469db0);
     IAIWorldLocation* retVal = (IAIWorldLocation*)ctx->params;  // src: GUESS (medium)
     Actor* root = (Actor*)(*(char**)ctx->params);  // src: GUESS (medium)
     // Only proceed when the actor already has a process attached.
     if (root->currentProcess) {
-        BGSProcedureFleeExecState* slots = ctx->execState;  // src: GUESS (medium)
+        BGSProcedureFleeExecState* slots = (BGSProcedureFleeExecState*)ctx->execState;  // src: GUESS (medium)
         ((void (*)(BGSProcedureFlee* a, void* b))BGSProcedureFlee_UpdateExecState)(this, ctx);
         IAIWorldLocation* child = (IAIWorldLocation*)slots->location;  // src: GUESS (medium)
         if (child && ((unsigned char (*)(void*))(*(IAIWorldLocation_vtbl**)child)->IsValid)(child) &&

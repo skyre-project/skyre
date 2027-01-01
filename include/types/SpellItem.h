@@ -200,7 +200,7 @@ struct SpellItem : public MagicItem, public BGSEquipType, public BGSMenuDisplayO
     SKD_METHOD unsigned int IgnoreLOS_140155380();      // sub_140155380
     SKD_METHOD unsigned int GetNoAbsorb_1401553a0();    // sub_1401553a0
     SKD_METHOD unsigned int GetNoDualCastModifications_1401553c0(); // sub_1401553c0
-    SKD_METHOD SpellItem* DeletingDtor(unsigned int flag /* src: GUESS (medium) */);       // sub_140155c20
+    __declspec(noinline) SpellItem* DeletingDtor(unsigned int flag /* src: GUESS (medium) */);       // sub_140155c20
     SKD_METHOD void Construct_140155120();              // sub_140155120
     SKD_METHOD unsigned int GetSpellType_140155d00();   // sub_140155d00
 };

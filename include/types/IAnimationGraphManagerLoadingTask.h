@@ -62,7 +62,7 @@ struct IAnimationGraphManagerLoadingTask : public BShkbHkxDB__QueuedHandles {
     unsigned char _pad_2CC[0x4];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD long long Construct_140554780();         // sub_140554780
+    __declspec(noinline) long long Construct_140554780();         // sub_140554780
     SKD_METHOD char Execute();                          // sub_1405547e0
     SKD_METHOD char AttemptForceProcess();              // sub_140554990
     SKD_METHOD IAnimationGraphManagerLoadingTask* Construct_140554b90(const char* src /* src: GUESS (high) */, unsigned int want /* src: GUESS (high) */); // sub_140554b90

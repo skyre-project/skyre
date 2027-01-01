@@ -2,7 +2,7 @@
 // sub_140e551b0: StyleSheet method handler
 #include "types/GASObject.h"
 #include "types/GASEnvironment.h"
-#include "types/Struct_140cf42d0.h"
+#include "types/GASArrayObject.h"
 #include "types/GASFnCall.h"
 #include <stdint.h>
 

@@ -1,7 +1,6 @@
 // BSFadeNode: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSFadeNode.h
 #include "mem_context.h"
-#include "types/Struct_140ef51b0.h"
 #include "types/NiTimeController.h"
 #include "types/NiCollisionObject.h"
 #include "types/NiObject.h"
@@ -500,7 +499,7 @@ void BSFadeNode::UpdateFadeRange(float timeScale /* src: GUESS (low) */, bool cl
 void BSFadeNode::EnableAllParts(const char* name /* src: GUESS (medium) */) {
     SKD_FN(140ef6820);
     if (!this) return;
-    const Struct_140ef51b0* nm = (Struct_140ef51b0*)this->name.data;  // src: GUESS (medium) scene node name
+    const char* nm = (const char*)this->name.data;  // src: GUESS (medium) scene node name
     if (nm && name) {
         size_t n = -1;  // src: GUESS (medium) string length
         do { n++; } while (name[n] != 0);

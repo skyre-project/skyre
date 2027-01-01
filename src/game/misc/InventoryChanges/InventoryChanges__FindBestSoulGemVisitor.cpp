@@ -1,6 +1,6 @@
 // InventoryChanges__FindBestSoulGemVisitor: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/InventoryChanges__FindBestSoulGemVisitor.h
-#include "types/Struct_140228200.h"
+#include "types/_nested.h"
 #include "types/BaseExtraList.h"
 #include "types/InventoryChanges__FindBestSoulGemVisitor.h"
 #include "types/ExtraDataList.h"
@@ -52,11 +52,11 @@ int32_t InventoryChanges__FindBestSoulGemVisitor::Visit(InventoryEntryData* entr
     if (candidate && ((char*)candidate)[0x1a] == 0x34 && !((char*)candidate)[0x108]) {
         int remainingCount = ((int*)ctx)[4];  // src: GUESS (medium)
         if (remainingCount) {
-            Struct_140228200* node = (Struct_140228200*)ctx[1];  // src: GUESS (medium)
+            clib::BSSimpleList<ExtraDataList*>* node = (clib::BSSimpleList<ExtraDataList*>*)ctx[1];  // src: GUESS (medium)
             short soulCount;  // src: GUESS (low)
             // Subtract each soul-bearing entry's count from the remaining total.
             while (node) {
-                BaseExtraList* entry = (BaseExtraList*)(node->extraList);  // src: GUESS (medium)
+                BaseExtraList* entry = (BaseExtraList*)(node->item);  // src: GUESS (medium)
                 if (!entry) break;
                 if (!((ExtraDataList*)entry)->GetSoul()) break;
                 soulCount = ExtraDataList_GetCount_648f0(entry);

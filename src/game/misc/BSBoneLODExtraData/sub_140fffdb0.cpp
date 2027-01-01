@@ -25,24 +25,20 @@ extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void*);  // 140ce0f30
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 
-extern "C" void sub_140fffdb0(ArrObj* table /* src: GUESS (low) */) {
-    try {
-        if (table->arr) {
-            if (table->count) {
-                char* entry = (char*)(table->arr)->unk08;  // src: GUESS (low) first entry payload, 0x10 stride
-                unsigned long long remaining = table->count;  // src: GUESS (medium) loop counter
-                do {
-                    BSFixedString_Release(entry);
-                    entry += 0x10;
-                    --remaining;
-                } while (remaining);
-            }
-            BSTArrayHeapAllocator_Deallocate(table);
-            table->count = 0;
-            BSTArrayBase_dtor_e0ca0(&table->count);
+extern "C" void sub_140fffdb0(ArrObj* table /* src: GUESS (low) */) throw(...) {
+    if (table->arr) {
+        if (table->count) {
+            char* entry = (char*)(table->arr)->unk08;  // src: GUESS (low) first entry payload, 0x10 stride
+            unsigned long long remaining = table->count;  // src: GUESS (medium) loop counter
+            do {
+                BSFixedString_Release(entry);
+                entry += 0x10;
+                --remaining;
+            } while (remaining);
         }
-    } catch (...) {
-        throw;
+        BSTArrayHeapAllocator_Deallocate(table);
+        table->count = 0;
+        BSTArrayBase_dtor_e0ca0(&table->count);
     }
     BSTArrayHeapAllocator_dtor(table);
 }

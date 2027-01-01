@@ -32,7 +32,7 @@ struct BGSProcedureDialogueActivateExecState_vtbl {
 };
 static_assert(sizeof(BGSProcedureDialogueActivateExecState_vtbl) == 0x48, "BGSProcedureDialogueActivateExecState vtable");
 
-struct Struct_14045c070;  // classhdr: method type
+struct BGSProcessContext;
 struct BGSProcedureDialogueActivateExecState : public BGSTypedItem {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~BGSProcedureDialogueActivateExecState(); // slot 000
@@ -67,7 +67,7 @@ struct BGSProcedureDialogueActivateExecState : public BGSTypedItem {
     SKD_METHOD void Init(unsigned* handle /* src: GUESS (high) */, bool flag /* src: GUESS (low) */); // sub_140462e70
     SKD_METHOD void** Destruct();                       // sub_140462f70
     SKD_METHOD void ProcessHigh(char** ctx /* src: GUESS (high) */); // sub_140463800
-    SKD_METHOD long long ProcessLow(Struct_14045c070* refPtr /* src: GUESS (low) */); // sub_1404640a0
+    SKD_METHOD long long ProcessLow(BGSProcessContext* refPtr /* src: GUESS (low) */); // sub_1404640a0
 };
 
 static_assert(sizeof(BGSProcedureDialogueActivateExecState) == 0x48, "BGSProcedureDialogueActivateExecState layout");

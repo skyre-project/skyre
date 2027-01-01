@@ -56,7 +56,7 @@ struct BGSProcedureUseWeapon_vtbl {
 };
 static_assert(sizeof(BGSProcedureUseWeapon_vtbl) == 0x118, "BGSProcedureUseWeapon vtable");
 
-struct Struct_1404696e0;  // classhdr: method type
+struct BGSProcessContext;
 struct BGSProcedureUseWeapon : public BGSProcedureTyped {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~BGSProcedureUseWeapon();            // slot 000
@@ -74,7 +74,7 @@ struct BGSProcedureUseWeapon : public BGSProcedureTyped {
     SKD_METHOD BGSProcedureUseWeapon* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_1404941f0
     SKD_METHOD void ProcessHigh(Struct_140491770* procedureContext /* src: GUESS (medium) */);   // sub_140491990
     static SKD_METHOD void InitSDM();                   // sub_1404918b0
-    SKD_METHOD void* ProcessLow(Struct_1404696e0* ctx /* src: GUESS (low) */); // sub_140493670
+    SKD_METHOD void* ProcessLow(BGSProcessContext* ctx /* src: GUESS (low) */); // sub_140493670
 };
 
 static_assert(sizeof(BGSProcedureUseWeapon) == 0x38, "BGSProcedureUseWeapon layout");

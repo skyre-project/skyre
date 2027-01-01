@@ -18,27 +18,23 @@ static_assert(sizeof(Struct_141382650_self) == 0x40, "Struct_141382650_self layo
 extern "C" char DAT_141afd418[];
 extern "C" char DAT_141afd468[];
 extern "C" char DAT_141afd3e0[];
-extern "C" void bnet_FixedVector_OwnedPointer_Destroy_Inline_82b50(void*);  // 141382b50
-extern "C" void std_vector_clear_82fc0(void*);  // 141382fc0
-extern "C" void bnet_FixedVector_bnet_OwnedPointer_FreeBlock(void*);  // 141382f20
-extern "C" void operator_delete_sized();  // 1415a743c
+extern "C" void bnet_FixedVector_OwnedPointer_Destroy_Inline_82b50(void*) throw(...);  // 141382b50
+extern "C" void std_vector_clear_82fc0(void*) throw(...);  // 141382fc0
+extern "C" void bnet_FixedVector_bnet_OwnedPointer_FreeBlock(void*) throw(...);  // 141382f20
+extern "C" void operator_delete_sized() throw(...);  // 1415a743c
 
 extern "C" void* sub_141382650(void* p, unsigned flags /* src: GUESS (medium) */) noexcept {
-    try {
-        Struct_141382650_self* self = (Struct_141382650_self*)p;
-        self->vtbl = DAT_141afd418;
-        self->unk18 = DAT_141afd468;
-        if (self->heapBegin == self->heapEnd)
-            bnet_FixedVector_OwnedPointer_Destroy_Inline_82b50(&self->heapBegin);
-        else
-            std_vector_clear_82fc0(&self->heapBegin);
-        self->unk38 = 0;
-        bnet_FixedVector_bnet_OwnedPointer_FreeBlock(&self->heapBegin);
-        self->vtbl = bnet_Job_vftable;
-        if ((flags & 1) != 0)
-            ((void (*)(void*, unsigned))operator_delete_sized)(self, 0xe0);
-        return self;
-    } catch (...) {
-        throw;
-    }
+    Struct_141382650_self* self = (Struct_141382650_self*)p;
+    self->vtbl = DAT_141afd418;
+    self->unk18 = DAT_141afd468;
+    if (self->heapBegin == self->heapEnd)
+        bnet_FixedVector_OwnedPointer_Destroy_Inline_82b50(&self->heapBegin);
+    else
+        std_vector_clear_82fc0(&self->heapBegin);
+    self->unk38 = 0;
+    bnet_FixedVector_bnet_OwnedPointer_FreeBlock(&self->heapBegin);
+    self->vtbl = bnet_Job_vftable;
+    if ((flags & 1) != 0)
+        ((void (*)(void*, unsigned))operator_delete_sized)(self, 0xe0);
+    return self;
 }

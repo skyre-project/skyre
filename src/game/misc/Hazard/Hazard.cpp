@@ -209,16 +209,6 @@ struct Struct_1407eeb90_entry {
 };
 static_assert(sizeof(Struct_1407eeb90_entry) == 0x10, "Struct_1407eeb90_entry layout");
 }
-namespace {
-// Struct_1407eeb90_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1407eeb90_self {
-    Struct_1407eeb90_unk00* unk00;  // 00
-    unsigned char _pad_8[0x98];
-    Struct_1407eeb90_entry* artEntry;  // A0  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1407eeb90_self) == 0xA8, "Struct_1407eeb90_self layout");
-}
-
 // sub_1407ed880  name: Hazard::Hazard  // src: FO4_PDB (order: between 1407ecf20 and 1407edf50; bytes partly alike, no other candidate close, 2 direct neighbours paired; FO4 size 181, here 137)
 // sub_1407ed880: Hazard object constructor (base init, vtable stores, zeroed fields, flag bytes).
 Hazard* Hazard::Construct_1407ed880() {
@@ -564,10 +554,10 @@ long long Hazard::FindTargets() {
 // Guarded check on this+0xa0 and vfunc calls (+0x380 query, +0x350 action); returns char.
 char Hazard::GetHazardArtReady() {
     SKD_FN(1407eeb90);
-    Struct_1407eeb90_self* self = (Struct_1407eeb90_self*)this;
-    if (self->artEntry == 0) return 1;
+    Hazard* self = (Hazard*)this;
+    if ((*(Struct_1407eeb90_entry**)&self->hazardDBHandle) == 0) return 1;
     if (((TESObjectREFR*)self)->Get3D2() != nullptr) return 1;
-    Struct_1407eeb90_entry* entry = self->artEntry;  // src: GUESS (low) pointer at +0xa0, shape only
+    Struct_1407eeb90_entry* entry = (*(Struct_1407eeb90_entry**)&self->hazardDBHandle);  // src: GUESS (low) pointer at +0xa0, shape only
     if (!entry) return 0;
     unsigned bits = entry->loadStateFlags;  // src: GUESS (low) bitfield word at +0xc
     if (((bits & 0x70000000u) + 0xd0000000u) & 0xefffffffu) return 0;

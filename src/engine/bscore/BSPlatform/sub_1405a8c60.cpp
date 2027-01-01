@@ -1,7 +1,7 @@
 // name: BSPlatform::ProcessRecordSlot  // src: GUESS (confidence: low) (switches on record type, releases refcounted slot[1], falls back to default name, then calls sub_140)
 // sub_1405a8c60: string-guarded dispatch on a[0]->type; refcount release path when type is 0x4B/0x31/2, else sub_140589030 on a temp string.
 #include "types/Struct_140593320.h"
-#include "types/Struct_140575800.h"
+#include "msvc_shared_ptr.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
 extern "C" void* BSPlatform_ContentId_ContentId_FromPath(void* self, const void* b);  // 14125ac30
@@ -18,12 +18,12 @@ struct StrGuard48 {
 };
 }
 
-extern "C" char sub_1405a8c60(Struct_140575800* slot /* src: GUESS (medium) */) {
-    Struct_140593320* rec = slot->response;  // src: GUESS (medium)
+extern "C" char sub_1405a8c60(msvc::SharedPointer* slot /* src: GUESS (medium) */) {
+    Struct_140593320* rec = (*(Struct_140593320**)&slot->object);  // src: GUESS (medium)
     int type = rec->resultCode;  // src: GUESS (medium)
     if (type == 0x4B || type == 0x31 || type == 2) {
         // refcount release of the object in slot[1]
-        volatile long* refObj = (volatile long*)slot->controlBlock;  // src: GUESS (medium)
+        volatile long* refObj = (volatile long*)(*(void**)&slot->count);  // src: GUESS (medium)
         if (refObj) {
             if (!_InterlockedDecrement(refObj + 2)) {
                 (*(void (**)(void*))(*(char**)refObj))((void*)refObj);

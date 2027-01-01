@@ -13,16 +13,14 @@ extern "C" char DAT_143220bb0[];
 extern "C" char DAT_143220bf0[];
 extern "C" char DAT_143220c30[];
 
-extern "C" void sub_1400980a0() {
+extern "C" void sub_1400980a0() throw(...) {
     {
         char a[24];
         char b[40];
-        try {
-            MakeContentIdWithVersion(g_StaticInit_RegisterHashedGlobals_data, 0x3d9666, BSPlatform_ContentVersion_ctor((Rec*)a, 2));
-            MakeContentIdWithVersion(DAT_143220bb0, 0x3e3a3d, BSPlatform_ContentVersion_ctor((Rec*)b, 2));
-            MakeContentIdWithVersion(DAT_143220bf0, 0x3f1a3f, BSPlatform_ContentVersion_ctor((Rec*)a, 2));
-            MakeContentIdWithVersion(DAT_143220c30, 0x409a99, BSPlatform_ContentVersion_ctor((Rec*)b, 2));
-        } catch (...) { throw; }
+        MakeContentIdWithVersion(g_StaticInit_RegisterHashedGlobals_data, 0x3d9666, BSPlatform_ContentVersion_ctor((Rec*)a, 2));
+        MakeContentIdWithVersion(DAT_143220bb0, 0x3e3a3d, BSPlatform_ContentVersion_ctor((Rec*)b, 2));
+        MakeContentIdWithVersion(DAT_143220bf0, 0x3f1a3f, BSPlatform_ContentVersion_ctor((Rec*)a, 2));
+        MakeContentIdWithVersion(DAT_143220c30, 0x409a99, BSPlatform_ContentVersion_ctor((Rec*)b, 2));
     }
     atexit(dtor_1417934e0);
 }

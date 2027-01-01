@@ -4,7 +4,7 @@
 
 struct IAllocatorFunctor;
 
-extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
+extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg) throw(...);  // 140ce0a20
 extern "C" char vtbl_141835d38[];
 
 namespace {
@@ -14,14 +14,10 @@ struct AllocFunctor {
 };
 }
 
-extern "C" unsigned sub_140bc3cd0(unsigned* arr /* src: GUESS (medium) array header: low 31 bits hold capacity */) {
-    try {
-        AllocFunctor f;  // src: GUESS (medium) allocator functor on the stack
-        f.vt = vtbl_141835d38;
-        f.self = arr;
-        unsigned cap = *arr & 0x7FFFFFFFu;  // src: GUESS (high) capacity mask from the code
-        return BSTArrayBase_AddUninitialized(arr + 4, &f, cap, 8);
-    } catch (...) {
-        throw;
-    }
+extern "C" unsigned sub_140bc3cd0(unsigned* arr /* src: GUESS (medium) array header: low 31 bits hold capacity */) noexcept {
+    AllocFunctor f;  // src: GUESS (medium) allocator functor on the stack
+    f.vt = vtbl_141835d38;
+    f.self = arr;
+    unsigned cap = *arr & 0x7FFFFFFFu;  // src: GUESS (high) capacity mask from the code
+    return BSTArrayBase_AddUninitialized(arr + 4, &f, cap, 8);
 }

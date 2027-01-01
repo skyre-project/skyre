@@ -1,15 +1,15 @@
 // name: TESPackage::CopyPackageTarget  // src: GUESS (confidence: medium) (copies compact type/value/count struct to runtime target; called from TESPackage::Load)
 // sub_1404a5840: copy compact target/location struct to runtime representation
-#include "types/Struct_1404a5840_1.h"
-#include "types/Struct_1404a5840.h"
+#include "types/PACK_TARG_FILE.h"
+#include "types/PackageTarget.h"
 #include <stdint.h>
 
-extern "C" Struct_1404a5840* sub_1404a5840(Struct_1404a5840* self /* src: GUESS (medium) */, Struct_1404a5840_1* src /* src: GUESS (medium) */) {
+extern "C" PackageTarget* sub_1404a5840(PackageTarget* self /* src: GUESS (medium) */, PACK_TARG_FILE* src /* src: GUESS (medium) */) {
     unsigned char newType = *(const unsigned char*)src;  // src: GUESS (medium)
-    unsigned char curType = self->targetType;  // src: GUESS (medium)
+    unsigned char curType = self->targType;  // src: GUESS (medium)
     if (curType != newType) {
         // a type change resets the payload at +8 to the default for the new type
-        self->targetType = newType;
+        self->targType = newType;
         curType = newType;
         switch (newType) {
         case 0:
@@ -35,18 +35,18 @@ extern "C" Struct_1404a5840* sub_1404a5840(Struct_1404a5840* self /* src: GUESS 
         }
     }
 
-    self->unk10 = src->unk08;
+    self->value = src->value;
 
     switch (curType) {
     case 0:
     case 1:
     case 3:
-        self->target = src->unk04;
+        self->target = src->formID;
         break;
     case 2:
     case 4:
     case 5:
-        *(unsigned int*)&self->target = src->unk04;
+        *(unsigned int*)&self->target = src->formID;
         break;
     case 6:
         self->target = 0;

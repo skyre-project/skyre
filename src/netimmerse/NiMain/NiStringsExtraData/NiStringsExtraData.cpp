@@ -173,40 +173,36 @@ bool NiStringsExtraData::IsEqual(NiObject* object) {
 // NiStringsExtraData ctor: sets vtable, copies count C-string pointers into a heap array (deep copy).
 NiStringsExtraData* NiStringsExtraData::Construct(unsigned int count /* src: GUESS (high) */, void* strings /* src: GUESS (high) */) {
     SKD_FN(140eeea80);
-    try {
-        this->Construct_140ef9a70();
-        *(void**)this = NiStringsExtraData_vftable;
-        this->value = 0;
+    this->Construct_140ef9a70();
+    *(void**)this = NiStringsExtraData_vftable;
+    this->value = 0;
+    this->size = 0;
+    crt_NiFree(0);
+    if (strings && count) {
+        this->size = count;
+        u64 remaining = count;  // src: GUESS (high) loop counter
+        long long offset = 0;  // src: GUESS (high) byte offset into the string array
+        this->value = (void*)crt_NiMalloc((long long)count * 8);
+        do {
+            char* str = *(char**)((char*)strings + offset);  // src: GUESS (high) source C-string
+            if (str) {
+                unsigned long long len = -1;  // src: GUESS (medium) string length
+                do
+                    ++len;
+                while (str[len]);
+                *(void**)((char*)this->value + offset) = (void*)crt_NiMalloc(len + 1);
+                strcpy_s(*(char**)((char*)this->value + offset), len + 1, *(const char**)((char*)strings + offset));
+            } else {
+                *(void**)((char*)this->value + offset) = 0;
+            }
+            offset += 8;
+            --remaining;
+        } while (remaining);
+    } else {
         this->size = 0;
-        crt_NiFree(0);
-        if (strings && count) {
-            this->size = count;
-            u64 remaining = count;  // src: GUESS (high) loop counter
-            long long offset = 0;  // src: GUESS (high) byte offset into the string array
-            this->value = (void*)crt_NiMalloc((long long)count * 8);
-            do {
-                char* str = *(char**)((char*)strings + offset);  // src: GUESS (high) source C-string
-                if (str) {
-                    unsigned long long len = -1;  // src: GUESS (medium) string length
-                    do
-                        ++len;
-                    while (str[len]);
-                    *(void**)((char*)this->value + offset) = (void*)crt_NiMalloc(len + 1);
-                    strcpy_s(*(char**)((char*)this->value + offset), len + 1, *(const char**)((char*)strings + offset));
-                } else {
-                    *(void**)((char*)this->value + offset) = 0;
-                }
-                offset += 8;
-                --remaining;
-            } while (remaining);
-        } else {
-            this->size = 0;
-            this->value = 0;
-        }
-        return this;
-    } catch (...) {
-        throw;
+        this->value = 0;
     }
+    return this;
 }
 
 // sub_140eeee30  name: NiStringsExtraData::~NiStringsExtraData  // src: COMMONLIB (vtable slot 0x0: ~NiStringsExtraData() override)

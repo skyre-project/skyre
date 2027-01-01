@@ -29,14 +29,10 @@ extern "C" char DAT_14190f9c0[];
 // sub_140650e90: vtable-store functor thunk; calls sub_1407881b0(global, &f) then sub_14077a070(&f); returns 0.
 BSEventNotifyControl PlayerSleepWaitMovementControllerAdapter::ProcessEvent_140650e90() {
     SKD_FN(140650e90);
-    try {
-        Opaque_140650e90_functor* functor = (Opaque_140650e90_functor*)PlayerSleepWaitMovementControllerAdapter_SwitchToUnloadedSetControllerFunctor_vftable;  // src: GUESS (low) holds the vtable-store functor passed by address
-        ProcessLists_ForEachMovementController(ProcessLists_pInstance, (void**)&functor);
-        functor = (Opaque_140650e90_functor*)PlayerSleepWaitMovementControllerAdapter_SwitchToUnloadedSetControllerFunctor_vftable;
-        IMovementControllerNPCFunctor_dtor((void**)&functor);
-    } catch (...) {
-        throw;
-    }
+    Opaque_140650e90_functor* functor = (Opaque_140650e90_functor*)PlayerSleepWaitMovementControllerAdapter_SwitchToUnloadedSetControllerFunctor_vftable;  // src: GUESS (low) holds the vtable-store functor passed by address
+    ProcessLists_ForEachMovementController(ProcessLists_pInstance, (void**)&functor);
+    functor = (Opaque_140650e90_functor*)PlayerSleepWaitMovementControllerAdapter_SwitchToUnloadedSetControllerFunctor_vftable;
+    IMovementControllerNPCFunctor_dtor((void**)&functor);
     return BSEventNotifyControl::kContinue;
 }
 
@@ -55,14 +51,10 @@ BSEventNotifyControl PlayerSleepWaitMovementControllerAdapter::ProcessEvent_1406
 // sub_140650f00: vtable-store functor thunk; calls sub_1407881b0(global, &f) then sub_14077a070(&f); returns 0.
 BSEventNotifyControl PlayerSleepWaitMovementControllerAdapter::ProcessEvent_140650f00() {
     SKD_FN(140650f00);
-    try {
-        void* functorVtbl = PlayerSleepWaitMovementControllerAdapter_SwitchToUnloadedSetControllerFunctor_vftable;  // src: GUESS (low) (stored into a functor slot, then passed by address)
-        ProcessLists_ForEachMovementController(ProcessLists_pInstance, &functorVtbl);
-        functorVtbl = PlayerSleepWaitMovementControllerAdapter_SwitchToUnloadedSetControllerFunctor_vftable;
-        IMovementControllerNPCFunctor_dtor(&functorVtbl);
-    } catch (...) {
-        throw;
-    }
+    void* functorVtbl = PlayerSleepWaitMovementControllerAdapter_SwitchToUnloadedSetControllerFunctor_vftable;  // src: GUESS (low) (stored into a functor slot, then passed by address)
+    ProcessLists_ForEachMovementController(ProcessLists_pInstance, &functorVtbl);
+    functorVtbl = PlayerSleepWaitMovementControllerAdapter_SwitchToUnloadedSetControllerFunctor_vftable;
+    IMovementControllerNPCFunctor_dtor(&functorVtbl);
     return BSEventNotifyControl::kContinue;
 }
 

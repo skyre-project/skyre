@@ -11,7 +11,7 @@ struct BGSLocation;  // classhdr: method type
 struct TESObjectREFR;  // classhdr: method type
 struct BGSScriptEvent {
     SKD_METHOD void* Construct_1405303c0(BGSKeyword* apKeyword /* name src: FO4_PDB */, BGSLocation* apLocation /* name src: FO4_PDB */, TESObjectREFR* apRef1 /* name src: FO4_PDB */, TESObjectREFR* apRef2 /* name src: FO4_PDB */, int auiValue1 /* name src: FO4_PDB */, int auiValue2 /* name src: FO4_PDB */); // sub_1405303c0
-    static SKD_METHOD long long CreateMembers();        // sub_140532500
+    static __declspec(noinline) long long CreateMembers();        // sub_140532500
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     int64_t keyword;                         // 00  // src: FO4_PDB (confidence: medium) (BGSScriptEvent::pKeyword)

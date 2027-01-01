@@ -40,19 +40,15 @@ struct BSStr;
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
 extern "C" void sub_1413265d0(void* self, void* other);
 
-extern "C" void* sub_141313750(Struct_141313750_a1* self, Struct_141313750_a2* object /* src: GUESS (low) */) {
-    try {
-        unsigned long long z = 0;
-        self->unk00 = object->unk10;
-        Struct_141313750_v4* unk08 = (Struct_141313750_v4*)&self->unk08;
-        unk08->chars = z;
-        unk08->length = z;
-        BSString_Set_0d710((BSStr*)unk08, (const char*)&object->unk3C0, 0);
-        self->unk18 = object->unk360;
-        self->unk20 = z;
-        sub_1413265d0(&self->unk28, object);
-    } catch (...) {
-        throw;
-    }
+extern "C" void* sub_141313750(Struct_141313750_a1* self, Struct_141313750_a2* object /* src: GUESS (low) */) throw(...) {
+    unsigned long long z = 0;
+    self->unk00 = object->unk10;
+    Struct_141313750_v4* unk08 = (Struct_141313750_v4*)&self->unk08;
+    unk08->chars = z;
+    unk08->length = z;
+    BSString_Set_0d710((BSStr*)unk08, (const char*)&object->unk3C0, 0);
+    self->unk18 = object->unk360;
+    self->unk20 = z;
+    sub_1413265d0(&self->unk28, object);
     return self;
 }

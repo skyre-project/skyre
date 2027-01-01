@@ -2,6 +2,8 @@
 // Layout: types/Actor.h
 // Part 25: methods whose helper headers / declarations cannot share a translation unit with Actor.cpp.
 #include "mem_context.h"
+#include "types/_nested.h"
+#include "types/PackageTarget.h"
 #include "types/BGSEquipSlot.h"
 #include "types/IMovementParameters.h"
 #include "types/BSPathingRequest.h"
@@ -31,7 +33,7 @@
 #include "types/NiAVObject.h"
 #include <stddef.h>
 #include <new>
-#include "types/Struct_140195980.h"
+#include "types/ModelLoader.h"
 #include "types/PlayerCharacter.h"
 #include "types/BGSBodyPartData.h"
 #include "types/ActorMover.h"
@@ -60,11 +62,9 @@
 #include "types/TESCustomPackageData.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/BSTEventSource.h"
-#include "types/Struct_14022af40.h"
-#include "types/Struct_140228200.h"
+#include "types/ExtraDataList.h"
 #include "types/InventoryEntryData.h"
 #include "types/bhkCollisionFilter.h"
-#include "types/Struct_1401bb0c0.h"
 #include "types/CombatController.h"
 #include "types/BGSStoryTeller.h"
 #include <math.h>
@@ -271,7 +271,7 @@ extern "C" void TaskQueueInterface_QueueHavokMotionChange(void* a, char* obj, un
 extern "C" void* AIProcess_ctor(void* self);  // 1406e66a0
 extern "C" unsigned char TES_IsCellLoaded(char* mgr, TESObjectCELL* obj, unsigned char flag);  // 1401a2200
 extern "C" int TES_GetCellPriority(char* a, TESObjectCELL* b, float* c);  // 1401a3b50
-extern "C" void ModelLoader_QueueReference(Struct_140195980* self, TESObjectREFR* ref, unsigned lodLevel, char param_4);  // 140195c90
+extern "C" void ModelLoader_QueueReference(ModelLoader* self, TESObjectREFR* ref, unsigned lodLevel, char param_4);  // 140195c90
 extern "C" void* TESObjectREFR_GetLocationRefType(char* a);  // 140301f50
 extern "C" void BGSLocation_SetRefMetaDataFlag(unsigned key, unsigned bit, bool set);  // 14029b1f0
 extern "C" unsigned char BGSLocation_CheckLocationCleared(char* self, unsigned int checkKey, bool forceRecheck);  // 14029a9c0
@@ -517,14 +517,6 @@ struct Struct_14067e250_owner {
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_14067e250_owner) == 0x40, "Struct_14067e250_owner layout");
-}
-namespace {
-// Struct_14067e250_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14067e250_self {
-    unsigned char _pad_0[0x40];
-    Struct_14067e250_owner* actorBase;  // 40  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14067e250_self) == 0x48, "Struct_14067e250_self layout");
 }
 extern "C" float ExtraDataList_GetFavorCost(void* self);  // 140171e60
 extern "C" float AiFormulas_ApplySpeechCraftFavorModifier(float, float);  // 14041dce0
@@ -813,7 +805,7 @@ extern "C" BSTEventSource* DisarmedEvent_QEventSource(void);  // 1406c0db0
 extern "C" unsigned long long ActorEquipManager_UnequipObject(void* self, Actor* actor, long long item, long long list, unsigned count, long long handSlot, unsigned char queue, unsigned char force, unsigned char silent, unsigned char applyNow, long long slotToReplace);  // 1406dcb00
 extern "C" unsigned long long AIProcess_SetCurrentWeapon(long long self, long long* weaponEntry, unsigned char isLeftHand, long long param_4);  // 140720740
 extern "C" NiNode* AIProcess_GetWeaponBone_21400(AIProcess* self, long long* p);  // 140721400
-extern "C" void SendHUDMessage_ShowHUDMessage(const char* text, Struct_1401bb0c0* ctx, bool dedupe);  // 140991a30
+extern "C" void SendHUDMessage_ShowHUDMessage(const char* text, const char* ctx, bool dedupe);  // 140991a30
 extern "C" char NiMatrix3_ToEulerAnglesXYZ(float* m, float* a, float* b, float* c);  // 140eddc30
 extern "C" void bhkUtilFunctions_SetLayerAndGroup(void* p1, unsigned int p2, unsigned int p3);  // 1410532a0
 extern "C" const char* DAT_1420aee70;
@@ -1160,16 +1152,6 @@ struct Struct_14069c330_refData2 {
     unsigned char factions[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14069c330_refData2) == 0x78, "Struct_14069c330_refData2 layout");
-}
-namespace {
-// Struct_14069c330_actor1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14069c330_actor1 {
-    unsigned char _pad_0[0x40];
-    char* baseForm;  // 40  src: GUESS (medium)
-    unsigned char _pad_48[0x28];
-    unsigned char extraList[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of Actor)
-};
-static_assert(sizeof(Struct_14069c330_actor1) == 0x78, "Struct_14069c330_actor1 layout");
 }
 namespace {
 // Struct_14069c330_actor2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -2240,7 +2222,7 @@ void Actor::Resurrect_140678560(bool resetInventory /* src: GUESS (high) */) {
     } else {
         TESObjectCELL* parentCell = this->parentCell;  // src: GUESS (high) from parentCell field
         if (parentCell && TES_IsCellLoaded(g_tes, parentCell, 0)) {
-            Struct_140195980* mgr = (Struct_140195980*)ModelLoader_pInstance;  // src: GUESS (low) cell manager
+            ModelLoader* mgr = (ModelLoader*)ModelLoader_pInstance;  // src: GUESS (low) cell manager
             int idx = TES_GetCellPriority(g_tes, parentCell, nullptr);  // src: GUESS (low) cell index
             ModelLoader_QueueReference(mgr, this, idx, 0);
         }
@@ -2664,7 +2646,7 @@ Ldc8:
     if (bUseCharacterRB_HAVOK) return;
     {
         char tmpbuf[0xa0];
-        float* m = (float*)this->GetOrientation((Struct_1402da3d0*)tmpbuf);
+        float* m = (float*)this->GetOrientation((clib::NiMatrix3*)tmpbuf);
         Q[0] = ((A[1] * m[1]) + (A[0] * m[0])) + (A[2] * m[2]);
         Q[1] = ((A[0] * m[3]) + (A[1] * m[4])) + (A[2] * m[5]);
         Q[2] = ((A[0] * m[6]) + (A[1] * m[7])) + (A[2] * m[8]);
@@ -2783,7 +2765,7 @@ void Actor::UpdateAnimation_14067d590(float deltaTime /* src: GUESS (medium) */)
                     TESNPC* npcPtr = (TESNPC*)this->data.objectReference;
                     Biped** biped = (Biped**)this->GetBiped2();
                     npcPtr->InitParts(this, (Opaque_1403c2ae0_biped__p*)biped, true);
-                    Struct_140195980* mgr = (Struct_140195980*)(*(long long*)&ModelLoader_pInstance);
+                    ModelLoader* mgr = (ModelLoader*)(*(long long*)&ModelLoader_pInstance);
                     unsigned int cellPriority = (*(TES**)&g_tes)->GetCellPriority(this->parentCell, nullptr);
                     ((void (*)(void* param_1, TESObjectREFR* param_2, unsigned int param_3, char param_4))ModelLoader_QueueReference)(mgr, this, cellPriority, 1);
                     AIProcess_Set3DUpdateFlag(this->currentProcess, (char*)0x81);
@@ -2798,8 +2780,8 @@ void Actor::UpdateAnimation_14067d590(float deltaTime /* src: GUESS (medium) */)
 // sub_14067e250  name: Actor::CheckRelationshipValueforCrime  // src: FO4_PDB (order: between 14067d590 and 14067e830; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 117, here 155)
 bool Actor::CheckRelationshipValueforCrime(int baseValue /* src: GUESS (low) */, Actor* target /* src: GUESS (medium) */) {
     SKD_FN(14067e250);
-    Struct_14067e250_self* self /* src: GUESS (low) */ = (Struct_14067e250_self*)this;
-    Struct_14067e250_owner* owner = self->actorBase;  // src: GUESS (low)
+    Actor* self /* src: GUESS (low) */ = (Actor*)this;
+    Struct_14067e250_owner* owner = (*(Struct_14067e250_owner**)&self->data);  // src: GUESS (low)
     int value = baseValue;  // src: GUESS (low)
     // Owner must exist and have flag bit 5 set; otherwise the challenge is not applicable.
     if (!owner || !((owner->actorBaseFlags >> 5) & 1))
@@ -2950,7 +2932,7 @@ unsigned long long* Actor::InitiateUseWeaponPackage(char* editorId /* src: GUESS
         PackageTarget_ctor(scratch1);
         PackageTarget_SetTargType(scratch1, 1);
         PackageTarget_SetTargObject(scratch1, editorId);
-        pkg->SetPackageTarget((Struct_1404a5840*)scratch1);
+        pkg->SetPackageTarget((PackageTarget*)scratch1);
         PackageTarget_ctor(scratch0);
         PackageTarget_SetTargType(scratch0, 0);
         PackageTarget_SetTargReference(scratch0, refObj);
@@ -3135,7 +3117,7 @@ bool Actor::Disarm(TESObjectCELL* cell /* src: GUESS (medium) */) {
     if (!((bool (*)(char*, void*))(*(const Actor_vtbl**)(self_))->IsDead)(actor, nullptr)) {
         InventoryEntryData* disarmableWeapon = self_->GetDisarmableWeapon();  // src: GUESS (confidence: high)
         if (disarmableWeapon) {
-            Struct_140228200* extraRecord = (Struct_140228200*)disarmableWeapon->extraLists;
+            clib::BSSimpleList<ExtraDataList*>* extraRecord = (clib::BSSimpleList<ExtraDataList*>*)disarmableWeapon->extraLists;
             Opaque_14068b750_v8* bipedSlots = (Opaque_14068b750_v8*)((long long* (*)(char*, void*))(*(const Actor_vtbl**)(self_))->GetBiped1)(actor, nullptr);
             NiNode* weaponBone = AIProcess_GetWeaponBone_21400(self_->currentProcess, (long long*)bipedSlots);
             float* srcPos = weaponBone ? (float*)&weaponBone->world.translate : (float*)(actor + 0x54);
@@ -3168,7 +3150,7 @@ bool Actor::Disarm(TESObjectCELL* cell /* src: GUESS (medium) */) {
                 rot.z = g_HighProcessData_ctor_float_2;
             }
 
-            Struct_14022af40* entryExtra = (Struct_14022af40*)(extraRecord ? extraRecord->extraList : nullptr);
+            ExtraDataList* entryExtra = (ExtraDataList*)(extraRecord ? extraRecord->item : nullptr);
             char handleBuf[8];
             unsigned* handle = ((unsigned* (*)(char*, char*, void*, void*, int, Vec3*, Vec3*))(*(const Actor_vtbl**)(self_))->DropObject)(
                 actor,
@@ -3290,7 +3272,7 @@ void* Actor::GetStartingAngle_140692da0(void* out__p) {
 // sub_14069c330: compares faction/group entries between two actors using scrap arrays
 unsigned int Actor::GetFactionReaction(void* actor2__p, int* outFlag /* src: GUESS (low) */, void* outBest1__p, void* outBest2__p) {
     SKD_FN(14069c330);
-    Struct_14069c330_actor1* actor1 /* src: GUESS (medium) */ = (Struct_14069c330_actor1*)this;
+    Actor* actor1 /* src: GUESS (medium) */ = (Actor*)this;
     Struct_14069c330_actor2* actor2 /* src: GUESS (medium) */ = (Struct_14069c330_actor2*)actor2__p;
     Struct_14069c330_outBest1* outBest1 /* src: GUESS (low) */ = (Struct_14069c330_outBest1*)outBest1__p;
     Struct_14069c330_outBest1* outBest2 /* src: GUESS (low) */ = (Struct_14069c330_outBest1*)outBest2__p;
@@ -3299,7 +3281,7 @@ unsigned int Actor::GetFactionReaction(void* actor2__p, int* outFlag /* src: GUE
     unsigned int bestScore = 0;  // src: GUESS (low)
 
     InlineArray list1;  // src: GUESS (low)
-    Struct_14069c330_refData1* refData1 = (Struct_14069c330_refData1*)actor1->baseForm;  // src: GUESS (low)
+    Struct_14069c330_refData1* refData1 = (Struct_14069c330_refData1*)(*(char**)&actor1->data);  // src: GUESS (low)
     char* extra1 = (char*)((Fn171100)(void*)&ExtraDataList_GetFactionChangesExtra)((char*)&actor1->extraList);  // src: GUESS (low)
     char* entries1 = (char*)&refData1->factions;  // src: GUESS (low)
     if (extra1)

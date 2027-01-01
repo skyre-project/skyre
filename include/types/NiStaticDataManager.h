@@ -7,6 +7,6 @@
 #include "skd.h"
 
 struct NiStaticDataManager {
-    static SKD_METHOD void* Init(void* pkOptions /* name src: FO4_PDB */); // sub_140eaea80
+    static __declspec(noinline) void* Init(void* pkOptions /* name src: FO4_PDB */); // sub_140eaea80
     static SKD_METHOD long long Shutdown();             // sub_140eaeb90
 };

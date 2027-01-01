@@ -5,7 +5,7 @@
 #include "skd_ints.h"
 #include "types/ImageSpaceEffectTextureSlotBlock.h"
 #include "types/MemoryManager.h"
-#include "types/Struct_141554f40.h"
+#include "types/ImageSpaceTexture.h"
 #include "types/ImageSpaceEffect.h"
 #include "types/ImageSpaceEffectFullScreenBlur.h"
 #include <windows.h>
@@ -200,7 +200,7 @@ extern "C" unsigned char DAT_143698f14;
 extern "C" void ImageSpaceTexture_GetDimensions(char* a, int* b, int* c);  // 141555030
 extern "C" void ImageSpaceShaderParam_SetPixelConstant_2b170(ImageSpaceShaderParam* obj, int idx, float a, float b, int c, int d);  // 14152b170
 extern "C" float DAT_143698f10;
-extern "C" void ImageSpaceTexture_SetTextureRenderTarget(Struct_141554f40* slot, unsigned int n);
+extern "C" void ImageSpaceTexture_SetTextureRenderTarget(ImageSpaceTexture* slot, unsigned int n);
 extern "C" void operator_delete_sized();  // 1415a743c
 
 // sub_141583e00  name: ImageSpaceEffectFullScreenBlur::ImageSpaceEffectFullScreenBlur  // src: LE_MAP (??0ImageSpaceEffectFullScreenBlur@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
@@ -381,7 +381,7 @@ char ImageSpaceEffectFullScreenBlur::UpdateParams() {
 void* ImageSpaceEffectFullScreenBlur::BorrowTextures() {
     SKD_FN(1415849a0);
     ImageSpaceEffectFullScreenBlur* base = this;  // src: GUESS (low)
-    Struct_141554f40* linkSlotA = (Struct_141554f40*)&base->buffers[0];  // src: GUESS (medium)
+    ImageSpaceTexture* linkSlotA = (ImageSpaceTexture*)&base->buffers[0];  // src: GUESS (medium)
     ImageSpaceTexture_SetTextureRenderTarget(linkSlotA, 0x16);
     ImageSpaceEffectTextureSlotBlock* linkNode;  // src: GUESS (low)
     if (this->effectTextures.freeIdx > 2) {
@@ -400,7 +400,7 @@ void* ImageSpaceEffectFullScreenBlur::BorrowTextures() {
         linkNode = (ImageSpaceEffectTextureSlotBlock*)this->effectTextures.data;
     }
     linkNode->data = linkSlotA;
-    Struct_141554f40* linkSlotB = (Struct_141554f40*)&base->unkB0[0];  // src: GUESS (medium)
+    ImageSpaceTexture* linkSlotB = (ImageSpaceTexture*)&base->unkB0[0];  // src: GUESS (medium)
     ImageSpaceTexture_SetTextureRenderTarget(linkSlotB, 0x1A);
     if (this->effectTextures.freeIdx > 3) {
         Opaque_1415849a0_prevLinkB* prevLinkB = (Opaque_1415849a0_prevLinkB*)((Struct_1415849a0_data*)this->effectTextures.data)->textureSlot;  // src: GUESS (medium)

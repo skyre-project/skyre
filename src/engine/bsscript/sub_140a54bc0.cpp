@@ -1,17 +1,6 @@
-// name: ConcreteDelayFunctorFactory<NonLatentDeleteFunctor,9>::~ConcreteDelayFunctorFactory  // src: GUESS (confidence: high) (puts the class's vtable back, takes the factory out of slot 9 and runs the base destructor)
-// sub_140a54bc0: set vftable to ConcreteDelayFunctorFactory<NonLatentDeleteFunctor,9>, call sub_1409b29d0(9), then tail-call sub_1409b28f0(this)
-#include "global_names.h"  // global names
-extern "C" char DAT_1419a8288[];
-extern "C" void SkyrimScript_DelayFunctorFactory_dtor(void** a);  // 1409b28f0
-extern "C" void SkyrimScript_DelayFunctorFactory_UnregisterFactory(int i);  // 1409b29d0
+// name: SkyrimScript::ConcreteDelayFunctorFactory<NonLatentDeleteFunctor, 9>::~ConcreteDelayFunctorFactory  // src: EXE (the vtable it sets is the one of SkyrimScript::ConcreteDelayFunctorFactory<NonLatentDeleteFunctor, 9>, by its RTTI)
+#include "delay_functor_factory.h"
 
-extern "C" void** sub_140a54bc0(void** self /* src: GUESS (medium) */) {
-    *self = SkyrimScript_ConcreteDelayFunctorFactory_SkyrimScript_NonLatentDeleteFunctor_9_vftable;
-    try {
-        SkyrimScript_DelayFunctorFactory_UnregisterFactory(9);
-    } catch (...) {
-        throw;
-    }
-    SkyrimScript_DelayFunctorFactory_dtor(self);  // src: GUESS (low)
-    return self;  // src: GUESS (low)
-}
+extern "C" char DAT_1419a8288[];
+
+extern "C" void sub_140a54bc0(delay_functor_factory::Factory<9, SkyrimScript_ConcreteDelayFunctorFactory_SkyrimScript_NonLatentDeleteFunctor_9_vftable>* self) noexcept { self->~Factory(); }

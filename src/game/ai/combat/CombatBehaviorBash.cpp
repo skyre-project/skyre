@@ -12,6 +12,7 @@
 #include "types/CombatBehaviorTreeNode.h"
 #include <windows.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 namespace {
 struct Struct_1408806e0_curState;
 }
@@ -134,7 +135,6 @@ struct Struct_140881210_node {
 };
 static_assert(sizeof(Struct_140881210_node) == 0x8, "Struct_140881210_node layout");
 }
-extern "C" CombatBehaviorTreeNode* CombatBehaviorTreeNode_ctor(CombatBehaviorTreeNode* a);  // 1408752f0
 
 // sub_1408806e0  name: CombatBehaviorBash::Enter  // src: FO4_PDB (order: between 1408806a0 and 140880fb0; position, no other candidate close, 2 direct neighbours paired; FO4 size 517, here 500)
 // static
@@ -216,24 +216,25 @@ void CombatBehaviorBash::Enter() {
     CombatBehaviorThread_Ascend((char*)ctxFinal);  // CombatBehaviorThread::Ascend
 }
 
+MADE_BY(CombatBehaviorTreeNode_Base, 0x28, 1408752f0);
+namespace made {
+namespace {
+// zeroed before its constructor runs
+struct CombatBehaviorTreeNode : CombatBehaviorTreeNode_Base {};
+}
+}  // namespace made
+namespace made {
+namespace {
+struct CombatBehaviorTreeNodeObject_141959be0 : CombatBehaviorTreeNode {
+    __forceinline CombatBehaviorTreeNodeObject_141959be0() : CombatBehaviorTreeNode() { vtable = vtbl_141959be0; }
+};
+}
+}  // namespace made
+
 // sub_140881210  name: CombatBehaviorBash::Create  // src: GUESS (confidence: medium) (allocates 0x28-byte node, calls ctor, stores vtable)
 // Allocates and constructs a CombatBehaviorBash tree node (0x28 bytes) via the MM singleton; returns null on alloc failure.
 // static
 CombatBehaviorTreeNode* CombatBehaviorBash::Create() {
     SKD_FN(140881210);
-    try {
-        CombatBehaviorTreeNodeObject* node = (CombatBehaviorTreeNodeObject*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium)
-        if (!node)
-            return nullptr;
-        ((Struct_140881210_node*)node)->unk00 = 0;
-        node->name.data = 0;
-        node->parent = 0;
-        node->children = 0;
-        *(unsigned long long*)&node->childCount = 0;
-        CombatBehaviorTreeNode_ctor(node);  // src: GUESS (low)
-        *(void**)node = vtbl_141959be0;
-        return node;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    return (CombatBehaviorTreeNode*)new made::CombatBehaviorTreeNodeObject_141959be0;
 }

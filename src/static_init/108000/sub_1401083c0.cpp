@@ -1,14 +1,10 @@
 // name: FixedString_MainZPrepass_Init  // src: EXE (constructs the BSFixedString at 143486740 from "MainZPrepass")
-// sub_1401083c0 -- static-initializer thunk (e23b tricks.md #1).
-// init(&global, desc) then atexit(dtor), tail-jumped to atexit. No -2 EH frame.
-#include <stdlib.h>
+#include "static_object.h"
 
-extern "C" void BSFixedString_ctor_b0f90(void* obj, const void* desc);  // 140eb0f90
-extern "C" void dtor_1417c6240(void);
 extern "C" char DAT_143486740[];
 extern "C" char desc_1417f0ae8[];
+extern "C" void sub_1417c6240();
 
-extern "C" void sub_1401083c0(void) {
-  BSFixedString_ctor_b0f90(DAT_143486740, desc_1417f0ae8);
-  atexit(dtor_1417c6240);
+extern "C" void sub_1401083c0() {
+    static_object::String(DAT_143486740, desc_1417f0ae8, sub_1417c6240);
 }

@@ -38,18 +38,14 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 // sub_1403230f0: BGSMenuIcon-style ctor; base init, member at +0x20, vptr stores, byte +0x1A = 8, returns this.
 BGSMenuIcon* BGSMenuIcon::Construct() {
     SKD_FN(1403230f0);
-    try {
-        // base TESForm init
-        this->TESForm::Construct();
-        // embedded TESIcon sub-object at +0x20
-        TESIcon_ctor(&static_cast<TESIcon&>(*this));
-        *(void**)this = BGSMenuIcon_vftable;
-        (*(void**)&static_cast<TESIcon&>(*this)) = BGSMenuIcon_vftable_TESIcon;
-        TESForm_InitializeData(this);
-        this->formType = 8;
-    } catch (...) {
-        throw;
-    }
+    // base TESForm init
+    this->TESForm::Construct();
+    // embedded TESIcon sub-object at +0x20
+    TESIcon_ctor(&static_cast<TESIcon&>(*this));
+    *(void**)this = BGSMenuIcon_vftable;
+    (*(void**)&static_cast<TESIcon&>(*this)) = BGSMenuIcon_vftable_TESIcon;
+    TESForm_InitializeData(this);
+    this->formType = 8;
     return this;
 }
 
@@ -57,16 +53,12 @@ BGSMenuIcon* BGSMenuIcon::Construct() {
 // sub_140323150: BGSMenuIcon-style dtor; sets two vptrs, runs member dtor at +0x20, tail-calls base dtor.
 void BGSMenuIcon::Destruct() {
     SKD_FN(140323150);
-    try {
-        (*(void**)this) = BGSMenuIcon_vftable;
-        (*(void**)&static_cast<TESIcon&>(*this)) = BGSMenuIcon_vftable_TESIcon;
-        TESForm_ClearData();
-        // member at +0x20 (TESIcon subobject) is destroyed first
-        ((TESTexture*)&(*(void**)&static_cast<TESIcon&>(*this)))->Destruct();
-        this->TESForm::Destruct();
-    } catch (...) {
-        throw;
-    }
+    (*(void**)this) = BGSMenuIcon_vftable;
+    (*(void**)&static_cast<TESIcon&>(*this)) = BGSMenuIcon_vftable_TESIcon;
+    TESForm_ClearData();
+    // member at +0x20 (TESIcon subobject) is destroyed first
+    ((TESTexture*)&(*(void**)&static_cast<TESIcon&>(*this)))->Destruct();
+    this->TESForm::Destruct();
 }
 
 // sub_1403231b0  name: BGSMenuIcon::Load  // src: COMMONLIB (vtable slot 0x6: bool Load(TESFile* a_mod) override)
@@ -119,17 +111,13 @@ bool BGSMenuIcon::Load(TESFile* mod) {
 // BGSMenuIcon scalar deleting ctor/dtor: set vptrs, teardown subobjects, optionally free (size 0x30).
 BGSMenuIcon* BGSMenuIcon::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140323360);
-    try {
-        ((void**)this)[0] = BGSMenuIcon_vftable;
-        ((void**)this)[4] = BGSMenuIcon_vftable_TESIcon;
-        TESForm_ClearData();
-        ((TESTexture*)((void**)this + 4))->Destruct();
-        this->TESForm::Destruct();
-        // bit 0 set: the deleting variant also frees the 0x30-byte object
-        if (flags & 1)
-            operator_delete_sized(this, 0x30);
-    } catch (...) {
-        throw;
-    }
+    ((void**)this)[0] = BGSMenuIcon_vftable;
+    ((void**)this)[4] = BGSMenuIcon_vftable_TESIcon;
+    TESForm_ClearData();
+    ((TESTexture*)((void**)this + 4))->Destruct();
+    this->TESForm::Destruct();
+    // bit 0 set: the deleting variant also frees the 0x30-byte object
+    if (flags & 1)
+        operator_delete_sized(this, 0x30);
     return this;
 }

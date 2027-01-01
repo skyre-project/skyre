@@ -326,82 +326,78 @@ void CombatBehaviorLand::Enter() {
 long long CombatBehaviorLand::Update() {
     SKD_FN(1408ab630);
     volatile long** slot /* src: GUESS (medium) */ = (volatile long**)this;
-    try {
-        if (*slot) {
-            CombatPath_Update((char*)*slot);
-            volatile long* obj = *slot;  // src: GUESS (medium)
-            int state = *(int*)((char*)*slot + 0x14);  // src: GUESS (medium)
-            if (state == 5) {
-                Opaque_1408ab630_tlsState* tlsState = (Opaque_1408ab630_tlsState*)*(char**)(TlsBase() + 0x6a0);  // src: GUESS (medium)
-                CombatBehaviorThread_SetStatus((char*)tlsState, (char*)1);
-                return ((long long (*)(char*))CombatBehaviorThread_Ascend)((char*)tlsState);
-            }
-            unsigned int stateIdx = state - 1;  // src: GUESS (low)
-            if (stateIdx > 2 && obj) {
-                *slot = 0;
-                long prev = _InterlockedExchangeAdd(obj + 2, -1);  // src: GUESS (low)
-                if (prev == 1)
-                    return ((long long (*)(volatile long*))(*(const NiRefObject_vtbl**)obj)->DeleteThis)(obj);
-                return prev;  // src: GUESS (low)
-            }
-            return stateIdx;  // src: GUESS (low)
+    if (*slot) {
+        CombatPath_Update((char*)*slot);
+        volatile long* obj = *slot;  // src: GUESS (medium)
+        int state = *(int*)((char*)*slot + 0x14);  // src: GUESS (medium)
+        if (state == 5) {
+            Opaque_1408ab630_tlsState* tlsState = (Opaque_1408ab630_tlsState*)*(char**)(TlsBase() + 0x6a0);  // src: GUESS (medium)
+            CombatBehaviorThread_SetStatus((char*)tlsState, (char*)1);
+            return ((long long (*)(char*))CombatBehaviorThread_Ascend)((char*)tlsState);
         }
-
-        Struct_1408ab630_tlsSlot* tlsSlot = (Struct_1408ab630_tlsSlot*)(TlsBase() + 0x6a0);  // src: GUESS (low)
-        Struct_1408ab630_info* info = (Struct_1408ab630_info*)((Struct_1408ab630_unk158*)tlsSlot->currentThread->unk158)->combatController;  // src: GUESS (low)
-        Struct_1408ab630_resolved* resolved = 0;  // src: GUESS (low)
-        Struct_1408ab630_result* result;  // src: GUESS (low)
-        int flag;  // src: GUESS (low)
-        if (info->cacheCount) {
-            result = info->cachedAttacker;
-            flag = 0;
-        } else {
-            flag = info->attackerHandle;
-            result = 0;
+        unsigned int stateIdx = state - 1;  // src: GUESS (low)
+        if (stateIdx > 2 && obj) {
+            *slot = 0;
+            long prev = _InterlockedExchangeAdd(obj + 2, -1);  // src: GUESS (low)
+            if (prev == 1)
+                return ((long long (*)(volatile long*))(*(const NiRefObject_vtbl**)obj)->DeleteThis)(obj);
+            return prev;  // src: GUESS (low)
         }
-        // splitlocal_fix: retail stack record rsp+0x38..0x48 {handleVal +0x0, resultCopy +0x8} as ONE object (were separate locals)
-        alignas(16) unsigned char slf_handleVal[0x8 + 0x10];  // src: GUESS (low)
-        using slf_handleVal_t0 = unsigned int;  // src: GUESS (low)
-        slf_handleVal_t0& handleVal = *reinterpret_cast<slf_handleVal_t0*>(slf_handleVal + 0x8 + 0x0);  // src: GUESS (low)
-        static_assert(sizeof(slf_handleVal_t0) <= 0x8, "splitlocal_fix: handleVal overruns its retail slot");
-        using slf_handleVal_t1 = char*;  // src: GUESS (low)
-        slf_handleVal_t1& resultCopy = *reinterpret_cast<slf_handleVal_t1*>(slf_handleVal + 0x8 + 0x8);  // src: GUESS (low)
-        static_assert(sizeof(slf_handleVal_t1) <= 0x8, "splitlocal_fix: resultCopy overruns its retail slot");
-        handleVal = flag;
-        resultCopy = (char*)result;
-        // splitlocal_fix: retail stack record rsp+0x28..0x38 {outPtr +0x0, outCopy +0x8} as ONE object (were separate locals)
-        alignas(16) unsigned char slf_outPtr[0x8 + 0x10];  // src: GUESS (low)
-        using slf_outPtr_t0 = char*;  // src: GUESS (low)
-        slf_outPtr_t0& outPtr = *reinterpret_cast<slf_outPtr_t0*>(slf_outPtr + 0x8 + 0x0);  // src: GUESS (low)
-        static_assert(sizeof(slf_outPtr_t0) <= 0x8, "splitlocal_fix: outPtr overruns its retail slot");
-        using slf_outPtr_t1 = char*;  // src: GUESS (low)
-        slf_outPtr_t1& outCopy = *reinterpret_cast<slf_outPtr_t1*>(slf_outPtr + 0x8 + 0x8);  // src: GUESS (low)
-        static_assert(sizeof(slf_outPtr_t1) <= 0x8, "splitlocal_fix: outCopy overruns its retail slot");
-        outPtr = 0;
-        if (flag) {
-            BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handleVal, &outPtr);  // BSPointerHandle::get (src: GUESS (low))
-            resolved = (Struct_1408ab630_resolved*)outPtr;
-            result = (Struct_1408ab630_result*)outPtr;
-            outCopy = outPtr;
-        } else {
-            outCopy = (char*)result;
-        }
-        (void)outCopy;
-        (void)resultCopy;
-        if (((result->actorStateFlags) & 0x1c0000) == 0 ||
-            ((result->actorStateFlags) & 0x1c0000) == 0x140000)
-            CombatBehaviorThread_Ascend((char*)tlsSlot->currentThread);  // CombatBehaviorThread::Ascend
-        if (resolved) {
-            long prev = _InterlockedExchangeAdd((volatile long*)&resolved->refCount, -1);  // src: GUESS (low)
-            unsigned int newCount = prev - 1;  // src: GUESS (low)
-            result = (Struct_1408ab630_result*)newCount;
-            if ((newCount & 0x3ff) == 0)
-                return ((long long (*)(char*))(*(const NiRefObject_vtbl**)((char*)&resolved->handleRefObject))->DeleteThis)((char*)&resolved->handleRefObject);
-        }
-        return (long long)result;
-    } catch (...) {
-        throw;
+        return stateIdx;  // src: GUESS (low)
     }
+
+    Struct_1408ab630_tlsSlot* tlsSlot = (Struct_1408ab630_tlsSlot*)(TlsBase() + 0x6a0);  // src: GUESS (low)
+    Struct_1408ab630_info* info = (Struct_1408ab630_info*)((Struct_1408ab630_unk158*)tlsSlot->currentThread->unk158)->combatController;  // src: GUESS (low)
+    Struct_1408ab630_resolved* resolved = 0;  // src: GUESS (low)
+    Struct_1408ab630_result* result;  // src: GUESS (low)
+    int flag;  // src: GUESS (low)
+    if (info->cacheCount) {
+        result = info->cachedAttacker;
+        flag = 0;
+    } else {
+        flag = info->attackerHandle;
+        result = 0;
+    }
+    // splitlocal_fix: retail stack record rsp+0x38..0x48 {handleVal +0x0, resultCopy +0x8} as ONE object (were separate locals)
+    alignas(16) unsigned char slf_handleVal[0x8 + 0x10];  // src: GUESS (low)
+    using slf_handleVal_t0 = unsigned int;  // src: GUESS (low)
+    slf_handleVal_t0& handleVal = *reinterpret_cast<slf_handleVal_t0*>(slf_handleVal + 0x8 + 0x0);  // src: GUESS (low)
+    static_assert(sizeof(slf_handleVal_t0) <= 0x8, "splitlocal_fix: handleVal overruns its retail slot");
+    using slf_handleVal_t1 = char*;  // src: GUESS (low)
+    slf_handleVal_t1& resultCopy = *reinterpret_cast<slf_handleVal_t1*>(slf_handleVal + 0x8 + 0x8);  // src: GUESS (low)
+    static_assert(sizeof(slf_handleVal_t1) <= 0x8, "splitlocal_fix: resultCopy overruns its retail slot");
+    handleVal = flag;
+    resultCopy = (char*)result;
+    // splitlocal_fix: retail stack record rsp+0x28..0x38 {outPtr +0x0, outCopy +0x8} as ONE object (were separate locals)
+    alignas(16) unsigned char slf_outPtr[0x8 + 0x10];  // src: GUESS (low)
+    using slf_outPtr_t0 = char*;  // src: GUESS (low)
+    slf_outPtr_t0& outPtr = *reinterpret_cast<slf_outPtr_t0*>(slf_outPtr + 0x8 + 0x0);  // src: GUESS (low)
+    static_assert(sizeof(slf_outPtr_t0) <= 0x8, "splitlocal_fix: outPtr overruns its retail slot");
+    using slf_outPtr_t1 = char*;  // src: GUESS (low)
+    slf_outPtr_t1& outCopy = *reinterpret_cast<slf_outPtr_t1*>(slf_outPtr + 0x8 + 0x8);  // src: GUESS (low)
+    static_assert(sizeof(slf_outPtr_t1) <= 0x8, "splitlocal_fix: outCopy overruns its retail slot");
+    outPtr = 0;
+    if (flag) {
+        BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handleVal, &outPtr);  // BSPointerHandle::get (src: GUESS (low))
+        resolved = (Struct_1408ab630_resolved*)outPtr;
+        result = (Struct_1408ab630_result*)outPtr;
+        outCopy = outPtr;
+    } else {
+        outCopy = (char*)result;
+    }
+    (void)outCopy;
+    (void)resultCopy;
+    if (((result->actorStateFlags) & 0x1c0000) == 0 ||
+        ((result->actorStateFlags) & 0x1c0000) == 0x140000)
+        CombatBehaviorThread_Ascend((char*)tlsSlot->currentThread);  // CombatBehaviorThread::Ascend
+    if (resolved) {
+        long prev = _InterlockedExchangeAdd((volatile long*)&resolved->refCount, -1);  // src: GUESS (low)
+        unsigned int newCount = prev - 1;  // src: GUESS (low)
+        result = (Struct_1408ab630_result*)newCount;
+        if ((newCount & 0x3ff) == 0)
+            return ((long long (*)(char*))(*(const NiRefObject_vtbl**)((char*)&resolved->handleRefObject))->DeleteThis)((char*)&resolved->handleRefObject);
+    }
+    return (long long)result;
 }
 
 // sub_1408ab7b0  name: CombatBehaviorLand::SaveGame  // src: LE_MAP (?SaveGame@CombatBehaviorLand@@QBEXPAVBGSSaveFormBuffer@@@Z, best candidate within its source file (tools: small pool), confidence: medium: score 9.7, 2.3 above the next one)

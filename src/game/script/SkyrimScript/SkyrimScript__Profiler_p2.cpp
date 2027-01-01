@@ -4,7 +4,7 @@
 #include "record_of.h"
 #include "types/BSScript__Object.h"
 #include "polymorphic_object.h"
-#include "types/Struct_140ff9de0.h"
+#include "types/BSLog.h"
 #include "types/SkyrimScript__Profiler.h"
 #include <windows.h>
 #include <intrin.h>
@@ -399,7 +399,7 @@ void SkyrimScript__Profiler::Clear() {
       do {
         --remaining10;
         if (*slot) {
-          Struct_140ff9de0* item = (Struct_140ff9de0*)RECORD_OF(HashTableSlot, next, slot)->value;  // src: GUESS (medium)
+          BSLog* item = (BSLog*)RECORD_OF(HashTableSlot, next, slot)->value;  // src: GUESS (medium)
           if (item) {
             SkyrimScript_Log_Close(item);
             operator_delete_sized(item, 0x58);
@@ -424,7 +424,7 @@ void SkyrimScript__Profiler::Clear() {
       do {
         --remaining40;
         if (slots40->next) {
-          Struct_140ff9de0* item40 = (Struct_140ff9de0*)slots40->log;  // src: GUESS (medium)
+          BSLog* item40 = (BSLog*)slots40->log;  // src: GUESS (medium)
           if (item40) {
             SkyrimScript_Log_Close(item40);
             operator_delete_sized(item40, 0x58);
@@ -452,7 +452,7 @@ void SkyrimScript__Profiler::Clear() {
       do {
         --remaining70;
         if (*slot70) {
-          Struct_140ff9de0* item70 = (Struct_140ff9de0*)RECORD_OF(HashTableSlot, next, slot70)->value;  // src: GUESS (medium)
+          BSLog* item70 = (BSLog*)RECORD_OF(HashTableSlot, next, slot70)->value;  // src: GUESS (medium)
           if (item70) {
             SkyrimScript_Log_Close(item70);
             operator_delete_sized(item70, 0x58);
@@ -837,7 +837,7 @@ unsigned long SkyrimScript__Profiler::UnregisterStackForProfile(unsigned int key
         bool hasNext = entry->next != nullptr;  // src: GUESS (medium)
         while (hasNext) {
             if (entry->stackId == key) {
-                Struct_140ff9de0* job = (Struct_140ff9de0*)entry->job;  // src: GUESS (medium)
+                BSLog* job = (BSLog*)entry->job;  // src: GUESS (medium)
                 if (job) {
                     // Log elapsed time since start, then mark job DONE.
                     long long elapsed = BSTimer_GetHighPrecisionTime(&self->frameTimer[0], 0) - (long long)self->unkA8;  // src: GUESS (medium)
@@ -1041,7 +1041,7 @@ unsigned long SkyrimScript__Profiler::UnregisterObjectForProfile(unsigned long l
     if (node->next != 0) {
       do {
         if (node->handle == key) {
-          Struct_140ff9de0* value = (Struct_140ff9de0*)node->log;  // src: GUESS (medium) -- stored object
+          BSLog* value = (BSLog*)node->log;  // src: GUESS (medium) -- stored object
           if (value) {
             SkyrimScript_Log_Close(value);
             ((void (*)(void* block, unsigned long long size))operator_delete_sized)(value, 0x58);

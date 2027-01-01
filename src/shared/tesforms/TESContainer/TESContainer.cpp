@@ -199,11 +199,7 @@ void** TESContainer::Destruct() {
     TESContainer* self /* src: GUESS (medium) */ = this;
     // Vptr is set before the base init runs, then replaced with the second vtable.
     ((void**)self)[0] = TESContainer_vftable;
-    try {
-        self->ClearContainerObjects();
-    } catch (...) {
-        throw;
-    }
+    self->ClearContainerObjects();
     ((void**)self)[0] = BaseFormComponent_vftable;
     return (void**)BaseFormComponent_vftable;
 }

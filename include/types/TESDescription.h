@@ -42,7 +42,7 @@ struct TESDescription : public BaseFormComponent {
     clib::BGSLocalizedStringDL descriptionText; // 0C  BGSLocalizedStringDL
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD TESDescription* Construct();             // sub_1401e1200
+    __declspec(noinline) TESDescription* Construct();             // sub_1401e1200
     SKD_METHOD unsigned long long CopyComponent_1401e1260(BaseFormComponent* rhs); // sub_1401e1260
     __declspec(noinline) void LoadDescriptionData(TESFile* other /* src: GUESS (medium) */); // sub_1401e12f0
     SKD_METHOD void GetDescriptionFormatted(Opaque_1401e1530_owner* owner /* src: GUESS (low) */, Opaque_1401e1530_dataA* dataA /* src: GUESS (low) */, Opaque_1401e1530_dataB* dataB /* src: GUESS (low) */, Opaque_1401e1380_form* ctx /* src: GUESS (low) */, int flags /* src: GUESS (low) */); // sub_1401e1530

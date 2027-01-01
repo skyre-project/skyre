@@ -7,7 +7,7 @@
 #include "skd.h"
 
 struct MovementAgentPathFollower {
-    SKD_METHOD char* Construct_14079bf70();             // sub_14079bf70
+    __declspec(noinline) char* Construct_14079bf70();             // sub_14079bf70
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     uint32_t unk00;                          // 00

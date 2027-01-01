@@ -1,6 +1,7 @@
 // QueuedReference: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/QueuedReference.h
 #include "mem_context.h"
+struct BipedAnim;
 #include "types/BSHandleRefObject.h"
 #include "types/TESObjectCELL.h"
 #include "types/TESObject.h"
@@ -8,7 +9,6 @@
 #include "types/NiRefObject.h"
 #include "types/TESModelTextureSwap.h"
 #include "types/Struct_1405466d0.h"
-#include "types/Struct_1401944d0.h"
 #include "types/AttachDistant3DTask.h"
 #include "types/TESObjectREFR.h"
 #include "types/TESModel.h"
@@ -949,9 +949,9 @@ void QueuedReference::QueueAnimationData(long long* owner /* src: GUESS (medium)
     } while (pathIdx < 2);
 
     int* dbHandle = 0;  // src: GUESS (medium)
-    Struct_1401944d0* queuedHandles = (Struct_1401944d0*)((TESObjectREFR*)(*owner))->GetBiped2();  // this = *owner (retail)  // src: GUESS (medium)
+    BipedAnim** queuedHandles = (BipedAnim**)((TESObjectREFR*)(*owner))->GetBiped2();  // this = *owner (retail)  // src: GUESS (medium)
     int* dbRef = 0;  // src: GUESS (medium)
-    int* hkxDb = (int*)queuedHandles->biped;  // src: GUESS (medium)
+    int* hkxDb = (int*)*queuedHandles;  // src: GUESS (medium)
     if (hkxDb != 0) {
         _InterlockedExchangeAdd((long*)hkxDb, 1);
         dbHandle = hkxDb;
@@ -1034,8 +1034,8 @@ void QueuedReference::CreateAnimationGraph(long long* refHolder /* src: GUESS (l
             IAnimationGraphManagerLoadingTask_AttemptForceProcess(buf);
 
             int* keep = 0;  // src: GUESS (medium) DB handle held for the scope
-            Struct_1401944d0* qh = (Struct_1401944d0*)((TESObjectREFR*)(*refHolder))->GetBiped2();  // src: GUESS (low) DB handle wrapper
-            int* db = (int*)qh->biped;  // src: GUESS (low) refcounted DB object
+            BipedAnim** qh = (BipedAnim**)((TESObjectREFR*)(*refHolder))->GetBiped2();  // src: GUESS (low) DB handle wrapper
+            int* db = (int*)*qh;  // src: GUESS (low) refcounted DB object
             if (db != 0) {
                 _InterlockedExchangeAdd((long*)db, 1);
                 BipedAnim_LoadBipedAnimationGraphs(db);

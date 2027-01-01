@@ -3,11 +3,10 @@
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with InventoryMenu.cpp.
 #include "mem_context.h"
 #include "types/GFxMovieView.h"
-#include "types/Struct_14022af40.h"
+#include "types/ExtraDataList.h"
 #include "types/TESBoundObject.h"
 #include "types/UserEvents.h"
 #include "types/InventoryEntryData.h"
-#include "types/Struct_140228200.h"
 #include "types/MenuItemEntry.h"
 #include "types/UIMessage.h"
 #include "types/Inventory3DManager.h"
@@ -400,8 +399,8 @@ unsigned int InventoryMenu::ProcessMessage(UIMessage* msg /* src: GUESS (high) *
                     if (selectedEntry->GetFavoriteExtraList()) {
                         playerChanges->RemoveFavorite((void**)selectedEntry, (char*)favoriteExtra);
                     } else {
-                        Struct_140228200* extraListHolder = (Struct_140228200*)selectedEntry->extraLists;
-                        Struct_14022af40* baseExtraList = (Struct_14022af40*)(extraListHolder ? extraListHolder->extraList : nullptr);
+                        clib::BSSimpleList<ExtraDataList*>* extraListHolder = (clib::BSSimpleList<ExtraDataList*>*)selectedEntry->extraLists;
+                        ExtraDataList* baseExtraList = (ExtraDataList*)(extraListHolder ? extraListHolder->item : nullptr);
                         InventoryChanges_SetFavorite((Owner*)playerChanges, (SrcRecord*)selectedEntry, baseExtraList);
                     }
                     if (selectedEntry->object->formType == 0x29) {

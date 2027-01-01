@@ -7,15 +7,11 @@ extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 
-extern "C" long long sub_14012aa90() {
-    try {
-        if (g_pEntry_3) {
-            BSTArrayHeapAllocator_Deallocate((void**)&g_pEntry_3);
-            g_TESFileContainer_KillAll_BSTArrayBase = 0;
-        }
-        BSTArrayBase_dtor_e0ca0((void*)&g_TESFileContainer_KillAll_BSTArrayBase);
-        return ((long long (*)(void*))BSTArrayHeapAllocator_dtor)((void*)&g_pEntry_3);
-    } catch (...) {
-        throw;
+extern "C" long long sub_14012aa90() throw(...) {
+    if (g_pEntry_3) {
+        BSTArrayHeapAllocator_Deallocate((void**)&g_pEntry_3);
+        g_TESFileContainer_KillAll_BSTArrayBase = 0;
     }
+    BSTArrayBase_dtor_e0ca0((void*)&g_TESFileContainer_KillAll_BSTArrayBase);
+    return ((long long (*)(void*))BSTArrayHeapAllocator_dtor)((void*)&g_pEntry_3);
 }

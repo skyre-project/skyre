@@ -9,22 +9,18 @@ extern "C" void BSReadWriteLock_UnlockForWrite(void* lock) throw(...);  // 140ce
 // sub_1407a2ec0: copy 3 dwords into object (+0x20 and +0x58), clear +0x3c, lock/unlock member at +0x50.
 void MovementHandlerAgentDirectControl::SetMovementDirection(unsigned int* point /* src: GUESS (medium) */) {
     SKD_FN(1407a2ec0);
-    try {
-        clib::BSReadWriteLock* lock = (clib::BSReadWriteLock*)&this->lock[0];  // src: GUESS (high)
-        BSReadWriteLock_LockForWrite(lock);
-        // Point values are copied as raw dwords into float fields.
-        *(uint32_t*)&this->stateMovementDirectionEulerX = point[0];
-        *(uint32_t*)&this->stateMovementDirectionEulerY = point[1];
-        *(uint32_t*)&this->movementDirectionEulerZ = point[2];
-        *(uint32_t*)&this->targetMovementDirectionEuler.x = point[0];
-        *(uint32_t*)&this->targetMovementDirectionEuler.y = point[1];
-        *(uint32_t*)&this->targetMovementDirectionEuler.z = point[2];
-        this->stateMovementDirectionEulerTimeLeft = 0;
-        if (lock)
-            BSReadWriteLock_UnlockForWrite(lock);
-    } catch (...) {
-        throw;
-    }
+    clib::BSReadWriteLock* lock = (clib::BSReadWriteLock*)&this->lock[0];  // src: GUESS (high)
+    BSReadWriteLock_LockForWrite(lock);
+    // Point values are copied as raw dwords into float fields.
+    *(uint32_t*)&this->stateMovementDirectionEulerX = point[0];
+    *(uint32_t*)&this->stateMovementDirectionEulerY = point[1];
+    *(uint32_t*)&this->movementDirectionEulerZ = point[2];
+    *(uint32_t*)&this->targetMovementDirectionEuler.x = point[0];
+    *(uint32_t*)&this->targetMovementDirectionEuler.y = point[1];
+    *(uint32_t*)&this->targetMovementDirectionEuler.z = point[2];
+    this->stateMovementDirectionEulerTimeLeft = 0;
+    if (lock)
+        BSReadWriteLock_UnlockForWrite(lock);
 }
 
 namespace {

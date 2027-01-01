@@ -46,7 +46,7 @@ struct BSParticleShaderEmitter : public NiRefObject {
     SKD_METHOD BSParticleShaderEmitter* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1402a0ba0
     SKD_METHOD void InitParticleData();                 // sub_141534ef0
     SKD_METHOD uint64_t UpdateParticles(float dt /* src: GUESS (low) */); // sub_1415351a0
-    SKD_METHOD void** Destruct();                       // sub_1415355b0
+    __declspec(noinline) void** Destruct();                       // sub_1415355b0
 };
 
 static_assert(sizeof(BSParticleShaderEmitter) == 0xED0, "BSParticleShaderEmitter layout");

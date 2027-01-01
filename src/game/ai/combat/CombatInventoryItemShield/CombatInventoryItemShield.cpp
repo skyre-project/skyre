@@ -1,5 +1,6 @@
 // CombatInventoryItemShield: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatInventoryItemShield.h
+#include "static_name_hash.h"
 #include "types/Actor.h"
 #include "types/NiRefObject.h"
 #include "types/ActorValueOwner.h"
@@ -131,9 +132,6 @@ static_assert(sizeof(Struct_14082fc50_tlsBlock) == 0x2A10, "Struct_14082fc50_tls
 extern "C" int DAT_14325440c;
 extern "C" unsigned DAT_143254408;
 extern "C" unsigned DAT_14369a278;
-extern "C" unsigned int BSCRC32_Hash(const char* s);  // 140854f50
-extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 
 // sub_14082dc20  name: CombatInventoryItemShield::CombatInventoryItemShield  // src: LE_MAP (??0CombatInventoryItemShield@@QAE@PAVTESForm@@MM@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_14082dc20: CombatInventoryItemShield ctor-like init; calls base init, stores float at +0x30, sets vptr, returns this.
@@ -180,17 +178,13 @@ float CombatInventoryItemShield::CalculateScore(void* apCombatController /* name
 // sub_14082dec0: allocate CombatInventoryItemShield (0x38) and copy-construct from a1.
 CombatInventoryItem* CombatInventoryItemShield::Clone() {
     SKD_FN(14082dec0);
-    try {
-        CombatInventoryItemShield* allocated = (CombatInventoryItemShield*)MemoryManager::Instance().Allocate(0x38, 0, 0);  // this: GUESS (medium)
-        if (!allocated)
-            return nullptr;
-        allocated->Construct_14082cc90(this);  // this: GUESS (low)
-        (*(void**)(allocated)) = CombatInventoryItemShield_vftable;
-        allocated->maxRange = this->maxRange;
-        return allocated;  // this: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    CombatInventoryItemShield* allocated = (CombatInventoryItemShield*)MemoryManager::Instance().Allocate(0x38, 0, 0);  // this: GUESS (medium)
+    if (!allocated)
+        return nullptr;
+    allocated->Construct_14082cc90(this);  // this: GUESS (low)
+    (*(void**)(allocated)) = CombatInventoryItemShield_vftable;
+    allocated->maxRange = this->maxRange;
+    return allocated;  // this: GUESS (low)
 }
 
 // sub_14082df60  name: CombatInventoryItemShield::CheckBusy  // src: LE_MAP (by vtable slot, confidence: high: slot 0xe of CombatInventoryItem; 3 of 3 other functions with a known name in this slot have it; the LE vtable of the class too)
@@ -312,18 +306,8 @@ float CombatInventoryItemShield::GetMaxRange() {
 }
 
 // sub_14082fc50  name: CombatInventoryItemShield::GetObjectType  // src: LE_MAP (?GetObjectType@CombatInventoryItemShield@@UBEIXZ, matched by vtable slot 0x2 of CombatInventoryItemShield)
-// Thread-safe lazy init of cached unsigned from "CombatInventoryItemShield" (TLS-guarded static).
 unsigned CombatInventoryItemShield::GetObjectType_14082fc50() {
     SKD_FN(14082fc50);
-    Opaque_14082fc50_tlsBase* tlsBase = (Opaque_14082fc50_tlsBase*)__readgsqword(0x58);  // src: GUESS (medium) (thread environment block TLS array)
-    Struct_14082fc50_tlsBlock* tlsBlock = (Struct_14082fc50_tlsBlock*)((char**)tlsBase)[g_tls_index];  // src: GUESS (medium) (per-thread data block for this module)
-    // Unlocked fast path: the cached value is valid once the stored generation is up to date.
-    if (CombatInventoryItemShield_GetObjectType_2fc50_guard <= tlsBlock->initThreadEpoch)
-        return CombatInventoryItemShield_GetObjectType_2fc50_static_int;
-    crt_Init_thread_header(&CombatInventoryItemShield_GetObjectType_2fc50_guard);
-    if (CombatInventoryItemShield_GetObjectType_2fc50_guard != -1)
-        return CombatInventoryItemShield_GetObjectType_2fc50_static_int;
-    CombatInventoryItemShield_GetObjectType_2fc50_static_int = BSCRC32_Hash("CombatInventoryItemShield");
-    crt_Init_thread_footer(&CombatInventoryItemShield_GetObjectType_2fc50_guard);
-    return CombatInventoryItemShield_GetObjectType_2fc50_static_int;
+    static const unsigned type = BSCRC32_Hash("CombatInventoryItemShield");
+    return type;
 }

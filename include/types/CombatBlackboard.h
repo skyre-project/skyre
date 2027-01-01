@@ -16,9 +16,12 @@ struct CombatBlackboard {
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0x8];
     unsigned char map[0x4];                  // 08  // src: FO4_PDB (confidence: medium) CombatBlackboard::Map (hash map that entries are inserted into while loading)
-    uint32_t unk0C;                          // 0C
-    unsigned char _pad_10[0x18];
-    void* unk28;                             // 28
+    uint32_t mapCapacity;                    // 0C  // src: FO4_PDB (confidence: medium) (part of CombatBlackboard::Map, a BSTHashMap: the bucket mask is this minus one)
+    uint32_t mapFree;                        // 10  // src: FO4_PDB (confidence: medium) (part of Map: capacity minus this is the number of entries)
+    unsigned char _pad_14[0x4];
+    void* mapSentinel;                       // 18  // src: FO4_PDB (confidence: medium) (part of Map: a chain ends with it)
+    unsigned char _pad_20[0x8];
+    void* mapEntries;                        // 28  // src: FO4_PDB (confidence: medium) (part of Map: the entries, found by the hash)
     void* stackBuffer;                       // 30  // src: FO4_PDB (confidence: high) CombatBlackboard::Stack.pBuffer (buffer that loaded values are written into and that grows)
     uint32_t stackBufferSize;                // 38  // src: FO4_PDB (confidence: high) CombatBlackboard::Stack.uiBufferSize (compared with the new used size before the buffer is grown)
     uint32_t stackSize;                      // 3C  // src: FO4_PDB (confidence: high) CombatBlackboard::Stack.uiSize (used bytes, raised by each value's size rounded to four)

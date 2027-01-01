@@ -15,18 +15,14 @@ static_assert(sizeof(Struct_14071c1d0_rec) == 0x18, "Struct_14071c1d0_rec layout
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(void* rec);  // 140ce2900
 
-extern "C" void sub_14071c1d0(Struct_14071c1d0_rec* rec /* src: GUESS (medium) */) {
-    try {
-        // target is the inline slot at +8 unless the flag at +0 is non-negative, then the pointer stored there
-        char* target = (char*)&rec->entries;  // src: GUESS (low)
-        if (rec->capacity >= 0)
-            target = (char*)rec->entries;
-        if (target) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(rec);
-            rec->count = 0;
-        }
-        BSTArrayBase_dtor_e0ca0(&rec->count);
-    } catch (...) {
-        throw;
+extern "C" void sub_14071c1d0(Struct_14071c1d0_rec* rec /* src: GUESS (medium) */) throw(...) {
+    // target is the inline slot at +8 unless the flag at +0 is non-negative, then the pointer stored there
+    char* target = (char*)&rec->entries;  // src: GUESS (low)
+    if (rec->capacity >= 0)
+        target = (char*)rec->entries;
+    if (target) {
+        BSTSmallArrayHeapAllocatorCore_Deallocate(rec);
+        rec->count = 0;
     }
+    BSTArrayBase_dtor_e0ca0(&rec->count);
 }

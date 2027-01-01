@@ -14,25 +14,21 @@ extern "C" void bnet_JsonValue_FreeCallback(char* a);  // 1414261c0
 extern "C" void* (*DAT_143356368)(unsigned int);
 
 // Allocates a 16-byte {a,b} record copied from **source (or zeroed) and fills out = {rec, sub_1414261c0}.
-extern "C" void** sub_141429d70(void*** source /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */) {
-    try {
-        void** v;
-        if (*source) {
-            Struct_141429d70_obj* obj = (Struct_141429d70_obj*)**source;
-            unsigned long long b = obj->unk08;
-            unsigned long long c = obj->unk10;
-            v = (void**)g_bnet_ModDetails_dtor_pItem(0x10);
-            *(unsigned long long*)v = b;
-            *((unsigned long long*)v + 1) = c;
-        } else {
-            v = (void**)g_bnet_ModDetails_dtor_pItem(0x10);
-            v[0] = 0;
-            v[1] = 0;
-        }
-        out[0] = v;
-        out[1] = (void*)&bnet_JsonValue_FreeCallback;
-        return out;
-    } catch (...) {
-        throw;
+extern "C" void** sub_141429d70(void*** source /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */) throw(...) {
+    void** v;
+    if (*source) {
+        Struct_141429d70_obj* obj = (Struct_141429d70_obj*)**source;
+        unsigned long long b = obj->unk08;
+        unsigned long long c = obj->unk10;
+        v = (void**)g_bnet_ModDetails_dtor_pItem(0x10);
+        *(unsigned long long*)v = b;
+        *((unsigned long long*)v + 1) = c;
+    } else {
+        v = (void**)g_bnet_ModDetails_dtor_pItem(0x10);
+        v[0] = 0;
+        v[1] = 0;
     }
+    out[0] = v;
+    out[1] = (void*)&bnet_JsonValue_FreeCallback;
+    return out;
 }

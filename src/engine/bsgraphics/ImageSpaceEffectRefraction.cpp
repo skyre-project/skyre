@@ -1,9 +1,9 @@
 // ImageSpaceEffectRefraction: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ImageSpaceEffectRefraction.h
 #include "mem_context.h"
+struct ImageSpaceEffectParam;
 #include "polymorphic_object.h"
 #include "types/ImageSpaceEffectParam.h"
-#include "types/Struct_14153d860.h"
 #include "types/MemoryManager.h"
 #include "types/ImageSpaceShaderParam.h"
 #include "types/ImageSpaceEffect.h"
@@ -98,19 +98,19 @@ void ImageSpaceEffectRefraction::Destruct() {
     SKD_FN(141565500);
     try {
         *(void**)this = ImageSpaceEffectRefraction_vftable;
-        Struct_14153d860* slotPtr = (Struct_14153d860*)this->effectParams.data;  // src: GUESS (medium)
-        void* obj = slotPtr->unk00;  // src: GUESS (medium)
+        ImageSpaceEffectParam** slotPtr = (ImageSpaceEffectParam**)this->effectParams.data;  // src: GUESS (medium)
+        void* obj = slotPtr[0];  // src: GUESS (medium)
         if (obj) {
             ((PolymorphicObject*)obj)->DeletingDtor(1);
             if (this->effectParams.freeIdx) {
-                Struct_14153d860* slotPtr2 = (Struct_14153d860*)this->effectParams.data;  // src: GUESS (low)
-                if (slotPtr2->unk00)
+                ImageSpaceEffectParam** slotPtr2 = (ImageSpaceEffectParam**)this->effectParams.data;  // src: GUESS (low)
+                if (slotPtr2[0])
                     this->effectParams.size += 0xFFFF;
             } else {
                 this->effectParams.freeIdx = 1;
             }
-            Struct_14153d860* slotPtr3 = (Struct_14153d860*)this->effectParams.data;  // src: GUESS (low)
-            slotPtr3->unk00 = 0;
+            ImageSpaceEffectParam** slotPtr3 = (ImageSpaceEffectParam**)this->effectParams.data;  // src: GUESS (low)
+            slotPtr3[0] = 0;
         }
         // +0x90 is a RefHandle: release it if it is bound, then release its ref-counted slot.
         if (sub_1415550a0((char*)&this->refractionNormalBuffer))
@@ -187,15 +187,15 @@ long long ImageSpaceEffectRefraction::Setup(char* a2__p /* src: GUESS (medium) *
                 target->pixelConstantGroupSize = altCount;
             }
         }
-        Struct_14153d860* paramSlot = (Struct_14153d860*)this->effectParams.data;  // src: GUESS (medium)
+        ImageSpaceEffectParam** paramSlot = (ImageSpaceEffectParam**)this->effectParams.data;  // src: GUESS (medium)
         if (this->effectParams.freeIdx) {
-            if (!paramSlot->unk00)
+            if (!paramSlot[0])
                 ++this->effectParams.size;
         } else {
             this->effectParams.freeIdx = 1;
             ++this->effectParams.size;
         }
-        paramSlot->unk00 = target;
+        paramSlot[0] = target;
         this->SetEffectInputs(0, 1, 2, 1, 0);
         char* ownerSub = (char*)&ownerBase->unk90;  // src: GUESS (low)
         if (!ownerBase)
@@ -249,19 +249,19 @@ char ImageSpaceEffectRefraction::UpdateParams() {
 ImageSpaceEffectRefraction* ImageSpaceEffectRefraction::DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */) {
     SKD_FN(141565a70);
     *(char**)this = ImageSpaceEffectRefraction_vftable;
-    Struct_14153d860* paramSlot = (Struct_14153d860*)this->effectParams.data;  // src: GUESS (medium)
-    char* param = (char*)paramSlot->unk00;  // src: GUESS (medium)
+    ImageSpaceEffectParam** paramSlot = (ImageSpaceEffectParam**)this->effectParams.data;  // src: GUESS (medium)
+    char* param = (char*)paramSlot[0];  // src: GUESS (medium)
     if (param) {
         // slot 0 of the param's vtable is the deleting dtor; arg 1 = free memory
         ((PolymorphicObject*)param)->DeletingDtor(1);
-        paramSlot = (Struct_14153d860*)this->effectParams.data;
+        paramSlot = (ImageSpaceEffectParam**)this->effectParams.data;
         if (this->effectParams.freeIdx) {
-            if (paramSlot->unk00)
+            if (paramSlot[0])
                 --this->effectParams.size;
         } else {
             this->effectParams.freeIdx = 1;
         }
-        paramSlot->unk00 = 0;
+        paramSlot[0] = 0;
     }
     if (sub_1415550a0((char*)&this->refractionNormalBuffer))  // src: GUESS (low)
         ImageSpaceTexture_ClearTexture((char*)&this->refractionNormalBuffer);  // src: GUESS (low)

@@ -22,15 +22,6 @@ static_assert(sizeof(Struct_140c8e460_tbl) == 0x6B8, "Struct_140c8e460_tbl layou
 }
 
 namespace {
-// Struct_140c8e460_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140c8e460_this {
-    unsigned char _pad_0[0x28];
-    unsigned char inlineStore[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c8e460_this) == 0x30, "Struct_140c8e460_this layout");
-}
-
-namespace {
 // Struct_140c8e460_a4: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c8e460_a4 {
     unsigned char _pad_0[0x28];
@@ -90,7 +81,7 @@ char* hkpShapeCollectionAgent::ctor(void** bodyInfo /* src: GUESS (medium) */, c
     *(unsigned int*)&this->memSizeAndFlags = 0x1FFFF;
     *(void**)this = hkpShapeCollectionAgent_vftable;
     this->agents.size = 0;
-    *(char**)&this->agents = (char*)((Struct_140c8e460_this*)this)->inlineStore;
+    *(char**)&this->agents = (char*)this->agents.storage;
     this->agents.capacityAndFlags = 0x80000004;
 
     ChildKey k;

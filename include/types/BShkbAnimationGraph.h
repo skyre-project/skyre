@@ -130,7 +130,7 @@ struct BShkbAnimationGraph : public BSIRagdollDriver, public BSIntrusiveRefCount
     SKD_METHOD char FindVariableValue(unsigned long long* key /* src: GUESS (medium) */, void* outRecord /* src: GUESS (medium) */, void* a4 /* src: GUESS (low) */); // sub_140bd55e0
     SKD_METHOD char LookupAndStoreValue(unsigned long long* key /* src: GUESS (high) */, void* value /* src: GUESS (high) */); // sub_140bd6920
     SKD_METHOD char SetVariableInt(unsigned long long* key /* src: GUESS (medium) */, int* valuePtr /* src: GUESS (medium) */, void* extraArg /* src: GUESS (low) */); // sub_140bd69e0
-    SKD_METHOD BShkbAnimationGraph* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_140bd9970
+    __declspec(noinline) BShkbAnimationGraph* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_140bd9970
     SKD_METHOD bool SetVectorVariable(AnimationGraphVariableKey* key /* src: GUESS (low) */, const float* value /* src: GUESS (medium) */);   // sub_140bd3290
     SKD_METHOD unsigned char SetHavokQuaternion(void* context /* src: GUESS (low) */, float* quat /* src: GUESS (medium) */);    // sub_140bd32e0
     SKD_METHOD long long GetVariableNiPoint3Swizzled(void* input /* src: GUESS (low) */, float* out /* src: GUESS (medium) */); // sub_140bd35a0

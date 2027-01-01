@@ -2,7 +2,7 @@
 // sub_1402d2660: processes a cell/reference entry, queuing or updating it and applying sun/directional light transform
 #include "types/BGSSaveLoadGame.h"
 #include "types/TESForm.h"
-#include "types/Struct_1402da3d0.h"
+#include "types/_nested.h"
 #include "types/NiRefObject.h"
 #include "types/TESObjectREFR.h"
 #include <stdint.h>
@@ -194,7 +194,7 @@ extern "C" int sub_1402d2660(Struct_1402d2660_ctx* ctx /* src: GUESS (low) */, S
         TESObjectREFR* refObj = (TESObjectREFR*)(held.p);  // src: GUESS (medium) (same reference typed)
         if ((void*)refObj->data.objectReference == pCellWaterCurrentMarker) {
             Mat3x3 tmp;
-            Mat3x3* xform = (Mat3x3*)refObj->GetOrientation((Struct_1402da3d0*)&tmp);  // src: GUESS (medium) (node transform)
+            Mat3x3* xform = (Mat3x3*)refObj->GetOrientation((clib::NiMatrix3*)&tmp);  // src: GUESS (medium) (node transform)
             tmp = *xform;
 
             float localX = NiPoint3_UNIT_Y;

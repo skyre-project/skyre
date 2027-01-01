@@ -16,17 +16,13 @@ static_assert(sizeof(Struct_1410a1fc0_a1) == 0x20, "Struct_1410a1fc0_a1 layout")
 extern "C" char DAT_1420bce08[];
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void* sub_1410a1fc0(Struct_1410a1fc0_a1* arrObj /* src: GUESS (medium) */) {
+extern "C" void* sub_1410a1fc0(Struct_1410a1fc0_a1* arrObj /* src: GUESS (medium) */) throw(...) {
     void* result;
     arrObj->count = 0;
     int capFlags = arrObj->capFlags;
-    try {
-        if (capFlags >= 0) {
-            unsigned int n = (unsigned int)(capFlags & 0x3fffffff) * 4u;
-            result = ((void* (*)(hkMemoryAllocator*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, arrObj->entries, n);
-        }
-    } catch (...) {
-        throw;
+    if (capFlags >= 0) {
+        unsigned int n = (unsigned int)(capFlags & 0x3fffffff) * 4u;
+        result = ((void* (*)(hkMemoryAllocator*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, arrObj->entries, n);
     }
     arrObj->entries = 0;
     arrObj->capFlags = 0x80000000u;

@@ -27,30 +27,26 @@ struct ScrapArray;
 extern "C" void BSTArrayBase_dtor_e0ca0(void*);  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
 
-extern "C" void* sub_1406ba5a0(Struct_1406ba5a0_arr* arr /* src: GUESS (medium) */) {
-    try {
-        char** entries = (char**)arr->entries;  // src: GUESS (medium) array of element pointers at +0x8
-        unsigned* countPtr = (unsigned*)&arr->count;  // src: GUESS (medium) element count at +0x18
-        if (entries) {
-            if (*countPtr) {
-                unsigned remaining = *countPtr;  // src: GUESS (high) loop counter
-                do {
-                    Struct_1406ba5a0_entry* entry = (Struct_1406ba5a0_entry*)*entries;  // src: GUESS (medium)
-                    if (entry) {
-                        NiRefObject* refObj = (NiRefObject*)&entry->handleRefObject;  // src: GUESS (medium) refcounted object embedded at +0x20
-                        // drop a reference; the last release (low 10 bits wrap to zero) calls the object's vtbl slot 1
-                        if (((_InterlockedExchangeAdd((volatile long*)&entry->refCount, -1) - 1) & 0x3ff) == 0)
-                            refObj->DeleteThis();
-                    }
-                    entries += 1;
-                    --remaining;
-                } while (remaining);
-            }
-            BSScrapArrayAllocator_Deallocate(arr);
-            *countPtr = 0;
+extern "C" void* sub_1406ba5a0(Struct_1406ba5a0_arr* arr /* src: GUESS (medium) */) throw(...) {
+    char** entries = (char**)arr->entries;  // src: GUESS (medium) array of element pointers at +0x8
+    unsigned* countPtr = (unsigned*)&arr->count;  // src: GUESS (medium) element count at +0x18
+    if (entries) {
+        if (*countPtr) {
+            unsigned remaining = *countPtr;  // src: GUESS (high) loop counter
+            do {
+                Struct_1406ba5a0_entry* entry = (Struct_1406ba5a0_entry*)*entries;  // src: GUESS (medium)
+                if (entry) {
+                    NiRefObject* refObj = (NiRefObject*)&entry->handleRefObject;  // src: GUESS (medium) refcounted object embedded at +0x20
+                    // drop a reference; the last release (low 10 bits wrap to zero) calls the object's vtbl slot 1
+                    if (((_InterlockedExchangeAdd((volatile long*)&entry->refCount, -1) - 1) & 0x3ff) == 0)
+                        refObj->DeleteThis();
+                }
+                entries += 1;
+                --remaining;
+            } while (remaining);
         }
-        return reinterpret_cast<void* (*)(void*)>(BSTArrayBase_dtor_e0ca0)(countPtr);
-    } catch (...) {
-        throw;
+        BSScrapArrayAllocator_Deallocate(arr);
+        *countPtr = 0;
     }
+    return reinterpret_cast<void* (*)(void*)>(BSTArrayBase_dtor_e0ca0)(countPtr);
 }

@@ -1,19 +1,9 @@
 // name: FixedString_conditional_Init  // src: EXE (constructs the BSFixedString at 14325a2a8 from "conditional")
-// sub_1400c92d0 -- static-initializer thunk: construct the global at 0x14325a2a8 from the literal "conditional"
-// via the shared init helper, then register its atexit destructor.
-// Retail homes the EH -2 state here (no dtor-bearing local), so the body is wrapped in a
-// rethrow-only try block (small leaf thunk) and compiled -EHs.
-#include <stdlib.h>
+#include "static_object.h"
 
-extern "C" void BSFixedString_ctor_b0f90(void* obj, const void* desc);  // 140eb0f90
-extern "C" void dtor_1417afb30(void);
 extern "C" char DAT_14325a2a8[];
+extern "C" void sub_1417afb30();
 
-extern "C" void sub_1400c92d0(void) {
-  try {
-    BSFixedString_ctor_b0f90(DAT_14325a2a8, "conditional");
-  } catch (...) {
-    throw;
-  }
-  atexit((void (*)(void))dtor_1417afb30);
+extern "C" void sub_1400c92d0() {
+    static_object::StringNoexcept(DAT_14325a2a8, "conditional", sub_1417afb30);
 }

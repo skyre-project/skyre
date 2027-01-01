@@ -1,7 +1,7 @@
 // name: PlayerCharacter::DropObject  // src: COMMONLIB (vtable slot 0xcb: virtual ObjectRefHandle DropObject(const TESBoundObject* a_object, ExtraDataList* a_extraList, std::int32_t a_count, const NiPoint3* a_dropLoc = 0, const NiPoint3* a_rotate = 0))
 // sub_140746e00: Actor drop / spawn object in world handler
 #include "types/TESObject.h"
-#include "types/Struct_14021f3b0.h"
+struct BipedAnim;
 #include "types/TESBoundObject.h"
 #include "types/NiPoint3.h"
 #include "types/MemoryManager.h"
@@ -149,7 +149,7 @@ extern "C" unsigned int* sub_140746e00(PlayerCharacter* player /* src: GUESS (hi
                 unsigned int remainingCount = InventoryEntryData_GetCountDelta((char*)handEntry) - count;
                 InventoryEntryData* handEntryCopy = AIProcess_GetBothHands(player->currentProcess);
                 InventoryEntryData_SetCountDelta((char*)handEntryCopy, remainingCount);
-                Struct_14021f3b0* quiverRoot = (Struct_14021f3b0*)player->GetBiped1(0);
+                BipedAnim** quiverRoot = (BipedAnim**)player->GetBiped1(0);
                 Actor_AdjustArrowsInQuiver(player, (char**)quiverRoot, nullptr);
             }
 

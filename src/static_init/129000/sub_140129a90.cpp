@@ -29,63 +29,58 @@ extern "C" void   operator_delete_sized(void*, unsigned long long);  // 1415a743
 // key comparison: a < b
 static inline bool less(unsigned long long a, unsigned long long b) { return a < b; }
 
-extern "C" IterBool* sub_140129a90(Tree* t, IterBool* out, Opaque_140129a90_unusedArg*, u64* key, Node* nn)
-{
-    try {
-        Node* head = t->head;
-        Node* y = head;
-        Node* x = head->parent;
-        bool addleft = true;
-        while (x->isnil == 0) {
-            y = x;
-            addleft = less(*key, y->key);
-            x = addleft ? y->left : y->right;
-        }
-        Node* where = y;
-        if (addleft) {
-            if (y == t->head->left) {
-                Node* tmp;
-                Node* r = *std_Tree_insert_and_rebalance(t, &tmp, 1, y, 0, nn);
-                out->it = r;
-                out->ok = 1;
-                return out;
-            }
-            // --where
-            if (y->isnil == 0) {
-                Node* l = y->left;
-                if (l->isnil == 0) {
-                    where = l;
-                    Node* r = l->right;
-                    while (r->isnil == 0) {
-                        where = r;
-                        r = r->right;
-                    }
-                } else {
-                    Node* p = y->parent;
-                    Node* c = y;
-                    while (p->isnil == 0 && c == p->left) {
-                        c = p;
-                        p = p->parent;
-                    }
-                    if (c->isnil == 0) where = p;
-                    else where = c;
-                }
-            } else {
-                where = y->right;
-            }
-        }
-        if (less(where->key, *key)) {
+extern "C" IterBool* sub_140129a90(Tree* t, IterBool* out, Opaque_140129a90_unusedArg*, u64* key, Node* nn) throw(...) {
+    Node* head = t->head;
+    Node* y = head;
+    Node* x = head->parent;
+    bool addleft = true;
+    while (x->isnil == 0) {
+        y = x;
+        addleft = less(*key, y->key);
+        x = addleft ? y->left : y->right;
+    }
+    Node* where = y;
+    if (addleft) {
+        if (y == t->head->left) {
             Node* tmp;
-            Node* r = *std_Tree_insert_and_rebalance(t, &tmp, addleft, y, 0, nn);
+            Node* r = *std_Tree_insert_and_rebalance(t, &tmp, 1, y, 0, nn);
             out->it = r;
             out->ok = 1;
             return out;
         }
-        operator_delete_sized(nn, 0x30);
-        out->it = where;
-        out->ok = 0;
-        return out;
-    } catch (...) {
-        throw;
+        // --where
+        if (y->isnil == 0) {
+            Node* l = y->left;
+            if (l->isnil == 0) {
+                where = l;
+                Node* r = l->right;
+                while (r->isnil == 0) {
+                    where = r;
+                    r = r->right;
+                }
+            } else {
+                Node* p = y->parent;
+                Node* c = y;
+                while (p->isnil == 0 && c == p->left) {
+                    c = p;
+                    p = p->parent;
+                }
+                if (c->isnil == 0) where = p;
+                else where = c;
+            }
+        } else {
+            where = y->right;
+        }
     }
+    if (less(where->key, *key)) {
+        Node* tmp;
+        Node* r = *std_Tree_insert_and_rebalance(t, &tmp, addleft, y, 0, nn);
+        out->it = r;
+        out->ok = 1;
+        return out;
+    }
+    operator_delete_sized(nn, 0x30);
+    out->it = where;
+    out->ok = 0;
+    return out;
 }

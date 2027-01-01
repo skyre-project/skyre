@@ -1,5 +1,6 @@
 // MovementAgentPathFollowerFlight: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MovementAgentPathFollowerFlight.h
+#include "static_fixed_name.h"
 #include "polymorphic_object.h"
 #include "types/PathingRequestFlyHover.h"
 #include "types/Struct_1411d8d80.h"
@@ -426,10 +427,6 @@ struct EventObj : RefObj {
 };
 
 }
-extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb0f90
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 extern "C" void dtor_1417b74e0(void);
 extern "C" int DAT_143351068;
 extern "C" char DAT_143351060[];
@@ -553,15 +550,11 @@ unsigned int MovementAgentPathFollowerFlight::IsPathing() {
     MovementAgentPathFollowerFlight* outer = reinterpret_cast<MovementAgentPathFollowerFlight*>(reinterpret_cast<char*>(this) - 0x28);
     MovementAgentPathFollowerFlight* a1 = this;
     unsigned* l = (unsigned*)&outer->lock[0];
-    try {
-        BSReadWriteLock_LockForRead(l);
-        bool r = outer->followState == 1;
-        if (l)
-            BSReadWriteLock_UnlockForRead(l);
-        return (unsigned int)(bool)(r);
-    } catch (...) {
-        throw;
-    }
+    BSReadWriteLock_LockForRead(l);
+    bool r = outer->followState == 1;
+    if (l)
+        BSReadWriteLock_UnlockForRead(l);
+    return (unsigned int)(bool)(r);
 }
 
 // sub_141228580  name: MovementAgentPathFollowerFlight::IsMoving  // src: LE_MAP (by vtable slot, confidence: high: slot 0x4 of IMovementQueryPathFollowing; the LE vtable of the class has the same number of slots and this function there; 2 of 2 other sourced functions in this slot have the name)
@@ -1006,24 +999,11 @@ void MovementAgentPathFollowerFlight::ProcessFollowingVirtualPath(float* deltaTi
 }
 
 // sub_141227ff0  name: MovementAgentPathFollowerFlight::GetName  // src: GUESS (confidence: medium) (thread-safe static init of a BSFixedString holding "Path Follower Flight", returned by reference)
-// sub_141227ff0: thread-safe static init of "Path Follower Flight" singleton with TLS fast path and atexit dtor
 // static
 char** MovementAgentPathFollowerFlight::GetName() {
     SKD_FN(141227ff0);
-    // fast path: guard already past init for this thread's TLS slot
-    if (MovementAgentPathFollowerFlight_GetName_guard <= *(int*)(*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x2A08))
-        return (char**)MovementAgentPathFollowerFlight_GetName_static_data;
-    crt_Init_thread_header(&MovementAgentPathFollowerFlight_GetName_guard);
-    if (MovementAgentPathFollowerFlight_GetName_guard != -1)
-        return (char**)MovementAgentPathFollowerFlight_GetName_static_data;
-    try {
-        BSFixedString_ctor_b0f90(MovementAgentPathFollowerFlight_GetName_static_data, "Path Follower Flight");
-        try { crt_atexit(dtor_1417b74e0); } catch (...) { throw; }
-        crt_Init_thread_footer(&MovementAgentPathFollowerFlight_GetName_guard);
-    } catch (...) {
-        throw;
-    }
-    return (char**)MovementAgentPathFollowerFlight_GetName_static_data;
+    static StaticFixedName name("Path Follower Flight");
+    return (char**)&name;
 }
 
 // sub_1415741d0  name: MovementAgentPathFollowerFlight::MovementAgentPathFollowerFlight  // src: GUESS (confidence: medium) (Constructor returning self, initializing two sub-objects at +0x0 and +0x18; folder class owns it)

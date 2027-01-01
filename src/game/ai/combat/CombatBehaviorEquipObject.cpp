@@ -11,8 +11,6 @@
 #include <stdint.h>
 #include <intrin.h>
 #include "types/Struct_1408d3930.h"
-#include "types/Struct_140882010.h"
-#include "types/Struct_140877130.h"
 #include "types/TESRace.h"
 #include "types/NiRefObject.h"
 #include "types/Actor.h"
@@ -28,6 +26,7 @@
 #include "global_names.h"  // global names
 #include "types/CombatBehaviorTreeNodeObject.h"
 #include "types/MemoryManager.h"
+#include "new_object.h"
 
 namespace {
 // Struct_14088cff0_unk20: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -137,7 +136,6 @@ struct Node {
 }
 struct CombatBehaviorTreeNode;
 struct MemoryManager;
-extern "C" CombatBehaviorTreeNode* CombatBehaviorTreeNode_ctor(CombatBehaviorTreeNode* a);  // 1408752f0
 extern "C" char DAT_141958cb8[];
 
 // sub_14088cff0  name: CombatBehaviorEquipObject::Enter  // src: FO4_PDB (?Enter@CombatBehaviorEquipObject@@QEAAXXZ, matched within its source file (tools: small pool), confidence: high: second source: the LE pair found the same way)
@@ -246,28 +244,25 @@ void CombatBehaviorEquipObject::Enter() {
     }
 }
 
+MADE_BY(CombatBehaviorTreeNode_Base, 0x28, 1408752f0);
+namespace made {
+namespace {
+// zeroed before its constructor runs
+struct CombatBehaviorTreeNode : CombatBehaviorTreeNode_Base {};
+}
+}  // namespace made
+namespace made {
+namespace {
+struct CombatBehaviorTreeNodeObject_CombatBehaviorEquipObject : CombatBehaviorTreeNode {
+    __forceinline CombatBehaviorTreeNodeObject_CombatBehaviorEquipObject() : CombatBehaviorTreeNode() { vtable = CombatBehaviorTreeNodeObject_CombatBehaviorEquipObject_vftable; }
+};
+}
+}  // namespace made
+
 // sub_14087be90  name: CombatBehaviorEquipObject::Create  // src: GUESS (confidence: medium) (allocates 0x28-byte object via memory manager, zeroes fields, runs base ctor, installs vtable, retur)
 // sub_14087be90: lazily allocate 0x28-byte CombatBehaviorEquipObject, zero it, run ctor, set vtable; returns obj or null.
 // static
 CombatBehaviorTreeNodeObject* CombatBehaviorEquipObject::Create() {
     SKD_FN(14087be90);
-    try {
-        // one-time init of the memory manager guard (state 2 = ready)
-        CombatBehaviorTreeNodeObject* obj = (CombatBehaviorTreeNodeObject*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium)
-        if (!obj)
-            return nullptr;
-        // zero the object's pointer fields before construction
-        (*(void**)obj) = 0;
-        obj->name.data = 0;
-        obj->parent = 0;
-        obj->children = 0;
-        *(void**)&obj->childCount = 0;
-        // base ctor (CombatBehaviorTreeNode::Ctor)
-        CombatBehaviorTreeNode_ctor(obj);  // src: GUESS (low)
-        // install the vtable
-        *(char**)obj = CombatBehaviorTreeNodeObject_CombatBehaviorEquipObject_vftable;
-        return obj;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    return (CombatBehaviorTreeNodeObject*)new made::CombatBehaviorTreeNodeObject_CombatBehaviorEquipObject;
 }

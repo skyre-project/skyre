@@ -884,15 +884,11 @@ long long TESObjectLIGH::GetEquipSlot_140275290() {
     SKD_FN(140275290);
     s64 result;
     if (Papyrus_ObjectReference_Say_guard > *(int*)((char*)((void**)__readgsqword(0x58))[g_tls_index] + 0x2a08)) {
-        try {
-            crt_Init_thread_header(&Papyrus_ObjectReference_Say_guard);
-            if (Papyrus_ObjectReference_Say_guard == -1) {
-                BGSDefaultObjectManager_ctor((void**)g_BGSDefaultObjectManager);
-                crt_atexit(dtor_14173c080);
-                crt_Init_thread_footer(&Papyrus_ObjectReference_Say_guard);
-            }
-        } catch (...) {
-            throw;
+        crt_Init_thread_header(&Papyrus_ObjectReference_Say_guard);
+        if (Papyrus_ObjectReference_Say_guard == -1) {
+            BGSDefaultObjectManager_ctor((void**)g_BGSDefaultObjectManager);
+            crt_atexit(dtor_14173c080);
+            crt_Init_thread_footer(&Papyrus_ObjectReference_Say_guard);
         }
     }
     result = 0;

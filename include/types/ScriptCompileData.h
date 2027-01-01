@@ -13,7 +13,9 @@ struct ScriptCompileData {
     SKD_METHOD void* GetReferencedObject_140347680(unsigned int index); // sub_140347680
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    unsigned char _pad_0[0x60];
+    unsigned char _pad_0[0x40];
+    unsigned int refObjectCount;              // 40  src: GUESS (medium)
+    unsigned char _pad_44[0x1C];
     unsigned char listRefObjects[0x8];       // 60  // src: FO4_PDB (confidence: medium) (ScriptCompileData::listRefObjects)
 };
 static_assert(offsetof(ScriptCompileData, listRefObjects) == 0x60, "ScriptCompileData layout");

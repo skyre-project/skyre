@@ -2,7 +2,6 @@
 // Layout: types/ActorPackage.h
 #include "types/ActorPackage.h"
 #include "polymorphic_object.h"
-#include "types/Struct_1406e01d0.h"
 #include "types/PlayerCharacter.h"
 #include "types/GuardActorPackageData.h"
 #include <windows.h>
@@ -61,7 +60,7 @@ struct SpinGuard {
 // sub_1406e0300 -- reset a held-resource slot under its own lock
 void ActorPackage::NullOut() {
     SKD_FN(1406e0300);
-    Struct_1406e01d0* self = (Struct_1406e01d0*)this;
+    ActorPackage* self = (ActorPackage*)this;
     SpinGuard g((volatile unsigned long*)self);
     Struct_1406e0300_held* held = (Struct_1406e0300_held*)self->package;  // src: GUESS (medium) refcounted object at +8
     if (held != 0) {

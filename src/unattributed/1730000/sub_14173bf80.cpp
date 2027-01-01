@@ -22,27 +22,23 @@ extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 
-extern "C" void sub_14173bf80() {
-    try {
-        if (g_MarketplaceEventHandler_RegisterHandlers_BSTArrayHeapAllocator) {
-            u64 remaining = g_MemoryManager_ShutdownGlobalRegistry_BSTArrayBase;  // src: GUESS (medium) entry count
-            if (remaining) {
-                // Each table entry is 0x10 bytes; the handler pointer sits at offset 8.
-                char* entry = (char*)((Struct_14173bf80_DAT_14369ae50*)g_MarketplaceEventHandler_RegisterHandlers_BSTArrayHeapAllocator)->handler;  // src: GUESS (medium) current table entry
-                do {
-                    Opaque_14173bf80_handler* handler = (Opaque_14173bf80_handler*)*(void**)entry;  // src: GUESS (medium) handler object
-                    if (handler)
-                        SharedPtrControlBlock_Decref(handler);
-                    entry += 0x10;
-                    remaining--;
-                } while (remaining);
-            }
-            BSTArrayHeapAllocator_Deallocate(&g_MarketplaceEventHandler_RegisterHandlers_BSTArrayHeapAllocator);
-            g_MemoryManager_ShutdownGlobalRegistry_BSTArrayBase = 0;
-            BSTArrayBase_dtor_e0ca0(&g_MemoryManager_ShutdownGlobalRegistry_BSTArrayBase);
+extern "C" void sub_14173bf80() throw(...) {
+    if (g_MarketplaceEventHandler_RegisterHandlers_BSTArrayHeapAllocator) {
+        u64 remaining = g_MemoryManager_ShutdownGlobalRegistry_BSTArrayBase;  // src: GUESS (medium) entry count
+        if (remaining) {
+            // Each table entry is 0x10 bytes; the handler pointer sits at offset 8.
+            char* entry = (char*)((Struct_14173bf80_DAT_14369ae50*)g_MarketplaceEventHandler_RegisterHandlers_BSTArrayHeapAllocator)->handler;  // src: GUESS (medium) current table entry
+            do {
+                Opaque_14173bf80_handler* handler = (Opaque_14173bf80_handler*)*(void**)entry;  // src: GUESS (medium) handler object
+                if (handler)
+                    SharedPtrControlBlock_Decref(handler);
+                entry += 0x10;
+                remaining--;
+            } while (remaining);
         }
-        BSTArrayHeapAllocator_dtor(&g_MarketplaceEventHandler_RegisterHandlers_BSTArrayHeapAllocator);
-    } catch (...) {
-        throw;
+        BSTArrayHeapAllocator_Deallocate(&g_MarketplaceEventHandler_RegisterHandlers_BSTArrayHeapAllocator);
+        g_MemoryManager_ShutdownGlobalRegistry_BSTArrayBase = 0;
+        BSTArrayBase_dtor_e0ca0(&g_MemoryManager_ShutdownGlobalRegistry_BSTArrayBase);
     }
+    BSTArrayHeapAllocator_dtor(&g_MarketplaceEventHandler_RegisterHandlers_BSTArrayHeapAllocator);
 }

@@ -7,5 +7,5 @@
 #include "skd.h"
 
 struct SetAngleFunctor {
-    SKD_METHOD void Destruct_140a54c80();               // sub_140a54c80
+    __declspec(noinline) void Destruct_140a54c80() noexcept;               // sub_140a54c80
 };

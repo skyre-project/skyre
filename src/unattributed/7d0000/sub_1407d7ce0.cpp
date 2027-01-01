@@ -14,15 +14,11 @@ static_assert(sizeof(Struct_1407d7ce0_subObjA) == 0x18, "Struct_1407d7ce0_subObj
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
 extern "C" void* DAT_14219e5c8;
-extern "C" char* sub_1407d7ce0(Struct_1407d7ce0* self /* src: GUESS (medium) */) {
-    try {
-        AnimationObjects_pInstance = self;
-        Struct_1407d7ce0_subObjA* subObjA = (Struct_1407d7ce0_subObjA*)&self->entries;  // src: GUESS (medium)
-        BSTArrayHeapAllocator_ctor(subObjA);
-        BSTArrayBase_ctor(&subObjA->count);
-        self->lock = 0;
-    } catch (...) {
-        throw;
-    }
+extern "C" char* sub_1407d7ce0(Struct_1407d7ce0* self /* src: GUESS (medium) */) throw(...) {
+    AnimationObjects_pInstance = self;
+    Struct_1407d7ce0_subObjA* subObjA = (Struct_1407d7ce0_subObjA*)&self->entries;  // src: GUESS (medium)
+    BSTArrayHeapAllocator_ctor(subObjA);
+    BSTArrayBase_ctor(&subObjA->count);
+    self->lock = 0;
     return (char*)self;  // src: GUESS (low)
 }

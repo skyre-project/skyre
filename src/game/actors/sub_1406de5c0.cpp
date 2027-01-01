@@ -7,8 +7,8 @@
 // byte-matched. Callees are left as extern stubs.
 #include "types/Actor.h"
 #include "types/Character.h"
-#include "types/Struct_1406de5c0.h"
-#include "types/Struct_1406eb1a0.h"
+#include "types/ActorEquipManager.h"
+#include "types/AIProcess.h"
 #include "types/TESBoundObject.h"
 #include "types/PlayerCharacter.h"
 #include "types/BGSEquipSlot.h"
@@ -29,12 +29,12 @@ extern "C" unsigned long _tls_index;
 extern "C" long long* DAT_1431df300;
 extern "C" PlayerCharacter* DAT_143230778;
 extern "C" long long* BGSEquipType_GetFormAsEquipType(long long e);  // 1401d7310
-extern "C" bool sub_1406de440(Struct_1406de5c0* a, Actor* b, TESForm* c, BGSEquipSlot* d);
+extern "C" bool sub_1406de440(ActorEquipManager* a, Actor* b, TESForm* c, BGSEquipSlot* d);
 extern "C" bool BGSEquipSlot_IsHandedSlot(long long obj);  // 14038fa70
 extern "C" unsigned long long AIProcess_GetEquippedLeftHand(long long o);  // 1406eb4a0
 extern "C" unsigned long long AIProcess_GetEquippedRightHand(long long o);  // 1406eb4b0
-extern "C" void ActorEquipManager_UnequipSlot(Struct_1406de5c0* a, Actor* b, long long c, char d);  // 1406dce50
-extern "C" void AIProcess_SetEquippedItem(Struct_1406eb1a0* a, TESForm* b, long long c);
+extern "C" void ActorEquipManager_UnequipSlot(ActorEquipManager* a, Actor* b, long long c, char d);  // 1406dce50
+extern "C" void AIProcess_SetEquippedItem(AIProcess* a, TESForm* b, long long c);
 extern "C" long long BGSEquipSlot_GetLeftHandSlot(void);  // 14038fa30
 extern "C" long long BGSEquipSlot_GetRightHandSlot(void);  // 14038fa40
 extern "C" long long BGSEquipSlot_GetVoiceSlot(void);  // 14038fa60
@@ -44,7 +44,7 @@ extern "C" unsigned long long PlayerCharacter_GetLastOneHandItem(void* obj, int 
 extern "C" void Actor_StoreReplacedItemType(Actor* a, long long b);  // 14067e8d0
 extern "C" void UIUtils_PlayMenuSound_920a0(const char* name);  // 1409920a0
 extern "C" void Actor_ClearProcessFlag8(long long* a);  // 1406c9110
-extern "C" void ActorEquipManager_RestoreLastOneHandItem(Struct_1406de5c0* a, long long* b, long long c, unsigned long long d);  // 1406dd7b0
+extern "C" void ActorEquipManager_RestoreLastOneHandItem(ActorEquipManager* a, long long* b, long long c, unsigned long long d);  // 1406dd7b0
 
 namespace {
 inline char* moduleTls() {
@@ -52,7 +52,7 @@ inline char* moduleTls() {
 }
 }
 
-extern "C" void sub_1406de5c0(Struct_1406de5c0* request /* src: GUESS (low) */,
+extern "C" void sub_1406de5c0(ActorEquipManager* request /* src: GUESS (low) */,
                               Character* context /* src: GUESS (medium) */,
                               TESForm* target /* src: GUESS (medium) */,
                               Struct_1406de5c0_resultSlots* resultSlots /* src: GUESS (low) */) {
@@ -81,7 +81,7 @@ extern "C" void sub_1406de5c0(Struct_1406de5c0* request /* src: GUESS (low) */,
                 chosen = candidate;
             }
         }
-        Struct_1406eb1a0* handle = (Struct_1406eb1a0*)context->currentProcess;  // src: GUESS (medium)
+        AIProcess* handle = (AIProcess*)context->currentProcess;  // src: GUESS (medium)
         // retail: this result selects the hand slot (see the tail check below)
         bool isHandSlot = BGSEquipSlot_IsHandedSlot((long long)chosen);  // src: GUESS (high)
         if (handle != nullptr) {

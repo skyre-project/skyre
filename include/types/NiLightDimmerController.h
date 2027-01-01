@@ -123,7 +123,7 @@ struct NiLightDimmerController : public NiFloatInterpController {
     // flat union member was: const NiLightDimmerController_vtbl* vtbl;     // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD NiLightDimmerController* Clone(void* kCloning /* name src: FO4_PDB */); // sub_140f7eca0
+    __declspec(noinline) NiLightDimmerController* Clone(void* kCloning /* name src: FO4_PDB */); // sub_140f7eca0
     SKD_METHOD bool IsValidTarget(NiStream* kStream /* name src: FO4_PDB */); // sub_140f7eda0
     SKD_METHOD NiLightDimmerController* Construct();           // sub_140f7eea0
     SKD_METHOD NiLightDimmerController* Destruct();           // sub_140f7eed0

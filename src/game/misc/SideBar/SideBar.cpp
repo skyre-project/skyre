@@ -878,26 +878,22 @@ void SideBar::HandleFocusChange(void* key__p) {
 // SideBar dtor: reset vtable, release members at +0xB0/+0xD0, free buffer at +0x68, tail-call base dtor.
 void SideBar::Destruct_1415fc340() {
     SKD_FN(1415fc340);
-    try {
-        *(void**)this = SideBar_vftable;
-        Sizing_mpSizer_DeleteAllChildren((UI_bottomBar*)this->bottomBar);
-        vector_Tidy_0cf70(&this->hiddenNamesBegin);
-        long long arrayBegin = (long long)this->itemsBegin;  // src: GUESS (confidence: medium)
-        if (arrayBegin) {
-            if ((((unsigned long long)this->itemsCapacityEnd - (unsigned long long)arrayBegin) & ~7ULL) >= 0x1000) {
-                if ((unsigned long long)(arrayBegin - *(long long*)(arrayBegin - 8) - 8) > 0x1F)
-                    _invalid_parameter_noinfo_noreturn();
-                arrayBegin = *(long long*)(arrayBegin - 8);
-            }
-            ((void (*)(long long))operator_delete_sized)(arrayBegin);
-            this->itemsBegin = 0;
-            this->itemsEnd = 0;
-            this->itemsCapacityEnd = 0;
+    *(void**)this = SideBar_vftable;
+    Sizing_mpSizer_DeleteAllChildren((UI_bottomBar*)this->bottomBar);
+    vector_Tidy_0cf70(&this->hiddenNamesBegin);
+    long long arrayBegin = (long long)this->itemsBegin;  // src: GUESS (confidence: medium)
+    if (arrayBegin) {
+        if ((((unsigned long long)this->itemsCapacityEnd - (unsigned long long)arrayBegin) & ~7ULL) >= 0x1000) {
+            if ((unsigned long long)(arrayBegin - *(long long*)(arrayBegin - 8) - 8) > 0x1F)
+                _invalid_parameter_noinfo_noreturn();
+            arrayBegin = *(long long*)(arrayBegin - 8);
         }
-        this->Destruct();
-    } catch (...) {
-        throw;
+        ((void (*)(long long))operator_delete_sized)(arrayBegin);
+        this->itemsBegin = 0;
+        this->itemsEnd = 0;
+        this->itemsCapacityEnd = 0;
     }
+    this->Destruct();
 }
 
 // sub_1415fc930  name: SideBar::FindOrCreateNodeByName  // src: GUESS (confidence: medium) (find-or-create by name over holder vector)

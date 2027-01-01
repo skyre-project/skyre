@@ -49,7 +49,7 @@ struct MapLookHandler : public MapInputHandler {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD long long ProcessButton(float* vec /* src: GUESS (medium) */);     // sub_140998c10
     SKD_METHOD char ProcessMouseMove(Struct_140998db0* pos /* src: GUESS (low) */); // sub_140998db0
-    SKD_METHOD bool ProcessThumbstick(ButtonEvent* event /* src: GUESS (high) */);           // sub_140998e70
+    __declspec(noinline) bool ProcessThumbstick(ButtonEvent* event /* src: GUESS (high) */);           // sub_140998e70
     SKD_METHOD MapLookHandler* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_14099f920
 };
 

@@ -290,21 +290,17 @@ float TESHavokUtilities::GetMaterialBuoyancy(int key /* src: GUESS (low) */) {
 TESObjectREFR* TESHavokUtilities::FindCollidableRef(char* collidable /* src: GUESS (low) */) {
     SKD_FN(140404740);
     TESObjectREFR* ref = 0;  // src: GUESS (medium)
-    try {
-        if (collidable) {
-            NiNode* obj = bhkUtilFunctions_GetNiAVObject(collidable);  // src: GUESS (medium) [retyped obj -> NiNode: GUESS (confidence: medium), read off the code]
-            NiNode* volatile objSaved = obj;  // src: GUESS (medium)
-            volatile long* refCount = (volatile long*)&obj->_refCount;  // src: GUESS (medium)
-            if (obj) {
-                _InterlockedIncrement(refCount);
-                ref = (TESObjectREFR*)TESObjectREFR_FindReferenceFor3D(obj);  // src: GUESS (low)
-            }
-            obj = objSaved;
-            if (obj && _InterlockedExchangeAdd(refCount, -1) == 1)
-                obj->DeleteThis();
+    if (collidable) {
+        NiNode* obj = bhkUtilFunctions_GetNiAVObject(collidable);  // src: GUESS (medium) [retyped obj -> NiNode: GUESS (confidence: medium), read off the code]
+        NiNode* volatile objSaved = obj;  // src: GUESS (medium)
+        volatile long* refCount = (volatile long*)&obj->_refCount;  // src: GUESS (medium)
+        if (obj) {
+            _InterlockedIncrement(refCount);
+            ref = (TESObjectREFR*)TESObjectREFR_FindReferenceFor3D(obj);  // src: GUESS (low)
         }
-    } catch (...) {
-        throw;
+        obj = objSaved;
+        if (obj && _InterlockedExchangeAdd(refCount, -1) == 1)
+            obj->DeleteThis();
     }
     return ref;  // src: GUESS (low)
 }

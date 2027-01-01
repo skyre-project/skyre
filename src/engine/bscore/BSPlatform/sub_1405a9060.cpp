@@ -2,7 +2,7 @@
 // sub_1405a9060: dispatches sub_140588ff0 or logs error vector based on node type at +0x18
 #include "types/MarketplaceContent.h"
 #include "types/Struct_140593320.h"
-#include "types/Struct_140575800.h"
+#include "msvc_shared_ptr.h"
 #include <windows.h>
 #include <intrin.h>
 #include <stdint.h>
@@ -63,12 +63,12 @@ struct StrObj {
 }
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" char sub_1405a9060(Struct_140575800* pair /* src: GUESS (medium) */, unsigned char flag /* src: GUESS (low) */) {
-    Struct_140593320* node = pair->response;  // src: GUESS (medium)
+extern "C" char sub_1405a9060(msvc::SharedPointer* pair /* src: GUESS (medium) */, unsigned char flag /* src: GUESS (low) */) {
+    Struct_140593320* node = (*(Struct_140593320**)&pair->object);  // src: GUESS (medium)
     int nodeType = node->resultCode;  // src: GUESS (medium)
     if (nodeType == 0x4B || nodeType == 0x31) {
         // release the refcounted object held in pair[1]
-        volatile long* refObj = (volatile long*)pair->controlBlock;  // src: GUESS (low)
+        volatile long* refObj = (volatile long*)(*(void**)&pair->count);  // src: GUESS (low)
         if (refObj) {
             if (_InterlockedExchangeAdd(refObj + 2, -1) == 1) {
                 (**(void (***)(volatile long*))refObj)(refObj);

@@ -1,6 +1,7 @@
 // HUDNotifications: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/HUDNotifications.h
 #include "mem_context.h"
+#include "types/GFxValue__ObjectInterface.h"
 #include "types/HUDData.h"
 #include "types/GFxMovieView.h"
 #include "types/TESFullName.h"
@@ -130,9 +131,8 @@ static_assert(sizeof(Struct_140937570_msgRec) == 0x48, "Struct_140937570_msgRec 
 }
 struct VObj;
 struct BSStringPool__Entry;
-struct Struct_140cf5a40;
 extern "C" long long* GFxValue_assign(long long* a, long long* b);  // 1405759c0
-extern "C" bool GFxValue_ObjectInterface_GetMember(Struct_140cf5a40* ctx, void* obj, void* x, char* var, bool flag);
+extern "C" bool GFxValue_ObjectInterface_GetMember(GFxValue__ObjectInterface* ctx, void* obj, void* x, char* var, bool flag);
 extern "C" void GFxValue_ObjectInterface_SetArraySize(void* a, void* b, unsigned int c);  // 140cf72b0
 extern "C" char DAT_141976d20[];
 extern "C" void BSTArray_dtor_3b810(void* self);  // 14093b810
@@ -467,7 +467,7 @@ void HUDNotifications::RegisterHUDComponent(FxDelegateArgs* params /* src: GUESS
     GFxValue_assign((long long*)&this->root_40, &o->_args->unk30);
     unsigned int flagsWord = ((Struct_140936a80_root_40*)(&this->root_40))->valueType;  // src: GUESS (medium) flags word at 0x48
     bool flag = ((unsigned char)flagsWord & 0x8f) == 8;  // src: GUESS (low) state bit test on flags
-    GFxValue_ObjectInterface_GetMember((Struct_140cf5a40*)(*(void***)&this->root_40), *(VObj**)&((Struct_140936a80_root_40*)(&this->root_40))->rootObject, str_ObjectivesA,
+    GFxValue_ObjectInterface_GetMember((GFxValue__ObjectInterface*)(*(void***)&this->root_40), *(VObj**)&((Struct_140936a80_root_40*)(&this->root_40))->rootObject, str_ObjectivesA,
                                        (char*)&this->objectives, flag);
     GFxValue_ObjectInterface_SetArraySize(*(void**)&this->objectives, ((Struct_140936a80_objectives*)(&this->objectives))->arrayValue, 0x28);
 }
@@ -509,7 +509,7 @@ void HUDNotifications::CleanUp() {
     for (;;) {
         fmtText = fmtBuf.data;
         const char* name = fmtText ? fmtText : str_Empty_19;  // src: GUESS (medium)
-        if (!GFxValue_ObjectInterface_GetMember((Struct_140cf5a40*)this->root_40.objectInterface, (void*)this->root_40.value, (void*)name, (char*)&letterObj,
+        if (!GFxValue_ObjectInterface_GetMember((GFxValue__ObjectInterface*)this->root_40.objectInterface, (void*)this->root_40.value, (void*)name, (char*)&letterObj,
                                                 (this->root_40.type & 0x8F) == 8))
             break;
         DisplayInfo letterInfo;  // src: GUESS (medium)

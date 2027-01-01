@@ -7,16 +7,12 @@
 
 extern "C" void* DAT_14331dd68;
 
-extern "C" void sub_1417b2090() {
-    try {
-        NiRefObject* p = (NiRefObject*)g_pNiRefObject_2;  // src: GUESS (confidence: low) (read off the code: p -> NiRefObject)
-        if (p) {
-            long r = _InterlockedExchangeAdd((volatile long*)&p->_refCount, -1);
-            if (r == 1) {
-                p->DeleteThis();
-            }
+extern "C" void sub_1417b2090() noexcept {
+    NiRefObject* p = (NiRefObject*)g_pNiRefObject_2;  // src: GUESS (confidence: low) (read off the code: p -> NiRefObject)
+    if (p) {
+        long r = _InterlockedExchangeAdd((volatile long*)&p->_refCount, -1);
+        if (r == 1) {
+            p->DeleteThis();
         }
-    } catch (...) {
-        throw;
     }
 }

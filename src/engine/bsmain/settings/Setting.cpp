@@ -6,7 +6,6 @@
 #include "types/SettingT.h"
 #include <string.h>
 #include <stdint.h>
-#include "types/Struct_140ffada0.h"
 #include "types/Struct_140fc2530.h"
 #include "global_names.h"  // global names
 extern "C" char DAT_1417e07c8[];
@@ -117,8 +116,8 @@ Setting* Setting::SetString(const char* value /* src: GUESS (medium) */) {
 // Leaf without unwind data (no row in layout.csv), written from the retail asm (2026-11-25); it was a trap stub.
 int Setting::DataSize() {
     SKD_FN(140fc2530);
-    Struct_140ffada0* self = (Struct_140ffada0*)this;
-    const Struct_140fc2530* type = self->unk10;  // src: GUESS (low) type character (jump table 0x140fc2594)
+    Setting* self = (Setting*)this;
+    const Struct_140fc2530* type = (*(Struct_140fc2530**)&self->name);  // src: GUESS (low) type character (jump table 0x140fc2594)
     if (!type)
         return 0;
     switch ((const char)type->unk00) {
@@ -134,7 +133,7 @@ int Setting::DataSize() {
         return 4;
     case 'S':
     case 's': {
-        const char* s = (const char*)self->unk08;
+        const char* s = (const char*)(*(void**)&self->data);
         if (!s)
             return 0;
         int n = 0;

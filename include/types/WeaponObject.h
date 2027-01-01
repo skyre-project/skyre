@@ -26,7 +26,7 @@ struct WeaponObject : public bhkBlendCollisionObject {
     SKD_METHOD void* WeaponObject:: CreateClone(NiCloningProcess* initParam /* src: GUESS (low) */); // sub_14107fa10
     SKD_METHOD WeaponObject* sub_14107faf0();           // sub_14107faf0
     SKD_METHOD void Destruct();                         // sub_14107fb20
-    SKD_METHOD bhkBlendCollisionObject* Construct(int initArg /* src: GUESS (low) */, void* geometryRef /* src: GUESS (low) */, NiNode* sceneNode /* src: GUESS (low) */, long long source /* src: GUESS (low) */, char arg6 /* src: GUESS (low) */);           // sub_14107fba0
+    __declspec(noinline) bhkBlendCollisionObject* Construct(int initArg /* src: GUESS (low) */, void* geometryRef /* src: GUESS (low) */, NiNode* sceneNode /* src: GUESS (low) */, long long source /* src: GUESS (low) */, char arg6 /* src: GUESS (low) */);           // sub_14107fba0
     SKD_METHOD WeaponObject* DeletingDtor(unsigned int flags);       // sub_141080ce0
     static SKD_METHOD __int64 UpdateChain(NiAVObject* self); // sub_1410808b0
     SKD_METHOD void UpdateConstraints(unsigned char mode /* src: GUESS (low) */, int index /* src: GUESS (low) */, void* stopLimit__p, NiNode* node /* src: GUESS (medium) */, char flag /* src: GUESS (low) */); // sub_14107fd40

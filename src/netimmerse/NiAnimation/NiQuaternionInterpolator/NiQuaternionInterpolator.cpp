@@ -16,6 +16,7 @@
 #include "types/NiInterpolator.h"
 #include <stddef.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 
 namespace {
 // Struct_140f85500_oldRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -412,38 +413,39 @@ BSGeometry* NiQuaternionInterpolator::GetSequenceInterpolator(float startTime /*
 // sub_140f85eb0  name: NiQuaternionInterpolator::`scalar deleting destructor'  // src: LE_MAP (??_GNiQuaternionInterpolator@@UAEPAXI@Z, API3 amb_w1 Haiku 5.5 pick c1 (vtinherit, matcher candidates, single-name LE address; class precision on held-out truth 588/588 with truth among candidates, 625/625 counting CommonLib-vs-LE naming differences); was: NiQuaternionInterpolator::~NiQuaternionInterpolator (src: FNV_XBOX_PDB))
 NiQuaternionInterpolator* NiQuaternionInterpolator::DeletingDtor(unsigned int freeSelf /* src: GUESS (high) */) {
     SKD_FN(140f85eb0);
-    try {
-        NiRotData* refCount = this->quaternionData;  // src: GUESS (medium) refcount object at +0x28
-        // Last reference: destroy via the object's vtable slot 1 (+0x08).
-        if (refCount && _InterlockedExchangeAdd((volatile long*)&refCount->_refCount, -1) == 1)
-            ((NiRefObject*)refCount)->DeleteThis();
-        NiKeyBasedInterpolator_dtor_6e600((void**)this);
-        // Bit 0 of freeSelf requests the sized delete of this object.
-        if (freeSelf & 1)
-            operator_delete_sized(this, 0x38);
-    } catch (...) {
-        throw;
-    }
+    NiRotData* refCount = this->quaternionData;  // src: GUESS (medium) refcount object at +0x28
+    // Last reference: destroy via the object's vtable slot 1 (+0x08).
+    if (refCount && _InterlockedExchangeAdd((volatile long*)&refCount->_refCount, -1) == 1)
+        ((NiRefObject*)refCount)->DeleteThis();
+    NiKeyBasedInterpolator_dtor_6e600((void**)this);
+    // Bit 0 of freeSelf requests the sized delete of this object.
+    if (freeSelf & 1)
+        operator_delete_sized(this, 0x38);
     return this;
 }
+
+MADE_BY(NiKeyBasedInterpolator, 0x38, 140f6e9c0);
+namespace made {
+namespace {
+struct NiQuaternionInterpolator : NiKeyBasedInterpolator {
+    __forceinline NiQuaternionInterpolator() {
+        ::NiQuaternionInterpolator* obj = (::NiQuaternionInterpolator*)this;
+        (*(void**)obj) = NiQuaternionInterpolator_vftable;
+        _mm_storeu_ps(&obj->quaternionValueW, _mm_loadu_ps((const float*)g_NiQuaternion_2));
+        obj->quaternionData = 0;
+        obj->lastIdx = 0;
+    }
+};
+}
+}  // namespace made
 
 // sub_140f856a0  name: NiQuaternionInterpolator::CreateObject  // src: FO4_PDB (order: between 140f85610 and 140f85a50; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 216, here 196)
 // sub_140f856a0: TLS-tag-guarded allocation + NiQuaternionInterpolator ctor (0x38 bytes); returns object or null.
 // static
 NiQuaternionInterpolator* NiQuaternionInterpolator::CreateObject() {
     SKD_FN(140f856a0);
-    AutoMemContext tag(MC_GB_ANIMATION);
-    NiQuaternionInterpolator* obj = (NiQuaternionInterpolator*)MemoryManager::Instance().Allocate(0x38, 0, false);  // src: GUESS (high)
-    if (obj) {
-        obj->Construct_140f6e9c0();
-        (*(void**)obj) = NiQuaternionInterpolator_vftable;
-        _mm_storeu_ps(&obj->quaternionValueW, _mm_loadu_ps((const float*)g_NiQuaternion_2));
-        obj->quaternionData = 0;
-        obj->lastIdx = 0;
-    } else {
-        obj = nullptr;
-    }
-    return obj;
+    AutoMemContext context(MC_GB_ANIMATION);
+    return (NiQuaternionInterpolator*)new made::NiQuaternionInterpolator;
 }
 
 // sub_140f859c0  name: NiQuaternionInterpolator::GetKeyCount  // src: LE_MAP (by vtable slot, confidence: high: slot 0x3a of NiKeyBasedInterpolator; 6 of 6 other sourced functions in this slot have the name)

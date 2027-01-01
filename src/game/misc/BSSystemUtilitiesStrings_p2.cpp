@@ -21,25 +21,21 @@ extern "C" __declspec(dllimport) int strcpy_s(char* dst, unsigned long long n, c
 // sub_14159dcc0: replace string slot a2 of a1[] (free old via MM, alloc+copy new string if a3 non-null)
 void BSSystemUtilitiesStrings::SetString(int slotIndex /* src: GUESS (medium) */, const char* src /* src: GUESS (medium) */) {
     SKD_FN(14159dcc0);
-    try {
-        Struct_14159dcc0_slot* slot = (Struct_14159dcc0_slot*)(&((unsigned long long*)this)[(long long)slotIndex]);  // src: GUESS (medium)  // 8-byte slot stride; string pointer at slot+8
-        void* oldStr = slot->text;  // src: GUESS (medium)
-        if (oldStr) {
-            MemoryManager::Instance().Deallocate(oldStr, false);
-            slot->text = 0;
-        }
-        if (src) {
-            u64 len = 0xFFFFFFFFFFFFFFFFull;  // src: GUESS (medium)
-            do
-                ++len;
-            while (src[len]);
-            u64 size = len + 1;  // src: GUESS (medium)
-            void* newStr = MemoryManager::Instance().Allocate(size, 0, false);  // src: GUESS (medium)
-            slot->text = newStr;
-            crt_memset(newStr, 0, size);
-            strcpy_s((char*)slot->text, size, src);
-        }
-    } catch (...) {
-        throw;
+    Struct_14159dcc0_slot* slot = (Struct_14159dcc0_slot*)(&((unsigned long long*)this)[(long long)slotIndex]);  // src: GUESS (medium)  // 8-byte slot stride; string pointer at slot+8
+    void* oldStr = slot->text;  // src: GUESS (medium)
+    if (oldStr) {
+        MemoryManager::Instance().Deallocate(oldStr, false);
+        slot->text = 0;
+    }
+    if (src) {
+        u64 len = 0xFFFFFFFFFFFFFFFFull;  // src: GUESS (medium)
+        do
+            ++len;
+        while (src[len]);
+        u64 size = len + 1;  // src: GUESS (medium)
+        void* newStr = MemoryManager::Instance().Allocate(size, 0, false);  // src: GUESS (medium)
+        slot->text = newStr;
+        crt_memset(newStr, 0, size);
+        strcpy_s((char*)slot->text, size, src);
     }
 }

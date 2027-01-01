@@ -26,14 +26,6 @@ struct Struct_140acbb50_unk00_el {
 }
 
 namespace {
-// Struct_140b1b5d0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140b1b5d0_this {
-    void* vtbl;  // 00  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b1b5d0_this) == 0x8, "Struct_140b1b5d0_this layout");
-}
-
-namespace {
 // Struct_140b1b750_sub: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b1b750_sub {
     unsigned char _pad_0[0x28];
@@ -101,7 +93,7 @@ extern "C" void* hkbCharacter_accessPoseLocal(char* self);  // 140ad7d00
 extern "C" int hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(void* a, char* b, int c);  // 140aa6960
 extern "C" long long hkArray_append_0x30(char* a, void* b, void* c, int d);  // 140b1c3d0
 
-#include "types/Struct_140acbb50.h"
+#include "types/_nested.h"
 #include "types/hkaSkeleton.h"
 #include "types/hkbBlendingTransitionEffectInternalState.h"
 #include "types/hkbCharacter.h"
@@ -124,7 +116,7 @@ static __forceinline ActiveNodeInfo& FindNodeInfo(const hkbBehaviorGraph& graph,
     constexpr char kCloneStateClone = 2;
     char* nodeTemplate = node->cloneState == kCloneStateClone ? hkbBehaviorGraph_getNodeClone_ce660((char*)&graph, (char*)node) : (char*)node;
     const int index = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(graph.activeNodeTemplateToIndexMap.unk00, nodeTemplate, 0);
-    auto* infos = (ActiveNodeInfo*)graph.activeNodes->nodes;
+    auto* infos = (ActiveNodeInfo*)graph.activeNodes->data;
     return infos[index].usesSharedInfo ? infos[infos[index].sharedInfoIndex] : infos[index];
 }
 
@@ -153,7 +145,7 @@ static __forceinline void AssignPose(TransformArray& pose, const TransformArray&
 void* hkbBlendingTransitionEffect::ctor() {
     SKD_FN(140b1b5d0);
     hkbTransitionEffect_ctor_00150(this);
-    ((Struct_140b1b5d0_this*)this)->vtbl = hkbBlendingTransitionEffect_vftable;
+    (*(void**)this) = hkbBlendingTransitionEffect_vftable;
     *(unsigned long long*)&this->duration = 0;
     *(unsigned int*)&this->flags = 0;
     this->fromGenerator = 0;

@@ -151,7 +151,7 @@ struct BGSNote : public TESBoundObject, public TESModel, public TESFullName, pub
     // ---- class methods (classhdr.py) ----
     SKD_METHOD long long InitItemImpl_140394c50();      // sub_140394c50
     SKD_METHOD void Destruct();                         // sub_140394330
-    SKD_METHOD BGSNote* DeletingDtor(unsigned int flags /* src: GUESS (high) bit 0 = free the object */);       // sub_140395410
+    __declspec(noinline) BGSNote* DeletingDtor(unsigned int flags /* src: GUESS (high) bit 0 = free the object */);       // sub_140395410
     SKD_METHOD TESDescription* SetNoteType(int newState /* src: GUESS (medium) */); // sub_140394fa0
     SKD_METHOD int64_t InitializeData_1403944d0();      // sub_1403944d0
 };

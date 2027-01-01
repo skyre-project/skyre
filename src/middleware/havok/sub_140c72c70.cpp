@@ -10,7 +10,7 @@
 //
 // Reconstructed from the retail asm.
 #include "types/hkVersionPatchManager.h"
-#include "types/Struct_140ab59a0.h"
+#include "types/hkCachedHashMap.h"
 #include "global_names.h"  // global names
 extern "C" char DAT_1420bce08[];  // hkContainerHeapAllocator {vtbl}
 
@@ -22,7 +22,7 @@ extern "C" unsigned long long hkMapBase_unsigned_long_long_unsigned_long_long_ge
 extern "C" unsigned long long hkMapBase_insert_a6a60(void* map, void* alloc, unsigned long long key, unsigned long long val);  // 140aa6a60
 extern "C" void hkArrayUtil_reserve(void* alloc, void* arr, int count, int elemSize);  // 140aa36f0
 extern "C" int hkString_strCmp(const char* a, const char* b);  // 140aa58f0
-extern "C" Struct_140ab59a0* hkCachedHashMap_ctor_b5560(void* out, unsigned char unused);  // 140ab5560
+extern "C" hkCachedHashMap* hkCachedHashMap_ctor_b5560(void* out, unsigned char unused);  // 140ab5560
 extern "C" void hkCachedHashMap_dtor_b55b0(void* sm);  // 140ab55b0
 extern "C" int hkCachedHashMap_getWithDefault(void* sm, const char* key, long long def);  // 140ab5ab0
 extern "C" void hkCachedHashMap_insert_b5b10(void* sm, const char* key, long long val);  // 140ab5b10

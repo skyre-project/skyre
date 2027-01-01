@@ -481,14 +481,6 @@ static_assert(offsetof(Holder, size) == 0x68, "Holder::size");
 
 }
 struct PlayerCamera;
-namespace {
-// Struct_1407b0790_scaleOwner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407b0790_scaleOwner {
-    unsigned char _pad_0[0x2C];
-    float unk2C;  // 2C
-};
-static_assert(sizeof(Struct_1407b0790_scaleOwner) == 0x30, "Struct_1407b0790_scaleOwner layout");
-}
 extern "C" void sub_1407234b0(void* a, float b);
 extern "C" bool PlayerCamera_QFreeRotationMode(PlayerCamera* self);  // 1408f8ff0
 extern "C" float DAT_141b5be64;
@@ -1475,9 +1467,9 @@ bool PlayerControls::ContainsHandle(u64 key /* src: GUESS (medium) */) {
 // sub_1407b0790: if !sub_1408f8ff0(g_1431a5478) scale *(a1+0x2c) by pi; tail-call sub_1407234b0(g_143230778->+0xf8, v).
 void PlayerControls::UpdateScaledValue() {
     SKD_FN(1407b0790);
-    Struct_1407b0790_scaleOwner* scaleOwner /* src: GUESS (low) */ = (Struct_1407b0790_scaleOwner*)this;
+    PlayerControls* scaleOwner /* src: GUESS (low) */ = (PlayerControls*)this;
     float scaledValue = 0.0f;  // src: GUESS (medium) -- zero unless the gate below passes
     if (!PlayerCamera_QFreeRotationMode(PlayerCamera_pInstance))
-        scaledValue = scaleOwner->unk2C * kFloat_3p141593;
+        scaledValue = scaleOwner->data.lookInputVec.x * kFloat_3p141593;
     sub_1407234b0(g_pPlayer->currentProcess, scaledValue);
 }

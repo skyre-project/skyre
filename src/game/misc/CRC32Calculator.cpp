@@ -47,19 +47,6 @@ struct Struct_14017ae00_value {
 };
 static_assert(sizeof(Struct_14017ae00_value) == 0x8, "Struct_14017ae00_value layout");
 }
-namespace {
-// Struct_14017ae00_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14017ae00_self {
-    unsigned char _pad_0[0x4];
-    unsigned int capacity;                 // 04  src: GUESS (medium)
-    int freeCount;                          // 08  src: GUESS (medium)
-    unsigned int probeIndex;                 // 0C  src: GUESS (medium)
-    void* sentinelRef;                        // 10  src: GUESS (low)
-    unsigned char _pad_18[0x1000];
-    long long table;  // 1018  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14017ae00_self) == 0x1020, "Struct_14017ae00_self layout");
-}
 extern "C" void BSCRC32_CRC_4Bytes(void*, int);
 extern "C" void BSTHashMap_Grow_7ef90(void*);
 
@@ -68,7 +55,7 @@ extern "C" void BSTHashMap_Grow_7ef90(void*);
 // scatter table at param_1, with displacement of a non-home entry; grows + retries when full.
 unsigned long long CRC32Calculator::SizeOf32(int* key /* src: GUESS (medium) */, void* value__p) {
     SKD_FN(14017ae00);
-    Struct_14017ae00_self* self = (Struct_14017ae00_self*)this;
+    CRC32Calculator* self = (CRC32Calculator*)this;
     Struct_14017ae00_value* value /* src: GUESS (medium) */ = (Struct_14017ae00_value*)value__p;
     unsigned hashKey[2];  // src: GUESS (medium) hash of the key, low word selects the home bucket
     BSCRC32_CRC_4Bytes(hashKey, *key);

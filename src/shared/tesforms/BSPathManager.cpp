@@ -1,10 +1,9 @@
 // BSPathManager: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSPathManager.h
 #include "mem_context.h"
+struct BSPathingRequest;
 #include "types/BSPathManager.h"
 #include "types/Struct_1411f30e0.h"
-#include "types/Struct_1408dc9d0.h"
-#include "types/Struct_1411f2e50.h"
 #include "types/MemoryManager.h"
 #include "types/Struct_1404f9830.h"
 #include <windows.h>
@@ -160,18 +159,18 @@ extern "C" __int64 PathManagerImpl_CancelCurrentPathsAndPause(__int64 a) throw(.
 // module TLS +0x768: the allocation-tag word
 // sub_1411f30e0  name: BSPathManager::BuildPath  // src: LE_MAP (?BuildPath@BSPathManager@@QAE_NABV?$BSTSmartPointer@VBSPathingRequest@@UBSTSmartPointerIntrusiveRefCount@@@@ABV?$BSTSmartPointer@VBSActorPathingMessageQueue@@UBSTSmartPointerIntrusiveRefCount@@@@_N@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_1411f30e0 -- Papyrus VM: queue a type-checked value assignment (alloc-tag scope 0x4e).
-bool BSPathManager::BuildPath(Struct_1408dc9d0* src /* src: GUESS (medium) */, Struct_1411f30e0* dst /* src: GUESS (medium) */, bool immediate /* src: GUESS (medium) */) {
+bool BSPathManager::BuildPath(BSPathingRequest** src /* src: GUESS (medium) */, Struct_1411f30e0* dst /* src: GUESS (medium) */, bool immediate /* src: GUESS (medium) */) {
     SKD_FN(1411f30e0);
-    Struct_1411f2e50* self /* src: GUESS (medium) */ = (Struct_1411f2e50*)this;
+    BSPathManager* self /* src: GUESS (medium) */ = (BSPathManager*)this;
     AutoMemContext tag(MC_NM_PATH);  // src: GUESS (low)
     bool r;  // src: GUESS (medium)
     if (bDisableUnloadedPaths_Pathfinding) {
-        TypePtr a(*(TypeInfo**)BSPathingLocation_GetCell((char*)((Struct_1411f30e0_unk00*)src->ptr)->startLocation));  // src: GUESS (low)
-        TypePtr b(*(TypeInfo**)BSPathingLocation_GetCell((char*)((Struct_1411f30e0_unk00*)src->ptr)->goalLocation));  // src: GUESS (low)
+        TypePtr a(*(TypeInfo**)BSPathingLocation_GetCell((char*)((Struct_1411f30e0_unk00*)*src)->startLocation));  // src: GUESS (low)
+        TypePtr b(*(TypeInfo**)BSPathingLocation_GetCell((char*)((Struct_1411f30e0_unk00*)*src)->goalLocation));  // src: GUESS (low)
         r = a.p && (a.IsAny() || (!a.IsAny() && b.p && b.IsAny()) || a.p == b.p);
         if (!r) return r;
     }
-    if (bBackgroundPathing_Pathfinding && immediate && !self->unk09) {
+    if (bBackgroundPathing_Pathfinding && immediate && !self->forceImmediate) {
         r = PathManagerImpl_BuildPath(self->impl, (char**)src, (char**)dst);
         if (!r) {
             Request req(1, (Var*)((Struct_1411f30e0_DAT_143350a00*)MovementManager_pInstance)->failedSolution);  // src: GUESS (low)
@@ -204,7 +203,7 @@ bool BSPathManager::BuildPath(Struct_1408dc9d0* src /* src: GUESS (medium) */, S
 // Sets TLS tag word (+0x768) to 0x4E around sub_1411f59b0(*objRef, pool); restores on exit.
 void BSPathManager::Update(void* pool__p) {
     SKD_FN(1411f3950);
-    Struct_1411f2e50* objRef /* src: GUESS (low) */ = (Struct_1411f2e50*)this;
+    BSPathManager* objRef /* src: GUESS (low) */ = (BSPathManager*)this;
     Opaque_140659a50_arg* pool /* src: GUESS (low) */ = (Opaque_140659a50_arg*)pool__p;
     AutoMemContext g(MC_NM_PATH);  // src: GUESS (low) (RAII guard that restores the tag on exit)
     PathManagerImpl_Update(objRef->impl, pool);
@@ -214,7 +213,7 @@ void BSPathManager::Update(void* pool__p) {
 // TLS tag scope: set tag to 0x4e around sub_1411f60b0(*a1), restore, return its result.
 void BSPathManager::RequestPause() {
     SKD_FN(1411f39b0);
-    Struct_1411f2e50* holder /* src: GUESS (low) */ = (Struct_1411f2e50*)this;
+    BSPathManager* holder /* src: GUESS (low) */ = (BSPathManager*)this;
     AutoMemContext tag(MC_NM_PATH);
     PathManagerImpl_RequestPause(holder->impl);
 }
@@ -225,5 +224,5 @@ void BSPathManager::RequestPause() {
 void BSPathManager::CancelCurrentPathsAndPause() {
     SKD_FN(1411f3c60);
     AutoMemContext tag(MC_NM_PATH);
-    PathManagerImpl_CancelCurrentPathsAndPause((__int64)(unsigned long long)((Struct_1411f2e50*)this)->impl);
+    PathManagerImpl_CancelCurrentPathsAndPause((__int64)(unsigned long long)((BSPathManager*)this)->impl);
 }

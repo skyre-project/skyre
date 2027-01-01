@@ -2,7 +2,7 @@
 // sub_140be6f10: if a1->[0x68] nonzero, call sub_140be24f0(a2, p+8); else release *a2 via sub_140bc8780; returns (p != 0).
 #include "types/Struct_140be6f10.h"
 #include "types/_A0x3d37f7d5__BSResourceAssetLoader.h"
-#include "types/Struct_140bc6940.h"
+#include "types/BSResourceEntry.h"
 
 namespace {
 // Struct_140be6f10_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -21,7 +21,7 @@ extern "C" bool sub_140be6f10(_A0x3d37f7d5__BSResourceAssetLoader* self /* src: 
     const bool found = *(char**)&self->lastLoadedAsset != 0;
     if (found) {
         hkbHandlePointer_assign(slot, &((Struct_140be6f10*)*(char**)&self->lastLoadedAsset)->unk08);
-    } else if (Struct_140bc6940* const old = (Struct_140bc6940*)slot->entry) {
+    } else if (BSResourceEntry* const old = (BSResourceEntry*)slot->entry) {
         slot->entry = 0;
         BSResource_DecRefAndRelease(old);
     }

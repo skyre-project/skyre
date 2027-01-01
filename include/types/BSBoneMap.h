@@ -99,7 +99,7 @@ struct BSBoneMap : public NiExtraData {
     __declspec(noinline) BSBoneMap* Create(void* arg /* src: GUESS (low) */); // sub_140ff36e0
     SKD_METHOD bool IsEqual(BSBoneMap* other /* src: GUESS (high) */);           // sub_140ff37f0
     SKD_METHOD BSBoneMap* Construct_140ff39b0();        // sub_140ff39b0
-    SKD_METHOD BSBoneMap* Construct_140ff3a00(BSBoneMap* boneMap /* src: GUESS (medium) */); // sub_140ff3a00
+    __declspec(noinline) BSBoneMap* Construct_140ff3a00(BSBoneMap* boneMap /* src: GUESS (medium) */); // sub_140ff3a00
     SKD_METHOD void** Destruct();                       // sub_140ff3a80
     SKD_METHOD BSBoneMap* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_140ff3f80
     SKD_METHOD long long RefreshMap(void* tree);        // sub_140ff3c70

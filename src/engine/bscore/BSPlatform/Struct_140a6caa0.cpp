@@ -57,16 +57,12 @@ long long Struct_140a6caa0::sub_140a6d2f0(void* src__p) {
     SKD_FN(140a6d2f0);
     Rec* src /* src: GUESS (medium) */ = (Rec*)src__p;
     long long result = 0;  // src: GUESS (medium)
-    try {
-        Tmp tmp;  // src: GUESS (medium)
-        Rec* copy = (Rec*)BSPlatform_ContentId_ContentId_Copy(&tmp, src);  // src: GUESS (medium)
-        Struct_140a6d280* found = (Struct_140a6d280*)BSPlatform_FindEntryByNameAndKey(this, copy);  // src: GUESS (medium)
-        if (found)
-            result = found->filesSize;
-        BSPlatform_ContentId_dtor(src);
-    } catch (...) {
-        throw;
-    }
+    Tmp tmp;  // src: GUESS (medium)
+    Rec* copy = (Rec*)BSPlatform_ContentId_ContentId_Copy(&tmp, src);  // src: GUESS (medium)
+    Struct_140a6d280* found = (Struct_140a6d280*)BSPlatform_FindEntryByNameAndKey(this, copy);  // src: GUESS (medium)
+    if (found)
+        result = found->filesSize;
+    BSPlatform_ContentId_dtor(src);
     return result;
 }
 
@@ -104,15 +100,11 @@ BSPlatformRecord* Struct_140a6caa0::sub_140a70080(const char* name /* src: GUESS
 Struct_140a6caa0* Struct_140a6caa0::Construct_140a6caa0(const char* src /* src: GUESS (high) */) {
     SKD_FN(140a6caa0);
     Struct_140a6caa0* const obj = this;  // src: GUESS (medium)
-    try {
-        obj->catalogPath = 0;
-        obj->unk110 = 0;
-        BSString_Assign_9ebc0(this, src, 0);
-        BSTArrayHeapAllocator_ctor(&this->records);
-        BSTArrayBase_ctor(&this->recordCount);
-        ContentCatalog_ReadFile((char*)this);
-    } catch (...) {
-        throw;
-    }
+    obj->catalogPath = 0;
+    obj->unk110 = 0;
+    BSString_Assign_9ebc0(this, src, 0);
+    BSTArrayHeapAllocator_ctor(&this->records);
+    BSTArrayBase_ctor(&this->recordCount);
+    ContentCatalog_ReadFile((char*)this);
     return this;
 }

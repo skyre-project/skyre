@@ -20,7 +20,6 @@
 #include "types/Struct_140985840.h"
 #include <stddef.h>
 #include <string.h>
-#include "types/Struct_1409843b0.h"
 #include "types/MemoryManager.h"
 #include "types/ExtraTextDisplayData.h"
 #include "types/TESNPC.h"
@@ -121,9 +120,9 @@ struct Struct_1409843b0_guard {
 };
 static_assert(sizeof(Struct_1409843b0_guard) == 0x8, "Struct_1409843b0_guard layout");
 }
-extern "C" void SubtitleManager_ApplyDistanceCheck(Struct_1409843b0* self);  // 1409847c0
+extern "C" void SubtitleManager_ApplyDistanceCheck(SubtitleManager* self);  // 1409847c0
 extern "C" void QuickSortEntries_84aa0(char* self, char* base, int zero, unsigned n);  // 140984aa0
-extern "C" unsigned char SubtitleManager_DisplayNextSubtitle(Struct_1409843b0* self);  // 140984530
+extern "C" unsigned char SubtitleManager_DisplayNextSubtitle(SubtitleManager* self);  // 140984530
 namespace {
 // Struct_140984530_ref: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140984530_ref {
@@ -432,18 +431,18 @@ unsigned int SubtitleManager::KillSubtitles() {
 // sub_1409843b0: lock-guarded conditional update with inline spin-lock release (size 248).
 unsigned int SubtitleManager::UpdateSubtitles() {
     SKD_FN(1409843b0);
-    Struct_1409843b0* self /* src: GUESS (high) */ = (Struct_1409843b0*)this;
+    SubtitleManager* self /* src: GUESS (high) */ = (SubtitleManager*)this;
     unsigned int ret;  // src: GUESS (medium) (return value carried through the function)
     unsigned int prevValue;  // src: GUESS (medium) (snapshot of field +0x28 before the update)
     Struct_1409843b0_guard* guard = 0;  // src: GUESS (medium) (lock guard object filled by BSAutoLock)
     try {
-        ret = (unsigned int)(size_t)((void** (*)(void** guard, volatile unsigned long* lock))BSAutoLock_BSSpinLock_ctor)((void**)&guard, (volatile unsigned long*)&self->lock[0]);  // src: GUESS (low)
-        if (self->subtitleCount) {
+        ret = (unsigned int)(size_t)((void** (*)(void** guard, volatile unsigned long* lock))BSAutoLock_BSSpinLock_ctor)((void**)&guard, (volatile unsigned long*)&self->lock);  // src: GUESS (low)
+        if (self->subtitlePriorityArray.size) {
             prevValue = self->currentSpeakerHandle;
             SubtitleManager_ApplyDistanceCheck(self);
-            unsigned int count = self->subtitleCount;  // src: GUESS (medium) (element count at +0x18)
+            unsigned int count = self->subtitlePriorityArray.size;  // src: GUESS (medium) (element count at +0x18)
             if (count > 1)
-                QuickSortEntries_84aa0((char*)&self->subtitles, (char*)self, 0, count - 1);
+                QuickSortEntries_84aa0((char*)&self->subtitlePriorityArray.data, (char*)self, 0, count - 1);
             ret = SubtitleManager_DisplayNextSubtitle(self);  // src: GUESS (low)
             if (!(unsigned char)ret) {
                 UIMessageQueue* target = g_pUIMessageQueue;  // src: GUESS (low) (global message target)
@@ -482,12 +481,12 @@ unsigned int SubtitleManager::UpdateSubtitles() {
 // sub_140984530: updates subtitle / dialogue HUD notification for an entry
 bool SubtitleManager::DisplayNextSubtitle() {
     SKD_FN(140984530);
-    Struct_1409843b0* notifier /* src: GUESS (low) */ = (Struct_1409843b0*)this;
+    SubtitleManager* notifier /* src: GUESS (low) */ = (SubtitleManager*)this;
     bool res = true;  // src: GUESS (medium)
-    SpinLockGuard lockGuard((volatile unsigned long*)&notifier->lock[0]);  // src: GUESS (medium)
+    SpinLockGuard lockGuard((volatile unsigned long*)&notifier->lock);  // src: GUESS (medium)
 
-    if (notifier->subtitleCount != 0) {
-        Struct_140984530_entry* entry = (Struct_140984530_entry*)notifier->subtitles;  // src: GUESS (medium)
+    if (notifier->subtitlePriorityArray.size != 0) {
+        Struct_140984530_entry* entry = (Struct_140984530_entry*)notifier->subtitlePriorityArray.data;  // src: GUESS (medium)
         RefGuard refGuard;  // src: GUESS (medium)
         ((bool (*)(unsigned* handle, char** out))BSPointerHandleManagerInterface_GetSmartPointer)((unsigned int*)entry, &refGuard.p);
         TESForm* ref = (TESForm*)(refGuard.p);  // src: GUESS (medium)
@@ -552,17 +551,17 @@ bool SubtitleManager::DisplayNextSubtitle() {
 // sub_1409847c0: updates distances or removes expired/disabled entries from a tracked actor handle array
 void SubtitleManager::ApplyDistanceCheck() {
     SKD_FN(1409847c0);
-    Struct_1409843b0* subtitles = (Struct_1409843b0*)this;
+    SubtitleManager* subtitles = (SubtitleManager*)this;
     SpinLockGuard_1409847c0 lockGuard((volatile unsigned long*)&subtitles->lock);  // src: GUESS (confidence: low) (read off the code: member none)
 
     Struct_1409847c0_it* it = 0;
-    if (subtitles->subtitleCount != 0) {
-        it = (Struct_1409847c0_it*)subtitles->subtitles;
+    if (subtitles->subtitlePriorityArray.size != 0) {
+        it = (Struct_1409847c0_it*)subtitles->subtitlePriorityArray.data;
     }
 
     while (true) {
-        unsigned int count = subtitles->subtitleCount;
-        char* end = count ? ((char*)&((Struct_1409843b0_unk08_el*)subtitles->subtitles)[(uint64_t)count]) : 0;
+        unsigned int count = subtitles->subtitlePriorityArray.size;
+        char* end = count ? ((char*)&((Struct_1409843b0_unk08_el*)subtitles->subtitlePriorityArray.data)[(uint64_t)count]) : 0;
         if ((char*)it == end) {
             break;
         }
@@ -582,7 +581,7 @@ void SubtitleManager::ApplyDistanceCheck() {
             }
             Struct_1409847c0_cur* cur = (Struct_1409847c0_cur*)it;
             Opaque_1409847c0_outIt* outIt;
-            it = (Struct_1409847c0_it*)*((char** (*)(void* arr, char** out, char** it))BSTArray_EraseIter)(&subtitles->subtitles, (char**)&outIt, (char**)&cur);
+            it = (Struct_1409847c0_it*)*((char** (*)(void* arr, char** out, char** it))BSTArray_EraseIter)(&subtitles->subtitlePriorityArray.data, (char**)&outIt, (char**)&cur);
         } else {
             if (ptr) {
                 union {

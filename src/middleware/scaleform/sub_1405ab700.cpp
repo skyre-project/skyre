@@ -1,6 +1,6 @@
 // name: MarketplaceContent_RequestRefresh  // src: GUESS (confidence: low) (looks the content up and sends request 0xDF or 0xD8 with its id)
 // sub_1405ab700: dispatches on object at a1->vfn, builds key strings and calls factory 0xdf/0xd8.
-#include "types/Struct_1405869a0.h"
+#include "types/BSPlatform__ContentId.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -23,7 +23,7 @@ static_assert(sizeof(Struct_1405ab700_v) == 0x70, "Struct_1405ab700_v layout");
 }
 struct BSStr;
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
-extern "C" void* FindMarketplaceContent(Struct_1405869a0* obj);
+extern "C" void* FindMarketplaceContent(BSPlatform__ContentId* obj);
 extern "C" void BSPlatform_ContentId_dtor(char* self);  // 14125ad10
 extern "C" long long BNETRequester_StartRequest_f55d0(void* mgr, unsigned id, void* key, const char* a, const char* b, unsigned c);  // 1405f55d0
 extern "C" long long BNETRequester_StartRequest_f54f0(void* mgr, unsigned id, void* key, void* h);  // 1405f54f0
@@ -48,7 +48,7 @@ struct Clo {
 };
 }
 
-extern "C" long long sub_1405ab700(Struct_1405869a0* key /* src: GUESS (low) */) {
+extern "C" long long sub_1405ab700(BSPlatform__ContentId* key /* src: GUESS (low) */) {
     Struct_1405ab700_v* v = (Struct_1405ab700_v*)FindMarketplaceContent(key);
     if (!v)
         return -1;

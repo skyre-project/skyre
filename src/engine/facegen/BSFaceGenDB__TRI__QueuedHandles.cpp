@@ -160,17 +160,13 @@ struct AllocFunctor {
 // sub_140434760: QueuedHandles teardown: reset vtables, release members at +0x58/+0x80/+0x38, tail-call base.
 void* BSFaceGenDB__TRI__QueuedHandles::Destruct_140434760(long long unused /* src: GUESS (low) */) {
     SKD_FN(140434760);
-    try {
-        // reset the primary vtable before releasing members
-        (*(void**)this) = BSFaceGenDB_TRI_QueuedHandles_vftable;
-        *(void**)&this->unk38 = BSFaceGenDB_TRI_QueuedHandles_vftable_BSResource_IEntryDB_PostFlushNotify;
-        BSTArray_BSQueuedResourceCollection_HandleEntry_BSTSmallArrayHeapAllocator_Clear_34ae0((char*)this + 0x58, true);
-        BSTArrayBase_dtor_e0ca0((char*)this + 0x80);
-        BSResource_IEntryDB_PostFlushNotify_dtor((void**)this + 7);
-        return QueuedFile_dtor_c79a0((QueuedFile*)this);
-    } catch (...) {
-        throw;
-    }
+    // reset the primary vtable before releasing members
+    (*(void**)this) = BSFaceGenDB_TRI_QueuedHandles_vftable;
+    *(void**)&this->unk38 = BSFaceGenDB_TRI_QueuedHandles_vftable_BSResource_IEntryDB_PostFlushNotify;
+    BSTArray_BSQueuedResourceCollection_HandleEntry_BSTSmallArrayHeapAllocator_Clear_34ae0((char*)this + 0x58, true);
+    BSTArrayBase_dtor_e0ca0((char*)this + 0x80);
+    BSResource_IEntryDB_PostFlushNotify_dtor((void**)this + 7);
+    return QueuedFile_dtor_c79a0((QueuedFile*)this);
 }
 
 // sub_140434a40  name: BSFaceGenDB::TRI::QueuedHandles::`scalar deleting destructor'  // src: LE_MAP (??_GQueuedHandles@TRI@BSFaceGenDB@@UAEPAXI@Z, matched by vtable slot 0x0 of BSFaceGenDB::TRI::QueuedHandles)

@@ -45,15 +45,9 @@ void MemoryManager__AutoScrapBuffer::Destruct_140cddfd0() {
     bool isSentinel = (blockPtr == IsZeroAlloc_pZeroAddress);  // src: GUESS (medium)
     if (!(bool)(isSentinel | isSentinelXor)) {
         MemoryManager* heap;  // src: GUESS (high)
-        try {
-            heap = (MemoryManager*)MemoryManager_func_0b9b0();
-        } catch (...) { throw; }
+        heap = (MemoryManager*)MemoryManager_func_0b9b0();
         ScrapHeap* heapHandle;  // src: GUESS (medium)
-        try {
-            heapHandle = MemoryManager_GetThreadScrapHeap_dd7e0(heap, 0);
-        } catch (...) { throw; }
-        try {
-            heapHandle->Deallocate(blockPtr);
-        } catch (...) { throw; }
+        heapHandle = MemoryManager_GetThreadScrapHeap_dd7e0(heap, 0);
+        heapHandle->Deallocate(blockPtr);
     }
 }

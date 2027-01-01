@@ -2,7 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140abd370: writes "Alloc: [type@]" + " Size: <n>\n" to stream a3, then dumps a1+4 with the size field.
 #include <windows.h>
-#include "types/Struct_140aaf000.h"
+#include "types/hkOstream.h"
 #include "types/hkTrackerSnapshot.h"
 #include "global_names.h"
 
@@ -20,7 +20,7 @@ static_assert(sizeof(Struct_140abd370_a2) == 0x18, "Struct_140abd370_a2 layout")
 
 extern "C" void* hkOstream_write_char_const(char* self, const char*);  // 140aaf000
 extern "C" void* FindRangeEntryForAddress(char* self, long long key);  // 140abd180
-extern "C" Struct_140aaf000* hkOstream_write_void_const(char* self, void* a2);  // 140aaef40
+extern "C" hkOstream* hkOstream_write_void_const(char* self, void* a2);  // 140aaef40
 extern "C" void* write_hkOstream_hkScanReportUtil_MemorySize_const(void* self, long long* p);  // 140ac0630
 extern "C" void hkStackTracer_DumpStoredTrace(char* self, unsigned int v, char* s);  // 140ab2b50
 

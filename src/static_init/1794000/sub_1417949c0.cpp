@@ -3,17 +3,13 @@
 #include "types/SceneGraph.h"
 #include "global_names.h"  // global names
 extern "C" SceneGraph* DAT_143230740;
-extern "C" long sub_1417949c0() {
+extern "C" long sub_1417949c0() throw(...) {
   long result = 0;
-  try {
     SceneGraph* obj = Main_spWorldRoot;
     if (obj) {
-      result = _InterlockedExchangeAdd((volatile long*)&obj->_refCount, -1);
-      if (result == 1)
-        return ((long (*)(void*))(*(SceneGraph_vtbl**)obj)->DeleteThis)(obj);
+  result = _InterlockedExchangeAdd((volatile long*)&obj->_refCount, -1);
+  if (result == 1)
+    return ((long (*)(void*))(*(SceneGraph_vtbl**)obj)->DeleteThis)(obj);
     }
-  } catch (...) {
-    throw;
-  }
   return result;
 }

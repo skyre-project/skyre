@@ -1,6 +1,6 @@
 // name: Actor::GetCombatSpeedScale  // src: GUESS (confidence: low) (returns 1.0f default or sub_1408b4c00actor; resolves handle via BSPointerHandle::get and tests flag )
 // sub_1408d0fa0: returns 1.0f or sub_1408b4c00(a1) depending on flags at +0xC8 of TLS context object
-#include "types/Struct_140877130.h"
+#include "types/CombatController.h"
 #include "types/NiRefObject.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -70,7 +70,7 @@ struct RefGuard {
 }  // namespace
 
 extern "C" float sub_1408d0fa0(Struct_1408d0fa0_actor* actor /* src: GUESS (low) */) {
-    Struct_140877130* ctx = (Struct_140877130*)((Struct_1408d0fa0_unk158*)(((Struct_1408d0fa0_currentThread*)tls_currentThread)->threadContext))->combatController;  // src: GUESS (medium) TLS context object
+    CombatController* ctx = (CombatController*)((Struct_1408d0fa0_unk158*)(((Struct_1408d0fa0_currentThread*)tls_currentThread)->threadContext))->combatController;  // src: GUESS (medium) TLS context object
     Struct_1408d0fa0_target* target;  // src: GUESS (medium) object whose flags are tested
     unsigned int formHandle;  // src: GUESS (medium) handle taken from ctx
     // Use the direct pointer when set, otherwise fall back to the handle

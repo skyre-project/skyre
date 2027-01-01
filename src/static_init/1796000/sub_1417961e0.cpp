@@ -16,16 +16,12 @@ struct PlayerCharacter;
 // Release global refcounted sub-object (dec refcount at +0x28; if low 10 bits zero, call vslot 1 of +0x20).
 extern "C" PlayerCharacter* DAT_143230778;
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_1417961e0() {
-  try {
+extern "C" void sub_1417961e0() throw(...) {
     Struct_1417961e0_obj* obj = (Struct_1417961e0_obj*)g_pPlayer;
     if (obj) {
-      char* playerNodeRef = (char*)&obj->handleRefObject;
-      unsigned r = (unsigned)_InterlockedExchangeAdd((volatile long*)&obj->refCount, -1) - 1;
-      if ((r & 0x3ff) == 0)
-        ((NiRefObject*)playerNodeRef)->DeleteThis();
+  char* playerNodeRef = (char*)&obj->handleRefObject;
+  unsigned r = (unsigned)_InterlockedExchangeAdd((volatile long*)&obj->refCount, -1) - 1;
+  if ((r & 0x3ff) == 0)
+    ((NiRefObject*)playerNodeRef)->DeleteThis();
     }
-  } catch (...) {
-    throw;
-  }
 }

@@ -42,7 +42,7 @@ struct TriggerEntry : public bhkTTNode {
     SKD_METHOD TriggerEntry* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140408a30
     SKD_METHOD void Update(long long a2, char* outResult /* src: GUESS (medium) */, char allowMore /* src: GUESS (low) */); // sub_1404066c0
     SKD_METHOD char HandleCollidableInTrigger(hkpCollidable* refA /* src: GUESS (low) */, void* ctx__p); // sub_140406d80
-    SKD_METHOD void* ClearCurrentRefs();                // sub_140406fb0
+    __declspec(noinline) void* ClearCurrentRefs();                // sub_140406fb0
 };
 
 static_assert(sizeof(TriggerEntry) == 0x60, "TriggerEntry layout");

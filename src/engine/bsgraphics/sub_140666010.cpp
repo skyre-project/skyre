@@ -1,7 +1,6 @@
 // name: BSGraphics::UpdateDeviceStateFlags  // src: GUESS (confidence: low) (refreshes cached global flags from helper checks, resets fields at obj+0x211/+0x218, no clear class )
 // sub_140666010: refresh cached global state flags via sub_141169590/sub_1414eedf0/sub_1414eedd0
 #include "types/ImageSpaceManager.h"
-#include "types/Struct_14043c9d0.h"
 #include "global_names.h"  // global names
 struct ImageSpaceManager;
 extern "C" bool UI_HasFreezeFrameMenu(void* a);  // 141169590

@@ -93,7 +93,7 @@ struct BGSAction : public BGSKeyword {
     uint32_t pad2C;                           // 2C  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BGSAction* Construct();                  // sub_140388fb0
+    __declspec(noinline) BGSAction* Construct();                  // sub_140388fb0
     SKD_METHOD long long Destruct();                    // sub_140389010
     SKD_METHOD BGSAction* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140389080
 };

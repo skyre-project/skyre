@@ -1,6 +1,7 @@
 // VATS: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/VATS.h
 #include "types/VATS.h"
+#include "types/ActorEquipManager.h"
 #include "types/Struct_1405574f0.h"
 #include "types/BGSCameraShot.h"
 #include <windows.h>
@@ -19,7 +20,6 @@
 #include "types/TESObjectREFR.h"
 #include <xmmintrin.h>
 #include "global_names.h"  // global names
-#include "types/Struct_14067d590.h"
 #include "array_functor.h"  // BSTArrayAllocatorFunctorImage: stack image of a BSTArrayAllocatorFunctor
 #include <stdint.h>
 #include "types/BGSSaveGameBuffer.h"
@@ -110,11 +110,10 @@ extern "C" void PlayerCamera_StartVATSMode(long long p);  // 1408f9190
 extern "C" void PlayerCamera_StopVATSMode(long long p);  // 1408f9290
 struct BaseExtraList;
 struct PlayerControls;
-struct Struct_1406de5c0;
 extern "C" void PlayerControls_SetupHeldStatesForForceRelease(long long p);  // 1407ae8b0
 extern "C" void SendHUDMessage_PushHUDMode(const char* name);  // 140935090
 extern "C" void SendHUDMessage_PopHUDMode(const char* name);  // 1409350a0
-extern "C" unsigned long long ActorEquipManager_UnequipObject(Struct_1406de5c0* self, Actor* actor, TESBoundObject* item, BaseExtraList* list, unsigned count, long long handSlot, unsigned char queue, unsigned char force, unsigned char silent, unsigned char applyNow, s64 slotToReplace);  // 1406dcb00
+extern "C" unsigned long long ActorEquipManager_UnequipObject(ActorEquipManager* self, Actor* actor, TESBoundObject* item, BaseExtraList* list, unsigned count, long long handSlot, unsigned char queue, unsigned char force, unsigned char silent, unsigned char applyNow, s64 slotToReplace);  // 1406dcb00
 extern "C" PlayerCharacter* DAT_143230778;
 extern "C" long long DAT_1431a5478;
 extern "C" long long DAT_1431a5698;
@@ -327,15 +326,6 @@ static __forceinline void relRef_140808bf0(long long* obj /* src: GUESS (high) *
 }
 struct BGSSaveGameBuffer;
 extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer*, const void*, unsigned int, int, int);  // 140639f00
-namespace {
-// Struct_140809100_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140809100_self {
-    unsigned char _pad_0[0x80];
-    float scale;                        // 80  src: GUESS (low)
-    int flags;                          // 84  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140809100_self) == 0x88, "Struct_140809100_self layout");
-}
 struct TESObjectREFR;
 struct TESObjectWEAP;
 namespace {
@@ -368,16 +358,6 @@ struct HandleRef {
         }
     }
 };
-}
-namespace {
-// Struct_140806d20_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140806d20_self {
-    unsigned char _pad_0[0x28];
-    unsigned long long unk28;           // 28
-    void* subobject;                        // 30  src: GUESS (low)
-    unsigned long long unk38;           // 38
-};
-static_assert(sizeof(Struct_140806d20_self) == 0x40, "Struct_140806d20_self layout");
 }
 extern "C" unsigned long long GetGlobal_18010();  // 140318010
 namespace {
@@ -520,7 +500,7 @@ void VATS::SetMode(int mode /* src: GUESS (high) */) {
             self->wantsStranger = 1;
             TESBoundObject* ctrl = (TESBoundObject*)self->item;  // src: GUESS (low) controller
             if (ctrl) {
-                ActorEquipManager_UnequipObject((Struct_1406de5c0*)ActorEquipManager_pInstance, g_pPlayer, ctrl, (BaseExtraList*)self->extraList, 1, 0, false, false, true, false, 0);
+                ActorEquipManager_UnequipObject((ActorEquipManager*)ActorEquipManager_pInstance, g_pPlayer, ctrl, (BaseExtraList*)self->extraList, 1, 0, false, false, true, false, 0);
                 self->item = 0;
                 self->extraList = 0;
             }
@@ -653,12 +633,12 @@ bool VATS::DoVATSRangedKillCamera(Actor* target /* src: GUESS (medium) */, Actor
 // then store the item at the returned slot (if any).
 void VATS::QueueAction(long long item /* src: GUESS (medium) item pushed into the array */) {
     SKD_FN(140806840);
-    Struct_14067d590* self = (Struct_14067d590*)this;
+    VATS* self = (VATS*)this;
     if (item != 0) {
         // (fix 2026-10-27 functor sweep: retail {vtbl_1417e16e8, array} pair instead of an invented C++ functor)
-        BSTArrayAllocatorFunctorImage allocFn = {vtbl_1417e16e8, &self->commands};  // src: GUESS (medium) allocator functor pair
-        unsigned int slot = BSTArrayBase_AddUninitialized(&self->commandCount, &allocFn, self->unk10, 8);  // src: GUESS (medium) index of the new slot
-        if (slot != 0xffffffffu) (((long long*)self->commands))[slot] = item;
+        BSTArrayAllocatorFunctorImage allocFn = {vtbl_1417e16e8, &self->commandList.data};  // src: GUESS (medium) allocator functor pair
+        unsigned int slot = BSTArrayBase_AddUninitialized(&self->commandList.size, &allocFn, (*(uint32_t*)&self->commandList.capacity), 8);  // src: GUESS (medium) index of the new slot
+        if (slot != 0xffffffffu) (((long long*)self->commandList.data))[slot] = item;
     }
 }
 
@@ -666,10 +646,10 @@ void VATS::QueueAction(long long item /* src: GUESS (medium) item pushed into th
 // Prunes completed entries from the queue at a1+0x8 and updates the active smart pointer at a1+0xA8.
 void VATS::FreeHeadAction() {
     SKD_FN(1408068b0);
-    Struct_14067d590* self /* src: GUESS (high) */ = (Struct_14067d590*)this;
+    VATS* self /* src: GUESS (high) */ = (VATS*)this;
     uint32_t idx = 0;  // src: GUESS (medium)
     bool keepGoing = true;  // src: GUESS (medium)
-    uint32_t count = self->commandCount;  // src: GUESS (medium)
+    uint32_t count = self->commandList.size;  // src: GUESS (medium)
     if (!count)
         return;
 
@@ -677,7 +657,7 @@ void VATS::FreeHeadAction() {
         if (!keepGoing)
             break;
 
-        Struct_1408068b0_item* item = (Struct_1408068b0_item*)((char**)self->commands)[idx];  // src: GUESS (medium)
+        Struct_1408068b0_item* item = (Struct_1408068b0_item*)((char**)self->commandList.data)[idx];  // src: GUESS (medium)
         keepGoing = (idx == 0);
         if (idx != 0 && item->targetHandle != 0) {
             RefGuard ref;  // src: GUESS (medium)
@@ -699,39 +679,39 @@ void VATS::FreeHeadAction() {
         }
 
         if (keepGoing) {
-            ((char**)self->commands)[idx] = nullptr;
+            ((char**)self->commandList.data)[idx] = nullptr;
             if (item) {
                 delete (DelHelper*)item;
             }
         }
 
         ++idx;
-        count = self->commandCount;
+        count = self->commandList.size;
     } while (idx < count);
 
     if (idx != 0) {
         if (idx == count) {
-            if (self->commands != nullptr) {
-                self->commandCount = 0;
+            if (self->commandList.data != nullptr) {
+                self->commandList.size = 0;
                 count = 0;
             }
         } else {
-            BSTArrayBase_MoveItems(&self->commandCount, self->commands, 0, idx, count - idx, 8);
-            self->commandCount -= idx;
-            count = self->commandCount;
+            BSTArrayBase_MoveItems(&self->commandList.size, self->commandList.data, 0, idx, count - idx, 8);
+            self->commandList.size -= idx;
+            count = self->commandList.size;
         }
     }
 
     if (count != 0) {
-        Struct_1408068b0_first* first = (Struct_1408068b0_first*)*(char**)self->commands;  // src: GUESS (medium)
+        Struct_1408068b0_first* first = (Struct_1408068b0_first*)*(char**)self->commandList.data;  // src: GUESS (medium)
         if (first->isStrangerShot != 0) {
             Struct_1408068b0_oldPtr* oldPtr = (Struct_1408068b0_oldPtr*)self->attacker;  // src: GUESS (medium)
-            Struct_1408068b0_newPtr* newPtr = (Struct_1408068b0_newPtr*)self->unkB0;  // src: GUESS (medium)
+            Struct_1408068b0_newPtr* newPtr = (Struct_1408068b0_newPtr*)self->stranger;  // src: GUESS (medium)
             if ((char*)oldPtr != (char*)newPtr) {
                 if (newPtr) {
                     _InterlockedIncrement((volatile long*)&newPtr->refCount);
                 }
-                self->attacker = newPtr;
+                self->attacker = (Actor*)newPtr;
                 if (oldPtr) {
                     NiRefObject* rcObj = (NiRefObject*)&oldPtr->handleRefObject;  // src: GUESS (medium)
                     if (((_InterlockedExchangeAdd(&rcObj->_refCount, -1) - 1) & 0x3FF) == 0) {
@@ -852,10 +832,10 @@ void VATS::SetVATSLight(NiPointLight* id /* src: GUESS (medium) */, bool drop /*
 // sub_140809080: writes float fields a1+0x80 and a1+0x84 to sink a2 via sub_140639f00 (5-arg call), returns its result
 void* VATS::SaveGame(BGSSaveGameBuffer* sink /* src: GUESS (medium) */) {
     SKD_FN(140809080);
-    Struct_14067d590* self /* src: GUESS (medium) */ = (Struct_14067d590*)this;
-    float value = self->unk80;  // src: GUESS (medium)
+    VATS* self /* src: GUESS (medium) */ = (VATS*)this;
+    float value = self->magicTimeSlowdown;  // src: GUESS (medium)
     ((void* (*)(char*, const void*, unsigned, unsigned, int))BGSSaveGameBuffer_SaveDataEndian)((char*)sink, &value, 4u, 4u, 0);
-    value = self->unk84;
+    value = self->playerMagicTimeSlowdown;
     return ((void* (*)(char*, const void*, unsigned, unsigned, int))BGSSaveGameBuffer_SaveDataEndian)((char*)sink, &value, 4u, 4u, 0);
 }
 
@@ -863,7 +843,7 @@ void* VATS::SaveGame(BGSSaveGameBuffer* sink /* src: GUESS (medium) */) {
 // sub_140809100: read two floats via sub_140637e70, conditionally call sub_140ce3970, store to a1+0x80/0x84.
 void* VATS::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */) {
     SKD_FN(140809100);
-    Struct_140809100_self* self /* src: GUESS (medium) */ = (Struct_140809100_self*)this;
+    VATS* self /* src: GUESS (medium) */ = (VATS*)this;
     unsigned flagBits = 0x3F800000u;  // src: GUESS (low) second word, starts as 1.0f bits
     float scaleValue;  // src: GUESS (medium) first float read from stream
     // Reads go through BGSLoadGameBuffer::LoadDataEndian (sub_140637e70).
@@ -873,12 +853,12 @@ void* VATS::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */) {
     int flags = (int)flagBits;  // src: GUESS (low) second value stored as int
     if (scale > 0.0f) {
         ((unsigned char (*)(char* self, float scale, bool force))BSTimer_SetGlobalTimeMultiplier)(g_appTimer, scale, false);
-    } else if (self->scale > 0.0f) {
+    } else if (self->magicTimeSlowdown > 0.0f) {
         // Fall back to the global value when the new scale is not positive.
         ((unsigned char (*)(char* self, float scale, bool force))BSTimer_SetGlobalTimeMultiplier)(g_appTimer, kFloat_1_copy10, false);
     }
-    self->scale = scale;
-    self->flags = flags;
+    self->magicTimeSlowdown = scale;
+    (*(int*)&self->playerMagicTimeSlowdown) = flags;
     return 0;
 }
 
@@ -923,14 +903,14 @@ void VATS::UpdateMeleeAttack(void* request__p) {
 // sub_140806d20: clears self+0x28..0x38 and a dword global, calls sub_140318010, stores its result in a global
 unsigned long long VATS::ResetRuntimeData() {
     SKD_FN(140806d20);
-    Struct_140806d20_self* self = (Struct_140806d20_self*)this;
-    BGSCameraShot* subobject = (BGSCameraShot*)self->subobject;  // src: GUESS (low)
+    VATS* self = (VATS*)this;
+    BGSCameraShot* subobject = (BGSCameraShot*)self->cameraShot;  // src: GUESS (low)
     if (subobject)
         ((void (*)(BGSCameraShot* self))BGSCameraShot_FreeCamera)(subobject);
     eVATSCameraAction = 0;
-    self->unk28 = 0;
-    self->subobject = 0;
-    self->unk38 = 0;
+    (*(unsigned long long*)&self->cameraShotList) = 0;
+    self->cameraShot = 0;
+    (*(unsigned long long*)&self->safetyTime) = 0;
     unsigned long long value = GetGlobal_18010();  // src: GUESS (low)
     pForceDefaultCameraPath = value;
     return value;  // src: GUESS (low)

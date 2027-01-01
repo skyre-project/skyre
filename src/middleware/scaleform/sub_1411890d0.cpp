@@ -1,21 +1,21 @@
 // name: GRendererD3D1xImpl::BeginSubmitMask  // src: SCALEFORM_SDK (slot 40 of the vtable 141ab7768, where the header GRenderer.h has GRenderer::BeginSubmitMask)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1411890d0: state-stack dispatch on object (+0x498 vtable calls, +0x4a4 index, +0x4a8 top, +0x674 counter).
-#include "types/GVClass_141ab7768.h"
+#include "types/GRendererD3D1xImpl.h"
 #include <xmmintrin.h>
 #include "global_names.h"  // global names
 
 extern "C" char DAT_141829440[];
 
 namespace {
-inline void* Ob(char* a1) { return ((GVClass_141ab7768*)a1)->deviceContext; }
+inline void* Ob(char* a1) { return ((GRendererD3D1xImpl*)a1)->deviceContext; }
 typedef void (*Fn118)(void*, void*, void*, int);
 typedef void (*Fn120)(void*, void*, int);
 typedef void (*Fn1a8)(void*, void*, int, float, bool);
 inline void** Vt(void* o) { return *(void***)o; }
 }
 
-extern "C" void sub_1411890d0(GVClass_141ab7768* self /* src: GUESS (medium) */, int clearMode /* src: GUESS (medium) */) {
+extern "C" void sub_1411890d0(GRendererD3D1xImpl* self /* src: GUESS (medium) */, int clearMode /* src: GUESS (medium) */) {
     if (!self->isInitialized) return;
     __m128 clearColor = *(const __m128*)kVec4_1;
     self->isSubmittingMask = 1;

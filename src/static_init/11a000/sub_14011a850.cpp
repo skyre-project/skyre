@@ -26,18 +26,14 @@ struct AllocFunctor {
 };
 }
 
-extern "C" unsigned sub_14011a850(Struct_14011a850_a1* object /* src: GUESS (low) */, void** element /* src: GUESS (medium) */) {
+extern "C" unsigned sub_14011a850(Struct_14011a850_a1* object /* src: GUESS (low) */, void** element /* src: GUESS (medium) */) throw(...) {
     unsigned result;
-    try {
-        AllocFunctor f;
-        f.vt = (void*)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-        f.self = (char*)object;
-        result = BSTArrayBase_AddUninitialized((unsigned*)&object->count, (IAllocatorFunctor*)&f,
-                               object->capacity, 8);
-        if (result != 0xFFFFFFFFu)
-            ((void**)object->entries)[result] = *element;
-    } catch (...) {
-        throw;
-    }
+    AllocFunctor f;
+    f.vt = (void*)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
+    f.self = (char*)object;
+    result = BSTArrayBase_AddUninitialized((unsigned*)&object->count, (IAllocatorFunctor*)&f,
+                           object->capacity, 8);
+    if (result != 0xFFFFFFFFu)
+        ((void**)object->entries)[result] = *element;
     return result;
 }

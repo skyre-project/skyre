@@ -1,7 +1,6 @@
 // name: TESWaterSystem::CreateWaterNode  // src: GUESS (confidence: medium) (creates a 0xA-child node, walks children matching "River", builds bounds and shaders, calls AddWater)
 // sub_140522c10: builds water/river scene node children, collision bounds, and shaders
 #include "types/TES.h"
-#include "types/Struct_140ef51b0.h"
 #include "types/NiNode.h"
 #include "types/Struct_140522b00.h"
 #include "types/NiAlphaProperty.h"
@@ -187,7 +186,7 @@ extern "C" void sub_140522c10(Struct_140522b00* ctx /* src: GUESS (low) */) {
         do {
             void** children = (void**)waterNode->children;  // src: GUESS (medium)
             BSGeometry* child = (BSGeometry*)(children[childIdx]);  // src: GUESS (medium)
-            const Struct_140ef51b0* name = (Struct_140ef51b0*)*(const char**)&child->name.data;  // src: GUESS (medium)
+            const char* name = (const char*)*(const char**)&child->name.data;  // src: GUESS (medium)
             if (name && _stricmp((const char*)name, "River") == 0) {
                 Obj100* newObj100 = new Obj100();  // src: GUESS (low)
                 AssignRef((void**)((char*)child + 0x118), newObj100);

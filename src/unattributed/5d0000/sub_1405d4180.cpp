@@ -22,22 +22,18 @@ static_assert(sizeof(Struct_1405d4180_pair) == 0x10, "Struct_1405d4180_pair layo
 }
 
 // Releases the two refcounted sub-objects held at pair[1] and pair[0] (rc at +0x28, deleting dtor via vtbl+8).
-extern "C" void sub_1405d4180(Struct_1405d4180_pair* pair /* src: GUESS (medium) */) {
-    try {
-        Struct_1405d4180_child* child = (Struct_1405d4180_child*)pair->unk08;  // src: GUESS (medium)
-        if (child) {
-            unsigned newCount = _InterlockedExchangeAdd((volatile long*)&child->refCount, -1) - 1;  // src: GUESS (medium)
-            // Destroy only when the low 10 bits of the new count reach zero.
-            if ((newCount & 0x3ff) == 0)
-                ((NiRefObject*)&child->handleRefObject)->DeleteThis();
-        }
-        child = (Struct_1405d4180_child*)pair->unk00;
-        if (child) {
-            unsigned newCount = _InterlockedExchangeAdd((volatile long*)&child->refCount, -1) - 1;  // src: GUESS (medium)
-            if ((newCount & 0x3ff) == 0)
-                ((NiRefObject*)&child->handleRefObject)->DeleteThis();
-        }
-    } catch (...) {
-        throw;
+extern "C" void sub_1405d4180(Struct_1405d4180_pair* pair /* src: GUESS (medium) */) throw(...) {
+    Struct_1405d4180_child* child = (Struct_1405d4180_child*)pair->unk08;  // src: GUESS (medium)
+    if (child) {
+        unsigned newCount = _InterlockedExchangeAdd((volatile long*)&child->refCount, -1) - 1;  // src: GUESS (medium)
+        // Destroy only when the low 10 bits of the new count reach zero.
+        if ((newCount & 0x3ff) == 0)
+            ((NiRefObject*)&child->handleRefObject)->DeleteThis();
+    }
+    child = (Struct_1405d4180_child*)pair->unk00;
+    if (child) {
+        unsigned newCount = _InterlockedExchangeAdd((volatile long*)&child->refCount, -1) - 1;  // src: GUESS (medium)
+        if ((newCount & 0x3ff) == 0)
+            ((NiRefObject*)&child->handleRefObject)->DeleteThis();
     }
 }

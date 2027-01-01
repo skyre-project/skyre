@@ -5,10 +5,6 @@ struct Variant;
 extern "C" void BSScript_Variable_Cleanup(Variant* v);  // 141491a00
 extern "C" char DAT_143259160[];
 
-extern "C" void sub_1417ad9c0(void) {
-    try {
-        BSScript_Variable_Cleanup((Variant*)BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant);
-    } catch (...) {
-        throw;
-    }
+extern "C" void sub_1417ad9c0(void) throw(...) {
+    BSScript_Variable_Cleanup((Variant*)BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant);
 }

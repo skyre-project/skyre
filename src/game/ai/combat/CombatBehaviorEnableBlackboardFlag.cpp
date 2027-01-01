@@ -16,13 +16,6 @@ struct Struct_1408bb8d0_p2;
 struct Struct_1408bb8d0_p3;
 }
 namespace {
-// Struct_1408bb8d0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408bb8d0_a1 {
-    void* flagNode;  // 00  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1408bb8d0_a1) == 0x8, "Struct_1408bb8d0_a1 layout");
-}
-namespace {
 // Struct_1408bb8d0_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408bb8d0_ctx {
     unsigned char _pad_0[0x158];
@@ -123,7 +116,7 @@ static_assert(sizeof(Struct_1408bb920_t) == 0x160, "Struct_1408bb920_t layout");
 // sub_1408bb8d0: ORs a flag into the thread-local context and tail-calls sub_140872ff0.
 void CombatBehaviorEnableBlackboardFlag::Enter() {
     SKD_FN(1408bb8d0);
-    Struct_1408bb8d0_a1* flagNode = (Struct_1408bb8d0_a1*)this;
+    CombatBehaviorEnableBlackboardFlag* flagNode = (CombatBehaviorEnableBlackboardFlag*)this;
     Struct_1408bb8d0_slot* slot = (Struct_1408bb8d0_slot*)&tls_currentThread;
     Struct_1408bb8d0_ctx* ctx = slot->context;
     Struct_1408bb8d0_p1* tlsContext = ctx->tlsContext;

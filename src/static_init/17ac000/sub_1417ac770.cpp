@@ -4,10 +4,6 @@
 extern "C" void BSTimer_dtor(void* p);  // 140ce3e00
 extern "C" char DAT_143258d50[];
 
-extern "C" void sub_1417ac770() {
-    try {
-        BSTimer_dtor((void*)g_MapMenu_SetRenderLocalMap_data);
-    } catch (...) {
-        throw;
-    }
+extern "C" void sub_1417ac770() throw(...) {
+    BSTimer_dtor((void*)g_MapMenu_SetRenderLocalMap_data);
 }

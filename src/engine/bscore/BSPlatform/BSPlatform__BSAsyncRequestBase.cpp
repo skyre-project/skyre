@@ -72,35 +72,27 @@ BSPlatform__BSAsyncRequestBase* BSPlatform__BSAsyncRequestBase::BSAsyncFileReque
 __int64 BSPlatform__BSAsyncRequestBase::Destruct_1412b2090() {
     SKD_FN(1412b2090);
     BSAsyncRequest* self /* src: GUESS (high) */ = (BSAsyncRequest*)this;
-    try {
-        // store the class vtable pointer first, then tear down members and base
-        *((void**)self) = BSPlatform_BSAsyncRequestBase_vftable;
-        // +0x38 member is a BSFixedString (sub_140eb1100 = BSFixedString::Release)
-        BSFixedString_Release(&((BSPlatform__BSAsyncRequestBase*)self)->name);
-        return ((__int64 (*)(void*))std_shared_ptr_dtor_84e80)(((BSPlatform__BSAsyncRequestBase*)self)->unk18);
-    } catch (...) {
-        throw;
-    }
+    // store the class vtable pointer first, then tear down members and base
+    *((void**)self) = BSPlatform_BSAsyncRequestBase_vftable;
+    // +0x38 member is a BSFixedString (sub_140eb1100 = BSFixedString::Release)
+    BSFixedString_Release(&((BSPlatform__BSAsyncRequestBase*)self)->name);
+    return ((__int64 (*)(void*))std_shared_ptr_dtor_84e80)(((BSPlatform__BSAsyncRequestBase*)self)->unk18);
 }
 
 // sub_1412b3560  name: BSPlatform::BSAsyncRequestBase::~BSAsyncRequestBase  // src: GUESS (confidence: medium) (resets vptr to a base table, releases an owned object, tears down members; called from derived BSUpl)
 void BSPlatform__BSAsyncRequestBase::Destruct_1412b3560(long long unused /* src: GUESS (low) */) {
     SKD_FN(1412b3560);
-    try {
-        char** slots = (char**)&this->unk48;  // src: GUESS (medium)
-        char* owned = slots[7];  // src: GUESS (medium)
-        if (owned) {
-            // Owned object's self-slot is compared against the slot array itself.
-            bool b = (owned != (char*)slots);  // src: GUESS (medium)
-            (*(void (**)(void*, bool))(*(char**)owned + 0x20))(owned, b);
-            slots[7] = 0;
-        }
-        *(void**)this = BSPlatform_BSAsyncRequestBase_vftable;
-        BSFixedString_Release(&this->name);
-        std_shared_ptr_dtor_84e80(&this->unk18[0]);
-    } catch (...) {
-        throw;
+    char** slots = (char**)&this->unk48;  // src: GUESS (medium)
+    char* owned = slots[7];  // src: GUESS (medium)
+    if (owned) {
+        // Owned object's self-slot is compared against the slot array itself.
+        bool b = (owned != (char*)slots);  // src: GUESS (medium)
+        (*(void (**)(void*, bool))(*(char**)owned + 0x20))(owned, b);
+        slots[7] = 0;
     }
+    *(void**)this = BSPlatform_BSAsyncRequestBase_vftable;
+    BSFixedString_Release(&this->name);
+    std_shared_ptr_dtor_84e80(&this->unk18[0]);
 }
 
 // sub_1412b35d0  name: BSPlatform::BSAsyncRequestBase::~BSAsyncRequestBase  // src: GUESS (confidence: medium) (Base-class teardown: resets vtable, releases child via vcall +0x20, clears members; called from the )

@@ -1,5 +1,6 @@
 // NiPSysAirFieldSpreadCtlr: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiPSysAirFieldSpreadCtlr.h
+#include "ni_target_modifier.h"
 #include "mem_context.h"
 #include "types/NiObjectNET.h"
 #include "types/NiCloningProcess.h"
@@ -11,24 +12,6 @@
 #include <intrin.h>
 #include <stddef.h>
 #include "types/NiPSysAirFieldModifier.h"
-
-namespace {
-// Struct_140fa61f0_chain: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140fa61f0_chain {
-    unsigned char _pad_0[0x8];
-    char* next;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140fa61f0_chain) == 0x10, "Struct_140fa61f0_chain layout");
-}
-
-namespace {
-// Struct_140fa61f0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140fa61f0_entry {
-    unsigned char _pad_0[0x10];
-    char* name;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140fa61f0_entry) == 0x18, "Struct_140fa61f0_entry layout");
-}
 
 namespace {
 struct Struct_140fa61f0_node;
@@ -44,14 +27,6 @@ struct Struct_140fa61f0_node {
 static_assert(sizeof(Struct_140fa61f0_node) == 0x18, "Struct_140fa61f0_node layout");
 }
 
-namespace {
-// Struct_140fa61f0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140fa61f0_owner {
-    unsigned char _pad_0[0x168];
-    Struct_140fa61f0_node* modifierListHead;  // 168  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140fa61f0_owner) == 0x170, "Struct_140fa61f0_owner layout");
-}
 #include <stdint.h>
 #include "global_names.h"  // global names
 #include "new_object.h"
@@ -67,7 +42,6 @@ struct NiPSysAirFieldSpreadCtlr : NiPSysModifierFloatCtlr {
 }  // namespace made
 extern "C" char DAT_141a618f8[];
 extern "C" void NiPSysModifierFloatCtlr_CopyMembers();  // 140fc0920
-extern "C" void** NiPSysModifierFloatCtlr_ctor(void** self);  // 140fc0d30
 extern "C" char DAT_14331f228[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct MemoryManager;
@@ -87,18 +61,10 @@ extern "C" unsigned DAT_14369a278;
 // sub_140fa5fb0: TLS-tagged allocate+construct NiPSysInitialRotAngleCtlr (0x60 bytes), call helper, restore tag.
 void** NiPSysAirFieldSpreadCtlr::CreateClone(NiCloningProcess* arg /* src: FO4_PDB */ /* src: GUESS (low) */) {
     SKD_FN(140fa5fb0);
-    AutoMemContext g(MC_GB_PARTICLES);  // src: GUESS (medium) (RAII tag set for the allocation, restored on return)
-    void** mem = (void**)MemoryManager::Instance().Allocate(0x60ULL, 0, false);  // src: GUESS (medium)
-    void** result;  // src: GUESS (medium)
-    if (mem) {
-        ::NiPSysModifierFloatCtlr_ctor(mem);
-        *mem = NiPSysAirFieldSpreadCtlr_vftable;
-        result = mem;
-    } else {
-        result = nullptr;
-    }
-    ((void (*)(char*, void*, void*))NiPSysModifierFloatCtlr_CopyMembers)((char*)this, result, arg);
-    return result;
+    AutoMemContext context(MC_GB_PARTICLES);
+    void** clone = (void**)new made::NiPSysAirFieldSpreadCtlr;
+    ((void (*)(char*, void*, void*))NiPSysModifierFloatCtlr_CopyMembers)((char*)this, clone, arg);
+    return clone;
 }
 
 // sub_140fa6190  name: NiPSysAirFieldSpreadCtlr::NiPSysAirFieldSpreadCtlr  // src: FO4_PDB (order: between 140fa5fb0 and 140fa61f0; same size, bytes alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 33, here 33)
@@ -121,39 +87,9 @@ NiPSysAirFieldSpreadCtlr* NiPSysAirFieldSpreadCtlr::Construct_140fa61c0() {
 }
 
 // sub_140fa61f0  name: NiPSysAirFieldSpreadCtlr::InterpTargetIsCorrectType  // src: FNV_XBOX_PDB (vtable slot 0x3c of NiPSysAirFieldSpreadCtlr, by order between named slots)
-// sub_140fa61f0: walk a2->list(+0x168) for node whose key matches a1+0x50, then walk its chain to DAT_14331f228; returns bool.
 bool NiPSysAirFieldSpreadCtlr::InterpTargetIsCorrectType(NiObjectNET* owner__p /* src: FO4_PDB */ /* src: GUESS (low) */) {
     SKD_FN(140fa61f0);
-    Struct_140fa61f0_owner* owner = (Struct_140fa61f0_owner*)owner__p;
-    Struct_140fa61f0_node* node;  // src: GUESS (medium) list node at owner+0x168
-    Struct_140fa61f0_entry* entry;  // src: GUESS (medium) entry whose key matches this->unk50
-    Struct_140fa61f0_chain* chain;  // src: GUESS (medium) walks the entry's chain
-    if (!((NiPSysModifierCtlr*)this)->InterpTargetIsCorrectType((char*)owner))
-        goto L6;
-    node = owner->modifierListHead;
-    if (!node)
-        goto L6;
-    for (;;) {
-        entry = (Struct_140fa61f0_entry*)node->modifier;
-        node = node->next;
-        if (entry) {
-            if (entry->name == (char*)(*(void**)&this->modifierName))
-                break;
-        }
-        if (!node)
-            goto L6;
-    }
-    chain = (Struct_140fa61f0_chain*)(*(char* (**)(char*))(*(char**)entry + 0x10))((char*)entry);
-    if (chain) {
-        while ((char*)chain != (char*)NiPSysAirFieldModifier_ms_RTTI) {
-            chain = (Struct_140fa61f0_chain*)chain->next;
-            if (!chain)
-                return 0;
-        }
-        return 1;
-    }
-L6:
-    return 0;
+    return modifier_ctlr::TargetHasModifier(this, owner__p, NiPSysAirFieldModifier_ms_RTTI);
 }
 
 // sub_140fa6390  name: NiPSysAirFieldSpreadCtlr::~NiPSysAirFieldSpreadCtlr  // src: FNV_XBOX_PDB (vtable slot 0x0 of NiPSysAirFieldSpreadCtlr, by order between named slots)

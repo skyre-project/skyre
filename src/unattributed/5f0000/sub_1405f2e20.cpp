@@ -26,24 +26,20 @@ static_assert(sizeof(Struct_1405f2e20_self) == 0x58, "Struct_1405f2e20_self layo
 struct BSStr;
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710: BSString::Set
 
-extern "C" void* sub_1405f2e20(Struct_1405f2e20_self* record /* src: GUESS (medium) */, unsigned id /* src: GUESS (medium) */, const char* str0 /* src: GUESS (low) */, unsigned value18 /* src: GUESS (low) */, const char* str1 /* src: GUESS (low) */, const char* str2 /* src: GUESS (low) */) {
+extern "C" void* sub_1405f2e20(Struct_1405f2e20_self* record /* src: GUESS (medium) */, unsigned id /* src: GUESS (medium) */, const char* str0 /* src: GUESS (low) */, unsigned value18 /* src: GUESS (low) */, const char* str1 /* src: GUESS (low) */, const char* str2 /* src: GUESS (low) */) throw(...) {
     Struct_1405f2e20_self* self = record;  // src: GUESS (low)
-    try {
-        self->entryId = id;
-        self->primaryText = 0;
-        self->unk10 = 0;
-        BSString_Set_0d710(&self->primaryText, str0, 0);
-        self->unk18 = value18;
-        self->unk28 = 0;
-        self->unk30 = 0;
-        self->secondaryText = 0;
-        self->unk40 = 0;
-        BSString_Set_0d710(&self->secondaryText, str1, 0);
-        self->tertiaryText = 0;
-        self->unk50 = 0;
-        BSString_Set_0d710(&self->tertiaryText, str2, 0);
-    } catch (...) {
-        throw;
-    }
+    self->entryId = id;
+    self->primaryText = 0;
+    self->unk10 = 0;
+    BSString_Set_0d710(&self->primaryText, str0, 0);
+    self->unk18 = value18;
+    self->unk28 = 0;
+    self->unk30 = 0;
+    self->secondaryText = 0;
+    self->unk40 = 0;
+    BSString_Set_0d710(&self->secondaryText, str1, 0);
+    self->tertiaryText = 0;
+    self->unk50 = 0;
+    BSString_Set_0d710(&self->tertiaryText, str2, 0);
     return record;  // src: GUESS (low)
 }

@@ -82,7 +82,7 @@ long long BGSScriptEvent::CreateMembers() {
     SKD_FN(140532500);
     AllocFn allocFn;  // src: GUESS (medium) allocator functor passed to the array growth call
     unsigned index;  // src: GUESS (medium) slot returned by the array allocator
-    try {
+    {
         allocFn.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         allocFn.p = &BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_BGSScriptEvent_MemberArray;
         index = BSTArrayBase_AddUninitialized(g_BGSScriptEvent_CreateMembers_BSTArrayBase, &allocFn, g_BGSScriptEvent_CreateMembers_int, 0x18);
@@ -125,7 +125,5 @@ long long BGSScriptEvent::CreateMembers() {
         if (index != 0xFFFFFFFFu)
             return (long long)BGSStoryEventMember_ctor(((Struct_140532500_DAT_1432040f0_el*)BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_BGSScriptEvent_MemberArray)[index].eventMember, 3, str_Value2, str_V2);
         return index;
-    } catch (...) {
-        throw;
     }
 }

@@ -38,43 +38,35 @@ BSLightingShaderMaterialParallaxOcc* BSLightingShaderMaterialParallaxOcc::Constr
 // sub_1415261b0  name: BSLightingShaderMaterialParallaxOcc::~BSLightingShaderMaterialParallaxOcc  // src: FO4_PDB (order: between 1415260f0 and 141526240; bytes partly alike, no other candidate close, 2 direct neighbours paired; FO4 size 100, here 127)
 void BSLightingShaderMaterialParallaxOcc::Destruct() {
     SKD_FN(1415261b0);
-    try {
-        *(char**)this = BSLightingShaderMaterialParallaxOcc_vftable;
-        // +0xA0 is heightTexture (NiPointer); released here with a refcount decrement at +8
-        NiSourceTexture* heightTexRef = this->heightTexture;  // src: GUESS (medium)
-        if (heightTexRef) {
-            this->heightTexture = nullptr;
-            if (_InterlockedExchangeAdd((volatile long*)&heightTexRef->_refCount, -1) == 1)
-                heightTexRef->DeleteThis();
-        }
-        // second read of the same slot; releases again if it is still non-null
-        NiSourceTexture* heightTexRefAfter = this->heightTexture;  // src: GUESS (medium)
-        if (heightTexRefAfter && _InterlockedExchangeAdd((volatile long*)&heightTexRefAfter->_refCount, -1) == 1)
-            heightTexRefAfter->DeleteThis();
-        this->BSLightingShaderMaterialBase::Destruct();
-    } catch (...) {
-        throw;
+    *(char**)this = BSLightingShaderMaterialParallaxOcc_vftable;
+    // +0xA0 is heightTexture (NiPointer); released here with a refcount decrement at +8
+    NiSourceTexture* heightTexRef = this->heightTexture;  // src: GUESS (medium)
+    if (heightTexRef) {
+        this->heightTexture = nullptr;
+        if (_InterlockedExchangeAdd((volatile long*)&heightTexRef->_refCount, -1) == 1)
+            heightTexRef->DeleteThis();
     }
+    // second read of the same slot; releases again if it is still non-null
+    NiSourceTexture* heightTexRefAfter = this->heightTexture;  // src: GUESS (medium)
+    if (heightTexRefAfter && _InterlockedExchangeAdd((volatile long*)&heightTexRefAfter->_refCount, -1) == 1)
+        heightTexRefAfter->DeleteThis();
+    this->BSLightingShaderMaterialBase::Destruct();
 }
 
 // sub_141526240  name: BSLightingShaderMaterialParallaxOcc::Create  // src: COMMONLIB (vtable slot 0x1: BSShaderMaterial* Create() override)
 // Allocates and constructs a BSLightingShaderMaterialParallaxOcc (0xB0 bytes), returns it or null.
 void* BSLightingShaderMaterialParallaxOcc::Create() {
     SKD_FN(141526240);
-    try {
-        BSLightingShaderMaterialParallaxOcc* allocated = (BSLightingShaderMaterialParallaxOcc*)MemoryManager::Instance().Allocate(0xB0, 0, 0);  // src: GUESS (high) raw allocation result
-        BSLightingShaderMaterialParallaxOcc* material = allocated;  // src: GUESS (medium) new ParallaxOcc material
-        if (allocated) {
-            material->BSLightingShaderMaterialBase::Construct();  // src: GUESS (low)
-            *(void**)material = BSLightingShaderMaterialParallaxOcc_vftable;
-            material->heightTexture = nullptr;  // src: GUESS (medium) field at 0xA0 cleared on construction
-            *(unsigned long long*)&material->parallaxOccMaxPasses = 0;
-            return material;  // src: GUESS (low)
-        }
-        return allocated;  // src: GUESS (low)
-    } catch (...) {
-        throw;
+    BSLightingShaderMaterialParallaxOcc* allocated = (BSLightingShaderMaterialParallaxOcc*)MemoryManager::Instance().Allocate(0xB0, 0, 0);  // src: GUESS (high) raw allocation result
+    BSLightingShaderMaterialParallaxOcc* material = allocated;  // src: GUESS (medium) new ParallaxOcc material
+    if (allocated) {
+        material->BSLightingShaderMaterialBase::Construct();  // src: GUESS (low)
+        *(void**)material = BSLightingShaderMaterialParallaxOcc_vftable;
+        material->heightTexture = nullptr;  // src: GUESS (medium) field at 0xA0 cleared on construction
+        *(unsigned long long*)&material->parallaxOccMaxPasses = 0;
+        return material;  // src: GUESS (low)
     }
+    return allocated;  // src: GUESS (low)
 }
 
 // sub_1415262d0  name: BSLightingShaderMaterialParallaxOcc::CopyMembers  // src: COMMONLIB (vtable slot 0x2: void CopyMembers(BSShaderMaterial* a_src) override)

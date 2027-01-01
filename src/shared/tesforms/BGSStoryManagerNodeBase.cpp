@@ -110,19 +110,15 @@ void BGSStoryManagerNodeBase::Destruct() {
 // BGSStoryManagerNodeBase::~BGSStoryManagerNodeBase (deleting when bit0 set)
 BGSStoryManagerNodeBase* BGSStoryManagerNodeBase::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1401c7260);
-    try {
-        // install the base-class vtable before tearing down members
-        (*(void**)this) = BGSStoryManagerNodeBase_vftable;
-        this->ClearData_140536120();
-        // conditions list lives at 0x40; tear it down before the base destructor
-        TESCondition_dtor((Node**)&this->conditions);
-        this->TESForm::Destruct();
-        // bit0 requests the deleting variant: free the object after destruction
-        if (flags & 1)
-            operator_delete_sized(this, 0x48);
-    } catch (...) {
-        throw;
-    }
+    // install the base-class vtable before tearing down members
+    (*(void**)this) = BGSStoryManagerNodeBase_vftable;
+    this->ClearData_140536120();
+    // conditions list lives at 0x40; tear it down before the base destructor
+    TESCondition_dtor((Node**)&this->conditions);
+    this->TESForm::Destruct();
+    // bit0 requests the deleting variant: free the object after destruction
+    if (flags & 1)
+        operator_delete_sized(this, 0x48);
     return this;
 }
 

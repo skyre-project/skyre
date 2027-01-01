@@ -48,7 +48,7 @@ struct CombatBehaviorTreeRootNode : public CombatBehaviorTreeNode {
     SKD_METHOD CombatBehaviorTreeRootNode* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_1408744c0
     SKD_METHOD void Enter(char* obj /* src: GUESS (low) receives the +0x140 field */);         // sub_1408756c0
     SKD_METHOD int64_t LoadGame(void* ctx /* src: GUESS (low) */);             // sub_140875770
-    SKD_METHOD void* GetSingleton();                    // sub_1408757a0
+    __declspec(noinline) void* GetSingleton();                    // sub_1408757a0
     SKD_METHOD void Update_140875700(CombatBehaviorThread* thread /* src: GUESS (medium) */); // sub_140875700
 };
 

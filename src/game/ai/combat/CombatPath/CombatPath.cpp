@@ -10,7 +10,7 @@
 #include "types/CombatTargetLocation.h"
 #include "types/CombatController.h"
 #include "types/Struct_140194c20.h"
-#include "types/Struct_1407a9f20.h"
+#include "types/RefCountedArray.h"
 #include "types/IMovementControllerRegisterInterface.h"
 #include "types/CombatPathingRequest.h"
 #include "types/CombatPath.h"
@@ -1033,10 +1033,10 @@ long long CombatPath::AddPathRecord(unsigned* record /* src: GUESS (medium) */) 
     if (ownerRef) {
         // take a temporary ref on the owner for the duration of this call
         _InterlockedIncrement((volatile long*)&ownerRef->refCount);
-        Struct_1407a9f20* holder = (Struct_1407a9f20*)ownerRef->pathRecords;  // src: GUESS (medium)
+        RefCountedArray* holder = (RefCountedArray*)ownerRef->pathRecords;  // src: GUESS (medium)
         if (!holder) {
             Opaque_1408d9320_newHolder* newHolder = (Opaque_1408d9320_newHolder*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium)
-            holder = (Struct_1407a9f20*)newHolder;
+            holder = (RefCountedArray*)newHolder;
             if (newHolder) {
                 BSTArrayHeapAllocator_ctor((char*)newHolder);
                 BSTArrayBase_ctor((char*)&holder->entryCount);
@@ -1046,7 +1046,7 @@ long long CombatPath::AddPathRecord(unsigned* record /* src: GUESS (medium) */) 
             }
             if (holder)
                 _InterlockedIncrement(&holder->refCount);
-            Struct_1407a9f20* oldHolder = (Struct_1407a9f20*)ownerRef->pathRecords;  // src: GUESS (medium) [retyped oldHolder -> Struct_1407a9f20: GUESS (confidence: low), read off the code]
+            RefCountedArray* oldHolder = (RefCountedArray*)ownerRef->pathRecords;  // src: GUESS (medium) [retyped oldHolder -> RefCountedArray: GUESS (confidence: low), read off the code]
             if (oldHolder != holder) {
                 if (holder)
                     _InterlockedIncrement(&holder->refCount);

@@ -16,11 +16,11 @@ struct BSScript__UnlinkedTypes__InstructionStream {
     SKD_METHOD unsigned* BuildLinkedStreamAndClearSelf(BSScript__ByteCode__PackedInstructionStream* out /* src: GUESS (medium) */); // sub_1414d7d00
     SKD_METHOD void ForEachInstruction(BSScript__UnlinkedTypes__InstructionStream__InstructionFunctor* visitor /* src: GUESS (medium) */); // sub_1414d85d0
     SKD_METHOD void AddToStringTable(void* outputSet__p); // sub_1414d86c0
-    SKD_METHOD unsigned char WriteToStorage(void* source__p, void* target__p); // sub_1414d8700
+    __declspec(noinline) unsigned char WriteToStorage(void* source__p, void* target__p); // sub_1414d8700
     SKD_METHOD void* AddArgument(void* arArgument__p);  // sub_1414d8e40
     SKD_METHOD unsigned long long LookupVariables(void* scriptData__p, void* lookupCtx__p, clib::BSTScatterTable* classMap /* src: GUESS (medium) */, BSScript__ErrorLogger* log /* src: GUESS (medium) */, const char** scriptName /* src: GUESS (medium) */, const char** funcName /* src: GUESS (medium) */); // sub_1414d76c0
     SKD_METHOD char* InstructionStream(unsigned count /* src: GUESS (high) */); // sub_1414d7230
-    SKD_METHOD char* InstructionStream_1414d72d0(clib::BSTArray<void>* entries /* src: GUESS (medium) */, clib::BSTArray<void>* list /* src: GUESS (medium) */); // sub_1414d72d0
+    __declspec(noinline) char* InstructionStream_1414d72d0(clib::BSTArray<void>* entries /* src: GUESS (medium) */, clib::BSTArray<void>* list /* src: GUESS (medium) */); // sub_1414d72d0
     SKD_METHOD void Swap(void* rhs__p);                 // sub_1414d74d0
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known

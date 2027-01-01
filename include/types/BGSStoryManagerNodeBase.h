@@ -107,7 +107,7 @@ struct BGSStoryManagerNodeBase : public BGSStoryManagerTreeForm {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void Destruct();                         // sub_1401c69a0
-    SKD_METHOD BGSStoryManagerNodeBase* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1401c7260
+    __declspec(noinline) BGSStoryManagerNodeBase* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1401c7260
     SKD_METHOD char ClearData_140536120();              // sub_140536120
     SKD_METHOD char InitItemImpl_1405363e0();           // sub_1405363e0
 };

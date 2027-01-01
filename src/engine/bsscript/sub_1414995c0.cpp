@@ -20,22 +20,18 @@ extern "C" void BSTArrayBase_dtor_e0ca0(void*);  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 
-extern "C" void sub_1414995c0(Struct_1414995c0_self* self /* src: GUESS (medium) */, VariantBufferDescriptor* arg /* src: GUESS (low) */) {
+extern "C" void sub_1414995c0(Struct_1414995c0_self* self /* src: GUESS (medium) */, VariantBufferDescriptor* arg /* src: GUESS (low) */) throw(...) {
     char* elem = self->elements;  // src: GUESS (medium) element array base at +8
     unsigned int* countPtr = (unsigned int*)&self->count;  // src: GUESS (medium) element count at +0x18
     if (elem) {
         if (*countPtr) {
             unsigned int remaining = *countPtr;  // src: GUESS (medium) loop counter
-            try {
-                do {
-                    BSScript_BoundScript_SimpleValue_DestructValue((MemoryManager*)(elem + 8), arg);
-                    BSFixedString_Release(elem);
-                    elem += 0x20;
-                    --remaining;
-                } while (remaining);
-            } catch (...) {
-                throw;
-            }
+            do {
+                BSScript_BoundScript_SimpleValue_DestructValue((MemoryManager*)(elem + 8), arg);
+                BSFixedString_Release(elem);
+                elem += 0x20;
+                --remaining;
+            } while (remaining);
         }
         BSScrapArrayAllocator_Deallocate(self);
         *countPtr = 0;

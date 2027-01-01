@@ -63,19 +63,22 @@ struct GASArrayObject {
 
     // flat union member was: const GASArrayObject_vtbl* vtbl;              // classhdr: vtable access
 
-    unsigned char _pad_8[0x18];
-    unsigned char unk20[0x8];                 // 20
+    unsigned char _pad_8[0x8];
+    int32_t refCount;                         // 10  // src: GUESS (confidence: medium) (low bits checked and lowered before release)
+    unsigned char _pad_14[0xC];
+    void* unk20;                              // 20  // src: SHAPE (the vtable of the GASObjectInterface part)
     unsigned char _pad_28[0x28];
     uint64_t unk50;                           // 50
     uint64_t pWatchpoints;                    // 58  // src: SCALEFORM_SDK +0x58 (old: unk58)
     unsigned char _pad_60[0x8];
     char* unk68;                              // 68
-    unsigned char _pad_70[0x4];
-    uint8_t unk74;                            // 74
-    unsigned char _pad_75[0x3];
-    unsigned char _pad_78[0x18];
+    void* elements;                           // 70  // src: GUESS (confidence: medium) (gfx::ArrayObject in include/gfx_array_object.h: storage of the array, indexed for every element)
+    uint64_t elementCount;                    // 78  // src: GUESS (confidence: high) (limit of the loops over the elements, set by resize)
+    uint64_t elementCapacity;                 // 80  // src: GUESS (confidence: medium) (compared with the new size before the storage grows)
+    uint64_t unk88;                           // 88  // src: SHAPE (a GStringLH, made by its constructor)
     int32_t recursionDepth;                   // 90  // src: GUESS (confidence: medium) (raised on entry, an error is logged at the limit)
-    unsigned char _pad_94[0x4];
+    uint8_t hasOwnLength;                     // 94  // src: GUESS (confidence: medium) (as in gfx::ArrayObject: a script has stored something else as length)
+    unsigned char _pad_95[0x3];
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void GAS_ArrayJoin();                    // sub_140d67b60
@@ -85,7 +88,6 @@ struct GASArrayObject {
 static_assert(sizeof(GASArrayObject) == 0x98, "GASArrayObject layout");
 static_assert(offsetof(GASArrayObject, unk50) == 0x50, "GASArrayObject layout");
 static_assert(offsetof(GASArrayObject, pWatchpoints) == 0x58, "GASArrayObject layout");
-static_assert(offsetof(GASArrayObject, unk74) == 0x74, "GASArrayObject layout");
 static_assert(offsetof(GASArrayObject, unk20) == 0x20, "GASArrayObject layout");
 static_assert(offsetof(GASArrayObject, unk68) == 0x68, "GASArrayObject layout");
 static_assert(offsetof(GASArrayObject, recursionDepth) == 0x90, "GASArrayObject layout");

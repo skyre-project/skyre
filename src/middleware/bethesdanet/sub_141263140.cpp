@@ -24,16 +24,12 @@ static_assert(sizeof(Struct_141263140_s) == 0x18, "Struct_141263140_s layout");
 }
 extern "C" void FixedString_Append_71270(void* dst, void* src, unsigned long long n);  // 141271270
 
-extern "C" void* sub_141263140(void* self, Struct_141263140_s* s) {
+extern "C" void* sub_141263140(void* self, Struct_141263140_s* s) throw(...) {
     Struct_141263140_d* d = (Struct_141263140_d*)self;
-    try {
-        d->length = 0;
-        d->inlineText = 0;
-        FixedString_Append_71270(self, &s->inlineText, s->length);
-        s->length = 0;
-        s->inlineText = 0;
-    } catch (...) {
-        throw;
-    }
+    d->length = 0;
+    d->inlineText = 0;
+    FixedString_Append_71270(self, &s->inlineText, s->length);
+    s->length = 0;
+    s->inlineText = 0;
     return self;
 }

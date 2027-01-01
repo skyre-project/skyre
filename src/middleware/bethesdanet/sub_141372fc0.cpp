@@ -1,6 +1,6 @@
 // name: bnet::Mods::PurchaseRequest::PurchaseRequest_141372fc0  // src: GUESS (confidence: medium) (constructor: sets up the base request, sets the vtable 141afa7b8 and stores the arguments; class from the error texts of its answer handler)
 // locals: src: GUESS (confidence: medium) (named from their use)
-#include "types/Struct_14134dc00.h"
+#include "bnet_request_object.h"
 #include <intrin.h>
 #include "global_names.h"
 
@@ -47,23 +47,23 @@ extern "C" long long bnet_Request_AddPersistentUserIdHeader(void* a1, void* sess
 extern "C" void bnet_Request_AddHeader_d4050(void* a, void* b);  // 1413d4050
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" char* sub_141372fc0(Struct_14134dc00* self, void** account /* src: GUESS (low) */, void* priceId /* src: GUESS (medium) */, void** callbackRef /* src: GUESS (medium) */) {
+extern "C" char* sub_141372fc0(bnet::JsonRequest* self, void** account /* src: GUESS (low) */, void* priceId /* src: GUESS (medium) */, void** callbackRef /* src: GUESS (medium) */) {
     void* tokenSession[2];
     void* userSession[2];
     void* acceptType;
 
     bnet_Request_ctor_d39a0(self, 10, str_ugcmodsV2Purchase, 1, 0, 0);
-    self->unk00 = bnet_Mods_PurchaseRequest_Base_vftable;
-    JsonWriter_ctor_ffec0((char*)&self->jsonWriter);
-    self->callback = callbackRef[0];
-    self->callbackDeleter = callbackRef[1];
+    bnet::SetVtbl(self, bnet_Mods_PurchaseRequest_Base_vftable);
+    JsonWriter_ctor_ffec0((char*)bnet::WriterOf(self));
+    self->callback.object = callbackRef[0];
+    self->callback.deleter = (void (*)(void*))callbackRef[1];
     callbackRef[0] = 0;
     callbackRef[1] = 0;
     self->error = 0;
     bnet_Request_AddAgentHeader_73540((char*)self);
     acceptType = wstr_ApplicationJson;
     bnet_Request_AddHeader_49740((char*)self, wstr_Accept, &acceptType);
-    self->unk00 = DAT_141afa7b8;
+    bnet::SetVtbl(self, DAT_141afa7b8);
     bnet_Request_AddStandardHeaders(self);
 
     tokenSession[0] = 0;
@@ -91,11 +91,11 @@ extern "C" char* sub_141372fc0(Struct_14134dc00* self, void** account /* src: GU
     userSession[1] = d;
     bnet_Request_AddPersistentUserIdHeader(self, userSession);
     bnet_Request_AddHeader_d4050(self, str_ApplicationJson);
-    JsonWriter_BeginObject((char*)&self->jsonWriter);
-    JsonWriter_WritePriceId_738d0((char*)&self->jsonWriter, priceId);
+    JsonWriter_BeginObject((char*)bnet::WriterOf(self));
+    JsonWriter_WritePriceId_738d0((char*)bnet::WriterOf(self), priceId);
     void* r = bnet_GetLibrarySettings();
     sub_1412fe180((char*)r);
-    JsonWriter_EndObject((char*)&self->jsonWriter);
+    JsonWriter_EndObject((char*)bnet::WriterOf(self));
 
     volatile long* controlBlock = (volatile long*)account[1];
     if (controlBlock) {

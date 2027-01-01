@@ -16,21 +16,17 @@ extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void sub_1417b7990(void);
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" int sub_1400f5850(void* unusedArg /* src: GUESS (low) */) {
+extern "C" int sub_1400f5850(void* unusedArg /* src: GUESS (low) */) throw(...) {
     unsigned typeID;
     void* factory;
     char inserted;
-    try {
-        if (MovementMessageNewPath_GetClassType_icrc == 0) {
-            BSCRC32_GenerateCRC_e2240(&MovementMessageNewPath_GetClassType_icrc, "MovementMessageNewPath", 0);
-        }
-        typeID = MovementMessageNewPath_GetClassType_icrc;
-        *(void**)&DAT_1433511c8 = (void*)AutoRegisterFactory_BSTDerivedCreator_MovementMessageNewPath_MovementMessage_BSTSmartPointerPathingFactoryMana;
-        factory = (void*)&DAT_1433511c8;
-        BSTScatterTable_Insert_a6be0((char*)BSTSingletonImplicit_QInstance_a6e20() + 8, &typeID, (void**)&factory, &inserted);
-        *(void**)&DAT_1433511c8 = (void*)AutoRegisterPathing_MovementMessageNewPath_BSTSmartPointerPathingFactoryManager_MovementMessage_64_vftable;
-    } catch (...) {
-        throw;
+    if (MovementMessageNewPath_GetClassType_icrc == 0) {
+        BSCRC32_GenerateCRC_e2240(&MovementMessageNewPath_GetClassType_icrc, "MovementMessageNewPath", 0);
     }
+    typeID = MovementMessageNewPath_GetClassType_icrc;
+    *(void**)&DAT_1433511c8 = (void*)AutoRegisterFactory_BSTDerivedCreator_MovementMessageNewPath_MovementMessage_BSTSmartPointerPathingFactoryMana;
+    factory = (void*)&DAT_1433511c8;
+    BSTScatterTable_Insert_a6be0((char*)BSTSingletonImplicit_QInstance_a6e20() + 8, &typeID, (void**)&factory, &inserted);
+    *(void**)&DAT_1433511c8 = (void*)AutoRegisterPathing_MovementMessageNewPath_BSTSmartPointerPathingFactoryManager_MovementMessage_64_vftable;
     return crt_atexit((void (*)(void))sub_1417b7990);
 }

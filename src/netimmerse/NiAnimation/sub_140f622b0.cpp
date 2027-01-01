@@ -11,16 +11,12 @@ struct RefObj {
 };
 }
 
-extern "C" void sub_140f622b0(volatile signed __int32** slot /* src: GUESS (medium) */) {
-    try {
-        RefObj* refObj = (RefObj*)*slot;  // src: GUESS (medium)
-        if (refObj) {
-            // InterlockedExchangeAdd returns the previous count; 1 means this was the last reference.
-            long prevRefCount = _InterlockedExchangeAdd(&refObj->rc, -1);  // src: GUESS (high)
-            if (prevRefCount == 1)
-                ((NiRefObject*)refObj)->DeleteThis();
-        }
-    } catch (...) {
-        throw;
+extern "C" void sub_140f622b0(volatile signed __int32** slot /* src: GUESS (medium) */) noexcept {
+    RefObj* refObj = (RefObj*)*slot;  // src: GUESS (medium)
+    if (refObj) {
+        // InterlockedExchangeAdd returns the previous count; 1 means this was the last reference.
+        long prevRefCount = _InterlockedExchangeAdd(&refObj->rc, -1);  // src: GUESS (high)
+        if (prevRefCount == 1)
+            ((NiRefObject*)refObj)->DeleteThis();
     }
 }

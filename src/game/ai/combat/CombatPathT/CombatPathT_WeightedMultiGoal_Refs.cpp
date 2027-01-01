@@ -2,6 +2,7 @@
 // retail proves their `this` is a CombatPathT_WeightedMultiGoal_Refs (it reaches members CombatPathT_WeightedMultiGoal_Refs has beyond its CombatPathT part, or passes
 // `this` to such a method). Methods of CombatPathT's class files keep their address tags and SKD_FN markers.
 #include "polymorphic_object.h"
+struct BSPathingRequest;
 #include "types/MemoryManager.h"
 #include "types/BGSSaveGameBuffer.h"
 #include "types/CombatPath.h"
@@ -38,9 +39,8 @@ struct Struct_1408eb440_p {
 extern "C" void CombatPath_Queue(CombatPath* self);  // 1408d8fd0
 extern "C" void CombatPath_dtor_d8c20(CombatPath* self, void* p2, void* p3, void* p4);  // 1408d8c20
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-struct Struct_1408dc9d0;
 extern "C" void* DAT_143254a80;
-extern "C" unsigned char CombatPathManager_QueueRequest(long long owner, long long payload, Struct_1408dc9d0* keyPtr);
+extern "C" unsigned char CombatPathManager_QueueRequest(long long owner, long long payload, BSPathingRequest** keyPtr);
 extern "C" void CombatPath_UpdateRequest(void* p);  // 1408da4d0
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
@@ -105,7 +105,7 @@ unsigned int CombatPathT_WeightedMultiGoal_Refs::IsPathValid() {
     guard.p = (char*)this->request;
     if (guard.p)
         _InterlockedIncrement((volatile long*)&((Struct_1408eb440_p*)guard.p)->refCount[0]);
-    unsigned char lookupOk = CombatPathManager_QueueRequest((long long)CombatPathManager_pInstance, (long long)this, (Struct_1408dc9d0*)&guard.p);  // src: GUESS (medium) bool result of the lookup
+    unsigned char lookupOk = CombatPathManager_QueueRequest((long long)CombatPathManager_pInstance, (long long)this, (BSPathingRequest**)&guard.p);  // src: GUESS (medium) bool result of the lookup
     return (unsigned int)(unsigned char)(lookupOk);
 }
 // sub_1408eb4d0  name: CombatPathT<CombatPathRequestWeightedMultiGoal,CombatPathDestinationRefs>::`scalar deleting destructor'  // src: LE_MAP (??_G?$CombatPathT@VCombatPathRequestWeightedMultiGoal@@VCombatPathDestinationRefs@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$CombatPathT@VCombatPathRequestWeightedMultiGoal@@VCombatPathDestinationRefs@@)

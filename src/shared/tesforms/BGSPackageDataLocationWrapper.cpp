@@ -37,17 +37,13 @@ struct Opaque_14044e3f0_a2;
 // sub_14044e210: ctor for BGSPackageDataLocationWrapper; sets vtables, calls member dtor-like sub_140450980(a1[2]), returns IAIWorldLocationHandle vtable.
 void** BGSPackageDataLocationWrapper::Destruct() {
     SKD_FN(14044e210);
-    try {
-        ((void**)this)[0] = BGSPackageDataLocationWrapper_vftable;
-        ((void**)this)[1] = BGSPackageDataLocationWrapper_vftable_IPackageData;
-        // Held member at this[2] is released before the final vtable is installed.
-        IAIWorldLocation_Destroy(((void**)this)[2]);
-        ((void**)this)[1] = IPackageData_vftable;
-        ((void**)this)[0] = IAIWorldLocationHandle_vftable;
-        return (void**)IAIWorldLocationHandle_vftable;
-    } catch (...) {
-        throw;
-    }
+    ((void**)this)[0] = BGSPackageDataLocationWrapper_vftable;
+    ((void**)this)[1] = BGSPackageDataLocationWrapper_vftable_IPackageData;
+    // Held member at this[2] is released before the final vtable is installed.
+    IAIWorldLocation_Destroy(((void**)this)[2]);
+    ((void**)this)[1] = IPackageData_vftable;
+    ((void**)this)[0] = IAIWorldLocationHandle_vftable;
+    return (void**)IAIWorldLocationHandle_vftable;
 }
 
 // sub_14044e290  name: BGSPackageDataLocationWrapper::Copy  // src: LE_MAP (?Copy@BGSPackageDataLocationWrapper@@UAEXPBVIPackageData@@@Z, pair by vtable; the FO4 pair, by vtable, has the same name; CommonLib: BGSPackageDataLocationWrapper::Assign)

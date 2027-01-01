@@ -20,17 +20,13 @@ extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 extern "C" long long ActorValueInfo_FreeEntryArray(void* p);  // 140446b20
 
-extern "C" long long sub_140446c20(Struct_140446c20_self* self /* src: GUESS (medium) */) {
-    try {
-        // Release the holder at +0x30 only if it is currently set.
-        if (self->items) {
-            BSTArrayHeapAllocator_Deallocate(&self->items);
-            self->itemCount = 0;
-        }
-        BSTArrayBase_dtor_e0ca0(&self->itemCount);
-        BSTArrayHeapAllocator_dtor(&self->items);
-    } catch (...) {
-        throw;
+extern "C" long long sub_140446c20(Struct_140446c20_self* self /* src: GUESS (medium) */) throw(...) {
+    // Release the holder at +0x30 only if it is currently set.
+    if (self->items) {
+        BSTArrayHeapAllocator_Deallocate(&self->items);
+        self->itemCount = 0;
     }
+    BSTArrayBase_dtor_e0ca0(&self->itemCount);
+    BSTArrayHeapAllocator_dtor(&self->items);
     return ActorValueInfo_FreeEntryArray(&self->entryArray);
 }

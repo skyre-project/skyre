@@ -719,7 +719,7 @@ long long NiControllerManager::RemoveSequence(void* const* keySrc /* src: GUESS 
     unsigned long long key;  // src: GUESS (medium) key copied from keySrc
     unsigned char found = 0;  // src: GUESS (medium) set when the key was located
     long long result;  // src: GUESS (low) return value on the release path
-    try {
+    {
         BSFixedString_ctor_b1040((void**)&key, keySrc);
         BSCRC32_CRC_8Bytes(&hash, key);
         char* entries = (char*)this->stringMap.entries;  // src: GUESS (medium) bucket array base
@@ -735,7 +735,7 @@ long long NiControllerManager::RemoveSequence(void* const* keySrc /* src: GUESS 
                 found = 1;
             }
         }
-    LABEL_7:
+        LABEL_7:
         BSFixedString_Release((clib::BSFixedString*)&key);
         if (found)
             return NiControllerManager_RemoveSequence_50460((char*)this, hitValue, refOut);
@@ -747,8 +747,6 @@ long long NiControllerManager::RemoveSequence(void* const* keySrc /* src: GUESS 
                 ((NiRefObject*)refObj)->DeleteThis();
         }
         return result;
-    } catch (...) {
-        throw;
     }
 }
 

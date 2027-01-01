@@ -148,29 +148,25 @@ NiUVData* NiUVData::Construct() {
 // static
 NiUVData* NiUVData::CreateObject() {
     SKD_FN(140f89950);
-    try {
-        AutoMemContext scope(MC_GB_ANIMATION);
-        NiUVData* obj = (NiUVData*)MemoryManager::Instance().Allocate(0x68, 0, false);  // src: GUESS (high) allocation of NiUVData
-        if (obj) {
-            ((NiObject * (*)(NiObject * self)) NiObject_ctor)(obj);  // src: GUESS (low)
-            (*(void**)obj) = NiUVData_vftable;
-            obj->numUOffsetKeys = 0;
-            obj->uOffsetKeys = nullptr;
-            *(unsigned long long*)&obj->uOffsetType = 0;  // 8-byte clear covers unk20/unk24
-            obj->vOffsetKeys = nullptr;
-            *(unsigned long long*)&obj->vOffsetType = 0;  // 8-byte clear covers unk30/unk34
-            obj->uTilingKeys = nullptr;
-            *(unsigned long long*)&obj->uTilingType = 0;  // 8-byte clear covers unk40/unk44
-            obj->vTilingKeys = nullptr;
-            *(unsigned long long*)&obj->vTilingType = 0;  // 8-byte clear covers unk50/pad54
-            obj->lastVOffset = 0;
-            obj->lastUTiling = 0x3f800000;  // float 1.0 bit pattern
-            *(uint64_t*)&obj->lastVTiling = 0x3f800000;
-        }
-        return obj;  // src: GUESS (low)
-    } catch (...) {
-        throw;
+    AutoMemContext scope(MC_GB_ANIMATION);
+    NiUVData* obj = (NiUVData*)MemoryManager::Instance().Allocate(0x68, 0, false);  // src: GUESS (high) allocation of NiUVData
+    if (obj) {
+        ((NiObject * (*)(NiObject * self)) NiObject_ctor)(obj);  // src: GUESS (low)
+        (*(void**)obj) = NiUVData_vftable;
+        obj->numUOffsetKeys = 0;
+        obj->uOffsetKeys = nullptr;
+        *(unsigned long long*)&obj->uOffsetType = 0;  // 8-byte clear covers unk20/unk24
+        obj->vOffsetKeys = nullptr;
+        *(unsigned long long*)&obj->vOffsetType = 0;  // 8-byte clear covers unk30/unk34
+        obj->uTilingKeys = nullptr;
+        *(unsigned long long*)&obj->uTilingType = 0;  // 8-byte clear covers unk40/unk44
+        obj->vTilingKeys = nullptr;
+        *(unsigned long long*)&obj->vTilingType = 0;  // 8-byte clear covers unk50/pad54
+        obj->lastVOffset = 0;
+        obj->lastUTiling = 0x3f800000;  // float 1.0 bit pattern
+        *(uint64_t*)&obj->lastVTiling = 0x3f800000;
     }
+    return obj;  // src: GUESS (low)
 }
 
 // sub_140f89f80  name: NiUVData::Create  // src: GUESS (confidence: medium) (allocates 0x68-byte NiUVData under tag 0x3f)
@@ -178,27 +174,23 @@ NiUVData* NiUVData::CreateObject() {
 // static
 NiUVData* NiUVData::Create() {
     SKD_FN(140f89f80);
-    try {
-        AutoMemContext scope(MC_GB_ANIMATION);  // src: GUESS (medium)  RAII restore of alloc tag on exit
-        NiUVData* uvData = (NiUVData*)MemoryManager::Instance().Allocate(0x68, 0, false);  // src: GUESS (medium)
-        if (uvData) {
-            ((NiObject * (*)(NiObject * self)) NiObject_ctor)(uvData);  // src: GUESS (low)
-            (*(void**)uvData) = NiUVData_vftable;
-            uvData->numUOffsetKeys = 0;
-            uvData->uOffsetKeys = 0;
-            *(unsigned long long*)&uvData->uOffsetType = 0;
-            uvData->vOffsetKeys = 0;
-            *(unsigned long long*)&uvData->vOffsetType = 0;
-            uvData->uTilingKeys = 0;
-            *(unsigned long long*)&uvData->uTilingType = 0;
-            uvData->vTilingKeys = 0;
-            *(unsigned long long*)&uvData->vTilingType = 0;
-            uvData->lastVOffset = 0;
-            uvData->lastUTiling = 0x3f800000;
-            *(uint64_t*)&uvData->lastVTiling = 0x3f800000;
-        }
-        return uvData;  // src: GUESS (low)
-    } catch (...) {
-        throw;
+    AutoMemContext scope(MC_GB_ANIMATION);  // src: GUESS (medium)  RAII restore of alloc tag on exit
+    NiUVData* uvData = (NiUVData*)MemoryManager::Instance().Allocate(0x68, 0, false);  // src: GUESS (medium)
+    if (uvData) {
+        ((NiObject * (*)(NiObject * self)) NiObject_ctor)(uvData);  // src: GUESS (low)
+        (*(void**)uvData) = NiUVData_vftable;
+        uvData->numUOffsetKeys = 0;
+        uvData->uOffsetKeys = 0;
+        *(unsigned long long*)&uvData->uOffsetType = 0;
+        uvData->vOffsetKeys = 0;
+        *(unsigned long long*)&uvData->vOffsetType = 0;
+        uvData->uTilingKeys = 0;
+        *(unsigned long long*)&uvData->uTilingType = 0;
+        uvData->vTilingKeys = 0;
+        *(unsigned long long*)&uvData->vTilingType = 0;
+        uvData->lastVOffset = 0;
+        uvData->lastUTiling = 0x3f800000;
+        *(uint64_t*)&uvData->lastVTiling = 0x3f800000;
     }
+    return uvData;  // src: GUESS (low)
 }

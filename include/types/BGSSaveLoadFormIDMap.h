@@ -8,7 +8,7 @@
 
 struct NiBinaryStream;  // classhdr: method type
 struct BGSSaveLoadFormIDMap {
-    SKD_METHOD char* Construct_140614ae0();             // sub_140614ae0
+    __declspec(noinline) char* Construct_140614ae0();             // sub_140614ae0
     SKD_METHOD __int64 Destruct_140614b40();            // sub_140614b40
     SKD_METHOD int Clear();                             // sub_140614b70
     SKD_METHOD long long ClearMaps(unsigned char flag /* src: GUESS (medium) */); // sub_140614ca0

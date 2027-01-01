@@ -3,7 +3,7 @@
 #include "types/Struct_14020b970.h"
 #include "polymorphic_object.h"
 #include "types/BSResource__Stream.h"
-#include "types/Struct_140152b50.h"
+#include "types/BSResourceEntry.h"
 #include "types/BSResourceOpenContext.h"
 #include <intrin.h>
 
@@ -75,8 +75,8 @@ struct Tmp {
 };
 }
 
-extern "C" unsigned int sub_14020b970(Struct_14020b970* self, void* ctx /* src: GUESS (low) */, Struct_140152b50* obj, Struct_14020b970_outRef* outRef /* src: GUESS (medium) */, BSResourceOpenContext* extra /* src: GUESS (low) */) {  // src: GUESS (confidence: low) (read off the code: self -> Struct_14020b970)
-    volatile long* flagWord = (volatile long*)&obj->refCountAndState;  // src: GUESS (high)
+extern "C" unsigned int sub_14020b970(Struct_14020b970* self, void* ctx /* src: GUESS (low) */, BSResourceEntry* obj, Struct_14020b970_outRef* outRef /* src: GUESS (medium) */, BSResourceOpenContext* extra /* src: GUESS (low) */) {  // src: GUESS (confidence: low) (read off the code: self -> Struct_14020b970)
+    volatile long* flagWord = (volatile long*)&obj->refCount;  // src: GUESS (high)
     long flagVal = *flagWord;  // src: GUESS (low)
     unsigned int ret = 0;  // src: GUESS (medium)
     unsigned int spinCount = 0;  // src: GUESS (medium)
@@ -100,10 +100,10 @@ extern "C" unsigned int sub_14020b970(Struct_14020b970* self, void* ctx /* src: 
             }
         }
         {
-            RefObj* oldRef = (RefObj*)obj->stream;  // src: GUESS (medium)
+            RefObj* oldRef = (RefObj*)obj->resourceStream;  // src: GUESS (medium)
             if (cachedRef != oldRef) {
                 if (cachedRef) addRef(cachedRef);
-                obj->stream = cachedRef;
+                obj->resourceStream = cachedRef;
                 if (oldRef) release(oldRef);
             }
         }
@@ -126,7 +126,7 @@ extern "C" unsigned int sub_14020b970(Struct_14020b970* self, void* ctx /* src: 
     {
         Tmp tmp;
         tmp.p = 0;
-        void** blkSlot = &obj->openContext;  // src: GUESS (medium)
+        void** blkSlot = &obj->loadRequest;  // src: GUESS (medium)
         unsigned long long blkPtr = (unsigned long long)*blkSlot;  // src: GUESS (medium)
         if (blkPtr) {
             *blkSlot = 0;
@@ -151,7 +151,7 @@ extern "C" unsigned int sub_14020b970(Struct_14020b970* self, void* ctx /* src: 
         }
         void* payload = ctx;  // src: GUESS (medium)
         if (!ctx && ((bool (*)(void*, void*))(*(const BSResource__Stream_vtbl**)cachedRef)->DoGetName)(cachedRef, &tmp)) payload = tmp.p;  // class: RECORDED (receiver seen in the original game)
-        BSModelDB_DBTraits_Create(&cachedRef, (const char*)payload, extra, &obj->resource, &obj->openContext);
+        BSModelDB_DBTraits_Create(&cachedRef, (const char*)payload, extra, &obj->loadedObject, &obj->loadRequest);
         unsigned int newState = (((state - 0x10000000) & 0xefffffff) != 0) ? 0x30000000u : 0x38000000u;  // src: GUESS (medium)
         long c = claimedVal, c0;  // src: GUESS (medium)
         do {
@@ -160,7 +160,7 @@ extern "C" unsigned int sub_14020b970(Struct_14020b970* self, void* ctx /* src: 
         } while (c != c0);
     }
 done: {
-    Struct_140152b50* old = (Struct_140152b50*)outRef->entry;  // src: GUESS (medium)
+    BSResourceEntry* old = (BSResourceEntry*)outRef->entry;  // src: GUESS (medium)
     if (obj != old) {
         outRef->entry = obj;
         BSModelDB_ReleaseEntry(old);

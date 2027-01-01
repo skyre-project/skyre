@@ -79,14 +79,14 @@ struct MovementAgentActorState : public MovementPlannerAgent, public IMovementSe
     SKD_METHOD void Init(BSPathingStreamSimpleBufferRead* obj /* src: GUESS (medium) */);            // sub_1411ca7f0
     SKD_METHOD void UpdateSmallDelta(void* unused /* src: GUESS (high) */, Struct_1411ca920* out /* src: GUESS (medium) */);  // sub_1411ca920
     SKD_METHOD void SetFaceTarget(int* arNewFaceTargetC /* name src: FO4_PDB */, float afMaxRotationSpeedMultC /* name src: FO4_PDB */, float afNormalizedRotationAccelerationC /* name src: FO4_PDB */);   // sub_1411cac80
-    SKD_METHOD char* GetLockedSubobject();              // sub_1411cad40
+    __declspec(noinline) char* GetLockedSubobject();              // sub_1411cad40
     SKD_METHOD bool IsMovementBlocked();                // sub_1411cad90
     SKD_METHOD long long SaveGame(PathingStreamSaveGame* target /* src: GUESS (low) */);  // sub_1411cade0
     SKD_METHOD unsigned int LoadGame(PathingStreamLoadGame* query /* src: GUESS (medium) */); // sub_1411cae50
     SKD_METHOD MovementAgentActorState* DeletingDtor(unsigned int freeSelf /* src: GUESS (medium) */);       // sub_1411cafd0
     SKD_METHOD void* Destruct_1411ca630();              // sub_1411ca630
     SKD_METHOD void SetFaceTarget_1411cac60(char* b);   // sub_1411cac60
-    static SKD_METHOD unsigned long long* GetStateName(); // sub_1411ca860
+    static __declspec(noinline) unsigned long long* GetStateName(); // sub_1411ca860
 };
 
 static_assert(sizeof(MovementAgentActorState) == 0x78, "MovementAgentActorState layout");

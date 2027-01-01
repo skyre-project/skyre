@@ -10,7 +10,7 @@
 #include <windows.h>
 #include <stdint.h>
 #include "types/BSScript__IVMSaveLoadInterface.h"
-#include "types/Struct_1414aafe0.h"
+#include "types/BSScript__Internal__WritableStringTable.h"
 #include "types/BSScript__IVirtualMachine.h"
 #include "types/SkyrimScript__Store.h"
 #include "types/MemoryManager.h"
@@ -22,7 +22,7 @@
 #include "global_names.h"  // global names
 #include "types/Struct_1414d3850.h"
 #include "types/BSMemStorage.h"
-#include "types/Struct_140ec2310.h"
+#include "types/BSStorageDefs__StreamBuffer.h"
 
 namespace {
 // Struct_Arr_data_2: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
@@ -43,14 +43,6 @@ extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
 extern "C" void BSScript_Variable_FromObject_90830(void* self, void* srcObj);  // 141490830
 extern "C" void* BSScript_Variable_FromArray(void* self, void* out);  // 141490a30
 extern "C" long long BSScript_Variable_FromString(void* self, void* p);  // 1414906d0
-namespace {
-// Struct_1414906d0_state: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1414906d0_state {
-    unsigned char _pad_0[0x8];
-    void* text;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1414906d0_state) == 0x10, "Struct_1414906d0_state layout");
-}
 struct Variant;
 extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
 extern "C" void BSScript_Variable_Cleanup(void* v);  // 141491a00
@@ -276,7 +268,7 @@ void BSScript__Variable::SetToNone() {
 // sub_1414906d0: state-dispatch on *a1; state 2 runs TLS-tagged copy via sub_141491a00/sub_140eb1040.
 long long BSScript__Variable::FromString(void* const* src /* src: GUESS (medium) */) {
     SKD_FN(1414906d0);
-    Struct_1414906d0_state* state /* src: GUESS (medium) */ = (Struct_1414906d0_state*)this;
+    BSScript__Variable* state /* src: GUESS (medium) */ = (BSScript__Variable*)this;
     long long ret = *(unsigned int*)state;  // src: GUESS (medium)
     if ((unsigned int)ret >= 0x10) {
         bool needsReset = (*(unsigned int*)state - 0xbu <= 4u) || ((*(unsigned char*)state & 1) != 0);  // src: GUESS (low)
@@ -287,7 +279,7 @@ long long BSScript__Variable::FromString(void* const* src /* src: GUESS (medium)
     if ((int)ret == 2) {
         TagScope tagGuard(&tls_memContext, 0x14);  // src: GUESS (medium)
         BSScript_Variable_Cleanup(state);
-        ret = (long long)BSFixedString_ctor_b1040(&state->text, (void*)src);  // src: GUESS (low)
+        ret = (long long)BSFixedString_ctor_b1040(&state->value, (void*)src);  // src: GUESS (low)
     }
     return ret;  // src: GUESS (low)
 }
@@ -446,7 +438,7 @@ LABEL_7:
         if ((unsigned int)payloadWord == 2) {
             // Handle-typed value: resolve the object and release it through the visitor.
             Opaque_141490ac0_valueObj* valueObj = (Opaque_141490ac0_valueObj*)BSScript_Variable_AsStringReference(value);  // src: GUESS (medium) resolved from tagged value
-            Struct_1414aafe0* ownerObj = (Struct_1414aafe0*)((void* (*)(void*))(*(BSScript__IVMSaveLoadInterface_vtbl**)visitor)->GetWritableStringTable2)(visitor);  // src: GUESS (medium) vtbl+0x88 accessor
+            BSScript__Internal__WritableStringTable* ownerObj = (BSScript__Internal__WritableStringTable*)((void* (*)(void*))(*(BSScript__IVMSaveLoadInterface_vtbl**)visitor)->GetWritableStringTable2)(visitor);  // src: GUESS (medium) vtbl+0x88 accessor
             BSScriptHashTable_FindOrInsert(ownerObj, valueObj);
         }
     }
@@ -458,7 +450,7 @@ LABEL_34:
 LABEL_35:
     if (!isNull) {
         // Pointer payload: pass the target and the object at +8 to the release helper.
-        Struct_1414aafe0* target = (Struct_1414aafe0*)((void* (*)(void*))(*(BSScript__IVMSaveLoadInterface_vtbl**)visitor)->GetWritableStringTable2)(visitor);  // src: GUESS (medium) vtbl+0x88 accessor
+        BSScript__Internal__WritableStringTable* target = (BSScript__Internal__WritableStringTable*)((void* (*)(void*))(*(BSScript__IVMSaveLoadInterface_vtbl**)visitor)->GetWritableStringTable2)(visitor);  // src: GUESS (medium) vtbl+0x88 accessor
         BSScript_Internal_WritableStringTable_AddToStringTableCI(target, (void*)(ptr + 8));
     }
 }
@@ -824,7 +816,7 @@ bool BSScript__Variable::WriteVariable(BSMemStorage* stream /* src: GUESS (high)
     if (((char*)stream)[0x18] && stream->streamBuffer) {
         status = BSStorage_PrepareStreamBuffer(stream, 1);
         if (!status) {
-            Struct_140ec2310* s = stream->streamBuffer;
+            BSStorageDefs__StreamBuffer* s = stream->streamBuffer;
             *((*(char**)&s->head))++ = typeByte;
         }
     } else {
@@ -899,7 +891,7 @@ bool BSScript__Variable::WriteVariable(BSMemStorage* stream /* src: GUESS (high)
         if (((char*)stream)[0x18] && stream->streamBuffer) {
             if (BSStorage_PrepareStreamBuffer(stream, 4))
                 return false;
-            Struct_140ec2310* s = stream->streamBuffer;  // src: GUESS (confidence: low) (read off the code: member Struct_140ec2310)
+            BSStorageDefs__StreamBuffer* s = stream->streamBuffer;  // src: GUESS (confidence: low) (read off the code: member BSStorageDefs__StreamBuffer)
             *(unsigned int*)s->head = value;
             *(char**)&s->head += 4;
             return true;

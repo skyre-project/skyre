@@ -14,16 +14,12 @@ struct AllocFunctor {
 
 extern "C" char DAT_1418defb8[];
 
-extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
+extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg) throw(...);  // 140ce0a20
 
-extern "C" unsigned sub_1404f39d0(unsigned* self /* src: GUESS (high) */) {
-    try {
-        AllocFunctor allocFunctor;  // src: GUESS (medium)
-        allocFunctor.vt = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_112_vftable;
-        allocFunctor.self = self;
-        unsigned cap = *self & 0x7FFFFFFFu;  // src: GUESS (medium)
-        return BSTArrayBase_AddUninitialized(self + 0x1E, &allocFunctor, cap, 0x38);
-    } catch (...) {
-        throw;
-    }
+extern "C" unsigned sub_1404f39d0(unsigned* self /* src: GUESS (high) */) noexcept {
+    AllocFunctor allocFunctor;  // src: GUESS (medium)
+    allocFunctor.vt = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_112_vftable;
+    allocFunctor.self = self;
+    unsigned cap = *self & 0x7FFFFFFFu;  // src: GUESS (medium)
+    return BSTArrayBase_AddUninitialized(self + 0x1E, &allocFunctor, cap, 0x38);
 }

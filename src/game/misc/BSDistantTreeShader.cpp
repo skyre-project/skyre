@@ -93,17 +93,13 @@ BSDistantTreeShader* BSDistantTreeShader::Construct() {
 // sub_141558f30: BSDistantTreeShader-style ctor; sets 3 vtable slots, zeroes global, calls base init, tail-calls sub_141578a30.
 long long BSDistantTreeShader::Destruct() {
     SKD_FN(141558f30);
-    try {
-        // vtable pointers for the primary, NiBoneMatrixSetterI and BSReloadShaderI bases
-        (*(void**)this) = BSDistantTreeShader_vftable;
-        (*(void**)&static_cast<NiBoneMatrixSetterI&>(*this)) = BSDistantTreeShader_vftable_NiBoneMatrixSetterI;
-        this->__vftable_BSReloadShaderI_ = BSDistantTreeShader_vftable_BSReloadShaderI;
-        BSDistantTreeShader_pInstance = nullptr;
-        this->DeleteShaders();
-        return ((long long)this->BSShader::Destruct());
-    } catch (...) {
-        throw;
-    }
+    // vtable pointers for the primary, NiBoneMatrixSetterI and BSReloadShaderI bases
+    (*(void**)this) = BSDistantTreeShader_vftable;
+    (*(void**)&static_cast<NiBoneMatrixSetterI&>(*this)) = BSDistantTreeShader_vftable_NiBoneMatrixSetterI;
+    this->__vftable_BSReloadShaderI_ = BSDistantTreeShader_vftable_BSReloadShaderI;
+    BSDistantTreeShader_pInstance = nullptr;
+    this->DeleteShaders();
+    return ((long long)this->BSShader::Destruct());
 }
 
 namespace distant_trees {

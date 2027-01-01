@@ -226,13 +226,9 @@ unsigned char BSFaceGenModelMap::SetAt_140436690(void* arg2__p, volatile long** 
     char* lock = (char*)&self->lock;  // src: GUESS (medium)
     char unusedOut;  // src: GUESS (low) out-param passed to forwarder, value never read
     unsigned char result;  // src: GUESS (medium)
-    try {
-        BSReadWriteLock_LockForWrite(lock);
-        result = BSTScatterTable_Insert_36870(&self->map, keyName, entryRef, &unusedOut);
-        if (lock)
-            BSReadWriteLock_UnlockForWrite(lock);
-    } catch (...) {
-        throw;
-    }
+    BSReadWriteLock_LockForWrite(lock);
+    result = BSTScatterTable_Insert_36870(&self->map, keyName, entryRef, &unusedOut);
+    if (lock)
+        BSReadWriteLock_UnlockForWrite(lock);
     return result;
 }

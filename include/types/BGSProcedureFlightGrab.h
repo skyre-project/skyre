@@ -17,7 +17,7 @@ struct BGSProcedureFlightGrab;
 
 struct Struct_14046d520;  // classhdr: method type
 struct Struct_14046d6b0;  // classhdr: method type
-struct Struct_14045c070;  // classhdr: method type
+struct BGSProcessContext;
 struct BGSProcedureFlightGrab_vtbl {
     /* 000 */ void* vf0;
     /* 001 */ void* GetProcedureLocation;
@@ -72,10 +72,10 @@ struct BGSProcedureFlightGrab : public BGSProcedureTyped {
     SKD_METHOD long long InitActorAnimPose(Struct_14046d6b0* entry /* src: GUESS (low) */); // sub_14046d6b0
     SKD_METHOD BGSProcedureFlightGrab* DeletingDtor(unsigned int deleteFlag /* src: GUESS (medium) */);       // sub_14046e740
     static SKD_METHOD void InitSDM();                   // sub_14046d710
-    SKD_METHOD long long UpdateExecState(Struct_14045c070* args /* src: GUESS (low) */);        // sub_14046d870
-    SKD_METHOD void Process_14046d6e0(Struct_14045c070* context /* src: GUESS (medium) */); // sub_14046d6e0
-    SKD_METHOD void ProcessHigh(Struct_14045c070* args /* src: GUESS (low) */); // sub_14046da20
-    SKD_METHOD void ProcessLow(Struct_14045c070* args /* src: GUESS (low) */); // sub_14046de80
+    SKD_METHOD long long UpdateExecState(BGSProcessContext* args /* src: GUESS (low) */);        // sub_14046d870
+    SKD_METHOD void Process_14046d6e0(BGSProcessContext* context /* src: GUESS (medium) */); // sub_14046d6e0
+    SKD_METHOD void ProcessHigh(BGSProcessContext* args /* src: GUESS (low) */); // sub_14046da20
+    SKD_METHOD void ProcessLow(BGSProcessContext* args /* src: GUESS (low) */); // sub_14046de80
 };
 
 static_assert(sizeof(BGSProcedureFlightGrab) == 0x38, "BGSProcedureFlightGrab layout");

@@ -1,6 +1,7 @@
 // PackageLocation: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/PackageLocation.h
 #include "mem_context.h"
+#include "types/BGSPackageDataList.h"
 #include "types/NiRefObject.h"
 #include "ref_release.h"
 #include "types/Struct_1404a3f00.h"
@@ -86,7 +87,6 @@ struct SmartPtr {
     }
 };
 }
-struct Struct_14044bcd0;
 extern "C" unsigned DAT_14219e55c;
 extern "C" unsigned* CreateRefHandle(unsigned* outHandle, TESObjectREFR* refr);  // 14017e640
 extern "C" float DAT_1420a0280;
@@ -100,7 +100,7 @@ extern "C" BGSAIWorldLocationPointRadius* BGSAIWorldLocationPointRadius_Create_4
 extern "C" void* BGSAIWorldLocationRefRadius_Allocate(char** a1, float a2);  // 140448940
 extern "C" char* BGSAIWorldLocationInteriorCell_Allocate(char* a1);  // 1404494c0
 extern "C" BGSAIWorldLocationPointRadius* BGSAIWorldLocationPointRadius_Create_48fb0(char* pos, TESObjectCELL* cell, TESWorldSpace* worldSpace, float a4);  // 140448fb0
-extern "C" long long BGSPackageDataList_GetByUID(Struct_14044bcd0* self, char key);
+extern "C" long long BGSPackageDataList_GetByUID(BGSPackageDataList* self, char key);
 namespace {
 inline void addref(char* o /* src: GUESS (high) */) { _InterlockedIncrement((volatile long*)&((TESObjectREFR*)o)->_refCount); }
 inline void release(char* o /* src: GUESS (high) */) {
@@ -266,16 +266,6 @@ struct Struct_1404a3d60_form {
     unsigned char actorBaseData[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404a3d60_form) == 0x38, "Struct_1404a3d60_form layout");
-}
-namespace {
-// Struct_1404a3d60_filter: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404a3d60_filter {
-    unsigned char _pad_0[0x8];
-    signed char locType;  // 08  // src: FO4_PDB (confidence: medium) (PackageLocation::eLocType)
-    unsigned char _pad_9[0x7];
-    char* packDataUID;  // 10  // src: FO4_PDB (confidence: high) (PackageLocation::uiPackDataUID)
-};
-static_assert(sizeof(Struct_1404a3d60_filter) == 0x18, "Struct_1404a3d60_filter layout");
 }
 extern "C" unsigned char TESActorBaseData_GetFactionRank(TESActorBaseData* self, const TESFaction* target, bool strict);  // 1401dd650
 extern "C" unsigned int BGSListForm_GetItemIndex(BGSListForm* self, const TESForm* e);  // 140320140
@@ -546,7 +536,7 @@ void* PackageLocation::AllocateLocation(Struct_1404a3f00* context /* src: GUESS 
         break;
     }
     case 11: {
-        long long q = BGSPackageDataList_GetByUID((Struct_14044bcd0*)context->unk08, (*(char*)&this->data));  // src: GUESS (medium)
+        long long q = BGSPackageDataList_GetByUID((BGSPackageDataList*)context->unk08, (*(char*)&this->data));  // src: GUESS (medium)
         char* self = q ? (char*)(q - 8) : 0;  // src: GUESS (medium)
         long long ctx[2];  // src: GUESS (medium)
         ctx[0] = context->unk00;
@@ -634,7 +624,7 @@ unsigned int PackageLocation::IsRefAtLocation(char** params /* src: GUESS (low) 
                 break;
             }
             case 11: {
-                char* r = (char*)BGSPackageDataList_GetByUID((Struct_14044bcd0*)params[1], (*(unsigned char*)&this->data));
+                char* r = (char*)BGSPackageDataList_GetByUID((BGSPackageDataList*)params[1], (*(unsigned char*)&this->data));
                 char* obj = r ? (r - 8) : nullptr;
                 VCallPair pair;
                 pair.a = params[0];
@@ -1041,7 +1031,7 @@ bool PackageLocation::Compare(void* a2__p) {
 // sub_1404a3d60: matches target form/reference against a filter descriptor
 bool PackageLocation::GetIsValidLocation(TESForm* form /* src: GUESS (high) */) {
     SKD_FN(1404a3d60);
-    Struct_1404a3d60_filter* filter /* src: GUESS (medium) */ = (Struct_1404a3d60_filter*)this;
+    PackageLocation* filter /* src: GUESS (medium) */ = (PackageLocation*)this;
     bool matched = false;  // src: GUESS (medium)
     signed char filterKind = filter->locType;  // src: GUESS (medium)
     switch (filterKind) {
@@ -1051,7 +1041,7 @@ bool PackageLocation::GetIsValidLocation(TESForm* form /* src: GUESS (high) */) 
             return false;
         unsigned handle = BSUntypedPointerHandle_16_10_hNull;  // src: GUESS (low)
         if (filterKind == 0)
-            handle = *(unsigned*)&filter->packDataUID;
+            handle = *(unsigned*)&(*(char**)&filter->data);
         RefGuard_1404a3d60 ref;  // src: GUESS (medium)
         ((bool (*)(void* handle, void* out))BSPointerHandleManagerInterface_GetSmartPointer_7ed00)(&handle, &ref.p);
         matched = (((char*)form) == ref.p);
@@ -1061,7 +1051,7 @@ bool PackageLocation::GetIsValidLocation(TESForm* form /* src: GUESS (high) */) 
         // Cell filter: the form must be exactly the stored cell.
         if (form->formType != FormType::kCell)
             return false;
-        char* cellTarget = (filterKind == 1) ? filter->packDataUID : nullptr;  // src: GUESS (medium)
+        char* cellTarget = (filterKind == 1) ? (*(char**)&filter->data) : nullptr;  // src: GUESS (medium)
         if (((char*)form) != cellTarget)
             return false;
         return true;
@@ -1070,7 +1060,7 @@ bool PackageLocation::GetIsValidLocation(TESForm* form /* src: GUESS (high) */) 
         // Form filter: direct match, or type-specific check on the stored form.
         if (filterKind != 4)
             return false;
-        TESForm* filterForm = (TESForm*)filter->packDataUID;  // src: GUESS (medium)
+        TESForm* filterForm = (TESForm*)(*(char**)&filter->data);  // src: GUESS (medium)
         if (!filterForm)
             return false;
         if (((char*)filterForm) == (char*)form)

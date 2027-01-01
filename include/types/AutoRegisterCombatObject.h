@@ -148,7 +148,7 @@ struct AutoRegisterCombatObject : public AutoRegisterCreator {
     SKD_METHOD AutoRegisterCombatObject* CombatMagicCaster_AutoRegisterFactories(); // sub_14084aec0
     SKD_METHOD void** InitSlots();                      // sub_14084bcc0
     SKD_METHOD AutoRegisterCombatObject* CombatInventoryItemMagicT_RegisterFactories(); // sub_14084c0c0
-    SKD_METHOD AutoRegisterCombatObject* AutoRegisterCombatMagicCaster_14084c2c0(); // sub_14084c2c0
+    __declspec(noinline) AutoRegisterCombatObject* AutoRegisterCombatMagicCaster_14084c2c0(); // sub_14084c2c0
     SKD_METHOD unsigned long long* CombatBehaviorSet(); // sub_14084c4c0
     SKD_METHOD AutoRegisterCombatObject* DeletingDtor_CombatTargetLocation(unsigned int flags /* src: GUESS (medium) */); // sub_140858450
     SKD_METHOD AutoRegisterCombatObject* DeletingDtor_CombatTargetLocationSearch(unsigned int flags /* src: GUESS (high) */); // sub_140858620
@@ -187,7 +187,7 @@ struct AutoRegisterCombatObject : public AutoRegisterCreator {
     SKD_METHOD AutoRegisterCombatObject* DeletingDtor_CombatPathRequestFlyingAttack(unsigned int flags /* src: GUESS (medium) */); // sub_1408ea340
     SKD_METHOD AutoRegisterCombatObject* DeletingDtor_CombatApproachTargetSpeedController(unsigned int freeFlag /* src: GUESS (high) */); // sub_1408ea4a0
     SKD_METHOD AutoRegisterCombatObject* DeletingDtor_CombatPathingGoalPolicyRetreat(unsigned int deleteFlags /* src: GUESS (medium) */); // sub_1408ec9d0
-    SKD_METHOD AutoRegisterCombatObject* AutoRegisterCombatMagicCaster_14084bac0(); // sub_14084bac0
+    __declspec(noinline) AutoRegisterCombatObject* AutoRegisterCombatMagicCaster_14084bac0(); // sub_14084bac0
 };
 
 static_assert(sizeof(AutoRegisterCombatObject) == 0x30, "AutoRegisterCombatObject layout");

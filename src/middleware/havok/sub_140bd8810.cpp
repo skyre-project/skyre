@@ -27,29 +27,25 @@ struct RefObj;
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" char DAT_1420bce08[];
 
-extern "C" void sub_140bd8810(Struct_140bd8810_a1* self) {
-    try {
-        int lastIndex = self->size - 1;
-        long long remaining = lastIndex;
-        if (lastIndex >= 0) {
-            long long* unk00 = (long long*)(self->data)[lastIndex].unk00;
-            do {
-                if (*unk00)
-                    hkReferencedObject_RemoveReference((RefObj*)*unk00);
-                *unk00 = 0;
-                unk00 -= 2;
-                --remaining;
-            } while (remaining >= 0);
-        }
-        self->size = 0;
-        int unk0C = self->capacityAndFlags;
-        if (unk0C >= 0) {
-            unsigned int cnt = unk0C & 0x3fffffff;
-            ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(self->data, cnt << 4);
-        }
-        self->capacityAndFlags = 0x80000000u;
-        self->data = 0;
-    } catch (...) {
-        throw;
+extern "C" void sub_140bd8810(Struct_140bd8810_a1* self) throw(...) {
+    int lastIndex = self->size - 1;
+    long long remaining = lastIndex;
+    if (lastIndex >= 0) {
+        long long* unk00 = (long long*)(self->data)[lastIndex].unk00;
+        do {
+            if (*unk00)
+                hkReferencedObject_RemoveReference((RefObj*)*unk00);
+            *unk00 = 0;
+            unk00 -= 2;
+            --remaining;
+        } while (remaining >= 0);
     }
+    self->size = 0;
+    int unk0C = self->capacityAndFlags;
+    if (unk0C >= 0) {
+        unsigned int cnt = unk0C & 0x3fffffff;
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(self->data, cnt << 4);
+    }
+    self->capacityAndFlags = 0x80000000u;
+    self->data = 0;
 }

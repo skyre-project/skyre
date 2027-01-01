@@ -36,10 +36,6 @@ void* NiTCBFloatKey::CreateArray(unsigned int elementCount /* src: GUESS (high) 
         return nullptr;
     block->elementCount = elementCount;  // store count in header
     void* elements = &block->keys;  // src: GUESS (medium) (array begins after header)
-    try {
-        EHVectorConstructorIterator(elements, 0x1cULL, elementCount, sub_140f94820, EmptyFunction_94830);  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    EHVectorConstructorIterator(elements, 0x1cULL, elementCount, sub_140f94820, EmptyFunction_94830);  // src: GUESS (low)
     return elements;  // src: GUESS (low)
 }

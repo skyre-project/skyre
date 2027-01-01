@@ -34,7 +34,10 @@ struct CombatPathBuilderStandard : public CombatPathBuilder {
     clib::NiPoint3 goalRadiusLocation;        // 80  NiPoint3  // src: FO4_PDB (confidence: high) CombatPathBuilderStandard::GoalRadiusLocation (x: point right after the goal location, used in the cylinder distance check; y: second part of the point that follows the goal location; z: third part of the point that follows the goal location)
     uint32_t goalRadiusOverride;              // 8C  std::uint32_t  // src: FO4_PDB (confidence: medium) CombatPathBuilderStandard::fGoalRadiusOverride (old: unk8C)
     void* unk90;                              // 90
-    unsigned char _pad_98[0x68];
+    unsigned char unk98[0x30];                // 98  src: GUESS (medium)
+    unsigned char unkC8[0x30];                // C8  src: GUESS (medium)
+    unsigned int rayCastStatus;               // F8  src: GUESS (medium)
+    unsigned char _pad_FC[0x4];
     void* unk100;                       // 100
     unsigned char _pad_108[0x8];
     int unk110;                         // 110

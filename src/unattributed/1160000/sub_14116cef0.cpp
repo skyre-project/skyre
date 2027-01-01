@@ -5,13 +5,9 @@
 extern "C" bool BSTArrayBase_InsertUninitialized(void* count, void* alloc, void* data, unsigned int cap, unsigned int index, int elem);  // 140ce0ab0
 extern "C" char DAT_1417e16e8[];
 
-extern "C" bool sub_14116cef0(clib::BSTArray<void>* array /* src: GUESS (medium) */, unsigned index /* src: GUESS (medium) */) {
-    try {
-        void* allocator[4];  // src: GUESS (medium) (functor: vtable + owner pointer)
-        allocator[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        allocator[1] = array;
-        return BSTArrayBase_InsertUninitialized(&array->size, allocator, array->data, array->capacity, index, 8);
-    } catch (...) {
-        throw;
-    }
+extern "C" bool sub_14116cef0(clib::BSTArray<void>* array /* src: GUESS (medium) */, unsigned index /* src: GUESS (medium) */) throw(...) {
+    void* allocator[4];  // src: GUESS (medium) (functor: vtable + owner pointer)
+    allocator[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+    allocator[1] = array;
+    return BSTArrayBase_InsertUninitialized(&array->size, allocator, array->data, array->capacity, index, 8);
 }

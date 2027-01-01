@@ -1,12 +1,9 @@
 // name: FixedString_RenderOffScreen_Init  // src: EXE (constructs the BSFixedString at 143203378 from "RenderOffScreen")
-// sub_14008b390 -- static-initializer thunk; run the global's init helper, then register its atexit dtor.
-// 2-arg init(&g, "string literal") + atexit(dtor), tail-jumped to atexit. Template family
-// (tricks.md #1). No -2 EH frame, no TLS tag.
-extern "C" void BSFixedString_ctor_b0f90(void* obj, const void* desc);  // 140eb0f90
-extern "C" void dtor_14178e7b0(void);
-extern "C" char DAT_143203378[];
+#include "static_object.h"
 
-extern "C" void sub_14008b390(void) {
-  BSFixedString_ctor_b0f90(DAT_143203378, "RenderOffScreen");
-  atexit((void (*)(void))dtor_14178e7b0);
+extern "C" char DAT_143203378[];
+extern "C" void sub_14178e7b0();
+
+extern "C" void sub_14008b390() {
+    static_object::String(DAT_143203378, "RenderOffScreen", sub_14178e7b0);
 }

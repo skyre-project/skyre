@@ -16,21 +16,17 @@ struct Struct_1402f8350_base {
 static_assert(sizeof(Struct_1402f8350_base) == 0x30, "Struct_1402f8350_base layout");
 }
 
-extern "C" __int64 sub_1402f8350(s64* holder /* src: GUESS (medium) */) {
-    try {
-        Struct_1402f8350_base* base = (Struct_1402f8350_base*)*holder;  // src: GUESS (medium) pointer loaded from the holder slot
-        unsigned int remaining = 0;  // src: GUESS (medium) refcount after decrement
-        if (base) {
-            volatile long* refCount = (volatile long*)&base->refCount;  // src: GUESS (medium) count at +0x28
-            remaining = (unsigned int)_InterlockedExchangeAdd(refCount, -1) - 1;
-            if ((remaining & 0x3FF) == 0) {
-                // Low 10 bits zero: dispatch the embedded object's vtable slot 1.
-                char* embedded = (char*)&base->handleRefObject;  // src: GUESS (low)
-                return ((long long (*)(void*))(*(const NiRefObject_vtbl**)embedded)->DeleteThis)(embedded);
-            }
+extern "C" __int64 sub_1402f8350(s64* holder /* src: GUESS (medium) */) throw(...) {
+    Struct_1402f8350_base* base = (Struct_1402f8350_base*)*holder;  // src: GUESS (medium) pointer loaded from the holder slot
+    unsigned int remaining = 0;  // src: GUESS (medium) refcount after decrement
+    if (base) {
+        volatile long* refCount = (volatile long*)&base->refCount;  // src: GUESS (medium) count at +0x28
+        remaining = (unsigned int)_InterlockedExchangeAdd(refCount, -1) - 1;
+        if ((remaining & 0x3FF) == 0) {
+            // Low 10 bits zero: dispatch the embedded object's vtable slot 1.
+            char* embedded = (char*)&base->handleRefObject;  // src: GUESS (low)
+            return ((long long (*)(void*))(*(const NiRefObject_vtbl**)embedded)->DeleteThis)(embedded);
         }
-        return remaining;
-    } catch (...) {
-        throw;
     }
+    return remaining;
 }

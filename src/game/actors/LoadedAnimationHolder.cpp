@@ -11,9 +11,5 @@ extern "C" void BSTSmartPointerIntrusiveRefCount_BSAnimationSetRequest_Release(v
 void LoadedAnimationHolder::Destruct_140beb0d0() {
     SKD_FN(140beb0d0);
     LoadedAnimationHolder* ppArg /* src: GUESS (low) */ = this;
-    try {
-        BSTSmartPointerIntrusiveRefCount_BSAnimationSetRequest_Release(ppArg->unk00);
-    } catch (...) {
-        throw;
-    }
+    BSTSmartPointerIntrusiveRefCount_BSAnimationSetRequest_Release(ppArg->unk00);
 }

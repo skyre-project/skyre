@@ -17,17 +17,13 @@ extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int res
 extern "C" void FormatString_27190(void* a, void* b, void* c, void* d);  // 140127190
 extern "C" char DAT_141b58020[];
 
-extern "C" void sub_140ce7b80(int* out /* src: GUESS (medium) */, int code /* src: GUESS (medium) */, Struct_140ce7b80_strSlot* strSlot /* src: GUESS (medium) */) {
-    try {
-        const char* text = str_Empty_19;  // src: GUESS (low) default string when *strSlot is null
-        if (strSlot->text)
-            text = (const char*)strSlot->text;
-        *out = -1;  // sentinel until the real code is stored below
-        FormatString_27190(out + 2, "%d", 0, 0);
-        BSString_Set_0d710(out + 2, text, 0);
-        *out = code;
-        return FreeBlockAndNull(strSlot);
-    } catch (...) {
-        throw;
-    }
+extern "C" void sub_140ce7b80(int* out /* src: GUESS (medium) */, int code /* src: GUESS (medium) */, Struct_140ce7b80_strSlot* strSlot /* src: GUESS (medium) */) throw(...) {
+    const char* text = str_Empty_19;  // src: GUESS (low) default string when *strSlot is null
+    if (strSlot->text)
+        text = (const char*)strSlot->text;
+    *out = -1;  // sentinel until the real code is stored below
+    FormatString_27190(out + 2, "%d", 0, 0);
+    BSString_Set_0d710(out + 2, text, 0);
+    *out = code;
+    return FreeBlockAndNull(strSlot);
 }

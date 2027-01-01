@@ -4,7 +4,7 @@
 #include "types/GASEnvironment.h"
 #include "types/GASObject.h"
 #include "types/GASFnCall.h"
-#include "types/Struct_140cf42d0.h"
+#include "types/GASArrayObject.h"
 
 namespace {
 // Struct_140de19b0_v4: the part of an object this function uses; src: SHAPE (a view, class not known)

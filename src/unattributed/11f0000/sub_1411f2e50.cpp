@@ -1,7 +1,7 @@
 // name: CreateMessageQueue  // src: GUESS (confidence: low) (allocates 0x10E0-byte object, initializes embedded list heads and vtables, then runs two registratio)
 // sub_1411f2e50: allocates and initialises a 0x10E0-byte message-queue object into *a1, runs two checks, returns success.
 #include "mem_context.h"
-#include "types/Struct_1411f2e50.h"
+#include "types/BSPathManager.h"
 #include "types/MemoryManager.h"
 #include "types/BSWin32TaskletManager.h"
 
@@ -73,7 +73,7 @@ extern "C" BSWin32TaskletManager* BSTaskletManager_QInstance(void);  // 140ec387
 extern "C" char BSTaskletManager_CreateTaskGroup(BSTaskletManager* self, void* out);  // 140ec39f0
 extern "C" unsigned char BSTaskletManager_OpenTaskGroup(BSTaskletManager* a, void* b);  // 140ec3a30
 
-extern "C" char sub_1411f2e50(Struct_1411f2e50* outQueue /* src: GUESS (medium) */) {
+extern "C" char sub_1411f2e50(BSPathManager* outQueue /* src: GUESS (medium) */) {
     AutoMemContext tag(MC_NM_PATH);  // src: GUESS (low) (RAII guard for the TLS alloc tag)
     Struct_1411f2e50_queue* queue = (Struct_1411f2e50_queue*)MemoryManager::Instance().Allocate(0x10E0, 0, false);  // src: GUESS (medium)
     if (queue) {

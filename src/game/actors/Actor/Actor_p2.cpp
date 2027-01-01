@@ -2,6 +2,8 @@
 // Layout: types/Actor.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with Actor.cpp.
 #include "mem_context.h"
+struct BipedAnim;
+#include "types/PackageTarget.h"
 #include "types/Calendar.h"
 #include "types/MemoryManager.h"
 #include "types/InventoryChanges.h"
@@ -29,12 +31,11 @@
 #include "types/Struct_1406d32c0.h"
 #include "types/Character.h"
 #include "types/BGSKeyword.h"
-#include "types/Struct_1401944d0.h"
 #include "types/DialogueSoundQueueNode.h"
 #include "types/bhkRefObject.h"
 #include "types/bhkRagdollPenetrationUtil.h"
 #include "types/TESCombatStyle.h"
-#include "types/Struct_140818870.h"
+#include "types/CombatGroup.h"
 #include "types/LOADED_REF_DATA.h"
 #include "types/BSISoundDescriptor.h"
 #include "types/ExtraDataList.h"
@@ -46,10 +47,10 @@
 #include "types/FleePackage.h"
 #include "types/hkpRigidBody.h"
 #include "types/BGSLoadFormBuffer.h"
-#include "types/Struct_1401d3420.h"
+#include "types/TESFileArray.h"
 #include "types/Struct_1406d7850.h"
 #include "types/Struct_140672e30.h"
-#include "types/Struct_140339670.h"
+#include "types/_nested.h"
 #include "types/ActorKnowledge.h"
 #include "types/DialogueSpeakerRecord.h"
 #include "types/CombatController.h"
@@ -59,7 +60,7 @@
 #include "types/BGSLoadGameBuffer.h"
 #include "types/ProcessLists.h"
 #include "types/TESRace.h"
-#include "types/Struct_14068fb70.h"
+#include "types/Crime.h"
 #include "types/DialogueItem.h"
 #include "types/BGSSoundDescriptorForm.h"
 #include "types/BaseExtraList.h"
@@ -1026,7 +1027,6 @@ static_assert(sizeof(Struct_1406b1ab0_node) == 0xB8, "Struct_1406b1ab0_node layo
 }
 struct BSStringPool__Entry;
 struct InventoryChanges;
-struct Struct_1406e8240;
 extern "C" char ActorState_DoGetMoveModeBits(void*, int);  // 1406e1530
 extern "C" bool BaseExtraList_HasExtra(BaseExtraList* self, unsigned idx);  // 1401573e0
 namespace {
@@ -1097,14 +1097,12 @@ extern "C" void* ActionInput_ctor(void* obj, int type, Actor* self, void* action
 extern "C" void* ActionOutput_ctor(void* self);  // 14023fea0
 struct BGSDefaultObjectManager;
 struct BSAudioManager;
-struct Struct_1404a5840;
 struct MemoryManager;
 extern "C" void TESActionData_Process(void* obj);  // 14078db80
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" void ActionInput_dtor_f3900(void* obj);  // 1401f3900
 extern "C" unsigned long long Actor_SetTrespassing(char* self);  // 140691b20
 struct PlayerControls;
-struct Struct_14077be80;
 extern "C" void Actor_UpdateSprinting_b5520(Actor* self);  // 1406b5520
 extern "C" unsigned long long PlayerCamera_GetCameraPosition_f89b0(PlayerCamera* self, float* focusPos, unsigned long long unusedParam3, unsigned long long unusedParam4);  // 1408f89b0
 extern "C" void bhkCharacterController_UpdateDistanceToTarget(void* rec, void* v, void* p);  // 141064c90
@@ -1197,17 +1195,17 @@ extern "C" bool AIProcess_QTalkingtoPC(void* ext);  // 1406f5180
 extern "C" void MenuTopicManager_SpeakerShutMenu(void* tracker, void* self, bool b);  // 1405f0ad0
 extern "C" void* Actor_GetCurrentActorMover(Actor* self);  // 1406a5540
 extern "C" void ActorMover_ClearLookAtTarget(void* x);  // 140790b40
-extern "C" TESPackage* AIProcess_GetRunOncePackage(Struct_1406e8240* owner);  // 140721f50
+extern "C" TESPackage* AIProcess_GetRunOncePackage(AIProcess* owner);  // 140721f50
 extern "C" void AIProcess_ClearRunOncePackage(AIProcess* self, Actor* arg2);  // 140722000
 extern "C" unsigned char TESPackage_IsInterruptPackage(TESPackage* self);  // 14049c4d0
 extern "C" void** ExtraDataList_GetPlayerCrimeList(void* p);  // 140164df0
 extern "C" char* ExtraDataList_GetFactionChangesExtra(void* p);  // 140171100
-extern "C" void Actor_AddCrimeTrackingFactionCrimeGold(TESObjectREFR* self, Struct_14068fb70* node);  // 14069d730
-extern "C" void AIProcess_CallforHelp(AIProcess* self, TESObjectREFR* actor, Struct_14068fb70* ev);  // 1406f5820
+extern "C" void Actor_AddCrimeTrackingFactionCrimeGold(TESObjectREFR* self, Crime* node);  // 14069d730
+extern "C" void AIProcess_CallforHelp(AIProcess* self, TESObjectREFR* actor, Crime* ev);  // 1406f5820
 extern "C" void AIProcess_ClearCurrentPackage(void* ext, void* self);  // 1406e99e0
 extern "C" void AIProcess_LoadPackageFromExtraData(AIProcess* ext, Actor* self);  // 1406eac50
 extern "C" bool TESDataHandler_GetClearingData(void* g);  // 1401c2280
-extern "C" bool AIProcess_CheckforNewPackage(Struct_1406e8240* self, Actor* ctx, unsigned char force);
+extern "C" bool AIProcess_CheckforNewPackage(AIProcess* self, Actor* ctx, unsigned char force);
 extern "C" void BGSScene_EvaluateOutsideActorAction(Actor* self, Actor* item, int slot, bool flag);  // 1403a7de0
 extern "C" MenuTopicManager* DAT_1431df408;
 extern "C" TESDataHandler* DAT_14219ded8;
@@ -1419,7 +1417,7 @@ extern "C" bool Actor_IsOnHorse(Actor* self);  // 140285a30
 extern "C" bool TESObjectREFR_SetMarkerReserved(TESObjectREFR* self, unsigned int p2, Actor* targetRef, char allowCreate, char allowMismatch);  // 1402ff520
 extern "C" void TESPackage_CopyAllFlags(TESPackage* self, TESPackage* p);  // 140496fb0
 extern "C" void TESPackage_SetPackageSecondLocation(TESPackage* self, void* item);  // 140497e90
-extern "C" void TESPackage_SetPackageTarget(TESPackage* self, Struct_1404a5840* target);  // 1404982d0
+extern "C" void TESPackage_SetPackageTarget(TESPackage* self, PackageTarget* target);  // 1404982d0
 extern "C" long long TESPackage_GetLocationRadius(TESPackage* self, Actor* actor);  // 14049a4b0
 extern "C" unsigned char PackageLocation_SetRadius(char* a, s64 b);  // 1404a3530
 extern "C" void PackageLocation_Copy(char* d, PackageLocation* s, char force);  // 1404a37a0
@@ -1738,7 +1736,7 @@ extern "C" void sub_140725e60(char* a, float b);
 extern "C" void* AIProcess_GetDamageNode(AIProcess* self, int arg);  // 140727420
 extern "C" void sub_1407286f0(AIProcess* self);
 extern "C" void AIProcess_ResetMiddleHighHeadOffset(AIProcess* self);  // 140728710
-extern "C" unsigned ProcessLists_AddActorToTempChangeList(Struct_14077be80* listOwner, Actor* actor);  // 1407812e0
+extern "C" unsigned ProcessLists_AddActorToTempChangeList(ProcessLists* listOwner, Actor* actor);  // 1407812e0
 extern "C" unsigned char sub_140797c60(MovementControllerNPC* self, unsigned int a2);
 extern "C" void MovementControllerNPC_SetTranslationControllerType(MovementControllerNPC* self, bool a2);  // 140798400
 extern "C" void* MovementMessageMovementTypeChange_ctor(void* self, void* a2, void* a3);  // 1407a7340
@@ -1981,7 +1979,7 @@ struct TagScope_1406c4cb0 {
     ~TagScope_1406c4cb0() { *p = old; }
 };
 }
-extern "C" bool CombatGroup_IsTarget_18c50(Struct_140818870* self, Character* key);  // 140818c50
+extern "C" bool CombatGroup_IsTarget_18c50(CombatGroup* self, Character* key);  // 140818c50
 extern "C" char DAT_1431e7950[];
 extern "C" void* AIProcess_GetAttackData(AIProcess*);  // 140700c60
 struct ActionInput;
@@ -2846,7 +2844,7 @@ void Actor::EndInterruptPackage(char quick) {
     // drop the cached global reference if it points at this owner
     if (owner == g->closestConversation) g->closestConversation = nullptr;
     ActorMover_ClearLookAtTarget(this->GetCurrentActorMover());
-    TESPackage* a = AIProcess_GetRunOncePackage((Struct_1406e8240*)this->currentProcess);
+    TESPackage* a = AIProcess_GetRunOncePackage((AIProcess*)this->currentProcess);
     if (a && (quick == 0 || a->packData.packType != 0x1c)) {
         unsigned char t = a->packData.packType;
         if (t > 0x29 || ((0x28004000000ull >> t) & 1) == 0) this->currentProcess->ClearRunOncePackage(this);
@@ -2858,7 +2856,7 @@ void Actor::EndInterruptPackage(char quick) {
         (((Struct_140687080_owner_2*)owner)->activeCount) -= 1;
     } else if (ty == 0x22) {
         // find and claim the matching free node in the owner's list
-        Struct_140339670* it = (Struct_140339670*)ExtraDataList_GetPlayerCrimeList(&this->extraList);
+        clib::BSSimpleList<void*>* it = (clib::BSSimpleList<void*>*)ExtraDataList_GetPlayerCrimeList(&this->extraList);
         if (!(((char*)&this->boolFlags)[2] & 1)) {
             Struct_140687080_p* p = (Struct_140687080_p*)ExtraDataList_GetFactionChangesExtra(&this->extraList);
             if (!p || ((target = p->faction) == 0 && p->hasOverride == 0)) {
@@ -2868,12 +2866,12 @@ void Actor::EndInterruptPackage(char quick) {
         }
         for (;;) {
             if (!it) goto done;
-            Struct_14068fb70* node = (Struct_14068fb70*)(it->item);
+            Crime* node = (Crime*)(it->item);
             if (!node) goto done;
-            if (node->crimeType <= 1 && (void*)node->crimeFaction == target && node->breported == 0) {
+            if (node->crimeType <= 1 && (void*)node->crimeFaction == target && (*(uint8_t*)&node->reported) == 0) {
                 Actor_AddCrimeTrackingFactionCrimeGold(this, node);
                 if (target) this->currentProcess->CallforHelp(this, node);
-                node->breported = 1;
+                (*(uint8_t*)&node->reported) = 1;
                 break;
             }
             it = it->next;
@@ -2887,7 +2885,7 @@ done:
     this->currentProcess->LoadPackageFromExtraData(this);
     // release the process only when no owner remains attached
     if (this->currentProcess->currentPackage.package == nullptr) {
-        if (!TESDataHandler_GetClearingData(g_pTESDataHandler)) AIProcess_CheckforNewPackage((Struct_1406e8240*)this->currentProcess, this, 0);
+        if (!TESDataHandler_GetClearingData(g_pTESDataHandler)) AIProcess_CheckforNewPackage((AIProcess*)this->currentProcess, this, 0);
     }
     if (ty == 0x18) {
         Actor* r = (Actor*)(this->GetCurrentScene());
@@ -3898,7 +3896,7 @@ void Actor::UpdateSoundCallBack() {
                         ((BGSScene*)(sceneRef))->EvaluateOutsideActorAction(this, 2, true);
                         this->currentProcess->ClearQueueofGreetings();
                     }
-                    if (AIProcess_GetRunOncePackage((Struct_1406e8240*)this->currentProcess) && ((Struct_14068e150_currentProcess*)(AIProcess_GetRunOncePackage((Struct_1406e8240*)this->currentProcess)))->unk24 == 1) {
+                    if (AIProcess_GetRunOncePackage((AIProcess*)this->currentProcess) && ((Struct_14068e150_currentProcess*)(AIProcess_GetRunOncePackage((AIProcess*)this->currentProcess)))->unk24 == 1) {
                         this->currentProcess->SetRunOncePackage(nullptr, this);
                     }
                     topicManager = MenuTopicManager_pInstance;
@@ -4122,7 +4120,7 @@ unsigned int Actor::InitiateDialogue(Actor* target, PackageLocation* loc1, Packa
         TESPackage_SetPackageSecondLocation(dialoguePackage, secondLocation.data);
 
         Obj16 targetData;
-        dialoguePackage->SetPackageTarget((Struct_1404a5840*)targetData.data);
+        dialoguePackage->SetPackageTarget((PackageTarget*)targetData.data);
 
         dialoguePackage->procedureType = 0xA;
         PackageTarget_SetTargType((unsigned char*)(*(char**)&dialoguePackage->packTarg), 0);
@@ -4309,7 +4307,7 @@ void Actor::InitiateAlarm(long long sourceRef /* src: GUESS (low) */, unsigned f
             if (cond && allowRedirect != 0 &&
                 this->IsDead(false) == 0 &&
                 ((Struct_14068fb70_sourceRef*)sourceRef)->breported == 0) {
-                ((AIProcess*)((long long*)this)[0x1f])->CallforHelp(this, (Struct_14068fb70*)sourceRef);
+                ((AIProcess*)((long long*)this)[0x1f])->CallforHelp(this, (Crime*)sourceRef);
             }
             RelRef(witnessRef);
         }
@@ -4374,7 +4372,7 @@ void Actor::InitiateAlarm(long long sourceRef /* src: GUESS (low) */, unsigned f
         }
         ((TESPackage*)trackingFaction)->SetPackageLocation((PackageLocation*)locationBuf);
         PackageTarget_ctor(targetDataBuf);
-        ((TESPackage*)trackingFaction)->SetPackageTarget((Struct_1404a5840*)targetDataBuf);
+        ((TESPackage*)trackingFaction)->SetPackageTarget((PackageTarget*)targetDataBuf);
         trackingFaction->procedureType = 0xb;
         PackageTarget_SetTargType((unsigned char*)trackingFaction->packTarg, 0);
         if (sourceRef == 0) {
@@ -4566,9 +4564,9 @@ unsigned int Actor::MovetoMiddleLow() {
         AIProcess_ClearFurniture((long long)this->currentProcess, (long long)this);
     int handle3 = (int)HandleOf(this);
     ProcessLists_AddReference(ProcessLists_pInstance, &handle3, kMiddleLow);  // adds them to the list of the level
-    if (!isInCombat && isPackageForPlayer) AIProcess_CheckforNewPackage((Struct_1406e8240*)this->currentProcess, this, 0);
+    if (!isInCombat && isPackageForPlayer) AIProcess_CheckforNewPackage((AIProcess*)this->currentProcess, this, 0);
     if (g_pTESDataHandler && !TESDataHandler_GetClearingData(g_pTESDataHandler)) {
-        if (isPackageForPlayer) AIProcess_CheckforNewPackage((Struct_1406e8240*)this->currentProcess, this, 0);
+        if (isPackageForPlayer) AIProcess_CheckforNewPackage((AIProcess*)this->currentProcess, this, 0);
         this->HandleCombatProcessLevelChange(lastLevel, kMiddleLow);
         if (!isInCombat && CatchesUp(this)) LetAnHourPass(this);
         this->boolBits |= kHasBeenProcessed;
@@ -4627,7 +4625,7 @@ unsigned int Actor::MoveToMiddleHigh() {
         this->UpdateVoiceTimer(1);
     }
 
-    TESPackage* runOncePkg = AIProcess_GetRunOncePackage((Struct_1406e8240*)this->currentProcess);
+    TESPackage* runOncePkg = AIProcess_GetRunOncePackage((AIProcess*)this->currentProcess);
     if (runOncePkg && TESPackage_GetIsCreated((char*)runOncePkg)) {
         AIProcess* procEntry = this->currentProcess;
         TESPackage* currentPkg = procEntry->currentPackage.package;
@@ -4789,7 +4787,7 @@ unsigned int Actor::MoveToMiddleHigh() {
     if (g_pTESDataHandler && !((unsigned int (*)(char* a))TESDataHandler_GetClearingData)((char*)g_pTESDataHandler) &&
         ((pSaveLoadGame->globalFlags >> 1) & 1) == 0) {
         if (isContinuing) {
-            AIProcess_CheckforNewPackage((Struct_1406e8240*)this->currentProcess, this, 0);
+            AIProcess_CheckforNewPackage((AIProcess*)this->currentProcess, this, 0);
         }
         ((void (*)(Actor* self, int level, char flag))Actor_HandleCombatProcessLevelChange)(this, processLevel, 1);
         if (!this->IsInCombat() &&
@@ -4887,7 +4885,7 @@ void Actor::FinishLoadGame(BGSLoadFormBuffer* a2__p) {
                             self_->currentProcess->hourLastProcessed = t;
                             ProcessLists_pInstance->RemoveActorFromTempChangeList(self_);
                         } else {
-                            ProcessLists_AddActorToTempChangeList((Struct_14077be80*)ProcessLists_pInstance, (Actor*)actorRef);
+                            ProcessLists_AddActorToTempChangeList((ProcessLists*)ProcessLists_pInstance, (Actor*)actorRef);
                         }
                     }
                 }
@@ -5035,7 +5033,7 @@ void Actor::FinishLoadGame(BGSLoadFormBuffer* a2__p) {
 
         if ((actorRef->actorFlags & 0xF0000000u) >= 0x90000000u) {
             char* vtbl = actorRef->unk00;
-            Struct_1401944d0* arg = (Struct_1401944d0*)((TESObjectREFR*)actorRef)->GetBiped2();
+            BipedAnim** arg = (BipedAnim**)((TESObjectREFR*)actorRef)->GetBiped2();
             (*(void (**)(char*, void*))(vtbl + 0x668))((char*)actorRef, arg);
         }
     }
@@ -5328,7 +5326,7 @@ void Actor::FinishLoadGame(BGSLoadFormBuffer* a2__p) {
     }
 
     if ((self_->boolBits >> 9) & 1) {
-        ProcessLists_AddActorToTempChangeList((Struct_14077be80*)ProcessLists_pInstance, (Actor*)actorRef);
+        ProcessLists_AddActorToTempChangeList((ProcessLists*)ProcessLists_pInstance, (Actor*)actorRef);
     }
 
     bool res = TESRace_IsBeastRace((long long)self_->race);
@@ -5959,7 +5957,7 @@ float Actor::GetActorValueModifier(int idx, int kind) {
 unsigned char Actor::IsInCombatWithActor(Actor* target /* src: GUESS (medium) */) {
     SKD_FN(1406c9f60);
     // vtbl slot 0xD4 (offset 0x6a0) is Actor::GetCombatGroup
-    Struct_140818870* combatGroup = (Struct_140818870*)(*(const Actor_vtbl**)(this))->GetCombatGroup(this);  // src: GUESS (medium)
+    CombatGroup* combatGroup = (CombatGroup*)(*(const Actor_vtbl**)(this))->GetCombatGroup(this);  // src: GUESS (medium)
     if (combatGroup) return CombatGroup_IsTarget_18c50(combatGroup, (Character*)target);
     return 0;
 }

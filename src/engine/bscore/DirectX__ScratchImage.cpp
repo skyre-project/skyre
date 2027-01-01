@@ -1,7 +1,6 @@
 // DirectX__ScratchImage: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/DirectX__ScratchImage.h
 #include "types/DirectX__ScratchImage.h"
-#include "types/Struct_141020b60.h"
 #include <windows.h>
 #include <intrin.h>
 #include "skd_ints.h"
@@ -101,9 +100,9 @@ struct Image {
 // Initializes an object from a 0x34+ byte descriptor: validates shape, copies fields, allocates 0x30-stride table.
 int DirectX__ScratchImage::Initialize(void* req__p) {
     SKD_FN(141020b60);
-    Struct_141020b60* self = (Struct_141020b60*)this;
+    DirectX__ScratchImage* self = (DirectX__ScratchImage*)this;
     Struct_141020b60_desc* req = (Struct_141020b60_desc*)req__p;
-    Struct_141020b60* pool = self;  // src: GUESS (medium)
+    DirectX__ScratchImage* pool = self;  // src: GUESS (medium)
     Struct_141020b60_desc* desc = req;  // src: GUESS (medium)
     unsigned long long outSize;  // src: GUESS (low)
     u64 outCount;  // src: GUESS (low)

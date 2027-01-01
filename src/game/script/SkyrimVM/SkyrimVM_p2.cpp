@@ -995,12 +995,8 @@ int64_t SkyrimVM::ProcessEvent() {
     if (SkyrimVM_ProcessEvent_dcfc0_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&SkyrimVM_ProcessEvent_dcfc0_guard);
         if (SkyrimVM_ProcessEvent_dcfc0_guard == -1) {
-            try {
-                BSFixedString_ctor_b0f90(&g_strOnPlayerLoadGame, "OnPlayerLoadGame");
-                crt_atexit(dtor_1417ae060);
-            } catch (...) {
-                throw;
-            }
+            BSFixedString_ctor_b0f90(&g_strOnPlayerLoadGame, "OnPlayerLoadGame");
+            crt_atexit(dtor_1417ae060);
             crt_Init_thread_footer(&SkyrimVM_ProcessEvent_dcfc0_guard);
         }
     }

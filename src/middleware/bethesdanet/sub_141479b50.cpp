@@ -4,19 +4,15 @@
 
 typedef void* (*sub_141479b50_fn)(void*);
 
-extern "C" void* sub_141479b50(void** self /* src: GUESS (high) */) {
+extern "C" void* sub_141479b50(void** self /* src: GUESS (high) */) throw(...) {
     void* result;
-    try {
-        sub_141479b50_fn f = (sub_141479b50_fn)self[1];
-        if (f) {
-            result = f(self[0]);
-            self[0] = 0;
-        } else {
-            self[0] = 0;
-            result = 0;
-        }
-    } catch (...) {
-        throw;
+    sub_141479b50_fn f = (sub_141479b50_fn)self[1];
+    if (f) {
+        result = f(self[0]);
+        self[0] = 0;
+    } else {
+        self[0] = 0;
+        result = 0;
     }
     return result;
 }

@@ -318,19 +318,15 @@ void BGSStoryEventManager::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium
 // sub_140533020: zero DAT_1432043b0, conditional reset at +0x58, teardown helpers on +0x48/+0x20, then tail-call sub_140533ac0.
 long long BGSStoryEventManager::Destruct() {
     SKD_FN(140533020);
-    try {
-        g_pBGSStoryEventManager = nullptr;
-        if (this->events.data) {
-            BSTArrayHeapAllocator_Deallocate((void**)&this->events);
-            this->events.size = 0;
-        }
-        BSTArrayBase_dtor_e0ca0(&this->events.size);
-        BSTArrayHeapAllocator_dtor(&this->events);
-        BSTHashMap_dtor_93b10((char*)SCATTER_BODY(&this->registeredEventIDs));
-        return sub_140533ac0(this);
-    } catch (...) {
-        throw;
+    g_pBGSStoryEventManager = nullptr;
+    if (this->events.data) {
+        BSTArrayHeapAllocator_Deallocate((void**)&this->events);
+        this->events.size = 0;
     }
+    BSTArrayBase_dtor_e0ca0(&this->events.size);
+    BSTArrayHeapAllocator_dtor(&this->events);
+    BSTHashMap_dtor_93b10((char*)SCATTER_BODY(&this->registeredEventIDs));
+    return sub_140533ac0(this);
 }
 
 // sub_140533200  name: BGSStoryEventManager::GetEventIndex  // src: FO4_PDB (?GetEventIndex@BGSStoryEventManager@@QEBAII@Z, matched within its source file (tools: small pool), confidence: medium: score 11.6, gap 5.0)

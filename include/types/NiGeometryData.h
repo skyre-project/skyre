@@ -136,7 +136,7 @@ struct NiGeometryData : public NiObject {
     SKD_METHOD __int64 Replace(short stateWord /* src: GUESS (low) */, void* slotA /* src: GUESS (medium) */, void* slotB /* src: GUESS (medium) */, void* slotC /* src: GUESS (medium) */, void* slotD /* src: GUESS (medium) */, short flagsLow /* src: GUESS (low) */, short flagsHigh /* src: GUESS (low) */);             // sub_140efaf20
     SKD_METHOD void SetData(unsigned short headerFlags /* src: GUESS (low) */, void* dataPtrA /* src: GUESS (low) */, void* dataPtrB /* src: GUESS (low) */, void* dataPtrC /* src: GUESS (low) */, void* dataPtrD /* src: GUESS (low) */, unsigned short flagA /* src: GUESS (low) */, unsigned short flagB /* src: GUESS (low) */);     // sub_140efb150
     SKD_METHOD NiGeometryData* Construct_140efb7e0(unsigned short vertexCount /* src: GUESS (high) */, NiPoint3* vertexData /* src: GUESS (medium) */, NiPoint3* normalData /* src: GUESS (medium) */, NiColorA* colorData /* src: GUESS (medium) */, NiPoint2* texData /* src: GUESS (medium) */, unsigned short flagBit /* src: GUESS (low) */, unsigned short extraFlags /* src: GUESS (low) */); // sub_140efb7e0
-    SKD_METHOD NiGeometryData* Construct_140efb920();   // sub_140efb920
+    __declspec(noinline) NiGeometryData* Construct_140efb920();   // sub_140efb920
     SKD_METHOD NiGeometryData* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140efbe60
     SKD_METHOD unsigned long long CreateNormals(char zeroFill /* src: GUESS (medium) */);   // sub_140efaa20
     SKD_METHOD void CreateVertices(char zeroFill /* src: GUESS (medium) */); // sub_140efa980

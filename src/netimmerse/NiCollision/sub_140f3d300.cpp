@@ -10,10 +10,10 @@ struct Opaque_140f3d300_arg;
 #include "global_names.h"  // global names
 struct MemoryManager;
 
-extern "C" NiUnionBV* sub_140f3d300(Opaque_140f3d300_arg* arg /* src: GUESS (low) */) {
+extern "C" NiUnionBV* sub_140f3d300(Opaque_140f3d300_arg* arg /* src: GUESS (low) */) throw(...) {
     NiUnionBV* block;  // src: GUESS (medium) (raw 0x28-byte allocation)
     NiUnionBV* obj;  // src: GUESS (medium) (object constructed from block, returned)
-    try {
+    {
         // Lazy one-time init of the memory manager; state 2 means already initialised.
         block = (NiUnionBV*)MemoryManager::Instance().Allocate(0x28, 0, false);
         if (block)
@@ -22,7 +22,5 @@ extern "C" NiUnionBV* sub_140f3d300(Opaque_140f3d300_arg* arg /* src: GUESS (low
             obj = nullptr;
         (*(void (**)(void*, void*))(*(char**)obj))(obj, arg);
         return obj;  // src: GUESS (low)
-    } catch (...) {
-        throw;
     }
 }

@@ -111,7 +111,7 @@ struct NiPSysMeshUpdateModifier : public NiPSysModifier {
     SKD_METHOD __int64 PostLinkObject();                // sub_140fa20e0
     SKD_METHOD NiPSysMeshUpdateModifier* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_140fa2290
     SKD_METHOD NiPSysMeshUpdateModifier* Construct_140fa1b60(const char* pcName /* name src: FO4_PDB */); // sub_140fa1b60
-    SKD_METHOD NiPSysMeshUpdateModifier* Construct_140fa2160(); // sub_140fa2160
+    __declspec(noinline) NiPSysMeshUpdateModifier* Construct_140fa2160(); // sub_140fa2160
     SKD_METHOD void* CreateClone_140fa1410(NiCloningProcess* cloningProcess); // sub_140fa1410
     static SKD_METHOD NiPSysMeshUpdateModifier* CreateObject(); // sub_140fa1a80
     static SKD_METHOD NiPSysMeshUpdateModifier* Create(); // sub_140fa21c0

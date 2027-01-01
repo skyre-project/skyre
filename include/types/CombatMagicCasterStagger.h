@@ -52,8 +52,8 @@ struct CombatMagicCasterStagger : public CombatMagicCaster {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD long long CheckStartCast_140835ac0(CombatController* apCombatController /* name src: FO4_PDB */); // sub_140835ac0
     SKD_METHOD unsigned int CheckStopCast_140835c90(CombatController* apCombatController /* name src: FO4_PDB */); // sub_140835c90
-    SKD_METHOD CombatMagicCasterStagger* DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */);       // sub_14083ecb0
-    SKD_METHOD unsigned GetObjectType_140850d70();      // sub_140850d70
+    __declspec(noinline) CombatMagicCasterStagger* DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */);       // sub_14083ecb0
+    __declspec(noinline) unsigned GetObjectType_140850d70();      // sub_140850d70
 };
 
 static_assert(sizeof(CombatMagicCasterStagger) == 0x20, "CombatMagicCasterStagger layout");

@@ -204,19 +204,15 @@ char BSEffectShaderPropertyColorController::InterpTargetIsCorrectType(char* list
 // Scalar deleting dtor: release member at +0x48, base dtor, optional delete(this, 0x58).
 BSEffectShaderPropertyColorController* BSEffectShaderPropertyColorController::DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */) {
     SKD_FN(14157c7e0);
-    try {
-        NiBlendPoint3Interpolator* interp = (NiBlendPoint3Interpolator*)(this->interpolator);  // src: GUESS (medium) (member at +0x48)
-        // drop our reference on the interpolator; destroy it when the count hits zero
-        if (interp && _InterlockedExchangeAdd((volatile long*)&interp->_refCount, -1) == 1)
-            interp->DeleteThis();
-        this->dtor();
-        if (freeMemory & 1) {
-            typedef void (*DelFn)(void*, unsigned int);
-            DelFn f = (DelFn)(void*)operator_delete_sized;
-            f(this, 0x58);
-        }
-    } catch (...) {
-        throw;
+    NiBlendPoint3Interpolator* interp = (NiBlendPoint3Interpolator*)(this->interpolator);  // src: GUESS (medium) (member at +0x48)
+    // drop our reference on the interpolator; destroy it when the count hits zero
+    if (interp && _InterlockedExchangeAdd((volatile long*)&interp->_refCount, -1) == 1)
+        interp->DeleteThis();
+    this->dtor();
+    if (freeMemory & 1) {
+        typedef void (*DelFn)(void*, unsigned int);
+        DelFn f = (DelFn)(void*)operator_delete_sized;
+        f(this, 0x58);
     }
     return this;
 }

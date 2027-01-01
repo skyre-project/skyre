@@ -26,14 +26,6 @@ static_assert(sizeof(Struct_140ffdc30_this) == 0x160, "Struct_140ffdc30_this lay
 }
 
 namespace {
-// Struct_140ffe000_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140ffe000_this {
-    unsigned long long unk00;  // 00
-};
-static_assert(sizeof(Struct_140ffe000_this) == 0x8, "Struct_140ffe000_this layout");
-}
-
-namespace {
 // Struct_140ffdc30_sub0: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ffdc30_sub0 {
     void* unk00;  // 00
@@ -90,7 +82,7 @@ void BSProceduralLightningController::SetOwnedObject(void* newval /* src: GUESS 
 // sub_140ffe000: zero-init a 0x40-byte object, set float defaults, construct two sub-members and a BSTArray (cap 0x20, grow 0xC).
 BSProceduralLightningController* BSProceduralLightningController::Init() {
     SKD_FN(140ffe000);
-    ((Struct_140ffe000_this*)this)->unk00 = 0;
+    (*(unsigned long long*)this) = 0;
     *(unsigned long long*)&this->_refCount = 0;
     *(unsigned long long*)&this->flags = 0;
     *(unsigned long long*)&this->phase = 0;
@@ -115,15 +107,11 @@ BSProceduralLightningController* BSProceduralLightningController::Init() {
 void BSProceduralLightningController::Destruct_140ffe280() {
     SKD_FN(140ffe280);
     BSProceduralLightningController* const self_ = this;
-    try {
-        if (self_->next) {
-            BSTArrayHeapAllocator_Deallocate((void**)&this->next);
-            self_->sinks.capacity = 0;
-        }
-        BSTArrayBase_dtor_e0ca0(&this->sinks.capacity);
-        BSTArrayHeapAllocator_dtor(&this->next);
-        BSProceduralGeometry_Geometry_Clear(self_);
-    } catch (...) {
-        throw;
+    if (self_->next) {
+        BSTArrayHeapAllocator_Deallocate((void**)&this->next);
+        self_->sinks.capacity = 0;
     }
+    BSTArrayBase_dtor_e0ca0(&this->sinks.capacity);
+    BSTArrayHeapAllocator_dtor(&this->next);
+    BSProceduralGeometry_Geometry_Clear(self_);
 }

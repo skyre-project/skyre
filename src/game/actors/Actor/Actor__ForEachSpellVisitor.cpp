@@ -32,16 +32,12 @@ Actor__ForEachSpellVisitor* Actor__ForEachSpellVisitor::Destruct_1406dabd0(char 
 // sub_14082b890: Actor::ForEachSpellVisitor teardown; conditional scrap-array release, then vtable store.
 void** Actor__ForEachSpellVisitor::Destruct_14082b890() {
     SKD_FN(14082b890);
-    try {
-        // Release the scrap array only if it was populated.
-        if (this->unk10) {
-            BSScrapArrayAllocator_Deallocate((ScrapArray*)((Struct_14082b890_this*)this)->spells);
-            this->unk20 = 0;
-        }
-        BSTArrayBase_dtor_e0ca0(&this->unk20);
-        (*(void**)this) = Actor_ForEachSpellVisitor_vftable;
-        return (void**)Actor_ForEachSpellVisitor_vftable;
-    } catch (...) {
-        throw;
+    // Release the scrap array only if it was populated.
+    if (this->unk10) {
+        BSScrapArrayAllocator_Deallocate((ScrapArray*)((Struct_14082b890_this*)this)->spells);
+        this->unk20 = 0;
     }
+    BSTArrayBase_dtor_e0ca0(&this->unk20);
+    (*(void**)this) = Actor_ForEachSpellVisitor_vftable;
+    return (void**)Actor_ForEachSpellVisitor_vftable;
 }

@@ -41,39 +41,35 @@ static_assert(sizeof(Struct_1411738a0_self) == 0x28, "Struct_1411738a0_self layo
 
 extern "C" void EmptyFunction_73c40();  // 141173c40
 
-extern "C" void sub_1411738a0(Struct_1411738a0_self* self) {
-    try {
-        Struct_1411738a0_entries* entries = (Struct_1411738a0_entries*)self->entries;  // src: GUESS (medium) entry array base
-        if (entries) {
-            int remaining = self->capacity;  // src: GUESS (medium) entry count
-            if (remaining) {
-                do {
-                    --remaining;
-                    if (entries->next) {
-                        ((void (*)(char*, char*))EmptyFunction_73c40)((char*)entries, (char*)&entries->resource);
-                        entries->next = 0;
-                        Struct_1411738a0_refObj* refObj = (Struct_1411738a0_refObj*)entries->resource;  // src: GUESS (low) ref-counted object
-                        if (refObj) {
-                            // release the object's own refcount, destroy it on last reference
-                            if (_InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1) == 1) {
-                                ((PolymorphicObject*)refObj)->DeletingDtor(1);
-                            }
+extern "C" void sub_1411738a0(Struct_1411738a0_self* self) throw(...) {
+    Struct_1411738a0_entries* entries = (Struct_1411738a0_entries*)self->entries;  // src: GUESS (medium) entry array base
+    if (entries) {
+        int remaining = self->capacity;  // src: GUESS (medium) entry count
+        if (remaining) {
+            do {
+                --remaining;
+                if (entries->next) {
+                    ((void (*)(char*, char*))EmptyFunction_73c40)((char*)entries, (char*)&entries->resource);
+                    entries->next = 0;
+                    Struct_1411738a0_refObj* refObj = (Struct_1411738a0_refObj*)entries->resource;  // src: GUESS (low) ref-counted object
+                    if (refObj) {
+                        // release the object's own refcount, destroy it on last reference
+                        if (_InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1) == 1) {
+                            ((PolymorphicObject*)refObj)->DeletingDtor(1);
                         }
                     }
-                    ++entries;
-                } while (remaining);
-                entries = (Struct_1411738a0_entries*)self->entries;
-            }
-            // one-time init of the allocator state before freeing
-            MemoryManager::Instance().Deallocate(entries, false);  // MemoryManager::Deallocate
-            *(unsigned long long*)&self->capacity = 0;
-            self->entries = 0;
-            self->unk0C = 0;
-        } else {
-            *(unsigned long long*)&self->capacity = 0;
-            self->unk0C = 0;
+                }
+                ++entries;
+            } while (remaining);
+            entries = (Struct_1411738a0_entries*)self->entries;
         }
-    } catch (...) {
-        throw;
+        // one-time init of the allocator state before freeing
+        MemoryManager::Instance().Deallocate(entries, false);  // MemoryManager::Deallocate
+        *(unsigned long long*)&self->capacity = 0;
+        self->entries = 0;
+        self->unk0C = 0;
+    } else {
+        *(unsigned long long*)&self->capacity = 0;
+        self->unk0C = 0;
     }
 }

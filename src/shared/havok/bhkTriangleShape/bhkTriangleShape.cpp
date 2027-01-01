@@ -139,11 +139,7 @@ void** bhkTriangleShape::Destruct(__int64 flags /* src: GUESS (medium) */) {
     SKD_FN(1410b1c40);
     // vtable slot is at offset 0; reset to this class's vtable before the base dtor runs
     (*(void**)this) = bhkTriangleShape_vftable;
-    try {
-        this->bhkSerializable::Kill();
-    } catch (...) {
-        throw;
-    }
+    this->bhkSerializable::Kill();
     --g_bhkTriangleShape_count;
     return this->bhkConvexShape::Destruct(flags);
 }

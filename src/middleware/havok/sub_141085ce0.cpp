@@ -26,24 +26,20 @@ extern "C" char DAT_141a83ef0[];
 extern "C" void* NiObject_ctor(void** self);  // 140edcbc0
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" hkPackedNiTriStripsData* sub_141085ce0() {
+extern "C" hkPackedNiTriStripsData* sub_141085ce0() throw(...) {
     Struct_141085ce0_v1* newObj;
-    try {
-        void* result = MemoryManager::Instance().Allocate(0x40, 0, 0);
-        newObj = (Struct_141085ce0_v1*)result;
-        if (result) {
-            NiObject_ctor((void**)newObj);
-            newObj->vtbl = hkPackedNiTriStripsData_vftable;
-            newObj->triangleCount = 0;
-            newObj->vertexCount = 0;
-            newObj->triangles = 0;
-            newObj->vertices = 0;
-            newObj->compressedVertices = 0;
-            newObj->subShapes = 0;
-            return (hkPackedNiTriStripsData*)newObj;
-        }
-        return (hkPackedNiTriStripsData*)result;
-    } catch (...) {
-        throw;
+    void* result = MemoryManager::Instance().Allocate(0x40, 0, 0);
+    newObj = (Struct_141085ce0_v1*)result;
+    if (result) {
+        NiObject_ctor((void**)newObj);
+        newObj->vtbl = hkPackedNiTriStripsData_vftable;
+        newObj->triangleCount = 0;
+        newObj->vertexCount = 0;
+        newObj->triangles = 0;
+        newObj->vertices = 0;
+        newObj->compressedVertices = 0;
+        newObj->subShapes = 0;
+        return (hkPackedNiTriStripsData*)newObj;
     }
+    return (hkPackedNiTriStripsData*)result;
 }

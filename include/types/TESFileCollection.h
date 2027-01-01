@@ -7,6 +7,6 @@
 #include "skd.h"
 
 struct TESFileCollection {
-    SKD_METHOD void Destruct_1401c6a00();               // sub_1401c6a00
+    __declspec(noinline) void Destruct_1401c6a00();               // sub_1401c6a00
     SKD_METHOD void Clear();                            // sub_1404e6c70
 };

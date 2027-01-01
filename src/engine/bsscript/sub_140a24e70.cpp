@@ -17,10 +17,10 @@ static_assert(sizeof(Struct_140a24e70_resolved) == 0x2C, "Struct_140a24e70_resol
 extern "C" PlayerCharacter* DAT_143230778;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(void* handle /* src: GUESS (low) */, void* out /* src: GUESS (low) */);  // 1402676c0
 
-extern "C" void* sub_140a24e70() {
+extern "C" void* sub_140a24e70() throw(...) {
     char handleBuf[8];  // src: GUESS (low) scratch buffer passed to the vtbl+0x8a0 getter
     Struct_140a24e70_resolved* resolved = 0;  // src: GUESS (medium) out-slot filled by BSPointerHandle::get
-    try {
+    {
         unsigned* handle = (unsigned*)g_pPlayer->QLastRiddenMount(handleBuf);  // src: GUESS (medium) handle returned by the getter
         resolved = 0;
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(handle, &resolved);
@@ -31,7 +31,5 @@ extern "C" void* sub_140a24e70() {
                 ((NiRefObject*)refObj)->DeleteThis();
         }
         return resolved;
-    } catch (...) {
-        throw;
     }
 }

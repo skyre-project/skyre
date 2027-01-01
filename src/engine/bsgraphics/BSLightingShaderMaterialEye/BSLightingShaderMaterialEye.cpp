@@ -299,35 +299,31 @@ void BSLightingShaderMaterialEye::LoadBinary(NiStream* kStream /* name src: FO4_
 // sub_141528d90  name: BSLightingShaderMaterialEye::~BSLightingShaderMaterialEye  // src: COMMONLIB (vtable slot 0x0: ~BSLightingShaderMaterialEye() override)
 BSLightingShaderMaterialEye* BSLightingShaderMaterialEye::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(141528d90);
-    try {
-        *(void**)this = BSLightingShaderMaterialEye_vftable;
-        // envTexture and envMaskTexture are released by hand here (refcount at +8)
-        NiSourceTexture* envRef = this->envTexture;  // src: GUESS (medium)
-        if (envRef) {
-            this->envTexture = 0;
-            if (_InterlockedExchangeAdd((volatile long*)envRef + 2, -1) == 1)
-                envRef->DeleteThis();
-        }
-        NiSourceTexture* envMaskRef = this->envMaskTexture;  // src: GUESS (medium)
-        if (envMaskRef) {
-            this->envMaskTexture = 0;
-            if (_InterlockedExchangeAdd((volatile long*)envMaskRef + 2, -1) == 1)
-                envMaskRef->DeleteThis();
-        }
-        // second pass: re-read both fields in case they were not cleared above
-        NiSourceTexture* envMaskRef2 = this->envMaskTexture;  // src: GUESS (medium)
-        if (envMaskRef2 && _InterlockedExchangeAdd((volatile long*)envMaskRef2 + 2, -1) == 1)
-            envMaskRef2->DeleteThis();
-        NiSourceTexture* envRef2 = this->envTexture;  // src: GUESS (medium)
-        if (envRef2 && _InterlockedExchangeAdd((volatile long*)envRef2 + 2, -1) == 1)
-            envRef2->DeleteThis();
-        this->BSLightingShaderMaterialBase::Destruct();
-        if (flags & 1)
-            operator_delete_sized(this, 0xd0);
-        return this;
-    } catch (...) {
-        throw;
+    *(void**)this = BSLightingShaderMaterialEye_vftable;
+    // envTexture and envMaskTexture are released by hand here (refcount at +8)
+    NiSourceTexture* envRef = this->envTexture;  // src: GUESS (medium)
+    if (envRef) {
+        this->envTexture = 0;
+        if (_InterlockedExchangeAdd((volatile long*)envRef + 2, -1) == 1)
+            envRef->DeleteThis();
     }
+    NiSourceTexture* envMaskRef = this->envMaskTexture;  // src: GUESS (medium)
+    if (envMaskRef) {
+        this->envMaskTexture = 0;
+        if (_InterlockedExchangeAdd((volatile long*)envMaskRef + 2, -1) == 1)
+            envMaskRef->DeleteThis();
+    }
+    // second pass: re-read both fields in case they were not cleared above
+    NiSourceTexture* envMaskRef2 = this->envMaskTexture;  // src: GUESS (medium)
+    if (envMaskRef2 && _InterlockedExchangeAdd((volatile long*)envMaskRef2 + 2, -1) == 1)
+        envMaskRef2->DeleteThis();
+    NiSourceTexture* envRef2 = this->envTexture;  // src: GUESS (medium)
+    if (envRef2 && _InterlockedExchangeAdd((volatile long*)envRef2 + 2, -1) == 1)
+        envRef2->DeleteThis();
+    this->BSLightingShaderMaterialBase::Destruct();
+    if (flags & 1)
+        operator_delete_sized(this, 0xd0);
+    return this;
 }
 
 // sub_1415256d0  name: BSLightingShaderMaterialEye::GetTextures  // src: COMMONLIB (vtable slot 0xb: void GetTextures(void) override)

@@ -2,7 +2,7 @@
 // sub_140cd3120: walk the pending-message list headed at DAT_143273940 (next @+0x30): entries whose {type, id}
 // pair equals the message msg's are updated (type 0x12 with sub-type 0x1a becomes 0x1a, otherwise cleared to 0);
 // then append msg to the list (tail call to sub_140cd4e30).
-#include "types/Struct_140ccdc90.h"
+#include "types/BSSoundMessage.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -20,7 +20,7 @@ static_assert(sizeof(Struct_140cd3120_pendingEntry) == 0x38, "Struct_140cd3120_p
 extern "C" void AppendNodeToList_d4e30(void* list, void* node);  // 140cd4e30
 extern "C" char* DAT_143273940[];
 
-extern "C" void sub_140cd3120(Struct_140ccdc90* msg /* src: GUESS (high) */) {
+extern "C" void sub_140cd3120(BSSoundMessage* msg /* src: GUESS (high) */) {
     Struct_140cd3120_pendingEntry* pendingEntry = (Struct_140cd3120_pendingEntry*)g_BSAudioManager_data[0];  // src: GUESS (medium)
     while (pendingEntry) {
         if (pendingEntry->soundID == msg->soundId && pendingEntry->messageType == msg->messageType) {

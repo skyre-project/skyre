@@ -20,22 +20,18 @@ static_assert(sizeof(Struct_140545120_list) == 0x10, "Struct_140545120_list layo
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
 
-extern "C" void sub_140545120(Struct_140545120_list* list /* src: GUESS (low) */, unsigned int index /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */) {
+extern "C" void sub_140545120(Struct_140545120_list* list /* src: GUESS (low) */, unsigned int index /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */) throw(...) {
     char* data = (char*)&list->entries;  // src: GUESS (medium) inline storage at +8, heap pointer used when flag >= 0
     if (list->allocFlags >= 0)
         data = (char*)list->entries;
     char* rec = (char*)&((Struct_140545120_data_el*)data)[(size_t)index];  // src: GUESS (medium) stride 0x18 record
-    try {
-        if (count) {
-            unsigned int remaining = count;  // src: GUESS (medium)
-            do {
-                BSTArrayHeapAllocator_ctor(rec);
-                BSTArrayBase_ctor(rec + 0x10);
-                rec += 0x18;
-                --remaining;
-            } while (remaining);
-        }
-    } catch (...) {
-        throw;
+    if (count) {
+        unsigned int remaining = count;  // src: GUESS (medium)
+        do {
+            BSTArrayHeapAllocator_ctor(rec);
+            BSTArrayBase_ctor(rec + 0x10);
+            rec += 0x18;
+            --remaining;
+        } while (remaining);
     }
 }

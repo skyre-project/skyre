@@ -15,16 +15,12 @@ static_assert(sizeof(Struct_1409c00a0_self) == 0x20, "Struct_1409c00a0_self layo
 extern "C" void BSScript_Object_ReleaseHeld(void* pp) noexcept;  // 140383b70
 extern "C" void BSScript_BoundScript_DecRef(void* self);  // 140630200
 
-extern "C" void sub_1409c00a0(Struct_1409c00a0_self* p /* src: GUESS (medium) */) {
+extern "C" void sub_1409c00a0(Struct_1409c00a0_self* p /* src: GUESS (medium) */) throw(...) {
     Struct_1409c00a0_self* self = p;  // src: GUESS (medium) (object whose state is checked and released)
-    try {
-        if (self->activeType == 1) {
-            void** handles = (void**)(&self->heldObject);  // src: GUESS (medium) (pair of handles at +0x10 and +0x18)
-            BSScript_BoundScript_DecRef(self->extraRef);
-            BSScript_BoundScript_DecRef(handles[1]);
-            BSScript_Object_ReleaseHeld(handles);
-        }
-    } catch (...) {
-        throw;
+    if (self->activeType == 1) {
+        void** handles = (void**)(&self->heldObject);  // src: GUESS (medium) (pair of handles at +0x10 and +0x18)
+        BSScript_BoundScript_DecRef(self->extraRef);
+        BSScript_BoundScript_DecRef(handles[1]);
+        BSScript_Object_ReleaseHeld(handles);
     }
 }

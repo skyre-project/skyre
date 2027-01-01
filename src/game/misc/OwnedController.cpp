@@ -56,38 +56,30 @@ OwnedController* OwnedController::DeletingDtor(unsigned int flags /* src: GUESS 
 __int64 OwnedController::GetHandleTarget() {
     SKD_FN(1405dc0c0);
     char* handleObj = 0;  // src: GUESS (medium)
-    try {
-        BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&this->targetHandle, &handleObj);
-        if (handleObj) {
-            NiRefObject* heldObj = (NiRefObject*)&((Struct_1405dc0c0_handleObj*)handleObj)->handleRefObject[0];  // src: GUESS (low)
-            long remaining = _InterlockedExchangeAdd((volatile long*)&((Struct_1405dc0c0_handleObj*)handleObj)->refCount[0], -1) - 1;  // src: GUESS (medium)
-            if ((remaining & 0x3FF) == 0)
-                heldObj->DeleteThis();
-            return (__int64)handleObj;
-        }
+    BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&this->targetHandle, &handleObj);
+    if (handleObj) {
+        NiRefObject* heldObj = (NiRefObject*)&((Struct_1405dc0c0_handleObj*)handleObj)->handleRefObject[0];  // src: GUESS (low)
+        long remaining = _InterlockedExchangeAdd((volatile long*)&((Struct_1405dc0c0_handleObj*)handleObj)->refCount[0], -1) - 1;  // src: GUESS (medium)
+        if ((remaining & 0x3FF) == 0)
+            heldObj->DeleteThis();
         return (__int64)handleObj;
-    } catch (...) {
-        throw;
     }
+    return (__int64)handleObj;
 }
 
 // sub_1405dc170  name: OwnedController::GetFacingTarget  // src: LE_MAP (?GetFacingTarget@OwnedController@@UBEPAVTESObjectREFR@@XZ, matched by vtable slot 0x18 of OwnedController +1 more)
 // Takes a smart-pointer reference via sub_14017ed00 and releases it, returning the target pointer.
 __int64 OwnedController::GetFacingTarget_1405dc170() {
     SKD_FN(1405dc170);
-    try {
-        char* handleRef = 0;  // src: GUESS (medium) out-param of sub_14017ed00
-        BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&this->facingTargetHandle, &handleRef);
-        if (handleRef) {
-            NiRefObject* refSlot = (NiRefObject*)&((Struct_1405dc170_handleRef*)handleRef)->handleRefObject[0];  // src: GUESS (low) address of the object pointer field
-            // Refcount is at +0x28; the low 10 bits gate the final release.
-            if ((_InterlockedDecrement((volatile long*)&((Struct_1405dc170_handleRef*)handleRef)->refCount[0]) & 0x3ff) == 0)
-                refSlot->DeleteThis();
-        }
-        return (__int64)handleRef;
-    } catch (...) {
-        throw;
+    char* handleRef = 0;  // src: GUESS (medium) out-param of sub_14017ed00
+    BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&this->facingTargetHandle, &handleRef);
+    if (handleRef) {
+        NiRefObject* refSlot = (NiRefObject*)&((Struct_1405dc170_handleRef*)handleRef)->handleRefObject[0];  // src: GUESS (low) address of the object pointer field
+        // Refcount is at +0x28; the low 10 bits gate the final release.
+        if ((_InterlockedDecrement((volatile long*)&((Struct_1405dc170_handleRef*)handleRef)->refCount[0]) & 0x3ff) == 0)
+            refSlot->DeleteThis();
     }
+    return (__int64)handleRef;
 }
 
 // sub_1405dc1f0  name: OwnedController::GetAttachRoot  // src: LE_MAP (?GetAttachRoot@OwnedController@@UBEPAVNiAVObject@@XZ, matched by vtable slot 0xf of OwnedController +1 more)
