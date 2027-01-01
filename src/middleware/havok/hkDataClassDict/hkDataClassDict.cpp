@@ -84,9 +84,8 @@ extern "C" unsigned int DAT_14325a844;
 // sub_140c60ed0: sums +0x48 dword across a +0x28 linked list starting from self
 uint32_t hkDataClassDict::getNumMembers_140c60ed0() {
     SKD_FN(140c60ed0);
-    const Struct_140c60ed0_cur* self = (const Struct_140c60ed0_cur*)this;
-    const Struct_140c60ed0_cur* cur = (Struct_140c60ed0_cur*)self->parent;
-    uint32_t sum = self->memberCount;
+    const Struct_140c60ed0_cur* cur = (Struct_140c60ed0_cur*)this->parent;
+    uint32_t sum = this->memberInfoSize;
     while (cur) {
         sum += (const uint32_t)cur->memberCount;
         cur = (Struct_140c60ed0_cur*)cur->parent;

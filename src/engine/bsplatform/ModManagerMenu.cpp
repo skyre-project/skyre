@@ -21,6 +21,7 @@
 #include "types/InterfaceStrings.h"
 #include "global_names.h"  // global names
 #include "types/BSScaleformManager.h"
+#include "second_base.h"
 
 namespace {
 // Struct_1405b01f0_box_2: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -458,6 +459,7 @@ long long ModManagerMenu::ProcessMessage(UIMessage* message /* src: GUESS (mediu
 // sub_1405b01f0: ModManager GFxFunctionHandler::Call dispatch (39 cases)
 void ModManagerMenu::Call(void* params__p) {
     SKD_FN(1405b01f0);
+    const WholeObject<ModManagerMenu, 0x40> self(this);  // called through the GFxFunctionHandler part at 40
     CallParams* params /* src: GUESS (high) */ = (CallParams*)params__p;
     switch (params->funcId) {
     case 0: {
@@ -702,7 +704,7 @@ void ModManagerMenu::Call(void* params__p) {
         ModManager_SaveLoadOrder(0);
         break;
     case 34:
-        GFxValue_SetNull(params->movie, *(unsigned char*)(((char*)this) + 0x10));
+        GFxValue_SetNull(params->movie, (unsigned char)self->useTransparentBackground);
         break;
     case 37: {
         GFxVal* args = params->args;
@@ -787,7 +789,7 @@ char ModManagerMenu::AdvanceMovie_1405b0cc0(float interval, unsigned int current
 // sub_1405b1170: builds a 2-element variant array from a2's floats and calls obj->onRightStickInput(name, 0, args, 2).
 char ModManagerMenu::ProcessThumbstick(ButtonEvent* event /* src: GUESS (high) */) {
     SKD_FN(1405b1170);
-    ModManagerMenu* self /* src: GUESS (low) */ = this;
+    const WholeObject<ModManagerMenu, 0x30> self(this);  // called through the MenuEventHandler part at 30
     VarArr arr;  // src: GUESS (medium)
     float value = event->value;
     if ((unsigned char)((unsigned)arr.e[0].type >> 6) & 1) {
@@ -805,8 +807,7 @@ char ModManagerMenu::ProcessThumbstick(ButtonEvent* event /* src: GUESS (high) *
     }
     arr.e[1].type = 3;
     arr.e[1].d = heldSecs;
-    // obj is the menu object, reached by stepping back 0x20 from the subobject pointer
-    void* obj = *(void**)((char*)self - 0x20);  // src: GUESS (medium)
+    void* obj = self->uiMovie;  // src: GUESS (medium)
     (*(void (**)(void*, const char*, void*, Var*, int))(*(char**)obj + 0xb8))(obj, str_onRightStickInput, nullptr, arr.e, 2);
     return 1;
 }

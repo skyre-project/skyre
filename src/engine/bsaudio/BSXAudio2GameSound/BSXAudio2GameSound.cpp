@@ -26,6 +26,7 @@
 #include "array_element.h"
 #include "types/_nested.h"
 #include "new_object.h"
+#include "second_base.h"
 
 namespace {
 // Struct_140cd95f0_BSAudioManager_GetSingleton_ca610: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -1259,18 +1260,19 @@ long long BSXAudio2GameSound::OutputModelChangedImpl() {
 // sub_140cdb170: updates flag word at this-0x6C based on a2 (0x40) and object state.
 void BSXAudio2GameSound::OnBufferEnd(char mask /* src: GUESS (medium) */) {
     SKD_FN(140cdb170);
-    int flagWord = *(int*)(((char*)this) - 0x6C);  // src: GUESS (high)
+    const WholeObject<BSXAudio2GameSound, 0xC8> self(this);  // called through the IXAudio2VoiceCallback part at C8
+    int flagWord = self->flags;  // src: GUESS (high)
     if ((mask & 0x40) != 0) {
         // Clear the 0x00080020 state bits and reset the counter at +0x5C.
-        *(int*)(((char*)this) - 0x6C) = flagWord & 0xFFF7FFDF;
-        ((BSXAudio2GameSound*)((char*)this - 0xC8))->playbackPosition = 0;
-    } else if ((flagWord & 2) != 0 || *(int*)(((char*)this) - 0x1C)) {
-        int savedField = *(int*)(((char*)this) - 0x7C);  // src: GUESS (low)
+        self->flags = flagWord & 0xFFF7FFDF;
+        self->playbackPosition = 0;
+    } else if ((flagWord & 2) != 0 || self->tickCount) {
+        int savedField = self->soundID;  // src: GUESS (low)
         int* audioMgr = (int*)BSAudioManager_GetSingleton_ca610();  // src: GUESS (medium)
         BSAudioManager_FadeTo(audioMgr, savedField, 0xFA0, 0x1F4, 0x1A);
-        *(int*)(((char*)this) - 0x6C) &= ~2u;
-    } else if ((*(int*)(*(char**)(((char*)this) + 8) + 0xC) & 0x2000000) != 0) {
-        *(int*)(((char*)this) - 0x6C) = flagWord | 2;
+        *(int*)&self->flags &= ~2u;
+    } else if ((*(int*)((char*)self->src + 0xC) & 0x2000000) != 0) {
+        self->flags = flagWord | 2;
     }
 }
 

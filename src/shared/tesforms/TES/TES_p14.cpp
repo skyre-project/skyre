@@ -200,15 +200,6 @@ struct Opaque_1401a71c0_context;
 extern "C" void* TESWorldSpace_GetMapNameForLocation(void* p, void* a2);  // 14030e510
 extern "C" void* BGSLocalizedString_ctor_0d060(void* out, const char* name);  // 14020d060
 extern "C" void BSFixedString_Release_On_3dc30(void);  // 14173dc30
-namespace {
-// Struct_1401a7320_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1401a7320_self {
-    unsigned char _pad_0[0xC8];
-    long long interiorBuffer;                    // C8  src: GUESS (low) (field of TES)
-    long long exteriorBuffer;                    // D0  src: GUESS (low) (field of TES)
-};
-static_assert(sizeof(Struct_1401a7320_self) == 0xD8, "Struct_1401a7320_self layout");
-}
 extern "C" long long sub_1402c8400(void* p);
 extern "C" char* DAT_1431a57b8;
 extern "C" void ExteriorCellLoader_QueueCellLoad_a1b90(char* self, TESForm* cell, bool a3);  // 1402a1b90
@@ -1082,24 +1073,23 @@ void* TES::GetThreadLocalSingleton(void* context__p, TESWorldSpace* cached /* sr
 // Walks the two pointer tables at +0xD0 and +0xC8 and calls sub_1402c8400 on each non-null entry.
 long long TES::ClearPersistentRef3DInLoadedCells() {
     SKD_FN(1401a7320);
-    Struct_1401a7320_self* self /* src: GUESS (medium) */ = (Struct_1401a7320_self*)this;
     long long result = 0;
     unsigned int count1 = g_TES_index;  // src: GUESS (medium) (loop bound of table at +0xD0)
     unsigned int i = 0;
     unsigned int index2 = 0;  // src: GUESS (medium) (index into table at +0xC8)
     for (i = 0; i < count1; ++i) {
-        result = self->exteriorBuffer;
+        result = (long long)this->exteriorBuffer;
         if (*(long long*)(result + 8LL * i)) {
-            result = sub_1402c8400(*(void**)(self->exteriorBuffer + 8LL * i));
+            result = sub_1402c8400(*(void**)((long long)this->exteriorBuffer + 8LL * i));
             count1 = g_TES_index;
         }
     }
     unsigned int count2 = g_TES_int;  // src: GUESS (medium) (loop bound of table at +0xC8)
     if (count2) {
         do {
-            result = self->interiorBuffer;
+            result = (long long)this->interiorBuffer;
             if (*(long long*)(result + 8LL * index2)) {
-                result = sub_1402c8400(*(void**)(self->interiorBuffer + 8LL * index2));
+                result = sub_1402c8400(*(void**)((long long)this->interiorBuffer + 8LL * index2));
                 count2 = g_TES_int;
             }
             index2 = index2 + 1;

@@ -374,7 +374,7 @@ NiStream* NiStream::Construct() {
     ((NiStream*)self)->registerMap.unk10 = table;
     memset(table, 0, (unsigned long long)self->registerHashSize << 3);
     ((NiStream*)self)->registerMap.unk00 = NiTPointerMap_NiObject_Ptr_int_vftable;
-    ((NiStream*)self)->unk2F0 = nullptr;
+    ((NiStream*)self)->loadThread = nullptr;
     ((NiStream*)self)->backgroundLoadProcedure = nullptr;
     self->unk300 = 2;
     *(unsigned long long*)((Struct_140ee3980_self_2*)self)->unk304 = 0xffffffffffffffffull;

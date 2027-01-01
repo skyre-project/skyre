@@ -6,6 +6,8 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 #include "global_names.h"  // global names
+#include "types/hkbDefaultRaycastInterface.h"
+#include "second_base.h"
 
 namespace {
 // Struct_MonitorMark_current: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -24,16 +26,6 @@ struct Struct_140b2a690_world {
     __m128 unk20;  // 20  // src: GUESS (confidence: medium) (gravity / up vector, normalized and compared with the hit normal)
 };
 static_assert(sizeof(Struct_140b2a690_world) == 0x30, "Struct_140b2a690_world layout");
-
-// Struct_140b2a690_self: the raycast interface; src: SHAPE (unk<offset>)
-struct Struct_140b2a690_self {
-    void* vtbl;                         // 00
-    Struct_140b2a690_world* world;      // 08  // src: GUESS (confidence: high) (passed to hkpWorld::castRay)
-    float minUpDot;                     // 10  // src: GUESS (confidence: medium) (hit normal dot up must reach it when > 0)
-};
-static_assert(sizeof(Struct_140b2a690_self) == 0x18, "Struct_140b2a690_self layout");
-static_assert(offsetof(Struct_140b2a690_self, world) == 0x8, "world");
-static_assert(offsetof(Struct_140b2a690_self, minUpDot) == 0x10, "minUpDot");
 
 // Struct_140b2a690_shape: the hit shape; src: SHAPE (unk<offset>)
 struct Struct_140b2a690_shape {
@@ -128,10 +120,11 @@ static __forceinline float Dot3(__m128 v) {
 }
 }
 
-extern "C" char* sub_140b2a690(Struct_140b2a690_self* self /* src: GUESS (high) */, char* result /* src: GUESS (high) */,
+extern "C" char* sub_140b2a690(void* basePart /* src: GUESS (high) */, char* result /* src: GUESS (high) */,
                                const __m128* from /* src: GUESS (high) */, const __m128* to /* src: GUESS (high) */,
                                unsigned int filterInfo /* src: GUESS (high) */, float* hitFractionOut /* src: GUESS (high) */,
                                __m128* normalOut /* src: GUESS (high) */) {
+    const WholeObject<hkbDefaultRaycastInterface, 0x10> self(basePart);  // called through the hkaRaycastInterface part at 10
     if (!self->world) {
         *result = 0;
         return result;
@@ -152,7 +145,7 @@ extern "C" char* sub_140b2a690(Struct_140b2a690_self* self /* src: GUESS (high) 
     memcpy(collector.extraInfoAndPad, &minusOne, sizeof(minusOne));
     collector.shapeKey0 = 0xFFFFFFFFu;
     collector.earlyOutHitFraction = 1.0f;
-    hkpWorld_castRay(self->world, &input, &collector);
+    hkpWorld_castRay((Struct_140b2a690_world*)self->world, &input, &collector);
 
     Struct_140b2a690_collidable* hit = collector.rootCollidable;
     const bool hasHit = hit != nullptr;
@@ -163,7 +156,7 @@ extern "C" char* sub_140b2a690(Struct_140b2a690_self* self /* src: GUESS (high) 
 
         const float minUpDot = self->minUpDot;
         if (minUpDot > 0.0f) {
-            const __m128 up = self->world->unk20;
+            const __m128 up = ((Struct_140b2a690_world*)self->world)->unk20;
             __m128 sum = Dot3Single(_mm_mul_ps(up, up));
             __m128 len2 = _mm_shuffle_ps(sum, sum, 0);
             __m128 r = _mm_rsqrt_ss(len2);

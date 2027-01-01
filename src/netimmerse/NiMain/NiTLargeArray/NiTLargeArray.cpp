@@ -21,15 +21,6 @@ extern "C" void NiPointer_dtor_f84d0(void*);
 struct Opaque_141084b40_elements;
 extern "C" void operator_delete_sized(void*, unsigned long long);
 // NiTLargeArray<hkNiTriStripsData> vtable init + conditional array free (sub_14108ba90)
-namespace {
-// Struct_14108ba90_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14108ba90_self {
-    unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    void* arrayData;                        // 10  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14108ba90_self) == 0x18, "Struct_14108ba90_self layout");
-}
 
 // sub_140ee89c0  name: NiTLargeArray::~NiTLargeArray  // src: GUESS (confidence: high) (sets vtable on self, destroys elements via dtor callback, then frees the block)
 // NiTLargeArray<NiPointer<NiObject>> dtor: set vtable, destroy elements and free block if data present
@@ -140,10 +131,9 @@ void* NiTLargeArray::Destruct_141084b40(char freeSelf /* src: GUESS (medium) */)
 // NiTLargeArray<hkNiTriStripsData> vtable init + conditional array free (sub_14108ba90)
 void** NiTLargeArray::Destruct_14108ba90() {
     SKD_FN(14108ba90);
-    Struct_14108ba90_self* self /* src: GUESS (medium) */ = (Struct_14108ba90_self*)this;
     void** vtable = (void**)NiTLargeArray_hkNiTriStripsData_NiTNewInterface_hkNiTriStripsData_vftable;  // src: GUESS (medium) (global vtable address stored into object)
-    self->unk08 = NiTLargeArray_hkNiTriStripsData_NiTNewInterface_hkNiTriStripsData_vftable;
-    char* arrayData = (char*)self->arrayData;  // src: GUESS (medium) (array pointer at +0x10)
+    this->elements = NiTLargeArray_hkNiTriStripsData_NiTNewInterface_hkNiTriStripsData_vftable;
+    char* arrayData = (char*)this->arrayData;  // src: GUESS (medium) (array pointer at +0x10)
     if (arrayData) {
         // Element count is stored in the 8 bytes just before the element data.
         unsigned long long* allocHeader = (unsigned long long*)(arrayData - 8);  // src: GUESS (medium) (count prefix before data)

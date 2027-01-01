@@ -26,16 +26,6 @@ struct Struct_1414e3750_entryB {
 };
 static_assert(sizeof(Struct_1414e3750_entryB) == 0x18, "Struct_1414e3750_entryB layout");
 }
-namespace {
-// Struct_1414e3750_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1414e3750_ctx {
-    Struct_1414e3750_unk00* linker;      // 00  src: GUESS (medium)
-    Struct_1414e3750_entryB* entryB;     // 08  src: GUESS (low)
-    char hasError;                         // 10  src: GUESS (medium)
-    unsigned char _pad_11[0x7];
-};
-static_assert(sizeof(Struct_1414e3750_ctx) == 0x18, "Struct_1414e3750_ctx layout");
-}
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);
 extern "C" void BSScript_ObjectTypeInfo_dtor(BSScript__ObjectTypeInfo* self);
 extern "C" void BSScript_ErrorLogger_PostError_99d90(BSScript__ErrorLogger* self, void* a, unsigned int kind);
@@ -58,26 +48,25 @@ struct RefRel {
 // Overridden-function signature check: on mismatch, formats an error message and reports it; returns 1.
 long long BSScript__ParentTypeCheck::sub_1414e3750(char* func /* src: GUESS (medium) */) {
     SKD_FN(1414e3750);
-    Struct_1414e3750_ctx* ctx /* src: GUESS (low) */ = (Struct_1414e3750_ctx*)this;
     char errorMsg[1024];  // src: GUESS (medium)
     BSScript__ObjectTypeInfo* refHeld = 0;  // src: GUESS (medium) [retyped refHeld -> BSScript__ObjectTypeInfo: GUESS (confidence: low), read off the code]
     RefRel guard;  // src: GUESS (medium)
     guard.p = 0;
-    Struct_1414e3750_entryB* entryB = ctx->entryB;  // src: GUESS (low)
+    Struct_1414e3750_entryB* entryB = (Struct_1414e3750_entryB*)this->entryB;  // src: GUESS (low)
     volatile long* refCounted = (volatile long*)entryB->parentTypeInfo;  // src: GUESS (low)
     if (refCounted) {
         refHeld = (BSScript__ObjectTypeInfo*)refCounted;
         _InterlockedIncrement(refCounted);
         guard.p = (char*)refHeld;
     }
-    if (!BSScript_LinkerProcessor_InheritedFunctionMatch((BSScript__LinkerProcessor*)ctx->linker, func, refHeld, 0)) {
+    if (!BSScript_LinkerProcessor_InheritedFunctionMatch((BSScript__LinkerProcessor*)this->linker, func, refHeld, 0)) {
         AutoMemContext tag(MC_VM_SYSTEM);
         const char* parentName = (const char*)(*(uint64_t*)&refHeld->name);  // src: GUESS (medium)
-        const char* childName = *(const char**)(((char*)ctx->entryB) + 8);  // src: GUESS (medium)
+        const char* childName = *(const char**)(((char*)this->entryB) + 8);  // src: GUESS (medium)
         const char** funcNamePtr = (const char**)(*(const char* (**)(char*))(*(char**)func + 8))(func);  // src: GUESS (medium)
         crt_sprintf_s_18990(errorMsg, 0x400, "Error: Overridden function \"%s\" in object \"%s\" does not have the same signature as in parent object \"%s\".", *funcNamePtr, childName, parentName);
-        BSScript_ErrorLogger_PostError_99d90((BSScript__ErrorLogger*)ctx->linker->unk10, errorMsg, 2);
-        ctx->hasError = 1;
+        BSScript_ErrorLogger_PostError_99d90((BSScript__ErrorLogger*)((Struct_1414e3750_unk00*)this->linker)->unk10, errorMsg, 2);
+        this->hasError = 1;
     }
     return 1;
 }

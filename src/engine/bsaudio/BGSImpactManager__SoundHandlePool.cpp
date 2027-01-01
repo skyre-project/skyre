@@ -18,16 +18,6 @@ struct Struct_140641920_bestNode {
 };
 static_assert(sizeof(Struct_140641920_bestNode) == 0x20, "Struct_140641920_bestNode layout");
 }
-namespace {
-// Struct_140641920_pool: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140641920_pool {
-    Struct_140641920_bestNode* nodes;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    unsigned int nodeCount;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140641920_pool) == 0x18, "Struct_140641920_pool layout");
-}
 extern "C" bool BGSAudio_SoundDistanceTest(BGSSoundDescriptorForm*, void*);
 extern "C" void* BSAudioManager_GetSingleton_ca610();
 extern "C" float* BSAudioManager_GetListenerPosition(void*);
@@ -44,7 +34,6 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount(void);
 // obj's radius, pick a free slot (or evict the oldest one with a smaller score), stamp it and configure it from `obj`. Returns false if obj/v is unusable.
 bool BGSImpactManager__SoundHandlePool::PlayInstance(BGSSoundDescriptorForm* effectRef /* src: GUESS (medium) */, float* pos /* src: GUESS (medium) */, NiNode* target /* src: GUESS (low) */) {
     SKD_FN(140641920);
-    Struct_140641920_pool* pool /* src: GUESS (medium) */ = (Struct_140641920_pool*)this;
     if (effectRef == 0 || BGSAudio_SoundDistanceTest(effectRef, pos) == 0) return false;
     Struct_140641920_bestNode* bestNode = 0;  // src: GUESS (medium) -- free slot or eviction candidate
     float* playerPos = BSAudioManager_GetListenerPosition(BSAudioManager_GetSingleton_ca610());  // src: GUESS (medium) -- player position
@@ -55,9 +44,9 @@ bool BGSImpactManager__SoundHandlePool::PlayInstance(BGSSoundDescriptorForm* eff
     if (radius < 1.0f) radius = 1.0f;
     float score = (dy * dy + dx * dx + dz * dz) / (radius * radius);  // src: GUESS (medium) -- normalised distance
     unsigned idx = 0;  // src: GUESS (high) -- loop index over pool slots
-    if (pool->nodeCount > idx) {
+    if (this->nodeCount > idx) {
         do {
-            Struct_140641920_bestNode* node = &pool->nodes[(unsigned long long)idx];  // src: GUESS (medium) -- 32-byte slot
+            Struct_140641920_bestNode* node = &((Struct_140641920_bestNode*)this->nodes)[(unsigned long long)idx];  // src: GUESS (medium) -- 32-byte slot
             if (BSSoundHandle_IsValid(node) == 0) {
                 bestNode = node;
                 break;
@@ -66,7 +55,7 @@ bool BGSImpactManager__SoundHandlePool::PlayInstance(BGSSoundDescriptorForm* eff
                 if (bestNode == 0 || bestNode->tick > node->tick) bestNode = node;
             }
             idx++;
-        } while (idx < pool->nodeCount);
+        } while (idx < this->nodeCount);
     }
     if (bestNode != 0) {
         u64 tick = GetTickCount();  // src: GUESS (medium) -- timestamp for slot age

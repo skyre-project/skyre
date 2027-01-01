@@ -6,6 +6,7 @@
 #include "types/ImageSpaceEffect.h"
 #include "types/ImageSpaceShaderParam.h"
 #include "global_names.h"  // global names
+#include "second_base.h"
 
 namespace {
 // Struct_PUSH_NAME_arr: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -39,14 +40,6 @@ struct Struct_14150b5b0_data {
 static_assert(sizeof(Struct_14150b5b0_data) == 0x10, "Struct_14150b5b0_data layout");
 }
 
-namespace {
-// Struct_14150b5b0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14150b5b0_self {
-    unsigned char _pad_0[0x118];
-    unsigned char effectParam[0x8];  // 118  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14150b5b0_self) == 0x120, "Struct_14150b5b0_self layout");
-}
 extern "C" char vtbl_141b35808[];
 extern "C" char vtbl_141b35888[];
 extern "C" char vtbl_141b358a0[];
@@ -141,9 +134,9 @@ BSImagespaceShaderFXAA* BSImagespaceShaderFXAA::DeletingDtor(unsigned int flags 
 // sub_14150b5b0: init two sub-entries via sub_141554640 on this+0x48 target, then tail-call sub_141564e30(this, a2, this+0x118).
 long long BSImagespaceShaderFXAA::Render(BSTriShape* param /* src: GUESS (low) */) {
     SKD_FN(14150b5b0);
-    ImageSpaceEffect* self = (ImageSpaceEffect*)(void*)this;
+    const WholeObject<BSImagespaceShaderFXAA, 0x90> self(this);  // called through the ImageSpaceEffect part at 90
     sub_141555120(((Struct_14150b5b0_data*)self->effectTextures.data)->sourceTexture, 1);
-    ImageSpaceEffect_SetEffectTexture(self, 2, ((Struct_14150b5b0_data*)self->effectTextures.data)->sourceTexture, 1);
-    ImageSpaceEffect_SetEffectTexture(self, 3, ((Struct_14150b5b0_data*)self->effectTextures.data)->sourceTexture, 1);
-    return BSImagespaceShader_Render_64e30(self, param, (ImageSpaceEffectParam*)((Struct_14150b5b0_self*)self)->effectParam);
+    ImageSpaceEffect_SetEffectTexture(&static_cast<ImageSpaceEffect&>(*self), 2, ((Struct_14150b5b0_data*)self->effectTextures.data)->sourceTexture, 1);
+    ImageSpaceEffect_SetEffectTexture(&static_cast<ImageSpaceEffect&>(*self), 3, ((Struct_14150b5b0_data*)self->effectTextures.data)->sourceTexture, 1);
+    return BSImagespaceShader_Render_64e30(this, param, (ImageSpaceEffectParam*)self->shaderParam);
 }

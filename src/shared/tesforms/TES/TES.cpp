@@ -37,20 +37,13 @@
 #include "types/BGSLocation.h"
 #include "global_names.h"  // global names
 #include "types/BSSystemUtility.h"
+#include "second_base.h"
 
 namespace {
 // Struct_14019ef60_unk80: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14019ef60_unk80 {
     unsigned char _pad_0[0x38];
     void* sunLight;  // 38  src: GUESS (low)
-};
-}
-
-namespace {
-// Struct_1401aa380_a0: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1401aa380_a0 {
-    unsigned char _pad_0[0x10];
-    char* cellGrid;  // 10  src: GUESS (medium)
 };
 }
 
@@ -835,6 +828,7 @@ void TES::ResetAllMultiBoundNodes(BSCullingProcess* cullProcess /* src: GUESS (m
 // sub_1401aa380: state-3 dispatch on *a2; cleanup when 0, otherwise gated update of helper calls.
 BSEventNotifyControl TES::ProcessEvent(PositionPlayerEvent* state /* src: GUESS (high) */) {
     SKD_FN(1401aa380);
+    const WholeObject<TES, 0x68> self(this);  // called through the BSTEventSink<PositionPlayerEvent> part at 68
     if (*((int*)state) == 0) {
         ExteriorCellLoader_CancelAllCellLoads(*(void**)pExteriorCellLoader);  // retail: rcx = [0x1431a57b8] (was no argument: it locked garbage and spun)
         BGSDynamicPersistenceManager_Pause(BGSDynamicPersistenceManager_pInstance);
@@ -845,17 +839,16 @@ BSEventNotifyControl TES::ProcessEvent(PositionPlayerEvent* state /* src: GUESS 
     BGSDynamicPersistenceManager_Resume(BGSDynamicPersistenceManager_pInstance);
     if (!TES_bLoadingMenuOpen)
         return BSEventNotifyControl::kContinue;
-    TESObjectCELL* cell = *(TESObjectCELL**)&this->notifying;  // src: GUESS (medium)
-    TES* tes = (TES*)(((char*)this) - 0x68);  // src: GUESS (medium) (a1 sits 0x68 into TES)
+    TESObjectCELL* cell = self->interiorCell;  // src: GUESS (medium)
     TESObjectCELL* origCell = cell;  // src: GUESS (low) (value before the lookup fallback)
     if (!cell) {
         // no cached cell: look it up from the current grid, unless the grid is unset
-        if (tes->currentGridX == 0x7fffffff || tes->currentGridY == 0x7fffffff)
+        if (self->currentGridX == 0x7fffffff || self->currentGridY == 0x7fffffff)
             cell = 0;
         else
-            cell = ((TESObjectCELL * (*)(TES * self, int x, int y)) TES_GetGridCellCell)(tes, tes->currentGridX, tes->currentGridY);
+            cell = ((TESObjectCELL * (*)(TES * self, int x, int y)) TES_GetGridCellCell)(self, self->currentGridX, self->currentGridY);
     }
-    SettlePhysicsWorld(cell, origCell, ((Struct_1401aa380_a0*)this)->cellGrid);
+    SettlePhysicsWorld(cell, origCell, (char*)self->gridCells);
     return BSEventNotifyControl::kContinue;
 }
 

@@ -1170,7 +1170,7 @@ unsigned int CombatPathingRequestGeneric::SetupSearch_CombatPathingGoalPolicyExi
             recA->unk00 = ((Struct_1408c00a0_this*)this)->goalPolicy;
             recA->unk08 = this->unk120;
             recA->unk0C = this->unk124;
-            recA->unk10 = ((Struct_1408c00a0_this*)this)->unk128;
+            recA->unk10 = this->unk128;
         }
         Struct_14088c5d0_vt* vtbl2 = (Struct_14088c5d0_vt*)*host;  // src: GUESS (medium)
         // sub_140861130 is CombatPathingSearchPolicyStandard_GetTypeId; its id selects the second record

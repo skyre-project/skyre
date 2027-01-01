@@ -33,7 +33,7 @@ extern "C" void sub_1410b6460(hkBallSocketChainCinfo* self /* src: GUESS (medium
 
     (*(void (**)(void*))((char*)((*(Struct_1410b6460_unk00**)self))->unk20))((void*)self);
     ReadVector4ArrayEndianAware(stream, (void*)&self->pivots);
-    unk08 = (hkpBallSocketChainData*)(long long)self->unk08;
+    unk08 = (hkpBallSocketChainData*)(long long)self->constraintData;
     for (i = 0; i < self->unk40; i += 2)
         hkpBallSocketChainData_addConstraintInfoInBodySpace(unk08, (void*)&((Struct_1410b6460_a2_el*)self->pivots)[i], (void*)&((Struct_1410b6460_a2_el*)self->pivots)[(i + 1)]);
     NiStreamLoadBinary(*stream, unk08->damping);

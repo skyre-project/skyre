@@ -41,6 +41,7 @@
 #include "types/NiObject.h"
 #include "types/BGSLoadGameBuffer.h"
 #include "global_names.h"  // global names
+#include "second_base.h"
 
 namespace {
 // Struct_SpellOf_actor_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -608,10 +609,8 @@ long long ActorMagicCaster::AdjustActiveEffect(ActiveEffect* activeEffect /* src
 // sub_1405c1b20: if this->[0x90] is set, build a load buffer and stream, run load/teardown calls (EH-guarded).
 void ActorMagicCaster::ModifyInitialAnimationState_1405c1b20() {
     SKD_FN(1405c1b20);
-    // `this` is the SimpleAnimationGraphManagerHolder sub-object at +0x48 (retail: ActorMagicCaster's vtable for SimpleAnimationGraphManagerHolder, slot 0xc); the object is `outer`
-    ActorMagicCaster* outer = reinterpret_cast<ActorMagicCaster*>(reinterpret_cast<char*>(this) - 0x48);
-    ActorMagicCaster* casterSub = this;
-    if (outer->loadGameSubBuffer.buffer.buffer) {
+    const WholeObject<ActorMagicCaster, 0x48> self(this);  // called through the SimpleAnimationGraphManagerHolder part at 48
+    if (self->loadGameSubBuffer.buffer.buffer) {
         // ONE 0x50 BGSLoadFormBuffer (retail rsp0-0x58): loadFormBuffer = its +0x0 part (ctor sub_140637820), loadFormData = its +0x28 part
         // (sub_140637370, retail rsp0-0x30); sub_140638680 uses it to +0x4c
         struct {
@@ -625,11 +624,11 @@ void ActorMagicCaster::ModifyInitialAnimationState_1405c1b20() {
         BGSLoadGameBuffer_ctor((char*)&buf);
         BGSLoadFormData_ctor(loadFormData);
         loadFormBuffer[0] = BGSLoadFormBuffer_vftable;
-        BGSLoadGameSubBuffer_CreateLoadFormData((void**)&outer->loadGameSubBuffer.buffer.buffer, (long long)&buf, nullptr);
+        BGSLoadGameSubBuffer_CreateLoadFormData((void**)&self->loadGameSubBuffer.buffer.buffer, (long long)&buf, nullptr);
         streamArgs[0] = AnimationStreamLoadGame_vftable;
         streamArgs[1] = loadFormBuffer;
-        IAnimationGraphManagerHolder_LoadAnimationGraphManager_53160((char**)casterSub, (char**)streamArgs);
-        MemoryManager_FreeAndNull_c2b90((void**)&outer->loadGameSubBuffer.buffer.buffer);
+        IAnimationGraphManagerHolder_LoadAnimationGraphManager_53160((char**)this, (char**)streamArgs);
+        MemoryManager_FreeAndNull_c2b90((void**)&self->loadGameSubBuffer.buffer.buffer);
         IAnimationStreamRead_dtor(streamArgs);
         BGSLoadGameBuffer_dtor(loadFormBuffer);
     }
@@ -638,12 +637,11 @@ void ActorMagicCaster::ModifyInitialAnimationState_1405c1b20() {
 // sub_1405c1c60  name: ActorMagicCaster::PostChangeAnimationManager  // src: COMMONLIB (vtable slot 0xd: virtual void PostChangeAnimationManager(const BSTSmartPointer<BShkbAnimationGraph>& a_arg1, const BSTSmartPointer<BShkbAnimationGraph>& a_arg2))
 void ActorMagicCaster::PostChangeAnimationManager(char* prevGraph /* src: GUESS (medium) */, char* nextGraph /* src: GUESS (medium) */) {
     SKD_FN(1405c1c60);
-    // `this` is the SimpleAnimationGraphManagerHolder sub-object at +0x48 (retail: ActorMagicCaster's vtable for SimpleAnimationGraphManagerHolder, slot 0xd); the object is `outer`
-    ActorMagicCaster* outer = reinterpret_cast<ActorMagicCaster*>(reinterpret_cast<char*>(this) - 0x48);
+    const WholeObject<ActorMagicCaster, 0x48> self(this);  // called through the SimpleAnimationGraphManagerHolder part at 48
     RefHold outGuard;  // src: GUESS (medium) -- releases the acquired graph ref on exit
     outGuard.p = 0;
     char* graph = 0;  // src: GUESS (medium) -- out-param filled by the vfunc at +0x10
-    Actor* graphHolder = outer->actor;  // src: GUESS (medium) -- holder at +0x70 of this (inside castingArtData, no header member)
+    Actor* graphHolder = self->actor;  // src: GUESS (medium) -- holder at +0x70 of this (inside castingArtData, no header member)
     if (graphHolder) {
         IAnimationGraphManagerHolder* graphSub = &static_cast<IAnimationGraphManagerHolder&>(*graphHolder);  // src: GUESS (medium) -- embedded refcounted sub-object
         if (graphSub->GetAnimationGraphManagerImpl(&graph)) {
@@ -661,27 +659,26 @@ void ActorMagicCaster::PostChangeAnimationManager(char* prevGraph /* src: GUESS 
 // sub_1405c1d00: sets hand-type graph variables and initializes "iHandType" static BSFixedString
 bool ActorMagicCaster::InitializeAnimationGraphVariables(char** aspNewGraph /* name src: FO4_PDB */) {
     SKD_FN(1405c1d00);
-    // `this` is the SimpleAnimationGraphManagerHolder sub-object at +0x48 (retail: ActorMagicCaster's vtable for SimpleAnimationGraphManagerHolder, slot 0x7); the object is `outer`
-    ActorMagicCaster* outer = reinterpret_cast<ActorMagicCaster*>(reinterpret_cast<char*>(this) - 0x48);
-    unsigned int handType = outer->castingSource;  // src: GUESS (medium)
+    const WholeObject<ActorMagicCaster, 0x48> self(this);  // called through the SimpleAnimationGraphManagerHolder part at 48
+    unsigned int handType = self->castingSource;  // src: GUESS (medium)
     if (handType <= 1) {
         bool isType1 = (handType == 1);  // src: GUESS (medium)
         FixedStrings* fixedStrings = FixedStrings_GetSingleton();  // src: GUESS (medium)
         BShkbAnimationGraph_SetGraphVariableBool_d3040(*aspNewGraph, (long long*)&fixedStrings->bRightHand, isType1);
 
-        bool isType0 = (outer->castingSource == 0);  // src: GUESS (medium)
+        bool isType0 = (self->castingSource == 0);  // src: GUESS (medium)
         FixedStrings* fixedStrings2 = FixedStrings_GetSingleton();  // src: GUESS (medium)
         BShkbAnimationGraph_SetGraphVariableBool_d3040(*aspNewGraph, (long long*)&fixedStrings2->bLeftHand, isType0);
 
-        if (outer->actor != nullptr) {
+        if (self->actor != nullptr) {
             char* varKey;  // src: GUESS (medium)
-            if (outer->castingSource == 0) {
+            if (self->castingSource == 0) {
                 varKey = (char*)&FixedStrings_GetSingleton()->iLeftHandType;
             } else {
                 varKey = (char*)&FixedStrings_GetSingleton()->iRightHandType;
             }
 
-            IAnimationGraphManagerHolder* subobject = (IAnimationGraphManagerHolder*)&static_cast<IAnimationGraphManagerHolder&>(*(Actor*)outer->actor);  // src: GUESS (low)
+            IAnimationGraphManagerHolder* subobject = (IAnimationGraphManagerHolder*)&static_cast<IAnimationGraphManagerHolder&>(*(Actor*)self->actor);  // src: GUESS (low)
             int handTypeValue = 0;  // src: GUESS (medium)
             typedef bool (*VFunc)(char*, char*, int*);
             VFunc fn = ((VFunc)(*(const IAnimationGraphManagerHolder_vtbl**)subobject)->GetGraphVariableImpl2);  // class: GUESS (confidence: medium) (read, not recorded)
@@ -699,12 +696,12 @@ bool ActorMagicCaster::InitializeAnimationGraphVariables(char** aspNewGraph /* n
 // sub_1405c1fa0: if (*a2) { sub_1402fe580(*a2 + 0x68, a1 == 0x48 ? 0 : a1 + 0x18); return 1; } return 0;
 char ActorMagicCaster::SetupAnimEventSinks(long long* a_animGraph /* src: COMMONLIB */) {
     SKD_FN(1405c1fa0);
-    SimpleAnimationGraphManagerHolder* self /* src: GUESS (medium) */ = (SimpleAnimationGraphManagerHolder*)(void*)this;
+    const WholeObject<ActorMagicCaster, 0x48> self(this);  // called through the SimpleAnimationGraphManagerHolder part at 48
     long long animGraphPtr = *a_animGraph;  // src: GUESS (medium)
     if (!animGraphPtr)
         return 0;
-    long long subobjectArg = (long long)self + 0x18;  // src: GUESS (low)
-    if (((long long)self) == 0x48)
+    long long subobjectArg = (long long)&self->__vftable_BSTEventSink_;  // src: GUESS (low)
+    if ((long long)this == 0x48)
         subobjectArg = 0;
     BSTEventSource_BSAnimationGraphEvent_RegisterSink((long long*)(animGraphPtr + 0x68), subobjectArg);
     return 1;
@@ -714,8 +711,7 @@ char ActorMagicCaster::SetupAnimEventSinks(long long* a_animGraph /* src: COMMON
 // sub_1405c1fe0: dispatch on *a2 against two cached vtable slots; calls helpers, returns 0.
 BSEventNotifyControl ActorMagicCaster::ProcessEvent(BSAnimationGraphEvent* event /* src: GUESS (medium) */) {
     SKD_FN(1405c1fe0);
-    // `this` is the BSTEventSink sub-object at +0x60 (retail: ActorMagicCaster's vtable for BSTEventSink, slot 0x1); the object is `outer`
-    ActorMagicCaster* outer = reinterpret_cast<ActorMagicCaster*>(reinterpret_cast<char*>(this) - 0x60);
+    const WholeObject<ActorMagicCaster, 0x60> self(this);  // called through the BSTEventSink<BSAnimationGraphEvent> part at 60
     if (*(unsigned long long*)GetGlobal_f4ff0() == ((unsigned long long*)event)[0] && (unsigned)BSFixedString_length((char* const*)((unsigned long long*)event + 2))) {
         unsigned long long payload = (unsigned long long)event->payload.data;  // src: GUESS (low)
         Tmp10 handle;  // src: GUESS (medium) (passed to BSSoundHandle helpers)
@@ -724,7 +720,7 @@ BSEventNotifyControl ActorMagicCaster::ProcessEvent(BSAnimationGraphEvent* event
         handle.c = 0;
         BSAudioManager* audioManager = (BSAudioManager*)BSAudioManager_GetSingleton_ca610();  // src: GUESS (high) (BSAudioManager::GetSingleton)
         BSAudioManager_GetSoundHandleByName(audioManager, (unsigned*)&handle, (void*)payload, 0x10);
-        TESObjectREFR* loadTask = outer->actor;  // src: GUESS (medium) (loading task at 0x58)
+        TESObjectREFR* loadTask = self->actor;  // src: GUESS (medium) (loading task at 0x58)
         NiNode* objectToFollow = (NiNode*)loadTask->Get3D2();  // src: GUESS (low)
         BSSoundHandle_SetObjectToFollow((int*)&handle, objectToFollow);
         BSSoundHandle_Play((int*)&handle);

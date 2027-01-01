@@ -218,8 +218,7 @@ void* DoorLock::SetFromDoorRef(TESObjectREFR* ref /* src: GUESS (medium) */) {
 // unless the object's kind byte (+0x1a == 0x0b) and p3 pass; a secondary range test via Actor::LookupFactionRank (sub_1401dd650) vs p1+0x38.
 unsigned long long DoorLock::IsAnOwner(Struct_140268000* expected /* src: GUESS (low) */, bool allowKindBypass /* src: GUESS (low) */) {
     SKD_FN(140268000);
-    Struct_140267d70* self /* src: GUESS (medium) */ = (Struct_140267d70*)this;
-    void* slotObj = self->ownershipForm;  // src: GUESS (medium) slot at +0x30
+    void* slotObj = this->ownershipForm;  // src: GUESS (medium) slot at +0x30
     if (slotObj == nullptr) {
         return 0;
     }
@@ -228,10 +227,10 @@ unsigned long long DoorLock::IsAnOwner(Struct_140268000* expected /* src: GUESS 
     if (slotObj != otherObj) {
         TESFaction* kindObj = nullptr;  // src: GUESS (low)
         if (((TESForm*)slotObj)->formType != 0x0b || (kindObj = (TESFaction*)slotObj, !allowKindBypass)) {
-            if (self->unk40 == nullptr) {
+            if (this->ownershipGlobal == nullptr) {
                 result = 0;
             } else {
-                float absValue = ((Struct_140268000_unk40*)self->unk40)->unk34;  // src: GUESS (low)
+                float absValue = ((Struct_140268000_unk40*)this->ownershipGlobal)->unk34;  // src: GUESS (low)
                 if (absValue < 0.0f) {
                     absValue = -absValue;
                 }
@@ -242,7 +241,7 @@ unsigned long long DoorLock::IsAnOwner(Struct_140268000* expected /* src: GUESS 
         }
         if (kindObj != nullptr && otherObj != nullptr) {
             char rangeResult = TESActorBaseData_GetFactionRank((TESActorBaseData*)((Struct_140268000_otherObj*)otherObj)->actorBaseData, kindObj, 0);  // src: GUESS (low)
-            if ((int)rangeResult < self->unk38) {
+            if ((int)rangeResult < (int32_t)this->ownershipRank) {
                 result = 0;
             }
             return result;
@@ -304,13 +303,12 @@ LABEL_26:
 // sub_140267bf0: actor/base-object match predicate (vcall +0x2f8, RTTI cast, distance check)
 bool DoorLock::IsAnOwner_140267bf0(TESObjectREFR* target /* src: GUESS (medium) */, bool strict /* src: GUESS (medium) */) {
     SKD_FN(140267bf0);
-    Struct_140267bf0* pred /* src: GUESS (low) */ = (Struct_140267bf0*)this;
     bool result;  // src: GUESS (low)
     TESForm* baseForm;  // src: GUESS (medium)
     TESFaction* faction = 0;  // src: GUESS (medium)
     Struct_140267bf0_ownerActor* ownerActor = 0;  // src: GUESS (medium)
     TESForm* predForm;  // src: GUESS (medium)
-    if (pred->ownershipForm == nullptr || target == 0)
+    if (this->ownershipForm == nullptr || target == 0)
         return false;
     result = true;
     baseForm = target->GetTemplateActorBase();
@@ -318,16 +316,16 @@ bool DoorLock::IsAnOwner_140267bf0(TESObjectREFR* target /* src: GUESS (medium) 
         baseForm = target->data.objectReference;
     if (baseForm->formType == 0x2b)
         ownerActor = (Struct_140267bf0_ownerActor*)RTDynamicCast_a97da(baseForm, 0, TESBoundObject_TypeDescriptor, TESActorBase_TypeDescriptor, 0);
-    predForm = (TESForm*)pred->ownershipForm;
+    predForm = (TESForm*)this->ownershipForm;
     if (predForm == baseForm)
         return result;
-    if (!predForm || predForm->formType != 0xb || (faction = (TESFaction*)pred->ownershipForm, !strict)) {
+    if (!predForm || predForm->formType != 0xb || (faction = (TESFaction*)this->ownershipForm, !strict)) {
         if (target == TESObjectREFR_pPlayerRefr) {
             TESNPC* handle = (TESNPC*)Actor_GetActorBase((Actor*)g_pPlayer);  // src: GUESS (medium)
             BGSRelationship_GetRelationshipFavorPointsValue(handle, (const TESNPC*)baseForm);
             result = true;
         } else {
-            Struct_140267bf0_refData* refData = (Struct_140267bf0_refData*)pred->unk40;  // src: GUESS (medium)
+            Struct_140267bf0_refData* refData = (Struct_140267bf0_refData*)this->ownershipGlobal;  // src: GUESS (medium)
             if (!refData) {
                 result = false;
             } else {
@@ -346,7 +344,7 @@ bool DoorLock::IsAnOwner_140267bf0(TESObjectREFR* target /* src: GUESS (medium) 
     // The faction rank is a SIGNED byte (0xFE / 0xFF = not a member): retail +0x100 call sub_1401dd650; +0x105 movsx ecx,al;
     // +0x108 cmp ecx,[r14+0x38]; jge. Zero-extended, a non-member had rank 254 >= the required rank, so every NPC counted
     // as an owner of every faction-owned door / container (TESObjectDOOR::Activate never got to the key test).
-    if ((int)(signed char)((unsigned char (*)(TESActorBaseData* self, const TESFaction* target, bool strict))TESActorBaseData_GetFactionRank)((TESActorBaseData*)&ownerActor->actorBaseData, faction, target == TESObjectREFR_pPlayerRefr) >= pred->unk38)
+    if ((int)(signed char)((unsigned char (*)(TESActorBaseData* self, const TESFaction* target, bool strict))TESActorBaseData_GetFactionRank)((TESActorBaseData*)&ownerActor->actorBaseData, faction, target == TESObjectREFR_pPlayerRefr) >= (int32_t)this->ownershipRank)
         return result;
     if (target != TESObjectREFR_pPlayerRefr)
         return false;
@@ -391,12 +389,11 @@ bool DoorLock::CanActorIgnoreDoorLock_140267d70(Struct_140268000* handle /* src:
 char DoorLock::CanActorUnlockDoorLock(Struct_140267e80* target /* src: GUESS (medium) */, TESObjectREFR* ctx /* src: GUESS (low) */, char* outFlag /* src: GUESS (medium) */) {
     SKD_FN(140267e80);
     Struct_140267d70* obj /* src: GUESS (medium) */ = (Struct_140267d70*)this;
-    Struct_140267920* const self_ = (Struct_140267920*)obj;
     *outFlag = 0;
     if (!(obj->lockDataFlags & 1))
         return 1;
-    if ((void*)self_->unk20 != 0 && *(unsigned long long*)target != ((unsigned long long (*)(char* a))Actor_GetActorBase)((char*)g_pPlayer) && (((void*)self_->teleportDoorCell == 0 && DoorLock_IsAnOwner_68000(obj, target, true)) || (void*)self_->unk30 == 0 || (void*)self_->teleportDoorCell != 0) && TESObjectCELL_IsActorBaseCellOwner((TESObjectCELL*)(*(void**)&self_->unk20), *(void**)target)) {
-        TESObjectCELL* linked = (TESObjectCELL*)*(void**)&self_->teleportDoorCell;  // src: GUESS (medium) second ref slot
+    if ((void*)this->doorCell != 0 && *(unsigned long long*)target != ((unsigned long long (*)(char* a))Actor_GetActorBase)((char*)g_pPlayer) && (((void*)this->teleportDoorCell == 0 && DoorLock_IsAnOwner_68000(obj, target, true)) || (void*)this->ownershipForm == 0 || (void*)this->teleportDoorCell != 0) && TESObjectCELL_IsActorBaseCellOwner((TESObjectCELL*)this->doorCell, *(void**)target)) {
+        TESObjectCELL* linked = (TESObjectCELL*)this->teleportDoorCell;  // src: GUESS (medium) second ref slot
         if (!linked || !linked->GetOwner() || TESObjectCELL_IsActorBaseCellOwner(linked, *(void**)target))
             return 1;
     } else {
@@ -405,7 +402,7 @@ char DoorLock::CanActorUnlockDoorLock(Struct_140267e80* target /* src: GUESS (me
     }
     if (!(obj->lockDataFlags & 1))
         return 1;
-    unsigned long long key = self_->unk08;  // src: GUESS (medium) key matched against target lists
+    unsigned long long key = (uint64_t)this->lockDataKey;  // src: GUESS (medium) key matched against target lists
     if (key) {
         if (key == target->unk08 || key == target->unk10)
             return 1;

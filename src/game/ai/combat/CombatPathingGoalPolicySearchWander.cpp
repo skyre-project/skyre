@@ -36,16 +36,6 @@ struct Struct_1408c9d50_self_unk28 {
 static_assert(sizeof(Struct_1408c9d50_self_unk28) == 0x170, "Struct_1408c9d50_self_unk28 layout");
 }
 namespace {
-// Struct_1408c9d50_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-// field names: those of CombatPathingGoalPolicySearchWander at the same offsets
-struct Struct_1408c9d50_self {
-    unsigned char _pad_0[0x20];
-    void* losMap;                         // 20
-    Struct_1408c9d50_self_unk28* search;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408c9d50_self) == 0x30, "Struct_1408c9d50_self layout");
-}
-namespace {
 // Struct_1408c9d50_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408c9d50_node {
     unsigned int key;                 // 00  src: GUESS (medium)
@@ -166,9 +156,8 @@ static_assert(sizeof(Struct_1408ce940_srcRc) == 0x84, "Struct_1408ce940_srcRc la
 // sub_1408c9d50: squared-distance gate, then hashed lookup of a keyed entry; returns 0/1/2.
 int CombatPathingGoalPolicySearchWander::IsGoal(void* entry__p) {
     SKD_FN(1408c9d50);
-    Struct_1408c9d50_self* self /* src: GUESS (high) */ = (Struct_1408c9d50_self*)this;
     Struct_1408c9d50_entry* entry /* src: GUESS (medium) */ = (Struct_1408c9d50_entry*)entry__p;
-    float* target = (float*)self->search->unk168;  // src: GUESS (medium)
+    float* target = (float*)((Struct_1408c9d50_self_unk28*)this->search)->unk168;  // src: GUESS (medium)
     float dy = entry->locationY - target[5];
     float dx = entry->locationX - target[4];
     float dz = entry->locationZ - target[6];
@@ -176,7 +165,7 @@ int CombatPathingGoalPolicySearchWander::IsGoal(void* entry__p) {
     // Outside the gate radius: nothing to do.
     if (distSq <= fCombatSearchWanderDistance * fCombatSearchWanderDistance)
         return 0;
-    Struct_1408c9d50_table* table = (Struct_1408c9d50_table*)self->losMap;  // src: GUESS (medium)
+    Struct_1408c9d50_table* table = (Struct_1408c9d50_table*)this->losMap;  // src: GUESS (medium)
     if (!table)
         return 1;
     unsigned short flags = entry->flags;  // src: GUESS (low)
@@ -326,7 +315,7 @@ char* CombatPathingGoalPolicySearchWander::sub_1408ce940(void* src__p) {
             operator_delete_sized(dstRc2, code);
         }
     }
-    dst->unk28 = src->unk28;
+    dst->search = src->search;
     return (char*)dst;  // src: GUESS (low)
 }
 

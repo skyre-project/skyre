@@ -26,6 +26,7 @@
 #include "skd.h"
 #include "types/BSScaleformManager.h"
 #include "types/UIBlurManager.h"
+#include "second_base.h"
 #include <intrin.h>
 struct FxDelegate;
 struct IMenu;
@@ -491,11 +492,11 @@ void JournalMenu::RequestPlayerInfo(Struct_14117a8a0* delegateArgs /* src: GUESS
 // sub_1409ad160: dispatch on a2->type (2 -> sub_1409ad230(a1-0x40); 3 && flag -> sub_140625850); returns 0
 BSEventNotifyControl JournalMenu::ProcessEvent_1409ad160(BSSystemEvent* event /* src: GUESS (medium) */) {
     SKD_FN(1409ad160);
-    long long self /* src: GUESS (medium) */ = (long long)this;
+    const WholeObject<JournalMenu, 0x40> self(this);  // called through the BSTEventSink<BSSystemEvent> part at 40
     int eventType = event->eventType;  // src: GUESS (medium)
-    // type 2 forwards to the sub-object at self-0x40; type 3 is gated by a global flag
+    // type 2 goes to the menu itself; type 3 is gated by a global flag
     if (eventType - 2 == 0) {
-        ((void (*)(void* p))sub_1409ad230)((void*)(self - 0x40));
+        ((void (*)(void* p))sub_1409ad230)(self);
     } else if (eventType == 3 && bAutoSaveOnUserStale_SaveGame[0] != 0) {
         BGSSaveLoadManager_QueueSaveLoadTask(pSaveLoadManager, 0xF0000040u);
         return BSEventNotifyControl::kContinue;

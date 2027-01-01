@@ -161,18 +161,6 @@ struct TagScope_14036dd20 {
 };
 }
 extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 140eb1040
-namespace {
-// Struct_1401e8370_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401e8370_self {
-    unsigned char _pad_0[0x8];
-    unsigned char fullName[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESFullName)
-    unsigned char unk10;                // 10
-    unsigned char _pad_11[0x1];
-    unsigned short unk12;  // 12
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_1401e8370_self) == 0x18, "Struct_1401e8370_self layout");
-}
 extern "C" bool BGSLocalizedString_GetEquals(void* self, void* target);  // 14020d3d0
 
 // sub_1401e81f0  name: TESFullName::InitializeDataComponent  // src: COMMONLIB (vtable slot 0x1: void InitializeDataComponent() override)
@@ -307,10 +295,9 @@ __int64 TESFullName::LoadWithAllocTag(__int64 arg /* src: GUESS (low) */) {
 // body: MUDCRAB (unmapped/support/FreeFunction_1e8370.cpp)
 bool TESFullName::CompareComponent(BaseFormComponent* form /* src: GUESS (medium) */) {
     SKD_FN(1401e8370);
-    Struct_1401e8370_self* self /* src: GUESS (medium) */ = (Struct_1401e8370_self*)this;
     bool different = true;
     if (TESFullName* component = (TESFullName*)RTDynamicCast_a97da(form, 0, BaseFormComponent_TypeDescriptor, TESFullName_TypeDescriptor, 0)) {  // src: GUESS (high)
-        different = !BGSLocalizedString_GetEquals(&self->fullName, (char*)component->GetFullName());
+        different = !BGSLocalizedString_GetEquals(&this->fullName, (char*)component->GetFullName());
     }
     return different;
 }

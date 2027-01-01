@@ -1282,7 +1282,7 @@ unsigned long long Scaleform__Render__Text__DocView::FindFont(void* req__p, char
                 if (((unsigned char)fl >> 2 & 1) == 0) {
                     v = *cached;
                 } else {
-                    unsigned char contextFlags = ((Struct_140e49d30*)this)->unk1C6;
+                    unsigned char contextFlags = (char)this->flags;
                     unsigned char formatFlags = rec->formatFlags;
                     unsigned long long* pp = (unsigned long long*)GFxTextFormat_GetFontList(rec);
                     v = GFxFontManager_CreateFontHandle(ctx, (*pp & ~3ull) + 0xc, ((formatFlags & 2) | (contextFlags & 0x20)) >> 1 | ((formatFlags & 1) * 2),
@@ -1291,7 +1291,7 @@ unsigned long long Scaleform__Render__Text__DocView::FindFont(void* req__p, char
                     *cached = v;
                 }
                 if (v == 0) {
-                    if (allowLog == 0 && (((Struct_140e49d30*)this)->viewFlags & 0x10) == 0 && (long long)((Struct_140e49d30*)this)->unk1B8 != 0) {
+                    if (allowLog == 0 && ((char)this->rtFlags & 0x10) == 0 && (long long)(int64_t)this->log != 0) {
                         struct {
                             unsigned count;
                             unsigned pad;
@@ -1299,13 +1299,13 @@ unsigned long long Scaleform__Render__Text__DocView::FindFont(void* req__p, char
                         } sink;  // one search-log object: count + string buffer at +8 (retail rsp+0x50/+0x58)
                         sink.count = 1;
                         GStringBuffer_ctor_fcaa0((GStringBuffer*)sink.buf, (GMemoryHeap*)GMemory_pGlobalHeap);
-                        unsigned char contextFlags = ((Struct_140e49d30*)this)->unk1C6;
+                        unsigned char contextFlags = (char)this->flags;
                         unsigned short recordFlags = ((GFxTextFormatRecord*)(*keyPtr))->presentMask;
                         unsigned char formatFlags = ((GFxTextFormatRecord*)(*keyPtr))->formatFlags;
                         unsigned long long* pp = (unsigned long long*)GFxTextFormat_GetFontList((GFxTextFormatRecord*)(*keyPtr));
                         GFxFontHandle* lv = (GFxFontHandle*)(GFxFontManager_CreateFontHandle(ctx, (*pp & ~3ull) + 0xc, ((contextFlags & 0x20) | (formatFlags & 2)) >> 1 | ((formatFlags & 1) * 2),
                                                                                                    ~(unsigned char)(recordFlags >> 0xc) & 1, &sink));
-                        GVClass_141a2fcd0* nameProvider = (GVClass_141a2fcd0*)((Struct_140e49d30*)this)->unk20;  // src: GUESS (confidence: medium) (read off the code: nameProvider -> GVClass_141a2fcd0)
+                        GVClass_141a2fcd0* nameProvider = (GVClass_141a2fcd0*)this->documentListener;  // src: GUESS (confidence: medium) (read off the code: nameProvider -> GVClass_141a2fcd0)
                         bool isNull = nameProvider == 0;
                         unsigned long long nameStorage, s90;
                         GStringDH* rr;
@@ -1319,7 +1319,7 @@ unsigned long long Scaleform__Render__Text__DocView::FindFont(void* req__p, char
                         if (!isNull) relStr(s90);
                         const char* msg = *(char**)sink.buf ? *(char**)sink.buf : str_Empty_19;
                         u64* fontListRef = (u64*)GFxTextFormat_GetFontList((GFxTextFormatRecord*)(*keyPtr));
-                        GFxLogBase_LogError_FromSubobject((void*)((long long)((Struct_140e49d30*)this)->unk1B8 + 0x18), "Missing font \"%s\" in \"%s\". Search log:\n%s",
+                        GFxLogBase_LogError_FromSubobject((void*)((long long)(int64_t)this->log + 0x18), "Missing font \"%s\" in \"%s\". Search log:\n%s",
                                                           ((*fontListRef & ~3ull) + 0xc), ((res & ~3ull) + 0xc), msg);
                         ((Struct_140e49d30*)this)->viewFlags |= 0x10;
                         relStr(res);

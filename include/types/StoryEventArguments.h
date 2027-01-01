@@ -32,7 +32,7 @@ struct StoryEventArguments {
     uint32_t thirdArgMemberId;                // 10  std::uint32_t  // src: GUESS (confidence: medium) (constructor looks up key3; selects the event member for argument three)
     uint32_t fourthArgMemberId;               // 14  std::uint32_t  // src: GUESS (confidence: medium) (constructor looks up key4; selects the event member for argument four)
     void* unk18;                              // 18
-    void* unk20;                              // 20
+    void* eventInfo;                          // 20  // src: GUESS (confidence: low) (the name its methods used for it)
     uint32_t unk28;                           // 28  std::uint32_t
     unsigned char _pad_2C[0x4];
     uint32_t argumentCount;                   // 30  std::uint32_t  // src: GUESS (confidence: medium) (constructor sets 4; sizes the script argument array and gates each slot)
@@ -90,6 +90,6 @@ static_assert(offsetof(StoryEventArguments, secondArgMemberId) == 0x0C, "StoryEv
 static_assert(offsetof(StoryEventArguments, thirdArgMemberId) == 0x10, "StoryEventArguments layout");
 static_assert(offsetof(StoryEventArguments, fourthArgMemberId) == 0x14, "StoryEventArguments layout");
 static_assert(offsetof(StoryEventArguments, unk18) == 0x18, "StoryEventArguments layout");
-static_assert(offsetof(StoryEventArguments, unk20) == 0x20, "StoryEventArguments layout");
+static_assert(offsetof(StoryEventArguments, eventInfo) == 0x20, "StoryEventArguments layout");
 static_assert(offsetof(StoryEventArguments, unk28) == 0x28, "StoryEventArguments layout");
 static_assert(offsetof(StoryEventArguments, argumentCount) == 0x30, "StoryEventArguments layout");

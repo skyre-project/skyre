@@ -9,14 +9,6 @@
 #include <stddef.h>
 #include <new>
 #include "global_names.h"  // global names
-namespace {
-// Struct_1410b5d30_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1410b5d30_a1 {
-    unsigned char _pad_0[0x8];
-    void* constraintData;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410b5d30_a1) == 0x10, "Struct_1410b5d30_a1 layout");
-}
 extern "C" unsigned int DAT_14325a844;
 extern "C" void* hkpBallAndSocketConstraintData_ctor(char* self);
 // 140b65b50
@@ -54,8 +46,8 @@ struct HkObj70 {
 __int64 hkBallAndSocketConstraintCinfo::CreateData_1410b5d30() {
     SKD_FN(1410b5d30);
     AutoMemContext scope(MC_HAVOK_CONSTRAINT);
-    if (!(((Struct_1410b5d30_a1*)this)->constraintData)) {
-        (((Struct_1410b5d30_a1*)this)->constraintData) = new HkObj70();
+    if (!this->constraintData) {
+        this->constraintData = (char*)new HkObj70();
     }
     return 0x70;
 }

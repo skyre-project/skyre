@@ -11,6 +11,7 @@
 #include <intrin.h>
 #include "types/TESFile.h"
 #include "global_names.h"  // global names
+#include "second_base.h"
 
 namespace {
 // Struct_14044dcf0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -131,21 +132,22 @@ extern "C" char DAT_1418c5588[];
 // sub_14044db40: resolve id at [a1+0x10] via object lookup; store result back (fallback: global dword)
 unsigned int BGSPackageDataRefOLD::InitItem() {
     SKD_FN(14044db40);
+    const WholeObject<BGSPackageDataRefOLD, 0x8> self(this);  // called through the IPackageData part at 08
     unsigned int resolvedId;  // src: GUESS (medium) id written back to holder+0x10
-    TESForm* form = TESForm_GetFormByNumericID(*(unsigned*)(((char*)this) + 0x10));  // src: GUESS (low)
+    TESForm* form = TESForm_GetFormByNumericID(self->refHandle);  // src: GUESS (low)
     if (form) {
         TESObjectREFR* ref = form->AsReference2();  // src: GUESS (medium)
         if (ref && (ref->_refCount & 0x3ff)) {
             unsigned int handle;  // src: GUESS (medium) out-param of CreateRefHandle
             CreateRefHandle(&handle, ref);
             resolvedId = handle;
-            *(unsigned*)(((char*)this) + 0x10) = handle;
+            self->refHandle = handle;
             return resolvedId;  // src: GUESS (low)
         }
     }
     // fallback: global dword used when lookup fails
     resolvedId = BSUntypedPointerHandle_16_10_hNull;
-    *(unsigned*)(((char*)this) + 0x10) = BSUntypedPointerHandle_16_10_hNull;
+    self->refHandle = BSUntypedPointerHandle_16_10_hNull;
     return resolvedId;  // src: GUESS (low)
 }
 
@@ -206,8 +208,9 @@ unsigned int BGSPackageDataRefOLD::IsValidTarget(Opaque_14044dcf0_unused* unused
 // sub_14044dd90  name: BGSPackageDataRefOLD::GetDescription  // src: LE_MAP (?GetDescription@BGSPackageDataRefOLD@@UBEXAAV?$BSStringT@D$0PPPPPPPP@VDynamicMemoryManagementPol@@@@PAVTESForm@@@Z, pair by vtable; the FO4 pair, by vtable, has the same name; CommonLib: BGSPackageDataRefOLD::GetDataAsString)
 void BGSPackageDataRefOLD::GetDescription(Opaque_14044dd90_out__p* out__p) {
     SKD_FN(14044dd90);
+    const WholeObject<BGSPackageDataRefOLD, 0x8> self(this);  // called through the IPackageData part at 08
     BSStr* out /* src: GUESS (medium) */ = (BSStr*)out__p;
-    unsigned handle = *(unsigned*)(((char*)this) + 0x10);  // src: GUESS (high)
+    unsigned handle = self->refHandle;  // src: GUESS (high)
     HandleGuard_14044dd90 ref;
     BSPointerHandleManagerInterface_GetSmartPointer(&handle, &ref.p);
     Struct_14044dd90_form* form = (Struct_14044dd90_form*)ref.p;  // src: GUESS (medium)

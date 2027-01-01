@@ -162,17 +162,6 @@ struct Struct_140872390_unk00 {
 };
 static_assert(sizeof(Struct_140872390_unk00) == 0x20, "Struct_140872390_unk00 layout");
 }
-namespace {
-// Struct_140872390_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-// field names: those of CombatBehaviorAcquireResource at the same offsets
-struct Struct_140872390_self {
-    Struct_140872390_unk00* resource;      // 00  src: GUESS (medium)
-    unsigned char priority[0x4];           // 08
-    unsigned int flags;                 // 0C
-    void* childThread;                  // 10  // src: FO4_PDB (confidence: medium) (CombatBehaviorAcquireResource::pChildThread)
-};
-static_assert(sizeof(Struct_140872390_self) == 0x18, "Struct_140872390_self layout");
-}
 extern "C" __int64 CombatBehaviorThread_Save(BGSSaveGameBuffer* buf, void* p) throw(...);  // 1408732f0
 // the original saves through a three-argument and a five-argument callee (their addresses are not known here);
 // both write through the buffer's own save methods. Every call in SaveGame passes flags 0 and size = count = 4.
@@ -190,7 +179,7 @@ __declspec(noinline) void SaveDataEndian5_140872390(BGSSaveGameBuffer* buf, cons
 void* CombatBehaviorAcquireResource::Construct_140871f40(void* target /* src: GUESS (low) */, int kind /* src: GUESS (low) */, int count /* src: GUESS (low) */) {
     SKD_FN(140871f40);
     CombatBehaviorAcquireResource* record /* src: GUESS (medium) */ = this;
-    record->unk00 = 0;
+    record->resource = 0;
     record->priority = kind;
     record->flags = count;
     record->childThread = 0;
@@ -214,7 +203,7 @@ long long CombatBehaviorAcquireResource::Destruct_140871fb0() {
         CombatBehaviorThread_dtor(sizedObj);
         reinterpret_cast<void (*)(void*, unsigned int)>(&operator_delete_sized)(sizedObj, 0x198);
     }
-    NiRefObject* refObj = (NiRefObject*)self->unk00;  // src: GUESS (medium)
+    NiRefObject* refObj = (NiRefObject*)self->resource;  // src: GUESS (medium)
     if (refObj) {
         // Drop one reference; the last release calls the object's destructor slot.
         oldRefCount = _InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1);
@@ -346,12 +335,11 @@ void CombatBehaviorAcquireResource::LoadGame(BGSLoadGameBuffer* loadBuf /* src: 
 // body: MUDCRAB (unmapped/support/FreeFunction_872390.cpp)
 __int64 CombatBehaviorAcquireResource::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (high) */) {
     SKD_FN(140872390);
-    Struct_140872390_self* self = (Struct_140872390_self*)this;
-    SaveString3_140872390(buf, self->resource->unk18, 0);
-    SaveDataEndian5_140872390(buf, &self->priority, 4, 4, 0);
-    SaveDataEndian5_140872390(buf, &self->flags, 4, 4, 0);
-    unsigned int negativeFlag = self->flags >> 0x1f;  // src: GUESS (medium)
+    SaveString3_140872390(buf, ((Struct_140872390_unk00*)this->resource)->unk18, 0);
+    SaveDataEndian5_140872390(buf, &this->priority, 4, 4, 0);
+    SaveDataEndian5_140872390(buf, &this->flags, 4, 4, 0);
+    unsigned int negativeFlag = (unsigned int)this->flags >> 0x1f;  // src: GUESS (medium)
     if (!(unsigned char)negativeFlag)
         return negativeFlag;
-    return CombatBehaviorThread_Save(buf, self->childThread);
+    return CombatBehaviorThread_Save(buf, this->childThread);
 }

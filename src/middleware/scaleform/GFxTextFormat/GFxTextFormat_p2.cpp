@@ -59,17 +59,16 @@ void GFxTextFormat::SetFontSize(float points) {
 // sub_140e00240 -- set/clear bit0 of byte +0x40 (dropping cached ptr +0x30 if bit11 of +0x42 set and value changes); mark dirty bit 4 of +0x42
 void GFxTextFormat::SetEnabled(unsigned char enable /* src: GUESS (medium) */) {
     SKD_FN(140e00240);
-    Struct_140dff030* self = (Struct_140dff030*)this;
     // +0x42 holds the flags word, +0x40 the state byte (bit0 = enabled), +0x30 a cached pointer
-    unsigned short flags = self->presentFlags;  // src: GUESS (medium)
-    if (Bit16(flags, 0xB) && (unsigned char)(self->styleFlags & 1) != enable) {
-        if (self->fontHandle != 0) GFxFontHandle_Release(self->fontHandle);
-        self->fontHandle = 0;
-        flags = self->presentFlags & 0xF7FF;
+    unsigned short flags = this->PresentMask;  // src: GUESS (medium)
+    if (Bit16(flags, 0xB) && (unsigned char)(this->FormatFlags & 1) != enable) {
+        if (this->pFontHandle != 0) GFxFontHandle_Release(this->pFontHandle);
+        this->pFontHandle = 0;
+        flags = this->PresentMask & 0xF7FF;
     }
-    unsigned char newStateByte = (enable != 0) ? (self->styleFlags | 1) : (self->styleFlags & 0xFE);  // src: GUESS (medium)
-    self->presentFlags = flags | 0x10;
-    self->styleFlags = newStateByte;
+    unsigned char newStateByte = (enable != 0) ? (this->FormatFlags | 1) : (this->FormatFlags & 0xFE);  // src: GUESS (medium)
+    this->PresentMask = flags | 0x10;
+    this->FormatFlags = newStateByte;
 }
 
 // sub_140e00740  name: GFxTextFormat::SetItalic  // src: LE_MAP (matched by hand, confidence: medium: body, callers; GFxTextFormat::SetItalic: sets bit 1 of the format's flags and marks it as present; the member "italic" of the TextFormat objects is set by it)
@@ -77,14 +76,13 @@ void GFxTextFormat::SetEnabled(unsigned char enable /* src: GUESS (medium) */) {
 // sub_140e00740 -- as sub_140e00240 but for bit1 of byte +0x40 / dirty bit 5
 void GFxTextFormat::SetItalic(unsigned char enable /* src: GUESS (medium) */) {
     SKD_FN(140e00740);
-    Struct_140dff030* self = (Struct_140dff030*)this;
-    unsigned short flags = self->presentFlags;  // src: GUESS (medium)
-    if (Bit16(flags, 0xB) && (unsigned char)((self->styleFlags >> 1) & 1) != enable) {
-        if (self->fontHandle != 0) GFxFontHandle_Release(self->fontHandle);
-        self->fontHandle = 0;
-        flags = self->presentFlags & 0xF7FF;
+    unsigned short flags = this->PresentMask;  // src: GUESS (medium)
+    if (Bit16(flags, 0xB) && (unsigned char)((this->FormatFlags >> 1) & 1) != enable) {
+        if (this->pFontHandle != 0) GFxFontHandle_Release(this->pFontHandle);
+        this->pFontHandle = 0;
+        flags = this->PresentMask & 0xF7FF;
     }
-    unsigned char newByte = (enable != 0) ? (self->styleFlags | 2) : (self->styleFlags & 0xFD);  // src: GUESS (medium)
-    self->presentFlags = flags | 0x20;
-    self->styleFlags = newByte;
+    unsigned char newByte = (enable != 0) ? (this->FormatFlags | 2) : (this->FormatFlags & 0xFD);  // src: GUESS (medium)
+    this->PresentMask = flags | 0x20;
+    this->FormatFlags = newByte;
 }

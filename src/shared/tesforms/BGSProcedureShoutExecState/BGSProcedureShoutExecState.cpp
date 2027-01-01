@@ -73,6 +73,7 @@ extern "C" unsigned int DAT_14219e55c;
 extern "C" void BSTEventSource_RegisterSink_85650(void*, void*);  // 140485650
 #include "skd_ints.h"
 #include "global_names.h"  // global names
+#include "second_base.h"
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle /* src: GUESS (medium) */, char** out /* src: GUESS (medium) */);  // 14017ed00
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" unsigned char TESShout_HasSpell(char* a /* src: GUESS (low) */, char* b /* src: GUESS (low) */);  // 140387ff0
@@ -157,20 +158,19 @@ BGSProcedureShoutExecState* BGSProcedureShoutExecState::Construct() {
 // sub_140484a40  name: BGSProcedureShoutExecState::ProcessEvent  // src: LE_MAP (?ProcessEvent@BGSProcedureShoutExecState@@UAE?AW4NotifyControl@BSEvent@@ABUTESSpellCastEvent@@PAV?$BSTEventSource@UTESSpellCastEvent@@@@@Z, matched by vtable slot 0x1 of BGSProcedureShoutExecState (+0x8))
 __int64 BGSProcedureShoutExecState::ProcessEvent(TESSpellCastEvent* ctx /* src: GUESS (low) */) {
     SKD_FN(140484a40);
-    // `this` is the BSTEventSink sub-object at +0x8 (retail: BGSProcedureShoutExecState's vtable for BSTEventSink, slot 0x1); the object is `outer`
-    BGSProcedureShoutExecState* outer = reinterpret_cast<BGSProcedureShoutExecState*>(reinterpret_cast<char*>(this) - 0x8);
-    unsigned handle = *(unsigned*)(((char*)this) + 0x38);  // src: GUESS (high)
+    const WholeObject<BGSProcedureShoutExecState, 0x8> self(this);  // called through the BSTEventSink<TESSpellCastEvent> part at 08
+    unsigned handle = self->shouterHandle;  // src: GUESS (high)
     char* smartPtr = 0;  // src: GUESS (medium)
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&handle, &smartPtr);
     // RelGuard releases the smart pointer's refcount on every return path.
     RelGuard g;
     g.p = smartPtr;
     if (smartPtr) {
-        if (outer->shout) {
-            if (smartPtr == (char*)ctx->object && (*(unsigned*)(((char*)this) + 0xC) - 2) <= 1) {
+        if (self->shout) {
+            if (smartPtr == (char*)ctx->object && (self->shoutState - 2) <= 1) {
                 TESForm* form = TESForm_GetFormByNumericID(ctx->spell);  // src: GUESS (medium)
-                if (TESShout_HasSpell(((char*)outer->shout), (char*)form))
-                    *(unsigned*)(((char*)this) + 0xC) = 4;
+                if (TESShout_HasSpell(((char*)self->shout), (char*)form))
+                    self->shoutState = 4;
             }
         }
     }

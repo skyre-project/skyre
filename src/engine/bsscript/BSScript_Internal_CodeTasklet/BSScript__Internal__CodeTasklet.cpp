@@ -810,17 +810,6 @@ struct Struct_1414d2c90_cursor {
 static_assert(sizeof(Struct_1414d2c90_cursor) == 0x10, "Struct_1414d2c90_cursor layout");
 }
 namespace {
-// Struct_1414d2c90_reader: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-// field names: those of BSScript::Internal::CodeTasklet at the same offsets
-struct Struct_1414d2c90_reader {
-    unsigned char _pad_0[0x3C];
-    unsigned char jumpBitCount;  // 3C
-    unsigned char _pad_3D[0xB];
-    unsigned long long instructionDataStart;  // 48
-};
-static_assert(sizeof(Struct_1414d2c90_reader) == 0x50, "Struct_1414d2c90_reader layout");
-}
-namespace {
 // Struct_1414d2fa0_topFrame: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414d2fa0_topFrame {
     unsigned char _pad_0[0x20];
@@ -1859,10 +1848,9 @@ void BSScript__Internal__CodeTasklet::HandleINegate(long long* cursor /* src: GU
 // sub_1414d2c90  name: BSScript::Internal::CodeTasklet::HandleJump  // src: LE_MAP (?HandleJump@CodeTasklet@Internal@BSScript@@AAEXAAVBSBitReader@@@Z, LE matcher tufill candidate, its LE name = the FO4 name (exact key); FO4 side agrees: Diaphora SE-FO4 run 2, Diaphora SE-FO4 run 1)
 unsigned long long BSScript__Internal__CodeTasklet::HandleJump(void* akArgStream__p) {
     SKD_FN(1414d2c90);
-    Struct_1414d2c90_reader* reader /* src: GUESS (low) */ = (Struct_1414d2c90_reader*)this;
     Struct_1414d2c90_cursor* akArgStream /* name src: FO4_PDB */ = (Struct_1414d2c90_cursor*)akArgStream__p;
     // reader+0x3c holds the bit count to read from the stream
-    unsigned long long bitCount = reader->jumpBitCount;  // src: GUESS (medium)
+    unsigned long long bitCount = (unsigned char)this->jumpBitCount;  // src: GUESS (medium)
     unsigned long long bitOffset = akArgStream->bitOffset;  // src: GUESS (medium)
     Struct_1414d2c90_words* words = (Struct_1414d2c90_words*)akArgStream->words;  // src: GUESS (medium)
     u64 endBit = bitOffset + bitCount;  // src: GUESS (medium)
@@ -1873,7 +1861,7 @@ unsigned long long BSScript__Internal__CodeTasklet::HandleJump(void* akArgStream
     // advance the cursor: bit position within the word, and word pointer
     akArgStream->bitOffset = endBit & 0x3f;
     akArgStream->words = (unsigned long long*)words + (endBit >> 6);
-    unsigned long long base = reader->instructionDataStart;  // src: GUESS (medium)
+    unsigned long long base = (unsigned long long)this->instructionDataStart;  // src: GUESS (medium)
     unsigned long long masked = value & ((1ULL << bitCount) - 1);  // src: GUESS (medium)
     unsigned long long tmp[2];  // src: GUESS (low)
     tmp[1] = masked & 0x3f;

@@ -66,7 +66,6 @@ void MovementMessageJump::Destruct() {
 // sub_14121b450: virtual float query via a2->0x18->0xF8, forwards to sub_1411d6ac0, stores float result to *a3, returns true
 bool MovementMessageJump::Prepare(Struct_14121b450* arUpdateData /* name src: FO4_PDB */, float* arOutPrepareData /* name src: FO4_PDB */) {
     SKD_FN(14121b450);
-    IPathFollowerAction* self /* src: GUESS (low) */ = this;
     void* obj = ((Struct_14121b450_unk18*)arUpdateData->unk18)->defaultParameters;  // src: GUESS (medium) obj: sub-object at +0xF8 of query->0x18
     float v = ((IMovementParameters*)obj)->GetMaxSpeed();  // src: GUESS (medium) v: virtual slot 1 result
     float r = IMovementState_DenormalizeSpeed(arUpdateData->movementState, v);  // src: GUESS (medium) r: value returned by sub_1411d6ac0
@@ -129,9 +128,7 @@ IPathFollowerAction* MovementMessageJump::GetPathFollowerActionInterface() {
 // sub_14121b4a0: reads float at source + 0x40, adds 1.0f, stores to *a3, returns true
 bool MovementMessageJump::Execute_14121b4a0(void* a2__p, float* out /* src: GUESS (medium) */) {
     SKD_FN(14121b4a0);
-    void* unusedArg /* src: GUESS (low) */ = (void*)this;
     const Struct_14121b4a0_a2* source = (const Struct_14121b4a0_a2*)a2__p;
-    (void)unusedArg;
     *out = source->unk40 + 1.0f;
     return true;
 }

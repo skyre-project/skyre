@@ -43,19 +43,19 @@ struct hkNiTriStripsShape : public hkpShapeCollection {
 
     // flat union member was: const hkNiTriStripsShape_vtbl* vtbl;          // classhdr: vtable access
 
-    unsigned char _pad_30[0x40];
-    unsigned char unk70[0x10];                // 70
-    float unk80;                              // 80
-    unsigned char _pad_84[0xC];
-    uint64_t unk90;                           // 90
-    float unk98;                              // 98
-    int32_t unk9C;                            // 9C
+    unsigned char _pad_30[0x60];
+    unsigned char scale[0x10];                // 90  // src: GUESS (confidence: high) (four floats the triangle's vertices are multiplied with)
+    float radius;                             // A0  // src: GUESS (confidence: high) (copied into the triangle shape's radius)
+    unsigned char _pad_A4[0xC];
+    uint64_t stripsData;                      // B0  // src: GUESS (confidence: high) (array of 16-byte entries, each with a pointer to a NiTriStripsData)
+    unsigned char _pad_B8[0x4];
+    int32_t stripsDataCount;                  // BC  // src: GUESS (confidence: high) (number of entries in the array before it)
 
     // ---- class methods ----
     SKD_METHOD void CopyShapeData(void* dst__p);        // sub_141084920
 };
 
-static_assert(sizeof(hkNiTriStripsShape) == 0xA0, "hkNiTriStripsShape layout");
+static_assert(sizeof(hkNiTriStripsShape) == 0xC0, "hkNiTriStripsShape layout");
 static_assert(offsetof(hkNiTriStripsShape, memSizeAndFlags) == 0x08, "hkNiTriStripsShape layout");
 static_assert(offsetof(hkNiTriStripsShape, referenceCount) == 0x0A, "hkNiTriStripsShape layout");
 static_assert(offsetof(hkNiTriStripsShape, userData) == 0x10, "hkNiTriStripsShape layout");
@@ -63,7 +63,7 @@ static_assert(offsetof(hkNiTriStripsShape, type) == 0x18, "hkNiTriStripsShape la
 // inherit.py: base hkpShapeContainer at 0x20 (was offsetof(hkNiTriStripsShape, __vftable_hkpShapeContainer_); `inherit.py verify` checks it)
 static_assert(offsetof(hkNiTriStripsShape, disableWelding) == 0x28, "hkNiTriStripsShape layout");
 static_assert(offsetof(hkNiTriStripsShape, collectionType) == 0x29, "hkNiTriStripsShape layout");
-static_assert(offsetof(hkNiTriStripsShape, unk70) == 0x70, "hkNiTriStripsShape layout");
-static_assert(offsetof(hkNiTriStripsShape, unk80) == 0x80, "hkNiTriStripsShape layout");
-static_assert(offsetof(hkNiTriStripsShape, unk90) == 0x90, "hkNiTriStripsShape layout");
-static_assert(offsetof(hkNiTriStripsShape, unk9C) == 0x9C, "hkNiTriStripsShape layout");
+static_assert(offsetof(hkNiTriStripsShape, scale) == 0x90, "hkNiTriStripsShape layout");
+static_assert(offsetof(hkNiTriStripsShape, radius) == 0xA0, "hkNiTriStripsShape layout");
+static_assert(offsetof(hkNiTriStripsShape, stripsData) == 0xB0, "hkNiTriStripsShape layout");
+static_assert(offsetof(hkNiTriStripsShape, stripsDataCount) == 0xBC, "hkNiTriStripsShape layout");

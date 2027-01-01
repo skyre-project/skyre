@@ -62,10 +62,7 @@ struct MovementPathManagerAgentStaticAvoider : public MovementPathManagerAgent, 
     int32_t avoidNodeCapacity;                // 70  std::int32_t  // src: GUESS (confidence: medium) (small array header, sign bit says the avoid nodes are stored inline)
     unsigned char _pad_74[0x4];
     void* avoidNodes;                         // 78  // src: GUESS (confidence: high) (inline or heap array of 36 byte pathing avoid nodes)
-    unsigned char _pad_80[0x10];
-    long long currentPath;              // 90  // src: GUESS (confidence: medium) (reference-counted path taken over in the new path function)
-    float displacementThreshold;        // 98  // src: GUESS (confidence: medium) (set from the displacement threshold setting times the radius)
-    unsigned int timeThreshold;         // 9C  // src: GUESS (confidence: medium) (set from the total time threshold setting)
+    unsigned char _pad_80[0x20];              // 80  the rest of the one avoid node that is stored inline
     uint32_t avoidNodesSize;                  // A0  std::uint32_t  // src: FO4_PDB (confidence: high) MovementPathManagerAgentStaticAvoider::AvoidNodes.iSize (element count of the avoid node array written by SaveGame)
     unsigned char _pad_A4[0x4];
     PathingRequest* request;                  // A8  (run time: PathingRequest)  // src: FO4_PDB (confidence: high) MovementPathManagerAgentStaticAvoider::spRequest (read and written as the pathing request after the avoid nodes)

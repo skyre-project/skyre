@@ -5,18 +5,9 @@
 #include <stddef.h>
 #include "types/hkBitField.h"
 #include "types/hkpRemoveTerminalsMoppModifier2.h"
+#include "second_base.h"
 
 namespace {
-// ModifierPart: hkpRemoveTerminalsMoppModifier2 seen from its hkpMoppModifier base (at 0x10 of the object), which is
-// the `this` of this virtual; src: SHAPE
-struct ModifierPart {
-    const void* vtable;  // 00
-    unsigned char _pad_08[0x18];
-    hkBitField* enabledKeys;  // 20
-};
-static_assert(offsetof(hkpRemoveTerminalsMoppModifier2, enabledKeys) == 0x10 + offsetof(ModifierPart, enabledKeys),
-              "ModifierPart layout");
-
 // HavokBool: hkBool, returned through a hidden result pointer; src: SHAPE
 struct HavokBool {
     char value;
@@ -27,7 +18,8 @@ const unsigned int kBitsPerWord = 32;
 
 struct hkpShapeKeyPath;
 
-extern "C" HavokBool* sub_140b41070(const ModifierPart* self, HavokBool* result, int shapeKey, const hkpShapeKeyPath* path) {
+extern "C" HavokBool* sub_140b41070(void* basePart, HavokBool* result, int shapeKey, const hkpShapeKeyPath* path) {
+    const WholeObject<hkpRemoveTerminalsMoppModifier2, 0x10> self(basePart);  // called through the hkpMoppModifier part at 10
     (void)path;
     const unsigned int* words = self->enabledKeys->words.items;
     unsigned int word = words[shapeKey >> 5];

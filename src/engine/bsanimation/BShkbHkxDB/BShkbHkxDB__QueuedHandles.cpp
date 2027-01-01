@@ -9,6 +9,7 @@
 #include "types/BSQueuedResourceCollection.h"
 #include "types/BSResourceEntry.h"
 #include "global_names.h"  // global names
+#include "second_base.h"
 struct BSQueuedResourceCollection;
 struct BSQueuedResourceCollectionBase;
 struct QueuedFile;
@@ -206,6 +207,6 @@ void BShkbHkxDB__QueuedHandles::GenerateKey() {
 // Adjustor thunk (-0x38) forwarding to sub_140bc6f40
 BShkbHkxDB__QueuedHandles* BShkbHkxDB__QueuedHandles::Destruct_140bc6adc(char deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140bc6adc);
-    long long subobject = (long long)this;
-    return (BShkbHkxDB__QueuedHandles*)BShkbHkxDB_QueuedHandles_dtor((BShkbHkxDB__QueuedHandles*)(subobject - 0x38), deleteFlags);
+    const WholeObject<BShkbHkxDB__QueuedHandles, 0x38> self(this);  // called through the BSResource::IEntryDB::PostFlushNotify part at 38
+    return (BShkbHkxDB__QueuedHandles*)BShkbHkxDB_QueuedHandles_dtor(self, deleteFlags);
 }

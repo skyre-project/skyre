@@ -26,6 +26,7 @@
 #include <new>
 #include "scatter_body.h"  // SCATTER_BODY: the BSTScatterTableBody (+8) of a BSTScatterTable member
 #include "types/Struct_1409c7060.h"
+#include "second_base.h"
 
 namespace {
 // Struct_1409c6d30_a1: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -107,41 +108,12 @@ static_assert(sizeof(Struct_1409c69e0_form) == 0x70, "Struct_1409c69e0_form layo
 }
 
 namespace {
-// Struct_1409c69e0_scatter: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1409c69e0_scatter {
-    unsigned char _pad_0[0x2C];
-    unsigned int capacity;                 // 2C  src: GUESS (medium)
-    unsigned int freeCount;                 // 30  src: GUESS (medium)
-    unsigned char _pad_34[0x4];
-    void* sentinel;  // 38  src: GUESS (medium)
-    unsigned char _pad_40[0x8];
-    void* entries;  // 48  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409c69e0_scatter) == 0x50, "Struct_1409c69e0_scatter layout");
-}
-
-namespace {
 // Struct_1409c6d30_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409c6d30_obj {
     unsigned char _pad_0[0x8];
     unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409c6d30_obj) == 0x10, "Struct_1409c6d30_obj layout");
-}
-
-namespace {
-// Struct_1409c6d30_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409c6d30_self {
-    unsigned char _pad_0[0x80];
-    unsigned char lock[0x14];          // 80  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned int capacity;                 // 94  src: GUESS (medium)
-    unsigned int freeCount;                 // 98  src: GUESS (medium)
-    unsigned char _pad_9C[0x4];
-    void* sentinel;  // A0  src: GUESS (low)
-    unsigned char _pad_A8[0x8];
-    void* buckets;  // B0  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1409c6d30_self) == 0xB8, "Struct_1409c6d30_self layout");
 }
 
 // Opaque_1409cb120_holderC: an object the code only passes on; src: SHAPE (class not known)
@@ -858,7 +830,7 @@ BSEventNotifyControl SkyrimScript__QuestCallbackMgr::RemoveCallbackRecord(void* 
 // sub_1409c69e0: processes form 0x4D entry, notifies listeners, and removes it from the scatter table
 BSEventNotifyControl SkyrimScript__QuestCallbackMgr::UnregisterFormEntry(TESQuestStartStopEvent* key /* src: GUESS (medium) */) {
     SKD_FN(1409c69e0);
-    char* scatter /* src: GUESS (low) */ = (char*)this;
+    const WholeObject<SkyrimScript__QuestCallbackMgr, 0x8> self(this);  // called through the BSTEventSink<TESQuestStartStopEvent> part at 08
     TESForm* form = TESForm_GetFormByNumericID(*((unsigned int*)key));
     if (form && form->formType == 0x4D) {
         if (*(&key->started) == 0) {
@@ -887,23 +859,23 @@ BSEventNotifyControl SkyrimScript__QuestCallbackMgr::UnregisterFormEntry(TESQues
             }
         }
 
-        SpinLockGuard lockGuard((volatile unsigned long*)(scatter + 0x14));
+        SpinLockGuard lockGuard((volatile unsigned long*)&self->questStartCallbacksLock);
         EntryPtr entry;
-        if (sub_1409cb5e0(scatter + 0x20, (unsigned int*)key, (void**)&entry.p)) {
+        if (sub_1409cb5e0((char*)self->unk28, (unsigned int*)key, (void**)&entry.p)) {
             volatile long* p = entry.p;
             if (p) {
                 AutoMemContext tag(MC_VM_SYSTEM);
                 SkyrimScript_QuestMgrInternal_WaitingOnQuestStartScripts_ResumeAllScripts((void*)p, form, *(&key->started) != 0, *(&key->failed) != 0);
                 unsigned int slotHash;  // src: GUESS (medium)
                 BSCRC32_CRC_4Bytes(&slotHash, *((unsigned int*)key));
-                ScatterNode* table = (ScatterNode*)((Struct_1409c69e0_scatter*)scatter)->entries;
+                ScatterNode* table = (ScatterNode*)self->unk50;
                 if (table) {
-                    unsigned int mask = ((Struct_1409c69e0_scatter*)scatter)->capacity - 1;
+                    unsigned int mask = self->unk34 - 1;
                     ScatterNode* node = &table[slotHash & mask];
                     if (node->next) {
                         ScatterNode* prev = nullptr;
                         unsigned int target = *((unsigned int*)key);
-                        ScatterNode* sentinel = (ScatterNode*)((Struct_1409c69e0_scatter*)scatter)->sentinel;
+                        ScatterNode* sentinel = (ScatterNode*)self->unk40;
                         while (node->key != target) {
                             prev = node;
                             node = node->next;
@@ -931,7 +903,7 @@ BSEventNotifyControl SkyrimScript__QuestCallbackMgr::UnregisterFormEntry(TESQues
                             }
                             next->next = nullptr;
                         }
-                        ++((Struct_1409c69e0_scatter*)scatter)->freeCount;
+                        ++self->unk38;
                     }
                 }
             done:;
@@ -945,12 +917,10 @@ BSEventNotifyControl SkyrimScript__QuestCallbackMgr::UnregisterFormEntry(TESQues
 // sub_1409c6d30: notify listeners with GFxValue bool, clear listener array, and erase entry from scatter table
 BSEventNotifyControl SkyrimScript__QuestCallbackMgr::RemoveEntry(unsigned int* key /* src: GUESS (medium) */) {
     SKD_FN(1409c6d30);
-    // `this` is the BSTEventSink sub-object at +0x10 (retail: SkyrimScript__QuestCallbackMgr's vtable for BSTEventSink, slot 0x1); the object is `outer`
-    SkyrimScript__QuestCallbackMgr* outer = reinterpret_cast<SkyrimScript__QuestCallbackMgr*>(reinterpret_cast<char*>(this) - 0x10);
-    Struct_1409c6d30_self* self /* src: GUESS (high) */ = (Struct_1409c6d30_self*)this;
-    LockGuard lock((volatile unsigned long*)&self->lock);
+    const WholeObject<SkyrimScript__QuestCallbackMgr, 0x10> self(this);  // called through the BSTEventSink<BGSEventProcessedEvent> part at 10
+    LockGuard lock((volatile unsigned long*)&self->eventProcessedCallbacksLock);
     EntryPtr_1409c6d30 entryRef;  // src: GUESS (confidence: medium)
-    if (sub_1409cb360((char*)&outer->unk98, key, (void**)&entryRef.p)) {
+    if (sub_1409cb360((char*)self->unk98, key, (void**)&entryRef.p)) {
         Entry* entry = entryRef.p;  // src: GUESS (medium)
         if (entry) {
             AutoMemContext tag(MC_VM_SYSTEM);
@@ -982,12 +952,12 @@ BSEventNotifyControl SkyrimScript__QuestCallbackMgr::RemoveEntry(unsigned int* k
             }
             unsigned int hash;  // src: GUESS (medium)
             BSCRC32_CRC_4Bytes(&hash, *key);
-            Bucket* buckets = (Bucket*)self->buckets;  // src: GUESS (medium)
+            Bucket* buckets = (Bucket*)self->unkC0;  // src: GUESS (medium)
             if (buckets) {
-                Bucket* bucket = &buckets[hash & (self->capacity - 1)];  // src: GUESS (medium)
+                Bucket* bucket = &buckets[hash & (self->unkA4 - 1)];  // src: GUESS (medium)
                 if (bucket->next) {
                     Bucket* prev = nullptr;  // src: GUESS (medium)
-                    Bucket* sentinel = (Bucket*)self->sentinel;  // src: GUESS (medium)
+                    Bucket* sentinel = (Bucket*)self->unkB0;  // src: GUESS (medium)
                     while (bucket->key != *key) {
                         prev = bucket;
                         bucket = bucket->next;
@@ -995,7 +965,7 @@ BSEventNotifyControl SkyrimScript__QuestCallbackMgr::RemoveEntry(unsigned int* k
                             goto done;
                     }
                     Bucket* nextBucket = bucket->next;  // src: GUESS (medium)
-                    Bucket* sentinel2 = (Bucket*)self->sentinel;  // src: GUESS (medium)
+                    Bucket* sentinel2 = (Bucket*)self->unkB0;  // src: GUESS (medium)
                     if (nextBucket == sentinel2) {
                         if (prev)
                             prev->next = sentinel2;
@@ -1021,7 +991,7 @@ BSEventNotifyControl SkyrimScript__QuestCallbackMgr::RemoveEntry(unsigned int* k
                         }
                         nextBucket->next = nullptr;
                     }
-                    ++self->freeCount;
+                    ++self->unkA8;
                 }
             }
         done:;

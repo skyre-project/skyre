@@ -149,18 +149,6 @@ static_assert(sizeof(Struct_1411b6e50_pp) == 0x8, "Struct_1411b6e50_pp layout");
 extern "C" bool BSNavmeshInfo_GetNavMesh(void* provider /* src: GUESS (low) */, void* pp /* src: GUESS (medium) */);
 // Opaque_1411b6ec0_other: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1411b6ec0_other;
-namespace {
-// Struct_1411b6ec0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-// field names: those of BSPathingLocation at the same offsets
-struct Struct_1411b6ec0_self {
-    unsigned char _pad_0[0x10];
-    void* navMeshInfo;  // 10
-    unsigned char _pad_18[0x10];
-    unsigned short triangle;  // 28  // src: FO4_PDB (confidence: medium) (BSPathingLocation::usTriangle)
-    unsigned char _pad_2A[0x6];
-};
-static_assert(sizeof(Struct_1411b6ec0_self) == 0x30, "Struct_1411b6ec0_self layout");
-}
 extern "C" bool BSPathingQueue_GetFirst(void* a, void* b);
 
 // sub_1411b6bf0  name: BSPathingLocation::SetLocation  // src: FO4_PDB (order: between 1411b6ae0 and 1411b6cf0; bytes alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 205, here 226)
@@ -292,11 +280,10 @@ bool BSPathingLocation::GetNavMesh(void* pp__p) {
 // sub_1411b6ec0: if a1->ptr10 && a1->word28 != 0xFFFF && sub_1411eaaa0(a1->ptr10, a2), store a1->word28 to *a3 and return true; else false.
 bool BSPathingLocation::GetNavMeshAndTriangle(void* other__p, unsigned short* outValue /* src: GUESS (medium) */) {
     SKD_FN(1411b6ec0);
-    Struct_1411b6ec0_self* self /* src: GUESS (medium) */ = (Struct_1411b6ec0_self*)this;
     Opaque_1411b6ec0_other* other /* src: GUESS (low) */ = (Opaque_1411b6ec0_other*)other__p;
-    char* target = (char*)self->navMeshInfo;  // src: GUESS (medium)
-    if (!target || self->triangle == 0xFFFF || !BSPathingQueue_GetFirst(target, other))
+    char* target = (char*)this->navMesh;  // src: GUESS (medium)
+    if (!target || this->triangle == 0xFFFF || !BSPathingQueue_GetFirst(target, other))
         return false;
-    *outValue = self->triangle;
+    *outValue = this->triangle;
     return true;
 }

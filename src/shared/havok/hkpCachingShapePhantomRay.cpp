@@ -243,7 +243,7 @@ void* hkpCachingShapePhantomRay::castRay(void* query__p, void* ctx__p) {
     if (*((char*)((Struct_1410969c0_query*)query)->useCollidable) == 0) {
         phantomInfo = 0;
     } else {
-        Struct_1410969c0_t1* owner = ((Struct_1410969c0_self*)this)->world;
+        Struct_1410969c0_t1* owner = (Struct_1410969c0_t1*)this->world;
         Struct_1410969c0_t2* subobject = owner->subobject;
         if (subobject == 0)
             phantomInfo = 0;
@@ -251,14 +251,14 @@ void* hkpCachingShapePhantomRay::castRay(void* query__p, void* ctx__p) {
             phantomInfo = (long long)&subobject->collidable;
     }
 
-    (*(void (**)(void*))(((Struct_1410969c0_self*)this)->unk00)->unk58)(((Struct_1410969c0_self*)this));
+    (*(void (**)(void*))((Struct_1410969c0_unk00*)this->unk00)->unk58)(((Struct_1410969c0_self*)this));
 
-    int lastIndex = ((Struct_1410969c0_self*)this)->collisionDetailCount - 1;  // src: GUESS (low)
+    int lastIndex = this->collisionDetailCount - 1;  // src: GUESS (low)
     s64 loopIndex = lastIndex;  // src: GUESS (low)
     if (lastIndex >= 0) {
         long long byteOff = 0x10LL * lastIndex;  // src: GUESS (low)
         do {
-            Struct_1410969c0_elem* elem = (Struct_1410969c0_elem*)*(char**)((char*)((Struct_1410969c0_self*)this)->collisionDetails + byteOff + 8);  // src: GUESS (low)
+            Struct_1410969c0_elem* elem = (Struct_1410969c0_elem*)*(char**)((char*)this->collisionDetails + byteOff + 8);  // src: GUESS (low)
             char* obj = (char*)elem->shape;  // src: GUESS (low)
             if (obj) {
                 __m128* xf = (__m128*)elem->transform;  // src: GUESS (low)

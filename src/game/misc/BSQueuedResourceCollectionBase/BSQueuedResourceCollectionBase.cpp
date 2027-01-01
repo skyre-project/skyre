@@ -10,25 +10,8 @@
 #include "types/BSTask.h"
 #include "types/QueuedReference.h"
 #include "global_names.h"  // global names
+#include "second_base.h"
 
-namespace {
-// Struct_140fc8540_self_b: the fields this code uses; src: SHAPE (5 accesses, class not known)
-struct Struct_140fc8540_self_b {
-    void* unk00;  // 00
-    unsigned char _pad_8[0x4];
-    unsigned int state;                 // 0C  src: GUESS (medium)
-    unsigned char _pad_10[0x28];        // 10
-};
-}
-
-namespace {
-// Struct_140fc8540_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140fc8540_self {
-    unsigned char _pad_0[0x1C];
-    unsigned char needsRemoval;  // 1C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140fc8540_self) == 0x1D, "Struct_140fc8540_self layout");
-}
 struct IOManager;
 extern "C" QueuedFile* QueuedFile_ctor(QueuedFile* self, unsigned char priority, QueuedReference* arg);  // 140fc7900
 extern "C" char* BSResource_IEntryDB_PostFlushNotify_ctor(char* a);  // 140ecd3d0
@@ -154,30 +137,29 @@ __int64 BSQueuedResourceCollectionBase::SubmitForProcessing() {
 // sub_140fc8540: CAS-guarded state transition (0/1 -> 3) with vtable[0x88] check, then state write-back.
 unsigned int BSQueuedResourceCollectionBase::TryBeginProcessing() {
     SKD_FN(140fc8540);
-    BSQueuedResourceCollectionBase* whole = (BSQueuedResourceCollectionBase*)((char*)this - 0x38);  // `this` is the BSResource::IEntryDB::PostFlushNotify part
-    Struct_140fc8540_self* self /* src: GUESS (low) */ = (Struct_140fc8540_self*)this;
-    unsigned int expected = ((Struct_140fc8540_self_b*)self)[-1].state;  // src: GUESS (medium)
+    const WholeObject<BSQueuedResourceCollectionBase, 0x38> self(this);  // called through the BSResource::IEntryDB::PostFlushNotify part at 38
+    unsigned int expected = self->taskState;  // src: GUESS (medium)
     bool ok = false;  // src: GUESS (medium)
-    if (!QueuedFile_QQueueing((char*)self - 0x38) && expected <= 1u) {
+    if (!QueuedFile_QQueueing((char*)self) && expected <= 1u) {
         // Claim the transition: 0/1 -> 3. Fences keep the state writes ordered around the call.
-        unsigned int prev = _InterlockedCompareExchange((volatile long*)&((Struct_140fc8540_self_b*)self)[-1].state, 3, expected);  // src: GUESS (medium)
+        unsigned int prev = _InterlockedCompareExchange((volatile long*)&self->taskState, 3, expected);  // src: GUESS (medium)
         _mm_mfence();
         if (expected == prev) {
             _mm_mfence();
-            if (((unsigned int (*)(void*))(*(const BSQueuedResourceCollectionBase_vtbl**)&((Struct_140fc8540_self_b*)self)[-1].unk00)->DoGetBusyHandleCount)((char*)self - 0x38)) {
+            if (((unsigned int (*)(void*))(*(const BSQueuedResourceCollectionBase_vtbl**)self)->DoGetBusyHandleCount)(self)) {
                 ok = true;
             } else {
-                whole->busyCount = 0;
-                ((Struct_140fc8540_self_b*)self)[-1].state = 4;
-                self->needsRemoval = (expected == 1u);
-                QueuedFile_CheckFinished((char*)self - 0x38);
-                if (self->needsRemoval) {
-                    BSTaskManager_RemoveTask(pIOManager, (BSTask*)((char*)self - 0x38));
-                    self->needsRemoval = 0;
+                self->busyCount = 0;
+                self->taskState = 4;
+                *(unsigned char*)&self->isTaskPending = (expected == 1u);
+                QueuedFile_CheckFinished((char*)self);
+                if (*(unsigned char*)&self->isTaskPending) {
+                    BSTaskManager_RemoveTask(pIOManager, (BSTask*)self);
+                    *(unsigned char*)&self->isTaskPending = 0;
                 }
                 expected = 5;
             }
-            ((Struct_140fc8540_self_b*)self)[-1].state = expected;
+            self->taskState = expected;
             _mm_sfence();
         }
     }

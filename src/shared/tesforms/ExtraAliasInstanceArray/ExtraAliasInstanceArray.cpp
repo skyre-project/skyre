@@ -353,25 +353,6 @@ struct Opaque_140187db0_entry;
 struct Opaque_140187db0_rec;
 // sub_1401880b0: lock quest at a1+0x28, print quest/alias/package list via a2 vtable +0x30, unlock.
 namespace {
-// Struct_1401880b0_self_2: the part of an object this function uses; src: SHAPE (a view, used as ExtraAliasInstanceArray by the code it comes from or goes to, field names from there)
-struct Struct_1401880b0_self_2 {
-    unsigned char _pad_0[0x28];
-    unsigned char lock[0x8];  // 28  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1401880b0_self_2) == 0x30, "Struct_1401880b0_self_2 layout");
-}
-namespace {
-// Struct_1401880b0_self: the part of an object this function uses; src: SHAPE (a view, used as ExtraAliasInstanceArray by the code it comes from or goes to, field names from there)
-struct Struct_1401880b0_self {
-    unsigned char _pad_0[0x10];
-    void* aliases;  // 10
-    unsigned char _pad_18[0x8];
-    unsigned int aliasCount;  // 20  src: GUESS (medium)
-    unsigned char _pad_24[0x4];
-};
-static_assert(sizeof(Struct_1401880b0_self) == 0x28, "Struct_1401880b0_self layout");
-}
-namespace {
 // Struct_1401880b0_pkgPrinterVtbl: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401880b0_pkgPrinterVtbl {
     unsigned char _pad_0[0x30];
@@ -1025,11 +1006,10 @@ long long ExtraAliasInstanceArray::FindGuardWarnOverrideInteruptPackage(Actor* a
 // sub_1401880b0: lock quest at a1+0x28, print quest/alias/package list via a2 vtable +0x30, unlock.
 long long ExtraAliasInstanceArray::PrinttoDebugtxtPackageList(long long* printer /* src: GUESS (medium) */) {
     SKD_FN(1401880b0);
-    Struct_1401880b0_self* self /* src: GUESS (low) */ = (Struct_1401880b0_self*)this;
-    LockGuard_1401880b0 lock((char*)((Struct_1401880b0_self_2*)self)->lock);  // src: GUESS (high) lock at +0x28 per comment
+    LockGuard_1401880b0 lock(&this->lock);  // src: GUESS (high) lock at +0x28 per comment
     Struct_1401880b0_result* result = 0;  // src: GUESS (medium) returned package pointer
-    for (unsigned questIdx = 0; questIdx < self->aliasCount; questIdx++) {  // src: GUESS (high) loop over count at +0x20
-        Struct_1401880b0_entry* entry = (Struct_1401880b0_entry*)((void***)self->aliases)[questIdx];  // src: GUESS (medium) entry in array at +0x10
+    for (unsigned questIdx = 0; questIdx < this->aliases.size; questIdx++) {  // src: GUESS (high) loop over count at +0x20
+        Struct_1401880b0_entry* entry = (Struct_1401880b0_entry*)((void***)this->aliases.data)[questIdx];  // src: GUESS (medium) entry in array at +0x10
         char* aliasName = entry->alias->unk08;  // src: GUESS (medium) alias name string
         char* printerVtbl = (char*)*printer;  // src: GUESS (medium) printer vtable
         char* quest = (char*)entry->quest;  // src: GUESS (medium) quest object

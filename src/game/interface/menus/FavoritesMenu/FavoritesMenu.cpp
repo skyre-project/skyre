@@ -29,6 +29,7 @@
 #include "types/ExtraDataList.h"
 #include "types/Struct_140926900.h"
 #include "types/FxDelegateArgs.h"
+#include "second_base.h"
 
 namespace {
 // Struct_Ref_xFFFFFFFFFFFFFFFCull: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -370,15 +371,6 @@ typedef long long (*GetterFn)();
 
 }
 
-namespace {
-// Struct_14092cda0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14092cda0_self {
-    unsigned char _pad_0[0x40];
-    unsigned char flagOld;  // 40  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14092cda0_self) == 0x41, "Struct_14092cda0_self layout");
-}
-
 // sub_14092c660  name: FavoritesMenu::FavoritesMenu  // src: LE_MAP (??0FavoritesMenu@@QAE@XZ, matched by unique string "bPCControlsReady")
 // locals: src: GUESS (confidence: medium) (named from their use)
 // FavoritesMenu constructor: sets vtables/fields, creates the MenuHolder movie refs, and caches UI flags.
@@ -483,7 +475,6 @@ int FavoritesMenu::ProcessMessage_14092c8f0(UIMessage* message /* src: GUESS (me
 // sub_14092cd50: if !sub_14060e990(1), query a2 via vtbl+0x10 and return (sub_14092cef0(result) != 0xFF).
 bool FavoritesMenu::CanProcess(void* event /* src: GUESS (medium) */) {
     SKD_FN(14092cd50);
-    FavoritesMenu* menu /* src: GUESS (low) */ = this;
     bool handled = false;  // src: GUESS (medium) (stays false unless the entry check passes)
     if (!sub_14060e990(1)) {
         // Vtable slot 2 on the event yields the entry this check is made against.
@@ -498,8 +489,8 @@ bool FavoritesMenu::CanProcess(void* event /* src: GUESS (medium) */) {
 // sub_14092cda0: conditional flag update on this+0x40 from float fields of a2; returns the original flag.
 unsigned int FavoritesMenu::ProcessButton(char* params /* src: GUESS (medium) */) {
     SKD_FN(14092cda0);
-    Struct_14092cda0_self* self /* src: GUESS (medium) */ = (Struct_14092cda0_self*)this;
-    unsigned char flagOld = self->flagOld;  // src: GUESS (medium) original flag, returned unchanged
+    const WholeObject<FavoritesMenu, 0x30> self(this);  // called through the MenuEventHandler part at 30
+    unsigned char flagOld = self->unk70;  // src: GUESS (medium) original flag, returned unchanged
     if (!flagOld) {
         if (((Struct_14092cda0_params*)params)->buttonValue == 0.0f)
             goto L6;
@@ -517,13 +508,13 @@ L5:
 L6:
     if (0.0f > ((Struct_14092cda0_params*)params)->heldSeconds)
         return (unsigned int)(unsigned char)(flagOld);
-    self->flagOld = 0;
+    self->unk70 = 0;
     return (unsigned int)(unsigned char)(flagOld);
 L9: {
     Opaque_14092cda0_subobj* subobj = (Opaque_14092cda0_subobj*)(*(void* (**)(void*))(*(char**)params + 0x10))(params);  // src: GUESS (low) sub-object from vtable slot 2
     unsigned char subFlag = GetUserEventIndex(subobj);  // src: GUESS (low) value returned by sub-object query
-    FavoritesMenu_AssignHotkey((char*)self - 0x30, subFlag);
-    self->flagOld = 1;
+    FavoritesMenu_AssignHotkey(self, subFlag);
+    self->unk70 = 1;
     return (unsigned int)(unsigned char)(flagOld);
 }
 }
@@ -532,10 +523,10 @@ L9: {
 // sub_14092ce30: vcall a2+0x10 -> sub_14092cef0 -> sub_14092e110(a1-0x30,r); sub_14098e7b0(a2+0x28,true); return 1
 char FavoritesMenu::ProcessKinect_14092ce30(void* a_event /* src: GUESS (high) */) {
     SKD_FN(14092ce30);
-    FavoritesMenu* self /* src: GUESS (medium) */ = this;
+    const WholeObject<FavoritesMenu, 0x30> self(this);  // called through the MenuEventHandler part at 30
     Opaque_14092ce30_hitTarget* hitTarget = (Opaque_14092ce30_hitTarget*)((void* (*)(void*))(*(const MouseMoveEvent_vtbl**)a_event)->QUserEvent)(a_event);  // src: GUESS (low)
     unsigned char isFavorite = GetUserEventIndex(hitTarget);  // src: GUESS (low)
-    FavoritesMenu_AssignHotkey((char*)self - 0x30, isFavorite);
+    FavoritesMenu_AssignHotkey(self, isFavorite);
     Menu_SendUserEvent(((Struct_14092ce30_a_event*)a_event)->unk28, true);
     return 1;
 }

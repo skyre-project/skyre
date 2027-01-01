@@ -778,12 +778,11 @@ void BGSDecalManager::FlushPendingSimpleDecals() {
 // sub_140200010  name: BGSDecalManager::SaveAllDecals  // src: LE_MAP (?SaveAllDecals@BGSDecalManager@@QAEXPAVBGSSaveGameBuffer@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 void BGSDecalManager::SaveAllDecals(BGSSaveGameBuffer* target /* src: GUESS (medium) */) {
     SKD_FN(140200010);
-    Struct_1401fee00* self /* src: GUESS (medium) */ = (Struct_1401fee00*)this;
     unsigned targetId = target->StartVariableSizedValue();  // src: GUESS (low)
     unsigned matchCount = 0;  // src: GUESS (medium)
-    int count = self->decalCount;  // src: GUESS (medium)
-    char** it = count ? (char**)((char*)self->decals + 8 * (unsigned)(count - 1)) : 0;  // src: GUESS (medium)
-    char** rend = count ? (char**)((char*)self->decals - 8) : 0;  // src: GUESS (medium)
+    int count = this->decalNodes.size;  // src: GUESS (medium)
+    char** it = count ? (char**)((char*)this->decalNodes.data + 8 * (unsigned)(count - 1)) : 0;  // src: GUESS (medium)
+    char** rend = count ? (char**)((char*)this->decalNodes.data - 8) : 0;  // src: GUESS (medium)
     while (it != rend) {
         Struct_140200010_child* child = (Struct_140200010_child*)*it;  // src: GUESS (medium)
         if (child)

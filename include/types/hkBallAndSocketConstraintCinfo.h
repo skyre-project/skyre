@@ -35,11 +35,11 @@ struct hkBallAndSocketConstraintCinfo : public hkConstraintCinfo {
 
     // flat union member was: const hkBallAndSocketConstraintCinfo_vtbl* vtbl; // classhdr: vtable access
 
-    char* unk08;                              // 08
+    char* constraintData;                     // 08  // src: GUESS (confidence: low) (the name its methods used for it)
 
     // ---- class methods ----
     SKD_METHOD __int64 CreateData_1410b5d30();          // sub_1410b5d30
 };
 
 static_assert(sizeof(hkBallAndSocketConstraintCinfo) == 0x10, "hkBallAndSocketConstraintCinfo layout");
-static_assert(offsetof(hkBallAndSocketConstraintCinfo, unk08) == 0x08, "hkBallAndSocketConstraintCinfo layout");
+static_assert(offsetof(hkBallAndSocketConstraintCinfo, constraintData) == 0x08, "hkBallAndSocketConstraintCinfo layout");

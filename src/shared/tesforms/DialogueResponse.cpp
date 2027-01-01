@@ -33,23 +33,6 @@ extern "C" unsigned long long* BSFixedString_write(void* dst, const char* buf); 
 typedef void* (*VFn)(void*);
 struct BGSSaveGameBuffer;
 struct TESForm;
-namespace {
-// Struct_1405ed180_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-// field names: those of DialogueResponse at the same offsets
-struct Struct_1405ed180_self {
-    void* text;  // 00
-    unsigned char _pad_8[0x8];
-    unsigned char animFaceArchType[0x4];           // 10
-    unsigned char percent[0x4];           // 14  src: GUESS (low) (field of DialogueResponse)
-    void* voice;                        // 18
-    unsigned long long speakerIdle;           // 20
-    unsigned long long listenIdle;           // 28
-    unsigned long long voiceSound;           // 30
-    unsigned char useEmotion[0x1];           // 38
-    unsigned char soundLip[0x1];           // 39 only its address is used: extent unknown
-};
-static_assert(sizeof(Struct_1405ed180_self) == 0x40, "Struct_1405ed180_self layout");
-}
 extern "C" unsigned long long BGSSaveGameBuffer_SaveFormID_39b00(BGSSaveGameBuffer*, const TESForm*, int);
 extern "C" void BGSSaveGameBuffer_SaveString(BGSSaveGameBuffer*, const char*, int);
 extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer*, const void*, unsigned int, int, int);
@@ -151,24 +134,23 @@ char* DialogueResponse::Construct(TESTopic* ctx /* src: GUESS (low) */, TESTopic
 // sub_1405ed180: serialize a name/record block into buf (a2) from object a1
 long long DialogueResponse::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */) {
     SKD_FN(1405ed180);
-    Struct_1405ed180_self* self /* src: GUESS (medium) */ = (Struct_1405ed180_self*)this;
     // first field is a string pointer; fall back to the global default when it is null
-    const char* name = (const char*)self->text;  // src: GUESS (medium)
+    const char* name = (const char*)this->text.data;  // src: GUESS (medium)
     const char* nameOrDefault = name ? name : (const char*)str_Empty_19;  // src: GUESS (medium)
     BGSSaveGameBuffer_SaveString(buf, nameOrDefault, 0);
     // second string at 0x18 is written as-is
-    BGSSaveGameBuffer_SaveString(buf, (const char*)self->voice, 0);
+    BGSSaveGameBuffer_SaveString(buf, (const char*)this->voice.data, 0);
     // 32-bit values at 0x10 and 0x14
-    BGSSaveGameBuffer_SaveDataEndian(buf, &self->animFaceArchType, 4, 4, 0);
-    BGSSaveGameBuffer_SaveDataEndian(buf, &self->percent, 4, 4, 0);
+    BGSSaveGameBuffer_SaveDataEndian(buf, &this->animFaceArchType, 4, 4, 0);
+    BGSSaveGameBuffer_SaveDataEndian(buf, &this->percent, 4, 4, 0);
     // single byte flag at 0x38
-    BGSSaveGameBuffer_SaveDataEndian(buf, &self->useEmotion, 1, 1, 0);
+    BGSSaveGameBuffer_SaveDataEndian(buf, &this->useEmotion, 1, 1, 0);
     // three 64-bit values at 0x20, 0x28, 0x30
-    ((FnU64)BGSSaveGameBuffer_SaveFormID_39b00)((char*)buf, self->speakerIdle, 0);
-    ((FnU64)BGSSaveGameBuffer_SaveFormID_39b00)((char*)buf, self->listenIdle, 0);
-    ((FnU64)BGSSaveGameBuffer_SaveFormID_39b00)((char*)buf, self->voiceSound, 0);
+    ((FnU64)BGSSaveGameBuffer_SaveFormID_39b00)((char*)buf, (unsigned long long)this->speakerIdle, 0);
+    ((FnU64)BGSSaveGameBuffer_SaveFormID_39b00)((char*)buf, (unsigned long long)this->listenIdle, 0);
+    ((FnU64)BGSSaveGameBuffer_SaveFormID_39b00)((char*)buf, (unsigned long long)this->voiceSound, 0);
     // trailing byte at 0x39 is the return value of the write
-    return ((FnBytesR)BGSSaveGameBuffer_SaveDataEndian)((char*)buf, &self->soundLip, 1, 1, 0);
+    return ((FnBytesR)BGSSaveGameBuffer_SaveDataEndian)((char*)buf, &this->soundLip, 1, 1, 0);
 }
 
 // sub_1405ed270  name: DialogueResponse::LoadGame  // src: FO4_PDB (?LoadGame@DialogueResponse@@QEAAXPEAVBGSLoadGameBuffer@@@Z, matched within its source file (tools: small pool), confidence: medium: score 11.8, gap 11.8)

@@ -31,6 +31,7 @@
 #include <stdint.h>
 #include "types/hkReferencedObject.h"
 #include "global_names.h"  // global names
+#include "second_base.h"
 
 
 namespace {
@@ -54,16 +55,6 @@ namespace {
 struct Struct_141098b80_unk10 {
     unsigned char _pad_0[0x4C];
     unsigned int collisionFilterInfo;  // 4C  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_141098c90_a0: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_141098c90_a0 {
-    unsigned char _pad_0[0x218];
-    unsigned int flags;  // 218  src: GUESS (medium)
-    unsigned char _pad_21C[0x37C];
-    unsigned char isMovingFast;  // 598  src: GUESS (medium)
 };
 }
 
@@ -114,15 +105,6 @@ static_assert(sizeof(Struct_1410980a0_eventData) == 0x38, "Struct_1410980a0_even
 }
 
 namespace {
-// Struct_1410980a0_this: the part of an object this function uses; src: SHAPE (a view, used as bhkCharProxyController by the code it comes from or goes to, field names from there)
-struct Struct_1410980a0_this {
-    unsigned char _pad_0[0x10];
-    unsigned char __vftable_bhkCharacterController_[0x8];  // 10  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1410980a0_this) == 0x18, "Struct_1410980a0_this layout");
-}
-
-namespace {
 // Struct_1410983e0_ctorInfo: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410983e0_ctorInfo {
     unsigned char _pad_0[0x18];
@@ -135,15 +117,6 @@ struct Struct_1410983e0_ctorInfo {
     unsigned char proxyCinfo[0x8];  // 140  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410983e0_ctorInfo) == 0x148, "Struct_1410983e0_ctorInfo layout");
-}
-
-namespace {
-// Struct_141098e90_unk330: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141098e90_unk330 {
-    unsigned char _pad_0[0x138];
-    unsigned char unk138[0x8];  // 138  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_141098e90_unk330) == 0x140, "Struct_141098e90_unk330 layout");
 }
 
 namespace {
@@ -197,15 +170,6 @@ static_assert(sizeof(Struct_1410987c0_world) == 0x438, "Struct_1410987c0_world l
 }
 
 namespace {
-// Struct_141098800_controller: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141098800_controller {
-    unsigned char _pad_0[0x138];
-    void* unk138;  // 138
-};
-static_assert(sizeof(Struct_141098800_controller) == 0x140, "Struct_141098800_controller layout");
-}
-
-namespace {
 // Struct_141098b80_filterInfo: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141098b80_filterInfo {
     unsigned char _pad_0[0x10];
@@ -245,24 +209,6 @@ struct Struct_141098800_self {
     void* unk590;  // 590
 };
 static_assert(sizeof(Struct_141098800_self) == 0x598, "Struct_141098800_self layout");
-}
-
-namespace {
-// Struct_141098e90_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-// field names: those of bhkCharProxyController at the same offsets
-struct Struct_141098e90_a1 {
-    unsigned char _pad_0[0x1A0];
-    unsigned char surfaceInfo[0x78];         // 1A0  src: GUESS (low)
-    unsigned int flags;                // 218  src: GUESS (medium)
-    unsigned char _pad_21C[0x114];
-    Struct_141098e90_unk330* characterProxy;  // 330  src: GUESS (medium)
-    unsigned char _pad_338[0x8];
-    void* proxy;  // 340
-    unsigned char _pad_348[0x8];
-    unsigned char pointCollector[0x1];  // 350 only its address is used: extent unknown  src: GUESS (low)
-    unsigned char _pad_351[0x7];
-};
-static_assert(sizeof(Struct_141098e90_a1) == 0x358, "Struct_141098e90_a1 layout");
 }
 
 namespace {
@@ -542,7 +488,7 @@ void bhkCharProxyController::contactPointAddedCallback(hkpCharacterProxy* proxy 
     if (filter.GetLayer() == 0x1e && (!this->contactFilterGroup || filter.GetGroup() == this->contactFilterGroup)) {  // 0 = any group
         ++this->charContactCount;  // matched-event counter
         if (this->stopsOnContact) {
-            char* obj = (char*)((Struct_1410980a0_this*)this)->__vftable_bhkCharacterController_;  // src: GUESS (medium): embedded listener interface
+            char* obj = (char*)&this->__vftable_bhkCharacterController_;  // src: GUESS (medium): embedded listener interface
             float scale = kFloat_0p0142875;
             float vx = NiPoint3_ZERO * scale;
             float vz = g_HighProcessData_ctor_float_2 * scale;
@@ -562,10 +508,10 @@ unsigned long long bhkCharProxyController::characterInteractionCallback(hkpChara
     unsigned long long keyObj = hkpWorldObject_GetProperty_668a0(0x3ea, otherHandle);  // src: GUESS (low)
     // +0x10 is the embedded bhkCharacterController base subobject
     // callee is bhkCharProxyController::ApplyContactImpulse
-    unsigned long long callResult = bhkCharacterController_HandleBumpedCharacter(((Struct_1410980a0_this*)this)->__vftable_bhkCharacterController_, keyObj, contact);  // src: GUESS (medium)
+    unsigned long long callResult = bhkCharacterController_HandleBumpedCharacter(&this->__vftable_bhkCharacterController_, keyObj, contact);  // src: GUESS (medium)
     CharacterCollisionHandler* dispatcher = (CharacterCollisionHandler*)bhkCharacterCollisionHandler_pInstance;  // src: GUESS (low)
     if (dispatcher)
-        return ((unsigned long long (*)(void*, void*, unsigned long long))(*(CharacterCollisionHandler_vtbl**)(dispatcher))->HandleCharacterCollision)(dispatcher, ((Struct_1410980a0_this*)this)->__vftable_bhkCharacterController_, keyObj);
+        return ((unsigned long long (*)(void*, void*, unsigned long long))(*(CharacterCollisionHandler_vtbl**)(dispatcher))->HandleCharacterCollision)(dispatcher, &this->__vftable_bhkCharacterController_, keyObj);
     return callResult;  // src: GUESS (low)
 }
 
@@ -574,7 +520,7 @@ unsigned long long bhkCharProxyController::characterInteractionCallback(hkpChara
 // construction info a2, store it at a1+0x5a0 (ref-counted), and hook it into the proxy / world.
 void bhkCharProxyController::CreateCachingShapePhantom(char* ctorInfo /* src: GUESS (high) */) {
     SKD_FN(1410983e0);
-    bhkCharacterController_Init((char*)((Struct_1410980a0_this*)this)->__vftable_bhkCharacterController_, ctorInfo);
+    bhkCharacterController_Init((char*)&this->__vftable_bhkCharacterController_, ctorInfo);
 
     Struct_1410983e0_bodyRef* bodyRef = 0;
     int idx = this->shapeIndex;
@@ -653,7 +599,7 @@ void bhkCharProxyController::CreateCachingShapePhantom(char* ctorInfo /* src: GU
         }
     }
 
-    bhkCharacterController_SetBSReference((char*)((Struct_1410980a0_this*)this)->__vftable_bhkCharacterController_, 0x3ea, (long long)((Struct_1410980a0_this*)this)->__vftable_bhkCharacterController_);
+    bhkCharacterController_SetBSReference((char*)&this->__vftable_bhkCharacterController_, 0x3ea, (long long)&this->__vftable_bhkCharacterController_);
 
     info.arrSize = 0;
     if ((int)info.arrCapFlags >= 0) {
@@ -665,20 +611,20 @@ void bhkCharProxyController::CreateCachingShapePhantom(char* ctorInfo /* src: GU
 // Virtual-dispatch state transition on a 0x590-held handler: compares current vfunc(+0x78) result with a2, releases/reacquires as needed.
 long long bhkCharProxyController::SetWorldImpl(bhkWorld* target /* src: GUESS (medium) */) {
     SKD_FN(141098730);
-    bhkCharProxyController* self /* src: GUESS (high) */ = this;
-    Opaque_141098730_proxyBase* proxyBase = (Opaque_141098730_proxyBase*)self->proxy.unk00;  // src: GUESS (low)
-    long long current = (long long)((bhkCharacterController*)self)->GetWorldImpl();  // src: GUESS (medium)
+    const WholeObject<bhkCharProxyController, 0x10> self(this);  // called through the bhkCharacterController part at 10
+    Opaque_141098730_proxyBase* proxyBase = (Opaque_141098730_proxyBase*)self->proxy.unk10;  // src: GUESS (low)
+    long long current = (long long)((bhkCharacterController*)this)->GetWorldImpl();  // src: GUESS (medium)
     if (current != (long long)target) {
         if (current) {
             // release the current handler before installing the new one
-            ahkpCharacterProxy_RemoveEntityListeners((char*)&(*(unsigned char(*)[16])(&self->characterProxy)));
-            ((bhkSerializable*)self->proxy.unk250)->RemoveFromCurrentWorld();
+            ahkpCharacterProxy_RemoveEntityListeners((char*)&self->proxy);
+            ((bhkSerializable*)self->cachingShapePhantom)->RemoveFromCurrentWorld();
             Struct_141098730_newHandler* newHandler = (Struct_141098730_newHandler*)hkpCharacterProxy_GetManifoldAddress((char*)proxyBase);  // src: GUESS (low)
             newHandler->unk08 = 0;
             current = (long long)newHandler;
         }
         if (target)
-            return ((long long (*)(char*, long long))(*(const bhkSerializable_vtbl**)self->proxy.unk250)->MoveToWorld)((char*)self->proxy.unk250, (long long)target);
+            return ((long long (*)(char*, long long))(*(const bhkSerializable_vtbl**)self->cachingShapePhantom)->MoveToWorld)((char*)self->cachingShapePhantom, (long long)target);
     }
     return current;  // src: GUESS (low)
 }
@@ -686,9 +632,8 @@ long long bhkCharProxyController::SetWorldImpl(bhkWorld* target /* src: GUESS (m
 // sub_1410987c0  name: bhkCharProxyController::GetWorldImpl  // src: COMMONLIB (vtable slot 0xf: virtual bhkWorld* GetWorldImpl() = 0)
 void* bhkCharProxyController::GetWorldImpl() {
     SKD_FN(1410987c0);
-    // `this` is the bhkCharacterController sub-object at +0x10 (retail: bhkCharProxyController's vtable for bhkCharacterController, slot 0xf); the object is `outer`
-    bhkCharProxyController* outer = reinterpret_cast<bhkCharProxyController*>(reinterpret_cast<char*>(this) - 0x10);
-    bhkSerializable* ctrl = (bhkSerializable*)&outer->proxy.unk00;  // src: GUESS (low)  // embedded sub-object at +0x330, queried via its vtbl
+    const WholeObject<bhkCharProxyController, 0x10> self(this);  // called through the bhkCharacterController part at 10
+    bhkSerializable* ctrl = (bhkSerializable*)&self->proxy;  // src: GUESS (low)  // embedded sub-object at +0x330, queried via its vtbl
     ahkpWorld* world = ctrl->GetWorld2();  // src: GUESS (medium)  // virtual getter on the sub-object
     if (world)
         return world->userData;
@@ -698,7 +643,7 @@ void* bhkCharProxyController::GetWorldImpl() {
 // sub_141098800  name: bhkCharProxyController::SetPositionImpl  // src: COMMONLIB (vtable slot 0x3: virtual void SetPositionImpl(const hkVector4& a_pos, bool a_applyCenterOffset, bool a_forceWarp) = 0)
 void bhkCharProxyController::SetPositionImpl(char* pos /* src: GUESS (high) */, bool applyCenterOffset /* src: GUESS (medium) */) {
     SKD_FN(141098800);
-    bhkCharProxyController* self = this;
+    const WholeObject<bhkCharProxyController, 0x10> self(this);  // called through the bhkCharacterController part at 10
     // splitlocal_fix: retail stack record rsp+0x30..0x4c {v13 +0x0, v14 +0x10, v15 +0x18} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v13[0x0 + 0x20];
     using slf_v13_t0 = __m128;
@@ -712,14 +657,13 @@ void bhkCharProxyController::SetPositionImpl(char* pos /* src: GUESS (high) */, 
     static_assert(sizeof(slf_v13_t2) <= 0x4, "splitlocal_fix: v15 overruns its retail slot");
     offset = *(const __m128*)kVec4_Zero_copy2;
     if (applyCenterOffset) {
-        hkVector4_setRotatedDir(&offset, (const __m128*)((char*)((bhkRefObject*)self->proxy.unk250)->referencedObject + 0xf0), (const __m128*)&(*(unsigned char(*)[624])(&self->velocityMod)));
+        hkVector4_setRotatedDir(&offset, (const __m128*)((char*)((bhkRefObject*)self->cachingShapePhantom)->referencedObject + 0xf0), (const __m128*)self->direction);
     }
     __m128 target = _mm_add_ps(_mm_loadu_ps((const float*)pos), offset);  // src: GUESS (medium)
-    Struct_141098800_proxyObj* proxyObj = (Struct_141098800_proxyObj*)self->proxy.unk00;  // src: GUESS (medium)
+    Struct_141098800_proxyObj* proxyObj = (Struct_141098800_proxyObj*)self->proxy.unk10;  // src: GUESS (medium)
     if (!proxyObj)
         return;
-    Struct_141098800_controller* controller = (Struct_141098800_controller*)(*(void**)&self->characterProxy);  // src: GUESS (low)
-    ahkpWorld* ctrlSub = (ahkpWorld*)(char*)((bhkSerializable*)&(*(void**)&self->characterProxy))->GetWorld1();  // src: GUESS (low)
+    ahkpWorld* ctrlSub = (ahkpWorld*)(char*)((bhkSerializable*)&self->proxy)->GetWorld1();  // src: GUESS (low)
     bhkSerializable* charObj = (ctrlSub ? ctrlSub->userData : 0);  // src: GUESS (low)
     ctrlFlag = 1;
     ahkpWorld* rbx;  // src: GUESS (low)
@@ -749,15 +693,14 @@ void bhkCharProxyController::SetPositionImpl(char* pos /* src: GUESS (high) */, 
 // sub_141098920: conditional vec4 subtract of a constant-seeded scratch, writes result to a2
 void bhkCharProxyController::GetPositionImpl(char* outPos /* src: GUESS (high) */, char applyCenterOffset /* src: GUESS (high) */) {
     SKD_FN(141098920);
-    // `this` is the bhkCharacterController sub-object at +0x10 (retail: bhkCharProxyController's vtable for bhkCharacterController, slot 0x2); the object is `outer`
-    bhkCharProxyController* outer = reinterpret_cast<bhkCharProxyController*>(reinterpret_cast<char*>(this) - 0x10);
+    const WholeObject<bhkCharProxyController, 0x10> self(this);  // called through the bhkCharacterController part at 10
     __m128 scratch = *(__m128*)kVec4_Zero_copy2;  // constant seed (src: GUESS (low))
     if (applyCenterOffset)
-        hkVector4_setRotatedDir(&scratch, (const __m128*)(*(char**)&outer->cachingShapePhantom->referencedObject + 0xF0), (const __m128*)&this->velocityMod);  // (*(self+0x590))->+0x10, then +0xF0 (src: GUESS (low))
-    char* proxyObj = ((char*)outer->proxy.unk10);  // src: GUESS (low)
+        hkVector4_setRotatedDir(&scratch, (const __m128*)(*(char**)&self->cachingShapePhantom->referencedObject + 0xF0), (const __m128*)self->direction);  // (*(self+0x590))->+0x10, then +0xF0 (src: GUESS (low))
+    char* proxyObj = ((char*)self->proxy.unk10);  // src: GUESS (low)
     char* basePos = kVec4_Zero_copy2;  // src: GUESS (low)
     if (proxyObj) {
-        bhkSerializable* bodyRef = (bhkSerializable*)&this->characterProxy;  // src: GUESS (low)
+        bhkSerializable* bodyRef = (bhkSerializable*)&self->proxy;  // src: GUESS (low)
         ahkpWorld* orient = (ahkpWorld*)bodyRef->GetWorld1();  // src: GUESS (low)
         ahkpWorld* prevChild = 0;  // src: GUESS (low)
         bhkSerializable* shape;  // src: GUESS (low)
@@ -788,16 +731,15 @@ void bhkCharProxyController::GetPositionImpl(char* outPos /* src: GUESS (high) *
 // sub_141098a80: virtual getter on ctx->+0x590, guarded callbacks on +0x430, forwards a2 to sub_140b65e30.
 __int64 bhkCharProxyController::SetTransformImpl(void* transform /* src: GUESS (medium) */) {
     SKD_FN(141098a80);
-    // `this` is the bhkCharacterController sub-object at +0x10 (retail: bhkCharProxyController's vtable for bhkCharacterController, slot 0x5); the object is `outer`
-    bhkCharProxyController* outer = reinterpret_cast<bhkCharProxyController*>(reinterpret_cast<char*>(this) - 0x10);
-    bhkCachingShapePhantom* ctrl = outer->cachingShapePhantom;  // src: GUESS (low) holder read from +0x590
+    const WholeObject<bhkCharProxyController, 0x10> self(this);  // called through the bhkCharacterController part at 10
+    bhkCachingShapePhantom* ctrl = self->cachingShapePhantom;  // src: GUESS (low) holder read from +0x590
     ahkpWorld* provider = ((bhkSerializable*)ctrl)->GetWorld2();  // src: GUESS (medium) virtual getter result
     if (provider) {
         bhkWorld* guard = provider->userData;  // src: GUESS (low) callback object
         if (guard)
             bhkWorld_LockForWrite((char*)guard);
     }
-    bhkCachingShapePhantom* ctx = outer->cachingShapePhantom;  // src: GUESS (high) re-read of the same field
+    bhkCachingShapePhantom* ctx = self->cachingShapePhantom;  // src: GUESS (high) re-read of the same field
     __int64 ret = hkpShapePhantom_SetTransform((char*)ctx->referencedObject, transform);  // src: GUESS (medium) return value of forwarded call
     if (provider) {
         bhkWorld* guardAfter = provider->userData;  // src: GUESS (low) callback object
@@ -813,9 +755,8 @@ __int64 bhkCharProxyController::SetTransformImpl(void* transform /* src: GUESS (
 // sub_141098b20: copy 16-byte value from this->[0x340] target (or default global) into *out
 void bhkCharProxyController::GetLinearVelocityImpl(void* outVelocity /* src: COMMONLIB (a_velocity, hkVector4& out) */) {
     SKD_FN(141098b20);
-    // `this` is the bhkCharacterController sub-object at +0x10 (retail: bhkCharProxyController's vtable for bhkCharacterController, slot 0x6); the object is `outer`
-    bhkCharProxyController* outer = reinterpret_cast<bhkCharProxyController*>(reinterpret_cast<char*>(this) - 0x10);
-    char* target = ((char*)outer->proxy.unk10);  // src: GUESS (medium)
+    const WholeObject<bhkCharProxyController, 0x10> self(this);  // called through the bhkCharacterController part at 10
+    char* target = ((char*)self->proxy.unk10);  // src: GUESS (medium)
     if (target) {
         _mm_storeu_ps((float*)outVelocity, _mm_loadu_ps((float*)hkpCharacterProxy_GetVelocityAddress(target)));
     } else {
@@ -826,15 +767,14 @@ void bhkCharProxyController::GetLinearVelocityImpl(void* outVelocity /* src: COM
 // sub_141098b80  name: bhkCharProxyController::GetCollisionFilterInfo  // src: COMMONLIB (vtable slot 0x8: virtual void GetCollisionFilterInfo(CFilter& a_collisionFilterInfo) const = 0)
 unsigned int* bhkCharProxyController::GetCollisionFilterInfo(unsigned int* outFilter /* src: GUESS (medium) */) {
     SKD_FN(141098b80);
-    // `this` is the bhkCharacterController sub-object at +0x10 (retail: bhkCharProxyController's vtable for bhkCharacterController, slot 0x8); the object is `outer`
-    bhkCharProxyController* outer = reinterpret_cast<bhkCharProxyController*>(reinterpret_cast<char*>(this) - 0x10);
-    unsigned long long characterProxy = ((unsigned long long)outer->proxy.unk10);  // src: GUESS (medium)
+    const WholeObject<bhkCharProxyController, 0x10> self(this);  // called through the bhkCharacterController part at 10
+    unsigned long long characterProxy = ((unsigned long long)self->proxy.unk10);  // src: GUESS (medium)
     Struct_141098b80_filterSource* proxyRecord;  // src: GUESS (low)
     Struct_141098b80_filterSource* filterSource;  // src: GUESS (low)
     Struct_141098b80_filterInfo* filterInfo;  // src: GUESS (low)
     unsigned long long filterData;  // src: GUESS (low)
     if (characterProxy && (proxyRecord = (Struct_141098b80_filterSource*)hkpCharacterProxy_getShapePhantom((char*)characterProxy)) != 0 && proxyRecord->filterInfo) {
-        unsigned long long proxyHandle = ((unsigned long long)outer->proxy.unk10);  // src: GUESS (low)
+        unsigned long long proxyHandle = ((unsigned long long)self->proxy.unk10);  // src: GUESS (low)
         if (proxyHandle == 0 || (filterSource = (Struct_141098b80_filterSource*)hkpCharacterProxy_getShapePhantom((char*)proxyHandle)) == 0)
             filterInfo = 0;
         else
@@ -855,14 +795,13 @@ unsigned int* bhkCharProxyController::GetCollisionFilterInfo(unsigned int* outFi
 // sub_141098c10: resolve a1->0x340 chain to target; if found, store a2 at +0x2c of sub_141047b20(target), then sub_141047ba0(target)
 void bhkCharProxyController::SetCollisionFilterImpl(unsigned int value /* src: GUESS (low) */) {
     SKD_FN(141098c10);
-    // `this` is the bhkCharacterController sub-object at +0x10 (retail: bhkCharProxyController's vtable for bhkCharacterController, slot 0x9); the object is `outer`
-    bhkCharProxyController* outer = reinterpret_cast<bhkCharProxyController*>(reinterpret_cast<char*>(this) - 0x10);
-    char* resolved = ((char*)outer->proxy.unk10);  // src: GUESS (medium)
+    const WholeObject<bhkCharProxyController, 0x10> self(this);  // called through the bhkCharacterController part at 10
+    char* resolved = ((char*)self->proxy.unk10);  // src: GUESS (medium)
     if (resolved) {
         hkpWorldObject* worldObj = (hkpWorldObject*)hkpCharacterProxy_getShapePhantom(resolved);  // src: GUESS (medium)
         if (worldObj) {
             if (worldObj->userData) {
-                char* chainNode = ((char*)outer->proxy.unk10);  // src: GUESS (medium)
+                char* chainNode = ((char*)self->proxy.unk10);  // src: GUESS (medium)
                 bhkWorldObject* target;  // src: GUESS (medium)
                 if (chainNode) {
                     hkpWorldObject* chainObj = (hkpWorldObject*)hkpCharacterProxy_getShapePhantom(chainNode);  // src: GUESS (medium)
@@ -886,18 +825,18 @@ void bhkCharProxyController::SetCollisionFilterImpl(unsigned int value /* src: G
 // sub_141098c90: updates speed-squared flag at +0x598, sets *(v3+0xe0), calls sub-object helpers, restores *(v3+0xe0)=10.
 char bhkCharProxyController::IntegrateStepImpl() {
     SKD_FN(141098c90);
-    bhkCharProxyController* self = (bhkCharProxyController*)((char*)this - 0x10);  // `this` is the bhkCharacterController part
+    const WholeObject<bhkCharProxyController, 0x10> self(this);  // called through the bhkCharacterController part at 10
     ((bhkCharacterController*)this)->SetLinearVelocityImpl(&self->outVelocity);
-    __m128 speedVec = _mm_loadu_ps((const float*)&this->stepInfo.unk00);  // src: GUESS (medium)
+    __m128 speedVec = _mm_loadu_ps((const float*)&self->outVelocity);  // src: GUESS (medium)
     __m128 squared = _mm_mul_ps(speedVec, speedVec);  // src: GUESS (medium)
     float speedSq = _mm_cvtss_f32(_mm_shuffle_ps(squared, squared, 0xAA)) +  // src: GUESS (medium)
                     (_mm_cvtss_f32(_mm_shuffle_ps(squared, squared, 0x55)) + _mm_cvtss_f32(squared));
-    ((Struct_141098c90_a0*)this)->isMovingFast = speedSq > 500.0f;
-    Struct_141098c90_charProxy* charProxy = (Struct_141098c90_charProxy*)(*(char**)&this->proxy.unk00);  // src: GUESS (low)
+    self->noStairFixup = speedSq > 500.0f;
+    Struct_141098c90_charProxy* charProxy = (Struct_141098c90_charProxy*)self->proxy.unk10;  // src: GUESS (low)
     int stateValue = 0xA;  // src: GUESS (low)
-    if (((((Struct_141098c90_a0*)this)->flags) >> 20) & 1) stateValue = 1;
+    if ((self->flags >> 20) & 1) stateValue = 1;
     charProxy->stateValue = stateValue;
-    bhkSerializable* ctrlSub = (bhkSerializable*)&this->characterProxy;  // src: GUESS (low)
+    bhkSerializable* ctrlSub = (bhkSerializable*)&self->proxy;  // src: GUESS (low)
     hkReferencedObject* ctrlSubPtr = ctrlSub->referencedObject;  // src: GUESS (low)
     char ret = 1;  // src: GUESS (medium)
     if (ctrlSubPtr) {
@@ -912,10 +851,10 @@ char bhkCharProxyController::IntegrateStepImpl() {
             }
         }
         {
-            Hold holdTmp((char*)&this->proxy.unk10);  // src: GUESS (low)
+            Hold holdTmp((char*)&self->proxy._pad_18[8]);  // src: GUESS (low)
             Struct_141098c90_subC* subC = (Struct_141098c90_subC*)ctrlSub->GetWorld1();  // src: GUESS (low)
-            hkpCharacterProxy_integrateWithCollectors(ctrlSubPtr, &this->forwardVec, &subC->collisionInput, holdTmp.buf, &this->proxy.unk10);
-            bhkCharacterController_ProcessContactEvents(&this->proxy.unk10);
+            hkpCharacterProxy_integrateWithCollectors(ctrlSubPtr, &self->stepInfo, &subC->collisionInput, holdTmp.buf, &self->proxy._pad_18[8]);
+            bhkCharacterController_ProcessContactEvents(&self->proxy._pad_18[8]);
         }
         if (nodeB) {
             bhkWorld* helperObj2 = nodeB->userData;  // src: GUESS (low)
@@ -933,10 +872,10 @@ char bhkCharProxyController::IntegrateStepImpl() {
 // sub_141098e20: vfunc(+0x10) fills a vec4, scales xyz by a global float, forwards to sub_1406c0470(this+0x10, vec).
 int bhkCharProxyController::PostIntegrateImpl() {
     SKD_FN(141098e20);
-    bhkCharacterController* self /* src: GUESS (high) */ = (bhkCharacterController*)this;
+    const WholeObject<bhkCharProxyController, 0x10> self(this);  // called through the bhkCharacterController part at 10
     Vec4U vec;  // src: GUESS (medium)
     // Virtual call fills the vector in place; the base subobject lives at +0x10.
-    self->GetPositionImpl(&vec.v, true);
+    ((bhkCharacterController*)this)->GetPositionImpl(&vec.v, true);
     float scaleFactor = kFloat_69p99125;  // src: GUESS (medium)
     float scaledY = _mm_cvtss_f32(_mm_shuffle_ps(vec.v, vec.v, 0x55)) * scaleFactor;  // src: GUESS (medium)
     float scaledZ = _mm_cvtss_f32(_mm_shuffle_ps(vec.v, vec.v, 0xAA)) * scaleFactor;  // src: GUESS (medium)
@@ -952,11 +891,11 @@ int bhkCharProxyController::PostIntegrateImpl() {
 // locals: src: GUESS (confidence: medium) (named from their use)
 void bhkCharProxyController::CheckSupportImpl() {
     SKD_FN(141098e90);
-    Struct_141098e90_a1* controller = (Struct_141098e90_a1*)this;
-    controller->flags &= ~0x400u;
-    ahkpCharacterProxy* unk340 = (ahkpCharacterProxy*)controller->proxy;
+    const WholeObject<bhkCharProxyController, 0x10> self(this);  // called through the bhkCharacterController part at 10
+    self->flags &= ~0x400u;
+    ahkpCharacterProxy* unk340 = (ahkpCharacterProxy*)self->proxy.unk10;
     if (unk340) {
-        ahkpWorld* proxyWorld = (ahkpWorld*)(char*)((bhkSerializable*)&controller->characterProxy)->GetWorld1();
+        ahkpWorld* proxyWorld = (ahkpWorld*)(char*)((bhkSerializable*)&self->proxy)->GetWorld1();
         ahkpWorld* copy = 0;
         bhkWorld* ownerWorld = (proxyWorld ? proxyWorld->userData : 0);
         if (ownerWorld) {
@@ -969,8 +908,8 @@ void bhkCharProxyController::CheckSupportImpl() {
             }
         }
         {
-            Holder h((char*)&controller->pointCollector);
-            hkpCharacterProxy_checkSupport(unk340, g_bhkCharProxyController_CheckSupportImpl_data, &controller->surfaceInfo, h.buf);
+            Holder h((char*)&self->proxy._pad_18[8]);
+            hkpCharacterProxy_checkSupport(unk340, g_bhkCharProxyController_CheckSupportImpl_data, &self->surfaceInfo, h.buf);
         }
         if (copy) {
             bhkWorld* userData = copy->userData;
@@ -985,9 +924,8 @@ void bhkCharProxyController::CheckSupportImpl() {
 char bhkCharProxyController::GetCurrentCollisionsImpl(char* out__p /* src: GUESS (low) */) {
     clib::BSScrapArray<void>* out = (clib::BSScrapArray<void>*)out__p;
     SKD_FN(141098fa0);
-    // `this` is the bhkCharacterController sub-object at +0x10 (retail: bhkCharProxyController's vtable for bhkCharacterController, slot 0x12); the object is `outer`
-    bhkCharProxyController* outer = reinterpret_cast<bhkCharProxyController*>(reinterpret_cast<char*>(this) - 0x10);
-    hkpCachingShapePhantom* obj = (hkpCachingShapePhantom*)*(char**)&outer->cachingShapePhantom->referencedObject;  // src: GUESS (low)
+    const WholeObject<bhkCharProxyController, 0x10> self(this);  // called through the bhkCharacterController part at 10
+    hkpCachingShapePhantom* obj = (hkpCachingShapePhantom*)*(char**)&self->cachingShapePhantom->referencedObject;  // src: GUESS (low)
     ((hkpPhantom*)obj)->ensureDeterministicOrder();
     int i = 0;  // src: GUESS (high)
     if (obj->collisionDetails.size > 0) {
@@ -1014,12 +952,11 @@ char bhkCharProxyController::GetCurrentCollisionsImpl(char* out__p /* src: GUESS
 // sub_141099080: walks a temp body-pair collector filled via vtable+0x90, returns first nonzero sub_1410687b0 test
 unsigned int bhkCharProxyController::CheckPenetrationImpl() {
     SKD_FN(141099080);
-    // `this` is the bhkCharacterController sub-object at +0x10 (retail: bhkCharProxyController's vtable for bhkCharacterController, slot 0xa); the object is `outer`
-    bhkCharProxyController* outer = reinterpret_cast<bhkCharProxyController*>(reinterpret_cast<char*>(this) - 0x10);
+    const WholeObject<bhkCharProxyController, 0x10> self(this);  // called through the bhkCharacterController part at 10
     bool hit = false;  // src: GUESS (high) (loop stops at the first true result)
     Struct_141099080_proxyRef* proxyRef = 0;  // src: GUESS (low) (object returned by sub_140b9ddf0)
     ahkpWorld* world = 0;  // src: GUESS (low) (object at proxyRef+0x10)
-    unsigned long long proxyHandle = ((unsigned long long)outer->proxy.unk10);  // src: GUESS (medium) (raw proxy field at +0x340)
+    unsigned long long proxyHandle = ((unsigned long long)self->proxy.unk10);  // src: GUESS (medium) (raw proxy field at +0x340)
     if (proxyHandle) {
         proxyRef = (Struct_141099080_proxyRef*)hkpCharacterProxy_getShapePhantom((char*)proxyHandle);
         if (proxyRef)
@@ -1087,10 +1024,8 @@ void bhkCharProxyController::contactPointRemovedCallback_141098140(hkpCharacterP
 // sub_141098710  name: bhkCharProxyController::GetBodyImpl  // src: COMMONLIB (vtable slot 0x10: virtual hkpWorldObject* GetBodyImpl() = 0)
 hkReferencedObject* bhkCharProxyController::GetBodyImpl() {
     SKD_FN(141098710);
-    bhkCharacterController* self /* src: GUESS (high) */ = (bhkCharacterController*)this;
-    // `this` is the bhkCharacterController subobject (secondary vtable, bhkCharProxyController + 0x10)
-    bhkCharProxyController* controller = (bhkCharProxyController*)((char*)self - 0x10);  // src: GUESS (high)
-    bhkCachingShapePhantom* bodyObj = controller->cachingShapePhantom;  // src: GUESS (low)
+    const WholeObject<bhkCharProxyController, 0x10> self(this);  // called through the bhkCharacterController part at 10
+    bhkCachingShapePhantom* bodyObj = self->cachingShapePhantom;  // src: GUESS (low)
     if (bodyObj)
         return (hkReferencedObject*)(*(unsigned long long*)&bodyObj->referencedObject);
     return nullptr;
@@ -1099,6 +1034,6 @@ hkReferencedObject* bhkCharProxyController::GetBodyImpl() {
 // sub_1410991e0  name: bhkCharProxyController::RotateImpl  // src: LE_MAP (by vtable slot, confidence: high: slot 0x13 of bhkCharacterController; the LE vtable of the class has the same number of slots and this function there; 1 of 1 other sourced functions in this slot have the name)
 void bhkCharProxyController::RotateImpl() {
     SKD_FN(1410991e0);
-    void*** a = (void***)this;
-    ((void (*)(void*))((const bhkCharacterController_vtbl*)(*a))->SetTransformImpl)(a);  // class: GUESS (confidence: medium) (read, not recorded)
+    const WholeObject<bhkCharProxyController, 0x10> self(this);  // called through the bhkCharacterController part at 10
+    ((void (*)(void*))((const bhkCharacterController_vtbl*)self->__vftable_bhkCharacterController_)->SetTransformImpl)(this);  // class: GUESS (confidence: medium) (read, not recorded)
 }

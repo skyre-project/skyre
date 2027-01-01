@@ -3,6 +3,7 @@
 #include "types/hkbBehaviorClient.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "second_base.h"
 // Opaque_141104fb0_key: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141104fb0_key;
 namespace {
@@ -61,27 +62,27 @@ void* hkbBehaviorClient::getCharacterStateById(void* key__p) {
 // sub_141105490: -0x10 adjustor thunk dispatching on type descriptor r8 to 10 handlers.
 void hkbBehaviorClient::receiveObjectCallback_141105490(void* object__p, void* klass) {
     SKD_FN(141105490);
-    char* self = (char*)this;
+    const WholeObject<hkbBehaviorClient, 0x10> self(this);  // called through the hkRemoteObjectClientSideListener part at 10
     Opaque_141105490_a2* object = (Opaque_141105490_a2*)object__p;
     if (klass == g_hkClass_4) {
-        hkbBehaviorClient_handleCharacterAddedInfo(self - 0x10, (char*)object);
+        hkbBehaviorClient_handleCharacterAddedInfo((char*)self, (char*)object);
     } else if (klass == g_hkClass_5) {
-        hkbBehaviorClient_handleCharacterCommand(self - 0x10, object);
+        hkbBehaviorClient_handleCharacterCommand(self, object);
     } else if (klass == g_hkClass_6) {
-        hkbBehaviorClient_processCharacterStepInfo(self - 0x10, object);
+        hkbBehaviorClient_processCharacterStepInfo(self, object);
     } else if (klass == g_hkClass_8) {
-        sub_141105bd0(self - 0x10, object);
+        sub_141105bd0(self, object);
     } else if (klass == g_hkClass_7) {
-        sub_141105da0(self - 0x10, object);
+        sub_141105da0(self, object);
     } else if (klass == g_hkClass_10) {
-        sub_141105fe0(self - 0x10, object);
+        sub_141105fe0(self, object);
     } else if (klass == g_hkClass_11) {
-        hkbBehaviorClient_processSimulationState(self - 0x10, object);
+        hkbBehaviorClient_processSimulationState(self, object);
     } else if (klass == g_hkClass_12) {
-        sub_141106a70(self - 0x10, (char*)object);
+        sub_141106a70((char*)self, (char*)object);
     } else if (klass == g_hkClass_13) {
-        hkbBehaviorClient_handleBehaviorGraphInternalStateInfo(self - 0x10, object);
+        hkbBehaviorClient_handleBehaviorGraphInternalStateInfo(self, object);
     } else if (klass == g_hkClass_9) {
-        hkbBehaviorClient_handleBehaviorEvents(self - 0x10, (char*)object);
+        hkbBehaviorClient_handleBehaviorEvents((char*)self, (char*)object);
     }
 }

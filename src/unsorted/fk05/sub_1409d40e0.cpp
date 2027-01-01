@@ -59,29 +59,29 @@ extern "C" bool sub_1409d40e0(StoryEventArguments* self, Arr* output /* src: GUE
     AutoMemContext tag(MC_VM_SYSTEM);
 
     BSTArray_T_SetSize(output, self->argumentCount);
-    SkyrimScript_ConvertHandleToVariant(&self->firstArgMemberId, self->unk20, (BSScript__Internal__VirtualMachine*)*(char**)&self->unk28, output->data);
+    SkyrimScript_ConvertHandleToVariant(&self->firstArgMemberId, self->eventInfo, (BSScript__Internal__VirtualMachine*)*(char**)&self->unk28, output->data);
 
     if (self->argumentCount > 1) {
-        SkyrimScript_ConvertHandleToVariant(&self->secondArgMemberId, self->unk20, (BSScript__Internal__VirtualMachine*)*(char**)&self->unk28, output->data + 2);
+        SkyrimScript_ConvertHandleToVariant(&self->secondArgMemberId, self->eventInfo, (BSScript__Internal__VirtualMachine*)*(char**)&self->unk28, output->data + 2);
     }
     if (self->argumentCount > 2) {
         unsigned long long* dst = output->data;
         void* ctx = *(void**)&self->unk28;
-        BGSLocation* s = BGSStoryEvent_QLocation(self->unk20, (char*)(uintptr_t)self->thirdArgMemberId);
+        BGSLocation* s = BGSStoryEvent_QLocation(self->eventInfo, (char*)(uintptr_t)self->thirdArgMemberId);
         Variant tmp((long long)s, ctx);
         BSScript_Variable_Assign(dst + 4, tmp.d);
     }
     if (self->argumentCount > 3) {
         unsigned long long* dst = output->data;
-        unsigned int v = BGSStoryEvent_QValue(self->unk20, (char*)(uintptr_t)self->fourthArgMemberId);
+        unsigned int v = BGSStoryEvent_QValue(self->eventInfo, (char*)(uintptr_t)self->fourthArgMemberId);
         Variant tmp(v);
         BSScript_Variable_Assign(dst + 6, tmp.d);
     }
     if (self->argumentCount > 4) {
-        SkyrimScript_ReturnNone(&self->unk18, self->unk20, *(void**)&self->unk28, output->data + 8);
+        SkyrimScript_ReturnNone(&self->unk18, self->eventInfo, *(void**)&self->unk28, output->data + 8);
     }
     if (self->argumentCount > 5) {
-        SkyrimScript_ReturnNone(((Struct_1409d40e0_self*)self)->unk19, self->unk20, *(void**)&self->unk28, output->data + 10);
+        SkyrimScript_ReturnNone(((Struct_1409d40e0_self*)self)->unk19, self->eventInfo, *(void**)&self->unk28, output->data + 10);
     }
     return true;
 }

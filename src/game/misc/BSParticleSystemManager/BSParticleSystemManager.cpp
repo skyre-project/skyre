@@ -443,17 +443,6 @@ struct RefGuard {
 // Opaque_140ff03c0_target: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140ff03c0_target;
 namespace {
-// Struct_140ff03c0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140ff03c0_self {
-    unsigned char _pad_0[0x118];
-    void* children;  // 118  src: GUESS (medium)
-    unsigned char _pad_120[0x2];
-    unsigned short childCount;  // 122  src: GUESS (medium)
-    unsigned char _pad_124[0x4];
-};
-static_assert(sizeof(Struct_140ff03c0_self) == 0x128, "Struct_140ff03c0_self layout");
-}
-namespace {
 struct LockGuard_140ff03c0 {
     LockGuard_140ff03c0() { ((void (*)(void* lock))BSReadWriteLock_LockForRead)(ParticleSystemManagerLock); }
     ~LockGuard_140ff03c0() { BSReadWriteLock_UnlockForRead(ParticleSystemManagerLock); }
@@ -1104,15 +1093,14 @@ void BSParticleSystemManager::RemoveMasterParticleSystem(unsigned index /* src: 
 // sub_140ff03c0: lock global, find pointer a2 in self->array[0x118] (count u16 @0x122), unlock; return index or -1.
 int BSParticleSystemManager::FindChildIndex(void* target__p) {
     SKD_FN(140ff03c0);
-    Struct_140ff03c0_self* self /* src: GUESS (medium) */ = (Struct_140ff03c0_self*)this;
     Opaque_140ff03c0_target* target /* src: GUESS (medium) */ = (Opaque_140ff03c0_target*)target__p;
     LockGuard_140ff03c0 guard;  // src: GUESS (high)  // RAII: releases the global RW lock on every return
     unsigned idx = 0;  // src: GUESS (high)
-    if (self->childCount) {
+    if (this->children.freeIdx) {
         // Linear scan; the u16 count at +0x122 bounds the search.
-        while (*(void**)((char*)self->children + 8 * idx) != target) {
+        while (*(void**)((char*)this->children.data + 8 * idx) != target) {
             idx = idx + 1;
-            if (idx >= self->childCount) {
+            if (idx >= this->children.freeIdx) {
                 idx = 0xFFFFFFFF;
                 break;
             }

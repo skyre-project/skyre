@@ -112,7 +112,7 @@ static_assert(offsetof(BSStream, backgroundLoadExitStatus) == 0x2DC, "BSStream l
 static_assert(offsetof(BSStream, load) == 0x2E0, "BSStream layout");
 static_assert(offsetof(BSStream, link) == 0x2E4, "BSStream layout");
 static_assert(offsetof(BSStream, postLink) == 0x2E8, "BSStream layout");
-static_assert(offsetof(BSStream, unk2F0) == 0x2F0, "BSStream layout");
+static_assert(offsetof(BSStream, loadThread) == 0x2F0, "BSStream layout");
 static_assert(offsetof(BSStream, backgroundLoadProcedure) == 0x2F8, "BSStream layout");
 static_assert(offsetof(BSStream, unk300) == 0x300, "BSStream layout");
 static_assert(offsetof(BSStream, unk304) == 0x304, "BSStream layout");

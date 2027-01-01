@@ -4,6 +4,7 @@
 // Havok rewrites a MOPP tree to drop shape keys (hkpMoppUtility); not seen in normal play.
 #include <stddef.h>
 #include "types/hkpRemoveTerminalsMoppModifier.h"
+#include "second_base.h"
 
 namespace {
 // ShapeKeyList: hkArray<hkpShapeKey>; src: SHAPE
@@ -11,15 +12,6 @@ struct ShapeKeyList {
     const unsigned int* keys;           // 00
     int count;                          // 08
 };
-// ModifierPart: hkpRemoveTerminalsMoppModifier seen from its hkpMoppModifier base (at 0x10 of the object), the `this`
-// of this virtual; src: SHAPE
-struct ModifierPart {
-    const void* vtable;  // 00
-    unsigned char _pad_08[0x10];
-    const ShapeKeyList* shapesToRemove;  // 18
-};
-static_assert(offsetof(hkpRemoveTerminalsMoppModifier, tempShapesToRemove) == 0x10 + offsetof(ModifierPart, shapesToRemove),
-              "ModifierPart layout");
 
 // HavokBool: hkBool, returned through a hidden result pointer; src: SHAPE
 struct HavokBool {
@@ -29,9 +21,10 @@ struct HavokBool {
 
 struct hkpShapeKeyPath;
 
-extern "C" HavokBool* sub_140b40f30(const ModifierPart* self, HavokBool* result, unsigned int shapeKey, const hkpShapeKeyPath* path) {
+extern "C" HavokBool* sub_140b40f30(void* basePart, HavokBool* result, unsigned int shapeKey, const hkpShapeKeyPath* path) {
+    const WholeObject<hkpRemoveTerminalsMoppModifier, 0x10> self(basePart);  // called through the hkpMoppModifier part at 10
     (void)path;
-    const ShapeKeyList* list = self->shapesToRemove;
+    const ShapeKeyList* list = (const ShapeKeyList*)self->tempShapesToRemove;
     int found = -1;
     for (int i = 0; i < list->count; ++i) {
         if (list->keys[i] == shapeKey) {

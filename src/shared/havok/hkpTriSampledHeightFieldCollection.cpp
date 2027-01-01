@@ -3,6 +3,7 @@
 #include "types/hkpTriSampledHeightFieldCollection.h"
 #include <stdint.h>
 #include "types/hkpSampledHeightFieldShape.h"
+#include "second_base.h"
 
 namespace {
 // Struct_140b4a4d0_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -26,11 +27,11 @@ hkpSampledHeightFieldShape* hkpTriSampledHeightFieldCollection::GetHeightfield()
 // sub_140b4a4d0: advances packed (x, y, parity) grid-triangle index within bounds at *(this+0x10)
 uint32_t hkpTriSampledHeightFieldCollection::getNextKey_140b4a4d0(uint32_t key /* src: GUESS (medium) */) {
     SKD_FN(140b4a4d0);
-    hkpTriSampledHeightFieldCollection* collection = this;
+    const WholeObject<hkpTriSampledHeightFieldCollection, 0x20> self(this);  // called through the hkpShapeContainer part at 20
     if ((key & 1) == 0)
         return key | 1;
 
-    Struct_140b4a4d0_p* p = (Struct_140b4a4d0_p*)collection->userData;
+    Struct_140b4a4d0_p* p = (Struct_140b4a4d0_p*)(uint64_t)self->heightfield;
     uint32_t y = key >> 16;
     uint32_t x = ((key >> 1) & 0x7FFF) + 1;
 

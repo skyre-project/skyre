@@ -27,17 +27,6 @@
 #include "scatter_body.h"  // SCATTER_BODY: the BSTScatterTableBody (+8) of a BSTScatterTable member
 
 namespace {
-// Struct_1404dbad0_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1404dbad0_self_2 {
-    unsigned char _pad_0[0x5C];
-    unsigned int bucketCount;  // 5C  src: GUESS (medium)
-    unsigned char _pad_60[0x18];
-    void* buckets;  // 78  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404dbad0_self_2) == 0x80, "Struct_1404dbad0_self_2 layout");
-}
-
-namespace {
 // Struct_1404d7130_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404d7130_p {
     unsigned char _pad_0[0x14];
@@ -156,6 +145,7 @@ struct Ref {
 }
 #include "types/_nested.h"
 #include "global_names.h"  // global names
+#include "second_base.h"
 extern "C" char* PathingCell_GetInteriorCell(char* s);  // 1404e02b0
 extern "C" TESForm* PathingCell_GetWorldSpace(PathingCell* self);  // 1404e0270
 extern "C" long long NavMeshInfoMap_FindNavMeshInfoForCell(NavMeshInfoMap* a, TESObjectCELL* b);  // 1404c6ac0
@@ -510,7 +500,6 @@ bool Pathing::FindClosestPointOnNavmesh(void* aspCell /* name src: FO4_PDB */, v
 // sub_1404da620: returns true if both pointers agree under sub_1404e0270/02b0 and a6^2 >= squared distance(a2,a4)
 bool Pathing::IsCloseTo(float* loc1 /* src: GUESS (high) COMMONLIB a_loc1 */, char** cell1 /* src: GUESS (high) COMMONLIB a_cell1 */, float* loc2 /* src: GUESS (high) COMMONLIB a_loc2 */, char** cell2 /* src: GUESS (high) COMMONLIB a_cell2 */, float tolerance /* src: GUESS (high) COMMONLIB a_tolerance */) {
     SKD_FN(1404da620);
-    BSPathingCellManager* self /* src: GUESS (low) unused by body */ = (BSPathingCellManager*)this;
     PathingCell* cellA = (PathingCell*)*cell1;  // src: GUESS (medium) pointee of cell1
     if (!cellA)
         return false;
@@ -609,7 +598,7 @@ float Pathing::GetWaterHeight(void* location /* src: GUESS (medium) */) {
 // sub_1404dad80  name: Pathing::GetPathingCell  // src: COMMONLIB (vtable slot 0x1: virtual bool GetPathingCell(const NiPoint3& a_location, const BSTSmartPointer<BSPathingCell>& a_hintCell, BSTSmartPointer<BSPathingCell>& a_cellOut) = 0)
 unsigned int Pathing::GetPathingCell(float* location /* src: GUESS (high) */, long long* recordHandle /* src: GUESS (medium) */, long long* cellOut /* src: GUESS (medium) */) {
     SKD_FN(1404dad80);
-    BSPathingCellManager* self /* src: GUESS (low) */ = (BSPathingCellManager*)this;
+    const WholeObject<Pathing, 0x18> self(this);  // called through the BSPathingCellManager part at 18
     AutoMemContext tag(MC_NM_SYSTEM);
     char found = 0;  // src: GUESS (medium)
     Struct_1404dad80_record* record = (Struct_1404dad80_record*)*recordHandle;  // src: GUESS (high)
@@ -620,7 +609,7 @@ unsigned int Pathing::GetPathingCell(float* location /* src: GUESS (high) */, lo
             pair[1] = TESWorldSpace_GetKeyForWorldCoord(location);
         else
             pair[1] = record->cellKey;
-        found = Pathing_GetPathingCell_db240((long long)self - 0x18, pair, cellOut);
+        found = Pathing_GetPathingCell_db240((long long)self, pair, cellOut);
     }
     return (unsigned int)(unsigned char)(found);
 }
@@ -630,9 +619,9 @@ unsigned int Pathing::GetPathingCell(float* location /* src: GUESS (high) */, lo
 // sub_1404dbad0: processes cell/reference event and updates internal array and scatter table under spinlock
 BSEventNotifyControl Pathing::ProcessEvent(void* evt__p) {
     SKD_FN(1404dbad0);
-    Pathing* self /* src: GUESS (low) */ = this;
+    const WholeObject<Pathing, 0x20> self(this);  // called through the BSTSingletonExplicit<BSPathingCellManager> part at 20
     EventArg* evt /* src: GUESS (medium) */ = (EventArg*)evt__p;
-    SpinLockGuard guard(reinterpret_cast<volatile unsigned long*>((char*)&(*(unsigned char(*)[16])(&self->parametersMaxWeight))));
+    SpinLockGuard guard((volatile unsigned long*)&self->cellCacheLock);
 
     Struct_1404dbad0_ref* ref = evt->ref;
     if ((ref->formFlags & 0x2000) == 0) {
@@ -660,13 +649,13 @@ BSEventNotifyControl Pathing::ProcessEvent(void* evt__p) {
             if (code == 1) {
                 SmartPtr sp;
                 unsigned int foundIdx = 0xFFFFFFFF;
-                unsigned int count = *(unsigned int*)&self->loadedCells.allocPad;
+                unsigned int count = self->recentCells.size;
                 unsigned int idx = 0;
                 if (count) {
                     do {
                         if (foundIdx != 0xFFFFFFFF)
                             break;
-                        ArrayElem* base = (ArrayElem*)(*(void**)&self->loadedCells.free);
+                        ArrayElem* base = (ArrayElem*)self->recentCells.data;
                         RefObj* obj = base[idx].obj;
                         bool match = (obj->k0 == cellKeyLow && obj->k1 == cellKeyHigh);
                         foundIdx = idx;
@@ -677,26 +666,26 @@ BSEventNotifyControl Pathing::ProcessEvent(void* evt__p) {
                 }
 
                 if (foundIdx != 0xFFFFFFFF) {
-                    ArrayElem* base = (ArrayElem*)(*(void**)&self->loadedCells.free);
+                    ArrayElem* base = (ArrayElem*)self->recentCells.data;
                     RefObj* elemObj = base[foundIdx].obj;
                     if (elemObj) {
                         _InterlockedIncrement(&elemObj->refCount);
                         sp.p = elemObj;
                     }
-                    unsigned int curCount = *(unsigned int*)&self->loadedCells.allocPad;
+                    unsigned int curCount = self->recentCells.size;
                     unsigned int rem = curCount - foundIdx - 1;
                     unsigned int moveCount = 1;
                     if (rem < 1)
                         moveCount = rem;
-                    RefObj* oldObj = ((ArrayElem*)(*(void**)&self->loadedCells.free))[foundIdx].obj;
+                    RefObj* oldObj = ((ArrayElem*)self->recentCells.data)[foundIdx].obj;
                     if (oldObj) {
                         if (_InterlockedExchangeAdd(&oldObj->refCount, -1) == 1) {
                             ((PolymorphicObject*)oldObj)->DeletingDtor(1);
                         }
                     }
-                    int total = *(unsigned int*)&self->loadedCells.allocPad;
-                    BSTArrayBase_MoveItems(&*(unsigned int*)&self->loadedCells.allocPad, (char*)(*(void**)&self->loadedCells.free), foundIdx, total - moveCount, moveCount, 0x10);
-                    *(unsigned int*)&self->loadedCells.allocPad -= 1;
+                    int total = self->recentCells.size;
+                    BSTArrayBase_MoveItems(&self->recentCells.size, (char*)self->recentCells.data, foundIdx, total - moveCount, moveCount, 0x10);
+                    self->recentCells.size -= 1;
                 } else {
                     void* dummySlot;
                     RefObj* created = static_cast<RefObj*>(MemoryManager_Allocate_0b9f0(0x18));
@@ -710,18 +699,18 @@ BSEventNotifyControl Pathing::ProcessEvent(void* evt__p) {
                         _InterlockedIncrement(&created->refCount);
                         sp.p = created;
                     }
-                    BSTScatterTable_Insert_de2e0(&(*(unsigned char(*)[4])(&self->nullPlayIdleResult)), &cellInfo, &sp.p, &dummySlot);
+                    BSTScatterTable_Insert_de2e0(&self->loadedCells.pad08, &cellInfo, &sp.p, &dummySlot);
                     return BSEventNotifyControl::kContinue;
                 }
 
                 void* dummySlot;
-                BSTScatterTable_Insert_de2e0(&(*(unsigned char(*)[4])(&self->nullPlayIdleResult)), &cellInfo, &sp.p, &dummySlot);
+                BSTScatterTable_Insert_de2e0(&self->loadedCells.pad08, &cellInfo, &sp.p, &dummySlot);
             } else {
                 unsigned int hash;
                 BSCRC32_CRC_8Bytes(&hash, cellInfo);
-                TableEntry* entries = (TableEntry*)(((Struct_1404dbad0_self_2*)self)->buckets);
+                TableEntry* entries = (TableEntry*)self->loadedCells.entries;
                 if (entries) {
-                    unsigned int mask = (((Struct_1404dbad0_self_2*)self)->bucketCount) - 1;
+                    unsigned int mask = self->loadedCells.capacity - 1;
                     TableEntry* entry = &entries[hash & mask];
                     if (entry->next) {
                         TableEntry* prev = nullptr;
@@ -731,11 +720,11 @@ BSEventNotifyControl Pathing::ProcessEvent(void* evt__p) {
                                *(reinterpret_cast<unsigned int*>(&entry->key) + 1) != target1) {
                             prev = entry;
                             entry = entry->next;
-                            if (entry == (TableEntry*)(*(void**)&self->cellCacheLock.owningThread))
+                            if (entry == (TableEntry*)self->loadedCells.sentinel)
                                 return BSEventNotifyControl::kContinue;
                         }
                         TableEntry* nextEntry = entry->next;
-                        TableEntry* sentinel = (TableEntry*)(*(void**)&self->cellCacheLock.owningThread);
+                        TableEntry* sentinel = (TableEntry*)self->loadedCells.sentinel;
                         if (nextEntry == sentinel) {
                             if (prev)
                                 prev->next = sentinel;
@@ -762,7 +751,7 @@ BSEventNotifyControl Pathing::ProcessEvent(void* evt__p) {
                             }
                             nextEntry->next = nullptr;
                         }
-                        ++(*(unsigned int*)&self->emptySolution);
+                        ++self->loadedCells.free;
                     }
                 }
             }

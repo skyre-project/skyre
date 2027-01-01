@@ -25,15 +25,6 @@ extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" char DAT_1417fffb8[];
 // sub_140449ed0: returns true if the 0x38-byte blocks at +0x18 differ or the qword keys at +0x10 differ.
 namespace {
-// Struct_140449ed0_lhs: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140449ed0_lhs {
-    unsigned char _pad_0[0x10];
-    long long event;                    // 10  // src: FO4_PDB (confidence: medium) (BGSAttackData::Event)
-    unsigned char data[0x8];            // 18  src: SHAPE (embedded object: address only)  // src: FO4_PDB (confidence: medium) (BGSAttackData::Data)
-};
-static_assert(sizeof(Struct_140449ed0_lhs) == 0x20, "Struct_140449ed0_lhs layout");
-}
-namespace {
 // Struct_140449ed0_rhs: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140449ed0_rhs {
     unsigned char _pad_0[0x10];
@@ -114,11 +105,10 @@ BGSAttackData* BGSAttackData::DeletingDtor(unsigned int flag /* src: GUESS (high
 // sub_140449ed0: returns true if the 0x38-byte blocks at +0x18 differ or the qword keys at +0x10 differ.
 bool BGSAttackData::Compare(void* rhs__p) {
     SKD_FN(140449ed0);
-    Struct_140449ed0_lhs* lhs /* src: GUESS (medium) */ = (Struct_140449ed0_lhs*)this;
     Struct_140449ed0_rhs* rhs /* src: GUESS (medium) */ = (Struct_140449ed0_rhs*)rhs__p;
-    if (lhs->event != rhs->event)
+    if ((long long)this->event.data != rhs->event)
         return true;
-    return crt_memcmp(&lhs->data, &rhs->data, 0x38) != 0;
+    return crt_memcmp(&this->data, &rhs->data, 0x38) != 0;
 }
 
 // sub_140449f20  name: BGSAttackData::GetAttackClipData  // src: FO4_PDB (?GetAttackClipData@BGSAttackData@@SA_NPEBDAEBVBSFixedString@@AEAMAEAVNiPoint3@@3@Z, matched within its source file (tools: small pool), confidence: medium: score 13.1, gap 9.1)

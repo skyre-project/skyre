@@ -10,6 +10,7 @@
 #include <intrin.h>
 #include <math.h>
 #include "global_names.h"  // global names
+#include "second_base.h"
 
 namespace {
 // Struct_1407aae50_Identity_outDelta: the fields this code uses; src: SHAPE (5 accesses, class not known)
@@ -22,15 +23,6 @@ struct Struct_1407aae50_Identity_outDelta {
     unsigned int rotationZZ;                 // 2C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407aae50_Identity_outDelta) == 0x30, "Struct_1407aae50_Identity_outDelta layout");
-}
-
-namespace {
-// Struct_1407aae50_state_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407aae50_state_2 {
-    unsigned char _pad_0[0x18];
-    unsigned int actorHandle;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407aae50_state_2) == 0x1C, "Struct_1407aae50_state_2 layout");
 }
 
 namespace {
@@ -87,13 +79,13 @@ inline void Identity(Struct_1407aae50_Identity_outDelta* outDelta /* src: GUESS 
 // sub_1406aded0, else 0).
 void MovementTweenerAgentAnimationDriven::Update(char* ctx /* src: GUESS (low) */, Struct_1407aae50* outDelta /* src: GUESS (medium) */) {
     SKD_FN(1407aae50);
-    MovementTweenerAgentAnimationDriven* state /* src: GUESS (medium) */ = this;
+    const WholeObject<MovementTweenerAgentAnimationDriven, 0x18> self(this);  // called through the IMovementTweenerAgent part at 18
     outDelta->unk00 = NiPoint3_ZERO[0];
     outDelta->y = NiPoint3_ZERO[1];
     outDelta->z = NiPoint3_ZERO[2];
     Identity((Struct_1407aae50_Identity_outDelta*)outDelta);
     char* actor = 0;  // src: GUESS (medium)
-    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&((Struct_1407aae50_state_2*)state)->actorHandle, &actor);
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&self->refHandle, &actor);
     if (actor) {
         float vec[3];  // src: GUESS (medium)
         vec[0] = NiPoint3_ZERO[0];
@@ -134,14 +126,14 @@ void MovementTweenerAgentAnimationDriven::Update(char* ctx /* src: GUESS (low) *
                 NiMatrix3_FromEulerAnglesZXY(&outDelta->unk0C, vec[2], vec[0], vec[1]);
             }
         }
-        if ((int)state->_refCount == 1 && !hasDelta) {
+        if ((int)(uint32_t)self->isTweening == 1 && !hasDelta) {
             Actor* next = 0;  // src: GUESS (low) [retyped next -> Actor: GUESS (confidence: medium), read off the code]
-            BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&((Struct_1407aae50_state_2*)state)->actorHandle, (char**)&next);
+            BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&self->refHandle, (char**)&next);
             if (next) {
                 Actor_FreezeGraphLocomotionChannel((char*)next, 0);
-                state->_refCount = 2;
+                self->isTweening = 2;
             } else {
-                state->_refCount = 0;
+                self->isTweening = 0;
             }
             if (next) ReleaseObj((char*)next);
         }

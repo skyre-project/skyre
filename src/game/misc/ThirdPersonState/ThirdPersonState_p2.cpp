@@ -317,7 +317,7 @@ ThirdPersonState* ThirdPersonState::Construct(PlayerCamera* camera /* src: GUESS
     this->id = stateId;
     this->inputEventHandlingEnabled = 1;
     (*(void**)this) = vtbl_1418ecc08;
-    ((Struct_1408fd210_self*)this)->__vftable_PlayerInputHandler_ = vtbl_1418ecc90;
+    this->__vftable_PlayerInputHandler_ = vtbl_1418ecc90;
     this->thirdPersonCameraObj = 0;
     this->thirdPersonFOVControl = 0;
 

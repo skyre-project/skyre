@@ -70,14 +70,6 @@ BSPlayerDistanceCheckController* BSPlayerDistanceCheckController::Construct() {
     return this;
 }
 
-namespace {
-// Struct_140738120_this_a: the arrays this code reads in it (one element each, the length is not known); src: SHAPE (used as BSPlayerDistanceCheckController by the code it comes from or goes to, field names from there)
-struct Struct_140738120_this_a {
-    unsigned char _pad_0[0x48];
-    float firstDistanceThreshold[1];  // 48
-};
-}
-
 // sub_140738120  name: BSPlayerDistanceCheckController::Update  // src: FNV_XBOX_PDB (vtable slot 0x27 of BSPlayerDistanceCheckController, by order between named slots)
 // Per-frame distance/threshold update: walks a list via vfunc[0x10], computes distance to a target, and invokes the callback at a1+0x58.
 void BSPlayerDistanceCheckController::Update(void* /*data*/) {
@@ -118,7 +110,7 @@ void BSPlayerDistanceCheckController::Update(void* /*data*/) {
                 float threshold = this->checkDistance;  // src: GUESS (medium)
                 long long keyIdx = index;  // src: GUESS (low)
                 if (index > 1) keyIdx = 1;
-                float key = ((Struct_140738120_this_a*)this)->firstDistanceThreshold[keyIdx];  // src: GUESS (medium)
+                float key = (&this->firstDistanceThreshold)[keyIdx];  // src: GUESS (medium)
                 int dir = 0;  // src: GUESS (low)
                 bool shouldCall = false;  // src: GUESS (medium)
                 if (threshold <= key) {

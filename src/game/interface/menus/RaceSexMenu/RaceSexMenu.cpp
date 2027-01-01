@@ -58,6 +58,7 @@
 #include "types/NiRefObject.h"
 #include "types/Struct_1403c86b0.h"
 #include "array_element.h"
+#include "second_base.h"
 
 namespace {
 // Struct_140968010_msgData: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -891,17 +892,6 @@ struct Struct_14096b480_a2 {
     float heldSeconds;                        // 2C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14096b480_a2) == 0x30, "Struct_14096b480_a2 layout");
-}
-namespace {
-// Struct_14096b480_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14096b480_a1 {
-    unsigned char _pad_0[0x164];
-    float screenWidth;  // 164  src: GUESS (low)
-    unsigned char _pad_168[0xD];
-    bool isRotating;  // 175  src: GUESS (low)
-    unsigned char _pad_176[0x2];
-};
-static_assert(sizeof(Struct_14096b480_a1) == 0x178, "Struct_14096b480_a1 layout");
 }
 extern "C" const float DAT_141b5be10;
 extern "C" void BSAnimationGraphManager_ForEachAnimationGraph_723f0(void* a, void* b);  // 1409723f0
@@ -1856,8 +1846,6 @@ void RaceSexMenu::Accept(FxDelegateHandler__CallbackProcessor* processor__p) {
 // sub_14096b0d0: vtable probe of a2 vs. global+0x2d8; else field checks on a2[2..3] and a call to sub_140cf9840.
 char RaceSexMenu::IsTargetValid(int* obj /* src: GUESS (medium) */) {
     SKD_FN(14096b0d0);
-    void* context /* src: GUESS (low) */ = this;
-    (void)context;
     UserEvents* globals = g_pUserEvents;  // src: GUESS (low)
     s64* candidate = (s64*)((InputEvent*)obj)->QUserEvent();  // src: GUESS (low)
     if (*candidate == (long long)globals->rotate.data)
@@ -1881,7 +1869,7 @@ char RaceSexMenu::IsTargetValid(int* obj /* src: GUESS (medium) */) {
 // sub_140723510; self+0x172 tracks "was moving". Always returns 1.
 char RaceSexMenu::ProcessThumbstick(ButtonEvent* event) {
     SKD_FN(14096b140);
-    RaceSexMenu* self /* src: GUESS (medium) */ = this;
+    const WholeObject<RaceSexMenu, 0x30> self(this);  // called through the MenuEventHandler part at 30
     float lookAt[3];  // [rsp+0x30] // src: GUESS (medium)
     float target[3];  // [rsp+0x20] // src: GUESS (medium)
     float rotY[9];  // [rsp+0x40] // src: GUESS (medium)
@@ -1942,15 +1930,15 @@ char RaceSexMenu::ProcessThumbstick(ButtonEvent* event) {
         target[1] = lookAt[1] + offY;
         target[2] = lookAt[2] + offZ;
         AIProcess_SetHeadtrackTarget(*(void**)&((PlayerCharacter*)(*(void**)&g_pPlayer))->currentProcess, g_pPlayer, target);
-        ((char*)&self->unk170.data)[2] = 1;
+        self->unk1A2 = 1;
         stickX = event->value;
     }
     if (stickX != 0.0f || event->heldDownSecs != 0.0f) {
-        if (((char*)&self->unk170.data)[2])
+        if (self->unk1A2)
             return 1;
     } else {
-        if (((char*)&self->unk170.data)[2]) {
-            ((char*)&self->unk170.data)[2] = 0;
+        if (self->unk1A2) {
+            self->unk1A2 = 0;
             return 1;
         }
     }
@@ -2330,17 +2318,17 @@ long long RaceSexMenu::ChangeHeadPreset_14096ae30(char flag /* src: GUESS (mediu
 // Updates flag at a1+0x175 based on input floats at a2+0x28 and a2+0x2C and a time ratio check.
 bool RaceSexMenu::ProcessButton_14096b480(void* buttonEvent__p) {
     SKD_FN(14096b480);
-    Struct_14096b480_a1* menu /* src: GUESS (medium) */ = (Struct_14096b480_a1*)this;
+    const WholeObject<RaceSexMenu, 0x30> self(this);  // called through the MenuEventHandler part at 30
     const Struct_14096b480_a2* buttonEvent /* src: GUESS (medium) */ = (const Struct_14096b480_a2*)buttonEvent__p;
     float x = buttonEvent->buttonValue;
     if (x != 0.0f && buttonEvent->heldSeconds == 0.0f) {
-        if (*(const float*)&((Struct_14096b480_DAT_143210e38*)(*(char**)&g_pMenuCursor))->cursorX / *(const float*)&menu->screenWidth > kFloat_0p45) {
-            menu->isRotating = true;
+        if (*(const float*)&((Struct_14096b480_DAT_143210e38*)(*(char**)&g_pMenuCursor))->cursorX / *(const float*)&self->unk194 > kFloat_0p45) {
+            *(bool*)&self->unk1A5 = true;
             return false;
         }
     }
     if (x == 0.0f && buttonEvent->heldSeconds >= 0.0f) {
-        menu->isRotating = false;
+        *(bool*)&self->unk1A5 = false;
     }
     return false;
 }

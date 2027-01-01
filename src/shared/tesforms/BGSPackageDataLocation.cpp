@@ -7,6 +7,7 @@
 #include <windows.h>
 #include "types/PackageLocation.h"
 #include "types/TESFile.h"
+#include "second_base.h"
 
 // Opaque_14044df70_arg2: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14044df70_arg2;
@@ -25,17 +26,7 @@ extern "C" void BGSPackageDataPointerTemplate_dtor_50690(BGSPackageDataLocation*
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
 namespace {
-// Struct_14044e080_a0: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14044e080_a0 {
-    unsigned char _pad_0[0x10];
-    char* nameAndFlags;  // 10  // src: FO4_PDB (confidence: medium) (BGSNamedPackageData<IPackageDataAIWorldLocationHandle>::NameAndFlags)
-};
 
-// Struct_14044dfd0_a0: the fields this code uses; src: SHAPE (4 accesses, class not known)
-struct Struct_14044dfd0_a0 {
-    unsigned char _pad_0[0x10];
-    char* nameAndFlags;  // 10  // src: FO4_PDB (confidence: high) (BGSNamedPackageData<IPackageDataAIWorldLocationHandle>::NameAndFlags)
-};
 }
 
 // sub_14044df30  name: BGSPackageDataLocation::AllocateLocation  // src: FO4_PDB (BGSPackageDataLocation::AllocateLocation, Diaphora best match (Same cleaned assembly, ratio 1.000), agrees with candidate rank 1)
@@ -67,12 +58,13 @@ int BGSPackageDataLocation::RemapInterruptData(Opaque_14044dfd0_ctx* ctx /* src:
     int value = (unsigned char)BSPointerHandleManagerInterface_GetSmartPointer(ahRef, (char**)&outObj);  // src: GUESS (low) (success flag from handle resolve)
     TESObjectREFR* obj = outObj;  // src: GUESS (medium) (refcounted object resolved from handle)
     if (obj) {
-        value = PackageLocation_GetLocType(((Struct_14044dfd0_a0*)this)->nameAndFlags);  // src: GUESS (low) (kind query on ((char*)this)'s owner)
+        const WholeObject<BGSPackageDataLocation, 0x8> self(this);  // called through the IPackageData part at 08
+        value = PackageLocation_GetLocType((char*)self->packageLocation);  // src: GUESS (low) (kind query on ((char*)this)'s owner)
         if (value == 0xA) {
-            value = PackageLocation_GetLocInterruptData(((Struct_14044dfd0_a0*)this)->nameAndFlags);  // src: GUESS (low) (secondary query, compared to expectedKind)
+            value = PackageLocation_GetLocInterruptData((char*)self->packageLocation);  // src: GUESS (low) (secondary query, compared to expectedKind)
             if (value == aeLocationData) {
-                PackageLocation_SetLocType(((Struct_14044dfd0_a0*)this)->nameAndFlags, 0);
-                PackageLocation_SetLocReference(((Struct_14044dfd0_a0*)this)->nameAndFlags, (char*)obj);  // PackageLocation::SetLocReference
+                PackageLocation_SetLocType((char*)self->packageLocation, 0);
+                PackageLocation_SetLocReference((char*)self->packageLocation, (char*)obj);  // PackageLocation::SetLocReference
             }
         }
     }
@@ -90,8 +82,9 @@ int BGSPackageDataLocation::RemapInterruptData(Opaque_14044dfd0_ctx* ctx /* src:
 // sub_14044e080: returns (sub_1404a3480(this->field_10) == 2)
 bool BGSPackageDataLocation::QIsCurrLoc() {
     SKD_FN(14044e080);
+    const WholeObject<BGSPackageDataLocation, 0x8> self(this);  // called through the IPackageData part at 08
     // field at +0x10 is passed to sub_1404a3480; the result is compared against 2
-    return PackageLocation_GetLocType(((Struct_14044e080_a0*)this)->nameAndFlags) == 2;
+    return PackageLocation_GetLocType((char*)self->packageLocation) == 2;
 }
 
 // sub_14044e0d0  name: BGSPackageDataLocation::InternalLoad  // src: FO4_PDB (BGSPackageDataLocation::InternalLoad, vtable sim 0.90)

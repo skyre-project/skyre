@@ -24,6 +24,7 @@
 #include <new>
 #include "skd_ints.h"
 #include "global_names.h"  // global names
+#include "second_base.h"
 
 namespace {
 // Struct_p_a0_3: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -106,15 +107,6 @@ struct Struct_1414b5fc0_a3 {
     unsigned long long properties;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414b5fc0_a3) == 0x30, "Struct_1414b5fc0_a3 layout");
-}
-
-namespace {
-// Struct_1414b5fc0_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1414b5fc0_a1 {
-    unsigned char _pad_0[0x70];
-    char* errorLogger;  // 70  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1414b5fc0_a1) == 0x78, "Struct_1414b5fc0_a1 layout");
 }
 
 namespace {
@@ -930,14 +922,15 @@ void BSScript__Internal__VirtualMachine::MoveObjectBinding(unsigned long long* t
     SKD_FN(1414b5160);
     if (!*tagged) return;
     AutoMemContext tag(MC_VM_BINDING);
-    unsigned* lock = (unsigned*)&this->frozenStacks;  // src: GUESS (medium)
+    const WholeObject<BSScript__Internal__VirtualMachine, 0x10> self(this);  // called through the BSScript::IVMObjectBindInterface part at 10
+    unsigned* lock = (unsigned int*)&self->attachedScriptsLock;  // src: GUESS (medium)
     BSRecursiveLock_Lock(lock, 0);
 
     SmallVec listA;  // src: GUESS (medium)
     *(unsigned long long*)&listA = 0;
     unsigned long long keyA = BSScript_Object_GetHandle(*tagged);  // src: GUESS (medium)
     char flagA;  // src: GUESS (low)
-    if (((unsigned char (*)(char* m, unsigned long long* k, void* o))BSTHashMap_GetAt_ca280)((char*)&this->frozenStacksCount, &keyA, &listA)) {
+    if (((unsigned char (*)(char* m, unsigned long long* k, void* o))BSTHashMap_GetAt_ca280)((char*)&self->attachedScripts, &keyA, &listA)) {
         bool found = false;  // src: GUESS (medium)
         unsigned i = 0;  // src: GUESS (medium)
         unsigned n = listA.n;  // src: GUESS (medium)
@@ -949,11 +942,11 @@ void BSScript__Internal__VirtualMachine::MoveObjectBinding(unsigned long long* t
                 BSTSmallSharedArray_RemoveFast(&listA, i);
                 if (listA.n == 0) {
                     unsigned long long keyRemove = BSScript_Object_GetHandle(*tagged);  // src: GUESS (medium)
-                    BSTHashMap_Erase_ccd70(&this->frozenStacksCount, &keyRemove);
+                    BSTHashMap_Erase_ccd70(&self->attachedScripts, &keyRemove);
                     break;
                 }
                 unsigned long long keyB = BSScript_Object_GetHandle(*tagged);  // src: GUESS (medium)
-                BSScatterTable_Insert_c5c50(&this->attachedScriptsLock.owningThread, &keyB, &listA, &flagA);
+                BSScatterTable_Insert_c5c50(&self->attachedScripts.pad08, &keyB, &listA, &flagA);
                 n = listA.n;
             }
             ++i;
@@ -963,7 +956,7 @@ void BSScript__Internal__VirtualMachine::MoveObjectBinding(unsigned long long* t
 
     SmallVec listB;  // src: GUESS (medium)
     *(unsigned long long*)&listB = 0;
-    ((unsigned char (*)(char* m, unsigned long long* k, void* o))BSTHashMap_GetAt_ca280)((char*)&this->frozenStacksCount, &key, &listB);
+    ((unsigned char (*)(char* m, unsigned long long* k, void* o))BSTHashMap_GetAt_ca280)((char*)&self->attachedScripts, &key, &listB);
     unsigned long long newTagged = *tagged;  // src: GUESS (medium)
     if (newTagged) {
         BSScript_Object_IncRef((BSScript__Object*)newTagged);
@@ -1014,7 +1007,7 @@ void BSScript__Internal__VirtualMachine::MoveObjectBinding(unsigned long long* t
     newTagged &= ~1ull;
     BSScript_Object_ReleaseHeld((void**)&newTagged);
     char flagB;  // src: GUESS (low)
-    BSScatterTable_Insert_c5c50(&this->attachedScriptsLock.owningThread, &key, &listB, &flagB);
+    BSScatterTable_Insert_c5c50(&self->attachedScripts.pad08, &key, &listB, &flagB);
     BSScript_Object_SetHandle(*tagged, key);
     if (listB.n == 1) {
         listB.d &= ~1ull;
@@ -1044,15 +1037,14 @@ void BSScript__Internal__VirtualMachine::MoveObjectBinding(unsigned long long* t
 // (sub_1414c5c50) or drop the key (sub_1414ccd70); restores the TLS alloc tag and releases the lock.
 void BSScript__Internal__VirtualMachine::ReleaseTaggedBindingsForKey(unsigned long long keyArg /* src: GUESS (medium) */) {
     SKD_FN(1414b5680);
-    // `this` is the BSScript__IVMObjectBindInterface sub-object at +0x10 (retail: BSScript__Internal__VirtualMachine's vtable for BSScript__IVMObjectBindInterface, slot 0x6); the object is `outer`
-    BSScript__Internal__VirtualMachine* outer = reinterpret_cast<BSScript__Internal__VirtualMachine*>(reinterpret_cast<char*>(this) - 0x10);
+    const WholeObject<BSScript__Internal__VirtualMachine, 0x10> self(this);  // called through the BSScript::IVMObjectBindInterface part at 10
     unsigned long long key = keyArg;  // src: GUESS (medium)
-    unsigned* lock = (unsigned*)&this->frozenStacks;  // src: GUESS (medium)
+    unsigned* lock = (unsigned int*)&self->attachedScriptsLock;  // src: GUESS (medium)
     BSRecursiveLock_Lock(lock, 0);
     SmallVec_1414b5680 sv;  // src: GUESS (medium)
     *(unsigned long long*)&sv = 0;  // n = 0, pad = 0
     char flag;  // src: GUESS (low)
-    if (((unsigned char (*)(char* m, unsigned long long* k, void* o))BSTHashMap_GetAt_ca280)((char*)&outer->attachedScripts, &key, &sv)) {
+    if (((unsigned char (*)(char* m, unsigned long long* k, void* o))BSTHashMap_GetAt_ca280)((char*)&self->attachedScripts, &key, &sv)) {
         AutoMemContext tag(MC_VM_BINDING);
         unsigned i = 0;  // src: GUESS (high)
         unsigned n = sv.n;  // src: GUESS (high)
@@ -1074,9 +1066,9 @@ void BSScript__Internal__VirtualMachine::ReleaseTaggedBindingsForKey(unsigned lo
             } while (i < n);
         }
         if (n)
-            BSScatterTable_Insert_c5c50(&this->attachedScriptsLock, &key, &sv, &flag);
+            BSScatterTable_Insert_c5c50(&self->attachedScripts.pad08, &key, &sv, &flag);
         else
-            BSTHashMap_Erase_ccd70(&outer->attachedScripts, &key);
+            BSTHashMap_Erase_ccd70(&self->attachedScripts, &key);
     }
     if (sv.n == 1) {
         sv.d &= ~1ull;
@@ -1101,7 +1093,7 @@ void BSScript__Internal__VirtualMachine::ReleaseTaggedBindingsForKey(unsigned lo
 // locals: src: GUESS (confidence: medium) (named from their use)
 unsigned int BSScript__Internal__VirtualMachine::InitObjectProperties_1414b5fc0(unsigned int** holder /* src: GUESS (medium) */, char* typeInfo /* src: GUESS (medium) */, unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(1414b5fc0);
-    Struct_1414b5fc0_a1* machine = (Struct_1414b5fc0_a1*)this;
+    const WholeObject<BSScript__Internal__VirtualMachine, 0x10> self(this);  // called through the BSScript::IVMObjectBindInterface part at 10
     DummyEH eh;
     AutoMemContext tag(MC_VM_OBJECT);
 
@@ -1109,9 +1101,8 @@ unsigned int BSScript__Internal__VirtualMachine::InitObjectProperties_1414b5fc0(
         return 0;
     }
 
-    BSScript__Internal__VirtualMachine* vmThis = (BSScript__Internal__VirtualMachine*)((char*)machine - 0x10);  // src: GUESS (medium) (passed as 'this' to the VM helpers)
     Variant_1414b5fc0 argVal;  // src: GUESS (medium) (filled by sub_1414c9aa0)
-    BSScript_Value_ctor((char*)&argVal, (long long*)holder, vmThis);
+    BSScript_Value_ctor((char*)&argVal, (long long*)holder, self);
 
     Owner_1414b5fc0* ownerObj = nullptr;  // src: GUESS (medium) (object whose name is used in messages)
     Owner_1414b5fc0* owner = *(Owner_1414b5fc0**)&((Struct_1414b5fc0_a2*)(*holder))->typeInfo;
@@ -1175,15 +1166,15 @@ unsigned int BSScript__Internal__VirtualMachine::InitObjectProperties_1414b5fc0(
         BSFixedString_ctor_b1040(&propRec.s2, (void* const*)InputEvent_QUserEvent_7eed0());
 
         volatile long* propRef = nullptr;  // src: GUESS (low) (refcounted property record ref)
-        if (!BSScript_Internal_VirtualMachine_GetProperty(vmThis, (Owner_1414b2de0**)&ownerObj, propName, &propRef, (Rec_1414b2de0*)&propRec)) {
+        if (!BSScript_Internal_VirtualMachine_GetProperty(self, (Owner_1414b2de0**)&ownerObj, propName, &propRef, (Rec_1414b2de0*)&propRec)) {
             crt_sprintf_s_18990(Buffer, 0x400, "%s does not have a property named %s, property skipped.", ownerObj->name, propName);
-            BSScript_ErrorLogger_PostError_99d90(machine->errorLogger, Buffer, 1);
+            BSScript_ErrorLogger_PostError_99d90((char*)self->errorLogger, Buffer, 1);
             unsigned int packedHeader = **holder;
             if (packedHeader >> 3)
                 **holder = (packedHeader & 7) | (8 * (packedHeader >> 3) - 8);
         } else if (propRec.flags == 1) {
             crt_sprintf_s_18990(buffer, 0x400, "Property %s on object %s is read-only, property skipped.", propName, ownerObj->name);
-            BSScript_ErrorLogger_PostError_99d90(machine->errorLogger, buffer, 1);
+            BSScript_ErrorLogger_PostError_99d90((char*)self->errorLogger, buffer, 1);
             unsigned int packedHeader = **holder;
             if (packedHeader >> 3)
                 **holder = (packedHeader & 7) | (8 * (packedHeader >> 3) - 8);
@@ -1214,7 +1205,7 @@ unsigned int BSScript__Internal__VirtualMachine::InitObjectProperties_1414b5fc0(
                             _InterlockedIncrement(v23_ptr);
 
                         typedef bool(__fastcall * VFuncF8)(void*, unsigned*, volatile long**, void**);
-                        isTypeMatch = vmThis->CastObject(variantPayloadPointer, &targetType, &scriptObject);
+                        isTypeMatch = self->CastObject(variantPayloadPointer, &targetType, &scriptObject);
                         if (isTypeMatch) {
                             BSScript_Variable_FromObject_908f0((long long*)&propVal, (long long*)&scriptObject, (long long*)&targetType);
                         }
@@ -1234,7 +1225,7 @@ unsigned int BSScript__Internal__VirtualMachine::InitObjectProperties_1414b5fc0(
 
             if (!isTypeMatch) {
                 crt_sprintf_s_18990(var440, 0x400, "The type of property %s on object %s does not match the passed-in type at creation, property skipped.", propName, ownerObj->name);
-                BSScript_ErrorLogger_PostError_99d90(machine->errorLogger, var440, 1);
+                BSScript_ErrorLogger_PostError_99d90((char*)self->errorLogger, var440, 1);
                 unsigned int typeHeader = **holder;
                 if (typeHeader >> 3)
                     **holder = (typeHeader & 7) | (8 * (typeHeader >> 3) - 8);
@@ -1272,18 +1263,18 @@ unsigned int BSScript__Internal__VirtualMachine::InitObjectProperties_1414b5fc0(
 
                 volatile long* stackRef = nullptr;  // src: GUESS (low) (stack created for the setter call)
                 Struct_1414b5fc0_tmpObj* tmpObj = nullptr;  // src: GUESS (low) (temporary ref-counted object)
-                BSScript_Internal_VirtualMachine_CreateStack_bcb20((char*)vmThis, 1, &tmpObj, &stackRef);
+                BSScript_Internal_VirtualMachine_CreateStack_bcb20((char*)self, 1, &tmpObj, &stackRef);
                 if (tmpObj && _InterlockedExchangeAdd((volatile long*)&tmpObj->refCount, -1) == 1) {
                     ((PolymorphicObject*)tmpObj)->DeletingDtor(1);
                 }
                 volatile long* queuedStack = stackRef;
-                if (!queuedStack || !BSScript_Internal_VirtualMachine_QueueFunctionCall((char*)vmThis, (char*)queuedStack, (char**)&stackObj)) {
+                if (!queuedStack || !BSScript_Internal_VirtualMachine_QueueFunctionCall((char*)self, (char*)queuedStack, (char**)&stackObj)) {
                     crt_sprintf_s_18990(secondText, 0x400, "error: Unable to call the setter for property %s on object %s due to stack creation failure or queue full, property skipped.", propName, ownerObj->name);
-                    BSScript_ErrorLogger_PostError_99d90(machine->errorLogger, secondText, 2);
+                    BSScript_ErrorLogger_PostError_99d90((char*)self->errorLogger, secondText, 2);
                     unsigned int setterHeader = **holder;
                     if (setterHeader >> 3)
                         **holder = (setterHeader & 7) | (8 * (setterHeader >> 3) - 8);
-                    BSScript_Internal_VirtualMachine_CleanUpStack((char*)vmThis, (char*)queuedStack);
+                    BSScript_Internal_VirtualMachine_CleanUpStack((char*)self, (char*)queuedStack);
                 }
                 if (queuedStack && _InterlockedExchangeAdd(queuedStack, -1) == 1) {
                     BSScript_Stack_Dtor((char*)stackRef);
@@ -1311,7 +1302,7 @@ unsigned int BSScript__Internal__VirtualMachine::InitObjectProperties_1414b5fc0(
                     BSScript_Variable_Assign((unsigned long long*)&((Struct_1414b5fc0_a2_el*)(*holder))[((unsigned long long)propRec.idx + 3)], (unsigned long long*)&propVal);
                 } else {
                     crt_sprintf_s_18990(errorText, 0x400, "error: Cannot set property %s on object %s because the object is flagged as invalid, property skipped.", propName, ownerObj->name);
-                    BSScript_ErrorLogger_PostError_99d90(machine->errorLogger, errorText, 2);
+                    BSScript_ErrorLogger_PostError_99d90((char*)self->errorLogger, errorText, 2);
                 }
                 unsigned int packedHeader = **holder;
                 if (packedHeader >> 3)
@@ -1351,7 +1342,7 @@ unsigned int BSScript__Internal__VirtualMachine::InitObjectProperties_1414b5fc0(
     }
 
     if ((**holder & 0xFFFFFFF8) == 0) {
-        BSScript_Internal_VirtualMachine_CallOnInit((char*)vmThis, holder);
+        BSScript_Internal_VirtualMachine_CallOnInit((char*)self, holder);
     }
 
     if (ownerObj && _InterlockedExchangeAdd(&ownerObj->refCount, -1) == 1) {

@@ -10,15 +10,7 @@
 #include <intrin.h>
 #include "skd_ints.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_14044ee90_lhs_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14044ee90_lhs_2 {
-    unsigned char _pad_0[0x10];
-    unsigned int targetHandle;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14044ee90_lhs_2) == 0x14, "Struct_14044ee90_lhs_2 layout");
-}
+#include "second_base.h"
 
 namespace {
 // Struct_14044e6c0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -65,16 +57,6 @@ struct Struct_14044e6c0_found {
     unsigned int next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14044e6c0_found) == 0x14, "Struct_14044e6c0_found layout");
-}
-
-namespace {
-// Struct_14044f040_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14044f040_self {
-    void* vtbl;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    unsigned long long name;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14044f040_self) == 0x18, "Struct_14044f040_self layout");
 }
 
 namespace {
@@ -249,12 +231,12 @@ BGSPackageDataBasicTemplate* BGSPackageDataBasicTemplate::DeletingDtor_IPackageD
 // sub_14044ee50: dynamic_cast to IPackageData-derived type; on success copy dword +0x18 into a1+0x10.
 long long BGSPackageDataBasicTemplate::Assign(void* src /* src: GUESS (medium) */) {
     SKD_FN(14044ee50);
-    Struct_14044e6c0_this* dest /* src: GUESS (medium) */ = (Struct_14044e6c0_this*)this;
+    const WholeObject<BGSPackageDataBasicTemplate_TwoBases, 0x8> self(this);  // called through the IPackageData part at 08
     Struct_14044ee50_castResult* castResult = (Struct_14044ee50_castResult*)RTDynamicCast_a97da(src, 0, IPackageData_TypeDescriptor, TypeDescriptor_BGSPackageDataBasicTemplate_6_RefkPackageDataRefTypeName_0, 0);  // src: GUESS (medium)
     if (castResult) {
         // Copy the dword at +0x18 of the cast object into dest+0x10.
         unsigned value = castResult->targetHandle;  // src: GUESS (low)
-        dest->floatValue = value;
+        self->targetHandle = value;
         return value;
     }
     return 0;
@@ -264,19 +246,19 @@ long long BGSPackageDataBasicTemplate::Assign(void* src /* src: GUESS (medium) *
 // sub_14044ee90: package-data compare (dynamic-cast pair; returns false only when both type and field match)
 bool BGSPackageDataBasicTemplate::IsNotEqual(char* obj /* src: GUESS (low) */) {
     SKD_FN(14044ee90);
-    BGSPackageDataBasicTemplate* lhs /* src: GUESS (low) */ = this;
+    const WholeObject<BGSPackageDataBasicTemplate_TwoBases, 0x8> self(this);  // called through the IPackageData part at 08
     // first cast: obj must be of the expected type, else the compare reports a difference
     Struct_14044ee90_castA* castA = (Struct_14044ee90_castA*)RTDynamicCast_a97da(obj, 0, IPackageData_TypeDescriptor, TypeDescriptor_BGSNamedPackageData_IAITarget, 0);  // src: GUESS (medium)
     bool differs = true;  // src: GUESS (medium)
     if (castA) {
         // compare the 64-bit word at +0x8 against castA+0x10, ignoring the low two bits
-        if (((lhs->nameAndFlags) ^ castA->nameAndFlags) & 0xFFFFFFFFFFFFFFFCULL) {
+        if ((self->nameAndFlags ^ castA->nameAndFlags) & 0xFFFFFFFFFFFFFFFCULL) {
             return differs;  // src: GUESS (low)
         }
         // second cast: the field to compare against lives on the second type
         Struct_14044ee50_castResult* castB = (Struct_14044ee50_castResult*)RTDynamicCast_a97da(obj, 0, IPackageData_TypeDescriptor, TypeDescriptor_BGSPackageDataBasicTemplate_6_RefkPackageDataRefTypeName_0, 0);  // src: GUESS (medium)
         if (castB) {
-            if ((((Struct_14044ee90_lhs_2*)lhs)->targetHandle) == castB->targetHandle)
+            if (self->targetHandle == castB->targetHandle)
                 return false;
         }
     }
@@ -286,7 +268,7 @@ bool BGSPackageDataBasicTemplate::IsNotEqual(char* obj /* src: GUESS (low) */) {
 // sub_14044ef20  name: BGSPackageDataBasicTemplate<IAITarget,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<20,6> >,&BSFixedString const kPackageDataRefTypeName,0>::LoadPackage  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x2 of IPackageData; the name our header has for it from CommonLib; LE: Load)
 long long BGSPackageDataBasicTemplate::LoadPackage_IAITarget(TESFile* file /* src: GUESS (medium) */) {
     SKD_FN(14044ef20);
-    char* self /* src: GUESS (low) */ = (char*)this;
+    const WholeObject<BGSPackageDataBasicTemplate_TwoBases, 0x8> self(this);  // called through the IPackageData part at 08
     char tagBuf[0x118];  // src: GUESS (medium) subrecord payload read as a string
     unsigned flagValue;  // src: GUESS (medium) 4-byte flag read for the 'NAMP' tag
     uint64_t maskedFlags;  // src: GUESS (medium) this+8 flags with low 2 bits cleared
@@ -296,9 +278,9 @@ long long BGSPackageDataBasicTemplate::LoadPackage_IAITarget(TESFile* file /* sr
         TESFile_ReadData((char*)file, tagBuf, 0x104);
         // TESFile::NextChunk
         TESFile_NextChunk(file);
-        maskedFlags = this->nameAndFlags & 0xFFFFFFFFFFFFFFFCull;
+        maskedFlags = self->nameAndFlags & 0xFFFFFFFFFFFFFFFCull;
         BSFixedString_write(&maskedFlags, tagBuf);
-        this->nameAndFlags = maskedFlags | ((*(unsigned*)&this->nameAndFlags) & 3);
+        self->nameAndFlags = maskedFlags | (*(unsigned int*)&self->nameAndFlags & 3);
     }
     // TESFile::GetCurrentSubRecordType == 'PNAM'
     if (TESFile_GetCurrentSubRecordType(file) == 0x4D414E50) {
@@ -307,32 +289,32 @@ long long BGSPackageDataBasicTemplate::LoadPackage_IAITarget(TESFile* file /* sr
         if (*(char*)&file->isBigEndian)
             flagValue = _byteswap_ulong(flagValue);
         TESFile_NextChunk(file);
-        u64 currentFlags = this->nameAndFlags;  // src: GUESS (medium) flags before update
+        u64 currentFlags = self->nameAndFlags;  // src: GUESS (medium) flags before update
         uint64_t newFlags;  // src: GUESS (medium) flags after update
         if (flagValue)
             newFlags = currentFlags | 1;
         else
             newFlags = currentFlags & 0xFFFFFFFFFFFFFFFEull;
-        this->nameAndFlags = newFlags;
+        self->nameAndFlags = newFlags;
     }
     // tail-dispatch through base object's vtbl slot 0x60
-    return (*(long long (**)(char*, char*))(*(char**)(self - 8) + 0x60))(self - 8, (char*)file);
+    return (*(long long (**)(char*, char*))((char*)self->__vftable_X_ + 0x60))((char*)self, (char*)file);
 }
 
 // sub_14044f040  name: BGSPackageDataBasicTemplate<IAITarget,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<20,6> >,&BSFixedString const kPackageDataRefTypeName,0>::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of IAIWorldLocationHandle; 10 of 10 other sourced functions in this slot have the name)
 // sub_14044f040: BGSNamedPackageData<IAITarget>/IAIWorldLocationHandle ctor with optional delete (size 0x20)
 BGSPackageDataBasicTemplate* BGSPackageDataBasicTemplate::DeletingDtor_IAITarget(unsigned int freeMemory /* src: GUESS (medium) */) {
     SKD_FN(14044f040);
-    Struct_14044f040_self* self = (Struct_14044f040_self*)this;  // src: GUESS (high)
+    BGSPackageDataBasicTemplate_TwoBases* self = (BGSPackageDataBasicTemplate_TwoBases*)this;  // the object with two base parts
     // clear the low tag bits of the field at +0x10 before the base vtables are installed
-    self->name &= ~3ULL;
-    self->vtbl = BGSNamedPackageData_IAITarget_vftable;
-    *(void**)&this->nameAndFlags = BGSNamedPackageData_IAITarget_vftable_IPackageData;
+    self->nameAndFlags &= ~3ULL;
+    self->__vftable_X_ = BGSNamedPackageData_IAITarget_vftable;
+    self->__vftable_IPackageData_ = BGSNamedPackageData_IAITarget_vftable_IPackageData;
     // +0x10 holds a BSFixedString, released via sub_140eb1100 (BSFixedString::Release)
-    BSFixedString_Release((clib::BSFixedString*)&self->name);
+    BSFixedString_Release((clib::BSFixedString*)&self->nameAndFlags);
     // final vtables for the most-derived type
-    *(void**)&this->nameAndFlags = IPackageData_vftable;
-    self->vtbl = IAIWorldLocationHandle_vftable;
+    self->__vftable_IPackageData_ = IPackageData_vftable;
+    self->__vftable_X_ = IAIWorldLocationHandle_vftable;
     // bit 0 of the flag requests freeing the 0x20-byte object
     if (freeMemory & 1)
         operator_delete_sized(self, 0x20);

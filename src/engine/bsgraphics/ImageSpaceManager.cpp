@@ -1428,18 +1428,17 @@ void ImageSpaceManager::AddEffect(unsigned idx /* src: GUESS (high) */, void* p_
 // sub_1414edb70  name: ImageSpaceManager::ReloadShaders  // src: LE_MAP (?ReloadShaders@ImageSpaceManager@@QAEXXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 long long ImageSpaceManager::ReloadShaders() {
     SKD_FN(1414edb70);
-    Struct_14043c9d0* self = (Struct_14043c9d0*)this;
     s64 off = 0x110;  // src: GUESS (medium) byte offset of the next array slot
     s64 remaining = 0x7d;  // src: GUESS (medium) loop count, 125 slots
     Struct_1414ea2d0* container;  // src: GUESS (medium) array holder read from self+0x28
     do {
         // Reload the holder each pass, since a flush call may replace it.
-        container = self->effects;
+        container = (Struct_1414ea2d0*)this->effects.data;
         char* entry = *(char**)((char*)container + off);  // src: GUESS (medium) element pointer
         if (entry) {
             entry -= 0x90;  // element sits 0x90 bytes before its base sub-object
             (*(void (**)(void*, long long))(*(char**)entry + 0x48))(entry, 0);
-            container = self->effects;
+            container = (Struct_1414ea2d0*)this->effects.data;
         }
         off += 8;
         --remaining;
@@ -1470,20 +1469,19 @@ void ImageSpaceManager::RenderEffect(unsigned int index /* src: GUESS (medium) *
 // Lazily allocates and copies a 0x50-byte block from this+0xA8 to this+0xC0, sets this+0xB0 to it, and returns it.
 void* ImageSpaceManager::GetConsoleBaseData() {
     SKD_FN(1414eeb20);
-    Struct_14043c9d0* self = (Struct_14043c9d0*)this;
     AutoMemContext scope(MC_RENDER_IMAGESPACE);
-    Block50* p = (Block50*)self->consoleBaseData;
+    Block50* p = (Block50*)this->consoleBaseData;
     if (!p) {
         Block50* mem = (Block50*)MemoryManager::Instance().Allocate(sizeof(Block50), 0, false);
         if (mem) {
-            *mem = *(const Block50*)self->unkA8;
+            *mem = *(const Block50*)this->currentBaseData;
             p = mem;
         } else {
             p = nullptr;
         }
-        self->consoleBaseData = p;
+        this->consoleBaseData = (ImageSpaceBaseData*)p;
     }
-    self->unkB0 = p;
+    this->overrideBaseData = (ImageSpaceBaseData*)p;
     return p;
 }
 

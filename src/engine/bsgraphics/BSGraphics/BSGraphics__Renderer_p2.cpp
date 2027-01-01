@@ -229,14 +229,6 @@ struct DepthStencilDesc {
 };
 }
 extern "C" char DAT_1420cfbf0;
-namespace {
-// Struct_14100a3f0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14100a3f0_self {
-    unsigned char _pad_0[0x27D8];
-    float clearColor;  // 27D8  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14100a3f0_self) == 0x27DC, "Struct_14100a3f0_self layout");
-}
 extern "C" float DAT_143331f20;
 extern "C" float DAT_143331f24;
 extern "C" float DAT_143331f28;
@@ -873,8 +865,7 @@ void BSGraphics__Renderer::RequestWindowResize(int w /* src: GUESS (high) */, in
 // Renderer: save the current clear colour (+0x27d8..+0x27e4) into DAT_143331f20..2c and set a new one.
 void BSGraphics__Renderer::SetClearColor(float r /* src: GUESS (high) */, float g /* src: GUESS (high) */, float b /* src: GUESS (high) */, float a /* src: GUESS (high) */) {
     SKD_FN(14100a3f0);
-    Struct_14100a3f0_self* self = (Struct_14100a3f0_self*)this;
-    float* c = &self->clearColor;  // src: GUESS (medium) clear colour block
+    float* c = (float*)this->clearColor;  // src: GUESS (medium) clear colour block
     g_BSGraphics_Renderer_float_9 = c[0];
     g_BSGraphics_Renderer_float_10 = c[1];
     g_BSGraphics_Renderer_float_11 = c[2];

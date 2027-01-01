@@ -18,6 +18,7 @@
 #include "types/BGSLoadGameBuffer.h"
 #include "skd_ints.h"
 #include "global_names.h"  // global names
+#include "second_base.h"
 
 namespace {
 // Struct_p_a0_23: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -50,15 +51,6 @@ struct Struct_140451b00_entries {
     unsigned char packageData[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140451b00_entries) == 0x10, "Struct_140451b00_entries layout");
-}
-
-namespace {
-// Struct_140451710_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140451710_this {
-    unsigned char _pad_0[0x18];
-    unsigned char iterInterface[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BGSPackageDataObjectList)
-};
-static_assert(sizeof(Struct_140451710_this) == 0x20, "Struct_140451710_this layout");
 }
 
 namespace {
@@ -191,15 +183,14 @@ struct OutVal {
 // sub_1404516b0  name: BGSPackageDataObjectList::Copy  // src: LE_MAP (?Copy@BGSPackageDataObjectList@@UAEXPBVIPackageData@@@Z, pair by vtable; the FO4 pair, by vtable, has the same name; CommonLib: BGSPackageDataObjectList::Assign)
 __int64 BGSPackageDataObjectList::Copy(void* apSource /* name src: FO4_PDB */) {
     SKD_FN(1404516b0);
-    // `this` is the IPackageData sub-object at +0x8 (retail: BGSPackageDataObjectList's vtable for IPackageData, slot 0x3); the object is `outer`
-    BGSPackageDataObjectList* outer = reinterpret_cast<BGSPackageDataObjectList*>(reinterpret_cast<char*>(this) - 0x8);
+    const WholeObject<BGSPackageDataObjectList, 0x8> self(this);  // called through the IPackageData part at 08
     // retail +0x18 `lea r9,[0x1420ee938]` = target type (BGSPackageDataObjectList), +0x22 `lea r8,[0x1420ee670]` = source (IPackageData)
     BGSPackageDataObjectList* cast = (BGSPackageDataObjectList*)RTDynamicCast_a97da(apSource, 0, IPackageData_TypeDescriptor, BGSPackageDataObjectList_TypeDescriptor, 0);  // src: GUESS (medium)
     __int64 result = (__int64)cast;  // src: GUESS (medium)
     if (cast) {
-        BSTArray_CopyTo_52b80(&cast->array, &this->iterInterface);
+        BSTArray_CopyTo_52b80(&cast->array, &self->array);
         result = *(unsigned int*)&cast->radius;
-        (*(unsigned int*)&outer->radius) = result;
+        *(unsigned int*)&self->radius = result;
     }
     return result;
 }
@@ -207,17 +198,18 @@ __int64 BGSPackageDataObjectList::Copy(void* apSource /* name src: FO4_PDB */) {
 // sub_140451710  name: BGSPackageDataObjectList::Compare  // src: LE_MAP (?Compare@BGSPackageDataObjectList@@UBE_NPBVIPackageData@@@Z, pair by vtable; the FO4 pair, by vtable, has the same name; CommonLib: BGSPackageDataObjectList::IsNotEqual)
 bool BGSPackageDataObjectList::Compare(void* apCompare /* name src: FO4_PDB */) {
     SKD_FN(140451710);
+    const WholeObject<BGSPackageDataObjectList, 0x8> self(this);  // called through the IPackageData part at 08
     bool ret = true;  // src: GUESS (medium)
     char flag;  // src: GUESS (low)
     // RTTI-cast other to the first package-data type (DAT_1420ee670 is the type info)
     Struct_140451710_matchA* matchA = (Struct_140451710_matchA*)RTDynamicCast_a97da(apCompare, 0, IPackageData_TypeDescriptor, TypeDescriptor_BGSNamedPackageData_IAITarget, 0);  // src: GUESS (medium)
     if (matchA) {
-        if ((((this->unk08) ^ matchA->nameAndFlags) & 0xFFFFFFFFFFFFFFFCull) == 0) {
+        if ((((int64_t)self->dataName.data ^ matchA->nameAndFlags) & 0xFFFFFFFFFFFFFFFCull) == 0) {
             // second RTTI check against the other package-data type
             BGSPackageDataObjectList* matchB = (BGSPackageDataObjectList*)RTDynamicCast_a97da(apCompare, 0, IPackageData_TypeDescriptor, BGSPackageDataObjectList_TypeDescriptor, 0);  // src: GUESS (medium)
             if (matchB) {
-                if (matchB->radius == (*(float*)&this->unk30) &&
-                    RTDynamicCast_52810(((Struct_140451710_this*)this)->iterInterface, &matchB->array, &flag))
+                if (matchB->radius == self->radius &&
+                    RTDynamicCast_52810(&self->array, &matchB->array, &flag))
                     return false;
             }
         }
@@ -229,6 +221,7 @@ bool BGSPackageDataObjectList::Compare(void* apCompare /* name src: FO4_PDB */) 
 // sub_1404517c0: tag-dispatched record field reader (BNAM/PNAM/tag 0x4D414E43), byte-swap aware
 char BGSPackageDataObjectList::LoadPackage(TESFile* file /* src: GUESS (high) */) {
     SKD_FN(1404517c0);
+    const WholeObject<BGSPackageDataObjectList, 0x8> self(this);  // called through the IPackageData part at 08
     char buf[0x118];  // src: GUESS (medium) (string read from the BNAM payload)
     unsigned long long flagWord;  // src: GUESS (medium) (low bits 0-1 kept, rest holds a string handle)
     unsigned dword;  // src: GUESS (medium) (BNAM-style 4-byte value)
@@ -237,9 +230,9 @@ char BGSPackageDataObjectList::LoadPackage(TESFile* file /* src: GUESS (high) */
         // BNAM: read a string into buf and store it in the upper bits of the flag word
         TESFile_ReadData((char*)file, buf, 0x104);
         TESFile_NextChunk(file);
-        flagWord = this->unk08 & ~3ULL;
+        flagWord = (int64_t)self->dataName.data & ~3ULL;
         BSFixedString_write(&flagWord, buf);
-        this->unk08 = flagWord | (*(unsigned*)&this->unk08 & 3);
+        *(int64_t*)&self->dataName.data = flagWord | (*(unsigned int*)&self->dataName.data & 3);
     }
     if (TESFile_GetCurrentSubRecordType(file) == 0x4D414E50) {
         // PNAM: 4-byte flag, byte-swapped for big-endian files, sets/clears bit 0
@@ -248,11 +241,11 @@ char BGSPackageDataObjectList::LoadPackage(TESFile* file /* src: GUESS (high) */
         if (file->isBigEndian)
             dword = _byteswap_ulong(dword);
         TESFile_NextChunk(file);
-        unsigned long long saved = this->unk08;  // src: GUESS (medium) (((char*)this) flag word before PNAM update)
+        unsigned long long saved = (int64_t)self->dataName.data;  // src: GUESS (medium) (((char*)this) flag word before PNAM update)
         if (dword)
-            *(unsigned long long*)&this->unk08 = saved | 1ULL;
+            *(unsigned long long*)&self->dataName.data = saved | 1ULL;
         else
-            this->unk08 = saved & ~1ULL;
+            *(int64_t*)&self->dataName.data = saved & ~1ULL;
     }
     unsigned tag = TESFile_GetCurrentSubRecordType(file);  // src: GUESS (low)
     if (tag == 0x4D414E43) {
@@ -264,7 +257,7 @@ char BGSPackageDataObjectList::LoadPackage(TESFile* file /* src: GUESS (high) */
         if (file->isBigEndian)
             *(unsigned*)&chunkFloat = _byteswap_ulong(*(unsigned*)&chunkFloat);
         bool ok = TESFile_NextChunk(file);  // src: GUESS (low)
-        *(float*)&this->unk30 = chunkFloat;
+        self->radius = chunkFloat;
         return ok;
     }
     return tag;
@@ -276,18 +269,17 @@ char BGSPackageDataObjectList::LoadPackage(TESFile* file /* src: GUESS (high) */
 // formID = ref+0x14). Retail leaves the return register as the last callee left it.
 void BGSPackageDataObjectList::GetDescription(Opaque_140451950_dst* dst /* src: GUESS (high) */) {
     SKD_FN(140451950);
-    // `this` is the IPackageData sub-object at +0x8 (retail: BGSPackageDataObjectList's vtable for IPackageData, slot 0xa); the object is `outer`
-    BGSPackageDataObjectList* outer = reinterpret_cast<BGSPackageDataObjectList*>(reinterpret_cast<char*>(this) - 0x8);
-    unsigned count = outer->unk30;  // src: GUESS (medium) entry count
+    const WholeObject<BGSPackageDataObjectList, 0x8> self(this);  // called through the IPackageData part at 08
+    unsigned count = self->unk30;  // src: GUESS (medium) entry count
     char* it = 0;  // src: GUESS (medium) current entry
     char* end;  // src: GUESS (medium) one past last entry
     if (count != 0) {
-        it = (char*)outer->array;
+        it = (char*)self->array;
         end = it + (unsigned long long)count * 0x30;
     } else {
         end = 0;
     }
-    FormatString_27190(dst, "radius %.3f", (double)(outer->radius));
+    FormatString_27190(dst, "radius %.3f", (double)self->radius);
     if (it == end) {
         BSString_Append_497e0(dst, "[Empty]");
         return;
@@ -311,12 +303,11 @@ void BGSPackageDataObjectList::GetDescription(Opaque_140451950_dst* dst /* src: 
 // sub_140451b00  name: BGSPackageDataObjectList::Validate  // src: LE_MAP (?Validate@BGSPackageDataObjectList@@UBE_NAAVBGSPackageDataValidationContext@@@Z, matched by vtable slot 0x5 of BGSPackageDataObjectList (+0x8))
 char BGSPackageDataObjectList::Validate(Opaque_140451b00_context* arContext /* name src: FO4_PDB */) {
     SKD_FN(140451b00);
-    // `this` is the IPackageData sub-object at +0x8 (retail: BGSPackageDataObjectList's vtable for IPackageData, slot 0x5); the object is `outer`
-    BGSPackageDataObjectList* outer = reinterpret_cast<BGSPackageDataObjectList*>(reinterpret_cast<char*>(this) - 0x8);
-    unsigned int count = outer->unk30;  // src: GUESS (high)
+    const WholeObject<BGSPackageDataObjectList, 0x8> self(this);  // called through the IPackageData part at 08
+    unsigned int count = self->unk30;  // src: GUESS (high)
     if (!count)
         return 0;
-    Struct_140451b00_entries* entries = (Struct_140451b00_entries*)*(char**)&outer->array;  // src: GUESS (high)
+    Struct_140451b00_entries* entries = (Struct_140451b00_entries*)self->array;  // src: GUESS (high)
     char* entriesEnd = (char*)((Struct_140451b00_entries_el*)entries)[(unsigned long long)count].unk00;  // src: GUESS (high)
     if ((char*)entries == entriesEnd)
         return 0;
@@ -448,15 +439,13 @@ void BGSPackageDataObjectList::RemoveFirstEntry() {
 // Iterates a 0x30-stride array of sub-objects at self+0x18 and calls each one's vtable slot 7 with a2.
 __int64 BGSPackageDataObjectList::SaveGame(BGSSaveGameBuffer* saveBuffer /* src: GUESS (high) */, void* arg3 /* src: GUESS (low) */, void* arg4 /* src: GUESS (low) */) {
     SKD_FN(1404523e0);
-    // `this` is the IPackageData sub-object at +0x8 (retail: BGSPackageDataObjectList's vtable for IPackageData, slot 0x7); the object is `outer`
-    BGSPackageDataObjectList* outer = reinterpret_cast<BGSPackageDataObjectList*>(reinterpret_cast<char*>(this) - 0x8);
-    BGSPackageDataObjectList* self = this;
-    char** elementsSlot = (char**)&outer->array;  // src: GUESS (low)
+    const WholeObject<BGSPackageDataObjectList, 0x8> self(this);  // called through the IPackageData part at 08
+    char** elementsSlot = (char**)&self->array;  // src: GUESS (low)
     unsigned long long count;  // src: GUESS (medium)
     u64 byteOffset = 0;  // src: GUESS (high)
     __int64 result;  // src: GUESS (medium)
     if (elementsSlot)
-        count = *(unsigned*)&outer->unk30;
+        count = (unsigned int)self->unk30;
     else
         count = 0;
     // The element count is written first, then each element is saved in turn.
@@ -477,15 +466,13 @@ __int64 BGSPackageDataObjectList::SaveGame(BGSSaveGameBuffer* saveBuffer /* src:
 // sub_140452460: query count via sub_140637e10(a2), init sub_140453620(a1+0x18,count), then virtual +0x40 dispatch over 0x30-stride entries.
 long long BGSPackageDataObjectList::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer /* name src: FO4_PDB */) {
     SKD_FN(140452460);
-    // `this` is the IPackageData sub-object at +0x8 (retail: BGSPackageDataObjectList's vtable for IPackageData, slot 0x8); the object is `outer`
-    BGSPackageDataObjectList* outer = reinterpret_cast<BGSPackageDataObjectList*>(reinterpret_cast<char*>(this) - 0x8);
-    BGSPackageDataObjectList* a1 = this;
+    const WholeObject<BGSPackageDataObjectList, 0x8> self(this);  // called through the IPackageData part at 08
     long long elementCount = (unsigned int)BGSLoadGameBuffer_ReadVarCount(apLoadGameBuffer);
-    long long result = BSTArray_ObjectListItem_BSTArrayHeapAllocator_SetSize(&outer->array, elementCount);
+    long long result = BSTArray_ObjectListItem_BSTArrayHeapAllocator_SetSize(&self->array, elementCount);
     if ((unsigned int)elementCount) {
         long long byteOffset = 0;
         do {
-            IPackageData* obj = (IPackageData*)(byteOffset + (char*)outer->array + 8);  // src: GUESS (confidence: medium) (read off the code: obj -> IPackageData)
+            IPackageData* obj = (IPackageData*)(byteOffset + (char*)self->array + 8);  // src: GUESS (confidence: medium) (read off the code: obj -> IPackageData)
             result = ((long long (*)(void*, void*))(*(const IPackageData_vtbl**)obj)->LoadBuffer)(obj, apLoadGameBuffer);
             byteOffset += 0x30;
             --elementCount;

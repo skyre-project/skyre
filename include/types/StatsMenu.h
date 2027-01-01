@@ -115,7 +115,10 @@ struct StatsMenu : public IMenu {
     uint32_t numSelectableTrees;              // 310  std::uint32_t
     float screenHeight;                       // 314
     float screenWidth;                        // 318
-    uint32_t flags;                           // 31C  std::uint32_t
+    bool isCameraMoving;                      // 31C  // src: GUESS (confidence: high) (set while the camera is on its way, cleared when it arrives; the input handlers look at it first) (old: flags)
+    bool isStickBack;                         // 31D  // src: GUESS (confidence: medium) (the stick was in the middle since the last step from star to star) (old: flags)
+    uint8_t unk31E;                           // 31E  std::uint8_t
+    uint8_t canPurchasePerks;                 // 31F  std::uint8_t  (set when a level-up begins)  // src: GUESS (confidence: low) (the name its methods used for it)
     uint8_t hasReachedTree;                   // 320  std::uint8_t  // src: GUESS (confidence: medium) (set when the camera move into a tree ends, cleared on leaving; gates perk text update)
     uint8_t isMovieLoaded;                    // 321  std::uint8_t  // src: GUESS (confidence: high) (set in MovieLoaded, checked before reading movie variables)
     bool fadeInTriggered;                     // 322
@@ -233,7 +236,7 @@ static_assert(offsetof(StatsMenu, beastSkillHolder) == 0x2F8, "StatsMenu layout"
 static_assert(offsetof(StatsMenu, numSelectableTrees) == 0x310, "StatsMenu layout");
 static_assert(offsetof(StatsMenu, screenHeight) == 0x314, "StatsMenu layout");
 static_assert(offsetof(StatsMenu, screenWidth) == 0x318, "StatsMenu layout");
-static_assert(offsetof(StatsMenu, flags) == 0x31C, "StatsMenu layout");
+static_assert(offsetof(StatsMenu, isCameraMoving) == 0x31C, "StatsMenu layout");
 static_assert(offsetof(StatsMenu, hasReachedTree) == 0x320, "StatsMenu layout");
 static_assert(offsetof(StatsMenu, isMovieLoaded) == 0x321, "StatsMenu layout");
 static_assert(offsetof(StatsMenu, fadeInTriggered) == 0x322, "StatsMenu layout");

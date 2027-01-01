@@ -63,7 +63,7 @@ extern "C" void sub_1410b5af0(hkBallAndSocketConstraintCinfo* self /* src: GUESS
     unsigned int idx = g_tls_index;
     char* tls = ((char**)__readgsqword(0x58))[idx];
     TagScope tag(tls);
-    Struct_1410b5af0_v8* unk08 = (Struct_1410b5af0_v8*)self->unk08;
+    Struct_1410b5af0_v8* unk08 = (Struct_1410b5af0_v8*)self->constraintData;
     if (!oldData) {
         hkMemoryRouter* t = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkMemoryAllocator* o = t->heap;

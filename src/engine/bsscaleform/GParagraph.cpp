@@ -61,14 +61,14 @@ void* GParagraph::Construct_140e3b590(void* ctx__p) {
     GParagraph* self = this;
     Struct_140e3b590_ctx* ctx = (Struct_140e3b590_ctx*)ctx__p;
     self->unk00 = 0;
-    self->unk08 = 0;
+    self->length = 0;
     self->unk10 = 0;
     self->unk18 = 0;
     self->unk20 = 0;
     self->unk28 = 0;
     self->unk30 = 0;
     self->startIndex = 0;
-    self->unk44 = 0;
+    self->modCount = 0;
     _ReadWriteBarrier();
     uint32_t id = ctx->nextId;
     ctx->nextId = id + 1;

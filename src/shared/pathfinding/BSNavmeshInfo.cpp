@@ -702,9 +702,8 @@ bool BSNavmeshInfo::GetBounds(void* context__p) {
 // sub_1411eacf0: format "0x%08x (%s)" of *a1 and the cell name (default "<Unknown Cell>") into a2 with cap a3.
 int BSNavmeshInfo::PrintDebugText(char* dst /* src: GUESS (high) */, unsigned int cap /* src: GUESS (high) */) {
     SKD_FN(1411eacf0);
-    Struct_1404c4160* formId /* src: GUESS (medium) */ = (Struct_1404c4160*)this;
     char cellName[272];  // src: GUESS (medium) cell name buffer, default "<Unknown Cell>"
     // sub_140118990 is sprintf_s; the default string is written first so the cell name always has a value
     crt_sprintf_s_18990(cellName, 0x104, "<Unknown Cell>");
-    return crt_sprintf_s_18990(dst, cap, "0x%08x (%s)", (int)formId->unk00, cellName);
+    return crt_sprintf_s_18990(dst, cap, "0x%08x (%s)", (int)this->unk00, cellName);
 }

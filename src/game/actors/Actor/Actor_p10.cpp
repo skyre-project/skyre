@@ -58,6 +58,7 @@
 #include "types/bhkWorld.h"
 #include "polymorphic_object.h"
 #include "singletons.h"
+#include "second_base.h"
 
 namespace {
 // Struct_RefGuard_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -707,14 +708,6 @@ struct Obj12 {
 // sub_1406b5b00 -- secondary-base thunk (this = obj+0xc0): if (this+0x38)->+0x50 record has bit 0 set in flags (+0x2c)
 // return its float at +0; else tail-call sub_1406a7910(this-0xc0).
 namespace {
-// Struct_1406b5b00_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406b5b00_self {
-    unsigned char _pad_0[0x38];
-    char* currentProcess;  // 38  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1406b5b00_self) == 0x40, "Struct_1406b5b00_self layout");
-}
-namespace {
 // Struct_1406b5b00_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406b5b00_holder {
     unsigned char _pad_0[0x50];
@@ -735,14 +728,6 @@ static_assert(sizeof(Struct_1406b5b00_record) == 0x30, "Struct_1406b5b00_record 
 extern "C" float Actor_CalculateCachedRadius(char* self);  // 1406a7910
 // sub_1406b5b40 -- secondary-base thunk (this = obj+0xc0): record (+0x38)->+0x50 flag bit 1 -> float at +4; else sub_1406a79d0(this-0xc0).
 namespace {
-// Struct_1406b5b40_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406b5b40_self {
-    unsigned char _pad_0[0x38];
-    char* currentProcess;  // 38  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1406b5b40_self) == 0x40, "Struct_1406b5b40_self layout");
-}
-namespace {
 // Struct_1406b5b40_loaded: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406b5b40_loaded {
     unsigned char _pad_0[0x50];
@@ -762,14 +747,6 @@ static_assert(sizeof(Struct_1406b5b40_info) == 0x30, "Struct_1406b5b40_info layo
 }
 extern "C" float Actor_ComputeScaledBoundExtent(char* self);  // 1406a79d0
 // sub_1406b5b80 -- secondary-base thunk (this = obj+0xc0): record (+0x38)->+0x50 flag bit 2 -> float at +8; else sub_1406a7a80(this-0xc0).
-namespace {
-// Struct_1406b5b80_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406b5b80_self {
-    unsigned char _pad_0[0x38];
-    char* currentProcess;  // 38  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1406b5b80_self) == 0x40, "Struct_1406b5b80_self layout");
-}
 namespace {
 // Struct_1406b5b80_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406b5b80_holder {
@@ -2151,23 +2128,22 @@ __forceinline bool IsStale_1406b5b00(unsigned char flags) { return (flags & 1) =
 // return its float at +0; else tail-call sub_1406a7910(this-0xc0).
 float Actor::DoGetMovementRadius_1406b5b00() {
     SKD_FN(1406b5b00);
+    Actor* const self = WholeObject<Actor, 0xC0>(this);  // called through the ActorState part at C0
     // this is the ActorState base at +0xC0; the fields are reached through it
-    Struct_1406b5b00_self* self /* src: GUESS (medium) */ = (Struct_1406b5b00_self*)this;
-    char* actor = (char*)this - 0xc0;
     Struct_1406b5b00_holder* holder = (Struct_1406b5b00_holder*)self->currentProcess;  // src: GUESS (medium)
     if (holder) {
         Struct_1406b5b00_record* record = (Struct_1406b5b00_record*)holder->movementBounds;  // src: GUESS (medium)
         if (record && !IsStale_1406b5b00(record->overrideFlags)) return record->radius;
     }
     // Secondary base at Actor+0xC0: forward to the primary-base implementation.
-    return Actor_CalculateCachedRadius(actor);
+    return Actor_CalculateCachedRadius((char*)self);
 }
 
 // sub_1406b5b40  name: Actor::DoGetMovementWidth  // src: LE_MAP (LE table ??_7Actor@@6BActorState@@@; SE slot 0xA of the base at +C0; CommonLib: Unk_0A)
 // sub_1406b5b40 -- secondary-base thunk (this = obj+0xc0): record (+0x38)->+0x50 flag bit 1 -> float at +4; else sub_1406a79d0(this-0xc0).
 float Actor::DoGetMovementWidth_1406b5b40() {
     SKD_FN(1406b5b40);
-    Struct_1406b5b40_self* self /* src: GUESS (medium) */ = (Struct_1406b5b40_self*)this;
+    const WholeObject<Actor, 0xC0> self(this);  // called through the ActorState part at C0
     Struct_1406b5b40_loaded* loaded;  // src: GUESS (low)
     loaded = (Struct_1406b5b40_loaded*)self->currentProcess;
     if (loaded) {
@@ -2176,21 +2152,20 @@ float Actor::DoGetMovementWidth_1406b5b40() {
         if (info && (info->overrideFlags & 2)) return info->width;
     }
     // fall back to the primary base (Actor::ComputeScaledBoundExtent, per known names)
-    return Actor_ComputeScaledBoundExtent((char*)self - 0xc0);
+    return Actor_ComputeScaledBoundExtent((char*)self);
 }
 
 // sub_1406b5b80  name: Actor::DoGetMovementLength  // src: LE_MAP (LE table ??_7Actor@@6BActorState@@@; SE slot 0xB of the base at +C0; CommonLib: Unk_0B)
 // sub_1406b5b80 -- secondary-base thunk (this = obj+0xc0): record (+0x38)->+0x50 flag bit 2 -> float at +8; else sub_1406a7a80(this-0xc0).
 float Actor::DoGetMovementLength_1406b5b80() {
     SKD_FN(1406b5b80);
-    Struct_1406b5b80_self* self /* src: GUESS (medium) */ = (Struct_1406b5b80_self*)this;
-    // self is the ActorState secondary base (obj+0xc0), not an Actor*, so offsets stay raw
+    const WholeObject<Actor, 0xC0> self(this);  // called through the ActorState part at C0
     Struct_1406b5b80_holder* holder = (Struct_1406b5b80_holder*)self->currentProcess;  // src: GUESS (medium)
     if (holder) {
         Struct_1406b5b80_record* record = (Struct_1406b5b80_record*)holder->movementBounds;  // src: GUESS (medium)
         if (record && (record->overrideFlags & 4)) return record->length;
     }
-    return Actor_UpdateHeight((char*)self - 0xc0);
+    return Actor_UpdateHeight((char*)self);
 }
 
 // sub_14067bab0  name: Actor::UpdateNoAI  // src: FO4_PDB (order: between 140679d50 and 14067bac0; same size, bytes nearly identical, no other candidate close, 2 direct neighbours paired; FO4 size 10, here 10)

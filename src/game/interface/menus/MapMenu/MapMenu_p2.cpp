@@ -25,29 +25,6 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_14099d000_self_b: the fields this code uses; src: SHAPE (3 accesses, class not known)
-struct Struct_14099d000_self_b {
-    void* movie;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x4];
-    unsigned int menuFlags;                 // 0C  src: GUESS (medium)
-    unsigned char _pad_10[0x10];        // 10
-};
-}
-
-namespace {
-// Struct_14099d000_self: the fields this code uses; src: SHAPE (6 accesses, class not known)
-struct Struct_14099d000_self {
-    unsigned char _pad_0[0x3042C];
-    signed char isLocalMapShown;  // 3042C  src: GUESS (low)
-    unsigned char _pad_3042D[0x1];
-    signed char isJournalClosed;  // 3042E  src: GUESS (low)
-    unsigned char _pad_3042F[0x12D];
-    signed char isCursorRequested;  // 3055C  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14099d000_self) == 0x3055D, "Struct_14099d000_self layout");
-}
-
-namespace {
 // Struct_14099ea50_smartObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14099ea50_smartObj {
     unsigned char _pad_0[0x20];
@@ -376,7 +353,6 @@ struct MsgBoxData {
 BSEventNotifyControl MapMenu::ProcessEvent(const MenuOpenCloseEvent* a_event_ /* src: COMMONLIB (high) */, BSTEventSourceT<MenuOpenCloseEvent>* a_eventSource) {
     SKD_FN(14099d000);
     MenuOpenCloseEvent* a_event = (MenuOpenCloseEvent*)a_event_;  // EVID1 w10: the typed parameter, read as before
-    Struct_14099d000_self* self /* src: GUESS (medium) */ = (Struct_14099d000_self*)&static_cast<BSTEventSinkT<MenuOpenCloseEvent>&>(*this);
     if (!sub_14060e990(1) && *(long long*)a_event == ((long long)g_pInterfaceStrings->journalMenu.data)) {
         // one record {vtable, 2 x 0x18 values, count at +0x30 of the values} as in retail (was: the vtable in a
         // separate local -> the provider read stale stack)
@@ -401,24 +377,24 @@ BSEventNotifyControl MapMenu::ProcessEvent(const MenuOpenCloseEvent* a_event_ /*
         valArr->two = two;
         *(long long*)&valArr->flagQword = flagQword;
         Opaque_14099d000_unusedCtx* unusedCtx;  // src: GUESS (low)
-        FxValue_AssignAndInvokeCall(((Struct_14099d000_self_b*)self)[-1].movie, str_ShowJournal, (Provider*)&rec, unusedCtx);
+        FxValue_AssignAndInvokeCall(this->uiMovie, str_ShowJournal, (Provider*)&rec, unusedCtx);
         unsigned char eventFlag2 = a_event->opening;  // src: GUESS (low)
         unsigned int showKind = 4;  // src: GUESS (low)
-        if (eventFlag2 || !self->isLocalMapShown) showKind = 7;
-        MapMenu_RegisterHandlers((char*)self - 0x30, eventFlag2 == 0, showKind);
-        bool hideFlag = !a_event->opening && !self->isLocalMapShown;  // src: GUESS (low)
-        self->isCursorRequested = hideFlag;
-        self->isJournalClosed = (a_event->opening == 0);
+        if (eventFlag2 || !this->localMapMenu.unk303FC) showKind = 7;
+        MapMenu_RegisterHandlers((char*)this, eventFlag2 == 0, showKind);
+        bool hideFlag = !a_event->opening && !this->localMapMenu.unk303FC;  // src: GUESS (low)
+        *(signed char*)&this->controlsReady = hideFlag;
+        this->localMapMenu.unk303FE = (a_event->opening == 0);
         if (!a_event->opening) {
             // TLS-held per-thread slot; value is saved and restored around the call
             {
                 AutoMemContext tag(MC_UI_SYSTEM);
-                ((Struct_14099d000_self_b*)self)[-1].menuFlags |= 4u;
-                char* vmObj = *(char**)&((Struct_14099d000_self_b*)self)[-1].movie;  // src: GUESS (medium)
+                this->menuFlags |= 4u;
+                char* vmObj = (char*)this->uiMovie;  // src: GUESS (medium)
                 ((GFxMovieView*)vmObj)->vtbl->SetMouseCursorCount((GFxMovieView*)vmObj, 1);  // class: GUESS (confidence: medium) (read, not recorded)
                 UIMessageQueue_AddMessage(g_pUIMessageQueue, &g_pInterfaceStrings->cursorMenu, 1, 0);
             }
-            self->isCursorRequested = (self->isLocalMapShown == 0);
+            *(signed char*)&this->controlsReady = ((signed char)this->localMapMenu.unk303FC == 0);
         }
     }
     return BSEventNotifyControl::kContinue;

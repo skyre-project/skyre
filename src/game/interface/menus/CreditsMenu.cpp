@@ -20,6 +20,7 @@
 #include <intrin.h>
 #include "types/Struct_140929910.h"
 #include "singletons.h"
+#include "second_base.h"
 
 
 namespace {
@@ -256,7 +257,7 @@ long long CreditsMenu::ProcessMessage(UIMessage* message /* src: GUESS (medium) 
 // sub_140929620: dispatches GFx/UI message handler actions (cases 0, 1, 2)
 void CreditsMenu::Call(Struct_140929620* params /* src: GUESS (medium) */) {
     SKD_FN(140929620);
-    char* self /* src: GUESS (low) */ = (char*)this;
+    const WholeObject<CreditsMenu, 0x30> self(this);  // called through the GFxFunctionHandler part at 30
     uint32_t code = params->unk30;  // src: GUESS (high) message code selects the case
     if (code == 0) {
         const char* def = sLanguage_General;  // src: GUESS (medium)
@@ -264,20 +265,18 @@ void CreditsMenu::Call(Struct_140929620* params /* src: GUESS (medium) */) {
         if (BSFixedString_EqualsNoCase((const char**)&fixedStrings->russian, def) ||
             (def = sLanguage_General, fixedStrings = FixedStrings_GetSingleton(), BSFixedString_EqualsNoCase((const char**)&fixedStrings->polish, def))) {
             char* buffer = (char*)params->unk20;  // src: GUESS (medium)
-            char* menuBase = self - 0x30;  // src: GUESS (medium)
             if (params->unk28 > 1) {
-                CreditsMenu_AppendTextFileToHtml(menuBase, buffer, buffer + 0x18, sCreditsFilePLRU_Interface);
+                CreditsMenu_AppendTextFileToHtml(self, buffer, buffer + 0x18, sCreditsFilePLRU_Interface);
                 return;
             }
-            CreditsMenu_SendCreditsText(menuBase, buffer, sCreditsFilePLRU_Interface);
+            CreditsMenu_SendCreditsText(self, buffer, sCreditsFilePLRU_Interface);
         } else {
             char* buffer = (char*)params->unk20;  // src: GUESS (medium)
-            char* menuBase = self - 0x30;  // src: GUESS (medium)
             if (params->unk28 > 1) {
-                CreditsMenu_AppendTextFileToHtml(menuBase, buffer, buffer + 0x18, sCreditsFile_Interface);
+                CreditsMenu_AppendTextFileToHtml(self, buffer, buffer + 0x18, sCreditsFile_Interface);
                 return;
             }
-            CreditsMenu_SendCreditsText(menuBase, buffer, sCreditsFile_Interface);
+            CreditsMenu_SendCreditsText(self, buffer, sCreditsFile_Interface);
         }
         return;
     }

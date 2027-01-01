@@ -26,6 +26,7 @@
 #include <string.h>
 #include "global_names.h"  // global names
 #include "singletons.h"
+#include "second_base.h"
 
 namespace {
 // Struct_140907d90_v35: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -616,7 +617,6 @@ skip_init:
 BSEventNotifyControl BookMenu::ProcessEvent(const BSAnimationGraphEvent* event_ /* src: COMMONLIB (ProcessEvent a_event) */, BSTEventSourceT<BSAnimationGraphEvent>* a_eventSource) {
     SKD_FN(140908800);
     BSAnimationGraphEvent* event = (BSAnimationGraphEvent*)event_;  // EVID1 w10: the typed parameter, read as before
-    BSTEventSink* self /* src: GUESS (high) */ = (BSTEventSink*)(&static_cast<BSTEventSinkT<BSAnimationGraphEvent>&>(*this));
     if (sub_1401f5040((char*)event) && (unsigned int)BSFixedString_length((char**)&((BSAnimationGraphEvent*)((void**)event))->payload.data))
         UIUtils_PlayMenuSound_920a0(event->payload.data);
     return BSEventNotifyControl::kStop;
@@ -626,11 +626,11 @@ BSEventNotifyControl BookMenu::ProcessEvent(const BSAnimationGraphEvent* event_ 
 // sub_140908840: null-checked call to sub_1402fe580(*a2 + 0x68, a1 == 0x30 ? 0 : a1 + 0x18); returns 1 on call, 0 if *a2 is null
 char BookMenu::SetupAnimEventSinks(long long* animGraphRef /* src: GUESS (medium) */) {
     SKD_FN(140908840);
-    SimpleAnimationGraphManagerHolder* self /* src: GUESS (low) */ = (SimpleAnimationGraphManagerHolder*)(void*)this;
+    const WholeObject<BookMenu, 0x30> self(this);  // called through the SimpleAnimationGraphManagerHolder part at 30
     long long animGraph = *animGraphRef;  // src: GUESS (medium) smart pointer payload
     if (!animGraph)
         return 0;
-    long long ctxArg = ((long long)self - 0x30) ? (long long)self + 0x18 : 0;  // src: GUESS (low)
+    long long ctxArg = (long long)self ? (long long)&static_cast<BSTEventSinkT<BSAnimationGraphEvent>&>(*self) : 0;  // src: GUESS (low)
     BSTEventSource_BSAnimationGraphEvent_RegisterSink((long long*)(animGraph + 0x68), ctxArg);
     return 1;
 }

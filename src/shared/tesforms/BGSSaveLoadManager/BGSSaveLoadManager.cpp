@@ -43,6 +43,7 @@
 #include "global_names.h"  // global names
 #include "singletons.h"
 #include "new_object.h"
+#include "second_base.h"
 
 namespace {
 // Struct_140621be0_a0: the fields this code uses; src: SHAPE (5 accesses, class not known)
@@ -163,30 +164,6 @@ struct Struct_1406227f0_saveEntry {
 static_assert(sizeof(Struct_1406227f0_saveEntry) == 0xBD0, "Struct_1406227f0_saveEntry layout");
 }
 
-namespace {
-// Struct_140626ab0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140626ab0_self {
-    unsigned char _pad_0[0x6C];
-    int mapCapacity;                          // 6C  src: GUESS (medium)
-    int mapFreeCount;                          // 70  src: GUESS (low)
-    int mapLastFreeIndex;                          // 74  src: GUESS (low)
-    unsigned char _pad_78[0x10];
-    void* records;  // 88  src: GUESS (low)
-    unsigned char _pad_90[0x30];
-    unsigned char characterId[0x8];           // C0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    int packed;                          // C8  src: GUESS (low)
-    unsigned char isCharacterFlagged;                // CC  src: GUESS (low)
-    unsigned char _pad_CD[0xB];
-    void* entries;  // D8  src: GUESS (low)
-    unsigned char _pad_E0[0x8];
-    unsigned int entryCount;  // E8  src: GUESS (low)
-    unsigned char _pad_EC[0x34];
-    unsigned char simulatedMode;  // 120  src: GUESS (low) (field of BGSSaveLoadManager)
-    unsigned char _pad_121[0x21B];
-    unsigned char busyFlag[0x4];  // 33C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140626ab0_self) == 0x340, "Struct_140626ab0_self layout");
-}
 namespace {
 struct EventSource;
 }
@@ -1305,14 +1282,15 @@ bool BGSSaveLoadManager::LoadMostRecentSaveGame() {
 // sub_1406269b0: conditional lookup of string-keyed entry; conditional release of temporaries; optional a1[-8] call.
 BSEventNotifyControl BGSSaveLoadManager::ProcessEvent(unsigned long long* eventKey /* src: GUESS (medium) */) {
     SKD_FN(1406269b0);
+    const WholeObject<BGSSaveLoadManager, 0x8> self(this);  // called through the BSTEventSink<RaceSexMenuEvent::NameChangedEvent> part at 08
     Slot12 nameGuard;  // src: GUESS (medium)
     char* defaultNameTmp;  // src: GUESS (low)
     char* keyNameTmp;  // src: GUESS (low)
     unsigned cleanupMask = 0;  // src: GUESS (medium)
     bool needGenerate = true;  // src: GUESS (medium)
     nameGuard.v = 0;
-    if (*(int*)(((char*)this) + 0xc8)) {
-        if (!sub_14062ea10(((char*)this) + 0x68, (unsigned long long*)(((char*)this) + 0xc8), (char*)&nameGuard.v) || !BSFixedString_length(&nameGuard.v)) {
+    if (self->currentCharacterID) {
+        if (!sub_14062ea10((char*)self->_pad_70, (unsigned long long*)&self->currentCharacterID, (char*)&nameGuard.v) || !BSFixedString_length(&nameGuard.v)) {
             needGenerate = false;
         } else {
             Struct_140624b40_lastEntry* keyStr = (Struct_140624b40_lastEntry*)BSFixedString_ctor_b0f90(&keyNameTmp, (const char*)*eventKey);  // src: GUESS (low)
@@ -1334,7 +1312,7 @@ BSEventNotifyControl BGSSaveLoadManager::ProcessEvent(unsigned long long* eventK
     if (cleanupMask & 1)
         BSFixedString_Release((clib::BSFixedString*)&keyNameTmp);
     if (needGenerate)
-        BGSSaveLoadManager_GenerateCharacterID(((char*)this) - 8);
+        BGSSaveLoadManager_GenerateCharacterID(self);
     return BSEventNotifyControl::kContinue;
 }
 
@@ -1342,21 +1320,21 @@ BSEventNotifyControl BGSSaveLoadManager::ProcessEvent(unsigned long long* eventK
 // sub_140626ab0: resets/flushes per-object state; returns 0 (type 0 full reset, type 2 quick clear).
 BSEventNotifyControl BGSSaveLoadManager::ResetState(BSSystemEvent* options /* src: GUESS (medium) */) {
     SKD_FN(140626ab0);
-    Struct_140626ab0_self* self /* src: GUESS (medium) */ = (Struct_140626ab0_self*)this;
+    const WholeObject<BGSSaveLoadManager, 0x10> self(this);  // called through the BSTEventSink<BSSystemEvent> part at 10
     int mode = (options->eventType);  // src: GUESS (high) switch-like mode selector
     if (mode) {
         if (mode == 2) {
             // quick clear: mark busy flag, then clear the 0x120 state byte
-            _InterlockedExchange((volatile long*)&self->busyFlag, 1);
-            self->simulatedMode = 0;
+            _InterlockedExchange((volatile long*)&self->unk34C, 1);
+            self->savingAllowed = 0;
             return BSEventNotifyControl::kContinue;
         }
         return BSEventNotifyControl::kContinue;
     }
-    BGSSaveLoadManager_ClearSaveEntries((char*)self - 0x10, (char*)self - 0x10 + 0x100);
-    Struct_140626ab0_entries* entries = (Struct_140626ab0_entries*)self->entries;  // src: GUESS (medium) array of 0x48-byte entries
+    BGSSaveLoadManager_ClearSaveEntries(self, &self->saveGameList);
+    Struct_140626ab0_entries* entries = (Struct_140626ab0_entries*)self->loadedEntries.data;  // src: GUESS (medium) array of 0x48-byte entries
     if (entries) {
-        unsigned int entryCount = self->entryCount;  // src: GUESS (medium) entry count
+        unsigned int entryCount = self->loadedEntries.size;  // src: GUESS (medium) entry count
         if (entryCount) {
             char* entry = (char*)&entries->nameMap;  // src: GUESS (low) first entry payload
             u64 remaining = entryCount;  // src: GUESS (medium) loop counter
@@ -1367,25 +1345,25 @@ BSEventNotifyControl BGSSaveLoadManager::ResetState(BSSystemEvent* options /* sr
                 --remaining;
             } while (remaining);
         }
-        BSTArrayHeapAllocator_Deallocate(&self->entries);
-        self->entryCount = 0;
+        BSTArrayHeapAllocator_Deallocate(&self->loadedEntries.data);
+        self->loadedEntries.size = 0;
     }
     unsigned int key[2];  // src: GUESS (low) sentinel pair
     key[0] = 0xFFFFFFFF;
     key[1] = 0;
-    if (SaveCharacterID_NotEqual((char*)&self->characterId, (char*)key))
-        SaveCharacterID_Assign((char*)&self->characterId, (char*)key);
-    if (SaveCharacterID_NotEqual((char*)key, (char*)&self->packed))
-        SaveCharacterID_Assign((char*)&self->packed, (char*)key);
+    if (SaveCharacterID_NotEqual((char*)&self->currentCharacterID, (char*)key))
+        SaveCharacterID_Assign((char*)&self->currentCharacterID, (char*)key);
+    if (SaveCharacterID_NotEqual((char*)key, (char*)&self->displayCharacterID))
+        SaveCharacterID_Assign((char*)&self->displayCharacterID, (char*)key);
     s64 packed;  // src: GUESS (low) packed ID plus modded flag
-    *(int*)&packed = self->packed;
-    *((unsigned char*)&packed + 4) = self->isCharacterFlagged & 1;
+    *(int*)&packed = self->displayCharacterID;
+    *((unsigned char*)&packed + 4) = *(unsigned char*)&self->displayCharacterModded & 1;
     BSWin32SaveDataSystemUtility* utility = BSWin32SaveDataSystemUtility_GetSingleton();  // src: GUESS (medium) singleton holding character ID
     *(long long*)&utility->currentCharacterID = packed;
-    char* records = (char*)self->records;  // src: GUESS (medium) array of 0x18-byte records
+    char* records = (char*)self->characterIDNameMap.unk20;  // src: GUESS (medium) array of 0x18-byte records
     int recordCount;  // src: GUESS (medium) number of records
     if (records) {
-        recordCount = self->mapCapacity;
+        recordCount = self->characterIDNameMap.unk04;
         if (recordCount) {
             Struct_140626ab0_record* record = (Struct_140626ab0_record*)(records + 8);  // src: GUESS (low) record payload
             do {
@@ -1398,17 +1376,17 @@ BSEventNotifyControl BGSSaveLoadManager::ResetState(BSSystemEvent* options /* sr
                 records += 0x18;
                 ++record;
             } while (recordCount);
-            recordCount = self->mapCapacity;
+            recordCount = self->characterIDNameMap.unk04;
         }
     } else {
-        self->mapCapacity = 0;
+        self->characterIDNameMap.unk04 = 0;
         recordCount = 0;
     }
-    self->mapFreeCount = recordCount;
-    self->mapLastFreeIndex = recordCount;
+    self->characterIDNameMap.unk08 = recordCount;
+    *(int*)&self->characterIDNameMap._pad_C = recordCount;
     // clear busy flag and mark state ready
-    _InterlockedExchange((volatile long*)&self->busyFlag, 0);
-    self->simulatedMode = 1;
+    _InterlockedExchange((volatile long*)&self->unk34C, 0);
+    self->savingAllowed = 1;
     return BSEventNotifyControl::kContinue;
 }
 

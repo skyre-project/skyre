@@ -330,14 +330,6 @@ struct Struct_1411e0a80_record {
 static_assert(sizeof(Struct_1411e0a80_record) == 0x10, "Struct_1411e0a80_record layout");
 }
 namespace {
-// Struct_1411e0c50_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1411e0c50_self {
-    unsigned char _pad_0[0x28];
-    unsigned long long triangles;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1411e0c50_self) == 0x30, "Struct_1411e0c50_self layout");
-}
-namespace {
 struct IAllocatorFunctor_1411e0c50 {
     void* vftable;
     __forceinline IAllocatorFunctor_1411e0c50() : vftable(vtbl_1417e1408) {}
@@ -484,17 +476,6 @@ static __forceinline void PushEdge(char* mesh /* src: GUESS (medium) */, float* 
 }
 struct NiPoint3;
 // sub_1411e5e30: gathers two (x,y) float pairs from a vertex table via a u16 index triple and calls sub_1411facd0.
-namespace {
-// Struct_1411e5e30_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-// field names: those of BSNavmesh at the same offsets
-struct Struct_1411e5e30_self {
-    unsigned char _pad_0[0x10];
-    void* vertices;  // 10
-    unsigned char _pad_18[0x10];
-    void* triangles;  // 28
-};
-static_assert(sizeof(Struct_1411e5e30_self) == 0x30, "Struct_1411e5e30_self layout");
-}
 // Opaque_1411e5ef0_ctxC: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1411e5ef0_ctxC;
 namespace {
@@ -649,16 +630,6 @@ struct RefHold {
 // sub_1411e02c0: index of the 0x10-byte entry (+0x58, count +0x68) whose word +8 is the id, -1 otherwise
 // Leaf without unwind data (no row in layout.csv), written from the retail asm (2026-11-25); it was a trap stub.
 namespace {
-// Struct_1411e02c0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-// field names: those of BSNavmesh at the same offsets
-struct Struct_1411e02c0_self {
-    unsigned char _pad_0[0x58];
-    void* doorPortals;  // 58
-    unsigned char _pad_60[0x8];
-    int doorPortalCount;  // 68  src: GUESS (medium)
-    unsigned char _pad_6C[0x4];
-};
-static_assert(sizeof(Struct_1411e02c0_self) == 0x70, "Struct_1411e02c0_self layout");
 // Struct_1411e02c0_entry: one 0x10-byte portal entry as this function reads it (id word at +8); src: SHAPE (placeholder)
 struct Struct_1411e02c0_entry {
     unsigned char _pad_0[0x8];
@@ -668,23 +639,6 @@ struct Struct_1411e02c0_entry {
 static_assert(sizeof(Struct_1411e02c0_entry) == 0x10, "Struct_1411e02c0_entry layout");
 }
 // sub_1411e0870: calls vfunc+0x20 on a1->[0x108], then runs two counted loops over a1's arrays (0xC and 0x10 strides)
-namespace {
-// Struct_1411e0870_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-// field names: those of BSNavmesh at the same offsets
-struct Struct_1411e0870_self {
-    unsigned char _pad_0[0x40];
-    void* extraEdgeInfo;  // 40
-    unsigned char _pad_48[0x8];
-    unsigned int entryCount;  // 50  src: GUESS (low)
-    unsigned char _pad_54[0x4];
-    void* doorPortals;  // 58
-    unsigned char _pad_60[0x8];
-    unsigned int count;  // 68  src: GUESS (low)
-    unsigned char _pad_6C[0x9C];
-    void* parentCell;  // 108
-};
-static_assert(sizeof(Struct_1411e0870_self) == 0x110, "Struct_1411e0870_self layout");
-}
 extern "C" void BSNavmeshTriangleDoorPortal_FixupNumericID(void* a);  // 1411ebcf0
 extern "C" void sub_14124b070(void* a, void*);
 namespace {
@@ -1174,13 +1128,12 @@ bool BSNavmesh::HasPortalTriangles(int* query /* src: GUESS (medium) */) {
 // Collects flagged adjacent triangle indices into a scrap array.
 void BSNavmesh::GetExtraEdgeInfoForTriangles(void* flaggedTris__p, void* outEdges__p) {
     SKD_FN(1411e0c50);
-    Struct_1411e0c50_self* self /* src: GUESS (low) */ = (Struct_1411e0c50_self*)this;
     ScrapArrayU16* flaggedTris /* src: GUESS (medium) */ = (ScrapArrayU16*)flaggedTris__p;
     ScrapArrayU16* outEdges /* src: GUESS (medium) */ = (ScrapArrayU16*)outEdges__p;
     uint32_t triIdx = 0;  // src: GUESS (high)
     if (flaggedTris->size) {
         do {
-            TriEntry* tri = (TriEntry*)((uintptr_t)self->triangles + 16ULL * flaggedTris->data[triIdx]);  // src: GUESS (medium)
+            TriEntry* tri = (TriEntry*)((uintptr_t)(unsigned long long)this->triangles.data + 16ULL * flaggedTris->data[triIdx]);  // src: GUESS (medium)
             uint32_t edgeBit = 1;  // src: GUESS (medium)
             uint16_t* edgePtr = tri->edges;
             u64 remaining = 3;  // src: GUESS (high)
@@ -1500,9 +1453,8 @@ float* BSNavmesh::MoveAwayFromEdge(float* out /* src: GUESS (medium) */, float* 
 // locals: src: GUESS (confidence: high) (named from their use)
 bool BSNavmesh::DoesSegmentCrossEdge(unsigned short group /* src: GUESS (low) */, unsigned int edgeIndex /* src: GUESS (low) */, float* outA /* src: GUESS (low) */, float* outB /* src: GUESS (low) */) {
     SKD_FN(1411e5e30);
-    Struct_1411e5e30_self* self /* src: GUESS (medium) */ = (Struct_1411e5e30_self*)this;
-    float* vertices = (float*)self->vertices;  // src: GUESS (medium) vertex table at +0x10 [retyped vertices -> float*: GUESS (confidence: low), read off the code]
-    unsigned short* indices = (unsigned short*)self->triangles;  // src: GUESS (medium) index table at +0x28
+    float* vertices = (float*)this->vertices.data;  // src: GUESS (medium) vertex table at +0x10 [retyped vertices -> float*: GUESS (confidence: low), read off the code]
+    unsigned short* indices = (unsigned short*)this->triangles.data;  // src: GUESS (medium) index table at +0x28
     u64 groupOffset = (unsigned long long)group * 8ULL;  // src: GUESS (medium) 4 u16 per group
     float edgeEnd[2];  // src: GUESS (medium) (x,y) pair for the first vertex
     float edgeNext[2];  // src: GUESS (medium) (x,y) pair for the second vertex
@@ -1790,9 +1742,8 @@ bool BSNavmesh::GetMatchingEdge_1411e0010(BSNavmeshTriHandle* out /* src: GUESS 
 // Leaf without unwind data (no row in layout.csv), written from the retail asm (2026-11-25); it was a trap stub.
 int BSNavmesh::GetDoorPortalArrayIndex(unsigned short id) {
     SKD_FN(1411e02c0);
-    Struct_1411e02c0_self* self = (Struct_1411e02c0_self*)this;
-    int n = self->doorPortalCount;
-    Struct_1411e02c0_entry* arr = (Struct_1411e02c0_entry*)self->doorPortals;
+    int n = this->doorPortals.size;
+    Struct_1411e02c0_entry* arr = (Struct_1411e02c0_entry*)this->doorPortals.data;
     for (int i = 0; i < n; ++i) {
         if (arr[(unsigned)i].triangle == id)
             return i;
@@ -1803,28 +1754,27 @@ int BSNavmesh::GetDoorPortalArrayIndex(unsigned short id) {
 // sub_1411e0870  name: BSNavmesh::Reset  // src: GUESS (confidence: low) (calls a subobject vfunc, then iterates two member arrays 0xC and 0x10 strides clearing entries; retu)
 long long BSNavmesh::Reset(char* context /* src: GUESS (low) */) {
     SKD_FN(1411e0870);
-    Struct_1411e0870_self* self /* src: GUESS (high) */ = (Struct_1411e0870_self*)this;
     // Subobject at +0x108 gets its vfunc at +0x20 called first.
-    char* subObj = (char*)self->parentCell;  // src: GUESS (medium)
+    char* subObj = (char*)this->parentCell;  // src: GUESS (medium)
     (*(void (**)(void*))(*(char**)subObj + 0x20))(subObj);
-    unsigned entryCount = self->entryCount;  // src: GUESS (medium)
+    unsigned entryCount = this->extraEdgeInfo.size;  // src: GUESS (medium)
     long long byteOffset16 = 0;  // src: GUESS (medium)
     if (entryCount) {
         // First array: 12-byte entries at +0x40, each passed to sub_14124b070.
         long long byteOffset12 = 0;  // src: GUESS (medium)
         s64 remaining12 = entryCount;  // src: GUESS (medium)
         do {
-            sub_14124b070((char*)self->extraEdgeInfo + byteOffset12, context);
+            sub_14124b070((char*)this->extraEdgeInfo.data + byteOffset12, context);
             byteOffset12 += 0xC;
             --remaining12;
         } while (remaining12);
     }
-    long long count = self->count;  // src: GUESS (medium)
+    long long count = this->doorPortals.size;  // src: GUESS (medium)
     if ((unsigned)count) {
         // Second array: 16-byte entries at +0x58, each passed to sub_1411ebcf0.
         s64 remaining16 = count;  // src: GUESS (medium)
         do {
-            BSNavmeshTriangleDoorPortal_FixupNumericID((char*)self->doorPortals + byteOffset16);
+            BSNavmeshTriangleDoorPortal_FixupNumericID((char*)this->doorPortals.data + byteOffset16);
             byteOffset16 += 0x10;
             --remaining16;
         } while (remaining16);

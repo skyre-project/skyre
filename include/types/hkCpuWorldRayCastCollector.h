@@ -37,10 +37,8 @@ struct hkCpuWorldRayCastCollector : public hkpBroadPhaseCastCollector, public hk
 
     // flat union member was: const hkCpuWorldRayCastCollector_vtbl* vtbl;  // classhdr: vtable access
 
-    float unk10;                              // 10
-    unsigned char _pad_14[0x4];
-    float unk18;                              // 18
-    unsigned char _pad_1C[0x4];
+    void* __vftable_hkAabbTreeCollector_;     // 10  // src: EXE (RTTI: the collector of hkAabbTreeQueryUtils for hkAabbTreeAabb)
+    void* __vftable_hkAabbTreeCollector16_;   // 18  // src: EXE (RTTI: the collector of hkAabbTreeQueryUtils for hkAabbTreeAabb16)
     hkpCollisionFilter* filter;               // 20
     float hitFraction;                        // 28
     bool hit;                                 // 2C
@@ -67,5 +65,5 @@ static_assert(offsetof(hkCpuWorldRayCastCollector, nextFreeResult) == 0x48, "hkC
 static_assert(offsetof(hkCpuWorldRayCastCollector, workInput) == 0x50, "hkCpuWorldRayCastCollector layout");
 static_assert(offsetof(hkCpuWorldRayCastCollector, fixedBufferRayHitCollector) == 0x80, "hkCpuWorldRayCastCollector layout");
 static_assert(offsetof(hkCpuWorldRayCastCollector, earlyOutHitFraction) == 0x90, "hkCpuWorldRayCastCollector layout");
-static_assert(offsetof(hkCpuWorldRayCastCollector, unk10) == 0x10, "hkCpuWorldRayCastCollector layout");
-static_assert(offsetof(hkCpuWorldRayCastCollector, unk18) == 0x18, "hkCpuWorldRayCastCollector layout");
+static_assert(offsetof(hkCpuWorldRayCastCollector, __vftable_hkAabbTreeCollector_) == 0x10, "hkCpuWorldRayCastCollector layout");
+static_assert(offsetof(hkCpuWorldRayCastCollector, __vftable_hkAabbTreeCollector16_) == 0x18, "hkCpuWorldRayCastCollector layout");

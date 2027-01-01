@@ -3,6 +3,7 @@
 // scale vector when that is not 1), its extra vector and its radius. Returns the shape, or null when the index is out of range.
 // While it runs it sets a thread-local marker (slot 0x768 of the thread block) to 0x35 and puts the old value back on exit.
 #include "types/hkPackedNiTriStripsShape.h"
+#include "second_base.h"
 
 #include <cstddef>
 #include <intrin.h>
@@ -117,13 +118,14 @@ __forceinline void StoreCorner(Struct_141086720_vertex* corner, const Struct_141
 
 }  // namespace
 
-extern "C" void* sub_141086720(hkPackedNiTriStripsShape* self /* src: GUESS (high) */,
+extern "C" void* sub_141086720(void* basePart /* src: GUESS (high) */,
                                unsigned int index /* src: GUESS (high) */,
                                Struct_141086720_triangleShape* triangleShape /* src: GUESS (high) */) {
     Struct_141086720_threadBlock* threadBlock = CurrentThreadBlock();
     const unsigned int savedMarker = threadBlock->threadMarker;
     threadBlock->threadMarker = 0x35;
 
+    const WholeObject<hkPackedNiTriStripsShape, 0x20> self(basePart);  // called through the hkpShapeContainer part at 20
     const Struct_141086720_mesh* mesh = (Struct_141086720_mesh*)self->meshData;
     index &= 0xFFFFFFu;
     if (index >= mesh->triangleCount) {
@@ -134,7 +136,7 @@ extern "C" void* sub_141086720(hkPackedNiTriStripsShape* self /* src: GUESS (hig
     const Struct_141086720_triangleRef* triangle = &mesh->triangles[index];
 
     if (triangleShape) {
-        triangleShape->radius = self->unk90;
+        triangleShape->radius = self->radius;
         _mm_storeu_ps(triangleShape->extrusion, _mm_setzero_ps());
         triangleShape->memSizeAndFlags = 0x1FFFF;
         triangleShape->userData = nullptr;
@@ -148,9 +150,9 @@ extern "C" void* sub_141086720(hkPackedNiTriStripsShape* self /* src: GUESS (hig
     StoreCorner(&triangleShape->vertex[2], ((Struct_141086720_mesh*)self->meshData)->vertices[triangle->vertex2]);
 
     // Scale the three corners unless the x scale is exactly 1. An unordered (NaN) x is left alone, as the retail compare does.
-    const float scaleX = ((float*)&self->unk80)[0];
+    const float scaleX = ((float*)&self->scale)[0];
     if (scaleX < kFloat_1_copy10 || scaleX > kFloat_1_copy10) {
-        const __m128 scale = _mm_loadu_ps(((float*)&self->unk80));
+        const __m128 scale = _mm_loadu_ps(((float*)&self->scale));
         for (int corner = 0; corner < 3; ++corner) {
             float* position = &triangleShape->vertex[corner].x;
             _mm_storeu_ps(position, _mm_mul_ps(_mm_loadu_ps(position), scale));

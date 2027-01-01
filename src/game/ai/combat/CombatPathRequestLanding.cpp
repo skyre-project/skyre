@@ -70,7 +70,7 @@ extern "C" void CombatPathRequest_CombatPathingRequestAdapter_LoadGame(void* p, 
 char* CombatPathRequestLanding::Construct_1408db080(TESObjectREFR* ref /* src: GUESS (medium) */, float valueA /* src: GUESS (low) */, int valueB /* src: GUESS (low) */, float valueC /* src: GUESS (low) */) {
     SKD_FN(1408db080);
     CombatPathRequestLanding* record /* src: GUESS (medium) */ = this;
-    record->unk00 = 0;
+    record->combatPath = 0;
     record->landingRefHandle = 0;
     record->heading = valueA;
     record->landingType = valueB;

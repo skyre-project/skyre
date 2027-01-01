@@ -119,14 +119,6 @@ struct Struct_1401f32b0_messageIcon {
 };
 }
 extern "C" char DAT_1420dbb88[];
-namespace {
-// Struct_1401f2bd0_self: a record only this function uses, as far as it is known; src: SHAPE (used as TESTexture by the code it comes from or goes to, field names from there)
-struct Struct_1401f2bd0_self {
-    unsigned char _pad_0[0x8];
-    void* textureName;  // 08
-};
-static_assert(sizeof(Struct_1401f2bd0_self) == 0x10, "Struct_1401f2bd0_self layout");
-}
 extern "C" long long BSFixedString_length(void* self);
 extern "C" __declspec(dllimport) int _stricmp(const char*, const char*);
 // Opaque_1401f3090_Source: an object the code only passes on; src: SHAPE (class not known)
@@ -242,16 +234,15 @@ const char* TESTexture::GetMessageIconName(TESForm* self, TESObjectREFR* arg /* 
 // sub_1401f2bd0  name: TESTexture::CompareComponent  // src: FO4_PDB (?CompareComponent@TESTexture@@QEAA_NPEAVBaseFormComponent@@@Z, best candidate within its source file (tools: small pool), confidence: medium: score 8.7, 8.7 above the next one)
 bool TESTexture::CompareComponent(BaseFormComponent* form /* src: GUESS (medium) */) {
     SKD_FN(1401f2bd0);
-    Struct_1401f2bd0_self* self /* src: GUESS (medium) */ = (Struct_1401f2bd0_self*)this;
     TESTexture* texture = (TESTexture*)RTDynamicCast_a97da(form, 0, BaseFormComponent_TypeDescriptor, TESTexture_TypeDescriptor, 0);  // src: GUESS (medium)
     if (texture) {
         char* const* textureName = (char* const*)&texture->textureName;  // src: GUESS (medium)
-        if ((int)BSFixedString_length(&self->textureName) == 0 &&
+        if ((int)BSFixedString_length(&this->textureName) == 0 &&
             (int)BSFixedString_length((void*)textureName) == 0)
             return false;
-        int selfNameKey = BSFixedString_length(&self->textureName);  // src: GUESS (low)
+        int selfNameKey = BSFixedString_length(&this->textureName);  // src: GUESS (low)
         if (selfNameKey == (int)BSFixedString_length((void*)textureName) &&
-            _stricmp((const char*)self->textureName, *(const char**)textureName) == 0)
+            _stricmp((const char*)this->textureName.data, *(const char**)textureName) == 0)
             return false;
     }
     return true;

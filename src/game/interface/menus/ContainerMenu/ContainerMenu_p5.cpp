@@ -207,14 +207,6 @@ struct FxResponseArgs2 {
 
 }
 namespace {
-// Struct_140913ac0_self: the part of an object this function uses; src: SHAPE (a view, used as ContainerMenu by the code it comes from or goes to, field names from there)
-struct Struct_140913ac0_self {
-    unsigned char _pad_0[0x78];
-    unsigned char plantedPoisons[0x8];  // 78  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140913ac0_self) == 0x80, "Struct_140913ac0_self layout");
-}
-namespace {
 // Struct_140913ac0_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140913ac0_arr {
     unsigned char _pad_0[0x8];
@@ -225,8 +217,6 @@ struct Struct_140913ac0_arr {
 static_assert(sizeof(Struct_140913ac0_arr) == 0x18, "Struct_140913ac0_arr layout");
 }
 struct PlayerCharacter;
-// Opaque_140913ac0_self: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140913ac0_self;
 namespace {
 // Struct_140913ac0_entryPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140913ac0_entryPtr {
@@ -345,7 +335,7 @@ void ContainerMenu::CheckPlayerPlacedItem(void* entryPtr__p) {
         RefRelease guard = {refObj};  // src: GUESS (low)
         BGSEntryPoint_HandleEntryPoint(0x54, (Obj*)g_pPlayer, (Obj*)refObj, (Obj*)entry, &distance);
         if (distance > 0.0f) {
-            Struct_140913ac0_arr* arr = (Struct_140913ac0_arr*)((Struct_140913ac0_self*)((Opaque_140913ac0_self*)this))->plantedPoisons;  // src: GUESS (medium)
+            Struct_140913ac0_arr* arr = (Struct_140913ac0_arr*)&this->plantedPoisons;  // src: GUESS (medium)
             void* allocCtx[3];  // src: GUESS (medium)
             allocCtx[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
             allocCtx[1] = arr;

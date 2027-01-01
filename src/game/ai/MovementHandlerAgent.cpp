@@ -5,14 +5,8 @@
 #include "mem_tag_scope_field64.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "second_base.h"
 
-namespace {
-// Struct_141223f90_a: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_141223f90_a {
-    char* unk00;                        // 00
-    unsigned char _pad_8[0x10];         // 08
-};
-}
 extern "C" char vtbl_141ac6b70[];
 extern "C" char vtbl_141ac6be0[];
 extern "C" char DAT_141ac6b70[];
@@ -68,8 +62,8 @@ MovementHandlerAgent* MovementHandlerAgent::DeletingDtor(unsigned int freeMemory
 // locals: src: GUESS (confidence: low) (named from their use)
 void MovementHandlerAgent::GetHandlerAgentType() {
     SKD_FN(141223f90);
-    char* a = (char*)this;
-    char* owner = ((Struct_141223f90_a*)a)[-1].unk00;
-    ((void (*)(char*))((const MovementAgent_vtbl*)owner)->GetAgentType)((a - 0x18));  // class: GUESS (confidence: medium) (read, not recorded)
+    const WholeObject<MovementHandlerAgent, 0x18> self(this);  // called through the IMovementHandlerAgent part at 18
+    char* owner = *(char**)self;
+    ((void (*)(char*))((const MovementAgent_vtbl*)owner)->GetAgentType)((char*)self);  // class: GUESS (confidence: medium) (read, not recorded)
     return;
 }

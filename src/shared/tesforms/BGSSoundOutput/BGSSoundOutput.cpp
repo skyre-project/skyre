@@ -12,6 +12,7 @@
 #include <new>
 #include "types/BGSSoundOutput__DynamicAttenuationCharacteristics.h"
 #include "global_names.h"  // global names
+#include "second_base.h"
 
 namespace {
 // Struct_14032afa0_speakerOutputs: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -317,10 +318,9 @@ void BGSSoundOutput::ClearData() {
 // out-array, scaled by the retail 0.01 constant (DAT_141b5bdd0). a2 > 2 / a4 > 8 / no table: zero a4 floats, return 0.
 char BGSSoundOutput::DoGetSpeakerBias_14032b640(unsigned int speakerType /* src: GUESS (low) */, int channel /* src: GUESS (low) */, unsigned int count /* src: GUESS (medium) */, float* outBias /* src: GUESS (medium) */) {
     SKD_FN(14032b640);
-    // `this` is the BSISoundOutputModel sub-object at +0x20 (retail: BGSSoundOutput's vtable for BSISoundOutputModel, slot 0x3); the object is `outer`
-    BGSSoundOutput* outer = reinterpret_cast<BGSSoundOutput*>(reinterpret_cast<char*>(this) - 0x20);
+    const WholeObject<BGSSoundOutput, 0x20> self(this);  // called through the BSISoundOutputModel part at 20
     // +0x18 is not a typed member in the header (inGameFormFlags), so it is read as a raw pointer
-    unsigned char* table = (unsigned char*)outer->speakerOutputs;  // src: GUESS (medium)
+    unsigned char* table = (unsigned char*)self->speakerOutputs;  // src: GUESS (medium)
     if (table && speakerType <= 2 && count <= 8) {
         int row = channel + 1;  // src: GUESS (medium)
         if (speakerType != 2)
@@ -339,9 +339,8 @@ char BGSSoundOutput::DoGetSpeakerBias_14032b640(unsigned int speakerType /* src:
 // Returns true if (obj ? obj->vfunc8() : FLT_MAX) > a2, where obj = this->[+0x10].
 bool BGSSoundOutput::DoGetAudibility_14032b860(float distance /* src: GUESS (medium) */) {
     SKD_FN(14032b860);
-    // `this` is the BSISoundOutputModel sub-object at +0x20 (retail: BGSSoundOutput's vtable for BSISoundOutputModel, slot 0x5); the object is `outer`
-    BGSSoundOutput* outer = reinterpret_cast<BGSSoundOutput*>(reinterpret_cast<char*>(this) - 0x20);
-    BGSSoundOutput__DynamicAttenuationCharacteristics* obj = outer->attenuation;  // src: GUESS (medium) -- +0x10 is not a pointer in the header; kept as raw access
+    const WholeObject<BGSSoundOutput, 0x20> self(this);  // called through the BSISoundOutputModel part at 20
+    BGSSoundOutput__DynamicAttenuationCharacteristics* obj = self->attenuation;  // src: GUESS (medium) -- +0x10 is not a pointer in the header; kept as raw access
     float audibility = obj ? (*(float (**)(void*))(*(char**)obj + 8))(obj) : 3.402823466e+38f;  // src: GUESS (medium) -- vfunc at +0x8 of obj's vtable, else FLT_MAX
     return audibility > distance;
 }
@@ -350,11 +349,9 @@ bool BGSSoundOutput::DoGetAudibility_14032b860(float distance /* src: GUESS (med
 // sub_14032b8d0: returns true if flags at +8 have bit 1 set, or a2 differs from both sub_14055a430() and sub_14055a420().
 bool BGSSoundOutput::DoGetSupportsMonitor_14032b8d0(unsigned int a_arg1 /* src: GUESS (medium) */) {
     SKD_FN(14032b8d0);
-    // `this` is the BSISoundOutputModel sub-object at +0x20 (retail: BGSSoundOutput's vtable for BSISoundOutputModel, slot 0x9); the object is `outer`
-    BGSSoundOutput* outer = reinterpret_cast<BGSSoundOutput*>(reinterpret_cast<char*>(this) - 0x20);
-    BGSSoundOutput* self = this;
+    const WholeObject<BGSSoundOutput, 0x20> self(this);  // called through the BSISoundOutputModel part at 20
     bool result;  // src: GUESS (medium)
-    if (((*(unsigned int*)&outer->data.flags) >> 1) & 1) {
+    if ((*(unsigned int*)&self->data >> 1) & 1) {
         result = true;
     } else if (a_arg1 == GetGlobal_5a430()) {
         result = false;

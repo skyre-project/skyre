@@ -16,40 +16,13 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 #include "types/NiPoint3.h"
-
-namespace {
-// Struct_141233870_self_b: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_141233870_self_b {
-    char* owner;  // 00  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_141233ae0_owner_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_141233ae0_owner_b {
-    char* movementState;  // 00  src: GUESS (medium)
-};
-}
+#include "second_base.h"
 
 namespace {
 // Struct_141233ae0_v11: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141233ae0_v11 {
     unsigned char _pad_0[0x4];
     float angleY;  // 04  src: GUESS (low)
-};
-}
-
-namespace {
-// Struct_141233bd0_a: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_141233bd0_a {
-    void*** movementState;  // 00  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_141233cd0_a: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_141233cd0_a {
-    void*** movementState;  // 00  src: GUESS (medium)
 };
 }
 
@@ -61,15 +34,6 @@ struct Struct_141233ae0_xform {
     int unk2C;                          // 2C
 };
 static_assert(sizeof(Struct_141233ae0_xform) == 0x30, "Struct_141233ae0_xform layout");
-}
-
-namespace {
-// Struct_141233870_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141233870_self {
-    unsigned char _pad_0[0x8];
-    void* registerInterface;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141233870_self) == 0x10, "Struct_141233870_self layout");
 }
 
 namespace {
@@ -120,26 +84,7 @@ extern "C" int DAT_1433511a8;
 extern "C" char DAT_1433511a0[];
 
 namespace {
-// Struct_141233ae0_owner: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141233ae0_owner {
-    unsigned char _pad_0[0x8];
-    void* iface;  // 08  src: GUESS (low)
-};
-static_assert(sizeof(Struct_141233ae0_owner) == 0x10, "Struct_141233ae0_owner layout");
 
-// Struct_1412336e0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1412336e0_self {
-    unsigned char _pad_0[0x8];
-    void* provider;  // 08  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1412336e0_self) == 0x10, "Struct_1412336e0_self layout");
-
-// Struct_141233460_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141233460_self {
-    unsigned char _pad_0[0x8];
-    void* provider;  // 08  src: GUESS (low)
-};
-static_assert(sizeof(Struct_141233460_self) == 0x10, "Struct_141233460_self layout");
 }
 
 // sub_141233190  name: MovementStateTweener::MovementStateTweener  // src: FO4_PDB (??0MovementStateTweener@@QEAA@XZ, best candidate within its source file (tools: small pool), confidence: medium: score 9.4, 5.7 above the next one)
@@ -182,10 +127,10 @@ void MovementStateTweener::FinishTween() {
 // Calls this[-1]->vfn[0x10](), then this->vfn[0x18](&tmp) with tmp = {0,0}, then sub_1411b6bf0(out, &tmp).
 void MovementStateTweener::DoGetPathingLocation(char* out /* src: GUESS (low) */) {
     SKD_FN(141233400);
-    IMovementState* self /* src: GUESS (medium) */ = (IMovementState*)(void*)this;
-    char* obj = *(char**)((char*)self - 8);  // src: GUESS (medium) secondary-base adjustor at this-8
+    const WholeObject<MovementStateTweener, 0x18> self(this);  // called through the IMovementState part at 18
+    char* obj = (char*)self->movementState;  // src: GUESS (medium) secondary-base adjustor at this-8
     (*(void (**)(void*))(*(char**)obj + 0x10))(obj);
-    char* vt = *(char**)self;  // src: GUESS (medium) vtable pointer of self
+    char* vt = *(char**)this;  // src: GUESS (medium) vtable pointer of self
     // splitlocal_fix: retail stack record rsp+0x20..0x2c {tmpVel +0x0, tmpExtra +0x8} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v6[0x0 + 0x10];
     using slf_v6_t0 = long long;
@@ -196,35 +141,35 @@ void MovementStateTweener::DoGetPathingLocation(char* out /* src: GUESS (low) */
     static_assert(sizeof(slf_v6_t1) <= 0x4, "splitlocal_fix: tmpExtra overruns its retail slot");
     tmpVel = 0;
     tmpExtra = 0;
-    self->DoGetLocation((clib::NiPoint3*)&tmpVel);
+    (&static_cast<IMovementState&>(*self))->DoGetLocation((clib::NiPoint3*)&tmpVel);
     BSPathingLocation_SetLocation(out, (char*)&tmpVel);
     (void)tmpExtra;
 }
 
 // sub_141233460  name: MovementStateTweener::DoGetLocation  // src: COMMONLIB (IMovementState vtable slot 0x3: virtual void DoGetLocation(NiPoint3& a_retLocation); class from RTTI, vtbl_141ac9b90)
-// self is the IMovementState sub-object: [self-8] is the wrapped movement state, [self+8] an interface provider.
+// movementState is the wrapped movement state, the field behind the IMovementState part an interface provider.
 // Without the tween-transform interface (vfunc +0x18 lookup of DAT_143351160) the call is forwarded to the wrapped
 // state. With it: reads the wrapped state's location and rotation, the interface's transform (vfunc +0x8), and
 // returns the location in the interface's space: R^T * (location - T.translate) / T.scale, summed in retail's
 // order ((R^T * -translate) + (R^T * location)).
 void MovementStateTweener::DoGetLocation(float* out /* src: GUESS (high) */) {
     SKD_FN(141233460);
-    Struct_141233460_self* self = (Struct_141233460_self*)this;
-    Struct_141233460_ifc* provider = (Struct_141233460_ifc*)self->provider;  // src: GUESS (high)
+    const WholeObject<MovementStateTweener, 0x18> self(this);  // called through the IMovementState part at 18
+    Struct_141233460_ifc* provider = (Struct_141233460_ifc*)self->registerInterface;  // src: GUESS (high)
     Struct_141233460_ifc* ifc;  // src: GUESS (high)
     if (!provider || (ifc = (Struct_141233460_ifc*)((void* (*)(void*, void*))((void**)provider->unk00)[3])(provider, IMovementQueryTweener_TypeString)) == 0) {
-        void* inner = *(void**)((char*)self - 8);  // src: GUESS (high)
+        void* inner = self->movementState;  // src: GUESS (high)
         ((void (*)(void*, float*))(*(void***)inner)[3])(inner, out);
         return;
     }
     Transform state;  // rbp-0x41: rotation, location, scale 1  // src: GUESS (medium)
     Transform t;  // rbp-0x79  // src: GUESS (medium)
-    void* inner = *(void**)((char*)self - 8);  // src: GUESS (high)
+    void* inner = self->movementState;  // src: GUESS (high)
     state.pos[0] = 0.0f;
     state.pos[1] = 0.0f;
     state.pos[2] = 0.0f;
     ((void (*)(void*, float*))(*(void***)inner)[3])(inner, state.pos);
-    IMovementState_GetRotation((MovementStateTweener*)*(void**)((char*)self - 8), state.rot);
+    IMovementState_GetRotation((MovementStateTweener*)self->movementState, state.rot);
     state.scale = 1.0f;
     t.pos[0] = 0.0f;
     t.pos[1] = 0.0f;
@@ -247,21 +192,21 @@ void MovementStateTweener::DoGetLocation(float* out /* src: GUESS (high) */) {
 }
 
 // sub_1412336e0  name: MovementStateTweener::DoGetEulerAngles  // src: COMMONLIB (IMovementState vtable slot 0x4: virtual void DoGetEulerAngles(NiPoint3& a_retAngles); class from RTTI, vtbl_141ac9b90)
-// self is the IMovementState sub-object: [self-8] is the wrapped movement state, [self+8] an interface provider.
+// movementState is the wrapped movement state, the field behind the IMovementState part an interface provider.
 // Without the tween-transform interface (vfunc +0x18 lookup of DAT_143351160) the call is forwarded to the wrapped
 // state. With it: takes the wrapped state's rotation matrix (sub_1411d66a0), the interface's transform (vfunc
 // +0x8, a NiTransform whose translation is zeroed first), multiplies the transposed interface rotation by the
 // state rotation (sub_1401d6580) and converts the product to Euler angles (sub_140edf800 -> out z, x, y slots).
 void MovementStateTweener::DoGetEulerAngles(float* out /* src: GUESS (medium) */) {
     SKD_FN(1412336e0);
-    Struct_1412336e0_self* self /* src: GUESS (high) */ = (Struct_1412336e0_self*)this;
-    Struct_141233460_ifc* provider = (Struct_141233460_ifc*)self->provider;  // src: GUESS (medium) interface provider at [self+8]
+    const WholeObject<MovementStateTweener, 0x18> self(this);  // called through the IMovementState part at 18
+    Struct_141233460_ifc* provider = (Struct_141233460_ifc*)self->registerInterface;  // src: GUESS (medium) interface provider at [self+8]
     Struct_141233460_ifc* ifc;  // src: GUESS (medium) tween-transform interface
     if (provider)
         ifc = (Struct_141233460_ifc*)((void* (*)(void*, void*))((void**)provider->unk00)[3])(provider, IMovementQueryTweener_TypeString);
     else
         ifc = 0;
-    MovementStateTweener* inner = (MovementStateTweener*)*(void**)((char*)self - 8);  // src: GUESS (medium) wrapped movement state
+    MovementStateTweener* inner = (MovementStateTweener*)self->movementState;  // src: GUESS (medium) wrapped movement state
     if (!ifc) {
         inner->RegisterWithController((void*)out);
         return;
@@ -293,14 +238,14 @@ void MovementStateTweener::DoGetEulerAngles(float* out /* src: GUESS (medium) */
 // Calls a vtable method on a sub-object, builds a 3x3 matrix via sub_14120e350, and returns the length of a transformed offset vector (or forwards a virtual call's float result).
 float MovementStateTweener::GetTweenDistance() {
     SKD_FN(141233870);
-    Struct_141233870_self* self /* src: GUESS (medium) */ = (Struct_141233870_self*)this;
+    const WholeObject<MovementStateTweener, 0x18> self(this);  // called through the IMovementState part at 18
     IMovementControllerRegisterInterface* child = (IMovementControllerRegisterInterface*)self->registerInterface;  // src: GUESS (low)
     char* lookup;  // src: GUESS (low)
     if (child)
         lookup = (char*)child->GetInterface_3(IMovementQueryTweener_TypeString);
     else
         lookup = 0;
-    IMovementState* owner = (IMovementState*)((Struct_141233870_self_b*)self)[-1].owner;  // src: GUESS (low)
+    IMovementState* owner = (IMovementState*)self->movementState;  // src: GUESS (low)
     if (lookup) {
         V3f pos;  // src: GUESS (medium)
         *(unsigned long long*)&pos = 0;
@@ -314,7 +259,7 @@ float MovementStateTweener::GetTweenDistance() {
         offset.z = g_HighProcessData_ctor_float_2;
         int outCount = 0;  // src: GUESS (low)
         ((IMovementQueryTweener*)lookup)->GetSpeeds(&offset, (float*)&outCount);
-        IMovementState* ownerRef = *(IMovementState**)&((Struct_141233870_self_b*)self)[-1].owner;  // src: GUESS (low)
+        IMovementState* ownerRef = self->movementState;  // src: GUESS (low)
         float scale = ownerRef->DoGetMovementSpeed();  // src: GUESS (medium)
         float dirX = NiPoint3_UNIT_Y;  // src: GUESS (low)
         float dirY = g_BSCubeMapCamera_SetFace_float_4;  // src: GUESS (low)
@@ -336,9 +281,8 @@ float MovementStateTweener::GetTweenDistance() {
 // body: MUDCRAB (skyrim/ai/movement/MovementStateTweener_12331d0.cpp)
 float MovementStateTweener::GetAdjustedValue() {
     SKD_FN(141233a40);
-    // `this` is the IMovementState sub-object at +0x18 (retail: MovementStateTweener's vtable for IMovementState, slot 0x6); the object is `outer`
-    MovementStateTweener* outer = reinterpret_cast<MovementStateTweener*>(reinterpret_cast<char*>(this) - 0x18);
-    IMovementControllerRegisterInterface* registry = outer->registerInterface;  // src: GUESS (medium) subobject stored at this+8
+    const WholeObject<MovementStateTweener, 0x18> self(this);  // called through the IMovementState part at 18
+    IMovementControllerRegisterInterface* registry = self->registerInterface;  // src: GUESS (medium) subobject stored at this+8
     IMovementControllerRegisterInterface* queryObj = registry
         ? (IMovementControllerRegisterInterface*)((void* (*)(void*, void*))(*(MovementControllerNPC_vtbl**)registry)->GetInterface_3)(registry, IMovementQueryTweener_TypeString)
         : nullptr;
@@ -349,11 +293,11 @@ float MovementStateTweener::GetAdjustedValue() {
         pos[2] = g_HighProcessData_ctor_float_2;
         float outValue = 0.0f;  // src: GUESS (medium) out-param of vtbl[0x10]
         ((void (*)(void*, float*, float*))(*(MovementControllerNPC_vtbl**)queryObj)->GetInterface)(queryObj, pos, &outValue);
-        void* owner = *(void**)((char*)this - 8);  // src: GUESS (medium) owning object at this-8
+        void* owner = self->movementState;  // src: GUESS (medium) owning object at this-8
         float baseValue = (*(float (**)(void*))(*(char**)owner + 0x30))(owner);  // src: GUESS (medium) base result
         return baseValue - outValue;
     }
-    void* owner = *(void**)((char*)this - 8);  // src: GUESS (medium) owning object at this-8
+    void* owner = self->movementState;  // src: GUESS (medium) owning object at this-8
     return (*(float (**)(void*))(*(char**)owner + 0x30))(owner);
 }
 
@@ -362,14 +306,14 @@ float MovementStateTweener::GetAdjustedValue() {
 // Dispatch on a1->[+8] interface: either accumulate transform via callees, or fallback vcall on a2.
 void MovementStateTweener::DoGetMovementRotation(char* out /* src: GUESS (low) */) {
     SKD_FN(141233ae0);
-    Struct_141233ae0_owner* owner /* src: GUESS (low) */ = (Struct_141233ae0_owner*)this;
-    IMovementControllerRegisterInterface* iface = (IMovementControllerRegisterInterface*)owner->iface;  // src: GUESS (medium)
+    const WholeObject<MovementStateTweener, 0x18> self(this);  // called through the IMovementState part at 18
+    IMovementControllerRegisterInterface* iface = (IMovementControllerRegisterInterface*)self->registerInterface;  // src: GUESS (medium)
     Struct_141233460_ifc* transformObj;  // src: GUESS (medium)
     if (iface)
         transformObj = (Struct_141233460_ifc*)iface->GetInterface_3(IMovementQueryTweener_TypeString);
     else
         transformObj = 0;
-    IMovementState* ctrl = (IMovementState*)((Struct_141233ae0_owner_b*)owner)[-1].movementState;  // src: GUESS (low)
+    IMovementState* ctrl = (IMovementState*)self->movementState;  // src: GUESS (low)
     if (transformObj) {
         // splitlocal_fix: retail stack record rsp+0x20..0x2c {eulerAngles +0x0, angleX +0x8} as ONE object (were separate locals)
         alignas(16) unsigned char slf_v11[0x0 + 0x10];  // src: GUESS (low)
@@ -421,16 +365,16 @@ MovementStateTweener* MovementStateTweener::DeletingDtor(unsigned int freeFlags 
 // sub_141233bd0  name: MovementStateTweener::DoGetCurrentMaxSpeeds  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x8 of IMovementState; 1 of 1 other sourced functions in this slot have the name)
 void MovementStateTweener::DoGetCurrentMaxSpeeds_141233bd0() {
     SKD_FN(141233bd0);
-    char* a = (char*)this;
-    void*** o = ((Struct_141233bd0_a*)a)[-1].movementState;
+    const WholeObject<MovementStateTweener, 0x18> self(this);  // called through the IMovementState part at 18
+    void*** o = (void***)self->movementState;
     ((void (*)(void*))((const IMovementState_vtbl*)(*o))->DoGetCurrentMaxSpeeds)(o);  // class: GUESS (confidence: medium) (read, not recorded)
 }
 
 // sub_141233cd0  name: MovementStateTweener::DoGetIdleThresholds  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x10 of IMovementState; 1 of 1 other sourced functions in this slot have the name)
 void MovementStateTweener::DoGetIdleThresholds_141233cd0() {
     SKD_FN(141233cd0);
-    char* a = (char*)this;
-    void*** o = ((Struct_141233cd0_a*)a)[-1].movementState;
+    const WholeObject<MovementStateTweener, 0x18> self(this);  // called through the IMovementState part at 18
+    void*** o = (void***)self->movementState;
     ((void (*)(void*))((const IMovementState_vtbl*)(*o))->DoGetIdleThresholds)(o);  // class: GUESS (confidence: medium) (read, not recorded)
 }
 

@@ -917,13 +917,12 @@ char* BSPathingSolution::GetLastNode() {
 // Linear search over 0x38-byte records (count at +0x80) for record; returns index or -1.
 int BSPathingSolution::GetVirtualPathingNodeIndex(char* record /* src: GUESS (medium) */) {
     SKD_FN(14120a560);
-    Struct_141204a20* self = (Struct_141204a20*)this;
-    unsigned int count = self->virtualNodeCount;  // src: GUESS (medium)
+    unsigned int count = this->virtualPathingNodesSize;  // src: GUESS (medium)
     unsigned int index = 0;  // src: GUESS (medium)
     if (!count) return -1;
     while (1) {
-        char* recordBase = (char*)&self->virtualNodes;  // src: GUESS (low)
-        if (self->virtualNodeCapacity >= 0) recordBase = (char*)self->virtualNodes;
+        char* recordBase = (char*)&this->virtualNodes;  // src: GUESS (low)
+        if (this->virtualNodeCapacity >= 0) recordBase = (char*)this->virtualNodes;
         if (recordBase + 0x38ull * index == record) break;
         index++;
         if (index >= count) return -1;

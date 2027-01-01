@@ -154,16 +154,6 @@ struct Struct_140885810_self_unk00 {
 };
 static_assert(sizeof(Struct_140885810_self_unk00) == 0x18, "Struct_140885810_self_unk00 layout");
 }
-namespace {
-// Struct_140885810_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-// field names: those of CombatBehaviorBackoff at the same offsets
-struct Struct_140885810_self {
-    Struct_140885810_self_unk00* path;  // 00
-    float checkStartTime;                         // 08  src: GUESS (medium)
-    float checkDuration;                         // 0C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140885810_self) == 0x10, "Struct_140885810_self layout");
-}
 extern "C" bool CombatUtilities_IsActorMovingToward(float* self, float* a2);  // 14086a950
 extern "C" bool CombatBehavior_CheckTargetChanged();  // 14086d700
 extern "C" void CombatPath_Update(char* s);  // 1408d8da0
@@ -332,9 +322,8 @@ void CombatBehaviorBackoff::Enter() {
 // Reconstruct sub_140885810: updates procedure state and checks actor/target distance on timer expiry.
 void CombatBehaviorBackoff::Update() {
     SKD_FN(140885810);
-    Struct_140885810_self* self /* src: GUESS (medium) */ = (Struct_140885810_self*)this;
-    CombatPath_Update((char*)self->path);
-    int procState = self->path->unk14;  // src: GUESS (medium)
+    CombatPath_Update((char*)this->path);
+    int procState = ((Struct_140885810_self_unk00*)this->path)->unk14;  // src: GUESS (medium)
     if (procState == 5) {
         char* threadCtx = (char*)tls_currentThread;  // src: GUESS (medium)
         CombatBehaviorThread_SetStatus(threadCtx, (char*)1);
@@ -346,7 +335,7 @@ void CombatBehaviorBackoff::Update() {
         CombatBehaviorThread_Ascend((char*)tls_currentThread);
         return;
     }
-    if ((AITimer_fTimer - self->checkStartTime) > self->checkDuration) {
+    if ((AITimer_fTimer - this->checkPathTimer.startTime) > this->checkPathTimer.targetTime) {
         Struct_140885810_threadCtx* threadCtx = (Struct_140885810_threadCtx*)tls_currentThread;  // src: GUESS (medium)
         Struct_140885810_innerCtx* innerCtx = (Struct_140885810_innerCtx*)((Struct_140885810_unk158*)threadCtx->behaviorController)->combatController;  // src: GUESS (medium)
 
@@ -400,13 +389,13 @@ void CombatBehaviorBackoff::Update() {
 
         // Distance check between the two cached actors; on success, notify and ascend.
         if (CombatUtilities_IsActorMovingToward((float*)actor1, &actor2->locationX)) {
-            CombatPath_Stop((long long*)self->path);
+            CombatPath_Stop((long long*)this->path);
             CombatBehaviorThread_Ascend((char*)tls_currentThread);
         }
 
         // Re-arm the timer.
-        self->checkStartTime = AITimer_fTimer;
-        self->checkDuration = 0.1f;
+        this->checkPathTimer.startTime = AITimer_fTimer;
+        this->checkPathTimer.targetTime = 0.1f;
     }
 }
 

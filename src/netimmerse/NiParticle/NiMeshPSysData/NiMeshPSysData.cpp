@@ -368,17 +368,6 @@ struct ObjArray {
 }
 // 140cde250: MemoryManager::GetThreadScrapHeap
 // 140cde250
-namespace {
-// Struct_140fa3700_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140fa3700_a1 {
-    unsigned char _pad_0[0xC0];
-    void* pools;  // C0  src: GUESS (medium)
-    unsigned char _pad_C8[0x2];
-    unsigned short poolCount;  // CA  src: GUESS (medium)
-    unsigned char _pad_CC[0x4];
-};
-static_assert(sizeof(Struct_140fa3700_a1) == 0xD0, "Struct_140fa3700_a1 layout");
-}
 
 // sub_140fa2b70  name: NiMeshPSysData::CreateClone  // src: LE_MAP (by vtable slot, confidence: high: slot 0x17 of NiObject; 214 of 214 other sourced functions in this slot have the name)
 // sub_140fa2b70: TLS-tagged allocate+construct of a 0xD0 object, copy shared ptr slot (+0xA8) and flag byte (+0xB0) from a1.
@@ -854,8 +843,7 @@ NiMeshPSysData* NiMeshPSysData::Create() {
 // Bounds-checked element lookup in the pointer array at +0xC0 (count at +0xCA).
 void* NiMeshPSysData::GetPool(uint32_t index /* src: GUESS (medium) */) {
     SKD_FN(140fa3700);
-    Struct_140fa3700_a1* meshData = (Struct_140fa3700_a1*)this;
-    if (index < meshData->poolCount)
-        return ((void**)meshData->pools)[index];
+    if (index < this->pools.freeIdx)
+        return ((void**)this->pools.data)[index];
     return nullptr;
 }

@@ -150,6 +150,7 @@ struct TESObjectREFR;
 #include "types/hkpShape.h"
 #include "skd_ints.h"
 #include "global_names.h"  // global names
+#include "second_base.h"
 
 namespace {
 // Struct_RefRelease_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -7889,6 +7890,7 @@ char TESObjectREFR::PopulateGraphProjectsToLoad(BSFadeNode* name /* src: GUESS (
 // sub_1402fcb80: dispatches animation/graph console or event commands and notifies listener DAT_1421a3d68
 long long TESObjectREFR::ProcessEvent(BSAnimationGraphEvent* event /* src: GUESS (medium) */) {
     SKD_FN(1402fcb80);
+    const WholeObject<TESObjectREFR, 0x30> self(this);  // called through the BSTEventSink<BSAnimationGraphEvent> part at 30
     unsigned int refHandle;  // src: GUESS (low)
     u64 packedVal;      // src: GUESS (low)
 
@@ -7899,7 +7901,7 @@ long long TESObjectREFR::ProcessEvent(BSAnimationGraphEvent* event /* src: GUESS
         if (src) {
             out = &refHandle;
         } else {
-            src = (char*)this - 0x30;
+            src = (char*)self;
             out = reinterpret_cast<unsigned int*>(&packedVal);
         }
         unsigned int val = *TESObjectREFR_GetHandle_f60c0((TESObjectREFR*)src, out);  // src: GUESS (low)
@@ -7929,11 +7931,11 @@ long long TESObjectREFR::ProcessEvent(BSAnimationGraphEvent* event /* src: GUESS
             &BSFixedString_QEmptyString_empty);
         SendEvent(sink, ev);
     } else if ((void*)event->tag.data == *(void**)&((FixedStrings*)FixedStrings_GetSingleton())->objectActivated) {
-        TESObjectREFR_InitChildActivates((TESObjectREFR*)((char*)this - 0x30), nullptr);
+        TESObjectREFR_InitChildActivates(self, nullptr);
     } else if ((void*)event->tag.data == *(void**)&((FixedStrings*)FixedStrings_GetSingleton())->turnDynamic) {
         if ((unsigned int)BSFixedString_length(reinterpret_cast<char* const*>(argsField))) {
             FixedStr key(reinterpret_cast<void* const*>(argsField));
-            NiNode* ref = TESObjectREFR_Get3D2((TESObjectREFR*)((char*)this - 0x30));  // src: GUESS (low)
+            NiNode* ref = TESObjectREFR_Get3D2(self);  // src: GUESS (low)
             NiNode* obj = BSUtilities_GetObjectByName(ref, &key, true);  // src: GUESS (low)
             if (obj) {
                 if (TaskQueueInterface_ShouldUseTaskQueue()) {
@@ -7956,11 +7958,10 @@ long long TESObjectREFR::ProcessEvent(BSAnimationGraphEvent* event /* src: GUESS
             if (sub_1401f5040(reinterpret_cast<char*>(&prefixStr))) {
                 void* sink = g_pBGSAnimSoundStateManager;  // src: GUESS (medium)
                 FixedStr suffixStr(cmdSuffix);
-                TESObjectREFR* refr = (TESObjectREFR*)((char*)this - 0x30);  // src: GUESS (medium)
                 unsigned int val;  // src: GUESS (low)
                 // Falls back to the default value when there is no live reference.
-                if (!refr || (refr->_refCount & 0x3FF) != 0) {
-                    CreateRefHandle(&refHandle, refr);
+                if (!self || (self->_refCount & 0x3FF) != 0) {
+                    CreateRefHandle(&refHandle, self);
                     val = refHandle;
                 } else {
                     val = (BSUntypedPointerHandle_16_10_hNull);
@@ -8080,9 +8081,9 @@ char TESObjectREFR::InitKFAnimation(BSFadeNode* node /* src: GUESS (low) */) {
 char TESObjectREFR::PopulateGraphNodesToTarget(char* nodes__p /* src: GUESS (high) */) {
     clib::BSScrapArray<void>* nodes = (clib::BSScrapArray<void>*)nodes__p;
     SKD_FN(1402fd4f0);
-    IAnimationGraphManagerHolder* self /* src: GUESS (high) */ = (IAnimationGraphManagerHolder*)(void*)this;
+    const WholeObject<TESObjectREFR, 0x38> self(this);  // called through the IAnimationGraphManagerHolder part at 38
   try {
-    NiNode* targetNode = TESObjectREFR_Get3D2((TESObjectREFR*)((char*)self - 0x38));  // src: GUESS (high)
+    NiNode* targetNode = TESObjectREFR_Get3D2(self);  // src: GUESS (high)
     if (!targetNode)
       return 0;
     void* allocator[2];  // src: GUESS (medium)
@@ -8101,16 +8102,15 @@ char TESObjectREFR::PopulateGraphNodesToTarget(char* nodes__p /* src: GUESS (hig
 // sub_1402fd630: if *a2 is set, tail-call sub_14054a2a0(g_1431DF418, a1-0x38); else call sub_14054a420, then sub_1405504b0(g_1431DF410, sub_1402f60c0((TESObjectREFR*)(a1-0x38), &v)).
 long long TESObjectREFR::PostChangeAnimationManager(unsigned long long* graph1 /* src: GUESS (medium) */, void* graph2 /* src: GUESS (medium) */) {
     SKD_FN(1402fd630);
-    IAnimationGraphManagerHolder* self /* src: GUESS (high) */ = (IAnimationGraphManagerHolder*)(void*)this;
-    TESObjectREFR* refr = (TESObjectREFR*)((char*)self - 0x38);  // src: GUESS (high)
+    const WholeObject<TESObjectREFR, 0x38> self(this);  // called through the IAnimationGraphManagerHolder part at 38
     if (*graph1) {
-        sub_14054a2a0(BGSFootIkRaycastInterfaceDB_pInstance, refr);
+        sub_14054a2a0(BGSFootIkRaycastInterfaceDB_pInstance, self);
         return 0;
     }
     BGSFootIkRaycastInterfaceDB_RegisterFootIKData(BGSFootIkRaycastInterfaceDB_pInstance, graph2);
     BGSSynchronizedAnimationManager* manager = (BGSSynchronizedAnimationManager*)BGSSynchronizedAnimationManager_pInstance;  // src: GUESS (low)
     unsigned handle;  // src: GUESS (high)
-    unsigned* handlePtr = TESObjectREFR_GetHandle_f60c0(refr, &handle);  // src: GUESS (medium)
+    unsigned* handlePtr = TESObjectREFR_GetHandle_f60c0(self, &handle);  // src: GUESS (medium)
     return BGSSynchronizedAnimationManager_RemoveScenesContainingReference(manager, handlePtr);
 }
 
@@ -8119,12 +8119,12 @@ long long TESObjectREFR::PostChangeAnimationManager(unsigned long long* graph1 /
 // sub_1402fd6a0: if (*manager) return sub_14015f380(reference+0x38,manager)!=0; else init lock/list and return true.
 bool TESObjectREFR::SetAnimationGraphManagerImpl(unsigned long long* manager /* src: GUESS (medium) */) {
     SKD_FN(1402fd6a0);
-    char* reference = (char*)this;
+    const WholeObject<TESObjectREFR, 0x38> self(this);  // called through the IAnimationGraphManagerHolder part at 38
     try {
         if (*manager)
-            return ExtraDataList_SetAnimationGraphManager(reference + 0x38, manager) != 0;
-        BaseExtraList* rdi = (BaseExtraList*)(reference + 0x38);
-        char* lockObj = reference + 0x50;  // src: GUESS (confidence: medium)
+            return ExtraDataList_SetAnimationGraphManager((char*)&self->extraList, manager) != 0;
+        BaseExtraList* rdi = (BaseExtraList*)&self->extraList;
+        char* lockObj = (char*)&self->extraList._lock;  // src: GUESS (confidence: medium)
         BSReadWriteLock_LockForWrite(lockObj);
         BaseExtraList_RemoveExtra(rdi, 0x10);
         if (lockObj)
@@ -8138,8 +8138,9 @@ bool TESObjectREFR::SetAnimationGraphManagerImpl(unsigned long long* manager /* 
 // sub_1402fd720  name: TESObjectREFR::GetAnimationGraphManagerImpl  // src: COMMONLIB (vtable slot 0x2: bool GetAnimationGraphManagerImpl(BSTSmartPointer<BSAnimationGraphManager>& a_out) const override)
 bool TESObjectREFR::GetAnimationGraphManagerImpl(long long* outPtr /* src: GUESS (medium) */) {
     SKD_FN(1402fd720);
+    const WholeObject<TESObjectREFR, 0x38> self(this);  // called through the IAnimationGraphManagerHolder part at 38
     // Passes the holder subobject at +0x38 (IAnimationGraphManagerHolder) and the out pointer.
-    ExtraDataList_GetAnimationGraphManager(&(*(void**)&static_cast<IAnimationGraphManagerHolder&>(*this)), outPtr);
+    ExtraDataList_GetAnimationGraphManager(&self->extraList, outPtr);
     return *outPtr != 0;
 }
 
@@ -8147,11 +8148,11 @@ bool TESObjectREFR::GetAnimationGraphManagerImpl(long long* outPtr /* src: GUESS
 // sub_1402fd750: if *a2 is non-null, calls sub_1402fe580(*a2 + 0x68, a1 - 8 or 0 when a1 == 0x38) and returns 1; else returns 0.
 char TESObjectREFR::SetupAnimEventSinks(long long* animGraphPtr /* src: GUESS (medium) (smart pointer to BShkbAnimationGraph) */) {
     SKD_FN(1402fd750);
-    IAnimationGraphManagerHolder* self /* src: GUESS (low) (interface address, 0x38 = IAnimationGraphManagerHolder subobject) */ = (IAnimationGraphManagerHolder*)(void*)this;
+    const WholeObject<TESObjectREFR, 0x38> self(this);  // called through the IAnimationGraphManagerHolder part at 38
   long long animGraph = *animGraphPtr;  // src: GUESS (medium) (raw graph pointer read from smart pointer)
   if (!animGraph) return 0;
-  long long refBase = (long long)self - 8;  // src: GUESS (low) (object base adjusted from holder address)
-  if (((long long)self) == 0x38) refBase = 0;  // holder at the 0x38 subobject has no owning ref base
+  long long refBase = (long long)&static_cast<BSTEventSinkT<BSAnimationGraphEvent>&>(*self);  // src: GUESS (low) (object base adjusted from holder address)
+  if ((long long)this == 0x38) refBase = 0;  // holder at the 0x38 subobject has no owning ref base
   BSTEventSource_BSAnimationGraphEvent_RegisterSink((long long*)(animGraph + 0x68), refBase);
   return 1;
 }

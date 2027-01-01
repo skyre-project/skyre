@@ -13,6 +13,7 @@
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "global_names.h"  // global names
 #include "singletons.h"
+#include "second_base.h"
 
 namespace {
 // Struct_RefGuard_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -178,9 +179,10 @@ BSEventNotifyControl BGSPlayerMusicChanger::ProcessEvent(BGSActorCellEvent* hand
 // Processes handle lookup and dispatches event on self + 8 if matching current ref.
 BSEventNotifyControl BGSPlayerMusicChanger::ProcessEvent(unsigned* handle /* src: GUESS (medium) (handle passed to BSPointerHandle::get) */) {
     SKD_FN(140737470);
+    const WholeObject<BGSPlayerMusicChanger, 0x8> self(this);  // called through the BSTEventSink<BGSActorDeathEvent> part at 08
     RefGuard_140737470 guard;  // src: GUESS (medium) (scope-bound holder for the resolved ref)
     BSPointerHandleManagerInterface_GetSmartPointer_676c0(handle, &guard.p);  // BSPointerHandle::get
-    char* cur = *(char**)(((char*)this) + 0x60);  // src: GUESS (medium) (current ref)
+    char* cur = (char*)self->player;  // src: GUESS (medium) (current ref)
     char* resolved = guard.p;  // src: GUESS (medium) (resolved ref)
     if (cur && cur == resolved) {
         BGSDefaultObjectManager* const defaults = QInstance<BGSDefaultObjectManager>();
@@ -190,7 +192,7 @@ BSEventNotifyControl BGSPlayerMusicChanger::ProcessEvent(unsigned* handle /* src
                 EventArg arg;  // src: GUESS (medium) (event argument pair)
                 arg.ptr = (char*)&static_cast<BSIMusicType&>(*g);
                 arg.flag = 0;
-                BSTEventSource_Notify_44ca0(((char*)this) + 8, &arg);  // BSTEventSource::SendEvent
+                BSTEventSource_Notify_44ca0((char*)&self->musicEventSource, &arg);  // BSTEventSource::SendEvent
             }
         }
     }

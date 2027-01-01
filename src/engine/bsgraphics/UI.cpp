@@ -945,7 +945,6 @@ bool UI::GetMenuOpen(Struct_141169d20* lookupKey /* src: GUESS (low) (lookup arg
 // Recursive owner/spin lock around a pointer-list walk (sub_141169b40).
 unsigned long UI::GetTopMenu(s64* outRef /* src: GUESS (low) */, int minPriority /* src: GUESS (low) */) {
     SKD_FN(141169b40);
-    Struct_1411693c0* self /* src: GUESS (medium) */ = (Struct_1411693c0*)this;
     unsigned flags = 0;  // src: GUESS (low)
     DWORD CurrentThreadId = GetCurrentThreadId();
     _mm_lfence();
@@ -976,10 +975,10 @@ unsigned long UI::GetTopMenu(s64* outRef /* src: GUESS (low) */, int minPriority
     if (*outRef)
         RefCountImpl_Release((void*)(*outRef));
     *outRef = 0;
-    int count = self->menuCount;  // src: GUESS (medium)
+    int count = this->menuStack.size;  // src: GUESS (medium)
     __int64* cursor;  // src: GUESS (low)
     if (count)
-        cursor = &((__int64*)self->menuStack)[(unsigned)(count - 1)];
+        cursor = &((__int64*)this->menuStack.data)[(unsigned)(count - 1)];
     else
         cursor = nullptr;
     __int64 prevEntry = 0;  // src: GUESS (low)
@@ -990,7 +989,7 @@ unsigned long UI::GetTopMenu(s64* outRef /* src: GUESS (low) */, int minPriority
         char keepGoing;  // src: GUESS (low)
         __int64 endEntry;  // src: GUESS (low)
         if (prevEntry || ((flags |= 1u, prevEntry = lastEntry,
-                     (self->menuCount) ? (endEntry = (long long)self->menuStack - 8) : (endEntry = 0)),
+                     this->menuStack.size ? (endEntry = (long long)this->menuStack.data - 8) : (endEntry = 0)),
                     curEntry = 0, cursor == (__int64*)endEntry)) {
             keepGoing = 0;
             prevEntry = lastEntry;

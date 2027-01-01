@@ -44,17 +44,6 @@ static_assert(sizeof(Struct_14116c380_self) == 0x20, "Struct_14116c380_self layo
 }
 extern "C" void RefCountImpl_Release(void* p);
 namespace {
-// Struct_141226870_arr: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141226870_arr {
-    unsigned char _pad_0[0x8];
-    char* entries;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    unsigned int entryCount;  // 18  src: GUESS (medium)
-    unsigned char _pad_1C[0x4];
-};
-static_assert(sizeof(Struct_141226870_arr) == 0x20, "Struct_141226870_arr layout");
-}
-namespace {
 // Struct_141226870_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141226870_obj {
     char* unk00;                        // 00
@@ -127,8 +116,8 @@ void ScrapArray::Clear_14116c380() {
 // sub_141226870: release refcounted entries of scrap array (stride 0x58), reset via sub_140ce11f0, zero count, tail-call sub_140ce0ca0(&a1->count).
 void ScrapArray::Clear_141226870() {
     SKD_FN(141226870);
-    char* entryBuffer = ((Struct_141226870_arr*)this)->entries;  // src: GUESS (medium)
-    unsigned* countPtr = &((Struct_141226870_arr*)this)->entryCount;  // src: GUESS (medium)
+    char* entryBuffer = (char*)this->entries;  // src: GUESS (medium)
+    unsigned* countPtr = (unsigned int*)this->size;  // src: GUESS (medium)
     if (entryBuffer) {
         if (*countPtr) {
             char* entry = entryBuffer + 0x30;  // src: GUESS (medium)  first refcounted pointer in each 0x58 entry

@@ -26,16 +26,9 @@
 #include "types/MessageBoxData.h"
 #include "types/MemoryManager.h"
 #include "creator_managers.h"
-
+#include "second_base.h"
 extern "C" void* BSFixedString_ctor_b0f90(void* string, const char* text);  // 140eb0f90
 extern "C" void BSFixedString_Release(void* string);  // 140eb1100
-namespace {
-// Struct_14095b130_self: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_14095b130_self {
-    char* movieView;                        // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x28];         // 08
-};
-}
 
 namespace {
 // Struct_140958340_assignGlobal_g: the fields this code uses; src: SHAPE (4 accesses, class not known)
@@ -57,15 +50,6 @@ struct Struct_140958340_assignGlobal_src {
     long long unk10;  // 10
 };
 static_assert(sizeof(Struct_140958340_assignGlobal_src) == 0x18, "Struct_140958340_assignGlobal_src layout");
-}
-
-namespace {
-// Struct_140958340_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140958340_self {
-    unsigned char _pad_0[0x20];
-    unsigned char gamerIconTexture[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140958340_self) == 0x28, "Struct_140958340_self layout");
 }
 
 namespace {
@@ -326,7 +310,6 @@ extern "C" void* DAT_1420abc78;
 BSEventNotifyControl MainMenu::ProcessEvent(const BSSystemEvent* event_ /* src: GUESS (medium) */, BSTEventSourceT<BSSystemEvent>* a_eventSource) {
     SKD_FN(140958340);
     BSSystemEvent* event = (BSSystemEvent*)event_;  // EVID1 w10: the typed parameter, read as before
-    Struct_140958340_self* self /* src: GUESS (high) */ = (Struct_140958340_self*)(&static_cast<BSTEventSinkT<BSSystemEvent>&>(*this));
     int eventType = (event->eventType);  // src: GUESS (medium)
     if (eventType == 0) {
         SendUIMessage_6eb60(g_pInterfaceStrings + 0xA8, 9, 1);
@@ -357,7 +340,7 @@ BSEventNotifyControl MainMenu::ProcessEvent(const BSSystemEvent* event_ /* src: 
             0,
             0x1C,
             0);
-        BSScaleformExternalTexture_SetTexture((volatile long**)&self->gamerIconTexture, (volatile long*)texObj);
+        BSScaleformExternalTexture_SetTexture((volatile long**)&this->gamerIconTexture.gamebryoTexture, (volatile long*)texObj);
     }
 
     {
@@ -401,7 +384,7 @@ BSEventNotifyControl MainMenu::ProcessEvent(const BSSystemEvent* event_ /* src: 
 //  3 : sub_140cefd60(DAT_1431a5690, 0);  10 : sub_14060f4f0();  12 : sub_14095ce80();  others: nothing.
 long long MainMenu::Call(Struct_14095b130* params /* src: GUESS (medium) */) {
     SKD_FN(14095b130);
-    char* self /* src: GUESS (medium) */ = (char*)this;
+    const WholeObject<MainMenu, 0x40> self(this);  // called through the GFxFunctionHandler part at 40
     int msgType = params->unk30;  // src: GUESS (medium) -- dispatch key at params+0x30
     switch (msgType) {
     case 0: {
@@ -416,10 +399,10 @@ long long MainMenu::Call(Struct_14095b130* params /* src: GUESS (medium) */) {
             GFxValue_ObjectInterface_SetMember(*(void***)g_MainMenu_dtor_57fd0_data_2, *(char**)g_MainMenu_Call_ptr_2, str_UseSkipInsteadOfCancel, &tmpVal,
                                                (*(unsigned*)g_MainMenu_dtor_57fd0_int_2 & 0x8F) == 8);
         }
-        char* menuObj = ((Struct_14095b130_self*)self)[-1].movieView;  // src: GUESS (medium) -- menu object at self-0x30
+        char* menuObj = (char*)self->uiMovie;  // src: GUESS (medium) -- menu object at self-0x30
         if (menuObj) {
             RefCountImpl_AddRef(menuObj);
-            menuObj = ((Struct_14095b130_self*)self)[-1].movieView;
+            menuObj = (char*)self->uiMovie;
         }
         char* ownerArg = menuObj;  // src: GUESS (low)
         return SetMessageOfTheDayReceiver((char*)params->arguments, (void**)&ownerArg);

@@ -14,15 +14,7 @@
 #include <string.h>
 #include "global_names.h"  // global names
 #include "havok_b_delete.h"
-
-namespace {
-// Struct_140525f40_outer: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140525f40_outer {
-    unsigned char _pad_0[0x60];
-    void* rigidBody;  // 60  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140525f40_outer) == 0x68, "Struct_140525f40_outer layout");
-}
+#include "second_base.h"
 
 namespace {
 // Struct_140525f40_outBuf: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -31,24 +23,6 @@ struct Struct_140525f40_outBuf {
     float waterHeight;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140525f40_outBuf) == 0x3C, "Struct_140525f40_outBuf layout");
-}
-
-namespace {
-// Struct_140526190_outer: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140526190_outer {
-    unsigned char _pad_0[0x68];
-    unsigned unk68;  // 68
-};
-static_assert(sizeof(Struct_140526190_outer) == 0x6C, "Struct_140526190_outer layout");
-}
-
-namespace {
-// Struct_140526190_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140526190_self {
-    unsigned char _pad_0[0x40];
-    void* rigidBody;  // 40  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140526190_self) == 0x48, "Struct_140526190_self layout");
 }
 
 // Opaque_140525e50_origin: an object the code only passes on; src: SHAPE (class not known)
@@ -240,11 +214,9 @@ void BGSWaterCollisionManager__bhkPlaceableWater::CastRayAndVisitHit(Opaque_1405
 // sub_140525f40: call obj(+0x40)->vfunc[0x1d0](&buf), return float buf[0x38]
 float BGSWaterCollisionManager__bhkPlaceableWater::GetWaterCollisionFloat() {
     SKD_FN(140525f40);
-    // `this` is the BGSWaterCollisionManager__BGSWaterUpdateI sub-object at +0x20 (retail: BGSWaterCollisionManager__bhkPlaceableWater's vtable for BGSWaterCollisionManager__BGSWaterUpdateI, slot 0x1); the object is `outer`
-    BGSWaterCollisionManager__bhkPlaceableWater* outer = reinterpret_cast<BGSWaterCollisionManager__bhkPlaceableWater*>(reinterpret_cast<char*>(this) - 0x20);
-    BGSWaterCollisionManager__bhkPlaceableWater* self = this;
+    const WholeObject<BGSWaterCollisionManager__bhkPlaceableWater, 0x20> self(this);  // called through the BGSWaterCollisionManager::BGSWaterUpdateI part at 20
     alignas(16) char outBuf[0x48];  // src: GUESS (low) retail rsp+0x20..0x67, only +0x38 is read
-    bhkRigidBody* child = (bhkRigidBody*)((Struct_140525f40_outer*)outer)->rigidBody;  // src: GUESS (medium) pointer at (char*)&((Struct_140525f40_outer*)outer)->rigidBody used as the vfunc receiver
+    bhkRigidBody* child = (bhkRigidBody*)self->rigidBody;  // src: GUESS (medium) pointer at (char*)&((Struct_140525f40_outer*)outer)->rigidBody used as the vfunc receiver
     child->GetTransform(outBuf);
     return ((Struct_140525f40_outBuf*)outBuf)->waterHeight;
 }
@@ -253,8 +225,8 @@ float BGSWaterCollisionManager__bhkPlaceableWater::GetWaterCollisionFloat() {
 // Collect elements into a scrap array and process the first entry
 void BGSWaterCollisionManager__bhkPlaceableWater::ProcessCollisionEntries() {
     SKD_FN(140525fa0);
-    BGSWaterCollisionManager__BGSWaterUpdateI* self /* src: GUESS (medium) */ = (BGSWaterCollisionManager__BGSWaterUpdateI*)this;
-    unsigned count = self->collisionEntries.size;  // src: GUESS (medium)
+    const WholeObject<BGSWaterCollisionManager__bhkPlaceableWater, 0x20> self(this);  // called through the BGSWaterCollisionManager::BGSWaterUpdateI part at 20
+    unsigned count = self->unk10.size;  // src: GUESS (medium)
     ScrapArrayGuard scrap;  // src: GUESS (medium) (collects matching entries)
 
     {
@@ -267,7 +239,7 @@ void BGSWaterCollisionManager__bhkPlaceableWater::ProcessCollisionEntries() {
         size_t offset = 0;  // src: GUESS (medium) (byte offset into sub-array table)
         u64 rem = count;  // src: GUESS (medium) (remaining iterations)
         do {
-            Struct_140525fa0_sub* sub = (Struct_140525fa0_sub*)*(char**)((char*)self->collisionEntries.data + offset);  // src: GUESS (low)
+            Struct_140525fa0_sub* sub = (Struct_140525fa0_sub*)*(char**)((char*)self->unk10.data + offset);  // src: GUESS (low)
             uint32_t subCount = sub->subCount;  // src: GUESS (medium)
             if (subCount) {
                 int subFlags = sub->subFlags;  // src: GUESS (low)
@@ -311,8 +283,8 @@ void BGSWaterCollisionManager__bhkPlaceableWater::ProcessCollisionEntries() {
     }
 
     if (scrap.arr.size) {
-        BGSWaterCollisionManager_BGSWaterUpdateI_Remove(self, *(char**)scrap.arr.data);
-        BGSWaterCollisionManager_BGSWaterUpdateI_Add(self, *(char**)scrap.arr.data);
+        BGSWaterCollisionManager_BGSWaterUpdateI_Remove((BGSWaterCollisionManager__BGSWaterUpdateI*)this, *(char**)scrap.arr.data);
+        BGSWaterCollisionManager_BGSWaterUpdateI_Add((BGSWaterCollisionManager__BGSWaterUpdateI*)this, *(char**)scrap.arr.data);
     }
 }
 
@@ -320,13 +292,11 @@ void BGSWaterCollisionManager__bhkPlaceableWater::ProcessCollisionEntries() {
 // sub_140526190: if (this->+0x48 || this->+0x20) sub_1405254b0(this, this->+0x40); then sub_140525280(this, v)
 void BGSWaterCollisionManager__bhkPlaceableWater::Update(float timeStep /* src: GUESS (medium) */) {
     SKD_FN(140526190);
-    // `this` is the BGSWaterCollisionManager__BGSWaterUpdateI sub-object at +0x20 (retail: BGSWaterCollisionManager__bhkPlaceableWater's vtable for BGSWaterCollisionManager__BGSWaterUpdateI, slot 0x4); the object is `outer`
-    BGSWaterCollisionManager__bhkPlaceableWater* outer = reinterpret_cast<BGSWaterCollisionManager__bhkPlaceableWater*>(reinterpret_cast<char*>(this) - 0x20);
-    BGSWaterCollisionManager__BGSWaterUpdateI* self = (BGSWaterCollisionManager__BGSWaterUpdateI*)this;
+    const WholeObject<BGSWaterCollisionManager__bhkPlaceableWater, 0x20> self(this);  // called through the BGSWaterCollisionManager::BGSWaterUpdateI part at 20
     // Pair update runs only when either guard field at +0x48 or +0x20 is nonzero.
-    if ((((Struct_140526190_outer*)outer)->unk68) > 0 || (int)self->collisionEntries.size != 0)
-        BGSWaterCollisionManager_BGSWaterUpdateI_CheckCollidablePenetrations(self, ((Struct_140526190_self*)self)->rigidBody);
-    BGSWaterCollisionManager_ProcessWaterCollisions(self, timeStep);
+    if (self->unk68 > 0 || (int)self->unk10.size != 0)
+        BGSWaterCollisionManager_BGSWaterUpdateI_CheckCollidablePenetrations(this, self->rigidBody);
+    BGSWaterCollisionManager_ProcessWaterCollisions(this, timeStep);
 }
 
 // sub_1402f8c0c  name: BGSWaterCollisionManager::bhkPlaceableWater::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x0 of BGSWaterCollisionManager::BGSWaterUpdateI; 1 of 1 other sourced functions in this slot have the name)

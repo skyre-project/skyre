@@ -257,9 +257,7 @@ unsigned int KinectMenu::ProcessMessage_1405b83f0(UIMessage* message /* src: GUE
 // sub_1405b8600: calls sub_1405b8620(a1 - 0x30) and returns 0.
 BSEventNotifyControl KinectMenu::ProcessEvent(const MenuOpenCloseEvent* a_event, BSTEventSourceT<MenuOpenCloseEvent>* a_eventSource) {
     SKD_FN(1405b8600);
-    BSTEventSink* self /* src: GUESS (medium) */ = (BSTEventSink*)(&static_cast<BSTEventSinkT<MenuOpenCloseEvent>&>(*this));
-    // Steps back from the BSEventNotifyControl subobject to the enclosing menu.
-    KinectMenu_UpdateDisabledState((KinectMenu*)((char*)self - 0x30));
+    KinectMenu_UpdateDisabledState(this);
     return BSEventNotifyControl::kContinue;
 }
 

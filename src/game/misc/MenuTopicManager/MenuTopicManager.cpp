@@ -90,15 +90,6 @@ static_assert(sizeof(Struct_1405f1110_handleRef) == 0x30, "Struct_1405f1110_hand
 }
 
 namespace {
-// Struct_1405ee8e0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405ee8e0_self {
-    unsigned char _pad_0[0xAB];
-    unsigned char unkAB[0x5];  // AB  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1405ee8e0_self) == 0xB0, "Struct_1405ee8e0_self layout");
-}
-
-namespace {
 // Struct_1405ee360_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405ee360_self_2 {
     unsigned char _pad_0[0xB7];
@@ -311,6 +302,7 @@ extern "C" char* DAT_14219e5c0;
 #include "global_names.h"  // global names
 #include "types/ExtraSayToTopicInfo.h"
 #include "types/Struct_1403ef3c0_DAT_14209ce58_el.h"
+#include "second_base.h"
 struct PlayerCharacter;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, TESObjectREFR** out);  // 14017ebe0
 extern "C" InterfaceStrings* DAT_1421a05c8;  // class: InterfaceStrings (src: COMMONLIB InterfaceStrings::Singleton; layout checked against the original constructor)
@@ -900,10 +892,10 @@ long long MenuTopicManager::ProcessEvent(MenuOpenCloseEvent* request /* src: GUE
 // sub_1405ee8e0: if (!a1->byte[0xAB] && !*a2) sub_1405f0ad0(a1-8, 0, true); return 0;
 int MenuTopicManager::ProcessEvent(int* event /* src: GUESS (medium) */, long long eventSource /* src: GUESS (low) */) {
     SKD_FN(1405ee8e0);
-    Struct_1405ee8e0_self* self /* src: GUESS (medium) */ = (Struct_1405ee8e0_self*)this;
+    const WholeObject<MenuTopicManager, 0x8> self(this);  // called through the BSTEventSink<PositionPlayerEvent> part at 08
     // Close the menu only when the owner flag at +0xAB is clear and the event flag is zero.
-    if (!*(char*)&self->unkAB && !*event) {
-        MenuTopicManager_SpeakerShutMenu((char*)self - 8, 0, true);
+    if (!self->shutMenu && !*event) {
+        MenuTopicManager_SpeakerShutMenu((char*)self, 0, true);
     }
     return 0;
 }

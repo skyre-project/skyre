@@ -42,8 +42,8 @@ struct MarketplaceMenu__InputHandler : public MenuEventHandler {
 
     // flat union member was: const MarketplaceMenu__InputHandler_vtbl* vtbl; // classhdr: vtable access
 
-    void* unk10;                              // 10
-    uint8_t unk18;                            // 18  std::uint8_t
+    void* menu;                              // 10  // src: GUESS (confidence: low) (the name its methods used for it)
+    uint8_t lastCharacter;                    // 18  std::uint8_t  // src: GUESS (confidence: low) (the name its methods used for it)
     unsigned char _pad_19[0x7];
     void* unk20;                              // 20
     void* unk28;                              // 28
@@ -61,8 +61,8 @@ static_assert(offsetof(MarketplaceMenu__InputHandler, _refCount) == 0x08, "Marke
 static_assert(offsetof(MarketplaceMenu__InputHandler, registered) == 0x0C, "MarketplaceMenu__InputHandler layout");
 static_assert(offsetof(MarketplaceMenu__InputHandler, unk0D) == 0x0D, "MarketplaceMenu__InputHandler layout");
 static_assert(offsetof(MarketplaceMenu__InputHandler, pad0E) == 0x0E, "MarketplaceMenu__InputHandler layout");
-static_assert(offsetof(MarketplaceMenu__InputHandler, unk10) == 0x10, "MarketplaceMenu__InputHandler layout");
-static_assert(offsetof(MarketplaceMenu__InputHandler, unk18) == 0x18, "MarketplaceMenu__InputHandler layout");
+static_assert(offsetof(MarketplaceMenu__InputHandler, menu) == 0x10, "MarketplaceMenu__InputHandler layout");
+static_assert(offsetof(MarketplaceMenu__InputHandler, lastCharacter) == 0x18, "MarketplaceMenu__InputHandler layout");
 static_assert(offsetof(MarketplaceMenu__InputHandler, unk20) == 0x20, "MarketplaceMenu__InputHandler layout");
 static_assert(offsetof(MarketplaceMenu__InputHandler, unk28) == 0x28, "MarketplaceMenu__InputHandler layout");
 static_assert(offsetof(MarketplaceMenu__InputHandler, unk30) == 0x30, "MarketplaceMenu__InputHandler layout");

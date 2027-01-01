@@ -1690,16 +1690,15 @@ void ModelLoader::GetOrCreateCollection(s64* srcRef /* src: GUESS (low) */, Queu
 // Clears thread-state flag, optionally releases the owner semaphore, and zeroes global slots.
 IOManager* ModelLoader::ResetThreadState() {
     SKD_FN(140196be0);
-    Struct_1401952c0* self /* src: GUESS (high) */ = (Struct_1401952c0*)this;
-    ((Struct_140196be0_unkB0*)self->backgroundThread)->exit = 1;
-    BackgroundProcessThread* lockState = (BackgroundProcessThread*)self->backgroundThread;  // src: GUESS (medium)
+    ((Struct_140196be0_unkB0*)this->backgroundProcessThread)->exit = 1;
+    BackgroundProcessThread* lockState = (BackgroundProcessThread*)this->backgroundProcessThread;  // src: GUESS (medium)
     DWORD ownerThreadId = lockState->threadID;  // src: GUESS (medium)
     // Only release the semaphore when called from a different thread than the owner.
     if (ownerThreadId != GetCurrentThreadId()) {
         SignalWorkerThread_At50(lockState);
         ReleaseSemaphore(lockState->semaphoreHandle, 1, nullptr);
     }
-    ((void (*)(void* lockState /* src: GUESS (low) */))BSThread_Close)(self->backgroundThread);
+    ((void (*)(void* lockState /* src: GUESS (low) */))BSThread_Close)((SynchronizedPriorityQueue*)this->backgroundProcessThread);
     IOManager* global = pIOManager;  // src: GUESS (medium)
     if (global) {
         global->taskProcessedCallback = nullptr;

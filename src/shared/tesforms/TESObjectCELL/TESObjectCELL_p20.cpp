@@ -301,14 +301,6 @@ struct Struct_1402da100_self_unk130 {
 };
 static_assert(sizeof(Struct_1402da100_self_unk130) == 0x138, "Struct_1402da100_self_unk130 layout");
 }
-namespace {
-// Struct_1402da100_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402da100_self {
-    unsigned char _pad_0[0x130];
-    Struct_1402da100_self_unk130* loadedData;  // 130  src: GUESS (low) (field of TESObjectCELL)
-};
-static_assert(sizeof(Struct_1402da100_self) == 0x138, "Struct_1402da100_self layout");
-}
 extern "C" unsigned DAT_14369a278;
 extern "C" void BSTArray_unsigned_int_Add(void* self, void* val);
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(void* handle, void* out);
@@ -672,17 +664,16 @@ void TESObjectCELL::AddWaterRef(unsigned int* newState /* src: GUESS (medium) */
 // sub_1402da100: TLS-tagged conditional dispatch via 0x14017ebe0/0x14017e070 with refcount release
 bool TESObjectCELL::AddDecalRef(int* handle /* src: GUESS (low) */) {
     SKD_FN(1402da100);
-    Struct_1402da100_self* self /* src: GUESS (medium) */ = (Struct_1402da100_self*)this;
     AutoMemContext tag(MC_GAME_CELL);
     TESObjectREFR* result = 0;  // src: GUESS (medium) out-param of sub_14017ebe0
     BSPointerHandleManagerInterface_GetSmartPointer(handle, &result);
     TESObjectREFR* held = result;  // src: GUESS (medium) copy kept for release below
     bool handled;  // src: GUESS (medium) dispatch taken flag
-    if (self->loadedData && result &&
+    if (this->loadedData && result &&
         result->Get3D2()) {
         handled = true;
         // Insert the handle into the forwarded target's array (BSTArray::InsertUnique).
-        BSTArray_unsigned_int_Add(&self->loadedData->unk130, handle);
+        BSTArray_unsigned_int_Add(&((Struct_1402da100_self_unk130*)this->loadedData)->unk130, handle);
     } else {
         handled = false;
     }

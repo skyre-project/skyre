@@ -542,9 +542,8 @@ long long GHeapAllocLite::VisitMem(long long memVisitor /* src: GUESS (low) */, 
 // Links up to two range nodes (node and boundary+length) into the tree at self+0x18 and updates the accumulator at self+0x28.
 void GHeapAllocLite::splitNode(Struct_1411b1340* node /* src: GUESS (medium) */, Struct_1411b1340* boundary /* src: GUESS (medium) */, size_t length /* src: GUESS (medium) */) {
     SKD_FN(1411b18a0);
-    Struct_1411b0950* self = (Struct_1411b0950*)this;
     unsigned long long nodeScale = node->unitCount;  // src: GUESS (low)
-    unsigned long long shift = self->unitShift;  // src: GUESS (medium)
+    unsigned long long shift = (int64_t)this->MinShift;  // src: GUESS (medium)
     unsigned long long nodeExtra = node->unk40;  // src: GUESS (low)
     unsigned long long tailSpan = (unsigned long long)(((char*)node) + ((nodeScale << shift) - (uintptr_t)boundary - length));  // src: GUESS (low)
     unsigned long long headSpan = (uintptr_t)boundary - (uintptr_t)node;  // src: GUESS (medium)
@@ -558,12 +557,12 @@ void GHeapAllocLite::splitNode(Struct_1411b1340* node /* src: GUESS (medium) */,
         Struct_1411b18a0_link* link;  // src: GUESS (low)
         char* next;  // src: GUESS (low)
         node->unitCount = headUnits;
-        InsertFreeBlockIntoRadixTree(&self->unk18[0], (PatriciaTreeNode*)node);
+        InsertFreeBlockIntoRadixTree(&this->SizeTree, (PatriciaTreeNode*)node);
         node->unk38 = nullptr;
-        rootSlot = (char**)&self->addressTree;
+        rootSlot = (char**)&this->AddrTree;
         node->unk30 = nullptr;
         node->unk28 = nullptr;
-        cur = (char*)self->addressTree;
+        cur = (char*)this->AddrTree;
         if (cur) {
             key = (uintptr_t)node;
             if (cur != (char*)node) {
@@ -586,7 +585,7 @@ void GHeapAllocLite::splitNode(Struct_1411b1340* node /* src: GUESS (medium) */,
             node->unk28 = rootSlot;
         }
     LABEL_9:
-        self->freeUnits += headUnits;
+        this->FreeBlocks += headUnits;
     }
     // Right piece: starts at boundary + length, reuses the node's extra field
     if (tailSpan) {
@@ -600,12 +599,12 @@ void GHeapAllocLite::splitNode(Struct_1411b1340* node /* src: GUESS (medium) */,
         char* next2;  // src: GUESS (low)
         tail->blockSize = tailUnits;
         tail->segment = nodeExtra;
-        InsertFreeBlockIntoRadixTree(&self->unk18[0], tail);
+        InsertFreeBlockIntoRadixTree(&this->SizeTree, tail);
         tail->addrRightChild = 0;
-        rootSlot2 = (char**)&self->addressTree;
+        rootSlot2 = (char**)&this->AddrTree;
         tail->addrLeftChild = 0;
         *(void**)&tail->addrParent = 0;
-        cur2 = (char*)self->addressTree;
+        cur2 = (char*)this->AddrTree;
         if (cur2) {
             key2 = (uintptr_t)tail;
             if (cur2 != (char*)tail) {
@@ -628,7 +627,7 @@ void GHeapAllocLite::splitNode(Struct_1411b1340* node /* src: GUESS (medium) */,
             *(void**)&tail->addrParent = rootSlot2;
         }
     LABEL_18:
-        self->freeUnits += tailUnits;
+        this->FreeBlocks += tailUnits;
     }
 }
 

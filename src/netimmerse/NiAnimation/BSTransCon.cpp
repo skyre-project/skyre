@@ -30,17 +30,6 @@ struct Struct_140221700_entry {
 static_assert(sizeof(Struct_140221700_entry) == 0x8, "Struct_140221700_entry layout");
 }
 namespace {
-// Struct_140221700_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140221700_self {
-    unsigned char _pad_0[0x10];
-    unsigned char controllerFlags;  // 10  src: GUESS (medium)
-    unsigned char _pad_11[0x37];
-    Struct_140221700_unk48_el* interpolators;   // 48  src: GUESS (medium)
-    void* slots;                        // 50  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140221700_self) == 0x58, "Struct_140221700_self layout");
-}
-namespace {
 // Struct_140221700_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140221700_node {
     unsigned char _pad_0[0x6C];
@@ -108,10 +97,9 @@ static_assert(sizeof(Struct_140221830_self) == 0x60, "Struct_140221830_self layo
 // sub_140221700: queries a slot's transform via vfunc +0x128 and updates translation, rotation matrix, and scale.
 void BSTransCon::UpdateTarget(uint16_t slotIndex /* src: GUESS (medium) */, float deltaTime /* src: GUESS (low) */) {
     SKD_FN(140221700);
-    Struct_140221700_self* self /* src: GUESS (medium) */ = (Struct_140221700_self*)this;
     TransformData xform;  // src: GUESS (medium) local transform output of vfunc
     xform.pos[1] = g_NiBlendAccumTransformInterpolator_CalculateValue_float_2;
-    void** slots = (void**)self->slots;  // src: GUESS (medium) slot node array
+    void** slots = (void**)this->slots;  // src: GUESS (medium) slot node array
     xform.pos[0] = g_NiBlendAccumTransformInterpolator_CalculateValue_float;
     _mm_storeu_ps(xform.rot, _mm_loadu_ps((const float*)g_NiQuaternion));
     xform.scale = kFloat_NegMax_copy4;
@@ -123,7 +111,7 @@ void BSTransCon::UpdateTarget(uint16_t slotIndex /* src: GUESS (medium) */, floa
     if (((node->nodeFlags >> 1) & 1) == 0)
         return;
 
-    Struct_140221700_entry* entry = (Struct_140221700_entry*)(self->interpolators)[slotIndex].unk00;  // src: GUESS (medium) per-slot controller entry
+    Struct_140221700_entry* entry = (Struct_140221700_entry*)((Struct_140221700_unk48_el*)this->interpolators)[slotIndex].unk00;  // src: GUESS (medium) per-slot controller entry
     typedef bool(__fastcall * VFunc128)(void*, float, void*, TransformData*);
     VFunc128 fn = *(VFunc128*)(entry->unk00)->unk128;  // src: GUESS (medium) query vfunc
     if (!fn(entry, deltaTime, node, &xform))
@@ -142,7 +130,7 @@ void BSTransCon::UpdateTarget(uint16_t slotIndex /* src: GUESS (medium) */, floa
         __m128 scaleVec = _mm_set_ss(xform.scale);  // src: GUESS (medium) scalar lifted to SIMD for abs mask
         scaleVec = _mm_and_ps(scaleVec, kMask_AllA);
         node->scale = _mm_cvtss_f32(scaleVec);
-    } else if (((self->controllerFlags >> 6) & 1) != 0) {
+    } else if (((this->controllerFlags >> 6) & 1) != 0) {
         // flag bit 6 at self+0x10: when set, a sentinel scale resets node scale to 1.0f
         node->scale = 1.0f;  // 1.0f reset when flag set
     }

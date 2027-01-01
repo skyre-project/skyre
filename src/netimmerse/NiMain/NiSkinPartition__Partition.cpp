@@ -142,12 +142,12 @@ char* NiSkinPartition__Partition::Partition() {
     counts[4] = 0;
     counts[3] = 0;
     counts[2] = 0;
-    self->unk08 = 0;
-    self->unk10 = 0;
-    self->unk18 = 0;
-    self->unk20 = 0;
-    self->unk28 = 0;
-    self->unk30 = 0;
+    self->bones = 0;
+    self->vertexWeights = 0;
+    self->vertexMap = 0;
+    self->boneIndices = 0;
+    self->triangles = 0;
+    self->stripLengths = 0;
     self->rendererBuffer = 0;
     counts[0] = 0;
     counts[1] = 0;
@@ -458,12 +458,12 @@ void* NiSkinPartition__Partition::Destruct_140f09050(unsigned int flags /* src: 
 void NiSkinPartition__Partition::ReleaseBuffers() {
     SKD_FN(140f074d0);
     NiSkinPartition__Partition* self /* src: GUESS (medium) */ = (NiSkinPartition__Partition*)this;
-    ((void (*)(const char* handle /* src: GUESS (medium) */))crt_NiFree)((char*)self->unk08);
-    ((void (*)(const char* handle /* src: GUESS (medium) */))crt_NiFree)((char*)self->unk10);
-    ((void (*)(const char* handle /* src: GUESS (medium) */))crt_NiFree)((char*)self->unk18);
-    ((void (*)(const char* handle /* src: GUESS (medium) */))crt_NiFree)((char*)self->unk20);
-    ((void (*)(const char* handle /* src: GUESS (medium) */))crt_NiFree)((char*)self->unk28);
-    ((void (*)(const char* handle /* src: GUESS (medium) */))crt_NiFree)((char*)self->unk30);
+    ((void (*)(const char* handle /* src: GUESS (medium) */))crt_NiFree)((char*)self->bones);
+    ((void (*)(const char* handle /* src: GUESS (medium) */))crt_NiFree)((char*)self->vertexWeights);
+    ((void (*)(const char* handle /* src: GUESS (medium) */))crt_NiFree)((char*)self->vertexMap);
+    ((void (*)(const char* handle /* src: GUESS (medium) */))crt_NiFree)((char*)self->boneIndices);
+    ((void (*)(const char* handle /* src: GUESS (medium) */))crt_NiFree)((char*)self->triangles);
+    ((void (*)(const char* handle /* src: GUESS (medium) */))crt_NiFree)((char*)self->stripLengths);
     Opaque_140f074d0_rendererBuffer* rendererBuffer = (Opaque_140f074d0_rendererBuffer*)self->rendererBuffer;  // src: GUESS (medium)
     if (rendererBuffer) {
         BSShaderResourceManager* renderer = (BSShaderResourceManager*)IRendererResourceManager_pInstance;  // src: GUESS (medium)
@@ -490,16 +490,16 @@ void NiSkinPartition__Partition::PostPrecache(char skipOptional /* src: GUESS (l
     SKD_FN(140f080f0);
     NiSkinPartition__Partition* slots /* src: GUESS (low) */ = (NiSkinPartition__Partition*)this;
     // slots 2 and 4 are always released; 3 and 5 only when the optional flag is clear
-    ((void (*)(const char* obj /* src: GUESS (low) */))crt_NiFree)((char*)slots->unk10);
-    slots->unk10 = 0;
+    ((void (*)(const char* obj /* src: GUESS (low) */))crt_NiFree)((char*)slots->vertexWeights);
+    slots->vertexWeights = 0;
     if (!skipOptional) {
-        ((void (*)(const char* obj /* src: GUESS (low) */))crt_NiFree)((char*)slots->unk18);
-        slots->unk18 = 0;
+        ((void (*)(const char* obj /* src: GUESS (low) */))crt_NiFree)((char*)slots->vertexMap);
+        slots->vertexMap = 0;
     }
-    ((void (*)(const char* obj /* src: GUESS (low) */))crt_NiFree)((char*)slots->unk20);
-    slots->unk20 = 0;
+    ((void (*)(const char* obj /* src: GUESS (low) */))crt_NiFree)((char*)slots->boneIndices);
+    slots->boneIndices = 0;
     if (!skipOptional) {
-        ((void (*)(const char* obj /* src: GUESS (low) */))crt_NiFree)((char*)slots->unk28);
-        slots->unk28 = 0;
+        ((void (*)(const char* obj /* src: GUESS (low) */))crt_NiFree)((char*)slots->triangles);
+        slots->triangles = 0;
     }
 }

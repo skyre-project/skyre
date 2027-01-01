@@ -167,18 +167,6 @@ struct Struct_14081f240_unk138_el {
 };
 static_assert(sizeof(Struct_14081f240_unk138_el) == 0xC, "Struct_14081f240_unk138_el layout");
 }
-namespace {
-// Struct_14081f240_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-// field names: those of CombatGroup at the same offsets
-struct Struct_14081f240_self {
-    unsigned char _pad_0[0x138];
-    Struct_14081f240_unk138_el* searchTeleportDoors;  // 138
-    unsigned char _pad_140[0x8];
-    unsigned int doorCount;  // 148  src: GUESS (medium)
-    unsigned char _pad_14C[0x4];
-};
-static_assert(sizeof(Struct_14081f240_self) == 0x150, "Struct_14081f240_self layout");
-}
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(void*, void*) throw(...);  // 14017ebe0
 namespace {
 // Struct_14081bc10_unk20_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -414,9 +402,8 @@ struct HandleGuard_14081f240 {
 // body: MUDCRAB (unmapped/support/FreeFunction_81f240.cpp)
 Struct_14081f450* CombatGroup::GetCombatSearchDoor(TESObjectREFR* ref /* src: GUESS (high) */) {
     SKD_FN(14081f240);
-    Struct_14081f240_self* self = (Struct_14081f240_self*)this;
-    for (u32 idx = 0; idx < (u32)self->doorCount; ++idx) {  // src: GUESS (medium)
-        Struct_14081f240_unk138_el* entries = self->searchTeleportDoors;
+    for (u32 idx = 0; idx < (u32)this->searchTeleportDoors.size; ++idx) {  // src: GUESS (medium)
+        Struct_14081f240_unk138_el* entries = (Struct_14081f240_unk138_el*)this->searchTeleportDoors.data;
         Struct_14081f240_record* record = (Struct_14081f240_record*)entries[idx].doorHandles;  // src: GUESS (medium)
         HandleGuard_14081f240 handleA(record);  // src: GUESS (medium)
         HandleGuard_14081f240 handleB(&record->secondDoorHandle);  // src: GUESS (medium)

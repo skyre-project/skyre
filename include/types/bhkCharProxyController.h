@@ -123,7 +123,7 @@ struct bhkCharProxyController {
     uint8_t stopsOnContact;                   // 32D  std::uint8_t  // src: GUESS (confidence: medium) (a matching new contact sets the linear velocity to zero when this is set)
     uint8_t unk31E;                           // 32E  std::uint8_t  // src: SHAPE (gap member: 4 accesses in 2 functions, width from our code; no class evidence)
     uint8_t unk31F;                           // 32F  std::uint8_t  // src: SHAPE (gap member: 1 accesses in 1 functions, width from our code; no class evidence)
-    uint8_t characterProxy;                   // 330  std::uint8_t  // src: SHAPE (gap member: 1 accesses in 1 functions, width from our code; no class evidence)  // src: GUESS (confidence: medium) (embedded wrapper of the character proxy, asked for its world)
+    uint8_t unk320;                           // 330  std::uint8_t
     uint8_t unk321;                           // 331  std::uint8_t
     unsigned char _pad_332[0x6];
     uint64_t unk328;                          // 338  std::uint64_t
@@ -237,7 +237,7 @@ static_assert(offsetof(bhkCharProxyController, hasOnlySteepSupport) == 0x32C, "b
 static_assert(offsetof(bhkCharProxyController, stopsOnContact) == 0x32D, "bhkCharProxyController layout");
 static_assert(offsetof(bhkCharProxyController, unk31E) == 0x32E, "bhkCharProxyController layout");
 static_assert(offsetof(bhkCharProxyController, unk31F) == 0x32F, "bhkCharProxyController layout");
-static_assert(offsetof(bhkCharProxyController, characterProxy) == 0x330, "bhkCharProxyController layout");
+static_assert(offsetof(bhkCharProxyController, unk320) == 0x330, "bhkCharProxyController layout");
 static_assert(offsetof(bhkCharProxyController, unk321) == 0x331, "bhkCharProxyController layout");
 static_assert(offsetof(bhkCharProxyController, unk328) == 0x338, "bhkCharProxyController layout");
 static_assert(offsetof(bhkCharProxyController, proxy) == 0x340, "bhkCharProxyController layout");

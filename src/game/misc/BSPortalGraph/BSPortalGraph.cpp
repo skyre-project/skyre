@@ -209,17 +209,6 @@ struct ArrGuard {
 };
 }
 struct NiNode;
-namespace {
-// Struct_140fda6f0_self: a record only this function uses, as far as it is known; src: SHAPE (used as BSPortalGraph by the code it comes from or goes to, field names from there)
-struct Struct_140fda6f0_self {
-    unsigned char _pad_0[0x58];
-    void* alwaysRenderChildren;                        // 58
-    unsigned char _pad_60[0x8];
-    unsigned int childCount;                 // 68  src: GUESS (medium)
-    unsigned char _pad_6C[0x4];
-};
-static_assert(sizeof(Struct_140fda6f0_self) == 0x70, "Struct_140fda6f0_self layout");
-}
 struct Obj;
 extern "C" NiNode* BSUtilities_GetObjectByName(void* obj, void* key, bool fallback);  // 140fddac0
 struct IAllocatorFunctor_140fdac50;
@@ -848,13 +837,12 @@ unsigned int BSPortalGraph::GetAlwaysRenderArrayCount() {
 // sub_140fda6f0: scan self's element array (+0x58, count +0x68) and return the first non-null sub_140fddac0 result.
 NiNode* BSPortalGraph::GetAlwaysRenderObjectByName(Struct_14069e080* key /* src: GUESS (medium) */) {
     SKD_FN(140fda6f0);
-    Struct_140fda6f0_self* self /* src: GUESS (high) */ = (Struct_140fda6f0_self*)this;
   NiNode* result = 0;  // src: GUESS (high) first non-null lookup result [retyped result -> NiNode: GUESS (confidence: low), read off the code]
   unsigned int index = 0;  // src: GUESS (high) loop index into the element array
   do {
-    if (index >= self->childCount)
+    if (index >= this->alwaysRenderChildren.size)
       break;
-    result = BSUtilities_GetObjectByName(*(Obj**)((char*)self->alwaysRenderChildren + 8 * index), key, true);
+    result = BSUtilities_GetObjectByName(*(Obj**)((char*)this->alwaysRenderChildren.data + 8 * index), key, true);
     index++;
   } while (!result);
   return result;

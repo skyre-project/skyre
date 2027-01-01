@@ -160,7 +160,6 @@ __int64 CursorMenu::ProcessMessage(UIMessage* message /* src: GUESS (medium) */)
 // sub_14092a1a0: vcall event->vtbl[+0x10](event); return *(qword*)result == *(qword*)((char*)DAT_1432048d0 + 0x180)
 bool CursorMenu::CanProcess(ButtonEvent* event /* src: GUESS (high) */) {
     SKD_FN(14092a1a0);
-    CursorMenu* menu /* src: GUESS (low) */ = this;  // src: GUESS (confidence: low) (read off the code: menu -> CursorMenu)
     UserEvents* cursorGlobals = g_pUserEvents;  // src: GUESS (low)
     s64* userEventStr = (s64*)event->QUserEvent();  // src: GUESS (medium)
     return *userEventStr == (long long)cursorGlobals->cursor.data;
@@ -171,7 +170,6 @@ bool CursorMenu::CanProcess(ButtonEvent* event /* src: GUESS (high) */) {
 // locals: src: GUESS (confidence: medium) (named from their use)
 char CursorMenu::ProcessMouseMove(Struct_14092a1d0* mouseEvent /* src: GUESS (medium) */) {
     SKD_FN(14092a1d0);
-    CursorMenu* cursorMenu = this;
     MenuCursor_UpdatePosition(g_pMenuCursor, mouseEvent);
     return 1;
 }
@@ -180,7 +178,6 @@ char CursorMenu::ProcessMouseMove(Struct_14092a1d0* mouseEvent /* src: GUESS (me
 // sub_14092a1f0: calls sub_14117a4c0(DAT_143210e38) and returns true.
 char CursorMenu::ProcessThumbstick(ButtonEvent* event) {
     SKD_FN(14092a1f0);
-    CursorMenu* a1 = this;
     CursorMenu_UpdateCursorFromStick(g_pMenuCursor, event);
     return 1;
 }

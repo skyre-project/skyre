@@ -59,21 +59,6 @@ struct Struct_140984080_refObj {
 };
 static_assert(sizeof(Struct_140984080_refObj) == 0x28, "Struct_140984080_refObj layout");
 }
-namespace {
-// Struct_140984080_handleArray: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-// field names: those of SubtitleManager at the same offsets
-struct Struct_140984080_handleArray {
-    unsigned char _pad_0[0x8];
-    void* subtitlePriorityArray;  // 08
-    unsigned char _pad_10[0x8];
-    unsigned int count;  // 18  src: GUESS (low)
-    unsigned char _pad_1C[0x4];
-    unsigned char lock[0x8];  // +20  src: GUESS (low) (field of SubtitleManager)
-    int currentSpeakerHandle;  // 28  // src: FO4_PDB (confidence: medium) (SubtitleManager::hCurrentSpeaker)
-    unsigned char _pad_2C[0x4];
-};
-static_assert(sizeof(Struct_140984080_handleArray) == 0x30, "Struct_140984080_handleArray layout");
-}
 extern "C" unsigned int DAT_14369a278;
 extern "C" unsigned int DAT_14219e55c;
 extern "C" MenuTopicManager* DAT_1431df408;
@@ -292,7 +277,6 @@ __forceinline bool test_bit(unsigned int val, int shift) {
 // Reconstructed from sub_140984080: TLS-tagged call that drains a lock-guarded array of handles and updates the owner's stamp.
 __int64 SubtitleManager::HideSubtitle(Actor* actor /* src: GUESS (medium) */) {
     SKD_FN(140984080);
-    Struct_140984080_handleArray* handleArray /* src: GUESS (medium) */ = (Struct_140984080_handleArray*)this;
     unsigned int* tlsSlot;  // src: GUESS (low)
     Actor* charActor;  // src: GUESS (medium)
     int* cursor;  // src: GUESS (low)
@@ -320,14 +304,14 @@ __int64 SubtitleManager::HideSubtitle(Actor* actor /* src: GUESS (medium) */) {
         CreateRefHandle(&ownerHandle, actor);
     else
         ownerHandle = BSUntypedPointerHandle_16_10_hNull;
-    BSAutoLock_BSSpinLock_ctor(lockGuard, &handleArray->lock[0]);
+    BSAutoLock_BSSpinLock_ctor(lockGuard, &this->lock);
     charActor = 0;
     cursor = nullptr;
-    if (handleArray->count)
-        cursor = (int*)handleArray->subtitlePriorityArray;
+    if (this->subtitlePriorityArray.size)
+        cursor = (int*)this->subtitlePriorityArray.data;
     while (1) {
-        count = handleArray->count;
-        endCursor = (unsigned int)count ? (long long)handleArray->subtitlePriorityArray + 0x20 * count : 0;
+        count = this->subtitlePriorityArray.size;
+        endCursor = (unsigned int)count ? (long long)this->subtitlePriorityArray.data + 0x20 * count : 0;
         if (cursor == (int*)endCursor)
             break;
         resolvedRef = 0;
@@ -335,7 +319,7 @@ __int64 SubtitleManager::HideSubtitle(Actor* actor /* src: GUESS (medium) */) {
         refObj = resolvedRef;
         if (!refObj || *cursor == ownerHandle) {
             cursorArg = cursor;
-            cursor = *(int**)BSTArray_EraseIter(&handleArray->subtitlePriorityArray, scratchBuf, &cursorArg);
+            cursor = *(int**)BSTArray_EraseIter(&this->subtitlePriorityArray, scratchBuf, &cursorArg);
         } else {
             cursor += 8;
         }
@@ -357,7 +341,7 @@ __int64 SubtitleManager::HideSubtitle(Actor* actor /* src: GUESS (medium) */) {
             }
         }
     }
-    stamp = handleArray->currentSpeakerHandle;
+    stamp = this->currentSpeakerHandle;
     if (stamp == ownerHandle) {
         if (*(char*)&MenuTopicManager_pInstance->menuOpen && MenuTopicManager_pInstance->speaker == stamp)
             sub_14098e3a0();
@@ -374,7 +358,7 @@ __int64 SubtitleManager::HideSubtitle(Actor* actor /* src: GUESS (medium) */) {
             if (process)
                 sub_1406f4050((char*)process, 0);  // src: GUESS (low)
         }
-        handleArray->currentSpeakerHandle = BSUntypedPointerHandle_16_10_hNull;
+        this->currentSpeakerHandle = BSUntypedPointerHandle_16_10_hNull;
     }
     result = savedSlot;
     *tlsSlot = savedSlot;

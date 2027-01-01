@@ -933,13 +933,13 @@ void SkyrimScript__Profiler::RegisterObjectForProfile(long long handle /* src: G
   if (handle == (*(long long (**)(long long))(*(long long*)vmgr + 0x18))(vmgr))
     return;
 
-  LockGuard lock((char*)&((Struct_1409c33f0*)this)->lock[0]);
+  LockGuard lock((char*)&this->lock);
   char* objTable = (char*)&((Struct_1409c33f0*)this)->unk78[0]; // src: GUESS (medium)
   unsigned hash; // src: GUESS (medium)
   ((unsigned long long (*)(void* out, unsigned long long key))BSCRC32_CRC_8Bytes)(&hash, handle);
-  char* entries = (char*)((Struct_1409c33f0*)this)->unk98; // src: GUESS (low)
+  char* entries = (char*)this->objectLogs.entries; // src: GUESS (low)
   if (entries) {
-    Struct_1409c3b60_node* node = (Struct_1409c3b60_node*)(entries + 0x18LL * (hash & (((Struct_1409c33f0*)this)->unk7C - 1))); // src: GUESS (low)
+    Struct_1409c3b60_node* node = (Struct_1409c3b60_node*)(entries + 0x18LL * (hash & (this->objectLogs.capacity - 1))); // src: GUESS (low)
     bool atEnd = node->next == 0; // src: GUESS (low)
     while (!atEnd) {
       if (node->handle == handle) {
@@ -948,7 +948,7 @@ void SkyrimScript__Profiler::RegisterObjectForProfile(long long handle /* src: G
         break;
       }
       node = (Struct_1409c3b60_node*)node->next;
-      atEnd = (long long*)node == (long long*)((Struct_1409c33f0*)this)->unk88;
+      atEnd = (long long*)node == (long long*)this->objectLogs.sentinel;
     }
   }
 

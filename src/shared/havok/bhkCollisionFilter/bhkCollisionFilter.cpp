@@ -11,6 +11,7 @@
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 #include "havok_b_delete.h"
+#include "second_base.h"
 
 namespace {
 // Struct_14107c5a0_chainA: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -159,7 +160,7 @@ static_assert(sizeof(Struct_14107c570_collidableA) == 0x30, "Struct_14107c570_co
 // sub_14107c5a0  name: bhkCollisionFilter::isCollisionEnabled  // src: HAVOK_SDK (by vtable slot, confidence: high: slot 0x1 of hkpShapeCollectionFilter; Havok's name for it; CommonLib: IsCollisionEnabled2)
 unsigned char* bhkCollisionFilter::isCollisionEnabled(unsigned char* outResult /* src: GUESS (medium) */, void* unusedArg /* src: GUESS (low) */, char* chainA /* src: GUESS (medium) */, char* chainB /* src: GUESS (medium) */, char* queryObj /* src: GUESS (medium) */, unsigned int queryId /* src: GUESS (medium) */) {
     SKD_FN(14107c5a0);
-    char* self /* src: GUESS (low) */ = (char*)this;
+    const WholeObject<bhkCollisionFilter, 0x18> self(this);  // called through the hkpShapeCollectionFilter part at 18
     char queryBuf[0x200];  // src: GUESS (low)
     char* nodeA;  // src: GUESS (medium)
     // walk chain A to its tail node (+0x18 is the next link)
@@ -180,7 +181,7 @@ unsigned char* bhkCollisionFilter::isCollisionEnabled(unsigned char* outResult /
                 flagsB |= 0x1F00u;
         }
     }
-    *outResult = bhkCollisionFilter_CompareFilterInfo((bhkCollisionFilter*)(self - 0x18), flagsA, flagsB);  // src: GUESS (low)
+    *outResult = bhkCollisionFilter_CompareFilterInfo(self, flagsA, flagsB);  // src: GUESS (low)
     return outResult;  // src: GUESS (low)
 }
 
@@ -188,9 +189,10 @@ unsigned char* bhkCollisionFilter::isCollisionEnabled(unsigned char* outResult /
 // sub_14107c690: vtable call on a5 (slot +0x20), then sub_14107c870(a1-0x20, *(a3+0x20), result) -> byte store to a2; returns a2.
 unsigned char* bhkCollisionFilter::isCollisionEnabled(unsigned char* outResult /* src: GUESS (medium) */, char* shapeInput /* src: GUESS (low) */, void* unusedArg /* src: GUESS (low) */, char* container /* src: GUESS (low) */, unsigned shapeKey /* src: GUESS (low) */) {
     SKD_FN(14107c690);
+    const WholeObject<bhkCollisionFilter, 0x20> self(this);  // called through the hkpRayShapeCollectionFilter part at 20
     // Virtual query on the container; slot 0x20 is the IsCollisionEnabled entry.
     unsigned collisionEnabled = (*(unsigned (**)(void*, unsigned))(*(char**)container + 0x20))(container, shapeKey); // src: GUESS (medium)
-    *outResult = bhkCollisionFilter_CompareFilterInfo((bhkCollisionFilter*)(((char*)this) - 0x20), ((Struct_14107c690_shapeInput*)shapeInput)->collisionFilterInfo, collisionEnabled);  // src: GUESS (low)
+    *outResult = bhkCollisionFilter_CompareFilterInfo(self, ((Struct_14107c690_shapeInput*)shapeInput)->collisionFilterInfo, collisionEnabled);  // src: GUESS (low)
     return outResult;  // src: GUESS (low)
 }
 
@@ -198,8 +200,9 @@ unsigned char* bhkCollisionFilter::isCollisionEnabled(unsigned char* outResult /
 // sub_14107c6f0: calls sub_14107c870(a1-0x28, a3->dword[0x24], a4->dword[0x2c]), stores byte result to a2, returns a2.
 char* bhkCollisionFilter::isCollisionEnabled(char* result /* src: GUESS (high) */, char* rayInput /* src: GUESS (medium) */, char* collidable /* src: GUESS (medium) */) {
     SKD_FN(14107c6f0);
+    const WholeObject<bhkCollisionFilter, 0x28> self(this);  // called through the hkpRayCollidableFilter part at 28
     // Output byte is written through result and the same pointer is returned.
-    unsigned char hit = bhkCollisionFilter_CompareFilterInfo((bhkCollisionFilter*)(((char*)this) - 0x28), ((Struct_14107c6f0_rayInput*)rayInput)->collisionFilterInfo, ((Struct_14107c6f0_collidable*)collidable)->collisionFilterInfo);  // src: GUESS (medium)
+    unsigned char hit = bhkCollisionFilter_CompareFilterInfo(self, ((Struct_14107c6f0_rayInput*)rayInput)->collisionFilterInfo, ((Struct_14107c6f0_collidable*)collidable)->collisionFilterInfo);  // src: GUESS (medium)
     *result = hit;
     return result;
 }
@@ -208,7 +211,7 @@ char* bhkCollisionFilter::isCollisionEnabled(char* result /* src: GUESS (high) *
 // sub_14107c720: resolves two flag words via vtable lookups, then stores sub_14107c870(...) into *a2 and returns a2.
 unsigned char* bhkCollisionFilter::isCollisionEnabled(unsigned char* result /* src: GUESS (medium) */, void* unusedArg3 /* src: GUESS (low) */, char* bodyA /* src: GUESS (medium) */, char* bodyB /* src: GUESS (medium) */, char* containerA /* src: GUESS (low) */, char* containerB /* src: GUESS (low) */, unsigned int keyA /* src: GUESS (low) */, unsigned int keyB /* src: GUESS (low) */) {
     SKD_FN(14107c720);
-    bhkCollisionFilter* self /* src: GUESS (high) */ = this;  // src: GUESS (confidence: low) (read off the code: self -> bhkCollisionFilter)
+    const WholeObject<bhkCollisionFilter, 0x18> self(this);  // called through the hkpShapeCollectionFilter part at 18
     // Walk each body's parent chain (+0x18) to its root node.
     char* rootB = bodyB;  // src: GUESS (medium)
     for (Struct_14107c720_cur* cur = (Struct_14107c720_cur*)*(char**)&((hkpCdBody*)bodyB)->parent; cur; cur = (Struct_14107c720_cur*)cur->parent)  // src: GUESS (medium)
@@ -241,7 +244,7 @@ unsigned char* bhkCollisionFilter::isCollisionEnabled(unsigned char* result /* s
             }
         }
     }
-    *result = bhkCollisionFilter_CompareFilterInfo((bhkCollisionFilter*)((char*)self - 0x18), flagsA, flagsB);
+    *result = bhkCollisionFilter_CompareFilterInfo(self, flagsA, flagsB);
     return result;
 }
 
@@ -266,11 +269,10 @@ bhkCollisionFilter* bhkCollisionFilter::DeletingDtor(unsigned flags /* src: GUES
 // sub_14107c570  name: bhkCollisionFilter::isCollisionEnabled  // src: HAVOK_SDK (by vtable slot, confidence: high: slot 0x1 of hkpCollidableCollidableFilter; Havok's name for it; CommonLib: IsCollisionEnabled)
 char* bhkCollisionFilter::isCollisionEnabled_14107c570(char* outResult /* src: GUESS (high) */, void* collidableA__p, void* collidableB__p) {
     SKD_FN(14107c570);
-    s64 filterBase /* src: GUESS (medium) */ = (s64)this;
+    const WholeObject<bhkCollisionFilter, 0x10> self(this);  // called through the hkpCollidableCollidableFilter part at 10
     Struct_14107c570_collidableA* collidableA /* src: GUESS (medium) */ = (Struct_14107c570_collidableA*)collidableA__p;
     Struct_14107c570_collidableA* collidableB /* src: GUESS (medium) */ = (Struct_14107c570_collidableA*)collidableB__p;
-    // filterBase is the bhkCollisionFilter subobject at +0x10, hence the -0x10 adjustment.
-    *outResult = (char)((unsigned char (*)(__int64, unsigned int, unsigned int))bhkCollisionFilter_CompareFilterInfo)(filterBase - 0x10, collidableA->collisionFilterInfo, collidableB->collisionFilterInfo);  // src: GUESS (low)
+    *outResult = (char)((unsigned char (*)(__int64, unsigned int, unsigned int))bhkCollisionFilter_CompareFilterInfo)((s64)self, collidableA->collisionFilterInfo, collidableB->collisionFilterInfo);  // src: GUESS (low)
     return outResult;  // src: GUESS (low)
 }
 

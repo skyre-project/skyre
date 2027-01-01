@@ -30,6 +30,7 @@
 #include "types/TESObjectCELL.h"
 #include "types/bhkWorld.h"
 #include "global_names.h"  // global names
+#include "second_base.h"
 
 namespace {
 // Struct_p_a0_32: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -37,27 +38,6 @@ struct Struct_p_a0_32 {
     unsigned char _pad_0[0x20];
     unsigned char unk20[0x8];  // +20
     unsigned char unk28[0x8];  // 28
-};
-}
-
-namespace {
-// Struct_140407b30_this: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140407b30_this {
-    char* listenerHead;  // 00  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_140407e40_self: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140407e40_self {
-    char* zoneEntryHead;  // 00  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_140407fc0_this: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_140407fc0_this {
-    unsigned char unk00[0x28];  // 00
 };
 }
 
@@ -331,20 +311,19 @@ TESTrapListener* TESTrapListener::Construct() {
 // Walks two intrusive callback lists on the object, then clears the byte at +0x28.
 long long TESTrapListener::ProcessListeners(float f /* src: GUESS (low) */) {
     SKD_FN(140407b30);
-    // `this` is the bhkTrapListener sub-object at +0x10 (retail: TESTrapListener's vtable for bhkTrapListener, slot 0x6); the object is `outer`
-    TESTrapListener* outer = reinterpret_cast<TESTrapListener*>(reinterpret_cast<char*>(this) - 0x10);
+    const WholeObject<TESTrapListener, 0x10> self(this);  // called through the bhkTrapListener part at 10
     unsigned char flag = 0;  // src: GUESS (medium)
     long long result;  // src: GUESS (low)
-    Struct_140407b30_node* node = (Struct_140407b30_node*)(*(char**)&outer->triggerHead);  // src: GUESS (medium)
+    Struct_140407b30_node* node = (Struct_140407b30_node*)self->triggerHead;  // src: GUESS (medium)
     char* next;  // src: GUESS (medium)
     if (node) {
         do {
             next = node->next;
-            result = TriggerEntry_Update(node, f, &flag, outer->hasJustLoaded);
+            result = TriggerEntry_Update(node, f, &flag, self->hasJustLoaded);
             node = (Struct_140407b30_node*)next;
         } while (next);
     }
-    Struct_140407b30_altNode* altNode = (Struct_140407b30_altNode*)((Struct_140407b30_this*)this)[-1].listenerHead;  // src: GUESS (low)
+    Struct_140407b30_altNode* altNode = (Struct_140407b30_altNode*)self->zones;  // src: GUESS (low)
     if (altNode) {
         do {
             next = altNode->next;
@@ -353,7 +332,7 @@ long long TESTrapListener::ProcessListeners(float f /* src: GUESS (low) */) {
         } while (next);
     }
     // Clear the flag byte once both lists have been walked.
-    outer->hasJustLoaded = 0;
+    self->hasJustLoaded = 0;
     return result;
 }
 
@@ -374,7 +353,7 @@ unsigned TESTrapListener::FindByKey(unsigned* key /* src: GUESS (medium) */) {
 // sub_140407e40: type-gated record lookup; list search by key then update of a1-0x10 node.
 void TESTrapListener::entityRemovedCallback(char* record /* src: GUESS (medium) */) {
     SKD_FN(140407e40);
-    bhkTrapListener* self /* src: GUESS (low) */ = (bhkTrapListener*)(void*)this;
+    const WholeObject<TESTrapListener, 0x10> self(this);  // called through the bhkTrapListener part at 10
     unsigned int recordType = ((hkpWorldObject*)record)->collidable.broadPhaseHandle.collisionFilterInfo & 0x7F;  // src: GUESS (medium)
     unsigned int keyScratch;  // src: GUESS (low) out-buffer for GetHandle
     if (((recordType - 0xE) & 0xFFFFFFEDu) == 0 && recordType != 0x20) {
@@ -382,23 +361,22 @@ void TESTrapListener::entityRemovedCallback(char* record /* src: GUESS (medium) 
         if (collidableRef) {
             if (((recordType - 0xE) & 0xFFFFFFFDu) != 0) {
                 unsigned* targetKey = TESObjectREFR_GetHandle_f60c0(collidableRef, &keyScratch);  // src: GUESS (low)
-                BGSZoneTargetListener_RemoveTarget((char*)self - 0x10, targetKey);
+                BGSZoneTargetListener_RemoveTarget((char*)self, targetKey);
             } else {
                 unsigned* key = TESObjectREFR_GetHandle_f60c0(collidableRef, &keyScratch);  // src: GUESS (low)
-                ZoneTargetListEntry* listHead = (ZoneTargetListEntry*)((Struct_140407e40_self*)self)[-1].zoneEntryHead;  // src: GUESS (low)
-                BGSZoneTargetListener* node = (BGSZoneTargetListener*)((char*)self - 0x10);  // src: GUESS (low)
+                ZoneTargetListEntry* listHead = (ZoneTargetListEntry*)self->zones;  // src: GUESS (low)
                 unsigned int keyValue = *key;  // src: GUESS (low)
                 if (listHead) {
                     // walk the list until an entry with the same key is found
                     while (listHead->key != keyValue) {
                         listHead = listHead->next;
                         if (!listHead) {
-                            BGSZoneTargetListener_RemoveZoneEntry(node, 0);
+                            BGSZoneTargetListener_RemoveZoneEntry((BGSZoneTargetListener*)self, 0);
                             return;
                         }
                     }
                 }
-                BGSZoneTargetListener_RemoveZoneEntry(node, listHead);
+                BGSZoneTargetListener_RemoveZoneEntry((BGSZoneTargetListener*)self, listHead);
             }
         }
     }
@@ -408,6 +386,7 @@ void TESTrapListener::entityRemovedCallback(char* record /* src: GUESS (medium) 
 // Allocates a TriggerEntry (0x60 bytes), initialises its sub-list, and pushes it onto listener's list head.
 long long TESTrapListener::phantomAddedCallback(char* refr /* src: GUESS (low) */) {
     SKD_FN(140407fc0);
+    const WholeObject<TESTrapListener, 0x28> self(this);  // called through the hkpPhantomListener part at 28
     char* handleSlot = (char*)&((hkpPhantom*)refr)->collidable.shape;  // handle area inside the ref, passed to FindCollidableRef (src: GUESS (low))
     hkpPhantom* phantom = (hkpPhantom*)refr;  // src: GUESS (confidence: medium) (read off the code: member hkpPhantom)
     unsigned long long layerIndex = phantom->collidable.broadPhaseHandle.collisionFilterInfo & 0x7f;  // masked to 0..127
@@ -439,9 +418,9 @@ long long TESTrapListener::phantomAddedCallback(char* refr /* src: GUESS (low) *
     } else {
         entry = 0;
     }
-    retVal = (char*)((TESTrapListener*)&((Struct_140407fc0_this*)this)[-1].unk00[0])->triggerHead;
+    retVal = (char*)self->triggerHead;
     entry->retVal = retVal;
-    *(void**)&((TESTrapListener*)&((Struct_140407fc0_this*)this)[-1].unk00[0])->triggerHead = entry;
+    self->triggerHead = (TrapListenerNode*)entry;
     return (long long)retVal;
 }
 
@@ -449,7 +428,7 @@ long long TESTrapListener::phantomAddedCallback(char* refr /* src: GUESS (low) *
 // sub_140408120: resolves two objects via sub_140404740, validates tag 0x3e, optional vtable check at +0x240, then calls sub_1403f7290.
 bool TESTrapListener::ContactPointAddedCallback(Opaque_140408120_ctx* ctx /* src: GUESS (low) */) {
     SKD_FN(140408120);
-    char* listenerBase = (char*)this;  // src: GUESS (low) -- listener base, offset -0x10 is passed on
+    const WholeObject<TESTrapListener, 0x10> self(this);  // called through the bhkTrapListener part at 10
     Struct_1403f7290* ctxBytes = (Struct_1403f7290*)ctx;  // src: GUESS (low) -- second argument, fields read at +0x20/+0x30
     TESObjectREFR* refA = TESHavokUtilities_FindCollidableRef((char*)ctxBytes->collidableB);  // src: GUESS (medium) -- resolved from ctx+0x30
     TESObjectREFR* refB = TESHavokUtilities_FindCollidableRef((char*)ctxBytes->collidableA);  // src: GUESS (medium) -- resolved from ctx+0x20
@@ -475,14 +454,14 @@ bool TESTrapListener::ContactPointAddedCallback(Opaque_140408120_ctx* ctx /* src
     }
     outB = TESObjectREFR_GetHandle_f60c0(refB, &outValB);
     outA = TESObjectREFR_GetHandle_f60c0(refA, &outValA);
-    return BGSZoneTargetListener_AddZoneTargetPair(listenerBase - 0x10, ctxBytes, outA, outB, 0, true) != 0;
+    return BGSZoneTargetListener_AddZoneTargetPair((char*)self, ctxBytes, outA, outB, 0, true) != 0;
 }
 
 // sub_140408200  name: TESTrapListener::ContactPointRemovedCallback  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x8 of bhkEntityListener; the name our header has for it from CommonLib; LE: contactPointRemovedCallback)
 // Reconstructs sub_140408200 (RVA 0x408200)
 bool TESTrapListener::ContactPointRemovedCallback(Struct_140408200* collisionEvent /* src: GUESS (low) */) {
     SKD_FN(140408200);
-    bhkTrapListener* self /* src: GUESS (low) */ = (bhkTrapListener*)(void*)this;
+    const WholeObject<TESTrapListener, 0x10> self(this);  // called through the bhkTrapListener part at 10
     // ref pair stored at event+0x30 (owner) and event+0x20 (target)
     TESObjectREFR* ownerRef = TESHavokUtilities_FindCollidableRef((char*)collisionEvent->unk30);  // src: GUESS (medium)
     TESObjectREFR* targetRef = TESHavokUtilities_FindCollidableRef((char*)collisionEvent->unk20);  // src: GUESS (medium)
@@ -499,7 +478,7 @@ bool TESTrapListener::ContactPointRemovedCallback(Struct_140408200* collisionEve
     }
     unsigned handle1;  // src: GUESS (low)
     unsigned* targetHandleRef = TESObjectREFR_GetHandle_f60c0((TESObjectREFR*)targetForm, &handle1);  // src: GUESS (low)
-    long long hitResult = BGSZoneTargetListener_RemoveTargetFromZone_f7620((char*)self - 0x10, collisionEvent->unk30, (int*)targetHandleRef);  // src: GUESS (low)
+    long long hitResult = BGSZoneTargetListener_RemoveTargetFromZone_f7620((char*)self, collisionEvent->unk30, (int*)targetHandleRef);  // src: GUESS (low)
     bool hit = hitResult != 0;  // src: GUESS (medium)
     if (hitResult) {
         unsigned handle2;  // src: GUESS (low)
@@ -621,8 +600,8 @@ char TESTrapListener::MatchesTriggerTypeForHandle(int* handleIn /* src: GUESS (m
 // sub_140407f10  name: TESTrapListener::phantomRemovedCallback  // src: LE_MAP (?phantomRemovedCallback@TESTrapListener@@MAEXPAVhkpPhantom@@@Z, matched by vtable slot 0x2 of TESTrapListener (+0x28))
 void TESTrapListener::phantomRemovedCallback(hkpPhantom* rec) {
     SKD_FN(140407f10);
-    TESTrapListener* self = this;
-    char* head = (char*)self->zones;  // src: GUESS (medium) list head at +8
+    const WholeObject<TESTrapListener, 0x28> self(this);  // called through the hkpPhantomListener part at 28
+    char* head = (char*)self->triggerHead;  // src: GUESS (medium) list head at +8
     hkpLinkedCollidable* key = &rec->collidable;  // src: GUESS (medium) key is &rec->+0x20
     if (!head) return;
     unsigned idx = key->broadPhaseHandle.collisionFilterInfo & 0x7f;  // src: GUESS (medium) mask bit index
@@ -635,7 +614,7 @@ void TESTrapListener::phantomRemovedCallback(hkpPhantom* rec) {
         if (!node) return;
     }
     if ((char*)node == head) {
-        self->zones = (ZoneTargetListEntry*)node->next;
+        self->triggerHead = (TrapListenerNode*)(ZoneTargetListEntry*)node->next;
     } else {
         Struct_140407f10_prev* prev = (Struct_140407f10_prev*)head;  // src: GUESS (medium) previous node
         for (;;) {
@@ -647,7 +626,7 @@ void TESTrapListener::phantomRemovedCallback(hkpPhantom* rec) {
             prev = (Struct_140407f10_prev*)next;
             if (!next) break;
         }
-        self->zones = (ZoneTargetListEntry*)head;
+        self->triggerHead = (TrapListenerNode*)(ZoneTargetListEntry*)head;
     }
     ((PolymorphicObject*)node)->DeletingDtor(1);
 }

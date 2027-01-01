@@ -19,15 +19,7 @@
 #include "types/UIMessageQueue.h"
 #include "types/GFxMovieView.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1405b9020_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405b9020_self {
-    unsigned char _pad_0[0x30];
-    int requestCount;  // 30  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405b9020_self) == 0x34, "Struct_1405b9020_self layout");
-}
+#include "second_base.h"
 
 namespace {
 // Struct_1405b8e50_payload: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -99,14 +91,6 @@ static_assert(sizeof(Struct_1405b8d40_self) == 0x60, "Struct_1405b8d40_self layo
 }
 extern "C" char DAT_1418f4e60[];
 extern "C" char DAT_1420b47e0[];
-namespace {
-// Struct_1405b9090_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405b9090_self {
-    unsigned char _pad_0[0x28];
-    int requestCount;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405b9090_self) == 0x2C, "Struct_1405b9090_self layout");
-}
 
 // sub_1405b8c40  name: LoadWaitSpinner::LoadWaitSpinner  // src: GUESS (confidence: high) (constructor pattern: base init, vtable assignments, field zeroing, movie load, event sink registrati)
 // LoadWaitSpinner constructor: base init, vtables, field zeroing, menu registration, sink hookups.
@@ -205,16 +189,15 @@ unsigned int LoadWaitSpinner::ProcessMessage_1405b8e50(UIMessage* message /* src
 BSEventNotifyControl LoadWaitSpinner::ProcessEvent(const BSSystemEvent* event_ /* src: GUESS (medium) */, BSTEventSourceT<BSSystemEvent>* a_eventSource) {
     SKD_FN(1405b9020);
     BSSystemEvent* event = (BSSystemEvent*)event_;  // EVID1 w10: the typed parameter, read as before
-    Struct_1405b9020_self* self /* src: GUESS (high) */ = (Struct_1405b9020_self*)(&static_cast<BSTEventSinkT<BSSystemEvent>&>(*this));
     int type;  // src: GUESS (medium)
     if ((event->eventType) == 5) {
         // refcount of self incremented; only the 0->1 transition dispatches
-        if (_InterlockedIncrement((volatile long*)&self->requestCount) != 1)
+        if (_InterlockedIncrement((volatile long*)&this->showRequestCount) != 1)
             return BSEventNotifyControl::kContinue;
         type = 1;
     } else if ((event->eventType) == 6) {
         // refcount decremented; only the 1->0 transition dispatches
-        if (_InterlockedExchangeAdd((volatile long*)&self->requestCount, -1) != 1)
+        if (_InterlockedExchangeAdd((volatile long*)&this->showRequestCount, -1) != 1)
             return BSEventNotifyControl::kContinue;
         type = 3;
     } else {
@@ -228,15 +211,15 @@ BSEventNotifyControl LoadWaitSpinner::ProcessEvent(const BSSystemEvent* event_ /
 // sub_1405b9090  name: LoadWaitSpinner::ProcessEvent  // src: GUESS (confidence: medium) (by vtable slot: slot 0x1 of BSTEventSink<BSGamerProfileEvent>; 1 of 1 other sourced functions in this slot have the name)
 BSEventNotifyControl LoadWaitSpinner::ProcessEvent_b9090(Opaque_1405b9090_form* form /* src: GUESS (medium) */) {
     SKD_FN(1405b9090);
-    Struct_1405b9090_self* self /* src: GUESS (high) */ = (Struct_1405b9090_self*)this;
+    const WholeObject<LoadWaitSpinner, 0x38> self(this);  // called through the BSTEventSink<BSGamerProfileEvent> part at 38
     int messageType;  // src: GUESS (medium)
     if (sub_140cfac60((char*)form) == 4) {
         // Ref count went 0 -> 1: announce the first reference
-        if (_InterlockedExchangeAdd((volatile long*)&self->requestCount, 1) + 1 == 1) {
+        if (_InterlockedExchangeAdd((volatile long*)&self->showRequestCount, 1) + 1 == 1) {
             messageType = 1;
             goto LABEL_6;
         }
-    } else if (_InterlockedExchangeAdd((volatile long*)&self->requestCount, -1) == 1) {
+    } else if (_InterlockedExchangeAdd((volatile long*)&self->showRequestCount, -1) == 1) {
         // Ref count went 1 -> 0: announce the last release
         messageType = 3;
     LABEL_6:
@@ -249,15 +232,15 @@ BSEventNotifyControl LoadWaitSpinner::ProcessEvent_b9090(Opaque_1405b9090_form* 
 // Refcount transition on object at +0x20; on 0<->1 edge calls sub_1401b47f0 with type 3 or 1.
 BSEventNotifyControl LoadWaitSpinner::ProcessEvent_b9100(Struct_1405b9100* info /* src: GUESS (medium) */) {
     SKD_FN(1405b9100);
-    LoadWaitSpinner* obj /* src: GUESS (medium) */ = this;
+    const WholeObject<LoadWaitSpinner, 0x40> self(this);  // called through the BSTEventSink<BGSSaveLoadManagerEvent> part at 40
     int msgType;  // src: GUESS (medium)
     if (info->unk00 != 3) {
         if (info->unk01) {
-            if (_InterlockedExchangeAdd((volatile long*)&obj->inputContext, -1) == 1) {
+            if (_InterlockedExchangeAdd((volatile long*)&self->showRequestCount, -1) == 1) {
                 msgType = 3;
                 goto L7;
             }
-        } else if (_InterlockedExchangeAdd((volatile long*)&obj->inputContext, 1) + 1 == 1) {
+        } else if (_InterlockedExchangeAdd((volatile long*)&self->showRequestCount, 1) + 1 == 1) {
             msgType = 1;
             goto L7;
         }

@@ -48,33 +48,13 @@
 #include "types/IAnimationSetCallbackFunctor.h"
 #include "global_names.h"  // global names
 #include "singletons.h"
-
-namespace {
-// Struct_140795d90_self_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140795d90_self_b {
-    unsigned char unk00[0x130];  // 00
-};
-}
-
-namespace {
-// Struct_1407964d0_this: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1407964d0_this {
-    unsigned char unk00[0x128];  // 00
-};
-}
+#include "second_base.h"
 
 namespace {
 // Struct_140796550_unk90: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140796550_unk90 {
     unsigned char _pad_0[0x204];
     unsigned int boolFlags;  // 204  src: GUESS (low) (field of Actor)
-};
-}
-
-namespace {
-// Struct_140798ef0_self_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140798ef0_self_b {
-    unsigned char unk00[0x120];  // 00
 };
 }
 
@@ -241,22 +221,6 @@ struct Struct_140795350_elem {
     unsigned long long unk40;           // 40
 };
 static_assert(sizeof(Struct_140795350_elem) == 0x48, "Struct_140795350_elem layout");
-}
-
-namespace {
-// Struct_140795350_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140795350_self {
-    unsigned long long unk00;  // 00
-    unsigned char _pad_8[0x10];
-    unsigned char movementArbiters[0x50];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of MovementControllerNPC)
-    unsigned int unk68;                 // 68
-    unsigned char _pad_6C[0x4];
-    unsigned char lock[0x8];           // 70  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    void* animationRequest;                        // 78  src: GUESS (medium)
-    unsigned char _pad_80[0x8];
-    void* actor;  // 88  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140795350_self) == 0x90, "Struct_140795350_self layout");
 }
 
 namespace {
@@ -927,18 +891,6 @@ struct Cap {
 };
 }
 namespace {
-// Struct_140798bf0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140798bf0_self {
-    unsigned char _pad_0[0x40];
-    long long entries;                    // 40  src: GUESS (medium)
-    int entryCapacity;                          // 48  src: GUESS (medium)
-    unsigned char _pad_4C[0x4];
-    int entryCount;  // 50  src: GUESS (medium)
-    unsigned char _pad_54[0x4];
-};
-static_assert(sizeof(Struct_140798bf0_self) == 0x58, "Struct_140798bf0_self layout");
-}
-namespace {
 // Struct_140798bf0_swapTarget: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140798bf0_swapTarget {
     long long entries;                    // 00  src: GUESS (medium)
@@ -1031,19 +983,18 @@ void MovementControllerNPC::Init() {
 // sub_140795350 — queries and selects furniture/marker entry points and initializes animation graph data
 unsigned int MovementControllerNPC::SelectIdle(unsigned int* selector /* src: GUESS (medium) */, ISelectIdleFilter* chooser /* src: GUESS (low) */, Opaque_140795350_outEntry* outEntry /* src: GUESS (medium) */) {
     SKD_FN(140795350);
-    Struct_140795350_self* self /* src: GUESS (medium) */ = (Struct_140795350_self*)this;
+    const WholeObject<MovementControllerNPC, 0x130> self(this);  // called through the IMovementSelectIdle part at 130
     bool success = false;  // src: GUESS (medium)
-    if (self->animationRequest || self->unk68) {
-        ((IMovementSelectIdle*)self)->FlushIdle();  // class: GUESS (confidence: medium) (read, not recorded)
+    if (self->animationSet || self->animationSetEntries.size) {
+        ((IMovementSelectIdle*)this)->FlushIdle();  // class: GUESS (confidence: medium) (read, not recorded)
     }
-    if (!self->actor)
+    if (!self->actorPtr)
         return (unsigned int)(bool)(success);
 
-    IMovementControllerRegisterInterface* baseObj = (IMovementControllerRegisterInterface*)((char*)self - 0x130);  // src: GUESS (medium)
-    if (!baseObj->GetInterface_3(IMovementMessageInterface_TypeString))
+    if (!((IMovementControllerRegisterInterface*)self)->GetInterface_3(IMovementMessageInterface_TypeString))
         return (unsigned int)(bool)(success);
 
-    Actor* obj88 = (Actor*)self->actor;
+    Actor* obj88 = (Actor*)self->actorPtr;
     AIProcess* objF8 = obj88->currentProcess;
     if (Actor_GetProcessLevel_af250(obj88))
         return (unsigned int)(bool)(success);
@@ -1064,7 +1015,7 @@ unsigned int MovementControllerNPC::SelectIdle(unsigned int* selector /* src: GU
         TESForm* nodeName = BGSDefaultObjectManager_GetDefaultObject(nodeNameId);
         if (nodeName) {
             PodScrapArray arrNodes;
-            TESIdleManager_CollectActionIdles(TESIdleManager_pInstance, (char*)self->actor, (char*)nodeName, (char*)&arrNodes, 0);
+            TESIdleManager_CollectActionIdles(TESIdleManager_pInstance, (char*)self->actorPtr, (char*)nodeName, (char*)&arrNodes, 0);
             unsigned int count = arrNodes.base.size;
             if (count) {
                 Arr68 entries;
@@ -1111,11 +1062,11 @@ unsigned int MovementControllerNPC::SelectIdle(unsigned int* selector /* src: GU
                     if (subIdx != 0xFFFFFFFF) {
                         ((char**)subArr.alloc.data)[subIdx] = nodesData[i];
                     }
-                    bool ok = sub_1403b9a20((char*)self->actor, &subArr, &arr20, 0xFFFFFFFF);
+                    bool ok = sub_1403b9a20((char*)self->actorPtr, &subArr, &arr20, 0xFFFFFFFF);
                     if (*selector == 1) {
                         if (!ok) {
                             BGSKeyword* fallbackKeyword = (BGSKeyword*)BGSDefaultObjectManager_GetDefaultObject(0x62);
-                            char* fallbackIdle = TESIdleManager_GetIdleToPlay_b91d0(TESIdleManager_pInstance, (char*)self->actor, 0, fallbackKeyword);
+                            char* fallbackIdle = TESIdleManager_GetIdleToPlay_b91d0(TESIdleManager_pInstance, (char*)self->actorPtr, 0, fallbackKeyword);
                             if (!fallbackIdle)
                                 goto pop_entry;
                             bool insOk;
@@ -1125,13 +1076,13 @@ unsigned int MovementControllerNPC::SelectIdle(unsigned int* selector /* src: GU
                             }
                             if (insOk)
                                 *(char**)subArr.alloc.data = fallbackIdle;
-                            ok = sub_1403b9a20((char*)self->actor, &subArr, &arr20, 0xFFFFFFFF);
+                            ok = sub_1403b9a20((char*)self->actorPtr, &subArr, &arr20, 0xFFFFFFFF);
                             if (!ok)
                                 goto pop_entry;
                             cur->flag60 = 1;
                         } else {
                             BGSKeyword* primaryKeyword = (BGSKeyword*)BGSDefaultObjectManager_GetDefaultObject(0x61);
-                            char* primaryIdle = TESIdleManager_GetIdleToPlay_b91d0(TESIdleManager_pInstance, (char*)self->actor, 0, primaryKeyword);
+                            char* primaryIdle = TESIdleManager_GetIdleToPlay_b91d0(TESIdleManager_pInstance, (char*)self->actorPtr, 0, primaryKeyword);
                             if (primaryIdle) {
                                 bool insOk;
                                 {
@@ -1140,7 +1091,7 @@ unsigned int MovementControllerNPC::SelectIdle(unsigned int* selector /* src: GU
                                 }
                                 if (insOk)
                                     *(char**)subArr.alloc.data = primaryIdle;
-                                if (!sub_1403b9a20((char*)self->actor, &subArr, &arr20, 0xFFFFFFFF))
+                                if (!sub_1403b9a20((char*)self->actorPtr, &subArr, &arr20, 0xFFFFFFFF))
                                     cur->flag60 = 1;
                             }
                         }
@@ -1148,7 +1099,7 @@ unsigned int MovementControllerNPC::SelectIdle(unsigned int* selector /* src: GU
                     if (ok) {
                         Struct_140795350_nodeElem* nodeElem = (Struct_140795350_nodeElem*)((char**)arrNodes.alloc.data)[i];
                         bool ecOk = AnimationSystemUtils_GetAnimationEndpoint(
-                            self->actor,
+                            self->actorPtr,
                             &arr20,
                             &cur->f[0],
                             &cur->f[3],
@@ -1190,16 +1141,16 @@ unsigned int MovementControllerNPC::SelectIdle(unsigned int* selector /* src: GU
                     if (chosen != 0xFFFFFFFF) {
                         Entry68* picked = (Entry68*)(entries.alloc.data)[(uintptr_t)chosen].unk00;
                         {
-                            SpinLockGuard lockGuard((volatile unsigned long*)&self->lock);
+                            SpinLockGuard lockGuard((volatile unsigned long*)&self->animationSetLock);
                             Opaque_140795350_res78* res78 = (Opaque_140795350_res78*)BGSAnimationSystemUtils_RequestAnimationSet(
                                 (long long)&picked->str,
-                                (char*)self->actor,
+                                (char*)self->actorPtr,
                                 0x2F,
-                                (self->actor == TESObjectREFR_pPlayerRefr) ? 2 : 1,
-                                (long long)&self->movementArbiters,
-                                (long long)&self->lock,
+                                ((char*)self->actorPtr == TESObjectREFR_pPlayerRefr) ? 2 : 1,
+                                (long long)&self->__vftable_IAnimationSetCallbackFunctor_,
+                                (long long)&self->animationSetLock,
                                 1);
-                            self->animationRequest = res78;
+                            self->animationSet = res78;
                             success = res78 != 0;
                         }
                         if (!g_pAnimationFileManagerSingleton || success) {
@@ -1244,25 +1195,25 @@ done_reset:
 // sub_140795c60  name: MovementControllerNPC::PlayIdle  // src: LE_MAP (?PlayIdle@MovementControllerNPC@@UAEXABVBSFixedStringCI@@ABVMovementCorrection@@ABV?$BSTSmartPointer@VIMovementPlayIdleResult@@UBSTSmartPointerIntrusiveRefCount@@@@@Z, matched by vtable slot 0x3 of MovementControllerNPC (+0x130))
 unsigned long MovementControllerNPC::GetInterface_3(void* src /* src: GUESS (low) */, void* arg3 /* src: GUESS (low) */, void* target /* src: GUESS (low) */) {
     SKD_FN(140795c60);
-    MovementControllerNPC* self /* src: GUESS (medium) */ = this;
+    const WholeObject<MovementControllerNPC, 0x130> self(this);  // called through the IMovementSelectIdle part at 130
     Struct_140795c60_lockRecord* lockGuard;  // src: GUESS (medium)
-    BSAutoLock_BSSpinLock_ctor(&lockGuard, &(*(unsigned char(*)[16])(&self->unk070)));
+    BSAutoLock_BSSpinLock_ctor(&lockGuard, &self->animationSetLock);
     MovementMessagePlayIdle* obj = (MovementMessagePlayIdle*)MemoryManager::Instance().Allocate(0xA8, 0, 0);  // src: GUESS (medium)
     MovementMessagePlayIdle* newValue;  // src: GUESS (medium)
     if (obj)
         newValue = MovementMessagePlayIdle_ctor_1a870(obj, src, arg3, target);
     else
         newValue = 0;
-    void* oldValue = (void*)self->unk080;  // src: GUESS (medium)
+    void* oldValue = (void*)(uint64_t)self->idleMessage;  // src: GUESS (medium)
     if (newValue != oldValue) {
         // refcounted slot swap: take a ref on the new value, release the old one
         if (newValue)
             _InterlockedIncrement(&newValue->_refCount);
-        *(void**)&self->unk080 = newValue;
+        self->idleMessage = (MovementMessagePlayIdle*)newValue;
         if (oldValue && _InterlockedExchangeAdd((volatile long*)((Struct_140795c60_oldValue*)oldValue)->refCount, -1) == 1)
             ((PolymorphicObject*)oldValue)->DeletingDtor(1);
     }
-    MovementControllerNPC_PlayIdleInternal((char*)self - 0x130);
+    MovementControllerNPC_PlayIdleInternal(self);
     unsigned long result;  // src: GUESS (medium)
     Struct_140795c60_lockRecord* lockRecord = lockGuard;  // src: GUESS (medium)
     if (lockRecord) {
@@ -1286,26 +1237,25 @@ unsigned long MovementControllerNPC::GetInterface_3(void* src /* src: GUESS (low
 // sub_140795d90: guard-protected teardown of a1 state (lock release, refcount drop, vcall)
 long long MovementControllerNPC::UnregisterInterface() {
     SKD_FN(140795d90);
-    MovementControllerNPC* whole = (MovementControllerNPC*)((char*)this - 0x130);  // `this` is the IMovementSelectIdle part
-    MovementControllerNPC* self /* src: GUESS (medium) */ = this;
+    const WholeObject<MovementControllerNPC, 0x130> self(this);  // called through the IMovementSelectIdle part at 130
     {
-        Guard_140795d90 g(((char*)self));
-        if ((*(int*)&whole->animationSetEntries.size)) {
-            ReturnObjectArrayToPool((char*)&(*(unsigned char(*)[32])(&self->unk058)), 1);
+        Guard_140795d90 g((char*)this);
+        if (self->animationSetEntries.size) {
+            ReturnObjectArrayToPool((char*)&self->animationSetEntries, 1);
             unsigned int playIdleMessageID = MovementMessagePlayIdle_GetClassType();  // src: GUESS (medium)
-            MovementControllerNPC_RemoveEntriesByType((char*)&(*(unsigned char(*)[24])(&self->arbiterCount)), playIdleMessageID, &(*(unsigned char(*)[24])(&self->agentCount)));
-        } else if (self->unk078) {
-            AnimationFileManagerSingleton_CancelRequest((char*)g_pAnimationFileManagerSingleton, (void*)self->unk078);
+            MovementControllerNPC_RemoveEntriesByType((char*)&self->messagesA, playIdleMessageID, &self->warpMessages);
+        } else if ((uint64_t)self->animationSet) {
+            AnimationFileManagerSingleton_CancelRequest((char*)g_pAnimationFileManagerSingleton, (void*)(uint64_t)self->animationSet);
         }
-        *(void**)&self->unk078 = 0;
-        Struct_140795d90_refHolder* refHolder = (Struct_140795d90_refHolder*)self->unk080;  // src: GUESS (medium)
+        self->animationSet = 0;
+        Struct_140795d90_refHolder* refHolder = (Struct_140795d90_refHolder*)(uint64_t)self->idleMessage;  // src: GUESS (medium)
         if (refHolder) {
-            *(char**)&self->unk080 = 0;
+            self->idleMessage = 0;
             if (_InterlockedExchangeAdd((volatile long*)&refHolder->refCount, -1) == 1)
                 ((PolymorphicObject*)refHolder)->DeletingDtor(1);
         }
     }
-    long long lookupResult = (long long)((IMovementControllerRegisterInterface*)&((Struct_140795d90_self_b*)self)[-1].unk00[0])->GetInterface_3(IMovementSetTweener_TypeString);  // src: GUESS (low)
+    long long lookupResult = (long long)((IMovementControllerRegisterInterface*)self)->GetInterface_3(IMovementSetTweener_TypeString);  // src: GUESS (low)
     if (lookupResult)
         return ((long long (*)(void*))(*(const IMovementSetTweener_vtbl**)lookupResult)->ClearTweenerData)((void*)lookupResult);
     return lookupResult;  // src: GUESS (low)
@@ -1319,8 +1269,7 @@ long long MovementControllerNPC::UnregisterInterface() {
 // Returns whether a rotation was produced.
 unsigned int MovementControllerNPC::GetInterface(float* state /* src: GUESS (low) */, float* angVel /* src: GUESS (medium) */) {
     SKD_FN(140795eb0);
-    // `this` is the IMovementSelectIdle sub-object at +0x130 (retail: MovementControllerNPC's vtable for IMovementSelectIdle, slot 0x2); the object is `outer`
-    MovementControllerNPC* outer = reinterpret_cast<MovementControllerNPC*>(reinterpret_cast<char*>(this) - 0x130);
+    const WholeObject<MovementControllerNPC, 0x130> self(this);  // called through the IMovementSelectIdle part at 130
     ScrapArr32 scrap;  // src: GUESS (medium)
     scrap.alloc = 0;
     scrap.data = 0;
@@ -1328,7 +1277,7 @@ unsigned int MovementControllerNPC::GetInterface(float* state /* src: GUESS (low
     BSTArrayBase_ctor((char*)&scrap.size);
     bool ok = false;  // src: GUESS (medium)
 
-    Actor* owner = (Actor*)(*(long long*)&outer->actorPtr);
+    Actor* owner = (Actor*)(long long)self->actorPtr;
     if (owner && AnimationSystemUtils_GetClipInfoFromEvent_477a0(owner, state + 0x16, &scrap)) {
         float pos[3] = {0.0f, 0.0f, 0.0f};
         float dt = state[0x12] * 0.5f;  // src: GUESS (medium)
@@ -1417,9 +1366,9 @@ void* MovementControllerNPC::GetSprinting() {
 // sub_140796460: conditional re-init of byte flags at +0xA0/+0xA1 via sub_141213890 on a1-0x128
 void MovementControllerNPC::RegisterInterface() {
     SKD_FN(140796460);
-    MovementControllerNPC* self /* src: GUESS (medium) */ = this;
-    if (!*(char*)&self->unk0A0 || !((char*)&self->unk0A0)[1]) {
-        Struct_140796460_owner* owner = (Struct_140796460_owner*)self->actor;  // src: GUESS (low)
+    const WholeObject<MovementControllerNPC, 0x128> self(this);  // called through the IMovementMotionDrivenControl part at 128
+    if (!self->setLoaded || !self->fullSetLoaded) {
+        Struct_140796460_owner* owner = (Struct_140796460_owner*)(uint64_t)self->actorPtr;  // src: GUESS (low)
         void* target;  // src: GUESS (low)
         if (!owner->race) {
             target = g_Main_Shutdown_ptr_14;
@@ -1430,8 +1379,8 @@ void MovementControllerNPC::RegisterInterface() {
                 target = g_Main_Shutdown_ptr_14;
         }
         // Owner-side check succeeded: mark both flag bytes as set.
-        if (MovementControllerAI_LoadSet((MovementControllerNPC*)((char*)self - 0x128), (int*)target))
-            *(unsigned short*)&self->unk0A0 = 0x101;
+        if (MovementControllerAI_LoadSet(self, (int*)target))
+            *(unsigned short*)&self->setLoaded = 0x101;
     }
 }
 
@@ -1439,18 +1388,18 @@ void MovementControllerNPC::RegisterInterface() {
 // sub_1407964d0: conditional flag update on a1 then tail-call vfunc[+0x20] on a1+8
 void MovementControllerNPC::OnMoveToNotHigh() {
     SKD_FN(1407964d0);
-    MovementControllerNPC* self /* src: GUESS (medium) */ = this;
-    if (!*(char*)&self->unk0A0 || ((char*)&self->unk0A0)[1]) {
-        Struct_1407964d0_owner* owner = (Struct_1407964d0_owner*)self->actor;  // src: GUESS (low)
+    const WholeObject<MovementControllerNPC, 0x128> self(this);  // called through the IMovementMotionDrivenControl part at 128
+    if (!self->setLoaded || self->fullSetLoaded) {
+        Struct_1407964d0_owner* owner = (Struct_1407964d0_owner*)(uint64_t)self->actorPtr;  // src: GUESS (low)
         long long behavior;  // src: GUESS (low)
         if (owner->race != 0 && Actor_DoesFly((char*)owner)) {
             behavior = g_Main_Shutdown_ptr_11;
         } else {
             behavior = g_Main_Shutdown_ptr_12;
         }
-        if (MovementControllerAI_LoadSet((MovementControllerNPC*)((char*)self - 0x128), (int*)behavior))
-            *(unsigned short*)&self->unk0A0 = 1;
-        ((IMovementSelectIdle*)&((MovementControllerNPC*)&((Struct_1407964d0_this*)this)[-1].unk00[0])->__vftable_IMovementSelectIdle_)->FlushIdle();
+        if (MovementControllerAI_LoadSet(self, (int*)behavior))
+            *(unsigned short*)&self->setLoaded = 1;
+        ((IMovementSelectIdle*)&self->__vftable_IMovementSelectIdle_)->FlushIdle();
     }
 }
 
@@ -1458,61 +1407,59 @@ void MovementControllerNPC::OnMoveToNotHigh() {
 // Dispatches a state-machine step on the object at a1 (a1-0x128 is the sub-object), with TLS tag scope.
 long long MovementControllerNPC::Unk_04_140796550() {
     SKD_FN(140796550);
-    MovementControllerNPC* subObj /* src: GUESS (low) */ = this;
+    const WholeObject<MovementControllerNPC, 0x128> self(this);  // called through the IMovementMotionDrivenControl part at 128
     AutoMemContext ts(MC_NM_MOVEMENT);
     long long result = 0;
-    if (((char*)&subObj->unk0A0)[1]) {
-        if (((char*)&subObj->unk098)[4]) {
-            MovementControllerNPC* ctrl = (MovementControllerNPC*)((char*)subObj - 0x128);  // src: GUESS (medium) [retyped ctrl -> MovementControllerNPC: GUESS (confidence: medium), read off the code]
-            result = MovementControllerAI_ActivateSet((MovementControllerAI*)ctrl, ActiveSetForMotionDrivenFlightAc_pInstance);
+    if (self->fullSetLoaded) {
+        if (self->flying) {
+            MovementControllerNPC* ctrl = self;  // src: GUESS (medium) [retyped ctrl -> MovementControllerNPC: GUESS (confidence: medium), read off the code]
+            result = MovementControllerAI_ActivateSet((MovementControllerAI*)self, ActiveSetForMotionDrivenFlightAc_pInstance);
             if ((char)result)
-                ctrl->movementType = 3;
-        } else if (((char*)&subObj->unk098)[5]) {
-            MovementControllerNPC* ctrl = (MovementControllerNPC*)((char*)subObj - 0x128);  // src: GUESS (medium)
-            if (((((Struct_140796550_unk90*)(((MovementControllerNPC*)subObj)->actor))->boolFlags) >> 1) & 1)
-                result = MovementControllerNPC_DoSetMotionDrivenHorseControls(ctrl);
+                self->movementType = 3;
+        } else if (self->controlsDriven) {
+            MovementControllerNPC* ctrl = self;  // src: GUESS (medium)
+            if (((((Struct_140796550_unk90*)(uint64_t)self->actorPtr)->boolFlags) >> 1) & 1)
+                result = MovementControllerNPC_DoSetMotionDrivenHorseControls(self);
             else
-                result = MovementControllerNPC_DoSetMotionDrivenControls(ctrl);
-        } else if (((char*)&subObj->unk098)[6]) {
-            MovementControllerNPC* ctrl = (MovementControllerNPC*)((char*)subObj - 0x128);  // src: GUESS (medium)
-            result = MovementControllerAI_ActivateSet((MovementControllerAI*)ctrl, g_Main_Shutdown_ptr_9);
+                result = MovementControllerNPC_DoSetMotionDrivenControls(self);
+        } else if (self->directControl) {
+            MovementControllerNPC* ctrl = self;  // src: GUESS (medium)
+            result = MovementControllerAI_ActivateSet((MovementControllerAI*)self, g_Main_Shutdown_ptr_9);
             if ((char)result)
-                ctrl->movementType = 7;
-        } else if (((char*)&subObj->unk098)[7]) {
-            MovementControllerNPC* ctrl = (MovementControllerNPC*)((char*)subObj - 0x128);  // src: GUESS (medium)
-            result = MovementControllerAI_ActivateSet((MovementControllerAI*)ctrl, g_Main_Shutdown_ptr_8);
+                self->movementType = 7;
+        } else if (self->plannerDirectControl) {
+            MovementControllerNPC* ctrl = self;  // src: GUESS (medium)
+            result = MovementControllerAI_ActivateSet((MovementControllerAI*)self, g_Main_Shutdown_ptr_8);
             if ((char)result) {
-                IMovementState* query = (IMovementState*)(((long long (*)(void*))(*(const MovementControllerNPC_vtbl**)ctrl)->QCurrentState)(ctrl));  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
+                IMovementState* query = (IMovementState*)(((long long (*)(void*))(*(const MovementControllerNPC_vtbl**)self)->QCurrentState)(self));  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
                 unsigned char validated = IMovementState_CanStrafe(query);  // src: GUESS (low)
                 result = validated;
-                if ((ctrl->movementType) != 0xE) {
-                    result = ((long long (*)(void*, void*))(*(const MovementControllerAI_vtbl**)ctrl)->GetInterface_3)(ctrl, DAT_143350F88);  // class: GUESS (confidence: medium) (read, not recorded)
+                if (self->movementType != 0xE) {
+                    result = ((long long (*)(void*, void*))(*(const MovementControllerAI_vtbl**)self)->GetInterface_3)(self, DAT_143350F88);  // class: GUESS (confidence: medium) (read, not recorded)
                     if (result)
                         // the mode is an INT (retail: xor edx,edx; setz dl -- the callee sub_141221a90 stores edx whole at +0x18)
                         result = ((long long (*)(long long, unsigned int))(*(const IMovementSetTranslationControllerType_vtbl**)result)->SetTranslationControllerType)(result, validated == 0);  // class: GUESS (confidence: medium) (read, not recorded)
                 }
-                ctrl->movementType = 8;
+                self->movementType = 8;
             }
         } else {
-            MovementControllerNPC* ctrl = (MovementControllerNPC*)((char*)subObj - 0x128);  // src: GUESS (medium)
-            if (((char*)&subObj->unk0A0)[2])
-                result = MovementControllerNPC_DoSetStaticPathing(ctrl);
-            else if (((char*)&subObj->unk0A0)[3])
-                result = MovementControllerNPC_DoSetKeepOffsetFromActor(ctrl);
+            MovementControllerNPC* ctrl = self;  // src: GUESS (medium)
+            if (self->staticPath)
+                result = MovementControllerNPC_DoSetStaticPathing(self);
+            else if (self->_pad_1CB[0])
+                result = MovementControllerNPC_DoSetKeepOffsetFromActor(self);
             else
-                result = MovementControllerNPC_DoSetMotionDrivenLand(ctrl);
+                result = MovementControllerNPC_DoSetMotionDrivenLand(self);
         }
     } else {
-        MovementControllerNPC* ctrl = (MovementControllerNPC*)((char*)subObj - 0x128);  // src: GUESS (medium)
-        MovementControllerAI* ctrlCopy = (MovementControllerAI*)((char*)subObj - 0x128);  // src: GUESS (medium)
-        if (((char*)&subObj->unk098)[4]) {
-            result = MovementControllerAI_ActivateSet(ctrlCopy, ActiveSetForMotionDrivenFlightLo_pInstance);
+        if (self->flying) {
+            result = MovementControllerAI_ActivateSet((MovementControllerAI*)self, ActiveSetForMotionDrivenFlightLo_pInstance);
             if ((char)result)
-                ctrl->movementType = 0xB;
+                self->movementType = 0xB;
         } else {
-            result = MovementControllerAI_ActivateSet(ctrlCopy, ActiveSetForMotionDrivenLandLowA_pInstance);
+            result = MovementControllerAI_ActivateSet((MovementControllerAI*)self, ActiveSetForMotionDrivenLandLowA_pInstance);
             if ((char)result)
-                ctrl->movementType = 0xA;
+                self->movementType = 0xA;
         }
     }
     return result;
@@ -1522,7 +1469,7 @@ long long MovementControllerNPC::Unk_04_140796550() {
 // Sets TLS scope tag (+0x768) to 0x50 around an optional call to sub_140798500, restoring the old value on exit.
 void* MovementControllerNPC::Unk_03_140796760() {
     SKD_FN(140796760);
-    MovementControllerNPC* self /* src: GUESS (medium) */ = this;
+    const WholeObject<MovementControllerNPC, 0x128> self(this);  // called through the IMovementMotionDrivenControl part at 128
     ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (high) TLS block pointer
     unsigned idx = g_tls_index;  // src: GUESS (medium) TLS slot index
     unsigned* slot = &tls_memContext;  // src: GUESS (medium) scope tag slot
@@ -1530,9 +1477,8 @@ void* MovementControllerNPC::Unk_03_140796760() {
     unsigned old = *slot;  // src: GUESS (medium) saved scope tag
     *slot = MC_NM_MOVEMENT;
     try {
-        // self is the IMovementMotionDrivenControl subobject (base + 0x128)
-        if (((char*)&self->unk0A0)[1] != 0)
-            result = MovementControllerNPC_DoSetAnimationDriven((MovementControllerNPC*)((char*)self - 0x128));
+        if (self->fullSetLoaded != 0)
+            result = MovementControllerNPC_DoSetAnimationDriven(self);
     } catch (...) {
         *slot = old;
         throw;
@@ -1545,14 +1491,13 @@ void* MovementControllerNPC::Unk_03_140796760() {
 // sub_1407967d0: sets TLS tag 0x50 for the scope, then conditionally calls sub_141214580 and stores a state code at this-0x128+0x1c0.
 void MovementControllerNPC::QCurrentState() {
     SKD_FN(1407967d0);
-    MovementControllerNPC* motionDriven /* src: GUESS (medium) */ = this;
+    const WholeObject<MovementControllerNPC, 0x128> self(this);  // called through the IMovementMotionDrivenControl part at 128
     TagScope_1407967d0 tagScope(&tls_memContext);  // src: GUESS (medium)
-    MovementControllerNPC* self = (MovementControllerNPC*)((char*)motionDriven - 0x128);  // src: GUESS (high)
-    if (((char*)&motionDriven->unk0A0)[1]) {
-        if (((char*)&motionDriven->unk098)[5]) {
+    if (self->fullSetLoaded) {
+        if (self->controlsDriven) {
             if (((bool (*)(MovementControllerAI*, void*))MovementControllerAI_ActivateSet)((MovementControllerAI*)self, g_Main_Shutdown_ptr_4))
                 self->movementType = 5;
-        } else if (((char*)&motionDriven->unk098)[6] == 0) {
+        } else if ((char)self->directControl == 0) {
             if (((bool (*)(MovementControllerAI*, void*))MovementControllerAI_ActivateSet)((MovementControllerAI*)self, g_Main_Shutdown_ptr_5))
                 self->movementType = 4;
         } else {
@@ -1807,11 +1752,12 @@ bool MovementControllerNPC::HasNewPathMessage() {
 // sub_140797d30  name: MovementControllerNPC::SetMovementDirection  // src: LE_MAP (?SetMovementDirection@MovementControllerNPC@@UAEXABVNiPoint3@@@Z, matched by vtable slot 0x2 of MovementControllerNPC (+0x138))
 void MovementControllerNPC::SetMovementDirection(Opaque_140797d30_target* target /* src: GUESS (low) */) {
     SKD_FN(140797d30);
+    const WholeObject<MovementControllerNPC, 0x138> self(this);  // called through the IMovementDirectControl part at 138
     // slot 1 (Unk_01) is untyped in the header, so it is called here as void(void*)
-    ((void (*)(void*))(*(const MovementControllerNPC_vtbl**)this)->RegisterInterface)(this);
+    ((void (*)(void*))((const MovementControllerNPC_vtbl*)self->__vftable_IMovementDirectControl_)->RegisterInterface)(this);
     MovementHandlerAgentDirectControl* ownerObj = 0;  // src: GUESS (low)
     void* lookupKey = MovementHandlerAgentDirectControl_GetAgentType_a2b00(this);  // src: GUESS (low)
-    unsigned char found = MovementControllerAI_GetMovementAgent((MovementControllerNPC*)((char*)this - 0x138), (uint64_t*)lookupKey, (unsigned long long*)(&ownerObj));  // src: GUESS (medium)
+    unsigned char found = MovementControllerAI_GetMovementAgent(self, (uint64_t*)lookupKey, (unsigned long long*)(&ownerObj));  // src: GUESS (medium)
     if (found)
         MovementHandlerAgentDirectControl_SetMovementDirection(ownerObj, target);
     MovementHandlerAgentDirectControl* heldObj = ownerObj;  // src: GUESS (low)
@@ -1826,14 +1772,14 @@ void MovementControllerNPC::SetMovementDirection(Opaque_140797d30_target* target
 // sub_140797dc0: calls self->vt[1](), fetches a ref-counted object via sub_1412155c0 and, if it succeeds, calls sub_1407a2f40(obj, f) and releases the ref.
 void MovementControllerNPC::SetMovementSpeed(float f /* src: GUESS (medium) */) {
     SKD_FN(140797dc0);
+    const WholeObject<MovementControllerNPC, 0x138> self(this);  // called through the IMovementDirectControl part at 138
     // vtbl slot 1 (Unk_01) is unnamed; call it through the raw slot
-    ((void (*)(void*))(*(const MovementControllerNPC_vtbl**)this)->RegisterInterface)(this);
+    ((void (*)(void*))((const MovementControllerNPC_vtbl*)self->__vftable_IMovementDirectControl_)->RegisterInterface)(this);
     MovementHandlerAgentDirectControl* out = 0;  // src: GUESS (medium)
     RefGuard guard;  // src: GUESS (high)
     guard.p = 0;
     void* directControlName = ((void* (*)())MovementHandlerAgentDirectControl_GetAgentType_a2b00)();  // src: GUESS (medium)
-    // lookup takes the object at this - 0x138 (a sub-object of this)
-    if (MovementControllerAI_GetMovementAgent((MovementControllerNPC*)((char*)this - 0x138), (uint64_t*)directControlName, (unsigned long long*)(&out))) {
+    if (MovementControllerAI_GetMovementAgent(self, (uint64_t*)directControlName, (unsigned long long*)(&out))) {
         MovementHandlerAgentDirectControl_SetMovementSpeed(out, f);
     }
     guard.p = (char*)out;
@@ -1843,12 +1789,13 @@ void MovementControllerNPC::SetMovementSpeed(float f /* src: GUESS (medium) */) 
 // sub_140797e50: vcall on a1, lookup via sub_1407a2b00/sub_1412155c0, conditional sub_1407a2fa0, then release the refcounted result.
 long long MovementControllerNPC::SetMovementRotationSpeed(Opaque_140797e50_context* context /* src: GUESS (low) */) {
     SKD_FN(140797e50);
+    const WholeObject<MovementControllerNPC, 0x138> self(this);  // called through the IMovementDirectControl part at 138
     // Vtable slot 1 (offset 8) is called on this before the lookup.
-    ((void (*)(MovementControllerNPC*))(*(const MovementControllerNPC_vtbl**)this)->RegisterInterface)(this);
+    ((void (*)(MovementControllerNPC*))((const MovementControllerNPC_vtbl*)self->__vftable_IMovementDirectControl_)->RegisterInterface)(this);
     RefGuard_140797e50 g;
     g.p = 0;
     // sub_1407a2b00 yields the direct-control name key (GetDirectControlName) for the lookup.
-    unsigned char ok = MovementControllerAI_GetMovementAgent((MovementControllerNPC*)((char*)this - 0x138), (uint64_t*)MovementHandlerAgentDirectControl_GetAgentType_a2b00(this), (unsigned long long*)&g.p);
+    unsigned char ok = MovementControllerAI_GetMovementAgent(self, (uint64_t*)MovementHandlerAgentDirectControl_GetAgentType_a2b00(this), (unsigned long long*)&g.p);
     s64 result = ok;  // src: GUESS (medium)
     if (ok)
         MovementHandlerAgentDirectControl_SetRotationSpeed(g.p, context);
@@ -1859,24 +1806,25 @@ long long MovementControllerNPC::SetMovementRotationSpeed(Opaque_140797e50_conte
 // sub_140797ee0: virtual notify on *this, look up a ref-counted object at this-0x138 via sub_1412155c0, forward to sub_1407a3020 on success, then release the ref.
 void MovementControllerNPC::RampToMovementDirection(Opaque_140797ee0_payload* payload /* src: GUESS (low) */, float value /* src: GUESS (low) */) {
     SKD_FN(140797ee0);
-    ((void (*)(void*))(*(const MovementControllerNPC_vtbl**)this)->RegisterInterface)(this);
+    const WholeObject<MovementControllerNPC, 0x138> self(this);  // called through the IMovementDirectControl part at 138
+    ((void (*)(void*))((const MovementControllerNPC_vtbl*)self->__vftable_IMovementDirectControl_)->RegisterInterface)(this);
     RefGuard_140797ee0 g;  // src: GUESS (low)
     g.p = 0;
     // key comes from GetDirectControlName; the lookup is keyed on it
     void* directControlName = ((void* (*)())MovementHandlerAgentDirectControl_GetAgentType_a2b00)();  // src: GUESS (medium)
     // FindAndAssignMatchingRef fills g.p with a ref-counted object held at this-0x138
-    if (MovementControllerAI_GetMovementAgent((MovementControllerNPC*)((char*)this - 0x138), (uint64_t*)directControlName, (unsigned long long*)(&g.p)))
+    if (MovementControllerAI_GetMovementAgent(self, (uint64_t*)directControlName, (unsigned long long*)(&g.p)))
         MovementHandlerAgentDirectControl_RampToMovementDirection(g.p, payload, value);
 }
 
 // sub_140797f80  name: MovementControllerNPC::RampToMovementSpeed  // src: LE_MAP (?RampToMovementSpeed@MovementControllerNPC@@UAEXMM@Z, matched by vtable slot 0x6 of MovementControllerNPC (+0x138))
 void MovementControllerNPC::RampToMovementSpeed(float x /* src: GUESS (low) */, float y /* src: GUESS (low) */) {
     SKD_FN(140797f80);
-    ((void (*)(void*))(*(const MovementControllerNPC_vtbl**)this)->RegisterInterface)(this);
+    const WholeObject<MovementControllerNPC, 0x138> self(this);  // called through the IMovementDirectControl part at 138
+    ((void (*)(void*))((const MovementControllerNPC_vtbl*)self->__vftable_IMovementDirectControl_)->RegisterInterface)(this);
     MovementHandlerAgentDirectControl* helper = 0;  // src: GUESS (low) out-ref from lookup
     void* directControlName = ((void* (*)())MovementHandlerAgentDirectControl_GetAgentType_a2b00)();  // src: GUESS (medium) GetDirectControlName result
-    // lookup is keyed on the interface subobject at +0x138
-    if (MovementControllerAI_GetMovementAgent((MovementControllerNPC*)((char*)this - 0x138), (uint64_t*)directControlName, (unsigned long long*)&helper))
+    if (MovementControllerAI_GetMovementAgent(self, (uint64_t*)directControlName, (unsigned long long*)&helper))
         MovementHandlerAgentDirectControl_RampToMovementSpeed(helper, x, y);
     if (helper) {
         if (_InterlockedExchangeAdd(&helper->_refCount, -1) == 1)
@@ -1887,15 +1835,15 @@ void MovementControllerNPC::RampToMovementSpeed(float x /* src: GUESS (low) */, 
 // sub_140798020  name: MovementControllerNPC::RampToRotationSpeed  // src: LE_MAP (?RampToRotationSpeed@MovementControllerNPC@@UAEXABVNiPoint3@@M@Z, matched by vtable slot 0x7 of MovementControllerNPC (+0x138))
 __int64 MovementControllerNPC::UpdateSmallDelta(void* target /* src: GUESS (low) */, float delta /* src: GUESS (low) */) {
     SKD_FN(140798020);
+    const WholeObject<MovementControllerNPC, 0x138> self(this);  // called through the IMovementDirectControl part at 138
     Rel guard;  // src: GUESS (medium)
     guard.p = 0;
     __int64 found;  // src: GUESS (medium)
     unsigned long long outRef;  // src: GUESS (medium)
-    ((void (*)(MovementControllerNPC*))(*(const MovementControllerNPC_vtbl**)this)->RegisterInterface)(this);
+    ((void (*)(MovementControllerNPC*))((const MovementControllerNPC_vtbl*)self->__vftable_IMovementDirectControl_)->RegisterInterface)(this);
     outRef = 0;
     void* lookup = ((void* (*)())MovementHandlerAgentDirectControl_GetAgentType_a2b00)();  // src: GUESS (medium)
-    // this is an interior pointer; the owner sits 0x138 bytes before it
-    found = MovementControllerAI_GetMovementAgent((MovementControllerNPC*)((char*)this - 0x138), (uint64_t*)lookup, &outRef);  // src: GUESS (low)
+    found = MovementControllerAI_GetMovementAgent(self, (uint64_t*)lookup, &outRef);  // src: GUESS (low)
     guard.p = (void*)outRef;
     // on success, forward target/delta to the direct-control handler (SetTargetPosition)
     if (found)
@@ -1906,15 +1854,14 @@ __int64 MovementControllerNPC::UpdateSmallDelta(void* target /* src: GUESS (low)
 // sub_1407980c0  name: MovementControllerNPC::ClearDirectControl  // src: LE_MAP (?ClearDirectControl@MovementControllerNPC@@UAEXXZ, matched by vtable slot 0x8 of MovementControllerNPC (+0x138))
 void MovementControllerNPC::UpdateLargeDelta() {
     SKD_FN(1407980c0);
-    char* self /* src: GUESS (medium) */ = (char*)this;
-    if (self[0x8e]) {
-        self[0x8e] = 0;  // one-shot flag: consume it before running the chain
+    const WholeObject<MovementControllerNPC, 0x138> self(this);  // called through the IMovementDirectControl part at 138
+    if (self->directControl) {
+        self->directControl = 0;  // one-shot flag: consume it before running the chain
         Struct_1407980c0_result* result = 0;  // src: GUESS (medium)
-        MovementControllerNPC* base = (MovementControllerNPC*)(self - 0x138);  // src: GUESS (medium)
-        void* arg = ((void* (*)(char* obj /* src: GUESS (low) */))MovementHandlerAgentDirectControl_GetAgentType_a2b00)(self);  // src: GUESS (low)
-        if (MovementControllerAI_GetMovementAgent(base, (uint64_t*)arg, (unsigned long long*)&result))
+        void* arg = ((void* (*)(char* obj /* src: GUESS (low) */))MovementHandlerAgentDirectControl_GetAgentType_a2b00)((char*)this);  // src: GUESS (low)
+        if (MovementControllerAI_GetMovementAgent(self, (uint64_t*)arg, (unsigned long long*)&result))
             MovementHandlerAgentDirectControl_ClearForcedMovement((char*)result);
-        MovementControllerNPC_ResetCurrentMovementType(base);
+        MovementControllerNPC_ResetCurrentMovementType(self);
         char* resultObj = (char*)result;  // src: GUESS (medium)
         if (result) {
             // drop the reference held on the result object
@@ -1928,13 +1875,13 @@ void MovementControllerNPC::UpdateLargeDelta() {
 // sub_140798180: virtual-call this, look up an object via sub_1412155c0, invoke sub_1407a7b30 on it, then release the ref.
 long long MovementControllerNPC::SetTargetDirection(long long arg /* src: GUESS (low) */) {
     SKD_FN(140798180);
-    char* self /* src: GUESS (medium) */ = (char*)this;
+    const WholeObject<MovementControllerNPC, 0x140> self(this);  // called through the IMovementPlannerDirectControl part at 140
     RefGuard_140798180 g;
     g.obj = 0;
     // vtbl offset +8 (slot 001), not the slot 002 the name above refers to
-    (*(void (**)(void*))(*(char**)self + 8))(self);
+    (*(void (**)(void*))((char*)self->__vftable_IMovementPlannerDirectControl_ + 8))(this);
     void* key = MovementPlannerAgentDirectControl_GetAgentType_a78d0();  // src: GUESS (low) lookup key from global
-    long long ret = MovementControllerAI_GetMovementAgent((MovementControllerNPC*)(self - 0x140), (uint64_t*)key, (unsigned long long*)&g.obj);  // src: GUESS (low)
+    long long ret = MovementControllerAI_GetMovementAgent(self, (uint64_t*)key, (unsigned long long*)&g.obj);  // src: GUESS (low)
     if ((unsigned char)ret)
         ret = MovementPlannerAgentDirectControl_SetTargetDirection(g.obj, arg);  // src: GUESS (low)
     return ret;  // src: GUESS (low)
@@ -1942,16 +1889,15 @@ long long MovementControllerNPC::SetTargetDirection(long long arg /* src: GUESS 
 
 // sub_140798210  name: MovementControllerNPC::SetTargetSpeed  // src: LE_MAP (?SetTargetSpeed@MovementControllerNPC@@UAEXM@Z, matched by vtable slot 0x3 of MovementControllerNPC (+0x140))
 // sub_140798210: virtual refresh on this, resolve a ref via sub_1412155c0, optionally call sub_1407a7b90 with float, then release the ref.
-// self is the 0x140 subobject (__vftable_IMovementPlannerDirectControl_) of MovementControllerNPC, so it stays void*.
 __int64 MovementControllerNPC::SetTargetSpeed(float f) {
     SKD_FN(140798210);
-    IMovementPlannerDirectControl* self = (IMovementPlannerDirectControl*)this;
+    const WholeObject<MovementControllerNPC, 0x140> self(this);  // called through the IMovementPlannerDirectControl part at 140
     __int64 result;
     MovementPlannerAgentDirectControl* refHandle;  // src: GUESS (medium) out-ref filled by sub_1412155c0, refcounted
-    ((void (*)(void*))(*(IMovementPlannerDirectControl_vtbl**)(self))->SetPlannerDirectControl)(self);
+    ((void (*)(void*))(*(IMovementPlannerDirectControl_vtbl**)this)->SetPlannerDirectControl)(this);
     refHandle = 0;
     void* target = MovementPlannerAgentDirectControl_GetAgentType_a78d0();  // src: GUESS (low) lookup result passed to sub_1412155c0
-    result = MovementControllerAI_GetMovementAgent((MovementControllerNPC*)((char*)self - 0x140), (uint64_t*)target, (unsigned long long*)&refHandle);
+    result = MovementControllerAI_GetMovementAgent(self, (uint64_t*)target, (unsigned long long*)&refHandle);
     if ((char)result)
         MovementPlannerAgentDirectControl_SetTargetSpeed(refHandle, f);
     if (refHandle) {
@@ -1967,28 +1913,28 @@ __int64 MovementControllerNPC::SetTargetSpeed(float f) {
 // sub_1407982a0: virtual-slot-1 on this, lookup via sub_1407a78d0/sub_1412155c0, forward to sub_1407a7bf0, then release out-ref.
 void MovementControllerNPC::SetTargetAngle(Opaque_1407982a0_arg* arg /* src: GUESS (low) */) {
     SKD_FN(1407982a0);
+    const WholeObject<MovementControllerNPC, 0x140> self(this);  // called through the IMovementPlannerDirectControl part at 140
     Ref outRef;  // src: GUESS (medium) (holds the out-reference released by the destructor)
     // vtable slot at +8 (Unk_01 in the header) is called on this first
-    ((void (*)(MovementControllerNPC*))(*(const MovementControllerNPC_vtbl**)this)->RegisterInterface)(this);
+    ((void (*)(MovementControllerNPC*))((const MovementControllerNPC_vtbl*)self->__vftable_IMovementPlannerDirectControl_)->RegisterInterface)(this);
     outRef.p = 0;
     void* key = MovementPlannerAgentDirectControl_GetAgentType_a78d0();  // src: GUESS (medium)
-    if (MovementControllerAI_GetMovementAgent((MovementControllerNPC*)((char*)this - 0x140), (uint64_t*)key, (unsigned long long*)&outRef.p))
+    if (MovementControllerAI_GetMovementAgent(self, (uint64_t*)key, (unsigned long long*)&outRef.p))
         MovementPlannerAgentDirectControl_SetTargetAngle(outRef.p, arg);
 }
 
 // sub_140798330  name: MovementControllerNPC::ClearPlannerDirectControl  // src: LE_MAP (?ClearPlannerDirectControl@MovementControllerNPC@@UAEXXZ, matched by vtable slot 0x5 of MovementControllerNPC (+0x140))
 void MovementControllerNPC::ClearPlannerDirectControl() {
     SKD_FN(140798330);
-    char* self /* src: GUESS (medium) */ = (char*)this;
-    if (self[0x87]) {
-        self[0x87] = 0;
+    const WholeObject<MovementControllerNPC, 0x140> self(this);  // called through the IMovementPlannerDirectControl part at 140
+    if (self->plannerDirectControl) {
+        self->plannerDirectControl = 0;
         RefGuard_140798330 g;  // src: GUESS (medium)
         g.p = 0;
-        MovementControllerNPC* owner = (MovementControllerNPC*)(self - 0x140);  // src: GUESS (medium)
-        void* ref = ((void* (*)(void* self))MovementPlannerAgentDirectControl_GetAgentType_a78d0)(self);  // src: GUESS (low)
-        if (MovementControllerAI_GetMovementAgent(owner, (uint64_t*)ref, (unsigned long long*)&g.p))
+        void* ref = ((void* (*)(void* self))MovementPlannerAgentDirectControl_GetAgentType_a78d0)(this);  // src: GUESS (low)
+        if (MovementControllerAI_GetMovementAgent(self, (uint64_t*)ref, (unsigned long long*)&g.p))
             MovementPlannerAgentDirectControl_ClearTargetMovement(g.p);
-        MovementControllerNPC_ResetCurrentMovementType(owner);
+        MovementControllerNPC_ResetCurrentMovementType(self);
     }
 }
 
@@ -1997,20 +1943,18 @@ void MovementControllerNPC::ClearPlannerDirectControl() {
 // Lock-guarded BSTArray insert of a 64-byte record; releases the recursive guard on exit.
 unsigned MovementControllerNPC::PostWarpToMessage(void* location /* src: GUESS (medium) */, unsigned* vector /* src: GUESS (medium) */) {
     SKD_FN(140798d30);
-    // `this` is the IMovementMessageInterface sub-object at +0x120 (retail: MovementControllerNPC's vtable for IMovementMessageInterface, slot 0x1); the object is `outer`
-    MovementControllerNPC* outer = reinterpret_cast<MovementControllerNPC*>(reinterpret_cast<char*>(this) - 0x120);
-    MovementControllerNPC* movementControllerNPC = this;
+    const WholeObject<MovementControllerNPC, 0x120> self(this);  // called through the IMovementMessageInterface part at 120
     GuardHolder g;
-    BSAutoLock_BSSpinLock_ctor(&g.p, &outer->messageLock);
-    int unk3C = outer->messagesA.size;
+    BSAutoLock_BSSpinLock_ctor(&g.p, &self->messageLock);
+    int unk3C = self->messagesA.size;
     void* allocator[2];
     allocator[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-    allocator[1] = &outer->warpMessages;
-    unsigned result = BSTArrayBase_AddUninitialized(&outer->warpMessageCount, (IAllocatorFunctor_140795350*)allocator,
-                                                    *(unsigned*)&outer->unk178, 0x40);
+    allocator[1] = &self->warpMessages;
+    unsigned result = BSTArrayBase_AddUninitialized(&self->warpMessageCount, (IAllocatorFunctor_140795350*)allocator,
+                                                    *(unsigned int*)&self->unk178, 0x40);
     allocator[0] = BSTArrayBase_IAllocatorFunctor_vftable;
     if (result != 0xFFFFFFFF) {
-        Struct_140798d30_v8* dst = &((Struct_140798d30_v8*)outer->warpMessages)[(unsigned long long)result];
+        Struct_140798d30_v8* dst = &((Struct_140798d30_v8*)self->warpMessages)[(unsigned long long)result];
         BSPathingLocation_ctor_b6600(dst, location);
         dst->x = vector[0];
         dst->y = vector[1];
@@ -2040,11 +1984,9 @@ unsigned MovementControllerNPC::PostWarpToMessage(void* location /* src: GUESS (
 // Lock-guarded insert of *a2 into the BST array at a1+0x38, with a recursive-lock release on exit.
 int MovementControllerNPC::PostMessageA(unsigned long long* aspMessage /* name src: FO4_PDB */) {
     SKD_FN(140798e20);
-    // `this` is the IMovementMessageInterface sub-object at +0x120 (retail: MovementControllerNPC's vtable for IMovementMessageInterface, slot 0x2); the object is `outer`
-    MovementControllerNPC* outer = reinterpret_cast<MovementControllerNPC*>(reinterpret_cast<char*>(this) - 0x120);
-    MovementControllerNPC* a1 = this;
-    LockGuard_140798e20 g((volatile unsigned long*)&outer->messageLock);
-    Struct_140798e20_v4* messageList = (Struct_140798e20_v4*)&outer->messagesA.data;
+    const WholeObject<MovementControllerNPC, 0x120> self(this);  // called through the IMovementMessageInterface part at 120
+    LockGuard_140798e20 g((volatile unsigned long*)&self->messageLock);
+    Struct_140798e20_v4* messageList = (Struct_140798e20_v4*)&self->messagesA;
     IAllocatorFunctor_140798e20 f;
     f.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     f.p = messageList;
@@ -2064,12 +2006,12 @@ int MovementControllerNPC::PostMessageA(unsigned long long* aspMessage /* name s
 // Scoped recursive-lock release at this+0x30 with optional callback at this+0x98 and vtable dispatch on this-0x120.
 unsigned MovementControllerNPC::SendMessageA(MovementMessageFreezeDirection* callCtx /* src: GUESS (low) */) {
     SKD_FN(140798ef0);
-    MovementControllerNPC* self = this;
+    const WholeObject<MovementControllerNPC, 0x120> self(this);  // called through the IMovementMessageInterface part at 120
     LockGuard_140798ef0 guard;  // src: GUESS (medium)
-    unsigned ret = (unsigned)(size_t)((void** (*)(void** guard, volatile unsigned long* lock))BSAutoLock_BSSpinLock_ctor)(&guard.p, (volatile unsigned long*)&(*(unsigned char(*)[104])(&self->agentCapacity)));  // src: GUESS (low)
-    if (self->unk098) {
-        Actor_HandleMovementMessage((void*)self->unk098, (char*)callCtx);
-        ret = ((MovementControllerNPC*)&((Struct_140798ef0_self_b*)self)[-1].unk00[0])->MessageDelivered((MovementMessageMovementTypeChange*)callCtx);
+    unsigned ret = (unsigned)(size_t)((void** (*)(void** guard, volatile unsigned long* lock))BSAutoLock_BSSpinLock_ctor)(&guard.p, (volatile unsigned long*)&self->messageLock);  // src: GUESS (low)
+    if ((uint64_t)self->actorPtr) {
+        Actor_HandleMovementMessage((void*)(uint64_t)self->actorPtr, (char*)callCtx);
+        ret = self->MessageDelivered((MovementMessageMovementTypeChange*)callCtx);
     }
     unsigned* lockRec = (unsigned*)guard.p;  // src: GUESS (medium)
     if (lockRec) {
@@ -2519,21 +2461,19 @@ long long MovementControllerNPC::DoSetAnimationDrivenAllowDirectControlRotation(
 // sub_140798bf0: swap the BSTArray at MovementControllerNPC+0x188 with *a3, then forward to sub_140798c30(this-0x148).
 void MovementControllerNPC::DoAnimationSetLoadedCallback(void* unusedArg /* src: GUESS (low) */, void* swapTarget__p) {
     SKD_FN(140798bf0);
-    IAnimationSetCallbackFunctor* self = (IAnimationSetCallbackFunctor*)this;
+    const WholeObject<MovementControllerNPC, 0x148> self(this);  // called through the IAnimationSetCallbackFunctor part at 148
     Struct_140798bf0_swapTarget* swapTarget /* src: GUESS (medium) */ = (Struct_140798bf0_swapTarget*)swapTarget__p;
-    // `this` is the IAnimationSetCallbackFunctor subobject (secondary vtable, MovementControllerNPC + 0x148): +0x40 / +0x48 / +0x50 are
-    // data, capacity and size of the BSTArray MovementControllerNPC::unk188
     (void)unusedArg;
     // Swap three fields of self with the matching fields of swapTarget.
     int swapDword10 = swapTarget->entryCount;  // src: GUESS (low)
-    swapTarget->entryCount = ((Struct_140798bf0_self*)self)->entryCount;
-    ((Struct_140798bf0_self*)self)->entryCount = swapDword10;
+    swapTarget->entryCount = self->animationSetEntries.size;
+    self->animationSetEntries.size = swapDword10;
     int swapDword08 = swapTarget->entryCapacity;  // src: GUESS (low)
-    swapTarget->entryCapacity = ((Struct_140798bf0_self*)self)->entryCapacity;
-    ((Struct_140798bf0_self*)self)->entryCapacity = swapDword08;
+    swapTarget->entryCapacity = self->animationSetEntries.capacity;
+    self->animationSetEntries.capacity = swapDword08;
     long long swapQword00 = swapTarget->entries;  // src: GUESS (low)
-    swapTarget->entries = ((Struct_140798bf0_self*)self)->entries;
-    ((Struct_140798bf0_self*)self)->entries = swapQword00;
+    swapTarget->entries = (long long)self->animationSetEntries.data;
+    *(long long*)&self->animationSetEntries.data = swapQword00;
     // Forward to the whole object; sub_140798c30 is MovementControllerNPC::PlayIdleInternal.
-    MovementControllerNPC_PlayIdleInternal((char*)self - 0x148);
+    MovementControllerNPC_PlayIdleInternal(self);
 }

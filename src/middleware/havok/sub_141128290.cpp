@@ -5,6 +5,8 @@
 #include <cstdint>
 #include <cstddef>
 #include <xmmintrin.h>
+#include "types/hkpSimpleMeshShape.h"
+#include "second_base.h"
 
 namespace {
 // Struct_141128290_vec4: one 16-byte vertex; src: SHAPE (a 16-byte aligned float quad)
@@ -20,23 +22,6 @@ struct Struct_141128290_triangle {
     unsigned char _pad_e[0x2];
 };
 static_assert(sizeof(Struct_141128290_triangle) == 0x10, "Struct_141128290_triangle layout");
-
-// Struct_141128290_simpleMesh: the part of hkpSimpleMeshShape this function reads; src: SHAPE (fields as accessed)
-struct Struct_141128290_simpleMesh {
-    unsigned char _pad_0[0x10];
-    Struct_141128290_vec4* vertices;  // 10  // src: GUESS (confidence: high) (vertex array, 16 bytes each)
-    unsigned char _pad_18[0x8];
-    Struct_141128290_triangle* triangles;  // 20  // src: GUESS (confidence: high) (triangle array, 16 bytes each)
-    unsigned char _pad_28[0x18];
-    float weldTolerance;                // 40  // src: GUESS (confidence: medium) (copied into the child shape)
-    unsigned char material;             // 44  // src: GUESS (confidence: medium) (copied into the child shape)
-    unsigned char _pad_45[0x3];
-};
-static_assert(sizeof(Struct_141128290_simpleMesh) == 0x48, "Struct_141128290_simpleMesh layout");
-static_assert(offsetof(Struct_141128290_simpleMesh, vertices) == 0x10, "vertices offset");
-static_assert(offsetof(Struct_141128290_simpleMesh, triangles) == 0x20, "triangles offset");
-static_assert(offsetof(Struct_141128290_simpleMesh, weldTolerance) == 0x40, "weldTolerance offset");
-static_assert(offsetof(Struct_141128290_simpleMesh, material) == 0x44, "material offset");
 
 // Struct_141128290_triangleShape: the hkpTriangleShape this function builds in the caller's buffer; src: SHAPE (fields as written)
 struct alignas(16) Struct_141128290_triangleShape {
@@ -69,14 +54,15 @@ static_assert(offsetof(Struct_141128290_triangleShape, extrusion) == 0x60, "unk6
 extern "C" char vtbl_1419ea130;
 
 extern "C" Struct_141128290_triangleShape* sub_141128290(
-    Struct_141128290_simpleMesh* self /* src: GUESS (high) */,
+    void* basePart /* src: GUESS (high) */,
     int index /* src: GUESS (high) (child index) */,
     Struct_141128290_triangleShape* out /* src: GUESS (high) (caller's buffer for the child shape) */) {
+    const WholeObject<hkpSimpleMeshShape, 0x20> self(basePart);  // called through the hkpShapeContainer part at 20
     Struct_141128290_triangleShape* result;
     if (out) {
-        const float weldTolerance = self->weldTolerance;
-        const unsigned char meshMaterial = self->material;
-        const unsigned short triangleMaterial = self->triangles[index].material;
+        const float weldTolerance = self->radius;
+        const unsigned char meshMaterial = self->weldingType;
+        const unsigned short triangleMaterial = ((Struct_141128290_triangle*)self->triangles.data)[index].material;
         out->weldTolerance = weldTolerance;
         _mm_store_ps(out->extrusion, _mm_setzero_ps());
         out->memSizeAndFlags = 0x1FFFF;
@@ -90,8 +76,8 @@ extern "C" Struct_141128290_triangleShape* sub_141128290(
     } else {
         result = nullptr;
     }
-    _mm_store_ps(result->v0, _mm_load_ps(self->vertices[self->triangles[index].vertex[0]].v));
-    _mm_store_ps(result->v1, _mm_load_ps(self->vertices[self->triangles[index].vertex[1]].v));
-    _mm_store_ps(result->v2, _mm_load_ps(self->vertices[self->triangles[index].vertex[2]].v));
+    _mm_store_ps(result->v0, _mm_load_ps(((Struct_141128290_vec4*)self->vertices.data)[((Struct_141128290_triangle*)self->triangles.data)[index].vertex[0]].v));
+    _mm_store_ps(result->v1, _mm_load_ps(((Struct_141128290_vec4*)self->vertices.data)[((Struct_141128290_triangle*)self->triangles.data)[index].vertex[1]].v));
+    _mm_store_ps(result->v2, _mm_load_ps(((Struct_141128290_vec4*)self->vertices.data)[((Struct_141128290_triangle*)self->triangles.data)[index].vertex[2]].v));
     return result;
 }

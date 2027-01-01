@@ -158,7 +158,7 @@ int DirectX__ScratchImage::Initialize(void* req__p) {
     pool->unk20 = desc->depth;
     pool->unk28 = desc->elemCount;
     pool->unk30 = outSize;
-    pool->unk38 = req->miscFlags & 4;
+    pool->miscFlags = req->miscFlags & 4;
     pool->unk3C = req->format;
     pool->unk40 = req->dimension;
 

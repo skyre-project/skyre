@@ -12,21 +12,6 @@
 #include "types/BGSNamedPackageData.h"
 #include "types/PackageTarget.h"
 
-namespace {
-// Struct_1404537c0_this: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_1404537c0_this {
-    unsigned char _pad_0[0x10];
-    char* target;  // 10  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_140453950_self: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140453950_self {
-    void* unk00;  // 00
-};
-}
-
 // Opaque_14044f310_alloc: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14044f310_alloc;
 
@@ -81,19 +66,11 @@ struct Struct_1404538a0_castB {
 static_assert(sizeof(Struct_1404538a0_castB) == 0x20, "Struct_1404538a0_castB layout");
 }
 
-namespace {
-// Struct_1404538a0_packageData: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1404538a0_packageData {
-    unsigned char _pad_0[0x8];
-    unsigned long long name;           // 08  src: GUESS (medium)
-    void* target;                        // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404538a0_packageData) == 0x18, "Struct_1404538a0_packageData layout");
-}
 extern "C" void* RTDynamicCast_a97da(void* obj, long, void* from, void* to, int);  // 1415a97da
 extern "C" char* PackageLocation_ctor_a3370(char* a);  // 1404a3370
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "second_base.h"
 extern "C" void PackageLocation_Copy(char* d, PackageLocation* s, char force);  // 1404a37a0
 extern "C" char DAT_1420ed530[];
 extern "C" char DAT_1420ee670[];
@@ -199,12 +176,13 @@ BGSPackageDataPointerTemplate* BGSPackageDataPointerTemplate::DeletingDtor(unsig
 // sub_1404537c0: RTTI-checked replace of a->+0x10 with a fresh 0x18-byte object wrapping a type-cast payload.
 long long BGSPackageDataPointerTemplate::Assign(char* source /* src: GUESS (low) */) {
     SKD_FN(1404537c0);
+    const WholeObject<BGSPackageDataPointerTemplate_TwoBases, 0x8> self(this);  // called through the IPackageData part at 08
     char* wrapper = 0;  // src: GUESS (low) new 0x18-byte object, null until allocated
     Struct_14044f630* casted = (Struct_14044f630*)RTDynamicCast_a97da(source, 0, desc_1420ee670, desc_1420eeb50, 0);  // src: GUESS (medium) RTTI cast result
     if (casted) {
         Opaque_1404537c0_payload* payload = (Opaque_1404537c0_payload*)casted->unk18;  // src: GUESS (medium) cast payload
         if (payload) {
-            Opaque_1404537c0_oldObj* oldObj = (Opaque_1404537c0_oldObj*)((Struct_1404537c0_this*)this)->target;  // src: GUESS (medium) object being replaced
+            Opaque_1404537c0_oldObj* oldObj = (Opaque_1404537c0_oldObj*)self->target;  // src: GUESS (medium) object being replaced
             if (oldObj) {
                 PackageTarget_dtor(oldObj);
                 operator_delete_sized(oldObj, 0x18);
@@ -212,7 +190,7 @@ long long BGSPackageDataPointerTemplate::Assign(char* source /* src: GUESS (low)
             Opaque_1404537c0_mem* mem = (Opaque_1404537c0_mem*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium) raw 0x18-byte allocation
             if (mem)
                 wrapper = PackageTarget_ctor((char*)mem);
-            ((Struct_1404537c0_this*)this)->target = wrapper;
+            self->target = wrapper;
             return ((long long (*)(unsigned char* dst, unsigned char* src))PackageTarget_Copy)((unsigned char*)wrapper, (unsigned char*)payload);
         }
     }
@@ -223,17 +201,17 @@ long long BGSPackageDataPointerTemplate::Assign(char* source /* src: GUESS (low)
 // sub_1404538a0: package-data target check (two RTTI casts, tag compare, sub_1404a5de0 test)
 char BGSPackageDataPointerTemplate::IsNotEqual(void* target /* src: GUESS (medium) */) {
     SKD_FN(1404538a0);
-    Struct_1404538a0_packageData* packageData /* src: GUESS (medium) */ = (Struct_1404538a0_packageData*)this;
+    const WholeObject<BGSPackageDataPointerTemplate_TwoBases, 0x8> self(this);  // called through the IPackageData part at 08
     // Cast target to the first RTTI type; bail out if it is not that type.
     Struct_14044f3e0_castA* castA = (Struct_14044f3e0_castA*)RTDynamicCast_a97da(target, 0, IPackageData_TypeDescriptor, TypeDescriptor_BGSNamedPackageData_IAITarget, 0);  // src: GUESS (medium)
     if (!castA) return 1;
     // Compare the tag bits (ignoring the low 2) of packageData+8 and castA+0x10.
-    if (((packageData->name) ^ castA->unk10) & 0xFFFFFFFFFFFFFFFCull)
+    if ((self->nameAndFlags ^ castA->unk10) & 0xFFFFFFFFFFFFFFFCull)
         return 1;
     // Cast target to the second RTTI type for the final comparison.
     Struct_1404538a0_castB* castB = (Struct_1404538a0_castB*)RTDynamicCast_a97da(target, 0, IPackageData_TypeDescriptor, TypeDescriptor_BGSPackageDataPointerTemplate_IAITarget_PackageTarget_RefkPackageDataRef2TypeName, 0);  // src: GUESS (medium)
     if (!castB) return 1;
-    char matchResult = PackageTarget_Compare(packageData->target, castB->target);  // src: GUESS (low)
+    char matchResult = PackageTarget_Compare(self->target, castB->target);  // src: GUESS (low)
     if (matchResult) return 1;
     return matchResult;  // src: GUESS (low)
 }
@@ -242,10 +220,10 @@ char BGSPackageDataPointerTemplate::IsNotEqual(void* target /* src: GUESS (mediu
 // sub_140453950: adjust this by -8, call sub_14044ecf0, then tail-dispatch virtual slot +0x60 on the adjusted object.
 long long BGSPackageDataPointerTemplate::LoadPackage_IAITarget(TESFile* arg /* src: GUESS (low) */) {
     SKD_FN(140453950);
-    IPackageData* self /* src: GUESS (low) */ = (IPackageData*)this;
+    const WholeObject<BGSPackageDataPointerTemplate, 0x8> self(this);  // called through the IPackageData part at 08
     // sub_14044ecf0 is BGSNamedPackageData::LoadPackage_IAITarget (known name from the call list).
-    BGSNamedPackageData_IAITarget_LoadPackage(self, arg);
-    return ((long long (*)(void*, long long))(*(const BGSPackageDataPointerTemplate_vtbl**)&((Struct_140453950_self*)self)[-1].unk00)->InternalLoad_C)((char*)self - 8, (long long)arg);
+    BGSNamedPackageData_IAITarget_LoadPackage(this, arg);
+    return ((long long (*)(void*, long long))(*(const BGSPackageDataPointerTemplate_vtbl**)self)->InternalLoad_C)(self, (long long)arg);
 }
 
 // sub_1404539a0  name: BGSPackageDataPointerTemplate<IAITarget,PackageTarget,&BSFixedString const kPackageDataRef2TypeName>::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of IAIWorldLocationHandle; 10 of 10 other sourced functions in this slot have the name)

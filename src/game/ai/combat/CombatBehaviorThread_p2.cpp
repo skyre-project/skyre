@@ -543,18 +543,17 @@ void CombatBehaviorThread::Unsuspend() {
 // the pointer at +0x170) for the count at +0x190.
 void CombatBehaviorThread::SetAborted() {
     SKD_FN(140873530);
-    Struct_140873530_self* self /* src: GUESS (medium) */ = (Struct_140873530_self*)this;
     unsigned int i = 0;  // src: GUESS (high) loop index over children
-    self->status = 2;
-    if (self->childCount == 0)
+    this->status = 2;
+    if (this->children.size == 0)
         return;
     do {
-        Struct_140873530_self** children = (Struct_140873530_self**)&self->children;  // src: GUESS (medium) inline child array
-        if ((int)self->childCapacity >= 0)
-            children = (Struct_140873530_self**)self->children;  // child array is behind a pointer
+        Struct_140873530_self** children = (Struct_140873530_self**)&this->children.data;  // src: GUESS (medium) inline child array
+        if ((int)this->children.capacity >= 0)
+            children = (Struct_140873530_self**)this->children.data;  // child array is behind a pointer
         CombatBehaviorThread_SetAborted(children[i]);
         ++i;
-    } while (i < self->childCount);
+    } while (i < this->children.size);
 }
 
 // sub_1408735a0  name: CombatBehaviorThread::SaveGame  // src: LE_MAP (?SaveGame@CombatBehaviorThread@@IAEXPAVBGSSaveFormBuffer@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)

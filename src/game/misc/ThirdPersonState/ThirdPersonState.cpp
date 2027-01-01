@@ -22,14 +22,7 @@
 #include "types/DragonCameraState.h"
 #include <stddef.h>
 #include "types/TESCameraState.h"
-
-namespace {
-// Struct_1408fdd20_self_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1408fdd20_self_b {
-    char* camera;                        // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];          // 08
-};
-}
+#include "second_base.h"
 
 namespace {
 // Struct_1408fe720_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -39,15 +32,6 @@ struct Struct_1408fe720_refObj {
     int refCount;                          // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408fe720_refObj) == 0x2C, "Struct_1408fe720_refObj layout");
-}
-
-namespace {
-// Struct_1408fd4e0_this: the part of an object this function uses; src: SHAPE (a view, used as ThirdPersonState by the code it comes from or goes to, field names from there)
-struct Struct_1408fd4e0_this {
-    unsigned char _pad_0[0x20];
-    unsigned char __vftable_PlayerInputHandler_[0x8];  // 20  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1408fd4e0_this) == 0x28, "Struct_1408fd4e0_this layout");
 }
 
 namespace {
@@ -268,8 +252,8 @@ void ThirdPersonState::End() {
         this->freeRotation.x = NiPoint2_ZERO;
         this->freeRotation.y = g_PlayerControls_Ctor_float;
     }
-    if (PlayerControls_pInstance && sub_1407af690(PlayerControls_pInstance, ((Struct_1408fd4e0_this*)this)->__vftable_PlayerInputHandler_))
-        PlayerControls_pInstance->UpdateHandlerList((char*)((Struct_1408fd4e0_this*)this)->__vftable_PlayerInputHandler_);
+    if (PlayerControls_pInstance && sub_1407af690(PlayerControls_pInstance, &this->__vftable_PlayerInputHandler_))
+        PlayerControls_pInstance->UpdateHandlerList((char*)&this->__vftable_PlayerInputHandler_);
     NiRefObject* held = (NiRefObject*)this->animatedBoneNode;  // src: GUESS (medium) refcounted object released below
     if (held) {
         this->animatedBoneNode = nullptr;
@@ -445,38 +429,36 @@ bool ThirdPersonState::CanProcess(InputEvent* a_event /* src: COMMONLIB */) {
 // sub_1408fdd20: float-timer state update on a2 (vtable-checked) driving a1 fields; tail-calls sub_1408f8de0.
 char ThirdPersonState::ProcessButton(float* ctx /* src: GUESS (low) */) {
     SKD_FN(1408fdd20);
-    // `this` is the PlayerInputHandler sub-object at +0x20 (retail: ThirdPersonState's vtable for PlayerInputHandler, slot 0x6); the object is `outer`
-    ThirdPersonState* outer = reinterpret_cast<ThirdPersonState*>(reinterpret_cast<char*>(this) - 0x20);
-    ThirdPersonState* self /* src: GUESS (medium) */ = this;
+    const WholeObject<ThirdPersonState, 0x20> self(this);  // called through the PlayerInputHandler part at 20
     UserEvents* playerCam = g_pUserEvents;  // src: GUESS (medium) global camera singleton
     PlayerControls* lastObj = (PlayerControls*)((ButtonEvent*)ctx)->QUserEvent();  // src: GUESS (low) [retyped ctx -> ButtonEvent: GUESS (confidence: medium), read off the code]
     float timerA = ((ButtonEvent*)ctx)->value;  // src: GUESS (medium) first timer on ctx
     if (*(void**)lastObj == playerCam->togglePOV.data) {
         if (timerA == 0.0f || ((ButtonEvent*)ctx)->heldDownSecs != 0.0f) {
-            if (((char*)&self->animationTranslationX)[2] && timerA == 0.0f && fTogglePOVDelay_Controls <= ((ButtonEvent*)ctx)->heldDownSecs) {
-                if (!*(char*)&self->animationRotation.z) {
-                    outer->freeRotation.x = NiPoint2_ZERO;
-                    outer->freeRotation.y = g_PlayerControls_Ctor_float;
+            if (*(char*)&self->unkE2 && timerA == 0.0f && fTogglePOVDelay_Controls <= ((ButtonEvent*)ctx)->heldDownSecs) {
+                if (!self->freeRotationEnabled) {
+                    self->freeRotation.x = NiPoint2_ZERO;
+                    self->freeRotation.y = g_PlayerControls_Ctor_float;
                 }
-                if (outer->zoomTravel == 0.0f || (bReturnTo1stPersonFromVanity_Camera && f1st3rdSwitchDelay_Camera < ((ButtonEvent*)ctx)->heldDownSecs)) {
+                if (self->zoomTravel == 0.0f || (bReturnTo1stPersonFromVanity_Camera && f1st3rdSwitchDelay_Camera < ((ButtonEvent*)ctx)->heldDownSecs)) {
                     if ((g_pPlayer->actorState1.lifeState & 0xE000000) == 0) {
                         if (PlayerControls_IsPOVSwitchAllowed(PlayerControls_pInstance)) {
                             if (!Actor_IsOnFlyingMount(g_pPlayer)) {
-                                self->posOffsetExpected.z = self->rotation.z;
-                                outer->targetZoomOffset = fMinCurrentZoom_Camera;
-                                ((char*)&self->animationRotation.z)[1] = 1;
-                                *(unsigned int*)&self->posOffsetActual.y = 0x7F7FFFFF;
+                                self->savedZoomOffset = self->currentZoomOffset;
+                                self->targetZoomOffset = fMinCurrentZoom_Camera;
+                                self->stateNotActive = 1;
+                                *(unsigned int*)&self->zoomTravel = 0x7F7FFFFF;
                             }
                         }
                     }
                 }
             }
         } else {
-            *(unsigned int*)&self->posOffsetActual.y = 0;
-            ((char*)&self->animationTranslationX)[2] = 1;
+            *(unsigned int*)&self->zoomTravel = 0;
+            *(char*)&self->unkE2 = 1;
         }
         if (((ButtonEvent*)ctx)->value == 0.0f && ((ButtonEvent*)ctx)->heldDownSecs >= 0.0f)
-            ((char*)&self->animationTranslationX)[2] = 0;
+            *(char*)&self->unkE2 = 0;
     } else if (timerA != 0.0f && ((ButtonEvent*)ctx)->heldDownSecs == 0.0f) {
         UserEvents* gPlayer = g_pUserEvents;  // src: GUESS (medium) reloaded global camera
         Struct_1408fdd20_obj1* obj1 = (Struct_1408fdd20_obj1*)((ButtonEvent*)ctx)->QUserEvent();  // src: GUESS (low) object from ctx vtable
@@ -489,12 +471,12 @@ char ThirdPersonState::ProcessButton(float* ctx /* src: GUESS (low) */) {
         if (isMatch) {
             PlayerControls* actorRef = PlayerControls_pInstance;  // src: GUESS (low) actor-like global
             lastObj = actorRef;
-            if (!actorRef->data.fovSlideMode && !*(char*)&self->animationTranslationX && !((char*)&self->animationRotation.z)[1]) {
+            if (!actorRef->data.fovSlideMode && !self->toggleAnimCam && !self->stateNotActive) {
                 UserEvents* zoomEvents = g_pUserEvents;  // src: GUESS (low) global camera for check
                 Struct_1408fdd20_obj1* zoomEventRef = (Struct_1408fdd20_obj1*)((ButtonEvent*)ctx)->QUserEvent();  // src: GUESS (low) object for check
                 bool bad = zoomEventRef->eventName != zoomEvents->zoomIn.data;  // src: GUESS (low) early-out flag
                 if (!bad)
-                    bad = fMinCurrentZoom_Camera < outer->currentZoomOffset;
+                    bad = fMinCurrentZoom_Camera < self->currentZoomOffset;
                 if (!bad)
                     bad = (g_pPlayer->actorState1.lifeState & 0xE000000) != 0;
                 if (!bad)
@@ -506,17 +488,17 @@ char ThirdPersonState::ProcessButton(float* ctx /* src: GUESS (low) */) {
                     PlayerControls* zoomCtrl = (PlayerControls*)((ButtonEvent*)ctx)->QUserEvent();  // src: GUESS (low) object for step
                     lastObj = zoomCtrl;
                     float sgn = (*(void**)zoomCtrl == eventSet->zoomIn.data) ? kFloat_Neg1 : kFloat_1_copy10;  // src: GUESS (medium) step direction
-                    float stepped = sgn * fMouseWheelZoomIncrement_Camera + outer->targetZoomOffset;  // src: GUESS (medium) stepped value
-                    outer->targetZoomOffset = stepped;
+                    float stepped = sgn * fMouseWheelZoomIncrement_Camera + self->targetZoomOffset;  // src: GUESS (medium) stepped value
+                    self->targetZoomOffset = stepped;
                     if (stepped <= kFloat_1_copy10) {
                         if (stepped < fMinCurrentZoom_Camera)
-                            outer->targetZoomOffset = fMinCurrentZoom_Camera;
+                            self->targetZoomOffset = fMinCurrentZoom_Camera;
                     } else {
-                        *(unsigned int*)&self->rotation.y = 0x3F800000;
+                        *(unsigned int*)&self->targetZoomOffset = 0x3F800000;
                     }
                 } else {
-                    TESCamera* o = (TESCamera*)((Struct_1408fdd20_self_b*)self)[-1].camera;  // src: GUESS (medium) owner pointer
-                    outer->savedZoomOffset = fMinCurrentZoom_Camera;
+                    TESCamera* o = (TESCamera*)self->camera;  // src: GUESS (medium) owner pointer
+                    self->savedZoomOffset = fMinCurrentZoom_Camera;
                     return ((char (*)(char*))PlayerCamera_ForceFirstPerson)((char*)o);
                 }
             }

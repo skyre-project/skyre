@@ -27,16 +27,6 @@ struct Struct_14027cad0_data_el {
 static_assert(sizeof(Struct_14027cad0_data_el) == 0x8, "Struct_14027cad0_data_el layout");
 }
 
-namespace {
-// Struct_14027cad0_this: the part of an object this function uses; src: SHAPE (a view, used as TESObjectARMA by the code it comes from or goes to, field names from there)
-struct Struct_14027cad0_this {
-    unsigned char _pad_0[0x20];
-    unsigned char unk20[0x10];          // 20  src: SHAPE (embedded object: address only)
-    unsigned char __vftable_BGSBipedObjectForm_[0x8];           // 30  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_14027cad0_this) == 0x38, "Struct_14027cad0_this layout");
-}
-
 // Opaque_14027c210_editorId: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14027c210_editorId;
 
@@ -581,8 +571,8 @@ void TESObjectARMA::InitItemImpl() {
     if (((this->formFlags) >> 3 & 1) != 0) {
         return;
     }
-    BGSBipedObjectForm_InitComponent(((Struct_14027cad0_this*)this)->__vftable_BGSBipedObjectForm_, this);
-    TESRaceForm_InitComponent(((Struct_14027cad0_this*)this)->unk20, this);
+    BGSBipedObjectForm_InitComponent(&this->__vftable_BGSBipedObjectForm_, this);
+    TESRaceForm_InitComponent(&this->__vftable_TESRaceForm_, this);
     unsigned long long idx = 0;  // src: GUESS (medium) loop index over additionalRaces
     int* formPair = (int*)&this->skinTextureSwapLists[0];  // src: GUESS (medium) walks the +0x140 id pairs
     char* slot = (char*)this->bipedModel1stPersons;  // src: GUESS (medium) biped model slot, stride 0x38

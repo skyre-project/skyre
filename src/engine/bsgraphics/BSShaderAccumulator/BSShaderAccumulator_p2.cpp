@@ -59,11 +59,6 @@ struct Struct_141520db0_this_a_e70 {
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_141520db0_this_a_e70) == 0x18, "Struct_141520db0_this_a_e70 layout");
-// Struct_141520db0_this_a: the arrays this code reads in it (one element each, the length is not known); src: SHAPE (class not known)
-struct Struct_141520db0_this_a {
-    unsigned char _pad_0[0x70];
-    Struct_141520db0_this_a_e70 sunOcclusionTests[1];  // 70  src: GUESS (low) (field of BSShaderAccumulator)
-};
 }
 
 // sub_141520db0  name: BSShaderAccumulator::SetupDepth  // src: LE_MAP (?SetupDepth@BSShaderAccumulator@@QAEXPBVNiCamera@@0PAVBSRenderTargetGroup@@@Z, matched within its source file (tools: small pool), confidence: medium: score 10.4, gap 3.0)
@@ -78,10 +73,10 @@ unsigned int BSShaderAccumulator::SetupDepth(BSGeometry* geometry /* src: GUESS 
     if (!this->waitingForSunQuery && slotIndex < 3) {
         unsigned long long slot = slotIndex;  // src: GUESS (medium)
         if (!((char*)this)[0x18 * slot + 0x84]) {
-            char* cached = *(char**)&((Struct_141520db0_this_a*)this)->sunOcclusionTests[slot].unk00;  // src: GUESS (medium)
+            char* cached = *(char**)&((Struct_141520db0_this_a_e70*)&this->sunOcclusionTests[0])[slot].unk00;  // src: GUESS (medium)
             if (!cached) {
                 cached = sub_141010670(BSGraphics_gRenderer);
-                *(char**)&((Struct_141520db0_this_a*)this)->sunOcclusionTests[slot].unk00 = cached;
+                *(char**)&((Struct_141520db0_this_a_e70*)&this->sunOcclusionTests[0])[slot].unk00 = cached;
             }
             if (cached) {
                 sub_1410106b0(BSGraphics_gRenderer, cached);
@@ -95,7 +90,7 @@ unsigned int BSShaderAccumulator::SetupDepth(BSGeometry* geometry /* src: GUESS 
                 BSBatchRenderer_EndPass(0);
                 sub_1410106d0(BSGraphics_gRenderer, cached);
                 ((char*)this)[0x18 * slot + 0x84] = 1;
-                ((Struct_141520db0_this_a*)this)->sunOcclusionTests[slot].unk10 = 0;
+                ((Struct_141520db0_this_a_e70*)&this->sunOcclusionTests[0])[slot].unk10 = 0;
                 Struct_141520db0_guardObj* guardObj = (Struct_141520db0_guardObj*)guard[0];  // src: GUESS (medium)
                 if (guardObj) {
                     _mm_lfence();
@@ -111,8 +106,8 @@ unsigned int BSShaderAccumulator::SetupDepth(BSGeometry* geometry /* src: GUESS 
                 }
             } else {
                 ((char*)this)[0x18 * slot + 0x84] = 0;
-                ((Struct_141520db0_this_a*)this)->sunOcclusionTests[slot].unk08 = 0;
-                ((Struct_141520db0_this_a*)this)->sunOcclusionTests[slot].unk10 = 0;
+                ((Struct_141520db0_this_a_e70*)&this->sunOcclusionTests[0])[slot].unk08 = 0;
+                ((Struct_141520db0_this_a_e70*)&this->sunOcclusionTests[0])[slot].unk10 = 0;
             }
         }
     }

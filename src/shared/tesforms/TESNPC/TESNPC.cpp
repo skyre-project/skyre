@@ -298,23 +298,6 @@ struct Struct_1403c1570_headData {
 static_assert(sizeof(Struct_1403c1570_headData) == 0xC, "Struct_1403c1570_headData layout");
 }
 
-namespace {
-// Struct_1403c71f0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403c71f0_self {
-    unsigned char _pad_0[0xCC];
-    short health;                        // CC  src: GUESS (medium)
-    short magicka;                        // CE  src: GUESS (medium)
-    short stamina;                        // D0  src: GUESS (medium)
-    unsigned char _pad_D2[0x6];
-    Struct_1403c71f0_p* voiceData;  // D8  src: GUESS (low)
-    unsigned char _pad_E0[0xD4];
-    unsigned char unk1B4[0x2];          // 1B4  src: SHAPE (embedded object: address only)
-    unsigned char unk1B6[0x2];          // 1B6  src: SHAPE (embedded object: address only)
-    unsigned char unk1B8[0x8];          // 1B8  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1403c71f0_self) == 0x1C0, "Struct_1403c71f0_self layout");
-}
-
 // Opaque_1403c05c0_a4: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1403c05c0_a4;
 
@@ -515,6 +498,7 @@ extern "C" void* BGSLocalizedString_ctor_0d060(void* out, const char* name);  //
 #include "types/Struct_TESNPC_headParts_el.h"
 #include "types/UI.h"
 #include "singletons.h"
+#include "second_base.h"
 struct BGSSaveLoadGame;
 struct NiUpdateData;
 extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140eb11e0
@@ -2740,65 +2724,63 @@ long long TESNPC::GetObjectVoiceType_1403c6630() {
 // sub_1403c71f0: actor value base/race float lookup by index
 float TESNPC::GetActorValue_1403c71f0(int avIndex /* src: GUESS (high) */) {
     SKD_FN(1403c71f0);
-    TESNPC* whole = (TESNPC*)((char*)this - 0xE8);  // `this` is the ActorValueOwner part
-    Struct_1403c71f0_self* self /* src: GUESS (medium) */ = (Struct_1403c71f0_self*)this;
+    const WholeObject<TESNPC, 0xE8> self(this);  // called through the ActorValueOwner part at E8
     ptrdiff_t idx = avIndex;
-    TESObject* base = (TESObject*)((char*)self - 0xE8);  // src: GUESS (medium) -- owning object is 0xE8 before self
-    bool flag = base->IsAutoCalc();
+    bool flag = ((TESObject*)self)->IsAutoCalc();
 
     float value;  // src: GUESS (high) -- returned actor value
     if ((uint32_t)(idx - 6) <= 0x11) {
-        value = ((Struct_1403c71f0_self_b*)((char*)self + idx))->skillValues;
+        value = ((Struct_1403c71f0_self_b*)((char*)this + idx))->skillValues;
         if (!flag) {
-            value += (float)((Struct_1403c71f0_self_b*)((char*)self + idx))->skillOffsets;
+            value += (float)((Struct_1403c71f0_self_b*)((char*)this + idx))->skillOffsets;
         }
     } else {
         switch ((int)idx) {
         case 24:
             if (flag) {
-                value = (float)(int16_t)self->health;
+                value = (float)(int16_t)self->playerSkills.health;
             } else {
-                Struct_1403c71f0_p* p = (Struct_1403c71f0_p*)(*(char**)&whole->race);
+                Struct_1403c71f0_p* p = (Struct_1403c71f0_p*)self->race;
                 float v = p ? p->startingHealth : 0.0f;
-                value = TESActorBase_GetActorValue((char*)self, idx) + v;  // src: GUESS (low)
+                value = TESActorBase_GetActorValue((char*)this, idx) + v;  // src: GUESS (low)
             }
             break;
         case 26:
             if (flag) {
-                value = (float)(int16_t)self->stamina;
+                value = (float)(int16_t)self->playerSkills.stamina;
             } else {
-                Struct_1403c71f0_p* p = (Struct_1403c71f0_p*)(*(char**)&whole->race);
+                Struct_1403c71f0_p* p = (Struct_1403c71f0_p*)self->race;
                 float v = p ? p->startingStamina : 0.0f;
-                value = TESActorBase_GetActorValue((char*)self, idx) + v;  // src: GUESS (low)
+                value = TESActorBase_GetActorValue((char*)this, idx) + v;  // src: GUESS (low)
             }
             break;
         case 25:
             if (flag) {
-                value = (float)(int16_t)self->magicka;
+                value = (float)(int16_t)self->playerSkills.magicka;
             } else {
-                Struct_1403c71f0_p* p = (Struct_1403c71f0_p*)(*(char**)&whole->race);
+                Struct_1403c71f0_p* p = (Struct_1403c71f0_p*)self->race;
                 float v = p ? p->startingMagicka : 0.0f;
-                value = TESActorBase_GetActorValue((char*)self, idx) + v;  // src: GUESS (low)
+                value = TESActorBase_GetActorValue((char*)this, idx) + v;  // src: GUESS (low)
             }
             break;
         case 32: {
-            Struct_1403c71f0_p* p = (Struct_1403c71f0_p*)(*(char**)&whole->race);
+            Struct_1403c71f0_p* p = (Struct_1403c71f0_p*)self->race;
             value = p ? p->unk118 : 0.0f;
             break;
         }
         case 36: {
-            Struct_1403c71f0_p* p = (Struct_1403c71f0_p*)(*(char**)&whole->race);
+            Struct_1403c71f0_p* p = (Struct_1403c71f0_p*)self->race;
             value = p ? p->unk11C : 0.0f;
             break;
         }
         case 37: {
-            Struct_1403c71f0_p* p = self->voiceData;
+            Struct_1403c71f0_p* p = (Struct_1403c71f0_p*)self->npcClass;
             value = p ? (float)p->voicePoints : (float)iVoicePointsDefault;
             break;
         }
         default:
             // Retail forwards all other actor values to the TESActorBase getter (aggression, morality, etc.).
-            value = TESActorBase_GetActorValue((char*)self, idx);  // src: GUESS (low)
+            value = TESActorBase_GetActorValue((char*)this, idx);  // src: GUESS (low)
             break;
         }
     }

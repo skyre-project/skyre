@@ -15,24 +15,7 @@
 #include "types/PathingStreamSaveGame.h"
 #include "types/PathingStreamLoadGame.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_141221370_handler_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_141221370_handler_b {
-    char* movementState;  // 00  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_141221370_handler_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141221370_handler_2 {
-    unsigned char _pad_0[0x18];
-    char* controller;                        // 18  src: GUESS (medium)
-    int mode;                          // 20  src: GUESS (medium)
-    unsigned char _pad_24[0x4];
-};
-static_assert(sizeof(Struct_141221370_handler_2) == 0x28, "Struct_141221370_handler_2 layout");
-}
+#include "second_base.h"
 
 namespace {
 // Struct_141221370_handler: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -169,9 +152,9 @@ void MovementHandlerAgentTranslationController::ReleaseController() {
 // Returns the output pointer.
 char* MovementHandlerAgentTranslationController::UpdateSmallDelta(Struct_141221370* paramsOut /* src: GUESS (high) */) {
     SKD_FN(141221370);
-    MovementHandlerAgentTranslationController* handler /* src: GUESS (high) */ = this;
-    IMovementState* agent = (IMovementState*)((Struct_141221370_handler_b*)handler)[-1].movementState;  // src: GUESS (medium)
-    if ((((Struct_141221370_handler_2*)handler)->mode) == 1)
+    const WholeObject<MovementHandlerAgentTranslationController, 0x18> self(this);  // called through the IMovementHandlerAgent part at 18
+    IMovementState* agent = (IMovementState*)self->movementState;  // src: GUESS (medium)
+    if ((int)self->translationControllerType == 1)
         ::IMovementState_CanStrafe(agent);
 
     float agentPos[3] = {0.0f, 0.0f, 0.0f};  // src: GUESS (low)
@@ -181,7 +164,7 @@ char* MovementHandlerAgentTranslationController::UpdateSmallDelta(Struct_1412213
     float curSpeed;  // src: GUESS (medium)
     {
         bool viaIface = false;  // src: GUESS (medium)
-        char* ifaceOwner = (((Struct_141221370_handler_2*)handler)->controller);  // src: GUESS (medium)
+        char* ifaceOwner = (char*)self->movementControllerNPC;  // src: GUESS (medium)
         if (ifaceOwner) {
             char* ifaceObj = ((char* (*)(char*, void*))(*(const MovementControllerAI_vtbl**)ifaceOwner)->GetInterface_3)(ifaceOwner, IMovementQueryDeltas_TypeString);  // src: GUESS (medium)
             if (ifaceObj) {
@@ -246,7 +229,7 @@ char* MovementHandlerAgentTranslationController::UpdateSmallDelta(Struct_1412213
     if (((unsigned char (*)(char*, int*))(*(IMovementState_vtbl**)(agent))->DoGetCurrentMaxSpeeds)((char*)agent, queryBuf))
         targetSpeed = sub_14120ea80(dirT, desiredSpeed, (long long)queryBuf);
 
-    int mode = (((Struct_141221370_handler_2*)handler)->mode);  // src: GUESS (high)
+    int mode = self->translationControllerType;  // src: GUESS (high)
     if (mode == 0) {
         desired[3] = targetSpeed;
         float altVec[4] = {ifaceVec[0], ifaceVec[1], ifaceVec[2], curSpeed};  // src: GUESS (low)
@@ -259,7 +242,7 @@ char* MovementHandlerAgentTranslationController::UpdateSmallDelta(Struct_1412213
         bool fastTarget = targetSpeed >= 5.0f;  // src: GUESS (medium)
         bool keepDesired = false;  // src: GUESS (low)
         bool useAlt = false;  // src: GUESS (low)
-        if (*(unsigned char*)&handler->movementState) {
+        if (self->isDirectionFrozen) {
             if (aligned) {
                 keepDesired = true;
             } else if (fastSelf) {
@@ -303,33 +286,33 @@ char* MovementHandlerAgentTranslationController::UpdateSmallDelta(Struct_1412213
         }
         bool outFast = outVec[3] >= 5.0f;  // src: GUESS (medium)
         IMovementMessageInterface* postTarget = 0;  // src: GUESS (medium)
-        char* ifaceOwner2 = (((Struct_141221370_handler_2*)handler)->controller);  // src: GUESS (medium)
+        char* ifaceOwner2 = (char*)self->movementControllerNPC;  // src: GUESS (medium)
         if (ifaceOwner2)
             postTarget = (IMovementMessageInterface*)((char* (*)(char*, void*))(*(const MovementControllerAI_vtbl**)ifaceOwner2)->GetInterface_3)(ifaceOwner2, IMovementMessageInterface_TypeString);
         if (postFlag) {
-            *(unsigned char*)&handler->movementState = 1;
+            self->isDirectionFrozen = 1;
             char* strArg = MovementMessageFreezeDirection_ctor((char*)queryBuf, 0);  // src: GUESS (low)
             ((void (*)(char*, char*))(*(IMovementMessageInterface_vtbl**)postTarget)->SendMessageA)((char*)postTarget, strArg);
             MovementMessageFreezeDirection_dtor((void**)queryBuf);
-        } else if (*(unsigned char*)&handler->movementState) {
+        } else if (self->isDirectionFrozen) {
             if (outFast) {
                 if (aligned) {
-                    *(unsigned char*)&handler->movementState = 0;
-                    MovementHandlerAgentTranslationController_SendFreezeDirectionMessage((char*)handler - 0x18, (char*)postTarget, 1);
+                    self->isDirectionFrozen = 0;
+                    MovementHandlerAgentTranslationController_SendFreezeDirectionMessage(self, (char*)postTarget, 1);
                 }
             } else if (!fastTarget) {
-                *(unsigned char*)&handler->movementState = 0;
-                MovementHandlerAgentTranslationController_SendFreezeDirectionMessage((char*)handler - 0x18, (char*)postTarget, 1);
-                MovementHandlerAgentTranslationController_SendFreezeDirectionMessage((char*)handler - 0x18, (char*)postTarget, 2);
+                self->isDirectionFrozen = 0;
+                MovementHandlerAgentTranslationController_SendFreezeDirectionMessage(self, (char*)postTarget, 1);
+                MovementHandlerAgentTranslationController_SendFreezeDirectionMessage(self, (char*)postTarget, 2);
             }
         } else {
             if (outFast) {
                 if (!fastSelf) {
-                    MovementHandlerAgentTranslationController_SendFreezeDirectionMessage((char*)handler - 0x18, (char*)postTarget, 4);
-                    MovementHandlerAgentTranslationController_SendFreezeDirectionMessage((char*)handler - 0x18, (char*)postTarget, 1);
+                    MovementHandlerAgentTranslationController_SendFreezeDirectionMessage(self, (char*)postTarget, 4);
+                    MovementHandlerAgentTranslationController_SendFreezeDirectionMessage(self, (char*)postTarget, 1);
                 }
             } else if (!fastTarget && fastSelf) {
-                MovementHandlerAgentTranslationController_SendFreezeDirectionMessage((char*)handler - 0x18, (char*)postTarget, 3);
+                MovementHandlerAgentTranslationController_SendFreezeDirectionMessage(self, (char*)postTarget, 3);
             }
         }
     } else if ((unsigned)(mode - 1) <= 1) {
@@ -341,7 +324,7 @@ char* MovementHandlerAgentTranslationController::UpdateSmallDelta(Struct_1412213
             speedClamp = (lowerBound > targetSpeed) ? lowerBound : targetSpeed;
         }
         float headingRef = 0.0f;  // src: GUESS (low)
-        if ((((Struct_141221370_handler_2*)handler)->mode) == 1) {
+        if ((int)self->translationControllerType == 1) {
             float thresholdScale = fBackPedalAngle_Pathfinding;  // src: GUESS (low)
             float yawRaw = desired[2];  // src: GUESS (low)
             if (yawRaw > 3.1415927f) {

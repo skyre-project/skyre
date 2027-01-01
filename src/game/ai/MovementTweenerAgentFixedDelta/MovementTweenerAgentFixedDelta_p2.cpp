@@ -6,6 +6,7 @@
 #include "types/MovementTweenerAgentFixedDelta.h"
 #include <math.h>
 #include "global_names.h"  // global names
+#include "second_base.h"
 
 namespace {
 // Struct_141222410_S: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -105,8 +106,8 @@ void MovementTweenerAgentFixedDelta::Destruct() {
 // then rotates the agent's basis at agent[5..13].
 unsigned MovementTweenerAgentFixedDelta::Update(float* params /* src: GUESS (medium) */, float* out /* src: GUESS (medium) */) {
     SKD_FN(141222410);
+    const WholeObject<MovementTweenerAgentFixedDelta, 0x18> self(this);  // called through the IMovementTweenerAgent part at 18
     // the function belongs to the part of the class at 0x18, so "this" is that part
-    MovementTweenerAgentFixedDelta* agent /* src: GUESS (medium) */ = (MovementTweenerAgentFixedDelta*)((char*)this - 0x18);
     float p[3];
     float q[3];
     p[0] = NiPoint3_ZERO;
@@ -117,18 +118,18 @@ unsigned MovementTweenerAgentFixedDelta::Update(float* params /* src: GUESS (med
     q[2] = g_HighProcessData_ctor_float_2;
     float defaultX = NiPoint3_ZERO, g1 = g_HighProcessData_ctor_float, g2 = g_HighProcessData_ctor_float_2;
 
-    float t = agent->currentTime;
-    float splineStart = agent->startTime;
+    float t = self->currentTime;
+    float splineStart = self->startTime;
     float ax, ay, az, bx, by, bz;
     if (t >= splineStart) {
-        float splineEnd = agent->middleTime;
+        float splineEnd = self->middleTime;
         if (t >= splineEnd) {
-            ax = agent->endLinearVelocityX;
-            ay = agent->endLinearVelocityY;
-            az = agent->endLinearVelocityZ;
-            bx = agent->endAngularVelocityX;
-            by = agent->endAngularVelocityY;
-            bz = agent->endAngularVelocityZ;
+            ax = self->endLinearVelocityX;
+            ay = self->endLinearVelocityY;
+            az = self->endLinearVelocityZ;
+            bx = self->endAngularVelocityX;
+            by = self->endAngularVelocityY;
+            bz = self->endAngularVelocityZ;
         } else {
             float s = (t - splineStart) / (splineEnd - splineStart);
             alignas(16) char S[0x60];
@@ -138,9 +139,9 @@ unsigned MovementTweenerAgentFixedDelta::Update(float* params /* src: GUESS (med
             ((Struct_141222410_S*)S)->unk18 = 1;
             for (int i = 0; i < 16; ++i)
                 ((float*)&((Struct_141222410_S*)S)->coefficients[0])[i] = kHermite[i];
-            BSSpline_Interpolate_NiPoint3(S, &NiPoint3_ZERO, &agent->startLinearVelocityX, &agent->middleLinearVelocityX, &agent->endLinearVelocityX, s, tmp, p);
-            BSSpline_Interpolate_NiPoint3(S, &NiPoint3_ZERO, &agent->startAngularVelocityX, &agent->middleAngularVelocityX, &agent->endAngularVelocityX, s, tmp, q);
-            agent->currentTime = params[7] + agent->currentTime;
+            BSSpline_Interpolate_NiPoint3(S, &NiPoint3_ZERO, &self->startLinearVelocityX, &self->middleLinearVelocityX, &self->endLinearVelocityX, s, tmp, p);
+            BSSpline_Interpolate_NiPoint3(S, &NiPoint3_ZERO, &self->startAngularVelocityX, &self->middleAngularVelocityX, &self->endAngularVelocityX, s, tmp, q);
+            self->currentTime = params[7] + self->currentTime;
             if (*(void**)S) {
                 BSTArrayHeapAllocator_Deallocate((void**)S);
                 ((Struct_141222410_S*)S)->unk10 = 0;
@@ -168,9 +169,9 @@ unsigned MovementTweenerAgentFixedDelta::Update(float* params /* src: GUESS (med
 
     const float eps = 0.0001f;
     if (fabsf(ax - defaultX) >= eps || fabsf(ay - g1) >= eps || fabsf(az - g2) >= eps) {
-        float velocityX = (ay * agent->rotationYX + ax * agent->rotationXX) + az * agent->rotationZX;
-        float velocityY = (ay * agent->rotationYY + ax * agent->rotationXY) + az * agent->rotationZY;
-        float velocityZ = (ay * agent->rotationYZ + ax * agent->rotationXZ) + agent->rotationZZ * az;
+        float velocityX = (ay * self->rotationYX + ax * self->rotationXX) + az * self->rotationZX;
+        float velocityY = (ay * self->rotationYY + ax * self->rotationXY) + az * self->rotationZY;
+        float velocityZ = (ay * self->rotationYZ + ax * self->rotationXZ) + self->rotationZZ * az;
         out[0] = velocityX;
         out[1] = velocityY;
         out[2] = velocityZ;
@@ -189,12 +190,12 @@ unsigned MovementTweenerAgentFixedDelta::Update(float* params /* src: GUESS (med
         float m[9];
         MovementUtils_ComputeRotationFromEulerAngles(bz * sc, bx * sc, by * sc, m);
         float scratch[42];
-        Struct_141222410_r* r = (Struct_141222410_r*)NiMatrix3_Congruence(m, scratch, &agent->rotationXX);
+        Struct_141222410_r* r = (Struct_141222410_r*)NiMatrix3_Congruence(m, scratch, &self->rotationXX);
         for (int i = 0; i < 8; ++i)
             out[3 + i] = ((float*)r)[i];
         ((Struct_141222410_out*)out)->rotationZZ = r->rotationZZ;
 
-        float basisRow = agent->rotationXX, b1 = agent->rotationXY, b2 = agent->rotationXZ, b3 = agent->rotationYX, b4 = agent->rotationYY, b5 = agent->rotationYZ, b6 = agent->rotationZX, b7 = agent->rotationZY, b8 = agent->rotationZZ;
+        float basisRow = self->rotationXX, b1 = self->rotationXY, b2 = self->rotationXZ, b3 = self->rotationYX, b4 = self->rotationYY, b5 = self->rotationYZ, b6 = self->rotationZX, b7 = self->rotationZY, b8 = self->rotationZZ;
         float orientA = (m[0] * basisRow + m[3] * b1) + m[6] * b2;
         float orientB = (m[3] * b4 + m[0] * b3) + m[6] * b5;
         float orientC = (m[3] * b7 + m[0] * b6) + m[6] * b8;
@@ -204,15 +205,15 @@ unsigned MovementTweenerAgentFixedDelta::Update(float* params /* src: GUESS (med
         float orientG = (m[2] * basisRow + m[5] * b1) + m[8] * b2;
         float orientH = (m[5] * b4 + m[2] * b3) + m[8] * b5;
         float orientI = (m[5] * b7 + m[2] * b6) + m[8] * b8;
-        agent->rotationXX = orientA;
-        agent->rotationXY = orientD;
-        agent->rotationXZ = orientG;
-        agent->rotationYX = orientB;
-        agent->rotationYY = orientE;
-        agent->rotationYZ = orientH;
-        agent->rotationZX = orientC;
-        agent->rotationZY = orientF;
-        agent->rotationZZ = orientI;
+        self->rotationXX = orientA;
+        self->rotationXY = orientD;
+        self->rotationXZ = orientG;
+        self->rotationYX = orientB;
+        self->rotationYY = orientE;
+        self->rotationYZ = orientH;
+        self->rotationZX = orientC;
+        self->rotationZY = orientF;
+        self->rotationZZ = orientI;
         return *(unsigned*)&orientI;
     }
     for (int i = 0; i < 4; ++i) out[3 + i] = NiMatrix3_IDENTITY[i];

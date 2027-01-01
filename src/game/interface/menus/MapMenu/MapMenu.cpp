@@ -51,6 +51,7 @@
 #include "types/MapMarkerData.h"
 #include "types/FxDelegateArgs.h"
 #include "types/_nested.h"
+#include "second_base.h"
 
 namespace {
 // Struct_14099c180_unk08: the fields this code uses; src: SHAPE (2 accesses, class not known)
@@ -212,15 +213,6 @@ static_assert(sizeof(Struct_14099e7f0_DAT_143210e38) == 0xC, "Struct_14099e7f0_D
 }
 
 namespace {
-// Struct_14099f000_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14099f000_self_2 {
-    unsigned char _pad_0[0x3054D];
-    unsigned char unk3054D[0x3];  // 3054D  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_14099f000_self_2) == 0x30550, "Struct_14099f000_self_2 layout");
-}
-
-namespace {
 // Struct_14099f000_retval: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14099f000_retval {
     unsigned char _pad_0[0x20];
@@ -230,28 +222,6 @@ struct Struct_14099f000_retval {
 static_assert(sizeof(Struct_14099f000_retval) == 0x30, "Struct_14099f000_retval layout");
 }
 
-namespace {
-// Struct_14099f000_self: a record only this function uses, as far as it is known; src: SHAPE (used as MapMenu by the code it comes from or goes to, field names from there)
-struct Struct_14099f000_self {
-    void* unk00;  // 00
-    unsigned char _pad_8[0x8];
-    unsigned char uiMovie[0xC];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of MapMenu)
-    unsigned char menuFlags[0x14];          // 1C  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of MapMenu)
-    unsigned char unk30[0x8];           // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk38[0x8];           // 38  src: SHAPE (embedded object: address only)
-    unsigned char moveHandler[0x8];           // 40  src: SHAPE (embedded object: address only)
-    unsigned char lookHandler[0x8];           // 48  src: SHAPE (embedded object: address only)
-    unsigned char zoomHandler[0x303D8];       // 50  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of MapMenu)
-    unsigned int focusHandle;              // 30428  src: GUESS (medium)
-    unsigned char _pad_3042C[0x123];
-    unsigned char unk3054F;  // 3054F
-    unsigned char _pad_30550[0x24];
-    unsigned char loopSoundHandle[0x16];       // 30574  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of MapMenu)
-    unsigned char unk3058A[0x6];        // 3058A  src: SHAPE (embedded object: address only)
-    unsigned char unk30590[0x8];        // 30590  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_14099f000_self) == 0x30598, "Struct_14099f000_self layout");
-}
 struct MenuControls;
 struct Main;
 // Opaque_1409a0360_menu: an object the code only passes on; src: SHAPE (class not known)
@@ -1183,7 +1153,7 @@ void MapMenu::AdvanceMovie(float interval /* src: GUESS (high) */, unsigned curr
     TES* tes = g_tes;  // src: GUESS (medium)
     if (((Struct_14099bd30_this*)this)->needsCameraSetup != 0) {
         if (tes->sky != nullptr) {
-            ((Struct_14099bd30_this*)this)->wasPlayerUnderwater = (*(unsigned char*)&TESWaterSystem_pInstance->playerUnderwater);
+            this->wasPlayerUnderwater = (*(unsigned char*)&TESWaterSystem_pInstance->playerUnderwater);
             BSShaderAccumulator_bSimpleWaterMode = 1;
             BSShaderManager_SetInterior(0);
             BSPortalGraphEntry* r = (BSPortalGraphEntry*)sub_14065c8f0();  // src: GUESS (low)
@@ -2013,30 +1983,30 @@ void MapMenu::PlaceMarker() {
 // sub_14099f000: TLS-tagged virtual call + cache release path for a char* object
 long long MapMenu::OnWorldStateEnter() {
     SKD_FN(14099f000);
-    Struct_14099f000_self* self /* src: GUESS (high) */ = (Struct_14099f000_self*)this;
+    const WholeObject<MapMenu, 0x38> self(this);  // called through the IMapCameraCallbacks part at 38
     {
         AutoMemContext tagScope(MC_UI_SYSTEM);  // src: GUESS (medium) -- TLS tag held for the virtual call
-        *(unsigned*)((char*)self - 0x1c) |= 4;
-        char* ownerObj = *(char**)((char*)self - 0x28);  // src: GUESS (medium)
+        self->menuFlags |= 4;
+        char* ownerObj = (char*)self->uiMovie;  // src: GUESS (medium)
         ((GFxMovieView*)ownerObj)->vtbl->SetMouseCursorCount((GFxMovieView*)ownerObj, 1);
         UIMessageQueue_AddMessage((char*)g_pUIMessageQueue, &g_pInterfaceStrings->cursorMenu, 1, 0);
     }
-    *(unsigned short*)((Struct_14099f000_self_2*)self)->unk3054D = 0x101;
-    self->unk3054F = 0;
+    *(unsigned short*)&self->unk30585 = 0x101;
+    self->unk30587 = 0;
     TutorialMenu_OpenTutorialMenu(0xfb);
-    if (self->focusHandle == hPlayer &&
+    if (self->cameraRootRef == hPlayer &&
         (TESObjectREFR_GetInterior(g_pPlayer) || (MapMenu_bPrevLocalMap))) {
-        return ((long long)MapMenu_SetRenderLocalMap((MapMenu*)((char*)self - 0x38), 1));
+        return ((long long)MapMenu_SetRenderLocalMap(self, 1));
     }
     bool playerValid = TESObjectREFR_GetInterior(g_pPlayer);  // src: GUESS (medium)
     long long retval = playerValid;  // src: GUESS (low)
     if (playerValid) {
         Struct_14099f000_cacheObj* cacheObj = nullptr;  // src: GUESS (medium)
-        BSPointerHandleManagerInterface_GetSmartPointer(&self->focusHandle, (char**)&cacheObj);
+        BSPointerHandleManagerInterface_GetSmartPointer(&self->cameraRootRef, (char**)&cacheObj);
         retval = (long long)cacheObj;
         if (cacheObj && cacheObj->parentCell == (long long)g_pPlayer->parentCell) {
-            MapMenu_SetRenderLocalMap((MapMenu*)((char*)self - 0x38), 1);
-            LocalMapMenu_FocusOnTarget(&((MapMenu*)((char*)this - 0x38))->localMapMenu, (char**)&cacheObj);
+            MapMenu_SetRenderLocalMap(self, 1);
+            LocalMapMenu_FocusOnTarget(&self->localMapMenu, (char**)&cacheObj);
             retval = (long long)cacheObj;
         }
         if (retval) {

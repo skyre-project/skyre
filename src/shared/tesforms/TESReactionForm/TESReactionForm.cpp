@@ -197,22 +197,6 @@ static_assert(sizeof(Struct_1401efd70_node) == 0x10, "Struct_1401efd70_node layo
 }
 struct MemoryManager;
 namespace {
-// Struct_1401efe90_a1_3: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1401efe90_a1_3 {
-    unsigned char _pad_0[0x10];
-    void* nextReaction;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1401efe90_a1_3) == 0x18, "Struct_1401efe90_a1_3 layout");
-}
-namespace {
-// Struct_1401efe90_a1_2: the part of an object this function uses; src: SHAPE (a view, used as TESReactionForm by the code it comes from or goes to, field names from there)
-struct Struct_1401efe90_a1_2 {
-    unsigned char _pad_0[0x8];
-    unsigned char reactions[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1401efe90_a1_2) == 0x10, "Struct_1401efe90_a1_2 layout");
-}
-namespace {
 // Struct_1401efe90_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401efe90_a1 {
     unsigned char _pad_0[0x10];
@@ -515,20 +499,19 @@ long long TESReactionForm::GetLowestReaction(u64* outValue /* src: GUESS (medium
 // sub_1401efe90: update, insert, or remove a keyed entry in a singly-linked list
 void TESReactionForm::SetReaction(void* reactTarget /* src: GUESS (medium) */, int reactValue /* src: GUESS (medium) */) {
     SKD_FN(1401efe90);
-    Struct_1401efe90_a1_2* reactHolder = (Struct_1401efe90_a1_2*)this;
     AutoMemContext tag(MC_GAME_FORMS);
 
     if (!reactTarget)
         return;
 
-    ListNode_1401efe90* head = (ListNode_1401efe90*)reactHolder->reactions;
+    ListNode_1401efe90* head = (ListNode_1401efe90*)&this->reactions;
     for (ListNode_1401efe90* cur = head; cur; cur = cur->next) {
         Item* it = cur->item;
         if (!it)
             break;
         if (it->key == reactTarget) {
             if (reactValue == 0 && it->val2 == 0) {
-                ListNode_1401efe90* nextHead = (ListNode_1401efe90*)(((Struct_1401efe90_a1_3*)reactHolder)->nextReaction);
+                ListNode_1401efe90* nextHead = (ListNode_1401efe90*)this->reactions.next;
                 if (nextHead || head->item != nullptr) {
                     ListNode_1401efe90* prev = head;
                     ListNode_1401efe90* n = head;
@@ -536,7 +519,7 @@ void TESReactionForm::SetReaction(void* reactTarget /* src: GUESS (medium) */, i
                         if (n->item == it) {
                             if (n == head) {
                                 if (nextHead) {
-                                    (((Struct_1401efe90_a1_3*)reactHolder)->nextReaction) = nextHead->next;
+                                    this->reactions.next = (clib::BSSimpleList<GROUP_REACTION*>*)nextHead->next;
                                     head->item = nextHead->item;
                                     delete nextHead;
                                 } else {

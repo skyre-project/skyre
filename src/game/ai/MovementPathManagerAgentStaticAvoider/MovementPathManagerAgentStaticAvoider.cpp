@@ -33,6 +33,7 @@
 #include "win_macro_names.h"
 #include "types/IMovementPathManagerAgent.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
+#include "second_base.h"
 
 namespace {
 // Struct_14121c810_newRef: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -43,25 +44,10 @@ struct Struct_14121c810_newRef {
 }
 
 namespace {
-// Struct_14121c810_self_b: the fields this code uses; src: SHAPE (3 accesses, class not known)
-struct Struct_14121c810_self_b {
-    char* movementState;  // 00  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_14121cd50_ownerSlot: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14121cd50_ownerSlot {
     unsigned char _pad_0[0x98];
     void* restrictions;  // 98  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_14121d090_self: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14121d090_self {
-    void* owner;                        // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x10];         // 08
 };
 }
 
@@ -88,19 +74,6 @@ struct Struct_14121cd50_owner {
 static_assert(sizeof(Struct_14121cd50_owner) == 0xA0, "Struct_14121cd50_owner layout");
 }
 
-namespace {
-// Struct_14121cd50_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14121cd50_self {
-    unsigned char _pad_0[0x58];
-    int capacityFlags;  // 58  src: GUESS (medium)
-    unsigned char _pad_5C[0x4];
-    void* checkPtr;  // 60  src: GUESS (low)
-    unsigned char _pad_68[0x20];
-    unsigned int count;  // 88  src: GUESS (low)
-    unsigned char _pad_8C[0x4];
-};
-static_assert(sizeof(Struct_14121cd50_self) == 0x90, "Struct_14121cd50_self layout");
-}
 extern "C" void MovementSampleTrail_ctor(void* p);  // 141250cd0
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char DAT_141ac5828[];
@@ -262,30 +235,12 @@ extern "C" void BSTArray_dtor_50d40(void* p);  // 141250d40
 extern "C" void IMovementInterface_dtor_15fa0(void** a);  // 141215fa0
 extern "C" void* MovementPathManagerAgent_dtor_d3130(MovementPathManagerAgent* p);  // 1411d3130
 namespace {
-// Struct_14121cff0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14121cff0_self {
-    unsigned char _pad_0[0x90];
-    void* currentPath;  // 90  src: GUESS (low) (field of MovementPathManagerAgentStaticAvoider)
-};
-static_assert(sizeof(Struct_14121cff0_self) == 0x98, "Struct_14121cff0_self layout");
-}
-namespace {
 // Struct_14121cff0_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14121cff0_refObj {
     unsigned char _pad_0[0x8];
     int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14121cff0_refObj) == 0xC, "Struct_14121cff0_refObj layout");
-}
-namespace {
-// Struct_14121d070_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14121d070_a1 {
-    unsigned char _pad_0[0x3C];
-    float elapsedTime;  // 3C  src: GUESS (low)
-    unsigned char _pad_40[0x54];
-    float errorTimeThreshold;  // 94  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14121d070_a1) == 0x98, "Struct_14121d070_a1 layout");
 }
 namespace {
 // Struct_14121c660_tlsBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -357,25 +312,25 @@ void MovementPathManagerAgentStaticAvoider::Shutdown() {
 // sub_14121c810: swap refcounted ptr at +0x90, sample 3 virtuals into scratch buf, update float pair +0x98/+0x9c, tail virtual call on +0x10.
 long long MovementPathManagerAgentStaticAvoider::SetNewPath(long long* newRef /* src: GUESS (medium) */) {
     SKD_FN(14121c810);
-    MovementPathManagerAgentStaticAvoider* self /* src: GUESS (low) */ = this;
+    const WholeObject<MovementPathManagerAgentStaticAvoider, 0x18> self(this);  // called through the IMovementPathManagerAgent part at 18
     // Scratch buffer filled by the owner's virtual at +0x40 and read by the sampling calls below.
     struct Buf {
         unsigned long long q[5];
         unsigned tail;
     } sample;
     // Field at +0x90 is a refcounted pointer; swap it and release the old one.
-    long long oldRef = self->currentPath;  // src: GUESS (medium)
+    long long oldRef = (long long)self->request;  // src: GUESS (medium)
     long long newRefVal = *newRef;  // src: GUESS (medium)
     if (newRefVal != oldRef) {
         if (newRefVal)
             _InterlockedIncrement((volatile long*)&((Struct_14121c810_newRef*)newRefVal)->refCount[0]);
-        self->currentPath = newRefVal;
+        *(long long*)&self->request = newRefVal;
         if (oldRef && _InterlockedExchangeAdd((volatile long*)&((BSPathingRequest*)oldRef)->_refCount, -1) == 1)
             ((PolymorphicObject*)oldRef)->DeletingDtor(1);
     }
-    IMovementState* owner = (IMovementState*)((Struct_14121c810_self_b*)self)[-1].movementState;  // src: GUESS (medium)
+    IMovementState* owner = (IMovementState*)self->movementState;  // src: GUESS (medium)
     float ownerValue = ((float (*)(void*))(*(IMovementState_vtbl**)owner)->DoGetMovementRadius)(owner);  // src: GUESS (medium)
-    BSPathingRequest* curRef = (BSPathingRequest*)self->currentPath;  // src: GUESS (medium)
+    BSPathingRequest* curRef = (BSPathingRequest*)(long long)self->request;  // src: GUESS (medium)
     float scaledLimit = *(float*)fTotalDisplacementThresholdRadiusMult_Pathfinding * ownerValue;  // src: GUESS (low)
     void** curTarget;  // src: GUESS (medium)
     if (curRef)
@@ -390,7 +345,7 @@ long long MovementPathManagerAgentStaticAvoider::SetNewPath(long long* newRef /*
         --count;
     } while (count);
     sample.tail = 0;
-    owner = (IMovementState*)((Struct_14121c810_self_b*)self)[-1].movementState;
+    owner = (IMovementState*)self->movementState;
     owner->DoGetCurrentMaxSpeeds(&sample);
     float sampleA = ((IMovementParameters*)curTarget)->GetMaxSpeed();  // src: GUESS (low)
     float midBase = EvaluatePiecewiseLinear(sampleA, (char*)&sample);  // src: GUESS (low)
@@ -400,20 +355,20 @@ long long MovementPathManagerAgentStaticAvoider::SetNewPath(long long* newRef /*
     float extentB = sub_14120f780(sampleB, (char*)&sample);  // src: GUESS (low)
     float extentCopy = extentB;  // src: GUESS (low)
     if (extentA <= 0.0f || extentB <= 0.0f) {
-        self->displacementThreshold = scaledLimit;
-        self->timeThreshold = *(unsigned*)fTotalTimeThreshold_Pathfinding;
+        self->errorDistanceThreshold = scaledLimit;
+        *(unsigned int*)&self->errorTimeThreshold = *(unsigned*)fTotalTimeThreshold_Pathfinding;
     } else {
-        float* pairY = (float*)&self->timeThreshold;  // src: GUESS (low)
-        owner = (IMovementState*)((Struct_14121c810_self_b*)self)[-1].movementState;
+        float* pairY = &self->errorTimeThreshold;  // src: GUESS (low)
+        owner = (IMovementState*)self->movementState;
         float ownerParam = owner->DoGetMovementSpeed();  // src: GUESS (low)
-        MovementUtils_EstimateTransitionDistance(ownerParam, midBase, extentA, extentCopy, &self->displacementThreshold, (float*)&self->timeThreshold);
-        if (scaledLimit > self->displacementThreshold)
-            self->displacementThreshold = scaledLimit;
+        MovementUtils_EstimateTransitionDistance(ownerParam, midBase, extentA, extentCopy, &self->errorDistanceThreshold, &self->errorTimeThreshold);
+        if (scaledLimit > self->errorDistanceThreshold)
+            self->errorDistanceThreshold = scaledLimit;
         if (*(float*)fTotalTimeThreshold_Pathfinding > *pairY)
             *(unsigned*)pairY = *(unsigned*)fTotalTimeThreshold_Pathfinding;
     }
-    // Tail call through the interface subobject at +0x10.
-    return ((long long (*)(void*))(*(const IMovementSetStaticAvoider_vtbl**)&self->movementState)->ResetErrorTracker)(&self->movementState);
+    // Ends with a call through the IMovementSetStaticAvoider part.
+    return ((long long (*)(void*))(*(const IMovementSetStaticAvoider_vtbl**)&static_cast<IMovementSetStaticAvoider&>(*self))->ResetErrorTracker)(&static_cast<IMovementSetStaticAvoider&>(*self));
 }
 
 namespace static_avoider {
@@ -559,8 +514,8 @@ void MovementPathManagerAgentStaticAvoider::PathManagerUpdate(char* input /* src
 // sub_14121cd50: appends 36-byte elements from a1's small-buffer array into (*a2)->unk98 (allocating if null) and resets a1's count.
 void MovementPathManagerAgentStaticAvoider::AddRestrictionsForRepath(void** ownerSlot /* src: GUESS (low) */) {
     SKD_FN(14121cd50);
-    Struct_14121cd50_self* self /* src: GUESS (medium) */ = (Struct_14121cd50_self*)this;
-    unsigned int count = self->count;  // src: GUESS (medium)
+    const WholeObject<MovementPathManagerAgentStaticAvoider, 0x18> self(this);  // called through the IMovementPathManagerAgent part at 18
+    unsigned int count = self->avoidNodesSize;  // src: GUESS (medium)
     if (!count)
         return;
 
@@ -571,7 +526,7 @@ void MovementPathManagerAgentStaticAvoider::AddRestrictionsForRepath(void** owne
         {
             FunctorInit func(obj);
             arrSizePtr = &obj->arr.size;
-            BSTArrayBase_SetAllocSize(arrSizePtr, (void***)&func, obj->cap, self->count, 0x24);
+            BSTArrayBase_SetAllocSize(arrSizePtr, (void***)&func, obj->cap, self->avoidNodesSize, 0x24);
         }
         _InterlockedIncrement(&obj->refCount);
         Struct_14121cd50_owner* owner = (Struct_14121cd50_owner*)*ownerSlot;  // src: GUESS (medium)
@@ -601,10 +556,10 @@ void MovementPathManagerAgentStaticAvoider::AddRestrictionsForRepath(void** owne
         BSTArrayBase_SetAllocSize(arrSizePtr, (void***)&func, curCap, req, 0x24);
     }
 
-    for (unsigned int i = 0; i < self->count; ++i) {  // src: GUESS (medium)
-        char* srcBase = (char*)&self->checkPtr;  // src: GUESS (medium)
-        if (self->capacityFlags >= 0)
-            srcBase = (char*)self->checkPtr;
+    for (unsigned int i = 0; i < self->avoidNodesSize; ++i) {  // src: GUESS (medium)
+        char* srcBase = (char*)&self->avoidNodes;  // src: GUESS (medium)
+        if (self->avoidNodeCapacity >= 0)
+            srcBase = (char*)self->avoidNodes;
 
         unsigned int idx;  // src: GUESS (medium)
         {
@@ -626,19 +581,17 @@ void MovementPathManagerAgentStaticAvoider::AddRestrictionsForRepath(void** owne
         }
     }
 
-    char* checkPtr = (char*)&self->checkPtr;  // src: GUESS (medium)
-    if (self->capacityFlags >= 0)
-        checkPtr = (char*)self->checkPtr;
+    char* checkPtr = (char*)&self->avoidNodes;  // src: GUESS (medium)
+    if (self->avoidNodeCapacity >= 0)
+        checkPtr = (char*)self->avoidNodes;
     if (checkPtr)
-        self->count = 0;
+        self->avoidNodesSize = 0;
 }
 
 // sub_14121d090  name: MovementPathManagerAgentStaticAvoider::ResetErrorTracker  // src: FO4_PDB (MovementPathManagerAgentStaticAvoider::ResetErrorTracker, vtable sim 0.94)
 long long MovementPathManagerAgentStaticAvoider::Update() {
     SKD_FN(14121d090);
-    // `this` is the IMovementSetStaticAvoider sub-object at +0x28 (retail: MovementPathManagerAgentStaticAvoider's vtable for IMovementSetStaticAvoider, slot 0x1); the object is `outer`
-    MovementPathManagerAgentStaticAvoider* outer = reinterpret_cast<MovementPathManagerAgentStaticAvoider*>(reinterpret_cast<char*>(this) - 0x28);
-    char* self = (char*)this;
+    const WholeObject<MovementPathManagerAgentStaticAvoider, 0x28> self(this);  // called through the IMovementSetStaticAvoider part at 28
     // splitlocal_fix: retail stack record rsp+0x20..0x2c {v4 +0x0, v5 +0x8} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v4[0x0 + 0x10];
     using slf_v4_t0 = long long;
@@ -649,25 +602,23 @@ long long MovementPathManagerAgentStaticAvoider::Update() {
     static_assert(sizeof(slf_v4_t1) <= 0x4, "splitlocal_fix: v5 overruns its retail slot");
     outResult = 0;
     outFlag = 0;
-    // self is the subobject at +0x18; the owning object sits 0x18 bytes before it
-    MovementPathManagerAgentStaticAvoider* owner = (MovementPathManagerAgentStaticAvoider*)((Struct_14121d090_self*)self)[-1].owner;  // src: GUESS (medium)
-    ((void (*)(void*, void*))(*(MovementPathManagerAgentStaticAvoider_vtbl**)(owner))->GetPipelineStageInterface)(owner, &outResult);
-    float timeOffset = fTotalTimePadding_Pathfinding + outer->errorTimeThreshold;  // src: GUESS (low)
-    long long status = sub_141250d90(&outer->sampleTrail[0], &outResult, timeOffset);  // src: GUESS (low)
-    outer->state = 0;
+    IMovementState* movementState = self->movementState;  // src: GUESS (medium)
+    ((void (*)(void*, void*))(*(IMovementState_vtbl**)(movementState))->DoGetLocation)(movementState, &outResult);
+    float timeOffset = fTotalTimePadding_Pathfinding + self->errorTimeThreshold;  // src: GUESS (low)
+    long long status = sub_141250d90(&self->sampleTrail, &outResult, timeOffset);  // src: GUESS (low)
+    self->state = 0;
     return status;  // src: GUESS (low)
 }
 
 // sub_14121d0f0  name: MovementPathManagerAgentStaticAvoider::SetTriggerPathFailure  // src: FO4_PDB (MovementPathManagerAgentStaticAvoider::SetTriggerPathFailure, vtable sim 0.86)
 char MovementPathManagerAgentStaticAvoider::SetTriggerPathFailure(unsigned char newState /* src: GUESS (low) */) {
     SKD_FN(14121d0f0);
-    // `this` is the IMovementSetStaticAvoider sub-object at +0x28 (retail: MovementPathManagerAgentStaticAvoider's vtable for IMovementSetStaticAvoider, slot 0x2); the object is `outer`
-    MovementPathManagerAgentStaticAvoider* outer = reinterpret_cast<MovementPathManagerAgentStaticAvoider*>(reinterpret_cast<char*>(this) - 0x28);
-    unsigned cur = (outer->state == 0);  // src: GUESS (low)
+    const WholeObject<MovementPathManagerAgentStaticAvoider, 0x28> self(this);  // called through the IMovementSetStaticAvoider part at 28
+    unsigned cur = (self->state == 0);  // src: GUESS (low)
     if (newState != (unsigned char)cur) {
-        ((void (*)(void*))(*(const MovementPathManagerAgentStaticAvoider_vtbl**)this)->GetAgentType)(this);
+        ((void (*)(void*))(*(const IMovementSetStaticAvoider_vtbl**)this)->ResetErrorTracker)(this);
         cur = newState ^ 1;
-        outer->state = (int)cur;
+        self->state = (int)cur;
     }
     return cur;
 }
@@ -798,10 +749,10 @@ long long MovementPathManagerAgentStaticAvoider::Destruct_14121c510() {
 // sub_14121cff0: releases refcounted object at this+0x90
 void MovementPathManagerAgentStaticAvoider::ClearPath() {
     SKD_FN(14121cff0);
-    IMovementPathManagerAgent* self /* src: GUESS (high) */ = (IMovementPathManagerAgent*)this;
-    Struct_14121cff0_refObj* refObj = (Struct_14121cff0_refObj*)((Struct_14121cff0_self*)self)->currentPath;  // src: GUESS (medium)
+    const WholeObject<MovementPathManagerAgentStaticAvoider, 0x18> self(this);  // called through the IMovementPathManagerAgent part at 18
+    Struct_14121cff0_refObj* refObj = (Struct_14121cff0_refObj*)self->request;  // src: GUESS (medium)
     if (refObj) {
-        ((Struct_14121cff0_self*)self)->currentPath = 0;
+        self->request = 0;
         // Last reference drops here; the object's slot 0 destructor is called with flag 1.
         if (_InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1) == 1) {
             ((PolymorphicObject*)refObj)->DeletingDtor(1);
@@ -814,8 +765,8 @@ void MovementPathManagerAgentStaticAvoider::ClearPath() {
 // Compares sum of global float and object field +0x94 against field +0x3C
 bool MovementPathManagerAgentStaticAvoider::GetHadTimeToFindErrors_14121d070() {
     SKD_FN(14121d070);
-    Struct_14121d070_a1* avoider = (Struct_14121d070_a1*)this;
-    return (fTotalTimePadding_Pathfinding + avoider->errorTimeThreshold) < avoider->elapsedTime;
+    const WholeObject<MovementPathManagerAgentStaticAvoider, 0x20> self(this);  // called through the IMovementQueryStaticAvoider part at 20
+    return (fTotalTimePadding_Pathfinding + self->errorTimeThreshold) < *(float*)&self->sampleTrail[28];
 }
 
 // sub_14121c750  name: MovementPathManagerAgentStaticAvoider::Init  // src: FO4_PDB (order: between 14121c720 and 14121c770; same size, bytes nearly identical, no other candidate close, 2 direct neighbours paired; FO4 size 12, here 12)

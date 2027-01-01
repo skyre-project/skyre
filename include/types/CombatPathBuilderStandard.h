@@ -33,14 +33,14 @@ struct CombatPathBuilderStandard : public CombatPathBuilder {
     uint8_t goalLocation[48];                 // 50  std::uint8_t [0x30]  // src: FO4_PDB (confidence: high) CombatPathBuilderStandard::GoalLocation (old: unk50)
     clib::NiPoint3 goalRadiusLocation;        // 80  NiPoint3  // src: FO4_PDB (confidence: high) CombatPathBuilderStandard::GoalRadiusLocation (x: point right after the goal location, used in the cylinder distance check; y: second part of the point that follows the goal location; z: third part of the point that follows the goal location)
     uint32_t goalRadiusOverride;              // 8C  std::uint32_t  // src: FO4_PDB (confidence: medium) CombatPathBuilderStandard::fGoalRadiusOverride (old: unk8C)
-    void* unk90;                              // 90
+    void* rayCastPath;                        // 90  // src: GUESS (confidence: low) (the name its methods used for it)
     unsigned char unk98[0x30];                // 98  src: GUESS (medium)
     unsigned char unkC8[0x30];                // C8  src: GUESS (medium)
     unsigned int rayCastStatus;               // F8  src: GUESS (medium)
     unsigned char _pad_FC[0x4];
-    void* unk100;                       // 100
+    void* rayCastPoints;                // 100  // src: GUESS (confidence: low) (the name its methods used for it)
     unsigned char _pad_108[0x8];
-    int unk110;                         // 110
+    int rayCastPointCount;              // 110  // src: GUESS (confidence: low) (the name its methods used for it)
     unsigned char _pad_114[0x4];
     void* unk118;                             // 118
 
@@ -64,5 +64,5 @@ static_assert(offsetof(CombatPathBuilderStandard, stage) == 0x4C, "CombatPathBui
 static_assert(offsetof(CombatPathBuilderStandard, goalLocation) == 0x50, "CombatPathBuilderStandard layout");
 static_assert(offsetof(CombatPathBuilderStandard, goalRadiusLocation) == 0x80, "CombatPathBuilderStandard layout");
 static_assert(offsetof(CombatPathBuilderStandard, goalRadiusOverride) == 0x8C, "CombatPathBuilderStandard layout");
-static_assert(offsetof(CombatPathBuilderStandard, unk90) == 0x90, "CombatPathBuilderStandard layout");
+static_assert(offsetof(CombatPathBuilderStandard, rayCastPath) == 0x90, "CombatPathBuilderStandard layout");
 static_assert(offsetof(CombatPathBuilderStandard, unk118) == 0x118, "CombatPathBuilderStandard layout");

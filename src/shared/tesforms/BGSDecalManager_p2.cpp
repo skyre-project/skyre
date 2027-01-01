@@ -279,22 +279,10 @@ void BGSDecalManager::AddDecal(DECAL_CREATION_DATA* data /* src: LE_MAP (type) *
     }
 }
 
-namespace {
-// Struct_1401ff100_self: the fields this code uses; src: SHAPE (3 accesses, class not known)
-struct Struct_1401ff100_self {
-    unsigned char _pad_0[0x14];
-    signed char finalize;  // 14  src: GUESS (medium)
-    unsigned char _pad_15[0x3];
-    unsigned char pendingSimpleDecals[0x8];  // 18  src: GUESS (low) (field of BGSDecalManager)
-};
-static_assert(sizeof(Struct_1401ff100_self) == 0x20, "Struct_1401ff100_self layout");
-}
-
 // sub_1401ff100  name: BGSDecalManager::InitializeNonSkinnedDecal  // src: LE_MAP (?InitializeNonSkinnedDecal@BGSDecalManager@@QAEIAAVDECAL_CREATION_DATA@@_N@Z, matched within its source file (tools: small pool), confidence: medium: score 10.1, gap 6.1)
 // sub_1401ff100: pick the active handler for an entry, create a record for it and queue it under a spin lock
 int BGSDecalManager::InitializeNonSkinnedDecal(DECAL_CREATION_DATA* data /* src: LE_MAP (type) */, char noRangeCheck /* src: GUESS (low) */) {
     SKD_FN(1401ff100);
-    Struct_1401ff100_self* self = (Struct_1401ff100_self*)this;
     Struct_1401ff100_handlerTable* handlerTable = (Struct_1401ff100_handlerTable*)((BSTriShape*)data->avObject)->parent;  // src: GUESS (medium)
     if (!handlerTable) return -1;
     Struct_1401ff100_activeHandler* activeHandler = 0;  // src: GUESS (medium)
@@ -349,12 +337,12 @@ L25:
     // high-count entries with a flag set get a marker byte copied from self
     if (((BSTriShape*)data->avObject)->triangleCount > 0x3E8 && bDecalOcclusionQuery_Decals && data->allowOcclusionQuery && !TES_bLoadingMenuOpen) {
         rec->usesOcclusionQuery = 1;
-        rec->finalize = self->finalize;
-        self->finalize = 0;
+        rec->finalize = this->finalize;
+        this->finalize = 0;
     }
     {
         SpinLock lk(&PendingDecalQueueProtect);  // src: GUESS (low)
-        BSTArray_InsertAddRef(self->pendingSimpleDecals, rec);
+        BSTArray_InsertAddRef(&this->pendingSimpleDecals, rec);
     }
     return id;
 }
@@ -362,7 +350,6 @@ L25:
 // sub_1401ff7e0  name: BGSDecalManager::CreateDecalNode  // src: LE_MAP (?CreateDecalNode@BGSDecalManager@@QAEPAVBGSDecalNode@@PAVNiNode@@_N@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 BGSDecalNode* BGSDecalManager::CreateDecalNode(NiNode* parent /* src: GUESS (medium) */, unsigned char flag /* src: GUESS (low) */) {
     SKD_FN(1401ff7e0);
-    Struct_1401fee00* self /* src: GUESS (medium) */ = (Struct_1401fee00*)this;
     BGSDecalNode* obj;  // src: GUESS (medium)
     // one-time init guard for the memory manager
     BGSDecalNode* memBlock = (BGSDecalNode*)MemoryManager::Instance().Allocate(0x148, 0, false);  // src: GUESS (medium)
@@ -374,10 +361,10 @@ BGSDecalNode* BGSDecalManager::CreateDecalNode(NiNode* parent /* src: GUESS (med
         _InterlockedIncrement(&obj->_refCount);
     void* functor[2];  // src: GUESS (low)
     functor[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-    functor[1] = &self->decals;
-    unsigned index = BSTArrayBase_AddUninitialized(&self->decalCount, functor,  // src: GUESS (low)
-                                                   self->unk50, 8);  // src: GUESS (medium)
-    Opaque_1401ff3d0_slotArr* slotArray = (Opaque_1401ff3d0_slotArr*)self->decals;  // src: GUESS (medium)
+    functor[1] = &this->decalNodes;
+    unsigned index = BSTArrayBase_AddUninitialized(&this->decalNodes.size, functor,  // src: GUESS (low)
+                                                   this->decalNodes.capacity, 8);  // src: GUESS (medium)
+    Opaque_1401ff3d0_slotArr* slotArray = (Opaque_1401ff3d0_slotArr*)this->decalNodes.data;  // src: GUESS (medium)
     ((void**)slotArray)[index] = obj;
     // extra reference for the array slot
     if (obj)

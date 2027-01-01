@@ -73,28 +73,8 @@ struct Struct_140ee4480_self {
 static_assert(sizeof(Struct_140ee4480_self) == 0x2F8, "Struct_140ee4480_self layout");
 }
 // sub_140ee45a0: if state(+0x2d8)==4, call sub_140eaffc0(+0x2f0) and set state=1; returns callee result.
-namespace {
-// Struct_140ee45a0_self: a record only this function uses, as far as it is known; src: SHAPE (used as NiStream by the code it comes from or goes to, field names from there)
-struct Struct_140ee45a0_self {
-    unsigned char _pad_0[0x2D8];
-    int backgroundLoadStatus;  // 2D8
-    unsigned char _pad_2DC[0x14];
-    void* backgroundThread;  // 2F0  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140ee45a0_self) == 0x2F8, "Struct_140ee45a0_self layout");
-}
 extern "C" unsigned int NiThread_Resume_Thunk(void*);  // 140eaffc0
 // sub_140ee45e0: state at +0x2D8 (4 -> call sub_140eaffc0(+0x2F0), 1 -> nothing); sets state to 2; returns prior/callee eax (src: GUESS (low))
-namespace {
-// Struct_140ee45e0_self: a record only this function uses, as far as it is known; src: SHAPE (used as NiStream by the code it comes from or goes to, field names from there)
-struct Struct_140ee45e0_self {
-    unsigned char _pad_0[0x2D8];
-    unsigned int backgroundLoadStatus;  // 2D8
-    unsigned char _pad_2DC[0x14];
-    void* backgroundThread;  // 2F0  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140ee45e0_self) == 0x2F8, "Struct_140ee45e0_self layout");
-}
 // Opaque_140ee4790_source: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140ee4790_source;
 extern "C" char DAT_1417f5da0[];
@@ -408,11 +388,10 @@ unsigned int NiStream::UpdateLoadStateAndGetProgress(void* outRatios__p) {
 // sub_140ee45a0: if state(+0x2d8)==4, call sub_140eaffc0(+0x2f0) and set state=1; returns callee result.
 unsigned int NiStream::ProcessPendingStateCompletion() {
     SKD_FN(140ee45a0);
-    Struct_140ee45a0_self* self /* src: GUESS (high) */ = (Struct_140ee45a0_self*)this;
     unsigned int calleeResult;  // src: GUESS (high)
-    if (self->backgroundLoadStatus == 4) {
-        calleeResult = NiThread_Resume_Thunk(self->backgroundThread);
-        self->backgroundLoadStatus = 1;
+    if ((int)this->backgroundLoadStatus == 4) {
+        calleeResult = NiThread_Resume_Thunk(this->loadThread);
+        this->backgroundLoadStatus = 1;
     }
     return calleeResult;  // src: GUESS (low)
 }
@@ -421,13 +400,12 @@ unsigned int NiStream::ProcessPendingStateCompletion() {
 // sub_140ee45e0: state at +0x2D8 (4 -> call sub_140eaffc0(+0x2F0), 1 -> nothing); sets state to 2; returns prior/callee eax (src: GUESS (low))
 unsigned NiStream::Deactivate() {
     SKD_FN(140ee45e0);
-    Struct_140ee45e0_self* self /* src: GUESS (medium) */ = (Struct_140ee45e0_self*)this;
-    unsigned state = self->backgroundLoadStatus;  // src: GUESS (high) prior state, returned to caller
+    unsigned state = this->backgroundLoadStatus;  // src: GUESS (high) prior state, returned to caller
     if (state == 4) {
-        state = NiThread_Resume_Thunk(self->backgroundThread);
-        self->backgroundLoadStatus = 2;
+        state = NiThread_Resume_Thunk(this->loadThread);
+        this->backgroundLoadStatus = 2;
     } else if (state == 1) {
-        self->backgroundLoadStatus = 2;
+        this->backgroundLoadStatus = 2;
     }
     return state;  // src: GUESS (low)
 }

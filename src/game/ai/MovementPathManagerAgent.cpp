@@ -6,14 +6,6 @@
 #include "global_names.h"  // global names
 struct MovementAgent;
 
-namespace {
-// Struct_1411d3190_this: the part of an object this function uses; src: SHAPE (a view, used as MovementPathManagerAgent by the code it comes from or goes to, field names from there)
-struct Struct_1411d3190_this {
-    unsigned char _pad_0[0x18];
-    unsigned char __vftable_IMovementPathManagerAgent_[0x8];  // 18  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1411d3190_this) == 0x20, "Struct_1411d3190_this layout");
-}
 extern "C" char DAT_141abeb88[];
 extern "C" char DAT_141abebf8[];
 extern "C" void IPipelineStageInterface_dtor(void* a);  // 141215fc0
@@ -48,7 +40,7 @@ void MovementPathManagerAgent::Destruct() {
 // sub_1411d3190: returns (char*)self + 0x18 if *type == DAT_143350990, else nullptr
 void* MovementPathManagerAgent::GetPipelineStageInterface(void** type) {
     SKD_FN(1411d3190);
-    return (*type == IMovementPathManagerAgent_StageString) ? (this ? ((char*)((Struct_1411d3190_this*)this)->__vftable_IMovementPathManagerAgent_) : nullptr) : nullptr;
+    return (*type == IMovementPathManagerAgent_StageString) ? (this ? (char*)&this->__vftable_IMovementPathManagerAgent_ : nullptr) : nullptr;
 }
 
 // sub_1411d5ac0  name: MovementPathManagerAgent::~MovementPathManagerAgent  // src: GUESS (confidence: high) (scalar deleting dtor, vtables at +0 and +0x18)

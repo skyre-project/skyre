@@ -9,6 +9,7 @@
 #include "scatter_body.h"  // SCATTER_BODY: the BSTScatterTableBody (+8) of a BSTScatterTable member
 #include "types/BSShader.h"
 #include "global_names.h"  // global names
+#include "second_base.h"
 
 namespace {
 // Struct_141589eb0_entry: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -18,15 +19,6 @@ struct Struct_141589eb0_entry {
 }
 struct BSComputeShader;
 struct BSIStream;
-
-namespace {
-// Struct_141589e20_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141589e20_base {
-    unsigned char _pad_0[0x28];
-    unsigned char shaderMap[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141589e20_base) == 0x30, "Struct_141589e20_base layout");
-}
 
 namespace {
 // Struct_14158a180_self: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -119,19 +111,18 @@ void BSComputeShader::Dispatch(int techniqueId /* src: GUESS (medium) */, unsign
 // sub_141589e20: if a2->flag set, read count via sub_140fe45a0 and call sub_141589f40 per entry.
 void BSComputeShader::ReloadShaders(BSIStream* a_stream /* src: COMMONLIB (vtable slot 0x0 param name) */) {
     SKD_FN(141589e20);
-    char* self /* src: GUESS (medium) */ = (char*)this;
+    BSComputeShader* const self = WholeObject<BSComputeShader, 0x10>(this);  // called through the BSReloadShaderI part at 10
     char resultFlag;  // src: GUESS (low)
-    Struct_141589e20_base* base = (Struct_141589e20_base*)(self - 0x10);  // src: GUESS (low) self-relative base pointer
     if (((char*)a_stream)[0x10]) {
         unsigned index = 0;  // src: GUESS (high) loop index
         unsigned count = 0;  // src: GUESS (high) count read from stream
         BSIOStreamTraits_Read(&a_stream->resourceStream, &count, 4);
         if (count) {
             do {
-                Struct_1410102d0* entry = (Struct_1410102d0*)BSGraphics_Renderer_CreateComputeShaderFromStream(BSGraphics_gRenderer, a_stream, (BSComputeShader*)base);  // src: GUESS (medium)
+                Struct_1410102d0* entry = (Struct_1410102d0*)BSGraphics_Renderer_CreateComputeShaderFromStream(BSGraphics_gRenderer, a_stream, self);  // src: GUESS (medium)
                 Struct_1410102d0* entryRef = entry;  // src: GUESS (low) address-taken copy passed to sub_141589f40
                 if (entry)
-                    BSScatterTable_Insert_89f40(&base->shaderMap, &entry->unk68, &entryRef, &resultFlag);
+                    BSScatterTable_Insert_89f40(&self->shadersMap.pad08, &entry->unk68, &entryRef, &resultFlag);
                 ++index;
             } while (index < count);
         }

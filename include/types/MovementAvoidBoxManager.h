@@ -15,8 +15,8 @@ struct MovementAvoidBoxManager {
 
     // members: what the code uses; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0x4];
-    uint32_t unk04;                           // 04  std::uint32_t
-    uint32_t unk08;                           // 08  std::uint32_t
+    uint32_t lockOwnerThread;                 // 04  std::uint32_t  // src: GUESS (confidence: low) (the name its methods used for it)
+    uint32_t lockCount;                       // 08  std::uint32_t  // src: GUESS (confidence: low) (the name its methods used for it)
     unsigned char _pad_C[0x4];
     uint64_t pendingOperations;               // 10  std::uint64_t  // src: GUESS (confidence: medium) (array of waiting operations with location and result)
     unsigned char _pad_18[0x8];
@@ -25,8 +25,8 @@ struct MovementAvoidBoxManager {
     void* boxShape;                           // 28  // src: GUESS (confidence: medium) (ref-counted shape whose half extents are set per test)
     void* phantom;                            // 30  // src: GUESS (confidence: medium) (ref-counted world object moved to test for overlaps)
 };
-static_assert(offsetof(MovementAvoidBoxManager, unk04) == 0x04, "MovementAvoidBoxManager layout");
-static_assert(offsetof(MovementAvoidBoxManager, unk08) == 0x08, "MovementAvoidBoxManager layout");
+static_assert(offsetof(MovementAvoidBoxManager, lockOwnerThread) == 0x04, "MovementAvoidBoxManager layout");
+static_assert(offsetof(MovementAvoidBoxManager, lockCount) == 0x08, "MovementAvoidBoxManager layout");
 static_assert(offsetof(MovementAvoidBoxManager, pendingOperations) == 0x10, "MovementAvoidBoxManager layout");
 static_assert(offsetof(MovementAvoidBoxManager, pendingOperationCount) == 0x20, "MovementAvoidBoxManager layout");
 static_assert(offsetof(MovementAvoidBoxManager, boxShape) == 0x28, "MovementAvoidBoxManager layout");

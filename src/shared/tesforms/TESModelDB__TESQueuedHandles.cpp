@@ -8,6 +8,7 @@
 #include "types/TESModel.h"
 #include "mem_tag_field_vcall.h"
 #include "global_names.h"  // global names
+#include "second_base.h"
 struct TESModel;
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" char DAT_1417e2dc8[];
@@ -49,8 +50,8 @@ void TESModelDB__TESQueuedHandles::AddRequest(TESModel* apTESModel /* name src: 
 // sub_140152460: adjustor thunk (-0x38) to sub_1401528e0
 TESModelDB__TESQueuedHandles* TESModelDB__TESQueuedHandles::Destruct_140152460(char deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140152460);
-    TESModelDB__TESQueuedHandles* queuedHandles = this;
-    return TESModelDB_TESQueuedHandles_dtor_528e0((char*)queuedHandles - 0x38, deleteFlags);
+    const WholeObject<TESModelDB__TESQueuedHandles, 0x38> self(this);  // called through the BSResource::IEntryDB::PostFlushNotify part at 38
+    return TESModelDB_TESQueuedHandles_dtor_528e0(self, deleteFlags);
 }
 
 // sub_1401d17f0  name: TESModelDB__TESQueuedHandles::PrepareAndForward  // src: GUESS (confidence: low) (calls sub_1401d1510 on obj then tail-returns sub_140fc98c0; thin wrapper, no class context)

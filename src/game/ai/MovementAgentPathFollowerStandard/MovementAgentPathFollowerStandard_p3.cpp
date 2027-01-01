@@ -43,6 +43,7 @@
 #include "types/Struct_MovementAgentPathFollowerStandard_unk90_el.h"
 #include "types/ActorState.h"
 #include "singletons.h"
+#include "second_base.h"
 
 namespace {
 // Struct_MovementPathRecord_unk90_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
@@ -63,28 +64,6 @@ struct Struct_1411d25d0_a0 {
     void* unk30;                        // 30
     void* unk38;                        // 38
     void* unk40;                        // 40
-};
-}
-
-namespace {
-// Struct_1411d1f80_self: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1411d1f80_self {
-    unsigned char refCount[0x30];  // 00  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_1411d1f90_self: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1411d1f90_self {
-    unsigned char refCount[0x30];  // 00  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_1411cfde0_a: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1411cfde0_a {
-    char* unk00;                        // 00
-    unsigned char _pad_8[0x38];         // 08
 };
 }
 
@@ -122,15 +101,6 @@ struct Struct_1411d2230_unk90_el {
     unsigned char _pad_38[0x10];
 };
 static_assert(sizeof(Struct_1411d2230_unk90_el) == 0x48, "Struct_1411d2230_unk90_el layout");
-}
-
-namespace {
-// Struct_1411cfef0_vftable_IMovementQueryPathFollowing: the part of an object this function uses; src: SHAPE (a view, used as MovementAgentPathFollowerStandard by the code it comes from or goes to, field names from there)
-struct Struct_1411cfef0_vftable_IMovementQueryPathFollowing {
-    unsigned char _pad_0[0x28];
-    unsigned char __vftable_IMovementQueryPathFollowing_[0x8];  // 28  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1411cfef0_vftable_IMovementQueryPathFollowing) == 0x30, "Struct_1411cfef0_vftable_IMovementQueryPathFollowing layout");
 }
 
 
@@ -297,26 +267,7 @@ struct SplineSeg {
 };
 }
 extern "C" bool BSPathingSolution_FindPointOnPath(MovementAgentPathFollowerStandard* self, float sampleParam, float tol, bool forward, int* flags, float* v, float one);  // 1411d8c20
-namespace {
-// Struct_1411ced30_self_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1411ced30_self_b {
-    void* movementState;                        // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x10];         // 08
-};
-}
 struct MovementAgentPathFollowerStandard;
-namespace {
-// Struct_1411ced30_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1411ced30_self {
-    unsigned char _pad_0[0xD8];
-    int outScalar;  // D8  src: GUESS (low)
-    unsigned char _pad_DC[0x14];
-    int stateType;  // F0  src: GUESS (low)
-    unsigned char _pad_F4[0xC];
-    void* path;  // 100  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1411ced30_self) == 0x108, "Struct_1411ced30_self layout");
-}
 namespace {
 // Struct_1411ced30_controller: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411ced30_controller {
@@ -353,7 +304,7 @@ long long MovementAgentPathFollowerStandard::StartFollowingPath(Opaque_1411cfef0
     pathVec[1] = g_HighProcessData_ctor_float;
     pathVec[2] = g_HighProcessData_ctor_float_2;
     outParam = 0.0f;
-    ((void (*)(void*, float*, float*))(*(const IMovementQueryPathFollowing_vtbl**)(((Struct_1411cfef0_vftable_IMovementQueryPathFollowing*)this)->__vftable_IMovementQueryPathFollowing_))->GetCurrentGoalAndRadius)(((Struct_1411cfef0_vftable_IMovementQueryPathFollowing*)this)->__vftable_IMovementQueryPathFollowing_, pathVec, &outParam);
+    ((void (*)(void*, float*, float*))((const IMovementQueryPathFollowing_vtbl*)this->__vftable_IMovementQueryPathFollowing_)->GetCurrentGoalAndRadius)(&this->__vftable_IMovementQueryPathFollowing_, pathVec, &outParam);
     handle = (IMovementPlayIdleResult*)&this->__vftable_IMovementPlayIdleResult_;
     if (handle)
         handle->SelectIdleResultIncRef();
@@ -596,7 +547,7 @@ float MovementAgentPathFollowerStandard::ComputePointOnGoalRadiusParameter() {
     float lastIdxF = lastIdx;  // src: GUESS (medium) (last index as float)
 
     // Interface sub-object embedded at this+0x28 (IMovementQueryPathFollowing).
-    char* subObj = (char*)((Struct_1411cfef0_vftable_IMovementQueryPathFollowing*)this)->__vftable_IMovementQueryPathFollowing_;  // src: GUESS (high) (embedded interface)
+    char* subObj = (char*)&this->__vftable_IMovementQueryPathFollowing_;  // src: GUESS (high) (embedded interface)
     bool ok = (*(bool (**)(void*, void*, float*))(*(char**)subObj + 0x28))(subObj, &posXY, &radius);
     if (!ok || radius <= 0.0f) {
         return outIndex;
@@ -973,26 +924,25 @@ void MovementAgentPathFollowerStandard::FindClosestPointOnPath(Opaque_1411da7e0_
 // sub_1411d1f80: interlocked increment of the dword at this-0x30 (secondary-base AddRef thunk).
 void MovementAgentPathFollowerStandard::SelectIdleResultIncRef() {
     SKD_FN(1411d1f80);
-    IMovementPlayIdleResult* self /* src: GUESS (high) */ = (IMovementPlayIdleResult*)this;
-    // self points at the IMovementSetPathFollowing subobject (+0x30); step back to the object start
-    _InterlockedIncrement((volatile long*)&((Struct_1411d1f80_self*)self)[-1].refCount[0]);
+    const WholeObject<MovementAgentPathFollowerStandard, 0x38> self(this);  // called through the IMovementPlayIdleResult part at 38
+    _InterlockedIncrement((volatile long*)&self->_refCount);
 }
 
 // sub_1411d1f90  name: MovementAgentPathFollowerStandard::SelectIdleResultDecRef  // src: LE_MAP (by vtable slot, confidence: high: slot 0x3 of IMovementPlayIdleResult; the LE vtable of the class has the same number of slots and this function there)
 // sub_1411d1f90: interlocked decrement of the dword at this-0x30; returns the new value.
 unsigned int MovementAgentPathFollowerStandard::SelectIdleResultDecRef() {
     SKD_FN(1411d1f90);
-    IMovementPlayIdleResult* self /* src: GUESS (medium) */ = (IMovementPlayIdleResult*)this;
-    return _InterlockedDecrement((volatile long*)&((Struct_1411d1f90_self*)self)[-1].refCount[0]);
+    const WholeObject<MovementAgentPathFollowerStandard, 0x38> self(this);  // called through the IMovementPlayIdleResult part at 38
+    return _InterlockedDecrement((volatile long*)&self->_refCount);
 }
 
 // sub_1411cfde0  name: MovementAgentPathFollowerStandard::GetHandlerAgentType  // src: LE_MAP (by vtable slot, confidence: high: slot 0x1 of IMovementHandlerAgent; the LE vtable of the class has the same number of slots and this function there)
 // locals: src: GUESS (confidence: low) (named from their use)
 void MovementAgentPathFollowerStandard::GetHandlerAgentType() {
     SKD_FN(1411cfde0);
-    char* a = (char*)this;
-    char* owner = ((Struct_1411cfde0_a*)a)[-1].unk00;
-    ((void (*)(char*))((const MovementAgent_vtbl*)owner)->GetAgentType)((a - 0x40));  // class: GUESS (confidence: medium) (read, not recorded)
+    const WholeObject<MovementAgentPathFollowerStandard, 0x40> self(this);  // called through the IMovementHandlerAgent part at 40
+    char* owner = *(char**)self;
+    ((void (*)(char*))((const MovementAgent_vtbl*)owner)->GetAgentType)((char*)self);  // class: GUESS (confidence: medium) (read, not recorded)
     return;
 }
 
@@ -1000,22 +950,22 @@ void MovementAgentPathFollowerStandard::GetHandlerAgentType() {
 // sub_1411ced30: lock-guarded query of this+0xE8 state; computes a delta vector and calls sub_141246250.
 __int64 MovementAgentPathFollowerStandard::FindClosestPointOnPath_1411ced30(float* startPos /* src: GUESS (medium) */, int* outScalar /* src: GUESS (low) */, float* endPos /* src: GUESS (medium) */, __int64 extra /* src: GUESS (low) */) {
     SKD_FN(1411ced30);
-    Struct_1411ced30_self* self /* src: GUESS (high) */ = (Struct_1411ced30_self*)this;
+    const WholeObject<MovementAgentPathFollowerStandard, 0x28> self(this);  // called through the IMovementQueryPathFollowing part at 28
     // Lock the state at +0xE8 for the duration of the query; released by LockGuard.
-    BSReadWriteLock_LockForRead(&((MovementAgentPathFollowerStandard*)self)->lastMovementEulerX);
+    BSReadWriteLock_LockForRead(&self->lock);
     LockGuard g;  // src: GUESS (low)
-    g.p = &((MovementAgentPathFollowerStandard*)self)->lastMovementEulerX;
+    g.p = &self->lock;
     unsigned char result = 0;  // src: GUESS (medium)
-    int stateType = self->stateType;  // src: GUESS (medium)
+    int stateType = self->state;  // src: GUESS (medium)
     if (((unsigned)(stateType - 1) <= 7 || stateType == 0xD)) {
-        Struct_1411ced30_controller* controller = (Struct_1411ced30_controller*)*(char**)&self->path;  // src: GUESS (medium)
+        Struct_1411ced30_controller* controller = (Struct_1411ced30_controller*)self->path;  // src: GUESS (medium)
         if (controller && controller->nodeCount) {
-            *outScalar = self->outScalar;
-            ActorState* owner = *(ActorState**)&((Struct_1411ced30_self_b*)self)[-1].movementState;  // src: GUESS (low) [retyped owner -> ActorState: GUESS (confidence: medium), read off the code]
+            *outScalar = *(int*)&self->lastParameter;
+            ActorState* owner = (ActorState*)self->movementState;  // src: GUESS (low) [retyped owner -> ActorState: GUESS (confidence: medium), read off the code]
             int queryResult = owner->DoGetCharacterState();  // src: GUESS (low)
             bool noVertical = (queryResult == 0);  // src: GUESS (medium)
             MovementAgentPathFollowerStandard* target = (MovementAgentPathFollowerStandard*)self->path;  // src: GUESS (medium)
-            float speed = *(float*)&self->outScalar;  // src: GUESS (low)
+            float speed = self->lastParameter;  // src: GUESS (low)
             if (queryResult)
                 BSPathingSolution_FindClosestPointOnPath(target, startPos, speed, outScalar, endPos);
             else

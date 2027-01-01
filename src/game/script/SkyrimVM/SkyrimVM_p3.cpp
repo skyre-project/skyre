@@ -33,6 +33,7 @@
 #include "types/SaveBufferedWriter.h"
 #include "types/Struct_1409e6b70.h"
 #include "static_fixed_name.h"
+#include "second_base.h"
 
 namespace {
 // Struct_ProcessBucketSet_base_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -1013,17 +1014,6 @@ struct Struct_1409e3c30_entry {
     int unk14;                          // 14
 };
 static_assert(sizeof(Struct_1409e3c30_entry) == 0x18, "Struct_1409e3c30_entry layout");
-}
-namespace {
-// Struct_1409e3c30_self: a record only this function uses, as far as it is known; src: SHAPE (used as SkyrimVM by the code it comes from or goes to, field names from there)
-struct Struct_1409e3c30_self {
-    unsigned char _pad_0[0x708];
-    void* queuedLOSEventChecks;  // 708
-    unsigned char _pad_710[0x8];
-    unsigned int count;  // 718  src: GUESS (medium)
-    unsigned char _pad_71C[0x4];
-};
-static_assert(sizeof(Struct_1409e3c30_self) == 0x720, "Struct_1409e3c30_self layout");
 }
 // 1415a743c
 namespace {
@@ -2118,8 +2108,8 @@ void SkyrimVM::DispatchVampirismStateChanged(void* form__p, bool isVampire /* sr
 // Adjustor thunk (-0x120) to sub_1409f0d90.
 void* SkyrimVM::Destruct_1409ef718(char deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1409ef718);
-    SkyrimVM* subobject = this;
-    return SkyrimVM_dtor_f0d90((char*)subobject - 0x120, deleteFlags);
+    const WholeObject<SkyrimVM, 0x120> self(this);  // called through the BSTEventSink<TESSellEvent> part at 120
+    return SkyrimVM_dtor_f0d90(self, deleteFlags);
 }
 
 // sub_1409ef7b4  name: SkyrimVM::~SkyrimVM_Adjustor_n0x180  // src: GUESS (confidence: high) (adjustor thunk subtracting 0x180 and forwarding to the named SkyrimVM destructor)
@@ -2127,8 +2117,8 @@ void* SkyrimVM::Destruct_1409ef718(char deleteFlags /* src: GUESS (high) */) {
 // Adjustor thunk (-0x180) to sub_1409f0d90
 void* SkyrimVM::Destruct_1409ef7b4(char deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1409ef7b4);
-    SkyrimVM* subobject = this;
-    return ((SkyrimVM_1409ef7b4 * (*)(void* subobject, char deleteFlags)) SkyrimVM_dtor_f0d90)((char*)subobject - 0x180, deleteFlags);
+    const WholeObject<SkyrimVM, 0x180> self(this);  // called through the BSTEventSink<TESAmiiboTouchEvent> part at 180
+    return ((SkyrimVM_1409ef7b4 * (*)(void* subobject, char deleteFlags)) SkyrimVM_dtor_f0d90)(self, deleteFlags);
 }
 
 // sub_1409ef7e4  name: SkyrimVM::~SkyrimVM  // src: GUESS (confidence: medium) (adjustor thunk subtracting 0x1A0 and forwarding the flag to the SkyrimVM destructor)
@@ -2136,8 +2126,8 @@ void* SkyrimVM::Destruct_1409ef7b4(char deleteFlags /* src: GUESS (high) */) {
 // Adjustor thunk (-0x1A0) forwarding to sub_1409f0d90.
 void* SkyrimVM::Destruct_1409ef7e4(char deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1409ef7e4);
-    BSTEventSink* subobject = (BSTEventSink*)this;
-    return ((SkyrimVM_1409ef7e4 * (*)(void* subobject, char deleteFlags)) SkyrimVM_dtor_f0d90)((char*)subobject - 0x1A0, deleteFlags);
+    const WholeObject<SkyrimVM, 0x1A0> self(this);  // called through the BSTEventSink<PositionPlayerEvent> part at 1A0
+    return ((SkyrimVM_1409ef7e4 * (*)(void* subobject, char deleteFlags)) SkyrimVM_dtor_f0d90)(self, deleteFlags);
 }
 
 // sub_1409ef814  name: SkyrimVM::~SkyrimVM  // src: GUESS (confidence: high) (adjustor thunk subtracting 0x30 and tail-calling the named SkyrimVM destructor)
@@ -2145,8 +2135,8 @@ void* SkyrimVM::Destruct_1409ef7e4(char deleteFlags /* src: GUESS (high) */) {
 // Adjustor thunk (-0x30) to sub_1409f0d90
 void* SkyrimVM::Destruct_1409ef814(char deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1409ef814);
-    SkyrimVM* subobject = this;
-    return ((SkyrimVM_1409ef814 * (*)(void* subobject, char deleteFlags)) SkyrimVM_dtor_f0d90)((char*)subobject - 0x30, deleteFlags);
+    const WholeObject<SkyrimVM, 0x30> self(this);  // called through the BSTEventSink<TESCellAttachDetachEvent> part at 30
+    return ((SkyrimVM_1409ef814 * (*)(void* subobject, char deleteFlags)) SkyrimVM_dtor_f0d90)(self, deleteFlags);
 }
 
 // sub_1409ef868  name: SkyrimVM::~SkyrimVM  // src: GUESS (confidence: high) (adjustor thunk subtracting 0x68 and forwarding the deleting-destructor flag to the named ~SkyrimVM)
@@ -2154,8 +2144,8 @@ void* SkyrimVM::Destruct_1409ef814(char deleteFlags /* src: GUESS (high) */) {
 // sub_1409ef868: adjustor thunk (-0x68) to sub_1409f0d90
 void* SkyrimVM::Destruct_1409ef868(char deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1409ef868);
-    SkyrimVM* subobject = this;
-    return ((SkyrimVM_1409ef868 * (*)(void* subobject, char deleteFlags)) SkyrimVM_dtor_f0d90)((char*)subobject - 0x68, deleteFlags);
+    const WholeObject<SkyrimVM, 0x68> self(this);  // called through the BSTEventSink<TESEquipEvent> part at 68
+    return ((SkyrimVM_1409ef868 * (*)(void* subobject, char deleteFlags)) SkyrimVM_dtor_f0d90)(self, deleteFlags);
 }
 
 // sub_1409ef8a4  name: SkyrimVM::~SkyrimVM  // src: GUESS (confidence: medium) (adjustor thunk subtracting 0x90 then tail-calling the SkyrimVM scalar deleting destructor)
@@ -2163,8 +2153,8 @@ void* SkyrimVM::Destruct_1409ef868(char deleteFlags /* src: GUESS (high) */) {
 // sub_1409ef8a4: adjustor thunk (-0x90) to scalar deleting destructor sub_1409f0d90
 void* SkyrimVM::Destruct_1409ef8a4(char deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1409ef8a4);
-    SkyrimVM* subobject = this;
-    return ((SkyrimVM_1409ef8a4 * (*)(void* subobject, char deleteFlags)) SkyrimVM_dtor_f0d90)((char*)subobject - 0x90, deleteFlags);
+    const WholeObject<SkyrimVM, 0x90> self(this);  // called through the BSTEventSink<TESInitScriptEvent> part at 90
+    return ((SkyrimVM_1409ef8a4 * (*)(void* subobject, char deleteFlags)) SkyrimVM_dtor_f0d90)(self, deleteFlags);
 }
 
 // sub_1409ef8f8  name: SkyrimVM::~SkyrimVM  // src: GUESS (confidence: medium) (adjustor thunk subtracting 0xC8 and forwarding the deleting-destructor flag to SkyrimVM::~SkyrimVM)
@@ -2172,8 +2162,8 @@ void* SkyrimVM::Destruct_1409ef8a4(char deleteFlags /* src: GUESS (high) */) {
 // Adjustor thunk (-0xC8) forwarding to sub_1409f0d90.
 void* SkyrimVM::Destruct_1409ef8f8(char deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1409ef8f8);
-    BSTEventSink* subobject = (BSTEventSink*)this;
-    return ((SkyrimVM_1409ef8f8 * (*)(void* subobject, char deleteFlags)) SkyrimVM_dtor_f0d90)((char*)subobject - 0xC8, deleteFlags);
+    const WholeObject<SkyrimVM, 0xC8> self(this);  // called through the BSTEventSink<TESObjectREFRTranslationEvent> part at C8
+    return ((SkyrimVM_1409ef8f8 * (*)(void* subobject, char deleteFlags)) SkyrimVM_dtor_f0d90)(self, deleteFlags);
 }
 
 // sub_1409ef910  name: SkyrimVM::~SkyrimVM  // src: GUESS (confidence: high) (adjustor thunk subtracting 0xD8 and forwarding the delete flag to the named SkyrimVM destructor)
@@ -2181,8 +2171,8 @@ void* SkyrimVM::Destruct_1409ef8f8(char deleteFlags /* src: GUESS (high) */) {
 // Adjustor thunk (-0xD8) forwarding to sub_1409f0d90
 void* SkyrimVM::Destruct_1409ef910(char deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1409ef910);
-    SkyrimVM* subobject = this;
-    return ((SkyrimVM_1409ef910 * (*)(void* subobject, char deleteFlags)) SkyrimVM_dtor_f0d90)((char*)subobject - 0xD8, deleteFlags);
+    const WholeObject<SkyrimVM, 0xD8> self(this);  // called through the BSTEventSink<TESPackageEvent> part at D8
+    return ((SkyrimVM_1409ef910 * (*)(void* subobject, char deleteFlags)) SkyrimVM_dtor_f0d90)(self, deleteFlags);
 }
 
 // sub_1409ef934  name: SkyrimVM::~SkyrimVM_AdjustorThunk  // src: GUESS (confidence: medium) (adjusts this by -0xF0 and tail-calls the SkyrimVM deleting destructor, with a flag arg)
@@ -2190,8 +2180,8 @@ void* SkyrimVM::Destruct_1409ef910(char deleteFlags /* src: GUESS (high) */) {
 // Adjustor thunk (-0xF0) to sub_1409f0d90
 void* SkyrimVM::Destruct_1409ef934(char deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1409ef934);
-    SkyrimVM* subobject = this;
-    return ((SkyrimVM_1409ef934 * (*)(void* subobject, char deleteFlags)) SkyrimVM_dtor_f0d90)((char*)subobject - 0xF0, deleteFlags);
+    const WholeObject<SkyrimVM, 0xF0> self(this);  // called through the BSTEventSink<TESQuestStageEvent> part at F0
+    return ((SkyrimVM_1409ef934 * (*)(void* subobject, char deleteFlags)) SkyrimVM_dtor_f0d90)(self, deleteFlags);
 }
 
 // sub_1409d8410  name: SkyrimVM::UpdateDebugInterface  // src: GUESS (confidence: low) (forwards a clamped delta-like float to a vtable slot on debugInterface; called from Main::Update)
@@ -2366,7 +2356,6 @@ done:
 // sub_1409e3c30: scan refcounted slot table at this+0x708 for matching entry; store into *out; return found flag
 unsigned char SkyrimVM::FindMatchingRef(long long key /* src: GUESS (low) */, int matchA /* src: GUESS (low) */, int matchB /* src: GUESS (low) */, volatile long** outRef /* src: GUESS (medium) */) {
     SKD_FN(1409e3c30);
-    Struct_1409e3c30_self* self /* src: GUESS (medium) */ = (Struct_1409e3c30_self*)this;
     volatile Struct_1409e3c30_entry* entry = 0;  // src: GUESS (medium) current held entry
     volatile long* oldRef = *outRef;  // src: GUESS (medium) previously stored ref
     unsigned char result;  // src: GUESS (high) found flag
@@ -2380,9 +2369,9 @@ unsigned char SkyrimVM::FindMatchingRef(long long key /* src: GUESS (low) */, in
     }
     for (idx = 0;; ++idx) {
         result = 0;
-        if (idx == self->count)
+        if (idx == this->queuedLOSEventChecks.size)
             break;
-        volatile long** slots = (volatile long**)self->queuedLOSEventChecks;  // src: GUESS (medium) slot table
+        volatile long** slots = (volatile long**)this->queuedLOSEventChecks.data;  // src: GUESS (medium) slot table
         volatile long* slotRef = slots[idx];  // src: GUESS (medium) candidate entry
         // swap the held entry for the candidate, adjusting refcounts on both
         if (slotRef != &entry->refCount) {

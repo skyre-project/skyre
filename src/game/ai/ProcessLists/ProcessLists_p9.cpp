@@ -506,17 +506,6 @@ struct Struct_14077cfd0_refObj {
 };
 static_assert(sizeof(Struct_14077cfd0_refObj) == 0x100, "Struct_14077cfd0_refObj layout");
 }
-namespace {
-// Struct_14077cfd0_self: a record only this function uses, as far as it is known; src: SHAPE (used as ProcessLists by the code it comes from or goes to, field names from there)
-struct Struct_14077cfd0_self {
-    unsigned char _pad_0[0x30];
-    void* highActorHandles;                        // 30
-    unsigned char _pad_38[0x8];
-    unsigned int highActorCount;                 // 40  src: GUESS (medium)
-    unsigned char _pad_44[0x4];
-};
-static_assert(sizeof(Struct_14077cfd0_self) == 0x48, "Struct_14077cfd0_self layout");
-}
 extern "C" void AIProcess_SkipFadeIn(AIProcess* a, Actor* b);  // 1406fe600
 // 1406fe600
 namespace {
@@ -780,21 +769,6 @@ static_assert(sizeof(Struct_14077e5d0_unk00) == 0x4D0, "Struct_14077e5d0_unk00 l
 // Opaque_14078c2b0_arg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14078c2b0_arg;
 namespace {
-// Struct_14077e5d0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-// field names: those of ProcessLists at the same offsets
-struct Struct_14077e5d0_self {
-    unsigned char _pad_0[0x30];
-    void* highActorHandles;                        // 30
-    unsigned char _pad_38[0x8];
-    unsigned int highActorCount;                 // 40  src: GUESS (medium)
-    unsigned char _pad_44[0x12C];
-    unsigned int aliveActorHandle;                // 170  src: GUESS (medium)
-    unsigned char _pad_174[0x4];
-    void* next;                       // 178  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14077e5d0_self) == 0x180, "Struct_14077e5d0_self layout");
-}
-namespace {
 struct L;
 }
 extern "C" unsigned int* BSPointerHandleManager_GetHandle(void* outHandle, TESObjectREFR* ref);  // 14017e4b0
@@ -1003,18 +977,6 @@ struct RefGuard_140780f20 {
 };
 }
 struct PlayerCharacter;
-namespace {
-// Struct_140781b40_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-// field names: those of ProcessLists at the same offsets
-struct Struct_140781b40_owner {
-    unsigned char _pad_0[0x30];
-    void* highActorHandles;                        // 30
-    unsigned char _pad_38[0x8];
-    unsigned int highActorCount;                 // 40  src: GUESS (medium)
-    unsigned char _pad_44[0x4];
-};
-static_assert(sizeof(Struct_140781b40_owner) == 0x48, "Struct_140781b40_owner layout");
-}
 extern "C" float TESObjectREFR_GetDistanceSqFromReference(TESObjectREFR* a /* src: GUESS (low) */, const TESObjectREFR* b /* src: GUESS (low) */, bool allowFlag11 /* src: GUESS (low) */, bool skipCheck /* src: GUESS (low) */);  // 1402f41e0
 extern "C" void Actor_WarpActorAndFollowers_846b0(Actor* a /* src: GUESS (low) */, TESObjectREFR* obj /* src: GUESS (low) */, unsigned char p3 /* src: GUESS (low) */, unsigned char p4 /* src: GUESS (low) */, unsigned char p5 /* src: GUESS (low) */);  // 1406846b0
 extern "C" bool PlayerCharacter_IsActorFollowingPlayer(PlayerCharacter* unused /* src: GUESS (low) */, Actor* obj /* src: GUESS (low) */);  // 140749de0
@@ -1456,17 +1418,6 @@ struct SpinLockGuard {
         }
     }
 };
-}
-namespace {
-// Struct_1407858c0_self: a record only this function uses, as far as it is known; src: SHAPE (used as ProcessLists by the code it comes from or goes to, field names from there)
-struct Struct_1407858c0_self {
-    unsigned char _pad_0[0x30];
-    void* highActorHandles;                        // 30
-    unsigned char _pad_38[0x8];
-    unsigned int highActorCount;                 // 40  src: GUESS (medium)
-    unsigned char _pad_44[0x4];
-};
-static_assert(sizeof(Struct_1407858c0_self) == 0x48, "Struct_1407858c0_self layout");
 }
 extern "C" bool Actor_IsinDialogue(Actor* self);  // 1406a15e0
 namespace {
@@ -2164,11 +2115,10 @@ void ProcessLists::DoUpdateLowList(bool forceUpdate /* src: GUESS (medium) */) {
 // sub_14077cfd0: iterate handle array at self+0x30 (count at +0x40), resolve each, call sub_1406fe600, release refcount at obj+0x28 via RAII guard.
 int ProcessLists::SkipHighListFadeIn() {
     SKD_FN(14077cfd0);
-    Struct_14077cfd0_self* self = (Struct_14077cfd0_self*)this;
     unsigned idx;  // src: GUESS (high) loop index over handle array
     char lastResult = 0;  // src: GUESS (medium) result of last handle resolve
-    for (idx = 0; idx < self->highActorCount; ++idx) {
-        unsigned* handle = (unsigned*)((char*)self->highActorHandles + 4 * idx);  // src: GUESS (high) array element address
+    for (idx = 0; idx < this->highActorHandles.size; ++idx) {
+        unsigned* handle = (unsigned*)((char*)this->highActorHandles.data + 4 * idx);  // src: GUESS (high) array element address
         Struct_14077cfd0_refObj* refObj = 0;  // src: GUESS (medium) resolved object from handle
         lastResult = BSPointerHandleManagerInterface_GetSmartPointer_676c0(handle, &refObj);  // src: GUESS (low)
         RefRelease release;  // src: GUESS (medium) RAII guard releasing refObj
@@ -2481,17 +2431,16 @@ long long ProcessLists::RebuildActorsCloseToPlayer() {
 // sub_14077e5d0: clears the handle list at +0x170/+0x178 and rebuilds it from active refs in the array at +0x30
 void ProcessLists::CalculateAliveActorList() {
     SKD_FN(14077e5d0);
-    Struct_14077e5d0_self* self = (Struct_14077e5d0_self*)this;
-    for (L* i = (L*)self->next; i; self->next = i) {
+    for (L* i = (L*)this->aliveActorList.next; i; this->aliveActorList.next = (clib::BSSimpleList<unsigned int>*)i) {
         L** pnext = &i->next;
         i = *pnext;
         *pnext = nullptr;
-        delete (L*)self->next;
+        delete (L*)this->aliveActorList.next;
     }
-    self->aliveActorHandle = 0;
+    this->aliveActorList.item = 0;
 
-    for (uint32_t j = 0; j < self->highActorCount; ++j) {
-        unsigned* handles = (unsigned int*)self->highActorHandles;
+    for (uint32_t j = 0; j < this->highActorHandles.size; ++j) {
+        unsigned* handles = (unsigned int*)this->highActorHandles.data;
         char* out = nullptr;
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handles[j], &out);
         RefGuard_14077e5d0 g{out};
@@ -2504,12 +2453,12 @@ void ProcessLists::CalculateAliveActorList() {
                 h = (*(uint32_t*)&BSUntypedPointerHandle_16_10_hNull);
             }
             if (h) {
-                if (self->aliveActorHandle != 0) {
-                    L* node = new L(self->aliveActorHandle);
-                    node->next = (L*)self->next;
-                    self->next = node;
+                if (this->aliveActorList.item != 0) {
+                    L* node = new L(this->aliveActorList.item);
+                    node->next = (L*)this->aliveActorList.next;
+                    this->aliveActorList.next = (clib::BSSimpleList<unsigned int>*)node;
                 }
-                self->aliveActorHandle = h;
+                this->aliveActorList.item = h;
             }
         }
     }
@@ -2752,12 +2701,11 @@ void ProcessLists::TurnOffMovementinHigh() {
 // sub_140781b40: for each handle in a1[0x30..0x40), resolve the object, apply the threshold check, and release its refcount.
 void ProcessLists::MoveFollowersOnToPlayer() {
     SKD_FN(140781b40);
-    Struct_140781b40_owner* owner /* src: GUESS (low) */ = (Struct_140781b40_owner*)this;
     unsigned index;  // src: GUESS (high)
     Actor* resolved;  // src: GUESS (medium)
     Actor* refObj;    // src: GUESS (medium)
-    for (index = 0; index < owner->highActorCount; ++index) {
-        char* handleArray = (char*)owner->highActorHandles;  // src: GUESS (medium)
+    for (index = 0; index < this->highActorHandles.size; ++index) {
+        char* handleArray = (char*)this->highActorHandles.data;  // src: GUESS (medium)
         resolved = 0;
         ((bool (*)(void* handle /* src: GUESS (medium) */, void* out /* src: GUESS (medium) */))BSPointerHandleManagerInterface_GetSmartPointer_676c0)(handleArray + 4 * index, &resolved);
         refObj = resolved;
@@ -3424,12 +3372,11 @@ void ProcessLists::KillInterfaceTempEffects() {
 // sub_1407858c0: iterate handle array at this+0x30 (count at this+0x40), resolve, compare to global, release refs.
 void ProcessLists::StopAllActorsInDialog() {
     SKD_FN(1407858c0);
-    Struct_1407858c0_self* self /* src: GUESS (medium) */ = (Struct_1407858c0_self*)this;
     unsigned pending = 0;            // src: GUESS (low) bit 0 = a resolved ref is held
     int scratch = 0;                 // src: GUESS (low) out-slot passed to sub_14067f470
     unsigned index;                  // src: GUESS (high) loop counter
-    for (index = 0; index < self->highActorCount; ++index) {
-        unsigned* handles = (unsigned int*)self->highActorHandles;   // src: GUESS (medium) handle array
+    for (index = 0; index < this->highActorHandles.size; ++index) {
+        unsigned* handles = (unsigned int*)this->highActorHandles.data;   // src: GUESS (medium) handle array
         Actor* resolved = 0;                               // src: GUESS (medium) object from handle
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(handles + index, &resolved);
         Actor* target = resolved;                          // src: GUESS (medium) object to act on

@@ -29,6 +29,7 @@
 #include "types/TESFaction.h"
 #include "types/ProcessLists.h"
 #include "types/Actor.h"
+#include "second_base.h"
 
 namespace {
 // Struct_14094dde0_DAT_1420bb020: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -64,27 +65,6 @@ struct Struct_140950280_entry {
     void* modelNode;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140950280_entry) == 0x30, "Struct_140950280_entry layout");
-}
-
-namespace {
-// Struct_14094d980_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14094d980_self {
-    unsigned char _pad_0[0xAC];
-    float pickAngle;  // AC  src: GUESS (medium)
-    unsigned char _pad_B0[0x8];
-    float anchor;                        // B8  src: GUESS (low)
-    float turnAnchor;                        // BC  src: GUESS (medium)
-    float turnOffset;                        // C0  src: GUESS (medium)
-    char isLeftEngaged;                         // C4  src: GUESS (medium)
-    char isRightEngaged;                         // C5  src: GUESS (medium)
-    char isResetPending;                         // C6  src: GUESS (low)
-    unsigned char _pad_C7[0x1];
-    float startPickAngle;  // C8  src: GUESS (low)
-    unsigned char _pad_CC[0x22];
-    char isInputBlocked;  // EE  src: GUESS (low)
-    unsigned char _pad_EF[0x1];
-};
-static_assert(sizeof(Struct_14094d980_self) == 0xF0, "Struct_14094d980_self layout");
 }
 
 namespace {
@@ -501,40 +481,39 @@ void LockpickingMenu::Destruct() {
 // Two-state (2/3) per-frame update: state 2 blends and calls sub_14094fad0; state 3 clamps and calls sub_1409502f0.
 char LockpickingMenu::ProcessSixaxis(Struct_14094d980* a_event /* src: GUESS (low) */) {
     SKD_FN(14094d980);
-    LockpickingMenu* ctx /* src: GUESS (low) */ = this;  // src: GUESS (confidence: low) (read off the code: ctx -> LockpickingMenu)
-    Struct_14094d980_self* self = (Struct_14094d980_self*)ctx;  // src: GUESS (medium)
+    const WholeObject<LockpickingMenu, 0x30> self(this);  // called through the MenuEventHandler part at 30
     Struct_14094d980* event = a_event;  // src: GUESS (medium)
     int state = event->unk28;  // src: GUESS (high)
     if (state == 2) {
-        if (self->isInputBlocked) return 0;
-        if (self->isResetPending) {
-            self->isResetPending = 0;
+        if (self->turningLock) return 0;
+        if (self->skipNextSixaxisPick) {
+            self->skipNextSixaxisPick = 0;
             return 0;
         }
-        if (!self->isLeftEngaged && bRequireSixaxisLockpickingEngageLeft_Controls) return 0;
-        if (self->anchor == 0.0f)
-            *(int*)&self->anchor = *(int*)&event->tiltAngle;
-        float anchor = self->anchor;  // src: GUESS (medium)
+        if (!self->isSixaxisLeftEngaged && bRequireSixaxisLockpickingEngageLeft_Controls) return 0;
+        if (self->sixaxisPickAnchor == 0.0f)
+            *(int*)&self->sixaxisPickAnchor = *(int*)&event->tiltAngle;
+        float anchor = self->sixaxisPickAnchor;  // src: GUESS (medium)
         float delta = (event->tiltAngle - anchor) * *(float*)fPickMaxAngle;  // src: GUESS (medium)
         delta = delta * *(float*)kFloat_4;
-        delta = delta - (self->pickAngle - self->startPickAngle);
-        LockpickingMenu_RotateLockpick((char*)self - 0x30, delta);
+        delta = delta - (self->pickAngle - self->sixaxisStartPickAngle);
+        LockpickingMenu_RotateLockpick(self, delta);
         return 1;
     } else {
         if (state != 3) return 0;
         float minThreshold = *(float*)fLockTurnSixaxisMinThreshhold_Controls;  // src: GUESS (low)
         float slack = *(float*)fLockResetSixaxisWiggleRoom_Controls;  // src: GUESS (low)
-        if (!self->isRightEngaged) return 0;
-        float startX = self->turnAnchor;  // src: GUESS (medium)
+        if (!self->isSixaxisRightEngaged) return 0;
+        float startX = self->sixaxisLockAnchor;  // src: GUESS (medium)
         float velocity;  // src: GUESS (low)
         if (startX == 0.0f) {
             float startPos = event->tiltAngle;  // src: GUESS (low)
             velocity = 0.0f;
-            self->turnAnchor = startPos;
+            self->sixaxisLockAnchor = startPos;
             startX = startPos;
-            *(int*)&self->turnOffset = 0;
+            *(int*)&self->sixaxisLockOffset = 0;
         } else {
-            velocity = self->turnOffset;
+            velocity = self->sixaxisLockOffset;
         }
         float offset = event->tiltAngle - startX;  // src: GUESS (low)
         if (velocity * offset >= 0.0f) {
@@ -543,9 +522,9 @@ char LockpickingMenu::ProcessSixaxis(Struct_14094d980* a_event /* src: GUESS (lo
             unsigned absBits = *(unsigned*)&offsetCopy & 0x7FFFFFFFu;  // src: GUESS (low)
             float absOffset = *(float*)&absBits;  // src: GUESS (low)
             if (absOffset > minThreshold && absOffset > (absVelocity - slack)) {
-                LockpickingMenu_RotateLockInputHelper((char*)self - 0x30, (absOffset - minThreshold) / (*(float*)kFloat_0p25 - minThreshold));
+                LockpickingMenu_RotateLockInputHelper(self, (absOffset - minThreshold) / (*(float*)kFloat_0p25 - minThreshold));
                 if (absOffset > absVelocity)
-                    self->turnOffset = offset;
+                    self->sixaxisLockOffset = offset;
             }
         }
         return 1;
@@ -964,9 +943,9 @@ void LockpickingMenu::DamageLockpick() {
         Rumble_ModifyContinuous(LockpickingMenu_uiPickDamageRumbleID_S, 0.0f);
         Rumble_ModifyContinuous(LockpickingMenu_uiRotateLockRumbleID_S, 0.0f);
         *(uint32_t*)&this->pickAngle = 0;
-        *(uint64_t*)&this->unkE8 = 0;
-        *(uint16_t*)&this->unkEC.state = 0;
-        *(uint32_t*)&this->unkF8 = 0;
+        *(uint64_t*)&this->sixaxisPickAnchor = 0;  // and sixaxisLockAnchor
+        *(uint16_t*)&this->isSixaxisLeftEngaged = 0;  // and isSixaxisRightEngaged
+        *(uint32_t*)&this->sixaxisStartPickAngle = 0;
         if (LockpickingMenu_pLockTarget_S) {
             PlayerCharacter* player = g_pPlayer;  // src: GUESS (high)
             ((void (*)(void*, int, float, void*, int))(*(const PlayerCharacter_vtbl**)player)->UseSkill)(player, 0xe, fSkillUsageLockPickBroken, LockpickingMenu_pLockTarget_S, 4);

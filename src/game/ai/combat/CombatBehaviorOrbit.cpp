@@ -170,15 +170,6 @@ static_assert(sizeof(Struct_1408aecd0_node) == 0x8, "Struct_1408aecd0_node layou
 }
 extern "C" char DAT_1419608c0[];
 struct BGSSaveGameBuffer;
-namespace {
-// Struct_1408aa8a0_self: a record only this function uses, as far as it is known; src: SHAPE (used as CombatBehaviorOrbit by the code it comes from or goes to, field names from there)
-struct Struct_1408aa8a0_self {
-    void* path;                        // 00
-    float orbitTimer;                        // 08  src: GUESS (low)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1408aa8a0_self) == 0x10, "Struct_1408aa8a0_self layout");
-}
 struct VObj;
 extern "C" void AITimer_SaveGame(void* self, BGSSaveGameBuffer* stream);  // 140736e90
 extern "C" void CombatObject_Save(BGSSaveGameBuffer* stream, void* obj);  // 140854fa0
@@ -334,9 +325,8 @@ CombatBehaviorTreeNodeObject* CombatBehaviorOrbit::Create() {
 // sub_1408aa8a0: calls sub_140854fa0(stream, *self), then tail-calls sub_140736e90(self+8, stream).
 void CombatBehaviorOrbit::SaveGame(BGSSaveGameBuffer* stream /* src: GUESS (medium) */) {
     SKD_FN(1408aa8a0);
-    Struct_1408aa8a0_self* self = (Struct_1408aa8a0_self*)this;
-    CombatObject_Save(stream, self->path);
-    AITimer_SaveGame(&self->orbitTimer, stream);
+    CombatObject_Save(stream, (void*)this->path);
+    AITimer_SaveGame(&this->orbitTimer, stream);
 }
 
 // sub_1408aa8e0  name: CombatBehaviorOrbit::LoadGame  // src: FO4_PDB (order: between 1408a92a0 and 1408acd10; bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 83, here 92)

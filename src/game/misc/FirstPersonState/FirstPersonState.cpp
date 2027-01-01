@@ -29,14 +29,7 @@
 #include "types/Actor.h"
 #include "array_element.h"
 #include "singletons.h"
-
-namespace {
-// Struct_1408f54b0_self: the fields this code uses; src: SHAPE (3 accesses, class not known)
-struct Struct_1408f54b0_self {
-    char* camera;                        // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];          // 08
-};
-}
+#include "second_base.h"
 
 namespace {
 // Struct_1408f46d0_handleValid_obj: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -45,15 +38,6 @@ struct Struct_1408f46d0_handleValid_obj {
     unsigned int unk08;  // 08
 };
 static_assert(sizeof(Struct_1408f46d0_handleValid_obj) == 0xC, "Struct_1408f46d0_handleValid_obj layout");
-}
-
-namespace {
-// Struct_1408f46d0_this: the part of an object this function uses; src: SHAPE (a view, used as FirstPersonState by the code it comes from or goes to, field names from there)
-struct Struct_1408f46d0_this {
-    unsigned char _pad_0[0x20];
-    unsigned char __vftable_PlayerInputHandler_[0x8];  // 20  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1408f46d0_this) == 0x28, "Struct_1408f46d0_this layout");
 }
 
 namespace {
@@ -255,7 +239,7 @@ unsigned int FirstPersonState::Begin(unsigned char unused /* src: GUESS (low) */
     // Opens the player state via the global PlayerCharacter (SetOpenState).
     PlayerCharacter_Show1stPerson((PlayerCharacter*)g_pPlayer, 1);
     // 0x20 is the PlayerInputHandler subobject inside FirstPersonState.
-    char* inputHandler /* src: GUESS (low) */ = this ? (char*)((Struct_1408f46d0_this*)this)->__vftable_PlayerInputHandler_ : 0;
+    char* inputHandler /* src: GUESS (low) */ = this ? (char*)&this->__vftable_PlayerInputHandler_ : 0;
     PlayerControls_RegisterHandler(PlayerControls_pInstance, inputHandler, 0);
     this->cameraPitchOverride = false;
     PlayerCharacter* globalState /* src: GUESS (medium) */ = (PlayerCharacter*)g_pPlayer;
@@ -573,8 +557,7 @@ void FirstPersonState::GetTranslation(void* out__p /* src: GUESS (medium) */) {
 // sub_1408f5430: gated double vtable-pointer identity check against two global-object slots
 bool FirstPersonState::CanProcess(InputEvent* event /* src: GUESS (medium) */) {
     SKD_FN(1408f5430);
-    PlayerInputHandler* self /* src: GUESS (medium) */ = (PlayerInputHandler*)this;
-    (void)((void*)self);
+    (void)this;
     bool matched = false;  // src: GUESS (medium)
     // Gate: only proceed when the global check passes.
     if (PlayerControls_IsPOVSwitchAllowed(PlayerControls_pInstance)) {
@@ -597,7 +580,7 @@ bool FirstPersonState::CanProcess(InputEvent* event /* src: GUESS (medium) */) {
 // sub_1408f8f40 is PlayerCamera::ForceThirdPerson (known name, comment use only).
 void* FirstPersonState::ProcessButton(float* input /* src: GUESS (low) */) {
     SKD_FN(1408f54b0);
-    FirstPersonState* self /* src: GUESS (low) */ = this;
+    const WholeObject<FirstPersonState, 0x20> self(this);  // called through the PlayerInputHandler part at 20
     void** handle;  // src: GUESS (low)
     UserEvents* cameraSingleton;  // src: GUESS (medium)
     UserEvents* singletonB;  // src: GUESS (low)
@@ -606,7 +589,7 @@ void* FirstPersonState::ProcessButton(float* input /* src: GUESS (low) */) {
         cameraSingleton = g_pUserEvents;
         handle = (void**)((InputEvent*)input)->QUserEvent();
         if (*handle == (void*)cameraSingleton->zoomOut.data) {
-            PlayerCamera_ForceThirdPerson(((Struct_1408f54b0_self*)self)[-1].camera);  // retail: mov rcx,[rsi-0x10] (the pointer stored there)
+            PlayerCamera_ForceThirdPerson((char*)self->camera);  // retail: mov rcx,[rsi-0x10] (the pointer stored there)
             return handle;  // src: GUESS (low)
         }
     }
@@ -617,27 +600,27 @@ void* FirstPersonState::ProcessButton(float* input /* src: GUESS (low) */) {
         rate = ((ButtonEvent*)input)->value;
         // self[0x6c] is the latch byte (FirstPersonState::unk6C region)
         if (rate == 0.0f || ((ButtonEvent*)input)->heldDownSecs != 0.0f) {
-            if (!*(char*)&self->currPitchOffsetMult)
+            if (!self->unk8C)
                 goto LABEL_16;
         } else {
-            *(char*)&self->currPitchOffsetMult = 1;
+            self->unk8C = 1;
             rate = ((ButtonEvent*)input)->value;
         }
         if (rate == 0.0f) {
             if (fTogglePOVDelay_Controls <= ((ButtonEvent*)input)->heldDownSecs) {
-                sub_1408f8ed0(((Struct_1408f54b0_self*)self)[-1].camera);
+                sub_1408f8ed0((char*)self->camera);
                 goto LABEL_16;
             }
             goto LABEL_16;
         }
         if (f1st3rdSwitchDelay_Camera <= ((ButtonEvent*)input)->heldDownSecs)
-            PlayerCamera_ForceThirdPerson(((Struct_1408f54b0_self*)self)[-1].camera);  // retail: mov rcx,[rsi-0x10] (the pointer stored there)
+            PlayerCamera_ForceThirdPerson((char*)self->camera);  // retail: mov rcx,[rsi-0x10] (the pointer stored there)
         goto LABEL_16;
     }
     return handle;  // src: GUESS (low)
 LABEL_16:
     if (((ButtonEvent*)input)->value == 0.0f && ((ButtonEvent*)input)->heldDownSecs >= 0.0f)
-        *(char*)&self->currPitchOffsetMult = 0;
+        self->unk8C = 0;
     return handle;  // src: GUESS (low)
 }
 

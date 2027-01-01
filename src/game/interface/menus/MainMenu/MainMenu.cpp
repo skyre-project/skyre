@@ -1407,7 +1407,6 @@ void MainMenu::DoLoadDLCPlugins() {
 // sub_1409585b0: query a2 via sub_14159b3f0/3e0/4f0/500 and conditionally call sub_1409625f0 / sub_14116ec00 / sub_140625850.
 BSEventNotifyControl MainMenu::ProcessEvent_1409585b0(void* query__p) {
     SKD_FN(1409585b0);
-    BSTEventSink* menuCtx /* src: GUESS (low) */ = (BSTEventSink*)this;
     Opaque_1409585b0_query* query /* src: GUESS (medium) */ = (Opaque_1409585b0_query*)query__p;
     Opaque_1409585b0_subject* subject = (Opaque_1409585b0_subject*)sub_14159b4e0(query);  // src: GUESS (low)
     if (BSSaveDataEvent_GetKind(subject) != 3) {

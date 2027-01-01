@@ -22,12 +22,12 @@ struct NiSkinPartition__Partition {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;                 // 08
-    unsigned long long unk10;                 // 10
-    unsigned long long unk18;                 // 18
-    unsigned long long unk20;                 // 20
-    unsigned long long unk28;                 // 28
-    unsigned long long unk30;                 // 30
+    unsigned long long bones;                 // 08  // src: GUESS (confidence: low) (the name its methods used for it)
+    unsigned long long vertexWeights;         // 10  // src: GUESS (confidence: low) (the name its methods used for it)
+    unsigned long long vertexMap;             // 18  // src: GUESS (confidence: low) (the name its methods used for it)
+    unsigned long long boneIndices;           // 20  // src: GUESS (confidence: low) (the name its methods used for it)
+    unsigned long long triangles;             // 28  // src: GUESS (confidence: low) (the name its methods used for it)
+    unsigned long long stripLengths;          // 30  // src: GUESS (confidence: low) (the name its methods used for it)
     unsigned int counts;                      // 38  src: GUESS (medium)
     unsigned char unk3C[0x8];                 // 3C
     unsigned char _pad_44[0x4];

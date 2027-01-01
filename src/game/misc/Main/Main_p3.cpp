@@ -2848,9 +2848,7 @@ long long Main::UpdateComplexCount() {
 // What each operation stands for (probably load / save / delete of the settings) is a GUESS (confidence: low).
 int Main::ProcessEvent_14065cdf0(void* a2__p) {
     SKD_FN(14065cdf0);
-    void* eventOwner = this;
     Opaque_14065cdf0_a2* eventPayload = (Opaque_14065cdf0_a2*)a2__p;
-    (void)eventOwner;
     if (sub_140cfac70(eventPayload) == 2) {
         unsigned short operation = sub_140cfac60(eventPayload);
         if (operation == 1) {

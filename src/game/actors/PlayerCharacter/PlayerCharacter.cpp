@@ -116,6 +116,7 @@ struct TESObjectREFR;
 #include "types/BGSSaveLoadGame.h"
 #include "types/hkpEntity.h"
 #include "static_fixed_name.h"
+#include "second_base.h"
 
 namespace {
 // Struct_RefGuard_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -214,15 +215,6 @@ namespace {
 struct Struct_140754de0_false {
     unsigned char _pad_0[0xF4];
     unsigned char flags;  // F4  src: GUESS (low) (field of NiAVObject)
-};
-}
-
-namespace {
-// Struct_14075ea90_self: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14075ea90_self {
-    unsigned char _pad_0[0x4];
-    unsigned int weaponState;                 // 04  src: GUESS (low)
-    unsigned char _pad_8[0x1F8];        // 08
 };
 }
 
@@ -338,15 +330,6 @@ struct Struct_140742410_this {
     unsigned char playerActionObjects[0x4];  // 7DC  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140742410_this) == 0x7E0, "Struct_140742410_this layout");
-}
-
-namespace {
-// Struct_1407482b0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407482b0_this {
-    unsigned char _pad_0[0x484];
-    unsigned char lastGoodPosition[0x4];  // 484  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407482b0_this) == 0x488, "Struct_1407482b0_this layout");
 }
 
 namespace {
@@ -2538,8 +2521,8 @@ void PlayerCharacter::ReturnToLastKnownGoodPosition(bool defer) {
         }
 
         unsigned int unk = (BSUntypedPointerHandle_16_10_hNull);
-        float posX = (*(clib::NiPoint3*)((Struct_1407482b0_this*)this)->lastGoodPosition).y;
-        float posY = (*(clib::NiPoint3*)((Struct_1407482b0_this*)this)->lastGoodPosition).z;
+        float posX = this->lastKnownGoodPosition.x;
+        float posY = this->lastKnownGoodPosition.y;
         float posZ = (*(clib::NiPoint3*)&this->lastKnownGoodPosition.z).x;
         float rotX = this->data.angle.x;
         float rotY = this->data.angle.y;
@@ -2601,7 +2584,7 @@ void PlayerCharacter::ReturnToLastKnownGoodPosition(bool defer) {
             }
             int cellX = (int)ix >> 12;
 
-            float y = (*(clib::NiPoint3*)((Struct_1407482b0_this*)this)->lastGoodPosition).z;
+            float y = this->lastKnownGoodPosition.y;
             float iy = (float)(int)y;
             if (y - iy < 0.0f) {
                 iy -= 1.0f;
@@ -2842,10 +2825,10 @@ void PlayerCharacter::Resurrect(bool resetInventory, bool attach3D) {
 // sub_14074a500: if global flag set return 1; else return (sub_1406756b0(self-0xa0) != 0)
 char PlayerCharacter::IsInvulnerable_14074a500() {
     SKD_FN(14074a500);
+    const WholeObject<PlayerCharacter, 0xA0> self(this);  // called through the MagicTarget part at A0
     if (g_SetGlobal_4a4c0_flag)
         return 1;
-    // -0xa0 is a byte offset from PlayerCharacter to its Actor base subobject
-    unsigned char isGhost = Actor_IsGhost((char*)this - 0xa0);  // src: GUESS (high)
+    unsigned char isGhost = Actor_IsGhost((char*)self);  // src: GUESS (high)
     if (isGhost)
         return 1;
     return isGhost;  // src: GUESS (low)
@@ -4486,14 +4469,14 @@ void* PlayerCharacter::CreateMovementController_14075e410() {
 // sub_14075e4a0: set 4-bit field at +8 (bits 14..17) from a2; for a2 in {0,3,7} call sub_140756950(self-0xC0, 0.0f); return 1
 char PlayerCharacter::DoSetSitSleepState(unsigned int sitSleepState /* src: GUESS (high) */) {
     SKD_FN(14075e4a0);
-    ActorState* self /* src: GUESS (high) */ = (ActorState*)(void*)this;
+    const WholeObject<PlayerCharacter, 0xC0> self(this);  // called through the ActorState part at C0
     self->actorState1.lifeState &= 0xFFFC3FFFu;
     self->actorState1.lifeState |= (sitSleepState & 0xFu) << 0xE;
     if (sitSleepState <= 7) {
         // Bitmask of states {0, 3, 7} that trigger the follow-up call.
         long sitSleepMask = 0x89;  // src: GUESS (medium)
         if (_bittest(&sitSleepMask, sitSleepState))
-            PlayerCharacter_ShowStealthMeter((Actor*)((char*)self - 0xC0), 0.0f);
+            PlayerCharacter_ShowStealthMeter((Actor*)self, 0.0f);
     }
     return 1;
 }
@@ -4523,29 +4506,29 @@ void PlayerCharacter::ClearQueuedBipedObjects() {
 // sub_14075ea90: conditional init/flush of object at a1 (tests *a2 flags), sets a1+0x924 |= 2, returns 0.
 long long PlayerCharacter::ProcessEvent(int* flagsPtr /* src: GUESS (medium) */) {
     SKD_FN(14075ea90);
-    char* self /* src: GUESS (medium) */ = (char*)this;
+    const WholeObject<PlayerCharacter, 0x2C8> self(this);  // called through the BSTEventSink<UserEventEnabledEvent> part at 2C8
     int flags = *flagsPtr;  // src: GUESS (medium)
     if ((signed char)flags >= 0) {
-        // Sneak-off control action is sent only when the sub-object test passes
-        if (ActorState_DoGetMoveModeBits(self - 0x208, (char*)0x200))
+        // Sneak-off control action is sent only when the actor state says so
+        if (ActorState_DoGetMoveModeBits((char*)&static_cast<ActorState&>(*self), (char*)0x200))
             PlayerControls_DoAction(((long long)PlayerControls_pInstance), 0x3b, 2);
-        // Actor::SetSneaking(false) on the sub-object at self-0x2c8
-        Actor_SetSneaking((Actor*)(self - 0x2c8), 0);
-        Actor_ResetAIProcessFlags((Actor*)(self - 0x2c8));
+        Actor_SetSneaking((Actor*)self, 0);
+        Actor_ResetAIProcessFlags((Actor*)self);
         flags = *flagsPtr;
     }
-    if (!(flags & 0x40) && (*(unsigned*)&((Struct_14075ea90_self*)self)[-1].weaponState & 0xe0) >= 0x60)
+    if (!(flags & 0x40) && (self->actorState2.weaponState & 0xe0) >= 0x60)
         PlayerControls_DoAction(((long long)PlayerControls_pInstance), 0x44, 1);
-    *((char*)&this->lastRiddenMount) |= 2;
+    *(char*)&self->playerFlags.goToJailQueued |= 2;
     return 0;
 }
 
 // sub_14075ecd0  name: PlayerCharacter::ProcessEvent  // src: FO4_PDB (order: between 14075e410 and 140760b50; same size, bytes alike, no other candidate close, callees or strings agree; FO4 size 58, here 58)
 long long PlayerCharacter::ProcessEvent(char* src /* src: GUESS (low) */) {
     SKD_FN(14075ecd0);
+    const WholeObject<PlayerCharacter, 0x2C0> self(this);  // called through the BSTEventSink<MenuModeChangeEvent> part at 2C0
     if (((Struct_14075ecd0_a1*)src)->enteringMenuMode) {
         iDeferredHitEffectCount = 0;
-        Actor_ClearCachedActorValues((char*)this - 0x2c0, 0);
+        Actor_ClearCachedActorValues((char*)self, 0);
     } else {
         iDeferredHitEffectCount = -1;
     }
@@ -4935,24 +4918,24 @@ void PlayerCharacter::UpdateActor3DPosition_140760b50() {
 // sub_140760e00: conditionally sets a byte flag in the global object, clears float field +0x968, then tail-calls sub_1406d9a20.
 long long PlayerCharacter::SetWeaponMagicDrawn(unsigned char flag /* src: GUESS (medium) */) {
     SKD_FN(140760e00);
-    char* self /* src: GUESS (medium) */ = (char*)this;
+    const WholeObject<PlayerCharacter, 0xC0> self(this);  // called through the ActorState part at C0
     PlayerCamera* camera = ((PlayerCamera*)PlayerCamera_pInstance);  // src: GUESS (medium)
     unsigned targetHandle;  // src: GUESS (medium)
     // Sheathed flag is only updated when the player is the camera target or the check below passes.
-    if (*Actor_GetActorHandle(self - 0xC0, &targetHandle) == camera->cameraTarget || Actor_IsOnHorse((Actor*)(self - 0xC0)))
+    if (*Actor_GetActorHandle((char*)self, &targetHandle) == camera->cameraTarget || Actor_IsOnHorse((Actor*)self))
         *(unsigned char*)&((PlayerCamera*)PlayerCamera_pInstance)->isWeapSheathed = flag ^ 1;
-    this->crimeCounts[4] = 0xFF7FFFFF;
-    return Actor_SetWeaponMagicDrawn(self, flag);
+    *(uint32_t*)&self->drawSheatheSafetyTimer = 0xFF7FFFFF;
+    return Actor_SetWeaponMagicDrawn((char*)this, flag);
 }
 
 // sub_140760e90  name: PlayerCharacter::ConstructAnimationGraph  // src: COMMONLIB (vtable slot 0x5: bool ConstructAnimationGraph(BSTSmartPointer<BShkbAnimationGraph>& a_out) override)
 bool PlayerCharacter::ConstructAnimationGraph(void** outGraph /* src: GUESS (high) */) {
     SKD_FN(140760e90);
-    IAnimationGraphManagerHolder* self /* src: GUESS (medium) */ = (IAnimationGraphManagerHolder*)(void*)this;
+    const WholeObject<PlayerCharacter, 0x38> self(this);  // called through the IAnimationGraphManagerHolder part at 38
     BShkbAnimationGraph* resolved = (BShkbAnimationGraph*)MemoryManager::Instance().Allocate(0x250, 0x10, true);  // src: GUESS (medium)
     if (resolved)
         // Likely BSIRagdollDriver construction on the object at self - 0x38.
-        resolved = (BShkbAnimationGraph*)BShkbAnimationGraph_ctor(resolved, (char*)self - 0x38, 0);
+        resolved = (BShkbAnimationGraph*)BShkbAnimationGraph_ctor(resolved, self, 0);
     void* prev = *outGraph;  // src: GUESS (medium)
     if (resolved != prev) {
         // Take a reference on the new object before dropping the old one.

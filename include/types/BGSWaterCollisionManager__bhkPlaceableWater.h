@@ -59,6 +59,9 @@ struct BGSWaterCollisionManager__bhkPlaceableWater {
     int64_t unk28;                            // 48  std::int64_t
     void* unk30;                              // 50
     void* unk38;                              // 58
+    void* rigidBody;                          // 60  // src: GUESS (confidence: medium) (the surface height is read from its transform)
+    uint32_t unk68;                           // 68  std::uint32_t
+    uint32_t pad6C;                           // 6C  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
     __declspec(noinline) BGSWaterCollisionManager__bhkPlaceableWater* Destruct_1402f9440(unsigned flags /* src: GUESS (medium) */) noexcept; // sub_1402f9440
@@ -69,7 +72,7 @@ struct BGSWaterCollisionManager__bhkPlaceableWater {
     SKD_METHOD BGSWaterCollisionManager__bhkPlaceableWater* sub_1402f8c0c(unsigned int deleteFlags /* src: GUESS (high) */); // sub_1402f8c0c
 };
 
-static_assert(sizeof(BGSWaterCollisionManager__bhkPlaceableWater) == 0x60, "BGSWaterCollisionManager__bhkPlaceableWater layout");
+static_assert(sizeof(BGSWaterCollisionManager__bhkPlaceableWater) == 0x70, "BGSWaterCollisionManager__bhkPlaceableWater layout");
 static_assert(offsetof(BGSWaterCollisionManager__bhkPlaceableWater, unk08) == 0x08, "BGSWaterCollisionManager__bhkPlaceableWater layout");
 static_assert(offsetof(BGSWaterCollisionManager__bhkPlaceableWater, __vftable_BGSWaterCollisionManager__BGSWaterUpdateI_) == 0x20, "BGSWaterCollisionManager__bhkPlaceableWater layout");
 static_assert(offsetof(BGSWaterCollisionManager__bhkPlaceableWater, unk08_28) == 0x28, "BGSWaterCollisionManager__bhkPlaceableWater layout");

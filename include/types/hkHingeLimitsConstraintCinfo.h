@@ -35,11 +35,11 @@ struct hkHingeLimitsConstraintCinfo : public hkConstraintCinfo {
 
     // flat union member was: const hkHingeLimitsConstraintCinfo_vtbl* vtbl; // classhdr: vtable access
 
-    char* unk08;                              // 08
+    char* constraintData;                     // 08  // src: GUESS (confidence: low) (the name its methods used for it)
 
     // ---- class methods ----
     SKD_METHOD __int64 CreateData_1410b79a0();          // sub_1410b79a0
 };
 
 static_assert(sizeof(hkHingeLimitsConstraintCinfo) == 0x10, "hkHingeLimitsConstraintCinfo layout");
-static_assert(offsetof(hkHingeLimitsConstraintCinfo, unk08) == 0x08, "hkHingeLimitsConstraintCinfo layout");
+static_assert(offsetof(hkHingeLimitsConstraintCinfo, constraintData) == 0x08, "hkHingeLimitsConstraintCinfo layout");

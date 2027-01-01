@@ -14,6 +14,7 @@
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
+#include "second_base.h"
 
 namespace {
 // Struct_14025f830_old: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -403,9 +404,9 @@ bool BGSDebris::Load(TESFile* mod /* src: GUESS (high) */) {
 // sub_14025f830: walk node list at a1+8, lazily create resource at a2+8, call sub_140fc98c0 per entry.
 void** BGSDebris::QueueModelsImpl(Struct_14025f830* holder /* src: GUESS (medium) */) {
     SKD_FN(14025f830);
-    BGSDebris* list /* src: GUESS (medium) */ = this;
+    const WholeObject<BGSDebris, 0x20> self(this);  // called through the BGSPreloadable part at 20
     void** ret = (void**)_AddressOfReturnAddress();  // src: GUESS (low)
-    Struct_14025f830_node* node = (Struct_14025f830_node*)&list->sourceFiles;  // src: GUESS (medium)
+    Struct_14025f830_node* node = (Struct_14025f830_node*)&self->data;  // src: GUESS (medium)
     if (node) {
         do {
             Struct_14025f830_entry* entry = (Struct_14025f830_entry*)node->debrisData;  // src: GUESS (medium)

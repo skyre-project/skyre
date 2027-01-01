@@ -290,7 +290,6 @@ __int64 TrainingMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium) */) {
 BSEventNotifyControl TrainingMenu::ProcessEvent(const MenuOpenCloseEvent* a_event_ /* src: GUESS (high) */, BSTEventSourceT<MenuOpenCloseEvent>* a_eventSource) {
     SKD_FN(140985840);
     MenuOpenCloseEvent* a_event = (MenuOpenCloseEvent*)a_event_;  // EVID1 w10: the typed parameter, read as before
-    BSTEventSink* self /* src: GUESS (high) */ = (BSTEventSink*)(&static_cast<BSTEventSinkT<MenuOpenCloseEvent>&>(*this));
     InterfaceStrings* uiState = g_pInterfaceStrings;  // src: GUESS (low) global state block, only its offsets are known
     // Forward only the event that matches the stored key at +0x98 and has a zero flag at +8.
     if ((long long)a_event->menuName.data == (long long)uiState->dialogueMenu.data && !a_event->opening) {

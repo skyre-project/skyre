@@ -26,6 +26,7 @@
 #include "types/PlayerCharacter.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "second_base.h"
 
 namespace {
 // Struct_140150e80_i_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -596,18 +597,6 @@ __forceinline bool Bit24(uint32_t v) {
 }
 }
 
-namespace {
-// Struct_140151aa0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140151aa0_self {
-    unsigned char _pad_0[0x18];
-    void* entries;  // 18  src: GUESS (medium)
-    unsigned char _pad_20[0x8];
-    unsigned int count;  // 28  src: GUESS (low)
-    unsigned char _pad_2C[0x4];
-};
-static_assert(sizeof(Struct_140151aa0_self) == 0x30, "Struct_140151aa0_self layout");
-}
-
 // sub_140150310  name: MagicItem::IsPermanent  // src: COMMONLIB (CommonLibSSE-po3)
 // sub_140150310 -- true when vcall 0x298 result is one of {1, 4, 10}
 // Slot 0x298 is past the end of MagicItem_vtbl in the header, so the vcall stays a raw cast.
@@ -916,8 +905,8 @@ L9:
 // The offsets 0x18/0x28 used below do not match the MagicItem header, so self stays a raw char*.
 bool MagicItem::HasKeyword_140151aa0(BGSKeyword* keyword /* src: GUESS (high) */) {
     SKD_FN(140151aa0);
-    Struct_140151aa0_self* self /* src: GUESS (high) */ = (Struct_140151aa0_self*)this;
-    bool found = BGSKeywordForm_HasKeyword_d89e0(self, keyword);  // BGSKeywordForm check first (src: GUESS (low))
+    const WholeObject<MagicItem, 0x40> self(this);  // called through the BGSKeywordForm part at 40
+    bool found = BGSKeywordForm_HasKeyword_d89e0(this, keyword);  // BGSKeywordForm check first (src: GUESS (low))
     if (found)
         return found;  // src: GUESS (low)
     FindFn f;  // src: GUESS (medium)
@@ -927,9 +916,9 @@ bool MagicItem::HasKeyword_140151aa0(BGSKeyword* keyword /* src: GUESS (high) */
     f.vt = (void**)vtbl_1417e32d8;
     f.keyword = (long long)keyword;
     unsigned hitIndex = 0xFFFFFFFFu;  // src: GUESS (medium)
-    u64 count = self->count;  // src: GUESS (medium)
+    u64 count = self->effects.size;  // src: GUESS (medium)
     if ((unsigned)count) {
-        long long* cur = (long long*)self->entries;  // src: GUESS (medium)
+        long long* cur = (long long*)self->effects.data;  // src: GUESS (medium)
         long long* end = cur + count;  // src: GUESS (medium)
         if (cur != end) {
             while (((unsigned int (*)(void*, long long))(*(const MagicItemTraversalFunctor_vtbl**)&f)->operator__)(&f, *cur) == 1) {  // class: RECORDED (receiver seen in the original game)

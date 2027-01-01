@@ -20,6 +20,7 @@
 #include "types/GMemoryHeap.h"
 #include "types/InterfaceStrings.h"
 #include "global_names.h"  // global names
+#include "second_base.h"
 
 namespace {
 // Struct_14096b4e0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -203,10 +204,8 @@ void RaceSexMenu::PostCreate() {
 // The two angles have no initdata label yet: addressed as DAT_143258578 + 8 / + 0xc.
 bool RaceSexMenu::ProcessMouseMove_14096b4e0(Struct_14096b4e0* mouseEvent /* src: GUESS (medium) */) {
     SKD_FN(14096b4e0);
-    // `this` is the MenuEventHandler sub-object at +0x30 (retail: RaceSexMenu's vtable for MenuEventHandler, slot 0x6); the object is `outer`
-    RaceSexMenu* outer = reinterpret_cast<RaceSexMenu*>(reinterpret_cast<char*>(this) - 0x30);
-    RaceSexMenu* self = this;
-    if ((outer->unk1A5)) {
+    const WholeObject<RaceSexMenu, 0x30> self(this);  // called through the MenuEventHandler part at 30
+    if (self->unk1A5) {
         float* yawAngle = (float*)(g_RaceSexMenu_float_19 + 8);  // 0x143258580 // src: GUESS (medium)
         float* pitchAngle = (float*)(g_RaceSexMenu_float_19 + 0xc);  // 0x143258584 // src: GUESS (medium)
         float playerLookPos[3];  // src: GUESS (medium)
@@ -217,7 +216,7 @@ bool RaceSexMenu::ProcessMouseMove_14096b4e0(Struct_14096b4e0* mouseEvent /* src
         float basis[9];  // src: GUESS (medium)
         float prodBuf[10];  // src: GUESS (low)
 
-        outer->unk1A2 = 1;
+        self->unk1A2 = 1;
         Actor_GetLookingAtLocation(g_pPlayer, playerLookPos);
         PlayerCharacter* player = g_pPlayer;  // src: GUESS (medium)
         Struct_14096b4e0_node* node = (Struct_14096b4e0_node*)(char*)player->Get3D2();  // src: GUESS (medium)

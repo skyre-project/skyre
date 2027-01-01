@@ -2205,7 +2205,7 @@ int TESFile::AddChunk(int chunkId /* src: GUESS (medium) */, void* chunkData /* 
     slf_v17_t1& headerSize = *reinterpret_cast<slf_v17_t1*>(slf_v17 + 0x4 + 0x4);
     static_assert(sizeof(slf_v17_t1) <= 0x2, "splitlocal_fix: headerSize overruns its retail slot");
     if (dataSize > 0xFFFF) {
-        Struct_1401ce180_v10* largeHeaderStream = (Struct_1401ce180_v10*)((Struct_1401ce180_a1*)this)->file;
+        Struct_1401ce180_v10* largeHeaderStream = (Struct_1401ce180_v10*)this->file;
         ((Struct_1401ce180_a1*)this)->saveChunkOffset += 0xa;
         headerId = 0x58585858;
         headerSize = 4;
@@ -2213,16 +2213,16 @@ int TESFile::AddChunk(int chunkId /* src: GUESS (medium) */, void* chunkData /* 
         unsigned largeHeaderWritten = (((StreamWriteFn)largeHeaderStream->writeFunction))(largeHeaderStream, &headerId, 6, &itemCount, 1);
         largeHeaderStream->position += largeHeaderWritten;
         if (largeHeaderWritten < 6) goto fail;
-        Struct_1401ce180_v10* largePayloadStream = (Struct_1401ce180_v10*)((Struct_1401ce180_a1*)this)->file;
-        ((Struct_1401ce180_a1*)this)->lastError = 0;
+        Struct_1401ce180_v10* largePayloadStream = (Struct_1401ce180_v10*)this->file;
+        this->lastError = 0;
         itemCount = 1;
         unsigned largePayloadWritten = (((StreamWriteFn)largePayloadStream->writeFunction))(largePayloadStream, &dataSize, 4, &itemCount, 1);
         largePayloadStream->position += largePayloadWritten;
         if (largePayloadWritten < 4) goto fail;
         truncatedSize = 0;
-        ((Struct_1401ce180_a1*)this)->lastError = 0;
+        this->lastError = 0;
     }
-    Struct_1401ce180_v10* headerStream = (Struct_1401ce180_v10*)((Struct_1401ce180_a1*)this)->file;
+    Struct_1401ce180_v10* headerStream = (Struct_1401ce180_v10*)this->file;
     headerSize = truncatedSize;
     headerId = chunkId;
     ((Struct_1401ce180_a1*)this)->saveChunkOffset += dataSize + 6;
@@ -2230,11 +2230,11 @@ int TESFile::AddChunk(int chunkId /* src: GUESS (medium) */, void* chunkData /* 
     unsigned headerWritten = (((StreamWriteFn)headerStream->writeFunction))(headerStream, &headerId, 6, &itemCount, 1);
     headerStream->position += headerWritten;
     if (headerWritten < 6) goto fail;
-    ((Struct_1401ce180_a1*)this)->lastError = 0;
+    this->lastError = 0;
     return TESFile_EasyWrite((TESFile*)((Struct_1401ce180_a1*)this), chunkData, dataSize);
 fail:
     ((void (*)())_errno)();
-    ((Struct_1401ce180_a1*)this)->lastError = 0xa;
+    this->lastError = 0xa;
     return 0xa;
 }
 

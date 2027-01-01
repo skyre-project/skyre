@@ -20,6 +20,7 @@
 #include "types/BGSDebris.h"
 #include "global_names.h"  // global names
 #include "types/Struct_140261290.h"
+#include "second_base.h"
 
 namespace {
 // Struct_140261490_lVar4b: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -65,15 +66,6 @@ struct Struct_140261140_blob {
     unsigned char _pad_74[0x4];
 };
 static_assert(sizeof(Struct_140261140_blob) == 0x78, "Struct_140261140_blob layout");
-}
-
-namespace {
-// Struct_140261490_p1: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140261490_p1 {
-    unsigned char _pad_0[0x30];
-    char* subObjectRef;  // 30  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140261490_p1) == 0x38, "Struct_140261490_p1 layout");
 }
 
 struct Opaque_140260f30_uVar1;
@@ -497,29 +489,28 @@ void* BGSExplosion::Clone3D(TESObjectREFR* referenceObject /* src: GUESS (low) *
 // DAT_1431df2d8 is set, register the same record against it at +0x40.
 void BGSExplosion::QueueModelsImpl(void* queuedCollection /* src: GUESS (low) */, unsigned int ioPriority /* src: GUESS (low) */, Opaque_140261490_p4* queuedFileRef /* src: GUESS (low) */) {
     SKD_FN(140261490);
-    Struct_140261490_p1* explosionView = (Struct_140261490_p1*)this;
-    int nameLength = BSFixedString_length((char*)explosionView - 0x38);
-    char* ownerObject = (char*)explosionView - 0x80;
+    const WholeObject<BGSExplosion, 0x80> self(this);  // called through the BGSPreloadable part at 80
+    int nameLength = BSFixedString_length(&self->model);
     unsigned int local[3];
     if (nameLength != 0) {
-        local[0] = TES_GetLODMult(ownerObject);
+        local[0] = TES_GetLODMult(self);
         local[1] = 3;
         local[2] = 0x1010001;
         void** collectionHandle = (void**)BSAutoQueuedResourceCollection_arrow_b3120(queuedCollection);
-        char* subObjectRef = (char*)explosionView - 0x40;
-        if (ownerObject == nullptr) {
+        char* subObjectRef = (char*)&static_cast<TESModel&>(*self);
+        if ((char*)self == nullptr) {
             subObjectRef = nullptr;
         }
         TESModelDB_TESQueuedHandles_AddRequest(*collectionHandle, subObjectRef, local);
     }
-    TESModel* subObjectRef = (TESModel*)explosionView->subObjectRef;
+    TESModel* subObjectRef = (TESModel*)self->data.impactDataSet;
     if (subObjectRef != nullptr) {
         Struct_140261490_obj* obj = (Struct_140261490_obj*)*(void***)&subObjectRef->numTextures;
         ((void (*)(void*, void*, unsigned int, void*))obj->queueModels)(&subObjectRef->numTextures, queuedCollection, ioPriority, queuedFileRef);
     }
     Struct_140261490_lVar4b* lVar4b = (Struct_140261490_lVar4b*)pWaterExplosion;
     if (lVar4b != nullptr) {
-        local[0] = TES_GetLODMult(ownerObject);
+        local[0] = TES_GetLODMult(self);
         local[1] = 3;
         local[2] = 0x1010001;
         void** collectionHandle = (void**)BSAutoQueuedResourceCollection_arrow_b3120(queuedCollection);

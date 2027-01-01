@@ -622,19 +622,19 @@ bool StoryEventArguments::BuildArgumentArray(void* out__p) {
         }
     }
     if (this->unk28 > 1) {
-        SkyrimScript_ReturnNone(&this->secondArgMemberId, this->unk18, this->unk20, out->data + 2);
+        SkyrimScript_ReturnNone(&this->secondArgMemberId, this->unk18, this->eventInfo, out->data + 2);
     }
     if (this->unk28 > 2) {
-        SkyrimScript_ReturnNone(((Struct_1409d2ac0_this*)this)->unk0D, this->unk18, this->unk20, out->data + 4);
+        SkyrimScript_ReturnNone(((Struct_1409d2ac0_this*)this)->unk0D, this->unk18, this->eventInfo, out->data + 4);
     }
     if (this->unk28 > 3) {
-        SkyrimScript_ReturnNone(((Struct_1409d2ac0_this*)this)->unk0E, this->unk18, this->unk20, out->data + 6);
+        SkyrimScript_ReturnNone(((Struct_1409d2ac0_this*)this)->unk0E, this->unk18, this->eventInfo, out->data + 6);
     }
     if (this->unk28 > 4) {
-        SkyrimScript_ReturnNone(((Struct_1409d2ac0_this*)this)->unk0F, this->unk18, this->unk20, out->data + 8);
+        SkyrimScript_ReturnNone(((Struct_1409d2ac0_this*)this)->unk0F, this->unk18, this->eventInfo, out->data + 8);
     }
     if (this->unk28 > 5) {
-        SkyrimScript_ReturnNone(&this->thirdArgMemberId, this->unk18, this->unk20, out->data + 10);
+        SkyrimScript_ReturnNone(&this->thirdArgMemberId, this->unk18, this->eventInfo, out->data + 10);
     }
     return true;
 }
@@ -648,7 +648,7 @@ bool StoryEventArguments::sub_1409d2df0(void* out__p) {
     BSTArray_T_SetSize(out, this->argumentCount);
     Opaque_1409d2df0_dstData* dstData = (Opaque_1409d2df0_dstData*)out->data;
     void* ctx = *(void**)&this->unk28;  // src: GUESS (low)
-    Opaque_1409d2df0_first* first = (Opaque_1409d2df0_first*)BGSStoryEvent_QKeyword((char*)this->unk20, (char*)(uintptr_t)this->firstArgMemberId);  // src: GUESS (low)
+    Opaque_1409d2df0_first* first = (Opaque_1409d2df0_first*)BGSStoryEvent_QKeyword((char*)this->eventInfo, (char*)(uintptr_t)this->firstArgMemberId);  // src: GUESS (low)
     {
         TempVar1 var((uint64_t)first, ctx);  // src: GUESS (low)
         BSScript_Variable_Assign((unsigned long long*)dstData, &var.type);
@@ -656,25 +656,25 @@ bool StoryEventArguments::sub_1409d2df0(void* out__p) {
     if (this->argumentCount > 1) {
         unsigned long long* data1 = out->data;
         void* ctx1 = *(void**)&this->unk28;  // src: GUESS (low)
-        Opaque_1409d2df0_second* second = (Opaque_1409d2df0_second*)BGSStoryEvent_QLocation((char*)this->unk20, (char*)(uintptr_t)this->secondArgMemberId);  // src: GUESS (low)
+        Opaque_1409d2df0_second* second = (Opaque_1409d2df0_second*)BGSStoryEvent_QLocation((char*)this->eventInfo, (char*)(uintptr_t)this->secondArgMemberId);  // src: GUESS (low)
         TempVar2 var((long long)second, ctx1);  // src: GUESS (low)
         BSScript_Variable_Assign(data1 + 2, &var.type);
     }
     if (this->argumentCount > 2) {
-        SkyrimScript_ConvertHandleToVariant(&this->thirdArgMemberId, (char*)this->unk20, (BSScript__Internal__VirtualMachine*)*(char**)&this->unk28, out->data + 4);
+        SkyrimScript_ConvertHandleToVariant(&this->thirdArgMemberId, (char*)this->eventInfo, (BSScript__Internal__VirtualMachine*)*(char**)&this->unk28, out->data + 4);
     }
     if (this->argumentCount > 3) {
-        SkyrimScript_ConvertHandleToVariant(&this->fourthArgMemberId, (char*)this->unk20, (BSScript__Internal__VirtualMachine*)*(char**)&this->unk28, out->data + 6);
+        SkyrimScript_ConvertHandleToVariant(&this->fourthArgMemberId, (char*)this->eventInfo, (BSScript__Internal__VirtualMachine*)*(char**)&this->unk28, out->data + 6);
     }
     if (this->argumentCount > 4) {
         unsigned long long* data2 = out->data;
-        unsigned int int0 = BGSStoryEvent_QValue((char*)this->unk20, (char*)(uintptr_t)*(unsigned int*)&this->unk18);  // src: GUESS (low)
+        unsigned int int0 = BGSStoryEvent_QValue((char*)this->eventInfo, (char*)(uintptr_t)*(unsigned int*)&this->unk18);  // src: GUESS (low)
         TempVarInt var(int0);  // src: GUESS (low)
         BSScript_Variable_Assign(data2 + 8, &var.type);
     }
     if (this->argumentCount > 5) {
         unsigned long long* data3 = out->data;
-        unsigned int int1 = BGSStoryEvent_QValue((char*)this->unk20, (char*)(uintptr_t)((Struct_1409d2df0_this*)this)->unk1C);  // src: GUESS (low)
+        unsigned int int1 = BGSStoryEvent_QValue((char*)this->eventInfo, (char*)(uintptr_t)((Struct_1409d2df0_this*)this)->unk1C);  // src: GUESS (low)
         TempVarInt var(int1);  // src: GUESS (low)
         BSScript_Variable_Assign(data3 + 10, &var.type);
     }
@@ -691,7 +691,7 @@ bool StoryEventArguments::sub_1409d2fd0(void* out__p) {
     BSTArray_T_SetSize((Arr*)out, this->unk28);
     {
         unsigned long long* dst = out->data;  // src: GUESS (medium)
-        void* ctx = this->unk20;  // src: GUESS (low)
+        void* ctx = this->eventInfo;  // src: GUESS (low)
         char* p = BGSStoryEvent_QLocation((char*)this->unk18, (char*)(uintptr_t)this->firstArgMemberId);  // src: GUESS (low)
         Variant_1409d2fd0 tmp(p, ctx);  // src: GUESS (low)
         // Variant_1409d2fd0::operator= into dst slot 0
@@ -699,7 +699,7 @@ bool StoryEventArguments::sub_1409d2fd0(void* out__p) {
     }
     if (this->unk28 > 1) {
         unsigned long long* dst = out->data;  // src: GUESS (medium)
-        long long ctx = (long long)this->unk20;  // src: GUESS (low)
+        long long ctx = (long long)this->eventInfo;  // src: GUESS (low)
         char* p = BGSStoryEvent_QForm((char*)this->unk18, (char*)(uintptr_t)this->secondArgMemberId);  // src: GUESS (low)
         Variant_1409d2fd0 tmp(p, ctx, 0);  // src: GUESS (low)
         // Variant_1409d2fd0::operator= into dst slot 1
@@ -707,16 +707,16 @@ bool StoryEventArguments::sub_1409d2fd0(void* out__p) {
     }
     if (this->unk28 > 2) {
         // SkyrimScript_GetStaticVariantCopy for slot 2
-        SkyrimScript_ReturnNone(&this->thirdArgMemberId, this->unk18, this->unk20, out->data + 4);
+        SkyrimScript_ReturnNone(&this->thirdArgMemberId, this->unk18, this->eventInfo, out->data + 4);
     }
     if (this->unk28 > 3) {
-        SkyrimScript_ReturnNone(((Struct_1409d2fd0_this*)this)->unk11, this->unk18, this->unk20, out->data + 6);
+        SkyrimScript_ReturnNone(((Struct_1409d2fd0_this*)this)->unk11, this->unk18, this->eventInfo, out->data + 6);
     }
     if (this->unk28 > 4) {
-        SkyrimScript_ReturnNone(((Struct_1409d2fd0_this*)this)->unk12, this->unk18, this->unk20, out->data + 8);
+        SkyrimScript_ReturnNone(((Struct_1409d2fd0_this*)this)->unk12, this->unk18, this->eventInfo, out->data + 8);
     }
     if (this->unk28 > 5) {
-        SkyrimScript_ReturnNone(((Struct_1409d2fd0_this*)this)->unk13, this->unk18, this->unk20, out->data + 10);
+        SkyrimScript_ReturnNone(((Struct_1409d2fd0_this*)this)->unk13, this->unk18, this->eventInfo, out->data + 10);
     }
     return true;
 }
@@ -731,34 +731,34 @@ bool StoryEventArguments::sub_1409d3160(void* arr__p) {
     {
         unsigned long long* dst = arr->data;  // src: GUESS (medium)
         void* ctx = *(void**)&this->unk28;  // src: GUESS (medium)
-        char* p = BGSStoryEvent_QLocation((char*)this->unk20, (char*)(uintptr_t)this->firstArgMemberId);  // src: GUESS (low)
+        char* p = BGSStoryEvent_QLocation((char*)this->eventInfo, (char*)(uintptr_t)this->firstArgMemberId);  // src: GUESS (low)
         Variant_1409d3160 tmp(p, ctx);  // src: GUESS (low)
         BSScript_Variable_Assign(dst, tmp.d);
     }
     if (this->argumentCount > 1) {
         unsigned long long* dst = arr->data;  // src: GUESS (medium)
         long long ctx = *(long long*)&this->unk28;  // src: GUESS (medium)
-        char* p = BGSStoryEvent_QForm((char*)this->unk20, (char*)(uintptr_t)this->secondArgMemberId);  // src: GUESS (low)
+        char* p = BGSStoryEvent_QForm((char*)this->eventInfo, (char*)(uintptr_t)this->secondArgMemberId);  // src: GUESS (low)
         Variant_1409d3160 tmp(p, ctx, 0);  // src: GUESS (low)
         BSScript_Variable_Assign(dst + 2, tmp.d);
     }
     if (this->argumentCount > 2) {
         unsigned long long* dst = arr->data;  // src: GUESS (medium)
-        unsigned int v = BGSStoryEvent_QValue((char*)this->unk20, (char*)(uintptr_t)this->thirdArgMemberId);  // src: GUESS (low)
+        unsigned int v = BGSStoryEvent_QValue((char*)this->eventInfo, (char*)(uintptr_t)this->thirdArgMemberId);  // src: GUESS (low)
         Variant_1409d3160 tmp(v);
         BSScript_Variable_Assign(dst + 4, tmp.d);
     }
     if (this->argumentCount > 3) {
         unsigned long long* dst = arr->data;  // src: GUESS (medium)
-        unsigned int v = BGSStoryEvent_QValue((char*)this->unk20, (char*)(uintptr_t)this->fourthArgMemberId);  // src: GUESS (low)
+        unsigned int v = BGSStoryEvent_QValue((char*)this->eventInfo, (char*)(uintptr_t)this->fourthArgMemberId);  // src: GUESS (low)
         Variant_1409d3160 tmp(v);
         BSScript_Variable_Assign(dst + 6, tmp.d);
     }
     if (this->argumentCount > 4) {
-        SkyrimScript_ReturnNone(&this->unk18, this->unk20, *(void**)&this->unk28, arr->data + 8);
+        SkyrimScript_ReturnNone(&this->unk18, this->eventInfo, *(void**)&this->unk28, arr->data + 8);
     }
     if (this->argumentCount > 5) {
-        SkyrimScript_ReturnNone(((Struct_1409d3160_this*)this)->unk19, this->unk20, *(void**)&this->unk28, arr->data + 10);
+        SkyrimScript_ReturnNone(((Struct_1409d3160_this*)this)->unk19, this->eventInfo, *(void**)&this->unk28, arr->data + 10);
     }
     return true;
 }
@@ -772,26 +772,26 @@ bool StoryEventArguments::PackScriptArguments(void* out__p) {
     BSTArray_T_SetSize((Arr*)out, this->unk28);
     {
         Opaque_1409d3340_dst* dst = (Opaque_1409d3340_dst*)out->data;  // src: GUESS (medium)
-        void* ctx = this->unk20;  // src: GUESS (low)
+        void* ctx = this->eventInfo;  // src: GUESS (low)
         char* str = BGSStoryEvent_QLocation((char*)this->unk18, (char*)(uintptr_t)this->firstArgMemberId);  // src: GUESS (low)
         Variant_1409d3340 tmp(str, ctx);
         BSScript_Variable_Assign((unsigned long long*)dst, tmp.d);
     }
     // argument count at +0x28 gates each extra argument slot
     if (this->unk28 > 1) {
-        SkyrimScript_ConvertHandleToVariant(&this->secondArgMemberId, (char*)this->unk18, (BSScript__Internal__VirtualMachine*)this->unk20, out->data + 2);
+        SkyrimScript_ConvertHandleToVariant(&this->secondArgMemberId, (char*)this->unk18, (BSScript__Internal__VirtualMachine*)this->eventInfo, out->data + 2);
     }
     if (this->unk28 > 2) {
-        SkyrimScript_ConvertHandleToVariant(&this->thirdArgMemberId, (char*)this->unk18, (BSScript__Internal__VirtualMachine*)this->unk20, out->data + 4);
+        SkyrimScript_ConvertHandleToVariant(&this->thirdArgMemberId, (char*)this->unk18, (BSScript__Internal__VirtualMachine*)this->eventInfo, out->data + 4);
     }
     if (this->unk28 > 3) {
-        SkyrimScript_ReturnNone(&this->fourthArgMemberId, this->unk18, this->unk20, out->data + 6);
+        SkyrimScript_ReturnNone(&this->fourthArgMemberId, this->unk18, this->eventInfo, out->data + 6);
     }
     if (this->unk28 > 4) {
-        SkyrimScript_ReturnNone(((Struct_1409d3340_this*)this)->unk15, this->unk18, this->unk20, out->data + 8);
+        SkyrimScript_ReturnNone(((Struct_1409d3340_this*)this)->unk15, this->unk18, this->eventInfo, out->data + 8);
     }
     if (this->unk28 > 5) {
-        SkyrimScript_ReturnNone(((Struct_1409d3340_this*)this)->unk16, this->unk18, this->unk20, out->data + 10);
+        SkyrimScript_ReturnNone(((Struct_1409d3340_this*)this)->unk16, this->unk18, this->eventInfo, out->data + 10);
     }
     return true;
 }
@@ -805,25 +805,25 @@ bool StoryEventArguments::sub_1409d34a0(void* out__p) {
     BSTArray_T_SetSize((Arr*)out, this->unk28);  // BSTArray<T>::SetSize(arg count)
     {
         Opaque_1409d34a0_dst* dst = (Opaque_1409d34a0_dst*)out->data;  // src: GUESS (medium) destination slot array
-        void* ctx = this->unk20;  // src: GUESS (medium) context for the Variant_1409d34a0
+        void* ctx = this->eventInfo;  // src: GUESS (medium) context for the Variant_1409d34a0
         char* packed = BGSStoryEvent_QLocation((char*)this->unk18, (char*)(uintptr_t)this->firstArgMemberId);  // src: GUESS (low) packed value
         Variant_1409d34a0 tmp(packed, ctx);  // src: GUESS (medium) temporary Variant_1409d34a0
         BSScript_Variable_Assign((unsigned long long*)dst, tmp.d);  // BSScript::Variant_1409d34a0::operator=
     }
     if (this->unk28 > 1) {
-        SkyrimScript_ConvertHandleToVariant(&this->secondArgMemberId, (char*)this->unk18, (BSScript__Internal__VirtualMachine*)this->unk20, out->data + 2);  // SkyrimScript_ConvertHandleToVariant
+        SkyrimScript_ConvertHandleToVariant(&this->secondArgMemberId, (char*)this->unk18, (BSScript__Internal__VirtualMachine*)this->eventInfo, out->data + 2);  // SkyrimScript_ConvertHandleToVariant
     }
     if (this->unk28 > 2) {
-        SkyrimScript_ReturnNone(&this->thirdArgMemberId, this->unk18, this->unk20, out->data + 4);  // SkyrimScript_GetStaticVariantCopy
+        SkyrimScript_ReturnNone(&this->thirdArgMemberId, this->unk18, this->eventInfo, out->data + 4);  // SkyrimScript_GetStaticVariantCopy
     }
     if (this->unk28 > 3) {
-        SkyrimScript_ReturnNone(((Struct_1409d2fd0_this*)this)->unk11, this->unk18, this->unk20, out->data + 6);  // SkyrimScript_GetStaticVariantCopy
+        SkyrimScript_ReturnNone(((Struct_1409d2fd0_this*)this)->unk11, this->unk18, this->eventInfo, out->data + 6);  // SkyrimScript_GetStaticVariantCopy
     }
     if (this->unk28 > 4) {
-        SkyrimScript_ReturnNone(((Struct_1409d2fd0_this*)this)->unk12, this->unk18, this->unk20, out->data + 8);  // SkyrimScript_GetStaticVariantCopy
+        SkyrimScript_ReturnNone(((Struct_1409d2fd0_this*)this)->unk12, this->unk18, this->eventInfo, out->data + 8);  // SkyrimScript_GetStaticVariantCopy
     }
     if (this->unk28 > 5) {
-        SkyrimScript_ReturnNone(((Struct_1409d2fd0_this*)this)->unk13, this->unk18, this->unk20, out->data + 10);  // SkyrimScript_GetStaticVariantCopy
+        SkyrimScript_ReturnNone(((Struct_1409d2fd0_this*)this)->unk13, this->unk18, this->eventInfo, out->data + 10);  // SkyrimScript_GetStaticVariantCopy
     }
     return true;
 }
@@ -836,21 +836,21 @@ bool StoryEventArguments::sub_1409d3600(void* dst__p) {
     // args layout: +0x8/+0xC float slots, +0x10..+0x13 bool slots, +0x18/+0x20 bases, +0x28 count
     AutoMemContext scope(MC_VM_SYSTEM);  // src: GUESS (medium) -- RAII tag set while packing args
     BSTArray_T_SetSize((Arr*)dst, this->unk28);
-    SkyrimScript_ConvertHandleToVariant(&this->firstArgMemberId, (char*)this->unk18, (BSScript__Internal__VirtualMachine*)this->unk20, dst->data);
+    SkyrimScript_ConvertHandleToVariant(&this->firstArgMemberId, (char*)this->unk18, (BSScript__Internal__VirtualMachine*)this->eventInfo, dst->data);
     if (this->unk28 > 1) {
-        SkyrimScript_ConvertHandleToVariant(&this->secondArgMemberId, (char*)this->unk18, (BSScript__Internal__VirtualMachine*)this->unk20, dst->data + 2);
+        SkyrimScript_ConvertHandleToVariant(&this->secondArgMemberId, (char*)this->unk18, (BSScript__Internal__VirtualMachine*)this->eventInfo, dst->data + 2);
     }
     if (this->unk28 > 2) {
-        SkyrimScript_ReturnNone(&this->thirdArgMemberId, this->unk18, this->unk20, dst->data + 4);
+        SkyrimScript_ReturnNone(&this->thirdArgMemberId, this->unk18, this->eventInfo, dst->data + 4);
     }
     if (this->unk28 > 3) {
-        SkyrimScript_ReturnNone(((Struct_1409d2fd0_this*)this)->unk11, this->unk18, this->unk20, dst->data + 6);
+        SkyrimScript_ReturnNone(((Struct_1409d2fd0_this*)this)->unk11, this->unk18, this->eventInfo, dst->data + 6);
     }
     if (this->unk28 > 4) {
-        SkyrimScript_ReturnNone(((Struct_1409d2fd0_this*)this)->unk12, this->unk18, this->unk20, dst->data + 8);
+        SkyrimScript_ReturnNone(((Struct_1409d2fd0_this*)this)->unk12, this->unk18, this->eventInfo, dst->data + 8);
     }
     if (this->unk28 > 5) {
-        SkyrimScript_ReturnNone(((Struct_1409d2fd0_this*)this)->unk13, this->unk18, this->unk20, dst->data + 10);
+        SkyrimScript_ReturnNone(((Struct_1409d2fd0_this*)this)->unk13, this->unk18, this->eventInfo, dst->data + 10);
     }
     return true;
 }
@@ -862,31 +862,31 @@ bool StoryEventArguments::sub_1409d3730(void* out__p) {
     Arr_1409d3730* out /* src: GUESS (medium) */ = (Arr_1409d3730*)out__p;
     AutoMemContext scope(MC_VM_SYSTEM);  // src: GUESS (medium)
     BSTArray_T_SetSize((Arr*)out, this->argumentCount);
-    SkyrimScript_ConvertHandleToVariant(&this->firstArgMemberId, (char*)this->unk20, (BSScript__Internal__VirtualMachine*)*(char**)&this->unk28, out->data);
+    SkyrimScript_ConvertHandleToVariant(&this->firstArgMemberId, (char*)this->eventInfo, (BSScript__Internal__VirtualMachine*)*(char**)&this->unk28, out->data);
     if (this->argumentCount > 1) {
-        SkyrimScript_ConvertHandleToVariant(&this->secondArgMemberId, (char*)this->unk20, (BSScript__Internal__VirtualMachine*)*(char**)&this->unk28, out->data + 2);
+        SkyrimScript_ConvertHandleToVariant(&this->secondArgMemberId, (char*)this->eventInfo, (BSScript__Internal__VirtualMachine*)*(char**)&this->unk28, out->data + 2);
     }
     if (this->argumentCount > 2) {
         unsigned long long* dst = out->data;  // src: GUESS (medium)
         long long vm = *(long long*)&this->unk28;  // src: GUESS (medium)
-        TESForm* f = (TESForm*)BGSStoryEvent_QForm((char*)this->unk20, (char*)(uintptr_t)this->thirdArgMemberId);  // src: GUESS (medium) [retyped f -> TESForm: GUESS (confidence: medium), read off the code]
+        TESForm* f = (TESForm*)BGSStoryEvent_QForm((char*)this->eventInfo, (char*)(uintptr_t)this->thirdArgMemberId);  // src: GUESS (medium) [retyped f -> TESForm: GUESS (confidence: medium), read off the code]
         Variant_1409d3730 v((char*)f, vm);  // src: GUESS (medium)
         BSScript_Variable_Assign(dst + 4, (unsigned long long*)&v);
     }
     if (this->argumentCount > 3) {
         unsigned long long* dst = out->data;  // src: GUESS (medium)
-        unsigned int u = BGSStoryEvent_QValue((char*)this->unk20, (char*)(uintptr_t)this->fourthArgMemberId);  // src: GUESS (medium)
+        unsigned int u = BGSStoryEvent_QValue((char*)this->eventInfo, (char*)(uintptr_t)this->fourthArgMemberId);  // src: GUESS (medium)
         Variant_1409d3730 v(u);  // src: GUESS (medium)
         BSScript_Variable_Assign(dst + 6, (unsigned long long*)&v);
     }
     if (this->argumentCount > 4) {
         unsigned long long* dst = out->data;  // src: GUESS (medium)
-        unsigned int u = BGSStoryEvent_QValue((char*)this->unk20, (char*)(uintptr_t)*(unsigned*)&this->unk18);  // src: GUESS (medium)
+        unsigned int u = BGSStoryEvent_QValue((char*)this->eventInfo, (char*)(uintptr_t)*(unsigned*)&this->unk18);  // src: GUESS (medium)
         Variant_1409d3730 v(u);  // src: GUESS (medium)
         BSScript_Variable_Assign(dst + 8, (unsigned long long*)&v);
     }
     if (this->argumentCount > 5) {
-        SkyrimScript_ReturnNone(((Struct_1409d3730_this*)this)->unk1C, this->unk20, *(void**)&this->unk28, out->data + 10);
+        SkyrimScript_ReturnNone(((Struct_1409d3730_this*)this)->unk1C, this->eventInfo, *(void**)&this->unk28, out->data + 10);
     }
     return true;
 }
@@ -898,28 +898,28 @@ bool StoryEventArguments::sub_1409d38f0(void* out__p) {
     Arr_1409d38f0* out /* src: GUESS (medium) */ = (Arr_1409d38f0*)out__p;
     AutoMemContext scope(MC_VM_SYSTEM);
     BSTArray_T_SetSize((Arr*)out, this->argumentCount);
-    SkyrimScript_ConvertHandleToVariant(&this->firstArgMemberId, (char*)this->unk20, (BSScript__Internal__VirtualMachine*)*(char**)&this->unk28, out->data);
+    SkyrimScript_ConvertHandleToVariant(&this->firstArgMemberId, (char*)this->eventInfo, (BSScript__Internal__VirtualMachine*)*(char**)&this->unk28, out->data);
     if (this->argumentCount > 1) {
-        SkyrimScript_ConvertHandleToVariant(&this->secondArgMemberId, (char*)this->unk20, (BSScript__Internal__VirtualMachine*)*(char**)&this->unk28, out->data + 2);
+        SkyrimScript_ConvertHandleToVariant(&this->secondArgMemberId, (char*)this->eventInfo, (BSScript__Internal__VirtualMachine*)*(char**)&this->unk28, out->data + 2);
     }
     if (this->argumentCount > 2) {
         unsigned long long* dst = out->data;  // src: GUESS (medium)
         long long vm = *(long long*)&this->unk28;  // src: GUESS (medium)
-        TESForm* form = (TESForm*)BGSStoryEvent_QForm((char*)this->unk20, (char*)(uintptr_t)this->thirdArgMemberId);  // src: GUESS (medium) [retyped form -> TESForm: GUESS (confidence: medium), read off the code]
+        TESForm* form = (TESForm*)BGSStoryEvent_QForm((char*)this->eventInfo, (char*)(uintptr_t)this->thirdArgMemberId);  // src: GUESS (medium) [retyped form -> TESForm: GUESS (confidence: medium), read off the code]
         Variant_1409d38f0 tmpVariant((char*)form, vm);  // src: GUESS (medium)
         BSScript_Variable_Assign(dst + 4, (unsigned long long*)&tmpVariant);
     }
     if (this->argumentCount > 3) {
         unsigned long long* dst = out->data;  // src: GUESS (medium)
-        unsigned int uarg = BGSStoryEvent_QValue((char*)this->unk20, (char*)(uintptr_t)this->fourthArgMemberId);  // src: GUESS (medium)
+        unsigned int uarg = BGSStoryEvent_QValue((char*)this->eventInfo, (char*)(uintptr_t)this->fourthArgMemberId);  // src: GUESS (medium)
         Variant_1409d38f0 tmpVariant(uarg);  // src: GUESS (medium)
         BSScript_Variable_Assign(dst + 6, (unsigned long long*)&tmpVariant);
     }
     if (this->argumentCount > 4) {
-        SkyrimScript_ReturnNone(&this->unk18, this->unk20, *(void**)&this->unk28, out->data + 8);
+        SkyrimScript_ReturnNone(&this->unk18, this->eventInfo, *(void**)&this->unk28, out->data + 8);
     }
     if (this->argumentCount > 5) {
-        SkyrimScript_ReturnNone(((Struct_1409d3160_this*)this)->unk19, this->unk20, *(void**)&this->unk28, out->data + 10);
+        SkyrimScript_ReturnNone(((Struct_1409d3160_this*)this)->unk19, this->eventInfo, *(void**)&this->unk28, out->data + 10);
     }
     return true;
 }
@@ -931,25 +931,25 @@ bool StoryEventArguments::sub_1409d3a80(void* outArgs__p) {
     Arr_1409d3a80* outArgs /* src: GUESS (medium) */ = (Arr_1409d3a80*)outArgs__p;
     AutoMemContext scope(MC_VM_SYSTEM);  // src: GUESS (low) tag scope for the packing calls
     BSTArray_T_SetSize((Arr*)outArgs, this->unk28);
-    SkyrimScript_ConvertHandleToVariant(&this->firstArgMemberId, (char*)this->unk18, (BSScript__Internal__VirtualMachine*)this->unk20, outArgs->data);
+    SkyrimScript_ConvertHandleToVariant(&this->firstArgMemberId, (char*)this->unk18, (BSScript__Internal__VirtualMachine*)this->eventInfo, outArgs->data);
     if (this->unk28 > 1) {
-        SkyrimScript_ConvertHandleToVariant(&this->secondArgMemberId, (char*)this->unk18, (BSScript__Internal__VirtualMachine*)this->unk20, outArgs->data + 2);
+        SkyrimScript_ConvertHandleToVariant(&this->secondArgMemberId, (char*)this->unk18, (BSScript__Internal__VirtualMachine*)this->eventInfo, outArgs->data + 2);
     }
     if (this->unk28 > 2) {
         unsigned long long* dst = outArgs->data;  // src: GUESS (medium) destination slot base
-        void* vm = this->unk20;  // src: GUESS (medium) VM pointer passed to Variant_1409d3a80
+        void* vm = this->eventInfo;  // src: GUESS (medium) VM pointer passed to Variant_1409d3a80
         char* obj = BGSStoryEvent_QLocation((char*)this->unk18, (char*)(uintptr_t)this->thirdArgMemberId);  // src: GUESS (medium) object argument
         Variant_1409d3a80 wrapped(obj, vm);  // src: GUESS (medium) wrapped object argument
         BSScript_Variable_Assign(dst + 4, (unsigned long long*)&wrapped);
     }
     if (this->unk28 > 3) {
-        SkyrimScript_ReturnNone(&this->fourthArgMemberId, this->unk18, this->unk20, outArgs->data + 6);
+        SkyrimScript_ReturnNone(&this->fourthArgMemberId, this->unk18, this->eventInfo, outArgs->data + 6);
     }
     if (this->unk28 > 4) {
-        SkyrimScript_ReturnNone(((Struct_1409d3340_this*)this)->unk15, this->unk18, this->unk20, outArgs->data + 8);
+        SkyrimScript_ReturnNone(((Struct_1409d3340_this*)this)->unk15, this->unk18, this->eventInfo, outArgs->data + 8);
     }
     if (this->unk28 > 5) {
-        SkyrimScript_ReturnNone(((Struct_1409d3340_this*)this)->unk16, this->unk18, this->unk20, outArgs->data + 10);
+        SkyrimScript_ReturnNone(((Struct_1409d3340_this*)this)->unk16, this->unk18, this->eventInfo, outArgs->data + 10);
     }
     return true;
 }
@@ -961,29 +961,29 @@ bool StoryEventArguments::sub_1409d3be0(void* out__p) {
     Arr_1409d3be0* out /* src: GUESS (medium) */ = (Arr_1409d3be0*)out__p;
     AutoMemContext tag(MC_VM_SYSTEM);  // src: GUESS (medium) -- sets the TLS allocation tag for the callees
     BSTArray_T_SetSize((Arr*)out, this->argumentCount);  // BSTArray<T>::SetSize
-    SkyrimScript_ConvertHandleToVariant(&this->firstArgMemberId, (char*)this->unk20, (BSScript__Internal__VirtualMachine*)*(char**)&this->unk28, out->data);
+    SkyrimScript_ConvertHandleToVariant(&this->firstArgMemberId, (char*)this->eventInfo, (BSScript__Internal__VirtualMachine*)*(char**)&this->unk28, out->data);
     if (this->argumentCount > 1) {
-        SkyrimScript_ConvertHandleToVariant(&this->secondArgMemberId, (char*)this->unk20, (BSScript__Internal__VirtualMachine*)*(char**)&this->unk28, out->data + 2);
+        SkyrimScript_ConvertHandleToVariant(&this->secondArgMemberId, (char*)this->eventInfo, (BSScript__Internal__VirtualMachine*)*(char**)&this->unk28, out->data + 2);
     }
     if (this->argumentCount > 2) {
         unsigned long long* dst = out->data;  // src: GUESS (medium)
         void* ctx = *(void**)&this->unk28;  // src: GUESS (low)
-        char* r = BGSStoryEvent_QLocation((char*)this->unk20, (char*)(uintptr_t)(this->thirdArgMemberId));  // src: GUESS (low)
+        char* r = BGSStoryEvent_QLocation((char*)this->eventInfo, (char*)(uintptr_t)(this->thirdArgMemberId));  // src: GUESS (low)
         VarGuard tmp((long long)r, ctx);  // src: GUESS (medium)
         BSScript_Variable_Assign(dst + 4, &tmp.v.type);
     }
     if (this->argumentCount > 3) {
         unsigned long long* dst = out->data;  // src: GUESS (medium)
         long long ctx = *(long long*)&this->unk28;  // src: GUESS (low)
-        char* r = BGSStoryEvent_QForm((char*)this->unk20, (char*)(uintptr_t)(this->fourthArgMemberId));  // src: GUESS (low)
+        char* r = BGSStoryEvent_QForm((char*)this->eventInfo, (char*)(uintptr_t)(this->fourthArgMemberId));  // src: GUESS (low)
         VarGuard tmp((long long)r, ctx, 0);  // src: GUESS (medium)
         BSScript_Variable_Assign(dst + 6, &tmp.v.type);
     }
     if (this->argumentCount > 4) {
-        SkyrimScript_ReturnNone(&this->unk18, this->unk20, *(void**)&this->unk28, out->data + 8);
+        SkyrimScript_ReturnNone(&this->unk18, this->eventInfo, *(void**)&this->unk28, out->data + 8);
     }
     if (this->argumentCount > 5) {
-        SkyrimScript_ReturnNone(((Struct_1409d3160_this*)this)->unk19, this->unk20, *(void**)&this->unk28, out->data + 10);
+        SkyrimScript_ReturnNone(((Struct_1409d3160_this*)this)->unk19, this->eventInfo, *(void**)&this->unk28, out->data + 10);
     }
     return true;
 }
@@ -995,32 +995,32 @@ bool StoryEventArguments::sub_1409d3d70(void* args__p) {
     Arr_1409d3d70* args /* src: GUESS (medium) */ = (Arr_1409d3d70*)args__p;
     AutoMemContext tag(MC_VM_SYSTEM);  // src: GUESS (low)
     BSTArray_T_SetSize((Arr*)args, this->argumentCount);
-    SkyrimScript_ConvertHandleToVariant(&this->firstArgMemberId, (char*)this->unk20, (BSScript__Internal__VirtualMachine*)*(char**)&this->unk28, args->data);
+    SkyrimScript_ConvertHandleToVariant(&this->firstArgMemberId, (char*)this->eventInfo, (BSScript__Internal__VirtualMachine*)*(char**)&this->unk28, args->data);
     if (this->argumentCount > 1) {
-        SkyrimScript_ConvertHandleToVariant(&this->secondArgMemberId, (char*)this->unk20, (BSScript__Internal__VirtualMachine*)*(char**)&this->unk28, args->data + 2);
+        SkyrimScript_ConvertHandleToVariant(&this->secondArgMemberId, (char*)this->eventInfo, (BSScript__Internal__VirtualMachine*)*(char**)&this->unk28, args->data + 2);
     }
     if (this->argumentCount > 2) {
         unsigned long long* dst = args->data;  // src: GUESS (medium)
         void* ctx = *(void**)&this->unk28;  // src: GUESS (low)
-        char* r = BGSStoryEvent_QLocation((char*)this->unk20, (char*)(uintptr_t)(this->thirdArgMemberId));  // src: GUESS (low)
+        char* r = BGSStoryEvent_QLocation((char*)this->eventInfo, (char*)(uintptr_t)(this->thirdArgMemberId));  // src: GUESS (low)
         VarGuard_1409d3d70 tmp((long long)r, ctx);  // src: GUESS (medium)
         BSScript_Variable_Assign(dst + 4, &tmp.v.type);
     }
     if (this->argumentCount > 3) {
         unsigned long long* dst = args->data;  // src: GUESS (medium)
         long long ctx = *(long long*)&this->unk28;  // src: GUESS (low)
-        char* r = BGSStoryEvent_QForm((char*)this->unk20, (char*)(uintptr_t)(this->fourthArgMemberId));  // src: GUESS (low)
+        char* r = BGSStoryEvent_QForm((char*)this->eventInfo, (char*)(uintptr_t)(this->fourthArgMemberId));  // src: GUESS (low)
         VarGuard_1409d3d70 tmp((long long)r, ctx, 0);  // src: GUESS (medium)
         BSScript_Variable_Assign(dst + 6, &tmp.v.type);
     }
     if (this->argumentCount > 4) {
         unsigned long long* dst = args->data;  // src: GUESS (medium)
-        unsigned int iv = BGSStoryEvent_QValue((char*)this->unk20, (char*)(uintptr_t)(*(unsigned*)&this->unk18));  // src: GUESS (low)
+        unsigned int iv = BGSStoryEvent_QValue((char*)this->eventInfo, (char*)(uintptr_t)(*(unsigned*)&this->unk18));  // src: GUESS (low)
         VarGuard_1409d3d70 tmp(iv);  // src: GUESS (medium)
         BSScript_Variable_Assign(dst + 8, &tmp.v.type);
     }
     if (this->argumentCount > 5) {
-        SkyrimScript_ReturnNone(((Struct_1409d3730_this*)this)->unk1C, this->unk20, *(void**)&this->unk28, args->data + 10);
+        SkyrimScript_ReturnNone(((Struct_1409d3730_this*)this)->unk1C, this->eventInfo, *(void**)&this->unk28, args->data + 10);
     }
     return true;
 }
@@ -1033,27 +1033,27 @@ bool StoryEventArguments::sub_1409d4270(void* args__p) {
     AutoMemContext tag(MC_VM_SYSTEM);  // src: GUESS (low)
     // BSTArray<T>::SetSize: size the argument array to the count at +0x30.
     BSTArray_T_SetSize((Arr*)args, this->argumentCount);
-    SkyrimScript_ConvertHandleToVariant(&this->firstArgMemberId, (char*)this->unk20, (BSScript__Internal__VirtualMachine*)*(char**)&this->unk28, args->data);
+    SkyrimScript_ConvertHandleToVariant(&this->firstArgMemberId, (char*)this->eventInfo, (BSScript__Internal__VirtualMachine*)*(char**)&this->unk28, args->data);
     if (this->argumentCount > 1) {
-        SkyrimScript_ConvertHandleToVariant(&this->secondArgMemberId, (char*)this->unk20, (BSScript__Internal__VirtualMachine*)*(char**)&this->unk28, args->data + 2);
+        SkyrimScript_ConvertHandleToVariant(&this->secondArgMemberId, (char*)this->eventInfo, (BSScript__Internal__VirtualMachine*)*(char**)&this->unk28, args->data + 2);
     }
     if (this->argumentCount > 2) {
         unsigned long long* dst = args->data;  // src: GUESS (medium)
-        unsigned int iv = BGSStoryEvent_QValue((char*)this->unk20, (char*)(uintptr_t)(this->thirdArgMemberId));  // src: GUESS (low)
+        unsigned int iv = BGSStoryEvent_QValue((char*)this->eventInfo, (char*)(uintptr_t)(this->thirdArgMemberId));  // src: GUESS (low)
         VarGuard_1409d4270 tmp(iv);  // src: GUESS (low)
         BSScript_Variable_Assign(dst + 4, &tmp.v.type);
     }
     if (this->argumentCount > 3) {
         unsigned long long* dst = args->data;  // src: GUESS (medium)
-        unsigned int iv = BGSStoryEvent_QValue((char*)this->unk20, (char*)(uintptr_t)(this->fourthArgMemberId));  // src: GUESS (low)
+        unsigned int iv = BGSStoryEvent_QValue((char*)this->eventInfo, (char*)(uintptr_t)(this->fourthArgMemberId));  // src: GUESS (low)
         VarGuard_1409d4270 tmp(iv);  // src: GUESS (low)
         BSScript_Variable_Assign(dst + 6, &tmp.v.type);
     }
     if (this->argumentCount > 4) {
-        SkyrimScript_ReturnNone(&this->unk18, this->unk20, *(void**)&this->unk28, args->data + 8);
+        SkyrimScript_ReturnNone(&this->unk18, this->eventInfo, *(void**)&this->unk28, args->data + 8);
     }
     if (this->argumentCount > 5) {
-        SkyrimScript_ReturnNone(((Struct_1409d3160_this*)this)->unk19, this->unk20, *(void**)&this->unk28, args->data + 10);
+        SkyrimScript_ReturnNone(((Struct_1409d3160_this*)this)->unk19, this->eventInfo, *(void**)&this->unk28, args->data + 10);
     }
     return true;
 }
@@ -1066,21 +1066,21 @@ bool StoryEventArguments::sub_1409d4400(void* varArgs__p) {
     // Scope the alloc tag to this packing call; restored by the destructor.
     AutoMemContext tag(MC_VM_SYSTEM);
     BSTArray_T_SetSize((Arr*)varArgs, this->unk28);
-    SkyrimScript_ConvertHandleToVariant(&this->firstArgMemberId, (char*)this->unk18, (BSScript__Internal__VirtualMachine*)this->unk20, varArgs->data);
+    SkyrimScript_ConvertHandleToVariant(&this->firstArgMemberId, (char*)this->unk18, (BSScript__Internal__VirtualMachine*)this->eventInfo, varArgs->data);
     if (this->unk28 > 1) {
-        SkyrimScript_ReturnNone(&this->secondArgMemberId, this->unk18, this->unk20, varArgs->data + 2);
+        SkyrimScript_ReturnNone(&this->secondArgMemberId, this->unk18, this->eventInfo, varArgs->data + 2);
     }
     if (this->unk28 > 2) {
-        SkyrimScript_ReturnNone(((Struct_1409d2ac0_this*)this)->unk0D, this->unk18, this->unk20, varArgs->data + 4);
+        SkyrimScript_ReturnNone(((Struct_1409d2ac0_this*)this)->unk0D, this->unk18, this->eventInfo, varArgs->data + 4);
     }
     if (this->unk28 > 3) {
-        SkyrimScript_ReturnNone(((Struct_1409d2ac0_this*)this)->unk0E, this->unk18, this->unk20, varArgs->data + 6);
+        SkyrimScript_ReturnNone(((Struct_1409d2ac0_this*)this)->unk0E, this->unk18, this->eventInfo, varArgs->data + 6);
     }
     if (this->unk28 > 4) {
-        SkyrimScript_ReturnNone(((Struct_1409d2ac0_this*)this)->unk0F, this->unk18, this->unk20, varArgs->data + 8);
+        SkyrimScript_ReturnNone(((Struct_1409d2ac0_this*)this)->unk0F, this->unk18, this->eventInfo, varArgs->data + 8);
     }
     if (this->unk28 > 5) {
-        SkyrimScript_ReturnNone(&this->thirdArgMemberId, this->unk18, this->unk20, varArgs->data + 10);
+        SkyrimScript_ReturnNone(&this->thirdArgMemberId, this->unk18, this->eventInfo, varArgs->data + 10);
     }
     return true;
 }
@@ -1092,27 +1092,27 @@ bool StoryEventArguments::sub_1409d4530(void* outArr__p) {
     Arr_1409d4530* outArr /* src: GUESS (medium) */ = (Arr_1409d4530*)outArr__p;
     AutoMemContext tag(MC_VM_SYSTEM);  // src: GUESS (low) -- RAII guard that sets the TLS alloc tag for this call
     BSTArray_T_SetSize((Arr*)outArr, this->unk28);
-    SkyrimScript_ConvertHandleToVariant(&this->firstArgMemberId, (char*)this->unk18, (BSScript__Internal__VirtualMachine*)this->unk20, outArr->data);
+    SkyrimScript_ConvertHandleToVariant(&this->firstArgMemberId, (char*)this->unk18, (BSScript__Internal__VirtualMachine*)this->eventInfo, outArr->data);
     // slot 1: object argument, built through Variant_1409d4530
     if (this->unk28 > 1) {
         unsigned long long* dstSlot = outArr->data;  // src: GUESS (low)
-        long long secondArg = (long long)this->unk20;  // src: GUESS (low)
+        long long secondArg = (long long)this->eventInfo;  // src: GUESS (low)
         TESForm* firstArg = (TESForm*)BGSStoryEvent_QForm((char*)this->unk18, (char*)(uintptr_t)this->secondArgMemberId);  // src: GUESS (low)
         Variant_1409d4530 tmp((long long)firstArg, secondArg);  // src: GUESS (low) -- temporary whose dtor clears the variant
         BSScript_Variable_Assign(dstSlot + 2, tmp.d);
     }
     // slots 2-5: one bool each, stored at 2-slot strides
     if (this->unk28 > 2) {
-        SkyrimScript_ReturnNone(&this->thirdArgMemberId, this->unk18, this->unk20, outArr->data + 4);
+        SkyrimScript_ReturnNone(&this->thirdArgMemberId, this->unk18, this->eventInfo, outArr->data + 4);
     }
     if (this->unk28 > 3) {
-        SkyrimScript_ReturnNone(((Struct_1409d2fd0_this*)this)->unk11, this->unk18, this->unk20, outArr->data + 6);
+        SkyrimScript_ReturnNone(((Struct_1409d2fd0_this*)this)->unk11, this->unk18, this->eventInfo, outArr->data + 6);
     }
     if (this->unk28 > 4) {
-        SkyrimScript_ReturnNone(((Struct_1409d2fd0_this*)this)->unk12, this->unk18, this->unk20, outArr->data + 8);
+        SkyrimScript_ReturnNone(((Struct_1409d2fd0_this*)this)->unk12, this->unk18, this->eventInfo, outArr->data + 8);
     }
     if (this->unk28 > 5) {
-        SkyrimScript_ReturnNone(((Struct_1409d2fd0_this*)this)->unk13, this->unk18, this->unk20, outArr->data + 10);
+        SkyrimScript_ReturnNone(((Struct_1409d2fd0_this*)this)->unk13, this->unk18, this->eventInfo, outArr->data + 10);
     }
     return true;
 }
@@ -1124,32 +1124,32 @@ bool StoryEventArguments::sub_1409d4690(void* outArr__p) {
     Arr_1409d4690* outArr /* src: GUESS (medium) */ = (Arr_1409d4690*)outArr__p;
     AutoMemContext tag(MC_VM_SYSTEM);  // src: GUESS (low) (RAII save/restore of the TLS alloc tag)
     BSTArray_T_SetSize((Arr*)outArr, this->argumentCount);
-    SkyrimScript_ConvertHandleToVariant(&this->firstArgMemberId, (char*)this->unk20, (BSScript__Internal__VirtualMachine*)*(char**)&this->unk28, outArr->data);
+    SkyrimScript_ConvertHandleToVariant(&this->firstArgMemberId, (char*)this->eventInfo, (BSScript__Internal__VirtualMachine*)*(char**)&this->unk28, outArr->data);
     if (this->argumentCount > 1) {
         unsigned long long* dst = outArr->data;  // src: GUESS (medium)
         long long argB = *(long long*)&this->unk28;  // src: GUESS (medium)
-        TESForm* resA = (TESForm*)BGSStoryEvent_QForm((char*)this->unk20, (char*)(uintptr_t)this->secondArgMemberId);  // src: GUESS (medium)
+        TESForm* resA = (TESForm*)BGSStoryEvent_QForm((char*)this->eventInfo, (char*)(uintptr_t)this->secondArgMemberId);  // src: GUESS (medium)
         Variant_1409d4690 tmp((long long)resA, argB);  // src: GUESS (medium) (temporary variant built from the call result)
         BSScript_Variable_Assign(dst + 2, tmp.d);
     }
     if (this->argumentCount > 2) {
         unsigned long long* dst = outArr->data;  // src: GUESS (medium)
         void* argC = *(void**)&this->unk28;  // src: GUESS (medium)
-        Opaque_1409d4690_resB* resB = (Opaque_1409d4690_resB*)BGSStoryEvent_QLocation((char*)this->unk20, (char*)(uintptr_t)this->thirdArgMemberId);  // src: GUESS (medium)
+        Opaque_1409d4690_resB* resB = (Opaque_1409d4690_resB*)BGSStoryEvent_QLocation((char*)this->eventInfo, (char*)(uintptr_t)this->thirdArgMemberId);  // src: GUESS (medium)
         Variant_1409d4690 tmp((long long)resB, argC);  // src: GUESS (medium) (temporary variant built from the call result)
         BSScript_Variable_Assign(dst + 4, tmp.d);
     }
     if (this->argumentCount > 3) {
         unsigned long long* dst = outArr->data;  // src: GUESS (medium)
-        unsigned int resC = BGSStoryEvent_QValue((char*)this->unk20, (char*)(uintptr_t)this->fourthArgMemberId);  // src: GUESS (medium)
+        unsigned int resC = BGSStoryEvent_QValue((char*)this->eventInfo, (char*)(uintptr_t)this->fourthArgMemberId);  // src: GUESS (medium)
         Variant_1409d4690 tmp(resC);  // src: GUESS (medium) (temporary variant holding the int result)
         BSScript_Variable_Assign(dst + 6, tmp.d);
     }
     if (this->argumentCount > 4) {
-        SkyrimScript_ReturnNone(&this->unk18, this->unk20, *(void**)&this->unk28, outArr->data + 8);
+        SkyrimScript_ReturnNone(&this->unk18, this->eventInfo, *(void**)&this->unk28, outArr->data + 8);
     }
     if (this->argumentCount > 5) {
-        SkyrimScript_ReturnNone(((Struct_1409d3160_this*)this)->unk19, this->unk20, *(void**)&this->unk28, outArr->data + 10);
+        SkyrimScript_ReturnNone(((Struct_1409d3160_this*)this)->unk19, this->eventInfo, *(void**)&this->unk28, outArr->data + 10);
     }
     return true;
 }
@@ -1161,30 +1161,30 @@ bool StoryEventArguments::sub_1409d4840(void* out__p) {
     Arr_1409d4840* out /* src: GUESS (medium) */ = (Arr_1409d4840*)out__p;
     AutoMemContext tag(MC_VM_SYSTEM);  // src: GUESS (low) -- scoped TLS tag for this call
     BSTArray_T_SetSize((Arr*)out, this->unk28);
-    SkyrimScript_ConvertHandleToVariant(&this->firstArgMemberId, (char*)this->unk18, (BSScript__Internal__VirtualMachine*)this->unk20, out->data);
+    SkyrimScript_ConvertHandleToVariant(&this->firstArgMemberId, (char*)this->unk18, (BSScript__Internal__VirtualMachine*)this->eventInfo, out->data);
     // arg count (state+0x28) gates each optional slot
     if (this->unk28 > 1) {
         unsigned long long* dst = out->data;  // src: GUESS (medium)
-        void* ownerObj = this->unk20;  // src: GUESS (low)
+        void* ownerObj = this->eventInfo;  // src: GUESS (low)
         Opaque_1409d4840_resolvedA* resolvedA = (Opaque_1409d4840_resolvedA*)((char* (*)(char* base /* src: GUESS (low) */, char* index /* src: GUESS (low) */))BGSStoryEvent_QLocation)((char*)this->unk18, (char*)(uintptr_t)this->secondArgMemberId);  // src: GUESS (low)
         Variant_1409d4840 tmp((long long)resolvedA, ownerObj);  // src: GUESS (medium)
         BSScript_Variable_Assign(dst + 2, tmp.d);
     }
     if (this->unk28 > 2) {
         unsigned long long* dst = out->data;  // src: GUESS (medium)
-        void* ownerObj = this->unk20;  // src: GUESS (low)
+        void* ownerObj = this->eventInfo;  // src: GUESS (low)
         Opaque_1409d4840_resolvedB* resolvedB = (Opaque_1409d4840_resolvedB*)((char* (*)(char* base /* src: GUESS (low) */, char* index /* src: GUESS (low) */))BGSStoryEvent_QLocation)((char*)this->unk18, (char*)(uintptr_t)this->thirdArgMemberId);  // src: GUESS (low)
         Variant_1409d4840 tmp((long long)resolvedB, ownerObj);  // src: GUESS (medium)
         BSScript_Variable_Assign(dst + 4, tmp.d);
     }
     if (this->unk28 > 3) {
-        SkyrimScript_ReturnNone(&this->fourthArgMemberId, this->unk18, this->unk20, out->data + 6);
+        SkyrimScript_ReturnNone(&this->fourthArgMemberId, this->unk18, this->eventInfo, out->data + 6);
     }
     if (this->unk28 > 4) {
-        SkyrimScript_ReturnNone(((Struct_1409d3340_this*)this)->unk15, this->unk18, this->unk20, out->data + 8);
+        SkyrimScript_ReturnNone(((Struct_1409d3340_this*)this)->unk15, this->unk18, this->eventInfo, out->data + 8);
     }
     if (this->unk28 > 5) {
-        SkyrimScript_ReturnNone(((Struct_1409d3340_this*)this)->unk16, this->unk18, this->unk20, out->data + 10);
+        SkyrimScript_ReturnNone(((Struct_1409d3340_this*)this)->unk16, this->unk18, this->eventInfo, out->data + 10);
     }
     return true;
 }
@@ -1196,7 +1196,7 @@ bool StoryEventArguments::sub_1409d4b60(void* out__p) {
     Arr_1409d4b60* out /* src: GUESS (medium) */ = (Arr_1409d4b60*)out__p;
     AutoMemContext tag(MC_VM_SYSTEM);
     BSTArray_T_SetSize((Arr*)out, this->unk28);
-    SkyrimScript_ConvertHandleToVariant(&this->firstArgMemberId, (char*)this->unk18, (BSScript__Internal__VirtualMachine*)this->unk20, out->data);
+    SkyrimScript_ConvertHandleToVariant(&this->firstArgMemberId, (char*)this->unk18, (BSScript__Internal__VirtualMachine*)this->eventInfo, out->data);
     if (this->unk28 > 1) {
         unsigned long long* dst = out->data;  // src: GUESS (medium)
         unsigned int result = BGSStoryEvent_QValue((char*)this->unk18, (char*)(uintptr_t)this->secondArgMemberId);  // src: GUESS (medium)
@@ -1204,16 +1204,16 @@ bool StoryEventArguments::sub_1409d4b60(void* out__p) {
         BSScript_Variable_Assign(dst + 2, tmp.d);
     }
     if (this->unk28 > 2) {
-        SkyrimScript_ReturnNone(&this->thirdArgMemberId, this->unk18, this->unk20, out->data + 4);
+        SkyrimScript_ReturnNone(&this->thirdArgMemberId, this->unk18, this->eventInfo, out->data + 4);
     }
     if (this->unk28 > 3) {
-        SkyrimScript_ReturnNone(((Struct_1409d2fd0_this*)this)->unk11, this->unk18, this->unk20, out->data + 6);
+        SkyrimScript_ReturnNone(((Struct_1409d2fd0_this*)this)->unk11, this->unk18, this->eventInfo, out->data + 6);
     }
     if (this->unk28 > 4) {
-        SkyrimScript_ReturnNone(((Struct_1409d2fd0_this*)this)->unk12, this->unk18, this->unk20, out->data + 8);
+        SkyrimScript_ReturnNone(((Struct_1409d2fd0_this*)this)->unk12, this->unk18, this->eventInfo, out->data + 8);
     }
     if (this->unk28 > 5) {
-        SkyrimScript_ReturnNone(((Struct_1409d2fd0_this*)this)->unk13, this->unk18, this->unk20, out->data + 10);
+        SkyrimScript_ReturnNone(((Struct_1409d2fd0_this*)this)->unk13, this->unk18, this->eventInfo, out->data + 10);
     }
     return true;
 }
@@ -1230,19 +1230,19 @@ char StoryEventArguments::sub_1409d4cc0(void* out__p) {
     out->data[0] = Variant_1409d4cc0(BGSStoryEvent_QValue((char*)desc->unk18, (char*)(uintptr_t)desc->firstArgMemberId));
 
     if (desc->unk28 > 1) {
-        SkyrimScript_ReturnNone(&(*(unsigned char(*)[8])(&desc->secondArgMemberId))[0], desc->unk18, desc->unk20, (unsigned long long*)&out->data[1]);
+        SkyrimScript_ReturnNone(&(*(unsigned char(*)[8])(&desc->secondArgMemberId))[0], desc->unk18, desc->eventInfo, (unsigned long long*)&out->data[1]);
     }
     if (desc->unk28 > 2) {
-        SkyrimScript_ReturnNone(&(*(unsigned char(*)[8])(&desc->secondArgMemberId))[1], desc->unk18, desc->unk20, (unsigned long long*)&out->data[2]);
+        SkyrimScript_ReturnNone(&(*(unsigned char(*)[8])(&desc->secondArgMemberId))[1], desc->unk18, desc->eventInfo, (unsigned long long*)&out->data[2]);
     }
     if (desc->unk28 > 3) {
-        SkyrimScript_ReturnNone(&(*(unsigned char(*)[8])(&desc->secondArgMemberId))[2], desc->unk18, desc->unk20, (unsigned long long*)&out->data[3]);
+        SkyrimScript_ReturnNone(&(*(unsigned char(*)[8])(&desc->secondArgMemberId))[2], desc->unk18, desc->eventInfo, (unsigned long long*)&out->data[3]);
     }
     if (desc->unk28 > 4) {
-        SkyrimScript_ReturnNone(&(*(unsigned char(*)[8])(&desc->secondArgMemberId))[3], desc->unk18, desc->unk20, (unsigned long long*)&out->data[4]);
+        SkyrimScript_ReturnNone(&(*(unsigned char(*)[8])(&desc->secondArgMemberId))[3], desc->unk18, desc->eventInfo, (unsigned long long*)&out->data[4]);
     }
     if (desc->unk28 > 5) {
-        SkyrimScript_ReturnNone(&(*(unsigned char(*)[8])(&desc->secondArgMemberId))[4], desc->unk18, desc->unk20, (unsigned long long*)&out->data[5]);
+        SkyrimScript_ReturnNone(&(*(unsigned char(*)[8])(&desc->secondArgMemberId))[4], desc->unk18, desc->eventInfo, (unsigned long long*)&out->data[5]);
     }
 
     return 1;

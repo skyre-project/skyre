@@ -15,6 +15,7 @@
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 #include "array_element.h"
+#include "second_base.h"
 
 namespace {
 // Struct_1403ed990_g_pszCustom_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
@@ -434,12 +435,10 @@ char TESTopic::ClearSaidOnceInfos() {
 // sub_1403ee3d0  name: TESTopic::GetFullNameLength  // src: COMMONLIB (vtable slot 0x4: std::uint32_t GetFullNameLength() const override)
 long long TESTopic::GetFullNameLength_1403ee3d0() {
     SKD_FN(1403ee3d0);
-    TESTopic* self = (TESTopic*)((char*)this - 0x20);  // `this` is the TESFullName part
-    // `this` is the TESFullName sub-object at +0x20 (retail: TESTopic's vtable for TESFullName, slot 0x4); the object is `outer`
-    TESTopic* outer = reinterpret_cast<TESTopic*>(reinterpret_cast<char*>(this) - 0x20);
-    s64 len = BGSLocalizedString_QLength((clib::TESFileContainer*)&self->fullName);  // src: GUESS (medium)  // GetDisplayNameLength [retyped len -> s64: GUESS (confidence: low), read off the code]
+    const WholeObject<TESTopic, 0x20> self(this);  // called through the TESFullName part at 20
+    s64 len = BGSLocalizedString_QLength(&self->fullName);  // src: GUESS (medium)  // GetDisplayNameLength [retyped len -> s64: GUESS (confidence: low), read off the code]
     if (!(int)len) {
-        unsigned short nameIdx = outer->data.subtype;  // src: GUESS (medium)  // 0x12 not in header; raw access
+        unsigned short nameIdx = self->data.subtype;  // src: GUESS (medium)  // 0x12 not in header; raw access
         Struct_1403ee3d0_rec* rec = (Struct_1403ee3d0_rec*)*(char**)(g_TESTopic_data + (long long)nameIdx * 40);  // src: GUESS (low)
         const char* name = (const char*)rec->name;  // src: GUESS (medium)
         len = -1;
@@ -453,13 +452,11 @@ long long TESTopic::GetFullNameLength_1403ee3d0() {
 // sub_1403ee420  name: TESTopic::GetFullName  // src: COMMONLIB (vtable slot 0x5: [[nodiscard]] const char* GetFullName() const override)
 char* TESTopic::GetFullName_1403ee420() {
     SKD_FN(1403ee420);
-    TESTopic* self = (TESTopic*)((char*)this - 0x20);  // `this` is the TESFullName part
-    // `this` is the TESFullName sub-object at +0x20 (retail: TESTopic's vtable for TESFullName, slot 0x5); the object is `outer`
-    TESTopic* outer = reinterpret_cast<TESTopic*>(reinterpret_cast<char*>(this) - 0x20);
+    const WholeObject<TESTopic, 0x20> self(this);  // called through the TESFullName part at 20
     // Prefer the name parsed from the source file; fall back to the static table entry.
-    if (SkipIDTagPrefix((char**)(clib::TESFileContainer*)&self->fullName) && *SkipIDTagPrefix((char**)(clib::TESFileContainer*)&self->fullName))
-        return SkipIDTagPrefix((char**)(clib::TESFileContainer*)&self->fullName);
-    unsigned short idx = outer->data.subtype;  // src: GUESS (low)
+    if (SkipIDTagPrefix(&self->fullName.data) && *SkipIDTagPrefix(&self->fullName.data))
+        return SkipIDTagPrefix(&self->fullName.data);
+    unsigned short idx = self->data.subtype;  // src: GUESS (low)
     Struct_1403ee3d0_rec* entry = (Struct_1403ee3d0_rec*)((Struct_1403ee420_DAT_14209ce68_el*)g_TESTopic_data)[(size_t)idx].subtypeInfo;  // src: GUESS (low)
     return (char*)entry->name;
 }

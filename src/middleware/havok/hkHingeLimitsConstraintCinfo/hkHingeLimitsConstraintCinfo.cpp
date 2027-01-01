@@ -4,14 +4,6 @@
 #include "types/hkHingeLimitsConstraintCinfo.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
-namespace {
-// Struct_1410b79a0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410b79a0_a1 {
-    unsigned char _pad_0[0x8];
-    void* constraintData;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410b79a0_a1) == 0x10, "Struct_1410b79a0_a1 layout");
-}
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern "C" unsigned long DAT_14325a844;
 extern "C" void* hkpHingeLimitsData_ctor(void*);
@@ -49,10 +41,9 @@ struct HkObjB0 {
 // sub_1410b79a0: allocates and constructs a 0xB0-byte Havok object at [this+8] under TLS tag 0x32
 __int64 hkHingeLimitsConstraintCinfo::CreateData_1410b79a0() {
     SKD_FN(1410b79a0);
-    Struct_1410b79a0_a1* self = (Struct_1410b79a0_a1*)this;
     AutoMemContext scope(MC_HAVOK_CONSTRAINT);
-    if (!self->constraintData) {
-        self->constraintData = new HkObjB0();
+    if (!this->constraintData) {
+        this->constraintData = (char*)new HkObjB0();
     }
     return 0xB0;
 }

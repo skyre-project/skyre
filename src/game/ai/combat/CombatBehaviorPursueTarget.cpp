@@ -66,13 +66,6 @@ namespace {
 struct Struct_1408ad0f0_obj;
 }
 namespace {
-// Struct_1408ad0f0_handle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408ad0f0_handle {
-    Struct_1408ad0f0_obj* path;  // 00  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408ad0f0_handle) == 0x8, "Struct_1408ad0f0_handle layout");
-}
-namespace {
 // Struct_1408ad0f0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408ad0f0_obj {
     unsigned char _pad_0[0x14];
@@ -174,10 +167,9 @@ long long CombatBehaviorPursueTarget::Enter() {
 // sub_1408ad0f0: calls sub_1408d8da0(*a1); if (*(*a1+0x14)-1) > 2 tail-calls sub_140872fa0(TLS[idx]->+0x6a0)
 void CombatBehaviorPursueTarget::Update() {
     SKD_FN(1408ad0f0);
-    Struct_1408ad0f0_handle* handle /* src: GUESS (low) */ = (Struct_1408ad0f0_handle*)this;
     // sub_1408d8da0 is CombatBehaviorTreeNodeObjectBase::Update; it runs before the state check.
-    CombatPath_Update(handle->path);
-    Struct_1408ad0f0_obj* obj = handle->path;  // src: GUESS (medium)
+    CombatPath_Update((Struct_1408ad0f0_obj*)this->path);
+    Struct_1408ad0f0_obj* obj = (Struct_1408ad0f0_obj*)this->path;  // src: GUESS (medium)
     // Tail-call to CombatBehaviorThread::Ascend for state values outside 1..3.
     if ((unsigned int)(obj->state - 1) > 2) {
         ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (low)

@@ -5,6 +5,7 @@
 #include <stddef.h>
 #include "types/hkpDisableEntityCollisionFilter.h"
 #include "types/hkpWorldObject.h"
+#include "second_base.h"
 
 struct hkpCollidable;
 
@@ -26,9 +27,10 @@ struct HavokBool {
 };
 }  // namespace
 
-extern "C" HavokBool* sub_140ba5f20(const FilterPart* self, HavokBool* result, const hkpCollidable* a, const hkpCollidable* b) {
-    for (int i = 0; i < self->disabledCount; ++i) {
-        const void* collidable = &self->disabledEntities[i]->collidable;
+extern "C" HavokBool* sub_140ba5f20(void* basePart, HavokBool* result, const hkpCollidable* a, const hkpCollidable* b) {
+    const WholeObject<hkpDisableEntityCollisionFilter, 0x10> self(basePart);  // called through the hkpCollidableCollidableFilter part at 10
+    for (int i = 0; i < self->disabledEntities.size; ++i) {
+        const void* collidable = &((hkpWorldObject*const*const)self->disabledEntities.data)[i]->collidable;
         if (collidable == a || collidable == b) {
             result->value = false;
             return result;

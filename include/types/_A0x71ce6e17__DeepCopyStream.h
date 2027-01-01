@@ -84,7 +84,7 @@ static_assert(offsetof(_A0x71ce6e17__DeepCopyStream, backgroundLoadExitStatus) =
 static_assert(offsetof(_A0x71ce6e17__DeepCopyStream, load) == 0x2E0, "_A0x71ce6e17__DeepCopyStream layout");
 static_assert(offsetof(_A0x71ce6e17__DeepCopyStream, link) == 0x2E4, "_A0x71ce6e17__DeepCopyStream layout");
 static_assert(offsetof(_A0x71ce6e17__DeepCopyStream, postLink) == 0x2E8, "_A0x71ce6e17__DeepCopyStream layout");
-static_assert(offsetof(_A0x71ce6e17__DeepCopyStream, unk2F0) == 0x2F0, "_A0x71ce6e17__DeepCopyStream layout");
+static_assert(offsetof(_A0x71ce6e17__DeepCopyStream, loadThread) == 0x2F0, "_A0x71ce6e17__DeepCopyStream layout");
 static_assert(offsetof(_A0x71ce6e17__DeepCopyStream, backgroundLoadProcedure) == 0x2F8, "_A0x71ce6e17__DeepCopyStream layout");
 static_assert(offsetof(_A0x71ce6e17__DeepCopyStream, unk300) == 0x300, "_A0x71ce6e17__DeepCopyStream layout");
 static_assert(offsetof(_A0x71ce6e17__DeepCopyStream, unk304) == 0x304, "_A0x71ce6e17__DeepCopyStream layout");

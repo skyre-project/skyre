@@ -67,17 +67,6 @@ extern "C" unsigned short DAT_1420cf038;
 extern "C" unsigned int* BSReadWriteLock_ctor(unsigned int* p);  // 140ce3230
 extern "C" void* NiObject_ctor(NiObject* self);  // 140edcbc0
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-namespace {
-// Struct_140efa980_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-// field names: those of NiGeometryData at the same offsets
-struct Struct_140efa980_self {
-    unsigned char _pad_0[0x10];
-    unsigned short vertices;  // 10
-    unsigned char _pad_12[0x16];
-    void* vertex;  // 28
-};
-static_assert(sizeof(Struct_140efa980_self) == 0x30, "Struct_140efa980_self layout");
-}
 struct MemoryManager;
 // Opaque_14041b290_glareColors: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14041b290_glareColors;
@@ -590,13 +579,12 @@ NiGeometryData* NiGeometryData::DeletingDtor(unsigned int flags /* src: GUESS (m
 // sub_140efa980  name: NiGeometryData::CreateVertices  // src: LE_MAP (?CreateVertices@NiGeometryData@@QAEX_N@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 void NiGeometryData::CreateVertices(char zeroFill /* src: GUESS (medium) */) {
     SKD_FN(140efa980);
-    Struct_140efa980_self* self /* src: GUESS (medium) */ = (Struct_140efa980_self*)this;
-    if (self->vertex == 0) {
-        unsigned short count = self->vertices;  // src: GUESS (medium)
-        self->vertex = MemoryManager::Instance().Allocate(0xCLL * count, 0x10u, 1);
+    if (this->vertex == 0) {
+        unsigned short count = this->vertices;  // src: GUESS (medium)
+        this->vertex = (NiPoint3*)MemoryManager::Instance().Allocate(0xCLL * count, 0x10u, 1);
     }
     if (zeroFill)
-        memset(self->vertex, 0, 0xCLL * self->vertices);
+        memset(this->vertex, 0, 0xCLL * this->vertices);
 }
 
 // sub_140efaae0  name: NiGeometryData::StoreNormalBinormalTangent  // src: FO4_PDB (?StoreNormalBinormalTangent@NiGeometryData@@QEAAXW4DataFlags@1@@Z, matched within its source file (tools: small pool), confidence: medium: score 14.6, gap 9.9)

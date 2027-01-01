@@ -28,13 +28,8 @@
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
+#include "second_base.h"
 
-namespace {
-// Struct_1407a3fd0_handler_b: the fields this code uses; src: SHAPE (3 accesses, class not known)
-struct Struct_1407a3fd0_handler_b {
-    void* unk00;  // 00
-};
-}
 namespace {
 // Struct_1407a3fd0_unk08_b: the fields this code uses; src: SHAPE (class not known)
 struct Struct_1407a3fd0_unk08_b {
@@ -66,15 +61,6 @@ static_assert(sizeof(Struct_1407a3fd0_unk08) == 0x1C, "Struct_1407a3fd0_unk08 la
 }
 
 namespace {
-// Struct_1407a3fd0_handler_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407a3fd0_handler_2 {
-    unsigned char _pad_0[0x18];
-    unsigned int lock;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407a3fd0_handler_2) == 0x1C, "Struct_1407a3fd0_handler_2 layout");
-}
-
-namespace {
 // Struct_1407a3fd0_sub70: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407a3fd0_sub70 {
     unsigned char _pad_0[0x18];
@@ -99,22 +85,6 @@ struct Struct_1407a3fd0_DAT_1420b8168 {
     float settingValue;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407a3fd0_DAT_1420b8168) == 0xC, "Struct_1407a3fd0_DAT_1420b8168 layout");
-}
-
-namespace {
-// Struct_1407a3fd0_handler: the part of an object this function uses; src: SHAPE (a view, used as MovementHandlerAgentPlayerControls by the code it comes from or goes to, field names from there)
-struct Struct_1407a3fd0_handler {
-    unsigned char _pad_0[0x10];
-    void* unk10;  // 10
-    unsigned char _pad_18[0x8];
-    int mode;  // 20  src: GUESS (medium)
-    unsigned char _pad_24[0x4];
-    char* registerInterface;                        // 28
-    float dampenTime;                        // 30  src: GUESS (low)
-    unsigned char unk34;                // 34
-    unsigned char _pad_35[0x3];
-};
-static_assert(sizeof(Struct_1407a3fd0_handler) == 0x38, "Struct_1407a3fd0_handler layout");
 }
 
 namespace {
@@ -329,9 +299,9 @@ long long MovementHandlerAgentPlayerControls::Init(BSPathingStreamSimpleBufferRe
 // Runs under the read lock at a1+0x18.
 void MovementHandlerAgentPlayerControls::UpdateSmallDelta(Struct_1407a3fd0* io /* src: GUESS (medium) */) {
     SKD_FN(1407a3fd0);
-    MovementHandlerAgentPlayerControls* handler /* src: GUESS (medium) */ = this;
-    RdGuard guard((unsigned*)&((Struct_1407a3fd0_handler_2*)handler)->lock);
-    IMovementState* obj = (IMovementState*)*(char**)&((Struct_1407a3fd0_handler_b*)handler)[-1].unk00;
+    const WholeObject<MovementHandlerAgentPlayerControls, 0x18> self(this);  // called through the IMovementHandlerAgent part at 18
+    RdGuard guard((unsigned int*)self->lock);
+    IMovementState* obj = (IMovementState*)self->movementState;
 
     float params[11];  // src: GUESS (low)
     for (int i = 0; i < 11; ++i)
@@ -399,7 +369,7 @@ void MovementHandlerAgentPlayerControls::UpdateSmallDelta(Struct_1407a3fd0* io /
             speedCl = (speedCl < 1.0f) ? speedCl : 1.0f;
             float gain = PlayerControls_GetLerpGraphValue(playerControls, 0, speedCl);  // src: GUESS (low)
             char useAlt = PlayerControls_QIsRunning(PlayerControls_pInstance);  // src: GUESS (low)
-            float speedFactor = useAlt ? IMovementState_GetMaxSpeed(((Struct_1407a3fd0_handler_b*)handler)[-1].unk00) : IMovementState_GetMinSpeed(((Struct_1407a3fd0_handler_b*)handler)[-1].unk00);  // src: GUESS (low)
+            float speedFactor = useAlt ? IMovementState_GetMaxSpeed(self->movementState) : IMovementState_GetMinSpeed(self->movementState);  // src: GUESS (low)
             float magnitude = gain * speedFactor;  // src: GUESS (low)
             float moveVec[3];  // src: GUESS (low)
             moveVec[0] = dirX * magnitude;
@@ -409,7 +379,7 @@ void MovementHandlerAgentPlayerControls::UpdateSmallDelta(Struct_1407a3fd0* io /
         }
     }
 
-    Struct_1407a3fd0_path* steerObj = (Struct_1407a3fd0_path*)handler->registerInterface;  // src: GUESS (medium)
+    Struct_1407a3fd0_path* steerObj = (Struct_1407a3fd0_path*)self->inputHistory;  // src: GUESS (medium)
     if (steerObj && ((unsigned char (*)(char*))(*(const PlayerCharacter_vtbl**)(g_pPlayer))->Is3rdPersonVisible)((char*)g_pPlayer)) {
         float steerLimit[3];  // src: GUESS (low)
         steerLimit[0] = steerLimit[1] = steerLimit[2] = 3.4028234663852886e+38f;
@@ -427,7 +397,7 @@ void MovementHandlerAgentPlayerControls::UpdateSmallDelta(Struct_1407a3fd0* io /
             steerP1 = steerLimit[1];
         }
         if (!(speed >= 5.0f)) {
-            const ControllerInputTimedBuffer* history = (ControllerInputTimedBuffer*)handler->registerInterface;  // src: GUESS (high)
+            const ControllerInputTimedBuffer* history = (ControllerInputTimedBuffer*)self->inputHistory;  // src: GUESS (high)
             heading = history->samples[history->LastSample()].input.direction;
         }
         ControllerInputTimedBuffer::InputFrameData steerIn;  // src: GUESS (medium)
@@ -439,13 +409,13 @@ void MovementHandlerAgentPlayerControls::UpdateSmallDelta(Struct_1407a3fd0* io /
         steerOut.speed = 0.0f;
         steerOut.events.capacity = (int)0x80000000;
         BSTArrayBase_ctor((char*)&steerOut.events.size);
-        sub_1407a4e50((ControllerInputTimedBuffer*)handler->registerInterface, &steerIn, steerP0, steerP1, &steerOut);
+        sub_1407a4e50((ControllerInputTimedBuffer*)self->inputHistory, &steerIn, steerP0, steerP1, &steerOut);
 
         unsigned char reqA = 0, reqB = 0, reqC = 0;  // src: GUESS (low)
-        IMovementControllerRegisterInterface* ownerA = (IMovementControllerRegisterInterface*)(*(void**)&handler->movementState);  // src: GUESS (medium)
+        IMovementControllerRegisterInterface* ownerA = (IMovementControllerRegisterInterface*)self->registerInterface;  // src: GUESS (medium)
         if (ownerA) {
             char* itf = (char*)ownerA->GetInterface_3(IMovementMessageInterface_TypeString);
-            if (itf && handler->lock[4] != 0) {
+            if (itf && self->freezeDirectionOnLargeDelta != 0) {
                 for (unsigned i = 0; i < steerOut.events.size; ++i) {
                     unsigned val = steerOut.events.Data()[i];
                     if (val == ControllerInputTimedBuffer::kDirectionChangeStart) {
@@ -468,11 +438,11 @@ void MovementHandlerAgentPlayerControls::UpdateSmallDelta(Struct_1407a3fd0* io /
         }
 
         if (limitFallback && (reqA || reqC)) {
-            char* ownerB = (char*)(*(void**)&handler->movementState);  // src: GUESS (low)
+            char* ownerB = (char*)self->registerInterface;  // src: GUESS (low)
             if (ownerB) {
                 char* ifaceB = ((char* (*)(char*, void*))(*(const MovementControllerAI_vtbl**)ownerB)->GetInterface_3)(ownerB, IMovementSelectIdle_TypeString);  // src: GUESS (low)
                 if (ifaceB && !((IMovementSelectIdle*)ifaceB)->IsWaitingForIdle()) {
-                    Struct_1407a3fd0_path_2* path = (Struct_1407a3fd0_path_2*)handler->registerInterface;  // src: GUESS (low)
+                    Struct_1407a3fd0_path_2* path = (Struct_1407a3fd0_path_2*)self->inputHistory;  // src: GUESS (low)
                     if (path && !(((Struct_1407a3fd0_DAT_1420b8168*)Setting_fControllerBufferDepth_Controls)->settingValue > path->bufferedTime) && path->unk214 == 0) {
                         unsigned firstIdx = path->firstIndex;  // src: GUESS (low)
                         if (firstIdx != 0xffffffffu) {
@@ -517,12 +487,12 @@ void MovementHandlerAgentPlayerControls::UpdateSmallDelta(Struct_1407a3fd0* io /
 
         heading = steerOut.direction;
         speed = steerOut.speed;
-        if (handler->lock[4] && reqB) {
+        if (self->freezeDirectionOnLargeDelta && reqB) {
             speed = obj->DoGetMovementSpeed();
         } else {
             if (baseSpeed - speed > fMaxMoveRampDownDelta_Controls)
                 speed = baseSpeed - fMaxMoveRampDownDelta_Controls;
-            if (((Struct_1407a3fd0_DAT_1420b80f0*)Setting_bDampenPlayerControls_Controls)->isEnabled && 0.0f < ((Struct_1407a3fd0_handler*)handler)->dampenTime) {
+            if (((Struct_1407a3fd0_DAT_1420b80f0*)Setting_bDampenPlayerControls_Controls)->isEnabled && 0.0f < self->controllerDampenTime) {
                 angles[0] = 0.0f;
                 float srcVec[4];  // src: GUESS (low)
                 srcVec[3] = obj->DoGetMovementSpeed();
@@ -534,7 +504,7 @@ void MovementHandlerAgentPlayerControls::UpdateSmallDelta(Struct_1407a3fd0* io /
                 dstVec[1] = 0.0f;
                 dstVec[2] = heading;
                 dstVec[3] = speed;
-                float c = params[5] / ((Struct_1407a3fd0_handler*)handler)->dampenTime;  // src: GUESS (low)
+                float c = params[5] / self->controllerDampenTime;  // src: GUESS (low)
                 float R4[4];  // src: GUESS (low)
                 R4[0] = NiPoint3_ZERO;
                 R4[1] = g_HighProcessData_ctor_float;
@@ -560,7 +530,7 @@ void MovementHandlerAgentPlayerControls::UpdateSmallDelta(Struct_1407a3fd0* io /
     out->unk14 = g_HighProcessData_ctor_float;
     out->unk18 = g_HighProcessData_ctor_float_2;
     out->unk0C = 0;
-    int mode = ((Struct_1407a3fd0_handler*)handler)->mode;
+    int mode = self->inputType;
     if (mode == 0) {
         if (!(speed > 5.0f))
             speed = 0.0f;
@@ -595,11 +565,11 @@ void MovementHandlerAgentPlayerControls::LoadGame(PathingStreamLoadGame* agent /
 // sub_1407a49b0: lock at this+0x10 (acquire), store flag byte at +0x2c, release lock.
 void MovementHandlerAgentPlayerControls::SetFreezeDirectionOnLargeDelta(char flag /* src: GUESS (medium) */) {
     SKD_FN(1407a49b0);
-    MovementHandlerAgentPlayerControls* self /* src: GUESS (high) */ = this;
-    char* lock = (char*)&self->movementState;  // src: GUESS (medium) BSReadWriteLock at +0x10
+    const WholeObject<MovementHandlerAgentPlayerControls, 0x20> self(this);  // called through the IMovementSetPlayerControls part at 20
+    char* lock = (char*)self->lock;  // src: GUESS (medium) BSReadWriteLock at +0x10
     try {
         BSReadWriteLock_LockForWrite((volatile unsigned long*)lock);
-        ((char*)self)[0x2c] = flag;
+        self->freezeDirectionOnLargeDelta = flag;
         if (lock)
             BSReadWriteLock_UnlockForWrite(lock);
     } catch (...) {
@@ -611,13 +581,11 @@ void MovementHandlerAgentPlayerControls::SetFreezeDirectionOnLargeDelta(char fla
 // sub_1407a4a10: store int at +0x18 after locking +0x10 via sub_140ce32d0, then release via sub_140ce3520 if non-null.
 void MovementHandlerAgentPlayerControls::SetInputType(int aeInputType /* name src: FO4_PDB */) {
     SKD_FN(1407a4a10);
-    // `this` is the IMovementSetPlayerControls sub-object at +0x20 (retail: MovementHandlerAgentPlayerControls's vtable for IMovementSetPlayerControls, slot 0x3); the object is `outer`
-    MovementHandlerAgentPlayerControls* outer = reinterpret_cast<MovementHandlerAgentPlayerControls*>(reinterpret_cast<char*>(this) - 0x20);
-    MovementHandlerAgentPlayerControls* a1 = this;
+    const WholeObject<MovementHandlerAgentPlayerControls, 0x20> self(this);  // called through the IMovementSetPlayerControls part at 20
     try {
-        clib::BSReadWriteLock* rwLock = (clib::BSReadWriteLock*)&outer->lock[0];  // src: GUESS (confidence: medium)
+        clib::BSReadWriteLock* rwLock = (clib::BSReadWriteLock*)self->lock;  // src: GUESS (confidence: medium)
         BSReadWriteLock_LockForWrite((volatile unsigned long*)rwLock);
-        outer->inputType = aeInputType;
+        self->inputType = aeInputType;
         if (rwLock)
             BSReadWriteLock_UnlockForWrite((char*)rwLock);
     } catch (...) {

@@ -122,23 +122,6 @@ extern "C" void BSThread_SetPriority(void*, int);  // 140ce4260
 extern "C" void* DAT_1436991f8;
 extern "C" void* DAT_143699200;
 namespace {
-// Struct_141594a90_base_3: the part of an object this function uses; src: SHAPE (a view, used as BSSystemMonitor by the code it comes from or goes to, field names from there)
-struct Struct_141594a90_base_3 {
-    unsigned char _pad_0[0x18];
-    unsigned char threadSocket[0x80];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSSystemMonitor)
-    unsigned char threadMemOps[0x8];           // 98  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_141594a90_base_3) == 0xA0, "Struct_141594a90_base_3 layout");
-}
-namespace {
-// Struct_141594a90_base_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141594a90_base_2 {
-    unsigned char _pad_0[0x8];
-    unsigned char clientMemOpMessageEvent[0x8];  // 08  src: SHAPE (embedded object: address only)  // src: FO4_PDB (confidence: medium) (BSSystemMonitor::ClientMemOpMessageEvent)
-};
-static_assert(sizeof(Struct_141594a90_base_2) == 0x10, "Struct_141594a90_base_2 layout");
-}
-namespace {
 // Struct_141594a90_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141594a90_base {
     unsigned char _pad_0[0x8];
@@ -955,10 +938,9 @@ int BSSystemMonitor::CreateThreads() {
 // Signals the event at self+8, calls sub_140ce4190 on self+0x98, then tail-calls it on self+0x18.
 void BSSystemMonitor::TerminateThreads() {
     SKD_FN(141594a90);
-    Struct_141594a90_base_2* base /* src: GUESS (medium) byte base for the field offsets below */ = (Struct_141594a90_base_2*)this;
-    SetEvent(*(HANDLE*)base->clientMemOpMessageEvent);
-    ((void (*)(void* thread /* src: GUESS (medium) BSThread::Shutdown argument */))BSThread_Close)(((Struct_141594a90_base_3*)base)->threadMemOps);
-    ((void (*)(void* thread /* src: GUESS (medium) BSThread::Shutdown argument */))BSThread_Close)(((Struct_141594a90_base_3*)base)->threadSocket);
+    SetEvent(this->clientMemOpMessageEvent);
+    ((void (*)(void* thread /* src: GUESS (medium) BSThread::Shutdown argument */))BSThread_Close)(&this->threadMemOps);
+    ((void (*)(void* thread /* src: GUESS (medium) BSThread::Shutdown argument */))BSThread_Close)(&this->threadSocket);
 }
 
 // sub_141594ad0  name: BSSystemMonitor::ProcessSocketBuffer  // src: FO4_PDB (order: between 141594a90 and 141595840; bytes partly alike, no other candidate close, 2 direct neighbours paired; FO4 size 130, here 117)

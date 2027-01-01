@@ -14,10 +14,11 @@ struct BSResource___A0x5f811faa__LooseFileAsyncStream {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~BSResource___A0x5f811faa__LooseFileAsyncStream(); // slot 000 (no vtable struct)
 
-    clib::BSFixedString unk08;                // 08  BSFixedString
-    clib::BSFixedString unk10;                // 10  BSFixedString
-    clib::BSFixedString unk18;                // 18  BSFixedString
-    unsigned char _pad_20[0x10];
+    clib::BSFixedString pathPrefix;           // 08  BSFixedString  // src: GUESS (confidence: medium) (first of the three strings concatenated into the file path)
+    clib::BSFixedString pathDirectory;        // 10  BSFixedString  // src: GUESS (confidence: medium) (middle of the three strings concatenated into the file path)
+    clib::BSFixedString fileName;             // 18  BSFixedString  // src: GUESS (confidence: medium) (last of the three strings concatenated into the file path)
+    uint32_t fileStatus;                      // 20  std::uint32_t  // src: GUESS (confidence: medium) (start of the system file object: result of the last file call below, mode bits in 0xA0000000)
+    unsigned char _pad_24[0xC];
     void* __vftable_BSResource__AsyncStream_; // 30
     uint32_t totalSize;                       // 38  std::uint32_t
     uint32_t unk0C;                           // 3C  std::uint32_t
@@ -26,6 +27,9 @@ struct BSResource___A0x5f811faa__LooseFileAsyncStream {
     uint32_t unk18_48;                        // 48  std::uint32_t
     unsigned char _pad_4C[0x4];
     uint64_t functor;                         // 50  std::uint64_t  // src: GUESS (confidence: high) +0x50 (old: unk50)
+    unsigned char _pad_58[0x38];
+    volatile long openCount;                  // 90  // src: GUESS (confidence: medium) (counted up on open, down on close; the first and the last caller do the work)
+    unsigned char _pad_94[0x4];
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSResource___A0x5f811faa__LooseFileAsyncStream* Destruct_140ed57d0(char flags /* src: GUESS (medium) bit 0 = free the object */); // sub_140ed57d0
@@ -38,10 +42,10 @@ struct BSResource___A0x5f811faa__LooseFileAsyncStream {
     SKD_METHOD int ProcessRequest(long long request /* src: GUESS (low) */); // sub_140ed6420
 };
 
-static_assert(sizeof(BSResource___A0x5f811faa__LooseFileAsyncStream) == 0x58, "BSResource___A0x5f811faa__LooseFileAsyncStream layout");
-static_assert(offsetof(BSResource___A0x5f811faa__LooseFileAsyncStream, unk08) == 0x08, "BSResource___A0x5f811faa__LooseFileAsyncStream layout");
-static_assert(offsetof(BSResource___A0x5f811faa__LooseFileAsyncStream, unk10) == 0x10, "BSResource___A0x5f811faa__LooseFileAsyncStream layout");
-static_assert(offsetof(BSResource___A0x5f811faa__LooseFileAsyncStream, unk18) == 0x18, "BSResource___A0x5f811faa__LooseFileAsyncStream layout");
+static_assert(sizeof(BSResource___A0x5f811faa__LooseFileAsyncStream) == 0x98, "BSResource___A0x5f811faa__LooseFileAsyncStream layout");
+static_assert(offsetof(BSResource___A0x5f811faa__LooseFileAsyncStream, pathPrefix) == 0x08, "BSResource___A0x5f811faa__LooseFileAsyncStream layout");
+static_assert(offsetof(BSResource___A0x5f811faa__LooseFileAsyncStream, pathDirectory) == 0x10, "BSResource___A0x5f811faa__LooseFileAsyncStream layout");
+static_assert(offsetof(BSResource___A0x5f811faa__LooseFileAsyncStream, fileName) == 0x18, "BSResource___A0x5f811faa__LooseFileAsyncStream layout");
 static_assert(offsetof(BSResource___A0x5f811faa__LooseFileAsyncStream, __vftable_BSResource__AsyncStream_) == 0x30, "BSResource___A0x5f811faa__LooseFileAsyncStream layout");
 static_assert(offsetof(BSResource___A0x5f811faa__LooseFileAsyncStream, totalSize) == 0x38, "BSResource___A0x5f811faa__LooseFileAsyncStream layout");
 static_assert(offsetof(BSResource___A0x5f811faa__LooseFileAsyncStream, unk0C) == 0x3C, "BSResource___A0x5f811faa__LooseFileAsyncStream layout");

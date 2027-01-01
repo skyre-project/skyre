@@ -24,15 +24,6 @@ struct Struct_14028c1c0_block {
 static_assert(sizeof(Struct_14028c1c0_block) == 0x18, "Struct_14028c1c0_block layout");
 }
 struct MemoryManager;
-namespace {
-// Struct_14028c1c0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-// field names: those of TESObjectWEAP at the same offsets
-struct Struct_14028c1c0_self {
-    unsigned char _pad_0[0x168];
-    void* weaponData;  // 168
-};
-static_assert(sizeof(Struct_14028c1c0_self) == 0x170, "Struct_14028c1c0_self layout");
-}
 extern "C" float DAT_1431a56a4;
 extern "C" void operator_delete_sized(void* block, unsigned long long size);
 extern "C" unsigned int DAT_14369a278;
@@ -62,9 +53,8 @@ extern "C" uint8_t DAT_14207b170;
 // sub_14028baf0: returns clamped index from byte at +0x19C if flag 0x20 at +0x19E is set, else -1
 uint32_t TESObjectWEAP::GetFlaggedClampedIndex() {
     SKD_FN(14028baf0);
-    const Struct_14028baf0* weaponRecord = (const Struct_14028baf0*)this;
-    if (((const uint8_t)weaponRecord->unk19E & 0x20) != 0) {
-        uint32_t v = (uint32_t)(const uint8_t)weaponRecord->unk19C + 0x2Eu;
+    if (((const uint8_t)(char)this->weaponData.flags & 0x20) != 0) {
+        uint32_t v = (uint32_t)(const uint8_t)this->weaponData.embeddedWeaponAV + 0x2Eu;
         if (v >= 0x35u)
             v = 0x34u;
         return v;
@@ -99,12 +89,11 @@ float TESObjectWEAP::GetCombatWeaponType() {
 // sub_14028c1c0: if v != DAT_1431a56a4 and self->[0x168] is null, lazily allocate 0x1c bytes into it; then store v at result+0x14 and return result.
 void* TESObjectWEAP::GetStaggerArmorRating(float value /* src: GUESS (medium) */) {
     SKD_FN(14028c1c0);
-    Struct_14028c1c0_self* self = (Struct_14028c1c0_self*)this;
     Struct_14028c1c0_block* block;  // src: GUESS (low)
-    if (value != g_TESFile_LoadDNAMData_float_5 && !self->weaponData) {
-        self->weaponData = MemoryManager::Instance().Allocate(0x1c, 0, 0);
+    if (value != g_TESFile_LoadDNAMData_float_5 && !this->weaponData.rangedData) {
+        this->weaponData.rangedData = MemoryManager::Instance().Allocate(0x1c, 0, 0);
     }
-    block = (Struct_14028c1c0_block*)self->weaponData;
+    block = (Struct_14028c1c0_block*)this->weaponData.rangedData;
     if (block)
         block->staggerArmorRating = value;
     return block;  // src: GUESS (low)

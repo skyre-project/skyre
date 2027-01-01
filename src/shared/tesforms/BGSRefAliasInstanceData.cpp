@@ -39,15 +39,6 @@ struct Struct_1401874d0_owner {
 };
 static_assert(sizeof(Struct_1401874d0_owner) == 0x20, "Struct_1401874d0_owner layout");
 }
-namespace {
-// Struct_1401874d0_pair: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-// field names: those of BGSRefAliasInstanceData at the same offsets
-struct Struct_1401874d0_pair {
-    unsigned long long quest;           // 00  // src: FO4_PDB (confidence: medium) (BGSRefAliasInstanceData::pQuest)
-    unsigned long long alias;           // 08
-};
-static_assert(sizeof(Struct_1401874d0_pair) == 0x10, "Struct_1401874d0_pair layout");
-}
 extern "C" unsigned long long BGSSaveGameBuffer_SaveFormID_39b00(BGSSaveGameBuffer*, const TESForm*, int);  // 140639b00
 
 // sub_1401873a0  name: BGSRefAliasInstanceData::LoadGame  // src: FO4_PDB (order: between 1401869c0 and 140187920; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 208, here 294)
@@ -92,10 +83,9 @@ void BGSRefAliasInstanceData::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (
 // sub_1401874d0: writes a dword (a1[1]->+0x18, or -1 if a1[1] is null) to a2 via sub_140639f00 after sub_140639b00(a2, a1[0], 0).
 void BGSRefAliasInstanceData::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */) {
     SKD_FN(1401874d0);
-    Struct_1401874d0_pair* pair /* src: GUESS (low) */ = (Struct_1401874d0_pair*)this;
     unsigned int value;  // src: GUESS (medium) - dword written to buf
-    ((void (*)(char*, unsigned long long, unsigned))BGSSaveGameBuffer_SaveFormID_39b00)((char*)buf, pair->quest, 0);
-    Struct_1401874d0_owner* owner = (Struct_1401874d0_owner*)pair->alias;  // src: GUESS (low) - object whose +0x18 is written
+    ((void (*)(char*, unsigned long long, unsigned))BGSSaveGameBuffer_SaveFormID_39b00)((char*)buf, (unsigned long long)this->quest, 0);
+    Struct_1401874d0_owner* owner = (Struct_1401874d0_owner*)this->alias;  // src: GUESS (low) - object whose +0x18 is written
     if (owner)
         value = owner->aliasID;
     else

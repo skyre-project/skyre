@@ -17,7 +17,7 @@ struct CombatInventoryResourceManager {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     uint64_t actorValueArray;                // 00  // src: FO4_PDB (confidence: medium) CombatInventoryResourceManager::ActorValueArray (storage of the entry array at the start of the object)
-    uint64_t unk08;                          // 08
+    uint64_t entries;                        // 08  // src: GUESS (confidence: low) (the name its methods used for it)
     uint32_t unk10;                          // 10
     unsigned char _pad_14[0x4];
     unsigned char actorValueArraySize[0x8];  // 18  // src: FO4_PDB (confidence: high) CombatInventoryResourceManager::ActorValueArray.iSize (size part of the entry array built in the constructor)

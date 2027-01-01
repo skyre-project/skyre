@@ -1507,19 +1507,18 @@ void AIProcess::ClearCachedActorValues() {
 // remember `a` in +0xf0 / +0xf8 when b matches the first / second well-known tag (sub_14038fa30 / sub_14038fa40).
 void AIProcess::SetEquippedItem(TESForm* entry /* src: GUESS (medium) */, BGSEquipSlot* equipSlot /* src: GUESS (medium) */) {
     SKD_FN(1406eb1a0);
-    Struct_1406eb1a0* self = (Struct_1406eb1a0*)this;
   HeapFunctor19 functor;  // src: GUESS (medium)
   functor.vt = vtbl_1417e16e8;
-  functor.arr = &self->unkA0;
+  functor.arr = &this->equippedForms;
   unsigned newIndex;  // src: GUESS (high)
   try {
-    newIndex = BSTArrayBase_AddUninitialized(&self->unkB0, &functor, self->unkA8, 0x10);
+    newIndex = BSTArrayBase_AddUninitialized(&this->equippedForms.size, &functor, this->equippedForms.capacity, 0x10);
   } catch (...) { throw; }
-  Struct_1406eb1a0_dst* dst = &((Struct_1406eb1a0_dst*)self->unkA0)[(unsigned long long)newIndex];  // src: GUESS (medium)
+  Struct_1406eb1a0_dst* dst = &((Struct_1406eb1a0_dst*)this->equippedForms.data)[(unsigned long long)newIndex];  // src: GUESS (medium)
   dst->form = entry;
   dst->equipSlot = equipSlot;
-  if (equipSlot->CheckForSlotConflict((BGSEquipSlot*)BGSEquipSlot_GetLeftHandSlot()) != 0) *(void**)&self->unkF0 = entry;
-  if (equipSlot->CheckForSlotConflict((BGSEquipSlot*)BGSEquipSlot_GetRightHandSlot()) != 0) *(void**)&self->unkF8 = entry;
+  if (equipSlot->CheckForSlotConflict((BGSEquipSlot*)BGSEquipSlot_GetLeftHandSlot()) != 0) this->equippedObjects[0] = (TESForm*)entry;
+  if (equipSlot->CheckForSlotConflict((BGSEquipSlot*)BGSEquipSlot_GetRightHandSlot()) != 0) this->equippedObjects[1] = (TESForm*)entry;
 }
 
 // sub_1406eb260  name: AIProcess::ClearEquippedItem  // src: LE_MAP (?ClearEquippedItem@AIProcess@@QAEXPAVTESForm@@PBVBGSEquipSlot@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)

@@ -38,15 +38,8 @@
 #include "types/NiRefObject.h"
 #include "skd_ints.h"
 #include "global_names.h"  // global names
+#include "second_base.h"
 
-
-namespace {
-// Struct_141099c20_this: the fields this code uses; src: SHAPE (3 accesses, class not known)
-struct Struct_141099c20_this {
-    int flags;                          // 00  src: GUESS (medium)
-    unsigned char _pad_4[0x114];        // 04
-};
-}
 
 namespace {
 // Struct_14109a270_entPair: the fields this code uses; src: SHAPE (2 accesses, class not known)
@@ -114,17 +107,6 @@ struct Struct_14109a720_a2 {
     unsigned char rigidBodyCinfo[0x8];  // 130  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14109a720_a2) == 0x138, "Struct_14109a720_a2 layout");
-}
-
-namespace {
-// Struct_14109a720_this: the part of an object this function uses; src: SHAPE (a view, used as bhkCharRigidBodyController by the code it comes from or goes to, field names from there)
-struct Struct_14109a720_this {
-    unsigned char _pad_0[0xF0];
-    float unkF0;  // F0
-    unsigned char _pad_F4[0x23C];
-    unsigned char __vftable_hkpCharacterRigidBodyListener[0x8];  // 330  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_14109a720_this) == 0x338, "Struct_14109a720_this layout");
 }
 
 namespace {
@@ -699,29 +681,29 @@ void** bhkCharRigidBodyController::Destruct() {
 // Scales a vtable-returned vector by 69.99, conditionally stores it, clears flag 0x400, then tail-calls sub_14109bec0.
 __int64 bhkCharRigidBodyController::CharacterCallback(hkpWorld* world, hkpCharacterRigidBody* characterRB) {
     SKD_FN(141099c20);
+    const WholeObject<bhkCharRigidBodyController, 0x330> self(this);  // called through the hkpCharacterRigidBodyListener part at 330
     // controller that owns the listener sub-object
-    bhkCharRigidBodyController* ctrl = (bhkCharRigidBodyController*)(((char*)this) - 0x330);  // src: GUESS (medium)
     __m128 pos;  // src: GUESS (medium)
-    ctrl->GetPositionImpl(&pos, true);
+    self->GetPositionImpl(&pos, true);
     float scale = 69.991249f;  // src: GUESS (medium)
     __m128 posYVec = _mm_shuffle_ps(pos, pos, 0x55);  // src: GUESS (low)
     float posY = _mm_cvtss_f32(_mm_shuffle_ps(posYVec, posYVec, 0)) * scale;  // src: GUESS (medium)
     float posX = _mm_cvtss_f32(_mm_shuffle_ps(pos, pos, 0)) * scale;  // src: GUESS (medium)
     float posZ = _mm_cvtss_f32(_mm_shuffle_ps(pos, pos, 0xAA)) * scale;  // src: GUESS (medium)
-    int flags = ((Struct_141099c20_this*)this)[-1].flags;  // src: GUESS (medium)
+    int flags = self->flags;  // src: GUESS (medium)
     if (!((unsigned char)(flags >> 17) & 1)) {
         // bit 17 clear: store the scaled vector back before the call
         float* comps = (float*)&pos;  // src: GUESS (low)
         comps[0] = posX;
         comps[1] = posY;
         comps[2] = posZ;
-        BSTEventSource_bhkCharacterMoveFinishEvent_Notify(((char*)this) - 0x320, (char*)&pos);
-        flags = ((Struct_141099c20_this*)this)[-1].flags;
+        BSTEventSource_bhkCharacterMoveFinishEvent_Notify((char*)&self->sinks, (char*)&pos);
+        flags = self->flags;
     }
     // clear flag 0x400 in the controller flags
-    ((Struct_141099c20_this*)this)[-1].flags = flags & 0xFFFFFBFF;
+    self->flags = flags & 0xFFFFFBFF;
     hkpCharacterRigidBodyListener_CharacterCallback((char*)this, world, characterRB);
-    return bhkCharRigidBodyController_CheckStickyCollisions((char*)ctrl);
+    return bhkCharRigidBodyController_CheckStickyCollisions((char*)self);
 }
 
 namespace character_contacts {
@@ -838,46 +820,46 @@ long long bhkCharRigidBodyController::ProcessActualPoints(hkpWorld* world, hkpCh
                                                           hkpSimpleConstraintContactMgr* mgr,
                                                           long long contactIds_) {
     SKD_FN(141099d00);
+    bhkCharRigidBodyController* const self = WholeObject<bhkCharRigidBodyController, 0x330>(this);  // called through the hkpCharacterRigidBodyListener part at 330
     using namespace character_contacts;
     const auto& contactIds = *(const clib::BSTArray<void>*)contactIds_;
-    bhkCharRigidBodyController* const controller = (bhkCharRigidBodyController*)((char*)this - 0x330);
-    const hkpCollidable* const own = OwnBody(controller);
+    const hkpCollidable* const own = OwnBody(self);
     const hkpCollidable* const* const pair = (const hkpCollidable* const*)(*(char* const*)entry + 0x18);
     const hkpCollidable* const other = pair[0] == own ? pair[1] : pair[0];
-    TellHandler(controller, other);
-    *(uint64_t*)&controller->surfaceMaterial = 0;  // and unk308
+    TellHandler(self, other);
+    *(uint64_t*)&self->surfaceMaterial = 0;  // and unk308
 
     const int numContacts = (int)contactIds.capacity;
     for (int i = 0; i < numContacts; ++i) {
         const unsigned short id = ((const unsigned short*)contactIds.data)[i];
         ContactPoint& point = *(ContactPoint*)mgr->getContactPoint(id);
         ContactProperties* const properties = (ContactProperties*)mgr->getContactPointProperties(id);
-        const float friction = controller->flags & kNoFriction ? 0.0f : kFloat_255;  // 255
+        const float friction = self->flags & kNoFriction ? 0.0f : kFloat_255;  // 255
         QuantizeFloatToByte(&properties->friction, (const int*)&friction);
         RootPoint seen(point, pair, *mgr->contactConstraintData.atom, properties);
         if (pair[0] != own) seen.TurnAround(own);
         const float slope = Z(seen.point.normal);
 
         char* const body = sub_14109c4a0((char*)other);
-        if (body && controller->flags & kRecordHits && bhkCharacterController_IsHurtfulBody(body))
-            bhkCharacterController_ProcessHurtfulBody((char*)controller, body, &point.position);
+        if (body && self->flags & kRecordHits && bhkCharacterController_IsHurtfulBody(body))
+            bhkCharacterController_ProcessHurtfulBody((char*)self, body, &point.position);
         if ((other->broadPhaseHandle.collisionFilterInfo & kLayerMask) == kCharacterLayer) {
-            TouchCharacter(controller, other, point);
+            TouchCharacter(self, other, point);
         } else {
-            if (body && slope >= 0.0f) bhkCharacterController_SetSupportMaterial((char*)controller, (char*)&seen);
-            if (slope >= *(const float*)&controller->maxSlope) {
-                if (IsStateKept(controller)) controller->flags |= kCanJump;
-            } else if (bhkCharacterController_IsStep((char*)controller, (char*)&seen)) {
-                controller->flags |= kTryStep;
-                if (IsStateKept(controller)) controller->flags |= kCanJump;
+            if (body && slope >= 0.0f) bhkCharacterController_SetSupportMaterial((char*)self, (char*)&seen);
+            if (slope >= *(const float*)&self->maxSlope) {
+                if (IsStateKept(self)) self->flags |= kCanJump;
+            } else if (bhkCharacterController_IsStep((char*)self, (char*)&seen)) {
+                self->flags |= kTryStep;
+                if (IsStateKept(self)) self->flags |= kCanJump;
                 MakeWalkable(point, pair[0] == own);
             }
         }
         CollectedPoint collected = {point, point.normal, own, other};
-        ((hkpCdPointCollector*)controller->pointCollector)->addCdPoint(&collected);
+        ((hkpCdPointCollector*)self->pointCollector)->addCdPoint(&collected);
     }
-    if (controller->flags & kAllowJumpNoContact) controller->flags |= kCanJump;
-    bhkCharacterController_ProcessContactEvents(controller->pointCollector);
+    if (self->flags & kAllowJumpNoContact) self->flags |= kCanJump;
+    bhkCharacterController_ProcessContactEvents(&self->pointCollector);
     return hkpCharacterRigidBodyListener_ProcessActualPoints(this, world, characterRB, entry, mgr, contactIds_);
 }
 
@@ -1007,7 +989,7 @@ char bhkCharRigidBodyController::Initialize(char* initData /* src: GUESS (medium
 
     ((Struct_14109a720_a2*)initData)->bodyFilterInfo = ((Struct_14109a720_a2*)initData)->filterInfo;
     ((Struct_14109a720_a2*)initData)->shape = raw->unk10;
-    _mm_storeu_ps((float*)&((Struct_14109a720_a2*)initData)->unk100[0], _mm_loadu_ps(&((Struct_14109a720_this*)this)->unkF0));
+    _mm_storeu_ps((float*)&((Struct_14109a720_a2*)initData)->unk100[0], _mm_loadu_ps((const float*)this->fakeSupportStart));
     ((Struct_14109a720_a2*)initData)->unkF8 = 0x42480000;
 
     ((bhkSerializable*)&this->charRigidBody)->Init((char*)&((Struct_14109a720_a2*)initData)->rigidBodyCinfo[0]);
@@ -1039,7 +1021,7 @@ char bhkCharRigidBodyController::Initialize(char* initData /* src: GUESS (medium
         ahkpWorld* worldRecord = (ahkpWorld*)(char*)((bhkSerializable*)&this->charRigidBody)->GetWorld1();
         char* lockTarget = worldRecord ? (char*)worldRecord->userData : nullptr;
         WorldLock lock(lockTarget);
-        hkpCharacterRigidBody_setListener((char*)rigidHandle, (char*)((Struct_14109a720_this*)this)->__vftable_hkpCharacterRigidBodyListener);
+        hkpCharacterRigidBody_setListener((char*)rigidHandle, (char*)&this->__vftable_hkpCharacterRigidBodyListener);
     }
 
     bhkWorld* worldObj = (bhkWorld*)((Struct_14109a720_a2*)initData)->world;

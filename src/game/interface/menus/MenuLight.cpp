@@ -66,17 +66,16 @@ typedef __int64 (*FreeFn)(__int64, unsigned);
 // sub_14098bf90: recursive child release, then locked ref-drop of [self+0x28] (tail-calls vtbl+8 at zero).
 long long MenuLight::ClearLights() {
     SKD_FN(14098bf90);
-    Struct_14098bf90_self* self = (Struct_14098bf90_self*)this;
     long long result = 0;
-    Struct_14098bf90_child* child = (Struct_14098bf90_child*)self->next;  // src: GUESS (medium) first child pointer at +0x30
+    Struct_14098bf90_child* child = (Struct_14098bf90_child*)this->next;  // src: GUESS (medium) first child pointer at +0x30
     if (child)
         result = MenuLight_ClearLights((Struct_14098bf90_self*)child);
-    if (self->light) {
-        ShadowSceneNode_RemoveLight_0d120(UI3DSceneManager_pInstance->shadowSceneNode, &self->light);
-        result = ((long long (*)(char*, char*))(*(const NiNode_vtbl**)(*(char**)&UI3DSceneManager_pInstance->shadowSceneNode))->DetachChild2)(((char*)UI3DSceneManager_pInstance->shadowSceneNode), self->light->unk48);
-        volatile long* refObj = (volatile long*)self->light;  // src: GUESS (low) refcounted object at +0x28
+    if (this->light) {
+        ShadowSceneNode_RemoveLight_0d120(UI3DSceneManager_pInstance->shadowSceneNode, &this->light);
+        result = ((long long (*)(char*, char*))(*(const NiNode_vtbl**)(*(char**)&UI3DSceneManager_pInstance->shadowSceneNode))->DetachChild2)(((char*)UI3DSceneManager_pInstance->shadowSceneNode), ((Struct_14098bf90_self_unk28*)this->light)->unk48);
+        volatile long* refObj = (volatile long*)this->light;  // src: GUESS (low) refcounted object at +0x28
         if (refObj) {
-            self->light = 0;
+            this->light = 0;
             result = (unsigned)_InterlockedExchangeAdd(refObj + 2, -1);
             if ((int)result == 1)
                 return ((long long (*)(volatile long*))(*(const NiRefObject_vtbl**)refObj)->DeleteThis)(refObj);

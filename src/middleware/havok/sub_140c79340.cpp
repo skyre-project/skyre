@@ -4,6 +4,8 @@
 #include <cstddef>
 #include <intrin.h>
 #include <xmmintrin.h>
+#include "types/hkpFastMeshShape.h"
+#include "second_base.h"
 
 namespace {
 // Struct_140c79340_meshData: the fast mesh's vertex and index data, at shape +0x28; src: SHAPE (class not known)
@@ -23,26 +25,6 @@ static_assert(sizeof(Struct_140c79340_meshData) == 0x50, "Struct_140c79340_meshD
 static_assert(offsetof(Struct_140c79340_meshData, triangleStride) == 0x1C, "triangleStride");
 static_assert(offsetof(Struct_140c79340_meshData, keyMask) == 0x20, "keyMask");
 static_assert(offsetof(Struct_140c79340_meshData, materialOffset) == 0x48, "materialOffset");
-
-// Struct_140c79340_fastMesh: the fields of the fast mesh shape this function uses; src: SHAPE (class not known)
-struct Struct_140c79340_fastMesh {
-    unsigned char _pad_0[0x10];
-    __m128 scale;  // 10  // src: GUESS (confidence: medium) (multiplies every vertex)
-    unsigned char _pad_20[0x8];
-    Struct_140c79340_meshData* meshData;  // 28  // src: GUESS (confidence: medium)
-    unsigned char _pad_30[0x8];
-    unsigned short* materialIds;        // 38  // src: GUESS (confidence: medium) (one id per child)
-    int hasMaterialIds;                 // 40  // src: GUESS (confidence: medium) (0 = no id table)
-    unsigned char _pad_44[0x4];
-    unsigned char flag;  // 48  // src: GUESS (confidence: low) (copied into the child shape)
-    unsigned char _pad_49[0x3];
-    float radius;  // 4C  // src: GUESS (confidence: medium) (copied into the child shape)
-};
-static_assert(sizeof(Struct_140c79340_fastMesh) == 0x50, "Struct_140c79340_fastMesh layout");
-static_assert(offsetof(Struct_140c79340_fastMesh, meshData) == 0x28, "meshData");
-static_assert(offsetof(Struct_140c79340_fastMesh, hasMaterialIds) == 0x40, "hasMaterialIds");
-static_assert(offsetof(Struct_140c79340_fastMesh, flag) == 0x48, "flag");
-static_assert(offsetof(Struct_140c79340_fastMesh, radius) == 0x4C, "radius");
 
 // Struct_140c79340_triangle: the child triangle the function builds in the caller's buffer; src: SHAPE (class not known)
 struct Struct_140c79340_triangle {
@@ -71,8 +53,9 @@ static_assert(offsetof(Struct_140c79340_triangle, vertexA) == 0x30, "vertexA");
 // vtbl_1419ea130: the vftable written into the child triangle; src: GUESS (confidence: high) (hkpTriangleShape, named by the packet's hint and the shape it builds)
 extern "C" char vtbl_1419ea130;
 
-extern "C" Struct_140c79340_triangle* sub_140c79340(Struct_140c79340_fastMesh* self /* src: GUESS (high) */, int key /* src: GUESS (high) */, Struct_140c79340_triangle* buffer /* src: GUESS (high) */) {
-    const Struct_140c79340_meshData* mesh = self->meshData;
+extern "C" Struct_140c79340_triangle* sub_140c79340(void* basePart /* src: GUESS (high) */, int key /* src: GUESS (high) */, Struct_140c79340_triangle* buffer /* src: GUESS (high) */) {
+    const WholeObject<hkpFastMeshShape, 0x20> self(basePart);  // called through the hkpShapeContainer part at 20
+    const Struct_140c79340_meshData* mesh = (Struct_140c79340_meshData*)self->subparts.data;
     const int stride = mesh->vertexStride;
     const int keyInPrimitive = key & mesh->keyMask;
     const unsigned short* primitive = (const unsigned short*)(mesh->indices + (unsigned int)(key * mesh->triangleStride));
@@ -82,8 +65,8 @@ extern "C" Struct_140c79340_triangle* sub_140c79340(Struct_140c79340_fastMesh* s
     const int offsetC = (int)primitive[(keyInPrimitive ^ 1) + 1] * stride;
 
     unsigned short materialId = 0;
-    if (self->hasMaterialIds != 0)
-        materialId = self->materialIds[key + mesh->materialOffset];
+    if (self->weldingInfo.size != 0)
+        materialId = self->weldingInfo.items[key + mesh->materialOffset];
 
     if (buffer) {
         buffer->radius = self->radius;
@@ -93,14 +76,14 @@ extern "C" Struct_140c79340_triangle* sub_140c79340(Struct_140c79340_fastMesh* s
         buffer->shapeType = 3;
         buffer->vtbl = &vtbl_1419ea130;
         buffer->materialId = materialId;
-        buffer->flag2A = self->flag;
+        buffer->flag2A = self->weldingType;
         buffer->unk2B = 0;
     } else {
         buffer = nullptr;
     }
 
-    buffer->vertexA = _mm_mul_ps(*(const __m128*)(mesh->vertices + offsetA), self->scale);
-    buffer->vertexB = _mm_mul_ps(*(const __m128*)(mesh->vertices + offsetB), self->scale);
-    buffer->vertexC = _mm_mul_ps(*(const __m128*)(mesh->vertices + offsetC), self->scale);
+    buffer->vertexA = _mm_mul_ps(*(const __m128*)(mesh->vertices + offsetA), *(__m128*)&self->scaling);
+    buffer->vertexB = _mm_mul_ps(*(const __m128*)(mesh->vertices + offsetB), *(__m128*)&self->scaling);
+    buffer->vertexC = _mm_mul_ps(*(const __m128*)(mesh->vertices + offsetC), *(__m128*)&self->scaling);
     return buffer;
 }

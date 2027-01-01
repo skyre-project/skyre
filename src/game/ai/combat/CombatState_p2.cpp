@@ -429,18 +429,6 @@ struct Struct_140856970_rec {
 };
 static_assert(sizeof(Struct_140856970_rec) == 0x20, "Struct_140856970_rec layout");
 }
-namespace {
-// Struct_140856970_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-// field names: those of CombatState at the same offsets
-struct Struct_140856970_self {
-    unsigned char _pad_0[0x80];
-    void* unreachableLocations;  // 80
-    unsigned char _pad_88[0x8];
-    unsigned int count;  // 90  src: GUESS (low)
-    unsigned char _pad_94[0x4];
-};
-static_assert(sizeof(Struct_140856970_self) == 0x98, "Struct_140856970_self layout");
-}
 extern "C" float BGSWorldLocation_GetDistanceSquared(const void* p, const void* q);  // 1402a0ef0
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 // CombatGroup in sub_140856b90: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
@@ -1110,7 +1098,6 @@ void CombatState::TargetChanged() {
 // (DAT_14324430c - rec.f18) > 10 and returning 1 if any record's sub_1402a0ef0 value is below a3^2 (or 16384 when a3 == -1).
 char CombatState::IsLocationUnreachable(void* pos__p, float radius /* src: GUESS (medium) */) {
     SKD_FN(140856970);
-    Struct_140856970_self* self /* src: GUESS (medium) */ = (Struct_140856970_self*)this;
     Opaque_140856970_pos* pos /* src: GUESS (low) */ = (Opaque_140856970_pos*)pos__p;
     float sightRadiusSq;  // src: GUESS (medium)
     unsigned int count;  // src: GUESS (high)
@@ -1122,26 +1109,26 @@ char CombatState::IsLocationUnreachable(void* pos__p, float radius /* src: GUESS
         sightRadiusSq = 16384.0f;
     else
         sightRadiusSq = radius * radius;
-    count = self->count;
+    count = this->unreachableLocations.size;
     index = 0;
     if (!count)
         return 0;
     while (1) {
-        records = (char*)self->unreachableLocations;
+        records = (char*)this->unreachableLocations.data;
         rec = (Struct_140856970_rec*)(records + ((unsigned __int64)index << 5));
         if (((*(float*)&AITimer_fTimer) - rec->timeStamp) > 10.0f) {
             moveCount = 1;
             if (count - index == 1)
                 moveCount = count - index - 1;
-            BSTArrayBase_MoveItems(&self->count, records, index, count - moveCount, moveCount, 0x20);
-            --self->count;
+            BSTArrayBase_MoveItems(&this->unreachableLocations.size, records, index, count - moveCount, moveCount, 0x20);
+            --this->unreachableLocations.size;
             --index;
             goto LABEL_10;
         }
         if (BGSWorldLocation_GetDistanceSquared(rec, pos) < sightRadiusSq)
             return 1;
     LABEL_10:
-        count = self->count;
+        count = this->unreachableLocations.size;
         if (++index >= count)
             return 0;
     }
@@ -1467,19 +1454,18 @@ void CombatState::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */) 
     (void)ehGuard;
 
     ReadBytes((char*)stream, ((unsigned char*)&((CombatState*)self)->unkA0), 1, 1);
-    AITimer_LoadGame(&((CombatState*)self)->unkAC, stream);
-    AITimer_LoadGame(&((CombatState*)self)->unkA4, stream);
+    AITimer_LoadGame(&((CombatState*)self)->lastThreatRatioUpdateTime, stream);
+    AITimer_LoadGame(&((CombatState*)self)->lastStrengthUpdateTime, stream);
     AITimer_LoadGame(&((CombatState*)self)->threatUpdateTimer.startTime, stream);
-    AITimeStamp_LoadGame(&((CombatState*)self)->unk68, stream);
+    AITimeStamp_LoadGame(&((CombatState*)self)->lastThreatListChangeTime, stream);
 }
 
 // sub_140856190  name: CombatState::RegisterTrackedReference  // src: GUESS (confidence: low) (filters refs by form type 0x1D, hashes a static key into a table, stores ref with -FLT_MAX init)
 // sub_140856190: registers a form of type 0x1D into the manager's scatter table slot for off_1420B9EA8
 void CombatState::RegisterTrackedReference(TESObjectREFR* ref /* src: GUESS (medium) */) {
     SKD_FN(140856190);
-    Struct_1406c6e80* self /* src: GUESS (medium) */ = (Struct_1406c6e80*)this;
     // self+0x98 holds a handle whose owner must pass the check before registering
-    if (!CombatController_IsFleeing(self->combatController))
+    if (!CombatController_IsFleeing(this->combatController))
         return;
     TESBoundObject* baseForm = ref->data.objectReference;  // src: GUESS (medium)
     // only forms of type 0x1D (formType byte at 0x1A) are registered
@@ -1488,7 +1474,7 @@ void CombatState::RegisterTrackedReference(TESObjectREFR* ref /* src: GUESS (med
     if (!((uintptr_t (*)(char*))TESObjectREFR_GetTeleport)((char*)ref))
         return;
 
-    Struct_140856190_manager* manager = ((Struct_140856190_unk98*)self->combatController)->blackboard;  // src: GUESS (medium)
+    Struct_140856190_manager* manager = ((Struct_140856190_unk98*)this->combatController)->blackboard;  // src: GUESS (medium)
     Opaque_140856190_targetKey* targetKey = (Opaque_140856190_targetKey*)&g_CombatBlackboardKey_BSTTuple_TESObjectREFR_Ptr_AITimeStamp;  // src: GUESS (medium) (address of the static key)
     float initVal = AITimer_fTimer;  // src: GUESS (medium) (-FLT_MAX initial value)
     unsigned hash;  // src: GUESS (medium) (hash of targetKey, filled by sub_140ce25f0)
@@ -1651,8 +1637,7 @@ long long CombatState::AppendRecord(void* srcRecord__p) {
 // sub_140856ac0  name: CombatState::UpdateCombatStrength  // src: LE_MAP (?UpdateCombatStrength@CombatState@@QAEXXZ, best candidate within its source file (tools: small pool), confidence: low: score 7.0, 6.5 above the next one)
 void CombatState::UpdateCombatStrength() {
     SKD_FN(140856ac0);
-    Struct_140855c70* self /* src: GUESS (high) */ = (Struct_140855c70*)this;
-    Struct_140856ac0* subobj = (Struct_140856ac0*)self->combatController;  // src: GUESS (medium)
+    Struct_140856ac0* subobj = (Struct_140856ac0*)this->combatController;  // src: GUESS (medium)
     Struct_140856ac0_refObj* refObj = 0;  // src: GUESS (medium)
     char* target;  // src: GUESS (medium)
     unsigned handle;  // src: GUESS (medium)
@@ -1684,9 +1669,9 @@ void CombatState::UpdateCombatStrength() {
         resultRef = target;
     }
     float cachedA = Actor_GetCachedDPS((Actor*)target);  // src: GUESS (low)
-    self->unk78 = cachedA;
+    this->continuousDamageTaken = cachedA;
     float cachedB = Actor_CalculateCombatStrength((Actor*)target, cachedA);  // src: GUESS (low)
-    (self->unk74) = cachedB;
+    this->confidenceModifier = cachedB;
     if (refObj) {
         long oldRefCount = _InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1);  // src: GUESS (medium)
         if (((oldRefCount - 1) & 0x3FF) == 0)

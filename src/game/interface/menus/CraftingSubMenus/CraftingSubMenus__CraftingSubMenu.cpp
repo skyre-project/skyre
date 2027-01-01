@@ -434,7 +434,6 @@ void CraftingSubMenus__CraftingSubMenu::UpdateCraftingInfo(unsigned actorValueIn
 BSEventNotifyControl CraftingSubMenus__CraftingSubMenu::ProcessEvent(const TESFurnitureEvent* record_ /* src: GUESS (medium) */, BSTEventSourceT<TESFurnitureEvent>* a_eventSource) {
     SKD_FN(1409248e0);
     TESFurnitureEvent* record = (TESFurnitureEvent*)record_;  // EVID1 w10: the typed parameter, read as before
-    BSTEventSink* self /* src: GUESS (low) */ = (BSTEventSink*)(&static_cast<BSTEventSinkT<TESFurnitureEvent>&>(*this));
     // record+0x10 holds the type (must be 1); record+0 holds the key compared against the global.
     if ((int)record->type == 1 && (long long)record->actor == (long long)TESObjectREFR_pPlayerRefr)
         UIMessageQueue_AddMessage((char*)g_pUIMessageQueue, &g_pInterfaceStrings->craftingMenu, 3, 0);

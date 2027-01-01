@@ -795,20 +795,19 @@ float* VATS::GetTargetPercentagePos(float* outPos /* src: GUESS (high) */, float
 // replacement through the global manager, ref it into +0x70, and notify the manager (vtbl+0x1a8).
 void VATS::SetVATSLight(NiPointLight* id /* src: GUESS (medium) */, bool drop /* src: GUESS (medium) */) {
     SKD_FN(140808bf0);
-    Struct_140805d50* self = (Struct_140805d50*)this;
     if (drop) {
-        long long* oldRef = (long long*)self->vatsLight;  // src: GUESS (medium)
+        long long* oldRef = (long long*)this->VATSLight;  // src: GUESS (medium)
         if (oldRef) {
-            self->vatsLight = 0;
+            this->VATSLight = 0;
             relRef_140808bf0(oldRef);
         }
     }
     if (id != 0) {
         long long* newRef = (long long*)g_pMainShadowSceneNode->AddLight(id, true);  // src: GUESS (medium)
-        long long* oldRef = (long long*)self->vatsLight;  // src: GUESS (medium)
+        long long* oldRef = (long long*)this->VATSLight;  // src: GUESS (medium)
         if (oldRef != newRef) {
             if (newRef) _InterlockedIncrement((long*)(newRef + 1));
-            self->vatsLight = newRef;
+            this->VATSLight = (BSLight*)newRef;
             if (oldRef) relRef_140808bf0(oldRef);
         }
         ((void (*)(void*, long long, bool))(*(const ShadowSceneNode_vtbl**)g_pMainShadowSceneNode)->AttachChild)(g_pMainShadowSceneNode, (long long)id, true);  // class: GUESS (confidence: medium) (read, not recorded)

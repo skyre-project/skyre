@@ -5,15 +5,6 @@
 #include "types/CombatBehaviorTreeNodeObject3.h"
 
 namespace {
-// Struct_140878b00_this: the part of an object this function uses; src: SHAPE (a view, used as CombatBehaviorTreeNodeObject3 by the code it comes from or goes to, field names from there)
-struct Struct_140878b00_this {
-    unsigned char _pad_0[0x28];
-    unsigned char data1[0x8];  // 28  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140878b00_this) == 0x30, "Struct_140878b00_this layout");
-}
-
-namespace {
 // Struct_140879220_src: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140879220_src {
     unsigned char _pad_0[0x120];
@@ -32,7 +23,7 @@ extern "C" char CombatBehaviorAcquireResource_Enter(char* p);  // 140872020
 CombatBehaviorTreeNodeObject3* CombatBehaviorTreeNodeObject3::DeletingDtor(unsigned int flags) {
     SKD_FN(140878b00);
     // +0x28 is not the header's name member (+0x08); it is released via BSFixedString::Release (sub_140eb1100).
-    BSFixedString_Release(((Struct_140878b00_this*)this)->data1);
+    BSFixedString_Release(&this->data1);
     // Base class destructor (CombatBehaviorTreeNode::~CombatBehaviorTreeNode, sub_140875320).
     this->Destruct();
     // Scalar deleting destructor: free the 0x38-byte object when bit 0 of flags is set.
@@ -48,7 +39,7 @@ char CombatBehaviorTreeNodeObject3::Enter(char* src /* src: GUESS (medium) */) {
     char buffer[0x18];  // src: GUESS (medium) filled by sub_14055f110 from src
     ByteBuffer_ReserveAdvance(src, buffer, 0x18);
     unsigned subOffset = ((clib::CombatBehaviorStack__ObjectPtr*)buffer)->pos;  // src: GUESS (medium) offset read from buffer [retyped member clib::CombatBehaviorStack__ObjectPtr: GUESS (confidence: low), read off the code]
-    CombatBehaviorAcquireResource_ctor_71f40(*(char**)src + subOffset, ((Struct_140878b00_this*)this)->data1,
+    CombatBehaviorAcquireResource_ctor_71f40(*(char**)src + subOffset, &this->data1,
                                              this->data2, this->data3);
     return CombatBehaviorAcquireResource_Enter(*(char**)src + ((Struct_140879220_src*)src)->stackPos);
 }

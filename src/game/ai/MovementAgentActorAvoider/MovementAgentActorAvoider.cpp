@@ -30,18 +30,12 @@
 #include "types/PathingStreamLoadGame.h"
 #include "skd_ints.h"
 #include "global_names.h"  // global names
+#include "second_base.h"
 
 namespace {
 // Struct_14121ddc0_unk00_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_14121ddc0_unk00_el {
     unsigned char avoidNode[0x24];  // 00  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_14121dd60_self_b: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_14121dd60_self_b {
-    void* unk00;  // 00
 };
 }
 
@@ -62,14 +56,6 @@ struct Struct_14121df60_owner {
 }
 
 namespace {
-// Struct_14121df60_this: the fields this code uses; src: SHAPE (3 accesses, class not known)
-struct Struct_14121df60_this {
-    char* unk00;                        // 00
-    unsigned char _pad_8[0x8];          // 08
-};
-}
-
-namespace {
 // Struct_14121e100_a0: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14121e100_a0 {
     unsigned char _pad_0[0xF8];
@@ -78,25 +64,9 @@ struct Struct_14121e100_a0 {
 }
 
 namespace {
-// Struct_14121e550_this: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14121e550_this {
-    void* movementState;                        // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x10];         // 08
-};
-}
-
-namespace {
 // Struct_14121e550_vftable_IMovementPathMan_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14121e550_vftable_IMovementPathMan_el {
     unsigned char avoidActor[0x40];  // 00  src: GUESS (low)
-};
-}
-
-namespace {
-// Struct_14121e670_self_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14121e670_self_b {
-    char* movementState;                        // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x10];         // 08
 };
 }
 
@@ -169,18 +139,6 @@ struct Struct_14121ddc0_result {
     char* arrayToFree;  // 98  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14121ddc0_result) == 0xA0, "Struct_14121ddc0_result layout");
-}
-
-namespace {
-// Struct_14121e670_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14121e670_self {
-    unsigned char _pad_0[0x18];
-    char* request;                        // 18  src: GUESS (medium)
-    char* records;                        // 20  src: GUESS (low)
-    unsigned char _pad_28[0x10];
-    unsigned char actorFilter[0x8];  // 38  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_14121e670_self) == 0x40, "Struct_14121e670_self layout");
 }
 
 namespace {
@@ -388,19 +346,7 @@ extern "C" void IPipelineStageInterface_dtor(void** a);  // 141215fc0
 extern "C" void MovementAgent_dtor_200c0(void** a);  // 1412200c0
 
 namespace {
-// Struct_14121df60_this_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14121df60_this_b {
-    unsigned char _pad_0[0x28];
-    char* unk28;  // 28
-};
 
-// Struct_14121df60_a0: the fields this code uses; src: SHAPE (5 accesses, class not known)
-struct Struct_14121df60_a0 {
-    unsigned char _pad_0[0x18];
-    void* unk18;                        // 18
-    char* unk20;                        // 20
-    char* unk28;                        // 28
-};
 }
 
 // sub_14121d9a0  name: MovementAgentActorAvoider::MovementAgentActorAvoider  // src: FO4_PDB (order: between 14121d950 and 14121dba0; bytes partly alike, no other candidate close, 2 direct neighbours paired; FO4 size 127, here 152)
@@ -481,10 +427,10 @@ unsigned int MovementAgentActorAvoider::Init(BSPathingStreamSimpleBufferRead* ar
 // sub_14121dd60  name: MovementAgentActorAvoider::UpdateSmallDelta  // src: FO4_PDB (MovementAgentActorAvoider::UpdateSmallDelta, vtable sim 0.89)
 __int64 MovementAgentActorAvoider::UpdateSmallDelta(Opaque_14121dd60_unusedArg* unusedArg /* src: GUESS (low) */, MovementAgentActorAvoider* arRetData /* name src: FO4_PDB */) {
     SKD_FN(14121dd60);
-    MovementAgentActorAvoider* self /* src: GUESS (low) */ = this;
-    __int64 queryResult = ((long long (*)(void*))(*(const IMovementState_vtbl**)(((Struct_14121dd60_self_b*)self)[-1].unk00))->DoGetCollisionFilter)(((Struct_14121dd60_self_b*)self)[-1].unk00);  // src: GUESS (low)
+    const WholeObject<MovementAgentActorAvoider, 0x18> self(this);  // called through the IMovementPlannerAgent part at 18
+    __int64 queryResult = ((long long (*)(void*))(*(const IMovementState_vtbl**)self->movementState)->DoGetCollisionFilter)(self->movementState);  // src: GUESS (low)
     if ((char)queryResult)
-        return ((long long (*)(void*, void*))((const IMovementQueryActorAvoidance_vtbl*)(*(char**)&self->movementState))->GetSphereObstacles)(&*(char**)&self->movementState, arRetData->registerInterface);
+        return ((long long (*)(void*, void*))((const IMovementQueryActorAvoidance_vtbl*)self->__vftable_IMovementQueryActorAvoidance_)->GetSphereObstacles)(&self->__vftable_IMovementQueryActorAvoidance_, arRetData->registerInterface);
     return queryResult;  // src: GUESS (low)
 }
 
@@ -492,14 +438,13 @@ __int64 MovementAgentActorAvoider::UpdateSmallDelta(Opaque_14121dd60_unusedArg* 
 // sub_14121ddc0: swap shared ref at self+0x20 with *objRef, then compact elements of (*objRef)->+0x98 array, freeing it if emptied.
 long long MovementAgentActorAvoider::SetNewPath(long long* objRef /* src: GUESS (medium) */) {
     SKD_FN(14121ddc0);
-    // `this` is the IMovementPathManagerAgent sub-object at +0x20 (retail: MovementAgentActorAvoider's vtable for IMovementPathManagerAgent, slot 0x2); the object is `outer`
-    MovementAgentActorAvoider* outer = reinterpret_cast<MovementAgentActorAvoider*>(reinterpret_cast<char*>(this) - 0x20);
+    const WholeObject<MovementAgentActorAvoider, 0x20> self(this);  // called through the IMovementPathManagerAgent part at 20
     long long newObj = *objRef;  // src: GUESS (medium)
-    long long oldObj = (long long)outer->request;  // src: GUESS (medium)
+    long long oldObj = (long long)self->request;  // src: GUESS (medium)
     if (*objRef != oldObj) {
         if (newObj)
             _InterlockedIncrement((volatile long*)&((Struct_14121ddc0_unk00*)newObj)->refCount[0]);
-        *(long long*)&outer->request = newObj;
+        *(long long*)&self->request = newObj;
         if (oldObj && _InterlockedExchangeAdd((volatile long*)&((PathingRequest*)oldObj)->_refCount, -1) == 1)
             ((PolymorphicObject*)oldObj)->DeletingDtor(1);
     }
@@ -564,12 +509,13 @@ void MovementAgentActorAvoider::PathManagerUpdate(float* scale /* src: GUESS (lo
     unsigned int entryIndex = 0;  // src: GUESS (medium)
     *outResult = 0;
     if (bUseActorAvoidance_Pathfinding) {
-        if (*(int*)&this->avoidActorsA.data == 0) {
-            Opaque_14121df60_owner* owner = (Opaque_14121df60_owner*)((Struct_14121df60_a0*)this)->unk20;  // src: GUESS (medium)
+        const WholeObject<MovementAgentActorAvoider, 0x20> self(this);  // called through the IMovementPathManagerAgent part at 20
+        if ((int)self->state == 0) {
+            Opaque_14121df60_owner* owner = (Opaque_14121df60_owner*)self->request;  // src: GUESS (medium)
             if (!owner || (((Struct_14121df60_owner*)(BSPathingRequest_GetMovementActorAvoidanceParametersAddress((char*)owner)))->flags & 3) != 1) {
                 // UpdateAvoidanceTargets
-                MovementAgentActorAvoider_UpdateAvoidActors(((char*)this) - 0x20, *scale);
-                IMovementControllerRegisterInterface* planner = *(IMovementControllerRegisterInterface**)&((Struct_14121df60_a0*)this)->unk18;  // src: GUESS (medium)
+                MovementAgentActorAvoider_UpdateAvoidActors((char*)self, *scale);
+                IMovementControllerRegisterInterface* planner = (IMovementControllerRegisterInterface*)self->registerInterface;  // src: GUESS (medium)
                 char* queryObj;  // src: GUESS (low)
                 if (planner)
                     queryObj = (char*)planner->GetInterface_3(IMovementQueryPathFollowing_TypeString);
@@ -578,21 +524,21 @@ void MovementAgentActorAvoider::PathManagerUpdate(float* scale /* src: GUESS (lo
                 float threshold = 0.0f;  // src: GUESS (low)
                 if (queryObj)
                     ((IMovementQueryPathFollowing*)queryObj)->GetDistanceToStoppingPoint(&threshold);
-                char* ctrl = ((Struct_14121df60_this*)this)[-1].unk00;  // src: GUESS (medium)
+                char* ctrl = (char*)self->movementState;  // src: GUESS (medium)
                 float ctrlValue = ((IMovementState*)ctrl)->DoGetMovementLength();  // src: GUESS (low)
-                if (threshold > ctrlValue * kFloat_0p5_copy3 && *(unsigned int*)&this->registerInterface) {
+                if (threshold > ctrlValue * kFloat_0p5_copy3 && self->avoidActorsA.size) {
                     do {
                         if (*outResult)
                             break;
-                        Struct_14121df60_entry* entry = &((Struct_14121df60_entry*)(((Struct_14121df60_this_b*)this)->unk28))[(uint64_t)entryIndex];  // src: GUESS (medium)
-                        MovementAgentActorAvoider* avoidTarget = (MovementAgentActorAvoider*)BSPathingRequest_GetMovementActorAvoidanceParametersAddress(((Struct_14121df60_a0*)this)->unk20);  // src: GUESS (low)
+                        Struct_14121df60_entry* entry = &((Struct_14121df60_entry*)self->avoidActorsA.data)[(uint64_t)entryIndex];  // src: GUESS (medium)
+                        MovementAgentActorAvoider* avoidTarget = (MovementAgentActorAvoider*)BSPathingRequest_GetMovementActorAvoidanceParametersAddress((char*)self->request);  // src: GUESS (low)
                         // ShouldAvoidActor hit test
-                        if (MovementActorAvoidanceParameters_ShouldAvoidActor(avoidTarget, *(int*)&this->movementState, (char*)&this->request, entry->actorID, &entry->priority)) {
+                        if (MovementActorAvoidanceParameters_ShouldAvoidActor(avoidTarget, self->myID, (char*)&self->priorityPriority, entry->actorID, &entry->priority)) {
                             if (entry->unk3C) {
                                 *outResult = 3;
-                            } else if (((unsigned char (*)(void*))(*(const IMovementState_vtbl**)(((Struct_14121df60_this*)this)[-1].unk00))->DoGetCollisionFilter)(((Struct_14121df60_this*)this)[-1].unk00)) {
+                            } else if (((unsigned char (*)(void*))(*(const IMovementState_vtbl**)self->movementState)->DoGetCollisionFilter)((char*)self->movementState)) {
                                 // Second query: result 4 only when its value exceeds the constant.
-                                IMovementControllerRegisterInterface* planner2 = *(IMovementControllerRegisterInterface**)&((Struct_14121df60_a0*)this)->unk18;  // src: GUESS (low)
+                                IMovementControllerRegisterInterface* planner2 = (IMovementControllerRegisterInterface*)self->registerInterface;  // src: GUESS (low)
                                 if (planner2) {
                                     char* queryObj2 = (char*)planner2->GetInterface_3(IMovementPlannerSetArbitration_TypeString);  // src: GUESS (low)
                                     if (queryObj2) {
@@ -604,7 +550,7 @@ void MovementAgentActorAvoider::PathManagerUpdate(float* scale /* src: GUESS (lo
                             }
                         }
                         ++entryIndex;
-                    } while (entryIndex < *(unsigned int*)&this->registerInterface);
+                    } while (entryIndex < self->avoidActorsA.size);
                 }
             }
         }
@@ -667,12 +613,12 @@ void AddAvoidNode(RefArray* nodes, const Avoided& actor) {
 // locals: src: GUESS (confidence: high) (named from their use)
 void MovementAgentActorAvoider::AddRestrictionsForRepath(void** requestPointer /* src: GUESS (high) */) {
     SKD_FN(14121e100);
-    char* const agent = (char*)this - 0x20;
-    const unsigned& id = ((MovementAgentActorAvoider*)agent)->myID;
-    const unsigned& count = ((MovementAgentActorAvoider*)agent)->avoidActorsA.size;
-    void** const& owner = *(void** const*)&((MovementAgentActorAvoider*)agent)->movementState;  // IMovementInterface
+    MovementAgentActorAvoider* const self = WholeObject<MovementAgentActorAvoider, 0x20>(this);  // called through the IMovementPathManagerAgent part at 20
+    const unsigned& id = self->myID;
+    const unsigned& count = self->avoidActorsA.size;
+    void** const& owner = *(void**const*)&self->movementState;  // IMovementInterface
     if (count == 0) {
-        MovementAgentActorAvoider_UpdateAvoidActors(agent, 0.0f);
+        MovementAgentActorAvoider_UpdateAvoidActors((char*)self, 0.0f);
         if (count == 0) return;
     }
     RefArray* const nodes = AvoidNodes((char*)*requestPointer);
@@ -689,7 +635,7 @@ void MovementAgentActorAvoider::AddRestrictionsForRepath(void** requestPointer /
 
     const float kFarAway = 5.0f;
     for (unsigned i = 0; i < count; ++i) {
-        Avoided& actor = ((Avoided*)((MovementAgentActorAvoider*)agent)->avoidActorsA.data)[i];
+        Avoided& actor = ((Avoided*)self->avoidActorsA.data)[i];
         void* const settings = BSPathingRequest_GetMovementActorAvoidanceParametersAddress((char*)*requestPointer);
         const bool matters = MovementActorAvoidanceParameters_ShouldAvoidActor((MovementAgentActorAvoider*)settings, id, (char*)&avoidance, actor.flags, actor.kindAndId);
         const bool isInHurry = ((bool (*)(void*))(*(const IMovementState_vtbl**)owner)->DoGetCollisionFilter)(owner);  // src: GUESS (low)
@@ -707,19 +653,18 @@ void MovementAgentActorAvoider::AddRestrictionsForRepath(void** requestPointer /
 // Releases refcounted object at +0x20 (deleting dtor on last ref); clears dword at +0x38 if +0x28 set.
 __int64 MovementAgentActorAvoider::ClearPath() {
     SKD_FN(14121e500);
-    // `this` is the IMovementPathManagerAgent sub-object at +0x20 (retail: MovementAgentActorAvoider's vtable for IMovementPathManagerAgent, slot 0x6); the object is `outer`
-    MovementAgentActorAvoider* outer = reinterpret_cast<MovementAgentActorAvoider*>(reinterpret_cast<char*>(this) - 0x20);
+    const WholeObject<MovementAgentActorAvoider, 0x20> self(this);  // called through the IMovementPathManagerAgent part at 20
     s64 result;  // src: GUESS (low) (return value holding the last Release result) [retyped result -> s64: GUESS (confidence: low), read off the code]
-    PathingRequest* refCounted = outer->request;  // src: GUESS (medium) (refcounted object released here)
+    PathingRequest* refCounted = self->request;  // src: GUESS (medium) (refcounted object released here)
     if (refCounted) {
         // Drop the reference first so a re-entrant release cannot see a stale pointer.
-        outer->request = nullptr;
+        self->request = nullptr;
         result = (unsigned int)_InterlockedExchangeAdd((volatile long*)&refCounted->_refCount, -1);
         if ((unsigned int)result == 1)
             result = ((__int64 (*)(void*, int))(*(BSPathingRequest_vtbl**)refCounted)->__vecDelDtor)(refCounted, 1);
     }
-    if (outer->avoidActorsA.data)
-        outer->avoidActorsA.size = 0;
+    if (self->avoidActorsA.data)
+        self->avoidActorsA.size = 0;
     return result;
 }
 
@@ -727,11 +672,10 @@ __int64 MovementAgentActorAvoider::ClearPath() {
 // Loops over 0x40-stride records at self+0x20 (count at +0x30) and returns true if any record's (ret+a2+radius)^2 exceeds the squared distance to a queried point.
 bool MovementAgentActorAvoider::AreActorsToAvoidCloseBy(float reach /* src: GUESS (low) */) {
     SKD_FN(14121e550);
-    // `this` is the IMovementQueryActorAvoidance sub-object at +0x28 (retail: MovementAgentActorAvoider's vtable for IMovementQueryActorAvoidance, slot 0x1); the object is `outer`
-    MovementAgentActorAvoider* outer = reinterpret_cast<MovementAgentActorAvoider*>(reinterpret_cast<char*>(this) - 0x28);
-    if (!this->__vftable_IMovementPlannerAgent_)
+    const WholeObject<MovementAgentActorAvoider, 0x28> self(this);  // called through the IMovementQueryActorAvoidance part at 28
+    if (!self->request)
         return false;
-    void* owner = ((Struct_14121e550_this*)this)[-1].movementState;  // src: GUESS (low) object reached through a negative offset from this
+    void* owner = self->movementState;  // src: GUESS (low) object reached through a negative offset from this
     struct Pt {
         float x, y, z;
     } queryPos;  // src: GUESS (medium)
@@ -739,7 +683,7 @@ bool MovementAgentActorAvoider::AreActorsToAvoidCloseBy(float reach /* src: GUES
     queryPos.z = 0.0f;
     ((IMovementState*)owner)->DoGetLocation((clib::NiPoint3*)&queryPos);
     float ownerRadius = ((IMovementState*)owner)->DoGetMovementRadius();  // src: GUESS (low)
-    unsigned recordCount = (outer->avoidActorsA.size);  // src: GUESS (medium)
+    unsigned recordCount = self->avoidActorsA.size;  // src: GUESS (medium)
     if (!recordCount)
         return false;
     bool anyInRange = false;  // src: GUESS (high)
@@ -747,7 +691,7 @@ bool MovementAgentActorAvoider::AreActorsToAvoidCloseBy(float reach /* src: GUES
     do {
         if (anyInRange)
             break;
-        Struct_14121e550_record* record = (Struct_14121e550_record*)&((Struct_14121e550_vftable_IMovementPathMan_el*)this->__vftable_IMovementPathManagerAgent_)[(unsigned long long)recordIndex];  // src: GUESS (medium)
+        Struct_14121e550_record* record = (Struct_14121e550_record*)&((Struct_14121e550_vftable_IMovementPathMan_el*)self->avoidActorsA.data)[(unsigned long long)recordIndex];  // src: GUESS (medium)
         float reachRadius = (ownerRadius + reach) + record->radius;  // src: GUESS (medium)
         float dx = record->x - queryPos.x;  // src: GUESS (medium)
         float dy = record->y - queryPos.y;  // src: GUESS (medium)
@@ -764,9 +708,7 @@ bool MovementAgentActorAvoider::AreActorsToAvoidCloseBy(float reach /* src: GUES
 bool MovementAgentActorAvoider::GetSphereObstacles(Opaque_14121e670_scrap__p* scrap__p /* src: GUESS (medium) */) {
     clib::BSScrapArray<void>* scrap = (clib::BSScrapArray<void>*)scrap__p;
     SKD_FN(14121e670);
-    // `this` is the IMovementQueryActorAvoidance sub-object at +0x28 (retail: MovementAgentActorAvoider's vtable for IMovementQueryActorAvoidance, slot 0x2); the object is `outer`
-    MovementAgentActorAvoider* outer = reinterpret_cast<MovementAgentActorAvoider*>(reinterpret_cast<char*>(this) - 0x28);
-    Struct_14121e670_self* self /* src: GUESS (high) */ = (Struct_14121e670_self*)this;
+    const WholeObject<MovementAgentActorAvoider, 0x28> self(this);  // called through the IMovementQueryActorAvoidance part at 28
     char* scrapEntries = (char*)scrap->data;  // src: GUESS (medium)
     unsigned recordIndex = 0;  // src: GUESS (medium)
     if (scrapEntries) {
@@ -782,14 +724,14 @@ bool MovementAgentActorAvoider::GetSphereObstacles(Opaque_14121e670_scrap__p* sc
         scrap->size = 0;
     }
     if (self->request) {
-        char* owner = ((Struct_14121e670_self_b*)self)[-1].movementState;  // src: GUESS (low)
+        char* owner = (char*)self->movementState;  // src: GUESS (low)
         float ownerScale = ((IMovementState*)owner)->DoGetMovementRadius();  // src: GUESS (low)
-        if ((outer->avoidActorsA.size) > recordIndex) {
+        if (self->avoidActorsA.size > recordIndex) {
             do {
                 uint64_t recOffset = (uint64_t)recordIndex << 6;  // src: GUESS (medium)
-                char* records = self->records;  // src: GUESS (medium)
-                MovementAgentActorAvoider* shape = (MovementAgentActorAvoider*)BSPathingRequest_GetMovementActorAvoidanceParametersAddress(self->request);  // src: GUESS (low)
-                if (((unsigned char (*)(MovementAgentActorAvoider* a1, unsigned int a2, unsigned int* a3, unsigned int a4, unsigned int* a5))MovementActorAvoidanceParameters_ShouldAvoidActor)(shape, (outer->myID), (unsigned*)&self->actorFilter, *(unsigned*)&((Struct_14121e670_records*)((char*)records + recOffset))->actorID, (unsigned*)(records + recOffset + 0x24))) {
+                char* records = (char*)self->avoidActorsA.data;  // src: GUESS (medium)
+                MovementAgentActorAvoider* shape = (MovementAgentActorAvoider*)BSPathingRequest_GetMovementActorAvoidanceParametersAddress((char*)self->request);  // src: GUESS (low)
+                if (((unsigned char (*)(MovementAgentActorAvoider* a1, unsigned int a2, unsigned int* a3, unsigned int a4, unsigned int* a5))MovementActorAvoidanceParameters_ShouldAvoidActor)(shape, self->myID, (unsigned int*)&self->priorityPriority, *(unsigned*)&((Struct_14121e670_records*)((char*)records + recOffset))->actorID, (unsigned*)(records + recOffset + 0x24))) {
                     // allocator functor passed to the array grow routine
                     struct {
                         void* vt;
@@ -802,7 +744,7 @@ bool MovementAgentActorAvoider::GetSphereObstacles(Opaque_14121e670_scrap__p* sc
                     allocator.vt = BSTArrayBase_IAllocatorFunctor_vftable;
                     if (slot != 0xFFFFFFFFu)
                         sub_141247980((char*)((Struct_14121e670_data_el*)scrap->data)[(uint64_t)slot].obstacle);  // src: GUESS (low)
-                    float* rec = (float*)(self->records + recOffset);  // src: GUESS (medium)
+                    float* rec = (float*)((char*)self->avoidActorsA.data + recOffset);  // src: GUESS (medium)
                     float dir[3];  // src: GUESS (low)
                     float dirZ = rec[0xE] * rec[8];  // src: GUESS (low)
                     float dirY = rec[0xE] * rec[7];  // src: GUESS (low)
@@ -817,7 +759,7 @@ bool MovementAgentActorAvoider::GetSphereObstacles(Opaque_14121e670_scrap__p* sc
                     }
                 }
                 ++recordIndex;
-            } while (recordIndex < (outer->avoidActorsA.size));
+            } while (recordIndex < self->avoidActorsA.size);
         }
     }
     return scrap->size != 0;

@@ -19,6 +19,7 @@
 #include "types/BGSAssociationType.h"
 #include "types/IProcedureTreeExecState.h"
 #include "singletons.h"
+#include "second_base.h"
 
 struct MemoryManager;
 namespace {
@@ -309,8 +310,8 @@ extern "C" void BGSDefaultObjectManager_GetDefaultObject();  // 140154440
 // The function is one of TESActorBaseData: `this` is that part of the NPC.
 void TESNPC::CopyFromTemplateForms(TESForm* templateForm /* src: GUESS (medium) */) throw(...) {
     SKD_FN(1403c1e30);
-    TESActorBaseData& base = *(TESActorBaseData*)(void*)this;
-    TESNPC& npc = *(TESNPC*)((char*)this - 0x30);
+    TESNPC& npc = *WholeObject<TESNPC, 0x30>(this);  // called through the TESActorBaseData part at 30
+    TESActorBaseData& base = npc;
 
     if (!TESActorBaseData_QBaseTemplateForm(base) && !templateForm)
         return;

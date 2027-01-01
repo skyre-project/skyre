@@ -52,6 +52,7 @@
 #include "types/Struct_1403c90c0.h"
 #include "types/Struct_1403c86b0.h"
 #include "types/UI.h"
+#include "second_base.h"
 namespace {
 // Struct_TESNPC_p2_morphs: the fields this code uses; src: SHAPE (class not known)
 struct Struct_TESNPC_p2_morphs {
@@ -65,14 +66,6 @@ namespace {
 struct Struct_BaseExtraData_a_modelData {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x8];  // 08
-};
-}
-
-namespace {
-// Struct_1403beed0_self: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1403beed0_self {
-    long long unk00;                    // 00
-    unsigned char _pad_8[0x28];         // 08
 };
 }
 
@@ -2067,18 +2060,17 @@ bool TESNPC::HasFamilyRelationship() {
 // body: MUDCRAB (skyrim_shared/actors/TESNPC_3beed0.cpp)
 BSEventNotifyControl TESNPC::ProcessEvent_1403beed0(MenuOpenCloseEvent* a_event /* src: GUESS (medium) */) {
     SKD_FN(1403beed0);
-    long long self /* src: GUESS (medium) */ = (long long)this;
-    long long dispatchArg = self;  // src: GUESS (low) -- reused as the sink id argument
+    const WholeObject<TESNPC, 0x188> self(this);  // called through the BSTEventSink<MenuOpenCloseEvent> part at 188
     if (*(long long*)a_event == ((long long)g_pInterfaceStrings->containerMenu.data) && !*(char*)&a_event->opening) {
-        Struct_1403beed0_owner* owner = (Struct_1403beed0_owner*)((Struct_1403beed0_self*)self)[-1].unk00;  // src: GUESS (low) -- object at self-0x30
+        Struct_1403beed0_owner* owner = (Struct_1403beed0_owner*)(long long)self->race;  // src: GUESS (low) -- object at self-0x30
         if (owner) {
             BGSSoundDescriptorForm* ownerSub = (BGSSoundDescriptorForm*)owner->ownerSub;  // src: GUESS (low) -- sub-object at +0x308
             if (ownerSub)
                 BGSAudio_PlayOneShot_598c0(ownerSub, 0, (void*)&((TESObjectREFR*)(*(long long*)&g_pPlayer))->data.location.x, 0);  // BSAudioManager::PlayObjectSound
         }
         void* sink = nullptr;
-        if ((char*)self - 0x188)
-            sink = (void*)dispatchArg;
+        if (self)
+            sink = this;
         BSTEventSource_MenuOpenCloseEvent_UnregisterSink((char*)&((UI*)UI_pInstance)->menuOpenClose, sink);  // BSTEventSource::RemoveSink
     }
     return BSEventNotifyControl::kContinue;
@@ -2094,7 +2086,7 @@ bool TESNPC::AddHeadPart(BGSHeadPart* headPart, bool addExtraParts /* src: GUESS
     if (!headPart)
         return changed;
 
-    unsigned int unk240 = ((Struct_14043d490*)this)->headPartCount;
+    unsigned int unk240 = (uint8_t)this->numHeadParts;
     ScrapVec vec;
 
     {
@@ -2103,14 +2095,14 @@ bool TESNPC::AddHeadPart(BGSHeadPart* headPart, bool addExtraParts /* src: GUESS
     }
 
     unsigned int index = 0;
-    if (((Struct_14043d490*)this)->headPartCount) {
+    if (this->numHeadParts) {
         do {
             if (addExtraParts &&
                 BGSHeadPart_GetMustHeadPartBeUnique(headPart->type) &&
-                *(int*)(((uint8_t**)((Struct_14043d490*)this)->headParts)[index] + 0x6C) == (int)headPart->type) {
+                *(int*)(((uint8_t**)this->headParts)[index] + 0x6C) == (int)headPart->type) {
                 alreadyPresent = true;
             } else {
-                Struct_1403bf7f0_v11* partSlot = (Struct_1403bf7f0_v11*)&((uint8_t**)((Struct_14043d490*)this)->headParts)[index];
+                Struct_1403bf7f0_v11* partSlot = (Struct_1403bf7f0_v11*)&((uint8_t**)this->headParts)[index];
                 unsigned int newIndex;
                 {
                     FunctorReset f(&vec.alloc);
@@ -2120,11 +2112,11 @@ bool TESNPC::AddHeadPart(BGSHeadPart* headPart, bool addExtraParts /* src: GUESS
                     vec.alloc.data[newIndex] = partSlot->headPart;
             }
             ++index;
-        } while (index < ((Struct_14043d490*)this)->headPartCount);
+        } while (index < (uint8_t)this->numHeadParts);
         changed = false;
     }
 
-    if (checkRace && TESRace_GetHasDefaultHeadPart(((Struct_14043d490*)this)->unk158, ((int (*)(TESNPC* a1))::TESActorBase_GetSex)((TESNPC*)((Struct_14043d490*)this)), headPart)) {
+    if (checkRace && TESRace_GetHasDefaultHeadPart(this->race, ((int (*)(TESNPC* a1))::TESActorBase_GetSex)((TESNPC*)((Struct_14043d490*)this)), headPart)) {
         if (!alreadyPresent)
             return changed;
     } else {
@@ -2138,9 +2130,9 @@ bool TESNPC::AddHeadPart(BGSHeadPart* headPart, bool addExtraParts /* src: GUESS
 
     TESNPC_ClearHeadParts_c5850((TESNPC*)((Struct_14043d490*)this));
     if (vec.base.size) {
-        unsigned int headPartCount = ((Struct_14043d490*)this)->headPartCount;
-        TESNPC_CopyHeadPartsFrom((TESNPC*)((Struct_14043d490*)this), vec.alloc.data, vec.base.size, &((Struct_14043d490*)this)->headParts, &headPartCount);
-        ((Struct_14043d490*)this)->headPartCount = headPartCount;
+        unsigned int headPartCount = (uint8_t)this->numHeadParts;
+        TESNPC_CopyHeadPartsFrom((TESNPC*)((Struct_14043d490*)this), vec.alloc.data, vec.base.size, &this->headParts, &headPartCount);
+        this->numHeadParts = headPartCount;
     }
 
     return changed;
@@ -2392,13 +2384,12 @@ after_lookup:
 // sub_1403c7460: sets byte at +0xA8 + (a2 - 6) and notifies base (-0xE8) vfunc +0x50, or forwards to vfunc +0x20
 long long TESNPC::SetActorValue_1403c7460(int actorValue /* src: GUESS (medium) */, float amount /* src: GUESS (medium) */) {
     SKD_FN(1403c7460);
-    char* owner = (char*)this;
+    const WholeObject<TESNPC, 0xE8> self(this);  // called through the ActorValueOwner part at E8
     if ((unsigned int)(actorValue - 6) <= 0x11) {
-        owner[(unsigned int)(actorValue - 6) + 0xA8] = static_cast<char>(static_cast<int>(amount));
-        char* base = owner - 0xE8;
-        return (*(long long (**)(void*, unsigned int))(*(char**)base + 0x50))(base, 0x200);
+        ((char*)this)[(unsigned int)(actorValue - 6) + 0xA8] = static_cast<char>(static_cast<int>(amount));
+        return (*(long long (**)(void*, unsigned int))(*(char**)self + 0x50))(self, 0x200);
     }
-    return ((long long (*)(void*, int, float))(*(const ActorValueOwner_vtbl**)owner)->SetBaseActorValue)(owner, actorValue, amount);
+    return ((long long (*)(void*, int, float))(*(const ActorValueOwner_vtbl**)this)->SetBaseActorValue)(this, actorValue, amount);
 }
 
 // sub_1403c7640  name: TESNPC::SaveGame  // src: COMMONLIB (vtable slot 0xe: void SaveGame(BGSSaveFormBuffer* a_buf) override)
