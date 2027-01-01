@@ -10,40 +10,12 @@
 #include "types/NiPSysModifier.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
+#include "ni_clone_map.h"
 
-namespace {
-// Struct_140fc0420_found: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140fc0420_found {
-    unsigned char _pad_0[0x70];
-    long long mapped;  // 70  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140fc0420_found) == 0x78, "Struct_140fc0420_found layout");
-}
-
-namespace {
-// Struct_140fc0420_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140fc0420_node {
-    unsigned long long key;           // 00  src: GUESS (medium)
-    void* clone;                        // 08  src: GUESS (medium)
-    void* next;                        // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140fc0420_node) == 0x18, "Struct_140fc0420_node layout");
-}
-
-namespace {
-// Struct_140fc0420_node2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140fc0420_node2 {
-    unsigned long long key;           // 00  src: GUESS (medium)
-    long long mapped;                    // 08  src: GUESS (low)
-    void* next;                        // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140fc0420_node2) == 0x18, "Struct_140fc0420_node2 layout");
-}
 extern "C" void NiStream_ReadLinkID(char* self) noexcept;  // 140ee50f0
 struct NiStream;
 extern "C" void* NiStream_GetObjectFromLinkID(NiStream* s);  // 140ee5390
 extern "C" void NiPSysEmitter_LinkObject(unsigned long long, NiStream*);  // 140fa0050
-extern "C" void BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" char DAT_141a67b38[];
 extern "C" float* NiTransform_times(float* A, float* out, float* B);  // 1403059a0
 extern "C" float NiTransform_MakeIdentity(char* a);  // 140ef5b60
@@ -101,50 +73,14 @@ bool NiPSysVolumeEmitter::IsEqual(NiObject* other__p /* src: GUESS (medium) */) 
 
 // sub_140fc0420  name: NiPSysVolumeEmitter::ProcessClone  // src: FO4_PDB (NiPSysVolumeEmitter::ProcessClone, vttail_end sim 0.74)
 // sub_140fc0420: bucket lookup of key a1 and of a1->+0x70 in table a2; stores mapped value into found_entry+0x70.
-long long NiPSysVolumeEmitter::ProcessClone(char* map__p /* src: GUESS (medium) */) {
-    clib::BSTScatterTable* map = (clib::BSTScatterTable*)map__p;
+void NiPSysVolumeEmitter::ProcessClone(long long kCloning /* name src: FO4_PDB */) {
     SKD_FN(140fc0420);
-    unsigned keyHash;  // src: GUESS (medium) hash of this, filled by sub_140ce25f0
-    Struct_140fc0420_found* found;  // src: GUESS (medium) mapped entry for this, receives the store at +0x70
-    long long mapped;  // src: GUESS (medium) value copied from the entry for unk70
-
-    this->NiPSysModifier::ProcessClone((long long)map);
-    found = 0;
-    BSCRC32_CRC_8Bytes(&keyHash, (unsigned long long)this);
-    char* buckets = (char*)map->entries;  // src: GUESS (medium) bucket array
-    if (buckets) {
-        unsigned long long bucketIdx = (map->capacity - 1) & (unsigned long long)keyHash;  // src: GUESS (medium) bucket index
-        Struct_140fc0420_node* node = &((Struct_140fc0420_node*)buckets)[bucketIdx];  // src: GUESS (medium) chain node
-        if (node->next) {
-            while (node->key != (unsigned long long)this) {
-                node = (Struct_140fc0420_node*)node->next;
-                if ((char*)node == (char*)map->sentinel)
-                    goto LABEL_7;
-            }
-            found = (Struct_140fc0420_found*)node->clone;
-        }
-    }
-LABEL_7: {
-    unsigned long long key2 = (unsigned long long)this->emitterObj;  // src: GUESS (medium) second lookup key
-    if (key2) {
-        BSCRC32_CRC_8Bytes(&keyHash, key2);
-        char* buckets2 = (char*)map->entries;  // src: GUESS (medium) bucket array
-        Struct_140fc0420_node2* node2 = 0;  // src: GUESS (medium) chain node for key2
-        if (buckets2 && (node2 = &((Struct_140fc0420_node2*)buckets2)[((map->capacity - 1) & (unsigned long long)keyHash)], node2->next)) {
-            while (node2->key != key2) {
-                node2 = (Struct_140fc0420_node2*)node2->next;
-                if ((char*)node2 == (char*)map->sentinel)
-                    goto LABEL_12;
-            }
-            mapped = node2->mapped;
-        } else {
-        LABEL_12:
-            mapped = (long long)this->emitterObj;
-        }
-        found->mapped = mapped;
-    }
-}
-    return mapped;  // src: GUESS (low)
+    const NiCloningProcess& cloning = *(const NiCloningProcess*)kCloning;
+    this->NiPSysModifier::ProcessClone(kCloning);
+    NiPSysVolumeEmitter* clone = nullptr;
+    NiCloneMapGetAt(cloning, this, clone);
+    if (this->emitterObj)
+        clone->emitterObj = NiCloneMapGet(cloning, this->emitterObj);
 }
 
 // sub_140fc0500  name: NiPSysVolumeEmitter::NiPSysVolumeEmitter  // src: LE_MAP (??0NiPSysVolumeEmitter@@IAE@PBDPAVNiAVObject@@MMMMMMVNiColorA@@MMMM@Z, matched within its source file (tools: small pool), confidence: medium: score 11.5, gap 11.5)

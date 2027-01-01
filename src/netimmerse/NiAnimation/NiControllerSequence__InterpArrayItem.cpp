@@ -25,25 +25,6 @@ struct Struct_140f59970_unk00 {
 };
 static_assert(sizeof(Struct_140f59970_unk00) == 0x68, "Struct_140f59970_unk00 layout");
 }
-namespace {
-// Struct_140f59970_sub: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140f59970_sub {
-    unsigned char _pad_0[0x8];
-    int currentPos;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0xC];
-    void* writeFn;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140f59970_sub) == 0x20, "Struct_140f59970_sub layout");
-}
-namespace {
-// Struct_140f59970_target: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140f59970_target {
-    Struct_140f59970_unk00* unk00;  // 00
-    unsigned char _pad_8[0x298];
-    void* oStr;  // 2A0  src: GUESS (low) (field of NiStream)
-};
-static_assert(sizeof(Struct_140f59970_target) == 0x2A8, "Struct_140f59970_target layout");
-}
 // Compares two records: vfunc+0xe0 equality on pointer fields at +0 and +8, then byte at +0x19.
 // Opaque_140f59ab0_ptrB: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140f59ab0_ptrB;
@@ -107,13 +88,10 @@ long long NiControllerSequence__InterpArrayItem::RegisterStreamables(long long a
 void NiControllerSequence__InterpArrayItem::SaveBinary(void* target__p) {
     SKD_FN(140f59970);
     NiControllerSequence__InterpArrayItem* pair /* src: GUESS (low) */ = (NiControllerSequence__InterpArrayItem*)this;
-    Struct_140f59970_target* target /* src: GUESS (low) */ = (Struct_140f59970_target*)target__p;
+    NiStream* target /* src: GUESS (low) */ = (NiStream*)target__p;
     ((NiStream*)target)->SaveLinkID((NiObject*)pair->interpolator);
     ((NiStream*)target)->SaveLinkID((NiObject*)pair->unk08);
-    Struct_140f59970_sub* sub = (Struct_140f59970_sub*)target->oStr;  // src: GUESS (low) -- sub-object at +0x2a0, owner of the +0x18 callback
-    int one = 1;  // src: GUESS (medium) -- passed by pointer as a single-element count
-    int result = (((int (*)(void*, void*, int, int*, int))sub->writeFn))(sub, &pair->priority, 1, &one, 1);  // src: GUESS (medium)
-    sub->currentPos += result;
+    NiStreamSaveBinary(*(NiStream*)target, *(unsigned char*)&pair->priority);
 }
 
 // sub_140f59ab0  name: NiControllerSequence::InterpArrayItem::IsEqual  // src: FO4_PDB (order: between 140f58fb0 and 140f5a030; bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 149, here 123)

@@ -14,15 +14,7 @@
 #include "types/NiPSysModifier.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140fbc6a0_selfClone: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140fbc6a0_selfClone {
-    unsigned char _pad_0[0x30];
-    unsigned long long fieldObj;  // 30  src: GUESS (low) (field of NiPSysVortexFieldModifier)
-};
-static_assert(sizeof(Struct_140fbc6a0_selfClone) == 0x38, "Struct_140fbc6a0_selfClone layout");
-}
+#include "ni_clone_map.h"
 
 namespace {
 // Struct_140fbbf00_clone: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -36,28 +28,6 @@ struct Struct_140fbbf00_clone {
 static_assert(sizeof(Struct_140fbbf00_clone) == 0x60, "Struct_140fbbf00_clone layout");
 }
 
-namespace {
-// Struct_140fbc6a0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140fbc6a0_node {
-    unsigned long long key;           // 00  src: GUESS (medium)
-    unsigned long long clone;           // 08  src: GUESS (low)
-    void* next;                        // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140fbc6a0_node) == 0x18, "Struct_140fbc6a0_node layout");
-}
-
-namespace {
-// Struct_140fbc6a0_cloning: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140fbc6a0_cloning {
-    unsigned char _pad_0[0xC];
-    unsigned int mapCapacity;  // 0C  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    void* mapSentinel;  // 18  src: GUESS (medium)
-    unsigned char _pad_20[0x8];
-    unsigned long long bucketTable;  // 28  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140fbc6a0_cloning) == 0x30, "Struct_140fbc6a0_cloning layout");
-}
 extern "C" char vtbl_141a673a0[];
 extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;
@@ -90,7 +60,6 @@ extern "C" void ReadNiPoint3(char* dst, NiStream* ctx);  // 140edbfb0
 extern "C" void NiPoint3_SaveBinary(char* dst, NiStream* ctx);  // 140edc070
 extern "C" NiPSysFieldModifier* NiPSysFieldModifier_ctor_c1110(NiPSysFieldModifier* self, const char* name, void* a3, float a4, float a5, bool a6, float a7);  // 140fc1110
 extern "C" char DAT_141a673a0[];
-extern "C" void BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct MemoryManager;
 extern "C" int DAT_14369a278;
@@ -163,50 +132,12 @@ NiPSysVortexFieldModifier* NiPSysVortexFieldModifier::Construct_140fbc230(const 
 // sub_140fbc6a0: cloned from sub_140fb7e10 (same instruction shape; address references re-pointed by shapeclone.py)
 void NiPSysVortexFieldModifier::ProcessClone(long long kCloning /* name src: FO4_PDB */) {
     SKD_FN(140fbc6a0);
-    Struct_140fbc6a0_cloning* cloning = (Struct_140fbc6a0_cloning*)kCloning;
-    unsigned bucketHash;  // src: GUESS (medium) hash output of SizeOf64(this)
-    Struct_140fbc6a0_selfClone* selfClone;  // src: GUESS (medium) clone-side value found for this
-    unsigned long long bucketTable;  // src: GUESS (medium) table base from cloning+0x28
-    Struct_140fbc6a0_node* node;  // src: GUESS (medium) chain node walked for this
-    unsigned long long unk30Obj;  // src: GUESS (medium) this->unk30 key
-    unsigned long long bucketTable2;  // src: GUESS (medium) table base reused for unk30Obj
-    Struct_140fbc6a0_node* node2;  // src: GUESS (medium) chain node walked for unk30Obj
-    unsigned long long unk30Clone;  // src: GUESS (medium) mapped value stored into selfClone+0x30
-
-    // Base clone first, then remap the vortex field's own pointers.
-    this->NiPSysModifier::ProcessClone((long long)cloning);
-    selfClone = 0;
-    BSCRC32_CRC_8Bytes(&bucketHash, (unsigned long long)this);
-    bucketTable = cloning->bucketTable;
-    if (bucketTable) {
-        node = (Struct_140fbc6a0_node*)(bucketTable + 0x18ULL * (bucketHash & (unsigned)(cloning->mapCapacity - 1)));
-        if (node->next) {
-            while (node->key != (unsigned long long)this) {
-                node = (Struct_140fbc6a0_node*)node->next;
-                if ((char*)node == (char*)cloning->mapSentinel)
-                    goto LABEL_7;
-            }
-            selfClone = (Struct_140fbc6a0_selfClone*)node->clone;
-        }
-    }
-LABEL_7:
-    unk30Obj = (unsigned long long)this->fieldObj;
-    if (unk30Obj) {
-        BSCRC32_CRC_8Bytes(&bucketHash, unk30Obj);
-        bucketTable2 = cloning->bucketTable;
-        if (bucketTable2 && (node2 = (Struct_140fbc6a0_node*)(bucketTable2 + 0x18ULL * (bucketHash & (unsigned)(cloning->mapCapacity - 1))), *(unsigned long long*)&node2->next)) {
-            while (node2->key != unk30Obj) {
-                node2 = (Struct_140fbc6a0_node*)node2->next;
-                if ((char*)node2 == (char*)cloning->mapSentinel)
-                    goto LABEL_12;
-            }
-            unk30Clone = node2->clone;
-        } else {
-        LABEL_12:
-            unk30Clone = (unsigned long long)this->fieldObj;
-        }
-        selfClone->fieldObj = unk30Clone;
-    }
+    const NiCloningProcess& cloning = *(const NiCloningProcess*)kCloning;
+    this->NiPSysModifier::ProcessClone(kCloning);
+    NiPSysVortexFieldModifier* clone = nullptr;
+    NiCloneMapGetAt(cloning, this, clone);
+    if (this->fieldObj)
+        clone->fieldObj = NiCloneMapGet(cloning, this->fieldObj);
 }
 
 // sub_140fbc780  name: NiPSysVortexFieldModifier::NiPSysVortexFieldModifier  // src: FO4_PDB (NiPSysVortexFieldModifier::NiPSysVortexFieldModifier, exact hash of the masked bytes, unique on both sides)

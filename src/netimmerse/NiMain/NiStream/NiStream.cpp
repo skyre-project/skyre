@@ -291,12 +291,6 @@ struct Struct_140ee51a0_valArr {
 };
 static_assert(sizeof(Struct_140ee51a0_valArr) == 0x20, "Struct_140ee51a0_valArr layout");
 }
-struct Stream {
-    void** vt;
-    unsigned pos;
-    unsigned pad;
-    unsigned (*read)(Stream*, void*, unsigned, unsigned*, unsigned);
-};
 extern "C" extern void* vtbl_1417efb40[];  // BSTArrayAllocatorFunctor<BSScrapArrayAllocator>::vftable
 extern "C" extern void* vtbl_1417e1408[];  // BSTArrayBase::IAllocatorFunctor::vftable
 extern "C" unsigned BSTArrayBase_AddUninitialized(void* base /* src: GUESS (medium) */, void* functor /* src: GUESS (medium) */, unsigned size /* src: GUESS (medium) */, unsigned elemSize /* src: GUESS (medium) */);  // 140ce0a20
@@ -777,10 +771,8 @@ L4: {
 // through the scrap-array allocator functor (BSTArrayAllocatorFunctor<BSScrapArrayAllocator>). Returns count.
 unsigned NiStream::ReadMultipleLinkIDs() {
     SKD_FN(140ee51a0);
-    Stream* inStream = (Stream*)this->iStr;  // src: GUESS (medium)
     unsigned count;  // src: GUESS (high)
-    unsigned readSize = 4;  // src: GUESS (high)
-    inStream->pos += inStream->read(inStream, &count, 4, &readSize, 1);
+    NiStreamLoadBinary(*this, count);
     {
         // count goes to the TLS scrap array at +0x9b8
         Struct_140ee51a0_countArr* countArr = (Struct_140ee51a0_countArr*)tls_linkIDBlocks;  // src: GUESS (medium)
@@ -791,9 +783,7 @@ unsigned NiStream::ReadMultipleLinkIDs() {
     }
     for (unsigned i = 0; i < count; ++i) {  // src: GUESS (high)
         unsigned value;  // src: GUESS (medium)
-        Stream* valStream = (Stream*)this->iStr;  // src: GUESS (medium)
-        unsigned valReadSize = 4;  // src: GUESS (medium)
-        valStream->pos += valStream->read(valStream, &value, 4, &valReadSize, 1);
+        NiStreamLoadBinary(*this, value);
         // each value goes to the TLS scrap array at +0x9c0
         Struct_140ee51a0_valArr* valArr = (Struct_140ee51a0_valArr*)tls_linkIDs;  // src: GUESS (medium)
         Functor valFunctor(((char*)valArr));  // src: GUESS (low)

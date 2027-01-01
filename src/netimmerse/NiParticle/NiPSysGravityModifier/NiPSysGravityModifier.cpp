@@ -18,40 +18,10 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 #include "new_object.h"
+#include "ni_clone_map.h"
 
 MADE_BY(NiPSysGravityModifier, 0x60, 140f9d550);
 
-namespace {
-// Struct_140f9d470_clonedSelf: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140f9d470_clonedSelf {
-    unsigned char _pad_0[0x30];
-    unsigned long long clonedGravityObj;  // 30  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140f9d470_clonedSelf) == 0x38, "Struct_140f9d470_clonedSelf layout");
-}
-
-namespace {
-// Struct_140f9d470_gravityNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140f9d470_gravityNode {
-    unsigned long long key;           // 00  src: GUESS (medium)
-    unsigned long long mappedValue;           // 08  src: GUESS (medium)
-    unsigned long long next;           // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140f9d470_gravityNode) == 0x18, "Struct_140f9d470_gravityNode layout");
-}
-
-namespace {
-// Struct_140f9d470_cloning: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140f9d470_cloning {
-    unsigned char _pad_0[0xC];
-    unsigned int bucketCount;  // 0C  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    void* endSentinel;  // 18  src: GUESS (medium)
-    unsigned char _pad_20[0x8];
-    void* buckets;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140f9d470_cloning) == 0x30, "Struct_140f9d470_cloning layout");
-}
 namespace {
 
 struct CloneObj {
@@ -87,7 +57,6 @@ __forceinline float Rnd(float range) {
     return ((float)rand() * 6.103701889514923e-05f - 1.0f) * range;
 }
 }
-extern "C" void BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" float DAT_1420ced48;
 extern "C" float DAT_1420ced4c;
 extern "C" float DAT_1420ced50;
@@ -413,45 +382,12 @@ char NiPSysGravityModifier::Update(float time /* src: COMMONLIB (high) */, NiPSy
 // sub_140f9d470  name: NiPSysGravityModifier::ProcessClone  // src: COMMONLIB (vtable slot 0x1d: void ProcessClone(NiCloningProcess& a_cloning) override)
 void NiPSysGravityModifier::ProcessClone(long long kCloning /* name src: FO4_PDB */) {
     SKD_FN(140f9d470);
-    Struct_140f9d470_cloning* cloning = (Struct_140f9d470_cloning*)kCloning;
-    unsigned hash;  // src: GUESS (medium) (hash of key for bucket lookup)
-    Struct_140f9d470_clonedSelf* clonedSelf = 0;  // src: GUESS (medium) (clone map result for this)
-    unsigned long long clonedGravityObj;  // src: GUESS (medium) (clone map result for gravityObj)
-    this->NiPSysModifier::ProcessClone((long long)cloning);
-    BSCRC32_CRC_8Bytes(&hash, (unsigned long long)this);
-    char* buckets = (char*)cloning->buckets;  // src: GUESS (low)
-    if (buckets) {
-        unsigned long long bucketMask = cloning->bucketCount - 1;  // src: GUESS (medium) (bucket count mask)
-        unsigned long long bucketIndex = bucketMask & hash;  // src: GUESS (medium) (bucket index)
-        Struct_140f9d470_gravityNode* node = &((Struct_140f9d470_gravityNode*)buckets)[bucketIndex];  // src: GUESS (medium) (map node in bucket)
-        if (node->next) {
-            while (node->key != (unsigned long long)this) {
-                node = (Struct_140f9d470_gravityNode*)node->next;
-                if ((char*)node == (char*)cloning->endSentinel) goto LABEL_7;
-            }
-            clonedSelf = (Struct_140f9d470_clonedSelf*)node->mappedValue;
-        }
-    }
-LABEL_7: {
-    unsigned long long gravityObjKey = (unsigned long long)this->gravityObj;  // src: GUESS (medium) (key is the gravity object)
-    if (gravityObjKey) {
-        BSCRC32_CRC_8Bytes(&hash, gravityObjKey);
-        char* gravityBuckets = (char*)cloning->buckets;  // src: GUESS (low)
-        Struct_140f9d470_gravityNode* gravityNode;  // src: GUESS (medium) (map node for gravity object)
-        if (gravityBuckets && (gravityNode = &((Struct_140f9d470_gravityNode*)gravityBuckets)[((unsigned long long)(cloning->bucketCount - 1) & hash)],
-                               gravityNode->next)) {
-            while (gravityNode->key != gravityObjKey) {
-                gravityNode = (Struct_140f9d470_gravityNode*)gravityNode->next;
-                if ((char*)gravityNode == (char*)cloning->endSentinel) goto LABEL_12;
-            }
-            clonedGravityObj = gravityNode->mappedValue;
-        } else {
-        LABEL_12:
-            clonedGravityObj = (unsigned long long)this->gravityObj;
-        }
-        clonedSelf->clonedGravityObj = clonedGravityObj;
-    }
-}
+    const NiCloningProcess& cloning = *(const NiCloningProcess*)kCloning;
+    this->NiPSysModifier::ProcessClone(kCloning);
+    NiPSysGravityModifier* clone = nullptr;
+    NiCloneMapGetAt(cloning, this, clone);
+    if (this->gravityObj)
+        clone->gravityObj = NiCloneMapGet(cloning, this->gravityObj);
 }
 
 // sub_140f9d550  name: NiPSysGravityModifier::NiPSysGravityModifier  // src: LE_MAP (??0NiPSysGravityModifier@@IAE@XZ, LE les pick agreed by les+leq, LE-FO4 name edge closes with the accepted FO4 pair (lever D))

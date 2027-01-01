@@ -1,6 +1,7 @@
 // name: LoadGameSizeFromFile  // src: LE_MAP (?LoadGameSizeFromFile@@YAIPAVBGSSaveLoadFile@@AAIW4SIZE_TYPE@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_140614290: reads a 1-, 2-, or 4-byte unsigned integer via stream callback at +0x10
 #include <stdint.h>
+#include "ni_stream_binary.h"
 
 namespace {
 struct StreamReader {
@@ -15,21 +16,18 @@ extern "C" uint32_t sub_140614290(StreamReader* stream, uint32_t* outVal, int32_
     switch (type) {
     case 0: {
         uint8_t val = 0;
-        uint32_t count = 1;
-        stream->totalRead += stream->readFn(stream, &val, 1, &count, 1);
+        NiStreamLoadBinary(*(NiBinaryStream*)stream, val);
         *outVal = val;
         return 1;
     }
     case 1: {
-        uint32_t count = 1;
         uint16_t val = 0;
-        stream->totalRead += stream->readFn(stream, &val, 2, &count, 1);
+        NiStreamLoadBinary(*(NiBinaryStream*)stream, (uint8_t*)&val, 2);  // as bytes: never swapped
         *outVal = val;
         return 2;
     }
     case 2: {
-        uint32_t count = 1;
-        stream->totalRead += stream->readFn(stream, outVal, 4, &count, 1);
+        NiStreamLoadBinary(*(NiBinaryStream*)stream, (uint8_t*)outVal, 4);
         return 4;
     }
     default:

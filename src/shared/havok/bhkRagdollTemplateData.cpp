@@ -49,15 +49,6 @@ struct TagScope {
     }
 };
 
-struct Stream {
-    void** vtbl;
-    unsigned pos;
-    __forceinline void Read32(void* dst) {
-        unsigned sz = 4;
-        pos += (*(unsigned(__fastcall**)(Stream*, void*, unsigned, unsigned*, int))((char*)this + 0x10))(this, dst, 4, &sz, 1);  // NiBinaryStream::_readFn (member, not a virtual)
-    }
-};
-
 struct CinfoBase {
     void* vtbl;
     uint64_t f08;
@@ -180,14 +171,14 @@ void bhkRagdollTemplateData::LoadBinary(NiStream* stream /* src: GUESS (high) (N
     ((void(__fastcall*)(char*))NiObject_LoadBinary)((char*)this);
     stream->LoadFixedString((long long*)&this->name);
 
-    ((Stream*)stream->iStr)->Read32(&this->unk48[0]);
-    ((Stream*)stream->iStr)->Read32(&this->unk4C[0]);
-    ((Stream*)stream->iStr)->Read32(&this->unk50[0]);
-    ((Stream*)stream->iStr)->Read32(&this->unk54[0]);
-    ((Stream*)stream->iStr)->Read32(&this->unk58[0]);
+    NiStreamLoadBinary(*stream, *(unsigned*)&this->unk48[0]);
+    NiStreamLoadBinary(*stream, *(unsigned*)&this->unk4C[0]);
+    NiStreamLoadBinary(*stream, *(unsigned*)&this->unk50[0]);
+    NiStreamLoadBinary(*stream, *(unsigned*)&this->unk54[0]);
+    NiStreamLoadBinary(*stream, *(unsigned*)&this->unk58[0]);
 
     unsigned count = 0;
-    ((Stream*)stream->iStr)->Read32(&count);
+    NiStreamLoadBinary(*stream, count);
 
     unsigned cinfoCount = count;
     if (cinfoCount != 0) {
@@ -227,7 +218,7 @@ after_arr2:
     if (count != 0) {
         do {
             int val;
-            ((Stream*)stream->iStr)->Read32(&val);
+            NiStreamLoadBinary(*stream, val);
             ((int*)(*(void**)&this->constraintTypes))[i] = val;
             ++i;
         } while (i < count);

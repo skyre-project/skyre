@@ -17,25 +17,8 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 #include "new_object.h"
+#include "ni_clone_map.h"
 
-namespace {
-// Struct_140fa6950_resolved: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140fa6950_resolved {
-    unsigned char _pad_0[0x38];
-    long long spawnModifier;  // 38  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140fa6950_resolved) == 0x40, "Struct_140fa6950_resolved layout");
-}
-
-namespace {
-// Struct_140fa6950_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140fa6950_entry {
-    unsigned long long key;           // 00  src: GUESS (medium)
-    unsigned long long resolved;           // 08  src: GUESS (low)
-    unsigned long long next;           // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140fa6950_entry) == 0x18, "Struct_140fa6950_entry layout");
-}
 extern "C" char vtbl_141a61ba0[];
 extern "C" NiPSysModifier* NiPSysModifier_ctor_a12b0(void** self);  // 140fa12b0
 namespace {
@@ -74,7 +57,6 @@ struct TmpGuard {
     ~TmpGuard() { BSFixedString_Release((clib::BSFixedString*)&v); }
 };
 }
-extern "C" void BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct MemoryManager;
 struct NiPSysModifier;
@@ -208,48 +190,14 @@ bool NiPSysAgeDeathModifier::Update(float time /* src: GUESS (medium) */, NiPSys
 
 // sub_140fa6950  name: NiPSysAgeDeathModifier::ProcessClone  // src: FO4_PDB (NiPSysAgeDeathModifier::ProcessClone, vttail_end sim 0.74)
 // sub_140fa6950: hash-map lookup of a1 and a1->0x38 in table a2; stores resolved value into v4+0x38.
-long long NiPSysAgeDeathModifier::ProcessClone(NiCloningProcess* kCloning /* name src: FO4_PDB */) {
+void NiPSysAgeDeathModifier::ProcessClone(long long kCloning /* name src: FO4_PDB */) {
     SKD_FN(140fa6950);
-    unsigned hash;  // src: GUESS (medium)
-    Struct_140fa6950_resolved* resolved = 0;  // src: GUESS (low)
-    long long result;  // src: GUESS (medium)
-    this->NiPSysModifier::ProcessClone((long long)kCloning);
-    BSCRC32_CRC_8Bytes(&hash, (unsigned long long)this);
-    char* buckets = (char*)kCloning->cloneMap.entries;  // src: GUESS (medium)
-    if (buckets) {
-        unsigned idx = hash & (kCloning->cloneMap.capacity - 1);  // src: GUESS (medium)
-        Struct_140fa6950_entry* entry = &((Struct_140fa6950_entry*)buckets)[idx];  // src: GUESS (medium)
-        if (entry->next) {
-            while (entry->key != (unsigned long long)this) {
-                entry = (Struct_140fa6950_entry*)entry->next;
-                if ((unsigned long long*)entry == (unsigned long long*)kCloning->cloneMap.sentinel)
-                    goto LABEL_7;
-            }
-            resolved = (Struct_140fa6950_resolved*)entry->resolved;
-        }
-    }
-LABEL_7: {
-    // Remap the spawn modifier pointer through the same clone map.
-    unsigned long long spawnKey = (unsigned long long)this->pkSpawnModifier;  // src: GUESS (medium)
-    if (spawnKey) {
-        BSCRC32_CRC_8Bytes(&hash, spawnKey);
-        char* buckets2 = (char*)kCloning->cloneMap.entries;  // src: GUESS (medium)
-        Struct_140fa6950_entry* node;  // src: GUESS (medium)
-        if (buckets2 && (node = &((Struct_140fa6950_entry*)buckets2)[(hash & (kCloning->cloneMap.capacity - 1))], node->next)) {
-            while (node->key != spawnKey) {
-                node = (Struct_140fa6950_entry*)node->next;
-                if ((unsigned long long*)node == (unsigned long long*)kCloning->cloneMap.sentinel)
-                    goto LABEL_12;
-            }
-            result = node->resolved;
-        } else {
-        LABEL_12:
-            result = (long long)this->pkSpawnModifier;
-        }
-        resolved->spawnModifier = result;
-    }
-    return result;
-}
+    const NiCloningProcess& cloning = *(const NiCloningProcess*)kCloning;
+    this->NiPSysModifier::ProcessClone(kCloning);
+    NiPSysAgeDeathModifier* clone = nullptr;
+    NiCloneMapGetAt(cloning, this, clone);
+    if (this->pkSpawnModifier)
+        clone->pkSpawnModifier = NiCloneMapGet(cloning, this->pkSpawnModifier);
 }
 
 // sub_140fa6a30  name: NiPSysAgeDeathModifier::NiPSysAgeDeathModifier  // src: FO4_PDB (NiPSysAgeDeathModifier::NiPSysAgeDeathModifier, Diaphora partial match (Nodes, edges, complexity and mnemonics with small differences, ratio 0.919), agrees with candidate rank 1)

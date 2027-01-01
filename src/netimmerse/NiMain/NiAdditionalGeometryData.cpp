@@ -15,6 +15,7 @@
 #include <string.h>
 #include "global_names.h"  // global names
 #include "new_object.h"
+#include "ni_stream_binary.h"
 
 namespace {
 // Struct_140f1b910_unk18_el: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -61,30 +62,8 @@ static_assert(sizeof(Struct_140f1bc80_entry) == 0x8, "Struct_140f1bc80_entry lay
 }
 extern "C" void NiObject_LoadBinary();  // 140edc790
 extern "C" void NiAdditionalGeometryData_NiAGDDataBlock_LoadBinary(char* a, char* b, void* c, unsigned char d, unsigned short e);  // 140f1cba0
-namespace {
-typedef long long (*RdFn)(void*, void*, unsigned, unsigned*, int);
-__forceinline long long rdl(void* s, void* buf, unsigned n, unsigned* sz) {
-    return (*(RdFn*)((char*)s + 0x10))(s, buf, n, sz, 1);
-}
-}
 extern "C" void NiObject_SaveBinary();  // 140edc7d0
 extern "C" void NiAdditionalGeometryData_NiAGDDataBlock_SaveBinary(void* target, NiStream* stream, void* data, unsigned int count, uint16_t flags);  // 140f1ce40
-namespace {
-struct Stream {
-    uint64_t pad0;
-    uint32_t total;
-    uint32_t padC;
-    uint64_t pad10;
-    int (*write)(Stream*, const void*, uint32_t, const uint32_t*, uint32_t);
-};
-
-__forceinline void WriteStream(void* owner /* src: GUESS (medium) */, const void* buf /* src: GUESS (medium) */, uint32_t bytes /* src: GUESS (medium) */, uint32_t compSize /* src: GUESS (medium) */) {
-    Stream* s = *(Stream**)((char*)owner + 0x2A0);  // src: GUESS (medium) stream object at +0x2A0
-    uint32_t cs = compSize;  // src: GUESS (medium) copy passed by pointer to write
-    int r = s->write(s, buf, bytes, &cs, 1);  // src: GUESS (medium) bytes written
-    s->total += r;
-}
-}
 extern "C" int crt_memcmp(const void* a, const void* b, size_t n);  // 1415a9804
 namespace {
 struct Rec12 {
@@ -161,16 +140,9 @@ void NiAdditionalGeometryData::LoadBinary(NiStream* a2__p /* src: GUESS (low) */
     unsigned long long scratch;  // src: GUESS (low) read buffer / size slot
     unsigned hasTail;  // src: GUESS (low) flag read from stream
     unsigned count32;  // src: GUESS (medium) record count as read
-    unsigned readSize;  // src: GUESS (low) size argument for reads
     NiObject_LoadBinary();
-    NiBinaryStream* stream = loadStream->iStr;  // src: GUESS (medium) stream object at +0x298
-    *(unsigned*)&scratch = 2;
-    int bytesRead = rdl(stream, &this->vertexCount, 2, (unsigned*)&scratch);  // src: GUESS (low)
-    *(int*)&stream->_absoluteCurrentPos += bytesRead;
-    *(unsigned*)&scratch = 4;
-    stream = loadStream->iStr;
-    bytesRead = rdl(stream, &count32, 4, (unsigned*)&scratch);
-    *(int*)&stream->_absoluteCurrentPos += bytesRead;
+    NiStreamLoadBinary(*loadStream, this->vertexCount);
+    NiStreamLoadBinary(*loadStream, count32);
     unsigned char cnt = count32;
     this->dataStreamCount = cnt;
     if (cnt) {
@@ -194,50 +166,23 @@ void NiAdditionalGeometryData::LoadBinary(NiStream* a2__p /* src: GUESS (low) */
         this->dataStreamEntries = table;
         unsigned i;  // src: GUESS (medium) record index
         for (i = 0; i < this->dataStreamCount; ++i) {
-            stream = loadStream->iStr;
-            readSize = 4;
             char* rec = (char*)((Struct_140f1b910_unk18_el*)this->dataStreamEntries)[(size_t)i].unk00;  // src: GUESS (medium) current record
-            bytesRead = rdl(stream, &scratch, 4, &readSize);
-            readSize = 4;
-            *(int*)&stream->_absoluteCurrentPos += bytesRead;
+            NiStreamLoadBinary(*loadStream, *(unsigned*)&scratch);
             rec[1] = (unsigned char)scratch;
-            stream = loadStream->iStr;
-            bytesRead = rdl(stream, &scratch, 4, &readSize);
-            readSize = 4;
-            *(int*)&stream->_absoluteCurrentPos += bytesRead;
+            NiStreamLoadBinary(*loadStream, *(unsigned*)&scratch);
             rec[2] = (unsigned char)scratch;
-            stream = loadStream->iStr;
-            bytesRead = rdl(stream, rec + 4, 4, &readSize);
-            readSize = 4;
-            *(int*)&stream->_absoluteCurrentPos += bytesRead;
-            stream = loadStream->iStr;
-            bytesRead = rdl(stream, &scratch, 4, &readSize);
-            readSize = 4;
-            *(int*)&stream->_absoluteCurrentPos += bytesRead;
+            NiStreamLoadBinary(*loadStream, *(unsigned*)(rec + 4));
+            NiStreamLoadBinary(*loadStream, *(unsigned*)&scratch);
             rec[3] = (unsigned char)scratch;
-            stream = loadStream->iStr;
-            bytesRead = rdl(stream, &scratch, 4, &readSize);
-            readSize = 4;
-            *(int*)&stream->_absoluteCurrentPos += bytesRead;
-            stream = loadStream->iStr;
-            bytesRead = rdl(stream, rec + 8, 4, &readSize);
-            readSize = 1;
-            *(int*)&stream->_absoluteCurrentPos += bytesRead;
-            stream = loadStream->iStr;
-            bytesRead = rdl(stream, rec, 1, &readSize);
-            *(int*)&stream->_absoluteCurrentPos += bytesRead;
+            NiStreamLoadBinary(*loadStream, *(unsigned*)&scratch);
+            NiStreamLoadBinary(*loadStream, *(unsigned*)(rec + 8));
+            NiStreamLoadBinary(*loadStream, *(unsigned char*)rec);
         }
     }
-    stream = loadStream->iStr;
     hasTail = 0;
-    *(unsigned*)&scratch = 4;
-    long long ret = rdl(stream, &hasTail, 4, (unsigned*)&scratch);
-    *(int*)&stream->_absoluteCurrentPos += (int)ret;
+    NiStreamLoadBinary(*loadStream, hasTail);
     if (hasTail) {
-        stream = loadStream->iStr;
-        readSize = 1;
-        ret = rdl(stream, &scratch, 1, &readSize);
-        *(int*)&stream->_absoluteCurrentPos += (int)ret;
+        NiStreamLoadBinary(*loadStream, *(unsigned char*)&scratch);
         if ((unsigned char)scratch)
             return (void)(NiAdditionalGeometryData_NiAGDDataBlock_LoadBinary((char*)&this->dataBlockDataBlockSize, (char*)loadStream, this->dataStreamEntries,
                                                                              this->dataStreamCount, this->vertexCount));
@@ -251,38 +196,38 @@ void NiAdditionalGeometryData::SaveBinary(NiStream* stream /* src: GUESS (medium
     SKD_FN(140f1bc80);
     NiObject_SaveBinary();
 
-    WriteStream(stream, &this->vertexCount, 2, 2);
+    NiStreamSaveBinary(*stream, this->vertexCount);
 
     uint32_t count = this->dataStreamCount;  // src: GUESS (medium) record count
-    WriteStream(stream, &count, 4, 4);
+    NiStreamSaveBinary(*stream, count);
 
     for (uint32_t i = 0; i < this->dataStreamCount; ++i) {  // src: GUESS (high) loop index over records
         Struct_140f1bc80_entry* entry = (Struct_140f1bc80_entry*)((Struct_140f1b910_unk18_el*)this->dataStreamEntries)[(size_t)i].unk00;  // src: GUESS (medium) 12-byte records
 
         uint32_t value = entry->unk01;  // src: GUESS (low)
-        WriteStream(stream, &value, 4, 4);
+        NiStreamSaveBinary(*stream, value);
 
         value = entry->unk02;
-        WriteStream(stream, &value, 4, 4);
+        NiStreamSaveBinary(*stream, value);
 
-        WriteStream(stream, (uint8_t*)entry + 4, 4, 4);
+        NiStreamSaveBinary(*stream, *(unsigned*)((uint8_t*)entry + 4));
 
         value = entry->unk03;
-        WriteStream(stream, &value, 4, 4);
+        NiStreamSaveBinary(*stream, value);
 
         value = 0;
-        WriteStream(stream, &value, 4, 4);
+        NiStreamSaveBinary(*stream, value);
 
-        WriteStream(stream, (uint8_t*)entry + 8, 4, 4);
+        NiStreamSaveBinary(*stream, *(unsigned*)((uint8_t*)entry + 8));
 
-        WriteStream(stream, entry, 1, 1);
+        NiStreamSaveBinary(*stream, *(unsigned char*)entry);
     }
 
     uint32_t one = 1;  // src: GUESS (medium) written as a constant version/flag word
-    WriteStream(stream, &one, 4, 4);
+    NiStreamSaveBinary(*stream, one);
 
     bool hasExtra = this->dataBlockPucDataBlock != nullptr;  // src: GUESS (medium) presence of nested data
-    WriteStream(stream, &hasExtra, 1, 1);
+    NiStreamSaveBinary(*stream, hasExtra);
 
     if (hasExtra) {
         NiAdditionalGeometryData_NiAGDDataBlock_SaveBinary(&this->dataBlockDataBlockSize, stream, this->dataStreamEntries, this->dataStreamCount, this->vertexCount);

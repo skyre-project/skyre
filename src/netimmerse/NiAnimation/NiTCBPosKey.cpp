@@ -48,16 +48,6 @@ static_assert(sizeof(Struct_140f94c60_records) == 0x18, "Struct_140f94c60_record
 }
 extern "C" void NiPosKey_SaveBinary(void* a, void* b);
 namespace {
-// Struct_140f94d60_stream: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140f94d60_stream {
-    void* unk00;                        // 00
-    int unk08;                          // 08
-    unsigned char _pad_C[0xC];
-    void* unk18;  // 18
-};
-static_assert(sizeof(Struct_140f94d60_stream) == 0x20, "Struct_140f94d60_stream layout");
-}
-namespace {
 // Struct_140f94ea0_block: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f94ea0_block {
     unsigned long long elementCount;           // 00  src: GUESS (low)
@@ -167,17 +157,9 @@ void NiTCBPosKey::SaveToStream(NiStream* self /* src: GUESS (medium) */, void* r
         unsigned int remaining = count;  // src: GUESS (high)
         do {
             NiPosKey_SaveBinary(self, cursor - 0x14);
-            Struct_140f6ebf0* stream = (Struct_140f6ebf0*)self->oStr;  // src: GUESS (low)
-            int size = 4;  // src: GUESS (medium)
-            int bytesRead = (((int (*)(void*, void*, int, int*, int))stream->writeFunction))(stream, cursor - 4, 4, &size, 1);  // src: GUESS (low)
-            size = 4;
-            stream->position += bytesRead;
-            stream = (Struct_140f6ebf0*)self->oStr;
-            bytesRead = (((int (*)(void*, void*, int, int*, int))stream->writeFunction))(stream, cursor, 4, &size, 1);
-            size = 4;
-            stream->position += bytesRead;
-            stream = (Struct_140f6ebf0*)self->oStr;
-            stream->position += (((int (*)(void*, void*, int, int*, int))stream->writeFunction))(stream, cursor + 4, 4, &size, 1);
+            NiStreamSaveBinary(*self, *(float*)(cursor - 4));
+            NiStreamSaveBinary(*self, *(float*)cursor);
+            NiStreamSaveBinary(*self, *(float*)(cursor + 4));
             cursor += 0x4C;  // stride of one record
             --remaining;
         } while (remaining);
@@ -190,18 +172,9 @@ void NiTCBPosKey::SaveToStream(NiStream* self /* src: GUESS (medium) */, void* r
 void NiTCBPosKey::SaveBinary(NiStream* self /* src: GUESS (medium) */, char* data /* src: GUESS (low) */) {
     SKD_FN(140f94d60);
     ((void (*)(char* a1, char* a2))NiPosKey_SaveBinary)((char*)self, data);
-    Struct_140f6ebf0* stream = (Struct_140f6ebf0*)self->oStr;  // src: GUESS (medium)
-    int readSize = 4;  // src: GUESS (medium)
-    int count0 = (*(int (**)(void*, void*, int, int*, int))(stream->unk00 == nullptr ? 0 : (char*)&stream->writeFunction))(stream, data + 0x10, 4, &readSize, 1);  // src: GUESS (medium)
-    readSize = 4;
-    stream->position += count0;
-    Struct_140f6ebf0* stream2 = (Struct_140f6ebf0*)self->oStr;  // src: GUESS (medium)
-    int count1 = (((int (*)(void*, void*, int, int*, int))stream2->writeFunction))(stream2, data + 0x14, 4, &readSize, 1);  // src: GUESS (medium)
-    readSize = 4;
-    stream2->position += count1;
-    Struct_140f6ebf0* stream3 = (Struct_140f6ebf0*)self->oStr;  // src: GUESS (medium)
-    int count2 = (((int (*)(void*, void*, int, int*, int))stream3->writeFunction))(stream3, data + 0x18, 4, &readSize, 1);  // src: GUESS (medium)
-    stream3->position += count2;
+    NiStreamSaveBinary(*self, *(float*)(data + 0x10));
+    NiStreamSaveBinary(*self, *(float*)(data + 0x14));
+    NiStreamSaveBinary(*self, *(float*)(data + 0x18));
 }
 
 // sub_140f94e20  name: NiTCBPosKey::Copy  // src: FO4_PDB (NiTCBPosKey::Copy, exact hash of the masked bytes, unique on both sides)

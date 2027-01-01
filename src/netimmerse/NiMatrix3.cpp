@@ -9,6 +9,7 @@
 #include "types/NiStream.h"
 #include <math.h>
 #include "ni_math.h"
+#include "ni_stream_binary.h"
 
 namespace {
 // Struct_140eded80_readPtr: the fields this code uses; src: SHAPE (2 accesses, class not known)
@@ -70,19 +71,6 @@ static inline unsigned long long sc(float x) {
     v.d = ((double (*)(float))sincosf_a8050)(x);
     return v.u;
 }
-struct Stream {
-    void** vt;
-    unsigned pos;
-    unsigned pad;
-    unsigned (*read)(Stream*, void*, unsigned, unsigned*, unsigned);
-};
-struct Stream_140edfb70 {
-    void** vt;
-    unsigned pos;
-    unsigned pad;
-    unsigned (*read)(Stream_140edfb70*, void*, unsigned, unsigned*, unsigned);
-    unsigned (*write)(Stream_140edfb70*, void*, unsigned, unsigned*, unsigned);
-};
 namespace {
 using namespace ni_math;
 
@@ -550,10 +538,7 @@ void NiMatrix3::LoadBinary(NiStream& owner /* src: GUESS (high) */) {
     SKD_FN(140edfae0);
     for (int row = 0; row < 3; ++row) {  // src: GUESS (high)
         for (int column = 0; column < 3; ++column) {  // src: GUESS (high)
-            // iStr is read as the raw Stream interface, not as NiBinaryStream
-            Stream* reader = (Stream*)owner.iStr;  // src: GUESS (medium)
-            unsigned elemSize = 4;  // src: GUESS (low) element size passed by pointer
-            reader->pos += reader->read(reader, &((float (*)[3])this)[row][column], 4, &elemSize, 1);
+            NiStreamLoadBinary(owner, ((float (*)[3])this)[row][column]);
         }
     }
 }
@@ -574,13 +559,9 @@ void NiMatrix3::SaveBinary(NiStream* owner /* src: GUESS (medium) */) {
         cursor += 3;
         --rowsLeft;
     } while (rowsLeft);
-    unsigned written = 0;  // src: GUESS (medium) bytes reported by the last write
     for (int i = 0; i < 3; ++i) {
         for (int j = 0; j < 3; ++j) {
-            Stream_140edfb70* stream = (Stream_140edfb70*)owner->oStr;  // src: GUESS (high) output stream at +0x2a0
-            unsigned comp = 4;  // src: GUESS (medium) element size passed by pointer to write
-            written = stream->write(stream, matrix, 4, &comp, 1);
-            stream->pos += written;
+            NiStreamSaveBinary(*owner, *matrix);
             matrix += 1;
         }
     }

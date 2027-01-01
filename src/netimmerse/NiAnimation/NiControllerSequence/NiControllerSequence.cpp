@@ -343,19 +343,6 @@ struct RefObj_140f549f0 {
 extern "C" long long NiObject_RegisterStreamables(NiObject* self, NiStream* stream);  // 140edc7b0
 extern "C" void NiObject_SaveBinary();  // 140edc7d0
 namespace {
-struct StreamReader {
-    void* pad0;
-    uint32_t totalRead;
-    uint32_t padC;
-    void* pad10;
-    int (*read)(StreamReader*, void*, uint32_t, uint32_t*, uint32_t);
-};
-
-__forceinline void ReadBytes(char* stream, void* dst, uint32_t size) {
-    StreamReader* r = *(StreamReader**)(stream + 0x2A0);  // src: GUESS (medium) (stream+0x2A0 is the stream's reader)
-    uint32_t compSize = size;  // src: GUESS (medium) (byte count passed to read)
-    r->totalRead += r->read(r, dst, size, &compSize, 1);
-}
 
 // Dispatches through the stream's virtual slot at +0x60 (vtbl index 0x0C).
 __forceinline void ReadLink(char* stream, void* ptr) {
@@ -722,14 +709,14 @@ void NiControllerSequence::SaveBinary(NiStream* kStream /* name src: FO4_PDB */)
     NiObject_SaveBinary();
     kStream->SaveFixedString((long long*)&this->name);
 
-    ReadBytes((char*)kStream, &this->arraySize, 4);
-    ReadBytes((char*)kStream, &this->arrayGrowBy, 4);
+    NiStreamSaveBinary(*kStream, *(const unsigned*)&this->arraySize);
+    NiStreamSaveBinary(*kStream, *(const unsigned*)&this->arrayGrowBy);
 
     for (uint32_t i = 0; i < this->arraySize; ++i) {  // src: GUESS (medium) (loop over interp/idTag arrays)
         Struct_140f54c50_entryA* entryA = &((Struct_140f54c50_entryA*)this->interpArray.unk00)[i];  // src: GUESS (medium) (interpArray entry)
         ReadLink((char*)kStream, entryA->unk00);
         ReadLink((char*)kStream, entryA->interpChild);
-        ReadBytes((char*)kStream, &entryA->unk19, 1);
+        NiStreamSaveBinary(*kStream, *(const unsigned char*)&entryA->unk19);
 
         long long* entryB = (long long*)((Struct_140f544d0_unk00_el_2*)this->idTagArray.unk00)[i].unk00;  // src: GUESS (medium) (idTagArray entry)
         kStream->SaveFixedString(entryB);
@@ -739,18 +726,18 @@ void NiControllerSequence::SaveBinary(NiStream* kStream /* name src: FO4_PDB */)
         kStream->SaveFixedString(entryB + 4);
     }
 
-    ReadBytes((char*)kStream, &this->seqWeight, 4);
+    NiStreamSaveBinary(*kStream, *(const unsigned*)&this->seqWeight);
     ReadLink((char*)kStream, this->textKeys);
 
-    ReadBytes((char*)kStream, &this->cycleType, 4);
-    ReadBytes((char*)kStream, &this->frequency, 4);
-    ReadBytes((char*)kStream, &this->beginKeyTime, 4);
-    ReadBytes((char*)kStream, &this->endKeyTime, 4);
+    NiStreamSaveBinary(*kStream, *(const unsigned*)&this->cycleType);
+    NiStreamSaveBinary(*kStream, *(const unsigned*)&this->frequency);
+    NiStreamSaveBinary(*kStream, *(const unsigned*)&this->beginKeyTime);
+    NiStreamSaveBinary(*kStream, *(const unsigned*)&this->endKeyTime);
 
     ReadLink((char*)kStream, this->owner);
     kStream->SaveFixedString((long long*)&this->accumRootName);
 
-    ReadBytes((char*)kStream, &this->numNotes, 2);
+    NiStreamSaveBinary(*kStream, *(const unsigned short*)&this->numNotes);
 
     for (uint16_t j = 0; j < this->numNotes; ++j) {  // src: GUESS (low) (loop over anim notes)
         void** arr = (void**)this->animNotes.unk00;  // src: GUESS (medium) (animNotes array)

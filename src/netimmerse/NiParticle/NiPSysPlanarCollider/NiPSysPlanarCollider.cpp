@@ -21,6 +21,7 @@
 #include "types/MemoryManager.h"
 #include <windows.h>
 #include "global_names.h"  // global names
+#include "ni_clone_map.h"
 
 namespace {
 // Struct_NiPSysData_particleInfo_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -56,27 +57,6 @@ struct Struct_140fb68d0_node {
 static_assert(sizeof(Struct_140fb68d0_node) == 0x80, "Struct_140fb68d0_node layout");
 }
 
-// Opaque_140fb5ff0_result: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140fb5ff0_result;
-
-namespace {
-// Struct_140fb6f90_targetNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140fb6f90_targetNode {
-    unsigned char _pad_0[0x40];
-    unsigned long long resolved;  // 40  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140fb6f90_targetNode) == 0x48, "Struct_140fb6f90_targetNode layout");
-}
-
-namespace {
-// Struct_140fb6f90_bucket: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140fb6f90_bucket {
-    unsigned long long key;           // 00  src: GUESS (medium)
-    unsigned long long clone;           // 08  src: GUESS (medium)
-    unsigned long long next;           // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140fb6f90_bucket) == 0x18, "Struct_140fb6f90_bucket layout");
-}
 extern "C" void NiStream_ReadLinkID(char* self) noexcept;  // 140ee50f0
 extern "C" void ReadNiPoint3(char* dst, NiStream* ctx);  // 140edbfb0
 extern "C" void* NiStream_GetObjectFromLinkID(void* s);  // 140ee5390
@@ -133,7 +113,6 @@ struct NiTransform {
 extern "C" float* NiTransform_times(float* A, float* out, float* B);  // 1403059a0
 extern "C" bool NiTransform_IsDifferent(const float* a, const float* b);  // 140ef5bc0
 extern "C" NiPlane* NiPlane_ctor_f74a0(NiPlane* self, const NiPoint3* normal, const NiPoint3* point);  // 140ef74a0
-extern "C" void BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" char DAT_1417fffb8[];
 extern "C" int DAT_14331c620;
@@ -514,51 +493,14 @@ void NiPSysPlanarCollider::UpdatePlane() {
 }
 
 // sub_140fb6f90  name: NiPSysPlanarCollider::ProcessClone  // src: FO4_PDB (NiPSysPlanarCollider::ProcessClone, vttail_end sim 0.74)
-unsigned long long NiPSysPlanarCollider::ProcessClone(char* table__p /* src: GUESS (low) */) {
-    clib::BSTScatterTable* table = (clib::BSTScatterTable*)table__p;
+void NiPSysPlanarCollider::ProcessClone(long long kCloning /* name src: FO4_PDB */) {
     SKD_FN(140fb6f90);
-    unsigned hash;  // src: GUESS (medium)
-    Struct_140fb6f90_targetNode* targetNode = 0;  // src: GUESS (low)
-    unsigned long long resolved;  // src: GUESS (low)
-    this->NiPSysCollider::ProcessClone((char*)table);
-    BSCRC32_CRC_8Bytes(&hash, (unsigned long long)this);
-    unsigned long long* bucketArray = (unsigned long long*)table->entries;  // src: GUESS (medium)
-    if (bucketArray) {
-        unsigned long long bucketIdx = hash & (unsigned)(table->capacity - 1);  // src: GUESS (medium)
-        Struct_140fb6f90_bucket* bucket = &((Struct_140fb6f90_bucket*)bucketArray)[bucketIdx];  // src: GUESS (medium)
-        if (bucket->next) {
-            while (bucket->key != (unsigned long long)this) {
-                bucket = (Struct_140fb6f90_bucket*)bucket->next;
-                if ((unsigned long long*)bucket == (unsigned long long*)table->sentinel)
-                    goto LABEL_7;
-            }
-            targetNode = (Struct_140fb6f90_targetNode*)bucket->clone;
-        }
-    }
-LABEL_7:
-    unsigned long long colliderKey = (unsigned long long)this->pkColliderObj;  // src: GUESS (medium)
-    if (colliderKey) {
-        BSCRC32_CRC_8Bytes(&hash, colliderKey);
-        unsigned long long* buckets2 = (unsigned long long*)table->entries;  // src: GUESS (medium)
-        Struct_140fb6f90_bucket* bucket2 = 0;  // src: GUESS (medium)
-        if (buckets2) {
-            unsigned long long bucketIdx2 = hash & (unsigned)(table->capacity - 1);  // src: GUESS (medium)
-            bucket2 = &((Struct_140fb6f90_bucket*)buckets2)[bucketIdx2];
-        }
-        if (bucket2 && bucket2->next) {
-            while (bucket2->key != colliderKey) {
-                bucket2 = (Struct_140fb6f90_bucket*)bucket2->next;
-                if ((unsigned long long*)bucket2 == (unsigned long long*)table->sentinel)
-                    goto LABEL_12;
-            }
-            resolved = bucket2->clone;
-        } else {
-        LABEL_12:
-            resolved = (unsigned long long)this->pkColliderObj;
-        }
-        targetNode->resolved = resolved;
-    }
-    return resolved;  // src: GUESS (low)
+    const NiCloningProcess& cloning = *(const NiCloningProcess*)kCloning;
+    this->NiPSysCollider::ProcessClone((char*)kCloning);
+    NiPSysPlanarCollider* clone = nullptr;
+    NiCloneMapGetAt(cloning, this, clone);
+    if (this->pkColliderObj)
+        clone->pkColliderObj = NiCloneMapGet(cloning, this->pkColliderObj);
 }
 
 // sub_140fb7200  name: NiPSysPlanarCollider::~NiPSysPlanarCollider  // src: FNV_XBOX_PDB (vtable slot 0x0 of NiPSysPlanarCollider, by order between named slots)

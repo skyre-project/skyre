@@ -45,14 +45,6 @@ static_assert(sizeof(Struct_14100c090_resMgr) == 0x50, "Struct_14100c090_resMgr 
 namespace {
 struct Struct_14100c090_reader;
 }
-namespace {
-// Struct_14100c090_stream: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14100c090_stream {
-    unsigned char _pad_0[0x298];
-    Struct_14100c090_reader* reader;  // 298  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14100c090_stream) == 0x2A0, "Struct_14100c090_stream layout");
-}
 
 namespace {
 // Struct_14100c090_reader: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -67,6 +59,7 @@ static_assert(sizeof(Struct_14100c090_reader) == 0x18, "Struct_14100c090_reader 
 
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "ni_stream_binary.h"
 struct MemoryManager;
 namespace {
 // Struct_14100c090_record: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -84,7 +77,6 @@ struct Struct_14100c090_record {
 static_assert(sizeof(Struct_14100c090_record) == 0x38, "Struct_14100c090_record layout");
 }
 
-typedef int (*StreamReadFn)(void*, void*, unsigned, void*, int);
 typedef long (*CreateBufferFn)(void*, void*, void*, void*);
 
 namespace {
@@ -102,7 +94,7 @@ __forceinline void* Alloc(unsigned long long size) {
 }
 }
 
-extern "C" char* sub_14100c090(Struct_14100c090_resMgr* resMgr /* src: GUESS (medium) */, Struct_14100c090_stream* stream /* src: GUESS (medium) */,
+extern "C" char* sub_14100c090(Struct_14100c090_resMgr* resMgr /* src: GUESS (medium) */, NiStream* stream /* src: GUESS (medium) */,
                                u64 vertexDesc /* src: GUESS (medium) */,
                                int vertexCount /* src: GUESS (medium) */, unsigned indexCountIn /* src: GUESS (medium) */) {
     AutoMemContext g(MC_RENDER_PRIMITIVE);  // src: GUESS (medium) (alloc tag scope, restored on exit)
@@ -118,10 +110,7 @@ extern "C" char* sub_14100c090(Struct_14100c090_resMgr* resMgr /* src: GUESS (me
     u64 indexBytes = 2 * indexCount;  // src: GUESS (medium)
     record->ibInit = Alloc(indexBytes);
 
-    unsigned info;  // src: GUESS (low) (in/out flag passed to the stream read)
-    Struct_14100c090_reader* reader = stream->reader;  // src: GUESS (medium)
-    info = 1;
-    reader->position += (((StreamReadFn)reader->readFunction))(reader, record->vbInit, vertexBytes, &info, 1);
+    NiStreamLoadBinary(*stream, (unsigned char*)record->vbInit, vertexBytes);
 
     BufDesc vbDesc;  // src: GUESS (medium)
     vbDesc.ByteWidth = vertexBytes;
@@ -134,9 +123,7 @@ extern "C" char* sub_14100c090(Struct_14100c090_resMgr* resMgr /* src: GUESS (me
     Struct_14100c090_device* device = resMgr->device;  // src: GUESS (medium)
     (*(CreateBufferFn*)(device->unk00)->unk18)(device, &vbDesc, &vbInit, record);
 
-    reader = stream->reader;
-    info = 1;
-    reader->position += (((StreamReadFn)reader->readFunction))(reader, record->ibInit, 2 * indexCount, &info, 1);
+    NiStreamLoadBinary(*stream, (unsigned char*)record->ibInit, 2 * indexCount);
 
     BufDesc ibDesc;  // src: GUESS (medium)
     ibDesc.ByteWidth = 2 * indexCount;

@@ -18,16 +18,6 @@
 // Opaque_140f8abd0_noteArray: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140f8abd0_noteArray;
 
-namespace {
-// Struct_140f8aa00_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140f8aa00_obj {
-    unsigned char _pad_0[0x8];
-    unsigned int position;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0xC];
-    void* writeFunction;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140f8aa00_obj) == 0x20, "Struct_140f8aa00_obj layout");
-}
 extern "C" void NiObject_LoadBinary();  // 140edc790
 extern "C" void NiStream_ReadLinkID(char* self) noexcept;  // 140ee50f0
 struct NiStream_140f8a900;
@@ -112,17 +102,13 @@ long long BSAnimNotes::ProcessNotes(NiStream* arStream /* name src: FO4_PDB */) 
 void BSAnimNotes::SaveBinary(void** arStream /* name src: FO4_PDB */) {
     SKD_FN(140f8aa00);
     NiObject_SaveBinary();
-    Struct_140f8aa00_obj* obj = (Struct_140f8aa00_obj*)((void**)arStream)[0x54];  // src: GUESS (low)
-    int flags = 2;  // src: GUESS (low) passed by pointer to the vtable call
-    unsigned int hits = (((unsigned int (*)(void*, void*, unsigned int, int*, int))obj->writeFunction))(obj, &this->numNotes, 2, &flags, 1);  // src: GUESS (medium)
-    obj->position += hits;
+    NiStreamSaveBinary(*(NiStream*)arStream, this->numNotes);
     unsigned int noteIdx = 0;  // src: GUESS (high) loop index over noteA
     if (this->numNotes) {
         do {
             ((NiStream*)arStream)->SaveLinkID((NiObject*)((void**)this->noteA)[noteIdx]);
-            hits = this->numNotes;
             noteIdx = noteIdx + 1;
-        } while (noteIdx < hits);
+        } while (noteIdx < this->numNotes);
     }
 }
 
@@ -140,7 +126,7 @@ BSAnimNotes* BSAnimNotes::Construct() {
 namespace {
 // the NiRefObject part of the destructor: its vtable store and live-object count, run when the scope ends
 struct NiRefObjectDtor140f8ae70 {
-    void** obj;
+    void** obj;  // src: GUESS (low)
     explicit NiRefObjectDtor140f8ae70(void* o) : obj((void**)o) {}
     ~NiRefObjectDtor140f8ae70() {
         *obj = NiRefObject_vftable;

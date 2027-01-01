@@ -17,6 +17,7 @@ extern "C" float DAT_14331c460;
 #include <stdint.h>
 #include "global_names.h"  // global names
 #include "new_object.h"
+#include "ni_stream_binary.h"
 
 namespace {
 // Struct_140f3c1c0_sphere: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -46,31 +47,11 @@ extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 struct Opaque_140f3bd60_arg;
 struct MemoryManager;
 struct NiStream;
-namespace {
-// Struct_140f3bf20_stream: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140f3bf20_stream {
-    unsigned char _pad_0[0x8];
-    int currentPos;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char readFn[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140f3bf20_stream) == 0x18, "Struct_140f3bf20_stream layout");
-}
 extern "C" void ReadNiPoint3(void* dst, NiStream* ctx);  // 140edbfb0
 namespace {
 struct V3 {
     float x, y, z;
 };
-struct Stream {
-    void** vt;
-    int pos;
-};
-__forceinline void ReadF(char* obj, void* buf, unsigned* sz) {
-    typedef int (*Fn)(void*, void*, unsigned long long, unsigned*, int);
-    Stream* s = (Stream*)obj;
-    int r = (*(Fn*)((char*)s->vt + 0x10 - 0))(s, buf, 4, sz, 1);
-    s->pos += r;
-}
 }
 using namespace ni_math;
 using ni_collision::SphereVolume;
@@ -223,31 +204,12 @@ NiSphereBV* NiSphereBV::ConvertLozengeToSphereBoundingVolume(NiStream* self) {
     ReadNiPoint3(&unkVec2, self);
     ReadNiPoint3(&unkVec3, self);
 
-    char buf1[8];  // src: GUESS (low) stream read buffer
-    char buf2[8];  // src: GUESS (low) stream read buffer
+    float unused1;  // read and not used
+    float unused2;
     float radius;  // src: GUESS (high) read from stream, copied to object
-    unsigned bufSize = 4;  // src: GUESS (low) byte count passed to Read
-    {
-        Struct_140f3bf20_stream* stream = (Struct_140f3bf20_stream*)self->iStr;  // src: GUESS (medium) NiBinaryStream being read
-        bufSize = 4;
-        typedef int (*Fn)(void*, void*, unsigned long long, unsigned*, int);
-        int readResult = (*(Fn*)stream->readFn)(stream, buf1, 4, &bufSize, 1);  // src: GUESS (low)
-        bufSize = 4;
-        stream->currentPos += readResult;
-    }
-    {
-        Struct_140f3bf20_stream* stream = (Struct_140f3bf20_stream*)self->iStr;  // src: GUESS (medium) NiBinaryStream being read
-        typedef int (*Fn)(void*, void*, unsigned long long, unsigned*, int);
-        int readResult = (*(Fn*)stream->readFn)(stream, buf2, 4, &bufSize, 1);  // src: GUESS (low)
-        bufSize = 4;
-        stream->currentPos += readResult;
-    }
-    {
-        Struct_140f3bf20_stream* stream = (Struct_140f3bf20_stream*)self->iStr;  // src: GUESS (medium) NiBinaryStream being read
-        typedef int (*Fn)(void*, void*, unsigned long long, unsigned*, int);
-        int readResult = (*(Fn*)stream->readFn)(stream, &radius, 4, &bufSize, 1);  // src: GUESS (low)
-        stream->currentPos += readResult;
-    }
+    NiStreamLoadBinary(*self, unused1);
+    NiStreamLoadBinary(*self, unused2);
+    NiStreamLoadBinary(*self, radius);
 
     NiSphereBV* sphere = (NiSphereBV*)MemoryManager::Instance().Allocate(0x18, 0, false);  // src: GUESS (medium) new 0x18-byte sphere BV
     if (sphere) {

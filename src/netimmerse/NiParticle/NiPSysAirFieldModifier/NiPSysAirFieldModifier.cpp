@@ -14,27 +14,10 @@
 #include "types/NiPSysModifier.h"
 #include <windows.h>
 
-namespace {
-// Struct_140fa5670_entryValue: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140fa5670_entryValue {
-    unsigned char _pad_0[0x30];
-    unsigned long long successor;  // 30  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140fa5670_entryValue) == 0x38, "Struct_140fa5670_entryValue layout");
-}
-
-namespace {
-// Struct_140fa5670_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140fa5670_node {
-    unsigned long long key;           // 00  src: GUESS (medium)
-    unsigned long long clone;           // 08  src: GUESS (medium)
-    unsigned long long next;           // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140fa5670_node) == 0x18, "Struct_140fa5670_node layout");
-}
 #include <stdint.h>
 #include "global_names.h"  // global names
 #include "new_object.h"
+#include "ni_clone_map.h"
 
 MADE_BY(NiPSysAirFieldModifier, 0x88, 140fa5750);
 namespace {
@@ -57,7 +40,6 @@ extern "C" float DAT_141b5be28;
 extern "C" int DAT_1420cf488;
 extern "C" int DAT_1420cf48c;
 extern "C" int DAT_1420cf490;
-extern "C" void BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" void NiPoint3_Unitize(void* p);  // 1402b6540
 extern "C" float DAT_141b5c730;
 extern "C" float DAT_1420ced48;
@@ -176,53 +158,14 @@ NiPSysAirFieldModifier* NiPSysAirFieldModifier::Construct_140fa4ef0(const char* 
 }
 
 // sub_140fa5670  name: NiPSysAirFieldModifier::ProcessClone  // src: FO4_PDB (NiPSysAirFieldModifier::ProcessClone, vttail_end sim 0.74)
-unsigned long long NiPSysAirFieldModifier::ProcessClone(NiCloningProcess* table /* src: GUESS (low) */) {
+void NiPSysAirFieldModifier::ProcessClone(long long kCloning /* name src: FO4_PDB */) {
     SKD_FN(140fa5670);
-    unsigned hash;  // src: GUESS (medium)
-    Struct_140fa5670_entryValue* entryValue;  // src: GUESS (low)
-    unsigned long long successor;  // src: GUESS (medium)
-    char* buckets;  // src: GUESS (medium)
-    Struct_140fa5670_node* node;  // src: GUESS (medium)
-    unsigned long long key;  // src: GUESS (medium)
-    char* buckets2;  // src: GUESS (medium)
-    Struct_140fa5670_node* node2;  // src: GUESS (medium)
-
-    this->NiPSysModifier::ProcessClone((long long)table);
-    entryValue = 0;
-    BSCRC32_CRC_8Bytes(&hash, (unsigned long long)this);
-    buckets = (char*)table->cloneMap.entries;
-    if (buckets) {
-        successor = 3ULL * ((unsigned long long)hash & (unsigned)(table->cloneMap.capacity - 1));
-        node = (Struct_140fa5670_node*)(buckets + 0x18 * ((unsigned long long)hash & (unsigned)(table->cloneMap.capacity - 1)));
-        if (node->next) {
-            while (node->key != (unsigned long long)this) {
-                node = (Struct_140fa5670_node*)node->next;
-                if ((unsigned long long*)node == (unsigned long long*)table->cloneMap.sentinel)
-                    goto LABEL_7;
-            }
-            entryValue = (Struct_140fa5670_entryValue*)node->clone;
-        }
-    }
-LABEL_7:
-    key = (unsigned long long)this->fieldObj;
-    if (key) {
-        BSCRC32_CRC_8Bytes(&hash, key);
-        buckets2 = (char*)table->cloneMap.entries;
-        node2 = 0;
-        if (buckets2 && (node2 = (Struct_140fa5670_node*)(buckets2 + 0x18 * ((unsigned long long)hash & (unsigned)(table->cloneMap.capacity - 1))), node2->next)) {
-            while (node2->key != key) {
-                node2 = (Struct_140fa5670_node*)node2->next;
-                if ((unsigned long long*)node2 == (unsigned long long*)table->cloneMap.sentinel)
-                    goto LABEL_12;
-            }
-            successor = node2->clone;
-        } else {
-        LABEL_12:
-            successor = (unsigned long long)this->fieldObj;
-        }
-        entryValue->successor = successor;
-    }
-    return successor;  // src: GUESS (low)
+    const NiCloningProcess& cloning = *(const NiCloningProcess*)kCloning;
+    this->NiPSysModifier::ProcessClone(kCloning);
+    NiPSysAirFieldModifier* clone = nullptr;
+    NiCloneMapGetAt(cloning, this, clone);
+    if (this->fieldObj)
+        clone->fieldObj = NiCloneMapGet(cloning, this->fieldObj);
 }
 
 // sub_140fa5750  name: NiPSysAirFieldModifier::NiPSysAirFieldModifier  // src: FO4_PDB (NiPSysAirFieldModifier::NiPSysAirFieldModifier, Diaphora partial match (Local affinity, ratio 0.772), agrees with candidate rank 1)

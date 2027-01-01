@@ -17,30 +17,12 @@
 #include "new_object.h"
 
 namespace {
-// Struct_1410c2700_stream1_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1410c2700_stream1_2 {
-    unsigned char _pad_0[0x10];
-    unsigned char readCallback[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410c2700_stream1_2) == 0x18, "Struct_1410c2700_stream1_2 layout");
-}
-
-namespace {
 // Struct_1410c2700_unk00_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410c2700_unk00_el {
     unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
     unsigned char _pad_8[0x28];
 };
 static_assert(sizeof(Struct_1410c2700_unk00_el) == 0x30, "Struct_1410c2700_unk00_el layout");
-}
-
-namespace {
-// Struct_1410c2700_stream1: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1410c2700_stream1 {
-    unsigned char _pad_0[0x8];
-    unsigned int byteCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410c2700_stream1) == 0xC, "Struct_1410c2700_stream1 layout");
 }
 
 namespace {
@@ -226,10 +208,7 @@ void bhkPoseArray::Load(NiStream* loadStream /* src: GUESS (medium) */) {
     NiObject_LoadBinary();
 
     // first stream read: bone count is written into tmp1 and reused below
-    Struct_1410c2700_stream1* stream1 = (Struct_1410c2700_stream1*)*(char**)&loadStream->iStr;  // src: GUESS (medium)
-    unsigned tmp1 = 4;  // src: GUESS (low)
-    stream1->byteCount += (*(unsigned(__fastcall**)(char*, char*, unsigned, unsigned*, unsigned))((Struct_1410c2700_stream1_2*)stream1)->readCallback)(
-        (char*)stream1, (char*)&this->numBones, 4, &tmp1, 1);
+    NiStreamLoadBinary(*loadStream, this->numBones);
 
     unsigned count1 = this->numBones;  // src: GUESS (medium)
     if (count1) {
@@ -240,10 +219,7 @@ void bhkPoseArray::Load(NiStream* loadStream /* src: GUESS (medium) */) {
         loadStream->LoadFixedString((long long*)(&((unsigned long long*)this->boneNameA)[i]));
     }
 
-    Struct_1410c2700_stream1* stream2 = (Struct_1410c2700_stream1*)*(char**)&loadStream->iStr;  // src: GUESS (medium)
-    tmp1 = 4;
-    stream2->byteCount += (*(unsigned(__fastcall**)(char*, char*, unsigned, unsigned*, unsigned))((Struct_1410c2700_stream1_2*)stream2)->readCallback)(
-        (char*)stream2, (char*)&this->numPose, 4, &tmp1, 1);
+    NiStreamLoadBinary(*loadStream, this->numPose);
 
     unsigned count2 = this->numPose;  // src: GUESS (medium)
     if (count2) {
@@ -257,12 +233,9 @@ void bhkPoseArray::Load(NiStream* loadStream /* src: GUESS (medium) */) {
 
         AutoMemContext innerTag(MC_HAVOK_CONTROLLER);
 
-        Struct_1410c2700_stream1* stream3 = (Struct_1410c2700_stream1*)*(char**)&loadStream->iStr;  // src: GUESS (medium)
-        unsigned tmp2 = 4;  // src: GUESS (low)
-        stream3->byteCount += (*(unsigned(__fastcall**)(char*, unsigned*, unsigned, unsigned*, unsigned))((Struct_1410c2700_stream1_2*)stream3)->readCallback)(
-            (char*)stream3, &tmp1, 4, &tmp2, 1);
+        unsigned tmp1;  // src: GUESS (low) number of transforms in this pose
+        NiStreamLoadBinary(*loadStream, tmp1);
 
-        // resize the element array to 'want' entries, reusing the existing buffer when possible
         unsigned want = tmp1;  // src: GUESS (medium)
         unsigned curSize;  // src: GUESS (low)
         unsigned curCap;  // src: GUESS (low)

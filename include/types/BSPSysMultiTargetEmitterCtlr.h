@@ -117,8 +117,8 @@ struct BSPSysMultiTargetEmitterCtlr : public NiPSysEmitterCtlr {
     virtual ~BSPSysMultiTargetEmitterCtlr();     // slot 000
     virtual void* GetRTTI() override;                   // slot 002  retail: sub_140ff5ac0
     virtual NiPSysEmitterCtlr* CreateClone(void* cloning /* src: GUESS (medium) */) override; // slot 017  retail: sub_140ff4e50
-    virtual char LoadBinary(NiStream* stream /* src: GUESS (medium) */) override; // slot 018  retail: sub_140ff4f80
-    virtual void LinkObject(BSStream* context /* src: GUESS (low) */) override; // slot 019  retail: sub_140ff5010
+    virtual void LoadBinary(NiStream* stream /* src: GUESS (medium) */) override; // slot 018  retail: sub_140ff4f80
+    virtual void LinkObject(NiStream* stream) override; // slot 019  retail: sub_140ff5010
     virtual bool RegisterStreamables(NiStream* stream) override; // slot 01A  retail: sub_140ff5020
     virtual void SaveBinary(NiStream* stream) override; // slot 01B  retail: sub_140ff5040
     virtual bool IsEqual(NiObject* object) override;    // slot 01C  retail: sub_140ff50c0

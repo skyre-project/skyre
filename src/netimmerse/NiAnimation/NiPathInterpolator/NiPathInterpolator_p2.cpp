@@ -15,6 +15,7 @@
 #include "types/NiKeyBasedInterpolator.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "ni_stream_binary.h"
 
 namespace {
 // Struct_140f65b70_DAT_1420cf258: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -25,14 +26,6 @@ struct Struct_140f65b70_DAT_1420cf258 {
 static_assert(sizeof(Struct_140f65b70_DAT_1420cf258) == 0x20, "Struct_140f65b70_DAT_1420cf258 layout");
 }
 
-namespace {
-// Struct_140f66f50_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140f66f50_this {
-    unsigned char _pad_0[0x298];
-    char* inputStream;  // 298  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140f66f50_this) == 0x2A0, "Struct_140f66f50_this layout");
-}
 extern "C" void NiKeyBasedInterpolator_CopyMembers();  // 140f6e5a0
 extern "C" long long crt_NiMalloc(long long id);  // 140eac790
 extern "C" void* crt_memcpy(void* dst, const void* src, unsigned long long n);  // 1415a97ec
@@ -69,16 +62,6 @@ struct PathVector {
     float x, y, z;
     PathVector() : x(0.0f), y(0.0f), z(0.0f) {}
 };
-}
-namespace {
-// Struct_140f66f50_subObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140f66f50_subObj {
-    unsigned char _pad_0[0x8];
-    int position;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    void* readFn;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140f66f50_subObj) == 0x18, "Struct_140f66f50_subObj layout");
 }
 extern "C" char DAT_141a54380[];
 extern "C" char DAT_14331ec90[];
@@ -414,7 +397,7 @@ float* NiPathInterpolator::CalcRefFrame(unsigned int keyIdx1 /* src: GUESS (medi
 // body: MUDCRAB (unmapped/support/NiPathInterpolator_f66680.cpp)
 void NiPathInterpolator::GetPercentLoc(float time /* src: GUESS (medium) */, unsigned int* outIdx /* src: GUESS (medium) */, unsigned int* outIdx2 /* src: GUESS (medium) */, float* outT /* src: GUESS (medium) */) {
     SKD_FN(140f66680);
-    unsigned count = this->pathData ? this->pathData->numKeys : 0;
+    unsigned count = this->pathData ? this->pathData->numKeys : 0;  // src: GUESS (medium)
     if (time == 0.0f) {
         *outIdx = 0;
         *outIdx2 = 1;
@@ -538,10 +521,8 @@ float NiPathInterpolator::PathSpeed(int firstKey /* src: GUESS (low) */, int sec
 // sub_140f66f50: call sub-object fn ptr at +0x10 (count 4, flag 1), accumulate result into +8, return/store out value
 unsigned int NiPathInterpolator::ReadUInt32FromStream(unsigned int* outValue /* src: GUESS (medium) */) {
     SKD_FN(140f66f50);
-    Struct_140f66f50_subObj* subObj = (Struct_140f66f50_subObj*)((Struct_140f66f50_this*)this)->inputStream;  // src: GUESS (medium)
-    int count = 4;  // src: GUESS (medium)
     unsigned int value;  // src: GUESS (medium)
-    subObj->position += (((int (*)(void*, unsigned int*, int, int*, int))subObj->readFn))(subObj, &value, 4, &count, 1);
+    NiStreamLoadBinary(*(NiStream*)this, value);  // this is the stream
     *outValue = value;
     return value;  // src: GUESS (low)
 }

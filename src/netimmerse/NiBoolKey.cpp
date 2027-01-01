@@ -6,6 +6,7 @@
 #include <windows.h>
 #include "types/FloatKeyTableEntry.h"
 #include "global_names.h"  // global names
+#include "ni_stream_binary.h"
 namespace {
 // Struct_140f8fd60_other: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f8fd60_other {
@@ -36,10 +37,7 @@ void NiBoolKey::SaveBinary(NiStream* self /* src: GUESS (medium) */, void* other
     Struct_140f8fd60_other* other /* src: GUESS (medium) */ = (Struct_140f8fd60_other*)other__p;
     NiAnimationKey_SaveBinary(self, other);
     bool flag = *((char*)other->boolValue) != 0;  // src: GUESS (medium)
-    int count = 1;  // src: GUESS (medium)
-    Struct_140f6ebf0* obj = (Struct_140f6ebf0*)self->oStr;  // src: GUESS (medium)
-    int result = (((int (*)(void*, bool*, int, int*, int))obj->writeFunction))(obj, &flag, 1, &count, 1);  // src: GUESS (low)
-    obj->position += result;  // accumulate into obj's counter
+    NiStreamSaveBinary(*self, flag);
 }
 
 // sub_140f8ffb0  name: NiBoolKey::GenInterpDefault  // src: FO4_PDB (NiBoolKey::GenInterpDefault, exact hash of the masked bytes, unique on both sides)

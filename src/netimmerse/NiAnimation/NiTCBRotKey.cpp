@@ -177,17 +177,9 @@ void NiTCBRotKey::SaveToStream(NiStream* self /* src: GUESS (high) */, void* rec
         unsigned int remaining = count;  // src: GUESS (high) loop counter
         do {
             NiRotKey_SaveBinary(self, cursor - 0x18);
-            Struct_140f6ebf0* stream = (Struct_140f6ebf0*)self->oStr;  // src: GUESS (medium) transfer object
-            int xferSize = 4;  // src: GUESS (medium) in/out size argument
-            int firstWritten = ((int (*)(void*, void*, int, int*, int))(stream->writeFunction))(stream, cursor - 4, 4, &xferSize, 1);  // src: GUESS (medium) transferred bytes
-            xferSize = 4;
-            stream->position += firstWritten;
-            Struct_140f6ebf0* stream2 = (Struct_140f6ebf0*)self->oStr;  // src: GUESS (medium) transfer object
-            int secondWritten = ((int (*)(void*, void*, int, int*, int))(stream2->writeFunction))(stream2, cursor, 4, &xferSize, 1);  // src: GUESS (medium) transferred bytes
-            xferSize = 4;
-            stream2->position += secondWritten;
-            Struct_140f6ebf0* stream3 = (Struct_140f6ebf0*)self->oStr;  // src: GUESS (medium) transfer object
-            stream3->position += ((int (*)(void*, void*, int, int*, int))(stream3->writeFunction))(stream3, cursor + 4, 4, &xferSize, 1);
+            NiStreamSaveBinary(*self, *(float*)(cursor - 4));
+            NiStreamSaveBinary(*self, *(float*)cursor);
+            NiStreamSaveBinary(*self, *(float*)(cursor + 4));
             cursor += 0x40;
             --remaining;
         } while (remaining);
@@ -198,23 +190,11 @@ void NiTCBRotKey::SaveToStream(NiStream* self /* src: GUESS (high) */, void* rec
 // static
 void NiTCBRotKey::SaveBinary(NiStream* selfPtr /* src: GUESS (medium) */, void* input /* src: GUESS (low) */) {
     SKD_FN(140f96010);
-    NiStream* self = selfPtr;  // src: GUESS (medium)
     char* p = (char*)input;  // src: GUESS (low)
-    int v;  // src: GUESS (low) (size/count argument passed by pointer)
-    int r;  // src: GUESS (medium) (result of the sub-call, returned)
     NiRotKey_SaveBinary(selfPtr, input);
-    Struct_140f6ebf0* obj = (Struct_140f6ebf0*)self->oStr;  // src: GUESS (low) (stream object at +0x2A0)
-    v = 4;
-    r = (((int (*)(void*, void*, unsigned int, int*, int))obj->writeFunction))(obj, p + 0x14, 4, &v, 1);
-    v = 4;
-    obj->position += r;
-    obj = (Struct_140f6ebf0*)self->oStr;
-    r = (((int (*)(void*, void*, unsigned int, int*, int))obj->writeFunction))(obj, p + 0x18, 4, &v, 1);
-    v = 4;
-    obj->position += r;
-    obj = (Struct_140f6ebf0*)self->oStr;
-    r = (((int (*)(void*, void*, unsigned int, int*, int))obj->writeFunction))(obj, p + 0x1c, 4, &v, 1);
-    obj->position += r;
+    NiStreamSaveBinary(*selfPtr, *(float*)(p + 0x14));
+    NiStreamSaveBinary(*selfPtr, *(float*)(p + 0x18));
+    NiStreamSaveBinary(*selfPtr, *(float*)(p + 0x1c));
 }
 
 // sub_140f96110  name: NiTCBRotKey::CreateArray  // src: FO4_PDB (?CreateArray@NiTCBRotKey@@KAPEAVNiAnimationKey@@I@Z, best candidate within its source file (tools: small pool), confidence: medium: score 9.9, 3.4 above the next one)

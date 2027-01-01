@@ -109,7 +109,6 @@ struct NiPSysGravityFieldModifier : public NiPSysFieldModifier {
     SKD_METHOD void SaveBinary_140fb0570(NiStream* kStream /* name src: FO4_PDB */); // sub_140fb0570
     SKD_METHOD bool IsEqual(float* pkObject /* name src: FO4_PDB */);     // sub_140fb05b0
     SKD_METHOD NiPSysGravityFieldModifier* Construct_140fb06b0(const char* name /* src: GUESS (low) */, void* parent /* src: GUESS (low) */, float x /* src: GUESS (low) */, float y /* src: GUESS (low) */, bool flag /* src: GUESS (low) */, float scale /* src: GUESS (low) */, void* group /* src: GUESS (low) */); // sub_140fb06b0
-    SKD_METHOD long long ProcessClone(NiCloningProcess* kCloning /* name src: FO4_PDB */);             // sub_140fb0a90
     SKD_METHOD NiPSysGravityFieldModifier* Construct_140fb0b70(); // sub_140fb0b70
     SKD_METHOD NiPSysGravityFieldModifier* DeletingDtor(unsigned int flags);       // sub_140fb0f30
     SKD_METHOD long long CopyMembers(NiPSysGravityFieldModifier* pkDest /* name src: FO4_PDB */, long long kCloning /* name src: FO4_PDB */);          // sub_140fb04c0

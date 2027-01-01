@@ -5,6 +5,7 @@
 #include "nif_stream_loader_model.h"
 #include <string.h>
 #include "global_names.h"  // global names
+#include "ni_stream_binary.h"
 
 extern "C" PtrMap* DAT_14331c500;  // class-name -> create fn map
 
@@ -12,10 +13,8 @@ extern "C" PtrMap* DAT_14331c500;  // class-name -> create fn map
 extern "C" bool sub_140ee6c40(NiStreamData* s) {
     unsigned len;
     char name[296];
-    int c = 4;
-    Rd(s->in, &len, 4, (unsigned*)&c);
-    int readSize = 1;
-    Rd(s->in, name, len, (unsigned*)&readSize);
+    NiStreamLoadBinary(*s->in, len);
+    NiStreamLoadBinary(*s->in, name, len);
     name[len] = 0;
     PtrMap* m = NiStream_ms_pkLoaders;
     Node* n = m->buckets[m->Hash(name)];

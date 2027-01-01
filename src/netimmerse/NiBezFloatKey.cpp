@@ -35,7 +35,6 @@ extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long lon
 extern "C" void NiFloatKey_LoadBinary(void* elem, NiStream* ctx);
 extern "C" void sub_140f8e2e0(void* p);
 extern "C" void EmptyFunction_8e2f0(void* p);
-typedef int (*StreamFn)(void*, void*, unsigned long long, int*, int);
 namespace {
 // Struct_140f8dd00_records: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f8dd00_records {
@@ -127,13 +126,8 @@ void NiBezFloatKey::SaveToStream(NiStream* self /* src: GUESS (medium) */, void*
         unsigned int remaining = count;  // src: GUESS (high) loop counter
         do {
             NiFloatKey_SaveBinary(self, cursor - 0xC);
-            Struct_140f6ebf0* handle = (Struct_140f6ebf0*)self->oStr;  // src: GUESS (medium) stream object at +0x2A0
-            int bytesToTransfer = 4;  // src: GUESS (medium) in/out size argument
-            int bytesDone = (((int (*)(void*, void*, int, int*, int))handle->writeFunction))(handle, cursor - 4, 4, &bytesToTransfer, 1);  // src: GUESS (medium) virtual slot 3
-            bytesToTransfer = 4;
-            handle->position += bytesDone;
-            Struct_140f6ebf0* handle2 = (Struct_140f6ebf0*)self->oStr;  // src: GUESS (medium) same stream object re-read
-            handle2->position += (((int (*)(void*, void*, int, int*, int))handle2->writeFunction))(handle2, cursor, 4, &bytesToTransfer, 1);
+            NiStreamSaveBinary(*self, *(float*)(cursor - 4));
+            NiStreamSaveBinary(*self, *(float*)cursor);
             cursor += 0x10;
             --remaining;
         } while (remaining);
@@ -145,14 +139,8 @@ void NiBezFloatKey::SaveToStream(NiStream* self /* src: GUESS (medium) */, void*
 void NiBezFloatKey::SaveBinary(NiStream* self /* src: GUESS (high) */, char* src /* src: GUESS (low) */) {
     SKD_FN(140f8ddc0);
     NiFloatKey_SaveBinary(self, src);
-    Struct_140f6ebf0* stream = (Struct_140f6ebf0*)self->oStr;  // src: GUESS (medium) (object at +0x2A0 used as stream)
-    int count = 4;  // src: GUESS (medium) (size argument passed by pointer)
-    int bytesWritten = (((int (*)(void*, void*, int, int*, int))stream->writeFunction))(stream, src + 8, 4, &count, 1);  // src: GUESS (medium) (return value added to stream+8)
-    count = 4;
-    stream->position += bytesWritten;
-    Struct_140f6ebf0* stream2 = (Struct_140f6ebf0*)self->oStr;  // src: GUESS (medium) (same stream reloaded for second call)
-    int result = (((int (*)(void*, void*, int, int*, int))stream2->writeFunction))(stream2, src + 0xC, 4, &count, 1);  // src: GUESS (medium) (second read result)
-    stream2->position += result;
+    NiStreamSaveBinary(*self, *(float*)(src + 8));
+    NiStreamSaveBinary(*self, *(float*)(src + 0xC));
 }
 
 // sub_140f8df80  name: NiBezFloatKey::Insert  // src: LE_MAP (?Insert@NiBezFloatKey@@KA_NMAAPAVNiAnimationKey@@AAI@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
@@ -171,7 +159,7 @@ bool NiBezFloatKey::Insert(float keyTime /* src: GUESS (medium) */, void* a2__p,
     Keyframe* newArr = new Keyframe[*keyCount + 1];
 
     memcpy(newArr, oldArr, 0x10ULL * (unsigned int)idx);
-    unsigned int count = *keyCount;
+    unsigned int count = *keyCount;  // src: GUESS (medium)
     if (count > (unsigned int)idx) {
         memcpy(&newArr[(unsigned int)idx + 1], &oldArr[(unsigned int)idx], 0x10ULL * (count - (unsigned int)idx));
         count = *keyCount;

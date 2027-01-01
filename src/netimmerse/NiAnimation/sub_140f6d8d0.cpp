@@ -5,6 +5,7 @@
 #include <stddef.h>
 #include "skd_ints.h"
 #include "global_names.h"  // global names
+#include "ni_stream_binary.h"
 struct MemoryManager;
 
 extern "C" char* NiEulerRotKey_ctor(void* self);  // 140f60860
@@ -16,16 +17,10 @@ extern "C" void* (*DAT_14331de00[])(void*, unsigned int);
 namespace {
 
 // The read routine is a function-pointer FIELD of the stream at +0x10 (retail: call [rbx+0x10]), not a vtable slot.
-struct Stream {
-    char pad0[8];
-    unsigned int pos;
-    char padC[4];
-    unsigned int(__fastcall* Read)(Stream* self, void* dst, unsigned int size, int* count, int flag);
-};
 
 struct Loader {
     char pad0[0x298];
-    Stream* stream;
+    NiBinaryStream* stream;  // src: GUESS (medium)
 };
 
 struct Item {
@@ -63,14 +58,10 @@ extern "C" void* sub_140f6d8d0(Loader* loader /* src: GUESS (high) */, unsigned 
     size_t remaining = count;  // src: GUESS (medium)
     do {
         for (int i = 0; i < 3; ++i) {
-            Stream* stream = loader->stream;  // src: GUESS (medium)
-            int chunkSize = 4;  // src: GUESS (low)
-            stream->pos += stream->Read(stream, &cur->counts[i], 4, &chunkSize, 1);
+            NiStreamLoadBinary(*loader->stream, cur->counts[i]);
             if (cur->counts[i] > 0) {
-                Stream* typeStream = loader->stream;  // src: GUESS (medium)
                 int typeId;  // src: GUESS (medium)
-                chunkSize = 4;
-                typeStream->pos += typeStream->Read(typeStream, &typeId, 4, &chunkSize, 1);
+                NiStreamLoadBinary(*loader->stream, typeId);
                 s64 typeIndex = typeId;  // src: GUESS (medium)
                 cur->types[i] = typeIndex;
                 cur->flags[i] = NiAnimationKey_ms_keysizes[typeIndex];

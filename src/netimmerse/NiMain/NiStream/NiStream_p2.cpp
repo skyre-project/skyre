@@ -28,7 +28,6 @@ extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140
 extern "C" long long* BSFixedString_Release(long long* s);  // 140eb1100
 extern "C" long long* BSFixedString_assign_b11e0(long long* self, long long* other);  // 140eb11e0
 extern "C" long long* BSFixedString_MoveAssign(long long* a, long long* b);  // 140eb1250
-typedef int (*ReadFn)(char*, unsigned*, unsigned, long long*, int);
 extern "C" bool BSFixedString_IsEmpty(char* a);  // 140eb1270
 extern "C" char DAT_141a46738[];
 extern "C" void* crt_NiMalloc(long long size);  // 140eac790
@@ -59,12 +58,6 @@ typedef unsigned (*GetSize)(Obj*);
 }
 // Opaque_140edcbf0_dst: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140edcbf0_dst;
-struct Stream_140edcbf0 {
-    void** vt;
-    unsigned pos;
-    unsigned pad;
-    unsigned (*read)(Stream_140edcbf0*, void*, unsigned, unsigned*, unsigned);
-};
 struct hkReferencedObject;
 extern "C" void* bhkConstraintManager_GetInfo(int cinfoType);  // 1410cf960
 // 1410cf960
@@ -269,7 +262,7 @@ unsigned int NiStream::ReadBytes(void* dst /* src: GUESS (medium) */, unsigned i
     const unsigned int total = n;
     unsigned int componentSize = 1;
     NiBinaryStream* s = this->iStr;  // src: GUESS (medium) input stream at NiStream::iStr
-    const unsigned int read = ((unsigned int (*)(NiBinaryStream*, void*, unsigned int, unsigned int*, unsigned int))s->_readFn)(s, dst, total, &componentSize, 1);
+    const unsigned int read = ((NiStreamFunction)s->_readFn)(s, dst, total, &componentSize, 1);
     s->_absoluteCurrentPos += read;
     return read;
 }
@@ -280,10 +273,10 @@ unsigned int NiStream::ReadBytes(void* dst /* src: GUESS (medium) */, unsigned i
 unsigned NiStream::ReadUInt32(void* dst__p) {
     SKD_FN(140edcbf0);
     Opaque_140edcbf0_dst* dst /* src: GUESS (high) */ = (Opaque_140edcbf0_dst*)dst__p;
-    Stream_140edcbf0* stream = (Stream_140edcbf0*)this->iStr;  // src: GUESS (medium) input stream at +0x298
-    unsigned completed = 4;  // src: GUESS (medium) in/out byte count passed to read
-    unsigned bytesRead = stream->read(stream, dst, 4, &completed, 1);  // src: GUESS (medium) read result
-    stream->pos += bytesRead;
+    NiBinaryStream* stream = this->iStr;  // src: GUESS (medium) input stream at +0x298
+    unsigned componentSize = 4;
+    unsigned bytesRead = ((NiStreamFunction)stream->_readFn)(stream, dst, 4, &componentSize, 1);  // src: GUESS (medium) read result
+    stream->_absoluteCurrentPos += bytesRead;
     return bytesRead;  // src: GUESS (low)
 }
 

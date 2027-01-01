@@ -22,6 +22,7 @@
 #include "types/bhkPhantom.h"
 #include "global_names.h"  // global names
 #include "new_object.h"
+#include "ni_stream_binary.h"
 
 namespace {
 // Struct_141087ba0_created_2: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -168,19 +169,6 @@ extern "C" void hkRotation_renormalize(void*, unsigned int, unsigned long long, 
 extern "C" long long hkpSimpleShapePhantom_ctor_62260(long long, unsigned long long, void*, unsigned int);  // 140b62260
 extern "C" void hkReferencedObject_RemoveReference(long long);  // 140aa2770
 extern "C" DWORD DAT_14325a844;
-namespace {
-struct Stream {
-    void** vtbl;
-    uint32_t pos;
-    uint32_t pad0C;
-    uint32_t (*readFn)(Stream*, void*, uint32_t, uint32_t*, uint32_t);
-};
-
-__forceinline void StreamRead(Stream* s, void* dst, uint32_t bytes, uint32_t compSize) {
-    uint32_t c = compSize;
-    s->pos += s->readFn(s, dst, bytes, &c, 1);
-}
-}
 struct MemoryManager;
 namespace {
 struct TagRestore {
@@ -334,7 +322,7 @@ void bhkSimpleShapePhantom::Init(unsigned int* xform /* src: GUESS (medium) */) 
 
 // sub_141087f20  name: bhkSimpleShapePhantom::LoadCInfo  // src: GUESS (confidence: high) (by vtable slot: slot 0x2d of bhkSerializable; 2 of 2 other sourced functions in this slot have the name)
 // sub_141087f20: reads object fields from a stream at (a2 + 0x298) and returns bytes read
-uint32_t bhkSimpleShapePhantom::LoadBinary_141087f20(NiStream* stream /* src: GUESS (high) */) {
+unsigned int bhkSimpleShapePhantom::LoadCInfo(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(141087f20);
     NiBinaryStream* iStream = stream->iStr;  // src: GUESS (medium) iStr is the read stream
     uint32_t startPos = iStream->tell();  // src: GUESS (medium) stream position before reading
@@ -347,23 +335,23 @@ uint32_t bhkSimpleShapePhantom::LoadBinary_141087f20(NiStream* stream /* src: GU
     float tmpArr[3];  // src: GUESS (low) scratch floats
     uint32_t tmpEnd;  // src: GUESS (low) scratch for trailing reads
 
-    StreamRead((Stream*)stream->iStr, obj, 4, 4);
-    StreamRead((Stream*)stream->iStr, &tmp32, 4, 4);
+    NiStreamLoadBinary(*stream, *(unsigned*)obj);
+    NiStreamLoadBinary(*stream, tmp32);
     obj->unk08 = tmp32;
 
-    StreamRead((Stream*)stream->iStr, &obj->unk10, 1, 1);
-    StreamRead((Stream*)stream->iStr, &tmp8, 1, 1);
-    StreamRead((Stream*)stream->iStr, &tmp8, 1, 1);
-    StreamRead((Stream*)stream->iStr, &tmp8, 1, 1);
+    NiStreamLoadBinary(*stream, *(unsigned char*)&obj->unk10);
+    NiStreamLoadBinary(*stream, tmp8);
+    NiStreamLoadBinary(*stream, tmp8);
+    NiStreamLoadBinary(*stream, tmp8);
 
-    StreamRead((Stream*)stream->iStr, &tmp32, 4, 4);
-    StreamRead((Stream*)stream->iStr, &tmpArr[1], 4, 4);
-    StreamRead((Stream*)stream->iStr, &tmpArr[2], 4, 4);
+    NiStreamLoadBinary(*stream, tmp32);
+    NiStreamLoadBinary(*stream, *(unsigned*)&tmpArr[1]);
+    NiStreamLoadBinary(*stream, *(unsigned*)&tmpArr[2]);
 
-    StreamRead((Stream*)stream->iStr, &obj->transform, 0x40, 0x40);
+    NiStreamLoadBinary(*stream, *(NiStreamBlock<0x40>*)&obj->transform);
 
-    StreamRead((Stream*)stream->iStr, &tmpEnd, 4, 4);
-    StreamRead((Stream*)stream->iStr, &tmpEnd, 4, 4);
+    NiStreamLoadBinary(*stream, *(unsigned*)&tmpEnd);
+    NiStreamLoadBinary(*stream, *(unsigned*)&tmpEnd);
 
     NiBinaryStream* sEnd = stream->iStr;  // src: GUESS (medium) same read stream, queried for end position
     uint32_t endPos = sEnd->tell();  // src: GUESS (medium) stream position after reading

@@ -106,7 +106,7 @@ struct bhkSimpleShapePhantom : public bhkShapePhantom {
     virtual SKD_METHOD void LoadBinary(NiStream* stream /* src: GUESS (high) */) override; // slot 018  sub_1410881a0
     virtual void KillCinfo(char releaseLink /* src: GUESS (high) */) override; // slot 02B  retail: sub_141087cc0
     virtual void QCinfoSize() override;                 // slot 02C  retail: sub_1402fb850
-    virtual unsigned int LoadCInfo(NiStream* stream /* src: GUESS (medium) */) override; // slot 02D  retail: sub_141087f20
+    virtual SKD_METHOD unsigned int LoadCInfo(NiStream* stream /* src: GUESS (medium) */) override; // slot 02D  retail: sub_141087f20
     virtual long long Init(char* shapeInfo) override;   // slot 02E  retail: sub_141087dc0
     virtual long long CreateCinfo(bool* isNull) override; // slot 02F  retail: sub_141087ba0
 
@@ -118,7 +118,6 @@ struct bhkSimpleShapePhantom : public bhkShapePhantom {
     SKD_METHOD bhkSerializable* GetOrCreateSerializable(bool* wasNull /* src: GUESS (medium) */); // sub_141087ba0
     SKD_METHOD void ReleaseSerializable(char freeData /* src: GUESS (medium) */); // sub_141087cc0
     SKD_METHOD void Init(unsigned int* xform /* src: GUESS (medium) */);          // sub_141087dc0
-    SKD_METHOD uint32_t LoadBinary_141087f20(NiStream* stream /* src: GUESS (high) */); // sub_141087f20
     SKD_METHOD void GetFixedClosestPoints(hkpFixedBufferCdPointCollector* query /* src: GUESS (low) */); // sub_141087a50
     static SKD_METHOD bhkSimpleShapePhantom* Create_141087860(); // sub_141087860
     static __declspec(noinline) bhkWorldObject* Create_141088200(); // sub_141088200

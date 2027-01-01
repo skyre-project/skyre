@@ -19,6 +19,7 @@
 #include "global_names.h"  // global names
 #include "types/Struct_140f09490_unk10_el.h"
 #include "new_object.h"
+#include "ni_stream_binary.h"
 
 MADE_BY(Object_140f0a690, 0x88, 140f0a690);
 
@@ -364,11 +365,8 @@ void NiSkinInstance::SaveBinary(NiStream* stream /* src: GUESS (high) */) {
     stream->SaveLinkID(this->skinData);
     stream->SaveLinkID(this->skinPartition);
     stream->SaveLinkID(this->rootParent);
-    NiBinaryStream* binStream = stream->oStr;  // src: GUESS (medium)
-    int elemSize = 4;  // src: GUESS (low)
     unsigned int boneCount = this->skinData->bones;  // src: GUESS (medium)
-    s64 ret = ((__int64 (*)(void*, unsigned int*, int, int*, int))((void**)binStream)[3])(binStream, &boneCount, 4, &elemSize, 1);  // src: GUESS (low)
-    *(int*)&binStream->_absoluteCurrentPos += (int)ret;
+    NiStreamSaveBinary(*stream, boneCount);
     unsigned int i = 0;  // src: GUESS (medium)
     for (; i < boneCount; i++) {
         stream->SaveLinkID(this->bones[i]);

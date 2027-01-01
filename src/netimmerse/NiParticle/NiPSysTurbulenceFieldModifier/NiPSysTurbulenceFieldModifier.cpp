@@ -25,32 +25,14 @@ struct Struct_140fbb330_this {
 static_assert(sizeof(Struct_140fbb330_this) == 0x5C, "Struct_140fbb330_this layout");
 }
 
-namespace {
-// Struct_140fbb920_found: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140fbb920_found {
-    unsigned char _pad_0[0x30];
-    unsigned long long valueOut;  // 30  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140fbb920_found) == 0x38, "Struct_140fbb920_found layout");
-}
-
-namespace {
-// Struct_140fbb920_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140fbb920_node {
-    unsigned long long key;           // 00  src: GUESS (medium)
-    unsigned long long valueOut;           // 08  src: GUESS (low)
-    unsigned long long next;           // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140fbb920_node) == 0x18, "Struct_140fbb920_node layout");
-}
 extern "C" int DAT_14369a278;
 #include <stdint.h>
 #include "global_names.h"  // global names
 #include "new_object.h"
+#include "ni_clone_map.h"
 extern "C" char DAT_141a671d0[];
 extern "C" void NiPSysFieldModifier_ctor_c12a0(void* p);  // 140fc12a0
 extern "C" void NiPSysFieldModifier_ctor_c1110(NiPSysFieldModifier* self, const char* name, void* a3, float a4, float a5, char a6, float a7);  // 140fc1110
-extern "C" void BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct MemoryManager;
 namespace {
@@ -181,46 +163,14 @@ NiPSysTurbulenceFieldModifier* NiPSysTurbulenceFieldModifier::Construct_140fbb33
 
 // sub_140fbb920  name: NiPSysTurbulenceFieldModifier::ProcessClone  // src: FO4_PDB (NiPSysTurbulenceFieldModifier::ProcessClone, vttail_end sim 0.74)
 // Hash-table lookup for self in table; stores the lookup result into the found object's +0x30 slot.
-unsigned long long NiPSysTurbulenceFieldModifier::ProcessClone(NiCloningProcess* kCloning /* name src: FO4_PDB */) {
+void NiPSysTurbulenceFieldModifier::ProcessClone(long long kCloning /* name src: FO4_PDB */) {
     SKD_FN(140fbb920);
-    Struct_140fbb920_found* found = 0;  // src: GUESS (medium) lookup result for this
-    unsigned long long valueOut;  // src: GUESS (low) value written to slot +0x30
-    unsigned int hash;  // src: GUESS (medium) CRC of key
-    this->NiPSysModifier::ProcessClone((long long)kCloning);
-    found = 0;
-    BSCRC32_CRC_8Bytes(&hash, (unsigned long long)this);
-    char* buckets = (char*)kCloning->cloneMap.entries;  // src: GUESS (medium) bucket array
-    if (buckets) {
-        Struct_140fbb920_node* node = (Struct_140fbb920_node*)(buckets + 0x18ULL * (hash & (unsigned int)(kCloning->cloneMap.capacity - 1)));  // src: GUESS (medium) bucket node
-        if (node->next) {
-            while (node->key != (unsigned long long)this) {
-                node = (Struct_140fbb920_node*)node->next;
-                if ((unsigned long long*)node == (unsigned long long*)kCloning->cloneMap.sentinel)
-                    goto LABEL_7;
-            }
-            found = (Struct_140fbb920_found*)node->valueOut;
-        }
-    }
-LABEL_7:
-    unsigned long long unk30Key = (unsigned long long)this->fieldObj;  // src: GUESS (medium) pointer stored at +0x30
-    if (unk30Key) {
-        BSCRC32_CRC_8Bytes(&hash, unk30Key);
-        char* buckets2 = (char*)kCloning->cloneMap.entries;  // src: GUESS (medium) bucket array for unk30 key
-        Struct_140fbb920_node* node2;  // src: GUESS (medium) bucket node for unk30 key
-        if (buckets2 && (node2 = (Struct_140fbb920_node*)(buckets2 + 0x18ULL * (hash & (unsigned int)(kCloning->cloneMap.capacity - 1))), node2->next)) {
-            while (node2->key != unk30Key) {
-                node2 = (Struct_140fbb920_node*)node2->next;
-                if ((unsigned long long*)node2 == (unsigned long long*)kCloning->cloneMap.sentinel)
-                    goto LABEL_12;
-            }
-            valueOut = node2->valueOut;
-        } else {
-        LABEL_12:
-            valueOut = (unsigned long long)this->fieldObj;
-        }
-        found->valueOut = valueOut;
-    }
-    return valueOut;  // src: GUESS (low)
+    const NiCloningProcess& cloning = *(const NiCloningProcess*)kCloning;
+    this->NiPSysModifier::ProcessClone(kCloning);
+    NiPSysTurbulenceFieldModifier* clone = nullptr;
+    NiCloneMapGetAt(cloning, this, clone);
+    if (this->fieldObj)
+        clone->fieldObj = NiCloneMapGet(cloning, this->fieldObj);
 }
 
 // sub_140fbba00  name: NiPSysTurbulenceFieldModifier::NiPSysTurbulenceFieldModifier  // src: GUESS (confidence: high) (constructor calling base ctor, setting vptr, initializing frequency fields and returning this)

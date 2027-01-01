@@ -10,7 +10,6 @@
 #include "skd_ints.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
-struct Opaque_140f60230_input;
 namespace {
 // Struct_140f606c0_block: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f606c0_block {
@@ -38,11 +37,7 @@ void NiAnimationKey::LoadBinary(NiStream* self /* src: GUESS (high) */) {
 // static
 void NiAnimationKey::SaveBinary(NiStream* self /* src: GUESS (medium) */, void* input__p) {
     SKD_FN(140f60230);
-    Opaque_140f60230_input* input /* src: GUESS (low) */ = (Opaque_140f60230_input*)input__p;
-    Struct_140f6ebf0* obj = (Struct_140f6ebf0*)self->oStr;  // src: GUESS (medium)
-    int count = 4;  // src: GUESS (medium)
-    int result = ((int (*)(void*, void*, int, int*, int))(obj->writeFunction))(obj, input, 4, &count, 1);  // src: GUESS (medium)
-    obj->position += result;
+    NiStreamSaveBinary(*self, *(float*)input__p);
 }
 
 // sub_140f606c0  name: NiAnimationKey::GuaranteeKeyAtStartAndEnd  // src: FO4_PDB (NiAnimationKey::GuaranteeKeyAtStartAndEnd, grow rv6 G1)

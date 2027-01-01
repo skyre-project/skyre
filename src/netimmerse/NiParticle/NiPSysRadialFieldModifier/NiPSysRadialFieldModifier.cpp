@@ -15,38 +15,8 @@
 #include "types/NiPSysModifier.h"
 #include <xmmintrin.h>
 #include "global_names.h"  // global names
+#include "ni_clone_map.h"
 
-namespace {
-// Struct_140fb7e10_oldMapped: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140fb7e10_oldMapped {
-    unsigned char _pad_0[0x30];
-    unsigned long long mapped;  // 30  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140fb7e10_oldMapped) == 0x38, "Struct_140fb7e10_oldMapped layout");
-}
-
-namespace {
-// Struct_140fb7e10_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140fb7e10_entry {
-    unsigned long long key;           // 00  src: GUESS (medium)
-    unsigned long long mapped;           // 08  src: GUESS (low)
-    void* next;                        // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140fb7e10_entry) == 0x18, "Struct_140fb7e10_entry layout");
-}
-
-namespace {
-// Struct_140fb7e10_cloning: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140fb7e10_cloning {
-    unsigned char _pad_0[0xC];
-    unsigned int mapCapacity;  // 0C  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    void* mapSentinel;  // 18  src: GUESS (medium)
-    unsigned char _pad_20[0x8];
-    unsigned long long table;  // 28  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140fb7e10_cloning) == 0x30, "Struct_140fb7e10_cloning layout");
-}
 extern "C" char vtbl_141a66630[];
 extern "C" void* NiPSysFieldModifier_ctor_c12a0(void* self);  // 140fc12a0
 namespace {
@@ -71,7 +41,6 @@ struct RadialFieldModifier {
 extern "C" NiPSysFieldModifier* NiPSysFieldModifier_ctor_c1110(NiPSysFieldModifier* self, const char* name, void* a3, float a4, float a5, char a6, float a7);  // 140fc1110
 extern "C" char DAT_141a66630[];
 extern "C" float DAT_141b5be28;
-extern "C" void BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct MemoryManager;
 struct NiPSysFieldModifier;
@@ -140,53 +109,12 @@ NiPSysRadialFieldModifier* NiPSysRadialFieldModifier::Construct_140fb7960(const 
 // sub_140fb7e10  name: NiPSysRadialFieldModifier::ProcessClone  // src: FO4_PDB (NiPSysRadialFieldModifier::ProcessClone, vttail_end sim 0.74)
 void NiPSysRadialFieldModifier::ProcessClone(long long kCloning /* name src: FO4_PDB */) {
     SKD_FN(140fb7e10);
-    Struct_140fb7e10_cloning* cloning = (Struct_140fb7e10_cloning*)kCloning;
-    unsigned hash;  // src: GUESS (medium)
-    Struct_140fb7e10_oldMapped* oldMapped;  // src: GUESS (low)
-    unsigned long long table;  // src: GUESS (medium)
-    Struct_140fb7e10_entry* entry;  // src: GUESS (medium)
-    unsigned long long unk30Key;  // src: GUESS (medium)
-    unsigned long long table2;  // src: GUESS (medium)
-    Struct_140fb7e10_entry* entry2;  // src: GUESS (medium)
-    unsigned long long mapped;  // src: GUESS (medium)
-
-    // base class clones its own state first
-    this->NiPSysModifier::ProcessClone((long long)cloning);
-    oldMapped = 0;
-    // look up this in the cloning map (hash bucket, then chain walk)
-    BSCRC32_CRC_8Bytes(&hash, (unsigned long long)this);
-    table = cloning->table;
-    if (table) {
-        entry = (Struct_140fb7e10_entry*)(table + 0x18ULL * (hash & (unsigned)(cloning->mapCapacity - 1)));
-        if (entry->next) {
-            while (entry->key != (unsigned long long)this) {
-                entry = (Struct_140fb7e10_entry*)entry->next;
-                if ((char*)entry == (char*)cloning->mapSentinel)
-                    goto LABEL_7;
-            }
-            oldMapped = (Struct_140fb7e10_oldMapped*)entry->mapped;
-        }
-    }
-LABEL_7:
-    // remap the second pointer (unk30) through the same table
-    unk30Key = (unsigned long long)this->fieldObj;
-    if (unk30Key) {
-        BSCRC32_CRC_8Bytes(&hash, unk30Key);
-        table2 = cloning->table;
-        if (table2 && (entry2 = (Struct_140fb7e10_entry*)(table2 + 0x18ULL * (hash & (unsigned)(cloning->mapCapacity - 1))), *(unsigned long long*)&entry2->next)) {
-            while (entry2->key != unk30Key) {
-                entry2 = (Struct_140fb7e10_entry*)entry2->next;
-                if ((char*)entry2 == (char*)cloning->mapSentinel)
-                    goto LABEL_12;
-            }
-            mapped = entry2->mapped;
-        } else {
-        LABEL_12:
-            // not found in the map: keep the original pointer
-            mapped = (unsigned long long)this->fieldObj;
-        }
-        oldMapped->mapped = mapped;
-    }
+    const NiCloningProcess& cloning = *(const NiCloningProcess*)kCloning;
+    this->NiPSysModifier::ProcessClone(kCloning);
+    NiPSysRadialFieldModifier* clone = nullptr;
+    NiCloneMapGetAt(cloning, this, clone);
+    if (this->fieldObj)
+        clone->fieldObj = NiCloneMapGet(cloning, this->fieldObj);
 }
 
 // sub_140fb7ef0  name: NiPSysRadialFieldModifier::NiPSysRadialFieldModifier  // src: FO4_PDB (NiPSysRadialFieldModifier::NiPSysRadialFieldModifier, Diaphora best match (Same low complexity and names, ratio 1.000), agrees with candidate rank 1)

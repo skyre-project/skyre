@@ -364,21 +364,6 @@ __forceinline void emptyArr(char* arrArg) {
 extern "C" unsigned int SaveHkVector4Array(NiStream* self, void* srcArray);  // 1410944a0
 extern "C" int WriteLengthPrefixedBuffer(NiStream* self, char* a2);  // 1410aad30
 extern "C" int WriteCountedShortArray(NiStream* self, char* a2);  // 1410aadd0
-namespace {
-
-struct Stream {
-    char pad0[8];
-    int total;
-    char padC[12];
-    int(__fastcall* write)(Stream*, const void*, unsigned int, unsigned int*, unsigned int);
-};
-
-__forceinline void WriteBytes(char* a2, const void* buf, unsigned int size, unsigned int elemSize) {
-    Stream* s = *(Stream**)(a2 + 0x2A0);
-    s->total += s->write(s, buf, size, &elemSize, 1);
-}
-
-}
 extern "C" void* NiObject_ctor(NiObject* self);  // 140edcbc0
 extern "C" char DAT_141a8b6f0[];
 extern "C" char vtbl_1417fffb8[];
@@ -787,71 +772,71 @@ void bhkCompressedMeshShapeData::LoadBinary(NiStream* stream /* src: GUESS (high
 // sub_1410a7210  name: bhkCompressedMeshShapeData::SaveBinary  // src: COMMONLIB (vtable slot 0x1b: void SaveBinary(NiStream& a_stream) override)
 void bhkCompressedMeshShapeData::SaveBinary(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(1410a7210);
-    WriteBytes((char*)stream, &this->bitsPerIndex, 4, 4);
-    WriteBytes((char*)stream, &this->bitsPerWIndex, 4, 4);
-    WriteBytes((char*)stream, &this->wIndexMask, 4, 4);
-    WriteBytes((char*)stream, &this->indexMask, 4, 4);
-    WriteBytes((char*)stream, &this->error, 4, 4);
-    WriteBytes((char*)stream, &this->bounds, 0x10, 0x10);
-    WriteBytes((char*)stream, ((Struct_1410a6150_this*)this)->boundsMax, 0x10, 0x10);
-    WriteBytes((char*)stream, &this->weldingType, 1, 1);
-    WriteBytes((char*)stream, &this->materialType, 1, 1);
+    NiStreamSaveBinary(*stream, *(const unsigned*)&this->bitsPerIndex);
+    NiStreamSaveBinary(*stream, *(const unsigned*)&this->bitsPerWIndex);
+    NiStreamSaveBinary(*stream, *(const unsigned*)&this->wIndexMask);
+    NiStreamSaveBinary(*stream, *(const unsigned*)&this->indexMask);
+    NiStreamSaveBinary(*stream, *(const unsigned*)&this->error);
+    NiStreamSaveBinary(*stream, *(const NiStreamBlock<0x10>*)&this->bounds);
+    NiStreamSaveBinary(*stream, *(const NiStreamBlock<0x10>*)((Struct_1410a6150_this*)this)->boundsMax);
+    NiStreamSaveBinary(*stream, *(const unsigned char*)&this->weldingType);
+    NiStreamSaveBinary(*stream, *(const unsigned char*)&this->materialType);
 
     int count58 = this->materials.size;  // src: GUESS (low)
-    WriteBytes((char*)stream, &count58, 4, 4);
+    NiStreamSaveBinary(*stream, count58);
     if (count58 > 0) {
-        WriteBytes((char*)stream, this->materials.data, 4 * count58, 4);
+        NiStreamSaveBinary(*stream, (const unsigned*)this->materials.data, count58);
     }
 
     WriteCountedShortArray(stream, (char*)&this->materials16);
     WriteLengthPrefixedBuffer(stream, (char*)&this->materials8);
 
     int count98 = this->meshMaterials.size;  // src: GUESS (low)
-    WriteBytes((char*)stream, &count98, 4, 4);
+    NiStreamSaveBinary(*stream, count98);
     for (int i = 0; i < this->meshMaterials.size; ++i) {  // src: GUESS (low)
         intptr_t off = 8LL * i;  // src: GUESS (low)
-        WriteBytes((char*)stream, (char*)((Struct_1410a6150_data*)this->meshMaterials.data)->unk04 + off, 4, 4);
-        WriteBytes((char*)stream, (char*)this->meshMaterials.data + off, 4, 4);
+        NiStreamSaveBinary(*stream, *(const unsigned*)((char*)((Struct_1410a6150_data*)this->meshMaterials.data)->unk04 + off));
+        NiStreamSaveBinary(*stream, *(const unsigned*)((char*)this->meshMaterials.data + off));
     }
 
     int count88 = this->namedMaterials.size;  // src: GUESS (low)
-    WriteBytes((char*)stream, &count88, 4, 4);
+    NiStreamSaveBinary(*stream, count88);
     for (int i = 0; i < this->namedMaterials.size; ++i) {  // src: GUESS (low)
         char* base = (char*)this->namedMaterials.data;  // src: GUESS (low)
         const char* s = (const char*)(*(uintptr_t*)(base + 0x10LL * i + 8) & ~1ULL);  // src: GUESS (low)
         stream->SaveCString(s);
-        WriteBytes((char*)stream, ((Struct_1410a7210_data_el*)this->namedMaterials.data)[i].materialId, 4, 4);
+        NiStreamSaveBinary(*stream, *(const unsigned*)((Struct_1410a7210_data_el*)this->namedMaterials.data)[i].materialId);
     }
 
     int countA8 = this->transforms.size;  // src: GUESS (low)
-    WriteBytes((char*)stream, &countA8, 4, 4);
+    NiStreamSaveBinary(*stream, countA8);
     for (int j = 0; j < this->transforms.size; ++j) {  // src: GUESS (low)
         intptr_t off = 0x30LL * j;  // src: GUESS (low)
-        WriteBytes((char*)stream, (char*)this->transforms.data + off, 0x10, 0x10);
-        WriteBytes((char*)stream, (char*)((Struct_1410a7210_data*)this->transforms.data)->rotation + off, 0x10, 0x10);
+        NiStreamSaveBinary(*stream, *(const NiStreamBlock<0x10>*)((char*)this->transforms.data + off));
+        NiStreamSaveBinary(*stream, *(const NiStreamBlock<0x10>*)((char*)((Struct_1410a7210_data*)this->transforms.data)->rotation + off));
     }
 
     SaveHkVector4Array(stream, &this->bigVertices);
 
     int countB8 = this->bigTriangles.size;  // src: GUESS (low)
-    WriteBytes((char*)stream, &countB8, 4, 4);
+    NiStreamSaveBinary(*stream, countB8);
     for (int k = 0; k < this->bigTriangles.size; ++k) {  // src: GUESS (low)
         intptr_t off = 0x10LL * k;  // src: GUESS (low)
-        WriteBytes((char*)stream, (char*)this->bigTriangles.data + off, 2, 2);
-        WriteBytes((char*)stream, (char*)((Struct_1410a6150_data_3*)this->bigTriangles.data)->unk02 + off, 2, 2);
-        WriteBytes((char*)stream, (char*)((Struct_1410a6150_data_3*)this->bigTriangles.data)->unk04 + off, 2, 2);
-        WriteBytes((char*)stream, (char*)((Struct_1410a6150_data_3*)this->bigTriangles.data)->unk08 + off, 4, 4);
-        WriteBytes((char*)stream, (char*)((Struct_1410a6150_data_3*)this->bigTriangles.data)->weldingInfo + off, 2, 2);
+        NiStreamSaveBinary(*stream, *(const unsigned short*)((char*)this->bigTriangles.data + off));
+        NiStreamSaveBinary(*stream, *(const unsigned short*)((char*)((Struct_1410a6150_data_3*)this->bigTriangles.data)->unk02 + off));
+        NiStreamSaveBinary(*stream, *(const unsigned short*)((char*)((Struct_1410a6150_data_3*)this->bigTriangles.data)->unk04 + off));
+        NiStreamSaveBinary(*stream, *(const unsigned*)((char*)((Struct_1410a6150_data_3*)this->bigTriangles.data)->unk08 + off));
+        NiStreamSaveBinary(*stream, *(const unsigned short*)((char*)((Struct_1410a6150_data_3*)this->bigTriangles.data)->weldingInfo + off));
     }
 
     int countD8 = this->chunks.size;  // src: GUESS (low)
-    WriteBytes((char*)stream, &countD8, 4, 4);
+    NiStreamSaveBinary(*stream, countD8);
     for (int m = 0; m < this->chunks.size; ++m) {  // src: GUESS (low)
         intptr_t off = 0x60LL * m;  // src: GUESS (low)
-        WriteBytes((char*)stream, (char*)this->chunks.data + off, 0x10, 0x10);
-        WriteBytes((char*)stream, (char*)((Struct_1410a6150_data_4*)this->chunks.data)->unk50 + off, 4, 4);
-        WriteBytes((char*)stream, (char*)((Struct_1410a6150_data_4*)this->chunks.data)->unk54 + off, 2, 2);
-        WriteBytes((char*)stream, (char*)((Struct_1410a6150_data_4*)this->chunks.data)->unk56 + off, 2, 2);
+        NiStreamSaveBinary(*stream, *(const NiStreamBlock<0x10>*)((char*)this->chunks.data + off));
+        NiStreamSaveBinary(*stream, *(const unsigned*)((char*)((Struct_1410a6150_data_4*)this->chunks.data)->unk50 + off));
+        NiStreamSaveBinary(*stream, *(const unsigned short*)((char*)((Struct_1410a6150_data_4*)this->chunks.data)->unk54 + off));
+        NiStreamSaveBinary(*stream, *(const unsigned short*)((char*)((Struct_1410a6150_data_4*)this->chunks.data)->unk56 + off));
         WriteCountedShortArray(stream, (char*)((Struct_1410a6150_data_4*)this->chunks.data)->unk10 + off);
         WriteCountedShortArray(stream, (char*)((Struct_1410a6150_data_4*)this->chunks.data)->unk20 + off);
         WriteCountedShortArray(stream, (char*)((Struct_1410a6150_data_4*)this->chunks.data)->unk30 + off);
@@ -859,19 +844,19 @@ void bhkCompressedMeshShapeData::SaveBinary(NiStream* stream /* src: GUESS (high
     }
 
     int countE8 = this->convexPieces.size;  // src: GUESS (low)
-    WriteBytes((char*)stream, &countE8, 4, 4);
+    NiStreamSaveBinary(*stream, countE8);
     for (int n = 0; n < this->convexPieces.size; ++n) {  // src: GUESS (low)
         intptr_t off = 0x50LL * n;  // src: GUESS (low)
-        WriteBytes((char*)stream, (char*)this->convexPieces.data + off, 0x10, 0x10);
-        WriteBytes((char*)stream, (char*)((Struct_1410a7210_data_2*)this->convexPieces.data)->unk40 + off, 2, 2);
-        WriteBytes((char*)stream, (char*)((Struct_1410a7210_data_2*)this->convexPieces.data)->unk42 + off, 2, 2);
+        NiStreamSaveBinary(*stream, *(const NiStreamBlock<0x10>*)((char*)this->convexPieces.data + off));
+        NiStreamSaveBinary(*stream, *(const unsigned short*)((char*)((Struct_1410a7210_data_2*)this->convexPieces.data)->unk40 + off));
+        NiStreamSaveBinary(*stream, *(const unsigned short*)((char*)((Struct_1410a7210_data_2*)this->convexPieces.data)->unk42 + off));
         WriteCountedShortArray(stream, (char*)((Struct_1410a7210_data_2*)this->convexPieces.data)->vertices + off);
 
         char* baseE0 = (char*)this->convexPieces.data;  // src: GUESS (low)
         int subCount = *(int*)(baseE0 + off + 0x28);  // src: GUESS (low)
-        WriteBytes((char*)stream, &subCount, 4, 4);
+        NiStreamSaveBinary(*stream, *(const unsigned*)&subCount);
         if (subCount > 0) {
-            WriteBytes((char*)stream, *(const void**)(baseE0 + off + 0x20), subCount, 1);
+            NiStreamSaveBinary(*stream, (const unsigned char*)*(const void**)(baseE0 + off + 0x20), subCount);
         }
 
         WriteCountedShortArray(stream, (char*)((Struct_1410a7210_data_2*)this->convexPieces.data)->unk30 + off);

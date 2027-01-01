@@ -49,10 +49,7 @@ void NiFloatKey::LoadBinary(NiStream* stream /* src: GUESS (medium) */) {
 void NiFloatKey::SaveBinary(NiStream* self /* src: GUESS (medium) */, char* input /* src: GUESS (low) */) {
     SKD_FN(140f6ebf0);
     NiAnimationKey_SaveBinary(self, input);
-    Struct_140f6ebf0* subObj = (Struct_140f6ebf0*)self->oStr;  // src: GUESS (medium) (sub-object pointer at +0x2A0)
-    int len = 4;  // src: GUESS (medium) (length passed by address to the callee)
-    int written = (((int (*)(void*, void*, int, int*, int))subObj->writeFunction))(subObj, input + 4, 4, &len, 1);  // src: GUESS (low) (return value of indirect call)
-    subObj->position += written;  // accumulate the returned count into the sub-object
+    NiStreamSaveBinary(*self, *(float*)(input + 4));
 }
 
 // sub_140f6ec60  name: NiFloatKey::Equal  // src: FO4_PDB (?Equal@NiFloatKey@@KA_NAEBVNiAnimationKey@@0@Z, best candidate within its source file (tools: small pool), confidence: medium: score 8.7, 8.7 above the next one)

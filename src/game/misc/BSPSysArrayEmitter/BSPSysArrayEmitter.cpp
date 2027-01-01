@@ -194,7 +194,7 @@ void BSPSysArrayEmitter::ProcessClone(NiCloningProcess* arCloneData /* name src:
     unsigned int hashOut;  // src: GUESS (medium)
     unsigned int hashIn;  // src: GUESS (medium)
 
-    this->NiPSysVolumeEmitter::ProcessClone((char*)arCloneData);
+    this->NiPSysVolumeEmitter::ProcessClone((long long)arCloneData);
     BSCRC32_CRC_8Bytes(&hashOut, (unsigned long long)this);
 
     uint64_t tableBase = (uint64_t)arCloneData->cloneMap.entries;  // src: GUESS (medium)

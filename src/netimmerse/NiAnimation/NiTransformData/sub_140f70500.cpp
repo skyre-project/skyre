@@ -33,12 +33,6 @@ extern "C" unsigned char DAT_14331eb86[];
 extern "C" unsigned char DAT_14331eb8c[];
 
 namespace {
-struct StreamObj {
-    char pad0[0x8];
-    unsigned int totalRead;
-    char padC[0x4];
-    unsigned int(__fastcall* readFn)(StreamObj*, void*, unsigned int, unsigned int*, unsigned int);
-};
 // Opaque_140f70500_keys1: an object the code only passes on, never accesses (the first key block); src: SHAPE (opaque placeholder, class not known)
 struct Opaque_140f70500_keys1;
 // Opaque_140f70500_keys2: an object the code only passes on, never accesses (the second key block); src: SHAPE (opaque placeholder, class not known)
@@ -46,56 +40,41 @@ struct Opaque_140f70500_keys2;
 }  // namespace
 #include "skd_ints.h"
 #include "global_names.h"  // global names
+#include "ni_stream_binary.h"
 
 extern "C" void sub_140f70500(NiTransformData* self, NiStream* stream /* src: GUESS (high) */) {
     unsigned int count;  // src: GUESS (medium)
-    unsigned int elemSize;  // src: GUESS (medium)
     int typeIdx;  // src: GUESS (medium)
 
     NiObject_LoadBinary();
 
-    StreamObj* s = (StreamObj*)stream->iStr;  // src: GUESS (medium)
-    elemSize = 4;
-    s->totalRead += s->readFn(s, &count, 4, &elemSize, 1);
+    NiStreamLoadBinary(*stream, count);
     if (count > 0) {
         // block 1: read element type, allocate, then hand to SetDataSlot
-        s = (StreamObj*)stream->iStr;
-        elemSize = 4;
-        unsigned int r = s->readFn(s, &typeIdx, 4, &elemSize, 1);  // src: GUESS (medium)
+        NiStreamLoadBinary(*stream, typeIdx);
         s64 idx = typeIdx;  // src: GUESS (medium)
-        s->totalRead += r;
         unsigned char stride = g_NiRotData_LoadBinary_data[idx];  // src: GUESS (medium)
         Opaque_140f70500_keys1* buf = (Opaque_140f70500_keys1*)g_NiTransformData_LoadBinary_data_2[idx](stream, count);  // src: GUESS (medium)
         g_NiTransformData_LoadBinary_data_4[idx]((__int64)buf, count, stride);
         self->ReplaceRotAnim((__int64)buf, count, idx);
     }
 
-    s = (StreamObj*)stream->iStr;
-    elemSize = 4;
-    s->totalRead += s->readFn(s, &count, 4, &elemSize, 1);
+    NiStreamLoadBinary(*stream, count);
     if (count > 0) {
         // block 2: same layout as block 1, handed to SetKeyPayload
-        s = (StreamObj*)stream->iStr;
-        elemSize = 4;
-        unsigned int r = s->readFn(s, &typeIdx, 4, &elemSize, 1);  // src: GUESS (medium)
+        NiStreamLoadBinary(*stream, typeIdx);
         s64 idx = typeIdx;  // src: GUESS (medium)
-        s->totalRead += r;
         unsigned char stride = g_NiTransformData_SetPosAnim_data[idx];  // src: GUESS (medium)
         Opaque_140f70500_keys2* buf = (Opaque_140f70500_keys2*)g_NiTransformData_LoadBinary_data[idx](stream, count);  // src: GUESS (medium)
         g_NiTransformData_LoadBinary_data_3[idx](buf, count, stride);
         self->ReplacePosAnim(buf, count, idx);
     }
 
-    s = (StreamObj*)stream->iStr;
-    elemSize = 4;
-    s->totalRead += s->readFn(s, &count, 4, &elemSize, 1);
+    NiStreamLoadBinary(*stream, count);
     if (count > 0) {
         // block 3: same layout, handed to SetSlotHandler, then floats are sanitized
-        s = (StreamObj*)stream->iStr;
-        elemSize = 4;
-        unsigned int r = s->readFn(s, &typeIdx, 4, &elemSize, 1);  // src: GUESS (medium)
+        NiStreamLoadBinary(*stream, typeIdx);
         s64 idx = typeIdx;  // src: GUESS (medium)
-        s->totalRead += r;
         unsigned char stride = NiAnimationKey_ms_keysizes[idx];  // src: GUESS (medium)
         char* buf = (char*)g_NiUVData_LoadBinary_data[idx](stream, count);  // src: GUESS (medium)
         NiAnimationKey_ms_fillderived[idx](buf, count, stride);

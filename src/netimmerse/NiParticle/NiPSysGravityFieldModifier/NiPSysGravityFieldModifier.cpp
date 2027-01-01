@@ -11,27 +11,10 @@
 #include <windows.h>
 #include <intrin.h>
 
-namespace {
-// Struct_140fb0a90_found: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140fb0a90_found {
-    unsigned char _pad_0[0x30];
-    long long fieldObj;  // 30  src: GUESS (low) (field of NiPSysGravityFieldModifier)
-};
-static_assert(sizeof(Struct_140fb0a90_found) == 0x38, "Struct_140fb0a90_found layout");
-}
-
-namespace {
-// Struct_140fb0a90_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140fb0a90_node {
-    long long key;                    // 00  src: GUESS (medium)
-    long long clone;                    // 08  src: GUESS (medium)
-    long long next;                    // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140fb0a90_node) == 0x18, "Struct_140fb0a90_node layout");
-}
 #include <stdint.h>
 #include "global_names.h"  // global names
 #include "new_object.h"
+#include "ni_clone_map.h"
 
 MADE_BY(NiPSysGravityFieldModifier, 0x68, 140fb0b70);
 namespace {
@@ -50,7 +33,6 @@ extern "C" void ReadNiPoint3(char* dst, NiStream* ctx);  // 140edbfb0
 extern "C" void NiPoint3_SaveBinary(char* dst, NiStream* ctx);  // 140edc070
 extern "C" void NiPSysFieldModifier_ctor_c1110(NiPSysFieldModifier* self, const char* name, void* a3, float a4, float a5, bool a6, float a7);  // 140fc1110
 extern "C" char DAT_141a64950[];
-extern "C" void BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" void NiPoint3_Unitize(float* v);  // 1402b6540
 extern "C" float DAT_1420ced58;
 extern "C" float DAT_1420ced5c;
@@ -113,49 +95,14 @@ NiPSysGravityFieldModifier* NiPSysGravityFieldModifier::Construct_140fb06b0(cons
 
 // sub_140fb0a90  name: NiPSysGravityFieldModifier::ProcessClone  // src: FO4_PDB (NiPSysGravityFieldModifier::ProcessClone, vttail_end sim 0.74)
 // sub_140fb0a90: two-key hash-table lookup on a2 (buckets at +0x28, count +0xC, end sentinel +0x18); stores resolved value at [v4+0x30].
-long long NiPSysGravityFieldModifier::ProcessClone(NiCloningProcess* kCloning /* name src: FO4_PDB */) {
+void NiPSysGravityFieldModifier::ProcessClone(long long kCloning /* name src: FO4_PDB */) {
     SKD_FN(140fb0a90);
-    NiCloningProcess* tbl = kCloning;  // src: GUESS (medium) hash table base
-    unsigned hash;  // src: GUESS (medium) bucket hash of this
-    Struct_140fb0a90_found* found = 0;  // src: GUESS (medium) value found for this, 0 if none
-    long long result;  // src: GUESS (medium) resolved value stored into found+0x30
-    this->NiPSysModifier::ProcessClone((long long)kCloning);
-    BSCRC32_CRC_8Bytes(&hash, (unsigned long long)this);
-    long long buckets = (long long)tbl->cloneMap.entries;
-    if (buckets) {
-        result = 3LL * (hash & (unsigned)((int)tbl->cloneMap.capacity - 1));
-        Struct_140fb0a90_node* node = (Struct_140fb0a90_node*)(buckets + 0x18LL * (hash & (unsigned)((int)tbl->cloneMap.capacity - 1)));  // src: GUESS (medium) bucket chain cursor for this
-        if (node->next) {
-            while (node->key != (long long)this) {
-                node = (Struct_140fb0a90_node*)node->next;
-                if ((long long*)node == (long long*)tbl->cloneMap.sentinel)
-                    goto LABEL_7;
-            }
-            found = (Struct_140fb0a90_found*)node->clone;
-        }
-    }
-LABEL_7: {
-    // unk30 holds a second key; resolve it the same way and store at found+0x30
-    unsigned long long key = (unsigned long long)this->fieldObj;  // src: GUESS (medium) second lookup key from unk30
-    if (key) {
-        BSCRC32_CRC_8Bytes(&hash, key);
-        long long buckets2 = (long long)tbl->cloneMap.entries;
-        Struct_140fb0a90_node* node2;  // src: GUESS (medium) bucket chain cursor for second key
-        if (buckets2 && (node2 = (Struct_140fb0a90_node*)(buckets2 + 0x18LL * (hash & (unsigned)((int)tbl->cloneMap.capacity - 1))), node2->next)) {
-            while (node2->key != (long long)key) {
-                node2 = (Struct_140fb0a90_node*)node2->next;
-                if ((long long*)node2 == (long long*)tbl->cloneMap.sentinel)
-                    goto LABEL_12;
-            }
-            result = node2->clone;
-        } else {
-        LABEL_12:
-            result = (long long)this->fieldObj;
-        }
-        found->fieldObj = result;
-    }
-    return result;
-}
+    const NiCloningProcess& cloning = *(const NiCloningProcess*)kCloning;
+    this->NiPSysModifier::ProcessClone(kCloning);
+    NiPSysGravityFieldModifier* clone = nullptr;
+    NiCloneMapGetAt(cloning, this, clone);
+    if (this->fieldObj)
+        clone->fieldObj = NiCloneMapGet(cloning, this->fieldObj);
 }
 
 // sub_140fb0b70  name: NiPSysGravityFieldModifier::NiPSysGravityFieldModifier  // src: LE_MAP (??0NiPSysGravityFieldModifier@@IAE@XZ, matched within its source file (tools: small pool), confidence: medium: score 11.3, gap 9.2)

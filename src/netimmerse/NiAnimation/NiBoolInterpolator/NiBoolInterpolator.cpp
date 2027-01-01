@@ -22,15 +22,6 @@
 #include "new_object.h"
 
 namespace {
-// Struct_140f758d0_kStream: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140f758d0_kStream {
-    unsigned char _pad_0[0x2A0];
-    void* oStr;  // 2A0  src: GUESS (low) (field of NiStream)
-};
-static_assert(sizeof(Struct_140f758d0_kStream) == 0x2A8, "Struct_140f758d0_kStream layout");
-}
-
-namespace {
 // Struct_140f75640_newObj: a record only this function uses, as far as it is known; src: SHAPE (used as NiBoolInterpolator by the code it comes from or goes to, field names from there)
 struct Struct_140f75640_newObj {
     void* vtbl;  // 00  src: GUESS (medium)
@@ -64,16 +55,6 @@ struct Struct_140f75fd0_boolData {
 static_assert(sizeof(Struct_140f75fd0_boolData) == 0xC, "Struct_140f75fd0_boolData layout");
 }
 
-namespace {
-// Struct_140f758d0_target: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140f758d0_target {
-    unsigned char _pad_0[0x8];
-    int position;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0xC];
-    void* writeFn;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140f758d0_target) == 0x20, "Struct_140f758d0_target layout");
-}
 extern "C" unsigned int DAT_14369a278;
 extern "C" unsigned char DAT_141a55908;
 extern "C" char DAT_141a56fe0[];
@@ -140,7 +121,6 @@ NiObject* NiBoolInterpolator::CreateClone(void* cloning /* src: GUESS (medium) *
 void NiBoolInterpolator::LoadBinary_140f757d0(NiStream* kStream /* name src: FO4_PDB */) {
     SKD_FN(140f757d0);
     NiKeyBasedInterpolator_LoadBinary();
-    typedef int (*Fn)(void*, void*, int, int*, int);
     NiStreamLoadBinary(*kStream, this->boolValue);
     NiObject* newData = NiStream_ResolveLinkID(kStream);  // src: GUESS (medium)
     volatile NiBoolData* oldData = this->boolData;  // src: GUESS (medium)
@@ -175,10 +155,7 @@ bool NiBoolInterpolator::RegisterStreamables(NiStream* kStream /* name src: FO4_
 void NiBoolInterpolator::SaveBinary(void** kStream /* name src: FO4_PDB */) {
     SKD_FN(140f758d0);
     NiKeyBasedInterpolator_SaveBinary();
-    Struct_140f758d0_target* target = (Struct_140f758d0_target*)((Struct_140f758d0_kStream*)kStream)->oStr;  // src: GUESS (low)
-    int flag = 1;  // src: GUESS (low)
-    target->position += (((int (*)(void*, void*, int, int*, int))target->writeFn))(
-        target, &this->boolValue, 1, &flag, 1);
+    NiStreamSaveBinary(*(NiStream*)kStream, *(unsigned char*)&this->boolValue);
     ((NiStream*)kStream)->SaveLinkID((NiObject*)this->boolData);
 }
 

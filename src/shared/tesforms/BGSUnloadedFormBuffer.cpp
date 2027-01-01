@@ -10,6 +10,7 @@
 #include "global_names.h"  // global names
 #include "types/BGSLoadFormBuffer.h"
 #include "types/BGSLoadGameBuffer.h"
+#include "ni_stream_binary.h"
 namespace {
 struct Struct_14063a790_payloadHeader;
 }
@@ -37,13 +38,6 @@ struct Header9 {
 };
 #pragma pack(pop)
 
-struct Stream {
-    uint64_t pad0;
-    uint32_t totalWritten;
-    uint32_t padC;
-    uint64_t pad10;
-    unsigned int (*write)(Stream*, const void*, unsigned int, int*, int);
-};
 }
 // Opaque_14063a8b0_srcPtr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14063a8b0_srcPtr;
@@ -67,13 +61,6 @@ struct ChunkHeader {
 };
 #pragma pack(pop)
 
-struct Stream_14063a8b0 {
-    uint64_t unk00;
-    uint32_t pos;
-    uint32_t unk0C;
-    uint32_t (*read)(Stream_14063a8b0*, void*, uint32_t, uint32_t*, int);
-};
-
 struct ScratchBuffer {
     uint8_t local[0x1000];
     uint8_t* ptr;
@@ -96,9 +83,6 @@ struct ScratchBuffer {
 };
 
 }
-namespace {
-struct Struct_14063b0a0_hdr;
-}
 // Opaque_14063b0a0_data: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14063b0a0_data;
 extern "C" unsigned int sub_1406141a0(void* a);
@@ -106,18 +90,9 @@ extern "C" unsigned int sub_1406141c0(void* a);
 extern "C" void BGSSaveLoadFormInfo_SetFormType(void* self, unsigned int type);
 extern "C" void* crt_memcpy(void* d, const void* s, unsigned long long n);
 // sub_14063b260: deref *a1; if null return 0; else call sub_140614380(p+2, &out, *p>>6) and return out. (src: GUESS (low))
-namespace {
-struct Struct_14063b260_data;
-}
 // sub_14063b2a0: read two varint-like values from *a1 via sub_140614380; return the nonzero second value, else the first.
-namespace {
-struct Struct_14063b2a0_header;
-}
 // sub_14063b320: returns 2 * sub_1406141c0(**a1 >> 6) + 9
 extern "C" void BGSSaveLoadUtilities_DecompressBuffer(void* a1, int a2, void* a3, int a4);
-namespace {
-struct Struct_14063ad10_p;
-}
 typedef uint64_t u64;
 struct MemoryManager;
 struct ScrapHeap;
@@ -136,7 +111,7 @@ __forceinline void MMFree(void* p) noexcept {
 void BGSUnloadedFormBuffer::Save(void* stream__p, unsigned int numericId /* src: GUESS (medium) */, int extraValue /* src: GUESS (low) */) {
     SKD_FN(14063a790);
     BGSUnloadedFormBuffer* srcPtr /* src: GUESS (medium) */ = this;
-    Stream* stream /* src: GUESS (high) */ = (Stream*)stream__p;
+    NiBinaryStream* stream /* src: GUESS (high) */ = (NiBinaryStream*)stream__p;
     Struct_14063a790_payloadHeader* payloadHeader = (Struct_14063a790_payloadHeader*)srcPtr->bufferBuffer;  // src: GUESS (medium)
     Header9 recordHeader;  // src: GUESS (medium)
     recordHeader.f0 = 0;
@@ -151,8 +126,7 @@ void BGSUnloadedFormBuffer::Save(void* stream__p, unsigned int numericId /* src:
     recordHeader.f7 = payloadHeader->flags;
     recordHeader.f8 = payloadHeader->version;
 
-    int itemCount = 1;  // src: GUESS (low)
-    stream->totalWritten += stream->write(stream, &recordHeader, 9, &itemCount, 1);
+    NiStreamSaveBinary(*stream, (const unsigned char*)&recordHeader, 9);
 
     // Top two bits of the f7 byte select the varint encoding mode.
     unsigned int mode = (unsigned int)recordHeader.f7 >> 6;  // src: GUESS (medium)
@@ -165,8 +139,7 @@ void BGSUnloadedFormBuffer::Save(void* stream__p, unsigned int numericId /* src:
     SaveGameSizeToFile(stream, varLen2, mode);
 
     if (varLen1) {
-        itemCount = 1;
-        stream->totalWritten += stream->write(stream, readPtr, varLen1, &itemCount, 1);
+        NiStreamSaveBinary(*stream, (const unsigned char*)readPtr, varLen1);
     }
 }
 
@@ -174,7 +147,7 @@ void BGSUnloadedFormBuffer::Save(void* stream__p, unsigned int numericId /* src:
 // sub_14063a8b0: reads and optionally decompresses a stream chunk into an output buffer
 void BGSUnloadedFormBuffer::Load(void* stream__p) {
     SKD_FN(14063a8b0);
-    Stream_14063a8b0* stream /* src: GUESS (medium) */ = (Stream_14063a8b0*)stream__p;
+    NiBinaryStream* stream /* src: GUESS (medium) */ = (NiBinaryStream*)stream__p;
     ChunkHeader hdr;  // src: GUESS (medium)
     hdr.f0 = 0;
     hdr.f2 = 0;
@@ -182,8 +155,8 @@ void BGSUnloadedFormBuffer::Load(void* stream__p) {
     hdr.f7 = 0;
     hdr.f8 = 0;
 
-    uint32_t sizeA = 1;  // src: GUESS (low)
-    stream->pos += stream->read(stream, &hdr, 9, &sizeA, 1);
+    uint32_t sizeA;  // src: GUESS (low)
+    NiStreamLoadBinary(*stream, (unsigned char*)&hdr, 9);
 
     uint8_t ver = BGSSaveLoadGame_GetCurrentMinorVersion(pSaveLoadGame);  // src: GUESS (low)
     sizeA = 0;
@@ -204,8 +177,7 @@ void BGSUnloadedFormBuffer::Load(void* stream__p) {
         SaveGameSizeToBuffer(dst, sizeB, mode);
 
         if (sizeA != 0) {
-            uint32_t count = 1;  // src: GUESS (low)
-            stream->pos += stream->read(stream, dst + lenBytes, sizeA, &count, 1);
+            NiStreamLoadBinary(*stream, (unsigned char*)(dst + lenBytes), sizeA);
         }
     } else {
         unsigned int mode = hdr.f7 >> 6;  // src: GUESS (low)
@@ -213,8 +185,7 @@ void BGSUnloadedFormBuffer::Load(void* stream__p) {
         uint32_t savedLenBytes = lenBytes;  // src: GUESS (low)
 
         ScratchBuffer rawBuf(sizeA);  // src: GUESS (medium)
-        uint32_t count = 1;  // src: GUESS (low)
-        stream->pos += stream->read(stream, rawBuf.ptr, sizeA, &count, 1);
+        NiStreamLoadBinary(*stream, (unsigned char*)rawBuf.ptr, sizeA);
 
         ScratchBuffer compBuf(sizeA);  // src: GUESS (medium)
         unsigned int compSize = BGSSaveLoadUtilities_CompressBuffer(rawBuf.ptr, sizeA, compBuf.ptr, sizeA);  // src: GUESS (low)

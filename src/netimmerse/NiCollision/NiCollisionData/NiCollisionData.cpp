@@ -203,20 +203,19 @@ void NiCollisionData::SaveBinary(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(140f234e0);
     this->NiCollisionObject::SaveBinary(stream);
     // oStr is the binary output stream; its vtable slot 0x18 is the write call
-    int dataSize = 4;  // src: GUESS (medium)
     NiStreamSaveBinary(*stream, this->propagationMode);  // src: GUESS (medium)
-    dataSize = 4;
     NiStreamSaveBinary(*stream, this->collisionMode);  // src: GUESS (medium)
+    unsigned char present;
     if (this->modelABV) {
         // unk38 is an optional child: write a presence flag, then let the child save itself
-        *(unsigned char*)&dataSize = 1;
-        NiStreamSaveBinary(*stream, (const unsigned char*)(&dataSize), 1);
+        present = 1;
+        NiStreamSaveBinary(*stream, present);
         NiBoundingVolume* unk38Obj = (NiBoundingVolume*)this->modelABV;  // src: GUESS (medium)
         return (void)((*(int (**)(void*, void*))(*(char**)unk38Obj + 8))(unk38Obj, stream));
     }
     // no child: write a zero flag
-    *(unsigned char*)&dataSize = 0;
-    NiStreamSaveBinary(*stream, (const unsigned char*)(&dataSize), 1);
+    present = 0;
+    NiStreamSaveBinary(*stream, present);
     return;
 }
 

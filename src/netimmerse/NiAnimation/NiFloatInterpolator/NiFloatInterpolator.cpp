@@ -128,11 +128,7 @@ NiObject* NiFloatInterpolator::CreateClone(void* cloning) {
 void NiFloatInterpolator::LoadBinary_140f61340(NiStream* stream) {
     SKD_FN(140f61340);
     NiKeyBasedInterpolator_LoadBinary();
-    NiBinaryStream* binStream = stream->iStr;  // src: GUESS (medium) stream's read-buffer object behind iStr
-    int readSize = 4;  // src: GUESS (low) element size passed to the read callback
-    // read callback stored in the stream's _readFn slot
-    int (*fn)(char*, char*, int, int*, int) = (int (*)(char*, char*, int, int*, int))binStream->_readFn;  // src: GUESS (medium) read callback
-    *(int*)&binStream->_absoluteCurrentPos += fn((char*)binStream, (char*)&this->floatValue, 4, &readSize, 1);
+    NiStreamLoadBinary(*stream, this->floatValue);
     __int64 newFloatData = (__int64)NiStream_ResolveLinkID(stream);  // src: GUESS (medium) object loaded from the stream
     NiFloatData* oldFloatData = this->floatData;  // src: GUESS (medium) previous floatData being replaced
     if (((volatile long*)oldFloatData) != (volatile long*)newFloatData) {

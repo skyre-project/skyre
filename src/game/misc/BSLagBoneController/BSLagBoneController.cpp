@@ -130,11 +130,6 @@ struct NiBinaryStream_141003fe0 {
     uint32_t (*readFn)(NiBinaryStream_141003fe0*, void*, uint32_t, uint32_t*, uint32_t);
 };
 
-__forceinline void Read4(NiBinaryStream_141003fe0* bs, void* dst) {
-    uint32_t comp = 4;
-    bs->pos += bs->readFn(bs, dst, 4, &comp, 1);
-}
-
 }
 struct MemoryManager;
 // 140cde250
@@ -456,9 +451,9 @@ void BSLagBoneController::LoadBinary(NiStream* stream) {
     this->NiTimeController::LoadBinary(stream);
 
     NiBinaryStream_141003fe0** pStream = (NiBinaryStream_141003fe0**)&((NiStream*)stream)->iStr;
-    Read4(*pStream, &this->linVelocity);
-    Read4(*pStream, &this->rotVelocity);
-    Read4(*pStream, &this->maxDistance);
+    NiStreamLoadBinary(*(NiBinaryStream*)*pStream, this->linVelocity);
+    NiStreamLoadBinary(*(NiBinaryStream*)*pStream, this->rotVelocity);
+    NiStreamLoadBinary(*(NiBinaryStream*)*pStream, this->maxDistance);
 }
 
 // sub_141004240  name: BSLagBoneController::CreateObject  // src: FO4_PDB (BSLagBoneController::CreateObject, obj order: same position between paired neighbours, sim 0.78)

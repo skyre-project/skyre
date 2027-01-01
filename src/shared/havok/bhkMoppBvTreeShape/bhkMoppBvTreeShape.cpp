@@ -32,6 +32,7 @@
 #include "types/bhkShape.h"
 #include "global_names.h"  // global names
 #include "new_object.h"
+#include "ni_stream_binary.h"
 
 namespace {
 // Struct_1410b2d60_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -67,17 +68,6 @@ struct Struct_1410b2b60_refObj {
     void* moppCode;  // 70  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410b2b60_refObj) == 0x78, "Struct_1410b2b60_refObj layout");
-}
-
-namespace {
-// Struct_1410b2f90_s: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1410b2f90_s {
-    unsigned char _pad_0[0x8];
-    int position;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char readProc[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410b2f90_s) == 0x18, "Struct_1410b2f90_s layout");
 }
 
 // Opaque_1410b2610_outValue: an object the code only passes on; src: SHAPE (class not known)
@@ -559,7 +549,6 @@ long long bhkMoppBvTreeShape::Init(void* input /* src: GUESS (medium) */) {
 // sub_1410b2f90  name: bhkMoppBvTreeShape::LoadCInfo  // src: LE_MAP (by vtable slot, confidence: high: slot 0x2d of bhkSerializable; 2 of 2 other sourced functions in this slot have the name)
 int bhkMoppBvTreeShape::LoadCInfo_1410b2f90(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(1410b2f90);
-    int sizeA, sizeB, sizeC, sizeD;  // src: GUESS (low) byte counts passed by reference to the stream reads
     unsigned int value1, value2;  // src: GUESS (low) values read from the stream
     char outFlag;  // src: GUESS (low) out-parameter of Unk_2F
     int startPos;  // src: GUESS (medium) stream position before the reads
@@ -569,32 +558,12 @@ int bhkMoppBvTreeShape::LoadCInfo_1410b2f90(NiStream* stream /* src: GUESS (high
     this->QCinfoSize();
     dst = (Struct_1410b2f90_dst*)this->CreateCinfo((bool*)&outFlag);
     startPos = ((NiBinaryStream*)(*(char**)&stream->iStr))->tell();
-    sizeA = 4;
-    {
-        Struct_1410b2f90_s* s = (Struct_1410b2f90_s*)*(char**)&stream->iStr;  // src: GUESS (medium) stream object (iStr)
-        int n = (*(FunctionPointer<int(void*, void*, int, int*, int)>*)s->readProc)(s, dst, 4, &sizeA, 1);  // src: GUESS (medium) bytes read by the call
-        sizeB = 4;
-        s->position += n;
-    }
-    {
-        Struct_1410b2f90_s* s = (Struct_1410b2f90_s*)*(char**)&stream->iStr;  // src: GUESS (medium) stream object (iStr)
-        int n = (*(FunctionPointer<int(void*, unsigned int*, int, int*, int)>*)s->readProc)(s, &value1, 4, &sizeB, 1);  // src: GUESS (medium) bytes read by the call
-        sizeC = 4;
-        s->position += n;
-        dst->unk08 = value1;
-    }
-    {
-        Struct_1410b2f90_s* s = (Struct_1410b2f90_s*)*(char**)&stream->iStr;  // src: GUESS (medium) stream object (iStr)
-        int n = (*(FunctionPointer<int(void*, unsigned int*, int, int*, int)>*)s->readProc)(s, &value2, 4, &sizeC, 1);  // src: GUESS (medium) bytes read by the call
-        sizeD = 4;
-        s->position += n;
-        dst->unk10 = value2;
-    }
-    {
-        Struct_1410b2f90_s* s = (Struct_1410b2f90_s*)*(char**)&stream->iStr;  // src: GUESS (medium) stream object (iStr)
-        int n = (*(FunctionPointer<int(void*, char*, int, int*, int)>*)s->readProc)(s, (char*)&dst->unk18, 4, &sizeD, 1);  // src: GUESS (medium) bytes read by the call
-        s->position += n;
-    }
+    NiStreamLoadBinary(*stream, *(unsigned*)dst);
+    NiStreamLoadBinary(*stream, value1);
+    dst->unk08 = value1;
+    NiStreamLoadBinary(*stream, value2);
+    dst->unk10 = value2;
+    NiStreamLoadBinary(*stream, *(unsigned*)&dst->unk18);
     bytesRead = (int)((NiBinaryStream*)(*(char**)&stream->iStr))->tell() - startPos;
     // Byte-swap the trailing field when the stream is flagged as big-endian.
     if (stream->sourceIsLittleEndian != 1)

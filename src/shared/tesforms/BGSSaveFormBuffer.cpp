@@ -9,6 +9,7 @@
 #include <stdint.h>
 #include "types/FormSaveRecord.h"
 #include "global_names.h"  // global names
+#include "ni_stream_binary.h"
 struct BGSSaveGameBuffer;
 
 namespace {
@@ -52,13 +53,6 @@ extern "C" void SaveGameSizeToFile(void* stream, int val, int mode);
 extern "C" unsigned int BGSSaveLoadUtilities_CompressBuffer(void* dst, unsigned int dstLen, void* src, unsigned int srcLen);
 extern "C" char* DAT_143223e60;
 namespace {
-struct Stream {
-    uint64_t pad0;
-    uint32_t totalWritten;
-    uint32_t padC;
-    uint64_t pad10;
-    unsigned int (*write)(Stream*, const void*, unsigned int, int*, int);
-};
 
 struct ScrapBuffer {
     char buf[4096];
@@ -145,19 +139,17 @@ void BGSSaveFormBuffer::SetHeader(void* unused__p, unsigned formId /* src: GUESS
 // Serializes a record header and optionally compresses its payload into a stream using a 4KB stack/scrap buffer.
 void BGSSaveFormBuffer::Save_1406395d0(void* stream__p) {
     SKD_FN(1406395d0);
-    Stream* stream /* src: GUESS (medium) */ = (Stream*)stream__p;
+    NiBinaryStream* stream /* src: GUESS (medium) */ = (NiBinaryStream*)stream__p;
     unsigned int len = this->bufferPosition;  // src: GUESS (medium)
     unsigned int mode = sub_1406141a0((char*)(uintptr_t)len);  // src: GUESS (medium)
     this->headerFormInfo &= 0x3F;
     this->headerFormInfo |= (unsigned char)(mode << 6);
 
-    int count = 1;  // src: GUESS (medium)
-    stream->totalWritten += stream->write(stream, &this->headerFormIDIndex, 9, &count, 1);
+    NiStreamSaveBinary(*stream, (const unsigned char*)&this->headerFormIDIndex, 9);
 
     if (pSaveLoadManager[0x120]) {
         unsigned int extra = sub_1406141c0((char*)(uintptr_t)mode);  // src: GUESS (low)
-        count = 1;
-        stream->totalWritten += stream->write(stream, 0, len + 2 * extra, &count, 1);
+        NiStreamSaveBinary(*stream, (const unsigned char*)0, len + 2 * extra);
     } else {
         Opaque_1406395d0_src* src = (Opaque_1406395d0_src*)(this->buffer);  // src: GUESS (medium)
         ScrapBuffer scrap(len);
@@ -169,8 +161,7 @@ void BGSSaveFormBuffer::Save_1406395d0(void* stream__p) {
         if (len) {
             if (compLen)
                 src = (Opaque_1406395d0_src*)(scrap.ptr);
-            count = 1;
-            stream->totalWritten += stream->write(stream, src, writeLen, &count, 1);
+            NiStreamSaveBinary(*stream, (const unsigned char*)src, writeLen);
         }
     }
 }

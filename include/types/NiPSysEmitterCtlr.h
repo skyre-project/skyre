@@ -134,10 +134,10 @@ struct NiPSysEmitterCtlr {
     virtual bhkRigidBody* AsBhkRigidBody();             // slot 015
     virtual bhkLimitedHingeConstraint* AsBhkLimitedHingeConstraint(); // slot 016
     virtual SKD_METHOD NiPSysEmitterCtlr* CreateClone(void* cloning /* src: GUESS (medium) */); // slot 017  sub_140f9a270
-    virtual SKD_METHOD char LoadBinary(NiStream* stream /* src: GUESS (medium) */); // slot 018  sub_140f9a880
-    virtual SKD_METHOD void LinkObject(BSStream* context /* src: GUESS (low) */); // slot 019  sub_140f9a4a0
-    virtual bool RegisterStreamables(NiStream* stream); // slot 01A
-    virtual void SaveBinary(NiStream* stream);          // slot 01B
+    virtual SKD_METHOD void LoadBinary(NiStream* stream /* src: GUESS (medium) */); // slot 018  sub_140f9a4a0
+    virtual SKD_METHOD void LinkObject(NiStream* stream);          // slot 019  sub_140f9a4d0
+    virtual SKD_METHOD bool RegisterStreamables(NiStream* stream); // slot 01A  sub_140f9a880
+    virtual SKD_METHOD void SaveBinary(NiStream* stream);          // slot 01B  sub_140f9a8d0
     virtual bool IsEqual(NiObject* object);             // slot 01C
     virtual SKD_METHOD long long ProcessClone(NiCloningProcess* cloning /* src: GUESS (high) */); // slot 01D  sub_140f9ba30
     virtual void PostLinkObject(NiStream* stream);      // slot 01E
@@ -205,12 +205,10 @@ struct NiPSysEmitterCtlr {
     uint32_t emitTimeCount;                   // 8C  std::uint32_t  // src: GUESS (confidence: high) (zeroed before emission and incremented for each time appended)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD __int64 ForwardToHandler(NiStream* handler /* src: GUESS (low) */); // sub_140f9a8d0
     SKD_METHOD char IsEqual(NiPSysEmitterCtlr* other /* src: GUESS (low) */);       // sub_140f9a910
     SKD_METHOD NiPSysEmitterCtlr* Construct_140f9aa50(const char* str /* src: GUESS (medium) */); // sub_140f9aa50
     SKD_METHOD NiPSysEmitterCtlr* Construct_140f9ba70(); // sub_140f9ba70
     SKD_METHOD NiPSysEmitterCtlr* DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */);       // sub_140f9c0a0
-    SKD_METHOD void LinkObject(NiStream* stream);           // sub_140f9a4d0
     SKD_METHOD int CopyMembers(NiPSysEmitterCtlr* ctlr /* src: GUESS (medium) */, NiCloningProcess* context /* src: FO4_PDB */ /* src: GUESS (low) */); // sub_140f9a3f0
     SKD_METHOD void EmitParticles(float time /* src: GUESS (medium) */, float intervalEnd /* src: GUESS (low) */, float intervalStart /* src: GUESS (low) */, float windowStart /* src: GUESS (low) */, float windowEnd /* src: GUESS (low) */, float rateScale /* src: GUESS (low) */);            // sub_140f9bcf0
     static __declspec(noinline) NiPSysEmitterCtlr* CreateObject(); // sub_140f9a970

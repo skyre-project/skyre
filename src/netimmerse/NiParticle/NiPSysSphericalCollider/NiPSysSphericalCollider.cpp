@@ -22,6 +22,7 @@
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "global_names.h"  // global names
 #include "array_element.h"
+#include "ni_clone_map.h"
 
 namespace {
 // Struct_NiPSysData_particleInfo_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
@@ -61,30 +62,6 @@ struct Opaque_140fba2d0_value;
 // Opaque_140fb5ff0_result: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140fb5ff0_result;
 
-// Opaque_140fbad70_buckets: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140fbad70_buckets;
-
-// Opaque_140fbad70_buckets2: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140fbad70_buckets2;
-
-namespace {
-// Struct_140fbad70_slotObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140fbad70_slotObj {
-    unsigned char _pad_0[0x40];
-    unsigned long long unk40;  // 40
-};
-static_assert(sizeof(Struct_140fbad70_slotObj) == 0x48, "Struct_140fbad70_slotObj layout");
-}
-
-namespace {
-// Struct_140fbad70_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140fbad70_node {
-    unsigned long long key;           // 00  src: GUESS (medium)
-    unsigned long long clone;           // 08  src: GUESS (medium)
-    Struct_140fbad70_node* next;       // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140fbad70_node) == 0x18, "Struct_140fbad70_node layout");
-}
 extern "C" float DAT_141b5be28;
 extern "C" NiPSysSphericalCollider* NiPSysSphericalCollider_ctor(void* self, float a2, int a3, int a4, long long a5, long long a6, float radius);  // 140fba4c0
 namespace {
@@ -122,7 +99,6 @@ struct Xf {
     float m[13];
 };
 }
-extern "C" void BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" char DAT_1417fffb8[];
 extern "C" long DAT_14331c620;
@@ -418,52 +394,14 @@ tail:
 
 // sub_140fbad70  name: NiPSysSphericalCollider::ProcessClone  // src: FO4_PDB (NiPSysSphericalCollider::ProcessClone, vttail_end sim 0.74)
 // sub_140fbad70: hash-chain lookup of a1 and a1->next-link in table a2, stores result into found-node+0x40
-unsigned long long NiPSysSphericalCollider::ProcessClone(char* kCloning /* name src: FO4_PDB */) {
-    clib::BSTScatterTable* table = (clib::BSTScatterTable*)kCloning;
+void NiPSysSphericalCollider::ProcessClone(long long kCloning /* name src: FO4_PDB */) {
     SKD_FN(140fbad70);
-    unsigned hash;  // src: GUESS (medium) (hash of this, used as bucket index)
-    NiPSysSphericalCollider* slotObj = 0;  // src: GUESS (low) (value found for this in table)
-    unsigned long long resolved;  // src: GUESS (medium) (value stored into slotObj+0x40)
-    this->NiPSysCollider::ProcessClone((char*)table);
-    slotObj = 0;
-    BSCRC32_CRC_8Bytes(&hash, (unsigned long long)this);
-    Opaque_140fbad70_buckets* buckets = (Opaque_140fbad70_buckets*)table->entries;  // src: GUESS (medium) (bucket array at +0x28)
-    if (buckets) {
-        unsigned bucketMask = table->capacity - 1;  // src: GUESS (medium) (bucket count - 1)
-        Struct_140fbad70_node* node = &((Struct_140fbad70_node*)buckets)[hash & bucketMask];  // src: GUESS (medium) (hash chain node)
-        if (node->next) {
-            while (node->key != (unsigned long long)this) {
-                node = node->next;
-                if ((unsigned long long*)node == (unsigned long long*)table->sentinel)
-                    goto LABEL_7;
-            }
-            slotObj = (NiPSysSphericalCollider*)node->clone;
-        }
-    }
-LABEL_7:
-    unsigned long long key2 = (unsigned long long)this->colliderObj;  // src: GUESS (medium) (second key from unk40)
-    if (key2) {
-        BSCRC32_CRC_8Bytes(&hash, key2);
-        Opaque_140fbad70_buckets2* buckets2 = (Opaque_140fbad70_buckets2*)table->entries;  // src: GUESS (medium) (same bucket array)
-        Struct_140fbad70_node* node2 = 0;  // src: GUESS (medium) (hash chain node for key2)
-        if (buckets2) {
-            unsigned bucketMask = table->capacity - 1;  // src: GUESS (medium) (bucket count - 1)
-            node2 = &((Struct_140fbad70_node*)buckets2)[hash & bucketMask];
-        }
-        if (node2 && node2->next) {
-            while (node2->key != key2) {
-                node2 = node2->next;
-                if ((unsigned long long*)node2 == (unsigned long long*)table->sentinel)
-                    goto LABEL_12;
-            }
-            resolved = node2->clone;
-        } else {
-        LABEL_12:
-            resolved = (unsigned long long)this->colliderObj;
-        }
-        *(unsigned long long*)&slotObj->colliderObj = resolved;
-    }
-    return resolved;  // src: GUESS (low)
+    const NiCloningProcess& cloning = *(const NiCloningProcess*)kCloning;
+    this->NiPSysCollider::ProcessClone((char*)kCloning);
+    NiPSysSphericalCollider* clone = nullptr;
+    NiCloneMapGetAt(cloning, this, clone);
+    if (this->colliderObj)
+        clone->colliderObj = NiCloneMapGet(cloning, this->colliderObj);
 }
 
 // sub_140fbaf10  name: NiPSysSphericalCollider::~NiPSysSphericalCollider  // src: FNV_XBOX_PDB (vtable slot 0x0 of NiPSysSphericalCollider, by order between named slots)

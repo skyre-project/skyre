@@ -62,13 +62,6 @@ extern "C" void NiStream_ReadLinkID(char* self) noexcept;  // 140ee50f0
 extern "C" long long NiBSBoneLODController_ResizeBoneArray(char* self, unsigned int count);  // 140fed580
 namespace {
 
-struct StreamReader {
-    char pad0[8];
-    unsigned int pos;
-    unsigned int padC;
-    unsigned int(__fastcall* read)(StreamReader* self, void* dst, unsigned int bytes, unsigned int* compSizes, unsigned int numComponents);
-};
-
 struct InnerArray {
     char** data;
     unsigned int capacity;
@@ -220,18 +213,10 @@ void NiBSBoneLODController::LoadBinary(NiStream* stream /* src: GUESS (medium) *
     SKD_FN(140feb450);
     this->NiTimeController::LoadBinary(stream);
 
-    StreamReader* reader = (StreamReader*)stream->iStr;  // src: GUESS (medium)
-    unsigned int compSize = 4;  // src: GUESS (medium)
-    reader->pos += reader->read(reader, &this->LOD, 4, &compSize, 1);
-
-    reader = (StreamReader*)stream->iStr;
-    compSize = 4;
-    reader->pos += reader->read(reader, &this->numLODs, 4, &compSize, 1);
-
+    NiStreamLoadBinary(*stream, this->LOD);
+    NiStreamLoadBinary(*stream, this->numLODs);
     unsigned int outerCount = 0;  // src: GUESS (medium)
-    reader = (StreamReader*)stream->iStr;
-    compSize = 4;
-    reader->pos += reader->read(reader, &outerCount, 4, &compSize, 1);
+    NiStreamLoadBinary(*stream, outerCount);
 
     for (unsigned int i = 0; i < outerCount; ++i) {
         InnerArray* arr = new InnerArray();  // src: GUESS (medium)
@@ -262,9 +247,7 @@ void NiBSBoneLODController::LoadBinary(NiStream* stream /* src: GUESS (medium) *
         slots[i] = arr;
 
         unsigned int innerCount = 0;  // src: GUESS (medium)
-        StreamReader* innerReader = (StreamReader*)stream->iStr;  // src: GUESS (medium)
-        unsigned int innerComp = 4;  // src: GUESS (medium)
-        innerReader->pos += innerReader->read(innerReader, &innerCount, 4, &innerComp, 1);
+        NiStreamLoadBinary(*stream, innerCount);
 
         for (unsigned int j = 0; j < innerCount; ++j) {
             arr->PushBack((char*)this);
