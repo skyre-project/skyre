@@ -20,7 +20,9 @@ struct BSScript__UnlinkedTypes__Object {
     unsigned char loadDebugInformation;       // 20  std::byte
     unsigned char _pad_21[0x7];
     uint64_t modificationTime;                // 28  std::uint64_t
-    unsigned char functionDebugInfoList[0x18];         // 30  RE::BSScrapArray<FunctionDebugInfo*>
+    unsigned char functionDebugInfoList[0x8]; // 30
+    void* functionDebugInfo;                  // 38  src: GUESS (confidence: low) (the name its methods used for it)
+    unsigned char _pad_40[0x8];
     uint32_t functionDebugInfoCount;          // 48  std::uint32_t  // src: GUESS (confidence: high) (loop bound over functionDebugInfoList)
     unsigned char _pad_4C[0x4];
     clib::BSTScatterTable userFlagMap;        // 50  BSTHashMap<BSFixedString, std::byte>

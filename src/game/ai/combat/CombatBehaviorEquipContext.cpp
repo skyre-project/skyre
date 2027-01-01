@@ -219,20 +219,18 @@ void CombatBehaviorEquipContext::SaveGame(BGSSaveGameBuffer* buffer /* src: GUES
 // sub_14088cf60  name: CombatBehaviorEquipContext::LoadGame  // src: LE_MAP (?LoadGame@CombatBehaviorEquipContext@@QAEXPAVBGSLoadFormBuffer@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 void CombatBehaviorEquipContext::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */) {
     SKD_FN(14088cf60);
-    Struct_140399070* self /* src: GUESS (medium) */ = (Struct_140399070*)this;
-    Struct_140399070* obj = self;  // src: GUESS (medium)
     CombatProjectileAimController* newTarget = ReadTaggedObject_55090(stream);  // src: GUESS (medium)
-    NiRefObject* oldTarget = (NiRefObject*)obj->unk08;  // src: GUESS (medium)
+    NiRefObject* oldTarget = (NiRefObject*)this->item;  // src: GUESS (medium)
     if ((oldTarget) != newTarget) {
         if (newTarget)
             _InterlockedIncrement(&newTarget->_refCount);
-        obj->unk08 = (TESTopic*)newTarget;
+        this->item = (TESTopic*)newTarget;
         // refcount at +8; last reference releases through vtable slot 1
         if (oldTarget && _InterlockedExchangeAdd(&oldTarget->_refCount, -1) == 1)
             oldTarget->DeleteThis();
     }
-    stream->LoadDataEndian(obj, 4);
-    return stream->LoadDataEndian(&obj->unk10, 1);
+    stream->LoadDataEndian(this, 4);
+    return stream->LoadDataEndian(&this->equipped, 1);
 }
 
 // sub_14088ce80  name: CombatBehaviorEquipContext::GetEquipmentType  // src: FO4_PDB (?GetEquipmentType@CombatBehaviorEquipContext@@QEBA?AW4TYPE@CombatInventoryItem@@XZ, best candidate within its source file (tools: small pool), confidence: low: score 6.4, 4.4 above the next one)

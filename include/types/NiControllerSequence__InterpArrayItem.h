@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include "skd.h"
 
+struct NiInterpController;
 struct NiStream;  // classhdr: method type
 struct NiControllerSequence__InterpArrayItem {
     SKD_METHOD void LoadBinary(NiStream* stream /* src: GUESS (medium) */); // sub_140f599e0
@@ -15,8 +16,9 @@ struct NiControllerSequence__InterpArrayItem {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     void* interpolator;                       // 00  src: GUESS (medium)
-    void* unk08;                              // 08
+    NiInterpController* interpCtlr;           // 08  src: FO4_PDB (confidence: medium) NiControllerSequence::InterpArrayItem::m_spInterpCtlr (old: unk08)
     unsigned char _pad_10[0x9];
-    unsigned char priority[0x7];              // 19  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    uint8_t priority;                         // 19  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char _pad_1A[0x6];
 };
 static_assert(offsetof(NiControllerSequence__InterpArrayItem, priority) == 0x19, "NiControllerSequence__InterpArrayItem layout");

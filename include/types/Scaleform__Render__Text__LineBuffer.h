@@ -17,7 +17,13 @@ struct Scaleform__Render__Text__LineBuffer {
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     void* linesData;                         // 00  // src: FO4_PDB (confidence: high) LineBuffer::Lines.Data.Data (line pointer array indexed in Scale and FindLineAtYOffset)
     int64_t linesSize;                       // 08  // src: FO4_PDB (confidence: high) LineBuffer::Lines.Data.Size (line count bounding the loop in Scale)
-    unsigned char _pad_10[0x78];
+    unsigned char _pad_10[0x18];
+    uint32_t unk28;                           // 28  src: SHAPE (as its methods read it)
+    unsigned char _pad_2C[0x4];
+    float unk30;                              // 30  src: SHAPE (as its methods read it)
+    unsigned char _pad_34[0x4];
+    float unk38;                              // 38  src: SHAPE (as its methods read it)
+    unsigned char _pad_3C[0x4C];
     uint8_t geomFlags;                       // 88  // src: FO4_PDB (confidence: high) LineBuffer::Geom.Flags (bit 1 set at the end of Scale in both games)
 };
 static_assert(offsetof(Scaleform__Render__Text__LineBuffer, geomFlags) == 0x88, "Scaleform__Render__Text__LineBuffer layout");

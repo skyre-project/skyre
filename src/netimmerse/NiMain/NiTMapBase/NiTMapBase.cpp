@@ -293,18 +293,17 @@ struct MapBufferRelease14052ee50 {
 // body: MUDCRAB (leaves/HashMapDeletingDtor.cpp)
 NiTMapBase* NiTMapBase::DeletingDtor_UInt64_Actor(unsigned int flags /* src: GUESS (low) */) noexcept {
     SKD_FN(14052ee50);
-    Struct_14052ee50_self* self = (Struct_14052ee50_self*)this;  // src: GUESS (medium) object the dtor works on
     // install this class's vtable (DAT_1418e5ea0) before releasing members
-    self->vtbl = NiTMapBase_6_WadingWaterData_Ptr_vftable;
+    *(void**)this = NiTMapBase_6_WadingWaterData_Ptr_vftable;
     {
         // the map is cleared first; the buffer at +0x10 is released when this scope ends
-        MapBufferRelease14052ee50 buffer{(char*)self};
-        NiTPointerMap_RemoveAll_2f8d0(self);
+        MapBufferRelease14052ee50 buffer{(char*)this};
+        NiTPointerMap_RemoveAll_2f8d0(this);
     }
     // bit 0 of flags requests freeing the object after the members are released
     if ((flags & 1) != 0)
-        operator_delete_sized(self, 0x20);
-    return (NiTMapBase*)self;
+        operator_delete_sized(this, 0x20);
+    return this;
 }
 
 // sub_140768730  name: NiTMapBase::~NiTMapBase  // src: GUESS (confidence: medium) (stores vtable at self, calls base teardown, then releases member at +0x10)
@@ -364,13 +363,12 @@ struct Guard_140ee9150 {
 // body: MUDCRAB (leaves/HashMapDeletingDtor.cpp)
 NiTMapBase* NiTMapBase::DeletingDtor_UInt64_Char_UShort(unsigned int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(140ee9150);
-    Struct_140ee9150_self* self /* src: GUESS (high) */ = (Struct_140ee9150_self*)this;
     {
-        Guard_140ee9150 teardown(self);
+        Guard_140ee9150 teardown((Struct_140ee9150_self*)this);
     }
     if (flags & 1)  // bit 0 requests freeing the object itself
-        operator_delete_sized(self, 0x20);
-    return (NiTMapBase*)self;  // src: GUESS (low)
+        operator_delete_sized(this, 0x20);
+    return this;  // src: GUESS (low)
 }
 
 namespace {
@@ -530,14 +528,13 @@ struct NiTMapBaseScope140feced0 {
 // body: MUDCRAB (leaves/HashMapDeletingDtor.cpp)
 NiTMapBase* NiTMapBase::DeletingDtor_UInt64_UInt(unsigned int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(140feced0);
-    Struct_140feced0_self* self /* src: GUESS (medium) */ = (Struct_140feced0_self*)this;
     {
-        NiTMapBaseScope140feced0 scope(self);
-        NiTMapBase_RemoveAll_ed360((char*)self);  // src: GUESS (low)
+        NiTMapBaseScope140feced0 scope((Struct_140feced0_self*)this);
+        NiTMapBase_RemoveAll_ed360((char*)this);  // src: GUESS (low)
     }
     if (flags & 1)
-        operator_delete_sized(self, 0x20);
-    return (NiTMapBase*)self;  // src: GUESS (low)
+        operator_delete_sized(this, 0x20);
+    return this;  // src: GUESS (low)
 }
 
 namespace {

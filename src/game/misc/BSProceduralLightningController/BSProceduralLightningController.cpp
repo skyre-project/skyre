@@ -353,15 +353,6 @@ struct NiObject;
 // Opaque_140ffc740_ctx: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140ffc740_ctx;
 extern "C" long long NiTimeController_CopyMembers(void* a, void* b, void* c);  // 140ef7cf0
-namespace {
-// Struct_140ffdb70_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140ffdb70_self {
-    unsigned char _pad_0[0x152];
-    unsigned short unk152;              // 152
-    unsigned short unk154;              // 154
-};
-static_assert(sizeof(Struct_140ffdb70_self) == 0x156, "Struct_140ffdb70_self layout");
-}
 
 // sub_140ffc5e0  name: BSProceduralLightningController::CreateClone  // src: COMMONLIB (vtable slot 0x17: NiObject* CreateClone(NiCloningProcess& a_cloning) override)
 // sub_140ffc5e0: TLS-tagged alloc (MM 0x190 block) + ctor, per-slot vcall fill loop, copy of trailing fields from a1 to new object.
@@ -392,7 +383,7 @@ NiObject* BSProceduralLightningController::CreateClone(void* cloning__p /* src: 
     } while (slot < 9);
     // copy trailing fields from source to new object
     *(unsigned int*)&clone->unkA0[22] = *(unsigned int*)&this->unkA0[22];
-    ((Struct_140ffc5e0_clone*)clone)->unk154 = ((Struct_140ffc5e0_clone*)this)->unk154;
+    ((Struct_140ffc5e0_clone*)clone)->unk154 = this->unk154;
     _mm_storeu_si128((__m128i*)&clone->unkA0[23], _mm_loadu_si128((const __m128i*)&this->unkA0[23]));
     clone->unkA0[25] = this->unkA0[25];
     *(unsigned int*)&clone->unkA0[26] = *(unsigned int*)&this->unkA0[26];
@@ -1099,14 +1090,14 @@ __int64 BSProceduralLightningController::UpdateColorChannels(float time /* src: 
         outValue = 0.0f;
         (*(void (**)(void*, float, int, float*))(*(char**)subObj1 + 0x148))(subObj1, time, 0, &outValue);
         result = (unsigned int)(int)outValue;
-        ((Struct_140ffdb70_self*)this)->unk152 = result;
+        this->unk152 = result;
     }
     char* subObj2 = (char*)this->unkA0[17];  // src: GUESS (low)
     if (subObj2) {
         outValue = 0.0f;
         (*(void (**)(void*, float, int, float*))(*(char**)subObj2 + 0x148))(subObj2, time, 0, &outValue);
         result = (unsigned int)(int)outValue;
-        ((Struct_140ffdb70_self*)this)->unk154 = result;
+        this->unk154 = result;
     }
     return result;
 }

@@ -20,23 +20,6 @@ struct Struct_Holder_cap_el {
 }
 
 namespace {
-// Struct_1414de350_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1414de350_this {
-    unsigned char _pad_0[0x30];
-    long long loadedParentsBuffer;                    // 30  src: GUESS (medium)
-    int loadedParentsCapacity;                          // 38  src: GUESS (medium)
-    unsigned char _pad_3C[0x14];
-    long long typecheckBuffer;                    // 50  src: GUESS (medium)
-    int typecheckCapacity;                          // 58  src: GUESS (medium)
-    unsigned char _pad_5C[0x14];
-    long long processQueueBuffer;                    // 70  src: GUESS (medium)
-    int processQueueCapacity;                          // 78  src: GUESS (medium)
-    unsigned char _pad_7C[0x4];
-};
-static_assert(sizeof(Struct_1414de350_this) == 0x80, "Struct_1414de350_this layout");
-}
-
-namespace {
 // Struct_1414dece0_classMap: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414dece0_classMap {
     unsigned char _pad_0[0x8];
@@ -53,17 +36,6 @@ struct Struct_1414dece0_v17 {
     unsigned long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414dece0_v17) == 0x18, "Struct_1414dece0_v17 layout");
-}
-
-namespace {
-// Struct_1414dece0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1414dece0_this {
-    unsigned char _pad_0[0x50];
-    unsigned long long typecheckBuffer;           // 50  src: GUESS (medium)
-    unsigned int typecheckCapacity;                 // 58  src: GUESS (medium)
-    unsigned char _pad_5C[0x4];
-};
-static_assert(sizeof(Struct_1414dece0_this) == 0x60, "Struct_1414dece0_this layout");
 }
 
 namespace {
@@ -221,17 +193,17 @@ BSScript__LinkerProcessor* BSScript__LinkerProcessor::LinkerProcessor(SkyrimScri
     this->loader = nullptr;
     this->allowRelinking = false;
     *(long long*)&this->loadedParents = 0;
-    ((Struct_1414de350_this*)this)->loadedParentsBuffer = 0;
-    ((Struct_1414de350_this*)this)->loadedParentsCapacity = 0;
-    BSTArrayBase_ctor(&this->loadedParentsSize);  // src: GUESS (low)
+    this->loadedParents.data = 0;
+    this->loadedParents.capacity = 0;
+    BSTArrayBase_ctor(&this->loadedParents.size);  // src: GUESS (low)
     *(long long*)&this->objectsToTypecheck = 0;
-    ((Struct_1414de350_this*)this)->typecheckBuffer = 0;
-    ((Struct_1414de350_this*)this)->typecheckCapacity = 0;
-    BSTArrayBase_ctor(&this->objectsToTypechecksSize);  // src: GUESS (low)
+    this->objectsToTypecheck.data = 0;
+    this->objectsToTypecheck.capacity = 0;
+    BSTArrayBase_ctor(&this->objectsToTypecheck.size);  // src: GUESS (low)
     *(long long*)&this->processQueue = 0;
-    ((Struct_1414de350_this*)this)->processQueueBuffer = 0;
-    ((Struct_1414de350_this*)this)->processQueueCapacity = 0;
-    BSTArrayBase_ctor(&this->processQueuesSize);  // src: GUESS (low)
+    this->processQueue.data = 0;
+    this->processQueue.capacity = 0;
+    BSTArrayBase_ctor(&this->processQueue.size);  // src: GUESS (low)
     this->classMap = context;
     return this;  // src: GUESS (low)
 }
@@ -448,10 +420,10 @@ void BSScript__LinkerProcessor::LinkType(unsigned long long* asName /* name src:
                 IAllocatorFunctor allocatorFunctor;
                 allocatorFunctor.vtbl = vtbl_1417efb40;
                 allocatorFunctor.alloc = &this->objectsToTypecheck;
-                unsigned int typecheckIndex = BSTArrayBase_AddUninitialized(&this->objectsToTypechecksSize, &allocatorFunctor, ((Struct_1414dece0_this*)this)->typecheckCapacity, 8);
+                unsigned int typecheckIndex = BSTArrayBase_AddUninitialized(&this->objectsToTypecheck.size, &allocatorFunctor, this->objectsToTypecheck.capacity, 8);
                 allocatorFunctor.vtbl = vtbl_1417e1408;
                 if (typecheckIndex != 0xFFFFFFFF) {
-                    BSFixedString_ctor_b1040(&((void**)(((Struct_1414dece0_this*)this)->typecheckBuffer))[typecheckIndex], &ctx.v81);
+                    BSFixedString_ctor_b1040(&((void**)this->objectsToTypecheck.data)[typecheckIndex], &ctx.v81);
                 }
             }
         } else {

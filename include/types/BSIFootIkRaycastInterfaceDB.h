@@ -27,7 +27,7 @@ struct BSIFootIkRaycastInterfaceDB {
     // flat union member was: const BSIFootIkRaycastInterfaceDB_vtbl* vtbl; // classhdr: vtable access
 
     uint8_t unk08[16];                        // 08  std::uint8_t [0x10]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
-    unsigned char _pad_18[0x4];
+    unsigned char tableBody[0x4];             // 18  src: GUESS (confidence: low) (the name its methods used for it)
     uint32_t tableCapacity;                   // 1C  std::uint32_t  // src: GUESS (confidence: high) (hash is masked with this value minus 1 to pick a table entry)
     uint32_t unk20;                           // 20  std::uint32_t
     uint32_t unk24;                           // 24  std::uint32_t

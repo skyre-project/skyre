@@ -45,20 +45,22 @@ struct ModelLoader {
     uint32_t queuedReferencesSize;           // 14  // src: FO4_PDB (confidence: medium) ModelLoader::QueuedReferences.uiSize (size minus free count of the reference map in DisplayDebugLoadingText)
     int32_t unk18;                           // 18
     uint32_t unk1C;                          // 1C
-    unsigned char _pad_20[0x10];
+    void* unk20;                              // 20  src: SHAPE (as its methods read it)
+    unsigned char _pad_28[0x8];
     void* queuedReferencesEntries;           // 30  // src: GUESS (confidence: medium) (entry storage of the queued reference table)
     unsigned char delayedQueue[0x8];         // 38  // src: FO4_PDB (confidence: high) (ModelLoader::DelayedQueue: table of references whose loading starts later)
     uint8_t delayedQueueTable[0x4];          // 40  // src: GUESS (confidence: medium) (start of the hash table of delayed references)
     uint32_t delayedQueueCapacity;           // 44  // src: GUESS (confidence: medium) (number of buckets walked in the delayed table)
-    int32_t unk48;                           // 48
+    uint32_t processedCount;                  // 48  src: GUESS (confidence: low) (the name its methods used for it)
     uint32_t unk4C;                          // 4C
-    unsigned char _pad_50[0x10];
+    void* unk50;                              // 50  src: SHAPE (as its methods read it)
+    unsigned char _pad_58[0x8];
     void* delayedQueueEntries;               // 60  // src: GUESS (confidence: medium) (entry storage of the delayed table)
     unsigned char unk68[0x8];                // 68
     uint8_t unk70[0x4];                      // 70
-    uint32_t unk74;                          // 74
-    int32_t unk78;                           // 78
-    unsigned char _pad_7C[0x4];
+    uint32_t totalCount;                      // 74  src: GUESS (confidence: low) (the name its methods used for it)
+    uint32_t usedCount;                       // 78  src: GUESS (confidence: low) (the name its methods used for it)
+    uint32_t unk7C;                           // 7C  src: SHAPE (as its methods read it)
     void* collectionSentinel;                // 80  // src: GUESS (confidence: medium) (end marker of the chains in the collection table)
     unsigned char _pad_88[0x8];
     void* collectionEntries;                 // 90  // src: GUESS (confidence: medium) (entry storage of the table searched by model key)

@@ -20,7 +20,8 @@ struct BSJobs__JobListLocal {
     void* signalJobCountsBuffer;             // 18  // src: FO4_PDB (confidence: high) JobListLocal::SignalJobCountA.pBuffer (receives the job count since the last signal; second array built in the constructor)
     uint32_t signalJobCountsAllocSize;       // 20  // src: FO4_PDB (confidence: high) JobListLocal::SignalJobCountA.iAllocSize (capacity passed when the per signal job count is added)
     unsigned char _pad_24[0x4];
-    unsigned char signalJobCountsSize[0x8];  // 28  // src: FO4_PDB (confidence: high) JobListLocal::SignalJobCountA.iSize (size part of the second array, constructed and reserved in the same order)
+    uint32_t signalJobCountsSize;             // 28  // src: FO4_PDB (confidence: high) JobListLocal::SignalJobCountA.iSize (size part of the second array, constructed and reserved in the same order)
+    unsigned char _pad_2C[0x4];
     unsigned char signalJobCountAStaticBuffer[0x10]; // 30  // src: FO4_PDB (confidence: high) JobListLocal::SignalJobCountAStatic.pBuffer (third array in both constructors, built without reserve)
     unsigned char signalJobCountAStaticSize[0x8]; // 40  // src: FO4_PDB (confidence: high) JobListLocal::SignalJobCountAStatic.iSize (size part of the third array in the constructor)
     unsigned int* stalledJobCountsBuffer;    // 48  // src: FO4_PDB (confidence: high) JobListLocal::StalledJobCountA.pBuffer (gets a zero dword per synchronize entry, fourth array in both constructors)
@@ -29,7 +30,7 @@ struct BSJobs__JobListLocal {
     unsigned char stalledJobCountsSize[0x8]; // 58  // src: FO4_PDB (confidence: high) JobListLocal::StalledJobCountA.iSize (size part of the fourth array, reserved with sync count plus one)
     unsigned char name[0x8];                 // 60  // src: GUESS (confidence: medium) (string constructed from the constructor's name argument)
     uint64_t threadSignOffEvent;             // 68  // src: FO4_PDB (confidence: medium) (BSJobs::JobListLocal::ThreadSignOffEvent)
-    uint64_t unk70;                          // 70
+    uint64_t activeCounts;                    // 70  src: GUESS (confidence: low) (the name its methods used for it)
     uint64_t unk78;                          // 78
     uint64_t unk80;                          // 80
     uint64_t unk88;                          // 88

@@ -41,7 +41,10 @@ struct TESDataHandler {
     TESRegionList* regionList;                // D00
     clib::NiTArray<TESObjectCELL*> interiorCells; // D08  NiTPrimitiveArray<TESObjectCELL*>
     clib::NiTArray<BGSAddonNode*> addonNodes; // D20  NiTPrimitiveArray<BGSAddonNode*>
-    unsigned char badForms[0x18];                      // D38  NiTList<TESForm*>
+    void* badForms;                           // D38  NiTList<TESForm*>
+    void* pendingNodesTail;                   // D40  src: GUESS (confidence: low) (the name its methods used for it)
+    uint32_t pendingNodeCount;                // D48  src: GUESS (confidence: low) (the name its methods used for it)
+    unsigned char _pad_D4C[0x4];
     uint32_t nextID;                          // D50  FormID
     uint32_t padD54;                          // D54  std::uint32_t
     TESFile* activeFile;                      // D58

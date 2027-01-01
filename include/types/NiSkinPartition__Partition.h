@@ -29,7 +29,10 @@ struct NiSkinPartition__Partition {
     unsigned long long triangles;             // 28  // src: GUESS (confidence: low) (the name its methods used for it)
     unsigned long long stripLengths;          // 30  // src: GUESS (confidence: low) (the name its methods used for it)
     unsigned int counts;                      // 38  src: GUESS (medium)
-    unsigned char unk3C[0x8];                 // 3C
+    uint16_t boneCount;                       // 3C  src: GUESS (confidence: low) (the name its methods used for it)
+    uint16_t stripCount;                      // 3E  src: GUESS (confidence: low) (the name its methods used for it)
+    uint16_t bonesPerVertex;                  // 40  src: GUESS (confidence: low) (the name its methods used for it)
+    unsigned char _pad_42[0x2];
     unsigned char _pad_44[0x4];
     unsigned long long rendererBuffer;        // 48  src: GUESS (medium)
 };

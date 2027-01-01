@@ -606,7 +606,6 @@ char ExteriorCellLoader::CellIsQueued_1402a19f0(void* entry__p) {
 // Looks up/inserts a CellLoaderTask for cell a2 into a1's table (task-queue insert), else tail-dispatches.
 void ExteriorCellLoader::QueueCellLoad_1402a1b90(TESForm* cell /* src: GUESS (medium) */, bool replace /* src: GUESS (low) */) {
     SKD_FN(1402a1b90);
-    Struct_1402a1b90* queue /* src: GUESS (medium) */ = (Struct_1402a1b90*)this;
     if (!cell)
         return;
     char lookupResult;  // src: GUESS (medium)
@@ -618,20 +617,20 @@ void ExteriorCellLoader::QueueCellLoad_1402a1b90(TESForm* cell /* src: GUESS (me
         ((void (*)(void* a, void* b, bool c))TES_AddToExteriorBuffer_ab460)(g_tes, cell, replace);
         return;
     }
-    BSReadWriteLock_LockForWrite(queue);
+    BSReadWriteLock_LockForWrite(this);
     unsigned cellKey = cell->formID;  // src: GUESS (medium)
     unsigned hash;  // src: GUESS (low)
     ((void (*)(void* out, unsigned long long key))BSCRC32_CRC_4Bytes)(&hash, cellKey);
-    char* buckets = (char*)queue->entries;  // src: GUESS (medium)
+    char* buckets = (char*)this->queuedCellMap.entries;  // src: GUESS (medium)
     Struct_1402a1b90_node* node = 0;  // src: GUESS (medium)
     bool found = false;
     if (buckets) {
-        unsigned long long bucketIdx = (unsigned long long)(queue->capacity - 1) & (unsigned long long)hash;  // src: GUESS (medium)
+        unsigned long long bucketIdx = (unsigned long long)(this->queuedCellMap.capacity - 1) & (unsigned long long)hash;  // src: GUESS (medium)
         node = (Struct_1402a1b90_node*)(buckets + bucketIdx * 0x18);
         if (node->next) {
             while (node->key != cellKey) {
                 node = node->next;
-                if (node == queue->unk20)
+                if (node == this->queuedCellMap.sentinel)
                     goto LABEL_11;
             }
             found = true;
@@ -652,7 +651,7 @@ void ExteriorCellLoader::QueueCellLoad_1402a1b90(TESForm* cell /* src: GUESS (me
             _InterlockedIncrement(&g_QueuedReference_AttachDistant3D_data);
             ((Struct_1402a1b90_task*)task)->unk12 = 0;
             *(void**)task = CellLoaderTask_vftable;
-            *(char**)&task->loader = (char*)queue;
+            *(char**)&task->loader = (char*)this;
             task->world = 0;
             *(char**)&task->cell = (char*)cell;
             *(void**)&task->x = 0;
@@ -666,7 +665,7 @@ void ExteriorCellLoader::QueueCellLoad_1402a1b90(TESForm* cell /* src: GUESS (me
         if (taskRef)
             _InterlockedIncrement((volatile long*)&taskRef->refCount);
         int cellKeyCopy = cell->formID;  // src: GUESS (low)
-        ((bool (*)(void* a, const void* b, void* c, void* d))BSTScatterTable_Insert_a2a20)(&queue->unk10[0], &cellKeyCopy, &taskHeld, &taskOut);
+        ((bool (*)(void* a, const void* b, void* c, void* d))BSTScatterTable_Insert_a2a20)(&this->queuedCellMap.pad08, &cellKeyCopy, &taskHeld, &taskOut);
         pIOManager->AddTask(taskRef);
         if (taskRef) {
             if (_InterlockedExchangeAdd((volatile long*)&taskRef->refCount, -1) == 1)
@@ -674,7 +673,7 @@ void ExteriorCellLoader::QueueCellLoad_1402a1b90(TESForm* cell /* src: GUESS (me
         }
     }
     }
-    BSReadWriteLock_UnlockForWrite(queue);
+    BSReadWriteLock_UnlockForWrite(this);
 }
 
 // sub_1402a25e0  name: ExteriorCellLoader::UpdateRequestKey  // src: GUESS (confidence: low) (locks owner, packs two 16-bit args into a 32-bit key, calls a map query/insert at owner+8; callers a)

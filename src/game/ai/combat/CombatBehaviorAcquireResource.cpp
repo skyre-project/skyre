@@ -132,17 +132,6 @@ __forceinline char* tls_block() {
 // Opaque_140872420_mem: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140872420_mem;
 // CombatBehaviorThread in sub_140872420: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
-namespace {
-// Struct_140872420_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-// field names: those of CombatBehaviorAcquireResource at the same offsets
-struct Struct_140872420_self {
-    unsigned char _pad_0[0x8];
-    unsigned char priority[0x4];           // 08
-    unsigned int flags;                 // 0C
-    void* childThread;                  // 10  // src: FO4_PDB (confidence: medium) (CombatBehaviorAcquireResource::pChildThread)
-};
-static_assert(sizeof(Struct_140872420_self) == 0x18, "Struct_140872420_self layout");
-}
 extern "C" void** CombatBehaviorThread_ctor(void** self, long long owner, void* ctx);  // 140872ae0
 struct MemoryManager;
 extern "C" void CombatBehaviorThread_SetCurrentNode(void* a, void* b);  // 140873020
@@ -311,22 +300,21 @@ void CombatBehaviorAcquireResource::Abort() {
 // sub_140872420: TLS-cached allocate-and-init of a 0x198-byte object when a1->+0xc sign bit is set, then cleanup of a local ref.
 void CombatBehaviorAcquireResource::LoadGame(BGSLoadGameBuffer* loadBuf /* src: GUESS (medium) */) {
     SKD_FN(140872420);
-    Struct_140872420_self* self /* src: GUESS (medium) */ = (Struct_140872420_self*)this;
     Ref ref;  // src: GUESS (medium)
     ref.v = 0;
     char* result = 0;  // src: GUESS (medium)
     loadBuf->LoadStringA_140637c30(&ref.v);
-    loadBuf->LoadDataEndian(&self->priority, 4);
-    loadBuf->LoadDataEndian(&self->flags, 4);
+    loadBuf->LoadDataEndian(&this->priority, 4);
+    loadBuf->LoadDataEndian(&this->flags, 4);
     CombatBehaviorThread* manager = (CombatBehaviorThread*)*(char**)(((char**)__readgsqword(0x58))[g_tls_index] + 0x6a0);  // src: GUESS (medium)
-    CombatBehaviorController_GetResource(manager->controller, &ref.v, self);
-    if ((unsigned char)(self->flags >> 31)) {
+    CombatBehaviorController_GetResource(manager->controller, &ref.v, this);
+    if ((unsigned char)((unsigned int)this->flags >> 31)) {
         Opaque_140872420_mem* mem = (Opaque_140872420_mem*)MemoryManager::Instance().Allocate(0x198, 0, false);  // src: GUESS (medium)
         if (mem)
             result = (char*)CombatBehaviorThread_ctor((void**)mem, (long long)manager->controller, manager);
-        self->childThread = result;
+        this->childThread = result;
         CombatBehaviorThread_SetCurrentNode(result, manager->currentNode);
-        CombatBehaviorThread::Load(loadBuf, (CombatBehaviorThread*)self->childThread);
+        CombatBehaviorThread::Load(loadBuf, (CombatBehaviorThread*)this->childThread);
     }
 }
 

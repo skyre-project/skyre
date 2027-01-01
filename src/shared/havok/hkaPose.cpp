@@ -418,15 +418,14 @@ void* hkaPose::accessUnsyncedPoseLocalSpace() {
 // sub_140aa01e0: flag-propagation pass over record arrays, then clears flag bits 2..4 (mask 0xFFFFFFE3).
 void hkaPose::enforceSkeletonConstraintsLocalSpace() {
     SKD_FN(140aa01e0);
-    Struct_140a9f1e0* self /* src: GUESS (medium) */ = (Struct_140a9f1e0*)this;
-    long long count = ((Struct_140aa01e0_unk00*)self->skeleton)->boneCount;  // src: GUESS (medium) (record count)
-    hkaPose_syncLocalSpace(self);
+    long long count = ((Struct_140aa01e0_unk00*)this->skeleton)->boneCount;  // src: GUESS (medium) (record count)
+    hkaPose_syncLocalSpace(this);
     long long index = 0;  // src: GUESS (medium) (loop index over records)
     long long entryOff = 0;  // src: GUESS (medium) (stride 0x10 offset)
     long long recOff = 0;  // src: GUESS (medium) (stride 0x30 offset)
     if (count > 0) {
         do {
-            Struct_140aa01e0_rec* rec = (Struct_140aa01e0_rec*)self->skeleton;  // src: GUESS (medium)
+            Struct_140aa01e0_rec* rec = (Struct_140aa01e0_rec*)this->skeleton;  // src: GUESS (medium)
             if (*(char*)((char*)rec->bones + entryOff + 8)) {
                 *(__m128*)((char*)this->localPose + recOff) = *(__m128*)((char*)rec->referencePose + recOff);
                 *(unsigned*)((char*)this->boneFlags + 4 * index) |= 2u;
@@ -446,7 +445,7 @@ void hkaPose::enforceSkeletonConstraintsLocalSpace() {
             recOff += 0x30;
         } while (index < count);
     }
-    long long count2 = self->unk30;  // src: GUESS (medium) (record count)
+    long long count2 = (int32_t)this->boneFlagsSize;  // src: GUESS (medium) (record count)
     long long i = 0;  // src: GUESS (medium) (clear-pass loop index)
     if (count2 > 0) {
         do {

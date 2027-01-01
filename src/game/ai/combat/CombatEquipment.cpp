@@ -263,10 +263,9 @@ void CombatEquipment::RemoveItems(int flagMask /* src: GUESS (medium) */) {
 // body: MUDCRAB (unmapped/support/FlaggedList_823510.cpp)
 CombatInventoryItem* CombatEquipment::GetItem(unsigned mask /* src: GUESS (high) */) {
     SKD_FN(140823510);
-    Struct_140823510_list* list /* src: GUESS (high) */ = (Struct_140823510_list*)this;
-    if (!(list->slotMask & mask))
+    if (!(this->slotMask & mask))
         return nullptr;
-    for (ItemPlace_823510 place = list->begin(); place != list->end(); ++place) {
+    for (ItemPlace_823510 place = ((const Struct_140823510_list*)this)->begin(); place != ((const Struct_140823510_list*)this)->end(); ++place) {
         CombatInventoryItem* item = *place;
         if (item->itemSlot.unk08 & mask)
             return item;

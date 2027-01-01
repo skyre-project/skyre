@@ -21,6 +21,7 @@ struct SeenData_vtbl {
 static_assert(sizeof(SeenData_vtbl) == 0x18, "SeenData vtable");
 
 struct SeenData {
+    unsigned char seenBits[0x20];             // 08  // src: FO4_PDB (confidence: high) IntSeenData::pSeenBits (32 byte block saved and loaded after the section coordinates in both games)
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~SeenData();                         // slot 000
     virtual void SaveGame(void* a2);                    // slot 001  signature: slot_sigs.csv (VCR2 GUESS: 1 raw call site(s) agree (arity, argument kinds); 2 retail implementation(s) read no more)
@@ -37,4 +38,4 @@ struct SeenData {
     static SKD_METHOD void GetPosForCoord(const float* pos /* src: GUESS (high) */, bool centered /* src: GUESS (high) */, int* outX /* src: GUESS (high) */, int* outY /* src: GUESS (high) */); // sub_140666720
 };
 
-static_assert(sizeof(SeenData) == 0x8, "SeenData layout");
+static_assert(sizeof(SeenData) == 0x28, "SeenData layout");  // size: what the code frees

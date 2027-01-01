@@ -165,8 +165,6 @@ __forceinline void FindPlace(NodeData* data, Actor* attacker, Actor* target) {
     }
 }
 
-struct Struct_140884a10_dodgeOut;
-
 }
 namespace {
 // Struct_1408850a0_unk158: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -319,8 +317,7 @@ extern "C" char DAT_14195b0a8[];
 // locals: src: GUESS (confidence: high) (named from their use)
 void CombatBehaviorCircle::Enter() {
     SKD_FN(140884a10);
-    Struct_140884a10_dodgeOut* nodeData /* src: GUESS (medium) */ = (Struct_140884a10_dodgeOut*)this;
-    NodeData* const data = (NodeData*)nodeData;
+    NodeData* const data = (NodeData*)this;
     const combat::Attacker attacker;
     const combat::Target target;
     FindPlace(data, (Actor*)attacker.actor, (Actor*)target.actor);
@@ -332,10 +329,10 @@ void CombatBehaviorCircle::Enter() {
 // Reconstructs sub_1408850a0 (0x1408850a0): updates pathing/movement state and checks target/goal distances.
 void CombatBehaviorCircle::Update() {
     SKD_FN(1408850a0);
-    CombatPath* refr = (CombatPath*)((Struct_1408850a0_ctx*)this)->path;  // src: GUESS (low)
+    CombatPath* refr = (CombatPath*)this->path;  // src: GUESS (low)
     refr->Update();
 
-    int moveState = ((Struct_1408850a0_ctx*)this)->path->unk14;  // src: GUESS (medium)
+    int moveState = ((Struct_1408850a0_ctx_unk00*)this->path)->unk14;  // src: GUESS (medium)
     if (moveState == 5) {
         char* tlsObj = tls_currentThread;  // src: GUESS (medium)
         ((void (*)(char* a, char* b))CombatBehaviorThread_SetStatus)(tlsObj, (char*)1);
@@ -349,8 +346,8 @@ void CombatBehaviorCircle::Update() {
         return;
     }
 
-    float elapsed = AITimer_fTimer - ((Struct_1408850a0_ctx*)this)->lastCheckTime;  // src: GUESS (medium)
-    if (elapsed > ((Struct_1408850a0_ctx*)this)->checkInterval) {
+    float elapsed = AITimer_fTimer - this->checkPathTimer.startTime;  // src: GUESS (medium)
+    if (elapsed > this->checkPathTimer.targetTime) {
         Struct_1408850a0_tlsObj* tlsObj = (Struct_1408850a0_tlsObj*)tls_currentThread;  // src: GUESS (medium)
         Struct_1408850a0_sub* sub = (Struct_1408850a0_sub*)((Struct_1408850a0_unk158*)tlsObj->behaviorContext)->combatController;  // src: GUESS (low)
 
@@ -401,11 +398,11 @@ void CombatBehaviorCircle::Update() {
         Struct_1408850a0_cfg* cfg = (Struct_1408850a0_cfg*)((Struct_1408850a0_x20*)(((Struct_1408850a0_unk158_c*)(((Struct_1408850a0_tlsObj*)tls_currentThread)->behaviorContext))->combatController))->unk10;  // src: GUESS (low)
         float reachScale = cfg->reachScale;  // src: GUESS (low)
         if (goalDist > fCombatCircleDistanceMax + cfg->distanceMargin) {
-            CombatPath_Stop((long long*)((Struct_1408850a0_ctx*)this)->path);
+            CombatPath_Stop((long long*)this->path);
             ((void (*)(char* a))CombatBehaviorThread_Ascend)(tls_currentThread);
         } else {
             TempPoint pt;
-            if ((uint8_t)CombatPath_GetPathDestination(((Struct_1408850a0_ctx*)this)->path, &pt)) {
+            if ((uint8_t)CombatPath_GetPathDestination((Struct_1408850a0_ctx_unk00*)this->path, &pt)) {
                 Struct_1408c85a0* sub3 = (Struct_1408c85a0*)((Struct_1408850a0_unk158_b*)(((Struct_1408850a0_tlsObj*)tls_currentThread)->behaviorContext))->combatController;  // src: GUESS (low)
                 RefPair pair3;
                 Struct_1408850a0_p3* pointRef;
@@ -435,14 +432,14 @@ void CombatBehaviorCircle::Update() {
                 float dy = pointRef->positionY - pt.y;  // src: GUESS (medium)
                 float dx = pointRef->positionX - pt.x;  // src: GUESS (medium)
                 if (dx * dx + dy * dy + dz * dz < threshold * threshold) {
-                    CombatPath_Stop((long long*)((Struct_1408850a0_ctx*)this)->path);
+                    CombatPath_Stop((long long*)this->path);
                     ((void (*)(char* a))CombatBehaviorThread_Ascend)(tls_currentThread);
                 }
             }
         }
 
         // Reset the tick timestamp and the interval (0.1f).
-        ((Struct_1408850a0_ctx*)this)->lastCheckTime = AITimer_fTimer;
+        this->checkPathTimer.startTime = AITimer_fTimer;
         *(uint32_t*)&((Struct_1408850a0_ctx*)this)->checkInterval = 0x3DCCCCCDu;
     }
 }

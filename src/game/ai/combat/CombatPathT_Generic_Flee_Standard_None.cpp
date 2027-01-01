@@ -29,15 +29,6 @@ static_assert(sizeof(Struct_1408a42b0_ref) == 0x10, "Struct_1408a42b0_ref layout
 }
 
 namespace {
-// Struct_1408a42b0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408a42b0_this {
-    unsigned char _pad_0[0x58];
-    unsigned char searchPolicy[0x8];  // 58  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408a42b0_this) == 0x60, "Struct_1408a42b0_this layout");
-}
-
-namespace {
 // Struct_1408a4600_request: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408a4600_request {
     void* _refCount;                        // 00  src: GUESS (low) (field of CombatPathingRequest)
@@ -138,7 +129,7 @@ long long CombatPathT_Generic_Flee_Standard_None::SaveGame_1408a42b0(BGSSaveGame
             ((PolymorphicObject*)ref)->DeletingDtor(1);
     }
     CombatPathingGoalPolicyRetreat_SaveGame((char*)&this->unk40, buf);
-    return CombatPathingSearchPolicyStandard_SaveGame((char*)((Struct_1408a42b0_this*)this)->searchPolicy, buf);
+    return CombatPathingSearchPolicyStandard_SaveGame((char*)this->searchPolicy, buf);
 }
 // sub_1408a4360  name: CombatPathT<CombatPathRequestGeneric<CombatPathingGoalPolicyFlee,CombatPathingSearchPolicyStandard>,CombatPathDestinationNone>::LoadGame  // src: LE_MAP (?LoadGame@?$CombatPathT@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyFlee@@VCombatPathingSearchPolicyStandard@@@@VCombatPathDestinationNone@@@@UAEXPAVBGSLoadGameBuffer@@@Z, matched by vtable slot 0x4 of ?$CombatPathT@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyFlee@@VCombatPathingSearchPolicyStandard@@@@VCombatPathDestinationNone@@)
 long long CombatPathT_Generic_Flee_Standard_None::LoadGame_1408a4360(BGSLoadGameBuffer* r /* src: GUESS (medium) */) {
@@ -171,7 +162,7 @@ long long CombatPathT_Generic_Flee_Standard_None::LoadGame_1408a4360(BGSLoadGame
         ((PolymorphicObject*)fetched)->DeletingDtor(1);
     PathingStreamLoadGame_dtor(holder);
     CombatPathingGoalPolicyRetreat_LoadGame((char*)&this->unk40, r);
-    CombatPathingSearchPolicyStandard_LoadGame((char*)((Struct_1408a42b0_this*)this)->searchPolicy, r);
+    CombatPathingSearchPolicyStandard_LoadGame((char*)this->searchPolicy, r);
     if ((int)this->state == 6)
         CombatPath_Queue((CombatPath*)this);
     return result;
@@ -244,7 +235,7 @@ void* CombatPathT_Generic_Flee_Standard_None::CreatePathingRequest_1408a4600() {
         request->retreatCenterZ = this->retreatCenterZ;
         request->retreatRadius = this->retreatRadius;
         request->unk128 = this->unk50;
-        _mm_storeu_si128((__m128i*)&request->searchPolicy, _mm_loadu_si128((const __m128i*)((Struct_1408a42b0_this*)this)->searchPolicy));
+        _mm_storeu_si128((__m128i*)&request->searchPolicy, _mm_loadu_si128((const __m128i*)this->searchPolicy));
     } else {
         request = 0;
     }

@@ -168,14 +168,6 @@ struct Struct_140756e50_this_el {
 }
 
 namespace {
-// Struct_14075e770_a0: the fields this code uses; src: SHAPE (5 accesses, class not known)
-struct Struct_14075e770_a0 {
-    unsigned char _pad_0[0x38];
-    unsigned char graphHolder[0x8];  // 38  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_140751460_cursor_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140751460_cursor_2 {
     unsigned char _pad_0[0x10];
@@ -4859,7 +4851,7 @@ void PlayerCharacter::UpdatePositionHistory() {
 void PlayerCharacter::SwitchBehaviorGraph() {
     SKD_FN(14075e770);
     SPb obj;  // src: GUESS (medium) resolved state object held via handle
-    if (!((IAnimationGraphManagerHolder*)&((Struct_14075e770_a0*)this)->graphHolder[0])->GetAnimationGraphManagerImpl((void*)&obj.p))  // class: GUESS (confidence: medium) (read, not recorded)
+    if (!(&static_cast<IAnimationGraphManagerHolder&>(*this))->GetAnimationGraphManagerImpl((void*)&obj.p))  // class: GUESS (confidence: medium) (read, not recorded)
         return;
     if (((Struct_14075e770_p*)obj.p)->graphCount != 2)
         return;
@@ -4868,7 +4860,7 @@ void PlayerCharacter::SwitchBehaviorGraph() {
     char found;  // src: GUESS (medium) lookup success flag
     {
         SPa ref;  // src: GUESS (low)
-        ((IAnimationGraphManagerHolder*)&((Struct_14075e770_a0*)this)->graphHolder[0])->GetAnimationGraphManagerImpl((void*)&ref.p);  // class: GUESS (confidence: medium) (read, not recorded)
+        (&static_cast<IAnimationGraphManagerHolder&>(*this))->GetAnimationGraphManagerImpl((void*)&ref.p);  // class: GUESS (confidence: medium) (read, not recorded)
         found = AnimationSystemUtils_GetEventSourcePointerFromGraph(&ref.p, ref.p ? ((Struct_14075e770_p_2*)ref.p)->activeGraph : 0, &lookupA);  // src: GUESS (low)
     }
     if (found)
@@ -4877,7 +4869,7 @@ void PlayerCharacter::SwitchBehaviorGraph() {
     long long lookupB = 0;  // src: GUESS (low) out-param of sub_140765930
     {
         SPa ref;  // src: GUESS (low)
-        ((IAnimationGraphManagerHolder*)&((Struct_14075e770_a0*)this)->graphHolder[0])->GetAnimationGraphManagerImpl((void*)&ref.p);  // class: GUESS (confidence: medium) (read, not recorded)
+        (&static_cast<IAnimationGraphManagerHolder&>(*this))->GetAnimationGraphManagerImpl((void*)&ref.p);  // class: GUESS (confidence: medium) (read, not recorded)
         found = GetAnimationGraphEventSource(&ref.p, ref.p ? ((Struct_14075e770_p_2*)ref.p)->activeGraph : 0, &lookupB);  // src: GUESS (low)
     }
     if (found)
@@ -4892,7 +4884,7 @@ void PlayerCharacter::SwitchBehaviorGraph() {
 
     {
         SPa ref;  // src: GUESS (low)
-        ((IAnimationGraphManagerHolder*)&((Struct_14075e770_a0*)this)->graphHolder[0])->GetAnimationGraphManagerImpl((void*)&ref.p);  // class: GUESS (confidence: medium) (read, not recorded)
+        (&static_cast<IAnimationGraphManagerHolder&>(*this))->GetAnimationGraphManagerImpl((void*)&ref.p);  // class: GUESS (confidence: medium) (read, not recorded)
         found = AnimationSystemUtils_GetEventSourcePointerFromGraph(&ref.p, ref.p ? ((Struct_14075e770_p_2*)ref.p)->activeGraph : 0, &lookupA);  // src: GUESS (low)
     }
     if (found)
@@ -4900,7 +4892,7 @@ void PlayerCharacter::SwitchBehaviorGraph() {
 
     {
         SPa ref;  // src: GUESS (low)
-        ((IAnimationGraphManagerHolder*)&((Struct_14075e770_a0*)this)->graphHolder[0])->GetAnimationGraphManagerImpl((void*)&ref.p);  // class: GUESS (confidence: medium) (read, not recorded)
+        (&static_cast<IAnimationGraphManagerHolder&>(*this))->GetAnimationGraphManagerImpl((void*)&ref.p);  // class: GUESS (confidence: medium) (read, not recorded)
         found = GetAnimationGraphEventSource(&ref.p, ref.p ? ((Struct_14075e770_p_2*)ref.p)->activeGraph : 0, &lookupB);  // src: GUESS (low)
     }
     if (found)

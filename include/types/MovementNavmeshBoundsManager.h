@@ -4,6 +4,7 @@
 #pragma once
 #include <stddef.h>
 #include <stdint.h>
+#include "types/_nested.h"
 #include "skd.h"
 
 struct MovementNavmeshBoundsManager {
@@ -13,5 +14,8 @@ struct MovementNavmeshBoundsManager {
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0x4];
     unsigned long lock;                       // 04  lock  src: GUESS (medium)
+    unsigned char _pad_8[0x8];
+    clib::BSTArray<void> buildObstacleQueries;// 10  src: FO4_PDB (confidence: medium) MovementNavmeshBoundsManager::spBuildObstacleQueriesA
 };
+static_assert(sizeof(MovementNavmeshBoundsManager) == 0x28, "MovementNavmeshBoundsManager layout");  // size: Fallout 4's class, whose members fit everywhere the methods here read
 static_assert(offsetof(MovementNavmeshBoundsManager, lock) == 0x04, "MovementNavmeshBoundsManager layout");

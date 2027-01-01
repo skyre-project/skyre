@@ -2,6 +2,7 @@
 // retail proves their `this` is a CombatPathT_Generic_FindCover_Standard_None (it reaches members CombatPathT_Generic_FindCover_Standard_None has beyond its CombatPathT part, or passes
 // `this` to such a method). Methods of CombatPathT's class files keep their address tags and SKD_FN markers.
 #include "polymorphic_object.h"
+#include "types/CombatPathingRequestInstances.h"
 #include "types/Actor.h"
 #include "types/CombatPathingRequestGeneric.h"
 #include "types/MemoryManager.h"
@@ -36,24 +37,6 @@ struct Struct_1408d5500_ref {
     unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408d5500_ref) == 0x10, "Struct_1408d5500_ref layout");
-}
-
-namespace {
-// Struct_1408d5500_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408d5500_this {
-    unsigned char _pad_0[0x48];
-    unsigned char searchPolicy[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408d5500_this) == 0x50, "Struct_1408d5500_this layout");
-}
-
-namespace {
-// Struct_1408d5880_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408d5880_this {
-    unsigned char _pad_0[0x48];
-    float unk48;  // 48
-};
-static_assert(sizeof(Struct_1408d5880_this) == 0x4C, "Struct_1408d5880_this layout");
 }
 
 namespace {
@@ -160,7 +143,7 @@ void CombatPathT_Generic_FindCover_Standard_None::SaveGame_1408d5500(BGSSaveGame
         ((PolymorphicObject*)refPtr)->DeletingDtor(1);
     PathingStreamSaveGame_dtor(helper);
     CombatObject_Save(buf, (VObj*)*(void**)&this->unk40);
-    CombatPathingSearchPolicyStandard_SaveGame((Struct_14089b3c0*)((Struct_1408d5500_this*)this)->searchPolicy, buf);
+    CombatPathingSearchPolicyStandard_SaveGame((Struct_14089b3c0*)this->searchPolicy, buf);
 }
 // sub_1408d55b0  name: CombatPathT<CombatPathRequestGeneric<CombatPathingGoalPolicyFindCover,CombatPathingSearchPolicyStandard>,CombatPathDestinationNone>::LoadGame  // src: LE_MAP (by vtable slot, confidence: high: slot 0x4 of CombatObject; the LE vtable of the class has the same number of slots and this function there; 48 of 48 other sourced functions in this slot have the name)
 // sub_1408d55b0: refresh refcounted slots +0x38/+0x40 of self from two getters; conditional sub_1408d8fd0 on state 6.
@@ -198,7 +181,7 @@ __int64 CombatPathT_Generic_FindCover_Standard_None::LoadGame_1408d55b0(BGSLoadG
         if (oldRef && _InterlockedExchangeAdd((volatile long*)&oldRef->_refCount, -1) == 1)
             oldRef->DeleteThis();
     }
-    long long result = ((long long (*)(char* self, BGSLoadGameBuffer* r))CombatPathingSearchPolicyStandard_LoadGame)((char*)((Struct_1408d5500_this*)this)->searchPolicy, loadBuf);  // src: GUESS (medium)
+    long long result = ((long long (*)(char* self, BGSLoadGameBuffer* r))CombatPathingSearchPolicyStandard_LoadGame)((char*)this->searchPolicy, loadBuf);  // src: GUESS (medium)
     if ((int)this->state == 6)
         CombatPath_Queue((CombatPath*)this);
     return result;
@@ -273,7 +256,7 @@ void* CombatPathT_Generic_FindCover_Standard_None::CreatePathingRequest_1408d588
         if (item)
             _InterlockedIncrement((volatile long*)&item->_refCount);
         request->unk118 = item;
-        _mm_storeu_ps((float*)&request->unk120, _mm_loadu_ps(&((Struct_1408d5880_this*)this)->unk48));
+        _mm_storeu_ps((float*)&request->unk120, _mm_loadu_ps((const float*)this->searchPolicy));
     } else {
         request = 0;
     }
@@ -313,7 +296,7 @@ void* CombatPathT_Generic_FindCover_Standard_None::CopyCombatPathingRequest_1408
         if (subObj)
             _InterlockedIncrement((volatile long*)&subObj->_refCount);
         ((Struct_1408d5980_clone*)clone)->unk118 = subObj;
-        _mm_storeu_si128((__m128i*)&clone->unk120, _mm_loadu_si128((const __m128i*)((Struct_1408d5980_src*)src)->unk120));
+        _mm_storeu_si128((__m128i*)&((CombatPathingRequestForFindCover*)clone)->searchPolicy, _mm_loadu_si128((const __m128i*)((Struct_1408d5980_src*)src)->unk120));
     } else {
         clone = nullptr;
     }

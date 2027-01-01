@@ -2489,21 +2489,20 @@ void CombatGroup::StopCombat() {
 // still alive, hand it to the global manager; finally reset the count.
 void CombatGroup::RemoveAllMembers() {
     SKD_FN(140819730);
-    Struct_140818d90* self = (Struct_140818d90*)this;
-    unsigned int count = self->memberCount;  // src: GUESS (medium) entry count at +0x30
+    unsigned int count = this->memberArray.size;  // src: GUESS (medium) entry count at +0x30
     if (count != 0) {
         u64 off = 0;  // src: GUESS (medium) byte offset into the 12-byte entry array [retyped off -> u64: GUESS (confidence: low), read off the code]
         u64 remaining = count;  // src: GUESS (medium) loop counter
         do {
-            unsigned int handle = *(unsigned int*)(off + self->members);  // src: GUESS (medium) entry handle
+            unsigned int handle = *(unsigned int*)(off + (uint64_t)this->memberArray.data);  // src: GUESS (medium) entry handle
             RefPtr refHolder;  // src: GUESS (medium) owning ref released at end of iteration
             BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handle, &refHolder.p);
-            if (refHolder.p) CombatManager_NotifyCombatGroupRemovedMember(pCombatManager, self, (Actor*)refHolder.p);
+            if (refHolder.p) CombatManager_NotifyCombatGroupRemovedMember(pCombatManager, this, (Actor*)refHolder.p);
             off += 0xc;
             remaining -= 1;
         } while (remaining != 0);
     }
-    if (self->members != 0) self->memberCount = 0;
+    if ((uint64_t)this->memberArray.data != 0) this->memberArray.size = 0;
 }
 
 // sub_140819800  name: CombatGroup::IncrementAttackerCount  // src: LE_MAP (?IncrementAttackerCount@CombatGroup@@QAEXPAVActor@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
@@ -3726,11 +3725,10 @@ struct NearbyFoundArray : NearbyArrayStorage, NearbyArraySize {
 // body: MUDCRAB (unmapped/support/NearbyVisitor_81e850.cpp)
 void CombatGroup::BuildSearchTeleportDoorArray() throw(...) {
     SKD_FN(14081e850);
-    Struct_14081d020* self /* src: GUESS (medium) */ = (Struct_14081d020*)this;
     NearbyFoundArray found;
-    sub_1404da410(Pathing_pInstance, (void*)self->unk110, &self->unk100, self->unk118, &found);
+    sub_1404da410(Pathing_pInstance, (void*)this->searchCenterSpace, &this->searchCenter, this->searchRadius, &found);
     for (unsigned int i = 0; i < found.size; i++)
-        CombatGroup_AddSearchDoor((char*)self, (TESObjectREFR*)found.data[i]);
+        CombatGroup_AddSearchDoor((char*)this, (TESObjectREFR*)found.data[i]);
 }
 
 // sub_14081e910  name: CombatGroup::ClearSearch  // src: FO4_PDB (order: between 14081e780 and 14081ea00; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 257, here 230)
@@ -4041,16 +4039,15 @@ unsigned char CombatGroup::GetCombatGroupIsAggressor() {
 // Iterates a 12-byte-stride entry array, resolves each handle, and accumulates positive float weights.
 float CombatGroup::GetMemberCombatStrength(Actor* target /* src: GUESS (medium) */) {
     SKD_FN(14081f830);
-    Struct_14081f4d0* self /* src: GUESS (high) */ = (Struct_14081f4d0*)this;
-    ((void (*)(void* a))CombatGroup_UpdateCombatStrength)(self);
+    ((void (*)(void* a))CombatGroup_UpdateCombatStrength)(this);
     if (!target)
-        return *(float*)&self->unkC8;
+        return this->memberCombatStrength;
     float weightSum = 0.0f;  // src: GUESS (medium)
-    unsigned int count = self->unk30;  // src: GUESS (medium)
+    unsigned int count = this->memberArray.size;  // src: GUESS (medium)
     if (count) {
         size_t offset = 0;  // src: GUESS (medium)
         do {
-            Struct_14081f830_entry* entry = (Struct_14081f830_entry*)((char*)self->unk20 + offset);  // src: GUESS (medium)
+            Struct_14081f830_entry* entry = (Struct_14081f830_entry*)((char*)this->memberArray.data + offset);  // src: GUESS (medium)
             Struct_14081f830_ref* ref = 0;  // src: GUESS (medium)
             BSPointerHandleManagerInterface_GetSmartPointer_8ff80(entry, &ref);
             if (ref) {
@@ -4860,18 +4857,17 @@ void CombatGroup::UpdateTargets() {
 // sub_140821ce0  name: CombatGroup::UpdateMembers  // src: LE_MAP (?UpdateMembers@CombatGroup@@AAEXXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 int CombatGroup::UpdateMembers() {
     SKD_FN(140821ce0);
-    Struct_140818d90* self /* src: GUESS (medium) */ = (Struct_140818d90*)this;
     char result = 0;  // src: GUESS (medium)
     unsigned index = 0;  // src: GUESS (medium)
-    for (; index < self->memberCount; ++index) {
-        unsigned* entry = (unsigned*)&((Struct_140821ce0_unk20_el*)self->members)[index];  // src: GUESS (medium)
+    for (; index < this->memberArray.size; ++index) {
+        unsigned* entry = (unsigned*)&((Struct_140821ce0_unk20_el*)this->memberArray.data)[index];  // src: GUESS (medium)
         char* smartPtr = 0;  // src: GUESS (medium)
         result = BSPointerHandleManagerInterface_GetSmartPointer_8ff80(entry, &smartPtr);
         Struct_140821ce0_ref* ref = (Struct_140821ce0_ref*)smartPtr;  // src: GUESS (medium)
         if (smartPtr) {
             if (((int (*)(void* p))Actor_GetProcessLevel_af250)(smartPtr)) {
-                for (unsigned refIndex = 0; refIndex < self->targetCount; ++refIndex) {  // src: GUESS (medium)
-                    unsigned handle = ((Struct_140821ce0_unk08_el*)self->targets)[refIndex].targetHandle;  // src: GUESS (medium)
+                for (unsigned refIndex = 0; refIndex < this->targetArray.size; ++refIndex) {  // src: GUESS (medium)
+                    unsigned handle = ((Struct_140821ce0_unk08_el*)this->targetArray.data)[refIndex].targetHandle;  // src: GUESS (medium)
                     Actor* targetOut = 0;  // src: GUESS (medium)
                     result = BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handle, &targetOut);
                     Actor* target = targetOut;  // src: GUESS (medium)
@@ -4881,7 +4877,7 @@ int CombatGroup::UpdateMembers() {
                         // Pair is only filled in when the target is within radius.
                         if (((float (*)(const TESObjectREFR* a, const TESObjectREFR* b))CombatUtilities_CalculateDistanceSquared_6a730)((const TESObjectREFR*)ref, (const TESObjectREFR*)target) < (float)(radius * radius))
                             DetectionState_SetState(pair.v, 0x64, true, true, 2u, &target->data.location, &target->data.location);
-                        CombatGroup_UpdateDetection(self, ref, target, (const DetectionState*)pair.v);
+                        CombatGroup_UpdateDetection(this, ref, target, (const DetectionState*)pair.v);
                     }
                     if (target)
                         result = relref((char*)&static_cast<BSHandleRefObject&>(*target));

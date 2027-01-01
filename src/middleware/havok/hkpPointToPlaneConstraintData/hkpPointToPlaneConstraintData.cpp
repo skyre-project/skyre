@@ -4,34 +4,6 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "havok_constraint_frames.h"
-namespace {
-// Struct_140b73f00_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140b73f00_p {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
-    unsigned char _pad_C[0x4];
-    unsigned long long unk10;  // 10
-    unsigned char _pad_18[0x8];
-    unsigned short unk20;  // 20
-    unsigned char _pad_22[0xE];
-    unsigned int unk30;  // 30
-    unsigned char _pad_34[0x10];
-    unsigned int unk44;  // 44
-    unsigned char _pad_48[0x10];
-    unsigned int unk58;  // 58
-    unsigned char _pad_5C[0x14];
-    unsigned int unk70;  // 70
-    unsigned char _pad_74[0x10];
-    unsigned int unk84;  // 84
-    unsigned char _pad_88[0x10];
-    unsigned int unk98;  // 98
-    unsigned char _pad_9C[0x14];
-    unsigned short unkB0;               // B0
-    unsigned char unkB2;                // B2
-    unsigned char _pad_B3[0x5];
-};
-static_assert(sizeof(Struct_140b73f00_p) == 0xB8, "Struct_140b73f00_p layout");
-}
 extern "C" char vtbl_1419f30f0[];
 using namespace havok;
 namespace {
@@ -47,8 +19,7 @@ static_assert(offsetof(PointToPlane, axisIndex) == 0xB2, "PointToPlane layout");
 // hkpPointToPlaneConstraintData::hkpPointToPlaneConstraintData
 void* hkpPointToPlaneConstraintData::Construct_140b73f00() {
     SKD_FN(140b73f00);
-    Struct_140b73f00_p* self = (Struct_140b73f00_p*)this;
-    hkpPointToPlaneConstraintData* p = (hkpPointToPlaneConstraintData*)self;
+    hkpPointToPlaneConstraintData* p = this;
     (*(unsigned int*)&p->memSizeAndFlags) = 0x1FFFF;
     ((*(void**)p)) = vtbl_1419f30f0;
     p->userData = 0;
@@ -75,7 +46,7 @@ void* hkpPointToPlaneConstraintData::Construct_140b73f00() {
     _ReadWriteBarrier();
     _mm_store_ps((float*)&p->atoms.transforms.transformB.translation, zero);
     p->atoms.lin.axisIndex = 0;
-    return self;
+    return this;
 }
 
 // sub_140b741e0  name: hkpPointToPlaneConstraintData::setInBodySpace  // src: HAVOK_SDK (declared in hkpPointToPlaneConstraintData.h; sub_140b63c10 calls it for the type point to plane)

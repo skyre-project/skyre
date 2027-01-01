@@ -30,7 +30,7 @@ struct PathingCoverLocation {
 
     // flat union member was: const PathingCoverLocation_vtbl* vtbl;        // classhdr: vtable access
 
-    unsigned char _pad_8[0x8];
+    unsigned char location[0x8];              // 08  src: GUESS (confidence: low) (the name its methods used for it)
     void* navMesh;                            // 10  // src: SHAPE (gap member: 2 accesses in 1 functions, width from our code; no class evidence)  // src: GUESS (confidence: medium) (takes the single navmesh out of the navmesh info and sets flag bit 0)
     void* navMeshInfo;                        // 18  // src: SHAPE (gap member: 2 accesses in 1 functions, width from our code; no class evidence)  // src: GUESS (confidence: high) (result of GetPotentialNavMeshInfoForLocation; zeroed once resolved)
     void* pathingCell;                        // 20  // src: SHAPE (gap member: 2 accesses in 1 functions, width from our code; no class evidence)  // src: GUESS (confidence: high) (reference counted pathing cell passed to SetLocationAndCell)

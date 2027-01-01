@@ -74,12 +74,12 @@ BSNavmeshSearch* BSNavmeshSearch::Construct() {
     *(void**)&this->startAStarNode = 0;
     this->connectedNodesCapacity = 0x80000000u;
     BSTArrayBase_ctor((char*)&self->connectedNodesCount);  // sub-object constructor
-    this->unk158 = 0;
+    this->isTaskletThread = 0;
     *(void**)self = BSNavmeshSearch_vftable;
-    *(void**)&self->unk170 = 0;
-    *(unsigned int*)&self->unk178 = 0;
-    *(void**)&self->unk190 = 0;
-    *(unsigned int*)&self->unk198 = 0;
+    *(void**)&self->fromLocation = 0;
+    *(unsigned int*)&self->fromLocation.z = 0;
+    *(void**)&self->toLocation = 0;
+    *(unsigned int*)&self->toLocation.z = 0;
     this->filters = nullptr;
     this->preferredTriangleMultiplier = fPreferredTriangleMultiplier_Pathfinding;
     return self;

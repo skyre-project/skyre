@@ -6,15 +6,6 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_1403e0030_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1403e0030_this {
-    unsigned char _pad_0[0x30];
-    long long forcedRefType;  // 30  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403e0030_this) == 0x38, "Struct_1403e0030_this layout");
-}
-
-namespace {
 struct Struct_1406c0a60_node;
 }
 
@@ -54,7 +45,7 @@ uint32_t BGSRefAlias::sub_1403a3000() {
 long long BGSRefAlias::QForcedRefType_e0030() {
     SKD_FN(1403e0030);
     if (this->fillType == 2)
-        return ((Struct_1403e0030_this*)this)->forcedRefType;
+        return (long long)this->forcedRefType;
     return 0;
 }
 

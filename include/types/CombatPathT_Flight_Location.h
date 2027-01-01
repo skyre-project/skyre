@@ -35,6 +35,7 @@ struct CombatPathT_Flight_Location_vtbl {
 static_assert(sizeof(CombatPathT_Flight_Location_vtbl) == 0x68, "CombatPathT_Flight_Location vtable");
 
 struct CombatPathT_Flight_Location : public CombatPathT {
+    unsigned char destination[0x20];          // 48  src: GUESS (confidence: low) (the name its methods used for it)
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~CombatPathT_Flight_Location();      // slot 000
 
@@ -46,7 +47,7 @@ struct CombatPathT_Flight_Location : public CombatPathT {
     SKD_METHOD long long Destruct_1408ea5f0(unsigned int freeAfterDtor /* src: GUESS (medium) */) noexcept; // sub_1408ea5f0
 };
 
-static_assert(sizeof(CombatPathT_Flight_Location) == 0x48, "CombatPathT_Flight_Location layout");
+static_assert(sizeof(CombatPathT_Flight_Location) == 0x68, "CombatPathT_Flight_Location layout");  // size: what the code frees
 static_assert(offsetof(CombatPathT_Flight_Location, _refCount) == 0x08, "CombatPathT_Flight_Location layout");
 static_assert(offsetof(CombatPathT_Flight_Location, unk0C) == 0x0C, "CombatPathT_Flight_Location layout");
 static_assert(offsetof(CombatPathT_Flight_Location, actor) == 0x10, "CombatPathT_Flight_Location layout");

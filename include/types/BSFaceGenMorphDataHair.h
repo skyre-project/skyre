@@ -13,6 +13,7 @@
 #include "skd.h"
 #include "types/BSFaceGenMorphData.h"
 
+struct FffTriFileDataS;
 struct BSFaceGenMorphDataHair;
 
 struct BSFaceGenMorphDataHair_vtbl {
@@ -44,6 +45,9 @@ static_assert(sizeof(BSFaceGenMorphDataHair_vtbl) == 0xB8, "BSFaceGenMorphDataHa
 
 struct BSDynamicTriShape;  // classhdr: method type
 struct BSFaceGenMorphDataHair : public BSFaceGenMorphData {
+    FffTriFileDataS* tri;                     // 10  src: FO4_PDB (confidence: medium) BSFaceGenMorphDataHair::rTri
+    uint32_t hairMorphIndex;                  // 18  src: FO4_PDB (confidence: medium) BSFaceGenMorphDataHair::uiHairMorphIndex
+    unsigned char _pad_1C[0x4];
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~BSFaceGenMorphDataHair();           // slot 000
     virtual void vf2() override;                        // slot 002  retail: sub_1404390e0
@@ -56,6 +60,6 @@ struct BSFaceGenMorphDataHair : public BSFaceGenMorphData {
     SKD_METHOD void* ApplyMorph(BSDynamicTriShape* target /* src: GUESS (medium) */, float scale /* src: GUESS (low) */); // sub_140438850
 };
 
-static_assert(sizeof(BSFaceGenMorphDataHair) == 0x10, "BSFaceGenMorphDataHair layout");
+static_assert(sizeof(BSFaceGenMorphDataHair) == 0x20, "BSFaceGenMorphDataHair layout");  // size: Fallout 4's class, whose members fit everywhere the methods here read
 static_assert(offsetof(BSFaceGenMorphDataHair, _refCount) == 0x08, "BSFaceGenMorphDataHair layout");
 static_assert(offsetof(BSFaceGenMorphDataHair, unk0C) == 0x0C, "BSFaceGenMorphDataHair layout");

@@ -28,7 +28,8 @@ struct BGSSaveLoadFileEntry {
     uint32_t screenshotWidth;                 // 44  std::uint32_t
     uint32_t screenshotHeight;                // 48  std::uint32_t
     uint32_t screenshotOffset;                // 4C  std::uint32_t  // src: FO4_PDB +0x4C (old: unk4C)
-    unsigned char fileTime[0x8];                      // 50  REX::W32::FILETIME
+    int32_t fileTime;                         // 50  REX::W32::FILETIME
+    int32_t fileTimeHigh;                     // 54  src: GUESS (confidence: low) (the name its methods used for it)
     clib::BV_BGSSaveLoadFileEntry_saveTime saveTime; // 58  REX::W32::FILETIME (view: our accesses)
     int32_t deviceID;                         // 60  std::int32_t  // src: FO4_PDB +0x60 (old: unk60)
     bool loaded;                              // 64

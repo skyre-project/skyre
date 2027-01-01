@@ -22,10 +22,10 @@ struct GFxCharPosInfo {
     unsigned char Matrix_1[0x18];                      // 38
     float Ratio;                              // 50
     int32_t Depth;                            // 54
-    unsigned char CharacterId[0x4];                   // 58
+    int32_t CharacterId;                      // 58  
     uint16_t ClipDepth;                       // 5C
     uint8_t BlendMode;                        // 5E
-    unsigned char Flags[0x1];                         // 5F
+    uint8_t Flags;                            // 5F  
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD Struct_140d7c720* sub_140d7cb40(Struct_140d7cb40* src /* src: GUESS (medium) */); // sub_140d7cb40

@@ -68,7 +68,6 @@ struct Struct_Script_data {
 };
 }
 namespace {
-struct Struct_141007b70_renderer;
 struct Struct_141007b70_wd;
 struct Struct_141007b70_ds;
 struct Struct_141007b70_dxgi;
@@ -830,12 +829,11 @@ extern "C" float BSGraphics_Renderer_UpdateViewPort(void*, int, unsigned int, ch
 // locals: src: GUESS (confidence: high) (named from their use)
 int BSGraphics__Renderer::Init(void* initializationParameters__p, void* windowProperties__p, void* window__p) {
     SKD_FN(141007b70);
-    Struct_141007b70_renderer* itsRenderer /* src: COMMONLIB */ = (Struct_141007b70_renderer*)this;
     Struct_141007b70_wd* initializationParameters /* src: COMMONLIB */ = (Struct_141007b70_wd*)initializationParameters__p;
     Struct_141007b70_ds* windowProperties /* src: COMMONLIB */ = (Struct_141007b70_ds*)windowProperties__p;
     Struct_141007b70_dxgi* window /* src: COMMONLIB */ = (Struct_141007b70_dxgi*)window__p;
     AutoMemContext tag(MC_RENDER_SYSTEM);
-    Renderer* const renderer = (Renderer*)itsRenderer;
+    Renderer* const renderer = (Renderer*)this;
     const InitializationParameters& parameters = *(const InitializationParameters*)initializationParameters;
     TakeSettings(parameters, *(const WindowProperties*)windowProperties);
     OpenWindow(parameters);
@@ -1361,7 +1359,7 @@ long long BSGraphics__Renderer::End() {
 long long BSGraphics__Renderer::ClearDepthStencil(unsigned int slot /* src: GUESS (low) */) {
     SKD_FN(14100a530);
     BSGraphics__Renderer* self /* src: GUESS (medium) */ = this;
-    self->unk32 = 0;  // reset the flag at +0x32 before the render call
+    self->isDepthReadOnly = 0;  // reset the flag at +0x32 before the render call
     char* renderContext = BSGraphics_pContext;  // src: GUESS (medium)
     long long tableIndex = (long long)g_BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget_qword * 0x13 + g_BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget_int;  // src: GUESS (low)
     Opaque_14100a530_tableEntry* tableEntry = (Opaque_14100a530_tableEntry*)((void**)(((Struct_14100a530_self_2*)self)->depthStencilViews))[tableIndex];  // src: GUESS (low)

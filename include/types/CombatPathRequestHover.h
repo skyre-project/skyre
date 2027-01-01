@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include "skd.h"
 
+struct CombatPathingRequest;
 struct CombatPathT;  // classhdr: method type
 struct BGSSaveGameBuffer;  // classhdr: method type
 struct CombatPathRequestHover {
@@ -14,8 +15,8 @@ struct CombatPathRequestHover {
     SKD_METHOD void SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */); // sub_1408db520
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    int64_t unk00;                           // 00
-    unsigned char goals[0x8];                // 08  // src: GUESS (confidence: high) (array of 0x50-byte BSPathingGoal entries copied into the request)
+    CombatPathingRequest* request;            // 00  src: FO4_PDB (confidence: medium) CombatPathRequestHover::spRequest (old: unk00)
+    void* goals;                              // 08  // src: GUESS (confidence: high) (array of 0x50-byte BSPathingGoal entries copied into the request)
     unsigned char _pad_10[0x8];
     unsigned int goalCount;                   // 18  src: GUESS (medium)
 };

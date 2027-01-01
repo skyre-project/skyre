@@ -32,9 +32,8 @@ extern "C" char str_1419626b0[];
 // sub_1408c1950: copy-assign record (scalars + refcounted ptr at +0x20 + scalars); returns dst.
 void* CombatPathingGoalPolicyReturnToCombatArea::sub_1408c1950(void* src__p) {
     SKD_FN(1408c1950);
-    Struct_1408c1950_srcBytes* dst /* src: GUESS (medium) */ = (Struct_1408c1950_srcBytes*)this;
     Struct_1408c1950_srcBytes* src /* src: GUESS (medium) */ = (Struct_1408c1950_srcBytes*)src__p;
-    Struct_1408c1950_srcBytes* dstBytes = dst;  // src: GUESS (medium)
+    Struct_1408c1950_srcBytes* dstBytes = (Struct_1408c1950_srcBytes*)this;  // src: GUESS (medium)
     Struct_1408c1950_srcBytes* srcBytes = src;  // src: GUESS (medium)
     dstBytes->unk00 = srcBytes->unk00;
     dstBytes->unk08 = srcBytes->unk08;
@@ -54,7 +53,7 @@ void* CombatPathingGoalPolicyReturnToCombatArea::sub_1408c1950(void* src__p) {
     dstBytes->unk28 = srcBytes->unk28;
     dstBytes->unk2C = srcBytes->unk2C;
     dstBytes->unk30 = srcBytes->unk30;
-    return dst;  // src: GUESS (low)
+    return this;  // src: GUESS (low)
 }
 
 // sub_1408c22c0  name: CombatPathingGoalPolicyReturnToCombatArea::GetClassType  // src: LE_MAP (?GetClassType@CombatPathingGoalPolicyReturnToCombatArea@@SAIXZ, LE matcher string_inl candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 3)

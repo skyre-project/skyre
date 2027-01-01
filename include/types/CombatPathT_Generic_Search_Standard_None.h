@@ -41,6 +41,7 @@ struct CombatPathT_Generic_Search_Standard_None : public CombatPathT {
     // flat union member was: const CombatPathT_Generic_Search_Standard_None_vtbl* vtbl; // classhdr: vtable access
 
     unsigned char _pad_48[0x38];
+    unsigned char searchPolicy[0x18];         // 80  src: GUESS (confidence: low) (the name its methods used for it)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void SaveGame_1408cce90(BGSSaveGameBuffer* buf /* src: GUESS (high) */); // sub_1408cce90
@@ -52,7 +53,7 @@ struct CombatPathT_Generic_Search_Standard_None : public CombatPathT {
     __declspec(noinline) unsigned long long* Destruct_1408cd3e0(char flags /* src: GUESS (medium) */); // sub_1408cd3e0
 };
 
-static_assert(sizeof(CombatPathT_Generic_Search_Standard_None) == 0x80, "CombatPathT_Generic_Search_Standard_None layout");
+static_assert(sizeof(CombatPathT_Generic_Search_Standard_None) == 0x98, "CombatPathT_Generic_Search_Standard_None layout");  // size: what the code frees
 static_assert(offsetof(CombatPathT_Generic_Search_Standard_None, _refCount) == 0x08, "CombatPathT_Generic_Search_Standard_None layout");
 static_assert(offsetof(CombatPathT_Generic_Search_Standard_None, unk0C) == 0x0C, "CombatPathT_Generic_Search_Standard_None layout");
 static_assert(offsetof(CombatPathT_Generic_Search_Standard_None, actor) == 0x10, "CombatPathT_Generic_Search_Standard_None layout");

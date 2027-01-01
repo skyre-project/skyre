@@ -142,15 +142,6 @@ static_assert(sizeof(Struct_14030fa00_p) == 0x130, "Struct_14030fa00_p layout");
 }
 
 namespace {
-// Struct_14030feb0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14030feb0_this {
-    unsigned char _pad_0[0xB0];
-    unsigned char fixedRefMap[0x8];  // B0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14030feb0_this) == 0xB8, "Struct_14030feb0_this layout");
-}
-
-namespace {
 // Struct_14030e3b0_form: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14030e3b0_form {
     unsigned char _pad_0[0x28];
@@ -1789,7 +1780,7 @@ void TESWorldSpace::AddToPersistentRefData(TESObjectREFR* refr /* src: GUESS (hi
                 Opaque_14030feb0_mem* mem = (Opaque_14030feb0_mem*)MemoryManager_Allocate_0b9f0(0x18);  // src: GUESS (medium) new bucket allocation
                 bucket = 0;
                 if (mem) bucket = BSTArray_ctor_14200(mem);
-                BSTScatterTable_Insert_13d40(((Struct_14030feb0_this*)this)->fixedRefMap, &key, &bucket, &mem);
+                BSTScatterTable_Insert_13d40(&this->fixedPersistentRefMap.pad08, &key, &bucket, &mem);
             }
             list = bucket;
         }

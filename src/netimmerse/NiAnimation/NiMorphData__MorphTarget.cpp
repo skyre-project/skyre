@@ -34,14 +34,6 @@ struct Struct_140f81a50_base {
 };
 static_assert(sizeof(Struct_140f81a50_base) == 0x10, "Struct_140f81a50_base layout");
 }
-namespace {
-// Struct_140f81b40_buf: a record only this function uses, as far as it is known; src: SHAPE (used as NiMorphData::MorphTarget by the code it comes from or goes to, field names from there)
-struct Struct_140f81b40_buf {
-    long long targetVerts;                    // 00
-    unsigned char name[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140f81b40_buf) == 0x10, "Struct_140f81b40_buf layout");
-}
 
 // sub_140f81930  name: NiMorphData::MorphTarget::~MorphTarget  // src: FO4_PDB (order: between 140f81850 and 140f819c0; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 102, here 124)
 // sub_140f81930: once-init + mm-call on *a1, refcount release of a1+0x18, tail-call sub_140eb1100(a1+8).
@@ -101,9 +93,8 @@ void NiMorphData__MorphTarget::LoadBinary(NiStream* owner /* src: GUESS (low) */
 // the name, then count vertices
 void NiMorphData__MorphTarget::SaveBinary(NiStream* stream /* src: GUESS (medium) */, int count /* src: GUESS (medium) */) {
     SKD_FN(140f81b40);
-    Struct_140f81b40_buf* buf /* src: GUESS (low) */ = (Struct_140f81b40_buf*)this;
-    stream->SaveFixedString((long long*)&buf->name);  // src: GUESS (medium) (the member after the data pointer)
+    stream->SaveFixedString((long long*)this->name);  // src: GUESS (medium) (the member after the data pointer)
     if (count) {
-        NiStreamSaveBinary(*stream, (const float*)buf->targetVerts, 3 * count);
+        NiStreamSaveBinary(*stream, (const float*)this->targetVerts, 3 * count);
     }
 }

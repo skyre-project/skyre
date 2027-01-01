@@ -80,18 +80,6 @@ struct Struct_140ed7f90_source {
 };
 static_assert(sizeof(Struct_140ed7f90_source) == 0x8, "Struct_140ed7f90_source layout");
 }
-namespace {
-// Struct_140ed7f90_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-// field names: those of BSResource::CacheDrive at the same offsets
-struct Struct_140ed7f90_owner {
-    unsigned char _pad_0[0x10];
-    void* impl;  // 10  // src: FO4_PDB (confidence: high) (BSResource::CacheDrive::spImpl)
-    unsigned char _pad_18[0x15];
-    unsigned char available;  // 2D
-    unsigned char _pad_2E[0x2];
-};
-static_assert(sizeof(Struct_140ed7f90_owner) == 0x30, "Struct_140ed7f90_owner layout");
-}
 extern "C" bool BSThread_Initialize(BSThread* self, int stackSize);  // 140ce40a0
 extern "C" BSThread* BSThread_ctor(BSThread* self);  // 140ce3fa0
 extern "C" char DAT_141a45948[];
@@ -273,19 +261,18 @@ int BSResource__CacheDrive::AllEntriesReturnTrue(void* apPath /* name src: FO4_P
 // Cache drive setup: waits on current drive, allocates/initializes CacheDrive impl, swaps it into owner, returns owner flag.
 unsigned long long BSResource__CacheDrive::RegisterTask(void* source__p, int mode /* src: GUESS (low) */) {
     SKD_FN(140ed7f90);
-    Struct_140ed7f90_owner* owner /* src: GUESS (medium) */ = (Struct_140ed7f90_owner*)this;
     Struct_140ed7f90_source* source /* src: GUESS (low) */ = (Struct_140ed7f90_source*)source__p;
-    Struct_140ed7f90_curDrive* curDrive = (Struct_140ed7f90_curDrive*)owner->impl;  // src: GUESS (medium)
+    Struct_140ed7f90_curDrive* curDrive = (Struct_140ed7f90_curDrive*)this->impl;  // src: GUESS (medium)
     if (curDrive)
         WaitForSingleObject(*(HANDLE*)&curDrive->exitSema, 0xFFFFFFFF);
-    if (owner->available) {
+    if (this->available) {
         BSResource__CacheDrive__Impl* impl = (BSResource__CacheDrive__Impl*)MemoryManager::Instance().Allocate(0x98, 0, 0);  // src: GUESS (medium)
         BSResource__CacheDrive__Impl* newDrive;  // src: GUESS (medium)
         if (impl) {
             impl->refCount = 0;
             BSThread_ctor((BSThread*)impl);
             *(void**)impl = BSResource_CacheDrive_Impl_vftable;
-            impl->owner = owner;
+            impl->owner = this;
             impl->exitSema = CreateSemaphoreA(nullptr, 0, 1, nullptr);
             impl->task = source->task;
             if (source->task)
@@ -309,15 +296,15 @@ unsigned long long BSResource__CacheDrive::RegisterTask(void* source__p, int mod
         } else {
             newDrive = nullptr;
         }
-        Struct_140ed7f90_oldDrive* oldDrive = (Struct_140ed7f90_oldDrive*)owner->impl;  // src: GUESS (medium)
+        Struct_140ed7f90_oldDrive* oldDrive = (Struct_140ed7f90_oldDrive*)this->impl;  // src: GUESS (medium)
         if ((char*)newDrive != (char*)oldDrive) {
             if (newDrive)
                 _InterlockedIncrement((volatile long*)&*(int*)&newDrive->refCount);
-            owner->impl = newDrive;
+            this->impl = newDrive;
             if (oldDrive && _InterlockedDecrement((volatile long*)&oldDrive->refCount) == 0)
                 ((PolymorphicObject*)oldDrive)->DeletingDtor(1);
         }
-        Struct_140ed7f90_drive* drive = (Struct_140ed7f90_drive*)owner->impl;  // src: GUESS (medium)
+        Struct_140ed7f90_drive* drive = (Struct_140ed7f90_drive*)this->impl;  // src: GUESS (medium)
         BSThread_Initialize((BSThread*)drive, 0x4000);
         unsigned int pending = drive->pending;  // src: GUESS (low)
         if (pending != 0xFFFFFFFF) {
@@ -325,7 +312,7 @@ unsigned long long BSResource__CacheDrive::RegisterTask(void* source__p, int mod
             (*(void (**)(char*, unsigned int, char*))(*(char**)obj + 8))(obj, pending, (char*)&drive->unk78);
         }
     }
-    return owner->available;
+    return (unsigned char)this->available;
 }
 
 // sub_140ed82a0  name: BSResource::CacheDrive::Exit  // src: FO4_PDB (BSResource::CacheDrive::Exit, Diaphora partial match (Same rare MD Index, ratio 0.916), agrees with candidate rank 1)

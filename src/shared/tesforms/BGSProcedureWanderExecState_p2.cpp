@@ -4,15 +4,6 @@
 #include "types/BGSProcedureWanderExecState.h"
 #include "types/BGSAIWorldLocationPointRadius.h"
 
-namespace {
-// Struct_140494de0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140494de0_this {
-    unsigned char _pad_0[0x20];
-    char unk20;  // 20
-};
-static_assert(sizeof(Struct_140494de0_this) == 0x21, "Struct_140494de0_this layout");
-}
-
 // Opaque_140494de0_result: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140494de0_result;
 
@@ -24,6 +15,6 @@ void* BGSProcedureWanderExecState::Init(BGSAIWorldLocationPointRadius* source /*
     this->minDist = value;
     *(void**)&this->location = result;
     *(unsigned int*)&this->delayTimer = 0;
-    (((Struct_140494de0_this*)this)->unk20) = flag;
+    this->preferredTrisOnly = flag;
     return result;
 }

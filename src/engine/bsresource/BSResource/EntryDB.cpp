@@ -163,15 +163,6 @@ static_assert(sizeof(Struct_140245b00_this) == 0x240, "Struct_140245b00_this lay
 }
 
 namespace {
-// Struct_1402460f0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1402460f0_this {
-    unsigned char _pad_0[0xD0];
-    unsigned char unkD0[0x8];  // D0  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1402460f0_this) == 0xD8, "Struct_1402460f0_this layout");
-}
-
-namespace {
 // Struct_140246130_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140246130_this {
     unsigned char _pad_0[0x130];
@@ -190,15 +181,6 @@ struct Struct_14042b4e0_base_2 {
     unsigned char slotTails[0x8];          // 140  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14042b4e0_base_2) == 0x148, "Struct_14042b4e0_base_2 layout");
-}
-
-namespace {
-// Struct_140509890_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140509890_this {
-    unsigned char _pad_0[0x110];
-    unsigned char entryTable[0x8];  // 110  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140509890_this) == 0x118, "Struct_140509890_this layout");
 }
 
 namespace {
@@ -1072,7 +1054,7 @@ unsigned int EntryDB::CountMatchingEntries(void* arg /* src: GUESS (low) */) {
 // sub_14042d470: stores a1+0xd0 in a local and calls sub_140429970(a1+0x1f8, &local).
 void EntryDB::FlushReleases_DBTraits() {
     SKD_FN(14042d470);
-    Struct_14042d470_base* base = (Struct_14042d470_base*)((Struct_1402460f0_this*)this)->unkD0;  // src: GUESS (medium)
+    Struct_14042d470_base* base = (Struct_14042d470_base*)this->taskQueue;  // src: GUESS (medium)
     Table* tab = (Table*)base;  // src: GUESS (medium)
     BSResource_RetireQueue_Drain(&base->releaseQueue, (void**)&tab);  // RetireQueue::Drain; queue sits at self+0x1f8
 }
@@ -1273,7 +1255,7 @@ __int64 EntryDB::InsertEntry(void* key /* src: GUESS (medium) */, void* value /*
     SKD_FN(140509890);
     EntryRecordPath_140509890 path;
     BSResource_Table_FindOrCreateRecord((Struct_140ec8080*)path.d, (BSResource__ID*)key, (void**)value);
-    ((EntryTableView_140509890*)((Struct_140509890_this*)this)->entryTable)->Remove(key);
+    ((EntryTableView_140509890*)this->entryTable)->Remove(key);
     return 0;
 }
 
@@ -1402,7 +1384,7 @@ long long EntryDB::Remove(void* key /* src: GUESS (medium) */, void* streamOut /
     SKD_FN(14050f180);
     EntryRecordPath_14050f180 path;
     BSResource_Table_FindOrCreateRecord((Struct_140ec8080*)path.d, (BSResource__ID*)key, (void**)streamOut);
-    ((EntryTableView_14050f180*)((Struct_140509890_this*)this)->entryTable)->Remove(key);
+    ((EntryTableView_14050f180*)this->entryTable)->Remove(key);
     return 0;
 }
 

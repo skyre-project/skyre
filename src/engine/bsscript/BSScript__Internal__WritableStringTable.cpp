@@ -200,10 +200,9 @@ notfound:
 // sub_1414ab680  name: BSScript::Internal::WritableStringTable::WriteStringCI  // src: LE_MAP (?WriteStringCI@WritableStringTable@Internal@BSScript@@QBE_NAAVBSStorage@@ABVBSFixedStringCI@@@Z, best candidate within its source file (tools: small pool), confidence: medium: score 9.6, 2.0 above the next one)
 bool BSScript__Internal__WritableStringTable::WriteStringCI(SaveStorageWrapper* context /* src: GUESS (low) */, void* const* source /* src: GUESS (medium) */) {
     SKD_FN(1414ab680);
-    Struct_1414ab550* target /* src: GUESS (low) */ = (Struct_1414ab550*)this;
     TmpGuard guard;  // src: GUESS (low)
     Opaque_1414ab680_tmp* tmp = (Opaque_1414ab680_tmp*)BSFixedString_ctor_b1040(&guard.v, (void*)source);  // src: GUESS (medium) temp slot filled from source
-    bool result = BSScript_Internal_WritableStringTable_WriteString(target, context, (void**)tmp);  // src: GUESS (medium) call result
+    bool result = BSScript_Internal_WritableStringTable_WriteString((Struct_1414ab550*)this, context, (void**)tmp);  // src: GUESS (medium) call result
     return result;
 }
 
@@ -264,10 +263,9 @@ void BSScript__Internal__WritableStringTable::AddToStringTable(void* const* name
 // Calls sub_140eb1040 to build a temp, runs sub_1414ab550 with it, then releases the temp.
 unsigned char BSScript__Internal__WritableStringTable::WriteString_1414ab620(SaveStorageWrapper* storage /* src: GUESS (low) */, void* const* src /* src: GUESS (medium) */) {
     SKD_FN(1414ab620);
-    Struct_1414ab550* obj /* src: GUESS (low) */ = (Struct_1414ab550*)this;
     Tmp t;
     Opaque_1414ab620_tmp* tmp = (Opaque_1414ab620_tmp*)BSFixedString_ctor_b1040(&t.v, (void*)src);  // src: GUESS (medium)
-    unsigned char result = ((unsigned char (*)(Struct_1414ab550* a1, SaveStorageWrapper* a2, void* a3))BSScript_Internal_WritableStringTable_WriteString)(obj, storage, tmp);  // src: GUESS (medium)
+    unsigned char result = ((unsigned char (*)(Struct_1414ab550* a1, SaveStorageWrapper* a2, void* a3))BSScript_Internal_WritableStringTable_WriteString)((Struct_1414ab550*)this, storage, tmp);  // src: GUESS (medium)
     return result;
 }
 

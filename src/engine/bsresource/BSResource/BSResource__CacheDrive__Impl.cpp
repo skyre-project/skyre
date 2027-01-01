@@ -304,17 +304,16 @@ unsigned long BSResource__CacheDrive__Impl::Resume() {
 // them. On the PC sub_140edbcd0 always says no, so it only tells the task that it is done.
 unsigned int BSResource__CacheDrive__Impl::ThreadProc() {
     SKD_FN(140edb2d0);
-    Struct_140edb2d0_impl* self /* src: GUESS (high) */ = (Struct_140edb2d0_impl*)this;
     EmptyFunction_dfee0(0x200000);
-    if (self->task) {
-        CacheFiles(self);
-        Struct_140edb2d0_task* task = self->task;  // src: GUESS (high)
+    if (this->task) {
+        CacheFiles((Struct_140edb2d0_impl*)this);
+        Struct_140edb2d0_task* task = (Struct_140edb2d0_task*)this->task;  // src: GUESS (high)
         if (!task->initialCachingCompleted) {
             task->OnDone();
             task->initialCachingCompleted = true;
         }
     }
-    self->state = kStateFinished;
-    ReleaseSemaphore(self->exitSema, 1, nullptr);
+    this->state = kStateFinished;
+    ReleaseSemaphore(this->exitSema, 1, nullptr);
     return 0;
 }

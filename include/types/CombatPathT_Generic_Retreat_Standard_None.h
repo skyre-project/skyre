@@ -42,6 +42,7 @@ struct CombatPathT_Generic_Retreat_Standard_None : public CombatPathT {
 
     uint32_t unk48;                           // 48  std::uint32_t
     uint32_t unk4C;                           // 4C  std::uint32_t
+    unsigned char searchPolicy[0x18];         // 50  src: GUESS (confidence: low) (the name its methods used for it)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD unsigned long long* Destruct_140888690(unsigned int freeMemory /* src: GUESS (high) */) noexcept; // sub_140888690
@@ -54,7 +55,7 @@ struct CombatPathT_Generic_Retreat_Standard_None : public CombatPathT {
     SKD_METHOD void* Clone();                           // sub_14088c950
 };
 
-static_assert(sizeof(CombatPathT_Generic_Retreat_Standard_None) == 0x50, "CombatPathT_Generic_Retreat_Standard_None layout");
+static_assert(sizeof(CombatPathT_Generic_Retreat_Standard_None) == 0x68, "CombatPathT_Generic_Retreat_Standard_None layout");  // size: what the code frees
 static_assert(offsetof(CombatPathT_Generic_Retreat_Standard_None, _refCount) == 0x08, "CombatPathT_Generic_Retreat_Standard_None layout");
 static_assert(offsetof(CombatPathT_Generic_Retreat_Standard_None, unk0C) == 0x0C, "CombatPathT_Generic_Retreat_Standard_None layout");
 static_assert(offsetof(CombatPathT_Generic_Retreat_Standard_None, actor) == 0x10, "CombatPathT_Generic_Retreat_Standard_None layout");

@@ -119,15 +119,6 @@ struct Rec {
 }
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-namespace {
-// Struct_1402624f0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402624f0_self {
-    unsigned char _pad_0[0x40];
-    unsigned char model[0x8];           // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char modelName[0x8];           // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402624f0_self) == 0x50, "Struct_1402624f0_self layout");
-}
 extern "C" long long BSFixedString_length(char* const* self);  // 140eb1380
 // sub_140261f30  name: BGSHazard::~BGSHazard  // src: LE_MAP (??1BGSHazard@@UAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_140261f30: BGSHazard-style ctor; sets vtables at +0/+0x30/+0x40/+0x30, calls init helpers, tail-jumps to sub_140276980.
@@ -345,10 +336,9 @@ BGSHazard* BGSHazard::DeletingDtor(unsigned int deleteFlag /* src: GUESS (medium
 // sub_1402624f0: if sub_140eb1380(this+0x48) is nonzero, call vfunc[4] on this+0x40 and tail-return sub_14025f240 of the result; else return the first result.
 long long BGSHazard::TestHavokLayer() {
     SKD_FN(1402624f0);
-    Struct_1402624f0_self* self /* src: GUESS (high) */ = (Struct_1402624f0_self*)this;
-    long long nameLength = BSFixedString_length((char* const*)&self->modelName);  // src: GUESS (medium)
+    long long nameLength = BSFixedString_length(&this->model.data);  // src: GUESS (medium)
     if ((int)nameLength) {
-        char* nameOwner = (char*)&self->model;  // src: GUESS (low)
+        char* nameOwner = (char*)&static_cast<TESModel&>(*this);  // src: GUESS (low)
         BGSDebris* vfResult = (BGSDebris*)((*(long long (**)(void*))(*(char**)nameOwner + 0x20))(nameOwner));  // src: GUESS (medium)
         return vfResult->Load3D();
     }

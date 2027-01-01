@@ -21,14 +21,6 @@ struct Struct_1404492b0_allocated {
 static_assert(sizeof(Struct_1404492b0_allocated) == 0x14, "Struct_1404492b0_allocated layout");
 }
 
-namespace {
-// Struct_1404493e0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1404493e0_this {
-    unsigned char _pad_0[0x10];
-    unsigned char point[0x8];  // 10  src: SHAPE (embedded object: address only)  // src: FO4_PDB (confidence: medium) (BGSAIWorldLocationInteriorCell::Point)
-};
-static_assert(sizeof(Struct_1404493e0_this) == 0x18, "Struct_1404493e0_this layout");
-}
 extern "C" void* DAT_1431e7780;
 extern "C" unsigned long long BGSSaveGameBuffer_SaveFormID_39b00(BGSSaveGameBuffer*, const TESForm*, int);  // 140639b00
 extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer*, const void*, unsigned int, int, int);  // 140639f00
@@ -75,7 +67,7 @@ char* BGSAIWorldLocationInteriorCell::Clone() {
 long long BGSAIWorldLocationInteriorCell::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer /* name src: FO4_PDB */) {
     SKD_FN(1404493e0);
     ((void (*)(char*, unsigned long long, unsigned))BGSSaveGameBuffer_SaveFormID_39b00)((char*)apSaveGameBuffer, (unsigned long long)this->cell, 0);
-    return ((long long (*)(char*, const void*, unsigned, unsigned, unsigned))BGSSaveGameBuffer_SaveDataEndian)((char*)apSaveGameBuffer, ((Struct_1404493e0_this*)this)->point, 12, 4, 0);
+    return ((long long (*)(char*, const void*, unsigned, unsigned, unsigned))BGSSaveGameBuffer_SaveDataEndian)((char*)apSaveGameBuffer, &this->point, 12, 4, 0);
 }
 
 // sub_140449430  name: BGSAIWorldLocationInteriorCell::LoadGame  // src: LE_MAP (?LoadGame@BGSAIWorldLocationInteriorCell@@UAEXPAVBGSLoadFormBuffer@@@Z, matched by vtable slot 0x15 of BGSAIWorldLocationInteriorCell)
@@ -86,7 +78,7 @@ void BGSAIWorldLocationInteriorCell::LoadGame(BGSLoadGameBuffer* apLoadGameBuffe
     apLoadGameBuffer->ReadTag3((int*)&formId);
     TESForm* form = TESForm_GetFormByNumericID(formId);  // src: GUESS (low)
     this->cell = (TESObjectCELL*)RTDynamicCast_a97da(form, 0, TESForm_TypeDescriptor, TESObjectCELL_TypeDescriptor, 0);  // src: GUESS (low)
-    apLoadGameBuffer->LoadDataEndian(((Struct_1404493e0_this*)this)->point, 0xC);
+    apLoadGameBuffer->LoadDataEndian(&this->point, 0xC);
 }
 
 // sub_1404496f0  name: BGSAIWorldLocationInteriorCell::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IAIWorldLocation; the LE vtable of the class has the same number of slots and this function there; 2 of 2 other sourced functions in this slot have the name)

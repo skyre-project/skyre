@@ -24,7 +24,9 @@ struct QueuedItem {
     unsigned char _pad_28[0x9];
     unsigned char unk31[0x1];                 // 31
     unsigned char unk32[0x1];                 // 32
-    unsigned char unk33[0xD];                 // 33
-    void* unk40;                              // 40
+    unsigned char unk33[0x5];                 // 33
+    int64_t handles;                          // 38  src: GUESS (confidence: low) (the name its methods used for it)
+    char unk40;                               // 40  src: SHAPE (as its methods read it)
+    unsigned char _pad_41[0x7];
 };
 static_assert(offsetof(QueuedItem, unk40) == 0x40, "QueuedItem layout");

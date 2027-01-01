@@ -125,7 +125,9 @@ struct BSCullingProcess {
     uint16_t pad122;                          // 122  std::uint16_t
     uint32_t pad124;                          // 124  std::uint32_t
     clib::BSTArray<NiAVObject*> objectArray;  // 128  BSTArray<NiPointer<NiAVObject>>
-    unsigned char cullQueue[0x30020];                     // 140  BSTLocklessQueue::ObjMultiProdCons<Data, 4096, 0>
+    unsigned char cullQueue[0x10000];         // 140
+    unsigned char pendingQueue[0x10010];      // 10140  src: GUESS (confidence: low) (the name its methods used for it)
+    unsigned char freeQueue[0x10010];         // 20150  src: GUESS (confidence: low) (the name its methods used for it)
     clib::BSTScatterTable roomSharedMap;      // 30160  BSTHashMap<NiAVObject*, bool>
     BSPortalGraphEntry* portalGraphEntry;     // 30190
     unsigned char cullMode[0x8];                      // 30198  REX::TEnum<BSCPCullingType>

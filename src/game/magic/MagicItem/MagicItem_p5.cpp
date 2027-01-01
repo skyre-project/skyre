@@ -6,15 +6,6 @@
 #include <windows.h>
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_1401500c0_a0: the fields this code uses; src: SHAPE (4 accesses, class not known)
-struct Struct_1401500c0_a0 {
-    unsigned char _pad_0[0x30];
-    void* unk30;  // 30
-    unsigned char _pad_38[0x8];
-    void* magicItemVtbl;  // 40  src: GUESS (medium)
-};
-}
 struct BGSKeywordForm;
 struct TESObject;
 extern "C" char DAT_1417e2ea0[];
@@ -33,8 +24,8 @@ extern "C" void* BGSKeywordForm_dtor_d8600(BGSKeywordForm* p);  // 1401d8600
 void MagicItem::Destruct() {
     SKD_FN(1401500c0);
     (*(void**)this) = MagicItem_vftable;
-    (((Struct_1401500c0_a0*)this)->unk30) = MagicItem_vftable_TESFullName;
-    (((Struct_1401500c0_a0*)this)->magicItemVtbl) = MagicItem_vftable_BGSKeywordForm;
+    *(void**)&static_cast<TESFullName&>(*this) = MagicItem_vftable_TESFullName;
+    *(void**)&static_cast<BGSKeywordForm&>(*this) = MagicItem_vftable_BGSKeywordForm;
     this->ClearEffects();
     {
         // release the refcounted object at +0x88; destroy it when the count drops to zero
@@ -51,8 +42,8 @@ void MagicItem::Destruct() {
     }
     BSTArrayHeapAllocator_dtor(&this->effects);
     BGSKeywordForm_dtor_d8600(&static_cast<BGSKeywordForm&>(*this));
-    (((Struct_1401500c0_a0*)this)->unk30) = TESFullName_vftable;
+    *(void**)&static_cast<TESFullName&>(*this) = TESFullName_vftable;
     BSFixedString_Release(&this->fullName);
-    (((Struct_1401500c0_a0*)this)->unk30) = BaseFormComponent_vftable;
+    *(void**)&static_cast<TESFullName&>(*this) = BaseFormComponent_vftable;
     TESObject_dtor_76980(this);
 }

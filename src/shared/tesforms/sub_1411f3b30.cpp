@@ -30,10 +30,10 @@ extern "C" bool sub_1411f3b30(BSPathManager* objHandle /* src: GUESS (medium) */
     Struct_1411f3b30_lock* lock = (Struct_1411f3b30_lock*)&(*(uint32_t*)&obj->updateSpinLock);  // src: GUESS (medium)
     BSRecursiveLock_Lock(lock, 0);
 
-    int refCount = (*(int32_t*)&obj->updateSpinLock[8]);  // src: GUESS (medium)
+    int refCount = *(int32_t*)&obj->requestPauseCount;  // src: GUESS (medium)
     bool wasLast = (refCount == 1);  // src: GUESS (medium)
     int newCount = refCount - 1;  // src: GUESS (medium)
-    (*(int32_t*)&obj->updateSpinLock[8]) = newCount;
+    *(int32_t*)&obj->requestPauseCount = newCount;
     if (!newCount) {
         // Last reference dropped: settle the state field at 0x28 before waiting on it.
         int state = obj->state;  // src: GUESS (low)

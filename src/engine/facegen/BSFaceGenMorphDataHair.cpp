@@ -10,16 +10,6 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" volatile long DAT_14331c620;
 extern "C" char DAT_1417fffb8[];
 namespace {
-// Struct_1404387f0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1404387f0_self {
-    unsigned char _pad_0[0x10];
-    void* morphData;                        // 10  src: GUESS (medium)
-    unsigned int unk18;                 // 18
-    unsigned char _pad_1C[0x4];
-};
-static_assert(sizeof(Struct_1404387f0_self) == 0x20, "Struct_1404387f0_self layout");
-}
-namespace {
 // Struct_1404387f0_morphData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404387f0_morphData {
     unsigned char _pad_0[0x10];
@@ -57,12 +47,12 @@ BSFaceGenMorphDataHair* BSFaceGenMorphDataHair::Construct_1404387f0(void* morphD
     *(void**)this = vtbl_1417fffb8;
     this->_refCount = 0;
     _InterlockedIncrement(&NiRefObject_ms_uiObjects);
-    ((Struct_1404387f0_self*)this)->morphData = morphData;
+    this->tri = (FffTriFileDataS*)morphData;
     *(void**)this = vtbl_1418c01e0;
     unsigned int val = 0xFF;
     if (morphData->morphCount > 0)
         val = 0;
-    ((Struct_1404387f0_self*)this)->unk18 = val;
+    this->hairMorphIndex = val;
     return this;
 }
 

@@ -648,15 +648,14 @@ void CompactingStore__Store::RequestFullCompact() {
 // sub_140ce5840  name: CompactingStore::Store::RequestCompactForSize  // src: FO4_PDB (CompactingStore::Store::RequestCompactForSize, Diaphora partial match (Local affinity, ratio 0.873), agrees with candidate rank 1)
 void CompactingStore__Store::RequestCompactForSize(size_t size /* src: GUESS (low) */) {
     SKD_FN(140ce5840);
-    Struct_140ce4c40* self = (Struct_140ce4c40*)this;
     u64 want = size + 0x10;  // src: GUESS (medium) required size incl. 0x10 header
-    if (self->freeSize >= want) {
-        if (_InterlockedCompareExchange(&self->lock, 1, 0) == 0) {
+    if (this->free >= want) {
+        if (_InterlockedCompareExchange(&this->lock, 1, 0) == 0) {
             _mm_mfence();
-            self->currentThread = GetCurrentThreadId();
-            CompactingStore_Store_RequestCompact(self, want);
-            self->currentThread = 0;
-            self->lock = 0;
+            this->currentThread = GetCurrentThreadId();
+            CompactingStore_Store_RequestCompact(this, want);
+            this->currentThread = 0;
+            this->lock = 0;
             _mm_mfence();
         }
     }
@@ -881,14 +880,13 @@ void* CompactingStore__Store::AddPages(size_t size /* src: GUESS (medium) */) {
 // cursor at +0x250 is reset to the overflow head when it pointed at the node.
 void CompactingStore__Store::RemoveFreeBlock(void* node__p, size_t size /* src: GUESS (medium) */) {
     SKD_FN(140ce60c0);
-    Struct_140ce4c40* self /* src: GUESS (medium) */ = (Struct_140ce4c40*)this;
     Struct_140ce60c0_node* node /* src: GUESS (medium) */ = (Struct_140ce60c0_node*)node__p;
     unsigned cls = (unsigned)((size + 7) >> 3) - 1;  // src: GUESS (high) size-class index
     long long* headp;  // src: GUESS (medium) free-list head slot for this class
     if (cls >= 0x42)
-        headp = (long long*)&self->currentFree;
+        headp = (long long*)&this->currentFree;
     else
-        headp = (long long*)(&((unsigned long long*)self)[(unsigned long long)(cls + 7)]);
+        headp = (long long*)(&((unsigned long long*)this)[(unsigned long long)(cls + 7)]);
 
     Struct_140ce60c0_next* next = (Struct_140ce60c0_next*)node->next;  // src: GUESS (high) next link
     if ((long long)next == (long long)node) {
@@ -901,9 +899,9 @@ void CompactingStore__Store::RemoveFreeBlock(void* node__p, size_t size /* src: 
         node->next = 0xdecafbadLL;  // poison freed links
         node->prev = 0xdecafbadLL;
     }
-    --self->numFreeBlocks;  // live node count
-    if ((long long)node == self->nextMerge)
-        self->nextMerge = self->currentFree;  // reset roving cursor
+    --this->numFreeBlocks;  // live node count
+    if ((long long)node == this->nextMerge)
+        this->nextMerge = this->currentFree;  // reset roving cursor
 }
 
 // sub_140ce6150  name: CompactingStore::Store::InsertFreeBlock  // src: FO4_PDB (order: between 140ce60c0 and 140ce61d0; bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 107, here 111)
@@ -1232,7 +1230,6 @@ long long CompactingStore__Store::PushFree(u64** pfree /* src: GUESS (high) */, 
 // found via *pp, and the associated header value.
 u64 CompactingStore__Store::UpdateFree(u64** pp /* src: GUESS (medium) */) {
     SKD_FN(140ce69f0);
-    Struct_140ce4c40* self /* src: GUESS (medium) */ = (Struct_140ce4c40*)this;
     u64* blk = *pp;  // src: GUESS (medium)
     u64* freeBlk = 0;  // src: GUESS (medium)
     u64 freeHdr = 0;  // src: GUESS (medium)
@@ -1247,7 +1244,7 @@ u64 CompactingStore__Store::UpdateFree(u64** pp /* src: GUESS (medium) */) {
     u64* dstHdr;  // src: GUESS (low)
     i64 binOff;  // src: GUESS (low)
     u64* resBlk;  // src: GUESS (low)
-    if (cur < (u64*)self->allocEnd) {
+    if (cur < (u64*)this->allocEnd) {
         do {
             hdr = *cur;
             if ((hdr & 1) == 0) {
@@ -1267,7 +1264,7 @@ u64 CompactingStore__Store::UpdateFree(u64** pp /* src: GUESS (medium) */) {
                     (0x16 < remain - 1)) {
                     bool locked = _InterlockedCompareExchange((volatile long*)(desc + 1), stateWord | 0x80000000u, stateWord) == (long)stateWord;  // src: GUESS (low)
                     if (locked) {
-                        ((void (*)(Struct_140ce4c40* heap, void* blk, unsigned size))CompactingStore_Store_RemoveFreeBlock)(self, blk, gap);
+                        ((void (*)(Struct_140ce4c40* heap, void* blk, unsigned size))CompactingStore_Store_RemoveFreeBlock)((Struct_140ce4c40*)this, blk, gap);
                         _mm_mfence();
                         CompactingStore_ExecuteMove((void*)dst, cur + 2, hdr);
                         *dstHdr = hdr;
@@ -1278,17 +1275,17 @@ u64 CompactingStore__Store::UpdateFree(u64** pp /* src: GUESS (medium) */) {
                         gap = (int)(dst + 4 >> 3) - 1;
                         binOff = (u64)gap * 8 + 0x38;
                         if (0x41 < gap) binOff = 0x248;
-                        if (*(u64*)(binOff + ((char*)self)) == 0) {
+                        if (*(u64*)(binOff + (char*)this) == 0) {
                             cur[1] = (u64)cur;
                             cur[2] = (u64)cur;
                         } else {
-                            cur[2] = *(u64*)(binOff + ((char*)self));
-                            cur[1] = *(u64*)(*(i64*)(binOff + ((char*)self)) + 8);
-                            *(u64**)(*(i64*)(*(i64*)(binOff + ((char*)self)) + 8) + 0x10) = cur;
-                            *(u64**)(*(i64*)(binOff + ((char*)self)) + 8) = cur;
+                            cur[2] = *(u64*)(binOff + (char*)this);
+                            cur[1] = *(u64*)(*(i64*)(binOff + (char*)this) + 8);
+                            *(u64**)(*(i64*)(*(i64*)(binOff + (char*)this) + 8) + 0x10) = cur;
+                            *(u64**)(*(i64*)(binOff + (char*)this) + 8) = cur;
                         }
-                        *(u64**)(binOff + ((char*)self)) = cur;
-                        self->numFreeBlocks = self->numFreeBlocks + 1;
+                        *(u64**)(binOff + (char*)this) = cur;
+                        this->numFreeBlocks = this->numFreeBlocks + 1;
                         _mm_mfence();
                         ((Struct_140ce69f0_desc*)desc)->state = stateWord;
                         desc = freeBlk;
@@ -1301,9 +1298,9 @@ u64 CompactingStore__Store::UpdateFree(u64** pp /* src: GUESS (medium) */) {
                         } else {
                             blk = (u64*)(dst + (i64)dstHdr);
                             *blk = remain;
-                            ((void (*)(void* heap, void* blk, unsigned long long size))CompactingStore_Store_InsertFreeBlock)(self, blk, (unsigned)remain);  // mov r8d, r15d
+                            ((void (*)(void* heap, void* blk, unsigned long long size))CompactingStore_Store_InsertFreeBlock)(this, blk, (unsigned)remain);  // mov r8d, r15d
                             resBlk = blk;
-                            ret = ((long long (*)(void* heap, void* blk, unsigned char a))CompactingStore_Store_PushFree)(self, &resBlk, 0);
+                            ret = ((long long (*)(void* heap, void* blk, unsigned char a))CompactingStore_Store_PushFree)(this, &resBlk, 0);
                             desc = resBlk;
                             if (resBlk != blk) goto LAB_6bc5;
                         }
@@ -1314,12 +1311,12 @@ u64 CompactingStore__Store::UpdateFree(u64** pp /* src: GUESS (medium) */) {
             }
         LAB_6be0:
             cur = (u64*)((i64)cur + (hdr & 0xfffffffcull));
-        } while (blk != 0 && cur < (u64*)self->allocEnd);
+        } while (blk != 0 && cur < (u64*)this->allocEnd);
         if (gap == 0 && freeBlk == 0) {
             hdr = freeHdr;
             do {
                 freeHdr = hdr;
-                if ((u64*)self->allocEnd <= cur) break;
+                if ((u64*)this->allocEnd <= cur) break;
                 freeHdr = *cur;
                 blk = cur;
                 if ((freeHdr & 1) != 0) blk = (u64*)((i64)cur + (freeHdr & 0xfffffffcull));
@@ -1482,12 +1479,11 @@ bool CompactingStore__Store::QBlockIsValid(void* a2__p) {
 // sub_140ce70a0: advance by (*a2 & ~3) bytes from a2; true if it hits a1[4] or sub_140ce6fd0 accepts it.
 bool CompactingStore__Store::QNextBlockIsValid(unsigned int* apBlock /* name src: FO4_PDB */) {
     SKD_FN(140ce70a0);
-    Struct_140ce70a0* store /* src: GUESS (medium) */ = (Struct_140ce70a0*)this;
     u64 off = *apBlock & 0xFFFFFFFCu;  // src: GUESS (high) low bits of the header word are flags
     unsigned int* next = (unsigned int*)((char*)apBlock + off);  // src: GUESS (medium) next entry in the chain
-    if (next == store->storeEnd)  // end-of-store sentinel at +0x20
+    if (next == (void*)this->allocEnd)  // end-of-store sentinel at +0x20
         return true;
-    bool result = CompactingStore_Store_QBlockIsValid(store, next);  // src: GUESS (medium) result of the callee check
+    bool result = CompactingStore_Store_QBlockIsValid(this, next);  // src: GUESS (medium) result of the callee check
     if (result)
         return true;
     return result;

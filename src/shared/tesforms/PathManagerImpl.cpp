@@ -477,8 +477,7 @@ static_assert(sizeof(Struct_1411f6550_lockState) == 0x8, "Struct_1411f6550_lockS
 // sub_1411f56a0: Enqueues a tasklet in the scatter table, flushing first if key is already present.
 char PathManagerImpl::BuildPath(void** taskData /* src: GUESS (low) */, void** taskArg /* src: GUESS (low) */) {
     SKD_FN(1411f56a0);
-    Struct_140ec3aa0* self /* src: GUESS (high) */ = (Struct_140ec3aa0*)this;
-    if (self->requestMapCapacity - self->unk10A8 >= iMaxQueuedPathingRequests_Pathfinding &&
+    if (this->requestToTaskletDataMap.capacity - this->requestToTaskletDataMap.free >= iMaxQueuedPathingRequests_Pathfinding &&
         (((Struct_1411f56a0_taskData*)(*taskData))->requestFlags & 0x40) == 0) {
         return 0;
     }
@@ -489,17 +488,17 @@ char PathManagerImpl::BuildPath(void** taskData /* src: GUESS (low) */, void** t
 
     unsigned long long key = (unsigned long long)*taskData;  // src: GUESS (medium)
     s64 key_local = key;  // src: GUESS (medium)
-    char* rwlock = (char*)&self->requestMapLock[0];  // src: GUESS (medium)
+    char* rwlock = (char*)&this->requestDataMapLock;  // src: GUESS (medium)
 
     bool found = false;  // src: GUESS (medium)
     {
         ReadLockGuard rlg(rwlock);
         unsigned int hash;
         BSCRC32_CRC_8Bytes(&hash, key);
-        Bucket* buckets = (Bucket*)self->requestMapEntries;  // src: GUESS (medium)
+        Bucket* buckets = (Bucket*)this->requestToTaskletDataMap.entries;  // src: GUESS (medium)
         if (buckets) {
-            Bucket* b = &buckets[hash & (self->requestMapCapacity - 1)];
-            for (bool end = (b->next == nullptr); !end; end = (b == self->requestMapSentinel)) {
+            Bucket* b = &buckets[hash & (this->requestToTaskletDataMap.capacity - 1)];
+            for (bool end = (b->next == nullptr); !end; end = (b == this->requestToTaskletDataMap.sentinel)) {
                 if (b->key == key) {
                     found = true;
                     break;
@@ -512,19 +511,19 @@ char PathManagerImpl::BuildPath(void** taskData /* src: GUESS (low) */, void** t
     char result = 1;  // src: GUESS (low)
     if (found) {
         {
-            SpinLockGuard slg(&self->updateLock);
-            PathManagerImpl_ProcessTaskletMessages_f6910(self);
+            SpinLockGuard slg((uint32_t*)&this->updateSpinLock);
+            PathManagerImpl_ProcessTaskletMessages_f6910(this);
         }
         key = key_local;
         {
             ReadLockGuard rlg2(rwlock);
             unsigned int hash2;
             BSCRC32_CRC_8Bytes(&hash2, key);
-            Bucket* buckets = (Bucket*)self->requestMapEntries;
+            Bucket* buckets = (Bucket*)this->requestToTaskletDataMap.entries;
             result = 1;
             if (buckets) {
-                Bucket* b = &buckets[hash2 & (self->requestMapCapacity - 1)];
-                for (bool end = (b->next == nullptr);; end = (b == self->requestMapSentinel)) {
+                Bucket* b = &buckets[hash2 & (this->requestToTaskletDataMap.capacity - 1)];
+                for (bool end = (b->next == nullptr);; end = (b == this->requestToTaskletDataMap.sentinel)) {
                     result = 1;
                     if (end)
                         break;
@@ -542,13 +541,13 @@ char PathManagerImpl::BuildPath(void** taskData /* src: GUESS (low) */, void** t
         Opaque_1411f56a0_out_slot* out_slot;  // src: GUESS (low)
         {
             WriteLockGuard wlg(rwlock);
-            PathManagerImpl_ProcessTaskletMessages((char*)&self->unk10A0[0], &key_local, &sp.p, &out_slot);
+            PathManagerImpl_ProcessTaskletMessages((char*)&this->requestToTaskletDataMap.pad08, &key_local, &sp.p, &out_slot);
         }
         BSWin32TaskletManager* mgr = BSTaskletManager_QInstance();  // src: GUESS (medium)
-        result = BSTaskletManager_AttachTask(mgr, self, (BSTasklet*)&tasklet, 0);
+        result = BSTaskletManager_AttachTask(mgr, this, (BSTasklet*)&tasklet, 0);
         if (!result) {
             WriteLockGuard wlg2(rwlock);
-            BSTHashMap_Erase_f82d0((char*)&self->unk1098[0], &key_local);
+            BSTHashMap_Erase_f82d0((char*)&this->requestToTaskletDataMap, &key_local);
         }
     }
 
@@ -707,8 +706,7 @@ unsigned int PathManagerImpl::GetRayCastPathToNavmesh(u64* keyPtr /* src: GUESS 
 // Recursive-lock release at this+0x40 with owner/count state; returns thread id or cmpxchg result.
 unsigned PathManagerImpl::RequestPause() {
     SKD_FN(1411f60b0);
-    Struct_140ec3aa0* self /* src: GUESS (high) TESForm instance the lock belongs to */ = (Struct_140ec3aa0*)this;
-    Struct_140ec3aa0* base = self;  // src: GUESS (medium) byte view of self for field offsets
+    Struct_140ec3aa0* base = (Struct_140ec3aa0*)this;  // src: GUESS (medium) byte view of self for field offsets
     unsigned* lock = (unsigned*)&(*(unsigned char(*)[8])(&base->updateLock));  // src: GUESS (high) passed to lock acquire; [0]=owner, [1]=count
     BSRecursiveLock_Lock(lock, 0);
     unsigned value = base->pauseState;  // src: GUESS (low) state word, reused as thread id below
@@ -740,14 +738,13 @@ unsigned PathManagerImpl::RequestPause() {
 // sub_1411f6150: wait-loop on a1+0x28 (up to 10000 spins, then Sleep(1)), then release the lock at a1+0x40 if owned by this thread.
 void PathManagerImpl::Pause() {
     SKD_FN(1411f6150);
-    Struct_140ec3aa0* self /* src: GUESS (medium) object with lock at +0x40 and state at +0x28 */ = (Struct_140ec3aa0*)this;
-    LockGuard_1411f6150 g{(char*)self};
-    BSRecursiveLock_Lock(&self->updateLock, 0);
-    PathManagerImpl_RequestPause(self);
+    LockGuard_1411f6150 g{(char*)this};
+    BSRecursiveLock_Lock(&this->updateSpinLock, 0);
+    PathManagerImpl_RequestPause(this);
     unsigned spinCount = 0;  // src: GUESS (medium) spins so far, capped at 0x2710
     // wait until state at +0x28 becomes 2
-    while (self->pauseState != 2) {
-        PathManagerImpl_Update(self, nullptr);
+    while ((int32_t)this->state != 2) {
+        PathManagerImpl_Update(this, nullptr);
         DWORD sleepMs;  // src: GUESS (medium) Sleep argument: 0 while spinning, 1 after cap
         if (spinCount >= 0x2710) {
             sleepMs = 1;
@@ -763,26 +760,25 @@ void PathManagerImpl::Pause() {
 // Recursive lock release at a1+0x40 with count at +0x48 and wait-state at +0x28; returns whether the count reached zero.
 bool PathManagerImpl::Resume() {
     SKD_FN(1411f6230);
-    Struct_1411f59b0* self /* src: GUESS (medium) */ = (Struct_1411f59b0*)this;
-    Struct_1411f6230_lockState* lockState = (Struct_1411f6230_lockState*)&self->unk40;  // src: GUESS (medium) recursive lock block at +0x40
-    BSRecursiveLock_Lock(&self->unk40, 0);
-    int refCount = self->unk48;  // src: GUESS (medium) recursion count at +0x48
+    Struct_1411f6230_lockState* lockState = (Struct_1411f6230_lockState*)&this->updateSpinLock;  // src: GUESS (medium) recursive lock block at +0x40
+    BSRecursiveLock_Lock(&this->updateSpinLock, 0);
+    int refCount = this->requestPauseCount;  // src: GUESS (medium) recursion count at +0x48
     bool wasLastRef = (refCount == 1);  // src: GUESS (medium)
     refCount = refCount - 1;
-    self->unk48 = refCount;
+    this->requestPauseCount = refCount;
     if (refCount == 0) {
-        int waitState = self->state;  // src: GUESS (low) wait-state at +0x28
+        int waitState = this->state;  // src: GUESS (low) wait-state at +0x28
         if (waitState == 1) {
-            self->state = 0;
+            this->state = 0;
             waitState = 0;
-        } else if (self->state == 2) {
+        } else if (this->state == 2) {
             waitState = 3;
-            self->state = 3;
+            this->state = 3;
         }
         unsigned spinCount = 0;  // src: GUESS (medium) backoff iterations
         if (waitState) {
             do {
-                PathManagerImpl_Update(self, nullptr);  // pumps the task queue while waiting
+                PathManagerImpl_Update(this, nullptr);  // pumps the task queue while waiting
                 DWORD sleepMs;  // src: GUESS (medium) backoff sleep duration
                 if (spinCount >= 0x2710) {
                     sleepMs = 1;
@@ -791,7 +787,7 @@ bool PathManagerImpl::Resume() {
                     sleepMs = 0;
                 }
                 Sleep(sleepMs);
-            } while (self->state);
+            } while (this->state);
         }
     }
     if (lockState) {
@@ -1067,22 +1063,21 @@ bool PathManagerImpl::LookupAndMarkFlag89(u64* keyPtr /* src: GUESS (medium) */)
 // sub_1411f6550  name: PathManagerImpl::DetachFromOwner  // src: GUESS (confidence: low) (spin-lock at +0x40 taken and released; conditional owner vtable call and cleanup; no clear domain si)
 int PathManagerImpl::DetachFromOwner() {
     SKD_FN(1411f6550);
-    Struct_140ec3aa0* self /* src: GUESS (medium) */ = (Struct_140ec3aa0*)this;
     // recursive lock: owner thread id at +0x40, recursion count at +0x44
-    Struct_1411f6550_lockState* lockState = (Struct_1411f6550_lockState*)&self->updateLock;  // src: GUESS (medium) lock word pair at +0x40
+    Struct_1411f6550_lockState* lockState = (Struct_1411f6550_lockState*)&this->updateSpinLock;  // src: GUESS (medium) lock word pair at +0x40
     BSRecursiveLock_Lock(lockState, 0);
     unsigned int result = 0;  // src: GUESS (medium) return value
-    if (self->pauseState == 0) {
+    if ((int32_t)this->state == 0) {
         BSWin32TaskletManager* ctx = BSTaskletManager_QInstance();  // src: GUESS (low) context object
-        BSTaskletManager_CloseTaskGroup(ctx, self);
-        char* owner = (char*)self->taskletGroupData;  // src: GUESS (medium) owner pointer at +0x00
+        BSTaskletManager_CloseTaskGroup(ctx, this);
+        char* owner = (char*)this->taskGroupData;  // src: GUESS (medium) owner pointer at +0x00
         if (owner && !owner[8]) {
             // owner vtable slot +8 called with flag 1 when owner is not flagged
             (*(void (**)(char*, char))(*(char**)owner + 8))(owner, 1);
         }
-        PathManagerImpl_ProcessTaskletMessages_f6910(self);
+        PathManagerImpl_ProcessTaskletMessages_f6910(this);
         BSWin32TaskletManager* ctx2 = BSTaskletManager_QInstance();  // src: GUESS (low) second context object
-        result = BSTaskletManager_OpenTaskGroup(ctx2, self);
+        result = BSTaskletManager_OpenTaskGroup(ctx2, this);
     }
     if (lockState) {
         // release the recursive lock held by the current thread

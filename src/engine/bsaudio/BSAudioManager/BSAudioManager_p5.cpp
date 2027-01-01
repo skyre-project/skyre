@@ -654,14 +654,6 @@ struct Bucket {
 // Opaque_140ccc6c0_payload: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140ccc6c0_payload;
 namespace {
-// Struct_140ccf8c0_audio: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140ccf8c0_audio {
-    unsigned char _pad_0[0x90];
-    unsigned char movingSounds[0x8];  // 90  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140ccf8c0_audio) == 0x98, "Struct_140ccf8c0_audio layout");
-}
-namespace {
 // Struct_140ccf8c0_node: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ccf8c0_node {
     unsigned char _pad_0[0x30];
@@ -2081,8 +2073,7 @@ void BSAudioManager::SetAtListener(int a /* src: GUESS (low) */, unsigned char b
 // sub_140ccf8c0: registers/associates a refcounted object with an entry in scatter tables and updates its position/command list
 void BSAudioManager::HandleRegisterMovingSound(BSSoundMessage* msg /* src: GUESS (medium) */) {
     SKD_FN(140ccf8c0);
-    Struct_140ccf8c0_audio* audio /* src: GUESS (medium) */ = (Struct_140ccf8c0_audio*)this;
-    BSAudioManager* const self_ = (BSAudioManager*)audio;
+    BSAudioManager* const self_ = this;
     BSAudioManager_HandleUnRegisterMovingSound(self_, msg->soundId);
 
     RefGuard heldRef;
@@ -2151,7 +2142,7 @@ label_after_loops:
     unsigned int key2 = msg->soundId;
     char dummyOut;
     BSTScatterTable_Insert_d1e60(
-        &audio->movingSounds, &key2, &heldRef.p, &dummyOut);
+        &this->movingSounds.pad08, &key2, &heldRef.p, &dummyOut);
 
     RefObj_140ccf8c0* cur = (RefObj_140ccf8c0*)msg->sharedPayload;
     if (cur) {

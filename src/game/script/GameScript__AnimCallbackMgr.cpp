@@ -53,7 +53,6 @@ extern "C" unsigned char SkyrimScript_AnimCallbackMgr_AddLatent(void* self, void
 // Collects BSTArray entries, dispatches to sub_1409af230 under a TLS tag scope, then tears down the array.
 unsigned char GameScript__AnimCallbackMgr::AddLatent(unsigned* entrySrc /* src: GUESS (medium) */, BSScript__Internal__VirtualMachine* virtualMachine /* src: GUESS (low) */, unsigned frameId /* src: GUESS (low) */) {
     SKD_FN(1409af0d0);
-    Struct_1409af0d0* self /* src: GUESS (medium) */ = (Struct_1409af0d0*)this;
     AutoMemContext tag(MC_VM_SYSTEM);  // src: GUESS (medium) (RAII restore of the TLS tag)
     Arr arr;  // src: GUESS (medium) (entry array being built)
     BSTArrayHeapAllocator_ctor(&arr);
@@ -68,7 +67,7 @@ unsigned char GameScript__AnimCallbackMgr::AddLatent(unsigned* entrySrc /* src: 
         *entry = *entrySrc;
         BSFixedString_ctor_b1040(entry + 2, entrySrc + 2);
     }
-    unsigned char result = SkyrimScript_AnimCallbackMgr_AddLatent(self, &arr, virtualMachine, frameId, tag.iOldMemContext);  // src: GUESS (low)
+    unsigned char result = SkyrimScript_AnimCallbackMgr_AddLatent(this, &arr, virtualMachine, frameId, tag.iOldMemContext);  // src: GUESS (low)
     if (arr.data) {
         if (arr.size) {
             char* strPtr = (char*)(arr.data)->unk08;  // src: GUESS (medium)

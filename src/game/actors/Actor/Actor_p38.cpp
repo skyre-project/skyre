@@ -258,24 +258,8 @@ struct Struct_14069c700_entry {
 };
 static_assert(sizeof(Struct_14069c700_entry) == 0xF8, "Struct_14069c700_entry layout");
 }
-namespace {
-// Struct_14069d190_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14069d190_a1 {
-    unsigned char _pad_0[0xB8];
-    unsigned char actorValueOwner[0x8];  // B8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14069d190_a1) == 0xC0, "Struct_14069d190_a1 layout");
-}
 struct TESForm;
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned int key);  // 1401e5860
-namespace {
-// Struct_1406a6cb0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406a6cb0_self {
-    unsigned char _pad_0[0x38];
-    unsigned char graphManagerHolder[0x8];  // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1406a6cb0_self) == 0x40, "Struct_1406a6cb0_self layout");
-}
 // Opaque_1406a6cb0_visitorArg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1406a6cb0_visitorArg;
 namespace {
@@ -1016,8 +1000,7 @@ unsigned int Actor::GetTotalInventoryValue() {
 // locals: src: GUESS (confidence: low) (named from their use)
 int Actor::GetActorAssistance() {
     SKD_FN(14069d190);
-    Struct_14069d190_a1* actorRecord = (Struct_14069d190_a1*)this;
-    char* obj = (char*)&actorRecord->actorValueOwner;
+    char* obj = (char*)&static_cast<ActorValueOwner&>(*this);
     return (*(float (**)(void*, int))(*(char**)obj + 0x8))(obj, 5);
 }
 
@@ -1053,11 +1036,10 @@ TESForm* Actor::DisplaySubTitleCallback(unsigned key /* src: GUESS (high) */) {
 // sub_1406a6cb0: lock entry table on [a1+0x38] target and run sub_140549320 on active slot
 uint8_t Actor::VisitActiveSlotLocked(void* visitorArg__p) {
     SKD_FN(1406a6cb0);
-    Struct_1406a6cb0_self* self /* src: GUESS (medium) */ = (Struct_1406a6cb0_self*)this;
     Opaque_1406a6cb0_visitorArg* visitorArg /* src: GUESS (medium) */ = (Opaque_1406a6cb0_visitorArg*)visitorArg__p;
     uint8_t res = 0;  // src: GUESS (medium)
     RefGuard ref;  // src: GUESS (medium)
-    char* animHolder = (char*)&self->graphManagerHolder;  // src: GUESS (medium)
+    char* animHolder = (char*)&static_cast<IAnimationGraphManagerHolder&>(*this);  // src: GUESS (medium)
     if ((*(bool (**)(char*, char**))(*(char**)animHolder + 0x10))(animHolder, &ref.p)) {
         Visitor vis;  // src: GUESS (medium)
         vis.arg = visitorArg;

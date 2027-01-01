@@ -31,7 +31,7 @@ struct GFxTextClipboard {
     unsigned char _pad_C[0x4];
     uint32_t SType;                           // 10
     unsigned char _pad_14[0x4];
-    unsigned char PlainText[0x8];                     // 18
+    void* PlainText;                          // 18  
     uint64_t PlainText_Length;                // 20  // src: SCALEFORM_SDK +0x20 (old: unk20)
     uint64_t PlainText_Reserved_pBuffer;      // 28  // src: SCALEFORM_SDK +0x28 (old: unk28)
     uint64_t PlainText_Reserved_Size;         // 30  // src: SCALEFORM_SDK +0x30 (old: unk30)

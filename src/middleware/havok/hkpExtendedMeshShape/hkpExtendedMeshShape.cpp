@@ -33,16 +33,6 @@ struct Struct_140c57980_base {
 }
 
 namespace {
-// Struct_140c56dc0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140c56dc0_this {
-    void* vtbl;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x18];
-    void* hkpExtendedMeshShapeVtbl;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c56dc0_this) == 0x28, "Struct_140c56dc0_this layout");
-}
-
-namespace {
 // Struct_140c58580_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c58580_v7 {
     unsigned char _pad_0[0x28];
@@ -84,8 +74,8 @@ extern "C" __m128 DAT_141864da0;
 char* hkpExtendedMeshShape::ctor(float value /* src: GUESS (low) */, int subpartBits /* src: GUESS (medium) */) {
     SKD_FN(140c56dc0);
     hkpShapeCollection_ctor((char*)this, (char*)0xE, (char*)1);
-    ((Struct_140c56dc0_this*)this)->vtbl = (void*)hkpExtendedMeshShape_vftable;
-    ((Struct_140c56dc0_this*)this)->hkpExtendedMeshShapeVtbl = (void*)hkpExtendedMeshShape_vftable_20;
+    *(void**)this = (void*)hkpExtendedMeshShape_vftable;
+    *(void**)&static_cast<hkpShapeContainer&>(*this) = (void*)hkpExtendedMeshShape_vftable_20;
     this->embeddedTrianglesSubpart.materialBase = 0;
     this->embeddedTrianglesSubpart.materialIndexBase = 0;
     this->embeddedTrianglesSubpart.flipAlternateTriangles = 0;

@@ -752,13 +752,12 @@ unsigned BSScript__Stack::GetPageForFrame(unsigned long long addr /* src: GUESS 
 // sub_14149e8c0: calls sub_1414a04e0 to fill two out-params, then returns v7 + 4 + table[2*v8] (table indirected when this->+0x18 >= 0).
 __int64 BSScript__Stack::ResolveTableEntry(long long kind /* src: GUESS (low) */, int slot /* src: GUESS (low) */, unsigned int startIndex /* src: GUESS (medium) */) {
     SKD_FN(14149e8c0);
-    Struct_1414a04e0* self /* src: GUESS (medium) */ = (Struct_1414a04e0*)this;  // src: GUESS (confidence: low) (read off the code: self -> Struct_1414a04e0)
     unsigned int index = startIndex;  // src: GUESS (medium) out-param, later used as table index
     unsigned int offset = 0;  // src: GUESS (medium) out-param, added to the result
     // Helper is BSScript::Stack::ResolvePageOffset: fills the index and offset out-params.
-    BSScript_Stack_CalculateVariablePosition(self, (void*)kind, slot, &index, &offset);
-    unsigned long long* table = (unsigned long long*)&self->unk20;  // src: GUESS (medium) pointer table at +0x20
-    if (self->unk18 >= 0)
+    BSScript_Stack_CalculateVariablePosition(this, (void*)kind, slot, &index, &offset);
+    unsigned long long* table = (unsigned long long*)&this->pageData;  // src: GUESS (medium) pointer table at +0x20
+    if (this->pageCapacity >= 0)
         table = *(unsigned long long**)table;  // table is indirected when the flag at +0x18 is non-negative
     return (unsigned long long)offset + 4 + table[2 * index];
 }
@@ -1382,14 +1381,13 @@ void BSScript__Stack::DumpDebugInfo(BSScript__ErrorLogger* out /* src: GUESS (me
 // sub_1414a04e0  name: BSScript::Stack::CalculateVariablePosition  // src: LE_MAP (?CalculateVariablePosition@Stack@BSScript@@ABEXPBVStackFrame@2@IAAI1@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 __int64 BSScript__Stack::CalculateVariablePosition(unsigned __int64 addr /* src: GUESS (medium) */, int scale /* src: GUESS (low) */, unsigned int* pageIdxOut /* src: GUESS (medium) */, unsigned int* offsetOut /* src: GUESS (medium) */) {
     SKD_FN(1414a04e0);
-    Struct_1414a04e0* self /* src: GUESS (medium) */ = (Struct_1414a04e0*)this;
     unsigned int pageIdx = *pageIdxOut;  // src: GUESS (medium)
-    unsigned int pageCount = self->unk50;  // src: GUESS (medium)
+    unsigned int pageCount = this->pagesSize;  // src: GUESS (medium)
     unsigned int* page;  // src: GUESS (medium)
     bool found;  // src: GUESS (medium)
     unsigned int next;  // src: GUESS (medium)
     if (pageIdx < pageCount) {
-        page = ((Struct_1414a04e0_unk20_el*)(arr_base((Struct_1414a04e0*)self)))[(unsigned __int64)pageIdx].page;
+        page = ((Struct_1414a04e0_unk20_el*)(arr_base((Struct_1414a04e0*)this)))[(unsigned __int64)pageIdx].page;
         if (!(addr < (unsigned __int64)(page + 1) || addr >= (unsigned __int64)page + *page + 4))
             goto LABEL_done;
     }
@@ -1398,7 +1396,7 @@ __int64 BSScript__Stack::CalculateVariablePosition(unsigned __int64 addr /* src:
     if (pageCount) {
         do {
             if (found) break;
-            unsigned int* candidate = ((Struct_1414a04e0_unk20_el*)(arr_base((Struct_1414a04e0*)self)))[(unsigned __int64)pageIdx].page;  // src: GUESS (medium)
+            unsigned int* candidate = ((Struct_1414a04e0_unk20_el*)(arr_base((Struct_1414a04e0*)this)))[(unsigned __int64)pageIdx].page;  // src: GUESS (medium)
             found = addr >= (unsigned __int64)(candidate + 1) && addr < (unsigned __int64)candidate + *candidate + 4;
             next = pageIdx + 1;
             if (found) next = pageIdx;
@@ -1408,10 +1406,10 @@ __int64 BSScript__Stack::CalculateVariablePosition(unsigned __int64 addr /* src:
     *pageIdxOut = pageIdx;
 LABEL_done:
     // retail subtracts the low dword of the page POINTER (entry +0), making addr page-relative
-    *offsetOut = 0x10 * scale - *(unsigned int*)(arr_base((Struct_1414a04e0*)self) + (unsigned __int64)*pageIdxOut * 16) + (unsigned int)addr + 0x3C;
+    *offsetOut = 0x10 * scale - *(unsigned int*)(arr_base((Struct_1414a04e0*)this) + (unsigned __int64)*pageIdxOut * 16) + (unsigned int)addr + 0x3C;
     for (;;) {
         unsigned int idx = *pageIdxOut;  // src: GUESS (medium)
-        char* base = arr_base((Struct_1414a04e0*)self);  // src: GUESS (medium)
+        char* base = arr_base((Struct_1414a04e0*)this);  // src: GUESS (medium)
         unsigned __int64 cur = *offsetOut;  // src: GUESS (medium)
         u64 result = cur + 0x10;  // src: GUESS (medium)
         unsigned int* entry = ((Struct_1414a04e0_unk20_el*)base)[(unsigned __int64)idx].page;  // src: GUESS (medium)

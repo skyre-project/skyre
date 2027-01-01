@@ -389,15 +389,6 @@ static_assert(sizeof(Struct_140751870_unk00) == 0x140, "Struct_140751870_unk00 l
 }
 
 namespace {
-// Struct_140754110_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140754110_this {
-    unsigned char _pad_0[0x8B0];
-    long long grabSprings;  // 8B0  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140754110_this) == 0x8B8, "Struct_140754110_this layout");
-}
-
-namespace {
 // Struct_140754bb0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140754bb0_p {
     unsigned char _pad_0[0x30];
@@ -3340,7 +3331,7 @@ unsigned PlayerCharacter::DestroyMouseSprings() {
     Struct_140754110_lastOwner* lastOwner = 0;  // src: GUESS (low)
     unsigned i = 0;  // src: GUESS (medium)
     if (this->grabSpringsSize) {
-        long long* springArray = &((Struct_140754110_this*)this)->grabSprings;
+        long long* springArray = (long long*)this->grabSprings;
         do {
             long long* slots = Elems(this, springArray);
             if (slots[i]) {

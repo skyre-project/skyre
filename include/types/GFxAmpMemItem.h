@@ -19,7 +19,7 @@ struct GFxAmpMemItem {
 
     int32_t RefCount;                         // 08
     unsigned char _pad_C[0x4];
-    unsigned char Name[0x8];                          // 10
+    uint64_t Name;                            // 10  
     uint32_t Value;                           // 18
     bool HasValue;                            // 1C
     bool StartExpanded;                       // 1D
@@ -27,7 +27,9 @@ struct GFxAmpMemItem {
     uint32_t ID;                              // 20
     unsigned char _pad_24[0x4];
     GFxAmpMemItemExtra* ImageData;            // 28
-    unsigned char Children[0x18];                      // 30
+    void* Children;                           // 30  
+    uint64_t childCount;                      // 38  src: GUESS (confidence: low) (the name its methods used for it)
+    unsigned char _pad_40[0x8];
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void* sub_140e582b0(void* src__p);       // sub_140e582b0

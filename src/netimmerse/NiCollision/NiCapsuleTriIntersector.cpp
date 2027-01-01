@@ -46,15 +46,6 @@ extern "C" float DAT_141b5be28;
 extern "C" NiIntersector* NiIntersector_ctor(NiIntersector* self, float a2, float a3, float a4, int iterationLimit);  // 140f43660
 extern "C" void NiIntersector_dtor(NiIntersector* a);  // 140f436e0
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-namespace {
-// Struct_140f46890_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140f46890_self {
-    unsigned char _pad_0[0x70];
-    unsigned char coordU[0x4];           // 70  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char coordV[0x4];           // 74  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140f46890_self) == 0x78, "Struct_140f46890_self layout");
-}
 extern "C" float NiSqrDistance_Compute_47490(const void* segment, const void* triangle, void* outParam, void* coordU, void* coordV);
 // 140f47490
 
@@ -153,6 +144,6 @@ float NiCapsuleTriIntersector::Pseudodistance_140f46890(void* a2__p, void* a3__p
     movedTriangle.origin.z += moveScale * triangleOffset->z;
 
     float segmentParameter;
-    float d = NiSqrDistance_Compute_47490(&movedSegment, &movedTriangle, &segmentParameter, ((Struct_140f46890_self*)this)->coordU, ((Struct_140f46890_self*)this)->coordV);
+    float d = NiSqrDistance_Compute_47490(&movedSegment, &movedTriangle, &segmentParameter, &this->parameter0, &this->parameter1);
     return d * this->invRadiusSqr - 1.0f;
 }

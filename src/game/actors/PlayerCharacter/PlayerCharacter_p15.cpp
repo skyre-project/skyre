@@ -113,17 +113,6 @@ struct Vec3 {
 };
 
 }
-namespace {
-// Struct_14074c500_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14074c500_self {
-    unsigned char _pad_0[0x968];
-    unsigned int murderCount;  // 968  src: GUESS (medium)
-    unsigned char _pad_96C[0x1A4];
-    unsigned char murder;  // B10  src: GUESS (low) (field of PlayerCharacter)
-    unsigned char _pad_B11[0x7];
-};
-static_assert(sizeof(Struct_14074c500_self) == 0xB18, "Struct_14074c500_self layout");
-}
 extern "C" unsigned char DAT_143244d00;
 extern "C" BGSSaveLoadManager* DAT_143223e60;
 extern "C" Main* DAT_143230530;
@@ -344,9 +333,8 @@ unsigned char PlayerCharacter::SetBit7ReturnPrevious(unsigned char bit /* src: G
 // sub_14074c500: sets flag at +0xB10 and increments counter at +0x968
 void PlayerCharacter::SetIsAMurderer_4c500() {
     SKD_FN(14074c500);
-    Struct_14074c500_self* self = (Struct_14074c500_self*)this;
-    self->murder = 1;
-    ++self->murderCount;
+    this->murder = 1;
+    ++this->crimeCounts[4];
 }
 
 // sub_1407544b0  name: PlayerCharacter::DeathMenu  // src: FO4_PDB (?DeathMenu@PlayerCharacter@@SAXD@Z, best candidate within its source file (tools: small pool), confidence: low: score 7.3, 2.6 above the next one)

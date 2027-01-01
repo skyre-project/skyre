@@ -166,8 +166,7 @@ char* BSTScatterTable::Construct_1403ddd60() {
 // sub_140626c70: init table object at a1 (power-of-two capacity, MM alloc of 0x18*cap slots, zeroed keys); returns a1.
 void* BSTScatterTable::Construct_140626c70() {
     SKD_FN(140626c70);
-    Struct_140626c70_self* self /* src: GUESS (medium) (table object being constructed, returned) */ = (Struct_140626c70_self*)this;
-    Struct_140626c70_self* table = self;  // src: GUESS (medium) (table object base, was a1)
+    Struct_140626c70_self* table = (Struct_140626c70_self*)this;  // src: GUESS (medium) (table object base, was a1)
     table->unk00 = 0;
     Struct_140626c70_keys* keys = (Struct_140626c70_keys*)&table->entryMap;  // src: GUESS (low) (key area, was t)
     Struct_140626c70_hdr* hdr = (Struct_140626c70_hdr*)&keys->tableBody;  // src: GUESS (medium) (header holding count/capacity/alloc, was v1)
@@ -215,7 +214,7 @@ void* BSTScatterTable::Construct_140626c70() {
         }
     }
     table->unk40 = 0;
-    return self;  // src: GUESS (low)
+    return this;  // src: GUESS (low)
 }
 
 // sub_140854890  name: BSTScatterTable::~BSTScatterTable  // src: GUESS (confidence: medium) (wrapper calls table dtor; frees entries array via MemoryManager::Deallocate, zeroes size and freeOff)

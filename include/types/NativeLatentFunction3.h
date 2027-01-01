@@ -74,8 +74,9 @@ struct NativeLatentFunction3 {
     clib::BSFixedString _name;                // 10  BSFixedString
     clib::BSFixedString _objName;             // 18  BSFixedString
     clib::BSFixedString _stateName;           // 20  BSFixedString
-    unsigned char _retType[0x8];                      // 28  TypeInfo
-    unsigned char _descTable[0x10];                    // 30  Internal::VDescTable
+    uint64_t _retType;                        // 28  TypeInfo
+    void* _descTable;                         // 30  Internal::VDescTable
+    unsigned char _pad_38[0x8];
     bool _isStatic;                           // 40
     bool _isCallableFromTasklet;              // 41
     bool _isLatent;                           // 42

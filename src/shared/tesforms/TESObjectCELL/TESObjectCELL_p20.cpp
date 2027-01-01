@@ -103,15 +103,6 @@ struct Struct_1402c0820_held {
 static_assert(sizeof(Struct_1402c0820_held) == 0x30, "Struct_1402c0820_held layout");
 }
 extern "C" void TESObjectREFR_RemoveWaterRefFromWaterSystem(void* self);
-namespace {
-// Struct_1402c1800_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402c1800_self {
-    unsigned char _pad_0[0x90];
-    unsigned char references[0x90];          // 90  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char spinLock[0x8];          // 120  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESObjectCELL)
-};
-static_assert(sizeof(Struct_1402c1800_self) == 0x128, "Struct_1402c1800_self layout");
-}
 // Opaque_1402c1800_pv: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1402c1800_pv;
 extern "C" int sub_1402ce1f0(void* a1, void* a2);
@@ -134,15 +125,6 @@ __forceinline void UnlockSpinLock(SpinLock* lock) {
         }
     }
 }
-}
-namespace {
-// Struct_1402c1ed0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402c1ed0_self {
-    unsigned char _pad_0[0x90];
-    unsigned char references[0x90];          // 90  src: SHAPE (embedded object: address only); name src: GUESS (low)
-    unsigned char spinLock[0x8];          // 120  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESObjectCELL)
-};
-static_assert(sizeof(Struct_1402c1ed0_self) == 0x128, "Struct_1402c1ed0_self layout");
 }
 namespace {
 // Struct_1402c1ed0_lock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -504,13 +486,12 @@ int TESObjectCELL::UnregisterAllWaterRefs() {
 // Draft fk04 checked line by line against the retail asm (2026-11-25); it was a trap stub.
 void TESObjectCELL::AddMapMarkersToList(long long val) {
     SKD_FN(1402c1800);
-    Struct_1402c1800_self* self = (Struct_1402c1800_self*)this;
     AutoMemContext tag(MC_GAME_MAP);
-    SpinLock* lock = (SpinLock*)&self->spinLock;
+    SpinLock* lock = (SpinLock*)&this->spinLock;
     BSRecursiveLock_Lock(lock, 0);
     long long v = val;
     Opaque_1402c1800_pv* pv = (Opaque_1402c1800_pv*)&v;
-    sub_1402ce1f0(&self->references, &pv);
+    sub_1402ce1f0(&this->references.pad08, &pv);
     UnlockSpinLock(lock);
 }
 
@@ -518,12 +499,11 @@ void TESObjectCELL::AddMapMarkersToList(long long val) {
 // sub_1402c1ed0: wait-on/acquire sub_1401b4d80 on this+0x120, then recursive-unlock (owner-tid check, count dec or owner clear + cmpxchg).
 unsigned long TESObjectCELL::Unlock_1402c1ed0() {
     SKD_FN(1402c1ed0);
-    Struct_1402c1ed0_self* self /* src: GUESS (high) */ = (Struct_1402c1ed0_self*)this;
-    Struct_1402c1ed0_lock* lock = (Struct_1402c1ed0_lock*)&self->spinLock;  // src: GUESS (high) lock word at +0x120, owner tid at +0, count at +4
+    Struct_1402c1ed0_lock* lock = (Struct_1402c1ed0_lock*)&this->spinLock;  // src: GUESS (high) lock word at +0x120, owner tid at +0, count at +4
     BSRecursiveLock_Lock(lock, 0);
     char zero = 0;  // src: GUESS (low) zero byte passed by address
     Opaque_1402c1ed0_zeroRef* zeroRef = (Opaque_1402c1ed0_zeroRef*)&zero;  // src: GUESS (low) pointer to the zero byte
-    sub_1402cdee0(&self->references, &zeroRef);
+    sub_1402cdee0(&this->references.pad08, &zeroRef);
     _mm_lfence();
     DWORD threadId = GetCurrentThreadId();  // src: GUESS (medium) current thread id
     // Only the owning thread may release; recursion count is at lock+4.

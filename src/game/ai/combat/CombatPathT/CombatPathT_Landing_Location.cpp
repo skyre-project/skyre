@@ -31,15 +31,6 @@ static_assert(sizeof(Struct_1408ebdb0_chain) == 0xC, "Struct_1408ebdb0_chain lay
 }
 
 namespace {
-// Struct_1408ebc10_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408ebc10_this {
-    unsigned char _pad_0[0x50];
-    unsigned char destination[0x8];  // 50  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408ebc10_this) == 0x58, "Struct_1408ebc10_this layout");
-}
-
-namespace {
 // Struct_1408ebce0_parent: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408ebce0_parent {
     unsigned char _pad_0[0x118];
@@ -66,7 +57,7 @@ void* CombatPathT_Landing_Location::SaveGame_1408ebc10(BGSSaveGameBuffer* writer
     SKD_FN(1408ebc10);
     ((CombatPath*)this)->CombatPath::SaveGame(writer);
     CombatPathRequestLanding_SaveGame(&this->request, writer);
-    return CombatPathDestinationLocation_SaveGame(((Struct_1408ebc10_this*)this)->destination, writer);
+    return CombatPathDestinationLocation_SaveGame(&this->destination, writer);
 }
 // sub_1408ebc50  name: CombatPathT<CombatPathRequestLanding,CombatPathDestinationLocation>::LoadGame  // src: LE_MAP (?LoadGame@?$CombatPathT@VCombatPathRequestLanding@@VCombatPathDestinationLocation@@@@UAEXPAVBGSLoadGameBuffer@@@Z, matched by vtable slot 0x4 of ?$CombatPathT@VCombatPathRequestLanding@@VCombatPathDestinationLocation@@)
 // body: MUDCRAB (unmapped/support/Function_8ebc50.cpp)
@@ -74,7 +65,7 @@ void CombatPathT_Landing_Location::LoadGame_1408ebc50(BGSLoadGameBuffer* r /* sr
     SKD_FN(1408ebc50);
     ((CombatPath*)this)->CombatPath::LoadGame(r);
     CombatPathRequestLanding_LoadGame(&this->request, r);
-    CombatPathDestinationLocation_LoadGame(((Struct_1408ebc10_this*)this)->destination, r);
+    CombatPathDestinationLocation_LoadGame(&this->destination, r);
     // state word at +0x14 (CombatPathT::state) selects a special case (value 6)
     if ((int)this->state == 6)
         CombatPath_Queue((CombatPath*)this);

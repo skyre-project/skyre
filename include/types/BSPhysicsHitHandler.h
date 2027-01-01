@@ -12,7 +12,9 @@ struct BSPhysicsHitHandler {
     SKD_METHOD unsigned char Remove(Actor* target /* src: GUESS (medium) */); // sub_1407dc630
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    unsigned char _pad_0[0xB0];
+    unsigned char _pad_0[0x8];
+    uint32_t unk08;                           // 08  src: SHAPE (as its methods read it)
+    unsigned char _pad_C[0xA4];
     uint32_t hitRecordCount;                 // B0  // src: GUESS (confidence: medium) (loop bound over the 0x20-byte per-actor records searched in Hit)
 };
 static_assert(offsetof(BSPhysicsHitHandler, hitRecordCount) == 0xB0, "BSPhysicsHitHandler layout");

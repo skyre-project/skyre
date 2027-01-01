@@ -33,7 +33,8 @@ struct JobListManager__ServingThread : public BSThread, public BSTSingletonSDM {
     unsigned char _pad_50[0x8];
     clib::BSEventFlag newWork;                // 58  BSEventFlag
     clib::BSEventFlag workDone;               // 60  BSEventFlag
-    unsigned char states[0x8];                        // 68  RUNNING_STATE [2]
+    unsigned char states[0x4];                // 68
+    int32_t command;                          // 6C  src: GUESS (confidence: low) (the name its methods used for it)
     bool bShutDown;                           // 70
     bool bProcessing;                         // 71
     bool bRunning;                            // 72

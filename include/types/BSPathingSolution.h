@@ -46,7 +46,8 @@ struct BSPathingSolution {
     __declspec(noinline) long long CopyTo(void* dst__p);          // sub_1411d9f40
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    unsigned char _pad_0[0x8];
+    uint32_t refCount;                        // 00  src: FO4_PDB (confidence: medium) BSPathingSolution::uiRefCount
+    unsigned char _pad_4[0x4];
     int32_t virtualNodeCapacity;             // 08  // src: GUESS (confidence: medium) (its sign bit selects inline or heap storage of the virtual node array)
     unsigned char _pad_C[0x4];
     void* virtualNodes;                      // 10  // src: GUESS (confidence: medium) (0x38-byte virtual pathing nodes, stored inline here or behind this pointer)

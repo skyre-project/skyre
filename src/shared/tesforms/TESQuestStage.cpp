@@ -7,15 +7,6 @@
 #include "types/TESForm.h"
 #include "global_names.h"  // global names
 struct TESFile;
-namespace {
-// Struct_1403e1640_out: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1403e1640_out {
-    unsigned short dataWord;               // 00  src: GUESS (low)
-    char stageFlags;                         // 02  src: GUESS (medium)
-    unsigned char _pad_3[0x5];
-};
-static_assert(sizeof(Struct_1403e1640_out) == 0x8, "Struct_1403e1640_out layout");
-}
 extern "C" char sub_1403e21a0(TESFile* self, void* out);
 namespace {
 // Struct_1403e1970_node_unk00: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_1403e1970_node::unk00; class not known)
@@ -52,15 +43,14 @@ extern "C" BGSStoryTeller* DAT_1421a36e8;
 // sub_1403e1640: validate FourCC 'INDX' on a2, then dispatch on a2+0x298 (<=0x17 reads 2 bytes into a1, else sub_1403e21a0)
 void TESQuestStage::Load(TESFile* self /* src: GUESS (high) */) {
     SKD_FN(1403e1640);
-    Struct_1403e1640_out* out /* src: GUESS (medium) */ = (Struct_1403e1640_out*)this;
     if (self && self->GetCurrentSubRecordType() == 0x58444E49) {  // 'INDX' FourCC
         if (self->currentform.formVersion <= 0x17u) {
             unsigned short dataWord = 0;  // src: GUESS (low)
             self->ReadData(&dataWord, 2u);
-            out->dataWord = (unsigned char)dataWord;
-            out->stageFlags = (char)(unsigned char)(dataWord >> 8);
+            this->dataWord = (unsigned char)dataWord;
+            this->stageFlags = (char)(unsigned char)(dataWord >> 8);
         } else {
-            sub_1403e21a0(self, out);
+            sub_1403e21a0(self, this);
         }
     }
 }
@@ -84,12 +74,12 @@ bool TESQuestStage::HasJournalEntry() {
 unsigned char TESQuestStage::SetDone(TESForm* form /* src: GUESS (medium) */, unsigned char handlerArg /* src: GUESS (low) */) {
     SKD_FN(1403e19b0);
     TESQuestStage* linkHeader /* src: GUESS (low) */ = (TESQuestStage*)this;
-    unsigned char headerFlags = *(linkHeader->stageFlags);  // src: GUESS (medium)
+    unsigned char headerFlags = linkHeader->stageFlags;  // src: GUESS (medium)
     unsigned char anyHandled = 0;  // src: GUESS (medium)
     if ((headerFlags & 1) == 0 || (form && (*(&((TESQuest*)form)->data.flags) & 8) != 0)) {
         unsigned char newFlags = headerFlags | 1;  // src: GUESS (medium)
         unsigned char logMask = newFlags & 6;  // src: GUESS (low)
-        *(linkHeader->stageFlags) = newFlags;
+        linkHeader->stageFlags = newFlags;
         if (newFlags & 8)
             TESQuest_SetEnabled_d0480((TESQuest*)form, 1);
         Struct_1403e19b0_cursor* cursor = (Struct_1403e19b0_cursor*)linkHeader->logEntries;  // src: GUESS (medium)

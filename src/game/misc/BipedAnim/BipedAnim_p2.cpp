@@ -1303,8 +1303,6 @@ __forceinline unsigned char Connect(Biped* biped, Part& part, bool isNew) {
     return isNew;
 }
 
-struct Struct_14021e080_base;
-
 }
 namespace {
 // Struct_14021e4d0_inner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -2674,9 +2672,8 @@ void BipedAnim::HideHeadTri(NiAVObject* object, unsigned int slot) {
 // locals: src: GUESS (confidence: high) (named from their use)
 unsigned char BipedAnim::CreateAnimationGraphManagerHolder(int index /* src: GUESS (high) */, TESForm* wearer /* src: GUESS (medium) */) {
     SKD_FN(14021e080);
-    Struct_14021e080_base* bipedAnimation /* src: GUESS (high) */ = (Struct_14021e080_base*)this;
     AutoMemContext tag(MC_HAVOK_BEHAVIOR);
-    Biped* const biped = (Biped*)bipedAnimation;
+    Biped* const biped = (Biped*)this;
     Part& part = biped->parts[index];
     Text name;
     const bool isNew = !part.graphManager && MakeGraph(biped, index, wearer, &name);

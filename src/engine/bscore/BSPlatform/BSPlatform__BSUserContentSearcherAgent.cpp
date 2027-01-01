@@ -656,14 +656,6 @@ struct Struct_14132e070_res {
 static_assert(sizeof(Struct_14132e070_res) == 0x10, "Struct_14132e070_res layout");
 }
 namespace {
-// Struct_14132e070_owner: a record only this function uses, as far as it is known; src: SHAPE (used as BSPlatform::BSUserContentSearcherAgent by the code it comes from or goes to, field names from there)
-struct Struct_14132e070_owner {
-    unsigned char _pad_0[0x8];
-    char* bethesdaPlatform;  // 08
-};
-static_assert(sizeof(Struct_14132e070_owner) == 0x10, "Struct_14132e070_owner layout");
-}
-namespace {
 // Struct_14132e070_mgr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14132e070_mgr {
     void* instance;  // 00  src: GUESS (medium)
@@ -1402,10 +1394,9 @@ int64_t BSPlatform__BSUserContentSearcherAgent::SearchPlayerContent_14132d250(in
 // sub_14132e070: dispatches bnet::Mods::ListAuthoredCollection async request
 uint64_t BSPlatform__BSUserContentSearcherAgent::ListAuthoredCollection(u64 doneCallback /* src: GUESS (medium) */) {
     SKD_FN(14132e070);
-    Struct_14132e070_owner* owner /* src: GUESS (low) */ = (Struct_14132e070_owner*)this;
     StdFuncGuard guard{doneCallback};
     uint64_t result = 0xFFFFFFFFFFFFFFFFULL;  // src: GUESS (medium)
-    if (BSPlatform_BSBethesdaPlatform_IsAvailable(owner->bethesdaPlatform)) {
+    if (BSPlatform_BSBethesdaPlatform_IsAvailable((char*)this->bethesdaPlatform)) {
         StackBlock blk;
         blk.req[0x04] = 0;
         blk.req[0x0C] = 0;
@@ -1424,7 +1415,7 @@ uint64_t BSPlatform__BSUserContentSearcherAgent::ListAuthoredCollection(u64 done
         ((Struct_14132e070_req*)blk.req)->unk330 = 0;
         blk.req[0x359] = 0;
 
-        ((Struct_14132e070_cb*)blk.cb)->owner = (uint64_t)owner;
+        ((Struct_14132e070_cb*)blk.cb)->owner = (uint64_t)this;
         ((Struct_14132e070_cb*)blk.cb)->callableStorage = vtbl_141af01e0;
         ((Struct_14132e070_cb*)blk.cb)->callable = blk.cb + 0x18;
         ((Struct_14132e070_cb*)blk.cb)->destroyCallable = &DestroyObject_3b810;

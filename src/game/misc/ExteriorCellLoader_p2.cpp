@@ -81,9 +81,8 @@ struct Pair {
 // Walks 0x18-stride handle entries under lock, swapping refcounted handles with TLS busy flag set; returns skipped count.
 unsigned int ExteriorCellLoader::ProcessPendingGridRequests() {
     SKD_FN(1402a2030);
-    Struct_1402a1b90* self /* src: GUESS (high) */ = (Struct_1402a1b90*)this;
-    Struct_1402a1b90* owner = self;  // src: GUESS (low)
-    BSReadWriteLock_LockForWrite(self);
+    Struct_1402a1b90* owner = (Struct_1402a1b90*)this;  // src: GUESS (low)
+    BSReadWriteLock_LockForWrite(this);
     unsigned int skipped = 0;  // src: GUESS (medium)
     Struct_1402a2030_cur* cur = 0;  // src: GUESS (medium)
     char* end = 0;  // src: GUESS (medium)
@@ -143,7 +142,7 @@ unsigned int ExteriorCellLoader::ProcessPendingGridRequests() {
                     cur = (Struct_1402a2030_cur*)range_out[0];
                 }
             } while ((char*)cur != stop);
-            owner = self;
+            owner = (Struct_1402a1b90*)this;
         }
     }
     if (held && _InterlockedExchangeAdd(held + 2, -1) == 1)

@@ -80,14 +80,6 @@ struct Struct_RefG_1406d2f90_p {
 }
 
 namespace {
-// Struct_1406cbd70_unkD0: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1406cbd70_unkD0 {
-    unsigned char _pad_0[0x38];
-    void* graphManagerHolder;  // 38  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_1406d7160_e: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1406d7160_e {
     unsigned char _pad_0[0x10];
@@ -585,14 +577,6 @@ struct Struct_1406d5550_DAT_14219e5c0 {
 };
 static_assert(sizeof(Struct_1406d5550_DAT_14219e5c0) == 0x164, "Struct_1406d5550_DAT_14219e5c0 layout");
 }
-namespace {
-// Struct_1406d5550_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1406d5550_self {
-    unsigned char _pad_0[0xA0];
-    unsigned char magicTarget[0x8];  // A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1406d5550_self) == 0xA8, "Struct_1406d5550_self layout");
-}
 extern "C" char* DAT_14219e5c0;
 extern "C" float DAT_1420766f0;
 extern "C" unsigned short DAT_1420766b0;
@@ -978,7 +962,7 @@ unsigned char Actor::GetFixedStringBoolFlag() {
     unsigned char result = 0;  // src: GUESS (medium) output byte written by the dispatched call
     FixedStrings* strings = FixedStrings_GetSingleton();  // src: GUESS (high) FixedStrings singleton, per known callee name
     // Embedded object at +0x38; its vtable slot 0x90 (index 0x12) is called. Slot name unknown.
-    ((IAnimationGraphManagerHolder*)(&(((Struct_1406cbd70_unkD0*)this)->graphManagerHolder)))->GetGraphVariableImpl3(&strings->bEquipOK, &result);
+    (&static_cast<IAnimationGraphManagerHolder&>(*this))->GetGraphVariableImpl3(&strings->bEquipOK, &result);
     return result;
 }
 
@@ -1498,7 +1482,7 @@ void Actor::Eat(char* alchemyItem /* src: GUESS (medium) */, ExtraDataList* extr
         magicCaster->ProcessQuickRelease((long long*)alchemyItem, 0, 0, 0);
         ((TESObjectREFR*)this)->RemoveItem((unsigned int*)&knownEffectMask, (TESForm*)alchemyItem, 1, 0, (long long)extraData, 0, 0, 0);
         if ((this) == TESObjectREFR_pPlayerRefr && ((Struct_1406d5550_DAT_14219e5c0*)UI_pInstance)->numPausesGame > 0)
-            MagicTarget_StartSpell(((Struct_1406d5550_self*)this)->magicTarget, alchemyItem);
+            MagicTarget_StartSpell(&static_cast<MagicTarget&>(*this), alchemyItem);
         IngredientItem_fSkillUseModifier = savedScale;
     }
 }

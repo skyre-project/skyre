@@ -1671,7 +1671,7 @@ unsigned BSScript__Internal__VirtualMachine::DispatchMethodCall_1414ba380(BSScri
             BSScript__StackFrame* frame = stack->top;
             Variant_1414ba380 frameVar;
             if (frame)
-                BSScript_Variable_Assign((unsigned long long*)&frameVar, (unsigned long long*)((void**)&frame->self.unk00));
+                BSScript_Variable_Assign((unsigned long long*)&frameVar, (unsigned long long*)((void**)&frame->self.typeTag));
             char* frameObj = *(char**)BSScript_Variable_AsObjectReference((unsigned*)&frameVar);
             char* curObj = objPtr.ptr;
             if (curObj == frameObj) {

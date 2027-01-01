@@ -42,15 +42,6 @@ static_assert(sizeof(Struct_140932540_HandleGuard_o) == 0x10, "Struct_140932540_
 }
 
 namespace {
-// Struct_140932540_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140932540_this {
-    unsigned char _pad_0[0x38];
-    void* unk38;  // 38
-};
-static_assert(sizeof(Struct_140932540_this) == 0x40, "Struct_140932540_this layout");
-}
-
-namespace {
 // Struct_140932540_DAT_143230778: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140932540_DAT_143230778 {
     unsigned char _pad_0[0x9C0];
@@ -235,7 +226,7 @@ HUDMenu* HUDMenu::Construct() {
     this->IMenu::Construct();
     *(void**)this = vtbl_141976708;
     *(void**)&static_cast<BSTEventSinkT<UserEventEnabledEvent>&>(*this) = vtbl_141976758;
-    ((Struct_140932540_this*)this)->unk38 = vtbl_141976770;
+    *(void**)&static_cast<BSTEventSinkT<BSRemoteGamepadEvent>&>(*this) = vtbl_141976770;
 
     char* objects = (char*)&this->objects;  // src: GUESS (high) (HUDMenu::objects at 0x40)
     BSTArrayHeapAllocator_ctor(objects);

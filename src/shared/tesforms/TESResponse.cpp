@@ -195,7 +195,6 @@ void TESResponse::KillSDM() {
 // sub_1403ec980: parse a TDRT record via bounds-checked reader (big-endian aware), fill out-struct, release reader.
 void TESResponse::Load(TESFile* rec /* src: GUESS (high) */) {
     SKD_FN(1403ec980);
-    Struct_1403ec8a0* out /* src: GUESS (medium) */ = (Struct_1403ec8a0*)this;
     if (!rec)
         return;
     if (rec->GetCurrentSubRecordType() != 0x54445254u)
@@ -207,26 +206,26 @@ void TESResponse::Load(TESFile* rec /* src: GUESS (high) */) {
     u64 dataEnd = reader.begin + reader.size;  // src: GUESS (high)
 
     if ((unsigned long long)reader.cur + 4 <= dataEnd) {
-        out->animFaceArchType = *(unsigned int*)reader.cur;
+        this->animFaceArchType = *(unsigned int*)reader.cur;
         if (reader.swap)
-            out->animFaceArchType = _byteswap_ulong(out->animFaceArchType);
+            this->animFaceArchType = _byteswap_ulong(this->animFaceArchType);
         reader.cur += 4;
     }
     if ((unsigned long long)reader.cur + 4 <= dataEnd) {
-        out->percent = *(unsigned int*)reader.cur;
+        this->percent = *(unsigned int*)reader.cur;
         if (reader.swap)
-            out->percent = _byteswap_ulong(out->percent);
+            this->percent = _byteswap_ulong(this->percent);
         reader.cur += 4;
     }
     if ((unsigned long long)reader.cur + 4 <= dataEnd) {
         unsigned int value = *(unsigned int*)reader.cur;  // src: GUESS (medium)
         if (reader.swap)
             value = _byteswap_ulong(value);
-        *(unsigned long long*)&out->unk08 = value;
+        this->topic = value;
         reader.cur += 4;
     }
     if ((unsigned long long)reader.cur + 1 <= dataEnd) {
-        out->responseNumber = *reader.cur;
+        this->responseID = *reader.cur;
         reader.cur += 1;
     }
     if ((unsigned long long)reader.cur + 1 <= dataEnd)
@@ -240,11 +239,11 @@ void TESResponse::Load(TESFile* rec /* src: GUESS (high) */) {
         unsigned int value = *(unsigned int*)reader.cur;  // src: GUESS (medium)
         if (reader.swap)
             value = _byteswap_ulong(value);
-        *(unsigned long long*)&out->voiceSound = value;
+        this->sound = value;
         reader.cur += 4;
     }
     if ((unsigned long long)reader.cur + 1 <= dataEnd) {
-        out->useEmotion = *reader.cur;
+        this->useEmotion = *reader.cur;
         reader.cur += 1;
     }
     if ((unsigned long long)reader.cur + 1 <= dataEnd)

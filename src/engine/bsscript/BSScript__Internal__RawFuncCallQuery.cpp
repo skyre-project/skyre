@@ -23,15 +23,6 @@ static_assert(sizeof(Struct_1414c65a0_members) == 0x18, "Struct_1414c65a0_member
 }
 
 namespace {
-// Struct_1414c65a0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1414c65a0_this {
-    unsigned char _pad_0[0x30];
-    unsigned long long selfPayload;  // 30  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1414c65a0_this) == 0x38, "Struct_1414c65a0_this layout");
-}
-
-namespace {
 // Struct_1414c65a0_inArray: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414c65a0_inArray {
     unsigned char _pad_0[0x8];
@@ -89,7 +80,7 @@ BSScript__Internal__RawFuncCallQuery* BSScript__Internal__RawFuncCallQuery::RawF
     BSFixedString_ctor_b1040((void**)&this->name, srcNames);  // src: GUESS (low)
     *(unsigned long long*)&this->self = 0;
     *(unsigned*)&this->self = 0;
-    ((Struct_1414c65a0_this*)this)->selfPayload = 0;
+    this->selfPayload = 0;
     BSScript_Variable_Assign((unsigned long long*)&this->self, srcData);  // src: GUESS (low)
     Struct_1414c65a0_members* members = (Struct_1414c65a0_members*)&this->args;  // src: GUESS (medium) (sub-object base)
     BSTArrayHeapAllocator_ctor((char*)members);

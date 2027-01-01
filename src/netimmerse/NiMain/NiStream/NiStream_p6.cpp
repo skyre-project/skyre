@@ -50,13 +50,12 @@ extern "C" __declspec(dllimport) int strncpy_s(char* d, unsigned long long n, co
 // sub_140ee8320: NiStream background-load init on self (+0x2f0 worker record, +0x2f8 load procedure, +0x108 name).
 unsigned int NiStream::InitBackgroundLoadThread() {
     SKD_FN(140ee8320);
-    Struct_140ee4420* self /* src: GUESS (high) */ = (Struct_140ee4420*)this;
     NiStream__BackgroundLoadProcedure* loadProc;  // src: GUESS (medium)
     char* allocRec;  // src: GUESS (medium)
     Struct_140ee8320_workerRec* workerRec;  // src: GUESS (medium)
     unsigned params[2];  // src: GUESS (medium)
-    self->unk2E0 = 0xffffffffu;
-    loadProc = (NiStream__BackgroundLoadProcedure*)self->unk2F8;
+    this->load = 0xffffffffu;
+    loadProc = (NiStream__BackgroundLoadProcedure*)this->backgroundLoadProcedure;
     if (!loadProc) {
         // One-time init of the memory manager before the first allocation.
         allocRec = (char*)MemoryManager::Instance().Allocate(0x10, 0, 0);
@@ -65,14 +64,14 @@ unsigned int NiStream::InitBackgroundLoadThread() {
         if (allocRec) {
             NiThreadProcedure_ctor(allocRec);
             *(void**)loadProc = NiStream_BackgroundLoadProcedure_vftable;
-            loadProc->stream = self;
+            loadProc->stream = this;
         } else {
             loadProc = 0;
         }
-        self->unk2F8 = loadProc;
+        this->backgroundLoadProcedure = loadProc;
     }
     workerRec = (Struct_140ee8320_workerRec*)sub_140eafeb0((char*)loadProc, 0xffffffffu);
-    self->loadThread = workerRec;
+    this->loadThread = workerRec;
     params[0] = 4;
     params[1] = 0xc;
     if (SetThreadAffinityFromConfig((NiThread*)workerRec, params)) {
@@ -80,9 +79,9 @@ unsigned int NiStream::InitBackgroundLoadThread() {
         workerRec->processor = params[0];
     }
     {
-        char* namePtr = (char*)&self->unk108;  // src: GUESS (medium)
+        char* namePtr = (char*)this->inputFilePath;  // src: GUESS (medium)
         if (*namePtr) {
-            NiThread* worker = (NiThread*)self->loadThread;  // src: GUESS (medium)
+            NiThread* worker = (NiThread*)this->loadThread;  // src: GUESS (medium)
             crt_NiFree((char*)worker->pcName);
             if (*namePtr) {
                 unsigned long long len = -1;  // src: GUESS (medium)
@@ -103,8 +102,8 @@ unsigned int NiStream::InitBackgroundLoadThread() {
             }
         }
     }
-    ((void (*)(char*, unsigned))NiThread_SetPriority_Thunk)((char*)self->loadThread, self->unk300);
-    unsigned int result = NiThread_Resume_Thunk(self->loadThread);  // src: GUESS (medium)
-    self->unk2D8 = 1;
+    ((void (*)(char*, unsigned))NiThread_SetPriority_Thunk)((char*)this->loadThread, this->unk300);
+    unsigned int result = NiThread_Resume_Thunk(this->loadThread);  // src: GUESS (medium)
+    this->backgroundLoadStatus = 1;
     return result;
 }

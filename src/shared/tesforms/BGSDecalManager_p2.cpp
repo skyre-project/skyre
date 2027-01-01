@@ -248,9 +248,8 @@ Struct_1401fee00* BGSDecalManager::Construct_1401feba0() {
 // with req = {src, force|DAT_1420792e8, src+0xc0 > 0, self+0xc, self+0x10, self+8, self+4, 0, extra}.
 void BGSDecalManager::AddDecal(DECAL_CREATION_DATA* data /* src: LE_MAP (type) */, bool force /* src: GUESS (high) */, u64 extra /* src: GUESS (medium) */) {
     SKD_FN(1401fef30);
-    Struct_1401fee00* self = (Struct_1401fee00*)this;
     AutoMemContext tag(MC_RENDER_DECAL);  // src: GUESS (low)
-    self->unk14 = 1;
+    this->finalize = 1;
     if (bDecals_Decals) {
         char* owner = (char*)data->avObject;  // src: GUESS (medium)
         if (owner) {
@@ -261,14 +260,14 @@ void BGSDecalManager::AddDecal(DECAL_CREATION_DATA* data /* src: LE_MAP (type) *
             if (dist <= fDecalLOD0_Display || data->modelSpace || force) {
                 NiNode* target = (NiNode*)(((void* (*)(char*))(*(const NiObject_vtbl**)owner)->AsNode)(owner));  // src: GUESS (medium); class: GUESS (confidence: medium) (read, not recorded)
                 if (target) {
-                    u32 c = self->unk08, b = self->skinnedDecalCount, a = self->simpleDecalCount;  // src: GUESS (low)
+                    u32 c = this->unk08, b = this->skinnedDecalCount, a = this->validSimpleDecalCount;  // src: GUESS (low)
                     Req r;  // src: GUESS (medium)
                     r.src = (float*)data;
                     r.has = data->sceneGraphIndex > 0;
                     r.a = a;
                     r.b = b;
                     r.c = c;
-                    r.d = self->unk04;
+                    r.d = this->unk04;
                     r.e = 0;
                     r.extra = extra;
                     r.flag = bForceAllDecals_Decals | (u8)force;

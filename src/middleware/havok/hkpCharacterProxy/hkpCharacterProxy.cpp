@@ -88,15 +88,6 @@ static_assert(sizeof(Struct_140ba0bb0_ent) == 0x29, "Struct_140ba0bb0_ent layout
 }
 
 namespace {
-// Struct_140ba0ff0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140ba0ff0_this {
-    unsigned char _pad_0[0x10];
-    unsigned char entityListener[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140ba0ff0_this) == 0x18, "Struct_140ba0ff0_this layout");
-}
-
-namespace {
 // Struct_140b9ffa0_v18: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b9ffa0_v18 {
     unsigned char _pad_0[0x150];
@@ -556,7 +547,7 @@ void hkpCharacterProxy::processTriggerVolumes(uintptr_t* volumes /* src: GUESS (
             }
             if ((*(unsigned char*)volumes & 1) == 0) {
                 if (this)
-                    ((void (*)(char* s, void* key))hkpEntity_removeEntityListener)(volume->rigidBody, (char*)((Struct_140ba0ff0_this*)this)->entityListener);
+                    ((void (*)(char* s, void* key))hkpEntity_removeEntityListener)(volume->rigidBody, &static_cast<hkpEntityListener&>(*this));
                 else
                     ((void (*)(char* s, void* key))hkpEntity_removeEntityListener)(volume->rigidBody, 0);
                 rr = 2;
@@ -574,7 +565,7 @@ void hkpCharacterProxy::processTriggerVolumes(uintptr_t* volumes /* src: GUESS (
                 arr.data[arr.count] = (void*)volume;
                 arr.count++;
                 if (this)
-                    hkpEntity_addEntityListener(volume->rigidBody, (char*)((Struct_140ba0ff0_this*)this)->entityListener);
+                    hkpEntity_addEntityListener(volume->rigidBody, &static_cast<hkpEntityListener&>(*this));
                 else
                     hkpEntity_addEntityListener(volume->rigidBody, 0);
                 rr = 1;
@@ -594,7 +585,7 @@ L29:
     cnt = this->overlappingTriggerVolumes.size;
     for (i = 0; i < cnt; i++) {
         tab = (void**)this->overlappingTriggerVolumes.data;
-        ((void (*)(char* s, void* key))hkpEntity_removeEntityListener)(((Struct_140ba0ff0_i*)tab[i])->rigidBody, (char*)((Struct_140ba0ff0_this*)this)->entityListener);
+        ((void (*)(char* s, void* key))hkpEntity_removeEntityListener)(((Struct_140ba0ff0_i*)tab[i])->rigidBody, &static_cast<hkpEntityListener&>(*this));
         tab = (void**)this->overlappingTriggerVolumes.data;
         o = (char*)tab[i];
         (*(void (**)(void*, char*, int))(*(char**)o + 0x18))(o, (char*)this, 2);

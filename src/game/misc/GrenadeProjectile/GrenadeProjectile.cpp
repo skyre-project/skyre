@@ -53,15 +53,6 @@ static_assert(sizeof(Struct_1407eb640_base) == 0xA8, "Struct_1407eb640_base layo
 }
 
 namespace {
-// Struct_1407eba00_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407eba00_this {
-    unsigned char _pad_0[0x30];
-    void* grenadeProjectileVtbl;  // 30  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407eba00_this) == 0x38, "Struct_1407eba00_this layout");
-}
-
-namespace {
 // Struct_1407ebb80_motionData: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407ebb80_motionData {
     unsigned char _pad_0[0xF0];
@@ -292,7 +283,7 @@ void* GrenadeProjectile::Destruct() {
     SKD_FN(1407eba00);
     (*(void**)this) = GrenadeProjectile_vftable;
     *(void**)&static_cast<BSHandleRefObject&>(*this) = GrenadeProjectile_vftable_BSHandleRefObject;
-    ((Struct_1407eba00_this*)this)->grenadeProjectileVtbl = GrenadeProjectile_vftable_BSTEventSink;
+    *(void**)&static_cast<BSTEventSinkT<BSAnimationGraphEvent>&>(*this) = GrenadeProjectile_vftable_BSTEventSink;
     *(void**)(&static_cast<IAnimationGraphManagerHolder&>(*this)) = GrenadeProjectile_vftable_IAnimationGraphManagerHolder;
     if (this->decalGroup) {
         BGSDecalGroup_RemoveAllDecals((unsigned char*)this->decalGroup);

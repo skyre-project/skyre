@@ -52,13 +52,19 @@ struct MapCameraStates__Transition {
     float unk5C;                              // 5C
     clib::NiPoint3 zoomOrigin;                // 60  NiPoint3
     unsigned char _pad_6C[0x4];
+    void* worldState;                         // 70  src: GUESS (confidence: low) (the name its methods used for it)
+    float thresholdZ;                         // 78  src: GUESS (confidence: low) (the name its methods used for it)
+    char hasTriggered;                        // 7C  src: GUESS (confidence: low) (the name its methods used for it)
+    unsigned char _pad_7D[0x3];
+    uint32_t moveMode;                        // 80  src: GUESS (confidence: low) (the name its methods used for it)
+    unsigned char _pad_84[0x4];
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD MapCameraStates__Transition* Destruct_140997330(char freeFlag /* src: GUESS (high) */); // sub_140997330
     SKD_METHOD char Exit();                             // sub_1409987c0
 };
 
-static_assert(sizeof(MapCameraStates__Transition) == 0x70, "MapCameraStates__Transition layout");
+static_assert(sizeof(MapCameraStates__Transition) == 0x88, "MapCameraStates__Transition layout");  // size: what the code frees
 static_assert(offsetof(MapCameraStates__Transition, _refCount) == 0x08, "MapCameraStates__Transition layout");
 static_assert(offsetof(MapCameraStates__Transition, pad0C) == 0x0C, "MapCameraStates__Transition layout");
 static_assert(offsetof(MapCameraStates__Transition, camera) == 0x10, "MapCameraStates__Transition layout");

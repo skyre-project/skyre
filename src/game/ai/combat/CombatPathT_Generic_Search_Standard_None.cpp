@@ -46,15 +46,6 @@ static_assert(sizeof(Struct_1408cd2d0_result) == 0xC, "Struct_1408cd2d0_result l
 }
 
 namespace {
-// Struct_1408cce90_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408cce90_this {
-    unsigned char _pad_0[0x80];
-    unsigned char searchPolicy[0x8];  // 80  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408cce90_this) == 0x88, "Struct_1408cce90_this layout");
-}
-
-namespace {
 // Struct_1408cd170_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408cd170_p {
     unsigned char _pad_0[0x8];
@@ -141,7 +132,7 @@ void CombatPathT_Generic_Search_Standard_None::SaveGame_1408cce90(BGSSaveGameBuf
             ((PolymorphicObject*)ref)->DeletingDtor(1);
     }
     CombatPathingGoalPolicySearch_SaveGame((char*)&this->unk40, buf);
-    CombatPathingSearchPolicyStandard_SaveGame((Struct_14089b3c0*)((Struct_1408cce90_this*)this)->searchPolicy, buf);
+    CombatPathingSearchPolicyStandard_SaveGame((Struct_14089b3c0*)this->searchPolicy, buf);
 }
 // sub_1408ccf40  name: CombatPathT<CombatPathRequestGeneric<CombatPathingGoalPolicySearch,CombatPathingSearchPolicyStandard>,CombatPathDestinationNone>::LoadGame  // src: LE_MAP (?LoadGame@?$CombatPathT@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicySearch@@VCombatPathingSearchPolicyStandard@@@@VCombatPathDestinationNone@@@@UAEXPAVBGSLoadGameBuffer@@@Z, matched by vtable slot 0x4 of ?$CombatPathT@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicySearch@@VCombatPathingSearchPolicyStandard@@@@VCombatPathDestinationNone@@)
 // sub_1408ccf40: refcounted pointer swap at self+0x38, then sub_1408c9b10/sub_1408e45b0 calls, conditional sub_1408d8fd0 when self->+0x14 == 6.
@@ -168,7 +159,7 @@ void CombatPathT_Generic_Search_Standard_None::UpdateDestination_1408ccf40(BGSLo
     if (result && _InterlockedExchangeAdd((volatile long*)(result + 8), -1) == 1)
         ((PolymorphicObject*)result)->DeletingDtor(1);
     CombatPathingGoalPolicySearch_LoadGame((char*)&this->unk40, arg);
-    CombatPathingSearchPolicyStandard_LoadGame((char*)((Struct_1408cce90_this*)this)->searchPolicy, arg);
+    CombatPathingSearchPolicyStandard_LoadGame((char*)this->searchPolicy, arg);
     if ((int)this->state == 6) {
         CombatPath_Queue((CombatPath*)this);
     }
@@ -240,7 +231,7 @@ void* CombatPathT_Generic_Search_Standard_None::GetOrCreatePathingRequest() {
         request->Construct();
         *(void**)request = CombatPathingRequestGeneric_CombatPathingRequestGeneric_CombatPathingGoalPolicySearch_CombatPa_vftable;
         VCombatPathDestinationNone_ctor((Struct_1408ce460*)((Struct_1408cd1e0_request*)request)->goalPolicy, (Struct_1408ce460*)&this->unk40);
-        _mm_storeu_si128((__m128i*)((Struct_1408cd1e0_request*)request)->searchPolicy, _mm_loadu_si128((__m128i*)((Struct_1408cce90_this*)this)->searchPolicy));
+        _mm_storeu_si128((__m128i*)((Struct_1408cd1e0_request*)request)->searchPolicy, _mm_loadu_si128((const __m128i*)this->searchPolicy));
     } else {
         result = 0;
     }

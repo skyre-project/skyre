@@ -70,18 +70,6 @@ static_assert(sizeof(Struct_1403e3da0_e_2) == 0x68, "Struct_1403e3da0_e_2 layout
 }
 
 namespace {
-// Struct_1403e3da0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1403e3da0_this {
-    unsigned char _pad_0[0x20];
-    unsigned char fullName[0x10];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char description[0x10];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char spellList[0x48];          // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char attackDataForm[0x8];           // 88  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403e3da0_this) == 0x90, "Struct_1403e3da0_this layout");
-}
-
-namespace {
 // Struct_1403e3da0_e: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403e3da0_e {
     unsigned char _pad_0[0x2];
@@ -320,7 +308,7 @@ bool TESRace::Load(TESFile* apFile /* name src: FO4_PDB */) {
                 *(unsigned long long*)&this->morphRace = readU32((char*)apFile);
                 break;
             case 0x43534544:  // 'DESC'
-                ::TESDescription_LoadDescriptionData(this ? (char*)((Struct_1403e3da0_this*)this)->description : 0, apFile);
+                ::TESDescription_LoadDescriptionData(this ? (char*)&static_cast<TESDescription&>(*this) : 0, apFile);
                 break;
             case 0x44414D56:  // 'VMAD'
                 this->LoadVMData(apFile);
@@ -355,7 +343,7 @@ bool TESRace::Load(TESFile* apFile /* name src: FO4_PDB */) {
             }
             case 0x444B5441:  // 'ATKD'
             case 0x524B5441:  // 'ATKR'
-                BGSAttackDataForm_Load((char*)((Struct_1403e3da0_this*)this)->attackDataForm, this, apFile);
+                BGSAttackDataForm_Load((char*)&static_cast<BGSAttackDataForm&>(*this), this, apFile);
                 break;
             case 0x444E424F:  // 'OBND'
                 this->LoadObjectBound(apFile);
@@ -446,7 +434,7 @@ bool TESRace::Load(TESFile* apFile /* name src: FO4_PDB */) {
                 break;
             }
             case 0x4C4C5546:  // 'FULL'
-                TESFullName_LoadFullNameChunk(this ? (char*)((Struct_1403e3da0_this*)this)->fullName : 0, apFile);
+                TESFullName_LoadFullNameChunk(this ? (char*)&static_cast<TESFullName&>(*this) : 0, apFile);
                 break;
             case 0x4D414E41: {  // 'ANAM'
                 char* buf = (char*)_alloca(apFile->actualChunkSize);  // src: GUESS (medium)
@@ -565,7 +553,7 @@ bool TESRace::Load(TESFile* apFile /* name src: FO4_PDB */) {
                 break;
             }
             case 0x4F4C5053:  // 'SPLO'
-                TESSpellList_AddSpell_f1ab0((char*)((Struct_1403e3da0_this*)this)->spellList, readU32((char*)apFile));
+                TESSpellList_AddSpell_f1ab0((char*)&static_cast<TESSpellList&>(*this), readU32((char*)apFile));
                 break;
             case 0x504E4954: {  // 'TINP'
                 if (!tint) goto nullTint;

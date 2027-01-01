@@ -18,15 +18,12 @@ struct CombatPathingGoalPolicySearch {
     __declspec(noinline) void Destruct_1408ce7d0();               // sub_1408ce7d0
     static __declspec(noinline) int GetClassType();               // sub_1408cfa70
 
-    // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    uint32_t actorHandle;                    // 00  // src: FO4_PDB (confidence: high) CombatPathingGoalPolicySearch::hActor (handle written first in SaveGame in both games)
+    uint32_t actorHandle;                     // 00  // src: FO4_PDB (confidence: high) CombatPathingGoalPolicySearch::hActor (handle written first in SaveGame in both games)
     unsigned char _pad_4[0x4];
-    void* losGridMap;                        // 08  // src: GUESS (confidence: medium) (counted reference destroyed as a line of sight grid map)
-    clib::BSTArray<void> ignoreLocationArray;    // 10  BSTArray  // src: FO4_PDB (confidence: high) CombatPathingGoalPolicySearch::IgnoreLocationArray (array of 12 byte points resized and filled in LoadGame in both games) // size: src: FO4_PDB (confidence: high) CombatPathingGoalPolicySearch::IgnoreLocationArray.iSize (record count saved before the points in SaveGame in both games)
-    uint32_t searchLocation;                 // 28  // src: FO4_PDB (confidence: medium) (CombatPathingGoalPolicySearch::SearchLocation)
-    uint32_t unk2C;                          // 2C
-    uint32_t unk30;                          // 30
+    void* losGridMap;                         // 08  // src: GUESS (confidence: medium) (counted reference destroyed as a line of sight grid map)
+    clib::BSTArray<void> ignoreLocationArray; // 10  BSTArray  // src: FO4_PDB (confidence: high) CombatPathingGoalPolicySearch::IgnoreLocationArray (array of 12 byte points resized and filled in LoadGame in both games) // size: src: FO4_PDB (confidence: high) CombatPathingGoalPolicySearch::IgnoreLocationArray.iSize (record count saved before the points in SaveGame in both games)
+    clib::NiPoint3 searchLocation;            // 28  // src: FO4_PDB (confidence: medium) (CombatPathingGoalPolicySearch::SearchLocation)
     unsigned char _pad_34[0x4];
-    void* losMap;                            // 38  // src: GUESS (confidence: medium) (counted reference destroyed with the BSPathingLOSMap destructor)
+    void* losMap;                             // 38  // src: GUESS (confidence: medium) (counted reference destroyed with the BSPathingLOSMap destructor)
 };
-static_assert(offsetof(CombatPathingGoalPolicySearch, losMap) == 0x38, "CombatPathingGoalPolicySearch layout");
+static_assert(sizeof(CombatPathingGoalPolicySearch) == 0x40, "CombatPathingGoalPolicySearch layout");

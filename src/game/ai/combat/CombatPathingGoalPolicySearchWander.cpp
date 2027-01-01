@@ -91,21 +91,6 @@ struct Struct_1408c9eb0_rec {
 static_assert(sizeof(Struct_1408c9eb0_rec) == 0x20, "Struct_1408c9eb0_rec layout");
 }
 namespace {
-// Struct_1408c9eb0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-// field names: those of CombatPathingGoalPolicySearchWander at the same offsets
-struct Struct_1408c9eb0_self {
-    unsigned char _pad_0[0x8];
-    void* searchVolume;                        // 08
-    float wanderX;                        // 10  src: GUESS (medium)
-    float wanderY;                        // 14  src: GUESS (medium)
-    float wanderZ;                        // 18  src: GUESS (medium)
-    unsigned char _pad_1C[0x4];
-    void* losMap;                        // 20
-    void* search;                        // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408c9eb0_self) == 0x30, "Struct_1408c9eb0_self layout");
-}
-namespace {
 // Struct_1408c9eb0_xform: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408c9eb0_xform {
     unsigned char _pad_0[0x40];
@@ -195,18 +180,17 @@ int CombatPathingGoalPolicySearchWander::IsGoal(void* entry__p) {
 // sub_1408c9eb0: updates self cached handle/transform state from node (scene node), returns node->+0x168 record.
 void* CombatPathingGoalPolicySearchWander::Setup(CombatNavmeshSearchT* node /* src: GUESS (medium) */) {
     SKD_FN(1408c9eb0);
-    Struct_1408c9eb0_self* self /* src: GUESS (medium) */ = (Struct_1408c9eb0_self*)this;
     char* newObj = 0;  // src: GUESS (medium)
-    if (!self->searchVolume) {
+    if (!this->searchVolume) {
         TESObjectREFR* handleOut = 0;  // src: GUESS (medium)
-        BSPointerHandleManagerInterface_GetSmartPointer_8ff80(self, &handleOut);
+        BSPointerHandleManagerInterface_GetSmartPointer_8ff80(this, &handleOut);
         TESObjectREFR* smartPtr = handleOut;  // src: GUESS (medium)
         if (smartPtr) {
             void** hostRec = (void**)((Struct_1408c9eb0_smartPtr*)smartPtr)->combatController;  // src: GUESS (low)
             if (hostRec) {
                 Struct_1408c9eb0_hostNode* hostNode = (Struct_1408c9eb0_hostNode*)*hostRec;  // src: GUESS (low)
                 if (hostNode)
-                    BSTSmartPointer_CombatSearchVolume_assign(&self->searchVolume, &hostNode->losGridMap);
+                    BSTSmartPointer_CombatSearchVolume_assign(&this->searchVolume, &hostNode->losGridMap);
             }
         }
         if (smartPtr) {
@@ -216,38 +200,38 @@ void* CombatPathingGoalPolicySearchWander::Setup(CombatNavmeshSearchT* node /* s
                 ptrBase->DeleteThis();
         }
     }
-    if (self->searchVolume) {
+    if (this->searchVolume) {
         Struct_141202bd0* obj = (Struct_141202bd0*)MemoryManager::Instance().Allocate(0x78, 0, 0);  // src: GUESS (medium)
         if (obj) {
-            Struct_1408c9eb0_xform* xform = (Struct_1408c9eb0_xform*)self->searchVolume;  // src: GUESS (medium)
+            Struct_1408c9eb0_xform* xform = (Struct_1408c9eb0_xform*)this->searchVolume;  // src: GUESS (medium)
             float tri[3];  // src: GUESS (medium)
             tri[0] = xform->originX;
             tri[1] = xform->originY;
             tri[2] = xform->originZ;
             newObj = BSPathingLOSMap_ctor(obj, tri, xform->radius);  // retail xmm2 = [xform+0x70]
         }
-        char* oldObj = (char*)self->losMap;  // src: GUESS (medium)
+        char* oldObj = (char*)this->losMap;  // src: GUESS (medium)
         if (newObj != oldObj) {
             if (newObj)
                 _InterlockedIncrement((volatile long*)(newObj + 0x70));
-            self->losMap = newObj;
+            this->losMap = newObj;
             // release the previous object; destroy at last reference
             if (oldObj && _InterlockedExchangeAdd((volatile long*)(oldObj + 0x70), -1) == 1) {
                 BSPathingLOSMap_dtor(oldObj);
                 operator_delete_sized(oldObj, 0x78);
             }
         }
-        BSPathingLOSGridMap_SetLOSMapFromSeenTriangles(self->searchVolume, &self->losMap);
+        BSPathingLOSGridMap_SetLOSMapFromSeenTriangles(this->searchVolume, &this->losMap);
     }
     float epsilon = fCombatSearchWanderDistance;  // src: GUESS (low)
     float negEps = -epsilon;  // src: GUESS (low)
     float dy = BSRandom_Float(negEps, epsilon);  // src: GUESS (low)
     float dx = BSRandom_Float(negEps, epsilon);  // src: GUESS (low)
     Struct_1408c9eb0_rec* rec = (Struct_1408c9eb0_rec*)node->request;  // src: GUESS (medium)
-    self->wanderX = dx + rec->targetX;
-    self->wanderY = dy + rec->targetY;
-    self->wanderZ = rec->targetZ;
-    self->search = node;
+    this->wanderLocation.x = dx + rec->targetX;
+    this->wanderLocation.y = dy + rec->targetY;
+    this->wanderLocation.z = rec->targetZ;
+    this->search = node;
     return rec;  // src: GUESS (low)
 }
 
@@ -290,7 +274,7 @@ char* CombatPathingGoalPolicySearchWander::sub_1408ce940(void* src__p) {
     CombatPathingGoalPolicySearchWander* dst /* src: GUESS (high) */ = this;
     CombatPathingGoalPolicySearchWander* src /* src: GUESS (high) */ = (CombatPathingGoalPolicySearchWander*)src__p;
     long neg = -1;  // src: GUESS (high) (decrement delta for _InterlockedExchangeAdd)
-    dst->unk00 = src->unk00;
+    dst->actorHandle = src->actorHandle;
     Struct_1408ce940_srcRc* srcRc = (Struct_1408ce940_srcRc*)src->searchVolume;  // src: GUESS (medium)
     Struct_1408ce940_dstRc* dstRc = (Struct_1408ce940_dstRc*)dst->searchVolume;  // src: GUESS (medium)
     if ((char*)srcRc != (char*)dstRc) {
@@ -300,9 +284,9 @@ char* CombatPathingGoalPolicySearchWander::sub_1408ce940(void* src__p) {
         if (dstRc && _InterlockedExchangeAdd((volatile long*)&dstRc->refCount, neg) == 1)
             ((PolymorphicObject*)dstRc)->DeletingDtor(1);
     }
-    dst->unk10 = src->unk10;
-    dst->unk14 = src->unk14;
-    dst->unk18 = src->unk18;
+    dst->wanderLocation.x = src->wanderLocation.x;
+    dst->wanderLocation.y = src->wanderLocation.y;
+    dst->wanderLocation.z = src->wanderLocation.z;
     Struct_141202c70* srcRc2 = (Struct_141202c70*)src->losMap;  // src: GUESS (medium)
     Struct_141202c70* dstRc2 = (Struct_141202c70*)dst->losMap;  // src: GUESS (medium)
     if (srcRc2 != dstRc2) {

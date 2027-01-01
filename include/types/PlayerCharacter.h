@@ -614,7 +614,8 @@ struct PlayerCharacter : public Character {
     clib::PlayerActionObject playerActionObjects[15]; // 7EC  PlayerActionObject [15]
     uint32_t mostRecentAction;                // 8A0  PLAYER_ACTION
     uint32_t actorDoingPlayerCommand;         // 8A4  ActorHandle
-    unsigned char grabSpring[0x28];                    // 8A8  BSTSmallArray<hkRefPtr<bhkMouseSpringAction>, 4>
+    unsigned char grabSpring[0x8];            // 8A8
+    unsigned char grabSprings[0x20];          // 8B0  src: GUESS (confidence: low) (the name its methods used for it)
     int32_t grabSpringsSize;                  // 8D0  std::int32_t  // src: FO4_PDB (confidence: high) PlayerCharacter::GrabSpringA.iSize (same test in CanRun and StartGrabObject)
     unsigned char _pad_8D4[0x4];
     uint32_t grabbedObject;                   // 8D8  ObjectRefHandle

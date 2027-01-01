@@ -47,6 +47,17 @@ struct BSIsActiveModifier_vtbl {
 static_assert(sizeof(BSIsActiveModifier_vtbl) == 0xC8, "BSIsActiveModifier vtable");
 
 struct BSIsActiveModifier : public hkbModifier {
+    uint8_t unk50;                            // 50  src: SHAPE (as its methods read it)
+    uint8_t unk51;                            // 51  src: SHAPE (as its methods read it)
+    uint8_t unk52;                            // 52  src: SHAPE (as its methods read it)
+    uint8_t unk53;                            // 53  src: SHAPE (as its methods read it)
+    uint8_t unk54;                            // 54  src: SHAPE (as its methods read it)
+    uint8_t unk55;                            // 55  src: SHAPE (as its methods read it)
+    uint8_t unk56;                            // 56  src: SHAPE (as its methods read it)
+    uint8_t unk57;                            // 57  src: SHAPE (as its methods read it)
+    uint8_t unk58;                            // 58  src: SHAPE (as its methods read it)
+    uint8_t unk59;                            // 59  src: SHAPE (as its methods read it)
+    unsigned char _pad_5A[0x6];
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~BSIsActiveModifier();               // slot 000
     virtual void Activate(void* context) override;      // slot 004  retail: sub_140bb8550
@@ -65,7 +76,7 @@ struct BSIsActiveModifier : public hkbModifier {
     SKD_METHOD bool Activate_140bb8550();               // sub_140bb8550
 };
 
-static_assert(sizeof(BSIsActiveModifier) == 0x50, "BSIsActiveModifier layout");
+static_assert(sizeof(BSIsActiveModifier) == 0x60, "BSIsActiveModifier layout");  // size: what the code frees
 // inherit.py: sizeof was 0x48, the known prefix; the declared bases end at 0x50
 static_assert(offsetof(BSIsActiveModifier, memSizeAndFlags) == 0x08, "BSIsActiveModifier layout");
 static_assert(offsetof(BSIsActiveModifier, referenceCount) == 0x0A, "BSIsActiveModifier layout");

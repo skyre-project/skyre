@@ -78,7 +78,7 @@ long long NiControllerSequence__InterpArrayItem::RegisterStreamables(long long a
     void* first = objects->interpolator;  // src: GUESS (medium)
     if (first)
         result = (*(long long (**)(void*))(*(char**)first + 0xD0))(first);
-    void* second = objects->unk08;  // src: GUESS (medium)
+    void* second = objects->interpCtlr;  // src: GUESS (medium)
     if (second)
         return (*(long long (**)(void*, long long))(*(char**)second + 0xD0))(second, arg);
     return result;
@@ -90,7 +90,7 @@ void NiControllerSequence__InterpArrayItem::SaveBinary(void* target__p) {
     NiControllerSequence__InterpArrayItem* pair /* src: GUESS (low) */ = (NiControllerSequence__InterpArrayItem*)this;
     NiStream* target /* src: GUESS (low) */ = (NiStream*)target__p;
     ((NiStream*)target)->SaveLinkID((NiObject*)pair->interpolator);
-    ((NiStream*)target)->SaveLinkID((NiObject*)pair->unk08);
+    ((NiStream*)target)->SaveLinkID((NiObject*)pair->interpCtlr);
     NiStreamSaveBinary(*(NiStream*)target, *(unsigned char*)&pair->priority);
 }
 
@@ -98,11 +98,9 @@ void NiControllerSequence__InterpArrayItem::SaveBinary(void* target__p) {
 // Compares two records: vfunc+0xe0 equality on pointer fields at +0 and +8, then byte at +0x19.
 bool NiControllerSequence__InterpArrayItem::IsEqual(void* recordB__p) {
     SKD_FN(140f59ab0);
-    Struct_140f59ab0_recB* recordA /* src: GUESS (low) */ = (Struct_140f59ab0_recB*)this;
     Struct_140f59ab0_recB* recordB /* src: GUESS (low) */ = (Struct_140f59ab0_recB*)recordB__p;
-    Struct_140f59ab0_recB* recA = recordA;  // src: GUESS (medium)
     Struct_140f59ab0_recB* recB = recordB;  // src: GUESS (medium)
-    void* ptrA = recA->interpolator;  // src: GUESS (medium)
+    void* ptrA = this->interpolator;  // src: GUESS (medium)
     Opaque_140f59ab0_ptrB* ptrB = (Opaque_140f59ab0_ptrB*)recB->interpolator;  // src: GUESS (medium)
     // vfunc at +0xE0 (slot 0x1C) is an equality test on the sub-object.
     if (ptrA) {
@@ -111,14 +109,14 @@ bool NiControllerSequence__InterpArrayItem::IsEqual(void* recordB__p) {
     } else if (ptrB) {
         return false;
     }
-    void* subA = recA->unk08;  // src: GUESS (medium)
+    void* subA = this->interpCtlr;  // src: GUESS (medium)
     Opaque_140f59ab0_subB* subB = (Opaque_140f59ab0_subB*)recB->unk08;  // src: GUESS (medium)
     if (!subA) {
         if (!subB)
-            return recA->priority == recB->priority;
+            return (char)this->priority == recB->priority;
         return false;
     }
     if (!subB || !(*(unsigned char (**)(void*, void*))(*(char**)subA + 0xE0))(subA, subB))
         return false;
-    return recA->priority == recB->priority;
+    return (char)this->priority == recB->priority;
 }

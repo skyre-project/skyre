@@ -30,7 +30,7 @@ extern "C" void** sub_141334a00(BSAsyncRequest* self, void* base /* src: GUESS (
     Struct_141334a00_rdi* rdi;
     BSAsyncRequestBase_ctor((void**)self, base);
     *(void**)self = BSPlatform_BSAsyncRequest_std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_BSPlatform_BSUserConten;
-    rdi = (Struct_141334a00_rdi*)&self->unk48;
+    rdi = (Struct_141334a00_rdi*)&self->callback;
     rdi->callback = 0;
     rcx = source->callback;
     if (rcx) {

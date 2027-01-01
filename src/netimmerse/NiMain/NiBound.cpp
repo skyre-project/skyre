@@ -260,9 +260,8 @@ bool NiBound::FindIntersect(float dt, const float* sphereA, void* velA__p, const
 // sub_140eff4a0  name: NiBound::LoadBinary  // src: FO4_PDB (NiBound::LoadBinary, grow rv6 G1)
 void NiBound::LoadBinary(NiStream* kStream /* name src: FO4_PDB */) {
     SKD_FN(140eff4a0);
-    Struct_140ff4150* dst /* src: GUESS (medium) */ = (Struct_140ff4150*)this;
-    ReadNiPoint3(dst, kStream);
-    NiStreamLoadBinary(*kStream, (unsigned int*)(&dst->unk0C), 1);
+    ReadNiPoint3(this, kStream);
+    NiStreamLoadBinary(*kStream, (unsigned int*)&this->radius, 1);
 }
 
 // sub_140eff500  name: NiBound::SaveBinary  // src: FO4_PDB (NiBound::SaveBinary, grow rv6 G1)

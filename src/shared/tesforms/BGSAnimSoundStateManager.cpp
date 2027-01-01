@@ -42,14 +42,6 @@ struct Struct_1401f4700_unk10_el {
 }
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 namespace {
-// Struct_1401f4700_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1401f4700_a1 {
-    unsigned char _pad_0[0x40];
-    unsigned char lock[0x8];  // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1401f4700_a1) == 0x48, "Struct_1401f4700_a1 layout");
-}
-namespace {
 // Struct_1401f4700_e: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401f4700_e {
     unsigned char _pad_0[0x8];
@@ -344,7 +336,7 @@ BSEventNotifyControl BGSAnimSoundStateManager::ProcessEvent_1401f4700(void* a2__
             }
 
             if (descriptor && BGSAudio_SoundDistanceTest(descriptor, (float*)(ref.p + 0x54))) {
-                LockGuard lg((volatile unsigned long*)((Struct_1401f4700_a1*)this)->lock);
+                LockGuard lg((volatile unsigned long*)this->lock);
                 unsigned int hash;
                 BSCRC32_CRC_4Bytes(&hash, formId);
                 char* entries = ((char*)this->soundMapsByFormID.entries);
@@ -413,7 +405,7 @@ BSEventNotifyControl BGSAnimSoundStateManager::ProcessEvent_1401f4700(void* a2__
     if (cmd == g_strSoundStop) {
         bool found = false;
         {
-            LockGuard lg((volatile unsigned long*)((Struct_1401f4700_a1*)this)->lock);
+            LockGuard lg((volatile unsigned long*)this->lock);
             unsigned int hash;
             BSCRC32_CRC_4Bytes(&hash, formId);
             char* entries = ((char*)this->soundMapsByFormID.entries);
@@ -441,7 +433,7 @@ BSEventNotifyControl BGSAnimSoundStateManager::ProcessEvent_1401f4700(void* a2__
         bool found = false;
         Struct_1401f4700_subMap* subMap = nullptr;
         {
-            LockGuard lg((volatile unsigned long*)((Struct_1401f4700_a1*)this)->lock);
+            LockGuard lg((volatile unsigned long*)this->lock);
             unsigned int hash;
             BSCRC32_CRC_4Bytes(&hash, formId);
             char* entries = ((char*)this->soundMapsByFormID.entries);
@@ -508,7 +500,7 @@ BSEventNotifyControl BGSAnimSoundStateManager::ProcessEvent_1401f4700(void* a2__
             }
         }
     } else if (cmd == g_strSoundAnimationEnd) {
-        LockGuard lg((volatile unsigned long*)((Struct_1401f4700_a1*)this)->lock);
+        LockGuard lg((volatile unsigned long*)this->lock);
         unsigned int hash;
         BSCRC32_CRC_4Bytes(&hash, formId);
         char* entries = ((char*)this->soundMapsByFormID.entries);

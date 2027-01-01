@@ -291,14 +291,6 @@ struct Buf {
     ~Buf() { BGSSaveGameBuffer_dtor((BGSSaveGameBuffer*)d); }
 };
 }
-namespace {
-// Struct_14061a410_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14061a410_ctx {
-    unsigned char _pad_0[0xA0];
-    unsigned char initPackageLocations[0x8];  // A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14061a410_ctx) == 0xA8, "Struct_14061a410_ctx layout");
-}
 extern "C" unsigned int* BSPointerHandleManager_GetHandle(void* outHandle /* src: GUESS (medium) */, TESObjectREFR* refr /* src: GUESS (medium) */);  // 14017e4b0
 extern "C" bool BSTScatterTable_InsertOrAssign_1abb0(void* table /* src: GUESS (low) */, void* key /* src: GUESS (low) */, void* value /* src: GUESS (low) */, void* flagOut /* src: GUESS (low) */);  // 14061abb0
 extern "C" int DAT_14219e55c;
@@ -727,29 +719,27 @@ BGSSaveLoadGame* BGSSaveLoadGame::Construct_140615280() {
 // Teardown: releases owned object at +0x330, member slots at +0x318..+0x30, then tail-calls base teardown sub_1401c6a00.
 void BGSSaveLoadGame::Destruct_140615400() {
     SKD_FN(140615400);
-    Struct_1401c6a00* obj /* src: GUESS (medium) */ = (Struct_1401c6a00*)this;
-    Struct_1401c6a00* self = obj;  // src: GUESS (high)
-    Opaque_140615400_owned* owned = (Opaque_140615400_owned*)self->unk330;  // src: GUESS (medium)
+    Opaque_140615400_owned* owned = (Opaque_140615400_owned*)this->changesMap;  // src: GUESS (medium)
     if (owned) {
         // Owned object is torn down, then freed with its 0x38-byte size.
         BGSSaveLoadChangesMap_dtor(owned);  // ReleaseAndClearEntries
         operator_delete_sized(owned, 0x38);
     }
-    if (self->unk318) {
-        BSTArrayHeapAllocator_Deallocate(&self->unk318);  // BSTArrayBase::FreeBuffer
-        self->unk328 = 0;
+    if (this->loadFormData.data) {
+        BSTArrayHeapAllocator_Deallocate(&this->loadFormData);  // BSTArrayBase::FreeBuffer
+        this->loadFormData.size = 0;
     }
-    BSTArrayBase_dtor_e0ca0(&self->unk328);
-    BSTArrayHeapAllocator_dtor(&self->unk318);
-    BGSSaveLoadHistory_dtor(&self->unk300[0]);  // ReleasePointerArray
-    BGSSaveLoadFormIDMap_dtor(&self->unk298[0]);  // TESForm::ResetSubobjects
-    BGSSaveLoadQueuedSubBufferMap_dtor(&self->unk208[0]);  // ClearSlotEntries
-    sub_140612e60(&self->unk188[0]);
-    BSTHashMap_dtor_93b10(&self->unk160[0]);  // BSTArray16_ReleaseEntries
-    sub_140631740(&self->unkC8[0]);  // ElementContainer::Reset
-    sub_14061b060(&self->unkA0[0]);  // ReleaseHandleArrayEntries
-    BGSSaveLoadFormIDMap_dtor(&self->unk30[0]);  // TESForm::ResetSubobjects
-    TESFileCollection_dtor(obj);  // TESFormHandlePair::~TESFormHandlePair (base teardown, tail call)
+    BSTArrayBase_dtor_e0ca0(&this->loadFormData.size);
+    BSTArrayHeapAllocator_dtor(&this->loadFormData);
+    BGSSaveLoadHistory_dtor(&this->history);  // ReleasePointerArray
+    BGSSaveLoadFormIDMap_dtor(&this->formIDMap);  // TESForm::ResetSubobjects
+    BGSSaveLoadQueuedSubBufferMap_dtor(&this->queuedSubBuffersMap);  // ClearSlotEntries
+    sub_140612e60(&this->reconstructFormsMap);
+    BSTHashMap_dtor_93b10(&this->changedFormIDs.pad08);  // BSTArray16_ReleaseEntries
+    sub_140631740(&this->references);  // ElementContainer::Reset
+    sub_14061b060(&this->queuedInitPackageLocations.pad08);  // ReleaseHandleArrayEntries
+    BGSSaveLoadFormIDMap_dtor(&this->worldspaceFormIDMap);  // TESForm::ResetSubobjects
+    TESFileCollection_dtor(this);  // TESFormHandlePair::~TESFormHandlePair (base teardown, tail call)
 }
 
 // sub_140616740  name: BGSSaveLoadGame::ShouldUnloadForm  // src: FO4_PDB (order: between 140616430 and 140616c40; bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 126, here 108)
@@ -878,7 +868,6 @@ void BGSSaveLoadGame::SavePluginList(NiBinaryStream* record /* src: GUESS (mediu
 // sub_14061a410: if vfunc(0x18) > 0, read flags/field, resolve value via sub_14017e4b0 or global, call sub_14061abb0.
 void BGSSaveLoadGame::QueueInitPackageLocations(TESObjectREFR* ref /* src: GUESS (medium) */) {
     SKD_FN(14061a410);
-    Struct_14061a410_ctx* ctx /* src: GUESS (low) */ = (Struct_14061a410_ctx*)this;
     char flagOut;  // src: GUESS (low)
     int resolvedValue;  // src: GUESS (low)
     int refFormID;  // src: GUESS (medium)
@@ -891,7 +880,7 @@ void BGSSaveLoadGame::QueueInitPackageLocations(TESObjectREFR* ref /* src: GUESS
             resolvedValue = BSUntypedPointerHandle_16_10_hNull;
         else
             BSPointerHandleManager_GetHandle(&resolvedValue, ref);
-        BSTScatterTable_InsertOrAssign_1abb0(&ctx->initPackageLocations, &refFormID, &resolvedValue, &flagOut);
+        BSTScatterTable_InsertOrAssign_1abb0(&this->queuedInitPackageLocations.pad08, &refFormID, &resolvedValue, &flagOut);
     }
 }
 

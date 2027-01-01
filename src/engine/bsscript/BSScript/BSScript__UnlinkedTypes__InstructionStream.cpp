@@ -767,13 +767,12 @@ void BSScript__UnlinkedTypes__InstructionStream::ForEachInstruction(BSScript__Un
 // sub_1414d86c0: builds a CollectStringsFunctor (vtbl 0x141b2d2a0, a2) on the stack and calls sub_1414d85d0(a1, &functor) under an EH frame.
 void BSScript__UnlinkedTypes__InstructionStream::AddToStringTable(void* outputSet__p) {
     SKD_FN(1414d86c0);
-    Struct_1414d7570* target /* src: GUESS (low) */ = (Struct_1414d7570*)this;
     Opaque_1414d86c0_outputSet* outputSet /* src: GUESS (low) */ = (Opaque_1414d86c0_outputSet*)outputSet__p;
     CollectStringsFunctor f;
     f.vt = BSScript_UnlinkedTypes_CollectStringsFunctor_vftable;
     f.output = outputSet;
     try {
-        BSScript_UnlinkedTypes_InstructionStream_ForEachInstruction(target, &f);
+        BSScript_UnlinkedTypes_InstructionStream_ForEachInstruction(this, &f);
     } catch (...) {
         throw;
     }
@@ -783,7 +782,6 @@ void BSScript__UnlinkedTypes__InstructionStream::AddToStringTable(void* outputSe
 // Builds a WriteInstructionsFunctor-like local, calls sub_1414d85d0 with it, returns its flag byte.
 unsigned char BSScript__UnlinkedTypes__InstructionStream::WriteToStorage(void* source__p, void* target__p) {
     SKD_FN(1414d8700);
-    Struct_1414d7570* unlinkedTypes /* src: GUESS (low) */ = (Struct_1414d7570*)this;
     Opaque_1414d8700_source* source /* src: GUESS (medium) */ = (Opaque_1414d8700_source*)source__p;
     Opaque_1414d8700_target* target /* src: GUESS (medium) */ = (Opaque_1414d8700_target*)target__p;
     WriteInstrFunctor functor;  // src: GUESS (medium)
@@ -793,7 +791,7 @@ unsigned char BSScript__UnlinkedTypes__InstructionStream::WriteToStorage(void* s
     functor.c = 0;
     functor.d = 0;
     functor.e = 1;
-    ((void (*)(Struct_1414d7570* a1, void* functor))BSScript_UnlinkedTypes_InstructionStream_ForEachInstruction)(unlinkedTypes, &functor);
+    ((void (*)(Struct_1414d7570* a1, void* functor))BSScript_UnlinkedTypes_InstructionStream_ForEachInstruction)((Struct_1414d7570*)this, &functor);
     return functor.e;
 }
 

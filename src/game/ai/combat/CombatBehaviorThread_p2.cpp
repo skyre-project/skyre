@@ -258,27 +258,6 @@ struct Struct_1408735a0_savedSlot {
 static_assert(sizeof(Struct_1408735a0_savedSlot) == 0x158, "Struct_1408735a0_savedSlot layout");
 }
 namespace {
-// Struct_1408735a0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-// field names: those of CombatBehaviorThread at the same offsets
-struct Struct_1408735a0_self {
-    unsigned char _pad_0[0x10];
-    int capacityFlags;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-    unsigned char stackFrames[0x100];         // 18  src: GUESS (medium)
-    unsigned int stackSize;                // 118  src: GUESS (medium)
-    unsigned char _pad_11C[0x4];
-    unsigned int stackPos;  // 120
-    unsigned char _pad_124[0x14];
-    void* currentNode;  // 138
-    unsigned char _pad_140[0x8];
-    unsigned char status[0x4];          // 148
-    unsigned int state;                // 14C
-    unsigned char flags[0x4];          // 150
-    unsigned char threadID[0x1];          // 154 only its address is used: extent unknown  src: GUESS (low) (field of CombatBehaviorThread)
-};
-static_assert(sizeof(Struct_1408735a0_self) == 0x158, "Struct_1408735a0_self layout");
-}
-namespace {
 struct Struct_14055dfa0_actorState;
 }
 namespace {
@@ -560,44 +539,43 @@ void CombatBehaviorThread::SetAborted() {
 // sub_1408735a0: TLS-scoped emit of four u32 fields, then vtable-driven slot loop with restore.
 unsigned short* CombatBehaviorThread::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */) {
     SKD_FN(1408735a0);
-    Struct_1408735a0_self* self /* src: GUESS (medium) */ = (Struct_1408735a0_self*)this;
     unsigned index = 0;  // src: GUESS (medium)
-    buf->SaveDataEndian(&self->threadID, 4);
-    buf->SaveDataEndian(&self->status, 4);
-    buf->SaveDataEndian(&self->state, 4);
-    buf->SaveDataEndian(&self->flags, 4);
+    buf->SaveDataEndian(&this->threadID, 4);
+    buf->SaveDataEndian(&this->status, 4);
+    buf->SaveDataEndian(&this->state, 4);
+    buf->SaveDataEndian(&this->flags, 4);
     // Publish 'self' in the thread-local slot at +0x6a0 for the duration of the emit, restored below.
     ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[(unsigned long long)g_tls_index];
     void** tlsSlot = &tls->currentThread;  // src: GUESS (medium)
     Struct_1408735a0_savedSlot* savedSlot = (Struct_1408735a0_savedSlot*)*tlsSlot;  // src: GUESS (medium)
-    *tlsSlot = self;
-    unsigned savedFlags = self->stackPos;  // src: GUESS (low)
-    unsigned short* savedList = (unsigned short*)self->currentNode;  // src: GUESS (low)
-    BGSSaveGameBuffer_SaveVariableSizedValue(buf, self->stackSize);
-    if (self->stackSize) {
+    *tlsSlot = this;
+    unsigned savedFlags = this->stackPos;  // src: GUESS (low)
+    unsigned short* savedList = (unsigned short*)this->currentNode;  // src: GUESS (low)
+    BGSSaveGameBuffer_SaveVariableSizedValue(buf, this->stackFrames.size);
+    if (this->stackFrames.size) {
         do {
             // Entry table is inline at +0x18, or indirected through a pointer when the high bit of +0x10 is clear.
-            char* entries = (char*)&self->stackFrames;  // src: GUESS (medium)
-            if (self->capacityFlags >= 0)
+            char* entries = (char*)&this->stackFrames.data;  // src: GUESS (medium)
+            if ((int)this->stackFrames.capacity >= 0)
                 entries = *(char**)entries;
             Struct_1408735a0_entry* entry = (Struct_1408735a0_entry*)*(char**)(entries + 16 * index);  // src: GUESS (medium)
-            self->currentNode = entry;
+            this->currentNode = (CombatBehaviorTreeNode*)entry;
             buf->SaveString(entry->name);
-            char* entriesAgain = (char*)&self->stackFrames;  // src: GUESS (medium)
-            if (self->capacityFlags >= 0)
+            char* entriesAgain = (char*)&this->stackFrames.data;  // src: GUESS (medium)
+            if ((int)this->stackFrames.capacity >= 0)
                 entriesAgain = *(char**)entriesAgain;
-            char* child = (char*)self->currentNode;  // src: GUESS (medium)
-            self->stackPos = *(unsigned*)(entriesAgain + 16 * index + 8);
-            (*(void (**)(char*, char*, char*))(*(char**)child + 0x30))(child, (char*)self, (char*)buf);
+            char* child = (char*)this->currentNode;  // src: GUESS (medium)
+            this->stackPos = *(unsigned*)(entriesAgain + 16 * index + 8);
+            (*(void (**)(char*, char*, char*))(*(char**)child + 0x30))(child, (char*)this, (char*)buf);
             ++index;
-        } while (index < self->stackSize);
+        } while (index < this->stackFrames.size);
     }
     // Restore the state saved before the loop.
-    self->stackPos = savedFlags;
-    self->currentNode = savedList;
+    this->stackPos = savedFlags;
+    this->currentNode = (CombatBehaviorTreeNode*)savedList;
     *tlsSlot = savedSlot;
-    if (self->state == 2) {
-        buf->SaveString(((Struct_1408735a0_unk138*)self->currentNode)->name);
+    if ((unsigned int)this->state == 2) {
+        buf->SaveString(((Struct_1408735a0_unk138*)this->currentNode)->name);
     }
     return savedList;  // src: GUESS (low)
 }

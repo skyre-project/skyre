@@ -152,11 +152,10 @@ void BGSDecalGroup::SaveDecalGroup(BGSSaveGameBuffer* saveBuf /* src: GUESS (med
 // Refreshes each entry's refcounted handle, dispatches it to sub_1401fef30, then releases entries and resets the holder.
 void BGSDecalGroup::FlushPendingDecals() {
     SKD_FN(140201a10);
-    Struct_1407eb550* self = (Struct_1407eb550*)this;
-    ScopeGuard guard = {(char*)self};  // src: GUESS (low) scope guard, no effect beyond its destructor
+    ScopeGuard guard = {(char*)this};  // src: GUESS (low) scope guard, no effect beyond its destructor
     TESObjectREFR* resolved = 0;  // src: GUESS (medium) out-param filled by sub_14017ebe0
-    for (unsigned i = 0; i < self->pendingDecalCount; ++i) {  // src: GUESS (high) loop index over entry array
-        Struct_140201a10_entry* entry = (Struct_140201a10_entry*)((char**)self->pendingDecals)[i];  // src: GUESS (medium) entry from array at +0x20
+    for (unsigned i = 0; i < this->pendingDecals.size; ++i) {  // src: GUESS (high) loop index over entry array
+        Struct_140201a10_entry* entry = (Struct_140201a10_entry*)((char**)this->pendingDecals.data)[i];  // src: GUESS (medium) entry from array at +0x20
         if (!entry)
             continue;
         if (!entry->ref && entry->refHandle != BSUntypedPointerHandle_16_10_hNull) {
@@ -189,11 +188,11 @@ void BGSDecalGroup::FlushPendingDecals() {
             }
         }
         // dispatch the entry to the sound system (BSSoundHandle::PlayAtPosition)
-        BGSDecalManager_AddDecal(BGSDecalManager_pInstance, entry, true, (u64)self);
+        BGSDecalManager_AddDecal(BGSDecalManager_pInstance, entry, true, (u64)this);
     }
-    unsigned count = self->pendingDecalCount;  // src: GUESS (medium) entry count
+    unsigned count = this->pendingDecals.size;  // src: GUESS (medium) entry count
     if (count) {
-        char** cursor = (char**)self->pendingDecals;  // src: GUESS (medium) walks the entry array
+        char** cursor = (char**)this->pendingDecals.data;  // src: GUESS (medium) walks the entry array
         char** endPtr = cursor + count;  // src: GUESS (medium) one past the last entry
         if (cursor != endPtr) {
             do {
@@ -211,9 +210,9 @@ void BGSDecalGroup::FlushPendingDecals() {
         }
     }
     // free the entry array (BSTArrayBase::FreeBuffer) and reset the count
-    if (self->pendingDecals)
-        BSTArrayHeapAllocator_Deallocate(&self->pendingDecals);
-    self->pendingDecalCount = 0;
+    if (this->pendingDecals.data)
+        BSTArrayHeapAllocator_Deallocate(&this->pendingDecals);
+    this->pendingDecals.size = 0;
 }
 
 // sub_140201780  name: BGSDecalGroup::Load  // src: GUESS (confidence: medium) (the other half of sub_140201670, which saves the decals of a projectile's group)

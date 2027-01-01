@@ -27,7 +27,7 @@ struct DirectX__ScratchImage {
     uint64_t unk30;                           // 30  std::uint64_t
     uint32_t miscFlags;                       // 38  std::uint32_t  // src: GUESS (confidence: low) (the name its methods used for it)
     uint32_t unk3C;                           // 3C  std::uint32_t
-    uint32_t unk40;                           // 40  std::uint32_t
+    int32_t dimension;                        // 40  src: GUESS (confidence: low) (the name its methods used for it)
     unsigned char _pad_44[0x4];
     void* images;                             // 48  // src: GUESS (confidence: medium) (allocated table of images, read as image array)
     void* unk50;                              // 50
@@ -41,6 +41,6 @@ static_assert(offsetof(DirectX__ScratchImage, unk28) == 0x28, "DirectX__ScratchI
 static_assert(offsetof(DirectX__ScratchImage, unk30) == 0x30, "DirectX__ScratchImage layout");
 static_assert(offsetof(DirectX__ScratchImage, miscFlags) == 0x38, "DirectX__ScratchImage layout");
 static_assert(offsetof(DirectX__ScratchImage, unk3C) == 0x3C, "DirectX__ScratchImage layout");
-static_assert(offsetof(DirectX__ScratchImage, unk40) == 0x40, "DirectX__ScratchImage layout");
+static_assert(offsetof(DirectX__ScratchImage, dimension) == 0x40, "DirectX__ScratchImage layout");
 static_assert(offsetof(DirectX__ScratchImage, images) == 0x48, "DirectX__ScratchImage layout");
 static_assert(offsetof(DirectX__ScratchImage, unk50) == 0x50, "DirectX__ScratchImage layout");

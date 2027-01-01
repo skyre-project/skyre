@@ -2,6 +2,7 @@
 // retail proves their `this` is a CombatPathT_Generic_ReturnToCombatArea_Standard_Location (it reaches members CombatPathT_Generic_ReturnToCombatArea_Standard_Location has beyond its CombatPathT part, or passes
 // `this` to such a method). Methods of CombatPathT's class files keep their address tags and SKD_FN markers.
 #include "polymorphic_object.h"
+#include "types/CombatPathingRequestInstances.h"
 #include "types/Actor.h"
 #include "types/CombatPathingRequestGeneric.h"
 #include "types/MemoryManager.h"
@@ -217,16 +218,16 @@ unsigned int CombatPathT_Generic_ReturnToCombatArea_Standard_Location::ResolveRe
 // sub_1408c05f0: build a CombatPathingRequestGeneric (0x160 bytes) from a1 and swap it into a1+0x38 with refcounting.
 void* CombatPathT_Generic_ReturnToCombatArea_Standard_Location::RefreshPathingRequest() {
     SKD_FN(1408c05f0);
-    CombatPathingRequestGeneric* request;  // src: GUESS (medium)
+    CombatPathingRequestForReturnToCombatArea* request;  // src: GUESS (medium)
     CombatPathingRequest* allocated = (CombatPathingRequest*)MemoryManager::Instance().Allocate(0x160, 0, 0);  // src: GUESS (medium)
-    request = (CombatPathingRequestGeneric*)allocated;
+    request = (CombatPathingRequestForReturnToCombatArea*)allocated;
     if (allocated) {
         allocated->Construct();
         *(void**)request = CombatPathingRequestGeneric_CombatPathingRequestGeneric_CombatPathingGoalPolicyReturnToCombatA_vftable;
         ((Struct_1408c05f0_request*)request)->unk118 = *(unsigned long long*)&this->unk40;
-        *(unsigned short*)&request->unk120 = this->unk48;
-        request->unk128 = this->unk50;
-        request->unk12C = this->unk54;
+        request->goalPolicy.goal.triangle = this->unk48;
+        *(uint32_t*)&request->goalPolicy.goal.location.x = this->unk50;
+        *(uint32_t*)&request->goalPolicy.goal.location.y = this->unk54;
         ((Struct_1408c05f0_request*)request)->unk130 = this->unk58;
         ((Struct_1408c05f0_request*)request)->combatArea = this->combatArea;
         NiRefObject* shared = (NiRefObject*)*(void**)&this->combatArea;  // src: GUESS (medium)

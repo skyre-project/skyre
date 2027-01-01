@@ -248,29 +248,6 @@ struct Obj {
 }
 // sub_140823cf0 -- destructor body: tear down sub-containers (+0x178,+0x148,+0x118,+0xf0), two
 // BSTArray<T> members (+0xc8/+0xb0 with size dwords at +0xd8/+0xc0), then the 7-element 0x18-stride array at +8.
-namespace {
-// Struct_140823cf0_self: a record only this function uses, as far as it is known; src: SHAPE (used as CombatInventory by the code it comes from or goes to, field names from there)
-struct Struct_140823cf0_self {
-    unsigned char _pad_0[0x8];
-    unsigned char inventoryArray[0xA8];          // 08  src: SHAPE (embedded object: address only)
-    long long primaryItemArray;                    // B0  src: GUESS (low) (field of CombatInventory)
-    unsigned char _pad_B8[0x8];
-    unsigned int unkC0;  // C0
-    unsigned char _pad_C4[0x4];
-    long long secondaryItemArray;  // C8  src: GUESS (low) (field of CombatInventory)
-    unsigned char _pad_D0[0x8];
-    unsigned int unkD8;  // D8
-    unsigned char _pad_DC[0x14];
-    unsigned char itemDataMap[0x8];  // F0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char _pad_F8[0x20];
-    unsigned char desiredEquipment[0x8];  // 118  src: SHAPE (embedded object: address only)
-    unsigned char _pad_120[0x28];
-    unsigned char currentEquipment[0x8];  // 148  src: SHAPE (embedded object: address only)
-    unsigned char _pad_150[0x28];
-    unsigned char equippedItemArray[0x8];  // 178  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140823cf0_self) == 0x180, "Struct_140823cf0_self layout");
-}
 extern "C" void BSTArray_NiPointer_dtor_2b480(void* obj /* src: GUESS (low) */);  // 14082b480
 extern "C" void CombatInventoryItemDataMap_dtor(void* obj /* src: GUESS (low) */);  // 14082b560
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* obj /* src: GUESS (low) */);  // 140ce0ed0
@@ -670,35 +647,6 @@ static_assert(sizeof(Struct_140825900_inner) == 0xD8, "Struct_140825900_inner la
 
 namespace {
 struct Struct_140825900_inner;
-}
-namespace {
-// Struct_140825900_self: a record only this function uses, as far as it is known; src: SHAPE (used as CombatInventory by the code it comes from or goes to, field names from there)
-struct Struct_140825900_self {
-    Struct_140825900_inner* controller;      // 00  src: GUESS (medium)
-    unsigned char inventoryArray[0xA8];          // 08  src: SHAPE (embedded object: address only)
-    unsigned char primaryItemArray[0x18];          // B0  src: SHAPE (embedded object: address only)
-    unsigned char secondaryItemArray[0x18];          // C8  src: SHAPE (embedded object: address only)
-    char* equipSlotArray;                        // E0
-    unsigned char _pad_E8[0x8];
-    unsigned char formMap[0x28];             // F0  src: SHAPE (embedded object: address only); name src: GUESS (low)
-    unsigned char desiredEquipment[0x30];  // 118  src: SHAPE (embedded object: address only)  // src: FO4_PDB (confidence: medium) (CombatInventory::DesiredEquipment)
-    unsigned char currentEquipment[0x30];  // 148  src: SHAPE (embedded object: address only)  // src: FO4_PDB (confidence: medium) (CombatInventory::CurrentEquipment)
-    unsigned char equippedItemArray[0x18];            // 178  src: SHAPE (embedded object: address only)
-    unsigned char itemRestrictions[0x4];             // 190  src: SHAPE (embedded object: address only)
-    unsigned char updateTimer[0x8];        // 194  src: SHAPE (embedded object: address only)  // src: FO4_PDB (confidence: medium) (CombatInventory::UpdateTimer)
-    unsigned char maxRange[0x4];             // 19C  src: SHAPE (embedded object: address only)
-    unsigned char optimalMinRange[0x4];             // 1A0  src: SHAPE (embedded object: address only)
-    unsigned char optimalMaxRange[0x4];             // 1A4  src: SHAPE (embedded object: address only)
-    unsigned char actorExtents[0x4];             // 1A8  src: SHAPE (embedded object: address only)
-    unsigned char actorCollisionExtents[0x4];             // 1AC  src: SHAPE (embedded object: address only)
-    unsigned char effectiveDistanceMin[0x4];             // 1B0  src: SHAPE (embedded object: address only)
-    unsigned char effectiveDistanceMax[0x4];             // 1B4  src: SHAPE (embedded object: address only)
-    unsigned char maximumOffensiveRange[0x4];             // 1B8  src: SHAPE (embedded object: address only)
-    unsigned char maximumOptimalOffensiveRange[0x4];             // 1BC  src: SHAPE (embedded object: address only)
-    unsigned char minimumRange[0x4];             // 1C0  src: SHAPE (embedded object: address only)
-    unsigned char isUpdateNeeded[0x4];             // 1C4  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of CombatInventory)
-};
-static_assert(sizeof(Struct_140825900_self) == 0x1C8, "Struct_140825900_self layout");
 }
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" void AITimer_LoadGame(float* self, BGSLoadGameBuffer* stream);  // 140736f20
@@ -1470,26 +1418,25 @@ void* CombatInventory::Construct_140823ba0(void* owner__p) {
 // BSTArray<T> members (+0xc8/+0xb0 with size dwords at +0xd8/+0xc0), then the 7-element 0x18-stride array at +8.
 void CombatInventory::Destruct_140823cf0() {
     SKD_FN(140823cf0);
-    Struct_140823cf0_self* self /* src: GUESS (medium) */ = (Struct_140823cf0_self*)this;
-    BSTArray_NiPointer_dtor_2b480(&self->equippedItemArray);
-    ((void (*)(void* obj /* src: GUESS (low) */))BSTArray_NiPointer_dtor_2b3e0)(&self->currentEquipment);
-    ((void (*)(void* obj /* src: GUESS (low) */))BSTArray_NiPointer_dtor_2b3e0)(&self->desiredEquipment);
-    CombatInventoryItemDataMap_dtor(&self->itemDataMap);
+    BSTArray_NiPointer_dtor_2b480(&this->equippedItemArray);
+    ((void (*)(void* obj /* src: GUESS (low) */))BSTArray_NiPointer_dtor_2b3e0)(&this->currentEquipment);
+    ((void (*)(void* obj /* src: GUESS (low) */))BSTArray_NiPointer_dtor_2b3e0)(&this->desiredEquipment);
+    CombatInventoryItemDataMap_dtor(&this->itemDataMap.pad08);
     // BSTArray at +0xc8: free storage only when non-empty, then reset its count
-    if (self->secondaryItemArray != 0) {
-        BSTArrayHeapAllocator_Deallocate(&self->secondaryItemArray);
-        self->unkD8 = 0;
+    if ((long long)this->secondaryItemArray.data != 0) {
+        BSTArrayHeapAllocator_Deallocate(&this->secondaryItemArray);
+        this->secondaryItemArray.size = 0;
     }
-    BSTArrayBase_dtor_e0ca0(&self->unkD8);
-    ((void (*)(void* obj /* src: GUESS (low) */))BSTArrayHeapAllocator_dtor)(&self->secondaryItemArray);
+    BSTArrayBase_dtor_e0ca0(&this->secondaryItemArray.size);
+    ((void (*)(void* obj /* src: GUESS (low) */))BSTArrayHeapAllocator_dtor)(&this->secondaryItemArray);
     // BSTArray at +0xb0: same pattern, count at +0xc0
-    if (self->primaryItemArray != 0) {
-        BSTArrayHeapAllocator_Deallocate(&self->primaryItemArray);
-        self->unkC0 = 0;
+    if ((long long)this->primaryItemArray.data != 0) {
+        BSTArrayHeapAllocator_Deallocate(&this->primaryItemArray);
+        this->primaryItemArray.size = 0;
     }
-    BSTArrayBase_dtor_e0ca0(&self->unkC0);
-    ((void (*)(void* obj /* src: GUESS (low) */))BSTArrayHeapAllocator_dtor)(&self->primaryItemArray);
-    CRT_EHVectorDestructorIterator(&self->inventoryArray, 0x18, 7, (void*)BSTArray_NiPointer_dtor_2b3e0);
+    BSTArrayBase_dtor_e0ca0(&this->primaryItemArray.size);
+    ((void (*)(void* obj /* src: GUESS (low) */))BSTArrayHeapAllocator_dtor)(&this->primaryItemArray);
+    CRT_EHVectorDestructorIterator(&this->inventoryArray, 0x18, 7, (void*)BSTArray_NiPointer_dtor_2b3e0);
 }
 
 // sub_140823df0  name: CombatInventory::Clear  // src: FO4_PDB (order: between 140823990 and 140824b10; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 215, here 248)
@@ -2243,7 +2190,7 @@ void CombatInventory::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer /* name src: 
         TESForm* resolved = TESForm_GetFormByNumericID(key);
         int val = 0;
         apLoadGameBuffer->LoadDataEndian(&val, 4);
-        BSTScatterTable_Insert_2a650((char*)&((Struct_140825900_self*)this)->formMap, (unsigned long long*)&resolved, &val);
+        BSTScatterTable_Insert_2a650((char*)&this->itemDataMap.pad08, (unsigned long long*)&resolved, &val);
     }
 }
 

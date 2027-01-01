@@ -20,7 +20,7 @@ struct BSNavmeshInfo {
     SKD_METHOD int PrintDebugText(char* dst /* src: GUESS (high) */, unsigned int cap /* src: GUESS (high) */); // sub_1411eacf0
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    uint32_t unk00;                          // 00
+    uint32_t navMeshID;                       // 00  src: FO4_PDB (confidence: medium) BSNavmeshInfo::NavMeshID (old: unk00)
     clib::NiPoint3 approxLocation;            // 04  NiPoint3  // src: FO4_PDB (confidence: high) BSNavmeshInfo::ApproxLocation (x: first of three floats read after the flags in Read in both games; y: second of three floats read after the flags in Read in both games; z: third of three floats read after the flags in Read in both games)
     void* connectedDoors;                    // 10  // src: FO4_PDB (confidence: high) BSNavmeshInfo::pConnectedDoorsA (array of counted door pointers read and fixed up after the linked IDs)
     void* adjacentMeshes;                    // 18  // src: FO4_PDB (confidence: high) BSNavmeshInfo::pAdjacentMeshesA (holds both ID lists, second copied at the preferred start index, in both games)

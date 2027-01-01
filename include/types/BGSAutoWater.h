@@ -21,7 +21,8 @@ struct BGSAutoWater {
     uint8_t pad0001;                          // 01  std::uint8_t
     uint16_t pad0002;                         // 02  std::uint16_t
     uint32_t pad0004;                         // 04  std::uint32_t
-    uint8_t flowMapSlotPool[8224];            // 08  std::uint8_t [0x2020]  // src: GUESS (confidence: medium) (pool of 128 chunks with a free queue, popped when loading a flow map)
+    unsigned char flowMapSlotPool[0x1000];    // 08  std::uint8_t [0x2020]  // src: GUESS (confidence: medium) (pool of 128 chunks with a free queue, popped when loading a flow map)
+    unsigned char flowMapQueue[0x1020];       // 1008  src: GUESS (confidence: low) (the name its methods used for it)
     clib::BSTArray<BSMultiBoundAABB*> multiBounds; // 2028  BSTArray<NiPointer<BSMultiBoundAABB>>
     NiAVObject* defaultCellWaterObject;       // 2040  NiPointer<NiAVObject>
     NiAVObject* defaultCellWaterRipplesObject; // 2048  NiPointer<NiAVObject>

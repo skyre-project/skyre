@@ -521,15 +521,6 @@ struct RefRelease {
     }
 };
 }
-namespace {
-// Struct_14077d0e0_self: a record only this function uses, as far as it is known; src: SHAPE (used as ProcessLists by the code it comes from or goes to, field names from there)
-struct Struct_14077d0e0_self {
-    unsigned char _pad_0[0x90];
-    unsigned char allProcesses[0x18];          // 90  src: SHAPE (embedded object: address only)
-    void* targetArr;                        // A8  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14077d0e0_self) == 0xB0, "Struct_14077d0e0_self layout");
-}
 extern "C" long long Calendar_GetYear(void* self);  // 140645ef0
 extern "C" int Calendar_GetMonth(void* self);  // 140645fa0
 extern "C" bool Calendar_GetDay(void* self);  // 140645fc0
@@ -2133,13 +2124,12 @@ int ProcessLists::SkipHighListFadeIn() {
 // sub_14077d0e0: updates cached actor/combat globals and processes 4 handle arrays on the manager
 void ProcessLists::InitPackageLocations() {
     SKD_FN(14077d0e0);
-    Struct_14077d0e0_self* self = (Struct_14077d0e0_self*)this;
     AIProcess_fCurrentGameHour = Calendar_GetHour((*(void**)&Calendar_pInstance));
     g_ProcessLists_UpdateProcessLists_int_2 = Calendar_GetYear((*(void**)&Calendar_pInstance));
     g_ProcessLists_UpdateProcessLists_int = Calendar_GetMonth((*(void**)&Calendar_pInstance));
     g_ProcessLists_UpdateProcessLists_flag = Calendar_GetDay((*(void**)&Calendar_pInstance));
 
-    HandleArray** handleLists = (HandleArray**)&self->allProcesses;  // src: GUESS (medium) array of 4 handle lists
+    HandleArray** handleLists = (HandleArray**)&this->allProcesses[0];  // src: GUESS (medium) array of 4 handle lists
     u64 listsLeft = 4;  // src: GUESS (medium) loop counter over handleLists
     do {
         HandleArray* handles = *handleLists;  // src: GUESS (medium) current handle list
@@ -2160,7 +2150,7 @@ void ProcessLists::InitPackageLocations() {
                                 unsigned int tmpHandle;
                                 unsigned int* refId = ((Actor*)actor)->GetActorHandle(&tmpHandle);  // src: GUESS (medium) form id out-pointer
                                 LockGuard_14077d0e0 guard(ProcessArraysLock);
-                                HandleArray* targetArr = (HandleArray*)self->targetArr;  // src: GUESS (medium) target handle list
+                                HandleArray* targetArr = (HandleArray*)this->allProcesses[3];  // src: GUESS (medium) target handle list
                                 unsigned int foundIdx = 0xFFFFFFFF;  // src: GUESS (medium) index of matching id
                                 unsigned int targetSize = targetArr->size;  // src: GUESS (medium) element count
                                 unsigned int scanIdx = 0;  // src: GUESS (high) linear scan counter

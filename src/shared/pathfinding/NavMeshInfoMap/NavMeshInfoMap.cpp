@@ -512,7 +512,7 @@ bool NavMeshInfoMap::Load(TESFile* apFile /* name src: FO4_PDB */) {
             {
                 StreamRead rd((char*)buf, (char*)apFile);  // src: GUESS (medium)
                 BSNavmeshInfo_Read((char*)info, &rd);
-                Struct_1404c3b90_nav* nav = (Struct_1404c3b90_nav*)static_cast<BSNavmeshInfoMap&>(*this).GetNavmeshInfo(info->unk00);  // src: GUESS (medium)
+                Struct_1404c3b90_nav* nav = (Struct_1404c3b90_nav*)static_cast<BSNavmeshInfoMap&>(*this).GetNavmeshInfo(info->navMeshID);  // src: GUESS (medium)
                 if (nav) {
                     NavMesh* ref = 0;  // src: GUESS (medium)
                     char* p = (char*)nav->navMesh;  // src: GUESS (low)
@@ -530,7 +530,7 @@ bool NavMeshInfoMap::Load(TESFile* apFile /* name src: FO4_PDB */) {
                     if (ref && _InterlockedExchangeAdd((volatile long*)&ref->_refCount, -1) == 1)
                         ((PolymorphicObject*)ref)->DeletingDtor(1);
                 } else {
-                    unsigned key = info->unk00;  // src: GUESS (low)
+                    unsigned key = info->navMeshID;  // src: GUESS (low)
                     char dummy;  // src: GUESS (low)
                     BSTHashMap_u32_NavMeshInfo_insert_or_assign((char*)SCATTER_BODY(&this->infoMap), &key, (char**)&info, &dummy);
                 }

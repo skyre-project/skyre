@@ -22,31 +22,12 @@ static_assert(sizeof(Struct_140ff3a80_entry_2) == 0x10, "Struct_140ff3a80_entry_
 }
 
 namespace {
-// Struct_140ff3a00_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140ff3a00_self {
-    void* vtbl;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x10];
-    unsigned char boneNames[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSBoneMap)
-};
-static_assert(sizeof(Struct_140ff3a00_self) == 0x20, "Struct_140ff3a00_self layout");
-}
-
-namespace {
 // Struct_140ff3a80_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ff3a80_entry {
     unsigned char _pad_0[0x10];
     void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ff3a80_entry) == 0x18, "Struct_140ff3a80_entry layout");
-}
-
-namespace {
-// Struct_140ff3a80_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140ff3a80_this {
-    unsigned char _pad_0[0x20];
-    unsigned char scatterTable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140ff3a80_this) == 0x28, "Struct_140ff3a80_this layout");
 }
 
 namespace {
@@ -279,17 +260,16 @@ BSBoneMap* BSBoneMap::Construct_140ff39b0() {
 // sub_140ff3a00: BSBoneMap-style ctor: base init, vtable store, field init, register self+0x18 via sub_140ff3ea0, return self.
 BSBoneMap* BSBoneMap::Construct_140ff3a00(BSBoneMap* boneMap /* src: GUESS (medium) */) {
     SKD_FN(140ff3a00);
-    Struct_140ff3a00_self* self = (Struct_140ff3a00_self*)this;
-    NiExtraData_ctor_f9aa0((char*)self, BSBoneMap_TagS);
-    self->vtbl = BSBoneMap_vftable;
-    Struct_140ff3a00_r* r = (Struct_140ff3a00_r*)&self->boneNames;
+    NiExtraData_ctor_f9aa0((char*)this, BSBoneMap_TagS);
+    *(void**)this = BSBoneMap_vftable;
+    Struct_140ff3a00_r* r = (Struct_140ff3a00_r*)&this->boneNames;
     (*(uint64_t*)&r->unk0C) = 0;
     r->unk14 = 0;
     r->endEntry = BSTScatterTableKernel_QTerminatorAddr_deadbeef_18;
     r->entries = 0;
     void* rootArg = r;  // src: GUESS (confidence: low)
     BSVisit_TraverseScenegraphAVObjects_FillBoneMapFunctor(boneMap, &rootArg);
-    return (BSBoneMap*)self;
+    return this;
 }
 
 // sub_140ff3a80  name: BSBoneMap::~BSBoneMap  // src: EXE (RTTI BSBoneMap; destructor stores vtbl_141a6fff8)
@@ -322,7 +302,7 @@ void** BSBoneMap::Destruct() {
     this->boneNames.free = remaining;
     this->boneNames.good = remaining;
     // ReleaseSlotArray on the sub-object at +0x20
-    BSTScatterTableBase_dtor_00830(((Struct_140ff3a80_this*)this)->scatterTable);
+    BSTScatterTableBase_dtor_00830(&this->boneNames.pad08);
     // tail-call NiExtraData::~NiExtraData (base dtor)
     return ((void** (*)(void*))NiExtraData_dtor_f9b00)(this);
 }
@@ -355,7 +335,7 @@ BSBoneMap* BSBoneMap::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     }
     this->boneNames.free = count;
     this->boneNames.good = count;
-    BSTScatterTableBase_dtor_00830(((Struct_140ff3a80_this*)this)->scatterTable);
+    BSTScatterTableBase_dtor_00830(&this->boneNames.pad08);
     this->Destruct_140ef9b00();
     // flag bit 0 set: this is the deleting variant, so free the object (size 0x48)
     if ((flags & 1) != 0)

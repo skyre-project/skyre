@@ -68,7 +68,7 @@ struct CombatNavmeshSearchT {
     uint32_t unk38;                           // 38  std::uint32_t
     unsigned char _pad_3C[0x4];
     void* unk40;                              // 40
-    unsigned char _pad_48[0x4];
+    unsigned char nodeMap[0x4];               // 48  // src: GUESS (confidence: medium) (embedded hash table of search nodes, cleared in the destructor)
     uint32_t nodeMapCapacity;                 // 4C  std::uint32_t  // src: FO4_PDB +0x4C (old: unk4C)
     int32_t nodeMapFree;                      // 50  std::int32_t  // src: FO4_PDB +0x50 (old: unk50)
     uint32_t unk54;                           // 54  std::uint32_t
@@ -110,14 +110,6 @@ struct CombatNavmeshSearchT {
     uint64_t blockedEdges;                    // 1D8  std::uint64_t  // src: GUESS (confidence: medium) (list of navmesh+triangle+edge; GetNodeConnections skips edges found in it)
     uint32_t state;                           // 1E0  std::uint32_t  // src: FO4_PDB +0x1E0 (old: unk1E0)
     unsigned char _pad_1E4[0x4];
-    uint32_t goalPolicy;                      // 1E8  std::uint32_t  // src: SHAPE (gap member: 9 accesses in 1 functions, width from our code; no class evidence)  // src: GUESS (confidence: medium) (address returned as goal policy and passed to its heuristic)
-    float targetY;                            // 1EC  // src: GUESS (confidence: medium) (taken from the target y of the path request)
-    uint32_t unk1F0;                          // 1F0  std::uint32_t  // src: SHAPE (gap member: 8 accesses in 1 functions, width from our code; no class evidence)
-    float unk1F4;                             // 1F4
-    uint16_t unk1F8;                          // 1F8  std::uint16_t  // src: SHAPE (gap member: 2 accesses in 1 functions, width from our code; no class evidence)
-    unsigned char _pad_1FA[0x1];
-    uint8_t unk1FB;                           // 1FB  std::uint8_t
-    float unk1FC;                             // 1FC
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD float* AddStartNode_CombatPathingGoalPolicyFindTargetLocation(float* arStartNode /* name src: FO4_PDB */, float afCost /* name src: FO4_PDB */); // sub_14085d460
@@ -246,7 +238,7 @@ struct CombatNavmeshSearchT {
     SKD_METHOD char* CopyFrom(void* src__p);            // sub_1408e1f70
 };
 
-static_assert(sizeof(CombatNavmeshSearchT) == 0x200, "CombatNavmeshSearchT layout");
+static_assert(sizeof(CombatNavmeshSearchT) == 0x1E8, "CombatNavmeshSearchT layout");
 static_assert(offsetof(CombatNavmeshSearchT, nodeHeap) == 0x08, "CombatNavmeshSearchT layout");
 static_assert(offsetof(CombatNavmeshSearchT, unk10) == 0x10, "CombatNavmeshSearchT layout");
 static_assert(offsetof(CombatNavmeshSearchT, unk18) == 0x18, "CombatNavmeshSearchT layout");
@@ -285,10 +277,3 @@ static_assert(offsetof(CombatNavmeshSearchT, unk1C8) == 0x1C8, "CombatNavmeshSea
 static_assert(offsetof(CombatNavmeshSearchT, alternateGoalNode) == 0x1D0, "CombatNavmeshSearchT layout");
 static_assert(offsetof(CombatNavmeshSearchT, blockedEdges) == 0x1D8, "CombatNavmeshSearchT layout");
 static_assert(offsetof(CombatNavmeshSearchT, state) == 0x1E0, "CombatNavmeshSearchT layout");
-static_assert(offsetof(CombatNavmeshSearchT, goalPolicy) == 0x1E8, "CombatNavmeshSearchT layout");
-static_assert(offsetof(CombatNavmeshSearchT, targetY) == 0x1EC, "CombatNavmeshSearchT layout");
-static_assert(offsetof(CombatNavmeshSearchT, unk1F0) == 0x1F0, "CombatNavmeshSearchT layout");
-static_assert(offsetof(CombatNavmeshSearchT, unk1F4) == 0x1F4, "CombatNavmeshSearchT layout");
-static_assert(offsetof(CombatNavmeshSearchT, unk1F8) == 0x1F8, "CombatNavmeshSearchT layout");
-static_assert(offsetof(CombatNavmeshSearchT, unk1FB) == 0x1FB, "CombatNavmeshSearchT layout");
-static_assert(offsetof(CombatNavmeshSearchT, unk1FC) == 0x1FC, "CombatNavmeshSearchT layout");

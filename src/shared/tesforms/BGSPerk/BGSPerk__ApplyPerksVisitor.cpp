@@ -6,14 +6,6 @@
 struct Actor;
 struct BGSPerk;
 
-namespace {
-// Struct_140397ab0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140397ab0_this {
-    unsigned char _pad_0[0x8];
-    void* owner;  // 08  // src: FO4_PDB (confidence: medium) (BGSPerk::ApplyPerksVisitor::pOwner)
-};
-static_assert(sizeof(Struct_140397ab0_this) == 0x10, "Struct_140397ab0_this layout");
-}
 extern "C" void* DAT_143242650;
 extern "C" void TaskQueueInterface_QueueApplyPerk(void*, Actor*, BGSPerk*, unsigned char, unsigned char);  // 1406694c0
 
@@ -23,6 +15,6 @@ int BGSPerk__ApplyPerksVisitor::VisitEntry(Struct_140397ab0* apPerkRankData /* n
     SKD_FN(140397ab0);
     // data is a record whose first qword is a pointer and whose byte at +8 is a flag
     if (apPerkRankData && apPerkRankData->perk)
-        TaskQueueInterface_QueueApplyPerk(TaskQueueInterface_pInstance, (Actor*)((Struct_140397ab0_this*)this)->owner, (BGSPerk*)apPerkRankData->perk, 0, apPerkRankData->unk08);
+        TaskQueueInterface_QueueApplyPerk(TaskQueueInterface_pInstance, (Actor*)this->owner, (BGSPerk*)apPerkRankData->perk, 0, apPerkRankData->unk08);
     return 1;
 }

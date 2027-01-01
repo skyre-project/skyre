@@ -191,21 +191,20 @@ bool BSPathingNode::IsTeleportDoorNode() {
 // Refcounted pointer swap at self+0x30 with a 64-byte temp; tail-returns sub_1411b6ab0(temp).
 long long BSPathingNode::SetTeleportDoor(Struct_1412040c0* src /* src: GUESS (medium) */) {
     SKD_FN(1412040c0);
-    Struct_1411b6bf0* self /* src: GUESS (high) */ = (Struct_1411b6bf0*)this;
     char temp[64];  // src: GUESS (medium) scratch buffer passed to sub_1411b65c0 / sub_1411b6ab0
     BSPathingLocation_ctor_b65c0(temp);
     if (src->ptr) {
         // vtbl slot 0x50 / 8 = 10 on the source object; a true result means the slot needs copying
         if ((*(unsigned char (**)(void*, void*))(*(char**)src->ptr + 0x50))(src->ptr, temp))
-            BSPathingLocation_SetLocation(self, temp);
+            BSPathingLocation_SetLocation(this, temp);
         Struct_1412040c0_newPtr* newPtr = (Struct_1412040c0_newPtr*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium) freshly allocated refcounted object
         if (newPtr)
             newPtr = (Struct_1412040c0_newPtr*)MovementMessageActivateDoor_ctor((MovementMessageActivateDoor*)newPtr, src);
-        MovementMessageActivateDoor* oldPtr = self->unk30;  // src: GUESS (high) previous value of the slot being replaced
+        MovementMessageActivateDoor* oldPtr = (MovementMessageActivateDoor*)this->actionAtNode;  // src: GUESS (high) previous value of the slot being replaced
         if ((char*)newPtr != (char*)oldPtr) {
             if (newPtr)
                 _InterlockedIncrement((volatile long*)&newPtr->refCount);
-            self->unk30 = (MovementMessageActivateDoor*)newPtr;
+            this->actionAtNode = (MovementMessage*)(MovementMessageActivateDoor*)newPtr;
             // Release the old reference; destroy it when the count drops to zero.
             if (oldPtr && _InterlockedExchangeAdd((volatile long*)&oldPtr->_refCount, -1) == 1)
                 ((PolymorphicObject*)oldPtr)->DeletingDtor(1);

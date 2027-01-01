@@ -639,17 +639,16 @@ bool BGSQuestInstanceText::UpdateValueForGlobal(TESGlobal* obj) {
 // sub_140399ad0  name: BGSQuestInstanceText::UpdateValueForAlias  // src: FO4_PDB (?UpdateValueForAlias@BGSQuestInstanceText@@QEAAXPEBVBGSBaseAlias@@PEBVTESQuest@@@Z, matched within its source file (tools: small pool), confidence: medium: score 10.0, gap 10.0)
 void BGSQuestInstanceText::UpdateValueForAlias(BGSRefAlias* entry /* src: GUESS (low) */, TESQuest* context /* src: GUESS (low) */) {
     SKD_FN(140399ad0);
-    Struct_140398e80* map /* src: GUESS (low) */ = (Struct_140398e80*)this;
     // Only proceeds when context is set and entry->flags has bit 0x100.
     if (context && (entry->flags & 0x100) != 0) {
         unsigned int key = entry->aliasID;  // src: GUESS (medium)
-        unsigned int count = map->unk18;  // src: GUESS (medium)
+        unsigned int count = (int32_t)this->stringDatas.size;  // src: GUESS (medium)
         unsigned int* found = 0;  // src: GUESS (medium)
         unsigned int* cur;  // src: GUESS (medium)
         unsigned int* end;  // src: GUESS (medium)
         if (!count)
             goto LABEL_11;
-        cur = (unsigned int*)map->unk08;
+        cur = (unsigned int*)this->stringDatas.data;
         end = cur + 2 * count;
         if (cur == end)
             goto LABEL_11;
@@ -664,7 +663,7 @@ void BGSQuestInstanceText::UpdateValueForAlias(BGSRefAlias* entry /* src: GUESS 
             found[1] = BGSQuestInstanceText_GetFullNameFormIDForAlias(entry, context);
         else
         LABEL_11:
-            BGSQuestInstanceText_AddAlias(map, entry, context);
+            BGSQuestInstanceText_AddAlias(this, entry, context);
     }
 }
 

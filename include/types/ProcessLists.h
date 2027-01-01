@@ -53,7 +53,7 @@ struct ProcessLists {
     float crimeUpdateTimer;                   // 14  // src: FO4_PDB +0x14 (old: unk014)
     uint32_t nextCrimeNumber;                 // 18  std::uint32_t  // src: GUESS (confidence: high) (each new Crime takes this value as its number and increments it)
     float removeExcessDeadTimer;              // 1C
-    unsigned char movementSyncSema[0x8];              // 20  BSSemaphore
+    uint64_t movementSyncSema;                // 20  BSSemaphore
     uint32_t unk028;                          // 28  std::uint32_t
     uint32_t pad02C;                          // 2C  std::uint32_t
     clib::BSTArray<uint32_t> highActorHandles; // 30  BSTArray<ActorHandle>

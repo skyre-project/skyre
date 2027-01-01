@@ -16,16 +16,14 @@ extern "C" float DAT_14320357c;
 // sub_140519dd0: returns (global float DAT_143203578 > sub_14051a6e0(a1))
 bool BGSTerrainNode::IsWithinDistanceThreshold(void* other__p) {
     SKD_FN(140519dd0);
-    Struct_140517800* obj /* src: GUESS (low) */ = (Struct_140517800*)this;
     Opaque_140519dd0_other* other /* src: GUESS (low) */ = (Opaque_140519dd0_other*)other__p;
-    return g_BGSTerrainManager_CacheDistanceThresholds_float > BGSTerrainNode_GetRangeSq(obj, other);
+    return g_BGSTerrainManager_CacheDistanceThresholds_float > BGSTerrainNode_GetRangeSq(this, other);
 }
 
 // sub_140519e00  name: BGSTerrainNode::IsAboveGlobalThreshold  // src: GUESS (confidence: low) (returns comparison of a global float against a per-object call result; purpose unclear)
 // sub_140519e00: returns (*(float*)0x14320357c > sub_14051a6e0(a1))
 bool BGSTerrainNode::IsAboveGlobalThreshold(void* other__p) {
     SKD_FN(140519e00);
-    Struct_140517800* obj /* src: GUESS (low) */ = (Struct_140517800*)this;
     Opaque_140519e00_other* other /* src: GUESS (low) */ = (Opaque_140519e00_other*)other__p;
-    return g_BGSTerrainManager_CacheDistanceThresholds_float_2 > BGSTerrainNode_GetRangeSq(obj, other);
+    return g_BGSTerrainManager_CacheDistanceThresholds_float_2 > BGSTerrainNode_GetRangeSq(this, other);
 }

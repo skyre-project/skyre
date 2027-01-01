@@ -302,7 +302,7 @@ extern "C" bool sub_1404bc570(NavMesh* self, void* unused, Opaque_1404bc570_erro
                 bad = true;
                 Err((char*)self, (char*)errors, t, 0xffff, 1, 2);
             } else {
-                TESForm* f = TESForm_GetFormByNumericID(nm->unk00);
+                TESForm* f = TESForm_GetFormByNumericID(nm->navMeshID);
                 char* key = f ? (char*)((Struct_1404bc570_f*)f)->parentCell : 0;
                 if (f && Pathing_GetCell(Pathing_pInstance, key)) {
                     char* wa = WorldOf(Pathing_GetCell(Pathing_pInstance, &self->parentCell));

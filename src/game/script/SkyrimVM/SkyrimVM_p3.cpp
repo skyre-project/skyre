@@ -1038,17 +1038,6 @@ struct Struct_1409e4ff0_lock {
 static_assert(sizeof(Struct_1409e4ff0_lock) == 0x8, "Struct_1409e4ff0_lock layout");
 }
 namespace {
-// Struct_1409e4ff0_serializer: a record only this function uses, as far as it is known; src: SHAPE (used as SkyrimVM by the code it comes from or goes to, field names from there)
-struct Struct_1409e4ff0_serializer {
-    unsigned char _pad_0[0x8908];
-    unsigned char userLogMapLock[0x10];        // 8908  src: SHAPE (embedded object: address only)
-    unsigned char stringTable[0x4];         // 8918  src: SHAPE (embedded object: address only); name src: GUESS (low)
-    unsigned int capacity;               // 891C  src: GUESS (medium)
-    unsigned int freeCount;               // 8920  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409e4ff0_serializer) == 0x8924, "Struct_1409e4ff0_serializer layout");
-}
-namespace {
 // Struct_1409e4ff0_buffer: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409e4ff0_buffer {
     unsigned char _pad_0[0x10];
@@ -2407,13 +2396,12 @@ unsigned char SkyrimVM::FindMatchingRef(long long key /* src: GUESS (low) */, in
 // Locked 4-byte stream write (optional byteswap, direct-buffer or vcall fallback), then lock release.
 bool SkyrimVM::WriteBlockSize(void* stream__p) {
     SKD_FN(1409e4ff0);
-    Struct_1409e4ff0_serializer* serializer /* src: GUESS (low) */ = (Struct_1409e4ff0_serializer*)this;
     Struct_1409e4ff0_stream* stream /* src: GUESS (low) */ = (Struct_1409e4ff0_stream*)stream__p;
-    Struct_1409e4ff0_lock* lock = (Struct_1409e4ff0_lock*)&serializer->userLogMapLock;  // src: GUESS (medium)
-    char* lockAcquire = (char*)&serializer->userLogMapLock;  // src: GUESS (medium)
+    Struct_1409e4ff0_lock* lock = (Struct_1409e4ff0_lock*)&this->userLogMapLock;  // src: GUESS (medium)
+    char* lockAcquire = (char*)&this->userLogMapLock;  // src: GUESS (medium)
     ((void (*)(void* lock, unsigned int spins))BSRecursiveLock_Lock)(lockAcquire, 0);
-    char* stringRecords = (char*)&serializer->stringTable;  // src: GUESS (low)
-    unsigned int blockSize = serializer->capacity - serializer->freeCount;  // src: GUESS (medium)
+    char* stringRecords = (char*)&this->userLogMap.pad08;  // src: GUESS (low)
+    unsigned int blockSize = this->userLogMap.capacity - this->userLogMap.free;  // src: GUESS (medium)
     // splitlocal_fix: retail stack record rsp+0x28..0x38 {flagRecord +0x0, streamRef +0x8} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v11[0x8 + 0x10];
     using slf_v11_t0 = unsigned char[8];

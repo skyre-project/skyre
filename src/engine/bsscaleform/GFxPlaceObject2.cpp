@@ -8,14 +8,6 @@
 // sub_140d48340: reads the unaligned u16 at +9 (+8 more when the signed byte at +8 is negative)
 // sub_140d489a0: bits 0/1 of the byte at +8: both -> 2, only bit 0 -> 1, otherwise 0
 namespace {
-// Struct_140d489a0_self: the part of an object this function uses; src: SHAPE (a view, used as GFxPlaceObject2 by the code it comes from or goes to, field names from there)
-struct Struct_140d489a0_self {
-    unsigned char _pad_0[0x8];
-    unsigned char pData;  // 08
-};
-static_assert(sizeof(Struct_140d489a0_self) == 0x9, "Struct_140d489a0_self layout");
-}
-namespace {
 // Struct_140d5ca20_ret: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d5ca20_ret {
     unsigned char _pad_0[0x10];
@@ -76,8 +68,7 @@ unsigned short GFxPlaceObject2::ReadVariableOffsetU16() {
 // sub_140d489a0: bits 0/1 of the byte at +8: both -> 2, only bit 0 -> 1, otherwise 0
 int GFxPlaceObject2::TESObject_GetBitPairState() {
     SKD_FN(140d489a0);
-    Struct_140d489a0_self* self /* src: GUESS (medium) */ = (Struct_140d489a0_self*)this;
-    unsigned char flags = self->pData;  // src: GUESS (medium)
+    unsigned char flags = this->pData;  // src: GUESS (medium)
     unsigned char bit0 = flags & 1;  // src: GUESS (high)
     unsigned char bit1 = flags & 2;  // src: GUESS (high)
     if (bit1 && bit0)

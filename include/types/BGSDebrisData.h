@@ -12,7 +12,8 @@ struct BGSDebrisData {
     SKD_METHOD unsigned long long Copy(void* src__p);   // sub_14025eaf0
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    unsigned char _pad_0[0x10];
+    unsigned char _pad_0[0x8];
+    void* fileName;                           // 08  src: GUESS (confidence: low) (the name its methods used for it)
     void* unk10;                             // 10
     unsigned char _pad_18[0x8];
     uint32_t unk20;                          // 20

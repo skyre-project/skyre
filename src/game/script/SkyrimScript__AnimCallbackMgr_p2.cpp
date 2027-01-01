@@ -51,7 +51,6 @@ extern "C" long long SkyrimScript_Internal_AnimationCallbacks_AddLatent(SkyrimSc
 // sub_1409af230: TLS-tagged loop dispatching entries of a2 via sub_1409afdc0/sub_1409ae710, with refcounted temp.
 bool SkyrimScript__AnimCallbackMgr::AddLatent(clib::BSTArray<void>* entries /* src: GUESS (medium) */, BSScript__Internal__VirtualMachine* owner /* src: GUESS (low) */, unsigned flags /* src: GUESS (low) */) {
     SKD_FN(1409af230);
-    Struct_1409af0d0* ctx /* src: GUESS (low) */ = (Struct_1409af0d0*)this;
     void* outSlots[3];  // src: GUESS (low)
     SkyrimScript__Internal__AnimationCallbacks* resolved = nullptr;  // src: GUESS (low) [retyped resolved -> SkyrimScript__Internal__AnimationCallbacks: GUESS (confidence: medium), read off the code]
     AutoMemContext tag(MC_VM_SYSTEM);
@@ -86,7 +85,7 @@ bool SkyrimScript__AnimCallbackMgr::AddLatent(clib::BSTArray<void>* entries /* s
             if (!ok)
                 break;
             unsigned long long offset = (unsigned long long)index << 4;  // src: GUESS (medium)
-            bool found = RegisterAnimationCallbackSink(ctx, *(unsigned*)((char*)entries->data + offset), &resolved);  // src: GUESS (medium)
+            bool found = RegisterAnimationCallbackSink(this, *(unsigned*)((char*)entries->data + offset), &resolved);  // src: GUESS (medium)
             tmp = resolved;
             if (found && resolved) {
                 ok = true;

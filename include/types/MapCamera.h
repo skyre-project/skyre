@@ -35,7 +35,7 @@ struct MapCamera : public TESCamera {
     // flat union member was: const MapCamera_vtbl* vtbl;                   // classhdr: vtable access
 
     clib::BV_MapCamera_unk38 unk38;           // 38  BSTPoint2<float> (view: our accesses)
-    unsigned char mapPosition[0xC];                   // 40  BSTPoint3<float>  // src: GUESS (confidence: high) (copied from the map position argument of SetMapCameraRoot)
+    clib::NiPoint3 mapPosition;               // 40  BSTPoint3<float>  // src: GUESS (confidence: high) (copied from the map position argument of SetMapCameraRoot)
     uint32_t unk4C;                           // 4C  std::uint32_t
     TESWorldSpace* worldSpace;                // 50
     IMapCameraCallbacks* mapCameraCallbacks;  // 58  // src: GUESS (confidence: medium) +0x58 (old: unk58)

@@ -235,15 +235,6 @@ struct Struct_1403f7670_node {
 static_assert(sizeof(Struct_1403f7670_node) == 0x20, "Struct_1403f7670_node layout");
 }
 namespace {
-// Struct_1403f7670_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-// field names: those of BGSZoneTargetListener at the same offsets
-struct Struct_1403f7670_self {
-    Struct_1403f7670_unk00* unk00;      // 00
-    void* zones;                        // 08
-};
-static_assert(sizeof(Struct_1403f7670_self) == 0x10, "Struct_1403f7670_self layout");
-}
-namespace {
 // Struct_1403f7720_ownerNextNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403f7720_ownerNextNode {
     unsigned char _pad_0[0x10];
@@ -568,10 +559,9 @@ done:
 // sub_1403f7670  name: BGSZoneTargetListener::AddZone  // src: FO4_PDB (order: between 1403f7290 and 1403f7890; same size, bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 73, here 73)
 void* BGSZoneTargetListener::AddZone(int* key /* src: GUESS (medium) */, s64 id /* src: GUESS (medium) */) {
     SKD_FN(1403f7670);
-    Struct_1403f7670_self* self /* src: GUESS (medium) */ = (Struct_1403f7670_self*)this;
     int key_value;  // src: GUESS (low)
     // Head of a singly linked list of nodes; search for a node whose id matches.
-    Struct_1403f7670_node* node = (Struct_1403f7670_node*)self->zones;  // src: GUESS (medium)
+    Struct_1403f7670_node* node = (Struct_1403f7670_node*)this->zones;  // src: GUESS (medium)
     if (!node) goto L5;
     do {
         if (node->key == id) break;
@@ -581,9 +571,9 @@ void* BGSZoneTargetListener::AddZone(int* key /* src: GUESS (medium) */, s64 id 
     L5:
         // Not found: create a new node via the object's vtable slot 1, then push it onto the list head.
         key_value = *key;
-        node = (Struct_1403f7670_node*)(*(void* (**)(void*, int*))(self->unk00)->unk08)(self, &key_value);
-        node->next = self->zones;
-        self->zones = node;
+        node = (Struct_1403f7670_node*)(*(void* (**)(void*, int*))(*(Struct_1403f7670_unk00**)this)->unk08)(this, &key_value);
+        node->next = this->zones;
+        this->zones = (ZoneTargetListEntry*)node;
     }
     return node;  // src: GUESS (low)
 }

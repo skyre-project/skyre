@@ -150,13 +150,6 @@ struct Struct_1408c44d0_ref_unk00 {
 };
 static_assert(sizeof(Struct_1408c44d0_ref_unk00) == 0x18, "Struct_1408c44d0_ref_unk00 layout");
 }
-namespace {
-// Struct_1408c44d0_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408c44d0_ref {
-    Struct_1408c44d0_ref_unk00* path;  // 00  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408c44d0_ref) == 0x8, "Struct_1408c44d0_ref layout");
-}
 extern "C" void CombatPath_Update(void* s /* src: GUESS (low) */);  // 1408d8da0
 extern "C" bool CombatBehavior_CheckTargetChanged(void* target /* src: GUESS (medium) passed the ref */);  // 14086d700
 extern "C" unsigned int DAT_14369a278;
@@ -312,15 +305,14 @@ void CombatBehaviorStrafe::Enter() {
 // sub_1408c44d0: dispatch on object type; tail-calls sub_140872fa0 with TLS slot +0x6A0
 char CombatBehaviorStrafe::Update() {
     SKD_FN(1408c44d0);
-    Struct_1408c44d0_ref* ref /* src: GUESS (low) */ = (Struct_1408c44d0_ref*)this;
-    CombatPath_Update(ref->path);
-    unsigned int kind = ref->path->unk14 - 1;  // src: GUESS (low) type field at +0x14, biased by 1
+    CombatPath_Update((Struct_1408c44d0_ref_unk00*)this->path);
+    unsigned int kind = ((Struct_1408c44d0_ref_unk00*)this->path)->unk14 - 1;  // src: GUESS (low) type field at +0x14, biased by 1
     if (kind > 2) {
         Struct_1408c44d0_tls* tls = (Struct_1408c44d0_tls*)((char***)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium) thread-local block
         ((void (*)(void* thread /* src: GUESS (medium) CombatBehaviorThread* */))CombatBehaviorThread_Ascend)(tls->currentThread == 0 ? 0 : tls->currentThread);  // src: GUESS (medium) CombatBehaviorThread::Ascend
         return 0;
     }
-    char handled = CombatBehavior_CheckTargetChanged(ref);  // src: GUESS (medium) CombatBehavior::CheckTargetChanged
+    char handled = CombatBehavior_CheckTargetChanged(this);  // src: GUESS (medium) CombatBehavior::CheckTargetChanged
     if (handled) {
         Struct_1408c44d0_tls* tls = (Struct_1408c44d0_tls*)((char***)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium) thread-local block
         ((void (*)(void* thread /* src: GUESS (medium) CombatBehaviorThread* */))CombatBehaviorThread_Ascend)(tls->currentThread);  // src: GUESS (medium) CombatBehaviorThread::Ascend

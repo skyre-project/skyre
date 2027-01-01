@@ -7,14 +7,6 @@
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" char DAT_141836cc8[];
 namespace {
-// Struct_1404963e0_self: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1404963e0_self {
-    unsigned char _pad_0[0x8];
-    signed char isFlagFound;  // 08  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1404963e0_self) == 0x9, "Struct_1404963e0_self layout");
-}
-namespace {
 struct Struct_1404963e0_typeRecord;
 }
 namespace {
@@ -59,6 +51,6 @@ long long BGSVisitProceduresProcess::Visit_1404963e0(BGSProcedureTyped* visitor 
     Struct_1404963e0_typeRecord* typeRecord = (refData->package)->unk18;  // src: GUESS (medium)
     // flag bit 3 at +0x24 marks the record; the caller reads this[8] as a result flag
     if ((typeRecord->flags >> 3) & 1)
-        ((Struct_1404963e0_self*)this)->isFlagFound = 1;
+        this->maintainSpeedThroughGoal = 1;
     return ((long long (*)(void*, void*))(*(const IProcedure_vtbl**)visitor)->Process)(visitor, refData);
 }

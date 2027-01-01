@@ -385,10 +385,9 @@ bool NiSkinPartition__Partition::IsEqual(void* rhs__p) {
 // (retail auto-vectorised the loop; behaviour is a plain u32 accumulation of the u16 entries.)
 unsigned NiSkinPartition__Partition::GetStripLengthSum() {
     SKD_FN(140f08160);
-    Struct_140f075f0* self /* src: GUESS (high) */ = (Struct_140f075f0*)this;
     // Partition has no shown header; offsets are taken directly from the accesses.
-    unsigned short count = self->stripCount;  // src: GUESS (high)
-    const unsigned short* entries = (const unsigned short*)self->stripLengths;  // src: GUESS (high)
+    unsigned short count = this->stripCount;  // src: GUESS (high)
+    const unsigned short* entries = (const unsigned short*)this->stripLengths;  // src: GUESS (high)
     unsigned sum = 0;  // src: GUESS (high)
     for (unsigned i = 0; i < count; ++i)  // src: GUESS (high)
         sum += entries[i];

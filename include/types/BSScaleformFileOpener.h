@@ -20,6 +20,10 @@ struct BSScaleformFileOpener_vtbl {
 static_assert(sizeof(BSScaleformFileOpener_vtbl) == 0x20, "BSScaleformFileOpener vtable");
 
 struct BSScaleformFileOpener {
+    int32_t refCount;                         // 08  src: FO4_PDB (confidence: medium) BSScaleformFileOpener::RefCount
+    unsigned char _pad_C[0x4];
+    uint32_t SType;                           // 10  src: FO4_PDB (confidence: medium) BSScaleformFileOpener::SType
+    unsigned char _pad_14[0x4];
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~BSScaleformFileOpener();            // slot 000
     virtual void vf1();                                 // slot 001  signature unknown
@@ -38,4 +42,4 @@ struct BSScaleformFileOpener {
     static SKD_METHOD long long InitSDM();              // sub_141174400
 };
 
-static_assert(sizeof(BSScaleformFileOpener) == 0x8, "BSScaleformFileOpener layout");
+static_assert(sizeof(BSScaleformFileOpener) == 0x18, "BSScaleformFileOpener layout");  // size: Fallout 4's class, whose members fit everywhere the methods here read

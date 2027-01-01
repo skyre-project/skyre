@@ -4,6 +4,7 @@
 #pragma once
 #include <stddef.h>
 #include <stdint.h>
+#include "types/_nested.h"
 #include "skd.h"
 
 struct CombatPathingGoalPolicyFindAttackLocation {
@@ -11,12 +12,9 @@ struct CombatPathingGoalPolicyFindAttackLocation {
     static __declspec(noinline) int GetClassType();               // sub_1408928e0
     SKD_METHOD int CalculateKey(float* posB /* src: GUESS (low) */); // sub_14088f240
 
-    // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    unsigned char _pad_0[0x4];
-    int32_t unk04;                           // 04
-    unsigned char _pad_8[0x4];
-    int32_t unk0C;                           // 0C
-    unsigned char _pad_10[0x10];
-    void* unk20;                             // 20
+    void* aimController;                      // 00  src: FO4_PDB (confidence: medium) CombatPathingGoalPolicyFindAttackLocation::spAimController
+    clib::NiPoint3 goalLocation;              // 08  src: FO4_PDB (confidence: medium) CombatPathingGoalPolicyFindAttackLocation::GoalLocation
+    float goalRadius;                         // 14  src: GUESS (confidence: medium) (a node within this distance of the goal location adds no cost; saved as 4 bytes)
+    clib::BSTScatterTable nodeMap;            // 18  src: FO4_PDB (confidence: medium) CombatPathingGoalPolicyFindAttackLocation::NodeMap
 };
-static_assert(offsetof(CombatPathingGoalPolicyFindAttackLocation, unk20) == 0x20, "CombatPathingGoalPolicyFindAttackLocation layout");
+static_assert(sizeof(CombatPathingGoalPolicyFindAttackLocation) == 0x48, "CombatPathingGoalPolicyFindAttackLocation layout");

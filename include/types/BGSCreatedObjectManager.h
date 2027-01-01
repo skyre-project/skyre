@@ -26,8 +26,10 @@ struct BGSCreatedObjectManager {
     void* secondaryEntries;                   // 20  src: GUESS (low)
     unsigned char _pad_28[0x8];
     unsigned int secondaryCount;              // 30  src: GUESS (low)
-    unsigned char _pad_34[0xC];
-    unsigned char unk40[0x30];          // 40  src: SHAPE (its address only)
+    unsigned char _pad_34[0x4];
+    unsigned char primaryMap[0x8];            // 38  src: GUESS (confidence: low) (the name its methods used for it)
+    unsigned char unk40[0x28];                // 40  src: SHAPE (its address only)
+    unsigned char secondaryMap[0x8];          // 68  src: GUESS (confidence: low) (the name its methods used for it)
     unsigned char unk70[0x28];          // 70  src: SHAPE (its address only)
     unsigned char unk98[0x8];           // 98  src: SHAPE (its address only)
     // virtual functions in retail slot order (implicit vtable pointer at 00)

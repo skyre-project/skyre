@@ -75,6 +75,7 @@ struct BGSAIWorldLocationInteriorCell : public BGSTypedItem {
     // flat union member was: const BGSAIWorldLocationInteriorCell_vtbl* vtbl; // classhdr: vtable access
 
     TESObjectCELL* cell;                      // 08  (run time: TESObjectCELL)  // src: FO4_PDB (confidence: high) BGSAIWorldLocationInteriorCell::pCell
+    unsigned char point[0x10];                // 10  src: GUESS (confidence: low) (the name its methods used for it)
 
     // ---- class methods (classhdr.py) ----
     __declspec(noinline) char* Clone();                           // sub_1404492b0
@@ -89,5 +90,5 @@ struct BGSAIWorldLocationInteriorCell : public BGSTypedItem {
     SKD_METHOD TESObjectCELL* GetParentCell();          // sub_1404497d0
 };
 
-static_assert(sizeof(BGSAIWorldLocationInteriorCell) == 0x10, "BGSAIWorldLocationInteriorCell layout");
+static_assert(sizeof(BGSAIWorldLocationInteriorCell) == 0x20, "BGSAIWorldLocationInteriorCell layout");  // size: what the code frees
 static_assert(offsetof(BGSAIWorldLocationInteriorCell, cell) == 0x08, "BGSAIWorldLocationInteriorCell layout");

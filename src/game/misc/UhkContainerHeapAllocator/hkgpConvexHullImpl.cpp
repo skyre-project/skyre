@@ -102,8 +102,7 @@ __forceinline void EvalSupport(ShapeObj* self, const __m128* dir, __m128* out) {
 // Havok hkgpAbstractMesh-style teardown: frees 4 arrays via global allocator, resets fields, runs member dtors, sets vptr.
 void** hkgpConvexHullImpl::Destruct_1410f9c70() {
     SKD_FN(1410f9c70);
-    Struct_1410f9c70* self /* src: GUESS (high) */ = (Struct_1410f9c70*)this;
-    Struct_1410f9c70* base = self;  // src: GUESS (medium) byte view for field offsets
+    Struct_1410f9c70* base = (Struct_1410f9c70*)this;  // src: GUESS (medium) byte view for field offsets
     int cap70, cap60, cap50;  // src: GUESS (low) size/capacity words with top bit as "not owned" flag
     hkgpConvexHullImpl_reset(base, 0);
     cap70 = base->unk7C;

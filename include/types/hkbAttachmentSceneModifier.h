@@ -25,6 +25,7 @@ struct hkbAttachmentSceneModifier_vtbl {
 static_assert(sizeof(hkbAttachmentSceneModifier_vtbl) == 0x20, "hkbAttachmentSceneModifier vtable");
 
 struct hkbAttachmentSceneModifier : public hkbSceneModifier {
+    void* attachmentManager;                  // 10  src: FO4_PDB (confidence: medium) hkbAttachmentSceneModifier::m_attachmentManager
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~hkbAttachmentSceneModifier();       // slot 000
     virtual void modify() override;                     // slot 003  retail: sub_140afe9b0
@@ -36,6 +37,6 @@ struct hkbAttachmentSceneModifier : public hkbSceneModifier {
     SKD_METHOD void modify_140afe9b0(void* sceneCharacters__p, float timestep); // sub_140afe9b0
 };
 
-static_assert(sizeof(hkbAttachmentSceneModifier) == 0x10, "hkbAttachmentSceneModifier layout");
+static_assert(sizeof(hkbAttachmentSceneModifier) == 0x18, "hkbAttachmentSceneModifier layout");  // size: Fallout 4's class, whose members fit everywhere the methods here read
 static_assert(offsetof(hkbAttachmentSceneModifier, memSizeAndFlags) == 0x08, "hkbAttachmentSceneModifier layout");
 static_assert(offsetof(hkbAttachmentSceneModifier, referenceCount) == 0x0A, "hkbAttachmentSceneModifier layout");

@@ -48,6 +48,7 @@ struct GuardActorPackageData : public ActorPackageData {
     float warnAndAttackRadius;                // 1C  // src: FO4_PDB +0x1C (old: unk1C)
     float attackImmediatelyRadius;            // 20  // src: FO4_PDB +0x20 (old: unk20)
     void* suspiciousOf;                       // 28  // src: FO4_PDB +0x28 (old: unk28)
+    unsigned char unk30[0x8];                 // 30  src: SHAPE (as its methods read it)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD GuardActorPackageData* Construct();           // sub_1407bbb50
@@ -58,7 +59,7 @@ struct GuardActorPackageData : public ActorPackageData {
     SKD_METHOD void SetSuspiciousOf(PackageTarget* src /* src: GUESS (medium) */); // sub_1407bbf70
 };
 
-static_assert(sizeof(GuardActorPackageData) == 0x30, "GuardActorPackageData layout");
+static_assert(sizeof(GuardActorPackageData) == 0x38, "GuardActorPackageData layout");  // size: what the code allocates
 static_assert(offsetof(GuardActorPackageData, state) == 0x08, "GuardActorPackageData layout");
 static_assert(offsetof(GuardActorPackageData, guardWarnedActorHandle) == 0x0C, "GuardActorPackageData layout");
 static_assert(offsetof(GuardActorPackageData, warningCount) == 0x10, "GuardActorPackageData layout");

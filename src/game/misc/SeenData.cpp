@@ -6,23 +6,8 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_140666370_this_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140666370_this_h {
-    unsigned char _pad_0[0x8];
-    unsigned char seenBits[0x8];  // 08  src: GUESS (medium)
-};
-}
 struct BGSSaveGameBuffer;
 
-namespace {
-// Struct_140666820_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140666820_this {
-    unsigned char _pad_0[0x8];
-    unsigned char seenBits[0x8];  // 08  src: SHAPE (embedded object: address only)  // src: FO4_PDB (confidence: medium) (SeenData::pSeenBits)
-};
-static_assert(sizeof(Struct_140666820_this) == 0x10, "Struct_140666820_this layout");
-}
 extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer*, const void*, unsigned int, int, int);  // 140639f00
 extern "C" char DAT_141914f70[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
@@ -54,7 +39,7 @@ void* SeenData::SaveDataEndian(BGSSaveGameBuffer* apSaveGameBuffer /* name src: 
     // Callee is reached through a wider prototype: it also takes the (4, 0) trailing arguments.
     // sub_140639f00 is BGSSaveGameBuffer::SaveDataEndian; this+8 is the data being saved.
     typedef void* (*Fn5)(char*, const void*, unsigned, int, int);
-    return ((Fn5)BGSSaveGameBuffer_SaveDataEndian)((char*)apSaveGameBuffer, ((Struct_140666820_this*)this)->seenBits, 0x20u, 4, 0);
+    return ((Fn5)BGSSaveGameBuffer_SaveDataEndian)((char*)apSaveGameBuffer, &this->seenBits, 0x20u, 4, 0);
 }
 
 // sub_140666b40  name: SeenData::`scalar deleting destructor'  // src: LE_MAP (??_GSeenData@@UAEPAXI@Z, matched by vtable slot 0x0 of SeenData)
@@ -73,7 +58,7 @@ bool SeenData::IsSeenBitTrue(unsigned int col /* src: GUESS (medium) */, unsigne
     SKD_FN(140666370);
     unsigned int bitIndex = col + (row << 4);  // src: GUESS (medium) row stride is 16 bits
     unsigned int wordIndex = bitIndex >> 5;  // src: GUESS (medium) 32-bit words
-    long bits = ((const long*)((Struct_140666370_this_h*)this)->seenBits)[(uint64_t)wordIndex];
+    long bits = ((const long*)this->seenBits)[(uint64_t)wordIndex];
     return _bittest(&bits, (unsigned char)(bitIndex - (wordIndex << 5))) != 0;
 }
 

@@ -60,17 +60,6 @@ struct Struct_1407af3e0_unk088_data_el {
 static_assert(sizeof(Struct_1407af3e0_unk088_data_el) == 0x10, "Struct_1407af3e0_unk088_data_el layout");
 }
 
-namespace {
-// Struct_1407ad450_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407ad450_this {
-    unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
-    void* unk18;                        // 18
-};
-static_assert(sizeof(Struct_1407ad450_this) == 0x20, "Struct_1407ad450_this layout");
-}
-
 // LookHandler in sub_1407adfc0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 extern "C" char vtbl_14190d2a8[];
@@ -422,6 +411,13 @@ struct GraphPoint {
     float output;  // src: GUESS (confidence: medium)
 };
 
+}
+namespace {
+struct Pair {
+    float x;
+    float y;
+};
+}
 // PlayerControls; src: SHAPE
 struct Struct_1407ae190_controls {
     unsigned char unk00[0xA4];
@@ -431,13 +427,6 @@ struct Struct_1407ae190_controls {
     } graphs[2];  // A4  the left stick's (moving) and the right stick's (looking)
 };
 static_assert(sizeof(Struct_1407ae190_controls) == 0x14C, "Struct_1407ae190_controls layout");
-}
-namespace {
-struct Pair {
-    float x;
-    float y;
-};
-}
 namespace {
 // Struct_1407af580_cur: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_1407af580_cur {
@@ -472,8 +461,8 @@ PlayerControls* PlayerControls::Ctor() {
     __assume(this != 0);
     Obj* o = (Obj*)this;  // src: GUESS (medium) (same object viewed as Obj for member ctors)
     *(void**)this = vtbl_14190d2a8;
-    ((Struct_1407ad450_this*)this)->unk08 = vtbl_14185ec08;
-    ((Struct_1407ad450_this*)this)->unk10 = vtbl_1418fd5d8;
+    *(void**)&static_cast<BSTEventSinkT<MenuOpenCloseEvent>&>(*this) = vtbl_14185ec08;
+    *(void**)&static_cast<BSTEventSinkT<MenuModeChangeEvent>&>(*this) = vtbl_1418fd5d8;
     _ReadWriteBarrier();
     char* p = (char*)&static_cast<BSTSingletonSDM&>(*this);  // src: GUESS (low) (base pointer stored to a global)
     if (p)
@@ -482,9 +471,9 @@ PlayerControls* PlayerControls::Ctor() {
         PlayerControls_pInstance = 0;
     _ReadWriteBarrier();
     *(void**)this = vtbl_141935070;
-    ((Struct_1407ad450_this*)this)->unk08 = vtbl_141935088;
-    ((Struct_1407ad450_this*)this)->unk10 = vtbl_1419350a0;
-    ((Struct_1407ad450_this*)this)->unk18 = vtbl_1419350b8;
+    *(void**)&static_cast<BSTEventSinkT<MenuOpenCloseEvent>&>(*this) = vtbl_141935088;
+    *(void**)&static_cast<BSTEventSinkT<MenuModeChangeEvent>&>(*this) = vtbl_1419350a0;
+    *(void**)&static_cast<BSTEventSinkT<TESFurnitureEvent>&>(*this) = vtbl_1419350b8;
     this->data.moveInputVec.x = NiPoint2_ZERO;
     this->data.moveInputVec.y = g_PlayerControls_Ctor_float;
     this->data.lookInputVec.x = NiPoint2_ZERO;

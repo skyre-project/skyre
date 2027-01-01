@@ -115,7 +115,8 @@ struct BSShadowDirectionalLight {
     clib::NiPoint3 lastSunVector;             // 56C  NiPoint3
     NiCamera* fullFrustumCamera;              // 578  NiPointer<NiCamera>
     clib::BSTArray<BSGeometryListCullingProcess*> fullFrustumCullingProcessArray; // 580  BSTArray<BSGeometryListCullingProcess*>
-    uint8_t shadowMapSplitDistances[24];      // 598  std::uint8_t [24]  // src: GUESS (confidence: medium) (UpdateCamerasI writes split near and far distances; volumetric lighting reads them)
+    unsigned char shadowMapSplitDistances[0xC];// 598  std::uint8_t [24]  // src: GUESS (confidence: medium) (UpdateCamerasI writes split near and far distances; volumetric lighting reads them)
+    unsigned char splitEndDistances[0xC];     // 5A4  src: GUESS (confidence: low) (the name its methods used for it)
     float sunUpdate;                          // 5B0
     uint32_t sunUpdateMode;                   // 5B4  std::uint32_t
 

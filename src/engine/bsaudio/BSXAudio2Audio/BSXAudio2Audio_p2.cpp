@@ -152,7 +152,7 @@ unsigned long long BSXAudio2Audio::Init() {
     if (ok && ((long (*)(void*, void*, unsigned int, unsigned int, unsigned int, unsigned int, void*))(*(IXAudio2_vtbl**)x)->CreateMasteringVoice)(x, &this->masteringVoice, this->speakerChannels, rate, 0, selectedDevice, 0) >= 0) {  // class: GUESS (confidence: medium) (read, not recorded)
         initOk = 1;
         X3DAudioInitialize(0x3F, 24041.564453125f, &this->X3DAudioHandle);
-        ((Struct_140cd7090_this*)this)->isInitialized = 1;
+        this->isInitialized = 1;
         BSXAudio2AudioListener* mem = (BSXAudio2AudioListener*)MMAlloc(0x78);  // src: GUESS (medium)
         BSXAudio2AudioListener* mgr = mem ? mem->Construct() : 0;  // src: GUESS (medium)
         this->audioListener = mgr;

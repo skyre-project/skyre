@@ -66,14 +66,6 @@ struct GLock {
 };
 }
 namespace {
-// Struct_140ccf5a0_selfRaw: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140ccf5a0_selfRaw {
-    unsigned char _pad_0[0x30];
-    unsigned char soundTable[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_140ccf5a0_selfRaw) == 0x38, "Struct_140ccf5a0_selfRaw layout");
-}
-namespace {
 // Struct_140ccf5a0_it: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ccf5a0_it {
     unsigned char _pad_0[0x8];
@@ -179,8 +171,7 @@ void BSAudioManager::FadeTo(int payload /* src: GUESS (low) */, unsigned short p
 // pool and notifies the manager singleton.
 void BSAudioManager::ProcessSoundUpdates() {
     SKD_FN(140ccf5a0);
-    Struct_140ccf5a0_selfRaw* selfRaw /* src: GUESS (medium) */ = (Struct_140ccf5a0_selfRaw*)this;
-    BSAudioManager* const self = (BSAudioManager*)selfRaw;  // src: GUESS (high) the object the function works on
+    BSAudioManager* const self = this;  // src: GUESS (high) the object the function works on
     AutoMemContext tag(MC_AUDIO_SOUND);
     KeyArr arr;
     Struct_140ccf5a0_it* it = 0;  // src: GUESS (medium) cursor over activeSounds nodes
@@ -212,7 +203,7 @@ void BSAudioManager::ProcessSoundUpdates() {
     unsigned keyHash;  // src: GUESS (medium) scratch hash used by the key lookup
     {
         ReadLock g(StateMapRWLock);
-        sub_140cd1850(&selfRaw->soundTable, &keyHash);
+        sub_140cd1850(&this->activeSounds.pad08, &keyHash);
     }
     if (arr.size) {
         unsigned* k = arr.data;  // src: GUESS (medium) key cursor

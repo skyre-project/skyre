@@ -80,14 +80,6 @@ struct Struct_TESRace_faceRelatedData {
 }
 
 namespace {
-// Struct_Actor_race: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_Actor_race {
-    unsigned char _pad_0[0x70];
-    void* unk70;  // 70
-};
-}
-
-namespace {
 // Struct_1401c50d0_copy40_d: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1401c50d0_copy40_d {
     unsigned char _pad_0[0x4];
@@ -1992,7 +1984,7 @@ bool TESRace::GetIsVampire() {
     BGSDefaultObjectManager_func();
     Struct_1403e89d0_mgr* mgr = (Struct_1403e89d0_mgr*)BGSDefaultObjectManager_func();  // src: GUESS (medium) (singleton returned by sub_1401c8530)
     if (mgr->hasVampireKeyword != 0 && mgr->vampireKeyword != 0) {
-        if (((char (*)(void*, void*))(*(const BGSKeywordForm_vtbl**)(&(((Struct_Actor_race*)this)->unk70)))->HasKeyword)(&(((Struct_Actor_race*)this)->unk70), mgr->vampireKeyword)) return true;  // retail 0x1403e89f4: rdx = [mgr+0x760]; class: RECORDED (receiver seen in the original game)
+        if (((char (*)(void*, void*))(*(const BGSKeywordForm_vtbl**)&static_cast<BGSKeywordForm&>(*this))->HasKeyword)(&static_cast<BGSKeywordForm&>(*this), mgr->vampireKeyword)) return true;  // retail 0x1403e89f4: rdx = [mgr+0x760]; class: RECORDED (receiver seen in the original game)
     }
     return false;
 }

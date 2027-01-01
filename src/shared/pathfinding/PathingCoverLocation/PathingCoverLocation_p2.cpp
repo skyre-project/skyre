@@ -12,15 +12,6 @@
 struct BSPathingStreamRead;
 
 namespace {
-// Struct_1404f46e0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1404f46e0_this {
-    unsigned char _pad_0[0x8];
-    unsigned char location[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404f46e0_this) == 0x10, "Struct_1404f46e0_this layout");
-}
-
-namespace {
 // Struct_1411b6cf0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411b6cf0_this {
     unsigned char _pad_0[0x4];
@@ -54,7 +45,7 @@ extern "C" Pathing* DAT_1431ec8d8;
 // Draft fk04 checked line by line against the retail asm (2026-11-25); it was a trap stub.
 void PathingCoverLocation::Read(PathingStreamLoadGame* aStream /* name src: FO4_PDB */) {
     SKD_FN(1404f46e0);
-    BSPathingLocation_Read(((Struct_1404f46e0_this*)this)->location, aStream);
+    BSPathingLocation_Read(&this->location, aStream);
     aStream->DoRead_1(&this->leftVertex.x);
     aStream->DoRead_1(&this->leftVertex.y);
     aStream->DoRead_1(&this->leftVertex.z);

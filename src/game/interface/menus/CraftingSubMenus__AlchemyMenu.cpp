@@ -97,15 +97,6 @@ static_assert(sizeof(Struct_14091fab0_DAT_1420ab118) == 0xC, "Struct_14091fab0_D
 }
 
 namespace {
-// Struct_14091fab0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14091fab0_this {
-    unsigned char _pad_0[0x120];
-    void* indexStorage;  // 120  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14091fab0_this) == 0x128, "Struct_14091fab0_this layout");
-}
-
-namespace {
 // Struct_14091fab0_DAT_142076690: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14091fab0_DAT_142076690 {
     unsigned char _pad_0[0x8];
@@ -434,9 +425,9 @@ void CraftingSubMenus__AlchemyMenu::CraftItem() {
 
     uint32_t* selBegin;
     if (this->selectedIndexCount) {
-        selBegin = (uint32_t*)&((Struct_14091fab0_this*)this)->indexStorage;
+        selBegin = (uint32_t*)&this->indexStorage;
         if ((*(int32_t*)&this->selectedIndexes) >= 0)
-            selBegin = (uint32_t*)((Struct_14091fab0_this*)this)->indexStorage;
+            selBegin = (uint32_t*)this->indexStorage;
     } else {
         selBegin = nullptr;
     }
@@ -445,9 +436,9 @@ void CraftingSubMenus__AlchemyMenu::CraftItem() {
         uint32_t selCount = this->selectedIndexCount;
         uint32_t* selEnd;
         if (selCount) {
-            uint32_t* base = (uint32_t*)&((Struct_14091fab0_this*)this)->indexStorage;
+            uint32_t* base = (uint32_t*)&this->indexStorage;
             if ((*(int32_t*)&this->selectedIndexes) >= 0)
-                base = (uint32_t*)((Struct_14091fab0_this*)this)->indexStorage;
+                base = (uint32_t*)this->indexStorage;
             selEnd = base + selCount;
         } else {
             selEnd = nullptr;
@@ -603,9 +594,9 @@ void CraftingSubMenus__AlchemyMenu::CraftItem() {
         uint32_t totalSel = this->selectedIndexCount;
         if (totalSel) {
             do {
-                uint32_t* selArr = (uint32_t*)&((Struct_14091fab0_this*)this)->indexStorage;
+                uint32_t* selArr = (uint32_t*)&this->indexStorage;
                 if ((*(int32_t*)&this->selectedIndexes) >= 0)
-                    selArr = (uint32_t*)((Struct_14091fab0_this*)this)->indexStorage;
+                    selArr = (uint32_t*)this->indexStorage;
                 uint32_t found = 0xFFFFFFFF;
                 for (uint32_t k = 0; k < usedIndices.size && found == 0xFFFFFFFF; ++k) {
                     uint32_t* dataPtr = (usedIndices.cap < 0) ? usedIndices.inline_buf : *(uint32_t**)usedIndices.inline_buf;
@@ -616,10 +607,10 @@ void CraftingSubMenus__AlchemyMenu::CraftItem() {
                     for (uint32_t otherIdx = 0; otherIdx < this->selectedIndexCount; ++otherIdx) {
                         if (otherIdx != selIdx) {
                             int32_t capFlag = (*(int32_t*)&this->selectedIndexes);
-                            uint32_t* arr1 = (capFlag >= 0) ? (uint32_t*)((Struct_14091fab0_this*)this)->indexStorage : (uint32_t*)&((Struct_14091fab0_this*)this)->indexStorage;
+                            uint32_t* arr1 = (capFlag >= 0) ? (uint32_t*)this->indexStorage : (uint32_t*)&this->indexStorage;
                             char* entries = (char*)this->ingredientEntries.data;
                             Opaque_14091fab0_form1* form1 = (Opaque_14091fab0_form1*)*((Struct_CraftingSubMenus__AlchemyMenu_ingredientEntries_data_el*)entries)[arr1[selIdx]].unk00;
-                            uint32_t* arr2 = (capFlag >= 0) ? (uint32_t*)((Struct_14091fab0_this*)this)->indexStorage : (uint32_t*)&((Struct_14091fab0_this*)this)->indexStorage;
+                            uint32_t* arr2 = (capFlag >= 0) ? (uint32_t*)this->indexStorage : (uint32_t*)&this->indexStorage;
                             Opaque_14091fab0_form2* form2 = (Opaque_14091fab0_form2*)*((Struct_CraftingSubMenus__AlchemyMenu_ingredientEntries_data_el*)entries)[arr2[otherIdx]].unk00;
                             if (form1 && form2)
                                 sub_14014f130((char*)form1, (char*)form2);

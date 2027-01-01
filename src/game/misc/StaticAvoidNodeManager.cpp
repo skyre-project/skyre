@@ -17,14 +17,6 @@
 #include "free_global_block.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_1407b5b90_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407b5b90_this {
-    unsigned char _pad_0[0x48];
-    unsigned char lock[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407b5b90_this) == 0x50, "Struct_1407b5b90_this layout");
-}
 struct TES;
 
 // Opaque_1407b5e70_arg: an object the code only passes on; src: SHAPE (class not known)
@@ -202,14 +194,6 @@ extern "C" char vtbl_1418dbc10[];
 extern "C" char vtbl_141935768[];
 extern "C" char vtbl_141935788[];
 extern "C" char DAT_1420b8a10[];
-namespace {
-// Struct_1407b5f50_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407b5f50_self {
-    unsigned char _pad_0[0x48];
-    unsigned char lock[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407b5f50_self) == 0x50, "Struct_1407b5f50_self layout");
-}
 // 140199fa0
 namespace {
 struct Sphere {
@@ -354,7 +338,7 @@ void StaticAvoidNodeManager::AddAvoidNode(float* pos, float radius) {
     if (!BSPathingLocation_ResolveNavMeshInfoOnly(pos))
         return;
 
-    SpinLockGuard guard((volatile unsigned long*)((Struct_1407b5b90_this*)this)->lock);
+    SpinLockGuard guard((volatile unsigned long*)&this->lock);
 
     NodeView* node = nullptr;
     unsigned long long key = BSPathingLocation_GetBestNavMeshInfo((char*)pos);
@@ -447,7 +431,7 @@ int StaticAvoidNodeManager::GetAvoidNodesForNavmesh(unsigned long long arNavmesh
     int result;  // src: GUESS (medium) -- returned value, set to lock tid in dtor path
     {
         LockRel rel = {0, &result};
-        BSAutoLock_BSSpinLock_ctor(&rel.g, (volatile unsigned long*)((Struct_1407b5b90_this*)this)->lock);
+        BSAutoLock_BSSpinLock_ctor(&rel.g, (volatile unsigned long*)&this->lock);
         unsigned hash;  // src: GUESS (medium) -- CRC32 of key
         BSCRC32_CRC_8Bytes(&hash, arNavmeshInfo);  // CRC32Calculator::SizeOf64
         char* buckets = (char*)(this->avoidNodeMap.entries);  // src: GUESS (medium) -- bucket array base
@@ -513,7 +497,7 @@ bool StaticAvoidNodeManager::IsLocationInAvoidNode(const float* point /* src: GU
 
     if (this->avoidNodeMap.capacity != this->avoidNodeMap.free) {
         // BSAutoLock<BSSpinLock> guard over the sphere table
-        ((void* (*)(void* guard, void* lock))BSAutoLock_BSSpinLock_ctor)(&lockPtr, ((Struct_1407b5f50_self*)this)->lock);
+        ((void* (*)(void* guard, void* lock))BSAutoLock_BSSpinLock_ctor)(&lockPtr, &this->lock);
 
         Slot* table = (Slot*)this->avoidNodeMap.entries;  // src: GUESS (medium)
         Slot* cur = nullptr;  // src: GUESS (medium)

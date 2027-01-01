@@ -14,10 +14,10 @@ extern "C" BGSProcedureDialogueExecState* sub_1404597c0() {
     if (!state)
         return nullptr;
     *(void**)state = BGSProcedureDialogueExecState_vftable;
-    *(int*)state->eventWaitTimer = 0;
+    state->eventWaitTimer = 0.0f;
     state->initiatingActorHandle = BSUntypedPointerHandle_16_10_hNull;
     state->targetActorHandle = BSUntypedPointerHandle_16_10_hNull;
     BGSTopicSubtypeUnion_ctor(&state->topicSelection[0]);  // src: GUESS (low)
-    state->completed[0] = 0;
+    state->completed = 0;
     return state;  // src: GUESS (low)
 }

@@ -27,15 +27,6 @@ static_assert(sizeof(Struct_140f002d0_entry_2) == 0x10, "Struct_140f002d0_entry_
 }
 
 namespace {
-// Struct_140f00a10_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140f00a10_base {
-    unsigned char _pad_0[0x18];
-    unsigned char paletteMap[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140f00a10_base) == 0x20, "Struct_140f00a10_base layout");
-}
-
-namespace {
 // Struct_140effe40_entries_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140effe40_entries_el {
     unsigned char key[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
@@ -334,14 +325,13 @@ void NiDefaultAVObjectPalette::ResetAndFillFromScenegraph() {
 // sub_140f00a10  name: NiDefaultAVObjectPalette::~NiDefaultAVObjectPalette  // src: COMMONLIB (vtable slot 0x0: ~NiDefaultAVObjectPalette() override)
 void* NiDefaultAVObjectPalette::DeletingDtor(unsigned int flags /* src: GUESS (medium) bit 0 = free the object */) {
     SKD_FN(140f00a10);
-    Struct_140f00a10_base* base = (Struct_140f00a10_base*)this;  // src: GUESS (medium) raw byte view of the object for offset writes
     (*(void**)this) = NiDefaultAVObjectPalette_vftable;
-    BSTScatterTableBase_dtor_00830(&base->paletteMap);  // 0x18 = embedded paletteMap member (src: GUESS (low))
+    BSTScatterTableBase_dtor_00830(&this->paletteMap.pad08);  // 0x18 = embedded paletteMap member (src: GUESS (low))
     (*(void**)this) = NiRefObject_vftable;
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
     if (flags & 1)
-        operator_delete_sized(base, 0x48);
-    return base;  // src: GUESS (low)
+        operator_delete_sized(this, 0x48);
+    return this;  // src: GUESS (low)
 }
 
 // sub_140f00a70  name: NiDefaultAVObjectPalette::GetAVObject  // src: COMMONLIB (vtable slot 0x25: NiAVObject* GetAVObject(BSFixedString& a_name) override)

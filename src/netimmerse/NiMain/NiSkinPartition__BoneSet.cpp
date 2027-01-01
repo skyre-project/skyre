@@ -72,9 +72,8 @@ char NiSkinPartition__BoneSet::Contains(void* haystack__p, void* kThat__p) {
 // sub_140f086b0: lockstep walk over two u16 sorted arrays (0xFFFF sentinel); returns step count
 unsigned int NiSkinPartition__BoneSet::MergedSize(void* rhs__p) {
     SKD_FN(140f086b0);
-    Struct_140f086b0_lhs* lhs /* src: GUESS (low) */ = (Struct_140f086b0_lhs*)this;
     Struct_140f086b0_lhs* rhs /* src: GUESS (low) */ = (Struct_140f086b0_lhs*)rhs__p;
-    unsigned short* lhsKeys = (unsigned short*)lhs->bones;  // src: GUESS (medium)
+    unsigned short* lhsKeys = (unsigned short*)this->base;  // src: GUESS (medium)
     unsigned short* rhsKeys = (unsigned short*)rhs->bones;  // src: GUESS (medium)
     unsigned int lhsIdx = 0;  // src: GUESS (medium)
     unsigned int rhsIdx = 0;  // src: GUESS (medium)
@@ -91,7 +90,7 @@ unsigned int NiSkinPartition__BoneSet::MergedSize(void* rhs__p) {
                     rhsKey = rhsKeys[rhsIdx];
             }
             lhsIdx = lhsIdx + 1;
-            if (lhsIdx >= lhs->boneCount)
+            if (lhsIdx >= this->used)
                 lhsKey = 0xFFFF;
             else
                 lhsKey = lhsKeys[lhsIdx];

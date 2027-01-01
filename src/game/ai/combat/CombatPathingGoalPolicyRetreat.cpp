@@ -66,6 +66,6 @@ void* CombatPathingGoalPolicyRetreat::SaveGame(BGSSaveGameBuffer* dst /* src: GU
 void CombatPathingGoalPolicyRetreat::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer /* name src: FO4_PDB */) {
     SKD_FN(1408ee740);
     CombatPathingGoalPolicyRetreat* dst /* src: GUESS (medium) */ = this;
-    apLoadGameBuffer->LoadDataEndian(dst, 12u);
-    apLoadGameBuffer->LoadDataEndian(dst->unk0C, 4u);
+    apLoadGameBuffer->LoadDataEndian(&dst->location, 12u);
+    apLoadGameBuffer->LoadDataEndian(&dst->minDistance, 4u);
 }

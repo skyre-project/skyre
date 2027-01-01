@@ -345,5 +345,5 @@ void CombatBehaviorFindCover::SaveGame(BGSSaveGameBuffer* stream /* src: GUESS (
     CombatObject_Save(stream, self->path);
     CombatObject_Save(stream, self->coverSearch);
     CombatObject_Save(stream, self->coverSearchResult);
-    AITimer_SaveGame(&self->unk18, stream);
+    AITimer_SaveGame(&self->checkStartTime, stream);
 }

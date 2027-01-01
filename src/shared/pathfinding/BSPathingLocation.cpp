@@ -397,22 +397,6 @@ struct Struct_1411b81e0_resolved {
 };
 static_assert(sizeof(Struct_1411b81e0_resolved) == 0x18, "Struct_1411b81e0_resolved layout");
 }
-namespace {
-// Struct_1411b81e0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-// field names: those of BSPathingLocation at the same offsets
-struct Struct_1411b81e0_self {
-    unsigned char _pad_0[0x4];
-    unsigned char y[0x4];           // 04  src: GUESS (medium)
-    unsigned char z[0x8];           // 08  src: GUESS (medium)
-    void* navMesh;                      // 10  // src: FO4_PDB (confidence: medium) (BSPathingLocation::pNavMesh)
-    void* navMeshInfoArray;                        // 18
-    void* pathingCell;                        // 20
-    unsigned short triangle;            // 28  // src: FO4_PDB (confidence: medium) (BSPathingLocation::usTriangle)
-    unsigned char flags[0x1];           // 2A
-    unsigned char clientData[0x5];           // 2B  src: GUESS (low) (field of BSPathingLocation)
-};
-static_assert(sizeof(Struct_1411b81e0_self) == 0x30, "Struct_1411b81e0_self layout");
-}
 extern "C" char BSTPathingFactoryManager_Read(BSPathingStreamRead* ar, void* p);  // 1411b8ac0
 extern "C" void* DAT_1431ecc58;
 namespace {
@@ -1161,7 +1145,6 @@ char BSPathingLocation::IsValidLocation(float radius /* src: GUESS (medium) */) 
 // Archive-driven deserializer: reads header fields, resolves a refcounted ref at +0x20, sets flags and a 0xFFFF error code on failure.
 __int64 BSPathingLocation::Read(PathingStreamLoadGame* aStream /* name src: FO4_PDB */) {
     SKD_FN(1411b81e0);
-    Struct_1411b81e0_self* self /* src: GUESS (medium) */ = (Struct_1411b81e0_self*)this;
     __int64 status;  // src: GUESS (low)
     int errorCode;  // src: GUESS (medium)
     BSPathingCell* refPtr;  // src: GUESS (medium)
@@ -1169,18 +1152,18 @@ __int64 BSPathingLocation::Read(PathingStreamLoadGame* aStream /* name src: FO4_
     Opaque_1411b81e0_newObj* newObj;  // src: GUESS (medium)
     Struct_1411b81e0_resolved* resolved;  // src: GUESS (medium)
 
-    ((void (*)(void*, void*))(*(PathingStreamLoadGame_vtbl**)(aStream))->DoRead_1)(aStream, self);
-    ((void (*)(void*, void*))(*(PathingStreamLoadGame_vtbl**)(aStream))->DoRead_1)(aStream, &self->y);
-    ((void (*)(void*, void*))(*(PathingStreamLoadGame_vtbl**)(aStream))->DoRead_1)(aStream, &self->z);
-    BSTPathingFactoryManager_Read(aStream, &self->pathingCell);
+    ((void (*)(void*, void*))(*(PathingStreamLoadGame_vtbl**)(aStream))->DoRead_1)(aStream, this);
+    ((void (*)(void*, void*))(*(PathingStreamLoadGame_vtbl**)(aStream))->DoRead_1)(aStream, &this->location.y);
+    ((void (*)(void*, void*))(*(PathingStreamLoadGame_vtbl**)(aStream))->DoRead_1)(aStream, &this->location.z);
+    BSTPathingFactoryManager_Read(aStream, &this->pathingCell);
 
     // Drop the ref at +0x20 if the handle is no longer valid (vslot 0x38 check).
-    refPtr = (BSPathingCell*)self->pathingCell;
+    refPtr = (BSPathingCell*)this->pathingCell;
     if (refPtr) {
         if (!refPtr->QValid()) {
-            oldRef = (BSPathingCell*)self->pathingCell;
+            oldRef = (BSPathingCell*)this->pathingCell;
             if (oldRef) {
-                self->pathingCell = 0;
+                this->pathingCell = 0;
                 if (_InterlockedExchangeAdd((volatile long*)&oldRef->_refCount, -1) == 1)
                     ((void (*)(void*, int))(*(BSPathingCell_vtbl**)oldRef)->__vecDelDtor)(oldRef, 1);
             }
@@ -1195,30 +1178,30 @@ __int64 BSPathingLocation::Read(PathingStreamLoadGame* aStream /* name src: FO4_
     } else {
         newObj = 0;
     }
-    self->navMesh = newObj;
+    this->navMesh = newObj;
 
-    aStream->DoRead_6(&self->triangle);
-    aStream->DoRead_8(&self->flags);
-    status = ((__int64 (*)(void*, void*))(*(PathingStreamLoadGame_vtbl**)(aStream))->DoRead_8)(aStream, &self->clientData);
+    aStream->DoRead_6(&this->triangle);
+    aStream->DoRead_8(&this->flags);
+    status = ((__int64 (*)(void*, void*))(*(PathingStreamLoadGame_vtbl**)(aStream))->DoRead_8)(aStream, &this->clientData);
 
-    if (self->navMesh)
+    if (this->navMesh)
         goto LABEL_14;
-    if (!self->pathingCell)
+    if (!this->pathingCell)
         return status;  // src: GUESS (low)
 
     {
         char* obj = (char*)(*(void**)&BSPathing_pInstance);  // src: GUESS (low)
-        resolved = (Struct_1411b81e0_resolved*)(*(void* (**)(void*, void*))(*(char**)obj + 8))(obj, self->pathingCell);  // retail 0x1411b82f3: rdx = [a1+0x20] (tested non-null)
+        resolved = (Struct_1411b81e0_resolved*)(*(void* (**)(void*, void*))(*(char**)obj + 8))(obj, this->pathingCell);  // retail 0x1411b82f3: rdx = [a1+0x20] (tested non-null)
     }
-    self->navMeshInfoArray = resolved;
+    this->navMeshes = (clib::BSTArray<void>*)resolved;
     if (resolved && resolved->count == 1) {
         status = resolved->navMeshes;
-        self->navMesh = *(void**)status;
+        this->navMesh = *(void**)status;
     LABEL_14:
-        self->navMeshInfoArray = 0;
+        this->navMeshes = 0;
         return status;  // src: GUESS (low)
     }
-    self->triangle = 0xFFFF;
+    this->triangle = 0xFFFF;
     return 0xFFFF;
 }
 

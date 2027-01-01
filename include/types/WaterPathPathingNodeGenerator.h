@@ -36,6 +36,10 @@ struct WaterPathPathingNodeGenerator : public IPathingNodeGenerator {
     // flat union member was: const WaterPathPathingNodeGenerator_vtbl* vtbl; // classhdr: vtable access
 
     void* arcParameters;                      // 10  // src: FO4_PDB (confidence: medium) WaterPathPathingNodeGenerator::rArcParameters (parameter record read by GenerateNodesForArc for its thresholds)
+    float actorRadius;                        // 18  src: FO4_PDB (confidence: medium) WaterPathPathingNodeGenerator::fActorRadius
+    float actorHeight;                        // 1C  src: FO4_PDB (confidence: medium) WaterPathPathingNodeGenerator::fActorHeight
+    clib::NiPoint3 planeOrigin;               // 20  src: FO4_PDB (confidence: medium) WaterPathPathingNodeGenerator::PlaneOrigin
+    clib::NiPoint3 planeNormal;               // 2C  src: FO4_PDB (confidence: medium) WaterPathPathingNodeGenerator::PlaneNormal
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD unsigned char AddPathingNode(Struct_1412418c0* arLocation /* name src: FO4_PDB */, float* arTangent /* name src: FO4_PDB */); // sub_141241da0
@@ -44,6 +48,6 @@ struct WaterPathPathingNodeGenerator : public IPathingNodeGenerator {
     SKD_METHOD bool GenerateNodesForSegment_141241f80(float* arExitLocation /* name src: FO4_PDB */, float* arEntryLocation /* name src: FO4_PDB */); // sub_141241f80
 };
 
-static_assert(sizeof(WaterPathPathingNodeGenerator) == 0x18, "WaterPathPathingNodeGenerator layout");
+static_assert(sizeof(WaterPathPathingNodeGenerator) == 0x38, "WaterPathPathingNodeGenerator layout");  // size: Fallout 4's class, whose members fit everywhere the methods here read
 static_assert(offsetof(WaterPathPathingNodeGenerator, outNodes) == 0x08, "WaterPathPathingNodeGenerator layout");
 static_assert(offsetof(WaterPathPathingNodeGenerator, arcParameters) == 0x10, "WaterPathPathingNodeGenerator layout");

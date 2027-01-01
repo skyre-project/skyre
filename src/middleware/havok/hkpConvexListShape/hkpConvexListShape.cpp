@@ -28,15 +28,6 @@ static_assert(sizeof(Struct_140b459e0_unk00) == 0x30, "Struct_140b459e0_unk00 la
 }
 
 namespace {
-// Struct_140b45890_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b45890_a1 {
-    unsigned char _pad_0[0x28];
-    unsigned char shapeContainer[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b45890_a1) == 0x30, "Struct_140b45890_a1 layout");
-}
-
-namespace {
 // Struct_140b45890_v17: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b45890_v17 {
     void* label;                        // 00  src: GUESS (medium)
@@ -129,14 +120,6 @@ struct TtrcRec {
 extern "C" unsigned hkStatisticsCollector_getAllocatedSize(void* p, unsigned v);  // 140ab0710
 extern "C" char DAT_143262090[];
 // sub_140b459c0: returns (char*)a1 + 0x28 if non-null, else nullptr.
-namespace {
-// Struct_140b459c0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b459c0_a1 {
-    unsigned char _pad_0[0x28];
-    unsigned char shapeContainer[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b459c0_a1) == 0x30, "Struct_140b459c0_a1 layout");
-}
 
 // sub_140b45490  name: hkpConvexListShape::getNumCollisionSpheresImpl  // src: HAVOK_SDK (vtable slot 0xb of hkpConvexListShape, declared by hkpSphereRepShape: std::int32_t getNumCollisionSpheresImpl())
 // sub_140b45490: returns the sum of virtual slot +0x58 results over the object array at this+0x68 (count at this+0x70).
@@ -248,7 +231,6 @@ bool* hkpConvexListShape::castRayImpl_140b45750(bool* result, void* rayCastInput
 // locals: src: GUESS (confidence: medium) (named from their use)
 void* hkpConvexListShape::castRayWithCollectorImpl_140b45890(void* collector /* src: GUESS (medium) */, void* input, void* cdBody) {
     SKD_FN(140b45890);
-    Struct_140b45890_a1* self = (Struct_140b45890_a1*)this;
     Struct_140b45890_Value* Value = (Struct_140b45890_Value*)TlsGetValue((hkMonitorStream_m_instance));
     Struct_140b45890_v9* unk08 = (Struct_140b45890_v9*)Value->timerCursor;
     if ((char*)unk08 < (char*)Value->timerEnd) {
@@ -257,7 +239,7 @@ void* hkpConvexListShape::castRayWithCollectorImpl_140b45890(void* collector /* 
         unk08->timeStamp = timeStamp;
         Value->timerCursor = (unsigned long long)&unk08->unk10;
     }
-    char* b = (char*)&self->shapeContainer;
+    char* b = (char*)&static_cast<hkpShapeContainer&>(*this);
     unsigned int i = (*(unsigned int (**)(void*))(*(char**)b + 0x10))(b);
     while (i != 0xFFFFFFFFu) {
         alignas(16) char buf[512];
@@ -314,8 +296,7 @@ void hkpConvexListShape::calcContentStatistics_140b459e0(void* collector /* src:
 // sub_140b459c0: returns (char*)self + 0x28 if non-null, else nullptr.
 void* hkpConvexListShape::getContainer_140b459c0() {
     SKD_FN(140b459c0);
-    Struct_140b459c0_a1* self = (Struct_140b459c0_a1*)this;
-    if (self)
-        return &self->shapeContainer;
+    if (this)
+        return &static_cast<hkpShapeContainer&>(*this);
     return nullptr;
 }

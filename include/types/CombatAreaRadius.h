@@ -49,11 +49,6 @@ struct CombatAreaRadius : public CombatArea {
 
     // flat union member was: const CombatAreaRadius_vtbl* vtbl;            // classhdr: vtable access
 
-    uint64_t updateTimer;                     // 20  std::uint64_t  // src: GUESS (confidence: medium) (AI timer saved with the area and reset to now in Update)
-    uint32_t priority;                        // 28  std::uint32_t  // src: GUESS (confidence: medium) (1 by default, 3 for hold position and reference; saved by CombatArea as priority)
-    int8_t isEnabled;                         // 2C  std::int8_t  // src: GUESS (confidence: medium) (starts at 1, cleared when the reference is lost or the combatant flees)
-    uint8_t isActive;                         // 2D  std::uint8_t  // src: GUESS (confidence: medium) (set from being at high process and not fleeing; saved as the active byte)
-    unsigned char _pad_2E[0x2];
     clib::NiPoint3 location;                  // 30  NiPoint3  // src: GUESS (confidence: medium) +0x30 (old: unk30, unk34, unk38)
     unsigned char _pad_3C[0x4];
     uint64_t locationSpace;                   // 40  std::uint64_t  // src: GUESS (confidence: medium) +0x40 (old: unk40)

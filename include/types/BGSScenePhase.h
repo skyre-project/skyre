@@ -23,9 +23,10 @@ struct BGSScenePhase {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0x8];
-    unsigned char completionConditions[0x8]; // 08  // src: FO4_PDB (confidence: high) BGSScenePhase::CompletionConditions (second condition list, loaded after the next-phase marker in Load)
-    unsigned char active[0x1];               // 10  // src: FO4_PDB (confidence: medium) (BGSScenePhase::bActive)
-    unsigned char scriptEndRun[0x1];         // 11  // src: FO4_PDB (confidence: medium) (BGSScenePhase::bScriptEndRun)
-    unsigned char runEnd[0x8];               // 12  // src: FO4_PDB (confidence: medium) (BGSScenePhase::bRunEnd)
+    void* completionConditions;               // 08  // src: FO4_PDB (confidence: high) BGSScenePhase::CompletionConditions (second condition list, loaded after the next-phase marker in Load)
+    char active;                              // 10  // src: FO4_PDB (confidence: medium) (BGSScenePhase::bActive)
+    char scriptEndRun;                        // 11  // src: FO4_PDB (confidence: medium) (BGSScenePhase::bScriptEndRun)
+    bool runEnd;                              // 12  // src: FO4_PDB (confidence: medium) (BGSScenePhase::bRunEnd)
+    unsigned char _pad_13[0x7];
 };
 static_assert(offsetof(BGSScenePhase, runEnd) == 0x12, "BGSScenePhase layout");

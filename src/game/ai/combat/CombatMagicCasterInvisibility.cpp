@@ -205,23 +205,21 @@ void* CombatMagicCasterInvisibility::Construct_14084b0c0() {
 // sub_14084c990: CombatMagicCasterInvisibility ctor (vtable chain, refcount take, vfunc(+0xB0) into +0x18)
 Struct_14084c990* CombatMagicCasterInvisibility::Construct_14084c990(CombatInventoryItemMagic* item /* src: GUESS (low) */) {
     SKD_FN(14084c990);
-    Struct_14084c990* self /* src: GUESS (high) */ = (Struct_14084c990*)this;
-    Struct_14084c990* base = self;  // src: GUESS (medium) alias of self, returned at the end
     {
         // vtable chain: base class, then derived class, then the final one
-        self->unk00 = NiRefObject_vftable;
-        self->_refCount = 0;
+        *(void**)this = NiRefObject_vftable;
+        this->_refCount = 0;
         _InterlockedIncrement(&NiRefObject_ms_uiObjects);
-        self->unk00 = CombatMagicCaster_vftable;
-        self->inventoryItem = item;
+        *(void**)this = CombatMagicCaster_vftable;
+        this->inventoryItem = (CombatInventoryItemMagic*)item;
         if (item) {
             // take a reference on the stored object
             _InterlockedIncrement((volatile long*)&item->_refCount);
-            item = (CombatInventoryItemMagic*)self->inventoryItem;
+            item = (CombatInventoryItemMagic*)this->inventoryItem;
         }
         // cache a value from a virtual getter (slot +0xB0) on the stored item
-        self->magicItem = item->GetMagic();
-        self->unk00 = CombatMagicCasterInvisibility_vftable;
-        return base;  // src: GUESS (low)
+        this->magicItem = (MagicItem*)item->GetMagic();
+        *(void**)this = CombatMagicCasterInvisibility_vftable;
+        return (Struct_14084c990*)this;  // src: GUESS (low)
     }
 }

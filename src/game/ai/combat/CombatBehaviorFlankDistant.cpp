@@ -96,7 +96,6 @@ struct NodeData {
     NiRefObject* path;                  // 00
     NiRefObject* aimController;         // 08
 };
-struct Struct_140898ac0_pathSlots;
 
 }
 namespace {
@@ -106,13 +105,6 @@ struct Struct_140898fb0_handle_unk00 {
     int unk14;  // 14
 };
 static_assert(sizeof(Struct_140898fb0_handle_unk00) == 0x18, "Struct_140898fb0_handle_unk00 layout");
-}
-namespace {
-// Struct_140898fb0_handle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140898fb0_handle {
-    Struct_140898fb0_handle_unk00* path;  // 00  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140898fb0_handle) == 0x8, "Struct_140898fb0_handle layout");
 }
 // Opaque_140898fb0_thread: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140898fb0_thread;
@@ -137,8 +129,7 @@ extern "C" void CombatObject_Save(BGSSaveGameBuffer* stream, VObj* obj);  // 140
 // locals: src: GUESS (confidence: high) (named from their use)
 void CombatBehaviorFlankDistant::Enter() {
     SKD_FN(140898ac0);
-    Struct_140898ac0_pathSlots* nodeData /* src: GUESS (medium) */ = (Struct_140898ac0_pathSlots*)this;
-    NodeData* const data = (NodeData*)nodeData;
+    NodeData* const data = (NodeData*)this;
     const combat::Attacker attacker;
     if (((Actor*)attacker.actor)->IsMovementAnimationDriven()) return combat::GiveUp();
     const combat::Target target;
@@ -164,9 +155,8 @@ void CombatBehaviorFlankDistant::Enter() {
 // sub_140898fb0  name: CombatBehaviorFlankDistant::Update  // src: FO4_PDB (CombatBehaviorFlankDistant::Update, Diaphora partial match (Local affinity, ratio 0.816), agrees with candidate rank 1)
 void CombatBehaviorFlankDistant::Update() {
     SKD_FN(140898fb0);
-    Struct_140898fb0_handle* handle /* src: GUESS (medium) */ = (Struct_140898fb0_handle*)this;
-    CombatPath_Update(handle->path);
-    int state = handle->path->unk14;  // src: GUESS (medium) state at +0x14
+    CombatPath_Update((Struct_140898fb0_handle_unk00*)this->path);
+    int state = ((Struct_140898fb0_handle_unk00*)this->path)->unk14;  // src: GUESS (medium) state at +0x14
     if (state == 5) {
         Opaque_140898fb0_thread* thread = (Opaque_140898fb0_thread*)CurrentBehaviorThread();  // src: GUESS (medium) per-thread combat thread
         ((void (*)(void* a, void* b))CombatBehaviorThread_SetStatus)(thread, (char*)1);
@@ -177,7 +167,7 @@ void CombatBehaviorFlankDistant::Update() {
         CombatBehaviorThread_Ascend(CurrentBehaviorThread());
         return;
     }
-    if (CombatBehavior_CheckTargetChanged(handle)) {
+    if (CombatBehavior_CheckTargetChanged(this)) {
         CombatBehaviorThread_Ascend(CurrentBehaviorThread());
         return;
     }

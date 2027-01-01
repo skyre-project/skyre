@@ -4,16 +4,6 @@
 #include "types/PathingStreamSaveGame.h"
 #include "types/PathingStreamLoadGame.h"
 #include "types/_nested.h"
-namespace {
-// Struct_141244ca0_fields: a record only this function uses, as far as it is known; src: SHAPE (used as BSPathingSearchParameters by the code it comes from or goes to, field names from there)
-struct Struct_141244ca0_fields {
-    unsigned char _pad_0[0x4];
-    unsigned char tangentSmoothingFactor[0x4];           // 04  src: SHAPE (embedded object: address only)
-    unsigned char retryCount[0x2];           // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk0A[0x6];           // 0A  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_141244ca0_fields) == 0x10, "Struct_141244ca0_fields layout");
-}
 
 // sub_141244c40  name: BSPathingSearchParameters::Write  // src: FO4_PDB (BSPathingSearchParameters::Write, Diaphora partial match (Local affinity, ratio 0.919), agrees with candidate rank 1)
 // sub_141244c40: calls two float vfuncs (slot 1) and two uint16 vfuncs (slot 6) on a2 using fields of a1; tail-jumps the last.
@@ -32,11 +22,10 @@ long long BSPathingSearchParameters::Write(PathingStreamSaveGame* arStream /* na
 // sub_141244ca0: vtable dispatch on a2 over a1 fields at +0,+4,+8,+0xA (last call tail-jumped)
 __int64 BSPathingSearchParameters::Read(PathingStreamLoadGame* arStream /* name src: FO4_PDB */) {
     SKD_FN(141244ca0);
-    Struct_141244ca0_fields* fields /* src: GUESS (low) */ = (Struct_141244ca0_fields*)this;
     PathingStreamLoadGame* obj = arStream;  // src: GUESS (medium) local alias of the dispatch target
     // Slots 0x08 (vf1) and 0x30 (vf6) have no typed signature in the header, so the raw dispatch is kept.
-    ((void (*)(void*, char*))(*(PathingStreamLoadGame_vtbl**)obj)->DoRead_1)(obj, (char*)fields);
-    ((void (*)(void*, char*))(*(PathingStreamLoadGame_vtbl**)obj)->DoRead_1)(obj, (char*)&fields->tangentSmoothingFactor);
-    obj->DoRead_6(&fields->retryCount);
-    return obj->DoRead_6(&fields->unk0A);
+    ((void (*)(void*, char*))(*(PathingStreamLoadGame_vtbl**)obj)->DoRead_1)(obj, (char*)this);
+    ((void (*)(void*, char*))(*(PathingStreamLoadGame_vtbl**)obj)->DoRead_1)(obj, (char*)&this->tangentSmoothingFactor);
+    obj->DoRead_6(&this->retryCount);
+    return obj->DoRead_6(&this->flags);
 }

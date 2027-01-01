@@ -52,18 +52,6 @@ struct Struct_140734400_owner_unk08 {
 };
 static_assert(sizeof(Struct_140734400_owner_unk08) == 0x118, "Struct_140734400_owner_unk08 layout");
 }
-namespace {
-// Struct_140734400_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140734400_owner {
-    unsigned char _pad_0[0x8];
-    Struct_140734400_owner_unk08* baseForm;  // 08  src: GUESS (low)
-    unsigned char _pad_10[0x28];
-    long long handles;                    // 38  src: GUESS (medium)
-    char unk40;                         // 40
-    unsigned char _pad_41[0x7];
-};
-static_assert(sizeof(Struct_140734400_owner) == 0x48, "Struct_140734400_owner layout");
-}
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
 extern "C" void QueuedFile_ctor(void*, int, void*);  // 140fc7900
 extern "C" void QueuedFile_QueueMe(void*);  // 140fc7a60
@@ -153,23 +141,22 @@ extern "C" void ObjectEquipParams_LoadGame(void* record, BGSLoadGameBuffer* buff
 // queues the model/animation handles for actor a2 (kinds 0x1a/0x1f/0x29/0x2a), then tears the temp collection down.
 char QueuedItem::QueueFiles(Actor* actor /* src: GUESS (medium) */) {
     SKD_FN(140734400);
-    Struct_140734400_owner* owner /* src: GUESS (low) */ = (Struct_140734400_owner*)this;
     Struct_140734400_form* form;  // src: GUESS (medium)
     unsigned char formType;  // src: GUESS (high)
-    if (!actor || !(form = (Struct_140734400_form*)owner->baseForm) || !owner->unk40 || (formType = form->formType) > 0x2a ||
+    if (!actor || !(form = (Struct_140734400_form*)this->baseForm) || !this->unk40 || (formType = form->formType) > 0x2a ||
         !(0x60084000000ull & (1ull << formType)))
         return 0;
     int handleCount = Actor_ClampMovementModeForMount(g_pPlayer, 1);  // src: GUESS (low)
     Handles* handles = new Handles(handleCount);  // src: GUESS (low)
-    IntrusivePtr_Assign(&owner->handles, handles);
+    IntrusivePtr_Assign(&this->handles, handles);
     Coll coll;
     coll.vt = vtbl_1417e34c8;
     coll.rc = 0;
-    coll.p = owner->handles;
+    coll.p = this->handles;
     coll.n = handleCount;
     Rec rec;  // src: GUESS (low)
-    ModelLoader_BoundObjectInfo_ctor(&rec, (TESBoundObject*)(owner->baseForm), actor);
-    Struct_140734400_baseForm* baseForm = (Struct_140734400_baseForm*)owner->baseForm;  // src: GUESS (medium)
+    ModelLoader_BoundObjectInfo_ctor(&rec, (TESBoundObject*)this->baseForm, actor);
+    Struct_140734400_baseForm* baseForm = (Struct_140734400_baseForm*)this->baseForm;  // src: GUESS (medium)
     unsigned char kind = baseForm->formType;  // src: GUESS (medium)
     unsigned key29[3], keyLoop[3], keyPair[3], keyWeapon[3];  // src: GUESS (low)
     unsigned* keyArgs;  // src: GUESS (low)
@@ -210,7 +197,7 @@ char QueuedItem::QueueFiles(Actor* actor /* src: GUESS (medium) */) {
         TESModelDB_TESQueuedHandles_AddRequest((long long)*pairEntry, (TESModel*)(rec.a), keyPair);
     }
     {
-        TESBoundObject* weaponModel = (TESBoundObject*)owner->baseForm->unk110;  // src: GUESS (low)
+        TESBoundObject* weaponModel = (TESBoundObject*)((Struct_140734400_owner_unk08*)this->baseForm)->unk110;  // src: GUESS (low)
         if (weaponModel) {
             Rec recWeapon;  // src: GUESS (low)
             ModelLoader_BoundObjectInfo_ctor(&recWeapon, weaponModel, actor);

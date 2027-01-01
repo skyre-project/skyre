@@ -286,8 +286,7 @@ void BSSystemUtility::SetNotifiedFlag(unsigned char newFlag /* src: GUESS (mediu
 // Cleanup of three guarded slots at +0x30/+0x18/+0x00 with EH-state nops (sub_141599770).
 void BSSystemUtility::ReleaseHandles() {
     SKD_FN(141599770);
-    Struct_141599770_base* self /* src: GUESS (high) */ = (Struct_141599770_base*)this;
-    Struct_141599770_base* base = self;  // src: GUESS (medium)
+    Struct_141599770_base* base = (Struct_141599770_base*)this;  // src: GUESS (medium)
     // Each slot: free the buffer if set, zero its counter at +0x10 bytes further, then run the two cleanup helpers.
     if (base->unk30) {
         BSTArrayHeapAllocator_Deallocate(&base->unk30);

@@ -53,15 +53,6 @@ static_assert(sizeof(Struct_140997a50_mgr3) == 0x58, "Struct_140997a50_mgr3 layo
 }
 
 namespace {
-// Struct_140997f50_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140997f50_this {
-    unsigned char _pad_0[0x70];
-    char shouldNotify;  // 70  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140997f50_this) == 0x71, "Struct_140997f50_this layout");
-}
-
-namespace {
 // Struct_140997f50_camera: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140997f50_camera {
     unsigned char _pad_0[0x58];
@@ -353,14 +344,6 @@ struct Struct_140998410_owner {
 static_assert(sizeof(Struct_140998410_owner) == 0x58, "Struct_140998410_owner layout");
 }
 namespace {
-// Struct_140998410_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140998410_self_2 {
-    unsigned char _pad_0[0x60];
-    float landHeight;  // 60  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140998410_self_2) == 0x64, "Struct_140998410_self_2 layout");
-}
-namespace {
 // Struct_140998410_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140998410_self {
     unsigned char _pad_0[0x10];
@@ -384,14 +367,6 @@ struct Pair3 {
     float a;
     float b;
 };
-}
-namespace {
-// Struct_1409984b0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1409984b0_self {
-    unsigned char _pad_0[0x60];
-    unsigned int unk60;  // 60
-};
-static_assert(sizeof(Struct_1409984b0_self) == 0x64, "Struct_1409984b0_self layout");
 }
 extern "C" float DAT_1420ccb20;
 extern "C" float DAT_1420ccb24;
@@ -673,7 +648,7 @@ void MapCameraStates__World::UpdateCameraAngles() {
     }
     this->cameraPitch = -piOver2;
 
-    if (((Struct_140997f50_this*)this)->shouldNotify) {
+    if (this->shouldNotify) {
         void* subObj = ((Struct_140997f50_camera*)this->camera)->mapCameraCallbacks;  // src: GUESS (low)
         ((void (*)(void*))(*(const IMapCameraCallbacks_vtbl**)subObj)->OnWorldStateEnter)(subObj);
     }
@@ -831,7 +806,7 @@ unsigned char MapCameraStates__World::UpdateLandHeightPick() {
     adjust.a = adjA;
     ((void (*)(MapCameraStates__World* self, void* pv6, const void* pv7))MapCameraStates_World_RestrictPosition)(this, &offset2D, &adjust);
     // Final call uses the owner's +0x50 subobject and the offset-corrected position.
-    return ((unsigned char (*)(void* a1, float a2, float a3, void* a4))MapCameraStates_World_PickLand)(owner->worldSpace, adjA + offset2D.x, adjB + offset2D.y, &((Struct_140998410_self_2*)this)->landHeight);
+    return ((unsigned char (*)(void* a1, float a2, float a3, void* a4))MapCameraStates_World_PickLand)(owner->worldSpace, adjA + offset2D.x, adjB + offset2D.y, &this->landHeight);
 }
 
 // sub_140997660  name: MapCameraStates::World::~World  // src: GUESS (confidence: medium) (resets vptr to derived then TESCameraState vtable, frees owned 0x38-byte state at +0x68)
@@ -893,5 +868,5 @@ void MapCameraStates__World::ResetDefaultVectorsAndScalars() {
     this->cameraPitch = g_MapMenu_UpdateEdgePan_float;
 
     *(uint64_t*)&this->multiplierOfUnk44 = 0x3E800000ULL;
-    ((Struct_1409984b0_self*)this)->unk60 = 0;
+    this->landHeight = 0;
 }

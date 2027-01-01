@@ -42,6 +42,8 @@ struct NiSphereTriIntersector : public NiIntersector {
     NiSphereBV* sphere;                       // 40  // src: FNV_XBOX_PDB
     clib::NiTrigon tri;                       // 48  NiTrigon  // src: FNV_XBOX_PDB
     float invRadiusSqr;                       // 6C  // src: FNV_XBOX_PDB
+    float parameter0;                         // 70  src: FO4_PDB (confidence: medium) NiSphereTriIntersector::m_fParameter0
+    float parameter1;                         // 74  src: FO4_PDB (confidence: medium) NiSphereTriIntersector::m_fParameter1
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD NiSphereTriIntersector* Construct(NiSphereBV* sphere /* src: GUESS (medium) */, float* triFirst /* src: GUESS (medium) */, float* triSecond /* src: GUESS (medium) */, float* triThird /* src: GUESS (medium) */, float maxTime /* src: GUESS (low) */, float derivStep /* src: GUESS (low) */, float pseudoThreshold /* src: GUESS (low) */, int iterLimit /* src: GUESS (low) */);           // sub_140f49d30
@@ -49,7 +51,7 @@ struct NiSphereTriIntersector : public NiIntersector {
     SKD_METHOD NiSphereTriIntersector* DeletingDtor(unsigned int flag /* src: GUESS (medium) */); // sub_140f4a090
 };
 
-static_assert(sizeof(NiSphereTriIntersector) == 0x70, "NiSphereTriIntersector layout");
+static_assert(sizeof(NiSphereTriIntersector) == 0x78, "NiSphereTriIntersector layout");  // size: Fallout 4's class, whose members fit everywhere the methods here read
 static_assert(offsetof(NiSphereTriIntersector, maxTime) == 0x08, "NiSphereTriIntersector layout");
 static_assert(offsetof(NiSphereTriIntersector, derivativeTimeStep) == 0x0C, "NiSphereTriIntersector layout");
 static_assert(offsetof(NiSphereTriIntersector, invDerivativeTimeStep) == 0x10, "NiSphereTriIntersector layout");

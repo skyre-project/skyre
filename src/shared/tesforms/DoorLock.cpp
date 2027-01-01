@@ -255,7 +255,6 @@ unsigned long long DoorLock::IsAnOwner(Struct_140268000* expected /* src: GUESS 
 // Predicate: validates actor/handle pair against flags and callee checks; returns bool in al.
 unsigned char DoorLock::CanActorIgnoreDoorLock(Actor* actor /* src: GUESS (medium) */, char unusedFlag /* src: GUESS (low) */, bool allowFallback /* src: GUESS (low) */) {
     SKD_FN(1402679c0);
-    Struct_140267bf0* ctx /* src: GUESS (low) */ = (Struct_140267bf0*)this;
     unsigned char result = 0;  // src: GUESS (low)
     TESObjectCELL* cell;  // src: GUESS (medium)
     TESObjectCELL* target;  // src: GUESS (low)
@@ -263,25 +262,25 @@ unsigned char DoorLock::CanActorIgnoreDoorLock(Actor* actor /* src: GUESS (mediu
     Struct_1402679c0_candidate* candidate;  // src: GUESS (low)
     if (!actor)
         return result;
-    if (!(ctx->unk10 & 1) && allowFallback)
+    if (!((char)this->lockDataFlags & 1) && allowFallback)
         return 1;
     if ((char*)actor != (char*)g_pPlayer) {
-        if (DoorLock_IsAnOwner_67bf0(ctx, actor, true))
+        if (DoorLock_IsAnOwner_67bf0(this, actor, true))
             return 1;
     }
-    if ((actor->boolBits & 0x40000000) && Actor_IsAlarmed(actor) && (int)ctx->unk00 < iLockLevelMaxImpossible)
+    if ((actor->boolBits & 0x40000000) && Actor_IsAlarmed(actor) && (int)this->lockDataLevel < iLockLevelMaxImpossible)
         return 1;
     if ((char*)actor == (char*)g_pPlayer)
         goto LABEL_21;
-    if (ctx->teleportDoorCell || !DoorLock_IsAnOwner_67bf0(ctx, actor, true)) {
-        if ((ctx->ownershipForm && !ctx->teleportDoorCell) || (cell = actor->parentCell) == 0 || !cell->GetOwner() || !TESObjectCELL_IsActorCellOwner(actor->parentCell, actor)) {
+    if (this->teleportDoorCell || !DoorLock_IsAnOwner_67bf0(this, actor, true)) {
+        if ((this->ownershipForm && !this->teleportDoorCell) || (cell = actor->parentCell) == 0 || !cell->GetOwner() || !TESObjectCELL_IsActorCellOwner(actor->parentCell, actor)) {
             if ((char*)actor != (char*)g_pPlayer)
                 return result;
         LABEL_21:
             if (!(g_pPlayer->boolFlags & 0x1000))
                 return result;
-            candidate = (Struct_1402679c0_candidate*)(char*)ctx->teleportDoorCell;
-            if (!candidate || ctx->unk00 == 0x64)
+            candidate = (Struct_1402679c0_candidate*)this->teleportDoorCell;
+            if (!candidate || this->lockDataLevel == 0x64)
                 return result;
             if (!(candidate->cellFlags & 1))
                 return 1;
@@ -289,10 +288,10 @@ unsigned char DoorLock::CanActorIgnoreDoorLock(Actor* actor /* src: GUESS (mediu
             goto LABEL_26;
         }
     }
-    target = (TESObjectCELL*)ctx->teleportDoorCell;
+    target = (TESObjectCELL*)this->teleportDoorCell;
     if (!target || !target->GetOwner())
         return 1;
-    notFlagged = TESObjectCELL_IsActorCellOwner((TESObjectCELL*)ctx->teleportDoorCell, actor) == 0;
+    notFlagged = TESObjectCELL_IsActorCellOwner((TESObjectCELL*)this->teleportDoorCell, actor) == 0;
 LABEL_26:
     if (!notFlagged)
         return 1;
@@ -358,28 +357,27 @@ bool DoorLock::IsAnOwner_140267bf0(TESObjectREFR* target /* src: GUESS (medium) 
 // sub_140267d70: ref/handle validity check (flags byte, cached ptr compare, two-stage callee tests)
 bool DoorLock::CanActorIgnoreDoorLock_140267d70(Struct_140268000* handle /* src: GUESS (low) */, bool strict /* src: GUESS (low) */) {
     SKD_FN(140267d70);
-    Struct_140267d70* self /* src: GUESS (medium) */ = (Struct_140267d70*)this;
     // Flag bit 0 clear, or no +0x8 value under strict mode: treat as valid.
-    if ((self->lockDataFlags & 1) == 0 ||
-        (self->unk08 == 0 && strict))
+    if ((this->lockDataFlags & 1) == 0 ||
+        ((uint64_t)this->lockDataKey == 0 && strict))
         return true;
     // Cached pointer at +0x20 vs handle; sub_1402bb860 is IsFormValidForCellTarget.
-    if (self->unk20 &&
+    if (this->doorCell &&
         (unsigned long long)handle->actorBase != ((unsigned long long (*)(char* a))Actor_GetActorBase)((char*)g_pPlayer) &&
-        ((self->teleportDoorCell == 0 && (strict = true, DoorLock_IsAnOwner_68000(self, handle, strict) != 0)) ||
-         self->ownershipForm == 0 ||
-         self->teleportDoorCell != 0) &&
-        TESObjectCELL_IsActorBaseCellOwner((TESObjectCELL*)self->unk20, handle->actorBase)) {
-        TESObjectCELL* secondary = (TESObjectCELL*)self->teleportDoorCell;  // src: GUESS (low)
+        ((this->teleportDoorCell == 0 && (strict = true, DoorLock_IsAnOwner_68000(this, handle, strict) != 0)) ||
+         this->ownershipForm == 0 ||
+         this->teleportDoorCell != 0) &&
+        TESObjectCELL_IsActorBaseCellOwner((TESObjectCELL*)this->doorCell, handle->actorBase)) {
+        TESObjectCELL* secondary = (TESObjectCELL*)this->teleportDoorCell;  // src: GUESS (low)
         // Secondary is valid unless it is a cell-owned form that fails the cell-target check.
-        if (!secondary || !secondary->GetOwner() || TESObjectCELL_IsActorBaseCellOwner((TESObjectCELL*)self->teleportDoorCell, handle->actorBase))
+        if (!secondary || !secondary->GetOwner() || TESObjectCELL_IsActorBaseCellOwner((TESObjectCELL*)this->teleportDoorCell, handle->actorBase))
             return true;
     } else {
         strict = true;
-        if (DoorLock_IsAnOwner_68000(self, handle, strict))
+        if (DoorLock_IsAnOwner_68000(this, handle, strict))
             return true;
         if (handle->unk23 && handle->unk22)
-            return (int)self->unk00 < iLockLevelMaxImpossible;
+            return (int)this->lockDataLevel < iLockLevelMaxImpossible;
     }
     return false;
 }
@@ -388,19 +386,18 @@ bool DoorLock::CanActorIgnoreDoorLock_140267d70(Struct_140268000* handle /* src:
 // sub_140267e80: actor/reference visibility predicate; sets *a4 = 1 on one flagged-miss path.
 char DoorLock::CanActorUnlockDoorLock(Struct_140267e80* target /* src: GUESS (medium) */, TESObjectREFR* ctx /* src: GUESS (low) */, char* outFlag /* src: GUESS (medium) */) {
     SKD_FN(140267e80);
-    Struct_140267d70* obj /* src: GUESS (medium) */ = (Struct_140267d70*)this;
     *outFlag = 0;
-    if (!(obj->lockDataFlags & 1))
+    if (!(this->lockDataFlags & 1))
         return 1;
-    if ((void*)this->doorCell != 0 && *(unsigned long long*)target != ((unsigned long long (*)(char* a))Actor_GetActorBase)((char*)g_pPlayer) && (((void*)this->teleportDoorCell == 0 && DoorLock_IsAnOwner_68000(obj, target, true)) || (void*)this->ownershipForm == 0 || (void*)this->teleportDoorCell != 0) && TESObjectCELL_IsActorBaseCellOwner((TESObjectCELL*)this->doorCell, *(void**)target)) {
+    if ((void*)this->doorCell != 0 && *(unsigned long long*)target != ((unsigned long long (*)(char* a))Actor_GetActorBase)((char*)g_pPlayer) && (((void*)this->teleportDoorCell == 0 && DoorLock_IsAnOwner_68000(this, target, true)) || (void*)this->ownershipForm == 0 || (void*)this->teleportDoorCell != 0) && TESObjectCELL_IsActorBaseCellOwner((TESObjectCELL*)this->doorCell, *(void**)target)) {
         TESObjectCELL* linked = (TESObjectCELL*)this->teleportDoorCell;  // src: GUESS (medium) second ref slot
         if (!linked || !linked->GetOwner() || TESObjectCELL_IsActorBaseCellOwner(linked, *(void**)target))
             return 1;
     } else {
-        if (DoorLock_IsAnOwner_68000(obj, target, true) || (target->unk23 && target->unk22 && (int)obj->unk00 < iLockLevelMaxImpossible))
+        if (DoorLock_IsAnOwner_68000(this, target, true) || (target->unk23 && target->unk22 && (int)this->lockDataLevel < iLockLevelMaxImpossible))
             return 1;
     }
-    if (!(obj->lockDataFlags & 1))
+    if (!(this->lockDataFlags & 1))
         return 1;
     unsigned long long key = (uint64_t)this->lockDataKey;  // src: GUESS (medium) key matched against target lists
     if (key) {
@@ -427,7 +424,7 @@ char DoorLock::CanActorUnlockDoorLock(Struct_140267e80* target /* src: GUESS (me
         }
     }
     // outFlag is set only on the final lock-level failure path.
-    if (REFR_LOCK_GetLockLevel((REFR_LOCK*)obj, ctx) != 5 && target->unk21) {
+    if (REFR_LOCK_GetLockLevel((REFR_LOCK*)this, ctx) != 5 && target->unk21) {
         *outFlag = 1;
         return 1;
     }

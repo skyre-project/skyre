@@ -136,8 +136,6 @@ struct NiBSplineColorInterpolator : public NiBSplineInterpolator {
 
     // flat union member was: const NiBSplineColorInterpolator_vtbl* vtbl;  // classhdr: vtable access
 
-    void* splineData;                         // 20  // src: GUESS (confidence: high) (passed as the NiBSplineData to the value evaluation in Update)
-    void* basisData;                          // 28  // src: GUESS (confidence: high) (passed to GetValueDegree3, which builds the degree 3 basis from it)
     float colorAValueR;                       // 30  // src: GAMEBRYO_SRC +0x30 (old: unk30)
     float colorAValueG;                       // 34  // src: GAMEBRYO_SRC +0x34 (old: unk34)
     float colorAValueB;                       // 38  // src: GAMEBRYO_SRC +0x38 (old: unk38)

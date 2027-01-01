@@ -241,16 +241,15 @@ struct ListOwner {
 // sub_1403420d0: clear dest list (if non-empty), then deep-copy source node chain into dest list via MM allocator.
 void ScriptLocals::CopyActionList(void* pCopy__p) {
     SKD_FN(1403420d0);
-    Struct_140341ed0* dest /* src: GUESS (medium) */ = (Struct_140341ed0*)this;
     Struct_1403420d0_src* pCopy /* name src: FO4_PDB */ = (Struct_1403420d0_src*)pCopy__p;
     // ClearLinkedList(dest) when dest already holds a list
-    if (dest->actionList)
-        ScriptLocals_ClearActionList(dest);
+    if (this->actionList)
+        ScriptLocals_ClearActionList((Struct_140341ed0*)this);
     if (pCopy) {
         Struct_1403420d0* srcNode = (Struct_1403420d0*)pCopy->actionList;  // src: GUESS (medium) list head of source
         if (srcNode) {
             if (srcNode->next || srcNode->item) {
-                Struct_1403420d0* destTail = dest->actionList;  // src: GUESS (low) current dest chain position
+                Struct_1403420d0* destTail = (Struct_1403420d0*)this->actionList;  // src: GUESS (low) current dest chain position
                 // walk the source chain, copying each item into the dest list
                 do {
                     Struct_1403420d0_newItem* srcItem = (Struct_1403420d0_newItem*)srcNode->item;  // src: GUESS (medium) payload of source node
@@ -286,7 +285,7 @@ void ScriptLocals::CopyActionList(void* pCopy__p) {
                         } else {
                             newHead = 0;
                         }
-                        dest->actionList = newHead;
+                        this->actionList = (clib::BSSimpleList<ACTION_OBJECT*>*)newHead;
                         if (newHead->item) {
                             TESContainerEntryNode* copyNode = (TESContainerEntryNode*)mm_alloc16();  // src: GUESS (low) copy of head payload node
                             TESContainerEntryNode* copyNodeOrNull = copyNode;  // src: GUESS (low) copy or null on alloc failure
@@ -300,7 +299,7 @@ void ScriptLocals::CopyActionList(void* pCopy__p) {
                             newHead->next = copyNodeOrNull;
                         }
                         newHead->item = newItem;
-                        destTail = dest->actionList;
+                        destTail = (Struct_1403420d0*)this->actionList;
                     }
                     srcNode = (Struct_1403420d0*)srcNode->next;
                 } while (srcNode);

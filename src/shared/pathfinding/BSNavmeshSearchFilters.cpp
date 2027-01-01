@@ -234,14 +234,6 @@ struct Struct_1404ee600_item {
 };
 static_assert(sizeof(Struct_1404ee600_item) == 0x10, "Struct_1404ee600_item layout");
 }
-namespace {
-// Struct_1404ee600_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1404ee600_self {
-    unsigned char _pad_0[0x18];
-    char* lockMeshArray;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404ee600_self) == 0x20, "Struct_1404ee600_self layout");
-}
 extern "C" void INavmeshSearchFilterSet_dtor(void* a);
 
 // sub_1411fee00  name: BSNavmeshSearchFilters::BSNavmeshSearchFilters  // src: LE_MAP (??0BSNavmeshSearchFilters@@QAE@ABVBSPathingRequest@@ABV?$BSScrapArray@PBVBSNavmeshInfo@@@@ABV?$BSScrapArray@UBSFastNavmeshEdgeHandle@@@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
@@ -471,8 +463,8 @@ void BSNavmeshSearchFilters::Destruct_1404ee600() {
     if (refCounted && _InterlockedExchangeAdd((volatile long*)&refCounted->_refCount, 0xFFFFFFFF) == 1)
         ((PolymorphicObject*)refCounted)->DeletingDtor(1);
     int capField = (*(int*)&this->highLevelSolutionFilterLockMeshes);  // src: GUESS (low) (signed; sign bit selects storage)
-    char** arrData = &((Struct_1404ee600_self*)this)->lockMeshArray;  // src: GUESS (low) (pointer slot of array)
-    char* arrBase = (char*)&((Struct_1404ee600_self*)this)->lockMeshArray;  // src: GUESS (low) (array base, inline or heap)
+    char** arrData = (char**)this->lockMeshArray;  // src: GUESS (low) (pointer slot of array)
+    char* arrBase = (char*)this->lockMeshArray;  // src: GUESS (low) (array base, inline or heap)
     if (capField >= 0)
         arrBase = *arrData;
     unsigned int* arrCount = (unsigned int*)&this->unk118;  // src: GUESS (medium) (element count of array)

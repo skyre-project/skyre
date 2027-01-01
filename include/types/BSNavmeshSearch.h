@@ -31,21 +31,17 @@ struct BSNavmeshSearch : public AStarSearch {
 
     // flat union member was: const BSNavmeshSearch_vtbl* vtbl;             // classhdr: vtable access
 
-    uint8_t unk158;                           // 158  std::uint8_t
+    uint8_t isTaskletThread;                  // 158  src: GUESS (confidence: low) (the name its methods used for it)
     unsigned char _pad_159[0x7];
-    uint64_t unk160;                          // 160  std::uint64_t
-    uint16_t unk168;                          // 168  std::uint16_t
+    void* fromMesh;                           // 160  src: GUESS (confidence: low) (the name its methods used for it)
+    uint16_t fromTri;                         // 168  src: GUESS (confidence: low) (the name its methods used for it)
     unsigned char _pad_16A[0x6];
-    float unk170;                             // 170
-    float unk174;                             // 174
-    float unk178;                             // 178
+    clib::NiPoint3 fromLocation;              // 170  src: GUESS (confidence: low) (the name its methods used for it)
     unsigned char _pad_17C[0x4];
-    int64_t unk180;                           // 180  std::int64_t
-    uint16_t unk188;                          // 188  std::uint16_t
+    void* toMesh;                             // 180  src: GUESS (confidence: low) (the name its methods used for it)
+    uint16_t toTri;                        // 188  src: GUESS (confidence: low) (the name its methods used for it)
     unsigned char _pad_18A[0x6];
-    float unk190;                             // 190
-    float unk194;                             // 194
-    float unk198;                             // 198
+    clib::NiPoint3 toLocation;                // 190  src: GUESS (confidence: low) (the name its methods used for it)
     unsigned char _pad_19C[0x4];
     BSNavmeshSearchFilters* filters;              // 1A0  (run time: BSNavmeshSearchFilters)  // src: FO4_PDB (confidence: high) BSNavmeshSearch::pFilters (cleared before the preferred triangle multiplier and asked about edge crossing)
     float preferredTriangleMultiplier;        // 1A8  // src: EXE +0x1A8 (old: unk1A8)
@@ -83,16 +79,12 @@ static_assert(offsetof(BSNavmeshSearch, connectedNodesData) == 0x138, "BSNavmesh
 static_assert(offsetof(BSNavmeshSearch, connectedNodesSize) == 0x140, "BSNavmeshSearch layout");
 static_assert(offsetof(BSNavmeshSearch, isRunningInTasklet) == 0x148, "BSNavmeshSearch layout");
 static_assert(offsetof(BSNavmeshSearch, connectedNodesCount) == 0x150, "BSNavmeshSearch layout");
-static_assert(offsetof(BSNavmeshSearch, unk158) == 0x158, "BSNavmeshSearch layout");
-static_assert(offsetof(BSNavmeshSearch, unk160) == 0x160, "BSNavmeshSearch layout");
-static_assert(offsetof(BSNavmeshSearch, unk168) == 0x168, "BSNavmeshSearch layout");
-static_assert(offsetof(BSNavmeshSearch, unk170) == 0x170, "BSNavmeshSearch layout");
-static_assert(offsetof(BSNavmeshSearch, unk174) == 0x174, "BSNavmeshSearch layout");
-static_assert(offsetof(BSNavmeshSearch, unk178) == 0x178, "BSNavmeshSearch layout");
-static_assert(offsetof(BSNavmeshSearch, unk180) == 0x180, "BSNavmeshSearch layout");
-static_assert(offsetof(BSNavmeshSearch, unk188) == 0x188, "BSNavmeshSearch layout");
-static_assert(offsetof(BSNavmeshSearch, unk190) == 0x190, "BSNavmeshSearch layout");
-static_assert(offsetof(BSNavmeshSearch, unk194) == 0x194, "BSNavmeshSearch layout");
-static_assert(offsetof(BSNavmeshSearch, unk198) == 0x198, "BSNavmeshSearch layout");
+static_assert(offsetof(BSNavmeshSearch, isTaskletThread) == 0x158, "BSNavmeshSearch layout");
+static_assert(offsetof(BSNavmeshSearch, fromMesh) == 0x160, "BSNavmeshSearch layout");
+static_assert(offsetof(BSNavmeshSearch, fromTri) == 0x168, "BSNavmeshSearch layout");
+static_assert(offsetof(BSNavmeshSearch, fromLocation) == 0x170, "BSNavmeshSearch layout");
+static_assert(offsetof(BSNavmeshSearch, toMesh) == 0x180, "BSNavmeshSearch layout");
+static_assert(offsetof(BSNavmeshSearch, toTri) == 0x188, "BSNavmeshSearch layout");
+static_assert(offsetof(BSNavmeshSearch, toLocation) == 0x190, "BSNavmeshSearch layout");
 static_assert(offsetof(BSNavmeshSearch, filters) == 0x1A0, "BSNavmeshSearch layout");
 static_assert(offsetof(BSNavmeshSearch, preferredTriangleMultiplier) == 0x1A8, "BSNavmeshSearch layout");

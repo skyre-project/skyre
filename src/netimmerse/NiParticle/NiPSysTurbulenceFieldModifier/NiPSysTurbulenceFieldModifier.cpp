@@ -45,14 +45,6 @@ static_assert(sizeof(Struct_140fbb270_obj) == 0x5C, "Struct_140fbb270_obj layout
 }
 // 140cde250
 namespace {
-// Struct_140fbb3c0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140fbb3c0_self {
-    unsigned char _pad_0[0x58];
-    float lastUpdateTime;  // 58  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140fbb3c0_self) == 0x5C, "Struct_140fbb3c0_self layout");
-}
-namespace {
 // Struct_140fbb3c0_fieldObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fbb3c0_fieldObj {
     unsigned char _pad_0[0x7C];
@@ -225,9 +217,9 @@ NiPSysTurbulenceFieldModifier* NiPSysTurbulenceFieldModifier::CreateObject() {
 bool NiPSysTurbulenceFieldModifier::Update_140fbb3c0(float currentTime /* src: GUESS (medium) */, void* a3__p, const float* positions /* src: GUESS (medium) */) {
     SKD_FN(140fbb3c0);
     Struct_140fbb3c0_a3* particleData = (Struct_140fbb3c0_a3*)a3__p;
-    float lastTime = ((Struct_140fbb3c0_self*)this)->lastUpdateTime;
+    float lastTime = this->lastUpdateTime;
     if (currentTime < lastTime || currentTime >= lastTime + this->frequencyUpdateTime) {
-        ((Struct_140fbb3c0_self*)this)->lastUpdateTime = currentTime;
+        this->lastUpdateTime = currentTime;
         if (this->magnitude != 0.0f && particleData->particleCount != 0) {
             Struct_140fbb3c0_fieldObj* fieldObj = (Struct_140fbb3c0_fieldObj*)this->fieldObj;
             if (fieldObj) {

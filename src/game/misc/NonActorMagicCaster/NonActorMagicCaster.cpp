@@ -272,10 +272,9 @@ NonActorMagicCaster* NonActorMagicCaster::DeletingDtor(unsigned int deleteFlag /
 Struct_1405d8d20* NonActorMagicCaster::Construct_1405d8d20() {
     SKD_FN(1405d8d20);
     Struct_1405d8d20* self /* src: GUESS (medium) */ = (Struct_1405d8d20*)this;
-    Struct_1405d8d20* base = self;  // src: GUESS (medium) (object base pointer, same address as self)
     self->unk00 = BSExtraData_vftable;  // vtable at +0 (unk00 is the first field)
     self->next = 0;
-    new ((char*)&base->magicCaster) Holder();
+    new (&static_cast<MagicCaster&>(*this)) Holder();
     self->unk00 = NonActorMagicCaster_vftable;  // final vtable overwrites the base one
     self->magicCaster = NonActorMagicCaster_vftable_MagicCaster;
     self->blameActor = 0;
@@ -287,19 +286,18 @@ Struct_1405d8d20* NonActorMagicCaster::Construct_1405d8d20() {
 // NonActorMagicCaster ctor (sub_1405d8d90): stores vtables, runs embedded base ctor, sets fields at +0x58/+0x60.
 Struct_1405d8d90* NonActorMagicCaster::Construct_1405d8d90(TESObjectREFR* owner /* src: GUESS (low) */) {
     SKD_FN(1405d8d90);
-    Struct_1405d8d90* const self_ = (Struct_1405d8d90*)this;
     // primary vtable first, then clear the field at +0x8 before the embedded base is built
     *(void**)this = BSExtraData_vftable;
-    self_->next = 0;
+    this->next = 0;
     {
         EmbeddedBase e((char*)&static_cast<MagicCaster&>(*this));
         (void)e;
     }
     // final vtable for this class, then the embedded base's vtable slot at +0x10
     *(void**)this = NonActorMagicCaster_vftable;
-    self_->unk10 = NonActorMagicCaster_vftable_MagicCaster;
-    self_->blameActor = 0;
-    *(TESObjectREFR**)&self_->casterObject = owner;
+    *(void**)&static_cast<MagicCaster&>(*this) = NonActorMagicCaster_vftable_MagicCaster;
+    this->blameActor = 0;
+    this->casterObject = owner;
     return (Struct_1405d8d90*)this;  // src: GUESS (low)
 }
 

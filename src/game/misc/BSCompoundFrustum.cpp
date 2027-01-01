@@ -725,32 +725,32 @@ void BSCompoundFrustum::Free(char* poolBlock /* src: GUESS (medium) */) {
 void BSCompoundFrustum::CopyMembers(void* dstObj__p) {
     SKD_FN(140ff74e0);
     Struct_140ff74e0_dstObj* dstObj /* src: GUESS (medium) */ = (Struct_140ff74e0_dstObj*)dstObj__p;
-    dstObj->freeOp = ((Struct_140ff74e0_srcObj*)this)->freeOp;
-    dstObj->freePlane = ((Struct_140ff74e0_srcObj*)this)->freePlane;
-    dstObj->firstOp = ((Struct_140ff74e0_srcObj*)this)->firstOp;
+    dstObj->freeOp = this->freeOp;
+    dstObj->freePlane = this->freePlane;
+    dstObj->firstOp = this->firstOp;
     dstObj->viewPosition = ((Struct_140ff74e0_srcObj*)this)->viewPosition;
     dstObj->unkA4 = ((Struct_140ff74e0_srcObj*)this)->unkA4;
     dstObj->unkA8 = ((Struct_140ff74e0_srcObj*)this)->unkA8;
-    sub_140fe8200((char*)&dstObj->viewFrustum, (char*)&((Struct_140ff74e0_srcObj*)this)->viewFrustum);
-    dstObj->prethreaded = ((Struct_140ff74e0_srcObj*)this)->prethreaded;
+    sub_140fe8200((char*)&dstObj->viewFrustum, (char*)&this->viewFrustum);
+    dstObj->prethreaded = this->prethreaded;
     // Resize the 12-byte-stride array at +0x18 to the source count stored at +0x28.
-    ((char (*)(void* self, unsigned int n))BSTArray_SetSize_f99b0)(&dstObj->functionOperators, ((Struct_140ff74e0_srcObj*)this)->operatorCount);
+    ((char (*)(void* self, unsigned int n))BSTArray_SetSize_f99b0)(&dstObj->functionOperators, this->functionOperators.size);
     unsigned i = 0;  // src: GUESS (high) loop index over the first array
-    while (i < ((Struct_140ff74e0_srcObj*)this)->operatorCount) {
+    while (i < this->functionOperators.size) {
         unsigned j = i;  // src: GUESS (high) element index before increment
         i++;
-        ARRAY_ELEMENT(Struct_140ff74e0_unk18_el, dstObj->functionOperators, j)->unk00 = *(unsigned*)&ARRAY_ELEMENT(Struct_140ff74e0_unk18_el_b, (((Struct_140ff74e0_srcObj*)this)->functionOperators), j)->unk00;
-        ARRAY_ELEMENT(Struct_140ff74e0_unk18_el, dstObj->functionOperators, j)->unk04 = *(unsigned*)&ARRAY_ELEMENT(Struct_140ff74e0_unk18_el_b, (((Struct_140ff74e0_srcObj*)this)->functionOperators), j)->unk04;
-        ARRAY_ELEMENT(Struct_140ff74e0_unk18_el, dstObj->functionOperators, j)->unk08 = *(unsigned*)&ARRAY_ELEMENT(Struct_140ff74e0_unk18_el_b, (((Struct_140ff74e0_srcObj*)this)->functionOperators), j)->unk08;
+        ARRAY_ELEMENT(Struct_140ff74e0_unk18_el, dstObj->functionOperators, j)->unk00 = *(unsigned*)&ARRAY_ELEMENT(Struct_140ff74e0_unk18_el_b, this->functionOperators.data, j)->unk00;
+        ARRAY_ELEMENT(Struct_140ff74e0_unk18_el, dstObj->functionOperators, j)->unk04 = *(unsigned*)&ARRAY_ELEMENT(Struct_140ff74e0_unk18_el_b, this->functionOperators.data, j)->unk04;
+        ARRAY_ELEMENT(Struct_140ff74e0_unk18_el, dstObj->functionOperators, j)->unk08 = *(unsigned*)&ARRAY_ELEMENT(Struct_140ff74e0_unk18_el_b, this->functionOperators.data, j)->unk08;
     }
     // Resize the 0x70-byte-stride element array to the source count at +0x10.
-    BSTArray_NiFrustumPlanes_BSTArrayHeapAllocator_SetSize((char*)dstObj, ((Struct_140ff74e0_srcObj*)this)->planeCount);
-    if (((Struct_140ff74e0_srcObj*)this)->planeCount) {
+    BSTArray_NiFrustumPlanes_BSTArrayHeapAllocator_SetSize((char*)dstObj, this->planes.size);
+    if (this->planes.size) {
         unsigned elemIdx = 0;  // src: GUESS (high) loop index over the 0x70-byte element array
         do {
             size_t off = 0x70 * (size_t)elemIdx;  // src: GUESS (medium) byte offset of element elemIdx
             elemIdx++;
-            char* srcArr = (char*)((Struct_140ff74e0_srcObj*)this)->planes;  // src: GUESS (medium) element array of source
+            char* srcArr = (char*)this->planes.data;  // src: GUESS (medium) element array of source
             char* dstArr = (char*)dstObj->planes;  // src: GUESS (medium) element array of destination
             *(unsigned*)(dstArr + off) = *(unsigned*)(srcArr + off);
             (*(unsigned int*)&((clib::NiFrustumPlanes*)((char*)dstArr + off))->cullingPlanes[0].normal.y) = (*(unsigned int*)&((clib::NiFrustumPlanes*)((char*)srcArr + off))->cullingPlanes[0].normal.y);
@@ -780,7 +780,7 @@ void BSCompoundFrustum::CopyMembers(void* dstObj__p) {
             ((clib::NiFrustumPlanes*)((char*)dstArr + off))->basePlaneStates = ((clib::NiFrustumPlanes*)((char*)srcArr + off))->basePlaneStates;
             ((clib::NiFrustumPlanes*)((char*)dstArr + off))->unk68 = ((clib::NiFrustumPlanes*)((char*)srcArr + off))->unk68;
             ((clib::NiFrustumPlanes*)((char*)dstArr + off))->unk6C = ((clib::NiFrustumPlanes*)((char*)srcArr + off))->unk6C;
-        } while (elemIdx < ((Struct_140ff74e0_srcObj*)this)->planeCount);
+        } while (elemIdx < this->planes.size);
     }
 }
 
@@ -872,12 +872,11 @@ bool BSCompoundFrustum::ProcessMultiBound(BSMultiBoundOBB* visitor /* src: GUESS
 // sub_140ff7c00: virtual-predicate dispatch; tail-calls sub_140ff79c0 or sub_140ff7ae0.
 bool BSCompoundFrustum::ProcessOcclusionShape(BSOcclusionBox* apShape /* name src: FO4_PDB */) {
     SKD_FN(140ff7c00);
-    Struct_140ff79c0* self = (Struct_140ff79c0*)this;
     // vf25 is an untyped slot in the vtable; its bool result picks the first sub-test.
     if (((unsigned char (*)(char*))(*(BSOcclusionBox_vtbl**)(apShape))->vf25)((char*)apShape))
-        return BSCompoundFrustum_ProcessPlane((BSCompoundFrustum*)self, (BSOcclusionPlane*)apShape);
+        return BSCompoundFrustum_ProcessPlane(this, (BSOcclusionPlane*)apShape);
     apShape->UpdateVertices();
-    return BSCompoundFrustum_ProcessMultiBound(self, (BSMultiBoundOBB*)apShape->boundShape);
+    return BSCompoundFrustum_ProcessMultiBound(this, (BSMultiBoundOBB*)apShape->boundShape);
 }
 
 // sub_140ff7c60  name: BSCompoundFrustum::SetCamera  // src: FO4_PDB (BSCompoundFrustum::SetCamera, Diaphora partial match (Local affinity, ratio 0.805), agrees with candidate rank 1)

@@ -100,7 +100,6 @@ namespace {
 // sub_1407c0320  name: SpectatorThreatInfo::SetupThreatFromActorToCombatTarget  // src: LE_MAP (?SetupThreatFromActorToCombatTarget@SpectatorThreatInfo@@QAEXAAVActor@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 long long SpectatorThreatInfo::SetupThreatFromActorToCombatTarget(void* src__p) {
     SKD_FN(1407c0320);
-    Struct_1407c0320* dst /* src: GUESS (medium) */ = (Struct_1407c0320*)this;
     Struct_1407c0320_src* src /* src: GUESS (medium) */ = (Struct_1407c0320_src*)src__p;
     unsigned handleId;  // src: GUESS (low)
     unsigned tmpId;  // src: GUESS (low)
@@ -116,21 +115,21 @@ long long SpectatorThreatInfo::SetupThreatFromActorToCombatTarget(void* src__p) 
     } else {
         handleId = BSUntypedPointerHandle_16_10_hNull;
     }
-    dst->actorHandle = handleId;
-    dst->targetHandle = src->currentCombatTargetHandle;
+    this->source = handleId;
+    this->targetHandle = src->currentCombatTargetHandle;
     dstHandleRef = 0;
-    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(dst, &dstHandleRef);
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(this, &dstHandleRef);
     dstAuxRef = 0;
-    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&dst->targetHandle, &dstAuxRef);
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&this->targetHandle, &dstAuxRef);
     heldA = (Struct_1407c0320_heldA*)dstHandleRef;
-    dst->unk34 = dstHandleRef != 0;
+    this->hasSource = dstHandleRef != 0;
     heldD = (Struct_1407c0320_heldD*)dstAuxRef;
-    dst->unk35 = dstAuxRef != 0;
+    this->hasTarget = dstAuxRef != 0;
     if (heldA)
         TESObjectREFR_SetTargeted((TESForm*)heldA, true);
     if (heldD)
         TESObjectREFR_SetTargeted((TESForm*)heldD, true);
-    SpectatorThreatInfo_Update(dst);
+    SpectatorThreatInfo_Update(this);
     result = 0;
     // Drop the temporary reference on heldD; the callee frees it when the count reaches zero.
     if (heldD) {

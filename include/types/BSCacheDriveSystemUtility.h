@@ -20,6 +20,11 @@ struct BSCacheDriveSystemUtility_vtbl {
 static_assert(sizeof(BSCacheDriveSystemUtility_vtbl) == 0x20, "BSCacheDriveSystemUtility vtable");
 
 struct BSCacheDriveSystemUtility {
+    unsigned char _pad_8[0xC];
+    uint32_t cacheDriveStatus_;               // 14  src: FO4_PDB (confidence: medium) BSCacheDriveSystemUtility::eCacheDriveStatus_
+    bool isActive;                            // 18  src: FO4_PDB (confidence: medium) BSCacheDriveSystemUtility::bIsActive
+    bool clearOnInit;                         // 19  src: FO4_PDB (confidence: medium) BSCacheDriveSystemUtility::bClearOnInit
+    unsigned char _pad_1A[0x6];
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~BSCacheDriveSystemUtility();        // slot 000
     virtual void vf1();                                 // slot 001  signature unknown
@@ -35,4 +40,4 @@ struct BSCacheDriveSystemUtility {
     SKD_METHOD void* Construct_14159ef30();             // sub_14159ef30
 };
 
-static_assert(sizeof(BSCacheDriveSystemUtility) == 0x8, "BSCacheDriveSystemUtility layout");
+static_assert(sizeof(BSCacheDriveSystemUtility) == 0x20, "BSCacheDriveSystemUtility layout");  // size: Fallout 4's class, whose members fit everywhere the methods here read

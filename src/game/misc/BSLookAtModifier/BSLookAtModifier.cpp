@@ -63,17 +63,6 @@ struct Struct_140bba0c0_x50 {
 }
 
 namespace {
-// Struct_140bb9c10_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140bb9c10_self {
-    char* vtbl;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x88];
-    float targetLocation;  // 90  src: GUESS (low)
-    unsigned char _pad_94[0x4];
-};
-static_assert(sizeof(Struct_140bb9c10_self) == 0x98, "Struct_140bb9c10_self layout");
-}
-
-namespace {
 // Struct_140bba0c0_p0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140bba0c0_p0 {
     unsigned char _pad_0[0x30];
@@ -342,7 +331,6 @@ extern "C" void hkStringPtr_dtor(void* p);
 // sub_140bb9c10: BSLookAtModifier-style node constructor (sets vptrs, inits fields, returns this)
 BSLookAtModifier* BSLookAtModifier::Construct_140bb9c10() {
     SKD_FN(140bb9c10);
-    Struct_140bb9c10_self* self /* src: GUESS (high) */ = (Struct_140bb9c10_self*)this;
     // Field defaults; the vptr is written twice, first the base class and then the derived class.
     *(uint32_t*)&this->memSizeAndFlags = 0x1ffff;
     this->variableBindingSet = 0;
@@ -350,13 +338,13 @@ BSLookAtModifier* BSLookAtModifier::Construct_140bb9c10() {
     this->cachedBindables.size = 0;
     *(uint32_t*)&this->cachedBindables.capacityAndFlags = 0x80000000;
     this->areBindablesCached = 0;
-    self->vtbl = hkbNode_vftable;
+    *(char**)this = hkbNode_vftable;
     this->userData = 0;
     hkStringPtr_ctor_a76c0((char*)&this->name);  // src: GUESS (low)
     this->id = 0xFFFF;
     this->cloneState = 0;
     this->enable = 1;
-    self->vtbl = BSLookAtModifier_vftable;
+    *(char**)this = BSLookAtModifier_vftable;
     this->lookAtTarget = 1;
     this->bonesData = nullptr;
     this->bonesSize = 0;
@@ -369,7 +357,7 @@ BSLookAtModifier* BSLookAtModifier::Construct_140bb9c10() {
     this->onGain = 0x3d4ccccd;
     this->offGain = 0x3d4ccccd;
     this->useBoneGains = 0;
-    _mm_store_ps(&self->targetLocation, _mm_setzero_ps());
+    _mm_store_ps((float*)this->targetLocation, _mm_setzero_ps());
     this->targetOutsideLimits = 0;
     this->targetOutOfLimitEventId = 0xFFFFFFFFu;
     this->targetOutOfLimitEventPayload = 0;
@@ -378,7 +366,7 @@ BSLookAtModifier* BSLookAtModifier::Construct_140bb9c10() {
     *(unsigned long long*)&this->lookAtCameraZ = 0;
     this->skeletonMemory = 0;
     this->userData = 0;
-    return (BSLookAtModifier*)self;  // src: GUESS (low)
+    return this;  // src: GUESS (low)
 }
 
 // sub_140bb9d10  name: BSLookAtModifier::BSLookAtModifier  // src: FO4_PDB (??0BSLookAtModifier@@QEAA@VhkFinishLoadedObjectFlag@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the LE pair found the same way)

@@ -243,14 +243,6 @@ struct Struct_140684740_pkg {
 }
 
 namespace {
-// Struct_140690df0_a0: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140690df0_a0 {
-    unsigned char _pad_0[0x38];
-    void* graphManagerHolder;  // 38  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_14069cf00_entry_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14069cf00_entry_el {
     unsigned char unk00[0x10];  // 00
@@ -266,36 +258,10 @@ struct Struct_14069e1e0_e_b {
 }
 
 namespace {
-// Struct_VATS_target: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_VATS_target {
-    unsigned char _pad_0[0x38];
-    void* unk38;  // 38
-};
-}
-
-namespace {
-// Struct_1406aee40_this: the fields this code uses; src: SHAPE (3 accesses, class not known)
-struct Struct_1406aee40_this {
-    unsigned char _pad_0[0x38];
-    void* animGraphHolder;  // 38  src: GUESS (medium)
-    unsigned char _pad_40[0x80];
-    void* actorState;  // C0  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_1406c48b0_avIndex: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1406c48b0_avIndex {
     unsigned char _pad_0[0x60];
     unsigned int unk60;  // 60
-};
-}
-
-namespace {
-// Struct_1406c48b0_a0: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1406c48b0_a0 {
-    unsigned char _pad_0[0xB8];
-    unsigned char actorValueOwner[0x8];  // B8  src: GUESS (medium)
 };
 }
 
@@ -4388,7 +4354,7 @@ void Actor::SetChaseBip(char flag /* src: GUESS (medium) */) {
 // sub_140690df0 -- teardown: sub_140553eb0(this+0x38); destroy+free owned 0x140-byte object at +0xf8; null it
 void Actor::DeleteCurrentProcess() {
     SKD_FN(140690df0);
-    IAnimationGraphManagerHolder_ClearAnimationGraphManager(&(((Struct_140690df0_a0*)this)->graphManagerHolder));  // +0x38 sub-object
+    IAnimationGraphManagerHolder_ClearAnimationGraphManager(&static_cast<IAnimationGraphManagerHolder&>(*this));  // +0x38 sub-object
     AIProcess* process = this->currentProcess;  // src: GUESS (medium)
     if (process) {
         // Owned 0x140-byte object: destroy, then free.
@@ -6925,7 +6891,7 @@ char Actor::SetWantCasting(char hand /* src: GUESS (medium) */, unsigned char va
             if (bit != 2) key = (char*)&wantCastVoiceName.data;
         }
         // IAnimationGraphManagerHolder sub-object lives at Actor+0x38
-        ((IAnimationGraphManagerHolder*)&(((Struct_VATS_target*)this)->unk38))->SetGraphVariableBool((void*)key, val);
+        (&static_cast<IAnimationGraphManagerHolder&>(*this))->SetGraphVariableBool((void*)key, val);
     }
     return 1;
 }
@@ -6938,7 +6904,7 @@ char Actor::SetWantCasting(char hand /* src: GUESS (medium) */, unsigned char va
 char Actor::SetSneaking(char on /* src: GUESS (high) */) {
     SKD_FN(1406aee40);
     // +0x38 is the IAnimationGraphManagerHolder sub-object
-    IAnimationGraphManagerHolder_SetGraphVariableInt(&(((Struct_1406aee40_this*)this)->animGraphHolder), (char*)SneakVariableName(), on);
+    IAnimationGraphManagerHolder_SetGraphVariableInt(&static_cast<IAnimationGraphManagerHolder&>(*this), (char*)SneakVariableName(), on);
     if (on) {
         TESForm* pspell /* name src: FO4_PDB */ = 0;  // name was: ev (GUESS medium) (event out-param filled by sub_14038cff0)
         BGSEntryPoint_HandleEntryPoint(0x45, this, &pspell);
@@ -6946,10 +6912,10 @@ char Actor::SetSneaking(char on /* src: GUESS (high) */) {
     }
     if (on) {
         // +0xC0 is the ActorState flag set
-        ActorState_DoSetMoveModeBits(&(((Struct_1406aee40_this*)this)->actorState), 0x200);
+        ActorState_DoSetMoveModeBits(&static_cast<ActorState&>(*this), 0x200);
         return 1;
     }
-    ActorState_DoClearMoveModeBits(&(((Struct_1406aee40_this*)this)->actorState), 0x200);
+    ActorState_DoClearMoveModeBits(&static_cast<ActorState&>(*this), 0x200);
     return 1;
 }
 
@@ -7605,7 +7571,7 @@ void Actor::UpdateActorValueRegen(int avIndex /* src: GUESS (medium) */, float s
         if (0.0f <= value) return;
     }
     // this+0xb8 is the ActorValueOwner sub-object; slot 6 is the change notification
-    ((ActorValueOwner*)&((Struct_1406c48b0_a0*)this)->actorValueOwner[0])->ModActorValue(2, avIndex, value);
+    (&static_cast<ActorValueOwner&>(*this))->ModActorValue(2, avIndex, value);
 }
 
 // sub_1406c4960  name: Actor::GetRestoreActorValueRate  // src: LE_MAP (?GetRestoreActorValueRate@Actor@@QAEMW4Index@ActorValue@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)

@@ -581,8 +581,12 @@ BGSProcedureFleeExecState* BGSProcedureFleeExecState::Construct() {
     BSTArrayBase_InitialReserve(&subObj->unk10, (void***)args, 4, 4);
     this->teleportDoorHandle = BSUntypedPointerHandle_16_10_hNull;
     this->refFleeToHandle = BSUntypedPointerHandle_16_10_hNull;
-    this->unk68 = 0x1010100u;
-    this->unk6C = 0;
+    this->fleeSucceeded = false;
+    this->unk69 = true;
+    this->unk6A = true;
+    this->unk6B = true;
+    this->forgetDeadThreats = false;
+    this->suppressDialogue = 0;
     return this;  // src: GUESS (low)
 }
 
@@ -732,7 +736,7 @@ after_resize:
 
     stream->LoadFormID_14017a940(&this->teleportDoorHandle);
     stream->LoadFormID_14017a940(&this->refFleeToHandle);
-    BGSLoadGameBuffer_LoadDataEndian(stream, &this->unk68, 1, 1);
+    BGSLoadGameBuffer_LoadDataEndian(stream, &this->fleeSucceeded, 1, 1);
     BGSLoadGameBuffer_LoadDataEndian(stream, ((Struct_14046acf0_this*)this)->isExterior, 1, 1);
     BGSLoadGameBuffer_LoadDataEndian(stream, ((Struct_14046acf0_this*)this)->unk6A, 1, 1);
     BGSLoadGameBuffer_LoadDataEndian(stream, ((Struct_14046acf0_this*)this)->unk6B, 1, 1);
@@ -797,8 +801,8 @@ void BGSProcedureFleeExecState::ProcessHigh(char*** object /* src: GUESS (low) *
 
     BGSProcedureFleeExecState_UpdateAvoidedRefList((char*)((Struct_14046a120_state*)this), actor);
     if (actor->IsOverEncumbered()) {
-        ((Struct_14046a120_state*)this)->isIdling = false;
-        *(unsigned int*)&((Struct_14046a120_state*)this)->elapsedTime = 0;
+        this->fleeSucceeded = false;
+        this->idleElapsedTime = 0;
         return;
     }
 
@@ -814,18 +818,18 @@ void BGSProcedureFleeExecState::ProcessHigh(char*** object /* src: GUESS (low) *
     RefGuard closestGuard;
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(closestSlot, &closestGuard.p);
 
-    unsigned unk64 = ((Struct_14046a120_state*)this)->chaserHandle;
+    unsigned unk64 = this->refFleeToHandle;
     RefGuard chaserGuard;
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&unk64, &chaserGuard.p);
 
-    unsigned unk60 = ((Struct_14046a120_state*)this)->teleportDoorHandle;
+    unsigned unk60 = this->teleportDoorHandle;
     RefGuard doorGuard;
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&unk60, &doorGuard.p);
 
     IntrusiveGuard currentGuard;
     Actor_GetCurrentPathingRequest(actor, &currentGuard.p);
 
-    char* cachedRef = (char*)((Struct_14046a120_state*)this)->pathingRequest;  // src: GUESS (low)
+    char* cachedRef = (char*)this->request;  // src: GUESS (low)
     bool pathBusy;
     bool isWarping;
     if (cachedRef && cachedRef == currentGuard.p) {
@@ -846,7 +850,7 @@ void BGSProcedureFleeExecState::ProcessHigh(char*** object /* src: GUESS (low) *
     }
 
     if (doEarly) {
-        ((Struct_14046a120_state*)this)->isIdling = true;
+        this->fleeSucceeded = true;
         process->SetupSpecialIdle(actor, 0x40, 0, 1, 0, 0);
         float unk34 = ((Struct_14046a120_object*)(*object))->frameDelta + ((Struct_14046a120_state*)this)->elapsedTime;
         ((Struct_14046a120_state*)this)->elapsedTime = unk34;
@@ -890,7 +894,7 @@ LABEL_20:
         float distSq = kFloat_Max;  // src: GUESS (medium)
         TESObjectREFR* closestRef = (TESObjectREFR*)closestGuard.p;
         if (closestRef) {
-            if (!((Struct_14046a120_state*)this)->skipDeadThreats || !((bool (*)(char*, void*))(*(TESObjectREFR_vtbl**)closestRef)->IsDead)((char*)closestRef, nullptr)) {
+            if (!this->forgetDeadThreats || !((bool (*)(char*, void*))(*(TESObjectREFR_vtbl**)closestRef)->IsDead)((char*)closestRef, nullptr)) {
                 closestRef = (TESObjectREFR*)closestGuard.p;
                 if (((closestRef->formFlags >> 11) & 1) == 0) {
                     distSq = actor->GetDistanceSqFromReference(closestRef, false, false);
@@ -902,7 +906,7 @@ LABEL_20:
         if (chaserRef) {
             Actor* chaser = (Actor*)((chaserRef->formType == 0x3E) ? (char*)chaserRef : nullptr);
             bool clear64 = false;
-            if (((Struct_14046a120_state*)this)->skipDeadThreats && chaserRef->IsDead(nullptr)) {
+            if (this->forgetDeadThreats && chaserRef->IsDead(nullptr)) {
                 clear64 = true;
             } else if (((((Struct_14046a120_p*)chaserGuard.p)->formFlags >> 11) & 1) != 0) {
                 clear64 = true;
@@ -914,11 +918,11 @@ LABEL_20:
             if (clear64) {
                 unsigned clearedHandle;
                 CreateRefHandle(&clearedHandle, 0);
-                ((Struct_14046a120_state*)this)->chaserHandle = clearedHandle;
+                this->refFleeToHandle = clearedHandle;
             }
         }
 
-        if (!closestGuard.p || (distSq < (radius * radius) && !doorGuard.p) || (!((Struct_14046a120_state*)this)->unk6B && elapsed == 0.0f && ((Struct_14046a120_state*)this)->unk69)) {
+        if (!closestGuard.p || (distSq < (radius * radius) && !doorGuard.p) || (!this->unk6B && elapsed == 0.0f && this->unk69)) {
             float t = AIProcess_GetEssentialDownTimer((char*)process);
             float newDownTimer;
             if (t > 0.0f) {
@@ -929,18 +933,18 @@ LABEL_20:
             }
             AIProcess_SetEssentialDownTimer((char*)process, newDownTimer);
 
-            if (((Struct_14046a120_state*)this)->unk69) {
-                unsigned chaserHandle = ((Struct_14046a120_state*)this)->chaserHandle;
+            if (this->unk69) {
+                unsigned chaserHandle = this->refFleeToHandle;
                 RefGuard handleGuard;
                 BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&chaserHandle, &handleGuard.p);
                 char* handleRef = handleGuard.p;
                 if (handleRef == g_pPlayer) {
                     unsigned newHandle;
                     CreateRefHandle(&newHandle, 0);
-                    ((Struct_14046a120_state*)this)->chaserHandle = newHandle;
+                    this->refFleeToHandle = newHandle;
                 } else if (!handleRef) {
                     if (done) {
-                        if (((Struct_14046a120_state*)this)->unk69 && closestGuard.p) {
+                        if (this->unk69 && closestGuard.p) {
                             pcombatActor = closestGuard.p;
                             if (TESObjectREFR_GetRefPersists((char*)actor)) {
                                 float fRadius = kFloat_4000;
@@ -963,7 +967,7 @@ LABEL_20:
                             } else {
                                 doorHandle = (*(unsigned*)&BSUntypedPointerHandle_16_10_hNull);
                             }
-                            ((Struct_14046a120_state*)this)->teleportDoorHandle = doorHandle;
+                            this->teleportDoorHandle = doorHandle;
                             pcombatActor = nullptr;
                             TESObjectREFR* refr = (TESObjectREFR*)spstaticTeleportDoor;
                             if (refr) {
@@ -974,7 +978,7 @@ LABEL_20:
                     } else {
                         unsigned clearedDoorHandle;
                         CreateRefHandle(&clearedDoorHandle, 0);
-                        ((Struct_14046a120_state*)this)->teleportDoorHandle = clearedDoorHandle;
+                        this->teleportDoorHandle = clearedDoorHandle;
                     }
                 }
             }
@@ -982,8 +986,8 @@ LABEL_20:
             if (!pathBusy || Call6a6940((char*)actor) || (double)maxVal < (double)((Struct_14046a120_state*)this)->maxStopDistance * kDouble_0p25) {
                 BGSProcedureFleeExecState_BuildPath((char*)((Struct_14046a120_state*)this), object, forceFlag);
             }
-            ((Struct_14046a120_state*)this)->isIdling = false;
-            *(unsigned int*)&((Struct_14046a120_state*)this)->elapsedTime = 0;
+            this->fleeSucceeded = false;
+            this->idleElapsedTime = 0;
         }
     }
 
@@ -993,7 +997,7 @@ LABEL_20:
     }
 
     {
-        unsigned pursuerHandle = ((Struct_14046a120_state*)this)->chaserHandle;
+        unsigned pursuerHandle = this->refFleeToHandle;
         RefGuard pursuerGuard;
         BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&pursuerHandle, &pursuerGuard.p);
         TESObjectREFR* refr = (TESObjectREFR*)(pursuerGuard.p);
@@ -1002,14 +1006,14 @@ LABEL_20:
         } else if (((char*)refr) == g_pPlayer) {
             unsigned resetHandle;
             CreateRefHandle(&resetHandle, 0);
-            ((Struct_14046a120_state*)this)->chaserHandle = resetHandle;
+            this->refFleeToHandle = resetHandle;
         } else {
             float unk30;
-            if (refr && !((Struct_14046a120_state*)this)->pathingRequest && (unk30 = ((Struct_14046a120_state*)this)->maxDistance, actor->GetDistanceSqFromReference(refr, false, false) > (unk30 * unk30))) {
+            if (refr && !this->request && (unk30 = ((Struct_14046a120_state*)this)->maxDistance, actor->GetDistanceSqFromReference(refr, false, false) > (unk30 * unk30))) {
                 BGSProcedureFleeExecState_BuildPath((char*)((Struct_14046a120_state*)this), object, forceFlag);
             } else {
                 process->SetupSpecialIdle(actor, 0x40, 0, 1, 0, 0);
-                ((Struct_14046a120_state*)this)->isIdling = true;
+                this->fleeSucceeded = true;
                 ((Struct_14046a120_state*)this)->elapsedTime = ((Struct_14046a120_object*)(*object))->frameDelta + ((Struct_14046a120_state*)this)->elapsedTime;
             }
         }
@@ -1056,13 +1060,12 @@ bool BGSProcedureFleeExecState::FindTeleportDoor(void* target__p, void* pendingO
 // sub_14046b750: filters an array of handles on self (+0x48/+0x58), removing expired or invalid entries
 void BGSProcedureFleeExecState::UpdateAvoidedRefList(Actor* ctx /* src: GUESS (low) */) {
     SKD_FN(14046b750);
-    Struct_14046b750* self /* src: GUESS (medium) */ = (Struct_14046b750*)this;
     float thresh = fFleeIsSafeTimer;  // src: GUESS (medium)
-    unsigned count = self->avoidedRefCount;  // src: GUESS (medium)
+    unsigned count = this->avoidRefsA.size;  // src: GUESS (medium)
     unsigned* cur = nullptr;  // src: GUESS (high)
     unsigned* end = nullptr;  // src: GUESS (high)
     if (count) {
-        cur = (unsigned int*)self->avoidedRefs;
+        cur = (unsigned int*)this->avoidRefsA.data;
         end = cur + count;
     }
 
@@ -1073,11 +1076,11 @@ void BGSProcedureFleeExecState::UpdateAvoidedRefList(Actor* ctx /* src: GUESS (l
         bool remove = false;  // src: GUESS (high)
         if (!p || ((unsigned char)(p->formFlags >> 11) & 1) != 0) {
             remove = true;
-        } else if (self->unk6C && ((bool (*)(char*, void*))(*(TESObjectREFR_vtbl**)p)->IsDead)((char*)p, nullptr)) {
+        } else if (this->forgetDeadThreats && ((bool (*)(char*, void*))(*(TESObjectREFR_vtbl**)p)->IsDead)((char*)p, nullptr)) {
             remove = true;
         } else if (((unsigned char)(p->formFlags >> 5) & 1) != 0) {
             remove = true;
-        } else if (self->unk6A) {
+        } else if (this->unk6A) {
             Actor* arg = (Actor*)((p->formType == 0x3E) ? (char*)p : nullptr);  // src: GUESS (low)
             if (arg) {
                 DetectionState* res = ctx->RequestDetectionState(arg, 3);  // src: GUESS (medium)
@@ -1088,22 +1091,22 @@ void BGSProcedureFleeExecState::UpdateAvoidedRefList(Actor* ctx /* src: GUESS (l
         }
 
         if (remove) {
-            char* base = (char*)self->avoidedRefs;  // src: GUESS (medium)
+            char* base = (char*)this->avoidRefsA.data;  // src: GUESS (medium)
             int idx = ((char*)cur - base) >> 2;  // src: GUESS (medium)
-            unsigned sz = self->avoidedRefCount;  // src: GUESS (medium)
+            unsigned sz = this->avoidRefsA.size;  // src: GUESS (medium)
             unsigned newSz;  // src: GUESS (medium)
             if (sz == 1) {
                 newSz = 1;
                 if (base) {
-                    self->avoidedRefCount = 0;
+                    this->avoidRefsA.size = 0;
                     newSz = 0;
                 }
             } else {
-                BSTArrayBase_MoveItems(&self->avoidedRefCount, base, idx, idx + 1, (int)sz - idx - 1, 4);
-                newSz = --self->avoidedRefCount;
+                BSTArrayBase_MoveItems(&this->avoidRefsA.size, base, idx, idx + 1, (int)sz - idx - 1, 4);
+                newSz = --this->avoidRefsA.size;
             }
             if (newSz) {
-                unsigned* newBase = (unsigned int*)self->avoidedRefs;  // src: GUESS (medium)
+                unsigned* newBase = (unsigned int*)this->avoidRefsA.data;  // src: GUESS (medium)
                 cur = newBase + (unsigned)idx;
                 end = newBase + newSz;
             } else {
@@ -1120,20 +1123,19 @@ void BGSProcedureFleeExecState::UpdateAvoidedRefList(Actor* ctx /* src: GUESS (l
 // sub_14046b910: find closest valid handle from array to target handle
 unsigned int* BGSProcedureFleeExecState::GetClosestAvoidedRef(unsigned int* outHandle /* src: GUESS (medium) */, unsigned int* targetHandle /* src: GUESS (medium) */) {
     SKD_FN(14046b910);
-    Struct_14046b750* self /* src: GUESS (medium) */ = (Struct_14046b750*)this;
     RefGuard_14046b910 targetRef;  // src: GUESS (medium)
     BSPointerHandleManagerInterface_GetSmartPointer(targetHandle, &targetRef.ref);
 
-    if (!self->unk69) {
+    if (!this->unk69) {
         *outHandle = BSUntypedPointerHandle_16_10_hNull;
         return outHandle;  // src: GUESS (low)
     }
 
-    uint32_t count = self->avoidedRefCount;  // src: GUESS (high)
+    uint32_t count = this->avoidRefsA.size;  // src: GUESS (high)
     unsigned int* cur = nullptr;  // src: GUESS (medium)
     unsigned int* end = nullptr;  // src: GUESS (medium)
     if (count) {
-        cur = (unsigned int*)self->avoidedRefs;
+        cur = (unsigned int*)this->avoidRefsA.data;
         end = cur + count;
     }
 
@@ -1147,23 +1149,23 @@ unsigned int* BGSProcedureFleeExecState::GetClosestAvoidedRef(unsigned int* outH
         TESForm* form = (TESForm*)(item.ref);  // src: GUESS (medium)
 
         if (!form || ((form->formFlags >> 11) & 1) != 0 ||
-            (self->unk6C != 0 && ((TESObjectREFR*)form)->IsDead(0))) {
-            char* base = (char*)self->avoidedRefs;  // src: GUESS (medium)
+            (this->forgetDeadThreats != 0 && ((TESObjectREFR*)form)->IsDead(0))) {
+            char* base = (char*)this->avoidRefsA.data;  // src: GUESS (medium)
             int idx = ((char*)cur - base) >> 2;  // src: GUESS (medium)
-            int sz = self->avoidedRefCount;  // src: GUESS (medium)
+            int sz = this->avoidRefsA.size;  // src: GUESS (medium)
             uint32_t newSz;  // src: GUESS (medium)
             if (sz == 1) {
                 newSz = 1;
                 if (base) {
-                    self->avoidedRefCount = 0;
+                    this->avoidRefsA.size = 0;
                     newSz = 0;
                 }
             } else {
-                BSTArrayBase_MoveItems(&self->avoidedRefCount, base, idx, idx + 1, sz - idx - 1, 4);
-                newSz = --self->avoidedRefCount;
+                BSTArrayBase_MoveItems(&this->avoidRefsA.size, base, idx, idx + 1, sz - idx - 1, 4);
+                newSz = --this->avoidRefsA.size;
             }
             if (newSz) {
-                unsigned int* newBase = (unsigned int*)self->avoidedRefs;  // src: GUESS (medium)
+                unsigned int* newBase = (unsigned int*)this->avoidRefsA.data;  // src: GUESS (medium)
                 cur = newBase + (uint32_t)idx;
                 end = newBase + newSz;
             } else {
@@ -1279,7 +1281,7 @@ unsigned* BGSProcedureFleeExecState::CreateAvoidNodeArray() {
         TESObjectREFR* refr = 0;  // src: GUESS (medium)
         BSPointerHandleManagerInterface_GetSmartPointer(cur, &refr);
         if (!refr || (refr->formFlags & 0x800) ||
-            ((*(unsigned char*)&owner->unk6C) && refr->IsDead(false))) {
+            ((*(unsigned char*)&owner->forgetDeadThreats) && refr->IsDead(false))) {
             unsigned* data = (unsigned int*)owner->avoidRefsA.data;  // src: GUESS (high)
             unsigned idx = cur - data;  // src: GUESS (medium)
             unsigned cnt = owner->avoidRefsA.size;  // src: GUESS (medium)
@@ -1362,15 +1364,15 @@ void BGSProcedureFleeExecState::BuildPath(char*** actorRef /* src: GUESS (low) *
     AIProcess* process = (AIProcess*)(*(long long*)&actor->currentProcess);  // src: GUESS (medium) (AI process of actor)
     TESObjectCELL* cell = actor->parentCell;
 
-    unsigned chaserHandle = ((Struct_14046c5d0_moveCtx*)this)->chaserHandle;
+    unsigned chaserHandle = this->refFleeToHandle;
     RefGuard_14046c5d0 chaserGuard;
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&chaserHandle, &chaserGuard.p);
 
-    unsigned doorHandle = ((Struct_14046c5d0_moveCtx*)this)->teleportDoorHandle;
+    unsigned doorHandle = this->teleportDoorHandle;
     RefGuard_14046c5d0 doorGuard;
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&doorHandle, &doorGuard.p);
 
-    ((Struct_14046c5d0_moveCtx*)this)->maxDistRemaining = 0;
+    this->maxDistRemaining = 0;
     float moveSpeed = ((Struct_14046c5d0_moveCtx*)this)->fleeDistance;  // src: GUESS (low) (speed value in move context)
     if (moveSpeed <= fAIDistanceRadiusMinLocation) {
         if (cell && (*(char*)&cell->cellFlags & 1) != 0)
@@ -1387,13 +1389,13 @@ void BGSProcedureFleeExecState::BuildPath(char*** actorRef /* src: GUESS (low) *
     if (fleeProcess) {
         if (((Struct_14046c5d0_moveCtx*)this)->dialogueTimer <= 0.0f && !((bool (*)(char* a))PlayerCharacter_IsImportantConversationRunning)(g_pPlayer) && (g_pPlayer[0xBE9] & 0x40) == 0) {
             ((Struct_14046c5d0_moveCtx*)this)->dialogueTimer = GetRandomFloatInRange(fCombatDialogueFleeMinElapsedTime, fCombatDialogueFleeMaxElapsedTime);
-            if (!((Struct_14046c5d0_moveCtx*)this)->suppressDialogue) {
+            if (!this->suppressDialogue) {
                 ((unsigned char (*)(AIProcess* p1, Actor* p2, unsigned p3, unsigned p4, long long p5, Opaque_1406f45c0_ctx* p6, unsigned char p7, unsigned char p8, unsigned char p9, unsigned char p10))AIProcess_ProcessGreet_f45c0)(fleeProcess, fleeActor, 3, 0x1E, (long long)g_pPlayer, nullptr, 0, 0, 0, 0);
             }
         }
     }
 
-    if (((Struct_14046c5d0_moveCtx*)this)->location == nullptr && doorGuard.p == nullptr) {
+    if (this->location == nullptr && doorGuard.p == nullptr) {
         AutoMemContext tag(MC_NM_PATH);
         char* mem = (char*)MemoryManager_Allocate_0b9f0(0x108);
         PathingRequestFlee* obj = (PathingRequestFlee*)(mem ? PathingRequestFlee_ctor_f4e80(mem) : nullptr);
@@ -1446,10 +1448,10 @@ void BGSProcedureFleeExecState::BuildPath(char*** actorRef /* src: GUESS (low) *
         BSPathingRequest_SetActorAvoidanceParametersAllActors((char*)request);
         Actor_SetPathfindingFlee(actor, &request);
 
-        Struct_14046c5d0_v58* oldRequest = (Struct_14046c5d0_v58*)((Struct_14046c5d0_moveCtx*)this)->pathingRequest;
+        Struct_14046c5d0_v58* oldRequest = (Struct_14046c5d0_v58*)this->request;
         if (request)
             _InterlockedIncrement(&request->refCount);
-        ((Struct_14046c5d0_moveCtx*)this)->pathingRequest = request;
+        this->request = request;
         ReleaseObj08(oldRequest);
         ReleaseObj08(moveParams);
         ReleaseObj08(request);
@@ -1508,10 +1510,10 @@ void BGSProcedureFleeExecState::BuildPath(char*** actorRef /* src: GUESS (low) *
             BSPathingLocation_assign((Rec*)&newPathRequest->goal.location.location.x, (const Rec*)teleportLocation);  // src: GUESS (confidence: medium) (read off the code: member none)
             newPathRequest->goal.location.clientData = saved;
             BSPathingLocation_dtor_b6ab0(&tmp77);
-            ((Struct_14046c5d0_moveCtx*)this)->teleportDoorHandle = BSUntypedPointerHandle_16_10_hNull;
+            this->teleportDoorHandle = BSUntypedPointerHandle_16_10_hNull;
         } else {
             Self* mgr = Pathing_pInstance;
-            char* obj8 = (char*)((Struct_14046c5d0_moveCtx*)this)->location;
+            char* obj8 = (char*)this->location;
             Struct_14046c5d0_vtbl* vtbl = (Struct_14046c5d0_vtbl*)*(uintptr_t**)obj8;
             TESWorldSpace* worldSpace = (TESWorldSpace*)(((void* (*)(char*))vtbl->unk48))(obj8);
             TESObjectCELL* worldCell = (TESObjectCELL*)((((void* (*)(char*))vtbl->unk40))(obj8));
@@ -1523,17 +1525,17 @@ void BGSProcedureFleeExecState::BuildPath(char*** actorRef /* src: GUESS (low) *
             newPathRequest->goal.location.clientData = saved;
             BSPathingLocation_dtor_b6ab0(&tmp78);
 
-            char* obj8_b = (char*)((Struct_14046c5d0_moveCtx*)this)->location;
+            char* obj8_b = (char*)this->location;
             if ((*(bool (**)(char*))(*(uintptr_t*)obj8_b + 0x60))(obj8_b)) {
-                char* obj8_c = (char*)((Struct_14046c5d0_moveCtx*)this)->location;
+                char* obj8_c = (char*)this->location;
                 float toleranceAngle = (*(float (**)(char*))(*(uintptr_t*)obj8_c + 0x70))(obj8_c);
-                char* obj8_d = (char*)((Struct_14046c5d0_moveCtx*)this)->location;
+                char* obj8_d = (char*)this->location;
                 float targetX = (*(float (**)(char*))(*(uintptr_t*)obj8_d + 0x30))(obj8_d);
                 newPathRequest->goal.location.clientData = ((char)newPathRequest->goal.location.clientData & 0xF7) | 4;
                 newPathRequest->goal.targetPoint.x = targetX;
                 newPathRequest->goal.targetAngleTolerance = toleranceAngle;
             }
-            char* obj8_e = (char*)((Struct_14046c5d0_moveCtx*)this)->location;
+            char* obj8_e = (char*)this->location;
             if ((*(bool (**)(char*))(*(uintptr_t*)obj8_e + 0x68))(obj8_e)) {
                 newPathRequest->goal.location.clientData = ((char)newPathRequest->goal.location.clientData & 0xFD) | 1;
             }
@@ -1555,9 +1557,9 @@ void BGSProcedureFleeExecState::BuildPath(char*** actorRef /* src: GUESS (low) *
         Actor_SetPathfindingGoal_a56b0(actor, (char**)&goalRequest);
         ReleaseObj08(goalRequest);
 
-        Struct_14046c5d0_v58* previousRequest = (Struct_14046c5d0_v58*)((Struct_14046c5d0_moveCtx*)this)->pathingRequest;
+        Struct_14046c5d0_v58* previousRequest = (Struct_14046c5d0_v58*)this->request;
         _InterlockedIncrement((volatile long*)&newPathRequest->_refCount);
-        ((Struct_14046c5d0_moveCtx*)this)->pathingRequest = newPathRequest;
+        this->request = newPathRequest;
         ReleaseObj08(previousRequest);
         ReleaseObj08(runParams);
         ReleaseObj08(newPathRequest);
@@ -1573,7 +1575,7 @@ unsigned int BGSProcedureFleeExecState::FindNearestValidTarget(TESObjectREFR* ta
     unsigned int foundHandle;  // src: GUESS (medium) - handle written to self+0x64
     unsigned floatBits = 0x45FA0000;  // 8000.0f (src: GUESS (low))
     float limit = *(float*)&floatBits;  // src: GUESS (low) - constant float argument
-    ctx.flag = self->unk6C;
+    ctx.flag = self->forgetDeadThreats;
     ctx.target = (char*)target;
     g_pTESDataHandler->EnumReferencesCloseToRef(target, limit, &target->data.location, limit, (void*)sub_14046c370, (TESObjectREFR*)&ctx);
     if (!g_Actor_FindNearestValidTarget_pTESObjectREFR || (((Struct_14046bc90_DAT_1431ec7b8*)g_Actor_FindNearestValidTarget_pTESObjectREFR)->refCount & 0x3ff) != 0) {

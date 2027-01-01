@@ -43,15 +43,6 @@ struct Struct_14104ee70_14104ee70 {
 }
 
 namespace {
-// Struct_14104a570_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14104a570_this {
-    unsigned char _pad_0[0x980];
-    void* pendingRemovals;  // 980  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14104a570_this) == 0x988, "Struct_14104a570_this layout");
-}
-
-namespace {
 // Struct_14104a1f0_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14104a1f0_arr {
     void* items;                        // 00  src: GUESS (medium)
@@ -529,7 +520,7 @@ char bhkWorld::Remove(hkpWorldObject* worldObject /* src: GUESS (medium) */) {
     if (this->pendingRemoveEntityCount >= kMaxPendingRemovals)
         this->ReleasePendingObjects(true);
     worldObject->AddReference();
-    hkpWorldObject** pendingRemovals = (hkpWorldObject**)&((Struct_14104a570_this*)this)->pendingRemovals;
+    hkpWorldObject** pendingRemovals = (hkpWorldObject**)this->pendingRemoveEntities;
     pendingRemovals[this->pendingRemoveEntityCount] = worldObject;
     ++this->pendingRemoveEntityCount;
     return true;

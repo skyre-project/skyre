@@ -107,19 +107,6 @@ struct Struct_14092c660_self {
 static_assert(sizeof(Struct_14092c660_self) == 0x78, "Struct_14092c660_self layout");
 }
 
-namespace {
-// Struct_14092e930_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14092e930_self {
-    void* vtbl;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x28];
-    void* unk30;  // 30
-    unsigned char _pad_38[0x8];
-    unsigned char root[0x18];          // 40  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of FavoritesMenu)
-    unsigned char favorites[0x10];          // 58  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of FavoritesMenu)
-    unsigned char count[0x8];           // 68  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14092e930_self) == 0x70, "Struct_14092e930_self layout");
-}
 struct MenuControls;
 
 // Opaque_14092c8f0_form: an object the code only passes on; src: SHAPE (class not known)
@@ -535,33 +522,32 @@ char FavoritesMenu::ProcessKinect_14092ce30(void* a_event /* src: GUESS (high) *
 // FavoritesMenu teardown: resets vtables, frees owned members, then optionally frees self by flags.
 FavoritesMenu* FavoritesMenu::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14092e930);
-    Struct_14092e930_self* self /* src: GUESS (high) */ = (Struct_14092e930_self*)this;
-    self->vtbl = FavoritesMenu_vftable;
-    self->unk30 = FavoritesMenu_vftable_MenuEventHandler;
-    g_pMenuControls->UnregisterHandler((MenuEventHandler*)&self->unk30);
-    FavoritesMenu_CleanupFavorites(self);
+    *(void**)this = FavoritesMenu_vftable;
+    *(void**)&static_cast<MenuEventHandler&>(*this) = FavoritesMenu_vftable_MenuEventHandler;
+    g_pMenuControls->UnregisterHandler(&static_cast<MenuEventHandler&>(*this));
+    FavoritesMenu_CleanupFavorites(this);
     if (this->favorites.data) {
-        BSTArrayHeapAllocator_Deallocate((void**)&self->favorites);
+        BSTArrayHeapAllocator_Deallocate(&this->favorites.data);
         this->favorites.size = 0;
     }
-    BSTArrayBase_dtor_e0ca0(&self->count);
-    BSTArrayHeapAllocator_dtor(&self->favorites);
+    BSTArrayBase_dtor_e0ca0(&this->favorites.size);
+    BSTArrayHeapAllocator_dtor(&this->favorites);
     // bit 6 of the flags word at +0x48 marks an owned GFx value to release
     if (((unsigned char)(this->root.type >> 6) & 1)) {
-        GFxValue_ObjectInterface_ObjectRelease(this->root.objectInterface, (GFxValue*)&self->root, (int*)this->root.value);
+        GFxValue_ObjectInterface_ObjectRelease(this->root.objectInterface, (GFxValue*)&this->root, (int*)this->root.value);
         this->root.objectInterface = 0;
     }
-    self->unk30 = MenuEventHandler_vftable;
-    IMenu_dtor_6ed80((void**)self);
+    *(void**)&static_cast<MenuEventHandler&>(*this) = MenuEventHandler_vftable;
+    IMenu_dtor_6ed80((void**)this);
     if (flags & 1) {
         if (flags & 4) {
-            crt_global_delete(self, 0x78);
+            crt_global_delete(this, 0x78);
         } else {
             GMemoryHeap* obj = GMemory_pGlobalHeap;  // src: GUESS (low)
-            obj->vtbl->Free(obj, self);
+            obj->vtbl->Free(obj, this);
         }
     }
-    return (FavoritesMenu*)self;
+    return this;
 }
 
 // sub_14092cb20  name: FavoritesMenu::Accept  // src: COMMONLIB (vtable slot 0x1: void Accept(CallbackProcessor* a_processor) override)

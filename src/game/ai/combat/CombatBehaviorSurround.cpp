@@ -160,13 +160,6 @@ struct Struct_1408839f0_obj_unk00 {
 };
 static_assert(sizeof(Struct_1408839f0_obj_unk00) == 0x18, "Struct_1408839f0_obj_unk00 layout");
 }
-namespace {
-// Struct_1408839f0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408839f0_obj {
-    Struct_1408839f0_obj_unk00* path;  // 00  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408839f0_obj) == 0x8, "Struct_1408839f0_obj layout");
-}
 // Opaque_1408839f0_tlsObj: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1408839f0_tlsObj;
 extern "C" unsigned int DAT_14369a278;
@@ -355,9 +348,8 @@ CombatBehaviorTreeNodeObject* CombatBehaviorSurround::Create() throw(...) {
 // sub_1408839f0: dispatch on object type field +0x14 (==5 path, 1..3 path, else), TLS-slot helper calls
 char CombatBehaviorSurround::Update() {
     SKD_FN(1408839f0);
-    Struct_1408839f0_obj* obj /* src: GUESS (medium) */ = (Struct_1408839f0_obj*)this;
-    CombatPath_Update(obj->path);
-    int typeId = obj->path->unk14;  // src: GUESS (high) (type field at +0x14)
+    CombatPath_Update((Struct_1408839f0_obj_unk00*)this->path);
+    int typeId = ((Struct_1408839f0_obj_unk00*)this->path)->unk14;  // src: GUESS (high) (type field at +0x14)
     if (typeId == 5) {
         Opaque_1408839f0_tlsObj* tlsObj = (Opaque_1408839f0_tlsObj*)TlsSlot6A0();  // src: GUESS (medium)
         ((void (*)(void* thread /* src: GUESS (low) */, void* flag /* src: GUESS (low) */))CombatBehaviorThread_SetStatus)(tlsObj, (char*)1);
@@ -368,7 +360,7 @@ char CombatBehaviorSurround::Update() {
         ((void (*)(void* thread /* src: GUESS (low) */))CombatBehaviorThread_Ascend)(TlsSlot6A0());
         return 0;
     }
-    char checkResult = CombatBehavior_CheckTargetChanged(obj);  // src: GUESS (medium) (CombatBehavior::CheckTargetChanged)
+    char checkResult = CombatBehavior_CheckTargetChanged(this);  // src: GUESS (medium) (CombatBehavior::CheckTargetChanged)
     if (checkResult) {
         ((void (*)(void* thread /* src: GUESS (low) */))CombatBehaviorThread_Ascend)(TlsSlot6A0());
         return 0;

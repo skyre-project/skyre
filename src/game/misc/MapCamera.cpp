@@ -26,16 +26,6 @@
 #include "array_element.h"
 
 namespace {
-// Struct_1409962b0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1409962b0_this {
-    unsigned char _pad_0[0x44];
-    float positionY;                        // 44  src: GUESS (medium)
-    float positionZ;                        // 48  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409962b0_this) == 0x4C, "Struct_1409962b0_this layout");
-}
-
-namespace {
 // Struct_140996740_vtbl: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140996740_vtbl {
     unsigned char _pad_0[0x8];
@@ -455,8 +445,8 @@ MapCamera* MapCamera::Construct(IMapCameraCallbacks* callbacks /* src: GUESS (me
     this->unk38.unk00 = g_PlayerCamera_SetCameraRoot_float;
     this->unk38.unk04 = g_MapMenu_UpdateEdgePan_float;
     *(float*)&this->mapPosition = g_TESCamera_ctor_float;
-    ((Struct_1409962b0_this*)this)->positionY = g_TESCamera_ctor_float_2;
-    ((Struct_1409962b0_this*)this)->positionZ = g_TESCamera_ctor_float_3;
+    this->mapPosition.y = g_TESCamera_ctor_float_2;
+    this->mapPosition.z = g_TESCamera_ctor_float_3;
     this->unk4C = 0;
     this->worldSpace = 0;
     this->mapCameraCallbacks = callbacks;

@@ -97,27 +97,6 @@ static_assert(sizeof(Struct_140fed6e0_queueData) == 0x30020, "Struct_140fed6e0_q
 }
 
 namespace {
-// Struct_140fedfc0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140fedfc0_this {
-    unsigned char _pad_0[0x10140];
-    unsigned int pendingQueue;  // 10140  src: GUESS (medium)
-    unsigned char _pad_10144[0x1000C];
-    unsigned char freeRecordQueue[0x8];  // 20150  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140fedfc0_this) == 0x20158, "Struct_140fedfc0_this layout");
-}
-
-namespace {
-// Struct_140fee400_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140fee400_this {
-    unsigned char _pad_0[0x10140];
-    unsigned char pendingQueue[0x10010];    // 10140  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned int freeQueue;              // 20150  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140fee400_this) == 0x20154, "Struct_140fee400_this layout");
-}
-
-namespace {
 // Struct_14152b740_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14152b740_this {
     unsigned char _pad_0[0x61];
@@ -772,11 +751,11 @@ long long BSCullingProcess::AppendVirtual(BSGeometry* visible, int alphaGroupInd
         return ((long long (*)(BSCullingProcess*, BSGeometry*, unsigned int))(*(const BSCullingProcess_vtbl**)this)->AppendNonAccum)(
             this, visible, this->alphaGroupStopIndex);
     }
-    Struct_140fedfc0_rec* rec = (Struct_140fedfc0_rec*)BSLockFreeQueue_Pop_eef70(((Struct_140fedfc0_this*)this)->freeRecordQueue);  // src: GUESS (medium) queued record
+    Struct_140fedfc0_rec* rec = (Struct_140fedfc0_rec*)BSLockFreeQueue_Pop_eef70(&this->freeQueue);  // src: GUESS (medium) queued record
     rec->visible = (long long)visible;
     rec->alphaGroupIndex = alphaGroupIndex;
     rec->alphaGroupStopIndex = this->alphaGroupStopIndex;
-    return BSLockFreeQueue_Push_eee50(&((Struct_140fedfc0_this*)this)->pendingQueue, (s64)rec);
+    return BSLockFreeQueue_Push_eee50((unsigned int*)this->pendingQueue, (s64)rec);
 }
 
 // sub_140fee400  name: BSCullingProcess::ProcessPendingGeometry  // src: GUESS (confidence: medium) (tops up alpha-group bucket array, drains pending queue, dispatches negative indices via vtable, appe)
@@ -823,7 +802,7 @@ long long BSCullingProcess::ProcessPendingGeometry() {
     }
 
     for (;;) {
-        entry = (Struct_140fee400_entry*)BSLockFreeQueue_Pop_eef70(((Struct_140fee400_this*)this)->pendingQueue);
+        entry = (Struct_140fee400_entry*)BSLockFreeQueue_Pop_eef70(&this->pendingQueue);
         entryNode = entry;
         if (!entry)
             break;
@@ -831,7 +810,7 @@ long long BSCullingProcess::ProcessPendingGeometry() {
         if ((int)index <= -1) {
             ((void (*)(void*, void*, unsigned))(*(const BSCullingProcess_vtbl**)(self))->AppendNonAccum)(
                 this, entryNode->geometry, entryNode->appendFlags);
-            BSLockFreeQueue_Push_eee50(&((Struct_140fee400_this*)this)->freeQueue, (s64)entryNode);
+            BSLockFreeQueue_Push_eee50((unsigned int*)this->freeQueue, (s64)entryNode);
         } else {
             group = (BSTObjectArena*)((char**)self->alphaGroups.data)[index];
             Struct_140fee400_chunk* groupChunk = (Struct_140fee400_chunk*)group->current;  // src: GUESS (low)
@@ -854,7 +833,7 @@ long long BSCullingProcess::ProcessPendingGeometry() {
             *chunkSlot = (void**)chunk + 1;
             ++group->size;
             chunk->entries = entryNode->geometry;
-            BSLockFreeQueue_Push_eee50(&((Struct_140fee400_this*)this)->freeQueue, (s64)entryNode);
+            BSLockFreeQueue_Push_eee50((unsigned int*)this->freeQueue, (s64)entryNode);
         }
     }
     return (long long)entry;

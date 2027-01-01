@@ -46,15 +46,6 @@ struct Struct_14088c670_owner {
 }
 
 namespace {
-// Struct_140888d30_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140888d30_this {
-    unsigned char _pad_0[0x50];
-    unsigned char searchPolicy[0x8];  // 50  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140888d30_this) == 0x58, "Struct_140888d30_this layout");
-}
-
-namespace {
 // Struct_140888d30_request: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140888d30_request {
     void* _refCount;                        // 00  src: GUESS (low) (field of CombatPathingRequest)
@@ -201,7 +192,7 @@ void* CombatPathT_Generic_Retreat_Standard_None::CreatePathingRequest() {
         request->unk11C = this->unk44;
         request->unk120 = this->unk48;
         request->unk124 = this->unk4C;
-        _mm_storeu_si128((__m128i*)&request->searchPolicy, _mm_loadu_si128((__m128i*)((Struct_140888d30_this*)this)->searchPolicy));
+        _mm_storeu_si128((__m128i*)&request->searchPolicy, _mm_loadu_si128((const __m128i*)this->searchPolicy));
     } else {
         request = 0;
     }
@@ -251,7 +242,7 @@ long long CombatPathT_Generic_Retreat_Standard_None::Load_14088bda0(BGSLoadGameB
         ((PolymorphicObject*)newRef)->DeletingDtor(1);
     PathingStreamLoadGame_dtor(fetcher);
     CombatPathingGoalPolicyRetreat_LoadGame((char*)&this->unk40, reader);
-    CombatPathingSearchPolicyStandard_LoadGame((char*)((Struct_140888d30_this*)this)->searchPolicy, reader);
+    CombatPathingSearchPolicyStandard_LoadGame((char*)this->searchPolicy, reader);
     if ((int)this->state == 6) {
         CombatPath_Queue((CombatPath*)this);
     }
@@ -279,7 +270,7 @@ long long CombatPathT_Generic_Retreat_Standard_None::SaveGame_14088c1e0(BGSSaveG
         (*(void (**)(void*, void*))(*(char**)g.d + 0x60))(g.d, &r.p);
     }
     CombatPathingGoalPolicyRetreat_SaveGame((char*)&this->unk40, buf);
-    return CombatPathingSearchPolicyStandard_SaveGame((char*)((Struct_140888d30_this*)this)->searchPolicy, buf);
+    return CombatPathingSearchPolicyStandard_SaveGame((char*)this->searchPolicy, buf);
 }
 // sub_14088c670  name: CombatPathT<CombatPathRequestGeneric<CombatPathingGoalPolicyRetreat,CombatPathingSearchPolicyStandard>,CombatPathDestinationNone>::StartRequest  // src: LE_MAP (by vtable slot, confidence: high: slot 0x9 of CombatPath; the LE vtable of the same class and base has the same number of slots (13) and this function there)
 // Reads a ref-counted pointer via sub_1402676c0, optionally bumps/calls sub_1406a56b0, releases refs; returns success flag.

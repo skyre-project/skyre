@@ -399,17 +399,16 @@ found:
 // sub_14085c300: removes an entry from a bucketed array in a lock-protected scatter table, deleting and unlinking the bucket if emptied.
 void CombatTargetMap::UnreserveTarget(CombatTargetLocation* location /* src: GUESS (medium) */) {
     SKD_FN(14085c300);
-    Struct_140859230* map = (Struct_140859230*)this;
-    SpinLockGuard guard((char*)&map->lock[0]);
+    SpinLockGuard guard((char*)this->lock);
 
     uint32_t key = location->targetID;
     unsigned hash;
     BSCRC32_CRC_4Bytes(&hash, key);
 
-    TableNode* table = (TableNode*)map->entries;
+    TableNode* table = (TableNode*)this->entries;
     if (table) {
-        TableNode* node = &table[hash & (map->tableCapacity - 1)];
-        for (bool empty = (node->next == nullptr); !empty; empty = (node == (TableNode*)map->chainEnd)) {
+        TableNode* node = &table[hash & ((uint32_t)this->tableCapacity - 1)];
+        for (bool empty = (node->next == nullptr); !empty; empty = (node == (TableNode*)this->chainEnd)) {
             if (node->key == key) {
                 BucketObj* b = node->val;
                 uint32_t idx = 0;
@@ -427,19 +426,19 @@ void CombatTargetMap::UnreserveTarget(CombatTargetLocation* location /* src: GUE
 
                     uint32_t key2 = location->targetID;
                     BSCRC32_CRC_4Bytes(&hash, key2);
-                    TableNode* table2 = (TableNode*)map->entries;
+                    TableNode* table2 = (TableNode*)this->entries;
                     if (table2) {
-                        TableNode* cur = &table2[hash & (map->tableCapacity - 1)];
+                        TableNode* cur = &table2[hash & ((uint32_t)this->tableCapacity - 1)];
                         if (cur->next != nullptr) {
                             TableNode* prev = nullptr;
                             while (cur->key != key2) {
                                 prev = cur;
                                 cur = cur->next;
-                                if (cur == (TableNode*)map->chainEnd)
+                                if (cur == (TableNode*)this->chainEnd)
                                     return;
                             }
                             TableNode* nextNode = cur->next;
-                            TableNode* sentinel = (TableNode*)map->chainEnd;
+                            TableNode* sentinel = (TableNode*)this->chainEnd;
                             if (nextNode == sentinel) {
                                 if (prev)
                                     prev->next = sentinel;
@@ -455,7 +454,7 @@ void CombatTargetMap::UnreserveTarget(CombatTargetLocation* location /* src: GUE
                                 }
                                 nextNode->next = nullptr;
                             }
-                            ++map->unk10;
+                            ++this->unk10;
                         }
                     }
                 }

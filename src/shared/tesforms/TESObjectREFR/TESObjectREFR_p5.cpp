@@ -79,17 +79,6 @@ struct BipedAnim;
 #include "types/AnimationUpdateData.h"
 
 namespace {
-// Struct_1402dd6e0_a0: the fields this code uses; src: SHAPE (6 accesses, class not known)
-struct Struct_1402dd6e0_a0 {
-    unsigned char _pad_0[0x20];
-    void* unk20;  // 20
-    unsigned char _pad_28[0x8];
-    void* unk30;                        // 30
-    void* tesObjectREFRVtbl;                        // 38  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_1402e19a0_actor_b: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1402e19a0_actor_b {
     unsigned char _pad_0[0x24C];
@@ -1180,9 +1169,9 @@ bool TESObjectREFR::InitInventoryIfRequired(bool keep /* src: GUESS (medium) */)
 void** TESObjectREFR::Destruct() {
     SKD_FN(1402dd6e0);
     (*(void**)this) = TESObjectREFR_vftable;
-    (((Struct_1402dd6e0_a0*)this)->unk20) = TESObjectREFR_vftable_BSHandleRefObject;
-    (((Struct_1402dd6e0_a0*)this)->unk30) = TESObjectREFR_vftable_BSTEventSink;
-    (((Struct_1402dd6e0_a0*)this)->tesObjectREFRVtbl) = TESObjectREFR_vftable_IAnimationGraphManagerHolder;
+    *(void**)&static_cast<BSHandleRefObject&>(*this) = TESObjectREFR_vftable_BSHandleRefObject;
+    *(void**)&static_cast<BSTEventSinkT<BSAnimationGraphEvent>&>(*this) = TESObjectREFR_vftable_BSTEventSink;
+    *(void**)&static_cast<IAnimationGraphManagerHolder&>(*this) = TESObjectREFR_vftable_IAnimationGraphManagerHolder;
     if ((this->formFlags & 0x4000) == 0 && (*(unsigned char*)&this->inGameFormFlags & 1) != 0) {
         int formID = this->formID;  // src: GUESS (medium)
         Struct_1402dd6e0_scriptHolder* scriptHolder = (Struct_1402dd6e0_scriptHolder*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (low)
@@ -1194,10 +1183,10 @@ void** TESObjectREFR::Destruct() {
         this->TESObjectREFR::Predestroy();
     this->ReleaseLoadedData();
     ((void (*)(void*))ExtraDataList_dtor_57470)(&this->extraList);
-    IAnimationGraphManagerHolder_dtor_53600(&(((Struct_1402dd6e0_a0*)this)->tesObjectREFRVtbl));
-    (((Struct_1402dd6e0_a0*)this)->unk30) = BSTEventSink_BSAnimationGraphEvent_vftable;
+    IAnimationGraphManagerHolder_dtor_53600((void**)&static_cast<IAnimationGraphManagerHolder&>(*this));
+    *(void**)&static_cast<BSTEventSinkT<BSAnimationGraphEvent>&>(*this) = BSTEventSink_BSAnimationGraphEvent_vftable;
     this->_refCount &= 0x3FFu;
-    (((Struct_1402dd6e0_a0*)this)->unk20) = NiRefObject_vftable;
+    *(void**)&static_cast<BSHandleRefObject&>(*this) = NiRefObject_vftable;
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
     // tail-call to base dtor TESForm::~TESForm (sub_1401e3350)
     return ((void**)this->TESForm::Destruct());

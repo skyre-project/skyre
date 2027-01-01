@@ -42,21 +42,6 @@ struct Struct_Holder_cap_el {
 }
 
 namespace {
-// Struct_1414de9a0_a0: the fields this code uses; src: SHAPE (9 accesses, class not known)
-struct Struct_1414de9a0_a0 {
-    unsigned char _pad_0[0x30];
-    long long loadedParentsData;                    // 30  src: GUESS (medium)
-    unsigned int loadedParentsCapacity;                 // 38  src: GUESS (medium)
-    unsigned char _pad_3C[0x14];
-    long long typecheckData;                    // 50  src: GUESS (medium)
-    unsigned int typecheckCapacity;                 // 58  src: GUESS (medium)
-    unsigned char _pad_5C[0x14];
-    long long processQueueData;                    // 70  src: GUESS (medium)
-    unsigned int processQueueCapacity;                 // 78  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_1414de9a0_unk70_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1414de9a0_unk70_el {
     unsigned char className[0x8];  // 00  src: GUESS (medium)
@@ -257,14 +242,6 @@ inline bool VariantHasPtr(unsigned t) {
     return (t - 0xB) <= 4 || t >= 0x10 || t == 1;
 }
 
-}
-namespace {
-// Struct_1414de9a0_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1414de9a0_a1 {
-    unsigned char _pad_0[0x70];
-    long long processQueueData;  // 70  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1414de9a0_a1) == 0x78, "Struct_1414de9a0_a1 layout");
 }
 struct IAllocatorFunctor;
 extern "C" void BSTArrayBase_SetAllocSize(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned n, unsigned elem);
@@ -851,12 +828,12 @@ unsigned int BSScript__LinkerProcessor::Process_1414de9a0(const char** className
             Functor f_;
             f_.vt = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
             f_.arr = (char*)&this->loadedParents;
-            BSTArrayBase_SetAllocSize((unsigned*)&this->loadedParentsSize, (IAllocatorFunctor*)&f_, ((Struct_1414de9a0_a0*)this)->loadedParentsCapacity, 0x10, 8);
+            BSTArrayBase_SetAllocSize((unsigned*)&this->loadedParents.size, (IAllocatorFunctor*)&f_, this->loadedParents.capacity, 0x10, 8);
         } while (0);
         do {
-            long long p_ = ((Struct_1414de9a0_a0*)this)->typecheckData;
+            long long p_ = (long long)this->objectsToTypecheck.data;
             if (p_) {
-                unsigned n_ = this->objectsToTypechecksSize;
+                unsigned n_ = this->objectsToTypecheck.size;
                 if (n_) {
                     long long c_ = n_;
                     do {
@@ -866,19 +843,19 @@ unsigned int BSScript__LinkerProcessor::Process_1414de9a0(const char** className
                     } while (c_);
                 }
                 BSScrapArrayAllocator_Deallocate((char*)&this->objectsToTypecheck);
-                this->objectsToTypechecksSize = 0;
+                this->objectsToTypecheck.size = 0;
             }
         } while (0);  // +0x50 data, +0x60 count
         do {
             Functor f_;
             f_.vt = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
             f_.arr = (char*)&this->objectsToTypecheck;
-            BSTArrayBase_SetAllocSize((unsigned*)&this->objectsToTypechecksSize, (IAllocatorFunctor*)&f_, ((Struct_1414de9a0_a0*)this)->typecheckCapacity, 0x80, 8);
+            BSTArrayBase_SetAllocSize((unsigned*)&this->objectsToTypecheck.size, (IAllocatorFunctor*)&f_, this->objectsToTypecheck.capacity, 0x80, 8);
         } while (0);
         do {
-            long long p_ = ((Struct_1414de9a0_a0*)this)->processQueueData;
+            long long p_ = (long long)this->processQueue.data;
             if (p_) {
-                unsigned n_ = this->processQueuesSize;
+                unsigned n_ = this->processQueue.size;
                 if (n_) {
                     long long c_ = n_;
                     do {
@@ -888,27 +865,27 @@ unsigned int BSScript__LinkerProcessor::Process_1414de9a0(const char** className
                     } while (c_);
                 }
                 BSScrapArrayAllocator_Deallocate((char*)&this->processQueue);
-                this->processQueuesSize = 0;
+                this->processQueue.size = 0;
             }
         } while (0);  // +0x70, +0x80
         do {
             Functor f_;
             f_.vt = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
             f_.arr = (char*)&this->processQueue;
-            BSTArrayBase_SetAllocSize((unsigned*)&this->processQueuesSize, (IAllocatorFunctor*)&f_, ((Struct_1414de9a0_a0*)this)->processQueueCapacity, 0x40, 8);
+            BSTArrayBase_SetAllocSize((unsigned*)&this->processQueue.size, (IAllocatorFunctor*)&f_, this->processQueue.capacity, 0x40, 8);
         } while (0);
         BSScript_LinkerProcessor_AllocateScrapEntry((char*)&this->processQueue, className);
         char isRoot = 1;  // src: GUESS (medium)
-        int queueCount = self->processQueuesSize;  // src: GUESS (medium)
+        int queueCount = self->processQueue.size;  // src: GUESS (medium)
         do {
             long long queuedName;  // src: GUESS (medium)
-            ((void (*)(void* dst, void* src))BSFixedString_ctor_b1040)(&queuedName, (void*)&((Struct_1414de9a0_unk70_el*)(((Struct_1414de9a0_a1*)((char*)this))->processQueueData))[(unsigned)(queueCount - 1)]);
-            BSFixedString_Release((void*)&((Struct_1414de9a0_unk70_el*)(((Struct_1414de9a0_a1*)((char*)this))->processQueueData))[(unsigned)(self->processQueuesSize - 1)]);
-            --self->processQueuesSize;
+            ((void (*)(void* dst, void* src))BSFixedString_ctor_b1040)(&queuedName, (void*)&((Struct_1414de9a0_unk70_el*)this->processQueue.data)[(unsigned)(queueCount - 1)]);
+            BSFixedString_Release((void*)&((Struct_1414de9a0_unk70_el*)this->processQueue.data)[(unsigned)(self->processQueue.size - 1)]);
+            --self->processQueue.size;
             do {
-                long long p_ = ((Struct_1414de9a0_a0*)this)->loadedParentsData;
+                long long p_ = (long long)this->loadedParents.data;
                 if (p_) {
-                    unsigned n_ = this->loadedParentsSize;
+                    unsigned n_ = this->loadedParents.size;
                     if (n_) {
                         long long c_ = n_;
                         do {
@@ -918,7 +895,7 @@ unsigned int BSScript__LinkerProcessor::Process_1414de9a0(const char** className
                         } while (c_);
                     }
                     BSScrapArrayAllocator_Deallocate((char*)&this->loadedParents);
-                    this->loadedParentsSize = 0;
+                    this->loadedParents.size = 0;
                 }
             } while (0);
             s64 rootFlag;  // src: GUESS (medium)
@@ -929,15 +906,15 @@ unsigned int BSScript__LinkerProcessor::Process_1414de9a0(const char** className
             BSScript_LinkerProcessor_LoadAndLinkClass(((char*)this), &queuedName, rootFlag);
             isRoot = 0;
             BSFixedString_Release(&queuedName);
-            queueCount = self->processQueuesSize;
+            queueCount = self->processQueue.size;
         } while (queueCount);
         BSScript_LinkerProcessor_TypeCheckObjects(((char*)this));
         result = 1;
     }
     do {
-        long long p_ = ((Struct_1414de9a0_a0*)this)->loadedParentsData;
+        long long p_ = (long long)this->loadedParents.data;
         if (p_) {
-            unsigned n_ = this->loadedParentsSize;
+            unsigned n_ = this->loadedParents.size;
             if (n_) {
                 long long c_ = n_;
                 do {
@@ -947,13 +924,13 @@ unsigned int BSScript__LinkerProcessor::Process_1414de9a0(const char** className
                 } while (c_);
             }
             BSScrapArrayAllocator_Deallocate((char*)&this->loadedParents);
-            this->loadedParentsSize = 0;
+            this->loadedParents.size = 0;
         }
     } while (0);
     do {
-        long long p_ = ((Struct_1414de9a0_a0*)this)->typecheckData;
+        long long p_ = (long long)this->objectsToTypecheck.data;
         if (p_) {
-            unsigned n_ = this->objectsToTypechecksSize;
+            unsigned n_ = this->objectsToTypecheck.size;
             if (n_) {
                 long long c_ = n_;
                 do {
@@ -963,13 +940,13 @@ unsigned int BSScript__LinkerProcessor::Process_1414de9a0(const char** className
                 } while (c_);
             }
             BSScrapArrayAllocator_Deallocate((char*)&this->objectsToTypecheck);
-            this->objectsToTypechecksSize = 0;
+            this->objectsToTypecheck.size = 0;
         }
     } while (0);
     do {
-        long long p_ = ((Struct_1414de9a0_a0*)this)->processQueueData;
+        long long p_ = (long long)this->processQueue.data;
         if (p_) {
-            unsigned n_ = this->processQueuesSize;
+            unsigned n_ = this->processQueue.size;
             if (n_) {
                 long long c_ = n_;
                 do {
@@ -979,7 +956,7 @@ unsigned int BSScript__LinkerProcessor::Process_1414de9a0(const char** className
                 } while (c_);
             }
             BSScrapArrayAllocator_Deallocate((char*)&this->processQueue);
-            this->processQueuesSize = 0;
+            this->processQueue.size = 0;
         }
     } while (0);
     return (unsigned int)(unsigned char)(result);

@@ -32,14 +32,6 @@ struct LockGuard {
     ~LockGuard() { BSReadWriteLock_UnlockForRead(AVLock); }
 };
 }
-namespace {
-// Struct_1406e2de0_keyTable: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1406e2de0_keyTable {
-    void* keyCursor;                        // 00  src: GUESS (low)
-    void* valueBase;                        // 08  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1406e2de0_keyTable) == 0x10, "Struct_1406e2de0_keyTable layout");
-}
 // 140ce3510
 namespace {
 // Releases the global table lock when the lookup returns.
@@ -114,7 +106,7 @@ void* ActorValueStorage::Construct_1406e2b60() {
   // two BSFixedString-sized slots, each initialised via detail::BSFixedString::ctor
   EHCALL(BSFixedString_ctor_b0f90(self, desc_141b58020));  // src: GUESS (low)
   self->baseValues = nullptr;
-  EHCALL(BSFixedString_ctor_b0f90(self->unk10, desc_141b58020));  // src: GUESS (low)
+  EHCALL(BSFixedString_ctor_b0f90(&self->unk10, desc_141b58020));  // src: GUESS (low)
   self->modifiers = nullptr;
   return self;  // src: GUESS (low)
 }
@@ -157,11 +149,10 @@ float ActorValueStorage::GetBaseActorValue(char key /* src: GUESS (medium) */) {
 // BSReadWriteLock::LockForRead / UnlockForRead guard the global table lock (DAT_143243f88).
 bool ActorValueStorage::GetBaseValueAt(char index /* src: GUESS (medium) */, float* outValue /* src: GUESS (high) */) {
     SKD_FN(1406e2de0);
-    Struct_1406e2de0_keyTable* keyTable /* src: GUESS (medium) */ = (Struct_1406e2de0_keyTable*)this;
     UnlockGuard g;
     unsigned char searchKey = index + 1;  // src: GUESS (medium)
     BSReadWriteLock_LockForRead(AVLock);
-    unsigned char* keyCursor = (unsigned char*)keyTable->keyCursor;  // src: GUESS (medium)
+    unsigned char* keyCursor = (unsigned char*)this->keyCursor;  // src: GUESS (medium)
     unsigned char curKey = *keyCursor;  // src: GUESS (medium)
     if (curKey < searchKey) {
         do {
@@ -170,12 +161,12 @@ bool ActorValueStorage::GetBaseValueAt(char index /* src: GUESS (medium) */, flo
             curKey = *++keyCursor;
         } while (*keyCursor < searchKey);
     }
-    char* valueBase = (char*)keyTable->valueBase;  // src: GUESS (medium)
+    char* valueBase = (char*)this->baseValues;  // src: GUESS (medium)
     bool found;  // src: GUESS (medium)
     float value;  // src: GUESS (medium)
     if (valueBase && curKey == searchKey) {
         found = true;
-        value = ((float*)valueBase)[(keyCursor - (unsigned char*)keyTable->keyCursor)];
+        value = ((float*)valueBase)[(keyCursor - (unsigned char*)this->keyCursor)];
     } else {
         found = false;
         value = 0.0f;
@@ -190,7 +181,7 @@ long long ActorValueStorage::DestroySubobjects() {
     SKD_FN(1406e2bc0);
     ActorValueStorage* self /* src: GUESS (medium) */ = (ActorValueStorage*)this;
     sub_1406e3dc0(self);
-    BSFixedString_Release(&self->unk10[0]);
+    BSFixedString_Release(&self->unk10);
     return ((long long (*)(void*))BSFixedString_Release)(self);
 }
 

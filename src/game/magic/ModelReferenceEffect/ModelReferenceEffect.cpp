@@ -217,16 +217,6 @@ struct BGSLoadGameBuffer;
 struct IAnimationGraphManagerHolder;
 struct IAnimationStreamRead;
 struct TESForm;
-namespace {
-// Struct_1405d83b0_a1: a record only this function uses, as far as it is known; src: SHAPE (used as ModelReferenceEffect by the code it comes from or goes to, field names from there)
-struct Struct_1405d83b0_a1 {
-    unsigned char _pad_0[0x48];
-    unsigned char animGraphHolder[0x68];          // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char loadGameSubBuffer[0x18];          // B0  src: SHAPE (embedded object: address only)
-    char* artObject3D;                        // C8
-};
-static_assert(sizeof(Struct_1405d83b0_a1) == 0xD0, "Struct_1405d83b0_a1 layout");
-}
 // Opaque_1405d83b0_v6: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1405d83b0_v6;
 namespace {
@@ -701,8 +691,7 @@ void ModelReferenceEffect::SwitchFirstThirdPerson() {
 // sub_1405d83b0: conditional form-buffer load/teardown on a1+0xB0, then release of the global slot.
 void ModelReferenceEffect::Shutdown() {
     SKD_FN(1405d83b0);
-    Struct_1405d83b0_a1* object /* src: GUESS (low) */ = (Struct_1405d83b0_a1*)this;
-    void** unkB0 = (void**)&object->loadGameSubBuffer;
+    void** unkB0 = (void**)&this->loadGameSubBuffer.buffer.buffer;
     if ((*unkB0)) {
         // ONE 0x50 BGSLoadFormBuffer (retail rsp0-0x58): the 0x28 head (ctor sub_140637820) and its +0x28 part
         // (sub_140637370, retail rsp0-0x30)
@@ -720,8 +709,8 @@ void ModelReferenceEffect::Shutdown() {
         BGSLoadGameSubBuffer_CreateLoadFormData(unkB0, &lb, 0);
         visitor[0] = AnimationStreamLoadGame_vftable;
         visitor[1] = loadBuffer;
-        if (!IAnimationGraphManagerHolder_LoadAnimationGraphManager_53160((IAnimationGraphManagerHolder*)&object->animGraphHolder, (IAnimationStreamRead*)visitor)) {
-            Struct_1405d83b0_v3* unkC8 = (Struct_1405d83b0_v3*)object->artObject3D;
+        if (!IAnimationGraphManagerHolder_LoadAnimationGraphManager_53160(&static_cast<IAnimationGraphManagerHolder&>(*this), (IAnimationStreamRead*)visitor)) {
+            Struct_1405d83b0_v3* unkC8 = (Struct_1405d83b0_v3*)this->artObject3D;
             if (unkC8) {
                 NiObject* unk18 = (NiObject*)unkC8->controllers;
                 if (unk18) {

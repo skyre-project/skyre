@@ -45,29 +45,12 @@ struct Struct_AddRef_a0_5 {
 }
 
 namespace {
-// Struct_140495370_a0: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140495370_a0 {
-    unsigned char _pad_0[0x20];
-    unsigned char preferredTrisOnly;  // 20  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_140495370_eff: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_140495370_eff {
     unsigned char _pad_0[0x83];
     signed char flags;  // 83  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140495370_eff) == 0x84, "Struct_140495370_eff layout");
-}
-
-namespace {
-// Struct_140495060_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140495060_this {
-    unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140495060_this) == 0x28, "Struct_140495060_this layout");
 }
 
 namespace {
@@ -388,7 +371,7 @@ void BGSProcedureWanderExecState::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS 
         ((void (*)(void*, void*))(*(IAIWorldLocation_vtbl**)radius)->SaveGame)(radius, buf);
     }
     buf->SaveDataEndian(&this->delayTimer, 4);
-    buf->SaveDataEndian(((Struct_140495060_this*)this)->unk20, 1);
+    buf->SaveDataEndian(&this->preferredTrisOnly, 1);
     buf->SaveDataEndian(&this->minDist, 4);
     Guard g((char*)buf);
     PathingRequest* pathReq = this->pathRequest;  // src: GUESS (medium)
@@ -568,7 +551,7 @@ char BGSProcedureWanderExecState::ProcessHigh(char*** actorHandle /* src: GUESS 
                 BSPathingLocation_assign(&pathingRequestClosePoint->minDistLoc[0], minDistSource);
                 BSPathingLocation_dtor_b6ab0(evaluationContext);
                 pathingRequestClosePoint->maxDistance = maxDistance;
-                pathingRequestClosePoint->preferredTrisOnly = ((Struct_140495370_a0*)this)->preferredTrisOnly;
+                pathingRequestClosePoint->preferredTrisOnly = this->preferredTrisOnly;
                 SetFlag(pathingRequestClosePoint, 0x10, sub_140673b20((char*)actor) != 0);
                 SetFlag(pathingRequestClosePoint, 0x20, Actor_IsAllowedToSwim((long long*)actor) != 0);
                 pathingRequestClosePoint->stochastic = 1;

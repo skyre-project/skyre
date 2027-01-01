@@ -78,24 +78,6 @@ static_assert(sizeof(Struct_140923350_msgBox) == 0x4C, "Struct_140923350_msgBox 
 }
 
 namespace {
-// Struct_140924080_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140924080_this {
-    unsigned char _pad_0[0x1E0];
-    long long unk1E0;  // 1E0
-};
-static_assert(sizeof(Struct_140924080_this) == 0x1E8, "Struct_140924080_this layout");
-}
-
-namespace {
-// Struct_140928890_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140928890_this {
-    unsigned char _pad_0[0x1E0];
-    void* previewForm;  // 1E0  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140928890_this) == 0x1E8, "Struct_140928890_this layout");
-}
-
-namespace {
 // Struct_14091d550_held170: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14091d550_held170 {
     char* unk00;                        // 00
@@ -323,14 +305,6 @@ struct Val {
             GFxValue_ObjectInterface_ObjectRelease((void*)a, (char*)this, (int*)p);
     }
 };
-}
-namespace {
-// Struct_140920860_menu: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140920860_menu {
-    unsigned char _pad_0[0x1B8];
-    unsigned char effects[0x8];  // 1B8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140920860_menu) == 0x1C0, "Struct_140920860_menu layout");
 }
 namespace {
 // Struct_140920860_recipeForm: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -656,7 +630,7 @@ long long CraftingSubMenus__EnchantConstructMenu::PopulateChargeSliderData(Struc
         }
         float usedCharge = 0.0f;  // src: GUESS (medium)
         float total = 0.0f;  // src: GUESS (medium)
-        if (((Struct_140924080_this*)this)->unk1E0 && this->selected.effects.size &&
+        if ((long long)this->previewForm && this->selected.effects.size &&
             *(int*)(*(char**)this->selected.effects.data + 0xC) != 0x20) {
             float sliderMax = this->enchantmentCost;  // src: GUESS (low)
             float sliderValue = this->chargeAmount;  // src: GUESS (low)
@@ -772,8 +746,8 @@ unsigned char CraftingSubMenus__EnchantConstructMenu::UpdateInterface() {
         unsigned index = this->highlightIndex;  // src: GUESS (medium)
         if (index < this->listEntries.size &&
             *(char*)(((char**)this->listEntries.data)[(size_t)index] + 0x10) &&
-            ((Struct_140928890_this*)this)->previewForm) {
-            CraftingSubMenu_SetItemInfo_Form(this, ((Struct_140928890_this*)this)->previewForm);
+            this->previewForm) {
+            CraftingSubMenu_SetItemInfo_Form(this, this->previewForm);
             goto L18;
         }
     }
@@ -869,8 +843,7 @@ L18:
 // sub_140920860: EnchantConstructMenu::CraftItem
 void CraftingSubMenus__EnchantConstructMenu::CraftItem() {
     SKD_FN(140920860);
-    Struct_140920860_menu* menu /* src: GUESS (medium) */ = (Struct_140920860_menu*)this;
-    CraftingSubMenus__EnchantConstructMenu* const self_ = (CraftingSubMenus__EnchantConstructMenu*)menu;
+    CraftingSubMenus__EnchantConstructMenu* const self_ = this;
     Struct_140920860_craftData* craftData = (Struct_140920860_craftData*)*(char**)&self_->selected.item;  // src: GUESS (medium)
     if (!craftData || !self_->selected.soulGem || !self_->selected.effects.size || !self_->craftItemPreview)
         return;
@@ -884,9 +857,9 @@ void CraftingSubMenus__EnchantConstructMenu::CraftItem() {
         BaseExtraList* ownerRef = (BaseExtraList*)(ownerSlotPtr ? (char*)ownerSlotPtr->object : nullptr);  // src: GUESS (medium)
         int craftType = craftData->craftType;  // src: GUESS (medium)
         if (craftType == 1) {
-            enchObj = (EnchantmentItem*)BGSCreatedObjectManager_AddWeaponEnchantment((__int64)BGSCreatedObjectManager_pInstance, (__int64)&menu->effects);
+            enchObj = (EnchantmentItem*)BGSCreatedObjectManager_AddWeaponEnchantment((__int64)BGSCreatedObjectManager_pInstance, (long long)this->effects);
         } else if (craftType == 4) {
-            enchObj = (EnchantmentItem*)BGSCreatedObjectManager_AddArmorEnchantment(BGSCreatedObjectManager_pInstance, (__int64)&menu->effects);
+            enchObj = (EnchantmentItem*)BGSCreatedObjectManager_AddArmorEnchantment(BGSCreatedObjectManager_pInstance, (long long)this->effects);
         }
 
         short charge = (short)(int)self_->chargeAmount;
@@ -982,7 +955,7 @@ void CraftingSubMenus__EnchantConstructMenu::CraftItem() {
     BSTEventSource* eventSource = (BSTEventSource*)ItemCrafted_QEventSource();  // src: GUESS (low)
     BSTEventSource_ItemCrafted_Event_Notify(eventSource, &entry);
 
-    CraftingSubMenus_EnchantConstructMenu_RebuildList((char*)menu, true);
+    CraftingSubMenus_EnchantConstructMenu_RebuildList((char*)this, true);
     ((long long (*)(CraftingSubMenus__EnchantConstructMenu* a1, char* a2, Opaque_1409262d0_unused3* a3))CraftingSubMenus_EnchantConstructMenu_SetItemPreview)(self_, nullptr, nullptr);
 
     char resolve = (self_->craftingMenu.type & 0x8F) == 8;

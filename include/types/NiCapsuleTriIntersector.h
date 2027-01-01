@@ -42,6 +42,8 @@ struct NiCapsuleTriIntersector : public NiIntersector {
     NiCapsuleBV* capsule;                     // 40  // src: FNV_XBOX_PDB
     clib::NiTrigon tri;                       // 48  NiTrigon  // src: FNV_XBOX_PDB
     float invRadiusSqr;                       // 6C  // src: FNV_XBOX_PDB
+    float parameter0;                         // 70  src: FO4_PDB (confidence: medium) NiCapsuleTriIntersector::m_fParameter0
+    float parameter1;                         // 74  src: FO4_PDB (confidence: medium) NiCapsuleTriIntersector::m_fParameter1
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD NiCapsuleTriIntersector* Construct(char* shape /* src: GUESS (low) */, float* origin /* src: GUESS (medium) */, float* pointA /* src: GUESS (medium) */, float* pointB /* src: GUESS (medium) */, float fx /* src: GUESS (low) */, float fy /* src: GUESS (low) */, float fz /* src: GUESS (low) */, int flags /* src: GUESS (low) */);           // sub_140f466d0
@@ -49,7 +51,7 @@ struct NiCapsuleTriIntersector : public NiIntersector {
     SKD_METHOD float Pseudodistance_140f46890(void* a2__p, void* a3__p, float moveScale /* src: GUESS (medium) */); // sub_140f46890
 };
 
-static_assert(sizeof(NiCapsuleTriIntersector) == 0x70, "NiCapsuleTriIntersector layout");
+static_assert(sizeof(NiCapsuleTriIntersector) == 0x78, "NiCapsuleTriIntersector layout");  // size: Fallout 4's class, whose members fit everywhere the methods here read
 static_assert(offsetof(NiCapsuleTriIntersector, maxTime) == 0x08, "NiCapsuleTriIntersector layout");
 static_assert(offsetof(NiCapsuleTriIntersector, derivativeTimeStep) == 0x0C, "NiCapsuleTriIntersector layout");
 static_assert(offsetof(NiCapsuleTriIntersector, invDerivativeTimeStep) == 0x10, "NiCapsuleTriIntersector layout");

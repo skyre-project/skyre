@@ -622,17 +622,6 @@ static_assert(sizeof(Struct_140196be0_DAT_14331f570) == 0x118, "Struct_140196be0
 }
 extern "C" void SignalWorkerThread_At50(void* lockState /* src: GUESS (low) */);  // 140fc27b0
 namespace {
-// Struct_140196ff0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140196ff0_self {
-    unsigned char _pad_0[0x44];
-    unsigned int queuedCount;                 // 44  src: GUESS (low)
-    unsigned int processedCount;                 // 48  src: GUESS (low)
-    unsigned char _pad_4C[0x4C];
-    unsigned char lockReferences[0x8];  // 98  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of ModelLoader)
-};
-static_assert(sizeof(Struct_140196ff0_self) == 0xA0, "Struct_140196ff0_self layout");
-}
-namespace {
 // Struct_140197050_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140197050_self {
     unsigned char _pad_0[0x74];
@@ -962,11 +951,10 @@ void ModelLoader::QueueReference(TESObjectREFR* ref /* src: GUESS (medium) */, u
 // sub_140196070  name: ModelLoader::CancelReference  // src: FO4_PDB (ModelLoader::CancelReference, Diaphora partial match (Same KOKA hash and MD-Index, ratio 0.883), agrees with candidate rank 1)
 void ModelLoader::CancelReference(TESObjectREFR* apRef /* name src: FO4_PDB */) {
     SKD_FN(140196070);
-    Struct_1401952c0* ctx /* src: GUESS (low) */ = (Struct_1401952c0*)this;
     if (apRef != 0 && apRef->_refCount != 0) {
         char handleBuf[24];  // src: GUESS (low) out-buffer for TESObjectREFR::GetHandle
         Opaque_140196070_id* id = (Opaque_140196070_id*)apRef->GetHandle((unsigned*)handleBuf);  // src: GUESS (low) returned value passed on as the key
-        ModelLoader_CancelReferenceHelper(ctx, apRef, id, 0);
+        ModelLoader_CancelReferenceHelper(this, apRef, id, 0);
     }
 }
 
@@ -1441,14 +1429,13 @@ void ModelLoader::CancelAllFiles() {
 // sub_140197a30  name: ModelLoader::LoadAddonNodes  // src: LE_MAP (?LoadAddonNodes@ModelLoader@@QAEXPAVTESObjectREFR@@PAVNiNode@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 void ModelLoader::LoadAddonNodes(void* flagsObj__p, NiObjectNET* refObj /* src: GUESS (low) */) {
     SKD_FN(140197a30);
-    Struct_1401952c0* ctx /* src: GUESS (low) */ = (Struct_1401952c0*)this;
     Struct_140197a30_flagsObj* flagsObj /* src: GUESS (low) */ = (Struct_140197a30_flagsObj*)flagsObj__p;
     if (refObj) {
         NiIntegerExtraData* record = (NiIntegerExtraData*)refObj->GetExtraData((long long*)BSXFlags_TagS);  // src: GUESS (medium) integer extra data (the BSX flags record: value at +0x18)
         if (record) {
             if (flagsObj && (((unsigned char)((unsigned)record->value >> 4)) & 1) != 0 &&
                 (((unsigned char)(flagsObj->formFlags >> 7)) & 1) == 0)
-                ModelLoader_LoadAddons(ctx, refObj);
+                ModelLoader_LoadAddons(this, refObj);
         }
     }
 }
@@ -1460,7 +1447,6 @@ void ModelLoader::LoadAddonNodes(void* flagsObj__p, NiObjectNET* refObj /* src: 
 // recurse into every child (param_2[0x23][i], vfunc[0x18]).
 void ModelLoader::LoadAddons(void* node__p) {
     SKD_FN(140197aa0);
-    Struct_1401952c0* ctx /* src: GUESS (low) */ = (Struct_1401952c0*)this;
     Struct_140197aa0_node* node /* src: GUESS (medium) */ = (Struct_140197aa0_node*)node__p;
     if (node == 0)
         return;
@@ -1492,7 +1478,7 @@ void ModelLoader::LoadAddons(void* node__p) {
             if (child != 0) {
                 long long childNode = (long long)((NiObject*)child)->AsNode();  // src: GUESS (medium)
                 if (childNode != 0)
-                    ModelLoader_LoadAddons(ctx, (Struct_140197aa0_node*)childNode);
+                    ModelLoader_LoadAddons(this, (Struct_140197aa0_node*)childNode);
             }
             ++childIdx;
         } while ((unsigned)childIdx < (unsigned short)node->childCount);
@@ -1596,7 +1582,7 @@ void ModelLoader::GetOrCreateCollection(s64* srcRef /* src: GUESS (low) */, Queu
         BSCRC32_CRC_4Bytes(hashKey, modelKey[0]);
         if (mgr->collectionEntries != nullptr) {
             Struct_140195980_entry* entry = (Struct_140195980_entry*)((long long)mgr->collectionEntries +  // src: GUESS (low)
-                                                                      (unsigned long long)(((int)mgr->unk74 - 1U) & hashKey[0]) * 0x18);  // src: GUESS (medium)
+                                                                      (unsigned long long)(((int)mgr->totalCount - 1U) & hashKey[0]) * 0x18);  // src: GUESS (medium)
             bool atEnd = (entry->next == 0);  // src: GUESS (medium)
             while (!atEnd) {
                 if (entry->key == modelKey[0]) {
@@ -1717,10 +1703,9 @@ IOManager* ModelLoader::ResetThreadState() {
 // Calls sub_140ce3250(this+0x98), returns this->[0x44]-this->[0x48], then calls sub_140ce3510(this+0x98) if non-null.
 unsigned ModelLoader::GetPendingCount() {
     SKD_FN(140196ff0);
-    Struct_140196ff0_self* self /* src: GUESS (high) */ = (Struct_140196ff0_self*)this;
-    char* lockPtr = (char*)&self->lockReferences;  // src: GUESS (medium) lock at +0x98, passed to lock/unlock
+    char* lockPtr = (char*)&this->lockReferences;  // src: GUESS (medium) lock at +0x98, passed to lock/unlock
     BSReadWriteLock_LockForRead(lockPtr);
-    unsigned delta = self->queuedCount - self->processedCount;  // src: GUESS (medium) difference of two counters
+    unsigned delta = this->delayedQueueCapacity - this->processedCount;  // src: GUESS (medium) difference of two counters
     if (lockPtr)
         BSReadWriteLock_UnlockForRead(lockPtr);
     return delta;  // src: GUESS (low)

@@ -179,15 +179,14 @@ void BGSSaveLoadFileEntry::GetOrLoadNode(void* outRef__p) {
 // sub_1406145c0: if any of three predicates on *a1 holds, gate on sub_1406227f0 and call sub_140622780, else gate on sub_1406227f0 with *a1; then sub_140623a00(g, a1), return 1.
 char BGSSaveLoadFileEntry::SaveGame() {
     SKD_FN(1406145c0);
-    Struct_1406145c0* handle /* src: GUESS (low) */ = (Struct_1406145c0*)this;
-    if (BGSSaveLoadManager_IsSaveFileNameGenerated((const char*)handle->fileName) || BGSSaveLoadManager_IsSaveFileNameAutosave(handle->fileName) || BGSSaveLoadManager_IsSaveFileNameQuicksave(handle->fileName)) {
+    if (BGSSaveLoadManager_IsSaveFileNameGenerated((const char*)this->fileName.data) || BGSSaveLoadManager_IsSaveFileNameAutosave(this->fileName.data) || BGSSaveLoadManager_IsSaveFileNameQuicksave(this->fileName.data)) {
         if (!pSaveLoadManager->Save_Impl(2, 0, 0))
             return 0;
-        sub_140622780(pSaveLoadManager, handle->fileName, handle->unk60);
-    } else if (!pSaveLoadManager->Save_Impl(2, 0, (const char*)handle->fileName)) {
+        sub_140622780(pSaveLoadManager, this->fileName.data, this->deviceID);
+    } else if (!pSaveLoadManager->Save_Impl(2, 0, (const char*)this->fileName.data)) {
         return 0;
     }
-    pSaveLoadManager->RemoveSaveGameEntry((void**)handle);
+    pSaveLoadManager->RemoveSaveGameEntry((void**)this);
     return 1;
 }
 
@@ -255,10 +254,9 @@ long long BGSSaveLoadFileEntry::LoadGame() {
 // sub_140614690: call sub_140622780 on (global, [a1], [a1+0x60]) then tail-call sub_140623a00(global, a1)
 long long BGSSaveLoadFileEntry::DeleteGame() {
     SKD_FN(140614690);
-    Struct_1406145c0* self /* src: GUESS (medium) */ = (Struct_1406145c0*)this;
     // Release the buffer whose pointer is at +0x0 and whose size is at +0x60.
-    ((long long (*)(BGSSaveLoadManager*, void*, unsigned int))sub_140622780)(pSaveLoadManager, self->fileName, self->unk60);
-    return BGSSaveLoadManager_RemoveSaveGameEntry(pSaveLoadManager, self);
+    ((long long (*)(BGSSaveLoadManager*, void*, unsigned int))sub_140622780)(pSaveLoadManager, this->fileName.data, this->deviceID);
+    return BGSSaveLoadManager_RemoveSaveGameEntry(pSaveLoadManager, this);
 }
 
 // sub_140614900  name: BGSSaveLoadFileEntry::IsCorrupt  // src: LE_MAP (matched by reading the code, confidence: high: loads the header once and returns hasLoadFailed; the save menu shows it as corrupt; LE map)

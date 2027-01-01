@@ -326,14 +326,6 @@ extern "C" unsigned DAT_1420b3700;
 extern "C" unsigned DAT_1420b3704;
 extern "C" uint64_t DAT_1420b3718;
 extern "C" void* DAT_143203fe0;
-namespace {
-// Struct_140ccb5f0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140ccb5f0_self {
-    unsigned char _pad_0[0xC0];
-    unsigned char outputOverrides[0x8];  // C0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140ccb5f0_self) == 0xC8, "Struct_140ccb5f0_self layout");
-}
 extern "C" bool BSTScatterTable_Insert_d2040(void* self, const void* a, const void* b, void* c);  // 140cd2040
 extern "C" long DAT_143273968;
 extern "C" long DAT_14327396c;
@@ -1168,7 +1160,6 @@ void BSAudioManager::ShutdownGlobalEntries() {
 // Recursive lock wrapper: acquire lock, run sub_140cd2040 under EH scope, release if owner.
 unsigned int BSAudioManager::SetObjectOutputOverride(BSFadeNode* inA /* src: GUESS (low) */, s64 inB /* src: GUESS (low) */) {
     SKD_FN(140ccb5f0);
-    Struct_140ccb5f0_self* self /* src: GUESS (medium) */ = (Struct_140ccb5f0_self*)this;
     BSFadeNode* argA = inA;  // src: GUESS (low) copy passed by address to sub_140cd2040
     s64 argB = inB;  // src: GUESS (low) copy passed by address to sub_140cd2040
     char outFlag;  // src: GUESS (low) out-param of sub_140cd2040
@@ -1176,7 +1167,7 @@ unsigned int BSAudioManager::SetObjectOutputOverride(BSFadeNode* inA /* src: GUE
     {
         Scope g;
         ((void (*)(void* lock, unsigned int spins))BSRecursiveLock_Lock)(&g_BSAudioManager_ProcessWithRecursiveLock_lock, 0);
-        BSTScatterTable_Insert_d2040(&self->outputOverrides, &argA, &argB, &outFlag);
+        BSTScatterTable_Insert_d2040(&this->objectOutputOverrides.pad08, &argA, &argB, &outFlag);
     }
     _mm_lfence();
     threadId = ((unsigned long (*)())GetCurrentThreadId)();

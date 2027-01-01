@@ -34,7 +34,9 @@ struct EntryDB {
 
     // flat union member was: const EntryDB_vtbl* vtbl;                     // classhdr: vtable access
 
-    unsigned char postFlushNotifyQueue[0x110];          // 08  EntryBucketQueue<PostFlushNotify, 8>
+    unsigned char postFlushNotifyQueue[0xC8]; // 08
+    unsigned char taskQueue[0x40];            // D0  src: GUESS (confidence: low) (the name its methods used for it)
+    unsigned char entryTable[0x8];            // 110  src: GUESS (confidence: low) (the name its methods used for it)
     uint32_t unk118;                          // 118  std::uint32_t
     uint32_t unk11C;                          // 11C  std::uint32_t
     uint32_t unk120;                          // 120  std::uint32_t

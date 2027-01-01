@@ -800,7 +800,6 @@ char MemoryManager::GetPoolContextInfo(__int64 auiPoolIndex /* name src: FO4_PDB
 // nested calls reuse the saved value at +0x6b8; run sub_14063b4b0, store its result, notify (1), return it.
 unsigned MemoryManager::ProcessMemoryProblem(IMemoryStoreBase* second /* src: GUESS (low) */, unsigned mode /* src: GUESS (low) */, void* extra__p) {
     SKD_FN(140cdde40);
-    Struct_14063b4b0* first /* src: GUESS (low) */ = (Struct_14063b4b0*)this;
     Opaque_140cdde40_extra* extra /* src: GUESS (low) */ = (Opaque_140cdde40_extra*)extra__p;
     int notifyState[4];  // src: GUESS (medium) notify payload, [0] is the on/off flag
     notifyState[0] = 0;
@@ -809,7 +808,7 @@ unsigned MemoryManager::ProcessMemoryProblem(IMemoryStoreBase* second /* src: GU
     tlsBlock->inPMPCount = tlsBlock->inPMPCount + 1;
     // nested call: reuse the mode saved by the outermost call
     if (tlsBlock->inPMPCount != 1) mode = tlsBlock->passNumber;
-    unsigned result = MemoryManager_ProcessMemoryProblemImpl(first, second, mode, extra);  // src: GUESS (high)
+    unsigned result = MemoryManager_ProcessMemoryProblemImpl((Struct_14063b4b0*)this, second, mode, extra);  // src: GUESS (high)
     tlsBlock->inPMPCount = tlsBlock->inPMPCount - 1;
     tlsBlock->passNumber = result;
     notifyState[0] = 1;

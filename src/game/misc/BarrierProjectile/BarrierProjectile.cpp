@@ -96,15 +96,6 @@ static_assert(sizeof(Struct_1407deca0_vtbl_2) == 0x1B0, "Struct_1407deca0_vtbl_2
 }
 
 namespace {
-// Struct_1407dfc10_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407dfc10_this {
-    unsigned char _pad_0[0x30];
-    void* barrierProjectileVtbl;  // 30  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407dfc10_this) == 0x38, "Struct_1407dfc10_this layout");
-}
-
-namespace {
 // Struct_1407def90_helper: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407def90_helper {
     unsigned char _pad_0[0x18];
@@ -746,7 +737,7 @@ BarrierProjectile* BarrierProjectile::DeletingDtor(unsigned int flags /* src: GU
     // Install this class's vtable and the base-class vtables at each subobject.
     (*(void**)this) = BarrierProjectile_vftable;
     *(void**)&static_cast<BSHandleRefObject&>(*this) = BarrierProjectile_vftable_BSHandleRefObject;
-    ((Struct_1407dfc10_this*)this)->barrierProjectileVtbl = BarrierProjectile_vftable_BSTEventSink;
+    *(void**)&static_cast<BSTEventSinkT<BSAnimationGraphEvent>&>(*this) = BarrierProjectile_vftable_BSTEventSink;
     *(void**)(&static_cast<IAnimationGraphManagerHolder&>(*this)) = BarrierProjectile_vftable_IAnimationGraphManagerHolder;
     // Drain the collision list before tearing down the base.
     while ((int)this->collisionData.size != 0)

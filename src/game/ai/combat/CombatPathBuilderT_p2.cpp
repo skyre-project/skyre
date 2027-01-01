@@ -1,5 +1,6 @@
 // CombatPathBuilderT: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatPathBuilderT.h
+#include "types/CombatNavmeshSearchInstances.h"
 #include "types/CombatPathingRequest.h"
 #include "types/CombatPathingRequestGeneric.h"
 #include "types/CombatNavmeshSearch.h"
@@ -554,7 +555,7 @@ CombatPathBuilderT* CombatPathBuilderT::DeletingDtor_CombatPathBuilderOpen_Comba
 void* CombatPathBuilderT::CreateSearch_CombatPathBuilderOpen_CombatPathingGoalPolicyFlankDistant() {
     SKD_FN(140894790);
     CombatNavmeshSearch* mem = (CombatNavmeshSearch*)MemoryManager::Instance().Allocate(0x218, 0, 0);  // src: GUESS (medium)
-    CombatNavmeshSearchT* search = (CombatNavmeshSearchT*)mem;  // src: GUESS (medium)
+    CombatNavmeshSearchForFlankDistant* search = (CombatNavmeshSearchForFlankDistant*)mem;  // src: GUESS (medium)
     if (mem) {
         mem->Construct(this, (long long*)&this->request);  // src: GUESS (low)
         ((Struct_140894790_search*)search)->targetX = 0;
@@ -567,11 +568,11 @@ void* CombatPathBuilderT::CreateSearch_CombatPathBuilderOpen_CombatPathingGoalPo
         if (!((CombatPathingRequest*)search->request)->SetupSearch((CombatNavmeshSearch*)search))
             search->state = 2;
         *(int*)&((Struct_140894790_search*)search)->targetX = ((Struct_140894790_unk168*)search->request)->targetX;
-        *(int*)&search->targetY = ((Struct_140894790_unk168*)search->request)->targetY;
+        *(int*)&search->goalPolicy.startLocation.y = ((Struct_140894790_unk168*)search->request)->targetY;
         *(int*)&((Struct_140894790_search*)search)->targetZ = ((Struct_140894790_unk168*)search->request)->targetZ;
-        *(int*)&search->unk1F4 = ((Struct_140894790_unk168*)search->request)->unk58;
+        *(int*)&search->goalPolicy.goalLocation.x = ((Struct_140894790_unk168*)search->request)->unk58;
         *(int*)&((Struct_140894790_search*)search)->unk1F8 = ((Struct_140894790_unk168*)search->request)->unk5C;
-        *(int*)&search->unk1FC = ((Struct_140894790_unk168*)search->request)->unk60;
+        *(int*)&search->goalPolicy.goalLocation.z = ((Struct_140894790_unk168*)search->request)->unk60;
         *(unsigned char*)(((Struct_140894790_unk160*)search->builder)->pathParameters + 0xa9) = 1;
         CombatPathingSearchPolicyStandard_InitFromActor((CombatNavmeshSearchState*)&((Struct_140894790_search*)search)->searchPolicy, search);  // src: GUESS (low)
         return search;  // src: GUESS (low)

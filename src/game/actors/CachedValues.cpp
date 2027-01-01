@@ -77,15 +77,6 @@ extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer*, const void*
 extern "C" long long SaveMappedEntryArray(BGSSaveGameBuffer* buf, const char* src, const void* fn);  // 140738f60
 extern "C" __int64 sub_140443200(int a1);
 extern "C" void FindEntryIndexById();  // 140443290
-namespace {
-// Struct_140738a90_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140738a90_obj {
-    unsigned char _pad_0[0xC];
-    unsigned char cachedForwardLength[0x18];          // 0C  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of CachedValues)
-    unsigned char cachedFastWalkSpeed[0x4];           // 24  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of CachedValues)
-};
-static_assert(sizeof(Struct_140738a90_obj) == 0x28, "Struct_140738a90_obj layout");
-}
 extern "C" long long LoadCachedActorValues(BGSLoadGameBuffer* s, char* dst, unsigned int (*fn)(char*));  // 140738e80
 
 // sub_140738640  name: CachedValues::CachedValues  // src: FO4_PDB (CachedValues::CachedValues, grow rv6 G1)
@@ -207,19 +198,18 @@ long long CachedValues::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) *
 // sub_140738a90: serialises 12 dword fields of a1 via sub_140637e70, then two sub_140738e80 calls (tail).
 long long CachedValues::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */) {
     SKD_FN(140738a90);
-    Struct_140399070* obj /* src: GUESS (low) */ = (Struct_140399070*)this;
-    stream->LoadDataEndian(&obj->unk2C[0], 4u);
-    stream->LoadDataEndian(&obj->unk28, 4u);
-    stream->LoadDataEndian(obj, 4u);
-    stream->LoadDataEndian(&obj->unk04, 4u);
-    stream->LoadDataEndian(&obj->unk08, 4u);
-    stream->LoadDataEndian(((Struct_140738a90_obj*)obj)->cachedForwardLength, 4u);
-    stream->LoadDataEndian(&obj->unk10, 4u);
-    stream->LoadDataEndian(&obj->unk14[0], 4u);
-    stream->LoadDataEndian(&obj->unk18, 4u);
-    stream->LoadDataEndian(&obj->unk1C[0], 4u);
-    stream->LoadDataEndian(&obj->unk20, 4u);
-    stream->LoadDataEndian(((Struct_140738a90_obj*)obj)->cachedFastWalkSpeed, 4u);
-    LoadCachedActorValues(stream, (char*)&obj->unk30, (unsigned int (*)(char*))sub_1404431d0);
-    return LoadCachedActorValues(stream, (char*)&obj->unk48[0], (unsigned int (*)(char*))sub_140443260);
+    stream->LoadDataEndian(&this->flags, 4u);
+    stream->LoadDataEndian(&this->booleanValues, 4u);
+    stream->LoadDataEndian(this, 4u);
+    stream->LoadDataEndian(&this->cachedWidth, 4u);
+    stream->LoadDataEndian(&this->cachedLength, 4u);
+    stream->LoadDataEndian(&this->cachedForwardLength, 4u);
+    stream->LoadDataEndian(&this->cachedDPS, 4u);
+    stream->LoadDataEndian(&this->cachedEyeLevel, 4u);
+    stream->LoadDataEndian(&this->cachedWalkSpeed, 4u);
+    stream->LoadDataEndian(&this->cachedRunSpeed, 4u);
+    stream->LoadDataEndian(&this->cachedJogSpeed, 4u);
+    stream->LoadDataEndian(&this->cachedFastWalkSpeed, 4u);
+    LoadCachedActorValues(stream, (char*)&this->actorValueCache, (unsigned int (*)(char*))sub_1404431d0);
+    return LoadCachedActorValues(stream, (char*)&this->maxActorValueCache, (unsigned int (*)(char*))sub_140443260);
 }

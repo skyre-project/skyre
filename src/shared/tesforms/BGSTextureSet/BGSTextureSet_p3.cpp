@@ -27,14 +27,6 @@ struct Struct_14032d680_textureName_el {
 }
 
 namespace {
-// Struct_14032d700_unk20: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14032d700_unk20 {
-    unsigned char _pad_0[0x30];
-    void* shaderTextureSet;  // 30  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_14032dad0_this_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14032dad0_this_el {
     unsigned char unk00[0xC];  // 00
@@ -159,7 +151,7 @@ void BGSTextureSet::SetBGSTextureFilename(int slotIndex /* src: GUESS (high) */,
 // sub_14032d700: address of the member at self+0x30, or null when self is null.
 BSTextureSet* BGSTextureSet::GetAsShaderTextureSet() {
     SKD_FN(14032d700);
-    return (BSTextureSet*)(this ? (char*)&(((Struct_14032d700_unk20*)this)->shaderTextureSet) : 0);  // member at 0x30 is the BSTextureSet vftable slot
+    return (BSTextureSet*)(this ? (char*)&static_cast<BSTextureSet&>(*this) : 0);  // member at 0x30 is the BSTextureSet vftable slot
 }
 
 // sub_14032d720  name: BGSTextureSet::CreateShaderTextureSet  // src: FO4_PDB (order: between 14032d700 and 14032d880; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 327, here 335)

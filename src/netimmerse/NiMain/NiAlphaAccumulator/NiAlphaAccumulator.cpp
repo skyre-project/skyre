@@ -117,14 +117,13 @@ NiAlphaAccumulator* NiAlphaAccumulator::DeletingDtor(unsigned int flags /* src: 
 // sub_140f0f210  name: NiAlphaAccumulator::CopyMembers  // src: FO4_PDB (NiAlphaAccumulator::CopyMembers, exact hash of the masked bytes, unique on both sides)
 __int64 NiAlphaAccumulator::CopyMembers(void* pkDest__p, void* kCloning__p) {
     SKD_FN(140f0f210);
-    Struct_140f0f210_dst* src /* src: GUESS (low) */ = (Struct_140f0f210_dst*)this;
     Struct_140f0f210_dst* pkDest /* name src: FO4_PDB */ = (Struct_140f0f210_dst*)pkDest__p;
     Opaque_140f0f210_a3* kCloning /* name src: FO4_PDB */ = (Opaque_140f0f210_a3*)kCloning__p;
     (void)kCloning;
     // Base-class copy first; the two trailing bytes below are copied by this function.
-    NiBackToFrontAccumulator_CopyMembers(src, pkDest, kCloning);
-    pkDest->observeNoSortHint = src->observeNoSortHint;
-    unsigned char byte51 = src->sortByClosestPoint;  // src: GUESS (low)
+    NiBackToFrontAccumulator_CopyMembers(this, pkDest, kCloning);
+    pkDest->observeNoSortHint = this->observeNoSortHint;
+    unsigned char byte51 = this->sortByClosestPoint;  // src: GUESS (low)
     pkDest->sortByClosestPoint = byte51;
     return byte51;
 }

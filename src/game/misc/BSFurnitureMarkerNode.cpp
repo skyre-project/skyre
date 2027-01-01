@@ -83,17 +83,6 @@ struct Struct_140ff0ec0_arr {
 };
 static_assert(sizeof(Struct_140ff0ec0_arr) == 0x14, "Struct_140ff0ec0_arr layout");
 }
-namespace {
-// Struct_140ff0ec0_src: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140ff0ec0_src {
-    unsigned char _pad_0[0x18];
-    void* markers;  // 18  src: GUESS (medium)
-    unsigned char _pad_20[0x8];
-    unsigned int count;  // 28  src: GUESS (low)
-    unsigned char _pad_2C[0x4];
-};
-static_assert(sizeof(Struct_140ff0ec0_src) == 0x30, "Struct_140ff0ec0_src layout");
-}
 struct IAllocatorFunctor {
     void* vtbl;
 };
@@ -284,9 +273,8 @@ BSFurnitureMarkerNode* BSFurnitureMarkerNode::DeletingDtor(unsigned flags /* src
 // sub_140ff0ec0: copies base and appends 20-byte elements into BSTArray at a2 + 0x18
 void BSFurnitureMarkerNode::CopyMembers(NiExtraData* self /* src: GUESS (medium) */, NiCloningProcess* cloningProcess /* src: GUESS (low) */) {
     SKD_FN(140ff0ec0);
-    Struct_140ff0ec0_src* src /* src: GUESS (medium) */ = (Struct_140ff0ec0_src*)this;
-    NiExtraData_CopyMembers((NiExtraData*)src, self, cloningProcess);
-    uint32_t count = src->count;  // src: GUESS (medium)
+    NiExtraData_CopyMembers((NiExtraData*)this, self, cloningProcess);
+    uint32_t count = this->markersSize;  // src: GUESS (medium)
     Struct_140ff0ec0_arr* arr = (Struct_140ff0ec0_arr*)((Struct_140ff0ec0_self*)self)->markers;  // src: GUESS (high)
     uint32_t curCap = arr->capacity;  // src: GUESS (medium)
     uint32_t reqCap = arr->count + count;  // src: GUESS (medium)
@@ -298,7 +286,7 @@ void BSFurnitureMarkerNode::CopyMembers(NiExtraData* self /* src: GUESS (medium)
         size_t offset = 0;  // src: GUESS (medium)
         u64 rem = count;  // src: GUESS (medium)
         do {
-            char* srcBase = (char*)src->markers;  // src: GUESS (medium)
+            char* srcBase = (char*)this->markers.unk00;  // src: GUESS (medium)
             uint32_t idx;  // src: GUESS (medium)
             {
                 HeapAllocFunctor func(((char*)arr));

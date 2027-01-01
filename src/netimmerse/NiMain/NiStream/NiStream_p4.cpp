@@ -342,12 +342,11 @@ unsigned int NiStream::ExecuteAndSignalCompletion() {
 // sub_140ee4420: zero field at +0x298, strcpy_s into buffer at +0x108 (size 0x104), then tail-call sub_140ee8320(this).
 long long NiStream::SetFileName(const char* src /* src: GUESS (high) */) {
     SKD_FN(140ee4420);
-    Struct_140ee4420* self /* src: GUESS (high) */ = (Struct_140ee4420*)this;
     // Clear the 64-bit field at +0x298 before the string copy.
-    self->unk298 = 0;
+    this->iStr = 0;
     // Copy into the 0x104-byte name buffer at +0x108.
-    strcpy_s((char*)&self->unk108, 0x104, src);
-    return NiStream_InitBackgroundLoadThread(self);
+    strcpy_s((char*)this->inputFilePath, 0x104, src);
+    return NiStream_InitBackgroundLoadThread(this);
 }
 
 // sub_140ee4480  name: NiStream::UpdateLoadStateAndGetProgress  // src: GUESS (confidence: low) (releases a semaphore and held object in states 1/4, then writes progress ratios to out-param)

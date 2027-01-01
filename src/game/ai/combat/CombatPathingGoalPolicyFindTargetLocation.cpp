@@ -298,8 +298,7 @@ bool CombatPathingGoalPolicyFindTargetLocation::GetGoalLocation(void* out__p) {
 // sub_14085d210  name: CombatPathingGoalPolicyFindTargetLocation::LoadGame  // src: FO4_PDB (?LoadGame@CombatPathingGoalPolicyFindTargetLocation@@QEAAXPEAVBGSLoadGameBuffer@@@Z, matched within its source file (tools: small pool), confidence: medium: score 11.1, gap 5.9)
 long long CombatPathingGoalPolicyFindTargetLocation::LoadGame(BGSLoadGameBuffer* stream) {
     SKD_FN(14085d210);
-    Struct_14085d210* self = (Struct_14085d210*)this;
-    Struct_14085d210* base = self;  // src: GUESS (low)
+    Struct_14085d210* base = (Struct_14085d210*)this;  // src: GUESS (low)
     long long incomingObj = (long long)ReadTaggedObject_55090(stream);  // src: GUESS (medium)
     volatile Struct_14085d210_oldObj* oldObj = (Struct_14085d210_oldObj*)base->unk20;  // src: GUESS (medium)
     if (&oldObj->unk00 != (volatile long*)incomingObj) {
@@ -329,11 +328,10 @@ int CombatPathingGoalPolicyFindTargetLocation::GetClassType() {
 // sub_14085d150: delegates comparison to sub_140858f30 if +0x20 is set, else compares 10-byte key at +0.
 bool CombatPathingGoalPolicyFindTargetLocation::IsGoal(unsigned short* goalKey /* src: GUESS (medium) */) {
     SKD_FN(14085d150);
-    Struct_140896bd0* object /* src: GUESS (low) */ = (Struct_140896bd0*)this;
-    CombatTargetLocationSearch* p = (CombatTargetLocationSearch*)object->unk20;
+    CombatTargetLocationSearch* p = (CombatTargetLocationSearch*)this->targetLocationSearch;
     if (p)
-        return CombatTargetLocationSearch_FindGoal(p, goalKey, object->unk28);
-    if (*(uint64_t*)goalKey == object->unk00 && goalKey[4] == object->unk08)
+        return CombatTargetLocationSearch_FindGoal(p, goalKey, (void*)this->unk28);
+    if (*(uint64_t*)goalKey == (uint64_t)this->goal.navMesh && goalKey[4] == this->goal.triangle)
         return true;
     return false;
 }

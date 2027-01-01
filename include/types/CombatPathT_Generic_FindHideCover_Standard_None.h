@@ -35,6 +35,7 @@ struct CombatPathT_Generic_FindHideCover_Standard_None_vtbl {
 static_assert(sizeof(CombatPathT_Generic_FindHideCover_Standard_None_vtbl) == 0x68, "CombatPathT_Generic_FindHideCover_Standard_None vtable");
 
 struct CombatPathT_Generic_FindHideCover_Standard_None : public CombatPathT {
+    unsigned char searchPolicy[0x18];         // 48  src: GUESS (confidence: low) (the name its methods used for it)
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~CombatPathT_Generic_FindHideCover_Standard_None(); // slot 000
 
@@ -50,7 +51,7 @@ struct CombatPathT_Generic_FindHideCover_Standard_None : public CombatPathT {
     SKD_METHOD unsigned long long* Destruct_1408a5080(char deleteSelf /* src: GUESS (high) */); // sub_1408a5080
 };
 
-static_assert(sizeof(CombatPathT_Generic_FindHideCover_Standard_None) == 0x48, "CombatPathT_Generic_FindHideCover_Standard_None layout");
+static_assert(sizeof(CombatPathT_Generic_FindHideCover_Standard_None) == 0x60, "CombatPathT_Generic_FindHideCover_Standard_None layout");  // size: what the code frees
 static_assert(offsetof(CombatPathT_Generic_FindHideCover_Standard_None, _refCount) == 0x08, "CombatPathT_Generic_FindHideCover_Standard_None layout");
 static_assert(offsetof(CombatPathT_Generic_FindHideCover_Standard_None, unk0C) == 0x0C, "CombatPathT_Generic_FindHideCover_Standard_None layout");
 static_assert(offsetof(CombatPathT_Generic_FindHideCover_Standard_None, actor) == 0x10, "CombatPathT_Generic_FindHideCover_Standard_None layout");

@@ -458,7 +458,7 @@ bool BSScript__StackFrame::InitFrame(Struct_14149ca70* apFunc /* name src: FO4_P
             operator_delete_sized((void*)oldCounter, 0x38);  // retail frees (p, size); this was sub_1415a743c() with no arguments
         }
     }
-    BSScript_Variable_Assign((unsigned long long*)(void**)&self->self.unk00, akSelf);
+    BSScript_Variable_Assign((unsigned long long*)(void**)&self->self.typeTag, akSelf);
 
     Struct_14149d500* owner = (Struct_14149d500*)self->parent;  // src: GUESS (medium)
     unsigned int idx = 0;  // src: GUESS (medium)
@@ -1315,7 +1315,7 @@ void BSScript__StackFrame::Clear() {
             operator_delete_sized(name, 0x38);
         }
     }
-    BSScript_Variable_Assign((void**)&rec->self.unk00, BSScript_GetNoneVariable());
+    BSScript_Variable_Assign((void**)&rec->self.typeTag, BSScript_GetNoneVariable());
     unsigned cached = findBlock_1414a1bf0((char*)rec->parent, (unsigned long long)rec);  // src: GUESS (medium) (block index hint)
     unsigned i = 0;  // src: GUESS (high) (slot loop index)
     if (rec->size) {

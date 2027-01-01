@@ -81,7 +81,8 @@ struct EnhanceWeaponEffect : public DualValueModifierEffect, public BSTEventSink
 
     // flat union member was: const EnhanceWeaponEffect_vtbl* vtbl;         // classhdr: vtable access
 
-    unsigned char secondaryActorValue[0x8];           // A8  ActorValue
+    int32_t secondaryActorValue;              // A8  ActorValue
+    unsigned char _pad_AC[0x4];
 
     // ---- class methods (classhdr.py) ----
     virtual SKD_METHOD BSEventNotifyControl ProcessEvent(const ActorInventoryEvent* eventCode_ /* src: GUESS (medium) */, BSTEventSourceT<ActorInventoryEvent>* a_eventSource) override; // base BSTEventSink<ActorInventoryEvent> at A0, slot 001  sub_14064d2e0

@@ -12,6 +12,8 @@
 
 struct Actor;  // classhdr: method type
 struct NiTPrimitiveArray {
+    void* elements;                           // 08  src: GUESS (confidence: low) (the name its methods used for it)
+    unsigned char _pad_10[0x8];
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~NiTPrimitiveArray();                // slot 000 (no vtable struct)
 
@@ -40,4 +42,4 @@ struct NiTPrimitiveArray {
     SKD_METHOD NiTPrimitiveArray* DeletingDtor_void__cdeclNiStream(int flags); // sub_140ee93c0
 };
 
-static_assert(sizeof(NiTPrimitiveArray) == 0x8, "NiTPrimitiveArray layout");
+static_assert(sizeof(NiTPrimitiveArray) == 0x18, "NiTPrimitiveArray layout");  // size: what the code frees

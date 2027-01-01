@@ -218,7 +218,7 @@ void hkThreadMemory::getMemoryStatistics_1410e1280(long long* stats) {
         sz += 2;
         fl += 0x20;
     }
-    int last = this->row_to_size_lut[16] * ((Struct_1410e1280_this*)this)->lastRowCount;
+    int last = this->row_to_size_lut[16] * this->free_list[16].numElem;
     stats[4] = -1;
     stats[5] = -1;
     stats[3] = b + a + last;

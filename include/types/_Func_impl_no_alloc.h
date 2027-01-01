@@ -16,7 +16,7 @@ struct _Func_impl_no_alloc {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~_Func_impl_no_alloc();              // slot 000 (no vtable struct)
 
-    void* unk08;                              // 08
+    unsigned char storage[0x8];               // 08  src: GUESS (confidence: low) (the name its methods used for it)
     clib::BSTArray<void> unk10;               // 10  BSTArray<void>
     unsigned char _pad_28[0x8];
     int32_t unk30;                            // 30  std::int32_t
@@ -34,7 +34,7 @@ struct _Func_impl_no_alloc {
 };
 
 static_assert(sizeof(_Func_impl_no_alloc) == 0x78, "_Func_impl_no_alloc layout");
-static_assert(offsetof(_Func_impl_no_alloc, unk08) == 0x08, "_Func_impl_no_alloc layout");
+static_assert(offsetof(_Func_impl_no_alloc, storage) == 0x08, "_Func_impl_no_alloc layout");
 static_assert(offsetof(_Func_impl_no_alloc, unk10) == 0x10, "_Func_impl_no_alloc layout");
 static_assert(offsetof(_Func_impl_no_alloc, unk30) == 0x30, "_Func_impl_no_alloc layout");
 static_assert(offsetof(_Func_impl_no_alloc, unk38) == 0x38, "_Func_impl_no_alloc layout");

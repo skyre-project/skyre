@@ -420,8 +420,7 @@ bool MovementCorrection::ComputeCorrectionFixedDelta(MovementTweenerArbiter* nod
 // Copy-construct a 0x84-byte record from a2 into a1 (zero-fill fallback with errno/invalid_parameter on null).
 void* MovementCorrection::Construct_1412188a0(unsigned int* in /* src: GUESS (medium) */) {
     SKD_FN(1412188a0);
-    Struct_1412188a0_dst* out /* src: GUESS (medium) */ = (Struct_1412188a0_dst*)this;
-    Struct_1412188a0_dst* self = out;  // src: GUESS (medium)
+    Struct_1412188a0_dst* self = (Struct_1412188a0_dst*)this;  // src: GUESS (medium)
     self->correctionType = in[0];
     Struct_1412188a0_dst_2* dst = (Struct_1412188a0_dst_2*)self;  // src: GUESS (medium)
     *(unsigned long long*)dst->unk04 = 0;
@@ -458,13 +457,13 @@ void* MovementCorrection::Construct_1412188a0(unsigned int* in /* src: GUESS (me
             d[5] = _mm_loadu_si128(s + 5);
             d[6] = _mm_loadu_si128(s + 6);
             *(double*)&dst->unk70 = src->unk70;
-            return out;  // src: GUESS (low)
+            return this;  // src: GUESS (low)
         }
         crt_memset(dst, 0, 0x78u);
     }
     *_errno() = 0x16;
     _invalid_parameter_noinfo();
-    return out;  // src: GUESS (low)
+    return this;  // src: GUESS (low)
 }
 
 // sub_141218e70  name: MovementCorrection::SetTargetLocation  // src: FO4_PDB (?SetTargetLocation@MovementCorrection@@QEAA_NAEBVNiPoint3@@@Z, best candidate within its source file (tools: small pool), confidence: low: score 7.6, 7.6 above the next one)

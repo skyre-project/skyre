@@ -54,19 +54,6 @@ struct Opaque_140d9d530_initArg2;
 struct Opaque_140d9d530_initArg3;
 // Opaque_140d9d530_owned: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140d9d530_owned;
-namespace {
-// Struct_140d9d530_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-// field names: those of GFxTextClipboard at the same offsets
-struct Struct_140d9d530_self {
-    Struct_140d9d530_unk00* vtbl;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x10];
-    void* PlainText;                        // 18
-    void* PlainText_Length;                        // 20
-    unsigned char _pad_28[0x10];
-    void* pStyledText;  // 38
-};
-static_assert(sizeof(Struct_140d9d530_self) == 0x40, "Struct_140d9d530_self layout");
-}
 extern "C" void GFxWStringBuffer_SetString_2e800(void* self, void* srcChars, void* length);
 
 // sub_140d9d270  name: GFxTextClipboard::SetStyledText  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.830, 2 matched callees agree; declared void GFxTextClipboard::SetStyledText(GFxStyledText *))
@@ -119,17 +106,16 @@ long long GFxTextClipboard::SetText(Struct_140cfea00* src /* src: GUESS (medium)
 // sub_140d9d530: release +0x38 if set, init sub-object at +0x18, tail-dispatch vtbl[1] with name/+0x20.
 long long GFxTextClipboard::SetText_140d9d530(void* initArg2__p, void* initArg3__p) {
     SKD_FN(140d9d530);
-    Struct_140d9d530_self* self = (Struct_140d9d530_self*)this;
     Opaque_140d9d530_initArg2* initArg2 /* src: GUESS (low) */ = (Opaque_140d9d530_initArg2*)initArg2__p;
     Opaque_140d9d530_initArg3* initArg3 /* src: GUESS (low) */ = (Opaque_140d9d530_initArg3*)initArg3__p;
-    Opaque_140d9d530_owned* owned = (Opaque_140d9d530_owned*)self->pStyledText;  // src: GUESS (medium)
+    Opaque_140d9d530_owned* owned = (Opaque_140d9d530_owned*)this->pStyledText;  // src: GUESS (medium)
     if (owned) {
         ((void (*)(void* p))GRefCountNTSImpl_Release)(owned);
-        self->pStyledText = 0;
+        this->pStyledText = 0;
     }
-    GFxWStringBuffer_SetString_2e800(&self->PlainText, initArg2, initArg3);
+    GFxWStringBuffer_SetString_2e800(&this->PlainText, initArg2, initArg3);
     void* name = "";  // src: GUESS (medium) empty-string fallback
-    if (self->PlainText)
-        name = self->PlainText;
-    return (*(long long (**)(void*, void*, void*))(self->vtbl)->unk08)(self, name, self->PlainText_Length);
+    if (this->PlainText)
+        name = this->PlainText;
+    return (*(long long (**)(void*, void*, void*))(*(Struct_140d9d530_unk00**)this)->unk08)(this, name, (void*)this->PlainText_Length);
 }

@@ -155,14 +155,6 @@ struct Struct_1405212f0_shader {
 static_assert(sizeof(Struct_1405212f0_shader) == 0xBC, "Struct_1405212f0_shader layout");
 }
 namespace {
-// Struct_1405212f0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1405212f0_self {
-    unsigned char _pad_0[0x1008];
-    unsigned char flowMapQueue[0x8];  // 1008  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405212f0_self) == 0x1010, "Struct_1405212f0_self layout");
-}
-namespace {
 // Struct_1405212f0_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405212f0_slot {
     long long texture;                    // 00  src: GUESS (medium)
@@ -670,7 +662,7 @@ void BGSAutoWater::LoadCellFlowMap(TESObjectCELL* cellRef /* src: GUESS (low) */
     slot->destX = remX << 6;
     slot->destY = ((gridSize - ((Struct_1405212f0_shader*)shader)->flowOffsetY) << 6) - 0x40;
 
-    BSLockFreeQueue_Enqueue_22720(((Struct_1405212f0_self*)this)->flowMapQueue, slot);
+    BSLockFreeQueue_Enqueue_22720(&this->flowMapQueue, slot);
 
     unsigned int flags = ((Struct_1405212f0_shader*)shader)->flags | 0x8000u;  // src: GUESS (low)
     ((Struct_1405212f0_shader*)shader)->flags = flags;

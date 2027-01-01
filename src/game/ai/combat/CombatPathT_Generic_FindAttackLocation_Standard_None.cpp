@@ -30,15 +30,6 @@ static_assert(sizeof(Struct_140890610_holder) == 0x10, "Struct_140890610_holder 
 }
 
 namespace {
-// Struct_140890610_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140890610_this {
-    unsigned char _pad_0[0x88];
-    unsigned char searchPolicy[0x8];  // 88  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140890610_this) == 0x90, "Struct_140890610_this layout");
-}
-
-namespace {
 // Struct_140890ac0_subPtr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140890ac0_subPtr {
     unsigned char _pad_0[0x8];
@@ -189,7 +180,7 @@ long long CombatPathT_Generic_FindAttackLocation_Standard_None::SaveGame_1408906
     CombatObject_Save(saveBuf, *(VObj**)&this->unk40);
     saveBuf->SaveDataEndian(&this->unk48, 12);
     saveBuf->SaveDataEndian(&this->unk54, 4);
-    return CombatPathingSearchPolicyStandard_SaveGame((char*)((Struct_140890610_this*)this)->searchPolicy, saveBuf);
+    return CombatPathingSearchPolicyStandard_SaveGame((char*)this->searchPolicy, saveBuf);
 }
 // sub_1408906f0  name: CombatPathT<CombatPathRequestGeneric<CombatPathingGoalPolicyFindAttackLocation,CombatPathingSearchPolicyStandard>,CombatPathDestinationNone>::LoadGame  // src: LE_MAP (?LoadGame@?$CombatPathT@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyFindAttackLocation@@VCombatPathingSearchPolicyStandard@@@@VCombatPathDestinationNone@@@@UAEXPAVBGSLoadGameBuffer@@@Z, matched by vtable slot 0x4 of ?$CombatPathT@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyFindAttackLocation@@VCombatPathingSearchPolicyStandard@@@@VCombatPathDestinationNone@@)
 // sub_1408906f0: swap ref-counted handle at a1+0x38 from query result, then init subobjects and finalize if state==6
@@ -217,7 +208,7 @@ long long CombatPathT_Generic_FindAttackLocation_Standard_None::LoadGame_1408906
             ((PolymorphicObject*)queryResult)->DeletingDtor(1);
     }
     sub_14088f140(&this->unk40, ref);
-    long long status = ((long long (*)(void* a, BGSLoadGameBuffer* b))CombatPathingSearchPolicyStandard_LoadGame)(((Struct_140890610_this*)this)->searchPolicy, ref);  // src: GUESS (low)
+    long long status = ((long long (*)(void* a, BGSLoadGameBuffer* b))CombatPathingSearchPolicyStandard_LoadGame)(&this->searchPolicy, ref);  // src: GUESS (low)
     if ((int)this->state == 6)
         CombatPath_Queue((CombatPath*)this);
     return status;  // src: GUESS (low)
@@ -299,7 +290,7 @@ void* CombatPathT_Generic_FindAttackLocation_Standard_None::UpdatePathingRequest
         request->searchCenterZ = this->searchCenterZ;
         request->unk12C = this->unk54;
         CopyScatterTable(&request->visitedCells, &this->visitedCells);  // src: GUESS (low)
-        _mm_storeu_si128((__m128i*)&request->searchPolicy, _mm_loadu_si128((__m128i*)((Struct_140890610_this*)this)->searchPolicy));
+        _mm_storeu_si128((__m128i*)&request->searchPolicy, _mm_loadu_si128((const __m128i*)this->searchPolicy));
     } else {
         request = 0;
     }

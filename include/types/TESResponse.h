@@ -21,12 +21,14 @@ struct TESResponse {
     SKD_METHOD char TestAudioFullPath(char* dst /* src: GUESS (high) */, const char* dirPath /* src: GUESS (medium) */, const char* subDir /* src: GUESS (medium) */, const char* Source /* src: GUESS (medium) */, const char* fileName /* src: GUESS (low) */, const char* suffix /* src: GUESS (low) */); // sub_1403ed3d0
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    unsigned char _pad_0[0x8];
+    uint32_t animFaceArchType;                // 00  src: GUESS (confidence: low) (the name its methods used for it)
+    uint32_t percent;                         // 04  src: GUESS (confidence: low) (the name its methods used for it)
     int64_t topic;                           // 08  // src: GUESS (confidence: high) (form ID resolved to a topic, with a topic warning on failure)
     uint8_t responseID;                      // 10  // src: FO4_PDB (confidence: high) TESResponse::Data.ucResponseID (number put into the voice file name in GetAudioFilename)
     unsigned char _pad_11[0x7];
     int64_t sound;                           // 18  // src: GUESS (confidence: high) (form ID resolved to a sound descriptor)
-    unsigned char _pad_20[0x10];
+    uint8_t useEmotion;                       // 20  src: GUESS (confidence: low) (the name its methods used for it)
+    unsigned char _pad_21[0xF];
     int64_t speakerIdle;                     // 30  // src: GUESS (confidence: high) (form ID resolved to the speaker idle form)
     int64_t listenerIdle;                    // 38  // src: GUESS (confidence: high) (form ID resolved to the listener idle form)
 };

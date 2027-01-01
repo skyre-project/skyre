@@ -176,7 +176,7 @@ MovementHandlerAgentDirectControl* MovementHandlerAgentDirectControl::Construct_
     *(unsigned long long*)&this->stateMovementDirectionEulerTimeLeft = 0;  // 8-byte store spans stateMovementDirectionEulerTimeLeft and padding
     this->stateMovementRotationSpeedMultTimeLeft = 0;
     this->registerInterface = nullptr;  // 8-byte store, keeps the original width
-    BSReadWriteLock_ctor((unsigned int*)&this->lock[0]);  // sub-object at +0x50
+    BSReadWriteLock_ctor((unsigned int*)&this->lock);  // sub-object at +0x50
     this->targetMovementDirectionEuler.x = NiPoint3_ZERO;
     this->targetMovementDirectionEuler.y = g_HighProcessData_ctor_float;
     this->targetMovementDirectionEuler.z = g_HighProcessData_ctor_float_2;
@@ -217,7 +217,7 @@ void MovementHandlerAgentDirectControl::UpdateSmallDelta(Struct_1407a2bc0* io /*
     SKD_FN(1407a2bc0);
     const WholeObject<MovementHandlerAgentDirectControl, 0x18> self(this);  // called through the IMovementHandlerAgent part at 18
     // BSReadWriteLock::LockForRead on self+0x38, released by Unlock at scope exit
-    BSReadWriteLock_LockForRead((unsigned int*)self->lock);
+    BSReadWriteLock_LockForRead((unsigned int*)&self->lock);
     Unlock g{&self->lock};
     float dir[3];  // src: GUESS (medium)
     // splitlocal_fix: retail stack record rsp+0x38..0x64 {outRecord +0x0, v17 +0x28} as ONE object (were separate locals)
@@ -391,7 +391,7 @@ void MovementHandlerAgentDirectControl::RampToRotationSpeed(const uint32_t* mult
 // Calls lock-acquire on obj+0x50, reads float at obj+0x2c, calls lock-release, returns the float.
 float MovementHandlerAgentDirectControl::GetMovementSpeed() {
     SKD_FN(1407a2e10);
-    void* lock = &this->lock[0];  // src: GUESS (medium) lock sits in the 0x50 padding
+    void* lock = &this->lock;  // src: GUESS (medium) lock sits in the 0x50 padding
     ((void (*)(void* lock))BSReadWriteLock_LockForRead)(lock);
     float value = this->stateMovementSpeedMult;  // src: GUESS (medium) stateMovementSpeedMult is uint32 in header; read as float here
     if (lock)

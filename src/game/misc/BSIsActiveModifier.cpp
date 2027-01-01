@@ -25,23 +25,6 @@ struct Obj;
 extern "C" void hkStringPtr_dtor(void*);  // 140aa77d0
 extern "C" void hkbNode_dtor_d1a70(hkbNode* self);  // 140ad1a70
 extern "C" void crt_global_delete(void* block, int size);  // 141177a80
-namespace {
-// Struct_140bb8550_self: the fields this code uses; src: SHAPE (10 accesses, class not known)
-struct Struct_140bb8550_self {
-    unsigned char _pad_0[0x50];
-    unsigned char unk50;                // 50
-    unsigned char unk51;                // 51
-    unsigned char unk52;                // 52
-    unsigned char unk53;                // 53
-    unsigned char unk54;                // 54
-    unsigned char unk55;                // 55
-    unsigned char unk56;                // 56
-    unsigned char unk57;                // 57
-    unsigned char unk58;                // 58
-    unsigned char unk59;                // 59
-};
-static_assert(sizeof(Struct_140bb8550_self) == 0x5A, "Struct_140bb8550_self layout");
-}
 
 // sub_140bb84f0  name: BSIsActiveModifier::BSIsActiveModifier  // src: LE_MAP (??0BSIsActiveModifier@@QAE@VhkFinishLoadedObjectFlag@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 BSIsActiveModifier* BSIsActiveModifier::UnattributedObject() {
@@ -99,11 +82,11 @@ BSIsActiveModifier* BSIsActiveModifier::DeletingDtor(unsigned int flagBits /* sr
 bool BSIsActiveModifier::Activate_140bb8550() {
     SKD_FN(140bb8550);
     // Each flag byte is the inverse of its paired byte at +1.
-    ((Struct_140bb8550_self*)this)->unk50 = ((Struct_140bb8550_self*)this)->unk51 == 0;
-    ((Struct_140bb8550_self*)this)->unk52 = ((Struct_140bb8550_self*)this)->unk53 == 0;
-    ((Struct_140bb8550_self*)this)->unk54 = ((Struct_140bb8550_self*)this)->unk55 == 0;
-    ((Struct_140bb8550_self*)this)->unk56 = ((Struct_140bb8550_self*)this)->unk57 == 0;
-    bool inverted = ((Struct_140bb8550_self*)this)->unk59 == 0;  // src: GUESS (low)
-    ((Struct_140bb8550_self*)this)->unk58 = inverted;
+    this->unk50 = this->unk51 == 0;
+    this->unk52 = this->unk53 == 0;
+    this->unk54 = this->unk55 == 0;
+    this->unk56 = this->unk57 == 0;
+    bool inverted = this->unk59 == 0;  // src: GUESS (low)
+    this->unk58 = inverted;
     return inverted;  // src: GUESS (low)
 }

@@ -85,10 +85,10 @@ BSLightingShaderMaterialEye* BSLightingShaderMaterialEye::Construct() {
     ((Struct_1415250e0_this*)this)->rightEyeZ = 0;
     this->eyeCenter[0].x = NiPoint3_ZERO;
     this->eyeCenter[0].y = g_HighProcessData_ctor_float;
-    ((Struct_1415250e0_this*)this)->leftEyeZ = g_HighProcessData_ctor_float_2;
+    this->eyeCenter[0].z = g_HighProcessData_ctor_float_2;
     this->eyeCenter[1].x = NiPoint3_ZERO;
-    ((Struct_1415250e0_this*)this)->rightEyeY = g_HighProcessData_ctor_float;
-    *(float*)&((Struct_1415250e0_this*)this)->rightEyeZ = g_HighProcessData_ctor_float_2;
+    this->eyeCenter[1].y = g_HighProcessData_ctor_float;
+    this->eyeCenter[1].z = g_HighProcessData_ctor_float_2;
     return this;
 }
 

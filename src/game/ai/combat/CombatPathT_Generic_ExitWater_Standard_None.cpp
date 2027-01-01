@@ -2,6 +2,7 @@
 // retail proves their `this` is a CombatPathT_Generic_ExitWater_Standard_None (it reaches members CombatPathT_Generic_ExitWater_Standard_None has beyond its CombatPathT part, or passes
 // `this` to such a method). Methods of CombatPathT's class files keep their address tags and SKD_FN markers.
 #include "polymorphic_object.h"
+#include "types/CombatPathingRequestInstances.h"
 #include "types/Actor.h"
 #include "types/CombatPathingRequestGeneric.h"
 #include "types/MemoryManager.h"
@@ -231,16 +232,16 @@ unsigned int CombatPathT_Generic_ExitWater_Standard_None::Update_1408bfd80() {
 // sub_1408bfdf0: allocate CombatPathingRequestGeneric (0x140), copy params from a1, swap into a1+0x38 with refcount.
 void* CombatPathT_Generic_ExitWater_Standard_None::CreateCombatPathingRequest() {
     SKD_FN(1408bfdf0);
-    CombatPathingRequestGeneric* newRequest;  // src: GUESS (medium)
+    CombatPathingRequestForExitWater* newRequest;  // src: GUESS (medium)
     void* oldRequest;  // src: GUESS (medium)
-    newRequest = (CombatPathingRequestGeneric*)MemoryManager::Instance().Allocate(0x140, 0, false);  // src: GUESS (low)
+    newRequest = (CombatPathingRequestForExitWater*)MemoryManager::Instance().Allocate(0x140, 0, false);  // src: GUESS (low)
     if (newRequest) {
         newRequest->Construct();  // src: GUESS (low)
         *(void**)newRequest = CombatPathingRequestGeneric_CombatPathingRequestGeneric_CombatPathingGoalPolicyExitWater_Comba_vftable;
         ((Struct_1408bfdf0_newRequest*)newRequest)->goalPolicy = *(unsigned long long*)&this->unk40;
-        newRequest->unk120 = this->unk48;
-        newRequest->unk124 = this->unk4C;
-        newRequest->unk128 = this->unk50;
+        *(uint32_t*)&newRequest->goalPolicy.goalLocation.x = this->unk48;
+        *(uint32_t*)&newRequest->goalPolicy.goalLocation.y = this->unk4C;
+        *(uint32_t*)&newRequest->goalPolicy.goalLocation.z = this->unk50;
         _mm_storeu_si128((__m128i*)((Struct_1408bfdf0_newRequest*)newRequest)->searchPolicy, _mm_loadu_si128((__m128i*)((Struct_1408bfac0_this*)this)->searchPolicy));
     } else {
         newRequest = 0;

@@ -1315,7 +1315,7 @@ void SandBoxActorPackageData::SaveGame_1407bf320(BGSSaveGameBuffer* buf) {
     SaveData(buf, &this->unk48[0], 4, 4, 0);
     SaveData(buf, &this->targetMarkerIndex, 1, 1, 0);
 
-    unsigned int diff = (*(unsigned int*)&appTimer) - this->unk58;
+    unsigned int diff = (*(unsigned int*)&appTimer) - this->previousUntil;
     SaveData(buf, &diff, 4, 4, 0);
 
     SaveData(buf, &this->scheduledActivityDay, 4, 4, 0);

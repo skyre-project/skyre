@@ -14,18 +14,6 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_140bbb270_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140bbb270_self {
-    void* vtbl;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x30];
-    unsigned char name[0x38];          // 38  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSPassByTargetTriggerModifier)
-    float movementDirection;                        // 70  src: GUESS (medium)
-    unsigned char _pad_74[0x4];
-};
-static_assert(sizeof(Struct_140bbb270_self) == 0x78, "Struct_140bbb270_self layout");
-}
-
-namespace {
 // Struct_140bbb3f0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140bbb3f0_unk00 {
     unsigned char _pad_0[0x80];
@@ -116,7 +104,6 @@ extern "C" void crt_global_delete(void* block, unsigned int size);  // 141177a80
 // sub_140bbb270: hkbNode-derived BSPassByTargetTriggerModifier constructor (field init + sub-object ctor).
 BSPassByTargetTriggerModifier* BSPassByTargetTriggerModifier::Construct_140bbb270() {
     SKD_FN(140bbb270);
-    Struct_140bbb270_self* self /* src: GUESS (high) */ = (Struct_140bbb270_self*)this;
     *(uint32_t*)&this->memSizeAndFlags = 0x1ffff;
     this->variableBindingSet = 0;
     this->cachedBindables.data = 0;
@@ -124,22 +111,22 @@ BSPassByTargetTriggerModifier* BSPassByTargetTriggerModifier::Construct_140bbb27
     this->cachedBindables.capacityAndFlags = 0x80000000;
     *(char*)&this->areBindablesCached = 0;
     // first vtable is the base class; it is overwritten by the derived one below
-    self->vtbl = hkbNode_vftable;
+    *(void**)this = hkbNode_vftable;
     this->userData = 0;
-    hkStringPtr_ctor_a76c0((char*)&self->name);  // src: GUESS (low)
+    hkStringPtr_ctor_a76c0((char*)&this->name);  // src: GUESS (low)
     this->id = 0xffff;
     this->cloneState = 0;
     *(char*)&this->enable = 1;
-    self->vtbl = BSPassByTargetTriggerModifier_vftable;
+    *(void**)this = BSPassByTargetTriggerModifier_vftable;
     _mm_store_ps((float*)this->targetPosition, _mm_setzero_ps());
     *(int32_t*)&this->radius = 0;
-    _mm_store_ps(&self->movementDirection, _mm_setzero_ps());
+    _mm_store_ps((float*)this->movementDirection, _mm_setzero_ps());
     this->triggerEventId = -1;
     this->triggerEventPayload = nullptr;
     // sets bit 0 of the flags word at +0x30 after the sub-object ctor has run
     this->userData |= 1ULL;
     this->targetPassed = 1;
-    return (BSPassByTargetTriggerModifier*)self;  // src: GUESS (low)
+    return this;  // src: GUESS (low)
 }
 
 // sub_140bbb310  name: BSPassByTargetTriggerModifier::BSPassByTargetTriggerModifier  // src: LE_MAP (??0BSPassByTargetTriggerModifier@@QAE@VhkFinishLoadedObjectFlag@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)

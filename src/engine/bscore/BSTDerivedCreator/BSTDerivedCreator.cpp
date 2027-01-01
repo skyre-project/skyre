@@ -4859,7 +4859,7 @@ MovementAgent* BSTDerivedCreator::CreateImpl_MovementHandlerAgentDirectControl()
     *(unsigned long long*)&handler->stateMovementDirectionEulerTimeLeft = 0;
     handler->stateMovementRotationSpeedMultTimeLeft = 0;
     handler->registerInterface = 0;
-    BSReadWriteLock_ctor((unsigned int*)&handler->lock[0]);  // src: GUESS (low)
+    BSReadWriteLock_ctor((unsigned int*)&handler->lock);  // src: GUESS (low)
     handler->targetMovementDirectionEuler.x = NiPoint3_ZERO;
     handler->targetMovementDirectionEuler.y = g_HighProcessData_ctor_float;
     handler->targetMovementDirectionEuler.z = g_HighProcessData_ctor_float_2;

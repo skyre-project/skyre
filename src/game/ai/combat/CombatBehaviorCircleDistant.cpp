@@ -100,13 +100,6 @@ struct Struct_140885e80_ctx_unk00 {
 };
 static_assert(sizeof(Struct_140885e80_ctx_unk00) == 0x18, "Struct_140885e80_ctx_unk00 layout");
 }
-namespace {
-// Struct_140885e80_ctx: a record only this function uses, as far as it is known; src: SHAPE (used as CombatBehaviorCircleDistant by the code it comes from or goes to, field names from there)
-struct Struct_140885e80_ctx {
-    Struct_140885e80_ctx_unk00* path;  // 00
-};
-static_assert(sizeof(Struct_140885e80_ctx) == 0x8, "Struct_140885e80_ctx layout");
-}
 // Opaque_140885e80_behaviorThread: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140885e80_behaviorThread;
 extern "C" void CombatPath_Update(void* s);
@@ -237,9 +230,8 @@ void CombatBehaviorCircleDistant::Enter() {
 // sub_140885e80: dispatches on *(*a1+0x14) (==5 path / 1..3 path), using TLS slot +0x6a0 for tail calls.
 char CombatBehaviorCircleDistant::Update() {
     SKD_FN(140885e80);
-    Struct_140885e80_ctx* ctx /* src: GUESS (low) */ = (Struct_140885e80_ctx*)this;
-    CombatPath_Update(ctx->path);
-    int actionState = ctx->path->unk14;  // src: GUESS (medium)
+    CombatPath_Update((Struct_140885e80_ctx_unk00*)this->path);
+    int actionState = ((Struct_140885e80_ctx_unk00*)this->path)->unk14;  // src: GUESS (medium)
     if (actionState == 5) {
         // State 5: hand off to the behavior thread, then ascend.
         Opaque_140885e80_behaviorThread* behaviorThread = (Opaque_140885e80_behaviorThread*)CurrentBehaviorThread();  // src: GUESS (medium)
@@ -253,7 +245,7 @@ char CombatBehaviorCircleDistant::Update() {
         return 0;
     }
     // States 1..3: ascend only if the target changed.
-    char targetChanged = CombatBehavior_CheckTargetChanged(ctx);  // src: GUESS (medium)
+    char targetChanged = CombatBehavior_CheckTargetChanged(this);  // src: GUESS (medium)
     if (targetChanged) {
         ((void (*)(void* a))CombatBehaviorThread_Ascend)(CurrentBehaviorThread());
         return 0;

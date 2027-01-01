@@ -14,10 +14,13 @@ struct NiFile;  // classhdr: method type
 struct BGSLoadFormData {
     // known in part: the members the code of this repository uses
     int formID;                         // 00  src: GUESS (confidence: low) (named from its use)
-    unsigned char dataSize[0x4];        // 04  src: GUESS (confidence: low) (named from its use)
-    unsigned char unk08[0x10];          // 08  src: SHAPE (its address only)
+    uint32_t dataSize;                        // 04  src: GUESS (confidence: low) (named from its use)
+    unsigned char unk08[0x8];                 // 08  src: SHAPE (its address only)
+    TESObjectREFR* form;                      // 10  src: GUESS (confidence: low) (the name its methods used for it)
     int unk18;                          // 18
-    unsigned char _pad_1C[0x6];
+    unsigned char _pad_1C[0x4];
+    uint8_t unk20;                            // 20  src: SHAPE (as its methods read it)
+    unsigned char _pad_21[0x1];
     unsigned char unk22;                // 22
     unsigned char unk23;                // 23
     SKD_METHOD TESForm* GetForm();                      // sub_140637490

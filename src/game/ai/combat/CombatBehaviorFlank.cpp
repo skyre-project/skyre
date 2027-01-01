@@ -371,19 +371,18 @@ void CombatBehaviorFlank::Enter() {
 // sub_140897870: TLS-slot shared-ref swap, conditional update, state-dispatched tail call with ref release.
 char CombatBehaviorFlank::Update() {
     SKD_FN(140897870);
-    Struct_140897870_state* state /* src: GUESS (low) */ = (Struct_140897870_state*)this;
     Ref ref;  // src: GUESS (medium) holds the shared ref swapped below
     CombatBehaviorContextFlankingMovement* slotObj = 0;  // src: GUESS (medium) TLS slot object for the float check
     char result;  // src: GUESS (low) return flag, set only on the dispatch path
     unsigned int tlsIdx = g_tls_index;  // src: GUESS (medium) TLS index global
 
-    CombatPath_Update((char*)state->ownerObj);
+    CombatPath_Update((char*)this->ownerObj);
 
     {
-        Struct_140897870_ownerObj* ownerObj = (Struct_140897870_ownerObj*)state->ownerObj;  // src: GUESS (medium)
+        Struct_140897870_ownerObj* ownerObj = (Struct_140897870_ownerObj*)this->ownerObj;  // src: GUESS (medium)
         if (ownerObj->unk18 == 1 &&
             ((ownerObj->pathState - 1) & 0xFFFFFFFD) != 0 &&
-            CombatTargetLocationSearchResult_GetResult((void*)state->targetLocationSearchResult, &ref.p)) {
+            CombatTargetLocationSearchResult_GetResult((void*)this->targetLocationSearchResult, &ref.p)) {
             Ptr2 slot = *(Ptr2*)&((Struct_140897870_ret*)(tlsObj(tlsIdx)))->currentContext[0];  // src: GUESS (medium)
             volatile long** slotPtr = slot.base ? (volatile long**)(*(char**)slot.base + slot.off) : 0;  // src: GUESS (medium)
             NiRefObject* oldRef = (NiRefObject*)*slotPtr;  // src: GUESS (medium) previous ref in slot
@@ -399,22 +398,22 @@ char CombatBehaviorFlank::Update() {
     }
 
     // retail +0xcc rcx = [rbx], eax = [rcx + 0x14]: the fields are the owner's (one dereference), as above
-    if ((unsigned int)(((Struct_140897870_ownerObj*)state->ownerObj)->pathState - 1) <= 2 &&
-        (((Struct_140897870_unk30*)(((Struct_140897870_unk00*)state->ownerObj)->request))->flags & 1) != 0) {  // src: GUESS (confidence: low) (read off the code: member Struct_140897870_ownerObj)
+    if ((unsigned int)(((Struct_140897870_ownerObj*)this->ownerObj)->pathState - 1) <= 2 &&
+        (((Struct_140897870_unk30*)(((Struct_140897870_unk00*)this->ownerObj)->request))->flags & 1) != 0) {  // src: GUESS (confidence: low) (read off the code: member Struct_140897870_ownerObj)
         Ptr2 slot2 = *(Ptr2*)&((Struct_140897870_ret*)(tlsObj(tlsIdx)))->currentContext[0];  // src: GUESS (medium)
         if (slot2.base)
             slotObj = (CombatBehaviorContextFlankingMovement*)(*slot2.base + slot2.off);
-        if (CombatBehaviorContextFlankingMovement_CheckShouldStop(slotObj, state->targetLocationSearch->unk60))
-            CombatPath_Stop((CombatPath*)(state == 0 ? 0 : (long long*)state->ownerObj));
+        if (CombatBehaviorContextFlankingMovement_CheckShouldStop(slotObj, ((Struct_140897870_unk10*)this->targetLocationSearch)->unk60))
+            CombatPath_Stop((CombatPath*)((Struct_140897870_state*)this == 0 ? 0 : (long long*)this->ownerObj));
     }
 
     {
-        int stateKind = ((Struct_140897870_ownerObj*)state->ownerObj)->pathState;  // src: GUESS (medium) dispatch key
+        int stateKind = ((Struct_140897870_ownerObj*)this->ownerObj)->pathState;  // src: GUESS (medium) dispatch key
         if (stateKind == 5) {
             Opaque_140897870_combatObj* combatObj = (Opaque_140897870_combatObj*)tlsObj(tlsIdx);  // src: GUESS (medium)
             CombatBehaviorThread_SetStatus(combatObj, (char*)1);
             CombatBehaviorThread_Ascend(tlsObj(tlsIdx));
-        } else if ((unsigned int)(stateKind - 1) > 2 || (result = CombatBehavior_CheckTargetChanged(state)) != 0) {
+        } else if ((unsigned int)(stateKind - 1) > 2 || (result = CombatBehavior_CheckTargetChanged(this)) != 0) {
             CombatBehaviorThread_Ascend(tlsObj(tlsIdx));
         }
     }

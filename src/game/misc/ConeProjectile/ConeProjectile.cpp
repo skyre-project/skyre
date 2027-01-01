@@ -112,15 +112,6 @@ static_assert(sizeof(Struct_1407e27e0_base) == 0xF0, "Struct_1407e27e0_base layo
 }
 
 namespace {
-// Struct_1407e3380_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407e3380_this {
-    unsigned char _pad_0[0x30];
-    void* coneProjectileVtbl;  // 30  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407e3380_this) == 0x38, "Struct_1407e3380_this layout");
-}
-
-namespace {
 // Struct_1407e20a0_cd: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407e20a0_cd {
     unsigned char _pad_0[0x2C];
@@ -859,7 +850,7 @@ ConeProjectile* ConeProjectile::DeletingDtor(unsigned int freeMemory /* src: GUE
     SKD_FN(1407e3380);
     (*(void**)this) = ConeProjectile_vftable;
     *(void**)&static_cast<BSHandleRefObject&>(*this) = ConeProjectile_vftable_BSHandleRefObject;
-    ((Struct_1407e3380_this*)this)->coneProjectileVtbl = ConeProjectile_vftable_BSTEventSink;
+    *(void**)&static_cast<BSTEventSinkT<BSAnimationGraphEvent>&>(*this) = ConeProjectile_vftable_BSTEventSink;
     *(void**)(&static_cast<IAnimationGraphManagerHolder&>(*this)) = ConeProjectile_vftable_IAnimationGraphManagerHolder;
     this->TESObjectREFR::Predestroy();
     // release the collision list before the base teardown

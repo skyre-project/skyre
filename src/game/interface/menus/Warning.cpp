@@ -121,35 +121,34 @@ __forceinline void Listen(Struct_1415ed790_page* page, EventMethod method, int t
 // logo, a picture and the text, and the functions that hear from the server.
 void* Warning::Construct_1415ed790() {
     SKD_FN(1415ed790);
-    Struct_1415ed790_page* page /* src: GUESS (high) */ = (Struct_1415ed790_page*)this;
-    UI_image_ctor(page->logo, nullptr);
-    UI_image_ctor(page->picture, nullptr);
-    UI_image_ctor(page->background, nullptr);
-    UI_Text* text = MakeText(page);  // src: GUESS (high)
-    page->unk310 = 0;
-    page->unk318 = 0;
-    page->awaitedBannerCount = 0;
-    page->loadedBannerCount = 0;
-    page->isAllLoaded = false;
-    BSTArrayHeapAllocator_ctor(page->handlers);
-    BSTArrayBase_ctor(&page->handlerCount);
+    UI_image_ctor(this, nullptr);
+    UI_image_ctor(&this->picture, nullptr);
+    UI_image_ctor(&this->background, nullptr);
+    UI_Text* text = MakeText((Struct_1415ed790_page*)this);  // src: GUESS (high)
+    this->unk310 = 0;
+    this->unk318 = 0;
+    this->awaitedBannerCount = 0;
+    this->loadedBannerCount = 0;
+    this->isAllLoaded = false;
+    BSTArrayHeapAllocator_ctor(&this->handlers);
+    BSTArrayBase_ctor(&this->handlerCount);
     FillText(text);
 
-    UI_image* logo = (UI_image*)page->logo;  // src: GUESS (low)
+    UI_image* logo = (UI_image*)this;  // src: GUESS (low)
     ui::SetPicture(logo, ui::FindPicture(kPicture_Logo));
     ui::SetRect(logo, 0.0f, 0.0f, 443.0f, 205.0f);
     ui::Slots(logo)->MoveCenterTo(1920.0f, 1160.0f);
 
-    UI_image* background = (UI_image*)page->background;  // src: GUESS (medium)
+    UI_image* background = (UI_image*)this->background;  // src: GUESS (medium)
     ui::SetPicture(background, ui::FindPicture(kPicture_Background));
     ui::SetRect(background, 0.0f, 0.0f, 3840.0f, 2160.0f);
 
-    UI_image* second = (UI_image*)page->picture;  // src: GUESS (low)
+    UI_image* second = (UI_image*)this->picture;  // src: GUESS (low)
     ui::SetPicture(second, g_MemoryManager_Shutdown_bb9b0_pSlot18->unk10);
     ui::SetRect(second, 0.0f, 0.0f, 275.0f, 154.0f);
     ui::Slots(second)->MoveCenterTo(1923.0f, 1160.0f);
 
-    Listen(page, sub_1415ed680, kEvent_BannerLoaded);
-    Listen(page, Warning_OnListLoaded, kEvent_ListLoaded);
-    return page;
+    Listen((Struct_1415ed790_page*)this, sub_1415ed680, kEvent_BannerLoaded);
+    Listen((Struct_1415ed790_page*)this, Warning_OnListLoaded, kEvent_ListLoaded);
+    return this;
 }

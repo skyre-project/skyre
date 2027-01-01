@@ -23,12 +23,12 @@ struct ActorValueStorage {
     SKD_METHOD void ClearData();                        // sub_1406e3dc0
 
     // members: what the code uses; offsets from the original's code, the end of the class is not known
-    uint64_t unk00;                           // 00  std::uint64_t
+    void* keyCursor;                          // 00  src: GUESS (confidence: low) (the name its methods used for it)
     void* baseValues;                         // 08  // src: GUESS (confidence: medium) (array of base values, freed when they are cleared)
-    uint8_t unk10[8];                         // 10  std::uint8_t [0x8]
+    void* unk10;                              // 10  src: SHAPE (as its methods read it)
     void* modifiers;                          // 18  // src: GUESS (confidence: medium) (array of modifier entries looked up by the value key)
 };
-static_assert(offsetof(ActorValueStorage, unk00) == 0x00, "ActorValueStorage layout");
+static_assert(offsetof(ActorValueStorage, keyCursor) == 0x00, "ActorValueStorage layout");
 static_assert(offsetof(ActorValueStorage, baseValues) == 0x08, "ActorValueStorage layout");
 static_assert(offsetof(ActorValueStorage, unk10) == 0x10, "ActorValueStorage layout");
 static_assert(offsetof(ActorValueStorage, modifiers) == 0x18, "ActorValueStorage layout");

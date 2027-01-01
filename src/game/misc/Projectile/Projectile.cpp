@@ -246,15 +246,6 @@ static_assert(sizeof(Struct_1407f8850_this) == 0x1D8, "Struct_1407f8850_this lay
 }
 
 namespace {
-// Struct_1407f8e30_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407f8e30_this {
-    unsigned char _pad_0[0x30];
-    void* projectileVtbl;  // 30  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407f8e30_this) == 0x38, "Struct_1407f8e30_this layout");
-}
-
-namespace {
 // Struct_1407f8e30_ref: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407f8e30_ref {
     unsigned char _pad_0[0xF8];
@@ -1713,7 +1704,7 @@ Projectile* Projectile::Construct_1407f8850() {
     this->Construct(argUnused2, argUnused3, (Opaque_1402dd7d0_handleArg4*)argUnused4);
     (*(void**)this) = Projectile_vftable;
     *(void**)&static_cast<BSHandleRefObject&>(*this) = Projectile_vftable_BSHandleRefObject;
-    ((Struct_1407f8850_this*)this)->projectileVtbl = Projectile_vftable_BSTEventSink;
+    *(void**)&static_cast<BSTEventSinkT<BSAnimationGraphEvent>&>(*this) = Projectile_vftable_BSTEventSink;
     *(void**)(&static_cast<IAnimationGraphManagerHolder&>(*this)) = Projectile_vftable_IAnimationGraphManagerHolder;
     this->impacts.item = nullptr;
     this->impacts.next = nullptr;
@@ -1785,7 +1776,7 @@ void Projectile::Destruct_1407f8e30() {
     SKD_FN(1407f8e30);
     *(void**)this = Projectile_vftable;
     *(void**)&static_cast<BSHandleRefObject&>(*this) = Projectile_vftable_BSHandleRefObject;
-    ((Struct_1407f8e30_this*)this)->projectileVtbl = Projectile_vftable_BSTEventSink;
+    *(void**)&static_cast<BSTEventSinkT<BSAnimationGraphEvent>&>(*this) = Projectile_vftable_BSTEventSink;
     *(void**)(&static_cast<IAnimationGraphManagerHolder&>(*this)) = Projectile_vftable_IAnimationGraphManagerHolder;
     {
         AutoMemContext outer(MC_GAME_PROJECTILE);  // src: GUESS (low)

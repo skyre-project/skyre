@@ -532,10 +532,9 @@ void* BGSSynchronizedAnimationManager::RemoveScenesContainingReference(int* keyP
 // sub_140550580: gives the lead actor of the paired animation that a reference takes part in, or the null handle.
 unsigned int* BGSSynchronizedAnimationManager::GetLeadForSceneContaining(unsigned int* leadCharacter /* src: GUESS (high) */, const unsigned int* reference /* src: GUESS (high) */) {
     SKD_FN(140550580);
-    Struct_140550580_manager* self /* src: GUESS (high) */ = (Struct_140550580_manager*)this;
     *leadCharacter = (*(unsigned int*)&BSUntypedPointerHandle_16_10_hNull);
-    rwlock::ScopedRead lock(&self->lock);
-    for (Struct_140550580_scene** item = self->begin(); item != self->end() && *leadCharacter == (*(unsigned int*)&BSUntypedPointerHandle_16_10_hNull); ++item) {
+    rwlock::ScopedRead lock((clib::BSReadWriteLock*)&this->synchAnimALock);
+    for (Struct_140550580_scene** item = ((Struct_140550580_manager*)this)->begin(); item != ((Struct_140550580_manager*)this)->end() && *leadCharacter == (*(unsigned int*)&BSUntypedPointerHandle_16_10_hNull); ++item) {
         ScenePointer pointer(item);
         if (pointer.scene && IsIn(pointer.scene, *reference))
             *leadCharacter = LeadCharacter(pointer.scene);

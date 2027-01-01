@@ -37,7 +37,9 @@ struct hkgpMesh : public hkgpAbstractMesh {
     SKD_METHOD bool isClosedManifold();                 // sub_141140160
     SKD_METHOD int countParts();                        // sub_141140b80
     SKD_METHOD void setVerticesTag_46130(uint32_t mark /* src: GUESS (low) */);  // sub_141146130
-    unsigned char unk10[0x18];                // 10
+    unsigned char unk10[0x8];                 // 10
+    void* vertexHead;                         // 18  src: GUESS (confidence: low) (the name its methods used for it)
+    unsigned char _pad_20[0x8];
     unsigned char faceList[0x8];              // 28  // src: GUESS (confidence: medium) (list the new faces are allocated from)
     void* firstFace;                          // 30  // src: GUESS (confidence: medium) (head of the linked faces, start of every face loop)
     int32_t faceCount;                        // 38  // src: GUESS (confidence: medium) (reserve size for a face array, zero means empty mesh)

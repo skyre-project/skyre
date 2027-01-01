@@ -3140,20 +3140,19 @@ char BShkbAnimationGraph::SaveImpl(AnimationStreamSaveGame* stream /* src: GUESS
 // sub_140bd2f20: sets TLS tag 0x3a, runs sub_140bcd150 + vcall-chain + sub_140acae30 + vfunc+0x38 when a1+0x208 is set, restores tag, returns 1.
 char BShkbAnimationGraph::DeactivateImpl() {
     SKD_FN(140bd2f20);
-    Struct_140bcd150* self /* src: GUESS (medium) */ = (Struct_140bcd150*)this;
     int* tagSlot = (int*)&tls_memContext;  // src: GUESS (medium)
     TagGuard tagRestore(tagSlot);  // restores the TLS tag on return (src: GUESS (low))
-    if (self->unk208) {
-        BShkbAnimationGraph_ResetRagdollState((BShkbAnimationGraph*)self);
-        char* linked = (char*)self->unk238;  // src: GUESS (low)
+    if (this->behaviorGraph) {
+        BShkbAnimationGraph_ResetRagdollState(this);
+        char* linked = (char*)this->physicsWorld;  // src: GUESS (low)
         Opaque_140bd2f20_ctx* ctx;  // src: GUESS (low)
         if (linked)
             ctx = (Opaque_140bd2f20_ctx*)(*(char* (**)(char*))(*(char**)linked + 0x140))(linked);
         else
             ctx = 0;
         char buf[80];  // src: GUESS (low)
-        ((char* (*)(void* a, void* b, void* c, void* d, unsigned long long e))hkbContext_ctor)(buf, &self->unkC0[0], ctx, 0, 0);
-        char* target = (char*)self->unk208;  // src: GUESS (medium)
+        ((char* (*)(void* a, void* b, void* c, void* d, unsigned long long e))hkbContext_ctor)(buf, &this->characterInstance, ctx, 0, 0);
+        char* target = (char*)this->behaviorGraph;  // src: GUESS (medium)
         (*(void (**)(char*, char*))(*(char**)target + 0x38))(target, buf);
     }
     return 1;

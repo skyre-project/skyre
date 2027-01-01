@@ -48,7 +48,6 @@ struct Struct_14043f640_cam {
 };
 }
 namespace {
-struct Struct_14043e630_owner;
 struct Struct_14043e630_effect;
 }
 extern "C" char DAT_1420ced98[];
@@ -232,14 +231,6 @@ extern "C" float DAT_1420ccad8;
 extern "C" int DAT_14323042c;
 extern "C" long long DAT_1431e7718;
 extern "C" long long DAT_1431e7720;
-namespace {
-// Struct_14043f2b0_lodState: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14043f2b0_lodState {
-    unsigned char _pad_0[0x80];
-    float maxDistanceSq;  // 80  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14043f2b0_lodState) == 0x84, "Struct_14043f2b0_lodState layout");
-}
 namespace {
 // Struct_14043f2b0_lodNode: the part of an object this function uses; src: SHAPE (a view, used as NiSwitchNode by the code it comes from or goes to, field names from there)
 struct Struct_14043f2b0_lodNode {
@@ -432,18 +423,6 @@ extern "C" long long BSTArray_NiPointer_BSLeafAnimNode_BSTArrayHeapAllocator_dto
 extern "C" void BSTArrayHeapAllocator_dtor();  // 140ce0f30
 extern "C" void BSTArray_NiPointer_BSTreeNode_BSTArrayHeapAllocator_dtor(void* p);  // 140441100
 namespace {
-// Struct_14043eb50_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14043eb50_owner {
-    unsigned char _pad_0[0x1];
-    signed char isEnabled;  // +01  src: GUESS (medium)
-    unsigned char _pad_2[0x16];
-    unsigned int lock;  // 18  src: GUESS (medium)
-    unsigned char _pad_1C[0x34];
-    unsigned char trees[0x8];  // 50  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14043eb50_owner) == 0x58, "Struct_14043eb50_owner layout");
-}
-namespace {
 // Struct_14043eb50_list: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14043eb50_list {
     char* entries;                        // 00  src: GUESS (medium)
@@ -594,17 +573,6 @@ struct Struct_14043f9e0_child {
 };
 static_assert(sizeof(Struct_14043f9e0_child) == 0x130, "Struct_14043f9e0_child layout");
 }
-namespace {
-// Struct_14043f9e0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14043f9e0_a1 {
-    unsigned char _pad_0[0x20];
-    void* trees;  // 20  src: GUESS (medium)
-    unsigned char _pad_28[0x8];
-    unsigned int count;  // 30  src: GUESS (low)
-    unsigned char _pad_34[0x4];
-};
-static_assert(sizeof(Struct_14043f9e0_a1) == 0x38, "Struct_14043f9e0_a1 layout");
-}
 
 // sub_14043e630  name: BSTreeManager::AddSkinnedTree  // src: FO4_PDB (?AddSkinnedTree@BSTreeManager@@QEAAXPEAVBSTreeNode@@@Z, matched within its source file (tools: small pool), confidence: medium: score 16.5, gap 11.8)
 // sub_14043e630: a tree that moves in the wind has been loaded: puts it on the list. The first tree of its kind has the data made that all of its kind share:
@@ -612,9 +580,8 @@ static_assert(sizeof(Struct_14043f9e0_a1) == 0x38, "Struct_14043f9e0_a1 layout")
 // locals: src: GUESS (confidence: high) (named from their use)
 void BSTreeManager::AddSkinnedTree(void* treeNode__p) {
     SKD_FN(14043e630);
-    Struct_14043e630_owner* treeManager /* src: GUESS (medium) */ = (Struct_14043e630_owner*)this;
     Struct_14043e630_effect* treeNode /* src: GUESS (medium) */ = (Struct_14043e630_effect*)treeNode__p;
-    TreeManager* const manager = (TreeManager*)treeManager;
+    TreeManager* const manager = (TreeManager*)this;
     BSTreeNode* const tree = (BSTreeNode*)treeNode;
     if (!manager->isOn || !tree) return;
     TESObjectREFR* const reference = *(TESObjectREFR**)&tree->userData;
@@ -767,10 +734,9 @@ unsigned long BSTreeManager::RemoveAllTrees() {
 // Conditional float/timer update on an actor-like object: clamps a value, records two timestamps, and refreshes a field at +0x7c.
 void BSTreeManager::Update(NiCullingProcess* process /* src: GUESS (low) */, char suppress /* src: GUESS (low) */) {
     SKD_FN(14043f1a0);
-    Struct_14043e460* self /* src: GUESS (low) */ = (Struct_14043e460*)this;
     // Update only when not suppressed and both state bytes are set.
-    if (!suppress && self->unk01 && self->unk02) {
-        float remaining = kFloat_35_copy2 - (appTimer_2 * kFloat_1000 - self->unk7C);  // src: GUESS (medium)
+    if (!suppress && this->treesEnabled && this->treeAnimationsEnabled) {
+        float remaining = kFloat_35_copy2 - (appTimer_2 * kFloat_1000 - this->lastUpdateTime);  // src: GUESS (medium)
         float clamped = remaining > 0.0f ? remaining : 0.0f;  // src: GUESS (medium)
         float value = clamped < fUpdateBudget_Trees ? clamped : fUpdateBudget_Trees;  // src: GUESS (medium)
         if (Main_iSceneIsComplex)
@@ -779,12 +745,12 @@ void BSTreeManager::Update(NiCullingProcess* process /* src: GUESS (low) */, cha
         g_BSTreeManager_qword = BSPrecisionTimer_GetTimer();
         g_BSTreeManager_qword_2 = BSPrecisionTimer_fFrequencyMS * value;
         if (process && process->camera)
-            BSTreeManager_UpdateTreeVisibility(self, (char*)process);
-        BSTreeManager_UpdateTreeAnimations(self, appTimer_2);
-        if (self->visibleTrees)
-            self->visibleTreeCount = 0;
+            BSTreeManager_UpdateTreeVisibility((Struct_14043e460*)this, (char*)process);
+        BSTreeManager_UpdateTreeAnimations((Struct_14043e460*)this, appTimer_2);
+        if ((uint64_t)this->sortedVisibleTrees.data)
+            this->sortedVisibleTrees.size = 0;
         // Refresh the elapsed-time field at +0x7c.
-        self->unk7C = (float)(BSPrecisionTimer_GetTimer() - g_BSTreeManager_qword) * BSPrecisionTimer_fFrequencyMSRecip;
+        this->lastUpdateTime = (float)(BSPrecisionTimer_GetTimer() - g_BSTreeManager_qword) * BSPrecisionTimer_fFrequencyMSRecip;
     }
 }
 
@@ -793,7 +759,6 @@ void BSTreeManager::Update(NiCullingProcess* process /* src: GUESS (low) */, cha
 // sub_14043f2b0: filters, sorts, and updates LOD switch indices for visible scene nodes by squared distance
 void BSTreeManager::UpdateTreeVisibility(BSCullingProcess* cullProc /* src: GUESS (medium) */) {
     SKD_FN(14043f2b0);
-    Struct_14043e460* lodState /* src: GUESS (low) */ = (Struct_14043e460*)this;
     AutoMemContext tagScope(MC_RENDER_TREES);
     NiCamera* camera = cullProc->camera;
 
@@ -803,9 +768,9 @@ void BSTreeManager::UpdateTreeVisibility(BSCullingProcess* cullProc /* src: GUES
 
     __m128 camPos = _mm_loadu_ps(&camera->world.translate.x);  // src: GUESS (low)
     unsigned int i = 0;  // src: GUESS (high)
-    if (lodState->treeNodeCount > 0) {
+    if (this->treeNodes.size > 0) {
         do {
-            void** nodeArr = (void**)lodState->treeNodes;  // src: GUESS (medium)
+            void** nodeArr = (void**)this->treeNodes.data;  // src: GUESS (medium)
             Struct_14043f2b0_node* node = (Struct_14043f2b0_node*)nodeArr[i];  // src: GUESS (medium)
             if (node) {
                 BSMultiBoundNode* sceneNode = BSTreeNode_GetMultiBoundNode(node);  // src: GUESS (medium)
@@ -822,14 +787,14 @@ void BSTreeManager::UpdateTreeVisibility(BSCullingProcess* cullProc /* src: GUES
                         __m128 sum2 = _mm_add_ss(sum1, shuf2);
                         _mm_store_ss(&node->distanceSq, sum2);
 
-                        if (((Struct_14043f2b0_lodState*)lodState)->maxDistanceSq > node->distanceSq) {
+                        if (this->lodDistSqr > node->distanceSq) {
                             unsigned int idx;
                             {
-                                FunctorGuard fg(&lodState->visibleTrees);
-                                idx = ((unsigned (*)(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg))BSTArrayBase_AddUninitialized)(&lodState->visibleTreeCount, &fg.func, lodState->unk40, 8);
+                                FunctorGuard fg(&this->sortedVisibleTrees);
+                                idx = ((unsigned (*)(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg))BSTArrayBase_AddUninitialized)(&this->sortedVisibleTrees.size, &fg.func, this->sortedVisibleTrees.capacity, 8);
                             }
                             if (idx != 0xFFFFFFFF) {
-                                ((void**)lodState->visibleTrees)[idx] = node;
+                                ((void**)this->sortedVisibleTrees.data)[idx] = node;
                             }
                             Struct_14043f2b0_lodNode* lodNode = (Struct_14043f2b0_lodNode*)node->switchNode;  // src: GUESS (low)
                             if (lodNode) {
@@ -839,7 +804,7 @@ void BSTreeManager::UpdateTreeVisibility(BSCullingProcess* cullProc /* src: GUES
                                 if (switchIndex < childCount) {
                                     ((NiSwitchNode*)lodNode)->index = switchIndex;
                                 }
-                                if (BSFadeNode_bFadeEnabled != 0 && ((Struct_14043f2b0_lodState*)lodState)->maxDistanceSq <= node->distanceSq) {
+                                if (BSFadeNode_bFadeEnabled != 0 && this->lodDistSqr <= node->distanceSq) {
                                     if (lodIdx >= -1 && lodIdx < (int)childCount) {
                                         lodNode->index = lodIdx;
                                     }
@@ -865,26 +830,26 @@ void BSTreeManager::UpdateTreeVisibility(BSCullingProcess* cullProc /* src: GUES
                 }
             }
             ++i;
-        } while (i < lodState->treeNodeCount);
+        } while (i < this->treeNodes.size);
     }
 
-    unsigned int count = lodState->visibleTreeCount;
+    unsigned int count = this->sortedVisibleTrees.size;
     if (count > 1) {
         char cmpDummy;
-        QuickSortObjectsByFloatKey(&lodState->visibleTrees, &cmpDummy, 0, count - 1);
+        QuickSortObjectsByFloatKey(&this->sortedVisibleTrees, &cmpDummy, 0, count - 1);
     }
 
-    unsigned int listCount = lodState->visibleTreeCount;
+    unsigned int listCount = this->sortedVisibleTrees.size;
     unsigned int keepCount = listCount;
     if (uiMaxSkinnedTreesToRender_Trees < listCount) {
         keepCount = uiMaxSkinnedTreesToRender_Trees;
     }
 
-    float threshold = ((Struct_14043f2b0_lodState*)lodState)->maxDistanceSq * kFloat_0p25;
+    float threshold = this->lodDistSqr * kFloat_0p25;
     unsigned int v25 = keepCount;
     if (keepCount < listCount) {
         do {
-            Struct_14043f2b0_node* trimmedNode = (Struct_14043f2b0_node*)((void**)lodState->visibleTrees)[v25];
+            Struct_14043f2b0_node* trimmedNode = (Struct_14043f2b0_node*)((void**)this->sortedVisibleTrees.data)[v25];
             if (threshold <= trimmedNode->distanceSq) {
                 Struct_14043f2b0_v27* lodSwitch = (Struct_14043f2b0_v27*)trimmedNode->switchNode;
                 if (lodSwitch) {
@@ -900,17 +865,17 @@ void BSTreeManager::UpdateTreeVisibility(BSCullingProcess* cullProc /* src: GUES
                 }
             }
             ++v25;
-        } while (v25 < lodState->visibleTreeCount);
+        } while (v25 < this->sortedVisibleTrees.size);
     }
 
     unsigned int listSize;
     unsigned int capacity;
     if (!keepCount ||
-        (listSize = lodState->visibleTreeCount, keepCount == listSize) ||
-        (capacity = lodState->unk40, keepCount <= capacity) ||
-        (capacity ? sub_140ce0d50((void**)&lodState->visibleTrees, keepCount, listSize, 0, 0, 8)
-             : BSTArrayHeapAllocator_Allocate((void**)&lodState->visibleTrees, keepCount, 8))) {
-        lodState->visibleTreeCount = keepCount;
+        (listSize = this->sortedVisibleTrees.size, keepCount == listSize) ||
+        (capacity = this->sortedVisibleTrees.capacity, keepCount <= capacity) ||
+        (capacity ? sub_140ce0d50(&this->sortedVisibleTrees.data, keepCount, listSize, 0, 0, 8)
+             : BSTArrayHeapAllocator_Allocate(&this->sortedVisibleTrees.data, keepCount, 8))) {
+        this->sortedVisibleTrees.size = keepCount;
     }
 }
 
@@ -1030,8 +995,7 @@ long long BSTreeManager::Destruct_14043e460() {
 // Guarded TLS-tagged update: copies float pair from a2's bone, registers a2 in a1's array, releases recursive lock.
 void BSTreeManager::AddTree(BSLeafAnimNode* target /* src: GUESS (medium) */) {
     SKD_FN(14043eb50);
-    Struct_14043eb50_owner* owner /* src: GUESS (medium) */ = (Struct_14043eb50_owner*)this;
-    if (owner->isEnabled && target) {
+    if (this->treesEnabled && target) {
         ModuleTlsBlock* tls = (ModuleTlsBlock*)*((char**)__readgsqword(0x58) + g_tls_index);  // src: GUESS (medium)
         TagScope_14043eb50 tag((char*)tls);  // src: GUESS (medium)
         TESObjectREFR* skeleton = target->userData;  // src: GUESS (low)
@@ -1041,8 +1005,8 @@ void BSTreeManager::AddTree(BSLeafAnimNode* target /* src: GUESS (medium) */) {
             target->leafAmplitudeRefr = bone->data.leafAmplitude;
             target->leafFrequency = bone->data.leafFrequency;
             Struct_14043eb50_lockOwner* guard;  // src: GUESS (medium)
-            ((void* (*)(void* guard, void* lock))BSAutoLock_BSSpinLock_ctor)(&guard, &owner->lock);
-            Struct_14043eb50_list* list = (Struct_14043eb50_list*)&owner->trees;  // src: GUESS (low)
+            ((void* (*)(void* guard, void* lock))BSAutoLock_BSSpinLock_ctor)(&guard, &this->objectLock);
+            Struct_14043eb50_list* list = (Struct_14043eb50_list*)this->trees;  // src: GUESS (low)
             Struct_14043eb50_fn functorArgs;  // src: GUESS (low)
             functorArgs.vtbl = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
             functorArgs.owner = list;
@@ -1141,10 +1105,9 @@ void BSTreeManager::RemoveTree(NiAVObject* obj) {
 // Clamps and sets the active index at +0x12C on each child object in the array at +0x20.
 void BSTreeManager::SetChildrenActiveIndex(uint32_t activeIndex /* src: GUESS (high) */) {
     SKD_FN(14043f9e0);
-    Struct_14043f9e0_a1* manager = (Struct_14043f9e0_a1*)this;
-    uint32_t count = manager->count;
+    uint32_t count = this->treeNodes.size;
     for (uint32_t i = 0; i < count; ++i) {
-        char** arr = (char**)manager->trees;
+        char** arr = (char**)this->treeNodes.data;
         Struct_14043f9e0_child* child = (Struct_14043f9e0_child*)*(char**)(arr[i] + 0x180);
         if (child) {
             uint32_t maxIdx = child->maxIndex;
@@ -1156,7 +1119,7 @@ void BSTreeManager::SetChildrenActiveIndex(uint32_t activeIndex /* src: GUESS (h
                 }
             }
         }
-        count = manager->count;
+        count = this->treeNodes.size;
     }
 }
 

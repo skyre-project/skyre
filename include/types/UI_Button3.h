@@ -49,7 +49,8 @@ struct UI_Button3 : public UI_element {
 
     uint32_t unk50;                           // 50  std::uint32_t
     unsigned char _pad_54[0x4];
-    uint64_t unk58;                           // 58  std::uint64_t
+    unsigned char unk58[0x4];                 // 58
+    float textPadding;                        // 5C  src: GUESS (confidence: low) (the name its methods used for it)
     uint8_t unk60;                            // 60  std::uint8_t
     uint8_t unk61;                            // 61  std::uint8_t
     unsigned char _pad_62[0x2];

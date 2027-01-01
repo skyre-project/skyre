@@ -119,13 +119,13 @@ void** BGSProcedureDialogueExecState::Destruct() {
 void BGSProcedureDialogueExecState::SaveGame(BGSSaveGameBuffer* stream /* src: GUESS (medium) */) {
     SKD_FN(140461f90);
     // Each field is written through the save buffer in turn.
-    stream->SaveDataEndian(&this->eventWaitTimer[0], 4);
+    stream->SaveDataEndian(&this->eventWaitTimer, 4);
     int value = this->initiatingActorHandle;  // src: GUESS (medium)
     stream->WriteObjectHandle((unsigned*)&value, 0);
     value = this->targetActorHandle;
     stream->WriteObjectHandle((unsigned*)&value, 0);
     BGSTopicSubtypeUnion_SaveGame(&this->topicSelection[0], stream);
-    stream->SaveDataEndian(&this->completed[0], 1);
+    stream->SaveDataEndian(&this->completed, 1);
 }
 
 // sub_140462030  name: BGSProcedureDialogueExecState::LoadGame  // src: LE_MAP (?LoadGame@BGSProcedureDialogueExecState@@UAEXPAVBGSLoadFormBuffer@@PAVCustomActorPackageData@@@Z, matched by vtable slot 0x7 of BGSProcedureDialogueExecState)
@@ -133,11 +133,11 @@ void BGSProcedureDialogueExecState::SaveGame(BGSSaveGameBuffer* stream /* src: G
 void BGSProcedureDialogueExecState::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */) {
     SKD_FN(140462030);
     // 0x8 lies in the unnamed pad, so it stays a raw offset
-    stream->LoadDataEndian(&this->eventWaitTimer[0], 4);
+    stream->LoadDataEndian(&this->eventWaitTimer, 4);
     stream->LoadFormID_140442b40((unsigned int*)&this->initiatingActorHandle);
     stream->LoadFormID_140442b40((unsigned int*)&this->targetActorHandle);
     BGSTopicSubtypeUnion_LoadGame(&this->topicSelection[0], stream);
-    return stream->LoadDataEndian(&this->completed[0], 1);
+    return stream->LoadDataEndian(&this->completed, 1);
 }
 
 // sub_1404620b0  name: BGSProcedureDialogueExecState::ProcessHigh  // src: FO4_PDB (order: between 140462030 and 140462510; bytes partly alike, no other candidate close, 2 direct neighbours paired; FO4 size 655, here 641)
@@ -145,28 +145,27 @@ void BGSProcedureDialogueExecState::LoadGame(BGSLoadGameBuffer* stream /* src: G
 // sub_1404620b0: updates a package/procedure state on an actor, checking dual handle refs or evaluating completion
 void BGSProcedureDialogueExecState::ProcessHigh(char*** procRef /* src: GUESS (medium) */) {
     SKD_FN(1404620b0);
-    Struct_140461e60* state /* src: GUESS (medium) */ = (Struct_140461e60*)this;
     Actor* actor = (Actor*)(**procRef);  // src: GUESS (medium)
     AIProcess* process = actor->currentProcess;  // src: GUESS (medium)
     if (!process)
         return;
 
-    if (state->isFinished != 0) {
+    if (this->completed != 0) {
         BGSProcessContext_SetNodeSucceeded(procRef);
         return;
     }
 
     unsigned int invalidHandle = hPlayer;  // src: GUESS (medium)
-    if (state->actorHandle != invalidHandle && state->partnerHandle != invalidHandle) {
+    if ((uint32_t)this->initiatingActorHandle != invalidHandle && (uint32_t)this->targetActorHandle != invalidHandle) {
         bool needsEnd = false;  // src: GUESS (medium)
-        if (0.0f <= state->unk08) {
+        if (0.0f <= this->eventWaitTimer) {
             RefGuard firstRef;
-            BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&state->actorHandle, &firstRef.p);
+            BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&this->initiatingActorHandle, &firstRef.p);
             RefGuard secondRef;
-            BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&state->partnerHandle, &secondRef.p);
+            BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&this->targetActorHandle, &secondRef.p);
             if (firstRef.p && secondRef.p) {
                 if (!actor->GetCurrentScene()) {
-                    state->unk08 -= *(float*)((char*)(*procRef) + 0x30);
+                    this->eventWaitTimer -= *(float*)((char*)(*procRef) + 0x30);
                 }
             } else {
                 needsEnd = true;
@@ -175,7 +174,7 @@ void BGSProcedureDialogueExecState::ProcessHigh(char*** procRef /* src: GUESS (m
             needsEnd = true;
         }
         if (needsEnd) {
-            state->isFinished = 1;
+            this->completed = 1;
             actor->EndDialogue();
             BGSProcessContext_SetNodeSucceeded(procRef);
         }
@@ -185,7 +184,7 @@ void BGSProcedureDialogueExecState::ProcessHigh(char*** procRef /* src: GUESS (m
     unsigned char dialogueFlag = 0;  // src: GUESS (low)
     AIProcess_SetHigh_TalkingToPC(process, (char*)1);
     TESTopicInfo* topicResult = nullptr;  // src: GUESS (medium) [retyped topicResult -> TESTopicInfo: GUESS (confidence: low), read off the code]
-    int* stateBlock = (int*)&state->unk18;  // src: GUESS (medium)
+    int* stateBlock = (int*)this->topicSelection;  // src: GUESS (medium)
     if (stateBlock[0] != 1 || stateBlock[2] != 0x4F) {
         topicResult = BGSTopicSubtypeUnion_GetTopicInfo(stateBlock, actor, (TESObjectREFR*)g_pPlayer, &dialogueFlag);
     }
@@ -209,7 +208,7 @@ void BGSProcedureDialogueExecState::ProcessHigh(char*** procRef /* src: GUESS (m
                 }
             }
             if (fadeOut || actor->IsGhost()) {
-                state->isFinished = 1;
+                this->completed = 1;
                 BGSProcessContext_SetNodeSucceeded(procRef);
                 actor->SetDialogueWithPlayer(true, true, topicResult);
             }
@@ -235,7 +234,7 @@ void BGSProcedureDialogueExecState::ProcessLow(BGSProcessContext* ctx /* src: GU
         Struct_140462340_childD* childD = (Struct_140462340_childD*)rawD;  // src: GUESS (medium)
         if (childD)
             Actor_EndInterruptPackage((Actor*)childD, 0);
-        self->completed[0] = 1;
+        self->completed = 1;
         BGSProcessContext_SetNodeSucceeded(ctx);
         if (childD) {
             long refsD = _InterlockedExchangeAdd((volatile long*)&childD->handleRefCount, -1) - 1;  // src: GUESS (medium) remaining refcount

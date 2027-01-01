@@ -56,17 +56,6 @@ struct Struct_1408dc250_entries {
 static_assert(sizeof(Struct_1408dc250_entries) == 0x18, "Struct_1408dc250_entries layout");
 }
 namespace {
-// Struct_1408dc250_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408dc250_self {
-    unsigned char _pad_0[0x30];
-    Struct_1408dc250_unk30_el* destinationRefs;  // 30  src: GUESS (medium)
-    unsigned char _pad_38[0x8];
-    unsigned int destinationCount;  // 40  src: GUESS (medium)
-    unsigned char _pad_44[0x4];
-};
-static_assert(sizeof(Struct_1408dc250_self) == 0x48, "Struct_1408dc250_self layout");
-}
-namespace {
 struct IAllocatorFunctor {
     void* vtbl;
     void* alloc;
@@ -137,21 +126,20 @@ struct ArrayHeader {
 // sub_1408dc250: populates 64-byte array entries on a target object from handle-float pairs
 char* CombatPathDestinationRefs::SetupRequest(CombatPathT* owner /* src: GUESS (low) */) {
     SKD_FN(1408dc250);
-    Struct_1408dc250_self* self /* src: GUESS (medium) */ = (Struct_1408dc250_self*)this;
     Struct_1408dc250_target* target = (Struct_1408dc250_target*)owner->GetRequest();  // src: GUESS (medium) (vcall result)
     if ((target->requestFlags & 1) == 0) {
         unsigned entryIdx = 0;  // src: GUESS (medium)
-        if (self->destinationCount > 0) {
+        if (this->destinationCount > 0) {
             Struct_1408dc250_entries* entries = (Struct_1408dc250_entries*)&target->goals;  // src: GUESS (low)
             do {
                 RefGuard guard;  // src: GUESS (medium)
                 guard.p = nullptr;
-                BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)(self->destinationRefs)[entryIdx].unk00, &guard.p);
+                BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)((Struct_1408dc250_unk30_el*)this->destinationRefs)[entryIdx].unk00, &guard.p);
                 TESObjectREFR* refObj = (TESObjectREFR*)(guard.p);  // src: GUESS (medium)
                 if (refObj) {
                     char tmpRefA[48];  // src: GUESS (low)
                     void* fromRef = Pathing_MakePathingLocation(Pathing_pInstance, tmpRefA, refObj);  // src: GUESS (low)
-                    float weight = self->destinationRefs[entryIdx].unk04;  // src: GUESS (medium)
+                    float weight = ((Struct_1408dc250_unk30_el*)this->destinationRefs)[entryIdx].unk04;  // src: GUESS (medium)
                     char tmpRefB[48];  // src: GUESS (low)
                     BSPathingLocation* handleCopy = (BSPathingLocation*)BSPathingLocation_ctor_b6600(tmpRefB, fromRef);  // src: GUESS (low)
 
@@ -197,7 +185,7 @@ char* CombatPathDestinationRefs::SetupRequest(CombatPathT* owner /* src: GUESS (
                     BSPathingLocation_dtor_b6ab0((BSPathingLocation*)tmpNone);  // src: GUESS (low)
                 }
                 ++entryIdx;
-            } while (entryIdx < self->destinationCount);
+            } while (entryIdx < this->destinationCount);
         }
         target->statusFlags |= 2;
     }
@@ -251,7 +239,7 @@ void CombatPathDestinationRefs::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS
     AITimer_LoadGame(&self->unk24, stream);
 
     unsigned want = stream->ReadVarCount();  // src: GUESS (medium)
-    ArrayHeader* arr = (ArrayHeader*)&self->unk30;  // src: GUESS (medium)
+    ArrayHeader* arr = (ArrayHeader*)&self->destinationRefs;  // src: GUESS (medium)
     if (want != 0) {
         unsigned curSize = arr->size;  // src: GUESS (high)
         if (want != curSize) {

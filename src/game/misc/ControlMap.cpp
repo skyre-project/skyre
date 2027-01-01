@@ -429,14 +429,6 @@ struct Struct_140cf12f0_unk60_el {
 };
 static_assert(sizeof(Struct_140cf12f0_unk60_el) == 0x18, "Struct_140cf12f0_unk60_el layout");
 }
-namespace {
-// Struct_140cf12f0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140cf12f0_self {
-    unsigned char _pad_0[0x60];
-    Struct_140cf12f0_unk60_el* controlMap;                        // 60  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140cf12f0_self) == 0x68, "Struct_140cf12f0_self layout");
-}
 // 140cf1760
 namespace {
 struct Entry_140cf12f0 {
@@ -929,7 +921,7 @@ void ControlMap::SetMappings(int deviceIndex /* src: GUESS (medium) */, const ui
         return;
 
     uint16_t pos = 3;  // src: GUESS (medium) -- read cursor into record
-    EntryArray* arr = (EntryArray*)(((Struct_140cf12f0_self*)this)->controlMap)[deviceIndex].unk00;  // src: GUESS (medium)
+    EntryArray* arr = (EntryArray*)((Struct_140cf12f0_unk60_el*)this->controlMap[0])[deviceIndex].unk00;  // src: GUESS (medium)
     uint16_t endPos = (uint16_t(hi) << 8) | record[2];  // src: GUESS (medium) -- BE length
     if (pos >= endPos)
         return;

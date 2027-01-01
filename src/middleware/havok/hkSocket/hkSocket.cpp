@@ -29,20 +29,19 @@ extern "C" void (*DAT_1420be148)();
 // sub_140ab83b0: hkSocket ctor (vtables, 0x1ffff fields, one-time init hook via DAT_1420be148)
 void* hkSocket::Construct_140ab83b0() {
     SKD_FN(140ab83b0);
-    Struct_140ab83b0_obj* self /* src: GUESS (high) */ = (Struct_140ab83b0_obj*)this;
-    Struct_140ab83b0_obj* obj = self;  // src: GUESS (medium) byte view of the object for field offsets
+    Struct_140ab83b0_obj* obj = (Struct_140ab83b0_obj*)this;  // src: GUESS (medium) byte view of the object for field offsets
     obj->memSizeAndFlags = 0x1ffff;
     obj->vtbl = hkSocket_vftable;
     obj->readerMemFlags = 0x1ffff;
     obj->hkSocketReaderAdapterVtbl = hkSocket_ReaderAdapter_vftable;
     obj->hkSocketWriterAdapterVtbl = hkSocket_WriterAdapter_vftable;
     obj->writerMemFlags = 0x1ffff;
-    obj->readerSocket = self;
-    obj->writerSocket = self;
+    obj->readerSocket = this;
+    obj->writerSocket = this;
     // run the one-time init hook only once per process
     if (!hkSocket_s_platformNetInitialized && hkSocket_s_platformNetInit) {
         hkSocket_s_platformNetInit();
         hkSocket_s_platformNetInitialized = 1;
     }
-    return self;  // src: GUESS (low)
+    return this;  // src: GUESS (low)
 }

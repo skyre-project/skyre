@@ -27,25 +27,23 @@ extern "C" long long* CombatBehaviorContextMagic_ctor(void*, CombatInventoryItem
 // locals: src: GUESS (confidence: medium) (named from their use)
 long long CombatBehaviorContextUsePotion::SaveGame(BGSSaveGameBuffer* arg /* src: GUESS (low) */) {
     SKD_FN(1408d7dc0);
-    Struct_1408b4f40* self /* src: GUESS (medium) */ = (Struct_1408b4f40*)this;
     // Base serializer runs first, then the tag is written from the field at +0x20.
-    CombatBehaviorContextMagic_SaveGame(self, arg);
-    unsigned long long tagFormId = self->unk20;  // src: GUESS (low)
+    CombatBehaviorContextMagic_SaveGame(this, arg);
+    unsigned long long tagFormId = (uint64_t)this->potion;  // src: GUESS (low)
     return ((long long (*)(char*, unsigned long long, unsigned))BGSSaveGameBuffer_SaveFormID_39b00)((char*)arg, tagFormId, 0u);
 }
 
 // sub_1408d7e00  name: CombatBehaviorContextUsePotion::LoadGame  // src: FO4_PDB (?LoadGame@CombatBehaviorContextUsePotion@@QEAAXPEAVBGSLoadFormBuffer@@@Z, matched within its source file (tools: small pool), confidence: medium: score 10.0, gap 6.7)
 AlchemyItem* CombatBehaviorContextUsePotion::LoadGame(BGSLoadGameBuffer* form /* src: GUESS (medium) */) {
     SKD_FN(1408d7e00);
-    Struct_1408b4fc0* self /* src: GUESS (medium) */ = (Struct_1408b4fc0*)this;
     unsigned formId;  // src: GUESS (medium) (out-param of sub_140637ab0)
-    CombatBehaviorContextMagic_LoadGame(self, form);
+    CombatBehaviorContextMagic_LoadGame(this, form);
     formId = 0;
     form->ReadTag3((int*)&formId);
     TESForm* item = TESForm_GetFormByNumericID(formId);  // src: GUESS (medium) (lookup result)
     AlchemyItem* result = (AlchemyItem*)RTDynamicCast_a97da(item, 0, TESForm_TypeDescriptor, AlchemyItem_TypeDescriptor, 0);  // src: GUESS (medium) (dynamic cast result) [retyped result -> AlchemyItem: GUESS (confidence: low), read off the code]
     // cached in the controller's alchemy slot so later lookups can reuse it
-    self->unk20 = result;
+    this->potion = (AlchemyItem*)result;
     return result;
 }
 
@@ -53,9 +51,8 @@ AlchemyItem* CombatBehaviorContextUsePotion::LoadGame(BGSLoadGameBuffer* form /*
 // sub_1408d7c70: calls sub_1408b3f80(a1,a2), stores a2[2] into a1[4], returns a1
 Struct_1408d0b00* CombatBehaviorContextUsePotion::Construct_1408d7c70(CombatInventoryItemMagicT* src /* src: GUESS (medium) */) {
     SKD_FN(1408d7c70);
-    Struct_1408d0b00* self /* src: GUESS (medium) */ = (Struct_1408d0b00*)this;
-    CombatBehaviorContextMagic_ctor(self, src);  // src: GUESS (low)
+    CombatBehaviorContextMagic_ctor(this, src);  // src: GUESS (low)
     // copy the source's slot 2 into self's slot 4 after InitState
-    self->unk20 = src->item;
-    return self;  // src: GUESS (low)
+    this->potion = (AlchemyItem*)src->item;
+    return (Struct_1408d0b00*)this;  // src: GUESS (low)
 }

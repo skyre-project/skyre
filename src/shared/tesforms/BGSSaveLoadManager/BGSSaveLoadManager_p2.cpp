@@ -42,16 +42,6 @@ static_assert(sizeof(Struct_1406297f0_cur_el) == 0x48, "Struct_1406297f0_cur_el 
 }
 
 namespace {
-// Struct_1406220c0_this: the part of an object this function uses; src: SHAPE (a view, used as BGSSaveLoadManager by the code it comes from or goes to, field names from there)
-struct Struct_1406220c0_this {
-    unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
-    char* __vftable_BSTEventSink__10;                        // 10
-};
-static_assert(sizeof(Struct_1406220c0_this) == 0x18, "Struct_1406220c0_this layout");
-}
-
-namespace {
 // Struct_140626380_unk3B8: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140626380_unk3B8 {
     unsigned char _pad_0[0x8];
@@ -358,7 +348,7 @@ struct EHGuard {
 void** BGSSaveLoadManager::Destruct() {
     SKD_FN(1406220c0);
     *(char**)this = BGSSaveLoadManager_vftable;
-    ((Struct_1406220c0_this*)this)->unk08 = BGSSaveLoadManager_vftable_BSTEventSink;
+    *(char**)&static_cast<BSTEventSinkT<RaceSexMenuEvent__NameChangedEvent>&>(*this) = BGSSaveLoadManager_vftable_BSTEventSink;
     this->__vftable_BSTEventSink__10 = BGSSaveLoadManager_vftable_BSTEventSink_2;
     this->saveLoadTasksThreadIsRunnning = 0;
     SetEvent(this->saveLoadTasksThreadHaveTask);
@@ -394,7 +384,7 @@ void** BGSSaveLoadManager::Destruct() {
     BSTScatterTableBase_unsigned_int_BSFixedString_KillTable(&this->characterIDNameMap, reinterpret_cast<void*>(EmptyFunction_2f270), true);
     this->__vftable_BSTEventSink__10 = BSTEventSink_BSSystemEvent_vftable;
     sub_14062be10(&this->sinks);
-    ((Struct_1406220c0_this*)this)->unk08 = BSTEventSink_RaceSexMenuEvent_NameChangedEvent_vftable;
+    *(char**)&static_cast<BSTEventSinkT<RaceSexMenuEvent__NameChangedEvent>&>(*this) = BSTEventSink_RaceSexMenuEvent_NameChangedEvent_vftable;
     *(char**)this = BSTEventSink_BSSaveDataEvent_vftable;
     return (void**)BSTEventSink_BSSaveDataEvent_vftable;
 }

@@ -1532,18 +1532,17 @@ void UI::RenderMenus_1415ef5b0() {
 // sub_14116b9c0: looks up key in map at this+0x128 and this+0x130, releasing found objects via sub_14116f0e0/sub_140cf3250.
 long long UI::RemoveMenuEntry(Struct_141169d20* key /* src: GUESS (medium) */) {
     SKD_FN(14116b9c0);
-    Struct_1411693c0* self /* src: GUESS (medium) */ = (Struct_1411693c0*)this;
     long long found[4];  // src: GUESS (medium)
     char flag;  // src: GUESS (low)
     found[0] = 0;
     found[1] = 0;
-    try { BSTCRC32Map_Find(&self->menuMap[0], key, found); } catch (...) { throw; }
+    try { BSTCRC32Map_Find(&this->menuMap, key, found); } catch (...) { throw; }
     if (found[0]) {
         try { sub_14116f0e0((char*)found[0]); } catch (...) { throw; }
         try { ((long long (*)(void* p))RefCountImpl_Release)((void*)found[0]); } catch (...) { throw; }
     }
     found[0] = 0;
-    long long result = ((long long (*)(char* map, unsigned long long* key, void** out, char* flag))BSTHashMap_Insert_6bfb0)((char*)&self->unk130[0], (unsigned long long*)key, (void**)found, &flag);  // src: GUESS (medium)
+    long long result = ((long long (*)(char* map, unsigned long long* key, void** out, char* flag))BSTHashMap_Insert_6bfb0)((char*)&this->menuMap.pad08, (unsigned long long*)key, (void**)found, &flag);  // src: GUESS (medium)
     if (found[0])
         return ((long long (*)(void* p))RefCountImpl_Release)((void*)found[0]);
     return result;

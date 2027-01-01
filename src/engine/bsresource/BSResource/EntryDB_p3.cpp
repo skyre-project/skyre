@@ -62,15 +62,6 @@ static_assert(sizeof(Struct_140fcaaf0_base) == 0x240, "Struct_140fcaaf0_base lay
 }
 
 namespace {
-// Struct_140514d10_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140514d10_this {
-    unsigned char _pad_0[0x110];
-    unsigned char entryTable[0x8];  // 110  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140514d10_this) == 0x118, "Struct_140514d10_this layout");
-}
-
-namespace {
 // Struct_140514d10_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140514d10_slot {
     unsigned char _pad_0[0x8];
@@ -257,7 +248,7 @@ long long EntryDB::AddEntryLocked(void* recordKey /* src: GUESS (low) */, void* 
     SKD_FN(140514d10);
     Guard_140514d10 guard;  // src: GUESS (low)
     BSResource_Table_FindOrCreateRecord(guard.buf, recordKey, recordData);  // src: GUESS (low)
-    Struct_140514d10_slot* slot = (Struct_140514d10_slot*)((Struct_140514d10_this*)this)->entryTable;  // src: GUESS (low)
+    Struct_140514d10_slot* slot = (Struct_140514d10_slot*)this->entryTable;  // src: GUESS (low)
     // the lock word lives at slot + 0x1C
     EntryLock_140514d10 lock{(volatile long*)&slot->lock};
     lock.Acquire();

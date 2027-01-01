@@ -424,15 +424,6 @@ static_assert(sizeof(Struct_1409d7450_evArgs) == 0x10, "Struct_1409d7450_evArgs 
 }
 
 namespace {
-// Struct_1409d8910_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1409d8910_this {
-    unsigned char _pad_0[0x8918];
-    unsigned char loggerMap[0x8];  // 8918  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409d8910_this) == 0x8920, "Struct_1409d8910_this layout");
-}
-
-namespace {
 // Struct_1409dbac0_ref: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409dbac0_ref {
     unsigned char _pad_0[0x1A];
@@ -532,16 +523,6 @@ struct Struct_1409e3fb0_entG {
     unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409e3fb0_entG) == 0x18, "Struct_1409e3fb0_entG layout");
-}
-
-namespace {
-// Struct_1409e5840_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1409e5840_this {
-    unsigned char _pad_0[0x778];
-    unsigned char registeredSleepEvents[0x38];         // 778  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char registeredStatsEvents[0x8];          // 7B0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409e5840_this) == 0x7B8, "Struct_1409e5840_this layout");
 }
 
 namespace {
@@ -2371,8 +2352,8 @@ void SkyrimVM::Destruct() {
 
     }
 
-    sub_1409eb710((char*)((Struct_1409d6580_this*)this)->inventoryFilterMap, EmptyFunction_f1930, true);
-    ClearAndFreeEntryArray_eca40((char*)((Struct_1409d6580_this*)this)->userLogMap);
+    sub_1409eb710((char*)&this->InventoryEventFilterMap.pad08, EmptyFunction_f1930, true);
+    ClearAndFreeEntryArray_eca40((char*)&this->userLogMap.pad08);
     BSTCommonLLMessageQueue_dtor((volatile long*)&this->postRenderFunctorQueue2);
 
     this->postRenderFunctorPool2.unk00 = BSTStaticFreeList_DelayFunctor_BSTSmartPointerIntrusiveRefCount_512_vftable;
@@ -2394,8 +2375,8 @@ void SkyrimVM::Destruct() {
     CRT_EHVectorDestructorIterator(((Struct_1409d6580_this*)this)->renderSafeFunctors, 0x10, 0x200, EmptyFunction_ec880);
     this->renderSafeFunctorPool1.unk00 = vtbl_1419914d0;
 
-    BSTHashMap_Clear_4fa20((char*)((Struct_1409d6580_this*)this)->registeredStatsEvents);
-    BSTHashMap_Clear_4fa20((char*)((Struct_1409d6580_this*)this)->registeredSleepEvents);
+    BSTHashMap_Clear_4fa20((char*)&this->registeredStatsEvents.pad08);
+    BSTHashMap_Clear_4fa20((char*)&this->registeredSleepEvents.pad08);
     ReleaseRefCountedArrayEntries_ec340((void**)&this->queuedOnUpdateGameEvents);
     ReleaseRefCountedArrayEntries_ec340((void**)&this->queuedOnUpdateEvents);
     ReleaseRefCountedArray_ec2a0((volatile long***)&this->queuedLOSEventChecks);
@@ -2895,7 +2876,7 @@ bool SkyrimVM::GetOrCreateScriptLogger(const char** key /* src: GUESS (medium) *
             createdPtr = nullptr;
         }
         SkyrimScript__Logger* insertedOut = createdPtr;  // src: GUESS (low)
-        BSTScatterTable_InsertOrAssign_eba60((char*)((Struct_1409d8910_this*)this)->loggerMap, key, &insertedOut, &createdOut, 0xFFFFFFFFFFFFFFFEULL, &this->userLogMapLock);
+        BSTScatterTable_InsertOrAssign_eba60((char*)&this->userLogMap.pad08, key, &insertedOut, &createdOut, 0xFFFFFFFFFFFFFFFEULL, &this->userLogMapLock);
     }
 release:
     // Drop the table lock: fully release on the last recursion level, otherwise decrement.
@@ -4643,7 +4624,7 @@ bool SkyrimVM::LoadGameImpl(BSMemStorage* stream /* src: GUESS (medium) */, char
                     for (unsigned int i = 0; i < sleepCount && loopOk; ++i) {
                         loopOk = (*(bool (**)(void*, void*, long long*))(rw.vtbl + 3))(&rw, stream, &handle);
                         if (loopOk) {
-                            BSTScatterTable_Insert_4f8c0((long long)((Struct_1409e5840_this*)this)->registeredSleepEvents, &handle);
+                            BSTScatterTable_Insert_4f8c0((long long)&this->registeredSleepEvents.pad08, &handle);
                             ((BSScript__IObjectHandlePolicy*)hp)->PersistHandle(handle);
                         }
                     }
@@ -4666,7 +4647,7 @@ bool SkyrimVM::LoadGameImpl(BSMemStorage* stream /* src: GUESS (medium) */, char
                     for (unsigned int j = 0; j < statsCount && loopOk2; ++j) {
                         loopOk2 = (*(bool (**)(void*, void*, long long*))(rw.vtbl + 3))(&rw, stream, &handle);
                         if (loopOk2) {
-                            BSTScatterTable_Insert_4f8c0((long long)((Struct_1409e5840_this*)this)->registeredStatsEvents, &handle);
+                            BSTScatterTable_Insert_4f8c0((long long)&this->registeredStatsEvents.pad08, &handle);
                             ((BSScript__IObjectHandlePolicy*)hp)->PersistHandle(handle);
                         }
                     }

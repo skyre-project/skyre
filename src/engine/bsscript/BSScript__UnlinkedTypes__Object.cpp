@@ -13,15 +13,6 @@ struct Struct_1414db7c0_state_b {
 }
 
 namespace {
-// Struct_1414db610_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1414db610_this {
-    unsigned char _pad_0[0x38];
-    void* functionDebugInfo;  // 38  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1414db610_this) == 0x40, "Struct_1414db610_this layout");
-}
-
-namespace {
 // Struct_1414db610_record: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414db610_record {
     unsigned char _pad_0[0x8];
@@ -160,7 +151,7 @@ void BSScript__UnlinkedTypes__Object::Dtor() {
     BSScrapHashMap_Clear_dc520((char*)SCATTER_BODY(&this->userFlagMap));
     unsigned count = this->functionDebugInfoCount;  // src: GUESS (medium) (element count of debug-function array)
     if (count) {
-        char** cur = (char**)((Struct_1414db610_this*)this)->functionDebugInfo;  // src: GUESS (medium) (array base pointer)
+        char** cur = (char**)this->functionDebugInfo;  // src: GUESS (medium) (array base pointer)
         char** endPtr = cur + count;  // src: GUESS (medium) (one past last element)
         for (; cur != endPtr; ++cur) {
             Struct_1414db610_record* record = (Struct_1414db610_record*)*cur;  // src: GUESS (medium) (debug-function record, 0x40 bytes)
@@ -177,12 +168,12 @@ void BSScript__UnlinkedTypes__Object::Dtor() {
             }
         }
     }
-    if (((Struct_1414db610_this*)this)->functionDebugInfo) {
+    if (this->functionDebugInfo) {
         BSScrapArrayAllocator_Deallocate(&this->functionDebugInfoList);
         this->functionDebugInfoCount = 0;
     }
     _ReadWriteBarrier();
-    if (((Struct_1414db610_this*)this)->functionDebugInfo) {
+    if (this->functionDebugInfo) {
         BSScrapArrayAllocator_Deallocate(&this->functionDebugInfoList);
         this->functionDebugInfoCount = 0;
     }

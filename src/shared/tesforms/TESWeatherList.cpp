@@ -457,9 +457,8 @@ void TESWeatherList::LoadWeatherListChunk(void* list__p, TESFile* file /* src: G
 // Scan list of {item,next} nodes; return item with mask bit a2 set and minimal priority (float@+0x34 or dword@+8).
 long long TESWeatherList::GetWeatherOfType(char bitIndex /* src: GUESS (high) */) {
     SKD_FN(14030a500);
-    Struct_14030a500_node* nodes /* src: GUESS (medium) */ = (Struct_14030a500_node*)this;
     long long result = 0;  // src: GUESS (medium) selected item
-    Struct_14030a500_node* node = nodes;  // src: GUESS (medium) list cursor
+    Struct_14030a500_node* node = (Struct_14030a500_node*)this;  // src: GUESS (medium) list cursor
     unsigned int bestPriority = 0xFFFFFFFFu;  // src: GUESS (medium) lowest priority seen so far
     while (node) {
         Struct_14030a500_entry* entry = (Struct_14030a500_entry*)node->entry;  // src: GUESS (medium) list node {item,next}

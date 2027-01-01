@@ -68,14 +68,6 @@ struct Struct_VATS_target {
 }
 
 namespace {
-// Struct_1406aec10_a0: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1406aec10_a0 {
-    unsigned char _pad_0[0x38];
-    void* graphManagerHolder;  // 38  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_Actor_boolBits: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_Actor_boolBits {
     unsigned char _pad_0[0x3A0];
@@ -951,7 +943,7 @@ void Actor::SetGraphVariableBool_1406aec10(bool set /* src: GUESS (medium) */) {
     // sub_1401544f0 = FixedStrings::GetSingleton; 0x358 is the variable-name entry passed on
     FixedStrings* fixedStrings = FixedStrings_GetSingleton();  // src: GUESS (medium) (FixedStrings singleton, offset 0x358 is a fixed string entry)
     // sub_140553560 = IAnimationGraphManagerHolder::SetGraphVariableBool, called on the holder subobject
-    IAnimationGraphManagerHolder_SetGraphVariableBool(&(((Struct_1406aec10_a0*)this)->graphManagerHolder), &fixedStrings->iSyncSprintState, set);
+    IAnimationGraphManagerHolder_SetGraphVariableBool(&static_cast<IAnimationGraphManagerHolder&>(*this), &fixedStrings->iSyncSprintState, set);
 }
 
 // sub_1406af1d0  name: Actor::GetMiddleHighProcessAngle  // src: GUESS (confidence: low) (walks currentProcess->middleHigh, returns float at +0xB0 as radians, 0 on null)
@@ -1069,7 +1061,7 @@ bool Actor::IsInActiveState() {
 // sub_1406cc680  name: Actor::WouldKill  // src: LE_MAP (matched by hand, confidence: medium: object order, body, callers; Actor::WouldKill: true if the actor's health minus the damage is not above 0; the check of the kill camera's target asks it)
 bool Actor::WouldKill(float x /* src: GUESS (low) */) {
     SKD_FN(1406cc680);
-    ActorValueOwner* avOwner = (ActorValueOwner*)&(((Struct_VATS_target*)this)->unkB8);  // src: GUESS (medium) ActorValueOwner subobject at 0xB8
+    ActorValueOwner* avOwner = &static_cast<ActorValueOwner&>(*this);  // src: GUESS (medium) ActorValueOwner subobject at 0xB8
     float cur = avOwner->GetActorValue(0x18);  // src: GUESS (low)
     return !(cur - x > 0.0f);
 }

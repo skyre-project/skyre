@@ -15,16 +15,6 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_140f97510_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140f97510_this {
-    unsigned char _pad_0[0x20];
-    void* splineData;                        // 20  src: GUESS (low)
-    void* basisData;                        // 28  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140f97510_this) == 0x30, "Struct_140f97510_this layout");
-}
-
-namespace {
 // Struct_140f97740_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f97740_this {
     unsigned char _pad_0[0x20];
@@ -32,16 +22,6 @@ struct Struct_140f97740_this {
     char* basisData;                        // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140f97740_this) == 0x30, "Struct_140f97740_this layout");
-}
-
-namespace {
-// Struct_140f97850_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140f97850_this {
-    unsigned char _pad_0[0x20];
-    void* splineData;                        // 20  src: GUESS (low)
-    char* basisData;                        // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140f97850_this) == 0x30, "Struct_140f97850_this layout");
 }
 
 namespace {
@@ -115,21 +95,21 @@ void NiBSplineInterpolator::LoadBinary(NiStream* stream /* src: GUESS (medium) *
 
     // +8 of a refcounted object is its refcount; the old pointer is released when it drops to zero
     NiObject* newPtr = NiStream_ResolveLinkID(stream);  // src: GUESS (medium) (refcounted object from stream)
-    NiRefObject* oldPtr = (NiRefObject*)*(volatile long**)&((Struct_140f97510_this*)this)->splineData;  // src: GUESS (medium) (previous refcounted pointer)
+    NiRefObject* oldPtr = (NiRefObject*)this->splineData;  // src: GUESS (medium) (previous refcounted pointer)
     if ((char*)oldPtr != (char*)newPtr) {
         if (newPtr)
             _InterlockedIncrement((volatile long*)&newPtr->_refCount);
-        ((Struct_140f97510_this*)this)->splineData = newPtr;
+        this->splineData = newPtr;
         if (oldPtr && _InterlockedExchangeAdd((volatile long*)&oldPtr->_refCount, -1) == 1)
             oldPtr->DeleteThis();
     }
 
     NiObject* newPtr2 = NiStream_ResolveLinkID(stream);  // src: GUESS (medium) (refcounted object from stream)
-    volatile Struct_140f97510_oldPtr2* oldPtr2 = (Struct_140f97510_oldPtr2*)*(volatile long**)&((Struct_140f97510_this*)this)->basisData;  // src: GUESS (medium) (previous refcounted pointer)
+    volatile Struct_140f97510_oldPtr2* oldPtr2 = (Struct_140f97510_oldPtr2*)this->basisData;  // src: GUESS (medium) (previous refcounted pointer)
     if ((char*)oldPtr2 != (char*)newPtr2) {
         if (newPtr2)
             _InterlockedIncrement((volatile long*)&newPtr2->_refCount);
-        ((Struct_140f97510_this*)this)->basisData = newPtr2;
+        this->basisData = newPtr2;
         if (oldPtr2) {
             if (_InterlockedExchangeAdd((volatile long*)&oldPtr2->refCount, -1) == 1)
                 return (void)(((long long (*)(void*))(*(const NiRefObject_vtbl**)oldPtr2)->DeleteThis)((void*)oldPtr2));
@@ -163,9 +143,9 @@ void NiBSplineInterpolator::SaveBinary(NiStream* kStream /* name src: FO4_PDB */
     NiStreamSaveBinary(*kStream, this->startTime);  // src: GUESS (medium)
     NiStreamSaveBinary(*kStream, this->endTime);
     void** vt = *(void***)kStream;  // src: GUESS (low)
-    ((long long (*)(void*, void*))vt[0x60 / sizeof(void*)])(kStream, ((Struct_140f97510_this*)this)->splineData);
+    ((long long (*)(void*, void*))vt[0x60 / sizeof(void*)])(kStream, this->splineData);
     vt = *(void***)kStream;
-    return (void)(((long long (*)(void*, void*))vt[0x60 / sizeof(void*)])(kStream, ((Struct_140f97510_this*)this)->basisData));
+    return (void)(((long long (*)(void*, void*))vt[0x60 / sizeof(void*)])(kStream, this->basisData));
 }
 
 // sub_140f97740  name: NiBSplineInterpolator::IsEqual  // src: FO4_PDB (NiBSplineInterpolator::IsEqual, obj order: same position between paired neighbours, sim 0.79)
@@ -180,7 +160,7 @@ bool NiBSplineInterpolator::IsEqual(NiObject* pkOther /* name src: FO4_PDB */) {
         return 1;
     {
         // child objects at +0x20; vfunc slot 0x1C (+0xE0) is the recursive compare
-        char* selfChild20 = ((Struct_140f97740_this*)this)->splineData;  // src: GUESS (low)
+        char* selfChild20 = (char*)this->splineData;  // src: GUESS (low)
         char* otherChild20 = ((Struct_140f97740_this*)other)->splineData;  // src: GUESS (low)
         if (selfChild20) {
             if (otherChild20 && (*(char (**)(char*, void*))(*(char**)selfChild20 + 0xE0))(selfChild20, otherChild20))
@@ -192,7 +172,7 @@ bool NiBSplineInterpolator::IsEqual(NiObject* pkOther /* name src: FO4_PDB */) {
     }
 label10: {
     // second child at +0x28; result is not used, the call is made for its side effects
-    char* selfChild28 = ((Struct_140f97740_this*)this)->basisData;  // src: GUESS (low)
+    char* selfChild28 = (char*)this->basisData;  // src: GUESS (low)
     if (selfChild28) {
         if (((Struct_140f97740_this*)other)->basisData)
             (*(void (**)(char*, void*))(*(char**)selfChild28 + 0xE0))(selfChild28, ((Struct_140f97740_this*)other)->basisData);
@@ -216,12 +196,12 @@ unsigned int NiBSplineInterpolator::GetControlPointCount(unsigned short index /*
     SKD_FN(140f97850);
     // slot 0x39 (header name vf39) returns the count
     unsigned short cnt = ((unsigned short (*)(void*))(*(const NiBSplineInterpolator_vtbl**)this)->GetChannelCount)(this);  // src: GUESS (medium)
-    if (index >= cnt || !((Struct_140f97850_this*)this)->splineData)
+    if (index >= cnt || !this->splineData)
         return 0;
     unsigned int rawIndex = ((unsigned int (*)(void*, unsigned short))(*(const NiBSplineInterpolator_vtbl**)this)->GetControlHandle)(this, index);  // src: GUESS (medium)
     if (rawIndex == 0xFFFF)
         return 0;
-    return *(unsigned int*)NiBSplineBasisData_GetDegree3Basis(((Struct_140f97850_this*)this)->basisData);
+    return *(unsigned int*)NiBSplineBasisData_GetDegree3Basis((char*)this->basisData);
 }
 
 // sub_140f978d0  name: NiBSplineInterpolator::GetAllocatedSize  // src: FNV_XBOX_PDB (vtable slot 0x3f of NiBSplineInterpolator, by order between named slots)
@@ -249,11 +229,11 @@ NiBSplineInterpolator* NiBSplineInterpolator::Construct_140f97aa0(NiObject* targ
     *(unsigned int*)&this->startTime = 0x7F7FFFFF;
     *(void**)this = NiBSplineInterpolator_vftable;
     *(unsigned int*)&this->endTime = 0xFF7FFFFF;
-    ((Struct_140f97510_this*)this)->splineData = target;
+    this->splineData = target;
     // AddRef both held objects (refcount at +8)
     if (target)
         _InterlockedIncrement((volatile long*)&target->_refCount);
-    ((Struct_140f97510_this*)this)->basisData = source;
+    this->basisData = source;
     if (source)
         _InterlockedIncrement((volatile long*)&source->_refCount);
     return this;

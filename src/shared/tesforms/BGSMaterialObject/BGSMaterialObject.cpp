@@ -168,15 +168,6 @@ struct Arr {
 };
 }
 namespace {
-// Struct_140321560_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140321560_self {
-    unsigned char _pad_0[0x20];
-    unsigned char model[0x68];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char properties[0x8];           // 88  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_140321560_self) == 0x90, "Struct_140321560_self layout");
-}
-namespace {
 // Struct_140321560_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140321560_obj {
     unsigned char _pad_0[0x120];
@@ -421,13 +412,12 @@ void BGSMaterialObject::ReleaseAllProperties() {
 // sub_140321560: loads mesh resource and appends sub-objects to array at +0x88
 void BGSMaterialObject::UpdatePropertiesFromModel() {
     SKD_FN(140321560);
-    Struct_140321560_self* self /* src: GUESS (high) */ = (Struct_140321560_self*)this;
     AutoMemContext tag(MC_GAME_EFFECTS);  // src: GUESS (medium) scoped allocator tag for the mesh load
     RefGuard meshRef;  // src: GUESS (medium) holds the loaded mesh resource
 
     char path[0x108];  // src: GUESS (medium) "Meshes\\" + relative path buffer
     strcpy_s(path, 0x104, "Meshes\\");
-    void* pathSrc = &self->model;  // src: GUESS (low) sub-object providing the relative path
+    void* pathSrc = &static_cast<TESModel&>(*this);  // src: GUESS (low) sub-object providing the relative path
     const char* relPath = (*(const char* (**)(void*))(*(char**)pathSrc + 0x20))(pathSrc);  // src: GUESS (low) relative mesh path
     strcat_s(path, 0x104, relPath);
 
@@ -445,7 +435,7 @@ void BGSMaterialObject::UpdatePropertiesFromModel() {
             if (obj) {
                 RefObj_140321560* subRefA = (RefObj_140321560*)obj->subRefA;  // src: GUESS (low) first sub-object ref
                 if (subRefA) {
-                    PtrArray* arr = (PtrArray*)&self->properties;  // src: GUESS (medium) sub-object array at +0x88
+                    PtrArray* arr = (PtrArray*)&this->properties;  // src: GUESS (medium) sub-object array at +0x88
                     AllocFunctor fn(arr);  // src: GUESS (low) allocator functor for the array growth
                     unsigned idx = ((unsigned int (*)(void* size, void* alloc, unsigned int cap, unsigned int arg))BSTArrayBase_AddUninitialized)(&arr->size, &fn, arr->cap, 8);  // src: GUESS (medium) slot index, 0xFFFFFFFF on failure
                     if (idx != 0xFFFFFFFF) {
@@ -456,7 +446,7 @@ void BGSMaterialObject::UpdatePropertiesFromModel() {
                 }
                 RefObj_140321560* subRefB = (RefObj_140321560*)obj->subRefB;  // src: GUESS (low) second sub-object ref
                 if (subRefB) {
-                    PtrArray* arr = (PtrArray*)&self->properties;  // src: GUESS (medium) sub-object array at +0x88
+                    PtrArray* arr = (PtrArray*)&this->properties;  // src: GUESS (medium) sub-object array at +0x88
                     AllocFunctor fn(arr);  // src: GUESS (low) allocator functor for the array growth
                     unsigned idx = ((unsigned int (*)(void* size, void* alloc, unsigned int cap, unsigned int arg))BSTArrayBase_AddUninitialized)(&arr->size, &fn, arr->cap, 8);  // src: GUESS (medium) slot index, 0xFFFFFFFF on failure
                     if (idx != 0xFFFFFFFF) {

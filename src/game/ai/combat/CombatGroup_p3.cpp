@@ -297,7 +297,6 @@ unsigned long long CombatGroup::AddMember(TESObjectREFR* newObj /* src: GUESS (m
 // sub_140223c60(that).
 void CombatGroup::RemoveMember(Actor* ref /* src: GUESS (medium) reference being removed */) {
     SKD_FN(140819190);
-    Struct_140818d90* self /* src: GUESS (medium) tracker object */ = (Struct_140818d90*)this;
     u32 refHandle;  // src: GUESS (medium) handle key used for the search
     if (ref && (ref->_refCount & 0x3ff) == 0)
         refHandle = (*(u32*)&BSUntypedPointerHandle_16_10_hNull);  // invalid handle
@@ -306,27 +305,27 @@ void CombatGroup::RemoveMember(Actor* ref /* src: GUESS (medium) reference being
         BSPointerHandleManager_GetHandle(&newHandle, ref);
         refHandle = newHandle;
     }
-    u32 count = self->memberCount;  // src: GUESS (medium) handle-list count
+    u32 count = this->memberArray.size;  // src: GUESS (medium) handle-list count
     u32 recordIdx = 0;  // src: GUESS (low) scan position in the record array
     for (u32 idx = 0; idx < count; ++idx) {  // src: GUESS (medium) index of the matched entry
-        if (*(u32*)((char*)&((Struct_140819190_unk20_el*)(*(char**)&self->members))[(u64)idx] + 0) == refHandle) {
-            CombatManager_NotifyCombatGroupRemovedMember((*(void**)&pCombatManager), self, ref);
-            u32 size = self->memberCount;  // src: GUESS (medium) list size before removal
+        if (*(u32*)((char*)&((Struct_140819190_unk20_el*)this->memberArray.data)[(u64)idx] + 0) == refHandle) {
+            CombatManager_NotifyCombatGroupRemovedMember((*(void**)&pCombatManager), this, ref);
+            u32 size = this->memberArray.size;  // src: GUESS (medium) list size before removal
             u32 rest = size - idx - 1;  // src: GUESS (medium) entries after the match
             u32 cnt = 1;  // src: GUESS (medium) number of entries removed
             if (rest < cnt) cnt = rest;
-            BSTArrayBase_MoveItems(&self->memberCount, ((void*)self->members), idx, size - cnt, cnt, 0xc);
-            --self->memberCount;
+            BSTArrayBase_MoveItems(&this->memberArray.size, ((void*)this->memberArray.data), idx, size - cnt, cnt, 0xc);
+            --this->memberArray.size;
             _ReadWriteBarrier();
-            u32 left = self->memberCount;  // src: GUESS (medium) remaining count
-            if (self->refHandle == refHandle) {
-                self->refHandle = 0;
+            u32 left = this->memberArray.size;  // src: GUESS (medium) remaining count
+            if (this->searchingMemberHandle == refHandle) {
+                this->searchingMemberHandle = 0;
                 _ReadWriteBarrier();
-                left = self->memberCount;
+                left = this->memberArray.size;
             }
             if (left != 0) {
-                for (; recordIdx < self->targetCount; ++recordIdx) {
-                    Struct_140819190_entry* entry = &((Struct_140819190_entry*)self->targets)[(u64)recordIdx];  // src: GUESS (medium) 0xa8-byte record
+                for (; recordIdx < this->targetArray.size; ++recordIdx) {
+                    Struct_140819190_entry* entry = &((Struct_140819190_entry*)this->targetArray.data)[(u64)recordIdx];  // src: GUESS (medium) 0xa8-byte record
                     if ((u32)entry->memberHandle == refHandle) entry->memberHandle = (*(u32*)&BSUntypedPointerHandle_16_10_hNull);
                 }
             }

@@ -26,10 +26,9 @@ static_assert(sizeof(Struct_14032dff0_fields) == 0x28, "Struct_14032dff0_fields 
 // sub_14032dff0: default-initializes a 0x24-byte parameter block.
 void* DecalData::Construct_14032dff0() {
     SKD_FN(14032dff0);
-    Struct_14032dff0_fields* paramBlock /* src: GUESS (medium) */ = (Struct_14032dff0_fields*)this;
     // Float fields are stored as raw bit patterns: 0x41000000 = 8.0f, 0x42000000 = 32.0f,
     // 0x3F800000 = 1.0f, 0x40800000 = 4.0f.
-    Struct_14032dff0_fields* fields = paramBlock;  // src: GUESS (medium)
+    Struct_14032dff0_fields* fields = (Struct_14032dff0_fields*)this;  // src: GUESS (medium)
     fields->unk08 = 0x41000000u;
     fields->unk0C = 0x42000000u;
     fields->unk00 = 0x41000000u;
@@ -39,7 +38,7 @@ void* DecalData::Construct_14032dff0() {
     fields->unk10 = 0x42000000u;
     fields->unk14 = 0x40800000u;
     fields->unk20 = 0xFFFFFFFFu;
-    return paramBlock;  // src: GUESS (low)
+    return this;  // src: GUESS (low)
 }
 
 // sub_14032e070  name: DecalData::Load  // src: LE_MAP (?Load@DecalData@@QAEXPAVTESFile@@@Z, matched within its source file (tools: small pool), confidence: medium: score 13.9, gap 13.8)

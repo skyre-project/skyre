@@ -489,23 +489,22 @@ void* CombatBehaviorController::Construct_14086d930(CombatController* owner /* s
 // at +0x30, BSTArray at +8 (count +0x18).
 void CombatBehaviorController::Destruct_14086da20() {
     SKD_FN(14086da20);
-    Struct_14086da20* self = (Struct_14086da20*)this;
-    CombatBehaviorController_Abort(self);
+    CombatBehaviorController_Abort(this);
     // BSTArray at +0x58: free storage only when non-empty, then reset its count.
-    if (self->pendingThreads != 0) {
-        BSTArrayHeapAllocator_Deallocate(&self->pendingThreads);
-        self->pendingThreadCount = 0;
+    if ((uint64_t)this->queuedThreads.data != 0) {
+        BSTArrayHeapAllocator_Deallocate(&this->queuedThreads);
+        this->queuedThreads.size = 0;
     }
-    BSTArrayBase_dtor_e0ca0(&self->pendingThreadCount);
-    BSTArrayHeapAllocator_dtor(&self->pendingThreads);
-    HashTable_Clear(&self->unk30[0]);
+    BSTArrayBase_dtor_e0ca0(&this->queuedThreads.size);
+    BSTArrayHeapAllocator_dtor(&this->queuedThreads);
+    HashTable_Clear(&this->resources.pad08);
     // BSTArray at +8: same release pattern as the +0x58 array.
-    if (self->threads != 0) {
-        BSTArrayHeapAllocator_Deallocate(&self->threads);
-        self->threadCount = 0;
+    if ((uint64_t)this->threadArray.data != 0) {
+        BSTArrayHeapAllocator_Deallocate(&this->threadArray);
+        this->threadArray.size = 0;
     }
-    BSTArrayBase_dtor_e0ca0(&self->threadCount);
-    BSTArrayHeapAllocator_dtor(&self->threads);
+    BSTArrayBase_dtor_e0ca0(&this->threadArray.size);
+    BSTArrayHeapAllocator_dtor(&this->threadArray);
 }
 
 // sub_14086dac0  name: CombatBehaviorController::Start  // src: LE_MAP (?Start@CombatBehaviorController@@QAEXPAVCombatBehaviorTreeNode@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)

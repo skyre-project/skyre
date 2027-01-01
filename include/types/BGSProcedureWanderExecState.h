@@ -48,6 +48,8 @@ struct BGSProcedureWanderExecState : public BGSTypedItem {
     float delayTimer;                         // 10  // src: FO4_PDB (confidence: high) BGSProcedureWanderExecState::fDelayTimer (set from ComputeTimeTillNextWander and saved right after the location)
     float minDist;                            // 14  // src: FO4_PDB (confidence: high) BGSProcedureWanderExecState::fMinDist (saved after the one byte flag and before the path request)
     PathingRequest* pathRequest;              // 18  (run time: PathingRequest)  // src: FO4_PDB (confidence: high) BGSProcedureWanderExecState::spPathRequest (released in RecycleChildren and saved and loaded as the path request)
+    char preferredTrisOnly;                   // 20  src: GUESS (confidence: low) (the name its methods used for it)
+    unsigned char _pad_21[0x7];
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD long long Process(char*** recPtr /* src: GUESS (medium) */, long long passThrough /* src: GUESS (low) */);      // sub_140494ec0
@@ -61,7 +63,7 @@ struct BGSProcedureWanderExecState : public BGSTypedItem {
     SKD_METHOD void LoadGame(BGSLoadGameBuffer* buf);   // sub_1404951a0
 };
 
-static_assert(sizeof(BGSProcedureWanderExecState) == 0x20, "BGSProcedureWanderExecState layout");
+static_assert(sizeof(BGSProcedureWanderExecState) == 0x28, "BGSProcedureWanderExecState layout");  // size: what the code frees
 static_assert(offsetof(BGSProcedureWanderExecState, location) == 0x08, "BGSProcedureWanderExecState layout");
 static_assert(offsetof(BGSProcedureWanderExecState, delayTimer) == 0x10, "BGSProcedureWanderExecState layout");
 static_assert(offsetof(BGSProcedureWanderExecState, minDist) == 0x14, "BGSProcedureWanderExecState layout");

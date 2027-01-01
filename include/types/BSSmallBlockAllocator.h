@@ -39,7 +39,8 @@ struct BSSmallBlockAllocator : public IMemoryStore {
 
     // flat union member was: const BSSmallBlockAllocator_vtbl* vtbl;       // classhdr: vtable access
 
-    unsigned char pools[0x1200];                         // 08  Pool [64]
+    unsigned char pools[0x10];                // 08
+    unsigned char bucketCounters[0x11F0];     // 18  src: GUESS (confidence: low) (the name its methods used for it)
     clib::BSCriticalSection lock;             // 1208  BSCriticalSection
     uint32_t addressSpaceSize;                // 1230  std::uint32_t
     uint32_t pad1234;                         // 1234  std::uint32_t

@@ -200,7 +200,7 @@ void bhkWorld::RemoveBatchedEntitiesPartial() {
         hkpWorld* world = this->GetWorld1();
         if (world) {
             LockGuard g((char*)world);
-            unsigned long long* pendingArr = &((Struct_14104e3f0_this*)this)->pendingRemoveEntities;  // src: GUESS (medium) pending object array
+            unsigned long long* pendingArr = (unsigned long long*)this->pendingRemoveEntities;  // src: GUESS (medium) pending object array
             s64 lo = keepCount;
             long long hi = count;
             if (lo < hi) {

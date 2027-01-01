@@ -59,14 +59,6 @@ struct Struct_p_p_2 {
 }
 
 namespace {
-// Struct_VATS_target: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_VATS_target {
-    unsigned char _pad_0[0xB8];
-    void* unkB8;  // B8
-};
-}
-
-namespace {
 // Struct_140679a70_140679a70: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140679a70_140679a70 {
     unsigned char _pad_0[0x20];
@@ -657,7 +649,7 @@ void Actor::ExitFurniture() {
 // vf8 = GetActorValue, vf10 = GetPermanentActorValue; retail keeps a2 in EDX for the first call.
 float Actor::GetActorValuePercentage(uint32_t actorValue /* src: GUESS (high) */) {
     SKD_FN(140679a00);
-    ActorValueOwner* actorValueOwner = (ActorValueOwner*)&(((Struct_VATS_target*)this)->unkB8);  // src: GUESS (medium)
+    ActorValueOwner* actorValueOwner = &static_cast<ActorValueOwner&>(*this);  // src: GUESS (medium)
     float permanentValue = actorValueOwner->GetPermanentActorValue(actorValue);  // src: GUESS (medium)
     if (permanentValue == 0.0f)
         return kFloat_1_copy10;
@@ -1440,7 +1432,7 @@ void Actor::HitMe(float* arData /* name src: FO4_PDB */) {
                 ra = fRumbleHitStrength;
                 rb = fRumbleHitTime;
                 if (((VATS*)VATS_pInstance)->mode != 0) {
-                    if (((VATS*)VATS_pInstance)->unk78 && ((UI*)UI_pInstance)->numPausesGame == 0) ((VATS*)VATS_pInstance)->unk78 = false;
+                    if (((VATS*)VATS_pInstance)->wantsStranger && ((UI*)UI_pInstance)->numPausesGame == 0) ((VATS*)VATS_pInstance)->wantsStranger = false;
                     rb *= g_BSTimer_SetGlobalTimeMultiplier_float;
                 }
             }

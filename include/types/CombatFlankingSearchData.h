@@ -35,16 +35,16 @@ struct CombatFlankingSearchData : public CombatObject {
 
     // flat union member was: const CombatFlankingSearchData_vtbl* vtbl;    // classhdr: vtable access
 
-    uint8_t startLocation[12];                // 10  std::uint8_t [0xC]  // src: FO4_PDB +0x10 (old: unk10)
-    uint8_t goalLocation[12];                 // 1C  std::uint8_t [0xC]  // src: FO4_PDB +0x1C (old: unk1C)
-    uint8_t startDirection[12];               // 28  std::uint8_t [0xC]  // src: FO4_PDB +0x28 (old: unk28)
+    clib::NiPoint3 startLocation;             // 10  std::uint8_t [0xC]  // src: FO4_PDB +0x10 (old: unk10)
+    clib::NiPoint3 goalLocation;              // 1C  std::uint8_t [0xC]  // src: FO4_PDB +0x1C (old: unk1C)
+    clib::NiPoint3 startDirection;            // 28  std::uint8_t [0xC]  // src: FO4_PDB +0x28 (old: unk28)
     uint8_t chosenLocation[12];               // 34  std::uint8_t [0xC]  // src: FO4_PDB +0x34 (old: unk34)
-    uint8_t startAngle[4];                    // 40  std::uint8_t [0x4]  // src: FO4_PDB (confidence: medium) CombatFlankingSearchData::fStartAngle (old: unk40)
-    uint8_t goalAngle[4];                     // 44  std::uint8_t [0x4]  // src: FO4_PDB (confidence: high) CombatFlankingSearchData::fGoalAngle (old: unk44)
-    uint8_t currentAngle[4];                  // 48  std::uint8_t [0x4]  // src: FO4_PDB (confidence: high) CombatFlankingSearchData::fCurrentAngle (old: unk48)
-    uint8_t startDistance[4];                 // 4C  std::uint8_t [0x4]  // src: FO4_PDB (confidence: medium) CombatFlankingSearchData::fStartDistance (old: unk4C)
-    uint8_t flankDistance[4];                 // 50  std::uint8_t [0x4]  // src: FO4_PDB (confidence: medium) CombatFlankingSearchData::fFlankDistance (old: unk50)
-    uint8_t range[4];                         // 54  std::uint8_t [0x4]  // src: FO4_PDB (confidence: medium) CombatFlankingSearchData::fRange (old: unk54)
+    float startAngle;                         // 40  std::uint8_t [0x4]  // src: FO4_PDB (confidence: medium) CombatFlankingSearchData::fStartAngle (old: unk40)
+    float goalAngle;                          // 44  std::uint8_t [0x4]  // src: FO4_PDB (confidence: high) CombatFlankingSearchData::fGoalAngle (old: unk44)
+    float currentAngle;                       // 48  std::uint8_t [0x4]  // src: FO4_PDB (confidence: high) CombatFlankingSearchData::fCurrentAngle (old: unk48)
+    float startDistance;                      // 4C  std::uint8_t [0x4]  // src: FO4_PDB (confidence: medium) CombatFlankingSearchData::fStartDistance (old: unk4C)
+    float flankDistance;                      // 50  std::uint8_t [0x4]  // src: FO4_PDB (confidence: medium) CombatFlankingSearchData::fFlankDistance (old: unk50)
+    float range;                              // 54  std::uint8_t [0x4]  // src: FO4_PDB (confidence: medium) CombatFlankingSearchData::fRange (old: unk54)
     uint8_t direction[8];                     // 58  std::uint8_t [0x8]  // src: FO4_PDB (confidence: medium) CombatFlankingSearchData::uiDirection (old: unk58)
 
     // ---- class methods (classhdr.py) ----

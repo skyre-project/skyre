@@ -173,7 +173,7 @@ struct Flee : Mid {
     __forceinline Flee(void* target /* src: GUESS (medium) */, void* arg3 /* src: GUESS (low) */, void* arg4 /* src: GUESS (low) */) {
         FleePackage* self = (FleePackage*)this;  // src: GUESS (high) (package base pointer used by all field writes)
         self->fleePointX = 0;
-        self->unk100 = 0;
+        self->fleePointZ = 0;
         *(void**)&self->teleportDoorHandle = 0;
         ((TESPackage*)self)->SetPackType(0x16);
         self->packData.packFlags |= 6;
@@ -209,7 +209,7 @@ struct Flee : Mid {
         ((TESPackage*)self)->SetIsCreated(true);
         *(float*)&self->fleePointX = NiPoint3_ZERO;
         ((float*)&self->fleePointX)[1] = g_HighProcessData_ctor_float;
-        *(float*)&self->unk100 = g_HighProcessData_ctor_float_2;
+        *(float*)&self->fleePointZ = g_HighProcessData_ctor_float_2;
         *(unsigned*)&self->fleeTimer[0] = 0xBF800000u;
         *(unsigned short*)&self->fleeSucceeded[0] = 0;
         *(void**)&self->teleportDoorHandle = 0;

@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include "skd.h"
 
+struct CombatDisableActionController;
 struct BGSLoadGameBuffer;  // classhdr: method type
 struct BGSSaveGameBuffer;  // classhdr: method type
 struct CombatBehaviorFlyingAttack {
@@ -17,7 +18,7 @@ struct CombatBehaviorFlyingAttack {
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     void* path;                              // 00  // src: FO4_PDB (confidence: medium) (CombatBehaviorFlyingAttack::spPath)
     void* targetSelector;                    // 08  // src: FO4_PDB (confidence: high) CombatBehaviorFlyingAttack::spTargetSelector (new target selector stored and updated in Enter)
-    unsigned char disableActionController[0x8]; // 10  // src: FO4_PDB (confidence: high) CombatBehaviorFlyingAttack::spDisableActionController (new disable action controller stored after the selector)
+    CombatDisableActionController* disableActionController;// 10  // src: FO4_PDB (confidence: high) CombatBehaviorFlyingAttack::spDisableActionController (new disable action controller stored after the selector)
     uint32_t targetLocation;                 // 18  // src: FO4_PDB (confidence: medium) (CombatBehaviorFlyingAttack::TargetLocation)
     uint32_t targetLocationY;                // 1C  // src: FO4_PDB (confidence: high) CombatBehaviorFlyingAttack::TargetLocation.y (copied from the target position)
     uint32_t targetLocationZ;                // 20  // src: FO4_PDB (confidence: high) CombatBehaviorFlyingAttack::TargetLocation.z (copied from the target position)

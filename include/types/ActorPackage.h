@@ -44,7 +44,12 @@ struct ActorPackage {
     uint32_t currentProcedureIndex;           // 1C  std::uint32_t  // src: FO4_PDB (confidence: high) ActorPackage::iCurrentProcedureIndex (old: unk1C)
     uint32_t packageStartTime;                // 20  std::uint32_t  // src: FO4_PDB (confidence: high) ActorPackage::fPackageStartTime (old: unk20)
     uint32_t modifiedPackageFlag;             // 24  std::uint32_t  // src: FO4_PDB (confidence: medium) ActorPackage::iModifiedPackageFlag (old: unk24)
+    uint16_t modifiedInterruptFlag;           // 28  src: FO4_PDB (confidence: medium) ActorPackage::iModifiedInterruptFlag
+    unsigned char _pad_2A[0x1];
+    uint8_t preferredSpeed;                   // 2B  src: FO4_PDB (confidence: medium) ActorPackage::ucPreferredSpeed
+    unsigned char _pad_2C[0x4];
 };
+static_assert(sizeof(ActorPackage) == 0x30, "ActorPackage layout");  // size: Fallout 4's class, whose members fit everywhere the methods here read
 static_assert(offsetof(ActorPackage, package) == 0x08, "ActorPackage layout");
 static_assert(offsetof(ActorPackage, packageData) == 0x10, "ActorPackage layout");
 static_assert(offsetof(ActorPackage, unk18) == 0x18, "ActorPackage layout");

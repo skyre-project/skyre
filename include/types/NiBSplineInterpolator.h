@@ -13,6 +13,8 @@
 #include "skd.h"
 #include "types/NiInterpolator.h"
 
+struct NiBSplineBasisData;
+struct NiBSplineData;
 struct BSDynamicTriShape;
 struct BSFadeNode;
 struct BSGeometry;
@@ -137,6 +139,8 @@ struct NiBSplineInterpolator : public NiInterpolator {
 
     float startTime;                          // 18  // src: FNV_XBOX_PDB
     float endTime;                            // 1C  // src: FNV_XBOX_PDB
+    void* splineData;                         // 20  // src: GUESS (confidence: high) (passed as the NiBSplineData to the value evaluation in Update)
+    void* basisData;                          // 28  // src: GUESS (confidence: high) (passed to GetValueDegree3, which builds the degree 3 basis from it)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD char Update(NiStream* kStream /* name src: FO4_PDB */); // sub_140f97620
@@ -148,7 +152,7 @@ struct NiBSplineInterpolator : public NiInterpolator {
     SKD_METHOD void* CopyMembers(void* pkDest__p, NiCloningProcess* kCloning /* name src: FO4_PDB */); // sub_140f97450
 };
 
-static_assert(sizeof(NiBSplineInterpolator) == 0x20, "NiBSplineInterpolator layout");
+static_assert(sizeof(NiBSplineInterpolator) == 0x30, "NiBSplineInterpolator layout");  // size: Fallout 4's class, whose members fit everywhere the methods here read
 static_assert(offsetof(NiBSplineInterpolator, _refCount) == 0x08, "NiBSplineInterpolator layout");
 static_assert(offsetof(NiBSplineInterpolator, unk0C) == 0x0C, "NiBSplineInterpolator layout");
 static_assert(offsetof(NiBSplineInterpolator, lastTime) == 0x10, "NiBSplineInterpolator layout");

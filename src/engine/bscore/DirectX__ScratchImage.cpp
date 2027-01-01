@@ -160,7 +160,7 @@ int DirectX__ScratchImage::Initialize(void* req__p) {
     pool->unk30 = outSize;
     pool->miscFlags = req->miscFlags & 4;
     pool->unk3C = req->format;
-    pool->unk40 = req->dimension;
+    pool->dimension = req->dimension;
 
     DirectX_DetermineImageArray(&pool->width, 0, &outCount, &outAux);
     count = outCount;
@@ -194,16 +194,15 @@ int DirectX__ScratchImage::Initialize(void* req__p) {
 // sub_141020dc0: validates args (edx-1 <= 0x62, non-null r8/r9), calls sub_141020e20 with flag 1, sets obj+0x40=2 on success.
 int DirectX__ScratchImage::Initialize1D(int index /* src: GUESS (low) */, void* ptrA__p, void* ptrB__p, void* ptrC__p) {
     SKD_FN(141020dc0);
-    Struct_141020dc0* self /* src: GUESS (medium) */ = (Struct_141020dc0*)this;
     Opaque_141020dc0_ptrA* ptrA /* src: GUESS (low) */ = (Opaque_141020dc0_ptrA*)ptrA__p;
     Opaque_141020dc0_ptrB* ptrB /* src: GUESS (low) */ = (Opaque_141020dc0_ptrB*)ptrB__p;
     Opaque_141020dc0_ptrC* ptrC /* src: GUESS (low) */ = (Opaque_141020dc0_ptrC*)ptrC__p;
     // index must be 1..99 and both pointers must be non-null, else E_INVALIDARG
     if ((unsigned)(index - 1) > 0x62 || !ptrA || !ptrB)
         return (int)0x80070057;
-    int hr = DirectX_ScratchImage_Initialize2D(self, index, ptrA, 1, ptrB, ptrC);  // src: GUESS (high)
+    int hr = DirectX_ScratchImage_Initialize2D((Struct_141020dc0*)this, index, ptrA, 1, ptrB, ptrC);  // src: GUESS (high)
     if (hr >= 0) {
-        self->dimension = 2;
+        this->dimension = 2;
         return 0;
     }
     return hr;  // src: GUESS (low)
@@ -213,15 +212,14 @@ int DirectX__ScratchImage::Initialize1D(int index /* src: GUESS (low) */, void* 
 // Validates args, forwards to sub_141020e20 with 6*count, and sets flag 0x4 at +0x38 on success.
 int DirectX__ScratchImage::InitializeCube(int bufferIndex /* src: GUESS (low) */, void* triangleBuffer /* src: GUESS (low) */, void* indexBuffer /* src: GUESS (low) */, u64 count /* src: GUESS (medium) */, void* allocParam__p) {
     SKD_FN(141021140);
-    Struct_141020dc0* self /* src: GUESS (medium) */ = (Struct_141020dc0*)this;
     Opaque_141021140_allocParam* allocParam /* src: GUESS (low) */ = (Opaque_141021140_allocParam*)allocParam__p;
     // Argument check: bufferIndex must be in [1, 99], and triangleBuffer/indexBuffer/count must be non-zero.
     if ((unsigned)(bufferIndex - 1) > 0x62 || !triangleBuffer || !indexBuffer || !count)
         return (int)0x80070057;
-    int result = ((int (*)(Struct_141020dc0* a1, int a2, void* a3, void* a4, unsigned long long a5, void* a6))DirectX_ScratchImage_Initialize2D)(self, bufferIndex, triangleBuffer, indexBuffer, 6 * count, allocParam);  // 6 bytes per item
+    int result = ((int (*)(Struct_141020dc0* a1, int a2, void* a3, void* a4, unsigned long long a5, void* a6))DirectX_ScratchImage_Initialize2D)((Struct_141020dc0*)this, bufferIndex, triangleBuffer, indexBuffer, 6 * count, allocParam);  // 6 bytes per item
     if (result >= 0) {
         // Set flag 0x4 at +0x38 on success.
-        self->miscFlags |= 4u;
+        this->miscFlags |= 4u;
         return 0;
     }
     return result;
@@ -232,7 +230,6 @@ int DirectX__ScratchImage::InitializeCube(int bufferIndex /* src: GUESS (low) */
 // sub_141020e20 = ScratchImage::Initialize; sub_14102c1c0 = CopyPixelDataFillAlpha (names from the known-function list)
 int DirectX__ScratchImage::InitializeFromImage(void* desc__p, bool validate /* src: GUESS (medium) */) {
     SKD_FN(1410211b0);
-    Struct_141020dc0* dst /* src: GUESS (medium) */ = (Struct_141020dc0*)this;
     Struct_1410211b0_desc* desc /* src: GUESS (medium) */ = (Struct_1410211b0_desc*)desc__p;
     unsigned long long elemCount = desc->elemCount;  // src: GUESS (medium)
     int hr;  // src: GUESS (medium)
@@ -241,16 +238,16 @@ int DirectX__ScratchImage::InitializeFromImage(void* desc__p, bool validate /* s
         int typeId = desc->typeId;  // src: GUESS (medium)
         // typeId must be in 1..0x63 and the source pointer must be set
         if ((unsigned)(typeId - 1) <= 0x62 && srcData) {
-            hr = ((unsigned int (*)(void* a1, int a2, void* a3, void* a4, void* a5, unsigned long long a6))DirectX_ScratchImage_Initialize2D)(dst, typeId, (void*)srcData, (void*)1, (void*)1, 1);  // src: GUESS (low)
+            hr = ((unsigned int (*)(void* a1, int a2, void* a3, void* a4, void* a5, unsigned long long a6))DirectX_ScratchImage_Initialize2D)(this, typeId, (void*)srcData, (void*)1, (void*)1, 1);  // src: GUESS (low)
             if (hr < 0)
                 return hr;  // src: GUESS (low)
-            dst->dimension = 2;
+            this->dimension = 2;
             hr = 0;
         } else {
             hr = 0x80070057;
         }
     } else {
-        hr = ((unsigned int (*)(void* a1, int a2, void* a3, void* a4, void* a5, unsigned long long a6))DirectX_ScratchImage_Initialize2D)(dst, desc->typeId, (void*)desc->width, (void*)elemCount, (void*)1, 1);  // src: GUESS (low)
+        hr = ((unsigned int (*)(void* a1, int a2, void* a3, void* a4, void* a5, unsigned long long a6))DirectX_ScratchImage_Initialize2D)(this, desc->typeId, (void*)desc->width, (void*)elemCount, (void*)1, 1);  // src: GUESS (low)
     }
     if (hr >= 0) {
         unsigned long long srcPtr = desc->pixels;  // src: GUESS (medium)
@@ -259,17 +256,17 @@ int DirectX__ScratchImage::InitializeFromImage(void* desc__p, bool validate /* s
         u64 elemIndex;  // src: GUESS (medium)
         unsigned long long srcStride;  // src: GUESS (medium)
         unsigned long long dstStride;  // src: GUESS (medium)
-        if (srcPtr && (dstDesc = (Struct_1410211b0*)dst->images, (dstPtr = dstDesc->unk28) != 0)) {
+        if (srcPtr && (dstDesc = (Struct_1410211b0*)this->images, (dstPtr = dstDesc->unk28) != 0)) {
             elemIndex = 0;
             if (desc->elemCount) {
                 srcStride = desc->stride;
-                dstStride = *(unsigned long long*)((unsigned long long)dst->images + 0x18);
+                dstStride = *(unsigned long long*)((unsigned long long)this->images + 0x18);
                 do {
                     DirectX_CopyScanline(dstPtr, dstStride, srcPtr, srcStride, desc->typeId, 0);
                     ++elemIndex;
                     srcStride = desc->stride;
                     srcPtr += srcStride;
-                    dstStride = *(unsigned long long*)((unsigned long long)dst->images + 0x18);
+                    dstStride = *(unsigned long long*)((unsigned long long)this->images + 0x18);
                     dstPtr += dstStride;
                 } while (elemIndex < desc->elemCount);
             }
@@ -285,13 +282,12 @@ int DirectX__ScratchImage::InitializeFromImage(void* desc__p, bool validate /* s
 // Validates (ptr, count % 6 == 0) args, calls sub_1410212e0, on success sets flags |= 4 at +0x38.
 int DirectX__ScratchImage::InitializeCubeFromImages(void* buffer__p, size_t count /* src: GUESS (medium) */) {
     SKD_FN(141021510);
-    Struct_141020dc0* self /* src: GUESS (medium) */ = (Struct_141020dc0*)this;
     Opaque_141021510_buffer* buffer /* src: GUESS (medium) */ = (Opaque_141021510_buffer*)buffer__p;
     if (!buffer || !count || count != 6 * (count / 6))
         return (int)0x80070057;
-    int hr = DirectX_ScratchImage_InitializeArrayFromImages(self, buffer, count, 0);  // src: GUESS (medium)
+    int hr = DirectX_ScratchImage_InitializeArrayFromImages((Struct_141020dc0*)this, buffer, count, 0);  // src: GUESS (medium)
     if (hr >= 0) {
-        self->miscFlags |= 4u;  // set flag bit 2 on success
+        this->miscFlags |= 4u;  // set flag bit 2 on success
         return 0;
     }
     return hr;  // src: GUESS (low)

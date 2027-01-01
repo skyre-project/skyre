@@ -2153,27 +2153,26 @@ long long NavMesh::ScaleVerticesAndBuildGrid(float* ctx /* src: GUESS (low) */) 
 // sub_1404bfb90: recursive flood-fill over triangle adjacency
 void NavMesh::FloodFillVisit(unsigned short triIndex /* src: GUESS (medium) */, void* callbackCtx__p) {
     SKD_FN(1404bfb90);
-    Struct_1404bfb90_self* self /* src: GUESS (medium) */ = (Struct_1404bfb90_self*)this;
     Opaque_1404bfb90_callbackCtx* callbackCtx /* src: GUESS (low) */ = (Opaque_1404bfb90_callbackCtx*)callbackCtx__p;
-    if ((uint32_t)triIndex <= self->triangleCount) {
-        char* base = (char*)self->triangles;
+    if ((uint32_t)triIndex <= this->triangles.size) {
+        char* base = (char*)this->triangles.data;
         size_t offset = (size_t)triIndex << 4;
         uint32_t flags = *(uint32_t*)(base + offset + 0xC);
         if (((flags >> 11) & 1) == 0) {
             // visit callback runs only on first visit of this triangle
             if (callbackCtx) {
                 BSTScrapArray_UInt16_PushBack((char*)callbackCtx, &triIndex);
-                base = (char*)self->triangles;
+                base = (char*)this->triangles.data;
             }
             *(uint32_t*)(base + offset + 0xC) |= 0x800u;
             size_t edge_off = offset + 6;
             uint32_t mask = 1;
             size_t count = 3;
             do {
-                char* cur_base = (char*)self->triangles;
+                char* cur_base = (char*)this->triangles.data;
                 uint16_t neighbor = *(uint16_t*)(cur_base + edge_off);
                 if (neighbor != 0xFFFF && (*(uint32_t*)(cur_base + offset + 0xC) & mask) == 0) {
-                    NavMesh_FloodFillVisit(self, neighbor, callbackCtx);
+                    NavMesh_FloodFillVisit((Struct_1404bfb90_self*)this, neighbor, callbackCtx);
                 }
                 mask = _rotl(mask, 1);
                 edge_off += 2;

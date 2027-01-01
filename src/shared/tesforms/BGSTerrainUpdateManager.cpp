@@ -334,13 +334,12 @@ static_assert(sizeof(Struct_14051c0d0_entry) == 0x18, "Struct_14051c0d0_entry la
 // Loop over element array (base at +0, count at +0x10): virtual probe/process/release, compact via sub_140ce0980, final flush via sub_1401aa1a0.
 void BGSTerrainUpdateManager::ProcessUpdates() {
     SKD_FN(14051b560);
-    Struct_140516c90* list /* src: GUESS (medium) */ = (Struct_140516c90*)this;
     char flushNeeded = 0;  // src: GUESS (medium) set when an element was released
     unsigned index = 0;  // src: GUESS (medium) current element index
-    if (list->queuedUpdateCount) {
+    if (this->pendingUpdates.size) {
         for (;;) {
             size_t byteOffset = 8 * (size_t)index;  // src: GUESS (medium) element pointer slot offset
-            BGSQueuedTerrainUpdate* elem = (BGSQueuedTerrainUpdate*)*(char**)((char*)list->queuedUpdates + byteOffset);  // src: GUESS (medium) element object
+            BGSQueuedTerrainUpdate* elem = (BGSQueuedTerrainUpdate*)*(char**)((char*)this->pendingUpdates.data + byteOffset);  // src: GUESS (medium) element object
             char probeResult = ((char (*)(char*))(*(BGSQueuedTerrainUpdate_vtbl**)elem)->CheckValid)((char*)elem);  // src: GUESS (low) virtual probe
             Struct_14051b560_vtbl* vtbl = (Struct_14051b560_vtbl*)*(char**)elem;  // src: GUESS (low) element vtable
             if (probeResult) {
@@ -354,23 +353,23 @@ void BGSTerrainUpdateManager::ProcessUpdates() {
                 elem->Cancel();
             }
             {
-                char* current = *(char**)((char*)list->queuedUpdates + byteOffset);  // src: GUESS (medium) reloaded element
+                char* current = *(char**)((char*)this->pendingUpdates.data + byteOffset);  // src: GUESS (medium) reloaded element
                 if (current)
                     ((PolymorphicObject*)current)->DeletingDtor(1);
             }
             {
-                unsigned count = list->queuedUpdateCount;  // src: GUESS (medium) element count
+                unsigned count = this->pendingUpdates.size;  // src: GUESS (medium) element count
                 if (count == 1) {
-                    if (list->queuedUpdates) {
-                        list->queuedUpdateCount = 0;
+                    if (this->pendingUpdates.data) {
+                        this->pendingUpdates.size = 0;
                     }
                     goto done;
                 }
-                BSTArrayBase_MoveItems(&list->queuedUpdateCount, list->queuedUpdates, index, index + 1, count - index - 1, 8);
-                --list->queuedUpdateCount;
+                BSTArrayBase_MoveItems(&this->pendingUpdates.size, this->pendingUpdates.data, index, index + 1, count - index - 1, 8);
+                --this->pendingUpdates.size;
             }
         reload: {
-            unsigned count = list->queuedUpdateCount;  // src: GUESS (medium) element count
+            unsigned count = this->pendingUpdates.size;  // src: GUESS (medium) element count
             if (index >= count)
                 goto done;
         }
@@ -405,12 +404,11 @@ void BGSTerrainUpdateManager::CancelAllUpdates() {
 // tasks and appends them to the array.
 char BGSTerrainUpdateManager::RequestTerrainExistence(BGSTerrainNode* terrainNode /* src: GUESS (high) */) {
     SKD_FN(14051b6d0);
-    Struct_140516c90* queue /* src: GUESS (medium) */ = (Struct_140516c90*)this;
     char result = 1;  // src: GUESS (medium) 0 = a task was refused
-    unsigned* taskCount = &queue->queuedUpdateCount;  // src: GUESS (medium)
+    unsigned* taskCount = &this->pendingUpdates.size;  // src: GUESS (medium)
 
     for (unsigned i = 0; i < *taskCount; i++) {
-        Struct_14051b6d0_pending* pending = (Struct_14051b6d0_pending*)((char**)queue->queuedUpdates)[i];  // src: GUESS (medium)
+        Struct_14051b6d0_pending* pending = (Struct_14051b6d0_pending*)((char**)this->pendingUpdates.data)[i];  // src: GUESS (medium)
         if (pending->taskState == 1) {
             typedef unsigned (*Fn)(char*);
             Fn getState = ((Fn)((const BGSQueuedObjectInitialLoad_vtbl*)pending->unk00)->QUpdateType);  // src: GUESS (medium) vslot 5; class: GUESS (confidence: medium) (read, not recorded)
@@ -464,7 +462,7 @@ char BGSTerrainUpdateManager::RequestTerrainExistence(BGSTerrainNode* terrainNod
                 }
                 result = 1;
             }
-            push((char*)queue, (char*)task);
+            push((char*)this, (char*)task);
         } else {
             Struct_14051b6d0_held* held = nullptr;  // src: GUESS (medium) reference taken for the release below
             if (BGSBtrDB_Request(&held, (Struct_140510210*)terrainNode, (flags >> 0x15) & 0x3FC, terrainNode->baseCellX, terrainNode->baseCellY) == 1) {
@@ -489,7 +487,7 @@ char BGSTerrainUpdateManager::RequestTerrainExistence(BGSTerrainNode* terrainNod
                         task->ref = newRef;
                         BSResource_ReleaseEntryRef_14e00(oldRef);
                     }
-                    push((char*)queue, (char*)task);
+                    push((char*)this, (char*)task);
                 } else {
                     typedef void (*Fn0)(char*, int);
                     ((PolymorphicObject*)task)->DeletingDtor(1);
@@ -528,7 +526,7 @@ char BGSTerrainUpdateManager::RequestTerrainExistence(BGSTerrainNode* terrainNod
             task->terrainNode = (char*)terrainNode;
             BGSBtrDB_Request(&task->ref, (Struct_140510210*)terrainNode, (terrainNode->nodeState >> 0x15) & 0x3FC, terrainNode->baseCellX, terrainNode->baseCellY);
         }
-        push((char*)queue, (char*)task);
+        push((char*)this, (char*)task);
     }
     return result;
 }
@@ -539,20 +537,19 @@ char BGSTerrainUpdateManager::RequestTerrainExistence(BGSTerrainNode* terrainNod
 // locals: src: GUESS (confidence: high) (named from their use)
 char BGSTerrainUpdateManager::RequestObjectExistence(Struct_140510210* terrainNode /* src: GUESS (high) */) {
     SKD_FN(14051bbc0);
-    Struct_140516c90* updates /* src: GUESS (high) */ = (Struct_140516c90*)this;
     BGSTerrainNode* const node = (BGSTerrainNode*)terrainNode;
-    if (IsOnItsWay(updates, node)) return true;
+    if (IsOnItsWay((const Struct_140516c90*)this, node)) return true;
     if (BGSTerrainManager_bLoadScreen) UnloadAround(node);
     BGSTerrainNode* const coarse = CoarserWithObjects(node);
     bool hasObjects = true;
     const unsigned state = node->nodeState;
     if (state & kWantsObjects) {
         if (!coarse)
-            hasObjects = QueueFirstLoad(updates, node);
+            hasObjects = QueueFirstLoad((Struct_140516c90*)this, node);
         else if (!(state & kHasNoObjects))
-            QueueUpgrade(updates, coarse);
+            QueueUpgrade((Struct_140516c90*)this, coarse);
     }
-    if (node->nodeState & kWantsCoarserObjects) QueueDowngrade(updates, node);
+    if (node->nodeState & kWantsCoarserObjects) QueueDowngrade((Struct_140516c90*)this, node);
     return hasObjects;
 }
 

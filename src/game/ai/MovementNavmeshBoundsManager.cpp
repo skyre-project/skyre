@@ -49,13 +49,6 @@ struct Struct_141212790_arr {
     unsigned _pad_0C;
     unsigned size;  // 10  src: GUESS (medium)
 };
-// Struct_141212790_self: lock word at +4, then the array at +0x10; src: SHAPE (docs/naming.md)
-struct Struct_141212790_self {
-    unsigned char _pad_0[4];
-    unsigned long lock;  // 04 lock  src: GUESS (medium)
-    unsigned char _pad_8[8];
-    Struct_141212790_arr operations;  // 10  src: GUESS (medium)
-};
 }
 namespace {
 // Struct_141212860_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -77,11 +70,10 @@ extern "C" void BSTArray_dtor_12bf0(void* p);  // 141212bf0
 // Lock-guarded BSTArray insert of *a2 (AddRef'd), guard released via RAII; returns 1.
 char MovementNavmeshBoundsManager::AddOperation(void* item__p) {
     SKD_FN(141212790);
-    Struct_141212790_self* self /* src: GUESS (medium) */ = (Struct_141212790_self*)this;
     Struct_141212790_item* item /* src: GUESS (medium) */ = (Struct_141212790_item*)item__p;
     LockGuard guard;  // RAII release of the lock taken below  // src: GUESS (low)
-    BSAutoLock_BSSpinLock_ctor(&guard.p, &self->lock);
-    Struct_141212790_arr* arr = &self->operations;  // src: GUESS (medium) array header base
+    BSAutoLock_BSSpinLock_ctor(&guard.p, &this->lock);
+    Struct_141212790_arr* arr = (Struct_141212790_arr*)&this->buildObstacleQueries;  // src: GUESS (medium) array header base
     FunctorObj functor;  // allocator functor over arr (src: GUESS (low))
     functor.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     functor.arr = arr;
@@ -98,17 +90,16 @@ char MovementNavmeshBoundsManager::AddOperation(void* item__p) {
 // sub_141212860  name: MovementNavmeshBoundsManager::RemoveAllPendingOperations  // src: FO4_PDB (?RemoveAllPendingOperations@MovementNavmeshBoundsManager@@QEAAXXZ, matched within its source file (tools: small pool), confidence: medium: score 14.7, gap 10.7)
 unsigned MovementNavmeshBoundsManager::RemoveAllPendingOperations() {
     SKD_FN(141212860);
-    Struct_141212860* self /* src: GUESS (medium) */ = (Struct_141212860*)this;
     Opaque_141212860_lockGuard* lockGuard;  // src: GUESS (high)
-    unsigned status = (unsigned)(uintptr_t)BSAutoLock_BSSpinLock_ctor(&lockGuard, &self->unk04);  // src: GUESS (low)
+    unsigned status = (unsigned)(uintptr_t)BSAutoLock_BSSpinLock_ctor(&lockGuard, &this->lock);  // src: GUESS (low)
     unsigned i;  // src: GUESS (high)
-    for (i = 0; i < self->pendingOperationCount; ++i) {
+    for (i = 0; i < this->buildObstacleQueries.size; ++i) {
         status = i;
-        *(long*)(*(char**)((char*)self->pendingOperations + 8 * i) + 0x2b8) = 1;  // per-object flag
+        *(long*)(*(char**)((char*)this->buildObstacleQueries.data + 8 * i) + 0x2b8) = 1;  // per-object flag
     }
-    volatile long** slots = *(volatile long***)&self->pendingOperations;  // src: GUESS (medium)
+    volatile long** slots = (volatile long**)this->buildObstacleQueries.data;  // src: GUESS (medium)
     if (slots) {
-        status = self->pendingOperationCount;
+        status = this->buildObstacleQueries.size;
         if (status) {
             unsigned n = status;  // src: GUESS (low)
             do {
@@ -126,7 +117,7 @@ unsigned MovementNavmeshBoundsManager::RemoveAllPendingOperations() {
                 --n;
             } while (n);
         }
-        self->pendingOperationCount = 0;
+        this->buildObstacleQueries.size = 0;
     }
     volatile long* lockWord = (volatile long*)lockGuard;  // src: GUESS (high)
     if (lockWord) {

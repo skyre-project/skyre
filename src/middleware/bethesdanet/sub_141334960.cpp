@@ -28,7 +28,7 @@ extern "C" char DAT_141ad1848[];
 extern "C" void** sub_141334960(BSAsyncRequest* self, void* operation /* src: GUESS (low) */, Struct_141334960_src* src) throw(...) {
     BSAsyncRequestBase_ctor((void**)self, operation);
     *(void**)self = BSPlatform_BSAsyncRequest_std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_BSTArray_BSPlatform_BSU;
-    Struct_141334960_d* d = (Struct_141334960_d*)&self->unk48;
+    Struct_141334960_d* d = (Struct_141334960_d*)&self->callback;
     d->callbackImpl = 0;
     char* unk38 = src->function;
     if (unk38) {

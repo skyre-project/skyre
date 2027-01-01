@@ -96,13 +96,6 @@ struct Struct_140677c90_item {
 }
 
 namespace {
-// Struct_VATS_target: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_VATS_target {
-    unsigned char _pad_0[0xB8];
-    void* unkB8;  // B8
-};
-}
-namespace {
 // Struct_1402dfbd0_ownerCell: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402dfbd0_ownerCell {
     unsigned char _pad_0[0x40];
@@ -1497,7 +1490,7 @@ unsigned long long Actor::GetMood() {
 // sub_140679d00 -- v = self->+0xb8 vtbl[1](0x1e); r = |v| * 0.01; return r == 0 ? 1.0 : r.
 float Actor::GetSpeedMult() {
     SKD_FN(140679d00);
-    float actorValue = ((ActorValueOwner*)(&(((Struct_VATS_target*)this)->unkB8)))->GetActorValue(0x1e);  // src: GUESS (medium)
+    float actorValue = (&static_cast<ActorValueOwner&>(*this))->GetActorValue(0x1e);  // src: GUESS (medium)
     float scale = (actorValue < 0.0f ? -actorValue : actorValue) * 0.01f;  // src: GUESS (medium)
     if (scale == 0.0f) return 1.0f;
     return scale;  // src: GUESS (low)

@@ -41,11 +41,10 @@ static_assert(sizeof(Struct_1404a2ff0_list) == 0x10, "Struct_1404a2ff0_list layo
 // sub_1404a2620  name: PackageList::~PackageList  // src: FO4_PDB (??1PackageList@@QEAA@XZ, matched within its source file (tools: small pool), confidence: medium: score 12.2, gap 11.6)
 long long PackageList::Destruct_1404a2620() {
     SKD_FN(1404a2620);
-    Struct_1404a2c50* self /* src: GUESS (low) */ = (Struct_1404a2c50*)this;
     try {
-        PackageList_FreePackageList(self);
+        PackageList_FreePackageList((Struct_1404a2c50*)this);
     } catch (...) { throw; }
-    return sub_1404a3040(self);
+    return sub_1404a3040((Struct_1404a2c50*)this);
 }
 
 // sub_1404a2670  name: PackageList::AddPackage  // src: FO4_PDB (?AddPackage@PackageList@@QEAAXPEAVTESPackage@@@Z, best candidate within its source file (tools: small pool), confidence: medium: score 8.7, 2.5 above the next one)

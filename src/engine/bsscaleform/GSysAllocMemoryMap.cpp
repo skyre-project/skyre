@@ -306,19 +306,18 @@ long long GSysAllocMemoryMap::allocMem(u64 size /* src: GUESS (low) */, u64 alig
 // virtual: its callers may test eax). The value in al is unchanged.
 unsigned int GSysAllocMemoryMap::AllocateAtAddress(unsigned long long addr /* src: GUESS (low) */, size_t size /* src: GUESS (medium) */, unsigned long long alignment /* src: GUESS (medium) */) {
     SKD_FN(141185150);
-    Struct_1411855b0* self /* src: GUESS (medium) */ = (Struct_1411855b0*)this;
-    if (alignment < self->pageSize)
-        alignment = self->pageSize;
+    if (alignment < this->PageSize)
+        alignment = this->PageSize;
     unsigned long long aligned_size = ~(alignment - 1) & (alignment + size - 1);  // src: GUESS (medium)
-    unsigned long long slot = GSysAllocMemoryMap_findSegment((char*)self, addr);  // src: GUESS (medium)
-    Struct_141185150_entry* entry = (Struct_141185150_entry*)(&((Struct_141185150_self_el*)self)[slot].unk00);  // src: GUESS (medium)
-    ((void (*)(void*, unsigned long long, unsigned long long))(*(const _A0x3b91968a__BSScaleformSysMemMapper_vtbl**)self->memoryMapper)->UnmapPages)(self->memoryMapper, addr, aligned_size);
-    unsigned long long shift = self->pageShift;  // src: GUESS (medium)
+    unsigned long long slot = GSysAllocMemoryMap_findSegment((char*)this, addr);  // src: GUESS (medium)
+    Struct_141185150_entry* entry = (Struct_141185150_entry*)(&((Struct_141185150_self_el*)this)[slot].unk00);  // src: GUESS (medium)
+    ((void (*)(void*, unsigned long long, unsigned long long))(*(const _A0x3b91968a__BSScaleformSysMemMapper_vtbl**)this->pMapper)->UnmapPages)(this->pMapper, addr, aligned_size);
+    unsigned long long shift = this->PageShift;  // src: GUESS (medium)
     unsigned long long entry_base = entry->baseAddress;  // src: GUESS (medium)
     long long bit_offset = (long long)(addr - entry_base) >> shift;  // src: GUESS (medium)
     u64 units = aligned_size >> shift;  // src: GUESS (medium)
     unsigned long long first_word = (unsigned long long)bit_offset >> 5;  // src: GUESS (medium)
-    unsigned long long bitmap = entry->segmentSize + entry_base - (-self->pageSize & (((unsigned long long)(entry->segmentSize + 8ULL * self->pageSize - 1) >> ((unsigned char)shift + 3)) + self->pageSize - 1ULL));  // src: GUESS (low)
+    unsigned long long bitmap = entry->segmentSize + entry_base - (-this->PageSize & (((unsigned long long)(entry->segmentSize + 8ULL * this->PageSize - 1) >> ((unsigned char)shift + 3)) + this->PageSize - 1ULL));  // src: GUESS (low)
     u64 last_bit = (unsigned long long)bit_offset + units - 1;  // src: GUESS (medium)
     unsigned long long first_bit = (unsigned long long)bit_offset & 0x1F;  // src: GUESS (medium)
     unsigned long long last_bit_in_word = last_bit & 0x1F;  // src: GUESS (medium)
@@ -337,21 +336,21 @@ unsigned int GSysAllocMemoryMap::AllocateAtAddress(unsigned long long addr /* sr
         ((unsigned int*)base)[last_word] &= ByteTable_FEFFFFFF[last_bit_in_word];
     }
     entry->usedUnits -= units;
-    unsigned long long shift_again = self->pageShift;  // src: GUESS (medium)
-    self->unk30 -= units << shift_again;
-    if (!((Struct_141185150_self_el*)self)[slot + 3].unk00) {
-        unsigned long long granule = self->pageSize;  // src: GUESS (medium)
+    unsigned long long shift_again = this->PageShift;  // src: GUESS (medium)
+    this->Footprint -= units << shift_again;
+    if (!((Struct_141185150_self_el*)this)[slot + 3].unk00) {
+        unsigned long long granule = this->PageSize;  // src: GUESS (medium)
         unsigned long long end_aligned = ((unsigned long long)(entry->segmentSize + 8 * granule - 1) >> ((unsigned char)shift_again + 3)) + granule - 1;  // src: GUESS (low)
-        ((void (*)(void*, unsigned long long, unsigned long long))(*(const _A0x3b91968a__BSScaleformSysMemMapper_vtbl**)self->memoryMapper)->UnmapPages)(self->memoryMapper, entry->segmentSize + entry->baseAddress - (end_aligned & -granule), end_aligned & ~(granule - 1));
-        ((void (*)(void*, unsigned long long, unsigned long long))(*(const _A0x3b91968a__BSScaleformSysMemMapper_vtbl**)self->memoryMapper)->vf2)(
-            self->memoryMapper, entry->baseAddress, entry->segmentSize);
-        unsigned long long count = self->segmentCount;  // src: GUESS (low)
+        ((void (*)(void*, unsigned long long, unsigned long long))(*(const _A0x3b91968a__BSScaleformSysMemMapper_vtbl**)this->pMapper)->UnmapPages)(this->pMapper, entry->segmentSize + entry->baseAddress - (end_aligned & -granule), end_aligned & ~(granule - 1));
+        ((void (*)(void*, unsigned long long, unsigned long long))(*(const _A0x3b91968a__BSScaleformSysMemMapper_vtbl**)this->pMapper)->vf2)(
+            this->pMapper, entry->baseAddress, entry->segmentSize);
+        unsigned long long count = this->NumSegments;  // src: GUESS (low)
         if (slot + 1 < count) {
             crt_memmove(&entry->baseAddress, (unsigned long long*)entry + 10, 0x18 * (count - slot) - 0x18);
-            count = self->segmentCount;
+            count = this->NumSegments;
         }
-        self->unk340 = 0xFFFFFFFFFFFFFFFFULL;
-        self->segmentCount = count - 1;
+        this->LastSegment = 0xFFFFFFFFFFFFFFFFULL;
+        this->NumSegments = count - 1;
     }
     return 1;
 }

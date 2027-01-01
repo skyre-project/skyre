@@ -225,19 +225,17 @@ unsigned int CombatMagicCasterScript::GetObjectType_140850cf0() {
 // sub_14084cb60  name: CombatMagicCasterScript::CombatMagicCasterScript  // src: GUESS (confidence: high) (writes three vtable pointers in sequence, addrefs the held object at +0x10, stores a virtual call re)
 Struct_14084cb60* CombatMagicCasterScript::Construct_14084cb60(CombatInventoryItemMagicT* inner /* src: GUESS (medium) */) {
     SKD_FN(14084cb60);
-    Struct_14084cb60* mem /* src: GUESS (high) */ = (Struct_14084cb60*)this;  // src: GUESS (confidence: medium) (read off the code: inner -> CombatInventoryItemMagicT)
-    Struct_14084cb60* self = mem;  // src: GUESS (high)
-    self->unk00 = NiRefObject_vftable;
-    self->_refCount = 0;
+    *(void**)this = NiRefObject_vftable;
+    this->_refCount = 0;
     _InterlockedIncrement(&NiRefObject_ms_uiObjects);
-    self->unk00 = CombatMagicCaster_vftable;
-    self->inventoryItem = inner;
+    *(void**)this = CombatMagicCaster_vftable;
+    this->inventoryItem = (CombatInventoryItemMagic*)inner;
     if (inner) {
         // addref the held object, then reload it in case the field changed
         _InterlockedIncrement((volatile long*)&inner->_refCount);
-        inner = (CombatInventoryItemMagicT*)self->inventoryItem;
+        inner = (CombatInventoryItemMagicT*)this->inventoryItem;
     }
-    self->magicItem = inner->GetMagic();
-    self->unk00 = CombatMagicCasterScript_vftable;
-    return mem;
+    this->magicItem = (MagicItem*)inner->GetMagic();
+    *(void**)this = CombatMagicCasterScript_vftable;
+    return (Struct_14084cb60*)this;
 }

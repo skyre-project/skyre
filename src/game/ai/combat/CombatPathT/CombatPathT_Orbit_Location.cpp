@@ -31,15 +31,6 @@ static_assert(sizeof(Struct_1408eb9a0_held) == 0x10, "Struct_1408eb9a0_held layo
 }
 
 namespace {
-// Struct_1408eb8d0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408eb8d0_this {
-    unsigned char _pad_0[0x50];
-    unsigned char destination[0x8];  // 50  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408eb8d0_this) == 0x58, "Struct_1408eb8d0_this layout");
-}
-
-namespace {
 // Struct_1408eb9a0_owner: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408eb9a0_owner {
     unsigned char _pad_0[0x118];
@@ -84,7 +75,7 @@ void* CombatPathT_Orbit_Location::SaveGame_1408eb8d0(BGSSaveGameBuffer* writer /
     SKD_FN(1408eb8d0);
     ((CombatPath*)this)->CombatPath::SaveGame(writer);
     CombatPathRequestOrbit_SaveGame((char*)&this->request, writer);
-    return CombatPathDestinationLocation_SaveGame((CombatPathT*)((Struct_1408eb8d0_this*)this)->destination, writer);
+    return CombatPathDestinationLocation_SaveGame((CombatPathT*)this->destination, writer);
 }
 // sub_1408eb910  name: CombatPathT<CombatPathRequestOrbit,CombatPathDestinationLocation>::LoadGame  // src: LE_MAP (?LoadGame@?$CombatPathT@VCombatPathRequestOrbit@@VCombatPathDestinationLocation@@@@UAEXPAVBGSLoadGameBuffer@@@Z, matched by vtable slot 0x4 of ?$CombatPathT@VCombatPathRequestOrbit@@VCombatPathDestinationLocation@@)
 // sub_1408eb910: call three init/update helpers on the object; if state at +0x14 == 6, call sub_1408d8fd0.
@@ -93,7 +84,7 @@ void CombatPathT_Orbit_Location::LoadGame_1408eb910(BGSLoadGameBuffer* buf /* sr
     SKD_FN(1408eb910);
     ((CombatPath*)this)->CombatPath::LoadGame(buf);
     CombatPathRequestOrbit_LoadGame(&this->request, buf);
-    CombatPathDestinationLocation_LoadGame(((Struct_1408eb8d0_this*)this)->destination, buf);
+    CombatPathDestinationLocation_LoadGame(&this->destination, buf);
     // state is unsigned char[4] at +0x14; compared as a 32-bit int, matching the original read
     if ((int)this->state == 6) {
         CombatPath_Queue((CombatPath*)this);

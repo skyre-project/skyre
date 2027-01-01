@@ -256,18 +256,6 @@ struct ResolvedRef {
 
 }
 struct BGSSaveGameBuffer;
-namespace {
-// Struct_1408acca0_self: a record only this function uses, as far as it is known; src: SHAPE (used as CombatBehaviorFlyingAttack by the code it comes from or goes to, field names from there)
-struct Struct_1408acca0_self {
-    void* path;                        // 00
-    void* targetSelector;                        // 08
-    void* disableActionController;                        // 10
-    unsigned char targetLocation[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of CombatBehaviorFlyingAttack)
-    unsigned char _pad_20[0x4];
-    unsigned char checkTargetTimerStartTime[0x4];  // 24  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1408acca0_self) == 0x28, "Struct_1408acca0_self layout");
-}
 struct VObj;
 extern "C" void AITimer_SaveGame(void* self, BGSSaveGameBuffer* stream);  // 140736e90
 extern "C" void CombatObject_Save(BGSSaveGameBuffer* stream, void* obj);  // 140854fa0
@@ -450,10 +438,9 @@ void CombatBehaviorFlyingAttack::Update() {
 // Serializes the three object pointers, a float at +0x24, and a 12-byte block at +0x18 to the stream.
 void CombatBehaviorFlyingAttack::SaveGame(BGSSaveGameBuffer* stream /* src: GUESS (medium) */) {
     SKD_FN(1408acca0);
-    Struct_1408acca0_self* self /* src: GUESS (high) */ = (Struct_1408acca0_self*)this;
-    CombatObject_Save(stream, self->path);
-    CombatObject_Save(stream, self->targetSelector);
-    CombatObject_Save(stream, self->disableActionController);
-    AITimer_SaveGame(&self->checkTargetTimerStartTime, stream);
-    stream->SaveDataEndian(&self->targetLocation, 0xCu);
+    CombatObject_Save(stream, this->path);
+    CombatObject_Save(stream, this->targetSelector);
+    CombatObject_Save(stream, this->disableActionController);
+    AITimer_SaveGame(&this->checkTargetTimerStartTime, stream);
+    stream->SaveDataEndian(&this->targetLocation, 0xCu);
 }

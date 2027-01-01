@@ -9,13 +9,6 @@
 #include <stdint.h>
 #include "types/TESModelTextureSwap.h"
 
-namespace {
-// Struct_14025b810_a0: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_14025b810_a0 {
-    unsigned char _pad_0[0x30];
-    void* modelTextureSwap;  // 30  src: GUESS (medium)
-};
-}
 struct TESFile;
 struct TESForm;
 struct TESModel;
@@ -70,7 +63,7 @@ bool BGSAddonNode::Load(TESFile* mod) {
         case 0x44534F4D:  // 'MODS'
         case 0x4C444F4D:  // 'MODL'
         case 0x54444F4D: {  // 'MODT'
-            long long* m = this ? (long long*)(&(((Struct_14025b810_a0*)this)->modelTextureSwap)) : nullptr;  // src: GUESS (low) (texture swap model block)
+            long long* m = this ? (long long*)&static_cast<TESModelTextureSwap&>(*this) : nullptr;  // src: GUESS (low) (texture swap model block)
             TESModel_LoadModelChunk((TESModel*)m, mod);
             break;
         }
@@ -79,7 +72,7 @@ bool BGSAddonNode::Load(TESFile* mod) {
             ScrapBuf buf(sz, 8);  // src: GUESS (medium) (scratch buffer for the texture swap blob)
             unsigned* p = (unsigned*)buf.ptr;  // src: GUESS (medium) (texture swap blob data)
             mod->ReadData(p, sz);
-            TESModelTextureSwap* m = (TESModelTextureSwap*)(this ? (void*)(&(((Struct_14025b810_a0*)this)->modelTextureSwap)) : nullptr);  // src: GUESS (low) (texture swap registry)
+            TESModelTextureSwap* m = (TESModelTextureSwap*)(this ? &static_cast<TESModelTextureSwap&>(*this) : nullptr);  // src: GUESS (low) (texture swap registry)
             m->UnpackTextureSwapChunkData(p, sz, mod->currentform.formVersion);
             break;
         }

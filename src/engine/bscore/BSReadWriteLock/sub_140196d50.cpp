@@ -54,7 +54,7 @@ extern "C" void sub_140196d50(ModelLoader* self /* src: GUESS (medium) */, int* 
 
     if (self->collectionEntries != nullptr) {
         Struct_140196d50_entry* entry = (Struct_140196d50_entry*)((long long)self->collectionEntries +  // src: GUESS (low)
-                                                                  (unsigned long long)(((int)self->unk74 - 1U) & hash[0]) * 0x18);  // src: GUESS (medium)
+                                                                  (unsigned long long)(((int)self->totalCount - 1U) & hash[0]) * 0x18);  // src: GUESS (medium)
         if (entry->next != 0) {
             Struct_140196d50_prev* prev = 0;  // src: GUESS (medium)
             for (;;) {
@@ -100,7 +100,7 @@ extern "C" void sub_140196d50(ModelLoader* self /* src: GUESS (medium) */, int* 
                         *(int*)&next->next = 0;
                         ((int*)next)[5] = 0;
                     }
-                    self->unk78 = self->unk78 + 1;  // removal counter
+                    self->usedCount = self->usedCount + 1;  // removal counter
                     break;
                 }
                 int* link = (int*)&entry->next;  // src: GUESS (medium)

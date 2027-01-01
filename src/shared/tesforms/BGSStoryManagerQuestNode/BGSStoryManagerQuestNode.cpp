@@ -255,19 +255,6 @@ static_assert(sizeof(Struct_1405376d0_bucket) == 0x10, "Struct_1405376d0_bucket 
 }
 extern "C" void BSTScatterTable_Resize_37af0(void* self);  // 140537af0
 namespace {
-// Struct_140538150_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140538150_self {
-    unsigned char _pad_0[0x68];
-    unsigned char flagMap[0x4];           // 68  src: GUESS (medium)
-    unsigned int capacity;                 // 6C  src: GUESS (medium)
-    unsigned char _pad_70[0x8];
-    void* sentinel;  // 78  src: GUESS (medium)
-    unsigned char _pad_80[0x8];
-    void* bucket;  // 88  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140538150_self) == 0x90, "Struct_140538150_self layout");
-}
-namespace {
 // Struct_140538150_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140538150_entry {
     unsigned long long key;           // 00  src: GUESS (medium)
@@ -715,7 +702,6 @@ void BGSStoryManagerQuestNode::Revert_140539020() {
 // find bucket entry for key, set/clear bit in its mask, store via sub_140539290
 __int64 BGSStoryManagerQuestNode::SetHashedFlagBit(unsigned long long key /* src: GUESS (high) */, unsigned bit /* src: GUESS (medium) */, bool set /* src: GUESS (medium) */) {
     SKD_FN(140538150);
-    Struct_140538150_self* self /* src: GUESS (medium) */ = (Struct_140538150_self*)this;
     unsigned long long keyCopy = key;  // src: GUESS (medium) copy of key passed by pointer below
     unsigned hash;  // src: GUESS (medium) CRC hash of key (sub_140ce25f0 is CRC32 SizeOf64)
     unsigned value;  // src: GUESS (medium) value stored via sub_140539290
@@ -725,15 +711,15 @@ __int64 BGSStoryManagerQuestNode::SetHashedFlagBit(unsigned long long key /* src
     unsigned bitMask;  // src: GUESS (high) 1 << bit
     unsigned newFlags;  // src: GUESS (medium) flags with bit set or cleared
     ((unsigned long long (*)(void* out, unsigned long long key))BSCRC32_CRC_8Bytes)(&hash, key);
-    bucket = (char*)self->bucket;
+    bucket = (char*)this->perQuestFlags.entries;
     if (bucket) {
         // bucket count is a power of two, so (count - 1) masks the hash into range
-        entry = (Struct_140538150_entry*)(bucket + 0x18ULL * ((unsigned long long)hash & (unsigned)(self->capacity - 1)));
+        entry = (Struct_140538150_entry*)(bucket + 0x18ULL * ((unsigned long long)hash & (unsigned)(this->perQuestFlags.capacity - 1)));
         if (entry->next) {
             // walk the chain until the key matches or the chain end sentinel is reached
             while (entry->key != key) {
                 entry = (Struct_140538150_entry*)entry->next;
-                if ((char*)entry == (char*)self->sentinel)
+                if ((char*)entry == (char*)this->perQuestFlags.sentinel)
                     goto done;
             }
             flags = entry->flags;
@@ -746,5 +732,5 @@ done:
     else
         newFlags = flags & ~bitMask;
     value = newFlags;
-    return ((__int64 (*)(void* tbl, unsigned long long* key, unsigned* val, unsigned* hash))BSTHashMap_Insert_39290)(&self->flagMap, &keyCopy, &value, &hash);
+    return ((__int64 (*)(void* tbl, unsigned long long* key, unsigned* val, unsigned* hash))BSTHashMap_Insert_39290)(&this->perQuestFlags.pad08, &keyCopy, &value, &hash);
 }

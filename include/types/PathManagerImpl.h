@@ -27,14 +27,18 @@ struct PathManagerImpl {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     char* taskGroupData;                     // 00  // src: GUESS (confidence: medium) (tasklet group data that is waited on for completion)
-    unsigned char _pad_8[0x20];
+    unsigned char _pad_8[0x8];
+    void* unk10;                              // 10  src: SHAPE (as its methods read it)
+    unsigned char _pad_18[0x8];
+    uint32_t pendingCount;                    // 20  src: GUESS (confidence: low) (the name its methods used for it)
+    unsigned char _pad_24[0x4];
     uint32_t state;                          // 28  // src: FO4_PDB (confidence: medium) (PathManagerImpl::eState)
-    unsigned char _pad_2C[0x4];
+    uint32_t pauseRetryCount;                 // 2C  src: FO4_PDB (confidence: high) PathManagerImpl::iPauseRetryCount
     uint32_t taskCountLock;                  // 30  // src: FO4_PDB (confidence: high) PathManagerImpl::TaskCountLock (lock taken before waiting for the running task count to reach zero)
     int32_t taskCountLockLockCount;          // 34  // src: FO4_PDB (confidence: high) PathManagerImpl::TaskCountLock.uiLockCount (lock count of the task count lock)
     uint32_t currentTaskCount;               // 38  // src: FO4_PDB (confidence: high) PathManagerImpl::iCurrentTaskCount (cancel and pause wait until it is zero)
     unsigned char _pad_3C[0x4];
-    unsigned char updateSpinLock[0x8];       // 40  // src: FO4_PDB (confidence: medium) PathManagerImpl::UpdateSpinLock (outer lock taken by cancel and pause, as Fallout 4 takes its update lock)
+    clib::BSSpinLock updateSpinLock;          // 40  // src: FO4_PDB (confidence: medium) PathManagerImpl::UpdateSpinLock (outer lock taken by cancel and pause, as Fallout 4 takes its update lock)
     uint32_t requestPauseCount;              // 48  // src: FO4_PDB (confidence: high) PathManagerImpl::uiRequestPauseCount (raised by RequestPause and lowered by Resume)
     unsigned char _pad_4C[0x4];
     void* unk50;                             // 50  // src: SHAPE (read by the update of the manager)

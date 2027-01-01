@@ -57,16 +57,16 @@ extern "C" unsigned DAT_1432550bc;
 // sub_140899ae0: copies 11 fields (3x 0xC bytes at +0x10/+0x1C/+0x28/+0x34, then 0x4-byte fields at +0x40..+0x58) via sub_140639f00.
 void CombatFlankingSearchData::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (high) */) {
     SKD_FN(140899ae0);
-    BGSSaveGameBuffer_SaveDataEndian(buf, &this->startLocation[0], 0xCu, 4u, 0u);
-    BGSSaveGameBuffer_SaveDataEndian(buf, &this->goalLocation[0], 0xCu, 4u, 0u);
-    BGSSaveGameBuffer_SaveDataEndian(buf, &this->startDirection[0], 0xCu, 4u, 0u);
+    BGSSaveGameBuffer_SaveDataEndian(buf, &this->startLocation, 0xCu, 4u, 0u);
+    BGSSaveGameBuffer_SaveDataEndian(buf, &this->goalLocation, 0xCu, 4u, 0u);
+    BGSSaveGameBuffer_SaveDataEndian(buf, &this->startDirection, 0xCu, 4u, 0u);
     BGSSaveGameBuffer_SaveDataEndian(buf, &this->chosenLocation[0], 0xCu, 4u, 0u);
-    BGSSaveGameBuffer_SaveDataEndian(buf, &this->startAngle[0], 4u, 4u, 0u);
-    BGSSaveGameBuffer_SaveDataEndian(buf, &this->goalAngle[0], 4u, 4u, 0u);
-    BGSSaveGameBuffer_SaveDataEndian(buf, &this->currentAngle[0], 4u, 4u, 0u);
-    BGSSaveGameBuffer_SaveDataEndian(buf, &this->startDistance[0], 4u, 4u, 0u);
-    BGSSaveGameBuffer_SaveDataEndian(buf, &this->flankDistance[0], 4u, 4u, 0u);
-    BGSSaveGameBuffer_SaveDataEndian(buf, &this->range[0], 4u, 4u, 0u);
+    BGSSaveGameBuffer_SaveDataEndian(buf, &this->startAngle, 4u, 4u, 0u);
+    BGSSaveGameBuffer_SaveDataEndian(buf, &this->goalAngle, 4u, 4u, 0u);
+    BGSSaveGameBuffer_SaveDataEndian(buf, &this->currentAngle, 4u, 4u, 0u);
+    BGSSaveGameBuffer_SaveDataEndian(buf, &this->startDistance, 4u, 4u, 0u);
+    BGSSaveGameBuffer_SaveDataEndian(buf, &this->flankDistance, 4u, 4u, 0u);
+    BGSSaveGameBuffer_SaveDataEndian(buf, &this->range, 4u, 4u, 0u);
     BGSSaveGameBuffer_SaveDataEndian(buf, &this->direction[0], 4u, 4u, 0u);
 }
 
@@ -136,16 +136,16 @@ void CombatFlankingSearchData::Setup(int* srcInts /* src: GUESS (low) */, float*
 void CombatFlankingSearchData::LoadGame(BGSLoadGameBuffer* buf) {
     SKD_FN(140899c20);
     LoadEndianFn load = reinterpret_cast<LoadEndianFn>(&BGSLoadGameBuffer_LoadDataEndian);
-    load(buf, &this->startLocation[0], 0xCu, 4u);
-    load(buf, &this->goalLocation[0], 0xCu, 4u);
-    load(buf, &this->startDirection[0], 0xCu, 4u);
+    load(buf, &this->startLocation, 0xCu, 4u);
+    load(buf, &this->goalLocation, 0xCu, 4u);
+    load(buf, &this->startDirection, 0xCu, 4u);
     load(buf, &this->chosenLocation[0], 0xCu, 4u);
-    load(buf, &this->startAngle[0], 4u, 4u);
-    load(buf, &this->goalAngle[0], 4u, 4u);
-    load(buf, &this->currentAngle[0], 4u, 4u);
-    load(buf, &this->startDistance[0], 4u, 4u);
-    load(buf, &this->flankDistance[0], 4u, 4u);
-    load(buf, &this->range[0], 4u, 4u);
+    load(buf, &this->startAngle, 4u, 4u);
+    load(buf, &this->goalAngle, 4u, 4u);
+    load(buf, &this->currentAngle, 4u, 4u);
+    load(buf, &this->startDistance, 4u, 4u);
+    load(buf, &this->flankDistance, 4u, 4u);
+    load(buf, &this->range, 4u, 4u);
     load(buf, &this->direction[0], 4u, 4u);
 }
 

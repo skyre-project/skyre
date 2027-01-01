@@ -256,15 +256,14 @@ extern "C" TESDataHandler* DAT_14219ded8;
 // sub_1401fb5f0: ctor — zero fields, set vtable at +0x18, construct 3x0x18 vector at +0x30, zero +0x78; returns self.
 void* BGSConstructFormsInAllFilesMap::Construct_1401fb5f0() {
     SKD_FN(1401fb5f0);
-    Struct_1401fb5f0_base* self = (Struct_1401fb5f0_base*)this;
-    Struct_1401fb5f0_base* base = self;  // src: GUESS (medium) byte view of self for fixed offsets
+    Struct_1401fb5f0_base* base = (Struct_1401fb5f0_base*)this;  // src: GUESS (medium) byte view of self for fixed offsets
     (*(unsigned long long*)&base->mapCapacityAndFree) = 0;
     base->lastFree = 0;
     base->sentinel = g_BGSConstructFormsInAllFilesMap_ctor_data;  // vtable pointer
     base->mapEntries = 0;
     EHVectorConstructorIterator(&base->constructedForms, 0x18, 3, sub_1401fd430, BGSConstructedForms_dtor);  // 3-element array at +0x30
     base->unk78 = 0;
-    return self;
+    return this;
 }
 
 // sub_1401fb670  name: BGSConstructFormsInAllFilesMap::~BGSConstructFormsInAllFilesMap  // src: FO4_PDB (??1BGSConstructFormsInAllFilesMap@@QEAA@XZ, matched within its source file (tools: small pool), confidence: medium: score 13.2, gap 3.4)

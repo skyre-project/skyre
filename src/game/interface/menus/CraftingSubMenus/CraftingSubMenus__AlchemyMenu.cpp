@@ -329,14 +329,6 @@ struct QuitCb {
 
 }
 namespace {
-// Struct_140920fd0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140920fd0_self {
-    unsigned char _pad_0[0x120];
-    char* selectedIndexes;  // 120  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140920fd0_self) == 0x128, "Struct_140920fd0_self layout");
-}
-namespace {
 // Struct_140920fd0_vtbl: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140920fd0_vtbl {
     unsigned char _pad_0[0x1A];
@@ -599,9 +591,9 @@ void CraftingSubMenus__AlchemyMenu::CreateItemList() {
         arr->size = 0;
     }
 
-    char* strPtr = (char*)&((Struct_140920fd0_self*)this)->selectedIndexes;  // src: GUESS (low)
+    char* strPtr = (char*)&this->indexStorage;  // src: GUESS (low)
     if ((*(int*)&this->selectedIndexes) >= 0) {
-        strPtr = ((Struct_140920fd0_self*)this)->selectedIndexes;
+        strPtr = (char*)this->indexStorage;
     }
     if (strPtr) {
         this->selectedIndexCount = 0;

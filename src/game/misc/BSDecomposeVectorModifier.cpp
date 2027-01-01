@@ -60,9 +60,9 @@ struct Struct_140bb6470_self {
     float vector;  // 50  src: GUESS (medium)
     unsigned char _pad_54[0xC];
     unsigned int x;                 // 60  src: GUESS (low) (field of BSDecomposeVectorModifier)
-    unsigned int y;                 // 64  src: GUESS (medium)
+    float y;                        // 64  src: GUESS (medium)
     unsigned int z;                 // 68  src: GUESS (low) (field of BSDecomposeVectorModifier)
-    unsigned int tailValue;                 // 6C  src: GUESS (low)
+    float tailValue;                        // 6C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bb6470_self) == 0x70, "Struct_140bb6470_self layout");
 }
@@ -154,9 +154,9 @@ void* BSDecomposeVectorModifier::Construct_140bb6470(BSDecomposeVectorModifier* 
     self->vtbl = BSDecomposeVectorModifier_vftable;
     _mm_store_ps(&self->vector, _mm_load_ps((float*)&mod->vector));
     self->x = mod->x;
-    self->y = mod->unk64;
+    self->y = mod->y;
     self->z = mod->z;
-    unsigned int tailValue = mod->unk6C;  // src: GUESS (medium)
+    float tailValue = mod->w;  // src: GUESS (medium)
     self->userData |= 2ULL;
     self->tailValue = tailValue;
     return self;

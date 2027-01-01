@@ -246,23 +246,22 @@ void BGSConstructFormsInFileMap::AddForm(TESForm* form /* src: GUESS (high) */, 
 // sub_1401fa3f0: lazily allocates direct or keyed sub-table and inserts entry via sub_1401f96b0
 void BGSConstructFormsInFileMap::AddCellForm(TESObjectCELL* cell /* src: GUESS (high) */, Actor* entryData /* src: GUESS (low) */, int entryArg4 /* src: GUESS (low) */, int entryArg5 /* src: GUESS (low) */) {
     SKD_FN(1401fa3f0);
-    Struct_1401fa3f0* self = (Struct_1401fa3f0*)this;
     // cell flag bit 0 selects the direct sub-table path
     if ((*(uint8_t*)&cell->cellFlags & 1) != 0) {
-        SubTable* sub = (SubTable*)self->unk30;  // src: GUESS (medium) (direct sub-table cached at unk30)
+        SubTable* sub = (SubTable*)this->interiorCells;  // src: GUESS (medium) (direct sub-table cached at unk30)
         if (!sub) {
             sub = new SubTable(0);
-            self->unk30 = sub;
+            this->interiorCells = (BGSConstructCellBlocksMap*)sub;
         }
         BGSConstructCellBlocksMap_AddCellForm(sub, cell, entryData, entryArg4, entryArg5);
-        ++self->cellCount;
+        ++this->count;
         return;
     }
 
-    MapTable* map = (MapTable*)self->exteriorCellMap;  // src: GUESS (medium) (keyed sub-table cached at unk38)
+    MapTable* map = (MapTable*)this->worldSpaces;  // src: GUESS (medium) (keyed sub-table cached at unk38)
     if (!map) {
         map = new MapTable();
-        self->exteriorCellMap = map;
+        this->worldSpaces = map;
     }
 
     TESWorldSpace* obj = nullptr;  // src: GUESS (low) (object whose +0x14 field is the lookup key)
@@ -298,5 +297,5 @@ not_found:
 
 done:
     BGSConstructCellBlocksMap_AddCellForm(target, cell, entryData, entryArg4, entryArg5);
-    ++self->cellCount;
+    ++this->count;
 }

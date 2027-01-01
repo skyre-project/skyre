@@ -293,18 +293,6 @@ struct Struct_1407d8b60_logger {
 static_assert(sizeof(Struct_1407d8b60_logger) == 0x8, "Struct_1407d8b60_logger layout");
 }
 namespace {
-// Struct_1407d8b60_animContainer: a record only this function uses, as far as it is known; src: SHAPE (used as AnimationObjects by the code it comes from or goes to, field names from there)
-struct Struct_1407d8b60_animContainer {
-    unsigned char _pad_0[0x8];
-    Struct_1407d8b60_unk08_el* animObject;  // 08
-    unsigned char _pad_10[0x8];
-    unsigned int objectCount;  // 18  src: GUESS (medium)
-    unsigned char _pad_1C[0x4];
-    unsigned char lock[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407d8b60_animContainer) == 0x28, "Struct_1407d8b60_animContainer layout");
-}
-namespace {
 // Struct_1407d8b60_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407d8b60_entry {
     int handle;  // 00  src: GUESS (medium)
@@ -346,18 +334,6 @@ struct Struct_1407d84f0_unk08_el {
     unsigned char _pad_4[0x24];
 };
 static_assert(sizeof(Struct_1407d84f0_unk08_el) == 0x28, "Struct_1407d84f0_unk08_el layout");
-}
-namespace {
-// Struct_1407d84f0_self: a record only this function uses, as far as it is known; src: SHAPE (used as AnimationObjects by the code it comes from or goes to, field names from there)
-struct Struct_1407d84f0_self {
-    unsigned char _pad_0[0x8];
-    Struct_1407d84f0_unk08_el* animObject;  // 08
-    unsigned char _pad_10[0x8];
-    unsigned int count;  // 18  src: GUESS (low)
-    unsigned char _pad_1C[0x4];
-    unsigned char lock[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407d84f0_self) == 0x28, "Struct_1407d84f0_self layout");
 }
 
 // sub_1407d7dc0  name: AnimationObjects::QueueAnimationObject  // src: LE_MAP (?QueueAnimationObject@AnimationObjects@@QAEXV?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BA@$09@@@@PAVTESObjectANIO@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
@@ -610,15 +586,14 @@ void AnimationObjects::ReleaseAnimationObjects() {
 // Spin-lock guarded scan of AnimObj entries (a1+8 array, count a1+0x18); logs matching object names via a2->vfunc[+0x30].
 volatile long* AnimationObjects::ShowDebugText(void* logger__p, int* filterType /* src: GUESS (low) */) {
     SKD_FN(1407d8b60);
-    Struct_1407d8b60_animContainer* animContainer /* src: GUESS (medium) */ = (Struct_1407d8b60_animContainer*)this;
     Struct_1407d8b60_logger* logger /* src: GUESS (medium) */ = (Struct_1407d8b60_logger*)logger__p;
-    volatile long* lock = (volatile long*)&animContainer->lock;  // src: GUESS (medium) spin lock at +0x20
+    volatile long* lock = (volatile long*)this->lock;  // src: GUESS (medium) spin lock at +0x20
     SpinGuard g{lock};  // src: GUESS (low)
     while (_InterlockedCompareExchange(lock, 1, 0))
         ((void (*)(unsigned long))Sleep)(0);
     _mm_mfence();
-    for (unsigned int i = 0; i < animContainer->objectCount; i++) {
-        Struct_1407d8b60_entry* entry = (Struct_1407d8b60_entry*)(animContainer->animObject)[(unsigned long long)i].unk00;  // src: GUESS (medium) 0x28-byte entries
+    for (unsigned int i = 0; i < this->animObject.size; i++) {
+        Struct_1407d8b60_entry* entry = (Struct_1407d8b60_entry*)((Struct_1407d8b60_unk08_el*)this->animObject.data)[(unsigned long long)i].unk00;  // src: GUESS (medium) 0x28-byte entries
         if (entry->handle == *filterType) {
             Struct_1407d8b60_vtbl* vtbl = logger->unk00;  // src: GUESS (medium) logger's vtable pointer
             void* obj = entry->animObject;
@@ -688,18 +663,17 @@ void AnimationObjects::Destruct_1407d7d40() {
 // Spinlock-guarded linear search of 0x28-byte records at a1+8 (count at a1+0x18) for *a2; returns found flag.
 bool AnimationObjects::GetUsingAnimationObject(unsigned int* key /* src: GUESS (medium) */) {
     SKD_FN(1407d84f0);
-    Struct_1407d84f0_self* self /* src: GUESS (medium) */ = (Struct_1407d84f0_self*)this;
     bool found = 0;  // src: GUESS (medium)
-    volatile long* lock = (volatile long*)&self->lock;  // src: GUESS (medium) spinlock word at +0x20
+    volatile long* lock = (volatile long*)this->lock;  // src: GUESS (medium) spinlock word at +0x20
     while (_InterlockedCompareExchange(lock, 1, 0))
         Sleep(0);
     _mm_mfence();
-    unsigned int count = self->count;  // src: GUESS (medium) record count at +0x18
+    unsigned int count = this->animObject.size;  // src: GUESS (medium) record count at +0x18
     for (unsigned long long recordIndex = 0; (unsigned int)recordIndex < count; recordIndex = (unsigned int)(recordIndex + 1))  // src: GUESS (high) loop index over records
     {
         if (found)
             break;
-        found = self->animObject[recordIndex].unk00 == *key;
+        found = ((Struct_1407d84f0_unk08_el*)this->animObject.data)[recordIndex].unk00 == *key;
     }
     bool result = found;  // src: GUESS (high) copy of found flag
     if (lock) {

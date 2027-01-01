@@ -58,8 +58,7 @@ void BSCacheDriveSystemUtility::Destruct_14159ee80() {
 // sub_14159eea0: guarded state transition; calls vfn+0x10, sets flags at +0x19/+0x14/+0x18, then calls vfn+0x8
 void BSCacheDriveSystemUtility::Initialize(unsigned char abClearCacheDrive /* name src: FO4_PDB */) {
     SKD_FN(14159eea0);
-    Struct_14159eea0_self* obj /* src: GUESS (medium) */ = (Struct_14159eea0_self*)this;
-    Struct_14159eea0_self* self = obj;  // src: GUESS (high)
+    Struct_14159eea0_self* self = (Struct_14159eea0_self*)this;  // src: GUESS (high)
     // bail out if the done flag at +0x18 is already set
     if (self->isInitialized)
         return;

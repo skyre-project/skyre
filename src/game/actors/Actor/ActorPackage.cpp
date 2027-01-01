@@ -339,23 +339,22 @@ long long ActorPackage::SaveGame(BGSSaveFormBuffer* archive /* src: GUESS (mediu
 // Copies flag fields from a source record, calls sub_140498860, and merges optional masked flags from a2.
 unsigned int ActorPackage::ApplyFlagOverrides(void* mask__p) {
     SKD_FN(1406e0db0);
-    Struct_1406e0db0* self /* src: GUESS (medium) */ = (Struct_1406e0db0*)this;
     Struct_1406e0db0_mask* mask /* src: GUESS (medium) */ = (Struct_1406e0db0_mask*)mask__p;
-    Struct_1406e0db0_source* source = (Struct_1406e0db0_source*)self->unk08;  // src: GUESS (medium) (record pointer at +8)
-    self->packageFlags = source->packageFlags;
-    self->packageWordFlags = source->packageWordFlags;
+    Struct_1406e0db0_source* source = (Struct_1406e0db0_source*)this->package;  // src: GUESS (medium) (record pointer at +8)
+    this->modifiedPackageFlag = source->packageFlags;
+    this->modifiedInterruptFlag = source->packageWordFlags;
     unsigned int result = TESPackage_QMaxSpeed(source);  // src: GUESS (low) (return value reused as flag byte)
-    self->unk2B = result;
+    this->preferredSpeed = result;
     if (mask) {
         // mask clears then sets flag bits in the copied fields
-        self->packageFlags &= ~mask->clearFlags;
-        self->packageWordFlags &= (unsigned short)~mask->clearWordFlags;
-        self->packageFlags |= mask->setFlags;
+        this->modifiedPackageFlag &= ~mask->clearFlags;
+        this->modifiedInterruptFlag &= (unsigned short)~mask->clearWordFlags;
+        this->modifiedPackageFlag |= mask->setFlags;
         result = mask->setWordFlags;
-        self->packageWordFlags |= (unsigned short)result;
+        this->modifiedInterruptFlag |= (unsigned short)result;
         if ((mask->setFlags & 0x2000) != 0) {
             result = mask->maxSpeed;
-            self->unk2B = result;
+            this->preferredSpeed = result;
         }
     }
     return result;

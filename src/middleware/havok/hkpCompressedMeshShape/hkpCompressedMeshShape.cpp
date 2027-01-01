@@ -43,15 +43,6 @@ struct Struct_hkpCompressedMeshShape_bigVertices_data_el {
 }
 
 namespace {
-// Struct_1410e55b0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1410e55b0_this {
-    unsigned char _pad_0[0x20];
-    char* hkpCompressedMeshShapeVtbl;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410e55b0_this) == 0x28, "Struct_1410e55b0_this layout");
-}
-
-namespace {
 // Struct_1410e5720_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410e5720_entry {
     unsigned char _pad_0[0x54];
@@ -238,7 +229,7 @@ char* hkpCompressedMeshShape::ctor(int indexBits /* src: GUESS (high) */, float 
     this->bitsPerWIndex = indexBits + 1;
     *(char**)this = hkpCompressedMeshShape_vftable;
     this->radius = value;
-    ((Struct_1410e55b0_this*)this)->hkpCompressedMeshShapeVtbl = hkpCompressedMeshShape_vftable_20;
+    *(char**)&static_cast<hkpShapeContainer&>(*this) = hkpCompressedMeshShape_vftable_20;
     this->bitsPerIndex = indexBits;
     this->wIndexMask = (1 << (indexBits + 1)) - 1;
     this->indexMask = (1 << indexBits) - 1;

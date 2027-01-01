@@ -31,14 +31,6 @@ struct Struct_1402b4f70_this_hh {
 }
 
 namespace {
-// Struct_1402b4f70_this_hhh: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1402b4f70_this_hhh {
-    unsigned char _pad_0[0x20];
-    unsigned char vertexHeights[0x8];  // 20  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_1402b4f70_this_hhhh: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1402b4f70_this_hhhh {
     unsigned char _pad_0[0x4890];
@@ -284,7 +276,7 @@ BSTriShape* TESObjectLAND::CreateGeometry(unsigned block) {
         float px = (float)(long long)(unsigned long long)(r << 7) + ox;
         P[i][0] = px;
         P[i][1] = (float)(long long)(unsigned long long)(q << 7) + oy;
-        *(unsigned*)&P[i][2] = ((unsigned*)((Struct_1402b4f70_this_hhh*)this)->vertexHeights)[(unsigned)(block * 0x121 + i)];
+        *(unsigned*)&P[i][2] = ((unsigned int*)&static_cast<TESChildCell&>(*this))[(unsigned)(block * 0x121 + i)];
         unsigned* uvsrc = *(unsigned**)pDefTextureBLOCK;
         UV[i][0] = uvsrc[2 * i];
         UV[i][1] = uvsrc[2 * i + 1];

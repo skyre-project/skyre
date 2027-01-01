@@ -362,17 +362,15 @@ void MovementAvoidBoxManager::RemoveAllPendingOperations(int aeResultToSend /* n
 // Reconstructed: lock-guarded drain of a work queue with a TLS scope tag (sub_141210f20).
 unsigned long MovementAvoidBoxManager::Update() {
     SKD_FN(141210f20);
-    Struct_141210f20* obj /* src: GUESS (medium) */ = (Struct_141210f20*)this;
-    Struct_141210f20* self = obj;  // src: GUESS (high)
     unsigned* tls = &tls_memContext;  // src: GUESS (medium)
     TagScope tag(tls);  // src: GUESS (medium) RAII restore of the TLS tag
     unsigned processed = 0;  // src: GUESS (medium) items drained so far, capped by DAT_1420d4300
-    ((void (*)(void* lock, unsigned int spins))BSRecursiveLock_Lock)(&self->lockOwnerThread, 0);
-    if (self->unk20) {
+    ((void (*)(void* lock, unsigned int spins))BSRecursiveLock_Lock)(&this->lockOwnerThread, 0);
+    if (this->pendingOperationCount) {
         do {
             if (processed >= iMaxAvoidBoxCheckPerFrame_Pathfinding)
                 break;
-            Struct_141210f20_entry* entry = (Struct_141210f20_entry*)self->unk10;  // src: GUESS (medium)
+            Struct_141210f20_entry* entry = (Struct_141210f20_entry*)this->pendingOperations;  // src: GUESS (medium)
             ++processed;
             // ONE 0x10 object {u32 id; ref ptr @+8} (retail [rsp+0x28]/[rsp+0x30]): sub_1412110c0 fills both through r8
             struct {
@@ -381,7 +379,7 @@ unsigned long MovementAvoidBoxManager::Update() {
             } o = {0xFFFFFFFF, 0};  // src: GUESS (low) out-param record
             unsigned& entryId = o.id;  // src: GUESS (low)
             char*& entryRef = o.ref;  // src: GUESS (low)
-            if (MovementAvoidBoxManager_CheckAvoidBox(self, &entry->avoidBoxRequest, (unsigned*)&o)) {
+            if (MovementAvoidBoxManager_CheckAvoidBox((Struct_141210f20*)this, &entry->avoidBoxRequest, (unsigned*)&o)) {
                 Struct_141210f20_slot* slot = (Struct_141210f20_slot*)entry->resultSlot;  // src: GUESS (medium) lock-guarded target
                 while (_InterlockedCompareExchange((volatile long*)&slot->resultState, 0xFFFFFFFF, 0));
                 slot->entryId = entryId;
@@ -395,22 +393,22 @@ unsigned long MovementAvoidBoxManager::Update() {
                         ((PolymorphicObject*)oldRef)->DeletingDtor(1);
                 }
                 _InterlockedExchange((volatile long*)&slot->resultState, 1);
-                ((void (*)(void* a1, unsigned int a2, unsigned int a3))BSTArray_RemoveRange_115a0)(&self->unk10, 0, 1);
+                ((void (*)(void* a1, unsigned int a2, unsigned int a3))BSTArray_RemoveRange_115a0)(&this->pendingOperations, 0, 1);
             }
             PathingDoor* ref = (PathingDoor*)entryRef;  // src: GUESS (medium) [retyped ref -> PathingDoor: GUESS (confidence: medium), read off the code]
             if (ref && _InterlockedExchangeAdd((volatile long*)&ref->_refCount, 0xFFFFFFFF) == 1)
                 ((PolymorphicObject*)ref)->DeletingDtor(1);
-        } while (self->unk20);
+        } while (this->pendingOperationCount);
     }
     _mm_lfence();
     DWORD threadId = GetCurrentThreadId();  // src: GUESS (medium)
-    if (self->lockOwnerThread == threadId) {
-        if (self->lockCount == 1) {
-            self->lockOwnerThread = 0;
+    if (this->lockOwnerThread == threadId) {
+        if (this->lockCount == 1) {
+            this->lockOwnerThread = 0;
             _mm_mfence();
-            _InterlockedCompareExchange((volatile long*)&self->lockCount, 0, 1);
+            _InterlockedCompareExchange((volatile long*)&this->lockCount, 0, 1);
         } else {
-            _InterlockedDecrement((volatile long*)&self->lockCount);
+            _InterlockedDecrement((volatile long*)&this->lockCount);
         }
         return tag.old;
     }

@@ -1275,39 +1275,37 @@ void* CombatPathingSearchPolicyFlank::Setup(CombatNavmeshSearchT* navSearch /* s
 // Known callees: sub_1408e44b0 = VCombatPathDestination::SaveGame, sub_140854fa0 = SaveObjectReference.
 void CombatPathingSearchPolicyFlank::SaveGame(void* stream__p) {
     SKD_FN(14089b3c0);
-    Struct_14089b3c0* self /* src: GUESS (low) */ = (Struct_14089b3c0*)this;
     VObj* stream /* src: GUESS (medium) */ = (VObj*)stream__p;
-    CombatPathingSearchPolicyStandard_SaveGame(self, (BGSSaveGameBuffer*)stream);
+    CombatPathingSearchPolicyStandard_SaveGame(this, (BGSSaveGameBuffer*)stream);
     // self holds two VObj* members at +0x10 and +0x18; both are written to the same stream
-    CombatObject_Save((BGSSaveGameBuffer*)stream, self->unk10);
-    CombatObject_Save((BGSSaveGameBuffer*)stream, self->unk18);
+    CombatObject_Save((BGSSaveGameBuffer*)stream, this->list);
+    CombatObject_Save((BGSSaveGameBuffer*)stream, this->flankParams);
 }
 
 // sub_14089b400  name: CombatPathingSearchPolicyFlank::LoadGame  // src: FO4_PDB (?LoadGame@CombatPathingSearchPolicyFlank@@QEAAXPEAVBGSLoadGameBuffer@@@Z, best candidate within its source file (tools: small pool), confidence: medium: score 8.7, 6.6 above the next one)
 void* CombatPathingSearchPolicyFlank::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */) {
     SKD_FN(14089b400);
-    Struct_14089b400* self /* src: GUESS (medium) */ = (Struct_14089b400*)this;
-    CombatPathingSearchPolicyStandard_LoadGame(self, stream);
+    CombatPathingSearchPolicyStandard_LoadGame(this, stream);
     CombatProjectileAimController* newObj10 = ReadTaggedObject_55090(stream);  // src: GUESS (medium)
-    volatile long* oldObj10 = (volatile long*)self->unk10;  // src: GUESS (medium)
+    volatile long* oldObj10 = (volatile long*)this->list;  // src: GUESS (medium)
     if (oldObj10 != (volatile long*)newObj10) {
         if (newObj10)
             _InterlockedIncrement((volatile long*)(&newObj10->_refCount));
-        self->unk10 = newObj10;
+        this->list = newObj10;
         // Release the previous refcounted object; the last reference frees it via vtable slot 1.
         if (oldObj10 && _InterlockedExchangeAdd(oldObj10 + 2, -1) == 1)
             ((void (*)(volatile long*))(*(const NiRefObject_vtbl**)oldObj10)->DeleteThis)(oldObj10);
     }
     CombatProjectileAimController* lastObj18 = ReadTaggedObject_55090(stream);  // src: GUESS (medium)
-    volatile long* oldObj18 = (volatile long*)self->unk18;  // src: GUESS (medium)
+    volatile long* oldObj18 = (volatile long*)this->flankParams;  // src: GUESS (medium)
     if (oldObj18 != (volatile long*)lastObj18) {
         if (lastObj18)
             _InterlockedIncrement((volatile long*)&lastObj18->_refCount);
-        self->unk18 = lastObj18;
+        this->flankParams = lastObj18;
         if (oldObj18 && _InterlockedExchangeAdd(oldObj18 + 2, -1) == 1)
             lastObj18 = (CombatProjectileAimController*)((void* (*)(volatile long*))(*(const NiRefObject_vtbl**)oldObj18)->DeleteThis)(oldObj18);
     }
-    self->unk50 = 0;
+    this->navmeshSearch = 0;
     return lastObj18;  // src: GUESS (low)
 }
 

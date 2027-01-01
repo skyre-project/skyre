@@ -30,16 +30,6 @@ struct Struct_1405b8e50_payload {
 static_assert(sizeof(Struct_1405b8e50_payload) == 0x24, "Struct_1405b8e50_payload layout");
 }
 
-namespace {
-// Struct_1405b9290_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1405b9290_this {
-    unsigned char _pad_0[0x38];
-    void* unk38;                        // 38
-    void* unk40;                        // 40
-};
-static_assert(sizeof(Struct_1405b9290_this) == 0x48, "Struct_1405b9290_this layout");
-}
-
 // Opaque_1405b9090_form: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1405b9090_form;
 extern "C" BSWin32SystemUtility* BSWin32SystemUtility_func(void);  // 141598ef0
@@ -259,8 +249,8 @@ LoadWaitSpinner* LoadWaitSpinner::DeletingDtor(unsigned int flags /* src: GUESS 
     // byte-offset access kept: header layout does not cover 0x50 and vtable slots are rewritten raw
     *(void**)this = LoadWaitSpinner_vftable;
     *(void**)&static_cast<BSTEventSinkT<BSSystemEvent>&>(*this) = LoadWaitSpinner_vftable_BSTEventSink;
-    ((Struct_1405b9290_this*)this)->unk38 = LoadWaitSpinner_vftable_BSTEventSink_2;
-    ((Struct_1405b9290_this*)this)->unk40 = LoadWaitSpinner_vftable_BSTEventSink_3;
+    *(void**)&static_cast<BSTEventSinkT<BSGamerProfileEvent>&>(*this) = LoadWaitSpinner_vftable_BSTEventSink_2;
+    *(void**)&static_cast<BSTEventSinkT<BGSSaveLoadManagerEvent>&>(*this) = LoadWaitSpinner_vftable_BSTEventSink_3;
     BSTEventSource_BGSSaveLoadManagerEvent_UnregisterSink((*(char**)&pSaveLoadManager) + 0x18, &static_cast<BSTEventSinkT<BGSSaveLoadManagerEvent>&>(*this));
     BSWin32GamerProfile* sinkOwner = (BSWin32GamerProfile*)BSWin32GamerProfile_GetSingleton();  // src: GUESS (low)
     BSTEventSource_BSGamerProfileEvent_UnregisterSink(&sinkOwner->profileEventSource, &static_cast<BSTEventSinkT<BSGamerProfileEvent>&>(*this));
@@ -270,8 +260,8 @@ LoadWaitSpinner* LoadWaitSpinner::DeletingDtor(unsigned int flags /* src: GUESS 
         GFxValue_ObjectInterface_ObjectRelease(this->root.objectInterface, (char*)&this->root, (int*)this->root.value);
         this->root.objectInterface = 0;
     }
-    ((Struct_1405b9290_this*)this)->unk40 = BSTEventSink_BGSSaveLoadManagerEvent_vftable;
-    ((Struct_1405b9290_this*)this)->unk38 = BSTEventSink_BSGamerProfileEvent_vftable;
+    *(void**)&static_cast<BSTEventSinkT<BGSSaveLoadManagerEvent>&>(*this) = BSTEventSink_BGSSaveLoadManagerEvent_vftable;
+    *(void**)&static_cast<BSTEventSinkT<BSGamerProfileEvent>&>(*this) = BSTEventSink_BSGamerProfileEvent_vftable;
     *(void**)&static_cast<BSTEventSinkT<BSSystemEvent>&>(*this) = BSTEventSink_BSSystemEvent_vftable;
     this->Destruct();
     if ((flags & 1) != 0) {

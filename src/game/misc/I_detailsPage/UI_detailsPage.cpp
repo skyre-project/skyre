@@ -2058,66 +2058,65 @@ __int64 UI_detailsPage::ResetButtons(__int64 unused /* src: GUESS (low) */) {
 // description; left and right page through the screenshots; Accept presses the button, Cancel goes back. The mouse wheel scrolls the description.
 void UI_detailsPage::ProcessInput(void* input__p) {
     SKD_FN(1415c7e60);
-    Struct_1415c7e60_page* page /* src: GUESS (high) */ = (Struct_1415c7e60_page*)this;
     Struct_1415c7e60_input* input /* src: GUESS (high) */ = (Struct_1415c7e60_input*)input__p;
     if (Take(input->isAcceptPressed))
-        Accept(page);
+        Accept((Struct_1415c7e60_page*)this);
     if (Take(input->isCancelPressed))
-        Cancel(page);
+        Cancel((Struct_1415c7e60_page*)this);
 
     if (Take(input->isUpPressed)) {
         if (input->isUsingController) {
             if (Take(input->isFromStick))
-                I_detailsPage_StepToPrevIndex(page->description);
-            else if (page->focusArea == kFocus_Buttons)
-                Up(page, true);
-        } else if (page->focusArea == kFocus_Buttons) {
-            Up(page, false);
-        } else if (page->focusArea == kFocus_Description) {
-            I_detailsPage_StepToPrevIndex(page->description);
+                I_detailsPage_StepToPrevIndex((Struct_1415c7e60_description*)this->descriptionBox);
+            else if (this->focusedSection == kFocus_Buttons)
+                Up((Struct_1415c7e60_page*)this, true);
+        } else if (this->focusedSection == kFocus_Buttons) {
+            Up((Struct_1415c7e60_page*)this, false);
+        } else if (this->focusedSection == kFocus_Description) {
+            I_detailsPage_StepToPrevIndex((Struct_1415c7e60_description*)this->descriptionBox);
         }
     }
 
     if (Take(input->isDownPressed)) {
         if (!input->isUsingController)
-            DownWithKeys(page);
+            DownWithKeys((Struct_1415c7e60_page*)this);
         else if (Take(input->isFromStick))
-            ScrollBar_StepForward(page->description);
+            ScrollBar_StepForward((Struct_1415c7e60_description*)this->descriptionBox);
         else
-            DownWithController(page);
+            DownWithController((Struct_1415c7e60_page*)this);
     }
 
     // With a controller, left and right only page through the screenshots.
     if (Take(input->isLeftPressed)) {
         if (!input->isUsingController)
-            Left(page);
-        else if (!Take(input->isFromStick) && OnScreenshots(page))
-            ShowScreenshot(page, false);
+            Left((Struct_1415c7e60_page*)this);
+        else if (!Take(input->isFromStick) && OnScreenshots((const Struct_1415c7e60_page*)this))
+            ShowScreenshot((Struct_1415c7e60_page*)this, false);
     }
     if (Take(input->isRightPressed)) {
         if (!input->isUsingController)
-            Right(page);
-        else if (!Take(input->isFromStick) && OnScreenshots(page))
-            ShowScreenshot(page, true);
+            Right((Struct_1415c7e60_page*)this);
+        else if (!Take(input->isFromStick) && OnScreenshots((const Struct_1415c7e60_page*)this))
+            ShowScreenshot((Struct_1415c7e60_page*)this, true);
     }
 
     if (Take(input->isPageFivePressed))
-        GoToPage(page, kPage_5);
+        GoToPage((Struct_1415c7e60_page*)this, kPage_5);
     if (Take(input->isPageSevenPressed))
-        GoToPage(page, kPage_7);
+        GoToPage((Struct_1415c7e60_page*)this, kPage_7);
     if (Take(input->isActionPressed)) {
         SendMarketplaceEvent(kAction_4B);
         PlaySound("UIMenuOK");
     }
     if (Take(input->isPageTwoPressed))
-        GoToPage(page, kPage_2);
+        GoToPage((Struct_1415c7e60_page*)this, kPage_2);
     if (Take(input->isPageThreePressed))
-        GoToPage(page, kPage_3);
+        GoToPage((Struct_1415c7e60_page*)this, kPage_3);
 
     for (; input->wheelUpCount > 0; --input->wheelUpCount)
-        ScrollUp(page->description);
+        ScrollUp((Struct_1415c7e60_description*)this->descriptionBox);
     for (; input->wheelDownCount > 0; --input->wheelDownCount)
-        ScrollBar_ScrollToNextStep(page->description);
+        ScrollBar_ScrollToNextStep((Struct_1415c7e60_description*)this->descriptionBox);
 }
 
 // sub_1415cc240  name: UI_detailsPage::UI_detailsPage  // src: GUESS (confidence: high) (writes the page vtable to a1, initializes member arrays, and builds child text, button, image, and s)

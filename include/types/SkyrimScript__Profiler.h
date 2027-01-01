@@ -42,7 +42,8 @@ struct SkyrimScript__Profiler : public BSScript__IProfilePolicy {
     uint64_t unkA8;                           // A8  std::uint64_t
     uint64_t unkB0;                           // B0  std::uint64_t
     uint64_t unkB8;                           // B8  std::uint64_t
-    uint64_t unkC0;                           // C0  std::uint64_t
+    uint32_t unkC0;                           // C0  src: SHAPE (as its methods read it)
+    unsigned char _pad_C4[0x4];
     uint64_t unkC8;                           // C8  std::uint64_t
     uint64_t unkD0;                           // D0  std::uint64_t
     uint64_t unkD8;                           // D8  std::uint64_t

@@ -19,7 +19,7 @@ struct CombatTargetMap {
     // members: what the code uses; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0xC];
     int32_t tableCapacity;                    // 0C  std::int32_t  // src: GUESS (confidence: low) (the name its methods used for it)
-    unsigned char _pad_10[0x4];
+    uint32_t unk10;                           // 10  src: SHAPE (as its methods read it)
     uint32_t unk14;                           // 14  std::uint32_t
     void* chainEnd;                           // 18  // src: GUESS (confidence: low) (the name its methods used for it)
     unsigned char _pad_20[0x8];

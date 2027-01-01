@@ -228,9 +228,8 @@ unsigned __int64 Next_140fcc8a0(const Struct_140fcc8a0_self* self, unsigned __in
 // body: MUDCRAB (unmapped/support/Objfcc5a0_fcc8a0.cpp)
 unsigned __int64 BSCurrent__ActionArray::GetFirstActionOfType(int key /* src: GUESS (medium) */, unsigned __int64 start /* src: GUESS (medium) */) {
     SKD_FN(140fcc8a0);
-    Struct_140fcc8a0_self* self /* src: GUESS (medium) */ = (Struct_140fcc8a0_self*)this;
     unsigned __int64 match = 0;  // src: GUESS (medium)
-    for (unsigned __int64 entry = First_140fcc8a0(self, start); match == 0 && entry != 0; entry = Next_140fcc8a0(self, entry)) {
+    for (unsigned __int64 entry = First_140fcc8a0((const Struct_140fcc8a0_self*)this, start); match == 0 && entry != 0; entry = Next_140fcc8a0((const Struct_140fcc8a0_self*)this, entry)) {
         if (KindOf_140fcc8a0(entry) == key)
             match = entry;
     }

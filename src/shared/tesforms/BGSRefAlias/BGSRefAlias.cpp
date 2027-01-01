@@ -80,26 +80,6 @@ static_assert(sizeof(Struct_1403a13d0_unk00_el) == 0x8, "Struct_1403a13d0_unk00_
 }
 
 namespace {
-// Struct_14039ef00_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14039ef00_this {
-    unsigned char _pad_0[0x30];
-    long long unk30;                    // 30
-    long long unk38;                    // 38
-};
-static_assert(sizeof(Struct_14039ef00_this) == 0x40, "Struct_14039ef00_this layout");
-}
-
-namespace {
-// Struct_14039f040_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14039f040_this {
-    unsigned char _pad_0[0x30];
-    void* unk30;                        // 30
-    void* unk38;                        // 38
-};
-static_assert(sizeof(Struct_14039f040_this) == 0x40, "Struct_14039f040_this layout");
-}
-
-namespace {
 // Struct_1403a0490_DAT_1431e0298: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403a0490_DAT_1431e0298 {
     unsigned char _pad_0[0x10];
@@ -924,8 +904,8 @@ BGSRefAlias* BGSRefAlias::Construct_14039ef00() {
     // Derived vtable replaces the base one, then the remaining fields are zeroed.
     *(void**)this = BGSRefAlias_vftable;
     *(long long*)&this->fillData = 0;
-    ((Struct_14039ef00_this*)this)->unk30 = 0;
-    ((Struct_14039ef00_this*)this)->unk38 = 0;
+    this->forcedRefType = 0;
+    this->unk38 = 0;
     this->conditions = nullptr;
     return this;
 }
@@ -970,8 +950,8 @@ BGSRefAlias* BGSRefAlias::Construct_14039f040(Opaque_14039f040_owner* owner /* s
     this->fillType = 0;
     this->aliasID = aliasFlags;
     *(void**)&this->fillData = 0;
-    ((Struct_14039f040_this*)this)->unk30 = 0;
-    ((Struct_14039f040_this*)this)->unk38 = 0;
+    this->forcedRefType = 0;
+    this->unk38 = 0;
     this->conditions = nullptr;
     return this;  // src: GUESS (low)
 }

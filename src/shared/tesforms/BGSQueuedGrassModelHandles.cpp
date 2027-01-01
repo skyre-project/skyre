@@ -17,17 +17,6 @@ struct Struct_14020b2b0_self {
 static_assert(sizeof(Struct_14020b2b0_self) == 0x60, "Struct_14020b2b0_self layout");
 }
 
-namespace {
-// Struct_140206560_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140206560_self {
-    void* vtbl;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x30];
-    void* unk38;  // 38
-    unsigned char _pad_40[0x40];
-    unsigned char entryArray[0x8];  // 80  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_140206560_self) == 0x88, "Struct_140206560_self layout");
-}
 extern "C" char* BSTArrayBase_ctor(void* subObject /* src: GUESS (low) */);  // 140ce0970
 extern "C" BSQueuedResourceCollectionBase* BSQueuedResourceCollectionBase_ctor_c8380(void* self, unsigned char, QueuedFile*);  // 140fc8380
 extern "C" char DAT_1417e2c48[];
@@ -43,18 +32,17 @@ extern "C" void* QueuedFile_dtor_c79a0(QueuedFile* a);  // 140fc79a0
 // BGSQueuedGrassModelHandles ctor: base ctor, base vtable, +0x58 state dword, +0x80 sub-object, derived vtables.
 BGSQueuedGrassModelHandles* BGSQueuedGrassModelHandles::Construct(unsigned long long aePriority /* name src: FO4_PDB */, QueuedFile* apParent /* name src: FO4_PDB */) {
     SKD_FN(140206560);
-    Struct_140206560_self* self /* src: GUESS (high) */ = (Struct_140206560_self*)this;
     // Run the base constructor first, then install the base vtable.
-    BSQueuedResourceCollectionBase_ctor_c8380(self, aePriority, apParent);
-    self->vtbl = BSQueuedResourceCollection_BSResource_EntryDB_BSModelDB_DBTraits_2_vftable;
-    self->unk38 = BSQueuedResourceCollection_BSResource_EntryDB_BSModelDB_DBTraits_2_vftable_BSResource_IEntryDB_PostFlushNotify;
+    BSQueuedResourceCollectionBase_ctor_c8380(this, aePriority, apParent);
+    *(void**)this = BSQueuedResourceCollection_BSResource_EntryDB_BSModelDB_DBTraits_2_vftable;
+    this->__vftable_BSResource__IEntryDB__PostFlushNotify_ = BSQueuedResourceCollection_BSResource_EntryDB_BSModelDB_DBTraits_2_vftable_BSResource_IEntryDB_PostFlushNotify;
     // Initial state dword; 0x80000000 is the value the ctor sets.
     this->entryCapacity = 0x80000000u;
-    BSTArrayBase_ctor(&self->entryArray);
+    BSTArrayBase_ctor(&this->entryCount);
     // Switch to the derived vtables.
-    self->vtbl = BGSQueuedGrassModelHandles_vftable;
-    self->unk38 = BGSQueuedGrassModelHandles_vftable_BSResource_IEntryDB_PostFlushNotify;
-    return (BGSQueuedGrassModelHandles*)self;
+    *(void**)this = BGSQueuedGrassModelHandles_vftable;
+    this->__vftable_BSResource__IEntryDB__PostFlushNotify_ = BGSQueuedGrassModelHandles_vftable_BSResource_IEntryDB_PostFlushNotify;
+    return this;
 }
 
 // sub_14020b2b0  name: BGSQueuedGrassModelHandles::`scalar deleting destructor'  // src: LE_MAP (??_GBGSQueuedGrassModelHandles@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSQueuedGrassModelHandles)

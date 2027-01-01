@@ -291,17 +291,6 @@ struct Struct_1401bb980_cell {
 };
 static_assert(sizeof(Struct_1401bb980_cell) == 0x88, "Struct_1401bb980_cell layout");
 }
-namespace {
-// Struct_1401bb980_dataHandler: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1401bb980_dataHandler {
-    unsigned char _pad_0[0x6B8];
-    void* worldSpaces;  // 6B8  src: GUESS (medium)
-    unsigned char _pad_6C0[0x8];
-    unsigned int worldCount;  // 6C8  src: GUESS (medium)
-    unsigned char _pad_6CC[0x4];
-};
-static_assert(sizeof(Struct_1401bb980_dataHandler) == 0x6D0, "Struct_1401bb980_dataHandler layout");
-}
 extern "C" bool TESObjectCELL_GetPersistentCell(TESObjectCELL* self);  // 1402bb140
 extern "C" unsigned long long TESObjectCELL_GetDataXandY(Q a0, Q a1, Q a2);  // 1402bc660
 extern "C" unsigned long long TESForm_LookupFormByID(Q self, Q hi, Q lo);  // 1401b4b50
@@ -941,8 +930,8 @@ long long TESDataHandler::FindCellForRef(long long* ref /* src: GUESS (high) */)
             return g_TESDataHandler_FindCellForRef_pTESWorldSpace;
         }
     }
-    if ((int)((Struct_1401bb980_dataHandler*)this)->worldCount != 0) {
-        cursor = (longlong*)((Struct_1401bb980_dataHandler*)this)->worldSpaces;
+    if ((int)this->formArrays[71].size != 0) {
+        cursor = (longlong*)this->formArrays[71].data;
     }
     holder = (longlong*)((longlong)ThreadLocalStoragePointer + (ulonglong)_tls_index * 8);
     cellIndex = 0;
@@ -950,8 +939,8 @@ long long TESDataHandler::FindCellForRef(long long* ref /* src: GUESS (high) */)
         do {
             found = nullptr;
             end = found;
-            if ((uint)((Struct_1401bb980_dataHandler*)this)->worldCount != 0) {
-                end = (longlong*)((longlong)((Struct_1401bb980_dataHandler*)this)->worldSpaces + (ulonglong)(uint)((Struct_1401bb980_dataHandler*)this)->worldCount * 8);
+            if ((uint)this->formArrays[71].size != 0) {
+                end = (longlong*)((longlong)this->formArrays[71].data + (ulonglong)(uint)this->formArrays[71].size * 8);
             }
             if (cursor == end) {
                 return cellIndex;  // src: GUESS (low)
@@ -990,8 +979,8 @@ long long TESDataHandler::FindCellForRef(long long* ref /* src: GUESS (high) */)
             found = (longlong*)TESWorldSpace_GetPersistentCell((TESWorldSpace*)cell);
         }
         if ((found == ref) &&
-            (cursor = nullptr, cellIndex = (longlong)cell, (uint)((Struct_1401bb980_dataHandler*)this)->worldCount != 0)) {
-            cursor = (longlong*)((longlong)((Struct_1401bb980_dataHandler*)this)->worldSpaces + (ulonglong)(uint)((Struct_1401bb980_dataHandler*)this)->worldCount * 8);
+            (cursor = nullptr, cellIndex = (longlong)cell, (uint)this->formArrays[71].size != 0)) {
+            cursor = (longlong*)((longlong)this->formArrays[71].data + (ulonglong)(uint)this->formArrays[71].size * 8);
         }
     } while (true);
 }

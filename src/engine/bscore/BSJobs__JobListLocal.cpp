@@ -363,7 +363,7 @@ void* BSJobs__JobListLocal::JobListLocal(void* internName /* src: GUESS (medium)
     }
     BSFixedString_ctor_b1040(&self->name, internName);
     *(HANDLE*)&self->threadSignOffEvent = CreateEventA(nullptr, 0, 0, nullptr);
-    self->unk70 = 0;
+    self->activeCounts = 0;
     self->unk78 = 0;
     self->unk80 = 0;
     self->unk88 = 0;

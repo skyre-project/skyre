@@ -15,7 +15,7 @@ struct NiMorphData__MorphTarget {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     void* targetVerts;                       // 00  // src: FO4_PDB (confidence: high) MorphTarget::m_aTargetVerts (ReplaceTargetVerts frees and replaces it)
-    unsigned char unk08[0x10];               // 08
+    unsigned char name[0x10];                 // 08  src: GUESS (confidence: low) (the name its methods used for it)
     void* legacyInterpolator;                // 18  // src: FO4_PDB (confidence: high) MorphTarget::m_spLegacyInterpolator (reference released by the destructor after the vertices)
 };
 static_assert(offsetof(NiMorphData__MorphTarget, legacyInterpolator) == 0x18, "NiMorphData__MorphTarget layout");

@@ -23,6 +23,8 @@ static_assert(sizeof(BGSVisitProceduresProcess_vtbl) == 0x10, "BGSVisitProcedure
 
 struct BGSProcedureTyped;  // classhdr: method type
 struct BGSVisitProceduresProcess : public IVisitProcedures {
+    bool maintainSpeedThroughGoal;            // 08  src: FO4_PDB (confidence: medium) BGSVisitProceduresProcess::bMaintainSpeedThroughGoal
+    unsigned char _pad_9[0x7];
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~BGSVisitProceduresProcess();        // slot 000
     virtual void Visit() override;                      // slot 001  retail: sub_1404963e0
@@ -34,4 +36,4 @@ struct BGSVisitProceduresProcess : public IVisitProcedures {
     SKD_METHOD long long Visit_1404963e0(BGSProcedureTyped* visitor /* src: GUESS (low) */, void* refData__p); // sub_1404963e0
 };
 
-static_assert(sizeof(BGSVisitProceduresProcess) == 0x8, "BGSVisitProceduresProcess layout");
+static_assert(sizeof(BGSVisitProceduresProcess) == 0x10, "BGSVisitProceduresProcess layout");  // size: Fallout 4's class, whose members fit everywhere the methods here read

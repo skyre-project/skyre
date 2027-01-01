@@ -267,7 +267,7 @@ void BGSProcedureFleeExecState::SaveGame(BGSSaveGameBuffer* buf, CustomActorPack
         buf->WriteTag3((unsigned long long)ref2.p);
     }
 
-    WriteBytes(buf, &this->unk68, 1);
+    WriteBytes(buf, &this->fleeSucceeded, 1);
     WriteBytes(buf, ((Struct_14046a980_this*)this)->unk69, 1);
     WriteBytes(buf, ((Struct_14046a980_this*)this)->unk6A, 1);
     WriteBytes(buf, ((Struct_14046a980_this*)this)->unk6B, 1);

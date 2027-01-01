@@ -901,10 +901,9 @@ void BSLight::Destruct_1415786f0() {
 // sub_141578890 = ClearRefcountedNodeList (known name, comment only); sub_1415787b0 = BSLight::~BSLight
 long long BSLight::Destruct_1415787b0() {
     SKD_FN(1415787b0);
-    Struct_1415787b0* self /* src: GUESS (medium) */ = (Struct_1415787b0*)this;
     Struct_1415787b0_holder* holder;          // src: GUESS (medium) -- sub-object at self+0x18, freed below
     NiRefObject* refCounted;  // src: GUESS (medium) -- refcounted ptr at holder+0x10
-    holder = (Struct_1415787b0_holder*)self->unk18;
+    holder = (Struct_1415787b0_holder*)this->geomList.unk00;
     refCounted = (NiRefObject*)holder->refCounted;
     if (refCounted) {
         // clear the slot first, then drop one reference; destroy on last release
@@ -913,7 +912,7 @@ long long BSLight::Destruct_1415787b0() {
             refCounted->DeleteThis();
     }
     ((void (*)(void* block, unsigned long long size))operator_delete_sized)(holder, 0x18);
-    return ((long long (*)(void* a1))NiTListBase_RemoveAll)(self);
+    return ((long long (*)(void* a1))NiTListBase_RemoveAll)(this);
 }
 
 // sub_141578820  name: BSLight::ClearNodeList  // src: GUESS (confidence: medium) (ClearRefcountedNodeList on the light)

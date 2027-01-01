@@ -44,6 +44,9 @@ struct EscortActorPackageData : public ActorPackageData {
     Actor* actor;                             // 08  // src: FNV_XBOX_PDB
     TESPackage* package;                      // 10  // src: FNV_XBOX_PDB
     TESEscortPackageData* packageData;        // 18  // src: FNV_XBOX_PDB
+    uint32_t firstHandle;                     // 20  src: GUESS (confidence: low) (the name its methods used for it)
+    unsigned char _pad_24[0x4];
+    void* nextNode;                           // 28  src: GUESS (confidence: low) (the name its methods used for it)
 
     // ---- class methods (classhdr.py) ----
     __declspec(noinline) void Destruct();                         // sub_1407b94a0
@@ -54,7 +57,7 @@ struct EscortActorPackageData : public ActorPackageData {
     SKD_METHOD unsigned GetNumEscortedActorsOfType(Actor* key /* src: GUESS (medium) */, long long param /* src: GUESS (medium) */); // sub_1407b9800
 };
 
-static_assert(sizeof(EscortActorPackageData) == 0x20, "EscortActorPackageData layout");
+static_assert(sizeof(EscortActorPackageData) == 0x30, "EscortActorPackageData layout");  // size: what the code allocates
 static_assert(offsetof(EscortActorPackageData, actor) == 0x08, "EscortActorPackageData layout");
 static_assert(offsetof(EscortActorPackageData, package) == 0x10, "EscortActorPackageData layout");
 static_assert(offsetof(EscortActorPackageData, packageData) == 0x18, "EscortActorPackageData layout");

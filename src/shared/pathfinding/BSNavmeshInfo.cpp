@@ -706,5 +706,5 @@ int BSNavmeshInfo::PrintDebugText(char* dst /* src: GUESS (high) */, unsigned in
     char cellName[272];  // src: GUESS (medium) cell name buffer, default "<Unknown Cell>"
     // sub_140118990 is sprintf_s; the default string is written first so the cell name always has a value
     crt_sprintf_s_18990(cellName, 0x104, "<Unknown Cell>");
-    return crt_sprintf_s_18990(dst, cap, "0x%08x (%s)", (int)this->unk00, cellName);
+    return crt_sprintf_s_18990(dst, cap, "0x%08x (%s)", (int)this->navMeshID, cellName);
 }

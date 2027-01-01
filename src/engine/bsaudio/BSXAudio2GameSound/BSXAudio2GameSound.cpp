@@ -412,7 +412,7 @@ BSXAudio2GameSound* BSXAudio2GameSound::Construct_140cd8e00(unsigned* ctorParam 
     this->dataOffset = 0;
     ++g_BSXAudio2GameSound_count;
     AutoMemContext tag(MC_AUDIO_SOUND);
-    ((Struct_140cd8e00_this*)this)->curvePointCount = 6;
+    this->curvePointCount = 6;
     *(char**)&this->volumeCurve = (char*)this->curvePoints;
     // inline 6-entry level/curve table at +0xEC
     Struct_140cd8e00_curvePoints* curvePoints /* src: GUESS (medium) */ = (Struct_140cd8e00_curvePoints*)this->curvePoints;
@@ -718,7 +718,7 @@ void BSXAudio2GameSound::Copy(BSGameSound* other__p, bool reinit /* src: GUESS (
     AutoMemContext scope(MC_AUDIO_SOUND);  // src: GUESS (low)
     BSGameSound_Copy((char*)this, (char*)other, true);
     this->sourceVoice = nullptr;
-    ((Struct_140cd9940_this*)this)->curvePointCount = ((Struct_140cd9940_this*)other)->curvePointCount;
+    this->curvePointCount = ((Struct_140cd9940_this*)other)->curvePointCount;
 
     size_t copySize = (size_t)(((Struct_140cd9940_this*)other)->curvePointCount) << 3;  // src: GUESS (medium)
     char* arrField = (char*)&this->volumeCurve;  // src: GUESS (medium)

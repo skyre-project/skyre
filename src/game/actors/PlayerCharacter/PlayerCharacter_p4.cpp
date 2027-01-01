@@ -621,19 +621,6 @@ struct RefGuard_1407544e0 {
 // Opaque_1407598e0_tbl: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1407598e0_tbl;
 namespace {
-// Struct_1407598e0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1407598e0_a1 {
-    unsigned char _pad_0[0x428];
-    unsigned char stolenValueMap[0x4];          // 428  src: GUESS (medium)
-    unsigned int capacity;                // 42C  src: GUESS (medium)
-    unsigned char _pad_430[0x8];
-    void* sentinel;  // 438  src: GUESS (medium)
-    unsigned char _pad_440[0x8];
-    void* entries;  // 448  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407598e0_a1) == 0x450, "Struct_1407598e0_a1 layout");
-}
-namespace {
 // Struct_1407598e0_v7: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407598e0_v7 {
     unsigned long long key;           // 00  src: GUESS (medium)
@@ -738,25 +725,6 @@ struct Struct_140740690_v2 {
     unsigned char unkF20[0x8];  // F20  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140740690_v2) == 0xF28, "Struct_140740690_v2 layout");
-}
-namespace {
-// Struct_140740690_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140740690_a1 {
-    unsigned char _pad_0[0x30];
-    void* unk30;  // 30
-    unsigned char _pad_38[0xA0];
-    void* unkD8;  // D8
-    unsigned char _pad_E0[0x1D8];
-    void* unk2B8;                       // 2B8
-    void* unk2C0;                       // 2C0
-    void* unk2C8;                       // 2C8
-    void* unk2D0;                       // 2D0
-    void* unk2D8;                       // 2D8
-    unsigned char _pad_2E0[0x58];
-    unsigned char unk338[0x58];         // 338  src: SHAPE (embedded object: address only)
-    unsigned char unk390[0x8];          // 390  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140740690_a1) == 0x398, "Struct_140740690_a1 layout");
 }
 namespace {
 // Struct_140740690_v24: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -2092,7 +2060,7 @@ void PlayerCharacter::SetStolenItemValueCrime(unsigned long long lookupKey /* sr
     }
 LABEL_8:
     *((int*)&storedValue + 1) = amount;
-    BSTScatterTable_Insert_66860(&((Struct_1407598e0_a1*)this)->stolenValueMap, &keyCopy, &storedValue, &hash);
+    BSTScatterTable_Insert_66860(&this->stolenItemValueMap.pad08, &keyCopy, &storedValue, &hash);
 }
 
 // sub_14075dd90  name: PlayerCharacter::GetMountAwareDataPtr  // src: GUESS (confidence: low) (returns a shared global when a mount check passes, else the self+0x54 field)
@@ -2256,13 +2224,13 @@ void** PlayerCharacter::Destruct_140740690() {
     SKD_FN(140740690);
     (*(void**)this) = vtbl_1419296c0;
     *(void**)&static_cast<BSHandleRefObject&>(*this) = vtbl_14192a040;
-    ((Struct_140740690_a1*)this)->unk30 = vtbl_14192a058;
+    *(void**)&static_cast<BSTEventSinkT<BSAnimationGraphEvent>&>(*this) = vtbl_14192a058;
     *(void**)(&static_cast<IAnimationGraphManagerHolder&>(*this)) = vtbl_14192a070;
     *(void**)&static_cast<MagicTarget&>(*this) = vtbl_14192a110;
     *(void**)&static_cast<ActorValueOwner&>(*this) = vtbl_14192a178;
     *(void**)&static_cast<ActorState&>(*this) = vtbl_14192a1c8;
     *(void**)&static_cast<BSTEventSinkT<BSTransformDeltaEvent>&>(*this) = vtbl_14192a280;
-    ((Struct_140740690_a1*)this)->unkD8 = vtbl_14192a298;
+    *(void**)&static_cast<BSTEventSinkT<bhkCharacterMoveFinishEvent>&>(*this) = vtbl_14192a298;
     *(void**)(&static_cast<IPostAnimationChannelUpdateFunctor&>(*this)) = vtbl_14192a2b0;
     this->__vftable_BSTEventSink__2B8 = vtbl_14192a2c8;
     this->__vftable_BSTEventSink__2C0 = vtbl_14192a2e0;

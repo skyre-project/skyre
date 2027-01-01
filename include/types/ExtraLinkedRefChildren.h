@@ -30,7 +30,9 @@ struct ExtraLinkedRefChildren : public BSExtraData {
 
     // flat union member was: const ExtraLinkedRefChildren_vtbl* vtbl;      // classhdr: vtable access
 
-    unsigned char linkedChildren[0x18];                // 10  BSTSmallArray<LinkedRefChild>
+    unsigned char linkedChildren[0x8];        // 10
+    void* unk18;                              // 18  src: SHAPE (as its methods read it)
+    unsigned char _pad_20[0x8];
     int32_t linkedChildCount;                 // 28  std::int32_t  // src: GUESS (confidence: medium) (size of the linked children array, zeroed when it is freed)
     unsigned char _pad_2C[0x4];
 

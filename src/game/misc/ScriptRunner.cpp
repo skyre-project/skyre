@@ -327,20 +327,19 @@ __forceinline bool RunFunction(Statement& statement, int opcode, unsigned int* s
 // sub_140385e90: script bytecode execution loop and reference resolution.
 bool ScriptRunner::InitActionList(Script* script /* src: GUESS (medium) */, TESObjectREFR* sourceRef /* src: GUESS (low) */, char* sourceData /* src: GUESS (low) */) {
     SKD_FN(140385e90);
-    Struct_140385e90* self /* src: GUESS (high) */ = (Struct_140385e90*)this;
-    if (!script || ((script->formFlags >> 3) & 1) == 0 || self->script != nullptr)
+    if (!script || ((script->formFlags >> 3) & 1) == 0 || this->scriptRunning != nullptr)
         return false;
 
-    self->script = script;
+    this->scriptRunning = script;
     LocalGuard guard;
 
     unsigned bytecodeOffset /* src: GUESS (medium) */ = 0;
     if (sourceRef)
-        self->currentObject = sourceRef->data.objectReference;
+        this->currentObject = (TESObject*)sourceRef->data.objectReference;
     else
-        self->currentObject = nullptr;
+        this->currentObject = nullptr;
 
-    self->currentVars = sourceData;
+    this->currentVars = (ScriptLocals*)sourceData;
 
     TESObjectREFR* refObj = nullptr;  // src: GUESS (medium)
     int skipCount = 0;  // src: GUESS (medium)
@@ -350,7 +349,7 @@ bool ScriptRunner::InitActionList(Script* script /* src: GUESS (medium) */, TESO
     if (script->header.dataSize > 0) {
         do {
             ++lineCount;
-            self->unk18 = nullptr;
+            this->global = nullptr;
             bool isSkipping = (skipCount != 0);  // src: GUESS (high)
             char* scriptData /* src: GUESS (medium) */ = (char*)script->data;
             int opcode = *(int16_t*)(scriptData + bytecodeOffset);  // src: GUESS (medium)
@@ -361,7 +360,7 @@ bool ScriptRunner::InitActionList(Script* script /* src: GUESS (medium) */, TESO
                 unsigned refIdx = (unsigned)(int)*(int16_t*)(scriptData + bytecodeOffset);  // src: GUESS (medium)
                 bytecodeOffset += 2;
                 if (!isSkipping) {
-                    ScriptVariableEntry* varEntry = script->GetVariable(refIdx, (ScriptLocals*)self->currentVars);  // src: GUESS (medium)
+                    ScriptVariableEntry* varEntry = script->GetVariable(refIdx, (ScriptLocals*)this->currentVars);  // src: GUESS (medium)
                     if (varEntry) {
                         hasRefVar = (varEntry->index > 0);
                         TESForm* form = (TESForm*)varEntry->data;  // src: GUESS (medium)
@@ -377,9 +376,9 @@ bool ScriptRunner::InitActionList(Script* script /* src: GUESS (medium) */, TESO
                     ScriptCommandDefinition* funcInfo = ScriptCompiler::GetFunctionDef((unsigned)opcode);  // src: GUESS (low)
                     const char* scriptName = script->GetFormEditorID();  // src: GUESS (medium)
                     if (funcInfo) {
-                        ScriptRunner_ScriptError((char*)self, script, "Unknown reference object for function '%s'.  Execution of script '%s' stopped.", (char*)funcInfo->vtable, scriptName);
+                        ScriptRunner_ScriptError((char*)this, script, "Unknown reference object for function '%s'.  Execution of script '%s' stopped.", (char*)funcInfo->vtable, scriptName);
                     } else {
-                        ScriptRunner_ScriptError((char*)self, script, "Unknown reference object.  Execution of script '%s' stopped.", scriptName);
+                        ScriptRunner_ScriptError((char*)this, script, "Unknown reference object.  Execution of script '%s' stopped.", scriptName);
                     }
                     script->header.dataSize = 0;
                     break;
@@ -398,7 +397,7 @@ bool ScriptRunner::InitActionList(Script* script /* src: GUESS (medium) */, TESO
             } else {
                 if (!refObj)
                     refObj = sourceRef;
-                if (!ScriptRunner_ExecuteCommand((char*)self, script, opcode, (char*)refObj, &argLenLocal, bytecodeOffset, &skipCountLocal, lineCount, 0, 1))
+                if (!ScriptRunner_ExecuteCommand((char*)this, script, opcode, (char*)refObj, &argLenLocal, bytecodeOffset, &skipCountLocal, lineCount, 0, 1))
                     break;
                 argLen = argLenLocal;
                 skipCount = skipCountLocal;
@@ -407,7 +406,7 @@ bool ScriptRunner::InitActionList(Script* script /* src: GUESS (medium) */, TESO
         } while (bytecodeOffset < script->header.dataSize);
     }
 
-    self->script = nullptr;
+    this->scriptRunning = nullptr;
     return true;
 }
 
@@ -497,7 +496,6 @@ void ScriptRunner::Endian(Script* script /* src: GUESS (medium) */) {
 // Script bytecode opcode and reference object parser
 bool ScriptRunner::GetNextLine(Script* apScript /* name src: FO4_PDB */, int* aeNextExp /* name src: FO4_PDB */, unsigned int* auiDataOffset /* name src: FO4_PDB */, int* aiLineSize /* name src: FO4_PDB */, void* appRefObject__p, bool abSkip /* name src: FO4_PDB */) {
     SKD_FN(140386af0);
-    Struct_1403860e0* ctx /* src: GUESS (low) */ = (Struct_1403860e0*)this;
     Struct_140386af0_appRefObject* appRefObject /* name src: FO4_PDB */ = (Struct_140386af0_appRefObject*)appRefObject__p;
     *aiLineSize = 0;
     *aeNextExp = *(int16_t*)((char*)apScript->data + *auiDataOffset);
@@ -508,7 +506,7 @@ bool ScriptRunner::GetNextLine(Script* apScript /* name src: FO4_PDB */, int* ae
         unsigned int refId = *(int16_t*)((char*)apScript->data + cursor);  // src: GUESS (medium)
         *auiDataOffset = cursor + 2;
         if (!abSkip) {
-            ScriptVariableEntry* refEntry = apScript->GetVariable(refId, (ScriptLocals*)ctx->currentVars);  // src: GUESS (medium)
+            ScriptVariableEntry* refEntry = apScript->GetVariable(refId, (ScriptLocals*)this->currentVars);  // src: GUESS (medium)
             if (refEntry) {
                 TESForm* refForm = (TESForm*)refEntry->data;  // src: GUESS (medium)
                 hasRefCount = refEntry->index > 0;
@@ -524,9 +522,9 @@ bool ScriptRunner::GetNextLine(Script* apScript /* name src: FO4_PDB */, int* ae
             ScriptCommandDefinition* funcName = ScriptCompiler::GetFunctionDef((unsigned)*aeNextExp);  // src: GUESS (medium)
             const char* scriptEditorID = apScript->GetFormEditorID();  // src: GUESS (medium)
             if (funcName) {
-                ((void (*)(Struct_1403860e0* a1, Script* a2, const char* a3, ...))ScriptRunner_ScriptError)(ctx, apScript, "Unknown reference object for function '%s'.  Execution of script '%s' stopped.", (char*)funcName->vtable, scriptEditorID);
+                ((void (*)(Struct_1403860e0* a1, Script* a2, const char* a3, ...))ScriptRunner_ScriptError)((Struct_1403860e0*)this, apScript, "Unknown reference object for function '%s'.  Execution of script '%s' stopped.", (char*)funcName->vtable, scriptEditorID);
             } else {
-                ((void (*)(Struct_1403860e0* a1, Script* a2, const char* a3, ...))ScriptRunner_ScriptError)(ctx, apScript, "Unknown reference object.  Execution of script '%s' stopped.", scriptEditorID);
+                ((void (*)(Struct_1403860e0* a1, Script* a2, const char* a3, ...))ScriptRunner_ScriptError)((Struct_1403860e0*)this, apScript, "Unknown reference object.  Execution of script '%s' stopped.", scriptEditorID);
             }
             return false;
         }
@@ -542,7 +540,6 @@ bool ScriptRunner::GetNextLine(Script* apScript /* name src: FO4_PDB */, int* ae
 // sub_140386c70: script opcode/argument reader; resolves a reference object, reports an error on failure.
 char ScriptRunner::EndianNextLine(Script* vm /* src: GUESS (low) */, int* opcode /* src: GUESS (medium) */, unsigned int* offset /* src: GUESS (medium) */, int* outArg /* src: GUESS (medium) */, void* outRef__p) {
     SKD_FN(140386c70);
-    Struct_1403860e0* ctx /* src: GUESS (low) */ = (Struct_1403860e0*)this;
     Struct_140386c70_outRef* outRef /* src: GUESS (medium) */ = (Struct_140386c70_outRef*)outRef__p;
     unsigned int nextOffset;  // src: GUESS (medium)
     int refId;  // src: GUESS (medium)
@@ -561,7 +558,7 @@ char ScriptRunner::EndianNextLine(Script* vm /* src: GUESS (low) */, int* opcode
     }
     refId = *(short*)((char*)vm->data + nextOffset);
     *offset = nextOffset + 2;
-    refHolder = vm->GetVariable(refId, (ScriptLocals*)ctx->currentVars);
+    refHolder = vm->GetVariable(refId, (ScriptLocals*)this->currentVars);
     if (refHolder) {
         TESForm* refObj = (TESForm*)refHolder->data;  // src: GUESS (medium)
         if (refObj)
@@ -574,9 +571,9 @@ char ScriptRunner::EndianNextLine(Script* vm /* src: GUESS (low) */, int* opcode
     funcEntry = ScriptCompiler::GetFunctionDef(*opcode);
     scriptName = ((const char* (*)(void*))(*(const Script_vtbl**)vm)->GetFormEditorID)(vm);  // class: GUESS (confidence: medium) (read, not recorded)
     if (funcEntry)
-        ((void (*)(Struct_1403860e0* scriptCtx /* src: GUESS (medium) */, void* scriptVm /* src: GUESS (medium) */, const char* fmt, ...))ScriptRunner_ScriptError)(ctx, vm, "Unknown reference object for function '%s'.  Execution of script '%s' stopped.", (char*)funcEntry->vtable, scriptName);
+        ((void (*)(Struct_1403860e0* scriptCtx /* src: GUESS (medium) */, void* scriptVm /* src: GUESS (medium) */, const char* fmt, ...))ScriptRunner_ScriptError)((Struct_1403860e0*)this, vm, "Unknown reference object for function '%s'.  Execution of script '%s' stopped.", (char*)funcEntry->vtable, scriptName);
     else
-        ((void (*)(Struct_1403860e0* scriptCtx /* src: GUESS (medium) */, void* scriptVm /* src: GUESS (medium) */, const char* fmt, ...))ScriptRunner_ScriptError)(ctx, vm, "Unknown reference object.  Execution of script '%s' stopped.", scriptName);
+        ((void (*)(Struct_1403860e0* scriptCtx /* src: GUESS (medium) */, void* scriptVm /* src: GUESS (medium) */, const char* fmt, ...))ScriptRunner_ScriptError)((Struct_1403860e0*)this, vm, "Unknown reference object.  Execution of script '%s' stopped.", scriptName);
     return 0;
 L13:
     *outArg = *(short*)((char*)vm->data + *offset);
@@ -597,7 +594,7 @@ void ScriptRunner::ScriptError(Script* script /* src: GUESS (medium) */, const c
     __stdio_common_vsprintf(*crt_local_stdio_printf_options() | 1ULL, buffer, -1, fmt, 0, (char*)args);
     va_end(args);
     script->header.dataSize = 0;
-    ((Struct_1403860e0*)this)->scriptErrorFound = 1;
+    this->scriptErrorFound = 1;
 }
 
 // sub_140386320  name: ScriptRunner::ExecuteCommand  // src: GUESS (confidence: medium) (dispatches one command by id, handling If/ElseIf/EndIf, set-variable and skipMode; called from Scrip)

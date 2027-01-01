@@ -120,17 +120,6 @@ static_assert(sizeof(Struct_14099ac90_s87) == 0x28, "Struct_14099ac90_s87 layout
 }
 
 namespace {
-// Struct_14099bd30_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14099bd30_this {
-    unsigned char _pad_0[0x30584];
-    unsigned char wasPlayerUnderwater;  // 30584  src: GUESS (medium)
-    unsigned char _pad_30585[0x6];
-    unsigned char needsCameraSetup;  // 3058B  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14099bd30_this) == 0x3058C, "Struct_14099bd30_this layout");
-}
-
-namespace {
 // Struct_14099c180_ref: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14099c180_ref {
     unsigned char _pad_0[0x60];
@@ -1096,7 +1085,7 @@ MapMenu* MapMenu::Construct() {
     *(char**)&this->camera.worldSpace = ws;
     if (ws && !TES_GetWorldSpace((char*)g_tes)) {
         TES_SetWorldSpace((char*)g_tes, this->worldSpace, 0);
-        ((Struct_14099ac90_this*)this)->isWorldSpaceSet = 1;
+        this->isWorldSpaceSet = 1;
     }
     g_MapMenu_ctor_flag = 1;
     *(char*)&this->unk30590 = MapMarker_CreatePlayerMarker();
@@ -1151,7 +1140,7 @@ void MapMenu::AdvanceMovie(float interval /* src: GUESS (high) */, unsigned curr
     BSFadeNode_iFadeEnableCounter = 0;
 
     TES* tes = g_tes;  // src: GUESS (medium)
-    if (((Struct_14099bd30_this*)this)->needsCameraSetup != 0) {
+    if (this->needsCameraSetup != 0) {
         if (tes->sky != nullptr) {
             this->wasPlayerUnderwater = (*(unsigned char*)&TESWaterSystem_pInstance->playerUnderwater);
             BSShaderAccumulator_bSimpleWaterMode = 1;
@@ -1215,7 +1204,7 @@ void MapMenu::AdvanceMovie(float interval /* src: GUESS (high) */, unsigned curr
     }
 
     RefObjGuard objGuard;
-    ((Struct_14099bd30_this*)this)->needsCameraSetup = !TESCamera_GetCameraRoot((char*)&this->camera, &objGuard.p);
+    this->needsCameraSetup = !TESCamera_GetCameraRoot((char*)&this->camera, &objGuard.p);
 
     if (!UI_GetMenuOpen_69530(UI_pInstance, &g_pInterfaceStrings->console)) {
         sub_1409969f0((char*)&this->camera, interval);

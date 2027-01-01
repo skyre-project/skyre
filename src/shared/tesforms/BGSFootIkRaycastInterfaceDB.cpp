@@ -56,15 +56,6 @@ struct Struct_14054ac90_cachedRaycastData_el {
 static_assert(sizeof(Struct_14054ac90_cachedRaycastData_el) == 0x38, "Struct_14054ac90_cachedRaycastData_el layout");
 }
 
-namespace {
-// Struct_14054ac90_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14054ac90_this {
-    unsigned char _pad_0[0x18];
-    unsigned char tableBody[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_14054ac90_this) == 0x20, "Struct_14054ac90_this layout");
-}
-
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" bool BSTArray_CachedRaycastData_BSTArrayHeapAllocator_SetSize(void* arr, unsigned want);  // 14054c6f0
 extern "C" void CachedRaycastData_ExtractCastInfo(char* self, unsigned* refHandle);  // 14054b280
@@ -222,7 +213,7 @@ char* BGSFootIkRaycastInterfaceDB::RequestImpl(uint64_t apCharacterC /* name src
     SpinLockGuard guard(&g_TESObjectREFR_ForwardToAnimationManagerLocked_data);
     char* result = nullptr;
     uint64_t pairVal = 0;
-    char* tablePtr = (char*)((Struct_14054ac90_this*)this)->tableBody;
+    char* tablePtr = (char*)this->tableBody;
     uint64_t key = apCharacterC;
     unsigned hash = 0;
     BSCRC32_CRC_8Bytes(&hash, key);
@@ -297,7 +288,7 @@ char* BGSFootIkRaycastInterfaceDB::RequestImpl(uint64_t apCharacterC /* name src
 BGSFootIkRaycastInterfaceDB* BGSFootIkRaycastInterfaceDB::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14054c250);
     sub_14054c0c0(&this->cachedRaycasts);  // src: GUESS (low)
-    sub_14054c160(((Struct_14054ac90_this*)this)->tableBody);  // src: GUESS (low)
+    sub_14054c160(&this->tableBody);  // src: GUESS (low)
     BGSFootIkRaycastInterfaceDB_pInstance = 0;
     (*(void**)this) = BSIFootIkRaycastInterfaceDB_vftable;
     if (flags & 1)

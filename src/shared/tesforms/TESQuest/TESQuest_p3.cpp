@@ -146,16 +146,6 @@ static_assert(sizeof(Struct_1403d1540_DAT_14219e5c0) == 0x164, "Struct_1403d1540
 }
 
 namespace {
-// Struct_1403d1f50_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1403d1f50_this {
-    unsigned char _pad_0[0x78];
-    unsigned char refAliasMap[0x30];          // 78  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char aliasedLocMap[0x8];           // A8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403d1f50_this) == 0xB0, "Struct_1403d1f50_this layout");
-}
-
-namespace {
 // Struct_1403d3d10_o: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403d3d10_o {
     unsigned char _pad_0[0x18];
@@ -1959,7 +1949,7 @@ void TESQuest::LoadGame(BGSLoadFormBuffer* buf /* src: GUESS (high) */) {
                     unsigned int newHandleTmp;
                     unsigned int* hPtr = refObj->GetHandle(&newHandleTmp);
                     char dummyOut1;
-                    BSTScatterTable_u32_u32_insert_or_assign((char*)((Struct_1403d1f50_this*)this)->refAliasMap, &aliasId, hPtr, &dummyOut1);
+                    BSTScatterTable_u32_u32_insert_or_assign((char*)&this->refAliasMap.pad08, &aliasId, hPtr, &dummyOut1);
                 } else {
                     unsigned int handleVal = BSUntypedPointerHandle_16_10_hNull;
                     unsigned int formId = 0;
@@ -1971,7 +1961,7 @@ void TESQuest::LoadGame(BGSLoadFormBuffer* buf /* src: GUESS (high) */) {
                         handleVal = *ref->GetHandle(&tmpH);
                     }
                     char dummyOut2;
-                    BSTScatterTable_u32_u32_insert_or_assign((char*)((Struct_1403d1f50_this*)this)->refAliasMap, &aliasId, &handleVal, &dummyOut2);
+                    BSTScatterTable_u32_u32_insert_or_assign((char*)&this->refAliasMap.pad08, &aliasId, &handleVal, &dummyOut2);
 
                     clib::BSTArray<void>* arr = (clib::BSTArray<void>*)&this->promotedRefs;
                     unsigned int foundIdx = 0xFFFFFFFF;
@@ -2010,7 +2000,7 @@ void TESQuest::LoadGame(BGSLoadFormBuffer* buf /* src: GUESS (high) */) {
                 Opaque_1403d1f50_locPtr* locPtr = (Opaque_1403d1f50_locPtr*)RTDynamicCast_a97da(locForm, 0, desc_1420db9f8, desc_1420e4318, 0);
                 if (locPtr) {
                     char dummyOut3;
-                    BSTHashMap_Insert_13ed0((char*)((Struct_1403d1f50_this*)this)->aliasedLocMap, &locAliasId, (void**)&locPtr, &dummyOut3);
+                    BSTHashMap_Insert_13ed0((char*)&this->aliasedLocMap.pad08, &locAliasId, (void**)&locPtr, &dummyOut3);
                 }
             } while (--numAliases);
         }
@@ -2301,10 +2291,10 @@ unsigned char TESQuest::FillAliases(unsigned long long eventRec /* src: GUESS (l
                     if (ref) {
                         unsigned k = obj->aliasID;
                         unsigned char insertFlag, s2;
-                        ((bool (*)(char* t, unsigned* key, unsigned* value, void* scratch))BSTScatterTable_u32_u32_insert_or_assign)((char*)((Struct_1403d1f50_this*)this)->refAliasMap, &k, &handle, &insertFlag);
+                        ((bool (*)(char* t, unsigned* key, unsigned* value, void* scratch))BSTScatterTable_u32_u32_insert_or_assign)((char*)&this->refAliasMap.pad08, &k, &handle, &insertFlag);
                         unsigned alias = BGSBaseAlias_QForceToAlias(obj);
                         if (alias != 0xffffffffu)
-                            ((bool (*)(char* t, unsigned* key, unsigned* value, void* scratch))BSTScatterTable_u32_u32_insert_or_assign)((char*)((Struct_1403d1f50_this*)this)->refAliasMap, &alias, &handle, &s2);
+                            ((bool (*)(char* t, unsigned* key, unsigned* value, void* scratch))BSTScatterTable_u32_u32_insert_or_assign)((char*)&this->refAliasMap.pad08, &alias, &handle, &s2);
                     } else {
                         if (!r) successFlag = 0;
                     }
@@ -2323,10 +2313,10 @@ unsigned char TESQuest::FillAliases(unsigned long long eventRec /* src: GUESS (l
                     if (created) {
                         unsigned k = otherSlot->aliasID;
                         unsigned char insertFlag, s2;
-                        ((char (*)(char* t, unsigned* key, unsigned long long* value, void* scratch))BSTHashMap_Insert_13ed0)((char*)((Struct_1403d1f50_this*)this)->aliasedLocMap, &k, (unsigned long long*)&created, &insertFlag);
+                        ((char (*)(char* t, unsigned* key, unsigned long long* value, void* scratch))BSTHashMap_Insert_13ed0)((char*)&this->aliasedLocMap.pad08, &k, (unsigned long long*)&created, &insertFlag);
                         unsigned alias = BGSBaseAlias_QForceToAlias(otherSlot);
                         if (alias != 0xffffffffu)
-                            ((char (*)(char* t, unsigned* key, unsigned long long* value, void* scratch))BSTHashMap_Insert_13ed0)((char*)((Struct_1403d1f50_this*)this)->aliasedLocMap, &alias, (unsigned long long*)&created, &s2);
+                            ((char (*)(char* t, unsigned* key, unsigned long long* value, void* scratch))BSTHashMap_Insert_13ed0)((char*)&this->aliasedLocMap.pad08, &alias, (unsigned long long*)&created, &s2);
                     } else {
                         if (!r) successFlag = 0;
                     }
