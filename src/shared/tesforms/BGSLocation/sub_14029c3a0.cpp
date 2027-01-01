@@ -2,7 +2,7 @@
 // Adds a key to the map or gives it a new value; the map grows when it is full.
 #include "hash_map.h"
 
-extern "C" void sub_14029d9f0(void* map);  // 14029d9f0
+extern "C" void BSTScatterTable_Grow_9d9f0(void* map);  // 14029d9f0
 
 namespace {
 // src: SHAPE (class not known)
@@ -21,5 +21,5 @@ struct Value {
 typedef hash_map::HeapTable<uint32_t, Value> Map;
 
 extern "C" bool sub_14029c3a0(Map* map /* src: GUESS (high) */, const uint32_t* key /* src: GUESS (high) */, const Value* value /* src: GUESS (high) */) {
-    return map->SetAt<sub_14029d9f0>(*key, *value);
+    return map->SetAt<BSTScatterTable_Grow_9d9f0>(*key, *value);
 }
