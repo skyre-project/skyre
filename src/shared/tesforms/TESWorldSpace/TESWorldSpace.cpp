@@ -681,7 +681,7 @@ struct HashEntry {
 
 }
 extern "C" void Actor_RemoveFarSkinObject(Actor*);  // 140676030
-extern "C" void BSTEventSource_SendEvent_fabd0(void*, void*);  // 1402fabd0
+extern "C" void BSTEventSource_Notify_fabd0(void*, void*);  // 1402fabd0
 namespace {
 static __forceinline void RelObj(char* o) {
     long n = _InterlockedExchangeAdd((long*)(o + 0x28), -1);
@@ -2027,7 +2027,7 @@ void TESWorldSpace::RemoveFromSky(TESObjectREFR* obj /* src: GUESS (medium) */) 
                     Hold h((char*)obj);  // src: GUESS (high) keeps obj alive while the event is posted
                     Struct_140311510_d* d = (Struct_140311510_d*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (medium) event dispatcher singleton
                     Ev e((char*)obj, (void*)oldv, (void*)newv);  // src: GUESS (high) change event {obj, old, new}
-                    BSTEventSource_SendEvent_fabd0(&d->unk108, &e);
+                    BSTEventSource_Notify_fabd0(&d->unk108, &e);
                 }
             }
         }

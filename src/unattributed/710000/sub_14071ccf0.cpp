@@ -39,7 +39,7 @@ extern "C" BGSStoryEventManager* BGSStoryEventManager_ctor_32f90(char* self);  /
 extern "C" unsigned BGSStoryEventManager_AddEvent_Impl(char* self, unsigned a, void* b);  // 1405339b0
 extern "C" void sub_1406f3970(char* t, unsigned* p);
 extern "C" void sub_1406f3ad0(AIProcess* self);
-extern "C" void sub_14071f010(HighProcessData* self, void* a2);
+extern "C" void BSTEventSource_RegisterSink_1f010(HighProcessData* self, void* a2);  // 14071f010
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
@@ -193,7 +193,7 @@ extern "C" unsigned sub_14071ccf0(Struct_14071ccf0_actorRef* actorRef /* src: GU
 
     if (!g_RandomDialogueFunctor_call_flag) {
         HighProcessData* mgr = (HighProcessData*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (medium)
-        sub_14071f010(mgr, g_RandomDialogueStoryEventProcessor);
+        BSTEventSource_RegisterSink_1f010(mgr, g_RandomDialogueStoryEventProcessor);
         g_RandomDialogueFunctor_call_flag = 1;
     }
 

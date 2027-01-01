@@ -12,6 +12,8 @@ extern "C" void* vtbl_1417e1408[];  // BSTArrayBase::IAllocatorFunctor
 extern "C" void* vtbl_1417e16e8[];  // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>
 extern "C" void* vtbl_1417efb40[];  // BSTArrayAllocatorFunctor<BSScrapArrayAllocator>
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* base, void* functor, unsigned int capacity, unsigned int itemSize) throw(...);  // 140ce0a20
+extern "C" void* BSTArrayBase_ctor(void* base) throw(...);  // 140ce0970: BSTArrayBase::BSTArrayBase
+extern "C" void* BSTArrayHeapAllocator_ctor(void* allocator) throw(...);  // 140ce0cb0: BSTArrayHeapAllocator::BSTArrayHeapAllocator
 extern "C" void BSTArrayBase_dtor_e0ca0(void* base) throw(...);  // 140ce0ca0: BSTArrayBase::~BSTArrayBase
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* array) throw(...);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* allocator);  // 140ce0f30: BSTArrayHeapAllocator::~BSTArrayHeapAllocator
@@ -45,6 +47,7 @@ struct HeapAllocator {
     unsigned int pad0C;     // 0C
     static __forceinline void** FunctorVtable() { return vtbl_1417e16e8; }
     __forceinline void Deallocate() { BSTArrayHeapAllocator_Deallocate(this); }
+    __forceinline HeapAllocator() { BSTArrayHeapAllocator_ctor(this); }
     __forceinline ~HeapAllocator() { BSTArrayHeapAllocator_dtor(this); }
 };
 
@@ -60,6 +63,7 @@ struct ScrapAllocator {
 // BSTArrayBase
 struct HeapArrayBase {
     unsigned int size;  // 10
+    __forceinline HeapArrayBase() { BSTArrayBase_ctor(this); }
     __forceinline ~HeapArrayBase() noexcept(false) { BSTArrayBase_dtor_e0ca0(this); }
 };
 struct ScrapArrayBase {

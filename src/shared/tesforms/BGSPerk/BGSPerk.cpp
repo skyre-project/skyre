@@ -103,7 +103,8 @@ typedef void (*VF2)(char*, char*);
 typedef char (*VF2b)(char*, char*);
 inline void** vt(char* o) { return *(void***)o; }
 }
-extern "C" void* GetSingleton_98820();  // 140398820
+extern "C" void* PerkAdded_QEventSource();  // 140398820
+extern "C" void BSTEventSource_PerkAdded_Event_Notify(void* source, const void* event);  // 1403985e0
 extern "C" void* ActorValueList_GetActorValueName(unsigned int);  // 140442fd0
 extern "C" float TESConditionItem_GetComparisonValue(void*);  // 1404a7a30
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
@@ -410,8 +411,8 @@ void BGSPerk::ApplyPerk(Actor* arg /* src: GUESS (medium) */, unsigned char remo
     rec.a = arg;
     rec.b = (char*)this;
     rec.c = applyKind;
-    BSTEventSource* owner = (BSTEventSource*)GetSingleton_98820();  // src: GUESS (medium) singleton owner for deferred queue
-    owner->Notify(&rec);
+    void* owner = PerkAdded_QEventSource();  // src: GUESS (medium) singleton owner for deferred queue
+    BSTEventSource_PerkAdded_Event_Notify(owner, &rec);
 }
 
 // sub_140397900  name: BGSPerk::BuildDescriptionString  // src: LE_MAP (?BuildDescriptionString@BGSPerk@@QAEXPADIPBD1@Z, matched by unique string ", %s%d%s")

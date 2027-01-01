@@ -224,7 +224,6 @@ struct HighProcessData {
     SKD_METHOD void SendCombatEvent(void* handleA__p, void* handleB__p, int flags /* src: GUESS (low) */); // sub_1405651c0
     SKD_METHOD void UpdateActorState(void* a2__p, Actor* a3, BSFaceGenAnimationData* a4); // sub_14071eb00
     SKD_METHOD void StartSpeech(void* soundInfo__p, Actor* actor /* src: GUESS (medium) (boolBits written) */, Actor* sndArg4 /* src: GUESS (low) */, long long sndArg5 /* src: GUESS (low) */, bool flag6 /* src: GUESS (low) */); // sub_14071edf0
-    SKD_METHOD void RemoveFromLastSpokenTo(void* item__p); // sub_14071f010
     SKD_METHOD void RefreshHeadTrackTarget();           // sub_14071ea00
     SKD_METHOD void SetHeadTrackTarget(int idx /* src: GUESS (medium) */, TESObjectREFR* obj /* src: GUESS (medium) */); // sub_14071f9c0
     SKD_METHOD void* Construct();                       // sub_14071b5f0

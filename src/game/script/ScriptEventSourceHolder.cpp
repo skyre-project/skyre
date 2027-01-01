@@ -21,10 +21,10 @@ void dtor_14173f650(void);
 extern char DAT_14219f250[];  // the singleton
 extern int DAT_1421a0590;  // thread-safe static guard
 }
-extern "C" void BSTEventSource_TESOpenCloseEvent_SendEvent(void* source, void* event) throw(...);  // 1401da520
-extern "C" void sub_1402fb290(void* source, void* event) throw(...);
-extern "C" void sub_1403f4800(void* source, void* event) throw(...);
-extern "C" void sub_1404096c0(void* source, void* event) throw(...);
+extern "C" void BSTEventSource_TESOpenCloseEvent_Notify(void* source, void* event) throw(...);  // 1401da520
+extern "C" void BSTEventSource_Notify_fb290(void* source, void* event) throw(...);  // 1402fb290
+extern "C" void BSTEventSource_Notify_f4800(void* source, void* event) throw(...);  // 1403f4800
+extern "C" void BSTEventSource_Notify_096c0(void* source, void* event) throw(...);  // 1404096c0
 extern "C" int BSTEventSource_TESEquipEvent_Notify(void* source, void* event) throw(...);  // 1406c0230
 
 namespace {
@@ -120,7 +120,7 @@ void* ScriptEventSourceHolder::GetSingleton() {
 void ScriptEventSourceHolder::SendOpenCloseEvent(char** ref /* src: COMMONLIB (TESOpenCloseEvent::ref) */, char** activeRef /* src: COMMONLIB (TESOpenCloseEvent::activeRef) */, bool opened /* src: COMMONLIB (TESOpenCloseEvent::opened) */) {
     SKD_FN(1401da980);
     OpenCloseEvent event = {*(TESObjectREFR**)ref, *(TESObjectREFR**)activeRef, opened};
-    BSTEventSource_TESOpenCloseEvent_SendEvent(&static_cast<BSTEventSourceT<TESOpenCloseEvent>&>(*this), &event);
+    BSTEventSource_TESOpenCloseEvent_Notify(&static_cast<BSTEventSourceT<TESOpenCloseEvent>&>(*this), &event);
 }
 
 namespace scripteventsources {
@@ -160,7 +160,7 @@ scripteventsources::EventSources::EventSources() {
 void ScriptEventSourceHolder::SendLockChangedEvent(void* lockedObject /* src: FO4_PDB (TESLockChangedEvent::hLockedObject) */) {
     SKD_FN(1402fbd10);
     LockChangedEvent event = {*(TESObjectREFR**)lockedObject};
-    sub_1402fb290(&static_cast<BSTEventSourceT<TESLockChangedEvent>&>(*this), &event);
+    BSTEventSource_Notify_fb290(&static_cast<BSTEventSourceT<TESLockChangedEvent>&>(*this), &event);
 }
 
 // sub_1403f5960  name: ScriptEventSourceHolder::SendTopicInfoEvent  // src: GUESS (confidence: high) (sends the record through the source of TESTopicInfoEvent; builds a ref-counted request record and submits it to a member subobject at self+0xec8; the sole nam)
@@ -169,7 +169,7 @@ void ScriptEventSourceHolder::SendLockChangedEvent(void* lockedObject /* src: FO
 void ScriptEventSourceHolder::SendTopicInfoEvent(int topicInfoFormID /* src: COMMONLIB (TESTopicInfoEvent::topicInfoFormID) */, void* speakerRef /* src: COMMONLIB (TESTopicInfoEvent::speakerRef) */, int type /* src: COMMONLIB (TESTopicInfoEvent::type) */, void* callback /* src: COMMONLIB (TESTopicInfoEvent::callback) */) {
     SKD_FN(1403f5960);
     TopicInfoEvent event = {*(Callback**)callback, *(TESObjectREFR**)speakerRef, topicInfoFormID, type};
-    sub_1403f4800(&static_cast<BSTEventSourceT<TESTopicInfoEvent>&>(*this), &event);
+    BSTEventSource_Notify_f4800(&static_cast<BSTEventSourceT<TESTopicInfoEvent>&>(*this), &event);
 }
 
 // sub_140409900  name: ScriptEventSourceHolder::SendTriggerLeaveEvent  // src: GUESS (confidence: high) (sends the record through the source of TESTriggerLeaveEvent; copies two refcounted pointers into a local pair, then passes it to the source of TESTriggerLeaveEvent)
@@ -177,7 +177,7 @@ void ScriptEventSourceHolder::SendTopicInfoEvent(int topicInfoFormID /* src: COM
 void ScriptEventSourceHolder::SendTriggerLeaveEvent(void* trigger /* src: FO4_PDB (TESTriggerLeaveEvent::hTrigger) */, void* actionRef /* src: FO4_PDB (TESTriggerLeaveEvent::hActionRef) */) {
     SKD_FN(140409900);
     TriggerLeaveEvent event = {*(TESObjectREFR**)trigger, *(TESObjectREFR**)actionRef};
-    sub_1404096c0(&static_cast<BSTEventSourceT<TESTriggerLeaveEvent>&>(*this), &event);
+    BSTEventSource_Notify_096c0(&static_cast<BSTEventSourceT<TESTriggerLeaveEvent>&>(*this), &event);
 }
 
 // sub_1406c2af0  name: ScriptEventSourceHolder::SendEquipEvent  // src: GUESS (confidence: high) (fills a record with the actor, the object, the original reference, the unique id and "equipped" and sends it to the holder's source of TESEquipEvent)

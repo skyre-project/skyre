@@ -5,11 +5,11 @@
 #include "types/PlayerControls.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
-extern "C" void BSTEventSource_UnregisterSink(char* self, void* a2);  // 1403cd9e0
+extern "C" void BSTEventSource_MenuOpenCloseEvent_UnregisterSink(char* self, void* a2);  // 1403cd9e0
 extern "C" void BSTEventSource_MenuModeChangeEvent_UnregisterSink(char* self, void* item);  // 1405ebbd0
 extern "C" void BSTEventSource_UnregisterSink_45140(char* self, void* entry);  // 140645140
 extern "C" void PlayerControls_UnregisterHandlers(void* self_);  // 1407b1000
-extern "C" void BSTEventSource_UnregisterSink_b5680(char* self, void* p);  // 1407b5680
+extern "C" void BSTEventSource_TESFurnitureEvent_UnregisterSink(char* self, void* p);  // 1407b5680
 extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor();  // 140ce0f30
@@ -84,11 +84,11 @@ struct Manager : BaseSinks {
         arr58.Clear();
 
         BSTEventSource_MenuModeChangeEvent_UnregisterSink(UI_pInstance + 0x60, &vt2);
-        BSTEventSource_UnregisterSink(UI_pInstance + 0x8, &vt1);
+        BSTEventSource_MenuOpenCloseEvent_UnregisterSink(UI_pInstance + 0x8, &vt1);
         BSTEventSource_UnregisterSink_45140(g_Main_ctor_ptr, this);
         // ScriptEventSourceHolder::GetSingleton()
         char* evSrc = (char*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (medium)
-        BSTEventSource_UnregisterSink_b5680(evSrc + 0x528, &vt3);
+        BSTEventSource_TESFurnitureEvent_UnregisterSink(evSrc + 0x528, &vt3);
     }
 };
 }

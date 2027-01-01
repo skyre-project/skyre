@@ -260,7 +260,7 @@ extern "C" void bhkWorld_UnlockForWrite(char* a);  // 14104fd00
 extern "C" void bhkCharacterPointCollector_dtor_dd460(char* a);  // 1410dd460
 extern "C" void** bhkCharacterRigidBody_dtor_df090(void** self);  // 1410df090
 extern "C" void** bhkCharacterController_dtor_63c10(char* a);  // 141063c10
-extern "C" void BSTEventSource_bhkCharacterMoveFinishEvent_SendEvent(char* self, char* v);  // 1406c0470
+extern "C" void BSTEventSource_bhkCharacterMoveFinishEvent_Notify(char* self, char* v);  // 1406c0470
 extern "C" unsigned __int64 hkpCharacterRigidBodyListener_CharacterCallback(char* listener, hkpWorld* world, hkpCharacterRigidBody* characterRB);  // 1410df6d0
 extern "C" __int64 bhkCharRigidBodyController_CheckStickyCollisions(char* self);  // 14109bec0
 extern "C" unsigned char* QuantizeFloatToByte(unsigned char* out, const int* in);  // 140aa4190
@@ -715,7 +715,7 @@ __int64 bhkCharRigidBodyController::CharacterCallback(hkpWorld* world, hkpCharac
         comps[0] = posX;
         comps[1] = posY;
         comps[2] = posZ;
-        BSTEventSource_bhkCharacterMoveFinishEvent_SendEvent(((char*)this) - 0x320, (char*)&pos);
+        BSTEventSource_bhkCharacterMoveFinishEvent_Notify(((char*)this) - 0x320, (char*)&pos);
         flags = ((Struct_141099c20_this*)this)[-1].flags;
     }
     // clear flag 0x400 in the controller flags

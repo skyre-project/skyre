@@ -530,8 +530,7 @@ struct Struct_1406c17f0_a1 {
 };
 static_assert(sizeof(Struct_1406c17f0_a1) == 0x51, "Struct_1406c17f0_a1 layout");
 }
-extern "C" unsigned long long BSTArray_push_back_bcab0(void* arr, void* value);  // 1406bcab0
-extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
+extern "C" unsigned long long BSTArray_BSTEventSink_FactionRankChange_Event_push_back(void* arr, void* value);  // 1406bcab0
 // 140ce0980
 namespace {
 
@@ -582,7 +581,7 @@ __forceinline unsigned int Find(Arr* a, unsigned long long* pv) {
 
 __forceinline void AddUnique(Arr* a, unsigned long long* pv) {
     if (Find(a, pv) == 0xFFFFFFFF)
-        BSTArray_push_back_bcab0(a, pv);
+        BSTArray_BSTEventSink_FactionRankChange_Event_push_back(a, pv);
 }
 
 }
@@ -604,7 +603,7 @@ struct Struct_1406c1df0_self {
 };
 static_assert(sizeof(Struct_1406c1df0_self) == 0x58, "Struct_1406c1df0_self layout");
 }
-extern "C" void BSTArray_push_back_bcdc0(void* arr, void* val);  // 1406bcdc0
+extern "C" void BSTArray_BSTEventSink_bhkCharacterMoveFinishEvent_push_back(void* arr, void* val);  // 1406bcdc0
 // 140ce0980
 namespace {
 
@@ -1266,47 +1265,6 @@ add_self: {
     hkpWorld_addWorldPostSimulationListener((char*)ctrlObj3, self);
 }
 done:;
-}
-
-// sub_1406c17f0  name: Actor::RegisterHandle  // src: GUESS (confidence: low) (adds handle to one of two arrays under spin lock, then removes it from a removal array)
-// locals: src: GUESS (confidence: medium) (named from their use)
-// sub_1406c17f0: registers item into active/pending array and removes it from removal array under spin lock
-void Actor::RegisterHandle(unsigned long long newHandle /* src: GUESS (medium) */) {
-    SKD_FN(1406c17f0);
-    Struct_1406c17f0_a1_2* owner = (Struct_1406c17f0_a1_2*)this;
-    if (!newHandle)
-        return;
-
-    LockGuard_1406c17f0 guard((volatile unsigned long*)owner->lock);
-
-    if ((((Struct_1406c17f0_a1_3*)owner)->isIterating)) {
-        AddUnique((Arr*)owner->pendingAdds, &newHandle);
-    } else {
-        AddUnique((Arr*)owner, &newHandle);
-    }
-
-    Arr* rem = (Arr*)owner->pendingRemovals;
-    unsigned int idx = 0xFFFFFFFF;
-    unsigned int n = rem->size;
-    unsigned int i = 0;
-    if (n) {
-        do {
-            if (idx != 0xFFFFFFFF)
-                break;
-            if (rem->data[i] == newHandle)
-                idx = i;
-            ++i;
-        } while (i < n);
-
-        if (idx != 0xFFFFFFFF) {
-            unsigned int remAfter = n - idx - 1;
-            unsigned int count = 1;
-            if (remAfter < 1)
-                count = remAfter;
-            BSTArrayBase_MoveItems(&rem->size, rem->data, idx, n - count, count, 8);
-            --rem->size;
-        }
-    }
 }
 
 // sub_1406c55e0  name: Actor::FaceGen_GetKeyedSubBlock  // src: GUESS (confidence: low) (switch maps fixed key values to fixed member offsets, default forwards to a nested lookup at self+0x)

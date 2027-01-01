@@ -525,7 +525,7 @@ extern "C" float DAT_14331c460;
 extern "C" unsigned DAT_14219e55c;
 extern "C" void CreateRefHandle(void*, TESObjectREFR*);  // 14017e640
 extern "C" void BSPointerHandleManagerInterface_GetSmartPointer_7ed00(void*, long long*);  // 14017ed00
-extern "C" void sub_1402fb050(long long, long long*);
+extern "C" void BSTEventSource_Notify_fb050(long long, long long*);  // 1402fb050
 extern "C" void InventoryChanges_InitScripts(long long);  // 140232ac0
 namespace {
 // Drops one reference; the last release (low 10 bits reach zero) calls the object's release slot.
@@ -1561,7 +1561,7 @@ void TESObjectREFR::RefreshInventoryScripts(void* unusedParam2 /* src: GUESS (lo
     if (liveRef != 0) _InterlockedIncrement((long*)&((Struct_1402e7400_liveRef*)liveRef)->refCount[0]);
 
     s64 slotRef = liveRef;  // src: GUESS (medium) -- ref swapped into manager slot
-    sub_1402fb050(sourceHolder + 0x630, &slotRef);
+    BSTEventSource_Notify_fb050(sourceHolder + 0x630, &slotRef);
     if (slotRef != 0) {
         RelRef(slotRef);
         ref = liveRef;

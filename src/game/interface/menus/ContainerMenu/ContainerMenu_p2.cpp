@@ -595,10 +595,10 @@ extern "C" void* ItemChange_GetItemOwnership(char* self);  // 140228900
 extern "C" char ItemChange_IsQuestObject(char* self);  // 140228e90
 extern "C" unsigned char ItemChange_IsMatchingQuestItem(long long self, long long a2);  // 1402292f0
 extern "C" void BGSEntryPoint_HandleEntryPoint(int id_, Obj* obj, ...);  // 14038cff0
-extern "C" void BSTEventSource_Event_SendEvent_151a0(void* src, void* evt);  // 1409151a0
-extern "C" void BSTEventSource_Event_SendEvent_153e0(void* source, void* event);  // 1409153e0
-extern "C" void* ChestsLooted_GetEventSource();  // 140915620
-extern "C" void* ItemsPickpocketed_GetEventSource();  // 140915710
+extern "C" void BSTEventSource_ChestsLooted_Event_Notify(void* src, void* evt);  // 1409151a0
+extern "C" void BSTEventSource_ItemsPickpocketed_Event_Notify(void* source, void* event);  // 1409153e0
+extern "C" void* ChestsLooted_QEventSource();  // 140915620
+extern "C" void* ItemsPickpocketed_QEventSource();  // 140915710
 extern "C" void* InventoryListUtils_GetTransferExtra(void* entry, unsigned int requiredCount, bool allowUnequip);  // 140941290
 extern "C" void SendHUDMessage_ShowHUDMessage(const char* text, void* ctx, bool dedupe);  // 140991a30
 extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
@@ -1505,14 +1505,14 @@ bool ContainerMenu::TransferItem(ContainerItemEntry* entry /* src: GUESS (medium
             if (ContainerMenu_eMode == 2) {
                 (*(PlayerCharacter**)&g_pPlayer)->AddPlayerAddItemEvent((char*)entry->boundObject, (TESFaction*)owner, refr, 3);
                 unsigned int countCopy = count;  // src: GUESS (low) (by-ref copy for event)
-                BSTEventSource_Event_SendEvent_153e0(ItemsPickpocketed_GetEventSource(), &countCopy);
+                BSTEventSource_ItemsPickpocketed_Event_Notify(ItemsPickpocketed_QEventSource(), &countCopy);
             } else if (actorRef && actorRef->IsDead(false)) {
                 (*(PlayerCharacter**)&g_pPlayer)->AddPlayerAddItemEvent((char*)entry->boundObject, (TESFaction*)owner, refr, 6);
             } else {
                 (*(PlayerCharacter**)&g_pPlayer)->AddPlayerAddItemEvent((char*)entry->boundObject, (TESFaction*)owner, refr, 5);
                 if (!*(bool*)&this->containerAccessed) {
                     char notifyBuf;  // src: GUESS (low) (out-param for event source)
-                    BSTEventSource_Event_SendEvent_151a0(ChestsLooted_GetEventSource(), &notifyBuf);
+                    BSTEventSource_ChestsLooted_Event_Notify(ChestsLooted_QEventSource(), &notifyBuf);
                     *(bool*)&this->containerAccessed = true;
                 }
             }

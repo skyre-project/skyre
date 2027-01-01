@@ -63,7 +63,7 @@ struct Struct_1405651c0_handleA {
 };
 static_assert(sizeof(Struct_1405651c0_handleA) == 0x8, "Struct_1405651c0_handleA layout");
 }
-extern "C" void BSTEventSource_Event_SendEvent_64b70(char* obj, void* req);  // 140564b70
+extern "C" void BSTEventSource_Notify_64b70(char* obj, void* req);  // 140564b70
 namespace {
 struct Ref {  // src: GUESS (low)
     char* obj;  // src: GUESS (medium)
@@ -142,10 +142,7 @@ extern "C" void DialogueItem_RunResult(char* self, unsigned a, bool b);  // 1405
 extern "C" void DialogueItem_NextResponse(char* self);  // 1405ec770
 extern "C" void operator_delete_sized(void* p, unsigned n);  // 1415a743c
 // Opaque_14071f010_item: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14071f010_item;
 extern "C" void BSAutoLock_BSSpinLock_ctor(void*, void*);  // 140199fa0
-extern "C" void BSTArray_push_back_3d150(void*, void*);  // 14053d150
-extern "C" void BSTArrayBase_MoveItems(void*, void*, unsigned, unsigned, unsigned, unsigned);  // 140ce0980
 namespace {
 struct LockG {
     char* l;  // src: GUESS (low)
@@ -774,7 +771,7 @@ void HighProcessData::SendCombatEvent(void* handleA__p, void* handleB__p, int fl
     Struct_1405651c0_handleA* handleA /* src: GUESS (medium) */ = (Struct_1405651c0_handleA*)handleA__p;
     Struct_1405651c0_handleA* handleB /* src: GUESS (medium) */ = (Struct_1405651c0_handleA*)handleB__p;
     Req req(((char*)handleA->unk00), (char*)handleB->unk00, flags);  // src: GUESS (medium)
-    BSTEventSource_Event_SendEvent_64b70((char*)&this->unk2C0, &req);
+    BSTEventSource_Notify_64b70((char*)&this->unk2C0, &req);
 }
 
 namespace {
@@ -885,29 +882,6 @@ void HighProcessData::StartSpeech(void* soundInfo__p, Actor* actor /* src: GUESS
                 }
             }
         }
-    }
-}
-
-// sub_14071f010  name: HighProcessData::RemoveFromLastSpokenTo  // src: GUESS (confidence: low) (locks +0x48, adds item to active array if absent, then erases it from the +0x30 array and decrements)
-// sub_14071f010 -- under the lock at +0x48: ensure `item` is present in the active pending array (+0x18 when flag +0x50 set,
-// else the base array), then remove it from the array at +0x30 (erase-at via sub_140ce0980).
-void HighProcessData::RemoveFromLastSpokenTo(void* item__p) {
-    SKD_FN(14071f010);
-    Opaque_14071f010_item* item /* src: GUESS (medium) */ = (Opaque_14071f010_item*)item__p;
-    if (!item) return;
-    Opaque_14071f010_item* itemCopy /* src: GUESS (medium) */ = item;
-    LockG lk((char*)&this->lastSpokenToLock);  // src: GUESS (low)
-    Arr* activeArr /* src: GUESS (medium) */ = *(char*)&this->animSequencer.numSequences ? (Arr*)&this->voiceRecoveryTime : (Arr*)this;
-    if (Find(activeArr, item) == 0xFFFFFFFF) BSTArray_push_back_3d150(activeArr, &itemCopy);
-    Arr* eraseArr /* src: GUESS (medium) */ = (Arr*)&this->lastSpokenToArray;
-    unsigned idx = Find(eraseArr, item);  // src: GUESS (low)
-    if (idx != 0xFFFFFFFF) {
-        unsigned cnt = eraseArr->size;  // src: GUESS (low)
-        unsigned t = cnt - idx - 1;  // src: GUESS (low)
-        unsigned m = 1;  // src: GUESS (low)
-        if (t < m) m = t;
-        BSTArrayBase_MoveItems(&this->lastSpokenToArray.size, eraseArr->data, idx, cnt - m, m, 8);
-        --(*(int*)&this->lastSpokenToArray.size);
     }
 }
 

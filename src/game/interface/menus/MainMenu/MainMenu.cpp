@@ -126,7 +126,7 @@ extern "C" void StartMenu_BindLoginCodeObject(char* movieObj /* src: GUESS (low)
 struct BSScaleformExternalTexture;
 extern "C" void BSTEventSource_BSSaveDataEvent_RegisterSink(void* list /* src: GUESS (low) */, void* sink /* src: GUESS (low) */);  // 14062f900
 extern "C" BSWin32SystemUtility* BSWin32SystemUtility_func();  // 141598ef0
-extern "C" void BSTEventSource_AddEventSink(EventSource* eventSource /* src: GUESS (low) */, void* sink /* src: GUESS (low) */);  // 1401b5440
+extern "C" void BSTEventSource_RegisterSink_b5440(EventSource* eventSource /* src: GUESS (low) */, void* sink /* src: GUESS (low) */);  // 1401b5440
 extern "C" void RefCountImpl_AddRef(GRefCountImplCore* movie /* src: GUESS (low) */);  // 140cf31e0
 extern "C" void* BSWin32GamerProfile_GetSingleton(void* obj /* src: GUESS (low) */);  // 140cfac80
 extern "C" char DAT_1417f3e70[];
@@ -166,8 +166,8 @@ extern "C" void sub_140610430(void* p);
 extern "C" void UISaveLoadManager_Shutdown(void* p);  // 14098f390
 extern "C" void BSScaleformExternalTexture_ReleaseRefs(void* self);  // 14116f430
 struct UISaveLoadManager;
-extern "C" void BSTEventSource_UnregisterSink_309a0(void* a, void* b);  // 1406309a0
-extern "C" void BSTEventSource_RemoveEventSink_b5f10(EventSource* self, BSTEventSink* sink);  // 1401b5f10
+extern "C" void BSTEventSource_BSSaveDataEvent_UnregisterSink(void* a, void* b);  // 1406309a0
+extern "C" void BSTEventSource_UnregisterSink_b5f10(EventSource* self, BSTEventSink* sink);  // 1401b5f10
 extern "C" void* AppResourceCaching_Pause();  // 14063bf40
 extern "C" void GRefCountImplCore_dtor_f3100(void** a);  // 140cf3100
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
@@ -305,7 +305,7 @@ extern "C" int crt_memmove_s_0c1d0(void* dest, size_t destSize, const void* src,
 extern "C" unsigned BSTArray_AppendStringSlot(long long* arr, void* src);  // 1401447d0
 extern "C" void** BSTSmartPointer_IMessageBoxCallback_assign(void** self, void* other);  // 14091c770
 extern "C" unsigned char MessageBoxMenu_QueueMessage(long long self);  // 140962a90
-extern "C" void BSTEventSource_UnregisterSink_b9a40(char* self, void* target);  // 1405b9a40
+extern "C" void BSTEventSource_BGSSaveLoadManagerEvent_UnregisterSink(char* self, void* target);  // 1405b9a40
 extern "C" bool BSSoundHandle_FadeOutAndRelease(int* p, unsigned short v);  // 140cc9ee0
 extern "C" void EmptyFunction_f9870(char* a);  // 140cf9870
 extern "C" void AppResourceCaching_Resume();  // 14063bf70
@@ -895,7 +895,7 @@ MainMenu* MainMenu::StartMenu() {
     BSWin32SaveDataSystemUtility* saveUtil = BSWin32SaveDataSystemUtility::GetSingleton();  // src: GUESS (medium) (singleton fetched for sink registration)
     BSTEventSource_BSSaveDataEvent_RegisterSink(&saveUtil->sinks, &self->saveDataEventSink);
     BSWin32SystemUtility* systemUtil = BSWin32SystemUtility_func();  // src: GUESS (medium) (singleton fetched for event source registration)
-    BSTEventSource_AddEventSink((EventSource*)&systemUtil->sinks, &self->systemEventSink);
+    BSTEventSource_RegisterSink_b5440((EventSource*)&systemUtil->sinks, &self->systemEventSink);
     ((BSScaleformExternalTexture*)&self->gamerIconTexture)->SetTexture(0);
     GRefCountImplCore* movie = (GRefCountImplCore*)this->uiMovie;  // src: GUESS (low) (object stored at +0x10 by LoadMovie)
     if (movie)
@@ -948,9 +948,9 @@ void MainMenu::Destruct() {
     MessageOfTheDay_ReleaseMovie();
     sub_140610430(g_InitGlobalManager_ptr);
     BSWin32SaveDataSystemUtility* saveUtil = BSWin32SaveDataSystemUtility::GetSingleton();  // src: GUESS (medium) singleton the sink list lives on
-    BSTEventSource_UnregisterSink_309a0(&saveUtil->sinks, (void**)this + 7);
+    BSTEventSource_BSSaveDataEvent_UnregisterSink(&saveUtil->sinks, (void**)this + 7);
     BSWin32SystemUtility* sysUtil = BSWin32SystemUtility_func();  // src: GUESS (medium) singleton the sink list lives on
-    BSTEventSource_RemoveEventSink_b5f10((EventSource*)&sysUtil->sinks, (BSTEventSink*)((void**)this + 6));
+    BSTEventSource_UnregisterSink_b5f10((EventSource*)&sysUtil->sinks, (BSTEventSink*)((void**)this + 6));
     pMainMenu_G = 0;
     UISaveLoadManager_Shutdown(UISaveLoadManager_pInstance);
     AppResourceCaching_Pause();
@@ -1182,7 +1182,7 @@ unsigned MainMenu::ProcessMessage_140959f90(UIMessage* msg /* src: GUESS (high) 
     case 3: {
         BSTEventSink* sinkToRemove = (BSTEventSink*)(((char*)UISaveLoadManager_pInstance) + 8);
         if (!UISaveLoadManager_pInstance) sinkToRemove = 0;
-        BSTEventSource_UnregisterSink_b9a40((char*)&pSaveLoadManager->sinks, sinkToRemove);
+        BSTEventSource_BGSSaveLoadManagerEvent_UnregisterSink((char*)&pSaveLoadManager->sinks, sinkToRemove);
         BSSoundHandle_FadeOutAndRelease((int*)hMainMenuMusicHandle, uMainMenuMusicFadeTimeMS_General);
         return 0;
     }
@@ -1352,9 +1352,9 @@ MainMenu* MainMenu::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) *
     MessageOfTheDay_ReleaseMovie();
     sub_140610430(g_InitGlobalManager_ptr);
     BSWin32SaveDataSystemUtility* saveDataUtil = BSWin32SaveDataSystemUtility::GetSingleton();  // src: GUESS (confidence: high)
-    BSTEventSource_UnregisterSink_309a0(&saveDataUtil->sinks, (char*)&static_cast<BSTEventSinkT<BSSaveDataEvent>&>(*this));
+    BSTEventSource_BSSaveDataEvent_UnregisterSink(&saveDataUtil->sinks, (char*)&static_cast<BSTEventSinkT<BSSaveDataEvent>&>(*this));
     BSWin32SystemUtility* sysUtil = BSWin32SystemUtility_func();
-    BSTEventSource_RemoveEventSink_b5f10((EventSource*)(&sysUtil->sinks), (BSTEventSink*)&static_cast<BSTEventSinkT<BSSystemEvent>&>(*this));
+    BSTEventSource_UnregisterSink_b5f10((EventSource*)(&sysUtil->sinks), (BSTEventSink*)&static_cast<BSTEventSinkT<BSSystemEvent>&>(*this));
     pMainMenu_G = 0;
     UISaveLoadManager_Shutdown(UISaveLoadManager_pInstance);
     AppResourceCaching_Pause();

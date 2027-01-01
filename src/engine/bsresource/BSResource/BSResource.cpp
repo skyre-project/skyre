@@ -180,7 +180,7 @@ extern "C" unsigned int sub_140ec6670(void* arc);
 extern "C" bool sub_140ec6600(void* arc, void* name, void* size, unsigned int idx);
 extern "C" char* ArchivePathKey_ctor(void* tmp, const char* name, const char* size);  // 140ed3eb0
 extern "C" void sub_140ec6360(void* arc);
-extern "C" int BSResourceRegistry_Dispatch(void* registry, void* pair);  // 140ed2640
+extern "C" int BSTEventSource_Notify_d2640(void* registry, void* pair);  // 140ed2640
 extern "C" void BSArchiveReader_dtor(void* arc);  // 140ec6230
 // BSResource::Location vftable
 namespace {
@@ -665,7 +665,7 @@ void BSResource::RegisterArchive(const char* path /* src: GUESS (high) */, void*
                 }
                 sub_140ec6360(arc);
                 PathRef pr(path, arc);  // src: GUESS (medium) registry pair {path, arc}
-                BSResourceRegistry_Dispatch((*(char**)&g_BSResource_pPolymorphicObject) + 0x68, &pr);
+                BSTEventSource_Notify_d2640((*(char**)&g_BSResource_pPolymorphicObject) + 0x68, &pr);
             }
         }
     }

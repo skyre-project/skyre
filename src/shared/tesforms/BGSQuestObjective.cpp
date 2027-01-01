@@ -90,8 +90,8 @@ extern "C" char* BSTArrayBase_ctor(void* arrB);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0(void* arrB);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_dtor(void* arrA);  // 140ce0f30
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* arrA);  // 140ce0ed0
-extern "C" void BSTEventSource_Event_SendEvent_9c100(void* mgr, void* rec);  // 14039c100
-extern "C" void* ObjectiveState_GetEventSource();  // 14039c340
+extern "C" void BSTEventSource_ObjectiveState_Event_Notify(void* mgr, void* rec);  // 14039c100
+extern "C" void* ObjectiveState_QEventSource();  // 14039c340
 extern "C" void sub_1403d0740(void* owner, bool v);
 extern "C" void TESQuest_GetVisibleObjectives(void* owner, void* arr, void* skip);  // 1403d0070
 extern "C" void QuestStatus_NotifyOfQuestStatus(TESQuest* owner, int v);  // 1403cdf10
@@ -470,7 +470,7 @@ void BGSQuestObjective::SetState(int newState /* src: GUESS (medium) */) {
     transition.node = (char*)node;
     transition.oldState = (char)(((Struct_14039b500_node*)node)->state);
     transition.newState = newState;
-    BSTEventSource_Event_SendEvent_9c100(ObjectiveState_GetEventSource(), &transition);
+    BSTEventSource_ObjectiveState_Event_Notify(ObjectiveState_QEventSource(), &transition);
     ((Struct_14039b500_node*)node)->state = newState;
     PlayerCharacter_UpdateInstancedQuestObjective(g_pPlayer, node, owner->currentInstanceID);
 }

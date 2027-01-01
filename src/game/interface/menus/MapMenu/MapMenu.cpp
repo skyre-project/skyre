@@ -547,7 +547,7 @@ extern "C" InterfaceStrings* DAT_1421a05c8;  // class: InterfaceStrings (src: CO
 extern "C" MenuControls* DAT_1431dfd78;
 extern "C" long long* DAT_143230740;
 extern "C" void UIMessageQueue_AddMessage(char* self, void* src, int type, void* data);  // 1401b47f0
-extern "C" void BSTEventSource_UnregisterSink(char* self, void* a2);  // 1403cd9e0
+extern "C" void BSTEventSource_MenuOpenCloseEvent_UnregisterSink(char* self, void* a2);  // 1403cd9e0
 extern "C" void SceneGraph_RestoreDefaultNearDistance(char* a);  // 1406656e0
 extern "C" void SceneGraph_RestoreDefaultFarDistance(char* a);  // 140665710
 struct MenuControls;
@@ -697,7 +697,7 @@ struct MapMenuLayout : BaseIMenu, BaseEventSink, BaseCameraCallbacks {
             MapMarker_DeletePlayerMarker();
         }
 
-        BSTEventSource_UnregisterSink(UI_pInstance + 8, self + 0x30);
+        BSTEventSource_MenuOpenCloseEvent_UnregisterSink(UI_pInstance + 8, self + 0x30);
         TESForm* form = BGSDefaultObjectManager_GetDefaultObject(0x8f);  // src: GUESS (medium)
         if (form) {
             void* handleTmp;  // src: GUESS (low)

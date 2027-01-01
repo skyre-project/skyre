@@ -248,7 +248,7 @@ extern "C" void* Pathing_MakePathingLocation_d71a0(Self* self, T* out, char* key
 extern "C" char* Main_WorldRootCamera();  // 14065c480
 extern "C" void bhkWorldObject_SetCollisionFilter(void* a, int v);  // 14066cea0
 extern "C" void sub_1406bcea0(void* self, void* a2);
-extern "C" unsigned int BSTEventSource_bhkCharacterMoveFinishEvent_SendEvent(void* self, void* evt);  // 1406c0470
+extern "C" unsigned int BSTEventSource_bhkCharacterMoveFinishEvent_Notify(void* self, void* evt);  // 1406c0470
 extern "C" char* AIProcess_GetCharController(void* self);  // 140722110
 extern "C" void hkQuaternion_setAxisAngle(float* out, const __m128* axis, float angle);  // 140aa46d0
 extern "C" unsigned int hkpCharacterContext_getState(char* a);  // 140b97880
@@ -672,7 +672,7 @@ unsigned int Actor::SnapToNavmeshAndUpdateController(float* startPos /* src: GUE
                     outPos[0] = pos[0];
                     outPos[1] = pos[1];
                     outPos[2] = pos[2];
-                    BSTEventSource_bhkCharacterMoveFinishEvent_SendEvent(&ctrl->sinks, outPos);
+                    BSTEventSource_bhkCharacterMoveFinishEvent_Notify(&ctrl->sinks, outPos);
                     result = 0;
                 }
             }

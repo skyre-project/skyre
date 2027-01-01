@@ -18,7 +18,7 @@ struct Struct_1405bf000_refA {
 };
 static_assert(sizeof(Struct_1405bf000_refA) == 0x8, "Struct_1405bf000_refA layout");
 }
-extern "C" void BSTEventSource_Event_SendEvent_bedc0(void*, void*) throw(...);
+extern "C" void BSTEventSource_Notify_bedc0(void*, void*) throw(...);  // 1405bedc0
 // 1405bedc0
 namespace {
 struct SP28 {
@@ -51,5 +51,5 @@ void ScriptEventSourceHolder::SendActiveEffectApplyRemoveEvent(void* refA__p, vo
     Struct_1405bf000_refA* refA /* src: GUESS (medium) */ = (Struct_1405bf000_refA*)refA__p;
     Struct_1405bf000_refA* refB /* src: GUESS (medium) */ = (Struct_1405bf000_refA*)refB__p;
     Rec rec = {SP28((char*)refA->reference), SP28((char*)refB->reference), shortVal, byteVal};  // src: GUESS (medium)
-    BSTEventSource_Event_SendEvent_bedc0(&static_cast<BSTEventSourceT<TESActiveEffectApplyRemoveEvent>&>(*this), &rec);
+    BSTEventSource_Notify_bedc0(&static_cast<BSTEventSourceT<TESActiveEffectApplyRemoveEvent>&>(*this), &rec);
 }

@@ -387,7 +387,7 @@ extern "C" void* DAT_1421a05d0;
 extern "C" float Calendar_GetDaysPassedExact(void*);  // 140646020
 extern "C" void* AIProcess_GetOccupiedFurniture(AIProcess*, int*);  // 140725300
 extern "C" void Actor_ApplySpell(Actor* self, TESForm* obj);  // 1406d6c50
-extern "C" void BSTEventSource_Event_SendEvent_6dfb0(void* self, float* v);  // 14076dfb0
+extern "C" void BSTEventSource_TESSleepStartEvent_Notify(void* self, float* v);  // 14076dfb0
 // BSTEventSource<Event>::SendEvent
 namespace {
 struct RelGuard {
@@ -403,13 +403,13 @@ struct RelGuard {
 }
 extern "C" char DAT_1420bc7a8;
 extern "C" char DAT_1420b7468;
-extern "C" void BSTEventSource_Event_SendEvent_6e430(void*, float*);  // 14076e430
+extern "C" void BSTEventSource_Notify_6e430(void*, float*);  // 14076e430
 struct ProcessLists;
 extern "C" bool IsSurvivalModeEnabled();  // 1409924d0
 extern "C" bool CharacterProgression_IsReadyToLevelUp(void* p);  // 14078e250
 extern "C" void Actor_RestoreFullHealthAndConditions(Actor* self);  // 140679bc0
-extern "C" __int64 BSTEventSource_Event_SendEvent_6e1f0(void* self, char* p);  // 14076e1f0
-extern "C" __int64 BSTEventSource_Event_SendEvent_6e670(void* self, char* p);  // 14076e670
+extern "C" __int64 BSTEventSource_TESSleepStopEvent_Notify(void* self, char* p);  // 14076e1f0
+extern "C" __int64 BSTEventSource_Notify_6e670(void* self, char* p);  // 14076e670
 extern "C" UIMessageQueue* DAT_1421a05c0;
 extern "C" InterfaceStrings* DAT_1421a05c8;
 extern "C" ProcessLists* DAT_14219e570;
@@ -858,7 +858,7 @@ extern "C" void* DAT_143244ca8;
 extern "C" int DAT_143244cb8;
 extern "C" void ExtraRoomRefDataBlock_BSSimpleList_ClearNodes(char* self);  // 14017b8e0
 extern "C" void* BSSimpleList_TESQuestStageItem_dtor(void** owner);  // 140383770
-extern "C" void BSTEventSource_UnregisterSink(char* self, void* a2);  // 1403cd9e0
+extern "C" void BSTEventSource_MenuOpenCloseEvent_UnregisterSink(char* self, void* a2);  // 1403cd9e0
 extern "C" void Holder_dtor(Holder* self);  // 140409f20
 extern "C" void TeleportPath_dtor(char* self);  // 1404e6b80
 extern "C" void BSTEventSource_MenuModeChangeEvent_UnregisterSink(char* self, void* item);  // 1405ebbd0
@@ -878,8 +878,8 @@ extern "C" long long BSTArrayBase_Destroy_68590(char* self);  // 140768590
 extern "C" __int64 BSTSmallArray_NiPointer_bhkMouseSpringAction_4_Clear(int* arr, char freeStorage);  // 14076a620
 extern "C" void* sub_14076f700(TESObjectREFR* self);
 extern "C" long long NiTMapBase_DFALL_unsigned_int_unsigned_char_RemoveAll(void* p);  // 1407721d0
-extern "C" void sub_1407749c0(char* self, unsigned long long key);
-extern "C" void MenuEventSource_RemoveListener(char* self, void* p);  // 140774b50
+extern "C" void BSTEventSource_UnregisterSink_749c0(char* self, unsigned long long key);  // 1407749c0
+extern "C" void BSTEventSource_UnregisterSink_74b50(char* self, void* p);  // 140774b50
 extern "C" void sub_140778b30(PlayerCharacter* self);
 extern "C" void sub_140778b70(PlayerCharacter* self);
 extern "C" bool BSSoundHandle_Stop(int* self);  // 140cc96a0
@@ -1792,7 +1792,7 @@ void PlayerCharacter::Sleep_140741370(int hour /* src: GUESS (medium) */) {
         Struct_140741370_scriptHolder* scriptHolder = (Struct_140741370_scriptHolder*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (medium)
         timePair[0] = timeBase;
         timePair[1] = timeScaled;
-        BSTEventSource_Event_SendEvent_6dfb0(&scriptHolder->unkD68, timePair);
+        BSTEventSource_TESSleepStartEvent_Notify(&scriptHolder->unkD68, timePair);
     }
 }
 
@@ -1820,7 +1820,7 @@ char PlayerCharacter::Wait(int hoursPassed /* src: GUESS (low) */) {
     timerPair[0] = currentTime;
     // 0.041666668 = 1/24: converts hours to game days for the second timer entry
     timerPair[1] = (float)hoursPassed * 0.041666668f + currentTime;
-    BSTEventSource_Event_SendEvent_6e430(&static_cast<BSTEventSourceT<TESWaitStartEvent>&>(*holder), timerPair);
+    BSTEventSource_Notify_6e430(&static_cast<BSTEventSourceT<TESWaitStartEvent>&>(*holder), timerPair);
     const int seconds = hoursPassed * 0xE10;  // src: GUESS (medium) 0xE10 = 3600 s per hour
     g_PlayerCharacter_flag_8 = 0;
     g_PlayerCharacter_flag = 0;
@@ -1852,13 +1852,13 @@ __int64 PlayerCharacter::WakeUp(char allowFastPath /* src: GUESS (low) */) {
         char savedFlag = g_PlayerCharacter_flag_8;  // src: GUESS (low)
         char* holder = (char*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (medium)
         char flagCopy = savedFlag;  // src: GUESS (low)
-        dispatchResult = BSTEventSource_Event_SendEvent_6e1f0(holder + 0xDC0, &flagCopy);  // src: GUESS (low)
+        dispatchResult = BSTEventSource_TESSleepStopEvent_Notify(holder + 0xDC0, &flagCopy);  // src: GUESS (low)
         g_PlayerCharacter_flag_8 = 0;
     } else {
         char savedFlag = g_PlayerCharacter_flag_8;  // src: GUESS (low)
         char* holder = (char*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (medium)
         char flagCopy = savedFlag;  // src: GUESS (low)
-        dispatchResult = BSTEventSource_Event_SendEvent_6e670(holder + 0x1188, &flagCopy);  // src: GUESS (low)
+        dispatchResult = BSTEventSource_Notify_6e670(holder + 0x1188, &flagCopy);  // src: GUESS (low)
     }
     g_PlayerCharacter_flag = 1;
     return dispatchResult;  // src: GUESS (low)
@@ -2282,7 +2282,7 @@ void** PlayerCharacter::Destruct_140740690() {
     TESObjectREFR_pPlayerRefr = nullptr;
 
     Struct_140740690_v2* scriptEventSourceHolder = (Struct_140740690_v2*)ScriptEventSourceHolder::GetSingleton();
-    sub_1407749c0((char*)&scriptEventSourceHolder->unkF20, (unsigned long long)(&((Struct_140740690_a1*)this)->unk2D0));
+    BSTEventSource_UnregisterSink_749c0((char*)&scriptEventSourceHolder->unkF20, (unsigned long long)(&((Struct_140740690_a1*)this)->unk2D0));
 
     long long* process = (long long*)this->currentProcess;  // src: GUESS (confidence: medium)
     if (process) {
@@ -2454,11 +2454,11 @@ void** PlayerCharacter::Destruct_140740690() {
         (*(void***)&PlayerCamera_pInstance) = nullptr;
     }
     if (UI_pInstance) {
-        BSTEventSource_UnregisterSink(UI_pInstance + 8, &((Struct_140740690_a1*)this)->unk2B8);
+        BSTEventSource_MenuOpenCloseEvent_UnregisterSink(UI_pInstance + 8, &((Struct_140740690_a1*)this)->unk2B8);
         BSTEventSource_MenuModeChangeEvent_UnregisterSink(UI_pInstance + 0x60, &((Struct_140740690_a1*)this)->unk2C0);
     }
     if ((*(ControlMap**)&ControlMap_pInstance)) {
-        MenuEventSource_RemoveListener((char*)&(*(ControlMap**)&ControlMap_pInstance)->sinks, &((Struct_140740690_a1*)this)->unk2C8);
+        BSTEventSource_UnregisterSink_74b50((char*)&(*(ControlMap**)&ControlMap_pInstance)->sinks, &((Struct_140740690_a1*)this)->unk2C8);
     }
 
     Struct_140740690_v24* dstCursor = (Struct_140740690_v24*)*(char**)&this->crimeGoldMap.entries;

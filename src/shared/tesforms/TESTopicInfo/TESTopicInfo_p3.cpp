@@ -302,7 +302,7 @@ extern "C" MenuTopicManager* DAT_1431df408;
 extern "C" void BSPointerHandleManagerInterface_GetSmartPointer(void*, long long*);  // 14017ebe0
 extern "C" int* TESObjectREFR_GetHandle_f60c0(long long, void*);  // 1402f60c0
 extern "C" void ScriptEventSourceHolder_SendTopicInfoEvent(long long, unsigned, long long*, int, void*);  // 1403f5960
-extern "C" void sub_1403f4800(long long, void*);
+extern "C" void BSTEventSource_Notify_f4800(long long, void*);  // 1403f4800
 namespace {
 __forceinline void RelRef(TESObjectREFR* obj /* src: GUESS (low) */) {
     if (obj) {
@@ -516,9 +516,6 @@ struct LockGuard_1405ed570 {
 };
 }
 // Opaque_1403f4800_ctx: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1403f4800_ctx;
-extern "C" void BSTArray_push_back_f4690(void* self, void* elem);  // 1403f4690
-extern "C" void BSTArrayBase_MoveItems(void* arr, void* data, int idx, int a, int b, int c);  // 140ce0980
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
 namespace {
 // Spin-lock guard: recursive via owner thread id and a depth counter.
@@ -770,7 +767,7 @@ void TESTopicInfo::NotifyTopicInfoChanged(int mode /* src: GUESS (low) */, Opaqu
             rec.quest = formId;
             rec.topic = topic;
             rec.mode = mode != 0;
-            sub_1403f4800(handler + 0xec8, &rec);
+            BSTEventSource_Notify_f4800(handler + 0xec8, &rec);
             RelRef((TESObjectREFR*)rec.topic);
             RelNiRef(rec.cb);
             RelNiRef((void**)callbackRef);
@@ -1474,75 +1471,4 @@ unsigned long long TESTopicInfo::LookupLockedMapping() {
 void TESTopicInfo::SetInfoIndex(unsigned short b) {
     SKD_FN(1403f2620);
     this->infoIndex = b;
-}
-
-// sub_1403f4800  name: TESTopicInfo::StartScene  // src: FO4_PDB (?StartScene@TESTopicInfo@@QEAAXPEAVTESObjectREFR@@@Z, best candidate within its source file (tools: small pool), confidence: low: score 7.7, 4.1 above the next one)
-void TESTopicInfo::StartScene(void* ctx__p) {
-    SKD_FN(1403f4800);
-    Self* self = (Self*)this;
-    Opaque_1403f4800_ctx* ctx /* src: GUESS (low) */ = (Opaque_1403f4800_ctx*)ctx__p;
-    LockGuard_1403f4800 g(self->lock);  // src: GUESS (medium) - holds the self lock for the call
-    char& flag = self->flag;  // src: GUESS (medium) - re-entrancy flag
-    unsigned& sizeA = self->A.size;  // src: GUESS (medium) - main list count
-    unsigned& cntP = self->cntP;  // src: GUESS (medium) - pending count
-    unsigned& sizeB = self->B.size;  // src: GUESS (medium) - removal list count
-    void**& arrA = self->A.data;  // src: GUESS (medium) - main list elements
-    void**& pend = self->pend;  // src: GUESS (medium) - pending elements
-    void**& arrB = self->B.data;  // src: GUESS (medium) - removal list elements
-
-    // Re-entrancy guard: flag is set for the duration and restored at the end.
-    char saved = flag;  // src: GUESS (medium) - previous flag value
-    flag = 1;
-    if (!saved && cntP) {
-        unsigned n = cntP;  // src: GUESS (medium) - pending count snapshot
-        if (n) {
-            void** p = pend;  // src: GUESS (medium) - iterator over pending
-            void** end = p + n;  // src: GUESS (medium) - end iterator
-            for (; p != end; ++p) {
-                unsigned idx = FindIdx(&self->A, *p);  // src: GUESS (medium) - index in main list
-                if (idx == 0xFFFFFFFFu) BSTArray_push_back_f4690(self, p);
-            }
-        }
-        if (pend) cntP = 0;
-    }
-    unsigned n = sizeA;  // src: GUESS (medium) - main list count snapshot
-    if (n) {
-        void** p = arrA;  // src: GUESS (medium) - iterator over main list
-        void** end = p + n;  // src: GUESS (medium) - end iterator
-        int result = 0;  // src: GUESS (medium) - return value of the last callback, stops the loop when set
-        if (end != p) {
-            do {
-                if (result) break;
-                bool found = false;  // src: GUESS (medium) - element is also in the removal list
-                if (sizeB) {
-                    found = FindIdx(&self->B, *p) != 0xFFFFFFFFu;
-                }
-                if (!found) {
-                    typedef int (*Fn)(void*, void*, void*);
-                    result = ((BSTEventSink*)(*p))->ProcessEvent((const void*)ctx, (void*)self);
-                }
-                ++p;
-            } while (end != p);
-        }
-    }
-    flag = saved;
-    if (!saved && sizeB) {
-        unsigned nb = sizeB;  // src: GUESS (medium) - removal count snapshot
-        if (nb) {
-            void** p = arrB;  // src: GUESS (medium) - iterator over removal list
-            void** end = p + nb;  // src: GUESS (medium) - end iterator
-            for (; p != end; ++p) {
-                unsigned sz = sizeA;  // src: GUESS (medium) - current main list count
-                unsigned idx = FindIdx(&self->A, *p);  // src: GUESS (medium) - index in main list
-                if (sz && idx != 0xFFFFFFFFu) {
-                    unsigned c = 1;  // src: GUESS (low) - number of elements to remove
-                    unsigned d = sz - idx - 1;  // src: GUESS (low) - elements after idx
-                    if (d < c) c = d;
-                    BSTArrayBase_MoveItems(&self->A.size, arrA, idx, sz - c, c, 8);
-                    --sizeA;
-                }
-            }
-        }
-        if (arrB) sizeB = 0;
-    }
 }

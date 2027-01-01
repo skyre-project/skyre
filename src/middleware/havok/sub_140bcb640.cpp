@@ -10,7 +10,7 @@ extern "C" void NiQuaternion_ToRotation(float* quat_wxyz, float* mat3_out);  // 
 extern "C" char* hkQsTransform_isOk(void* obj, void* flag_out);  // 140aa8420
 extern "C" char* NiTransform_FromHkQsTransform(void* out, void* obj);  // 140551c60
 extern "C" void NiTransform_MakeIdentity(void* out);  // 140ef5b60
-extern "C" long long BSTEventSource_SendEvent_da400(void* a, void* b);  // 140bda400
+extern "C" long long BSTEventSource_Notify_da400(void* a, void* b);  // 140bda400
 
 namespace {
 // packed 3x3 rotation, translation, weight: the 0x34-byte record sub_140ef5b60 / sub_140551c60 fill
@@ -124,5 +124,5 @@ extern "C" long long sub_140bcb640(BShkbAnimationGraph* self, __m128* source /* 
         restoreDst[2] = oldScale;
         NiTransform_MakeIdentity(&out);
     }
-    return BSTEventSource_SendEvent_da400(&self->sinks, &out);
+    return BSTEventSource_Notify_da400(&self->sinks, &out);
 }

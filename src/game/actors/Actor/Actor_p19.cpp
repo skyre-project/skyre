@@ -130,8 +130,8 @@ extern "C" void BSPointerHandleManager_GetHandle(unsigned* out, TESObjectREFR* r
 extern "C" unsigned* CreateRefHandle(unsigned* out, TESObjectREFR* ref);  // 14017e640
 extern "C" char* Crime_ctor_b6d60(void* mem, unsigned type, unsigned* victim, unsigned* criminal, TESObjectWEAP* p5, unsigned p6, void* p7);  // 1407b6d60
 extern "C" void ProcessLists_AddtoGlobalCrimeList(char* self, char* crime);  // 140781c50
-extern "C" void* MurderCrime_GetEventSource(void);  // 1406c1080
-extern "C" long long sub_1406bfb70(void* a, void* out);
+extern "C" void* MurderCrime_QEventSource(void);  // 1406c1080
+extern "C" long long BSTEventSource_MurderCrime_Event_Notify(void* a, void* out);  // 1406bfb70
 extern "C" char* Actor_GetCrimeTrackingFaction(TESObjectREFR* ref);  // 14067ea40
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
@@ -542,9 +542,9 @@ char Actor::MurderAlarm(TESForm* killer) {
         ProcessLists_AddtoGlobalCrimeList((char*)ProcessLists_pInstance, (char*)crime);
         if (((char*)killer) == Player()) {
             ++*(int*)(Player() + 0x968);
-            Opaque_140683550_stats* stats = (Opaque_140683550_stats*)MurderCrime_GetEventSource();  // src: GUESS (low)
+            Opaque_140683550_stats* stats = (Opaque_140683550_stats*)MurderCrime_QEventSource();  // src: GUESS (low)
             u64 tmp;  // src: GUESS (low)
-            sub_1406bfb70(stats, &tmp);
+            BSTEventSource_MurderCrime_Event_Notify(stats, &tmp);
         }
         TESFaction* faction = (TESFaction*)Actor_GetCrimeTrackingFaction(this);  // src: GUESS (medium) [retyped faction -> TESFaction: GUESS (confidence: medium), read off the code]
         crime->crimeFaction = faction;

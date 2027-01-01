@@ -71,7 +71,7 @@ extern "C" void AIProcess_SetDeathForceDirection(void*, void*);  // 1406ff270
 extern "C" long long MagicCaster_FindTargets_cbd90(MagicCaster*, void*, Projectile*, TESObjectREFR*, float, float, bool, bool);  // 1405cbd90
 extern "C" float DAT_1420a75c8;
 extern "C" int DAT_14219e55c;
-extern "C" void BSTEventSource_Event_SendEvent_d1330(void*, void*);  // 1406d1330
+extern "C" void BSTEventSource_Notify_d1330(void*, void*);  // 1406d1330
 namespace {
 static __forceinline void rel(char* o) {
     char* s = o + 0x20;
@@ -177,7 +177,7 @@ bool Projectile::CheckTriggerBox(TESObjectREFR* target /* src: GUESS (high) */, 
     hitEvent.x = id;
     hitEvent.y = projectileFormId;
     hitEvent.fl &= 0xF0;
-    BSTEventSource_Event_SendEvent_d1330(&eventSource->unk5D8, &hitEvent);
+    BSTEventSource_Notify_d1330(&eventSource->unk5D8, &hitEvent);
     return true;
 }
 

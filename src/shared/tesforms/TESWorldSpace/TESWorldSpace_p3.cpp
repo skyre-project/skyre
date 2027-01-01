@@ -141,7 +141,7 @@ extern "C" char* TESObjectREFR_GetWorldSpace(void*);  // 1402f3e00
 extern "C" void TESObjectCELL_RemoveReference_bfe20(void*, void*);  // 1402bfe20
 extern "C" char BGSLargeRefData_IsLargeRef(void*);  // 140290e50
 extern "C" void TESObjectCELL_SetPersistentCell(TESObjectCELL*, bool);  // 1402bb150
-extern "C" void BSTEventSource_SendEvent_fabd0(void*, void*);  // 1402fabd0
+extern "C" void BSTEventSource_Notify_fabd0(void*, void*);  // 1402fabd0
 namespace {
 struct RefPtr {
     char* p;  // src: GUESS (low)
@@ -608,7 +608,7 @@ void TESWorldSpace::AddToSky(void** ref /* src: GUESS (medium) */) {
             RefPtr keep((char*)ref);  // src: GUESS (low) (holds a ref across the event post)
             Struct_140311270_eventHub* eventHub = (Struct_140311270_eventHub*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (medium)
             CellChangeEvent ev((char*)ref, (char*)oldCell, (char*)newCell);  // src: GUESS (low)
-            BSTEventSource_SendEvent_fabd0(&eventHub->unk108, &ev);
+            BSTEventSource_Notify_fabd0(&eventHub->unk108, &ev);
         }
     }
 }

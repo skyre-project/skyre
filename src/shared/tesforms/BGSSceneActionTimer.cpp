@@ -45,7 +45,7 @@ extern "C" Table* ScriptEventSourceHolder_ctor(Table* self);  // 1401acfc0
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void BSTEventSource_Event_SendEvent_ad4e0(void* self, void* arg);  // 1403ad4e0
+extern "C" void BSTEventSource_Notify_ad4e0(void* self, void* arg);  // 1403ad4e0
 namespace {
 struct RefHold8 {
     char* p;
@@ -75,7 +75,7 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 extern "C" void* vtbl_141859ac0[];
 extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" float DAT_143275608;
-extern "C" void BGSSceneAction_Revert(char* a);
+extern "C" void BGSSceneAction_Revert(char* a);  // 1403ab090
 struct TESForm;
 namespace {
 // Struct_1403ad2c0_form: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -99,7 +99,7 @@ struct Struct_1403ad2c0_entry {
 };
 static_assert(sizeof(Struct_1403ad2c0_entry) == 0x30, "Struct_1403ad2c0_entry layout");
 }
-extern "C" TESForm* TESForm_GetFormByNumericID(unsigned int key);
+extern "C" TESForm* TESForm_GetFormByNumericID(unsigned int key);  // 1401e5860
 
 // sub_1403aceb0  name: BGSSceneActionTimer::LoadSceneAction  // src: COMMONLIB (vtable slot 0x1: bool LoadSceneAction(TESFile* a_mod) override)
 // sub_1403aceb0: read-and-byteswap loop over a2 stream into a1+0x20 (FUN_1403aceb0)
@@ -183,7 +183,7 @@ void BGSSceneActionTimer::EndAction(BGSScene* scene /* src: GUESS (medium) */) {
         arg.f[1] = idxVal;
         arg.f[2] = questVal;
         arg.f[3] = actorIdVal;
-        BSTEventSource_Event_SendEvent_ad4e0(g_BGSSceneActionTimer_EndAction_data, &arg);
+        BSTEventSource_Notify_ad4e0(g_BGSSceneActionTimer_EndAction_data, &arg);
     }
 
     this->scriptEndRun = 1;

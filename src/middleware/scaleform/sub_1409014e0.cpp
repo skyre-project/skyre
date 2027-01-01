@@ -93,7 +93,7 @@ extern "C" void InventoryEntryData_dtor(Owner* self);  // 140228110
 extern "C" unsigned long long TESObjectREFR_GetInventoryChanges(char* a);  // 14022b2c0
 extern "C" long long** InventoryChanges_RemoveGold(char* self, long long* a2, unsigned int count, long long* a4);  // 140239cd0
 extern "C" __int64 ItemList_GetSelectedItem(char* itemList);  // 140905290
-extern "C" void BSTEventSource_SendEvent_054c0(char* src, void* evt);  // 1409054c0
+extern "C" void BSTEventSource_TimesBartered_Event_Notify(char* src, void* evt);  // 1409054c0
 extern "C" char* TimesBartered_QEventSource();  // 140905840
 extern "C" void ItemList_FillItemReference(void* a1, void* containerMenuItemEntry);  // 140940270
 extern "C" void* InventoryListUtils_GetTransferExtra(void* entry, unsigned int requiredCount, unsigned int allowUnequip);  // 140941290
@@ -184,7 +184,7 @@ extern "C" void sub_1409014e0(FxDelegateArgs* self) {
                 ItemList_FillItemReference(&menu->itemCard, (void*)item);
             }
             char* mgr = TimesBartered_QEventSource();
-            BSTEventSource_SendEvent_054c0(mgr, &countCopy);
+            BSTEventSource_TimesBartered_Event_Notify(mgr, &countCopy);
         }
     } else {
         char* player = g_pPlayer;
@@ -218,7 +218,7 @@ extern "C" void sub_1409014e0(FxDelegateArgs* self) {
         }
         __int64 eventPayload;
         char* mgr = TimesBartered_QEventSource();
-        BSTEventSource_SendEvent_054c0(mgr, &eventPayload);
+        BSTEventSource_TimesBartered_Event_Notify(mgr, &eventPayload);
     }
 
     char* playerEnd = g_pPlayer;

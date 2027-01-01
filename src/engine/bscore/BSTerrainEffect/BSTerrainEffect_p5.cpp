@@ -14,7 +14,7 @@ extern "C" char DAT_1418d89d8[];
 extern "C" char DAT_1417f3e58[];
 extern "C" char* DAT_143230778;
 extern "C" char* DAT_143242650;
-extern "C" void BSTEventSource_RemoveListener_b8c50(void* a, char* obj);  // 1404b8c50
+extern "C" void BSTEventSource_PositionPlayerEvent_UnregisterSink(void* a, char* obj);  // 1404b8c50
 extern "C" void TaskQueueInterface_QueueHavokRemove(void* target, BSFadeNode* obj);  // 140668480
 extern "C" void TaskQueueInterface_QueueNodeDetach(void* a, BSFadeNode* obj);  // 140667ad0
 extern "C" bool TaskQueueInterface_ShouldUseTaskQueue();  // 1406e49e0
@@ -37,7 +37,7 @@ void** BSTerrainEffect::ReleaseResources() {
     SKD_FN(1404b6fd0);
     (*(void**)this) = BSTerrainEffect_vftable;
     (*(void**)((char*)(this) + 0x30)) = BSTerrainEffect_vftable;
-    BSTEventSource_RemoveListener_b8c50(g_pPlayer + 0x390, (char*)&static_cast<BSTEventSinkT<PositionPlayerEvent>&>(*this));
+    BSTEventSource_PositionPlayerEvent_UnregisterSink(g_pPlayer + 0x390, (char*)&static_cast<BSTEventSinkT<PositionPlayerEvent>&>(*this));
     if (TaskQueueInterface_ShouldUseTaskQueue()) {
         // Task queue in use: detach the node through the queue interface.
         TaskQueueInterface_QueueHavokRemove(TaskQueueInterface_pInstance, (BSFadeNode*)this->model);

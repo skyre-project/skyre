@@ -22,7 +22,7 @@ struct EventData {
 
 extern "C" void* ScriptEventSourceHolder_ctor(void* self);  // 1401acfc0
 extern "C" bool Script_ParseParameters(char* params, char* data, unsigned* off, long long a4, long long a5, char* script, char* ctx, ...);  // 140344ca0
-extern "C" void BSTEventSource_Event_SendEvent_84ef0(Source* src, void* evt);  // 140384ef0
+extern "C" void BSTEventSource_Notify_84ef0(Source* src, void* evt);  // 140384ef0
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
@@ -66,7 +66,7 @@ extern "C" bool sub_140381e60(SCRIPT_PARAMETER* params /* src: GUESS (medium) */
         evt.f6 = param2;
         evt.f8 = 0;
         evt.fC = param3;
-        BSTEventSource_Event_SendEvent_84ef0((Source*)g_OnAmiiboTouch_Execute_pSource, &evt);
+        BSTEventSource_Notify_84ef0((Source*)g_OnAmiiboTouch_Execute_pSource, &evt);
         return true;
     } catch (...) {
         throw;

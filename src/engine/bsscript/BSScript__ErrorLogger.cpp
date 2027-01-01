@@ -107,7 +107,7 @@ extern "C" void BSScript_ErrorLogger_SeverityAsString(int sev, void* out);  // 1
 extern "C" void BSCRC32_CRC_4Bytes(unsigned*, unsigned);  // 140ce2570
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void*, void*);  // 140199fa0
 extern "C" bool ErrorLogger_CounterMap_Insert(void*, void*, void*, void*);  // 14149b2d0
-extern "C" void BSTEventSource_SendEvent_9b770(void*, void*);  // 14149b770
+extern "C" void BSTEventSource_Notify_9b770(void*, void*);  // 14149b770
 // 14149b770
 namespace {
 struct Counts {
@@ -311,7 +311,7 @@ void BSScript__ErrorLogger::PostError(const char* file /* src: GUESS (high) */, 
     }
     ((void (*)(void*, const char*, unsigned))((void**)self->sinks)[1])(self, buf, sev);
     Rec rec = {buf, sev};  // src: GUESS (medium) {message, severity} pair pushed to the event source
-    BSTEventSource_SendEvent_9b770(&self->eventSource, &rec);
+    BSTEventSource_Notify_9b770(&self->eventSource, &rec);
 }
 
 // sub_14149a140  name: BSScript::ErrorLogger::PostError  // src: LE_MAP (?PostError@ErrorLogger@BSScript@@QAEXPBDI0W4Severity@12@@Z, matched by unique string "%s(%u)")

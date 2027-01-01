@@ -551,7 +551,7 @@ extern "C" char DAT_1418277a8[];
 extern "C" char DAT_1417fffb8[];
 extern "C" long DAT_14331c620;
 extern "C" void ExtraDataList_dtor_57470();  // 140157470
-extern "C" void BSTEventSource_Dispatch_fae10(char* self, void* arg);  // 1402fae10
+extern "C" void BSTEventSource_Notify_fae10(char* self, void* arg);  // 1402fae10
 extern "C" void IAnimationGraphManagerHolder_dtor_53600(void** a);  // 140553600
 extern "C" long _tls_index;
 extern "C" void IAnimationGraphManagerHolder_ctor(void*);  // 1405535e0
@@ -1186,7 +1186,7 @@ void** TESObjectREFR::Destruct() {
         int formID = this->formID;  // src: GUESS (medium)
         Struct_1402dd6e0_scriptHolder* scriptHolder = (Struct_1402dd6e0_scriptHolder*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (low)
         int formIDCopy = formID;  // src: GUESS (low)
-        BSTEventSource_Dispatch_fae10((char*)&scriptHolder->unk4D0, &formIDCopy);
+        BSTEventSource_Notify_fae10((char*)&scriptHolder->unk4D0, &formIDCopy);
     }
     // sub_1402dd930 is TESObjectREFR::Predestroy
     if (!*(unsigned char*)&this->preDestroyed && this->data.objectReference)

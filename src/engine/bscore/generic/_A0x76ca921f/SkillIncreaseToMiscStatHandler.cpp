@@ -30,7 +30,7 @@ extern "C" int MiscStatManager_Increment(void* key, char notify);  // 14024a2a0
 struct BSStringPool__Entry;
 extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
-extern "C" void BSTEventSource_Event_SendEvent_4aa30(void* self, void* arg);  // 14024aa30
+extern "C" void BSTEventSource_Notify_4aa30(void* self, void* arg);  // 14024aa30
 extern "C" long long DAT_1431df300;
 extern "C" long long DAT_1431a5058;
 namespace {
@@ -61,7 +61,7 @@ BSEventNotifyControl SkillIncreaseToMiscStatHandler::ProcessEvent(SkillIncrease_
         Tmp16 tmpOut;  // src: GUESS (low) (event payload: key + score)
         BSFixedString_ctor_b1040(&tmpOut, &tmpKey);  // copy key into payload
         tmpOut.v = score;
-        BSTEventSource_Event_SendEvent_4aa30(((Struct_14066d520_holder*)holder)->unkF20, &tmpOut);  // send event to holder+0xF20
+        BSTEventSource_Notify_4aa30(((Struct_14066d520_holder*)holder)->unkF20, &tmpOut);  // send event to holder+0xF20
         BSFixedString_Release(&tmpOut);
         BSFixedString_Release(&tmpKey);
     }

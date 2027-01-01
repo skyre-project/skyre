@@ -187,8 +187,8 @@ struct Opaque_140ce5570_a3;
 struct Opaque_140ce5570_a2;
 extern "C" __int64 CompactingStore_Compact(Struct_140ce4c40* p, Opaque_140ce5570_a2* a, Opaque_140ce5570_a3* b, __int64 c, unsigned int d);
 extern "C" int MemoryManager_ProcessMemoryProblemImpl(Struct_14063b4b0* self, IMemoryStoreBase* param_2, unsigned int curState, char* param_4);
-extern "C" void BSTEventSource_SendEvent_dec60(void* o, void* arg);  // 140cdec60
-extern "C" void* GetPairs3Instance(void);  // 140cdeea0
+extern "C" void BSTEventSource_MemoryManagement_PMPEvent_Notify(void* o, void* arg);  // 140cdec60
+extern "C" void* BSTSingletonImplicit_MemoryManagement_PMPEventSource_QInstance(void);  // 140cdeea0
 extern "C" void CompactingStore_Store_RequestDecommit(void* p, unsigned char a);  // 140ce5710
 extern "C" void CompactingStore_Store_RequestFullCompact(CompactingStore__Store* self);  // 140ce57b0
 // Opaque_140cdd780_unset: an object the code only passes on; src: SHAPE (class not known)
@@ -546,14 +546,14 @@ __int64 MemoryManager::AllocateCompactablePinned(__int64 a2 /* src: GUESS (low) 
     do {
         IMemoryStoreBase* owner = (IMemoryStoreBase*)self->unk28;  // src: GUESS (low)
         int token = 0;  // src: GUESS (low)
-        BSTEventSource_SendEvent_dec60(GetPairs3Instance(), &token);
+        BSTEventSource_MemoryManagement_PMPEvent_Notify(BSTSingletonImplicit_MemoryManagement_PMPEventSource_QInstance(), &token);
         if (++tlsBlock->inPMPCount != 1)
             lastValue = tlsBlock->passNumber;
         int newValue = MemoryManager_ProcessMemoryProblemImpl(self, owner, lastValue, &guard);  // src: GUESS (low)
         --tlsBlock->inPMPCount;
         tlsBlock->passNumber = newValue;
         token = 1;
-        BSTEventSource_SendEvent_dec60(GetPairs3Instance(), &token);
+        BSTEventSource_MemoryManagement_PMPEvent_Notify(BSTSingletonImplicit_MemoryManagement_PMPEventSource_QInstance(), &token);
         lastValue = tlsBlock->passNumber;
         result = CompactingStore_Compact((Struct_140ce4c40*)(self->unk438), 0, 0, a2, a3);
     } while (!result);

@@ -485,13 +485,7 @@ struct RefGuard_1406b6cb0 {
 
 }
 // Opaque_1406b7130_key: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1406b7130_key;
-extern "C" BSTEventSource* ActorKill_GetEventSource(void* a1, void* a2);  // 1406c0bd0
-extern "C" long long BSTEventSource_Event_SendEvent_bf030(void* src, void* evt);  // 1406bf030
 // sub_1406b7230: forwards sub_1406c0f90() result and a local byte's address to sub_1406bf930.
-struct Opaque_1406b7230_source;
-extern "C" void* GrandTheftHorse_GetEventSource(void);  // 1406c0f90
-extern "C" __int64 BSTEventSource_Event_SendEvent_bf930(void*, char*);  // 1406bf930
 extern "C" void BSReadWriteLock_LockForWrite(volatile unsigned long* lock);  // 140ce32d0
 extern "C" void BSReadWriteLock_UnlockForWrite(char* lock);  // 140ce3520
 namespace {
@@ -732,9 +726,6 @@ struct Opaque_1406c67c0_unused;
 extern "C" BGSSaveLoadGame* DAT_143223e18;
 extern "C" void Actor_ForceUpdateCachedMovementType(Actor* p);  // 1406ae230
 // sub_1406c6fc0: forwards sub_1406c7680() result and &local byte to sub_1406c7440.
-struct Opaque_1406c6fc0_eventSource;
-extern "C" void* DragonSoulsGained_GetEventSource();  // 1406c7680
-extern "C" long long BSTEventSource_SendEvent_c7440(void* source /* src: GUESS (medium) */, char* outFlag /* src: GUESS (low) */);  // 1406c7440
 namespace {
 // Struct_1406c6fe0_slotTable: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406c6fe0_slotTable {
@@ -1621,28 +1612,6 @@ void Actor::StartFlightActionEntry() {
     }
 }
 
-// sub_1406b7130  name: ActorKill::NotifyOfKill  // src: FO4_PDB (order: between 1406b6600 and 1406bb7b0; same size, bytes alike, no other candidate close; FO4 size 37, here 37)
-// sub_1406b7130: spill (a1,a2) to stack, call sub_1406c0bd0(a1,a2), then return sub_1406bf030(result, &slot) (src: GUESS (low))
-long long Actor::GetKillEventSinkResult(void* key__p) {
-    SKD_FN(1406b7130);
-    Opaque_1406b7130_key* key /* src: GUESS (low) */ = (Opaque_1406b7130_key*)key__p;
-    void* spill[2];  // src: GUESS (low)
-    spill[0] = this;
-    spill[1] = key;
-    BSTEventSource* eventSource = ActorKill_GetEventSource(this, key);  // src: GUESS (medium) (callee known as ActorKill::GetEventSource)
-    return BSTEventSource_Event_SendEvent_bf030(eventSource, spill);  // src: GUESS (low) (second callee receives the pair by address)
-}
-
-// sub_1406b7230  name: GrandTheftHorse::NotifyOfHorseTheft  // src: LE_MAP (matched by reading the code, confidence: high: sends the horse theft event to its source; order of the event classes)
-// sub_1406b7230: forwards sub_1406c0f90() result and a local byte's address to sub_1406bf930.
-// static
-__int64 Actor::NotifyOfHorseTheft() {
-    SKD_FN(1406b7230);
-    char outByte;  // src: GUESS (low)
-    Opaque_1406b7230_source* source = (Opaque_1406b7230_source*)(GrandTheftHorse_GetEventSource());  // src: GUESS (low)
-    return BSTEventSource_Event_SendEvent_bf930(source, &outByte);
-}
-
 // sub_1406b7260  name: Actor::ProcessExtraDataList  // src: GUESS (confidence: low) (locks the list lock at +0x18, calls a list op with 0xB5, then unlocks; only the shape is clear)
 // sub_1406b7260: if self+0x70 is non-null, lock-op on (list+0x18), sub_140157020(list,0xb5), then release (list+0x18) if non-null.
 void Actor::ProcessExtraDataList_1406b7260() {
@@ -1982,16 +1951,6 @@ void Actor::UpdateConcentrationCast(unsigned unusedArg /* src: GUESS (low) */, f
             }
         }
     }
-}
-
-// sub_1406c6fc0  name: Actor::SendDragonSoulsGainedEvent  // src: GUESS (confidence: low) (thin wrapper; gets DragonSoulsGained event source, passes it with out-flag to sub_1406c7440)
-// sub_1406c6fc0: forwards sub_1406c7680() result and &local byte to sub_1406c7440.
-// static
-long long Actor::SendDragonSoulsGainedEvent_1406c6fc0() {
-    SKD_FN(1406c6fc0);
-    char outFlag;  // src: GUESS (low)  // out-byte passed by address to sub_1406c7440
-    Opaque_1406c6fc0_eventSource* eventSource = (Opaque_1406c6fc0_eventSource*)(DragonSoulsGained_GetEventSource());  // src: GUESS (medium)  // result of DragonSoulsGained::GetEventSource
-    return BSTEventSource_SendEvent_c7440(eventSource, &outFlag);
 }
 
 // sub_1406c6fe0  name: Actor::SetValueAndNotify  // src: GUESS (confidence: low) (swaps an int slot in a3's array with a new value, calls 6250, notifies 54c0 only on nonzero delta)

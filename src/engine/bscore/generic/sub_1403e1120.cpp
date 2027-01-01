@@ -11,7 +11,7 @@ struct Struct_1403e1120_singleton {
 };
 static_assert(sizeof(Struct_1403e1120_singleton) == 0xAB0, "Struct_1403e1120_singleton layout");
 }
-extern "C" __int64 BSTEventSource_Event_SendEvent_e2720(void* self, void* rec);  // 1403e2720
+extern "C" __int64 BSTEventSource_Notify_e2720(void* self, void* rec);  // 1403e2720
 
 namespace {
 struct Rec {
@@ -30,5 +30,5 @@ extern "C" __int64 sub_1403e1120(_A0xa5eef477__StageItemFinishedCallback* keyRec
     rec.v = key_v;
     rec.w = key_w;
     rec.b = key_b;
-    return BSTEventSource_Event_SendEvent_e2720(&singleton->unkAA8, &rec);
+    return BSTEventSource_Notify_e2720(&singleton->unkAA8, &rec);
 }

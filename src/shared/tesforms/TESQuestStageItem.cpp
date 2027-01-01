@@ -86,8 +86,8 @@ extern "C" Struct_1403ba390* ConditionCheckParams_ctor_a6660(char* self, void* a
 extern "C" bool TESCondition_IsTrue_a6e70(char* self, void* p);  // 1404a6e70
 extern "C" void PlayerCharacter_AddQuestStageItem(void* a, TESQuestStageItem* b);  // 14074a750
 extern "C" void TESQuest_SetCurrentJournalText(void* p, unsigned short w, unsigned char b);  // 1403d8bd0
-extern "C" void* BSTEventSource_SendEvent_e24e0(void* self, void* p);  // 1403e24e0
-extern "C" void BSTEventSource_Event_SendEvent_e2720(void* self, void* p);  // 1403e2720
+extern "C" void* BSTEventSource_Notify_e24e0(void* self, void* p);  // 1403e24e0
+extern "C" void BSTEventSource_Notify_e2720(void* self, void* p);  // 1403e2720
 extern "C" PlayerCharacter* DAT_143230778;
 extern "C" char DAT_141860ce0[];
 namespace {
@@ -270,7 +270,7 @@ long long TESQuestStageItem::Resolve(bool skipCheck /* src: GUESS (medium) (call
         ev.formId = formId;
         ev.stage = stage;
         ev.item = item;
-        eventResult = (long long)BSTEventSource_SendEvent_e24e0(&holder->unkA50, &ev);  // src: GUESS (low)
+        eventResult = (long long)BSTEventSource_Notify_e24e0(&holder->unkA50, &ev);  // src: GUESS (low)
         Struct_1403e1f60_evCb* evCb = (Struct_1403e1f60_evCb*)ev.cb;  // src: GUESS (medium) (callback copied back out of the event record)
         char* evCbCopy = (char*)evCb;  // src: GUESS (low)
         if (evCb) {
@@ -293,7 +293,7 @@ L28: {
     pk.a = formId2;
     pk.b = stage2;
     pk.c = item2;
-    BSTEventSource_Event_SendEvent_e2720(&holder2->unkAA8, &pk);
+    BSTEventSource_Notify_e2720(&holder2->unkAA8, &pk);
 }
     return eventResult;  // src: GUESS (low)
 }

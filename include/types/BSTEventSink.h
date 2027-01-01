@@ -183,7 +183,6 @@ struct BSTEventSink {
     SKD_METHOD BSTEventSink* DeletingDtor_BSMusicEvent(unsigned int flags /* src: GUESS (medium) */); // sub_1411b5020
     SKD_METHOD BSTEventSink* DeletingDtor_BSGamepadEvent(unsigned int flags /* src: GUESS (high) */); // sub_141599830
     SKD_METHOD void sub_140ec7d80();                    // sub_140ec7d80
-    SKD_METHOD long long RegisterEventSink();           // sub_14066fa00
 };
 
 static_assert(sizeof(BSTEventSink) == 0x8, "BSTEventSink layout");

@@ -197,7 +197,7 @@ extern "C" float BGSExplosion_GetOuterRadius(void* p);  // 140261290
 extern "C" float sub_1401d5de0(TESForm* self, unsigned char pct, float a, float b, void** outNode);
 extern "C" void CombatThreatMap_AddThreat_64710(void* p, TESObjectREFR* ref, Struct_140864710* node, float f);
 extern "C" void CombatThreatMap_RemoveThreat(void* p, TESForm* ref);  // 140864490
-extern "C" void BSTEventSource_SendEvent_d6b10(void* list, void* entry);  // 1401d6b10
+extern "C" void BSTEventSource_Notify_d6b10(void* list, void* entry);  // 1401d6b10
 extern "C" void BSTArrayHeapAllocator_ctor(void*);  // 140ce0cb0
 extern "C" void BSTArrayBase_ctor(void*);  // 140ce0970
 extern "C" void BSTArrayHeapAllocator_Deallocate(void*);  // 140ce0ed0
@@ -787,7 +787,7 @@ void BGSDestructibleObjectForm::DamageObject(TESObjectREFR* ref, float dmg, bool
                     _InterlockedIncrement((volatile long*)&((Struct_1401d36e0_p*)e.p)->refCount[0]);
                 e.a = stA;
                 e.b = stB;
-                BSTEventSource_SendEvent_d6b10(g_BGSDestructibleObjectForm_DamageObject_data, &e);
+                BSTEventSource_Notify_d6b10(g_BGSDestructibleObjectForm_DamageObject_data, &e);
                 SP tmpSp;
                 tmpSp.p = e.p;
                 tmpSp.release();

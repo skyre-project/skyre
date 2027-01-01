@@ -36,7 +36,7 @@ struct Opaque_140607ce0_alloc;
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
 extern "C" char* sub_14060b5e0(void* obj, InstalledContent* arg);
-extern "C" void sub_14060b0a0(void* self, unsigned long long arg);
+extern "C" void BSTEventSource_RegisterSink_0b0a0(void* self, unsigned long long arg);  // 14060b0a0
 extern "C" void InstalledContent_Reset(InstalledContent* self);  // 140609580
 extern "C" void FileStreamRequests_DestroyAll(void);  // 1405fe3c0
 extern "C" char DAT_141905718[];
@@ -49,7 +49,7 @@ extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" void FileStreamRequests_Shutdown();  // 1405fe530
 extern "C" void sub_14060b680(void*);
-extern "C" void BSTEventSource_RemoveSink_0b2e0(void*, BSTEventSink*);  // 14060b2e0
+extern "C" void BSTEventSource_UnregisterSink_0b2e0(void*, BSTEventSink*);  // 14060b2e0
 namespace {
 // Struct_1406096d0_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406096d0_data_el {
@@ -231,7 +231,7 @@ InstalledContent* InstalledContent::ScriptEventSource() {
     InstalledContent_Reset(self);
     // holder is the global ScriptEventSourceHolder; +0x688 is a sub-object registered with self
     Struct_140607ce0_holder* holder = (Struct_140607ce0_holder*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (high)
-    sub_14060b0a0(&holder->unk688, (unsigned long long)self);
+    BSTEventSource_RegisterSink_0b0a0(&holder->unk688, (unsigned long long)self);
     FileStreamRequests_DestroyAll();
     return self;
 }
@@ -259,7 +259,7 @@ InstalledContent* InstalledContent::DeletingDtor(unsigned int flags /* src: GUES
         operator_delete_sized(ownedObj, 0x60);
     }
     ScriptEventSourceHolder* singletonBase = (ScriptEventSourceHolder*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (medium) (ScriptEventSourceHolder singleton)
-    BSTEventSource_RemoveSink_0b2e0(&static_cast<BSTEventSourceT<TESLoadGameEvent>&>(*singletonBase), this);  // BSTEventSource::RemoveSink
+    BSTEventSource_UnregisterSink_0b2e0(&static_cast<BSTEventSourceT<TESLoadGameEvent>&>(*singletonBase), this);  // BSTEventSource::RemoveSink
     if (*(void**)&this->registeredPluginEntries) {
         BSTArrayHeapAllocator_Deallocate(&this->registeredPluginEntries);  // BSTArrayBase::FreeBuffer
         this->registeredPluginEntries.size = 0;

@@ -116,7 +116,7 @@ struct Struct_14024a2a0_manager {
 static_assert(sizeof(Struct_14024a2a0_manager) == 0xF28, "Struct_14024a2a0_manager layout");
 }
 extern "C" void* BSFixedString_ctor_b1040(void*, void*);  // 140eb1040
-extern "C" void BSTEventSource_Event_SendEvent_4aa30(void*, void*);  // 14024aa30
+extern "C" void BSTEventSource_Notify_4aa30(void*, void*);  // 14024aa30
 // 14024aa30
 namespace {
 struct FixedStr {
@@ -344,7 +344,7 @@ int MiscStatManager::Increment(long long* key /* src: GUESS (high) */, char noti
         FixedStr fixedKey(key);  // src: GUESS (low) -- BSFixedString copy of the key
         Struct_14024a2a0_manager* manager = (Struct_14024a2a0_manager*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (medium) -- manager singleton, +0xf20 holds the list
         Msg msg(&fixedKey, result);  // src: GUESS (low) -- payload is the new counter
-        BSTEventSource_Event_SendEvent_4aa30(&manager->unkF20, &msg);  // src: GUESS (low)
+        BSTEventSource_Notify_4aa30(&manager->unkF20, &msg);  // src: GUESS (low)
     }
     return result;
 }

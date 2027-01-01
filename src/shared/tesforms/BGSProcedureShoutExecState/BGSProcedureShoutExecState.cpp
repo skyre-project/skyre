@@ -70,7 +70,7 @@ static_assert(sizeof(Struct_140484e30_procMgr) == 0x1A8, "Struct_140484e30_procM
 extern "C" char DAT_1418d0298[];
 extern "C" char DAT_1418d02e8[];
 extern "C" unsigned int DAT_14219e55c;
-extern "C" void BSTEventSource_TESSpellCastEvent_RegisterSink(void*, void*);  // 140485650
+extern "C" void BSTEventSource_RegisterSink_85650(void*, void*);  // 140485650
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle /* src: GUESS (medium) */, char** out /* src: GUESS (medium) */);  // 14017ed00
@@ -131,7 +131,7 @@ typedef unsigned long long u64;
 extern "C" char DAT_1418d0280[];
 extern "C" char DAT_1418c6910[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-extern "C" void BSTEventSource_RemoveListener(void* a, void* b);  // 140485830
+extern "C" void BSTEventSource_UnregisterSink_85830(void* a, void* b);  // 140485830
 
 // sub_1404848a0  name: BGSProcedureShoutExecState::BGSProcedureShoutExecState  // src: LE_MAP (??0BGSProcedureShoutExecState@@QAE@XZ, matched within its source file (tools: small pool), confidence: medium: score 13.3, gap 6.1)
 // BGSProcedureShoutExecState-style ctor: sets two vtables, zeroes fields, calls sub_140485650 on a sub-object.
@@ -151,7 +151,7 @@ BGSProcedureShoutExecState* BGSProcedureShoutExecState::Construct() {
         this->shouterHandle = BSUntypedPointerHandle_16_10_hNull;
         ScriptEventSourceHolder* holder = (ScriptEventSourceHolder*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (medium) (ScriptEventSourceHolder singleton)
         // registers the event sink with the holder's event-source sub-object at +0xe18
-        ::BSTEventSource_TESSpellCastEvent_RegisterSink(&static_cast<BSTEventSourceT<TESSpellCastEvent>&>(*holder), &(*(void**)&static_cast<BSTEventSinkT<TESSpellCastEvent>&>(*this)));
+        ::BSTEventSource_RegisterSink_85650(&static_cast<BSTEventSourceT<TESSpellCastEvent>&>(*holder), &(*(void**)&static_cast<BSTEventSinkT<TESSpellCastEvent>&>(*this)));
     } catch (...) {
         throw;
     }
@@ -341,7 +341,7 @@ unsigned long long* BGSProcedureShoutExecState::DeletingDtor(unsigned int delete
     self->travelState = 0;
     // singleton sub-object at +0xE18 is re-registered against this object's event sink
     Struct_140485330_singleton* singleton = (Struct_140485330_singleton*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (medium)
-    ::BSTEventSource_RemoveListener(&singleton->unkE18, &(*(void**)((char*)(self) + 0x8)));
+    ::BSTEventSource_UnregisterSink_85830(&singleton->unkE18, &(*(void**)((char*)(self) + 0x8)));
     (*(void**)((char*)(self) + 0x8)) = BSTEventSink_TESSpellCastEvent_vftable;
     (*(void**)(self)) = IProcedureTreeExecState_vftable;
     // bit 0 requests freeing this object (0x48 bytes)

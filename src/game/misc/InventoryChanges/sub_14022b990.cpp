@@ -100,8 +100,8 @@ extern "C" short ExtraDataList_GetCount_648f0(void*);  // 1401648f0
 extern "C" void ExtraDataList_dtor_c6f30(void*, int);  // 1401c6f30
 extern "C" void InventoryChanges_EntryList_dtor(void*, int);  // 140240480
 extern "C" void InventoryEntryData_dtor(void*);  // 140228110
-extern "C" void* Inventory_GetEventSource();  // 140241aa0
-extern "C" void BSTEventSource_T_SendEvent_411a0(void*, void*);  // 1402411a0
+extern "C" void* Inventory_QEventSource();  // 140241aa0
+extern "C" void BSTEventSource_Inventory_Event_Notify(void*, void*);  // 1402411a0
 extern "C" PlayerCharacter* DAT_143230778;
 
 
@@ -376,7 +376,7 @@ L101: {
             r.b = entry;
             r.c = 0;
             r.d = oldCount;
-            BSTEventSource_T_SendEvent_411a0(Inventory_GetEventSource(), &r);
+            BSTEventSource_Inventory_Event_Notify(Inventory_QEventSource(), &r);
         }
         // unlink the (now empty) entry from this[0] and destroy it
         void** head = (void**)self->entryList;
@@ -445,7 +445,7 @@ L170:
             r.b = entry;
             r.c = entry->countDelta;
             r.d = oldCount;
-            BSTEventSource_T_SendEvent_411a0(Inventory_GetEventSource(), &r);
+            BSTEventSource_Inventory_Event_Notify(Inventory_QEventSource(), &r);
         }
     }
 }

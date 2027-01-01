@@ -27,7 +27,7 @@ extern "C" char DAT_141974998[];
 extern "C" char DAT_1419749e8[];
 extern "C" char DAT_14185ec08[];
 extern "C" char* DAT_14219e5c0;
-extern "C" void BSTEventSource_UnregisterSink(void* a, void** b);  // 1403cd9e0
+extern "C" void BSTEventSource_MenuOpenCloseEvent_UnregisterSink(void* a, void** b);  // 1403cd9e0
 extern "C" void BSTArray_BSString_dtor(char* self);  // 140144690
 extern "C" unsigned int DAT_14369a278;
 extern "C" char DAT_1432563f9;
@@ -410,7 +410,7 @@ void DialogueMenu::Construct_14092a530() {
     try {
         (*(void**)this) = DialogueMenu_vftable;
         (*(void**)((char*)(this) + 0x30)) = DialogueMenu_vftable_BSTEventSink;
-        ::BSTEventSource_UnregisterSink(UI_pInstance + 8, &(*(void**)((char*)(this) + 0x30)));
+        ::BSTEventSource_MenuOpenCloseEvent_UnregisterSink(UI_pInstance + 8, &(*(void**)((char*)(this) + 0x30)));
         BSTArray_BSString_dtor((char*)&this->lastTopicTexts);
         (*(void**)((char*)(this) + 0x30)) = BSTEventSink_MenuOpenCloseEvent_vftable;
     } catch (...) {

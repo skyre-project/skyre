@@ -59,7 +59,7 @@ extern "C" Table* ScriptEventSourceHolder_ctor(Table* self);  // 1401acfc0
 extern "C" void BSRecursiveLock_Lock(unsigned* lock, unsigned spins);  // 1401b4d80
 extern "C" void sub_1402df5b0(char* a);
 extern "C" bool TESObjectREFR_IsProceduralWater(void** self);  // 1402e3f50
-extern "C" void BSTEventSource_Dispatch_fae10(char* self, void* arg);  // 1402fae10
+extern "C" void BSTEventSource_Notify_fae10(char* self, void* arg);  // 1402fae10
 extern "C" void ReleaseRecursiveOwnerLock(unsigned* l);  // 140650740
 extern "C" unsigned long long Actor_GetActorBase(char* a);  // 14069dcd0
 extern "C" void RefrInteraction_ClearInteraction(char* self);  // 14078d0d0
@@ -164,7 +164,7 @@ __forceinline void TellScripts(unsigned formID) {
         ScriptEventSourceHolder_ctor((Table*)g_ScriptEventSourceHolder);
         crt_atexit(AtExit_EventSourceHolder);
     });
-    BSTEventSource_Dispatch_fae10(g_GarbageCollector_Add_4dab0_data, &formID);  // a TESFormDeleteEvent
+    BSTEventSource_Notify_fae10(g_GarbageCollector_Add_4dab0_data, &formID);  // a TESFormDeleteEvent
 }
 
 // Something may still use the reference: the collector deletes it when that is over. Not when a saved game is about to be loaded: all goes then.

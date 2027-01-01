@@ -757,13 +757,13 @@ extern "C" unsigned* BSPointerHandleManager_GetHandle(unsigned* outHandle, TESOb
 extern "C" unsigned long long ModelLoader_UpdateQueuedReferencePriorities(char* self, Opaque_1401966e0_arg* a2);
 extern "C" void BGSGrassManager_SetEnabled(void* self, unsigned char flag);  // 140208c20
 extern "C" void* TESObjectCELL_Get3D(TESObjectCELL* cell);  // 1402be360
-extern "C" int BSTEventSource_SendEvent_fabd0(char* self, void* event);  // 1402fabd0
+extern "C" int BSTEventSource_Notify_fabd0(char* self, void* event);  // 1402fabd0
 extern "C" void** TESWorldSpace_GetClimate(char* a);  // 14030dad0
 extern "C" unsigned char sub_14030dde0(char* a);
 extern "C" void* BGSStoryEventManager_func();  // 14036dc90
 extern "C" void* BGSChangeLocationEvent_ctor(char* self, TESObjectREFR* refr, BGSLocation* a3, BGSLocation* a4);  // 140530350
 extern "C" unsigned long PlayerCharacter_RefreshMapMarkerArray(PlayerCharacter* self);  // 14075b2a0
-extern "C" void BSTEventSource_SendEvent_6b190(char* self, void* arg);  // 14076b190
+extern "C" void BSTEventSource_Notify_6b190(char* self, void* arg);  // 14076b190
 extern "C" void PlayerCamera_EnsureRigidBody(void* self);  // 1408fad00
 extern "C" float DAT_1418215d8;
 extern "C" unsigned int DAT_1420b3a68;
@@ -942,7 +942,7 @@ extern "C" unsigned char BSAnimationGraphManager_SetActiveGraph(char* self, unsi
 extern "C" char AnimationSystemUtils_GetEventSourcePointerFromGraph(long long* owner, unsigned index, long long* outPtr);  // 140765b90
 extern "C" bool GetAnimationGraphEventSource(long long* self, unsigned idx, long long* out);  // 140765930
 extern "C" void BSTEventSource_UnregisterSink_c3a50(char* self, unsigned long long item);  // 1406c3a50
-extern "C" void BSTEventSource_UnregisterSink_c2dd0(Registry* self, void* x);  // 1406c2dd0
+extern "C" void BSTEventSource_BSAnimationGraphEvent_UnregisterSink(Registry* self, void* x);  // 1406c2dd0
 extern "C" void sub_140765350(BSAnimationGraphManager* self, char** a2);
 extern "C" void* DAT_143230a38;
 extern "C" char DAT_1417efb40[];
@@ -1978,7 +1978,7 @@ __forceinline void TellCell(PlayerCharacter* player, const TESObjectCELL* cell, 
         event.actor = BSUntypedPointerHandle_16_10_hNull;  // no handle
     event.cellID = cell->formID;
     event.flags = flags;
-    BSTEventSource_SendEvent_6b190((char*)&player->sinks, &event);
+    BSTEventSource_Notify_6b190((char*)&player->sinks, &event);
 }
 
 __forceinline void ChangeLocation(PlayerCharacter* player, BGSLocation* location) {
@@ -1990,7 +1990,7 @@ __forceinline void ChangeLocation(PlayerCharacter* player, BGSLocation* location
         BGSLocation* const old = (BGSLocation*)player->currentLocation;
         char* const listeners = (char*)ScriptEventSourceHolder::GetSingleton() + 0x108;
         LocationEvent event = {Reference(player), old, location};
-        BSTEventSource_SendEvent_fabd0(listeners, &event);
+        BSTEventSource_Notify_fabd0(listeners, &event);
     }
     *(BGSLocation**)&player->currentLocation = location;
 }
@@ -3062,7 +3062,7 @@ void PlayerCharacter::PostCreateAnimationGraphManager(long long* animGraphMgr /*
         }
         slot = nullptr;
         if (GetAnimationGraphEventSource(animGraphMgr, idx, (long long*)&slot))
-            BSTEventSource_UnregisterSink_c2dd0((Registry*)slot, ActorMediator_pInstance);
+            BSTEventSource_BSAnimationGraphEvent_UnregisterSink((Registry*)slot, ActorMediator_pInstance);
         BSAnimationGraphManager* actorFinal = (BSAnimationGraphManager*)*animGraphMgr;  // src: GUESS (medium)
         bool isSubtypeOne = (int)actorFinal->activeGraph == 1;  // src: GUESS (low)
         slot = (Opaque_140760f50_slot*)&isSubtypeOne;

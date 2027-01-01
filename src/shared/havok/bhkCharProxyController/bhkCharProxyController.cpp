@@ -381,7 +381,7 @@ struct Hold {
 };
 }
 extern "C" float DAT_1417f423c;
-extern "C" int BSTEventSource_bhkCharacterMoveFinishEvent_SendEvent(void* self, void* vec);  // 1406c0470
+extern "C" int BSTEventSource_bhkCharacterMoveFinishEvent_Notify(void* self, void* vec);  // 1406c0470
 namespace {
 union Vec4U {
     __m128 v;
@@ -948,7 +948,7 @@ int bhkCharProxyController::PostIntegrateImpl() {
     vec.f[2] = scaledZ;
     vec.f[0] = scaledX;
     vec.f[1] = scaledY;
-    return BSTEventSource_bhkCharacterMoveFinishEvent_SendEvent(&self->sinks, &vec);
+    return BSTEventSource_bhkCharacterMoveFinishEvent_Notify(&self->sinks, &vec);
 }
 
 // sub_141098e90  name: bhkCharProxyController::CheckSupportImpl  // src: COMMONLIB (vtable slot 0xd: virtual void CheckSupportImpl() = 0)

@@ -55,8 +55,8 @@ extern "C" BGSPickupPutdownSounds* GetPickupSoundFromForm(TESBoundObject* form);
 extern "C" void TESForm_SetEmpty(TESObjectREFR* self, bool isActive);  // 1401e64c0
 extern "C" void TESLeveledList_CalculateCurrentFormList(long long* self, unsigned short reqLevel, unsigned short count, long long outList, int param_5, unsigned char param_6);  // 1401e90f0
 extern "C" void BSVisit_TraverseScenegraphGeometries_FloraAlphaTestSetter(NiObject* self, void* a2);  // 1401eec60
-extern "C" void BSTEventSource_Event_SendEvent_eef20(void* src, void* evt);  // 1401eef20
-extern "C" void* TESHarvestedEvent_GetEventSource(void);  // 1401ef160
+extern "C" void BSTEventSource_TESHarvestEvent_ItemHarvested_Notify(void* src, void* evt);  // 1401eef20
+extern "C" void* TESHarvestEvent_QEventSource(void);  // 1401ef160
 extern "C" void InventoryChanges_AddObjectsToReference(void* a1, void* a2, bool a3);  // 14023bee0
 extern "C" void TESObjectREFR_AddBoundObjectItem(char* self, long long a2, long long a3, int a4, long long a5);  // 1402e7c40
 struct ShadowSceneNode;
@@ -214,7 +214,7 @@ bool TESProduceForm::HandleActivate(TESObjectREFR* plant /* src: GUESS (high) */
             void* produceItem;
             void* harvester;
         } harvestedEvent = {this->produceItem, harvester};
-        BSTEventSource_Event_SendEvent_eef20(TESHarvestedEvent_GetEventSource(), &harvestedEvent);
+        BSTEventSource_TESHarvestEvent_ItemHarvested_Notify(TESHarvestEvent_QEventSource(), &harvestedEvent);
     }
 
     TESBoundObject* const item = this->produceItem;

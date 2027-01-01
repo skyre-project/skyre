@@ -394,7 +394,7 @@ static_assert(sizeof(Struct_14064c1d0_shooterPtr) == 0x68, "Struct_14064c1d0_sho
 }
 typedef uint32_t u32;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(void* handle, void* out);  // 14017ed00
-extern "C" void BSTEventSource_MovePendingSink(void* dst, BSTEventSink* src);  // 14064ccc0
+extern "C" void BSTEventSource_BeamProjectileImpactEvent_RegisterSink(void* dst, BSTEventSink* src);  // 14064ccc0
 extern "C" void Projectile_LaunchData_dtor(void* a);  // 1407f71a0
 extern "C" unsigned int* Projectile_Launch(void* out, void* d);  // 1407f9300
 extern "C" float* CombatUtilities_GetAngleToProjectedTarget(void* out, void* v, TESObjectREFR* obj, float p4, float p5, int p6);  // 140866ea0
@@ -895,7 +895,7 @@ void ChainExplosion::LaunchProjectile() {
     Projectile* projPtr = (Projectile*)(proj.p);
     if (projPtr && projPtr->IsBeamProjectile()) {
         this->projectileHandle = projHandle;
-        BSTEventSource_MovePendingSink(((Struct_14064c1d0_projPtr*)projPtr)->impactEventSource, (BSTEventSink*)&static_cast<BSTEventSinkT<BeamProjectileImpactEvent>&>(*this));
+        BSTEventSource_BeamProjectileImpactEvent_RegisterSink(((Struct_14064c1d0_projPtr*)projPtr)->impactEventSource, (BSTEventSink*)&static_cast<BSTEventSinkT<BeamProjectileImpactEvent>&>(*this));
         projPtr->Initialize();
         projPtr->flags |= 0x20u;
         this->waiting = 1;

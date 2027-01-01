@@ -150,7 +150,6 @@ struct BGSLocation : public TESForm, public TESFullName, public BGSKeywordForm {
     SKD_METHOD unsigned char HasRefType(BGSKeyword* key /* src: GUESS (medium) */, unsigned int* outCount /* src: GUESS (medium) */);           // sub_14029a4d0
     SKD_METHOD unsigned char IsRefAtLocation(TESObjectREFR* ref /* src: GUESS (medium) */, char useEditorLocation /* src: GUESS (low) */);   // sub_14029a690
     SKD_METHOD void AddSpecialRef(TESObjectREFR* refr /* src: GUESS (medium) */);         // sub_14029abb0
-    SKD_METHOD void SendLocationClearedEvent();         // sub_14029bc00
     static SKD_METHOD TESFaction* GetUnreportedCrimeFactionForRef(TESObjectREFR* self); // sub_14029b350
     static SKD_METHOD void FillUnloadedRefDataForRef(TESObjectREFR* ref /* src: GUESS (medium) */, int* out /* src: GUESS (medium) */); // sub_14029a430
     static SKD_METHOD char IsRefDisabled(unsigned int formId /* src: GUESS (high) */); // sub_14029ade0

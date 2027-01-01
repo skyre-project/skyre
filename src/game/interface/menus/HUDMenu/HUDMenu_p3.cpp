@@ -40,7 +40,7 @@ extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, void* t, void* p);  // 140cf6890
 extern "C" void crt_global_delete(void* block, int size);  // 141177a80
 extern "C" void BSTEventSource_BSRemoteGamepadEvent_UnregisterSink(void* a, void* b);  // 14093d020
-extern "C" void MenuEventSource_RemoveListener(void* a, void* b);  // 140774b50
+extern "C" void BSTEventSource_UnregisterSink_74b50(void* a, void* b);  // 140774b50
 extern "C" UIMessageQueue* DAT_1421a05c0;
 extern "C" InterfaceStrings* DAT_1421a05c8;
 extern "C" bool BSString_Set_0d710(void* dst, const char* s, unsigned int z);  // 14010d710
@@ -94,7 +94,7 @@ HUDMenu* HUDMenu::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
         this->objects.size = 0;
     }
     BSTEventSource_BSRemoteGamepadEvent_UnregisterSink(((Struct_14093be70_DAT_143204b30*)g_Main_ctor_ptr)->gamepadEvents, &static_cast<BSTEventSinkT<BSRemoteGamepadEvent>&>(*this));  // src: GUESS (low)
-    MenuEventSource_RemoveListener(&ControlMap_pInstance->sinks, &static_cast<BSTEventSinkT<UserEventEnabledEvent>&>(*this));  // src: GUESS (low)
+    BSTEventSource_UnregisterSink_74b50(&ControlMap_pInstance->sinks, &static_cast<BSTEventSinkT<UserEventEnabledEvent>&>(*this));  // src: GUESS (low)
     g_HUDMenu_dtor_33000_flag = 0;
     if ((this->root.type >> 6) & 1) {
         GFxValue_ObjectInterface_ObjectRelease(this->root.objectInterface, &this->root, (void*)this->root.value);  // src: GUESS (low)

@@ -5,7 +5,7 @@
 #include "types/BSSystemEvent.h"
 #include "global_names.h"  // global names
 struct EventSource;
-extern "C" void BSTEventSource_RemoveEventSink_b5f10(void* self, void* sink);  // 1401b5f10
+extern "C" void BSTEventSource_UnregisterSink_b5f10(void* self, void* sink);  // 1401b5f10
 extern "C" BSWin32SystemUtility* BSWin32SystemUtility_func(void);  // 141598ef0
 extern "C" char DAT_1417f3e88[];
 extern "C" char DAT_1417f3e70[];
@@ -20,7 +20,7 @@ void** TES__SystemEventAdapter::Destruct_1401abba0() {
     SKD_FN(1401abba0);
     *((void**)this) = TES_SystemEventAdapter_vftable;
     BSWin32SystemUtility* sys = BSWin32SystemUtility_func();  // src: GUESS (medium) singleton accessor result
-    BSTEventSource_RemoveEventSink_b5f10(&sys->sinks, this);  // sinks lives at offset 0x08
+    BSTEventSource_UnregisterSink_b5f10(&sys->sinks, this);  // sinks lives at offset 0x08
     *((void**)this) = BSTEventSink_BSSystemEvent_vftable;
     return (void**)BSTEventSink_BSSystemEvent_vftable;
 }

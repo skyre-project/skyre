@@ -203,7 +203,7 @@ extern "C" long long BSTCreateFactoryManager_BSFixedString_IUIMessageData_16_Cre
 extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140eb11e0
 extern "C" void SendDialogueMenuUpdate();  // 14098e5a0
 extern "C" char DAT_14185ec08[];
-extern "C" void BSTEventSource_UnregisterSink(void*, void*);  // 1403cd9e0
+extern "C" void BSTEventSource_MenuOpenCloseEvent_UnregisterSink(void*, void*);  // 1403cd9e0
 extern "C" void BSTArray_BSString_dtor(char* self);  // 140144690
 extern "C" void crt_global_delete(void* block, unsigned int size);  // 141177a80
 extern "C" bool MenuTopicManager_GoToTopic(MenuTopicManager* p, int v);  // 1405ee6d0
@@ -396,7 +396,7 @@ DialogueMenu* DialogueMenu::DeletingDtor(unsigned int flags /* src: GUESS (mediu
     // install DialogueMenu primary vtable before base teardown
     (*(const DialogueMenu_vtbl**)this) = (const DialogueMenu_vtbl*)DialogueMenu_vftable;
     (*(void**)&static_cast<BSTEventSinkT<MenuOpenCloseEvent>&>(*this)) = DialogueMenu_vftable_BSTEventSink;
-    ::BSTEventSource_UnregisterSink(&((UI*)UI_pInstance)->menuOpenClose, &(*(void**)&static_cast<BSTEventSinkT<MenuOpenCloseEvent>&>(*this)));
+    ::BSTEventSource_MenuOpenCloseEvent_UnregisterSink(&((UI*)UI_pInstance)->menuOpenClose, &(*(void**)&static_cast<BSTEventSinkT<MenuOpenCloseEvent>&>(*this)));
     BSTArray_BSString_dtor((char*)&this->lastTopicTexts);
     (*(void**)&static_cast<BSTEventSinkT<MenuOpenCloseEvent>&>(*this)) = BSTEventSink_MenuOpenCloseEvent_vftable;
     this->IMenu::Destruct();

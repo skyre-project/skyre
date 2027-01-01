@@ -10,7 +10,7 @@
 
 extern "C" const char** InputEvent_QUserEvent_7eed0();  // 14017eed0: the empty BSFixedString
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0: BSSpinLockGuard: locks
-extern "C" int ListenerSet_PumpDeferred(void* eventSource, void* event);  // 1402fa4b0: BSTEventSource<BSAnimationGraphEvent>::SendEvent
+extern "C" int BSTEventSource_Notify_fa4b0(void* eventSource, void* event);  // 1402fa4b0: BSTEventSource<BSAnimationGraphEvent>::SendEvent
 extern "C" void* BSFixedString_ctor_b0f90(void* string, const char* text);  // 140eb0f90: BSFixedString(const char*)
 extern "C" void* BSFixedString_ctor_b1040(void* string, void* other);  // 140eb1040: BSFixedString(const BSFixedString&)
 extern "C" void BSFixedString_Release(void* string);  // 140eb1100: ~BSFixedString
@@ -67,7 +67,7 @@ __forceinline void SendEvent(void* source, const char* tagText, const char* payl
     const FixedString payload(payloadText);
     const FixedString tag(tagText);
     const GraphEvent event = {tag, holder, payload};
-    ListenerSet_PumpDeferred(source, (void*)&event);
+    BSTEventSource_Notify_fa4b0(source, (void*)&event);
 }
 }
 

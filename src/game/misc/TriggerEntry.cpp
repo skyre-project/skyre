@@ -70,13 +70,13 @@ struct Struct_140406d80_ctx {
 };
 static_assert(sizeof(Struct_140406d80_ctx) == 0x8, "Struct_140406d80_ctx layout");
 }
-extern "C" TESObjectREFR* TESHavokUtilities_FindCollidableRef(void* self);
-extern "C" BGSKeyword* TESBoundObject_LookupByID(TESBoundObject* self);
-extern "C" char FormIDFlagSet_TestAndSet(void* a, TESObjectREFR* b);
-extern "C" float BSPrecisionTimeStamp_ElapsedTime(void* self);
-extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(void* handle, void* out);
-extern "C" void BSTEventSource_Event_SendEvent_09480(void* self, void* arg);
-extern "C" bool Actor_IsKnockedDown(void* a);
+extern "C" TESObjectREFR* TESHavokUtilities_FindCollidableRef(void* self);  // 140404740
+extern "C" BGSKeyword* TESBoundObject_LookupByID(TESBoundObject* self);  // 140279fa0
+extern "C" char FormIDFlagSet_TestAndSet(void* a, TESObjectREFR* b);  // 140407110
+extern "C" float BSPrecisionTimeStamp_ElapsedTime(void* self);  // 140408f80
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(void* handle, void* out);  // 14017ed00
+extern "C" void BSTEventSource_Notify_09480(void* self, void* arg);  // 140409480
+extern "C" bool Actor_IsKnockedDown(void* a);  // 140687a20
 extern "C" char DAT_14209e480[];
 namespace {
 // Struct_140406fb0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -162,7 +162,7 @@ char TriggerEntry::HandleCollidableInTrigger(hkpCollidable* refA /* src: GUESS (
         _InterlockedIncrement((volatile long*)&outRef->refCount);
     }
     eventTarget = (char*)outRef;
-    BSTEventSource_Event_SendEvent_09480(&holder->unkFD0, &ev);
+    BSTEventSource_Notify_09480(&holder->unkFD0, &ev);
     if (eventTarget) {
         char* handleObj = (char*)&((Struct_140406d80_eventTarget*)eventTarget)->handleRefObject[0];  // src: GUESS (low) object released when refcount hits zero
         if ((_InterlockedDecrement((volatile long*)&((Struct_140406d80_eventTarget*)eventTarget)->refCount[0]) & 0x3ff) == 0)

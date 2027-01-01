@@ -511,7 +511,7 @@ struct TESObjectREFR;
 extern "C" void ExtraDataList_SetOwnership(char* self, void* p);  // 14015fda0
 extern "C" TESForm* ExtraDataList_GetLevCreaOriginalBase(void* self);  // 140169670
 extern "C" void ExtraDataList_GetUniqueID(BaseExtraList* a, unsigned short* o16, unsigned* o32);  // 140171e90
-extern "C" void BSTEventSource_SendEvent_41620(char* self, void* arg);  // 140241620
+extern "C" void BSTEventSource_Notify_41620(char* self, void* arg);  // 140241620
 extern "C" bool TESObjectREFR_ActivateRef(char* self, char* activator, unsigned char unk10, long long object, int count, bool defaultProcessingOnly);  // 1402f11b0
 extern "C" void* TESObjectREFR_GetTeleport(char* a);  // 140301090
 extern "C" void* TESObjectREFR_GetLinkedDoorTeleportPosition(TESObjectREFR* s);  // 1403010a0
@@ -2818,7 +2818,7 @@ void AIProcess::ProcessBuyObject_High(Actor* actor) {
                         Struct_140714090_v40* eventSource = (Struct_140714090_v40*)ScriptEventSourceHolder::GetSingleton();
                         {
                             EquipEvent ev(targetCopyRef.p, idHigh, idLow);
-                            BSTEventSource_SendEvent_41620((char*)&eventSource->unkD10, &ev);
+                            BSTEventSource_Notify_41620((char*)&eventSource->unkD10, &ev);
                         }
                     }
                 }

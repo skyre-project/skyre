@@ -642,7 +642,7 @@ extern "C" bool CombatFormulas_CheckKnockdown(char* a1, int a2);  // 14041f890
 extern "C" float Explosion_CalcRadialFalloff(float radius, float a2);  // 140420170
 extern "C" void Actor_HitMe(char* self, float* hd);  // 1406ca640
 extern "C" void Actor_ClearLastHitData(char* self);  // 1406cb8b0
-extern "C" void BSTEventSource_Event_SendEvent_d1330(Source* src, void* evt);  // 1406d1330
+extern "C" void BSTEventSource_Notify_d1330(Source* src, void* evt);  // 1406d1330
 extern "C" void PlayerCharacter_AddPlayerAction(char* self, int idx, char* obj);  // 140756d20
 extern "C" bool Explosion_HasLineOfSightTo(char* explosion, float* pos, char* target);  // 1407e7c00
 extern "C" void HitData_ctor_ef7d0(char* self);  // 1407ef7d0
@@ -1530,7 +1530,7 @@ __forceinline void ProcessTarget(Explosion* explosion, const Target& target) {
         const TESForm* const source = weapon ? weapon : (const TESForm*)explosion->data.objectReference;
         Source* const events = HitEvents();
         HitEvent event(reference.p, cause.p, source->formID);
-        BSTEventSource_Event_SendEvent_d1330(events, &event);
+        BSTEventSource_Notify_d1330(events, &event);
     }
     const float damage = explosion->GetDamage() * strength;
     const int kDestroyObject = 9;  // src: COMMONLIB (PLAYER_ACTION)

@@ -180,7 +180,7 @@ struct FileObj {
 }
 extern "C" void BSWin32SaveDataSystemUtility_OpenSaveFile(BSWin32SaveDataSystemUtility* self, void** out, void* a2, int z);  // 14159aad0
 struct UISaveLoadManager;
-extern "C" void BSTEventSource_UnregisterSink_309a0(void* self, void* item);  // 1406309a0
+extern "C" void BSTEventSource_BSSaveDataEvent_UnregisterSink(void* self, void* item);  // 1406309a0
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, void* t, void* p);  // 140cf6890
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" long long BSScaleformExternalTexture_ReleaseRefs(void* self);  // 14116f430
@@ -237,7 +237,7 @@ struct Obj : Base {
         vt1 = UISaveLoadManager_vftable_BSTEventSink;
         // mgr+8 is the sinks array of the save utility singleton
         BSWin32SaveDataSystemUtility* mgr = BSWin32SaveDataSystemUtility::GetSingleton();  // src: GUESS (medium)
-        BSTEventSource_UnregisterSink_309a0(&mgr->sinks, this);
+        BSTEventSource_BSSaveDataEvent_UnregisterSink(&mgr->sinks, this);
     }
 };
 }

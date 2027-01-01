@@ -1393,7 +1393,7 @@ extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 1401
 extern "C" Table* ScriptEventSourceHolder_ctor(Table* self);  // 1401acfc0
 extern "C" bool BGSWorldLocation_GetCellOrWorld(void* self, void* a2, void* a3);  // 1402a0e50
 extern "C" unsigned char BGSWorldLocation_IsLocationLoaded(long long self);  // 1402a0e90
-extern "C" void BSTEventSource_Event_SendEvent_64b70(Source* src, void* evt);  // 140564b70
+extern "C" void BSTEventSource_Notify_64b70(Source* src, void* evt);  // 140564b70
 extern "C" unsigned char Actor_IsWaitingOnPath(void* self);  // 1406a6960
 extern "C" bool Actor_DidPathingFail(void* self);  // 1406a69e0
 extern "C" long long Actor_GetCombatState(void* self);  // 1406c90b0
@@ -3198,7 +3198,7 @@ void CombatGroup::UpdateSearch() {
                                 evt.ref2 = (char*)ref2;
                             }
                             evt.val = combatState;
-                            BSTEventSource_Event_SendEvent_64b70((Source*)g_CombatGroup_UpdateSearch_pSource, &evt);
+                            BSTEventSource_Notify_64b70((Source*)g_CombatGroup_UpdateSearch_pSource, &evt);
                             ReleaseRef20(evt.ref2);
                             ReleaseRef20(evt.ref1);
                             ReleaseRef20((char*)ref3);

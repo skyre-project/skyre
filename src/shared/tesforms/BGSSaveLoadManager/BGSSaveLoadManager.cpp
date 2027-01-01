@@ -188,10 +188,10 @@ static_assert(sizeof(Struct_140626ab0_self) == 0x340, "Struct_140626ab0_self lay
 namespace {
 struct EventSource;
 }
-extern "C" void BSTEventSource_AddEventSink(EventSource* self, void* sink);  // 1401b5440
+extern "C" void BSTEventSource_RegisterSink_b5440(EventSource* self, void* sink);  // 1401b5440
 extern "C" void BSScaleformTranslator_TranslateString(void* self, const char* name, void* outStr);  // 140629c20
 extern "C" void BSTEventSource_BSSaveDataEvent_RegisterSink(char* self, void* item);  // 14062f900
-extern "C" void* sub_140967650(void* a1);
+extern "C" void* RaceSexMenuEvent_RegisterSink(void* a1);  // 140967650
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" BSThread* BSThread_ctor(void* p);  // 140ce3fa0
@@ -454,7 +454,7 @@ extern "C" void NavMeshObstacleManager_ForceUpdateAllObstacles(void* self);  // 
 extern "C" void BGSWaterCollisionManager_BGSWaterUpdateI_UpdateCameraInWater();  // 140525200
 extern "C" void* BGSStoryTeller_StartUpQuests(void* self);  // 14053bcf0
 extern "C" void LoadGameCleanUp();  // 14062eb90
-extern "C" void BSTEventSource_Event_SendEvent_2f530(void* src, int* evt);  // 14062f530
+extern "C" void BSTEventSource_Notify_2f530(void* src, int* evt);  // 14062f530
 extern "C" unsigned long GarbageCollector_ClearAll(long long self, char onlyIfFree);  // 14064eb80
 extern "C" void EmptyFunction_6f6b0(char flag);  // 14066f6b0
 extern "C" long long ProcessLists_RebuildActorsCloseToPlayer(char* self);  // 14077e220
@@ -765,8 +765,8 @@ BGSSaveLoadManager* BGSSaveLoadManager::Construct() {
     this->tickCount = GetTickCount();
 
     BSTEventSource_BSSaveDataEvent_RegisterSink((char*)&BSWin32SaveDataSystemUtility::GetSingleton()->sinks, &vtables[0]);
-    BSTEventSource_AddEventSink((EventSource*)&BSWin32SystemUtility_func()->sinks, &((Struct_140621be0_a0*)vtables)->unk10);
-    sub_140967650(&((Struct_140621be0_a0*)vtables)->unk08);
+    BSTEventSource_RegisterSink_b5440((EventSource*)&BSWin32SystemUtility_func()->sinks, &((Struct_140621be0_a0*)vtables)->unk10);
+    RaceSexMenuEvent_RegisterSink(&((Struct_140621be0_a0*)vtables)->unk08);
     BSThread_Initialize(thread, 0x8000);
     BSThread_SetPriority(thread, -1);
     _InterlockedExchange(&this->unk34C, 0);
@@ -1699,7 +1699,7 @@ long long BGSSaveLoadManager::EndLoadGame() {
         }
     }
 
-    BSTEventSource_Event_SendEvent_2f530(g_BGSSaveLoadManager_EndLoadGame_data, &updateFlag);
+    BSTEventSource_Notify_2f530(g_BGSSaveLoadManager_EndLoadGame_data, &updateFlag);
 
     BGSStoryTeller* storyTeller = BGSStoryTeller_pInstance;
     uint32_t questIndex = 0;  // src: GUESS (high) (loop index over infoClearQuests)

@@ -40,7 +40,7 @@ static_assert(sizeof(Struct_14035a220_target) == 0x28, "Struct_14035a220_target 
 extern "C" bool Script_ParseParameters(void* params, const char* data, void* off, TESObjectREFR* a4, TESObjectREFR* a5, void* script, void* ctx, void*);  // 140344ca0
 extern "C" void TESForm_SetPlayerKnows(TESForm* p, bool b);  // 1401e6150
 extern "C" SpellItem* TESShout_GetSpell(TESShout* a, TESWordOfPower* b);  // 140387fb0
-extern "C" long long sub_14073e600(char b);
+extern "C" long long WordLearned_NotifyOfWordLearned(char b);  // 14073e600
 
 extern "C" TESDataHandler* DAT_14219ded8;
 extern "C" unsigned DAT_14369a278;
@@ -81,7 +81,7 @@ extern "C" char sub_14035a220(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, 
             ++iter;
         }
     }
-    sub_14073e600(learned);
+    WordLearned_NotifyOfWordLearned(learned);
     if (*logFlagPtr) {
         ConsoleLog* logStream = (ConsoleLog*)g_pConsoleLog;  // src: GUESS (medium)
         const char* msg = (*(const char* (**)(void*))(target->unk20)->unk28)(&target->unk20);  // src: GUESS (medium) target name

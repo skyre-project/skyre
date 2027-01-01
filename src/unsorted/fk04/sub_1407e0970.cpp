@@ -25,7 +25,7 @@ static_assert(sizeof(Struct_1407e0970_ctx) == 0x8, "Struct_1407e0970_ctx layout"
 }
 
 extern "C" char DAT_14332fe48[];
-extern "C" void sub_1407e1460(BSTEventSource* self, void* arg);
+extern "C" void BSTEventSource_RegisterSink_e1460(BSTEventSource* self, void* arg);  // 1407e1460
 
 namespace {
 struct Node {
@@ -45,7 +45,7 @@ extern "C" uint32_t sub_1407e0970(BSFadeNode* obj, Struct_1407e0970_ctx* ctx) {
             NiMultiTargetTransformController* extra = node->GetController(BSProceduralLightningController_ms_RTTI);
             if (extra) {
                 Struct_1407e0970_p* p = (Struct_1407e0970_p*)ctx->unk00;
-                sub_1407e1460((BSTEventSource*)&extra->blendInterps, p ? (char*)&p->unk1E0 : nullptr);
+                BSTEventSource_RegisterSink_e1460((BSTEventSource*)&extra->blendInterps, p ? (char*)&p->unk1E0 : nullptr);
             }
             uint32_t count = node->children.freeIdx;
             for (uint32_t i = 0; i < count; ++i) {

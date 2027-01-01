@@ -627,8 +627,8 @@ struct LockGuard {  // src: GUESS (medium)
     }
 };
 }
-extern "C" void BSTEventSource_UnregisterSink_c2dd0(void*, void*);  // 1406c2dd0
-extern "C" void BSTEventSource_BSAnimationGraphEvent_AddEventSink(void*, void*);  // 1402fe580
+extern "C" void BSTEventSource_BSAnimationGraphEvent_UnregisterSink(void*, void*);  // 1406c2dd0
+extern "C" void BSTEventSource_BSAnimationGraphEvent_RegisterSink(void*, void*);  // 1402fe580
 extern "C" void BSAnimationGraphVariableCache_SetAnimationGraph(void*, void*);  // 140bebe90
 namespace {
 struct LockCtl_140bc0d60 {
@@ -1553,9 +1553,9 @@ unsigned char BSAnimationGraphManager::SetActiveGraph(unsigned idx /* src: GUESS
         char** entryHead = (char**)&this->graphs.data;  // src: GUESS (low) address of the entry array field
         // the entry array is inline when the flag at +0x40 is negative, otherwise it is behind a pointer
         char** entryArray = ((*(int*)&this->graphs.capacity) < 0) ? entryHead : *(char***)entryHead;  // src: GUESS (low)
-        BSTEventSource_UnregisterSink_c2dd0(entryArray[this->activeGraph] + 0x68, this);
+        BSTEventSource_BSAnimationGraphEvent_UnregisterSink(entryArray[this->activeGraph] + 0x68, this);
         entryArray = ((*(int*)&this->graphs.capacity) < 0) ? entryHead : (*(char***)&this->graphs.data);
-        BSTEventSource_BSAnimationGraphEvent_AddEventSink(entryArray[idx] + 0x68, this);
+        BSTEventSource_BSAnimationGraphEvent_RegisterSink(entryArray[idx] + 0x68, this);
         if ((*(int*)&this->graphs.capacity) >= 0) entryHead = ((char**)this->graphs.data);
         BSAnimationGraphVariableCache_SetAnimationGraph(&this->variableCache, entryHead + idx);
         this->activeGraph = idx;

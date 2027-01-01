@@ -36,7 +36,7 @@ extern "C" void* BSTSingletonImplicit_QInstance(void);  // 140449860
 extern "C" void* BGSProcedureTreeExecStateFactory_QInstance(void);  // 14045adc0
 extern "C" unsigned long long BSTScatterTable_Lookup_5d070(void* self, void* keyPtr);  // 14045d070
 extern "C" unsigned long long BSTFactoryManager_GetFactory(void* self, void* pkey);  // 140461a70
-extern "C" void BSTEventSource_RemoveListener(void* a, void* b);  // 140485830
+extern "C" void BSTEventSource_UnregisterSink_85830(void* a, void* b);  // 140485830
 extern "C" char DAT_1418d0298[];
 extern "C" char DAT_1418d02e8[];
 extern "C" char DAT_1418d0280[];
@@ -83,7 +83,7 @@ void** BGSProcedureShoutExecState::Destruct() {
     this->travelState = 0;
     Struct_140484930_scriptHolder* scriptHolder = (Struct_140484930_scriptHolder*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (high) (ScriptEventSourceHolder::GetSingleton per known names)
     // Unregister the BSTEventSink sub-object from the holder's listener list (offset 0xE18).
-    ::BSTEventSource_RemoveListener(&scriptHolder->unkE18, &(*(void**)((char*)(this) + 0x8)));
+    ::BSTEventSource_UnregisterSink_85830(&scriptHolder->unkE18, &(*(void**)((char*)(this) + 0x8)));
     (*(void**)((char*)(this) + 0x8)) = BSTEventSink_TESSpellCastEvent_vftable;
     (*(void**)this) = IProcedureTreeExecState_vftable;
     return (void**)IProcedureTreeExecState_vftable;

@@ -107,7 +107,7 @@ extern "C" char* Actor_GetClass(char* a);  // 140686640
 extern "C" void Actor_PayGoldToActor(char* self, void* p2, unsigned p3);  // 14068a930
 extern "C" int TESObjectREFR_GetGoldAmount(char* self);  // 14068be50
 extern "C" void sub_140749a20(char* a, char* b, char* c);
-extern "C" void BSTEventSource_SendEvent_86520(Source* src, void* evt);  // 140986520
+extern "C" void BSTEventSource_TimesTrained_Event_Notify(Source* src, void* evt);  // 140986520
 extern "C" Source* TimesTrained_QEventSource(void);  // 140986760
 extern "C" void SendHUDMessage_ShowHUDMessage(const char* text, void* ctx, bool dedupe);  // 140991a30
 extern "C" void UIUtils_PlayMenuSound_92170(BGSSoundDescriptorForm* p1);  // 140992170
@@ -353,7 +353,7 @@ void TrainingMenu::TrainSkill() {
 
         char evt;  // src: GUESS (low)
         Source* src = TimesTrained_QEventSource();  // src: GUESS (low)
-        BSTEventSource_SendEvent_86520(src, &evt);
+        BSTEventSource_TimesTrained_Event_Notify(src, &evt);
         return;
     }
 

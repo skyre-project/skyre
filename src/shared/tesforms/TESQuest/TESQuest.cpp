@@ -643,8 +643,8 @@ extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);  // 140ce11f0
 extern "C" char* sub_140530f50(char* a, char* b);
 extern "C" unsigned DAT_1420b3ad8;
 extern "C" void TESTopic_ClearSaidOnceInfos(void*);  // 1403ee370
-extern "C" void* QuestStatus_GetEventSource();  // 1403dfec0
-extern "C" void BSTEventSource_Event_SendEvent_dfa20(void*, void*);  // 1403dfa20
+extern "C" void* QuestStatus_QEventSource();  // 1403dfec0
+extern "C" void BSTEventSource_QuestStatus_Event_Notify(void*, void*);  // 1403dfa20
 // BSTEventSource<Event>::SendEvent
 namespace {
 struct Msg {
@@ -1854,7 +1854,7 @@ short TESQuest::ResetQuest() {
         Msg m;  // src: GUESS (medium)
         m.p = this;
         m.n = 2;
-        BSTEventSource_Event_SendEvent_dfa20(QuestStatus_GetEventSource(), &m);
+        BSTEventSource_QuestStatus_Event_Notify(QuestStatus_QEventSource(), &m);
     }
     w = this->data.flags;
     // Clear bit 0x40 and notify the change.

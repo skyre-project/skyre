@@ -2138,7 +2138,7 @@ extern "C" void BSAutoLock_BSSpinLock_ctor(void** guard, void* lock);  // 140199
 extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 140eb1040
 extern "C" void* InputEvent_QUserEvent_7eed0();  // 14017eed0
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
-extern "C" void ListenerSet_PumpDeferred(void* p, void* ev);  // 1402fa4b0
+extern "C" void BSTEventSource_Notify_fa4b0(void* p, void* ev);  // 1402fa4b0
 extern "C" void IAnimationGraphManagerHolder_ClearAnimationGraphManager(void* p);  // 140553eb0
 extern "C" void GarbageCollector_QueueRelease(void* mgr, void* pp);  // 14064e070
 extern "C" void BipedAnim_dtor(BipedAnim* self);  // 140217d30
@@ -2340,9 +2340,9 @@ extern "C" void* ExtraDataList_GetActivateData(void* self, long long form);  // 
 extern "C" bool ExtraDataList_IsActivateParentOnly(void* self);  // 1401689b0
 extern "C" void ExtraDataList_SetActionAndRef(char* self, long long v, long long, long long);  // 140170b50
 extern "C" void ExtraDataList_NotifyGuardsAboutActivation(char* self, TESObjectREFR* p2, void* p3);  // 1401719a0
-extern "C" void sub_1402fa750(Obj_1402f11b0* o, void* arg);
-extern "C" void sub_1402fa990(char* self, void* a2);
-extern "C" void* TESActivateEvent_GetEventSource(void);  // 1402fb8f0
+extern "C" void BSTEventSource_Activation_Event_Notify(Obj_1402f11b0* o, void* arg);  // 1402fa750
+extern "C" void BSTEventSource_Notify_fa990(char* self, void* a2);  // 1402fa990
+extern "C" void* Activation_QEventSource(void);  // 1402fb8f0
 extern "C" void TESObjectREFR_InitChildActivates(TESObjectREFR* self, TESObjectREFR* target);  // 140302bf0
 extern "C" void sub_140681af0(Actor* actor, TESObjectREFR* target);
 extern "C" bool Actor_CanChildUseObject(Actor* self, TESObjectREFR* refr);  // 1406a03d0
@@ -2353,7 +2353,7 @@ extern "C" void PlayerCharacter_CheckForQuestTargetUpdate(char* self, void* a); 
 extern "C" Actor* PlayerCharacter_GetActorDoingPlayerCommand(char* self);  // 14075adf0
 typedef long long (*VF)(...);
 extern "C" void TaskQueueInterface_QueueSet3DNull(void* taskQueue, TESObjectREFR* reference);  // 140668a50
-extern "C" void BSTEventSource_SendEvent_fabd0(void* source, void* event);  // 1402fabd0
+extern "C" void BSTEventSource_Notify_fabd0(void* source, void* event);  // 1402fabd0
 extern "C" void TESForm_SetHavokDeath(TESForm*, int);  // 1401e5f50
 extern "C" void TESObjectCELL_RemoveReference_bfe20(TESObjectCELL* cell, TESObjectREFR* reference);  // 1402bfe20
 extern "C" int WorldToCellCoord(float);  // 1401b6090
@@ -2369,7 +2369,7 @@ extern "C" void TaskQueueInterface_QueueHavokDetach(void* taskQueue, TESObjectRE
 extern "C" void TESObjectCELL_AddReference_d6f80(TESObjectCELL* cell, TESObjectREFR* reference, int unused);  // 1402d6f80
 extern "C" void BGSSaveLoadGame_UnloadForm(void* saveLoadGame, TESObjectREFR* reference, bool flag);  // 140616430
 extern "C" void ProcessLists_AddActorToTempChangeList(ProcessLists* lists, Actor* actor);  // 1407812e0
-extern "C" void BSTEventSource_Event_SendEvent_fb4d0(void* source, void* event);  // 1402fb4d0
+extern "C" void BSTEventSource_Notify_fb4d0(void* source, void* event);  // 1402fb4d0
 extern "C" void TESWorldSpace_AddToSky(TESWorldSpace* space, TESObjectREFR* reference);  // 140311270
 extern "C" void ExtraDataList_SetStartingWorldOrCellForRef(void* extraList, TESObjectREFR* reference);  // 140170840
 extern "C" TESObjectCELL* TESForm_LookupFormByID(TESWorldSpace* space, int x, int y);  // 1401b4b50: the cell at these coordinates
@@ -2423,7 +2423,7 @@ extern "C" char DAT_1418277a8[];
 extern "C" char DAT_1417fffb8[];
 extern "C" long DAT_14331c620;
 extern "C" void ExtraDataList_dtor_57470();  // 140157470
-extern "C" void BSTEventSource_Dispatch_fae10(char* self, void* arg);  // 1402fae10
+extern "C" void BSTEventSource_Notify_fae10(char* self, void* arg);  // 1402fae10
 extern "C" void IAnimationGraphManagerHolder_dtor_53600(void** a);  // 140553600
 extern "C" char DAT_141829988[];
 extern "C" char IAnimationGraphManagerHolder_SaveAnimationGraphManager(char* self, void* a, unsigned char flag);  // 140553030
@@ -2570,7 +2570,7 @@ extern "C" void BGSFootIkRaycastInterfaceDB_RegisterFootIKData(void* obj, void* 
 extern "C" long long BGSSynchronizedAnimationManager_RemoveScenesContainingReference(void* obj, unsigned* p);  // 1405504b0
 extern "C" long long ExtraDataList_SetAnimationGraphManager(char* p, void* q);  // 14015f380
 extern "C" void ExtraDataList_GetAnimationGraphManager(void* self, void* p);  // 1401642e0
-extern "C" unsigned long long BSTEventSource_BSAnimationGraphEvent_AddEventSink(long long* self, long long sink);  // 1402fe580
+extern "C" unsigned long long BSTEventSource_BSAnimationGraphEvent_RegisterSink(long long* self, long long sink);  // 1402fe580
 extern "C" void GetAnimationSaveDetails(TESObjectREFR* arRefr, char* arbHasGraph, char* arbIsUsedFurniture, char* arbShouldSaveControllers);  // 1402fe440
 extern "C" float DAT_143275608;
 extern "C" void BSTArrayBase_MoveItems(void* cnt, void* data, unsigned idx, unsigned next, unsigned n, int elemSize);  // 140ce0980
@@ -5697,7 +5697,7 @@ __forceinline void SendGraphDeleting(BSAnimationGraphManager* manager, TESObject
                 BSFixedString_ctor_b1040(&event.tag, (void* const*)&FixedStrings_GetSingleton()->graphDeleting);
                 event.holder = ref;
                 BSFixedString_ctor_b1040(&event.payload, (void* const*)InputEvent_QUserEvent_7eed0());  // the empty string
-                ListenerSet_PumpDeferred(graphs[active] + 0x68, &event);
+                BSTEventSource_Notify_fa4b0(graphs[active] + 0x68, &event);
                 BSFixedString_Release((clib::BSFixedString*)&event.payload);
                 BSFixedString_Release((clib::BSFixedString*)&event.tag);
             }
@@ -6775,7 +6775,7 @@ __forceinline void TellScripts(unsigned selfHandle, unsigned whoHandle) {
     } event;
     event.activated.Set(self.object);
     event.who.Set(who.object);
-    sub_1402fa990(sources + 0x58, &event);
+    BSTEventSource_Notify_fa990(sources + 0x58, &event);
 }
 __forceinline ActivationResult AskScripts(TESObjectREFR* self, const Activation& how) {
     BaseExtraList* const extras = (BaseExtraList*)&self->extraList;
@@ -6863,7 +6863,7 @@ bool TESObjectREFR::ActivateRef(char* activator /* src: COMMONLIB for these */, 
         Actor* who;
         TESObjectREFR* activated;
     } event = {actor, this};
-    sub_1402fa750((Obj_1402f11b0*)TESActivateEvent_GetEventSource(), &event);
+    BSTEventSource_Activation_Event_Notify((Obj_1402f11b0*)Activation_QEventSource(), &event);
     return true;
 }
 
@@ -7120,7 +7120,7 @@ __forceinline void SendLocationChange(TESObjectREFR* reference, void* oldLocatio
     ReferencePointer keepAlive(reference);
     char* sources = (char*)ScriptEventSourceHolder::GetSingleton();
     LocationChangeEvent event = {{reference}, oldLocation, newLocation};
-    BSTEventSource_SendEvent_fabd0(sources + kLocationChangeSource, &event);
+    BSTEventSource_Notify_fabd0(sources + kLocationChangeSource, &event);
 }
 
 __forceinline void SendAttachDetach(TESObjectREFR* reference, bool isCellAttached) {
@@ -7133,7 +7133,7 @@ __forceinline void SendAttachDetach(TESObjectREFR* reference, bool isCellAttache
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&handle, (long long*)&pointer.object);
     char* sources = (char*)ScriptEventSourceHolder::GetSingleton();
     AttachDetachEvent event = {{pointer.object}, isCellAttached};
-    BSTEventSource_Event_SendEvent_fb4d0(sources + kAttachDetachSource, &event);
+    BSTEventSource_Notify_fb4d0(sources + kAttachDetachSource, &event);
 }
 
 }  // namespace
@@ -7613,7 +7613,7 @@ TESObjectREFR* TESObjectREFR::DeletingDtor(unsigned int flags /* src: GUESS (hig
         int formID = this->formID; // src: GUESS (high)
         Struct_1402f90e0_holder* holder = (Struct_1402f90e0_holder*)ScriptEventSourceHolder::GetSingleton(); // src: GUESS (medium)
         int formIDCopy = formID; // src: GUESS (medium)
-        BSTEventSource_Dispatch_fae10((char*)&holder->unk4D0, &formIDCopy);
+        BSTEventSource_Notify_fae10((char*)&holder->unk4D0, &formIDCopy);
     }
     if (!this->preDestroyed && this->data.objectReference)
         this->TESObjectREFR::Predestroy();
@@ -8154,7 +8154,7 @@ char TESObjectREFR::SetupAnimEventSinks(long long* animGraphPtr /* src: GUESS (m
   if (!animGraph) return 0;
   long long refBase = (long long)self - 8;  // src: GUESS (low) (object base adjusted from holder address)
   if (((long long)self) == 0x38) refBase = 0;  // holder at the 0x38 subobject has no owning ref base
-  BSTEventSource_BSAnimationGraphEvent_AddEventSink((long long*)(animGraph + 0x68), refBase);
+  BSTEventSource_BSAnimationGraphEvent_RegisterSink((long long*)(animGraph + 0x68), refBase);
   return 1;
 }
 

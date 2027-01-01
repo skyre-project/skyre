@@ -855,7 +855,7 @@ extern "C" unsigned char DAT_1420db9f8[];
 extern "C" unsigned char DAT_1420df758[];
 extern "C" void ExtraDataList_GetUniqueID(BaseExtraList* extras, unsigned short* id, unsigned int* container);  // 140171e90
 extern "C" ScriptEventSourceHolder* ScriptEventSourceHolder_GetSingleton();  // 1401da8f0
-extern "C" void BSTEventSource_SendEvent_41620(void* source, const void* event);  // 140241620
+extern "C" void BSTEventSource_Notify_41620(void* source, const void* event);  // 140241620
 extern "C" bool TESObjectREFR_ActivateRef(TESObjectREFR* self, Actor* activator, unsigned char unk2, TESBoundObject* object, int count, bool unk5);  // 1402f11b0
 extern "C" void* TESObjectREFR_GetTeleport(TESObjectREFR* self);  // 140301090
 extern "C" const clib::NiPoint3* TESObjectREFR_GetLinkedDoorTeleportPosition(TESObjectREFR* self);  // 1403010a0
@@ -943,7 +943,7 @@ __forceinline void SendItemSold(Actor* seller, BaseExtraList* extraData) {
     event.seller.Set(reference.object);
     event.container = container;
     event.id = id;
-    BSTEventSource_SendEvent_41620(&static_cast<BSTEventSourceT<TESSellEvent>&>(*sources), &event);
+    BSTEventSource_Notify_41620(&static_cast<BSTEventSourceT<TESSellEvent>&>(*sources), &event);
 }
 
 __forceinline void Take(AIProcess* process, Actor* actor, TESObjectREFR* target) {

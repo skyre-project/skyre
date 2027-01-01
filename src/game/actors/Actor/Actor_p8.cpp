@@ -526,11 +526,11 @@ extern "C" char DAT_1420b6a18, DAT_1420b6e68;
 extern "C" void Actor_ClearLastHitData(Actor*);  // 1406cb8b0
 extern "C" void TaskQueueInterface_QueueRefcountedTask(void*, Actor*, void*);  // 140667d80
 extern "C" void AIProcess_SetLastHitData(void*, void*);  // 140727990
-extern "C" void BSTEventSource_Event_SendEvent_d1330(void*, void*);  // 1406d1330
+extern "C" void BSTEventSource_Notify_d1330(void*, void*);  // 1406d1330
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
 extern "C" void SendHUDMessage_ShowHUDMessage(const char*, const char*, bool);  // 140991a30
-extern "C" void* CriticalHit_GetEventSource();  // 1406d1750
-extern "C" void sub_1406d10f0(void*, void*);
+extern "C" void* CriticalHitEvent_QEventSource();  // 1406d1750
+extern "C" void BSTEventSource_CriticalHitEvent_Event_Notify(void*, void*);  // 1406d10f0
 extern "C" char Actor_GetKillQueued(Actor*);  // 140677c40
 extern "C" char Actor_GetEssential(Actor*, int);  // 140674000
 extern "C" void MagicTarget_StartSpell(void*, void*);  // 1405d2490
@@ -1238,7 +1238,7 @@ void Actor::HitMe(float* arData /* name src: FO4_PDB */) {
         unsigned f = h->hitFlags;  // src: GUESS (low) (hit flag bits)
         unsigned char b = (unsigned char)(BIT(f, 11) | ((f & 3) ? 4 : 0) | ((f & 0xc000) ? 2 : 0));  // src: GUESS (low) (packed flags)
         ev.flags = (unsigned char)(b * 2) | BIT(f, 16) | (ev.flags & 0xf0);
-        BSTEventSource_Event_SendEvent_d1330(&hub->unk5D8, &ev);
+        BSTEventSource_Notify_d1330(&hub->unk5D8, &ev);
     }
     bool crit = false;  // src: GUESS (medium) (critical hit result)
     float dmg = h->dmg;  // src: GUESS (medium) (damage amount)
@@ -1252,7 +1252,7 @@ void Actor::HitMe(float* arData /* name src: FO4_PDB */) {
             crt_sprintf_s_18990(buf, 500, str_SS_copy4, crit0, (const char*)this->GetDisplayFullName());
             SendHUDMessage_ShowHUDMessage(buf, str_UISneakAttack, true);
             CritEvent ce = {(char*)aggr, h->form, false};  // src: GUESS (medium) (critical hit event)
-            sub_1406d10f0(CriticalHit_GetEventSource(), &ce);
+            BSTEventSource_CriticalHitEvent_Event_Notify(CriticalHitEvent_QEventSource(), &ce);
         }
         if (BIT(h->hitFlags, 11)) {
             char* w = (char*)h->form;  // src: GUESS (low) (weapon)
@@ -1265,7 +1265,7 @@ void Actor::HitMe(float* arData /* name src: FO4_PDB */) {
             crt_sprintf_s_18990(buf, 500, str_SFS, sSuccessfulSneakAttackMain, (double)h->sneakAttackBonus, sSuccessfulSneakAttackEnd);
             SendHUDMessage_ShowHUDMessage(buf, str_UISneakAttack, true);
             CritEvent ce = {(char*)aggr, h->form, true};  // src: GUESS (medium) (sneak event)
-            sub_1406d10f0(CriticalHit_GetEventSource(), &ce);
+            BSTEventSource_CriticalHitEvent_Event_Notify(CriticalHitEvent_QEventSource(), &ce);
         }
     }
     bool alive = !this->IsDead(false);  // src: GUESS (medium) (actor not dead)

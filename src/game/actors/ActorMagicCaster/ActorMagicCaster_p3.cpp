@@ -246,7 +246,7 @@ extern "C" bool MagicItem_HasEffect_514d0(void* self, unsigned int key);  // 140
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
 extern "C" Table* ScriptEventSourceHolder_ctor(Table* self);  // 1401acfc0
 extern "C" float MagicFormulas_CalcDualCastCost(char* a, float b);  // 1404221c0
-extern "C" void BSTEventSource_Event_SendEvent_c2d10(void* src, void* evt);  // 1405c2d10
+extern "C" void BSTEventSource_Notify_c2d10(void* src, void* evt);  // 1405c2d10
 extern "C" char MagicUtilities_UsesResourceOnRelease(void* a1, int a2);  // 1405d5420
 extern "C" void Actor_RemoveCastScroll(TESObjectREFR* self, long long a2, int a3);  // 1406d5950
 extern "C" void** sub_1406d9270(char* a);
@@ -598,7 +598,7 @@ void ActorMagicCaster::SpellCast(bool abSuccess /* name src: FO4_PDB */, uint32_
 
     {
         EventData ev(handleRef.p, spellFormId);
-        BSTEventSource_Event_SendEvent_c2d10(g_ActorMagicCaster_SpellCast_data, &ev);
+        BSTEventSource_Notify_c2d10(g_ActorMagicCaster_SpellCast_data, &ev);
     }
 }
 

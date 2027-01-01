@@ -9,7 +9,7 @@ extern "C" {
 void BSTArrayHeapAllocator_ctor(void* arr);
 void BSTArrayBase_ctor(void* holder);
 void BSTArrayBase_SetAllocSize(void* holder, void* functor, unsigned a, unsigned b, int c);
-void sub_1407ad3d0(void* obj);
+void SpellAttack_RegisterSink(void* obj);
 int  atexit(void (*)());
 void dtor_1417acc30();
 extern char DAT_1420bc6c0[];
@@ -33,7 +33,7 @@ extern "C" void sub_1400c2f80() {
         try { BSTArrayBase_SetAllocSize(g_Journal_StatsTab_LoadGame_BSTArrayBase_2, &f, g_Setting_iFavoriteItemQueueSize_Interface_Init_c2f80_int, DAT_1420bc688, 8); } catch (...) { throw; }
         f.vptr = vtbl_1417e1408;
         g_FavoriteItemHandler_MagicItem_SpellAttack_Event = vtbl_141988100;
-        sub_1407ad3d0(&g_FavoriteItemHandler_MagicItem_SpellAttack_Event);
+        SpellAttack_RegisterSink(&g_FavoriteItemHandler_MagicItem_SpellAttack_Event);
     }
     atexit(dtor_1417acc30);
 }

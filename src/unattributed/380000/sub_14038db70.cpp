@@ -66,7 +66,7 @@ struct IAllocatorFunctor {
 }
 
 extern "C" Table* ScriptEventSourceHolder_ctor(Table* self);  // 1401acfc0
-extern "C" void BSTEventSource_SendEvent_8ef00(void* self, void* item);  // 14038ef00
+extern "C" void BSTEventSource_Notify_8ef00(void* self, void* item);  // 14038ef00
 extern "C" long long MagicCaster_ProcessQuickRelease(long long* self, long long* spell, long long* sourceRef, void* param_4, unsigned char param_5);  // 1405cab50
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
@@ -178,7 +178,7 @@ extern "C" void sub_14038db70(RefObj* ownerRef /* src: GUESS (low) */, int phase
 
             {
                 QueueEntry entry(refB, refA, val, id);  // src: GUESS (medium)
-                BSTEventSource_SendEvent_8ef00(g_MagicCaster_HandleCastEvent_data, &entry);
+                BSTEventSource_Notify_8ef00(g_MagicCaster_HandleCastEvent_data, &entry);
             }
         }
 

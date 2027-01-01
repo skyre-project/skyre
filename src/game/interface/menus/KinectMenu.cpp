@@ -67,7 +67,7 @@ extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140eb11e0
 extern "C" void operator_delete_sized(void* p, unsigned int n);  // 1415a743c
 extern "C" void KinectMenu_ProcessVoiceRecognitionEvent(IMenu* self, void* a2);  // 1405b8770
-extern "C" void BSTEventSource_UnregisterSink(char* self, void* a2);  // 1403cd9e0
+extern "C" void BSTEventSource_MenuOpenCloseEvent_UnregisterSink(char* self, void* a2);  // 1403cd9e0
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
 extern "C" void IMenu_dtor_6ed80(void** self);  // 14116ed80
 extern "C" void crt_global_delete(__int64 aw1);  // 141177a80
@@ -109,7 +109,7 @@ struct KinectMenu_1405b8a40 : BaseIMenu, BaseSink {
     __forceinline ~KinectMenu_1405b8a40() {
         BaseIMenu::vptr = vtbl_1418f4df0;
         BaseSink::vptr = vtbl_1418f4e40;
-        BSTEventSource_UnregisterSink(UI_pInstance + 8, static_cast<BaseSink*>(this));
+        BSTEventSource_MenuOpenCloseEvent_UnregisterSink(UI_pInstance + 8, static_cast<BaseSink*>(this));
     }
 };
 }

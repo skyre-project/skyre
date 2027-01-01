@@ -1553,8 +1553,8 @@ struct ObjPtr_1414b4840 {
 };
 
 }
-extern "C" long long sub_1414cb0a0(void* p /* src: GUESS (low) */, void* a2 /* src: GUESS (low) */);
-extern "C" long long sub_1414cda10(char* target /* src: GUESS (low) */, void* arg /* src: GUESS (medium) */);
+extern "C" long long BSTEventSource_RegisterSink_cb0a0(void* p /* src: GUESS (low) */, void* a2 /* src: GUESS (low) */);  // 1414cb0a0
+extern "C" long long BSTEventSource_UnregisterSink_cda10(char* target /* src: GUESS (low) */, void* arg /* src: GUESS (medium) */);  // 1414cda10
 namespace {
 __forceinline unsigned* TlsTagWord() {
     return &tls_memContext;
@@ -1566,7 +1566,7 @@ struct TagScope_1414b4ca0 {
     ~TagScope_1414b4ca0() { *slot = old; }
 };
 }
-extern "C" int64_t sub_1414cdb90(void* self, void* a2) throw(...);
+extern "C" int64_t BSTEventSource_UnregisterSink_cdb90(void* self, void* a2) throw(...);  // 1414cdb90
 namespace {
 struct TlsRestore {
     int* p;
@@ -3442,7 +3442,7 @@ void BSScript__Internal__VirtualMachine::ReceiveLatentReturn(int stackId /* src:
 long long BSScript__Internal__VirtualMachine::sub_1414b4c30(void* logMessage /* src: GUESS (low) */) {
     SKD_FN(1414b4c30);
     AutoMemContext t(MC_VM_SYSTEM);
-    return sub_1414cb0a0(&this->errorLogger->sinks, logMessage);
+    return BSTEventSource_RegisterSink_cb0a0(&this->errorLogger->sinks, logMessage);
 }
 
 // sub_1414b4ca0  name: VirtualMachine::CallWithTlsTag  // src: GUESS (confidence: low) (saves and sets TLS word +0x768 to 0x14, forwards call to sub_1414cda10 on self+0x80 member, restores)
@@ -3450,7 +3450,7 @@ long long BSScript__Internal__VirtualMachine::sub_1414b4c30(void* logMessage /* 
 long long BSScript__Internal__VirtualMachine::CallWithTlsTag(void* arg /* src: GUESS (medium) */) {
     SKD_FN(1414b4ca0);
     TagScope_1414b4ca0 g(TlsTagWord(), 0x14);
-    return sub_1414cda10((char*)&this->errorLogger->sinks, arg);
+    return BSTEventSource_UnregisterSink_cda10((char*)&this->errorLogger->sinks, arg);
 }
 
 // sub_1414b4d70  name: VirtualMachine_CallWithAllocTag  // src: GUESS (confidence: low) (sets TLS alloc tag 0x14 around one call on self+0x28, restores on exit)
@@ -3458,7 +3458,7 @@ long long BSScript__Internal__VirtualMachine::CallWithTlsTag(void* arg /* src: G
 int64_t BSScript__Internal__VirtualMachine::sub_1414b4d70(void* arg /* src: GUESS (low) */) {
     SKD_FN(1414b4d70);
     AutoMemContext scope(MC_VM_SYSTEM);  // src: GUESS (medium) (RAII guard for the tag)
-    return sub_1414cdb90(&this->sinks, arg);
+    return BSTEventSource_UnregisterSink_cdb90(&this->sinks, arg);
 }
 
 // sub_1414b4e00  name: BSScript::Internal::VirtualMachine::TypeCanBeBound  // src: FO4_PDB (order: between 1414b4dd0 and 1414b5fc0; position, same number of functions between, no other candidate close, 2 direct neighbours paired; FO4 size 376, here 417)

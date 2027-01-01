@@ -101,7 +101,7 @@ struct IMenu;
 extern "C" void sub_140665f80();
 extern "C" long long PlayerCharacter_InterruptSleep(PlayerCharacter* self);  // 140741580
 extern "C" HUDData* UIMessageQueue_CreateAndQueueMessage_354b0(void);  // 1409354b0
-extern "C" void BSTEventSource_Event_SendEvent_75900(void* src, void* evt);  // 140975900
+extern "C" void BSTEventSource_HoursPassed_Event_Notify(void* src, void* evt);  // 140975900
 extern "C" char* HoursPassed_QEventSource();  // 140975b40
 extern "C" long long ShowFaderMenu(char a1, char a2, float a3, char a4, float a5);  // 14098dd00
 extern "C" void UIUtils_PlayMenuSound_920a0(const void* arg);  // 1409920a0
@@ -299,7 +299,7 @@ __int64 SleepWaitMenu::ProcessMessage(UIMessage* msg) {
                     g_pUIMessageQueue->AddMessage(&g_pInterfaceStrings->sleepWaitMenu, 3, nullptr);
                     char evt = ((char*)this)[0x50];
                     Source* src = (Source*)HoursPassed_QEventSource();
-                    BSTEventSource_Event_SendEvent_75900(src, &evt);
+                    BSTEventSource_HoursPassed_Event_Notify(src, &evt);
                 } else if ((int)res.dval > (int)hours) {
                     *(unsigned int*)&this->timer = 0;
                     GFxValue_140974e00 modArg(kDouble_Neg1);
@@ -314,7 +314,7 @@ __int64 SleepWaitMenu::ProcessMessage(UIMessage* msg) {
                     this->UpdateCurrentTime();
                     char evt = ((char*)this)[0x50];
                     Source* src = (Source*)HoursPassed_QEventSource();
-                    BSTEventSource_Event_SendEvent_75900(src, &evt);
+                    BSTEventSource_HoursPassed_Event_Notify(src, &evt);
                 }
             }
         }

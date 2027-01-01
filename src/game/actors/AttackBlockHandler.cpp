@@ -40,7 +40,7 @@ extern "C" float DAT_1420ab9a8;
 extern "C" char Actor_GetIsDualCasting(Actor* self);  // 1406d6b30
 extern "C" void Actor_ProcessVATSAttack(Actor* self, MagicCaster* obj, int a, int b, bool c);  // 1407756b0
 extern "C" void* SpellAttack_QEventSource(void);  // 1407b4740
-extern "C" void BSTEventSource_SendEvent_b4500(void* self, long long* p);  // 1407b4500
+extern "C" void BSTEventSource_SpellAttack_Event_Notify(void* self, long long* p);  // 1407b4500
 extern "C" void AttackBlockHandler_CastSpell(AttackBlockHandler* self, MagicCaster* obj, int flag);  // 1407b1fb0
 extern "C" void MagicCaster_StartCast(MagicCaster* s);  // 1405cdc00
 extern "C" void PlayerCharacter_AddPlayerAction(PlayerCharacter* self, int idx, TESObjectREFR* obj);  // 140756d20
@@ -201,7 +201,7 @@ void AttackBlockHandler::HandleMagicEvent(ButtonEvent* buttonEvent /* src: GUESS
                 {
                     MagicItem* arg = casterCopy->currentSpell;  // src: GUESS (low)
                     Opaque_1407b1260_context* node = (Opaque_1407b1260_context*)SpellAttack_QEventSource();  // src: GUESS (low)
-                    BSTEventSource_SendEvent_b4500(node, (long long*)&arg);
+                    BSTEventSource_SpellAttack_Event_Notify(node, (long long*)&arg);
                 }
                 goto LABEL_20;
             case 6:

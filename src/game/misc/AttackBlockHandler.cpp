@@ -131,7 +131,7 @@ extern "C" void sub_140751460(void*, float);
 struct Opaque_1407b1260_context;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(void* handle, void* out);  // 1402676c0
 extern "C" void* SpellAttack_QEventSource();  // 1407b4740
-extern "C" long long BSTEventSource_SendEvent_b4500(void* self, void* p);  // 1407b4500
+extern "C" long long BSTEventSource_SpellAttack_Event_Notify(void* self, void* p);  // 1407b4500
 extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
 extern "C" char** ButtonEvent_Init(char* self, int deviceType, int buttonCode, float a4, float a5);  // 140cfb060
 extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
@@ -594,7 +594,7 @@ long long AttackBlockHandler::CastSpell(MagicCaster* caster /* src: GUESS (high)
     g_pPlayer->AddPlayerAction(stateIdx, 0);
     SpellItem* ptrCopy = castObj;  // src: GUESS (low)
     Opaque_1407b1260_context* manager = (Opaque_1407b1260_context*)SpellAttack_QEventSource();  // src: GUESS (low)
-    long long ret = BSTEventSource_SendEvent_b4500(manager, &ptrCopy);  // src: GUESS (low)
+    long long ret = BSTEventSource_SpellAttack_Event_Notify(manager, &ptrCopy);  // src: GUESS (low)
     // drop the reference taken on refObj; destroy it when the count reaches zero
     if (refObj) {
         ret = (unsigned)_InterlockedExchangeAdd(&refObj->_refCount, -1) - 1;

@@ -43,7 +43,7 @@ static_assert(sizeof(Struct_140769000_entryData) == 0x18, "Struct_140769000_entr
 extern "C" unsigned int ExtraDataList_GetCount_648f0(void* self);  // 1401648f0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(void* handle, void* out);  // 14017ebe0
 extern "C" bool TESObjectREFR_ActivateRef(TESObjectREFR* self, TESObjectREFR* activator, void* unk10, long long object, int count, bool defaultProcessingOnly);  // 1402f11b0
-extern "C" void BSTEventSource_SendEvent_8ef00(void* self, void* ev);  // 14038ef00
+extern "C" void BSTEventSource_Notify_8ef00(void* self, void* ev);  // 14038ef00
 extern "C" long long MagicCaster_ProcessQuickRelease(MagicCaster* self, void* spell, void* sourceRef, void* param_4, unsigned char param_5);  // 1405cab50
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 
@@ -114,7 +114,7 @@ extern "C" void sub_140769000(ActivateChoiceMenuCallbackFunctor* self /* src: GU
                 Struct_140769000_manager* manager = (Struct_140769000_manager*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (medium)
                 {
                     EventData eventData(targetPtr, playerPtr, entryTag, entryKey);  // src: GUESS (medium)
-                    BSTEventSource_SendEvent_8ef00(&manager->unk9A0, &eventData);
+                    BSTEventSource_Notify_8ef00(&manager->unk9A0, &eventData);
                 }
             }
             Struct_140769000_entry2* entry2 = (Struct_140769000_entry2*)*(char**)((char*)g_ActivateChoiceMenuCallbackFunctor_Run_data + slotOffset);  // src: GUESS (medium)

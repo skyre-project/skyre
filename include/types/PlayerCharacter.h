@@ -911,12 +911,8 @@ struct PlayerCharacter : public Character {
     SKD_METHOD void RemovePerk_1407619f0(BGSPerk* perk /* src: GUESS (high) */); // sub_1407619f0
     SKD_METHOD void SaveTimedRecords(BGSSaveGameBuffer* outBuf /* src: GUESS (medium) */, void* arg3 /* src: GUESS (low) */, void* arg4 /* src: GUESS (low) */); // sub_1407620c0
     SKD_METHOD long long DispatchIndexedValueEvent(int index /* src: GUESS (low) */, int value /* src: GUESS (low) */); // sub_140762370
-    static SKD_METHOD long long NotifyOfJailing();    // sub_1407623d0
-    static SKD_METHOD void NotifyOfJailEscape();       // sub_140762400
-    SKD_METHOD long long SendEvent(int formKey /* src: GUESS (low) */, int eventArg /* src: GUESS (low) */); // sub_140762430
     SKD_METHOD void SetPlayerRefPosition();             // sub_140762ac0
     SKD_METHOD long long SetFlyingMountPatrolLocation(char flag /* src: GUESS (low) */); // sub_140762b20
-    static SKD_METHOD void* GetEventSource();   // sub_14076f420
     __declspec(noinline) void AutoAmmo() throw(...);                         // sub_140776d10
     SKD_METHOD void ReleaseIronsightsDOFInstance();     // sub_140778b30
     SKD_METHOD void ReleaseCachedRef();                 // sub_140778b70

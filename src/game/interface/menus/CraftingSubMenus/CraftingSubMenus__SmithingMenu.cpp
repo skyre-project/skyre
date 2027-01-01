@@ -270,7 +270,7 @@ extern "C" void UIUtils_PlayMenuSound_920a0(Struct_1401bb0c0* arg);  // 1409920a
 extern "C" void InventoryChanges_SetHealthOnItem(void* self, void* key, ExtraDataList* existing, float a4);  // 14023ee00
 extern "C" unsigned int sub_14025e640(void* a1, unsigned int a2);
 extern "C" unsigned int* AIProcess_GetOccupiedFurniture(void* self, unsigned int* out);  // 140725300
-extern "C" char* ItemCrafted_GetEventSource();  // 140924920
+extern "C" char* ItemCrafted_QEventSource();  // 140924920
 extern "C" PlayerCharacter* DAT_143230778;
 extern "C" unsigned int DAT_1420b3a84;
 extern "C" const float DAT_141b5be28;
@@ -809,7 +809,7 @@ void CraftingSubMenus__SmithingMenu::FinishCraftItem() {
     itemEvent.form = itemPtr->form;
     itemEvent.unk8 = 0;
     itemEvent.unkA = 0;
-    BSTEventSource* eventSource = (BSTEventSource*)ItemCrafted_GetEventSource();  // src: GUESS (medium)
+    BSTEventSource* eventSource = (BSTEventSource*)ItemCrafted_QEventSource();  // src: GUESS (medium)
     BSTEventSource_ItemCrafted_Event_Notify(eventSource, &itemEvent);
 
     CraftingSubMenus_SmithingMenu_RefreshItemList(self);

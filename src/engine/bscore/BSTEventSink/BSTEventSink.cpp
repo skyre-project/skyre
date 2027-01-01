@@ -345,7 +345,7 @@ extern "C" char DAT_1418dbc10[];
 extern "C" char DAT_1418e4b78[];
 extern "C" void ClearSlotArray(char* self, bool resetSlots);  // 14053c880
 extern "C" void sub_14053cea0(char* self) noexcept;
-extern "C" void BSTEventSource_TESQuestStageItemDoneEvent_RemoveEventSink(char* self, __int64 key);  // 14053dfa0
+extern "C" void BSTEventSource_UnregisterSink_3dfa0(char* self, __int64 key);  // 14053dfa0
 extern "C" char vtbl_1418e8928[];
 extern "C" char vtbl_1418e8940[];
 extern "C" BGSStoryTeller* DAT_1421a36e8;
@@ -407,7 +407,7 @@ struct QuestStageSink : BaseSink {
         this->vftable = vtbl_1418e8940;
         ClearSlotArray((char*)&this->unkA8, false);
         char* mgr = (char*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (medium) script event source holder manager
-        BSTEventSource_TESQuestStageItemDoneEvent_RemoveEventSink(mgr + 0xAA8, (__int64)this);
+        BSTEventSource_UnregisterSink_3dfa0(mgr + 0xAA8, (__int64)this);
     }
 };
 }
@@ -425,7 +425,7 @@ extern "C" long long DAT_143210eb0;
 extern "C" void InstalledContent_Reset(void* self);  // 140609580
 extern "C" void FileStreamRequests_Shutdown();  // 1405fe530
 extern "C" void sub_14060b680(void* p);
-extern "C" void BSTEventSource_RemoveSink_0b2e0(void* a, void* b);  // 14060b2e0
+extern "C" void BSTEventSource_UnregisterSink_0b2e0(void* a, void* b);  // 14060b2e0
 extern "C" char DAT_14190ac40[];
 extern "C" char DAT_14190ac28[];
 extern "C" char DAT_14190c8e0[];
@@ -539,9 +539,9 @@ extern "C" UIBlurManager* DAT_143230018;
 extern "C" char DAT_141988088[];
 extern "C" char DAT_1419880d0[];
 extern "C" char DAT_141988130[];
-extern "C" void ShoutAttack_NotifyEventSource(void* self);  // 14073e4b0
+extern "C" void ShoutAttack_UnregisterSink(void* self);  // 14073e4b0
 extern "C" char DAT_141988100[];
-extern "C" long long sub_1407ad400(long long a1 /* src: GUESS (low) */);
+extern "C" long long SpellAttack_UnregisterSink(long long a1 /* src: GUESS (low) */);  // 1407ad400
 namespace {
 struct HandlerGuard {
     char* s;  // src: GUESS (low)
@@ -552,12 +552,12 @@ struct HandlerGuard {
 };
 }
 extern "C" char DAT_1419880b8[];
-extern "C" void sub_14073e450(BSTEventSink* self);
+extern "C" void WeaponAttack_UnregisterSink(BSTEventSink* self);  // 14073e450
 extern "C" char DAT_14198be40[];
 extern "C" char DAT_14198be28[];
 extern "C" BSPathEventManager* DAT_1432309f0;  // class: BSPathEventManager (te: heap scan)
 extern "C" void* DAT_143259048;
-extern "C" void sub_1409c3070(void* p, void* q);
+extern "C" void BSTEventSource_BSPathEvent_UnregisterSink(void* p, void* q);  // 1409c3070
 extern "C" void sub_1409c2720(void* p, void* fn, bool b);
 extern "C" void EmptyFunction_c2bf0();  // 1409c2bf0
 extern "C" char DAT_14198c9e0[];
@@ -1058,7 +1058,7 @@ void** BSTEventSink::Destruct_TESLoadGameEvent() {
         }
         // Singleton lookup; the subobject at +0x688 is unregistered from it.
         Struct_140607df0_holder* holder = (Struct_140607df0_holder*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (medium)
-        BSTEventSource_RemoveSink_0b2e0(&holder->unk688, this);
+        BSTEventSource_UnregisterSink_0b2e0(&holder->unk688, this);
         if (((Struct_140607df0_this*)this)->registeredPluginEntries) {
             BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)(&((Struct_140607df0_this*)this)->registeredPluginEntries));
             ((Struct_140607df0_this*)this)->unk50 = 0;
@@ -2009,7 +2009,7 @@ void** BSTEventSink::Destruct_1409a4990() {
     SKD_FN(1409a4990);
     try {
         (*(void**)this) = FavoriteShoutHandler_vftable;
-        ShoutAttack_NotifyEventSource(this);
+        ShoutAttack_UnregisterSink(this);
         if (((Struct_1409a4870_this*)this)->entries) {
             // holder at +8 is BSTArrayBase-style; release its buffer first
             BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)(&((Struct_1409a4870_this*)this)->entries));
@@ -2030,7 +2030,7 @@ void* BSTEventSink::Destruct_1409a4a00() {
     SKD_FN(1409a4a00);
     HandlerGuard g = {((char*)this)};  // src: GUESS (low) scope guard; resets vptr on exit
     *(void**)this = FavoriteSpellHandler_vftable;
-    sub_1407ad400((long long)this);
+    SpellAttack_UnregisterSink((long long)this);
     if (((Struct_1409a4870_this*)this)->entries) {
         BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)(&((Struct_1409a4870_this*)this)->entries));  // BSTArrayBase::FreeBuffer
         ((Struct_1409a4870_this*)this)->entryCount = 0;
@@ -2044,7 +2044,7 @@ void* BSTEventSink::Destruct_1409a4a00() {
 void** BSTEventSink::Destruct_1409a4a70() {
     SKD_FN(1409a4a70);
     (*(void**)this) = FavoriteWeaponHandler_vftable;  // vptr at offset 0 set to the handler's table first
-    sub_14073e450(this);
+    WeaponAttack_UnregisterSink(this);
     if (((Struct_1409a4a70_this*)this)->entries) {
         BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)(&((Struct_1409a4a70_this*)this)->entries));
         ((Struct_1409a4a70_this*)this)->entryCount = 0;
@@ -2062,7 +2062,7 @@ void** BSTEventSink::Construct_1409c1cd0() {
     try {
         *((void**)this) = SkyrimScript_PathingCallbackMgr_vftable;
         if (BSPathEventManager_pInstance)
-            sub_1409c3070(&BSPathEventManager_pInstance->eventSource, this);
+            BSTEventSource_BSPathEvent_UnregisterSink(&BSPathEventManager_pInstance->eventSource, this);
         sub_1409c2720((char*)this + 0x20, (void*)EmptyFunction_c2bf0, true);
     } catch (...) {
         throw;

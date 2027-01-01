@@ -479,8 +479,8 @@ extern "C" void HUDNotifications_ShowNotification(int, void*, TESQuest*, void*);
 extern "C" char* BGSInstancedQuestObjective_ctor(char* a, char* b, char* c);  // 140391b90
 extern "C" unsigned char BGSInstancedQuestObjective_equals(char* a, char* b);  // 140391bb0
 extern "C" PlayerCharacter* DAT_143230778;
-extern "C" void* QuestStatus_GetEventSource(void);  // 1403dfec0
-extern "C" short BSTEventSource_Event_SendEvent_dfa20(void*, void*);  // 1403dfa20
+extern "C" void* QuestStatus_QEventSource(void);  // 1403dfec0
+extern "C" short BSTEventSource_QuestStatus_Event_Notify(void*, void*);  // 1403dfa20
 namespace {
 struct Arg14 {
     void* p;  // src: GUESS (low) -- event source target (the quest)
@@ -678,7 +678,7 @@ extern "C" long long DAT_1431e0190;
 extern "C" unsigned int BGSBaseAlias_QForceToAlias(BGSBaseAlias* self);  // 1403dffb0
 extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" void ScriptEventSourceHolder_ctor(void* tbl);  // 1401acfc0
-extern "C" void BSTEventSource_TESQuestStartStopEvent_Notify(void* self, void* arg);  // 1403dfc60
+extern "C" void BSTEventSource_Notify_dfc60(void* self, void* arg);  // 1403dfc60
 extern "C" void BGSQuestInstanceText_dtor(void* p);  // 140398e80
 extern "C" void operator_delete_sized(void* p, unsigned size);  // 1415a743c
 extern "C" int crt_atexit(void (*fn)());  // 1415a7930
@@ -1415,7 +1415,7 @@ short TESQuest::SetCompleted(char set /* src: GUESS (medium) */) {
             Arg14 args;  // src: GUESS (low)
             args.p = this;
             args.v = 0;
-            result = BSTEventSource_Event_SendEvent_dfa20(QuestStatus_GetEventSource(), &args);  // src: GUESS (low)
+            result = BSTEventSource_QuestStatus_Event_Notify(QuestStatus_QEventSource(), &args);  // src: GUESS (low)
             if ((char)this->data.questType != 6) {
                 Opaque_1403d0630_sourceData* sourceData = (Opaque_1403d0630_sourceData*)static_cast<TESFullName&>(*this).GetFullName();  // src: GUESS (low)
                 HUDNotifications_ShowNotification(0xf, sourceData, this, 0);
@@ -1429,7 +1429,7 @@ short TESQuest::SetCompleted(char set /* src: GUESS (medium) */) {
         Arg14 args;  // src: GUESS (low)
         args.p = this;
         args.v = 2;
-        return BSTEventSource_Event_SendEvent_dfa20(QuestStatus_GetEventSource(), &args);  // src: GUESS (low)
+        return BSTEventSource_QuestStatus_Event_Notify(QuestStatus_QEventSource(), &args);  // src: GUESS (low)
     }
     return result;
 }
@@ -2213,7 +2213,7 @@ short TESQuest::Disable() {
     Evt evt;  // src: GUESS (medium) (notification payload)
     evt.v = formId;
     evt.s = 0;
-    BSTEventSource_TESQuestStartStopEvent_Notify(g_TESQuest_Disable_data, &evt);
+    BSTEventSource_Notify_dfc60(g_TESQuest_Disable_data, &evt);
     unsigned short flags = this->data.flags;
     if (!(flags & 0x2000)) {
         unsigned idx = 0;  // src: GUESS (medium) (loop index over instance records)

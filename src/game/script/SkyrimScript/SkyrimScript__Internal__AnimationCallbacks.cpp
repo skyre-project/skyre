@@ -46,7 +46,7 @@ static_assert(sizeof(Struct_1409ae710_cached) == 0x30, "Struct_1409ae710_cached 
 struct Opaque_1409aee80_listSrc;
 extern "C" char DAT_14198a548[];
 extern "C" char DAT_1420bc9d8[];
-extern "C" unsigned long long BSTEventSource_BSAnimationGraphEvent_AddEventSink(long long* self, long long sink);  // 1402fe580
+extern "C" unsigned long long BSTEventSource_BSAnimationGraphEvent_RegisterSink(long long* self, long long sink);  // 1402fe580
 extern "C" char DAT_143258ee8[];
 extern "C" void SkyrimScript_AnimCallbackMgr_ProcessAnimationEvent(void* a, void* b, BSAnimationGraphEvent* c);  // 1409afce0
 #include <stdint.h>
@@ -67,7 +67,7 @@ extern "C" bool sub_1409ae1c0(char* a, char* b, char* c);
 extern "C" BSTEventSource* SkyrimScript_GetEventSource(unsigned key) throw(...);  // 1409b1790
 struct Registry;
 extern "C" char DAT_1418277a8[];
-extern "C" void BSTEventSource_UnregisterSink_c2dd0(Registry* self, void* x) throw(...);  // 1406c2dd0
+extern "C" void BSTEventSource_BSAnimationGraphEvent_UnregisterSink(Registry* self, void* x) throw(...);  // 1406c2dd0
 extern "C" void sub_1409b0ea0(void* p) throw(...);
 extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 struct MemoryManager;
@@ -167,7 +167,7 @@ long long SkyrimScript__Internal__AnimationCallbacks::AnimationCallbacks(long lo
         this->eventCallbacks.sentinel = g_SkyrimScript_Internal_AnimationCallbacks_ctor_data;
         this->eventCallbacks.entries = nullptr;
         // registry is handed the new object so it can register these callbacks
-        BSTEventSource_BSAnimationGraphEvent_AddEventSink(registry, (long long)this);
+        BSTEventSource_BSAnimationGraphEvent_RegisterSink(registry, (long long)this);
     } catch (...) {
         throw;
     }
@@ -324,7 +324,7 @@ bool SkyrimScript__Internal__AnimationCallbacks::ReadCallbacks(long long ctx /* 
         if (hasRecords) {
             list = SkyrimScript_GetEventSource(this->targetFormID);
             if (list)
-                BSTEventSource_BSAnimationGraphEvent_AddEventSink((long long*)list, (long long)this);
+                BSTEventSource_BSAnimationGraphEvent_RegisterSink((long long*)list, (long long)this);
             else
                 *outFailed = 1;
         }
@@ -353,7 +353,7 @@ struct AnimCallbacksSink1409b10d0 {
     explicit AnimCallbacksSink1409b10d0(SkyrimScript__Internal__AnimationCallbacks* p) : obj(p), handle(SkyrimScript_GetEventSource(p->targetFormID)) {}
     ~AnimCallbacksSink1409b10d0() {
         if (handle)
-            BSTEventSource_UnregisterSink_c2dd0((Registry*)handle, obj);
+            BSTEventSource_BSAnimationGraphEvent_UnregisterSink((Registry*)handle, obj);
     }
 };
 // the class's destructor body as a local object: the vtable is reset on entry, the members are released on scope end
@@ -391,7 +391,7 @@ void** SkyrimScript__Internal__AnimationCallbacks::Destruct_1409ae640() {
         *(void**)this = SkyrimScript_Internal_AnimationCallbacks_vftable;
         Registry* registry = (Registry*)((BSTEventSource * (*)(unsigned int id)) SkyrimScript_GetEventSource)(this->targetFormID);  // src: GUESS (medium) (GetReferenceByFormID)
         if (registry)
-            ((void (*)(void* self, void* x))BSTEventSource_UnregisterSink_c2dd0)(registry, this);  // ActorAnimationRegistry::RemoveActor
+            ((void (*)(void* self, void* x))BSTEventSource_BSAnimationGraphEvent_UnregisterSink)(registry, this);  // ActorAnimationRegistry::RemoveActor
         sub_1409b0ea0(SCATTER_BODY(&this->eventCallbacks));  // ScriptEntryList::Free
         *(void**)this = BSTEventSink_BSAnimationGraphEvent_vftable;
         return (void**)BSTEventSink_BSAnimationGraphEvent_vftable;

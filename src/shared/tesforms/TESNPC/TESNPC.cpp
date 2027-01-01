@@ -1010,7 +1010,7 @@ extern "C" void* DAT_14209c8d0;
 extern "C" void* DAT_14209c8e0;
 extern "C" char* PTR_DAT_14209c8d0;
 extern "C" void BSSimpleList_Clear_cd740(void* obj, Opaque_1403cd740_callback*, long long);
-extern "C" void BSTEventSource_UnregisterSink(void* a, void* b);  // 1403cd9e0
+extern "C" void BSTEventSource_MenuOpenCloseEvent_UnregisterSink(void* a, void* b);  // 1403cd9e0
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" void BaseFormComponent_dtor_daab0(void** a);  // 1401daab0
 extern "C" void TESActorBase_dtor_cb6e0(TESNPC* self);  // 1403cb6e0
@@ -3092,7 +3092,7 @@ TESNPC* TESNPC::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */)
 LABEL_14:
     // Drop the event sink registration, then release the short name string.
     if (UI_pInstance)
-        ::BSTEventSource_UnregisterSink((char*)(*(void**)&UI_pInstance) + 8, &(*(void**)&static_cast<BSTEventSink&>(*this)));
+        ::BSTEventSource_MenuOpenCloseEvent_UnregisterSink((char*)(*(void**)&UI_pInstance) + 8, &(*(void**)&static_cast<BSTEventSink&>(*this)));
     BSFixedString_Release(&this->shortName);
     (*(void**)&static_cast<BSTEventSink&>(*this)) = BSTEventSink_MenuOpenCloseEvent_vftable;
     BaseFormComponent_dtor_daab0(&(*(void**)&static_cast<BGSOverridePackCollection&>(*this)));

@@ -121,7 +121,7 @@ extern "C" Table* ScriptEventSourceHolder_ctor(Table* self);  // 1401acfc0
 extern "C" bool TESObjectREFR_IsCrimeToActivate(char* self);  // 1402f4a50
 extern "C" void* GFxValue_ctor_75550(char* self);  // 140575550
 extern "C" unsigned GFxValue_Release(char* self);  // 140575960
-extern "C" void BSTEventSource_Event_SendEvent_08df0(void* self, void* arg);  // 140908df0
+extern "C" void BSTEventSource_Notify_08df0(void* self, void* arg);  // 140908df0
 extern "C" long long sub_140909090(long long* self, int a2, int a3, int a4, int a5, int a6, int a7, int a8);
 extern "C" float HalfToFloat(unsigned short h);  // 140909100
 extern "C" void GFxValue_ObjectInterface_ObjectAddRef(void* /*unused*/, char* tag, int* obj);  // 140cf6830
@@ -186,7 +186,7 @@ struct HandleData {
 extern "C" unsigned char sub_1401f5040(char* a);
 extern "C" void UIUtils_PlayMenuSound_920a0(void* arg);  // 1409920a0
 extern "C" long long BSFixedString_length(char* const* self);  // 140eb1380
-extern "C" unsigned long long BSTEventSource_BSAnimationGraphEvent_AddEventSink(long long* self, long long sink);  // 1402fe580
+extern "C" unsigned long long BSTEventSource_BSAnimationGraphEvent_RegisterSink(long long* self, long long sink);  // 1402fe580
 extern "C" void crt_global_delete(void* block, unsigned int size);  // 141177a80
 extern "C" GMemoryHeap* DAT_143275ae0;
 struct BSScaleformExternalTexture;
@@ -548,7 +548,7 @@ void* BookMenu::InitBook() {
         hd.ptr = (char*)bookReference;
         hd.v65 = savedUniqueId;
         hd.v64 = savedShortId;
-        BSTEventSource_Event_SendEvent_08df0(g_BookMenu_InitBook_data, &hd);
+        BSTEventSource_Notify_08df0(g_BookMenu_InitBook_data, &hd);
         if (hd.ptr) {
             NiRefObject* hdRefBase = (NiRefObject*)(hd.ptr + 0x20);  // src: GUESS (medium)
             if (((_InterlockedExchangeAdd((volatile long*)&hdRefBase->_refCount, -1) - 1) & 0x3FF) == 0) {
@@ -648,7 +648,7 @@ char BookMenu::SetupAnimEventSinks(long long* animGraphRef /* src: GUESS (medium
     if (!animGraph)
         return 0;
     long long ctxArg = ((long long)self - 0x30) ? (long long)self + 0x18 : 0;  // src: GUESS (low)
-    BSTEventSource_BSAnimationGraphEvent_AddEventSink((long long*)(animGraph + 0x68), ctxArg);
+    BSTEventSource_BSAnimationGraphEvent_RegisterSink((long long*)(animGraph + 0x68), ctxArg);
     return 1;
 }
 

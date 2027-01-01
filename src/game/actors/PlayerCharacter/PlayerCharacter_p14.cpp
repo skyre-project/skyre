@@ -62,7 +62,7 @@ static_assert(sizeof(Struct_1407568c0_ret) == 0x68, "Struct_1407568c0_ret layout
 // Opaque_140772a90_obj: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140772a90_obj;
 extern "C" long long PlayerCharacter_AttemptYield(char* self, int flag);  // 140755cb0
-extern "C" int BSTEventSource_Event_SendEvent_6dd70(void* eventSource /* src: GUESS (medium) */, void* ref /* src: GUESS (medium) */);  // 14076dd70
+extern "C" int BSTEventSource_Notify_6dd70(void* eventSource /* src: GUESS (medium) */, void* ref /* src: GUESS (medium) */);  // 14076dd70
 namespace {
 struct Tmp {
     void* p;
@@ -138,7 +138,7 @@ int PlayerCharacter::SetGrabbedObjectRef(void** refSlot /* src: GUESS (medium) *
         _InterlockedIncrement((volatile long*)((Struct_140772a90_obj*)obj)->refCount);
     tmp.p = obj;
     tmp.b = flag;
-    int ret = BSTEventSource_Event_SendEvent_6dd70(&this->questLog, &tmp);  // src: GUESS (medium)
+    int ret = BSTEventSource_Notify_6dd70(&this->questLog, &tmp);  // src: GUESS (medium)
     if (tmp.p) {
         NiRefObject* refBase = (NiRefObject*)((Struct_140772a90_p*)tmp.p)->handleRefObject;  // src: GUESS (medium)
         ret = _InterlockedExchangeAdd((volatile long*)((Struct_140772a90_p*)tmp.p)->refCount, -1) - 1;

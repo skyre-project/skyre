@@ -513,8 +513,8 @@ extern "C" char BGSLocation_IsRefDisabled(unsigned int formId);  // 14029ade0
 extern "C" bool BGSLocation_TryGetLocationPair(int id, int* out);  // 14029b0b0
 extern "C" bool TESObjectCELL_CheckShouldReset(unsigned int a, unsigned int b, unsigned char c);  // 1402c4080
 extern "C" TESForm* BGSDefaultObjectManager_GetDefaultObject(int index);  // 140154440
-extern "C" void* LocationCleared_GetEventSource();  // 14029d2a0
-extern "C" void BSTEventSource_Event_SendEvent_9d060(void* obj, char* p);  // 14029d060
+extern "C" void* LocationCleared_QEventSource();  // 14029d2a0
+extern "C" void BSTEventSource_LocationCleared_Event_Notify(void* obj, char* p);  // 14029d060
 extern "C" BSMusicManager* DAT_1431a57a0;
 extern "C" char desc_1420de438[];
 extern "C" void sub_14029cef0(void* arr, unsigned idx, unsigned count);
@@ -1425,8 +1425,8 @@ unsigned char BGSLocation::CheckLocationCleared(unsigned int checkKey /* src: GU
                 ((void (*)(void*, void*, void*))(*(const BSMusicManager_vtbl**)g_pBSMusicManager)->ProcessEvent)(g_pBSMusicManager, &musicType, 0);
                 (void)eventFlags;
             }
-            void* o = LocationCleared_GetEventSource();
-            BSTEventSource_Event_SendEvent_9d060(o, &wasCleared);
+            void* o = LocationCleared_QEventSource();
+            BSTEventSource_LocationCleared_Event_Notify(o, &wasCleared);
         }
         Struct_14029a9c0_vt* vt = (Struct_14029a9c0_vt*)*(void**)this;
         *(unsigned char*)&this->everCleared = 1;

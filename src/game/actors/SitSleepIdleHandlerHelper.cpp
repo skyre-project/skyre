@@ -208,7 +208,7 @@ extern "C" void BSRecursiveLock_Lock(unsigned* lock, unsigned spins);  // 1401b4
 extern "C" unsigned long long sub_140556050(void* flag, void* in);
 extern "C" void IAnimationGraphManagerHolder_SetRagdollPhysicsWorld(IAnimationGraphManagerHolder* self, void* arg);  // 1406b7e60
 extern "C" void AIProcess_SetupCharacterControllerForSitSleep(AIProcess* self, TESObjectREFR* obj, char* form, unsigned p4);  // 14072b3f0
-extern "C" void sub_1402fa990(void* self, void* a2);
+extern "C" void BSTEventSource_Notify_fa990(void* self, void* a2);  // 1402fa990
 namespace {
 // BSHandleRefObject-style ref: count at +0x28 (low 10 bits = refs), released through vtbl slot 1 of the
 // sub-object at +0x20.
@@ -497,7 +497,7 @@ L154:
             AddRefH(resolvedRef);
             s.b = actorResolved;
             if (actorResolved) AddRefH(actorResolved);
-            sub_1402fa990(q->unk58, &s);
+            BSTEventSource_Notify_fa990(q->unk58, &s);
             ReleaseH(s.b);
             ReleaseH(s.a);
             ReleaseH(actorResolved);

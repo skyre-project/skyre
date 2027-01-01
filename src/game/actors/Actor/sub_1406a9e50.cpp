@@ -375,8 +375,8 @@ void CombatGroup_NotifyMemberKilled(char* a1, char* victim, char* killer);
 long long ProcessLists_RemoveMoveToEntry(char* a1, unsigned* handle);
 void AIProcess_SetGreetingFlag(char* ai, char* b);
 unsigned* AIProcess_GetCommandingActor(char* ai, unsigned* out);
-char* ActorKill_GetEventSource();
-void BSTEventSource_Event_SendEvent_bf030(char* src, void* evt);
+char* ActorKill_QEventSource();
+void BSTEventSource_ActorKill_Event_Notify(char* src, void* evt);
 void PlayerCharacter_SetIsAMurderer(char* player);
 unsigned* AIProcess_GetOccupiedFurniture(char* ai, unsigned* out);
 bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);
@@ -391,7 +391,7 @@ void AIProcess_ClearAllHeadTrackTargets(char* ai);
 float TESObjectREFR_GetDistanceSqFromReference(char* self, char* other, bool a, bool b);
 char* AIProcess_QueueDeathDialogue(char* ai, char* self);
 char* ScriptEventSourceHolder_GetSingleton();
-void sub_1406bfdb0(char* src, void* evt);
+void BSTEventSource_Notify_bfdb0(char* src, void* evt);
 char* TESObjectREFR_Get3D2(char* ref);
 unsigned long long Actor_SetHavokWeapon_c7cb0(char* self, unsigned idx);
 unsigned* GetSharedRandomGenerator();
@@ -818,7 +818,7 @@ extern "C" void sub_1406a9e50(Actor* self, char* killer, float damage, bool send
     }
     if ((self->actorState1.lifeState & 0x1e00000) != 0x200000) {
         char* evt[2] = {killer, (char*)self};
-        BSTEventSource_Event_SendEvent_bf030(ActorKill_GetEventSource(), evt);
+        BSTEventSource_ActorKill_Event_Notify(ActorKill_QEventSource(), evt);
         char* player = (char*)g_pPlayer;
         if (killer == player && (self->boolBits & 4)) PlayerCharacter_SetIsAMurderer(player);
     }
@@ -919,7 +919,7 @@ extern "C" void sub_1406a9e50(Actor* self, char* killer, float damage, bool send
         if (killerRef) _InterlockedIncrement((volatile long*)&killerRef->refCount);
         evt.b = (char*)killerRef;
         evt.flag = 0;
-        sub_1406bfdb0((char*)&src->faceGenGeomHandle, &evt);
+        BSTEventSource_Notify_bfdb0((char*)&src->faceGenGeomHandle, &evt);
         releaseRef(evt.b);
         releaseRef(evt.a);
         releaseRef((char*)victimRef);

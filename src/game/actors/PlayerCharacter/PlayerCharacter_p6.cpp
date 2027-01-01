@@ -557,8 +557,8 @@ extern "C" bool ActorState_DoGetMoveModeBits(ActorState* a, void* b);  // 1406e1
 extern "C" void AIProcess_SetArrested(void* a, void* b);  // 1406fdd60
 extern "C" Actor* PlayerCharacter_GetActorDoingPlayerCommand(PlayerCharacter* self);  // 14075adf0
 extern "C" void PlayerCharacter_RemoveItemsInJail(PlayerCharacter* self, char a2);  // 14075f920
-extern "C" void BSTEventSource_Event_SendEvent_6c210(BSTEventSource* src, void* evt);  // 14076c210
-extern "C" char* Jailing_GetEventSource(void);  // 14076ed90
+extern "C" void BSTEventSource_Jailing_Event_Notify(BSTEventSource* src, void* evt);  // 14076c210
+extern "C" char* Jailing_QEventSource(void);  // 14076ed90
 extern "C" unsigned int DAT_1420a8e88;
 extern "C" int DAT_1420a8ea0;
 extern "C" unsigned int DAT_1420b3abc;
@@ -919,9 +919,9 @@ void PlayerCharacter::GoToPrison_140759e50(TESFaction* faction, char removeStole
     BGSStoryEventManager* storyEventManager = (BGSStoryEventManager*)BGSStoryEventManager_func();
     storyEventManager->AddEvent_Impl(BGSJailEvent_uiIndex, buffer);
 
-    Source* prisonStaticData = (Source*)Jailing_GetEventSource();
+    Source* prisonStaticData = (Source*)Jailing_QEventSource();
     int eventPayload;
-    BSTEventSource_Event_SendEvent_6c210((BSTEventSource*)prisonStaticData, &eventPayload);
+    BSTEventSource_Jailing_Event_Notify((BSTEventSource*)prisonStaticData, &eventPayload);
 
     if (factionJailMarker) {
         typedef unsigned* (*GetHandleFn)(char*);

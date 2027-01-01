@@ -168,7 +168,7 @@ extern "C" void BSTempEffectParticle_Spawn_ae870(TESObjectCELL* self, float a2, 
 extern "C" char* BSTempEffectParticle_Spawn_aeaf0(TESObjectCELL* cell, float life, void* model, Mat3* rot, float* pos, float scale, u32 flags, char* parent);  // 1404aeaf0
 extern "C" char BGSImpactManager_PlayImpactDataSounds(void* param_1, long long* param_2, void* param_3);  // 140642610
 extern "C" char* Main_WorldRootCamera();  // 14065c480
-extern "C" void BSTEventSource_Event_SendEvent_d1330(Source* src, void* evt);  // 1406d1330
+extern "C" void BSTEventSource_Notify_d1330(Source* src, void* evt);  // 1406d1330
 extern "C" void AIProcess_SetActorsDetectionEvent(Self* self, void*, const unsigned* pos, unsigned kind, Ref* ref);  // 1406f2560
 extern "C" void SpawnData_InheritAndScale(char* self, void* a, EffectSetting* b, unsigned char scale, float f);  // 1407ecf20
 extern "C" Hazard* Hazard_Spawn(Desc* d);  // 1407edab0
@@ -505,7 +505,7 @@ void Projectile::SpawnCollisionEffects(TESObjectREFR* hitRef /* src: GUESS (medi
             ev.v2 = formId2;
             ev.flags &= 0xF0;
 
-            BSTEventSource_Event_SendEvent_d1330((Source*)&mgr->unk5D8, &ev);
+            BSTEventSource_Notify_d1330((Source*)&mgr->unk5D8, &ev);
         }
     }
 

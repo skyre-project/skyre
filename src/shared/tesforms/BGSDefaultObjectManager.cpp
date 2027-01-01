@@ -67,7 +67,7 @@ extern "C" int DebugPrintf(char* Format, ...);  // 14031c530
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" void* BGSAudio_GetSoundDescriptor_59a10(unsigned a1);  // 140559a10
 extern "C" char* DefaultObjectsReadyEvent_QEventSource();  // 14031c080
-extern "C" void BSTEventSource_Event_SendEvent_1be40(char* a, char* b);  // 14031be40
+extern "C" void BSTEventSource_DefaultObjectsReadyEvent_Event_Notify(char* a, char* b);  // 14031be40
 extern "C" char DAT_141830808[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" int DAT_1431df5f8;
@@ -79,9 +79,6 @@ extern "C" char DAT_1431df5d0[];
 extern "C" char DAT_1431df5e0[];
 extern "C" long long DAT_1431df5e8;
 extern "C" unsigned char DAT_1431df5f0;
-extern "C" char* BSTArrayBase_ctor(char* obj /* src: GUESS (low) */);  // 140ce0970
-extern "C" char* BSTArrayHeapAllocator_ctor(char* obj /* src: GUESS (low) */);  // 140ce0cb0
-extern "C" void DestroyStaticEventSource_49bb0(void);  // 141749bb0
 
 // sub_1401c8530  name: BGSDefaultObjectManager::func  // src: COMMONLIB (CommonLibSSE-po3)
 // sub_1401c8530 -- thread-safe function-local-static getter for the retail global DAT_14219d180 (guard DAT_14219deb8):
@@ -247,7 +244,7 @@ void BGSDefaultObjectManager::InitItemImpl(Opaque_14031bad0_arg2* arg2 /* src: G
     TESForm_SetInitialized((char*)self, (char*)1);
     char* label = DefaultObjectsReadyEvent_QEventSource();  // src: GUESS (low) (string returned for final call)
     char scratch;  // src: GUESS (low) (out-buffer for sub_14031be40)
-    BSTEventSource_Event_SendEvent_1be40(label, &scratch);
+    BSTEventSource_DefaultObjectsReadyEvent_Event_Notify(label, &scratch);
   }
 }
 
@@ -260,28 +257,4 @@ BGSDefaultObjectManager* BGSDefaultObjectManager::DeletingDtor(unsigned int flag
     if (flags & 1)
         operator_delete_sized(this, 0xd38);
     return this;
-}
-
-// sub_14031c080  name: DefaultObjectsReadyEvent::QEventSource  // src: LE_MAP (matched by reading the code, confidence: high: static event source notified after InitItemImpl, UIBlurManager registers there; LE map)
-// sub_14031c080: function-local static init guard (TLS epoch check), constructs static sub-objects, returns &DAT_1431df5a0
-// static
-char* BGSDefaultObjectManager::GetStaticTable() {
-    SKD_FN(14031c080);
-    // Guard is initialised once per thread epoch; fast path returns when already constructed.
-    if (BGSDefaultObjectManager_GetStaticTable_guard <= _Init_thread_epoch)
-        return BGSDefaultObjectManager_GetStaticTable_static_data;
-    crt_Init_thread_header(&BGSDefaultObjectManager_GetStaticTable_guard);
-    if (BGSDefaultObjectManager_GetStaticTable_guard != -1)
-        return BGSDefaultObjectManager_GetStaticTable_static_data;
-    BSTArrayHeapAllocator_ctor(BGSDefaultObjectManager_GetStaticTable_static_data);
-    BSTArrayBase_ctor(BGSDefaultObjectManager_GetStaticTable_static_BSTArrayBase);
-    BSTArrayHeapAllocator_ctor(BGSDefaultObjectManager_GetStaticTable_static_BSTArrayHeapAllocator);
-    BSTArrayBase_ctor(BGSDefaultObjectManager_GetStaticTable_static_BSTArrayBase_2);
-    BSTArrayHeapAllocator_ctor(BGSDefaultObjectManager_GetStaticTable_static_BSTArrayHeapAllocator_2);
-    BSTArrayBase_ctor(BGSDefaultObjectManager_GetStaticTable_static_BSTArrayBase_3);
-    BGSDefaultObjectManager_GetStaticTable_static_qword = 0;
-    BGSDefaultObjectManager_GetStaticTable_static_flag = 0;
-    crt_atexit(DestroyStaticEventSource_49bb0);
-    crt_Init_thread_footer(&BGSDefaultObjectManager_GetStaticTable_guard);
-    return BGSDefaultObjectManager_GetStaticTable_static_data;
 }

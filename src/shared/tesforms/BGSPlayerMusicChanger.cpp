@@ -46,7 +46,7 @@ extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
 extern "C" unsigned long long TESObjectCELL_GetMusicType(char* self);  // 1402bf1e0
-extern "C" void BSTEventSource_SendEvent_44ca0(char* self, void* event);  // 140644ca0
+extern "C" void BSTEventSource_Notify_44ca0(char* self, void* event);  // 140644ca0
 namespace {
 struct RefGuard {
     char* p;
@@ -155,7 +155,7 @@ BSEventNotifyControl BGSPlayerMusicChanger::ProcessEvent(BGSActorCellEvent* hand
                         static_assert(sizeof(slf_v10_t1) <= 0x4, "splitlocal_fix: oldFlag overruns its retail slot");
                         oldPayload = (char*)&oldCell->musicType;
                         oldFlag = 1;
-                        BSTEventSource_SendEvent_44ca0((char*)&this->musicEventSource, &oldPayload);
+                        BSTEventSource_Notify_44ca0((char*)&this->musicEventSource, &oldPayload);
                     }
                     if (newCell) {
                         // splitlocal_fix: retail stack record rsp+0x38..0x44 {newPayload +0x0, newFlag +0x8} as ONE object (were separate locals)
@@ -168,7 +168,7 @@ BSEventNotifyControl BGSPlayerMusicChanger::ProcessEvent(BGSActorCellEvent* hand
                         static_assert(sizeof(slf_v12_t1) <= 0x4, "splitlocal_fix: newFlag overruns its retail slot");
                         newPayload = (char*)&newCell->musicType;
                         newFlag = 0;
-                        BSTEventSource_SendEvent_44ca0((char*)&this->musicEventSource, &newPayload);
+                        BSTEventSource_Notify_44ca0((char*)&this->musicEventSource, &newPayload);
                     }
                     *(char**)&this->lastCellMusic = (char*)newCell;
                 }
@@ -202,7 +202,7 @@ BSEventNotifyControl BGSPlayerMusicChanger::ProcessEvent(unsigned* handle /* src
                 EventArg arg;  // src: GUESS (medium) (event argument pair)
                 arg.ptr = (char*)&static_cast<BSIMusicType&>(*g);
                 arg.flag = 0;
-                BSTEventSource_SendEvent_44ca0(((char*)this) + 8, &arg);  // BSTEventSource::SendEvent
+                BSTEventSource_Notify_44ca0(((char*)this) + 8, &arg);  // BSTEventSource::SendEvent
             }
         }
     }

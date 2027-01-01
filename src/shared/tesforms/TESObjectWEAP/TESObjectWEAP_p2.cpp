@@ -468,7 +468,7 @@ void Projectile_LaunchData_dtor(void*);  // LaunchData dtor
 void VATS_SetFirstProjectile(void*, void*);
 void VATS_SetLastProjectile(void*, void*);
 void ScriptEventSourceHolder_ctor(void*);
-void BSTEventSource_SendEvent_8e820(void*, void*);
+void BSTEventSource_Notify_8e820(void*, void*);
 bool BGSAudio_SoundDistanceTest(void*, void*);
 void* BSAudioManager_GetSingleton_ca610();
 void BSAudioManager_GetSoundHandle(void*, void*, void*, int);
@@ -932,7 +932,7 @@ void TESObjectWEAP::Fire(TESObjectREFR* ref /* src: GUESS (high) */, TESAmmo* am
                 }
             }
             FireEvent ev = {weapId, ammoId, maxSpeed, (unsigned char)((b >> 1) & 1)};  // src: GUESS (medium)
-            BSTEventSource_SendEvent_8e820(g_TESObjectWEAP_Fire_data, &ev);
+            BSTEventSource_Notify_8e820(g_TESObjectWEAP_Fire_data, &ev);
         }
     }
     struct {

@@ -69,7 +69,7 @@ extern "C" char DAT_1432589d8[];
 extern "C" unsigned char sub_1401f5040(char* a);
 extern "C" void UIUtils_PlayMenuSound_920a0(void* arg);  // 1409920a0
 extern "C" long long BSFixedString_length(char* const* self);  // 140eb1380
-extern "C" unsigned long long BSTEventSource_BSAnimationGraphEvent_AddEventSink(long long* self, long long sink);  // 1402fe580
+extern "C" unsigned long long BSTEventSource_BSAnimationGraphEvent_RegisterSink(long long* self, long long sink);  // 1402fe580
 extern "C" char DAT_1418277a8[];
 extern "C" unsigned long QueueNiRefObjectForDeferredRelease(long long* p);  // 140eec430
 extern "C" void sub_140981b10(void* p);
@@ -193,7 +193,7 @@ bool StatsNode::SetupAnimEventSinks(void* animGraphRef__p /* src: GUESS (high) *
     Struct_1409809f0_animGraph* animGraph = (Struct_1409809f0_animGraph*)*animGraphRef;  // src: GUESS (medium) (BShkbAnimationGraph* loaded from the smart pointer)
     if (animGraph) {
         long long eventSink = this ? (long long)this + 0x18 : 0;  // src: GUESS (medium) (BSTEventSink subobject, see __vftable_BSTEventSink_)
-        BSTEventSource_BSAnimationGraphEvent_AddEventSink(&animGraph->unk68, eventSink);
+        BSTEventSource_BSAnimationGraphEvent_RegisterSink(&animGraph->unk68, eventSink);
         return 1;
     }
     return 0;

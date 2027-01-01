@@ -107,7 +107,7 @@ extern "C" void* DAT_143204b30;
 extern "C" char* DAT_14219e5c0;
 extern "C" char DAT_1420b83e8;
 extern "C" void BSTEventSource_MenuOpenCloseEvent_RegisterSink(void* self, void* a2);  // 1403ccde0
-extern "C" void BSTEventSource_RegisterSink(char* self, long long key);  // 1405eb480
+extern "C" void BSTEventSource_MenuModeChangeEvent_RegisterSink(char* self, long long key);  // 1405eb480
 extern "C" void BSTEventSource_RegisterSink_44f40(void* self, void* entry);  // 140644f40
 extern "C" void BSTEventSource_TESFurnitureEvent_RegisterSink(void* object, unsigned long long key);  // 1407b49d0
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
@@ -553,7 +553,7 @@ PlayerControls* PlayerControls::Ctor() {
 
     BSTEventSource_RegisterSink_44f40(g_Main_ctor_ptr, this);
     BSTEventSource_MenuOpenCloseEvent_RegisterSink(UI_pInstance + 8, &static_cast<BSTEventSinkT<MenuOpenCloseEvent>&>(*this));
-    BSTEventSource_RegisterSink(UI_pInstance + 0x60, (long long)&static_cast<BSTEventSinkT<MenuModeChangeEvent>&>(*this));
+    BSTEventSource_MenuModeChangeEvent_RegisterSink(UI_pInstance + 0x60, (long long)&static_cast<BSTEventSinkT<MenuModeChangeEvent>&>(*this));
     BSTEventSource_TESFurnitureEvent_RegisterSink((char*)ScriptEventSourceHolder::GetSingleton() + 0x528, (unsigned long long)&static_cast<BSTEventSinkT<TESFurnitureEvent>&>(*this));
     this->RegisterHandlers();
     this->InitLerpGraph(1);

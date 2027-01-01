@@ -96,8 +96,8 @@ __int64 CharacterProgression_GetLevelInfo(unsigned int** a1, unsigned int* a2, f
 void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);
 struct UIMessageQueue;
 void FloatingQuestMarker_Init(void* self);
-void sub_140771060(void* self, void* sink);
-void sub_14093c990(void* self, void* sink);
+void BSTEventSource_RegisterSink_71060(void* self, void* sink);
+void BSTEventSource_BSRemoteGamepadEvent_RegisterSink(void* self, void* sink);
 
 extern char vtbl_1417e16e8[];
 extern char vtbl_141976708[];
@@ -209,8 +209,8 @@ struct HandleGuard {
 extern "C" bool UI_GetMenuOpen_69530(char* self, void* p2);  // 141169530
 extern "C" void HUDData_GenerateHUDMessage(const char* s, char v);  // 140936340
 struct BSStr;
-extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);
-extern "C" int BSCRC32_GenerateCRC_e2240(void* out, const char* s, int mode);
+extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
+extern "C" int BSCRC32_GenerateCRC_e2240(void* out, const char* s, int mode);  // 140ce2240
 extern "C" unsigned DAT_1432566c4;
 // class: InterfaceStrings (src: COMMONLIB InterfaceStrings::Singleton; layout checked against the original constructor)
 namespace {
@@ -226,7 +226,7 @@ struct Struct_140934e20_container {
 };
 static_assert(sizeof(Struct_140934e20_container) == 0x80, "Struct_140934e20_container layout");
 }
-extern "C" long long* GFxValue_assign(void* a, void* b);
+extern "C" long long* GFxValue_assign(void* a, void* b);  // 1405759c0
 
 // sub_140932540  name: HUDMenu::HUDMenu  // src: LE_MAP (??0HUDMenu@@QAE@XZ, matched by unique string "HUDMovieBaseInstance.RegisterComponents")
 // sub_140932540: HUDMenu constructor
@@ -449,8 +449,8 @@ HUDMenu* HUDMenu::Construct() {
 
     this->menuFlags = 0x18902;
     this->depthPriority = 2;
-    sub_140771060((char*)&((ControlMap*)ControlMap_pInstance)->sinks.data, &static_cast<BSTEventSinkT<UserEventEnabledEvent>&>(*this));
-    sub_14093c990(g_Main_ctor_ptr + 0x98, &static_cast<BSTEventSinkT<BSRemoteGamepadEvent>&>(*this));
+    BSTEventSource_RegisterSink_71060((char*)&((ControlMap*)ControlMap_pInstance)->sinks.data, &static_cast<BSTEventSinkT<UserEventEnabledEvent>&>(*this));
+    BSTEventSource_BSRemoteGamepadEvent_RegisterSink(g_Main_ctor_ptr + 0x98, &static_cast<BSTEventSinkT<BSRemoteGamepadEvent>&>(*this));
     IOManager_Resume(pIOManager);
 
     return this;

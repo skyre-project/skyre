@@ -235,8 +235,8 @@ extern "C" char UI_GetMenuOpen_69530(void*, void*);  // 141169530
 extern "C" TESContainer* TESObjectREFR_GetContainer(TESObjectREFR*);  // 1402e8660
 extern "C" int TESContainer_GetObjectCount(void*, void*);  // 1401e0b10
 extern "C" char ExtraDataList_IsWorn(BaseExtraList*, int, int);  // 140164630
-extern "C" void* Inventory_GetEventSource();  // 140241aa0
-extern "C" void BSTEventSource_T_SendEvent_411a0(void*, void*);  // 1402411a0
+extern "C" void* Inventory_QEventSource();  // 140241aa0
+extern "C" void BSTEventSource_Inventory_Event_Notify(void*, void*);  // 1402411a0
 extern "C" void InventoryChanges_EntryList_dtor(void*, int);  // 140240480
 extern "C" void InventoryEntryData_dtor(void*);  // 140228110
 extern "C" PlayerCharacter* DAT_143230778;
@@ -451,8 +451,8 @@ static_assert(sizeof(Struct_1402310f0_p) == 0x18, "Struct_1402310f0_p layout");
 struct Hub;
 extern "C" void ExtraDataList_GetUniqueID(BaseExtraList* a, unsigned short* o16, unsigned* o32);  // 140171e90
 extern "C" void ExtraDataList_SetUniqueID(BaseExtraList* self, short w, int d);  // 140171ee0
-extern "C" void BSTEventSource_SendEvent_413e0(char* self, void* arg);  // 1402413e0
-extern "C" void ListenerHub_Dispatch(Hub* hub, long long msg);  // 140241860
+extern "C" void BSTEventSource_Notify_413e0(char* self, void* arg);  // 1402413e0
+extern "C" void BSTEventSource_Notify_41860(Hub* hub, long long msg);  // 140241860
 extern "C" BGSSaveLoadGame* DAT_143223e18;
 // class: BGSSaveLoadGame (te: EVID1: alloc 0x348 + ctor 0x140615280 stored here; COMMONLIB BGSSaveLoadGame::GetSingleton, sizeof 0x348)
 namespace {
@@ -1406,7 +1406,7 @@ L160: {
             r.b = entry;
             r.c = 0;
             r.d = prevCount;
-            BSTEventSource_T_SendEvent_411a0(Inventory_GetEventSource(), &r);
+            BSTEventSource_Inventory_Event_Notify(Inventory_QEventSource(), &r);
         }
         listRemove<InventoryChanges_EntryList_dtor>((void**)this->entryList, entry);
         InventoryEntryData_dtor(entry);
@@ -1437,7 +1437,7 @@ L92:
             r.b = entry;
             r.c = entry->countDelta;
             r.d = prevCount;
-            BSTEventSource_T_SendEvent_411a0(Inventory_GetEventSource(), &r);
+            BSTEventSource_Inventory_Event_Notify(Inventory_QEventSource(), &r);
         }
     }
 }
@@ -1873,7 +1873,7 @@ void InventoryChanges::SendItemChangeEvents(long long* sharedRef /* src: GUESS (
             changeRec.d = actionCode;
             changeRec.e = refFormId;
             changeRec.f = 0;
-            BSTEventSource_SendEvent_413e0(holder + 0x318, &changeRec);
+            BSTEventSource_Notify_413e0(holder + 0x318, &changeRec);
         }
         if (handle) {
             ExtraDataList_GetUniqueID(handle, recordFlags, (unsigned*)&recordCount);
@@ -1888,7 +1888,7 @@ void InventoryChanges::SendItemChangeEvents(long long* sharedRef /* src: GUESS (
                 hubRec.c = formId;
                 hubRec.d = recordId;
                 hubRec.e = 0;
-                ListenerHub_Dispatch((Hub*)(holder + 0x10d8), (long long)&hubRec);
+                BSTEventSource_Notify_41860((Hub*)(holder + 0x10d8), (long long)&hubRec);
             }
         }
         if (!useHubA) {
@@ -1901,7 +1901,7 @@ void InventoryChanges::SendItemChangeEvents(long long* sharedRef /* src: GUESS (
             changeRec2.d = actionCode;
             changeRec2.e = refFormId;
             changeRec2.f = 0;
-            BSTEventSource_SendEvent_413e0(holder + 0x318, &changeRec2);
+            BSTEventSource_Notify_413e0(holder + 0x318, &changeRec2);
         }
     }
 }
@@ -4683,7 +4683,7 @@ void InventoryChanges::UpdateUniqueIDForExtra(BaseExtraList* actor /* src: GUESS
     ev.c = eventRefId;
     ev.d = curIdCopy;
     ev.e = newId;
-    ((void (*)(void* q, void* ev))ListenerHub_Dispatch)(&queue->unk10D8, &ev);
+    ((void (*)(void* q, void* ev))BSTEventSource_Notify_41860)(&queue->unk10D8, &ev);
 }
 
 // sub_140234260  name: InventoryChanges::WearingObject  // src: LE_MAP (?WearingObject@InventoryChanges@@QAEPAVExtraDataList@@PAVTESBoundObject@@_N1@Z, matched within its source file (tools: small pool), confidence: medium: score 11.1, gap 3.1)
