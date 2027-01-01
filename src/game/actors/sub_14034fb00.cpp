@@ -12,7 +12,7 @@
 #include "types/TESObjectREFR.h"
 #include <stdint.h>
 #include "types/Actor.h"
-#include "types/Struct_140195980.h"
+#include "types/ModelLoader.h"
 #include "global_names.h"  // global names
 struct Actor;
 struct TESForm;
@@ -84,7 +84,7 @@ extern "C" bool sub_14034fb00(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, 
             return true;
         }
         if (!targetRef->Get3D2() && TES_IsCellLoaded((TES*)g_tes, cell, 0)) {
-            Struct_140195980* loadGlobal = (Struct_140195980*)ModelLoader_pInstance;  // src: GUESS (low) -- global passed to LoadRef
+            ModelLoader* loadGlobal = (ModelLoader*)ModelLoader_pInstance;  // src: GUESS (low) -- global passed to LoadRef
             unsigned int loadHandle = ((TES*)g_tes)->GetCellPriority(cell, nullptr);  // src: GUESS (low)
             ModelLoader_QueueReference(loadGlobal, targetRef, loadHandle, 0);
             return true;

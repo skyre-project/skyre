@@ -7,5 +7,5 @@
 #include "skd.h"
 
 struct CombatPathingGoalPolicyFindCover {
-    static SKD_METHOD int GetClassType();               // sub_1408d71e0
+    static __declspec(noinline) int GetClassType();               // sub_1408d71e0
 };

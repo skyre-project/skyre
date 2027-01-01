@@ -34,12 +34,8 @@ float TESWindListener::GetRandom(float halfRange /* src: GUESS (medium) */) {
     if (ImageSpaceEffectTemporalAA_Render_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&ImageSpaceEffectTemporalAA_Render_guard);
         if (ImageSpaceEffectTemporalAA_Render_guard == -1) {
-            try {
-                MersenneTwister_ctor(g_MersenneTwister);
-                crt_atexit(AtExit_SharedRandomGenerator);
-            } catch (...) {
-                throw;
-            }
+            MersenneTwister_ctor(g_MersenneTwister);
+            crt_atexit(AtExit_SharedRandomGenerator);
             crt_Init_thread_footer(&ImageSpaceEffectTemporalAA_Render_guard);
         }
     }

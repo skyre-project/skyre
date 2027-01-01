@@ -756,18 +756,14 @@ void TESFile::Destruct_1401c9d00() noexcept {
 // sub_1401caeb0: sets TLS tag 8, builds path from self+0x15C and self+0x58, returns sub_140ec0250(path)==0.
 bool TESFile::Delete() {
     SKD_FN(1401caeb0);
-    try {
-        // per-thread flag slot at TLS offset 0x768, tagged 8 while the path is built
-        AutoMemContext tag(MC_FILE_SYSTEM);
-        char pathBuf[272];  // src: GUESS (high) (path built from this->path and this->fileName)
-        this->CloseTES(0);
-        strcpy_s(pathBuf, 0x104, this->path);
-        strcat_s(pathBuf, 0x104, this->fileName);
-        bool ok = BSResource_DeleteFile(pathBuf) == 0;  // src: GUESS (medium)
-        return ok;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    // per-thread flag slot at TLS offset 0x768, tagged 8 while the path is built
+    AutoMemContext tag(MC_FILE_SYSTEM);
+    char pathBuf[272];  // src: GUESS (high) (path built from this->path and this->fileName)
+    this->CloseTES(0);
+    strcpy_s(pathBuf, 0x104, this->path);
+    strcat_s(pathBuf, 0x104, this->fileName);
+    bool ok = BSResource_DeleteFile(pathBuf) == 0;  // src: GUESS (medium)
+    return ok;  // src: GUESS (low)
 }
 
 // sub_1401caf60  name: TESFile::IsOpen  // src: GUESS (confidence: medium) (returns in-memory buffer state when bLoadEsmInMemory is set, else checks file handle at +0x38)

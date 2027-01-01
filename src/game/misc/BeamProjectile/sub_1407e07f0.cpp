@@ -20,17 +20,13 @@ extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" int DAT_143252920;
 extern "C" char* DAT_143252918;
 
-extern "C" float sub_1407e07f0(BeamProjectile* self /* src: GUESS (medium) (BeamProjectile::GetBeamEndValue name, vtable access) */) {
+extern "C" float sub_1407e07f0(BeamProjectile* self /* src: GUESS (medium) (BeamProjectile::GetBeamEndValue name, vtable access) */) throw(...) {
     // one-time init of the "BeamEnd" fixed string, guarded by the static init lock
     if (BeamProjectile_GetBeamEndValue_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&BeamProjectile_GetBeamEndValue_guard);
         if (BeamProjectile_GetBeamEndValue_guard == -1) {
-            try {
-                BSFixedString_ctor_b0f90(&g_strBeamEnd, "BeamEnd");
-                crt_atexit(BSFixedString_Release_On_a0690);
-            } catch (...) {
-                throw;
-            }
+            BSFixedString_ctor_b0f90(&g_strBeamEnd, "BeamEnd");
+            crt_atexit(BSFixedString_Release_On_a0690);
             crt_Init_thread_footer(&BeamProjectile_GetBeamEndValue_guard);
         }
     }

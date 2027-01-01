@@ -1,6 +1,6 @@
 // name: GetCachedFloatPairSlot  // src: GUESS (confidence: low) (TLS per-thread cache checked, then BSTHashMap lookup or insert keyed by a global, writes a float pai)
 // sub_1408760c0: TLS-cached lookup/insert of a keyed float-pair slot (size 364, rva 0x8760c0)
-#include "types/Struct_14055f110.h"
+#include "types/_nested.h"
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names

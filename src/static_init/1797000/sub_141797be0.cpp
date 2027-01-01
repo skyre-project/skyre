@@ -10,26 +10,22 @@ extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 
-extern "C" void sub_141797be0() {
-  try {
+extern "C" void sub_141797be0() throw(...) {
     void** cursor = (void**)g_StaticDeinit_ReleaseRefCountedGlobalArray_BSTArrayHeapAllocator;
     if (cursor) {
-      if (g_TaskQueueInterface_Shutdown_BSTArrayBase) {
-        unsigned long long n = g_TaskQueueInterface_Shutdown_BSTArrayBase;
-        do {
-          NiRefObject* refObject = (NiRefObject*)*cursor;
-          if (*cursor && _InterlockedExchangeAdd((volatile long*)&refObject->_refCount, -1) == 1)
-            refObject->DeleteThis();
-          ++cursor;
-          --n;
-        } while (n);
-      }
-      BSTArrayHeapAllocator_Deallocate((void**)&g_StaticDeinit_ReleaseRefCountedGlobalArray_BSTArrayHeapAllocator);
-      g_TaskQueueInterface_Shutdown_BSTArrayBase = 0;
+  if (g_TaskQueueInterface_Shutdown_BSTArrayBase) {
+    unsigned long long n = g_TaskQueueInterface_Shutdown_BSTArrayBase;
+    do {
+      NiRefObject* refObject = (NiRefObject*)*cursor;
+      if (*cursor && _InterlockedExchangeAdd((volatile long*)&refObject->_refCount, -1) == 1)
+        refObject->DeleteThis();
+      ++cursor;
+      --n;
+    } while (n);
+  }
+  BSTArrayHeapAllocator_Deallocate((void**)&g_StaticDeinit_ReleaseRefCountedGlobalArray_BSTArrayHeapAllocator);
+  g_TaskQueueInterface_Shutdown_BSTArrayBase = 0;
     }
     BSTArrayBase_dtor_e0ca0((void*)&g_TaskQueueInterface_Shutdown_BSTArrayBase);
     BSTArrayHeapAllocator_dtor((void*)&g_StaticDeinit_ReleaseRefCountedGlobalArray_BSTArrayHeapAllocator);
-  } catch (...) {
-    throw;
-  }
 }

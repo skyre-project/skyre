@@ -774,19 +774,15 @@ struct LoopScope {
 // Destructor-like teardown: resets vptr, releases member at +0x10/+0x20, sets final vptr, returns it.
 void** bhkRagdollPenetrationUtil::Destruct() {
     SKD_FN(14105e870);
-    try {
-        *(void**)this = bhkRagdollPenetrationUtil_vftable;
-        this->Clear();
-        if (this->activeSystems.data) {
-            BSTArrayHeapAllocator_Deallocate((void**)&this->activeSystems);
-            this->activeSystems.size = 0;
-        }
-        BSTArrayBase_dtor_e0ca0(&this->activeSystems.size);
-        BSTArrayHeapAllocator_dtor(&this->activeSystems);
-        *(void**)this = hkaRagdollRaycastInterface_vftable;
-    } catch (...) {
-        throw;
+    *(void**)this = bhkRagdollPenetrationUtil_vftable;
+    this->Clear();
+    if (this->activeSystems.data) {
+        BSTArrayHeapAllocator_Deallocate((void**)&this->activeSystems);
+        this->activeSystems.size = 0;
     }
+    BSTArrayBase_dtor_e0ca0(&this->activeSystems.size);
+    BSTArrayHeapAllocator_dtor(&this->activeSystems);
+    *(void**)this = hkaRagdollRaycastInterface_vftable;
     return (void**)hkaRagdollRaycastInterface_vftable;
 }
 
@@ -1454,14 +1450,10 @@ void bhkRagdollPenetrationUtil::FindLeaves(void* entries__p, clib::BSScrapArray<
 void bhkRagdollPenetrationUtil::Destruct_141061490() {
     SKD_FN(141061490);
     clib::BSTArray<void>* self /* src: GUESS (high) */ = (clib::BSTArray<void>*)this;
-    try {
-        if (self->data) {
-            ((void (*)(void* holder))BSTArrayHeapAllocator_Deallocate)(self);
-            self->size = 0;
-        }
-        BSTArrayBase_dtor_e0ca0(&self->size);
-        BSTArrayHeapAllocator_dtor(self);
-    } catch (...) {
-        throw;
+    if (self->data) {
+        ((void (*)(void* holder))BSTArrayHeapAllocator_Deallocate)(self);
+        self->size = 0;
     }
+    BSTArrayBase_dtor_e0ca0(&self->size);
+    BSTArrayHeapAllocator_dtor(self);
 }

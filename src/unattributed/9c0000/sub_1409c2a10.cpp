@@ -12,13 +12,9 @@ static_assert(sizeof(Struct_1409c2a10_self) == 0x10, "Struct_1409c2a10_self layo
 
 // Opaque_1409c2a10_self: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1409c2a10_self;
-extern "C" void sub_1409c2720(void*, void*, bool);
-extern "C" void EmptyFunction_c2bf0();  // a code address (was DAT_1409c2bf0, a zero data stub)
+extern "C" void sub_1409c2720(void*, void*, bool) throw(...);
+extern "C" void EmptyFunction_c2bf0() throw(...);  // a code address (was DAT_1409c2bf0, a zero data stub)
 
-extern "C" void sub_1409c2a10(Opaque_1409c2a10_self* self /* src: GUESS (medium) */) {
-    try {
-        sub_1409c2720(((Struct_1409c2a10_self*)self)->map, (void*)(&EmptyFunction_c2bf0), true);
-    } catch (...) {
-        throw;
-    }
+extern "C" void sub_1409c2a10(Opaque_1409c2a10_self* self /* src: GUESS (medium) */) noexcept {
+    sub_1409c2720(((Struct_1409c2a10_self*)self)->map, (void*)(&EmptyFunction_c2bf0), true);
 }

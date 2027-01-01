@@ -9,16 +9,12 @@ extern "C" void* DAT_143256090;
 extern "C" void BSTEventSource_UnregisterSink_45140(void*, void*);  // 140645140
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
-extern "C" _A0x1613a816__ConsoleHotkeyManager* sub_14090cfb0(_A0x1613a816__ConsoleHotkeyManager* self /* src: GUESS (high) */, char freeOnDelete /* src: GUESS (medium) */) {
-    try {
-        *((void**)self) = ConsoleHotkeyManager_vftable;
-        BSTEventSource_UnregisterSink_45140(g_Main_ctor_ptr, self);  // src: GUESS (low)
-        *((void**)self) = BSTEventSink_InputEvent_Ptr_vftable;
-        g_pConsoleHotkeyManager = 0;
-        // bit 0 selects the scalar-deleting variant (frees the 0x10-byte object)
-        if (freeOnDelete & 1) operator_delete_sized(self, 0x10);
-    } catch (...) {
-        throw;
-    }
+extern "C" _A0x1613a816__ConsoleHotkeyManager* sub_14090cfb0(_A0x1613a816__ConsoleHotkeyManager* self /* src: GUESS (high) */, char freeOnDelete /* src: GUESS (medium) */) throw(...) {
+    *((void**)self) = ConsoleHotkeyManager_vftable;
+    BSTEventSource_UnregisterSink_45140(g_Main_ctor_ptr, self);  // src: GUESS (low)
+    *((void**)self) = BSTEventSink_InputEvent_Ptr_vftable;
+    g_pConsoleHotkeyManager = 0;
+    // bit 0 selects the scalar-deleting variant (frees the 0x10-byte object)
+    if (freeOnDelete & 1) operator_delete_sized(self, 0x10);
     return self;  // src: GUESS (low)
 }

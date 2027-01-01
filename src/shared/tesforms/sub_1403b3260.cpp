@@ -1,17 +1,6 @@
-// name: ConcreteFormFactory<TESEyes,13>::~ConcreteFormFactory  // src: EXE (stores the vtables ConcreteFormFactory<TESEyes,13> -> IFormFactory into its object in this order (RTTI))
-// sub_1403b3260: ConcreteFormFactory<TESEyes,13> ctor -- set vptr, call sub_1401e2e40(13), set IFormFactory vptr.
-#include "global_names.h"  // global names
-extern "C" char DAT_14185b690[];
-extern "C" char DAT_1417df350[];
-extern "C" void IFormFactory_UnregisterFormFactory(unsigned char idx);  // 1401e2e40
+// name: ConcreteFormFactory<TESEyes, 13>::~ConcreteFormFactory  // src: EXE (the vtable it sets is the one of ConcreteFormFactory<TESEyes, 13>, by its RTTI)
+#include "form_factory.h"
 
-extern "C" void** sub_1403b3260(void** self /* src: GUESS (high) */) noexcept {
-    try {
-        self[0] = ConcreteFormFactory_TESEyes_13_vftable;
-        IFormFactory_UnregisterFormFactory(0xD);
-        self[0] = IFormFactory_vftable;
-        return (void**)IFormFactory_vftable;
-    } catch (...) {
-        throw;
-    }
-}
+extern "C" char DAT_14185b690[];
+
+extern "C" void sub_1403b3260(form_factory::Factory<13, ConcreteFormFactory_TESEyes_13_vftable>* self) noexcept { self->~Factory(); }

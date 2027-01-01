@@ -31,7 +31,7 @@ static_assert(sizeof(Struct_14137c310_s) == 0x28, "Struct_14137c310_s layout");
 
 extern "C" void FixedString_Append_ae090(void*, void*, unsigned long long);  // 1412ae090
 
-extern "C" __int64 sub_14137c310(__int64 dest /* src: GUESS (medium) */, Struct_14137c310_s* s) {
+extern "C" __int64 sub_14137c310(__int64 dest /* src: GUESS (medium) */, Struct_14137c310_s* s) throw(...) {
     Struct_14137c310_d* d = (Struct_14137c310_d*)dest;
     d->textBegin = 0;
     d->textEnd = 0;
@@ -40,11 +40,7 @@ extern "C" __int64 sub_14137c310(__int64 dest /* src: GUESS (medium) */, Struct_
     d->textChars = 0;
     d->textEnd = *(volatile unsigned long long*)&d->textBegin;
     if (s->textLimit == s->textBegin) {
-        try {
-            FixedString_Append_ae090(d, &s->textChars, s->textLength);
-        } catch (...) {
-            throw;
-        }
+        FixedString_Append_ae090(d, &s->textChars, s->textLength);
     } else {
         if ((char*)d != (char*)s) {
             d->textBegin = s->textBegin;

@@ -1,19 +1,17 @@
 // CombatBehaviorTreeNodeObjectBase: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorTreeNodeObjectBase.h
+#include "static_fixed_name.h"
 #include "tls_block.h"
 #include "types/BSPathingLocation.h"
 #include "ref_release.h"
 #include "types/CombatMagicCaster.h"
 #include "polymorphic_object.h"
-#include "types/Struct_14055f110.h"
 #include "types/Struct_14088d9d0.h"
-#include "types/Struct_140882010.h"
-#include "types/Struct_14055ebd0.h"
 #include "types/CombatBehaviorThread.h"
 #include "types/CombatPathT.h"
 #include "types/CombatPath.h"
 #include "types/Actor.h"
-#include "types/Struct_140877130.h"
+#include "types/CombatController.h"
 #include "types/CombatThreadContext.h"
 #include "types/MemoryManager.h"
 #include "types/CombatBehaviorThread.h"
@@ -1712,7 +1710,7 @@ extern "C" char CombatBehaviorRangedAttack_Exit(long long);  // 14055dc90
 struct Pathing;
 struct CombatTargetSaveRecord;
 extern "C" unsigned int DAT_14369a278;
-extern "C" Struct_14055f110* ByteBuffer_ReserveAdvance(void** self, Struct_14055f110* out, unsigned n);
+extern "C" clib::CombatBehaviorStack__ObjectPtr* ByteBuffer_ReserveAdvance(void** self, clib::CombatBehaviorStack__ObjectPtr* out, unsigned n);
 extern "C" void sub_140871190(unsigned long long p, float f);
 extern "C" void AITimer_LoadGame_Thunk();  // 140871200
 extern "C" float DAT_141b5be00;
@@ -1748,11 +1746,7 @@ extern "C" void ReleaseRefCountedSlot_bc1d0(__int64);  // 1408bc1d0
 extern "C" unsigned int _tls_index;
 extern "C" int DAT_143254cf0;
 extern "C" char DAT_143254ce8[];
-extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void BSFixedString_Release_On_a1eb0(void);  // 1417a1eb0
 extern "C" const char str_CombatBehaviorTreeNodeObject[];
 namespace {
 struct InitFooter {
@@ -1762,7 +1756,6 @@ struct InitFooter {
 }
 extern "C" int DAT_143254cd0;
 extern "C" char DAT_143254cc8[];
-extern "C" void BSFixedString_Release_On_a1ee0(void);  // 1417a1ee0
 namespace {
 struct InitFooter_1408799b0 {
     int* guard;  // src: GUESS (medium) points at the static's init epoch
@@ -1795,7 +1788,6 @@ extern "C" unsigned int CombatPathUtilities_GetGoalIndex(char* a);  // 1408eddc0
 extern "C" long long CombatBehaviorDynamicConditionalNode_dtor(void* p);  // 140870c20
 extern "C" int DAT_143254db0;
 extern "C" char DAT_143254da8[];
-extern "C" void BSFixedString_Release_On_a1f80(void);  // 1417a1f80
 extern "C" void CombatBehaviorDynamicConditionalNode_ctor(void* p, double d);  // 140870bf0
 extern "C" void* CombatBehaviorDynamicConditionalNode_LoadGame(void* p, BGSLoadGameBuffer* a3);  // 140870e80
 extern "C" void* CombatBehaviorTreeNodeObjectBase_Load(void* a, BGSLoadGameBuffer* b);  // 140870a80
@@ -1873,7 +1865,6 @@ struct DualPtr {
 }
 extern "C" int DAT_143254e80;
 extern "C" char DAT_143254e78[];
-extern "C" void BSFixedString_Release_On_a2060(void);  // 1417a2060
 namespace {
 struct InitFooter_140881b80 {
     int* guard;  // src: GUESS (high) (_Init_thread_footer argument, points at the static's guard word)
@@ -1950,7 +1941,6 @@ extern "C" void CombatBehaviorAdvance_dtor(void*);  // 140887d80
 extern "C" void CombatBehaviorTreeNodeObjectBase_CombatBehaviorCircle_Exit(CombatBehaviorTreeNodeObjectBase* self /* src: GUESS (low) */, __int64 a2 /* src: GUESS (medium) */);  // 140889880
 extern "C" int DAT_143254f90;
 extern "C" char DAT_143254f88[];
-extern "C" void BSFixedString_Release_On_a20c0(void);  // 1417a20c0
 namespace {
 struct EhGuard {
     ~EhGuard() {}
@@ -1958,16 +1948,12 @@ struct EhGuard {
 }
 extern "C" int DAT_143254f30;
 extern "C" char DAT_143254f28[];
-extern "C" void BSFixedString_Release_On_a20d0(void);  // 1417a20d0
 extern "C" int DAT_143254f50;
 extern "C" char DAT_143254f48[];
-extern "C" void BSFixedString_Release_On_a2110(void);  // 1417a2110
 extern "C" char DAT_143254f18[];
 extern "C" int DAT_143254f20;
-extern "C" void BSFixedString_Release_On_a2120(void);  // 1417a2120
 extern "C" int DAT_143254f80;
 extern "C" char DAT_143254f78[];
-extern "C" void BSFixedString_Release_On_a2130(void);  // 1417a2130
 namespace {
 struct InitFooter_14088b300 {
     int* g;  // src: GUESS (medium) guard word passed to the init footer
@@ -1976,7 +1962,6 @@ struct InitFooter_14088b300 {
 }
 extern "C" int DAT_143254f40;
 extern "C" char DAT_143254f38[];
-extern "C" void BSFixedString_Release_On_a2140(void);  // 1417a2140
 namespace {
 struct InitFooter_14088b390 {
     int* guard;  // src: GUESS (medium) (footer holds the once-guard address)
@@ -1985,7 +1970,6 @@ struct InitFooter_14088b390 {
 }
 extern "C" int DAT_143254f60;
 extern "C" char DAT_143254f58[];
-extern "C" void BSFixedString_Release_On_a2150(void);  // 1417a2150
 namespace {
 struct InitFooter_14088b420 {
     int* g;  // src: GUESS (medium) (guard pointer passed to the footer call)
@@ -2019,7 +2003,6 @@ struct OffGuard {
 }
 extern "C" int DAT_143255048;
 extern "C" char DAT_143255040[];
-extern "C" void BSFixedString_Release_On_a21f0(void);  // 1417a21f0
 namespace {
 struct InitFooter_140892a00 {
     int* guard;  // src: GUESS (medium)
@@ -2028,7 +2011,6 @@ struct InitFooter_140892a00 {
 }
 extern "C" int DAT_143255058;
 extern "C" char DAT_143255050[];
-extern "C" void BSFixedString_Release_On_a2200(void);  // 1417a2200
 namespace {
 struct InitFooter_140892a90 {
     int* g;  // src: GUESS (medium) (guard pointer passed to the footer)
@@ -2037,7 +2019,6 @@ struct InitFooter_140892a90 {
 }
 extern "C" int DAT_143255068;
 extern "C" char DAT_143255060[];
-extern "C" void BSFixedString_Release_On_a2210(void);  // 1417a2210
 namespace {
 struct InitFooter_140892b20 {
     int* g;  // src: GUESS (medium)
@@ -2089,20 +2070,12 @@ struct Rec_14089d350 {
 extern "C" long long NiPointer_Release_bb060(void* p);  // 1408bb060
 extern "C" int DAT_143255150;
 extern "C" char DAT_143255148[];
-extern "C" void BSFixedString_Release_On_a22d0(void);  // 1417a22d0
 extern "C" int DAT_143255160;
 extern "C" char DAT_143255158[];
-extern "C" void BSFixedString_Release_On_a22e0(void);  // 1417a22e0
 extern "C" void dtor_1417a2300(void);
 extern "C" int DAT_143255170;
 extern "C" char DAT_143255168[];
 extern "C" char DAT_1418ed4e0[];
-namespace {
-struct InitGuard {
-    int* g;
-    __forceinline ~InitGuard() { crt_Init_thread_footer(g); }
-};
-}
 extern "C" void* CombatBehaviorChase_LoadGame(void* self, void* p);  // 1408983c0
 extern "C" long long CombatBehaviorFlank_LoadGame(void* p, void* q);  // 140897a80
 extern "C" void CombatBehaviorWatchTarget_ctor(void* p, float f1, float f2, int z);  // 1408bb120
@@ -2181,14 +2154,11 @@ extern "C" long long CombatBehaviorTreeNodeObjectBase_ReleaseRefs(void*);  // 14
 extern "C" void Actor_ClearFurnitureReservation(void*);  // 140679590
 extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" char DAT_1432553e8[];
-extern "C" void BSFixedString_Release_On_a2530(void);  // 1417a2530
 extern "C" char DAT_143255378[];
 extern "C" int DAT_143255380;
 extern "C" void dtor_1417a2580(void);
 extern "C" char DAT_143255368[];
-extern "C" void BSFixedString_Release_On_a2590(void);  // 1417a2590
 extern "C" char DAT_143255428[];
-extern "C" void BSFixedString_Release_On_a25d0(void);  // 1417a25d0
 extern "C" void** CombatBehaviorThread_ctor(void** self, long long owner, void* ctx);  // 140872ae0
 extern "C" void CombatBehaviorThread_SetCurrentNode(char* a, char* b);  // 140873020
 extern "C" void WeightedRandomChildSelector_LoadGame(char* a, char* b);  // 14086ff90
@@ -2217,7 +2187,6 @@ struct RefGuard_1408b2aa0 {
 };
 }
 extern "C" bool WeightedRandomChildSelector_Validate(char* a);  // 14086ffb0
-extern "C" void BSFixedString_Release_On_a2620(void);  // 1417a2620
 extern "C" int DAT_143255488;
 extern "C" char DAT_143255480[];
 namespace {
@@ -2228,7 +2197,6 @@ struct GuardFooter {
 }
 extern "C" void* CombatBehaviorContextMagic_StopCast(CombatBehaviorTreeNode* self);  // 1408b4780
 extern "C" char DAT_1432554c8[];
-extern "C" void BSFixedString_Release_On_a2690(void);  // 1417a2690
 #pragma comment(linker, "/alternatename:sub_140639f00_full=sub_140639f00")
 extern "C" void* sub_140639f00_full(char* buf, const void* src, unsigned n, unsigned a4, unsigned a5);
 extern "C" char CombatBehaviorContextMagic_CheckAim(CombatBehaviorTreeNode* self, float value);  // 1408b4b00
@@ -2241,7 +2209,6 @@ extern "C" void CombatProjectileAimController_UpdateAimPoint(CombatProjectileAim
 extern "C" void MagicCaster_StartCast(long long* castState /* src: GUESS (low) */);  // 1405cdc00
 extern "C" int DAT_143255538;
 extern "C" char DAT_143255530[];
-extern "C" void BSFixedString_Release_On_a26f0(void);  // 1417a26f0
 namespace {
 struct InitGuard_1408ba950 {
     ~InitGuard_1408ba950() {}
@@ -2255,9 +2222,7 @@ struct SizeGuard {
 }
 extern "C" char DAT_143255638[];
 extern "C" int DAT_143255640;
-extern "C" void BSFixedString_Release_On_a27a0(void);  // 1417a27a0
 extern "C" char DAT_143255628[];
-extern "C" void BSFixedString_Release_On_a27c0(void);  // 1417a27c0
 namespace {
 struct SizeDec {
     char* p;
@@ -2265,7 +2230,6 @@ struct SizeDec {
 };
 }
 extern "C" char DAT_143255688[];
-extern "C" void BSFixedString_Release_On_a2810(void);  // 1417a2810
 namespace {
 __forceinline char* TlsSlot6A0() {
     char** tlsArray = (char**)__readgsqword(0x58);  // src: GUESS (medium)
@@ -2394,7 +2358,6 @@ __forceinline void ReleaseRef(char* ref /* src: GUESS (medium) */) {
 }
 }
 extern "C" char DAT_1432557e8[];
-extern "C" void BSFixedString_Release_On_a2980(void);  // 1417a2980
 extern "C" unsigned int Actor_GetCurrentVoiceState(char* a);  // 1406d9250
 // CombatBehaviorTreeNodeObjectBase::AbortCast
 namespace {
@@ -2486,7 +2449,7 @@ void CombatBehaviorTreeNodeObjectBase::LoadGame_NextChildSelector(void** slot /*
         unsigned offset;
     } reserved;  // src: GUESS (medium) reserved 8-byte record header
     // Reserve 8 bytes in the buffer; the reserved block's offset is read back below.
-    ByteBuffer_ReserveAdvance(slot, (Struct_14055f110*)reserved.bytes, 8);
+    ByteBuffer_ReserveAdvance(slot, (clib::CombatBehaviorStack__ObjectPtr*)reserved.bytes, 8);
     *(unsigned*)((char*)*slot + (unsigned long long)reserved.offset + 4) = 0xFFFFFFFFu;  // src: GUESS (medium) -1 sentinel marks the slot as empty
     // Destination is the slot's buffer at the offset stored at +0x120, past a 4-byte header.
     src->LoadDataEndian((char*)*slot + ((unsigned long long)((Struct_14055fb00_slot*)slot)->stackPos + 4), 4);
@@ -2500,7 +2463,7 @@ long long CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorIdle(CombatBe
         unsigned long long lo;
         unsigned hi;
     } buf;  // src: GUESS (medium)
-    ByteBuffer_ReserveAdvance((void**)self, (Struct_14055f110*)&buf.lo, 8);
+    ByteBuffer_ReserveAdvance((void**)self, (clib::CombatBehaviorStack__ObjectPtr*)&buf.lo, 8);
     sub_140871190(*(unsigned long long*)self + buf.hi, kFloat_0p25);
     return ((long long (*)(unsigned long long, void*))AITimer_LoadGame_Thunk)(
         *(unsigned long long*)self + ((Struct_14055fb00_slot*)self)->stackPos, extra);
@@ -2512,7 +2475,7 @@ void* CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorRangedAttack(Comb
     SKD_FN(14055fbc0);
     CombatBehaviorThread* self = self__p;
     Rec12 o;  // src: GUESS (medium) 12-byte record filled by ReserveAdvance
-    ByteBuffer_ReserveAdvance((void**)self, (Struct_14055f110*)&o, 0xC);
+    ByteBuffer_ReserveAdvance((void**)self, (clib::CombatBehaviorStack__ObjectPtr*)&o, 0xC);
     Struct_14055fbc0_recBase* recBase = (Struct_14055fbc0_recBase*)(self->stack.buffer + o.off);  // src: GUESS (medium) record inside self's base buffer
     recBase->unk00 = 0;
     recBase->timeStamp = 0xFF7FFFFF;  // -FLT_MAX bit pattern as float
@@ -2527,8 +2490,8 @@ void* CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorRepeat(void** apT
     SKD_FN(14055fc30);
     (void)(this);
     unsigned char record[16];  // src: GUESS (medium) 16-byte record filled by sub_14055f110
-    ByteBuffer_ReserveAdvance(apThread, (Struct_14055f110*)record, 0x10);
-    unsigned recordOffset = ((Struct_14055f110*)record)->offset;  // src: GUESS (medium) offset read from record+8 [retyped member Struct_14055f110: GUESS (confidence: low), read off the code]
+    ByteBuffer_ReserveAdvance(apThread, (clib::CombatBehaviorStack__ObjectPtr*)record, 0x10);
+    unsigned recordOffset = ((clib::CombatBehaviorStack__ObjectPtr*)record)->pos;  // src: GUESS (medium) offset read from record+8 [retyped member clib::CombatBehaviorStack__ObjectPtr: GUESS (confidence: low), read off the code]
     Struct_14055fc30_header* header = (Struct_14055fc30_header*)((char*)*apThread + recordOffset);  // src: GUESS (medium) write position inside *a2
     header->repeatFlags = 3;
     *(long long*)((Struct_14055fc30_header_2*)header)->minDuration = 0x3A83126F;
@@ -2754,52 +2717,24 @@ void CombatBehaviorTreeNodeObjectBase::Exit_CombatBehaviorFollowPath(CombatBehav
 }
 
 // sub_140879800  name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorAcquireResource>::GetType  // src: LE_MAP (?GetType@?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorAcquireResource@@@@UBEABVBSFixedString@@XZ, matched by vtable slot 0x9 of ?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorAcquireResource@@ +2 more)
-// sub_140879800: thread-safe local-static accessor for CombatBehaviorTreeNodeObject (TLS fast path + once-init + atexit)
 void* CombatBehaviorTreeNodeObjectBase::GetType_CombatBehaviorAcquireResource() {
     SKD_FN(140879800);
-    // Per-thread slot table from the TLS block; fast path checks the thread's generation.
-    char** tlsSlots = (char**)__readgsqword(0x58);  // src: GUESS (medium)
-    if (CombatBehaviorTreeNodeObjectBase_GetType_79800_guard <= *(int*)(tlsSlots[_tls_index] + 0x2A08))
-        return CombatBehaviorTreeNodeObjectBase_GetType_79800_static_data;
-    crt_Init_thread_header(&CombatBehaviorTreeNodeObjectBase_GetType_79800_guard);
-    if (CombatBehaviorTreeNodeObjectBase_GetType_79800_guard != -1)
-        return CombatBehaviorTreeNodeObjectBase_GetType_79800_static_data;
-    {
-        // Scope guard that runs the matching teardown when the one-time init finishes.
-        InitFooter footer = {&CombatBehaviorTreeNodeObjectBase_GetType_79800_guard};  // src: GUESS (low)
-        // Builds the cached BSFixedString for the static name "CombatBehaviorTreeNodeObject"
-        BSFixedString_ctor_b0f90((char**)CombatBehaviorTreeNodeObjectBase_GetType_79800_static_data, "CombatBehaviorTreeNodeObject");
-        // Registers the at-exit teardown for the cached string
-        crt_atexit(BSFixedString_Release_On_a1eb0);
-    }
-    return CombatBehaviorTreeNodeObjectBase_GetType_79800_static_data;
+    static StaticFixedName name("CombatBehaviorTreeNodeObject");
+    return (void*)&name;
 }
 
 // sub_1408799b0  name: CombatBehaviorTreeNodeObject1<...>::GetType  // src: COMMONLIB (vtable slot 0x9 of vtbl_1419581a8: const BSFixedString& GetType() override, CombatBehaviorTreeNode.h)
-// RTTI class: ?$CombatBehaviorTreeNodeObject1@VCombatBehaviorFollowPath@@V?$CombatBehaviorExpression@V?$CombatBehaviorMemberFunc@VCombatBehaviorContextAcquireWeapon@@P81@EAA?AV?$NiPointer@VCombatPath@@@@XZ@@@@
-// Returns the function-local static BSFixedString "CombatBehaviorTreeNodeObject" (thread-safe magic static:
-// epoch check against TLS +0x2a08, _Init_thread_header/footer, atexit dtor).
 void* CombatBehaviorTreeNodeObjectBase::GetType_1408799b0() {
     SKD_FN(1408799b0);
-    char** tlsBlock = (char**)__readgsqword(0x58);  // src: GUESS (medium) TLS array of per-thread blocks
-    if (CombatBehaviorTreeNodeObject1_GetType_guard <= *(int*)(tlsBlock[_tls_index] + 0x2A08))
-        return CombatBehaviorTreeNodeObject1_GetType_static_data;
-    crt_Init_thread_header(&CombatBehaviorTreeNodeObject1_GetType_guard);
-    if (CombatBehaviorTreeNodeObject1_GetType_guard != -1)
-        return CombatBehaviorTreeNodeObject1_GetType_static_data;
-    {
-        InitFooter_1408799b0 initFooter = {&CombatBehaviorTreeNodeObject1_GetType_guard};  // src: GUESS (high) RAII footer that ends the magic-static init
-        BSFixedString_ctor_b0f90((char**)CombatBehaviorTreeNodeObject1_GetType_static_data, "CombatBehaviorTreeNodeObject");
-        crt_atexit(BSFixedString_Release_On_a1ee0);
-    }
-    return CombatBehaviorTreeNodeObject1_GetType_static_data;
+    static StaticFixedName name("CombatBehaviorTreeNodeObject");
+    return (void*)&name;
 }
 
 // sub_140879be0  name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorAcquireItem>::LoadGame  // src: LE_MAP (?LoadGame@?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorAcquireItem@@@@UBEXPAVCombatBehaviorThread@@PAVBGSLoadFormBuffer@@@Z, LE matcher haiku pair, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
 void* CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorAcquireItem(CombatBehaviorThread* owner /* src: GUESS (low) */, BGSLoadGameBuffer* stream /* src: GUESS (medium) */) {
     SKD_FN(140879be0);
     char rec[0x30];  // src: GUESS (medium) 0x30-byte record filled by sub_14055f110
-    ByteBuffer_ReserveAdvance((void**)owner, (Struct_14055f110*)rec, 0x30);
+    ByteBuffer_ReserveAdvance((void**)owner, (clib::CombatBehaviorStack__ObjectPtr*)rec, 0x30);
     Struct_140879be0_slot* slot = (Struct_140879be0_slot*)(*(char**)owner + ((Struct_140879be0_rec*)rec)->bufferOffset);  // zero the new record (src: GUESS (low))
     slot->unk00 = 0;
     slot->unk08 = 0;
@@ -2827,7 +2762,7 @@ void* CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorAcquireItem(Comba
 void* CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorAcquireResource(void** self /* src: GUESS (medium) */, BGSLoadGameBuffer* extra /* src: GUESS (low) */) {
     SKD_FN(140879ca0);
     void* record[3];  // src: GUESS (high) 0x18-byte record filled from self
-    ByteBuffer_ReserveAdvance(self, (Struct_14055f110*)record, 0x18);
+    ByteBuffer_ReserveAdvance(self, (clib::CombatBehaviorStack__ObjectPtr*)record, 0x18);
     unsigned offset = ((Struct_140879be0_rec*)record)->bufferOffset;  // src: GUESS (medium) offset read from record
     CombatBehaviorAcquireResource_ctor_71f20((char*)*self + offset);
     return CombatBehaviorAcquireResource_LoadGame((char*)*self + ((Struct_14055fb00_slot*)self)->stackPos, extra);
@@ -2838,8 +2773,8 @@ void* CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorAcquireResource(v
 long long CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorDisableAim(CombatBehaviorThread* self /* src: GUESS (medium) */, BGSLoadGameBuffer* arg /* src: GUESS (low) */) {
     SKD_FN(140879cf0);
     unsigned char out[16];  // src: GUESS (medium) sub_14055f110 writes {ptr; u32 @+8} (0xc)
-    unsigned int& offset = ((Struct_14055f110*)out)->offset;  // src: GUESS (medium) retail reads the offset the callee stores at +8
-    ByteBuffer_ReserveAdvance((void**)self, (Struct_14055f110*)out, 8);
+    unsigned int& offset = ((clib::CombatBehaviorStack__ObjectPtr*)out)->pos;  // src: GUESS (medium) retail reads the offset the callee stores at +8
+    ByteBuffer_ReserveAdvance((void**)self, (clib::CombatBehaviorStack__ObjectPtr*)out, 8);
     CombatDisableAimController_Create((char*)self->stack.buffer + offset, 0);
     return CombatBehaviorDisableAim_LoadGame((char*)self->stack.buffer + self->stackPos, arg);
 }
@@ -2851,8 +2786,8 @@ __int64 CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorFindWeapon(Comb
     try {
         // record is read through ByteBuffer; its offset field selects the sub-object
         unsigned char recordBuf[0x20];  // src: GUESS (medium) 0x20-byte record filled by sub_14055f110
-        ByteBuffer_ReserveAdvance((void**)self, (Struct_14055f110*)recordBuf, 0x20);
-        unsigned int recordOffset = ((Struct_14055f110*)recordBuf)->offset;  // src: GUESS (medium) offset read from record [retyped member Struct_14055f110: GUESS (confidence: low), read off the code]
+        ByteBuffer_ReserveAdvance((void**)self, (clib::CombatBehaviorStack__ObjectPtr*)recordBuf, 0x20);
+        unsigned int recordOffset = ((clib::CombatBehaviorStack__ObjectPtr*)recordBuf)->pos;  // src: GUESS (medium) offset read from record [retyped member clib::CombatBehaviorStack__ObjectPtr: GUESS (confidence: low), read off the code]
         Struct_140879d40_subObj* subObj = (Struct_140879d40_subObj*)(self->stack.buffer + recordOffset);  // src: GUESS (medium) sub-object inside self's base
         BSTArrayHeapAllocator_ctor((char*)subObj);
         BSTArrayBase_ctor((char*)&subObj->entryCount);
@@ -2872,7 +2807,7 @@ long long CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorFollowPath(vo
         unsigned recordOffset;  // src: GUESS (medium)
     } fetched;  // src: GUESS (medium)
     // fetch 8-byte record into local (ByteBuffer::ReserveAdvance), then use its offset from the base pointer
-    ByteBuffer_ReserveAdvance(self, (Struct_14055f110*)fetched.record, 8);
+    ByteBuffer_ReserveAdvance(self, (clib::CombatBehaviorStack__ObjectPtr*)fetched.record, 8);
     CombatBehaviorFollowPath_ctor_bc190((char*)*self + fetched.recordOffset);
     // tail call: replace ref-counted pointer (ReplaceRefCountedPtr)
     return CombatBehaviorFollowPath_LoadGame((char*)*self + ((Struct_14055fb00_slot*)self)->stackPos, (long long)arg);
@@ -2882,7 +2817,7 @@ long long CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorFollowPath(vo
 __int64 CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorSequence(void** obj /* src: GUESS (medium) */, BGSLoadGameBuffer* value /* src: GUESS (medium) */) {
     SKD_FN(140879e10);
     Loc loc;  // src: GUESS (low) scratch slot filled by ByteBuffer::ReserveAdvance
-    ByteBuffer_ReserveAdvance(obj, (Struct_14055f110*)&loc, 4);
+    ByteBuffer_ReserveAdvance(obj, (clib::CombatBehaviorStack__ObjectPtr*)&loc, 4);
     *(unsigned*)((char*)*obj + loc.offset) = 0;
     // Tail call: the second offset is read from *obj + 0x120 and passed on with value.
     return CombatBehaviorSequence_LoadGame((char*)*obj + ((Struct_14055fb00_slot*)obj)->stackPos, value);
@@ -3084,26 +3019,10 @@ long long CombatBehaviorTreeNodeObjectBase::Exit_CombatBehaviorSpawnParallel(Com
 }
 
 // sub_14087d0e0  name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorEquipRangedWeapon>::GetType  // src: LE_MAP (?GetType@?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorEquipRangedWeapon@@@@UBEABVBSFixedString@@XZ, pair by vtable; it stands only in the vtables of this class and of those that derive from it; CommonLib: CombatBehaviorTreeNodeObject<...>::GetType)
-// RTTI class: ?$CombatBehaviorTreeNodeObject@VCombatBehaviorEquipRangedWeapon@@
-// Returns the function-local static BSFixedString "CombatBehaviorTreeNodeObject" (thread-safe magic static:
-// epoch check against TLS +0x2a08, _Init_thread_header/footer, atexit dtor).
 void* CombatBehaviorTreeNodeObjectBase::GetType_CombatBehaviorEquipRangedWeapon() {
     SKD_FN(14087d0e0);
-    // TLS block pointer; indexed by _tls_index to reach this module's TLS data
-    char** tlsArray = (char**)__readgsqword(0x58);  // src: GUESS (medium)
-    // Fast path: static already initialised for the current epoch
-    if (CombatBehaviorTreeNodeObjectBase_GetType_7d0e0_guard <= *(int*)(tlsArray[_tls_index] + 0x2A08))
-        return CombatBehaviorTreeNodeObjectBase_GetType_7d0e0_static_data;
-    crt_Init_thread_header(&CombatBehaviorTreeNodeObjectBase_GetType_7d0e0_guard);
-    if (CombatBehaviorTreeNodeObjectBase_GetType_7d0e0_guard != -1)
-        return CombatBehaviorTreeNodeObjectBase_GetType_7d0e0_static_data;
-    {
-        // Footer runs on scope exit to finish the init-thread handshake
-        InitFooter initFooter = {&CombatBehaviorTreeNodeObjectBase_GetType_7d0e0_guard};  // src: GUESS (high)
-        BSFixedString_ctor_b0f90((char**)CombatBehaviorTreeNodeObjectBase_GetType_7d0e0_static_data, "CombatBehaviorTreeNodeObject");
-        crt_atexit(BSFixedString_Release_On_a1f80);
-    }
-    return CombatBehaviorTreeNodeObjectBase_GetType_7d0e0_static_data;
+    static StaticFixedName name("CombatBehaviorTreeNodeObject");
+    return (void*)&name;
 }
 
 // sub_14087d690  name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorChildSelector<ValueChildSelector> >::LoadGame  // src: LE_MAP (by vtable slot, confidence: high: slot 0x7 of CombatBehaviorTreeNode; the LE vtable of the class has the same number of slots and this function there; 64 of 64 other sourced functions in this slot have the name)
@@ -3111,7 +3030,7 @@ void* CombatBehaviorTreeNodeObjectBase::GetType_CombatBehaviorEquipRangedWeapon(
 void** CombatBehaviorTreeNodeObjectBase::LoadGame_ValueChildSelector(CombatBehaviorThread* src /* src: GUESS (low) */) {
     SKD_FN(14087d690);
     char buf[24];  // src: GUESS (low) // 24-byte scratch passed as the out buffer
-    return ((void**)ByteBuffer_ReserveAdvance((void**)src, (Struct_14055f110*)buf, 1));
+    return ((void**)ByteBuffer_ReserveAdvance((void**)src, (clib::CombatBehaviorStack__ObjectPtr*)buf, 1));
 }
 
 // sub_14087d6b0  name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorDynamicConditionalNode>::LoadGame  // src: LE_MAP (?LoadGame@?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorDynamicConditionalNode@@@@UBEXPAVCombatBehaviorThread@@PAVBGSLoadFormBuffer@@@Z, matched by vtable slot 0x7 of ?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorDynamicConditionalNode@@ +1 more)
@@ -3120,7 +3039,7 @@ void* CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorDynamicConditiona
     SKD_FN(14087d6b0);
     unsigned char header[16];  // src: GUESS (medium)
     // ByteBuffer::ReserveAdvance(target, header, 16)
-    ByteBuffer_ReserveAdvance((void**)target, (Struct_14055f110*)header, 0x10);
+    ByteBuffer_ReserveAdvance((void**)target, (clib::CombatBehaviorStack__ObjectPtr*)header, 0x10);
     unsigned headerOffset = ((Struct_140879be0_rec*)header)->bufferOffset;  // src: GUESS (medium)
     CombatBehaviorDynamicConditionalNode_ctor(*(char**)target + headerOffset, 0.0);
     // tail call: CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorIdle
@@ -3132,7 +3051,7 @@ void* CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorDynamicConditiona
 void** CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorEquipObject(void** self /* src: GUESS (low) */) {
     SKD_FN(14087d700);
     void* outBuf[3];  // src: GUESS (low) 24-byte scratch buffer for the callee
-    return ((void**)ByteBuffer_ReserveAdvance(self, (Struct_14055f110*)outBuf, 1));
+    return ((void**)ByteBuffer_ReserveAdvance(self, (clib::CombatBehaviorStack__ObjectPtr*)outBuf, 1));
 }
 
 // sub_14087d720  name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorEquipRangedWeapon>::LoadGame  // src: LE_MAP (by vtable slot, confidence: high: slot 0x7 of CombatBehaviorTreeNode; the LE vtable of the class has the same number of slots and this function there; 64 of 64 other sourced functions in this slot have the name)
@@ -3140,7 +3059,7 @@ void** CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorEquipObject(void
 void** CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorEquipRangedWeapon(void** self /* src: GUESS (medium) */) {
     SKD_FN(14087d720);
     void* out[3];  // src: GUESS (medium) scratch buffer passed to sub_14055f110
-    return ((void**)ByteBuffer_ReserveAdvance(self, (Struct_14055f110*)out, 1));
+    return ((void**)ByteBuffer_ReserveAdvance(self, (clib::CombatBehaviorStack__ObjectPtr*)out, 1));
 }
 
 // sub_14087d740  name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorEquipShout>::LoadGame  // src: LE_MAP (by vtable slot, confidence: high: slot 0x7 of CombatBehaviorTreeNode; the LE vtable of the class has the same number of slots and this function there; 64 of 64 other sourced functions in this slot have the name)
@@ -3148,7 +3067,7 @@ void** CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorEquipRangedWeapo
 void** CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorEquipShout(CombatBehaviorThread* self /* src: GUESS (high) */) {
     SKD_FN(14087d740);
     void* outBuf[3];  // src: GUESS (medium) 24-byte out-buffer passed to sub_14055f110
-    return ((void**)ByteBuffer_ReserveAdvance((void**)self, (Struct_14055f110*)outBuf, 1));
+    return ((void**)ByteBuffer_ReserveAdvance((void**)self, (clib::CombatBehaviorStack__ObjectPtr*)outBuf, 1));
 }
 
 // sub_14087d760  name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorEquipSpell>::LoadGame  // src: LE_MAP (by vtable slot, confidence: high: slot 0x7 of CombatBehaviorTreeNode; the LE vtable of the class has the same number of slots and this function there; 64 of 64 other sourced functions in this slot have the name)
@@ -3156,7 +3075,7 @@ void** CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorEquipShout(Comba
 void** CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorEquipSpell(void** obj /* src: GUESS (medium) */) {
     SKD_FN(14087d760);
     void* outBuf[3];  // src: GUESS (medium) 24-byte stack out-buffer
-    return ((void**)ByteBuffer_ReserveAdvance(obj, (Struct_14055f110*)outBuf, 1));
+    return ((void**)ByteBuffer_ReserveAdvance(obj, (clib::CombatBehaviorStack__ObjectPtr*)outBuf, 1));
 }
 
 // sub_14087d780  name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorPause>::LoadGame  // src: LE_MAP (by vtable slot, confidence: high: slot 0x7 of CombatBehaviorTreeNode; the LE vtable of the class has the same number of slots and this function there; 64 of 64 other sourced functions in this slot have the name)
@@ -3164,7 +3083,7 @@ void** CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorEquipSpell(void*
 void** CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorPause(void** buffer /* src: GUESS (low) */) {
     SKD_FN(14087d780);
     char outBuf[24];  // src: GUESS (medium) 24-byte stack out-buffer passed to callee
-    return ((void**)ByteBuffer_ReserveAdvance(buffer, (Struct_14055f110*)outBuf, 1));
+    return ((void**)ByteBuffer_ReserveAdvance(buffer, (clib::CombatBehaviorStack__ObjectPtr*)outBuf, 1));
 }
 
 // sub_14087d7a0  name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorSpawnParallel>::LoadGame  // src: LE_MAP (?LoadGame@?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorSpawnParallel@@@@UBEXPAVCombatBehaviorThread@@PAVBGSLoadFormBuffer@@@Z, matched by vtable slot 0x7 of ?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorSpawnParallel@@ +1 more)
@@ -3172,7 +3091,7 @@ void** CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorPause(void** buf
 void* CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorSpawnParallel(CombatBehaviorThread* holder /* src: GUESS (low) */, BGSLoadGameBuffer* loadArg /* src: GUESS (low) */) {
     SKD_FN(14087d7a0);
     char reserved[0x28];  // src: GUESS (medium) ReserveAdvance output buffer
-    ByteBuffer_ReserveAdvance((void**)holder, (Struct_14055f110*)reserved, 0x28);
+    ByteBuffer_ReserveAdvance((void**)holder, (clib::CombatBehaviorStack__ObjectPtr*)reserved, 0x28);
     Struct_14087d7a0_entry* entry = (Struct_14087d7a0_entry*)(*(char**)holder + ((Struct_140879be0_rec*)reserved)->bufferOffset);  // src: GUESS (medium) entry object resolved from holder
     try {
         BSTArrayHeapAllocator_ctor((char*)entry);
@@ -3293,21 +3212,10 @@ char CombatBehaviorTreeNodeObjectBase::Exit_CombatBehaviorDodgeThreat(CombatBeha
 }
 
 // sub_14087f6a0  name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorDodgeThreat>::GetType  // src: LE_MAP (?GetType@?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorDodgeThreat@@@@UBEABVBSFixedString@@XZ, matched by vtable slot 0x9 of ?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorDodgeThreat@@ +1 more)
-// Thread-safe function-local static "CombatBehaviorTreeNodeObject" accessor (magic-static init guard).
 void* CombatBehaviorTreeNodeObjectBase::GetType_CombatBehaviorDodgeThreat() {
     SKD_FN(14087f6a0);
-    if (CombatBehaviorTreeNodeObjectBase_GetType_7f6a0_guard <= *(int*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x2a08))
-        return CombatBehaviorTreeNodeObjectBase_GetType_7f6a0_static_data;
-    crt_Init_thread_header(&CombatBehaviorTreeNodeObjectBase_GetType_7f6a0_guard);
-    if (CombatBehaviorTreeNodeObjectBase_GetType_7f6a0_guard != -1)
-        return CombatBehaviorTreeNodeObjectBase_GetType_7f6a0_static_data;
-    {
-        // Guard scope: the static is constructed once, then the guard is released by InitFooter.
-        InitFooter f = {&CombatBehaviorTreeNodeObjectBase_GetType_7f6a0_guard};
-        BSFixedString_ctor_b0f90((char**)CombatBehaviorTreeNodeObjectBase_GetType_7f6a0_static_data, "CombatBehaviorTreeNodeObject");
-        crt_atexit(dtor_1417a2010);
-    }
-    return CombatBehaviorTreeNodeObjectBase_GetType_7f6a0_static_data;
+    static StaticFixedName name("CombatBehaviorTreeNodeObject");
+    return (void*)&name;
 }
 
 // sub_14087f7a0  name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorDodgeThreat>::LoadGame  // src: LE_MAP (?LoadGame@?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorDodgeThreat@@@@UBEXPAVCombatBehaviorThread@@PAVBGSLoadFormBuffer@@@Z, matched by vtable slot 0x7 of ?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorDodgeThreat@@ +1 more)
@@ -3317,7 +3225,7 @@ void** CombatBehaviorTreeNodeObjectBase::LoadGame(void** buf /* src: GUESS (medi
         unsigned long long a;
         unsigned int b;
     } slot;  // src: GUESS (medium) scratch filled by sub_14055f110 (reserve result)
-    ByteBuffer_ReserveAdvance(buf, (Struct_14055f110*)&slot, 0x30);
+    ByteBuffer_ReserveAdvance(buf, (clib::CombatBehaviorStack__ObjectPtr*)&slot, 0x30);
     Struct_14087f7a0_rec* rec = (Struct_14087f7a0_rec*)(*(char**)buf + slot.b);  // src: GUESS (medium) 0x30-byte record being zeroed
     rec->unk00 = 0;
     rec->unk08 = 0;
@@ -3437,7 +3345,7 @@ void CombatBehaviorTreeNodeObjectBase::Exit_CombatBehaviorBlockAttack(CombatBeha
     SKD_FN(140881900);
     (void)(this);
     // actor context reached through the TLS block at +0x158, then +0x20
-    Struct_140877130* actorCtx /* src: GUESS (medium) */ = (Struct_140877130*)((Struct_140881900_unk158*)(((Struct_140881900_currentThread*)tls_currentThread)->controller))->combatController;
+    CombatController* actorCtx /* src: GUESS (medium) */ = (CombatController*)((Struct_140881900_unk158*)(((Struct_140881900_currentThread*)tls_currentThread)->controller))->combatController;
     HandlePair hp /* src: GUESS (medium) */;
     if (actorCtx->cacheCount) {
         hp.obj = (char*)actorCtx->cachedAttacker;
@@ -3454,23 +3362,10 @@ void CombatBehaviorTreeNodeObjectBase::Exit_CombatBehaviorBlockAttack(CombatBeha
 }
 
 // sub_140881b80  name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorBlock>::GetType  // src: LE_MAP (?GetType@?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorBlock@@@@UBEABVBSFixedString@@XZ, pair by vtable; it stands only in the vtables of this class and of those that derive from it; CommonLib: CombatBehaviorTreeNodeObject<...>::GetType)
-// RTTI class: ?$CombatBehaviorTreeNodeObject@VCombatBehaviorBlock@@
-// Returns the function-local static BSFixedString "CombatBehaviorTreeNodeObject" (thread-safe magic static:
-// epoch check against TLS +0x2a08, _Init_thread_header/footer, atexit dtor).
 void* CombatBehaviorTreeNodeObjectBase::GetType_CombatBehaviorBlock() {
     SKD_FN(140881b80);
-    char** tlsTable = (char**)__readgsqword(0x58);  // src: GUESS (medium) (TLS block table indexed by _tls_index)
-    if (CombatBehaviorTreeNodeObjectBase_CombatBehaviorBlock_GetType_guard <= *(int*)(tlsTable[_tls_index] + 0x2A08))
-        return CombatBehaviorTreeNodeObjectBase_CombatBehaviorBlock_GetType_static_data;
-    crt_Init_thread_header(&CombatBehaviorTreeNodeObjectBase_CombatBehaviorBlock_GetType_guard);
-    if (CombatBehaviorTreeNodeObjectBase_CombatBehaviorBlock_GetType_guard != -1)
-        return CombatBehaviorTreeNodeObjectBase_CombatBehaviorBlock_GetType_static_data;
-    {
-        InitFooter_140881b80 footer = {&CombatBehaviorTreeNodeObjectBase_CombatBehaviorBlock_GetType_guard};  // src: GUESS (medium) (scope guard that runs _Init_thread_footer)
-        BSFixedString_ctor_b0f90((char**)CombatBehaviorTreeNodeObjectBase_CombatBehaviorBlock_GetType_static_data, "CombatBehaviorTreeNodeObject");
-        crt_atexit(BSFixedString_Release_On_a2060);
-    }
-    return CombatBehaviorTreeNodeObjectBase_CombatBehaviorBlock_GetType_static_data;
+    static StaticFixedName name("CombatBehaviorTreeNodeObject");
+    return (void*)&name;
 }
 
 // sub_140881d60  name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorBash>::LoadGame  // src: LE_MAP (by vtable slot, confidence: high: slot 0x7 of CombatBehaviorTreeNode; the LE vtable of the class has the same number of slots and this function there; 64 of 64 other sourced functions in this slot have the name)
@@ -3478,7 +3373,7 @@ void* CombatBehaviorTreeNodeObjectBase::GetType_CombatBehaviorBlock() {
 void** CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorBash(CombatBehaviorThread* src /* src: GUESS (medium) */) {
     SKD_FN(140881d60);
     char outBuf[24];  // src: GUESS (medium) scratch out-buffer for sub_14055f110
-    return ((void**)ByteBuffer_ReserveAdvance((void**)src, (Struct_14055f110*)outBuf, 1));
+    return ((void**)ByteBuffer_ReserveAdvance((void**)src, (clib::CombatBehaviorStack__ObjectPtr*)outBuf, 1));
 }
 
 // sub_140881d80  name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorBlock>::LoadGame  // src: LE_MAP (?LoadGame@?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorBlock@@@@UBEXPAVCombatBehaviorThread@@PAVBGSLoadFormBuffer@@@Z, matched by vtable slot 0x7 of ?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorBlock@@ +1 more)
@@ -3486,9 +3381,9 @@ void** CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorBash(CombatBehav
 void CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorBlock(CombatBehaviorThread* owner /* src: GUESS (medium) */, BGSLoadGameBuffer* stream /* src: GUESS (medium) */) {
     SKD_FN(140881d80);
     __int64 record[3];  // src: GUESS (medium)
-    ByteBuffer_ReserveAdvance((void**)owner, (Struct_14055f110*)record, 0x18);
+    ByteBuffer_ReserveAdvance((void**)owner, (clib::CombatBehaviorStack__ObjectPtr*)record, 0x18);
     // Offset of the zeroed slots comes from the 8-byte field at record+8.
-    unsigned dataOffset = ((Struct_14055f110*)record)->offset;  // src: GUESS (medium) [retyped member Struct_14055f110: GUESS (confidence: low), read off the code]
+    unsigned dataOffset = ((clib::CombatBehaviorStack__ObjectPtr*)record)->pos;  // src: GUESS (medium) [retyped member clib::CombatBehaviorStack__ObjectPtr: GUESS (confidence: low), read off the code]
     *(unsigned long long*)(*(char**)owner + dataOffset) = 0;
     *(unsigned long long*)(*(char**)owner + dataOffset + 8) = 0;
     *(unsigned long long*)(*(char**)owner + dataOffset + 16) = 0;
@@ -3504,7 +3399,7 @@ void* CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorBlockAttack(Comba
     SKD_FN(140881e00);
     (void)(this);
     unsigned char buf[16];  // src: GUESS (medium) scratch copy of the object header
-    ByteBuffer_ReserveAdvance((void**)obj, (Struct_14055f110*)buf, 0x10);
+    ByteBuffer_ReserveAdvance((void**)obj, (clib::CombatBehaviorStack__ObjectPtr*)buf, 0x10);
     // slot offset comes from the header copy, so it is read from buf rather than obj
     Struct_140881e00_slot* slot = (Struct_140881e00_slot*)((*(char**)obj) + ((Struct_140879be0_rec*)buf)->bufferOffset);  // src: GUESS (medium) 16-byte slot being zeroed
     slot->unk00 = 0;
@@ -3563,8 +3458,8 @@ void CombatBehaviorTreeNodeObjectBase::Update_CombatBehaviorBlockAttack(CombatBe
     SKD_FN(140882010);
     (void)(this);
     float* timer = (float*)(*(char**)node + node->stackPos);  // src: GUESS (medium)
-    Struct_140882010* mgr = (Struct_140882010*)tls_currentThread;  // src: GUESS (medium)
-    Struct_140877130* subObj = (Struct_140877130*)((Struct_140882010_unk158*)mgr->unk158)->combatController;  // src: GUESS (medium)
+    CombatBehaviorThread* mgr = (CombatBehaviorThread*)tls_currentThread;  // src: GUESS (medium)
+    CombatController* subObj = (CombatController*)((Struct_140882010_unk158*)mgr->controller)->combatController;  // src: GUESS (medium)
 
     HandleOrPtr handleOrPtr;  // src: GUESS (medium)
     char* resolvedPtr;  // src: GUESS (medium)
@@ -3877,156 +3772,59 @@ void CombatBehaviorTreeNodeObjectBase::Exit_CombatBehaviorSurround(CombatBehavio
 }
 
 // sub_14088af10  name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorChildSelector<ConditionalChildSelector> >::GetType  // src: LE_MAP (?GetType@?$CombatBehaviorTreeNodeObjectBase@V?$CombatBehaviorChildSelector@VConditionalChildSelector@@@@@@UBEABVBSFixedString@@XZ, pair by vtable; it stands only in the vtables of this class and of those that derive from it; CommonLib: CombatBehaviorTreeNodeObject<...>::GetType)
-// RTTI class: ?$CombatBehaviorTreeNodeObject@V?$CombatBehaviorChildSelector@VConditionalChildSelector@@@@
-// Returns the function-local static BSFixedString "CombatBehaviorTreeNodeObject" (thread-safe magic static:
-// epoch check against TLS +0x2a08, _Init_thread_header/footer, atexit dtor).
 void* CombatBehaviorTreeNodeObjectBase::GetType_ConditionalChildSelector() {
     SKD_FN(14088af10);
-    char** tlsBlock = (char**)__readgsqword(0x58);  // src: GUESS (medium) per-thread block pointer from gs:[0x58]
-    // Fast path: guard epoch already initialised for this thread.
-    if (CombatBehaviorTreeNodeObjectBase_GetType_8af10_guard <= *(int*)(tlsBlock[_tls_index] + 0x2A08))
-        return CombatBehaviorTreeNodeObjectBase_GetType_8af10_static_data;
-    crt_Init_thread_header(&CombatBehaviorTreeNodeObjectBase_GetType_8af10_guard);
-    if (CombatBehaviorTreeNodeObjectBase_GetType_8af10_guard != -1)
-        return CombatBehaviorTreeNodeObjectBase_GetType_8af10_static_data;
-    {
-        InitFooter footer = {&CombatBehaviorTreeNodeObjectBase_GetType_8af10_guard};  // src: GUESS (low) scope guard that runs the init footer on exit
-        BSFixedString_ctor_b0f90((char**)CombatBehaviorTreeNodeObjectBase_GetType_8af10_static_data, "CombatBehaviorTreeNodeObject");
-        crt_atexit(BSFixedString_Release_On_a20c0);
-    }
-    return CombatBehaviorTreeNodeObjectBase_GetType_8af10_static_data;
+    static StaticFixedName name("CombatBehaviorTreeNodeObject");
+    return (void*)&name;
 }
 
 // sub_14088afa0  name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorChildSelector<RandomValueChildSelector> >::GetType  // src: LE_MAP (?GetType@?$CombatBehaviorTreeNodeObjectBase@V?$CombatBehaviorChildSelector@VRandomValueChildSelector@@@@@@UBEABVBSFixedString@@XZ, matched by vtable slot 0x9 of ?$CombatBehaviorTreeNodeObjectBase@V?$CombatBehaviorChildSelector@VRandomValueChildSelector@@@@ +1 more)
-// sub_14088afa0: thread-safe function-local static accessor for CombatBehaviorTreeNodeObject (returns &obj).
 void* CombatBehaviorTreeNodeObjectBase::GetType_RandomValueChildSelector() {
     SKD_FN(14088afa0);
-    EhGuard ehGuard;  // src: GUESS (medium) (unwinding guard, no body)
-    unsigned long long tlsSlotIndex = g_tls_index;  // src: GUESS (medium) (TLS slot index for the per-thread block)
-    char* tebTlsArray = (char*)__readgsqword(0x58);  // src: GUESS (medium) (TEB thread-local storage pointer)
-    Struct_14088afa0_moduleTlsBlock* moduleTlsBlock = (Struct_14088afa0_moduleTlsBlock*)*(char**)(tebTlsArray + tlsSlotIndex * 8);  // src: GUESS (medium) (per-thread block for this module)
-    // Fast path: init already completed (guard value >= 0 means done).
-    if (CombatBehaviorTreeNodeObjectBase_GetType_8afa0_guard <= moduleTlsBlock->initThreadEpoch)
-        return CombatBehaviorTreeNodeObjectBase_GetType_8afa0_static_data;
-    crt_Init_thread_header(&CombatBehaviorTreeNodeObjectBase_GetType_8afa0_guard);
-    if (CombatBehaviorTreeNodeObjectBase_GetType_8afa0_guard != -1)
-        return CombatBehaviorTreeNodeObjectBase_GetType_8afa0_static_data;
-    BSFixedString_ctor_b0f90((char**)CombatBehaviorTreeNodeObjectBase_GetType_8afa0_static_data, "CombatBehaviorTreeNodeObject");
-    crt_atexit(BSFixedString_Release_On_a20d0);
-    crt_Init_thread_footer(&CombatBehaviorTreeNodeObjectBase_GetType_8afa0_guard);
-    return CombatBehaviorTreeNodeObjectBase_GetType_8afa0_static_data;
+    static StaticFixedName name("CombatBehaviorTreeNodeObject");
+    return (void*)&name;
 }
 
 // sub_14088b1e0  name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorCircleDistant>::GetType  // src: LE_MAP (?GetType@?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorCircleDistant@@@@UBEABVBSFixedString@@XZ, pair by vtable; it stands only in the vtables of this class and of those that derive from it; CommonLib: CombatBehaviorTreeNodeObject<...>::GetType)
-// RTTI class: ?$CombatBehaviorTreeNodeObject@VCombatBehaviorCircleDistant@@
-// Returns the function-local static BSFixedString "CombatBehaviorTreeNodeObject" (thread-safe magic static:
-// epoch check against TLS +0x2a08, _Init_thread_header/footer, atexit dtor).
 void* CombatBehaviorTreeNodeObjectBase::GetType_CombatBehaviorCircleDistant() {
     SKD_FN(14088b1e0);
-    char** tlsPointers = (char**)__readgsqword(0x58);  // src: GUESS (medium) TEB ThreadLocalStoragePointer array
-    // Fast path: guard already initialised for this thread's epoch.
-    if (CombatBehaviorTreeNodeObjectBase_GetType_8b1e0_guard <= *(int*)(tlsPointers[_tls_index] + 0x2A08))
-        return CombatBehaviorTreeNodeObjectBase_GetType_8b1e0_static_data;
-    crt_Init_thread_header(&CombatBehaviorTreeNodeObjectBase_GetType_8b1e0_guard);
-    if (CombatBehaviorTreeNodeObjectBase_GetType_8b1e0_guard != -1)
-        return CombatBehaviorTreeNodeObjectBase_GetType_8b1e0_static_data;
-    {
-        InitFooter footer = {&CombatBehaviorTreeNodeObjectBase_GetType_8b1e0_guard};  // src: GUESS (medium) scope guard that runs _Init_thread_footer
-        BSFixedString_ctor_b0f90((char**)CombatBehaviorTreeNodeObjectBase_GetType_8b1e0_static_data, "CombatBehaviorTreeNodeObject");
-        crt_atexit(BSFixedString_Release_On_a2110);
-    }
-    return CombatBehaviorTreeNodeObjectBase_GetType_8b1e0_static_data;
+    static StaticFixedName name("CombatBehaviorTreeNodeObject");
+    return (void*)&name;
 }
 
 // sub_14088b270  name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorFallback>::GetType  // src: LE_MAP (?GetType@?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorFallback@@@@UBEABVBSFixedString@@XZ, matched by vtable slot 0x9 of ?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorFallback@@ +1 more)
-// Function-local static accessor for "CombatBehaviorTreeNodeObject" with thread-safe init and atexit dtor.
 void* CombatBehaviorTreeNodeObjectBase::GetType_CombatBehaviorFallback() {
     SKD_FN(14088b270);
-    if (CombatBehaviorTreeNodeObjectBase_CombatBehaviorFallback_GetType_guard <= *(int*)(*((char**)__readgsqword(0x58) + _tls_index) + 0x2a08))
-        return CombatBehaviorTreeNodeObjectBase_CombatBehaviorFallback_GetType_static_data;
-    crt_Init_thread_header(&CombatBehaviorTreeNodeObjectBase_CombatBehaviorFallback_GetType_guard);
-    if (CombatBehaviorTreeNodeObjectBase_CombatBehaviorFallback_GetType_guard != -1)
-        return CombatBehaviorTreeNodeObjectBase_CombatBehaviorFallback_GetType_static_data;
-    try {
-        BSFixedString_ctor_b0f90((char**)CombatBehaviorTreeNodeObjectBase_CombatBehaviorFallback_GetType_static_data, "CombatBehaviorTreeNodeObject");
-        crt_atexit(BSFixedString_Release_On_a2120);
-    } catch (...) {
-        throw;
-    }
-    crt_Init_thread_footer(&CombatBehaviorTreeNodeObjectBase_CombatBehaviorFallback_GetType_guard);
-    return CombatBehaviorTreeNodeObjectBase_CombatBehaviorFallback_GetType_static_data;
+    static StaticFixedName name("CombatBehaviorTreeNodeObject");
+    return (void*)&name;
 }
 
 // sub_14088b300  name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorFallbackToRanged>::GetType  // src: LE_MAP (?GetType@?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorFallbackToRanged@@@@UBEABVBSFixedString@@XZ, pair by vtable; it stands only in the vtables of this class and of those that derive from it; CommonLib: CombatBehaviorTreeNodeObject<...>::GetType)
-// RTTI class: ?$CombatBehaviorTreeNodeObject@VCombatBehaviorFallbackToRanged@@
-// Returns the function-local static BSFixedString "CombatBehaviorTreeNodeObject" (thread-safe magic static:
-// epoch check against TLS +0x2a08, _Init_thread_header/footer, atexit dtor).
 void* CombatBehaviorTreeNodeObjectBase::GetType_CombatBehaviorFallbackToRanged() {
     SKD_FN(14088b300);
-    // TLS block of the current thread; the per-thread epoch lives at +0x2a08
-    char** tlsBlock = (char**)__readgsqword(0x58);  // src: GUESS (medium) TLS block pointer
-    if (CombatBehaviorTreeNodeObjectBase_GetType_8b300_guard <= *(int*)(tlsBlock[_tls_index] + 0x2A08))
-        return CombatBehaviorTreeNodeObjectBase_GetType_8b300_static_data;
-    crt_Init_thread_header(&CombatBehaviorTreeNodeObjectBase_GetType_8b300_guard);
-    if (CombatBehaviorTreeNodeObjectBase_GetType_8b300_guard != -1)
-        return CombatBehaviorTreeNodeObjectBase_GetType_8b300_static_data;
-    {
-        // Scope guard that runs the init footer once the static has been constructed
-        InitFooter_14088b300 footer = {&CombatBehaviorTreeNodeObjectBase_GetType_8b300_guard};  // src: GUESS (high) RAII footer for the magic static
-        BSFixedString_ctor_b0f90((char**)CombatBehaviorTreeNodeObjectBase_GetType_8b300_static_data, "CombatBehaviorTreeNodeObject");
-        crt_atexit(BSFixedString_Release_On_a2130);
-    }
-    return CombatBehaviorTreeNodeObjectBase_GetType_8b300_static_data;
+    static StaticFixedName name("CombatBehaviorTreeNodeObject");
+    return (void*)&name;
 }
 
 // sub_14088b390  name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorReposition>::GetType  // src: LE_MAP (?GetType@?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorReposition@@@@UBEABVBSFixedString@@XZ, pair by vtable; it stands only in the vtables of this class and of those that derive from it; CommonLib: CombatBehaviorTreeNodeObject<...>::GetType)
-// RTTI class: ?$CombatBehaviorTreeNodeObject@VCombatBehaviorReposition@@
-// Returns the function-local static BSFixedString "CombatBehaviorTreeNodeObject" (thread-safe magic static:
-// epoch check against TLS +0x2a08, _Init_thread_header/footer, atexit dtor).
 void* CombatBehaviorTreeNodeObjectBase::GetType_CombatBehaviorReposition() {
     SKD_FN(14088b390);
-    // Per-thread TLS block; the guard epoch lives at +0x2A08 in it.
-    char** tlsArray = (char**)__readgsqword(0x58);  // src: GUESS (medium)
-    if (CombatBehaviorTreeNodeObjectBase_GetType_8b390_guard <= *(int*)(tlsArray[_tls_index] + 0x2A08))
-        return CombatBehaviorTreeNodeObjectBase_GetType_8b390_static_data;
-    crt_Init_thread_header(&CombatBehaviorTreeNodeObjectBase_GetType_8b390_guard);
-    if (CombatBehaviorTreeNodeObjectBase_GetType_8b390_guard != -1)
-        return CombatBehaviorTreeNodeObjectBase_GetType_8b390_static_data;
-    {
-        InitFooter_14088b390 footer = {&CombatBehaviorTreeNodeObjectBase_GetType_8b390_guard};  // src: GUESS (medium) (scope guard for the init)
-        BSFixedString_ctor_b0f90((char**)CombatBehaviorTreeNodeObjectBase_GetType_8b390_static_data, "CombatBehaviorTreeNodeObject");
-        crt_atexit(BSFixedString_Release_On_a2140);
-    }
-    return CombatBehaviorTreeNodeObjectBase_GetType_8b390_static_data;
+    static StaticFixedName name("CombatBehaviorTreeNodeObject");
+    return (void*)&name;
 }
 
 // sub_14088b420  name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorSurround>::GetType  // src: LE_MAP (?GetType@?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorSurround@@@@UBEABVBSFixedString@@XZ, pair by vtable; it stands only in the vtables of this class and of those that derive from it; CommonLib: CombatBehaviorTreeNodeObject<...>::GetType)
-// RTTI class: ?$CombatBehaviorTreeNodeObject@VCombatBehaviorSurround@@
-// Returns the function-local static BSFixedString "CombatBehaviorTreeNodeObject" (thread-safe magic static:
-// epoch check against TLS +0x2a08, _Init_thread_header/footer, atexit dtor).
 void* CombatBehaviorTreeNodeObjectBase::GetType_CombatBehaviorSurround() {
     SKD_FN(14088b420);
-    // per-thread block array; indexed by _tls_index to reach this thread's epoch slot
-    char** tlsBlocks = (char**)__readgsqword(0x58);  // src: GUESS (medium) (TLS block array indexed by _tls_index)
-    if (CombatBehaviorTreeNodeObjectBase_CombatBehaviorSurround_GetType_guard <= *(int*)(tlsBlocks[_tls_index] + 0x2A08))
-        return CombatBehaviorTreeNodeObjectBase_CombatBehaviorSurround_GetType_static_data;
-    crt_Init_thread_header(&CombatBehaviorTreeNodeObjectBase_CombatBehaviorSurround_GetType_guard);
-    if (CombatBehaviorTreeNodeObjectBase_CombatBehaviorSurround_GetType_guard != -1)
-        return CombatBehaviorTreeNodeObjectBase_CombatBehaviorSurround_GetType_static_data;
-    {
-        // scope guard ensures the init footer runs after construction
-        InitFooter_14088b420 footer = {&CombatBehaviorTreeNodeObjectBase_CombatBehaviorSurround_GetType_guard};  // src: GUESS (low) (scope guard for the init footer)
-        BSFixedString_ctor_b0f90((char**)CombatBehaviorTreeNodeObjectBase_CombatBehaviorSurround_GetType_static_data, "CombatBehaviorTreeNodeObject");
-        crt_atexit(BSFixedString_Release_On_a2150);
-    }
-    return CombatBehaviorTreeNodeObjectBase_CombatBehaviorSurround_GetType_static_data;
+    static StaticFixedName name("CombatBehaviorTreeNodeObject");
+    return (void*)&name;
 }
 
 // sub_14088b8b0  name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorChildSelector<ConditionalChildSelector> >::LoadGame  // src: LE_MAP (by vtable slot, confidence: high: slot 0x7 of CombatBehaviorTreeNode; the LE vtable of the class has the same number of slots and this function there; 64 of 64 other sourced functions in this slot have the name)
 void** CombatBehaviorTreeNodeObjectBase::LoadGame_ConditionalChildSelector(void** source /* src: GUESS (medium) */) {
     SKD_FN(14088b8b0);
     void* buf[3];  // src: GUESS (low) scratch array for the callee's single-element output
-    return ((void**)ByteBuffer_ReserveAdvance(source, (Struct_14055f110*)buf, 1));
+    return ((void**)ByteBuffer_ReserveAdvance(source, (clib::CombatBehaviorStack__ObjectPtr*)buf, 1));
 }
 
 // sub_14088b8d0  name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorChildSelector<RandomValueChildSelector> >::LoadGame  // src: LE_MAP (?LoadGame@?$CombatBehaviorTreeNodeObjectBase@V?$CombatBehaviorChildSelector@VRandomValueChildSelector@@@@@@UBEXPAVCombatBehaviorThread@@PAVBGSLoadFormBuffer@@@Z, matched by vtable slot 0x7 of ?$CombatBehaviorTreeNodeObjectBase@V?$CombatBehaviorChildSelector@VRandomValueChildSelector@@@@ +1 more)
@@ -4034,7 +3832,7 @@ void** CombatBehaviorTreeNodeObjectBase::LoadGame_ConditionalChildSelector(void*
 void CombatBehaviorTreeNodeObjectBase::LoadGame_RandomValueChildSelector(CombatBehaviorThread* self /* src: GUESS (medium) */, BGSLoadGameBuffer* stream /* src: GUESS (low) */) {
     SKD_FN(14088b8d0);
     Tmp_14088b8d0 t;  // src: GUESS (medium) (scratch buffer filled by the init call)
-    ByteBuffer_ReserveAdvance((void**)self, (Struct_14055f110*)t.buf, 8);
+    ByteBuffer_ReserveAdvance((void**)self, (clib::CombatBehaviorStack__ObjectPtr*)t.buf, 8);
     // clear the dword at the offset returned by the init call
     *(unsigned*)(self->stack.buffer + (size_t)t.index + 4) = 0;
     sub_14086fd50(self->stack.buffer + 4 + (size_t)self->stackPos, (char*)stream);
@@ -4045,8 +3843,8 @@ void CombatBehaviorTreeNodeObjectBase::LoadGame_RandomValueChildSelector(CombatB
 void* CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorAdvance(void** self, BGSLoadGameBuffer* extra /* src: GUESS (low) */) {
     SKD_FN(14088b930);
     unsigned char outRec[0x20];  // src: GUESS (medium) out-record filled by sub_14055f110
-    ByteBuffer_ReserveAdvance(self, (Struct_14055f110*)outRec, 0x20);
-    unsigned slotOffset = ((Struct_14055f110*)outRec)->offset;  // src: GUESS (medium) slot offset within *self [retyped member Struct_14055f110: GUESS (confidence: low), read off the code]
+    ByteBuffer_ReserveAdvance(self, (clib::CombatBehaviorStack__ObjectPtr*)outRec, 0x20);
+    unsigned slotOffset = ((clib::CombatBehaviorStack__ObjectPtr*)outRec)->pos;  // src: GUESS (medium) slot offset within *self [retyped member clib::CombatBehaviorStack__ObjectPtr: GUESS (confidence: low), read off the code]
     // clear the 32-byte slot at *self + slotOffset
     Struct_14088b930_slot* slot = (Struct_14088b930_slot*)((char*)*self + slotOffset);  // src: GUESS (medium) 32-byte slot to clear
     slot->unk00 = 0;
@@ -4062,7 +3860,7 @@ void* CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorAdvance(void** se
 long long CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorBackoff(void** owner /* src: GUESS (medium) base of the slot table */, BGSLoadGameBuffer* stream /* src: GUESS (medium) passed to both helpers */) {
     SKD_FN(14088b990);
     unsigned char buf[16];  // src: GUESS (low) out-buffer filled by ReserveAdvance
-    ByteBuffer_ReserveAdvance(owner, (Struct_14055f110*)buf, 0x10);
+    ByteBuffer_ReserveAdvance(owner, (clib::CombatBehaviorStack__ObjectPtr*)buf, 0x10);
     unsigned offset = ((Struct_140879be0_rec*)buf)->bufferOffset;  // src: GUESS (medium) offset into owner's table
     Struct_1408b2340_subObject* slot = (Struct_1408b2340_subObject*)((char*)*owner + offset);  // src: GUESS (medium) slot being cleared
     slot->path = 0;
@@ -4088,9 +3886,9 @@ long long CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorBackoff(void*
 // sub_14088ba30: fill a 16-byte record at this+off, then swap a refcounted pointer slot (release old on last ref).
 void* CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorCircle(CombatBehaviorThread* owner /* src: GUESS (medium) */, BGSLoadGameBuffer* stream /* src: GUESS (medium) */) {
     SKD_FN(14088ba30);
-    Struct_14055f110 recordBuf;  // 16-byte record filled by sub_14055f110 (src: GUESS (low)) [retyped recordBuf -> Struct_14055f110: GUESS (confidence: low), read off the code]
+    clib::CombatBehaviorStack__ObjectPtr recordBuf;  // 16-byte record filled by sub_14055f110 (src: GUESS (low)) [retyped recordBuf -> clib::CombatBehaviorStack__ObjectPtr: GUESS (confidence: low), read off the code]
     ByteBuffer_ReserveAdvance((void**)owner, &recordBuf, 0x10);  // src: GUESS (low)
-    unsigned recordOffset = recordBuf.offset;  // offset of the record inside owner's buffer (src: GUESS (low))
+    unsigned recordOffset = recordBuf.pos;  // offset of the record inside owner's buffer (src: GUESS (low))
     Struct_1408b2340_subObject* recordSlot = (Struct_1408b2340_subObject*)((char*)*(void**)owner + recordOffset);  // src: GUESS (medium)
     recordSlot->path = 0;
     recordSlot->combatObject = 0;
@@ -4142,9 +3940,9 @@ struct StackSlotReference {
 void CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorCircleDistant(CombatBehaviorThread* self, BGSLoadGameBuffer* stream /* src: GUESS (medium) */) {
     SKD_FN(14088bad0);
     // reserve an empty pointer slot, then point the current slot at the object read from the save
-    Struct_14055f110 space;
+    clib::CombatBehaviorStack__ObjectPtr space;
     ByteBuffer_ReserveAdvance((void**)self, &space, 8);
-    *(void**)(self->stack.buffer + (unsigned)space.offset) = nullptr;
+    *(void**)(self->stack.buffer + (unsigned)space.pos) = nullptr;
     StackSlotReference* slot = (StackSlotReference*)(self->stack.buffer + self->stackPos);
     *slot = ReadTaggedObject_55090(stream);
 }
@@ -4153,9 +3951,9 @@ void CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorCircleDistant(Comb
 __int64 CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorFallback(void** owner /* src: GUESS (medium) */, BGSLoadGameBuffer* stream /* src: GUESS (medium) */) {
     SKD_FN(14088bb60);
     char record[0x18];  // src: GUESS (medium)
-    ByteBuffer_ReserveAdvance(owner, (Struct_14055f110*)record, 0x18);
+    ByteBuffer_ReserveAdvance(owner, (clib::CombatBehaviorStack__ObjectPtr*)record, 0x18);
     // entry lives at the offset the helper wrote into record+8
-    Struct_14088bb60_entry* entry = (Struct_14088bb60_entry*)((char*)*owner + ((Struct_14055f110*)record)->offset);  // src: GUESS (medium) [retyped member Struct_14055f110: GUESS (confidence: low), read off the code]
+    Struct_14088bb60_entry* entry = (Struct_14088bb60_entry*)((char*)*owner + ((clib::CombatBehaviorStack__ObjectPtr*)record)->pos);  // src: GUESS (medium) [retyped member clib::CombatBehaviorStack__ObjectPtr: GUESS (confidence: low), read off the code]
     entry->unk08 = 0;
     entry->unk10 = 0;
     entry->unk00 = 0;
@@ -4181,9 +3979,9 @@ __int64 CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorFallback(void**
 // sub_14088bc10  name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorFallbackToRanged>::LoadGame  // src: FO4_PDB (CombatBehaviorTreeNodeObjectBase<CombatBehaviorFallbackToRanged>::LoadGame, vtable sim 0.77)
 void CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorFallbackToRanged(void** obj /* src: GUESS (medium) */, BGSLoadGameBuffer* stream /* src: GUESS (medium) */) {
     SKD_FN(14088bc10);
-    Struct_14055f110 recordBuf;  // src: GUESS (medium) 0x10-byte record copy [retyped recordBuf -> Struct_14055f110: GUESS (confidence: low), read off the code]
+    clib::CombatBehaviorStack__ObjectPtr recordBuf;  // src: GUESS (medium) 0x10-byte record copy [retyped recordBuf -> clib::CombatBehaviorStack__ObjectPtr: GUESS (confidence: low), read off the code]
     ByteBuffer_ReserveAdvance(obj, &recordBuf, 16);
-    Struct_1408b2340_subObject* slot = (Struct_1408b2340_subObject*)((char*)*obj + recordBuf.offset);  // src: GUESS (medium)
+    Struct_1408b2340_subObject* slot = (Struct_1408b2340_subObject*)((char*)*obj + recordBuf.pos);  // src: GUESS (medium)
     slot->path = 0;
     slot->combatObject = 0;
     Struct_14088b990_refSlot* refSlot = (Struct_14088b990_refSlot*)((char*)*obj + ((Struct_14055fb00_slot*)obj)->stackPos);  // src: GUESS (medium) refcounted ptr slot
@@ -4210,7 +4008,7 @@ long long CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorReposition(vo
         char rest[0x10];
     } buf;  // src: GUESS (medium)
     // reserve the 0x20-byte block, then read back where it landed
-    ByteBuffer_ReserveAdvance(src, (Struct_14055f110*)&buf, 0x20);
+    ByteBuffer_ReserveAdvance(src, (clib::CombatBehaviorStack__ObjectPtr*)&buf, 0x20);
     Struct_14088b930_slot* zeroed = (Struct_14088b930_slot*)((char*)*src + buf.offset);  // src: GUESS (medium)
     // clear the four qwords of the reserved block
     zeroed->unk00 = 0;
@@ -4226,9 +4024,9 @@ long long CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorReposition(vo
 void CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorSurround(CombatBehaviorThread* owner, BGSLoadGameBuffer* stream /* src: GUESS (medium) */) {
     SKD_FN(14088bd10);
     // reserve an empty pointer slot, then point the current slot at the object read from the save
-    Struct_14055f110 space;
+    clib::CombatBehaviorStack__ObjectPtr space;
     ByteBuffer_ReserveAdvance((void**)owner, &space, 8);
-    *(void**)(owner->stack.buffer + (unsigned)space.offset) = nullptr;
+    *(void**)(owner->stack.buffer + (unsigned)space.pos) = nullptr;
     StackSlotReference* slot = (StackSlotReference*)(owner->stack.buffer + owner->stackPos);
     *slot = ReadTaggedObject_55090(stream);
 }
@@ -4459,74 +4257,32 @@ long long CombatBehaviorTreeNodeObjectBase::Exit_CombatBehaviorFindLateralAttack
 }
 
 // sub_140892a00  name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindAllyAttackLocation>::GetType  // src: LE_MAP (?GetType@?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorFindAllyAttackLocation@@@@UBEABVBSFixedString@@XZ, pair by vtable; it stands only in the vtables of this class and of those that derive from it; CommonLib: CombatBehaviorTreeNodeObject<...>::GetType)
-// RTTI class: ?$CombatBehaviorTreeNodeObject@VCombatBehaviorFindAllyAttackLocation@@
-// Returns the function-local static BSFixedString "CombatBehaviorTreeNodeObject" (thread-safe magic static:
-// epoch check against TLS +0x2a08, _Init_thread_header/footer, atexit dtor).
 void* CombatBehaviorTreeNodeObjectBase::GetType_CombatBehaviorFindAllyAttackLocation() {
     SKD_FN(140892a00);
-    // TLS block of the current thread; the per-thread epoch lives at +0x2A08
-    char** tlsBlock = (char**)__readgsqword(0x58);  // src: GUESS (medium)
-    if (CombatBehaviorTreeNodeObjectBase_GetType_92a00_guard <= *(int*)(tlsBlock[_tls_index] + 0x2A08))
-        return CombatBehaviorTreeNodeObjectBase_GetType_92a00_static_data;
-    crt_Init_thread_header(&CombatBehaviorTreeNodeObjectBase_GetType_92a00_guard);
-    if (CombatBehaviorTreeNodeObjectBase_GetType_92a00_guard != -1)
-        return CombatBehaviorTreeNodeObjectBase_GetType_92a00_static_data;
-    {
-        // scope guard that runs the init-footer when construction finishes
-        InitFooter_140892a00 footer = {&CombatBehaviorTreeNodeObjectBase_GetType_92a00_guard};  // src: GUESS (medium)
-        BSFixedString_ctor_b0f90((char**)CombatBehaviorTreeNodeObjectBase_GetType_92a00_static_data, "CombatBehaviorTreeNodeObject");
-        crt_atexit(BSFixedString_Release_On_a21f0);
-    }
-    return CombatBehaviorTreeNodeObjectBase_GetType_92a00_static_data;
+    static StaticFixedName name("CombatBehaviorTreeNodeObject");
+    return (void*)&name;
 }
 
 // sub_140892a90  name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindAttackLocation>::GetType  // src: LE_MAP (?GetType@?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorFindAttackLocation@@@@UBEABVBSFixedString@@XZ, pair by vtable; it stands only in the vtables of this class and of those that derive from it; CommonLib: CombatBehaviorTreeNodeObject<...>::GetType)
-// RTTI class: ?$CombatBehaviorTreeNodeObject@VCombatBehaviorFindAttackLocation@@
-// Returns the function-local static BSFixedString "CombatBehaviorTreeNodeObject" (thread-safe magic static:
-// epoch check against TLS +0x2a08, _Init_thread_header/footer, atexit dtor).
 void* CombatBehaviorTreeNodeObjectBase::GetType_CombatBehaviorFindAttackLocation() {
     SKD_FN(140892a90);
-    char** tls = (char**)__readgsqword(0x58);  // src: GUESS (medium) (TLS block array)
-    if (CombatBehaviorTreeNodeObjectBase_GetType_92a90_guard <= *(int*)(tls[_tls_index] + 0x2A08))
-        return CombatBehaviorTreeNodeObjectBase_GetType_92a90_static_data;
-    crt_Init_thread_header(&CombatBehaviorTreeNodeObjectBase_GetType_92a90_guard);
-    if (CombatBehaviorTreeNodeObjectBase_GetType_92a90_guard != -1)
-        return CombatBehaviorTreeNodeObjectBase_GetType_92a90_static_data;
-    {
-        InitFooter_140892a90 f = {&CombatBehaviorTreeNodeObjectBase_GetType_92a90_guard};  // src: GUESS (medium) (scope guard for the init footer)
-        BSFixedString_ctor_b0f90((char**)CombatBehaviorTreeNodeObjectBase_GetType_92a90_static_data, "CombatBehaviorTreeNodeObject");
-        crt_atexit(BSFixedString_Release_On_a2200);
-    }
-    return CombatBehaviorTreeNodeObjectBase_GetType_92a90_static_data;
+    static StaticFixedName name("CombatBehaviorTreeNodeObject");
+    return (void*)&name;
 }
 
 // sub_140892b20  name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindLateralAttackLocation>::GetType  // src: LE_MAP (?GetType@?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorFindLateralAttackLocation@@@@UBEABVBSFixedString@@XZ, pair by vtable; it stands only in the vtables of this class and of those that derive from it; CommonLib: CombatBehaviorTreeNodeObject<...>::GetType)
-// RTTI class: ?$CombatBehaviorTreeNodeObject@VCombatBehaviorFindLateralAttackLocation@@
-// Returns the function-local static BSFixedString "CombatBehaviorTreeNodeObject" (thread-safe magic static:
-// epoch check against TLS +0x2a08, _Init_thread_header/footer, atexit dtor).
 void* CombatBehaviorTreeNodeObjectBase::GetType_CombatBehaviorFindLateralAttackLocation() {
     SKD_FN(140892b20);
-    // Current thread's TLS block; the per-thread epoch at +0x2a08 is compared against the guard.
-    char** tls = (char**)__readgsqword(0x58);  // src: GUESS (medium)
-    if (CombatBehaviorTreeNodeObjectBase_GetType_92b20_guard <= *(int*)(tls[_tls_index] + 0x2A08))
-        return CombatBehaviorTreeNodeObjectBase_GetType_92b20_static_data;
-    crt_Init_thread_header(&CombatBehaviorTreeNodeObjectBase_GetType_92b20_guard);
-    if (CombatBehaviorTreeNodeObjectBase_GetType_92b20_guard != -1)
-        return CombatBehaviorTreeNodeObjectBase_GetType_92b20_static_data;
-    {
-        InitFooter_140892b20 f = {&CombatBehaviorTreeNodeObjectBase_GetType_92b20_guard};  // src: GUESS (low)
-        BSFixedString_ctor_b0f90((char**)CombatBehaviorTreeNodeObjectBase_GetType_92b20_static_data, "CombatBehaviorTreeNodeObject");
-        crt_atexit(BSFixedString_Release_On_a2210);
-    }
-    return CombatBehaviorTreeNodeObjectBase_GetType_92b20_static_data;
+    static StaticFixedName name("CombatBehaviorTreeNodeObject");
+    return (void*)&name;
 }
 
 // sub_140892cb0  name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindAllyAttackLocation>::LoadGame  // src: LE_MAP (?LoadGame@?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorFindAllyAttackLocation@@@@UBEXPAVCombatBehaviorThread@@PAVBGSLoadFormBuffer@@@Z, matched by vtable slot 0x7 of ?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorFindAllyAttackLocation@@ +1 more)
 __int64 CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorFindAllyAttackLocation(CombatBehaviorThread* owner /* src: GUESS (medium) */, BGSLoadGameBuffer* stream /* src: GUESS (medium) */) {
     SKD_FN(140892cb0);
-    Struct_14055f110 header;  // src: GUESS (low) (16-byte buffer filled by sub_14055f110) [retyped header -> Struct_14055f110: GUESS (confidence: low), read off the code]
+    clib::CombatBehaviorStack__ObjectPtr header;  // src: GUESS (low) (16-byte buffer filled by sub_14055f110) [retyped header -> clib::CombatBehaviorStack__ObjectPtr: GUESS (confidence: low), read off the code]
     ByteBuffer_ReserveAdvance((void**)owner, &header, 16);
-    unsigned dataOffset = header.offset;  // src: GUESS (medium) (offset read from header)
+    unsigned dataOffset = header.pos;  // src: GUESS (medium) (offset read from header)
     Struct_140892cb0_dataSlots* dataSlots = (Struct_140892cb0_dataSlots*)(*(char**)owner + dataOffset);  // src: GUESS (medium) (two 64-bit slots cleared below)
     dataSlots->unk00 = 0;
     dataSlots->unk08 = 0;
@@ -4556,7 +4312,7 @@ long long CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorFindAttackLoc
         unsigned off;
     } slotInfo;  // src: GUESS (low)
     (void)(this);
-    ByteBuffer_ReserveAdvance(self, (Struct_14055f110*)&slotInfo, 8);
+    ByteBuffer_ReserveAdvance(self, (clib::CombatBehaviorStack__ObjectPtr*)&slotInfo, 8);
     *(void**)((char*)*self + slotInfo.off) = 0;
     volatile long** slot = (volatile long**)((char*)*self + ((Struct_14055fb00_slot*)self)->stackPos);  // src: GUESS (medium)
     long long incoming = (long long)ReadTaggedObject_55090(stream);  // src: GUESS (medium)
@@ -4582,7 +4338,7 @@ long long CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorFindLateralAt
         void* p;
         unsigned int off;
     } out /* src: GUESS (medium) */;
-    ByteBuffer_ReserveAdvance((void**)self, (Struct_14055f110*)&out, 8);
+    ByteBuffer_ReserveAdvance((void**)self, (clib::CombatBehaviorStack__ObjectPtr*)&out, 8);
     // Clear the slot whose offset was just computed.
     *(long long*)(self->stack.buffer + out.off) = 0;
     CombatProjectileAimController* newObj = ReadTaggedObject_55090(source);  // src: GUESS (medium)
@@ -4609,7 +4365,7 @@ long long CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorFindLateralAt
 void** CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorSetBlackboardData(void** self /* src: GUESS (low) */) {
     SKD_FN(140892e60);
     char scratch[24];  // src: GUESS (medium) stack buffer passed as the out pointer
-    return ((void**)ByteBuffer_ReserveAdvance(self, (Struct_14055f110*)scratch, 1));
+    return ((void**)ByteBuffer_ReserveAdvance(self, (clib::CombatBehaviorStack__ObjectPtr*)scratch, 1));
 }
 
 // sub_1408931e0  name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindAllyAttackLocation>::Update  // src: LE_MAP (?Update@?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorFindAllyAttackLocation@@@@UBEXPAVCombatBehaviorThread@@@Z, matched by vtable slot 0x4 of ?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorFindAllyAttackLocation@@ +1 more)
@@ -4832,67 +4588,24 @@ long long CombatBehaviorTreeNodeObjectBase::Exit_CombatBehaviorWatchTarget(Comba
 }
 
 // sub_14089dbc0  name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorChase>::GetType  // src: LE_MAP (?GetType@?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorChase@@@@UBEABVBSFixedString@@XZ, pair by vtable; it stands only in the vtables of this class and of those that derive from it; CommonLib: CombatBehaviorTreeNodeObject<...>::GetType)
-// RTTI class: ?$CombatBehaviorTreeNodeObject@VCombatBehaviorChase@@
-// Returns the function-local static BSFixedString "CombatBehaviorTreeNodeObject" (thread-safe magic static:
-// epoch check against TLS +0x2a08, _Init_thread_header/footer, atexit dtor).
 void* CombatBehaviorTreeNodeObjectBase::GetType_CombatBehaviorChase() {
     SKD_FN(14089dbc0);
-    char** teb = (char**)__readgsqword(0x58);  // src: GUESS (medium) thread environment block for TLS lookup
-    if (CombatBehaviorTreeNodeObjectBase_CombatBehaviorChase_GetType_guard <= *(int*)(teb[_tls_index] + 0x2A08))
-        return CombatBehaviorTreeNodeObjectBase_CombatBehaviorChase_GetType_static_data;
-    crt_Init_thread_header(&CombatBehaviorTreeNodeObjectBase_CombatBehaviorChase_GetType_guard);
-    if (CombatBehaviorTreeNodeObjectBase_CombatBehaviorChase_GetType_guard != -1)
-        return CombatBehaviorTreeNodeObjectBase_CombatBehaviorChase_GetType_static_data;
-    {
-        InitFooter footer = {&CombatBehaviorTreeNodeObjectBase_CombatBehaviorChase_GetType_guard};  // src: GUESS (low) scope guard that ends the init section
-        // constructs the static BSFixedString in place (sub_140eb0f90 = detail::BSFixedString::ctor8)
-        BSFixedString_ctor_b0f90((char**)CombatBehaviorTreeNodeObjectBase_CombatBehaviorChase_GetType_static_data, "CombatBehaviorTreeNodeObject");
-        crt_atexit(BSFixedString_Release_On_a22d0);
-    }
-    return CombatBehaviorTreeNodeObjectBase_CombatBehaviorChase_GetType_static_data;
+    static StaticFixedName name("CombatBehaviorTreeNodeObject");
+    return (void*)&name;
 }
 
 // sub_14089dc50  name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorFlank>::GetType  // src: LE_MAP (?GetType@?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorFlank@@@@UBEABVBSFixedString@@XZ, pair by vtable; it stands only in the vtables of this class and of those that derive from it; CommonLib: CombatBehaviorTreeNodeObject<...>::GetType)
-// RTTI class: ?$CombatBehaviorTreeNodeObject@VCombatBehaviorFlank@@
-// Returns the function-local static BSFixedString "CombatBehaviorTreeNodeObject" (thread-safe magic static:
-// epoch check against TLS +0x2a08, _Init_thread_header/footer, atexit dtor).
 void* CombatBehaviorTreeNodeObjectBase::GetType_CombatBehaviorFlank() {
     SKD_FN(14089dc50);
-    char** tls = (char**)__readgsqword(0x58);  // src: GUESS (medium) (TLS array pointer indexed by _tls_index)
-    // Fast path: guard epoch already initialised for this thread's TLS slot.
-    if (CombatBehaviorTreeNodeObjectBase_CombatBehaviorFlank_GetType_guard <= *(int*)(tls[_tls_index] + 0x2A08))
-        return CombatBehaviorTreeNodeObjectBase_CombatBehaviorFlank_GetType_static_data;
-    crt_Init_thread_header(&CombatBehaviorTreeNodeObjectBase_CombatBehaviorFlank_GetType_guard);
-    if (CombatBehaviorTreeNodeObjectBase_CombatBehaviorFlank_GetType_guard != -1)
-        return CombatBehaviorTreeNodeObjectBase_CombatBehaviorFlank_GetType_static_data;
-    {
-        InitFooter f = {&CombatBehaviorTreeNodeObjectBase_CombatBehaviorFlank_GetType_guard};  // src: GUESS (low) (scope guard that runs the init footer on exit)
-        // Construct the static string once, then register its destructor with atexit.
-        BSFixedString_ctor_b0f90((char**)CombatBehaviorTreeNodeObjectBase_CombatBehaviorFlank_GetType_static_data, "CombatBehaviorTreeNodeObject");
-        crt_atexit(BSFixedString_Release_On_a22e0);
-    }
-    return CombatBehaviorTreeNodeObjectBase_CombatBehaviorFlank_GetType_static_data;
+    static StaticFixedName name("CombatBehaviorTreeNodeObject");
+    return (void*)&name;
 }
 
 // sub_14089dd70  name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorStalk>::GetType  // src: LE_MAP (?GetType@?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorStalk@@@@UBEABVBSFixedString@@XZ, matched by vtable slot 0x9 of ?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorStalk@@ +1 more)
-// sub_14089dd70: thread-slot-checked function-local static init for CombatBehaviorTreeNodeObject; returns its address.
 void* CombatBehaviorTreeNodeObjectBase::GetType_CombatBehaviorStalk() {
     SKD_FN(14089dd70);
-    unsigned int slot_index = g_tls_index;  // src: GUESS (medium) index of this thread's TLS slot
-    Struct_14088afa0_moduleTlsBlock* tls_block = (Struct_14088afa0_moduleTlsBlock*)((char**)__readgsqword(0x58))[slot_index];  // src: GUESS (medium) per-thread block for that slot
-    // Fast path: static already initialised for this thread-slot generation.
-    if (CombatBehaviorTreeNodeObjectBase_CombatBehaviorStalk_GetType_guard <= tls_block->initThreadEpoch)
-        return CombatBehaviorTreeNodeObjectBase_CombatBehaviorStalk_GetType_static_data;
-    crt_Init_thread_header(&CombatBehaviorTreeNodeObjectBase_CombatBehaviorStalk_GetType_guard);
-    if (CombatBehaviorTreeNodeObjectBase_CombatBehaviorStalk_GetType_guard != -1)
-        return CombatBehaviorTreeNodeObjectBase_CombatBehaviorStalk_GetType_static_data;
-    {
-        // Scope guard releases the init lock when construction finishes.
-        InitGuard guard_scope = {&CombatBehaviorTreeNodeObjectBase_CombatBehaviorStalk_GetType_guard};  // src: GUESS (low) lock/guard RAII scope
-        BSFixedString_ctor_b0f90((char**)CombatBehaviorTreeNodeObjectBase_CombatBehaviorStalk_GetType_static_data, str_CombatBehaviorTreeNodeObject_copy2);
-        crt_atexit(dtor_1417a2300);
-    }
-    return CombatBehaviorTreeNodeObjectBase_CombatBehaviorStalk_GetType_static_data;
+    static StaticFixedName name("CombatBehaviorTreeNodeObject");
+    return (void*)&name;
 }
 
 // sub_14089df70  name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorChase>::LoadGame  // src: LE_MAP (?LoadGame@?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorChase@@@@UBEXPAVCombatBehaviorThread@@PAVBGSLoadFormBuffer@@@Z, matched by vtable slot 0x7 of ?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorChase@@ +1 more)
@@ -4901,8 +4614,8 @@ void* CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorChase(CombatBehav
     SKD_FN(14089df70);
     // this is not read by this routine; kept for the calling convention
     char rec[0x20];  // src: GUESS (medium) record filled by sub_14055f110
-    ByteBuffer_ReserveAdvance((void**)self, (Struct_14055f110*)rec, 0x20);
-    unsigned recOff = ((Struct_14055f110*)rec)->offset;  // src: GUESS (medium) record field at +8 is an offset
+    ByteBuffer_ReserveAdvance((void**)self, (clib::CombatBehaviorStack__ObjectPtr*)rec, 0x20);
+    unsigned recOff = ((clib::CombatBehaviorStack__ObjectPtr*)rec)->pos;  // src: GUESS (medium) record field at +8 is an offset
     Struct_14088b930_slot* zeroDst = (Struct_14088b930_slot*)(self->stack.buffer + recOff);  // src: GUESS (medium) block to clear
     zeroDst->unk00 = 0;
     zeroDst->unk08 = 0;
@@ -4917,7 +4630,7 @@ void* CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorChase(CombatBehav
 long long CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorFlank(CombatBehaviorThread* owner /* src: GUESS (medium) */, BGSLoadGameBuffer* target /* src: GUESS (low) */) {
     SKD_FN(14089dfd0);
     unsigned char localBuf[0x20];  // src: GUESS (medium)
-    ByteBuffer_ReserveAdvance((void**)owner, (Struct_14055f110*)localBuf, 0x20);  // ByteBuffer::ReserveAdvance
+    ByteBuffer_ReserveAdvance((void**)owner, (clib::CombatBehaviorStack__ObjectPtr*)localBuf, 0x20);  // ByteBuffer::ReserveAdvance
     unsigned bufOffset = ((Struct_140879be0_rec*)localBuf)->bufferOffset;  // src: GUESS (low)
     Struct_14088b930_slot* zeroDst = (Struct_14088b930_slot*)((char*)*(void**)owner + bufOffset);  // src: GUESS (medium)
     zeroDst->unk00 = 0;
@@ -4934,8 +4647,8 @@ void* CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorFlankDistant(Comb
     (void)(this);
     // Reads a 16-byte header from self; the offset at +8 locates the slot pair to reset.
     unsigned char tableInfo[16];  // src: GUESS (low) header read from self
-    ByteBuffer_ReserveAdvance((void**)self, (Struct_14055f110*)tableInfo, 0x10);
-    unsigned slotOffset = ((Struct_14055f110*)tableInfo)->offset;  // src: GUESS (low) [retyped member Struct_14055f110: GUESS (confidence: low), read off the code]
+    ByteBuffer_ReserveAdvance((void**)self, (clib::CombatBehaviorStack__ObjectPtr*)tableInfo, 0x10);
+    unsigned slotOffset = ((clib::CombatBehaviorStack__ObjectPtr*)tableInfo)->pos;  // src: GUESS (low) [retyped member clib::CombatBehaviorStack__ObjectPtr: GUESS (confidence: low), read off the code]
     Struct_1408b2340_subObject* slot = (Struct_1408b2340_subObject*)(self->stack.buffer + slotOffset);  // src: GUESS (low)
     slot->path = 0;
     slot->combatObject = 0;
@@ -4972,8 +4685,8 @@ long long CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorStalk(CombatB
     CombatBehaviorThread* self = self__p;
     char buf[0x18];  // src: GUESS (medium) scratch buffer filled by ByteBuffer::ReserveAdvance
     unsigned int bufOffset;  // src: GUESS (medium) offset read from buf+8
-    ByteBuffer_ReserveAdvance((void**)self, (Struct_14055f110*)buf, 0x18);
-    bufOffset = ((Struct_14055f110*)buf)->offset;  // src: GUESS (confidence: low) (read off the code: member Struct_14055f110)
+    ByteBuffer_ReserveAdvance((void**)self, (clib::CombatBehaviorStack__ObjectPtr*)buf, 0x18);
+    bufOffset = ((clib::CombatBehaviorStack__ObjectPtr*)buf)->pos;  // src: GUESS (confidence: low) (read off the code: member clib::CombatBehaviorStack__ObjectPtr)
     Struct_1408b22d0_entry* slot = (Struct_1408b22d0_entry*)(self->stack.buffer + bufOffset);  // src: GUESS (medium)
     slot->ownerC = 0;
     slot->combatObject = 0;
@@ -5009,7 +4722,7 @@ void CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorWatchTarget(Combat
     SKD_FN(14089e1c0);
     unsigned char buf[16];  // src: GUESS (medium) scratch buffer filled by sub_14055f110
     // ByteBuffer::ReserveAdvance: pulls a 16-byte record from the buffer at self
-    ByteBuffer_ReserveAdvance((void**)self, (Struct_14055f110*)buf, 0x10);
+    ByteBuffer_ReserveAdvance((void**)self, (clib::CombatBehaviorStack__ObjectPtr*)buf, 0x10);
     unsigned off = ((Struct_140879be0_rec*)buf)->bufferOffset;  // src: GUESS (medium) offset read from the fetched record
     // CombatTargetRef_Create: builds the sub-object at base + off
     CombatBehaviorWatchTarget_ctor((char*)self->stack.buffer + off, kFloat_0p25, kFloat_Max, 0);
@@ -5331,7 +5044,7 @@ long long CombatBehaviorTreeNodeObjectBase::Exit_CombatBehaviorTrackTarget(Comba
 void* CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorEnableBlackboardFlag(CombatBehaviorThread* buffer /* src: GUESS (medium) */, BGSLoadGameBuffer* arg /* src: GUESS (medium) */) {
     SKD_FN(1408a88e0);
     unsigned long long reserved[2];  // src: GUESS (low) scratch for {ptr; u32 @+8} written by sub_14055f110
-    ByteBuffer_ReserveAdvance((void**)buffer, (Struct_14055f110*)reserved, 8);
+    ByteBuffer_ReserveAdvance((void**)buffer, (clib::CombatBehaviorStack__ObjectPtr*)reserved, 8);
     return sub_1408bb9a0(*(char**)buffer + buffer->stackPos, arg);
 }
 
@@ -5339,10 +5052,10 @@ void* CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorEnableBlackboardF
 // sub_1408a8920: query 16-byte record from self, call sub_1408bb330 at base+v8, tail-call sub_1408bb690 at base+[0x120].
 void* CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorFaceAngle(CombatBehaviorThread* self /* src: GUESS (medium) */, BGSLoadGameBuffer* loadArg /* src: GUESS (low) */) {
     SKD_FN(1408a8920);
-    Struct_14055f110 record;  // src: GUESS (medium) 16-byte record filled by sub_14055f110
+    clib::CombatBehaviorStack__ObjectPtr record;  // src: GUESS (medium) 16-byte record filled by sub_14055f110
     (void)(this);
     ByteBuffer_ReserveAdvance((void**)self, &record, 16);
-    CombatBehaviorFaceAngle_ctor(self->stack.buffer + record.offset, 0.0f, 0);
+    CombatBehaviorFaceAngle_ctor(self->stack.buffer + record.pos, 0.0f, 0);
     return CombatBehaviorFaceAngle_LoadGame(self->stack.buffer + self->stackPos, loadArg);
 }
 
@@ -5351,7 +5064,7 @@ void* CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorFaceAngle(CombatB
 void CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorFlee(CombatBehaviorThread* self /* src: GUESS (high) */, BGSLoadGameBuffer* source /* src: GUESS (medium) */) {
     SKD_FN(1408a8970);
     unsigned char header[16];  // src: GUESS (medium) filled by sub_14055f110
-    ByteBuffer_ReserveAdvance((void**)self, (Struct_14055f110*)header, 16);
+    ByteBuffer_ReserveAdvance((void**)self, (clib::CombatBehaviorStack__ObjectPtr*)header, 16);
     unsigned slotOffset = ((Struct_140879be0_rec*)header)->bufferOffset;  // src: GUESS (medium) offset into self's buffer
     Struct_1408d0740_rec* slot = (Struct_1408d0740_rec*)(self->stack.buffer + slotOffset);  // src: GUESS (medium) new slot being filled
     slot->combatObject = 0;
@@ -5377,7 +5090,7 @@ void* CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorFleeThroughDoor(C
         unsigned long long b;
         unsigned v;
     } t;  // src: GUESS (low) (scratch buffer filled by sub_14055f110)
-    ByteBuffer_ReserveAdvance((void**)self, (Struct_14055f110*)&t.b, 8);
+    ByteBuffer_ReserveAdvance((void**)self, (clib::CombatBehaviorStack__ObjectPtr*)&t.b, 8);
     *(void**)(self->stack.buffer + (size_t)t.v) = 0;
     volatile long** slot = (volatile long**)(self->stack.buffer + self->stackPos);  // src: GUESS (medium)
     CombatProjectileAimController* newPtr = ReadTaggedObject_55090(stream);  // src: GUESS (medium)
@@ -5404,7 +5117,7 @@ long long CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorFleeToAlly(Co
     SKD_FN(1408a8aa0);
     (void)(this);
     unsigned long long buf[2];  // sub_14055f110 writes {ptr; u32 offset @+8}; retail reads the offset from +8  // src: GUESS (medium)
-    ByteBuffer_ReserveAdvance((void**)slotOwner, (Struct_14055f110*)buf, 8);
+    ByteBuffer_ReserveAdvance((void**)slotOwner, (clib::CombatBehaviorStack__ObjectPtr*)buf, 8);
     *(void**)(*(char**)slotOwner + ((Struct_140879be0_rec*)buf)->bufferOffset) = 0;
     volatile long** slotPtr /* src: GUESS (medium) */ = (volatile long**)(*(char**)slotOwner + slotOwner->stackPos);
     long long newRef /* src: GUESS (medium) */ = (long long)ReadTaggedObject_55090(stream);
@@ -5426,7 +5139,7 @@ long long CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorFleeToAlly(Co
 long long CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorFleeToCover(void** owner /* src: GUESS (medium) */, BGSLoadGameBuffer* stream /* src: GUESS (medium) */) {
     SKD_FN(1408a8b30);
     unsigned char record[0x18];  // src: GUESS (high) 24-byte out record filled by sub_14055f110
-    Struct_14055ebd0* self = (Struct_14055ebd0*)owner;
+    CombatBehaviorThread* self = (CombatBehaviorThread*)owner;
     Struct_1408b22d0_entry* slots;  // src: GUESS (medium) pointer to refcounted slot triple inside self
     CombatProjectileAimController* newFirst;  // src: GUESS (medium) new object for slot 0
     NiRefObject* oldFirst;  // src: GUESS (medium) previous object in slot 0
@@ -5434,11 +5147,11 @@ long long CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorFleeToCover(v
     NiRefObject* oldSecond;  // src: GUESS (medium) previous object in slot 1
     CombatProjectileAimController* newThird;  // src: GUESS (medium) new object for slot 2
     void* oldThird;  // src: GUESS (medium) previous object in slot 2
-    ByteBuffer_ReserveAdvance(owner, (Struct_14055f110*)record, 0x18);
-    *(void**)((char*)self->buffer + ((Struct_140879be0_rec*)record)->bufferOffset) = 0;
-    *(void**)((char*)self->buffer + ((Struct_140879be0_rec*)record)->bufferOffset + 8) = 0;
-    *(void**)((char*)self->buffer + ((Struct_140879be0_rec*)record)->bufferOffset + 0x10) = 0;
-    slots = (Struct_1408b22d0_entry*)((char*)self->buffer + self->currentOffset);
+    ByteBuffer_ReserveAdvance(owner, (clib::CombatBehaviorStack__ObjectPtr*)record, 0x18);
+    *(void**)((char*)(*(void**)&self->stack.buffer) + ((Struct_140879be0_rec*)record)->bufferOffset) = 0;
+    *(void**)((char*)(*(void**)&self->stack.buffer) + ((Struct_140879be0_rec*)record)->bufferOffset + 8) = 0;
+    *(void**)((char*)(*(void**)&self->stack.buffer) + ((Struct_140879be0_rec*)record)->bufferOffset + 0x10) = 0;
+    slots = (Struct_1408b22d0_entry*)((char*)(*(void**)&self->stack.buffer) + self->stackPos);
     newFirst = ReadTaggedObject_55090(stream);
     oldFirst = (NiRefObject*)slots->ownerC;
     if (oldFirst != newFirst) {
@@ -5477,7 +5190,7 @@ void** CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorForceSuccess(voi
     SKD_FN(1408a8c30);
     char buf[24];  // src: GUESS (medium) scratch buffer passed as out
     (void)(this);
-    return ((void**)ByteBuffer_ReserveAdvance(self, (Struct_14055f110*)buf, 1));
+    return ((void**)ByteBuffer_ReserveAdvance(self, (clib::CombatBehaviorStack__ObjectPtr*)buf, 1));
 }
 
 // sub_1408a8c50  name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorHide>::LoadGame  // src: LE_MAP (?LoadGame@?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorHide@@@@UBEXPAVCombatBehaviorThread@@PAVBGSLoadFormBuffer@@@Z, matched by vtable slot 0x7 of ?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorHide@@ +1 more)
@@ -5485,7 +5198,7 @@ void** CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorForceSuccess(voi
 void CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorHide(void** owner /* src: GUESS (medium) */, BGSLoadGameBuffer* loadBuffer /* src: GUESS (medium) */) {
     SKD_FN(1408a8c50);
     Out outRec;  // src: GUESS (medium)
-    ByteBuffer_ReserveAdvance(owner, (Struct_14055f110*)&outRec, 0x14);
+    ByteBuffer_ReserveAdvance(owner, (clib::CombatBehaviorStack__ObjectPtr*)&outRec, 0x14);
     char* ownerBase = (char*)*owner;  // src: GUESS (medium)
     Struct_1408a8c50_record* record = (Struct_1408a8c50_record*)(ownerBase + outRec.off);  // src: GUESS (medium)
     *(unsigned long long*)record = 0;
@@ -5510,7 +5223,7 @@ long long CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorTrackTarget(C
         unsigned b;
     } out;  // src: GUESS (medium)
     (void)(this);
-    ByteBuffer_ReserveAdvance((void**)self, (Struct_14055f110*)&out, 8);
+    ByteBuffer_ReserveAdvance((void**)self, (clib::CombatBehaviorStack__ObjectPtr*)&out, 8);
     CombatBehaviorTrackTarget_ctor(self->stack.buffer + out.b, kFloat_Max, 0);
     // second base pointer and offset 0x120 are read from the same buffer
     return CombatBehaviorTrackTarget_LoadGame(self->stack.buffer + self->stackPos, q);
@@ -5952,80 +5665,31 @@ void CombatBehaviorTreeNodeObjectBase::Exit_CombatBehaviorPerchAttack(CombatBeha
 }
 
 // sub_1408b10b0  name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorFallbackSelector<WeightedRandomChildSelector> >::GetType  // src: LE_MAP (?GetType@?$CombatBehaviorTreeNodeObjectBase@V?$CombatBehaviorFallbackSelector@VWeightedRandomChildSelector@@@@@@UBEABVBSFixedString@@XZ, pair by vtable; it stands only in the vtables of this class and of those that derive from it; CommonLib: CombatBehaviorTreeNodeObject::GetType)
-// CombatBehaviorTreeNodeObject<CombatBehaviorFallbackSelector<WeightedRandomChildSelector>>: returns the function-local static BSFixedString "CombatBehaviorTreeNodeObject"
-// (magic static: guard at DAT_1432553e8+8, epoch check, BSFixedString ctor, atexit dtor thunk sub_1417a2530).
-// The guard has no initdata label of its own, so it is addressed as DAT_1432553e8+8 (retail 0x1432553f0).
 void* CombatBehaviorTreeNodeObjectBase::GetType() {
     SKD_FN(1408b10b0);
-    int* guard = (int*)(g_CombatBehaviorTreeNodeObjectBase_GetType_b10b0_data + 8);  // src: GUESS (medium) magic-static init guard
-    if (*guard > _Init_thread_epoch) {
-        crt_Init_thread_header(guard);
-        if (*guard == -1) {
-            BSFixedString_ctor_b0f90((char**)g_CombatBehaviorTreeNodeObjectBase_GetType_b10b0_data, "CombatBehaviorTreeNodeObject");
-            crt_atexit(BSFixedString_Release_On_a2530);
-            crt_Init_thread_footer(guard);
-        }
-    }
-    return g_CombatBehaviorTreeNodeObjectBase_GetType_b10b0_data;
+    static StaticFixedName name("CombatBehaviorTreeNodeObject");
+    return (void*)&name;
 }
 
 // sub_1408b1380  name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorLand>::GetType  // src: LE_MAP (?GetType@?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorLand@@@@UBEABVBSFixedString@@XZ, matched by vtable slot 0x9 of ?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorLand@@ +2 more)
-// Function-local magic static getter for CombatBehaviorTreeNodeObject (thread-safe init, atexit dtor).
 void* CombatBehaviorTreeNodeObjectBase::GetType_CombatBehaviorLand() {
     SKD_FN(1408b1380);
-    // TLS block for this thread; the slot index is in DAT_14369a278.
-    char** threadLocalSlots = (char**)__readgsqword(0x58);  // src: GUESS (medium)
-    Struct_14088afa0_moduleTlsBlock* threadState = (Struct_14088afa0_moduleTlsBlock*)threadLocalSlots[g_tls_index];  // src: GUESS (low)
-    // Fast path: this thread's init count already covers the guard.
-    if (CombatBehaviorTreeNodeObjectBase_CombatBehaviorLand_GetType_guard <= threadState->initThreadEpoch)
-        return &CombatBehaviorTreeNodeObjectBase_CombatBehaviorLand_GetType_static_data[0];
-    crt_Init_thread_header(&CombatBehaviorTreeNodeObjectBase_CombatBehaviorLand_GetType_guard);
-    if (CombatBehaviorTreeNodeObjectBase_CombatBehaviorLand_GetType_guard != -1)
-        return &CombatBehaviorTreeNodeObjectBase_CombatBehaviorLand_GetType_static_data[0];
-    try {
-        BSFixedString_ctor_b0f90((char**)&CombatBehaviorTreeNodeObjectBase_CombatBehaviorLand_GetType_static_data[0], "CombatBehaviorTreeNodeObject");
-        crt_atexit(dtor_1417a2580);
-    } catch (...) {
-        throw;
-    }
-    crt_Init_thread_footer(&CombatBehaviorTreeNodeObjectBase_CombatBehaviorLand_GetType_guard);
-    return &CombatBehaviorTreeNodeObjectBase_CombatBehaviorLand_GetType_static_data[0];
+    static StaticFixedName name("CombatBehaviorTreeNodeObject");
+    return (void*)&name;
 }
 
 // sub_1408b1410  name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorLandNearby>::GetType  // src: LE_MAP (?GetType@?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorLandNearby@@@@UBEABVBSFixedString@@XZ, pair by vtable; it stands only in the vtables of this class and of those that derive from it; CommonLib: CombatBehaviorTreeNodeObject::GetType)
-// CombatBehaviorTreeNodeObject1<CombatBehaviorLandNearby,float>: returns the function-local static BSFixedString "CombatBehaviorTreeNodeObject"
-// (magic static: guard at DAT_143255368+8, epoch check, BSFixedString ctor, atexit dtor thunk sub_1417a2590).
-// The guard has no initdata label of its own, so it is addressed as DAT_143255368+8 (retail 0x143255370).
 void* CombatBehaviorTreeNodeObjectBase::GetType_CombatBehaviorLandNearby() {
     SKD_FN(1408b1410);
-    int* guard = (int*)(g_CombatBehaviorTreeNodeObjectBase_GetType_b1410_data + 8);  // src: GUESS (high) (magic static guard word at +8)
-    if (*guard > _Init_thread_epoch) {
-        crt_Init_thread_header(guard);
-        if (*guard == -1) {
-            BSFixedString_ctor_b0f90((char**)g_CombatBehaviorTreeNodeObjectBase_GetType_b1410_data, "CombatBehaviorTreeNodeObject");
-            crt_atexit(BSFixedString_Release_On_a2590);
-            crt_Init_thread_footer(guard);
-        }
-    }
-    return g_CombatBehaviorTreeNodeObjectBase_GetType_b1410_data;
+    static StaticFixedName name("CombatBehaviorTreeNodeObject");
+    return (void*)&name;
 }
 
 // sub_1408b1650  name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorTakeoff>::GetType  // src: LE_MAP (?GetType@?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorTakeoff@@@@UBEABVBSFixedString@@XZ, pair by vtable; it stands only in the vtables of this class and of those that derive from it; CommonLib: CombatBehaviorTreeNodeObject::GetType)
-// CombatBehaviorTreeNodeObject<CombatBehaviorTakeoff>: returns the function-local static BSFixedString "CombatBehaviorTreeNodeObject"
-// (magic static: guard at DAT_143255428+8, epoch check, BSFixedString ctor, atexit dtor thunk sub_1417a25d0).
-// The guard has no initdata label of its own, so it is addressed as DAT_143255428+8 (retail 0x143255430).
 void* CombatBehaviorTreeNodeObjectBase::GetType_CombatBehaviorTakeoff() {
     SKD_FN(1408b1650);
-    int* guard = (int*)(g_CombatBehaviorTreeNodeObjectBase_CombatBehaviorTakeoff_GetType_data + 8);  // src: GUESS (medium)
-    if (*guard > _Init_thread_epoch) {
-        crt_Init_thread_header(guard);
-        if (*guard == -1) {
-            BSFixedString_ctor_b0f90((char**)g_CombatBehaviorTreeNodeObjectBase_CombatBehaviorTakeoff_GetType_data, "CombatBehaviorTreeNodeObject");
-            crt_atexit(BSFixedString_Release_On_a25d0);
-            crt_Init_thread_footer(guard);
-        }
-    }
-    return g_CombatBehaviorTreeNodeObjectBase_CombatBehaviorTakeoff_GetType_data;
+    static StaticFixedName name("CombatBehaviorTreeNodeObject");
+    return (void*)&name;
 }
 
 // sub_1408b18c0  name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorDynamicSelector<ConditionalChildSelector> >::LoadGame  // src: LE_MAP (?LoadGame@?$CombatBehaviorTreeNodeObjectBase@V?$CombatBehaviorDynamicSelector@VConditionalChildSelector@@@@@@UBEXPAVCombatBehaviorThread@@PAVBGSLoadFormBuffer@@@Z, matched by vtable slot 0x7 of ?$CombatBehaviorTreeNodeObjectBase@V?$CombatBehaviorDynamicSelector@VConditionalChildSelector@@@@ +1 more)
@@ -6033,8 +5697,8 @@ void* CombatBehaviorTreeNodeObjectBase::GetType_CombatBehaviorTakeoff() {
 long long CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorDynamicSelector(CombatBehaviorThread* object /* src: GUESS (medium) */, BGSLoadGameBuffer* stream /* src: GUESS (medium) */) {
     SKD_FN(1408b18c0);
     unsigned char record[0x20];  // src: GUESS (medium)
-    ByteBuffer_ReserveAdvance((void**)object, (Struct_14055f110*)record, 0x20);
-    unsigned dataOffset = ((Struct_14055f110*)record)->offset;  // src: GUESS (medium) [retyped record -> Struct_14055f110: GUESS (confidence: low), read off the code]
+    ByteBuffer_ReserveAdvance((void**)object, (clib::CombatBehaviorStack__ObjectPtr*)record, 0x20);
+    unsigned dataOffset = ((clib::CombatBehaviorStack__ObjectPtr*)record)->pos;  // src: GUESS (medium) [retyped record -> clib::CombatBehaviorStack__ObjectPtr: GUESS (confidence: low), read off the code]
     Struct_1408b18c0_entry* entry = (Struct_1408b18c0_entry*)(*(char**)object + dataOffset);  // src: GUESS (medium)
     char* result = 0;  // src: GUESS (medium)
     entry->unk08 = 0;
@@ -6067,7 +5731,7 @@ void CombatBehaviorTreeNodeObjectBase::LoadGame_WeightedRandomChildSelector(Comb
         unsigned offset;  // src: GUESS (medium)
     } alloc;  // src: GUESS (low)
     // ReserveAdvance hands back the offset of a 12-byte slot in the buffer
-    ByteBuffer_ReserveAdvance((void**)buffer, (Struct_14055f110*)&alloc, 0xC);
+    ByteBuffer_ReserveAdvance((void**)buffer, (clib::CombatBehaviorStack__ObjectPtr*)&alloc, 0xC);
     Struct_1408b1a10_slot* slot = (Struct_1408b1a10_slot*)(*(char**)buffer + alloc.offset);  // src: GUESS (medium)
     slot->unk04 = 0;
     slot->childIndex = 0xFFFFFFFF;
@@ -6107,9 +5771,9 @@ struct CountedSlot {
 // body: MUDCRAB (unmapped/support/Obj8b1a90.cpp)
 void CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorDiveBomb(void** buffer /* src: GUESS (medium) */, BGSLoadGameBuffer* stream /* src: GUESS (medium) */) {
     SKD_FN(1408b1a90);
-    Struct_14055f110 space;
+    clib::CombatBehaviorStack__ObjectPtr space;
     ByteBuffer_ReserveAdvance(buffer, &space, 8);
-    *(void**)((char*)*buffer + space.offset) = 0;
+    *(void**)((char*)*buffer + space.pos) = 0;
     CountedSlot& slot /* src: GUESS (medium) */ = *(CountedSlot*)((char*)*buffer + ((Struct_14055fb00_slot*)buffer)->stackPos);
     slot = (CountedObjectRef*)ReadTaggedObject_55090(stream);
 }
@@ -6123,7 +5787,7 @@ void CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorFlyingAttack(Comba
         char buf[8];
         unsigned count;
     } loc;  // src: GUESS (low) buf = out-buffer, count = returned entry offset
-    ByteBuffer_ReserveAdvance((void**)self, (Struct_14055f110*)loc.buf, 0x30);
+    ByteBuffer_ReserveAdvance((void**)self, (clib::CombatBehaviorStack__ObjectPtr*)loc.buf, 0x30);
     Struct_1408b1b20_entry* entry = (Struct_1408b1b20_entry*)(self->stack.buffer + loc.count);  // src: GUESS (medium)
     entry->unk00 = 0;
     entry->unk08 = 0;
@@ -6175,7 +5839,7 @@ void CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorFlyingAttack(Comba
 void CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorGroundAttack(CombatBehaviorThread* record /* src: GUESS (medium) */, BGSLoadGameBuffer* source /* src: GUESS (medium) */) {
     SKD_FN(1408b1c70);
     void* copyBuf[3];  // src: GUESS (low) 0x18-byte scratch copy of record
-    (void**)ByteBuffer_ReserveAdvance((void**)record, (Struct_14055f110*)copyBuf, 0x18);
+    (void**)ByteBuffer_ReserveAdvance((void**)record, (clib::CombatBehaviorStack__ObjectPtr*)copyBuf, 0x18);
     unsigned dataOffset = ((Struct_140879be0_rec*)copyBuf)->bufferOffset;  // src: GUESS (medium) offset into record's base block
     Struct_1408b22d0_entry* slots = (Struct_1408b22d0_entry*)(*(char**)record + dataOffset);  // src: GUESS (medium) slot array being reset
     ++unsigned_CombatBehaviorGroundAttack_uiActiveCount;
@@ -6212,8 +5876,8 @@ void CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorHover(CombatBehavi
     SKD_FN(1408b1d50);
     CombatBehaviorThread* self = self__p;
     void* buf[3];
-    ByteBuffer_ReserveAdvance((void**)self, (Struct_14055f110*)buf, 0x18);
-    unsigned off = ((Struct_14055f110*)buf)->offset;  // src: GUESS (medium) offset read from record field +8 [retyped member Struct_14055f110: GUESS (confidence: low), read off the code]
+    ByteBuffer_ReserveAdvance((void**)self, (clib::CombatBehaviorStack__ObjectPtr*)buf, 0x18);
+    unsigned off = ((clib::CombatBehaviorStack__ObjectPtr*)buf)->pos;  // src: GUESS (medium) offset read from record field +8 [retyped member clib::CombatBehaviorStack__ObjectPtr: GUESS (confidence: low), read off the code]
     Struct_1408b22d0_entry* slot = (Struct_1408b22d0_entry*)(self->stack.buffer + off);  // src: GUESS (medium) slot inside the buffer at record offset
     ++unsigned_int_CombatBehaviorTrackedFlightAction_CombatBehaviorHover_uiActiveCount;
     slot->ownerC = 0;
@@ -6245,7 +5909,7 @@ void CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorHover(CombatBehavi
 void CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorLand(CombatBehaviorThread* self /* src: GUESS (medium) */, BGSLoadGameBuffer* target /* src: GUESS (low) */) {
     SKD_FN(1408b1e30);
     unsigned char snapshot[0x18];  // src: GUESS (medium) copy of the 0x18-byte state block
-    ByteBuffer_ReserveAdvance((void**)self, (Struct_14055f110*)snapshot, 0x18);
+    ByteBuffer_ReserveAdvance((void**)self, (clib::CombatBehaviorStack__ObjectPtr*)snapshot, 0x18);
     unsigned offset = ((Struct_140879be0_rec*)snapshot)->bufferOffset;  // src: GUESS (medium) record offset from snapshot
     Struct_1408b1e30_record* record = (Struct_1408b1e30_record*)(self->stack.buffer + offset);  // src: GUESS (medium) record inside self's base buffer
     ++unsigned_int_CombatBehaviorTrackedFlightAction_CombatBehaviorLand_uiActiveCount;
@@ -6261,8 +5925,8 @@ void* CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorLandNearby(Combat
     SKD_FN(1408b1e90);
     void* slotInfo[3];  // src: GUESS (medium) out buffer filled by the allocator
     CombatBehaviorThread* self = apThread;  // src: GUESS (medium) object the pool belongs to; layout not in shown headers
-    ByteBuffer_ReserveAdvance((void**)self, (Struct_14055f110*)slotInfo, 0x18);
-    unsigned slotOffset = ((Struct_14055f110*)slotInfo)->offset;  // src: GUESS (medium) offset of new slot in the pool [retyped member Struct_14055f110: GUESS (confidence: low), read off the code]
+    ByteBuffer_ReserveAdvance((void**)self, (clib::CombatBehaviorStack__ObjectPtr*)slotInfo, 0x18);
+    unsigned slotOffset = ((clib::CombatBehaviorStack__ObjectPtr*)slotInfo)->pos;  // src: GUESS (medium) offset of new slot in the pool [retyped member clib::CombatBehaviorStack__ObjectPtr: GUESS (confidence: low), read off the code]
     Struct_1408b1e90_slot* slot = (Struct_1408b1e90_slot*)(self->stack.buffer + slotOffset);  // src: GUESS (medium) newly allocated 0x18-byte slot
     ++(*(int*)&unsigned_int_CombatBehaviorTrackedFlightAction_CombatBehaviorLand_uiActiveCount);
     slot->unk00 = 0;
@@ -6275,9 +5939,9 @@ void* CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorLandNearby(Combat
 // Refcounted pointer-slot swap at object+0x120, then tail-call sub_140736f20 on the slot's +8 subobject.
 void CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorOrbit(CombatBehaviorThread* owner /* src: GUESS (medium) */, BGSLoadGameBuffer* stream /* src: GUESS (medium) */) {
     SKD_FN(1408b1ef0);
-    Struct_14055f110 buf;  // src: GUESS (medium) scratch copy of the table header
+    clib::CombatBehaviorStack__ObjectPtr buf;  // src: GUESS (medium) scratch copy of the table header
     ByteBuffer_ReserveAdvance((void**)owner, &buf, 0x10);
-    Struct_1408b2340_subObject* slot = (Struct_1408b2340_subObject*)(*(char**)owner + buf.offset);  // src: GUESS (medium) entry base from buf+8 offset
+    Struct_1408b2340_subObject* slot = (Struct_1408b2340_subObject*)(*(char**)owner + buf.pos);  // src: GUESS (medium) entry base from buf+8 offset
     slot->path = 0;
     slot->combatObject = 0;
     Struct_14088b990_refSlot* slotPtr = (Struct_14088b990_refSlot*)(*(char**)owner + owner->stackPos);  // src: GUESS (medium) pointer slot at +0x120
@@ -6298,9 +5962,9 @@ void CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorOrbit(CombatBehavi
 // body: MUDCRAB (unmapped/support/Obj8b1f90.cpp)
 void CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorOrbitDistant(void** buffer, BGSLoadGameBuffer* stream /* src: GUESS (medium) */) {
     SKD_FN(1408b1f90);
-    Struct_14055f110 space;
+    clib::CombatBehaviorStack__ObjectPtr space;
     ByteBuffer_ReserveAdvance(buffer, &space, 8);
-    *(void**)((char*)*buffer + space.offset) = 0;
+    *(void**)((char*)*buffer + space.pos) = 0;
     CountedSlot& slot = *(CountedSlot*)((char*)*buffer + ((Struct_14055fb00_slot*)buffer)->stackPos);
     slot = (CountedObjectRef*)ReadTaggedObject_55090(stream);
 }
@@ -6308,9 +5972,9 @@ void CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorOrbitDistant(void*
 // sub_1408b2020  name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorPerchAttack>::LoadGame  // src: LE_MAP (?LoadGame@?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorPerchAttack@@@@UBEXPAVCombatBehaviorThread@@PAVBGSLoadFormBuffer@@@Z, matched by vtable slot 0x7 of ?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorPerchAttack@@ +1 more)
 void CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorPerchAttack(CombatBehaviorThread* slots /* src: GUESS (medium) */, BGSLoadGameBuffer* source /* src: GUESS (medium) */) {
     SKD_FN(1408b2020);
-    Struct_14055f110 buf[2];  // src: GUESS (low) scratch output of ReserveAdvance [retyped member Struct_14055f110: GUESS (confidence: low), read off the code]
+    clib::CombatBehaviorStack__ObjectPtr buf[2];  // src: GUESS (low) scratch output of ReserveAdvance [retyped member clib::CombatBehaviorStack__ObjectPtr: GUESS (confidence: low), read off the code]
     ByteBuffer_ReserveAdvance((void**)slots, buf, 0x20);
-    unsigned slotOffset = buf->offset;  // src: GUESS (medium)
+    unsigned slotOffset = buf->pos;  // src: GUESS (medium)
     Struct_1408b2020_record* record = (Struct_1408b2020_record*)(*(char**)slots + slotOffset);  // src: GUESS (medium)
     // zero the 32-byte record
     record->unk00 = 0;
@@ -6346,7 +6010,7 @@ void CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorPerchAttack(Combat
 void** CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorTakeoff(void** self /* src: GUESS (medium) */) {
     SKD_FN(1408b2100);
     char buffer[24];  // src: GUESS (low) scratch out-buffer
-    return ((void**)ByteBuffer_ReserveAdvance(self, (Struct_14055f110*)buffer, 1));
+    return ((void**)ByteBuffer_ReserveAdvance(self, (clib::CombatBehaviorStack__ObjectPtr*)buffer, 1));
 }
 
 // sub_1408b2260  name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorFallbackSelector<WeightedRandomChildSelector> >::SaveGame  // src: LE_MAP (?SaveGame@?$CombatBehaviorTreeNodeObjectBase@V?$CombatBehaviorFallbackSelector@VWeightedRandomChildSelector@@@@@@UBEXPAVCombatBehaviorThread@@PAVBGSSaveFormBuffer@@@Z, matched by vtable slot 0x6 of ?$CombatBehaviorTreeNodeObjectBase@V?$CombatBehaviorFallbackSelector@VWeightedRandomChildSelector@@@@ +1 more)
@@ -6446,8 +6110,8 @@ void CombatBehaviorTreeNodeObjectBase::Update_CombatBehaviorDynamicSelector(Comb
     (void)(this);
     Struct_1408b2690_entry* entry = (Struct_1408b2690_entry*)(*(char**)owner + owner->stackPos);  // src: GUESS (medium)
     CombatBehaviorThread* target = (CombatBehaviorThread*)entry->childThread;  // src: GUESS (medium)
-    Struct_140882010* ctx = (Struct_140882010*)tls_currentThread;  // src: GUESS (medium)
-    CombatBehaviorTreeNode* ctxSub = (CombatBehaviorTreeNode*)ctx->unk138;  // src: GUESS (low)
+    CombatBehaviorThread* ctx = (CombatBehaviorThread*)tls_currentThread;  // src: GUESS (medium)
+    CombatBehaviorTreeNode* ctxSub = (CombatBehaviorTreeNode*)ctx->currentNode;  // src: GUESS (low)
 
     if ((target->currentNode) == 0) {
         unsigned int state = target->status;  // src: GUESS (medium)
@@ -6466,7 +6130,7 @@ void CombatBehaviorTreeNodeObjectBase::Update_CombatBehaviorDynamicSelector(Comb
         }
         if (state == 1) {
             CombatBehaviorThread_SetStatus((char*)ctx, (char*)(uintptr_t)state);
-            ctx = (Struct_140882010*)tls_currentThread;
+            ctx = (CombatBehaviorThread*)tls_currentThread;
         }
         CombatBehaviorThread_Ascend((char*)ctx);
         return;
@@ -6620,38 +6284,26 @@ void CombatBehaviorTreeNodeObjectBase::Exit_CombatBehaviorPursueTarget(CombatBeh
 }
 
 // sub_1408b3c80  name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorPursueTarget>::GetType  // src: LE_MAP (?GetType@?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorPursueTarget@@@@UBEABVBSFixedString@@XZ, matched by vtable slot 0x9 of ?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorPursueTarget@@ +1 more)
-// Magic-static accessor for CombatBehaviorTreeNodeObject (TLS-checked guard, atexit dtor).
 void* CombatBehaviorTreeNodeObjectBase::GetType_CombatBehaviorPursueTarget() {
     SKD_FN(1408b3c80);
-    Struct_14088afa0_moduleTlsBlock* tlsBlock = (Struct_14088afa0_moduleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)(*(unsigned long*)&g_tls_index) * 8);  // src: GUESS (medium) (per-thread TLS block)
-    if (CombatBehaviorTreeNodeObjectBase_GetType_b3c80_guard <= tlsBlock->initThreadEpoch)
-        return CombatBehaviorTreeNodeObjectBase_GetType_b3c80_static_data;
-    crt_Init_thread_header(&CombatBehaviorTreeNodeObjectBase_GetType_b3c80_guard);
-    if (CombatBehaviorTreeNodeObjectBase_GetType_b3c80_guard != -1)
-        return CombatBehaviorTreeNodeObjectBase_GetType_b3c80_static_data;
-    {
-        GuardFooter guardFooter = {&CombatBehaviorTreeNodeObjectBase_GetType_b3c80_guard};  // src: GUESS (low) (scope guard that releases the init lock)
-        // ctor8 builds the name BSFixedString in the singleton's storage
-        BSFixedString_ctor_b0f90((char**)CombatBehaviorTreeNodeObjectBase_GetType_b3c80_static_data, "CombatBehaviorTreeNodeObject");
-        crt_atexit(BSFixedString_Release_On_a2620);
-    }
-    return CombatBehaviorTreeNodeObjectBase_GetType_b3c80_static_data;
+    static StaticFixedName name("CombatBehaviorTreeNodeObject");
+    return (void*)&name;
 }
 
 // sub_1408b3df0  name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorAttackLow>::LoadGame  // src: LE_MAP (by vtable slot, confidence: high: slot 0x7 of CombatBehaviorTreeNode; the LE vtable of the class has the same number of slots and this function there; 64 of 64 other sourced functions in this slot have the name)
 void** CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorAttackLow(CombatBehaviorThread* self /* src: GUESS (medium) */) {
     SKD_FN(1408b3df0);
     char outBuf[24];  // src: GUESS (medium) scratch buffer passed as out-param
-    return ((void**)ByteBuffer_ReserveAdvance((void**)self, (Struct_14055f110*)outBuf, 1));
+    return ((void**)ByteBuffer_ReserveAdvance((void**)self, (clib::CombatBehaviorStack__ObjectPtr*)outBuf, 1));
 }
 
 // sub_1408b3e10  name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorPursueTarget>::LoadGame  // src: FO4_PDB (CombatBehaviorTreeNodeObjectBase<CombatBehaviorPursueTarget>::LoadGame, vtable sim 0.80)
 // body: MUDCRAB (unmapped/support/Obj8b3e10.cpp)
 void CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorPursueTarget(CombatBehaviorThread* apThread, BGSLoadGameBuffer* stream /* src: GUESS (medium) */) {
     SKD_FN(1408b3e10);
-    Struct_14055f110 space;
+    clib::CombatBehaviorStack__ObjectPtr space;
     ByteBuffer_ReserveAdvance((void**)apThread, &space, 8);
-    *(void**)(apThread->stack.buffer + space.offset) = 0;
+    *(void**)(apThread->stack.buffer + space.pos) = 0;
     CountedSlot& slot = *(CountedSlot*)(apThread->stack.buffer + apThread->stackPos);  // src: GUESS (medium)
     slot = (CountedObjectRef*)ReadTaggedObject_55090(stream);
 }
@@ -6744,22 +6396,10 @@ long long CombatBehaviorTreeNodeObjectBase::Exit_CombatBehaviorCastImmediateSpel
 }
 
 // sub_1408b7170  name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorCastImmediateSpell>::GetType  // src: LE_MAP (?GetType@?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorCastImmediateSpell@@@@UBEABVBSFixedString@@XZ, pair by vtable; it stands only in the vtables of this class and of those that derive from it; CommonLib: CombatBehaviorTreeNodeObject::GetType)
-// CombatBehaviorTreeNodeObject<CombatBehaviorCastImmediateSpell>: returns the function-local static BSFixedString "CombatBehaviorTreeNodeObject"
-// (magic static: guard at DAT_1432554c8+8, epoch check, BSFixedString ctor, atexit dtor thunk sub_1417a2690).
-// The guard has no initdata label of its own, so it is addressed as DAT_1432554c8+8 (retail 0x1432554d0).
 void* CombatBehaviorTreeNodeObjectBase::GetType_CombatBehaviorCastImmediateSpell() {
     SKD_FN(1408b7170);
-    // Init guard for the function-local static string; compared against the TLS init epoch
-    int* guard = (int*)(g_CombatBehaviorTreeNodeObjectBase_GetType_b7170_data + 8);  // src: GUESS (medium)
-    if (*guard > _Init_thread_epoch) {
-        crt_Init_thread_header(guard);
-        if (*guard == -1) {
-            BSFixedString_ctor_b0f90((char**)g_CombatBehaviorTreeNodeObjectBase_GetType_b7170_data, "CombatBehaviorTreeNodeObject");
-            crt_atexit(BSFixedString_Release_On_a2690);
-            crt_Init_thread_footer(guard);
-        }
-    }
-    return g_CombatBehaviorTreeNodeObjectBase_GetType_b7170_data;
+    static StaticFixedName name("CombatBehaviorTreeNodeObject");
+    return (void*)&name;
 }
 
 // sub_1408b73b0  name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorCastConcentrationSpell>::LoadGame  // src: FO4_PDB (CombatBehaviorTreeNodeObjectBase<CombatBehaviorCastConcentrationSpell>::LoadGame, vtable sim 0.75)
@@ -6771,7 +6411,7 @@ void CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorCastConcentrationS
         unsigned int v;
     } out;  // src: GUESS (medium)
     // reserve a 12-byte slot in the buffer; out.v receives its offset
-    ByteBuffer_ReserveAdvance((void**)buffer, (Struct_14055f110*)&out, 12);
+    ByteBuffer_ReserveAdvance((void**)buffer, (clib::CombatBehaviorStack__ObjectPtr*)&out, 12);
     Struct_1408b73b0_record* record = (Struct_1408b73b0_record*)(*(char**)buffer + out.v);  // src: GUESS (medium)
     // zero the 9-byte record: 8-byte value plus 1-byte flag
     record->unk00 = 0;
@@ -6789,7 +6429,7 @@ void CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorCastImmediateSpell
         unsigned char head[8];  // src: GUESS (low)
         unsigned offset;  // src: GUESS (medium)
     } rec;  // src: GUESS (medium)
-    ByteBuffer_ReserveAdvance((void**)self, (Struct_14055f110*)&rec, 12);
+    ByteBuffer_ReserveAdvance((void**)self, (clib::CombatBehaviorStack__ObjectPtr*)&rec, 12);
     Struct_1408b73b0_record* entry = (Struct_1408b73b0_record*)(self->stack.buffer + rec.offset);  // src: GUESS (medium)
     entry->unk00 = 0;
     entry->unk08 = 0;
@@ -6803,7 +6443,7 @@ void CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorCastImmediateSpell
 void** CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorPrepareDualCast(void** obj /* src: GUESS (low) */) {
     SKD_FN(1408b7490);
     char buf[24];  // src: GUESS (medium) 24-byte scratch passed as out
-    return ((void**)ByteBuffer_ReserveAdvance(obj, (Struct_14055f110*)buf, 1));
+    return ((void**)ByteBuffer_ReserveAdvance(obj, (clib::CombatBehaviorStack__ObjectPtr*)buf, 1));
 }
 
 // sub_1408b7530  name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorCastConcentrationSpell>::SaveGame  // src: FO4_PDB (CombatBehaviorTreeNodeObjectBase<CombatBehaviorCastConcentrationSpell>::SaveGame, vtable sim 0.70)
@@ -6927,24 +6567,10 @@ CombatBehaviorTreeNodeObjectBase* CombatBehaviorTreeNodeObjectBase::DeletingDtor
 }
 
 // sub_1408ba950  name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorSpecialAttack>::GetType  // src: LE_MAP (?GetType@?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorSpecialAttack@@@@UBEABVBSFixedString@@XZ, matched by vtable slot 0x9 of ?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorSpecialAttack@@ +1 more)
-// sub_1408ba950: TLS-checked function-local static init returning CombatBehaviorTreeNodeObject slot
 void* CombatBehaviorTreeNodeObjectBase::GetType_CombatBehaviorSpecialAttack() {
     SKD_FN(1408ba950);
-    InitGuard_1408ba950 guard;  // src: GUESS (low)
-    // Per-thread slot lookup: TLS index selects the thread block, 0x2a08 selects the entry.
-    unsigned int tls_slot_offset = 0x2a08;  // src: GUESS (medium)
-    if (CombatBehaviorTreeNodeObjectBase_GetType_ba950_guard <= *(int*)(((char**)__readgsqword(0x58))[g_tls_index] + tls_slot_offset))
-        return CombatBehaviorTreeNodeObjectBase_GetType_ba950_static_data;
-    // Guard not yet initialised: take the init lock before building the name.
-    crt_Init_thread_header(&CombatBehaviorTreeNodeObjectBase_GetType_ba950_guard);
-    char* nameStorage = CombatBehaviorTreeNodeObjectBase_GetType_ba950_static_data;  // src: GUESS (medium)
-    if (CombatBehaviorTreeNodeObjectBase_GetType_ba950_guard != -1)
-        return nameStorage;  // src: GUESS (low)
-    // Build the static BSFixedString from the literal, then register its destructor.
-    BSFixedString_ctor_b0f90((char**)nameStorage, str_CombatBehaviorTreeNodeObject_copy2);  // src: GUESS (low)
-    crt_atexit(BSFixedString_Release_On_a26f0);
-    crt_Init_thread_footer(&CombatBehaviorTreeNodeObjectBase_GetType_ba950_guard);
-    return nameStorage;  // src: GUESS (low)
+    static StaticFixedName name("CombatBehaviorTreeNodeObject");
+    return (void*)&name;
 }
 
 // sub_1408babe0  name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorAttack>::LoadGame  // src: LE_MAP (by vtable slot, confidence: high: slot 0x7 of CombatBehaviorTreeNode; the LE vtable of the class has the same number of slots and this function there; 64 of 64 other sourced functions in this slot have the name)
@@ -6952,14 +6578,14 @@ void* CombatBehaviorTreeNodeObjectBase::GetType_CombatBehaviorSpecialAttack() {
 void** CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorAttack(void** self /* src: GUESS (medium) */) {
     SKD_FN(1408babe0);
     char outBuf[24];  // src: GUESS (medium) 24-byte out-parameter buffer for the callee
-    return ((void**)ByteBuffer_ReserveAdvance(self, (Struct_14055f110*)outBuf, 1));
+    return ((void**)ByteBuffer_ReserveAdvance(self, (clib::CombatBehaviorStack__ObjectPtr*)outBuf, 1));
 }
 
 // sub_1408bac00  name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorSpecialAttack>::LoadGame  // src: LE_MAP (by vtable slot, confidence: high: slot 0x7 of CombatBehaviorTreeNode; the LE vtable of the class has the same number of slots and this function there; 64 of 64 other sourced functions in this slot have the name)
 void** CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorSpecialAttack(void** input /* src: GUESS (low) */) {
     SKD_FN(1408bac00);
     void* out[3];  // src: GUESS (medium) scratch buffer passed to sub_14055f110
-    return ((void**)ByteBuffer_ReserveAdvance(input, (Struct_14055f110*)out, 1));
+    return ((void**)ByteBuffer_ReserveAdvance(input, (clib::CombatBehaviorStack__ObjectPtr*)out, 1));
 }
 
 // sub_1408c1aa0  name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorCheckUnreachableTarget>::`scalar deleting destructor'  // src: FO4_PDB (CombatBehaviorTreeNodeObjectBase<CombatBehaviorCheckUnreachableTarget>::`scalar deleting destructor', vtable sim 0.74)
@@ -7034,50 +6660,25 @@ long long CombatBehaviorTreeNodeObjectBase::Exit_CombatBehaviorReturnToCombatAre
 }
 
 // sub_1408c2350  name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorCheckUnreachableTarget>::GetType  // src: LE_MAP (?GetType@?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorCheckUnreachableTarget@@@@UBEABVBSFixedString@@XZ, matched by vtable slot 0x9 of ?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorCheckUnreachableTarget@@ +1 more)
-// sub_1408c2350: thread-safe static accessor for CombatBehaviorTreeNodeObject (TLS-gated init + atexit dtor)
 void* CombatBehaviorTreeNodeObjectBase::GetType_CombatBehaviorCheckUnreachableTarget() {
     SKD_FN(1408c2350);
-    // Per-thread block selected by the TLS index; slot 0x2a08 holds this module's init generation.
-    Struct_14088afa0_moduleTlsBlock* tls = (Struct_14088afa0_moduleTlsBlock*)*(char**)((char*)__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
-    // Fast path: already initialised for this thread generation.
-    if (CombatBehaviorTreeNodeObjectBase_GetType_c2350_guard <= tls->initThreadEpoch)
-        return CombatBehaviorTreeNodeObjectBase_GetType_c2350_static_data;
-    crt_Init_thread_header(&CombatBehaviorTreeNodeObjectBase_GetType_c2350_guard);
-    if (CombatBehaviorTreeNodeObjectBase_GetType_c2350_guard != -1)
-        return CombatBehaviorTreeNodeObjectBase_GetType_c2350_static_data;
-    {
-        // Construct the static name string (BSFixedString ctor) and register its dtor at exit.
-        InitFooter fin = {&CombatBehaviorTreeNodeObjectBase_GetType_c2350_guard};  // src: GUESS (medium)
-        BSFixedString_ctor_b0f90((char**)CombatBehaviorTreeNodeObjectBase_GetType_c2350_static_data, "CombatBehaviorTreeNodeObject");
-        crt_atexit(BSFixedString_Release_On_a27a0);
-    }
-    return CombatBehaviorTreeNodeObjectBase_GetType_c2350_static_data;
+    static StaticFixedName name("CombatBehaviorTreeNodeObject");
+    return (void*)&name;
 }
 
 // sub_1408c2470  name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorReturnToCombatArea>::GetType  // src: LE_MAP (?GetType@?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorReturnToCombatArea@@@@UBEABVBSFixedString@@XZ, pair by vtable; it stands only in the vtables of this class and of those that derive from it; CommonLib: CombatBehaviorTreeNodeObject::GetType)
-// CombatBehaviorTreeNodeObject<CombatBehaviorReturnToCombatArea>: returns the function-local static BSFixedString "CombatBehaviorTreeNodeObject"
-// (magic static: guard at DAT_143255628+8, epoch check, BSFixedString ctor, atexit dtor thunk sub_1417a27c0).
-// The guard has no initdata label of its own, so it is addressed as DAT_143255628+8 (retail 0x143255630).
 void* CombatBehaviorTreeNodeObjectBase::GetType_CombatBehaviorReturnToCombatArea() {
     SKD_FN(1408c2470);
-    int* guard = (int*)(g_CombatBehaviorTreeNodeObjectBase_GetType_c2470_data + 8);  // src: GUESS (high) (magic-static init guard)
-    if (*guard > _Init_thread_epoch) {
-        crt_Init_thread_header(guard);
-        if (*guard == -1) {
-            BSFixedString_ctor_b0f90((char**)g_CombatBehaviorTreeNodeObjectBase_GetType_c2470_data, "CombatBehaviorTreeNodeObject");
-            crt_atexit(BSFixedString_Release_On_a27c0);
-            crt_Init_thread_footer(guard);
-        }
-    }
-    return g_CombatBehaviorTreeNodeObjectBase_GetType_c2470_data;
+    static StaticFixedName name("CombatBehaviorTreeNodeObject");
+    return (void*)&name;
 }
 
 // sub_1408c2500  name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorCheckUnreachableTarget>::LoadGame  // src: LE_MAP (by vtable slot, confidence: high: slot 0x7 of CombatBehaviorTreeNode; the LE vtable of the class has the same number of slots and this function there; 64 of 64 other sourced functions in this slot have the name)
 long long CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorCheckUnreachableTarget(void** owner /* src: GUESS (medium) */, BGSLoadGameBuffer* source /* src: GUESS (medium) */) {
     SKD_FN(1408c2500);
     unsigned char outBuf[16];  // src: GUESS (medium) filled by sub_14055f110
-    ByteBuffer_ReserveAdvance(owner, (Struct_14055f110*)outBuf, 16);
-    unsigned offset = ((Struct_14055f110*)outBuf)->offset;  // src: GUESS (medium) byte offset from outBuf [retyped member Struct_14055f110: GUESS (confidence: low), read off the code]
+    ByteBuffer_ReserveAdvance(owner, (clib::CombatBehaviorStack__ObjectPtr*)outBuf, 16);
+    unsigned offset = ((clib::CombatBehaviorStack__ObjectPtr*)outBuf)->pos;  // src: GUESS (medium) byte offset from outBuf [retyped member clib::CombatBehaviorStack__ObjectPtr: GUESS (confidence: low), read off the code]
     Struct_1408b2340_subObject* slot = (Struct_1408b2340_subObject*)((char*)*owner + offset);  // src: GUESS (medium) zeroed slot
     slot->path = 0;
     slot->combatObject = 0;
@@ -7103,9 +6704,9 @@ long long CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorCheckUnreacha
 // body: MUDCRAB (unmapped/support/Obj8c25a0.cpp)
 void CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorExitWater(CombatBehaviorThread* apThread, BGSLoadGameBuffer* stream /* src: GUESS (medium) */) {
     SKD_FN(1408c25a0);
-    Struct_14055f110 space;
+    clib::CombatBehaviorStack__ObjectPtr space;
     ByteBuffer_ReserveAdvance((void**)apThread, &space, 8);
-    *(void**)(apThread->stack.buffer + space.offset) = 0;
+    *(void**)(apThread->stack.buffer + space.pos) = 0;
     CountedSlot& slot = *(CountedSlot*)(apThread->stack.buffer + apThread->stackPos);
     slot = (CountedObjectRef*)ReadTaggedObject_55090(stream);
 }
@@ -7115,8 +6716,8 @@ long long CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorReturnToComba
     SKD_FN(1408c2630);
     (void)(this);
     unsigned char record[16];  // src: GUESS (medium)
-    ByteBuffer_ReserveAdvance((void**)owner, (Struct_14055f110*)record, 0x10);
-    unsigned int slotOffset = ((Struct_14055f110*)record)->offset;  // src: GUESS (medium) [retyped member Struct_14055f110: GUESS (confidence: low), read off the code]
+    ByteBuffer_ReserveAdvance((void**)owner, (clib::CombatBehaviorStack__ObjectPtr*)record, 0x10);
+    unsigned int slotOffset = ((clib::CombatBehaviorStack__ObjectPtr*)record)->pos;  // src: GUESS (medium) [retyped member clib::CombatBehaviorStack__ObjectPtr: GUESS (confidence: low), read off the code]
     char* basePtr = *(char**)owner;  // src: GUESS (medium)
     *(long long*)(basePtr + slotOffset) = 0;
     *(long long*)(basePtr + slotOffset + 8) = 0;
@@ -7165,7 +6766,6 @@ void CombatBehaviorTreeNodeObjectBase::SaveGame_CombatBehaviorReturnToCombatArea
     CombatObject_Save(stream, entries[0]);
     CombatObject_Save(stream, entries[1]);
 }
-
 
 // sub_1408c27a0  name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorExitWater>::Update  // src: LE_MAP (by vtable slot, confidence: high: slot 0x4 of CombatBehaviorTreeNode; the LE vtable of the class has the same number of slots and this function there; 46 of 46 other sourced functions in this slot have the name)
 // body: MUDCRAB (unmapped/support/Function_8c27a0.cpp)
@@ -7259,34 +6859,23 @@ void CombatBehaviorTreeNodeObjectBase::Exit_CombatBehaviorStrafe(CombatBehaviorT
 }
 
 // sub_1408c6010  name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorMaintainOptimalRange>::GetType  // src: LE_MAP (?GetType@?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorMaintainOptimalRange@@@@UBEABVBSFixedString@@XZ, pair by vtable; it stands only in the vtables of this class and of those that derive from it; CommonLib: CombatBehaviorTreeNodeObject::GetType)
-// CombatBehaviorTreeNodeObject<CombatBehaviorMaintainOptimalRange>: returns the function-local static BSFixedString "CombatBehaviorTreeNodeObject"
-// (magic static: guard at DAT_143255688+8, epoch check, BSFixedString ctor, atexit dtor thunk sub_1417a2810).
-// The guard has no initdata label of its own, so it is addressed as DAT_143255688+8 (retail 0x143255690).
 void* CombatBehaviorTreeNodeObjectBase::GetType_CombatBehaviorMaintainOptimalRange() {
     SKD_FN(1408c6010);
-    int* guard = (int*)(g_CombatBehaviorTreeNodeObjectBase_GetType_c6010_data + 8);  // src: GUESS (medium) (init guard for the magic static)
-    if (*guard > _Init_thread_epoch) {
-        crt_Init_thread_header(guard);
-        if (*guard == -1) {
-            BSFixedString_ctor_b0f90((char**)g_CombatBehaviorTreeNodeObjectBase_GetType_c6010_data, "CombatBehaviorTreeNodeObject");
-            crt_atexit(BSFixedString_Release_On_a2810);
-            crt_Init_thread_footer(guard);
-        }
-    }
-    return g_CombatBehaviorTreeNodeObjectBase_GetType_c6010_data;
+    static StaticFixedName name("CombatBehaviorTreeNodeObject");
+    return (void*)&name;
 }
 
 // sub_1408c62b0  name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorMaintainOptimalRange>::LoadGame  // src: FO4_PDB (CombatBehaviorTreeNodeObjectBase<CombatBehaviorMaintainOptimalRange>::LoadGame, vtable sim 0.72)
 // sub_1408c62b0: fill 16-byte record, zero two qwords, swap refcounted ptr at (base+off120)+0 and release old.
 void* CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorMaintainOptimalRange(CombatBehaviorThread* self /* src: GUESS (medium) */, BGSLoadGameBuffer* stream /* src: GUESS (medium) */) {
     SKD_FN(1408c62b0);
-    Struct_14055f110 record;  // src: GUESS (medium) 16-byte buffer filled by sub_14055f110 [retyped record -> Struct_14055f110: GUESS (confidence: low), read off the code]
+    clib::CombatBehaviorStack__ObjectPtr record;  // src: GUESS (medium) 16-byte buffer filled by sub_14055f110 [retyped record -> clib::CombatBehaviorStack__ObjectPtr: GUESS (confidence: low), read off the code]
     CombatProjectileAimController* newObj;  // src: GUESS (medium) refcounted pointer to swap in
     volatile long* oldObj;  // src: GUESS (medium) previously stored refcounted pointer
     unsigned prevRefs;  // src: GUESS (medium) refcount before decrement
     // ByteBuffer::ReserveAdvance (sub_14055f110) reads the 16-byte record from the stream
     ByteBuffer_ReserveAdvance((void**)self, &record, 0x10);
-    unsigned recOff = record.offset;  // offset taken from the record (src: GUESS (low))
+    unsigned recOff = record.pos;  // offset taken from the record (src: GUESS (low))
     Struct_1408b2340_subObject* slot = (Struct_1408b2340_subObject*)(self->stack.buffer + recOff);  // src: GUESS (medium)
     slot->path = 0;
     slot->combatObject = 0;
@@ -7316,9 +6905,9 @@ void* CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorMaintainOptimalRa
 // body: MUDCRAB (unmapped/support/Obj8c6350.cpp)
 void CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorStrafe(void** buffer, BGSLoadGameBuffer* stream) {
     SKD_FN(1408c6350);
-    Struct_14055f110 space;
+    clib::CombatBehaviorStack__ObjectPtr space;
     ByteBuffer_ReserveAdvance(buffer, &space, 8);
-    *(void**)((char*)*buffer + space.offset) = 0;
+    *(void**)((char*)*buffer + space.pos) = 0;
     CountedSlot& slot /* src: GUESS (medium) */ = *(CountedSlot*)((char*)*buffer + ((Struct_14055fb00_slot*)buffer)->stackPos);
     slot = (CountedObjectRef*)ReadTaggedObject_55090(stream);
 }
@@ -7522,7 +7111,7 @@ void CombatBehaviorTreeNodeObjectBase::Exit_CombatBehaviorSearchWander(CombatBeh
 void** CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorForceFail(void** items /* src: GUESS (low) */) {
     SKD_FN(1408d0200);
     void* out[3];  // src: GUESS (low) scratch buffer for the callee
-    return ((void**)ByteBuffer_ReserveAdvance(items, (Struct_14055f110*)out, 1));
+    return ((void**)ByteBuffer_ReserveAdvance(items, (clib::CombatBehaviorStack__ObjectPtr*)out, 1));
 }
 
 // sub_1408d0220  name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorSearch>::LoadGame  // src: LE_MAP (?LoadGame@?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorSearch@@@@UBEXPAVCombatBehaviorThread@@PAVBGSLoadFormBuffer@@@Z, matched by vtable slot 0x7 of ?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorSearch@@ +1 more)
@@ -7530,8 +7119,8 @@ void** CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorForceFail(void**
 void* CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorSearch(CombatBehaviorThread* self__p /* src: GUESS (medium) */, BGSLoadGameBuffer* stream /* src: GUESS (medium) */) {
     SKD_FN(1408d0220);
     CombatBehaviorThread* self = self__p;
-    Struct_14055f110 resultBuf;  // sub_14055f110 writes {ptr; u32 @+8} (0xc) (src: GUESS (low)) [retyped member Struct_14055f110: GUESS (confidence: low), read off the code]
-    unsigned int& calleeOffset = resultBuf.offset;  // src: GUESS (medium) retail reads the offset the callee stores at +8
+    clib::CombatBehaviorStack__ObjectPtr resultBuf;  // sub_14055f110 writes {ptr; u32 @+8} (0xc) (src: GUESS (low)) [retyped member clib::CombatBehaviorStack__ObjectPtr: GUESS (confidence: low), read off the code]
+    unsigned int& calleeOffset = resultBuf.pos;  // src: GUESS (medium) retail reads the offset the callee stores at +8
     Pair16 slot;  // src: GUESS (medium) 16-byte block copied from blk+0x6A0 chain
     ByteBuffer_ReserveAdvance((void**)self, &resultBuf, 0x10);  // src: GUESS (low)
     Struct_140892cb0_dataSlots* resetSlots = (Struct_140892cb0_dataSlots*)((char*)self->stack.buffer + calleeOffset);  // src: GUESS (medium) two qwords zeroed below
@@ -7564,9 +7153,9 @@ void* CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorSearch(CombatBeha
 // Resolves a TLS-held slot, zeroes two fields, and swaps a refcounted pointer at self+0x120 (releasing the old one).
 __int64 CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorSearchCenter(void** slotRef /* src: GUESS (medium) */, BGSLoadGameBuffer* stream /* src: GUESS (medium) */) {
     SKD_FN(1408d0300);
-    Struct_14055f110 out;  // src: GUESS (medium) out-param filled by sub_14055f110 [retyped out -> Struct_14055f110: GUESS (confidence: low), read off the code]
+    clib::CombatBehaviorStack__ObjectPtr out;  // src: GUESS (medium) out-param filled by sub_14055f110 [retyped out -> clib::CombatBehaviorStack__ObjectPtr: GUESS (confidence: low), read off the code]
     ByteBuffer_ReserveAdvance(slotRef, &out, 8);
-    unsigned fieldOffset = out.offset;  // src: GUESS (medium) offset read from out[1]
+    unsigned fieldOffset = out.pos;  // src: GUESS (medium) offset read from out[1]
     u64* slotPtr = (u64*)((char*)*slotRef + fieldOffset);  // src: GUESS (medium) zeroed target inside *slotRef
     char** tlsTable = (char**)__readgsqword(0x58);  // src: GUESS (low) TEB thread-local storage array
     Struct_14055f590_threadBlk* tlsBlock = (Struct_14055f590_threadBlk*)tlsTable[(g_tls_index)];  // src: GUESS (medium) per-thread block for this slot
@@ -7606,7 +7195,7 @@ unsigned CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorSearchInvestig
     unsigned refId;  // src: GUESS (medium)
     unsigned key;  // src: GUESS (low)
     (void)(this);
-    ByteBuffer_ReserveAdvance((void**)binding, (Struct_14055f110*)slotInfo, 0x18);
+    ByteBuffer_ReserveAdvance((void**)binding, (clib::CombatBehaviorStack__ObjectPtr*)slotInfo, 0x18);
     Struct_1408b1e30_record* entry = (Struct_1408b1e30_record*)(*(char**)binding + slotInfo[2]);  // src: GUESS (low)
     entry->unk00 = 0;
     entry->unk08 = 0;
@@ -7645,7 +7234,7 @@ void CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorSearchLocation(Com
     SKD_FN(1408d04d0);
     CombatBehaviorThread* self = self__p;
     Loc_1408d04d0 loc;  // src: GUESS (low) scratch block filled by sub_14055f110
-    ByteBuffer_ReserveAdvance((void**)self, (Struct_14055f110*)loc.v10, 0x58);
+    ByteBuffer_ReserveAdvance((void**)self, (clib::CombatBehaviorStack__ObjectPtr*)loc.v10, 0x58);
     sub_1408ce3b0(self->stack.buffer + loc.v11, 0);
     Struct_1408d04d0_slot* slot = (Struct_1408d04d0_slot*)(self->stack.buffer + self->stackPos);  // src: GUESS (medium) shared-ref slot at self+0x120
     CombatProjectileAimController* newRef = ReadTaggedObject_55090(stream);  // src: GUESS (medium) ref object from stream
@@ -7669,10 +7258,10 @@ void CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorSearchLocation(Com
 __int64 CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorSearchWander(void** owner /* src: GUESS (medium) */, BGSLoadGameBuffer* stream /* src: GUESS (medium) */) {
     SKD_FN(1408d05a0);
     (void)(this);
-    Struct_14055ebd0* self = (Struct_14055ebd0*)owner;
+    CombatBehaviorThread* self = (CombatBehaviorThread*)owner;
     OutPair offsetPair;  // src: GUESS (medium)
-    ByteBuffer_ReserveAdvance((void**)self, (Struct_14055f110*)&offsetPair, 8);
-    volatile long** slotRef = (volatile long**)((char*)self->buffer + offsetPair.off);  // src: GUESS (low)
+    ByteBuffer_ReserveAdvance((void**)self, (clib::CombatBehaviorStack__ObjectPtr*)&offsetPair, 8);
+    volatile long** slotRef = (volatile long**)((char*)(*(void**)&self->stack.buffer) + offsetPair.off);  // src: GUESS (low)
     unsigned int tlsIndex = g_tls_index;  // src: GUESS (medium)
     Struct_14055f590_threadBlk* tlsBlock = (Struct_14055f590_threadBlk*)*(char**)((char*)__readgsqword(0x58) + (unsigned long long)tlsIndex * 8);  // src: GUESS (medium)
     Struct_140882010_currentThread* mgr = (Struct_140882010_currentThread*)tlsBlock->currentThread;  // src: GUESS (low)
@@ -7684,7 +7273,7 @@ __int64 CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorSearchWander(vo
         dataRec = 0;
     dataRec->unk08 = 0;
     *(void**)slotRef = 0;
-    volatile long** refSlot = (volatile long**)((char*)self->buffer + self->currentOffset);  // src: GUESS (medium)
+    volatile long** refSlot = (volatile long**)((char*)(*(void**)&self->stack.buffer) + self->stackPos);  // src: GUESS (medium)
     CombatProjectileAimController* newObj = ReadTaggedObject_55090(stream);  // src: GUESS (medium) [retyped newObj -> CombatProjectileAimController: GUESS (confidence: medium), read off the code]
     volatile Struct_1408d05a0_oldObj* oldObj = (Struct_1408d05a0_oldObj*)*refSlot;  // src: GUESS (medium)
     if (&oldObj->unk00 != (volatile long*)newObj) {
@@ -7819,21 +7408,10 @@ CombatBehaviorTreeNodeObjectBase* CombatBehaviorTreeNodeObjectBase::DeletingDtor
 }
 
 // sub_1408d2090  name: CombatBehaviorTreeNodeObject::GetType  // src: COMMONLIB (vtable slot 0x9 of vtbl_141966450: const BSFixedString& GetType() override, CombatBehaviorTreeNode)
-// CombatBehaviorTreeNodeObject<CombatBehaviorCastShout>: returns the function-local static BSFixedString "CombatBehaviorTreeNodeObject"
-// (magic static: guard at DAT_1432557e8+8, epoch check, BSFixedString ctor, atexit dtor thunk sub_1417a2980).
-// The guard has no initdata label of its own, so it is addressed as DAT_1432557e8+8 (retail 0x1432557f0).
 void* CombatBehaviorTreeNodeObjectBase::GetType_1408d2090() {
     SKD_FN(1408d2090);
-    int* guard = (int*)(g_CombatBehaviorTreeNodeObject_GetType_data + 8);  // src: GUESS (medium) magic-static init guard
-    if (*guard > _Init_thread_epoch) {
-        crt_Init_thread_header(guard);
-        if (*guard == -1) {
-            BSFixedString_ctor_b0f90((char**)g_CombatBehaviorTreeNodeObject_GetType_data, "CombatBehaviorTreeNodeObject");
-            crt_atexit(BSFixedString_Release_On_a2980);
-            crt_Init_thread_footer(guard);
-        }
-    }
-    return g_CombatBehaviorTreeNodeObject_GetType_data;
+    static StaticFixedName name("CombatBehaviorTreeNodeObject");
+    return (void*)&name;
 }
 
 // sub_1408d2210  name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorCastShout>::LoadGame  // src: LE_MAP (by vtable slot, confidence: high: slot 0x7 of CombatBehaviorTreeNode; the LE vtable of the class has the same number of slots and this function there; 64 of 64 other sourced functions in this slot have the name)
@@ -7841,7 +7419,7 @@ void* CombatBehaviorTreeNodeObjectBase::GetType_1408d2090() {
 void** CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorCastShout(void** target /* src: GUESS (low) */) {
     SKD_FN(1408d2210);
     char scratch[24];  // src: GUESS (medium)
-    return ((void**)ByteBuffer_ReserveAdvance(target, (Struct_14055f110*)scratch, 1));
+    return ((void**)ByteBuffer_ReserveAdvance(target, (clib::CombatBehaviorStack__ObjectPtr*)scratch, 1));
 }
 
 // sub_1408d2280  name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorCastShout>::Update  // src: LE_MAP (?Update@?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorCastShout@@@@UBEXPAVCombatBehaviorThread@@@Z, matched by vtable slot 0x4 of ?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorCastShout@@ +1 more)
@@ -7998,8 +7576,8 @@ void* CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorAttackFromCover(C
     CombatBehaviorThread* self = self__p;
     (void)(this);
     unsigned char buf[0x18];  // src: GUESS (medium) scratch buffer reserved from the byte buffer
-    ByteBuffer_ReserveAdvance((void**)self, (Struct_14055f110*)buf, 0x18);
-    unsigned entryOffset = ((Struct_14055f110*)buf)->offset;  // src: GUESS (low) [retyped member Struct_14055f110: GUESS (confidence: low), read off the code]
+    ByteBuffer_ReserveAdvance((void**)self, (clib::CombatBehaviorStack__ObjectPtr*)buf, 0x18);
+    unsigned entryOffset = ((clib::CombatBehaviorStack__ObjectPtr*)buf)->pos;  // src: GUESS (low) [retyped member clib::CombatBehaviorStack__ObjectPtr: GUESS (confidence: low), read off the code]
     Struct_1408d76f0_entry* entry = (Struct_1408d76f0_entry*)(self->stack.buffer + entryOffset);  // src: GUESS (low)
     entry->unk00 = 0;
     entry->unk08 = 0;
@@ -8028,7 +7606,7 @@ void CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorFindCover(CombatBe
     SKD_FN(1408d77a0);
     CombatBehaviorThread* self = self__p;
     unsigned char buf[0x20];  // src: GUESS (medium) scratch copy filled by sub_14055f110
-    ByteBuffer_ReserveAdvance((void**)self, (Struct_14055f110*)buf, 0x20);
+    ByteBuffer_ReserveAdvance((void**)self, (clib::CombatBehaviorStack__ObjectPtr*)buf, 0x20);
     unsigned offset = ((Struct_140879be0_rec*)buf)->bufferOffset;  // src: GUESS (high) offset read from buf+8
     Struct_14088b930_slot* record = (Struct_14088b930_slot*)(self->stack.buffer + offset);  // src: GUESS (medium) 4-qword record
     record->unk00 = 0;
@@ -8073,8 +7651,8 @@ long long CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorWaitBehindCov
     SKD_FN(1408d78b0);
     unsigned char outBuf[0x10];  // out-param filled by sub_14055f110 (src: GUESS (low))
     Struct_1408d78b0_self* self = (Struct_1408d78b0_self*)obj;
-    ByteBuffer_ReserveAdvance((void**)self, (Struct_14055f110*)outBuf, 0x18);  // src: GUESS (low)
-    unsigned off = ((Struct_14055f110*)outBuf)->offset;  // src: GUESS (medium) [retyped member Struct_14055f110: GUESS (confidence: low), read off the code]
+    ByteBuffer_ReserveAdvance((void**)self, (clib::CombatBehaviorStack__ObjectPtr*)outBuf, 0x18);  // src: GUESS (low)
+    unsigned off = ((clib::CombatBehaviorStack__ObjectPtr*)outBuf)->pos;  // src: GUESS (medium) [retyped member clib::CombatBehaviorStack__ObjectPtr: GUESS (confidence: low), read off the code]
     Struct_1408d76f0_entry* slot = (Struct_1408d76f0_entry*)((char*)self->stackBuffer + off);  // src: GUESS (medium)
     slot->unk00 = 0;
     slot->unk08 = 0;
@@ -8185,5 +7763,5 @@ CombatBehaviorTreeNodeObjectBase* CombatBehaviorTreeNodeObjectBase::DeletingDtor
 void** CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorDrinkPotion(void** self /* src: GUESS (medium) */) {
     SKD_FN(1408d8ae0);
     void* outBuf[3];  // src: GUESS (medium) 24-byte out-buffer passed to callee
-    return ((void**)ByteBuffer_ReserveAdvance(self, (Struct_14055f110*)outBuf, 1));
+    return ((void**)ByteBuffer_ReserveAdvance(self, (clib::CombatBehaviorStack__ObjectPtr*)outBuf, 1));
 }

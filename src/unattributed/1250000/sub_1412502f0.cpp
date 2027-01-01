@@ -13,15 +13,11 @@ struct Struct_1412502f0_self {
 static_assert(sizeof(Struct_1412502f0_self) == 0x30, "Struct_1412502f0_self layout");
 }
 
-extern "C" void sub_1412502f0(Struct_1412502f0_self* self) {
-    try {
-        NiRefObject* refObj = (NiRefObject*)self->refObject;  // src: GUESS (medium)
-        if (refObj) {
-            if (_InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) == 1) {
-                refObj->DeleteThis();
-            }
+extern "C" void sub_1412502f0(Struct_1412502f0_self* self) noexcept {
+    NiRefObject* refObj = (NiRefObject*)self->refObject;  // src: GUESS (medium)
+    if (refObj) {
+        if (_InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) == 1) {
+            refObj->DeleteThis();
         }
-    } catch (...) {
-        throw;
     }
 }

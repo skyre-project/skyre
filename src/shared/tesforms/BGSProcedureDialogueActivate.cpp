@@ -1,6 +1,7 @@
 // BGSProcedureDialogueActivate: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedureDialogueActivate.h
 #include "types/ProcedureFactory.h"
+#include "types/BGSProcessContext.h"
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/NiRefObject.h"
@@ -192,7 +193,7 @@ void BGSProcedureDialogueActivate::InitExecState(__int64** ctx /* src: GUESS (lo
                     cacheEntry->unk20 = *((Actor*)resolved)->GetActorHandle((unsigned*)handleBuf);
                 IAIWorldLocation* cur = cacheEntry->location;  // src: GUESS (low)
                 if (!cur || !cur->IsValid()) {
-                    this->AllocateLocation((Struct_1404696e0*)ctx, 1u, &*(long long*)&cacheEntry->location);
+                    this->AllocateLocation((BGSProcessContext*)ctx, 1u, &*(long long*)&cacheEntry->location);
                     IAIWorldLocation* cur2 = cacheEntry->location;  // src: GUESS (low)
                     if (!cur2 || !cur2->IsValid()) {
                         AutoMemContext tag(MC_AI_PROCESS);

@@ -5,7 +5,7 @@
 #include "types/BGSPackageDataRef.h"
 #include "types/NiRefObject.h"
 #include "types/Character.h"
-#include "types/Struct_14045c650.h"
+#include "types/BGSProcessParams.h"
 #include "types/Struct_140461c00.h"
 #include "types/DialogueItem.h"
 #include "types/TESTopic.h"
@@ -123,8 +123,8 @@ struct FS {
 // sub_140482fb0: package/dialogue target reference evaluation and procedure execution
 void BGSProcedureSay::Process(char* dataPtr /* src: GUESS (low) */) {
     SKD_FN(140482fb0);
-    Struct_14045c650* params = (Struct_14045c650*)*(char***)dataPtr;  // src: GUESS (low)
-    Actor* actor = (Actor*)(params->actor);  // src: GUESS (medium)
+    BGSProcessParams* params = (BGSProcessParams*)*(char***)dataPtr;  // src: GUESS (low)
+    Actor* actor = (Actor*)(params->processingActor);  // src: GUESS (medium)
     AIProcess* process = (AIProcess*)(*(char**)&actor->currentProcess);  // src: GUESS (medium)
     if (!process) {
         return;

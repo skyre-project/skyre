@@ -30,7 +30,7 @@
 #include <stdint.h>
 #include <new>
 #include "types/PathingRequest.h"
-#include "types/Struct_1406de5c0.h"
+#include "types/ActorEquipManager.h"
 #include "types/BGSProcedureTravelExecState.h"
 #include "global_names.h"  // global names
 
@@ -511,13 +511,13 @@ void BGSProcedureTravelExecState::ProcessHigh(long long** actorCtx /* src: GUESS
             this->doneClothesChange = 1;
             InventoryEntryData* mainWeapon = aiProcess->GetCurrentWeapon(false);
             if (mainWeapon) {
-                Struct_1406de5c0* g = (Struct_1406de5c0*)ActorEquipManager_pInstance;
+                ActorEquipManager* g = (ActorEquipManager*)ActorEquipManager_pInstance;
                 BGSEquipSlot* rightHandSlot = (BGSEquipSlot*)BGSEquipSlot_GetRightHandSlot();
                 ActorEquipManager_UnequipItem(g, actor, mainWeapon, rightHandSlot);
             }
             InventoryEntryData* offhandWeapon = aiProcess->GetCurrentWeapon(true);
             if (offhandWeapon) {
-                Struct_1406de5c0* g = (Struct_1406de5c0*)ActorEquipManager_pInstance;
+                ActorEquipManager* g = (ActorEquipManager*)ActorEquipManager_pInstance;
                 BGSEquipSlot* leftHandSlot = (BGSEquipSlot*)BGSEquipSlot_GetLeftHandSlot();
                 ActorEquipManager_UnequipItem(g, actor, offhandWeapon, leftHandSlot);
             }

@@ -48,19 +48,15 @@ bhkWorldM* bhkWorldM::Construct(char* base /* src: GUESS (medium) */, void* sett
 // sub_141082390: bhkWorldM scalar deleting destructor
 bhkWorldM* bhkWorldM::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(141082390);
-    try {
-        *(void**)this = &(*(void**)&vtbl_141a831e8);
-        this->Destruct();  // src: GUESS (low)
-        // bit 0: free the object; bit 2: alternate path via sub_141177a80
-        if (flags & 1) {
-            if (flags & 4) {
-                crt_global_delete(this, 0xC740);
-            } else {
-                MemoryManager::Instance().Deallocate(this, true);  // src: GUESS (low)
-            }
+    *(void**)this = &(*(void**)&vtbl_141a831e8);
+    this->Destruct();  // src: GUESS (low)
+    // bit 0: free the object; bit 2: alternate path via sub_141177a80
+    if (flags & 1) {
+        if (flags & 4) {
+            crt_global_delete(this, 0xC740);
+        } else {
+            MemoryManager::Instance().Deallocate(this, true);  // src: GUESS (low)
         }
-    } catch (...) {
-        throw;
     }
     return this;  // src: GUESS (low)
 }

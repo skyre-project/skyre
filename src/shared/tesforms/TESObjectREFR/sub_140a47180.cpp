@@ -26,7 +26,7 @@ struct MemoryManager;
 struct TESActorBaseData;
 struct TESObjectREFR;
 
-extern "C" unsigned long long* sub_140a47180(BSScript__Internal__VirtualMachine* self /* src: GUESS (low) */, unsigned logFlags /* src: GUESS (low) */, TESObjectREFR* spawnParent /* src: GUESS (medium) */, TESNPC* actorBase /* src: GUESS (medium) */, unsigned levelMod /* src: GUESS (medium) */, BGSEncounterZone* initData /* src: GUESS (low) */) {
+extern "C" unsigned long long* sub_140a47180(BSScript__Internal__VirtualMachine* self /* src: GUESS (low) */, unsigned logFlags /* src: GUESS (low) */, TESObjectREFR* spawnParent /* src: GUESS (medium) */, TESNPC* actorBase /* src: GUESS (medium) */, unsigned levelMod /* src: GUESS (medium) */, BGSEncounterZone* initData /* src: GUESS (low) */) throw(...) {
     int placedRefId;  // src: GUESS (low)
     void* refPtrSlot[2];  // src: GUESS (medium)
     Character* actorMem;  // src: GUESS (medium)
@@ -36,46 +36,42 @@ extern "C" unsigned long long* sub_140a47180(BSScript__Internal__VirtualMachine*
     TESWorldSpace* worldSpace;  // src: GUESS (medium)
     unsigned* handleSlot;  // src: GUESS (low)
 
-    try {
-        if (actorBase) {
-            actorMem = (Character*)MemoryManager::Instance().Allocate(0x2b8, 0, 0);
-            if (actorMem)
-                newActor = actorMem->Construct();  // src: GUESS (low)
-            else
-                newActor = 0;
-            if (initData)
-                newActor->SetEncounterZone(initData);  // retail 0x140a47200: rdx = initData (src: GUESS (low))
-            ExtraDataList_SetLevCreaModifier(&newActor->extraList, levelMod);  // src: GUESS (low)
-            newActor->AddChange(0x40000000u);
-            newActor->SetParentCell((TESObjectCELL*)(*(void**)&spawnParent->parentCell));
-            newActor->SetObjectReference(actorBase);
-            if (TESActorBaseData_IsLeveledBase(&static_cast<TESActorBaseData&>(*actorBase)))
-                TESActorBaseData_CalcTemplateForRef(&static_cast<TESActorBaseData&>(*actorBase), newActor, 0);  // src: GUESS (low)
-            handleSlot = ExtraDataList_GetContainerReferenceHandle(&spawnParent->extraList, &actorMem);
-            refPtrSlot[0] = 0;
-            BSPointerHandleManagerInterface_GetSmartPointer_7ed00(handleSlot, &refPtrSlot[0]);
-            spawnRef = (TESObjectREFR*)refPtrSlot[0];
-            if (!spawnRef) {
-                _InterlockedIncrement((volatile long*)&spawnParent->_refCount);  // ref count bump
-                spawnRef = spawnParent;
-                refPtrSlot[0] = spawnParent;
-            }
-            parentCell = spawnRef->parentCell;
-            if (parentCell && (*(unsigned char*)&parentCell->cellFlags & 1) == 0)
-                parentCell = 0;
-            worldSpace = spawnRef->GetWorldSpace();
-            TESDataHandler_CreateReferenceAtLocation(g_pTESDataHandler, (unsigned int*)&placedRefId, (void**)newActor->data.objectReference,  // src: GUESS (low)
-                                                     &spawnRef->data.location.x, (unsigned int*)&spawnRef->data.angle.x, (unsigned long long*)parentCell,
-                                                     (long long*)worldSpace, (long long*)newActor, 0, 0, 0, 1);  // src: GUESS (confidence: medium) (read off the code: member none)
-            newActor->formFlags &= 0xffdfffffu;
-            if (((_InterlockedExchangeAdd((volatile long*)&spawnRef->_refCount, -1) - 1) & 0x3ff) == 0)
-                static_cast<BSHandleRefObject&>(*spawnRef).DeleteThis();
-            return (unsigned long long*)newActor;  // src: GUESS (low)
-        } else {
-            self->PostErrorToLogger_2("Cannot place a None actor", logFlags, 2);
-            return 0;
+    if (actorBase) {
+        actorMem = (Character*)MemoryManager::Instance().Allocate(0x2b8, 0, 0);
+        if (actorMem)
+            newActor = actorMem->Construct();  // src: GUESS (low)
+        else
+            newActor = 0;
+        if (initData)
+            newActor->SetEncounterZone(initData);  // retail 0x140a47200: rdx = initData (src: GUESS (low))
+        ExtraDataList_SetLevCreaModifier(&newActor->extraList, levelMod);  // src: GUESS (low)
+        newActor->AddChange(0x40000000u);
+        newActor->SetParentCell((TESObjectCELL*)(*(void**)&spawnParent->parentCell));
+        newActor->SetObjectReference(actorBase);
+        if (TESActorBaseData_IsLeveledBase(&static_cast<TESActorBaseData&>(*actorBase)))
+            TESActorBaseData_CalcTemplateForRef(&static_cast<TESActorBaseData&>(*actorBase), newActor, 0);  // src: GUESS (low)
+        handleSlot = ExtraDataList_GetContainerReferenceHandle(&spawnParent->extraList, &actorMem);
+        refPtrSlot[0] = 0;
+        BSPointerHandleManagerInterface_GetSmartPointer_7ed00(handleSlot, &refPtrSlot[0]);
+        spawnRef = (TESObjectREFR*)refPtrSlot[0];
+        if (!spawnRef) {
+            _InterlockedIncrement((volatile long*)&spawnParent->_refCount);  // ref count bump
+            spawnRef = spawnParent;
+            refPtrSlot[0] = spawnParent;
         }
-    } catch (...) {
-        throw;
+        parentCell = spawnRef->parentCell;
+        if (parentCell && (*(unsigned char*)&parentCell->cellFlags & 1) == 0)
+            parentCell = 0;
+        worldSpace = spawnRef->GetWorldSpace();
+        TESDataHandler_CreateReferenceAtLocation(g_pTESDataHandler, (unsigned int*)&placedRefId, (void**)newActor->data.objectReference,  // src: GUESS (low)
+                                                 &spawnRef->data.location.x, (unsigned int*)&spawnRef->data.angle.x, (unsigned long long*)parentCell,
+                                                 (long long*)worldSpace, (long long*)newActor, 0, 0, 0, 1);  // src: GUESS (confidence: medium) (read off the code: member none)
+        newActor->formFlags &= 0xffdfffffu;
+        if (((_InterlockedExchangeAdd((volatile long*)&spawnRef->_refCount, -1) - 1) & 0x3ff) == 0)
+            static_cast<BSHandleRefObject&>(*spawnRef).DeleteThis();
+        return (unsigned long long*)newActor;  // src: GUESS (low)
+    } else {
+        self->PostErrorToLogger_2("Cannot place a None actor", logFlags, 2);
+        return 0;
     }
 }

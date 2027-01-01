@@ -25,19 +25,15 @@ struct ScrapArray;
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
 
-extern "C" void sub_1406efbd0(Struct_1406efbd0_self* self /* src: GUESS (medium) */) {
-    try {
-        Struct_1406efbd0_scrapArr* scrapArr = (Struct_1406efbd0_scrapArr*)&self->allocator;  // src: GUESS (medium) (ScrapArray embedded at +0x10)
-        void* target;  // src: GUESS (medium) (pointer handed to the final callee)
-        if (self->entries) {
-            BSScrapArrayAllocator_Deallocate(scrapArr);
-            target = &scrapArr->count;
-            scrapArr->count = 0;
-        } else {
-            target = &self->count;
-        }
-        BSTArrayBase_dtor_e0ca0(target);
-    } catch (...) {
-        throw;
+extern "C" void sub_1406efbd0(Struct_1406efbd0_self* self /* src: GUESS (medium) */) throw(...) {
+    Struct_1406efbd0_scrapArr* scrapArr = (Struct_1406efbd0_scrapArr*)&self->allocator;  // src: GUESS (medium) (ScrapArray embedded at +0x10)
+    void* target;  // src: GUESS (medium) (pointer handed to the final callee)
+    if (self->entries) {
+        BSScrapArrayAllocator_Deallocate(scrapArr);
+        target = &scrapArr->count;
+        scrapArr->count = 0;
+    } else {
+        target = &self->count;
     }
+    BSTArrayBase_dtor_e0ca0(target);
 }

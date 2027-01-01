@@ -34,26 +34,22 @@ static_assert(sizeof(Struct_1406ba8f0_owner) == 0x1A0, "Struct_1406ba8f0_owner l
 }
 extern "C" void EmptyFunction_beb30(void*, void*);  // 1406beb30
 
-extern "C" void sub_1406ba8f0(Struct_1406ba8f0_owner* owner /* src: GUESS (low) */) {
-    try {
-        Struct_1406ba8f0_entry* entry = (Struct_1406ba8f0_entry*)owner->entries;  // src: GUESS (medium) first entry of the 0x18-byte array
-        if (entry) {
-            for (int remaining = owner->capacity; remaining;  // src: GUESS (medium) entries left to visit
-                 ++entry) {
-                --remaining;
-                if (entry->unk10) {
-                    EmptyFunction_beb30(entry, ((Struct_1406ba8f0_entry_2*)entry)->unk08);
-                    entry->unk10 = 0;
-                }
+extern "C" void sub_1406ba8f0(Struct_1406ba8f0_owner* owner /* src: GUESS (low) */) throw(...) {
+    Struct_1406ba8f0_entry* entry = (Struct_1406ba8f0_entry*)owner->entries;  // src: GUESS (medium) first entry of the 0x18-byte array
+    if (entry) {
+        for (int remaining = owner->capacity; remaining;  // src: GUESS (medium) entries left to visit
+             ++entry) {
+            --remaining;
+            if (entry->unk10) {
+                EmptyFunction_beb30(entry, ((Struct_1406ba8f0_entry_2*)entry)->unk08);
+                entry->unk10 = 0;
             }
-            *(unsigned long long*)&owner->capacity = 0;
-            owner->entries = 0;
-            owner->freeCount = 0;
-        } else {
-            *(unsigned long long*)&owner->capacity = 0;
-            owner->freeCount = 0;
         }
-    } catch (...) {
-        throw;
+        *(unsigned long long*)&owner->capacity = 0;
+        owner->entries = 0;
+        owner->freeCount = 0;
+    } else {
+        *(unsigned long long*)&owner->capacity = 0;
+        owner->freeCount = 0;
     }
 }

@@ -64,11 +64,7 @@ void** NiTArray::Destruct_1403fb3c0() {
     if (elements) {
         // capacity/count header sits 8 bytes before the element buffer
         unsigned long long* header = (unsigned long long*)((char*)elements - 8);  // src: GUESS (medium)
-        try {
-            CRT_EHVectorDestructorIterator(elements, 8, *header, ReleaseRefCountedSlot_b5ff0);
-        } catch (...) {
-            throw;
-        }
+        CRT_EHVectorDestructorIterator(elements, 8, *header, ReleaseRefCountedSlot_b5ff0);
         return ((void** (*)(void*, unsigned long long))operator_delete_array_sized)(header, 8 * (*header) + 8);
     }
     return vtable;  // src: GUESS (low)
@@ -92,20 +88,16 @@ void NiTArray::Destruct_1404b01b0() {
 void** NiTArray::Destruct_1405e1c50() {
     SKD_FN(1405e1c50);
     clib::NiTArray<void>* self = (clib::NiTArray<void>*)this;
-    try {
-        void** vtbl = (void**)NiTArray_NiPointer_NiNode_NiTNewInterface_NiPointer_NiNode_vftable;  // src: GUESS (medium) vtable address, also stored into *self
-        self->__vftable = NiTArray_NiPointer_NiNode_NiTNewInterface_NiPointer_NiNode_vftable;
-        char* elements = (char*)self->data;  // src: GUESS (medium) element buffer pointer
-        if (elements) {
-            unsigned long long* header = (unsigned long long*)(elements - 8);  // src: GUESS (medium) count stored 8 bytes before the data
-            CRT_EHVectorDestructorIterator(elements, 8, *header, ReleaseRefCountedPtr_473f0);
-            operator_delete_array_sized(header, 8ULL * *header + 8);
-            return vtbl;
-        }
-        return vtbl;  // src: GUESS (low)
-    } catch (...) {
-        throw;
+    void** vtbl = (void**)NiTArray_NiPointer_NiNode_NiTNewInterface_NiPointer_NiNode_vftable;  // src: GUESS (medium) vtable address, also stored into *self
+    self->__vftable = NiTArray_NiPointer_NiNode_NiTNewInterface_NiPointer_NiNode_vftable;
+    char* elements = (char*)self->data;  // src: GUESS (medium) element buffer pointer
+    if (elements) {
+        unsigned long long* header = (unsigned long long*)(elements - 8);  // src: GUESS (medium) count stored 8 bytes before the data
+        CRT_EHVectorDestructorIterator(elements, 8, *header, ReleaseRefCountedPtr_473f0);
+        operator_delete_array_sized(header, 8ULL * *header + 8);
+        return vtbl;
     }
+    return vtbl;  // src: GUESS (low)
 }
 
 // sub_140ee31b0  name: NiTArray::~NiTArray  // src: GUESS (confidence: medium) (stores vtable, runs element dtor loop over count header, frees header block)
@@ -113,22 +105,18 @@ void** NiTArray::Destruct_1405e1c50() {
 void** NiTArray::Destruct_140ee31b0() {
     SKD_FN(140ee31b0);
     clib::NiTArray<void>* self /* src: GUESS (medium) */ = (clib::NiTArray<void>*)this;
-    try {
-        void** vtbl = (void**)NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_vftable;  // src: GUESS (medium)
-        self->__vftable = NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_vftable;
-        char* elements = (char*)self->data;  // src: GUESS (medium)
-        if (elements) {
-            // the element count is stored in the 8 bytes just before the data
-            unsigned long long* header = (unsigned long long*)(elements - 8);  // src: GUESS (medium)
-            // dtor callback is NiSmartPointerRelease (sub_140152030)
-            CRT_EHVectorDestructorIterator(elements, 8, *(unsigned long long*)(elements - 8), (void (*)(void*))NiSmartPointerRelease);
-            // frees the header block (header + count * 8 + 8 bytes)
-            return ((void** (*)(void*, unsigned long long))operator_delete_array_sized)(header, 8ULL * *header + 8);
-        }
-        return vtbl;  // src: GUESS (low)
-    } catch (...) {
-        throw;
+    void** vtbl = (void**)NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_vftable;  // src: GUESS (medium)
+    self->__vftable = NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_vftable;
+    char* elements = (char*)self->data;  // src: GUESS (medium)
+    if (elements) {
+        // the element count is stored in the 8 bytes just before the data
+        unsigned long long* header = (unsigned long long*)(elements - 8);  // src: GUESS (medium)
+        // dtor callback is NiSmartPointerRelease (sub_140152030)
+        CRT_EHVectorDestructorIterator(elements, 8, *(unsigned long long*)(elements - 8), (void (*)(void*))NiSmartPointerRelease);
+        // frees the header block (header + count * 8 + 8 bytes)
+        return ((void** (*)(void*, unsigned long long))operator_delete_array_sized)(header, 8ULL * *header + 8);
     }
+    return vtbl;  // src: GUESS (low)
 }
 
 // sub_140eec900  name: NiTArray::~NiTArray  // src: GUESS (confidence: medium) (resets vtable, destroys elements via dtor callback, then frees the buffer and its count header)
@@ -152,19 +140,15 @@ void** NiTArray::Destruct_140eec900() {
 void** NiTArray::Destruct_140f13200() {
     SKD_FN(140f13200);
     clib::NiTArray<void>* self /* src: GUESS (high) */ = (clib::NiTArray<void>*)this;
-    try {
-        void** vtable = (void**)NiTArray_NiTNewInterface_NiPointer_NiMetricsOutputModule_vftable;  // src: GUESS (medium) (global written into self[0])
-        self->__vftable = NiTArray_NiTNewInterface_NiPointer_NiMetricsOutputModule_vftable;
-        Opaque_140f13200_data* data = (Opaque_140f13200_data*)self->data;  // src: GUESS (medium) (element buffer at self+8)
-        if (data) {
-            unsigned long long* header = (unsigned long long*)((char*)data - 8);  // src: GUESS (medium) (count stored 8 bytes before data)
-            CRT_EHVectorDestructorIterator(data, 8, *(unsigned long long*)((char*)data - 8), (void (*)(void*))NiPointer_Release_131d0);
-            return ((void** (*)(void*, unsigned long long))operator_delete_array_sized)(header, 8ULL * *header + 8);
-        }
-        return vtable;  // src: GUESS (low)
-    } catch (...) {
-        throw;
+    void** vtable = (void**)NiTArray_NiTNewInterface_NiPointer_NiMetricsOutputModule_vftable;  // src: GUESS (medium) (global written into self[0])
+    self->__vftable = NiTArray_NiTNewInterface_NiPointer_NiMetricsOutputModule_vftable;
+    Opaque_140f13200_data* data = (Opaque_140f13200_data*)self->data;  // src: GUESS (medium) (element buffer at self+8)
+    if (data) {
+        unsigned long long* header = (unsigned long long*)((char*)data - 8);  // src: GUESS (medium) (count stored 8 bytes before data)
+        CRT_EHVectorDestructorIterator(data, 8, *(unsigned long long*)((char*)data - 8), (void (*)(void*))NiPointer_Release_131d0);
+        return ((void** (*)(void*, unsigned long long))operator_delete_array_sized)(header, 8ULL * *header + 8);
     }
+    return vtable;  // src: GUESS (low)
 }
 
 // sub_140f53080  name: NiTArray::~NiTArray  // src: GUESS (confidence: medium) (resets vtable, frees element buffer via count stored before elements, dtor-body comment)
@@ -173,7 +157,7 @@ void** NiTArray::Destruct_140f53080() {
     SKD_FN(140f53080);
     clib::NiTArray<void>* array /* src: GUESS (medium) */ = (clib::NiTArray<void>*)this;
     void** vtable = (void**)NiTArray_NiTNewInterface_NiPointer_NiControllerSequence_vftable;  // src: GUESS (medium) (vtable value stored into object)
-    try {
+    {
         array->__vftable = NiTArray_NiTNewInterface_NiPointer_NiControllerSequence_vftable;
         char* buffer = (char*)array->data;  // src: GUESS (medium) (element storage pointer)
         if (buffer) {
@@ -183,8 +167,6 @@ void** NiTArray::Destruct_140f53080() {
                 header, 8ULL * *(unsigned long long*)header + 8);
         }
         return vtable;  // src: GUESS (low)
-    } catch (...) {
-        throw;
     }
 }
 
@@ -230,19 +212,15 @@ void** NiTArray::Destruct_140f87a60() {
     void** vtblPtr;  // src: GUESS (medium) — vtable value written to the object and returned
     Opaque_140f87a60_storage* storage;  // src: GUESS (medium) — element buffer stored at offset 8
     unsigned long long* header;  // src: GUESS (medium) — count header placed just before the buffer
-    try {
-        vtblPtr = (void**)NiTArray_NiTNewInterface_NiPointer_NiTransformController_vftable;
-        array->__vftable = NiTArray_NiTNewInterface_NiPointer_NiTransformController_vftable;
-        storage = (Opaque_140f87a60_storage*)array->data;
-        if (storage) {
-            // count header sits 8 bytes before the element buffer
-            header = (unsigned long long*)((char*)storage - 8);
-            CRT_EHVectorDestructorIterator(storage, 8, *header, NiPointer_NiTransformController_dtor);
-            // free block: header plus 8-byte elements
-            operator_delete_array_sized(header, 8 * (*header) + 8);
-        }
-    } catch (...) {
-        throw;
+    vtblPtr = (void**)NiTArray_NiTNewInterface_NiPointer_NiTransformController_vftable;
+    array->__vftable = NiTArray_NiTNewInterface_NiPointer_NiTransformController_vftable;
+    storage = (Opaque_140f87a60_storage*)array->data;
+    if (storage) {
+        // count header sits 8 bytes before the element buffer
+        header = (unsigned long long*)((char*)storage - 8);
+        CRT_EHVectorDestructorIterator(storage, 8, *header, NiPointer_NiTransformController_dtor);
+        // free block: header plus 8-byte elements
+        operator_delete_array_sized(header, 8 * (*header) + 8);
     }
     return vtblPtr;  // src: GUESS (low)
 }
@@ -252,16 +230,12 @@ void** NiTArray::Destruct_140f87a60() {
 void NiTArray::Destruct_140fb4720() {
     SKD_FN(140fb4720);
     clib::NiTArray<void>* self /* src: GUESS (medium) */ = (clib::NiTArray<void>*)this;
-    try {
-        self->__vftable = NiTArray_NiPointer_BSTriShape_NiTNewInterface_NiPointer_BSTriShape_vftable;  // src: GUESS (medium) vtable reset
-        Opaque_140fb4720_data* data = (Opaque_140fb4720_data*)self->data;  // src: GUESS (medium) element buffer
-        if (data) {
-            u64* header = (u64*)data - 1;  // src: GUESS (high) count stored 8 bytes before data
-            CRT_EHVectorDestructorIterator(data, 8ULL, *header, (void (*)(void*))NiPointerRelease_b5fc0);
-            operator_delete_array_sized(header, 8ULL * *header + 8ULL);
-        }
-    } catch (...) {
-        throw;
+    self->__vftable = NiTArray_NiPointer_BSTriShape_NiTNewInterface_NiPointer_BSTriShape_vftable;  // src: GUESS (medium) vtable reset
+    Opaque_140fb4720_data* data = (Opaque_140fb4720_data*)self->data;  // src: GUESS (medium) element buffer
+    if (data) {
+        u64* header = (u64*)data - 1;  // src: GUESS (high) count stored 8 bytes before data
+        CRT_EHVectorDestructorIterator(data, 8ULL, *header, (void (*)(void*))NiPointerRelease_b5fc0);
+        operator_delete_array_sized(header, 8ULL * *header + 8ULL);
     }
 }
 
@@ -288,18 +262,14 @@ void** NiTArray::Destruct_140fb4840() {
     SKD_FN(140fb4840);
     clib::NiTArray<void>* array /* src: GUESS (medium) */ = (clib::NiTArray<void>*)this;
     void** vtable;  // src: GUESS (medium) (vtable address stored into object)
-    try {
-        vtable = (void**)NiTArray_NiPointer_NiGeometry_NiTNewInterface_NiPointer_NiGeometry_vftable;
-        array->__vftable = NiTArray_NiPointer_NiGeometry_NiTNewInterface_NiPointer_NiGeometry_vftable;
-        unsigned long long elements = (unsigned long long)array->data;  // src: GUESS (medium) (data pointer, header sits 8 bytes before it)
-        if (elements) {
-            unsigned long long* header = (unsigned long long*)(elements - 8);  // src: GUESS (medium) (count stored in header)
-            CRT_EHVectorDestructorIterator((void*)elements, 8, *header, (void (*)(void*))NiPointer_Release_b46f0);
-            return (void**)((void* (*)(void*, unsigned long long))operator_delete_array_sized)(
-                header, 8ULL * *header + 8ULL);
-        }
-    } catch (...) {
-        throw;
+    vtable = (void**)NiTArray_NiPointer_NiGeometry_NiTNewInterface_NiPointer_NiGeometry_vftable;
+    array->__vftable = NiTArray_NiPointer_NiGeometry_NiTNewInterface_NiPointer_NiGeometry_vftable;
+    unsigned long long elements = (unsigned long long)array->data;  // src: GUESS (medium) (data pointer, header sits 8 bytes before it)
+    if (elements) {
+        unsigned long long* header = (unsigned long long*)(elements - 8);  // src: GUESS (medium) (count stored in header)
+        CRT_EHVectorDestructorIterator((void*)elements, 8, *header, (void (*)(void*))NiPointer_Release_b46f0);
+        return (void**)((void* (*)(void*, unsigned long long))operator_delete_array_sized)(
+            header, 8ULL * *header + 8ULL);
     }
     return vtable;  // src: GUESS (low)
 }
@@ -347,7 +317,7 @@ void** NiTArray::Destruct_14152b1f0() {
     SKD_FN(14152b1f0);
     clib::NiTArray<void>* self /* src: GUESS (medium) */ = (clib::NiTArray<void>*)this;
     void** vtbl = (void**)NiTArray_NiPointer_NiTexture_NiTNewInterface_NiPointer_NiTexture_vftable;  // src: GUESS (medium) vtable value returned on the empty path
-    try {
+    {
         self->__vftable = NiTArray_NiPointer_NiTexture_NiTNewInterface_NiPointer_NiTexture_vftable;
         Opaque_14152b1f0_elements* elements = (Opaque_14152b1f0_elements*)self->data;  // src: GUESS (medium) element buffer pointer
         if (elements) {
@@ -356,8 +326,6 @@ void** NiTArray::Destruct_14152b1f0() {
             return ((void** (*)(void*, unsigned long long))operator_delete_array_sized)(count_header, 8 * (*count_header) + 8);
         }
         return vtbl;  // src: GUESS (low)
-    } catch (...) {
-        throw;
     }
 }
 

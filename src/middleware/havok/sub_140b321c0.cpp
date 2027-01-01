@@ -7,7 +7,7 @@
 #include <windows.h>
 #include <intrin.h>
 #include <stdint.h>
-#include "types/Struct_140ab59a0.h"
+#include "types/hkCachedHashMap.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -48,7 +48,7 @@ extern "C" unsigned int DAT_14325a844;
 extern "C" char DAT_1420bce08[];
 
 extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
-extern "C" Struct_140ab59a0* hkCachedHashMap_ctor_b5560(void** out, bool b);  // 140ab5560
+extern "C" hkCachedHashMap* hkCachedHashMap_ctor_b5560(void** out, bool b);  // 140ab5560
 extern "C" unsigned long long hkCachedHashMap_findKey_b5750(char** t, const char* key);  // 140ab5750
 extern "C" char* hkCachedHashMap_getKey(char* a, char* b);  // 140ab59d0
 extern "C" void hkCachedHashMap_insert_b5b10(Tab140ab5b10* t, const char* key, void* val);

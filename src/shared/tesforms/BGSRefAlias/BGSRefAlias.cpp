@@ -936,28 +936,24 @@ BGSRefAlias* BGSRefAlias::Construct_14039ef90(TESQuest* quest /* src: GUESS (low
     BGSRefAlias* alias /* src: GUESS (low) (alias object being constructed) */ = this;
     BGSRefAlias* const self_ = alias;
     Struct_14039ef90_self* self = (Struct_14039ef90_self*)alias;  // src: GUESS (low)
-    try {
-        // Primary vtable is installed first; the final store below replaces it.
-        self->vtbl = BGSBaseAlias_vftable;
-        char** volatile sp = (char**)&self->aliasName;
-        char** nameStr = sp;  // src: GUESS (medium) (BSFixedString sub-object at +8)
-        BSFixedString_ctor_b0f90(nameStr, nullptr);
-        void* defaultStr = InputEvent_QUserEvent_7eed0();  // src: GUESS (low) (global BSFixedString fetched for assignment)
-        char** other = (char**)defaultStr;  // src: GUESS (low) (second operand to sub_140eb11e0)
-        BSFixedString_assign_b11e0(nameStr, other);
-        self_->owningQuest = quest;
-        self_->aliasID = aliasFlags;
-        self_->flags = 0;
-        self_->fillType = 0;
-        // Final vtable for the fully constructed alias.
-        self->vtbl = BGSRefAlias_vftable;
-        self->fillData = 0;
-        self->unk30 = 0;
-        self->unk38 = 0;
-        self_->conditions = nullptr;
-    } catch (...) {
-        throw;
-    }
+    // Primary vtable is installed first; the final store below replaces it.
+    self->vtbl = BGSBaseAlias_vftable;
+    char** volatile sp = (char**)&self->aliasName;
+    char** nameStr = sp;  // src: GUESS (medium) (BSFixedString sub-object at +8)
+    BSFixedString_ctor_b0f90(nameStr, nullptr);
+    void* defaultStr = InputEvent_QUserEvent_7eed0();  // src: GUESS (low) (global BSFixedString fetched for assignment)
+    char** other = (char**)defaultStr;  // src: GUESS (low) (second operand to sub_140eb11e0)
+    BSFixedString_assign_b11e0(nameStr, other);
+    self_->owningQuest = quest;
+    self_->aliasID = aliasFlags;
+    self_->flags = 0;
+    self_->fillType = 0;
+    // Final vtable for the fully constructed alias.
+    self->vtbl = BGSRefAlias_vftable;
+    self->fillData = 0;
+    self->unk30 = 0;
+    self->unk38 = 0;
+    self_->conditions = nullptr;
     return alias;  // src: GUESS (low)
 }
 

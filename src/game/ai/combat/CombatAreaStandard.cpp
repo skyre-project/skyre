@@ -1,5 +1,6 @@
 // CombatAreaStandard: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatAreaStandard.h
+#include "static_name_hash.h"
 #include "types/_nested.h"
 #include "types/ExtraDataList.h"
 #include "types/Actor.h"
@@ -77,9 +78,6 @@ extern "C" unsigned DAT_14369a278;
 extern "C" int DAT_143254314;
 extern "C" unsigned DAT_143254310;
 extern "C" char DAT_141944e18[];
-extern "C" unsigned int BSCRC32_Hash(const char* s);  // 140854f50
-extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 extern "C" char vtbl_1417fffb8[];
 extern "C" char vtbl_1419447f8[];
 extern "C" char vtbl_1419448c8[];
@@ -211,23 +209,8 @@ CombatAreaStandard* CombatAreaStandard::DeletingDtor(unsigned int deleteFlags /*
 // sub_1408101b0  name: CombatAreaStandard::GetObjectType  // src: LE_MAP (?GetObjectType@CombatAreaStandard@@UBEIXZ, matched by vtable slot 0x2 of CombatAreaStandard)
 unsigned CombatAreaStandard::GetObjectType_1408101b0() {
     SKD_FN(1408101b0);
-    try {
-        // TLS block pointer array for the current thread
-        ModuleTlsBlock** tlsBlocks = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
-        // per-thread counter stored at offset 0x2a08 of this thread's block
-        int threadEpoch = tlsBlocks[g_tls_index]->initThreadEpoch;  // src: GUESS (low)
-        if (CombatAreaStandard_GetObjectType_101b0_guard <= threadEpoch)
-            return CombatAreaStandard_GetObjectType_101b0_static_int;
-        crt_Init_thread_header(&CombatAreaStandard_GetObjectType_101b0_guard);
-        // another thread may have finished the init while we waited on the guard
-        if (CombatAreaStandard_GetObjectType_101b0_guard != -1)
-            return CombatAreaStandard_GetObjectType_101b0_static_int;
-        CombatAreaStandard_GetObjectType_101b0_static_int = BSCRC32_Hash(str_CombatAreaStandard);
-        crt_Init_thread_footer(&CombatAreaStandard_GetObjectType_101b0_guard);
-        return CombatAreaStandard_GetObjectType_101b0_static_int;
-    } catch (...) {
-        throw;
-    }
+    static const unsigned type = BSCRC32_Hash("CombatAreaStandard");
+    return type;
 }
 
 // sub_14080f1f0  name: CombatAreaStandard::CombatAreaStandard  // src: GUESS (confidence: high) (constructor chain sets vtables, copies AreaParam into fields, returns self)

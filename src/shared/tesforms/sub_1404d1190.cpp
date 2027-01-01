@@ -4,11 +4,7 @@
 extern "C" void BSReadWriteLock_UnlockForRead(void* p);  // 140ce3510
 extern "C" char DAT_1431ecc80[];
 
-extern "C" void sub_1404d1190() {
-    try {
-        // sub_140ce3510 is BSReadWriteLock::UnlockForRead (known callee name); DAT_1431ecc80 is the lock.
-        BSReadWriteLock_UnlockForRead(UpdateLock);
-    } catch (...) {
-        throw;
-    }
+extern "C" void sub_1404d1190() throw(...) {
+    // sub_140ce3510 is BSReadWriteLock::UnlockForRead (known callee name); DAT_1431ecc80 is the lock.
+    BSReadWriteLock_UnlockForRead(UpdateLock);
 }

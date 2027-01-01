@@ -19,7 +19,7 @@ struct TESFileArray {
     SKD_METHOD bool WouldEqualMinusEnd(void* rhs__p);   // sub_1401e2940
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    unsigned char _pad_0[0x8];
+    void* files;                              // 00  src: GUESS (medium)
     uint32_t numElements;                    // 08  // src: FO4_PDB (confidence: medium) (BSStaticArray<TESFile *>::uiNumElements)
 };
 static_assert(offsetof(TESFileArray, numElements) == 0x8, "TESFileArray layout");

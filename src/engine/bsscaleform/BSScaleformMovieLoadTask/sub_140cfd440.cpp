@@ -6,7 +6,7 @@
 // shared empty block DAT_1420cce00.  The new block is stored (keeping the tag bits) and the old
 // block's refcount is dropped, freeing it through DAT_143275ae0 (slot 0x60) at zero.
 #include "types/GMemoryHeap.h"
-#include "types/Struct_140cfe3d0.h"
+#include "types/GStringDH.h"
 #include <string.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
@@ -33,7 +33,7 @@ extern "C" void** DAT_143275ae0;
 extern "C" char DAT_1420cce00[];
 extern "C" long DAT_1420cce08;
 
-extern "C" void sub_140cfd440(Struct_140cfe3d0* self, const char* str) {
+extern "C" void sub_140cfd440(GStringDH* self, const char* str) {
     unsigned long long len = 0;
     long minusOne = -1;  // src: GUESS (medium)
     if (str) {
@@ -44,7 +44,7 @@ extern "C" void sub_140cfd440(Struct_140cfe3d0* self, const char* str) {
             len = charIndex;
         } while (str[charIndex] != 0);
     }
-    unsigned long long oldBits = self->unk00;  // src: GUESS (medium)
+    unsigned long long oldBits = self->HeapTypeBits;  // src: GUESS (medium)
     unsigned allocTag = (unsigned)oldBits & 3;  // src: GUESS (medium)
     void** allocator = GMemory_pGlobalHeap;  // src: GUESS (medium)
     if ((oldBits & 3) != 0) {
@@ -52,7 +52,7 @@ extern "C" void sub_140cfd440(Struct_140cfe3d0* self, const char* str) {
             allocator = (void**)((GMemoryHeap*)GMemory_pGlobalHeap)->vtbl->GetAllocHeap((GMemoryHeap*)GMemory_pGlobalHeap, (void*)self);
         } else {
             allocator = 0;
-            if (allocTag == 2) allocator = (void**)self->unk08;
+            if (allocTag == 2) allocator = (void**)(*(unsigned long long*)&self->pHeap);
         }
     }
     Struct_140cfd440_newBlock* newBlock;  // src: GUESS (medium)
@@ -67,7 +67,7 @@ extern "C" void sub_140cfd440(Struct_140cfe3d0* self, const char* str) {
         newBlock->length = len;
     }
     memcpy(&newBlock->chars, str, len);
-    self->unk00 = (unsigned long long)((unsigned)self->unk00 & 3) | (unsigned long long)newBlock;
+    self->HeapTypeBits = (unsigned long long)((unsigned)self->HeapTypeBits & 3) | (unsigned long long)newBlock;
     Struct_140cfd440_oldBlock* oldBlock = (Struct_140cfd440_oldBlock*)(oldBits & ~3ull);  // src: GUESS (medium)
     // Drop the old block's reference; free it through the global allocator when it hits zero.
     if (_InterlockedExchangeAdd((volatile long*)&oldBlock->refCount, minusOne) == 1)

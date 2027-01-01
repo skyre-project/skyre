@@ -3,7 +3,7 @@
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with BSTerrainEffect.cpp.
 #include "types/NiRefObject.h"
 #include "types/Struct_140197870.h"
-#include "types/Struct_140152b50.h"
+#include "types/BSResourceEntry.h"
 #include "types/NiAVObject.h"
 #include "types/BSTerrainEffect.h"
 #include <intrin.h>
@@ -160,7 +160,7 @@ bool BSTerrainEffect::InitializeModel(char* request /* src: GUESS (medium) */) {
         params2[2] = 0x1010001;
         Struct_140197870* mgr = (Struct_140197870*)BSResource_EntryDB_BSModelDB_D_pInstance;  // src: GUESS (medium)
         status = 1;
-        Struct_140152b50* found = nullptr;  // src: GUESS (medium)
+        BSResourceEntry* found = nullptr;  // src: GUESS (medium)
         if (BSResource_EntryDB_GetOrCreateEntry_0bd20(&mgr->entryDatabase, &this->modelID, &found, 0)) {
             status = BSModelDB_DemandEntry(&mgr->entryDatabase, nullptr, found, &nodeGuard.p, (BSResourceOpenContext*)params2);
         }

@@ -12,22 +12,18 @@ struct Struct_141428ef0_base {
 static_assert(sizeof(Struct_141428ef0_base) == 0x28, "Struct_141428ef0_base layout");
 }
 
-extern "C" void sub_141428ef0(void* self /* src: GUESS (high) */) {
-    try {
-        Struct_141428ef0_base* base = (Struct_141428ef0_base*)self;
-        unsigned long long i = 0;
-        if (base->entryCount != 0) {
-            void** e = (void**)&base->entries;
-            do {
-                void (*fn)(void*) = (void (*)(void*))e[1];
-                if (fn)
-                    fn(e[0]);
-                e[0] = 0;
-                ++i;
-                e += 2;
-            } while (i < base->entryCount);
-        }
-    } catch (...) {
-        throw;
+extern "C" void sub_141428ef0(void* self /* src: GUESS (high) */) throw(...) {
+    Struct_141428ef0_base* base = (Struct_141428ef0_base*)self;
+    unsigned long long i = 0;
+    if (base->entryCount != 0) {
+        void** e = (void**)&base->entries;
+        do {
+            void (*fn)(void*) = (void (*)(void*))e[1];
+            if (fn)
+                fn(e[0]);
+            e[0] = 0;
+            ++i;
+            e += 2;
+        } while (i < base->entryCount);
     }
 }

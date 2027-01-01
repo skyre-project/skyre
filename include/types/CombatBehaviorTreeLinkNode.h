@@ -45,7 +45,7 @@ struct CombatBehaviorTreeLinkNode : public CombatBehaviorTreeNode {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD CombatBehaviorTreeLinkNode* DeletingDtor(unsigned int flag /* src: GUESS (low) (bit0 selects free-with-size path) */);       // sub_140874480
     SKD_METHOD unsigned int Validate_1408758b0(CombatBehaviorTreeNode* node /* src: COMMONLIB (vtable slot 0x8 parameter) */); // sub_1408758b0
-    static SKD_METHOD char** GetType_140875900();       // sub_140875900
+    static __declspec(noinline) char** GetType_140875900();       // sub_140875900
 };
 
 static_assert(sizeof(CombatBehaviorTreeLinkNode) == 0x30, "CombatBehaviorTreeLinkNode layout");

@@ -40,7 +40,7 @@ static_assert(sizeof(BSLightingShaderMaterialSnow_vtbl) == 0x70, "BSLightingShad
 struct BSLightingShaderMaterialSnow : public BSLightingShaderMaterialBase {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~BSLightingShaderMaterialSnow();     // slot 000
-    virtual SKD_METHOD void* Create() override;         // slot 001  sub_141528000
+    virtual __declspec(noinline) void* Create() override;         // slot 001  sub_141528000
     virtual SKD_METHOD void CopyMembers(BSShaderMaterial* src) override; // slot 002  sub_141528090
     virtual SKD_METHOD unsigned ComputeCRC32(int seed /* src: GUESS (medium) */) override; // slot 004  sub_1415280d0
     virtual uint32_t GetFeature() override;             // slot 006  retail: sub_141528110

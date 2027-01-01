@@ -16,27 +16,23 @@ struct Holder {
 };
 }
 
-extern "C" void sub_14065f910(Holder* holder /* src: GUESS (high) */) {
-    try {
-        RefObj** items = holder->items;  // src: GUESS (medium) (array base taken from holder->items)
-        if (items) {
-            unsigned int count = holder->count;  // src: GUESS (medium) (element count taken from holder->count)
-            if (count) {
-                u64 remaining = count;  // src: GUESS (high) (loop counter, counts down to zero)
-                do {
-                    RefObj* ref = *items;  // src: GUESS (medium) (current array element)
-                    if (ref) {
-                        // Last reference dropped: call the object's vtable slot 1 to release it.
-                        if (_InterlockedExchangeAdd(&ref->rc, -1) == 1)
-                            ((NiRefObject*)ref)->DeleteThis();
-                    }
-                    ++items;
-                    --remaining;
-                } while (remaining);
-            }
-            holder->count = 0;
+extern "C" void sub_14065f910(Holder* holder /* src: GUESS (high) */) throw(...) {
+    RefObj** items = holder->items;  // src: GUESS (medium) (array base taken from holder->items)
+    if (items) {
+        unsigned int count = holder->count;  // src: GUESS (medium) (element count taken from holder->count)
+        if (count) {
+            u64 remaining = count;  // src: GUESS (high) (loop counter, counts down to zero)
+            do {
+                RefObj* ref = *items;  // src: GUESS (medium) (current array element)
+                if (ref) {
+                    // Last reference dropped: call the object's vtable slot 1 to release it.
+                    if (_InterlockedExchangeAdd(&ref->rc, -1) == 1)
+                        ((NiRefObject*)ref)->DeleteThis();
+                }
+                ++items;
+                --remaining;
+            } while (remaining);
         }
-    } catch (...) {
-        throw;
+        holder->count = 0;
     }
 }

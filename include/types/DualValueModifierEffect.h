@@ -82,7 +82,7 @@ struct DualValueModifierEffect : public ValueModifierEffect {
     uint32_t pad9C;                           // 9C  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD DualValueModifierEffect* Construct(Actor* ctorArg1 /* src: GUESS (low) */, MagicItem* ctorArg2 /* src: GUESS (low) */, void* ctorArg3 /* src: GUESS (low) */);           // sub_1405c6820
+    __declspec(noinline) DualValueModifierEffect* Construct(Actor* ctorArg1 /* src: GUESS (low) */, MagicItem* ctorArg2 /* src: GUESS (low) */, void* ctorArg3 /* src: GUESS (low) */);           // sub_1405c6820
     SKD_METHOD void AdjustForPerks(Actor* caster, void* target__p); // sub_1405c6880
     SKD_METHOD DualValueModifierEffect* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_1405c6ca0
     SKD_METHOD float GetSecondaryMagnitude();           // sub_1405c6b00

@@ -56,7 +56,7 @@ struct Str {
 };
 }
 
-extern "C" char sub_1415bd630(MarketplaceContentEntry* self, const char* name /* src: GUESS (medium) */) {
+extern "C" char sub_1415bd630(MarketplaceContentEntry* self, const char* name /* src: GUESS (medium) */) throw(...) {
     if (!name)
         return 0;
     u64 nameLenAlt = 0xFFFFFFFFFFFFFFFFull;  // src: GUESS (low)
@@ -80,9 +80,7 @@ extern "C" char sub_1415bd630(MarketplaceContentEntry* self, const char* name /*
     do
         ++nameLenAlt;
     while (name[nameLenAlt]);
-    try {
-        std_string_assign_0d1b0(&tmp, name, nameLenAlt);
-    } catch (...) { throw; }
+    std_string_assign_0d1b0(&tmp, name, nameLenAlt);
     Struct_1415bd630_end* end = (Struct_1415bd630_end*)vec->end;  // src: GUESS (medium)
     u64 tmpCap;  // src: GUESS (medium)
     if ((char*)vec->capacityEnd == (char*)end) {

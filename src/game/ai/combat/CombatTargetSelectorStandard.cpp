@@ -1,5 +1,6 @@
 // CombatTargetSelectorStandard: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatTargetSelectorStandard.h
+#include "static_name_hash.h"
 #include "types/CombatTargetSelector.h"
 #include "types/CombatTargetSelectorStandard.h"
 #include <intrin.h>
@@ -95,9 +96,6 @@ static_assert(sizeof(Struct_140863330_threadBase) == 0x2A10, "Struct_140863330_t
 extern "C" unsigned DAT_14369a278;
 extern "C" int DAT_143254b8c;
 extern "C" unsigned DAT_143254b88;
-extern "C" unsigned int BSCRC32_Hash(const char* s);  // 140854f50
-extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 
 // sub_140861fc0  name: CombatTargetSelectorStandard::CombatTargetSelectorStandard  // src: FO4_PDB (CombatTargetSelectorStandard::CombatTargetSelectorStandard, vtref sim 0.70)
 // sub_140861fc0 -- CombatTargetSelectorStandard constructor (inlined base ctors): NiRefObject part bumps
@@ -241,21 +239,6 @@ bool CombatTargetSelectorStandard::IsValidTarget(Actor* actor /* src: GUESS (med
 // sub_140863330  name: CombatTargetSelectorStandard::GetObjectType  // src: LE_MAP (?GetObjectType@CombatTargetSelectorStandard@@UBEIXZ, LE matcher vtable pair, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 2)
 unsigned CombatTargetSelectorStandard::GetObjectType_140863330() {
     SKD_FN(140863330);
-    try {
-        unsigned long tlsIndex = g_tls_index;  // src: GUESS (medium) TLS slot index for this module
-        Opaque_140863330_tlsBlock* tlsBlock = (Opaque_140863330_tlsBlock*)__readgsqword(0x58);  // src: GUESS (medium) current thread's TLS array
-        Struct_140863330_threadBase* threadBase = (Struct_140863330_threadBase*)((void**)tlsBlock)[tlsIndex];  // src: GUESS (medium) per-thread data block
-        // Per-thread generation check: cached value is valid while guard >= thread's stored value.
-        if (CombatTargetSelectorStandard_GetObjectType_63330_guard <= threadBase->initThreadEpoch)
-            return CombatTargetSelectorStandard_GetObjectType_63330_static_int;
-        crt_Init_thread_header(&CombatTargetSelectorStandard_GetObjectType_63330_guard);
-        if (CombatTargetSelectorStandard_GetObjectType_63330_guard != -1)
-            return CombatTargetSelectorStandard_GetObjectType_63330_static_int;
-        // sub_140854f50 is BSCRC32_Hash; the result is cached in DAT_143254b88.
-        CombatTargetSelectorStandard_GetObjectType_63330_static_int = BSCRC32_Hash("CombatTargetSelectorStandard");
-        crt_Init_thread_footer(&CombatTargetSelectorStandard_GetObjectType_63330_guard);
-        return CombatTargetSelectorStandard_GetObjectType_63330_static_int;
-    } catch (...) {
-        throw;
-    }
+    static const unsigned type = BSCRC32_Hash("CombatTargetSelectorStandard");
+    return type;
 }

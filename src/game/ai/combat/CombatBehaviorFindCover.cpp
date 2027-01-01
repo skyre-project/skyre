@@ -11,8 +11,7 @@
 #include "types/MemoryManager.h"
 #include "global_names.h"  // global names
 #include "types/NiRefObject.h"
-#include "types/Struct_140882010.h"
-#include "types/Struct_14055f110.h"
+#include "types/_nested.h"
 #include "types/Struct_1408d3930.h"
 #include <stdint.h>
 #include "types/CombatBehaviorThread.h"
@@ -144,7 +143,7 @@ struct Struct_1408d3930_state {
 };
 static_assert(sizeof(Struct_1408d3930_state) == 0x20, "Struct_1408d3930_state layout");
 }
-extern "C" Struct_14055f110* ByteBuffer_ReserveAdvance(void** self, void** out, unsigned n);
+extern "C" clib::CombatBehaviorStack__ObjectPtr* ByteBuffer_ReserveAdvance(void** self, void** out, unsigned n);
 extern "C" char BSTHashMap_Insert_644c0(void* a1, unsigned long long* a2, unsigned* a3);  // 1405644c0
 extern "C" char CombatCoverSearchResult_GetResult(char* self, volatile long** refSlot);  // 140814710
 extern "C" void CombatBehaviorAccessors_Fail(char* unusedArg, CombatBehaviorThread* a2);  // 1408728f0
@@ -270,8 +269,8 @@ void CombatBehaviorFindCover::Update() {
                     }
 
                     if (state->path->state == 5) {  // src: GUESS (confidence: low) (read off the code: member Struct_1408d3930_rec*)
-                        Struct_140882010* tls = (Struct_140882010*)tls_currentThread;  // src: GUESS (medium)
-                        Struct_1408d3930_p1* tlsRoot = (Struct_1408d3930_p1*)tls->unk158;  // src: GUESS (low)
+                        CombatBehaviorThread* tls = (CombatBehaviorThread*)tls_currentThread;  // src: GUESS (medium)
+                        Struct_1408d3930_p1* tlsRoot = (Struct_1408d3930_p1*)tls->controller;  // src: GUESS (low)
                         Struct_1408d3930_p2* procRoot = tlsRoot->procRoot;  // src: GUESS (low)
                         Struct_1408d3930* owner = (Struct_1408d3930*)procRoot->blackboard;  // src: GUESS (medium)
                         float threshold = AITimer_fTimer;  // src: GUESS (low)
@@ -321,7 +320,7 @@ void CombatBehaviorFindCover::Update() {
 
     uint32_t kind = state->path->state;  // src: GUESS (medium)
     if (kind == 5) {
-        Struct_140882010* thread = (Struct_140882010*)tls_currentThread;  // src: GUESS (medium)
+        CombatBehaviorThread* thread = (CombatBehaviorThread*)tls_currentThread;  // src: GUESS (medium)
         ((void (*)(char* a, char* b))CombatBehaviorThread_SetStatus)((char*)thread, (char*)1);
         ((void (*)(char* a))CombatBehaviorThread_Ascend)((char*)thread);
     } else if (kind - 1 <= 2) {

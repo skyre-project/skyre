@@ -14,14 +14,10 @@ extern "C" void* BSFixedString_assign_b11e0(void* dst, void* arg);  // 140eb11e0
 extern "C" unsigned long long DAT_1420cefa0;
 extern "C" unsigned DAT_1420cefa8;
 
-extern "C" NiSourceTexture* sub_140ef3b40(Opaque_140ef3b40_arg* arg /* src: GUESS (low) */) {
+extern "C" NiSourceTexture* sub_140ef3b40(Opaque_140ef3b40_arg* arg /* src: GUESS (low) */) throw(...) {
     NiSourceTexture* mem = (NiSourceTexture*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (high)
     NiSourceTexture* obj = 0;  // src: GUESS (medium) (object at mem, layout of NiSourceTexture)
-    try {
-        if (mem) obj = mem->Construct();  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    if (mem) obj = mem->Construct();  // src: GUESS (low)
     *(unsigned long long*)&obj->formatPrefs.pixelLayout = g_NiSourceTexture_Create_f3b40_double;
     obj->formatPrefs.mipMapped = g_NiSourceTexture_Create_f3b40_int;
     obj->flags |= 8;  // flags bit 8 set on construction

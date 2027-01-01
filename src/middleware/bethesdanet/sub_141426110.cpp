@@ -22,29 +22,25 @@ extern "C" void bnet_JsonNode_ClearChildren(void* p);  // 141343410
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
-extern "C" void sub_141426110(void* self) {
+extern "C" void sub_141426110(void* self) throw(...) {
     if (!self) return;
     Struct_141426110_p* p = (Struct_141426110_p*)self;
-    try {
-        void (*hook)(void*) = *(void (**)(void*))(&p->valueDeleter);
-        if (hook)
-            hook(p->jsonValue);
-        p->jsonValue = nullptr;
-        bnet_JsonNode_ClearChildren(&p->childList);
-        void* v = p->unk20;
-        if (v) {
-            if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
-                ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)(v);
-            p->unk20 = nullptr;
-            p->unk28 = nullptr;
-            p->unk30 = nullptr;
-        }
-        bnet_BlockAllocator_dtor(self);
-        if (g_bnet_ModDetails_dtor_pItem) {
-            if (g_bnet_ModDetails_dtor_ptr)
-                ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)(self);
-        }
-    } catch (...) {
-        throw;
+    void (*hook)(void*) = *(void (**)(void*))(&p->valueDeleter);
+    if (hook)
+        hook(p->jsonValue);
+    p->jsonValue = nullptr;
+    bnet_JsonNode_ClearChildren(&p->childList);
+    void* v = p->unk20;
+    if (v) {
+        if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
+            ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)(v);
+        p->unk20 = nullptr;
+        p->unk28 = nullptr;
+        p->unk30 = nullptr;
+    }
+    bnet_BlockAllocator_dtor(self);
+    if (g_bnet_ModDetails_dtor_pItem) {
+        if (g_bnet_ModDetails_dtor_ptr)
+            ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)(self);
     }
 }

@@ -2,7 +2,7 @@
 // sub_141544da0: binds render targets, shader resources, and samplers for a post-process pass and dispatches it
 #include "types/BSImagespaceShader.h"
 #include <stddef.h>
-#include "types/Struct_14101e4e0.h"
+#include "types/TemporalAAPass.h"
 #include <stdint.h>
 #include "types/NiSourceTexture.h"
 #include "global_names.h"  // global names
@@ -106,7 +106,7 @@ extern "C" float DAT_1433363f0;
 extern "C" NiSourceTexture* DAT_143336410;  // class: NiSourceTexture (te: heap scan)
 
 // locals: src: GUESS (confidence: low) (named from their use)
-extern "C" int sub_141544da0(Struct_14101e4e0* self /* src: GUESS (medium) */, int startIdx /* src: GUESS (low) */, unsigned int param3 /* src: GUESS (low) */) {
+extern "C" int sub_141544da0(TemporalAAPass* self /* src: GUESS (medium) */, int startIdx /* src: GUESS (low) */, unsigned int param3 /* src: GUESS (low) */) {
     ptrdiff_t idx = startIdx;  // src: GUESS (low)
     if (!self->isEnabled)
         return startIdx;  // src: GUESS (low)

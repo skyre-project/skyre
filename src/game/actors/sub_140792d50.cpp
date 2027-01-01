@@ -34,29 +34,25 @@ static_assert(sizeof(Struct_140792d50_self) == 0x620, "Struct_140792d50_self lay
 }
 extern "C" void EmptyFunction_92e50(void*, void*);  // 140792e50
 
-extern "C" void sub_140792d50(Struct_140792d50_self* self /* src: GUESS (high) */) {
-    try {
-        Struct_140792d50_entry* entry = (Struct_140792d50_entry*)self->entries;  // src: GUESS (medium) entry array base
-        if (entry) {
-            int count = self->count;  // src: GUESS (medium) live entry count
-            if (count) {
-                do {
-                    --count;
-                    if (entry->next) {
-                        EmptyFunction_92e50(entry, ((Struct_140792d50_entry_2*)entry)->mapped);
-                        entry->next = 0;
-                    }
-                    ++entry;
-                } while (count);
-            }
-            *(long long*)&self->count = 0;
-            self->entries = 0;
-            self->freeCount = 0;
-        } else {
-            *(long long*)&self->count = 0;
-            self->freeCount = 0;
+extern "C" void sub_140792d50(Struct_140792d50_self* self /* src: GUESS (high) */) throw(...) {
+    Struct_140792d50_entry* entry = (Struct_140792d50_entry*)self->entries;  // src: GUESS (medium) entry array base
+    if (entry) {
+        int count = self->count;  // src: GUESS (medium) live entry count
+        if (count) {
+            do {
+                --count;
+                if (entry->next) {
+                    EmptyFunction_92e50(entry, ((Struct_140792d50_entry_2*)entry)->mapped);
+                    entry->next = 0;
+                }
+                ++entry;
+            } while (count);
         }
-    } catch (...) {
-        throw;
+        *(long long*)&self->count = 0;
+        self->entries = 0;
+        self->freeCount = 0;
+    } else {
+        *(long long*)&self->count = 0;
+        self->freeCount = 0;
     }
 }

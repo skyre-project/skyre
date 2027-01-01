@@ -15,18 +15,14 @@ static_assert(sizeof(Struct_1413003d0_a1) == 0x28, "Struct_1413003d0_a1 layout")
 extern "C" void bnet_impl_detail_FixedString_format(void* self, const char* fmt, ...);  // 141301390
 extern "C" char DAT_141ae700c[];
 
-extern "C" void* sub_1413003d0(Struct_1413003d0_a1* self /* src: GUESS (medium) */, unsigned long long key /* src: GUESS (low) */) {
-    try {
-        unsigned long long* p = (unsigned long long*)self;
-        p[0] = 0;
-        p[1] = 0;
-        p[2] = 0;
-        p[3] = 0;
-        *(unsigned char*)&self->unk20 = 0;
-        p[1] = p[0];
-        bnet_impl_detail_FixedString_format(self, str_64u_2, key);
-    } catch (...) {
-        throw;
-    }
+extern "C" void* sub_1413003d0(Struct_1413003d0_a1* self /* src: GUESS (medium) */, unsigned long long key /* src: GUESS (low) */) throw(...) {
+    unsigned long long* p = (unsigned long long*)self;
+    p[0] = 0;
+    p[1] = 0;
+    p[2] = 0;
+    p[3] = 0;
+    *(unsigned char*)&self->unk20 = 0;
+    p[1] = p[0];
+    bnet_impl_detail_FixedString_format(self, str_64u_2, key);
     return self;
 }

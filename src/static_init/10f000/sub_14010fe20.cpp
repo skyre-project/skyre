@@ -25,22 +25,18 @@ struct BSStr;
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
 extern "C" char DAT_141b58020[];
 
-extern "C" bool sub_14010fe20(Struct_14010fe20_a1* array /* src: GUESS (medium) */, unsigned startIndex /* src: GUESS (medium) */, unsigned count /* src: GUESS (medium) */) {
+extern "C" bool sub_14010fe20(Struct_14010fe20_a1* array /* src: GUESS (medium) */, unsigned startIndex /* src: GUESS (medium) */, unsigned count /* src: GUESS (medium) */) throw(...) {
   bool result;
   if (count) {
-    try {
       Struct_14010fe20_v3* cursor = (Struct_14010fe20_v3*)(array->entries + ((unsigned long long)startIndex << 4));
       unsigned long long n = count;
       do {
-        *(void**)cursor = 0;
-        *(unsigned*)&cursor->length = 0;
-        result = BSString_Set_0d710((BSStr*)cursor, str_Empty_19, 0);
-        ++cursor;
-        --n;
+    *(void**)cursor = 0;
+    *(unsigned*)&cursor->length = 0;
+    result = BSString_Set_0d710((BSStr*)cursor, str_Empty_19, 0);
+    ++cursor;
+    --n;
       } while (n);
-    } catch (...) {
-      throw;
-    }
   }
   return result;
 }

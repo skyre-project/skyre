@@ -16,17 +16,13 @@ static_assert(sizeof(Struct_14091bf10_rec) == 0x20, "Struct_14091bf10_rec layout
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(void* rec);  // 140ce2900
 
-extern "C" void sub_14091bf10(Struct_14091bf10_rec* rec /* src: GUESS (medium) */) {
-    try {
-        char* payload = (char*)&rec->storage;  // src: GUESS (low) inline buffer unless flag bit 31 is set
-        if (rec->capacity >= 0)
-            payload = (char*)rec->storage;
-        if (payload) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(rec);
-            rec->count = 0;
-        }
-        BSTArrayBase_dtor_e0ca0(&rec->count);
-    } catch (...) {
-        throw;
+extern "C" void sub_14091bf10(Struct_14091bf10_rec* rec /* src: GUESS (medium) */) throw(...) {
+    char* payload = (char*)&rec->storage;  // src: GUESS (low) inline buffer unless flag bit 31 is set
+    if (rec->capacity >= 0)
+        payload = (char*)rec->storage;
+    if (payload) {
+        BSTSmallArrayHeapAllocatorCore_Deallocate(rec);
+        rec->count = 0;
     }
+    BSTArrayBase_dtor_e0ca0(&rec->count);
 }

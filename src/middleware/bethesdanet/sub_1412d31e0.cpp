@@ -37,38 +37,34 @@ extern "C" void bnet_OwnedPointer_assign_d1e60(void* dst, void* src);  // 1412d1
 extern "C" void BSPlatform_OnUploadStarted(void* rcx, unsigned int edx, void* r8);  // 1412d3900
 extern "C" void BSPlatform_BSUploadRequest_UploadNextChunk(void* rcx);  // 1412d4060
 
-extern "C" void* sub_1412d31e0(Struct_1412d31e0_a1* self /* src: GUESS (medium) */, void* other /* src: GUESS (medium) */) {
-    try {
-        char buf[1112];
-        void* result = 0;
-        Struct_1412d31e0_v3* callbackParams = (Struct_1412d31e0_v3*)bnet_CallbackParams_ctor_d16e0(buf, other);
-        unsigned int status = BSPlatform_GetBNetResultFromError(callbackParams->errorCode);
-        if (status) {
-            if (callbackParams->errorCode == 0x10000000000003ULL)
-                bnet_OwnedPointer_assign_d1e60(self->uploadRequest + 8, &callbackParams->ownedContext);
-            BSPlatform_OnUploadStarted(callbackParams->uploadId, status, self->uploadRequest);
-            void* (*fn)(void*) = (void* (*)(void*))callbackParams->contextDeleter;
-            if (fn)
-                result = fn((void*)callbackParams->ownedContext);
-            callbackParams->ownedContext = 0;
-        } else {
-            unsigned long long unk08 = callbackParams->ownedContext;
-            void (*unk10)(void*) = (void (*)(void*))callbackParams->contextDeleter;
-            callbackParams->ownedContext = 0;
-            callbackParams->contextDeleter = 0;
-            Struct_1412d31e0_v6* object = (Struct_1412d31e0_v6*)self->uploadRequest;
-            object->uploadId = callbackParams->uploadId;
-            bnet_OwnedPointer_assign_d1e60(&object->ownedContext, &unk08);
-            BSPlatform_BSUploadRequest_UploadNextChunk(object);
-            if (unk10)
-                unk10((void*)unk08);
-            void* (*fn)(void*) = (void* (*)(void*))callbackParams->contextDeleter;
-            if (fn)
-                result = fn((void*)callbackParams->ownedContext);
-            callbackParams->ownedContext = 0;
-        }
-        return result;
-    } catch (...) {
-        throw;
+extern "C" void* sub_1412d31e0(Struct_1412d31e0_a1* self /* src: GUESS (medium) */, void* other /* src: GUESS (medium) */) throw(...) {
+    char buf[1112];
+    void* result = 0;
+    Struct_1412d31e0_v3* callbackParams = (Struct_1412d31e0_v3*)bnet_CallbackParams_ctor_d16e0(buf, other);
+    unsigned int status = BSPlatform_GetBNetResultFromError(callbackParams->errorCode);
+    if (status) {
+        if (callbackParams->errorCode == 0x10000000000003ULL)
+            bnet_OwnedPointer_assign_d1e60(self->uploadRequest + 8, &callbackParams->ownedContext);
+        BSPlatform_OnUploadStarted(callbackParams->uploadId, status, self->uploadRequest);
+        void* (*fn)(void*) = (void* (*)(void*))callbackParams->contextDeleter;
+        if (fn)
+            result = fn((void*)callbackParams->ownedContext);
+        callbackParams->ownedContext = 0;
+    } else {
+        unsigned long long unk08 = callbackParams->ownedContext;
+        void (*unk10)(void*) = (void (*)(void*))callbackParams->contextDeleter;
+        callbackParams->ownedContext = 0;
+        callbackParams->contextDeleter = 0;
+        Struct_1412d31e0_v6* object = (Struct_1412d31e0_v6*)self->uploadRequest;
+        object->uploadId = callbackParams->uploadId;
+        bnet_OwnedPointer_assign_d1e60(&object->ownedContext, &unk08);
+        BSPlatform_BSUploadRequest_UploadNextChunk(object);
+        if (unk10)
+            unk10((void*)unk08);
+        void* (*fn)(void*) = (void* (*)(void*))callbackParams->contextDeleter;
+        if (fn)
+            result = fn((void*)callbackParams->ownedContext);
+        callbackParams->ownedContext = 0;
     }
+    return result;
 }

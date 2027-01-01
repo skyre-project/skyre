@@ -1,7 +1,7 @@
 // name: `anonymous namespace'::CountObjectsWithKeywordFunctor::Visit  // src: LE_MAP (by vtable slot, confidence: high: slot 0x1 of InventoryChanges::IItemChangeVisitor; 2 of 2 other functions with a known name in this slot have it; the LE vtable of the class too)
 #include "types/BGSEquipType.h"
 #include "types/BGSKeywordForm.h"
-#include "types/Struct_140231280.h"
+#include "types/_nested.h"
 #include "types/TESBoundObject.h"
 #include "types/InventoryEntryData.h"
 #include "types/_A0x3f954fdf__CountObjectsWithKeywordFunctor.h"
@@ -45,8 +45,8 @@ extern "C" __int64 sub_14023f8c0(_A0x3f954fdf__CountObjectsWithKeywordFunctor* s
     } else if (handle && ((bool (*)(void*, void*))(*(BGSKeywordForm_vtbl**)handle)->HasKeyword)(handle, self->keyword)) {
         self->count += node->countDelta;
     } else {
-        for (Struct_140231280* entry = (Struct_140231280*)node->extraLists; entry; entry = entry->next) {  // src: GUESS (medium) walks the list at node+8
-            if (entry->extraList && ExtraDataList_HasKeyWordOnAlias(entry->extraList, self->keyword))
+        for (clib::BSSimpleList<ExtraDataList*>* entry = (clib::BSSimpleList<ExtraDataList*>*)node->extraLists; entry; entry = entry->next) {  // src: GUESS (medium) walks the list at node+8
+            if (entry->item && ExtraDataList_HasKeyWordOnAlias(entry->item, self->keyword))
                 ++self->count;
         }
     }

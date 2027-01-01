@@ -7,7 +7,7 @@ extern "C" char DAT_1418de258[];
 
 struct IAllocatorFunctor;
 
-extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
+extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg) throw(...);  // 140ce0a20
 
 namespace {
 struct AllocFunctorLocal {
@@ -17,13 +17,9 @@ struct AllocFunctorLocal {
 };
 }
 
-extern "C" unsigned sub_1404e9e30(unsigned* arr /* src: GUESS (low) */) {
+extern "C" unsigned sub_1404e9e30(unsigned* arr /* src: GUESS (low) */) noexcept {
     AllocFunctorLocal allocFunctor;  // src: GUESS (medium) stack allocator functor over arr
     allocFunctor.vt = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_24_vftable;
     allocFunctor.self = arr;
-    try {
-        return BSTArrayBase_AddUninitialized(arr + 8, &allocFunctor, *arr & 0x7FFFFFFFu, 8);
-    } catch (...) {
-        throw;
-    }
+    return BSTArrayBase_AddUninitialized(arr + 8, &allocFunctor, *arr & 0x7FFFFFFFu, 8);
 }

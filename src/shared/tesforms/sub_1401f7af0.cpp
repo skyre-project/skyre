@@ -21,13 +21,9 @@ struct Struct_1401f7af0_slot {
 };
 static_assert(sizeof(Struct_1401f7af0_slot) == 0x8, "Struct_1401f7af0_slot layout");
 }
-extern "C" void sub_1401f7af0(Struct_1401f7af0_slot* slot /* src: GUESS (medium) */) {
-    try {
-        Struct_1401f7af0_obj* obj = slot->unk00;  // src: GUESS (medium)
-        typedef void (*fn_t)(void*);
-        // vtable slot 2 (offset 0x10); no header yet to name it
-        ((fn_t)(((void**)obj->unk00))[2])(obj);
-    } catch (...) {
-        throw;
-    }
+extern "C" void sub_1401f7af0(Struct_1401f7af0_slot* slot /* src: GUESS (medium) */) noexcept {
+    Struct_1401f7af0_obj* obj = slot->unk00;  // src: GUESS (medium)
+    typedef void (*fn_t)(void*);
+    // vtable slot 2 (offset 0x10); no header yet to name it
+    ((fn_t)(((void**)obj->unk00))[2])(obj);
 }

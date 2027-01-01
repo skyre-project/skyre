@@ -388,21 +388,6 @@ struct Struct_1409c7060_a1_2 {
 static_assert(sizeof(Struct_1409c7060_a1_2) == 0xA8, "Struct_1409c7060_a1_2 layout");
 }
 namespace {
-// Struct_1409c7060_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409c7060_a1 {
-    unsigned char _pad_0[0x34];
-    unsigned int unk34;                 // 34
-    unsigned int unk38;                 // 38
-    unsigned char _pad_3C[0x30];
-    unsigned int stageCapacity;                 // 6C  src: GUESS (medium)
-    unsigned int stageFreeCount;                 // 70  src: GUESS (medium)
-    unsigned char _pad_74[0x30];
-    unsigned int unkA4;                 // A4
-    unsigned int unkA8;                 // A8
-};
-static_assert(sizeof(Struct_1409c7060_a1) == 0xAC, "Struct_1409c7060_a1 layout");
-}
-namespace {
 // Struct_1409c7060_buf: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409c7060_buf {
     unsigned char _pad_0[0x10];
@@ -1096,7 +1081,7 @@ SkyrimScript__QuestCallbackMgr* SkyrimScript__QuestCallbackMgr::sub_1409cb0e0(ch
 // sub_1409c7060: serializes three hash tables under their respective spinlocks
 bool SkyrimScript__QuestCallbackMgr::SaveGame(BSMemStorage* memStorage) {
     SKD_FN(1409c7060);
-    Struct_1409c7060_a1* object /* src: GUESS (low) */ = (Struct_1409c7060_a1*)this;
+    SkyrimScript__QuestCallbackMgr* object /* src: GUESS (low) */ = (SkyrimScript__QuestCallbackMgr*)this;
     bool ok;
     {
         SpinLockGuardNullable lockGuard;
@@ -1131,7 +1116,7 @@ bool SkyrimScript__QuestCallbackMgr::SaveGame(BSMemStorage* memStorage) {
 
     {
         SpinLockGuard_1409c7060 g2((SpinLock*)((Struct_1409c7060_a1_2*)object)->questStageCallbacksLock);
-        if (ok && !BSStream_WriteUInt32(memStorage, object->stageCapacity - object->stageFreeCount)) {
+        if (ok && !BSStream_WriteUInt32(memStorage, object->questStageCallbacks.capacity - object->questStageCallbacks.free)) {
             Visitor visitor;
             visitor.flags = 0x101;
             visitor.stream = memStorage;

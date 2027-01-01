@@ -20,12 +20,8 @@ ExtraPromotedRef* ExtraPromotedRef::Construct() {
     this->next = 0;
     (*(void**)this) = ExtraPromotedRef_vftable;
     void** subobj = (void**)&this->promotedRefOwners;  // src: GUESS (medium) first sub-object at +0x10
-    try {
-        BSTArrayHeapAllocator_ctor(subobj);
-        BSTArrayBase_ctor(subobj + 2);  // second sub-object at +0x20
-    } catch (...) {
-        throw;
-    }
+    BSTArrayHeapAllocator_ctor(subobj);
+    BSTArrayBase_ctor(subobj + 2);  // second sub-object at +0x20
     return this;  // src: GUESS (low)
 }
 

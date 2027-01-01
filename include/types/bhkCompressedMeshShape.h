@@ -130,8 +130,8 @@ struct bhkCompressedMeshShape : public bhkShapeCollection {
     SKD_METHOD void Init_1410a9e80(char* input /* src: GUESS (low) */);   // sub_1410a9e80
     SKD_METHOD bhkCompressedMeshShape* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1410abee0
     SKD_METHOD int WriteCountedArray(void* buf__p);     // sub_1410aae70
-    static SKD_METHOD bhkCompressedMeshShape* Create(); // sub_1410a9340
-    static SKD_METHOD bhkCompressedMeshShape* Create_1410aa340(); // sub_1410aa340
+    static __declspec(noinline) bhkCompressedMeshShape* Create(); // sub_1410a9340
+    static __declspec(noinline) bhkCompressedMeshShape* Create_1410aa340(); // sub_1410aa340
 };
 
 static_assert(sizeof(bhkCompressedMeshShape) == 0x30, "bhkCompressedMeshShape layout");

@@ -38,24 +38,20 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 // TESKey ctor: base init, per-slot vtable stores, flag byte at +0x1A, then sub_1401e60b0(this, true); returns this.
 TESKey* TESKey::Construct() {
     SKD_FN(140270cb0);
-    try {
-        ::TESObjectMISC_ctor(this);
-        (*(void**)this) = TESKey_vftable;
-        (*(void**)&static_cast<TESFullName&>(*this)) = TESKey_vftable_TESFullName;
-        (*(void**)&static_cast<TESModelTextureSwap&>(*this)) = TESKey_vftable_TESModelTextureSwap;
-        (*(void**)&static_cast<TESIcon&>(*this)) = TESKey_vftable_TESIcon;
-        (*(void**)&static_cast<TESValueForm&>(*this)) = TESKey_vftable_TESValueForm;
-        (*(void**)&static_cast<TESWeightForm&>(*this)) = TESKey_vftable_TESWeightForm;
-        (*(void**)&static_cast<BGSDestructibleObjectForm&>(*this)) = TESKey_vftable_BGSDestructibleObjectForm;
-        (*(void**)&static_cast<BGSMessageIcon&>(*this)) = TESKey_vftable_BGSMessageIcon;
-        (*(void**)&static_cast<BGSPickupPutdownSounds&>(*this)) = TESKey_vftable_BGSPickupPutdownSounds;
-        (*(void**)&static_cast<BGSKeywordForm&>(*this)) = TESKey_vftable_BGSKeywordForm;
-        this->formType = 0x2D;  // flag byte at +0x1A, set after base init
-        TESForm_SetInitialized(this, (char*)1);
-        return this;
-    } catch (...) {
-        throw;
-    }
+    ::TESObjectMISC_ctor(this);
+    (*(void**)this) = TESKey_vftable;
+    (*(void**)&static_cast<TESFullName&>(*this)) = TESKey_vftable_TESFullName;
+    (*(void**)&static_cast<TESModelTextureSwap&>(*this)) = TESKey_vftable_TESModelTextureSwap;
+    (*(void**)&static_cast<TESIcon&>(*this)) = TESKey_vftable_TESIcon;
+    (*(void**)&static_cast<TESValueForm&>(*this)) = TESKey_vftable_TESValueForm;
+    (*(void**)&static_cast<TESWeightForm&>(*this)) = TESKey_vftable_TESWeightForm;
+    (*(void**)&static_cast<BGSDestructibleObjectForm&>(*this)) = TESKey_vftable_BGSDestructibleObjectForm;
+    (*(void**)&static_cast<BGSMessageIcon&>(*this)) = TESKey_vftable_BGSMessageIcon;
+    (*(void**)&static_cast<BGSPickupPutdownSounds&>(*this)) = TESKey_vftable_BGSPickupPutdownSounds;
+    (*(void**)&static_cast<BGSKeywordForm&>(*this)) = TESKey_vftable_BGSKeywordForm;
+    this->formType = 0x2D;  // flag byte at +0x1A, set after base init
+    TESForm_SetInitialized(this, (char*)1);
+    return this;
 }
 
 // sub_140270d70  name: TESKey::~TESKey  // src: LE_MAP (??1TESKey@@UAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
@@ -85,17 +81,13 @@ void* TESKey::Destruct() {
 // sub_140270e20: TLS-gated one-time init of a static object (ctor + atexit dtor), returns cached qword.
 long long TESKey::GetDefaultKeyword_140270e20() {
     SKD_FN(140270e20);
-    try {
-        if (Papyrus_ObjectReference_Say_guard > *(int*)(*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x2A08)) {
-            crt_Init_thread_header(&Papyrus_ObjectReference_Say_guard);
-            if (Papyrus_ObjectReference_Say_guard == -1) {
-                BGSDefaultObjectManager_ctor(g_BGSDefaultObjectManager);
-                crt_atexit(dtor_14173c080);
-                crt_Init_thread_footer(&Papyrus_ObjectReference_Say_guard);
-            }
+    if (Papyrus_ObjectReference_Say_guard > *(int*)(*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x2A08)) {
+        crt_Init_thread_header(&Papyrus_ObjectReference_Say_guard);
+        if (Papyrus_ObjectReference_Say_guard == -1) {
+            BGSDefaultObjectManager_ctor(g_BGSDefaultObjectManager);
+            crt_atexit(dtor_14173c080);
+            crt_Init_thread_footer(&Papyrus_ObjectReference_Say_guard);
         }
-    } catch (...) {
-        throw;
     }
     return g_TESKey_GetDefaultKeyword_flag ? g_TESKey_GetDefaultKeyword_qword : 0;
 }

@@ -1047,36 +1047,32 @@ BSTEventSink* BSTEventSink::DeletingDtor_BGSActorDeathEvent(unsigned int deleteF
 // Teardown for a BSTEventSink<TESLoadGameEvent>-derived object: resets vtable, releases holders, clears global.
 void** BSTEventSink::Destruct_TESLoadGameEvent() {
     SKD_FN(140607df0);
-    try {
-        (*(void**)this) = InstalledContent_vftable;
-        InstalledContent_Reset(this);
-        FileStreamRequests_Shutdown();
-        Opaque_140607df0_child* child = (Opaque_140607df0_child*)((Struct_140607df0_this*)this)->dataFolderContent;  // src: GUESS (low)
-        if (child) {
-            sub_14060b680(child);
-            operator_delete_sized(child, 0x60);
-        }
-        // Singleton lookup; the subobject at +0x688 is unregistered from it.
-        Struct_140607df0_holder* holder = (Struct_140607df0_holder*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (medium)
-        BSTEventSource_UnregisterSink_0b2e0(&holder->unk688, this);
-        if (((Struct_140607df0_this*)this)->registeredPluginEntries) {
-            BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)(&((Struct_140607df0_this*)this)->registeredPluginEntries));
-            ((Struct_140607df0_this*)this)->unk50 = 0;
-        }
-        BSTArrayBase_dtor_e0ca0(&((Struct_140607df0_this*)this)->unk50);
-        BSTArrayHeapAllocator_dtor(&((Struct_140607df0_this*)this)->registeredPluginEntries);
-        if (((Struct_140607df0_this*)this)->pluginEntries) {
-            BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)(&((Struct_140607df0_this*)this)->pluginEntries));
-            ((Struct_140607df0_this*)this)->unk38 = 0;
-        }
-        BSTArrayBase_dtor_e0ca0(&((Struct_140607df0_this*)this)->unk38);
-        BSTArrayHeapAllocator_dtor(&((Struct_140607df0_this*)this)->pluginEntries);
-        (*(void**)this) = BSTEventSink_TESLoadGameEvent_vftable;
-        g_pInstalledContent = 0;
-        return (void**)BSTEventSink_TESLoadGameEvent_vftable;
-    } catch (...) {
-        throw;
+    (*(void**)this) = InstalledContent_vftable;
+    InstalledContent_Reset(this);
+    FileStreamRequests_Shutdown();
+    Opaque_140607df0_child* child = (Opaque_140607df0_child*)((Struct_140607df0_this*)this)->dataFolderContent;  // src: GUESS (low)
+    if (child) {
+        sub_14060b680(child);
+        operator_delete_sized(child, 0x60);
     }
+    // Singleton lookup; the subobject at +0x688 is unregistered from it.
+    Struct_140607df0_holder* holder = (Struct_140607df0_holder*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (medium)
+    BSTEventSource_UnregisterSink_0b2e0(&holder->unk688, this);
+    if (((Struct_140607df0_this*)this)->registeredPluginEntries) {
+        BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)(&((Struct_140607df0_this*)this)->registeredPluginEntries));
+        ((Struct_140607df0_this*)this)->unk50 = 0;
+    }
+    BSTArrayBase_dtor_e0ca0(&((Struct_140607df0_this*)this)->unk50);
+    BSTArrayHeapAllocator_dtor(&((Struct_140607df0_this*)this)->registeredPluginEntries);
+    if (((Struct_140607df0_this*)this)->pluginEntries) {
+        BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)(&((Struct_140607df0_this*)this)->pluginEntries));
+        ((Struct_140607df0_this*)this)->unk38 = 0;
+    }
+    BSTArrayBase_dtor_e0ca0(&((Struct_140607df0_this*)this)->unk38);
+    BSTArrayHeapAllocator_dtor(&((Struct_140607df0_this*)this)->pluginEntries);
+    (*(void**)this) = BSTEventSink_TESLoadGameEvent_vftable;
+    g_pInstalledContent = 0;
+    return (void**)BSTEventSink_TESLoadGameEvent_vftable;
 }
 
 // sub_14060ae30  name: BSTEventSink<TESLoadGameEvent>::`scalar deleting destructor'  // src: FO4_PDB (BSTEventSink<TESLoadGameEvent>::`scalar deleting destructor', vtable sim 0.73)
@@ -1214,19 +1210,15 @@ BSTEventSink* BSTEventSink::DeletingDtor_TESSleepStopEvent(unsigned int deleteFl
 void** BSTEventSink::Destruct_140661110() {
     SKD_FN(140661110);
     void** sink /* src: GUESS (medium) */ = (void**)this;
-    try {
-        *sink = ScriptArchiveRegistered_vftable;  // vptr set to this class's vtable before base dtor
-        BSResource_UnregisterNameFoundEventSink((char*)sink);
-        volatile long* refCount = (volatile long*)sink[1];  // src: GUESS (medium) (+8 holds refcount)
-        if (refCount && _InterlockedExchangeAdd(refCount, -1) == 1) {
-            BSArchiveReader_dtor((char*)refCount);
-            operator_delete_sized((void*)refCount, 0x50);
-        }
-        *sink = BSTEventSink_BSResource_ArchiveRegisteredEvent_vftable;
-        return (void**)BSTEventSink_BSResource_ArchiveRegisteredEvent_vftable;
-    } catch (...) {
-        throw;
+    *sink = ScriptArchiveRegistered_vftable;  // vptr set to this class's vtable before base dtor
+    BSResource_UnregisterNameFoundEventSink((char*)sink);
+    volatile long* refCount = (volatile long*)sink[1];  // src: GUESS (medium) (+8 holds refcount)
+    if (refCount && _InterlockedExchangeAdd(refCount, -1) == 1) {
+        BSArchiveReader_dtor((char*)refCount);
+        operator_delete_sized((void*)refCount, 0x50);
     }
+    *sink = BSTEventSink_BSResource_ArchiveRegisteredEvent_vftable;
+    return (void**)BSTEventSink_BSResource_ArchiveRegisteredEvent_vftable;
 }
 
 // sub_140661b10  name: BSTEventSink<BGSCollisionSoundEvent>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSTEventSink@UBGSCollisionSoundEvent@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSTEventSink@UBGSCollisionSoundEvent@@)
@@ -1769,27 +1761,17 @@ BSTEventSink* BSTEventSink::Construct_140779270(char* target /* src: GUESS (low)
     PlayerRegionState_pInstance = selfPlus8 ? (char*)(selfPlus8 - 8) : 0;
     *(char**)this = PlayerRegionState_vftable;
     Struct_140779270_sub* sub = (Struct_140779270_sub*)((Struct_140779270_this*)this)->regionSounds;  // src: GUESS (low) first embedded sub-object
-    try {
-        BSTArrayHeapAllocator_ctor((char*)sub);
-    } catch (...) { throw; }
-    try {
-        BSTArrayBase_ctor((char*)&sub->count);
-    } catch (...) { throw; }
+    BSTArrayHeapAllocator_ctor((char*)sub);
+    BSTArrayBase_ctor((char*)&sub->count);
     sub = (Struct_140779270_sub*)((Struct_140779270_this*)this)->borderRegions;
-    try {
-        BSTArrayHeapAllocator_ctor((char*)sub);
-    } catch (...) { throw; }
-    try {
-        BSTArrayBase_ctor((char*)((Struct_140779270_this*)this)->unk38);
-    } catch (...) { throw; }
+    BSTArrayHeapAllocator_ctor((char*)sub);
+    BSTArrayBase_ctor((char*)((Struct_140779270_this*)this)->unk38);
     ((Struct_140779270_this*)this)->isCellWithinBorder = 0x101;
     ((Struct_140779270_this*)this)->lastKnownWeatherRegion = 0;
     ((Struct_140779270_this*)this)->musicType = 0;
     ((Struct_140779270_this*)this)->eventSource = target;
     if (target)
-        try {
-            BSTEventSource_BGSActorCellEvent_RegisterSink(target, (char*)this);
-        } catch (...) { throw; }
+        BSTEventSource_BGSActorCellEvent_RegisterSink(target, (char*)this);
     return this;
 }
 
@@ -1915,12 +1897,8 @@ void** BSTEventSink::Destruct_14095ee10() {
 // sub_14098c970: BSTEventSink<DefaultObjectsReadyEvent::Event> ctor; sets vtables, calls base ctor, clears DAT_143230018, returns this.
 void** BSTEventSink::Construct_14098c970() {
     SKD_FN(14098c970);
-    try {
-        *((void**)this) = UIBlurManager_vftable;
-        DefaultObjectsReadyEvent_UnregisterSink(this);
-    } catch (...) {
-        throw;
-    }
+    *((void**)this) = UIBlurManager_vftable;
+    DefaultObjectsReadyEvent_UnregisterSink(this);
     *((void**)this) = BSTEventSink_DefaultObjectsReadyEvent_Event_vftable;
     g_pUIBlurManager = nullptr;
     return (void**)BSTEventSink_DefaultObjectsReadyEvent_Event_vftable;
@@ -1950,17 +1928,13 @@ BSTEventSink* BSTEventSink::DeletingDtor_1409a3560(unsigned int deleteFlags /* s
 // BSTEventSink<SpellAttack::Event> teardown: release self+8 if set, zero self+0x18, reset vptr.
 void** BSTEventSink::Destruct_1409a4870() {
     SKD_FN(1409a4870);
-    try {
-        // Release the held sub-object only if it was set.
-        if (((Struct_1409a4870_this*)this)->entries) {
-            BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)(&((Struct_1409a4870_this*)this)->entries));
-            ((Struct_1409a4870_this*)this)->entryCount = 0;
-        }
-        BSTArrayBase_dtor_e0ca0(&((Struct_1409a4870_this*)this)->entryCount);
-        BSTArrayHeapAllocator_dtor(&((Struct_1409a4870_this*)this)->entries);
-    } catch (...) {
-        throw;
+    // Release the held sub-object only if it was set.
+    if (((Struct_1409a4870_this*)this)->entries) {
+        BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)(&((Struct_1409a4870_this*)this)->entries));
+        ((Struct_1409a4870_this*)this)->entryCount = 0;
     }
+    BSTArrayBase_dtor_e0ca0(&((Struct_1409a4870_this*)this)->entryCount);
+    BSTArrayHeapAllocator_dtor(&((Struct_1409a4870_this*)this)->entries);
     // Reset the vptr to this class's vtable.
     *(void**)this = BSTEventSink_SpellAttack_Event_vftable;
     return (void**)BSTEventSink_SpellAttack_Event_vftable;
@@ -1970,36 +1944,28 @@ void** BSTEventSink::Destruct_1409a4870() {
 // sub_1409a48d0: BSTEventSink<WeaponAttack::Event> reset; sets vtable and tears down two members
 void** BSTEventSink::Destruct_1409a48d0() {
     SKD_FN(1409a48d0);
-    try {
-        // tear down the first member only when it is set
-        if (((Struct_1409a48d0_this*)this)->entries) {
-            BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)(&((Struct_1409a48d0_this*)this)->entries));
-            ((Struct_1409a48d0_this*)this)->entryCount = 0;
-        }
-        BSTArrayBase_dtor_e0ca0(&((Struct_1409a48d0_this*)this)->entryCount);
-        BSTArrayHeapAllocator_dtor(&((Struct_1409a48d0_this*)this)->entries);
-        (*(void**)this) = BSTEventSink_WeaponAttack_Event_vftable;
-        return (void**)BSTEventSink_WeaponAttack_Event_vftable;
-    } catch (...) {
-        throw;
+    // tear down the first member only when it is set
+    if (((Struct_1409a48d0_this*)this)->entries) {
+        BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)(&((Struct_1409a48d0_this*)this)->entries));
+        ((Struct_1409a48d0_this*)this)->entryCount = 0;
     }
+    BSTArrayBase_dtor_e0ca0(&((Struct_1409a48d0_this*)this)->entryCount);
+    BSTArrayHeapAllocator_dtor(&((Struct_1409a48d0_this*)this)->entries);
+    (*(void**)this) = BSTEventSink_WeaponAttack_Event_vftable;
+    return (void**)BSTEventSink_WeaponAttack_Event_vftable;
 }
 
 // sub_1409a4930  name: BSTEventSink<ShoutAttack::Event>::BSTEventSink  // src: EXE (RTTI ?$BSTEventSink@UEvent@ShoutAttack; constructor stores vtbl_141915ce8)
 // BSTEventSink<ShoutAttack::Event> ctor-style init: conditional holder release, two sub-calls, set vftable.
 void** BSTEventSink::Construct_Event() {
     SKD_FN(1409a4930);
-    try {
-        if (((Struct_1409a4870_this*)this)->entries) {
-            BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)(&((Struct_1409a4870_this*)this)->entries));
-            ((Struct_1409a4870_this*)this)->entryCount = 0;
-        }
-        BSTArrayBase_dtor_e0ca0(&((Struct_1409a4870_this*)this)->entryCount);
-        BSTArrayHeapAllocator_dtor(&((Struct_1409a4870_this*)this)->entries);
-        (*(void**)this) = BSTEventSink_ShoutAttack_Event_vftable;  // store vtbl_141915ce8 at offset 0
-    } catch (...) {
-        throw;
+    if (((Struct_1409a4870_this*)this)->entries) {
+        BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)(&((Struct_1409a4870_this*)this)->entries));
+        ((Struct_1409a4870_this*)this)->entryCount = 0;
     }
+    BSTArrayBase_dtor_e0ca0(&((Struct_1409a4870_this*)this)->entryCount);
+    BSTArrayHeapAllocator_dtor(&((Struct_1409a4870_this*)this)->entries);
+    (*(void**)this) = BSTEventSink_ShoutAttack_Event_vftable;  // store vtbl_141915ce8 at offset 0
     return (void**)BSTEventSink_ShoutAttack_Event_vftable;
 }
 
@@ -2007,21 +1973,17 @@ void** BSTEventSink::Construct_Event() {
 // FavoriteShoutHandler dtor (sub_1409a4990): vptr, base dtor, holder release, final BSTEventSink vptr.
 void** BSTEventSink::Destruct_1409a4990() {
     SKD_FN(1409a4990);
-    try {
-        (*(void**)this) = FavoriteShoutHandler_vftable;
-        ShoutAttack_UnregisterSink(this);
-        if (((Struct_1409a4870_this*)this)->entries) {
-            // holder at +8 is BSTArrayBase-style; release its buffer first
-            BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)(&((Struct_1409a4870_this*)this)->entries));
-            ((Struct_1409a4870_this*)this)->entryCount = 0;
-        }
-        BSTArrayBase_dtor_e0ca0(&((Struct_1409a4870_this*)this)->entryCount);
-        BSTArrayHeapAllocator_dtor(&((Struct_1409a4870_this*)this)->entries);
-        (*(void**)this) = BSTEventSink_ShoutAttack_Event_vftable;
-        return (void**)BSTEventSink_ShoutAttack_Event_vftable;
-    } catch (...) {
-        throw;
+    (*(void**)this) = FavoriteShoutHandler_vftable;
+    ShoutAttack_UnregisterSink(this);
+    if (((Struct_1409a4870_this*)this)->entries) {
+        // holder at +8 is BSTArrayBase-style; release its buffer first
+        BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)(&((Struct_1409a4870_this*)this)->entries));
+        ((Struct_1409a4870_this*)this)->entryCount = 0;
     }
+    BSTArrayBase_dtor_e0ca0(&((Struct_1409a4870_this*)this)->entryCount);
+    BSTArrayHeapAllocator_dtor(&((Struct_1409a4870_this*)this)->entries);
+    (*(void**)this) = BSTEventSink_ShoutAttack_Event_vftable;
+    return (void**)BSTEventSink_ShoutAttack_Event_vftable;
 }
 
 // sub_1409a4a00  name: FavoriteSpellHandler::~FavoriteSpellHandler  // src: EXE (RTTI ?A0x5c8159ce::FavoriteSpellHandler; destructor stores vtbl_141988100)
@@ -2059,14 +2021,10 @@ void** BSTEventSink::Destruct_1409a4a70() {
 // sub_1409c1cd0: BSTEventSink<BSPathEvent>-style ctor; registers with global sink, clears DAT_143259048.
 void** BSTEventSink::Construct_1409c1cd0() {
     SKD_FN(1409c1cd0);
-    try {
-        *((void**)this) = SkyrimScript_PathingCallbackMgr_vftable;
-        if (BSPathEventManager_pInstance)
-            BSTEventSource_BSPathEvent_UnregisterSink(&BSPathEventManager_pInstance->eventSource, this);
-        sub_1409c2720((char*)this + 0x20, (void*)EmptyFunction_c2bf0, true);
-    } catch (...) {
-        throw;
-    }
+    *((void**)this) = SkyrimScript_PathingCallbackMgr_vftable;
+    if (BSPathEventManager_pInstance)
+        BSTEventSource_BSPathEvent_UnregisterSink(&BSPathEventManager_pInstance->eventSource, this);
+    sub_1409c2720((char*)this + 0x20, (void*)EmptyFunction_c2bf0, true);
     *((void**)this) = BSTEventSink_BSPathEvent_vftable;
     GameScript_PathingCallbackMgr_pInstance = 0;
     return (void**)BSTEventSink_BSPathEvent_vftable;

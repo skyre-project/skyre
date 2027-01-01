@@ -17,18 +17,14 @@ static_assert(sizeof(Struct_1412fff60_p) == 0x28, "Struct_1412fff60_p layout");
 extern "C" void* bnet_impl_detail_FixedString_format(void*, const char*, int);  // 141301390
 extern "C" char DAT_141b58508[];
 extern "C" void* sub_1412fff60(void* self, int number);
-extern "C" void* sub_1412fff60(void* self, int number /* src: GUESS (medium) */) {
-    try {
-        Struct_1412fff60_p* p = (Struct_1412fff60_p*)self;
-        p->begin = 0;
-        p->end = 0;
-        p->capacityEnd = 0;
-        p->length = 0;
-        p->inlineText = 0;
-        p->end = p->begin;
-        bnet_impl_detail_FixedString_format(self, str_D_2, number);
-        return self;
-    } catch (...) {
-        throw;
-    }
+extern "C" void* sub_1412fff60(void* self, int number /* src: GUESS (medium) */) throw(...) {
+    Struct_1412fff60_p* p = (Struct_1412fff60_p*)self;
+    p->begin = 0;
+    p->end = 0;
+    p->capacityEnd = 0;
+    p->length = 0;
+    p->inlineText = 0;
+    p->end = p->begin;
+    bnet_impl_detail_FixedString_format(self, str_D_2, number);
+    return self;
 }

@@ -125,7 +125,7 @@ struct NiPSysFieldAttenuationCtlr : public NiPSysModifierFloatCtlr {
     // flat union member was: const NiPSysFieldAttenuationCtlr_vtbl* vtbl;  // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD NiPSysFieldAttenuationCtlr* CreateClone(long long initArg /* src: GUESS (low) */); // sub_140faf7e0
+    __declspec(noinline) NiPSysFieldAttenuationCtlr* CreateClone(long long initArg /* src: GUESS (low) */); // sub_140faf7e0
     SKD_METHOD NiPSysFieldAttenuationCtlr* Construct_140faf9c0(const char* name /* src: GUESS (low) */); // sub_140faf9c0
     SKD_METHOD NiPSysFieldAttenuationCtlr* Construct_140faf9f0(); // sub_140faf9f0
     SKD_METHOD bool InterpTargetIsCorrectType(NiObjectNET* ctx /* src: FO4_PDB */ /* src: GUESS (low) */);           // sub_140fafa20

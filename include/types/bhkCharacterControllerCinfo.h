@@ -51,7 +51,7 @@ struct bhkCharacterControllerCinfo {
     int32_t height;                           // 64  std::int32_t  // src: FO4_PDB (confidence: high) bhkCharacterControllerCinfo::fHeight (default 10.0, set from the shape height in Init)
     int32_t radius;                           // 68  std::int32_t  // src: FO4_PDB (confidence: high) bhkCharacterControllerCinfo::fRadius (default 2.0, set from the capsule radius in Init)
     uint32_t destRadius;                      // 6C  std::uint32_t  // src: FO4_PDB (confidence: high) bhkCharacterControllerCinfo::fDestRadius (default 2.0, receives a copy of the radius in Init)
-    unsigned char _pad_70[0x4];
+    unsigned int destHeight;                  // 70  src: GUESS (medium)
     int32_t controllerFlags;                  // 74  std::int32_t  // src: GUESS (confidence: medium) (flag bits copied into the flags of the controller)
     unsigned char _pad_78[0x8];
     uint8_t rotCenter[16];                    // 80  std::uint8_t [0x10]  // src: SHAPE (embedded object: its address taken at 2 sites in 2 functions, never read at +0; extent up to the next offset our code touches; no type evidence)  // src: FO4_PDB (confidence: high) bhkCharacterControllerCinfo::RotCenter (vector cleared by the constructor, used as the shape rotation center)

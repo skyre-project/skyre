@@ -6,7 +6,7 @@ extern "C" unsigned int DAT_143258278;
 extern "C" void* DAT_143258270;
 extern "C" void* DAT_143258280;
 
-extern "C" void sub_1417a82c0() {
+extern "C" void sub_1417a82c0() throw(...) {
     try {
         unsigned int r = g_MainMenu_dtor_57fd0_int_2 >> 6;
         if ((r & 1) != 0) {

@@ -27,7 +27,7 @@ struct MemoryManager;
 BSBlastNode* BSBlastNode::CreateClone(NiCloningProcess* arCloneData /* name src: FO4_PDB */ /* src: GUESS (low) */) {
     SKD_FN(140fdf9f0);
     BSBlastNode* node;  // src: GUESS (medium)
-    try {
+    {
         // one-time init of the memory manager before first allocation
         // MemoryManager::GetThreadScrapHeap: allocate 0x130 bytes, no alignment
         BSBlastNode* alloc = (BSBlastNode*)MemoryManager::Instance().Allocate(0x130u, 0, false);  // src: GUESS (high)
@@ -41,8 +41,6 @@ BSBlastNode* BSBlastNode::CreateClone(NiCloningProcess* arCloneData /* name src:
         }
         this->CopyMembers(node, arCloneData);  // src: GUESS (low)
         return node;  // src: GUESS (low)
-    } catch (...) {
-        throw;
     }
 }
 

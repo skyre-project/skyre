@@ -1,12 +1,13 @@
 // AIProcess: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/AIProcess.h
 #include "mem_context.h"
+#include "types/ActorPackage.h"
 #include "types/IAIWorldLocation.h"
 #include "types/BGSProcedureBase.h"
 #include "polymorphic_object.h"
 #include "types/PackageProcedureNodeState.h"
 #include "types/AIProcess.h"
-#include "types/Struct_1403ba390.h"
+#include "types/ConditionCheckParams.h"
 #include "types/NiRefObject.h"
 #include "types/TESObjectCELL.h"
 #include "types/PackageLocation.h"
@@ -47,7 +48,6 @@ extern "C" unsigned* CreateRefHandle(unsigned* outHandle, TESObjectREFR* refr); 
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
 extern "C" void TESDataHandler_EnumReferencesCloseToPoint(void* rcx, long long rdx, void* r8, float xmm3, void* sp20, float sp28, void* sp30, void* sp38);  // 1401ba6c0
 struct Actor;
-struct Struct_1406e01d0;
 extern "C" void TESObjectREFR_SetLocationOnReference(TESObjectREFR* self, const float* pos);  // 1402f0ef0
 extern "C" void BGSVisitProceduresInitActorLocation_dtor(void** t);  // 140496410
 extern "C" unsigned char TESPackage_GetUnlockDoorsAtEnd(char* a);  // 1404972e0
@@ -57,13 +57,13 @@ extern "C" int PackageLocation_GetLocType(char* a);  // 1404a3480
 extern "C" TESForm* PackageTarget_GetTargObject(long long rcx);  // 1404a5b20
 extern "C" unsigned int PackageTarget_GetTargObjectType(long long rcx);  // 1404a5b40
 extern "C" unsigned* PackageTarget_GetTargReference(long long rcx, void* rdx);  // 1404a6610
-extern "C" Struct_1403ba390* ConditionCheckParams_ctor_a6660(char* self, void* a, void* b, TESPackage* p);  // 1404a6660
+extern "C" ConditionCheckParams* ConditionCheckParams_ctor_a6660(char* self, void* a, void* b, TESPackage* p);  // 1404a6660
 extern "C" bool TESCondition_IsTrue_a6e70(char* rcx, void* rdx);  // 1404a6e70
 extern "C" unsigned char Calendar_GetDay(void* rcx);  // 140645fc0
 extern "C" void Actor_UnlockLockDoorsProcedure(long long* self);  // 14067f6f0
 extern "C" void Actor_GetMissedPacks(char* rcx, void* rdx);  // 140689050
 extern "C" void Actor_SetRunOnceExtraPackage(char* self, char* rdx, unsigned char r8);  // 14069fe70
-extern "C" void ActorPackage_Clear(Struct_1406e01d0* self, Actor* arg);  // 1406e0210
+extern "C" void ActorPackage_Clear(ActorPackage* self, Actor* arg);  // 1406e0210
 extern "C" void ActorPackage_InitFromPackage(char* self, char* inst, TESObjectREFR* ref, void* arg);  // 1406e0420
 extern "C" char AIProcessUtils_UnLockDoorsatLocation(char* a1, char* a2);  // 1406e6530
 extern "C" bool AIProcess_VisitProcedureTree(AIProcess* actor, void* arg, char* state, void* extra, float time, bool flag, bool done);  // 1406e7dd0
@@ -337,7 +337,7 @@ void AIProcess::UpdateMissedPackages(TESObjectREFR* actor /* src: GUESS (medium)
                 if (needsMove) {
                     ExtraDataList_AddBadPositionExtra((char*)&actor->extraList);
                 }
-                ActorPackage_Clear((Struct_1406e01d0*)&this->currentPackage, (Actor*)actor);
+                ActorPackage_Clear((ActorPackage*)&this->currentPackage, (Actor*)actor);
                 AIProcess_ClearCurrentDataforProcess((long long)this, (long long)actor, 0, 0);
                 actor->MoveRefToNewSpace(locCell, locWorld);
             }

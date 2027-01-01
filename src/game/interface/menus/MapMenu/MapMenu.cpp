@@ -2053,18 +2053,14 @@ long long MapMenu::OnWorldStateEnter() {
 // sub_14099f950: conditional dispatch on flag bits (bit0 gates, bit2 selects vtable +0x60 vs sub_141177a80), returns arg.
 MapMenu* MapMenu::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14099f950);
-    try {
-        this->Destruct();
-        // bit0 gates the dispatch; bit2 picks the callback path
-        if (flags & 1) {
-            if (!(flags & 4)) {
-                ((GMemoryHeap*)GMemory_pGlobalHeap)->vtbl->Free((GMemoryHeap*)GMemory_pGlobalHeap, this);
-                return this;
-            }
-            crt_global_delete(this, 0x30598);
+    this->Destruct();
+    // bit0 gates the dispatch; bit2 picks the callback path
+    if (flags & 1) {
+        if (!(flags & 4)) {
+            ((GMemoryHeap*)GMemory_pGlobalHeap)->vtbl->Free((GMemoryHeap*)GMemory_pGlobalHeap, this);
+            return this;
         }
-    } catch (...) {
-        throw;
+        crt_global_delete(this, 0x30598);
     }
     return this;
 }

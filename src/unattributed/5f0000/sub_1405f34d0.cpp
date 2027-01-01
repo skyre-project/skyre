@@ -34,19 +34,15 @@ extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int res
 extern "C" void* BSPlatform_BSUserContent_ctor_84ba0(void* self, const void* arg);  // 140584ba0
 
 // Object init: stores header int, clears string slot, copies src, sets fields, inits sub-object at +0x38.
-extern "C" void* sub_1405f34d0(Struct_1405f34d0_self* self /* src: GUESS (high) */, int type_id /* src: GUESS (low) */, const char* src /* src: GUESS (medium) */, int flags /* src: GUESS (low) */, Opaque_1405f34d0_arg* arg /* src: GUESS (low) */) {
-    try {
-        self->typeId = type_id;
-        Struct_1405f34d0_name_slot* name_slot = (Struct_1405f34d0_name_slot*)&self->name;  // string slot at +0x08 (src: GUESS (low))
-        name_slot->chars = 0;
-        name_slot->length = 0;
-        BSString_Set_0d710(name_slot, src, 0);  // BSString::Set(slot, src, reserve=0)
-        self->flags = flags;
-        self->unk28 = 0;
-        self->unk30 = 0;
-        BSPlatform_BSUserContent_ctor_84ba0(&self->userContent, arg);  // sub-object at +0x38
-    } catch (...) {
-        throw;
-    }
+extern "C" void* sub_1405f34d0(Struct_1405f34d0_self* self /* src: GUESS (high) */, int type_id /* src: GUESS (low) */, const char* src /* src: GUESS (medium) */, int flags /* src: GUESS (low) */, Opaque_1405f34d0_arg* arg /* src: GUESS (low) */) throw(...) {
+    self->typeId = type_id;
+    Struct_1405f34d0_name_slot* name_slot = (Struct_1405f34d0_name_slot*)&self->name;  // string slot at +0x08 (src: GUESS (low))
+    name_slot->chars = 0;
+    name_slot->length = 0;
+    BSString_Set_0d710(name_slot, src, 0);  // BSString::Set(slot, src, reserve=0)
+    self->flags = flags;
+    self->unk28 = 0;
+    self->unk30 = 0;
+    BSPlatform_BSUserContent_ctor_84ba0(&self->userContent, arg);  // sub-object at +0x38
     return self;
 }

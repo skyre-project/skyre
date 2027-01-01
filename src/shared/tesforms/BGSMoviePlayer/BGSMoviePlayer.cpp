@@ -267,19 +267,15 @@ BSEventNotifyControl BGSMoviePlayer::ProcessEvent(void** head /* src: GUESS (med
 // BGSMoviePlayer ctor (+ optional free when flags&1); returns this.
 BGSMoviePlayer* BGSMoviePlayer::DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */) {
     SKD_FN(140644b20);
-    try {
-        (*(void**)(this)) = BGSMoviePlayer_vftable;
-        this->__vftable_BSTEventSink_ = BGSMoviePlayer_vftable_BSTEventSink;
-        BSTEventSource_UnregisterSink_45140(g_Main_ctor_ptr, &this->__vftable_BSTEventSink_);
-        this->__vftable_BSTEventSink_ = BSTEventSink_InputEvent_Ptr_vftable;
-        BSTEventSource_dtor_eab40(&this->sinks);
-        this->Destruct_1411b2490();
-        // bit 0 requests the sized delete path
-        if (freeFlags & 1)
-            ((void (*)(void*, unsigned int))operator_delete_sized)(this, 0xC0u);
-    } catch (...) {
-        throw;
-    }
+    (*(void**)(this)) = BGSMoviePlayer_vftable;
+    this->__vftable_BSTEventSink_ = BGSMoviePlayer_vftable_BSTEventSink;
+    BSTEventSource_UnregisterSink_45140(g_Main_ctor_ptr, &this->__vftable_BSTEventSink_);
+    this->__vftable_BSTEventSink_ = BSTEventSink_InputEvent_Ptr_vftable;
+    BSTEventSource_dtor_eab40(&this->sinks);
+    this->Destruct_1411b2490();
+    // bit 0 requests the sized delete path
+    if (freeFlags & 1)
+        ((void (*)(void*, unsigned int))operator_delete_sized)(this, 0xC0u);
     return this;
 }
 

@@ -19,16 +19,12 @@ struct IAllocatorFunctor;
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" unsigned sub_1401373d0(Struct_1401373d0_a1* object /* src: GUESS (low) */, void* element /* src: GUESS (medium) */) {
-  try {
+extern "C" unsigned sub_1401373d0(Struct_1401373d0_a1* object /* src: GUESS (low) */, void* element /* src: GUESS (medium) */) throw(...) {
     void* allocFunctor[4];
     allocFunctor[0] = (void*)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     allocFunctor[1] = object;
     unsigned r = BSTArrayBase_AddUninitialized((unsigned*)&object->count, (IAllocatorFunctor*)allocFunctor, object->capacity, 8);
     if (r != 0xFFFFFFFF)
-      ((void**)object->entries)[r] = element;
+  ((void**)object->entries)[r] = element;
     return r;
-  } catch (...) {
-    throw;
-  }
 }

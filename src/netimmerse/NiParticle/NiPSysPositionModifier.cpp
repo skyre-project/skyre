@@ -51,8 +51,6 @@ struct NiPSysPositionModifier : NiPSysModifier {
 }  // namespace made
 struct MemoryManager;
 struct NiPSysModifier;
-extern "C" char vtbl_141a66460[];
-extern "C" NiPSysModifier* NiPSysModifier_ctor_a12b0(NiPSysModifier* self);  // 140fa12b0
 extern "C" char DAT_141a66460[];
 extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb0f90
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
@@ -63,17 +61,10 @@ extern "C" unsigned DAT_14369a278;
 // installs the derived vtable and hands the new modifier to sub_140fa0f00((NiPSysModifier*)a1, modifier, a2). Returns the modifier. (src: GUESS (low))
 void* NiPSysPositionModifier::Create(void* arg /* src: GUESS (low) */) {
     SKD_FN(140fb7280);
-    AutoMemContext tag(MC_GB_PARTICLES);
-    void** mem = (void**)MemoryManager::Instance().Allocate(0x30, 0, false);  // src: GUESS (medium) (raw allocation)
-    NiPSysPositionModifier* modifier = (NiPSysPositionModifier*)mem;  // src: GUESS (medium) (result returned to caller)
-    if (mem) {
-        NiPSysModifier_ctor_a12b0((NiPSysModifier*)mem);
-        *mem = vtbl_141a66460;
-    } else {
-        modifier = nullptr;
-    }
-    this->CopyMembers(modifier, arg);  // src: GUESS (low)
-    return modifier;  // src: GUESS (low)
+    AutoMemContext context(MC_GB_PARTICLES);
+    NiPSysPositionModifier* clone = (NiPSysPositionModifier*)new made::NiPSysPositionModifier;
+    this->CopyMembers(clone, arg);  // src: GUESS (low)
+    return (void*)clone;
 }
 
 // sub_140fb7460  name: NiPSysPositionModifier::NiPSysPositionModifier  // src: FO4_PDB (order: between 140fb7280 and 140fb74c0; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 65, here 80)
@@ -81,18 +72,14 @@ void* NiPSysPositionModifier::Create(void* arg /* src: GUESS (low) */) {
 NiPSysPositionModifier* NiPSysPositionModifier::NiPSysModifierSubclass(const char* str /* src: GUESS (high) */) {
     SKD_FN(140fb7460);
     NiPSysPositionModifier* fixedStr;  // src: GUESS (medium) (out buffer filled by sub_140eb0f90)
-    try {
-        fixedStr = this;
-        // Build the string from str; result is passed to sub_140fa12f0 as the payload.
-        char** helperStr = (char**)BSFixedString_ctor_b0f90(&fixedStr, str);  // src: GUESS (medium)
-        this->Construct_140fa12f0(helperStr, 0x1770);
-        // release the temporary fixed string (BSFixedString::Release)
-        BSFixedString_Release(&fixedStr);
-        // install this class's vtable over the base vtable
-        *((void**)this) = NiPSysPositionModifier_vftable;
-    } catch (...) {
-        throw;
-    }
+    fixedStr = this;
+    // Build the string from str; result is passed to sub_140fa12f0 as the payload.
+    char** helperStr = (char**)BSFixedString_ctor_b0f90(&fixedStr, str);  // src: GUESS (medium)
+    this->Construct_140fa12f0(helperStr, 0x1770);
+    // release the temporary fixed string (BSFixedString::Release)
+    BSFixedString_Release(&fixedStr);
+    // install this class's vtable over the base vtable
+    *((void**)this) = NiPSysPositionModifier_vftable;
     return this;
 }
 

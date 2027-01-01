@@ -7,5 +7,5 @@
 #include "skd.h"
 
 struct CombatPathRequestStandard {
-    static SKD_METHOD unsigned GetHash();               // sub_1408f0ab0
+    static __declspec(noinline) unsigned GetHash();               // sub_1408f0ab0
 };

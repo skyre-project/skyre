@@ -15,18 +15,14 @@ extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 
 extern "C" __declspec(thread) int _Init_thread_epoch;
 
-extern "C" BSMsgDialogSystemUtility* sub_14159daf0() {
+extern "C" BSMsgDialogSystemUtility* sub_14159daf0() throw(...) {
     if (GetStaticInstance_guard <= _Init_thread_epoch)
         return (BSMsgDialogSystemUtility*)g_BSMsgDialogSystemUtility;
     crt_Init_thread_header(&GetStaticInstance_guard);
     if (GetStaticInstance_guard != -1)
         return (BSMsgDialogSystemUtility*)g_BSMsgDialogSystemUtility;
-    try {
-        BSMsgDialogSystemUtility_ctor(g_BSMsgDialogSystemUtility);
-        crt_atexit(BSMsgDialogSystemUtility_AtExit);
-        crt_Init_thread_footer(&GetStaticInstance_guard);
-    } catch (...) {
-        throw;
-    }
+    BSMsgDialogSystemUtility_ctor(g_BSMsgDialogSystemUtility);
+    crt_atexit(BSMsgDialogSystemUtility_AtExit);
+    crt_Init_thread_footer(&GetStaticInstance_guard);
     return (BSMsgDialogSystemUtility*)g_BSMsgDialogSystemUtility;
 }

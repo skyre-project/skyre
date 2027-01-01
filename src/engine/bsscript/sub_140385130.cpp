@@ -12,17 +12,13 @@ extern "C" void AIProcess_SetGreetingFlag(AIProcess* a, void* b);  // 1406f5270
 extern "C" void BSReadWriteLock_LockForWrite(void* lock);  // 140ce32d0
 extern "C" void BSReadWriteLock_UnlockForWrite(void* lock);  // 140ce3520
 
-extern "C" void sub_140385130(Opaque_140385130_ctx* ctx /* src: GUESS (low) */, Actor* owner /* src: GUESS (medium) */) {
-    try {
-        AIProcess* subobj = owner->currentProcess;  // src: GUESS (medium)
-        if (subobj)
-            AIProcess_SetGreetingFlag(subobj, nullptr);
-        char* lockPtr = (char*)&owner->extraList._lock;  // src: GUESS (medium)  // BSReadWriteLock at +0x88
-        BSReadWriteLock_LockForWrite(lockPtr);  // BSReadWriteLock::LockForWrite
-        BaseExtraList_RemoveExtra((BaseExtraList*)&owner->extraList, 0x6f);  // BaseExtraList::RemoveExtra
-        if (lockPtr)
-            BSReadWriteLock_UnlockForWrite(lockPtr);  // BSReadWriteLock::UnlockForWrite
-    } catch (...) {
-        throw;
-    }
+extern "C" void sub_140385130(Opaque_140385130_ctx* ctx /* src: GUESS (low) */, Actor* owner /* src: GUESS (medium) */) throw(...) {
+    AIProcess* subobj = owner->currentProcess;  // src: GUESS (medium)
+    if (subobj)
+        AIProcess_SetGreetingFlag(subobj, nullptr);
+    char* lockPtr = (char*)&owner->extraList._lock;  // src: GUESS (medium)  // BSReadWriteLock at +0x88
+    BSReadWriteLock_LockForWrite(lockPtr);  // BSReadWriteLock::LockForWrite
+    BaseExtraList_RemoveExtra((BaseExtraList*)&owner->extraList, 0x6f);  // BaseExtraList::RemoveExtra
+    if (lockPtr)
+        BSReadWriteLock_UnlockForWrite(lockPtr);  // BSReadWriteLock::UnlockForWrite
 }

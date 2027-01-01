@@ -17,30 +17,26 @@ extern "C" int DAT_1432556b8;
 extern "C" int DAT_1432556c4;
 extern "C" int DAT_1432556c8;
 
-extern "C" unsigned sub_1408cf810(void) {
-    try {
-        // per-thread generation counter at TLS slot + 0x2a08
-        int* threadGen = (int*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x2a08);  // src: GUESS (medium)
-        if (CombatPathT_GetObjectType_cf810_guard <= *threadGen)
-            return g_CombatPathT_GetObjectType_cf810_int;
-        crt_Init_thread_header(&CombatPathT_GetObjectType_cf810_guard);
-        if (CombatPathT_GetObjectType_cf810_guard != -1)
-            return g_CombatPathT_GetObjectType_cf810_int;
-        if (CombatPathT_GetObjectType_cf810_guard_2 > *threadGen) {
-            crt_Init_thread_header(&CombatPathT_GetObjectType_cf810_guard_2);
-            if (CombatPathT_GetObjectType_cf810_guard_2 == -1) {
-                unsigned hoverHash = BSCRC32_Hash("CombatPathRequestHover");  // src: GUESS (medium)
-                unsigned combined = (unsigned)CombatPathingGoalPolicySearchWander_GetClassType() ^ hoverHash;  // src: GUESS (low)
-                CombatPathT_GetObjectType_cf810_static_int = combined ^ CombatNavmeshSearch_GetSearchPolicy();
-                crt_Init_thread_footer(&CombatPathT_GetObjectType_cf810_guard_2);
-            }
-        }
-        int cachedKey = CombatPathT_GetObjectType_cf810_static_int;  // src: GUESS (low)
-        unsigned tailHash = BSCRC32_Hash("CombatPathT");  // src: GUESS (medium)
-        g_CombatPathT_GetObjectType_cf810_int = (unsigned)cachedKey ^ GetCombatPathDestinationNoneID() ^ tailHash;
-        crt_Init_thread_footer(&CombatPathT_GetObjectType_cf810_guard);
+extern "C" unsigned sub_1408cf810(void) throw(...) {
+    // per-thread generation counter at TLS slot + 0x2a08
+    int* threadGen = (int*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x2a08);  // src: GUESS (medium)
+    if (CombatPathT_GetObjectType_cf810_guard <= *threadGen)
         return g_CombatPathT_GetObjectType_cf810_int;
-    } catch (...) {
-        throw;
+    crt_Init_thread_header(&CombatPathT_GetObjectType_cf810_guard);
+    if (CombatPathT_GetObjectType_cf810_guard != -1)
+        return g_CombatPathT_GetObjectType_cf810_int;
+    if (CombatPathT_GetObjectType_cf810_guard_2 > *threadGen) {
+        crt_Init_thread_header(&CombatPathT_GetObjectType_cf810_guard_2);
+        if (CombatPathT_GetObjectType_cf810_guard_2 == -1) {
+            unsigned hoverHash = BSCRC32_Hash("CombatPathRequestHover");  // src: GUESS (medium)
+            unsigned combined = (unsigned)CombatPathingGoalPolicySearchWander_GetClassType() ^ hoverHash;  // src: GUESS (low)
+            CombatPathT_GetObjectType_cf810_static_int = combined ^ CombatNavmeshSearch_GetSearchPolicy();
+            crt_Init_thread_footer(&CombatPathT_GetObjectType_cf810_guard_2);
+        }
     }
+    int cachedKey = CombatPathT_GetObjectType_cf810_static_int;  // src: GUESS (low)
+    unsigned tailHash = BSCRC32_Hash("CombatPathT");  // src: GUESS (medium)
+    g_CombatPathT_GetObjectType_cf810_int = (unsigned)cachedKey ^ GetCombatPathDestinationNoneID() ^ tailHash;
+    crt_Init_thread_footer(&CombatPathT_GetObjectType_cf810_guard);
+    return g_CombatPathT_GetObjectType_cf810_int;
 }

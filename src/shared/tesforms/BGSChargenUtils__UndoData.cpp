@@ -14,17 +14,13 @@ extern "C" void BSTArrayHeapAllocator_dtor(void* self);
 void BGSChargenUtils__UndoData::Destruct_1405f3030() {
     SKD_FN(1405f3030);
     BGSChargenUtils__UndoData* self /* src: GUESS (medium) */ = this;
-    try {
-        // Release the holder at +0x38 only when it is set, then clear the dword at +0x48.
-        if (self->entries) {
-            BSTArrayHeapAllocator_Deallocate(&self->entries);
-            self->unk48 = 0;
-        }
-        BSTArrayBase_dtor_e0ca0(&self->unk48);
-        BSTArrayHeapAllocator_dtor(&self->entries);
-        FreeBlockAndNull(&self->unk28);
-        FreeBlockAndNull(&self->unk08);
-    } catch (...) {
-        throw;
+    // Release the holder at +0x38 only when it is set, then clear the dword at +0x48.
+    if (self->entries) {
+        BSTArrayHeapAllocator_Deallocate(&self->entries);
+        self->unk48 = 0;
     }
+    BSTArrayBase_dtor_e0ca0(&self->unk48);
+    BSTArrayHeapAllocator_dtor(&self->entries);
+    FreeBlockAndNull(&self->unk28);
+    FreeBlockAndNull(&self->unk08);
 }

@@ -1,7 +1,7 @@
 // name: GRendererD3D1xImpl::PushBlendMode  // src: SCALEFORM_SDK (slot 17 of the vtable 141ab7768, where the header GRenderer.h has GRenderer::PushBlendMode)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Array append at a1+0x728 (grow via sub_14118f880), store a1+0x720, conditional virtual notify with table-indexed slot.
-#include "types/GVClass_141ab7768.h"
+#include "types/GRendererD3D1xImpl.h"
 #pragma strict_gs_check(on)
 #include <intrin.h>
 #include "global_names.h"  // global names
@@ -30,7 +30,7 @@ extern "C" char DAT_141829440[];
 extern "C" int DAT_141aafc58[];
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" long long sub_14118df90(GVClass_141ab7768* self /* src: GUESS (medium) */, int blendMode /* src: GUESS (medium) */) {
+extern "C" long long sub_14118df90(GRendererD3D1xImpl* self /* src: GUESS (medium) */, int blendMode /* src: GUESS (medium) */) {
     Struct_14118df90_v2* unk728 = (Struct_14118df90_v2*)&self->blendModeStack;
     unsigned long long unk730 = self->blendModeCount;
     unsigned long long unk738 = self->blendModeCapacity;

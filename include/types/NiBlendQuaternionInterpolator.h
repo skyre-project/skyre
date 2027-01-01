@@ -138,9 +138,9 @@ struct NiBlendQuaternionInterpolator : public NiBlendInterpolator {
     SKD_METHOD NiBlendQuaternionInterpolator* Construct_140f74950(); // sub_140f74950
     SKD_METHOD char StoreSingleValue(float time /* src: GUESS (medium) */, void* target /* src: GUESS (medium) */, void* out /* src: GUESS (medium) */);         // sub_140f749b0
     SKD_METHOD long long CopyMembers_140f74630(NiBlendQuaternionInterpolator* other /* src: GUESS (medium) */, void* context__p); // sub_140f74630
-    static SKD_METHOD NiBlendQuaternionInterpolator* CreateObject(); // sub_140f74770
+    static __declspec(noinline) NiBlendQuaternionInterpolator* CreateObject(); // sub_140f74770
     SKD_METHOD bool BlendValues_140f74a20(float time /* src: GUESS (high) */, NiObjectNET* target /* src: GUESS (high) */, void* value__p); // sub_140f74a20
-    static SKD_METHOD NiBlendQuaternionInterpolator* CreateObject_140f74ce0(); // sub_140f74ce0
+    static __declspec(noinline) NiBlendQuaternionInterpolator* CreateObject_140f74ce0(); // sub_140f74ce0
 };
 
 static_assert(sizeof(NiBlendQuaternionInterpolator) == 0x58, "NiBlendQuaternionInterpolator layout");

@@ -17,19 +17,15 @@ static_assert(sizeof(Struct_14091bec0_rec) == 0x20, "Struct_14091bec0_rec layout
 extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(void* rec);  // 140ce2900
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 
-extern "C" void sub_14091bec0(Struct_14091bec0_rec* rec /* src: GUESS (medium) */) {
-    try {
-        char* target = (char*)&rec->storage;  // src: GUESS (low)
-        if (rec->capacity >= 0)
-            target = (char*)rec->storage;
-        char* slot = (char*)&rec->count;  // src: GUESS (medium)
-        if (target) {
-            // release the owned buffer, then clear the int stored at +0x18
-            BSTSmallArrayHeapAllocatorCore_Deallocate(rec);
-            *(int*)slot = 0;
-        }
-        BSTArrayBase_dtor_e0ca0(slot);
-    } catch (...) {
-        throw;
+extern "C" void sub_14091bec0(Struct_14091bec0_rec* rec /* src: GUESS (medium) */) throw(...) {
+    char* target = (char*)&rec->storage;  // src: GUESS (low)
+    if (rec->capacity >= 0)
+        target = (char*)rec->storage;
+    char* slot = (char*)&rec->count;  // src: GUESS (medium)
+    if (target) {
+        // release the owned buffer, then clear the int stored at +0x18
+        BSTSmallArrayHeapAllocatorCore_Deallocate(rec);
+        *(int*)slot = 0;
     }
+    BSTArrayBase_dtor_e0ca0(slot);
 }

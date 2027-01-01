@@ -117,15 +117,15 @@ struct NiColorExtraDataController : public NiExtraDataController {
     virtual void SaveBinary(NiStream* stream) override; // slot 01B  retail: sub_140f7c010
     virtual bool IsEqual(NiObject* pkObject /* name src: FO4_PDB */) override; // slot 01C  retail: sub_140f7c020
     virtual SKD_METHOD void Update(void* UpdateData /* name src: FO4_PDB */) override; // slot 027  sub_140f7c110
-    virtual SKD_METHOD NiInterpolator* CreatePoseInterpolator(uint16_t index) override; // slot 037  sub_140f7c200
+    virtual __declspec(noinline) NiInterpolator* CreatePoseInterpolator(uint16_t index) override; // slot 037  sub_140f7c200
     virtual SKD_METHOD void SynchronizePoseInterpolator(NiInterpolator* object__p /* src: GUESS (medium) */, uint16_t index) override; // slot 038  sub_140f7c280
-    virtual SKD_METHOD NiBlendInterpolator* CreateBlendInterpolator(uint16_t index /* src: GUESS (low) */, bool managerControlled /* src: GUESS (medium) */, bool accumulateAnimations /* src: GUESS (low) */, float weightThreshold /* src: GUESS (medium) */, unsigned char arraySize /* src: GUESS (medium) */) override; // slot 039  sub_140f7c300
+    virtual __declspec(noinline) NiBlendInterpolator* CreateBlendInterpolator(uint16_t index /* src: GUESS (low) */, bool managerControlled /* src: GUESS (medium) */, bool accumulateAnimations /* src: GUESS (low) */, float weightThreshold /* src: GUESS (medium) */, unsigned char arraySize /* src: GUESS (medium) */) override; // slot 039  sub_140f7c300
     virtual bool InterpolatorIsCorrectType(NiInterpolator* interpolator, uint16_t index) override; // slot 03B  retail: sub_140f7c3b0
 
     // flat union member was: const NiColorExtraDataController_vtbl* vtbl;  // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD NiColorExtraDataController* Create(void* kCloning /* name src: FO4_PDB */); // sub_140f7bf00
+    __declspec(noinline) NiColorExtraDataController* Create(void* kCloning /* name src: FO4_PDB */); // sub_140f7bf00
     SKD_METHOD NiColorExtraDataController* Construct_140f7c0e0(char** ctorArg /* src: GUESS (low) */); // sub_140f7c0e0
     SKD_METHOD NiColorExtraDataController* Construct_140f7c380(); // sub_140f7c380
     SKD_METHOD NiColorExtraDataController* DeletingDtor(char deleteFlags /* src: GUESS (high) */);       // sub_140f7c480

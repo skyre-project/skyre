@@ -1,6 +1,6 @@
 // name: GetDataFileModTime  // src: GUESS (confidence: medium) (builds "data/" + relative path, runs _access then _stat64i32, returns st_mtime or 0)
 // Builds data/ path, checks access of resolved file, returns its st_mtime or 0.
-#include "types/Struct_140be0b90.h"
+#include "types/BSStaticStringT260.h"
 #include "types/BSGameDataSystemUtility.h"
 #include <stdint.h>
 #include "skd_ints.h"

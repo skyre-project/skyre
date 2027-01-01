@@ -18,28 +18,24 @@ extern "C" void DestroyStringRange(long long* first, long long* last, long long*
 extern "C" void operator_delete_sized(long long p, unsigned long long size);  // 1415a743c
 extern "C" void __cdecl _invalid_parameter_noinfo_noreturn(void);
 
-extern "C" void sub_140a7f5f0(Struct_140a7f5f0_a1* self /* src: GUESS (medium) */, unsigned long long capacity /* src: GUESS (low) */) {
-    try {
-        long long usedBytes = self->end - self->begin;
-        unsigned long long array32Elements = AllocateArray32Elements((long long*)self, capacity);
-        std_Uninitialized_move_0fb50((long long*)self->begin, (long long*)self->end, array32Elements, (long long*)self);
-        if (self->begin) {
-            DestroyStringRange((long long*)self->begin, (long long*)self->end, (long long*)self);
-            long long unk00 = self->begin;
-            unsigned long long sz = (unsigned long long)(self->capacityEnd - unk00) & 0xFFFFFFFFFFFFFFE0ULL;
-            if (sz >= 0x1000) {
-                sz += 0x27;
-                long long hdr = *(long long*)(unk00 - 8);
-                if ((unsigned long long)(unk00 - hdr - 8) > 0x1F)
-                    _invalid_parameter_noinfo_noreturn();
-                unk00 = hdr;
-            }
-            operator_delete_sized(unk00, sz);
+extern "C" void sub_140a7f5f0(Struct_140a7f5f0_a1* self /* src: GUESS (medium) */, unsigned long long capacity /* src: GUESS (low) */) throw(...) {
+    long long usedBytes = self->end - self->begin;
+    unsigned long long array32Elements = AllocateArray32Elements((long long*)self, capacity);
+    std_Uninitialized_move_0fb50((long long*)self->begin, (long long*)self->end, array32Elements, (long long*)self);
+    if (self->begin) {
+        DestroyStringRange((long long*)self->begin, (long long*)self->end, (long long*)self);
+        long long unk00 = self->begin;
+        unsigned long long sz = (unsigned long long)(self->capacityEnd - unk00) & 0xFFFFFFFFFFFFFFE0ULL;
+        if (sz >= 0x1000) {
+            sz += 0x27;
+            long long hdr = *(long long*)(unk00 - 8);
+            if ((unsigned long long)(unk00 - hdr - 8) > 0x1F)
+                _invalid_parameter_noinfo_noreturn();
+            unk00 = hdr;
         }
-        self->begin = array32Elements;
-        self->end = array32Elements + ((unsigned long long)usedBytes & 0xFFFFFFFFFFFFFFE0ULL);
-        self->capacityEnd = array32Elements + (capacity << 5);
-    } catch (...) {
-        throw;
+        operator_delete_sized(unk00, sz);
     }
+    self->begin = array32Elements;
+    self->end = array32Elements + ((unsigned long long)usedBytes & 0xFFFFFFFFFFFFFFE0ULL);
+    self->capacityEnd = array32Elements + (capacity << 5);
 }

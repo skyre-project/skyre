@@ -31,27 +31,10 @@ static_assert(sizeof(Struct_1412455b0_refObj) == 0x8, "Struct_1412455b0_refObj l
 struct Opaque_1412455b0_extra30;
 // Opaque_1412455b0_extra38: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1412455b0_extra38;
-namespace {
-// Struct_1412455b0_record: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1412455b0_record {
-    void* position;                        // 00  src: GUESS (medium)
-    void* positionTail;                        // 08  src: GUESS (low)
-    void* angles;                        // 10  src: GUESS (low)
-    void* request;                      // 18  // src: FO4_PDB (confidence: medium) (PathFollowerStateUpdateData::spRequest)
-    void* path;                         // 20  // src: FO4_PDB (confidence: medium) (PathFollowerStateUpdateData::spPath)
-    void* movementState;                // 28  // src: FO4_PDB (confidence: medium) (PathFollowerStateUpdateData::rMovementState)
-    void* unk30;                        // 30
-    void* unk38;                        // 38
-    float valueA;                        // 40  src: GUESS (low)
-    float valueB;                        // 44  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1412455b0_record) == 0x48, "Struct_1412455b0_record layout");
-}
-
 // sub_1412455b0  name: PathFollowerStateUpdateData::PathFollowerStateUpdateData  // src: FO4_PDB (order: between 141244cf0 and 1412456d0; bytes partly alike, no other candidate close, 2 direct neighbours paired; FO4 size 136, here 162)
 void* PathFollowerStateUpdateData::Construct_1412455b0(void* refObj__p, volatile long** refCounter /* src: GUESS (medium) */, void* owner /* src: GUESS (medium) */, void* extra30__p, void* extra38__p, float valueA /* src: GUESS (low) */, float valueB /* src: GUESS (low) */) {
     SKD_FN(1412455b0);
-    Struct_1412455b0_record* record /* src: GUESS (medium) */ = (Struct_1412455b0_record*)this;
+    PathFollowerStateUpdateData* record /* src: GUESS (medium) */ = (PathFollowerStateUpdateData*)this;
     Struct_1412455b0_refObj* refObj /* src: GUESS (medium) */ = (Struct_1412455b0_refObj*)refObj__p;
     Opaque_1412455b0_extra30* extra30 /* src: GUESS (low) */ = (Opaque_1412455b0_extra30*)extra30__p;
     Opaque_1412455b0_extra38* extra38 /* src: GUESS (low) */ = (Opaque_1412455b0_extra38*)extra38__p;

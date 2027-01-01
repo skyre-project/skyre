@@ -5,17 +5,13 @@
 #include "global_names.h"  // global names
 extern "C" char DAT_14198cd18[];
 extern "C" void* DAT_143259130;
-extern "C" void EmptyFunction_ce440(void*, void*);  // 1409ce440
-extern "C" long long SkyrimScript_SoundCallbackMgr_ClearCallbacks(void* self, void* fn, bool flag);  // 1409cdfd0
+extern "C" void EmptyFunction_ce440(void*, void*) throw(...);  // 1409ce440
+extern "C" long long SkyrimScript_SoundCallbackMgr_ClearCallbacks(void* self, void* fn, bool flag) throw(...);  // 1409cdfd0
 
-extern "C" long long sub_1409cd310(SkyrimScript__SoundCallbackMgr* self /* src: GUESS (medium) */) {
+extern "C" long long sub_1409cd310(SkyrimScript__SoundCallbackMgr* self /* src: GUESS (medium) */) noexcept {
     long long callResult;  // src: GUESS (high) (return value of sub_1409cdfd0)
     *((void**)self) = SkyrimScript_SoundCallbackMgr_vftable;
-    try {
-        callResult = SkyrimScript_SoundCallbackMgr_ClearCallbacks((void**)self + 4, (void*)EmptyFunction_ce440, true);  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    callResult = SkyrimScript_SoundCallbackMgr_ClearCallbacks((void**)self + 4, (void*)EmptyFunction_ce440, true);  // src: GUESS (low)
     GameScript_SoundCallbackMgr_pInstance = 0;
     return callResult;  // src: GUESS (low)
 }

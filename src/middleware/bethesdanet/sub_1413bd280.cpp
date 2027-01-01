@@ -1,7 +1,7 @@
 // name: bnet::Account::QueryByEmailRequest::QueryByEmailRequest  // src: GUESS (confidence: medium) (constructor: sets up the base request, sets the vtable 141b07360 and stores the arguments; class from key email_address)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Constructs a request object from a payload pair, sets the JSON Accept header and "email_address" field, returns self.
-#include "types/Struct_14134dc00.h"
+#include "bnet_request_object.h"
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"
@@ -39,19 +39,19 @@ extern "C" void bnet_Request_AddSessionToken(Client* self, SP sp, bool flag);  /
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_1413bd280(void* object /* src: GUESS (low) */, void** sessionPair /* src: GUESS (medium) */, void** ownedSlot /* src: GUESS (medium) */) {
-    Struct_14134dc00* self = (Struct_14134dc00*)object;
+    bnet::JsonRequest* self = (bnet::JsonRequest*)object;
     bnet_Request_ctor_d39a0(object, 1, DAT_1420d6110, 0, 0, 0);
-    self->unk00 = bnet_Account_QueryByEmailRequest_Base_vftable;
-    JsonWriter_ctor_ffec0(&self->jsonWriter);
-    self->callback = ownedSlot[0];
-    self->callbackDeleter = ownedSlot[1];
+    bnet::SetVtbl(self, bnet_Account_QueryByEmailRequest_Base_vftable);
+    JsonWriter_ctor_ffec0(bnet::WriterOf(self));
+    self->callback.object = ownedSlot[0];
+    self->callback.deleter = (void (*)(void*))ownedSlot[1];
     ownedSlot[0] = 0;
     ownedSlot[1] = 0;
     self->error = 0;
     bnet_Request_AddAgentHeader_bd880(object);
     const wchar_t* contentType = L"application/json";
     bnet_Request_AddHeader_49740((char*)self, L"Accept", (void**)&contentType);
-    self->unk00 = DAT_141b07360;
+    bnet::SetVtbl(self, DAT_141b07360);
     bnet_Request_AddMaskedResponseField(object, "email_address");
     bnet_Request_AddStandardHeaders(object);
     ((void (*)(void*))sub_1413d4070)(object);

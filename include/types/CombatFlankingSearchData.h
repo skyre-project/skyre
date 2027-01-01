@@ -50,7 +50,7 @@ struct CombatFlankingSearchData : public CombatObject {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD CombatFlankingSearchData* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_14089b710
     SKD_METHOD void Setup(int* srcInts /* src: GUESS (low) */, float* srcFloats /* src: GUESS (low) */); // sub_140899990
-    SKD_METHOD unsigned GetObjectType_14089d7a0();      // sub_14089d7a0
+    __declspec(noinline) unsigned GetObjectType_14089d7a0();      // sub_14089d7a0
 };
 
 static_assert(sizeof(CombatFlankingSearchData) == 0x60, "CombatFlankingSearchData layout");

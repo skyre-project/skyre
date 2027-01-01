@@ -20,28 +20,24 @@ extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 
-extern "C" void sub_141792b20(void) {
-    try {
-        if (g_DeferredCallbackRegistry_Flush_BSTArrayHeapAllocator) {
-            if (g_DeferredCallbackRegistry_Flush_BSTArrayBase) {
-                unsigned int n = g_DeferredCallbackRegistry_Flush_BSTArrayBase;
-                char* s = (char*)((Struct_141792b20_DAT_143211b98*)g_DeferredCallbackRegistry_Flush_BSTArrayHeapAllocator)->target;
-                do {
-                    void* o = *(void**)s;
-                    if (o) {
-                        bool f = o != (void*)(s - 0x38);
-                        ((void (*)(void *, bool))(*(StdFunctionImpl_vtbl**)o)->DeleteThis)(o, f);  // class: GUESS (confidence: medium) (read, not recorded)
-                        *(void**)s = 0;
-                    }
-                    s += 0x40;
-                } while (--n);
-            }
-            BSTArrayHeapAllocator_Deallocate((void**)&g_DeferredCallbackRegistry_Flush_BSTArrayHeapAllocator);
-            g_DeferredCallbackRegistry_Flush_BSTArrayBase = 0;
+extern "C" void sub_141792b20(void) throw(...) {
+    if (g_DeferredCallbackRegistry_Flush_BSTArrayHeapAllocator) {
+        if (g_DeferredCallbackRegistry_Flush_BSTArrayBase) {
+            unsigned int n = g_DeferredCallbackRegistry_Flush_BSTArrayBase;
+            char* s = (char*)((Struct_141792b20_DAT_143211b98*)g_DeferredCallbackRegistry_Flush_BSTArrayHeapAllocator)->target;
+            do {
+                void* o = *(void**)s;
+                if (o) {
+                    bool f = o != (void*)(s - 0x38);
+                    ((void (*)(void *, bool))(*(StdFunctionImpl_vtbl**)o)->DeleteThis)(o, f);  // class: GUESS (confidence: medium) (read, not recorded)
+                    *(void**)s = 0;
+                }
+                s += 0x40;
+            } while (--n);
         }
-        BSTArrayBase_dtor_e0ca0(&g_DeferredCallbackRegistry_Flush_BSTArrayBase);
-        BSTArrayHeapAllocator_dtor(&g_DeferredCallbackRegistry_Flush_BSTArrayHeapAllocator);
-    } catch (...) {
-        throw;
+        BSTArrayHeapAllocator_Deallocate((void**)&g_DeferredCallbackRegistry_Flush_BSTArrayHeapAllocator);
+        g_DeferredCallbackRegistry_Flush_BSTArrayBase = 0;
     }
+    BSTArrayBase_dtor_e0ca0(&g_DeferredCallbackRegistry_Flush_BSTArrayBase);
+    BSTArrayHeapAllocator_dtor(&g_DeferredCallbackRegistry_Flush_BSTArrayHeapAllocator);
 }

@@ -8,5 +8,5 @@
 
 struct BGSActionData;  // classhdr: method type
 struct AnimationGraph {
-    SKD_METHOD char ProcessEvent(BGSActionData* event /* src: GUESS (medium) */); // sub_1407d7ac0
+    __declspec(noinline) char ProcessEvent(BGSActionData* event /* src: GUESS (medium) */); // sub_1407d7ac0
 };

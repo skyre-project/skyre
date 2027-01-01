@@ -9,7 +9,7 @@
 #include "types/_nested.h"
 
 struct Struct_1407f7ce0;
-struct Struct_14101e4e0;
+struct TemporalAAPass;
 struct Struct_1414ea2d0;
 struct Struct_141539f10;
 
@@ -79,7 +79,7 @@ struct Struct_14043c9d0 {
     void* unk1C8;                             // 1C8
     unsigned char _pad_1D0[0x18];
     Struct_141539f10* unk1E8;                 // 1E8
-    Struct_14101e4e0* unk1F0;                 // 1F0
+    TemporalAAPass* unk1F0;                 // 1F0
     void* unk1F8;                             // 1F8
     unsigned char _pad_200[0x10];
     uint8_t unk210;                           // 210  std::uint8_t

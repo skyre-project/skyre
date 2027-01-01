@@ -551,30 +551,26 @@ unsigned int NiPathInterpolator::ReadUInt32FromStream(unsigned int* outValue /* 
 // static
 NiPathInterpolator* NiPathInterpolator::Create() {
     SKD_FN(140f66d10);
-    try {
-        AutoMemContext scope(MC_GB_ANIMATION);
-        NiPathInterpolator* inst = (NiPathInterpolator*)MemoryManager::Instance().Allocate(0x78, 0, false);  // src: GUESS (medium)
-        if (inst) {
-            inst->Construct_140f6e9c0();  // src: GUESS (low)
-            (*(void**)inst) = NiPathInterpolator_vftable;
-            inst->pathData = nullptr;
-            inst->pctData = nullptr;
-            _mm_storeu_ps((float*)&inst->rotation[0], _mm_loadu_ps((float*)g_NiQuaternion_2));
-            inst->position.x = NiInterpolator_INVALID_POINT3;
-            inst->position.y = g_NiBlendPoint3Interpolator_Update3_float;
-            inst->position.z = g_NiBlendPoint3Interpolator_Update3_float_2;
-            *(unsigned long long*)&inst->lastPathIdx = 0;  // src: GUESS (confidence: medium) (read off the code: member NiPathInterpolator)
-            *(unsigned long long*)&inst->maxBankAngle = 0;
-            inst->bankDir = 1;
-            inst->followAxis = 0;
-            *(unsigned int*)&inst->maxCurvature = 0;
-            inst->pfPartialLength = nullptr;
-            inst->totalLength = -1.0f;
-            inst->flags = 3;
-            inst->lastComputedTime = 0xFF7FFFFF;
-        }
-        return inst;  // src: GUESS (low)
-    } catch (...) {
-        throw;
+    AutoMemContext scope(MC_GB_ANIMATION);
+    NiPathInterpolator* inst = (NiPathInterpolator*)MemoryManager::Instance().Allocate(0x78, 0, false);  // src: GUESS (medium)
+    if (inst) {
+        inst->Construct_140f6e9c0();  // src: GUESS (low)
+        (*(void**)inst) = NiPathInterpolator_vftable;
+        inst->pathData = nullptr;
+        inst->pctData = nullptr;
+        _mm_storeu_ps((float*)&inst->rotation[0], _mm_loadu_ps((float*)g_NiQuaternion_2));
+        inst->position.x = NiInterpolator_INVALID_POINT3;
+        inst->position.y = g_NiBlendPoint3Interpolator_Update3_float;
+        inst->position.z = g_NiBlendPoint3Interpolator_Update3_float_2;
+        *(unsigned long long*)&inst->lastPathIdx = 0;  // src: GUESS (confidence: medium) (read off the code: member NiPathInterpolator)
+        *(unsigned long long*)&inst->maxBankAngle = 0;
+        inst->bankDir = 1;
+        inst->followAxis = 0;
+        *(unsigned int*)&inst->maxCurvature = 0;
+        inst->pfPartialLength = nullptr;
+        inst->totalLength = -1.0f;
+        inst->flags = 3;
+        inst->lastComputedTime = 0xFF7FFFFF;
     }
+    return inst;  // src: GUESS (low)
 }

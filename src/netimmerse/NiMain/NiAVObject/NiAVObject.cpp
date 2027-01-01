@@ -879,7 +879,6 @@ unsigned long long NiAVObject::UpdateEditorMarkerVisibility(void* context /* src
 // sub_1402d55d0: TLS-guarded ref-tracked array add/remove with deferred release of a1 (refcount at +8).
 int NiAVObject::QueueParticleUpdate() {
     SKD_FN(1402d55d0);
-    try {
     BSRecursiveLock_Lock((unsigned*)&g_ProcessDeferredDispatch_lock, 0);
     ModuleTlsBlock** tlsSlots = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (low)
     Struct_1402d55d0_tlsBlock* tlsBlock = (Struct_1402d55d0_tlsBlock*)tlsSlots[g_tls_index];  // src: GUESS (medium) (per-thread block from TLS index)
@@ -888,76 +887,73 @@ int NiAVObject::QueueParticleUpdate() {
     unsigned count = g_ClearFormCaches_BSTArrayBase;  // src: GUESS (medium) (array element count)
     unsigned result = 0;  // src: GUESS (low) (return value, becomes thread id / result)
     if (count < 0xC8) {
-        if (this) {
-            _InterlockedIncrement(&this->_refCount);
-            savedTls = tlsBlock->memContext;
-            count = g_ClearFormCaches_BSTArrayBase;
-        }
-        tlsBlock->memContext = savedTls;
-        unsigned foundIdx = 0xFFFFFFFF;  // src: GUESS (medium) (index of this in array, or -1)
-        unsigned idx = 0;  // src: GUESS (medium) (scan index)
-        if (count) {
-            void** arr = (void**)g_QueueParticleUpdate_data;  // src: GUESS (medium) (array of tracked pointers)
-            while (foundIdx == 0xFFFFFFFF) {
-                foundIdx = idx;
-                if (arr[idx] != this) foundIdx = 0xFFFFFFFF;
-                idx++;
-                if (idx >= count) {
-                    if (foundIdx != 0xFFFFFFFF) break;
-                    goto L11;
-                }
+    if (this) {
+        _InterlockedIncrement(&this->_refCount);
+        savedTls = tlsBlock->memContext;
+        count = g_ClearFormCaches_BSTArrayBase;
+    }
+    tlsBlock->memContext = savedTls;
+    unsigned foundIdx = 0xFFFFFFFF;  // src: GUESS (medium) (index of this in array, or -1)
+    unsigned idx = 0;  // src: GUESS (medium) (scan index)
+    if (count) {
+        void** arr = (void**)g_QueueParticleUpdate_data;  // src: GUESS (medium) (array of tracked pointers)
+        while (foundIdx == 0xFFFFFFFF) {
+            foundIdx = idx;
+            if (arr[idx] != this) foundIdx = 0xFFFFFFFF;
+            idx++;
+            if (idx >= count) {
+                if (foundIdx != 0xFFFFFFFF) break;
+                goto L11;
             }
-        } else {
+        }
+    } else {
 L11:
-            AllocF f;  // src: GUESS (medium) (allocator functor for array growth)
-            f.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-            f.arr = &g_QueueParticleUpdate_data;
-            unsigned newIdx = BSTArrayBase_AddUninitialized((unsigned*)&g_ClearFormCaches_BSTArrayBase, (IAllocatorFunctor*)&f, g_QueueParticleUpdate_int, 8);  // src: GUESS (medium) (slot returned by grow/alloc)
-            f.vt = BSTArrayBase_IAllocatorFunctor_vftable;
-            if (newIdx != 0xFFFFFFFF) {
-                void** arr = (void**)g_QueueParticleUpdate_data;
-                arr[newIdx] = this;
-                if (this) _InterlockedIncrement(&this->_refCount);
-                arr[newIdx] = this;
-            }
+        AllocF f;  // src: GUESS (medium) (allocator functor for array growth)
+        f.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+        f.arr = &g_QueueParticleUpdate_data;
+        unsigned newIdx = BSTArrayBase_AddUninitialized((unsigned*)&g_ClearFormCaches_BSTArrayBase, (IAllocatorFunctor*)&f, g_QueueParticleUpdate_int, 8);  // src: GUESS (medium) (slot returned by grow/alloc)
+        f.vt = BSTArrayBase_IAllocatorFunctor_vftable;
+        if (newIdx != 0xFFFFFFFF) {
+            void** arr = (void**)g_QueueParticleUpdate_data;
+            arr[newIdx] = this;
+            if (this) _InterlockedIncrement(&this->_refCount);
+            arr[newIdx] = this;
         }
-        if (this && _InterlockedExchangeAdd(&this->_refCount, -1) == 1)
-            this->DeleteThis();
+    }
+    if (this && _InterlockedExchangeAdd(&this->_refCount, -1) == 1)
+        this->DeleteThis();
     }
     _mm_lfence();
     result = GetCurrentThreadId();
     if (g_ProcessDeferredDispatch_lock == (long)result) {
-        if (g_ProcessDeferredDispatch_int == 1) {
-            g_ProcessDeferredDispatch_lock = 0;
-            _mm_mfence();
-            result = _InterlockedCompareExchange(&g_ProcessDeferredDispatch_int, 0, 1);
-        } else {
-            _InterlockedDecrement(&g_ProcessDeferredDispatch_int);
-        }
+    if (g_ProcessDeferredDispatch_int == 1) {
+        g_ProcessDeferredDispatch_lock = 0;
+        _mm_mfence();
+        result = _InterlockedCompareExchange(&g_ProcessDeferredDispatch_int, 0, 1);
+    } else {
+        _InterlockedDecrement(&g_ProcessDeferredDispatch_int);
+    }
     }
     // flag bit 22 gates the deferred release of an associated node
     if (this && ((this->flags >> 0x16) & 1)) {
-        BSFadeNode* fadeNode = this->AsFadeNode();  // src: GUESS (medium) (AsFadeNode slot)
-        result = (unsigned)(unsigned long long)fadeNode;
-        if (fadeNode) {
-            P v = TESObjectREFR_FindReferenceFor3D(this);
-            TESObjectREFR* node = (TESObjectREFR*)v;  // src: GUESS (medium) (node returned by FindReferenceFor3D)
-            if (node) {
-                _InterlockedIncrement(&node->_refCount);
-                TESObjectCELL* c = node->parentCell;  // src: GUESS (low) (pending release handle)
-                if (c) {
-                    c->TestObjectAgainstMultibounds(node, 1, 0);
-                    this->flags &= ~0x400000u;
-                }
+    BSFadeNode* fadeNode = this->AsFadeNode();  // src: GUESS (medium) (AsFadeNode slot)
+    result = (unsigned)(unsigned long long)fadeNode;
+    if (fadeNode) {
+        P v = TESObjectREFR_FindReferenceFor3D(this);
+        TESObjectREFR* node = (TESObjectREFR*)v;  // src: GUESS (medium) (node returned by FindReferenceFor3D)
+        if (node) {
+            _InterlockedIncrement(&node->_refCount);
+            TESObjectCELL* c = node->parentCell;  // src: GUESS (low) (pending release handle)
+            if (c) {
+                c->TestObjectAgainstMultibounds(node, 1, 0);
+                this->flags &= ~0x400000u;
             }
-            if (node && (_InterlockedDecrement(&node->_refCount) & 0x3FF) == 0)
-                ((BSHandleRefObject*)&(*(void**)&static_cast<BSHandleRefObject&>(*node)))->DeleteThis();
         }
+        if (node && (_InterlockedDecrement(&node->_refCount) & 0x3FF) == 0)
+            ((BSHandleRefObject*)&(*(void**)&static_cast<BSHandleRefObject&>(*node)))->DeleteThis();
+    }
     }
     return result;
-    } catch (...) {
-        throw;
-    }
 }
 
 // sub_1402f7090  name: AnimationUtils::SetBipTransform  // src: FO4_PDB (?SetBipTransform@AnimationUtils@@YAXPEAVNiAVObject@@0AEAVNiPoint3@@_N@Z, best candidate within its source file (tools: small pool), confidence: low: score 7.0, 6.8 above the next one)

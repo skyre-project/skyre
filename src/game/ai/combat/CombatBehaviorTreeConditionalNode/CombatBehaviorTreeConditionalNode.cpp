@@ -1,5 +1,6 @@
 // CombatBehaviorTreeConditionalNode: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorTreeConditionalNode.h
+#include "static_fixed_name.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "stored_function.h"
 #include "types/CombatBehaviorThread.h"
@@ -246,11 +247,7 @@ extern "C" void CombatBehaviorThread_Descend(char* thread /* src: GUESS (medium)
 extern "C" unsigned int _tls_index;
 extern "C" int DAT_143204948;
 extern "C" char DAT_143204940[];
-extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void BSFixedString_Release_On_90bd0(void);  // 141790bd0
 namespace {
 struct InitFooter {
     int* g;
@@ -267,7 +264,6 @@ struct TV {
 }
 extern "C" int DAT_143254d30;
 extern "C" char DAT_143254d28[];
-extern "C" void BSFixedString_Release_On_a1e80(void);  // 1417a1e80
 typedef unsigned char (*PredFn)(char*);
 extern "C" void dtor_1417a1f20(void);
 extern "C" char DAT_143254e08[];
@@ -280,10 +276,8 @@ struct TSGuard {  // src: GUESS (low) (scope guard object with trivial dtor)
 extern "C" void* CombatBehaviorTree_GetTarget(char* a);  // 140874360
 extern "C" int DAT_143254fb0;
 extern "C" char DAT_143254fa8[];
-extern "C" void BSFixedString_Release_On_a2090(void);  // 1417a2090
 extern "C" int DAT_143254fc0;
 extern "C" char DAT_143254fb8[];
-extern "C" void BSFixedString_Release_On_a20a0(void);  // 1417a20a0
 namespace {
 struct Ref16 {
     char* p;
@@ -293,12 +287,9 @@ struct Ref16 {
 }
 extern "C" int DAT_143255330;
 extern "C" char DAT_143255328[];
-extern "C" void BSFixedString_Release_On_a23d0(void);  // 1417a23d0
 extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" char DAT_1432554f8[];
-extern "C" void BSFixedString_Release_On_a2660(void);  // 1417a2660
 extern "C" char DAT_1432557c0[];
-extern "C" void BSFixedString_Release_On_a28c0(void);  // 1417a28c0
 
 // sub_14055ed90  name: CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorFunc1<bool (__cdecl*)(float),CombatBehaviorExpression<CombatBehaviorFunc1<float (__cdecl*)(Actor *),CombatBehaviorTree::CombatBehaviorAttacker> > > > >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of CombatBehaviorTreeNode; 199 of 199 other sourced functions in this slot have the name)
 // sub_14055ed90: calls sub_140875320((CombatBehaviorTreeNode*)self); if (flags & 1) thunk(self, 0x48); returns self.
@@ -323,26 +314,10 @@ void CombatBehaviorTreeConditionalNode::Enter(CombatBehaviorThread* thread /* sr
 }
 
 // sub_14055f660  name: CombatBehaviorTreeConditionalNode<...>::GetType  // src: COMMONLIB (vtable slot 0x9 of vtbl_1418ed530: const BSFixedString& GetType() override, CombatBehaviorTreeNode.h)
-// RTTI class: ?$CombatBehaviorTreeConditionalNode@V?$CombatBehaviorExpression@V?$CombatBehaviorFunc1@P6A_NM@ZV?$CombatBehaviorExpression@V?$CombatBehaviorFunc1@P6AMPEAVActor@@@ZVCombatBehaviorAttacker@CombatBehaviorTree@@@@@@@@@@
-// Returns the function-local static BSFixedString "CombatBehaviorTreeConditionalNode" (thread-safe magic static:
-// epoch check against TLS +0x2a08, _Init_thread_header/footer, atexit dtor).
 void* CombatBehaviorTreeConditionalNode::GetType_bool__cdeclfloat() {
     SKD_FN(14055f660);
-    // Thread-local storage block (gs:[0x58] -> TEB->ThreadLocalStoragePointer)
-    ModuleTlsBlock** tlsBlock = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
-    // Fast path: init epoch already published for this thread's TLS slot
-    if (CombatBehaviorTreeConditionalNode_GetType_5f660_guard <= tlsBlock[_tls_index]->initThreadEpoch)
-        return CombatBehaviorTreeConditionalNode_GetType_5f660_static_data;
-    crt_Init_thread_header(&CombatBehaviorTreeConditionalNode_GetType_5f660_guard);
-    if (CombatBehaviorTreeConditionalNode_GetType_5f660_guard != -1)
-        return CombatBehaviorTreeConditionalNode_GetType_5f660_static_data;
-    {
-        // Scope guard that runs _Init_thread_footer on exit
-        InitFooter footer = {&CombatBehaviorTreeConditionalNode_GetType_5f660_guard};  // src: GUESS (high)
-        BSFixedString_ctor_b0f90((char**)CombatBehaviorTreeConditionalNode_GetType_5f660_static_data, "CombatBehaviorTreeConditionalNode");
-        crt_atexit(BSFixedString_Release_On_90bd0);
-    }
-    return CombatBehaviorTreeConditionalNode_GetType_5f660_static_data;
+    static StaticFixedName name("CombatBehaviorTreeConditionalNode");
+    return (void*)&name;
 }
 
 // sub_140878940  name: CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextAcquireWeapon,bool (__cdecl CombatBehaviorContextAcquireWeapon::*)(void)const __ptr64> > >::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of CombatBehaviorTreeNode; 199 of 199 other sourced functions in this slot have the name)
@@ -392,24 +367,10 @@ void CombatBehaviorTreeConditionalNode::Update_140878f10(CombatBehaviorThread* t
 }
 
 // sub_140879650  name: CombatBehaviorTreeConditionalNode<...>::GetType  // src: COMMONLIB (vtable slot 0x9 of vtbl_1419582c8: const BSFixedString& GetType() override, CombatBehaviorTreeNode.h)
-// RTTI class: ?$CombatBehaviorTreeConditionalNode@V?$CombatBehaviorExpression@V?$CombatBehaviorMemberFunc@VCombatBehaviorContextAcquireWeapon@@P81@EBA_NXZ@@@@
-// Returns the function-local static BSFixedString "CombatBehaviorTreeConditionalNode" (thread-safe magic static:
-// epoch check against TLS +0x2a08, _Init_thread_header/footer, atexit dtor).
 void* CombatBehaviorTreeConditionalNode::GetType_CombatBehaviorContextAcquireWeapon() {
     SKD_FN(140879650);
-    ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) (TLS block pointer from gs:[0x58])
-    // fast path: the static's init epoch is already complete for this thread
-    if (CombatBehaviorTreeConditionalNode_GetType_79650_guard <= tls[_tls_index]->initThreadEpoch)
-        return CombatBehaviorTreeConditionalNode_GetType_79650_static_data;
-    crt_Init_thread_header(&CombatBehaviorTreeConditionalNode_GetType_79650_guard);
-    if (CombatBehaviorTreeConditionalNode_GetType_79650_guard != -1)
-        return CombatBehaviorTreeConditionalNode_GetType_79650_static_data;
-    {
-        InitFooter f = {&CombatBehaviorTreeConditionalNode_GetType_79650_guard};  // src: GUESS (low) (scope guard for the init footer)
-        BSFixedString_ctor_b0f90((char**)CombatBehaviorTreeConditionalNode_GetType_79650_static_data, "CombatBehaviorTreeConditionalNode");
-        crt_atexit(BSFixedString_Release_On_a1e80);
-    }
-    return CombatBehaviorTreeConditionalNode_GetType_79650_static_data;
+    static StaticFixedName name("CombatBehaviorTreeConditionalNode");
+    return (void*)&name;
 }
 
 // sub_14087bfb0  name: CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorEquipContext,bool (__cdecl CombatBehaviorEquipContext::*)(void)const __ptr64> > >::`scalar deleting destructor'  // src: FO4_PDB (CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorEquipContext,bool (__cdecl CombatBehaviorEquipContext::*)(void)const __ptr64> > >::`scalar deleting destructor', vtable sim 0.74)
@@ -421,7 +382,6 @@ CombatBehaviorTreeConditionalNode* CombatBehaviorTreeConditionalNode::DeletingDt
         operator_delete_sized(this, 0x38);
     return this;
 }
-
 
 // sub_14087c7e0  name: CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorEquipContext,bool (__cdecl CombatBehaviorEquipContext::*)(void)const __ptr64> > >::Enter  // src: FO4_PDB (CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorEquipContext,bool (__cdecl CombatBehaviorEquipContext::*)(void)const __ptr64> > >::Enter, vtable sim 0.78)
 // sub_14087c7e0: TLS-keyed predicate dispatch; tail-calls sub_140872ff0 or sets flag and tail-calls sub_140872fa0 (CombatBehaviorThread::Ascend).
@@ -442,26 +402,10 @@ void CombatBehaviorTreeConditionalNode::Enter(Struct_14087c7e0* apThread /* name
 }
 
 // sub_14087cd80  name: CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorEquipContext,bool (__cdecl CombatBehaviorEquipContext::*)(void)const __ptr64> > >::GetType  // src: GUESS (confidence: high) (by vtable slot: slot 0x9 of CombatBehaviorTreeNode; 115 of 115 other sourced functions in this slot have the name)
-// Thread-safe static accessor for CombatBehaviorTreeConditionalNode: TLS-epoch fast path, one-time init, atexit dtor.
 void* CombatBehaviorTreeConditionalNode::GetSingleton() {
     SKD_FN(14087cd80);
-    TSGuard g;  // src: GUESS (low) (scope guard, no runtime effect)
-    unsigned int tlsSlot = g_tls_index;  // src: GUESS (medium) (TLS index global)
-    char* tlsBase = (char*)__readgsqword(0x58);  // src: GUESS (medium) (TEB thread-local storage pointer)
-    unsigned long long off = 0x2a08;  // src: GUESS (low) (offset of epoch within TLS block)
-    int epoch = *(int*)(*(char**)(tlsBase + (unsigned long long)tlsSlot * 8) + off);  // src: GUESS (low) (per-thread epoch value)
-    // Fast path: already initialised for this epoch.
-    if (CombatBehaviorTreeConditionalNode_CombatBehaviorExpression_GetType_7cd80_guard <= epoch)
-        return CombatBehaviorTreeConditionalNode_CombatBehaviorExpression_GetType_7cd80_static_pCombatBehaviorTreeConditional;
-    crt_Init_thread_header(&CombatBehaviorTreeConditionalNode_CombatBehaviorExpression_GetType_7cd80_guard);
-    // Another thread finished initialisation while we waited.
-    if (CombatBehaviorTreeConditionalNode_CombatBehaviorExpression_GetType_7cd80_guard != -1)
-        return CombatBehaviorTreeConditionalNode_CombatBehaviorExpression_GetType_7cd80_static_pCombatBehaviorTreeConditional;
-    CombatBehaviorTreeConditionalNode* instance = (CombatBehaviorTreeConditionalNode*)CombatBehaviorTreeConditionalNode_CombatBehaviorExpression_GetType_7cd80_static_pCombatBehaviorTreeConditional;  // src: GUESS (medium) (static object returned to caller)
-    BSFixedString_ctor_b0f90((char**)instance, "CombatBehaviorTreeConditionalNode");
-    crt_atexit((void (*)(void))dtor_1417a1f20);
-    crt_Init_thread_footer(&CombatBehaviorTreeConditionalNode_CombatBehaviorExpression_GetType_7cd80_guard);
-    return instance;
+    static StaticFixedName name("CombatBehaviorTreeConditionalNode");
+    return (void*)&name;
 }
 
 // sub_14087f0c0  name: CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextDodgeThreat,bool (__cdecl CombatBehaviorContextDodgeThreat::*)(void) __ptr64> > >::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of CombatBehaviorTreeNode; 199 of 199 other sourced functions in this slot have the name)
@@ -473,7 +417,6 @@ CombatBehaviorTreeConditionalNode* CombatBehaviorTreeConditionalNode::DeletingDt
         operator_delete_sized(this, 0x38);
     return this;
 }
-
 
 // sub_14087f230  name: CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextDodgeThreat,bool (__cdecl CombatBehaviorContextDodgeThreat::*)(void) __ptr64> > >::Enter  // src: GUESS (confidence: high) (by vtable slot: slot 0x2 of CombatBehaviorTreeNode; 120 of 120 other sourced functions in this slot have the name)
 // sub_14087f230: TLS-record-driven dispatch; calls vfunc predicate at a1+0x28, then tail-calls sub_140872ff0 or sub_140872fa0.
@@ -549,7 +492,6 @@ void CombatBehaviorTreeConditionalNode::Enter(Struct_140889130* owner /* src: GU
     return CombatBehaviorThread_Ascend((char*)owner);
 }
 
-
 // sub_140889180  name: CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextCloseMovement,bool (__cdecl CombatBehaviorContextCloseMovement::*)(void)const __ptr64> > >::Enter  // src: FO4_PDB (CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextCloseMovement,bool (__cdecl CombatBehaviorContextCloseMovement::*)(void)const __ptr64> > >::Enter, vtable sim 0.78)
 // Dispatches on a TLS-held record predicate at a1+0x28: tail-calls sub_140872ff0 or flags a2 and tail-calls sub_140872fa0.
 // body: MUDCRAB (unmapped/support/Function_889180.cpp)
@@ -569,45 +511,17 @@ void CombatBehaviorTreeConditionalNode::Enter(Struct_140889180* apThread /* name
 }
 
 // sub_14088ad60  name: CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorFunc1<bool (__cdecl*)(float),CombatBehaviorExpression<CombatBehaviorFunc<float (__cdecl*)(void)> > > > >::GetType  // src: LE_MAP (?GetType@?$CombatBehaviorTreeConditionalNode@V?$CombatBehaviorExpression@V?$CombatBehaviorFunc1@P6A_NM@ZV?$CombatBehaviorExpression@V?$CombatBehaviorFunc@P6AMXZ@@@@@@@@@@UBEABVBSFixedString@@XZ, pair by vtable; it stands only in the vtables of this class and of those that derive from it; CommonLib: CombatBehaviorTreeConditionalNode<...>::GetType)
-// RTTI class: ?$CombatBehaviorTreeConditionalNode@V?$CombatBehaviorExpression@V?$CombatBehaviorFunc1@P6A_NM@ZV?$CombatBehaviorExpression@V?$CombatBehaviorFunc@P6AMXZ@@@@@@@@
-// Returns the function-local static BSFixedString "CombatBehaviorTreeConditionalNode" (thread-safe magic static:
-// epoch check against TLS +0x2a08, _Init_thread_header/footer, atexit dtor).
 void* CombatBehaviorTreeConditionalNode::GetType_CombatBehaviorExpression() {
     SKD_FN(14088ad60);
-    ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);
-    if (CombatBehaviorTreeConditionalNode_CombatBehaviorExpression_CombatBehaviorFunc1_b_guard_2 <= tls[_tls_index]->initThreadEpoch)
-        return CombatBehaviorTreeConditionalNode_CombatBehaviorExpression_CombatBehaviorFunc1_b_static_data_2;
-    crt_Init_thread_header(&CombatBehaviorTreeConditionalNode_CombatBehaviorExpression_CombatBehaviorFunc1_b_guard_2);
-    if (CombatBehaviorTreeConditionalNode_CombatBehaviorExpression_CombatBehaviorFunc1_b_guard_2 != -1)
-        return CombatBehaviorTreeConditionalNode_CombatBehaviorExpression_CombatBehaviorFunc1_b_static_data_2;
-    {
-        InitFooter f = {&CombatBehaviorTreeConditionalNode_CombatBehaviorExpression_CombatBehaviorFunc1_b_guard_2};
-        BSFixedString_ctor_b0f90((char**)CombatBehaviorTreeConditionalNode_CombatBehaviorExpression_CombatBehaviorFunc1_b_static_data_2, "CombatBehaviorTreeConditionalNode");
-        crt_atexit(BSFixedString_Release_On_a2090);
-    }
-    return CombatBehaviorTreeConditionalNode_CombatBehaviorExpression_CombatBehaviorFunc1_b_static_data_2;
+    static StaticFixedName name("CombatBehaviorTreeConditionalNode");
+    return (void*)&name;
 }
 
 // sub_14088adf0  name: CombatBehaviorTreeConditionalNode<...>::GetType  // src: COMMONLIB (vtable slot 0x9 of vtbl_14195b238: const BSFixedString& GetType() override, CombatBehaviorTreeNode.h)
-// RTTI class: ?$CombatBehaviorTreeConditionalNode@V?$CombatBehaviorExpression@V?$CombatBehaviorMemberFunc@VCombatBehaviorContextCloseMovement@@P81@EBA_NXZ@@@@
-// Returns the function-local static BSFixedString "CombatBehaviorTreeConditionalNode" (thread-safe magic static:
-// epoch check against TLS +0x2a08, _Init_thread_header/footer, atexit dtor).
 void* CombatBehaviorTreeConditionalNode::GetType_CombatBehaviorContextCloseMovement() {
     SKD_FN(14088adf0);
-    ModuleTlsBlock** tlsSlots = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
-    // Fast path: static already initialised for the current epoch.
-    if (CombatBehaviorTreeConditionalNode_GetType_8adf0_guard <= tlsSlots[_tls_index]->initThreadEpoch)
-        return CombatBehaviorTreeConditionalNode_GetType_8adf0_static_data;
-    crt_Init_thread_header(&CombatBehaviorTreeConditionalNode_GetType_8adf0_guard);
-    if (CombatBehaviorTreeConditionalNode_GetType_8adf0_guard != -1)
-        return CombatBehaviorTreeConditionalNode_GetType_8adf0_static_data;
-    {
-        // Footer runs at scope exit and releases the init guard.
-        InitFooter footer = {&CombatBehaviorTreeConditionalNode_GetType_8adf0_guard};  // src: GUESS (high)
-        BSFixedString_ctor_b0f90((char**)CombatBehaviorTreeConditionalNode_GetType_8adf0_static_data, "CombatBehaviorTreeConditionalNode");
-        crt_atexit(BSFixedString_Release_On_a20a0);
-    }
-    return CombatBehaviorTreeConditionalNode_GetType_8adf0_static_data;
+    static StaticFixedName name("CombatBehaviorTreeConditionalNode");
+    return (void*)&name;
 }
 
 // sub_14089ca50  name: CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextFlankingMovement,bool (__cdecl CombatBehaviorContextFlankingMovement::*)(void)const __ptr64> > >::`scalar deleting destructor'  // src: FO4_PDB (CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextFlankingMovement,bool (__cdecl CombatBehaviorContextFlankingMovement::*)(void)const __ptr64> > >::`scalar deleting destructor', vtable sim 0.74)
@@ -619,7 +533,6 @@ CombatBehaviorTreeConditionalNode* CombatBehaviorTreeConditionalNode::DeletingDt
         operator_delete_sized(this, 0x38);
     return this;
 }
-
 
 // sub_14089ce80  name: CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextFlankingMovement,bool (__cdecl CombatBehaviorContextFlankingMovement::*)(void)const __ptr64> > >::Enter  // src: FO4_PDB (CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextFlankingMovement,bool (__cdecl CombatBehaviorContextFlankingMovement::*)(void)const __ptr64> > >::Enter, vtable sim 0.78)
 // body: MUDCRAB (unmapped/support/Function_89ce80.cpp)
@@ -648,7 +561,6 @@ CombatBehaviorTreeConditionalNode* CombatBehaviorTreeConditionalNode::DeletingDt
     return this;
 }
 
-
 // sub_1408a6fe0  name: CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextFlee,bool (__cdecl CombatBehaviorContextFlee::*)(void)const __ptr64> > >::Enter  // src: FO4_PDB (CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextFlee,bool (__cdecl CombatBehaviorContextFlee::*)(void)const __ptr64> > >::Enter, vtable sim 0.78)
 // sub_1408a6fe0: TLS-ref predicate dispatch; tail-calls sub_140872ff0 or sub_140872fa0 on a2.
 // body: MUDCRAB (unmapped/support/Function_8a6fe0.cpp)
@@ -668,23 +580,10 @@ void CombatBehaviorTreeConditionalNode::Enter(Struct_1408a6fe0* apThread /* name
 }
 
 // sub_1408a7eb0  name: CombatBehaviorTreeConditionalNode<...>::GetType  // src: COMMONLIB (vtable slot 0x9 of vtbl_14195f9e8: const BSFixedString& GetType() override, CombatBehaviorTreeNode.h)
-// RTTI class: ?$CombatBehaviorTreeConditionalNode@V?$CombatBehaviorExpression@V?$CombatBehaviorMemberFunc@VCombatBehaviorContextFlee@@P81@EBA_NXZ@@@@
-// Returns the function-local static BSFixedString "CombatBehaviorTreeConditionalNode" (thread-safe magic static:
-// epoch check against TLS +0x2a08, _Init_thread_header/footer, atexit dtor).
 void* CombatBehaviorTreeConditionalNode::GetType_CombatBehaviorContextFlee() {
     SKD_FN(1408a7eb0);
-    ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);
-    if (CombatBehaviorTreeConditionalNode_GetType_a7eb0_guard <= tls[_tls_index]->initThreadEpoch)
-        return CombatBehaviorTreeConditionalNode_GetType_a7eb0_static_data;
-    crt_Init_thread_header(&CombatBehaviorTreeConditionalNode_GetType_a7eb0_guard);
-    if (CombatBehaviorTreeConditionalNode_GetType_a7eb0_guard != -1)
-        return CombatBehaviorTreeConditionalNode_GetType_a7eb0_static_data;
-    {
-        InitFooter f = {&CombatBehaviorTreeConditionalNode_GetType_a7eb0_guard};
-        BSFixedString_ctor_b0f90((char**)CombatBehaviorTreeConditionalNode_GetType_a7eb0_static_data, "CombatBehaviorTreeConditionalNode");
-        crt_atexit(BSFixedString_Release_On_a23d0);
-    }
-    return CombatBehaviorTreeConditionalNode_GetType_a7eb0_static_data;
+    static StaticFixedName name("CombatBehaviorTreeConditionalNode");
+    return (void*)&name;
 }
 
 // sub_1408af400  name: CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorFunc1<bool (__cdecl*)(Actor * __ptr64),CombatBehaviorTree::CombatBehaviorAttacker> > >::`scalar deleting destructor'  // src: FO4_PDB (CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorFunc1<bool (__cdecl*)(Actor * __ptr64),CombatBehaviorTree::CombatBehaviorAttacker> > >::`scalar deleting destructor', vtable sim 0.74)
@@ -777,21 +676,10 @@ void CombatBehaviorTreeConditionalNode::Enter(char* apThread /* name src: FO4_PD
 }
 
 // sub_1408b6fc0  name: CombatBehaviorTreeConditionalNode::GetType  // src: COMMONLIB (vtable slot 0x9 of vtbl_141961f48: const BSFixedString& GetType() override, CombatBehaviorTreeNode)
-// CombatBehaviorTreeConditionalNode<Func1(CombatBehaviorContextMagic float getter)>: returns the function-local static BSFixedString "CombatBehaviorTreeConditionalNode"
-// (magic static: guard at DAT_1432554f8+8, epoch check, BSFixedString ctor, atexit dtor thunk sub_1417a2660).
-// The guard has no initdata label of its own, so it is addressed as DAT_1432554f8+8 (retail 0x143255500).
 void* CombatBehaviorTreeConditionalNode::GetType() {
     SKD_FN(1408b6fc0);
-    int* guard = (int*)(g_CombatBehaviorTreeConditionalNode_GetType_b6fc0_data + 8);  // src: GUESS (high)
-    if (*guard > _Init_thread_epoch) {
-        crt_Init_thread_header(guard);
-        if (*guard == -1) {
-            BSFixedString_ctor_b0f90((char**)g_CombatBehaviorTreeConditionalNode_GetType_b6fc0_data, "CombatBehaviorTreeConditionalNode");
-            crt_atexit(BSFixedString_Release_On_a2660);
-            crt_Init_thread_footer(guard);
-        }
-    }
-    return g_CombatBehaviorTreeConditionalNode_GetType_b6fc0_data;
+    static StaticFixedName name("CombatBehaviorTreeConditionalNode");
+    return (void*)&name;
 }
 
 // sub_1408cea20  name: CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorBinaryExpression<CombatBehaviorMemberFunc<CombatBehaviorContextSearch,unsigned int (__cdecl CombatBehaviorContextSearch::*)(void)const __ptr64>,unsigned int,OpGreaterThan> > >::`scalar deleting destructor'  // src: FO4_PDB (CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorBinaryExpression<CombatBehaviorMemberFunc<CombatBehaviorContextSearch,unsigned int (__cdecl CombatBehaviorContextSearch::*)(void)const __ptr64>,unsigned int,OpGreaterT, vtable sim 0.74)
@@ -827,21 +715,10 @@ void CombatBehaviorTreeConditionalNode::Enter(Struct_1408cf000* apThread /* name
 }
 
 // sub_1408cfc20  name: CombatBehaviorTreeConditionalNode::GetType  // src: COMMONLIB (vtable slot 0x9 of vtbl_141966048: const BSFixedString& GetType() override, CombatBehaviorTreeNode)
-// CombatBehaviorTreeConditionalNode<CombatBehaviorContextSearch uint getter > uint>: returns the function-local static BSFixedString "CombatBehaviorTreeConditionalNode"
-// (magic static: guard at DAT_1432557c0+8, epoch check, BSFixedString ctor, atexit dtor thunk sub_1417a28c0).
-// The guard has no initdata label of its own, so it is addressed as DAT_1432557c0+8 (retail 0x1432557c8).
 void* CombatBehaviorTreeConditionalNode::GetType_CombatBehaviorContextSearch() {
     SKD_FN(1408cfc20);
-    int* guard = (int*)(g_CombatBehaviorTreeConditionalNode_GetType_cfc20_data + 8);  // src: GUESS (medium) guard word for the magic static
-    if (*guard > _Init_thread_epoch) {
-        crt_Init_thread_header(guard);
-        if (*guard == -1) {
-            BSFixedString_ctor_b0f90((char**)g_CombatBehaviorTreeConditionalNode_GetType_cfc20_data, "CombatBehaviorTreeConditionalNode");
-            crt_atexit(BSFixedString_Release_On_a28c0);
-            crt_Init_thread_footer(guard);
-        }
-    }
-    return g_CombatBehaviorTreeConditionalNode_GetType_cfc20_data;
+    static StaticFixedName name("CombatBehaviorTreeConditionalNode");
+    return (void*)&name;
 }
 
 // sub_1408d1c80  name: CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorFunc1<bool (__cdecl*)(float),CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextShout,float (__cdecl CombatBehaviorContextShout::*)(void)const __ptr64> > > > >::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of CombatBehaviorTreeNode; 199 of 199 other sourced functions in this slot have the name)

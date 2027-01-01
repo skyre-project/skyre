@@ -68,11 +68,7 @@ struct Fin {
 // sub_1411b3950: forwards its single pointer argument to sub_1411b22e0 (EH-state thunk).
 void MoviePlaybackEntry::Destruct_1411b3950() {
     SKD_FN(1411b3950);
-    try {
-        MoviePlaybackEntry_Shutdown(this);
-    } catch (...) {
-        throw;
-    }
+    MoviePlaybackEntry_Shutdown(this);
 }
 
 // sub_1411b22e0  name: MoviePlaybackEntry::Shutdown  // src: GUESS (confidence: medium) (calls BinkClose, releases refcounted arrays and sub-objects, deallocates state, zeroes the struct)

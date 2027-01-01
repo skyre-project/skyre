@@ -23,20 +23,16 @@ struct Struct_140904630_refObj {
 static_assert(sizeof(Struct_140904630_refObj) == 0xC, "Struct_140904630_refObj layout");
 }
 
-extern "C" __int64 sub_140904630(s64* ownerSlot /* src: GUESS (low) */) {
+extern "C" __int64 sub_140904630(s64* ownerSlot /* src: GUESS (low) */) throw(...) {
     ptrdiff_t remaining;  // src: GUESS (medium)
-    try {
-        Struct_140904630_inner* inner = (Struct_140904630_inner*)*ownerSlot;  // src: GUESS (medium)
-        if (inner) {
-            Struct_140904630_refObj* refObj = (Struct_140904630_refObj*)&inner->handleRefObject;  // src: GUESS (medium)
-            volatile long* refCount = (volatile long*)&refObj->refCount;  // src: GUESS (medium)
-            remaining = (unsigned)(_InterlockedExchangeAdd(refCount, -1) - 1);
-            // Release hook runs only when the low 10 bits of the new count are zero.
-            if ((remaining & 0x3ff) == 0)
-                return ((long long (*)(void*))(*(const NiRefObject_vtbl**)refObj)->DeleteThis)(refObj);
-        }
-    } catch (...) {
-        throw;
+    Struct_140904630_inner* inner = (Struct_140904630_inner*)*ownerSlot;  // src: GUESS (medium)
+    if (inner) {
+        Struct_140904630_refObj* refObj = (Struct_140904630_refObj*)&inner->handleRefObject;  // src: GUESS (medium)
+        volatile long* refCount = (volatile long*)&refObj->refCount;  // src: GUESS (medium)
+        remaining = (unsigned)(_InterlockedExchangeAdd(refCount, -1) - 1);
+        // Release hook runs only when the low 10 bits of the new count are zero.
+        if ((remaining & 0x3ff) == 0)
+            return ((long long (*)(void*))(*(const NiRefObject_vtbl**)refObj)->DeleteThis)(refObj);
     }
     return remaining;  // src: GUESS (low)
 }

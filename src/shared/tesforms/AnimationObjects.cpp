@@ -683,19 +683,15 @@ void AnimationObjects::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium)
 void AnimationObjects::Destruct_1407d7d40() {
     SKD_FN(1407d7d40);
     Struct_1407d7d40_self* self /* src: GUESS (medium) */ = (Struct_1407d7d40_self*)this;
-    try {
-        char* holder = (char*)&self->animObject;  // src: GUESS (medium) (holder at self+8, per the description comment)
-        if (*(void**)holder) {
-            AnimationObjects_DestroyEntries(holder, 0, self->count);
-            BSTArrayHeapAllocator_Deallocate(holder);
-            self->count = 0;
-        }
-        BSTArrayBase_dtor_e0ca0(&self->count);
-        BSTArrayHeapAllocator_dtor(holder);
-        AnimationObjects_pInstance = 0;
-    } catch (...) {
-        throw;
+    char* holder = (char*)&self->animObject;  // src: GUESS (medium) (holder at self+8, per the description comment)
+    if (*(void**)holder) {
+        AnimationObjects_DestroyEntries(holder, 0, self->count);
+        BSTArrayHeapAllocator_Deallocate(holder);
+        self->count = 0;
     }
+    BSTArrayBase_dtor_e0ca0(&self->count);
+    BSTArrayHeapAllocator_dtor(holder);
+    AnimationObjects_pInstance = 0;
 }
 
 // sub_1407d84f0  name: AnimationObjects::GetUsingAnimationObject  // src: FO4_PDB (?GetUsingAnimationObject@AnimationObjects@@QEAA_NV?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@@Z, best candidate within its source file (tools: small pool), confidence: low: score 6.7, 5.5 above the next one)

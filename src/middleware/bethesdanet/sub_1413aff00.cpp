@@ -23,22 +23,18 @@ struct Frame1413aff00 {
 };
 }
 
-extern "C" __int64 sub_1413aff00(Struct_1413aff00_a1* self /* src: GUESS (medium) */, __int64* loginData /* src: GUESS (medium) */) {
-    try {
-        Frame1413aff00 f;
-        f.v5 = loginData[0];
-        f.v6 = loginData[1];
-        f.v7 = loginData[2];
-        loginData[1] = 0;
-        loginData[2] = 0;
-        f.v8 = loginData[3];
-        bnet_DownloadParams_DownloadParams_Move(f.v9, (char*)(loginData + 4));
-        f.v10 = loginData[0x89];
-        SessionLogin_OnLoggedIn(self->sessionLogin, (void*)&f.v5);
-        if (f.v7)
-            return ((__int64 (*)(__int64))f.v7)(f.v6);
-        return f.v7;
-    } catch (...) {
-        throw;
-    }
+extern "C" __int64 sub_1413aff00(Struct_1413aff00_a1* self /* src: GUESS (medium) */, __int64* loginData /* src: GUESS (medium) */) throw(...) {
+    Frame1413aff00 f;
+    f.v5 = loginData[0];
+    f.v6 = loginData[1];
+    f.v7 = loginData[2];
+    loginData[1] = 0;
+    loginData[2] = 0;
+    f.v8 = loginData[3];
+    bnet_DownloadParams_DownloadParams_Move(f.v9, (char*)(loginData + 4));
+    f.v10 = loginData[0x89];
+    SessionLogin_OnLoggedIn(self->sessionLogin, (void*)&f.v5);
+    if (f.v7)
+        return ((__int64 (*)(__int64))f.v7)(f.v6);
+    return f.v7;
 }

@@ -36,7 +36,7 @@ struct BGSMessageIcon : public BaseFormComponent {
     clib::BV_BGSMessageIcon_icon icon;        // 08  TESIcon (view: our accesses)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BGSMessageIcon* Construct();             // sub_1401d9150
+    __declspec(noinline) BGSMessageIcon* Construct();             // sub_1401d9150
     SKD_METHOD BGSMessageIcon* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1401d9350
     SKD_METHOD void** Destruct();                       // sub_1401d91a0
     SKD_METHOD unsigned long long* SetMessageIconTextureName(const char* str /* src: GUESS (medium) */); // sub_1401d92f0

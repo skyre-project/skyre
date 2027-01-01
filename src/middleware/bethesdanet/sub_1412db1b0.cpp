@@ -16,25 +16,21 @@ struct Rec {
 };
 }
 
-extern "C" char* sub_1412db1b0(bnet::AsyncOperationProxy* self /* src: GUESS (medium) */, long long error /* src: GUESS (medium) */, long long* callback /* src: GUESS (low) */) {
+extern "C" char* sub_1412db1b0(bnet::AsyncOperationProxy* self /* src: GUESS (medium) */, long long error /* src: GUESS (medium) */, long long* callback /* src: GUESS (low) */) throw(...) {
     volatile int st;
-    try {
-        st = 0;
-        bnet_AsyncOperationProxy_AsyncOperationProxy_Failed((Proxy*)self, (void*)error);
-        st = 1;
-        *(long long*)(*(char**)callback + 0x90) = error;
-        *(long long*)(*(char**)callback + 0x78) = self->operation;
-        Rec rec;
-        rec.obj = *callback;
-        rec.fn = (void (*)(long long))callback[1];
-        *callback = 0;
-        callback[1] = 0;
-        long long buf;
-        bnet_JobQueueSet_Push_dd9e0(bnet_GetCallbackQueue(&buf), &rec);
-        if (rec.fn)
-            rec.fn(rec.obj);
-    } catch (...) {
-        throw;
-    }
+    st = 0;
+    bnet_AsyncOperationProxy_AsyncOperationProxy_Failed((Proxy*)self, (void*)error);
+    st = 1;
+    *(long long*)(*(char**)callback + 0x90) = error;
+    *(long long*)(*(char**)callback + 0x78) = self->operation;
+    Rec rec;
+    rec.obj = *callback;
+    rec.fn = (void (*)(long long))callback[1];
+    *callback = 0;
+    callback[1] = 0;
+    long long buf;
+    bnet_JobQueueSet_Push_dd9e0(bnet_GetCallbackQueue(&buf), &rec);
+    if (rec.fn)
+        rec.fn(rec.obj);
     return (char*)self;
 }

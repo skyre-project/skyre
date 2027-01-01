@@ -8,7 +8,7 @@
 #include <string.h>
 #include <stdint.h>
 #include <stddef.h>
-#include "types/Struct_140aaf000.h"
+#include "types/hkOstream.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -23,7 +23,7 @@ static_assert(sizeof(Struct_140cc6ce0_v8) == 0x18, "Struct_140cc6ce0_v8 layout")
 extern "C" void** hkErrStream_ctor(void** self, char* buf, int size);  // 140aa6e90
 extern "C" void hkOstream_dtor_aeed0(void** self);  // 140aaeed0
 extern "C" void* hkOstream_write_char_const(char* self, const char*);  // 140aaf000
-extern "C" Struct_140aaf000* hkOstream_write_hkStringPtr_const(char* ostream, unsigned long long* text);  // 140aaf270
+extern "C" hkOstream* hkOstream_write_hkStringPtr_const(char* ostream, unsigned long long* text);  // 140aaf270
 extern "C" void sub_140cc6fd0(char* a, char* b);
 
 extern "C" void* DAT_14325a898;
@@ -46,7 +46,7 @@ extern "C" long long sub_140cc6ce0(hkxAttributeGroup* self, char* name, char war
         void* afterPrefix = hkOstream_write_char_const((char*)errorStream, str_QuaternionAttribute);
         void* afterName = hkOstream_write_char_const((char*)afterPrefix, name);
         void* afterMiddle = hkOstream_write_char_const((char*)afterName, str_notFoundIn);
-        Struct_140aaf000* afterGroup = hkOstream_write_hkStringPtr_const((char*)afterMiddle, (unsigned long long*)self);
+        hkOstream* afterGroup = hkOstream_write_hkStringPtr_const((char*)afterMiddle, (unsigned long long*)self);
         hkOstream_write_char_const((char*)afterGroup, str_attributeGroup);
         void* obj = hkSingleton_hkError_s_instance;
         ((hkError*)obj)->message(1, 0xABBAAB81u, assertBuf, str_AttributesHkxAttributeGroupCpp, 0xB3);

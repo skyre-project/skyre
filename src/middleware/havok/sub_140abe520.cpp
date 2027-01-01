@@ -4,14 +4,14 @@
 #include "types/hkMemoryRouter.h"
 #include "types/hkTrackerTypeTreeCache.h"
 #include <windows.h>
-#include "types/Struct_140ab59a0.h"
+#include "types/hkCachedHashMap.h"
 #include "global_names.h"  // global names
 
 extern "C" char DAT_1419c0028[];
 extern "C" unsigned int DAT_14325a844;
 
 extern "C" void hkString_memSet(char* a, char* b, char* c);  // 140aa5f90
-extern "C" Struct_140ab59a0* hkCachedHashMap_ctor_b5560(void** out);  // 140ab5560
+extern "C" hkCachedHashMap* hkCachedHashMap_ctor_b5560(void** out);  // 140ab5560
 extern "C" void hkFreeList_ctor(char* self, unsigned int a, unsigned int b, unsigned int c, void* d, void* e);  // 140abb9a0
 extern "C" void* hkTrackerTypeTreeCache_newNode(char* self, int idx);  // 140abe170
 

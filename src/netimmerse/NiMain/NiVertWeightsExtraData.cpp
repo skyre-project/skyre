@@ -38,17 +38,10 @@ extern "C" unsigned int DAT_14369a278;
 // sub_140f091a0: TLS-tagged alloc of NiVertWeightsExtraData (0x18 bytes), vtable init, then sub_140ef9840(a1, obj, a2). (src: GUESS (low))
 NiObject* NiVertWeightsExtraData::CreateClone(void* cloning /* src: GUESS (medium) */) {
     SKD_FN(140f091a0);
-    AutoMemContext tag(MC_GB_EXTRADATA);  // this: GUESS (low) (RAII restore of TLS alloc tag)
-    NiVertWeightsExtraData* mem = (NiVertWeightsExtraData*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // this: GUESS (medium)
-    NiVertWeightsExtraData* obj = mem;  // this: GUESS (medium)
-    if (mem) {
-        mem->Construct_140ef9a70();
-        (*(void**)(obj)) = NiVertWeightsExtraData_vftable;  // vtable init
-    } else {
-        obj = nullptr;
-    }
-    NiExtraData_CopyMembers(this, obj, (NiCloningProcess*)cloning);
-    return obj;  // this: GUESS (low)
+    AutoMemContext context(MC_GB_EXTRADATA);
+    NiVertWeightsExtraData* clone = (NiVertWeightsExtraData*)new made::NiVertWeightsExtraData;
+    NiExtraData_CopyMembers(this, clone, (NiCloningProcess*)cloning);
+    return (NiObject*)clone;
 }
 
 // sub_140f092c0  name: NiVertWeightsExtraData::IsEqual  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x1c of NiObject; 169 of 171 other sourced functions in this slot have the name)

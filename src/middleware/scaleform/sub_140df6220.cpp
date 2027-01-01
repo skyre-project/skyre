@@ -2,7 +2,7 @@
 // sub_140df6220: reads export info tag data from a GFx stream into the export info structure
 #include "types/GString__DataDesc.h"
 #include "types/GMemoryHeap.h"
-#include "types/Struct_140d271d0.h"
+#include "types/GFxStream.h"
 #include <stdint.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
@@ -29,8 +29,8 @@ static_assert(sizeof(Struct_140df6220_a1) == 0x40, "Struct_140df6220_a1 layout")
 extern "C" void GString_ctor_fc9d0(unsigned long long* self);  // 140cfc9d0
 extern "C" void BSFixedString_Set(unsigned long long* self, const char* str);  // 140cfd440
 extern "C" void GFxLogBase_LogParse_634c0(void*, void*, ...);  // 140d634c0
-extern "C" bool GFxStream_PopulateBuffer(Struct_140d271d0* self, int need);  // 140d78540
-extern "C" char GFxStream_ReadStringWithLength_79810(Struct_140d271d0* self, unsigned long long* string);  // 140d79810
+extern "C" bool GFxStream_PopulateBuffer(GFxStream* self, int need);  // 140d78540
+extern "C" char GFxStream_ReadStringWithLength_79810(GFxStream* self, unsigned long long* string);  // 140d79810
 extern "C" void GArrayDataBase_Reserve_f66d0(long long* self, long long pheapAddr, long long newCapacity);  // 140df66d0
 extern "C" void GArrayData_Resize_f6770(unsigned long long* self, unsigned long long newSize);  // 140df6770
 
@@ -47,45 +47,45 @@ struct TempArray {
 }
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_140df6220(Struct_140df6220_a1* exportInfo /* src: GUESS (medium) */, Struct_140d271d0* stream /* src: GUESS (medium) */, unsigned int tag /* src: GUESS (low) */) {
-    int availEnd = stream->bufferedSize;
-    stream->unusedBitCount = 0;
-    uint32_t pos = stream->bufferPosition;
+extern "C" void sub_140df6220(Struct_140df6220_a1* exportInfo /* src: GUESS (medium) */, GFxStream* stream /* src: GUESS (medium) */, unsigned int tag /* src: GUESS (low) */) {
+    int availEnd = stream->DataSize;
+    stream->UnusedBits = 0;
+    uint32_t pos = stream->Pos;
     uint32_t flags = 0;
 
     if ((int)(availEnd - pos) < 2) {
         GFxStream_PopulateBuffer(stream, 2);
-        pos = stream->bufferPosition;
-        availEnd = stream->bufferedSize;
+        pos = stream->Pos;
+        availEnd = stream->DataSize;
     }
-    uint8_t* buf = (uint8_t*)stream->buffer;
+    uint8_t* buf = (uint8_t*)stream->pBuffer;
     uint16_t hi = buf[pos + 1];
     uint16_t ver = buf[pos] | (hi << 8);
     pos += 2;
-    stream->bufferPosition = pos;
+    stream->Pos = pos;
 
     if (ver >= 0x10Au) {
-        stream->unusedBitCount = 0;
+        stream->UnusedBits = 0;
         if ((int)(availEnd - pos) < 4) {
             GFxStream_PopulateBuffer(stream, 4);
-            pos = stream->bufferPosition;
-            buf = (uint8_t*)stream->buffer;
-            availEnd = stream->bufferedSize;
+            pos = stream->Pos;
+            buf = (uint8_t*)stream->pBuffer;
+            availEnd = stream->DataSize;
         }
         flags = (uint32_t)buf[pos] | (((uint32_t)buf[pos + 1] | (((uint32_t)buf[pos + 2] | ((uint32_t)buf[pos + 3] << 8)) << 8)) << 8);
         pos += 4;
-        stream->bufferPosition = pos;
+        stream->Pos = pos;
     }
 
-    stream->unusedBitCount = 0;
+    stream->UnusedBits = 0;
     if ((int)(availEnd - pos) < 2) {
         GFxStream_PopulateBuffer(stream, 2);
-        pos = stream->bufferPosition;
-        buf = (uint8_t*)stream->buffer;
+        pos = stream->Pos;
+        buf = (uint8_t*)stream->pBuffer;
     }
     uint8_t b1 = buf[pos + 1];
     uint8_t b0 = buf[pos];
-    stream->bufferPosition = pos + 2;
+    stream->Pos = pos + 2;
 
     unsigned long long str1;
     unsigned long long str2;
@@ -106,33 +106,33 @@ extern "C" void sub_140df6220(Struct_140df6220_a1* exportInfo /* src: GUESS (med
     uint32_t* finalData = nullptr;
 
     if (ver >= 0x36Fu) {
-        uint32_t p = stream->bufferPosition;
-        int rem = stream->bufferedSize - p;
-        stream->unusedBitCount = 0;
+        uint32_t p = stream->Pos;
+        int rem = stream->DataSize - p;
+        stream->UnusedBits = 0;
         if (rem < 2) {
             GFxStream_PopulateBuffer(stream, 2);
-            p = stream->bufferPosition;
+            p = stream->Pos;
         }
-        uint8_t* b = (uint8_t*)stream->buffer;
+        uint8_t* b = (uint8_t*)stream->pBuffer;
         finalSize = 0;
         uint16_t count = b[p] | (b[p + 1] << 8);
-        stream->bufferPosition = p + 2;
+        stream->Pos = p + 2;
         if (count) {
             uint64_t prevSize = 0;
             uint64_t remCount = count;
             uint64_t savedSize = 0;
             for (;;) {
-                uint32_t swfNameRaw = stream->bufferPosition;
-                int rem2 = stream->bufferedSize - swfNameRaw;
-                stream->unusedBitCount = 0;
+                uint32_t swfNameRaw = stream->Pos;
+                int rem2 = stream->DataSize - swfNameRaw;
+                stream->UnusedBits = 0;
                 if (rem2 < 4) {
                     GFxStream_PopulateBuffer(stream, 4);
-                    swfNameRaw = stream->bufferPosition;
+                    swfNameRaw = stream->Pos;
                     prevSize = savedSize;
                 }
-                uint8_t* b2 = (uint8_t*)stream->buffer;
+                uint8_t* b2 = (uint8_t*)stream->pBuffer;
                 uint32_t val = (uint32_t)b2[swfNameRaw] | (((uint32_t)b2[swfNameRaw + 1] | (((uint32_t)b2[swfNameRaw + 2] | ((uint32_t)b2[swfNameRaw + 3] << 8)) << 8)) << 8);
-                stream->bufferPosition = swfNameRaw + 4;
+                stream->Pos = swfNameRaw + 4;
                 ++curSize;
                 if (curSize >= prevSize) {
                     if (curSize >= curCap) {

@@ -1,10 +1,12 @@
-// hkaPose -- the class owns functions of the original (names from its link map / debug information); its members are not known yet.
+// hkaPose -- the class owns functions of the original (names from its link map / debug information); its members are known in part (below)
 // Declares the methods of src/shared/havok/hkaPose.cpp;
 // keep it in step with the class file.
 #pragma once
 #include <stddef.h>
 #include <stdint.h>
 #include "skd.h"
+#include "types/_nested.h"
+#include "types/_hk.h"
 
 struct Struct_140a9f000;  // classhdr: method type
 struct hkaPose {
@@ -18,4 +20,22 @@ struct hkaPose {
     SKD_METHOD void syncModelSpace();                   // sub_140a9f4e0
     SKD_METHOD char* accessUnsyncedPoseModelSpace();    // sub_140aa0110
     SKD_METHOD void setToReferencePose();               // sub_140aa0150
+
+    // members: what the code uses; offsets from the original's code, the end of the class is not known
+    uint64_t skeleton;                        // 00  // src: GUESS (confidence: medium) (holds the parent indices of the bones)
+    uint64_t unk08;                           // 08
+    unsigned char _pad_10[0x8];
+    void* modelSpacePose;                     // 18  // src: GUESS (confidence: medium) (bone transforms in model space, indexed by bone)
+    unsigned char _pad_20[0x8];
+    void* boneFlags;                          // 28  // src: GUESS (confidence: medium) (bits per bone, one says the model transform is outdated)
+    unsigned char _pad_30[0x8];
+    uint8_t unk38;                            // 38
+    uint8_t unk39;                            // 39
+    unsigned char _pad_3A[0x6];
 };
+static_assert(offsetof(hkaPose, skeleton) == 0x00, "hkaPose layout");
+static_assert(offsetof(hkaPose, unk08) == 0x08, "hkaPose layout");
+static_assert(offsetof(hkaPose, modelSpacePose) == 0x18, "hkaPose layout");
+static_assert(offsetof(hkaPose, boneFlags) == 0x28, "hkaPose layout");
+static_assert(offsetof(hkaPose, unk38) == 0x38, "hkaPose layout");
+static_assert(offsetof(hkaPose, unk39) == 0x39, "hkaPose layout");

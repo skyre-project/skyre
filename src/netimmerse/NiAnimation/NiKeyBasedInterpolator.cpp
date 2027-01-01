@@ -10,13 +10,6 @@ extern "C" char DAT_141a55e18[];
 extern "C" void NiInterpolator_dtor_6cc00(NiInterpolator* self);  // 140f6cc00
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 // sub_140f6e730: vtable dispatch (5 virtual queries), then tail-jump through DAT_14331ea60[6*r+s]
-namespace {
-// Struct_140f6e730_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140f6e730_obj {
-    void* unk00;  // 00
-};
-static_assert(sizeof(Struct_140f6e730_obj) == 0x8, "Struct_140f6e730_obj layout");
-}
 // Opaque_140f6e730_handler: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140f6e730_handler;
 extern "C" char DAT_14331ea60[];
@@ -100,12 +93,12 @@ NiKeyBasedInterpolator* NiKeyBasedInterpolator::DeletingDtor(unsigned int freeFl
 // sub_140f6e730: vtable dispatch (5 virtual queries), then tail-jump through DAT_14331ea60[6*r+s]
 unsigned long long NiKeyBasedInterpolator::FillDerivedValues(unsigned short usChannel /* name src: FO4_PDB */) {
     SKD_FN(140f6e730);
-    Struct_140f6e730_obj* obj /* src: GUESS (low) */ = (Struct_140f6e730_obj*)this;
-    unsigned int queryA = ((unsigned int (*)(void*))(((void**)obj->unk00)[0x1d0 / 8]))(obj);  // src: GUESS (low)
-    int colIndex = ((int (*)(void*, unsigned short))(((void**)obj->unk00)[0x1d8 / 8]))(obj, usChannel);  // src: GUESS (low)
-    unsigned char queryC = ((unsigned char (*)(void*, unsigned short))(((void**)obj->unk00)[0x1f0 / 8]))(obj, usChannel);  // src: GUESS (low)
-    Opaque_140f6e730_handler* handler = (Opaque_140f6e730_handler*)((void* (*)(void*, unsigned short))(((void**)obj->unk00)[0x1e8 / 8]))(obj, usChannel);  // src: GUESS (low)
-    int rowIndex = ((int (*)(void*, unsigned short))(((void**)obj->unk00)[0x1e0 / 8]))(obj, usChannel);  // src: GUESS (low)
+    NiKeyBasedInterpolator* obj /* src: GUESS (low) */ = (NiKeyBasedInterpolator*)this;
+    unsigned int queryA = ((unsigned int (*)(void*))(((void**)(*(void**)obj))[0x1d0 / 8]))(obj);  // src: GUESS (low)
+    int colIndex = ((int (*)(void*, unsigned short))(((void**)(*(void**)obj))[0x1d8 / 8]))(obj, usChannel);  // src: GUESS (low)
+    unsigned char queryC = ((unsigned char (*)(void*, unsigned short))(((void**)(*(void**)obj))[0x1f0 / 8]))(obj, usChannel);  // src: GUESS (low)
+    Opaque_140f6e730_handler* handler = (Opaque_140f6e730_handler*)((void* (*)(void*, unsigned short))(((void**)(*(void**)obj))[0x1e8 / 8]))(obj, usChannel);  // src: GUESS (low)
+    int rowIndex = ((int (*)(void*, unsigned short))(((void**)(*(void**)obj))[0x1e0 / 8]))(obj, usChannel);  // src: GUESS (low)
     // 6-wide table: index = row * 6 + col, entry is the handler to tail-call
     return ((unsigned long long (*)(void*, unsigned int, unsigned char))((void**)NiAnimationKey_ms_fillderived)[6 * rowIndex + colIndex])(handler, queryA, queryC);
 }

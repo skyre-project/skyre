@@ -21,13 +21,13 @@
 #include "types/TESObjectREFR.h"
 #include "types/Actor.h"
 #include <intrin.h>
-#include "types/Struct_1406de5c0.h"
+#include "types/ActorEquipManager.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "global_names.h"  // global names
 #include "types/CombatUtilities.h"
 #include "types/Struct_1404740b0.h"
 #include "types/BGSProcedureFleeExecState.h"
-#include "types/Struct_1404696e0.h"
+#include "types/BGSProcessContext.h"
 #include "types/BGSAIWorldLocationRefRadius.h"
 #include "types/BGSActionData.h"
 #include "types/BGSAttackData.h"
@@ -723,7 +723,7 @@ void BGSProcedureUseWeapon::ProcessHigh(Struct_140491770* procedureContext /* sr
             InventoryEntryData* ammo = (InventoryEntryData*)actor->GetBestUsableAmmo(weap);
             if (ammo) {
                 TESBoundObject* form = (ammo->object);
-                Struct_1406de5c0* mgr = (Struct_1406de5c0*)ActorEquipManager_pInstance;
+                ActorEquipManager* mgr = (ActorEquipManager*)ActorEquipManager_pInstance;
                 int count = PlayerCharacter_GetItemCount(actor, form);
                 ActorEquipManager_EquipObject_dc310(mgr, actor, (long long)form, 0, count, 0, 1, 0, 1, 0);
                 InventoryEntryData_dtor(ammo);
@@ -1312,13 +1312,13 @@ void BGSProcedureUseWeapon::InitSDM() {
 
 // sub_140493670  name: BGSProcedureUseWeapon::ProcessLow  // src: LE_MAP (?ProcessLow@BGSProcedureUseWeapon@@IBEXAAVBGSProcessContext@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // Lazy-cached dispatch on *a2 object: vtable calls on a1 and a2[1], with fallbacks to sub_140496600 / sub_140488530.
-void* BGSProcedureUseWeapon::ProcessLow(Struct_1404696e0* ctx /* src: GUESS (low) */) {
+void* BGSProcedureUseWeapon::ProcessLow(BGSProcessContext* ctx /* src: GUESS (low) */) {
     SKD_FN(140493670);
     char* self /* src: GUESS (medium) */ = (char*)this;
     uint64_t result = (uint64_t)ctx->params;
     Struct_1404740b0* form = (Struct_1404740b0*)*(char**)ctx->params;  // src: GUESS (medium) object pointed to by *ctx
     if (form->unkF8) {
-        BGSProcedureFleeExecState* state = ctx->execState;  // src: GUESS (medium) second slot of ctx
+        BGSProcedureFleeExecState* state = (BGSProcedureFleeExecState*)ctx->execState;  // src: GUESS (medium) second slot of ctx
         char* childA = (char*)state->location;  // src: GUESS (medium)
         // Child not ready: let the owner (vtbl+0x48) handle this context first.
         if (!childA || !(*(unsigned char (**)(void*))(*(char**)childA + 0x90))(childA))

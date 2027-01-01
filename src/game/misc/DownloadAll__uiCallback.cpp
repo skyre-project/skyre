@@ -1,6 +1,6 @@
 // DownloadAll__uiCallback: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/DownloadAll__uiCallback.h
-#include "types/Struct_140605670.h"
+#include "types/DownloadAll.h"
 #include "types/DownloadAll__uiCallback.h"
 #include <windows.h>
 #include "global_names.h"  // global names
@@ -14,7 +14,7 @@ extern "C" char DAT_1418eec28[];
 // sub_140607170: clears g->+0x88, optionally calls obj->vfunc[+0x10] with flags/params from g, then tail-calls sub_140605bc0.
 long long DownloadAll__uiCallback::FinishDownloadAll(char confirmed /* src: GUESS (low) */) {
     SKD_FN(140607170);
-    Struct_140605670* g = (Struct_140605670*)(*(char**)g_pDownloadAll);  // src: GUESS (medium)
+    DownloadAll* g = (DownloadAll*)(*(char**)g_pDownloadAll);  // src: GUESS (medium)
     int flags;  // src: GUESS (medium)
     int savedVal;  // src: GUESS (low)
     int callFlags;  // src: GUESS (medium)

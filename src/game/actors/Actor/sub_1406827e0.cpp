@@ -1,6 +1,7 @@
 // name: Actor::PickpocketAlarm  // src: FO4_PDB (order: between 140681de0 and 140682e70; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 1759, here 1674)
 // sub_1406827e0: processes item theft / pickpocket crime detection and witness notification
 #include "types/Calendar.h"
+#include "types/Crime.h"
 #include "types/ActorCrimeRecord.h"
 #include "types/MemoryManager.h"
 #include "types/NiRefObject.h"
@@ -111,7 +112,7 @@ struct Ctx {
     }
 };
 
-struct Crime {
+struct CrimeBlock {
     char data[0x78];
 
     static void* operator new(size_t sz) {
@@ -168,7 +169,7 @@ extern "C" void sub_1406827e0(Actor* self /* src: GUESS (medium) */, TESForm* of
     }
 
     unsigned scratchA, scratchB;  // src: GUESS (low)
-    Crime* crime = new Crime;  // src: GUESS (medium)
+    CrimeBlock* crime = new CrimeBlock;  // src: GUESS (medium)
     ActorCrimeRecord* crimeRecord;  // src: GUESS (medium)
     if (crime) {
         unsigned* victimHandle = ((Actor*)victimActor)->GetActorHandle(&scratchA);  // src: GUESS (low)
@@ -278,7 +279,7 @@ extern "C" void sub_1406827e0(Actor* self /* src: GUESS (medium) */, TESForm* of
         }
     }
 
-    criminal->AddCrimeTrackingFactionCrimeGold((Struct_14068fb70*)crimeRecord);
+    criminal->AddCrimeTrackingFactionCrimeGold((Crime*)crimeRecord);
     if (crimeRecord->crimeFaction) {
         AIProcess_CallforHelp((char*)victimActor->currentProcess, victimActor, (char*)crimeRecord);
     }

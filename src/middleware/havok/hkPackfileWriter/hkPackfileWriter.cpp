@@ -10,15 +10,6 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_140c591c0_a1: a record only this function uses, as far as it is known; src: SHAPE (used as hkPackfileWriter by the code it comes from or goes to, field names from there)
-struct Struct_140c591c0_a1 {
-    unsigned char _pad_0[0xE8];
-    unsigned char sectionOverrideByType[0x8];  // E8  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140c591c0_a1) == 0xF0, "Struct_140c591c0_a1 layout");
-}
-
-namespace {
 // Struct_140c590b0_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c590b0_data_el {
     unsigned char _pad_0[0x20];
@@ -139,7 +130,7 @@ int hkPackfileWriter::setSectionForPointer(unsigned long long ptr /* name src: F
 // sub_140c591c0: forwards (this+0xE8) table insert with key from a2 and 32-bit value from sub_140c599f0(self,a3).
 void hkPackfileWriter::setSectionForClass(char* k /* name src: FO4_PDB */, char* sectionTag /* name src: FO4_PDB */) {
     SKD_FN(140c591c0);
-    Struct_140c591c0_a1* self = (Struct_140c591c0_a1*)this;
+    hkPackfileWriter* self = (hkPackfileWriter*)this;
     unsigned int val = ((unsigned int (*)(char* a, char* b))hkPackfileWriter_sectionTagToIndex)((char*)self, sectionTag);
     unsigned long long key = hkClass_getName(k);
     hkCachedHashMap_insert_b5b10((Tab140ab5b10*)&self->sectionOverrideByType, (const char*)key, (void*)(uintptr_t)val);

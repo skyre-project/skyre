@@ -1,6 +1,7 @@
 // name: GASStyleSheetProto::SetStyle  // src: GUESS (confidence: medium) (the closest library function by code (stage gap, score 0.717))
 // sub_140e54f50: Scaleform GASStyleSheetProto::SetStyle
 #include "types/GString__DataDesc.h"
+#include "types/GASGlobalContext.h"
 #include "types/GASEnvironment.h"
 #include "types/Struct_140d57e90.h"
 #include "types/GASFnCall.h"
@@ -85,7 +86,7 @@ extern "C" void sub_140e54f50(GASFnCall* fnCall /* src: GUESS (medium) */) {
 
             void* target = (void*)(obj + 0x20);
             (*(void (**)(void*, long long, void*, long long, long long))(*(char**)target + 0x40))(
-                target, (long long)(Struct_140d67b60**)&env->StringContext_pContext, visitor, 0, 0);
+                target, (long long)(GASGlobalContext**)&env->StringContext_pContext, visitor, 0, 0);
 
             GString_AppendChar(&cssText, 0x7Du);
 

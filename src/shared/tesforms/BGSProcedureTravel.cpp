@@ -1,11 +1,12 @@
 // BGSProcedureTravel: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedureTravel.h
 #include "types/ProcedureFactory.h"
+#include "types/BGSPackageDataList.h"
 #include "types/BGSAIWorldLocation.h"
 #include "types/BGSProcedureFleeExecState.h"
 #include "types/BGSAIWorldLocationInteriorCell.h"
 #include "types/BGSAIWorldLocationPointRadius.h"
-#include "types/Struct_1404696e0.h"
+#include "types/BGSProcessContext.h"
 #include "types/Struct_140488210.h"
 #include "types/Struct_140488150.h"
 #include "types/IAIWorldLocation.h"
@@ -92,7 +93,6 @@ struct Struct_1404880c0_refData {
 static_assert(sizeof(Struct_1404880c0_refData) == 0x28, "Struct_1404880c0_refData layout");
 }
 
-struct Struct_14044bcd0;
 namespace {
 // Struct_140488150_inner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140488150_inner {
@@ -101,7 +101,7 @@ struct Struct_140488150_inner {
 };
 static_assert(sizeof(Struct_140488150_inner) == 0x10, "Struct_140488150_inner layout");
 }
-extern "C" long long BGSProcedureBase_ParameterArray_GetParam(void* self, unsigned index, Struct_14044bcd0* ctx);  // 14045c380
+extern "C" long long BGSProcedureBase_ParameterArray_GetParam(void* self, unsigned index, BGSPackageDataList* ctx);  // 14045c380
 extern "C" long long BGSProcedureTravelExecState_ProcessLow(void* self, void* ctxRef, bool flag);  // 1404899c0
 extern "C" long long BGSProcedureTravelExecState_ProcessHigh(void* self, void* a2, bool flag);  // 140488980
 extern "C" long long BGSProcedureTravelExecState_ProcessMiddleHigh(void* self, void* processContext, bool flag);  // 1404893d0
@@ -148,7 +148,7 @@ long long BGSProcedureTravel::Process(void** arContext /* name src: FO4_PDB */) 
     candidate = auxData->destination;
     if (candidate) {
         if (((bool (*)(void*))(*(IAIWorldLocation_vtbl**)candidate)->IsValid)(candidate)) {
-            Struct_140487fb0_keyEntry* keyEntry = (Struct_140487fb0_keyEntry*)BGSProcedureBase_ParameterArray_GetParam(&this->parameters, 1, (Struct_14044bcd0*)((Struct_140487fb0_arContext*)arContext[0])->packageData);  // src: GUESS (low)
+            Struct_140487fb0_keyEntry* keyEntry = (Struct_140487fb0_keyEntry*)BGSProcedureBase_ParameterArray_GetParam(&this->parameters, 1, (BGSPackageDataList*)((Struct_140487fb0_arContext*)arContext[0])->packageData);  // src: GUESS (low)
             if (keyEntry)
                 flagBit = ((keyEntry->boolFlags >> 1) & 1) != 0;
             else
@@ -179,14 +179,14 @@ long long BGSProcedureTravel::Process(void** arContext /* name src: FO4_PDB */) 
 // body: MUDCRAB (skyrim/ai/BGSProcedureTravel_4880c0.cpp)
 char BGSProcedureTravel::InitExecState(void* arContext /* name src: FO4_PDB */) {
     SKD_FN(1404880c0);
-    BGSProcedureFleeExecState* refData = ((Struct_1404696e0*)arContext)->execState;  // src: GUESS (low) [retyped travelCtx -> Struct_1404696e0: GUESS (confidence: low), read off the code]
+    BGSProcedureFleeExecState* refData = (BGSProcedureFleeExecState*)((BGSProcessContext*)arContext)->execState;  // src: GUESS (low) [retyped travelCtx -> BGSProcessContext: GUESS (confidence: low), read off the code]
     BGSAIWorldLocation* child = (BGSAIWorldLocation*)refData->location;  // src: GUESS (low)
     char flag;  // src: GUESS (medium)
     // if no child, or its vtbl+0x90 probe reports false, re-resolve and store the flag
     if (!child || (flag = child->IsValid()) == 0) {
-        refData->travelExecState = this->AllocateLocation((Struct_1404696e0*)arContext, 0, (s64*)&refData->location);
+        refData->travelExecState = this->AllocateLocation((BGSProcessContext*)arContext, 0, (s64*)&refData->location);
         void* ownerUnk10 = ((Struct_1404880c0_arContext*)(*(char**)arContext))->parameterContext;
-        unsigned char* found = (unsigned char*)BGSProcedureBase_ParameterArray_GetParam(&this->parameters, 2, (Struct_14044bcd0*)ownerUnk10);  // src: GUESS (medium)
+        unsigned char* found = (unsigned char*)BGSProcedureBase_ParameterArray_GetParam(&this->parameters, 2, (BGSPackageDataList*)ownerUnk10);  // src: GUESS (medium)
         if (found)
             flag = (found[8] & 2) != 0;
         else
@@ -226,7 +226,7 @@ char BGSProcedureTravel::InitActorAnimPose(Struct_140488210* arContext /* name s
     IAIWorldLocation* link = (IAIWorldLocation*)((Struct_140488210_unk08*)arContext->unk08)->destination;  // src: GUESS (low) [retyped link -> BGSAIWorldLocationInteriorCell: GUESS (confidence: medium), read off the code]
     if (!link || !link->IsValid())
         ((void (*)(void*, void**))(*(const BGSProcedureTravel_vtbl**)this)->InitExecState)(this, (void**)arContext);
-    Struct_140487fb0_keyEntry* lookup = (Struct_140487fb0_keyEntry*)BGSProcedureBase_ParameterArray_GetParam(&this->parameters, 1, (Struct_14044bcd0*)((Struct_140488210_unk00*)arContext->params)->packageData);  // src: GUESS (low)
+    Struct_140487fb0_keyEntry* lookup = (Struct_140487fb0_keyEntry*)BGSProcedureBase_ParameterArray_GetParam(&this->parameters, 1, (BGSPackageDataList*)((Struct_140488210_unk00*)arContext->params)->packageData);  // src: GUESS (low)
     unsigned char result = 0;  // src: GUESS (medium)
     if (lookup) {
         result = lookup->boolFlags >> 1;

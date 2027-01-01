@@ -1,4 +1,4 @@
-// name: GVClass_141ab7618::`scalar deleting destructor'  // src: GUESS (confidence: high) (slot 0 of vtable 141ab7618, a class whose name is not known)
+// name: GTextureD3D1x::`scalar deleting destructor'  // src: GUESS (confidence: high) (slot 0 of vtable 141ab7618, a class whose name is not known)
 // Destroys the object and, if the flags ask for it, frees its memory.
 #include "gfx_object.h"
 

@@ -1,6 +1,5 @@
 // name: MenuManager::Update  // src: GUESS (confidence: low) (calls MenuManager::ProcessMessages on the global manager, gates on UI busy flags, then dispatches ev)
 // sub_14095f9d0: checks the global UI/input state and, if idle, fires a ButtonEvent-style dispatch via vtable slot 0x38 or tail-calls helper routines.
-#include "types/Struct_140352f10.h"
 #include <windows.h>
 #include "types/UserEvents.h"
 #include "types/Struct_140992a70.h"
@@ -53,11 +52,11 @@ struct Ev {
 };
 }
 
-extern "C" Struct_140352f10* sub_14095f9d0(Struct_14095f9d0_self* self /* src: GUESS (medium) */) {
+extern "C" void* sub_14095f9d0(Struct_14095f9d0_self* self /* src: GUESS (medium) */) {
     // Bail out early while the global UI object reports busy flags at 0x137/0x138.
     long long ret /* src: GUESS (low) */ = (long long)g_tes;
     if (g_tes && (g_tes[0x137] || g_tes[0x138]))
-        return (Struct_140352f10*)ret;  // src: GUESS (low)
+        return (void*)ret;  // src: GUESS (low)
 
     UI_ProcessMessages(UI_pInstance);
     UI_AdvanceMenus(UI_pInstance);
@@ -78,16 +77,16 @@ extern "C" Struct_140352f10* sub_14095f9d0(Struct_14095f9d0_self* self /* src: G
             BSFixedString_assign_b11e0(&evt.hi, &g_pUserEvents->pause);
             char* handler = (char*)self->handler;  // src: GUESS (medium)
             (*(void (**)(void*, void*))(*(char**)handler + 0x38))(handler, &evt);
-            return (Struct_140352f10*)(((long long (*)(void*))BSFixedString_Release)(&evt.hi));
+            return (void*)(((long long (*)(void*))BSFixedString_Release)(&evt.hi));
         }
         ui = UI_pInstance;
     }
     bool ok = UI_GetMenuOpen_69530(ui, &g_pInterfaceStrings->journalMenu);  // src: GUESS (low)
     if (ok) {
         if (g_pUIMessageQueue)
-            return (Struct_140352f10*)(((long long (*)(char*, void*, int, void*))UIMessageQueue_AddMessage)(g_pUIMessageQueue, &g_pInterfaceStrings->journalMenu, 2, nullptr));
+            return (void*)(((long long (*)(char*, void*, int, void*))UIMessageQueue_AddMessage)(g_pUIMessageQueue, &g_pInterfaceStrings->journalMenu, 2, nullptr));
     } else {
-        return (Struct_140352f10*)JournalMenu_ToggleOpenJournal(1);
+        return (void*)JournalMenu_ToggleOpenJournal(1);
     }
-    return (Struct_140352f10*)((long long)ok);
+    return (void*)((long long)ok);
 }

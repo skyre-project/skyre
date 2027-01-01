@@ -43,22 +43,18 @@ struct Node {
 };
 }
 
-extern "C" void sub_1401ae6e0(void* self) {
+extern "C" void sub_1401ae6e0(void* self) throw(...) {
     Node* node = (Node*)self;  // src: GUESS (medium)
-    try {
-        for (Node* head = node->next; head; node->next = head) {  // src: GUESS (low) head of detached chain
-            Node* following = head->next;  // src: GUESS (low) saved before unlinking
-            head->next = nullptr;
-            Node* child = node->next;  // src: GUESS (medium) next node to destroy
-            if (child) {
-                sub_1401ae6e0(child);
-                Node::operator delete(child, sizeof(Node));
-            }
-            head = following;
+    for (Node* head = node->next; head; node->next = head) {  // src: GUESS (low) head of detached chain
+        Node* following = head->next;  // src: GUESS (low) saved before unlinking
+        head->next = nullptr;
+        Node* child = node->next;  // src: GUESS (medium) next node to destroy
+        if (child) {
+            sub_1401ae6e0(child);
+            Node::operator delete(child, sizeof(Node));
         }
-        node->ptr.reset();
-        node->ptr.~SmartPtr();
-    } catch (...) {
-        throw;
+        head = following;
     }
+    node->ptr.reset();
+    node->ptr.~SmartPtr();
 }

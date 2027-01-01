@@ -5,13 +5,9 @@
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 // sub_140cf8e00: object constructor (vtable, field init, critical section at +0x98, memset of +0x38..+0x88)
-namespace {
-}
 extern "C" char DAT_141a23900[];
 extern "C" void* GLock_ctor(void* cs, unsigned spin);
 extern "C" void* crt_memset(void* p, int c, unsigned long long n);
-namespace {
-}
 namespace {
 // Struct_140cf9030_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cf9030_entry {
@@ -20,17 +16,6 @@ struct Struct_140cf9030_entry {
 };
 static_assert(sizeof(Struct_140cf9030_entry) == 0x18, "Struct_140cf9030_entry layout");
 }
-namespace {
-// Struct_140cf9030_self: a record only this function uses, as far as it is known; src: SHAPE (used as Scaleform::MemoryHeap by the code it comes from or goes to, field names from there)
-struct Struct_140cf9030_self {
-    unsigned char _pad_0[0x88];
-    unsigned char childHeapsPrev[0x8];           // 88  src: SHAPE (embedded object: address only)
-    char* childHeapsNext;                        // 90
-    unsigned char heapLock[0x8];           // 98  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140cf9030_self) == 0xA0, "Struct_140cf9030_self layout");
-}
-
 // sub_140cf8e00  name: Scaleform::MemoryHeap::MemoryHeap  // src: FO4_PDB (??0MemoryHeap@Scaleform@@IEAA@XZ, matched within its source file (tools: small pool), confidence: medium: score 10.8, gap 8.8)
 // sub_140cf8e00: object constructor (vtable, field init, critical section at +0x98, memset of +0x38..+0x88)
 void* Scaleform__MemoryHeap::MemoryHeap_140cf8e00() {
@@ -75,7 +60,7 @@ unsigned long long Scaleform__MemoryHeap::AssignToCurrentThread() {
 // sub_140cf9030  name: Scaleform::MemoryHeap::VisitChildHeaps  // src: FO4_PDB (?VisitChildHeaps@MemoryHeap@Scaleform@@QEAAXPEAUHeapVisitor@12@@Z, best candidate within its source file (tools: small pool), confidence: low: score 7.9, 3.5 above the next one)
 void Scaleform__MemoryHeap::VisitChildHeaps(char* visitor /* src: GUESS (medium) */) {
     SKD_FN(140cf9030);
-    Struct_140cf9030_self* self /* src: GUESS (high) */ = (Struct_140cf9030_self*)this;
+    Scaleform__MemoryHeap* self /* src: GUESS (high) */ = (Scaleform__MemoryHeap*)this;
     EnterCriticalSection((LPCRITICAL_SECTION)&self->heapLock);
     Struct_140cf9030_entry* entry = (Struct_140cf9030_entry*)self->childHeapsNext;  // src: GUESS (medium) first list entry
     char* listBase = (char*)&self->childHeapsPrev;  // src: GUESS (low) list sentinel base

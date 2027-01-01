@@ -9,7 +9,7 @@
 struct BGSLoadGameBuffer;  // classhdr: method type
 struct BGSSaveGameBuffer;  // classhdr: method type
 struct CombatBehaviorAcquireResource {
-    SKD_METHOD void* Construct_140871f40(void* target /* src: GUESS (low) */, int kind /* src: GUESS (low) */, int count /* src: GUESS (low) */); // sub_140871f40
+    __declspec(noinline) void* Construct_140871f40(void* target /* src: GUESS (low) */, int kind /* src: GUESS (low) */, int count /* src: GUESS (low) */); // sub_140871f40
     SKD_METHOD long long Destruct_140871fb0();          // sub_140871fb0
     SKD_METHOD void Enter();                            // sub_140872020
     SKD_METHOD int Update();                            // sub_1408720c0

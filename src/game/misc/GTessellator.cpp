@@ -3,15 +3,6 @@
 #include "types/GTessellator.h"
 #include <stdint.h>
 #pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
-namespace {
-// Struct_140e8ea00_self: a record only this function uses, as far as it is known; src: SHAPE (used as GTessellator by the code it comes from or goes to, field names from there)
-struct Struct_140e8ea00_self {
-    unsigned char _pad_0[0x1E0];
-    unsigned char EventVertices[0xF8];         // 1E0  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of GTessellator)
-    unsigned char Triangles[0x8];          // 2D8  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140e8ea00_self) == 0x2E0, "Struct_140e8ea00_self layout");
-}
 extern "C" void* GArrayPagedBase_allocatePage_8f220(void* arr, unsigned long long page);
 // 140e8f220
 namespace {
@@ -52,7 +43,7 @@ __forceinline const Point2D& GetPoint(const PagedPoints* arr, uint64_t idx) {
 // sub_140e8ea00: checks 2D triangle winding and appends non-degenerate CW triangle to paged array
 bool GTessellator::TryAddTriangle(uint32_t vertexA /* src: GUESS (medium) */, uint32_t vertexB /* src: GUESS (medium) */, uint32_t vertexC /* src: GUESS (medium) */) {
     SKD_FN(140e8ea00);
-    Struct_140e8ea00_self* self = (Struct_140e8ea00_self*)this;
+    GTessellator* self = (GTessellator*)this;
     TriIdx tri;
     tri.a = vertexA & 0xBFFFFFFFu;
     tri.b = vertexB & 0xBFFFFFFFu;

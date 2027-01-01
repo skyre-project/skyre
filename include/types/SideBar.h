@@ -97,7 +97,7 @@ struct SideBar : public UI_page {
     SKD_METHOD void ScrollDown();                       // sub_1415fba20
     SKD_METHOD void MoveToPrevEnabledItem();            // sub_1415fbe70
     SKD_METHOD void HandleFocusChange(void* key__p);    // sub_1415fc030
-    SKD_METHOD void Destruct_1415fc340();               // sub_1415fc340
+    __declspec(noinline) void Destruct_1415fc340();               // sub_1415fc340
     SKD_METHOD long long FindOrCreateNodeByName(const char* name /* src: GUESS (medium) (C string key) */); // sub_1415fc930
     SKD_METHOD void OpenSelectedCategory();         // sub_1415fb8b0
     SKD_METHOD __int64 AdvanceSelection();              // sub_1415fbca0

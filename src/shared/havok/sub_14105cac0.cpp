@@ -6,7 +6,7 @@
 #include "skd_ints.h"
 #include "mem_tag_high_counted_ref_rwlock.h"
 extern "C" void BSTArrayBase_MoveItems(void*, void*, int, int, int, int);  // 140ce0980
-extern "C" void sub_14105cac0(clib::BSTArray<void>* self, unsigned idx /* src: GUESS (medium) */, unsigned count /* src: GUESS (medium) */) {
+extern "C" void sub_14105cac0(clib::BSTArray<void>* self, unsigned idx /* src: GUESS (medium) */, unsigned count /* src: GUESS (medium) */) throw(...) {
     u64 remaining = count;  // src: GUESS (medium)
     unsigned elemCount = self->size;  // src: GUESS (medium)
     if (count == elemCount) {
@@ -35,9 +35,7 @@ extern "C" void sub_14105cac0(clib::BSTArray<void>* self, unsigned idx /* src: G
             elemCount = self->size;
             dataPtr = (long long)self->data;
         }
-        try {
-            BSTArrayBase_MoveItems(&self->size, (void*)dataPtr, idx, idx + count, (elemCount - idx) - count, 8);
-        } catch (...) { throw; }
+        BSTArrayBase_MoveItems(&self->size, (void*)dataPtr, idx, idx + count, (elemCount - idx) - count, 8);
         self->size = (int)((long long*)self)[2] - count;
     }
 }

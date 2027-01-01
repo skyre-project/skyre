@@ -37,7 +37,7 @@ struct ExtraLitWaterRefs : public BSExtraData {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD ExtraLitWaterRefs* DeletingDtor(int flags /* src: GUESS (medium) */);       // sub_14017d0a0
-    SKD_METHOD void* Destruct();                        // sub_1401841f0
+    __declspec(noinline) void* Destruct();                        // sub_1401841f0
     SKD_METHOD void InitItem(TESForm* ctx /* src: GUESS (medium) */); // sub_140184240
     SKD_METHOD unsigned long long* AddReference(unsigned long long key /* src: GUESS (medium) */); // sub_140184890
 };

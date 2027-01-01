@@ -4,7 +4,7 @@
 // disabled/deleted (vfunc 0x4c8, flag masks on +0xc8 / +0xe8), passes the optional sub-filter (sub_140447660), the
 // owner's data record passes a recency check, and it lies within the Z and squared-XY distance limits of the origin;
 // finally the line-of-sight/visibility tests. Returns 0 (accept; stores the ref at +0x18) or 1 (reject).
-#include "types/Struct_1404473d0.h"
+#include "types/GuardUtils__FindActorToWarn.h"
 #include "types/TESObjectREFR.h"
 #include "types/DetectionState.h"
 #include "types/Actor.h"
@@ -38,7 +38,7 @@ struct Ref {
 };
 }
 
-extern "C" unsigned sub_140447490(Struct_1404473d0* self /* src: GUESS (medium) */, Opaque_140447490_unusedArg* unusedArg /* src: GUESS (low) */, char** entry /* src: GUESS (medium) */) {
+extern "C" unsigned sub_140447490(GuardUtils__FindActorToWarn* self /* src: GUESS (medium) */, Opaque_140447490_unusedArg* unusedArg /* src: GUESS (low) */, char** entry /* src: GUESS (medium) */) {
     unsigned result = 1;  // src: GUESS (high) 1 = reject, 0 = accept
     Ref holder;  // src: GUESS (low)
     int handleId = ((ActorKnowledge*)(*entry))->target;  // src: GUESS (medium) entry's handle id

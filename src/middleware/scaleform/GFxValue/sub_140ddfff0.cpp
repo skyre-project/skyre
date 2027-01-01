@@ -3,7 +3,7 @@
 #include "types/GASObject.h"
 #include "types/GASFnCall.h"
 #include "types/GASEnvironment.h"
-#include "types/Struct_140cf42d0.h"
+#include "types/GASArrayObject.h"
 #include <stdint.h>
 #include "global_names.h"
 

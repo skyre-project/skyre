@@ -30,14 +30,12 @@ struct Struct_1402c31f0;  // classhdr: method type
 struct BSNavmeshInfo;
 struct PathingSpace;  // classhdr: method type
 struct PathingDoor;  // classhdr: method type
-struct Struct_141207fd0;  // classhdr: method type
 struct PathingRequest;  // classhdr: method type
-struct Struct_1411c7090;  // classhdr: method type
 struct PathSmootherRayCastUsePreferredTris;  // classhdr: method type
 struct IPathSmootherRayCast;  // classhdr: method type
 struct PathingLockData;  // classhdr: method type
-struct Struct_14036d610;  // classhdr: method type
-struct Struct_1408dc9d0;  // classhdr: method type
+struct BSScrapNavmeshInfoPath;
+struct BSPathingRequest;
 struct Opaque_1411bb220_filter1;  // classhdr: method type
 struct Opaque_1411bb220_filter2;  // classhdr: method type
 struct Struct_1411bb8d0;  // classhdr: method type
@@ -133,7 +131,7 @@ struct Pathing {
     SKD_METHOD char CheckNavmeshesConnected(Struct_1404dab30* lhs /* src: GUESS (medium) */, void* rhs /* src: GUESS (medium) */); // sub_1404dac70
     __declspec(noinline) bool GetPathingCell_1404dafd0(float* pos, void* unk3__p, long long* outParam); // sub_1404dafd0
     SKD_METHOD bool GetPathingCell_1404db170(float* pos /* src: GUESS (medium) */, long long* outParam /* src: GUESS (low) */); // sub_1404db170
-    SKD_METHOD PathingDoor* MakePathingDoor_1404db6f0(void* request__p); // sub_1404db6f0
+    __declspec(noinline) PathingDoor* MakePathingDoor_1404db6f0(void* request__p); // sub_1404db6f0
     SKD_METHOD char GetPathingDoorFromCollision_1404db7e0(NiAVObject* object /* src: GUESS (high) */, long long* retDoor /* src: GUESS (high) */); // sub_1404db7e0
     SKD_METHOD char* Construct_1404d6d20();             // sub_1404d6d20
     SKD_METHOD long long GetPotentialNavMeshInfoForLocation_1404d77c0(TESObjectCELL* apCell /* name src: FO4_PDB */); // sub_1404d77c0

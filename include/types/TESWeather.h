@@ -169,7 +169,7 @@ struct TESWeather : public TESForm {
     BGSReferenceEffect* referenceEffect;      // 8D0
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD TESWeather* Construct();                 // sub_140307dc0
+    __declspec(noinline) TESWeather* Construct();                 // sub_140307dc0
     SKD_METHOD unsigned GetCloudColor(int idx /* src: GUESS (medium) */, int slot /* src: GUESS (medium) */); // sub_1403081f0
     SKD_METHOD float GetCloudAlpha(int layerIndex /* src: GUESS (medium) */, int slot /* src: GUESS (medium) */);      // sub_140308250
     SKD_METHOD long long InitializeData_140309230();    // sub_140309230

@@ -6,7 +6,6 @@
 #include "types/NiAVObjectPalette.h"
 #include "ref_release.h"
 #include "module_tls.h"
-#include "types/Struct_140ef51b0.h"
 #include <stddef.h>
 #include "types/MemoryManager.h"
 #include "types/NiRefObject.h"
@@ -494,7 +493,7 @@ bool NiLookAtInterpolator::ResolveDependencies(void* pkPalette /* name src: FO4_
 // sub_140f80e10: if this->+0x20->+0x10 string is non-null, resolve it into this->+0x28, clear this->+0x20, return 1; else push the default entry into this->+0x28 and return 0.
 bool NiLookAtInterpolator::SetUpDependencies() {
     SKD_FN(140f80e10);
-    Struct_140ef51b0* str = (Struct_140ef51b0*)this->pkLookAt->name.data;  // src: GUESS (medium) interpolator name string
+    const char* str = (const char*)this->pkLookAt->name.data;  // src: GUESS (medium) interpolator name string
     try {
         if (str) {
             char* tmp;  // src: GUESS (low) temporary string handle, released below

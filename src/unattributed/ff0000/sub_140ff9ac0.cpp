@@ -73,107 +73,103 @@ struct Functor {
 };
 }
 
-extern "C" long long sub_140ff9ac0(Struct_140ff9ac0* entry /* src: GUESS (medium) */, const char* entryName /* src: GUESS (medium) */, const char* basePath /* src: GUESS (medium) */, bool a4 /* src: GUESS (low) */, int logLevel /* src: GUESS (low) */, unsigned bufferSize /* src: GUESS (medium) */) {
-    try {
-        char dest[272];  // src: GUESS (medium) joined path buffer
-        char tmp[272];  // src: GUESS (medium) scratch copy of dest
-        BSFixedString_ctor_b0f90(entry, entryName);  // src: GUESS (low)
-        entry->unk08 = 0;
-        entry->unk10 = a4;
-        entry->unk14 = logLevel ? logLevel : 1;
-        entry->unk18 = 0;
-        entry->bufferStart = 0;
-        u64 allocSize = bufferSize;  // src: GUESS (medium) scratch byte count
-        entry->unk28 = bufferSize;
-        entry->unk30 = 0;
-        entry->unk38 = 0;
-        entry->unk40 = 0;
-        BSSystemFile_ctor_c0190((void*)((long long)entry + 0x48));  // src: GUESS (low)
-        if ((unsigned)allocSize) {
-            Opaque_140ff9ac0_scratch* scratch = (Opaque_140ff9ac0_scratch*)MemoryManager::Instance().Allocate(allocSize, 0, 0);  // src: GUESS (medium) scratch buffer
-            entry->bufferStart = scratch;
-            entry->unk30 = scratch;
-        }
-        strcpy_s(dest, 0x104u, BSUtilities_pPersonalPath);
-        const char* base = str_Empty_19;  // src: GUESS (medium) sub-path, defaults to empty
-        if (basePath)
-            base = basePath;
-        u64 baseLen = 0xFFFFFFFFFFFFFFFFull;  // src: GUESS (medium) strlen(base)
-        u64 destLen = 0xFFFFFFFFFFFFFFFFull;  // src: GUESS (medium) strlen(dest)
-        do
-            ++destLen;
-        while (dest[destLen]);
-        bool destHasSep = false;  // src: GUESS (medium) dest ends in a separator
-        if (destLen) {
-            char destLast = dest[destLen - 1];  // src: GUESS (medium) last char of dest
-            destHasSep = destLast == 0x5C || destLast == 0x2F;
-        }
-        do
-            ++baseLen;
-        while (base[baseLen]);
-        if (baseLen) {
-            bool baseLeadSep = *base == 0x5C || *base == 0x2F;  // src: GUESS (medium) base starts with separator
-            char baseLast = base[baseLen - 1];  // src: GUESS (medium) last char of base
-            bool baseTrailSep = baseLast == 0x5C || baseLast == 0x2F;  // src: GUESS (medium) base ends with separator
-            const char* fmt = "%s%s";  // src: GUESS (medium) format for joining dest and base
-            if (baseLeadSep) {
-                const char* trimmed = base + 1;  // src: GUESS (medium) base without leading separator
-                if (!destHasSep)
-                    trimmed = base;
-                base = trimmed;
-            } else if (destHasSep) {
-                const char* fmt2 = "%s%s/";  // src: GUESS (medium) format adding trailing separator
-                if (baseTrailSep)
-                    fmt2 = "%s%s";
-                fmt = fmt2;
-            } else {
-                fmt = "%s/%s/";
-                if (!baseTrailSep)
-                    fmt = "%s/%s";
-            }
-            memset(tmp, 0, 0x104u);
-            strcpy_s(tmp, 0x104u, dest);
-            crt_sprintf_s_18990(dest, 0x104u, fmt, tmp, base);
-        } else if (!destHasSep) {
-            strcat_s(dest, 0x104u, "/");
-        }
-        long long tmpStr;  // src: GUESS (medium) temporary string handle
-        Opaque_140ff9ac0_joined* joined = (Opaque_140ff9ac0_joined*)BSFixedString_ctor_b0f90(&tmpStr, dest);  // src: GUESS (medium) joined path string
-        BSFixedString_MoveAssign(&*(long long*)&entry->unk08, joined);  // src: GUESS (low)
-        BSFixedString_Release(&tmpStr);
-        BSLog_CycleLog(entry);  // src: GUESS (low)
-        if (entry->bufferStart) {
-            Struct_140ff9ac0_registry* registry = (Struct_140ff9ac0_registry*)LogWriteThread_ctor();  // src: GUESS (medium) global registry object
-            LockHold hold;
-            hold.p = 0;
-            BSAutoLock_BSSpinLock_ctor(&hold.p, registry->lock);
-            Struct_140ff9ac0_list* list = &registry->logs;  // src: GUESS (medium) registry entry array
-            unsigned foundIdx = 0xFFFFFFFFu;  // src: GUESS (medium) index of entry if already present
-            unsigned count = list->count;  // src: GUESS (medium) current entry count
-            unsigned idx = 0;  // src: GUESS (medium) scan index
-            if (count) {
-                while (foundIdx == 0xFFFFFFFFu) {
-                    foundIdx = idx;
-                    if (list->entries[idx] != entry)
-                        foundIdx = 0xFFFFFFFFu;
-                    if (++idx >= count) {
-                        if (foundIdx != 0xFFFFFFFFu)
-                            break;
-                        goto LABEL_47;
-                    }
-                }
-            } else {
-            LABEL_47:
-                Functor functor;  // src: GUESS (medium) allocator functor for the registry array
-                functor.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-                functor.arr = list;
-                unsigned newIdx = BSTArrayBase_AddUninitialized(&list->count, &functor, list->capacity, 8u);  // src: GUESS (medium) slot index from insert
-                if (newIdx != 0xFFFFFFFFu)
-                    list->entries[newIdx] = entry;
-            }
-        }
-        return (long long)entry;  // src: GUESS (low)
-    } catch (...) {
-        throw;
+extern "C" long long sub_140ff9ac0(Struct_140ff9ac0* entry /* src: GUESS (medium) */, const char* entryName /* src: GUESS (medium) */, const char* basePath /* src: GUESS (medium) */, bool a4 /* src: GUESS (low) */, int logLevel /* src: GUESS (low) */, unsigned bufferSize /* src: GUESS (medium) */) throw(...) {
+    char dest[272];  // src: GUESS (medium) joined path buffer
+    char tmp[272];  // src: GUESS (medium) scratch copy of dest
+    BSFixedString_ctor_b0f90(entry, entryName);  // src: GUESS (low)
+    entry->unk08 = 0;
+    entry->unk10 = a4;
+    entry->unk14 = logLevel ? logLevel : 1;
+    entry->unk18 = 0;
+    entry->bufferStart = 0;
+    u64 allocSize = bufferSize;  // src: GUESS (medium) scratch byte count
+    entry->unk28 = bufferSize;
+    entry->unk30 = 0;
+    entry->unk38 = 0;
+    entry->unk40 = 0;
+    BSSystemFile_ctor_c0190((void*)((long long)entry + 0x48));  // src: GUESS (low)
+    if ((unsigned)allocSize) {
+        Opaque_140ff9ac0_scratch* scratch = (Opaque_140ff9ac0_scratch*)MemoryManager::Instance().Allocate(allocSize, 0, 0);  // src: GUESS (medium) scratch buffer
+        entry->bufferStart = scratch;
+        entry->unk30 = scratch;
     }
+    strcpy_s(dest, 0x104u, BSUtilities_pPersonalPath);
+    const char* base = str_Empty_19;  // src: GUESS (medium) sub-path, defaults to empty
+    if (basePath)
+        base = basePath;
+    u64 baseLen = 0xFFFFFFFFFFFFFFFFull;  // src: GUESS (medium) strlen(base)
+    u64 destLen = 0xFFFFFFFFFFFFFFFFull;  // src: GUESS (medium) strlen(dest)
+    do
+        ++destLen;
+    while (dest[destLen]);
+    bool destHasSep = false;  // src: GUESS (medium) dest ends in a separator
+    if (destLen) {
+        char destLast = dest[destLen - 1];  // src: GUESS (medium) last char of dest
+        destHasSep = destLast == 0x5C || destLast == 0x2F;
+    }
+    do
+        ++baseLen;
+    while (base[baseLen]);
+    if (baseLen) {
+        bool baseLeadSep = *base == 0x5C || *base == 0x2F;  // src: GUESS (medium) base starts with separator
+        char baseLast = base[baseLen - 1];  // src: GUESS (medium) last char of base
+        bool baseTrailSep = baseLast == 0x5C || baseLast == 0x2F;  // src: GUESS (medium) base ends with separator
+        const char* fmt = "%s%s";  // src: GUESS (medium) format for joining dest and base
+        if (baseLeadSep) {
+            const char* trimmed = base + 1;  // src: GUESS (medium) base without leading separator
+            if (!destHasSep)
+                trimmed = base;
+            base = trimmed;
+        } else if (destHasSep) {
+            const char* fmt2 = "%s%s/";  // src: GUESS (medium) format adding trailing separator
+            if (baseTrailSep)
+                fmt2 = "%s%s";
+            fmt = fmt2;
+        } else {
+            fmt = "%s/%s/";
+            if (!baseTrailSep)
+                fmt = "%s/%s";
+        }
+        memset(tmp, 0, 0x104u);
+        strcpy_s(tmp, 0x104u, dest);
+        crt_sprintf_s_18990(dest, 0x104u, fmt, tmp, base);
+    } else if (!destHasSep) {
+        strcat_s(dest, 0x104u, "/");
+    }
+    long long tmpStr;  // src: GUESS (medium) temporary string handle
+    Opaque_140ff9ac0_joined* joined = (Opaque_140ff9ac0_joined*)BSFixedString_ctor_b0f90(&tmpStr, dest);  // src: GUESS (medium) joined path string
+    BSFixedString_MoveAssign(&*(long long*)&entry->unk08, joined);  // src: GUESS (low)
+    BSFixedString_Release(&tmpStr);
+    BSLog_CycleLog(entry);  // src: GUESS (low)
+    if (entry->bufferStart) {
+        Struct_140ff9ac0_registry* registry = (Struct_140ff9ac0_registry*)LogWriteThread_ctor();  // src: GUESS (medium) global registry object
+        LockHold hold;
+        hold.p = 0;
+        BSAutoLock_BSSpinLock_ctor(&hold.p, registry->lock);
+        Struct_140ff9ac0_list* list = &registry->logs;  // src: GUESS (medium) registry entry array
+        unsigned foundIdx = 0xFFFFFFFFu;  // src: GUESS (medium) index of entry if already present
+        unsigned count = list->count;  // src: GUESS (medium) current entry count
+        unsigned idx = 0;  // src: GUESS (medium) scan index
+        if (count) {
+            while (foundIdx == 0xFFFFFFFFu) {
+                foundIdx = idx;
+                if (list->entries[idx] != entry)
+                    foundIdx = 0xFFFFFFFFu;
+                if (++idx >= count) {
+                    if (foundIdx != 0xFFFFFFFFu)
+                        break;
+                    goto LABEL_47;
+                }
+            }
+        } else {
+        LABEL_47:
+            Functor functor;  // src: GUESS (medium) allocator functor for the registry array
+            functor.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+            functor.arr = list;
+            unsigned newIdx = BSTArrayBase_AddUninitialized(&list->count, &functor, list->capacity, 8u);  // src: GUESS (medium) slot index from insert
+            if (newIdx != 0xFFFFFFFFu)
+                list->entries[newIdx] = entry;
+        }
+    }
+    return (long long)entry;  // src: GUESS (low)
 }

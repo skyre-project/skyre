@@ -3,7 +3,7 @@
 #include "types/GString__DataDesc.h"
 #include "types/GASObject.h"
 #include "types/GASEnvironment.h"
-#include "types/GVClass_141a2c670.h"
+#include "types/GASArrayObject.h"
 #include "types/GMemoryHeap.h"
 #include "types/Struct_140d346e0.h"
 #include "types/GFxASCharacter.h"
@@ -223,7 +223,7 @@ extern "C" void* GFxASCharacter_GetGeomData(char* self, char* a2);  // 140d33ab0
 extern "C" void* GFxCharacter_GetWorldMatrix_358e0(GFxASCharacter* self, void* out);  // 140d358e0
 extern "C" void GArrayDataBase_char_Reserve(long long* self, long long pheapAddr, unsigned long long newCapacity);  // 140d36ca0
 extern "C" long long GFxMovieRoot_GetTopMostEntity(char* self, float* mouse, int controller, bool testsAll, long long ignored);  // 140d48ea0
-extern "C" GVClass_141a2c670* GASArrayObject_ctor_6aaf0(char* self, char* environment);  // 140d6aaf0
+extern "C" GASArrayObject* GASArrayObject_ctor_6aaf0(char* self, char* environment);  // 140d6aaf0
 extern "C" long long GASArrayObject_PushBack_6cd40(char* self, char* value);  // 140d6cd40
 extern "C" void* GASBitmapFilterObject_CreateFromDesc(char* environment, char* sourceRecord);  // 140ddd9e0
 
@@ -520,7 +520,7 @@ extern "C" bool sub_140d346e0(GFxASCharacter* self /* src: GUESS (medium) */, in
         GASEnvironment* d8 = (GASEnvironment*)((char* (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)self)->vf1B)(self);
         void* heap = ((Struct_140d346e0_unkF0_2*)d8->StringContext_pContext)->heap;
         char* mem = (*(char* (**)(void*, unsigned long long, unsigned long long))(*(char**)heap + 0x50))(heap, 0x98, 0);
-        GVClass_141a2c670* arrObj = (GVClass_141a2c670*)(mem ? (char*)GASArrayObject_ctor_6aaf0(mem, (char*)d8) : nullptr);
+        GASArrayObject* arrObj = (GASArrayObject*)(mem ? (char*)GASArrayObject_ctor_6aaf0(mem, (char*)d8) : nullptr);
         Struct_140d346e0* filt = (Struct_140d346e0*)self->pFilters;
         if (filt && filt->unk18) {
             unsigned int count = filt->unk08;

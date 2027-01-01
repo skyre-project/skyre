@@ -113,7 +113,7 @@ struct TESImageSpaceModifier : public TESForm {
     clib::BSString formEditorID;              // 2D0  BSString
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD long long* Construct();                  // sub_1402a6bc0
+    __declspec(noinline) long long* Construct();                  // sub_1402a6bc0
     SKD_METHOD void Destruct();                         // sub_1402a6d30
     SKD_METHOD void* InitializeData_1402a8120();        // sub_1402a8120
     SKD_METHOD void MakeDefaultGetHit();                // sub_1402a8440

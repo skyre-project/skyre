@@ -1,10 +1,10 @@
 // ImageSpaceEffectWorldMap: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ImageSpaceEffectWorldMap.h
 #include "mem_context.h"
+struct ImageSpaceEffectParam;
 #include "polymorphic_object.h"
 #include "types/ImageSpaceEffectParam.h"
 #include "types/ImageSpaceManager.h"
-#include "types/Struct_14153d860.h"
 #include "types/MemoryManager.h"
 #include "types/ImageSpaceEffect.h"
 #include "types/ImageSpaceEffectWorldMap.h"
@@ -111,14 +111,14 @@ __int64 ImageSpaceEffectWorldMap::Destruct() {
     ImageSpaceEffectParam* inner = (ImageSpaceEffectParam*)*(void**)this->effectParams.data;  // src: GUESS (medium) object held in the slot at +0x30
     if (inner) {
         ((PolymorphicObject*)inner)->DeletingDtor(1);
-        Struct_14153d860* slot = (Struct_14153d860*)this->effectParams.data;  // src: GUESS (medium) pointer to the slot's storage
+        ImageSpaceEffectParam** slot = (ImageSpaceEffectParam**)this->effectParams.data;  // src: GUESS (medium) pointer to the slot's storage
         if (this->effectParams.freeIdx) {
-            if (slot->unk00)
+            if (slot[0])
                 --this->effectParams.size;
         } else {
             this->effectParams.freeIdx = 1;
         }
-        slot->unk00 = 0;
+        slot[0] = 0;
     }
     return ImageSpaceEffect_dtor_53a30(this);
 }
@@ -190,15 +190,15 @@ long long ImageSpaceEffectWorldMap::Setup(char* srcObj__p /* src: GUESS (low) */
                 passTarget->pixelConstantGroupSize = bufM;
             }
         }
-        Struct_14153d860* paramSlot = (Struct_14153d860*)this->effectParams.data;  // src: GUESS (medium)
+        ImageSpaceEffectParam** paramSlot = (ImageSpaceEffectParam**)this->effectParams.data;  // src: GUESS (medium)
         if (this->effectParams.freeIdx) {
-            if (!paramSlot->unk00)
+            if (!paramSlot[0])
                 ++this->effectParams.size;
         } else {
             this->effectParams.freeIdx = 1;
             ++this->effectParams.size;
         }
-        paramSlot->unk00 = passTarget;
+        paramSlot[0] = passTarget;
         this->SetEffectInputs(0, 1, 2, 0, 0);
         char* srcPtr = (char*)&srcBase->effect;  // src: GUESS (low)
         if (!srcBase)

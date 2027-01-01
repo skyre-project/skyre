@@ -115,21 +115,17 @@ void* MagicItem::GetCostliestEffectItem(unsigned arg /* src: GUESS (low) */, uns
     f.best = -1;
     f.arg = arg;
     f.flag = flag;
-    try {
-        if (this->effects.size != 0) {
-            Effect** elem = ((Effect**)this->effects.data);  // src: GUESS (medium)
-            Effect** elemEnd = elem + this->effects.size;  // src: GUESS (medium)
-            if (elem != elemEnd) {
-                do {
-                    int visitRet = ((int (*)(void*, void*))(*(const MagicItemTraversalFunctor_vtbl**)&f)->operator__)(&f, *elem);  // src: GUESS (medium); class: RECORDED (receiver seen in the original game)
-                    if (visitRet != 1) break;
-                    elem++;
-                } while (elem != elemEnd);
-                return f.result;
-            }
+    if (this->effects.size != 0) {
+        Effect** elem = ((Effect**)this->effects.data);  // src: GUESS (medium)
+        Effect** elemEnd = elem + this->effects.size;  // src: GUESS (medium)
+        if (elem != elemEnd) {
+            do {
+                int visitRet = ((int (*)(void*, void*))(*(const MagicItemTraversalFunctor_vtbl**)&f)->operator__)(&f, *elem);  // src: GUESS (medium); class: RECORDED (receiver seen in the original game)
+                if (visitRet != 1) break;
+                elem++;
+            } while (elem != elemEnd);
+            return f.result;
         }
-    } catch (...) {
-        throw;
     }
     return 0;
 }

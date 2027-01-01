@@ -1,6 +1,6 @@
 // name: BSTCRC32Map::GetFloat  // src: GUESS (confidence: medium) (CRC32 hashes a 64-bit key, walks bucket chain, returns stored float or 0)
 // Hash-table lookup: CRC32 hashes the 64-bit key, walks the bucket chain and returns the stored float.
-#include "types/Struct_140563540.h"
+#include "types/CombatBlackboard.h"
 
 namespace {
 // Struct_1405642e0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -14,20 +14,20 @@ static_assert(sizeof(Struct_1405642e0_node) == 0x18, "Struct_1405642e0_node layo
 }
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
 
-extern "C" float sub_1405642e0(Struct_140563540* map /* src: GUESS (medium) */, unsigned long long key /* src: GUESS (medium) */) {
+extern "C" float sub_1405642e0(CombatBlackboard* map /* src: GUESS (medium) */, unsigned long long key /* src: GUESS (medium) */) {
     unsigned hash;  // src: GUESS (high) CRC32 of key, via CRC32Calculator::SizeOf64
     BSCRC32_CRC_8Bytes(&hash, key);
-    char* buckets = (char*)map->buckets;  // src: GUESS (medium) bucket array
+    char* buckets = (char*)map->mapEntries;  // src: GUESS (medium) bucket array
     if (!buckets)
         return 0.0f;
-    unsigned long long bucketIndex = hash & (unsigned long long)(unsigned)((int)map->capacity - 1);  // src: GUESS (medium) power-of-two mask
+    unsigned long long bucketIndex = hash & (unsigned long long)(unsigned)((int)map->mapCapacity - 1);  // src: GUESS (medium) power-of-two mask
     Struct_1405642e0_node* node = &((Struct_1405642e0_node*)buckets)[bucketIndex];  // src: GUESS (medium) 0x18-byte entries
     if (node->next == nullptr)
         return 0.0f;
     while (node->key != key) {
         node = (Struct_1405642e0_node*)node->next;  // src: GUESS (medium) next-in-chain link
-        if ((char*)node == (char*)map->sentinel)  // src: GUESS (low) chain end sentinel
+        if ((char*)node == (char*)map->mapSentinel)  // src: GUESS (low) chain end sentinel
             return 0.0f;
     }
-    return *(float*)(node->valueOffset + (unsigned long long)map->valueStorage);  // src: GUESS (low) value offset in a side buffer
+    return *(float*)(node->valueOffset + (unsigned long long)map->stackBuffer);  // src: GUESS (low) value offset in a side buffer
 }

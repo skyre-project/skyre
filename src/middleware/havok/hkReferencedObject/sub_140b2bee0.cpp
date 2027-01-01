@@ -6,7 +6,7 @@
 #include <windows.h>
 #include <stdint.h>
 #include <string.h>
-#include "types/Struct_140ab59a0.h"
+#include "types/hkCachedHashMap.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/hkMemoryRouter.h"
 #include "types/hkaDefaultAnimationControl.h"
@@ -106,7 +106,7 @@ extern "C" void* hkStringBuf_ctor_ad370(char* self, const char* src);  // 140aad
 extern "C" hkStringBuf* hkStringBuf_assign(char* self, const char* p2);
 extern "C" void hkStringBuf_lowerCase(char* self);  // 140aaeb10
 extern "C" char* hkClass_isSuperClass(char* self, char* out, char* startClass);  // 140ab1720
-extern "C" Struct_140ab59a0* hkCachedHashMap_ctor_b5560(void** out, unsigned int a2);  // 140ab5560
+extern "C" hkCachedHashMap* hkCachedHashMap_ctor_b5560(void** out, unsigned int a2);  // 140ab5560
 extern "C" void hkCachedHashMap_dtor_b55b0(char* a);  // 140ab55b0
 extern "C" void* hkCachedHashMap_getWithDefault(void* a, void* b, void* c);  // 140ab5ab0
 extern "C" void hkCachedHashMap_insert_b5b10(Tab140ab5b10* t, const char* key, void* val);

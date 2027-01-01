@@ -5,9 +5,9 @@
 #include <stddef.h>
 #include "types/BSNavmesh.h"
 #include "types/Struct_141250650.h"
-#include "types/Struct_14124b080.h"
-extern "C" bool sub_14124f6c0(Struct_14124b080* a1, unsigned short* idxA, unsigned short* idxB, unsigned short* idxC);
-extern "C" char BSNavmeshObstacleCutter_IsPointInOverlappedArea(Struct_14124b080* a1, void* a2);  // 14124fa90
+#include "types/BSNavmeshObstacleCutter.h"
+extern "C" bool sub_14124f6c0(BSNavmeshObstacleCutter* a1, unsigned short* idxA, unsigned short* idxB, unsigned short* idxC);
+extern "C" char BSNavmeshObstacleCutter_IsPointInOverlappedArea(BSNavmeshObstacleCutter* a1, void* a2);  // 14124fa90
 extern "C" long long sub_1411df380(char* self, void* a2);
 extern "C" void BSNavmeshTriangle_SetEdgeCover(char* a1, unsigned short slot, unsigned short count, unsigned char flagA, unsigned char flagB);  // 1411fe0d0
 extern "C" bool sub_141250650(Struct_141250650* a1);
@@ -49,7 +49,6 @@ struct Edges {  // BSTArray<Edge*>
     unsigned int unk14;
     unsigned int size;
 };
-static_assert(offsetof(Struct_14124b080, edges) - offsetof(Struct_14124b080, cutVertexCount) == offsetof(Edges, data), "retail layout");
 
 struct Triangle {  // BSNavmeshTriangle
     unsigned short vertices[3];
@@ -92,7 +91,7 @@ __forceinline bool FindCorner(const Edge* edge1, const Edge* edge2, Corner& corn
     return true;
 }
 
-__forceinline const clib::NiPoint3* VerticesOf(Struct_14124b080* self) { return *(const clib::NiPoint3* const*)&self->navmesh->vertices.data; }
+__forceinline const clib::NiPoint3* VerticesOf(BSNavmeshObstacleCutter* self) { return *(const clib::NiPoint3* const*)&self->navmesh->vertices.data; }
 
 __forceinline clib::NiPoint3 CenterOf(const clib::NiPoint3* vertices, const Corner& corner) {
     const clib::NiPoint3 &a = vertices[*corner.end1], &b = vertices[*corner.vertex], &c = vertices[*corner.end2];
@@ -109,7 +108,7 @@ __forceinline clib::NiPoint3 NormalOf(const clib::NiPoint3* vertices, const Corn
     return normal;
 }
 
-__forceinline Edge* FindClosingEdge(Struct_14124b080* self, const Edges& edges, unsigned int first, const Corner& corner) {
+__forceinline Edge* FindClosingEdge(BSNavmeshObstacleCutter* self, const Edges& edges, unsigned int first, const Corner& corner) {
     for (unsigned int i = first; i < edges.size; ++i) {
         Edge* const edge = edges.data[i];
         if (!IsOpen(edge))
@@ -126,7 +125,7 @@ __forceinline Edge* FindClosingEdge(Struct_14124b080* self, const Edges& edges, 
 
 }  // namespace open_edge_triangles
 
-extern "C" bool sub_14124e590(Struct_14124b080* self) {
+extern "C" bool sub_14124e590(BSNavmeshObstacleCutter* self) {
     using namespace open_edge_triangles;
     const Edges& edges = *(const Edges*)&self->cutVertexCount;
     bool isAnyAdded = false;

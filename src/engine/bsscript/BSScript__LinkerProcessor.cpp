@@ -215,29 +215,25 @@ extern "C" char DAT_141b29840[];
 // +0x28/+0x48/+0x68 (each {ptr, cap, count} followed by a sub-object at +0x18), and a3 at +0x88.
 BSScript__LinkerProcessor* BSScript__LinkerProcessor::LinkerProcessor(SkyrimScript__Logger* owner /* src: GUESS (medium) */, void* context /* src: GUESS (low) */) {
     SKD_FN(1414de350);
-    try {
-        *(void**)this = vtbl_141b2e028;
-        this->vm = nullptr;
-        this->errorHandler = owner;
-        this->loader = nullptr;
-        this->allowRelinking = false;
-        *(long long*)&this->loadedParents = 0;
-        ((Struct_1414de350_this*)this)->loadedParentsBuffer = 0;
-        ((Struct_1414de350_this*)this)->loadedParentsCapacity = 0;
-        BSTArrayBase_ctor(&this->loadedParentsSize);  // src: GUESS (low)
-        *(long long*)&this->objectsToTypecheck = 0;
-        ((Struct_1414de350_this*)this)->typecheckBuffer = 0;
-        ((Struct_1414de350_this*)this)->typecheckCapacity = 0;
-        BSTArrayBase_ctor(&this->objectsToTypechecksSize);  // src: GUESS (low)
-        *(long long*)&this->processQueue = 0;
-        ((Struct_1414de350_this*)this)->processQueueBuffer = 0;
-        ((Struct_1414de350_this*)this)->processQueueCapacity = 0;
-        BSTArrayBase_ctor(&this->processQueuesSize);  // src: GUESS (low)
-        this->classMap = context;
-        return this;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    *(void**)this = vtbl_141b2e028;
+    this->vm = nullptr;
+    this->errorHandler = owner;
+    this->loader = nullptr;
+    this->allowRelinking = false;
+    *(long long*)&this->loadedParents = 0;
+    ((Struct_1414de350_this*)this)->loadedParentsBuffer = 0;
+    ((Struct_1414de350_this*)this)->loadedParentsCapacity = 0;
+    BSTArrayBase_ctor(&this->loadedParentsSize);  // src: GUESS (low)
+    *(long long*)&this->objectsToTypecheck = 0;
+    ((Struct_1414de350_this*)this)->typecheckBuffer = 0;
+    ((Struct_1414de350_this*)this)->typecheckCapacity = 0;
+    BSTArrayBase_ctor(&this->objectsToTypechecksSize);  // src: GUESS (low)
+    *(long long*)&this->processQueue = 0;
+    ((Struct_1414de350_this*)this)->processQueueBuffer = 0;
+    ((Struct_1414de350_this*)this)->processQueueCapacity = 0;
+    BSTArrayBase_ctor(&this->processQueuesSize);  // src: GUESS (low)
+    this->classMap = context;
+    return this;  // src: GUESS (low)
 }
 
 // sub_1414dece0  name: BSScript::LinkerProcessor::LoadAndLinkClass  // src: LE_MAP (?LoadAndLinkClass@LinkerProcessor@BSScript@@IAEXABVBSFixedStringCI@@_N@Z, matched by call graph: the one unmatched caller of a matched callee)

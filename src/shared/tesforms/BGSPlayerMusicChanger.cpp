@@ -214,29 +214,25 @@ BSEventNotifyControl BGSPlayerMusicChanger::ProcessEvent(unsigned* handle /* src
 // static
 long long* BGSPlayerMusicChanger::GetSingleton() {
     SKD_FN(1405eb1e0);
-    try {
-        // Fast path: this thread's epoch already covers the guard, so the object is ready.
-        if (BGSSaveLoadGlobalData_LoadLocationData_guard <= _Init_thread_epoch)
-            return (long long*)&g_BGSPlayerMusicChanger;
-        crt_Init_thread_header(&BGSSaveLoadGlobalData_LoadLocationData_guard);
-        if (BGSSaveLoadGlobalData_LoadLocationData_guard != -1)
-            return (long long*)&g_BGSPlayerMusicChanger;
-        BSTArrayHeapAllocator_ctor(BGSSaveLoadGlobalData_LoadLocationData_static_BSTArrayHeapAllocator);
-        BSTArrayBase_ctor(BGSSaveLoadGlobalData_LoadLocationData_static_BSTArrayBase);
-        BSTArrayHeapAllocator_ctor(BGSSaveLoadGlobalData_LoadLocationData_static_BSTArrayHeapAllocator_2);
-        BSTArrayBase_ctor(BGSSaveLoadGlobalData_LoadLocationData_static_BSTArrayBase_2);
-        BSTArrayHeapAllocator_ctor(BGSSaveLoadGlobalData_LoadLocationData_static_BSTArrayHeapAllocator_3);
-        BSTArrayBase_ctor(BGSSaveLoadGlobalData_LoadLocationData_static_BSTArrayBase_3);
-        ((Struct_1405eb1e0_DAT_143211a20*)g_BGSPlayerMusicChanger)->unk58 = 0;
-        ((Struct_1405eb1e0_DAT_143211a20*)g_BGSPlayerMusicChanger)->unk60 = 0;
-        ((Struct_1405eb1e0_DAT_143211a20*)g_BGSPlayerMusicChanger)->vtbl = BGSPlayerMusicChanger_vftable;
-        ((Struct_1405eb1e0_DAT_143211a20*)g_BGSPlayerMusicChanger)->bgsPlayerMusicChangerVtbl = BGSPlayerMusicChanger_vftable_BSTEventSink;
-        ((BGSPlayerMusicChanger*)g_BGSPlayerMusicChanger)->player = nullptr;
-        ((Struct_1405eb1e0_DAT_143211a20*)g_BGSPlayerMusicChanger)->lastCellMusic = 0;
-        crt_atexit(sub_141792620);
-        crt_Init_thread_footer(&BGSSaveLoadGlobalData_LoadLocationData_guard);
+    // Fast path: this thread's epoch already covers the guard, so the object is ready.
+    if (BGSSaveLoadGlobalData_LoadLocationData_guard <= _Init_thread_epoch)
         return (long long*)&g_BGSPlayerMusicChanger;
-    } catch (...) {
-        throw;
-    }
+    crt_Init_thread_header(&BGSSaveLoadGlobalData_LoadLocationData_guard);
+    if (BGSSaveLoadGlobalData_LoadLocationData_guard != -1)
+        return (long long*)&g_BGSPlayerMusicChanger;
+    BSTArrayHeapAllocator_ctor(BGSSaveLoadGlobalData_LoadLocationData_static_BSTArrayHeapAllocator);
+    BSTArrayBase_ctor(BGSSaveLoadGlobalData_LoadLocationData_static_BSTArrayBase);
+    BSTArrayHeapAllocator_ctor(BGSSaveLoadGlobalData_LoadLocationData_static_BSTArrayHeapAllocator_2);
+    BSTArrayBase_ctor(BGSSaveLoadGlobalData_LoadLocationData_static_BSTArrayBase_2);
+    BSTArrayHeapAllocator_ctor(BGSSaveLoadGlobalData_LoadLocationData_static_BSTArrayHeapAllocator_3);
+    BSTArrayBase_ctor(BGSSaveLoadGlobalData_LoadLocationData_static_BSTArrayBase_3);
+    ((Struct_1405eb1e0_DAT_143211a20*)g_BGSPlayerMusicChanger)->unk58 = 0;
+    ((Struct_1405eb1e0_DAT_143211a20*)g_BGSPlayerMusicChanger)->unk60 = 0;
+    ((Struct_1405eb1e0_DAT_143211a20*)g_BGSPlayerMusicChanger)->vtbl = BGSPlayerMusicChanger_vftable;
+    ((Struct_1405eb1e0_DAT_143211a20*)g_BGSPlayerMusicChanger)->bgsPlayerMusicChangerVtbl = BGSPlayerMusicChanger_vftable_BSTEventSink;
+    ((BGSPlayerMusicChanger*)g_BGSPlayerMusicChanger)->player = nullptr;
+    ((Struct_1405eb1e0_DAT_143211a20*)g_BGSPlayerMusicChanger)->lastCellMusic = 0;
+    crt_atexit(sub_141792620);
+    crt_Init_thread_footer(&BGSSaveLoadGlobalData_LoadLocationData_guard);
+    return (long long*)&g_BGSPlayerMusicChanger;
 }

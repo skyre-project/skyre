@@ -15,17 +15,13 @@ static_assert(sizeof(Struct_1402f8470_a1) == 0x28, "Struct_1402f8470_a1 layout")
 }
 extern "C" char DAT_1420bce08[];
 
-extern "C" void sub_1402f8470(Struct_1402f8470_a1* array /* src: GUESS (medium) */) {
-    try {
-        array->entryCount = 0;
-        int v = array->capacityAndFlags;
-        if (v >= 0) {
-            unsigned int n = (unsigned int)(v & 0x3fffffff) * 8u;
-            ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(array->entries, n);
-        }
-        array->entries = 0;
-        array->capacityAndFlags = 0x80000000u;
-    } catch (...) {
-        throw;
+extern "C" void sub_1402f8470(Struct_1402f8470_a1* array /* src: GUESS (medium) */) throw(...) {
+    array->entryCount = 0;
+    int v = array->capacityAndFlags;
+    if (v >= 0) {
+        unsigned int n = (unsigned int)(v & 0x3fffffff) * 8u;
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(array->entries, n);
     }
+    array->entries = 0;
+    array->capacityAndFlags = 0x80000000u;
 }

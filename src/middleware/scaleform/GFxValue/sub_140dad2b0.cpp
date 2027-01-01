@@ -6,7 +6,7 @@
 #include "types/Struct_140d67a50.h"
 #include "types/Struct_140dad2b0.h"
 #include "types/GASFnCall.h"
-#include "types/GVClass_141a327d8.h"
+#include "types/GASPointObject.h"
 #include <windows.h>
 #include "global_names.h"  // global names
 
@@ -54,7 +54,7 @@ extern "C" void GASPointObject_SetProperties_af960(char* p, char* q, double* out
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_140dad2b0(GASFnCall* fnCall) {
     char* pointMemory;
-    GVClass_141a327d8* pointObject;
+    GASPointObject* pointObject;
     char* argValue;
     long long otherObject = 0;
     char* thisPtr;
@@ -80,7 +80,7 @@ extern "C" void sub_140dad2b0(GASFnCall* fnCall) {
     char* o = (char*)(void*)q->pHeap;
     pointMemory = (*(char* (**)(char*, int, void*))(*(char**)o + 0x50))(o, 0x68, 0);
     if (pointMemory)
-        pointObject = (GVClass_141a327d8*)GASPointObject_ctor_ae910(pointMemory, (char*)fnCall->Env);
+        pointObject = (GASPointObject*)GASPointObject_ctor_ae910(pointMemory, (char*)fnCall->Env);
     else
         pointObject = 0;
 

@@ -1,8 +1,6 @@
 // BSSystemFile: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSSystemFile.h
 #include "types/BSSystemFile.h"
-#include "types/Struct_140ec01e0.h"
-#include "types/Struct_14060a920.h"
 #include <windows.h>
 #include "skd_ints.h"
 #include <stddef.h>
@@ -15,15 +13,9 @@ struct Opaque_140ebfd70_arg4;
 // Opaque_140ebfd70_arg6: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140ebfd70_arg6;
 extern "C" unsigned BSSystemFile_DoOpen(void* self, void* a2, void* a3, void* a4, void* a6);  // 140ec0410
-namespace {
-}
 extern "C" void BSSystemFile_Invalidate(void*);  // 140ebff00
 extern "C" long long BSTranslateFileError(int code);  // 140ec4de0
-namespace {
-}
 // sub_140ec0760 -- flush the file handle (+8): FlushFileBuffers; 0 on success, 7 on failure.
-namespace {
-}
 extern "C" __declspec(dllimport) int __stdcall FlushFileBuffers(void*);
 extern "C" void WINAPI BSSystemFileIOCompletionRoutine(DWORD, DWORD, LPOVERLAPPED);  // 140ec0ab0
 // 140ec0ab0
@@ -67,24 +59,24 @@ extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* h);
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140ebfd70 -- ctor-like init: this->flags = (bool)<<31; this->q8 = -1; then folds the
 // result of the 5-arg helper at 0x140ec0410 into the low bits (keeps bits 31 and 29).
-unsigned* BSSystemFile::Construct_140ebfd70(Struct_14060a920* filePath /* src: GUESS (low) */, void* arg3__p, void* arg4__p, bool flag /* src: GUESS (medium) */, void* arg6__p) {
+unsigned* BSSystemFile::Construct_140ebfd70(const char* filePath /* src: GUESS (low) */, void* arg3__p, void* arg4__p, bool flag /* src: GUESS (medium) */, void* arg6__p) {
     SKD_FN(140ebfd70);
-    Struct_140ec01e0* self = (Struct_140ec01e0*)this;
+    BSSystemFile* self = (BSSystemFile*)this;
     Opaque_140ebfd70_arg3* accessKind /* src: GUESS (low) */ = (Opaque_140ebfd70_arg3*)arg3__p;
     Opaque_140ebfd70_arg4* openKind /* src: GUESS (low) */ = (Opaque_140ebfd70_arg4*)arg4__p;
     Opaque_140ebfd70_arg6* arg6 /* src: GUESS (low) */ = (Opaque_140ebfd70_arg6*)arg6__p;
-    self->openFlags = (unsigned)flag << 31;
+    self->unk00 = (unsigned)flag << 31;
     *(long long*)&self->fileHandle = -1;  // -1 marks the handle as invalid until it is opened
-    unsigned helperResult = BSSystemFile_DoOpen(self, filePath, accessKind, openKind, arg6);  // src: GUESS (medium)
-    self->openFlags &= 0xA0000000u;  // keep only bits 31 and 29
-    self->openFlags |= helperResult;
+    unsigned helperResult = BSSystemFile_DoOpen(self, (void*)filePath, accessKind, openKind, arg6);  // src: GUESS (medium)
+    self->unk00 &= 0xA0000000u;  // keep only bits 31 and 29
+    self->unk00 |= helperResult;
     return (unsigned*)self;
 }
 
 // sub_140ec01e0  name: BSSystemFile::operator=  // src: LE_MAP (??4BSSystemFile@@QAEABV0@ABV0@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_140ec01e0 -- move-assign a {u32 flags; HANDLE h} record: close our handle if valid, take the source's
 // fields, then reset the source via sub_140ebff00. Returns dst.
-void* BSSystemFile::sub_140ec01e0(Struct_140ec01e0* src /* src: GUESS (medium) source record */) {
+void* BSSystemFile::sub_140ec01e0(BSSystemFile* src /* src: GUESS (medium) source record */) {
     SKD_FN(140ec01e0);
     BSSystemFile* dst /* src: GUESS (medium) destination record */ = this;
     HANDLE h = dst->fileHandle;  // src: GUESS (high) current handle, closed before overwrite
@@ -92,7 +84,7 @@ void* BSSystemFile::sub_140ec01e0(Struct_140ec01e0* src /* src: GUESS (medium) s
         CloseHandle(h);
         dst->fileHandle = INVALID_HANDLE_VALUE;
     }
-    dst->unk00 = src->openFlags;
+    dst->unk00 = src->unk00;
     dst->fileHandle = src->fileHandle;
     BSSystemFile_Invalidate(src);  // source is reset so it no longer owns the moved handle
     return dst;
@@ -151,9 +143,9 @@ unsigned BSSystemFile::DoFlush() {
 // (state >= 0); Win32 error mapped through sub_140ec4de0 on failure.
 int BSSystemFile::DoReadAsync(void* buf, unsigned size, size_t pos, void* req__p) {
     SKD_FN(140ec0790);
-    Struct_140ec01e0* self = (Struct_140ec01e0*)this;
+    BSSystemFile* self = (BSSystemFile*)this;
     Req* req = (Req*)req__p;
-    if ((int)self->openFlags < 0) {
+    if ((int)self->unk00 < 0) {
         req->ov.Offset = (DWORD)pos;
         req->ov.OffsetHigh = (DWORD)(pos >> 32);
         req->ov.hEvent = (HANDLE)req;
@@ -172,10 +164,10 @@ int BSSystemFile::DoReadAsync(void* buf, unsigned size, size_t pos, void* req__p
 // (state >= 0); Win32 error mapped through sub_140ec4de0 on failure.
 int BSSystemFile::DoWriteAsync(void* apvBuffer__p, unsigned auiBytes /* name src: FO4_PDB */, size_t auiPos /* name src: FO4_PDB */, void* arFunctor__p) {
     SKD_FN(140ec0840);
-    Struct_140ec01e0* self /* src: GUESS (high) */ = (Struct_140ec01e0*)this;
+    BSSystemFile* self /* src: GUESS (high) */ = (BSSystemFile*)this;
     const Opaque_140ec0840_buf* apvBuffer /* name src: FO4_PDB */ = (const Opaque_140ec0840_buf*)apvBuffer__p;
     Req* arFunctor /* name src: FO4_PDB */ = (Req*)arFunctor__p;
-    if ((int)self->openFlags < 0) {
+    if ((int)self->unk00 < 0) {
         arFunctor->ov.Offset = (DWORD)auiPos;
         arFunctor->ov.OffsetHigh = (DWORD)(auiPos >> 32);
         arFunctor->ov.hEvent = (HANDLE)arFunctor;
@@ -205,7 +197,7 @@ inline int QueryFileSize(HANDLE file, long long& size) {
 // body: MUDCRAB (unmapped/support/FreeFunction_ec08f0.cpp)
 int BSSystemFile::DoGetInfo(void* out__p) {
     SKD_FN(140ec08f0);
-    Struct_140ec01e0* self = (Struct_140ec01e0*)this;
+    BSSystemFile* self = (BSSystemFile*)this;
     Struct_140ec08f0_out* out = (Struct_140ec08f0_out*)out__p;
     if (GetFileTime((HANDLE)self->fileHandle, (LPFILETIME)&out->createTime, (LPFILETIME)out, (LPFILETIME)&out->lastWriteTime))
         return QueryFileSize((HANDLE)self->fileHandle, out->fileSize);
@@ -216,7 +208,7 @@ int BSSystemFile::DoGetInfo(void* out__p) {
 // sub_140ebfdc0 -- thunk forwarding to 0x140ec0960 inside a C++ EH scope (-2 frame + nop).
 void BSSystemFile::Destruct_140ebfdc0() {
     SKD_FN(140ebfdc0);
-    Struct_140ec01e0* self = (Struct_140ec01e0*)this;
+    BSSystemFile* self = (BSSystemFile*)this;
     try {
         BSSystemFile_Close(self);
     } catch (...) {
@@ -285,7 +277,7 @@ int BSSystemFile::DoSetEndOfFile() {
 // sub_140ec0960 -- close the handle at +8 when valid (!= INVALID_HANDLE_VALUE) and reset it to -1.
 void BSSystemFile::Close() {
     SKD_FN(140ec0960);
-    Struct_140ec01e0* self = (Struct_140ec01e0*)this;
+    BSSystemFile* self = (BSSystemFile*)this;
     Opaque_140ec0960_handle* handle = (Opaque_140ec0960_handle*)(self->fileHandle);  // src: GUESS (medium)
     if (handle != (void*)-1) {
         CloseHandle(handle);

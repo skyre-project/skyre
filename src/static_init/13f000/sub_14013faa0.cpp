@@ -52,36 +52,32 @@ static inline void freeStr(char* obj, unsigned bufOff, unsigned capOff) {
     }
 }
 
-extern "C" void* sub_14013faa0(void* self /* src: GUESS (medium) */, unsigned freeFlag /* src: GUESS (medium) */) {
+extern "C" void* sub_14013faa0(void* self /* src: GUESS (medium) */, unsigned freeFlag /* src: GUESS (medium) */) throw(...) {
     Struct_14013faa0_p* p = (Struct_14013faa0_p*)self;
     p->vtbl = &SearchPage_vftable;
-    try {
-        Sizing_mpSizer_DeleteAllChildren(p->sizer);
+    Sizing_mpSizer_DeleteAllChildren(p->sizer);
 
-        void* child = p->child;
-        if (child != 0) {
-            void** vt = *(void***)child;
-            ((PolymorphicObject*)child)->DeletingDtor(1);
-        }
-
-        p->unkE4 = 0xbf800000;   // -1.0f
-
-        freeStr((char*)p, 0xb8, 0xd0);
-        p->unkC8 = 0;
-        p->unkD0 = 0xf;
-        p->unkB8 = 0;
-
-        freeStr((char*)p, 0x68, 0x80);
-        p->unk78 = 0;
-        p->unk80 = 0xf;
-        p->unk68 = 0;
-
-        UI_element_dtor(self);
-
-        if ((freeFlag & 1) != 0)
-            operator_delete_sized(self, 0xe8);
-    } catch (...) {
-        throw;
+    void* child = p->child;
+    if (child != 0) {
+        void** vt = *(void***)child;
+        ((PolymorphicObject*)child)->DeletingDtor(1);
     }
+
+    p->unkE4 = 0xbf800000;   // -1.0f
+
+    freeStr((char*)p, 0xb8, 0xd0);
+    p->unkC8 = 0;
+    p->unkD0 = 0xf;
+    p->unkB8 = 0;
+
+    freeStr((char*)p, 0x68, 0x80);
+    p->unk78 = 0;
+    p->unk80 = 0xf;
+    p->unk68 = 0;
+
+    UI_element_dtor(self);
+
+    if ((freeFlag & 1) != 0)
+        operator_delete_sized(self, 0xe8);
     return self;
 }

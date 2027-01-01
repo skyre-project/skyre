@@ -24,11 +24,14 @@ struct BSScript__BoundScript__SimpleValue {
     SKD_METHOD void ConstructArray(unsigned int count /* src: GUESS (medium) */); // sub_141497af0
     SKD_METHOD void DestructValue(VariantBufferDescriptor* ctx /* src: GUESS (low) */); // sub_141497c50
     SKD_METHOD void AsInt(int* out /* src: GUESS (medium) */); // sub_141497660
-    SKD_METHOD char AsArray(ScriptVariableRange* dstArray /* src: GUESS (medium) */); // sub_141497700
+    __declspec(noinline) char AsArray(ScriptVariableRange* dstArray /* src: GUESS (medium) */); // sub_141497700
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     uint16_t type;                           // 00  // src: GUESS (confidence: high) (value tag: AsString returns the string only when it is 2)
     unsigned char _pad_2[0x6];
     float data;                              // 08  // src: FO4_PDB (confidence: high) SimpleValue::data (read as float when the type tag is 4 in AsFloat in both games)
+    unsigned char _pad_C[0x4];
+    long long elements;                       // 10  src: GUESS (medium)
 };
+static_assert(offsetof(BSScript__BoundScript__SimpleValue, elements) == 0x10, "BSScript__BoundScript__SimpleValue layout");
 static_assert(offsetof(BSScript__BoundScript__SimpleValue, data) == 0x8, "BSScript__BoundScript__SimpleValue layout");

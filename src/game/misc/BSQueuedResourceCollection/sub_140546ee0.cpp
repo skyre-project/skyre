@@ -6,9 +6,8 @@
 // Sleep on contention) if it came from there, and the state word is finally stamped 0x5 (done) or 0x3.8 (failed).
 #include "polymorphic_object.h"
 #include "types/Struct_140546ee0.h"
-#include "types/Struct_140bc6940.h"
+#include "types/BSResourceEntry.h"
 #include <intrin.h>
-struct BSResourceCacheEntry;
 
 namespace {
 // Struct_140546ee0_job: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -29,7 +28,7 @@ struct Struct_140546ee0_owner {
 static_assert(sizeof(Struct_140546ee0_owner) == 0x170, "Struct_140546ee0_owner layout");
 }
 
-extern "C" unsigned int BSQueuedResourceCollection_FindOrLoadResource(void* self, BSResourceCacheEntry* job, void* wb, void* x, void* out);  // 1405471e0
+extern "C" unsigned int BSQueuedResourceCollection_FindOrLoadResource(void* self, BSResourceEntry* job, void* wb, void* x, void* out);  // 1405471e0
 extern "C" bool BSTSmartPointer_CompareExchange_51e20(void* dst, void* src, void* out);  // 140151e20
 extern "C" void BShkbHkxDB_DBTraits_Create(void* res, void* a, void* wb, void* c, void* d);  // 140bc4800
 extern "C" void BSFixedString_Release(void* p);  // 140eb1100
@@ -71,8 +70,8 @@ struct LRef {
 };
 }
 
-extern "C" unsigned sub_140546ee0(Struct_140546ee0_owner* owner /* src: GUESS (medium) */, Struct_140bc6940* job /* src: GUESS (medium) */) {
-    volatile long* stateWord = (volatile long*)&job->stateAndRefCount;  // src: GUESS (high)
+extern "C" unsigned sub_140546ee0(Struct_140546ee0_owner* owner /* src: GUESS (medium) */, BSResourceEntry* job /* src: GUESS (medium) */) {
+    volatile long* stateWord = (volatile long*)&job->refCount;  // src: GUESS (high)
     long state = *stateWord;  // src: GUESS (medium)
     bool swapped = false;  // src: GUESS (low)
     int phase;  // src: GUESS (high)
@@ -99,22 +98,22 @@ extern "C" unsigned sub_140546ee0(Struct_140546ee0_owner* owner /* src: GUESS (m
         state = seenVal;
         if (claimed) break;
     }
-    Struct_140546ee0* workBlock = job->pendingRequest;  // src: GUESS (high)
+    Struct_140546ee0* workBlock = (Struct_140546ee0*)job->loadRequest;  // src: GUESS (high)
     unsigned spinCount = 0;  // src: GUESS (medium)
-    job->pendingRequest = 0;
+    job->loadRequest = 0;
     long long wbSubtype = workBlock->name;  // src: GUESS (low)
     unsigned isDone = 1;  // src: GUESS (medium)
     long long resObj = 0;  // src: GUESS (medium)
     if (phase == 0x10000000) {
-        isDone = BSQueuedResourceCollection_FindOrLoadResource(owner, (BSResourceCacheEntry*)job, (void*)wbSubtype, (void*)owner->streamLocation, &resObj);
+        isDone = BSQueuedResourceCollection_FindOrLoadResource(owner, (BSResourceEntry*)job, (void*)wbSubtype, (void*)owner->streamLocation, &resObj);
     } else {
-        LRef r((LObj*)job->unk20);
-        BSTSmartPointer_CompareExchange_51e20(&job->unk20, &r.p, &resObj);
+        LRef r((LObj*)job->resourceStream);
+        BSTSmartPointer_CompareExchange_51e20(&job->resourceStream, &r.p, &resObj);
     }
     if (resObj) {
         long long resolved = 0;  // src: GUESS (medium)
         if (!wbSubtype && (*(char (**)(long long, long long*))(*(char**)resObj + 0x50))(resObj, &resolved)) wbSubtype = resolved;
-        BShkbHkxDB_DBTraits_Create(&resObj, (void*)wbSubtype, workBlock, ((Struct_140546ee0_job*)job)->resource, &job->pendingRequest);
+        BShkbHkxDB_DBTraits_Create(&resObj, (void*)wbSubtype, workBlock, ((Struct_140546ee0_job*)job)->resource, &job->loadRequest);
         isDone = 0;
         BSFixedString_Release(&resolved);
     }

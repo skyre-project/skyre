@@ -312,20 +312,16 @@ bhkBackfaceContactListener* FOCollisionListener::Construct() {
     SKD_FN(1403fbb80);
     bhkBackfaceContactListener* self_1403fbb80 = (bhkBackfaceContactListener*)this;
     Struct_1403fbb80_self* self /* src: GUESS (high) */ = (Struct_1403fbb80_self*)self_1403fbb80;
-    try {
-        self->vtbl = bhkBackfaceContactListener_vftable;
-        // Sentinel -8 (invalid address) publishes a null global instead of self.
-        if ((char*)self == (char*)-8)
-            g_pFOCollisionListener = 0;
-        else
-            g_pFOCollisionListener = self;
-        self->vtbl = FOCollisionListener_vftable;
-        BSTArrayHeapAllocator_ctor(&self->damageImpacts);  // src: GUESS (low)
-        BSTArrayBase_ctor(&self->arrayBase);  // src: GUESS (low)
-        return (bhkBackfaceContactListener*)self;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    self->vtbl = bhkBackfaceContactListener_vftable;
+    // Sentinel -8 (invalid address) publishes a null global instead of self.
+    if ((char*)self == (char*)-8)
+        g_pFOCollisionListener = 0;
+    else
+        g_pFOCollisionListener = self;
+    self->vtbl = FOCollisionListener_vftable;
+    BSTArrayHeapAllocator_ctor(&self->damageImpacts);  // src: GUESS (low)
+    BSTArrayBase_ctor(&self->arrayBase);  // src: GUESS (low)
+    return (bhkBackfaceContactListener*)self;  // src: GUESS (low)
 }
 
 // sub_1403fc360  name: FOCollisionListener::ReportProjectileImpact  // src: FO4_PDB (order: between 1403fbb80 and 1403fc7a0; bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 98, here 76)

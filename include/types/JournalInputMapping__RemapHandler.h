@@ -37,7 +37,7 @@ struct JournalInputMapping__RemapHandler : public BSTEventSinkT<InputEvent*> {
     void* unk28;                              // 28
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD long long Destruct_1409a8150(char freeAfterDtor /* src: GUESS (medium) */); // sub_1409a8150
+    __declspec(noinline) long long Destruct_1409a8150(char freeAfterDtor /* src: GUESS (medium) */); // sub_1409a8150
 };
 
 static_assert(sizeof(JournalInputMapping__RemapHandler) == 0x30, "JournalInputMapping__RemapHandler layout");

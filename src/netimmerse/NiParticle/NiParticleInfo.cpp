@@ -6,18 +6,6 @@
 #include "types/NiBinaryStream.h"
 #include "types/NiStream.h"
 #include "global_names.h"  // global names
-namespace {
-// Struct_140fc1330_dst: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140fc1330_dst {
-    float velocityX;                        // 00  src: GUESS (low)
-    float velocityY;                        // 04  src: GUESS (low)
-    float velocityZ;                        // 08  src: GUESS (low)
-    unsigned char age[0x4];           // 0C  src: GUESS (low) (field of NiParticleInfo)
-    unsigned char _pad_10[0x4];
-    unsigned char birthTime[0x8];  // 14  src: GUESS (low) (field of NiParticleInfo)
-};
-static_assert(sizeof(Struct_140fc1330_dst) == 0x1C, "Struct_140fc1330_dst layout");
-}
 extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
@@ -43,8 +31,8 @@ struct Record1C {
 // sub_140fc1330: initializes a 0x1C-byte struct from global float3 at 0x14331c458 and zeros +0xC..+0x1B
 void* NiParticleInfo::Construct_140fc1330() {
     SKD_FN(140fc1330);
-    Struct_140fc1330_dst* self = (Struct_140fc1330_dst*)this;
-    Struct_140fc1330_dst* dst = self;  // src: GUESS (low) (byte view of the output struct)
+    NiParticleInfo* self = (NiParticleInfo*)this;
+    NiParticleInfo* dst = self;  // src: GUESS (low) (byte view of the output struct)
     dst->velocityX = NiPoint3_ZERO;
     dst->velocityY = g_HighProcessData_ctor_float;
     dst->velocityZ = g_HighProcessData_ctor_float_2;

@@ -15,18 +15,14 @@ struct Functor {
 };
 }
 
-extern "C" char* sub_141496210(clib::BSScrapArray<void>* arr /* src: GUESS (medium) */, unsigned int capacity /* src: GUESS (high) */) {
-    try {
-        arr->allocator = 0;
-        arr->data = 0;
-        arr->capacity = 0;
-        BSTArrayBase_ctor(&arr->size);  // src: GUESS (low)
-        Functor allocFunctor;  // src: GUESS (low) allocator functor passed to the scrap array init
-        allocFunctor.vt = (void**)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-        allocFunctor.owner = (char*)arr;
-        BSTArrayBase_InitialReserve(&arr->size, &allocFunctor, capacity, 8);  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+extern "C" char* sub_141496210(clib::BSScrapArray<void>* arr /* src: GUESS (medium) */, unsigned int capacity /* src: GUESS (high) */) throw(...) {
+    arr->allocator = 0;
+    arr->data = 0;
+    arr->capacity = 0;
+    BSTArrayBase_ctor(&arr->size);  // src: GUESS (low)
+    Functor allocFunctor;  // src: GUESS (low) allocator functor passed to the scrap array init
+    allocFunctor.vt = (void**)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
+    allocFunctor.owner = (char*)arr;
+    BSTArrayBase_InitialReserve(&arr->size, &allocFunctor, capacity, 8);  // src: GUESS (low)
     return (char*)arr;  // src: GUESS (low)
 }

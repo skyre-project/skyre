@@ -11,7 +11,7 @@
 #include "types/BGSPackageDataPointerTemplate.h"
 #include "types/BGSPackageDataTargetSelector.h"
 #include "types/BGSNamedPackageData.h"
-#include "types/Struct_1404a5840.h"
+#include "types/PackageTarget.h"
 #include "types/BGSPackageDataLocation.h"
 
 namespace {

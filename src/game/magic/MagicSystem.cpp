@@ -146,17 +146,13 @@ unsigned MagicSystem::RegisterNoCastReason(void* value__p) {
 void MagicSystem::GetMagicItemDescription(char* arBuffer /* name src: FO4_PDB */, MagicItem* apMagicItem /* name src: FO4_PDB */, char* apBeginTagFormat /* name src: FO4_PDB */, char* apEndTagFormat /* name src: FO4_PDB */) {
     SKD_FN(140153980);
     MagicDescFunctor functor /* src: GUESS (high) */;
-    try {
-        functor.pad = 0;
-        functor.vt = GetMagicItemDescriptionFunctor_vftable;
-        functor.a1 = arBuffer;
-        functor.a3 = apBeginTagFormat;
-        functor.a4 = apEndTagFormat;
-        functor.flag = false;
-        apMagicItem->Traverse((MagicItemDataCollector*)&functor);
-    } catch (...) {
-        throw;
-    }
+    functor.pad = 0;
+    functor.vt = GetMagicItemDescriptionFunctor_vftable;
+    functor.a1 = arBuffer;
+    functor.a3 = apBeginTagFormat;
+    functor.a4 = apEndTagFormat;
+    functor.flag = false;
+    apMagicItem->Traverse((MagicItemDataCollector*)&functor);
 }
 
 // sub_140153900  name: MagicSystem::MagicSchoolToSkill  // src: LE_MAP (?MagicSchoolToSkill@MagicSystem@@YA?AW4Index@ActorValue@@W4School@1@@Z, best candidate within its source file (tools: small pool), confidence: low: score 6.6, 2.1 above the next one)

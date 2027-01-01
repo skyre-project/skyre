@@ -22,14 +22,10 @@ extern "C" long long sub_1405f59a0(void* mgr, unsigned int cat, void* name);
 extern "C" char DAT_141b58020[];
 extern "C" void* DAT_1432049c0;
 
-extern "C" void sub_140591b30(Opaque_140591b30_unused* unused /* src: GUESS (low) */, Struct_140591b30_self* self /* src: GUESS (medium) */) {
+extern "C" void sub_140591b30(Opaque_140591b30_unused* unused /* src: GUESS (low) */, Struct_140591b30_self* self /* src: GUESS (medium) */) throw(...) {
     const char* name = str_Empty_19;  // src: GUESS (medium) default name when the object has none
     if (self->name)  // name string stored at +0x18
         name = (const char*)self->name;
-    try {
-        sub_1405f59a0(g_pRequester, 0x14, (void*)name);
-    } catch (...) {
-        throw;
-    }
+    sub_1405f59a0(g_pRequester, 0x14, (void*)name);
     BSPlatform_ContentId_dtor(self);
 }

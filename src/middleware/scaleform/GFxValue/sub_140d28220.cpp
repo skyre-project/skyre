@@ -7,7 +7,7 @@
 #include "types/GASObject.h"
 #include "types/Struct_140d17660.h"
 #include "types/Struct_140d0cc40.h"
-#include "types/GVClass_141a2c670.h"
+#include "types/GASArrayObject.h"
 #include "types/GVClass_141a288b0.h"
 #include <stdint.h>
 #include <stddef.h>
@@ -266,7 +266,7 @@ extern "C" long long GASEnvironment_FindLocal(GASEnvironment* environment, u64* 
 extern "C" void GFxLogBase_LogAction(long long a1, const char* fmt, ...);  // 140d2b810
 extern "C" void GASEnvironment_SetLocal(GASEnvironment* self, void* varname, void* value);  // 140d2e140
 extern "C" int GFxMovieRoot_ParseLevelName(char* textCursor, char** endOut, char isCaseSensitive);  // 140d4c9c0
-extern "C" GVClass_141a2c670* GASArrayObject_ctor_6aaf0(char* self, char* environment);  // 140d6aaf0
+extern "C" GASArrayObject* GASArrayObject_ctor_6aaf0(char* self, char* environment);  // 140d6aaf0
 extern "C" void GASArrayObject_Resize(char* self, int newLength);  // 140d6d6a0
 extern "C" void GASArrayObject_SetElement(char* self, int a2, unsigned char* src);  // 140d6d860
 
@@ -342,7 +342,7 @@ extern "C" char sub_140d28220(GASEnvironment* self, GASEnvironment__GetVarParams
                     if (argumentsFrame) {
                         char* alloc = ((Struct_140d28220_v19*)(*contextRef))->heap;
                         char* stringContext = (*(char*(__fastcall**)(char*, uint64_t, uint64_t))(*(uint64_t*)alloc + 0x50))(alloc, 0x98, 0);
-                        GVClass_141a2c670* object = (GVClass_141a2c670*)(stringContext ? (char*)GASArrayObject_ctor_6aaf0(stringContext, (char*)self) : nullptr);
+                        GASArrayObject* object = (GASArrayObject*)(stringContext ? (char*)GASArrayObject_ctor_6aaf0(stringContext, (char*)self) : nullptr);
                         GASArrayObject_Resize((char*)object, argumentsFrame->argCount);
                         for (int i = 0; i < argumentsFrame->argCount; ++i) {
                             Struct_140d28220_v25* unk38 = (Struct_140d28220_v25*)argumentsFrame->argStack;

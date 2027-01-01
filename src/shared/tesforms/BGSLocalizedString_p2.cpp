@@ -18,13 +18,6 @@ struct Struct_14020d3d0_s1 {
 };
 static_assert(sizeof(Struct_14020d3d0_s1) == 0x10, "Struct_14020d3d0_s1 layout");
 }
-namespace {
-// Struct_14020d3d0_srcSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14020d3d0_srcSlot {
-    void* string;  // 00  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14020d3d0_srcSlot) == 0x8, "Struct_14020d3d0_srcSlot layout");
-}
 extern "C" __declspec(dllimport) int strncmp(const char*, const char*, unsigned long long);
 
 // sub_14020d060  name: BGSLocalizedString::BGSLocalizedString  // src: LE_MAP (matched by reading the code, confidence: high: constructor from a C string, empty text gives the shared empty string; LE map)
@@ -48,7 +41,7 @@ void* BGSLocalizedString::ctor(const char* name /* src: GUESS (medium) */) {
 // sub_14020d3d0 (SkyrimSE.exe 1.7.104.0): compare *p1 (skipping a leading "<ID=" 13-byte prefix) against p2 string-by-string at the same offset; returns whether the strings are equal
 bool BGSLocalizedString::GetEquals(char* target /* src: GUESS (medium) */) {
     SKD_FN(14020d3d0);
-    Struct_14020d3d0_srcSlot* srcSlot /* src: GUESS (medium) */ = (Struct_14020d3d0_srcSlot*)this;
+    BGSLocalizedString* srcSlot /* src: GUESS (medium) */ = (BGSLocalizedString*)this;
     if (target == 0) return false;
     Struct_14020d3d0_s1* localString = (Struct_14020d3d0_s1*)srcSlot->string;  // src: GUESS (medium) first slot entry is the string pointer
     bool hasIdPrefix = false;  // src: GUESS (high) prefix test is the only branch on localString

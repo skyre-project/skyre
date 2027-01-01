@@ -428,28 +428,24 @@ NiSkinInstance* NiSkinInstance::Construct(NiSkinInstance* ctx /* src: GUESS (low
 void* NiSkinInstance::Destruct() {
     SKD_FN(140f0a770);
     BSDismemberSkinInstance* self /* src: GUESS (high) */ = (BSDismemberSkinInstance*)this;
-    try {
-        (*(void**)self) = NiSkinInstance_vftable;
-        crt_NiFree((char*)self->bones);
-        crt_NiFree((char*)self->boneWorldTransforms);
-        crt_NiAlignedFree((char*)self->boneMatrices);
-        crt_NiAlignedFree((char*)self->prevBoneMatrices);
-        DeleteCriticalSection((LPCRITICAL_SECTION)self->lock);
-        // Release the refcounted object at +0x18; destroy it when the count hits zero.
-        NiSkinPartition* skinPartition = self->skinPartition;
-        if (skinPartition && _InterlockedExchangeAdd(&skinPartition->_refCount, -1) == 1)
-            skinPartition->DeleteThis();
-        // Same release for the refcounted object at +0x10.
-        NiSkinData* skinData = self->skinData;
-        if (skinData && _InterlockedExchangeAdd(&skinData->_refCount, -1) == 1)
-            skinData->DeleteThis();
-        // Restore the base NiRefObject vtable.
-        (*(void**)self) = NiRefObject_vftable;
-        _InterlockedDecrement(&NiRefObject_ms_uiObjects);
-        return NiRefObject_vftable;
-    } catch (...) {
-        throw;
-    }
+    (*(void**)self) = NiSkinInstance_vftable;
+    crt_NiFree((char*)self->bones);
+    crt_NiFree((char*)self->boneWorldTransforms);
+    crt_NiAlignedFree((char*)self->boneMatrices);
+    crt_NiAlignedFree((char*)self->prevBoneMatrices);
+    DeleteCriticalSection((LPCRITICAL_SECTION)self->lock);
+    // Release the refcounted object at +0x18; destroy it when the count hits zero.
+    NiSkinPartition* skinPartition = self->skinPartition;
+    if (skinPartition && _InterlockedExchangeAdd(&skinPartition->_refCount, -1) == 1)
+        skinPartition->DeleteThis();
+    // Same release for the refcounted object at +0x10.
+    NiSkinData* skinData = self->skinData;
+    if (skinData && _InterlockedExchangeAdd(&skinData->_refCount, -1) == 1)
+        skinData->DeleteThis();
+    // Restore the base NiRefObject vtable.
+    (*(void**)self) = NiRefObject_vftable;
+    _InterlockedDecrement(&NiRefObject_ms_uiObjects);
+    return NiRefObject_vftable;
 }
 
 // sub_141015800  name: BSSkin::Instance::UpdateBoneMatrices  // src: GUESS (confidence: medium) (per-frame guard on a global counter, rebuilds the bone matrix palette from skinData and per-bone nod)

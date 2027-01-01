@@ -1,6 +1,6 @@
 // name: EPTemperingItemIsEnchanted_Condition  // src: EXE (script command table entry 14208b880 "EPTemperingItemIsEnchanted": its condition function)
 // sub_14033ede0: stores 0 or 1.0 (from DAT_141b5be38) to *a4 depending on sub_1401e1fd0 lookup; always returns 1
-#include "types/Struct_140228200.h"
+#include "types/_nested.h"
 #include "types/TESBoundObject.h"
 #include "types/InventoryEntryData.h"
 #include "types/TESObjectREFR.h"
@@ -23,9 +23,9 @@ extern "C" char sub_14033ede0(TESObjectREFR* self /* src: GUESS (low) */, Opaque
     *(unsigned long long*)outValue = 0;
     InventoryEntryData* settings = (InventoryEntryData*)*(char**)(*(char**)g_pPlayer + 0xBA8);  // src: GUESS (low)
     if (settings) {
-        Struct_140228200* entryList = (Struct_140228200*)settings->extraLists;  // src: GUESS (low)
+        clib::BSSimpleList<ExtraDataList*>* entryList = (clib::BSSimpleList<ExtraDataList*>*)settings->extraLists;  // src: GUESS (low)
         if (entryList)
-            firstForm = (TESForm*)entryList->extraList;
+            firstForm = (TESForm*)entryList->item;
         if (TESEnchantableForm_GetFormEnchanting(settings->object, firstForm)) {
             *outValue = *(double*)kDouble_1;
             return 1;

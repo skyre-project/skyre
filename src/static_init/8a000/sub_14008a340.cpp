@@ -1,29 +1,17 @@
 // name: AutoRegisterPathBuilderFactory_PathingRequestFlyOrbit  // src: GUESS (confidence: medium) (static-init thunk; registers vftable-backed factory under a type key, then atexit dtor)
-// sub_14008a340 (SkyrimSE.exe 1.7.104.0, 94 bytes): compiler-generated static-initializer thunk,
-// AutoRegisterPathBuilderFactory<PathingRequestFlyOrbit, ...>: asks sub_1404f7530 for the factory's
-// type key, installs the factory vftable (0x1418e0970) in the static creator slot
-// 0x1431eea50, then registers (key, &creator) in the path-builder manager's
-// table (sub_1404f34a0 on manager singleton table = sub_1404fa1b0()+8) and
-// atexit()s the destructor stub at 0x14178df50.
-// Template family: thunks differ only in the key getter, creator slot, vftable and dtor.
-extern "C" {
-int   PathingRequestFlyOrbit_GetClassType();
-char* BSTSingletonImplicit_QInstance_fa1b0();                                           // path-builder manager singleton
-void  BSTScatterTable_Insert_f34a0(void* table, int* key, void** creator, char* out);   // table register
-extern void* DAT_1431eea50;                                      // static creator object (vftable slot)
-extern const char vtbl_1418e0970[];                                   // factory vftable
-void  dtor_14178df50();
-int   atexit(void (*)());
-}
+#include "creator_managers.h"
 
-extern "C" void sub_14008a340()
-{
+extern "C" auto_register::Creator DAT_1431eea50;
+extern "C" char vtbl_1418e0970[];
+extern "C" int PathingRequestFlyOrbit_GetClassType();
+extern "C" void* BSTSingletonImplicit_QInstance_fa1b0();
+extern "C" void dtor_14178df50();
+
+extern "C" void sub_14008a340() {
     {
-        char out;
         int key = PathingRequestFlyOrbit_GetClassType();
-        DAT_1431eea50 = (void*)vtbl_1418e0970;
-        void* creator = &DAT_1431eea50;
-        try { BSTScatterTable_Insert_f34a0(BSTSingletonImplicit_QInstance_fa1b0() + 8, &key, &creator, &out); } catch (...) { throw; }
+        DAT_1431eea50.vftable = vtbl_1418e0970;
+        DAT_1431eea50.RegisterIn<creator_managers::DerivedPathingTypes, BSTSingletonImplicit_QInstance_fa1b0>(key);
     }
-    atexit(dtor_14178df50);
+    crt_atexit(dtor_14178df50);
 }

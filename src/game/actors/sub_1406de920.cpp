@@ -7,10 +7,10 @@
 // for the item it replaced too: the weapon draw was ignored for seconds after an equip).
 #include "types/BGSEquipSlot.h"
 #include "types/BGSEquipType.h"
-#include "types/Struct_1406de5c0.h"
+#include "types/ActorEquipManager.h"
 #include "types/TESObjectREFR.h"
 #include "types/Actor.h"
-#include "types/Struct_1406eb1a0.h"
+#include "types/AIProcess.h"
 #include "types/TESBoundObject.h"
 #include "types/PlayerCharacter.h"
 #include "types/_enums.h"
@@ -52,8 +52,8 @@ extern "C" char sub_1406de4c0(void* a, Actor* b, TESForm* c, void* d);
 extern "C" char BGSEquipSlot_IsHandedSlot(void* a);  // 14038fa70
 extern "C" void* AIProcess_GetEquippedLeftHand(void* a);  // 1406eb4a0
 extern "C" void* AIProcess_GetEquippedRightHand(void* a);  // 1406eb4b0
-extern "C" void ActorEquipManager_UnequipSlot(Struct_1406de5c0* a, Actor* b, void* c, char d);  // 1406dce50
-extern "C" void AIProcess_SetEquippedItem(Struct_1406eb1a0* a, TESForm* b, void* c);
+extern "C" void ActorEquipManager_UnequipSlot(ActorEquipManager* a, Actor* b, void* c, char d);  // 1406dce50
+extern "C" void AIProcess_SetEquippedItem(AIProcess* a, TESForm* b, void* c);
 extern "C" char BGSEquipSlot_CheckForSlotConflict(void* a, void* b);  // 14038f910
 extern "C" long long PlayerCharacter_GetLastOneHandItem(void* a, int b);  // 140778d60: index: retail reads the full rdx (a bool wrote only dl)
 extern "C" void PlayerCharacter_SetLastOneHandItem(void* a, int b, TESBoundObject* c);  // 140778cd0
@@ -62,10 +62,10 @@ extern "C" void Actor_ClearProcessFlag8(void* a);  // 1406c9110
 extern "C" void Actor_QueueEquipObject(Actor*, char*, void*);  // 14069dce0
 extern "C" void Actor_SetSelectedSpell(Actor* a, unsigned long long b, void* c);  // 1406d6d40
 extern "C" void SendUIMessage_SendInventoryUpdateMessage(TESObjectREFR* a, void* b);  // 14098dea0
-extern "C" void ActorEquipManager_RestoreLastOneHandItem(Struct_1406de5c0* a, void* b, void* c, void* d);  // 1406dd7b0
+extern "C" void ActorEquipManager_RestoreLastOneHandItem(ActorEquipManager* a, void* b, void* c, void* d);  // 1406dd7b0
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_1406de920(Struct_1406de5c0* ctx /* src: GUESS (low) */, Actor* actor /* src: GUESS (medium) */,
+extern "C" void sub_1406de920(ActorEquipManager* ctx /* src: GUESS (low) */, Actor* actor /* src: GUESS (medium) */,
                               TESForm* item /* src: GUESS (medium) */, Struct_1406de920_equipState* equipState /* src: GUESS (low) */) {
     if ((long long*)actor == (long long*)TESObjectREFR_pPlayerRefr && actor->actorState1.lifeState >= 0x10000000u &&
         ((unsigned char)(item->formType - 0x16) < 2 || (unsigned char)(item->formType - 0x29) < 2)) {
@@ -87,7 +87,7 @@ extern "C" void sub_1406de920(Struct_1406de5c0* ctx /* src: GUESS (low) */, Acto
                 slotToEquip = equipSlot;
             }
         }
-        Struct_1406eb1a0* lVar5b = (Struct_1406eb1a0*)actor->currentProcess;
+        AIProcess* lVar5b = (AIProcess*)actor->currentProcess;
         isHanded = BGSEquipSlot_IsHandedSlot(slotToEquip);
         if (lVar5b != 0) {
             TESBoundObject* leftItem = (TESBoundObject*)AIProcess_GetEquippedLeftHand(lVar5b);

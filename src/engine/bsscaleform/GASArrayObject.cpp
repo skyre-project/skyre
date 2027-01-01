@@ -5,7 +5,7 @@
 #include "types/GASEnvironment.h"
 #include "types/GASValue.h"
 #include "types/GASFnCall.h"
-#include "types/Struct_140d12200.h"
+#include "types/GASGlobalContext.h"
 #include "types/GASEnvironment.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
@@ -197,8 +197,8 @@ void GASArrayObject::GAS_ArrayJoin() {
     Opaque_140d67b60_data* data = (Opaque_140d67b60_data*)(buf[0] ? (char*)buf[0] : str_Empty_19);
     unsigned long long len = buf[1];
     GASEnvironment* env2 = fnCall->Env;
-    Struct_140d12200* strMgr2 = (Struct_140d12200*)(*(int64_t*)&env2->StringContext_pContext);
-    Obj* resStr = (Obj*)GASStringManager_CreateStringNode_0a130(strMgr2->stringManager, data, len);
+    GASGlobalContext* strMgr2 = (GASGlobalContext*)(*(int64_t*)&env2->StringContext_pContext);
+    Obj* resStr = (Obj*)GASStringManager_CreateStringNode_0a130(strMgr2->StringManager, data, len);
 
     resStr->refCount++;
 
@@ -253,8 +253,8 @@ void GASArrayObject::GAS_ArrayToString() {
 
         char* cstr = buf.pData ? buf.pData : const_cast<char*>("");
         GASEnvironment* env2 = fnCall->Env;
-        Struct_140d12200* strCtx2 = (Struct_140d12200*)(*(int64_t*)&env2->StringContext_pContext);
-        Struct_140cf4d20* newStr = (Struct_140cf4d20*)GASStringManager_CreateStringNode_0a130(strCtx2->stringManager, cstr, buf.size);
+        GASGlobalContext* strCtx2 = (GASGlobalContext*)(*(int64_t*)&env2->StringContext_pContext);
+        Struct_140cf4d20* newStr = (Struct_140cf4d20*)GASStringManager_CreateStringNode_0a130(strCtx2->StringManager, cstr, buf.size);
         ++newStr->refCount;
 
         GASValue* retVal = fnCall->Result;

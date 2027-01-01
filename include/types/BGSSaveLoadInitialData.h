@@ -18,6 +18,6 @@ struct BGSSaveLoadInitialData {
     static SKD_METHOD long long LoadInitialDataStruct_1406208f0(void** source /* src: GUESS (low) */, int index /* src: GUESS (medium) */, void* out__p); // sub_1406208f0
     static SKD_METHOD unsigned int LoadInitialDataStruct_140620960(const void* src /* src: GUESS (medium) */, int type /* src: GUESS (high) */, void* out__p); // sub_140620960
     static SKD_METHOD unsigned SaveInitialData(BGSSaveGameBuffer* buf, TESForm* form /* src: LE_MAP */, unsigned flags /* src: LE_MAP */); // sub_140620bf0
-    static SKD_METHOD TESObjectREFR* CreateReference(unsigned formId /* src: GUESS (medium) */, void* placement__p, TESObjectREFR* existingRef /* src: GUESS (medium) */); // sub_1406218e0
+    static __declspec(noinline) TESObjectREFR* CreateReference(unsigned formId /* src: GUESS (medium) */, void* placement__p, TESObjectREFR* existingRef /* src: GUESS (medium) */); // sub_1406218e0
     static SKD_METHOD long long LoadInitialDataStruct_140620870(BGSLoadGameBuffer* stream /* src: GUESS (medium) */, int index /* src: GUESS (low) */, void* out__p); // sub_140620870
 };

@@ -1,7 +1,6 @@
 // BSPathBuilder: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSPathBuilder.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BSPathBuilder.cpp.
-#include "types/Struct_141207fd0.h"
 #include "types/_nested.h"
 #include "types/Struct_141204a20.h"
 #include "types/PathingRequest.h"
@@ -517,7 +516,7 @@ unsigned int BSPathBuilder::BuildPathFromNavMeshSearchGoal(unsigned int goalInde
     char* items = dataBase;  // src: GUESS (low)
     if (storageFlag >= 0)
         items = *(char**)dataBase;
-    Struct_141207fd0* goal = (Struct_141207fd0*)&((Struct_1408e0290_a1_el*)items)[goalIndex];  // src: GUESS (medium)
+    BSPathingLocation* goal = (BSPathingLocation*)&((Struct_1408e0290_a1_el*)items)[goalIndex];  // src: GUESS (medium)
 
     if (goalIndex != (unsigned int)((int)navData->virtualNodeCount - 1)) {
         if (storageFlag >= 0)
@@ -544,7 +543,7 @@ unsigned int BSPathBuilder::BuildPathFromNavMeshSearchGoal(unsigned int goalInde
         }
     }
 
-    if (((unsigned char)goal->locationFlags & 2) == 0 && this->solution->isIncomplete == 0) {
+    if (((unsigned char)(*(char*)&goal->clientData) & 2) == 0 && this->solution->isIncomplete == 0) {
         NullPathBuilderTracker* msg = (NullPathBuilderTracker*)this->GetNullPathTracker();  // src: GUESS (confidence: low) (read off the code: msg -> NullPathBuilderTracker)
         IPathBuilderTracker_Error(msg, "Could not find a valid goal triangle for the search");
         return 2;
@@ -564,9 +563,9 @@ unsigned int BSPathBuilder::BuildPathFromNavMeshSearchGoal(unsigned int goalInde
             unsigned int count = resultList->size;  // src: GUESS (medium)
             if (count != 0) {
                 NavItem* navItems = (NavItem*)resultList->data;  // src: GUESS (medium)
-                float bx = goal->unk00;  // src: GUESS (low)
-                float by = goal->unk04;  // src: GUESS (low)
-                float bz = goal->unk08;  // src: GUESS (low)
+                float bx = goal->location.x;  // src: GUESS (low)
+                float by = goal->location.y;  // src: GUESS (low)
+                float bz = goal->location.z;  // src: GUESS (low)
                 float r = this->request->goal.goalRadius;  // src: GUESS (low)
                 do {
                     NavItem* cur = &navItems[idx];  // src: GUESS (medium)

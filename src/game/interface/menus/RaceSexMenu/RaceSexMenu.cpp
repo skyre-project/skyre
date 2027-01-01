@@ -44,7 +44,7 @@
 #include "types/GFxValue.h"
 #include "types/AIProcess.h"
 #include "types/ImageSpaceManager.h"
-#include "types/Struct_14101e4e0.h"
+#include "types/TemporalAAPass.h"
 #include "types/NiNode.h"
 #include "types/TESRace.h"
 #include "types/ConfirmDestructiveChangesCallback.h"
@@ -2196,7 +2196,7 @@ void RaceSexMenu::ChangeWeight(FxDelegateArgs* self /* src: GUESS (medium) */) {
             *(float*)(p8_2 + offset + 0x130) = newVal;
 
             ImageSpaceManager* imageSpace = ImageSpaceManager_pInstance;
-            Struct_14101e4e0* taaShader = (Struct_14101e4e0*)imageSpace->BSImagespaceShaderISTemporalAA;  // src: GUESS (confidence: medium)
+            TemporalAAPass* taaShader = (TemporalAAPass*)imageSpace->BSImagespaceShaderISTemporalAA;  // src: GUESS (confidence: medium)
             if (taaShader && taaShader->isEnabled != 0) {
                 taaShader->clearFlags = 8;
             }

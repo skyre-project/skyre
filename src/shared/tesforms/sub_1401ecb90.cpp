@@ -16,17 +16,13 @@ struct AllocFunctor {
 }
 
 // Inserts *value at slot `index` of the array stored at self; the grow helper decides success.
-extern "C" bool sub_1401ecb90(clib::BSTArray<void>* self /* src: GUESS (medium) */, unsigned index /* src: GUESS (medium) */, u64* value /* src: GUESS (medium) */) {
-    try {
-        AllocFunctor functor;  // src: GUESS (medium)
-        functor.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        functor.owner = self;
-        bool result = BSTArrayBase_InsertUninitialized(&self->size, &functor, self->data,
-                                                       self->capacity, index, 8);
-        if (result)
-            ((unsigned long long*)self->data)[index] = *value;
-        return result;
-    } catch (...) {
-        throw;
-    }
+extern "C" bool sub_1401ecb90(clib::BSTArray<void>* self /* src: GUESS (medium) */, unsigned index /* src: GUESS (medium) */, u64* value /* src: GUESS (medium) */) throw(...) {
+    AllocFunctor functor;  // src: GUESS (medium)
+    functor.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+    functor.owner = self;
+    bool result = BSTArrayBase_InsertUninitialized(&self->size, &functor, self->data,
+                                                   self->capacity, index, 8);
+    if (result)
+        ((unsigned long long*)self->data)[index] = *value;
+    return result;
 }

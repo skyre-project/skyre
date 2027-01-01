@@ -11,12 +11,12 @@
 #include "types/Struct_14149ca70.h"
 #include <windows.h>
 #include <stdint.h>
-#include "types/Struct_1414aafe0.h"
+#include "types/BSScript__Internal__WritableStringTable.h"
 #include "types/BSScript__IVirtualMachine.h"
 #include "types/BSScript__IVMSaveLoadInterface.h"
 #include <stddef.h>
 #include "types/Struct_1414ab550.h"
-#include "types/Struct_140ec2310.h"
+#include "types/BSStorageDefs__StreamBuffer.h"
 #include "types/BSScript__Internal__VirtualMachine.h"
 #include "types/BSMemStorage.h"
 #include "types/BSScript__ISavePatcherInterface.h"
@@ -545,7 +545,7 @@ bool BSScript__StackFrame::InitFrame(Struct_14149ca70* apFunc /* name src: FO4_P
 void BSScript__StackFrame::PreSave(BSScript__IVMSaveLoadInterface* akSaveLoadInterface /* name src: FO4_PDB */, BSScript__IVirtualMachine* akVM /* name src: FO4_PDB */) {
     SKD_FN(14149cc60);
     BSScript__StackFrame* node /* src: GUESS (low) */ = this;
-    Struct_1414aafe0* list = (Struct_1414aafe0*)(((void*** (*)(void*))(*(BSScript__IVMSaveLoadInterface_vtbl**)akSaveLoadInterface)->GetWritableStringTable2)(akSaveLoadInterface));  // src: GUESS (medium)
+    BSScript__Internal__WritableStringTable* list = (BSScript__Internal__WritableStringTable*)(((void*** (*)(void*))(*(BSScript__IVMSaveLoadInterface_vtbl**)akSaveLoadInterface)->GetWritableStringTable2)(akSaveLoadInterface));  // src: GUESS (medium)
     BSScript_Internal_WritableStringTable_AddToStringTableCI((void**)list, (void* const*)((uintptr_t)node->owningObjectType + 8));
 
     void* reader = node->owningFunction;  // src: GUESS (medium)
@@ -670,7 +670,7 @@ bool BSScript__StackFrame::SaveFrame(BSMemStorage* stream /* src: GUESS (medium)
     if (stream->useStreamBuffer && stream->streamBuffer) {
         err1 = BSStorage_PrepareStreamBuffer((Stream*)stream, 4u);
         if (!err1) {
-            Struct_140ec2310* bufPtr = stream->streamBuffer;  // src: GUESS (low)
+            BSStorageDefs__StreamBuffer* bufPtr = stream->streamBuffer;  // src: GUESS (low)
             *(unsigned int*)bufPtr->head = frameCount;
             *(uintptr_t*)&bufPtr->head += 4;
         }
@@ -693,7 +693,7 @@ bool BSScript__StackFrame::SaveFrame(BSMemStorage* stream /* src: GUESS (medium)
         if (stream->useStreamBuffer && stream->streamBuffer) {
             err2 = BSStorage_PrepareStreamBuffer((Stream*)stream, 1u);
             if (!err2) {
-                Struct_140ec2310* bufPtr2 = stream->streamBuffer;  // src: GUESS (low)
+                BSStorageDefs__StreamBuffer* bufPtr2 = stream->streamBuffer;  // src: GUESS (low)
                 *(*(char**)&bufPtr2->head)++ = flagByte;
             }
         } else {
@@ -705,7 +705,7 @@ bool BSScript__StackFrame::SaveFrame(BSMemStorage* stream /* src: GUESS (medium)
             char tagByte = (*(char(__fastcall**)(void*))(*(uintptr_t*)obj10_b + 0x58))(obj10_b);  // src: GUESS (low)
             if (stream->useStreamBuffer && stream->streamBuffer) {
                 if (!BSStorage_PrepareStreamBuffer((Stream*)stream, 1u)) {
-                    Struct_140ec2310* bufPtr3 = stream->streamBuffer;  // src: GUESS (low)
+                    BSStorageDefs__StreamBuffer* bufPtr3 = stream->streamBuffer;  // src: GUESS (low)
                     *(*(char**)&bufPtr3->head)++ = tagByte;
                     wroteOk = true;
                 }
@@ -762,7 +762,7 @@ bool BSScript__StackFrame::SaveFrame(BSMemStorage* stream /* src: GUESS (medium)
             if (stream->useStreamBuffer && stream->streamBuffer) {
                 err3 = BSStorage_PrepareStreamBuffer((Stream*)stream, 1u);
                 if (!err3) {
-                    Struct_140ec2310* bufPtr4 = stream->streamBuffer;  // src: GUESS (low)
+                    BSStorageDefs__StreamBuffer* bufPtr4 = stream->streamBuffer;  // src: GUESS (low)
                     *(*(char**)&bufPtr4->head)++ = tempTag;
                 }
             } else {

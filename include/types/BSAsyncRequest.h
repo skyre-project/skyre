@@ -17,7 +17,9 @@ struct BSAsyncRequest {
     virtual ~BSAsyncRequest();                   // slot 000 (no vtable struct)
 
     uint8_t operationProxy[16];               // 08  std::uint8_t [0x10]  // src: GUESS (confidence: high) (cancelled with AsyncOperationProxy Cancel before destruction)
-    unsigned char _pad_18[0x30];
+    unsigned char _pad_18[0x20];
+    void* unk38;                              // 38  src: GUESS (medium)
+    unsigned char _pad_40[0x8];
     void* unk48;                              // 48  // src: SHAPE (gap member: 27 accesses in 1 functions, width from our code; no class evidence)
     unsigned char _pad_50[0x30];
     void* callbackImpl;                       // 80  // src: GUESS (confidence: high) (std function implementation, deleted through its DeleteThis slot)

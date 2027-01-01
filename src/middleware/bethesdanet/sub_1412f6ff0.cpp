@@ -40,32 +40,28 @@ struct Blk {
 };
 }
 
-extern "C" long long sub_1412f6ff0(long long self /* src: GUESS (medium) */, long long a2, long long ticks /* src: GUESS (medium) */, long long callback /* src: GUESS (medium) */) {
+extern "C" long long sub_1412f6ff0(long long self /* src: GUESS (medium) */, long long a2, long long ticks /* src: GUESS (medium) */, long long callback /* src: GUESS (medium) */) throw(...) {
     SP sp;
     Out out;
     Blk blk;
-    try {
-        sp.p = (void*)self;
-        blk.v14 = 0;
-        blk.v16[0] = 0;
-        blk.v16[1] = 0;
-        blk.v17 = 0;
-        blk.v15 = 0;
-        out.b = 2;
-        bnet_SharedOperation_GetUser((void*)a2, &sp);
-        bnet_StartSessionRequest_f5e40((void*)self, 1, sp.p, &out, (void*)ticks, (void*)callback);
-        volatile Struct_1412f6ff0_v7* controlBlock = (Struct_1412f6ff0_v7*)sp.c;
-        if (controlBlock) {
-            if (_InterlockedExchangeAdd((volatile long*)&controlBlock->refCount, -1) == 1) {
-                (*(void (**)(void*))(*(char**)controlBlock + 0))((void*)controlBlock);
-                if (_InterlockedExchangeAdd((volatile long*)&controlBlock->weakCount, -1) == 1)
-                    (*(void (**)(void*))(*(char**)controlBlock + 8))((void*)controlBlock);
-            }
+    sp.p = (void*)self;
+    blk.v14 = 0;
+    blk.v16[0] = 0;
+    blk.v16[1] = 0;
+    blk.v17 = 0;
+    blk.v15 = 0;
+    out.b = 2;
+    bnet_SharedOperation_GetUser((void*)a2, &sp);
+    bnet_StartSessionRequest_f5e40((void*)self, 1, sp.p, &out, (void*)ticks, (void*)callback);
+    volatile Struct_1412f6ff0_v7* controlBlock = (Struct_1412f6ff0_v7*)sp.c;
+    if (controlBlock) {
+        if (_InterlockedExchangeAdd((volatile long*)&controlBlock->refCount, -1) == 1) {
+            (*(void (**)(void*))(*(char**)controlBlock + 0))((void*)controlBlock);
+            if (_InterlockedExchangeAdd((volatile long*)&controlBlock->weakCount, -1) == 1)
+                (*(void (**)(void*))(*(char**)controlBlock + 8))((void*)controlBlock);
         }
-        if (blk.v14 && g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
-            ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)((void*)blk.v14);
-    } catch (...) {
-        throw;
     }
+    if (blk.v14 && g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
+        ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)((void*)blk.v14);
     return self;
 }

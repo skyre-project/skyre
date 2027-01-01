@@ -71,22 +71,18 @@ CombatSearchLockData* CombatSearchLockData::DeletingDtor(unsigned int releaseFla
 // sub_1408cfb90  name: CombatSearchLockData::GetType  // src: LE_MAP (?GetType@CombatSearchLockData@@UBEIXZ, matched by vtable slot 0x1 of CombatSearchLockData)
 int CombatSearchLockData::GetType_1408cfb90() {
     SKD_FN(1408cfb90);
-    try {
-        // Per-thread block found via the TLS array, indexed by the module's TLS slot.
-        ModuleTlsBlock* threadBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-        int curValue = threadBlock->initThreadEpoch;  // src: GUESS (medium)
-        if (CombatSearchLockData_GetType_cfb90_guard <= curValue)
-            return CombatSearchLockData_GetType_cfb90_static_int;
-        // Slow path: guard is taken before computing the cached value.
-        crt_Init_thread_header(&CombatSearchLockData_GetType_cfb90_guard);
-        if (CombatSearchLockData_GetType_cfb90_guard != -1)
-            return CombatSearchLockData_GetType_cfb90_static_int;
-        int computed = 0;  // src: GUESS (medium)
-        BSCRC32_GenerateCRC_e2240(&computed, str_CombatSearchLockData, 0);
-        CombatSearchLockData_GetType_cfb90_static_int = computed;
-        crt_Init_thread_footer(&CombatSearchLockData_GetType_cfb90_guard);
+    // Per-thread block found via the TLS array, indexed by the module's TLS slot.
+    ModuleTlsBlock* threadBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
+    int curValue = threadBlock->initThreadEpoch;  // src: GUESS (medium)
+    if (CombatSearchLockData_GetType_cfb90_guard <= curValue)
         return CombatSearchLockData_GetType_cfb90_static_int;
-    } catch (...) {
-        throw;
-    }
+    // Slow path: guard is taken before computing the cached value.
+    crt_Init_thread_header(&CombatSearchLockData_GetType_cfb90_guard);
+    if (CombatSearchLockData_GetType_cfb90_guard != -1)
+        return CombatSearchLockData_GetType_cfb90_static_int;
+    int computed = 0;  // src: GUESS (medium)
+    BSCRC32_GenerateCRC_e2240(&computed, str_CombatSearchLockData, 0);
+    CombatSearchLockData_GetType_cfb90_static_int = computed;
+    crt_Init_thread_footer(&CombatSearchLockData_GetType_cfb90_guard);
+    return CombatSearchLockData_GetType_cfb90_static_int;
 }

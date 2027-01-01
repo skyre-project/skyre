@@ -76,46 +76,26 @@ Projectile__Manager* Projectile__Manager::Manager() {
     char* nameStr = 0;  // src: GUESS (medium) BSFixedString built for the task group
     Struct_1407f7600_sub8* sub8 = (Struct_1407f7600_sub8*)&self->unlimited;  // src: GUESS (low) embedded subobject at +0x08
     Projectile_Manager_pInstance = self;
-    try {
-        ((char* (*)(void* a))BSTArrayHeapAllocator_ctor)(sub8);
-    } catch (...) { throw; }
-    try {
-        ((char* (*)(void* a))BSTArrayBase_ctor)(&sub8->arraySize);
-    } catch (...) { throw; }
+    ((char* (*)(void* a))BSTArrayHeapAllocator_ctor)(sub8);
+    ((char* (*)(void* a))BSTArrayBase_ctor)(&sub8->arraySize);
     char* sub20 = (char*)&self->limited;  // src: GUESS (low) embedded subobject at +0x20
-    try {
-        ((char* (*)(void* a))BSTArrayHeapAllocator_ctor)(sub20);
-    } catch (...) { throw; }
-    try {
-        ((char* (*)(void* a))BSTArrayBase_ctor)(&self->limited.size);
-    } catch (...) { throw; }
-    try {
-        ((char* (*)(void* a))BSTArrayHeapAllocator_ctor)(((unsigned char*)&((Projectile__Manager*)self)->pending));
-    } catch (...) { throw; }
-    try {
-        ((char* (*)(void* a))BSTArrayBase_ctor)(((unsigned char*)&((Projectile__Manager*)self)->pending.size));
-    } catch (...) { throw; }
+    ((char* (*)(void* a))BSTArrayHeapAllocator_ctor)(sub20);
+    ((char* (*)(void* a))BSTArrayBase_ctor)(&self->limited.size);
+    ((char* (*)(void* a))BSTArrayHeapAllocator_ctor)(((unsigned char*)&((Projectile__Manager*)self)->pending));
+    ((char* (*)(void* a))BSTArrayBase_ctor)(((unsigned char*)&((Projectile__Manager*)self)->pending.size));
     self->projectileLock = 0;
-    try {
-        ((char* (*)(void* a))BSTArrayHeapAllocator_ctor)(((unsigned char*)&((Projectile__Manager*)self)->wobble));
-    } catch (...) { throw; }
-    try {
-        ((char* (*)(void* a))BSTArrayBase_ctor)(((unsigned char*)&((Projectile__Manager*)self)->wobble.size));
-    } catch (...) { throw; }
+    ((char* (*)(void* a))BSTArrayHeapAllocator_ctor)(((unsigned char*)&((Projectile__Manager*)self)->wobble));
+    ((char* (*)(void* a))BSTArrayBase_ctor)(((unsigned char*)&((Projectile__Manager*)self)->wobble.size));
     unsigned* threadFlag = &tls_memContext;  // src: GUESS (medium) per-thread flag
     int savedFlag = *threadFlag;  // src: GUESS (medium) restored at the end
     *threadFlag = MC_GAME_PROJECTILE;
-    try {
-        sub_1407ff230();
-    } catch (...) { throw; }
+    sub_1407ff230();
     // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> {vftable, owning array header} on the stack ([rsp+0x58]/[rsp+0x60])
     struct {
         void* vt;
         void* owner;
     } functor = {(void*)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, sub20};  // src: GUESS (medium) allocator functor for the array resize
-    try {
-        BSTArrayBase_SetAllocSize(&self->limited.size, &functor, self->limited.capacity, iProjectileMaxRefCount, 4);
-    } catch (...) { throw; }
+    BSTArrayBase_SetAllocSize(&self->limited.size, &functor, self->limited.capacity, iProjectileMaxRefCount, 4);
     Opaque_1407f7600_createdObj* mem = (Opaque_1407f7600_createdObj*)MemoryManager::Instance().Allocate(8, 0, 0);  // src: GUESS (medium) memory for the new object
     createdObj = mem;
     if (mem) {
@@ -126,9 +106,7 @@ Projectile__Manager* Projectile__Manager::Manager() {
     void** prevGroup = (void**)g_Projectile_Manager_ctor_ptr;  // src: GUESS (medium) previous global value, released below
     g_Projectile_Manager_ctor_ptr = taskGroup;
     if (prevGroup) {
-        try {
-            BSFile_Release(prevGroup);
-        } catch (...) { throw; }
+        BSFile_Release(prevGroup);
         operator_delete_sized(prevGroup, 8);
     }
     if (strInitialized & 1)

@@ -16,21 +16,17 @@ static_assert(sizeof(Struct_14089c980_self) == 0x30, "Struct_14089c980_self layo
 // sub_14089c980: release-after-teardown of two refcounted members (+0x18, +0x10) after sub_14089c6b0(this+0x28)
 extern "C" void ClearOwnedHandleArray(void* p);  // 14089c6b0
 
-extern "C" void sub_14089c980(Struct_14089c980_self* self) {
-    try {
-        ClearOwnedHandleArray(&self->handleArray);
-        NiRefObject* refAt18 = (NiRefObject*)self->unk18;  // src: GUESS (low)
-        if (refAt18) {
-            // refcount at +8 of the object; last reference frees it via vtable slot 1
-            if (_InterlockedExchangeAdd((volatile long*)&refAt18->_refCount, -1) == 1)
-                refAt18->DeleteThis();
-        }
-        NiRefObject* refAt10 = (NiRefObject*)self->unk10;  // src: GUESS (low)
-        if (refAt10) {
-            if (_InterlockedExchangeAdd((volatile long*)&refAt10->_refCount, -1) == 1)
-                refAt10->DeleteThis();
-        }
-    } catch (...) {
-        throw;
+extern "C" void sub_14089c980(Struct_14089c980_self* self) throw(...) {
+    ClearOwnedHandleArray(&self->handleArray);
+    NiRefObject* refAt18 = (NiRefObject*)self->unk18;  // src: GUESS (low)
+    if (refAt18) {
+        // refcount at +8 of the object; last reference frees it via vtable slot 1
+        if (_InterlockedExchangeAdd((volatile long*)&refAt18->_refCount, -1) == 1)
+            refAt18->DeleteThis();
+    }
+    NiRefObject* refAt10 = (NiRefObject*)self->unk10;  // src: GUESS (low)
+    if (refAt10) {
+        if (_InterlockedExchangeAdd((volatile long*)&refAt10->_refCount, -1) == 1)
+            refAt10->DeleteThis();
     }
 }

@@ -41,15 +41,11 @@ bool BSWArray::RegisterStreamables_141001fd0(NiStream* arStream /* name src: FO4
 // BSWArray ctor: base init, zero count/flags, set vtable, second init call, return this.
 BSWArray* BSWArray::Construct_1410020c0() {
     SKD_FN(1410020c0);
-    try {
-        this->Construct_140ef9a70();
-        this->value = 0;
-        this->size = 0;
-        (*(void**)this) = BSWArray_vftable;
-        ((void (*)(char*, char*))NiExtraData_SetName)((char*)this, BSWArray_TagS);
-    } catch (...) {
-        throw;
-    }
+    this->Construct_140ef9a70();
+    this->value = 0;
+    this->size = 0;
+    (*(void**)this) = BSWArray_vftable;
+    ((void (*)(char*, char*))NiExtraData_SetName)((char*)this, BSWArray_TagS);
     return this;
 }
 
@@ -57,13 +53,9 @@ BSWArray* BSWArray::Construct_1410020c0() {
 // BSWArray constructor: base init, set vtable, call helper with static descriptor.
 BSWArray* BSWArray::Construct_141002110(unsigned int capacity /* src: GUESS (low) */, long long desc /* src: GUESS (low) */) {
     SKD_FN(141002110);
-    try {
-        this->Construct(capacity, (void*)desc);  // src: GUESS (low)
-        (*(void**)(this)) = BSWArray_vftable;  // vtable store at offset 0
-        ((void (*)(char*, char*))NiExtraData_SetName)((char*)this, BSWArray_TagS);
-    } catch (...) {
-        throw;
-    }
+    this->Construct(capacity, (void*)desc);  // src: GUESS (low)
+    (*(void**)(this)) = BSWArray_vftable;  // vtable store at offset 0
+    ((void (*)(char*, char*))NiExtraData_SetName)((char*)this, BSWArray_TagS);
     return this;  // src: GUESS (low)
 }
 

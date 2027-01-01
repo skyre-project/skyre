@@ -1,28 +1,14 @@
 // name: bnet::Wallet::ServerlessCreditRequest::`scalar deleting destructor'  // src: GUESS (confidence: medium) (slot 0 of the vtable 141b01f78: destroys the object and by the flag frees it; class from the error texts of its answer handler)
-// sub_1413a2d80: deleting-dtor body; vptr store, callback+arg teardown, member dtors, optional sized free.
-#include "types/Struct_14134b620.h"
-#include <windows.h>
-#include <stddef.h>
+// Deletes a request, with the callback that nobody has taken.
+#include "bnet_b_request.h"
 #include "global_names.h"
 
-extern "C" char DAT_141b01ef0[];
-extern "C" void bnet_TextBuffers_Clear(void** self);  // 14128b600
-extern "C" void bnet_Request_dtor_283c0(char* self);  // 1413283c0
-extern "C" void operator_delete_sized();  // 1415a743c
-extern "C" void sub_1415a743c_sized(void* self, unsigned int size);
-#pragma comment(linker, "/alternatename:sub_1415a743c_sized=sub_1415a743c")
+extern "C" const char DAT_141b01ef0[];  // the vtable of the base class
+extern "C" void operator_delete_sized(void* memory, size_t size) throw(...);  // 1415a743c: operator delete
 
-extern "C" void* sub_1413a2d80(Struct_14134b620* self, unsigned int flags /* src: GUESS (medium) */) noexcept {
-    self->unk00 = bnet_Wallet_ServerlessRequest_Base_vftable;
-    void (*fn)(void*) = *(void (**)(void*))(&self->callbackDeleter);
-    if (fn)
-        fn(self->callback);
-    self->callback = 0;
-    bnet_TextBuffers_Clear((void**)&self->textBuffers);
-    bnet_Request_dtor_283c0((char*)self);
-    if ((flags & 1) != 0)
-        sub_1415a743c_sized(self, 0x23040);
+extern "C" void* sub_1413a2d80(bnet::Request* self, unsigned flags) noexcept {
+    bnet::DestroyJsonRequest(self, bnet_Wallet_ServerlessRequest_Base_vftable);
+    if (flags & 1)
+        operator_delete_sized(self, bnet::kRequestSize);
     return self;
 }
-
-#pragma comment(linker, "/include:sub_1415a743c")

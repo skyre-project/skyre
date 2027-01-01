@@ -24,31 +24,27 @@ extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
-extern "C" void* sub_14126fe60(void* object /* src: GUESS (low) */, char flags) {
+extern "C" void* sub_14126fe60(void* object /* src: GUESS (low) */, char flags) throw(...) {
     Struct_14126fe60_self* self = (Struct_14126fe60_self*)object;
-    try {
-        void* unk7A0 = self->entriesBegin;
-        if (unk7A0) {
-            if (g_bnet_ModDetails_dtor_pItem != 0 && g_bnet_ModDetails_dtor_ptr != 0)
-                ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)(unk7A0);
-            self->entriesBegin = 0;
-            self->entriesEnd = 0;
-            self->entriesCapacity = 0;
-        }
-        void* unk738 = self->itemsBegin;
-        if (unk738) {
-            if (g_bnet_ModDetails_dtor_pItem != 0 && g_bnet_ModDetails_dtor_ptr != 0)
-                ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)(unk738);
-            self->itemsBegin = 0;
-            self->itemsEnd = 0;
-            self->itemsCapacity = 0;
-        }
-        bnet_FixedVector_clear_747a0(object);
-        std_vector_dtor_73ee0(object);
-        if (flags & 1)
-            ((void (*)(void*, unsigned int))operator_delete_sized)(object, 0x800u);
-    } catch (...) {
-        throw;
+    void* unk7A0 = self->entriesBegin;
+    if (unk7A0) {
+        if (g_bnet_ModDetails_dtor_pItem != 0 && g_bnet_ModDetails_dtor_ptr != 0)
+            ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)(unk7A0);
+        self->entriesBegin = 0;
+        self->entriesEnd = 0;
+        self->entriesCapacity = 0;
     }
+    void* unk738 = self->itemsBegin;
+    if (unk738) {
+        if (g_bnet_ModDetails_dtor_pItem != 0 && g_bnet_ModDetails_dtor_ptr != 0)
+            ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)(unk738);
+        self->itemsBegin = 0;
+        self->itemsEnd = 0;
+        self->itemsCapacity = 0;
+    }
+    bnet_FixedVector_clear_747a0(object);
+    std_vector_dtor_73ee0(object);
+    if (flags & 1)
+        ((void (*)(void*, unsigned int))operator_delete_sized)(object, 0x800u);
     return object;
 }

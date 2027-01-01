@@ -5,11 +5,11 @@
 // Retail also carries a dead "free through DAT_1420bce08 vtable+0x20 if not statically owned"
 // tail call; its guard (capacity | 0x80000000) is always negative so it is omitted here
 // (MSVC folds it away; return value is unused by callers).
-#include "types/Struct_140ad84b0.h"
+#include "types/hkbGeneratorOutput__Tracks.h"
 #include <intrin.h>
 
-extern "C" void sub_140ad84b0(Struct_140ad84b0** output /* src: GUESS (medium) */) {
-    Struct_140ad84b0* hdr = *output;
+extern "C" void sub_140ad84b0(hkbGeneratorOutput__Tracks** output /* src: GUESS (medium) */) {
+    hkbGeneratorOutput__Tracks* hdr = *output;
     int n = 0;
     if (hdr->trackCount > 2)
         n = (short)hdr->boneCount;

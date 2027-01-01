@@ -6,7 +6,7 @@
 #include "types/hkbCharacter.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/Struct_140bb8930.h"
-#include "types/Struct_140ad84b0.h"
+#include "types/hkbGeneratorOutput__Tracks.h"
 #include <intrin.h>
 #include "types/BSLookAtModifier.h"
 #include <windows.h>
@@ -565,7 +565,7 @@ void BSLookAtModifier::modify(void** context /* name src: FO4_PDB */, void* inOu
     if (!ctxCfg) return;
     if (!this->ballBonesValid) return;
     if (this->bonesSize <= 0) return;
-    Struct_140ad84b0* buildRec = (Struct_140ad84b0*)*(char**)inOut;  // src: GUESS (low)
+    hkbGeneratorOutput__Tracks* buildRec = (hkbGeneratorOutput__Tracks*)*(char**)inOut;  // src: GUESS (low)
     if (buildRec->trackCount <= 2) return;
     if ((short)buildRec->boneCount <= 0) return;
 

@@ -11,8 +11,6 @@
 #include <stdint.h>
 #include <intrin.h>
 #include "types/Struct_1408d3930.h"
-#include "types/Struct_140882010.h"
-#include "types/Struct_140877130.h"
 #include "types/TESRace.h"
 #include "types/NiRefObject.h"
 #include "types/Actor.h"
@@ -28,6 +26,7 @@
 #include "global_names.h"  // global names
 #include "types/CombatBehaviorTreeNodeObject.h"
 #include "types/MemoryManager.h"
+#include "new_object.h"
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
 extern "C" void CombatBehaviorThread_Ascend(char* a);  // 140872fa0
 extern "C" void CombatBehaviorThread_SetStatus(char* a, char* b);  // 1408732d0
@@ -95,7 +94,6 @@ struct Struct_1408b66f0_node {
 };
 static_assert(sizeof(Struct_1408b66f0_node) == 0x8, "Struct_1408b66f0_node layout");
 }
-extern "C" CombatBehaviorTreeNode* CombatBehaviorTreeNode_ctor(CombatBehaviorTreeNode* self /* src: GUESS (medium) */);  // 1408752f0
 
 // sub_1408b5a10  name: CombatBehaviorPrepareDualCast::Update  // src: FO4_PDB (?Update@CombatBehaviorPrepareDualCast@@QEAAXXZ, matched within its source file (tools: small pool), confidence: high: second source: the LE pair found the same way)
 // static
@@ -158,21 +156,25 @@ void CombatBehaviorPrepareDualCast::Update() {
     }
 }
 
+MADE_BY(CombatBehaviorTreeNode_Base, 0x28, 1408752f0);
+namespace made {
+namespace {
+// zeroed before its constructor runs
+struct CombatBehaviorTreeNode : CombatBehaviorTreeNode_Base {};
+}
+}  // namespace made
+namespace made {
+namespace {
+struct CombatBehaviorTreeNodeObject_CombatBehaviorPrepareDualCast : CombatBehaviorTreeNode {
+    __forceinline CombatBehaviorTreeNodeObject_CombatBehaviorPrepareDualCast() : CombatBehaviorTreeNode() { vtable = CombatBehaviorTreeNodeObject_CombatBehaviorPrepareDualCast_vftable; }
+};
+}
+}  // namespace made
+
 // sub_1408b66f0  name: CombatBehaviorPrepareDualCast::Create  // src: GUESS (confidence: medium) (allocates 0x28-byte node via MemoryManager, zeroes body, calls base Ctor, sets vtable, returns it)
 // Allocates and constructs CombatBehaviorPrepareDualCast node (0x28 bytes); returns it or null.
 // static
 CombatBehaviorTreeNode* CombatBehaviorPrepareDualCast::Create() {
     SKD_FN(1408b66f0);
-    CombatBehaviorTreeNodeObject* node = (CombatBehaviorTreeNodeObject*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (high)
-    if (!node)
-        return nullptr;
-    // Zero the 0x28-byte node body before the base constructor runs.
-    ((Struct_1408b66f0_node*)node)->unk00 = 0;
-    node->name.data = 0;
-    node->parent = 0;
-    node->children = 0;
-    *(unsigned long long*)&node->childCount = 0;
-    CombatBehaviorTreeNode_ctor(node);  // src: GUESS (low)
-    *(char**)node = CombatBehaviorTreeNodeObject_CombatBehaviorPrepareDualCast_vftable;
-    return node;  // src: GUESS (low)
+    return (CombatBehaviorTreeNode*)new made::CombatBehaviorTreeNodeObject_CombatBehaviorPrepareDualCast;
 }

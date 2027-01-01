@@ -252,19 +252,15 @@ BSRotAccumTransfInterpolator* BSRotAccumTransfInterpolator::DeletingDtor(unsigne
 // static
 BSRotAccumTransfInterpolator* BSRotAccumTransfInterpolator::CreateObject_140f8c0b0() {
     SKD_FN(140f8c0b0);
-    try {
-        AutoMemContext tag(MC_GB_ANIMATION);
-        BSRotAccumTransfInterpolator* rotAccumTransfInterpolator = (BSRotAccumTransfInterpolator*)MemoryManager::Instance().Allocate(0x58, 0, false);
-        BSRotAccumTransfInterpolator* interpolator = rotAccumTransfInterpolator;
-        if (rotAccumTransfInterpolator) {
-            rotAccumTransfInterpolator->Construct_140f63730(0);
-            *(void**)interpolator = BSRotAccumTransfInterpolator_vftable;
-            _mm_storeu_ps((float*)&interpolator->prevKeyRot[0], _mm_loadu_ps((const float*)NiQuaternion_IDENTITY));
-        } else {
-            interpolator = nullptr;
-        }
-        return interpolator;
-    } catch (...) {
-        throw;
+    AutoMemContext tag(MC_GB_ANIMATION);
+    BSRotAccumTransfInterpolator* rotAccumTransfInterpolator = (BSRotAccumTransfInterpolator*)MemoryManager::Instance().Allocate(0x58, 0, false);
+    BSRotAccumTransfInterpolator* interpolator = rotAccumTransfInterpolator;
+    if (rotAccumTransfInterpolator) {
+        rotAccumTransfInterpolator->Construct_140f63730(0);
+        *(void**)interpolator = BSRotAccumTransfInterpolator_vftable;
+        _mm_storeu_ps((float*)&interpolator->prevKeyRot[0], _mm_loadu_ps((const float*)NiQuaternion_IDENTITY));
+    } else {
+        interpolator = nullptr;
     }
+    return interpolator;
 }

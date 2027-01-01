@@ -99,7 +99,7 @@ struct TESLoadScreen : public TESForm {
     clib::BSFixedString loadingText;          // 30  BSFixedString
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD long long Construct();                   // sub_140340dd0
+    __declspec(noinline) long long Construct();                   // sub_140340dd0
     SKD_METHOD void Destruct();                         // sub_140340e30
     SKD_METHOD long long InitItemImpl_1403414c0();      // sub_1403414c0
     SKD_METHOD void GetNIFRotation(float* out /* src: GUESS (medium) */); // sub_1403415c0

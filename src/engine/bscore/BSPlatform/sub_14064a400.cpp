@@ -31,10 +31,10 @@ extern "C" void* Rec_ctor_e7ac0(void* self, const void* o);  // 140ce7ac0
 extern "C" void FreeBlockAndNull_Member08(void* a);  // 140ce7b10
 extern "C" unsigned char sub_140ce82f0(void* a, void* b);
 
-extern "C" char sub_14064a400(char* a1 /* src: GUESS (low) — unused by the body */, Struct_14064a400_state* state /* src: GUESS (medium) */) {
+extern "C" char sub_14064a400(char* a1 /* src: GUESS (low) — unused by the body */, Struct_14064a400_state* state /* src: GUESS (medium) */) throw(...) {
     (void)a1;
     unsigned char flag;  // src: GUESS (medium) — selects which byte at +0x104/+0x105 is tested
-    try {
+    {
         if (state->unk298)
             flag = state->unk105;
         else
@@ -53,8 +53,6 @@ extern "C" char sub_14064a400(char* a1 /* src: GUESS (low) — unused by the bod
                 FreeBlockAndNull_Member08(recA);
             }
         }
-    } catch (...) {
-        throw;
     }
     return 1;
 }

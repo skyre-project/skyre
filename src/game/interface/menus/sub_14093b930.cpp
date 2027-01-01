@@ -19,30 +19,26 @@ extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, void* rec, 
 extern "C" void BSTArrayBase_dtor_e0ca0(void* count);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* self);  // 140ce0ed0
 
-extern "C" void sub_14093b930(clib::BSTArray<void>* container /* src: GUESS (medium) */) {
-    try {
-        Struct_14093b930_cursor* cursor = (Struct_14093b930_cursor*)container->data;  // src: GUESS (medium) current record, walks in 0x18 steps
-        unsigned* countPtr = &container->size;  // src: GUESS (medium) record count field
-        if (cursor) {
-            if (*countPtr) {
-                unsigned long long remaining = *countPtr;  // src: GUESS (medium) records left to visit
-                do {
-                    // finalize only records whose flags have bit 6 set (GFxValue::ObjectInterface::ObjectRelease)
-                    if ((unsigned char)(cursor->Type >> 6) & 1) {
-                        GFxValue_ObjectInterface_ObjectRelease(*(void**)cursor, cursor, cursor->objectValue);
-                        *(void**)cursor = 0;
-                    }
-                    ++cursor;
-                    remaining -= 1;
-                } while (remaining);
-            }
-            // BSTArrayBase::FreeBuffer
-            BSTArrayHeapAllocator_Deallocate(container);
-            *countPtr = 0;
+extern "C" void sub_14093b930(clib::BSTArray<void>* container /* src: GUESS (medium) */) throw(...) {
+    Struct_14093b930_cursor* cursor = (Struct_14093b930_cursor*)container->data;  // src: GUESS (medium) current record, walks in 0x18 steps
+    unsigned* countPtr = &container->size;  // src: GUESS (medium) record count field
+    if (cursor) {
+        if (*countPtr) {
+            unsigned long long remaining = *countPtr;  // src: GUESS (medium) records left to visit
+            do {
+                // finalize only records whose flags have bit 6 set (GFxValue::ObjectInterface::ObjectRelease)
+                if ((unsigned char)(cursor->Type >> 6) & 1) {
+                    GFxValue_ObjectInterface_ObjectRelease(*(void**)cursor, cursor, cursor->objectValue);
+                    *(void**)cursor = 0;
+                }
+                ++cursor;
+                remaining -= 1;
+            } while (remaining);
         }
-        BSTArrayBase_dtor_e0ca0(countPtr);
-        BSTArrayHeapAllocator_dtor(container);
-    } catch (...) {
-        throw;
+        // BSTArrayBase::FreeBuffer
+        BSTArrayHeapAllocator_Deallocate(container);
+        *countPtr = 0;
     }
+    BSTArrayBase_dtor_e0ca0(countPtr);
+    BSTArrayHeapAllocator_dtor(container);
 }

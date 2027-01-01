@@ -43,7 +43,7 @@ struct Buf {
 };
 }
 
-extern "C" void* sub_141390170(Struct_141390170_a1* self, Struct_141390170_a2* object /* src: GUESS (low) */) {
+extern "C" void* sub_141390170(Struct_141390170_a1* self, Struct_141390170_a2* object /* src: GUESS (low) */) throw(...) {
     self->unk00 = object->unk00;
     self->unk08 = object->unk08;
     self->unk0A = object->unk0A;
@@ -57,9 +57,7 @@ extern "C" void* sub_141390170(Struct_141390170_a1* self, Struct_141390170_a2* o
     _ReadWriteBarrier();
     d->cur = d->begin;
     if (s->end == s->begin) {
-        try {
-            FixedString_Append_93440(d, &object->inlineText, s->size);
-        } catch (...) { throw; }
+        FixedString_Append_93440(d, &object->inlineText, s->size);
     } else {
         if (d != s) {
             d->begin = s->begin;
@@ -75,9 +73,7 @@ extern "C" void* sub_141390170(Struct_141390170_a1* self, Struct_141390170_a2* o
     s->flag = 0;
     s->cur = s->begin;
     self->unk800 = object->unk800;
-    try {
-        FixedString_FixedString_Move_86720(&self->unk808, &object->unk808);
-    } catch (...) { throw; }
+    FixedString_FixedString_Move_86720(&self->unk808, &object->unk808);
     self->unkA28 = object->unkA28;
     return self;
 }

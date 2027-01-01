@@ -1,6 +1,7 @@
 // CombatCoverSearch: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatCoverSearch.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with CombatCoverSearch.cpp.
+#include "static_name_hash.h"
 #include <stdint.h>
 #include "types/CombatCoverSearch.h"
 #include <windows.h>
@@ -43,9 +44,6 @@ struct RefObject {
     volatile long refCount;
 };
 }
-extern "C" unsigned int BSCRC32_Hash(const char* s);
-extern "C" void crt_Init_thread_footer(void* guard);
-extern "C" void crt_Init_thread_header(void* guard);
 extern "C" unsigned DAT_14369a278;
 extern "C" int DAT_1432543b0;
 extern "C" unsigned DAT_1432543ac;
@@ -81,17 +79,13 @@ bool CombatCoverSearch::AllPointsClear(const float* point /* src: GUESS (medium)
 // CombatCoverSearch ctor: NiRefObject base init, refcount bump, member ctor at +0x10, zero tail fields.
 CombatCoverSearch* CombatCoverSearch::Construct(char* initData /* src: GUESS (low) */) {
     SKD_FN(140814110);
-    try {
-        (*(void**)this) = NiRefObject_vftable;
-        this->_refCount = 0;
-        _InterlockedIncrement(&NiRefObject_ms_uiObjects);
-        (*(void**)this) = CombatCoverSearch_vftable;
-        // member sub-object lives at +0x10, which the header only shows as searchDataActorHandle
-        // sub_140816a00 is CopyConstructRecordWithArray (known from the callee list)
-        sub_140816a00(&this->searchDataActorHandle, initData);  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    (*(void**)this) = NiRefObject_vftable;
+    this->_refCount = 0;
+    _InterlockedIncrement(&NiRefObject_ms_uiObjects);
+    (*(void**)this) = CombatCoverSearch_vftable;
+    // member sub-object lives at +0x10, which the header only shows as searchDataActorHandle
+    // sub_140816a00 is CopyConstructRecordWithArray (known from the callee list)
+    sub_140816a00(&this->searchDataActorHandle, initData);  // src: GUESS (low)
     // tail fields; 0x74/0x7c/0x84 fall in undeclared padding, so they stay as raw stores
     this->coverSearchResult = 0;
     *(long long*)&this->coverLocation[0] = 0;  // src: GUESS (confidence: low) (read off the code: member none)
@@ -174,20 +168,16 @@ unsigned long CombatCoverSearch::ReleaseSearchLock() {
 void CombatCoverSearch::Destruct_140813af0() {
     SKD_FN(140813af0);
     Struct_140813880* self = (Struct_140813880*)this;
-    try {
-        NiRefObject* rc = (NiRefObject*)*(char**)&self->unk50;
-        if (rc && _InterlockedExchangeAdd((volatile long*)&rc->_refCount, -1) == 1)
-            rc->DeleteThis();
-        char* c = (char*)&self->unk48;
-        if (self->entries) {
-            BSTArrayHeapAllocator_Deallocate(&self->entries);
-            *(int*)c = 0;
-        }
-        BSTArrayBase_dtor_e0ca0(c);
-        BSTArrayHeapAllocator_dtor(&self->entries);
-    } catch (...) {
-        throw;
+    NiRefObject* rc = (NiRefObject*)*(char**)&self->unk50;
+    if (rc && _InterlockedExchangeAdd((volatile long*)&rc->_refCount, -1) == 1)
+        rc->DeleteThis();
+    char* c = (char*)&self->unk48;
+    if (self->entries) {
+        BSTArrayHeapAllocator_Deallocate(&self->entries);
+        *(int*)c = 0;
     }
+    BSTArrayBase_dtor_e0ca0(c);
+    BSTArrayHeapAllocator_dtor(&self->entries);
 }
 
 // sub_1408141b0  name: CombatCoverSearch::StartedSearch  // src: FO4_PDB (?StartedSearch@CombatCoverSearch@@QEAAXXZ, best candidate within its source file (tools: small pool), confidence: medium: score 9.9, 5.5 above the next one)
@@ -205,23 +195,8 @@ void CombatCoverSearch::StartedSearch() {
 }
 
 // sub_140816d00  name: CombatCoverSearch::GetObjectType  // src: LE_MAP (?GetObjectType@CombatCoverSearch@@UBEIXZ, matched by vtable slot 0x2 of CombatCoverSearch)
-// sub_140816d00: TLS-generation-guarded lazy init of a cached unsigned keyed by "CombatCoverSearch".
 unsigned CombatCoverSearch::GetObjectType_140816d00() {
     SKD_FN(140816d00);
-    try {
-        unsigned tlsSlot = g_tls_index;  // src: GUESS (medium) (TLS slot index read from global)
-        ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)tlsSlot * 8);  // src: GUESS (medium) (per-thread data block from TLS array)
-        if (CombatCoverSearch_GetObjectType_16d00_guard <= tlsBlock->initThreadEpoch) {
-            return CombatCoverSearch_GetObjectType_16d00_static_int;
-        }
-        crt_Init_thread_header(&CombatCoverSearch_GetObjectType_16d00_guard);
-        if (CombatCoverSearch_GetObjectType_16d00_guard != -1) {
-            return CombatCoverSearch_GetObjectType_16d00_static_int;
-        }
-        CombatCoverSearch_GetObjectType_16d00_static_int = BSCRC32_Hash("CombatCoverSearch");
-        crt_Init_thread_footer(&CombatCoverSearch_GetObjectType_16d00_guard);
-        return CombatCoverSearch_GetObjectType_16d00_static_int;
-    } catch (...) {
-        throw;
-    }
+    static const unsigned type = BSCRC32_Hash("CombatCoverSearch");
+    return type;
 }

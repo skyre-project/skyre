@@ -9,15 +9,11 @@ struct Struct_1410328a0_slot {
 static_assert(sizeof(Struct_1410328a0_slot) == 0x8, "Struct_1410328a0_slot layout");
 }
 
-extern "C" long long sub_1410328a0(Struct_1410328a0_slot* slot /* src: GUESS (medium) */) {
+extern "C" long long sub_1410328a0(Struct_1410328a0_slot* slot /* src: GUESS (medium) */) throw(...) {
     long long ret;  // src: GUESS (medium)
     void* obj = slot->unk00;  // src: GUESS (medium)
     if (obj) {
-        try {
-            ret = (*(long long (**)(void*))(*(char**)obj + 0x10))(obj);
-        } catch (...) {
-            throw;
-        }
+        ret = (*(long long (**)(void*))(*(char**)obj + 0x10))(obj);
         slot->unk00 = 0;
     }
     return ret;  // src: GUESS (low)

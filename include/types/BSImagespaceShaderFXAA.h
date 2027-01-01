@@ -53,7 +53,7 @@ struct BSImagespaceShaderFXAA : public BSImagespaceShader {
     uint8_t shaderParam[128];                 // 1A8  std::uint8_t [0x80]  // src: GUESS (confidence: medium) (ImageSpaceShaderParam constructed and destroyed in place)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSImagespaceShaderFXAA* Construct();           // sub_1414f9440
+    __declspec(noinline) BSImagespaceShaderFXAA* Construct();           // sub_1414f9440
     SKD_METHOD BSImagespaceShaderFXAA* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_141508380
     SKD_METHOD long long Render(BSTriShape* param /* src: GUESS (low) */);           // sub_14150b5b0
 };

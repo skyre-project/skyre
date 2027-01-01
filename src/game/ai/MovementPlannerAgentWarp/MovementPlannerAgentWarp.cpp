@@ -9,7 +9,7 @@
 #include "types/Actor.h"
 #include "types/ActorState.h"
 #include "types/IMovementControllerRegisterInterface.h"
-#include "types/Struct_1407a9f20.h"
+#include "types/RefCountedArray.h"
 #include "types/MovementAgentPathFollowerStandard.h"
 #include "types/BSPathingRequest.h"
 #include "types/Character.h"
@@ -31,8 +31,7 @@
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 #include "win_macro_names.h"
-#include "types/Struct_1411f2e50.h"
-#include "types/Struct_140650a90.h"
+#include "types/BSPathManager.h"
 
 namespace {
 // Struct_relObj_1407a9f20_a0: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -317,9 +316,9 @@ struct Rec {
     __forceinline ~Rec();
 };
 }
-extern "C" Struct_140650a90* BSPathManager_GetSingleton(void);  // 1404d45c0
+extern "C" BSPathManager* BSPathManager_GetSingleton(void);  // 1404d45c0
 extern "C" long long BSPathingLocation_IsCloseTo(void* self, void* aOtherLoc, float afTolerance);  // 1411b81a0
-extern "C" bool BSPathManager_BuildPath(Struct_1411f2e50* self, char** src, char** dst, bool immediate);  // 1411f30e0
+extern "C" bool BSPathManager_BuildPath(BSPathManager* self, char** src, char** dst, bool immediate);  // 1411f30e0
 extern "C" bool MovementPlannerAgentWarp_BuildBackwardRequest(char* self, void* requestOut, void* forward, void* pathHolder);  // 1407a9f20
 extern "C" bool MovementPlannerAgentWarp_BuildForwardRequest(char* self, void* outRef, void* source);  // 1407aa3f0
 extern "C" unsigned int DAT_1420b8200;
@@ -1039,9 +1038,9 @@ void MovementPlannerAgentWarp::OnPathFailed_1407a9a10(void* targetRef__p, volati
 
             if (MovementPlannerAgentWarp_BuildBackwardRequest((char*)self - 0x20, &navPtrA.p, targetRef->pathingRequest, &navRef) &&
                 MovementPlannerAgentWarp_BuildForwardRequest((char*)self - 0x20, &navPtrB.p, targetRef->pathingRequest)) {
-                Struct_1411f2e50* pathManager = (Struct_1411f2e50*)BSPathManager_GetSingleton();
+                BSPathManager* pathManager = (BSPathManager*)BSPathManager_GetSingleton();
                 BSPathManager_BuildPath(pathManager, (char**)&navPtrA.p, (char**)&self->backwardSolution, true);
-                Struct_1411f2e50* secondManager = (Struct_1411f2e50*)BSPathManager_GetSingleton();
+                BSPathManager* secondManager = (BSPathManager*)BSPathManager_GetSingleton();
                 BSPathManager_BuildPath(secondManager, (char**)&navPtrB.p, (char**)&self->forwardSolution, true);
                 self->state = 2;
             }

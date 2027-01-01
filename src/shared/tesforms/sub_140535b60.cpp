@@ -3,19 +3,14 @@
 #include "types/_nested.h"
 #include "global_names.h"  // global names
 extern "C" char DAT_1417e16e8[];
-extern "C" bool BSTArrayBase_InsertUninitialized(void* count, void* alloc, void* data, unsigned int cap, unsigned int index, int elem);  // 140ce0ab0
+extern "C" bool BSTArrayBase_InsertUninitialized(void* count, void* alloc, void* data, unsigned int cap, unsigned int index, int elem) throw(...);  // 140ce0ab0
 
-extern "C" bool sub_140535b60(clib::BSTArray<void>* self /* src: GUESS (medium) */, unsigned int index /* src: GUESS (medium) */) {
+extern "C" bool sub_140535b60(clib::BSTArray<void>* self /* src: GUESS (medium) */, unsigned int index /* src: GUESS (medium) */) noexcept {
     struct F {
         void* vtbl;  // src: GUESS (medium)
         char* owner;  // src: GUESS (medium)
     } allocator;  // src: GUESS (medium) stack-built allocator functor
-    try {
-        allocator.vtbl = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        allocator.owner = (char*)self;
-        return BSTArrayBase_InsertUninitialized(&self->size, &allocator, self->data, self->capacity, index, 8);
-    } catch (...) {
-        // Rethrow only; keeps the EH region so the object code stays identical.
-        throw;
-    }
+    allocator.vtbl = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+    allocator.owner = (char*)self;
+    return BSTArrayBase_InsertUninitialized(&self->size, &allocator, self->data, self->capacity, index, 8);
 }

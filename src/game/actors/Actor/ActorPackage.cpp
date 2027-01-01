@@ -3,7 +3,6 @@
 #include "types/ActorPackageData.h"
 #include "types/ActorPackage.h"
 #include "types/BGSTypedItem.h"
-#include "types/Struct_1406e01d0.h"
 #include "types/Actor.h"
 #include "field_vcall_ref_extra_handle.h"
 #include "types/TESPackage.h"
@@ -33,8 +32,8 @@ struct Struct_1406e0210_self {
 static_assert(sizeof(Struct_1406e0210_self) == 0x28, "Struct_1406e0210_self layout");
 }
 extern "C" void BSAutoLock_BSSpinLock_ctor(void* outLock, void* self);  // 140199fa0
-extern "C" void* ActorPackage_ClearPackage(Struct_1406e01d0* self, void* info, void* args);  // 1406e0e60
-extern "C" void ActorPackage_SetPackageData(Struct_1406e01d0* self, void** n);  // 1406e0f50
+extern "C" void* ActorPackage_ClearPackage(ActorPackage* self, void* info, void* args);  // 1406e0e60
+extern "C" void ActorPackage_SetPackageData(ActorPackage* self, void** n);  // 1406e0f50
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
 namespace {
 struct Leave {
@@ -205,7 +204,7 @@ static_assert(sizeof(Struct_1406e01a0_self) == 0x28, "Struct_1406e01a0_self layo
 // the cached state fields (+0x18..+0x28 = idle / -1.0f). The guard releases the lock on scope exit.
 void ActorPackage::Clear(Actor* arg /* src: GUESS (low) */) {
     SKD_FN(1406e0210);
-    Struct_1406e01d0* self = (Struct_1406e01d0*)this;
+    ActorPackage* self = (ActorPackage*)this;
     Leave g;  // src: GUESS (medium) scope guard for the recursive lock
     BSAutoLock_BSSpinLock_ctor(&g.lock, self);
     // packed argument block passed to sub_1406e0e60: {arg, owner}

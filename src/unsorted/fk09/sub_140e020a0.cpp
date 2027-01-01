@@ -1,6 +1,6 @@
 // name: ReadFilterList  // src: GUESS (confidence: medium) (parses SWF filter-type switch drop shadow, blur, glow, bevel, color matrix from a byte stream into a)
 // sub_140e020a0: reads GFx filter descriptors (drop shadow, blur, glow, bevel, color matrix, etc.) from a SWF stream
-#include "types/Struct_140d271d0.h"
+#include "types/GFxStream.h"
 #include <stdint.h>
 #include <stddef.h>
 #include <string.h>
@@ -13,7 +13,7 @@
 extern "C" char* GRenderer_Cxform_ctor(char* a);  // 140d6dcf0
 extern "C" void GFxStream_PopulateBuffer1(char* a);  // 140d78530
 extern "C" bool GFxStream_PopulateBuffer(char* self, int need);  // 140d78540
-extern "C" __int64 GFxStream_ReadRgba(Struct_140d271d0* self, char* out);  // 140d79300
+extern "C" __int64 GFxStream_ReadRgba(GFxStream* self, char* out);  // 140d79300
 extern "C" char* GASFilterParams_Copy(char* a, char* b);  // 140dde680
 
 extern "C" const __m128 DAT_141810f20;
@@ -88,7 +88,7 @@ __forceinline int32_t ReadS32(char* s) {
 }  // namespace
 
 // locals: src: GUESS (confidence: low) (named from their use)
-extern "C" uint64_t sub_140e020a0(Struct_140d271d0* stream /* src: GUESS (low) */, char* output /* src: GUESS (low) */, u64 maxFilters /* src: GUESS (low) */) {  // src: GUESS (confidence: low) (read off the code: stream -> Struct_140d271d0)
+extern "C" uint64_t sub_140e020a0(GFxStream* stream /* src: GUESS (low) */, char* output /* src: GUESS (low) */, u64 maxFilters /* src: GUESS (low) */) {  // src: GUESS (confidence: low) (read off the code: stream -> GFxStream)
     FilterDesc desc;
     uint8_t count = ReadU8((char*)stream);
 

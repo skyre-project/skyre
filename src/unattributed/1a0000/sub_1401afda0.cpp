@@ -17,29 +17,25 @@ struct ScrapArray;
 extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 
-extern "C" void sub_1401afda0(Struct_1401afda0_self* self /* src: GUESS (medium) */) {
+extern "C" void sub_1401afda0(Struct_1401afda0_self* self /* src: GUESS (medium) */) throw(...) {
     char* entry = self->entries;  // src: GUESS (medium)
     unsigned* count = (unsigned*)&self->count;  // src: GUESS (medium)
-    try {
-        if (entry) {
-            if (*count) {
-                unsigned remaining = *count;  // src: GUESS (medium)
-                do {
-                    if (*(char**)entry) {
-                        char* obj = *(char**)entry + 0x20;  // src: GUESS (low)
-                        // Drop one reference; destroy the object when the low 10 bits reach zero.
-                        if (((_InterlockedExchangeAdd((volatile long*)(*(char**)entry + 0x28), -1) - 1) & 0x3ff) == 0)
-                            ((NiRefObject*)obj)->DeleteThis();
-                    }
-                    entry += 8;
-                    --remaining;
-                } while (remaining);
-            }
-            BSScrapArrayAllocator_Deallocate(self);
-            *count = 0;
+    if (entry) {
+        if (*count) {
+            unsigned remaining = *count;  // src: GUESS (medium)
+            do {
+                if (*(char**)entry) {
+                    char* obj = *(char**)entry + 0x20;  // src: GUESS (low)
+                    // Drop one reference; destroy the object when the low 10 bits reach zero.
+                    if (((_InterlockedExchangeAdd((volatile long*)(*(char**)entry + 0x28), -1) - 1) & 0x3ff) == 0)
+                        ((NiRefObject*)obj)->DeleteThis();
+                }
+                entry += 8;
+                --remaining;
+            } while (remaining);
         }
-    } catch (...) {
-        throw;
+        BSScrapArrayAllocator_Deallocate(self);
+        *count = 0;
     }
     return BSTArrayBase_dtor_e0ca0(count);
 }

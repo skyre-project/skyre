@@ -6,15 +6,11 @@
 extern "C" void* DAT_1433d3e68;
 extern "C" long _InterlockedExchangeAdd(volatile long*, long);
 
-extern "C" void sub_1417c11f0() {
-  try {
+extern "C" void sub_1417c11f0() noexcept {
     NiRefObject* v = (NiRefObject*)BSShaderManager_spMainCamera;  // src: GUESS (confidence: low) (read off the code: v -> NiRefObject)
     if (v) {
-      long r = _InterlockedExchangeAdd((volatile long*)&v->_refCount, -1);
-      if (r == 1)
-        ((NiRefObject*)v)->DeleteThis();
+  long r = _InterlockedExchangeAdd((volatile long*)&v->_refCount, -1);
+  if (r == 1)
+    ((NiRefObject*)v)->DeleteThis();
     }
-  } catch (...) {
-    throw;
-  }
 }

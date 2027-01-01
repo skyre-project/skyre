@@ -2,6 +2,7 @@
 // retail proves their `this` is a CombatPathT_Generic_FindAttackLocation_Standard_None (it reaches members CombatPathT_Generic_FindAttackLocation_Standard_None has beyond its CombatPathT part, or passes
 // `this` to such a method). Methods of CombatPathT's class files keep their address tags and SKD_FN markers.
 #include "polymorphic_object.h"
+struct BSPathingRequest;
 #include "types/CombatPathingRequestGeneric.h"
 #include "types/MemoryManager.h"
 #include "types/NiRefObject.h"
@@ -128,11 +129,10 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 extern "C" CombatPathingRequest* CombatPathingRequest_ctor_e4d90(void** self);  // 1408e4d90
 extern "C" char* PathingStreamLoadGame_ctor(char* a, char* b);  // 1407abae0
 extern "C" void PathingStreamLoadGame_dtor(void** a);  // 1407abb00
-struct Struct_1408dc9d0;
 extern "C" void CombatPath_Queue(CombatPath* self);  // 1408d8fd0
 extern "C" void CombatPathingSearchPolicyStandard_LoadGame(char* out, BGSLoadGameBuffer* buffer);  // 1408e45b0
 extern "C" void* DAT_143254a80;
-extern "C" unsigned char CombatPathManager_QueueRequest(long long owner, long long payload, Struct_1408dc9d0* keyPtr);
+extern "C" unsigned char CombatPathManager_QueueRequest(long long owner, long long payload, BSPathingRequest** keyPtr);
 extern "C" char* PathingStreamSaveGame_ctor(char* a, char* b);  // 1407ac290
 extern "C" void PathingStreamSaveGame_dtor(void** a);  // 1407ac2b0
 extern "C" long long CombatPathingSearchPolicyStandard_SaveGame(char* self, void* w);  // 1408e44b0
@@ -273,7 +273,7 @@ unsigned int CombatPathT_Generic_FindAttackLocation_Standard_None::ValidateTarge
     holder.p = (char*)this->request;
     if (holder.p)
         _InterlockedIncrement((volatile long*)(holder.p + 8));
-    unsigned char lookup = CombatPathManager_QueueRequest((long long)CombatPathManager_pInstance, (long long)this, (Struct_1408dc9d0*)&holder.p);  // src: GUESS (medium)
+    unsigned char lookup = CombatPathManager_QueueRequest((long long)CombatPathManager_pInstance, (long long)this, (BSPathingRequest**)&holder.p);  // src: GUESS (medium)
     return (unsigned int)(unsigned char)(lookup);
 }
 // sub_140890990  name: CombatPathT<CombatPathRequestGeneric<CombatPathingGoalPolicyFindAttackLocation,CombatPathingSearchPolicyStandard>,CombatPathDestinationNone>::CreateRequest  // src: LE_MAP (?CreateRequest@?$CombatPathT@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyFindAttackLocation@@VCombatPathingSearchPolicyStandard@@@@VCombatPathDestinationNone@@@@MAEPAVCombatPathingRequest@@XZ, matched by vtable slot 0xb of ?$CombatPathT@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyFindAttackLocation@@VCombatPathingSearchPolicyStandard@@@@VCombatPathDestinationNone@@)

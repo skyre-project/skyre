@@ -33,30 +33,26 @@ static_assert(sizeof(Struct_1407ac990_self) == 0x620, "Struct_1407ac990_self lay
 }
 extern "C" void EmptyFunction_acbe0(void*, void*);  // 1407acbe0
 
-extern "C" void sub_1407ac990(Struct_1407ac990_self* self /* src: GUESS (medium) */) {
-    try {
-        Struct_1407ac990_entry* entry = (Struct_1407ac990_entry*)self->entries;  // src: GUESS (medium)
-        if (entry) {
-            int remaining = self->capacity;  // src: GUESS (medium)
-            if (remaining) {
-                do {
-                    --remaining;
-                    if (entry->next) {
-                        // release the entry's owned object before clearing its slot
-                        EmptyFunction_acbe0(entry, ((Struct_1407ac990_entry_2*)entry)->payload);
-                        entry->next = 0;
-                    }
-                    ++entry;
-                } while (remaining);
-            }
-            *(long long*)&self->capacity = 0;
-            self->entries = 0;
-            self->lastFreeIndex = 0;
-        } else {
-            *(long long*)&self->capacity = 0;
-            self->lastFreeIndex = 0;
+extern "C" void sub_1407ac990(Struct_1407ac990_self* self /* src: GUESS (medium) */) throw(...) {
+    Struct_1407ac990_entry* entry = (Struct_1407ac990_entry*)self->entries;  // src: GUESS (medium)
+    if (entry) {
+        int remaining = self->capacity;  // src: GUESS (medium)
+        if (remaining) {
+            do {
+                --remaining;
+                if (entry->next) {
+                    // release the entry's owned object before clearing its slot
+                    EmptyFunction_acbe0(entry, ((Struct_1407ac990_entry_2*)entry)->payload);
+                    entry->next = 0;
+                }
+                ++entry;
+            } while (remaining);
         }
-    } catch (...) {
-        throw;
+        *(long long*)&self->capacity = 0;
+        self->entries = 0;
+        self->lastFreeIndex = 0;
+    } else {
+        *(long long*)&self->capacity = 0;
+        self->lastFreeIndex = 0;
     }
 }

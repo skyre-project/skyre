@@ -40,29 +40,25 @@ struct AllocArr {
 };
 }
 
-extern "C" void sub_1401c0470(Struct_1401c0470_self* self /* src: GUESS (high) */, Struct_1401c0470_entries* entries /* src: GUESS (low) */) {
-    try {
-        clib::BSTArray<void>* holder = (clib::BSTArray<void>*)&self->entryList;  // src: GUESS (medium)
-        unsigned index = 0;  // src: GUESS (medium)
-        if (holder->data) {
-            BSTArrayHeapAllocator_Deallocate(holder);
-            holder->size = 0;
-        }
-        if (entries->count) {
-            do {
-                // array of pointers from the source entries
-                char* items = (char*)entries->items;  // src: GUESS (medium)
-                AllocArr allocArr;  // src: GUESS (medium)
-                allocArr.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-                allocArr.self = holder;
-                unsigned slot = BSTArrayBase_AddUninitialized(&holder->size, &allocArr, holder->capacity, 8);  // src: GUESS (medium)
-                allocArr.vt = BSTArrayBase_IAllocatorFunctor_vftable;
-                if (slot != 0xFFFFFFFFu)
-                    ((void**)holder->data)[(size_t)slot] = *(void**)(items + 8 * (size_t)index);
-                index = index + 1;
-            } while (index < entries->count);
-        }
-    } catch (...) {
-        throw;
+extern "C" void sub_1401c0470(Struct_1401c0470_self* self /* src: GUESS (high) */, Struct_1401c0470_entries* entries /* src: GUESS (low) */) throw(...) {
+    clib::BSTArray<void>* holder = (clib::BSTArray<void>*)&self->entryList;  // src: GUESS (medium)
+    unsigned index = 0;  // src: GUESS (medium)
+    if (holder->data) {
+        BSTArrayHeapAllocator_Deallocate(holder);
+        holder->size = 0;
+    }
+    if (entries->count) {
+        do {
+            // array of pointers from the source entries
+            char* items = (char*)entries->items;  // src: GUESS (medium)
+            AllocArr allocArr;  // src: GUESS (medium)
+            allocArr.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+            allocArr.self = holder;
+            unsigned slot = BSTArrayBase_AddUninitialized(&holder->size, &allocArr, holder->capacity, 8);  // src: GUESS (medium)
+            allocArr.vt = BSTArrayBase_IAllocatorFunctor_vftable;
+            if (slot != 0xFFFFFFFFu)
+                ((void**)holder->data)[(size_t)slot] = *(void**)(items + 8 * (size_t)index);
+            index = index + 1;
+        } while (index < entries->count);
     }
 }

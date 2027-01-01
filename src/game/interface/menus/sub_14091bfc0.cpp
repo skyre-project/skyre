@@ -4,14 +4,10 @@
 
 extern "C" long long RefCountImpl_Release(long long);  // 140cf3250
 
-extern "C" long long sub_14091bfc0(s64* slot /* src: GUESS (medium) */) {
+extern "C" long long sub_14091bfc0(s64* slot /* src: GUESS (medium) */) throw(...) {
     s64 result;  // src: GUESS (low) unused fallback return value
-    try {
-        long long target = *slot;  // src: GUESS (medium) value loaded through the pointer
-        if (target)
-            return RefCountImpl_Release(target);
-    } catch (...) {
-        throw;
-    }
+    long long target = *slot;  // src: GUESS (medium) value loaded through the pointer
+    if (target)
+        return RefCountImpl_Release(target);
     return result;
 }

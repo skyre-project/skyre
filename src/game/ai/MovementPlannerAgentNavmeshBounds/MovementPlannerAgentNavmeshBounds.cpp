@@ -1,5 +1,6 @@
 // MovementPlannerAgentNavmeshBounds: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MovementPlannerAgentNavmeshBounds.h
+#include "static_fixed_name.h"
 #include "types/IMovementQueryPathFollowing.h"
 #include "types/BSPathingLocation.h"
 #include "types/IMovementState.h"
@@ -131,16 +132,6 @@ struct Struct_14122d770_cur {
     unsigned char _pad_A4[0x4];
 };
 static_assert(sizeof(Struct_14122d770_cur) == 0xA8, "Struct_14122d770_cur layout");
-}
-
-namespace {
-// Struct_14122d770_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14122d770_self {
-    unsigned char _pad_0[0x48];
-    unsigned char obstacles[0x2A0];         // 48  src: SHAPE (embedded object: address only); name src: GUESS (low)
-    unsigned int count;                // 2E8  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14122d770_self) == 0x2EC, "Struct_14122d770_self layout");
 }
 
 namespace {
@@ -294,10 +285,16 @@ extern "C" char DAT_143351138[];
 extern "C" int DAT_143351140;
 extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" void dtor_1417b76f0(void);
-extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb0f90
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
+
+namespace {
+// Struct_14122d770_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14122d770_self {
+    unsigned char _pad_0[0x48];
+    unsigned char obstacles[0x2A0];         // 48  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned int count;                // 2E8  src: GUESS (low)
+};
+static_assert(sizeof(Struct_14122d770_self) == 0x2EC, "Struct_14122d770_self layout");
+}
 
 // sub_14122d340  name: MovementPlannerAgentNavmeshBounds::MovementPlannerAgentNavmeshBounds  // src: GUESS (confidence: high) (writes three vtables into self, initializes fields to defaults, then swaps a refcounted child)
 // MovementPlannerAgentNavmeshBounds ctor: init fields, allocate/attach refcounted child, release old child.
@@ -701,21 +698,9 @@ bool MovementPlannerAgentNavmeshBounds::CheckPathAgainstPolygon(float* pos /* sr
 }
 
 // sub_14122d670  name: MovementPlannerAgentNavmeshBounds::GetName  // src: GUESS (confidence: medium) (function-local static "NavMesh Bounds" string init)
-// sub_14122d670: function-local static "NavMesh Bounds" accessor (thread-safe static init, guard 143351140).
 // static
 void* MovementPlannerAgentNavmeshBounds::GetName() {
     SKD_FN(14122d670);
-    try {
-        if (MovementPlannerAgentNavmeshBounds_GetName_guard <= _Init_thread_epoch)
-            return MovementPlannerAgentNavmeshBounds_GetName_static_data;
-        crt_Init_thread_header(&MovementPlannerAgentNavmeshBounds_GetName_guard);
-        if (MovementPlannerAgentNavmeshBounds_GetName_guard != -1)
-            return MovementPlannerAgentNavmeshBounds_GetName_static_data;
-        BSFixedString_ctor_b0f90(MovementPlannerAgentNavmeshBounds_GetName_static_data, "NavMesh Bounds");
-        crt_atexit(dtor_1417b76f0);
-        crt_Init_thread_footer(&MovementPlannerAgentNavmeshBounds_GetName_guard);
-        return MovementPlannerAgentNavmeshBounds_GetName_static_data;
-    } catch (...) {
-        throw;
-    }
+    static StaticFixedName name("NavMesh Bounds");
+    return (void*)&name;
 }

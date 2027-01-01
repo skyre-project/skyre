@@ -193,30 +193,26 @@ struct MusicSinkObj : BaseSink {
 // sub_1411b45f0: ctor-like init of object at a1 (vtbl, two sub-members at +0x10/+0x20, array header at +0x28/+0x30)
 BSMusicManager* BSMusicManager::InitSDM() {
     SKD_FN(1411b45f0);
-    try {
-        // Global tracks the object being constructed; -8 is a sentinel meaning null.
-        if (((char*)this) == (char*)-8)
-            g_pBSMusicManager = 0;
-        else
-            g_pBSMusicManager = this;
-        *(void**)this = BSMusicManager_vftable;
-        Struct_1411b45f0_sub10* sub10 = (Struct_1411b45f0_sub10*)&this->musicQueue;  // src: GUESS (medium) sub-object at +0x10
-        void* slot58 = sub10;  // src: GUESS (low) saved sub-object pointer
-        BSTArrayHeapAllocator_ctor((char*)sub10);
-        BSTArrayBase_ctor((char*)&sub10->arraySize);
-        void* args[4];  // src: GUESS (low) small arg block for sub_140ce09f0
-        args[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        args[1] = sub10;
-        BSTArrayBase_InitialReserve(&sub10->arraySize, (void***)args, 0, 8);
-        args[0] = BSTArrayBase_IAllocatorFunctor_vftable;
-        *(void**)&this->current = g_BSIMusicType;
-        this->pauseCount = 0;
-        slot58 = g_BSIMusicType;
-        BSTPriorityQueue_Insert((clib::BSTArray<void>*)sub10, (BSMusicEvent*)&slot58);
-        *(void**)&this->current = g_BSIMusicType;
-    } catch (...) {
-        throw;
-    }
+    // Global tracks the object being constructed; -8 is a sentinel meaning null.
+    if (((char*)this) == (char*)-8)
+        g_pBSMusicManager = 0;
+    else
+        g_pBSMusicManager = this;
+    *(void**)this = BSMusicManager_vftable;
+    Struct_1411b45f0_sub10* sub10 = (Struct_1411b45f0_sub10*)&this->musicQueue;  // src: GUESS (medium) sub-object at +0x10
+    void* slot58 = sub10;  // src: GUESS (low) saved sub-object pointer
+    BSTArrayHeapAllocator_ctor((char*)sub10);
+    BSTArrayBase_ctor((char*)&sub10->arraySize);
+    void* args[4];  // src: GUESS (low) small arg block for sub_140ce09f0
+    args[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+    args[1] = sub10;
+    BSTArrayBase_InitialReserve(&sub10->arraySize, (void***)args, 0, 8);
+    args[0] = BSTArrayBase_IAllocatorFunctor_vftable;
+    *(void**)&this->current = g_BSIMusicType;
+    this->pauseCount = 0;
+    slot58 = g_BSIMusicType;
+    BSTPriorityQueue_Insert((clib::BSTArray<void>*)sub10, (BSMusicEvent*)&slot58);
+    *(void**)&this->current = g_BSIMusicType;
     return this;  // src: GUESS (low)
 }
 
@@ -248,9 +244,7 @@ void BSMusicManager::Update() {
         if (stateKind == 4 && (curState->flags & 0x10) != 0) {
             void** slotRef = currentSlot;  // src: GUESS (low)
             curState->flags = curState->flags & 0xFFFFFFEF;
-            try {
-                BSTPriorityQueue_Remove((char*)queueSlot, &slotRef);
-            } catch (...) { throw; }
+            BSTPriorityQueue_Remove((char*)queueSlot, &slotRef);
             *currentSlot = off_1420D3CB0;
         } else if (stateKind == 0) {
             curState->DoPlay();  // src: GUESS (confidence: medium) (read off the code: vcall BSIMusicType)
@@ -276,9 +270,7 @@ void BSMusicManager::Update() {
         if ((nextFlags & 0x10) != 0) {
             void** slotRefNext = currentSlot;  // src: GUESS (low)
             nextState->nextFlags = nextFlags & 0xFFFFFFEF;
-            try {
-                BSTPriorityQueue_Remove((char*)queueSlot, &slotRefNext);
-            } catch (...) { throw; }
+            BSTPriorityQueue_Remove((char*)queueSlot, &slotRefNext);
         }
     }
     *currentSlot = queueFront;

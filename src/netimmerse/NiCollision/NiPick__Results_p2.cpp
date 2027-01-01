@@ -300,9 +300,7 @@ void* NiPick__Results::AddNew(BSTriShape* ref /* src: GUESS (medium) */) {
         }
     } else {
         Struct_140f22f60_newEntry* newEntry;  // src: GUESS (high)
-        try {
-            newEntry = (Struct_140f22f60_newEntry*)((long long (*)(unsigned int))NiBSScrapAdapter_AllocateFromBSScrap)(0x28);
-        } catch (...) { throw; }
+        newEntry = (Struct_140f22f60_newEntry*)((long long (*)(unsigned int))NiBSScrapAdapter_AllocateFromBSScrap)(0x28);
         entry = (char*)newEntry;
         newEntry->ref = 0;
         newEntry->pointX = NiPoint3_ZERO;
@@ -317,9 +315,7 @@ void* NiPick__Results::AddNew(BSTriShape* ref /* src: GUESS (medium) */) {
             newEntry->ref = ref;
         }
         // insert into the array at the cursor; the entry pointer is passed by address
-        try {
-            NiTArray_SetSize_230c0(&self->pickResults, self->pickResults._freeIdx, &entry /* src: GUESS (low) */);
-        } catch (...) { throw; }
+        NiTArray_SetSize_230c0(&self->pickResults, self->pickResults._freeIdx, &entry /* src: GUESS (low) */);
         entry = (char*)newEntry;
     }
     *(int*)&self->pickResults.resultsCount += 1;

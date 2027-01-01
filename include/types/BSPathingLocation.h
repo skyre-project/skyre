@@ -13,7 +13,6 @@ struct FindTriangleForLocationFilterCheckDeltaZ;  // classhdr: method type
 struct PathingStreamLoadGame;  // classhdr: method type
 struct PathingStreamSaveGame;  // classhdr: method type
 struct Struct_1412418c0;  // classhdr: method type
-struct Struct_141207fd0;  // classhdr: method type
 struct BSPathingCell;
 struct BSPathingLocation {
     SKD_METHOD void* SetLocationAndCell(int* arLocation /* name src: FO4_PDB */, void** aspCell /* name src: FO4_PDB */); // sub_1411b6cf0
@@ -43,7 +42,7 @@ struct BSPathingLocation {
     SKD_METHOD bool GetNavMeshAndTriangle(void* other__p, unsigned short* outValue /* src: GUESS (medium) */); // sub_1411b6ec0
     SKD_METHOD char GetNavMeshAndTriangle_1411b6f20(void* ctx__p, unsigned short* outId /* src: GUESS (high) */); // sub_1411b6f20
     SKD_METHOD bool GetFastNavMeshTriLocation(void* out__p); // sub_1411b6fc0
-    SKD_METHOD long long IsCloseTo(Struct_141207fd0* aOtherLoc /* name src: FO4_PDB */, float afTolerance /* name src: FO4_PDB */); // sub_1411b81a0
+    SKD_METHOD long long IsCloseTo(BSPathingLocation* aOtherLoc /* name src: FO4_PDB */, float afTolerance /* name src: FO4_PDB */); // sub_1411b81a0
     SKD_METHOD bool AreAllMeshesReachable();            // sub_1411b84b0
 
     // members: same offsets as in Fallout 4

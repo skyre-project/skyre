@@ -25,9 +25,9 @@ struct Struct_140a6caa0 {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD bool sub_140a6d1e0(void* container /* src: GUESS (low) */, unsigned int* dst /* src: GUESS (medium) */); // sub_140a6d1e0
-    SKD_METHOD long long sub_140a6d2f0(void* src__p);   // sub_140a6d2f0
+    __declspec(noinline) long long sub_140a6d2f0(void* src__p);   // sub_140a6d2f0
     SKD_METHOD BSPlatformRecord* sub_140a70080(const char* name /* src: GUESS (medium) */); // sub_140a70080
-    SKD_METHOD Struct_140a6caa0* Construct_140a6caa0(const char* src /* src: GUESS (high) */); // sub_140a6caa0
+    __declspec(noinline) Struct_140a6caa0* Construct_140a6caa0(const char* src /* src: GUESS (high) */); // sub_140a6caa0
 };
 
 static_assert(sizeof(Struct_140a6caa0) == 0x130, "Struct_140a6caa0 layout");

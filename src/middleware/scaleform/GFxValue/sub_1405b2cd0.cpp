@@ -1,7 +1,7 @@
 // name: ModManagerMenu_RateObject  // src: GUESS (confidence: low) (reads contentId and a rating and sends them to the requester)
 // locals: src: GUESS (confidence: medium) (named from their use)
 #include "types/IMessageBoxCallback.h"
-#include "types/Struct_140cf5a40.h"
+#include "types/GFxValue__ObjectInterface.h"
 #include "types/Struct_140571400.h"
 #include "types/ModManager__ReportMod_ConfirmCallback.h"
 #include "types/MessageBoxData.h"
@@ -34,7 +34,7 @@ extern "C" char DAT_1418f4858[];
 extern "C" char DAT_1418eee40[];
 extern "C" char DAT_1418f4868[];
 
-extern "C" bool GFxValue_ObjectInterface_GetMember(Struct_140cf5a40* ctx, VObj* obj, void* x, char* var, bool flag);
+extern "C" bool GFxValue_ObjectInterface_GetMember(GFxValue__ObjectInterface* ctx, VObj* obj, void* x, char* var, bool flag);
 extern "C" void GFxValue_ObjectInterface_ObjectAddRef(void* unused, char* tag, int* obj);  // 140cf6830
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
@@ -74,9 +74,9 @@ extern "C" long long sub_1405b2cd0(Struct_140571400* movieObject /* src: GUESS (
             char* unk10 = (char*)&modConfirmCallback->reportModObjectInterface;
             modConfirmCallback->reportModObjectInterface = 0;
             modConfirmCallback->reportModType = (int)p->typeFlags;
-            modConfirmCallback->reportModValue = movieObject->payload;
+            modConfirmCallback->reportModValue = (void*)movieObject->payload;
             if ((p->typeFlags & 0x40) != 0) {
-                Struct_140cf5a40* context = movieObject->objectInterface;
+                GFxValue__ObjectInterface* context = movieObject->objectInterface;
                 *(long long*)unk10 = (long long)movieObject->objectInterface;
                 GFxValue_ObjectInterface_ObjectAddRef(context, unk10, (int*)movieObject->payload);
             }

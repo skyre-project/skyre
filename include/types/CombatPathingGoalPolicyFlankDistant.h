@@ -9,5 +9,5 @@
 struct BGSLoadGameBuffer;  // classhdr: method type
 struct CombatPathingGoalPolicyFlankDistant {
     SKD_METHOD void LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */); // sub_14089b6a0
-    static SKD_METHOD int GetClassType();               // sub_14089d930
+    static __declspec(noinline) int GetClassType();               // sub_14089d930
 };

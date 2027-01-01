@@ -102,27 +102,25 @@ void ImageSpaceShaderParam::AllocateConstantGroups(int vertexCount /* src: GUESS
 ImageSpaceShaderParam* ImageSpaceShaderParam::Construct() {
     SKD_FN(14152ae10);
     ImageSpaceShaderParam* self = this;
-    try {
-        *(void**)self = vtbl_141b40a38;
-        this->filtermode = 0;
-        (*(unsigned char*)&this->SLIMode) = 0;
-        this->stencil = 0;
-        this->depthStencilStencilMode = 0;
-        // 0x40e00000 is the float 7.0f default
-        *(unsigned int*)&self->dofBlurRadius = 0x40e00000;
-        this->vertexConstantGroup = nullptr;
-        this->vertexConstantGroupSize = 0;
-        this->pixelConstantGroup = nullptr;
-        this->pixelConstantGroupSize = 0;
-        // barriers keep the sub-object construction ordered against the field stores
-        _ReadWriteBarrier();
-        new ((char*)&self->textures) Arr(vtbl_141b40a08);
-        _ReadWriteBarrier();
-        new ((char*)&self->textureFilterModes) Arr(vtbl_141b40a28);
-        _ReadWriteBarrier();
-        this->unk10 = 0;
-        this->unk18 = 0;
-    } catch (...) { throw; }
+    *(void**)self = vtbl_141b40a38;
+    this->filtermode = 0;
+    (*(unsigned char*)&this->SLIMode) = 0;
+    this->stencil = 0;
+    this->depthStencilStencilMode = 0;
+    // 0x40e00000 is the float 7.0f default
+    *(unsigned int*)&self->dofBlurRadius = 0x40e00000;
+    this->vertexConstantGroup = nullptr;
+    this->vertexConstantGroupSize = 0;
+    this->pixelConstantGroup = nullptr;
+    this->pixelConstantGroupSize = 0;
+    // barriers keep the sub-object construction ordered against the field stores
+    _ReadWriteBarrier();
+    new ((char*)&self->textures) Arr(vtbl_141b40a08);
+    _ReadWriteBarrier();
+    new ((char*)&self->textureFilterModes) Arr(vtbl_141b40a28);
+    _ReadWriteBarrier();
+    this->unk10 = 0;
+    this->unk18 = 0;
     return self;
 }
 
@@ -212,21 +210,17 @@ ImageSpaceShaderParam* ImageSpaceShaderParam::DeletingDtor(unsigned int flags /*
 // Releases two handles at self+0x30 / self+0x40 through the MM singleton, nulling each slot.
 void ImageSpaceShaderParam::ClearConstantGroup() {
     SKD_FN(14152afd0);
-    try {
-        Opaque_14152afd0_handle30* handle30 = (Opaque_14152afd0_handle30*)(this->vertexConstantGroup);  // src: GUESS (medium)
-        if (handle30) {
-            MemoryManager::Instance().Deallocate(handle30, false);
-            this->vertexConstantGroup = nullptr;
-            this->vertexConstantGroupSize = 0;
-        }
-        Opaque_14152afd0_handle40* handle40 = (Opaque_14152afd0_handle40*)(this->pixelConstantGroup);  // src: GUESS (medium)
-        if (handle40) {
-            MemoryManager::Instance().Deallocate(handle40, false);
-            this->pixelConstantGroup = nullptr;
-            this->pixelConstantGroupSize = 0;
-        }
-    } catch (...) {
-        throw;
+    Opaque_14152afd0_handle30* handle30 = (Opaque_14152afd0_handle30*)(this->vertexConstantGroup);  // src: GUESS (medium)
+    if (handle30) {
+        MemoryManager::Instance().Deallocate(handle30, false);
+        this->vertexConstantGroup = nullptr;
+        this->vertexConstantGroupSize = 0;
+    }
+    Opaque_14152afd0_handle40* handle40 = (Opaque_14152afd0_handle40*)(this->pixelConstantGroup);  // src: GUESS (medium)
+    if (handle40) {
+        MemoryManager::Instance().Deallocate(handle40, false);
+        this->pixelConstantGroup = nullptr;
+        this->pixelConstantGroupSize = 0;
     }
 }
 

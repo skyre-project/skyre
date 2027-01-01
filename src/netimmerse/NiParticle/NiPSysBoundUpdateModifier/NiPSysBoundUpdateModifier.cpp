@@ -176,14 +176,10 @@ NiPSysBoundUpdateModifier* NiPSysBoundUpdateModifier::Construct_140fa7fe0(const 
 // sub_140fa8060: NiPSysBoundUpdateModifier dtor body (vptr set, free member +0x38, tail-call base dtor)
 void NiPSysBoundUpdateModifier::Destruct_140fa8060() {
     SKD_FN(140fa8060);
-    try {
-        (*(void**)this) = NiPSysBoundUpdateModifier_vftable;
-        Opaque_140fa8060_heap* heap = (Opaque_140fa8060_heap*)this->skipBounds;  // src: GUESS (medium)
-        // free the member block owned at +0x38 before chaining to the base dtor
-        MemoryManager::Instance().Deallocate(heap, false);
-    } catch (...) {
-        throw;
-    }
+    (*(void**)this) = NiPSysBoundUpdateModifier_vftable;
+    Opaque_140fa8060_heap* heap = (Opaque_140fa8060_heap*)this->skipBounds;  // src: GUESS (medium)
+    // free the member block owned at +0x38 before chaining to the base dtor
+    MemoryManager::Instance().Deallocate(heap, false);
     this->Destruct();
 }
 
@@ -344,37 +340,35 @@ NiPSysBoundUpdateModifier* NiPSysBoundUpdateModifier::DeletingDtor(unsigned int 
 void NiPSysBoundUpdateModifier::SetUpdateSkip(short newCount /* src: GUESS (high) (parameter n, stored to self->count) */) {
     SKD_FN(140fa8f20);
     NiPSysBoundUpdateModifier* self = this;
-    try {
-        self->updateSkip = newCount;
-        Opaque_140fa8f20_oldData* oldData = (Opaque_140fa8f20_oldData*)self->skipBounds;  // src: GUESS (high) (read from self->data before free)
-        MemoryManager::Instance().Deallocate(oldData, 0);
-        short elemCount = 1;  // src: GUESS (medium) (minimum of one element)
-        if (newCount > 1) elemCount = newCount;
-        long long total = elemCount;  // src: GUESS (medium) (element count widened)
-        unsigned long long mulHi;  // src: GUESS (medium) (high half of 128-bit multiply)
-        unsigned long long mulLo = _umul128(total, 0x10, &mulHi);
-        u64 byteSize = mulHi ? ~0ULL : mulLo;  // src: GUESS (medium) (saturates on overflow)
-        V4* elems = (V4*)MemoryManager::Instance().Allocate(byteSize, 0, 0);  // src: GUESS (high) (new element array)
-        if (elems) {
-            V4* cur = elems;  // src: GUESS (medium) (walking pointer)
-            for (long long remaining = total; remaining; --remaining, ++cur) {  // src: GUESS (medium) (loop counter)
-                cur->x = NiPoint3_ZERO;
-                cur->y = g_HighProcessData_ctor_float;
-                cur->z = g_HighProcessData_ctor_float_2;
-                cur->w = 0;
-            }
-        } else {
-            elems = 0;
+    self->updateSkip = newCount;
+    Opaque_140fa8f20_oldData* oldData = (Opaque_140fa8f20_oldData*)self->skipBounds;  // src: GUESS (high) (read from self->data before free)
+    MemoryManager::Instance().Deallocate(oldData, 0);
+    short elemCount = 1;  // src: GUESS (medium) (minimum of one element)
+    if (newCount > 1) elemCount = newCount;
+    long long total = elemCount;  // src: GUESS (medium) (element count widened)
+    unsigned long long mulHi;  // src: GUESS (medium) (high half of 128-bit multiply)
+    unsigned long long mulLo = _umul128(total, 0x10, &mulHi);
+    u64 byteSize = mulHi ? ~0ULL : mulLo;  // src: GUESS (medium) (saturates on overflow)
+    V4* elems = (V4*)MemoryManager::Instance().Allocate(byteSize, 0, 0);  // src: GUESS (high) (new element array)
+    if (elems) {
+        V4* cur = elems;  // src: GUESS (medium) (walking pointer)
+        for (long long remaining = total; remaining; --remaining, ++cur) {  // src: GUESS (medium) (loop counter)
+            cur->x = NiPoint3_ZERO;
+            cur->y = g_HighProcessData_ctor_float;
+            cur->z = g_HighProcessData_ctor_float_2;
+            cur->w = 0;
         }
-        self->skipBounds = elems;
-        for (long long idx = 0; idx < total; ++idx) {  // src: GUESS (medium) (loop index)
-            V4* dst = (V4*)self->skipBounds;  // src: GUESS (medium) (reloaded element base)
-            dst[idx].x = NiPoint3_ZERO;
-            dst[idx].y = g_HighProcessData_ctor_float;
-            dst[idx].z = g_HighProcessData_ctor_float_2;
-            dst[idx].w = 0;
-        }
-    } catch (...) { throw; }
+    } else {
+        elems = 0;
+    }
+    self->skipBounds = elems;
+    for (long long idx = 0; idx < total; ++idx) {  // src: GUESS (medium) (loop index)
+        V4* dst = (V4*)self->skipBounds;  // src: GUESS (medium) (reloaded element base)
+        dst[idx].x = NiPoint3_ZERO;
+        dst[idx].y = g_HighProcessData_ctor_float;
+        dst[idx].z = g_HighProcessData_ctor_float_2;
+        dst[idx].w = 0;
+    }
 }
 
 // sub_140fa7d70  name: NiPSysBoundUpdateModifier::CopyMembers  // src: FO4_PDB (NiPSysBoundUpdateModifier::CopyMembers, exact hash of the masked bytes, unique on both sides)

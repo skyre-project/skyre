@@ -1,10 +1,14 @@
 // name: DestroyStaticEventSource_1432504f0  // src: GUESS (confidence: medium) (destroys the three sink lists of the static that sub_1407b4740 builds)
-// Runs at exit: destroys the static event source that sub_1407b4740 creates.
-#include "bst_event_source_destroy.h"
+// Runs when the game ends: destroys a static event source.
+#include "event_source_at_exit.h"
 #include "global_names.h"  // global names
 
-extern "C" clib::BSTEventSource DAT_1432504f0;
+extern "C" event_source::SourceAtExit DAT_1432504f0;
 
 extern "C" void sub_14179e750() {
-    bsevent::Destroy(SpellAttack_QEventSource_static_data);
+    try {
+        event_source::DestroyAtExit(SpellAttack_QEventSource_static_data);
+    } catch (...) {
+        throw;
+    }
 }

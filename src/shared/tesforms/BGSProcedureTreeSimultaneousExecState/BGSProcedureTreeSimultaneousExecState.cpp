@@ -231,66 +231,62 @@ void** BGSProcedureTreeSimultaneousExecState::Destruct() {
 // BGSProcedureTreeSimultaneousExecState teardown: clear procedure-tree slots, reset vptr, conditional delete (bit0 of flags).
 BGSProcedureTreeSimultaneousExecState* BGSProcedureTreeSimultaneousExecState::DeletingDtor(int flags /* src: GUESS (medium) */) {
     SKD_FN(140459160);
-    try {
-        int savedFlags = flags;
-        char curFlags = flags;
-        unsigned hash;
-        (*(void**)(this)) = BGSProcedureTreeSimultaneousExecState_vftable;
+    int savedFlags = flags;
+    char curFlags = flags;
+    unsigned hash;
+    (*(void**)(this)) = BGSProcedureTreeSimultaneousExecState_vftable;
 
-        unsigned size = this->childInfoA.size;
-        void** first = 0;
-        void** last = 0;
-        if (size) {
-            first = (void**)(*(void**)&this->childInfoA);
-            last = first + 2 * size;
-        }
-        if (first != last) {
-            void** cursor = first + 1;
-            do {
-                BGSProcedureGuardExecState* procedureGuardExecState = (BGSProcedureGuardExecState*)*cursor;  // src: GUESS (confidence: medium) (read off the code: v8 -> BGSProcedureGuardExecState)
-                if (procedureGuardExecState) {
-                    Struct_140459160_v9* procedure = (Struct_140459160_v9*)((void* (*)(void*))(*(const IProcedureTreeExecState_vtbl**)procedureGuardExecState)->QType)(procedureGuardExecState);
-                    Struct_140459160_v11* aiProcedureManager = (Struct_140459160_v11*)BGSProcedureTreeExecStateFactory_QInstance();
-                    BSCRC32_CRC_8Bytes(&hash, (unsigned long long)procedure->typeName);
-                    Opaque_140459160_v12* unk1820 = (Opaque_140459160_v12*)aiProcedureManager->creatorTable;
-                    if (unk1820) {
-                        unsigned long long idx = (unsigned long long)(aiProcedureManager->bucketCount - 1) & (unsigned long long)hash;
-                        Struct_140459160_v13* unk10 = &((Struct_140459160_v13*)unk1820)[idx];
-                        if (unk10->next) {
-                            while (unk10->key != procedure->typeName) {
-                                unk10 = (Struct_140459160_v13*)unk10->next;
-                                if ((void**)unk10 == (void**)aiProcedureManager->sentinel)
-                                    goto LABEL_14;
-                            }
-                            BSTDerivedCreator* unk08 = (BSTDerivedCreator*)unk10->factory;
-                            if (unk08)
-                                unk08->Destroy(procedureGuardExecState);
+    unsigned size = this->childInfoA.size;
+    void** first = 0;
+    void** last = 0;
+    if (size) {
+        first = (void**)(*(void**)&this->childInfoA);
+        last = first + 2 * size;
+    }
+    if (first != last) {
+        void** cursor = first + 1;
+        do {
+            BGSProcedureGuardExecState* procedureGuardExecState = (BGSProcedureGuardExecState*)*cursor;  // src: GUESS (confidence: medium) (read off the code: v8 -> BGSProcedureGuardExecState)
+            if (procedureGuardExecState) {
+                Struct_140459160_v9* procedure = (Struct_140459160_v9*)((void* (*)(void*))(*(const IProcedureTreeExecState_vtbl**)procedureGuardExecState)->QType)(procedureGuardExecState);
+                Struct_140459160_v11* aiProcedureManager = (Struct_140459160_v11*)BGSProcedureTreeExecStateFactory_QInstance();
+                BSCRC32_CRC_8Bytes(&hash, (unsigned long long)procedure->typeName);
+                Opaque_140459160_v12* unk1820 = (Opaque_140459160_v12*)aiProcedureManager->creatorTable;
+                if (unk1820) {
+                    unsigned long long idx = (unsigned long long)(aiProcedureManager->bucketCount - 1) & (unsigned long long)hash;
+                    Struct_140459160_v13* unk10 = &((Struct_140459160_v13*)unk1820)[idx];
+                    if (unk10->next) {
+                        while (unk10->key != procedure->typeName) {
+                            unk10 = (Struct_140459160_v13*)unk10->next;
+                            if ((void**)unk10 == (void**)aiProcedureManager->sentinel)
+                                goto LABEL_14;
                         }
+                        BSTDerivedCreator* unk08 = (BSTDerivedCreator*)unk10->factory;
+                        if (unk08)
+                            unk08->Destroy(procedureGuardExecState);
                     }
                 }
-            LABEL_14:
-                *cursor = 0;
-                cursor += 2;
-            } while (cursor - 1 != last);
-            curFlags = savedFlags;
-        }
-        if (*(void**)&this->childInfoA) {
-            BSTArrayHeapAllocator_Deallocate((void**)&this->childInfoA);
-            this->childInfoA.size = 0;
-        }
-        if (*(void**)&this->childInfoA) {
-            BSTArrayHeapAllocator_Deallocate((void**)&this->childInfoA);
-            this->childInfoA.size = 0;
-        }
-        BSTArrayBase_dtor_e0ca0();
-        BSTArrayHeapAllocator_dtor();
-        (*(void**)(this)) = IProcedureTreeExecState_vftable;
-        if ((curFlags & 1) != 0)
-            operator_delete_sized(this, 0x20);
-        return this;
-    } catch (...) {
-        throw;
+            }
+        LABEL_14:
+            *cursor = 0;
+            cursor += 2;
+        } while (cursor - 1 != last);
+        curFlags = savedFlags;
     }
+    if (*(void**)&this->childInfoA) {
+        BSTArrayHeapAllocator_Deallocate((void**)&this->childInfoA);
+        this->childInfoA.size = 0;
+    }
+    if (*(void**)&this->childInfoA) {
+        BSTArrayHeapAllocator_Deallocate((void**)&this->childInfoA);
+        this->childInfoA.size = 0;
+    }
+    BSTArrayBase_dtor_e0ca0();
+    BSTArrayHeapAllocator_dtor();
+    (*(void**)(this)) = IProcedureTreeExecState_vftable;
+    if ((curFlags & 1) != 0)
+        operator_delete_sized(this, 0x20);
+    return this;
 }
 
 // sub_140459510  name: BGSProcedureTreeSimultaneousExecState::CleanUp  // src: LE_MAP (?CleanUp@BGSProcedureTreeSimultaneousExecState@@UAEXAAVBGSProcedureCleanUpContext@@@Z, matched by vtable slot 0x1 of BGSProcedureTreeSimultaneousExecState)

@@ -98,7 +98,7 @@ struct BGSLensFlare : public TESForm {
     clib::BSTArray<BSLensFlareSpriteRenderData*> sprites; // 28  BSTArray<NiPointer<BSLensFlareSpriteRenderData>>
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BGSLensFlare* Construct();               // sub_1402629c0
+    __declspec(noinline) BGSLensFlare* Construct();               // sub_1402629c0
     SKD_METHOD void Destruct();                         // sub_140262a70
     SKD_METHOD void* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140263000
 };

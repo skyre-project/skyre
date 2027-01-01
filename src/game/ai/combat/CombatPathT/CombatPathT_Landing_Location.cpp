@@ -2,6 +2,7 @@
 // retail proves their `this` is a CombatPathT_Landing_Location (it reaches members CombatPathT_Landing_Location has beyond its CombatPathT part, or passes
 // `this` to such a method). Methods of CombatPathT's class files keep their address tags and SKD_FN markers.
 #include "polymorphic_object.h"
+struct BSPathingRequest;
 #include "types/PathingRequestFlyLand.h"
 #include "types/MemoryManager.h"
 #include "types/BGSSaveGameBuffer.h"
@@ -52,9 +53,8 @@ extern "C" void CombatPath_Queue(CombatPath* self);  // 1408d8fd0
 extern "C" void CombatPathDestinationLocation_LoadGame(void* self, BGSLoadGameBuffer* r);  // 1408db940
 extern "C" void CombatPath_dtor_d8c20(CombatPath* self, void* p2, void* p3, void* p4);  // 1408d8c20
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-struct Struct_1408dc9d0;
 extern "C" void* DAT_143254a80;
-extern "C" unsigned char CombatPathManager_QueueRequest(long long owner, long long payload, Struct_1408dc9d0* keyPtr);
+extern "C" unsigned char CombatPathManager_QueueRequest(long long owner, long long payload, BSPathingRequest** keyPtr);
 extern "C" void BSPathingRequest_CopyTo(long long src, BSPathingRequest* dst);  // 1411cbb10
 extern "C" void CombatPathRequestLanding_SaveGame(void* self, BGSSaveGameBuffer* w);  // 1408db1a0
 extern "C" void* CombatPathRequestLanding_LoadGame(void* self, BGSLoadGameBuffer* r);  // 1408db240
@@ -92,7 +92,7 @@ unsigned int CombatPathT_Landing_Location::SubmitPathRequest() {
     BSPathingRequest* refCopy = ref;  // src: GUESS (medium)
     if (ref)
         _InterlockedIncrement((volatile long*)&ref->_refCount);
-    unsigned char result = CombatPathManager_QueueRequest((long long)CombatPathManager_pInstance, (long long)this, (Struct_1408dc9d0*)&refCopy);  // src: GUESS (medium)
+    unsigned char result = CombatPathManager_QueueRequest((long long)CombatPathManager_pInstance, (long long)this, (BSPathingRequest**)&refCopy);  // src: GUESS (medium)
     BSPathingRequest* held = refCopy;  // src: GUESS (medium)
     // drop the extra reference taken for the call; free on last release
     if (held && _InterlockedExchangeAdd((volatile long*)&held->_refCount, -1) == 1)

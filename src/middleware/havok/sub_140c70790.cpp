@@ -3,7 +3,7 @@
 #include <windows.h>
 #include <intrin.h>
 #include <stdint.h>
-#include "types/Struct_140ab59a0.h"
+#include "types/hkCachedHashMap.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -49,7 +49,7 @@ struct ArrData;
 
 extern "C" char DAT_1420bce08[];
 extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
-extern "C" Struct_140ab59a0* hkCachedHashMap_ctor_b5560(void** out);  // 140ab5560
+extern "C" hkCachedHashMap* hkCachedHashMap_ctor_b5560(void** out);  // 140ab5560
 extern "C" int hkMapBase_hkDataObject_Handle_int_HandleOps_insert(void* self, void* alloc, unsigned long long* key, int val);  // 140c71320
 
 // locals: src: GUESS (confidence: medium) (named from their use)

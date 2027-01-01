@@ -135,25 +135,21 @@ struct RefHold {
 // sub_1407b94a0  name: EscortActorPackageData::~EscortActorPackageData  // src: FO4_PDB (order: between 1407b9460 and 1407b9550; position, same number of functions between, no other candidate close, 2 direct neighbours paired; FO4 size 179, here 163)
 void EscortActorPackageData::Destruct() {
     SKD_FN(1407b94a0);
-    try {
-        *(void**)this = EscortActorPackageData_vftable;  // reset vtable before freeing owned nodes
-        Struct_1407b94a0_entry* entry = (Struct_1407b94a0_entry*)((Struct_1407b94a0_this*)this)->nextNode;  // src: GUESS (medium)
-        while (entry) {
-            void** nextField = (void**)&entry->next;  // src: GUESS (medium)
-            entry = (Struct_1407b94a0_entry*)*nextField;
-            *nextField = 0;
-            Opaque_1407b94a0_old* old = (Opaque_1407b94a0_old*)((Struct_1407b94a0_this*)this)->nextNode;  // src: GUESS (low)
-            if (old) {
-                EscortActorPackageData_ClearNodeList(old);
-                operator_delete_sized(old, 0x10);
-            }
-            ((Struct_1407b94a0_this*)this)->nextNode = entry;
+    *(void**)this = EscortActorPackageData_vftable;  // reset vtable before freeing owned nodes
+    Struct_1407b94a0_entry* entry = (Struct_1407b94a0_entry*)((Struct_1407b94a0_this*)this)->nextNode;  // src: GUESS (medium)
+    while (entry) {
+        void** nextField = (void**)&entry->next;  // src: GUESS (medium)
+        entry = (Struct_1407b94a0_entry*)*nextField;
+        *nextField = 0;
+        Opaque_1407b94a0_old* old = (Opaque_1407b94a0_old*)((Struct_1407b94a0_this*)this)->nextNode;  // src: GUESS (low)
+        if (old) {
+            EscortActorPackageData_ClearNodeList(old);
+            operator_delete_sized(old, 0x10);
         }
-        ((Struct_1407b94a0_this*)this)->firstHandle = 0;
-        EscortActorPackageData_ClearNodeList(&((Struct_1407b94a0_this*)this)->firstHandle);
-    } catch (...) {
-        throw;
+        ((Struct_1407b94a0_this*)this)->nextNode = entry;
     }
+    ((Struct_1407b94a0_this*)this)->firstHandle = 0;
+    EscortActorPackageData_ClearNodeList(&((Struct_1407b94a0_this*)this)->firstHandle);
     ActorPackageData_dtor(this);
 }
 

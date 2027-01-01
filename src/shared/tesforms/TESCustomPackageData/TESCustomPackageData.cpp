@@ -5,7 +5,7 @@
 #include "types/Character.h"
 #include "types/PackageTarget.h"
 #include "types/Struct_14049ed10.h"
-#include "types/Struct_14044bcd0.h"
+#include "types/BGSPackageDataList.h"
 #include "types/IAIWorldLocationHandle.h"
 #include "types/BGSPackageDataLocation.h"
 #include "types/BGSProcedureTyped.h"
@@ -223,7 +223,7 @@ extern "C" char DAT_1418d5988[];
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" BGSProcedureTyped* BSTCreateFactoryManager_BSFixedString_IProcedure_256_Create(unsigned long long* key);  // 140472700
-extern "C" void BGSProcedureBase_ParameterArray_SetIndexMode(char* self, Struct_14044bcd0* ctx);  // 14045c550
+extern "C" void BGSProcedureBase_ParameterArray_SetIndexMode(char* self, BGSPackageDataList* ctx);  // 14045c550
 extern "C" long long BGSProcedureBase_ParameterArray_SetParamByUID(void* buffer, unsigned int index, char value);  // 14045c600
 extern "C" char DAT_1431ec988[];
 namespace {
@@ -507,7 +507,7 @@ long long TESCustomPackageData::BuildKeepAnEyeOnProcedureTree() {
     handle->SetProcedure(pursueForm);
     *(void**)&this->procedureTree = handle;
     pursueForm->SetSuccessCompletesPackage(true);
-    BGSProcedureBase_ParameterArray_SetIndexMode((char*)&pursueForm->parameters, (Struct_14044bcd0*)&this->data);
+    BGSProcedureBase_ParameterArray_SetIndexMode((char*)&pursueForm->parameters, (BGSPackageDataList*)&this->data);
     BGSProcedureBase_ParameterArray_SetParamByUID(&pursueForm->parameters, 0u, 0);
     BGSProcedureBase_ParameterArray_SetParamByUID(&pursueForm->parameters, 1u, 1);
     BGSProcedureBase_ParameterArray_SetParamByUID(&pursueForm->parameters, 2u, 2);
@@ -567,7 +567,7 @@ void TESCustomPackageData::BuildWarnToLeaveProcedureTree() {
     obj->SetProcedure(lookup);
     *(void**)&this->procedureTree = obj;
     lookup->SetSuccessCompletesPackage(true);
-    BGSProcedureBase_ParameterArray_SetIndexMode((char*)&lookup->parameters, (Struct_14044bcd0*)&this->data);
+    BGSProcedureBase_ParameterArray_SetIndexMode((char*)&lookup->parameters, (BGSPackageDataList*)&this->data);
     BGSProcedureBase_ParameterArray_SetParamByUID(&lookup->parameters, 0u, 0);
     BGSProcedureBase_ParameterArray_SetParamByUID(&lookup->parameters, 1u, 1);
     BGSProcedureBase_ParameterArray_SetParamByUID(&lookup->parameters, 3u, 2);
@@ -606,7 +606,7 @@ void TESCustomPackageData::CreateEscortFollowerPackage(char* sourceRef /* src: G
     unsigned* sourceBuf = ((TESObjectREFR*)sourceRef)->GetHandle(&outVal);  // src: GUESS (low)
     PackageTarget_SetTargReferenceHandle((char*)head, (char*)sourceBuf);
 
-    Struct_14044bcd0* procList = (Struct_14044bcd0*)&this->data;  // src: GUESS (medium) - list head inside procedure
+    BGSPackageDataList* procList = (BGSPackageDataList*)&this->data;  // src: GUESS (medium) - list head inside procedure
     ((unsigned char (*)(char* a1, void* a2, unsigned char a3))BGSPackageDataList_Add)((char*)procList, nodeBase, 0xFF);
 
     char* wrapper = nullptr;  // src: GUESS (medium) - NodeWrapper allocated when callback path runs

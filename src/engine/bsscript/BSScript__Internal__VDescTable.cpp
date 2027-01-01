@@ -37,15 +37,8 @@ struct Struct_1414dd140_src {
 static_assert(sizeof(Struct_1414dd140_src) == 0xC, "Struct_1414dd140_src layout");
 }
 namespace {
-// Struct_1414dd140_dst: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// BSScript__Internal__VDescTable: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of BSScript::Internal::VDescTable at the same offsets
-struct Struct_1414dd140_dst {
-    long long entries;                    // 00
-    unsigned short paramCount;               // 08
-    unsigned short totalEntryCount;               // 0A
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1414dd140_dst) == 0x10, "Struct_1414dd140_dst layout");
 }
 
 // sub_1414dcff0  name: BSScript::Internal::VDescTable::VDescTable  // src: LE_MAP (??0VDescTable@Internal@BSScript@@QAE@II@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
@@ -98,9 +91,9 @@ void BSScript__Internal__VDescTable::RemoveTable() {
 // Releases the array held by *dst (if any), moves the 16-byte handle from src into dst, and clears src.
 long long BSScript__Internal__VDescTable::Adopt(void* src__p) {
     SKD_FN(1414dd140);
-    Struct_1414dd140_dst* dst /* src: GUESS (medium) */ = (Struct_1414dd140_dst*)this;
+    BSScript__Internal__VDescTable* dst /* src: GUESS (medium) */ = (BSScript__Internal__VDescTable*)this;
     Struct_1414dd140_src* src /* src: GUESS (medium) */ = (Struct_1414dd140_src*)src__p;
-    long long arrayPtr = dst->entries;  // src: GUESS (medium)
+    long long arrayPtr = (long long)dst->entries;  // src: GUESS (medium)
     if (arrayPtr) {
         long long* arrayHeader = (long long*)(arrayPtr - 8);  // src: GUESS (medium)  element count stored 8 bytes before data
         // Destroy each element, then free the block that starts at the count header.
@@ -109,7 +102,7 @@ long long BSScript__Internal__VDescTable::Adopt(void* src__p) {
         dst->entries = 0;
     }
     // Move the handle: copy the data pointer, the 16-bit field at +8, and the 16-bit field at +0xa.
-    dst->entries = *(long long*)src;
+    dst->entries = (void*)*(long long*)src;
     dst->paramCount = src->paramCount;
     unsigned short bits = src->totalEntryCount;  // src: GUESS (low)
     dst->totalEntryCount = bits;

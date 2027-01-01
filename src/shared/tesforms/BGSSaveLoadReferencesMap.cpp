@@ -419,57 +419,53 @@ long long BGSSaveLoadReferencesMap::Clear() {
     SKD_FN(140631870);
     Struct_140631870_self* self /* src: GUESS (medium) */ = (Struct_140631870_self*)this;
     long long retval;  // src: GUESS (medium)
-    try {
-        Struct_140631870_entries* entries = (Struct_140631870_entries*)self->entries;  // src: GUESS (medium)
-        int count;  // src: GUESS (medium)
-        if (entries) {
+    Struct_140631870_entries* entries = (Struct_140631870_entries*)self->entries;  // src: GUESS (medium)
+    int count;  // src: GUESS (medium)
+    if (entries) {
+        count = self->firstCapacity;
+        if (count) {
+            do {
+                --count;
+                if (entries->next) {
+                    BSTScatterTable_NoOpFunctor(entries, ((Struct_140631870_entries_2*)entries)->mappedValue);
+                    entries->next = 0;
+                }
+                ++entries;
+            } while (count);
             count = self->firstCapacity;
-            if (count) {
-                do {
-                    --count;
-                    if (entries->next) {
-                        BSTScatterTable_NoOpFunctor(entries, ((Struct_140631870_entries_2*)entries)->mappedValue);
-                        entries->next = 0;
-                    }
-                    ++entries;
-                } while (count);
-                count = self->firstCapacity;
-            }
-        } else {
-            self->firstCapacity = 0;
-            count = 0;
         }
-        self->firstFreeCount = count;
-        self->firstLastFreeIndex = count;
-        retval = BGSCellNumericIDArrayMap_Clear(&self->cellArrayMap);  // src: GUESS (low)
-        Struct_140631870_records* records = (Struct_140631870_records*)self->records;  // src: GUESS (medium)
-        if (records) {
-            int recordCount = self->thirdCapacity;  // src: GUESS (medium)
-            if (recordCount) {
-                long long* rec = &records->next;  // src: GUESS (medium)
-                do {
-                    --recordCount;
-                    if (*rec) {
-                        Struct_140631870_obj* obj = (Struct_140631870_obj*)rec[-1];  // src: GUESS (medium)
-                        if (obj) {
-                            BGSCellNumericIDArrayMap_Clear(obj);
-                            ElementArray_Clear(&obj->elementArray);
-                            retval = ((long long (*)(void*, unsigned))operator_delete_sized)(obj, 0x30);
-                        }
-                        *rec = 0;
+    } else {
+        self->firstCapacity = 0;
+        count = 0;
+    }
+    self->firstFreeCount = count;
+    self->firstLastFreeIndex = count;
+    retval = BGSCellNumericIDArrayMap_Clear(&self->cellArrayMap);  // src: GUESS (low)
+    Struct_140631870_records* records = (Struct_140631870_records*)self->records;  // src: GUESS (medium)
+    if (records) {
+        int recordCount = self->thirdCapacity;  // src: GUESS (medium)
+        if (recordCount) {
+            long long* rec = &records->next;  // src: GUESS (medium)
+            do {
+                --recordCount;
+                if (*rec) {
+                    Struct_140631870_obj* obj = (Struct_140631870_obj*)rec[-1];  // src: GUESS (medium)
+                    if (obj) {
+                        BGSCellNumericIDArrayMap_Clear(obj);
+                        ElementArray_Clear(&obj->elementArray);
+                        retval = ((long long (*)(void*, unsigned))operator_delete_sized)(obj, 0x30);
                     }
-                    rec += 3;
-                } while (recordCount);
-                recordCount = self->thirdCapacity;
-            }
-            self->thirdFreeCount = recordCount;
-            self->thirdLastFreeIndex = recordCount;
-        } else {
-            *(long long*)&self->thirdCapacity = 0;
-            self->thirdLastFreeIndex = 0;
+                    *rec = 0;
+                }
+                rec += 3;
+            } while (recordCount);
+            recordCount = self->thirdCapacity;
         }
-    } catch (...) {
-        throw;
+        self->thirdFreeCount = recordCount;
+        self->thirdLastFreeIndex = recordCount;
+    } else {
+        *(long long*)&self->thirdCapacity = 0;
+        self->thirdLastFreeIndex = 0;
     }
     return retval;  // src: GUESS (low)
 }
@@ -648,62 +644,58 @@ char* BGSSaveLoadReferencesMap::Init() {
 long long BGSSaveLoadReferencesMap::Reset() {
     SKD_FN(140631740);
     Struct_140631740_self* self /* src: GUESS (medium) */ = (Struct_140631740_self*)this;
-    try {
-        Struct_140631740_slots* slots = (Struct_140631740_slots*)self->slots;  // src: GUESS (medium)
-        int slotCount;  // src: GUESS (medium)
-        if (slots) {
+    Struct_140631740_slots* slots = (Struct_140631740_slots*)self->slots;  // src: GUESS (medium)
+    int slotCount;  // src: GUESS (medium)
+    if (slots) {
+        slotCount = self->slotCapacity;
+        if (slotCount) {
+            do {
+                --slotCount;
+                if (slots->next) {
+                    BSTScatterTable_NoOpFunctor(slots, ((Struct_140631740_slots_2*)slots)->unk04);
+                    slots->next = 0;
+                }
+                ++slots;
+            } while (slotCount);
             slotCount = self->slotCapacity;
-            if (slotCount) {
-                do {
-                    --slotCount;
-                    if (slots->next) {
-                        BSTScatterTable_NoOpFunctor(slots, ((Struct_140631740_slots_2*)slots)->unk04);
-                        slots->next = 0;
-                    }
-                    ++slots;
-                } while (slotCount);
-                slotCount = self->slotCapacity;
-            }
-        } else {
-            self->slotCapacity = 0;
-            slotCount = 0;
         }
-        self->slotFreeCount = slotCount;
-        self->slotLastFree = slotCount;
-        BGSCellNumericIDArrayMap_Clear(&self->cellArrayMap);
-
-        Struct_140631740_entries* entries = (Struct_140631740_entries*)self->entries;  // src: GUESS (medium)
-        int entryCount;  // src: GUESS (medium)
-        if (entries) {
-            entryCount = self->entryCapacity;
-            if (entryCount) {
-                unsigned long long* cursor = &entries->next;  // src: GUESS (medium)
-                do {
-                    --entryCount;
-                    if (*cursor) {
-                        Struct_140631740_member* member = (Struct_140631740_member*)RECORD_OF(HashTableSlot, next, cursor)->value;  // src: GUESS (medium)
-                        if (member) {
-                            BGSCellNumericIDArrayMap_Clear(member);
-                            ElementArray_Clear(&member->elements);
-                            ((void (*)(void*, unsigned long long))operator_delete_sized)(member, 0x30);
-                        }
-                        *cursor = 0;
-                    }
-                    cursor += 3;
-                } while (entryCount);
-                entryCount = self->entryCapacity;
-            }
-        } else {
-            self->entryCapacity = 0;
-            entryCount = 0;
-        }
-        self->entryFreeCount = entryCount;
-        self->entryLastFree = entryCount;
-        sub_140632550(&self->entryMap);
-        BGSCellNumericIDArrayMap_Clear(&self->cellArrayMap);
-        ElementArray_Clear(&self->elements);
-        return BSTHashMap_dtor_93b10(&self->hashMap);
-    } catch (...) {
-        throw;
+    } else {
+        self->slotCapacity = 0;
+        slotCount = 0;
     }
+    self->slotFreeCount = slotCount;
+    self->slotLastFree = slotCount;
+    BGSCellNumericIDArrayMap_Clear(&self->cellArrayMap);
+
+    Struct_140631740_entries* entries = (Struct_140631740_entries*)self->entries;  // src: GUESS (medium)
+    int entryCount;  // src: GUESS (medium)
+    if (entries) {
+        entryCount = self->entryCapacity;
+        if (entryCount) {
+            unsigned long long* cursor = &entries->next;  // src: GUESS (medium)
+            do {
+                --entryCount;
+                if (*cursor) {
+                    Struct_140631740_member* member = (Struct_140631740_member*)RECORD_OF(HashTableSlot, next, cursor)->value;  // src: GUESS (medium)
+                    if (member) {
+                        BGSCellNumericIDArrayMap_Clear(member);
+                        ElementArray_Clear(&member->elements);
+                        ((void (*)(void*, unsigned long long))operator_delete_sized)(member, 0x30);
+                    }
+                    *cursor = 0;
+                }
+                cursor += 3;
+            } while (entryCount);
+            entryCount = self->entryCapacity;
+        }
+    } else {
+        self->entryCapacity = 0;
+        entryCount = 0;
+    }
+    self->entryFreeCount = entryCount;
+    self->entryLastFree = entryCount;
+    sub_140632550(&self->entryMap);
+    BGSCellNumericIDArrayMap_Clear(&self->cellArrayMap);
+    ElementArray_Clear(&self->elements);
+    return BSTHashMap_dtor_93b10(&self->hashMap);
 }

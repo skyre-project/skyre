@@ -29,17 +29,6 @@ struct BSPSysStripUpdateModifier : NiPSysModifier {
 }
 }  // namespace made
 extern "C" char DAT_141a72fa8[];
-namespace {
-struct TagScope {
-    unsigned* p;
-    unsigned old;
-    TagScope(unsigned* q) : p(q) {
-        old = *q;
-        *q = 0x3d;
-    }
-    ~TagScope() { *p = old; }
-};
-}
 extern "C" char** BSFixedString_ctor_b0f90(char** out /* src: GUESS (medium) */, const char* str /* src: GUESS (high) */);  // 140eb0f90
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 namespace {
@@ -56,19 +45,10 @@ struct MemoryManager;
 // sub_141002890  name: BSPSysStripUpdateModifier::CreateClone  // src: FO4_PDB (BSPSysStripUpdateModifier::CreateClone, vttail_end sim 0.67)
 void* BSPSysStripUpdateModifier::CreateClone(char* ctx /* src: GUESS (low) */) {
     SKD_FN(141002890);
-    unsigned* tagSlot = &tls_memContext;  // this: GUESS (low)
-    TagScope tagGuard(tagSlot);  // this: GUESS (low) // sets a TLS tag for the call, restored on scope exit
-    BSPSysStripUpdateModifier* result;  // this: GUESS (medium)
-    BSPSysStripUpdateModifier* mem = (BSPSysStripUpdateModifier*)MemoryManager::Instance().Allocate(0x38, 0, 0);  // this: GUESS (medium)
-    result = mem;
-    if (mem) {
-        mem->Construct_140fa12b0();
-        *(void**)mem = BSPSysStripUpdateModifier_vftable;
-    } else {
-        result = nullptr;
-    }
-    this->CopyMembers(result, ctx);
-    return result;
+    AutoMemContext context(MC_GB_SYSTEM);
+    BSPSysStripUpdateModifier* clone = (BSPSysStripUpdateModifier*)new made::BSPSysStripUpdateModifier;
+    this->CopyMembers(clone, ctx);
+    return (void*)clone;
 }
 
 // sub_141002970  name: BSPSysStripUpdateModifier::LoadBinary  // src: FO4_PDB (BSPSysStripUpdateModifier::LoadBinary, vttail_end sim 0.90)

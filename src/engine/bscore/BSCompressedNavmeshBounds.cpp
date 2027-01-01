@@ -1,7 +1,6 @@
 // BSCompressedNavmeshBounds: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSCompressedNavmeshBounds.h
 #include "types/BSCompressedNavmeshBounds.h"
-#include "types/Struct_1411ecb00.h"
 #include <stdint.h>
 #include "types/MemoryManager.h"
 #include <intrin.h>
@@ -148,18 +147,18 @@ extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self
 
 // sub_1411ecb00  name: BSCompressedNavmeshBounds::BSCompressedNavmeshBounds  // src: FO4_PDB (BSCompressedNavmeshBounds::BSCompressedNavmeshBounds, exact hash of the masked bytes, unique on both sides)
 // sub_1411ecb00: initializes a 0x2a-byte object with two global 3D vectors and zeroes trailing fields
-Struct_1411ecb00* BSCompressedNavmeshBounds::Construct_1411ecb00() {
+BSCompressedNavmeshBounds* BSCompressedNavmeshBounds::Construct_1411ecb00() {
     SKD_FN(1411ecb00);
-    Struct_1411ecb00* self = (Struct_1411ecb00*)this;
-    self->unk00 = NiPoint3_ZERO;
-    self->unk04 = g_HighProcessData_ctor_float;
-    self->unk08 = g_HighProcessData_ctor_float_2;
-    self->unk0C = NiPoint3_ZERO;
-    self->unk10 = g_HighProcessData_ctor_float;
-    self->unk14 = g_HighProcessData_ctor_float_2;
+    BSCompressedNavmeshBounds* self = (BSCompressedNavmeshBounds*)this;
+    self->boundingBoxMin.x = NiPoint3_ZERO;
+    self->boundingBoxMin.y = g_HighProcessData_ctor_float;
+    self->boundingBoxMin.z = g_HighProcessData_ctor_float_2;
+    self->max.x = NiPoint3_ZERO;
+    self->max.y = g_HighProcessData_ctor_float;
+    self->max.z = g_HighProcessData_ctor_float_2;
     self->triangles = 0;
     self->vertices = 0;
-    self->unk28 = 0;
+    (*(uint16_t*)&self->numTriangles) = 0;
     return self;
 }
 
@@ -167,7 +166,7 @@ Struct_1411ecb00* BSCompressedNavmeshBounds::Construct_1411ecb00() {
 // sub_1411ecb70: lazy-init MM singleton guard, then release two pointers from a1+0x18 / a1+0x20.
 void BSCompressedNavmeshBounds::Destruct_1411ecb70() {
     SKD_FN(1411ecb70);
-    Struct_1411ecb00* self /* src: GUESS (low) */ = (Struct_1411ecb00*)this;
+    BSCompressedNavmeshBounds* self /* src: GUESS (low) */ = (BSCompressedNavmeshBounds*)this;
     try {
         Opaque_1411ecb70_heapCtx0* heapCtx0 = (Opaque_1411ecb70_heapCtx0*)*(void**)&self->triangles;  // src: GUESS (medium)
         MemoryManager::Instance().Deallocate(heapCtx0, false);

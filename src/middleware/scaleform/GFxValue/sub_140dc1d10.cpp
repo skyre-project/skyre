@@ -4,7 +4,7 @@
 #include "types/GASStringContext.h"
 #include "types/GASEnvironment.h"
 #include "types/Struct_140dc0080.h"
-#include "types/GVClass_141a2c670.h"
+#include "types/GASArrayObject.h"
 #include "types/GASMouseCtorFunction.h"
 
 namespace {
@@ -31,14 +31,14 @@ extern "C" long long GASValue_ToObject(char* node, long long* ctx);  // 140d0e3b
 extern "C" void sub_140dc1d10(GASMouseCtorFunction* self, GASStringContext* stringContext, GASEnvironment* environment) {
     char buffer[40];
     Struct_140dc0080* listenersArray;
-    GVClass_141a2c670* reloadedListenersArray;
+    GASArrayObject* reloadedListenersArray;
     unsigned unk10;
     buffer[0] = 0;
     if ((*(unsigned char (**)(char*, long long*, long long, char*))((Struct_140dc1d10_unk20*)self->unk20)->unk58)((char*)&self->unk20, (long long*)stringContext, (long long)stringContext->pContext + 0x298, buffer)) {
         listenersArray = (Struct_140dc0080*)GASValue_ToObject(buffer, (long long*)environment);
         if (listenersArray && (*(unsigned (**)(void*))((Struct_140dc1d10_unk20_2*)listenersArray->unk20)->unk10)(&listenersArray->unk20) == 7) {
             listenersArray->refCount = ((unsigned int)listenersArray->refCount + 1) & 0x8FFFFFFF;
-            reloadedListenersArray = (GVClass_141a2c670*)self->pListenersArray;
+            reloadedListenersArray = (GASArrayObject*)self->pListenersArray;
             if (reloadedListenersArray) {
                 unk10 = reloadedListenersArray->refCount;
                 if ((unk10 & 0x3FFFFFF) != 0) {
@@ -48,7 +48,7 @@ extern "C" void sub_140dc1d10(GASMouseCtorFunction* self, GASStringContext* stri
             }
             *(void**)&self->pListenersArray = listenersArray;
         } else {
-            reloadedListenersArray = (GVClass_141a2c670*)self->pListenersArray;
+            reloadedListenersArray = (GASArrayObject*)self->pListenersArray;
             if (reloadedListenersArray) {
                 unk10 = reloadedListenersArray->refCount;
                 if ((unk10 & 0x3FFFFFF) != 0) {

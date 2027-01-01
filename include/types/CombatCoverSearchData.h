@@ -14,7 +14,7 @@ struct CombatCoverSearchData {
     SKD_METHOD char* Construct_140813880(CombatController* combat /* src: LE_MAP */, int coverType /* src: LE_MAP */, float unk14 /* src: GUESS (low) */, float unk18 /* src: GUESS (low) */); // sub_140813880
     SKD_METHOD void SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */); // sub_140813d70
     SKD_METHOD void LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */); // sub_140813f00
-    SKD_METHOD char* Construct_1408137c0();             // sub_1408137c0
+    __declspec(noinline) char* Construct_1408137c0();             // sub_1408137c0
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     uint32_t actorHandle;                    // 00  // src: FO4_PDB (confidence: high) CombatCoverSearchData::hActor (attacker handle set by the constructor and saved first)

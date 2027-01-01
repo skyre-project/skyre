@@ -4,7 +4,7 @@
 #include "types/GASGlobalContext.h"
 #include "types/GASEnvironment.h"
 #include "types/GASObject.h"
-#include "types/Struct_140cf42d0.h"
+#include "types/GASArrayObject.h"
 #include "types/GFxTaggedValueSlot.h"
 
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80

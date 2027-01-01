@@ -3,14 +3,10 @@
 #include "types/GFxMovieView.h"
 #include "global_names.h"  // global names
 extern "C" void* DAT_1432111a8;
-extern "C" __int64 sub_141791aa0() {
+extern "C" __int64 sub_141791aa0() throw(...) {
   __int64 result;
-  try {
     void* p = g_pMovieView;
     if (p)
-      result = ((long long (*)(void *))(*(const GFxMovieView_vtbl**)p)->Release)(p);  // class: GUESS (confidence: medium) (read, not recorded)
-  } catch (...) {
-    throw;
-  }
+  result = ((long long (*)(void *))(*(const GFxMovieView_vtbl**)p)->Release)(p);  // class: GUESS (confidence: medium) (read, not recorded)
   return result;
 }

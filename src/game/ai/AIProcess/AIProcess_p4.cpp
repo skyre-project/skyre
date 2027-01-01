@@ -17,7 +17,7 @@
 #include "mem_ref_release_rwlock_read_spin.h"
 #include "types/BGSEquipSlot.h"
 #include "types/InventoryEntryData.h"
-#include "types/Struct_1406de5c0.h"
+#include "types/ActorEquipManager.h"
 #include "types/BSFaceGenAnimationData.h"
 #include "types/PackageLocation.h"
 #include "types/ActorState.h"
@@ -193,7 +193,7 @@ extern "C" unsigned* TESPackage_GetLocationCoord(TESPackage* self, unsigned* out
 extern "C" int PackageLocation_GetLocType(char* a);  // 1404a3480
 extern "C" bool Actor_IsPathingComplete(Actor* self);  // 1406a6940
 extern "C" bool Actor_DidPathingFail(Character* self);  // 1406a69e0
-extern "C" void ActorEquipManager_UnequipItem(Struct_1406de5c0* a, Actor* b, void* c, void* d);  // 1406dc980
+extern "C" void ActorEquipManager_UnequipItem(ActorEquipManager* a, Actor* b, void* c, void* d);  // 1406dc980
 extern "C" void ActorState_DoSetMoveMode(ActorState* self, unsigned short val);  // 1406e1490
 extern "C" void AIProcess_SetProcedureIndexRunning(AIProcess* self, int v);  // 1406e9ae0
 extern "C" unsigned char AIProcess_SetupPathFinding(AIProcess* unused, Actor* obj, void* a, TESObjectCELL* b, TESWorldSpace* c);  // 1406eb870
@@ -603,7 +603,7 @@ __forceinline void TravelOn(AIProcess* process, Actor* actor, TESPackage* packag
 
 __forceinline void PutAwayWeapon(Actor* actor, InventoryEntryData* entry, void* (*getSlot)()) {
     if (entry && entry->object && entry->object->formType == kWeapon)
-        ActorEquipManager_UnequipItem((Struct_1406de5c0*)ActorEquipManager_pInstance, actor, entry, getSlot());
+        ActorEquipManager_UnequipItem((ActorEquipManager*)ActorEquipManager_pInstance, actor, entry, getSlot());
 }
 
 // Once per package, the actor takes the weapons out of the hands.

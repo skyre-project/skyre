@@ -3,12 +3,8 @@
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 
-extern "C" char* sub_1403ddc50(char* self /* src: GUESS (high) */) {
-    try {
-        BSTArrayHeapAllocator_ctor(self);  // src: GUESS (low)
-        BSTArrayBase_ctor(self + 0x10);  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+extern "C" char* sub_1403ddc50(char* self /* src: GUESS (high) */) throw(...) {
+    BSTArrayHeapAllocator_ctor(self);  // src: GUESS (low)
+    BSTArrayBase_ctor(self + 0x10);  // src: GUESS (low)
     return self;  // src: GUESS (low)
 }

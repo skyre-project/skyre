@@ -66,21 +66,8 @@ static_assert(sizeof(Struct_140259ae0_node) == 0x10, "Struct_140259ae0_node layo
 }
 struct MemoryManager;
 namespace {
-// Struct_140259ae0_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// TESRegionPointList: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of TESRegionPointList at the same offsets
-struct Struct_140259ae0_list {
-    void* item;                        // 00
-    unsigned long long next;           // 08
-    unsigned char _pad_10[0xC];
-    float minX;                        // 1C
-    float minY;                        // 20
-    float maxX;                        // 24
-    float maxY;                        // 28
-    unsigned char _pad_2C[0x4];
-    unsigned int count;  // 30  // src: FO4_PDB (confidence: medium) (TESRegionPointList::iCount)
-    unsigned char _pad_34[0x4];
-};
-static_assert(sizeof(Struct_140259ae0_list) == 0x38, "Struct_140259ae0_list layout");
 }
 extern "C" double* sub_1402591c0(void* obj, const void* rec);
 namespace {
@@ -311,7 +298,7 @@ void* TESRegionPointList::Destruct_1402599f0() {
 // sub_140259ae0: validate blob (RPDR tag, size fields), build 8-byte records with bswap, update bounds and linked list in a1.
 char TESRegionPointList::LoadPoints(TESFile* apFile /* name src: FO4_PDB */) {
     SKD_FN(140259ae0);
-    Struct_140259ae0_list* list /* src: GUESS (low) */ = (Struct_140259ae0_list*)this;
+    TESRegionPointList* list /* src: GUESS (low) */ = (TESRegionPointList*)this;
     if (!apFile)
         return 0;
     if (apFile->GetCurrentSubRecordType() != 0x444C5052)
@@ -356,8 +343,8 @@ char TESRegionPointList::LoadPoints(TESFile* apFile /* name src: FO4_PDB */) {
             } else {
                 nodeOut = 0;
             }
-            nodeOut->next = list->next;
-            list->next = (unsigned long long)nodeOut;
+            nodeOut->next = (unsigned long long)list->next;
+            list->next = (void*)(unsigned long long)nodeOut;
         }
         list->item = rec;
         ++list->count;
@@ -548,69 +535,65 @@ char TESRegionPointList::RemoveRPL(void* node__p, float bound /* src: GUESS (low
     SKD_FN(14025a0e0);
     Struct_140259d60* list /* src: GUESS (medium) */ = (Struct_140259d60*)this;
     Opaque_14025a0e0_node* node /* src: GUESS (medium) */ = (Opaque_14025a0e0_node*)node__p;
-    try {
-        Opaque_14025a0e0_found* found = (Opaque_14025a0e0_found*)(node);  // src: GUESS (medium)
-        Struct_140259d60* scan;  // src: GUESS (medium)
-        Struct_140259d60* link;  // src: GUESS (low)
-        Struct_140259d60* cur;  // src: GUESS (medium)
-        Struct_140259d60* prev;  // src: GUESS (medium)
-        Struct_140259d60* freed;  // src: GUESS (medium)
-        if (!node)
-            return 0;
-        scan = list;
-        if (list) {
-            while (scan->point != node) {
-                scan = scan->next;
-                if (!scan)
-                    goto L6;
-            }
-        } else {
-        L6:
-            found = (Opaque_14025a0e0_found*)(TESRegionPointList_Find(list, node, bound));
+    Opaque_14025a0e0_found* found = (Opaque_14025a0e0_found*)(node);  // src: GUESS (medium)
+    Struct_140259d60* scan;  // src: GUESS (medium)
+    Struct_140259d60* link;  // src: GUESS (low)
+    Struct_140259d60* cur;  // src: GUESS (medium)
+    Struct_140259d60* prev;  // src: GUESS (medium)
+    Struct_140259d60* freed;  // src: GUESS (medium)
+    if (!node)
+        return 0;
+    scan = list;
+    if (list) {
+        while (scan->point != node) {
+            scan = scan->next;
+            if (!scan)
+                goto L6;
         }
-        if (!found)
-            return 0;
-        link = list->next;
-        if (link || list->point) {
-            cur = list;
-            prev = list;
-            while (cur->point != found) {
-                prev = cur;
-                cur = cur->next;
-                if (!cur)
-                    goto L20;
-            }
-            if ((void**)cur != (void**)list) {
-                prev->next = cur->next;
-                cur->next = 0;
-                BSSimpleList_TESRegionPoint_RemoveAll(cur, 0, 0);
-                freed = cur;
-                goto L19;
-            }
-            if (link) {
-                list->next = link->next;
-                list->point = link->point;
-                link->next = 0;
-                BSSimpleList_TESRegionPoint_RemoveAll(link, 0, 0);
-                freed = link;
-            L19:
-                operator_delete_sized(freed, 0x10);
-                goto L20;
-            }
-            list->point = 0;
-        }
-    L20:
-        --list->unk30;
-        if (list->unk18)
-            operator_delete_sized(found, 8);
-        list->unk20 = 0x7F7FFFFF;
-        list->unk1C = 0x7F7FFFFF;
-        list->unk28 = 0xFF7FFFFF;
-        list->unk24 = 0xFF7FFFFF;
-        return 1;
-    } catch (...) {
-        throw;
+    } else {
+    L6:
+        found = (Opaque_14025a0e0_found*)(TESRegionPointList_Find(list, node, bound));
     }
+    if (!found)
+        return 0;
+    link = list->next;
+    if (link || list->point) {
+        cur = list;
+        prev = list;
+        while (cur->point != found) {
+            prev = cur;
+            cur = cur->next;
+            if (!cur)
+                goto L20;
+        }
+        if ((void**)cur != (void**)list) {
+            prev->next = cur->next;
+            cur->next = 0;
+            BSSimpleList_TESRegionPoint_RemoveAll(cur, 0, 0);
+            freed = cur;
+            goto L19;
+        }
+        if (link) {
+            list->next = link->next;
+            list->point = link->point;
+            link->next = 0;
+            BSSimpleList_TESRegionPoint_RemoveAll(link, 0, 0);
+            freed = link;
+        L19:
+            operator_delete_sized(freed, 0x10);
+            goto L20;
+        }
+        list->point = 0;
+    }
+    L20:
+    --list->unk30;
+    if (list->unk18)
+        operator_delete_sized(found, 8);
+    list->unk20 = 0x7F7FFFFF;
+    list->unk1C = 0x7F7FFFFF;
+    list->unk28 = 0xFF7FFFFF;
+    list->unk24 = 0xFF7FFFFF;
+    return 1;
 }
 
 // sub_14025a220  name: TESRegionPointList::Clear  // src: FO4_PDB (order: between 140259ae0 and 14025ab40; bytes partly alike, no other candidate close, 2 direct neighbours paired; FO4 size 249, here 201)

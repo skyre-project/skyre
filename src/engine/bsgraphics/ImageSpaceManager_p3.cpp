@@ -4,8 +4,7 @@
 #include "types/BSImagespaceShader.h"
 #include "types/ImageSpaceManager.h"
 #include "types/Struct_1414ea2d0.h"
-#include "types/Struct_14101e4e0.h"
-#include "types/Struct_14043c9d0.h"
+#include "types/TemporalAAPass.h"
 #include <stdint.h>
 #include <stddef.h>
 #include "global_names.h"  // global names
@@ -89,21 +88,21 @@ void ImageSpaceManager::RenderEffectPasses(unsigned int rtA /* src: GUESS (low) 
         hasScale = true;
     }
 
-    bool doneAfterMain = !(((Struct_14101e4e0*)this->BSImagespaceShaderISTemporalAA))->isEnabled && lastLateIdx == 0xFFFFFFFF && !hasScale;
+    bool doneAfterMain = !(((TemporalAAPass*)this->BSImagespaceShaderISTemporalAA))->isEnabled && lastLateIdx == 0xFFFFFFFF && !hasScale;
     unsigned int curTarget = doneAfterMain ? finalTarget : 0x29;
     ImageSpaceManager* mainOwner = (ImageSpaceManager*)(g_ToggleHDR_Execute_flag ? (char*)ImageSpaceManager_pInstance : (char*)this);
     unsigned int mainPass = g_ToggleHDR_Execute_flag ? 0x1E : 0x22;
     ImageSpaceManager_RenderEffect_ee060(mainOwner, mainPass, rtA, curTarget, nullptr);
 
     if (!doneAfterMain) {
-        Struct_14101e4e0* p1f0 = ((Struct_14101e4e0*)this->BSImagespaceShaderISTemporalAA);
+        TemporalAAPass* p1f0 = ((TemporalAAPass*)this->BSImagespaceShaderISTemporalAA);
         unsigned int nextTarget = 0x2A;
         if (p1f0->isEnabled) {
             bool doneAfterSub = (lastLateIdx == 0xFFFFFFFF && !hasScale);
             nextTarget = doneAfterSub ? finalTarget : 0x2A;
             if (finalTarget == 0xE) {
                 p1f0->clearFlags = 1;
-                p1f0 = ((Struct_14101e4e0*)this->BSImagespaceShaderISTemporalAA);
+                p1f0 = ((TemporalAAPass*)this->BSImagespaceShaderISTemporalAA);
             }
             sub_141544da0(p1f0, curTarget, nextTarget);
             if (!doneAfterSub) {

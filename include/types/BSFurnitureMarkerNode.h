@@ -104,7 +104,7 @@ struct BSFurnitureMarkerNode : public NiExtraData {
     SKD_METHOD BSFurnitureMarkerNode* DeletingDtor(unsigned flags /* src: GUESS (high) deleting-dtor flag: bit 0 = free storage */);       // sub_140ff1500
     SKD_METHOD void CopyMembers(NiExtraData* self /* src: GUESS (medium) */, NiCloningProcess* cloningProcess /* src: GUESS (low) */); // sub_140ff0ec0
     static SKD_METHOD void* CreateObject();             // sub_140ff12e0
-    SKD_METHOD void Destruct_140ff14a0();               // sub_140ff14a0
+    __declspec(noinline) void Destruct_140ff14a0();               // sub_140ff14a0
 };
 
 static_assert(sizeof(BSFurnitureMarkerNode) == 0x30, "BSFurnitureMarkerNode layout");

@@ -447,37 +447,33 @@ ExtraAliasInstanceArray* ExtraAliasInstanceArray::DeletingDtor(unsigned int flag
 // Teardown for ExtraAliasInstanceArray: free elements (size 0x18), release holders, reset vtable to BSExtraData.
 void** ExtraAliasInstanceArray::Destruct() {
     SKD_FN(140187560);
-    try {
-        (*(void**)this) = ExtraAliasInstanceArray_vftable;
-        unsigned count = this->aliases.size;  // src: GUESS (medium) element count
-        long long* it = count ? (long long*)this->aliases.data : 0;  // src: GUESS (medium) element iterator
-        long long data = (long long)this->aliases.data;  // src: GUESS (medium) element array base
-        long long* end = count ? ARRAY_ELEMENT(long long, data, count) : 0;  // src: GUESS (medium) one past last element
-        long long dataPtr = data;  // src: GUESS (low) array pointer after element loop
-        if (it != end) {
-            do {
-                // free each element (size 0x18)
-                reinterpret_cast<void (*)(void*, unsigned)>(operator_delete_sized)((void*)*it, 0x18u);
-                it++;
-            } while (it != end);
-            dataPtr = (long long)this->aliases.data;
-        }
-        if (dataPtr) {
-            // BSTArrayBase::FreeBuffer on this->aliases (sub_140ce0ed0)
-            BSTArrayHeapAllocator_Deallocate((void**)&this->aliases);
-            this->aliases.size = 0;
-        }
-        if (this->aliases.data) {
-            // second release: buffer may be re-populated by element frees
-            BSTArrayHeapAllocator_Deallocate((void**)&this->aliases);
-            this->aliases.size = 0;
-        }
-        reinterpret_cast<void (*)(void*)>(BSTArrayBase_dtor_e0ca0)(&this->aliases.size);  // release BSReadWriteLock
-        reinterpret_cast<void (*)(void*)>(BSTArrayHeapAllocator_dtor)(&this->aliases);
-        (*(void**)this) = BSExtraData_vftable;  // reset to BSExtraData vtable
-    } catch (...) {
-        throw;
+    (*(void**)this) = ExtraAliasInstanceArray_vftable;
+    unsigned count = this->aliases.size;  // src: GUESS (medium) element count
+    long long* it = count ? (long long*)this->aliases.data : 0;  // src: GUESS (medium) element iterator
+    long long data = (long long)this->aliases.data;  // src: GUESS (medium) element array base
+    long long* end = count ? ARRAY_ELEMENT(long long, data, count) : 0;  // src: GUESS (medium) one past last element
+    long long dataPtr = data;  // src: GUESS (low) array pointer after element loop
+    if (it != end) {
+        do {
+            // free each element (size 0x18)
+            reinterpret_cast<void (*)(void*, unsigned)>(operator_delete_sized)((void*)*it, 0x18u);
+            it++;
+        } while (it != end);
+        dataPtr = (long long)this->aliases.data;
     }
+    if (dataPtr) {
+        // BSTArrayBase::FreeBuffer on this->aliases (sub_140ce0ed0)
+        BSTArrayHeapAllocator_Deallocate((void**)&this->aliases);
+        this->aliases.size = 0;
+    }
+    if (this->aliases.data) {
+        // second release: buffer may be re-populated by element frees
+        BSTArrayHeapAllocator_Deallocate((void**)&this->aliases);
+        this->aliases.size = 0;
+    }
+    reinterpret_cast<void (*)(void*)>(BSTArrayBase_dtor_e0ca0)(&this->aliases.size);  // release BSReadWriteLock
+    reinterpret_cast<void (*)(void*)>(BSTArrayHeapAllocator_dtor)(&this->aliases);
+    (*(void**)this) = BSExtraData_vftable;  // reset to BSExtraData vtable
     return (void**)BSExtraData_vftable;
 }
 

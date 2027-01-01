@@ -2,7 +2,7 @@
 // sub_140a9c660 -- build_tree (zlib trees.c): builds the Huffman tree for one tree descriptor in the deflate
 // state s: seeds the heap with non-zero frequencies, forces at least two codes, merges to a single root, then
 // generates bit lengths and codes.
-#include "types/Struct_140a97980.h"
+#include "types/deflate_state.h"
 #include "mem_tag_field_ref_release.h"
 
 namespace {
@@ -34,7 +34,7 @@ struct CT {
     unsigned short fc, dl;
 };
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_140a9c660(Struct_140a97980* s /* src: GUESS (high) */, Struct_140a9c660_desc* desc /* src: GUESS (high) */) {
+extern "C" void sub_140a9c660(deflate_state* s /* src: GUESS (high) */, Struct_140a9c660_desc* desc /* src: GUESS (high) */) {
     Struct_140a9c660_stat* stat = (Struct_140a9c660_stat*)desc->stat;  // src: GUESS (medium) static tree descriptor
     CT* tree = (CT*)desc->tree;  // src: GUESS (medium) tree frequency/code array
     CT* stree = (CT*)stat->stree;  // src: GUESS (medium) static tree array

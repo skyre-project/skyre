@@ -62,19 +62,15 @@ void BSAnimInteractionMarker::SaveBinary(NiStream* ctx /* src: GUESS (medium) */
 // sub_140ff44e0: BSAnimInteractionMarker-style ctor (base ctor, vptr, float fields, word=0, init callee); returns this.
 BSAnimInteractionMarker* BSAnimInteractionMarker::Construct_140ff44e0() {
     SKD_FN(140ff44e0);
-    try {
-        // base ctor runs first, then the derived vtable is installed
-        this->Construct_140ef9a70();
-        (*(void**)this) = BSAnimInteractionMarker_vftable;
-        this->markerOffset.x = NiPoint3_ZERO;
-        this->markerOffset.y = g_HighProcessData_ctor_float;
-        this->markerOffset.z = g_HighProcessData_ctor_float_2;
-        this->markerAngle = 0;
-        NiExtraData_SetName(this, g_strINT);
-        return this;
-    } catch (...) {
-        throw;
-    }
+    // base ctor runs first, then the derived vtable is installed
+    this->Construct_140ef9a70();
+    (*(void**)this) = BSAnimInteractionMarker_vftable;
+    this->markerOffset.x = NiPoint3_ZERO;
+    this->markerOffset.y = g_HighProcessData_ctor_float;
+    this->markerOffset.z = g_HighProcessData_ctor_float_2;
+    this->markerAngle = 0;
+    NiExtraData_SetName(this, g_strINT);
+    return this;
 }
 
 // sub_140ff4660  name: BSAnimInteractionMarker::`scalar deleting destructor'  // src: LE_MAP (??_GBSAnimInteractionMarker@@UAEPAXI@Z, matched by vtable slot 0x0 of BSAnimInteractionMarker)
@@ -93,7 +89,7 @@ BSAnimInteractionMarker* BSAnimInteractionMarker::DeletingDtor(unsigned int flag
 BSAnimInteractionMarker* BSAnimInteractionMarker::Create() {
     SKD_FN(140ff4410);
     BSAnimInteractionMarker* result;  // src: GUESS (medium)
-    try {
+    {
         // Lazy one-time MM init: state 2 means already initialised.
         BSAnimInteractionMarker* alloc = (BSAnimInteractionMarker*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (medium)
         result = alloc;
@@ -111,8 +107,6 @@ BSAnimInteractionMarker* BSAnimInteractionMarker::Create() {
         // Shared tail init, runs for both the allocated and the null path.
         NiExtraData_SetName(result, g_EmptyFS);
         return result;
-    } catch (...) {
-        throw;
     }
 }
 
@@ -121,25 +115,21 @@ BSAnimInteractionMarker* BSAnimInteractionMarker::Create() {
 // static
 BSAnimInteractionMarker* BSAnimInteractionMarker::Create_140ff45a0() {
     SKD_FN(140ff45a0);
-    try {
-        // One-time init of the memory manager guard before allocating
-        BSAnimInteractionMarker* marker = (BSAnimInteractionMarker*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium)
-        BSAnimInteractionMarker* result = 0;  // src: GUESS (medium)
-        if (marker) {
-            marker->Construct_140ef9a70();
-            *(void**)marker = BSAnimInteractionMarker_vftable;
-            marker->markerOffset.x = NiPoint3_ZERO;
-            marker->markerOffset.y = g_HighProcessData_ctor_float;
-            marker->markerOffset.z = g_HighProcessData_ctor_float_2;
-            marker->markerAngle = 0;
-            NiExtraData_SetName(marker, g_strINT);
-            result = marker;
-        }
-        NiExtraData_SetName(result, g_EmptyFS);
-        return result;
-    } catch (...) {
-        throw;
+    // One-time init of the memory manager guard before allocating
+    BSAnimInteractionMarker* marker = (BSAnimInteractionMarker*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium)
+    BSAnimInteractionMarker* result = 0;  // src: GUESS (medium)
+    if (marker) {
+        marker->Construct_140ef9a70();
+        *(void**)marker = BSAnimInteractionMarker_vftable;
+        marker->markerOffset.x = NiPoint3_ZERO;
+        marker->markerOffset.y = g_HighProcessData_ctor_float;
+        marker->markerOffset.z = g_HighProcessData_ctor_float_2;
+        marker->markerAngle = 0;
+        NiExtraData_SetName(marker, g_strINT);
+        result = marker;
     }
+    NiExtraData_SetName(result, g_EmptyFS);
+    return result;
 }
 
 // sub_140ff4270  name: BSAnimInteractionMarker::CopyExtendedHeaderFields  // src: GUESS (confidence: low) (calls base copy, then copies fields at 0x18-0x24 and returns the 16-bit value)

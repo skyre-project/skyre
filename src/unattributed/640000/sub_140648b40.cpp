@@ -1,7 +1,7 @@
 // name: BuildResourcePath  // src: GUESS (confidence: low) (concatenates name and dir parts with Default fallbacks, interns result as BSFixedString, frees tempo)
 // sub_140648b40: build "<a1>-<v17|Default>" / "<v20|Default>/<v11|Default>" path strings, register via sub_140eb0f90/sub_140eb1250, release cached strings.
 #include "types/MemoryManager.h"
-#include "types/Struct_140be0b90.h"
+#include "types/BSStaticStringT260.h"
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 
@@ -36,7 +36,7 @@ extern "C" void sub_140648b40(const char* name /* src: GUESS (medium) */, s64* o
     };
     PathBuf name_pb, dir_pb;  // src: GUESS (medium)
     char* name_buf = name_pb.text;  // src: GUESS (medium)
-    Struct_140be0b90* dir_buf = (Struct_140be0b90*)dir_pb.text;  // src: GUESS (medium)
+    BSStaticStringT260* dir_buf = (BSStaticStringT260*)dir_pb.text;  // src: GUESS (medium)
     char* out_ptr = nullptr;  // src: GUESS (low)
     struct StrRef {
         char*& data;

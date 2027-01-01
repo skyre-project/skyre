@@ -82,7 +82,7 @@ struct BSSystemUtility {
     SKD_METHOD unsigned int GetField120();              // sub_141599450
     SKD_METHOD bool TrySetTarget(void* value__p);       // sub_141599470
     SKD_METHOD void SetNotifiedFlag(unsigned char newFlag /* src: GUESS (medium) */); // sub_1415996a0
-    SKD_METHOD void ReleaseHandles();                   // sub_141599770
+    __declspec(noinline) void ReleaseHandles();                   // sub_141599770
 };
 
 static_assert(sizeof(BSSystemUtility) == 0x128, "BSSystemUtility layout");

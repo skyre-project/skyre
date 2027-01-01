@@ -3,7 +3,7 @@
 #include "types/hkError.h"
 #include "types/Struct_140c68730.h"
 #include <stdint.h>
-#include "types/Struct_140aaf000.h"
+#include "types/hkOstream.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -42,7 +42,7 @@ extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);
 extern "C" void** hkErrStream_ctor(void** self, char* buf, int size);  // 140aa6e90
 extern "C" void hkOstream_dtor_aeed0(void** self);  // 140aaeed0
 extern "C" void* hkOstream_write_char_const(char* self, const char* str);  // 140aaf000
-extern "C" Struct_140aaf000* hkOstream_write_int(char* self, unsigned arg);  // 140aaf0d0
+extern "C" hkOstream* hkOstream_write_int(char* self, unsigned arg);  // 140aaf0d0
 extern "C" char* hkRefPtr_ctor(char* a, char* b);  // 140c5a8f0
 extern "C" char* hkDataObject_ctor_5a910(char* a, char* b);  // 140c5a910
 extern "C" void hkRefPtr_Release(char* a);  // 140c5aa10

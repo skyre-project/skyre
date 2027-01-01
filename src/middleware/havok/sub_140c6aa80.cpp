@@ -2,7 +2,7 @@
 // Constructs a script/compiler buffer and pre-allocates its initial tables and arrays
 #include <stdint.h>
 #include <intrin.h>
-#include "types/Struct_140ab59a0.h"
+#include "types/hkCachedHashMap.h"
 #include "types/hkOArchive.h"
 #include "global_names.h"
 
@@ -71,7 +71,7 @@ struct Tab140ab5b10 {
 
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
-extern "C" Struct_140ab59a0* hkCachedHashMap_ctor_b5560(void** out);  // 140ab5560
+extern "C" hkCachedHashMap* hkCachedHashMap_ctor_b5560(void** out);  // 140ab5560
 extern "C" void hkCachedHashMap_insert_b5b10(Tab140ab5b10* t, const char* key, void* val);
 extern "C" hkOArchive* hkOArchive_ctor(char* self, void* streamWriter, char byteswap);  // 140ab7730
 extern "C" unsigned int hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_insert(void* table, long long allocator, void* key, int valueIdx);  // 140c6c060

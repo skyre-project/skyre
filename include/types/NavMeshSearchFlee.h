@@ -36,7 +36,9 @@ struct NavMeshSearchFlee : public AStarSearch {
     uint8_t unk158;                           // 158  std::uint8_t
     unsigned char _pad_159[0x7];
     PathingRequestFlee* currentRequest;       // 160  (run time: PathingRequestFlee)  // src: FO4_PDB +0x160 (old: pathingRequestFlee)
-    unsigned char _pad_168[0x10];
+    unsigned long long navMesh;               // 168  src: GUESS (medium)
+    unsigned short triangle;                  // 170  src: GUESS (medium)
+    unsigned char _pad_172[0x6];
     uint64_t startNodeLocation;               // 178  std::uint64_t  // src: FO4_PDB (confidence: medium) NavMeshSearchFlee::StartNode.Location (sits just before the avoid center, where Fallout 4 has the start node location)
     uint32_t startNodeLocationZ;              // 180  std::uint32_t  // src: FO4_PDB (confidence: medium) NavMeshSearchFlee::StartNode.Location.z (third float of the start node location in the same run)
     unsigned char _pad_184[0x4];

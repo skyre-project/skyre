@@ -5,7 +5,7 @@
 #include "types/hkMemoryAllocator.h"
 #include "types/hkaSkeleton.h"
 #include "types/Struct_140ac8b80.h"
-#include "types/Struct_140ad84b0.h"
+#include "types/hkbGeneratorOutput__Tracks.h"
 #include <windows.h>
 #include <intrin.h>
 #include <stdint.h>
@@ -284,7 +284,7 @@ extern "C" void sub_140bf55d0(void* self, void* poseA, void* poseB, void* out, v
 extern "C" void sub_140aca440(
     Struct_140ac8b80* self /* src: GUESS (medium) */,
     char** inOut /* src: GUESS (medium) */,
-    Struct_140ad84b0** object /* src: GUESS (low) */,
+    hkbGeneratorOutput__Tracks** object /* src: GUESS (low) */,
     float value0 /* src: GUESS (low) */,
     float value1 /* src: GUESS (low) */,
     bool usesPrevious /* src: GUESS (medium) */,
@@ -345,7 +345,7 @@ extern "C" void sub_140aca440(
             alloc->bufFree(tempArray.data, (tempArray.capAndFlags & 0x3FFFFFFF) << 5);
         }
 
-        Struct_140ad84b0* outputHeader = *object;
+        hkbGeneratorOutput__Tracks* outputHeader = *object;
         intptr_t unk14 = (int16_t)(short)outputHeader->worldTransformOffset;
         *(__m128*)((char*)outputHeader + unk14) = transform.v[0];
         *(__m128*)&((Struct_140aca440_outputHeader*)((char*)outputHeader + unk14))->rotation[0] = transform.v[1];
@@ -361,7 +361,7 @@ extern "C" void sub_140aca440(
         __m128 scaleVec = _mm_set_ss(f);
         hkaRagdollInstance_ComposeBoneWorldTransform((char*)self->ragdollInstance, 0, (__m128*)&tempArray);
         hkbRagdollDriver_scaleTransf(nullptr, &tempArray, &transform);
-        Struct_140ad84b0* secondHeader = *object;
+        hkbGeneratorOutput__Tracks* secondHeader = *object;
         __m128 middleRow = transform.v[1];
         intptr_t unk14 = (int16_t)(short)secondHeader->worldTransformOffset;
         *(__m128*)((char*)secondHeader + unk14) = transform.v[0];
@@ -369,7 +369,7 @@ extern "C" void sub_140aca440(
         *(__m128*)&((Struct_140aca440_secondHeader*)((char*)secondHeader + unk14))->scale[0] = _mm_shuffle_ps(scaleVec, scaleVec, 0);
     }
 
-    Struct_140ad84b0* reloadedHeader = *object;
+    hkbGeneratorOutput__Tracks* reloadedHeader = *object;
     if (reloadedHeader->trackCount > 2) {
         unk32 = (int16_t)(unsigned short)reloadedHeader->boneCount;
         numBones = unk32;
@@ -396,7 +396,7 @@ extern "C" void sub_140aca440(
     int32_t ragdollBytes = (0x30 * ragdollBoneCount + 0x7F) & ~0x7F;
     void* retargeted = lifoAlloc(hkMemoryRouter_s_memoryRouter, ragdollBytes, hkLifoAllocator_allocateFromNewSlab);
 
-    char* parent = (char*)*object + *(int16_t*)&((Struct_140ad84b0*)(*object))->worldTransformOffset;
+    char* parent = (char*)*object + *(int16_t*)&((hkbGeneratorOutput__Tracks*)(*object))->worldTransformOffset;
     void* retargetInfo = sub_140ac6cc0(self);
     sub_140bf1590(ragdollBoneCount, parent, retargetInfo, retargeted);
 

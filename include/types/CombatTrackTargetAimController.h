@@ -55,7 +55,7 @@ struct CombatTrackTargetAimController : public CombatAimController {
     SKD_METHOD void Save(BGSSaveGameBuffer* apSaveGameBuffer /* name src: FO4_PDB */); // sub_14080af40
     SKD_METHOD void Load(BGSLoadGameBuffer* apLoadGameBuffer /* name src: FO4_PDB */); // sub_14080afa0
     SKD_METHOD CombatTrackTargetAimController* dtor(unsigned int flags /* src: GUESS (high) */) noexcept; // sub_14080d500
-    SKD_METHOD unsigned GetObjectType_14080dc00();      // sub_14080dc00
+    __declspec(noinline) unsigned GetObjectType_14080dc00();      // sub_14080dc00
 };
 
 static_assert(sizeof(CombatTrackTargetAimController) == 0x50, "CombatTrackTargetAimController layout");

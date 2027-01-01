@@ -7,14 +7,10 @@ extern "C" int DAT_1420b3660;
 extern "C" long long DAT_1420b3668;
 extern "C" int DAT_1420b36d8;
 
-extern "C" void sub_14178ec30() {
-  try {
+extern "C" void sub_14178ec30() throw(...) {
     if (g_BGSWaterAudio_data < 0 || g_BGSWaterAudio_UpdateExteriorAutoWaterAudio_pPoint3) {
-      BSTSmallArrayHeapAllocatorCore_Deallocate(&g_BGSWaterAudio_data);
-      g_InitStaticRecordAndUpdate_BSTArrayBase = 0;
+  BSTSmallArrayHeapAllocatorCore_Deallocate(&g_BGSWaterAudio_data);
+  g_InitStaticRecordAndUpdate_BSTArrayBase = 0;
     }
     BSTArrayBase_dtor_e0ca0();
-  } catch (...) {
-    throw;
-  }
 }

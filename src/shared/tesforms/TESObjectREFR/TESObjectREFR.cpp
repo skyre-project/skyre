@@ -1,4 +1,5 @@
 #include "mem_context.h"
+struct TESObjectREFR;
 #include "mem_context.h"
 #include "types/bhkRigidBodyCinfo.h"
 #include "types/TESFaction.h"
@@ -24,12 +25,11 @@
 #include "types/BGSProjectile.h"
 #include "types/BGSListForm.h"
 #include "types/hkReferencedObject.h"
-#include "types/Struct_1402da3d0.h"
 #include "types/ConcreteObjectFormFactory.h"
 #include "types/ActorValueOwner.h"
 #include "types/ArrowProjectile.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
-#include "types/Struct_14054f690.h"
+#include "types/BGSSynchronizedAnimationManager.h"
 #include "types/Struct_140300cc0.h"
 #include "types/bhkRagdollPenetrationUtil.h"
 #include "types/ExtraDismemberedLimbs.h"
@@ -56,10 +56,10 @@
 #include "types/Struct_140676610.h"
 #include "types/Struct_1402f3330.h"
 #include "types/BSCurrent__ActionArray.h"
-#include "types/Struct_1402ddd00.h"
+#include "types/REFR_LIGHT.h"
 #include "types/NiControllerManager.h"
 #include "types/BSAnimationGraphEvent.h"
-#include "types/Struct_1402e6e50.h"
+#include "types/ExtraSayToTopicInfo.h"
 #include "types/BGSAcousticSpaceListener.h"
 #include "types/AIProcess.h"
 #include "types/FORM.h"
@@ -1616,8 +1616,6 @@ struct BGSWaterCollisionManager__bhkAutoWater;
 struct BGSWaterCollisionManager__bhkPlaceableWater;
 struct BSStringPool__Entry;
 struct NiUpdateData;
-struct Struct_14017be10;
-struct Struct_1402da3d0;
 struct TESObjectACTI;
 extern "C" void* TESObjectREFR_GetTeleport(char* a);  // 140301090
 extern "C" bool TaskQueueInterface_ShouldUseTaskQueue();  // 1406e49e0
@@ -1645,7 +1643,7 @@ inline bool FindNode(char* p) {
 extern "C" unsigned DAT_14219e55c;
 extern "C" void TaskQueueInterface_QueueHavokAdd(void* a, BSFadeNode* target, bhkWorld* extra, unsigned d);  // 1406683f0
 extern "C" unsigned* ExtraDataList_GetOpenCloseActivateRef(BaseExtraList* self, unsigned* out);  // 140169130
-extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, Struct_14017be10* out);  // 14017ebe0
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, TESObjectREFR** out);  // 14017ebe0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, long long* out);  // 14017ed00
 extern "C" void ScriptEventSourceHolder_SendOpenCloseEvent(void* singleton, void* a, void* b, bool flag);  // 1401da980
 namespace {
@@ -1925,7 +1923,7 @@ extern "C" float TESNPC_GetScaledHeight(void* o);  // 1403c65c0
 extern "C" void ExtraDataList_GetStartingAngle(void* obj, void* a, TESObjectREFR* owner);  // 140170500
 extern "C" void ExtraDataList_GetStartingLocation(void* obj, void* a, TESObjectREFR* owner);  // 140170570
 extern "C" Main* DAT_143230530;
-extern "C" Struct_1402ddd00* ExtraDataList_GetLight(BaseExtraList* self);  // 140164450
+extern "C" REFR_LIGHT* ExtraDataList_GetLight(BaseExtraList* self);  // 140164450
 extern "C" void* ExtraDataList_GetSpellEffectLight(void* a);  // 140169dc0
 extern "C" long long sub_140274bc0(char* a, char* b, char* c);
 extern "C" long long DAT_1431df300;
@@ -4392,9 +4390,9 @@ void TESObjectREFR::RemoveQuestAlias(BGSBaseAlias* alias /* src: GUESS (medium) 
 unsigned long long TESObjectREFR::GetExclusiveBranch() {
     SKD_FN(1402e6e50);
     // extraList sits at 0x70; the lookup result holds the branch at +0x20
-    Struct_1402e6e50* exclusiveBranchExtra = (Struct_1402e6e50*)ExtraDataList_GetExtraDataByType(&this->extraList);  // src: GUESS (medium)
+    ExtraSayToTopicInfo* exclusiveBranchExtra = (ExtraSayToTopicInfo*)ExtraDataList_GetExtraDataByType(&this->extraList);  // src: GUESS (medium)
     if (exclusiveBranchExtra)
-        return exclusiveBranchExtra->unk20;  // branch pointer stored in the extra
+        return (*(uint64_t*)&exclusiveBranchExtra->exclusiveBranch);  // branch pointer stored in the extra
     return 0;
 }
 
@@ -4402,9 +4400,9 @@ unsigned long long TESObjectREFR::GetExclusiveBranch() {
 // sub_1402e6e80 -- r = sub_1401692e0(p + 0x70); if (r) r->+0x20 = v (qword).
 char* TESObjectREFR::SetExclusiveBranch(BGSDialogueBranch* branch /* src: COMMONLIB (vtable slot 0x4e parameter a_branch) */) {
     SKD_FN(1402e6e80);
-    Struct_1402e6e50* extraData = (Struct_1402e6e50*)ExtraDataList_GetExtraDataByType(&this->extraList);  // src: GUESS (medium) result of GetExtraDataByType on the extra list at 0x70 [retyped extraData -> Struct_1402e6e50: GUESS (confidence: low), read off the code]
+    ExtraSayToTopicInfo* extraData = (ExtraSayToTopicInfo*)ExtraDataList_GetExtraDataByType(&this->extraList);  // src: GUESS (medium) result of GetExtraDataByType on the extra list at 0x70 [retyped extraData -> ExtraSayToTopicInfo: GUESS (confidence: low), read off the code]
     if (extraData)  // only store the branch when the extra entry was found
-        extraData->unk20 = (unsigned long long)branch;
+        (*(uint64_t*)&extraData->exclusiveBranch) = (unsigned long long)branch;
     return (char*)extraData;  // src: GUESS (low)
 }
 
@@ -4414,15 +4412,15 @@ char* TESObjectREFR::SetExclusiveBranch(BGSDialogueBranch* branch /* src: COMMON
 void TESObjectREFR::StopCurrentDialogue() {
     SKD_FN(1402e6eb0);
     // the lookup takes the extraList block (+0x70) and returns the owner of a BSSoundHandle at +0x28
-    Struct_1402e6e50* soundOwner = (Struct_1402e6e50*)ExtraDataList_GetExtraDataByType(&this->extraList);  // src: GUESS (medium)
-    if (soundOwner && BSSoundHandle_IsValid((int*)&soundOwner->soundId)) {
-        if (BSSoundHandle_IsPlaying(&soundOwner->soundId))
-            BSSoundHandle_Stop(&soundOwner->soundId);
-        BSSoundHandle_NonForwardingRelease(&soundOwner->soundId);
-        soundOwner->soundId = *(unsigned int*)BSSoundHandle_NullHandle;
-        soundOwner->assumeSuccess = *(unsigned char*)g_PlayerCharacter_flag_3;
-        soundOwner->soundState = *(unsigned int*)g_PlayerCharacter_int;
-        soundOwner->isVoicePaused = 1;
+    ExtraSayToTopicInfo* soundOwner = (ExtraSayToTopicInfo*)ExtraDataList_GetExtraDataByType(&this->extraList);  // src: GUESS (medium)
+    if (soundOwner && BSSoundHandle_IsValid((int*)&soundOwner->sound.soundID)) {
+        if (BSSoundHandle_IsPlaying(&soundOwner->sound.soundID))
+            BSSoundHandle_Stop(&soundOwner->sound.soundID);
+        BSSoundHandle_NonForwardingRelease(&soundOwner->sound.soundID);
+        soundOwner->sound.soundID = *(unsigned int*)BSSoundHandle_NullHandle;
+        (*(char*)&soundOwner->sound.assumeSuccess) = *(unsigned char*)g_PlayerCharacter_flag_3;
+        (*(int32_t*)&soundOwner->sound.state) = *(unsigned int*)g_PlayerCharacter_int;
+        (*(char*)&soundOwner->voicePaused) = 1;
     }
 }
 
@@ -5665,7 +5663,7 @@ __forceinline void KeepChangesOfNode(TESObjectREFR* ref, Actor* actor) {
 }
 
 __forceinline void RemoveLight(TESObjectREFR* ref) {
-    Struct_1402ddd00* light = ExtraDataList_GetLight((BaseExtraList*)&ref->extraList);
+    REFR_LIGHT* light = ExtraDataList_GetLight((BaseExtraList*)&ref->extraList);
     if (!light)
         return;
     if (light->light) {
@@ -6768,7 +6766,7 @@ __forceinline bool IsRefused(TESObjectREFR* self, const Activation& how) {
 __forceinline void TellScripts(unsigned selfHandle, unsigned whoHandle) {
     refhandle::ReferencePointer who, self;
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&whoHandle, (long long*)&who.object);
-    BSPointerHandleManagerInterface_GetSmartPointer(&selfHandle, (Struct_14017be10*)&self.object);
+    BSPointerHandleManagerInterface_GetSmartPointer(&selfHandle, (TESObjectREFR**)&self.object);
     char* const sources = (char*)ScriptEventSourceHolder::GetSingleton();
     struct {  // TESActivateEvent
         refhandle::ReferencePointer activated, who;
@@ -8110,7 +8108,7 @@ long long TESObjectREFR::PostChangeAnimationManager(unsigned long long* graph1 /
         return 0;
     }
     BGSFootIkRaycastInterfaceDB_RegisterFootIKData(BGSFootIkRaycastInterfaceDB_pInstance, graph2);
-    Struct_14054f690* manager = (Struct_14054f690*)BGSSynchronizedAnimationManager_pInstance;  // src: GUESS (low)
+    BGSSynchronizedAnimationManager* manager = (BGSSynchronizedAnimationManager*)BGSSynchronizedAnimationManager_pInstance;  // src: GUESS (low)
     unsigned handle;  // src: GUESS (high)
     unsigned* handlePtr = TESObjectREFR_GetHandle_f60c0(refr, &handle);  // src: GUESS (medium)
     return BGSSynchronizedAnimationManager_RemoveScenesContainingReference(manager, handlePtr);
@@ -8635,7 +8633,7 @@ void TESObjectREFR::InitChildActivates(TESObjectREFR* target /* src: GUESS (medi
             if (!*nextPtr && !node->item) break;
             Struct_140302bf0_entryObj* entryObj = node->item;  // src: GUESS (medium)
             TESObjectREFR* resolved = 0;  // src: GUESS (medium)
-            BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)entryObj, (Struct_14017be10*)&resolved);
+            BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)entryObj, (TESObjectREFR**)&resolved);
             RefG guard(0);  // src: GUESS (medium)
             TESObjectREFR* refr = resolved;  // src: GUESS (medium)
             guard.p = (char*)refr;
@@ -8681,7 +8679,7 @@ void TESObjectREFR::SetEnableStateParent(int* handle /* src: GUESS (low) */, boo
         ExtraDataList_RemoveEnableStateChild((char*)&linkedEntry->extraList, linkTarget);
     }
     refPair[0] = 0;
-    BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)handle, (Struct_14017be10*)&refPair[0]);
+    BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)handle, (TESObjectREFR**)&refPair[0]);
     entryHandleB = *handle;
     ExtraDataList_SetEnableStateParent((char*)&this->extraList, &entryHandleB);
     if (refPair[0]) {
@@ -8713,7 +8711,7 @@ void TESObjectREFR::DetachFromParentRef3D() {
             if (inner)
                 ((NiNode*)inner)->DetachChild2(state);
             Out_1403036a0 copied;  // src: GUESS (medium)
-            this->GetOrientation((Struct_1402da3d0*)&copied);
+            this->GetOrientation((clib::NiMatrix3*)&copied);
             *(__m128i*)&(*(unsigned char(*)[16])(&state->local.rotate.entry[0])) = copied.p[0];
             *(__m128i*)&(*(unsigned char(*)[16])(&state->local.rotate.entry[1][1])) = copied.p[1];
             *(int*)&state->local.rotate.entry[2][2] = copied.last;
@@ -8754,7 +8752,7 @@ void TESObjectREFR::UpdateChildMarkerPositions() {
                         // Transform buffer: 0x20 matrix bytes plus an int flag word at +0x20.
                         alignas(16) char xform[0x30];   // src: GUESS (medium) retail: 0x20 matrix + int at +0x20 (0x24 written by callee)
                         int xformFlags;  // src: GUESS (medium)
-                        refr->GetOrientation((Struct_1402da3d0*)xform);
+                        refr->GetOrientation((clib::NiMatrix3*)xform);
                         xformFlags = ((Struct_1403038c0_xform*)xform)->transformFlags;
                         _mm_storeu_ps(&cache->rotationFirst, _mm_loadu_ps((float*)xform));
                         _mm_storeu_ps(&cache->rotationSecond, _mm_loadu_ps((float*)(xform + 0x10)));

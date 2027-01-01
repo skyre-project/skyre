@@ -85,19 +85,15 @@ BShkNonTransformController* BShkNonTransformController::DeletingDtor(unsigned in
 
 // sub_140422c20  name: BShkNonTransformController::~BShkNonTransformController  // src: GUESS (confidence: medium) (dtor comment in file header)
 // BShkNonTransformController dtor: reset vptr, release refcounted member at +0x10.
-void BShkNonTransformController::Destruct() {
+void BShkNonTransformController::Destruct() noexcept {
     SKD_FN(140422c20);
-    try {
-        (*(void**)this) = BShkNonTransformController_vftable;
-        NiNode* member = this->target;  // src: GUESS (medium) (refcounted member at +0x10)
-        if (member) {
-            volatile long* refCount = (volatile long*)&member->_refCount;  // src: GUESS (medium) (refcount at +8 of member)
-            // Last reference: call the member's release slot (vtbl +8).
-            if (_InterlockedExchangeAdd(refCount, -1) == 1)
-                member->DeleteThis();
-        }
-    } catch (...) {
-        throw;
+    (*(void**)this) = BShkNonTransformController_vftable;
+    NiNode* member = this->target;  // src: GUESS (medium) (refcounted member at +0x10)
+    if (member) {
+        volatile long* refCount = (volatile long*)&member->_refCount;  // src: GUESS (medium) (refcount at +8 of member)
+        // Last reference: call the member's release slot (vtbl +8).
+        if (_InterlockedExchangeAdd(refCount, -1) == 1)
+            member->DeleteThis();
     }
 }
 

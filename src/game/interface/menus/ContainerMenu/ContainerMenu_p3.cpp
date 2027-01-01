@@ -16,7 +16,7 @@
 #include "types/TESBoundObject.h"
 #include "types/InventoryEntryData.h"
 #include "types/TESObjectREFR.h"
-#include "types/Struct_140228200.h"
+#include "types/_nested.h"
 #include "types/MemoryManager.h"
 #include "types/BaseExtraList.h"
 #include "types/ExtraDataList.h"
@@ -130,16 +130,16 @@ char ContainerMenu::AddDroppedItem(void* handle__p) {
                 BSExtraData* list = entry->data;  // src: GUESS (medium)
                 if (refObj) {
                     if ((*(void**)list)) {
-                        Struct_140228200* node = (Struct_140228200*)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (low)
-                        Struct_140228200* nodeOut = node;  // src: GUESS (low)
+                        clib::BSSimpleList<ExtraDataList*>* node = (clib::BSSimpleList<ExtraDataList*>*)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (low)
+                        clib::BSSimpleList<ExtraDataList*>* nodeOut = node;  // src: GUESS (low)
                         if (node) {
-                            node->extraList = (*(void**)list);
+                            node->item = (ExtraDataList*)(*(void**)list);
                             node->next = 0;
                         } else {
                             nodeOut = nullptr;
                         }
                         *(void**)&nodeOut->next = list->next;
-                        *(Struct_140228200**)&list->next = nodeOut;
+                        *(clib::BSSimpleList<ExtraDataList*>**)&list->next = nodeOut;
                     }
                     (*(void**)list) = refObj;
                 }

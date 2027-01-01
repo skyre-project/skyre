@@ -27,22 +27,18 @@ static_assert(sizeof(Struct_1404e6c70_self) == 0x30, "Struct_1404e6c70_self layo
 void TESFileCollection::Destruct_1401c6a00() {
     SKD_FN(1401c6a00);
     Struct_1401c6a00* self /* src: GUESS (medium) */ = (Struct_1401c6a00*)this;
-    try {
-        if (self->unk18) {
-            BSTArrayHeapAllocator_Deallocate(&self->unk18);
-            self->unk28 = 0;
-        }
-        BSTArrayBase_dtor_e0ca0(&self->unk28);
-        BSTArrayHeapAllocator_dtor(&self->unk18);
-        if (self->unk00) {
-            BSTArrayHeapAllocator_Deallocate(self);
-            self->unk10 = 0;
-        }
-        BSTArrayBase_dtor_e0ca0(&self->unk10);
-        BSTArrayHeapAllocator_dtor(self);
-    } catch (...) {
-        throw;
+    if (self->unk18) {
+        BSTArrayHeapAllocator_Deallocate(&self->unk18);
+        self->unk28 = 0;
     }
+    BSTArrayBase_dtor_e0ca0(&self->unk28);
+    BSTArrayHeapAllocator_dtor(&self->unk18);
+    if (self->unk00) {
+        BSTArrayHeapAllocator_Deallocate(self);
+        self->unk10 = 0;
+    }
+    BSTArrayBase_dtor_e0ca0(&self->unk10);
+    BSTArrayHeapAllocator_dtor(self);
 }
 
 // sub_1404e6c70  name: TESFileCollection::Clear  // src: FO4_PDB (TESFileCollection::Clear, Diaphora best match (Same cleaned assembly, ratio 1.000), agrees with candidate rank 1)

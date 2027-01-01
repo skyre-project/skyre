@@ -115,8 +115,8 @@ struct NiUVData : public NiObject {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD NiUVData* Construct();                   // sub_140f89a40
     SKD_METHOD long long GuaranteeKeysAtStartAndEnd(float deltaU /* src: GUESS (low) */, float deltaV /* src: GUESS (low) */); // sub_140f89e70
-    static SKD_METHOD NiUVData* CreateObject();         // sub_140f89950
-    static SKD_METHOD NiUVData* Create();               // sub_140f89f80
+    static __declspec(noinline) NiUVData* CreateObject();         // sub_140f89950
+    static __declspec(noinline) NiUVData* Create();               // sub_140f89f80
 };
 
 static_assert(sizeof(NiUVData) == 0x68, "NiUVData layout");

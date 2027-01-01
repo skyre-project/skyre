@@ -1,6 +1,5 @@
 // name: GetNormalMapPathFromDiffuse  // src: GUESS (confidence: medium) (strips extension from input path, formats "<stem>_n.dds", stores into out string, returns it or a de)
 // sub_1401f2d20: copy path, strip extension, build "<stem>_n.dds" via sub_14010d710, return *a1 or Default.
-#include "types/Struct_1401f2c80.h"
 #include "types/_nested.h"
 #include "global_names.h"  // global names
 struct BSStr;
@@ -17,10 +16,10 @@ extern "C" const char* sub_1401f2d20(clib::BSString* out /* src: GUESS (high) */
     if (!path)
         return nullptr;
     strcpy_s(pathCopy, 0x104u, path);
-    Struct_1401f2c80* ext = (Struct_1401f2c80*)crt_strrchr_a97fe(pathCopy, 0x2E);  // src: GUESS (high) (strchr for '.')
+    char* ext = (char*)crt_strrchr_a97fe(pathCopy, 0x2E);  // src: GUESS (high) (strchr for '.')
     if (!ext)
         return nullptr;
-    ext->separatorChar = 0;  // strip the extension
+    ext[0] = 0;  // strip the extension
     crt_sprintf_s_18990(ddsPath, 0x104u, str_SNDds, pathCopy);
     BSString_Set_0d710(out, ddsPath, 0);
     const char* fallback = str_Empty_19;  // src: GUESS (medium) (default when *out is empty)

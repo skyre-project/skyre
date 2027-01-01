@@ -82,7 +82,7 @@ struct MovementPlannerAgentWarp : public MovementPlannerAgent, public IMovementS
     SKD_METHOD bool BuildForwardRequest(void** outRef /* src: GUESS (medium) */, PathingRequest* source /* src: GUESS (medium) */);  // sub_1407aa3f0
     SKD_METHOD void ResetStateToIdle();                 // sub_1407aa5f0
     SKD_METHOD MovementPlannerAgentWarp* Construct_1407aa7a0(); // sub_1407aa7a0
-    SKD_METHOD void* GetAgentType_1407a9340();          // sub_1407a9340
+    __declspec(noinline) void* GetAgentType_1407a9340();          // sub_1407a9340
     SKD_METHOD void* Destruct_1407a9150();              // sub_1407a9150
     SKD_METHOD void OnPathFailed_1407a9a10(void* targetRef__p, volatile long** navHandle /* src: GUESS (medium) */); // sub_1407a9a10
 };

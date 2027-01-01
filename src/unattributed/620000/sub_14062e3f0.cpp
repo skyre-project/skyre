@@ -40,24 +40,20 @@ struct AllocFunctor {
 };
 }
 
-extern "C" unsigned sub_14062e3f0(clib::BSTArray<void>* arr /* src: GUESS (medium) */, Struct_14062e3f0_srcOpt* srcOpt /* src: GUESS (medium) */) {
-    try {
-        AllocFunctor allocator;  // src: GUESS (medium) allocator functor on stack
-        allocator.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        allocator.self = arr;
-        unsigned index = BSTArrayBase_AddUninitialized(&arr->size, &allocator, arr->capacity, 0x10);  // src: GUESS (medium) returned slot index
-        allocator.vt = BSTArrayBase_IAllocatorFunctor_vftable;
-        if (index != 0xFFFFFFFFu) {
-            Struct_14062e3f0_entry* entry = (Struct_14062e3f0_entry*)(*(char**)arr + ((unsigned long long)index << 4));  // src: GUESS (medium) 16-byte slot address
-            entry->text = 0;
-            entry->length = 0;
-            const char* src = str_Empty_19;  // src: GUESS (medium) default string when no caller value
-            if (srcOpt->text)
-                src = (char*)srcOpt->text;
-            BSString_Set_0d710(entry, src, 0);
-        }
-        return index;  // src: GUESS (low)
-    } catch (...) {
-        throw;
+extern "C" unsigned sub_14062e3f0(clib::BSTArray<void>* arr /* src: GUESS (medium) */, Struct_14062e3f0_srcOpt* srcOpt /* src: GUESS (medium) */) throw(...) {
+    AllocFunctor allocator;  // src: GUESS (medium) allocator functor on stack
+    allocator.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+    allocator.self = arr;
+    unsigned index = BSTArrayBase_AddUninitialized(&arr->size, &allocator, arr->capacity, 0x10);  // src: GUESS (medium) returned slot index
+    allocator.vt = BSTArrayBase_IAllocatorFunctor_vftable;
+    if (index != 0xFFFFFFFFu) {
+        Struct_14062e3f0_entry* entry = (Struct_14062e3f0_entry*)(*(char**)arr + ((unsigned long long)index << 4));  // src: GUESS (medium) 16-byte slot address
+        entry->text = 0;
+        entry->length = 0;
+        const char* src = str_Empty_19;  // src: GUESS (medium) default string when no caller value
+        if (srcOpt->text)
+            src = (char*)srcOpt->text;
+        BSString_Set_0d710(entry, src, 0);
     }
+    return index;  // src: GUESS (low)
 }

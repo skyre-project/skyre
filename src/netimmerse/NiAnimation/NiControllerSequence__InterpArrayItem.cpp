@@ -18,30 +18,12 @@ static_assert(sizeof(Struct_140f599e0_refPair) == 0x20, "Struct_140f599e0_refPai
 extern "C" NiObject* NiStream_ResolveLinkID(NiStream*);
 // Calls vfunc +0xD0 on a1[0] (no arg), then on a1[1] with a2; returns the last call's result.
 namespace {
-// Struct_140f59920_objects: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140f59920_objects {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
-};
-static_assert(sizeof(Struct_140f59920_objects) == 0x10, "Struct_140f59920_objects layout");
-}
-namespace {
 // Struct_140f59970_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f59970_unk00 {
     unsigned char _pad_0[0x60];
     unsigned char unk60[0x8];  // 60  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140f59970_unk00) == 0x68, "Struct_140f59970_unk00 layout");
-}
-namespace {
-// Struct_140f59970_pair: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140f59970_pair {
-    void* interpolator;                        // 00  src: GUESS (medium)
-    void* unk08;                        // 08
-    unsigned char _pad_10[0x9];
-    unsigned char priority[0x7];  // 19  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140f59970_pair) == 0x20, "Struct_140f59970_pair layout");
 }
 namespace {
 // Struct_140f59970_sub: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -111,9 +93,9 @@ void NiControllerSequence__InterpArrayItem::LoadBinary(NiStream* stream /* src: 
 // Calls vfunc +0xD0 on a1[0] (no arg), then on a1[1] with a2; returns the last call's result.
 long long NiControllerSequence__InterpArrayItem::RegisterStreamables(long long arg /* src: GUESS (low) */) {
     SKD_FN(140f59920);
-    Struct_140f59920_objects* objects /* src: GUESS (medium) */ = (Struct_140f59920_objects*)this;
+    NiControllerSequence__InterpArrayItem* objects /* src: GUESS (medium) */ = (NiControllerSequence__InterpArrayItem*)this;
     long long result;  // src: GUESS (high)
-    void* first = objects->unk00;  // src: GUESS (medium)
+    void* first = objects->interpolator;  // src: GUESS (medium)
     if (first)
         result = (*(long long (**)(void*))(*(char**)first + 0xD0))(first);
     void* second = objects->unk08;  // src: GUESS (medium)
@@ -126,7 +108,7 @@ long long NiControllerSequence__InterpArrayItem::RegisterStreamables(long long a
 // sub_140f59970: dispatch two vfunc calls on a2, then call obj+0x18 fn ptr and accumulate its result into obj+8.
 int NiControllerSequence__InterpArrayItem::SaveBinary(void* target__p) {
     SKD_FN(140f59970);
-    Struct_140f59970_pair* pair /* src: GUESS (low) */ = (Struct_140f59970_pair*)this;
+    NiControllerSequence__InterpArrayItem* pair /* src: GUESS (low) */ = (NiControllerSequence__InterpArrayItem*)this;
     Struct_140f59970_target* target /* src: GUESS (low) */ = (Struct_140f59970_target*)target__p;
     ((NiStream*)target)->SaveLinkID((NiObject*)pair->interpolator);
     ((NiStream*)target)->SaveLinkID((NiObject*)pair->unk08);

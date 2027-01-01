@@ -1,5 +1,6 @@
 // MovementStateTweener: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MovementStateTweener.h
+#include "static_fixed_name.h"
 #include "types/MovementControllerAI.h"
 #include "types/IMovementQueryTweener.h"
 #include "types/Struct_1411d69f0.h"
@@ -53,15 +54,6 @@ struct Struct_141233cd0_a {
 }
 
 namespace {
-// Struct_141233ae0_owner: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141233ae0_owner {
-    unsigned char _pad_0[0x8];
-    void* iface;  // 08  src: GUESS (low)
-};
-static_assert(sizeof(Struct_141233ae0_owner) == 0x10, "Struct_141233ae0_owner layout");
-}
-
-namespace {
 // Struct_141233ae0_xform: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141233ae0_xform {
     unsigned char _pad_0[0x24];
@@ -69,24 +61,6 @@ struct Struct_141233ae0_xform {
     int unk2C;                          // 2C
 };
 static_assert(sizeof(Struct_141233ae0_xform) == 0x30, "Struct_141233ae0_xform layout");
-}
-
-namespace {
-// Struct_141233460_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141233460_self {
-    unsigned char _pad_0[0x8];
-    void* provider;  // 08  src: GUESS (low)
-};
-static_assert(sizeof(Struct_141233460_self) == 0x10, "Struct_141233460_self layout");
-}
-
-namespace {
-// Struct_1412336e0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1412336e0_self {
-    unsigned char _pad_0[0x8];
-    void* provider;  // 08  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1412336e0_self) == 0x10, "Struct_1412336e0_self layout");
 }
 
 namespace {
@@ -144,11 +118,29 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" int DAT_1433511a8;
 extern "C" char DAT_1433511a0[];
-extern "C" void BSFixedString_ctor_b0f90(void* self, const char* str);
-extern "C" int crt_atexit(void (*func)(void));
-extern "C" void crt_Init_thread_footer(int* guard);
-extern "C" void crt_Init_thread_header(int* guard);
-extern "C" void BSFixedString_Release_On_b78c0(void);
+
+namespace {
+// Struct_141233ae0_owner: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_141233ae0_owner {
+    unsigned char _pad_0[0x8];
+    void* iface;  // 08  src: GUESS (low)
+};
+static_assert(sizeof(Struct_141233ae0_owner) == 0x10, "Struct_141233ae0_owner layout");
+
+// Struct_1412336e0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1412336e0_self {
+    unsigned char _pad_0[0x8];
+    void* provider;  // 08  src: GUESS (low)
+};
+static_assert(sizeof(Struct_1412336e0_self) == 0x10, "Struct_1412336e0_self layout");
+
+// Struct_141233460_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141233460_self {
+    unsigned char _pad_0[0x8];
+    void* provider;  // 08  src: GUESS (low)
+};
+static_assert(sizeof(Struct_141233460_self) == 0x10, "Struct_141233460_self layout");
+}
 
 // sub_141233190  name: MovementStateTweener::MovementStateTweener  // src: FO4_PDB (??0MovementStateTweener@@QEAA@XZ, best candidate within its source file (tools: small pool), confidence: medium: score 9.4, 5.7 above the next one)
 // sub_141233190: MovementStateTweener constructor (base ctor call, zero +0x20, set primary and secondary vtables).
@@ -443,21 +435,9 @@ void MovementStateTweener::DoGetIdleThresholds_141233cd0() {
 }
 
 // sub_141233270  name: MovementStateTweener::GetUntweenedStateName  // src: GUESS (confidence: medium) (magic static returning the "Untweened Movement State" string)
-// Thread-safe magic-static accessor for the "Untweened Movement State" string-like singleton at DAT_1433511a0.
 // static
 void* MovementStateTweener::GetUntweenedStateName() {
     SKD_FN(141233270);
-    try {
-        if (MovementStateTweener_GetUntweenedStateName_guard <= _Init_thread_epoch)
-            return MovementStateTweener_GetUntweenedStateName_static_data;
-        crt_Init_thread_header(&MovementStateTweener_GetUntweenedStateName_guard);
-        if (MovementStateTweener_GetUntweenedStateName_guard != -1)
-            return MovementStateTweener_GetUntweenedStateName_static_data;
-        BSFixedString_ctor_b0f90(MovementStateTweener_GetUntweenedStateName_static_data, "Untweened Movement State");
-        crt_atexit(BSFixedString_Release_On_b78c0);
-        crt_Init_thread_footer(&MovementStateTweener_GetUntweenedStateName_guard);
-        return MovementStateTweener_GetUntweenedStateName_static_data;
-    } catch (...) {
-        throw;
-    }
+    static StaticFixedName name("Untweened Movement State");
+    return (void*)&name;
 }

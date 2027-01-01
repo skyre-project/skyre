@@ -43,14 +43,8 @@ struct Struct_1408c45b0_m {
 static_assert(sizeof(Struct_1408c45b0_m) == 0x160, "Struct_1408c45b0_m layout");
 }
 namespace {
-// Struct_1408c45b0_outRef: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// CombatBehaviorMaintainOptimalRange: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of CombatBehaviorMaintainOptimalRange at the same offsets
-struct Struct_1408c45b0_outRef {
-    void* path;                        // 00
-    float timerStartTime;                        // 08  src: GUESS (medium)
-    unsigned int timerDuration;                 // 0C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408c45b0_outRef) == 0x10, "Struct_1408c45b0_outRef layout");
 }
 namespace {
 // Struct_1408c45b0_ctx1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -121,7 +115,7 @@ extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuff
 // sub_1408c45b0: resolves source/target actor refs from TLS +0x6a0, computes aim offset, and spawns/attaches projectile
 void CombatBehaviorMaintainOptimalRange::Enter() {
     SKD_FN(1408c45b0);
-    Struct_1408c45b0_outRef* outRef /* src: GUESS (medium) */ = (Struct_1408c45b0_outRef*)this;
+    CombatBehaviorMaintainOptimalRange* outRef /* src: GUESS (medium) */ = (CombatBehaviorMaintainOptimalRange*)this;
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[_tls_index];  // src: GUESS (medium)
     Struct_1408c45b0_m* mgr = (Struct_1408c45b0_m*)tlsBase->currentThread;  // src: GUESS (medium)
     Struct_1408c45b0_ctx1* ctx1 = (mgr->behaviorController)->unk20;  // src: GUESS (medium)
@@ -232,8 +226,8 @@ void CombatBehaviorMaintainOptimalRange::Enter() {
                 }
             }
             CombatPath_Start((long long*)outRef->path);  // CombatPath::Start
-            outRef->timerStartTime = AITimer_fTimer;
-            outRef->timerDuration = 0x3F000000;
+            (*(float*)&outRef->checkPathTimer.startTime) = AITimer_fTimer;
+            (*(unsigned int*)&outRef->checkPathTimer.targetTime) = 0x3F000000;
         }
     }
 

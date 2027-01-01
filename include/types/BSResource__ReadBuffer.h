@@ -8,7 +8,7 @@
 
 // a namespace in the original
 struct BSResource__ReadBuffer {
-    static SKD_METHOD void KillSDM();                   // sub_140edb870
+    static __declspec(noinline) void KillSDM();                   // sub_140edb870
     static SKD_METHOD void* AllocateAlign(unsigned int size /* src: GUESS (medium) */, unsigned int alignment /* src: GUESS (medium) */); // sub_140edb8e0
     static SKD_METHOD void* Allocate(unsigned size /* src: GUESS (high) */); // sub_140edb9b0
     static SKD_METHOD unsigned long long Deallocate(char* blockData /* src: GUESS (medium) */); // sub_140edba70

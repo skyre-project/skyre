@@ -1,7 +1,7 @@
 // name: `anonymous namespace'::PathBuilderClosePointPath::BuildPath  // src: LE_MAP (?BuildPath@PathBuilderClosePointPath@?A0xbab7648d@@QBE_NABV?$BSTSmartPointer@VPathingRequestClosePoint@@UBSTSmartPointerIntrusiveRefCount@@@@AAV?$BSTSmartPointer@VBSPathingSolution@@UBSTSmartPointerIntrusiveRefCount@@@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // Reconstruct sub_1404f9980: navmesh triangle center resolution and pathing update
 #include "mem_context.h"
-#include "types/Struct_140502030.h"
+#include "types/BSPathingSolution.h"
 #include "polymorphic_object.h"
 #include "types/PathingQueryObject.h"
 #include <stdint.h>
@@ -52,7 +52,7 @@ extern "C" void* NavMeshSearchClosePoint_ctor(char* s);  // 1404e77c0
 extern "C" void NavMeshSearchClosePoint_dtor(char* self);  // 1404e78d0
 extern "C" char NavMeshSearchClosePoint_BuildNodePath(void* self, void* navRef, void* query, void* outResult, void* a5);  // 1404e7920
 extern "C" unsigned PathBuilderFlight_AppendWaypoint(char* self, BSPathingLocation* src);  // 1404f3a10
-extern "C" unsigned BSTArray_Add_f9830(Struct_140502030* self, BSPathingLocation* a2, float* vec3);  // 1404f9830
+extern "C" unsigned BSTArray_Add_f9830(BSPathingSolution* self, BSPathingLocation* a2, float* vec3);  // 1404f9830
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void*** obj, unsigned int n, unsigned int a);  // 140ce09f0
 extern "C" void BSTArrayBase_dtor_e0ca0(...);  // 140ce0ca0
@@ -165,7 +165,7 @@ struct Elem32 {
 }  // namespace
 
 // locals: src: GUESS (confidence: low) (named from their use)
-extern "C" uint8_t sub_1404f9980(void* ignoredPointer /* src: GUESS (low) */, PathingQueryObject** queryPtr /* src: GUESS (low) */, Struct_140502030** pathOutput /* src: GUESS (low) */) {
+extern "C" uint8_t sub_1404f9980(void* ignoredPointer /* src: GUESS (low) */, PathingQueryObject** queryPtr /* src: GUESS (low) */, BSPathingSolution** pathOutput /* src: GUESS (low) */) {
     (void)ignoredPointer;
     uint8_t res = 0;
     AutoMemContext tag(MC_NM_SYSTEM);

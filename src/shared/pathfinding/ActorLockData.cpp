@@ -17,18 +17,14 @@ struct MemoryManager;
 extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstSize, const void* src, unsigned long long count);
 
 // sub_140268280  name: ActorLockData::~ActorLockData  // src: FO4_PDB (order: between 140268110 and 1402682f0; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 82, here 94)
-void ActorLockData::Destruct() {
+void ActorLockData::Destruct() noexcept {
     SKD_FN(140268280);
     PathingLockData* self = (PathingLockData*)this;
     Opaque_140268280_block* block = (Opaque_140268280_block*)*(void**)&self->lockData;  // src: GUESS (medium) owned block freed below
     if (MemoryManager_Instance_uiinitFence != 2) {
-        try {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        } catch (...) { throw; }
+        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     }
-    try {
-        MemoryManager_Instance_cbuffer.Deallocate(block, 0);
-    } catch (...) { throw; }
+    MemoryManager_Instance_cbuffer.Deallocate(block, 0);
     *(void**)&self->lockData = 0;
 }
 

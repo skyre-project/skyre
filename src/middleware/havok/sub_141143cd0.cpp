@@ -1,7 +1,7 @@
 // name: hkgpMesh::buildTriangleTree  // src: GUESS (confidence: medium) (makes a widened box for each triangle and builds the tree at +0x50 from them)
 // sub_141143cd0: build the padded boxes for every node in a1's node list (+0x30), collect them (and the node
 // pointers) in two temp arrays, run the dedup/remap pass sub_1411331d0 and write the remapped index back per node.
-#include "types/Struct_141140bb0.h"
+#include "types/hkgpMesh.h"
 #include <xmmintrin.h>
 #include "types/hkMemoryAllocator.h"
 #include "global_names.h"  // global names
@@ -67,14 +67,14 @@ __forceinline void Free(void* p, unsigned bytes) {
 }
 }
 
-extern "C" void sub_141143cd0(Struct_141140bb0* mesh /* src: GUESS (medium) */, float padScale /* src: GUESS (medium) */) {
+extern "C" void sub_141143cd0(hkgpMesh* mesh /* src: GUESS (medium) */, float padScale /* src: GUESS (medium) */) {
     hkAabbTree_hkAabbTreeData_hkAabbTreeAabb_u32_clear(((Struct_141143cd0_a1*)mesh)->tree);
-    int count = mesh->triangleCount;
+    int count = (*(uint32_t*)&mesh->faceCount);
     Arr boxes = {0, 0, 0x80000000u};
     Arr nodes = {0, 0, 0x80000000u};
     if (count > 0)
         hkArrayUtil_reserve(hkContainerHeapAllocator_s_alloc, &boxes, count, 0x20);
-    int need = mesh->triangleCount;
+    int need = (*(uint32_t*)&mesh->faceCount);
     int have = nodes.cap & 0x3FFFFFFF;
     if (have < need) {
         int dbl = 2 * have;
@@ -83,7 +83,7 @@ extern "C" void sub_141143cd0(Struct_141140bb0* mesh /* src: GUESS (medium) */, 
         hkArrayUtil_reserve(hkContainerHeapAllocator_s_alloc, &nodes, need, 8);
     }
     int idx = 0;
-    for (Struct_141143cd0_n* n = (Struct_141143cd0_n*)mesh->triangleHead; n; n = (Struct_141143cd0_n*)*(char**)n) {
+    for (Struct_141143cd0_n* n = (Struct_141143cd0_n*)mesh->firstFace; n; n = (Struct_141143cd0_n*)*(char**)n) {
         void* pts[3];
         pts[0] = n->vertexA + 0x20;
         pts[1] = n->vertexB + 0x20;
@@ -130,7 +130,7 @@ extern "C" void sub_141143cd0(Struct_141140bb0* mesh /* src: GUESS (medium) */, 
     }
     Arr remap = {0, 0, 0x80000000u};
     hkAabbTree_hkAabbTreeData_hkAabbTreeAabb_u32_build(((Struct_141143cd0_a1*)mesh)->tree, boxes.data, nodes.data, boxes.size, &remap);
-    for (Struct_141143cd0_n* n = (Struct_141143cd0_n*)mesh->triangleHead; n; n = (Struct_141143cd0_n*)*(char**)n) {
+    for (Struct_141143cd0_n* n = (Struct_141143cd0_n*)mesh->firstFace; n; n = (Struct_141143cd0_n*)*(char**)n) {
         int v = n->index;
         if (v != 0x7FFFFFFF)
             n->index = ((int*)remap.data)[v];

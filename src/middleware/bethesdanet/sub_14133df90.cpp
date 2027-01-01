@@ -7,19 +7,15 @@ extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
 extern "C" void sub_14133df90(void** self) noexcept {
-    try {
-        void* p = self[0x34];
-        if (p) {
-            if (g_bnet_ModDetails_dtor_pItem) {
-                void* f = g_bnet_ModDetails_dtor_ptr;
-                if (f)
-                    ((void (*)(void*))f)(p);
-            }
-            self[0x34] = 0;
-            self[0x35] = 0;
-            self[0x36] = 0;
+    void* p = self[0x34];
+    if (p) {
+        if (g_bnet_ModDetails_dtor_pItem) {
+            void* f = g_bnet_ModDetails_dtor_ptr;
+            if (f)
+                ((void (*)(void*))f)(p);
         }
-    } catch (...) {
-        throw;
+        self[0x34] = 0;
+        self[0x35] = 0;
+        self[0x36] = 0;
     }
 }

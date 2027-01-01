@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_1404e9ef0_self) == 0x4C, "Struct_1404e9ef0_self layo
 struct IAllocatorFunctor;
 
 extern "C" char DAT_1418de280[];
-extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
+extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg) throw(...);  // 140ce0a20
 
 namespace {
 struct AllocFunctor {
@@ -25,15 +25,11 @@ struct AllocFunctor {
 };
 }
 
-extern "C" unsigned sub_1404e9ef0(Struct_1404e9ef0_self* self /* src: GUESS (low) (array object whose +0x48 holds the grow target) */) {
-    try {
-        AllocFunctor f;  // src: GUESS (medium) (stack allocator functor)
-        f.vt = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_64_vftable;
-        f.self = (unsigned*)self;
-        unsigned cap = *(unsigned*)self & 0x7FFFFFFFu;  // src: GUESS (medium) (capacity masked from first dword)
-        // grow the array at +0x48 through the slot helper (known name: BSTArrayBase::ReserveSlot)
-        return BSTArrayBase_AddUninitialized(&self->count, &f, cap, 0x10);
-    } catch (...) {
-        throw;
-    }
+extern "C" unsigned sub_1404e9ef0(Struct_1404e9ef0_self* self /* src: GUESS (low) (array object whose +0x48 holds the grow target) */) noexcept {
+    AllocFunctor f;  // src: GUESS (medium) (stack allocator functor)
+    f.vt = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_64_vftable;
+    f.self = (unsigned*)self;
+    unsigned cap = *(unsigned*)self & 0x7FFFFFFFu;  // src: GUESS (medium) (capacity masked from first dword)
+    // grow the array at +0x48 through the slot helper (known name: BSTArrayBase::ReserveSlot)
+    return BSTArrayBase_AddUninitialized(&self->count, &f, cap, 0x10);
 }

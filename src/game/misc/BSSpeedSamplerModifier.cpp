@@ -29,16 +29,6 @@ struct Struct_140bbb8f0_prof_push_cur {
 static_assert(sizeof(Struct_140bbb8f0_prof_push_cur) == 0x18, "Struct_140bbb8f0_prof_push_cur layout");
 }
 
-namespace {
-// Struct_140bbb970_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140bbb970_self {
-    char* vtbl;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x30];
-    unsigned char name[0x8];  // 38  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSSpeedSamplerModifier)
-};
-static_assert(sizeof(Struct_140bbb970_self) == 0x40, "Struct_140bbb970_self layout");
-}
-
 // Opaque_140bbba20_context: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140bbba20_context;
 
@@ -109,19 +99,19 @@ BSSpeedSamplerModifier* BSSpeedSamplerModifier::Construct_140bbb8f0() {
 // sub_140bbb970: BSSpeedSamplerModifier constructor (field init, vtable set, sub-object init); returns this.
 BSSpeedSamplerModifier* BSSpeedSamplerModifier::Construct_140bbb970() {
     SKD_FN(140bbb970);
-    Struct_140bbb970_self* self /* src: GUESS (high) */ = (Struct_140bbb970_self*)this;
+    BSSpeedSamplerModifier* self /* src: GUESS (high) */ = (BSSpeedSamplerModifier*)this;
     // Initialise the data fields before the vtable is installed.
     this->cachedBindables.capacityAndFlags = 0x80000000u;
     this->cachedBindables.data = 0;
     this->cachedBindables.size = 0;
     this->areBindablesCached = 0;
     // Primary vtable, then the embedded sub-object at +0x38.
-    self->vtbl = hkbNode_vftable;
+    (*(char**)self) = hkbNode_vftable;
     hkStringPtr_ctor_a77c0((char*)&self->name);  // src: GUESS (low)
     this->userData |= 2;
     this->id = 0xFFFF;
     // Final vtable for the completed object.
-    self->vtbl = BSSpeedSamplerModifier_vftable;
+    (*(char**)self) = BSSpeedSamplerModifier_vftable;
     return (BSSpeedSamplerModifier*)self;  // src: GUESS (low)
 }
 

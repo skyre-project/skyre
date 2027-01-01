@@ -2,7 +2,7 @@
 // Layout: types/ImageSpaceEffectDepthOfField.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with ImageSpaceEffectDepthOfField.cpp.
 #include "polymorphic_object.h"
-#include "types/Struct_14153d860.h"
+struct ImageSpaceEffectParam;
 #include "types/ImageSpaceEffect.h"
 #include "types/ImageSpaceEffectDepthOfField.h"
 #include <windows.h>
@@ -63,8 +63,8 @@ void ImageSpaceEffectDepthOfField::Destruct() {
             holder->unk10 = 0;
         }
     }
-    Struct_14153d860* table = (Struct_14153d860*)this->effectParams.data;  // src: GUESS (medium)
-    char* slot1Obj = (char*)table->unk08;  // src: GUESS (medium)
+    ImageSpaceEffectParam** table = (ImageSpaceEffectParam**)this->effectParams.data;  // src: GUESS (medium)
+    char* slot1Obj = (char*)table[1];  // src: GUESS (medium)
     if (slot1Obj) {
         ((PolymorphicObject*)slot1Obj)->DeletingDtor(1);
         if (this->effectParams.freeIdx > 1) {
@@ -74,10 +74,10 @@ void ImageSpaceEffectDepthOfField::Destruct() {
             this->effectParams.freeIdx = 2;
         }
         ((Struct_141550840_data*)this->effectParams.data)->unk08 = 0;
-        table = (Struct_14153d860*)this->effectParams.data;
+        table = (ImageSpaceEffectParam**)this->effectParams.data;
     }
-    if (table->unk00) {
-        char* slot2Obj = (char*)table->unk00;  // src: GUESS (medium)
+    if (table[0]) {
+        char* slot2Obj = (char*)table[0];  // src: GUESS (medium)
         ((PolymorphicObject*)slot2Obj)->DeletingDtor(1);
         if (this->effectParams.freeIdx) {
             if (*(void**)this->effectParams.data)
@@ -101,22 +101,22 @@ void ImageSpaceEffectDepthOfField::Destruct() {
 ImageSpaceEffectDepthOfField* ImageSpaceEffectDepthOfField::DeletingDtor(unsigned int deleteFlag /* src: GUESS (medium) */) {
     SKD_FN(141551f10);
     *(void**)this = ImageSpaceEffectDepthOfField_vftable;
-    Struct_14153d860* owner = (Struct_14153d860*)this->effectParams.data;  // src: GUESS (low)
-    char** slot10 = (char**)owner->unk10;  // src: GUESS (low)
+    ImageSpaceEffectParam** owner = (ImageSpaceEffectParam**)this->effectParams.data;  // src: GUESS (low)
+    char** slot10 = (char**)owner[2];  // src: GUESS (low)
     if (slot10) {
         ((PolymorphicObject*)slot10)->DeletingDtor(1);
         if (this->effectParams.freeIdx > 2) {
-            owner = (Struct_14153d860*)this->effectParams.data;
-            if (owner->unk10)
+            owner = (ImageSpaceEffectParam**)this->effectParams.data;
+            if (owner[2])
                 this->effectParams.size += 0xffff;
         } else {
             this->effectParams.freeIdx = 3;
-            owner = (Struct_14153d860*)this->effectParams.data;
+            owner = (ImageSpaceEffectParam**)this->effectParams.data;
         }
-        owner->unk10 = 0;
+        owner[2] = 0;
     }
-    owner = (Struct_14153d860*)this->effectParams.data;
-    char** slot8 = (char**)owner->unk08;  // src: GUESS (low)
+    owner = (ImageSpaceEffectParam**)this->effectParams.data;
+    char** slot8 = (char**)owner[1];  // src: GUESS (low)
     if (slot8) {
         ((PolymorphicObject*)slot8)->DeletingDtor(1);
         if (this->effectParams.freeIdx > 1) {
@@ -126,10 +126,10 @@ ImageSpaceEffectDepthOfField* ImageSpaceEffectDepthOfField::DeletingDtor(unsigne
             this->effectParams.freeIdx = 2;
         }
         ((Struct_141551f10_data*)this->effectParams.data)->secondParam = 0;
-        owner = (Struct_14153d860*)this->effectParams.data;
+        owner = (ImageSpaceEffectParam**)this->effectParams.data;
     }
-    if (owner->unk00) {
-        char* slot0 = (char*)owner->unk00;  // src: GUESS (low)
+    if (owner[0]) {
+        char* slot0 = (char*)owner[0];  // src: GUESS (low)
         ((PolymorphicObject*)slot0)->DeletingDtor(1);
         if (this->effectParams.freeIdx) {
             if (*(void**)this->effectParams.data)

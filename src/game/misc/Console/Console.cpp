@@ -34,7 +34,6 @@
 #include "types/TES.h"
 #include "types/UIMessageQueue.h"
 #include "types/InterfaceStrings.h"
-#include "types/Struct_140378e80.h"
 #include "types/TESFullName.h"
 #include "types/BSExtraData.h"
 #include "types/REFR_LOCK.h"
@@ -42,6 +41,7 @@
 #include "types/TESForm.h"
 #include "types/AIProcess.h"
 #include "types/ScriptLocals.h"
+#include "creator_managers.h"
 
 namespace {
 // Struct_CompileState_unk70_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -439,19 +439,7 @@ struct Struct_14090a680_v6 {
 };
 static_assert(sizeof(Struct_14090a680_v6) == 0x2C, "Struct_14090a680_v6 layout");
 }
-extern "C" __declspec(thread) int _Init_thread_epoch;
-extern "C" char DAT_1431dff88[];
-extern "C" unsigned long long DAT_1431dff8c;
-extern "C" unsigned int DAT_1431dff94;
-extern "C" void* DAT_1431dff98;
-extern "C" char DAT_14207e584[];
-extern "C" char* DAT_1431e0120;
-extern "C" int DAT_1431e0128;
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void dtor_14174a6d0(void);
 namespace {
 
 struct Entry {
@@ -1276,28 +1264,17 @@ void Console::SetTargetREFR(unsigned int* refHandle /* src: GUESS (medium) */) {
     InterfaceStrings* interfaceStrings = g_pInterfaceStrings;  // src: GUESS (confidence: high)
     Struct_14090a680_v6* consoleMessage = nullptr;
 
-    if (MenuManager_FindOrCreateMenuRecord_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&MenuManager_FindOrCreateMenuRecord_guard);
-        if (MenuManager_FindOrCreateMenuRecord_guard == -1) {
-            memset(MenuManager_FindOrCreateMenuRecord_static_data_2, 0, 0x1A0);
-            MenuManager_FindOrCreateMenuRecord_static_qword = 0;
-            MenuManager_FindOrCreateMenuRecord_static_int = 0;
-            MenuManager_FindOrCreateMenuRecord_static_pFactoryEntry = MenuManager_FindOrCreateMenuRecord_static_data;
-            MenuManager_FindOrCreateMenuRecord_static_pFactoryEntry_2 = nullptr;
-            crt_atexit(dtor_14174a6d0);
-            crt_Init_thread_footer(&MenuManager_FindOrCreateMenuRecord_guard);
-        }
-    }
+    creator_managers::UIMessageData* messageData = creator_managers::UIMessageData::GetSingleton();
 
     unsigned int hash;
     BSCRC32_CRC_8Bytes(&hash, (uint64_t)interfaceStrings->consoleData.data);
 
-    Entry* table = (Entry*)MenuManager_FindOrCreateMenuRecord_static_pFactoryEntry_2;
+    Entry* table = (Entry*)((char*)messageData->creators.entries);
     if (table) {
-        Entry* e = &table[hash & ((unsigned int)MenuManager_FindOrCreateMenuRecord_static_qword - 1)];
+        Entry* e = &table[hash & (messageData->creators.capacity - 1)];
         if (e->next != nullptr) {
             unsigned long long target = (uint64_t)interfaceStrings->consoleData.data;
-            Entry* sentinel = (Entry*)MenuManager_FindOrCreateMenuRecord_static_pFactoryEntry;
+            Entry* sentinel = (Entry*)((void*)messageData->creators.sentinel);
             while (e->key != target) {
                 e = e->next;
                 if (e == sentinel)

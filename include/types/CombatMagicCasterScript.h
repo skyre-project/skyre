@@ -57,7 +57,7 @@ struct CombatMagicCasterScript : public CombatMagicCaster {
     SKD_METHOD CombatMagicCasterScript* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_140840fe0
     SKD_METHOD uint32_t GetCategory_140838310();        // sub_140838310
     static SKD_METHOD bool CheckShouldEquip(CombatInventoryItemMagicT* apCombatController /* name src: FO4_PDB */, char** apMagicItem /* name src: FO4_PDB */); // sub_140838340
-    SKD_METHOD unsigned int GetObjectType_140850cf0();  // sub_140850cf0
+    __declspec(noinline) unsigned int GetObjectType_140850cf0();  // sub_140850cf0
     SKD_METHOD Struct_14084cb60* Construct_14084cb60(CombatInventoryItemMagicT* inner /* src: GUESS (medium) */); // sub_14084cb60
 };
 

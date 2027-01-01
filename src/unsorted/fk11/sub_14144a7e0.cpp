@@ -16,7 +16,7 @@ struct Elem {
 };
 }
 
-extern "C" Elem* sub_14144a7e0(Elem** list /* src: GUESS (medium) */, Elem* position /* src: GUESS (medium) */, Elem* entry /* src: GUESS (medium) */) {
+extern "C" Elem* sub_14144a7e0(Elem** list /* src: GUESS (medium) */, Elem* position /* src: GUESS (medium) */, Elem* entry /* src: GUESS (medium) */) throw(...) {
     ptrdiff_t off = position - list[0];
     size_t old_size = list[1] - list[0];
     if (old_size == 0x49249249249249ULL)
@@ -36,44 +36,40 @@ extern "C" Elem* sub_14144a7e0(Elem** list /* src: GUESS (medium) */, Elem* posi
     Elem* new_vec;
     Elem* constructed_first;
     Elem* constructed_last;
-    try {
-        new_vec = (Elem*)g_bnet_ModDetails_dtor_pItem(new_cap * sizeof(Elem));
-        Elem* insert_pos = new_vec + off;
-        constructed_last = insert_pos + 1;
-        move_constructor_fb6b0(insert_pos, entry);
-        constructed_first = insert_pos;
+    new_vec = (Elem*)g_bnet_ModDetails_dtor_pItem(new_cap * sizeof(Elem));
+    Elem* insert_pos = new_vec + off;
+    constructed_last = insert_pos + 1;
+    move_constructor_fb6b0(insert_pos, entry);
+    constructed_first = insert_pos;
 
-        Elem* old_last = list[1];
-        if (position == old_last) {
-            Elem* cur = list[0];
-            if (cur != old_last) {
-                ptrdiff_t diff = (char*)new_vec - (char*)cur;
-                do {
-                    move_constructor_fb6b0((char*)cur + diff, cur);
-                    ++cur;
-                } while (cur != old_last);
-            }
-        } else {
-            Elem* cur = list[0];
-            if (cur != position) {
-                ptrdiff_t diff = (char*)new_vec - (char*)cur;
-                do {
-                    move_constructor_fb6b0((char*)cur + diff, cur);
-                    ++cur;
-                } while (cur != position);
-                old_last = list[1];
-            }
-            constructed_first = new_vec;
-            if (position != old_last) {
-                ptrdiff_t diff = (char*)(new_vec + off + 1) - (char*)position;
-                do {
-                    move_constructor_fb6b0((char*)position + diff, position);
-                    ++position;
-                } while (position != old_last);
-            }
+    Elem* old_last = list[1];
+    if (position == old_last) {
+        Elem* cur = list[0];
+        if (cur != old_last) {
+            ptrdiff_t diff = (char*)new_vec - (char*)cur;
+            do {
+                move_constructor_fb6b0((char*)cur + diff, cur);
+                ++cur;
+            } while (cur != old_last);
         }
-    } catch (...) {
-        throw;
+    } else {
+        Elem* cur = list[0];
+        if (cur != position) {
+            ptrdiff_t diff = (char*)new_vec - (char*)cur;
+            do {
+                move_constructor_fb6b0((char*)cur + diff, cur);
+                ++cur;
+            } while (cur != position);
+            old_last = list[1];
+        }
+        constructed_first = new_vec;
+        if (position != old_last) {
+            ptrdiff_t diff = (char*)(new_vec + off + 1) - (char*)position;
+            do {
+                move_constructor_fb6b0((char*)position + diff, position);
+                ++position;
+            } while (position != old_last);
+        }
     }
 
     std_vector_Change_array_4c3d0(list, new_vec, new_size, new_cap);

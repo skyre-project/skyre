@@ -27,13 +27,9 @@ PathingRequest* PathingRequest::Construct_1404e32b0(void* aRequest /* name src: 
     SKD_FN(1404e32b0);
     void* const src = aRequest;  // src: GUESS (medium)
     PathingRequest* const dst = this;  // src: GUESS (medium)
-    try {
-        dst->Construct();
-        *(void**)dst = PathingRequest_vftable;
-        BSPathingRequest_CopyTo((BSPathingRequest*)src, dst);
-    } catch (...) {
-        throw;
-    }
+    dst->Construct();
+    *(void**)dst = PathingRequest_vftable;
+    BSPathingRequest_CopyTo((BSPathingRequest*)src, dst);
     return dst;
 }
 

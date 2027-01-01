@@ -34,23 +34,19 @@ extern "C" void BSTSmallArray_Clear_e94a0(void* self);  // 1404e94a0
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(void* rec);  // 140ce2900
 
-extern "C" void sub_1404e95a0(Struct_1404e95a0_self* self /* src: GUESS (high) */) {
-    try {
-        Struct_1404e95a0_refObj* refObj = (Struct_1404e95a0_refObj*)self->heldRef;  // src: GUESS (medium) refcounted member held at +0x178
-        // Drop the reference; on last release call the object's first vtable slot.
-        if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1) == 1)
-            ((PolymorphicObject*)refObj)->DeletingDtor(1);
-        char* recPtr = (char*)&self->recPtr;  // src: GUESS (low) inline or indirect record pointer
-        if (self->capacity >= 0)
-            recPtr = (char*)self->recPtr;
-        if (recPtr) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&self->capacity);
-            self->count = 0;
-        }
-        BSTArrayBase_dtor_e0ca0(&self->count);
-        // sub_1404e94a0 is BSTSmallArray::Clear (per known-name list), applied to the base at this+8.
-        return BSTSmallArray_Clear_e94a0(&self->smallArray);
-    } catch (...) {
-        throw;
+extern "C" void sub_1404e95a0(Struct_1404e95a0_self* self /* src: GUESS (high) */) throw(...) {
+    Struct_1404e95a0_refObj* refObj = (Struct_1404e95a0_refObj*)self->heldRef;  // src: GUESS (medium) refcounted member held at +0x178
+    // Drop the reference; on last release call the object's first vtable slot.
+    if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1) == 1)
+        ((PolymorphicObject*)refObj)->DeletingDtor(1);
+    char* recPtr = (char*)&self->recPtr;  // src: GUESS (low) inline or indirect record pointer
+    if (self->capacity >= 0)
+        recPtr = (char*)self->recPtr;
+    if (recPtr) {
+        BSTSmallArrayHeapAllocatorCore_Deallocate(&self->capacity);
+        self->count = 0;
     }
+    BSTArrayBase_dtor_e0ca0(&self->count);
+    // sub_1404e94a0 is BSTSmallArray::Clear (per known-name list), applied to the base at this+8.
+    return BSTSmallArray_Clear_e94a0(&self->smallArray);
 }

@@ -1,7 +1,7 @@
 // name: BSResource::ReleaseEntry  // src: GUESS (confidence: low) (CAS loop decrements node state at +0xc; last-ref path tail-calls a teardown routine with a generatio)
 // Releases a node's state word (+0xc): while state is not 1/0x11 (mask 0xefffffff), CAS it to (state & 0x7ffffff) | 0x30000000
 // and return; otherwise CAS to 0x40000000 and tail into sub_14019d710(a1+0x128, node, [a1+0x158]+1).
-#include "types/Struct_140152b50.h"
+#include "types/BSResourceEntry.h"
 #include <windows.h>
 #include <intrin.h>
 
@@ -31,8 +31,8 @@ struct JobQueue_140fcb0f0 {
     char data[0x30];
     unsigned int count;
 };
-extern "C" void sub_140fcb0f0(Struct_140fcb0f0_self* self /* src: GUESS (high) */, Struct_140152b50* node /* src: GUESS (high) */) {
-    volatile long* const state = (volatile long*)&node->refCountAndState;
+extern "C" void sub_140fcb0f0(Struct_140fcb0f0_self* self /* src: GUESS (high) */, BSResourceEntry* node /* src: GUESS (high) */) {
+    volatile long* const state = (volatile long*)&node->refCount;
     long observed = *state;
     bool changed;
     do {

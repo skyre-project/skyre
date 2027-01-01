@@ -20,6 +20,7 @@
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 #include "types/_nested.h"
+#include "creator_managers.h"
 
 namespace {
 // Struct_BGSProcedureTreeBranch_conditions_10_data_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -96,21 +97,10 @@ extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor();  // 140ce0f30
 struct IAllocatorFunctor_14048a990;
 extern "C" void* vtbl_1417e1408[];
-extern "C" char DAT_1420b10ac[];
-extern "C" char DAT_1431eaac8[];
-extern "C" unsigned long long DAT_1431eaacc;
-extern "C" unsigned int DAT_1431eaad4;
-extern "C" void* DAT_1431eaad8;
-extern "C" char* DAT_1431eade0;
-extern "C" int DAT_1431eade8;
 extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" void TESCondition_Copy(char** self, char** srcList, char* a3);  // 1404a6ab0
 extern "C" unsigned char BSTArrayBase_SetAllocSize(unsigned* minp, void*** alloc, unsigned cur, unsigned req, int extra);  // 140ce0c10
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void AtExit_ProcedureTreeFactoryList();  // 14178b130
 struct IAllocatorFunctor_14048a990 {
     void** vftable;
     void* allocator;
@@ -164,8 +154,6 @@ extern "C" void TESCondition_LoadCompact(char* self, TESFile* s);  // 1404a6980
 extern "C" void TESFile_GetChunkData(char* a, char* b);  // 1401cdf30
 extern "C" char BSTArrayBase_InitialReserve(void* unused, void*** obj, unsigned int n, unsigned int a);  // 140ce09f0
 extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);  // 140ce11f0
-extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
-extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" char* BSTCreateFactoryManager_Create(char* p);  // 14048d100
 namespace {
 struct Str17 {
@@ -217,43 +205,39 @@ void BGSProcedureTreeBranch::AddChild(uint64_t apChild /* name src: FO4_PDB */) 
 // BGSProcedureTreeBranch dtor body (sub_14048a880): clears child array, tears down bases.
 void** BGSProcedureTreeBranch::Destruct() {
     SKD_FN(14048a880);
-    try {
-        // Reset the vtable to this class's base before tearing down children.
-        *(void**)this = BGSProcedureTreeBranch_vftable;
-        unsigned int childCount = this->conditions_10.size;  // src: GUESS (medium)
-        char* begin = 0;  // src: GUESS (medium)
-        char* end = 0;  // src: GUESS (medium)
-        if (childCount) {
-            begin = (char*)this->conditions_10.data;
-            end = (char*)&((Struct_BGSProcedureTreeBranch_conditions_10_data_el*)begin)[(size_t)childCount];
-        }
-        unsigned long long n = (unsigned long long)(end - begin + 7) >> 3;  // src: GUESS (low)
-        if (begin > end)
-            n = 0;
-        u64 i = 0;  // src: GUESS (low)
-        if (n) {
-            // Release each child entry and null out its slot.
-            do {
-                if (*(void**)begin)
-                    ((PolymorphicObject*)(*(void**)begin))->DeletingDtor(1);
-                *(void**)begin = 0;
-                begin += 8;
-                ++i;
-            } while (i != n);
-        }
-        if (this->conditions_10.data) {
-            BSTArrayHeapAllocator_Deallocate((void**)&this->conditions_10);
-            this->conditions_10.size = 0;
-        }
-        BSTArrayBase_dtor_e0ca0(&this->conditions_10.size);
-        BSTArrayHeapAllocator_dtor();
-        // Switch to the next base-class vtable, then tear down the list at +8.
-        *(void**)this = BGSProcedureTreeConditionalItem_vftable;
-        TESCondition_dtor((Node**)&this->conditions);
-        *(void**)this = IProcedureTreeItem_vftable;
-    } catch (...) {
-        throw;
+    // Reset the vtable to this class's base before tearing down children.
+    *(void**)this = BGSProcedureTreeBranch_vftable;
+    unsigned int childCount = this->conditions_10.size;  // src: GUESS (medium)
+    char* begin = 0;  // src: GUESS (medium)
+    char* end = 0;  // src: GUESS (medium)
+    if (childCount) {
+        begin = (char*)this->conditions_10.data;
+        end = (char*)&((Struct_BGSProcedureTreeBranch_conditions_10_data_el*)begin)[(size_t)childCount];
     }
+    unsigned long long n = (unsigned long long)(end - begin + 7) >> 3;  // src: GUESS (low)
+    if (begin > end)
+        n = 0;
+    u64 i = 0;  // src: GUESS (low)
+    if (n) {
+        // Release each child entry and null out its slot.
+        do {
+            if (*(void**)begin)
+                ((PolymorphicObject*)(*(void**)begin))->DeletingDtor(1);
+            *(void**)begin = 0;
+            begin += 8;
+            ++i;
+        } while (i != n);
+    }
+    if (this->conditions_10.data) {
+        BSTArrayHeapAllocator_Deallocate((void**)&this->conditions_10);
+        this->conditions_10.size = 0;
+    }
+    BSTArrayBase_dtor_e0ca0(&this->conditions_10.size);
+    BSTArrayHeapAllocator_dtor();
+    // Switch to the next base-class vtable, then tear down the list at +8.
+    *(void**)this = BGSProcedureTreeConditionalItem_vftable;
+    TESCondition_dtor((Node**)&this->conditions);
+    *(void**)this = IProcedureTreeItem_vftable;
     return (void**)IProcedureTreeItem_vftable;
 }
 
@@ -282,28 +266,17 @@ unsigned char BGSProcedureTreeBranch::Copy(char* apCopy /* name src: FO4_PDB */,
             u64* keyObj = (*(unsigned long long* (**)(void*))(*(char**)srcElem + 0x30))(srcElem);
             Opaque_14048a990_created* created = nullptr;
 
-            if (BSTCreateFactoryManager_Create_guard > *epochPtr) {
-                crt_Init_thread_header(&BSTCreateFactoryManager_Create_guard);
-                if (BSTCreateFactoryManager_Create_guard == -1) {
-                    memset(BSTCreateFactoryManager_Create_static_data_2, 0, 0x320);
-                    BSTCreateFactoryManager_Create_static_qword = 0;
-                    BSTCreateFactoryManager_Create_static_int = 0;
-                    BSTCreateFactoryManager_Create_static_pScatterEntry = BSTCreateFactoryManager_Create_static_data;
-                    BSTCreateFactoryManager_Create_static_ptr = nullptr;
-                    crt_atexit(AtExit_ProcedureTreeFactoryList);
-                    crt_Init_thread_footer(&BSTCreateFactoryManager_Create_guard);
-                }
-            }
+            creator_managers::ProcedureTreeItems* procedureTreeItems = creator_managers::ProcedureTreeItems::GetSingleton();
 
             unsigned int hash = 0;
             BSCRC32_CRC_8Bytes(&hash, *keyObj);
-            char* table = BSTCreateFactoryManager_Create_static_ptr;
+            char* table = ((char*)procedureTreeItems->creators.entries);
             if (table) {
-                unsigned int mask = (unsigned int)BSTCreateFactoryManager_Create_static_qword - 1;
+                unsigned int mask = procedureTreeItems->creators.capacity - 1;
                 ScatterEntry* entry = (ScatterEntry*)(table + 0x18ULL * (hash & mask));
                 if (entry->next != nullptr) {
                     unsigned long long targetKey = *keyObj;
-                    ScatterEntry* sentinel = (ScatterEntry*)BSTCreateFactoryManager_Create_static_pScatterEntry;
+                    ScatterEntry* sentinel = (ScatterEntry*)((void*)procedureTreeItems->creators.sentinel);
                     while (entry->key != targetKey) {
                         entry = entry->next;
                         if (entry == sentinel)

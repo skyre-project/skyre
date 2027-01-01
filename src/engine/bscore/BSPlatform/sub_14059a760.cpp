@@ -1,6 +1,7 @@
 // name: ResolveNamedRecordAndLoad  // src: GUESS (confidence: low) (looks up a record by key pair with callbacks, resolves a file name, then releases the refcounted pai)
+struct Struct_140593320;
 #include "types/MarketplaceContent.h"
-#include "types/Struct_140575800.h"
+#include "msvc_shared_ptr.h"
 #include "types/NiRefObject.h"
 #include <intrin.h>
 // sub_14059a760: looks up a named record via callbacks, handles failure paths, then releases a refcounted pair from a1.
@@ -40,7 +41,7 @@ extern "C" void MarketplaceMenu_ShowError(void* p, unsigned int v);  // 14057f5d
 extern "C" long long ReleaseSharedControlBlock_75800(void* p);  // 140575800
 extern "C" int GetDownloadFromResponse(void* pair, void* r, const void* out);  // 14059a2f0
 
-extern "C" char sub_14059a760(Struct_140575800* pair /* src: GUESS (medium) */) {
+extern "C" char sub_14059a760(msvc::SharedPointer* pair /* src: GUESS (medium) */) {
     struct {
         void* p;
         void* q;
@@ -52,12 +53,12 @@ extern "C" char sub_14059a760(Struct_140575800* pair /* src: GUESS (medium) */) 
     BSPlatform_ContentId_ctor_5ac80(&rec);
     keyPair.p = 0;
     keyPair.q = 0;
-    Struct_14059a760_secondRef* secondRef = (Struct_14059a760_secondRef*)pair->controlBlock;  // src: GUESS (medium)
+    Struct_14059a760_secondRef* secondRef = (Struct_14059a760_secondRef*)(*(void**)&pair->count);  // src: GUESS (medium)
     if (secondRef) {
         _InterlockedIncrement((volatile long*)&secondRef->refCount);
-        secondRef = (Struct_14059a760_secondRef*)pair->controlBlock;
+        secondRef = (Struct_14059a760_secondRef*)(*(void**)&pair->count);
     }
-    keyPair.p = pair->response;
+    keyPair.p = (*(Struct_140593320**)&pair->object);
     keyPair.q = secondRef;
     int status = GetDownloadFromResponse(&keyPair, &rec, &errMsg);  // src: GUESS (low)
     if (status >= -3) {
@@ -92,7 +93,7 @@ extern "C" char sub_14059a760(Struct_140575800* pair /* src: GUESS (medium) */) 
     }
     BSPlatform_ContentId_dtor(&rec);
     // drop our ref on pair[1]; the last release runs the vtable dtor and then the free slot
-    NiRefObject* releaseRef = (NiRefObject*)pair->controlBlock;  // src: GUESS (medium)
+    NiRefObject* releaseRef = (NiRefObject*)(*(void**)&pair->count);  // src: GUESS (medium)
     if (releaseRef && _InterlockedExchangeAdd((volatile long*)&releaseRef->_refCount, -1) == 1) {
         ((void (*)(void*))(*(NiRefObject_vtbl**)releaseRef)->__vecDelDtor)(releaseRef);
         if (_InterlockedExchangeAdd((volatile long*)&releaseRef->unk0C, -1) == 1)

@@ -28,8 +28,7 @@
 #include "types/BGSSaveLoadGame.h"
 #include "skd_ints.h"
 #include "types/InterfaceStrings.h"
-#include "types/Struct_1411f2e50.h"
-#include "types/Struct_140650a90.h"
+#include "types/BSPathManager.h"
 #include "types/Struct_140372ec0.h"
 #include "types/BGSTerrainManager.h"
 #include "types/BGSZoneTargetListener.h"
@@ -1631,8 +1630,8 @@ char BGSSaveLoadManager::ClearStrings_140627370(void* target__p) {
 __int64 BGSSaveLoadManager::EndSaveGame() {
     SKD_FN(140627620);
     ((void (*)(IOManager* self))IOManager_Resume)(((IOManager*)pIOManager));
-    Struct_1411f2e50* obj = (Struct_1411f2e50*)((Struct_140650a90 * (*)()) BSPathManager_GetSingleton)();  // src: GUESS (low)
-    ((void (*)(Struct_1411f2e50* a))BSPathManager_Resume)(obj);
+    BSPathManager* obj = (BSPathManager*)((BSPathManager * (*)()) BSPathManager_GetSingleton)();  // src: GUESS (low)
+    ((void (*)(BSPathManager* a))BSPathManager_Resume)(obj);
     sub_14098cae0(g_pUIBlurManager);
     s64 ret = ((__int64 (*)(char* a))SkyrimVM_EndSaveLoad)(GameVM_pInstance);  // src: GUESS (low)
     if ((g_BGSSaveLoadManager_flag)) {
@@ -1672,7 +1671,7 @@ long long BGSSaveLoadManager::EndLoadGame() {
     ProcessLists_RebuildActorsCloseToPlayer(ProcessLists_pInstance);
     pSaveLoadGame->globalFlags &= ~0x40u;
     NavMeshObstacleManager_ForceUpdateAllObstacles(NavMeshObstacleManager_pInstance);
-    char** loadingHandles = (char**)((Struct_140650a90 * (*)()) BSPathManager_GetSingleton)();
+    char** loadingHandles = (char**)((BSPathManager * (*)()) BSPathManager_GetSingleton)();
     BSPathManager_Resume(loadingHandles);
     GarbageCollector_ClearAll(g_pGarbageCollector, 0);
     ShadowSceneNode_ProcessQueuedLights(g_pMainShadowSceneNode, 0);

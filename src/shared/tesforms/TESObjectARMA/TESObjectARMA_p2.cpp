@@ -65,8 +65,6 @@ struct Struct_14027d090_bipedModels_el {
 static_assert(sizeof(Struct_14027d090_bipedModels_el) == 0x38, "Struct_14027d090_bipedModels_el layout");
 }
 
-namespace {
-}
 extern "C" char DAT_141815c88[];
 extern "C" char DAT_141815ed0[];
 extern "C" char DAT_141815ef8[];
@@ -119,16 +117,6 @@ void TESObjectARMA::Destruct() {
     TESObject_dtor_75b20((void**)this);
 }
 
-namespace {
-// Struct_14027cd90_this_a: the arrays this code reads in it (one element each, the length is not known); src: SHAPE (class not known)
-struct Struct_14027cd90_this_a {
-    unsigned char _pad_0[0x130];
-    long long skinTextures[1];  // 130  src: GUESS (low) (field of TESObjectARMA)
-    unsigned char _pad_138[0x8];
-    long long skinTextureSwapLists[1];  // 140  src: GUESS (low) (field of TESObjectARMA)
-};
-}
-
 // sub_14027cd90  name: TESObjectARMA::AddToBiped  // src: LE_MAP (?AddToBiped@TESObjectARMA@@QAEXPAVTESObjectARMO@@ABV?$BSTSmartPointer@VBipedAnim@@UBSTSmartPointerIntrusiveRefCount@@@@W4SEX@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_14027cd90: select slot record, optionally scale by a float, and dispatch through sub_140218ae0.
 long long TESObjectARMA::AddToBiped(TESObjectARMO* dispatchArg /* src: GUESS (low) */, volatile long** ownerRef /* src: GUESS (medium) */, int slot /* src: GUESS (medium) */) {
@@ -158,20 +146,20 @@ L7:
     if (!(unsigned)BSFixedString_length((char**)&((Struct_14027cd90_this_el*)((Struct_14027cd90_this_h*)this)->bipedModels)[slot])) slot = 0;
 L14:
     long long slotIdx = slot;  // src: GUESS (medium)
-    long long selectedRecord = ((Struct_14027cd90_this_a*)this)->skinTextures[slotIdx];  // src: GUESS (low)
-    if (((Struct_14027cd90_this_a*)this)->skinTextureSwapLists[slotIdx] &&
-        BGSListForm_QSizeOfArray(*(char**)&((Struct_14027cd90_this_a*)this)->skinTextureSwapLists[slotIdx]) > 1 && *ownerRef) {
+    long long selectedRecord = (long long)this->skinTextures[slotIdx];  // src: GUESS (low)
+    if (this->skinTextureSwapLists[slotIdx] &&
+        BGSListForm_QSizeOfArray(*(char**)&this->skinTextureSwapLists[slotIdx]) > 1 && *ownerRef) {
         unsigned handleKey = ((BipedAnim*)(*ownerRef))->actorRef;  // src: GUESS (medium)
         char* smartPtr = 0;  // src: GUESS (medium)
         BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&handleKey, &smartPtr);
         char* refPtr = smartPtr;  // src: GUESS (medium)
         if (refPtr) {
             RefRel guard{refPtr};  // src: GUESS (low)
-            if (((Struct_14027cd90_this_a*)this)->skinTextureSwapLists[slotIdx])
-                stackCount = BGSListForm_QSizeOfArray(*(char**)&((Struct_14027cd90_this_a*)this)->skinTextureSwapLists[slotIdx]);
+            if (this->skinTextureSwapLists[slotIdx])
+                stackCount = BGSListForm_QSizeOfArray(*(char**)&this->skinTextureSwapLists[slotIdx]);
             float scaleFactor = ((float (*)(char*))TESObjectREFR_GetWeight)(refPtr);  // src: GUESS (low)
             float scaledCount = (scaleFactor * 0.0099009899f) * (float)(long long)stackCount;  // src: GUESS (low)
-            selectedRecord = BGSListForm_GetItemAtIndex_20210(*(char**)&((Struct_14027cd90_this_a*)this)->skinTextureSwapLists[slotIdx], (unsigned)(char)(int)scaledCount);
+            selectedRecord = BGSListForm_GetItemAtIndex_20210(*(char**)&this->skinTextureSwapLists[slotIdx], (unsigned)(char)(int)scaledCount);
         }
     }
     char* slotBase = (char*)this->bipedModel1stPersons;  // src: GUESS (low)

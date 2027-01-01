@@ -221,7 +221,7 @@ struct TESObjectWEAP : public TESBoundObject, public TESFullName, public TESMode
     SKD_METHOD void Fire(TESObjectREFR* ref /* src: GUESS (high) */, TESAmmo* ammo /* src: GUESS (high) */, TESForm* launchArg80 /* src: GUESS (low) */, void* launchArg88 /* src: GUESS (low) */); // sub_14028c450
     SKD_METHOD void* SetReach(float v /* src: GUESS (medium) */); // sub_14028bf20
     SKD_METHOD float GetSneakAttackMultiplier();        // sub_14028c410
-    SKD_METHOD void** Construct_14028d970();            // sub_14028d970
+    __declspec(noinline) void** Construct_14028d970();            // sub_14028d970
     SKD_METHOD uint32_t GetFlaggedClampedIndex();       // sub_14028baf0
     SKD_METHOD float GetCombatWeaponType();             // sub_14028c140
     SKD_METHOD void* GetStaggerArmorRating(float value /* src: GUESS (medium) */); // sub_14028c1c0

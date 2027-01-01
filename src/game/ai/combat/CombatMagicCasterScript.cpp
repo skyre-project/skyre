@@ -1,6 +1,7 @@
 // CombatMagicCasterScript: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatMagicCasterScript.h
-#include "types/Struct_140563540.h"
+#include "static_name_hash.h"
+#include "types/CombatBlackboard.h"
 #include "types/EffectSetting.h"
 #include "types/Effect.h"
 #include "types/CombatController.h"
@@ -93,9 +94,6 @@ static_assert(sizeof(Struct_140850cf0_tlsBlock) == 0x2A10, "Struct_140850cf0_tls
 extern "C" unsigned int _tls_index;
 extern "C" int DAT_14325473c;
 extern "C" unsigned int DAT_143254738;
-extern "C" unsigned int BSCRC32_Hash(const char* s);  // 140854f50
-extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 extern "C" const char DAT_141953990[];
 extern "C" char DAT_1417fffb8[];
 extern "C" char DAT_14194c398[];
@@ -114,7 +112,7 @@ long long CombatMagicCasterScript::NotifyStopCast_140838570(CombatController* a_
     SKD_FN(140838570);
     float params[2];  // src: GUESS (medium) (pair of floats passed by pointer)
     params[0] = *(float*)AITimer_fTimer;
-    Struct_140563540* target = a_combatController->blackboard;  // src: GUESS (low)
+    CombatBlackboard* target = a_combatController->blackboard;  // src: GUESS (low)
     CombatInventoryItemMagic* owner = this->inventoryItem;  // src: GUESS (low)
     Effect* ownerChild = owner->effect;  // src: GUESS (low)
     params[1] = (ownerChild->baseEffect->data).aiDelayTimer;
@@ -220,21 +218,8 @@ bool CombatMagicCasterScript::CheckShouldEquip(CombatInventoryItemMagicT* apComb
 // sub_140850cf0  name: CombatMagicCasterScript::GetObjectType  // src: LE_MAP (?GetObjectType@CombatMagicCasterScript@@UBEIXZ, LE matcher vtable pair, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 3)
 unsigned int CombatMagicCasterScript::GetObjectType_140850cf0() {
     SKD_FN(140850cf0);
-    try {
-        ModuleTlsBlock** tlsArray = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
-        Struct_140850cf0_tlsBlock* tlsBlock = (Struct_140850cf0_tlsBlock*)tlsArray[_tls_index];  // src: GUESS (medium)
-        // Fast path: cached id is still valid for this thread's generation.
-        if (CombatMagicCasterScript_GetObjectType_50cf0_guard <= tlsBlock->initThreadEpoch)
-            return CombatMagicCasterScript_GetObjectType_50cf0_static_int;
-        crt_Init_thread_header(&CombatMagicCasterScript_GetObjectType_50cf0_guard);
-        if (CombatMagicCasterScript_GetObjectType_50cf0_guard != -1)
-            return CombatMagicCasterScript_GetObjectType_50cf0_static_int;
-        CombatMagicCasterScript_GetObjectType_50cf0_static_int = BSCRC32_Hash(str_CombatMagicCasterScript);
-        crt_Init_thread_footer(&CombatMagicCasterScript_GetObjectType_50cf0_guard);
-        return CombatMagicCasterScript_GetObjectType_50cf0_static_int;
-    } catch (...) {
-        throw;
-    }
+    static const unsigned type = BSCRC32_Hash("CombatMagicCasterScript");
+    return type;
 }
 
 // sub_14084cb60  name: CombatMagicCasterScript::CombatMagicCasterScript  // src: GUESS (confidence: high) (writes three vtable pointers in sequence, addrefs the held object at +0x10, stores a virtual call re)

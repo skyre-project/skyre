@@ -42,7 +42,7 @@ DualValueModifierEffect* DualValueModifierEffect::Construct(Actor* ctorArg1 /* s
     SKD_FN(1405c6820);
     Struct_1405c6820_avOwner* avOwner;  // src: GUESS (low)
     float secondaryWeight;  // src: GUESS (medium)
-    try {
+    {
         this->ValueModifierEffect::Construct(ctorArg1, ctorArg2, (long long)ctorArg3);
         // Replace the base vtable with the DualValueModifierEffect vtable.
         *(char**)this = DualValueModifierEffect_vftable;
@@ -53,8 +53,6 @@ DualValueModifierEffect* DualValueModifierEffect::Construct(Actor* ctorArg1 /* s
         else
             secondaryWeight = avOwner->secondaryWeight;
         this->secondaryAVWeight = secondaryWeight;
-    } catch (...) {
-        throw;
     }
     return this;
 }

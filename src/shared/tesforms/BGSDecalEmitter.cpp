@@ -402,20 +402,16 @@ void* BGSDecalEmitter::Construct_140200b00(void* refObj__p, void* owner__p, int 
     Struct_140200b00_self* self /* src: GUESS (high) */ = (Struct_140200b00_self*)this;
     Opaque_140200b00_refObj* refObj /* src: GUESS (medium) */ = (Opaque_140200b00_refObj*)refObj__p;
     Opaque_140200b00_owner* owner /* src: GUESS (low) */ = (Opaque_140200b00_owner*)owner__p;
-    try {
-        // Clear the refcounted slot first, then take a reference if one was passed.
-        self->refObject = 0;
-        if (refObj) {
-            _InterlockedIncrement((volatile long*)((Struct_140200b00_refObj*)refObj)->refCount);
-            self->refObject = refObj;
-        }
-        self->owner = owner;
-        self->flags = flags;
-        self->unk04 = 0;
-        return self;  // src: GUESS (low)
-    } catch (...) {
-        throw;
+    // Clear the refcounted slot first, then take a reference if one was passed.
+    self->refObject = 0;
+    if (refObj) {
+        _InterlockedIncrement((volatile long*)((Struct_140200b00_refObj*)refObj)->refCount);
+        self->refObject = refObj;
     }
+    self->owner = owner;
+    self->flags = flags;
+    self->unk04 = 0;
+    return self;  // src: GUESS (low)
 }
 
 // sub_140200b40  name: BGSDecalEmitter::~BGSDecalEmitter  // src: FO4_PDB (??1BGSDecalEmitter@@QEAA@XZ, best candidate within its source file (tools: small pool), confidence: low: score 7.6, 4.9 above the next one)
@@ -423,22 +419,18 @@ void* BGSDecalEmitter::Construct_140200b00(void* refObj__p, void* owner__p, int 
 long long BGSDecalEmitter::Destruct_140200b40() {
     SKD_FN(140200b40);
     Struct_140200b40_self* self /* src: GUESS (medium) */ = (Struct_140200b40_self*)this;
-    try {
-        volatile long* refObj = (volatile long*)self->unk10;  // src: GUESS (medium) refcounted object at +0x10
-        long long ret = 0;  // src: GUESS (medium) return value of the first release path
-        if (refObj) {
-            self->unk10 = 0;  // clear the slot before releasing, so it is not reused
-            ret = (unsigned int)_InterlockedExchangeAdd(refObj + 2, -1);
-            if ((int)ret == 1)
-                ret = ((long long (*)(volatile long*))(*(const NiRefObject_vtbl**)refObj)->DeleteThis)(refObj);
-        }
-        volatile long* refObj2 = (volatile long*)self->unk10;  // src: GUESS (low) re-read of the slot
-        if (refObj2) {
-            if (_InterlockedExchangeAdd(refObj2 + 2, -1) == 1)
-                return ((long long (*)(volatile long*))(*(const NiRefObject_vtbl**)refObj2)->DeleteThis)(refObj2);
-        }
-        return ret;  // src: GUESS (low)
-    } catch (...) {
-        throw;
+    volatile long* refObj = (volatile long*)self->unk10;  // src: GUESS (medium) refcounted object at +0x10
+    long long ret = 0;  // src: GUESS (medium) return value of the first release path
+    if (refObj) {
+        self->unk10 = 0;  // clear the slot before releasing, so it is not reused
+        ret = (unsigned int)_InterlockedExchangeAdd(refObj + 2, -1);
+        if ((int)ret == 1)
+            ret = ((long long (*)(volatile long*))(*(const NiRefObject_vtbl**)refObj)->DeleteThis)(refObj);
     }
+    volatile long* refObj2 = (volatile long*)self->unk10;  // src: GUESS (low) re-read of the slot
+    if (refObj2) {
+        if (_InterlockedExchangeAdd(refObj2 + 2, -1) == 1)
+            return ((long long (*)(volatile long*))(*(const NiRefObject_vtbl**)refObj2)->DeleteThis)(refObj2);
+    }
+    return ret;  // src: GUESS (low)
 }

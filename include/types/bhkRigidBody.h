@@ -128,9 +128,9 @@ struct bhkRigidBody : public bhkEntity {
     virtual SKD_METHOD unsigned int ForceAdd(bhkWorld* obj /* src: GUESS (low) (object stored at +0x38 of lookup target) */) override; // slot 032  sub_141058590
     virtual SKD_METHOD void* GetPosition(void* outPosition__p); // slot 033  sub_1410588c0
     virtual SKD_METHOD void* GetRotation(void* outRotation__p); // slot 034  sub_1410588f0
-    virtual SKD_METHOD void SetPosition(void* position /* src: COMMONLIB (bhkRigidBody_vtbl 035 SetPosition) */); // slot 035  sub_141058920
+    virtual __declspec(noinline) void SetPosition(void* position /* src: COMMONLIB (bhkRigidBody_vtbl 035 SetPosition) */); // slot 035  sub_141058920
     virtual SKD_METHOD void SetRotation(void* rotation /* src: GUESS (high) */); // slot 036  sub_1410589b0
-    virtual SKD_METHOD void SetPositionAndRotation(char* position /* src: COMMONLIB (vtable slot 0x37 a_position) */, char* rotation /* src: COMMONLIB (vtable slot 0x37 a_rotation) */); // slot 037  sub_141058a40
+    virtual __declspec(noinline) void SetPositionAndRotation(char* position /* src: COMMONLIB (vtable slot 0x37 a_position) */, char* rotation /* src: COMMONLIB (vtable slot 0x37 a_rotation) */); // slot 037  sub_141058a40
     virtual SKD_METHOD void* GetCenterOfMassLocal(void* outCenterOfMassLocal__p); // slot 038  sub_141058ae0
     virtual SKD_METHOD void* GetCenterOfMassWorld(void* outCenterOfMassWorld__p); // slot 039  sub_141058b10
     virtual SKD_METHOD char* GetTransform(char* outTransform /* src: GUESS (high) */); // slot 03A  sub_141058b40
@@ -147,7 +147,7 @@ struct bhkRigidBody : public bhkEntity {
     SKD_METHOD void LoadBinary_1410568d0(NiStream* stream); // sub_1410568d0
     SKD_METHOD long long LinkObject_141056a60(NiStream* stream); // sub_141056a60
     SKD_METHOD unsigned int RegisterStreamables_141056b40(NiStream* stream /* src: GUESS (high) (RegisterStreamables argument) */); // sub_141056b40
-    SKD_METHOD void* dtor();                     // sub_141056cf0
+    __declspec(noinline) void* dtor();                     // sub_141056cf0
     SKD_METHOD void CloneNodeHierarchy(char* dstNode /* src: GUESS (medium) */, char* state /* src: GUESS (medium) */); // sub_141058280
     SKD_METHOD unsigned int MoveToWorld_1410583d0(bhkWorld* world /* src: GUESS (high) */); // sub_1410583d0
     SKD_METHOD char RemoveFromCurrentWorld_141058610(); // sub_141058610
@@ -156,7 +156,7 @@ struct bhkRigidBody : public bhkEntity {
     SKD_METHOD void ApplyHardKeyframe(float* targetPos /* src: GUESS (high) */, float* targetRot /* src: GUESS (high) */);     // sub_141059920
     SKD_METHOD void Kill(__int64 unkArg /* src: GUESS (low) */);             // sub_14105a760
     SKD_METHOD long long SetHavokAssertState(bool enabled /* src: GUESS (medium) */); // sub_14105a830
-    SKD_METHOD bhkRigidBody* Construct_14105c530();     // sub_14105c530
+    __declspec(noinline) bhkRigidBody* Construct_14105c530();     // sub_14105c530
     SKD_METHOD void SetLinearVelocity(void* arg /* src: GUESS (low) */); // sub_141058d70
     __declspec(noinline) void SetAngularVelocity(void* arg /* src: GUESS (low) */); // sub_141058e40
     SKD_METHOD void Activate(long long callArgFirst /* src: GUESS (low) */, long long callArgSecond /* src: GUESS (low) */); // sub_141059050

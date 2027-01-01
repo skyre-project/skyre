@@ -28,20 +28,16 @@ __forceinline float RandomOffset() { return (float)rand() * (2.0f / kRandomMax) 
 // sub_1405e2070  name: BSParticleShaderRayEmitter::`scalar deleting destructor'  // src: LE_MAP (??_GBSParticleShaderRayEmitter@@UAEPAXI@Z, matched by vtable slot 0x0 of BSParticleShaderRayEmitter)
 BSParticleShaderRayEmitter* BSParticleShaderRayEmitter::DeletingDtor(unsigned int freeMemory /* src: GUESS (high) */) {
     SKD_FN(1405e2070);
-    try {
-        NiRefObject* refObj = (NiRefObject*)this->object;  // src: GUESS (low) (refcounted object at +0xee0)
-        if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) == 1)
-            refObj->DeleteThis();
-        NiAVObject* root = this->targetRoot;  // src: GUESS (medium) (refcounted bounds root at +0xed0)
-        if (root && _InterlockedExchangeAdd((volatile long*)(&root->_refCount), -1) == 1)
-            root->DeleteThis();
-        // base teardown (BSParticleShaderEmitter::~BSParticleShaderEmitter)
-        BSParticleShaderEmitter_dtor_355b0(this);
-        if ((freeMemory & 1) != 0)
-            operator_delete_sized(this, 0xef0u);
-    } catch (...) {
-        throw;
-    }
+    NiRefObject* refObj = (NiRefObject*)this->object;  // src: GUESS (low) (refcounted object at +0xee0)
+    if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) == 1)
+        refObj->DeleteThis();
+    NiAVObject* root = this->targetRoot;  // src: GUESS (medium) (refcounted bounds root at +0xed0)
+    if (root && _InterlockedExchangeAdd((volatile long*)(&root->_refCount), -1) == 1)
+        root->DeleteThis();
+    // base teardown (BSParticleShaderEmitter::~BSParticleShaderEmitter)
+    BSParticleShaderEmitter_dtor_355b0(this);
+    if ((freeMemory & 1) != 0)
+        operator_delete_sized(this, 0xef0u);
     return this;
 }
 

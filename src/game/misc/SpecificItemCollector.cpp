@@ -74,11 +74,7 @@ long long* SpecificItemCollector::Construct(int category /* src: GUESS (low) */,
     this->filter.filter = 0;
     if (filter != nullptr) {
         unsigned filterId[2];  // src: GUESS (medium) (out-param of Actor::GetCollisionFilter)
-        try {
-            filter->GetCollisionFilter(filterId);
-        } catch (...) {
-            throw;
-        }
+        filter->GetCollisionFilter(filterId);
         *(int*)&this->minHitFraction = 0;
         this->filter.filter = filterId[0];
         int slot = 0x2b;  // src: GUESS (low) (default slot when category is out of range)

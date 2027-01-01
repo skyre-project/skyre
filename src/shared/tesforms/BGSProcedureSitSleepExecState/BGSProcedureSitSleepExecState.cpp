@@ -1,6 +1,7 @@
 // BGSProcedureSitSleepExecState: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedureSitSleepExecState.h
 #include "mem_context.h"
+#include "types/BGSProcessContext.h"
 #include "types/AutoRegisterCreator.h"
 #include "types/ActorState.h"
 #include "polymorphic_object.h"
@@ -9,7 +10,7 @@
 #include "types/BSPathingRequest.h"
 #include "types/BSTDerivedCreator.h"
 #include "types/IAITarget.h"
-#include "types/Struct_14045c650.h"
+#include "types/BGSProcessParams.h"
 #include "types/BGSPackageDataRef.h"
 #include <intrin.h>
 #include "types/BGSProcedureSitSleepExecState.h"
@@ -278,7 +279,7 @@ __forceinline void RunActivate(BGSProcedureActivateExecState* activate, void* up
     argument.b = activate;
     argument.c = 0;
     argument.d = 0;
-    activate->Process((Struct_14045c070*)&argument);
+    activate->Process((BGSProcessContext*)&argument);
 }
 
 }
@@ -607,12 +608,12 @@ void BGSProcedureSitSleepExecState::ProcessHigh(char*** pkgCtx /* src: GUESS (lo
 // Reconstructs sub_1404871b0: AI package / combat target movement procedure setup and evaluation.
 void BGSProcedureSitSleepExecState::ProcessLow(char*** ctx /* src: GUESS (low) */) {
     SKD_FN(1404871b0);
-    Struct_14045c650* actorPair = (Struct_14045c650*)*ctx;  // [0] = actor, [1] = target (src: GUESS (low))
-    Actor* actor = (Actor*)(actorPair->actor);  // src: GUESS (low)
+    BGSProcessParams* actorPair = (BGSProcessParams*)*ctx;  // [0] = actor, [1] = target (src: GUESS (low))
+    Actor* actor = (Actor*)(actorPair->processingActor);  // src: GUESS (low)
     if (this->furniture) {
         Pair_1404871b0 pairArg;  // src: GUESS (low)
         pairArg.a = (char*)actor;
-        pairArg.b = (char*)actorPair->unk08;
+        pairArg.b = (char*)actorPair->quest;
 
         unsigned handleStorage;  // src: GUESS (low)
         unsigned* handle = AIProcess_GetOccupiedFurniture((AIProcess*)(*(void**)&actor->currentProcess), &handleStorage);  // src: GUESS (low)
@@ -716,8 +717,8 @@ void BGSProcedureSitSleepExecState::ProcessLow(char*** ctx /* src: GUESS (low) *
 // locals: src: GUESS (confidence: high) (named from their use)
 void BGSProcedureSitSleepExecState::ProcessActivate(void*** context) {
     SKD_FN(140487600);
-    Struct_14045c650* const update = (Struct_14045c650*)*context;
-    Actor* const actor = (Actor*)update->actor;
+    BGSProcessParams* const update = (BGSProcessParams*)*context;
+    Actor* const actor = (Actor*)update->processingActor;
     AIProcess* const process = actor->currentProcess;
     if (!process) return;
     if (this->activateExecState) {
@@ -725,7 +726,7 @@ void BGSProcedureSitSleepExecState::ProcessActivate(void*** context) {
         return;
     }
 
-    PairArg who = {actor, update->unk08};
+    PairArg who = {actor, update->quest};
     IAITarget* const& wanted = (IAITarget* const&)this->furniture;
     unsigned int wantedHandle;
     wanted->GetObjectA(&wantedHandle, &who);
@@ -739,7 +740,7 @@ void BGSProcedureSitSleepExecState::ProcessActivate(void*** context) {
     unsigned int occupiedHandle;
     RefGuard occupied;
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(AIProcess_GetOccupiedFurniture(process, &occupiedHandle), &occupied.p);
-    PairArg sitter = {actor, update->unk08};
+    PairArg sitter = {actor, update->quest};
     if (isSitting && occupied.p && !(occupied.p == (char*)furniture && wanted->IsValidTarget_7(&sitter, occupied.p))) {
         actor->InitiateGetUpPackage();  // from the wrong place
         return;

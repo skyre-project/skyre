@@ -11,24 +11,20 @@ extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor();  // 140ce0f30
 
-extern "C" void sub_1417917d0() {
-  try {
+extern "C" void sub_1417917d0() throw(...) {
     void** p = (void**)g_pSourceEntry;
     if (p) {
-      unsigned int n = g_MarketplaceDataProducer_Shutdown_BSTArrayBase;
-      if (n) {
-        do {
-          FreeBlockAndNull(p);
-          p += 4;
-          --n;
-        } while (n);
-      }
-      BSTArrayHeapAllocator_Deallocate((void**)&g_pSourceEntry);
-      g_MarketplaceDataProducer_Shutdown_BSTArrayBase = 0;
+  unsigned int n = g_MarketplaceDataProducer_Shutdown_BSTArrayBase;
+  if (n) {
+    do {
+      FreeBlockAndNull(p);
+      p += 4;
+      --n;
+    } while (n);
+  }
+  BSTArrayHeapAllocator_Deallocate((void**)&g_pSourceEntry);
+  g_MarketplaceDataProducer_Shutdown_BSTArrayBase = 0;
     }
     BSTArrayBase_dtor_e0ca0((void*)&g_MarketplaceDataProducer_Shutdown_BSTArrayBase);
     BSTArrayHeapAllocator_dtor();
-  } catch (...) {
-    throw;
-  }
 }

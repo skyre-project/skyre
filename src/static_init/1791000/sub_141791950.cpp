@@ -8,13 +8,9 @@ extern "C" unsigned int DAT_1432111b8;
 extern "C" void* DAT_1432111b0;
 extern "C" int* DAT_1432111c0;
 
-extern "C" void sub_141791950() {
-  try {
+extern "C" void sub_141791950() throw(...) {
     if ((g_ModManagerMenu_Call_int_2 >> 6) & 1) {
-      GFxValue_ObjectInterface_ObjectRelease(g_ModManagerMenu_Call_pGFxVal, (char*)&g_ModManagerMenu_Call_pGFxVal, g_ModManagerMenu_Call_ptr);
-      g_ModManagerMenu_Call_pGFxVal = 0;
+  GFxValue_ObjectInterface_ObjectRelease(g_ModManagerMenu_Call_pGFxVal, (char*)&g_ModManagerMenu_Call_pGFxVal, g_ModManagerMenu_Call_ptr);
+  g_ModManagerMenu_Call_pGFxVal = 0;
     }
-  } catch (...) {
-    throw;
-  }
 }

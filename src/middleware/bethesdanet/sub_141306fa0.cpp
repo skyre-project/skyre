@@ -3,14 +3,10 @@
 #include "global_names.h"  // global names
 extern "C" void* (*DAT_143356368)(unsigned int);
 
-extern "C" unsigned long long* sub_141306fa0(unsigned long long* initial /* src: GUESS (medium) */) {
-    try {
-        unsigned long long* result = (unsigned long long*)g_bnet_ModDetails_dtor_pItem(0x38);
-        result[0] = *initial;
-        result[1] = *initial;
-        result[2] = *initial;
-        return result;
-    } catch (...) {
-        throw;
-    }
+extern "C" unsigned long long* sub_141306fa0(unsigned long long* initial /* src: GUESS (medium) */) throw(...) {
+    unsigned long long* result = (unsigned long long*)g_bnet_ModDetails_dtor_pItem(0x38);
+    result[0] = *initial;
+    result[1] = *initial;
+    result[2] = *initial;
+    return result;
 }

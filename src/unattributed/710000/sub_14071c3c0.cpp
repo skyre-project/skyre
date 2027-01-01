@@ -12,16 +12,12 @@ struct Struct_14071c3c0_slot {
 static_assert(sizeof(Struct_14071c3c0_slot) == 0x8, "Struct_14071c3c0_slot layout");
 }
 
-extern "C" void sub_14071c3c0(Struct_14071c3c0_slot* slot /* src: GUESS (medium) */) {
-    try {
-        NiRefObject* refObj = (NiRefObject*)slot->refObject;  // src: GUESS (medium)
-        if (refObj) {
-            if (_InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) == 1) {
-                // Last reference dropped: call the object's vtable slot 1 (destructor-like).
-                refObj->DeleteThis();
-            }
+extern "C" void sub_14071c3c0(Struct_14071c3c0_slot* slot /* src: GUESS (medium) */) noexcept {
+    NiRefObject* refObj = (NiRefObject*)slot->refObject;  // src: GUESS (medium)
+    if (refObj) {
+        if (_InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) == 1) {
+            // Last reference dropped: call the object's vtable slot 1 (destructor-like).
+            refObj->DeleteThis();
         }
-    } catch (...) {
-        throw;
     }
 }

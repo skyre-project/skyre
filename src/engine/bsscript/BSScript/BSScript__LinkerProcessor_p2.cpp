@@ -522,13 +522,8 @@ struct Struct_1414c7ac0_chunkList {
 static_assert(sizeof(Struct_1414c7ac0_chunkList) == 0x30, "Struct_1414c7ac0_chunkList layout");
 }
 namespace {
-// Struct_1414c7ac0_container: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// BSScript__LinkerProcessor: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of BSScript::LinkerProcessor at the same offsets
-struct Struct_1414c7ac0_container {
-    void* list;                        // 00  src: GUESS (low)
-    void* vm;                        // 08
-};
-static_assert(sizeof(Struct_1414c7ac0_container) == 0x10, "Struct_1414c7ac0_container layout");
 }
 namespace {
 // Struct_1414c7ac0_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -1500,7 +1495,7 @@ void BSScript__LinkerProcessor::SetLoader(unsigned long long b) {
 // sub_1414c7ac0: teardown of a chunk-list container (free-list walk and release)
 void BSScript__LinkerProcessor::Destruct_1414c7ac0() {
     SKD_FN(1414c7ac0);
-    Struct_1414c7ac0_container* container /* src: GUESS (medium) */ = (Struct_1414c7ac0_container*)this;
+    BSScript__LinkerProcessor* container /* src: GUESS (medium) */ = (BSScript__LinkerProcessor*)this;
     // first sub-block: chunk table hanging off container+8
     Struct_1414c7ac0_chunkList* chunkList = (Struct_1414c7ac0_chunkList*)container->vm;  // src: GUESS (medium)
     if (chunkList) {
@@ -1529,7 +1524,7 @@ void BSScript__LinkerProcessor::Destruct_1414c7ac0() {
     }
 
     // second sub-block: intrusive list rooted at container->list
-    Struct_1414c7ac0_list* list = (Struct_1414c7ac0_list*)container->list;  // src: GUESS (medium)
+    Struct_1414c7ac0_list* list = (Struct_1414c7ac0_list*)(*(void**)container);  // src: GUESS (medium)
     if (list) {
         u64 next;  // src: GUESS (low)
         if (list->pendingCount) {

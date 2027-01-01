@@ -78,26 +78,18 @@ NiIntegersExtraData* NiIntegersExtraData::DeletingDtor(unsigned int flags /* src
 // NiIntegersExtraData::~NiIntegersExtraData: reset vptr, release +0x20 member, run base dtor.
 void NiIntegersExtraData::Destruct_141002160() {
     SKD_FN(141002160);
-    try {
-        (*(void**)this) = NiIntegersExtraData_vftable;
-        crt_NiFree((char*)this->value);  // value is the owned pointer released here
-        this->value = 0;
-        this->Destruct_140ef9b00();  // base dtor takes the raw object pointer
-    } catch (...) {
-        throw;
-    }
+    (*(void**)this) = NiIntegersExtraData_vftable;
+    crt_NiFree((char*)this->value);  // value is the owned pointer released here
+    this->value = 0;
+    this->Destruct_140ef9b00();  // base dtor takes the raw object pointer
 }
 
 // sub_1410022f0  name: NiIntegersExtraData::~NiIntegersExtraData  // src: GUESS (confidence: high) (resets vftable, releases member at +0x20, then tail-calls base dtor)
 void NiIntegersExtraData::Destruct_1410022f0() {
     SKD_FN(1410022f0);
-    try {
-        (*(void**)this) = NiIntegersExtraData_vftable;
-        crt_NiFree((char*)this->value);
-        this->value = 0;
-    } catch (...) {
-        throw;
-    }
+    (*(void**)this) = NiIntegersExtraData_vftable;
+    crt_NiFree((char*)this->value);
+    this->value = 0;
     this->Destruct_140ef9b00();
 }
 

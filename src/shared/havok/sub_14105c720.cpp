@@ -19,18 +19,14 @@ static_assert(sizeof(Struct_14105c720_self) == 0x28, "Struct_14105c720_self layo
 
 extern "C" char DAT_1420bce08[];
 
-extern "C" long long sub_14105c720(Struct_14105c720_self* self /* src: GUESS (high) */) {
+extern "C" long long sub_14105c720(Struct_14105c720_self* self /* src: GUESS (high) */) throw(...) {
     self->count = 0;
     int capacityFlags = self->capacityFlags;  // src: GUESS (medium) low 30 bits hold capacity, sign bit set means not owned
     s64 freeStatus;  // src: GUESS (low) return value of the allocator free call
     if (capacityFlags >= 0) {
         unsigned int byteSize = (unsigned int)(capacityFlags & 0x3fffffff) * 8u;  // src: GUESS (medium) 8 bytes per element
-        try {
-            freeStatus = ((long long (*)(void*, void*, unsigned int))(*(hkContainerHeapAllocator__Allocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)(
-                hkContainerHeapAllocator_s_alloc, self->buffer, byteSize);
-        } catch (...) {
-            throw;
-        }
+        freeStatus = ((long long (*)(void*, void*, unsigned int))(*(hkContainerHeapAllocator__Allocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)(
+            hkContainerHeapAllocator_s_alloc, self->buffer, byteSize);
     }
     self->buffer = 0;
     self->capacityFlags = 0x80000000u;

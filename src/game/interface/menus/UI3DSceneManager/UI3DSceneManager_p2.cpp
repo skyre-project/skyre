@@ -20,7 +20,7 @@
 #include "types/BSShaderAccumulator.h"
 #include <stddef.h>
 #include "ref_release.h"
-#include "types/Struct_14101e4e0.h"
+#include "types/TemporalAAPass.h"
 #include "types/NiLight.h"
 #include "types/BSLight.h"
 #include "types/BSShadowLight.h"
@@ -361,13 +361,6 @@ struct NiSphere {
 };
 }
 namespace {
-// Struct_14098aa30_self_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14098aa30_self_h {
-    unsigned char _pad_0[0x38];
-    unsigned char menuObjects[0x8];  // 38  src: GUESS (low) (field of UI3DSceneManager)
-};
-}
-namespace {
 // Struct_14098aa30_guardPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14098aa30_guardPtr {
     int unk00;                          // 00
@@ -667,7 +660,7 @@ void UI3DSceneManager::DrawUIElements(int requestedScheme /* src: GUESS (medium)
     g_ToggleEarlyZ_Execute_flag = prevFlag00;
 
     // shadow path is only taken when the scene node's flag is set
-    bool shadowEnabled = (((Struct_14101e4e0*)((*(char**)&((ImageSpaceManager*)ImageSpaceManager_pInstance)->BSImagespaceShaderISTemporalAA)))->isEnabled != 0 && requestedScheme != 6 && requestedScheme != 3);  // src: GUESS (low)
+    bool shadowEnabled = (((TemporalAAPass*)((*(char**)&((ImageSpaceManager*)ImageSpaceManager_pInstance)->BSImagespaceShaderISTemporalAA)))->isEnabled != 0 && requestedScheme != 6 && requestedScheme != 3);  // src: GUESS (low)
     sub_14101cb50(g_BSGraphics_State, renderCamera, shadowEnabled, 1);
     UpdatePreviousFrameHistory(g_BSGraphics_State);
     unsigned int shadowFlags = shadowEnabled;  // src: GUESS (low)
@@ -795,7 +788,7 @@ void UI3DSceneManager::DrawUIElements(int requestedScheme /* src: GUESS (medium)
         ImageSpaceManager_RenderEffectPasses(ImageSpaceManager_pInstance, 1, 0, 0);
         renderResult = 0;
     } else if (shadowEnabled && requestedScheme != 4) {
-        ((Struct_14101e4e0*)((*(char**)&((ImageSpaceManager*)ImageSpaceManager_pInstance)->BSImagespaceShaderISTemporalAA)))->renderMode = 2;
+        ((TemporalAAPass*)((*(char**)&((ImageSpaceManager*)ImageSpaceManager_pInstance)->BSImagespaceShaderISTemporalAA)))->renderMode = 2;
     }
     ((Struct_1409899c0_ret*)(ImageSpaceManager_GetDepthOfFieldParams(ImageSpaceManager_pInstance)))->isBlurEnabled = savedFlag148;
 
@@ -966,7 +959,7 @@ void UI3DSceneManager::AdvanceSlotMovie(NiNode* flags /* src: GUESS (low) */) {
     const int slotIndex = (int)this->currentlightScheme;  // src: GUESS (medium)
     SpinLockGuard_14098aa30 guard(&this->lock);
     if ((unsigned int)(slotIndex - 1) <= 6) {
-        char* slotObj = ((char**)((Struct_14098aa30_self_h*)this)->menuObjects)[slotIndex];  // src: GUESS (medium)
+        char* slotObj = ((char**)this->menuObjects)[slotIndex];  // src: GUESS (medium)
         ((void (*)(void*, NiNode*, bool))(*(const NiNode_vtbl**)slotObj)->AttachChild)(slotObj, flags, true);
     }
 }

@@ -2,7 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140aaa600: builds a 40-byte table from a byte flag and two linked lists, then frees/clears matched entries.
 #include <windows.h>
-#include "types/Struct_140ab59a0.h"
+#include "types/hkCachedHashMap.h"
 
 namespace {
 // Struct_140aaa600_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -27,7 +27,7 @@ static_assert(sizeof(Struct_140aaa600_a2) == 0x18, "Struct_140aaa600_a2 layout")
 
 struct Tab140ab5b10;
 
-extern "C" Struct_140ab59a0* hkCachedHashMap_ctor_b5560(void** out);  // 140ab5560
+extern "C" hkCachedHashMap* hkCachedHashMap_ctor_b5560(void** out);  // 140ab5560
 extern "C" void hkCachedHashMap_dtor_b55b0(char* a);  // 140ab55b0
 extern "C" void* hkCachedHashMap_getWithDefault(void* a, void* b, void* c);  // 140ab5ab0
 extern "C" void hkCachedHashMap_insert_b5b10(Tab140ab5b10* t, const char* key, void* val);

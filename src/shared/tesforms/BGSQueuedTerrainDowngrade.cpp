@@ -48,14 +48,10 @@ BGSQueuedTerrainDowngrade* BGSQueuedTerrainDowngrade::Construct(BGSTerrainNode* 
     slot->heldEntry = 0;
     this->contentType = 1;
     *(void**)&this->node = source;
-    try {
-        BGSBtrDB_Request(slot, source,
-                         (((Struct_140510210*)source)->levelAndFlags >> 0x15) & 0x3FC,
-                         ((Struct_140510210*)source)->baseCellX,
-                         ((Struct_140510210*)source)->baseCellY);  // src: GUESS (confidence: low) (read off the code: member Struct_140510210)
-    } catch (...) {
-        throw;
-    }
+    BGSBtrDB_Request(slot, source,
+                     (((Struct_140510210*)source)->levelAndFlags >> 0x15) & 0x3FC,
+                     ((Struct_140510210*)source)->baseCellX,
+                     ((Struct_140510210*)source)->baseCellY);  // src: GUESS (confidence: low) (read off the code: member Struct_140510210)
     return this;
 }
 

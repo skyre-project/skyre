@@ -83,67 +83,55 @@ extern "C" char DAT_1418f4e60[];
 // sub_140986cd0: TutorialMenu dtor body (vtable store, singleton teardown, conditional release of +0x30, base dtor tail call).
 void TutorialMenu::Destruct() {
     SKD_FN(140986cd0);
-    try {
-        // install the TutorialMenu vtable before any teardown
-        (*(void**)this) = TutorialMenu_vftable;
-        UIBlurManager_DecrementBlurCount(*(char**)g_pUIBlurManager);
-        if ((this->root.type & 0x40) != 0) {
-            GFxValue_ObjectInterface_ObjectRelease(this->root.objectInterface, &this->root, (int*)this->root.value);
-            this->root.objectInterface = 0;
-        }
-        // tail-call the base IMenu destructor
-        return this->IMenu::Destruct();
-    } catch (...) {
-        throw;
+    // install the TutorialMenu vtable before any teardown
+    (*(void**)this) = TutorialMenu_vftable;
+    UIBlurManager_DecrementBlurCount(*(char**)g_pUIBlurManager);
+    if ((this->root.type & 0x40) != 0) {
+        GFxValue_ObjectInterface_ObjectRelease(this->root.objectInterface, &this->root, (int*)this->root.value);
+        this->root.objectInterface = 0;
     }
+    // tail-call the base IMenu destructor
+    return this->IMenu::Destruct();
 }
 
 // sub_140987140  name: TutorialMenu::Accept  // src: COMMONLIB (vtable slot 0x1: void Accept(CallbackProcessor* a_processor) override)
 // sub_140987140: two vtable-dispatched handle fetches, each followed by an atomic refcount release.
 long long TutorialMenu::Accept_140987140(FxDelegateHandler__CallbackProcessor* processor /* src: GUESS (high) */) {
     SKD_FN(140987140);
-    try {
-        void* firstName;  // src: GUESS (medium)
-        void* secondName;  // src: GUESS (medium)
-        GString_ctor_fc860(&firstName, str_GetButtonFromUserEvent);
-        processor->Process(&firstName, (void*)Menu_TranslateTextCallback);
-        // low bits of the handle are tag flags; the refcount sits at +8 of the masked pointer
-        // last reference dropped: release through the manager's vtable (slot 0x0C)
-        if (_InterlockedExchangeAdd((volatile long*)&((TaggedRef*)((uintptr_t)firstName & ~(uintptr_t)3))->refCount, -1) == 1)
-            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)((uintptr_t)firstName & ~(uintptr_t)3));
-        GString_ctor_fc860(&secondName, str_CloseMenu);
-        long long result = ((long long (*)(void*, void**, void*))(*(FxDelegateHandler__CallbackProcessor_vtbl**)(processor))->Process)(processor, &secondName, (void*)UIMessageQueue_AddMessage_On_87210);
-        if (_InterlockedExchangeAdd((volatile long*)&((TaggedRef*)((uintptr_t)secondName & ~(uintptr_t)3))->refCount, -1) == 1)
-            return ((long long (*)(void*, void*))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, (void*)((uintptr_t)secondName & ~(uintptr_t)3));
-        return result;
-    } catch (...) {
-        throw;
-    }
+    void* firstName;  // src: GUESS (medium)
+    void* secondName;  // src: GUESS (medium)
+    GString_ctor_fc860(&firstName, str_GetButtonFromUserEvent);
+    processor->Process(&firstName, (void*)Menu_TranslateTextCallback);
+    // low bits of the handle are tag flags; the refcount sits at +8 of the masked pointer
+    // last reference dropped: release through the manager's vtable (slot 0x0C)
+    if (_InterlockedExchangeAdd((volatile long*)&((TaggedRef*)((uintptr_t)firstName & ~(uintptr_t)3))->refCount, -1) == 1)
+        GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)((uintptr_t)firstName & ~(uintptr_t)3));
+    GString_ctor_fc860(&secondName, str_CloseMenu);
+    long long result = ((long long (*)(void*, void**, void*))(*(FxDelegateHandler__CallbackProcessor_vtbl**)(processor))->Process)(processor, &secondName, (void*)UIMessageQueue_AddMessage_On_87210);
+    if (_InterlockedExchangeAdd((volatile long*)&((TaggedRef*)((uintptr_t)secondName & ~(uintptr_t)3))->refCount, -1) == 1)
+        return ((long long (*)(void*, void*))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, (void*)((uintptr_t)secondName & ~(uintptr_t)3));
+    return result;
 }
 
 // sub_140987820  name: TutorialMenu::~TutorialMenu  // src: COMMONLIB (vtable slot 0x0: ~TutorialMenu() override)
 // TutorialMenu ctor/dtor-style thunk: set vptr, cleanup, conditional free/vcall; returns this.
 TutorialMenu* TutorialMenu::DeletingDtor(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(140987820);
-    try {
-        *(char**)this = TutorialMenu_vftable;
-        UIBlurManager_DecrementBlurCount((*(char**)&g_pUIBlurManager));
-        if (((this->root.type) >> 6) & 1) {
-            GFxValue_ObjectInterface_ObjectRelease(this->root.objectInterface, &this->root, (int*)this->root.value);
-            this->root.objectInterface = 0;
-        }
-        this->IMenu::Destruct();
-        if (flags & 1) {
-            if (!(flags & 4)) {
-                ((GMemoryHeap*)(*(char**)&GMemory_pGlobalHeap))->vtbl->Free((GMemoryHeap*)(*(char**)&GMemory_pGlobalHeap), this);
-                return this;
-            }
-            crt_global_delete(this, 0x48);
-        }
-        return this;
-    } catch (...) {
-        throw;
+    *(char**)this = TutorialMenu_vftable;
+    UIBlurManager_DecrementBlurCount((*(char**)&g_pUIBlurManager));
+    if (((this->root.type) >> 6) & 1) {
+        GFxValue_ObjectInterface_ObjectRelease(this->root.objectInterface, &this->root, (int*)this->root.value);
+        this->root.objectInterface = 0;
     }
+    this->IMenu::Destruct();
+    if (flags & 1) {
+        if (!(flags & 4)) {
+            ((GMemoryHeap*)(*(char**)&GMemory_pGlobalHeap))->vtbl->Free((GMemoryHeap*)(*(char**)&GMemory_pGlobalHeap), this);
+            return this;
+        }
+        crt_global_delete(this, 0x48);
+    }
+    return this;
 }
 
 // sub_140987240  name: TutorialMenu::OpenTutorialMenu  // src: COMMONLIB (CommonLibSSE-NG)
@@ -186,13 +174,9 @@ done_search:
         if (Papyrus_ObjectReference_Say_guard > _Init_thread_epoch) {
             crt_Init_thread_header(&Papyrus_ObjectReference_Say_guard);
             if (Papyrus_ObjectReference_Say_guard == -1) {
-                try {
-                    BGSDefaultObjectManager_ctor((void**)base);
-                    crt_atexit(dtor_14173c080);
-                    crt_Init_thread_footer(&Papyrus_ObjectReference_Say_guard);
-                } catch (...) {
-                    throw;
-                }
+                BGSDefaultObjectManager_ctor((void**)base);
+                crt_atexit(dtor_14173c080);
+                crt_Init_thread_footer(&Papyrus_ObjectReference_Say_guard);
             }
         }
         if (((char*)base)[idx + 0xbc0] != 0) {

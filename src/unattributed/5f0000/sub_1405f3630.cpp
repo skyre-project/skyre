@@ -24,19 +24,15 @@ struct BSStr;
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
 extern "C" char* BSPlatform_BSUserContentCollection_ctor(BSPlatform__BSUserContentCollection* self, void* arg);  // 1405acdb0
 
-extern "C" char* sub_1405f3630(Struct_1405f3630_self* self /* src: GUESS (high) */, int value /* src: GUESS (low) */, const char* src /* src: GUESS (high) */, int extra /* src: GUESS (low) */, Struct_1405acdb0* subArg /* src: GUESS (low) */) {
-    try {
-        self->typeId = value;
-        BSStr* name = (BSStr*)&self->name;  // src: GUESS (medium) — BSString member at +8
-        self->name = 0;
-        self->nameLength = 0;
-        BSString_Set_0d710(name, src, 0);
-        self->extraValue = extra;
-        self->unk28 = 0;
-        self->unk30 = 0;
-        BSPlatform_BSUserContentCollection_ctor((BSPlatform__BSUserContentCollection*)&self->contentCollection, subArg);
-        return (char*)self;
-    } catch (...) {
-        throw;
-    }
+extern "C" char* sub_1405f3630(Struct_1405f3630_self* self /* src: GUESS (high) */, int value /* src: GUESS (low) */, const char* src /* src: GUESS (high) */, int extra /* src: GUESS (low) */, Struct_1405acdb0* subArg /* src: GUESS (low) */) throw(...) {
+    self->typeId = value;
+    BSStr* name = (BSStr*)&self->name;  // src: GUESS (medium) — BSString member at +8
+    self->name = 0;
+    self->nameLength = 0;
+    BSString_Set_0d710(name, src, 0);
+    self->extraValue = extra;
+    self->unk28 = 0;
+    self->unk30 = 0;
+    BSPlatform_BSUserContentCollection_ctor((BSPlatform__BSUserContentCollection*)&self->contentCollection, subArg);
+    return (char*)self;
 }

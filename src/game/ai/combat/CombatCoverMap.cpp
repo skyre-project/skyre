@@ -198,11 +198,7 @@ CombatCoverMap* CombatCoverMap::Construct_140812110() {
     this->reservations.good = 0;
     this->reservations.sentinel = g_CombatCoverMap_ctor_data;
     this->reservations.entries = nullptr;
-    try {
-        BSReadWriteLock_ctor(&this->lock);
-    } catch (...) {
-        throw;
-    }
+    BSReadWriteLock_ctor(&this->lock);
     return this;
 }
 

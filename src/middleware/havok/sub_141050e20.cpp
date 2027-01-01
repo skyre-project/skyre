@@ -6,21 +6,17 @@
 
 extern "C" char DAT_1420bce08[];
 
-extern "C" void sub_141050e20(clib::hkArray* p) {
-    try {
-        p->size = 0;
-        unsigned cap = p->capacityAndFlags;
-        if ((int)cap < 0) {
-            p->data = 0;
-            p->capacityAndFlags = 0x80000000u;
-        } else {
-            unsigned n = (cap & 0x3fffffffu) << 3;
-            void* buf = p->data;
-            ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(buf, n);
-            p->data = 0;
-            p->capacityAndFlags = 0x80000000u;
-        }
-    } catch (...) {
-        throw;
+extern "C" void sub_141050e20(clib::hkArray* p) throw(...) {
+    p->size = 0;
+    unsigned cap = p->capacityAndFlags;
+    if ((int)cap < 0) {
+        p->data = 0;
+        p->capacityAndFlags = 0x80000000u;
+    } else {
+        unsigned n = (cap & 0x3fffffffu) << 3;
+        void* buf = p->data;
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(buf, n);
+        p->data = 0;
+        p->capacityAndFlags = 0x80000000u;
     }
 }

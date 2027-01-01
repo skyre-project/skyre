@@ -758,17 +758,6 @@ static_assert(sizeof(Struct_1409d6580_refObj480) == 0x10, "Struct_1409d6580_refO
 }
 
 namespace {
-// Struct_1409db6c0_self: a record only this function uses, as far as it is known; src: SHAPE (used as SkyrimVM by the code it comes from or goes to, field names from there)
-struct Struct_1409db6c0_self {
-    unsigned char _pad_0[0x1E0];
-    void* virtualMachine;  // 1E0  src: GUESS (medium)
-    unsigned char _pad_1E8[0x150];
-    unsigned char handlePolicy[0x8];  // 338  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1409db6c0_self) == 0x340, "Struct_1409db6c0_self layout");
-}
-
-namespace {
 // Struct_1409db950_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409db950_target {
     unsigned char _pad_0[0x1A];
@@ -2244,6 +2233,17 @@ __forceinline bool ReadU32(unsigned char* stream, volatile unsigned int* out) {
 
 }
 
+namespace {
+// Struct_1409db6c0_self: a record only this function uses, as far as it is known; src: SHAPE (used as SkyrimVM by the code it comes from or goes to, field names from there)
+struct Struct_1409db6c0_self {
+    unsigned char _pad_0[0x1E0];
+    void* virtualMachine;  // 1E0  src: GUESS (medium)
+    unsigned char _pad_1E8[0x150];
+    unsigned char handlePolicy[0x8];  // 338  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1409db6c0_self) == 0x340, "Struct_1409db6c0_self layout");
+}
+
 // sub_1409d5760  name: SkyrimVM::SkyrimVM  // src: LE_MAP (??0SkyrimVM@@QAE@XZ, matched by unique string "Update budget: %fms (Extra tasklet budget: %fms,...")
 // locals: src: GUESS (confidence: low) (named from their use)
 // sub_1409d5760: SkyrimVM constructor
@@ -3488,32 +3488,28 @@ long long SkyrimVM::ProcessEvent(TESCellAttachDetachEvent* params /* src: GUESS 
 __int64 SkyrimVM::ProcessEvent(TESCellFullyLoadedEvent* ownerRef /* src: GUESS (medium) */) {
     SKD_FN(1409db8a0);
     BSTEventSink* self /* src: GUESS (low) */ = (BSTEventSink*)this;
-    try {
-        Struct_1409db8a0_owner* owner = (Struct_1409db8a0_owner*)*((__int64*)ownerRef);  // src: GUESS (medium)
-        if (owner) {
-            __int64 adjusted = (__int64)self - 0x38;  // src: GUESS (low)
-            DWORD* ownerThreadId = (DWORD*)&owner->owningThread;  // src: GUESS (medium)
-            BSRecursiveLock_Lock((unsigned*)ownerThreadId, 0);
-            Opaque_1409db8a0_adjustedPtr* adjustedPtr = (Opaque_1409db8a0_adjustedPtr*)&adjusted;  // src: GUESS (low)
-            SkyrimVM_SendOnCellLoadEvents(&owner->unk90, &adjustedPtr);
-            if (ownerThreadId) {
-                // fence before reading the owner thread id written by the lock holder
-                _mm_lfence();
-                if (*ownerThreadId == GetCurrentThreadId()) {
-                    if ((DWORD)owner->lockCount == 1) {
-                        *ownerThreadId = 0;
-                        _mm_mfence();
-                        _InterlockedCompareExchange((volatile long*)&owner->lockCount, 0, 1);
-                        return 0;
-                    }
-                    _InterlockedDecrement((volatile long*)&owner->lockCount);
+    Struct_1409db8a0_owner* owner = (Struct_1409db8a0_owner*)*((__int64*)ownerRef);  // src: GUESS (medium)
+    if (owner) {
+        __int64 adjusted = (__int64)self - 0x38;  // src: GUESS (low)
+        DWORD* ownerThreadId = (DWORD*)&owner->owningThread;  // src: GUESS (medium)
+        BSRecursiveLock_Lock((unsigned*)ownerThreadId, 0);
+        Opaque_1409db8a0_adjustedPtr* adjustedPtr = (Opaque_1409db8a0_adjustedPtr*)&adjusted;  // src: GUESS (low)
+        SkyrimVM_SendOnCellLoadEvents(&owner->unk90, &adjustedPtr);
+        if (ownerThreadId) {
+            // fence before reading the owner thread id written by the lock holder
+            _mm_lfence();
+            if (*ownerThreadId == GetCurrentThreadId()) {
+                if ((DWORD)owner->lockCount == 1) {
+                    *ownerThreadId = 0;
+                    _mm_mfence();
+                    _InterlockedCompareExchange((volatile long*)&owner->lockCount, 0, 1);
+                    return 0;
                 }
+                _InterlockedDecrement((volatile long*)&owner->lockCount);
             }
         }
-        return 0;
-    } catch (...) {
-        throw;
     }
+    return 0;
 }
 
 // sub_1409db950  name: SkyrimVM::ProcessEvent  // src: COMMONLIB (BSTEventSink<TESCombatEvent>::ProcessEvent, sink at SkyrimVM+0x40)

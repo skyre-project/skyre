@@ -24,31 +24,27 @@ static_assert(sizeof(Struct_1412be850_a2) == 0x40, "Struct_1412be850_a2 layout")
 }
 extern "C" long long BSPlatform_Mods_SearchDefaultBundles(void* a, void* b);  // 14132d020
 
-extern "C" long long sub_1412be850(Struct_1412be850_a1* self /* src: GUESS (medium) */, Struct_1412be850_a2* callback /* src: GUESS (medium) */) {
+extern "C" long long sub_1412be850(Struct_1412be850_a1* self /* src: GUESS (medium) */, Struct_1412be850_a2* callback /* src: GUESS (medium) */) throw(...) {
     struct Frame {
         char buf[56];
         long long r;
     };
     long long result = -1;
-    try {
-        if (self->platform && ((char*)self->platform)[0xA] && self->providerCount) {
-            long long platform = *(long long*)self->providers;
-            if (platform) {
-                Frame f;
-                f.r = 0;
-                char* unk38 = callback->function;
-                if (unk38)
-                    f.r = (*(long long (**)(void*, void*))(*(char**)unk38))(unk38, f.buf);
-                result = BSPlatform_Mods_SearchDefaultBundles((void*)platform, f.buf);
-            }
+    if (self->platform && ((char*)self->platform)[0xA] && self->providerCount) {
+        long long platform = *(long long*)self->providers;
+        if (platform) {
+            Frame f;
+            f.r = 0;
+            char* unk38 = callback->function;
+            if (unk38)
+                f.r = (*(long long (**)(void*, void*))(*(char**)unk38))(unk38, f.buf);
+            result = BSPlatform_Mods_SearchDefaultBundles((void*)platform, f.buf);
         }
-        char* function = callback->function;
-        if (function) {
-            (*(void (**)(void*, bool))(*(char**)function + 0x20))(function, function != (char*)callback);
-            callback->function = 0;
-        }
-    } catch (...) {
-        throw;
+    }
+    char* function = callback->function;
+    if (function) {
+        (*(void (**)(void*, bool))(*(char**)function + 0x20))(function, function != (char*)callback);
+        callback->function = 0;
     }
     return result;
 }

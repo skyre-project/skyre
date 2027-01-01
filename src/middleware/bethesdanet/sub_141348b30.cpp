@@ -13,17 +13,13 @@ static_assert(sizeof(Struct_141348b30_a1) == 0x18, "Struct_141348b30_a1 layout")
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
-extern "C" __int64 sub_141348b30(Struct_141348b30_a1* self /* src: GUESS (medium) */) {
+extern "C" __int64 sub_141348b30(Struct_141348b30_a1* self /* src: GUESS (medium) */) throw(...) {
     typedef __int64 (*FP)(void*);
-    try {
-        void* unk10 = self->unk10;
-        if (unk10 && g_bnet_ModDetails_dtor_pItem) {
-            FP r = (FP)g_bnet_ModDetails_dtor_ptr;
-            if (r)
-                return r(unk10);
-        }
-        return 0;
-    } catch (...) {
-        throw;
+    void* unk10 = self->unk10;
+    if (unk10 && g_bnet_ModDetails_dtor_pItem) {
+        FP r = (FP)g_bnet_ModDetails_dtor_ptr;
+        if (r)
+            return r(unk10);
     }
+    return 0;
 }

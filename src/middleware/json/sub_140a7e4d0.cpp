@@ -3,16 +3,12 @@
 #include "types/JsonNode.h"
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
 
-extern "C" JsonNode* sub_140a7e4d0() {
+extern "C" JsonNode* sub_140a7e4d0() throw(...) {
     JsonNode* result;
-    try {
-        result = (JsonNode*)MemoryManager_Allocate_0b9f0(0x58);
-        result->child = result;
-        result->sibling = result;
-        result->parent = result;
-        result->valueType = 0x101;
-    } catch (...) {
-        throw;
-    }
+    result = (JsonNode*)MemoryManager_Allocate_0b9f0(0x58);
+    result->child = result;
+    result->sibling = result;
+    result->parent = result;
+    result->valueType = 0x101;
     return result;
 }

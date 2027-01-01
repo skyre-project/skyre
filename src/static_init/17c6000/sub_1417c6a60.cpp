@@ -4,15 +4,11 @@
 #include <windows.h>
 #include "global_names.h"  // global names
 extern "C" void* DAT_143698bf8;
-extern "C" void sub_1417c6a60() {
-  try {
+extern "C" void sub_1417c6a60() noexcept {
     NiRefObject* p = (NiRefObject*)g_pBSTriShape;
     if (p) {
-      long r = _InterlockedExchangeAdd((volatile long*)&p->_refCount, -1);
-      if (r == 1)
-        p->DeleteThis();
+  long r = _InterlockedExchangeAdd((volatile long*)&p->_refCount, -1);
+  if (r == 1)
+    p->DeleteThis();
     }
-  } catch (...) {
-    throw;
-  }
 }

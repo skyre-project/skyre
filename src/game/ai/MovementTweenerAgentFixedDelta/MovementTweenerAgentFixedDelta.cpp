@@ -1,5 +1,6 @@
 // MovementTweenerAgentFixedDelta: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MovementTweenerAgentFixedDelta.h
+#include "static_fixed_name.h"
 #include "types/IMovementState.h"
 #include "types/MovementTweenerAgent.h"
 #include "types/MovementTweenerAgentFixedDelta.h"
@@ -92,10 +93,6 @@ struct Struct_141222350_tlsBlock {
 };
 static_assert(sizeof(Struct_141222350_tlsBlock) == 0x2A10, "Struct_141222350_tlsBlock layout");
 }
-extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);
-extern "C" int crt_atexit(void (*func)(void));
-extern "C" void crt_Init_thread_footer(void* guard);
-extern "C" void crt_Init_thread_header(void* guard);
 extern "C" void dtor_1417b72b0(void);
 extern "C" char DAT_143350fb0[];
 extern "C" int DAT_143350fb8;
@@ -353,27 +350,9 @@ int64_t MovementTweenerAgentFixedDelta::RegisterWithController_1412222d0(Movemen
 }
 
 // sub_141222350  name: MovementTweenerAgentFixedDelta::QClassAgentType  // src: LE_MAP (matched by hand, confidence: medium: object order, body, callers; MovementTweenerAgentFixedDelta::QClassAgentType: gives the static name "Fixed Delta"; the registration of the class and the lists of agents use it)
-// Thread-safe function-local static init for "Fixed Delta" at DAT_143350fb0 (TLS-guarded fast path).
 // static
 char** MovementTweenerAgentFixedDelta::QClassAgentType() {
     SKD_FN(141222350);
-    try {
-        char* tlsBase = (char*)__readgsqword(0x58);  // src: GUESS (medium) (TEB ThreadLocalStoragePointer)
-        unsigned int tlsIndex = g_tls_index;  // src: GUESS (medium) (TLS slot index for this module)
-        Struct_141222350_tlsBlock* tlsBlock = (Struct_141222350_tlsBlock*)((char**)tlsBase)[(unsigned long long)tlsIndex];  // src: GUESS (medium) (per-module TLS block)
-        // Guard already initialised for this thread's block: return the cached string.
-        if (MovementTweenerAgentFixedDelta_QClassAgentType_guard <= tlsBlock->initThreadEpoch)
-            return (char**)MovementTweenerAgentFixedDelta_QClassAgentType_static_data;
-        crt_Init_thread_header(&MovementTweenerAgentFixedDelta_QClassAgentType_guard);
-        if (MovementTweenerAgentFixedDelta_QClassAgentType_guard != -1)
-            return (char**)MovementTweenerAgentFixedDelta_QClassAgentType_static_data;
-        BSFixedString_ctor_b0f90(MovementTweenerAgentFixedDelta_QClassAgentType_static_data, "Fixed Delta");
-        try {
-            crt_atexit(dtor_1417b72b0);
-        } catch (...) { throw; }
-        crt_Init_thread_footer(&MovementTweenerAgentFixedDelta_QClassAgentType_guard);
-        return (char**)MovementTweenerAgentFixedDelta_QClassAgentType_static_data;
-    } catch (...) {
-        throw;
-    }
+    static StaticFixedName name("Fixed Delta");
+    return (char**)&name;
 }

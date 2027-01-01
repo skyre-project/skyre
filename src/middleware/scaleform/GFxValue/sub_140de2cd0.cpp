@@ -5,7 +5,7 @@
 #include "types/GASEnvironment.h"
 #include "types/GASObject.h"
 #include "types/GASFnCall.h"
-#include "types/Struct_140cf42d0.h"
+#include "types/GASArrayObject.h"
 #include "global_names.h"
 
 namespace {

@@ -870,19 +870,15 @@ void AnimationFileManagerSingleton::ClearListeners() {
 // sub_140beaea0: if *(void**)self is set, call sub_140ce0ed0(self), clear self->+0x10, call sub_140ce0ca0(self+0x10); else call sub_140ce0ca0(self+0x10); then tail-call sub_140ce0f30(self).
 void AnimationFileManagerSingleton::Destruct() {
     SKD_FN(140beaea0);
-    try {
-        // first field is the vtable slot; a set value means the holder must be released first
-        if ((*(void**)this)) {
-            BSTArrayHeapAllocator_Deallocate(reinterpret_cast<void**>(this));
-            this->lockA.lockCount = 0;
-            ((void (*)(void*))BSTArrayBase_dtor_e0ca0)(&this->lockA.lockCount);
-        } else {
-            ((void (*)(void*))BSTArrayBase_dtor_e0ca0)(&this->lockA.lockCount);
-        }
-        ((void (*)(void*))BSTArrayHeapAllocator_dtor)(this);
-    } catch (...) {
-        throw;
+    // first field is the vtable slot; a set value means the holder must be released first
+    if ((*(void**)this)) {
+        BSTArrayHeapAllocator_Deallocate(reinterpret_cast<void**>(this));
+        this->lockA.lockCount = 0;
+        ((void (*)(void*))BSTArrayBase_dtor_e0ca0)(&this->lockA.lockCount);
+    } else {
+        ((void (*)(void*))BSTArrayBase_dtor_e0ca0)(&this->lockA.lockCount);
     }
+    ((void (*)(void*))BSTArrayHeapAllocator_dtor)(this);
 }
 
 // sub_140be79c0  name: AnimationFileManagerSingleton::ProcessEntryList  // src: GUESS (confidence: low) (takes a recursive lock at self+0xc, then calls a per-entry handler over an array's count and pointer)

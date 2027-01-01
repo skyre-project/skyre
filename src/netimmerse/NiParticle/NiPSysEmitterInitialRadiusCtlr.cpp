@@ -1,5 +1,6 @@
 // NiPSysEmitterInitialRadiusCtlr: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiPSysEmitterInitialRadiusCtlr.h
+#include "ni_target_modifier.h"
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/NiObjectNET.h"
@@ -14,14 +15,6 @@
 namespace {
 struct Struct_140fae620_node;
 }
-namespace {
-// Struct_140fae620_ctx: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140fae620_ctx {
-    unsigned char _pad_0[0x168];
-    Struct_140fae620_node* modifierList;  // 168  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140fae620_ctx) == 0x170, "Struct_140fae620_ctx layout");
-}
 
 namespace {
 // Struct_140fae620_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -30,15 +23,6 @@ struct Struct_140fae620_unk00 {
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140fae620_unk00) == 0x18, "Struct_140fae620_unk00 layout");
-}
-
-namespace {
-// Struct_140fae620_chain: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140fae620_chain {
-    unsigned char _pad_0[0x8];
-    Struct_140fae620_chain* next;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140fae620_chain) == 0x10, "Struct_140fae620_chain layout");
 }
 
 namespace {
@@ -82,7 +66,6 @@ struct NiPSysEmitterInitialRadiusCtlr : NiPSysModifierFloatCtlr {
 }  // namespace made
 extern "C" char DAT_141a63550[];
 extern "C" void NiPSysModifierFloatCtlr_CopyMembers();  // 140fc0920
-extern "C" void** NiPSysModifierFloatCtlr_ctor(void** self);  // 140fc0d30
 extern "C" char DAT_14331f1a0[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" unsigned DAT_14369a278;
@@ -95,18 +78,10 @@ struct NiPSysModifierFloatCtlr;
 // sub_140fae3e0: TLS-tagged allocate+construct NiPSysInitialRotAngleCtlr (0x60 bytes), call helper, restore tag.
 void** NiPSysEmitterInitialRadiusCtlr::CreateClone(NiCloningProcess* cloning /* src: FO4_PDB */ /* src: GUESS (low) */) {
     SKD_FN(140fae3e0);
-    AutoMemContext g(MC_GB_PARTICLES);  // restores the TLS alloc tag when the scope exits
-    void** block = (void**)MemoryManager::Instance().Allocate(0x60ULL, 0, false);  // src: GUESS (medium) raw 0x60-byte allocation
-    void** clone;  // src: GUESS (medium) constructed object returned to caller
-    if (block) {
-        ::NiPSysModifierFloatCtlr_ctor(block);
-        *block = NiPSysEmitterInitialRadiusCtlr_vftable;
-        clone = block;
-    } else {
-        clone = nullptr;
-    }
+    AutoMemContext context(MC_GB_PARTICLES);
+    void** clone = (void**)new made::NiPSysEmitterInitialRadiusCtlr;
     ((void (*)(char*, void*, void*))NiPSysModifierFloatCtlr_CopyMembers)((char*)this, clone, cloning);  // helper called through a cast; signature not declared in the header
-    return clone;  // src: GUESS (low)
+    return clone;
 }
 
 // sub_140fae5c0  name: NiPSysEmitterInitialRadiusCtlr::NiPSysEmitterInitialRadiusCtlr  // src: FO4_PDB (order: between 140fae3e0 and 140fae620; same size, bytes alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 33, here 33)
@@ -129,33 +104,9 @@ NiPSysEmitterInitialRadiusCtlr* NiPSysEmitterInitialRadiusCtlr::Construct_140fae
 }
 
 // sub_140fae620  name: NiPSysEmitterInitialRadiusCtlr::InterpTargetIsCorrectType  // src: FNV_XBOX_PDB (vtable slot 0x3c of NiPSysEmitterInitialRadiusCtlr, by order between named slots)
-// sub_140fae620: list lookup on a2->0x168 keyed by a1->0x50, then vtable+0x10 call and sentinel chain walk; returns bool.
 bool NiPSysEmitterInitialRadiusCtlr::InterpTargetIsCorrectType(NiObjectNET* ctx /* src: FO4_PDB */ /* src: GUESS (low) */) {
     SKD_FN(140fae620);
-    Struct_140fae620_node* node;  // src: GUESS (low) list cursor
-    Struct_140fae620_entry* entry;  // src: GUESS (low) list entry whose key matches this->unk50
-    Struct_140fae620_chain* chain;  // src: GUESS (low) result of entry's getter, walked against sentinel
-    if (!((NiPSysModifierCtlr*)this)->InterpTargetIsCorrectType((char*)ctx)) goto fail;
-    node = ((Struct_140fae620_ctx*)ctx)->modifierList;
-    if (!node) goto fail;
-    for (;;) {
-        entry = node->modifier;
-        node = node->next;
-        if (entry) {
-            if ((char*)entry->name == (char*)(*(void**)&this->modifierName)) break;
-        }
-        if (!node) goto fail;
-    }
-    chain = (Struct_140fae620_chain*)(*(char* (**)(void*))(entry->vtbl)->unk10)(entry);
-    if (chain) {
-        while ((char*)chain != NiPSysEmitter_ms_RTTI) {
-            chain = chain->next;
-            if (!chain) return 0;
-        }
-        return 1;
-    }
-fail:
-    return 0;
+    return modifier_ctlr::TargetHasModifier(this, ctx, NiPSysEmitter_ms_RTTI);
 }
 
 // sub_140fae790  name: NiPSysEmitterInitialRadiusCtlr::~NiPSysEmitterInitialRadiusCtlr  // src: FNV_XBOX_PDB (vtable slot 0x0 of NiPSysEmitterInitialRadiusCtlr, by order between named slots)

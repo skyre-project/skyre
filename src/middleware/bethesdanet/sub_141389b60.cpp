@@ -8,25 +8,21 @@ typedef void* (*sub_141389b60_fn)(void*);
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
-extern "C" void* sub_141389b60(void** ownedSlot /* src: GUESS (medium) */) {
-    try {
-        void* p = ownedSlot[0];
-        if (p != ownedSlot[1])
-            ownedSlot[1] = p;
-        ownedSlot[3] = 0;
-        void* r = p;
-        if (p) {
-            if (g_bnet_ModDetails_dtor_pItem) {
-                r = g_bnet_ModDetails_dtor_ptr;
-                if (g_bnet_ModDetails_dtor_ptr)
-                    r = ((sub_141389b60_fn)g_bnet_ModDetails_dtor_ptr)(p);
-            }
-            ownedSlot[0] = 0;
-            ownedSlot[1] = 0;
-            ownedSlot[2] = 0;
+extern "C" void* sub_141389b60(void** ownedSlot /* src: GUESS (medium) */) throw(...) {
+    void* p = ownedSlot[0];
+    if (p != ownedSlot[1])
+        ownedSlot[1] = p;
+    ownedSlot[3] = 0;
+    void* r = p;
+    if (p) {
+        if (g_bnet_ModDetails_dtor_pItem) {
+            r = g_bnet_ModDetails_dtor_ptr;
+            if (g_bnet_ModDetails_dtor_ptr)
+                r = ((sub_141389b60_fn)g_bnet_ModDetails_dtor_ptr)(p);
         }
-        return r;
-    } catch (...) {
-        throw;
+        ownedSlot[0] = 0;
+        ownedSlot[1] = 0;
+        ownedSlot[2] = 0;
     }
+    return r;
 }

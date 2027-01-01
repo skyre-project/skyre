@@ -52,58 +52,39 @@ struct Guard {
 };
 }
 
-extern "C" Struct_140989140* sub_140989140(Struct_140989140* self /* src: GUESS (high) */) {
-    try {
-        UI3DSceneManager_pInstance = self;  // publish the singleton instance before sub-init runs
-        self->unk10 = 0;
-        self->unk18 = 0;
-        self->unk20 = 0;
-        self->unk28 = 0;
-        {
-            Guard g((char*)&self->unk78);  // src: GUESS (low)  sub-object block 1
-            try {
-                BSTArrayHeapAllocator_ctor(g.p);
-            } catch (...) { throw; }
-            try {
-                BSTArrayBase_ctor(g.p + 0x10);
-            } catch (...) { throw; }
-        }
-        {
-            Guard g((char*)&self->unk98[0]);  // src: GUESS (low)  sub-object block 2
-            try {
-                BSTArrayHeapAllocator_ctor(g.p);
-            } catch (...) { throw; }
-            try {
-                BSTArrayBase_ctor(g.p + 0x10);
-            } catch (...) { throw; }
-        }
-        {
-            Guard g((char*)&self->unkB0[0]);  // src: GUESS (low)  sub-object block 3
-            try {
-                BSTArrayHeapAllocator_ctor(g.p);
-            } catch (...) { throw; }
-            try {
-                BSTArrayBase_ctor(g.p + 0x10);
-            } catch (...) { throw; }
-        }
-        self->unkC8 = 0;
-        self->unkD0 = 0;
-        try {
-            NiFrustum_ctor_f89d0(((Struct_140989140_self_2*)self)->frustum, 0);
-        } catch (...) { throw; }
-        self->unk38 = 0;
-        self->unk40 = 0;
-        self->unk48 = 0;
-        self->unk50 = 0;
-        self->unk58 = 0;
-        self->unk60 = 0;
-        self->unk68 = 0;
-        self->unk70 = 0;
-        try {
-            Menu_InitializeLightTable(self /* src: GUESS (low) */);
-        } catch (...) { throw; }  // Menu::InitializeLightTable
-        return self;  // src: GUESS (low)
-    } catch (...) {
-        throw;
+extern "C" Struct_140989140* sub_140989140(Struct_140989140* self /* src: GUESS (high) */) throw(...) {
+    UI3DSceneManager_pInstance = self;  // publish the singleton instance before sub-init runs
+    self->unk10 = 0;
+    self->unk18 = 0;
+    self->unk20 = 0;
+    self->unk28 = 0;
+    {
+        Guard g((char*)&self->unk78);  // src: GUESS (low)  sub-object block 1
+        BSTArrayHeapAllocator_ctor(g.p);
+        BSTArrayBase_ctor(g.p + 0x10);
     }
+    {
+        Guard g((char*)&self->unk98[0]);  // src: GUESS (low)  sub-object block 2
+        BSTArrayHeapAllocator_ctor(g.p);
+        BSTArrayBase_ctor(g.p + 0x10);
+    }
+    {
+        Guard g((char*)&self->unkB0[0]);  // src: GUESS (low)  sub-object block 3
+        BSTArrayHeapAllocator_ctor(g.p);
+        BSTArrayBase_ctor(g.p + 0x10);
+    }
+    self->unkC8 = 0;
+    self->unkD0 = 0;
+    NiFrustum_ctor_f89d0(((Struct_140989140_self_2*)self)->frustum, 0);
+    self->unk38 = 0;
+    self->unk40 = 0;
+    self->unk48 = 0;
+    self->unk50 = 0;
+    self->unk58 = 0;
+    self->unk60 = 0;
+    self->unk68 = 0;
+    self->unk70 = 0;
+    // Menu::InitializeLightTable
+    Menu_InitializeLightTable(self /* src: GUESS (low) */);
+    return self;  // src: GUESS (low)
 }

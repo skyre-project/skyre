@@ -30,7 +30,15 @@ struct BSGeometryConstructor {
     SKD_METHOD unsigned long long AppendRecord(unsigned count /* src: GUESS (medium) */, void* srcPos__p, float* srcVec /* src: GUESS (medium) */); // sub_14158ed40
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    unsigned char _pad_0[0x28];
+    unsigned int vertexCount;                 // 00  src: GUESS (medium)
+    unsigned int indexCount;                  // 04  src: GUESS (medium)
+    char* positions;                          // 08  src: GUESS (low)
+    char* vtxBuffer;                          // 10  src: GUESS (low)
+    char* idxBuffer;                          // 18  src: GUESS (low)
+    void* parentNode;                         // 20  src: GUESS (medium)
     uint32_t linesConstructor;               // 28  // src: FO4_PDB (confidence: high) BSGeometryConstructor::LinesConstructor (lines builder that AddWireQuad and AddAxisArrows add lines to)
+    unsigned char _pad_2C[0x1C];
+    void* currentNode;                        // 48  src: GUESS (low)
 };
+static_assert(offsetof(BSGeometryConstructor, currentNode) == 0x48, "BSGeometryConstructor layout");
 static_assert(offsetof(BSGeometryConstructor, linesConstructor) == 0x28, "BSGeometryConstructor layout");

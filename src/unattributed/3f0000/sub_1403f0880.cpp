@@ -33,23 +33,19 @@ static_assert(sizeof(Struct_1403f0880_self) == 0x10, "Struct_1403f0880_self layo
 }
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
-extern "C" char* sub_1403f0880(Struct_1403f0880_self* self /* src: GUESS (high) */, char freeAfter /* src: GUESS (medium) */) {
-    try {
-        Struct_1403f0880_node* node = (Struct_1403f0880_node*)self->head;  // src: GUESS (medium)
-        while (node) {
-            char** nextSlot = (char**)&node->next;  // src: GUESS (medium)
-            node = (Struct_1403f0880_node*)*nextSlot;
-            *nextSlot = 0;
-            Struct_1403f0880_head* head = (Struct_1403f0880_head*)self->head;  // src: GUESS (medium)
-            if (head)
-                sub_1403f0880((Struct_1403f0880_self*)head, 1);
-            self->head = node;
-        }
-        self->unk00 = 0;
-        if (freeAfter & 1)
-            operator_delete_sized(self, 0x10);
-    } catch (...) {
-        throw;
+extern "C" char* sub_1403f0880(Struct_1403f0880_self* self /* src: GUESS (high) */, char freeAfter /* src: GUESS (medium) */) throw(...) {
+    Struct_1403f0880_node* node = (Struct_1403f0880_node*)self->head;  // src: GUESS (medium)
+    while (node) {
+        char** nextSlot = (char**)&node->next;  // src: GUESS (medium)
+        node = (Struct_1403f0880_node*)*nextSlot;
+        *nextSlot = 0;
+        Struct_1403f0880_head* head = (Struct_1403f0880_head*)self->head;  // src: GUESS (medium)
+        if (head)
+            sub_1403f0880((Struct_1403f0880_self*)head, 1);
+        self->head = node;
     }
+    self->unk00 = 0;
+    if (freeAfter & 1)
+        operator_delete_sized(self, 0x10);
     return (char*)self;  // src: GUESS (low)
 }

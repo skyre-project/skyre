@@ -7,7 +7,7 @@
 #include "skd.h"
 
 struct OverrideData {
-    SKD_METHOD char* Construct_14029c6e0();             // sub_14029c6e0
+    __declspec(noinline) char* Construct_14029c6e0();             // sub_14029c6e0
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0x10];

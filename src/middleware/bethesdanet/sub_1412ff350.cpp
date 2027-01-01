@@ -15,13 +15,9 @@ struct Struct_1412ff350_r {
 static_assert(sizeof(Struct_1412ff350_r) == 0x20, "Struct_1412ff350_r layout");
 }
 extern "C" void* (*DAT_143356368)(unsigned long long);
-extern "C" void* sub_1412ff350() {
+extern "C" void* sub_1412ff350() throw(...) {
     Struct_1412ff350_r* r;
-    try {
-        r = (Struct_1412ff350_r*)g_bnet_ModDetails_dtor_pItem(0x38);
-    } catch (...) {
-        throw;
-    }
+    r = (Struct_1412ff350_r*)g_bnet_ModDetails_dtor_pItem(0x38);
     r->left = r;
     r->parent = r;
     r->right = r;

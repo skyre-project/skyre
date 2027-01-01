@@ -5,13 +5,9 @@
 #include "global_names.h"  // global names
 
 extern "C" char DAT_1420b6528[];
-extern "C" void EmptyFunction_6cc40();   // a code address (was DAT_14066cc40, a zero data stub)
-extern "C" long long ClearRefCountedArray_6c880(void*, void*, bool);  // 14066c880
+extern "C" void EmptyFunction_6cc40() throw(...);   // a code address (was DAT_14066cc40, a zero data stub)
+extern "C" long long ClearRefCountedArray_6c880(void*, void*, bool) throw(...);  // 14066c880
 
-extern "C" long long sub_141797c90() {
-    try {
-        return ClearRefCountedArray_6c880((void*)g_TaskQueueInterface_data, (void*)((char*)&EmptyFunction_6cc40), true);
-    } catch (...) {
-        throw;
-    }
+extern "C" long long sub_141797c90() noexcept {
+    return ClearRefCountedArray_6c880((void*)g_TaskQueueInterface_data, (void*)((char*)&EmptyFunction_6cc40), true);
 }

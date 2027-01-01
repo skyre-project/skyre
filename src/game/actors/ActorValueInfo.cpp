@@ -614,15 +614,11 @@ ActorValueInfo* ActorValueInfo::DeletingDtor(unsigned int flags /* src: GUESS (m
 // sub_1404463e0  name: ActorValueInfo::GetOrCreateSkillPerkTreeNode  // src: GUESS (confidence: medium) (lazily allocates 0x68-byte node at self+0x118, then calls BGSSkillPerkTreeNode constructor)
 void ActorValueInfo::GetOrCreateSkillPerkTreeNode() {
     SKD_FN(1404463e0);
-    try {
-        if (this->perkTree == nullptr) {
-            BGSSkillPerkTreeNode* node = (BGSSkillPerkTreeNode*)MemoryManager::Instance().Allocate(0x68, 0, false);  // src: GUESS (medium)
-            if (node)
-                node = node->Construct(0, this);
-            this->perkTree = node;
-        }
-    } catch (...) {
-        throw;
+    if (this->perkTree == nullptr) {
+        BGSSkillPerkTreeNode* node = (BGSSkillPerkTreeNode*)MemoryManager::Instance().Allocate(0x68, 0, false);  // src: GUESS (medium)
+        if (node)
+            node = node->Construct(0, this);
+        this->perkTree = node;
     }
 }
 

@@ -5,7 +5,7 @@
 #include <intrin.h>
 #include <stddef.h>
 #include <stdint.h>
-#include "types/GVClass_141a3dc40.h"
+#include "types/GMutex.h"
 #include "global_names.h"  // global names
 
 extern "C" void GRefCountImplCore_dtor_f3100(void** a);  // 140cf3100
@@ -14,7 +14,7 @@ extern "C" char GWaitable_AddWaitHandler(char* waitable, unsigned long long hand
 extern "C" __int64 GWaitable_SingleWaitHandler(void** pulseOwner);  // 140d75f20
 extern "C" char Scaleform_Waitable_RemoveWaitHandler(char* self, unsigned long long function, unsigned long long userData);  // 140d76530
 extern "C" unsigned long long GTimer_GetTicks(void);  // 140df0f70
-extern "C" GVClass_141a3dc40* GMutex_ctor(long long* self, unsigned char a, unsigned char b);  // 140e13690
+extern "C" GMutex* GMutex_ctor(long long* self, unsigned char a, unsigned char b);  // 140e13690
 extern "C" long long* GWaitCondition_ctor(long long* out);  // 140e13960
 extern "C" void GMutex_dtor(void** self);  // 140e13a00
 extern "C" long long GWaitConditionImpl_dtor(char** self);  // 140e13af0

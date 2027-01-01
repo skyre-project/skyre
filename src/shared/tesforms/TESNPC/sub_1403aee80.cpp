@@ -2,10 +2,6 @@
 // sub_1403aee80: forwards its single argument to sub_1403af1c0 and returns the result (EH-frame wrapper).
 extern "C" long long sub_1403af1c0(long long buckets);
 
-extern "C" long long sub_1403aee80(long long buckets /* src: GUESS (medium) */) {
-    try {
-        return sub_1403af1c0(buckets);
-    } catch (...) {
-        throw;
-    }
+extern "C" long long sub_1403aee80(long long buckets /* src: GUESS (medium) */) throw(...) {
+    return sub_1403af1c0(buckets);
 }

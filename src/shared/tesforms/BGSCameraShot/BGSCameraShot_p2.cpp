@@ -6,7 +6,7 @@
 #include "types/NiCamera.h"
 #include "types/NiObject.h"
 #include "types/Struct_1401aadc0.h"
-#include "types/Struct_140152b50.h"
+#include "types/BSResourceEntry.h"
 #include "types/BSAudioManager.h"
 #include "types/TESForm.h"
 #include <intrin.h>
@@ -22,7 +22,7 @@
 #include "types/MemoryManager.h"
 #include <stddef.h>
 #include "types/NiAVObject.h"
-#include "types/Struct_1402da3d0.h"
+#include "types/_nested.h"
 #include "types/BGSCameraShotTarget.h"
 #include "types/BSSceneGraph.h"
 #include "types/SceneGraph.h"
@@ -260,7 +260,7 @@ void BGSCameraShot::Destruct() {
     this->isCameraTooClose = false;
     release_zero((char*)&this->cameraNode);
     // cameraHandle holds a pointer that is released once, then cleared before the tail calls
-    Struct_140152b50* cameraHandlePtr = (Struct_140152b50*)*(char**)&this->cameraHandle;  // src: GUESS (low)
+    BSResourceEntry* cameraHandlePtr = (BSResourceEntry*)*(char**)&this->cameraHandle;  // src: GUESS (low)
     if (cameraHandlePtr) {
         *(void**)&this->cameraHandle = 0;
         BSModelDB_ReleaseEntry((char*)cameraHandlePtr);
@@ -606,7 +606,7 @@ __forceinline void TurnWithSubject(const BGSCameraShot* shot, TESObjectREFR* sub
         return;
     const clib::NiPoint3 unturned = place;
     char rotation[40];
-    NiMatrix3_TransformVertices((const float*)from->GetOrientation((Struct_1402da3d0*)rotation), &Origin().x, 1, &unturned.x, &place.x);
+    NiMatrix3_TransformVertices((const float*)from->GetOrientation((clib::NiMatrix3*)rotation), &Origin().x, 1, &unturned.x, &place.x);
 }
 
 __forceinline void PlayCameraSound() {

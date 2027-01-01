@@ -350,27 +350,8 @@ struct Struct_14085aa80_subobj {
 };
 static_assert(sizeof(Struct_14085aa80_subobj) == 0x18, "Struct_14085aa80_subobj layout");
 }
-namespace {
-// Struct_14085aa80_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14085aa80_self {
-    unsigned char _pad_0[0x8];
-    unsigned char sectors[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14085aa80_self) == 0x10, "Struct_14085aa80_self layout");
-}
 extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
 // sub_14085b4b0: linear search of 0x18-byte entries (key at +0x10); calls sub_14085f280(this+8) on hit; returns count==0
-namespace {
-// Struct_14085b4b0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14085b4b0_self {
-    unsigned char _pad_0[0x8];
-    void* entries;  // 08  src: GUESS (low)
-    unsigned char _pad_10[0x8];
-    unsigned int entryCount;  // 18  src: GUESS (low)
-    unsigned char _pad_1C[0x4];
-};
-static_assert(sizeof(Struct_14085b4b0_self) == 0x20, "Struct_14085b4b0_self layout");
-}
 extern "C" void MergeAngularSectors(void* arr, unsigned int index);  // 14085f280
 namespace {
 struct Struct_14085bcc0_entry;
@@ -841,28 +822,24 @@ void CombatTargetReservation::ReserveArc(CombatTargetLocation* entry /* src: GUE
 // sub_14085aa80: store dword at [a1], run two sub-object inits at a1+8 and a1+0x10, return a1.
 int* CombatTargetReservation::Construct_14085aa80(int value /* src: GUESS (low) */) {
     SKD_FN(14085aa80);
-    Struct_14085aa80_self* self /* src: GUESS (medium) */ = (Struct_14085aa80_self*)this;
-    try {
-        *(int*)self = value;
-        Struct_14085aa80_subobj* subobj = (Struct_14085aa80_subobj*)self->sectors;  // src: GUESS (medium) sub-object at +0x8
-        BSTArrayHeapAllocator_ctor(subobj);
-        ((char* (*)(void* a))BSTArrayBase_ctor)(&subobj->sectorCount);  // the array's count at +0x18 (retail: lea rcx,[rbx+0x10])
-        return (int*)self;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    CombatTargetReservation* self /* src: GUESS (medium) */ = (CombatTargetReservation*)this;
+    *(int*)self = value;
+    Struct_14085aa80_subobj* subobj = (Struct_14085aa80_subobj*)self->sectors;  // src: GUESS (medium) sub-object at +0x8
+    BSTArrayHeapAllocator_ctor(subobj);
+    ((char* (*)(void* a))BSTArrayBase_ctor)(&subobj->sectorCount);  // the array's count at +0x18 (retail: lea rcx,[rbx+0x10])
+    return (int*)self;  // src: GUESS (low)
 }
 
 // sub_14085b4b0  name: CombatTargetReservation::UnreserveTarget  // src: FO4_PDB (?UnreserveTarget@CombatTargetReservation@@QEAA_NPEAVCombatTargetLocation@@@Z, best candidate within its source file (tools: small pool), confidence: low: score 7.6, 3.5 above the next one)
 // sub_14085b4b0: linear search of 0x18-byte entries (key at +0x10); calls sub_14085f280(this+8) on hit; returns count==0
 bool CombatTargetReservation::UnreserveTarget(long long key /* src: GUESS (high) */) {
     SKD_FN(14085b4b0);
-    Struct_14085b4b0_self* self = (Struct_14085b4b0_self*)this;
+    CombatTargetReservation* self = (CombatTargetReservation*)this;
     unsigned entryCount = self->entryCount;  // src: GUESS (medium)
     unsigned index = 0;  // src: GUESS (high)
     if (entryCount) {
-        char* entries = (char*)self->entries;  // src: GUESS (medium)
-        char* arrayBase = (char*)&self->entries;  // src: GUESS (medium)
+        char* entries = (char*)(*(void**)&self->sectors);  // src: GUESS (medium)
+        char* arrayBase = (char*)&(*(void**)&self->sectors);  // src: GUESS (medium)
         while (*(long long*)(entries + 0x18 * index + 0x10) != key) {
             index++;
             // not found: fall through to the emptiness check

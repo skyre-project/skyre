@@ -363,15 +363,11 @@ long long bhkConvexTranslateShape::SaveBinary_1410ad790(NiStream* stream /* src:
 // sub_1410ad8f0: bhkConvexTranslateShape dtor thunk (vptr set, base call, global dec, tail call)
 void** bhkConvexTranslateShape::Destruct(__int64 unused /* src: GUESS (low) */) {
     SKD_FN(1410ad8f0);
-    try {
-        // reset vptr to this class before running the base dtor
-        (*(void**)this) = bhkConvexTranslateShape_vftable;
-        this->bhkSerializable::Kill();  // bhkSerializable::Unk_30 (base dtor)
-        --g_bhkConvexTranslateShape_count;
-        return bhkConvexShape_dtor_83bd0(this);
-    } catch (...) {
-        throw;
-    }
+    // reset vptr to this class before running the base dtor
+    (*(void**)this) = bhkConvexTranslateShape_vftable;
+    this->bhkSerializable::Kill();  // bhkSerializable::Unk_30 (base dtor)
+    --g_bhkConvexTranslateShape_count;
+    return bhkConvexShape_dtor_83bd0(this);
 }
 
 // sub_1410ad930  name: bhkConvexTranslateShape::CreateClone  // src: LE_MAP (by vtable slot, confidence: high: slot 0x17 of NiObject; 214 of 214 other sourced functions in this slot have the name)

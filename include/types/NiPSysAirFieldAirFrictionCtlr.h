@@ -126,7 +126,7 @@ struct NiPSysAirFieldAirFrictionCtlr : public NiPSysModifierFloatCtlr {
     // flat union member was: const NiPSysAirFieldAirFrictionCtlr_vtbl* vtbl; // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void** CreateClone(NiCloningProcess* kCloning /* src: FO4_PDB */ /* name src: FO4_PDB */ /* src: GUESS (low) */);               // sub_140fa4180
+    __declspec(noinline) void** CreateClone(NiCloningProcess* kCloning /* src: FO4_PDB */ /* name src: FO4_PDB */ /* src: GUESS (low) */);               // sub_140fa4180
     SKD_METHOD NiPSysAirFieldAirFrictionCtlr* Construct_140fa4360(const char* name /* src: GUESS (low) */); // sub_140fa4360
     SKD_METHOD NiPSysAirFieldAirFrictionCtlr* Construct_140fa4390(); // sub_140fa4390
     SKD_METHOD bool InterpTargetIsCorrectType(NiObjectNET* owner__p /* src: FO4_PDB */ /* src: GUESS (low) */);           // sub_140fa43c0

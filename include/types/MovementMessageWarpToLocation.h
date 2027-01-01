@@ -41,7 +41,7 @@ struct MovementMessageWarpToLocation : public MovementMessage {
     unsigned char _pad_4C[0x4];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD MovementMessageWarpToLocation* Construct_141217b90(); // sub_141217b90
+    __declspec(noinline) MovementMessageWarpToLocation* Construct_141217b90(); // sub_141217b90
     SKD_METHOD void* Construct_141217c00(void* src /* src: GUESS (medium) */, int* v /* src: GUESS (medium) */); // sub_141217c00
     SKD_METHOD void Destruct();                         // sub_141217c60
     SKD_METHOD unsigned GetTypeId();                    // sub_141217c90

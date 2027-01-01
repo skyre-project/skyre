@@ -39,7 +39,7 @@ struct SneakHandler : public PlayerInputHandler {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD SneakHandler* DeletingDtor(unsigned int freeMemory /* src: GUESS (high) */);       // sub_1407b1d80
-    SKD_METHOD long long ProcessButton(ButtonEvent* event /* src: GUESS (medium) */);          // sub_1407b3a80
+    __declspec(noinline) long long ProcessButton(ButtonEvent* event /* src: GUESS (medium) */);          // sub_1407b3a80
 };
 
 static_assert(sizeof(SneakHandler) == 0x10, "SneakHandler layout");

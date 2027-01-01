@@ -8,9 +8,5 @@ extern "C" void FreeScrapHeapBlock(void*);
 void ScrapHeapBlock::Destruct_1402635a0() {
     SKD_FN(1402635a0);
     void** arg /* src: GUESS (low) */ = (void**)this;
-    try {
-        FreeScrapHeapBlock(arg);
-    } catch (...) {
-        throw;
-    }
+    FreeScrapHeapBlock(arg);
 }

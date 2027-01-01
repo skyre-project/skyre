@@ -122,36 +122,32 @@ RaceSexMenu* RaceSexMenu::Construct() {
 // RaceSexMenu ctor: sets vtables, initializes subobjects, registers handlers, tail-calls base init.
 void RaceSexMenu::Construct_140967b40() {
     SKD_FN(140967b40);
-    try {
-        // first vtable at offset 0, second at 0x30 (the NiObjectNET-sized base subobject)
-        *(void**)this = RaceSexMenu_vftable;
-        *(void**)&static_cast<MenuEventHandler&>(*this) = RaceSexMenu_vftable_MenuEventHandler;
-        ((void (*)(char* self))AppResourceCaching_Resume)((char*)this);
-        // singleton lookup; the code uses it only as a raw byte base
-        FixedStrings* singleton = FixedStrings_GetSingleton();  // src: GUESS (medium)
-        IAnimationGraphManagerHolder_SetGraphVariableBool((char*)(*(PlayerCharacter**)&g_pPlayer) + 0x38, &singleton->isnpc, 0);
-        IAnimationGraphManagerHolder_SetGraphVariable((char*)(*(PlayerCharacter**)&g_pPlayer) + 0x38, strLookAtOnGainC, this->lookAtOnGain);
-        ((PlayerCharacter*)g_pPlayer)->actorState2.weaponState &= ~8u;
-        g_pMenuControls->UnregisterHandler(&static_cast<MenuEventHandler&>(*this));
-        (*(void (**)(void*, int))((char*)this->camera.__vftable + 8))(&this->camera, 0);
-        RaceSexMenu_ReleasePreloadedAssets();
-        g_pUIMessageQueue->AddMessage(&g_pInterfaceStrings->faderMenu, 3, 0);
-        MemoryManager_CompactCompactingStore((char*)&MemoryManager::Instance());
-        MemoryManager_CleanPools((char*)&MemoryManager::Instance());
-        g_RaceSexMenu_flag_2 = 0;
-        if (this->unk170.data) {
-            BSTArrayHeapAllocator_Deallocate((void**)&this->unk170);
-            this->unk170.size = 0;
-        }
-        BSTArrayBase_dtor_e0ca0(&this->unk170.size);
-        BSTArrayHeapAllocator_dtor(&this->unk170);
-        CRT_EHVectorDestructorIterator(this->racesBySex, 0x18, 2, BSTArray_dtor_72740);
-        this->camera.__vftable = RaceSexCamera_vftable;
-        TESCamera_dtor_58cf0(&this->camera);
-        CRT_EHVectorDestructorIterator(this->headPartsByType, 0x18, 7, (void (*)(void*))BSTArray_BGSHeadPart_BSTArrayHeapAllocator_dtor);
-        *(void**)&static_cast<MenuEventHandler&>(*this) = MenuEventHandler_vftable;
-    } catch (...) {
-        throw;
+    // first vtable at offset 0, second at 0x30 (the NiObjectNET-sized base subobject)
+    *(void**)this = RaceSexMenu_vftable;
+    *(void**)&static_cast<MenuEventHandler&>(*this) = RaceSexMenu_vftable_MenuEventHandler;
+    ((void (*)(char* self))AppResourceCaching_Resume)((char*)this);
+    // singleton lookup; the code uses it only as a raw byte base
+    FixedStrings* singleton = FixedStrings_GetSingleton();  // src: GUESS (medium)
+    IAnimationGraphManagerHolder_SetGraphVariableBool((char*)(*(PlayerCharacter**)&g_pPlayer) + 0x38, &singleton->isnpc, 0);
+    IAnimationGraphManagerHolder_SetGraphVariable((char*)(*(PlayerCharacter**)&g_pPlayer) + 0x38, strLookAtOnGainC, this->lookAtOnGain);
+    ((PlayerCharacter*)g_pPlayer)->actorState2.weaponState &= ~8u;
+    g_pMenuControls->UnregisterHandler(&static_cast<MenuEventHandler&>(*this));
+    (*(void (**)(void*, int))((char*)this->camera.__vftable + 8))(&this->camera, 0);
+    RaceSexMenu_ReleasePreloadedAssets();
+    g_pUIMessageQueue->AddMessage(&g_pInterfaceStrings->faderMenu, 3, 0);
+    MemoryManager_CompactCompactingStore((char*)&MemoryManager::Instance());
+    MemoryManager_CleanPools((char*)&MemoryManager::Instance());
+    g_RaceSexMenu_flag_2 = 0;
+    if (this->unk170.data) {
+        BSTArrayHeapAllocator_Deallocate((void**)&this->unk170);
+        this->unk170.size = 0;
     }
+    BSTArrayBase_dtor_e0ca0(&this->unk170.size);
+    BSTArrayHeapAllocator_dtor(&this->unk170);
+    CRT_EHVectorDestructorIterator(this->racesBySex, 0x18, 2, BSTArray_dtor_72740);
+    this->camera.__vftable = RaceSexCamera_vftable;
+    TESCamera_dtor_58cf0(&this->camera);
+    CRT_EHVectorDestructorIterator(this->headPartsByType, 0x18, 7, (void (*)(void*))BSTArray_BGSHeadPart_BSTArrayHeapAllocator_dtor);
+    *(void**)&static_cast<MenuEventHandler&>(*this) = MenuEventHandler_vftable;
     this->IMenu::Destruct();
 }

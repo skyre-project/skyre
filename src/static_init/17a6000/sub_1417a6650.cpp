@@ -11,16 +11,12 @@ extern "C" void BSTArrayHeapAllocator_dtor();  // 140ce0f30
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 extern "C" void dtor_140575960(void* p);
 
-extern "C" void sub_1417a6650() {
-  try {
+extern "C" void sub_1417a6650() throw(...) {
     if (DAT_143257c50 != 0) {
-      BSTArrayHeapAllocator_Deallocate(&DAT_143257c50);
-      DAT_143257c60 = 0;
+  BSTArrayHeapAllocator_Deallocate(&DAT_143257c50);
+  DAT_143257c60 = 0;
     }
     BSTArrayBase_dtor_e0ca0();
     BSTArrayHeapAllocator_dtor();
     CRT_EHVectorDestructorIterator(g_FloatingQuestMarker_Update_pGFxValue, 0x18, 0xC4, dtor_140575960);
-  } catch (...) {
-    throw;
-  }
 }

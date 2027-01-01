@@ -1,7 +1,7 @@
 // name: ItemList_SetStealingFlags  // src: GUESS (confidence: medium) (writes isStealing for each item by its owner)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Iterates a1's object array: resolves each entry, evaluates the isStealing flag, reports it via sub_140cf8350, and releases the ref.
-#include "types/Struct_140228200.h"
+#include "types/_nested.h"
 #include "types/TESObjectREFR.h"
 #include "types/InventoryEntryData.h"
 #include <intrin.h>
@@ -113,11 +113,11 @@ extern "C" long long sub_1409143f0(Struct_1409143f0_a1* itemArray /* src: GUESS 
                                 if (sub_140940f40((char*)(uintptr_t)filterFlag)) {
                                     InventoryEntryData* X = (InventoryEntryData*)*(char**)&((ContainerMenuItemEntry*)(*unk00))->inventoryEntry;
                                     unsigned value = X->GetValue();
-                                    Struct_140228200* extraLists = (Struct_140228200*)X->extraLists;
+                                    clib::BSSimpleList<ExtraDataList*>* extraLists = (clib::BSSimpleList<ExtraDataList*>*)X->extraLists;
                                     void* owner = 0;
                                     bool ok = false;
                                     if (extraLists) {
-                                        char* extraList = (char*)extraLists->extraList;
+                                        char* extraList = (char*)extraLists->item;
                                         if (extraList) {
                                             owner = ExtraDataList_GetOwner(extraList);
                                             if (owner)

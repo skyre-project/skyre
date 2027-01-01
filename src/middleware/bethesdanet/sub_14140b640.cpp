@@ -30,17 +30,13 @@ extern "C" char DAT_141b10480[];
 extern "C" char DAT_141b10618[];
 extern "C" void* bnet_DeleteObject_08c30(void* p);  // 141408c30
 
-extern "C" void** sub_14140b640(Struct_14140b640_self* self, void** out) {
-    try {
-        Struct_14140b640_obj* obj = (Struct_14140b640_obj*)g_bnet_ModDetails_dtor_pItem(0x18);
-        obj->vtbl = bnet_CustomData_Value_vftable;
-        obj->unk08 = self->unk08;
-        obj->vtbl = bnet_CustomData_UInt32Value_vftable;
-        obj->number = self->number;
-        *out = obj;
-        out[1] = (void*)bnet_DeleteObject_08c30;
-        return out;
-    } catch (...) {
-        throw;
-    }
+extern "C" void** sub_14140b640(Struct_14140b640_self* self, void** out) throw(...) {
+    Struct_14140b640_obj* obj = (Struct_14140b640_obj*)g_bnet_ModDetails_dtor_pItem(0x18);
+    obj->vtbl = bnet_CustomData_Value_vftable;
+    obj->unk08 = self->unk08;
+    obj->vtbl = bnet_CustomData_UInt32Value_vftable;
+    obj->number = self->number;
+    *out = obj;
+    out[1] = (void*)bnet_DeleteObject_08c30;
+    return out;
 }

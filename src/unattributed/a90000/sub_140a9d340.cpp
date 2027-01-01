@@ -2,7 +2,7 @@
 // sub_140a9d340 -- scan_tree (deflate): walks the Huffman tree's (Len, Dad) pairs (4-byte stride,
 // Len at +2) up to max_code, tallying bit-length run statistics into the bl_tree freq table at
 // s+0xaa4 (indexed by Len*4) and the repeat-code counters at s+0xae4/0xae8/0xaec.
-#include "types/Struct_140a97980.h"
+#include "types/deflate_state.h"
 
 namespace {
 // Struct_140a9d340_s: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -12,7 +12,7 @@ struct Struct_140a9d340_s {
 };
 static_assert(sizeof(Struct_140a9d340_s) == 0xAA8, "Struct_140a9d340_s layout");
 }
-extern "C" void sub_140a9d340(Struct_140a97980* s /* src: GUESS (low) */, unsigned short* tree /* src: GUESS (medium) */, int max_code /* src: GUESS (medium) */) {
+extern "C" void sub_140a9d340(deflate_state* s /* src: GUESS (low) */, unsigned short* tree /* src: GUESS (medium) */, int max_code /* src: GUESS (medium) */) {
     unsigned short curlen = tree[1];  // src: GUESS (high) (initial Len of tree[0])
     int run_count = 0;  // src: GUESS (high) (length of current run)
     unsigned int prevlen = 0xFFFFFFFFu;  // src: GUESS (high) (previous distinct Len)

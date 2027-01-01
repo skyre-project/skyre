@@ -21,15 +21,6 @@
 #include <stddef.h>
 #include "slot_call.h"
 #include <stdint.h>
-namespace {
-// Struct_140ee3ed0_self: a record only this function uses, as far as it is known; src: SHAPE (used as NiStream by the code it comes from or goes to, field names from there)
-struct Struct_140ee3ed0_self {
-    unsigned char _pad_0[0x258];
-    unsigned char topObjects[0x14];         // 258  src: SHAPE (embedded object: address only)
-    unsigned int count;                // 26C  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140ee3ed0_self) == 0x270, "Struct_140ee3ed0_self layout");
-}
 // Opaque_140ee3ed0_target: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140ee3ed0_target;
 extern "C" void* sub_140ee9eb0(void* a1, void* outRef, unsigned int index);
@@ -264,14 +255,6 @@ static_assert(sizeof(Struct_140ee70c0_parent) == 0x128, "Struct_140ee70c0_parent
 extern "C" long long NiStream_SetSelectiveUpdateFlagsTTTFRecursive(NiStream* context /* src: GUESS (medium) */, void* node /* src: GUESS (medium) */);
 // sub_140ee7140: two indirect stream-style calls on a1->0x298 accumulating byte counts into obj+8, then NUL-terminates a2 at the returned offset.
 namespace {
-// Struct_140ee7140_self: a record only this function uses, as far as it is known; src: SHAPE (used as NiStream by the code it comes from or goes to, field names from there)
-struct Struct_140ee7140_self {
-    unsigned char _pad_0[0x298];
-    void* iStr;  // 298
-};
-static_assert(sizeof(Struct_140ee7140_self) == 0x2A0, "Struct_140ee7140_self layout");
-}
-namespace {
 // Struct_140ee7140_stream: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ee7140_stream {
     unsigned char _pad_0[0x8];
@@ -357,14 +340,6 @@ static_assert(sizeof(Struct_140ee8040_base) == 0x2A8, "Struct_140ee8040_base lay
 // Opaque_140ee8830_arg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140ee8830_arg;
 namespace {
-// Struct_140ee8830_self: a record only this function uses, as far as it is known; src: SHAPE (used as NiStream by the code it comes from or goes to, field names from there)
-struct Struct_140ee8830_self {
-    unsigned char _pad_0[0x2A0];
-    void* oStr;  // 2A0
-};
-static_assert(sizeof(Struct_140ee8830_self) == 0x2A8, "Struct_140ee8830_self layout");
-}
-namespace {
 // Struct_140ee8830_target: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ee8830_target {
     unsigned char _pad_0[0x8];
@@ -379,10 +354,10 @@ static_assert(sizeof(Struct_140ee8830_target) == 0x20, "Struct_140ee8830_target 
 // sub_140ee3ed0: find element in array, remove it via sub_140ee9eb0, and release ref
 void NiStream::RemoveChild(void* target__p) {
     SKD_FN(140ee3ed0);
-    Struct_140ee3ed0_self* self = (Struct_140ee3ed0_self*)this;
+    NiStream* self = (NiStream*)this;
     Opaque_140ee3ed0_target* target /* src: GUESS (medium) */ = (Opaque_140ee3ed0_target*)target__p;
     unsigned int idx = 0;  // src: GUESS (medium)
-    unsigned int count = self->count;  // src: GUESS (medium)
+    unsigned int count = self->topObjects.freeIdx;  // src: GUESS (medium)
     if (count) {
         Struct_140ee9eb0* arr = (Struct_140ee9eb0*)&self->topObjects;  // src: GUESS (medium)
         void** data = (void**)arr->entries;  // src: GUESS (medium)
@@ -1052,7 +1027,7 @@ long long NiStream::SetSelectiveUpdateFlagsTTTFRecursive(void* node /* src: GUES
 // sub_140ee7140: two indirect stream-style calls on a1->0x298 accumulating byte counts into obj+8, then NUL-terminates a2 at the returned offset.
 unsigned long long NiStream::LoadRTTIString(char* buffer /* src: GUESS (medium) */) {
     SKD_FN(140ee7140);
-    Struct_140ee7140_self* self /* src: GUESS (medium) */ = (Struct_140ee7140_self*)this;
+    NiStream* self /* src: GUESS (medium) */ = (NiStream*)this;
     Struct_140ee7140_stream* stream;  // src: GUESS (medium)
     Struct_140ee7140_stream* stream2;  // src: GUESS (low)
     unsigned int count;  // src: GUESS (medium)
@@ -1207,7 +1182,7 @@ int NiStream::SaveObjectGroups() {
 // sub_140ee8830: forwards a2 to obj->fn(+0x18) with flag=1, accumulates result into obj+8, returns it.
 int NiStream::WriteByte(void* arg__p) {
     SKD_FN(140ee8830);
-    Struct_140ee8830_self* self /* src: GUESS (medium) */ = (Struct_140ee8830_self*)this;
+    NiStream* self /* src: GUESS (medium) */ = (NiStream*)this;
     Opaque_140ee8830_arg* arg /* src: GUESS (low) */ = (Opaque_140ee8830_arg*)arg__p;
     Struct_140ee8830_target* target = (Struct_140ee8830_target*)self->oStr;  // src: GUESS (low)
     int flag = 1;  // src: GUESS (medium) passed by pointer to the callee

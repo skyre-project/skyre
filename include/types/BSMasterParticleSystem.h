@@ -148,7 +148,7 @@ struct BSMasterParticleSystem : public NiNode {
     SKD_METHOD long long CopyMembers(BSMasterParticleSystem* apDest /* name src: FO4_PDB */, NiCloningProcess* arCloneData /* name src: FO4_PDB */); // sub_140ffb1b0
     SKD_METHOD void* CreateClone_140ffb0e0(NiCloningProcess* ctx); // sub_140ffb0e0
     static __declspec(noinline) BSMasterParticleSystem* CreateObject(); // sub_140ffb480
-    SKD_METHOD void AddEmitterObj(BSValueNode* obj);    // sub_140ffb870
+    __declspec(noinline) void AddEmitterObj(BSValueNode* obj);    // sub_140ffb870
     SKD_METHOD void ClearAllEmitterObj();               // sub_140ffb920
     SKD_METHOD void ClearAllParticles();                // sub_140ffb9b0
     SKD_METHOD int UpdateParticleSystemList();          // sub_140ffb9f0
@@ -157,7 +157,7 @@ struct BSMasterParticleSystem : public NiNode {
     SKD_METHOD unsigned ClearUnreferencedEmitters();    // sub_140ffbd50
     SKD_METHOD char ChildHasActiveParticles();          // sub_140ffbe80
     static __declspec(noinline) BSMasterParticleSystem* CreateObject_140ffbf00(); // sub_140ffbf00
-    SKD_METHOD unsigned RegisterParticleNodesRecursive(void* ctx__p); // sub_140ffc290
+    __declspec(noinline) unsigned RegisterParticleNodesRecursive(void* ctx__p); // sub_140ffc290
 };
 
 static_assert(sizeof(BSMasterParticleSystem) == 0x168, "BSMasterParticleSystem layout");

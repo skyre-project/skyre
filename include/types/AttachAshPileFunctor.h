@@ -7,5 +7,5 @@
 #include "skd.h"
 
 struct AttachAshPileFunctor {
-    SKD_METHOD void Destruct_140a0c240();               // sub_140a0c240
+    __declspec(noinline) void Destruct_140a0c240() noexcept;               // sub_140a0c240
 };

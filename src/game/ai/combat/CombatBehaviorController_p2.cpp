@@ -3,7 +3,6 @@
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with CombatBehaviorController.cpp.
 #include "types/CombatBehaviorController.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
-#include "types/Struct_14086da20.h"
 #include "types/Struct_140872dd0.h"
 #include "field_vcall_array_lock_bit_helpers.h"
 // Opaque_14086dd40_prevCurrent: an object the code only passes on; src: SHAPE (class not known)
@@ -18,7 +17,7 @@ extern "C" void BSTArrayBase_MoveItems(void*, void*, int, int, int, int);
 // it from the pointer array at self+8 (count @+0x18) via sub_140ce0980; then restore the previous TLS value.
 void CombatBehaviorController::UpdateThread(Struct_140872dd0* obj /* src: GUESS (high) */) {
     SKD_FN(14086dd40);
-    Struct_14086da20* self /* src: GUESS (high) */ = (Struct_14086da20*)this;
+    CombatBehaviorController* self /* src: GUESS (high) */ = (CombatBehaviorController*)this;
     if ((obj->unk150 & 3) != 0) return;
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)(unsigned long)_tls_index * 8);  // src: GUESS (medium)
     void** currentSlot = &tlsBlock->currentThread;  // src: GUESS (medium)
@@ -28,24 +27,24 @@ void CombatBehaviorController::UpdateThread(Struct_140872dd0* obj /* src: GUESS 
     } while (CombatBehaviorTreeNodeObjectBase_UpdateStateMachine(obj) == 0);
     if (obj->currentNode == nullptr) {
         // no owner: drop obj from self's pointer array
-        unsigned count = self->threadCount;  // src: GUESS (medium)
+        unsigned count = self->threadArray.size;  // src: GUESS (medium)
         unsigned match = 0xffffffffu;  // src: GUESS (medium)
         unsigned i = 0;
         if (count != 0) {
             do {
                 if (match != 0xffffffffu) goto remove;
                 unsigned candidate = i;  // src: GUESS (low)
-                if (((void**)self->threads)[i] != obj) candidate = 0xffffffffu;
+                if (((void**)(*(uint64_t*)&self->threadArray.data))[i] != obj) candidate = 0xffffffffu;
                 ++i;
                 match = candidate;
             } while (i < count);
             if (match != 0xffffffffu) {
             remove:
                 if (count == 1) {
-                    if ((void*)self->threads != 0) self->threadCount = 0;
+                    if ((void*)(*(uint64_t*)&self->threadArray.data) != 0) self->threadArray.size = 0;
                 } else {
-                    BSTArrayBase_MoveItems(&self->threadCount, (void*)self->threads, match, match + 1, count - match - 1, 8);
-                    *(int*)&self->threadCount += -1;
+                    BSTArrayBase_MoveItems(&self->threadArray.size, (void*)(*(uint64_t*)&self->threadArray.data), match, match + 1, count - match - 1, 8);
+                    *(int*)&self->threadArray.size += -1;
                 }
             }
         }

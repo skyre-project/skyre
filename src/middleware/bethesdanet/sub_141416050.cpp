@@ -61,11 +61,9 @@ namespace {
     }
 }
 
-extern "C" void* sub_141416050(char* dest /* src: GUESS (high) */, char* source /* src: GUESS (high) */) {
-    try {
-        MOVE_VEC(dest, source, FixedString_39_Append(dest, source + 0x20, ((Struct_141416050_a2*)source)->unk18), 0)
-        MOVE_VEC(dest + 0x48, source + 0x48, FixedString_Append_70a00((long long*)(dest + 0x48), (long long)(source + 0x68), ((Struct_141416050_a2*)source)->unk60), 0)
-    } catch (...) { throw; }
+extern "C" void* sub_141416050(char* dest /* src: GUESS (high) */, char* source /* src: GUESS (high) */) throw(...) {
+    MOVE_VEC(dest, source, FixedString_39_Append(dest, source + 0x20, ((Struct_141416050_a2*)source)->unk18), 0)
+    MOVE_VEC(dest + 0x48, source + 0x48, FixedString_Append_70a00((long long*)(dest + 0x48), (long long)(source + 0x68), ((Struct_141416050_a2*)source)->unk60), 0)
     ((Struct_141416050_a1*)dest)->unkA8 = ((Struct_141416050_a2*)source)->unkA8;
     return dest;
 }

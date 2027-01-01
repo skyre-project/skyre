@@ -40,62 +40,58 @@ __forceinline void rel(void* p) {
     }
 }
 }
-extern "C" void sub_141361130(Struct_141361130_a1* self) {
-    try {
-        void* p = self->entriesBegin;
-        if (p) {
-            rel(p);
-            self->entriesBegin = 0;
-            self->entriesEnd = 0;
-            self->entriesCapacityEnd = 0;
-        }
-        p = self->itemsBegin;
-        if (p) {
-            rel(p);
-            self->itemsBegin = 0;
-            self->itemsEnd = 0;
-            self->itemsCapacityEnd = 0;
-        }
-        char* unk00 = self->begin;
-        if (unk00) {
-            char* unk08 = self->end;
-            if (unk00 != unk08) {
-                char* dstCursor = unk00 + 0xb0;
-                do {
-                    if (unk00) {
-                        p = *(void**)(dstCursor - 0x8);
-                        if (p) {
-                            rel(p);
-                            *(void**)(dstCursor - 0x8) = 0;
-                            *(void**)dstCursor = 0;
-                            ((Struct_141361130_v7*)dstCursor)->capacityEnd = 0;
-                        }
-                        p = *(void**)(dstCursor - 0x50);
-                        if (p) {
-                            rel(p);
-                            *(void**)(dstCursor - 0x50) = 0;
-                            *(void**)(dstCursor - 0x48) = 0;
-                            *(void**)(dstCursor - 0x40) = 0;
-                        }
-                        p = *(void**)unk00;
-                        if (p) {
-                            rel(p);
-                            *(void**)unk00 = 0;
-                            *(void**)(dstCursor - 0xa8) = 0;
-                            *(void**)(dstCursor - 0xa0) = 0;
-                        }
+extern "C" void sub_141361130(Struct_141361130_a1* self) throw(...) {
+    void* p = self->entriesBegin;
+    if (p) {
+        rel(p);
+        self->entriesBegin = 0;
+        self->entriesEnd = 0;
+        self->entriesCapacityEnd = 0;
+    }
+    p = self->itemsBegin;
+    if (p) {
+        rel(p);
+        self->itemsBegin = 0;
+        self->itemsEnd = 0;
+        self->itemsCapacityEnd = 0;
+    }
+    char* unk00 = self->begin;
+    if (unk00) {
+        char* unk08 = self->end;
+        if (unk00 != unk08) {
+            char* dstCursor = unk00 + 0xb0;
+            do {
+                if (unk00) {
+                    p = *(void**)(dstCursor - 0x8);
+                    if (p) {
+                        rel(p);
+                        *(void**)(dstCursor - 0x8) = 0;
+                        *(void**)dstCursor = 0;
+                        ((Struct_141361130_v7*)dstCursor)->capacityEnd = 0;
                     }
-                    unk00 += 0x8d8;
-                    dstCursor += 0x8d8;
-                } while (unk00 != unk08);
-                unk00 = self->begin;
-            }
-            rel(unk00);
-            self->begin = 0;
-            self->end = 0;
-            self->capacityEnd = 0;
+                    p = *(void**)(dstCursor - 0x50);
+                    if (p) {
+                        rel(p);
+                        *(void**)(dstCursor - 0x50) = 0;
+                        *(void**)(dstCursor - 0x48) = 0;
+                        *(void**)(dstCursor - 0x40) = 0;
+                    }
+                    p = *(void**)unk00;
+                    if (p) {
+                        rel(p);
+                        *(void**)unk00 = 0;
+                        *(void**)(dstCursor - 0xa8) = 0;
+                        *(void**)(dstCursor - 0xa0) = 0;
+                    }
+                }
+                unk00 += 0x8d8;
+                dstCursor += 0x8d8;
+            } while (unk00 != unk08);
+            unk00 = self->begin;
         }
-    } catch (...) {
-        throw;
+        rel(unk00);
+        self->begin = 0;
+        self->end = 0;
+        self->capacityEnd = 0;
     }
 }

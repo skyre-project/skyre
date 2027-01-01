@@ -12,7 +12,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "global_names.h"  // global names
-#include "types/Struct_140acbb50.h"
+#include "types/_nested.h"
 
 namespace {
 // Struct_140bcb290_v8: the fields this code uses; src: SHAPE (3 accesses, class not known)
@@ -181,7 +181,7 @@ extern "C" long long sub_140bcb290(BShkbAnimationGraph* self /* src: GUESS (medi
         job.arr0.capAndFlags = 0x8000000Au;
         job.buf0 = scratchBuf;
 
-        int32_t nodeCount = v10->activeNodes->count;
+        int32_t nodeCount = v10->activeNodes->size;
         job.arr1.data = nullptr;
         job.arr1.size = 0;
         job.arr1.capAndFlags = 0x80000000u;
@@ -226,7 +226,7 @@ extern "C" long long sub_140bcb290(BShkbAnimationGraph* self /* src: GUESS (medi
             nodeBuf = job.buf1;
         }
         job.arr1.size = jobSize;
-        hkString_memSet(nodeBuf, nullptr, (char*)(uintptr_t)(uint32_t)(8 * v10->activeNodes->count));
+        hkString_memSet(nodeBuf, nullptr, (char*)(uintptr_t)(uint32_t)(8 * v10->activeNodes->size));
         job.f7A = 0;
 
         JobDesc desc;

@@ -1,11 +1,9 @@
 // name: FixedString_Frame_Duration_Init  // src: EXE (constructs the BSFixedString at 1431e0dc0 from "Frame Duration")
-// sub_1400253e0 -- static-initializer thunk (string-literal descriptor): run the global's init helper, then
-// register the global's atexit destructor. Template family (see tricks.md).
-extern "C" void BSFixedString_ctor_b0f90(void* obj, const void* desc);  // 140eb0f90
-extern "C" void dtor_14174ecf0(void);
-extern "C" char DAT_1431e0dc0[];
+#include "static_object.h"
 
-extern "C" void sub_1400253e0(void) {
-  BSFixedString_ctor_b0f90(DAT_1431e0dc0, "Frame Duration");
-  atexit(dtor_14174ecf0);
+extern "C" char DAT_1431e0dc0[];
+extern "C" void sub_14174ecf0();
+
+extern "C" void sub_1400253e0() {
+    static_object::String(DAT_1431e0dc0, "Frame Duration", sub_14174ecf0);
 }

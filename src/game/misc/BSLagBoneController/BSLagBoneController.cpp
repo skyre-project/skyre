@@ -209,7 +209,7 @@ BSLagBoneController* BSLagBoneController::Construct_1410042e0() {
     // install this class's vtable after the NiTimeController base ctor has run
     (*(void**)this) = BSLagBoneController_vftable;
     // +0x48 is an unnamed 16-byte tuning block in the header (_pad_48)
-    _mm_storeu_ps((float*)this->_pad_48, _mm_loadu_ps((const float*)NiQuaternion_IDENTITY));
+    _mm_storeu_ps((float*)&this->localRotation, _mm_loadu_ps((const float*)NiQuaternion_IDENTITY));
     this->localPosition.x = NiPoint3_ZERO;
     this->localPosition.y = g_HighProcessData_ctor_float;
     this->localPosition.z = g_HighProcessData_ctor_float_2;

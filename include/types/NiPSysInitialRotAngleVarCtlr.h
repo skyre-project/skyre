@@ -112,7 +112,7 @@ struct NiPSysInitialRotAngleVarCtlr : public NiPSysModifierFloatCtlr {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~NiPSysInitialRotAngleVarCtlr();     // slot 000
     virtual void* GetRTTI() override;                   // slot 002  retail: sub_140fb23d0
-    virtual SKD_METHOD NiObject* CreateClone(void* cloning /* src: GUESS (low) */) override; // slot 017  sub_140fb1fe0
+    virtual __declspec(noinline) NiObject* CreateClone(void* cloning /* src: GUESS (low) */) override; // slot 017  sub_140fb1fe0
     virtual void LoadBinary(NiStream* stream /* src: GUESS (medium) */) override; // slot 018  retail: sub_140fb20c0
     virtual void LinkObject(NiStream* kStream /* name src: FO4_PDB */) override; // slot 019  retail: sub_140fb20d0
     virtual bool RegisterStreamables(NiStream* stream) override; // slot 01A  retail: sub_140fb20e0

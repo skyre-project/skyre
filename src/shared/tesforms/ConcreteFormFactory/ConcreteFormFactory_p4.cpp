@@ -16,6 +16,7 @@
 #include <new>
 #include "types/TESForm.h"
 #include "global_names.h"  // global names
+#include "new_object.h"
 
 namespace {
 // Struct_Base70_a0: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -271,23 +272,7 @@ struct Movt : FormBase0 {
     }
 };
 }
-extern "C" char vtbl_141858958[];
 // BGSRelationship::vftable
-namespace {
-struct Rela : FormBase0 {
-    long long f20, f28, f30;
-    unsigned f38;
-    unsigned f3c;
-    Rela() {
-        *(void**)this = vtbl_141858958;
-        ((BGSRelationship*)this)->formType = 0x79;
-        f38 = 3;
-        f20 = 0;
-        f28 = 0;
-        f30 = 0;
-    }
-};
-}
 
 // sub_140261b00  name: ConcreteFormFactory<BGSHazard,51>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IFormFactory; the name our header has for it from CommonLib; LE: Create)
 // sub_140261b00: BGSHazard factory constructor
@@ -346,10 +331,30 @@ TESForm* ConcreteFormFactory::Create_BGSMovementType() {
     return (TESForm*)(new Movt);
 }
 
+extern "C" char DAT_141858958[];
+MADE_BY(TESForm_Base, 0x20, 1401e3020);
+namespace made {
+namespace {
+struct BGSRelationship : TESForm_Base {
+    char more[0x20];
+
+    __forceinline BGSRelationship() {
+        ::BGSRelationship* obj = (::BGSRelationship*)this;
+        *(void**)obj = BGSRelationship_vftable;
+        obj->formType = 0x79;
+        *(int*)&obj->level = 3;  // level and flags
+        obj->npc1 = 0;
+        obj->npc2 = 0;
+        obj->assocType = 0;
+    }
+};
+}
+}  // namespace made
+
 // sub_1403a43e0  name: ConcreteFormFactory<BGSRelationship,121>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IFormFactory; the name our header has for it from CommonLib; LE: Create)
 // sub_1403a43e0 -- RELA ConcreteFormFactory::CreateImpl_ScrollItem: allocate a 0x40-byte BGSRelationship, form
 // type 0x79, rank (+0x38) defaults to 3, the three form refs (+0x20..+0x2f) cleared.
 TESForm* ConcreteFormFactory::CreateBGSRelationship() {
     SKD_FN(1403a43e0);
-    return (TESForm*)(new Rela);
+    return (TESForm*)new made::BGSRelationship;
 }

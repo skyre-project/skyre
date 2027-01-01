@@ -29,23 +29,19 @@ extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 
-extern "C" void sub_1408ef750(Struct_1408ef750_base* self /* src: GUESS (high) */) {
+extern "C" void sub_1408ef750(Struct_1408ef750_base* self /* src: GUESS (high) */) throw(...) {
     Struct_1408ef750_base* base = self;  // src: GUESS (high) byte view of the object for field offsets
-    try {
-        if (base->entries) {
-            BSTArrayHeapAllocator_Deallocate(&base->entries);
-            base->count = 0;
-        }
-        BSTArrayBase_dtor_e0ca0(&base->count);
-        BSTArrayHeapAllocator_dtor(&base->entries);
-        Struct_1408ef750_refObj* refObj = (Struct_1408ef750_refObj*)base->sharedRef;  // src: GUESS (medium) refcounted object held at offset 0
-        if (refObj) {
-            // Drop one reference; the last release destroys the object.
-            long prevCount = _InterlockedExchangeAdd((long*)&refObj->refCount, -1);  // src: GUESS (medium)
-            if (prevCount == 1)
-                ((PolymorphicObject*)refObj)->DeletingDtor(1);
-        }
-    } catch (...) {
-        throw;
+    if (base->entries) {
+        BSTArrayHeapAllocator_Deallocate(&base->entries);
+        base->count = 0;
+    }
+    BSTArrayBase_dtor_e0ca0(&base->count);
+    BSTArrayHeapAllocator_dtor(&base->entries);
+    Struct_1408ef750_refObj* refObj = (Struct_1408ef750_refObj*)base->sharedRef;  // src: GUESS (medium) refcounted object held at offset 0
+    if (refObj) {
+        // Drop one reference; the last release destroys the object.
+        long prevCount = _InterlockedExchangeAdd((long*)&refObj->refCount, -1);  // src: GUESS (medium)
+        if (prevCount == 1)
+            ((PolymorphicObject*)refObj)->DeletingDtor(1);
     }
 }

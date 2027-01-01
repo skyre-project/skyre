@@ -7,5 +7,5 @@
 #include "skd.h"
 
 struct BSScript__SimpleValue {
-    SKD_METHOD void Destruct_141497120();               // sub_141497120
+    __declspec(noinline) void Destruct_141497120();               // sub_141497120
 };

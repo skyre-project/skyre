@@ -39,7 +39,7 @@ struct BShkNonTransformController {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD char Init(Struct_140422250* arCInfo /* name src: FO4_PDB */);           // sub_140422250
     __declspec(noinline) BShkNonTransformController* DeletingDtor(unsigned int freeSelf /* src: GUESS (medium) */);       // sub_140422720
-    SKD_METHOD void Destruct();                         // sub_140422c20
+    __declspec(noinline) void Destruct() noexcept;                         // sub_140422c20
     SKD_METHOD bool FindTarget(const char* apName /* name src: FO4_PDB */, Opaque_140bdd1a0_table__p* table__p);          // sub_140bdd1a0
     SKD_METHOD float GetFloatAtIndex(void** arrRef /* src: GUESS (low) */); // sub_140bdd230
 };

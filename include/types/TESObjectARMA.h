@@ -139,7 +139,7 @@ struct TESObjectARMA : public TESObject {
     SKD_METHOD long long AddToBiped(TESObjectARMO* dispatchArg /* src: GUESS (low) */, volatile long** ownerRef /* src: GUESS (medium) */, int slot /* src: GUESS (medium) */);         // sub_14027cd90
     SKD_METHOD TESModel* GetBipedTESModel(int index /* src: GUESS (high) */); // sub_14027d040
     SKD_METHOD long long GetBipedModel(int index /* src: GUESS (medium) */);         // sub_14027d090
-    SKD_METHOD long long Destruct_14027d340();          // sub_14027d340
+    __declspec(noinline) long long Destruct_14027d340();          // sub_14027d340
 };
 
 static_assert(sizeof(TESObjectARMA) == 0x178, "TESObjectARMA layout");

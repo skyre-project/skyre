@@ -6,18 +6,14 @@
 
 extern "C" char DAT_1420bce00[];
 
-extern "C" __int64 sub_140be36e0(clib::hkArray* self /* src: GUESS (high) */) {
+extern "C" __int64 sub_140be36e0(clib::hkArray* self /* src: GUESS (high) */) throw(...) {
     clib::hkArray* p = self;
-    try {
-        p->size = 0;
-        unsigned v = p->capacityAndFlags;
-        __int64 result;
-        if ((int)v >= 0)
-            result = ((__int64 (*)(hkMemoryAllocator*, void*, unsigned))(*(const hkMemoryAllocator_vtbl**)hkContainerTempAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerTempAllocator_s_alloc, p->data, v & 0x3fffffffu);
-        p->data = 0;
-        p->capacityAndFlags = 0x80000000u;
-        return result;
-    } catch (...) {
-        throw;
-    }
+    p->size = 0;
+    unsigned v = p->capacityAndFlags;
+    __int64 result;
+    if ((int)v >= 0)
+        result = ((__int64 (*)(hkMemoryAllocator*, void*, unsigned))(*(const hkMemoryAllocator_vtbl**)hkContainerTempAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerTempAllocator_s_alloc, p->data, v & 0x3fffffffu);
+    p->data = 0;
+    p->capacityAndFlags = 0x80000000u;
+    return result;
 }

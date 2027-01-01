@@ -17,16 +17,12 @@ struct AttachLightVisitor {
 }
 
 extern "C" NiNode* sub_1405c9cb0(ActiveEffect* arEffect /* name src: FO4_PDB */,
-                                 long long arg /* src: GUESS (low) */) {
+                                 long long arg /* src: GUESS (low) */) throw(...) {
     AttachLightVisitor visitor;  // src: GUESS (high) (stack visitor passed to dispatcher)
     visitor.vt = AttachLightHitEffectVisitor_vftable;
     visitor.arg = arg;
     visitor.result = 0;
     visitor.active = 1;
-    try {
-        arEffect->ForEachHitEffect(&visitor);
-    } catch (...) {
-        throw;
-    }
+    arEffect->ForEachHitEffect(&visitor);
     return (NiNode*)(visitor.active ? visitor.result : 0);
 }

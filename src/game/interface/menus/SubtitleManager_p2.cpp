@@ -18,15 +18,6 @@ struct Struct_140983e80_records {
 };
 static_assert(sizeof(Struct_140983e80_records) == 0x18, "Struct_140983e80_records layout");
 }
-namespace {
-// Struct_140983e80_self: a record only this function uses, as far as it is known; src: SHAPE (used as SubtitleManager by the code it comes from or goes to, field names from there)
-struct Struct_140983e80_self {
-    unsigned char _pad_0[0x8];
-    unsigned char subtitlePriorityArray[0x18];          // 08  src: SHAPE (embedded object: address only)
-    unsigned char lock[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of SubtitleManager)
-};
-static_assert(sizeof(Struct_140983e80_self) == 0x28, "Struct_140983e80_self layout");
-}
 extern "C" char IsStringBlank(const void*);
 extern "C" unsigned int* CreateRefHandle(void*, TESObjectREFR*);
 extern "C" bool BSString_Set_0d710(void*, const char*, unsigned int);
@@ -85,7 +76,7 @@ struct Functor {
 // copy-constructed into the slot returned by BSTArrayBase::AddUninitialized (sub_140ce0a20).
 void SubtitleManager::ShowSubtitle(Actor* ref /* src: GUESS (medium) referenced actor */, const DialogueSoundQueueNode* name /* src: GUESS (medium) record name */, bool flag /* src: GUESS (medium) record flag */) {
     SKD_FN(140983e80);
-    Struct_140983e80_self* self = (Struct_140983e80_self*)this;
+    SubtitleManager* self = (SubtitleManager*)this;
     AutoMemContext tag(MC_UI_SYSTEM);  // src: GUESS (low) alloc-tag scope
     SpinGuard guard((char*)&self->lock);  // src: GUESS (medium) lock guard for self+0x20
     if (ref && ((char*)ref) != g_pPlayer && (bGeneralSubtitles_Interface || bDialogueSubtitles_Interface) && !IsStringBlank(name)) {

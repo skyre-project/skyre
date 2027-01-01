@@ -32,7 +32,7 @@ struct Bucket {
 };
 }
 
-extern "C" uint64_t sub_1403af650(Bucket** buckets /* src: GUESS (medium) */, uint32_t index /* src: GUESS (medium) */) {
+extern "C" uint64_t sub_1403af650(Bucket** buckets /* src: GUESS (medium) */, uint32_t index /* src: GUESS (medium) */) throw(...) {
     if (index > 7)
         return 0;
     Bucket* bucket = buckets[(int)index];  // src: GUESS (medium)
@@ -48,26 +48,22 @@ extern "C" uint64_t sub_1403af650(Bucket** buckets /* src: GUESS (medium) */, ui
 
     // per-thread epoch; compared against the shared guard below
     int* tlsEpoch = &_Init_thread_epoch;  // src: GUESS (medium)
-    try {
-        do {
-            Struct_1403af650_item* item = (Struct_1403af650_item*)*cur;  // src: GUESS (medium)
-            if (item) {
-                if (ImageSpaceEffectTemporalAA_Render_guard > *tlsEpoch) {
-                    crt_Init_thread_header(&ImageSpaceEffectTemporalAA_Render_guard);
-                    if (ImageSpaceEffectTemporalAA_Render_guard == -1) {
-                        MersenneTwister_ctor(g_MersenneTwister);
-                        crt_atexit(AtExit_SharedRandomGenerator);
-                        crt_Init_thread_footer(&ImageSpaceEffectTemporalAA_Render_guard);
-                    }
+    do {
+        Struct_1403af650_item* item = (Struct_1403af650_item*)*cur;  // src: GUESS (medium)
+        if (item) {
+            if (ImageSpaceEffectTemporalAA_Render_guard > *tlsEpoch) {
+                crt_Init_thread_header(&ImageSpaceEffectTemporalAA_Render_guard);
+                if (ImageSpaceEffectTemporalAA_Render_guard == -1) {
+                    MersenneTwister_ctor(g_MersenneTwister);
+                    crt_atexit(AtExit_SharedRandomGenerator);
+                    crt_Init_thread_footer(&ImageSpaceEffectTemporalAA_Render_guard);
                 }
-                // roll 0..99 (RNG::NextUInt) against the entry weight at item[8]
-                if (BSRandom_UnsignedInt(g_MersenneTwister, 100) < item->chance)
-                    return item->unk00;
             }
-            ++cur;
-        } while (cur != end);
-    } catch (...) {
-        throw;
-    }
+            // roll 0..99 (RNG::NextUInt) against the entry weight at item[8]
+            if (BSRandom_UnsignedInt(g_MersenneTwister, 100) < item->chance)
+                return item->unk00;
+        }
+        ++cur;
+    } while (cur != end);
     return 0;
 }

@@ -17,7 +17,7 @@ struct BSXAudio2GameSound;  // classhdr: method type
 struct NiAVObject;  // classhdr: method type
 struct BSISoundOutputModel;  // classhdr: method type
 struct BSFadeNode;  // classhdr: method type
-struct Struct_140ccdc90;  // classhdr: method type
+struct BSSoundMessage;
 struct BSAudioManager {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
 
@@ -48,7 +48,7 @@ struct BSAudioManager {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void GetSoundHandleByFile(int* out, void* initData /* src: GUESS (low) */, int soundType /* src: GUESS (low) */, int extra /* src: GUESS (low) */); // sub_140ccb170
     SKD_METHOD void GetSoundHandleByName(uint32_t* out /* src: GUESS (medium) */, void* callbackArg /* src: GUESS (medium) */, uint32_t flags /* src: GUESS (low) */); // sub_140ccb290
-    SKD_METHOD unsigned long KillAll(char waitForIdle /* src: GUESS (medium) */, unsigned long timeoutMs /* src: GUESS (high) */); // sub_140ccb540
+    __declspec(noinline) unsigned long KillAll(char waitForIdle /* src: GUESS (medium) */, unsigned long timeoutMs /* src: GUESS (high) */); // sub_140ccb540
     SKD_METHOD unsigned Initialize(char* a2);           // sub_140cca900
     SKD_METHOD __int64 ReleaseAllSounds();              // sub_140cd0230
     SKD_METHOD void AddToCache(BSXAudio2GameSound* sound /* src: GUESS (medium) */); // sub_140cd03e0
@@ -92,18 +92,18 @@ struct BSAudioManager {
     SKD_METHOD BSAudioManager* Construct();             // sub_140ccd660
     SKD_METHOD unsigned int ProcessMessages();          // sub_140ccdab0
     SKD_METHOD __int64 HandleUnRegisterMovingSound(unsigned long long key /* src: GUESS (medium) */); // sub_140ccfb00
-    SKD_METHOD long long StopSoundsForReference(Struct_140ccdc90* ctx /* src: GUESS (low) */); // sub_140ccfbf0
-    SKD_METHOD void FreeMessage(Struct_140ccdc90* record /* src: GUESS (medium) */);        // sub_140ccff00
+    SKD_METHOD long long StopSoundsForReference(BSSoundMessage* ctx /* src: GUESS (low) */); // sub_140ccfbf0
+    SKD_METHOD void FreeMessage(BSSoundMessage* record /* src: GUESS (medium) */);        // sub_140ccff00
     SKD_METHOD int StartAudioThread();                  // sub_140cd00d0
     SKD_METHOD long long SendSyncMessageAndWait();      // sub_140cd0190
     SKD_METHOD void SetStaticAttenuation(int arg /* src: GUESS (low) */, unsigned short count /* src: GUESS (low) */); // sub_140ccc280
     SKD_METHOD void PostMessage_140ccc830(int messageArg /* src: GUESS (low) */); // sub_140ccc830
     SKD_METHOD void ComposeMessage(int kind, int a, int b, void* payload /* src: GUESS (low) */);        // sub_140ccd150
-    SKD_METHOD unsigned ProcessMessage(Struct_140ccdc90* msg); // sub_140ccdc90
+    SKD_METHOD unsigned ProcessMessage(BSSoundMessage* msg); // sub_140ccdc90
     SKD_METHOD unsigned* AllocMessage(unsigned* src /* src: GUESS (medium) */); // sub_140ccfe00
     SKD_METHOD void SetSoundCategory(int id /* src: GUESS (medium) */, void* payload /* src: GUESS (medium) */, unsigned short arg /* src: GUESS (medium) */);      // sub_140ccbcd0
     SKD_METHOD long long Shutdown();                    // sub_140ccae20
-    SKD_METHOD int SuspendAudioThread();                // sub_140ccafe0
+    __declspec(noinline) int SuspendAudioThread();                // sub_140ccafe0
     SKD_METHOD void GetSoundHandleByNumericID(unsigned* out /* src: GUESS (medium) */, unsigned soundId /* src: GUESS (medium) */, unsigned extra /* src: GUESS (low) */); // sub_140ccb0e0
     __declspec(noinline) unsigned char Precache(BSXAudio2GameSound* sound /* src: GUESS (medium) */) throw(...); // sub_140cd0c40
     SKD_METHOD char* GetFromCache(unsigned long long soundKey /* src: GUESS (medium) */, int catA /* src: GUESS (low) */, int catB /* src: GUESS (low) */, int wrapperTag /* src: GUESS (medium) */);      // sub_140cd0640
@@ -113,7 +113,7 @@ struct BSAudioManager {
     SKD_METHOD void SetCompletionCallback(int firstArg /* src: GUESS (low) */, void* payload__p, int secondArg /* src: GUESS (low) */); // sub_140ccc6c0
     SKD_METHOD void Seek(int payloadA /* src: GUESS (low) */, int payloadB /* src: GUESS (low) */); // sub_140ccc900
     SKD_METHOD void SetAtListener(int a /* src: GUESS (low) */, unsigned char b /* src: GUESS (low) */); // sub_140ccca00
-    SKD_METHOD void HandleRegisterMovingSound(Struct_140ccdc90* msg /* src: GUESS (medium) */); // sub_140ccf8c0
+    SKD_METHOD void HandleRegisterMovingSound(BSSoundMessage* msg /* src: GUESS (medium) */); // sub_140ccf8c0
     SKD_METHOD unsigned long ClearCache();              // sub_140cd0ad0
     static SKD_METHOD void* InitSDM();                  // sub_140cca650
     SKD_METHOD void FadeTo(int payload /* src: GUESS (low) */, unsigned short payloadHi /* src: GUESS (low) */, unsigned short payloadLo /* src: GUESS (low) */, unsigned timeValue /* src: GUESS (low) */); // sub_140ccb9a0

@@ -16,16 +16,6 @@ struct Struct_140b07130_a1_2 {
 static_assert(sizeof(Struct_140b07130_a1_2) == 0xA4, "Struct_140b07130_a1_2 layout");
 }
 namespace {
-// Struct_140b07130_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b07130_a1 {
-    unsigned char _pad_0[0x64];
-    unsigned int unk64;  // 64
-    unsigned char _pad_68[0x48];
-    unsigned long long unkB0;  // B0
-};
-static_assert(sizeof(Struct_140b07130_a1) == 0xB8, "Struct_140b07130_a1 layout");
-}
-namespace {
 // Struct_140b07280_a1: a record only this function uses, as far as it is known; src: SHAPE (used as hkbDampingModifier by the code it comes from or goes to, field names from there)
 struct Struct_140b07280_a1 {
     unsigned char _pad_0[0x64];
@@ -85,11 +75,11 @@ static_assert(sizeof(Struct_140b072c0_src) == 0x4C, "Struct_140b072c0_src layout
 // sub_140b07130: clears fields at +0x64 and +0x80..+0xB7, returns 0
 uint64_t hkbDampingModifier::Activate_140b07130() {
     SKD_FN(140b07130);
-    Struct_140b07130_a1* self = (Struct_140b07130_a1*)this;
+    hkbDampingModifier* self = (hkbDampingModifier*)this;
     __m128 zero = _mm_setzero_ps();
-    self->unk64 = 0;
+    (*(unsigned int*)&self->dampedValue) = 0;
     _mm_store_ps(&((Struct_140b07130_a1_2*)self)->unk80, zero);
-    self->unkB0 = 0;
+    (*(unsigned long long*)&self->errorSum) = 0;
     _mm_store_ps(&((Struct_140b07130_a1_2*)self)->unk90, zero);
     _mm_store_ps(&((Struct_140b07130_a1_2*)self)->unkA0, zero);
     return 0;

@@ -435,18 +435,14 @@ void TrainingMenu::UpdateDisplay() {
 // sub_140986290: call sub_1409854a0(obj); if bit0 set, either call vtable+0x60 on the global or call sub_141177a80(obj,0xF0) when bit2 set; returns obj.
 TrainingMenu* TrainingMenu::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140986290);
-    try {
-        this->Destruct_1409854a0();
-        // bit0 gates the teardown; bit2 selects the alternate path
-        if (flags & 1) {
-            if (!(flags & 4)) {
-                GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, this);
-                return this;
-            }
-            ((void (*)(void*, unsigned))crt_global_delete)(this, 0xF0);
+    this->Destruct_1409854a0();
+    // bit0 gates the teardown; bit2 selects the alternate path
+    if (flags & 1) {
+        if (!(flags & 4)) {
+            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, this);
+            return this;
         }
-    } catch (...) {
-        throw;
+        ((void (*)(void*, unsigned))crt_global_delete)(this, 0xF0);
     }
     return this;
 }

@@ -15,17 +15,13 @@ static_assert(sizeof(Struct_141794940_v0) == 0xC, "Struct_141794940_v0 layout");
 extern "C" void* DAT_143230758;
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" long sub_141794940() {
-    try {
-        Struct_141794940_v0* skyRoot = (Struct_141794940_v0*)Main_spSkyRoot;
-        if (skyRoot) {
-            long r = _InterlockedExchangeAdd((volatile long*)&skyRoot->refCount, -1);
-            if (r == 1) {
-                return ((long (*)(void *))(*(const NiRefObject_vtbl**)skyRoot)->DeleteThis)(skyRoot);
-            }
+extern "C" long sub_141794940() throw(...) {
+    Struct_141794940_v0* skyRoot = (Struct_141794940_v0*)Main_spSkyRoot;
+    if (skyRoot) {
+        long r = _InterlockedExchangeAdd((volatile long*)&skyRoot->refCount, -1);
+        if (r == 1) {
+            return ((long (*)(void *))(*(const NiRefObject_vtbl**)skyRoot)->DeleteThis)(skyRoot);
         }
-    } catch (...) {
-        throw;
     }
     return 0;
 }

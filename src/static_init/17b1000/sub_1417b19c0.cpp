@@ -1,21 +1,9 @@
-// name: ReleaseStaticGlobals  // src: GUESS (confidence: low) (conditionally releases DAT_1433018b0 via holder, zeroes its counter, then calls two cleanup callees;)
-// sub_1417b19c0: conditional release of guard global, then two unconditional callees.
+// name: BSTArray::~BSTArray  // src: GUESS (confidence: high) (frees the memory of a global array when the game ends)
 #include "global_names.h"  // global names
-extern "C" void* DAT_1433018b0;
-extern "C" unsigned int DAT_1433018c0;
-extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
-extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
-extern "C" void BSTArrayHeapAllocator_dtor();  // 140ce0f30
+#include "bst_array.h"
 
-extern "C" void sub_1417b19c0() {
-  try {
-    if (g_CreateTaskGroup_data_2) {
-      BSTArrayHeapAllocator_Deallocate(&g_CreateTaskGroup_data_2);
-      g_BSFile_Release_BSTArrayBase = 0;
-    }
-    BSTArrayBase_dtor_e0ca0();
-    BSTArrayHeapAllocator_dtor();
-  } catch (...) {
-    throw;
-  }
+extern "C" bst_array::HeapArray<void*> DAT_1433018b0;
+
+extern "C" void sub_1417b19c0() throw(...) {
+    bst_array::Destroy(&g_CreateTaskGroup_data_2);
 }

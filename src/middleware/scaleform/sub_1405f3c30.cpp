@@ -1,5 +1,5 @@
 // name: BNETRequester::BNETRequester  // src: GUESS (confidence: medium) (stores itself in the global 1432049c0 and sets up its lists and locks; Main::Init calls it)
-#include "types/Struct_1405f3c30.h"
+#include "types/BNETRequester.h"
 #include <windows.h>
 #include "global_names.h"  // global names
 
@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_1405f3c30_a1) == 0x58, "Struct_1405f3c30_a1 layout")
 extern "C" void* DAT_1432049c0;
 extern "C" void BGSChargenUtils_ClearMetadata(void* p);  // 1405f6c50
 
-extern "C" Struct_1405f3c30* sub_1405f3c30(Struct_1405f3c30* requesterSelf /* src: GUESS (medium) */) {
+extern "C" BNETRequester* sub_1405f3c30(BNETRequester* requesterSelf /* src: GUESS (medium) */) {
     try {
         g_pRequester = requesterSelf;
         requesterSelf->pendingRequests = 0;

@@ -40,14 +40,6 @@ struct KeyGuard {
     ~KeyGuard() { BSFixedString_Release(&key); }
 };
 }
-namespace {
-// Struct_14048bff0_record: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14048bff0_record {
-    unsigned char _pad_0[0x8];
-    char* execState;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14048bff0_record) == 0x10, "Struct_14048bff0_record layout");
-}
 // Opaque_14048bff0_ctx: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14048bff0_ctx;
 namespace {
@@ -106,7 +98,7 @@ LABEL_8:
 // Dispatch: copy record into buf via sub_140639f00, emit name from record->+8 (or Default), then tail-dispatch vfunc+0x30.
 void BGSProcedureTreeSimultaneousExecState__ChildInfo::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */, void* ctx__p) {
     SKD_FN(14048bff0);
-    Struct_14048bff0_record* record /* src: GUESS (low) */ = (Struct_14048bff0_record*)this;
+    BGSProcedureTreeSimultaneousExecState__ChildInfo* record /* src: GUESS (low) */ = (BGSProcedureTreeSimultaneousExecState__ChildInfo*)this;
     Opaque_14048bff0_ctx* ctx /* src: GUESS (low) */ = (Opaque_14048bff0_ctx*)ctx__p;
     // Copy the 4-byte header from record into buf.
     buf->SaveDataEndian(record, 4);

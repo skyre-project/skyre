@@ -19,17 +19,13 @@ static_assert(sizeof(Struct_140bc5e20_dataRec) == 0x18, "Struct_140bc5e20_dataRe
 }
 
 
-extern "C" void sub_140bc5e20(Struct_140bc5e20_dataRec* self) {
+extern "C" void sub_140bc5e20(Struct_140bc5e20_dataRec* self) throw(...) {
     Struct_140bc5e20_dataRec* dataRec = self;  // src: GUESS (low)
-    try {
-        // Only blocks whose count at +0x10 exceeds 1 own a heap buffer to release.
-        if (dataRec->count > 1) {
-            Opaque_140bc5e20_block* block = (Opaque_140bc5e20_block*)dataRec->buffer;  // src: GUESS (medium)
-            // Lazily initialise the MemoryManager singleton before first use.
-            MemoryManager::Instance().Deallocate(block, false);
-            dataRec->unk08 = 0;
-        }
-    } catch (...) {
-        throw;
+    // Only blocks whose count at +0x10 exceeds 1 own a heap buffer to release.
+    if (dataRec->count > 1) {
+        Opaque_140bc5e20_block* block = (Opaque_140bc5e20_block*)dataRec->buffer;  // src: GUESS (medium)
+        // Lazily initialise the MemoryManager singleton before first use.
+        MemoryManager::Instance().Deallocate(block, false);
+        dataRec->unk08 = 0;
     }
 }

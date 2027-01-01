@@ -150,7 +150,7 @@ struct NiColorInterpolator : public NiKeyBasedInterpolator {
     SKD_METHOD NiColorInterpolator* DeletingDtor(unsigned int flags);       // sub_140f62d10
     SKD_METHOD unsigned int CopyMembers(NiColorInterpolator* pkDest /* name src: FO4_PDB */, void* kCloning /* name src: FO4_PDB */); // sub_140f62400
     SKD_METHOD __int64 SetPoseValue(void* kPoseValue /* name src: FO4_PDB */);      // sub_140f628d0
-    static SKD_METHOD NiColorInterpolator* CreateObject(); // sub_140f62610
+    static __declspec(noinline) NiColorInterpolator* CreateObject(); // sub_140f62610
     SKD_METHOD uint32_t GetKeyCount_140f62930();        // sub_140f62930
     SKD_METHOD unsigned int GetKeyType_140f62950();     // sub_140f62950
     SKD_METHOD void* GetKeyArray_140f62980();           // sub_140f62980

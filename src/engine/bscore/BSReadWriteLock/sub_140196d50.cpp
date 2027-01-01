@@ -4,7 +4,7 @@
 // the entry's held value; a mid-chain removal shifts the successor into the slot (with the CRT
 // invalid-parameter guard if the chain is malformed). Bumps the removal counter at +0x78.
 #include "polymorphic_object.h"
-#include "types/Struct_140195980.h"
+#include "types/ModelLoader.h"
 #include "mem_tag_ref_assign_new_base.h"
 
 namespace {
@@ -43,7 +43,7 @@ extern "C" void BSCRC32_CRC_4Bytes(void*, int);  // 140ce2570
 extern "C" int* _errno(void);
 extern "C" void _invalid_parameter_noinfo(void);
 
-extern "C" void sub_140196d50(Struct_140195980* self /* src: GUESS (medium) */, int* key /* src: GUESS (medium) */) {
+extern "C" void sub_140196d50(ModelLoader* self /* src: GUESS (medium) */, int* key /* src: GUESS (medium) */) {
     if ((char)tls_removeReferencesFromMap == 0)
         return;
 

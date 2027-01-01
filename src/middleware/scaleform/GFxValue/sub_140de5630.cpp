@@ -1,7 +1,7 @@
 // name: GASColorMatrixFilterObject::GetMember  // src: SCALEFORM_SDK (the callees / constants / strings it shares with a function of a neighbour's object 0.778, 5 matched callees agree; declared bool GASColorMatrixFilterObject::GetMember(GASEnvironment *,GASString const &,GASValue *))
 // sub_140de5630: Scaleform GFx filter ActionScript object GetMember implementation
 #include "types/GASEnvironment.h"
-#include "types/GVClass_141a2c670.h"
+#include "types/GASArrayObject.h"
 #include "types/GVClass_141a3af48.h"
 #include <stdint.h>
 #include <string.h>
@@ -39,7 +39,7 @@ extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
 extern "C" void GASValue_SetAsObject(char* var, char* obj);  // 140d0d6d0
 extern "C" void GASObjectInterface_GetMember(char* a, char* b);  // 140d12890
 extern "C" char GASValue_SetNumber(unsigned char* self, double number);  // 140d2e430
-extern "C" GVClass_141a2c670* GASArrayObject_ctor_6aaf0(char* self, GASEnvironment* environment);  // 140d6aaf0
+extern "C" GASArrayObject* GASArrayObject_ctor_6aaf0(char* self, GASEnvironment* environment);  // 140d6aaf0
 extern "C" void GASArrayObject_Resize(char* self, int newLength);  // 140d6d6a0
 extern "C" void GASArrayObject_SetElement(char* self, int a2, unsigned char* src);  // 140d6d860
 
@@ -84,7 +84,7 @@ extern "C" bool sub_140de5630(GVClass_141a3af48* self, GASEnvironment* env, cons
         Struct_140de5630_sc* sc = (Struct_140de5630_sc*)(*(int64_t*)&env->StringContext_pContext);
         void* heap = sc->heap;
         char* mem = (*(char* (**)(void*, size_t, size_t))(*(char**)heap + 0x50))(heap, 0x98, 0);
-        GVClass_141a2c670* arr = (GVClass_141a2c670*)(mem ? (char*)GASArrayObject_ctor_6aaf0(mem, env) : nullptr);
+        GASArrayObject* arr = (GASArrayObject*)(mem ? (char*)GASArrayObject_ctor_6aaf0(mem, env) : nullptr);
 
         GASArrayObject_Resize((char*)arr, 20);
         for (int i = 0; i < 20; ++i) {

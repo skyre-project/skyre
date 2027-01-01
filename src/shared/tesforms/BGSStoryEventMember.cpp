@@ -32,15 +32,13 @@ unsigned* BGSStoryEventMember::Construct_140533d10(unsigned aeType /* name src: 
     Struct_140533d10_self* self = (Struct_140533d10_self*)this;
     Opaque_140533d10_arg* apName /* name src: FO4_PDB */ = (Opaque_140533d10_arg*)apName__p;
     Struct_140533d10_bytes* apUniqueID /* name src: FO4_PDB */ = (Struct_140533d10_bytes*)apUniqueID__p;
-    try {
-        ((unsigned*)self)[0] = aeType;
-        // zero the 8-byte sub-object at self+2 before it is initialised below
-        self->name = 0;
-        ((unsigned*)self)[4] = 0;
-        // pack two signed bytes into one 16-bit value: bytes[1] is the high byte
-        ((unsigned*)self)[1] = apUniqueID->idHighByte * 0x100 + (int)apUniqueID->idLowByte;
-        BSString_Set_0d710(&self->name, (const char*)apName, 0);
-    } catch (...) { throw; }
+    ((unsigned*)self)[0] = aeType;
+    // zero the 8-byte sub-object at self+2 before it is initialised below
+    self->name = 0;
+    ((unsigned*)self)[4] = 0;
+    // pack two signed bytes into one 16-bit value: bytes[1] is the high byte
+    ((unsigned*)self)[1] = apUniqueID->idHighByte * 0x100 + (int)apUniqueID->idLowByte;
+    BSString_Set_0d710(&self->name, (const char*)apName, 0);
     return (unsigned*)self;
 }
 

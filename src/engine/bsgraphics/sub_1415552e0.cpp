@@ -1,5 +1,5 @@
 // name: ImageSpaceTextureRef::operator=  // src: GUESS (confidence: medium) (copies three numbers and a reference-counted texture pointer; ImageSpaceEffectHDR::Render uses it)
-#include "types/Struct_141554f40.h"
+#include "types/ImageSpaceTexture.h"
 #include "types/NiRefObject.h"
 #include <intrin.h>
 
@@ -26,7 +26,7 @@ struct Struct_1415552e0_s {
 static_assert(sizeof(Struct_1415552e0_s) == 0x20, "Struct_1415552e0_s layout");
 }
 // Copy-assign refcounted pointer at +0 (refcount at +8, dispose vslot 1) plus scalar fields; returns dst.
-extern "C" Struct_141554f40* sub_1415552e0(Struct_141554f40* self /* src: GUESS (medium) */, Struct_1415552e0_s* src /* src: GUESS (medium) */) {
+extern "C" ImageSpaceTexture* sub_1415552e0(ImageSpaceTexture* self /* src: GUESS (medium) */, Struct_1415552e0_s* src /* src: GUESS (medium) */) {
     Struct_1415552e0_s* s = src;  // src: GUESS (medium)
     self->unk18 = s->unk18;
     self->unk08 = s->unk08;

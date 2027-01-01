@@ -7,6 +7,6 @@
 #include "skd.h"
 
 struct BGSStoryEventMember {
-    SKD_METHOD unsigned* Construct_140533d10(unsigned aeType /* name src: FO4_PDB */, void* apName__p, void* apUniqueID__p); // sub_140533d10
+    __declspec(noinline) unsigned* Construct_140533d10(unsigned aeType /* name src: FO4_PDB */, void* apName__p, void* apUniqueID__p); // sub_140533d10
     SKD_METHOD char* QName();                           // sub_140533d70
 };

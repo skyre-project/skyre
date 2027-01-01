@@ -1,6 +1,6 @@
 // name: BSTArray<BSPathingLocation,BSScrapArrayAllocator>::Add  // src: LE_MAP (matched by reading the code, confidence: high: copies a BSPathingLocation into a 0x30-byte scrap-array slot; LE map gives the path builder callers this array type)
 // sub_14120a020: init scrap-array allocator functor, call sub_140ce0a20 for index, then dispatch sub_1411b6600 on hit.
-#include "types/Struct_141207fd0.h"
+#include "types/BSPathingLocation.h"
 #include "types/Struct_1411f6c20.h"
 #include "global_names.h"  // global names
 
@@ -35,7 +35,7 @@ struct AllocFunctor {
 };
 }
 
-extern "C" unsigned sub_14120a020(Struct_1411f6c20* self, Struct_141207fd0* hit_arg /* src: GUESS (low) */) {
+extern "C" unsigned sub_14120a020(Struct_1411f6c20* self, BSPathingLocation* hit_arg /* src: GUESS (low) */) {
     AllocFunctor functor;  // src: GUESS (medium)
     functor.vt = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     functor.self = self;

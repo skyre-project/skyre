@@ -31,22 +31,18 @@ struct Functor {
 extern "C" char DAT_141a20e30[];
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
 
-extern "C" unsigned sub_140cd8620(Struct_140cd8620_table* table /* src: GUESS (low) */, Opaque_140cd8620_value* value /* src: GUESS (medium) */) {
-    try {
-        Functor f;
-        f.vt = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_128_vftable;
-        f.arr = (unsigned*)table;
-        unsigned slot = BSTArrayBase_AddUninitialized((unsigned*)table + 0x22, &f, *(unsigned*)table & 0x7FFFFFFF, 0x10);  // src: GUESS (medium)
-        if (slot != 0xFFFFFFFF) {
-            unsigned* elems;  // src: GUESS (medium) (inline or heap storage chosen by sign bit)
-            if ((int)*(unsigned*)table >= 0)
-                elems = (unsigned int*)table->elems;
-            else
-                elems = (unsigned int*)&table->elems;
-            _mm_storeu_ps((float*)ARRAY_ELEMENT(Struct_140cd8620_elems_el, elems, slot), _mm_loadu_ps((const float*)value));
-        }
-        return slot;  // src: GUESS (low)
-    } catch (...) {
-        throw;
+extern "C" unsigned sub_140cd8620(Struct_140cd8620_table* table /* src: GUESS (low) */, Opaque_140cd8620_value* value /* src: GUESS (medium) */) throw(...) {
+    Functor f;
+    f.vt = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_128_vftable;
+    f.arr = (unsigned*)table;
+    unsigned slot = BSTArrayBase_AddUninitialized((unsigned*)table + 0x22, &f, *(unsigned*)table & 0x7FFFFFFF, 0x10);  // src: GUESS (medium)
+    if (slot != 0xFFFFFFFF) {
+        unsigned* elems;  // src: GUESS (medium) (inline or heap storage chosen by sign bit)
+        if ((int)*(unsigned*)table >= 0)
+            elems = (unsigned int*)table->elems;
+        else
+            elems = (unsigned int*)&table->elems;
+        _mm_storeu_ps((float*)ARRAY_ELEMENT(Struct_140cd8620_elems_el, elems, slot), _mm_loadu_ps((const float*)value));
     }
+    return slot;  // src: GUESS (low)
 }

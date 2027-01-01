@@ -5,7 +5,7 @@
 #include "types/DialogueItem.h"
 #include "mem_tag_field_vcall.h"
 #include "types/Struct_1405ec770.h"
-#include "types/Struct_14068ddc0.h"
+#include "types/DialogueResponse.h"
 #include "global_names.h"  // global names
 // Opaque_1405ec640_buffer: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1405ec640_buffer;
@@ -83,9 +83,9 @@ bool DialogueItem::NextResponse() {
 
 // sub_1405ec790  name: DialogueItem::GetCurrentResponse  // src: LE_MAP (matched by hand, confidence: medium: body, callers; DialogueItem::GetCurrentResponse: gives the response of the node that currentResponse points to, null without one)
 // sub_1405ec790: iterator current: returns cursor ? *cursor : 0 (cursor at +0x18).
-Struct_14068ddc0* DialogueItem::GetCurrentResponse() {
+DialogueResponse* DialogueItem::GetCurrentResponse() {
     SKD_FN(1405ec790);
     Struct_1405ec770* cursor = this->currentResponse;  // src: GUESS (high) (cursor at +0x18 per header comment)
-    if (cursor) return (Struct_14068ddc0*)cursor->unk00;
+    if (cursor) return (DialogueResponse*)cursor->unk00;
     return nullptr;
 }

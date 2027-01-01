@@ -8,31 +8,29 @@ extern "C" void (*DAT_143356370)(void*);
 
 #define RELEASE(p) do { if (g_bnet_ModDetails_dtor_pItem) { if (g_bnet_ModDetails_dtor_ptr) g_bnet_ModDetails_dtor_ptr(p); } } while (0)
 
-extern "C" void sub_141461fe0(void** a) {
-  try {
+extern "C" void sub_141461fe0(void** a) throw(...) {
     void* b = a[0x13];
     if (b != a[0x14])
-      a[0x14] = b;
+  a[0x14] = b;
     a[0x16] = 0;
     if (b) {
-      RELEASE(b);
-      a[0x13] = 0;
-      a[0x14] = 0;
-      a[0x15] = 0;
+  RELEASE(b);
+  a[0x13] = 0;
+  a[0x14] = 0;
+  a[0x15] = 0;
     }
     void* secondBuffer = a[0xA];
     if (secondBuffer) {
-      RELEASE(secondBuffer);
-      a[0xA] = 0;
-      a[0xB] = 0;
-      a[0xC] = 0;
+  RELEASE(secondBuffer);
+  a[0xA] = 0;
+  a[0xB] = 0;
+  a[0xC] = 0;
     }
     void* firstBuffer = a[0];
     if (firstBuffer) {
-      RELEASE(firstBuffer);
-      a[0] = 0;
-      a[1] = 0;
-      a[2] = 0;
+  RELEASE(firstBuffer);
+  a[0] = 0;
+  a[1] = 0;
+  a[2] = 0;
     }
-  } catch (...) { throw; }
 }

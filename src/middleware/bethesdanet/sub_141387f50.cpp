@@ -15,21 +15,17 @@ static_assert(sizeof(Struct_141387f50_self) == 0x10, "Struct_141387f50_self layo
 extern "C" void** bnet_std_Functional_ctor_86340(void* tmp, void* src, void* buffer, unsigned long long room);  // 141386340
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void* sub_141387f50(Struct_141387f50_self* self, unsigned long long* out, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
-    try {
-        struct Tmp {
-            void* obj;
-            void (*fn)(void*);
-        } t;
-        unsigned long long* resultPair = (unsigned long long*)bnet_std_Functional_ctor_86340(&t, &self->capturedState, buffer, room);
-        out[0] = resultPair[0];
-        out[1] = resultPair[1];
-        resultPair[0] = 0;
-        resultPair[1] = 0;
-        if (t.fn)
-            t.fn(t.obj);
-        return out;
-    } catch (...) {
-        throw;
-    }
+extern "C" void* sub_141387f50(Struct_141387f50_self* self, unsigned long long* out, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) throw(...) {
+    struct Tmp {
+        void* obj;
+        void (*fn)(void*);
+    } t;
+    unsigned long long* resultPair = (unsigned long long*)bnet_std_Functional_ctor_86340(&t, &self->capturedState, buffer, room);
+    out[0] = resultPair[0];
+    out[1] = resultPair[1];
+    resultPair[0] = 0;
+    resultPair[1] = 0;
+    if (t.fn)
+        t.fn(t.obj);
+    return out;
 }

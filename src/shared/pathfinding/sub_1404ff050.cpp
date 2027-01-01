@@ -6,7 +6,7 @@
 // 3) <= 1 also builds the intermediate spline points (sub_140500470) into the path's 0x48-byte point array.
 // Returns true when a candidate was accepted.
 #include "types/BSPathingLocation.h"
-#include "types/Struct_140502030.h"
+#include "types/BSPathingSolution.h"
 #include <intrin.h>
 #include <emmintrin.h>
 #include <stddef.h>
@@ -207,7 +207,7 @@ extern "C" float MovementUtils_ComputeHeadingFromVector(float* v);  // 14120e4a0
 extern "C" float BSPathingGoal_GetZAngle(char* a, char* b);  // 1411cb160
 extern "C" __m128 sincosf_a8050(float x);  // 1415a8050: sincosf: {sin, cos}
 extern "C" bool PathBuilderFlight_ValidateVector(char** builder, float* to, float* from, float radius);  // 140501a40
-extern "C" void BSTArray_Add_f9830(Struct_140502030* self, void* a2, float* vec3);  // 1404f9830
+extern "C" void BSTArray_Add_f9830(BSPathingSolution* self, void* a2, float* vec3);  // 1404f9830
 extern "C" void PathBuilderFlight_PadSolution(char** builder, char** path, float radius);  // 140502030
 extern "C" void PathBuilderFlight_CalculateTangents(char** path);  // 140502330
 extern "C" void BSPathingSolution_ClearCurrentDetailedPath(char* path);  // 140502b10
@@ -292,7 +292,7 @@ __forceinline void PushSmallPoint(char* path, void* loc) {
 }  // namespace
 
 // locals: src: GUESS (confidence: low) (named from their use)
-extern "C" bool sub_1404ff050(Struct_1404ff050_self* self, Struct_140502030** path) {
+extern "C" bool sub_1404ff050(Struct_1404ff050_self* self, BSPathingSolution** path) {
     bool result = false;
     Struct_1404ff050_target* target = nullptr;
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00((unsigned*)&self->request->actorHandle, (char**)&target);

@@ -1,6 +1,6 @@
 // name: hkpEntity::calcContentStatistics  // src: HAVOK_SDK (by vtable slot, confidence: high: slot 0x2 of hkReferencedObject; Havok's name for it; CommonLib: CalcContentStatistics)
 // Serializes constraint/collision/listener/saved-motion sub-lists of an object into the archive a2.
-#include "types/Struct_140b4abb0.h"
+#include "types/hkpEntity__ExtendedListeners.h"
 #include "types/hkStatisticsCollector.h"
 #include "types/hkpWorldObject.h"
 #include "types/hkpEntity.h"
@@ -23,11 +23,11 @@ extern "C" __int64 sub_140b4b4d0(hkpEntity* entity /* src: GUESS (medium) */, hk
         collector->addChunk(3, "CollisionListnr", entity->contactListeners.data, 8 * (int)entity->contactListeners.size, 8 * (int)(cx & 0x3fff));
     }
 
-    Struct_140b4abb0* listeners = (Struct_140b4abb0*)entity->extendedListeners;
+    hkpEntity__ExtendedListeners* listeners = (hkpEntity__ExtendedListeners*)entity->extendedListeners;
     if (listeners) {
-        unsigned short c6 = listeners->unk1A;
+        unsigned short c6 = listeners->entityListeners.capacityAndFlags;
         if (!(c6 & 0x8000) || (char)collector->includeUnmanagedArrayMemory) {
-            collector->addChunk(3, "EntityListeners", (void*)listeners->entityListeners, 8 * (int)listeners->entityListenerCount, 8 * (int)(c6 & 0x3fff));
+            collector->addChunk(3, "EntityListeners", (void*)listeners->entityListeners.data, 8 * (int)listeners->entityListeners.size, 8 * (int)(c6 & 0x3fff));
         }
         hkpWorldObject* activatorList = (hkpWorldObject*)(char*)entity->extendedListeners;
         unsigned short c8 = (unsigned short)activatorList->referenceCount;

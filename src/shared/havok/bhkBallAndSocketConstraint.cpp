@@ -13,6 +13,7 @@
 #include <stdint.h>
 #include <windows.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 
 namespace {
 // Struct_1410b5fe0_block: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -70,15 +71,6 @@ struct TagScope_1410b60d0 {
 };
 }
 struct MemoryManager;
-namespace {
-struct TagScope_1410b5e10 {
-    int* slot;
-    int old;
-    // Sets the per-thread tag to 0x32 for the duration of construction, restores on exit.
-    __forceinline TagScope_1410b5e10(int* s) : slot(s), old(*s) { *s = 0x32; }
-    __forceinline ~TagScope_1410b5e10() { *slot = old; }
-};
-}
 // 140cde250: MemoryManager::GetThreadScrapHeap
 extern "C" char vtbl_141864f78[];
 extern "C" char vtbl_141a8a0c0[];
@@ -96,14 +88,10 @@ bhkBallAndSocketConstraint* bhkBallAndSocketConstraint::DeletingDtor_14109e5e0(u
 // sub_1410b5dd0  name: bhkBallAndSocketConstraint::~bhkBallAndSocketConstraint  // src: GUESS (confidence: high) (vtable set, base dtor call, tail-call free)
 void** bhkBallAndSocketConstraint::DeletingDtor_1410b5dd0(long long unusedArg /* src: GUESS (low) */) {
     SKD_FN(1410b5dd0);
-    try {
-        (*(const bhkBallAndSocketConstraint_vtbl**)this) = (const bhkBallAndSocketConstraint_vtbl*)bhkBallAndSocketConstraint_vftable;
-        this->bhkSerializable::Kill();
-        --g_bhkBallAndSocketConstraint_count;
-        return (void**)bhkConstraint_dtor_91830(this);
-    } catch (...) {
-        throw;
-    }
+    (*(const bhkBallAndSocketConstraint_vtbl**)this) = (const bhkBallAndSocketConstraint_vtbl*)bhkBallAndSocketConstraint_vftable;
+    this->bhkSerializable::Kill();
+    --g_bhkBallAndSocketConstraint_count;
+    return (void**)bhkConstraint_dtor_91830(this);
 }
 
 // sub_1410b5ee0  name: bhkBallAndSocketConstraint::CreateClone  // src: LE_MAP (by vtable slot, confidence: high: slot 0x17 of NiObject; 214 of 214 other sourced functions in this slot have the name)
@@ -183,25 +171,29 @@ void bhkBallAndSocketConstraint::KillCinfo(bool doRelease /* src: GUESS (medium)
     }
 }
 
+MADE_BY(bhkRefObject, 0x20, 141082510);
+namespace made {
+namespace {
+struct bhkBallAndSocketConstraint : bhkRefObject {
+    __forceinline bhkBallAndSocketConstraint() {
+        bhkConstraint* constraint = (bhkConstraint*)this;
+        ((void**)constraint)[3] = 0;
+        *(void**)constraint = bhkConstraint_vftable;
+        ++bhkConstraint_iCount;
+        *(void**)constraint = bhkBallAndSocketConstraint_vftable;
+        ++g_bhkBallAndSocketConstraint_count;
+    }
+};
+}
+}  // namespace made
+
 // sub_1410b5e10  name: bhkBallAndSocketConstraint::Create  // src: GUESS (confidence: medium) (allocates 0x20 bytes, constructs, TLS tag scope)
 // Allocates and constructs a bhkBallAndSocketConstraint (0x20 bytes) under a TLS scope tag; returns it or null.
 // static
 bhkBallAndSocketConstraint* bhkBallAndSocketConstraint::Create_1410b5e10() {
     SKD_FN(1410b5e10);
-    TagScope_1410b5e10 tagScope((int*)&tls_memContext);  // src: GUESS (medium)
-    bhkConstraint* constraint = (bhkConstraint*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium)
-    if (constraint) {
-        constraint->Construct();  // src: GUESS (low)
-        ((void**)constraint)[3] = 0;
-        // Slot 0 receives the vtable pointer; the second store is the derived class's vtable.
-        *(void**)constraint = bhkConstraint_vftable;
-        ++bhkConstraint_iCount;
-        *(void**)constraint = bhkBallAndSocketConstraint_vftable;
-        ++g_bhkBallAndSocketConstraint_count;
-    } else {
-        constraint = 0;
-    }
-    return (bhkBallAndSocketConstraint*)constraint;  // src: GUESS (low)
+    AutoMemContext context(MC_HAVOK_CONSTRAINT);
+    return (bhkBallAndSocketConstraint*)new made::bhkBallAndSocketConstraint;
 }
 
 #include "game_heap_new.h"

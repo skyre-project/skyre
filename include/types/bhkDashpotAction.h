@@ -124,7 +124,7 @@ struct bhkDashpotAction : public bhkBinaryAction {
     SKD_METHOD long long ConvertEndianness(NiStream* ctx /* src: GUESS (low) */); // sub_1410bd770
     __declspec(noinline) bhkDashpotAction* DeletingDtor(unsigned int flags /* src: GUESS (medium) */) noexcept;       // sub_1410bda50
     SKD_METHOD void Init_1410bd5b0(void* a2__p);        // sub_1410bd5b0
-    static SKD_METHOD bhkDashpotAction* Create_1410bd1d0(); // sub_1410bd1d0
+    static __declspec(noinline) bhkDashpotAction* Create_1410bd1d0(); // sub_1410bd1d0
     static __declspec(noinline) bhkDashpotAction* Create_1410bd910(); // sub_1410bd910
 };
 

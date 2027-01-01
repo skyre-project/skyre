@@ -2,6 +2,7 @@
 // Layout: types/AIProcess.h
 // Part 6: methods whose helper headers / declarations cannot share a translation unit with AIProcess.cpp.
 #include "types/NiObjectNET.h"
+#include "types/_nested.h"
 #include "types/NiExtraData.h"
 #include "types/Character.h"
 #include "types/PackageProcedureNodeState.h"
@@ -632,7 +633,7 @@ bool AIProcess::ProcessActivate_High(Actor* actor, bool flag /* src: GUESS (low)
             if ((!ta || (F_(unsigned, ta, 0xc8) & 0x3c000) != 0xc000) && (node = (NiObjectNET*)VC<0x380, void*>(t)) &&
                 (n = (Struct_14070dce0_n*)node->GetExtraData((long long*)g_strINT))) {
                 char mtx[0x40];
-                float* m = (float*)t->GetOrientation((Struct_1402da3d0*)mtx);
+                float* m = (float*)t->GetOrientation((clib::NiMatrix3*)mtx);
                 float ox = n->offsetX, oy = n->offsetY, oz = n->offsetZ;
                 unsigned short rr = n->heading;
                 float sc = t->data.angle.z;

@@ -1,6 +1,6 @@
 // name: bnet::Request::OnResponse_14136cec0  // src: GUESS (confidence: medium) (keeps the answer, checks the status and reads the JSON's platform.response, or fails with its error)
 // sub_14136cec0: UpdateCollectionRequest JSON response handler
-#include "types/Struct_14134a900.h"
+#include "bnet_http_response.h"
 #include <stdint.h>
 #include <string.h>
 #include <new>
@@ -111,10 +111,10 @@ struct ErrBuf {
 }  // namespace
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" uint64_t* sub_14136cec0(unsigned long long* self /* src: GUESS (medium) */, uint64_t* out /* src: GUESS (medium) */, Struct_14134a900* httpReply /* src: GUESS (medium) */) {
+extern "C" uint64_t* sub_14136cec0(unsigned long long* self /* src: GUESS (medium) */, uint64_t* out /* src: GUESS (medium) */, HttpResponse* httpReply /* src: GUESS (medium) */) {
     char* jsonNode = (char*)out;
     bnet_Mods_CollectionRequest_StoreErrorMessage(self, (char*)httpReply);
-    long long mappedError = bnet_Mods_MapError(httpReply->status, httpReply->errorCode, httpReply->errorContext);
+    long long mappedError = bnet_Mods_MapError(httpReply->status, httpReply->code, httpReply->context);
     if (bnet_HttpResponse_HasError((char*)httpReply)) {
         (*(void (**)(unsigned long long*, uint64_t*, long long))(*self + 0x20))(self, out, mappedError);
     } else {

@@ -101,23 +101,19 @@ extern "C" void LinkedList_ClearNodes(void* self);
 BSDoorHavokController* BSDoorHavokController::CreateClone(Opaque_140737940_initData* kCloning /* name src: FO4_PDB */) {
     SKD_FN(140737940);
     BSDoorHavokController* obj;  // src: GUESS (medium)
-    try {
-        // one-time init of the memory manager, guarded by the flag
-        obj = (BSDoorHavokController*)MemoryManager::Instance().Allocate(0x50, 0, 0);  // src: GUESS (low)
-        if (obj) {
-            // NiTimeController base ctor, then install the BSDoorHavokController vtable
-            obj->Construct();  // src: GUESS (low)
-            (*(void**)(obj)) = BSDoorHavokController_vftable;
-            obj->first = 0;
-        } else {
-            obj = 0;
-        }
-        this->CopyMembers(obj, (clib::BSTScatterTable*)kCloning);  // src: GUESS (low)
-        // clear flag bit 3
-        obj->flags &= 0xfff7;
-    } catch (...) {
-        throw;
+    // one-time init of the memory manager, guarded by the flag
+    obj = (BSDoorHavokController*)MemoryManager::Instance().Allocate(0x50, 0, 0);  // src: GUESS (low)
+    if (obj) {
+        // NiTimeController base ctor, then install the BSDoorHavokController vtable
+        obj->Construct();  // src: GUESS (low)
+        (*(void**)(obj)) = BSDoorHavokController_vftable;
+        obj->first = 0;
+    } else {
+        obj = 0;
     }
+    this->CopyMembers(obj, (clib::BSTScatterTable*)kCloning);  // src: GUESS (low)
+    // clear flag bit 3
+    obj->flags &= 0xfff7;
     return obj;  // src: GUESS (low)
 }
 

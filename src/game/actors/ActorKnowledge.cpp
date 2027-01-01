@@ -19,7 +19,7 @@
 #include "types/DetectionState.h"
 #include <windows.h>
 #include "types/TESPackage.h"
-#include "types/Struct_140818d00.h"
+#include "types/CombatGroup.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -69,7 +69,7 @@ extern "C" int Actor_GetActorAggression(char* self);  // 14069d160
 extern "C" int Actor_GetActorConfidence(Actor* self);  // 14069d1c0
 extern "C" TESPackage* AIProcess_GetPackageThatIsRunning(char* self);  // 1406e9a80
 extern "C" void AIProcess_SetEndAlarm(char* a, unsigned char b);  // 1406eb4f0
-extern "C" unsigned long long AIProcess_EnterCombat(AIProcess* self, Actor* actor, Actor* target, Struct_140818d00* p4);  // 1406f5520
+extern "C" unsigned long long AIProcess_EnterCombat(AIProcess* self, Actor* actor, Actor* target, CombatGroup* p4);  // 1406f5520
 extern "C" bool CheckShouldAggro(Actor* A, Actor* B);  // 14071d540
 extern "C" bool CheckShouldAvoid(Actor* A, Actor* B);  // 14071d790
 extern "C" bool CheckShouldCallTrespassAlarm(Actor* A, Actor* B);  // 14071d8c0
@@ -308,7 +308,7 @@ bool ActorKnowledge::ProcessInteraction() {
     } else {
         if (CheckShouldHelp(ownerActor, targetActor)) {
             AIProcess* procBits = (AIProcess*)(*(long long*)&ownerActor->currentProcess);  // src: GUESS (low)
-            Struct_140818d00* combatGroup = (Struct_140818d00*)(targetActor->GetCombatGroup());  // src: GUESS (low)
+            CombatGroup* combatGroup = (CombatGroup*)(targetActor->GetCombatGroup());  // src: GUESS (low)
             if ((uint8_t)AIProcess_EnterCombat(procBits, ownerActor, 0, combatGroup)) {
                 result = false;
                 goto done;

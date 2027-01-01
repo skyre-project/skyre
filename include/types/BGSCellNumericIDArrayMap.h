@@ -7,7 +7,7 @@
 #include "skd.h"
 
 struct BGSCellNumericIDArrayMap {
-    SKD_METHOD __int64 Clear();                         // sub_1406313e0
+    __declspec(noinline) __int64 Clear();                         // sub_1406313e0
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0xC];

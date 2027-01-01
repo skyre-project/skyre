@@ -1,9 +1,9 @@
 // ImageSpaceEffectMap: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ImageSpaceEffectMap.h
 #include "mem_context.h"
+struct ImageSpaceEffectParam;
 #include "polymorphic_object.h"
 #include "types/ImageSpaceManager.h"
-#include "types/Struct_14153d860.h"
 #include "types/MemoryManager.h"
 #include "types/ImageSpaceShaderParam.h"
 #include "types/ImageSpaceEffect.h"
@@ -72,18 +72,18 @@ ImageSpaceEffectMap* ImageSpaceEffectMap::Construct() {
 void ImageSpaceEffectMap::Destruct() {
     SKD_FN(141584d20);
     *(void**)this = ImageSpaceEffectMap_vftable;
-    Struct_14153d860* holder = (Struct_14153d860*)this->effectParams.data;  // src: GUESS (low)
-    void* obj = holder->unk00;  // src: GUESS (medium)
+    ImageSpaceEffectParam** holder = (ImageSpaceEffectParam**)this->effectParams.data;  // src: GUESS (low)
+    void* obj = holder[0];  // src: GUESS (medium)
     if (obj) {
         ((PolymorphicObject*)obj)->DeletingDtor(1);
-        holder = (Struct_14153d860*)this->effectParams.data;
+        holder = (ImageSpaceEffectParam**)this->effectParams.data;
         if (this->effectParams.freeIdx) {
-            if (holder->unk00)
+            if (holder[0])
                 this->effectParams.size += 0xFFFF;
         } else {
             this->effectParams.freeIdx = 1;
         }
-        holder->unk00 = 0;
+        holder[0] = 0;
     }
     this->ImageSpaceEffect::Destruct();
 }
@@ -145,14 +145,14 @@ long long ImageSpaceEffectMap::Setup(char* target__p /* src: GUESS (medium) */) 
                 pass->pixelConstantGroupSize = heightCount;
             }
         }
-        Struct_14153d860* slots = (Struct_14153d860*)this->effectParams.data;  // src: GUESS (medium) -- effect param slot array
+        ImageSpaceEffectParam** slots = (ImageSpaceEffectParam**)this->effectParams.data;  // src: GUESS (medium) -- effect param slot array
         if (this->effectParams.freeIdx) {
-            if (!slots->unk00) ++this->effectParams.size;
+            if (!slots[0]) ++this->effectParams.size;
         } else {
             this->effectParams.freeIdx = 1;
             ++this->effectParams.size;
         }
-        slots->unk00 = pass;
+        slots[0] = pass;
         this->SetEffectInputs(0, 1, 0);
         char* bindData = (char*)&base->unk90;  // src: GUESS (low) -- sub-record passed to bind
         if (!base) bindData = 0;

@@ -2,7 +2,6 @@
 // Recursive spin-lock guarded teardown of the per-thread table (sub_14043c9d0).
 #include "types/ImageSpaceManager.h"
 #include "types/Struct_1414ea2d0.h"
-#include "types/Struct_14043c9d0.h"
 #include <windows.h>
 #include <intrin.h>
 #include <stddef.h>

@@ -10,18 +10,14 @@ struct Struct_140202440_self {
 };
 static_assert(sizeof(Struct_140202440_self) == 0x30, "Struct_140202440_self layout");
 }
-extern "C" long long sub_140202440(Struct_140202440_self* self /* src: GUESS (medium) */) {
+extern "C" long long sub_140202440(Struct_140202440_self* self /* src: GUESS (medium) */) throw(...) {
     long long newRefCount = 0;  // src: GUESS (medium)
-    try {
-        volatile long* heldObj = (volatile long*)self->refObject;  // src: GUESS (low)
-        if (heldObj) {
-            // Atomically decrement the refcount stored at +8 of the held object.
-            newRefCount = (unsigned int)_InterlockedExchangeAdd(heldObj + 2, 0xFFFFFFFF);
-            if ((unsigned int)newRefCount == 1)
-                return ((long long (*)(volatile long*))(*(const NiRefObject_vtbl**)heldObj)->DeleteThis)(heldObj);
-        }
-    } catch (...) {
-        throw;
+    volatile long* heldObj = (volatile long*)self->refObject;  // src: GUESS (low)
+    if (heldObj) {
+        // Atomically decrement the refcount stored at +8 of the held object.
+        newRefCount = (unsigned int)_InterlockedExchangeAdd(heldObj + 2, 0xFFFFFFFF);
+        if ((unsigned int)newRefCount == 1)
+            return ((long long (*)(volatile long*))(*(const NiRefObject_vtbl**)heldObj)->DeleteThis)(heldObj);
     }
     return newRefCount;  // src: GUESS (low)
 }

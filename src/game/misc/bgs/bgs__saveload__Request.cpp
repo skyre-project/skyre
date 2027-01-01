@@ -29,15 +29,11 @@ bgs__saveload__Request* bgs__saveload__Request::BGSSaveLoadRequest(int flags /* 
 void** bgs__saveload__Request::SaveOperationRequest() {
     SKD_FN(140632b80);
     void** vtableRef = (void**)bgs_saveload_Request_vftable;  // src: GUESS (medium)
-    try {
-        *(void***)this = vtableRef;
-        // flag bit 0x40000000 at +0xC requests the extra notification path
-        if (this->requestFlags & 0x40000000) {
-            BSWin32SystemUtility* util = BSWin32SystemUtility_func();  // src: GUESS (low)
-            sub_141599530(util);
-        }
-    } catch (...) {
-        throw;
+    *(void***)this = vtableRef;
+    // flag bit 0x40000000 at +0xC requests the extra notification path
+    if (this->requestFlags & 0x40000000) {
+        BSWin32SystemUtility* util = BSWin32SystemUtility_func();  // src: GUESS (low)
+        sub_141599530(util);
     }
     return vtableRef;  // src: GUESS (low)
 }

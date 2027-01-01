@@ -42,9 +42,9 @@ struct ExtraAttachedArrows3D : public BSExtraData {
     uint32_t pad2C;                           // 2C  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD ExtraAttachedArrows3D* DeletingDtor_14017b0d0(unsigned count /* src: GUESS (medium) */); // sub_14017b0d0
+    __declspec(noinline) ExtraAttachedArrows3D* DeletingDtor_14017b0d0(unsigned count /* src: GUESS (medium) */); // sub_14017b0d0
     SKD_METHOD char* DeletingDtor_14017c330(unsigned int flags /* src: GUESS (medium) */); // sub_14017c330
-    SKD_METHOD void Destruct();                         // sub_140189ea0
+    __declspec(noinline) void Destruct();                         // sub_140189ea0
     SKD_METHOD unsigned int Add(BSFadeNode* ctxNode /* src: GUESS (low) forwarded to sub_14018a750 */, BGSProjectile* proj /* src: GUESS (low) forwarded to sub_14018a750 */);           // sub_14018a010
     SKD_METHOD void Update(char forceRetire /* src: GUESS (low) */);            // sub_14018a070
     SKD_METHOD void sub_14018a340(BGSSaveGameBuffer* saveBuf /* src: GUESS (high) */); // sub_14018a340

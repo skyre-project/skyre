@@ -133,25 +133,21 @@ void bhkWorld__bhkConstraintProjector::AddConstraint(hkpConstraintInstance* cons
 // sub_141051510  name: bhkWorld::bhkConstraintProjector::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of hkpConstraintListener; the LE vtable of the class has the same number of slots and this function there; 5 of 5 other sourced functions in this slot have the name)
 bhkWorld__bhkConstraintProjector* bhkWorld__bhkConstraintProjector::Destruct_141051510(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(141051510);
-    try {
-        hkpConstraintListener_dtor_50f70(this);
-        // bit 0 clear: no free requested
-        if ((flags & 1) == 0)
-            return this;
-        // bit 2: free through the 0x28-byte helper instead of the allocator
-        if ((flags & 4) != 0) {
-            crt_global_delete(this, 0x28);
-            return this;
-        }
-        if (this) {
-            // per-thread data; the allocator pointer sits at +0x58
-            hkMemoryRouter* threadData = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium)
-            // allocator object; slot 2 (+0x10) is the free call
-            hkMemoryAllocator* allocator = threadData->heap;  // src: GUESS (medium)
-            allocator->blockFree(this, 8);
-        }
+    hkpConstraintListener_dtor_50f70(this);
+    // bit 0 clear: no free requested
+    if ((flags & 1) == 0)
         return this;
-    } catch (...) {
-        throw;
+    // bit 2: free through the 0x28-byte helper instead of the allocator
+    if ((flags & 4) != 0) {
+        crt_global_delete(this, 0x28);
+        return this;
     }
+    if (this) {
+        // per-thread data; the allocator pointer sits at +0x58
+        hkMemoryRouter* threadData = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium)
+        // allocator object; slot 2 (+0x10) is the free call
+        hkMemoryAllocator* allocator = threadData->heap;  // src: GUESS (medium)
+        allocator->blockFree(this, 8);
+    }
+    return this;
 }

@@ -17,7 +17,7 @@ extern "C" char DAT_141821418[];
 extern "C" void* DAT_14207bb38;
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void* sub_141748ab0(void) {
+extern "C" void* sub_141748ab0(void) throw(...) {
     try {
         g_DecalApplier = (void*)DecalApplier_vftable;
         Struct_141748ab0_v0* eventSource = (Struct_141748ab0_v0*)ScriptEventSourceHolder::GetSingleton();

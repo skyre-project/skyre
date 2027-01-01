@@ -70,14 +70,10 @@ struct TagScope_141103b00 {
 // sub_141103ac0: bhkPointToPathConstraint dtor body (vptr set, base dtor, counter--, tail-call)
 void** bhkPointToPathConstraint::Destruct() {
     SKD_FN(141103ac0);
-    try {
-        (*(void**)this) = bhkPointToPathConstraint_vftable;
-        this->bhkSerializable::Kill();  // bhkSerializable::Unk_30
-        --g_bhkPointToPathConstraint_count;
-        return bhkConstraint_dtor_91830(this);  // bhkConstraint::~bhkConstraint
-    } catch (...) {
-        throw;
-    }
+    (*(void**)this) = bhkPointToPathConstraint_vftable;
+    this->bhkSerializable::Kill();  // bhkSerializable::Unk_30
+    --g_bhkPointToPathConstraint_count;
+    return bhkConstraint_dtor_91830(this);  // bhkConstraint::~bhkConstraint
 }
 
 // sub_141103bd0  name: bhkPointToPathConstraint::CreateClone  // src: LE_MAP (by vtable slot, confidence: high: slot 0x17 of NiObject; 214 of 214 other sourced functions in this slot have the name)

@@ -21,9 +21,9 @@
 #include "types/PlayerCharacter.h"
 #include "types/BGSSaveLoadManagerEntry.h"
 #include "types/BSMsgDialogSystemUtility.h"
-#include "types/Struct_140be0b90.h"
+#include "types/BSStaticStringT260.h"
 #include "types/Struct_140629280.h"
-#include "types/Struct_140ec0af0.h"
+#include "types/BSSystemDir.h"
 #include "types/BSWin32SystemUtility.h"
 #include "types/MemoryManager.h"
 #include "types/BGSSaveLoadFileEntry.h"
@@ -31,8 +31,7 @@
 #include "types/UIMessageQueue.h"
 #include "types/BSGameDataSystemUtility.h"
 #include "types/TESFile.h"
-#include "types/Struct_1411f2e50.h"
-#include "types/Struct_140650a90.h"
+#include "types/BSPathManager.h"
 #include "types/BGSDynamicPersistenceManager.h"
 #include "types/BSAudioManager.h"
 #include "types/BGSLocation.h"
@@ -397,7 +396,7 @@ static_assert(sizeof(Struct_140624ff0_v15) == 0xAA8, "Struct_140624ff0_v15 layou
 extern "C" int crt_memmove_s_0c1d0(void* dest, size_t destSize, const void* src, size_t count);  // 14010c1d0
 extern "C" void crt_memcpy_s_0c240(void* dst, size_t dstSize, const void* src, size_t count);  // 14010c240
 extern "C" int BSString_Format_c9390(char* self0, const char* fmt, ...);  // 1401c9390
-extern "C" Struct_140be0b90* BSString_Append_bacf0(char* self, const char* src);  // 1403bacf0
+extern "C" BSStaticStringT260* BSString_Append_bacf0(char* self, const char* src);  // 1403bacf0
 extern "C" Struct_140629280* BGSSaveLoadFileEntry_ctor(void* self, const char* str, int initArg);  // 140614490
 extern "C" void BGSSaveLoadHeader_LoadHeaderData(BSSaveDataSystemUtilityFile* src, BGSSaveLoadFileEntry* dst);  // 14061ee40
 extern "C" int BSprintf(char* Format, ...);  // 14062e600
@@ -408,7 +407,7 @@ extern "C" unsigned* BSSystemFile_ctor_bfd70(unsigned* self, void* a2, void* a3,
 extern "C" void BSSystemFile_dtor(void* self);  // 140ebfdc0
 extern "C" int BSSystemFile_DoRead(char* self, void* buf, unsigned size, unsigned long long* out);  // 140ec0590
 extern "C" int BSSystemFile_DoGetSize(char* self, long long* out);  // 140ec0710
-extern "C" Struct_140ec0af0* BSSystemDir_ctor(char* self, const char* path);
+extern "C" BSSystemDir* BSSystemDir_ctor(char* self, const char* path);
 extern "C" void BSFindFile_dtor(void* self);  // 140ec0b30
 extern "C" unsigned BSSystemDir_NextEntry(char* self, bool* done);  // 140ec0ce0
 extern "C" BSWin32SystemUtility* BSWin32SystemUtility_func(void);  // 141598ef0
@@ -593,11 +592,11 @@ extern "C" TESFile* TESDataHandler_GetListFile(char* self, const char* name);  /
 extern "C" unsigned int TESFile_SetChecked(char* a, char* b);  // 1401ce4e0
 extern "C" BSGameDataSystemUtility* BSGameDataSystemUtility_QInstance(void);  // 1415999d0
 extern "C" void TESFile_AddToDataHandler(TESFile* self);  // 1401cc730
-extern "C" void BSPathManager_Pause(Struct_1411f2e50* p);  // 1411f3a00
+extern "C" void BSPathManager_Pause(BSPathManager* p);  // 1411f3a00
 extern "C" bool ReturnTrue_66a40();  // 140a66a40
 extern "C" void EmptyFunction_66a90();  // 140a66a90
 extern "C" void sub_1404d45c0_decl_unused();
-extern "C" Struct_140650a90* BSPathManager_GetSingleton(void);  // 1404d45c0
+extern "C" BSPathManager* BSPathManager_GetSingleton(void);  // 1404d45c0
 extern "C" long long SkyrimVM_StartSaveLoad(SkyrimVM* self);  // 1409e19e0
 extern "C" void sub_14098cad0(char* a);
 extern "C" void IOManager_Pause(char* self);  // 140fc7090
@@ -1906,7 +1905,7 @@ void BGSSaveLoadManager::StartSaveGame() {
     }
     SkyrimVM_StartSaveLoad(GameVM_pInstance);
     sub_14098cad0((char*)g_pUIBlurManager);
-    Struct_1411f2e50* r = (Struct_1411f2e50*)BSPathManager_GetSingleton();  // src: GUESS (low)
+    BSPathManager* r = (BSPathManager*)BSPathManager_GetSingleton();  // src: GUESS (low)
     BSPathManager_Pause(r);
     IOManager_Pause((char*)pIOManager);
     BGSDynamicPersistenceManager_pInstance->DemoteQueuedActors();

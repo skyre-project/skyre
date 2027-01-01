@@ -54,8 +54,8 @@ struct BSResource__CacheDrive : public BSResource__Location {
     unsigned char _pad_2E[0x2];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSResource__CacheDrive* CacheDrive(unsigned char arg /* src: GUESS (low) */); // sub_140ed7e60
-    SKD_METHOD void Destruct_140ed7f20();               // sub_140ed7f20
+    __declspec(noinline) BSResource__CacheDrive* CacheDrive(unsigned char arg /* src: GUESS (low) */); // sub_140ed7e60
+    __declspec(noinline) void Destruct_140ed7f20();               // sub_140ed7f20
     SKD_METHOD int ProcessEntries(void* ctx /* src: GUESS (low) */, void* firstExtra /* src: GUESS (low) */, void* secondExtra /* src: GUESS (low) */, char flag /* src: GUESS (low) */); // sub_140ed9be0
     SKD_METHOD int VisitEntries(void* ctx /* src: GUESS (low) */, void* firstExtra /* src: GUESS (low) */, void* secondExtra /* src: GUESS (low) */, char flag /* src: GUESS (low) */); // sub_140ed9c70
     SKD_METHOD int NotifyEntries(void* apPrefix /* name src: FO4_PDB */, void* arTraverser /* name src: FO4_PDB */); // sub_140ed9d00

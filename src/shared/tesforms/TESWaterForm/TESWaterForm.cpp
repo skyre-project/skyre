@@ -143,67 +143,63 @@ extern "C" void operator_delete_sized();  // 1415a743c
 TESWaterForm* TESWaterForm::Construct() {
     SKD_FN(1403060e0);
     TESWaterForm* self /* src: GUESS (high) */ = this;
-    try {
-        self->TESForm::Construct();
-        TESFullName* fullName = &static_cast<TESFullName&>(*self);  // src: GUESS (medium) TESFullName subobject at +0x20
-        *(void**)fullName = vtbl_1417e1430;
-        BGSLocalizedString_ctor(&fullName->fullName);
-        TESAttackDamageForm_ctor((char*)&static_cast<TESAttackDamageForm&>(*self));
-        *(void**)self = vtbl_14182ac68;
-        *(void**)fullName = vtbl_14182ae48;
-        *(void**)&static_cast<TESAttackDamageForm&>(*self) = vtbl_14182ae80;  // TESAttackDamageForm base at +0x30
-        *(unsigned long long*)&self->texScroll[0].red = 0;
-        *(unsigned long long*)&self->texScroll[0].blue = 0;
-        *(unsigned long long*)&self->texScroll[1].red = 0;
-        *(unsigned long long*)&self->texScroll[1].blue = 0;
-        *(unsigned long long*)&self->texScroll[2].red = 0;
-        *(unsigned long long*)&self->texScroll[2].blue = 0;
-        TESTexture_ctor((char*)&self->noiseTextures[0]);
-        TESTexture_ctor((char*)&self->noiseTextures[1]);
-        TESTexture_ctor((char*)&self->noiseTextures[2]);
-        TESTexture_ctor((char*)&self->noiseTextures[3]);
-        sub_140305f40((char*)&self->data);
-        self->noiseTextureData[0] = 0;
-        self->noiseTextureData[1] = 0;
-        self->noiseTextureData[2] = 0;
-        self->noiseTextureData[3] = 0;
-        *(unsigned long long*)&self->linearVelocity.x = 0;
-        *(unsigned long long*)&self->linearVelocity.z = 0;
-        *(unsigned long long*)&self->angularVelocity.y = 0;
-        self->formType = 0x54;
-        *(unsigned short*)&self->alpha = 0x4b;  // alpha and the following byte in one 16-bit store
-        self->waterSound = 0;
-        self->materialType = 0;
-        self->imageSpace = 0;
-        self->angularVelocity.x = NiPoint3_ZERO;
-        self->angularVelocity.y = g_HighProcessData_ctor_float;
-        self->angularVelocity.z = g_HighProcessData_ctor_float_2;
-        self->linearVelocity.x = self->angularVelocity.x;
-        self->linearVelocity.y = self->angularVelocity.y;
-        self->linearVelocity.z = self->angularVelocity.z;
-        sub_140305f40((char*)&self->data);  // second call, as retail does
-        self->waterWeatherControl[0] = 0;
-        self->waterWeatherControl[1] = 0;
-        self->waterWeatherControl[2] = 0;
-        *(unsigned long long*)&self->currentTextureSelect[0] = 0;
-        self->frequencyX = 9;
-        self->frequencyY = 9;
-        self->octaves = 4;
-        self->amplitude = 0.5f;
-        self->lacunarity = 2.0f;
-        self->bias = 0.5f;
-        self->gain = 0.5f;
-        self->contactSpell = 0;
-        self->needUpdate = 1;
-        *(unsigned char*)&self->pad23C = 0;
-        self->placeableAutoWater = 0;
-        self->placeableLODWater = 0;
-        *(unsigned int*)&self->resetNoiseTextures = 0;  // resetNoiseTextures..pad23A in one 32-bit store
-        self->waterShaderMaterial = 0;
-        return self;
-    } catch (...) {
-        throw;
-    }
+    self->TESForm::Construct();
+    TESFullName* fullName = &static_cast<TESFullName&>(*self);  // src: GUESS (medium) TESFullName subobject at +0x20
+    *(void**)fullName = vtbl_1417e1430;
+    BGSLocalizedString_ctor(&fullName->fullName);
+    TESAttackDamageForm_ctor((char*)&static_cast<TESAttackDamageForm&>(*self));
+    *(void**)self = vtbl_14182ac68;
+    *(void**)fullName = vtbl_14182ae48;
+    *(void**)&static_cast<TESAttackDamageForm&>(*self) = vtbl_14182ae80;  // TESAttackDamageForm base at +0x30
+    *(unsigned long long*)&self->texScroll[0].red = 0;
+    *(unsigned long long*)&self->texScroll[0].blue = 0;
+    *(unsigned long long*)&self->texScroll[1].red = 0;
+    *(unsigned long long*)&self->texScroll[1].blue = 0;
+    *(unsigned long long*)&self->texScroll[2].red = 0;
+    *(unsigned long long*)&self->texScroll[2].blue = 0;
+    TESTexture_ctor((char*)&self->noiseTextures[0]);
+    TESTexture_ctor((char*)&self->noiseTextures[1]);
+    TESTexture_ctor((char*)&self->noiseTextures[2]);
+    TESTexture_ctor((char*)&self->noiseTextures[3]);
+    sub_140305f40((char*)&self->data);
+    self->noiseTextureData[0] = 0;
+    self->noiseTextureData[1] = 0;
+    self->noiseTextureData[2] = 0;
+    self->noiseTextureData[3] = 0;
+    *(unsigned long long*)&self->linearVelocity.x = 0;
+    *(unsigned long long*)&self->linearVelocity.z = 0;
+    *(unsigned long long*)&self->angularVelocity.y = 0;
+    self->formType = 0x54;
+    *(unsigned short*)&self->alpha = 0x4b;  // alpha and the following byte in one 16-bit store
+    self->waterSound = 0;
+    self->materialType = 0;
+    self->imageSpace = 0;
+    self->angularVelocity.x = NiPoint3_ZERO;
+    self->angularVelocity.y = g_HighProcessData_ctor_float;
+    self->angularVelocity.z = g_HighProcessData_ctor_float_2;
+    self->linearVelocity.x = self->angularVelocity.x;
+    self->linearVelocity.y = self->angularVelocity.y;
+    self->linearVelocity.z = self->angularVelocity.z;
+    sub_140305f40((char*)&self->data);  // second call, as retail does
+    self->waterWeatherControl[0] = 0;
+    self->waterWeatherControl[1] = 0;
+    self->waterWeatherControl[2] = 0;
+    *(unsigned long long*)&self->currentTextureSelect[0] = 0;
+    self->frequencyX = 9;
+    self->frequencyY = 9;
+    self->octaves = 4;
+    self->amplitude = 0.5f;
+    self->lacunarity = 2.0f;
+    self->bias = 0.5f;
+    self->gain = 0.5f;
+    self->contactSpell = 0;
+    self->needUpdate = 1;
+    *(unsigned char*)&self->pad23C = 0;
+    self->placeableAutoWater = 0;
+    self->placeableLODWater = 0;
+    *(unsigned int*)&self->resetNoiseTextures = 0;  // resetNoiseTextures..pad23A in one 32-bit store
+    self->waterShaderMaterial = 0;
+    return self;
 }
 
 // sub_140306300  name: TESWaterForm::~TESWaterForm  // src: FO4_PDB (order: between 1403060e0 and 140306520; position, no other candidate close, 2 direct neighbours paired; FO4 size 337, here 525)

@@ -10,9 +10,5 @@ struct Opaque_1404d3160_block;
 
 // Forwards to MemoryManager::Deallocate (sub_140cde6a0) after one-time MM init.
 extern "C" void sub_1404d3160(Opaque_1404d3160_block* block /* src: GUESS (medium) */) noexcept {
-    try {
-        MemoryManager::Instance().Deallocate(block, true);
-    } catch (...) {
-        throw;
-    }
+    MemoryManager::Instance().Deallocate(block, true);
 }

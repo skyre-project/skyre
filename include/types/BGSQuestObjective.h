@@ -28,7 +28,7 @@ struct BGSQuestObjective {
     uint32_t pad24;                           // 24  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BGSQuestObjective* Construct();           // sub_14039ae80
+    __declspec(noinline) BGSQuestObjective* Construct();           // sub_14039ae80
     SKD_METHOD void InitItem(TESQuest* apUser /* name src: FO4_PDB */); // sub_14039b0c0
     SKD_METHOD char Load(TESFile* file /* src: GUESS (high) */); // sub_14039b130
     SKD_METHOD void AddTarget(Struct_1403e2a00* item /* src: GUESS (medium) */); // sub_14039b240

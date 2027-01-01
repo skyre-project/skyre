@@ -209,22 +209,18 @@ void* ExtraScriptedAnimDependence::Construct() {
 // sub_14017db10  name: ExtraScriptedAnimDependence::~ExtraScriptedAnimDependence  // src: COMMONLIB (vtable slot 0x0: virtual ~ExtraScriptedAnimDependence())
 ExtraScriptedAnimDependence* ExtraScriptedAnimDependence::Destruct_14017db10(char flags /* src: GUESS (medium) */) {
     SKD_FN(14017db10);
-    try {
-        // Slot at +0x10 holds a live pointer: release it and clear the field at +0x20.
-        if (this->dependentManagers.data) {
-            BSTArrayHeapAllocator_Deallocate((void**)&this->dependentManagers);  // src: GUESS (low)
-            this->dependentManagers.size = 0;
-        } else {
-            BSTArrayBase_dtor_e0ca0(&this->dependentManagers.size);
-        }
-        ((void (*)())BSTArrayHeapAllocator_dtor)();
-        *(void**)this = BSExtraData_vftable;
-        // Bit 0 of flags requests freeing this object (size 0x28).
-        if (flags & 1)
-            operator_delete_sized(this, 0x28);
-    } catch (...) {
-        throw;
+    // Slot at +0x10 holds a live pointer: release it and clear the field at +0x20.
+    if (this->dependentManagers.data) {
+        BSTArrayHeapAllocator_Deallocate((void**)&this->dependentManagers);  // src: GUESS (low)
+        this->dependentManagers.size = 0;
+    } else {
+        BSTArrayBase_dtor_e0ca0(&this->dependentManagers.size);
     }
+    ((void (*)())BSTArrayHeapAllocator_dtor)();
+    *(void**)this = BSExtraData_vftable;
+    // Bit 0 of flags requests freeing this object (size 0x28).
+    if (flags & 1)
+        operator_delete_sized(this, 0x28);
     return this;  // src: GUESS (low)
 }
 

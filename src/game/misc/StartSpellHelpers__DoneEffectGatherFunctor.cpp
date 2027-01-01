@@ -26,46 +26,38 @@ extern "C" char DAT_141840138[];
 int32_t StartSpellHelpers__DoneEffectGatherFunctor::Accept(ActiveEffect* obj__p) {
     SKD_FN(1405d4380);
     ActiveEffect* obj = obj__p;  // src: GUESS (low)
-    try {
-        // flag 0x40000 at +0x7C marks an entry that should be gathered
-        if (obj && (obj->flags & 0x40000)) {
-            char* array = (char*)&this->results;  // src: GUESS (medium) BSTArray header at +8
-            AllocFunctor alloc;  // src: GUESS (medium) allocator functor over the array
-            alloc.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-            alloc.ref = array;
-            unsigned index = BSTArrayBase_AddUninitialized(&this->results.size, &alloc,
-                                                           this->results.capacity, 8);  // src: GUESS (medium) index of new slot
-            if (index != 0xFFFFFFFFu)
-                (*(void***)array)[index] = obj;
-        }
-        return 1;
-    } catch (...) {
-        throw;
+    // flag 0x40000 at +0x7C marks an entry that should be gathered
+    if (obj && (obj->flags & 0x40000)) {
+        char* array = (char*)&this->results;  // src: GUESS (medium) BSTArray header at +8
+        AllocFunctor alloc;  // src: GUESS (medium) allocator functor over the array
+        alloc.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+        alloc.ref = array;
+        unsigned index = BSTArrayBase_AddUninitialized(&this->results.size, &alloc,
+                                                       this->results.capacity, 8);  // src: GUESS (medium) index of new slot
+        if (index != 0xFFFFFFFFu)
+            (*(void***)array)[index] = obj;
     }
+    return 1;
 }
 
 // sub_1405d4750  name: StartSpellHelpers::DoneEffectGatherFunctor::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of MagicTarget::ForEachActiveEffectVisitor; the LE vtable of the class has the same number of slots and this function there; 7 of 7 other sourced functions in this slot have the name)
 // ForEachActiveEffectVisitor teardown: release holder, reset vptr, optional sized delete (flag bit 0).
 StartSpellHelpers__DoneEffectGatherFunctor* StartSpellHelpers__DoneEffectGatherFunctor::Destruct_1405d4750(char flags /* src: GUESS (medium) */) {
     SKD_FN(1405d4750);
-    try {
-        StartSpellHelpers__DoneEffectGatherFunctor* self = (StartSpellHelpers__DoneEffectGatherFunctor*)this;  // src: GUESS (high) -- byte view of this for the raw slot addresses
-        char* slot;  // src: GUESS (medium) -- points at the 0x18 field, passed to sub_140ce0ca0
-        if (*(void**)&this->results) {
-            BSTArrayHeapAllocator_Deallocate(&this->results);
-            slot = (char*)&self->results.size;
-            this->results.size = 0;
-        } else {
-            slot = (char*)&self->results.size;
-        }
-        BSTArrayBase_dtor_e0ca0(slot);
-        BSTArrayHeapAllocator_dtor(&self->results);
-        // reset vptr to the teardown vtable before the optional free
-        (*(void**)self) = MagicTarget_ForEachActiveEffectVisitor_vftable;
-        if ((flags & 1) != 0)
-            operator_delete_sized(self, 0x20);
-        return (StartSpellHelpers__DoneEffectGatherFunctor*)self;
-    } catch (...) {
-        throw;
+    StartSpellHelpers__DoneEffectGatherFunctor* self = (StartSpellHelpers__DoneEffectGatherFunctor*)this;  // src: GUESS (high) -- byte view of this for the raw slot addresses
+    char* slot;  // src: GUESS (medium) -- points at the 0x18 field, passed to sub_140ce0ca0
+    if (*(void**)&this->results) {
+        BSTArrayHeapAllocator_Deallocate(&this->results);
+        slot = (char*)&self->results.size;
+        this->results.size = 0;
+    } else {
+        slot = (char*)&self->results.size;
     }
+    BSTArrayBase_dtor_e0ca0(slot);
+    BSTArrayHeapAllocator_dtor(&self->results);
+    // reset vptr to the teardown vtable before the optional free
+    (*(void**)self) = MagicTarget_ForEachActiveEffectVisitor_vftable;
+    if ((flags & 1) != 0)
+        operator_delete_sized(self, 0x20);
+    return (StartSpellHelpers__DoneEffectGatherFunctor*)self;
 }

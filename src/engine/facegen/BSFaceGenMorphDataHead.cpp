@@ -8,7 +8,6 @@
 #include <intrin.h>
 #include "types/BSFaceGenMorphDataHead.h"
 #include <windows.h>
-#include "types/Struct_140ef51b0.h"
 #include "types/BSDynamicTriShape.h"
 #include "types/FaceGenMorphEntry.h"
 #include "global_names.h"  // global names
@@ -44,16 +43,6 @@ struct Struct_140437ed0_entry {
     int diffStoreFlag;                          // 2C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140437ed0_entry) == 0x30, "Struct_140437ed0_entry layout");
-}
-
-namespace {
-// Struct_140437ed0_self: a record only this function uses, as far as it is known; src: SHAPE (used as BSFaceGenMorphDataHead by the code it comes from or goes to, field names from there)
-struct Struct_140437ed0_self {
-    void* vtbl;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x48];
-    unsigned char dynamicMorphs[0x8];  // 50  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140437ed0_self) == 0x58, "Struct_140437ed0_self layout");
 }
 
 namespace {
@@ -161,12 +150,12 @@ struct Tmp_140438550 {
 // index = i - 0x50 (byte); pass 2 first clears the small array if it is non-empty.  Allocation tag 0x54 while running.
 BSFaceGenMorphDataHead* BSFaceGenMorphDataHead::Construct(char* morphSrc /* src: GUESS (medium) */) {
     SKD_FN(140437ed0);
-    Struct_140437ed0_self* self = (Struct_140437ed0_self*)this;
-    self->vtbl = NiRefObject_vftable;
+    BSFaceGenMorphDataHead* self = (BSFaceGenMorphDataHead*)this;
+    (*(void**)self) = NiRefObject_vftable;
     this->_refCount = 0;
     _InterlockedIncrement((volatile long*)NiRefObject_ms_uiObjects);
     *(char**)&this->tri = morphSrc;
-    self->vtbl = BSFaceGenMorphDataHead_vftable;
+    (*(void**)self) = BSFaceGenMorphDataHead_vftable;
     Struct_140437ed0_smallArr* smallArr = (Struct_140437ed0_smallArr*)&self->dynamicMorphs;  // src: GUESS (medium) unmatched-index list
     smallArr->capacityFlags = 0x80000000u;
     BSTArrayBase_ctor((char*)&smallArr->count);
@@ -332,11 +321,11 @@ BSFaceGenMorphDataHead* BSFaceGenMorphDataHead::DeletingDtor(unsigned int flags 
 
 // sub_1404384a0  name: BSFaceGenMorphDataHead::ApplyDynamicMorph  // src: LE_MAP (?ApplyDynamicMorph@BSFaceGenMorphDataHead@@QBE_NABVBSFixedString@@PAVNiTriBasedGeom@@M_N@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_1404384a0 -- find the entry for (key `b`) via sub_140438730 using a temp key; dispatch to one of two appliers; true if found
-bool BSFaceGenMorphDataHead::ApplyDynamicMorph(Struct_140ef51b0* key /* src: GUESS (medium) */, BSDynamicTriShape* value /* src: GUESS (low) */, float scale /* src: GUESS (low) */, char useAlt /* src: GUESS (medium) */) {
+bool BSFaceGenMorphDataHead::ApplyDynamicMorph(const char* key /* src: GUESS (medium) */, BSDynamicTriShape* value /* src: GUESS (low) */, float scale /* src: GUESS (low) */, char useAlt /* src: GUESS (medium) */) {
     SKD_FN(1404384a0);
     bool found = false;  // src: GUESS (high)
     Tmp tmpKey;  // src: GUESS (medium) -- temp key object passed to the lookup
-    FaceGenMorphEntry* entry = (FaceGenMorphEntry*)BSFaceGenMorphDataHead_GetDynamicMorph(this, &tmpKey, key);  // src: GUESS (medium)
+    FaceGenMorphEntry* entry = (FaceGenMorphEntry*)BSFaceGenMorphDataHead_GetDynamicMorph(this, &tmpKey, (void*)key);  // src: GUESS (medium)
     if (entry != 0) {
         // useAlt selects which applier runs on the found entry
         if (useAlt == 0)
@@ -350,12 +339,12 @@ bool BSFaceGenMorphDataHead::ApplyDynamicMorph(Struct_140ef51b0* key /* src: GUE
 
 // sub_140438550  name: BSFaceGenMorphDataHead::HasMatchingEntry  // src: GUESS (confidence: medium) (wraps FindMatchingEntry, returns found flag)
 // Calls sub_140438730 with a scoped 32-byte temp (ctor sub_140ce4800, dtor sub_140ce48c0) and returns bool.
-long long BSFaceGenMorphDataHead::HasMatchingEntry(Struct_140ef51b0* cmp /* src: GUESS (low) */) {
+long long BSFaceGenMorphDataHead::HasMatchingEntry(const char* cmp /* src: GUESS (low) */) {
     SKD_FN(140438550);
     bool result;  // src: GUESS (medium)
     {
         Tmp_140438550 t;
-        result = BSFaceGenMorphDataHead_GetDynamicMorph(this, t.d, cmp) != 0;
+        result = BSFaceGenMorphDataHead_GetDynamicMorph(this, t.d, (void*)cmp) != 0;
     }
     return result;
 }

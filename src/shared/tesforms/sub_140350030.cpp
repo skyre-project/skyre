@@ -1,6 +1,6 @@
 // name: Rotate_Execute  // src: EXE (script command table entry 14207ebd0 "Rotate": its execute function)
 // Visits a 3D object's rotation axis (X/Y/Z selected by a script byte), normalises the angle, applies the axis rotation and copies the 0x20-byte transform result into the output block.
-#include "types/Struct_1402da3d0.h"
+#include "types/_nested.h"
 #include "types/SCRIPT_FUNCTION__ScriptData.h"
 #include "types/SCRIPT_PARAMETER.h"
 #include "types/ScriptLocals.h"
@@ -70,10 +70,10 @@ extern "C" char sub_140350030(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCR
                     obj->SetAngleOnReferenceZ(angle);
                     break;
                 }
-                Struct_1402da3d0* xformOut = obj->GetOrientation((Struct_1402da3d0*)outBuf);  // src: GUESS (medium) rotated transform block
+                clib::NiMatrix3* xformOut = obj->GetOrientation((clib::NiMatrix3*)outBuf);  // src: GUESS (medium) rotated transform block
                 _mm_storeu_ps((float*)&xform->local, _mm_loadu_ps((float*)xformOut));
-                _mm_storeu_ps((float*)&xform->rotationMiddle, _mm_loadu_ps((float*)&xformOut->rotationYy));
-                xform->rotationZz = xformOut->rotationZz;
+                _mm_storeu_ps((float*)&xform->rotationMiddle, _mm_loadu_ps((float*)&(*(unsigned*)&xformOut->entry[1][1])));
+                xform->rotationZz = (*(int*)&xformOut->entry[2][2]);
             }
         }
         return 1;

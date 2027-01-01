@@ -1,5 +1,5 @@
 // name: SoundMessageStack::Clear  // src: LE_MAP (matched by reading the code, confidence: high: turns bottomless off, pops and deletes all messages, restores it; follows Push and Pop in LE map)
-#include "types/Struct_140cd50a0.h"
+#include "types/SoundMessageStack.h"
 #include <intrin.h>
 #include "types/NiRefObject.h"
 
@@ -25,7 +25,7 @@ struct FlagRestore {
 };
 }
 
-extern "C" PoolNode* sub_140cd4fa0(Struct_140cd50a0* self /* src: GUESS (medium) */) {
+extern "C" PoolNode* sub_140cd4fa0(SoundMessageStack* self /* src: GUESS (medium) */) {
     char savedFlag = self->canAllocate;  // src: GUESS (medium)
     self->canAllocate = 0;
     FlagRestore g = {(char*)self, savedFlag};

@@ -235,22 +235,18 @@ struct BaseDtor {
 // sub_1410dd3d0: bhkCharacterPointCollector-style ctor; inits self-buffer, vptr, stores a2 at +0x220, constructs subobjects at +0x228.
 bhkCharacterPointCollector* bhkCharacterPointCollector::Construct(bhkCharacterPointCollector* target /* src: GUESS (low) */) {
     SKD_FN(1410dd3d0);
-    try {
-        // inline buffer lives at +0x20; header fields are set before the subobjects are built
-        this->hits.data = ((Struct_1410dd3d0_this*)this)->inlineHits;
-        this->hits.capacityAndFlags = 0x80000008;
-        this->hits.size = 0;
-        this->earlyOutDistance = 3.40282e38f;
-        *(char**)this = bhkCharacterPointCollector_vftable;
-        this->startCollector = target;
-        Struct_1410dd3d0_subobj* subobj = (Struct_1410dd3d0_subobj*)&this->collisions;  // src: GUESS (medium)
-        BSTAlignedHeapArrayAllocatorBase_ctor((char*)subobj);
-        BSTArrayBase_ctor((char*)&subobj->unk10);
-        this->hits.size = 0;
-        this->earlyOutDistance = 3.40282e38f;
-    } catch (...) {
-        throw;
-    }
+    // inline buffer lives at +0x20; header fields are set before the subobjects are built
+    this->hits.data = ((Struct_1410dd3d0_this*)this)->inlineHits;
+    this->hits.capacityAndFlags = 0x80000008;
+    this->hits.size = 0;
+    this->earlyOutDistance = 3.40282e38f;
+    *(char**)this = bhkCharacterPointCollector_vftable;
+    this->startCollector = target;
+    Struct_1410dd3d0_subobj* subobj = (Struct_1410dd3d0_subobj*)&this->collisions;  // src: GUESS (medium)
+    BSTAlignedHeapArrayAllocatorBase_ctor((char*)subobj);
+    BSTArrayBase_ctor((char*)&subobj->unk10);
+    this->hits.size = 0;
+    this->earlyOutDistance = 3.40282e38f;
     return this;  // src: GUESS (low)
 }
 

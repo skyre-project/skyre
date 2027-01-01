@@ -863,12 +863,8 @@ void** bhkRefObject::Destruct_141082540() {
     *slot = MC_HAVOK_SYSTEM;
     hkReferencedObject* ref = self->referencedObject;
     if (ref) {
-        try {
-            // hkReferencedObject::RemoveReference
-            ((void (*)(hkReferencedObject* obj))hkReferencedObject_RemoveReference)(ref);
-        } catch (...) {
-            throw;
-        }
+        // hkReferencedObject::RemoveReference
+        ((void (*)(hkReferencedObject* obj))hkReferencedObject_RemoveReference)(ref);
     }
     *slot = old;
     (*(void**)self) = NiRefObject_vftable;

@@ -133,21 +133,17 @@ extern "C" void* DAT_14324ea28;
 // sub_140779dd0  name: ProcessListMovementInterface::GetMovementState  // src: LE_MAP (?GetMovementState@ProcessListMovementInterface@@EBEPAUIMovementState@@I@Z, matched by vtable slot 0x1 of ProcessListMovementInterface)
 void* ProcessListMovementInterface::GetActorMovementInterface(unsigned int aID /* name src: FO4_PDB */) {
     SKD_FN(140779dd0);
-    try {
-        TESObjectREFR* ref = (TESObjectREFR*)TESForm_GetFormByNumericID(aID);  // src: GUESS (medium)
-        if (!ref || ref->formType != FormType::kActorCharacter)
-            return 0;
-        // Pin the ref's refcount while the sub-object is in use.
-        _InterlockedIncrement((volatile long*)&ref->_refCount);
-        char* subObject = (char*)((Struct_140779dd0_ref*)ref)->movementInterface;  // src: GUESS (low)
-        long prevCount = _InterlockedExchangeAdd((volatile long*)&ref->_refCount, -1);  // src: GUESS (medium)
-        // Last reference dropped: call the handle object's vfunc slot 1 (+0x20 vtable).
-        if (((unsigned)(prevCount - 1) & 0x3FF) == 0)
-            static_cast<BSHandleRefObject&>(*ref).DeleteThis();
-        return subObject;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    TESObjectREFR* ref = (TESObjectREFR*)TESForm_GetFormByNumericID(aID);  // src: GUESS (medium)
+    if (!ref || ref->formType != FormType::kActorCharacter)
+        return 0;
+    // Pin the ref's refcount while the sub-object is in use.
+    _InterlockedIncrement((volatile long*)&ref->_refCount);
+    char* subObject = (char*)((Struct_140779dd0_ref*)ref)->movementInterface;  // src: GUESS (low)
+    long prevCount = _InterlockedExchangeAdd((volatile long*)&ref->_refCount, -1);  // src: GUESS (medium)
+    // Last reference dropped: call the handle object's vfunc slot 1 (+0x20 vtable).
+    if (((unsigned)(prevCount - 1) & 0x3FF) == 0)
+        static_cast<BSHandleRefObject&>(*ref).DeleteThis();
+    return subObject;  // src: GUESS (low)
 }
 
 // sub_140779e30  name: ProcessListMovementInterface::ForOneMovementController  // src: LE_MAP (?ForOneMovementController@ProcessListMovementInterface@@EBEXIAAUIMovementControllerFunctor@@@Z, matched by vtable slot 0x2 of ProcessListMovementInterface)

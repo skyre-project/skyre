@@ -3,7 +3,7 @@
 #include "types/ProcedureFactory.h"
 #include "types/BGSProcedureFleeExecState.h"
 #include "types/IBSTCreator.h"
-#include "types/Struct_1404696e0.h"
+#include "types/BGSProcessContext.h"
 #include "types/Struct_140476b10.h"
 #include "types/Struct_140476a00.h"
 #include "types/IAIWorldLocation.h"
@@ -106,8 +106,8 @@ void BGSProcedureLock::InitActorLocation(Struct_140476a00* arContext /* name src
 // sub_140476a90  name: BGSProcedureLock::InitExecState  // src: LE_MAP (?InitExecState@BGSProcedureLock@@UBEXAAVBGSProcessContext@@@Z, matched by vtable slot 0x9 of BGSProcedureLock)
 unsigned int BGSProcedureLock::InitExecState(void* arContext /* name src: FO4_PDB */) {
     SKD_FN(140476a90);
-    Struct_140476a90_state* state = (Struct_140476a90_state*)((Struct_1404696e0*)arContext)->execState;  // src: GUESS (low) [retyped owner -> Struct_1404696e0: GUESS (confidence: low), read off the code]
-    this->AllocateLocation((Struct_1404696e0*)arContext, 0, (s64*)&state->location);  // BGSProcedureBase::ReleaseAndRecreate
+    Struct_140476a90_state* state = (Struct_140476a90_state*)((BGSProcessContext*)arContext)->execState;  // src: GUESS (low) [retyped owner -> BGSProcessContext: GUESS (confidence: low), read off the code]
+    this->AllocateLocation((BGSProcessContext*)arContext, 0, (s64*)&state->location);  // BGSProcedureBase::ReleaseAndRecreate
     *(char*)&((BGSProcedureFleeExecState*)state)->travelExecState = 1;
     char* found = (char*)BGSProcedureBase_ParameterArray_GetParam(&this->parameters, 1u, ((Struct_140476a90_arContext*)(*(char**)arContext))->parameterContext);  // src: GUESS (medium)
     if (found) {

@@ -4,9 +4,9 @@
 #include <intrin.h>
 #include "skd_ints.h"
 
-extern "C" long long sub_1402d1a00(s64* handle /* src: GUESS (high) */) {
+extern "C" long long sub_1402d1a00(s64* handle /* src: GUESS (high) */) throw(...) {
     unsigned int refCountAfter;  // src: GUESS (medium)
-    try {
+    {
         long long controlBlock = *handle;  // src: GUESS (medium)
         if (controlBlock) {
             volatile long* refBlock = (volatile long*)(controlBlock + 0x20);  // src: GUESS (medium)
@@ -16,7 +16,5 @@ extern "C" long long sub_1402d1a00(s64* handle /* src: GUESS (high) */) {
                 return ((long long (*)(volatile long*))(*(const NiRefObject_vtbl**)refBlock)->DeleteThis)(refBlock);
         }
         return refCountAfter;  // src: GUESS (low)
-    } catch (...) {
-        throw;
     }
 }

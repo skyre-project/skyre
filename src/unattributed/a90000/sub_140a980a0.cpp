@@ -1,6 +1,6 @@
 // name: deflate_slow  // src: LE_MAP (_deflate_slow, best candidate within its source file (tools: small pool), confidence: medium: score 10.1, 2.2 above the next one)
 // sub_140a980a0: zlib deflate_slow (lazy-matching deflate compressor step)
-#include "types/Struct_140a97980.h"
+#include "types/deflate_state.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
 
@@ -20,12 +20,12 @@ typedef uint32_t u32;
 extern "C" void deflate_fill_window(char* s);  // 140a9a3a0
 extern "C" void zlib_flush_pending(char* strm);  // 140a9a670
 extern "C" u32 longest_match(char* s, u32 cur_match);  // 140a9a6e0
-extern "C" void crt_tr_flush_block(Struct_140a97980* s, char* buf, u32 stored_len, int last);  // 140a9bfa0
+extern "C" void crt_tr_flush_block(deflate_state* s, char* buf, u32 stored_len, int last);  // 140a9bfa0
 
 extern "C" u8 DAT_1419b9760[];
 extern "C" u8 DAT_1419b9860[];
 
-extern "C" int sub_140a980a0(Struct_140a97980* self, int flush /* src: GUESS (high) */) {
+extern "C" int sub_140a980a0(deflate_state* self, int flush /* src: GUESS (high) */) {
     u32 hash_head;  // src: GUESS (medium)
     int bflush;  // src: GUESS (medium)
 

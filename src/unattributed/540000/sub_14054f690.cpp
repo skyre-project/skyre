@@ -26,16 +26,12 @@ extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
 extern "C" unsigned int* BSReadWriteLock_ctor(void* p);  // 140ce3230
 extern "C" char* DAT_1431df410;
 
-extern "C" char* sub_14054f690(Struct_14054f690_self* self /* src: GUESS (medium) */) {
-    try {
-        BGSSynchronizedAnimationManager_pInstance = (char*)self;  // publish the instance in the global before sub-init
-        Struct_14054f690_subObj* subObj = (Struct_14054f690_subObj*)&self->entryList;  // src: GUESS (low) sub-object at +0x08, first sub-init target
-        BSTArrayHeapAllocator_ctor(subObj);
-        BSTArrayBase_ctor(&subObj->count);
-        BSReadWriteLock_ctor(&self->lock);  // src: GUESS (low)
-        self->unk28 = 0;
-        return (char*)self;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+extern "C" char* sub_14054f690(Struct_14054f690_self* self /* src: GUESS (medium) */) throw(...) {
+    BGSSynchronizedAnimationManager_pInstance = (char*)self;  // publish the instance in the global before sub-init
+    Struct_14054f690_subObj* subObj = (Struct_14054f690_subObj*)&self->entryList;  // src: GUESS (low) sub-object at +0x08, first sub-init target
+    BSTArrayHeapAllocator_ctor(subObj);
+    BSTArrayBase_ctor(&subObj->count);
+    BSReadWriteLock_ctor(&self->lock);  // src: GUESS (low)
+    self->unk28 = 0;
+    return (char*)self;  // src: GUESS (low)
 }

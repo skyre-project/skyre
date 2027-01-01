@@ -34,7 +34,7 @@ struct BGSLensFlareSprite : public BSLensFlareSpriteRenderData {
     clib::BSFixedString spriteTextureTextureName; // 50  BSFixedString  // src: FO4_PDB (confidence: high) BGSLensFlareSprite::SpriteTexture.TextureName (copied into the texture name in StartTextureLoad in both games)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BGSLensFlareSprite* Construct();           // sub_140263330
+    __declspec(noinline) BGSLensFlareSprite* Construct();           // sub_140263330
     SKD_METHOD void RefreshRenderData();                // sub_1402633c0
     SKD_METHOD BGSLensFlareSprite* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_1402635c0
     SKD_METHOD char Load(TESFile* self /* src: GUESS (high) */); // sub_1402633f0

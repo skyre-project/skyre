@@ -32,22 +32,18 @@ struct Struct_141277fb0_a2 {
 static_assert(sizeof(Struct_141277fb0_a2) == 0x30, "Struct_141277fb0_a2 layout");
 }
 
-extern "C" char* sub_141277fb0(Struct_141277fb0_a1* dest /* src: GUESS (high) */, Struct_141277fb0_a2* source /* src: GUESS (high) */) {
-    try {
-        dest->unk08 = source->unk08;
-        if (source->unk08) {
-            dest->unk00 = source->unk00;
-            source->unk08 = 0;
-        }
-        dest->unk18 = source->unk18;
-        if (source->unk18) {
-            dest->unk10 = source->unk10;
-            source->unk18 = 0;
-        }
-        dest->unk20 = source->unk20;
-        dest->unk28 = source->unk28;
-    } catch (...) {
-        throw;
+extern "C" char* sub_141277fb0(Struct_141277fb0_a1* dest /* src: GUESS (high) */, Struct_141277fb0_a2* source /* src: GUESS (high) */) throw(...) {
+    dest->unk08 = source->unk08;
+    if (source->unk08) {
+        dest->unk00 = source->unk00;
+        source->unk08 = 0;
     }
+    dest->unk18 = source->unk18;
+    if (source->unk18) {
+        dest->unk10 = source->unk10;
+        source->unk18 = 0;
+    }
+    dest->unk20 = source->unk20;
+    dest->unk28 = source->unk28;
     return (char*)dest;
 }

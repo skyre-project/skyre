@@ -108,15 +108,11 @@ bhkHingeConstraint* bhkHingeConstraint::DeletingDtor(unsigned int flag) {
 
 // sub_14109fe60  name: bhkHingeConstraint::~bhkHingeConstraint  // src: LE_MAP (??1bhkHingeConstraint@@UAE@XZ, matched by the vtables it references: bhkHingeConstraint)
 // bhkHingeConstraint scalar-deleting-style dtor thunk: set vptr, base dtor, --g_count, tail-call sub_141091830(this)
-void* bhkHingeConstraint::Destruct() {
+void* bhkHingeConstraint::Destruct() noexcept {
     SKD_FN(14109fe60);
     // vptr is set before the base destructor runs
     *((void**)this) = bhkHingeConstraint_vftable;
-    try {
-        this->bhkSerializable::Kill();
-    } catch (...) {
-        throw;
-    }
+    this->bhkSerializable::Kill();
     --bhkHingeConstraint_iCount;
     return bhkConstraint_dtor_91830(this);
 }

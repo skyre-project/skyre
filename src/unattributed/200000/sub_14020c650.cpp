@@ -4,7 +4,7 @@
 // ((pool->+0x228 + 1)&1) + 0x15 (24-byte buckets) under a spin lock (Sleep(0) while contended); otherwise CAS the
 // state down by one until it sticks.
 #include "types/Struct_140152970.h"
-#include "types/Struct_140152b50.h"
+#include "types/BSResourceEntry.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
 
@@ -20,18 +20,18 @@ struct Bucket {
 };  // 24 bytes
 }
 
-extern "C" void sub_14020c650(Struct_140152b50* node /* src: GUESS (high) */) {
+extern "C" void sub_14020c650(BSResourceEntry* node /* src: GUESS (high) */) {
     if (!node) return;
     Struct_140152970* pool = (Struct_140152970*)BSResource_EntryDB_BSModelDB_D_pInstance;  // src: GUESS (medium)
-    long observedState = node->refCountAndState;  // src: GUESS (medium)
+    long observedState = node->refCount;  // src: GUESS (medium)
     for (;;) {
         long expected = observedState;  // src: GUESS (medium)
         if (expected == 0x30000001) {
             // last reference on a pooled node: move it to the released state
-            observedState = _InterlockedCompareExchange((volatile long*)&node->refCountAndState, 0x40000000, expected);
+            observedState = _InterlockedCompareExchange((volatile long*)&node->refCount, 0x40000000, expected);
             if (observedState == expected) break;
         } else {
-            observedState = _InterlockedCompareExchange((volatile long*)&node->refCountAndState, expected - 1, expected);
+            observedState = _InterlockedCompareExchange((volatile long*)&node->refCount, expected - 1, expected);
             if (observedState == expected) return;
         }
     }
@@ -44,7 +44,7 @@ extern "C" void sub_14020c650(Struct_140152b50* node /* src: GUESS (high) */) {
     }
     _mm_mfence();
     *(char**)bucket->tail = (char*)node;
-    bucket->tail = (char**)&node->unk18;
+    bucket->tail = (char**)&node->next;
     bucket->lock = 0;
     _mm_mfence();
 }

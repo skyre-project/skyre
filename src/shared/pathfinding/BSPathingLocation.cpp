@@ -352,16 +352,8 @@ struct Temp19 {
 
 }
 namespace {
-// Struct_1411b7d40_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// BSPathingLocation: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of BSPathingLocation at the same offsets
-struct Struct_1411b7d40_self {
-    unsigned char _pad_0[0x20];
-    void* pathingCell;  // 20
-    unsigned char _pad_28[0x2];
-    unsigned char flags;  // 2A
-    unsigned char _pad_2B[0x5];
-};
-static_assert(sizeof(Struct_1411b7d40_self) == 0x30, "Struct_1411b7d40_self layout");
 }
 extern "C" int crt_sprintf_s_18990(char* buffer, size_t size, const char* format, ...);  // 140118990
 // 140118990: sprintf_s
@@ -1074,7 +1066,7 @@ char BSPathingLocation::ResolveNavMeshInfoOnly() {
 // sub_1411b7d40: returns true if (a1+0x2A)&2, else vcall [a1+0x20]->vt[0x38] (false if null).
 bool BSPathingLocation::QValid() {
     SKD_FN(1411b7d40);
-    Struct_1411b7d40_self* self /* src: GUESS (high) */ = (Struct_1411b7d40_self*)this;
+    BSPathingLocation* self /* src: GUESS (high) */ = (BSPathingLocation*)this;
     bool result = true;  // src: GUESS (medium)
     // Flag bit 0x2 at +0x2A short-circuits; otherwise the child decides.
     if ((self->flags & 2) == 0) {

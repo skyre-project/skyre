@@ -1,18 +1,10 @@
-// name: DisableFunctor_Init  // src: GUESS (confidence: medium) (atexit target sub_1417af6b0 is the DisableFunctor global's destructor; callee registers into a handler table)
-// sub_1400c8c30 -- static-initializer thunk: one-shot init helper call(s) on a global, then register the
-// global's atexit destructor. -2 EH frame modelled as try/catch(...){throw;} (small leaf thunk).
-#include <stdlib.h>
-#include "global_names.h"
+// name: SkyrimScript::ConcreteDelayFunctorFactory<DisableFunctor, 4>::StaticInit  // src: EXE (the object it constructs is the static one of SkyrimScript::ConcreteDelayFunctorFactory<DisableFunctor, 4>, by its RTTI)
+#include "delay_functor_factory.h"
 
-extern "C" void SkyrimScript_DelayFunctorFactory_RegisterFactory(unsigned int n, void* desc);  // 1409b2970
-extern "C" void dtor_1417af6b0(void);
-extern "C" char DAT_1420bcc50[];
+extern "C" char DAT_1419a81c8[];
+extern "C" delay_functor_factory::Factory<4, SkyrimScript_ConcreteDelayFunctorFactory_SkyrimScript_DisableFunctor_4_vftable> DAT_1420bcc50;
+extern "C" void SkyrimScript_ConcreteDelayFunctorFactory_DisableFunctor_4_dtor();  // 1417af6b0
 
-extern "C" void sub_1400c8c30(void) {
-  try {
-    SkyrimScript_DelayFunctorFactory_RegisterFactory(0x4, g_SkyrimScript_ConcreteDelayFunctorFactory_SkyrimScript_DisableFunctor_4);
-  } catch (...) {
-    throw;
-  }
-  atexit(dtor_1417af6b0);
+extern "C" void sub_1400c8c30() {
+    g_SkyrimScript_ConcreteDelayFunctorFactory_SkyrimScript_DisableFunctor_4.ConstructStatic(SkyrimScript_ConcreteDelayFunctorFactory_DisableFunctor_4_dtor);
 }

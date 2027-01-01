@@ -2,12 +2,11 @@
 // Layout: types/PathManagerPositionPlayerAdapter.h
 #include "mem_context.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
-#include "types/Struct_140650a90.h"
+#include "types/BSPathManager.h"
 #include "types/PathManagerPositionPlayerAdapter.h"
 #include <intrin.h>
 #include <windows.h>
 #include <stdint.h>
-#include "types/Struct_1411f2e50.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -19,7 +18,7 @@ struct Struct_140650a10_sub_1404d45c0 {
 }
 extern "C" unsigned DAT_14369a278;
 extern "C" void* BSPathManager_GetSingleton(void);  // 1404d45c0
-extern "C" void sub_1411f3cc0(Struct_1411f2e50*);
+extern "C" void sub_1411f3cc0(BSPathManager*);
 // CleanupObjectOnZeroState
 namespace {
 struct TagScope {
@@ -72,7 +71,7 @@ BSEventNotifyControl PathManagerPositionPlayerAdapter::ProcessEvent(PositionPlay
         ((Struct_140650a10_sub_1404d45c0*)(BSPathManager_GetSingleton()))->unk09 = 1;
     } else if (*((int*)cmd) == 2) {
         // command 2: run the helper on the singleton, then clear the flag byte
-        Struct_1411f2e50* obj = (Struct_1411f2e50*)BSPathManager_GetSingleton();  // object passed to the helper (src: GUESS (low))
+        BSPathManager* obj = (BSPathManager*)BSPathManager_GetSingleton();  // object passed to the helper (src: GUESS (low))
         sub_1411f3cc0(obj);  // src: GUESS (low)
         ((Struct_140650a10_sub_1404d45c0*)(BSPathManager_GetSingleton()))->unk09 = 0;
     }
@@ -86,8 +85,8 @@ BSEventNotifyControl PathManagerPositionPlayerAdapter::ProcessEvent_140650a90() 
     unsigned* tag = (unsigned*)((char*)((void**)__readgsqword(0x58))[(*(int*)&g_tls_index)] + 0x768);  // src: GUESS (medium)
     TagScope_140650a90 s(tag, 0x4b);
     // sub_1404d45c0 is PathingManager::GetSingleton
-    Struct_140650a90* pathingManager = (Struct_140650a90*)BSPathManager_GetSingleton();  // src: GUESS (medium)
-    pathingManager->isPaused = 1;
+    BSPathManager* pathingManager = (BSPathManager*)BSPathManager_GetSingleton();  // src: GUESS (medium)
+    pathingManager->forceImmediate = 1;
     return BSEventNotifyControl::kContinue;
 }
 
@@ -98,8 +97,8 @@ BSEventNotifyControl PathManagerPositionPlayerAdapter::HandleEvent() {
     unsigned* slot = &tls_memContext;  // src: GUESS (medium) TLS tag slot
     TagScope_140650af0 tagScope(slot);  // src: GUESS (medium) RAII guard restoring the tag
     // sub_1404d45c0 is PathingManager::GetSingleton (known name from the caller list)
-    Struct_140650a90* pathingManager = (Struct_140650a90*)BSPathManager_GetSingleton();  // src: GUESS (medium) PathingManager singleton
-    pathingManager->isPaused = 0;
+    BSPathManager* pathingManager = (BSPathManager*)BSPathManager_GetSingleton();  // src: GUESS (medium) PathingManager singleton
+    pathingManager->forceImmediate = 0;
     return BSEventNotifyControl::kContinue;
 }
 
@@ -109,8 +108,8 @@ BSEventNotifyControl PathManagerPositionPlayerAdapter::ProcessTESWaitStartEvent(
     ModuleTlsBlock** threadLocals = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
     int* tagField = (int*)&threadLocals[(*(int*)&g_tls_index)]->memContext;  // src: GUESS (medium)
     TagScope_140650b50 tagGuard(tagField);  // src: GUESS (medium)
-    Struct_140650a90* pathingMgr = (Struct_140650a90*)BSPathManager_GetSingleton();  // src: GUESS (medium) (known name PathingManager::GetSingleton)
-    pathingMgr->isPaused = 1;
+    BSPathManager* pathingMgr = (BSPathManager*)BSPathManager_GetSingleton();  // src: GUESS (medium) (known name PathingManager::GetSingleton)
+    pathingMgr->forceImmediate = 1;
     return BSEventNotifyControl::kContinue;
 }
 
@@ -119,8 +118,8 @@ BSEventNotifyControl PathManagerPositionPlayerAdapter::ProcessTESWaitStartEvent(
 BSEventNotifyControl PathManagerPositionPlayerAdapter::ProcessEvent_140650bb0() {
     SKD_FN(140650bb0);
     AutoMemContext scope(MC_NM_SYSTEM);
-    Struct_140650a90* result = (Struct_140650a90*)BSPathManager_GetSingleton();  // src: GUESS (medium) returned object; byte +9 is cleared
-    result->isPaused = 0;
+    BSPathManager* result = (BSPathManager*)BSPathManager_GetSingleton();  // src: GUESS (medium) returned object; byte +9 is cleared
+    result->forceImmediate = 0;
     return BSEventNotifyControl::kContinue;
 }
 

@@ -1,6 +1,5 @@
 // noCreationsDownloadedCallback: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/noCreationsDownloadedCallback.h
-#include "types/Struct_140378e80.h"
 #include "types/MemoryManager.h"
 #include "types/noCreationsDownloadedCallback.h"
 #include <stdint.h>
@@ -9,6 +8,7 @@
 #include <intrin.h>
 #include "types/InterfaceStrings.h"
 #include "global_names.h"  // global names
+#include "creator_managers.h"
 
 namespace {
 // Struct_140606ec0_cloned: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -43,27 +43,14 @@ extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
 extern "C" void MarketplaceMenu_StartForMissingContent(void* a1);  // 14057ebe0
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 140eb1040
-extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140eb11e0
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void BSTScatterTable_Clear_On();  // 14174a6d0
 extern "C" unsigned int DAT_1420baf10;
 extern "C" unsigned int DAT_1420baf14;
 extern "C" unsigned int DAT_1420baf18;
-extern "C" char DAT_14207e584[];
 extern "C" char* DAT_1421a05c0;
 extern "C" InterfaceStrings* DAT_1421a05c8;  // class: InterfaceStrings (src: COMMONLIB InterfaceStrings::Singleton; layout checked against the original constructor)
-extern "C" char DAT_1431dff88[];
-extern "C" unsigned long long DAT_1431dff8c;
-extern "C" unsigned int DAT_1431dff94;
-extern "C" void* DAT_1431dff98;
-extern "C" char* DAT_1431e0120;
-extern "C" int DAT_1431e0128;
 extern "C" char DAT_143220800[];
-extern "C" __declspec(thread) int _Init_thread_epoch;
 namespace {
 
 struct QueueEntry {
@@ -115,29 +102,18 @@ void noCreationsDownloadedCallback::Run(char mode /* src: GUESS (low) */) {
     InterfaceStrings* lookupCtx = g_pInterfaceStrings;  // src: GUESS (medium) (source context, key read at +0x48)
     Struct_140606ec0_cloned* cloned = nullptr;
 
-    if (MenuManager_FindOrCreateMenuRecord_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&MenuManager_FindOrCreateMenuRecord_guard);
-        if (MenuManager_FindOrCreateMenuRecord_guard == -1) {
-            memset(MenuManager_FindOrCreateMenuRecord_static_data_2, 0, 0x1A0);
-            MenuManager_FindOrCreateMenuRecord_static_qword = 0;
-            MenuManager_FindOrCreateMenuRecord_static_int = 0;
-            MenuManager_FindOrCreateMenuRecord_static_pFactoryEntry = MenuManager_FindOrCreateMenuRecord_static_data;
-            MenuManager_FindOrCreateMenuRecord_static_pFactoryEntry_2 = nullptr;
-            crt_atexit(BSTScatterTable_Clear_On);
-            crt_Init_thread_footer(&MenuManager_FindOrCreateMenuRecord_guard);
-        }
-    }
+    creator_managers::UIMessageData* messageData = creator_managers::UIMessageData::GetSingleton();
 
     unsigned int hash = 0;
     BSCRC32_CRC_8Bytes(&hash, (uint64_t)lookupCtx->bsUIMessageData.data);
 
-    char* table = MenuManager_FindOrCreateMenuRecord_static_pFactoryEntry_2;
+    char* table = ((char*)messageData->creators.entries);
     if (table) {
-        unsigned int mask = static_cast<unsigned int>(MenuManager_FindOrCreateMenuRecord_static_qword) - 1;
+        unsigned int mask = messageData->creators.capacity - 1;
         Struct_140606ec0_slot* slot = (Struct_140606ec0_slot*)(table + 0x18ULL * static_cast<unsigned long long>(hash & mask));
         if (slot->next != 0) {
             unsigned long long key = (uint64_t)lookupCtx->bsUIMessageData.data;
-            void* sentinel = MenuManager_FindOrCreateMenuRecord_static_pFactoryEntry;
+            void* sentinel = ((void*)messageData->creators.sentinel);
             while (slot->key != key) {
                 slot = (Struct_140606ec0_slot*)slot->next;
                 if (slot == sentinel) {

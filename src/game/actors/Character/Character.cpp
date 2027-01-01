@@ -1,6 +1,7 @@
 // Character: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/Character.h
 #include "types/BipedAnim.h"
+#include "types/PackageTarget.h"
 #include "types/bhkNiCollisionObject.h"
 #include "types/NiRefObject.h"
 #include "types/ExtraDataList.h"
@@ -602,7 +603,7 @@ void* Character::InitiateVampireFeedPackage_14073a320(Actor* actor /* src: GUESS
     PackageLocation_SetLocReference(packInit, self);
     feedPackage->SetPackageLocation((PackageLocation*)packInit);
     PackageTarget_ctor(eventBlock);
-    feedPackage->SetPackageTarget((Struct_1404a5840*)eventBlock);
+    feedPackage->SetPackageTarget((PackageTarget*)eventBlock);
     feedPackage->procedureType = 0x1b;
     PackageTarget_SetTargType((unsigned char*)(*(char**)&feedPackage->packTarg), 0);
     PackageTarget_SetTargReference((char*)feedPackage->packTarg, actor);
@@ -652,7 +653,7 @@ void* Character::InitiateCannibal(Actor* actor /* src: GUESS (medium) (passed to
     PackageLocation_SetLocReference(cond, self);
     pkg->SetPackageLocation((PackageLocation*)cond);
     PackageTarget_ctor(sched);
-    pkg->SetPackageTarget((Struct_1404a5840*)sched);
+    pkg->SetPackageTarget((PackageTarget*)sched);
     pkg->procedureType = 0x2d;
     PackageTarget_SetTargType((unsigned char*)pkg->packTarg, 0);
     PackageTarget_SetTargReference((char*)pkg->packTarg, actor);

@@ -76,15 +76,6 @@ struct M128IU {
 }
 extern "C" void sub_140e291b0(char* subObj /* src: GUESS (low) */, char* screenX /* src: GUESS (low) */, char* screenY /* src: GUESS (low) */);
 extern "C" void GFxPathPacker_SetMoveTo(void* path, int deltaX, int deltaY, unsigned int flags);  // 140e2b620
-namespace {
-// Struct_140e074e0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140e074e0_a1 {
-    unsigned char _pad_0[0x18];
-    unsigned long long unk18;  // 18
-};
-static_assert(sizeof(Struct_140e074e0_a1) == 0x20, "Struct_140e074e0_a1 layout");
-}
-
 // sub_140e06d70  name: GFxDrawingContext::PackPath  // src: GUESS (confidence: medium) (if the path packer has edges, calls GFxPathPacker::Pack into the shape's path arrays)
 // sub_140e06d70: forwards sub-object at +0x18 and fields of *(+0x10) to sub_140e29220 when count at +0x50 is non-zero.
 void GFxDrawingContext::PackPath() {
@@ -182,7 +173,7 @@ uint64_t GFxDrawingContext::GRenderer_ClearPointer18_Stub() {
 // Clears the 64-bit field at +0x18 and returns 0.
 uint64_t GFxDrawingContext::fk09_ClearQword18() {
     SKD_FN(140e074e0);
-    Struct_140e074e0_a1* object = (Struct_140e074e0_a1*)this;
-    object->unk18 = 0;
+    GFxDrawingContext* object = (GFxDrawingContext*)this;
+    (*(unsigned long long*)&object->PathPacker_Fill0) = 0;
     return 0;
 }

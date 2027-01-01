@@ -32,7 +32,7 @@ struct BGSHavokGeometryAttach : public BSAttachTechniques__BSAttachTechnique {
     // flat union member was: const BGSHavokGeometryAttach_vtbl* vtbl;      // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD long long Attach_1401f6c30();            // sub_1401f6c30
+    __declspec(noinline) long long Attach_1401f6c30() noexcept;            // sub_1401f6c30
     SKD_METHOD __int64 Detach_1401f6c60();              // sub_1401f6c60
     SKD_METHOD BGSHavokGeometryAttach* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1401f7ce0
 };

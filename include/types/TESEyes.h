@@ -104,7 +104,7 @@ struct TESEyes : public TESForm, public TESFullName, public TESTexture {
     uint32_t pad44;                           // 44  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD TESEyes* Construct();                    // sub_1403b2eb0
+    __declspec(noinline) TESEyes* Construct();                    // sub_1403b2eb0
     SKD_METHOD void** Destruct();                       // sub_1403b2f40
     SKD_METHOD TESEyes* DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */);       // sub_1403b32b0
 };

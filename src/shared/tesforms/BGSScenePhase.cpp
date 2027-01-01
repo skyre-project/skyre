@@ -11,7 +11,7 @@
 #include "types/_A0xa86607c4__ScenePhaseResultsCallBack.h"
 #include "types/MemoryManager.h"
 #include "types/ScriptEventSourceHolder.h"
-#include "types/Struct_1403ba390.h"
+#include "types/ConditionCheckParams.h"
 #include <intrin.h>
 #include <windows.h>
 #include "types/BGSLoadGameBuffer.h"
@@ -107,25 +107,7 @@ struct Struct_1403adff0_result {
 static_assert(sizeof(Struct_1403adff0_result) == 0xB8, "Struct_1403adff0_result layout");
 }
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned int key);  // 1401e5860
-namespace {
-// Struct_1403adc90_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403adc90_self {
-    unsigned char _pad_0[0x8];
-    unsigned char completionConditions[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BGSScenePhase)
-};
-static_assert(sizeof(Struct_1403adc90_self) == 0x10, "Struct_1403adc90_self layout");
-}
 extern "C" void TESCondition_ClearAllConditionItems(void* p);  // 1404a6d90
-namespace {
-// Struct_1403ae090_obj: a record only this function uses, as far as it is known; src: SHAPE (used as BGSScenePhase by the code it comes from or goes to, field names from there)
-struct Struct_1403ae090_obj {
-    unsigned char _pad_0[0x10];
-    unsigned char active[0x1];           // 10  src: SHAPE (embedded object: address only)
-    unsigned char scriptEndRun[0x1];           // 11  src: SHAPE (embedded object: address only)
-    unsigned char runEnd[0x6];           // 12  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1403ae090_obj) == 0x18, "Struct_1403ae090_obj layout");
-}
 extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n, unsigned elementSize, unsigned flags);  // 140639f00
 // 140639f00
 namespace {
@@ -331,7 +313,7 @@ void BGSScenePhase::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer /* name src: FO
 // sub_1403adc90  name: BGSScenePhase::ClearData  // src: FO4_PDB (?ClearData@BGSScenePhase@@QEAAXXZ, best candidate within its source file (tools: small pool), confidence: low: score 6.4, 6.4 above the next one)
 void BGSScenePhase::ClearData() {
     SKD_FN(1403adc90);
-    Struct_1403adc90_self* self /* src: GUESS (low) */ = (Struct_1403adc90_self*)this;
+    BGSScenePhase* self /* src: GUESS (low) */ = (BGSScenePhase*)this;
     TESCondition_ClearAllConditionItems(self);
     TESCondition_ClearAllConditionItems(&self->completionConditions);
 }
@@ -341,7 +323,7 @@ void BGSScenePhase::ClearData() {
 // sub_1403ae090: three sequential calls to sub_140639f00 on (obj+0x12, obj+0x11, obj+0x10) with buf=buf.
 long long BGSScenePhase::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */) {
     SKD_FN(1403ae090);
-    Struct_1403ae090_obj* obj /* src: GUESS (low) */ = (Struct_1403ae090_obj*)this;
+    BGSScenePhase* obj /* src: GUESS (low) */ = (BGSScenePhase*)this;
     Fn5 f = (Fn5)BGSSaveGameBuffer_SaveDataEndian;  // src: GUESS (high)
     f(buf, &obj->runEnd, 1, 1, 0);
     f(buf, &obj->scriptEndRun, 1, 1, 0);

@@ -47,7 +47,7 @@ struct BGSSaveLoadGame {
     SKD_METHOD bool IsFormUnloaded(unsigned int id /* src: GUESS (medium) */); // sub_140618150
     SKD_METHOD unsigned char RemoveChange(TESForm* form /* src: GUESS (high) */, int extra /* src: GUESS (low) */);  // sub_140616e80
     SKD_METHOD unsigned CheckInitialData(NiBinaryStream* readCtx /* src: GUESS (low) */, Struct_140619cd0* rec__p, Opaque_140619cd0_saveCtx* saveCtx /* src: GUESS (low) */);        // sub_140619cd0
-    static SKD_METHOD void Create();                    // sub_140615500
+    static __declspec(noinline) void Create();                    // sub_140615500
     SKD_METHOD void RevertCurrentChanges(BGSSaveLoadChangesMap* newMap /* src: GUESS (medium) */, void* ctx__p); // sub_140615690
     SKD_METHOD void InitForms(bool flag /* src: GUESS (medium) */);               // sub_140615af0
     SKD_METHOD unsigned int LoadCell(TESObjectCELL* cell /* src: GUESS (medium) */, BGSLoadGameBuffer* loadBuffer /* src: GUESS (medium) */);           // sub_1406167c0

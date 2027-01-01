@@ -21,17 +21,13 @@ extern "C" char DAT_141afa870[];
 extern "C" char* bnet_Url_ctor(char* self);  // 1413e5980
 extern "C" void bnet_Url_AppendParameter(void* a, void* unused, void* c);  // 1413e5fe0
 
-extern "C" __int64* sub_14143e1b0(void* unusedArg /* src: GUESS (low) */, __int64* urlOut /* src: GUESS (medium) */, Struct_14143e1b0_a3* externalId /* src: GUESS (medium) */) {
+extern "C" __int64* sub_14143e1b0(void* unusedArg /* src: GUESS (low) */, __int64* urlOut /* src: GUESS (medium) */, Struct_14143e1b0_a3* externalId /* src: GUESS (medium) */) throw(...) {
     volatile int st = 0;
-    try {
-        ((char* (*)(__int64*, char*))(void*)bnet_Url_ctor)(urlOut, str_catalogCategoryPaths);
-        st = 1;
-        char* unk00 = externalId->bufferStart;
-        if (externalId->bufferEnd == (long long)externalId->bufferStart)
-            unk00 = (char*)&externalId->inlineBuffer;
-        bnet_Url_AppendParameter(urlOut, str_catalogExternalId, unk00);
-    } catch (...) {
-        throw;
-    }
+    ((char* (*)(__int64*, char*))(void*)bnet_Url_ctor)(urlOut, str_catalogCategoryPaths);
+    st = 1;
+    char* unk00 = externalId->bufferStart;
+    if (externalId->bufferEnd == (long long)externalId->bufferStart)
+        unk00 = (char*)&externalId->inlineBuffer;
+    bnet_Url_AppendParameter(urlOut, str_catalogExternalId, unk00);
     return urlOut;
 }

@@ -307,36 +307,32 @@ __int64 StatsNode::ResetChildStats(float value /* src: GUESS (low) */) {
 // Lazy static init of a thread-guarded table, then a float-scaled update and a per-slot callback loop over this+0x28.
 void StatsNode::Update() {
     SKD_FN(140980820);
-    try {
-        BSIntrusiveRefCounted* ref = (BSIntrusiveRefCounted*)this->node3D;  // src: GUESS (low)
-        if (ref) {
-            IAnimationGraphManagerHolder_SetAnimationGraphTargets_53cb0(this, (NiNode*)ref);
-            IAnimationGraphManagerHolder_UpdateAnimationGraphManager_53f00(this, 0.0f);
-            ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-            if (ImageSpaceEffectTemporalAA_Render_guard > tls->initThreadEpoch) {
-                crt_Init_thread_header(&ImageSpaceEffectTemporalAA_Render_guard);
-                if (ImageSpaceEffectTemporalAA_Render_guard == -1) {
-                    MersenneTwister_ctor(g_MersenneTwister);
-                    crt_atexit(AtExit_SharedRandomGenerator);
-                    crt_Init_thread_footer(&ImageSpaceEffectTemporalAA_Render_guard);
-                }
-            }
-            unsigned roll = BSRandom_UnsignedInt(g_MersenneTwister, 0xFFFFFFFFu);  // src: GUESS (medium)
-            float scaled = (float)(long long)roll * kFloat_2p328306em10;  // src: GUESS (medium)
-            IAnimationGraphManagerHolder_UpdateAnimationGraphManager_53f00(this, scaled);
-            BSIntrusiveRefCounted* obj = (BSIntrusiveRefCounted*)this->parentNode;  // src: GUESS (low)
-            if (obj) {
-                (*(void (**)(void*, void*, bool))(*(char**)obj + 0x1a8))(obj, this->node3D, true);
-            }
-            for (unsigned i = 0; i < this->linkLines.size; i++) {
-                Struct_140980820_entry* entry = ((Struct_140980820_entry*)this->linkLines.items[i]);  // src: GUESS (medium)
-                if (entry) {
-                    NiNode* owner = (NiNode*)entry->rootNode;  // src: GUESS (low)
-                    if (owner) IAnimationGraphManagerHolder_SetAnimationGraphTargets_53cb0((SimpleAnimationGraphManagerHolder*)entry, owner);
-                }
+    BSIntrusiveRefCounted* ref = (BSIntrusiveRefCounted*)this->node3D;  // src: GUESS (low)
+    if (ref) {
+        IAnimationGraphManagerHolder_SetAnimationGraphTargets_53cb0(this, (NiNode*)ref);
+        IAnimationGraphManagerHolder_UpdateAnimationGraphManager_53f00(this, 0.0f);
+        ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
+        if (ImageSpaceEffectTemporalAA_Render_guard > tls->initThreadEpoch) {
+            crt_Init_thread_header(&ImageSpaceEffectTemporalAA_Render_guard);
+            if (ImageSpaceEffectTemporalAA_Render_guard == -1) {
+                MersenneTwister_ctor(g_MersenneTwister);
+                crt_atexit(AtExit_SharedRandomGenerator);
+                crt_Init_thread_footer(&ImageSpaceEffectTemporalAA_Render_guard);
             }
         }
-    } catch (...) {
-        throw;
+        unsigned roll = BSRandom_UnsignedInt(g_MersenneTwister, 0xFFFFFFFFu);  // src: GUESS (medium)
+        float scaled = (float)(long long)roll * kFloat_2p328306em10;  // src: GUESS (medium)
+        IAnimationGraphManagerHolder_UpdateAnimationGraphManager_53f00(this, scaled);
+        BSIntrusiveRefCounted* obj = (BSIntrusiveRefCounted*)this->parentNode;  // src: GUESS (low)
+        if (obj) {
+            (*(void (**)(void*, void*, bool))(*(char**)obj + 0x1a8))(obj, this->node3D, true);
+        }
+        for (unsigned i = 0; i < this->linkLines.size; i++) {
+            Struct_140980820_entry* entry = ((Struct_140980820_entry*)this->linkLines.items[i]);  // src: GUESS (medium)
+            if (entry) {
+                NiNode* owner = (NiNode*)entry->rootNode;  // src: GUESS (low)
+                if (owner) IAnimationGraphManagerHolder_SetAnimationGraphTargets_53cb0((SimpleAnimationGraphManagerHolder*)entry, owner);
+            }
+        }
     }
 }

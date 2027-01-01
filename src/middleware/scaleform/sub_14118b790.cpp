@@ -1,7 +1,7 @@
 // name: GPrimitiveBufferD3D1x::DrawIndexedTriList_Split  // src: GUESS (confidence: medium) (draws a triangle list at once or, by the kind of data, in parts that fit into the vertex buffer)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14118b790: if type==1 tail-dispatch vfunc; else tiled vfunc-driven copy loops for types 3 and 2.
-#include "types/Struct_14118b320.h"
+#include "types/GPrimitiveDeviceD3D1x.h"
 
 namespace {
 // Struct_14118b790_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -12,13 +12,13 @@ struct Struct_14118b790_a1 {
 };
 static_assert(sizeof(Struct_14118b790_a1) == 0x78, "Struct_14118b790_a1 layout");
 }
-extern "C" void* D3D1xRenderer_LockVertices(Struct_14118b320* self, unsigned count, unsigned elem);  // 14118d6b0
-extern "C" void* GPrimitiveBufferD3D1x_LockVertices(Struct_14118b320* self, unsigned count, unsigned elem);  // 14118d610
-extern "C" void GPrimitiveBufferD3D1x_CopyIndexedVertices(Struct_14118b320* self, void* p, unsigned a, unsigned b, int c, int d);  // 14118d350
+extern "C" void* D3D1xRenderer_LockVertices(GPrimitiveDeviceD3D1x* self, unsigned count, unsigned elem);  // 14118d6b0
+extern "C" void* GPrimitiveBufferD3D1x_LockVertices(GPrimitiveDeviceD3D1x* self, unsigned count, unsigned elem);  // 14118d610
+extern "C" void GPrimitiveBufferD3D1x_CopyIndexedVertices(GPrimitiveDeviceD3D1x* self, void* p, unsigned a, unsigned b, int c, int d);  // 14118d350
 extern "C" void* crt_memcpy(void* dst, const void* src, unsigned long long n);  // 1415a97ec
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" long long sub_14118b790(Struct_14118b320* self /* src: GUESS (medium) */) {
+extern "C" long long sub_14118b790(GPrimitiveDeviceD3D1x* self /* src: GUESS (medium) */) {
     long long result;
     int i, j, unk8C, instancesLeft, batchCount, remaining;
     unsigned indexSize;

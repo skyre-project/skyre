@@ -34,12 +34,10 @@
 #include "field_vcall_ref_lock_dyn_cast.h"
 #include "types/TESForm.h"
 #include "types/Struct_14077c280.h"
-#include "types/Struct_1406e8240.h"
 #include "types/MemoryManager.h"
 #include "field_vcall_fixed_strings_ref.h"
 #include "types/TESFaction.h"
 #include "types/ActorAlarmRecord.h"
-#include "types/Struct_1401bb0c0.h"
 #include "types/BSTempEffect.h"
 #include "types/ReferenceEffect.h"
 #include "ref28_spin_guards.h"
@@ -516,7 +514,7 @@ static_assert(sizeof(Struct_14077cd80_handleArray) == 0x18, "Struct_14077cd80_ha
 extern "C" bool ModelLoader_IsReferenceQueued(char* a, char* b);  // 140196600
 struct TESObjectCELL;
 extern "C" void Actor_ClearPath(Actor* self);  // 1406a61f0
-extern "C" bool AIProcess_CheckforNewPackage(Struct_1406e8240* self, Actor* a, unsigned char force);
+extern "C" bool AIProcess_CheckforNewPackage(AIProcess* self, Actor* a, unsigned char force);
 extern "C" void Actor_InitializeChairBedQuickPosition(Actor* p);  // 1406790a0
 extern "C" char* DAT_14219e5e8;
 namespace {
@@ -713,7 +711,7 @@ struct Tracker;
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
 extern "C" void Crime_dtor(Tracker* self);  // 1407b6e80
 extern "C" void Crime_ClearActorKnowList(char* self);  // 1407b73d0
-extern "C" void SendHUDMessage_ShowHUDMessage(const char* text, Struct_1401bb0c0* ctx, bool dedupe);  // 140991a30
+extern "C" void SendHUDMessage_ShowHUDMessage(const char* text, const char* ctx, bool dedupe);  // 140991a30
 extern "C" bool Crime_ShouldCrimeBeRemoved(ActorAlarmRecord* self);  // 1407b7550
 extern "C" unsigned char Crime_IsCrimeViolent(char* self);  // 1407b7810
 extern "C" const char* DAT_1420af9e0;
@@ -1493,7 +1491,7 @@ void ProcessLists::Update3DAfterResting() {
                 Actor* obj = resolved;  // src: GUESS (medium)
                 if (obj) {
                     // linked data hung off the object at +0xF8; released before the owner checks
-                    Struct_1406e8240* linkedData = (Struct_1406e8240*)(obj->currentProcess);  // src: GUESS (low)
+                    AIProcess* linkedData = (AIProcess*)(obj->currentProcess);  // src: GUESS (low)
                     if (linkedData) {
                         AIProcess_CheckforNewPackage(linkedData, obj, 1);
                     }

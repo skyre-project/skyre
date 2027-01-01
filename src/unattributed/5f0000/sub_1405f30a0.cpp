@@ -22,20 +22,16 @@ static_assert(sizeof(Struct_1405f30a0_record) == 0x40, "Struct_1405f30a0_record 
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned reserve);  // 14010d710
 extern "C" void BSTArray_BSString_ctor(void* self, void* arg);  // 1405ac9f0
 
-extern "C" void* sub_1405f30a0(Struct_1405f30a0_record* record /* src: GUESS (medium) */, int tag /* src: GUESS (medium) */, const char* src /* src: GUESS (medium) */, int value /* src: GUESS (low) */, Struct_1405ac9f0* arg /* src: GUESS (low) */) {
-    try {
-        record->typeId = tag;
-        record->name = 0;
-        record->nameLength = 0;
-        // BSString::Set(field@+8, src, reserve=0)
-        BSString_Set_0d710(&record->name, src, 0);  // src: GUESS (low)
-        record->initialValue = value;
-        record->unk28 = 0;
-        record->unk30 = 0;
-        // sub-object at +0x38 is initialised from arg
-        BSTArray_BSString_ctor(&record->strings, arg);  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+extern "C" void* sub_1405f30a0(Struct_1405f30a0_record* record /* src: GUESS (medium) */, int tag /* src: GUESS (medium) */, const char* src /* src: GUESS (medium) */, int value /* src: GUESS (low) */, Struct_1405ac9f0* arg /* src: GUESS (low) */) throw(...) {
+    record->typeId = tag;
+    record->name = 0;
+    record->nameLength = 0;
+    // BSString::Set(field@+8, src, reserve=0)
+    BSString_Set_0d710(&record->name, src, 0);  // src: GUESS (low)
+    record->initialValue = value;
+    record->unk28 = 0;
+    record->unk30 = 0;
+    // sub-object at +0x38 is initialised from arg
+    BSTArray_BSString_ctor(&record->strings, arg);  // src: GUESS (low)
     return record;  // src: GUESS (low)
 }

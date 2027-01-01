@@ -13,25 +13,21 @@ extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" void* DAT_1431a4f98;
 extern "C" unsigned int DAT_1431a4fa8;
 
-extern "C" void sub_1417439e0() {
-  try {
+extern "C" void sub_1417439e0() throw(...) {
     char* p = (char*)MiscStatsA;
     if (p) {
-      unsigned int n = g_MiscStatManager_KillSDM_BSTArrayBase;
-      if (n) {
-        do {
-          BSFixedString_Release((clib::BSFixedString*)(p + 8));
-          BSFixedString_Release((clib::BSFixedString*)p);
-          p += 0x20;
-          --n;
-        } while (n);
-      }
-      BSTArrayHeapAllocator_Deallocate((void**)&MiscStatsA);
-      g_MiscStatManager_KillSDM_BSTArrayBase = 0;
+  unsigned int n = g_MiscStatManager_KillSDM_BSTArrayBase;
+  if (n) {
+    do {
+      BSFixedString_Release((clib::BSFixedString*)(p + 8));
+      BSFixedString_Release((clib::BSFixedString*)p);
+      p += 0x20;
+      --n;
+    } while (n);
+  }
+  BSTArrayHeapAllocator_Deallocate((void**)&MiscStatsA);
+  g_MiscStatManager_KillSDM_BSTArrayBase = 0;
     }
     BSTArrayBase_dtor_e0ca0(&g_MiscStatManager_KillSDM_BSTArrayBase);
     BSTArrayHeapAllocator_dtor(&MiscStatsA);
-  } catch (...) {
-    throw;
-  }
 }

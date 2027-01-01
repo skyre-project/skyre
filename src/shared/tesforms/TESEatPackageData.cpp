@@ -91,18 +91,14 @@ void TESEatPackageData::SaveGame(void* buf__p /* src: GUESS (high) */) {
 // Conditionally allocates a 0x18-byte object via the MM singleton, stores it at self->unk08, and runs sub_1404a5460 on it.
 void TESEatPackageData::LoadGame(BGSLoadGameBuffer* buffer /* src: GUESS (medium) */) {
     SKD_FN(1404a0830);
-    try {
-        char bhasLocation /* name src: FO4_PDB */ = 0;  // name was: loadedFlag (GUESS medium) (byte read from the load buffer)
-        buffer->LoadDataEndian(&bhasLocation, 1);
-        if (bhasLocation) {
-            PackageLocation* item = (PackageLocation*)MemoryManager::Instance().Allocate(0x18, 0, false);  // src: GUESS (low) (0x18-byte allocation)
-            if (item)
-                item = PackageLocation_ctor_a3370(item);
-            this->searchLocation = item;
-            item->LoadGame(buffer);
-        }
-    } catch (...) {
-        throw;
+    char bhasLocation /* name src: FO4_PDB */ = 0;  // name was: loadedFlag (GUESS medium) (byte read from the load buffer)
+    buffer->LoadDataEndian(&bhasLocation, 1);
+    if (bhasLocation) {
+        PackageLocation* item = (PackageLocation*)MemoryManager::Instance().Allocate(0x18, 0, false);  // src: GUESS (low) (0x18-byte allocation)
+        if (item)
+            item = PackageLocation_ctor_a3370(item);
+        this->searchLocation = item;
+        item->LoadGame(buffer);
     }
 }
 

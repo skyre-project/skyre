@@ -2,7 +2,7 @@
 // sub_140ac8590: Havok ragdoll/animation controller update; stages per-bone data in the thread lifo allocator, runs the solver step and syncs constraint enable flags.
 #include "types/hkMemoryRouter.h"
 #include "types/hkpConstraintInstance.h"
-#include "types/Struct_140ad84b0.h"
+#include "types/hkbGeneratorOutput__Tracks.h"
 #include "types/Struct_140ac8590.h"
 #include <windows.h>
 #include "global_names.h"  // global names
@@ -280,11 +280,11 @@ long long FindSlot(char* w, char* con) {
 }
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" long long sub_140ac8590(Struct_140ac8590_a1_2* self /* src: GUESS (medium) */, float dt /* src: GUESS (medium) */, char* context /* src: GUESS (medium) */, Struct_140ad84b0** pose /* src: GUESS (medium) */) {
+extern "C" long long sub_140ac8590(Struct_140ac8590_a1_2* self /* src: GUESS (medium) */, float dt /* src: GUESS (medium) */, char* context /* src: GUESS (medium) */, hkbGeneratorOutput__Tracks** pose /* src: GUESS (medium) */) {
     long long result = (long long)((((Struct_140ac8590_a1_3*)self)->ragdoll));
     if (!result || !((char*)self)[0xc6]) return result;
     if (!(dt > 0.0f)) {
-        Struct_140ad84b0* p = *pose;
+        hkbGeneratorOutput__Tracks* p = *pose;
         bool keyframed = p->trackCount > 6 && !(0.0f >= (((Struct_140ac8590_p*)p)->keyframeWeight));
         ((char*)self)[0xc7] = keyframed;
         ((char*)self)[0xc8] = 0;
@@ -315,7 +315,7 @@ extern "C" long long sub_140ac8590(Struct_140ac8590_a1_2* self /* src: GUESS (me
         scratchBuf = (char*)hkLifoAllocator_allocateFromNewSlab(tls2, sz);
     else
         tls2->stack.cur = nxt;
-    Struct_140ad84b0* hdr = *pose;
+    hkbGeneratorOutput__Tracks* hdr = *pose;
     if (hdr->trackCount > 6 && !(0.0f >= (((Struct_140ac8590_p*)hdr)->keyframeWeight))) {
         ((char*)self)[0xc7] = 1;
         int cap = arr.capFlags & 0x3FFFFFFF;
@@ -353,7 +353,7 @@ extern "C" long long sub_140ac8590(Struct_140ac8590_a1_2* self /* src: GUESS (me
         const signed char* bytes = (const signed char*)(src + (((long long)(k + 0xF)) & -16LL));
         for (long long i = 0; i < n3; ++i) ((int*)indexBuf)[i] = bytes[i];
     }
-    Struct_140ad84b0* h2 = *pose;
+    hkbGeneratorOutput__Tracks* h2 = *pose;
     if (h2->trackCount > 7 && !(0.0f >= (((Struct_140ac8590_h2*)h2)->unk88)))
         hkString_memCpy(&self->unk50, (char*)h2 + (short)(((Struct_140ac8590_h2*)h2)->unk84), 8);
     else

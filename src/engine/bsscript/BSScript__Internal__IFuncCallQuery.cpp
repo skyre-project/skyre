@@ -5,7 +5,6 @@
 #include "types/BSScript__Internal__WritableStringTable.h"
 #include "polymorphic_object.h"
 #include "types/BSScript__IVMSaveLoadInterface.h"
-#include "types/Struct_1414aafe0.h"
 #include <stddef.h>
 #include "types/BSScript__Internal__IFuncCallQuery.h"
 #include <intrin.h>
@@ -296,7 +295,7 @@ __int64 BSScript__Internal__IFuncCallQuery::PreSave(char* obj /* src: GUESS (low
     *(void**)&scrap[8] = 0;
     scrapCap = 0;
     BSTArrayBase_ctor(scrapSize);
-    Struct_1414aafe0* dstList = (Struct_1414aafe0*)((void* (*)(void*))(*(const BSScript__IVMSaveLoadInterface_vtbl**)obj)->GetWritableStringTable2)(obj);  // src: GUESS (medium)
+    BSScript__Internal__WritableStringTable* dstList = (BSScript__Internal__WritableStringTable*)((void* (*)(void*))(*(const BSScript__IVMSaveLoadInterface_vtbl**)obj)->GetWritableStringTable2)(obj);  // src: GUESS (medium)
     char ok = ((char (*)(void*, int*, volatile long**, void*, void*, void*, void*))(*(const BSScript__Internal__IFuncCallQuery_vtbl**)this)->GetFunctionCallInfo)(this, &entryCount, (volatile long**)&refCounted, &srcList, tmp, scrap, 0);  // src: GUESS (medium)
     if (refCounted)
         BSScript_Internal_WritableStringTable_AddToStringTableCI(dstList, (void*)&refCounted->name);

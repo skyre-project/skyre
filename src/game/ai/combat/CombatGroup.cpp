@@ -27,12 +27,10 @@
 #include "types/ScriptEventSourceHolder.h"
 #include "types/HighProcessData.h"
 #include "types/Struct_140818d90.h"
-#include "types/Struct_140819800.h"
 #include "types/Struct_14081f450.h"
 #include "types/_nested.h"
 #include "types/Struct_140819190_unk20_el.h"
 #include "types/Character.h"
-#include "types/Struct_14081b810.h"
 #include "types/CombatState.h"
 
 namespace {
@@ -1014,12 +1012,12 @@ bool CombatGroup::CanAddTarget(Actor* arg /* src: GUESS (low) (passed as the tar
 // (data +8, count +0x18) and decrement its 16-bit use count at entry+0xa4.
 void CombatGroup::DecrementAttackerCount(Actor* obj /* src: GUESS (high) */) {
     SKD_FN(140819870);
-    Struct_140819800* self = (Struct_140819800*)this;
+    CombatGroup* self = (CombatGroup*)this;
     char tmp[16];  // src: GUESS (medium) scratch buffer passed to sub_140687400
     int* idp = (int*)((Actor*)obj)->GetActorHandle((unsigned*)tmp);  // src: GUESS (medium) pointer to resolved id
-    unsigned n = self->unk18;  // src: GUESS (high) entry count
+    unsigned n = self->targetArray.size;  // src: GUESS (high) entry count
     if (n != 0) {
-        char* data = (char*)self->unk08;  // src: GUESS (high) entry array base
+        char* data = (char*)self->targetArray.data;  // src: GUESS (high) entry array base
         int id = *idp;  // src: GUESS (medium) resolved id value
         unsigned i = 0;  // src: GUESS (high) loop index
         do {
@@ -1231,7 +1229,7 @@ void CombatGroup::UpdateTargetRecord(void*, Actor* ref /* src: GUESS (medium) (t
 // sub_14081b810: scan a 0xC-stride record table, resolving handles and returning the first match within radius (float) of the target, else 0
 __int64 CombatGroup::CombatGroup_FindFirstRefInRadius(TESObjectREFR* player /* src: GUESS (medium) */, float radius /* src: GUESS (medium) */) {
     SKD_FN(14081b810);
-    Struct_14081b810* searchList /* src: GUESS (medium) */ = (Struct_14081b810*)this;
+    CombatGroup* searchList /* src: GUESS (medium) */ = (CombatGroup*)this;
     unsigned otherPos[6];  // src: GUESS (low)
     unsigned selfPos[8];  // src: GUESS (low)
     __int64 foundRef;  // src: GUESS (medium)
@@ -1241,7 +1239,7 @@ __int64 CombatGroup::CombatGroup_FindFirstRefInRadius(TESObjectREFR* player /* s
 
     unsigned* playerPos = player->GetWorldLocation(selfPos);  // src: GUESS (medium)
     float radiusSq = radius * radius;  // src: GUESS (high)
-    count = searchList->memberCount;
+    count = searchList->memberArray.size;
     if (!count)
         return 0;
     index = 0;
@@ -1249,7 +1247,7 @@ __int64 CombatGroup::CombatGroup_FindFirstRefInRadius(TESObjectREFR* player /* s
     for (;;) {
         bool found = false;
         {
-            unsigned handleKey = *(unsigned*)((char*)searchList->memberHandles + offset);  // src: GUESS (medium)
+            unsigned handleKey = *(unsigned*)((char*)searchList->memberArray.data + offset);  // src: GUESS (medium)
             foundRef = 0;
             ((bool (*)(void* handle, void* out))BSPointerHandleManagerInterface_GetSmartPointer_676c0)(&handleKey, &foundRef);  // src: GUESS (low)
             Character* candidate = (Character*)foundRef;  // src: GUESS (medium) [retyped candidate -> Character: GUESS (confidence: medium), read off the code]

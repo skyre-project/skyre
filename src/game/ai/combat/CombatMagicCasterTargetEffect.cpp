@@ -1,5 +1,6 @@
 // CombatMagicCasterTargetEffect: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatMagicCasterTargetEffect.h
+#include "static_name_hash.h"
 #include "types/CombatInventoryItemMagic.h"
 #include "types/CombatMagicCasterTargetEffect.h"
 #include "types/NiRefObject.h"
@@ -52,9 +53,6 @@ extern "C" unsigned DAT_14369a278;
 extern "C" int DAT_143254724;
 extern "C" unsigned DAT_143254720;
 extern "C" char DAT_1419538b8[];
-extern "C" unsigned int BSCRC32_Hash(const char* s);  // 140854f50
-extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 
 // sub_140837590  name: CombatMagicCasterTargetEffect::CheckStartCast  // src: COMMONLIB (vtable slot 0x6: bool CheckStartCast(CombatController* a_combatController) override)
 // sub_140837590: returns f1(a,b) && !f2(a,b) && f3(a,b), short-circuit, bool result
@@ -163,24 +161,8 @@ bool CombatMagicCasterTargetEffect::CheckShouldEquip(CombatController* apCombatC
 }
 
 // sub_140850e70  name: CombatMagicCasterTargetEffect::GetObjectType  // src: LE_MAP (?GetObjectType@CombatMagicCasterTargetEffect@@UBEIXZ, LE matcher vtable pair, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 3)
-// Lazy per-thread-guarded init of the CombatMagicCasterTargetEffect form id (sub_140850e70).
 unsigned CombatMagicCasterTargetEffect::GetObjectType_140850e70() {
     SKD_FN(140850e70);
-    try {
-        // gs:[0x58] is the TLS array pointer; DAT_14369a278 is this module's TLS slot index
-        Opaque_140850e70_tlsArray* tlsArray = (Opaque_140850e70_tlsArray*)__readgsqword(0x58);  // src: GUESS (medium)
-        // per-thread block for this module, selected by the TLS slot index
-        Struct_140850e70_moduleTls* moduleTls = (Struct_140850e70_moduleTls*)((char**)tlsArray)[g_tls_index];  // src: GUESS (medium)
-        // Fast path: the cached value is valid once the per-thread generation is caught up
-        if (CombatMagicCasterTargetEffect_GetObjectType_50e70_guard <= moduleTls->initThreadEpoch)
-            return CombatMagicCasterTargetEffect_GetObjectType_50e70_static_int;
-        crt_Init_thread_header(&CombatMagicCasterTargetEffect_GetObjectType_50e70_guard);
-        if (CombatMagicCasterTargetEffect_GetObjectType_50e70_guard != -1)
-            return CombatMagicCasterTargetEffect_GetObjectType_50e70_static_int;
-        CombatMagicCasterTargetEffect_GetObjectType_50e70_static_int = BSCRC32_Hash(str_CombatMagicCasterTargetEffect);
-        crt_Init_thread_footer(&CombatMagicCasterTargetEffect_GetObjectType_50e70_guard);
-        return CombatMagicCasterTargetEffect_GetObjectType_50e70_static_int;
-    } catch (...) {
-        throw;
-    }
+    static const unsigned type = BSCRC32_Hash("CombatMagicCasterTargetEffect");
+    return type;
 }

@@ -110,11 +110,7 @@ BGSStoryManagerEventNode* BGSStoryManagerEventNode::DeletingDtor(unsigned int fl
 // sub_1405360c0  name: BGSStoryManagerEventNode::~BGSStoryManagerEventNode  // src: FO4_PDB (??1BGSStoryManagerEventNode@@UEAA@XZ, matched within its source file (tools: small pool), confidence: medium: score 10.0, gap 10.0)
 void** BGSStoryManagerEventNode::Destruct() {
     SKD_FN(1405360c0);
-    try {
-        *((void**)this) = BGSStoryManagerEventNode_vftable;
-        this->ClearData_140536120();
-        return ((void** (*)(void* p))BGSStoryManagerBranchNode_dtor_36020)(this);
-    } catch (...) {
-        throw;
-    }
+    *((void**)this) = BGSStoryManagerEventNode_vftable;
+    this->ClearData_140536120();
+    return ((void** (*)(void* p))BGSStoryManagerBranchNode_dtor_36020)(this);
 }

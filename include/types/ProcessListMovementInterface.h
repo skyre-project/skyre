@@ -36,7 +36,7 @@ struct ProcessListMovementInterface : public IMovementFormIDManager {
     // flat union member was: const ProcessListMovementInterface_vtbl* vtbl; // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void* GetActorMovementInterface(unsigned int aID /* name src: FO4_PDB */);          // sub_140779dd0
+    __declspec(noinline) void* GetActorMovementInterface(unsigned int aID /* name src: FO4_PDB */);          // sub_140779dd0
     SKD_METHOD void ForOneMovementController(unsigned int aID /* name src: FO4_PDB */, void* arFunctor /* name src: FO4_PDB */);     // sub_140779e30
     SKD_METHOD void ForEachMovementController(Opaque_140779f00_dispatchTarget* arFunctor /* name src: FO4_PDB */);        // sub_140779f00
     SKD_METHOD ProcessListMovementInterface* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_14077a030

@@ -95,67 +95,63 @@ extern "C" void ExtraAttachedArrows3D_DataItem_FinishLoadGame(void* elem, NiAVOb
 // Constructs ExtraAttachedArrows3D-style object at obj and resizes its 0x18-stride element array to count entries.
 ExtraAttachedArrows3D* ExtraAttachedArrows3D::DeletingDtor_14017b0d0(unsigned count /* src: GUESS (medium) */) {
     SKD_FN(14017b0d0);
-    try {
-        volatile long** elems;  // src: GUESS (medium)
-        unsigned totalCount;  // src: GUESS (low)
-        unsigned remaining;  // src: GUESS (medium)
-        NiRefObject* elem;  // src: GUESS (medium)
-        unsigned oldCount;  // src: GUESS (medium)
-        unsigned capacity;  // src: GUESS (medium)
-        bool grown;  // src: GUESS (medium)
-        Struct_14017b0d0_arrHdr* arrHdr;  // src: GUESS (medium)
+    volatile long** elems;  // src: GUESS (medium)
+    unsigned totalCount;  // src: GUESS (low)
+    unsigned remaining;  // src: GUESS (medium)
+    NiRefObject* elem;  // src: GUESS (medium)
+    unsigned oldCount;  // src: GUESS (medium)
+    unsigned capacity;  // src: GUESS (medium)
+    bool grown;  // src: GUESS (medium)
+    Struct_14017b0d0_arrHdr* arrHdr;  // src: GUESS (medium)
 
-        this->next = nullptr;
-        *(char**)this = ExtraAttachedArrows3D_vftable;
-        arrHdr = (Struct_14017b0d0_arrHdr*)&this->data;
-        BSTArrayHeapAllocator_ctor((char*)arrHdr);
-        BSTArrayBase_ctor((char*)&arrHdr->count);
-        *(unsigned int*)&this->nextStorage = 0;
-        if (!count) {
-            // Count 0: release every held element reference before resetting.
-            elems = (volatile long**)arrHdr->elems;
-            if (arrHdr->elems) {
-                totalCount = arrHdr->count;
-                if (totalCount) {
-                    remaining = totalCount;
-                    do {
-                        elem = (NiRefObject*)*elems;
-                        if (elem && _InterlockedExchangeAdd((long*)&elem->_refCount, -1) == 1)
-                            elem->DeleteThis();
-                        elems += 3;
-                        --remaining;
-                    } while (remaining);
-                }
+    this->next = nullptr;
+    *(char**)this = ExtraAttachedArrows3D_vftable;
+    arrHdr = (Struct_14017b0d0_arrHdr*)&this->data;
+    BSTArrayHeapAllocator_ctor((char*)arrHdr);
+    BSTArrayBase_ctor((char*)&arrHdr->count);
+    *(unsigned int*)&this->nextStorage = 0;
+    if (!count) {
+        // Count 0: release every held element reference before resetting.
+        elems = (volatile long**)arrHdr->elems;
+        if (arrHdr->elems) {
+            totalCount = arrHdr->count;
+            if (totalCount) {
+                remaining = totalCount;
+                do {
+                    elem = (NiRefObject*)*elems;
+                    if (elem && _InterlockedExchangeAdd((long*)&elem->_refCount, -1) == 1)
+                        elem->DeleteThis();
+                    elems += 3;
+                    --remaining;
+                } while (remaining);
             }
-            goto L18;
         }
-        oldCount = arrHdr->count;
-        if (count == oldCount)
-            goto L18;
-        capacity = arrHdr->capacity;
-        if (count <= capacity) {
-            if (count < oldCount) {
-                ReleaseRefCountedRange_7e7e0((char*)arrHdr, count, oldCount - count);
-                goto L18;
-            }
-            goto L17;
-        }
-        if (capacity)
-            grown = BSTArrayHeapAllocator_Reallocate((void**)arrHdr, count, oldCount, 0, 0, 0x18);
-        else
-            grown = BSTArrayHeapAllocator_Allocate((void**)arrHdr, count, 0x18);
-        if (grown) {
-            oldCount = arrHdr->count;
-        L17:
-            sub_14017e460((char*)arrHdr, oldCount, count - oldCount);
-        L18:
-            arrHdr->count = count;
-            return this;  // src: GUESS (low)
-        }
-        return this;  // src: GUESS (low)
-    } catch (...) {
-        throw;
+        goto L18;
     }
+    oldCount = arrHdr->count;
+    if (count == oldCount)
+        goto L18;
+    capacity = arrHdr->capacity;
+    if (count <= capacity) {
+        if (count < oldCount) {
+            ReleaseRefCountedRange_7e7e0((char*)arrHdr, count, oldCount - count);
+            goto L18;
+        }
+        goto L17;
+    }
+    if (capacity)
+        grown = BSTArrayHeapAllocator_Reallocate((void**)arrHdr, count, oldCount, 0, 0, 0x18);
+    else
+        grown = BSTArrayHeapAllocator_Allocate((void**)arrHdr, count, 0x18);
+    if (grown) {
+        oldCount = arrHdr->count;
+    L17:
+        sub_14017e460((char*)arrHdr, oldCount, count - oldCount);
+    L18:
+        arrHdr->count = count;
+        return this;  // src: GUESS (low)
+    }
+    return this;  // src: GUESS (low)
 }
 
 // sub_14017c330  name: ExtraAttachedArrows3D::~ExtraAttachedArrows3D  // src: COMMONLIB (vtable slot 0x0: ~ExtraAttachedArrows3D() override)
@@ -180,34 +176,32 @@ void ExtraAttachedArrows3D::Destruct() {
     SKD_FN(140189ea0);
     (*(void**)this) = ExtraAttachedArrows3D_vftable;
     unsigned i = 0;  // src: GUESS (medium)
-    try {
-        if (FLD<unsigned>(this, 0x20) != 0) {
-            unsigned saved = tls_memContext;  // src: GUESS (medium)
-            do {
-                Opaque_140189ea0_e* e = (Opaque_140189ea0_e*)(FLD<char*>(this, 0x10) + (unsigned long long)i * 0x18);  // src: GUESS (medium)
-                tls_memContext = MC_GAME_EXTRADATA;
-                NiRef* node = FLD<NiRef*>(e, 0);  // src: GUESS (medium)
-                if (node != 0 && FLD<void*>(node, 0x30) != 0) {
-                    char deferred = TaskQueueInterface_ShouldUseTaskQueue();  // src: GUESS (medium)
-                    if (deferred == 0) {
-                        void* owner = FLD<void*>(FLD<char*>(e, 0), 0x30);  // src: GUESS (medium)
-                        (*(void (**)(void*, void*))(*(char**)owner + 0x1c0))(owner, FLD<char*>(e, 0));
-                    } else {
-                        TaskQueueInterface_QueueNodeDetach(TaskQueueInterface_pInstance, node);  // retail 0x140189f29: rdx = the node (addref'd, queued)
-                    }
+    if (FLD<unsigned>(this, 0x20) != 0) {
+        unsigned saved = tls_memContext;  // src: GUESS (medium)
+        do {
+            Opaque_140189ea0_e* e = (Opaque_140189ea0_e*)(FLD<char*>(this, 0x10) + (unsigned long long)i * 0x18);  // src: GUESS (medium)
+            tls_memContext = MC_GAME_EXTRADATA;
+            NiRef* node = FLD<NiRef*>(e, 0);  // src: GUESS (medium)
+            if (node != 0 && FLD<void*>(node, 0x30) != 0) {
+                char deferred = TaskQueueInterface_ShouldUseTaskQueue();  // src: GUESS (medium)
+                if (deferred == 0) {
+                    void* owner = FLD<void*>(FLD<char*>(e, 0), 0x30);  // src: GUESS (medium)
+                    (*(void (**)(void*, void*))(*(char**)owner + 0x1c0))(owner, FLD<char*>(e, 0));
+                } else {
+                    TaskQueueInterface_QueueNodeDetach(TaskQueueInterface_pInstance, node);  // retail 0x140189f29: rdx = the node (addref'd, queued)
                 }
-                NiRef* ref = FLD<NiRef*>(e, 0);  // src: GUESS (medium)
-                if (ref != 0) {
-                    FLD<NiRef*>(e, 0) = 0;
-                    ReleaseRef(ref);
-                }
-                FLD<unsigned long long>(e, 8) = 0;
-                FLD<unsigned long long>(e, 0x10) = 0;
-                tls_memContext = saved;
-                i++;
-            } while (i < FLD<unsigned>(this, 0x20));
-        }
-    } catch (...) { throw; }
+            }
+            NiRef* ref = FLD<NiRef*>(e, 0);  // src: GUESS (medium)
+            if (ref != 0) {
+                FLD<NiRef*>(e, 0) = 0;
+                ReleaseRef(ref);
+            }
+            FLD<unsigned long long>(e, 8) = 0;
+            FLD<unsigned long long>(e, 0x10) = 0;
+            tls_memContext = saved;
+            i++;
+        } while (i < FLD<unsigned>(this, 0x20));
+    }
     char* it = FLD<char*>(this, 0x10);  // src: GUESS (medium)
     unsigned* count = (unsigned*)((char*)this + 0x20);  // src: GUESS (medium)
     if (it != 0) {

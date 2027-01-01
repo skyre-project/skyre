@@ -126,7 +126,7 @@ struct NiPSysFieldMagnitudeCtlr : public NiPSysModifierFloatCtlr {
     // flat union member was: const NiPSysFieldMagnitudeCtlr_vtbl* vtbl;    // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void** CreateClone(NiCloningProcess* extra /* src: FO4_PDB */ /* src: GUESS (low) */); // sub_140fafbe0
+    __declspec(noinline) void** CreateClone(NiCloningProcess* extra /* src: FO4_PDB */ /* src: GUESS (low) */); // sub_140fafbe0
     SKD_METHOD NiPSysFieldMagnitudeCtlr* Construct_140fafdc0(const char* name /* src: GUESS (low) */); // sub_140fafdc0
     SKD_METHOD NiPSysFieldMagnitudeCtlr* NiParticle();  // sub_140fafdf0
     SKD_METHOD bool InterpTargetIsCorrectType(NiObjectNET* ctx /* src: FO4_PDB */ /* src: GUESS (low) */);           // sub_140fafe20

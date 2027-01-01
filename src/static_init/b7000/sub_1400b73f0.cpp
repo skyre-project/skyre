@@ -1,14 +1,10 @@
 // name: FixedString_HKHealthPotion_Init  // src: EXE (constructs the BSFixedString at 1432564d0 from "HKHealthPotion")
-// sub_1400b73f0 -- static-initializer thunk: init(&DAT_obj, desc), then atexit(dtor).
-// Template family e18b; body identical, only the global / descriptor / helper / dtor addresses differ (see tricks.md).
-#include <stdlib.h>
+#include "static_object.h"
 #include "global_names.h"  // global names
 
-extern "C" void BSFixedString_ctor_b0f90(void* obj, const void* desc);  // 140eb0f90
-extern "C" void dtor_1417a6320(void);
 extern "C" char DAT_1432564d0[];
+extern "C" void sub_1417a6320();
 
-extern "C" void sub_1400b73f0(void) {
-  BSFixedString_ctor_b0f90(g_strHKHealthPotion, "HKHealthPotion");
-  atexit((void(*)(void))dtor_1417a6320);
+extern "C" void sub_1400b73f0() {
+    static_object::String(g_strHKHealthPotion, "HKHealthPotion", sub_1417a6320);
 }

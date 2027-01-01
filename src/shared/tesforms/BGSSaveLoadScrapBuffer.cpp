@@ -10,15 +10,11 @@
 unsigned long long* BGSSaveLoadScrapBuffer::AllocateBuffer(unsigned int allocSize /* src: GUESS (low) */) {
     SKD_FN(140638080);
     BGSSaveLoadScrapBuffer* owner /* src: GUESS (low) */ = this;
-    try {
-        owner->size = allocSize;
-        AutoMemContext tag(MC_GAME_SAVELOAD);
-        ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(0);  // src: GUESS (medium)
-        owner->scrapHeap = heap;
-        unsigned long long* block = heap->Allocate((unsigned long long)allocSize, 8);  // src: GUESS (low)
-        owner->buffer = block;
-        return block;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    owner->size = allocSize;
+    AutoMemContext tag(MC_GAME_SAVELOAD);
+    ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(0);  // src: GUESS (medium)
+    owner->scrapHeap = heap;
+    unsigned long long* block = heap->Allocate((unsigned long long)allocSize, 8);  // src: GUESS (low)
+    owner->buffer = block;
+    return block;  // src: GUESS (low)
 }

@@ -10,12 +10,8 @@ extern "C" unsigned long DAT_14325a844;
 
 extern "C" void sub_140bd96a0(Opaque_140bd96a0_payload* payload /* src: GUESS (low) */) noexcept {
     if (payload) {
-        try {
-            // TLS slot holds the per-thread object; +0x58 is the subobject that receives the call
-            char* subobj = *(char**)((char*)TlsGetValue(hkMemoryRouter_s_memoryRouter) + 0x58);  // src: GUESS (medium)
-            (*(void (**)(void*, void*, int))(*(char**)subobj + 0x10))(subobj, payload, 0x10);
-        } catch (...) {
-            throw;
-        }
+        // TLS slot holds the per-thread object; +0x58 is the subobject that receives the call
+        char* subobj = *(char**)((char*)TlsGetValue(hkMemoryRouter_s_memoryRouter) + 0x58);  // src: GUESS (medium)
+        (*(void (**)(void*, void*, int))(*(char**)subobj + 0x10))(subobj, payload, 0x10);
     }
 }

@@ -15,17 +15,13 @@
 #include <stddef.h>
 #include <string.h>
 #include "types/Character.h"
-#include "types/Struct_140818870.h"
 #include "field_vcall_fixed_strings_ref.h"
 #include "types/Actor.h"
-#include "types/Struct_140818d00.h"
 #include "skd_ints.h"
-#include "types/Struct_140819800.h"
 #include <float.h>
 #include "ref_handle.h"
 #include "types/CombatController.h"
 #include "types/DetectionState.h"
-#include "types/Struct_14081b810.h"
 #include <windows.h>
 #include "types/CombatGroupRecord.h"
 #include "types/BSHandleRefObject.h"
@@ -33,7 +29,7 @@
 #include "types/Pathing.h"
 #include "types/Struct_14081d020.h"
 #include "types/Struct_1408c69a0.h"
-#include "types/Struct_1408c78c0.h"
+#include "types/CombatSearchLocation.h"
 #include "types/TESRace.h"
 #include "types/TESForm.h"
 #include "types/Struct_14081f450.h"
@@ -2433,14 +2429,14 @@ bool CombatGroup::AddTarget(TESObjectREFR* target) {
 // for an entry whose first dword equals *sub_140687400(key, &tmp); returns whether one was found.
 bool CombatGroup::IsTarget(Character* key /* src: GUESS (medium) */) {
     SKD_FN(140818c50);
-    Struct_140818870* self = (Struct_140818870*)this;
+    CombatGroup* self = (CombatGroup*)this;
     LockGuard_140818c50 lockGuard(((Struct_140818c50_self*)self)->lock);  // src: GUESS (medium) -- RAII unlock of the lock at +0x160
     char keyBuf[8];  // src: GUESS (medium) -- scratch buffer passed to the key-lookup helper
     unsigned* entryKey = ((Actor*)key)->GetActorHandle((unsigned*)keyBuf);  // src: GUESS (medium) -- key value to match against
     Struct_140818c50_entry* match = 0;  // src: GUESS (high) -- first matching entry, or null
     unsigned index = 0;  // src: GUESS (high) -- loop index into the entry array
-    if (self->unk18 > index) {
-        char* entries = (char*)self->unk08;  // src: GUESS (medium) -- base of the 0xa8-byte entry array
+    if (self->targetArray.size > index) {
+        char* entries = (char*)self->targetArray.data;  // src: GUESS (medium) -- base of the 0xa8-byte entry array
         unsigned keyValue = *entryKey;  // src: GUESS (medium) -- dword compared against each entry
         do {
             Struct_140818c50_entry* entry = (Struct_140818c50_entry*)&((Struct_140818870_unk08_el*)entries)[(unsigned long long)index];  // src: GUESS (high) -- current entry
@@ -2449,7 +2445,7 @@ bool CombatGroup::IsTarget(Character* key /* src: GUESS (medium) */) {
                 break;
             }
             index++;
-        } while (index < self->unk18);
+        } while (index < self->targetArray.size);
     }
     bool found = match != 0;  // src: GUESS (high) -- whether a matching entry exists
     return found;
@@ -2460,17 +2456,17 @@ bool CombatGroup::IsTarget(Character* key /* src: GUESS (medium) */) {
 // records for one whose first dword equals *key.
 bool CombatGroup::IsTarget_140818d00(int* key) {
     SKD_FN(140818d00);
-    Struct_140818d00* self = (Struct_140818d00*)this;
+    CombatGroup* self = (CombatGroup*)this;
     AutoLock lock(((Struct_140818d00_self*)self)->lock);
     Struct_140818d00_record* record = 0;  // src: GUESS (medium) matching record, null if none
-    if (self->targetCount != 0) {
+    if (self->targetArray.size != 0) {
         unsigned int index = 0;  // src: GUESS (high) loop index over record array
         do {
-            record = (Struct_140818d00_record*)&((Struct_140818d00_unk08_el*)self->targets)[(unsigned long long)index];
+            record = (Struct_140818d00_record*)&((Struct_140818d00_unk08_el*)(*(int64_t*)&self->targetArray.data))[(unsigned long long)index];
             if (record->targetHandle == *key) break;
             index++;
             record = 0;
-        } while (index < self->targetCount);
+        } while (index < self->targetArray.size);
     }
     return record != 0;
 }
@@ -2561,7 +2557,7 @@ void CombatGroup::RemoveAllMembers() {
 // sub_140819800  name: CombatGroup::IncrementAttackerCount  // src: LE_MAP (?IncrementAttackerCount@CombatGroup@@QAEXPAVActor@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 unsigned long long CombatGroup::IncrementAttackerCount(Actor* obj /* src: GUESS (low) */) {
     SKD_FN(140819800);
-    Struct_140819800* self /* src: GUESS (medium) */ = (Struct_140819800*)this;
+    CombatGroup* self /* src: GUESS (medium) */ = (CombatGroup*)this;
     unsigned long long result;
     unsigned count;  // src: GUESS (medium)
     unsigned index;  // src: GUESS (medium)
@@ -2569,14 +2565,14 @@ unsigned long long CombatGroup::IncrementAttackerCount(Actor* obj /* src: GUESS 
     Struct_140819800_entry* entry;  // src: GUESS (medium)
     int keyOut;  // src: GUESS (low)
     result = (unsigned long long)((Actor*)obj)->GetActorHandle((unsigned*)&keyOut);
-    count = self->unk18;
+    count = self->targetArray.size;
     index = 0;
     if (count) {
         key = *(int*)result;
         while (1) {
             result = index;
             // entries are 0xA8 bytes each; match on the leading 32-bit key
-            entry = &((Struct_140819800_entry*)self->unk08)[index];
+            entry = &((Struct_140819800_entry*)self->targetArray.data)[index];
             if (entry->targetHandle == key)
                 break;
             if (++index >= count)
@@ -2592,12 +2588,12 @@ unsigned long long CombatGroup::IncrementAttackerCount(Actor* obj /* src: GUESS 
 // sub_1408198e0: merges combat group members, targets, threat data, and search data from another combat group
 bool CombatGroup::SplitGroup(Struct_140818d90* srcGroup /* src: GUESS (medium) */) {
     SKD_FN(1408198e0);
-    Struct_140818d00* dstGroup /* src: GUESS (medium) */ = (Struct_140818d00*)this;
+    CombatGroup* dstGroup /* src: GUESS (medium) */ = (CombatGroup*)this;
     Struct_140818d90* const self_ = (Struct_140818d90*)dstGroup;
     BSTArray<ElemA8>* srcArr08 = (BSTArray<ElemA8>*)&srcGroup->targets;  // src: GUESS (medium)
-    BSTArray<ElemA8>* dstArr08 = (BSTArray<ElemA8>*)&dstGroup->targets;  // src: GUESS (medium)
+    BSTArray<ElemA8>* dstArr08 = (BSTArray<ElemA8>*)&(*(int64_t*)&dstGroup->targetArray.data);  // src: GUESS (medium)
     BSTArray<Elem0C>* srcArr20 = (BSTArray<Elem0C>*)&srcGroup->members;  // src: GUESS (low)
-    BSTArray<Elem0C>* dstArr20 = (BSTArray<Elem0C>*)&dstGroup->members;  // src: GUESS (low)
+    BSTArray<Elem0C>* dstArr20 = (BSTArray<Elem0C>*)&dstGroup->memberArray.data;  // src: GUESS (low)
     BSTArray<Entry_1408198e0>* srcArr120 = (BSTArray<Entry_1408198e0>*)&srcGroup->unk120;  // src: GUESS (low)
     BSTArray<Elem0C_B>* srcArr138 = (BSTArray<Elem0C_B>*)&srcGroup->unk138;  // src: GUESS (low)
 
@@ -2828,17 +2824,17 @@ bool CombatGroup::GetTargetDetectionData(Actor* keyObj /* src: GUESS (medium) */
 // sub_14081a790  name: CombatGroup::GetTargetLost  // src: LE_MAP (?GetTargetLost@CombatGroup@@QAE_NPAVActor@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 bool CombatGroup::GetTargetLost(TESObjectREFR* obj) {
     SKD_FN(14081a790);
-    Struct_14081b810* self = (Struct_14081b810*)this;
+    CombatGroup* self = (CombatGroup*)this;
     uint32_t out;  // src: GUESS (low)
     // Key is the handle of obj; entries are compared by their first dword.
     uint32_t* key = ((Actor*)obj)->GetActorHandle(&out);  // src: GUESS (medium)
-    uint32_t count = self->unk18;  // src: GUESS (medium)
+    uint32_t count = self->targetArray.size;  // src: GUESS (medium)
     uint32_t index = 0;  // src: GUESS (medium)
     Struct_14081a790_entry* entry;  // src: GUESS (medium)
     if (!count)
         return true;
     while (1) {
-        entry = &((Struct_14081a790_entry*)self->unk08)[index];
+        entry = &((Struct_14081a790_entry*)self->targetArray.data)[index];
         if (entry->targetHandle == *key)
             break;
         if (++index >= count)
@@ -3848,18 +3844,18 @@ unsigned int CombatGroup::SetSearchingMember(TESObjectREFR* refr /* src: GUESS (
 }
 
 // sub_14081ea50  name: CombatGroup::FindSearchLocation  // src: LE_MAP (?FindSearchLocation@CombatGroup@@QBEPBUCombatSearchLocation@@PAVActor@@IM@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-Struct_1408c78c0* CombatGroup::FindSearchLocation(Actor* other /* src: GUESS (medium) */, int minScore /* src: GUESS (low) */, float minKey /* src: GUESS (low) */) {
+CombatSearchLocation* CombatGroup::FindSearchLocation(Actor* other /* src: GUESS (medium) */, int minScore /* src: GUESS (low) */, float minKey /* src: GUESS (low) */) {
     SKD_FN(14081ea50);
     CombatGroup* self /* src: GUESS (medium) */ = this;
     CombatController* combatArea = other->combatController;  // src: GUESS (medium) (passed as obj to IsPositionInCombatArea)
-    Struct_1408c78c0* best = 0;  // src: GUESS (medium)
+    CombatSearchLocation* best = 0;  // src: GUESS (medium)
     float bestScore = (float)(unsigned int)minScore;  // src: GUESS (medium)
     unsigned* lock = &((CombatGroup*)self)->lock;  // src: GUESS (high)
     UnlockGuard g;
     g.p = lock;
     BSReadWriteLock_LockForRead(lock);
     for (unsigned index = 0; index < self->searchLocations.size; ++index) {  // src: GUESS (medium)
-        Struct_1408c78c0* entry = ARRAY_ELEMENT(Struct_1408c78c0, self->searchLocations.data, index);  // src: GUESS (medium)
+        CombatSearchLocation* entry = ARRAY_ELEMENT(CombatSearchLocation, self->searchLocations.data, index);  // src: GUESS (medium)
         float entryKey = entry->timeStamp;  // src: GUESS (low)
         float score = entry->baseScore - (AITimer_fTimer - entryKey);  // src: GUESS (low)
         if (score >= bestScore && entryKey > minKey && (!combatArea || combatArea->CheckMovement(entry, 0.0f))) {
@@ -4091,9 +4087,9 @@ void CombatGroup::UpdateCombatStrength() {
 // return sub_1406e9840(member), else false.
 unsigned char CombatGroup::GetCombatGroupIsAggressor() {
     SKD_FN(14081f790);
-    Struct_140818d00* self = (Struct_140818d00*)this;
+    CombatGroup* self = (CombatGroup*)this;
     unsigned char result = 0;  // src: GUESS (high) return value, false by default
-    unsigned int handle = *(unsigned int*)self->members;  // src: GUESS (high) handle read from self+0x20
+    unsigned int handle = *(unsigned int*)self->memberArray.data;  // src: GUESS (high) handle read from self+0x20
     RefPtr_14081f790 ref;  // src: GUESS (medium) holds the resolved ref
     ((bool (*)(void* handle /* src: GUESS (high) BSPointerHandle::get input */, void* out /* src: GUESS (high) BSPointerHandle::get output */))BSPointerHandleManagerInterface_GetSmartPointer_676c0)(&handle, &ref.p);
     if (ref.p && ((Actor*)ref.p)->currentProcess) result = AIProcess_TestLowProcessFlagsBit2(((Actor*)ref.p)->currentProcess);  // src: COMMONLIB (Actor::currentProcess at +0xF8)

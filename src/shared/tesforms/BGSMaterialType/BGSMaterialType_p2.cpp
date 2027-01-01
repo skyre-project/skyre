@@ -288,12 +288,8 @@ bool BGSMaterialType::GetMaterialName(void* outName /* src: GUESS (medium) */) {
         if (PathFollowerStatePlayIdle_LoadGame_guard > _Init_thread_epoch) {
             _Init_thread_header(&PathFollowerStatePlayIdle_LoadGame_guard);
             if (PathFollowerStatePlayIdle_LoadGame_guard == -1) {
-                try {
-                    ((void (*)(void* str, const char* text))BSFixedString_ctor_b0f90)(PathFollowerStatePlayIdle_LoadGame_static_BSFixedString, str_Empty_19);
-                    atexit(dtor_14173dc40);
-                } catch (...) {
-                    throw;
-                }
+                ((void (*)(void* str, const char* text))BSFixedString_ctor_b0f90)(PathFollowerStatePlayIdle_LoadGame_static_BSFixedString, str_Empty_19);
+                atexit(dtor_14173dc40);
                 _Init_thread_footer(&PathFollowerStatePlayIdle_LoadGame_guard);
             }
         }

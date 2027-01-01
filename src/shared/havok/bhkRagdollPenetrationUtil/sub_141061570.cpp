@@ -8,7 +8,7 @@
 struct Opaque_141061570_arrayHeader;
 extern "C" char DAT_1420bce08[];
 
-extern "C" void sub_141061570(clib::BSTArray<void>* header /* src: GUESS (medium) alias of the header pointer */) {
+extern "C" void sub_141061570(clib::BSTArray<void>* header /* src: GUESS (medium) alias of the header pointer */) throw(...) {
     header->capacity = 0;  // element count
     int capFlags = header->pad0C;  // src: GUESS (medium) capacity; sign bit set means no owned storage
     if (capFlags < 0) {
@@ -16,12 +16,8 @@ extern "C" void sub_141061570(clib::BSTArray<void>* header /* src: GUESS (medium
         header->pad0C = 0x80000000;
         return;
     }
-    try {
-        ((void (*)(void*, void*, unsigned))(*(hkContainerHeapAllocator__Allocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)(
-            hkContainerHeapAllocator_s_alloc, header->data, (capFlags & 0x3fffffff) << 2);
-    } catch (...) {
-        throw;
-    }
+    ((void (*)(void*, void*, unsigned))(*(hkContainerHeapAllocator__Allocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)(
+        hkContainerHeapAllocator_s_alloc, header->data, (capFlags & 0x3fffffff) << 2);
     header->data = 0;
     header->pad0C = 0x80000000;
 }

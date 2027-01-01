@@ -266,15 +266,6 @@ extern "C" void TESModelDB_TESQueuedHandles_AddRequest(void* self, void* obj, vo
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 // Maps the flag bits at +0x80 (& 0x7F0000) to a type code (0x3F..0x45, or 0).
 namespace {
-// Struct_1402661b0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402661b0_a1 {
-    unsigned char _pad_0[0x80];
-    unsigned int flags;  // 80  src: GUESS (medium)
-    unsigned char _pad_84[0x4];
-};
-static_assert(sizeof(Struct_1402661b0_a1) == 0x88, "Struct_1402661b0_a1 layout");
-}
-namespace {
 // Struct_1402660b0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402660b0_p {
     unsigned char _pad_0[0x30];
@@ -283,25 +274,6 @@ struct Struct_1402660b0_p {
 };
 static_assert(sizeof(Struct_1402660b0_p) == 0x38, "Struct_1402660b0_p layout");
 }
-namespace {
-// Struct_1402660b0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1402660b0_self {
-    unsigned char _pad_0[0x80];
-    unsigned int typeFlags;  // 80  src: GUESS (medium)
-    unsigned char _pad_84[0x7C];
-    unsigned long long collisionLayer;  // 100  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402660b0_self) == 0x108, "Struct_1402660b0_self layout");
-}
-namespace {
-// Struct_140266140_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140266140_a1 {
-    unsigned char _pad_0[0x80];
-    unsigned int flags;  // 80  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140266140_a1) == 0x84, "Struct_140266140_a1 layout");
-}
-
 // sub_1402655e0  name: BGSProjectile::~BGSProjectile  // src: LE_MAP (order: between 140264d80 and 1402656c0, callees or strings agree)
 // Ctor/dtor-style teardown: sets vtables, destroys members at +0x108/+0x70/+0x40/+0x38, tail-calls base dtor.
 void* BGSProjectile::Destruct() {
@@ -710,8 +682,8 @@ float BGSProjectile::GetRelaunchInterval() {
 // Maps the flag bits at +0x80 (& 0x7F0000) to a type code (0x3F..0x45, or 0).
 unsigned int BGSProjectile::GetProjectileRefFormType() {
     SKD_FN(1402661b0);
-    const Struct_1402661b0_a1* projectileBase = (const Struct_1402661b0_a1*)this;
-    switch ((const unsigned int)projectileBase->flags & 0x7F0000u) {
+    const BGSProjectile* projectileBase = (const BGSProjectile*)this;
+    switch ((const unsigned int)(*(unsigned int*)&projectileBase->data_80) & 0x7F0000u) {
     case 0x010000u:
         return 0x3Fu;
     case 0x020000u:
@@ -735,12 +707,12 @@ unsigned int BGSProjectile::GetProjectileRefFormType() {
 // sub_1402660b0: returns a 32-bit type/status code from [this+0x100]+0x30 or from flags at [this+0x80].
 unsigned int BGSProjectile::GetCollisionLayer() {
     SKD_FN(1402660b0);
-    const Struct_1402660b0_self* self = (const Struct_1402660b0_self*)this;
-    const Struct_1402660b0_p* p = (Struct_1402660b0_p*)self->collisionLayer;
+    const BGSProjectile* self = (const BGSProjectile*)this;
+    const Struct_1402660b0_p* p = (Struct_1402660b0_p*)(*(unsigned long long*)&self->data_80.collisionLayer);
     if (p)
         return p->collisionIdx;
 
-    unsigned int v = ((const unsigned int)self->typeFlags >> 16) & 0x7F;
+    unsigned int v = ((const unsigned int)(*(unsigned int*)&self->data_80.flags) >> 16) & 0x7F;
     if (v == 0x10)
         return 0x26;
     if (v == 0x40)
@@ -753,8 +725,8 @@ unsigned int BGSProjectile::GetCollisionLayer() {
 // Checks state and flag bits in dword at +0x80.
 bool BGSProjectile::IsStateFlagsSettled() {
     SKD_FN(140266140);
-    const Struct_140266140_a1* flagsOwner = (const Struct_140266140_a1*)this;
-    uint32_t unk80 = (const uint32_t)flagsOwner->flags;
+    const BGSProjectile* flagsOwner = (const BGSProjectile*)this;
+    uint32_t unk80 = (const uint32_t)(*(unsigned int*)&flagsOwner->data_80);
     uint32_t stateBits = unk80 & 0x7F0000;
     if (stateBits == 0x20000)
         return true;

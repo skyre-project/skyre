@@ -377,14 +377,6 @@ extern "C" char DAT_1432750e0[];
 extern "C" void MemoryManager_dtor_deaa0(void*);  // 140cdeaa0
 // sub_140cdd9e0: if this->+0x438 is non-null, forward (ptr, a3, a2) to sub_140ce5a50; return non-null flag.
 namespace {
-// Struct_140cdd9e0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140cdd9e0_self {
-    unsigned char _pad_0[0x438];
-    void* compactingStore;  // 438  // src: FO4_PDB (confidence: medium) (MemoryManager::pCompactingStore)
-};
-static_assert(sizeof(Struct_140cdd9e0_self) == 0x440, "Struct_140cdd9e0_self layout");
-}
-namespace {
 // Struct_140cdd9e0_arg: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cdd9e0_arg {
     void* unk00;                        // 00
@@ -1176,7 +1168,7 @@ void MemoryManager::AtExitDestroy() {
 // sub_140cdd9e0: if this->+0x438 is non-null, forward (ptr, a3, a2) to sub_140ce5a50; return non-null flag.
 bool MemoryManager::GetCompactingStoreHeapStats(unsigned char flag /* src: GUESS (low) */, void* arg__p) {
     SKD_FN(140cdd9e0);
-    Struct_140cdd9e0_self* self = (Struct_140cdd9e0_self*)this;
+    MemoryManager* self = (MemoryManager*)this;
     Struct_140cdd9e0_arg* arg /* src: GUESS (low) */ = (Struct_140cdd9e0_arg*)arg__p;
     CompactingStore__Store* child = (CompactingStore__Store*)(self->compactingStore);  // src: GUESS (medium)
     bool hasChild = child != 0;  // src: GUESS (medium)

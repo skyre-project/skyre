@@ -184,17 +184,6 @@ struct Struct_140151140_entry {
 static_assert(sizeof(Struct_140151140_entry) == 0x18, "Struct_140151140_entry layout");
 }
 
-namespace {
-// Struct_140151aa0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140151aa0_self {
-    unsigned char _pad_0[0x18];
-    void* entries;  // 18  src: GUESS (medium)
-    unsigned char _pad_20[0x8];
-    unsigned int count;  // 28  src: GUESS (low)
-    unsigned char _pad_2C[0x4];
-};
-static_assert(sizeof(Struct_140151aa0_self) == 0x30, "Struct_140151aa0_self layout");
-}
 extern "C" {
 void TESForm_LoadForm(void* self, void* file);
 extern "C" void MemoryManager_AutoScrapBuffer_ctor(void** buf, unsigned long long, unsigned long long);  // 140cddf40
@@ -605,6 +594,18 @@ struct Container {
 __forceinline bool Bit24(uint32_t v) {
     return ((v >> 24) & 1) != 0;
 }
+}
+
+namespace {
+// Struct_140151aa0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140151aa0_self {
+    unsigned char _pad_0[0x18];
+    void* entries;  // 18  src: GUESS (medium)
+    unsigned char _pad_20[0x8];
+    unsigned int count;  // 28  src: GUESS (low)
+    unsigned char _pad_2C[0x4];
+};
+static_assert(sizeof(Struct_140151aa0_self) == 0x30, "Struct_140151aa0_self layout");
 }
 
 // sub_140150310  name: MagicItem::IsPermanent  // src: COMMONLIB (CommonLibSSE-po3)
@@ -1248,30 +1249,26 @@ bool MagicItem::HasEffect(void* target__p) {
     Struct_140151370_target* target /* src: GUESS (low) */ = (Struct_140151370_target*)target__p;
     if ((*(unsigned char*)&target->baseEffect->unk6B & 1) != 0)
         return false;
-    try {
-        FindEqualsFunctor_140151370 equalsFunctor;  // src: GUESS (medium) (FindEquals functor state)
-        equalsFunctor.idx = 0;
-        equalsFunctor.pad = 0;
-        *(unsigned int*)&equalsFunctor.idx = 0xFFFFFFFFu;
-        equalsFunctor.vt = (void**)FindEqualsFunctor_vftable;
-        equalsFunctor.target = target;
-        unsigned int numEffects /* src: GUESS (medium) */ = this->effects.size;
-        if (numEffects) {
-            void*** cursor /* src: GUESS (medium) */ = (void***)this->effects.data;
-            void*** end /* src: GUESS (medium) */ = cursor + numEffects;
-            Struct_140151370_functorVt* functorVt /* src: GUESS (medium) */ = (Struct_140151370_functorVt*)equalsFunctor.vt;
-            if (cursor != end) {
-                while (((unsigned int (*)(void*, void*))functorVt->unk08)(&equalsFunctor, *cursor) == 1) {
-                    if (++cursor == end)
-                        break;
-                    functorVt = (Struct_140151370_functorVt*)equalsFunctor.vt;
-                }
+    FindEqualsFunctor_140151370 equalsFunctor;  // src: GUESS (medium) (FindEquals functor state)
+    equalsFunctor.idx = 0;
+    equalsFunctor.pad = 0;
+    *(unsigned int*)&equalsFunctor.idx = 0xFFFFFFFFu;
+    equalsFunctor.vt = (void**)FindEqualsFunctor_vftable;
+    equalsFunctor.target = target;
+    unsigned int numEffects /* src: GUESS (medium) */ = this->effects.size;
+    if (numEffects) {
+        void*** cursor /* src: GUESS (medium) */ = (void***)this->effects.data;
+        void*** end /* src: GUESS (medium) */ = cursor + numEffects;
+        Struct_140151370_functorVt* functorVt /* src: GUESS (medium) */ = (Struct_140151370_functorVt*)equalsFunctor.vt;
+        if (cursor != end) {
+            while (((unsigned int (*)(void*, void*))functorVt->unk08)(&equalsFunctor, *cursor) == 1) {
+                if (++cursor == end)
+                    break;
+                functorVt = (Struct_140151370_functorVt*)equalsFunctor.vt;
             }
         }
-        return (unsigned int)equalsFunctor.idx != 0xFFFFFFFFu;
-    } catch (...) {
-        throw;
     }
+    return (unsigned int)equalsFunctor.idx != 0xFFFFFFFFu;
 }
 
 // sub_1401514d0  name: MagicItem::HasEffect  // src: COMMONLIB (CommonLibSSE-po3)

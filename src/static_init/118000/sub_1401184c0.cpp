@@ -4,14 +4,10 @@
 #include "global_names.h"  // global names
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_1401184c0(char* a1, void** pointerSlot /* src: GUESS (medium) */) {
-    try {
-        void* storage = *pointerSlot;
-        if (storage) {
-            MemoryManager::Instance().Deallocate(storage, false);
-            *pointerSlot = 0;
-        }
-    } catch (...) {
-        throw;
+extern "C" void sub_1401184c0(char* a1, void** pointerSlot /* src: GUESS (medium) */) throw(...) {
+    void* storage = *pointerSlot;
+    if (storage) {
+        MemoryManager::Instance().Deallocate(storage, false);
+        *pointerSlot = 0;
     }
 }

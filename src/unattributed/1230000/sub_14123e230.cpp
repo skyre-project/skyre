@@ -17,25 +17,21 @@ static_assert(sizeof(Struct_14123e230_slot) == 0x10, "Struct_14123e230_slot layo
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
 extern "C" char DAT_1417efb40[];
 
-extern "C" long long sub_14123e230(clib::BSScrapArray<void>* self /* src: GUESS (medium) */, clib::BSTArray<void>* element /* src: GUESS (medium) */) {
+extern "C" long long sub_14123e230(clib::BSScrapArray<void>* self /* src: GUESS (medium) */, clib::BSTArray<void>* element /* src: GUESS (medium) */) throw(...) {
     unsigned idx;  // src: GUESS (medium) slot index returned by the allocator
-    try {
-        struct Fn {
-            void* vt;
-            void* p;
-        };
-        Fn callback;  // src: GUESS (medium) allocator callback bundle
-        callback.vt = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-        callback.p = self;
-        idx = BSTArrayBase_AddUninitialized(&self->size, &callback,
-                                            self->capacity, 0x10u);
-        if (idx != 0xFFFFFFFFu) {
-            Struct_14123e230_slot* slot = &((Struct_14123e230_slot*)self->data)[(unsigned long long)idx];  // src: GUESS (low) destination element
-            slot->entries = (unsigned long long)element->data;
-            slot->capacity = element->capacity;
-        }
-    } catch (...) {
-        throw;
+    struct Fn {
+        void* vt;
+        void* p;
+    };
+    Fn callback;  // src: GUESS (medium) allocator callback bundle
+    callback.vt = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
+    callback.p = self;
+    idx = BSTArrayBase_AddUninitialized(&self->size, &callback,
+                                        self->capacity, 0x10u);
+    if (idx != 0xFFFFFFFFu) {
+        Struct_14123e230_slot* slot = &((Struct_14123e230_slot*)self->data)[(unsigned long long)idx];  // src: GUESS (low) destination element
+        slot->entries = (unsigned long long)element->data;
+        slot->capacity = element->capacity;
     }
     return idx;
 }

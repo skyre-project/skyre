@@ -2,7 +2,6 @@
 #include "types/PlayerCharacter.h"
 #include "types/TESObjectREFR.h"
 #include <windows.h>
-#include "types/Struct_1401bb0c0.h"
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 struct PlayerCharacter;
@@ -11,7 +10,7 @@ extern "C" PlayerCharacter* DAT_143230778;
 extern "C" float DAT_1420bccf0;
 extern "C" const char* DAT_1420afa10;
 extern "C" void ContainerMenu_OpenContainerMenu(void* self, int n);  // 140911fb0
-extern "C" void SendHUDMessage_ShowHUDMessage(const char* text, Struct_1401bb0c0* ctx, bool dedupe);  // 140991a30
+extern "C" void SendHUDMessage_ShowHUDMessage(const char* text, const char* ctx, bool dedupe);  // 140991a30
 
 // Distance-squared check of a ref position against a global anchor; dispatches on result.
 extern "C" char sub_140a67930(s64 unusedArg /* src: GUESS (low) */, float** refSlot /* src: GUESS (medium) */) {

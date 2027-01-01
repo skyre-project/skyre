@@ -27,58 +27,54 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 // ISDoubleVision shader ctor: vtables, sub-objects, named-param arrays, then sub_141565200.
 BSImagespaceShaderDoubleVision* BSImagespaceShaderDoubleVision::Construct() {
     SKD_FN(1414f9260);
-    try {
-        this->Ctor(str_ISDoubleVision);
-        (*(void**)(this)) = BSImagespaceShaderDoubleVision_vftable;
-        (*(void**)&static_cast<NiBoneMatrixSetterI&>(*this)) = BSImagespaceShaderDoubleVision_vftable_NiBoneMatrixSetterI;
-        this->__vftable_BSReloadShaderI_ = BSImagespaceShaderDoubleVision_vftable_BSReloadShaderI;
-        (*(void**)&static_cast<ImageSpaceEffect&>(*this)) = BSImagespaceShaderDoubleVision_vftable_ImageSpaceEffect;
-        NiTArray_SetSize(&this->effectTextures, 3);
-        this->name = str_BSImagespaceShaderDoubleVision;
-        this->originalShaderName = str_ISDoubleVision;
+    this->Ctor(str_ISDoubleVision);
+    (*(void**)(this)) = BSImagespaceShaderDoubleVision_vftable;
+    (*(void**)&static_cast<NiBoneMatrixSetterI&>(*this)) = BSImagespaceShaderDoubleVision_vftable_NiBoneMatrixSetterI;
+    this->__vftable_BSReloadShaderI_ = BSImagespaceShaderDoubleVision_vftable_BSReloadShaderI;
+    (*(void**)&static_cast<ImageSpaceEffect&>(*this)) = BSImagespaceShaderDoubleVision_vftable_ImageSpaceEffect;
+    NiTArray_SetSize(&this->effectTextures, 3);
+    this->name = str_BSImagespaceShaderDoubleVision;
+    this->originalShaderName = str_ISDoubleVision;
 
-        // first sub-object: array capacity is max(a, b + 2)
-        unsigned countA = this->psConstantNames.capacity;  // src: GUESS (low)
-        unsigned capA = this->psConstantNames.size + 2;  // src: GUESS (low)
-        clib::BSTArray<void>* listA = (clib::BSTArray<void>*)&this->psConstantNames;  // src: GUESS (low)
-        if (countA > capA)
-            capA = countA;
+    // first sub-object: array capacity is max(a, b + 2)
+    unsigned countA = this->psConstantNames.capacity;  // src: GUESS (low)
+    unsigned capA = this->psConstantNames.size + 2;  // src: GUESS (low)
+    clib::BSTArray<void>* listA = (clib::BSTArray<void>*)&this->psConstantNames;  // src: GUESS (low)
+    if (countA > capA)
+        capA = countA;
 
-        void* allocArgs[2];  // src: GUESS (medium)
-        allocArgs[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        allocArgs[1] = listA;
-        BSTArrayBase_SetAllocSize(&listA->size, allocArgs, listA->capacity, capA, 8);
+    void* allocArgs[2];  // src: GUESS (medium)
+    allocArgs[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+    allocArgs[1] = listA;
+    BSTArrayBase_SetAllocSize(&listA->size, allocArgs, listA->capacity, capA, 8);
 
-        allocArgs[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        allocArgs[1] = listA;
-        unsigned idxA = BSTArrayBase_AddUninitialized(&listA->size, allocArgs, listA->capacity, 8);  // src: GUESS (low)
-        if (idxA != 0xFFFFFFFFu)
-            ((void**)listA->data)[idxA] = str_blurParams;
+    allocArgs[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+    allocArgs[1] = listA;
+    unsigned idxA = BSTArrayBase_AddUninitialized(&listA->size, allocArgs, listA->capacity, 8);  // src: GUESS (low)
+    if (idxA != 0xFFFFFFFFu)
+        ((void**)listA->data)[idxA] = str_blurParams;
 
-        allocArgs[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        allocArgs[1] = listA;
-        unsigned idxB = BSTArrayBase_AddUninitialized(&listA->size, allocArgs, listA->capacity, 8);  // src: GUESS (low)
-        if (idxB != 0xFFFFFFFFu)
-            ((void**)listA->data)[idxB] = str_doubleVisParams;
+    allocArgs[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+    allocArgs[1] = listA;
+    unsigned idxB = BSTArrayBase_AddUninitialized(&listA->size, allocArgs, listA->capacity, 8);  // src: GUESS (low)
+    if (idxB != 0xFFFFFFFFu)
+        ((void**)listA->data)[idxB] = str_doubleVisParams;
 
-        // second sub-object at +0x168
-        clib::BSTArray<void>* listB = (clib::BSTArray<void>*)&this->samplerNames;  // src: GUESS (low)
-        allocArgs[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        allocArgs[1] = listB;
-        unsigned idxC = BSTArrayBase_AddUninitialized(&listB->size, allocArgs, listB->capacity, 8);  // src: GUESS (low)
-        if (idxC != 0xFFFFFFFFu)
-            ((void**)listB->data)[idxC] = str_Src0;
+    // second sub-object at +0x168
+    clib::BSTArray<void>* listB = (clib::BSTArray<void>*)&this->samplerNames;  // src: GUESS (low)
+    allocArgs[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+    allocArgs[1] = listB;
+    unsigned idxC = BSTArrayBase_AddUninitialized(&listB->size, allocArgs, listB->capacity, 8);  // src: GUESS (low)
+    if (idxC != 0xFFFFFFFFu)
+        ((void**)listB->data)[idxC] = str_Src0;
 
-        allocArgs[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        allocArgs[1] = listB;
-        unsigned idxD = BSTArrayBase_AddUninitialized(&listB->size, allocArgs, listB->capacity, 8);  // src: GUESS (low)
-        if (idxD != 0xFFFFFFFFu)
-            ((void**)listB->data)[idxD] = str_Src1;
+    allocArgs[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+    allocArgs[1] = listB;
+    unsigned idxD = BSTArrayBase_AddUninitialized(&listB->size, allocArgs, listB->capacity, 8);  // src: GUESS (low)
+    if (idxD != 0xFFFFFFFFu)
+        ((void**)listB->data)[idxD] = str_Src1;
 
-        this->BSImagespaceShader::LoadShaders();
-    } catch (...) {
-        throw;
-    }
+    this->BSImagespaceShader::LoadShaders();
     return this;
 }
 

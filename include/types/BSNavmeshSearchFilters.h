@@ -14,7 +14,7 @@
 #include "types/INavmeshSearchFilterSet.h"
 
 struct BSPathingLockData;
-struct Struct_1407a9f20;
+struct RefCountedArray;
 struct BSNavmeshSearchFilters;
 
 struct BSPathingRequest;  // classhdr: method type
@@ -50,7 +50,7 @@ struct BSNavmeshSearchFilters : public INavmeshSearchFilterSet {
     clib::BSTArray<void> triangleCosts;       // 190  BSTArray<void>  // src: GUESS (confidence: low) (its size bounds the loop over the triangle costs)
     uint32_t triangleFlagsFilterMustHaveFlags; // 1A8  std::uint32_t  // src: FO4_PDB (confidence: high) BSNavmeshSearchFilters::TriangleFlagsFilter.FlagFilters.uiMustHaveFlags (CanCrossEdge rejects a triangle lacking these flags)
     uint32_t triangleFlagsFilterCantHaveFlags; // 1AC  std::uint32_t  // src: FO4_PDB (confidence: high) BSNavmeshSearchFilters::TriangleFlagsFilter.FlagFilters.uiCantHaveFlags (CanCrossEdge rejects a triangle having any of these flags)
-    Struct_1407a9f20* avoidNodeFilterAvoidNodes; // 1B0  (retail code: Struct_1407a9f20)  // src: FO4_PDB (confidence: high) BSNavmeshSearchFilters::AvoidNodeFilter.spAvoidNodes (counted avoid node array taken from the request in the constructor)
+    RefCountedArray* avoidNodeFilterAvoidNodes; // 1B0  (retail code: RefCountedArray)  // src: FO4_PDB (confidence: high) BSNavmeshSearchFilters::AvoidNodeFilter.spAvoidNodes (counted avoid node array taken from the request in the constructor)
     float maxEdgeLength;                      // 1B8  // src: EXE +0x1B8 (old: unk1B8)
     unsigned char _pad_1BC[0x4];
 

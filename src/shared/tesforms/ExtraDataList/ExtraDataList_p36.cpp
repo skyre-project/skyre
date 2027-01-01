@@ -13,14 +13,6 @@
 #include "types/ExtraWaterCurrentZoneData.h"
 struct BSExtraData;
 struct MemoryManager;
-namespace {
-// Struct_1401670e0_self: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of ExtraDataList, field names from there)
-struct Struct_1401670e0_self {
-    unsigned char _pad_0[0x18];
-    unsigned char _lock[0x8];  // 18  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1401670e0_self) == 0x20, "Struct_1401670e0_self layout");
-}
 extern "C" char DAT_1417ea5f8[];
 extern "C" BSExtraData* ExtraDataList_Add(void* self, BSExtraData* arg);
 extern "C" BSExtraData* BaseExtraList_GetExtraByType(void* self, unsigned long long typeId);
@@ -35,14 +27,6 @@ struct LockGuard {
             BSReadWriteLock_UnlockForWrite(l);
     }
 };
-}
-namespace {
-// Struct_1401744c0_self: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of ExtraDataList, field names from there)
-struct Struct_1401744c0_self {
-    unsigned char _pad_0[0x18];
-    unsigned char _lock[0x8];  // 18  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1401744c0_self) == 0x20, "Struct_1401744c0_self layout");
 }
 namespace {
 // Struct_1401744c0_record: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -72,7 +56,7 @@ struct LockGuard_1401744c0 {
 // sub_1401670e0: lock a1+0x18, look up 0x30-byte entry; if absent, allocate 0x28-byte ExtraMissingLinkedRefIDs and attach; unlock; return entry.
 ExtraMissingLinkedRefIDs* ExtraDataList::GetOrCreateExtraMissingLinkedRefIDs() {
     SKD_FN(1401670e0);
-    Struct_1401670e0_self* self /* src: GUESS (high) */ = (Struct_1401670e0_self*)this;
+    ExtraDataList* self /* src: GUESS (high) */ = (ExtraDataList*)this;
     // lock lives at +0x18 of the object
     char* lock = (char*)&self->_lock;  // src: GUESS (medium)
     BSReadWriteLock_LockForWrite(lock);
@@ -97,7 +81,7 @@ ExtraMissingLinkedRefIDs* ExtraDataList::GetOrCreateExtraMissingLinkedRefIDs() {
 // sub_1401744c0: lock a1+0x18, find-or-create a 0x68-byte record, copy 3 floats into it (+0x5c..+0x64), unlock.
 long long ExtraDataList::SetOrCreateVector3Extra(float* vec /* src: GUESS (medium) */) {
     SKD_FN(1401744c0);
-    Struct_1401744c0_self* self /* src: GUESS (medium) */ = (Struct_1401744c0_self*)this;
+    ExtraDataList* self /* src: GUESS (medium) */ = (ExtraDataList*)this;
     long long ret = 0;  // src: GUESS (medium)
     BSReadWriteLock_LockForWrite(&self->_lock);
     LockGuard_1401744c0 guard;  // src: GUESS (high)

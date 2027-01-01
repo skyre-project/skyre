@@ -100,7 +100,7 @@ struct bhkRagdollTemplate : public NiExtraData {
     SKD_METHOD void RefreshSlots(NiStream* stream /* src: GUESS (high) */); // sub_14109d9f0
     SKD_METHOD unsigned int RegisterStreamables_14109da90(NiStream* context /* src: GUESS (low) */); // sub_14109da90
     SKD_METHOD void SaveBinary_14109db20(NiStream* stream /* src: GUESS (high) */); // sub_14109db20
-    SKD_METHOD bhkRagdollTemplate* Construct();           // sub_14109dc90
+    __declspec(noinline) bhkRagdollTemplate* Construct();           // sub_14109dc90
     SKD_METHOD void Destruct();                         // sub_14109dcf0
     SKD_METHOD bhkRagdollTemplate* DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */);       // sub_14109e660
     static SKD_METHOD bhkRagdollTemplate* Create_14109dbb0(); // sub_14109dbb0

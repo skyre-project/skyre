@@ -60,7 +60,7 @@ struct bhkCharRigidBodyController : public bhkCharacterController {
     virtual SKD_METHOD void GetLinearVelocityImpl(void* arLinVel /* name src: FO4_PDB */) override; // slot 006  sub_14109b180
     virtual void SetLinearVelocityImpl(void* velocity) override; // slot 007  retail: sub_14109b1c0
     virtual void GetCollisionFilterInfo(void* collisionFilterInfo) override; // slot 008  retail: sub_14109b270
-    virtual SKD_METHOD int SetCollisionFilterImpl(int value /* src: GUESS (low) */) override; // slot 009  sub_14109b320
+    virtual __declspec(noinline) int SetCollisionFilterImpl(int value /* src: GUESS (low) */) override; // slot 009  sub_14109b320
     virtual SKD_METHOD unsigned int CheckPenetrationImpl() override; // slot 00A  sub_14109ba60
     virtual void IntegrateStepImpl() override;          // slot 00B  retail: sub_14109b3d0
     virtual void PostIntegrateImpl() override;          // slot 00C  retail: sub_14109b560

@@ -367,9 +367,7 @@ void BSMasterParticleSystem::AddEmitterObj(BSValueNode* obj) {
         void* a;
     } reserveCtx = {vtbl_1417e16e8, emitterArray};  // src: GUESS (medium)
     unsigned slotIndex;  // src: GUESS (medium)
-    try {
-        slotIndex = BSTArrayBase_AddUninitialized(&this->emitterObjs.size, &reserveCtx, this->emitterObjs.capacity, 8);
-    } catch (...) { throw; }
+    slotIndex = BSTArrayBase_AddUninitialized(&this->emitterObjs.size, &reserveCtx, this->emitterObjs.capacity, 8);
     if (slotIndex != 0xFFFFFFFFu) {
         ((char**)*emitterArray)[slotIndex] = (char*)obj;
         // Store took a new reference on the emitter object.
@@ -559,37 +557,33 @@ unsigned BSMasterParticleSystem::RegisterParticleNodesRecursive(void* ctx__p) {
     SKD_FN(140ffc290);
     Struct_140ffc290_ctx* ctx /* src: GUESS (medium) */ = (Struct_140ffc290_ctx*)ctx__p;
     unsigned result = 0;  // src: GUESS (medium) -- recursion result, 1 stops the walk
-    try {
-        if (this) {
-            // virtual 0x80 predicate: decides whether this node is registered
-            if (this->AsParticlesGeom()) {
-                Struct_140ffc290_holder* holder = (Struct_140ffc290_holder*)ctx->particleNodes;  // src: GUESS (medium) -- owner of the registration array
-                Functor allocFunctor;  // src: GUESS (medium) -- allocator functor passed to ReserveSlot
-                allocFunctor.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-                allocFunctor.owner = holder;
-                // BSTArrayBase::ReserveSlot (sub_140ce0a20) returns the index of the new slot
-                unsigned slot = ((unsigned int (*)(void* size, void* alloc, unsigned int cap, unsigned int arg))BSTArrayBase_AddUninitialized)(&holder->count, &allocFunctor, holder->capacity, result + 8u);  // src: GUESS (medium)
-                (((void**)holder->entries))[slot] = this;
-            }
-            NiNode* asNode = this->AsNode();  // src: GUESS (medium) -- vtbl slot 3 (AsNode)
-            if (asNode) {
-                unsigned childCount = asNode->children.freeIdx;  // src: GUESS (medium)
-                if (childCount) {
-                    size_t byteOff = 0;  // src: GUESS (low)
-                    unsigned i = 0;  // src: GUESS (low)
-                    // walk children; stop early once a child returns 1
-                    while (result != 1) {
-                        result = BSMasterParticleSystem_RegisterParticleNodesRecursive((BSMasterParticleSystem*)(*(void**)((char*)asNode->children.data + byteOff)), ctx);
-                        ++i;
-                        byteOff += 8;
-                        if (i >= childCount)
-                            break;
-                    }
+    if (this) {
+        // virtual 0x80 predicate: decides whether this node is registered
+        if (this->AsParticlesGeom()) {
+            Struct_140ffc290_holder* holder = (Struct_140ffc290_holder*)ctx->particleNodes;  // src: GUESS (medium) -- owner of the registration array
+            Functor allocFunctor;  // src: GUESS (medium) -- allocator functor passed to ReserveSlot
+            allocFunctor.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+            allocFunctor.owner = holder;
+            // BSTArrayBase::ReserveSlot (sub_140ce0a20) returns the index of the new slot
+            unsigned slot = ((unsigned int (*)(void* size, void* alloc, unsigned int cap, unsigned int arg))BSTArrayBase_AddUninitialized)(&holder->count, &allocFunctor, holder->capacity, result + 8u);  // src: GUESS (medium)
+            (((void**)holder->entries))[slot] = this;
+        }
+        NiNode* asNode = this->AsNode();  // src: GUESS (medium) -- vtbl slot 3 (AsNode)
+        if (asNode) {
+            unsigned childCount = asNode->children.freeIdx;  // src: GUESS (medium)
+            if (childCount) {
+                size_t byteOff = 0;  // src: GUESS (low)
+                unsigned i = 0;  // src: GUESS (low)
+                // walk children; stop early once a child returns 1
+                while (result != 1) {
+                    result = BSMasterParticleSystem_RegisterParticleNodesRecursive((BSMasterParticleSystem*)(*(void**)((char*)asNode->children.data + byteOff)), ctx);
+                    ++i;
+                    byteOff += 8;
+                    if (i >= childCount)
+                        break;
                 }
             }
         }
-    } catch (...) {
-        throw;
     }
     return result;
 }

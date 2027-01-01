@@ -2,6 +2,7 @@
 // functions: its allocator, its vector and its pointer that owns an object. Layouts from the code that uses them.
 #pragma once
 #include <stddef.h>
+#include "bnet_owned_pointer.h"
 
 // The allocator the game hands to the library: both functions or neither are set.
 extern "C" void* (*DAT_143356368)(size_t bytes);
@@ -97,36 +98,6 @@ struct Buffer {
 };
 static_assert(sizeof(Buffer) == 0x20, "bnet buffer layout");
 
-// std::unique_ptr with a function as its deleter
-struct OwnedPointer {
-    void* object;             // 00
-    void (*deleter)(void*);   // 08
-
-    __forceinline void Reset() {
-        if (deleter)
-            deleter(object);
-        object = nullptr;
-    }
-
-    // The move constructor of `target`, which does not exist yet; this one is empty afterwards.
-    __forceinline void MoveTo(OwnedPointer* target) {
-        target->object = object;
-        target->deleter = deleter;
-        object = nullptr;
-        deleter = nullptr;
-    }
-
-    // Move assignment: swaps the two, then deletes what this one held before.
-    __forceinline void TakeFrom(OwnedPointer& other) {
-        void (*oldDeleter)(void*) = deleter;
-        deleter = other.deleter;
-        other.deleter = oldDeleter;
-        void* oldObject = object;
-        object = other.object;
-        other.object = oldObject;
-        other.Reset();
-    }
-};
 static_assert(sizeof(OwnedPointer) == 0x10, "bnet owned pointer layout");
 
 }  // namespace bnet

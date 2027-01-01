@@ -5,20 +5,16 @@
 
 extern "C" void NiString_Concatenate_6ca50(const char** self, const char* src);  // 14156ca50
 
-extern "C" const char** sub_14156e120(const char** dst /* src: GUESS (medium) */, const char** src /* src: GUESS (medium) */, const char** arg /* src: GUESS (medium) */) {
-    try {
-        volatile int state = 0;
-        const char* refPtr = *src;  // src: GUESS (medium)
-        *dst = *src;
-        if (refPtr) {
-            // refPtr points past a 16-byte header holding the refcount
-            _InterlockedIncrement64((volatile long long*)(refPtr - 0x10));
-            state = 1;
-        }
-        // sub_14156ca50 is BSString::Append per known names (comment only)
-        NiString_Concatenate_6ca50(dst, *arg);  // src: GUESS (low)
-        return dst;  // src: GUESS (low)
-    } catch (...) {
-        throw;
+extern "C" const char** sub_14156e120(const char** dst /* src: GUESS (medium) */, const char** src /* src: GUESS (medium) */, const char** arg /* src: GUESS (medium) */) throw(...) {
+    volatile int state = 0;
+    const char* refPtr = *src;  // src: GUESS (medium)
+    *dst = *src;
+    if (refPtr) {
+        // refPtr points past a 16-byte header holding the refcount
+        _InterlockedIncrement64((volatile long long*)(refPtr - 0x10));
+        state = 1;
     }
+    // sub_14156ca50 is BSString::Append per known names (comment only)
+    NiString_Concatenate_6ca50(dst, *arg);  // src: GUESS (low)
+    return dst;  // src: GUESS (low)
 }

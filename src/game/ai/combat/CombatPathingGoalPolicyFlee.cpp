@@ -16,21 +16,17 @@ extern "C" void crt_Init_thread_header(void* guard);
 // static
 int CombatPathingGoalPolicyFlee::GetClassType() {
     SKD_FN(1408a7dd0);
-    try {
-        unsigned tlsIndex = g_tls_index;  // src: GUESS (medium) TLS slot index for this thread's data block
-        ModuleTlsBlock* tlsData = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[tlsIndex];  // src: GUESS (medium) per-thread data block
-        // Fast path: init generation already complete, return cached id.
-        if (CombatPathingGoalPolicyFlee_GetClassType_guard <= tlsData->initThreadEpoch)
-            return CombatPathingGoalPolicyFlee_GetClassType_static_int;
-        crt_Init_thread_header(&CombatPathingGoalPolicyFlee_GetClassType_guard);
-        if (CombatPathingGoalPolicyFlee_GetClassType_guard != -1)
-            return CombatPathingGoalPolicyFlee_GetClassType_static_int;
-        unsigned policyId = 0;  // src: GUESS (high) receives the id from the policy lookup
-        BSCRC32_GenerateCRC_e2240(&policyId, "CombatPathingGoalPolicyFlee", 0);
-        CombatPathingGoalPolicyFlee_GetClassType_static_int = policyId;
-        crt_Init_thread_footer(&CombatPathingGoalPolicyFlee_GetClassType_guard);
+    unsigned tlsIndex = g_tls_index;  // src: GUESS (medium) TLS slot index for this thread's data block
+    ModuleTlsBlock* tlsData = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[tlsIndex];  // src: GUESS (medium) per-thread data block
+    // Fast path: init generation already complete, return cached id.
+    if (CombatPathingGoalPolicyFlee_GetClassType_guard <= tlsData->initThreadEpoch)
         return CombatPathingGoalPolicyFlee_GetClassType_static_int;
-    } catch (...) {
-        throw;
-    }
+    crt_Init_thread_header(&CombatPathingGoalPolicyFlee_GetClassType_guard);
+    if (CombatPathingGoalPolicyFlee_GetClassType_guard != -1)
+        return CombatPathingGoalPolicyFlee_GetClassType_static_int;
+    unsigned policyId = 0;  // src: GUESS (high) receives the id from the policy lookup
+    BSCRC32_GenerateCRC_e2240(&policyId, "CombatPathingGoalPolicyFlee", 0);
+    CombatPathingGoalPolicyFlee_GetClassType_static_int = policyId;
+    crt_Init_thread_footer(&CombatPathingGoalPolicyFlee_GetClassType_guard);
+    return CombatPathingGoalPolicyFlee_GetClassType_static_int;
 }

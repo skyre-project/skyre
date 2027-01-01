@@ -118,15 +118,11 @@ struct MemoryManager;
 // 140cde250
 
 // sub_1410af790  name: bhkCylinderShape::~bhkCylinderShape  // src: GUESS (confidence: medium) (vtable store, base call, global counter decrement)
-void** bhkCylinderShape::DeletingDtor_1410af790(long long unusedArg /* src: GUESS (low) */) {
+void** bhkCylinderShape::DeletingDtor_1410af790(long long unusedArg /* src: GUESS (low) */) noexcept {
     SKD_FN(1410af790);
     // install this class's vtable before the base-class teardown runs
     (*(void**)this) = bhkCylinderShape_vftable;
-    try {
-        this->bhkSerializable::Kill();
-    } catch (...) {
-        throw;
-    }
+    this->bhkSerializable::Kill();
     --g_bhkCylinderShape_count;
     return bhkConvexShape_dtor_83bd0(this);
 }

@@ -12,12 +12,10 @@ struct Functor {
     Functor(void* arrayPtr /* src: GUESS (medium) */) : vtbl(vtbl_1417e16e8), arr(arrayPtr) {}
 };
 }
-extern "C" void sub_14065fba0(Struct_140222820* array /* src: GUESS (medium) */, BSPortalSharedNode* item /* src: GUESS (medium) */) {
+extern "C" void sub_14065fba0(Struct_140222820* array /* src: GUESS (medium) */, BSPortalSharedNode* item /* src: GUESS (medium) */) throw(...) {
     Functor functor(((long long*)array));  // src: GUESS (medium) comparator/callback context for the grow helper
     unsigned slot;  // src: GUESS (high) index returned by sub_140ce0a20, 0xFFFFFFFF on failure
-    try {
-        slot = BSTArrayBase_AddUninitialized(&array->count, &functor, (int)(long long)array->unk08, 8);
-    } catch (...) { throw; }
+    slot = BSTArrayBase_AddUninitialized(&array->count, &functor, (int)(long long)array->unk08, 8);
     if (slot != 0xFFFFFFFFu) {
         ((long long*)array->items)[slot] = (long long)item;
         if (item != nullptr) _InterlockedIncrement((volatile long*)&item->_refCount);  // AddRef on the stored pointer

@@ -280,19 +280,15 @@ BSBoneMap* BSBoneMap::Construct_140ff39b0() {
 BSBoneMap* BSBoneMap::Construct_140ff3a00(BSBoneMap* boneMap /* src: GUESS (medium) */) {
     SKD_FN(140ff3a00);
     Struct_140ff3a00_self* self = (Struct_140ff3a00_self*)this;
-    try {
-        NiExtraData_ctor_f9aa0((char*)self, BSBoneMap_TagS);
-        self->vtbl = BSBoneMap_vftable;
-        Struct_140ff3a00_r* r = (Struct_140ff3a00_r*)&self->boneNames;
-        (*(uint64_t*)&r->unk0C) = 0;
-        r->unk14 = 0;
-        r->endEntry = BSTScatterTableKernel_QTerminatorAddr_deadbeef_18;
-        r->entries = 0;
-        void* rootArg = r;  // src: GUESS (confidence: low)
-        BSVisit_TraverseScenegraphAVObjects_FillBoneMapFunctor(boneMap, &rootArg);
-    } catch (...) {
-        throw;
-    }
+    NiExtraData_ctor_f9aa0((char*)self, BSBoneMap_TagS);
+    self->vtbl = BSBoneMap_vftable;
+    Struct_140ff3a00_r* r = (Struct_140ff3a00_r*)&self->boneNames;
+    (*(uint64_t*)&r->unk0C) = 0;
+    r->unk14 = 0;
+    r->endEntry = BSTScatterTableKernel_QTerminatorAddr_deadbeef_18;
+    r->entries = 0;
+    void* rootArg = r;  // src: GUESS (confidence: low)
+    BSVisit_TraverseScenegraphAVObjects_FillBoneMapFunctor(boneMap, &rootArg);
     return (BSBoneMap*)self;
 }
 

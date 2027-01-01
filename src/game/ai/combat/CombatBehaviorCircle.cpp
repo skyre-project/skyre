@@ -18,6 +18,7 @@
 #include <windows.h>
 #include "types/CombatBehaviorTreeNodeObject.h"
 #include "types/MemoryManager.h"
+#include "new_object.h"
 
 namespace {
 // Struct_1408850a0_unk158_c: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -311,7 +312,6 @@ struct Struct_1408c58f0_node {
 static_assert(sizeof(Struct_1408c58f0_node) == 0x8, "Struct_1408c58f0_node layout");
 }
 extern "C" char DAT_14195b0a8[];
-extern "C" CombatBehaviorTreeNode* CombatBehaviorTreeNode_ctor(CombatBehaviorTreeNode* node /* src: GUESS (low) */);  // 1408752f0
 
 // sub_140884a10  name: CombatBehaviorCircle::Enter  // src: FO4_PDB (order: between 140884960 and 1408871a0; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 1652, here 1663)
 // sub_140884a10: a fighter circles around the enemy: picks a place to the left or right, as far from the enemy as now or as the weapon needs, that is
@@ -477,24 +477,25 @@ __int64 CombatBehaviorCircle::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (
     return newPtr;  // src: GUESS (low)
 }
 
+MADE_BY(CombatBehaviorTreeNode_Base, 0x28, 1408752f0);
+namespace made {
+namespace {
+// zeroed before its constructor runs
+struct CombatBehaviorTreeNode : CombatBehaviorTreeNode_Base {};
+}
+}  // namespace made
+namespace made {
+namespace {
+struct CombatBehaviorTreeNodeObject_CombatBehaviorCircle : CombatBehaviorTreeNode {
+    __forceinline CombatBehaviorTreeNodeObject_CombatBehaviorCircle() : CombatBehaviorTreeNode() { vtable = CombatBehaviorTreeNodeObject_CombatBehaviorCircle_vftable; }
+};
+}
+}  // namespace made
+
 // sub_1408c58f0  name: CombatBehaviorCircle::Create  // src: GUESS (confidence: medium) (allocates 0x28-byte node, calls tree node ctor, stores vtable)
 // Allocates and constructs a CombatBehaviorCircle tree node (0x28 bytes); returns null on failure.
 // static
 CombatBehaviorTreeNodeObject* CombatBehaviorCircle::Create() {
     SKD_FN(1408c58f0);
-    try {
-        CombatBehaviorTreeNodeObject* node = (CombatBehaviorTreeNodeObject*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium)
-        if (!node)
-            return nullptr;
-        ((Struct_1408c58f0_node*)node)->unk00 = 0;
-        node->name.data = 0;
-        node->parent = 0;
-        node->children = 0;
-        *(unsigned long long*)&node->childCount = 0;
-        CombatBehaviorTreeNode_ctor(node);  // src: GUESS (low)
-        *(char**)node = CombatBehaviorTreeNodeObject_CombatBehaviorCircle_vftable;  // vtable pointer for the node
-        return node;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    return (CombatBehaviorTreeNodeObject*)new made::CombatBehaviorTreeNodeObject_CombatBehaviorCircle;
 }

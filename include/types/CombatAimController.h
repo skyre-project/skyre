@@ -60,8 +60,8 @@ struct CombatAimController : public CombatAimControllerBase {
     clib::AITimer updateTimer;                // 40  AITimer  // src: FO4_PDB (confidence: high) CombatAimController::UpdateTimer (loaded as a timer after ownerID and compared with the AI time in CheckAim)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD CombatAimController* Construct_140809ee0(CombatController* owner /* src: GUESS (low) */, int initValue /* src: GUESS (low) */); // sub_140809ee0
-    SKD_METHOD void* Construct_140809f80(Opaque_140809f80_owner* owner /* src: GUESS (medium) */, int initValue /* src: GUESS (low) */, unsigned int* initVec /* src: GUESS (medium) */); // sub_140809f80
+    __declspec(noinline) CombatAimController* Construct_140809ee0(CombatController* owner /* src: GUESS (low) */, int initValue /* src: GUESS (low) */); // sub_140809ee0
+    __declspec(noinline) void* Construct_140809f80(Opaque_140809f80_owner* owner /* src: GUESS (medium) */, int initValue /* src: GUESS (low) */, unsigned int* initVec /* src: GUESS (medium) */); // sub_140809f80
     SKD_METHOD __int64 Destruct();                      // sub_14080a060
     SKD_METHOD unsigned int CheckAim(float threshold /* src: GUESS (medium) */);           // sub_14080a0b0
     SKD_METHOD void* Copy();                            // sub_14080a890
@@ -71,7 +71,7 @@ struct CombatAimController : public CombatAimControllerBase {
     SKD_METHOD bool GetLastSeenTargetLocation(uint32_t* outPos /* src: GUESS (medium) */);  // sub_14080a650
     SKD_METHOD void SetAim(void* pos__p);               // sub_14080a250
     SKD_METHOD unsigned int CalculatePriority(int count /* src: GUESS (high) */); // sub_14080a290
-    SKD_METHOD unsigned GetObjectType_14080da00();      // sub_14080da00
+    __declspec(noinline) unsigned GetObjectType_14080da00();      // sub_14080da00
 };
 
 static_assert(sizeof(CombatAimController) == 0x48, "CombatAimController layout");

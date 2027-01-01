@@ -126,13 +126,9 @@ BSFaceGenBaseMorphExtraData* BSFaceGenBaseMorphExtraData::Construct(BSDynamicTri
 void BSFaceGenBaseMorphExtraData::Destruct() {
     SKD_FN(140438c50);
     (*(void**)this) = BSFaceGenBaseMorphExtraData_vftable;  // reset vptr to this class's vtable
-    try {
-        Opaque_140438c50_buffer* buffer = (Opaque_140438c50_buffer*)((void**)this)[3];  // src: GUESS (medium) (slot 3 freed by MM when set)
-        if (buffer) {
-            MemoryManager::Instance().Deallocate(buffer, 0);
-        }
-    } catch (...) {
-        throw;
+    Opaque_140438c50_buffer* buffer = (Opaque_140438c50_buffer*)((void**)this)[3];  // src: GUESS (medium) (slot 3 freed by MM when set)
+    if (buffer) {
+        MemoryManager::Instance().Deallocate(buffer, 0);
     }
     this->Destruct_140ef9b00();  // tail-call base NiExtraData dtor
 }
@@ -163,17 +159,13 @@ void* BSFaceGenBaseMorphExtraData::AccessBaseVerts() {
 void* BSFaceGenBaseMorphExtraData::ResetAllBaseVertices(NiObjectNET* handle /* src: GUESS (low) (vtable call on it, slot 0x60) */) {
     SKD_FN(140438ce0);
     BSFaceGenBaseMorphExtraData* self /* src: GUESS (low) (first arg, fields read at 0x18 and 0x24) */ = this;
-    try {
-        BSDynamicTriShape* target = handle->AsDynamicTriShape();  // src: GUESS (low)
-        if (!target)
-            return 0;
-        unsigned long long key = ((unsigned long long (*)(void* p1))BSDynamicTriShape_LockDynamicDataForRead)(target);  // src: GUESS (low)
-        char scratch[32];  // src: GUESS (medium) (32-byte scratch object passed to sub_140ce4800)
-        ((char* (*)(void* a))CompactingStore_Accessor_ctor_e4800)(scratch);
-        ((void (*)(void* src, void* dst, int flag))BSGraphics_CopyVec4ArrayToVec3Array)((char*)key, self->baseVerts, self->vertsModelCount);
-        ((unsigned int (*)(void* self))BSDynamicTriShape_Unlock)(target);  // unlock the dynamic data taken above
-        return ((void* (*)(void* slot))CompactingStore_Accessor_dtor)(scratch);
-    } catch (...) {
-        throw;
-    }
+    BSDynamicTriShape* target = handle->AsDynamicTriShape();  // src: GUESS (low)
+    if (!target)
+        return 0;
+    unsigned long long key = ((unsigned long long (*)(void* p1))BSDynamicTriShape_LockDynamicDataForRead)(target);  // src: GUESS (low)
+    char scratch[32];  // src: GUESS (medium) (32-byte scratch object passed to sub_140ce4800)
+    ((char* (*)(void* a))CompactingStore_Accessor_ctor_e4800)(scratch);
+    ((void (*)(void* src, void* dst, int flag))BSGraphics_CopyVec4ArrayToVec3Array)((char*)key, self->baseVerts, self->vertsModelCount);
+    ((unsigned int (*)(void* self))BSDynamicTriShape_Unlock)(target);  // unlock the dynamic data taken above
+    return ((void* (*)(void* slot))CompactingStore_Accessor_dtor)(scratch);
 }

@@ -22,20 +22,16 @@ struct Slot {
 }
 
 // sub_1409c1a90: if owner->target is set, build Variant{5, tag} and dispatch vtbl+0x158 on target, then clear the variant.
-extern "C" void sub_1409c1a90(Struct_1409c1a90_owner* owner /* src: GUESS (low) */, unsigned char tag /* src: GUESS (low) */) {
-    try {
-        char* target = owner->virtualMachine;  // src: GUESS (medium) (object at +8 of owner)
-        if (target) {
-            volatile unsigned long long payload;  // src: GUESS (medium) (written as 5 then read back)
-            payload = 0;
-            *(volatile unsigned*)&payload = 5;
-            Slot args;  // src: GUESS (medium) (variant-shaped block passed to dispatch)
-            args.a = payload;
-            args.b = tag;
-            (*(void (**)(void*, unsigned int, void*, void*))(*(char**)target + 0x158))(target, owner->stackId, &args, owner);
-            BSScript_Variable_Cleanup(&args);
-        }
-    } catch (...) {
-        throw;
+extern "C" void sub_1409c1a90(Struct_1409c1a90_owner* owner /* src: GUESS (low) */, unsigned char tag /* src: GUESS (low) */) throw(...) {
+    char* target = owner->virtualMachine;  // src: GUESS (medium) (object at +8 of owner)
+    if (target) {
+        volatile unsigned long long payload;  // src: GUESS (medium) (written as 5 then read back)
+        payload = 0;
+        *(volatile unsigned*)&payload = 5;
+        Slot args;  // src: GUESS (medium) (variant-shaped block passed to dispatch)
+        args.a = payload;
+        args.b = tag;
+        (*(void (**)(void*, unsigned int, void*, void*))(*(char**)target + 0x158))(target, owner->stackId, &args, owner);
+        BSScript_Variable_Cleanup(&args);
     }
 }

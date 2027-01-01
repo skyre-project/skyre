@@ -81,24 +81,20 @@ void QueuedPromoteReferencesTask::Run() {
 unsigned QueuedPromoteReferencesTask::Append(Opaque_1402041d0_elem__p* elem__p /* src: GUESS (medium) */) {
     clib::BSTArray<void>* elem = (clib::BSTArray<void>*)elem__p;
     SKD_FN(1402041d0);
-    try {
-        void* allocFunctor[3];  // src: GUESS (medium)
-        char* arrayData = (char*)&this->refDataArray;  // src: GUESS (medium) (holds array data pointer)
-        allocFunctor[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        allocFunctor[1] = arrayData;
-        unsigned slotIndex = BSTArrayBase_AddUninitialized(&this->refDataArray.size, allocFunctor,  // src: GUESS (low)
-                                                           this->refDataArray.capacity, 0xC);  // src: GUESS (medium)
-        // 0xFFFFFFFF means the reserve failed; nothing is written in that case
-        if (slotIndex == 0xFFFFFFFFu)
-            return slotIndex;  // src: GUESS (low)
-        Struct_1402041d0_slot* slot = (Struct_1402041d0_slot*)&((Struct_1402041d0_arrayData_el*)(*(char**)arrayData))[(size_t)slotIndex];  // src: GUESS (medium)
-        slot->unk00 = *(double*)elem;
-        unsigned storedValue = elem->capacity;  // src: GUESS (medium)
-        slot->unk08 = storedValue;
-        return storedValue;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    void* allocFunctor[3];  // src: GUESS (medium)
+    char* arrayData = (char*)&this->refDataArray;  // src: GUESS (medium) (holds array data pointer)
+    allocFunctor[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+    allocFunctor[1] = arrayData;
+    unsigned slotIndex = BSTArrayBase_AddUninitialized(&this->refDataArray.size, allocFunctor,  // src: GUESS (low)
+                                                       this->refDataArray.capacity, 0xC);  // src: GUESS (medium)
+    // 0xFFFFFFFF means the reserve failed; nothing is written in that case
+    if (slotIndex == 0xFFFFFFFFu)
+        return slotIndex;  // src: GUESS (low)
+    Struct_1402041d0_slot* slot = (Struct_1402041d0_slot*)&((Struct_1402041d0_arrayData_el*)(*(char**)arrayData))[(size_t)slotIndex];  // src: GUESS (medium)
+    slot->unk00 = *(double*)elem;
+    unsigned storedValue = elem->capacity;  // src: GUESS (medium)
+    slot->unk08 = storedValue;
+    return storedValue;  // src: GUESS (low)
 }
 
 // sub_140205e30  name: QueuedPromoteReferencesTask::`scalar deleting destructor'  // src: LE_MAP (??_GQueuedPromoteReferencesTask@@UAEPAXI@Z, matched by vtable slot 0x0 of QueuedPromoteReferencesTask)

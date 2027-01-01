@@ -13,19 +13,15 @@ extern "C" int DAT_143254548;
 extern "C" unsigned DAT_143254544;
 extern "C" char DAT_14194fc50[];
 
-extern "C" unsigned sub_14084dc60(void) {
-    try {
-        if (CombatInventoryItemMagicT_GetObjectType_4dc60_guard > _Init_thread_epoch) {
-            crt_Init_thread_header(&CombatInventoryItemMagicT_GetObjectType_4dc60_guard);
-            if (CombatInventoryItemMagicT_GetObjectType_4dc60_guard == -1) {
-                unsigned nameHash = BSCRC32_Hash(str_CombatInventoryItemMagicT);  // src: GUESS (low) hash of a type-name string
-                unsigned partialHash = CombatInventoryItemMagic_GetClassType() ^ nameHash;  // src: GUESS (low) xor of first two terms
-                CombatInventoryItemMagicT_GetObjectType_4dc60_static_int = CombatMagicCasterCloak_GetObjectType_508f0() ^ partialHash;
-                crt_Init_thread_footer(&CombatInventoryItemMagicT_GetObjectType_4dc60_guard);
-            }
+extern "C" unsigned sub_14084dc60(void) throw(...) {
+    if (CombatInventoryItemMagicT_GetObjectType_4dc60_guard > _Init_thread_epoch) {
+        crt_Init_thread_header(&CombatInventoryItemMagicT_GetObjectType_4dc60_guard);
+        if (CombatInventoryItemMagicT_GetObjectType_4dc60_guard == -1) {
+            unsigned nameHash = BSCRC32_Hash(str_CombatInventoryItemMagicT);  // src: GUESS (low) hash of a type-name string
+            unsigned partialHash = CombatInventoryItemMagic_GetClassType() ^ nameHash;  // src: GUESS (low) xor of first two terms
+            CombatInventoryItemMagicT_GetObjectType_4dc60_static_int = CombatMagicCasterCloak_GetObjectType_508f0() ^ partialHash;
+            crt_Init_thread_footer(&CombatInventoryItemMagicT_GetObjectType_4dc60_guard);
         }
-        return CombatInventoryItemMagicT_GetObjectType_4dc60_static_int;
-    } catch (...) {
-        throw;
     }
+    return CombatInventoryItemMagicT_GetObjectType_4dc60_static_int;
 }

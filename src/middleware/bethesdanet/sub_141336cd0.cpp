@@ -18,36 +18,32 @@ static_assert(sizeof(Struct_141336cd0_p) == 0xA0, "Struct_141336cd0_p layout");
 }
 extern "C" void (*DAT_143356370)(void*);
 extern "C" void* DAT_143356368;
-extern "C" void sub_141336cd0(Struct_141336cd0_p* p) {
-    try {
-        if (((char*)p)[0xF1]) ((char*)p)[0xF1] = 0;
-        if (((char*)p)[0xE8]) {
-            void* v = p->otherBegin;
-            if (v) {
-                if (g_bnet_ModDetails_dtor_pItem) {
-                    if (g_bnet_ModDetails_dtor_ptr) g_bnet_ModDetails_dtor_ptr(v);
-                }
-                p->otherBegin = 0;
-                p->otherEnd = 0;
-                p->otherCapacityEnd = 0;
+extern "C" void sub_141336cd0(Struct_141336cd0_p* p) throw(...) {
+    if (((char*)p)[0xF1]) ((char*)p)[0xF1] = 0;
+    if (((char*)p)[0xE8]) {
+        void* v = p->otherBegin;
+        if (v) {
+            if (g_bnet_ModDetails_dtor_pItem) {
+                if (g_bnet_ModDetails_dtor_ptr) g_bnet_ModDetails_dtor_ptr(v);
             }
-            ((char*)p)[0xE8] = 0;
+            p->otherBegin = 0;
+            p->otherEnd = 0;
+            p->otherCapacityEnd = 0;
         }
-        if (((char*)p)[0x80]) ((char*)p)[0x80] = 0;
-        if (((char*)p)[0x70]) {
-            void* v = p->begin;
-            if (v) {
-                if (g_bnet_ModDetails_dtor_pItem) {
-                    if (g_bnet_ModDetails_dtor_ptr) g_bnet_ModDetails_dtor_ptr(v);
-                }
-                p->begin = 0;
-                p->end = 0;
-                p->capacityEnd = 0;
-            }
-            ((char*)p)[0x70] = 0;
-        }
-        if (((char*)p)[0x8]) ((char*)p)[0x8] = 0;
-    } catch (...) {
-        throw;
+        ((char*)p)[0xE8] = 0;
     }
+    if (((char*)p)[0x80]) ((char*)p)[0x80] = 0;
+    if (((char*)p)[0x70]) {
+        void* v = p->begin;
+        if (v) {
+            if (g_bnet_ModDetails_dtor_pItem) {
+                if (g_bnet_ModDetails_dtor_ptr) g_bnet_ModDetails_dtor_ptr(v);
+            }
+            p->begin = 0;
+            p->end = 0;
+            p->capacityEnd = 0;
+        }
+        ((char*)p)[0x70] = 0;
+    }
+    if (((char*)p)[0x8]) ((char*)p)[0x8] = 0;
 }

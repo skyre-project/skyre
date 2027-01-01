@@ -1,7 +1,7 @@
 // name: GFxSprite::OnEventLoad  // src: SCALEFORM_SDK (slot of a matched vtable 0.599, 4 matched callees agree; declared void GFxSprite::OnEventLoad(void))
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140d63a60: builds a tagged record for object a1, links it, then notifies matching owners in the array.
-#include "types/Struct_140d4aca0.h"
+#include "types/GFxMovieRoot__ActionEntry.h"
 #include "types/GFxSprite.h"
 #include <windows.h>
 #include <intrin.h>
@@ -52,21 +52,21 @@ extern "C" __int64 sub_140d63a60(GFxSprite* self) {
     blob.w = 0;
     bool hasEventHandler = GFxASCharacter_HasEventHandler((char*)self, (unsigned int*)&blob);
     char* actionQueue = (char*)&self->pRoot->ActionQueue;
-    Struct_140d4aca0* queuedAction;
+    GFxMovieRoot__ActionEntry* queuedAction;
     __m128i eventRecord;
     if (hasEventHandler) {
         Blob loadEvent;
         loadEvent.q = 1;
         loadEvent.d = 0xFF000000;
         loadEvent.w = 0;
-        queuedAction = (Struct_140d4aca0*)GFxMovieRoot_ActionQueueType_InsertEntry(actionQueue, 4);
-        queuedAction->actionType = 2;
+        queuedAction = (GFxMovieRoot__ActionEntry*)GFxMovieRoot_ActionQueueType_InsertEntry(actionQueue, 4);
+        (*(int32_t*)&queuedAction->Type) = 2;
         ++self->RefCount;
-        char* old = (char*)queuedAction->character;
+        char* old = (char*)queuedAction->pCharacter;
         if (old)
             GRefCountNTSImpl_Release(old);
-        queuedAction->character = self;
-        char* old2 = (char*)queuedAction->unk18;
+        queuedAction->pCharacter = (GFxASCharacter*)self;
+        char* old2 = (char*)queuedAction->pActionBuffer;
         if (old2)
             GRefCountNTSImpl_Release(old2);
         eventRecord = _mm_loadu_si128((__m128i*)&loadEvent);
@@ -75,20 +75,20 @@ extern "C" __int64 sub_140d63a60(GFxSprite* self) {
         initializeEvent.q = 1;
         initializeEvent.d = 0xFF000000;
         initializeEvent.w = 0;
-        queuedAction = (Struct_140d4aca0*)GFxMovieRoot_ActionQueueType_InsertEntry(actionQueue, 5);
-        queuedAction->actionType = 2;
+        queuedAction = (GFxMovieRoot__ActionEntry*)GFxMovieRoot_ActionQueueType_InsertEntry(actionQueue, 5);
+        (*(int32_t*)&queuedAction->Type) = 2;
         ++self->RefCount;
-        char* old = (char*)queuedAction->character;
+        char* old = (char*)queuedAction->pCharacter;
         if (old)
             GRefCountNTSImpl_Release(old);
-        queuedAction->character = self;
-        char* old2 = (char*)queuedAction->unk18;
+        queuedAction->pCharacter = (GFxASCharacter*)self;
+        char* old2 = (char*)queuedAction->pActionBuffer;
         if (old2)
             GRefCountNTSImpl_Release(old2);
         eventRecord = _mm_loadu_si128((__m128i*)&initializeEvent);
     }
-    queuedAction->unk18 = 0;
-    _mm_storeu_si128((__m128i*)&queuedAction->eventId, eventRecord);
+    queuedAction->pActionBuffer = 0;
+    _mm_storeu_si128((__m128i*)&(*(void**)&queuedAction->EventId), eventRecord);
     self->Flags |= 0x20;
     GFxSprite_ExecuteFrameTags((char*)self, 0);
 

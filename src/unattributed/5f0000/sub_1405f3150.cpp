@@ -31,19 +31,15 @@ struct BSStr;
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
 extern "C" char* BSTArray_TaggedNameRecord_ctor(void* self, void* arg);  // 1405fbbc0
 
-extern "C" char* sub_1405f3150(Struct_1405f3150_self* self /* src: GUESS (high) */, int tag /* src: GUESS (medium) */, const char* name /* src: GUESS (medium) */, int value /* src: GUESS (low) */, Struct_1405fbbc0* arg /* src: GUESS (low) */) {
-    try {
-        self->typeId = tag;
-        Struct_1405f3150_strSlot* strSlot = (Struct_1405f3150_strSlot*)&self->name;  // src: GUESS (medium)
-        strSlot->chars = 0;
-        strSlot->length = 0;
-        BSString_Set_0d710(strSlot, name, 0u);
-        self->initialValue = value;
-        self->unk28 = 0;
-        self->unk30 = 0;
-        BSTArray_TaggedNameRecord_ctor(&self->nameRecords, arg);  // sub-object at +0x38 of the record
-    } catch (...) {
-        throw;
-    }
+extern "C" char* sub_1405f3150(Struct_1405f3150_self* self /* src: GUESS (high) */, int tag /* src: GUESS (medium) */, const char* name /* src: GUESS (medium) */, int value /* src: GUESS (low) */, Struct_1405fbbc0* arg /* src: GUESS (low) */) throw(...) {
+    self->typeId = tag;
+    Struct_1405f3150_strSlot* strSlot = (Struct_1405f3150_strSlot*)&self->name;  // src: GUESS (medium)
+    strSlot->chars = 0;
+    strSlot->length = 0;
+    BSString_Set_0d710(strSlot, name, 0u);
+    self->initialValue = value;
+    self->unk28 = 0;
+    self->unk30 = 0;
+    BSTArray_TaggedNameRecord_ctor(&self->nameRecords, arg);  // sub-object at +0x38 of the record
     return (char*)self;
 }

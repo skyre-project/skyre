@@ -20,18 +20,6 @@ struct Struct_1401823a0_slot {
 };
 static_assert(sizeof(Struct_1401823a0_slot) == 0x10, "Struct_1401823a0_slot layout");
 }
-namespace {
-// Struct_1401823a0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1401823a0_self {
-    unsigned char _pad_0[0x10];
-    void* entries;  // 10  src: GUESS (low)
-    unsigned char _pad_18[0x8];
-    unsigned int count;  // 20  src: GUESS (low)
-    unsigned char _pad_24[0x4];
-    unsigned char lock[0x1];  // 28 only its address is used: extent unknown  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1401823a0_self) == 0x30, "Struct_1401823a0_self layout");
-}
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);
 extern "C" void BSReadWriteLock_LockForWrite(void* lock);
 extern "C" void BSReadWriteLock_UnlockForWrite(void* lock);
@@ -50,7 +38,7 @@ struct LockGuard {
 // sub_1401823a0: lock self+0x28, find record by id in self->array (12-byte stride); if strong match return 1, else remove it.
 unsigned char ExtraKeywords::RemoveOverride(int formId /* src: GUESS (medium) */) {
     SKD_FN(1401823a0);
-    Struct_1401823a0_self* self = (Struct_1401823a0_self*)this;
+    ExtraKeywords* self = (ExtraKeywords*)this;
     char* lock = (char*)&self->lock;  // src: GUESS (medium)
     BSReadWriteLock_LockForWrite(lock);
     LockGuard g = {lock};

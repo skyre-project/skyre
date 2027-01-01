@@ -1,17 +1,7 @@
-#include "global_names.h"
-// name: InitResurrectDelayFunctorFactory  // src: GUESS (confidence: medium) (stores ResurrectFunctor factory vtable into global, registers index 0x15, then calls registration he)
-// sub_1417ae450: store ConcreteDelayFunctorFactory<ResurrectFunctor,21> vtable into global, then init/register it.
-extern "C" void SkyrimScript_DelayFunctorFactory_dtor(void** a);  // 1409b28f0
-extern "C" void SkyrimScript_DelayFunctorFactory_UnregisterFactory(int i);  // 1409b29d0
-extern "C" void* DAT_1420bcb78;
-extern "C" char vtbl_141993c98[];
+// name: SkyrimScript::ConcreteDelayFunctorFactory<ResurrectFunctor, 21>::~ConcreteDelayFunctorFactory  // src: EXE (the vtable it sets is the one of SkyrimScript::ConcreteDelayFunctorFactory<ResurrectFunctor, 21>, by its RTTI; called for the static object when the game ends)
+#include "delay_functor_factory.h"
 
-extern "C" void sub_1417ae450() {
-  try {
-    g_SkyrimScript_ConcreteDelayFunctorFactory_SkyrimScript_ResurrectFunctor_21 = (void*)vtbl_141993c98;
-    SkyrimScript_DelayFunctorFactory_UnregisterFactory(0x15);
-    SkyrimScript_DelayFunctorFactory_dtor(&g_SkyrimScript_ConcreteDelayFunctorFactory_SkyrimScript_ResurrectFunctor_21);
-  } catch (...) {
-    throw;
-  }
-}
+extern "C" char DAT_141993c98[];
+extern "C" delay_functor_factory::Factory<21, SkyrimScript_ConcreteDelayFunctorFactory_SkyrimScript_ResurrectFunctor_21_vftable> DAT_1420bcb78;
+
+extern "C" void sub_1417ae450() throw(...) { g_SkyrimScript_ConcreteDelayFunctorFactory_SkyrimScript_ResurrectFunctor_21.DestroyStatic(); }

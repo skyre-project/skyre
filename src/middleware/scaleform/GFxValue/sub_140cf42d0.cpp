@@ -3,7 +3,7 @@
 // sub_140cf42d0: virtual-dispatch lookup via sub_140d2c5e0, then sub_140cf3700 on a 40-byte temp, then refcount release of the result.
 #include "types/GASObject.h"
 #include "types/GFxSprite.h"
-#include "types/Struct_140cf42d0.h"
+#include "types/GASArrayObject.h"
 #include "types/GFxMovieRoot.h"
 #include "types/GFxTaggedValueSlot.h"
 

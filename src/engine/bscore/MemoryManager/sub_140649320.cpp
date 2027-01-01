@@ -1,7 +1,7 @@
 // name: BSDownloadManager::GetActiveDownloadStatus  // src: GUESS (confidence: low) (scans 0x80-byte entries, copies active name to BSString, computes clamped progress percentage)
 // sub_140649320: scans active download/task entries, copies name to BSString, and computes clamped progress percentage.
 #include "types/MemoryManager.h"
-#include "types/Struct_140648d70.h"
+#include "types/ContentUpdater.h"
 #include <stdint.h>
 #include <stddef.h>
 #include <intrin.h>
@@ -40,7 +40,7 @@ __forceinline void FreeOldStr(char* oldData) noexcept {
 }  // namespace
 
 // locals: src: GUESS (confidence: low) (named from their use)
-extern "C" unsigned int sub_140649320(Struct_140648d70* self /* src: GUESS (high) */, BSStr* str /* src: GUESS (high) */, unsigned int* outProgress /* src: GUESS (medium) */, unsigned int* outActiveCount /* src: GUESS (medium) */) {
+extern "C" unsigned int sub_140649320(ContentUpdater* self /* src: GUESS (high) */, BSStr* str /* src: GUESS (high) */, unsigned int* outProgress /* src: GUESS (medium) */, unsigned int* outActiveCount /* src: GUESS (medium) */) {
     unsigned int status = 3;  // src: GUESS (low)
     unsigned int copyLen = 0;  // src: GUESS (medium)
     char* oldData = str->data;

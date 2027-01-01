@@ -26,21 +26,17 @@ extern "C" void FormatString_27190(void* a, void* b, void* c, void* d);  // 1401
 extern "C" void FreeBlockAndNull_Member08(void* a);  // 140ce7b10
 extern "C" void BSPlatform_ContentId_dtor(void* self);  // 14125ad10
 
-extern "C" void sub_140a775d0(const char* name /* src: GUESS (medium) */, Struct_140a775d0_self* self /* src: GUESS (medium) */, Struct_140a775d0_entry* entry /* src: GUESS (low) */, int level /* src: GUESS (low) */, Opaque_140a775d0_out* out /* src: GUESS (low) */) {
+extern "C" void sub_140a775d0(const char* name /* src: GUESS (medium) */, Struct_140a775d0_self* self /* src: GUESS (medium) */, Struct_140a775d0_entry* entry /* src: GUESS (low) */, int level /* src: GUESS (low) */, Opaque_140a775d0_out* out /* src: GUESS (low) */) throw(...) {
     typedef void (*F7)(void*, void*, void*, void*, int, void*, int);
-    try {
-        // Fall back to the default string when the optional name fields are unset.
-        // entry+8 and self+0x18 hold optional name pointers; DAT_141b58020 is the empty default.
-        const char* selfName = str_Empty_19;  // src: GUESS (medium)
-        const char* entryName = str_Empty_19;  // src: GUESS (medium)
-        if (entry->entryName)
-            entryName = (const char*)entry->entryName;
-        if (self->name)
-            selfName = (const char*)self->name;
-        ((F7)FormatString_27190)(out, "%s|%s|%d|%s|%d", (void*)name, (void*)selfName, entry->unk00, (void*)entryName, level);
-        BSPlatform_ContentId_dtor(self);
-        FreeBlockAndNull_Member08(entry);
-    } catch (...) {
-        throw;
-    }
+    // Fall back to the default string when the optional name fields are unset.
+    // entry+8 and self+0x18 hold optional name pointers; DAT_141b58020 is the empty default.
+    const char* selfName = str_Empty_19;  // src: GUESS (medium)
+    const char* entryName = str_Empty_19;  // src: GUESS (medium)
+    if (entry->entryName)
+        entryName = (const char*)entry->entryName;
+    if (self->name)
+        selfName = (const char*)self->name;
+    ((F7)FormatString_27190)(out, "%s|%s|%d|%s|%d", (void*)name, (void*)selfName, entry->unk00, (void*)entryName, level);
+    BSPlatform_ContentId_dtor(self);
+    FreeBlockAndNull_Member08(entry);
 }

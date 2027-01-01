@@ -10,16 +10,6 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_140bb74e0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140bb74e0_self {
-    char* vtbl;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x30];
-    unsigned char name[0x8];  // 38  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSEventOnDeactivateModifier)
-};
-static_assert(sizeof(Struct_140bb74e0_self) == 0x40, "Struct_140bb74e0_self layout");
-}
-
-namespace {
 // Struct_140bb75c0_mapper: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bb75c0_mapper {
     unsigned char _pad_0[0x10];
@@ -81,7 +71,7 @@ extern "C" void crt_global_delete(void* block, unsigned int size);  // 141177a80
 // sub_140bb74e0  name: BSEventOnDeactivateModifier::BSEventOnDeactivateModifier  // src: LE_MAP (??0BSEventOnDeactivateModifier@@QAE@XZ, best candidate within its source file (tools: small pool), confidence: medium: score 11.0, 2.1 above the next one)
 BSEventOnDeactivateModifier* BSEventOnDeactivateModifier::Construct_140bb74e0() {
     SKD_FN(140bb74e0);
-    Struct_140bb74e0_self* self /* src: GUESS (low) */ = (Struct_140bb74e0_self*)this;
+    BSEventOnDeactivateModifier* self /* src: GUESS (low) */ = (BSEventOnDeactivateModifier*)this;
     // Field defaults; the two DAT_ stores are vtable pointers written over the same slot.
     *(uint32_t*)&this->memSizeAndFlags = 0x1ffff;
     this->variableBindingSet = 0;
@@ -89,13 +79,13 @@ BSEventOnDeactivateModifier* BSEventOnDeactivateModifier::Construct_140bb74e0() 
     this->cachedBindables.size = 0;
     this->cachedBindables.capacityAndFlags = 0x80000000u;
     *(char*)&this->areBindablesCached = 0;
-    self->vtbl = hkbNode_vftable;
+    (*(char**)self) = hkbNode_vftable;
     this->userData = 0;
     hkStringPtr_ctor_a76c0((char*)&self->name);  // src: GUESS (low)
     this->id = 0xFFFF;
     this->cloneState = 0;
     *(char*)&this->enable = 1;
-    self->vtbl = BSEventOnDeactivateModifier_vftable;
+    (*(char**)self) = BSEventOnDeactivateModifier_vftable;
     this->eventId = -1;
     this->eventPayload = nullptr;
     this->userData |= 3;

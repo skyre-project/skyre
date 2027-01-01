@@ -4,7 +4,7 @@
 #include "types/hkaSkeleton.h"
 #include "types/hkaMirroredSkeleton.h"
 #include <intrin.h>
-#include "types/Struct_140ab59a0.h"
+#include "types/hkCachedHashMap.h"
 #include "global_names.h"  // global names
 #include "array_element.h"
 
@@ -17,7 +17,7 @@ struct Struct_140bfbdd0_boneInvariants_el {
 static_assert(sizeof(Struct_140bfbdd0_boneInvariants_el) == 0x10, "Struct_140bfbdd0_boneInvariants_el layout");
 }
 
-extern "C" Struct_140ab59a0* hkCachedHashMap_ctor_b5560(void** out);  // 140ab5560
+extern "C" hkCachedHashMap* hkCachedHashMap_ctor_b5560(void** out);  // 140ab5560
 extern "C" void* hkMemoryRouter_alignedAlloc(void*, unsigned, unsigned);  // 140aa3970
 extern "C" char DAT_141a0d430[];
 extern "C" char DAT_1417eab80[];

@@ -5,15 +5,11 @@
 // Release the global refcounted object DAT_14331dad8; if last ref, call its vtable slot 1.
 extern "C" void* DAT_14331dad8;
 
-extern "C" void sub_1417b1f80() {
-    try {
-        NiRefObject* p = (NiRefObject*)NiFogProperty_ms_spDefault;  // src: GUESS (confidence: low) (read off the code: p -> NiRefObject)
-        if (p) {
-            if (_InterlockedExchangeAdd((volatile long*)&p->_refCount, -1) == 1) {
-                ((NiRefObject*)p)->DeleteThis();
-            }
+extern "C" void sub_1417b1f80() noexcept {
+    NiRefObject* p = (NiRefObject*)NiFogProperty_ms_spDefault;  // src: GUESS (confidence: low) (read off the code: p -> NiRefObject)
+    if (p) {
+        if (_InterlockedExchangeAdd((volatile long*)&p->_refCount, -1) == 1) {
+            ((NiRefObject*)p)->DeleteThis();
         }
-    } catch (...) {
-        throw;
     }
 }

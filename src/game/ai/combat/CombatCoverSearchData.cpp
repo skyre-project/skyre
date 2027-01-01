@@ -301,24 +301,20 @@ read_loop:
 char* CombatCoverSearchData::Construct_1408137c0() {
     SKD_FN(1408137c0);
     Struct_1408137c0_self* self /* src: GUESS (high) */ = (Struct_1408137c0_self*)this;
-    try {
-        self->actorHandle = 0;
-        (*(long long*)&self->unk04) = 1;
-        self->actorHeight = 0;
-        self->unk10 = 0;
-        (*(long long*)&self->unk14) = 0;
-        self->unk1C = NiPoint3_ZERO;
-        self->unk20 = g_HighProcessData_ctor_float;
-        self->unk24 = g_HighProcessData_ctor_float_2;
-        self->unk28 = NiPoint3_ZERO;
-        self->unk2C = g_HighProcessData_ctor_float;
-        self->unk30 = g_HighProcessData_ctor_float_2;
-        Struct_1408137c0_subObj* subObj = (Struct_1408137c0_subObj*)&self->unk38;  // src: GUESS (medium)
-        ((char* (*)(void* a))BSTArrayHeapAllocator_ctor)(subObj);
-        ((char* (*)(void* a))BSTArrayBase_ctor)(&subObj->unk10);
-        self->aimController = 0;
-        return (char*)self;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    self->actorHandle = 0;
+    (*(long long*)&self->unk04) = 1;
+    self->actorHeight = 0;
+    self->unk10 = 0;
+    (*(long long*)&self->unk14) = 0;
+    self->unk1C = NiPoint3_ZERO;
+    self->unk20 = g_HighProcessData_ctor_float;
+    self->unk24 = g_HighProcessData_ctor_float_2;
+    self->unk28 = NiPoint3_ZERO;
+    self->unk2C = g_HighProcessData_ctor_float;
+    self->unk30 = g_HighProcessData_ctor_float_2;
+    Struct_1408137c0_subObj* subObj = (Struct_1408137c0_subObj*)&self->unk38;  // src: GUESS (medium)
+    ((char* (*)(void* a))BSTArrayHeapAllocator_ctor)(subObj);
+    ((char* (*)(void* a))BSTArrayBase_ctor)(&subObj->unk10);
+    self->aimController = 0;
+    return (char*)self;  // src: GUESS (low)
 }

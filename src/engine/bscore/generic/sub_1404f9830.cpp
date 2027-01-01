@@ -3,7 +3,7 @@
 #include "types/BSPathingLocation.h"
 #include "types/BSPathingLocation.h"
 #include "types/BSPathingLocation.h"
-#include "types/Struct_140502030.h"
+#include "types/BSPathingSolution.h"
 #include <windows.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
@@ -37,7 +37,7 @@ extern "C" void BSPathingLocation_dtor_b6ab0(void* p);
 extern "C" void* BSPathBuilder_ctor_03cd0(void* dst, void* src, const NiPoint3* v);  // 141203cd0
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
 
-extern "C" unsigned sub_1404f9830(Struct_140502030* self /* src: GUESS (medium) */, BSPathingLocation* arg /* src: GUESS (low) */, float* vec3 /* src: GUESS (medium) */) {
+extern "C" unsigned sub_1404f9830(BSPathingSolution* self /* src: GUESS (medium) */, BSPathingLocation* arg /* src: GUESS (low) */, float* vec3 /* src: GUESS (medium) */) {
     char bufA[48];  // src: GUESS (low) scratch for the first ref wrapper
     char bufB[104];  // src: GUESS (low) scratch for the second ref wrapper
     void* allocFunctor[3];  // src: GUESS (medium) allocator functor passed to the array grow call
@@ -45,7 +45,7 @@ extern "C" unsigned sub_1404f9830(Struct_140502030* self /* src: GUESS (medium) 
     float fx = vec3[0];  // src: GUESS (high) x component of vec3
     float fy = vec3[1];  // src: GUESS (high) y component of vec3
     float fz = vec3[2];  // src: GUESS (high) z component of vec3
-    Struct_1404f9830_arr* arr = (Struct_1404f9830_arr*)&self->pathPoints;  // src: GUESS (medium) array header at +0x90
+    Struct_1404f9830_arr* arr = (Struct_1404f9830_arr*)&self->currentPathingNodes.data;  // src: GUESS (medium) array header at +0x90
     allocFunctor[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     allocFunctor[1] = arr;
     unsigned index = BSTArrayBase_AddUninitialized(&arr->count, allocFunctor, arr->capacity, 0x48);  // src: GUESS (medium) index of the newly reserved slot

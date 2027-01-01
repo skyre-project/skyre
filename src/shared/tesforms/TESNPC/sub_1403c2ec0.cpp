@@ -1,7 +1,7 @@
 // name: TESNPC::QueueHead  // src: LE_MAP (?QueueHead@TESNPC@@QAE_NAAV?$NiPointer@VBSFaceGenNiNode@@@@AAV?$BSTSmartPointer@V?$Entry@V?$NiPointer@VNiNode@@@@UCArgs@?$EntryDBTraits@UDBTraits@BSModelDB@@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@@BSResource@@@BSResource@@UHandleOPol@..., matched by call graph: the one unmatched caller of a matched callee)
 // sub_1403c2ec0: loads/clones a BSFaceGenNiNode mesh from a NIF (or .p pre-processed NIF)
 #include "types/Struct_140fcb560.h"
-#include "types/Struct_140152b50.h"
+#include "types/BSResourceEntry.h"
 #include "types/NiNode.h"
 #include "types/NiSkinInstance.h"
 #include "types/NiRefObject.h"
@@ -156,7 +156,7 @@ extern "C" unsigned char sub_1403c2ec0(TESActorBase* self /* src: GUESS (high) *
     bool loadedPreproc = false;
     int err = 0;
     Struct_1403c2ec0_rootNode* rootNode = nullptr;
-    Struct_140152b50* streamEntry = nullptr;
+    BSResourceEntry* streamEntry = nullptr;
     char sourcePath[272];
     char preprocPath[272];
 
@@ -181,7 +181,7 @@ extern "C" unsigned char sub_1403c2ec0(TESActorBase* self /* src: GUESS (high) *
             err = BSModelDB_Demand_c8fe0(sourcePath, (long long)&streamEntry, (long long)loadParams2);
         }
         if (!err) {
-            volatile long* lockPtr = (volatile long*)&streamEntry->refCountAndState;
+            volatile long* lockPtr = (volatile long*)&streamEntry->refCount;
             long curLock = *lockPtr;
             long expected;
             do {
@@ -189,7 +189,7 @@ extern "C" unsigned char sub_1403c2ec0(TESActorBase* self /* src: GUESS (high) *
                 curLock = _InterlockedCompareExchange(lockPtr, expected | 0x80000000, expected);
             } while (curLock != expected);
 
-            rootNode = (Struct_1403c2ec0_rootNode*)streamEntry->resource;
+            rootNode = (Struct_1403c2ec0_rootNode*)streamEntry->loadedObject;
             if (rootNode) {
                 _InterlockedIncrement((volatile long*)((Struct_1403c2ec0_rootNode_2*)rootNode)->refCount);
             }
@@ -310,7 +310,7 @@ extern "C" unsigned char sub_1403c2ec0(TESActorBase* self /* src: GUESS (high) *
                     }
                 }
 
-                volatile long* unlockPtr = (volatile long*)&streamEntry->refCountAndState;
+                volatile long* unlockPtr = (volatile long*)&streamEntry->refCount;
                 long curVal = *unlockPtr;
                 long prevVal;
                 do {

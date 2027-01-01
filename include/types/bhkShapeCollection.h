@@ -112,7 +112,7 @@ struct bhkShapeCollection : public bhkShape {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD bhkShapeCollection* DeletingDtor_141069b10(bool flag /* src: GUESS (medium) */); // sub_141069b10
-    SKD_METHOD void** DeletingDtor_1410c9b50(long long unused /* src: GUESS (low) */); // sub_1410c9b50
+    __declspec(noinline) void** DeletingDtor_1410c9b50(long long unused /* src: GUESS (low) */) noexcept; // sub_1410c9b50
 };
 
 static_assert(sizeof(bhkShapeCollection) == 0x28, "bhkShapeCollection layout");

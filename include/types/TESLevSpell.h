@@ -131,8 +131,8 @@ struct TESLevSpell : public TESBoundObject, public TESLeveledList {
     // flat union member was: const TESLevSpell_vtbl* vtbl;                 // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD TESLevSpell* Construct();                // sub_140272440
-    SKD_METHOD void Destruct();                         // sub_1402724b0
+    __declspec(noinline) TESLevSpell* Construct();                // sub_140272440
+    __declspec(noinline) void Destruct();                         // sub_1402724b0
     SKD_METHOD unsigned int InitItemImpl_140272910();   // sub_140272910
     SKD_METHOD long long* GetLeveledSpells(char* owner /* src: GUESS (low) */);            // sub_140272cb0
     SKD_METHOD void CalculateCurrentForm(int school /* src: GUESS (medium) */, unsigned short maxLevel /* src: GUESS (medium) */, long long* outForm /* src: GUESS (medium) */, unsigned short* outCnt /* src: GUESS (medium) */, char recurse /* src: GUESS (low) */); // sub_140272fa0

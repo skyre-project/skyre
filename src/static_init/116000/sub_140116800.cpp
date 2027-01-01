@@ -28,63 +28,58 @@ extern "C" void   BSString_Free(void*, void*);  // 1401163d0
 // key comparison: a < b
 static inline bool less(unsigned long long a, unsigned long long b) { return a < b; }
 
-extern "C" IterBool* sub_140116800(Opaque_140116800_a1* treeRoot /* src: GUESS (medium) */, IterBool* out, Opaque_140116800_unusedArg*, u64* key, Node* nn)
-{
-    try {
-        Node* head = g_pNode_3;
-        Node* y = head;
-        Node* x = head->parent;
-        bool addleft = true;
-        while (x->isnil == 0) {
-            y = x;
-            addleft = less(*key, y->key);
-            x = addleft ? y->left : y->right;
-        }
-        Node* where = y;
-        if (addleft) {
-            if (y == g_pNode_3->left) {
-                Node* tmp;
-                Node* r = *RBTree_InsertNode(treeRoot, &tmp, 1, y, 0, nn);
-                out->it = r;
-                out->ok = 1;
-                return out;
-            }
-            // --where
-            if (y->isnil == 0) {
-                Node* l = y->left;
-                if (l->isnil == 0) {
-                    where = l;
-                    Node* r = l->right;
-                    while (r->isnil == 0) {
-                        where = r;
-                        r = r->right;
-                    }
-                } else {
-                    Node* p = y->parent;
-                    Node* c = y;
-                    while (p->isnil == 0 && c == p->left) {
-                        c = p;
-                        p = p->parent;
-                    }
-                    if (c->isnil == 0) where = p;
-                    else where = c;
-                }
-            } else {
-                where = y->right;
-            }
-        }
-        if (less(where->key, *key)) {
+extern "C" IterBool* sub_140116800(Opaque_140116800_a1* treeRoot /* src: GUESS (medium) */, IterBool* out, Opaque_140116800_unusedArg*, u64* key, Node* nn) throw(...) {
+    Node* head = g_pNode_3;
+    Node* y = head;
+    Node* x = head->parent;
+    bool addleft = true;
+    while (x->isnil == 0) {
+        y = x;
+        addleft = less(*key, y->key);
+        x = addleft ? y->left : y->right;
+    }
+    Node* where = y;
+    if (addleft) {
+        if (y == g_pNode_3->left) {
             Node* tmp;
-            Node* r = *RBTree_InsertNode(treeRoot, &tmp, addleft, y, 0, nn);
+            Node* r = *RBTree_InsertNode(treeRoot, &tmp, 1, y, 0, nn);
             out->it = r;
             out->ok = 1;
             return out;
         }
-        BSString_Free(0, nn);
-        out->it = where;
-        out->ok = 0;
-        return out;
-    } catch (...) {
-        throw;
+        // --where
+        if (y->isnil == 0) {
+            Node* l = y->left;
+            if (l->isnil == 0) {
+                where = l;
+                Node* r = l->right;
+                while (r->isnil == 0) {
+                    where = r;
+                    r = r->right;
+                }
+            } else {
+                Node* p = y->parent;
+                Node* c = y;
+                while (p->isnil == 0 && c == p->left) {
+                    c = p;
+                    p = p->parent;
+                }
+                if (c->isnil == 0) where = p;
+                else where = c;
+            }
+        } else {
+            where = y->right;
+        }
     }
+    if (less(where->key, *key)) {
+        Node* tmp;
+        Node* r = *RBTree_InsertNode(treeRoot, &tmp, addleft, y, 0, nn);
+        out->it = r;
+        out->ok = 1;
+        return out;
+    }
+    BSString_Free(0, nn);
+    out->it = where;
+    out->ok = 0;
+    return out;
 }

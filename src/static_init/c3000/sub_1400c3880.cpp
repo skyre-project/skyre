@@ -1,20 +1,12 @@
 // name: Setting_fGamepadHeadingSensitivityMax_Controls_Init  // src: EXE (the SettingT<INISettingCollection> at 1420bc950 is the setting "fGamepadHeadingSensitivityMax:Controls")
-// Static-initializer thunk (tls-idx form, /Os): under the allocation-tag scope (module-TLS +0x768 := 0x66)
-// asks the registry singleton sub_14019d780() to register the static descriptor at
-// 0x1420bc950 via vfunc[1], restores the tag, then atexit()s the destructor stub 0x1417ad200.
-// VA 0x1400c3880, 116 bytes.  Template family: thunks differ only in these three addresses.
-#include "static_init_register.h"
-extern "C" {
-void* SettingT_INISettingCollection_InitCollection();
-extern char desc_1420bc950[];
-void dtor_1417ad200();
-}
+#include "types/SettingInit.h"
+#include "global_names.h"
+extern "C" char desc_1420bc950[];
+extern "C" void dtor_1417ad200();
+extern "C" int atexit(void (*)());
 
-#pragma optimize("s", on)  // this source file of the original was built for size
+#pragma optimize("s", on)  // the original built this one for size
 extern "C" void sub_1400c3880() throw(...) {
-    {
-        AutoMemContext s(MC_GAME_SETTINGS);
-        RegistryRegister(SettingT_INISettingCollection_InitCollection(), desc_1420bc950);
-    }
+    AddSetting<IniSettings>(desc_1420bc950);
     atexit(dtor_1417ad200);
 }

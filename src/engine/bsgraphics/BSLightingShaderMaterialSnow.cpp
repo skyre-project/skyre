@@ -45,20 +45,16 @@ BSLightingShaderMaterialSnow* BSLightingShaderMaterialSnow::Ctor() {
 // sub_141528000  name: BSLightingShaderMaterialSnow::Create  // src: COMMONLIB (vtable slot 0x1: BSShaderMaterial* Create() override)
 void* BSLightingShaderMaterialSnow::Create() {
     SKD_FN(141528000);
-    try {
-        // one-time init of the memory manager
-        // allocate the 0xB0-byte material object
-        BSLightingShaderMaterialBase* material = (BSLightingShaderMaterialBase*)MemoryManager::Instance().Allocate(0xB0, 0, 0);  // src: GUESS (medium)
-        if (!material)
-            return nullptr;
-        material->Construct();  // src: GUESS (low)
-        // install the vtable pointer and copy the 16-byte default block at +0xA0
-        *(void**)material = BSLightingShaderMaterialSnow_vftable;
-        *(__m128i*)((Struct_141528000_material*)material)->sparkleParams = *(__m128i*)NiColorA_WHITE;
-        return material;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    // one-time init of the memory manager
+    // allocate the 0xB0-byte material object
+    BSLightingShaderMaterialBase* material = (BSLightingShaderMaterialBase*)MemoryManager::Instance().Allocate(0xB0, 0, 0);  // src: GUESS (medium)
+    if (!material)
+        return nullptr;
+    material->Construct();  // src: GUESS (low)
+    // install the vtable pointer and copy the 16-byte default block at +0xA0
+    *(void**)material = BSLightingShaderMaterialSnow_vftable;
+    *(__m128i*)((Struct_141528000_material*)material)->sparkleParams = *(__m128i*)NiColorA_WHITE;
+    return material;  // src: GUESS (low)
 }
 
 // sub_141528090  name: BSLightingShaderMaterialSnow::CopyMembers  // src: COMMONLIB (vtable slot 0x2: void CopyMembers(BSShaderMaterial* a_src) override)

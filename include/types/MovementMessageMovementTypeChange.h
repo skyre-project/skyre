@@ -40,12 +40,12 @@ struct MovementMessageMovementTypeChange : public MovementMessage {
     uint8_t newTypeData[56];                  // 58  std::uint8_t [0x38]  // src: SHAPE (embedded object: its address taken at 2 sites in 2 functions, never read at +0; extent up to the next offset our code touches; no type evidence)  // src: GUESS (confidence: medium) (data block of the second movement type, applied to the movement controller)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD MovementMessageMovementTypeChange* Construct(void* firstArg /* src: GUESS (low) */, void* secondArg /* src: GUESS (low) */);           // sub_1407a7340
+    __declspec(noinline) MovementMessageMovementTypeChange* Construct(void* firstArg /* src: GUESS (low) */, void* secondArg /* src: GUESS (low) */);           // sub_1407a7340
     SKD_METHOD void Destruct();                         // sub_1407a73a0
     SKD_METHOD __int64 Write(__int64 flags /* src: GUESS (low) */);               // sub_1407a7480
     SKD_METHOD long long Read(long long reader /* src: GUESS (medium) */);              // sub_1407a74c0
     SKD_METHOD MovementMessageMovementTypeChange* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1407a7570
-    SKD_METHOD int GetType_1407a73f0();                 // sub_1407a73f0
+    __declspec(noinline) int GetType_1407a73f0();                 // sub_1407a73f0
 };
 
 static_assert(sizeof(MovementMessageMovementTypeChange) == 0x90, "MovementMessageMovementTypeChange layout");

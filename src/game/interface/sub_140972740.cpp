@@ -40,32 +40,28 @@ struct ElemGuard {
 };
 }
 
-extern "C" void sub_140972740(clib::BSTArray<void>* arr /* src: GUESS (medium) */) {
-    try {
-        unsigned int* countPtr = &arr->size;  // src: GUESS (medium) count lives at +0x10
-        Struct_140972740_elems* elems = (Struct_140972740_elems*)arr->data;  // src: GUESS (medium) element buffer pointer
-        if (elems) {
-            unsigned int n = *countPtr;  // src: GUESS (medium) element count
-            if (n) {
-                Struct_140972740_elem* elem = (Struct_140972740_elem*)&elems->entries;  // src: GUESS (medium) first element's inner array
-                size_t remaining = n;  // src: GUESS (high) loop counter
-                do {
-                    if (*(void**)elem) {
-                        BSTArrayHeapAllocator_Deallocate(elem);
-                        elem->unk10 = 0;
-                    }
-                    BSTArrayBase_dtor_e0ca0();
-                    ((void (*)(void*))BSTArrayHeapAllocator_dtor)(elem);
-                    ++elem;
-                    --remaining;
-                } while (remaining);
-            }
-            BSTArrayHeapAllocator_Deallocate(arr);
-            *countPtr = 0;
+extern "C" void sub_140972740(clib::BSTArray<void>* arr /* src: GUESS (medium) */) throw(...) {
+    unsigned int* countPtr = &arr->size;  // src: GUESS (medium) count lives at +0x10
+    Struct_140972740_elems* elems = (Struct_140972740_elems*)arr->data;  // src: GUESS (medium) element buffer pointer
+    if (elems) {
+        unsigned int n = *countPtr;  // src: GUESS (medium) element count
+        if (n) {
+            Struct_140972740_elem* elem = (Struct_140972740_elem*)&elems->entries;  // src: GUESS (medium) first element's inner array
+            size_t remaining = n;  // src: GUESS (high) loop counter
+            do {
+                if (*(void**)elem) {
+                    BSTArrayHeapAllocator_Deallocate(elem);
+                    elem->unk10 = 0;
+                }
+                BSTArrayBase_dtor_e0ca0();
+                ((void (*)(void*))BSTArrayHeapAllocator_dtor)(elem);
+                ++elem;
+                --remaining;
+            } while (remaining);
         }
-        ((void (*)(void*))BSTArrayBase_dtor_e0ca0)(countPtr);
-        ((void (*)(void*))BSTArrayHeapAllocator_dtor)(arr);
-    } catch (...) {
-        throw;
+        BSTArrayHeapAllocator_Deallocate(arr);
+        *countPtr = 0;
     }
+    ((void (*)(void*))BSTArrayBase_dtor_e0ca0)(countPtr);
+    ((void (*)(void*))BSTArrayHeapAllocator_dtor)(arr);
 }

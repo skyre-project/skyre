@@ -41,8 +41,8 @@ struct PackageCreator : public IFormFactory {
 
     // ---- class methods (classhdr.py) ----
     __declspec(noinline) TESForm* CreateImpl_140496940();         // sub_140496940
-    SKD_METHOD PackageCreator* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);        // sub_1404969f0
-    SKD_METHOD void** Destruct();                       // sub_14049e810
+    __declspec(noinline) PackageCreator* DeletingDtor(unsigned int flags /* src: GUESS (medium) */) noexcept;        // sub_1404969f0
+    __declspec(noinline) void** Destruct() noexcept;                       // sub_14049e810
 };
 
 static_assert(sizeof(PackageCreator) == 0x8, "PackageCreator layout");

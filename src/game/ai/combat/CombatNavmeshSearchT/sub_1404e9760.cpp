@@ -20,7 +20,7 @@ static_assert(sizeof(Struct_1404e9760_dst) == 0x20, "Struct_1404e9760_dst layout
 extern "C" char vtbl_1417efb40[];
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* alloc, void* functor, unsigned int size, unsigned int elem);  // 140ce0a20
 
-extern "C" unsigned sub_1404e9760(NavmeshPathResult* self /* src: GUESS (medium) */, Struct_1404e9760_dst* elem /* src: GUESS (medium) */) {
+extern "C" unsigned sub_1404e9760(NavmeshPathResult* self /* src: GUESS (medium) */, Struct_1404e9760_dst* elem /* src: GUESS (medium) */) throw(...) {
     // Allocator functor: vtable plus the owning array pointer.
     struct {
         void* vt;
@@ -29,19 +29,15 @@ extern "C" unsigned sub_1404e9760(NavmeshPathResult* self /* src: GUESS (medium)
     allocFunctor.vt = vtbl_1417efb40;
     allocFunctor.arr = self;
     unsigned slotIdx;  // src: GUESS (medium)
-    try {
-        slotIdx = BSTArrayBase_AddUninitialized(&self->nodes.size, &allocFunctor, self->nodes.capacity, 0x20);  // src: GUESS (low)
-        if (slotIdx != 0xffffffff) {
-            // Copy the 32-byte element into the slot at data + idx * 0x20.
-            Struct_1404e9760_dst* dst = &((Struct_1404e9760_dst*)self->nodes.data)[(unsigned long long)slotIdx];  // src: GUESS (medium)
-            dst->navmesh = elem->navmesh;
-            dst->triangleIndex = elem->triangleIndex;
-            dst->locationX = elem->locationX;
-            dst->locationY = elem->locationY;
-            dst->locationZ = elem->locationZ;
-        }
-    } catch (...) {
-        throw;
+    slotIdx = BSTArrayBase_AddUninitialized(&self->nodes.size, &allocFunctor, self->nodes.capacity, 0x20);  // src: GUESS (low)
+    if (slotIdx != 0xffffffff) {
+        // Copy the 32-byte element into the slot at data + idx * 0x20.
+        Struct_1404e9760_dst* dst = &((Struct_1404e9760_dst*)self->nodes.data)[(unsigned long long)slotIdx];  // src: GUESS (medium)
+        dst->navmesh = elem->navmesh;
+        dst->triangleIndex = elem->triangleIndex;
+        dst->locationX = elem->locationX;
+        dst->locationY = elem->locationY;
+        dst->locationZ = elem->locationZ;
     }
     return slotIdx;  // src: GUESS (low)
 }

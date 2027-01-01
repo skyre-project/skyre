@@ -8,6 +8,6 @@
 
 struct BGSLoadGameBuffer;  // classhdr: method type
 struct SandBoxTarget {
-    SKD_METHOD int* Construct_14047d4c0(int* src /* src: GUESS (medium) */, int procedure /* src: GUESS (low) */, int a4 /* src: GUESS (low) */); // sub_14047d4c0
+    __declspec(noinline) int* Construct_14047d4c0(int* src /* src: GUESS (medium) */, int procedure /* src: GUESS (low) */, int a4 /* src: GUESS (low) */); // sub_14047d4c0
     SKD_METHOD long long LoadGame(BGSLoadGameBuffer* buffer /* src: GUESS (medium) */); // sub_14047d5e0
 };

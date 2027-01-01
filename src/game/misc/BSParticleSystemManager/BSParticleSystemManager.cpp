@@ -419,16 +419,6 @@ extern "C" char BSParticleSystemManager_CheckEmitterRecurse(void* node, NiAVObje
 extern "C" char BSParticleSystemManager_ReplaceEmitterRecurse(NiParticleSystem* self, void* value);  // 140ff0440
 extern "C" int BSMasterParticleSystem_UpdateParticleSystemList(BSMasterParticleSystem* obj);  // 140ffb9f0
 extern "C" char DAT_14332fe20[];
-namespace {
-// Struct_140ff02a0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140ff02a0_self {
-    unsigned char _pad_0[0x118];
-    char* masterSystems;                       // 118  src: GUESS (medium)
-    unsigned short masterSystemCount;              // 120  src: GUESS (medium)
-    unsigned char _pad_122[0x6];
-};
-static_assert(sizeof(Struct_140ff02a0_self) == 0x128, "Struct_140ff02a0_self layout");
-}
 // Opaque_140ff02a0_outRef: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140ff02a0_outRef;
 // Opaque_140ff02a0_ref: an object the code only passes on; src: SHAPE (class not known)
@@ -699,19 +689,15 @@ void BSParticleSystemManager::AttachChild(BSMasterParticleSystem* particleSystem
 long long BSParticleSystemManager::DetachChild(NiAVObject* child /* src: GUESS (high) */) {
     SKD_FN(140fef740);
     NiAVObject* childOut = 0;  // src: GUESS (high) out-param filled by DetachChild1
-    try {
-        long long result = this->DetachChild1(child, &childOut);
-        NiAVObject* detached = childOut;  // src: GUESS (medium) detached child, refcount released below
-        if (detached) {
-            // release the detached child's reference; destroy it when the count hits zero
-            result = (unsigned int)_InterlockedExchangeAdd((volatile long*)&detached->_refCount, -1);
-            if ((int)result == 1)
-                return ((long long (*)(void*))(*(const NiAVObject_vtbl**)(detached))->DeleteThis)(detached);
-        }
-        return result;
-    } catch (...) {
-        throw;
+    long long result = this->DetachChild1(child, &childOut);
+    NiAVObject* detached = childOut;  // src: GUESS (medium) detached child, refcount released below
+    if (detached) {
+        // release the detached child's reference; destroy it when the count hits zero
+        result = (unsigned int)_InterlockedExchangeAdd((volatile long*)&detached->_refCount, -1);
+        if ((int)result == 1)
+            return ((long long (*)(void*))(*(const NiAVObject_vtbl**)(detached))->DeleteThis)(detached);
     }
+    return result;
 }
 
 // sub_140fef790  name: BSParticleSystemManager::DetachChild1  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x37 of NiNode; the name our header has for it from CommonLib; LE: DetachChild)
@@ -743,7 +729,7 @@ long long BSParticleSystemManager::DetachChildAt2(ptrdiff_t idx /* src: GUESS (m
     SKD_FN(140fef850);
     Struct_140fef850_detached* detached = 0;  // src: GUESS (medium)
     long long result;  // src: GUESS (low)
-    try {
+    {
         result = ((long long (*)(void*, long long, void**))(*(const BSParticleSystemManager_vtbl**)this)->DetachChildAt1)(this, idx, (void**)&detached);
         if (detached) {
             result = (unsigned int)_InterlockedExchangeAdd((volatile long*)&detached->refCount, -1);
@@ -751,8 +737,6 @@ long long BSParticleSystemManager::DetachChildAt2(ptrdiff_t idx /* src: GUESS (m
                 return ((long long (*)(void*))(*(const NiRefObject_vtbl**)detached)->DeleteThis)(detached);
         }
         return result;
-    } catch (...) {
-        throw;
     }
 }
 
@@ -1018,23 +1002,19 @@ long long BSParticleSystemManager::ClearAllParticles() {
 __int64 BSParticleSystemManager::UpdateChild(__int64 updateData /* src: GUESS (low) */, unsigned int slot /* src: GUESS (medium) */) {
     SKD_FN(140fefc00);
     NiNode* self = (NiNode*)this;
-    try {
-        __int64 items = (long long)self->children.data;  // src: GUESS (low) array data pointer
-        NiAVObject* obj = (NiAVObject*)((char**)items)[slot];  // src: GUESS (medium) slot occupant
-        if (obj) {
-            // Slot is dead or unshared: forward to the object's vfunc 0x160.
-            if (!*(&((BSMasterParticleSystem*)obj)->destroyWhenNotInUse) || obj->_refCount > 2u || BSMasterParticleSystem_GetChildParticleCount(obj)) {
-                return ((long long (*)(void*, long long, unsigned int))(*(const NiAVObject_vtbl**)obj)->UpdateDownwardPass)(obj, updateData, 0u);
-            } else {
-                Obj* slotObj = 0;  // src: GUESS (low) out-param for the array insert
-                ((void (*)(void* a, unsigned int idx, void* pv))NiTArray_NiPointer_NiTNewInterface_SetAt)(&self->children, slot, &slotObj);
-                return 0;
-            }
+    __int64 items = (long long)self->children.data;  // src: GUESS (low) array data pointer
+    NiAVObject* obj = (NiAVObject*)((char**)items)[slot];  // src: GUESS (medium) slot occupant
+    if (obj) {
+        // Slot is dead or unshared: forward to the object's vfunc 0x160.
+        if (!*(&((BSMasterParticleSystem*)obj)->destroyWhenNotInUse) || obj->_refCount > 2u || BSMasterParticleSystem_GetChildParticleCount(obj)) {
+            return ((long long (*)(void*, long long, unsigned int))(*(const NiAVObject_vtbl**)obj)->UpdateDownwardPass)(obj, updateData, 0u);
+        } else {
+            Obj* slotObj = 0;  // src: GUESS (low) out-param for the array insert
+            ((void (*)(void* a, unsigned int idx, void* pv))NiTArray_NiPointer_NiTNewInterface_SetAt)(&self->children, slot, &slotObj);
+            return 0;
         }
-        return items;  // src: GUESS (low)
-    } catch (...) {
-        throw;
     }
+    return items;  // src: GUESS (low)
 }
 
 // sub_140fefca0  name: BSParticleSystemManager::UpdateAll  // src: FO4_PDB (?UpdateAll@BSParticleSystemManager@@QEAAXAEAVNiUpdateData@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the LE pair found the same way)
@@ -1101,14 +1081,14 @@ char BSParticleSystemManager::IsValidMasterParticleSystem() {
 // sub_140ff02a0: locked indexed lookup into a[0x118] (count at 0x120), then vcall +0x1b8 and release the out-ref.
 void BSParticleSystemManager::RemoveMasterParticleSystem(unsigned index /* src: GUESS (high) */) {
     SKD_FN(140ff02a0);
-    Struct_140ff02a0_self* self /* src: GUESS (medium) */ = (Struct_140ff02a0_self*)this;
+    BSParticleSystemManager* self /* src: GUESS (medium) */ = (BSParticleSystemManager*)this;
     Opaque_140ff02a0_ref* ref = 0;  // src: GUESS (medium)
     ((void (*)(void* lock))BSReadWriteLock_LockForRead)(ParticleSystemManagerLock);
     {
         // Read the indexed entry under the read lock.
         LockGuard_140ff02a0 guard = {(unsigned*)ParticleSystemManagerLock};  // src: GUESS (low)
-        if ((unsigned short)index < self->masterSystemCount)
-            ref = (Opaque_140ff02a0_ref*)*(void**)(self->masterSystems + 8 * (__int64)index);
+        if ((unsigned short)index < (*(unsigned short*)&self->children.capacity))
+            ref = (Opaque_140ff02a0_ref*)*(void**)((*(char**)&self->children.data) + 8 * (__int64)index);
     }
     if (ref) {
         RefGuard guard;  // src: GUESS (low)

@@ -309,28 +309,24 @@ long long CombatPathingGoalPolicySearch::sub_1408c9bc0(void* arPolicy__p) {
 void CombatPathingGoalPolicySearch::Destruct_1408ce7d0() {
     SKD_FN(1408ce7d0);
     Struct_1408ce460* self /* src: GUESS (medium) */ = (Struct_1408ce460*)this;
-    try {
-        // Drop the reference on the shared object at +0x38; free it when the count hits zero.
-        Struct_1408ce7d0_sharedObj* sharedObj = (Struct_1408ce7d0_sharedObj*)*(char**)&self->losMap;  // src: GUESS (low)
-        if (sharedObj && _InterlockedExchangeAdd((volatile long*)&sharedObj->refCount, -1) == 1) {
-            ((long long (*)(void* p))BSPathingLOSMap_dtor)(sharedObj);  // destructor (NavMeshSearchLOS::~NavMeshSearchLOS)
-            ((void (*)(void* block, unsigned long long size))operator_delete_sized)(sharedObj, 0x78u);  // free storage, size 0x78
-        }
-        // Free the array buffer at +0x10 and reset its count at +0x20 if it was allocated.
-        if (self->points) {
-            BSTArrayHeapAllocator_Deallocate(&self->points);  // BSTArrayBase::FreeBuffer
-            self->pointCount = 0;
-        }
-        BSTArrayBase_dtor_e0ca0(&self->pointCount);
-        BSTArrayHeapAllocator_dtor(&self->points);
-        // Release the owner object at +0x8 via its vtable slot 0 once the count hits zero.
-        BSPathingLOSGridMap* ownerObj = (BSPathingLOSGridMap*)*(char**)&self->losGridMap;  // src: GUESS (low) [retyped ownerObj -> BSPathingLOSGridMap: GUESS (confidence: medium), read off the code]
-        if (ownerObj) {
-            if (_InterlockedExchangeAdd(&ownerObj->refCount, -1) == 1)
-                ((PolymorphicObject*)ownerObj)->DeletingDtor(1);
-        }
-    } catch (...) {
-        throw;
+    // Drop the reference on the shared object at +0x38; free it when the count hits zero.
+    Struct_1408ce7d0_sharedObj* sharedObj = (Struct_1408ce7d0_sharedObj*)*(char**)&self->losMap;  // src: GUESS (low)
+    if (sharedObj && _InterlockedExchangeAdd((volatile long*)&sharedObj->refCount, -1) == 1) {
+        ((long long (*)(void* p))BSPathingLOSMap_dtor)(sharedObj);  // destructor (NavMeshSearchLOS::~NavMeshSearchLOS)
+        ((void (*)(void* block, unsigned long long size))operator_delete_sized)(sharedObj, 0x78u);  // free storage, size 0x78
+    }
+    // Free the array buffer at +0x10 and reset its count at +0x20 if it was allocated.
+    if (self->points) {
+        BSTArrayHeapAllocator_Deallocate(&self->points);  // BSTArrayBase::FreeBuffer
+        self->pointCount = 0;
+    }
+    BSTArrayBase_dtor_e0ca0(&self->pointCount);
+    BSTArrayHeapAllocator_dtor(&self->points);
+    // Release the owner object at +0x8 via its vtable slot 0 once the count hits zero.
+    BSPathingLOSGridMap* ownerObj = (BSPathingLOSGridMap*)*(char**)&self->losGridMap;  // src: GUESS (low) [retyped ownerObj -> BSPathingLOSGridMap: GUESS (confidence: medium), read off the code]
+    if (ownerObj) {
+        if (_InterlockedExchangeAdd(&ownerObj->refCount, -1) == 1)
+            ((PolymorphicObject*)ownerObj)->DeletingDtor(1);
     }
 }
 
@@ -338,23 +334,19 @@ void CombatPathingGoalPolicySearch::Destruct_1408ce7d0() {
 // static
 int CombatPathingGoalPolicySearch::GetClassType() {
     SKD_FN(1408cfa70);
-    try {
-        int epoch = CombatPathingGoalPolicySearch_GetClassType_guard;  // src: GUESS (low)
-        // per-thread block looked up through the TLS array
-        ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (low)
-        // fast path: the cached value is still valid for this thread's epoch
-        if (epoch <= tlsBlock->initThreadEpoch)
-            return CombatPathingGoalPolicySearch_GetClassType_static_int;
-        crt_Init_thread_header(&CombatPathingGoalPolicySearch_GetClassType_guard);
-        if (CombatPathingGoalPolicySearch_GetClassType_guard != -1)
-            return CombatPathingGoalPolicySearch_GetClassType_static_int;
-        // value is produced once, then published under the guard
-        unsigned value = 0;  // src: GUESS (low)
-        BSCRC32_GenerateCRC_e2240(&value, str_CombatPathingGoalPolicySearch, 0);
-        CombatPathingGoalPolicySearch_GetClassType_static_int = value;
-        crt_Init_thread_footer(&CombatPathingGoalPolicySearch_GetClassType_guard);
+    int epoch = CombatPathingGoalPolicySearch_GetClassType_guard;  // src: GUESS (low)
+    // per-thread block looked up through the TLS array
+    ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (low)
+    // fast path: the cached value is still valid for this thread's epoch
+    if (epoch <= tlsBlock->initThreadEpoch)
         return CombatPathingGoalPolicySearch_GetClassType_static_int;
-    } catch (...) {
-        throw;
-    }
+    crt_Init_thread_header(&CombatPathingGoalPolicySearch_GetClassType_guard);
+    if (CombatPathingGoalPolicySearch_GetClassType_guard != -1)
+        return CombatPathingGoalPolicySearch_GetClassType_static_int;
+    // value is produced once, then published under the guard
+    unsigned value = 0;  // src: GUESS (low)
+    BSCRC32_GenerateCRC_e2240(&value, str_CombatPathingGoalPolicySearch, 0);
+    CombatPathingGoalPolicySearch_GetClassType_static_int = value;
+    crt_Init_thread_footer(&CombatPathingGoalPolicySearch_GetClassType_guard);
+    return CombatPathingGoalPolicySearch_GetClassType_static_int;
 }

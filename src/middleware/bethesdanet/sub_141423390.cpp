@@ -5,14 +5,10 @@ extern "C" void* bnet_ChunkBuffer_Free(void*);  // 141471110
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
-extern "C" void* sub_141423390(void* self /* src: GUESS (high) */) {
+extern "C" void* sub_141423390(void* self /* src: GUESS (high) */) throw(...) {
     void* result = 0;
     if (self) {
-        try {
-            result = bnet_ChunkBuffer_Free(self);
-        } catch (...) {
-            throw;
-        }
+        result = bnet_ChunkBuffer_Free(self);
         if (g_bnet_ModDetails_dtor_pItem) {
             result = g_bnet_ModDetails_dtor_ptr;
             if (g_bnet_ModDetails_dtor_ptr)

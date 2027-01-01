@@ -47,10 +47,10 @@ extern "C" float DAT_1420aa1f0;
 extern "C" float DAT_1420aa208;
 extern "C" float DAT_1420aa220;
 
-extern "C" unsigned long long sub_1405584a0(float intensity /* src: GUESS (low) */, float* origin /* src: GUESS (medium) */, float duration /* src: GUESS (low) */) {
+extern "C" unsigned long long sub_1405584a0(float intensity /* src: GUESS (low) */, float* origin /* src: GUESS (medium) */, float duration /* src: GUESS (low) */) throw(...) {
     unsigned long long retval = (unsigned long long)g_ShakeData_ctor_ptr;  // src: GUESS (low) return value, holds last target pointer
     Struct_1405584a0_guard* guard = (Struct_1405584a0_guard*)((Struct_1405584a0_DAT_143204868*)g_ShakeData_ctor_ptr)->heldRef;  // src: GUESS (medium) refcounted holder, released at end
-    try {
+    {
         if (guard) {
             _InterlockedIncrement((volatile long*)&guard->_refCount);
             if (intensity > 0.0f) {
@@ -87,7 +87,5 @@ extern "C" unsigned long long sub_1405584a0(float intensity /* src: GUESS (low) 
                 return ((unsigned long long (*)(void*))(*(const NiRefObject_vtbl**)guard)->DeleteThis)(guard);
         }
         return retval;  // src: GUESS (low)
-    } catch (...) {
-        throw;
     }
 }

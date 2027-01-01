@@ -44,16 +44,12 @@ void NiHalfSpaceBV::SetPlane(const float* kPlane /* name src: FO4_PDB */) {
 // static
 NiHalfSpaceBV* NiHalfSpaceBV::CreateFromStream(long long arg /* src: GUESS (low) */) {
     SKD_FN(140f39cc0);
-    try {
-        NiHalfSpaceBV* obj;  // src: GUESS (medium)
-        NiHalfSpaceBV* mem = (NiHalfSpaceBV*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (medium)
-        if (mem)
-            obj = NiHalfSpaceBV_ctor(mem, NiPoint3_ZERO, NiPoint3_UNIT_Y);
-        else
-            obj = 0;
-        (*(void (**)(void*, long long))(*(char**)obj))(obj, arg);
-        return obj;
-    } catch (...) {
-        throw;
-    }
+    NiHalfSpaceBV* obj;  // src: GUESS (medium)
+    NiHalfSpaceBV* mem = (NiHalfSpaceBV*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (medium)
+    if (mem)
+        obj = NiHalfSpaceBV_ctor(mem, NiPoint3_ZERO, NiPoint3_UNIT_Y);
+    else
+        obj = 0;
+    (*(void (**)(void*, long long))(*(char**)obj))(obj, arg);
+    return obj;
 }

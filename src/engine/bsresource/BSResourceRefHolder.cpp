@@ -12,9 +12,5 @@ extern "C" void BSFaceGenDB_TRI_TriData_Release(BSResourceEntryRecord* p);  // 1
 void BSResourceRefHolder::Destruct_14042a6a0() {
     SKD_FN(14042a6a0);
     BSResourceRefHolder* slot /* src: GUESS (low) */ = this;
-    try {
-        BSFaceGenDB_TRI_TriData_Release((BSResourceEntryRecord*)slot->unk00);
-    } catch (...) {
-        throw;
-    }
+    BSFaceGenDB_TRI_TriData_Release((BSResourceEntryRecord*)slot->unk00);
 }

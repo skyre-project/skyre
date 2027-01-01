@@ -316,19 +316,19 @@ struct TESForm : public BaseFormComponent {
     SKD_METHOD int ComputeFilteredMatchWeight(InventoryChanges* args /* src: GUESS (medium) */, InventoryUtils__ItemFilter* visitor /* src: GUESS (medium) */); // sub_140240fe0
     SKD_METHOD int ModPlayerItemCount(int signedCount /* src: GUESS (low) */, char flag /* src: GUESS (low) */); // sub_14025e640
     static SKD_METHOD unsigned GetNextAvailableID();    // sub_140273390
-    SKD_METHOD void ResetSourceFiles();                 // sub_14028e2a0
+    __declspec(noinline) void ResetSourceFiles();                 // sub_14028e2a0
     static SKD_METHOD void InitGlobalFormTable();       // sub_1402a17c0
     SKD_METHOD void BuildMapTexturePath(void* outPath__p); // sub_1402c40c0
     SKD_METHOD long long AddChangeRecord(int slot /* src: GUESS (low) */, long long value /* src: GUESS (low) */, int a4 /* src: GUESS (low) */, int fallback /* src: GUESS (low) */, char flag /* src: GUESS (low) */); // sub_1402ef690
     SKD_METHOD void MarkMatchingEntryFlag();       // sub_1403aca50
     SKD_METHOD void* MarkFormSlotDirty();               // sub_1403ad770
     SKD_METHOD float GetIndexedFloatValue();            // sub_1403c6570
-    SKD_METHOD unsigned AddSourceFile(void** value /* src: GUESS (medium) */); // sub_1403cbfd0
+    __declspec(noinline) unsigned AddSourceFile(void** value /* src: GUESS (medium) */); // sub_1403cbfd0
     SKD_METHOD unsigned long long RegisterHeadPartOnNodes(unsigned long long arg /* src: GUESS (low) */); // sub_14043d670
     SKD_METHOD char ValidateStealTarget(void* link__p); // sub_14046c370
     SKD_METHOD unsigned long long FindQwordKeyIndex(unsigned long long* key /* src: GUESS (medium) */, unsigned long long idx /* src: GUESS (medium) */); // sub_1406b75e0
     SKD_METHOD __int64 DispatchActionToReferences(int* actionCode /* src: GUESS (low) */); // sub_1406b82a0
-    SKD_METHOD void ResetRecord();                      // sub_1406baa70
+    __declspec(noinline) void ResetRecord();                      // sub_1406baa70
     SKD_METHOD long long ConditionalDispatch(TESBoundObject* keyData /* src: GUESS (low) */, TESObjectREFR* refr /* src: GUESS (medium) */, long long extra /* src: GUESS (low) */); // sub_1406efd80
     SKD_METHOD unsigned char CombatTarget_TrySelect(Actor* second /* src: GUESS (low) */); // sub_1407bafd0
     static SKD_METHOD const char* GetFormTypeName(unsigned char index /* src: GUESS (medium) */);           // sub_1401e34d0
@@ -345,7 +345,7 @@ struct TESForm : public BaseFormComponent {
     SKD_METHOD void SetFlag40000(bool on);              // sub_1402e4920
     SKD_METHOD void SetFlagBit19(bool enable /* src: GUESS (high) */); // sub_1403b0090
     SKD_METHOD TESForm* CreateNewEnchantment(bool useAlt /* src: GUESS (low) */); // sub_140640050
-    SKD_METHOD unsigned AddItem_1406bce30(unsigned long long* value /* src: GUESS (low) */); // sub_1406bce30
+    __declspec(noinline) unsigned AddItem_1406bce30(unsigned long long* value /* src: GUESS (low) */); // sub_1406bce30
     SKD_METHOD void MakeUniqueEditorID(char* outBuf /* src: GUESS (medium) */, unsigned int outCap /* src: GUESS (medium) */, bool forceDuplicateTag /* src: GUESS (medium) */);     // sub_1401e53c0
     SKD_METHOD BGSBipedObjectForm* GetBipedModel();     // sub_1401d21c0
     SKD_METHOD TESForm* GetModelComponent();            // sub_1401d3490

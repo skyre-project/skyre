@@ -463,10 +463,10 @@ void ProcessLists::NullOutActorInCrimeList(TESForm* who /* src: GUESS (medium) *
             while (cur->next || cur->item) {
                 Crime* item = (Crime*)cur->item;  // src: GUESS (medium)
                 bool removed = false;  // src: GUESS (medium)
-                unsigned primaryId = item->unk0C;  // src: GUESS (medium)
+                unsigned primaryId = item->criminalHandle;  // src: GUESS (medium)
                 RefGuard primaryRef;  // src: GUESS (medium)
                 BSPointerHandleManagerInterface_GetSmartPointer_676c0(&primaryId, &primaryRef.p);
-                unsigned secondaryId = item->unk08;  // src: GUESS (medium)
+                unsigned secondaryId = item->crimeTargetHandle;  // src: GUESS (medium)
                 RefGuard secondaryRef;  // src: GUESS (medium)
                 BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&secondaryId, &secondaryRef.p);
                 if (primaryRef.p != ((char*)who) && secondaryRef.p != (char*)who) {

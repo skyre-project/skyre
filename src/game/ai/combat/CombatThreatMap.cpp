@@ -389,11 +389,7 @@ CombatThreatMap* CombatThreatMap::Construct() {
     self->threatMap.good = 0;
     self->threatMap.sentinel = g_CombatThreatMap_ctor_data;
     self->threatMap.entries = 0;
-    try {
-        BSReadWriteLock_ctor(&self->lock);
-    } catch (...) {
-        throw;
-    }
+    BSReadWriteLock_ctor(&self->lock);
     *(unsigned int*)&self->lastThreatAddTime = 0xFF7FFFFF;  // default float value, -FLT_MAX
     return self;  // src: GUESS (low)
 }

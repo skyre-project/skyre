@@ -141,9 +141,9 @@ struct BSFlattenedBoneTree : public NiNode {
     SKD_METHOD long long GetOrCreateBoneNode(Struct_14069e080* nameKey /* src: GUESS (low) */, unsigned char flag /* src: GUESS (medium) */);       // sub_140ef4c60
     SKD_METHOD void FillSkinSlotTables(long long* slots /* src: GUESS (medium) */, Struct_140ef4e10* source__p); // sub_140ef4e10
     SKD_METHOD unsigned long long UpdateBoneArray();           // sub_140ef4f50
-    SKD_METHOD void Reset();                            // sub_140ef5480
-    SKD_METHOD void ReleaseEntries();                   // sub_140ef54c0
-    SKD_METHOD void* DeletingDtor_140ef5580(unsigned int flags /* src: GUESS (medium) */); // sub_140ef5580
+    __declspec(noinline) void Reset();                            // sub_140ef5480
+    __declspec(noinline) void ReleaseEntries();                   // sub_140ef54c0
+    __declspec(noinline) void* DeletingDtor_140ef5580(unsigned int flags /* src: GUESS (medium) */); // sub_140ef5580
     static SKD_METHOD char* ConvertNodeTree(NiNode* self); // sub_140ef4390
     static SKD_METHOD bool GetBoneByName(BSFlattenedBoneTree* self /* src: GUESS (low) */, void* key__p, void* out__p); // sub_140ef4930
     SKD_METHOD void* GetBoneWorldTranslate();           // sub_141536850

@@ -151,7 +151,7 @@ struct BSMultiBoundNode : public BSNiNode {
     SKD_METHOD int UpdateDownwardPass_140ff3080(NiUpdateData* ctx /* src: GUESS (medium) */, unsigned passFlags /* src: GUESS (low) */); // sub_140ff3080
     SKD_METHOD BSMultiBoundNode* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_140ff3620
     SKD_METHOD unsigned int CopyMembers(BSMultiBoundNode* pDest /* name src: FO4_PDB */, void* arCloneData /* name src: FO4_PDB */); // sub_140ff2990
-    static SKD_METHOD BSMultiBoundNode* CreateObject(); // sub_140ff2c00
+    static __declspec(noinline) BSMultiBoundNode* CreateObject(); // sub_140ff2c00
     SKD_METHOD void SetMultiBound(void* rhs__p);        // sub_1402dd220
     static SKD_METHOD void* Create();                   // sub_140ff3490
 };

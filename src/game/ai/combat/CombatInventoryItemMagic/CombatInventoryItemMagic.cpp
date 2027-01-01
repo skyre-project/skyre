@@ -1,5 +1,6 @@
 // CombatInventoryItemMagic: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatInventoryItemMagic.h
+#include "static_name_hash.h"
 #include "types/MagicCaster.h"
 #include "types/NiRefObject.h"
 #include "types/CombatController.h"
@@ -164,9 +165,6 @@ __forceinline void release_ref(char* p) {
     }
 }
 }
-extern "C" unsigned int BSCRC32_Hash(const char* s);  // 140854f50
-extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 extern "C" int DAT_143254640;
 extern "C" unsigned DAT_14325463c;
 extern "C" unsigned long DAT_14369a278;
@@ -457,24 +455,9 @@ TESForm* CombatInventoryItemMagic::GetMagic_14082ec70() {
 }
 
 // sub_140850570  name: CombatInventoryItemMagic::GetClassType  // src: LE_MAP (?GetClassType@CombatInventoryItemMagic@@SAIXZ, LE matcher string_inl candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
-// sub_140850570: thread-safe lazy init of a cached unsigned (guard vs TLS slot 0x2a08 fast path), calls sub_140854f50("CombatInventoryItemMagic").
 // static
 unsigned CombatInventoryItemMagic::GetClassType() {
     SKD_FN(140850570);
-    // TLS block pointer from gs:[0x58]; indexed by DAT_14369a278 to reach this thread's slot array
-    ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
-    // Fast path: guard already advanced past the init threshold, return the cached value
-    if (CombatInventoryItemMagic_GetClassType_guard <= tls[g_tls_index]->initThreadEpoch)
-        return CombatInventoryItemMagic_GetClassType_static_int;
-    try {
-        crt_Init_thread_header(&CombatInventoryItemMagic_GetClassType_guard);
-        // Another thread already finished initialisation (guard set to -1 when done)
-        if (CombatInventoryItemMagic_GetClassType_guard != -1)
-            return CombatInventoryItemMagic_GetClassType_static_int;
-        CombatInventoryItemMagic_GetClassType_static_int = BSCRC32_Hash("CombatInventoryItemMagic");
-        crt_Init_thread_footer(&CombatInventoryItemMagic_GetClassType_guard);
-    } catch (...) {
-        throw;
-    }
-    return CombatInventoryItemMagic_GetClassType_static_int;
+    static const unsigned type = BSCRC32_Hash("CombatInventoryItemMagic");
+    return type;
 }

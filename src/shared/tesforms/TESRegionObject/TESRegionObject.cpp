@@ -552,32 +552,28 @@ TESRegionObject* TESRegionObject::Construct_140257960(char* parentRegion /* src:
 TESRegionObject* TESRegionObject::Construct_140257b20(TESRegionObject* src /* src: GUESS (medium) */) {
     SKD_FN(140257b20);
     TESRegionObject* s = src;  // src: GUESS (high)
-    try {
-        (*(const TESRegionObject_vtbl**)this) = (const TESRegionObject_vtbl*)TESRegionObject_vftable;
-        this->form = src->form;
-        this->data.density = s->data.density;
-        this->data.cluster = s->data.cluster;
-        this->data.minSlopeDegrees = s->data.minSlopeDegrees;
-        this->data.maxSlopeDegrees = s->data.maxSlopeDegrees;
-        this->data.parentRadius = s->data.parentRadius;
-        this->data.generateNearRadius = s->data.generateNearRadius;
-        this->data.minimumZ = s->data.minimumZ;
-        this->data.maximumZ = s->data.maximumZ;
-        this->data.sinkBase = s->data.sinkBase;
-        this->data.sinkVariance = s->data.sinkVariance;
-        this->data.scaleVariance = s->data.scaleVariance;
-        this->data.objectFlags = s->data.objectFlags;
-        this->data.vertexColor = s->data.vertexColor;
-        this->data.xAngleVariance = (unsigned short)s->data.xAngleVariance;
-        this->data.yAngleVariance = (unsigned short)s->data.yAngleVariance;
-        this->data.zAngleVariance = (unsigned short)s->data.zAngleVariance;
-        // children list is deep-copied through a helper, not shared
-        this->children = src->children->Copy(0);
-        this->parent = src->parent;
-        return this;
-    } catch (...) {
-        throw;
-    }
+    (*(const TESRegionObject_vtbl**)this) = (const TESRegionObject_vtbl*)TESRegionObject_vftable;
+    this->form = src->form;
+    this->data.density = s->data.density;
+    this->data.cluster = s->data.cluster;
+    this->data.minSlopeDegrees = s->data.minSlopeDegrees;
+    this->data.maxSlopeDegrees = s->data.maxSlopeDegrees;
+    this->data.parentRadius = s->data.parentRadius;
+    this->data.generateNearRadius = s->data.generateNearRadius;
+    this->data.minimumZ = s->data.minimumZ;
+    this->data.maximumZ = s->data.maximumZ;
+    this->data.sinkBase = s->data.sinkBase;
+    this->data.sinkVariance = s->data.sinkVariance;
+    this->data.scaleVariance = s->data.scaleVariance;
+    this->data.objectFlags = s->data.objectFlags;
+    this->data.vertexColor = s->data.vertexColor;
+    this->data.xAngleVariance = (unsigned short)s->data.xAngleVariance;
+    this->data.yAngleVariance = (unsigned short)s->data.yAngleVariance;
+    this->data.zAngleVariance = (unsigned short)s->data.zAngleVariance;
+    // children list is deep-copied through a helper, not shared
+    this->children = src->children->Copy(0);
+    this->parent = src->parent;
+    return this;
 }
 
 // sub_140258690  name: TESRegionObject::`scalar deleting destructor'  // src: FO4_PDB (TESRegionObject::`scalar deleting destructor', vtable sim 0.82)

@@ -486,17 +486,13 @@ __int64 BSResource::RegisterDBForExtension(int key /* src: GUESS (low) */, Struc
     char outFlag;  // src: GUESS (low)
     Struct_140ece7f0_globalState* globalState = (Struct_140ece7f0_globalState*)(*(char**)&BSTSingletonSDMBase_QInstancePtr_pinstanceS_3);  // src: GUESS (medium)
     char* lockPtr = (char*)&globalState->lock;  // src: GUESS (medium)
-    try {
-        // Lock is held across the call; released below on normal return.
-        BSReadWriteLock_LockForWrite(lockPtr);
-        __int64 result = BSTScatterTable_Insert_cfb80((char*)&globalState->extensionMap, &keyCopy, (__int64*)&payloadCopy, &outFlag);  // src: GUESS (low)
-        if (lockPtr) {
-            BSReadWriteLock_UnlockForWrite(lockPtr);
-        }
-        return result;
-    } catch (...) {
-        throw;
+    // Lock is held across the call; released below on normal return.
+    BSReadWriteLock_LockForWrite(lockPtr);
+    __int64 result = BSTScatterTable_Insert_cfb80((char*)&globalState->extensionMap, &keyCopy, (__int64*)&payloadCopy, &outFlag);  // src: GUESS (low)
+    if (lockPtr) {
+        BSReadWriteLock_UnlockForWrite(lockPtr);
     }
+    return result;
 }
 
 // sub_140ece9b0  name: BSResource::GetStream  // src: LE_MAP (?GetStream@BSResource@@YA?AW4ErrorCode@1@ABUID@1@AAV?$BSTSmartPointer@VStream@BSResource@@UBSTSmartPointerIntrusiveRefCount@@@@@Z, best candidate within its source file (tools: small pool), confidence: medium: score 8.1, 6.0 above the next one)
@@ -724,31 +720,27 @@ errno_t BSResource::GetModulePath(char* dst /* src: GUESS (high) */, unsigned in
 
     // Compute the directory only once per thread; later calls reuse the cached string.
     if (!*moduleDir) {
-        try {
-            PathSplitBuf dirSplit;  // src: GUESS (medium) (split result for the directory part)
-            PathSplitBuf nameSplit;  // src: GUESS (low) (second split output, unused afterwards)
-            dirSplit.ptr = nullptr;
-            *(uint32_t*)&dirSplit.len = 0;
-            nameSplit.ptr = nullptr;
-            *(uint32_t*)&nameSplit.len = 0;
+        PathSplitBuf dirSplit;  // src: GUESS (medium) (split result for the directory part)
+        PathSplitBuf nameSplit;  // src: GUESS (low) (second split output, unused afterwards)
+        dirSplit.ptr = nullptr;
+        *(uint32_t*)&dirSplit.len = 0;
+        nameSplit.ptr = nullptr;
+        *(uint32_t*)&nameSplit.len = 0;
 
-            GetModuleFileNameA(nullptr, moduleDir, 0x104u);
-            SplitPathAtLastSeparator(moduleDir, dirSplit.buf, nameSplit.buf);
+        GetModuleFileNameA(nullptr, moduleDir, 0x104u);
+        SplitPathAtLastSeparator(moduleDir, dirSplit.buf, nameSplit.buf);
 
-            u64 dirLength;  // src: GUESS (medium) (length of directory part)
-            if (dirSplit.len == 0xFFFF) {
-                // Length not stored inline; scan for the terminator.
-                dirLength = ~0ULL;
-                do {
-                    ++dirLength;
-                } while (dirSplit.ptr[dirLength] != 0);
-            } else {
-                dirLength = dirSplit.len;
-            }
-            tlsBlock[(uint32_t)(dirLength + 1) + 0x8B0] = 0;
-        } catch (...) {
-            throw;
+        u64 dirLength;  // src: GUESS (medium) (length of directory part)
+        if (dirSplit.len == 0xFFFF) {
+            // Length not stored inline; scan for the terminator.
+            dirLength = ~0ULL;
+            do {
+                ++dirLength;
+            } while (dirSplit.ptr[dirLength] != 0);
+        } else {
+            dirLength = dirSplit.len;
         }
+        tlsBlock[(uint32_t)(dirLength + 1) + 0x8B0] = 0;
     }
 
     return strcpy_s(dst, size, moduleDir);

@@ -131,10 +131,8 @@ IMenu* IMenu::Construct() {
 void IMenu::Destruct() {
     SKD_FN(14116ed80);
     ((void**)this)[0] = vtbl_141a9a1f0;
-    try {
-        if (this->fxDelegate) RefCountImpl_Release(this->fxDelegate);
-        if (this->uiMovie) ((GFxMovieView*)this->uiMovie)->vtbl->Release((GFxMovieView*)this->uiMovie);
-    } catch (...) { throw; }
+    if (this->fxDelegate) RefCountImpl_Release(this->fxDelegate);
+    if (this->uiMovie) ((GFxMovieView*)this->uiMovie)->vtbl->Release((GFxMovieView*)this->uiMovie);
     ((void**)this)[0] = vtbl_141973850;
     GRefCountImplCore_dtor_f3100(this);
 }

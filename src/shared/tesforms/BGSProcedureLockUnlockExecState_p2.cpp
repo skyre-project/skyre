@@ -7,7 +7,7 @@
 #include "types/IAIWorldLocation.h"
 #include "types/BGSProcedureLockUnlockExecState.h"
 #include "types/AIProcess.h"
-#include "types/Struct_14045c650.h"
+#include "types/BGSProcessParams.h"
 #include "types/BGSProcedureLockUnlockExecState.h"
 #include "types/MemoryManager.h"
 #include "types/Actor.h"
@@ -140,9 +140,9 @@ void BGSProcedureLockUnlockExecState::Process(void*** pkgData /* src: GUESS (low
         IAIWorldLocation* refObj = (IAIWorldLocation*)(this->location);  // src: GUESS (medium) owner whose vtbl is called
         TESObjectCELL* cell = (TESObjectCELL*)refObj->GetParentCell();  // src: GUESS (medium) cell from owner
         if (cell && (*(unsigned char*)&cell->cellFlags & 1) != 0) {
-            Struct_14045c650* pkgRef = (Struct_14045c650*)*pkgData;  // src: GUESS (low)
-            Actor* actor = (Actor*)(pkgRef->actor);  // src: GUESS (medium) actor from package ref
-            int pkgFlag = pkgRef->unk34;  // src: GUESS (low)
+            BGSProcessParams* pkgRef = (BGSProcessParams*)*pkgData;  // src: GUESS (low)
+            Actor* actor = (Actor*)(pkgRef->processingActor);  // src: GUESS (medium) actor from package ref
+            int pkgFlag = pkgRef->processLevel;  // src: GUESS (low)
             AIProcess* procList = actor->currentProcess;  // src: GUESS (low)
 
             IAIWorldLocation* refObj2 = (IAIWorldLocation*)(this->location);  // src: GUESS (medium) same owner as refObj

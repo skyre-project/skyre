@@ -90,7 +90,7 @@ struct MovementHandlerArbiter : public MovementArbiter {
     SKD_METHOD MovementHandlerArbiter* DeletingDtor(unsigned int deallocate /* src: GUESS (medium) */);       // sub_1412241a0
     SKD_METHOD void RegisterWithController_141223900(unsigned long long b); // sub_141223900
     SKD_METHOD unsigned int UpdateSmallDelta_141223dd0(unsigned int* src /* src: GUESS (medium) */, unsigned int* dst /* src: GUESS (medium) */); // sub_141223dd0
-    static SKD_METHOD MovementHandlerArbiter* GetSingleton(); // sub_141223840
+    static __declspec(noinline) MovementHandlerArbiter* GetSingleton(); // sub_141223840
     SKD_METHOD void* UpdateLargeDelta_141223eb0(void* arg__p); // sub_141223eb0
 };
 

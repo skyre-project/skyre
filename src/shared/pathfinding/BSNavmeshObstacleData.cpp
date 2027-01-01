@@ -95,32 +95,28 @@ extern "C" void crt_global_delete(char*);  // 141177a80
 BSNavmeshObstacleData* BSNavmeshObstacleData::Construct() {
     SKD_FN(1411f2630);
     Struct_1411f2630_self* self /* src: GUESS (high) */ = (Struct_1411f2630_self*)this;
-    try {
-        self->vtbl = NiRefObject_vftable;
-        this->_refCount = 0;
-        _InterlockedIncrement(&NiRefObject_ms_uiObjects);
-        self->vtbl = BSNavmeshObstacleData_vftable;
-        this->obstacleArray = 0;
-        this->rigidBody = nullptr;
-        this->centerX = 0;
-        this->centerZ = 0;
-        *(unsigned long long*)&((BSNavmeshObstacleData*)self)->boxMinX = 0;
-        *(unsigned long long*)&((BSNavmeshObstacleData*)self)->boxMinZ = 0;
-        *(unsigned long long*)&((BSNavmeshObstacleData*)self)->boxMaxY = 0;
-        *(unsigned long long*)&((BSNavmeshObstacleData*)self)->aabbMinX = 0;
-        *(unsigned long long*)&((BSNavmeshObstacleData*)self)->aabbMinZ = 0;
-        *(unsigned long long*)&((BSNavmeshObstacleData*)self)->aabbMaxY = 0;
-        this->lastUpdateTime = 0;
-        this->unk98 = 0x101;
-        // sub-object at +0xA0; its second member block lives at +0xB0
-        Struct_1411f2630_obstacleSub* obstacleSub = (Struct_1411f2630_obstacleSub*)&self->unkA0;  // src: GUESS (medium)
-        BSTArrayHeapAllocator_ctor((char*)obstacleSub);
-        BSTArrayBase_ctor((char*)&obstacleSub->unk10);
-        this->sp3DNode = nullptr;
-        return (BSNavmeshObstacleData*)self;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    self->vtbl = NiRefObject_vftable;
+    this->_refCount = 0;
+    _InterlockedIncrement(&NiRefObject_ms_uiObjects);
+    self->vtbl = BSNavmeshObstacleData_vftable;
+    this->obstacleArray = 0;
+    this->rigidBody = nullptr;
+    this->centerX = 0;
+    this->centerZ = 0;
+    *(unsigned long long*)&((BSNavmeshObstacleData*)self)->boxMinX = 0;
+    *(unsigned long long*)&((BSNavmeshObstacleData*)self)->boxMinZ = 0;
+    *(unsigned long long*)&((BSNavmeshObstacleData*)self)->boxMaxY = 0;
+    *(unsigned long long*)&((BSNavmeshObstacleData*)self)->aabbMinX = 0;
+    *(unsigned long long*)&((BSNavmeshObstacleData*)self)->aabbMinZ = 0;
+    *(unsigned long long*)&((BSNavmeshObstacleData*)self)->aabbMaxY = 0;
+    this->lastUpdateTime = 0;
+    this->unk98 = 0x101;
+    // sub-object at +0xA0; its second member block lives at +0xB0
+    Struct_1411f2630_obstacleSub* obstacleSub = (Struct_1411f2630_obstacleSub*)&self->unkA0;  // src: GUESS (medium)
+    BSTArrayHeapAllocator_ctor((char*)obstacleSub);
+    BSTArrayBase_ctor((char*)&obstacleSub->unk10);
+    this->sp3DNode = nullptr;
+    return (BSNavmeshObstacleData*)self;  // src: GUESS (low)
 }
 
 // sub_1411f26f0  name: BSNavmeshObstacleData::~BSNavmeshObstacleData  // src: FO4_PDB (??1BSNavmeshObstacleData@@UEAA@XZ, matched within its source file (tools: small pool), confidence: medium: score 11.6, gap 5.9)

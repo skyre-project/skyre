@@ -10,6 +10,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 extern "C" unsigned int DAT_14369a278;
 extern "C" int DAT_143337858;
 extern "C" int DAT_14333acb0;
@@ -19,14 +20,6 @@ extern "C" char DAT_141a8d0d8[];
 struct MemoryManager;
 extern "C" char DAT_141a8d290[];
 // 140cde250
-namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    explicit TagScope(unsigned* s) : slot(s), old(*s) { *s = 0x35; }
-    ~TagScope() { *slot = old; }
-};
-}
 // 140cde250
 namespace {
 struct TagScope_1410b19f0 {
@@ -37,19 +30,12 @@ struct TagScope_1410b19f0 {
 };
 }
 
-// sub_1410b11d0  name: bhkPlaneShape::Create  // src: GUESS (confidence: medium) (TLS-tagged 0x28-byte allocation, bhkRefObject ctor, then chained vtable sets returning the new shape)
-// sub_1410b11d0: TLS-tagged allocation of a 0x28-byte bhkShape object; sets bhkShape vtables in sequence, returns it or null.
-// static
-bhkPlaneShape* bhkPlaneShape::Create_1410b11d0() {
-    SKD_FN(1410b11d0);
-    // Tag the per-thread slot at +0x768 for the duration of the allocation; restored on exit.
-    TagScope tagScope(&tls_memContext);  // src: GUESS (medium)
-
-
-    bhkShape* shape = (bhkShape*)MemoryManager::Instance().Allocate(0x28, 0, false);  // src: GUESS (medium)
-    bhkShape* result = shape;  // src: GUESS (high)
-    if (shape) {
-        shape->Construct();
+MADE_BY(bhkRefObject, 0x28, 141082510);
+namespace made {
+namespace {
+struct bhkPlaneShape : bhkRefObject {
+    __forceinline bhkPlaneShape() {
+        bhkShape* shape = (bhkShape*)this;
         ((void**)shape)[3] = 0;
         ((void**)shape)[0] = bhkShape_vftable;
         shape->materialID = 0;
@@ -58,10 +44,18 @@ bhkPlaneShape* bhkPlaneShape::Create_1410b11d0() {
         ++g_bhkPlaneShape_count_2;
         ((void**)shape)[0] = bhkPlaneShape_vftable;
         ++g_bhkPlaneShape_count;
-    } else {
-        result = 0;
     }
-    return (bhkPlaneShape*)result;
+};
+}
+}  // namespace made
+
+// sub_1410b11d0  name: bhkPlaneShape::Create  // src: GUESS (confidence: medium) (TLS-tagged 0x28-byte allocation, bhkRefObject ctor, then chained vtable sets returning the new shape)
+// sub_1410b11d0: TLS-tagged allocation of a 0x28-byte bhkShape object; sets bhkShape vtables in sequence, returns it or null.
+// static
+bhkPlaneShape* bhkPlaneShape::Create_1410b11d0() {
+    SKD_FN(1410b11d0);
+    AutoMemContext context(MC_HAVOK_SHAPE);
+    return (bhkPlaneShape*)new made::bhkPlaneShape;
 }
 
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c

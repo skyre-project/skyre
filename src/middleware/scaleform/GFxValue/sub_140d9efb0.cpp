@@ -1,6 +1,7 @@
 // name: GASColorProto::SetTransform  // src: GUESS (confidence: medium) (ActionScript Color.setTransform: takes ra, rb, ga, gb, ba, bb, aa and ab of an object)
 // sub_140d9efb0: Scaleform GASColorProto::SetTransform (applies color transform fields ra/rb/ga/gb/ba/bb/aa/ab)
 #include "types/GASEnvironment.h"
+#include "types/GASGlobalContext.h"
 #include "types/Struct_140d57e90.h"
 #include "types/GASFnCall.h"
 #include "types/GMemoryHeap.h"
@@ -154,7 +155,7 @@ extern "C" void sub_140d9efb0(GASFnCall* fnCall /* src: GUESS (medium) */) {
             GASEnvironment* env = (GASEnvironment*)(*(void**)&fnCall->Env);
             Val val;
             val.type = 0;
-            char** psc = (char**)(Struct_140d67b60**)&env->StringContext_pContext;
+            char** psc = (char**)(GASGlobalContext**)&env->StringContext_pContext;
 
             if (GetMemberField(argObject, psc, "ba", &val)) {
                 float v = GASValue_ToNumber(&val, (char*)(*(void**)&fnCall->Env));

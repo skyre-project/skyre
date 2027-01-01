@@ -1,6 +1,6 @@
 // name: UserContent_DispatchQuery  // src: GUESS (confidence: low) (checks a manager flag at 0x11f, dispatches a query with a callback object, records pending op on suc)
 // sub_1405f57c0: dispatches user content query via sub_141255bd0 and records pending operation
-#include "types/Struct_1405f3c30.h"
+#include "types/BNETRequester.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
 
@@ -16,7 +16,7 @@ extern "C" void* BSWin32SystemUtility_func(void);  // 141598ef0
 extern "C" char vtbl_1419000d8[];
 extern "C" char* DAT_1431e0138;
 
-extern "C" unsigned long long sub_1405f57c0(Struct_1405f3c30* handle /* src: GUESS (low) */, unsigned int opId /* src: GUESS (low) */, Opaque_1405f57c0_queryArg* queryArg /* src: GUESS (low) */, unsigned int queryArgSize /* src: GUESS (low) */, int extra /* src: GUESS (low) */) {
+extern "C" unsigned long long sub_1405f57c0(BNETRequester* handle /* src: GUESS (low) */, unsigned int opId /* src: GUESS (low) */, Opaque_1405f57c0_queryArg* queryArg /* src: GUESS (low) */, unsigned int queryArgSize /* src: GUESS (low) */, int extra /* src: GUESS (low) */) {
     char* userContentMgr = static_cast<char*>(BSWin32SystemUtility_func());  // src: GUESS (low)
     if (userContentMgr[0x11f] == 0) {
         BNETRequester_QueueRequestResponse(handle, opId, nullptr, 0x30);

@@ -17,19 +17,15 @@ struct AllocFunctor {
 }
 
 // Array layout: +0x8 data buffer, +0x10 capacity, +0x18 count. Element size is 4 bytes.
-extern "C" bool sub_1404c3980(clib::BSScrapArray<void>* arr /* src: GUESS (medium) BSTArray object */, unsigned index /* src: GUESS (medium) insert position */, unsigned* elem /* src: GUESS (medium) element to copy in */) {
-    try {
-        AllocFunctor allocFunctor;  // src: GUESS (medium) allocator functor on stack
-        allocFunctor.vt = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-        allocFunctor.self = (char*)arr;
-        bool inserted = BSTArrayBase_InsertUninitialized(&arr->size, &allocFunctor, arr->data, arr->capacity, index, 4);  // src: GUESS (medium) insert result
-        if (inserted) {
-            // Only write the element once the slot has been successfully allocated.
-            char* data = (char*)arr->data;  // src: GUESS (medium) element buffer
-            *(unsigned*)(data + (unsigned long long)index * 4) = *elem;
-        }
-        return inserted;  // src: GUESS (low)
-    } catch (...) {
-        throw;
+extern "C" bool sub_1404c3980(clib::BSScrapArray<void>* arr /* src: GUESS (medium) BSTArray object */, unsigned index /* src: GUESS (medium) insert position */, unsigned* elem /* src: GUESS (medium) element to copy in */) throw(...) {
+    AllocFunctor allocFunctor;  // src: GUESS (medium) allocator functor on stack
+    allocFunctor.vt = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
+    allocFunctor.self = (char*)arr;
+    bool inserted = BSTArrayBase_InsertUninitialized(&arr->size, &allocFunctor, arr->data, arr->capacity, index, 4);  // src: GUESS (medium) insert result
+    if (inserted) {
+        // Only write the element once the slot has been successfully allocated.
+        char* data = (char*)arr->data;  // src: GUESS (medium) element buffer
+        *(unsigned*)(data + (unsigned long long)index * 4) = *elem;
     }
+    return inserted;  // src: GUESS (low)
 }

@@ -33,8 +33,8 @@ struct SkyObject {
     NiNode* root;                             // 08  NiPointer<NiNode>
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD SkyObject* Construct();                  // sub_14041a150
-    SKD_METHOD void Destruct();                         // sub_14041a180
+    __declspec(noinline) SkyObject* Construct();                  // sub_14041a150
+    __declspec(noinline) void Destruct();                         // sub_14041a180
     SKD_METHOD SkyObject* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14041a320
 };
 

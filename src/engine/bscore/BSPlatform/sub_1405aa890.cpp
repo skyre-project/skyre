@@ -3,7 +3,7 @@
 #include "types/MarketplaceContent.h"
 #include <stdint.h>
 #include <stddef.h>
-#include "types/Struct_1405869a0.h"
+#include "types/BSPlatform__ContentId.h"
 #include "global_names.h"  // global names
 struct MarketplaceContent;
 
@@ -127,7 +127,7 @@ struct PtrVec {
 
 }  // namespace
 
-extern "C" void sub_1405aa890(Struct_1405869a0* ref /* src: GUESS (low) */) {
+extern "C" void sub_1405aa890(BSPlatform__ContentId* ref /* src: GUESS (low) */) {
     unsigned int status = 0;  // src: GUESS (medium) result code, 0 = ok
     {
         ScrapArray arr;  // src: GUESS (medium) collected records

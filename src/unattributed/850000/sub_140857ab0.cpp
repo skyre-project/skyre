@@ -1,7 +1,7 @@
 // name: RecordTable::FindOrInsert  // src: GUESS (confidence: medium) (hashes a 64-bit key, probes a bucket chain, allocates and inserts a slot on miss, then writes the re)
 // sub_140857ab0: hashed-table lookup keyed by a2; on a miss, allocates a slot via sub_14055f110, inserts via sub_1405644c0, then stores the *a3 record (qword + float) at the slot and returns *a3.
 // Callee names from the known-name list: sub_14055f110 = ByteBuffer::ReserveAdvance, sub_140ce25f0 = CRC32Calculator::SizeOf64.
-#include "types/Struct_14055f110.h"
+#include "types/_nested.h"
 
 namespace {
 // Struct_140857ab0_dst: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -43,7 +43,7 @@ extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long k
 extern "C" void BSTHashMap_Insert_644c0(void* self, void* key, void* val, void* hash);  // 1405644c0
 
 extern "C" long long sub_140857ab0(Struct_140857ab0_self* self /* src: GUESS (medium) */, unsigned long long key /* src: GUESS (medium) */, Struct_140857ab0_dst* rec /* src: GUESS (medium) */) {
-    Struct_14055f110 newSlot[1];  // src: GUESS (low) out buffer for sub_14055f110 [retyped newSlot -> Struct_14055f110: GUESS (confidence: low), read off the code]
+    clib::CombatBehaviorStack__ObjectPtr newSlot[1];  // src: GUESS (low) out buffer for sub_14055f110 [retyped newSlot -> clib::CombatBehaviorStack__ObjectPtr: GUESS (confidence: low), read off the code]
     unsigned hash;  // src: GUESS (medium) hash of key from sub_140ce25f0
     unsigned slotOff;  // src: GUESS (medium) byte offset of slot in slot array
     unsigned slotOffVal;  // src: GUESS (low) copy passed by pointer as insert value
@@ -73,7 +73,7 @@ L5:
     // miss: allocate a new slot and insert it
     ByteBuffer_ReserveAdvance(&self->slotArr, newSlot, 0x10);
     slotArr = (char*)self->slotArr;
-    slotOff = newSlot->offset;
+    slotOff = newSlot->pos;
     slotOffVal = slotOff;
     keyCopy = key;
     *(unsigned*)(slotArr + slotOff + 8) = 0xFF7FFFFF;

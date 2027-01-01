@@ -940,13 +940,9 @@ void MagicTarget::UpdateTarget(float delta) {
                                 if (Papyrus_ObjectReference_Say_guard > _Init_thread_epoch) {
                                     crt_Init_thread_header(&Papyrus_ObjectReference_Say_guard);
                                     if (Papyrus_ObjectReference_Say_guard == -1) {
-                                        try {
-                                            BGSDefaultObjectManager_ctor(&g_BGSDefaultObjectManager);
-                                            crt_atexit(dtor_14173c080);
-                                            crt_Init_thread_footer(&Papyrus_ObjectReference_Say_guard);
-                                        } catch (...) {
-                                            throw;
-                                        }
+                                        BGSDefaultObjectManager_ctor(&g_BGSDefaultObjectManager);
+                                        crt_atexit(dtor_14173c080);
+                                        crt_Init_thread_footer(&Papyrus_ObjectReference_Say_guard);
                                     }
                                 }
                                 Opaque_1405d2080_form* form = (Opaque_1405d2080_form*)(g_MagicTarget_UpdateTarget_flag ? g_MagicTarget_UpdateTarget_ptr : nullptr);  // src: GUESS (low) (form for image space modifier)

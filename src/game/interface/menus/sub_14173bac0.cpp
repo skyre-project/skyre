@@ -19,7 +19,7 @@ extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 
 // body: MUDCRAB (bscore/PairArray_173b9d0.cpp)
-extern "C" void sub_14173bac0() {
+extern "C" void sub_14173bac0() throw(...) {
     try {
         if (g_EventRegistry_Reinit_BSTArrayHeapAllocator) {
             unsigned entryCount = g_MemoryManager_Shutdown_bb9b0_BSTArrayBase_2;  // src: GUESS (medium)

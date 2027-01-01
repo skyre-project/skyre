@@ -2,6 +2,7 @@
 // Layout: types/TESDataHandler.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with TESDataHandler.cpp.
 #include "mem_context.h"
+#include "types/BSSystemFile.h"
 #include "polymorphic_object.h"
 #include "types/TESQuest.h"
 #include "types/TESObjectLIGH.h"
@@ -28,7 +29,7 @@
 #include <intrin.h>
 #include <string.h>
 #include "types/EffectSetting.h"
-#include "types/Struct_140195980.h"
+#include "types/ModelLoader.h"
 #include "skd_ints.h"
 #include "types/IFormFactory.h"
 #include "types/TESActorBase.h"
@@ -41,7 +42,6 @@
 #include "scatter_table_erase.h"
 #include "types/BSResource__StreamBase.h"
 #include "types/BSResource__Stream.h"
-#include "types/Struct_14060a920.h"
 #include "types/BSGameDataSystemUtility.h"
 #include "types/TESActorBaseData.h"
 #include "types/Calendar.h"
@@ -548,14 +548,6 @@ struct Opaque_1401ba610_cb;
 struct QNode;
 struct TESFile;
 namespace {
-// Struct_1401beaf0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401beaf0_self {
-    unsigned char _pad_0[0xD60];
-    unsigned char listFiles[0x8];  // D60  src: SHAPE (embedded object: address only)  // src: FO4_PDB (confidence: medium) (TESDataHandler::listFiles)
-};
-static_assert(sizeof(Struct_1401beaf0_self) == 0xD68, "Struct_1401beaf0_self layout");
-}
-namespace {
 // Struct_1401beaf0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401beaf0_node {
     void* file;                        // 00  src: GUESS (medium)
@@ -714,7 +706,6 @@ extern "C" void BSResource_RegisterArchive(const char* path, void* p2, void* cb)
 struct SStr;
 extern "C" int BSString_Format_c9390(char* self0, const char* fmt, ...);  // 1401c9390
 // 1401c9390: BSString::Format
-struct Struct_140ec01e0;
 extern "C" unsigned int* BSSystemFile_ctor_bfd70(void* self, const void* a2, void* a3, void* a4, bool flag, void* a6);  // 140ebfd70
 extern "C" void BSSystemFile_dtor(void* self);  // 140ebfdc0
 extern "C" int BSSystemFile_DoGetSize(void* self, void* out);  // 140ec0710
@@ -2014,7 +2005,7 @@ found_file:
                         }
                     }
 
-                    Struct_140195980* mgr = (Struct_140195980*)ModelLoader_pInstance;
+                    ModelLoader* mgr = (ModelLoader*)ModelLoader_pInstance;
                     int cellPriority = g_tes->GetCellPriority((TESObjectCELL*)cell, nullptr);
                     ModelLoader_QueueReference((long long)mgr, (long long*)form, cellPriority, 0);
                     char* baseObj = form->baseObj;
@@ -2100,7 +2091,7 @@ found_file:
                             !ModelLoader_IsReferenceQueued(ModelLoader_pInstance, (char*)form) &&
                             cell->cellState == 7) {
                             TESObjectREFR_AttachSound((char*)form, 1);
-                            Struct_140195980* mgr = (Struct_140195980*)ModelLoader_pInstance;
+                            ModelLoader* mgr = (ModelLoader*)ModelLoader_pInstance;
                             int queuePriority = g_tes->GetCellPriority((TESObjectCELL*)cell, nullptr);
                             ModelLoader_QueueReference((long long)mgr, (long long*)form, queuePriority, 0);
                             if ((*(void*(__fastcall**)(char*))(*(char**)form + 0x380))((char*)form)) {
@@ -2522,11 +2513,11 @@ unsigned long long TESDataHandler::VisitRefsAroundPoint(float* from /* src: GUES
 // Walks the list at obj+0xD60 under a TLS tag scope (0x64), calling ce510 and then ce7e0(node, 0x4000) on each entry whose check passes.
 void* TESDataHandler::CreateThreadSafeFiles() {
     SKD_FN(1401beaf0);
-    Struct_1401beaf0_self* self /* src: GUESS (medium) */ = (Struct_1401beaf0_self*)this;
+    TESDataHandler* self /* src: GUESS (medium) */ = (TESDataHandler*)this;
     // Tag scope restored on return via destructor.
     AutoMemContext guard(MC_GAME_MASTERFILE);
     Struct_1401beaf0_node* node;  // src: GUESS (medium) list cursor; node[0] = entry, node[1] = next
-    for (node = (Struct_1401beaf0_node*)&self->listFiles; node; node = (Struct_1401beaf0_node*)node->next) {
+    for (node = (Struct_1401beaf0_node*)&self->files; node; node = (Struct_1401beaf0_node*)node->next) {
         if (!node->next && !node->file)
             break;
         TESFile* entry = (TESFile*)(node->file);  // src: GUESS (medium) list element
@@ -2754,9 +2745,9 @@ long long TESDataHandler::GetModFileSize(const char* path /* src: GUESS (high) *
     if (baseNameText)
         name1 = baseNameText;
     BSString_Format_c9390(pathBuffer, "%sdata/%s%s", dataRoot, name1, g_pszBsa);
-    const Struct_14060a920* lookupPath1 = (Struct_14060a920*)str_Empty_19;  // src: GUESS (low)
+    const char* lookupPath1 = (const char*)str_Empty_19;  // src: GUESS (low)
     if (pathHandle)
-        lookupPath1 = (Struct_14060a920*)pathHandle;
+        lookupPath1 = (const char*)pathHandle;
     {
         Rel g(lookupFlags);
         BSSystemFile_ctor_bfd70(lookupFlags, lookupPath1, 0, 0, false, 0);
@@ -2771,9 +2762,9 @@ long long TESDataHandler::GetModFileSize(const char* path /* src: GUESS (high) *
     if (baseNameText)
         name2 = baseNameText;
     BSString_Format_c9390(pathBuffer, "%sdata/%s%s", dataRoot, name2, g_pszTexturesBsa);
-    const Struct_14060a920* lookupPath2 = (Struct_14060a920*)str_Empty_19;  // src: GUESS (low)
+    const char* lookupPath2 = (const char*)str_Empty_19;  // src: GUESS (low)
     if (pathHandle)
-        lookupPath2 = (Struct_14060a920*)pathHandle;
+        lookupPath2 = (const char*)pathHandle;
     {
         Rel g(lookupFlags);
         BSSystemFile_ctor_bfd70(lookupFlags, lookupPath2, 0, 0, false, 0);

@@ -1,6 +1,6 @@
 // name: BSTHashMapU64Float::SetValue  // src: GUESS (confidence: low) (CRC32-hashes a 64-bit key, probes a chain, inserts -FLT_MAX on miss, stores float into slot)
 // sub_140857b80: hash-map lookup of key a2 (inserting -FLT_MAX slot on miss), then store float *a3 into its slot; returns slot-array base.
-#include "types/Struct_14055f110.h"
+#include "types/_nested.h"
 #include "skd_ints.h"
 
 namespace {
@@ -39,7 +39,7 @@ extern "C" void BSTHashMap_Insert_644c0(void* self, void* key, void* val, void* 
 extern "C" long long sub_140857b80(Struct_140857b80_self* selfp /* src: GUESS (medium) */, long long key /* src: GUESS (high) */, float* value /* src: GUESS (high) */) {
     Struct_140857b80_self* self = selfp;  // src: GUESS (medium) map object
     unsigned hash;  // src: GUESS (medium) CRC32 of key
-    Struct_14055f110 probeOut;  // sub_14055f110 writes {ptr; u32 offset @+8} (src: GUESS (low)) [retyped probeOut -> Struct_14055f110: GUESS (confidence: low), read off the code]
+    clib::CombatBehaviorStack__ObjectPtr probeOut;  // sub_14055f110 writes {ptr; u32 offset @+8} (src: GUESS (low)) [retyped probeOut -> clib::CombatBehaviorStack__ObjectPtr: GUESS (confidence: low), read off the code]
     unsigned newOffset;  // src: GUESS (medium) offset of new slot
     unsigned slotVal;  // src: GUESS (low) value copied to the new slot
     s64 insertKey;  // src: GUESS (low) key copy passed to insert
@@ -66,7 +66,7 @@ extern "C" long long sub_140857b80(Struct_140857b80_self* selfp /* src: GUESS (m
 insert:
     ByteBuffer_ReserveAdvance(&self->valueBuffer, &probeOut, 4);  // src: GUESS (low)
     slotArr = (char*)self->valueBuffer;
-    newOffset = probeOut.offset;
+    newOffset = probeOut.pos;
     offset = newOffset;
     slotVal = newOffset;
     insertKey = key;

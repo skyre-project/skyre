@@ -3,7 +3,7 @@
 #include "types/MemoryManager.h"
 #include "types/ScrapHeap.h"
 #include <intrin.h>
-#include "types/Struct_140ec01e0.h"
+#include "types/BSSystemFile.h"
 #include "global_names.h"  // global names
 
 extern "C" char DAT_141a42c70[];
@@ -81,7 +81,7 @@ extern "C" void sub_140ebff50() {
 
     int s = BSSystemFile_DoGetInfo(&file, &info);  // src: GUESS (medium) (file-info query result)
     fileFlags = (unsigned)s | (fileFlags & 0xA0000000);
-    Struct_140ec01e0* p = (Struct_140ec01e0*)BSSystemFile_ctor_c0190(hostBuf);  // src: GUESS (low) (pointer returned from scratch buffer)
+    BSSystemFile* p = (BSSystemFile*)BSSystemFile_ctor_c0190(hostBuf);  // src: GUESS (low) (pointer returned from scratch buffer)
     BSSystemFile_assign(&file, p);
     BSSystemFile_Close(hostBuf);
 

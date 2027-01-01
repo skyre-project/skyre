@@ -3,8 +3,7 @@
 // (0/1=open-existing, 2=create-always..., 3=truncate, 4=create-new) to CreateFileA flags (adds the overlapped/
 // no-buffering flag bits from the sign of the file object's flags word), store the handle at +8; on failure for
 // disposition 1 retry with CREATE_ALWAYS, else translate GetLastError. For disposition 1 on success seek to EOF.
-#include "types/Struct_14060a920.h"
-#include "types/Struct_140ec01e0.h"
+#include "types/BSSystemFile.h"
 #include "ref_counted_inc_dec_release.h"
 #include "skd_ints.h"
 
@@ -22,8 +21,8 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetLastError(void);
 extern "C" __declspec(dllimport) int __stdcall SetFilePointerEx(void*, long long, long long*, unsigned long);
 extern "C" long long BSTranslateFileError(int code);  // 140ec4de0
 
-extern "C" int sub_140ec0410(Struct_140ec01e0* file /* src: GUESS (medium) */, const Struct_14060a920* path /* src: GUESS (medium) */, int access /* src: GUESS (medium) */, int disposition /* src: GUESS (medium) */) {
-    int flags = file->openFlags;  // src: GUESS (medium)
+extern "C" int sub_140ec0410(BSSystemFile* file /* src: GUESS (medium) */, const char* path /* src: GUESS (medium) */, int access /* src: GUESS (medium) */, int disposition /* src: GUESS (medium) */) {
+    int flags = file->unk00;  // src: GUESS (medium)
     unsigned long access_flags = 0;  // src: GUESS (medium)
     unsigned long create_disp = 0;  // src: GUESS (medium)
     switch (access) {
@@ -55,7 +54,7 @@ extern "C" int sub_140ec0410(Struct_140ec01e0* file /* src: GUESS (medium) */, c
     }
     if (disposition == 1 && flags >= 0) {
         result = 7;
-        if ((int)file->openFlags >= 0) {
+        if ((int)file->unk00 >= 0) {
             void* cur_handle = file->fileHandle;  // src: GUESS (medium)
             s64 new_pos = 0;  // src: GUESS (medium)
             if (SetFilePointerEx(cur_handle, 0, &new_pos, 2)) {

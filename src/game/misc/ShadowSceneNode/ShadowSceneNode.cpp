@@ -12,7 +12,6 @@
 #include "types/Struct_140fe6d90.h"
 #include "types/NiAVObject.h"
 #include "types/Struct_140ff7c60.h"
-#include "types/Struct_140ff79c0.h"
 #include "types/Struct_1415100b0.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -378,10 +377,10 @@ extern "C" char* BSCompoundFrustum_Allocate();  // 140ff7350
 extern "C" void BSCompoundFrustum_AddOcclusionShapeIfBaseVisible(char* a, char* o, void* p3, char* flag);  // 140ff8010
 extern "C" void BSCompoundFrustum_EndGroup(BSCompoundFrustum* self);  // 140ff7d90
 extern "C" void BSPortalGraphEntry_AddRoomToAccumList(BSPortalGraphEntry* self, void* obj);  // 140fd95c0
-extern "C" void BSCompoundFrustum_PrethreadOpList(Struct_140ff79c0* self);  // 140ff9360
+extern "C" void BSCompoundFrustum_PrethreadOpList(BSCompoundFrustum* self);  // 140ff9360
 extern "C" bool BSCompoundFrustum_ProcessPlane(char* self, void* apPlane);  // 140ff79c0
 extern "C" void BSCompoundFrustum_StartGroupIntersection(char* self);  // 140ff7ce0
-extern "C" void BSCompoundFrustum_AddCompoundFrustum(BSCompoundFrustum* self, Struct_140ff79c0* other);  // 140ff8820
+extern "C" void BSCompoundFrustum_AddCompoundFrustum(BSCompoundFrustum* self, BSCompoundFrustum* other);  // 140ff8820
 extern "C" long long BSCompoundFrustum_AddPortal(char* a1, char* a2, int a3);  // 140ff7df0
 extern "C" void BSCompoundFrustum_AddOcclusionShapeIfVisible(void* a, char* o, void* apCompoundFrustum);  // 140ff7f50
 extern "C" void BSCompoundFrustum_BuildForPortal(void* dst, void* src, char* ctx);  // 140ff8e30
@@ -730,7 +729,7 @@ __forceinline BSCompoundFrustum* NewFrustum() { return (BSCompoundFrustum*)BSCom
 __forceinline void StartIntersection(BSCompoundFrustum* frustum) { BSCompoundFrustum_StartGroupIntersection((char*)frustum); }
 __forceinline void EndGroup(BSCompoundFrustum* frustum) { BSCompoundFrustum_EndGroup(frustum); }
 __forceinline void AddPortal(BSCompoundFrustum* frustum, BSPortal* portal) { BSCompoundFrustum_AddPortal((char*)frustum, (char*)portal, 0); }
-__forceinline void Append(BSCompoundFrustum* frustum, void* other) { BSCompoundFrustum_AddCompoundFrustum(frustum, (Struct_140ff79c0*)other); }
+__forceinline void Append(BSCompoundFrustum* frustum, void* other) { BSCompoundFrustum_AddCompoundFrustum(frustum, (BSCompoundFrustum*)other); }
 __forceinline bool HasOperations(const BSCompoundFrustum* frustum) { return frustum && frustum->freeOp; }
 
 __forceinline void AddShapes(BSCompoundFrustum* frustum, const clib::NiTPointerList& shapes, const BSCompoundFrustum* from) {
@@ -903,7 +902,7 @@ struct Walk {
             doors = &scene->portalGraph->portals;
             frustum = Outside();
         }
-        BSCompoundFrustum_PrethreadOpList((Struct_140ff79c0*)frustum);
+        BSCompoundFrustum_PrethreadOpList((BSCompoundFrustum*)frustum);
         ForEach(*doors, [=](void* portal) { GoThrough((BSPortal*)portal, room, frustum); });
     }
 };
@@ -977,17 +976,17 @@ char* ShadowSceneNode::BuildSharedCompoundFrustum(BSCullingProcess* scene, BSPor
     if (ra) {
         if (rb) {
             BSCompoundFrustum_StartGroupUnion(e);
-            BSCompoundFrustum_AddCompoundFrustum((BSCompoundFrustum*)e, (Struct_140ff79c0*)a);
-            BSCompoundFrustum_AddCompoundFrustum((BSCompoundFrustum*)e, (Struct_140ff79c0*)b);
+            BSCompoundFrustum_AddCompoundFrustum((BSCompoundFrustum*)e, (BSCompoundFrustum*)a);
+            BSCompoundFrustum_AddCompoundFrustum((BSCompoundFrustum*)e, (BSCompoundFrustum*)b);
             ((BSCompoundFrustum*)e)->EndGroup();
         } else {
-            BSCompoundFrustum_AddCompoundFrustum((BSCompoundFrustum*)e, (Struct_140ff79c0*)a);
+            BSCompoundFrustum_AddCompoundFrustum((BSCompoundFrustum*)e, (BSCompoundFrustum*)a);
         }
     } else if (rb) {
-        BSCompoundFrustum_AddCompoundFrustum((BSCompoundFrustum*)e, (Struct_140ff79c0*)b);
+        BSCompoundFrustum_AddCompoundFrustum((BSCompoundFrustum*)e, (BSCompoundFrustum*)b);
     }
     BSCompoundFrustum_RemoveEmptyGroups(e);
-    BSCompoundFrustum_PrethreadOpList((Struct_140ff79c0*)e);
+    BSCompoundFrustum_PrethreadOpList((BSCompoundFrustum*)e);
     return e;
 }
 

@@ -2,7 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140e8f2c0: append a3 interpolation records (24B) and one 64B record to chunked vectors at a1+0x98 / a1+0xB8.
 #include "types/Struct_140e8ed20.h"
-#include "types/Struct_140e8db10.h"
+#include "types/GTessellator.h"
 #include "array_element.h"
 
 namespace {
@@ -63,14 +63,14 @@ struct Elem64 {
 }
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" long long sub_140e8f2c0(Struct_140e8db10* self, unsigned start, unsigned numEdges, int step, unsigned leftStyle, unsigned rightStyle) {
-    Struct_140e8ed20* unk98 = (Struct_140e8ed20*)&self->unk98;
-    unsigned edgeBase = self->unk98;
+extern "C" long long sub_140e8f2c0(GTessellator* self, unsigned start, unsigned numEdges, int step, unsigned leftStyle, unsigned rightStyle) {
+    Struct_140e8ed20* unk98 = (Struct_140e8ed20*)&self->Edges;
+    unsigned edgeBase = self->Edges;
     unsigned firstEdgeIndex = edgeBase;
     unsigned index = 0;
     if (numEdges) {
         do {
-            char** t = (char**)self->vertexPages;
+            char** t = (char**)self->Vertices_Pages;
             unsigned old = start;
             Rec24 r;
             r.a = start;
@@ -96,7 +96,7 @@ extern "C" long long sub_140e8f2c0(Struct_140e8db10* self, unsigned start, unsig
             ((Struct_140e8f2c0_edgePage*)(&((unsigned long long*)edgePage)[wordOffset]))->next = 0;
             unsigned long long lastEdgeIndex = (unk98->count)++;
             if (index) {
-                char** ch = (char**)self->unkB0;
+                char** ch = (char**)(*(int64_t*)&self->Edges_Pages);
                 ARRAY_ELEMENT(Struct_140e8f2c0_lastEdgeIndex_el, (ch[(lastEdgeIndex - 1) >> 10]), ((unsigned)(lastEdgeIndex - 1) & 0x3ff))->next =
                     (unsigned long long)(ch[lastEdgeIndex >> 10] + 0x18 * (lastEdgeIndex & 0x3ff));
             }
@@ -104,10 +104,10 @@ extern "C" long long sub_140e8f2c0(Struct_140e8db10* self, unsigned start, unsig
         } while (index < numEdges);
         edgeBase = firstEdgeIndex;
     }
-    unsigned long long* unkB8 = &self->chainCount;
-    unsigned long long chainCount = (long long)self->chainCount;
+    unsigned long long* unkB8 = &self->MonoChains;
+    unsigned long long chainCount = (long long)self->MonoChains;
     unsigned long long chainPage = chainCount >> 6;
-    char* firstEdge = ((char**)self->unkB0)[(unsigned long long)edgeBase >> 10] + 0x18 * (unsigned long long)(edgeBase & 0x3ff);
+    char* firstEdge = ((char**)(*(int64_t*)&self->Edges_Pages))[(unsigned long long)edgeBase >> 10] + 0x18 * (unsigned long long)(edgeBase & 0x3ff);
     Elem64 e;
     e.p = firstEdge;
     e.z0 = 0;
@@ -121,11 +121,11 @@ extern "C" long long sub_140e8f2c0(Struct_140e8db10* self, unsigned start, unsig
     e.m1 = 0xFFFFFFFFu;
     e.z5 = 0;
     e.z6 = 0;
-    if (chainPage >= (long long)self->unkC0) {
+    if (chainPage >= (long long)(*(int64_t*)&self->MonoChains_NumPages)) {
         GArrayPagedBase_allocatePage_8ef00(unkB8, chainPage);
         chainCount = *unkB8;
     }
-    long long result = (long long)self->unkD0;
+    long long result = (long long)self->MonoChains_Pages;
     unsigned long long chainOffset = (chainCount & 0x3f) << 6;
     char* chainBlock = ((char**)result)[chainPage];
     *(Elem64*)(chainBlock + chainOffset) = e;

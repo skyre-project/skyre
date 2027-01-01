@@ -1,6 +1,6 @@
 // name: GTextureD3D1x::ReleaseTexture  // src: GUESS (confidence: medium) (releases the shader view and the texture and clears both pointers)
-#include "types/GVClass_141ab7618.h"
-extern "C" void sub_14118f270(GVClass_141ab7618* self) {
+#include "types/GTextureD3D1x.h"
+extern "C" void sub_14118f270(GTextureD3D1x* self) {
     void* v = self->texture;
     if (v) {
         (*(void (**)(void*))(*(char**)v + 0x10))(v);

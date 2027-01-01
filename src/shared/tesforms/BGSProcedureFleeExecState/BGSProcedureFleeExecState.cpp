@@ -548,17 +548,6 @@ struct Struct_14046bc90_DAT_1431ec7b8 {
 };
 static_assert(sizeof(Struct_14046bc90_DAT_1431ec7b8) == 0x2C, "Struct_14046bc90_DAT_1431ec7b8 layout");
 }
-namespace {
-// Struct_14046bc90_self: a record only this function uses, as far as it is known; src: SHAPE (used as BGSProcedureFleeExecState by the code it comes from or goes to, field names from there)
-struct Struct_14046bc90_self {
-    unsigned char _pad_0[0x64];
-    unsigned int refFleeToHandle;  // 64
-    unsigned char _pad_68[0x4];
-    char unk6C;  // 6C
-    unsigned char _pad_6D[0x3];
-};
-static_assert(sizeof(Struct_14046bc90_self) == 0x70, "Struct_14046bc90_self layout");
-}
 extern "C" char sub_14046c370(char* self, char* a2);
 extern "C" long long DAT_1431ec7b8;
 namespace {
@@ -1579,7 +1568,7 @@ void BGSProcedureFleeExecState::BuildPath(char*** actorRef /* src: GUESS (low) *
 // sub_14046bc90: dispatches sub_1401ba750 with a captured context, then latches a result into a1+0x64.
 unsigned int BGSProcedureFleeExecState::FindNearestValidTarget(TESObjectREFR* target /* src: GUESS (medium) */, long long reserved /* src: GUESS (low) - never read */) {
     SKD_FN(14046bc90);
-    Struct_14046bc90_self* self /* src: GUESS (medium) */ = (Struct_14046bc90_self*)this;
+    BGSProcedureFleeExecState* self /* src: GUESS (medium) */ = (BGSProcedureFleeExecState*)this;
     Ctx ctx;  // src: GUESS (medium) - context passed to the callback
     unsigned int foundHandle;  // src: GUESS (medium) - handle written to self+0x64
     unsigned floatBits = 0x45FA0000;  // 8000.0f (src: GUESS (low))

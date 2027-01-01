@@ -20,7 +20,7 @@
 #include "types/TESModel.h"
 #include "types/NiAVObject.h"
 #include "types/Struct_1403b8390.h"
-#include "types/Struct_1403ba390.h"
+#include "types/ConditionCheckParams.h"
 #include "types/Actor.h"
 #include "types/BGSActionData.h"
 #include "types/BGSKeyword.h"

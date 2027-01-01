@@ -14,29 +14,25 @@ typedef void* (*ReleaseFn)(void*);
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
-extern "C" void* sub_14141e510(Struct_14141e510_a1* self /* src: GUESS (high) */) {
+extern "C" void* sub_14141e510(Struct_14141e510_a1* self /* src: GUESS (high) */) throw(...) {
     void* result = 0;
-    try {
-        unsigned long long i = 0;
-        if (*(unsigned long long*)self) {
-            char* p = (char*)&self->unk18;
-            do {
-                if (*(void**)p) {
-                    if (g_bnet_ModDetails_dtor_pItem) {
-                        result = g_bnet_ModDetails_dtor_ptr;
-                        if (result)
-                            result = ((ReleaseFn)g_bnet_ModDetails_dtor_ptr)(*(void**)p);
-                    }
-                    *(void**)p = 0;
-                    ((void**)p)[1] = 0;
-                    ((void**)p)[2] = 0;
+    unsigned long long i = 0;
+    if (*(unsigned long long*)self) {
+        char* p = (char*)&self->unk18;
+        do {
+            if (*(void**)p) {
+                if (g_bnet_ModDetails_dtor_pItem) {
+                    result = g_bnet_ModDetails_dtor_ptr;
+                    if (result)
+                        result = ((ReleaseFn)g_bnet_ModDetails_dtor_ptr)(*(void**)p);
                 }
-                ++i;
-                p += 0x160;
-            } while (i < *(unsigned long long*)self);
-        }
-    } catch (...) {
-        throw;
+                *(void**)p = 0;
+                ((void**)p)[1] = 0;
+                ((void**)p)[2] = 0;
+            }
+            ++i;
+            p += 0x160;
+        } while (i < *(unsigned long long*)self);
     }
     return result;
 }

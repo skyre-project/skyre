@@ -111,7 +111,7 @@ struct BGSMaterialType : public TESForm {
     SKD_METHOD unsigned int InitItemImpl_1403225d0();   // sub_1403225d0
     static SKD_METHOD void* GetColorByMaterial(long long key /* src: GUESS (medium) */); // sub_140322780
     static SKD_METHOD unsigned int GetIsStairs(long long key /* src: GUESS (medium) */); // sub_1403227b0
-    SKD_METHOD bool GetMaterialName(void* outName /* src: GUESS (medium) */); // sub_1403227e0
+    __declspec(noinline) bool GetMaterialName(void* outName /* src: GUESS (medium) */); // sub_1403227e0
 };
 
 static_assert(sizeof(BGSMaterialType) == 0x50, "BGSMaterialType layout");

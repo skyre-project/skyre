@@ -27,26 +27,22 @@ extern "C" char DAT_1417df548[];
 // Constructs BGSApparatus-derived object: sets vtable pointers, calls sub-init helpers, tail-calls finalizer.
 void* BGSApparatus::Destruct() {
     SKD_FN(14025c550);
-    try {
-        // Slots are pointer-sized; the indices are byte offsets / 8.
-        TESObjectMISC* slots = this;  // src: GUESS (medium)
-        ((void**)slots)[0] = BGSApparatus_vftable;
-        *(void**)&static_cast<TESFullName&>(*slots) = BGSApparatus_vftable_TESFullName;
-        *(void**)&static_cast<TESModelTextureSwap&>(*slots) = BGSApparatus_vftable_TESModelTextureSwap;
-        *(void**)&static_cast<TESIcon&>(*slots) = BGSApparatus_vftable_TESIcon;
-        *(void**)&static_cast<TESValueForm&>(*slots) = BGSApparatus_vftable_TESValueForm;
-        *(void**)&static_cast<TESWeightForm&>(*slots) = BGSApparatus_vftable_TESWeightForm;
-        *(void**)&static_cast<BGSDestructibleObjectForm&>(*slots) = BGSApparatus_vftable_BGSDestructibleObjectForm;
-        *(void**)&static_cast<BGSMessageIcon&>(*slots) = BGSApparatus_vftable_BGSMessageIcon;
-        *(void**)&static_cast<BGSPickupPutdownSounds&>(*slots) = BGSApparatus_vftable_BGSPickupPutdownSounds;
-        *(void**)&static_cast<BGSKeywordForm&>(*slots) = BGSApparatus_vftable_BGSKeywordForm;
-        ((void**)slots)[32] = BGSApparatus_vftable_TESQualityForm;
-        ((void**)slots)[34] = BGSApparatus_vftable_TESDescription;
-        TESForm_ClearData();
-        ((void**)slots)[34] = BaseFormComponent_vftable;
-        BaseFormComponent_dtor_ef630((void**)slots + 32);
-        return TESObjectMISC_dtor_86830(slots);
-    } catch (...) {
-        throw;
-    }
+    // Slots are pointer-sized; the indices are byte offsets / 8.
+    TESObjectMISC* slots = this;  // src: GUESS (medium)
+    ((void**)slots)[0] = BGSApparatus_vftable;
+    *(void**)&static_cast<TESFullName&>(*slots) = BGSApparatus_vftable_TESFullName;
+    *(void**)&static_cast<TESModelTextureSwap&>(*slots) = BGSApparatus_vftable_TESModelTextureSwap;
+    *(void**)&static_cast<TESIcon&>(*slots) = BGSApparatus_vftable_TESIcon;
+    *(void**)&static_cast<TESValueForm&>(*slots) = BGSApparatus_vftable_TESValueForm;
+    *(void**)&static_cast<TESWeightForm&>(*slots) = BGSApparatus_vftable_TESWeightForm;
+    *(void**)&static_cast<BGSDestructibleObjectForm&>(*slots) = BGSApparatus_vftable_BGSDestructibleObjectForm;
+    *(void**)&static_cast<BGSMessageIcon&>(*slots) = BGSApparatus_vftable_BGSMessageIcon;
+    *(void**)&static_cast<BGSPickupPutdownSounds&>(*slots) = BGSApparatus_vftable_BGSPickupPutdownSounds;
+    *(void**)&static_cast<BGSKeywordForm&>(*slots) = BGSApparatus_vftable_BGSKeywordForm;
+    ((void**)slots)[32] = BGSApparatus_vftable_TESQualityForm;
+    ((void**)slots)[34] = BGSApparatus_vftable_TESDescription;
+    TESForm_ClearData();
+    ((void**)slots)[34] = BaseFormComponent_vftable;
+    BaseFormComponent_dtor_ef630((void**)slots + 32);
+    return TESObjectMISC_dtor_86830(slots);
 }

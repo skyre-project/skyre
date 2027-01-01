@@ -22,10 +22,10 @@ static_assert(sizeof(Struct_141308b50_self) == 0x28, "Struct_141308b50_self layo
 extern "C" void bnet_SharedMutex_lock_shared();  // 141382200
 extern "C" void bnet_SharedMutex_unlock_shared();  // 141382260
 
-extern "C" unsigned int sub_141308b50(Struct_141308b50_self* self) {
+extern "C" unsigned int sub_141308b50(Struct_141308b50_self* self) throw(...) {
     char* lock = (char*)&self->lock;
     unsigned int v = 0;
-    try {
+    {
         if (lock)
             ((void (*)(char*))&bnet_SharedMutex_lock_shared)(lock);
         Struct_141308b50_p* p = (Struct_141308b50_p*)self->session;
@@ -35,8 +35,6 @@ extern "C" unsigned int sub_141308b50(Struct_141308b50_self* self) {
             v = 0;
         if (lock)
             ((void (*)(char*))&bnet_SharedMutex_unlock_shared)(lock);
-    } catch (...) {
-        throw;
     }
     return v;
 }

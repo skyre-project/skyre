@@ -30,7 +30,7 @@ static_assert(sizeof(Struct_1414525a0_s) == 0x28, "Struct_1414525a0_s layout");
 
 extern "C" void FixedString_Append_8f7c0(void* dst, void* src, unsigned long long n);  // 14128f7c0
 
-extern "C" void* sub_1414525a0(void* self, Struct_1414525a0_o* o) {
+extern "C" void* sub_1414525a0(void* self, Struct_1414525a0_o* o) throw(...) {
     Struct_1414525a0_s* s = (Struct_1414525a0_s*)self;
     s->heapBegin = 0;
     s->heapEnd = 0;
@@ -39,11 +39,7 @@ extern "C" void* sub_1414525a0(void* self, Struct_1414525a0_o* o) {
     s->inlineChars = 0;
     s->heapEnd = *(volatile long long*)&s->heapBegin;
     if (o->heapCapacity == o->heapBegin) {
-        try {
-            FixedString_Append_8f7c0(s, &o->inlineChars, o->length);
-        } catch (...) {
-            throw;
-        }
+        FixedString_Append_8f7c0(s, &o->inlineChars, o->length);
     } else {
         if ((char*)s != (char*)o) {
             s->heapBegin = o->heapBegin;

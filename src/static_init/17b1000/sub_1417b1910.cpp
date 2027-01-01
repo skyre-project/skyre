@@ -4,10 +4,6 @@
 #include "global_names.h"  // global names
 extern "C" long long BSStringPool_Entry_release16(void*);  // 140eb2570
 extern "C" char DAT_143281578[];
-extern "C" long long sub_1417b1910() {
-    try {
-        return BSStringPool_Entry_release16(BSScaleformTranslator_GetCachedString_static_data);
-    } catch (...) {
-        throw;
-    }
+extern "C" long long sub_1417b1910() throw(...) {
+    return BSStringPool_Entry_release16(BSScaleformTranslator_GetCachedString_static_data);
 }

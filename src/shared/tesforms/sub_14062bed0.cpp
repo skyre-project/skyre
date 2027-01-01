@@ -9,13 +9,9 @@ struct Struct_14062bed0_p {
 };
 static_assert(sizeof(Struct_14062bed0_p) == 0x10, "Struct_14062bed0_p layout");
 }
-extern "C" void EmptyFunction_2f270(void*, void*);  // a code address (was DAT_14062f270, a zero data stub)
-extern "C" void BSTScatterTableBase_unsigned_int_BSFixedString_KillTable(void* a, void* b, bool c);  // 14062ae20
+extern "C" void EmptyFunction_2f270(void*, void*) throw(...);  // a code address (was DAT_14062f270, a zero data stub)
+extern "C" void BSTScatterTableBase_unsigned_int_BSFixedString_KillTable(void* a, void* b, bool c) throw(...);  // 14062ae20
 
-extern "C" void sub_14062bed0(Struct_14062bed0_p* p) {
-    try {
-        BSTScatterTableBase_unsigned_int_BSFixedString_KillTable(&p->stringMap, ((char*)&EmptyFunction_2f270), true);
-    } catch (...) {
-        throw;
-    }
+extern "C" void sub_14062bed0(Struct_14062bed0_p* p) noexcept {
+    BSTScatterTableBase_unsigned_int_BSFixedString_KillTable(&p->stringMap, ((char*)&EmptyFunction_2f270), true);
 }

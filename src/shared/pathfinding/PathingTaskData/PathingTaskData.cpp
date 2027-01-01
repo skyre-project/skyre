@@ -1,25 +1,25 @@
 // PathingTaskData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/PathingTaskData.h
 #include "mem_context.h"
+struct BSPathingRequest;
 #include "types/_nested.h"
 #include "types/BSPathingSolution.h"
 #include "ref_release.h"
 #include "polymorphic_object.h"
 #include "types/Struct_1411f30e0.h"
-#include "types/Struct_1408dc9d0.h"
 #include "types/MemoryManager.h"
 #include <new>
 #include <intrin.h>
 #include <stdint.h>
 #include "types/PathingTaskData.h"
 #include <windows.h>
-#include "types/Struct_141207fd0.h"
-#include "types/Struct_1411f7420.h"
+#include "types/BSPathingLocation.h"
+#include "types/PathingCacheEntry.h"
 #include <string.h>
 #include "types/Struct_1411f6c20.h"
 #include "global_names.h"  // global names
 #include "types/Struct_1411f3580.h"
-#include "types/Struct_140650a90.h"
+#include "types/BSPathManager.h"
 #include "types/BSWin32TaskletManager.h"
 
 namespace {
@@ -568,7 +568,7 @@ struct Struct_1411f4b40_oldOwner {
 static_assert(sizeof(Struct_1411f4b40_oldOwner) == 0x10, "Struct_1411f4b40_oldOwner layout");
 }
 extern "C" char BSTArray_CopyTo_f6c20(char* src, Struct_1411f6c20* dst);
-extern "C" char* PathingCacheEntry_ctor(Struct_1411f7420* self);
+extern "C" char* PathingCacheEntry_ctor(PathingCacheEntry* self);
 extern "C" void* BSPathingLocation_assign(void* self, const void* src);  // 1411b6ae0
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 // 140ce0a20
@@ -708,7 +708,7 @@ void* PathingTaskData::Construct_1411f3fc0() {
 
 // sub_1411f4070  name: PathingTaskData::PathingTaskData  // src: LE_MAP (??0PathingTaskData@@QAE@ABV?$BSTSmartPointer@VBSPathingRequest@@UBSTSmartPointerIntrusiveRefCount@@@@ABV?$BSTSmartPointer@VBSActorPathingMessageQueue@@UBSTSmartPointerIntrusiveRefCount@@@@@Z, best candidate within its source file (tools: small pool), confidence: medium: score 8.4, 2.0 above the next one)
 // PathingTaskData constructor with two smart-pointer arguments.
-void* PathingTaskData::Construct_1411f4070(Struct_1408dc9d0* ref30Arg /* src: GUESS (high) */, Struct_1411f30e0* ref80Arg /* src: GUESS (high) */) {
+void* PathingTaskData::Construct_1411f4070(BSPathingRequest** ref30Arg /* src: GUESS (high) */, Struct_1411f30e0* ref80Arg /* src: GUESS (high) */) {
     SKD_FN(1411f4070);
     __assume(this != nullptr);
     return new ((void*)this) PathingTaskData_1411f4070((Ref30**)ref30Arg, (Ref80**)ref80Arg);
@@ -830,7 +830,7 @@ void PathingTaskData::ComputeRayCasts() {
 // holder object `self` carries a recursive spinlock at +0x48/+0x4c, two BSTArrays of pointers at
 // +0x50 (records, size +0x60 cap +0x58) and +0x68 (cursor-state objects, size +0x78 cap +0x70).
 // Returns the state (0 = new / dirty flag at +8 set, 1 = forwarded to sub_1411f6c20, 2 = other).
-unsigned PathingTaskData::GetRayCastPath(Struct_141207fd0* key0 /* src: GUESS (medium) */, Struct_141207fd0* key1 /* src: GUESS (medium) */, Struct_1411f6c20* forwardArg /* src: GUESS (low) */) {
+unsigned PathingTaskData::GetRayCastPath(BSPathingLocation* key0 /* src: GUESS (medium) */, BSPathingLocation* key1 /* src: GUESS (medium) */, Struct_1411f6c20* forwardArg /* src: GUESS (low) */) {
     SKD_FN(1411f4b40);
     AutoMemContext tag(MC_NM_PATH);
     BSRecursiveLock_Lock((unsigned*)&this->rayCastLock, 0);
@@ -860,11 +860,11 @@ unsigned PathingTaskData::GetRayCastPath(Struct_141207fd0* key0 /* src: GUESS (m
     }
 not_found:
     // Lazily initialise the allocator once-flag before allocating.
-    Struct_1411f7420* block = (Struct_1411f7420*)MemoryManager::Instance().Allocate(0x88, 0, false);  // src: GUESS (medium)
-    Struct_1411f7420* entry;  // src: GUESS (medium)
+    PathingCacheEntry* block = (PathingCacheEntry*)MemoryManager::Instance().Allocate(0x88, 0, false);  // src: GUESS (medium)
+    PathingCacheEntry* entry;  // src: GUESS (medium)
     if (block) {
         memset(block, 0, 0x88);
-        entry = (Struct_1411f7420*)PathingCacheEntry_ctor(block);
+        entry = (PathingCacheEntry*)PathingCacheEntry_ctor(block);
     } else {
         entry = nullptr;
     }
@@ -924,7 +924,7 @@ not_found:
 // retail +0x1ca: mov rax,[rcx]; mov edx,1; call [rax].
 // sub_1411f4e90: spin-locked find-or-insert of a (0x88-byte record, 0x20-byte state) pair into two
 // BSTArrays (+0x50 / +0x68), with the TLS alloc tag set to 0x4e for the duration.
-unsigned PathingTaskData::GetRayCastPathToNavmesh(void* outFirst /* src: GUESS (low) */, Struct_141207fd0* srcRec /* src: GUESS (medium) */, Struct_1411f6c20* payload /* src: GUESS (low) */, unsigned char flag /* src: GUESS (medium) */) {
+unsigned PathingTaskData::GetRayCastPathToNavmesh(void* outFirst /* src: GUESS (low) */, BSPathingLocation* srcRec /* src: GUESS (medium) */, Struct_1411f6c20* payload /* src: GUESS (low) */, unsigned char flag /* src: GUESS (medium) */) {
     SKD_FN(1411f4e90);
     AutoMemContext tag(MC_NM_PATH);
 
@@ -959,11 +959,11 @@ unsigned PathingTaskData::GetRayCastPathToNavmesh(void* outFirst /* src: GUESS (
         }
         releaseGate((char*)this);
     } else {
-        Struct_1411f7420* mem = (Struct_1411f7420*)MemoryManager::Instance().Allocate(0x88, 0, false);  // src: GUESS (medium)
+        PathingCacheEntry* mem = (PathingCacheEntry*)MemoryManager::Instance().Allocate(0x88, 0, false);  // src: GUESS (medium)
         Struct_1411f4e90_entry* entry = 0;  // src: GUESS (medium)
         if (mem) {
             memset(mem, 0, 0x88);
-            entry = (Struct_1411f4e90_entry*)((int* (*)(Struct_1411f7420* p))PathingCacheEntry_ctor)(mem);
+            entry = (Struct_1411f4e90_entry*)((int* (*)(PathingCacheEntry* p))PathingCacheEntry_ctor)(mem);
         }
         Struct_1411f4e90_newOwner* newOwner = (Struct_1411f4e90_newOwner*)*(char**)&this->request;  // src: GUESS (medium)
         Struct_1411f4e90_oldOwner* oldOwner = (Struct_1411f4e90_oldOwner*)entry->request;  // src: GUESS (medium)
@@ -1017,7 +1017,7 @@ void PathingTaskData::ProcessAndQueueTasklet() {
     if (!this->waitingForRayCasts && !this->waitingForHavokPath) {
         this->waitingForRayCasts = 0;
         TaskletGuard g((char*)this);
-        Struct_1411f3580* mgr = (Struct_1411f3580*)*(void***)((Struct_140650a90 * (*)()) BSPathManager_GetSingleton)();  // src: GUESS (low)
+        Struct_1411f3580* mgr = (Struct_1411f3580*)*(void***)((BSPathManager * (*)()) BSPathManager_GetSingleton)();  // src: GUESS (low)
         BSTaskletManager_AttachTask(BSTaskletManager_QInstance(), mgr, (BSTasklet*)&g, 0);  // src: GUESS (medium)
     }
 }

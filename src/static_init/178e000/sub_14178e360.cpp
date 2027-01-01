@@ -16,17 +16,13 @@ static_assert(sizeof(Struct_14178e360_v0) == 0xC, "Struct_14178e360_v0 layout");
 extern "C" void* DAT_143203540;
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" __int64 sub_14178e360() {
+extern "C" __int64 sub_14178e360() throw(...) {
   __int64 result = 0;
-  try {
     Struct_14178e360_v0* lodRoot = (Struct_14178e360_v0*)BGSTerrainManager_spLODObjectRoot;
     if (lodRoot) {
-      result = (unsigned int)_InterlockedExchangeAdd((volatile long*)&lodRoot->refCount, -1);
-      if ((int)result == 1)
-        return ((long long (*)(void *))(*(const NiRefObject_vtbl**)lodRoot)->DeleteThis)(lodRoot);
+  result = (unsigned int)_InterlockedExchangeAdd((volatile long*)&lodRoot->refCount, -1);
+  if ((int)result == 1)
+    return ((long long (*)(void *))(*(const NiRefObject_vtbl**)lodRoot)->DeleteThis)(lodRoot);
     }
-  } catch (...) {
-    throw;
-  }
   return result;
 }

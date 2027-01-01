@@ -23,19 +23,15 @@ extern "C" void bnet_SharedMutex_lock();  // 1413821f0
 extern "C" void bnet_SharedMutex_unlock();  // 141382250
 extern "C" void bnet_Connection_Close(void* self);  // 14139afd0
 
-extern "C" __int64 sub_141397ad0(void* connection /* src: GUESS (medium) */, Struct_141397ad0_a2* event /* src: GUESS (medium) */) {
+extern "C" __int64 sub_141397ad0(void* connection /* src: GUESS (medium) */, Struct_141397ad0_a2* event /* src: GUESS (medium) */) throw(...) {
     Struct_141397ad0_self* self = (Struct_141397ad0_self*)connection;
-    try {
-        if (event->errorCode == 0x3000000000002ULL)
-            return 0x3000000000002LL;
-        void* lock = &self->lock;
-        if (lock)
-            ((void (*)(void*))bnet_SharedMutex_lock)(lock);
-        self->unk78 = 0;
-        if (lock)
-            ((void (*)(void*))bnet_SharedMutex_unlock)(lock);
-        bnet_Connection_Close(connection);
-    } catch (...) {
-        throw;
-    }
+    if (event->errorCode == 0x3000000000002ULL)
+        return 0x3000000000002LL;
+    void* lock = &self->lock;
+    if (lock)
+        ((void (*)(void*))bnet_SharedMutex_lock)(lock);
+    self->unk78 = 0;
+    if (lock)
+        ((void (*)(void*))bnet_SharedMutex_unlock)(lock);
+    bnet_Connection_Close(connection);
 }

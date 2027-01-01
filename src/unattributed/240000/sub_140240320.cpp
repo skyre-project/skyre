@@ -13,19 +13,15 @@ static_assert(sizeof(Struct_140240320_refObject) == 0x24, "Struct_140240320_refO
 }
 
 // sub_140240320: release-ref helper; on (count & 0x3FF)==0 calls vtable[1] of the object at *a1+0x20
-extern "C" long long sub_140240320(s64* slot /* src: GUESS (medium) */) {
+extern "C" long long sub_140240320(s64* slot /* src: GUESS (medium) */) throw(...) {
     long long remainingCount = 0;  // src: GUESS (medium) refcount left after the decrement
-    try {
-        Struct_140240320_refObject* refObject = (Struct_140240320_refObject*)(*slot);  // src: GUESS (medium) object whose embedded holder is released
-        if (refObject) {
-            volatile long* embeddedHolder = (volatile long*)&refObject->handleRefObject;  // src: GUESS (medium) embedded object at +0x20
-            remainingCount = (unsigned)(_InterlockedExchangeAdd(embeddedHolder + 2, -1) - 1);
-            // Release hook fires only when the low 10 bits of the count reach zero.
-            if ((remainingCount & 0x3FF) == 0)
-                return ((long long (*)(void*))(*(const NiRefObject_vtbl**)embeddedHolder)->DeleteThis)((void*)embeddedHolder);
-        }
-    } catch (...) {
-        throw;
+    Struct_140240320_refObject* refObject = (Struct_140240320_refObject*)(*slot);  // src: GUESS (medium) object whose embedded holder is released
+    if (refObject) {
+        volatile long* embeddedHolder = (volatile long*)&refObject->handleRefObject;  // src: GUESS (medium) embedded object at +0x20
+        remainingCount = (unsigned)(_InterlockedExchangeAdd(embeddedHolder + 2, -1) - 1);
+        // Release hook fires only when the low 10 bits of the count reach zero.
+        if ((remainingCount & 0x3FF) == 0)
+            return ((long long (*)(void*))(*(const NiRefObject_vtbl**)embeddedHolder)->DeleteThis)((void*)embeddedHolder);
     }
     return remainingCount;  // src: GUESS (low)
 }

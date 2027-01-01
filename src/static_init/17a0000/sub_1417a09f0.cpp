@@ -7,14 +7,10 @@
 
 extern "C" void* DAT_143252998;
 
-extern "C" void sub_1417a09f0() {
-  try {
+extern "C" void sub_1417a09f0() noexcept {
     NiRefObject* p = (NiRefObject*)g_Projectile_ShutdownSharedReferences_pNiRefObject;
     if (p) {
-      if (_InterlockedExchangeAdd((volatile long*)&p->_refCount, -1) == 1)
-        p->DeleteThis();
+  if (_InterlockedExchangeAdd((volatile long*)&p->_refCount, -1) == 1)
+    p->DeleteThis();
     }
-  } catch (...) {
-    throw;
-  }
 }

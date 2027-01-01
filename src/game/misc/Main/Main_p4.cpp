@@ -17,7 +17,7 @@
 #include "types/BSMultiBoundNode.h"
 #include "types/NiNode.h"
 #include "types/BSParticleSystemManager.h"
-#include "types/Struct_140206b80.h"
+#include "types/BGSGrassManager.h"
 #include "types/NiRefObject.h"
 #include "types/NiObjectNET.h"
 #include "types/ShadowSceneNode.h"
@@ -479,7 +479,7 @@ extern "C" void BSFogProperty_SetDepth(void* self, float f);  // 14155c410
 extern "C" void* BSFixedString_ctor_b0f90(void* dst, const char* str);  // 140eb0f90
 extern "C" void NiObjectNET_SetName(void* node, void* name);  // 140eeac80
 extern "C" void NiAVObject_Update(void* world, void* v);  // 140ee0930
-extern "C" Struct_140206b80* BGSGrassManager_ctor(void* p);  // 1402067f0
+extern "C" BGSGrassManager* BGSGrassManager_ctor(void* p);  // 1402067f0
 extern "C" unsigned int DAT_14369a278;
 extern "C" char* DAT_143230740;
 extern "C" char* DAT_143230748;

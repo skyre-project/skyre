@@ -34,7 +34,7 @@ struct ExtraSavedAnimation : public BSExtraData {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14017da30
-    SKD_METHOD void** Destruct();                       // sub_140184f80
+    __declspec(noinline) void** Destruct();                       // sub_140184f80
     SKD_METHOD void DeleteBuffer();                     // sub_140185000
 };
 

@@ -3,7 +3,7 @@
 // sub_140daa200: init object vtables/fields, resolve three refcounted handles from a2+0xF0 into a1 slots 0xF-0x11, return a1.
 #include "types/GASObject.h"
 #include "types/GASEnvironment.h"
-#include "types/Struct_140cf42d0.h"
+#include "types/GASArrayObject.h"
 #include "types/GASTransformObject.h"
 #include <windows.h>
 
@@ -43,7 +43,7 @@ extern "C" void** sub_140daa200(GASTransformObject* self, GASEnvironment* enviro
     GASObject_Set_proto(&self->unk20, (long long*)&environment->StringContext_pContext, (char*)protoObj);
 
     GASObject* object = GASEnvironment_OperatorNew_2c5e0(environment, ((Struct_140daa200_unkF0*)(*(int64_t*)&environment->StringContext_pContext))->geomPackage, ((Struct_140daa200_unkF0*)(*(int64_t*)&environment->StringContext_pContext))->matrixName, 0, 0xFFFFFFFF);
-    Struct_140cf42d0* matrix = (Struct_140cf42d0*)self->Matrix;
+    GASArrayObject* matrix = (GASArrayObject*)self->Matrix;
     if (matrix) {
         int c = matrix->refCount;
         if (c & 0x3ffffff) {
@@ -54,7 +54,7 @@ extern "C" void** sub_140daa200(GASTransformObject* self, GASEnvironment* enviro
     *(void**)&self->Matrix = object;
 
     GASObject* matrixObject = GASEnvironment_OperatorNew_2c5e0(environment, ((Struct_140daa200_unkF0*)(*(int64_t*)&environment->StringContext_pContext))->geomPackage, ((Struct_140daa200_unkF0*)(*(int64_t*)&environment->StringContext_pContext))->colorTransformName, 0, 0xFFFFFFFF);
-    Struct_140cf42d0* oldColorTransform = (Struct_140cf42d0*)self->ColorTransform;
+    GASArrayObject* oldColorTransform = (GASArrayObject*)self->ColorTransform;
     if (oldColorTransform) {
         int c = oldColorTransform->refCount;
         if (c & 0x3ffffff) {
@@ -65,7 +65,7 @@ extern "C" void** sub_140daa200(GASTransformObject* self, GASEnvironment* enviro
     self->ColorTransform = matrixObject;
 
     GASObject* colorTransform = GASEnvironment_OperatorNew_2c5e0(environment, ((Struct_140daa200_unkF0*)(*(int64_t*)&environment->StringContext_pContext))->geomPackage, ((Struct_140daa200_unkF0*)(*(int64_t*)&environment->StringContext_pContext))->rectangleName, 0, 0xFFFFFFFF);
-    Struct_140cf42d0* pixelBounds = (Struct_140cf42d0*)self->PixelBounds;
+    GASArrayObject* pixelBounds = (GASArrayObject*)self->PixelBounds;
     if (pixelBounds) {
         int c = pixelBounds->refCount;
         if (c & 0x3ffffff) {

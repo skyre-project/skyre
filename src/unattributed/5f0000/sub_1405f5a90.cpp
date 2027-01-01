@@ -1,6 +1,6 @@
 // name: BSAsyncFileRequest::Submit  // src: GUESS (confidence: low) (checks a system-utility flag, builds a callback functor, dispatches it, and falls back to error hand)
 // sub_1405f5a90: dispatch a request via functor on the stack; fall back to sub_1405f6f50 on failure.
-#include "types/Struct_1405f3c30.h"
+#include "types/BNETRequester.h"
 #include "types/BSWin32SystemUtility.h"
 #include "skd_ints.h"
 #include "global_names.h"  // global names
@@ -13,7 +13,7 @@ extern "C" void BNETRequester_OnRequestDone_fa6f0(int code /* src: GUESS (low) *
 extern "C" char DAT_1419000d8[];
 extern "C" void* DAT_1431e0138;
 
-extern "C" unsigned long long sub_1405f5a90(Struct_1405f3c30* obj /* src: GUESS (low) */, unsigned requestId /* src: GUESS (low) */, unsigned flags /* src: GUESS (low) */, unsigned extra /* src: GUESS (low) */) {
+extern "C" unsigned long long sub_1405f5a90(BNETRequester* obj /* src: GUESS (low) */, unsigned requestId /* src: GUESS (low) */, unsigned flags /* src: GUESS (low) */, unsigned extra /* src: GUESS (low) */) {
     if (*((unsigned char*)((void* (*)(char*))BSWin32SystemUtility_func)((char*)obj) + 0x11f)) {
         void* functor[9];  // src: GUESS (medium) callback record built on the stack
         functor[0] = std_BSUserContent_BSTArrayHeapAllocator_Ref_vftable;

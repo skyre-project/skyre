@@ -140,14 +140,6 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 struct NiCloningProcess;
 struct NiPSysModifier;
 namespace {
-// Struct_140fa6cb0_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140fa6cb0_src {
-    unsigned char _pad_0[0x38];
-    unsigned int bombAxis;  // 38  src: GUESS (low) (field of NiPSysBombModifier)
-};
-static_assert(sizeof(Struct_140fa6cb0_src) == 0x3C, "Struct_140fa6cb0_src layout");
-}
-namespace {
 // Struct_140fa6cb0_pkDest: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fa6cb0_pkDest {
     unsigned char _pad_0[0x38];
@@ -500,11 +492,11 @@ NiPSysBombModifier* NiPSysBombModifier::DeletingDtor(unsigned int flags /* src: 
 // Calls sub_140fa0f00(src, dst), then copies dwords 0x38..0x50 from src to dst and returns the last one copied.
 unsigned int NiPSysBombModifier::CopyMembers_140fa6cb0(NiPSysModifier* pkDest /* name src: FO4_PDB */, NiCloningProcess* kCloning /* name src: FO4_PDB */) {
     SKD_FN(140fa6cb0);
-    Struct_140fa6cb0_src* src = (Struct_140fa6cb0_src*)this;
+    NiPSysBombModifier* src = (NiPSysBombModifier*)this;
     NiPSysModifier_CopyMembers((NiPSysModifier*)src, pkDest, kCloning);
     // Field block unk38..unk50 is copied as raw dwords, not by member type.
     unsigned int* dstBlock = &((Struct_140fa6cb0_pkDest*)pkDest)->bombAxis;  // src: GUESS (medium)
-    unsigned int* srcBlock = &src->bombAxis;  // src: GUESS (medium)
+    unsigned int* srcBlock = (unsigned int*)&src->bombAxis;  // src: GUESS (medium)
     dstBlock[0] = srcBlock[0];
     dstBlock[1] = srcBlock[1];
     dstBlock[2] = srcBlock[2];

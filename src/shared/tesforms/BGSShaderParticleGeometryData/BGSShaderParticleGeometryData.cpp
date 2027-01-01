@@ -271,20 +271,16 @@ long long BGSShaderParticleGeometryData::Construct() {
 // sub_14029f0b0: BGSShaderParticleGeometryData-style dtor body (vtbl store, member teardown, tail-free).
 void** BGSShaderParticleGeometryData::Destruct_14029f0b0() {
     SKD_FN(14029f0b0);
-    try {
-        // Reset the vtable pointer to the base class vtable before tearing members down.
-        (*(const BGSShaderParticleGeometryData_vtbl**)this) = (const BGSShaderParticleGeometryData_vtbl*)BGSShaderParticleGeometryData_vftable;
-        TESTexture_dtor_f2a20((void**)&this->particleTexture);
-        if (*(void**)&this->data) {
-            BSTArrayHeapAllocator_Deallocate(&this->data);
-            this->data.size = 0;
-        }
-        BSTArrayBase_dtor_e0ca0(&this->data.size);
-        BSTArrayHeapAllocator_dtor(&this->data);
-        return ((void**)this->Destruct());
-    } catch (...) {
-        throw;
+    // Reset the vtable pointer to the base class vtable before tearing members down.
+    (*(const BGSShaderParticleGeometryData_vtbl**)this) = (const BGSShaderParticleGeometryData_vtbl*)BGSShaderParticleGeometryData_vftable;
+    TESTexture_dtor_f2a20((void**)&this->particleTexture);
+    if (*(void**)&this->data) {
+        BSTArrayHeapAllocator_Deallocate(&this->data);
+        this->data.size = 0;
     }
+    BSTArrayBase_dtor_e0ca0(&this->data.size);
+    BSTArrayHeapAllocator_dtor(&this->data);
+    return ((void**)this->Destruct());
 }
 
 // sub_14029f130  name: BGSShaderParticleGeometryData::Load  // src: COMMONLIB (vtable slot 0x6: bool Load(TESFile* a_mod) override)

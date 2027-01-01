@@ -138,7 +138,7 @@ struct BGSAddonNode : public TESBoundObject, public TESModelTextureSwap {
     SKD_METHOD BGSAddonNode* Construct();               // sub_14025b710
     SKD_METHOD void Destruct();                         // sub_14025b780
     SKD_METHOD void AddMasterParticleSystemToManager(BSValueNode* extra /* src: GUESS (medium) */); // sub_14025bc00
-    SKD_METHOD BGSAddonNode* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14025c0e0
+    __declspec(noinline) BGSAddonNode* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14025c0e0
     SKD_METHOD unsigned int InitItemImpl_14025bac0();   // sub_14025bac0
     SKD_METHOD uint32_t InitializeData_14025b7f0();     // sub_14025b7f0
 };

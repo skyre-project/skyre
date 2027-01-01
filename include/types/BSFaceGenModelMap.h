@@ -25,7 +25,7 @@ struct BSFaceGenModelMap {
     SKD_METHOD bool Erase(unsigned long long* key /* src: GUESS (high) */); // sub_140436700
     SKD_METHOD void SetAt(const char* keyStr /* src: GUESS (medium) */, BSFaceGenModel* model /* src: GUESS (medium) */);    // sub_140435ea0
     SKD_METHOD bool GetAt(const char* name /* src: GUESS (high) */, void* outModel__p, volatile long** outInner /* src: GUESS (medium) */);           // sub_140436100
-    SKD_METHOD unsigned char SetAt_140436690(void* arg2__p, volatile long** entryRef /* src: GUESS (low) */); // sub_140436690
+    __declspec(noinline) unsigned char SetAt_140436690(void* arg2__p, volatile long** entryRef /* src: GUESS (low) */); // sub_140436690
 };
 
 static_assert(sizeof(BSFaceGenModelMap) == 0x40, "BSFaceGenModelMap layout");

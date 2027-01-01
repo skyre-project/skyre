@@ -5,7 +5,7 @@
 #include "types/NiRefObject.h"
 #include "types/Actor.h"
 #include "types/CombatController.h"
-#include "types/Struct_140563540.h"
+#include "types/CombatBlackboard.h"
 #include "types/Struct_140824a00.h"
 #include "types/MagicItem.h"
 #include "types/CombatInventoryItemMagicT.h"
@@ -13,6 +13,7 @@
 #include <intrin.h>
 #include "skd_ints.h"
 #include "global_names.h"  // global names
+#include "creator_managers.h"
 struct Actor;
 struct CombatInventoryItemMagicT;
 struct MagicItem;
@@ -51,18 +52,6 @@ struct RefHold {
 // sub_14084b6c0: CombatMagicCasterParalyze autoregister ctor; registers 6 combat-item factories and sets 6 vtable slots.
 // Opaque_14084b6c0_scratch: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14084b6c0_scratch;
-namespace {
-// Struct_14084b6c0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14084b6c0_self {
-    void* registrationCaster;                        // 00  src: GUESS (medium) (holds the method table that registers this class)
-    void* registrationMagicItem;                        // 08  src: GUESS (medium) (holds the method table that registers this class)
-    void* registrationShoutItem;                        // 10  src: GUESS (medium) (holds the method table that registers this class)
-    void* registrationStaffItem;                        // 18  src: GUESS (medium) (holds the method table that registers this class)
-    void* registrationPotionItem;                        // 20  src: GUESS (medium) (holds the method table that registers this class)
-    void* registrationScrollItem;                        // 28  src: GUESS (medium) (holds the method table that registers this class)
-};
-static_assert(sizeof(Struct_14084b6c0_self) == 0x30, "Struct_14084b6c0_self layout");
-}
 typedef unsigned long long u64;
 struct Map;
 extern "C" char DAT_141948900[];
@@ -88,17 +77,6 @@ extern "C" unsigned CombatInventoryItemMagicT_GetObjectType_4f880(void);  // 140
 extern "C" unsigned CombatInventoryItemMagicT_GetObjectType_500f0();  // 1408500f0
 extern "C" unsigned CombatInventoryItemMagicT_GetObjectType_4e7a0(void);  // 14084e7a0
 extern "C" unsigned CombatInventoryItemMagicT_GetObjectType_4f010(void);  // 14084f010
-extern "C" void* BSTSingletonImplicit_QInstance_0dc90(void);  // 14080dc90
-extern "C" bool BSScatterTable_Insert_0d6f0(void*, void*, void*, void*);  // 14080d6f0
-// 14080d6f0
-namespace {
-typedef bool (*RegFn4)(Map*, int*, u64*, void*);
-__forceinline void reg_factory(unsigned* key /* src: GUESS (medium) */,
-                               void** val /* src: GUESS (medium) */,
-                               void* scratch /* src: GUESS (low) */) {
-    BSScatterTable_Insert_0d6f0((char*)BSTSingletonImplicit_QInstance_0dc90() + 8, key, val, scratch);
-}
-}
 
 // sub_140837fd0  name: CombatMagicCasterParalyze::CheckShouldEquip  // src: LE_MAP (?CheckShouldEquip@CombatMagicCasterParalyze@@SA_NPBVCombatController@@PBVCombatInventoryItemMagic@@@Z, matched by call graph: the one unmatched callee of a matched caller)
 // sub_140837fd0: table-lookup threshold check with refcounted helper objects; returns bool result.
@@ -109,24 +87,24 @@ bool CombatMagicCasterParalyze::CheckShouldEquip(CombatController* apCombatContr
     if (CombatController_IsFleeing(apCombatController))
         return result;
 
-    Struct_140563540* lookupTable = apCombatController->blackboard;  // src: GUESS (medium)
+    CombatBlackboard* lookupTable = apCombatController->blackboard;  // src: GUESS (medium)
     u64 zeroDefault = 0;  // src: GUESS (medium)
     unsigned hashKey;  // src: GUESS (medium)
     BSCRC32_CRC_8Bytes(&hashKey, (unsigned long long)MagicParalyzeRestrictionTimerKey);
 
     // Hash-bucket lookup; falls back to a zeroed default when the key is absent.
     float* thresholds = 0;  // src: GUESS (medium)
-    char* buckets = (char*)lookupTable->buckets;  // src: GUESS (medium)
+    char* buckets = (char*)lookupTable->mapEntries;  // src: GUESS (medium)
     if (buckets) {
-        Struct_140837fd0_node* node = (Struct_140837fd0_node*)(buckets + 0x18ull * (hashKey & (lookupTable->capacity - 1)));  // src: GUESS (medium)
+        Struct_140837fd0_node* node = (Struct_140837fd0_node*)(buckets + 0x18ull * (hashKey & (lookupTable->mapCapacity - 1)));  // src: GUESS (medium)
         if (node->next != nullptr) {
             for (;;) {
                 if (node->key == (void*)MagicParalyzeRestrictionTimerKey) {
-                    thresholds = (float*)((char*)lookupTable->valueStorage + node->valueOffset);
+                    thresholds = (float*)((char*)lookupTable->stackBuffer + node->valueOffset);
                     break;
                 }
                 node = (Struct_140837fd0_node*)node->next;
-                if ((char*)node == (char*)lookupTable->sentinel)
+                if ((char*)node == (char*)lookupTable->mapSentinel)
                     break;
             }
         }
@@ -204,48 +182,23 @@ bool CombatMagicCasterParalyze::CheckShouldEquip(CombatController* apCombatContr
 // sub_14084b6c0: CombatMagicCasterParalyze autoregister ctor; registers 6 combat-item factories and sets 6 vtable slots.
 void** CombatMagicCasterParalyze::Construct_14084b6c0() {
     SKD_FN(14084b6c0);
-    Struct_14084b6c0_self* self /* src: GUESS (medium) */ = (Struct_14084b6c0_self*)this;
-    unsigned factoryId;  // src: GUESS (medium)
-    void* slotAddr;  // src: GUESS (medium)
-    Opaque_14084b6c0_scratch* scratch;  // src: GUESS (low)
-    try {
-        factoryId = CombatMagicCasterParalyze_GetObjectType_50b70(self);
-        self->registrationCaster = AutoRegisterFactory_int_CombatObject_256_vftable_10;
-        slotAddr = self;
-        reg_factory(&factoryId, &slotAddr, &scratch);
-        self->registrationCaster = AutoRegisterCombatObject_CombatMagicCasterParalyze_vftable;
-        factoryId = CombatInventoryItemMagicT_GetObjectType_4df30();
-        self->registrationMagicItem = AutoRegisterFactory_int_CombatObject_256_vftable_11;
-        slotAddr = &self->registrationMagicItem;
-        reg_factory(&factoryId, &slotAddr, &scratch);
-        self->registrationMagicItem = AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemMagic_CombatMagicCast_vftable_2;
-        factoryId = CombatInventoryItemMagicT_GetObjectType_4f880();
-        self->registrationShoutItem = AutoRegisterFactory_int_CombatObject_256_vftable_12;
-        slotAddr = &self->registrationShoutItem;
-        reg_factory(&factoryId, &slotAddr, &scratch);
-        self->registrationShoutItem = AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemShout_CombatMagicCast_vftable_3;
-        factoryId = CombatInventoryItemMagicT_GetObjectType_500f0();
-        self->registrationStaffItem = AutoRegisterFactory_int_CombatObject_256_vftable_13;
-        slotAddr = &self->registrationStaffItem;
-        reg_factory(&factoryId, &slotAddr, &scratch);
-        self->registrationStaffItem = AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemStaff_CombatMagicCast_vftable_3;
-        factoryId = CombatInventoryItemMagicT_GetObjectType_4e7a0();
-        self->registrationPotionItem = AutoRegisterFactory_int_CombatObject_256_vftable_14;
-        slotAddr = &self->registrationPotionItem;
-        reg_factory(&factoryId, &slotAddr, &scratch);
-        self->registrationPotionItem = AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemPotion_CombatMagicCas_vftable_3;
-        factoryId = CombatInventoryItemMagicT_GetObjectType_4f010();
-        self->registrationScrollItem = AutoRegisterFactory_int_CombatObject_256_vftable_15;
-        slotAddr = &self->registrationScrollItem;
-        reg_factory(&factoryId, &slotAddr, &scratch);
-        self->registrationCaster = AutoRegisterCombatMagicCaster_CombatMagicCasterParalyze_vftable;
-        self->registrationMagicItem = AutoRegisterCombatMagicCaster_CombatMagicCasterParalyze_vftable_AutoRegisterCombatObject;
-        self->registrationShoutItem = AutoRegisterCombatMagicCaster_CombatMagicCasterParalyze_vftable_AutoRegisterCombatObject_2;
-        self->registrationStaffItem = AutoRegisterCombatMagicCaster_CombatMagicCasterParalyze_vftable_AutoRegisterCombatObject_3;
-        self->registrationPotionItem = AutoRegisterCombatMagicCaster_CombatMagicCasterParalyze_vftable_AutoRegisterCombatObject_4;
-        self->registrationScrollItem = AutoRegisterCombatMagicCaster_CombatMagicCasterParalyze_vftable_AutoRegisterCombatObject_5;
-    } catch (...) {
-        throw;
-    }
-    return (void**)self;
+    auto_register::Creator* creators = (auto_register::Creator*)this;
+    creator_managers::RegisterCombatObject(creators[0], CombatMagicCasterParalyze_GetObjectType_50b70(this), AutoRegisterFactory_int_CombatObject_256_vftable_10,
+                                           AutoRegisterCombatObject_CombatMagicCasterParalyze_vftable);
+    creator_managers::RegisterCombatObject(creators[1], CombatInventoryItemMagicT_GetObjectType_4df30(), AutoRegisterFactory_int_CombatObject_256_vftable_11,
+                                           AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemMagic_CombatMagicCast_vftable_2);
+    creator_managers::RegisterCombatObject(creators[2], CombatInventoryItemMagicT_GetObjectType_4f880(), AutoRegisterFactory_int_CombatObject_256_vftable_12,
+                                           AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemShout_CombatMagicCast_vftable_3);
+    creator_managers::RegisterCombatObject(creators[3], CombatInventoryItemMagicT_GetObjectType_500f0(), AutoRegisterFactory_int_CombatObject_256_vftable_13,
+                                           AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemStaff_CombatMagicCast_vftable_3);
+    creator_managers::RegisterCombatObject(creators[4], CombatInventoryItemMagicT_GetObjectType_4e7a0(), AutoRegisterFactory_int_CombatObject_256_vftable_14,
+                                           AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemPotion_CombatMagicCas_vftable_3);
+    creator_managers::RegisterCombatObject(creators[5], CombatInventoryItemMagicT_GetObjectType_4f010(), AutoRegisterFactory_int_CombatObject_256_vftable_15);
+    creators[0].vftable = AutoRegisterCombatMagicCaster_CombatMagicCasterParalyze_vftable;
+    creators[1].vftable = AutoRegisterCombatMagicCaster_CombatMagicCasterParalyze_vftable_AutoRegisterCombatObject;
+    creators[2].vftable = AutoRegisterCombatMagicCaster_CombatMagicCasterParalyze_vftable_AutoRegisterCombatObject_2;
+    creators[3].vftable = AutoRegisterCombatMagicCaster_CombatMagicCasterParalyze_vftable_AutoRegisterCombatObject_3;
+    creators[4].vftable = AutoRegisterCombatMagicCaster_CombatMagicCasterParalyze_vftable_AutoRegisterCombatObject_4;
+    creators[5].vftable = AutoRegisterCombatMagicCaster_CombatMagicCasterParalyze_vftable_AutoRegisterCombatObject_5;
+    return (void**)this;
 }

@@ -47,7 +47,7 @@ struct MagicCaster__PostCreationCallback : public MagicTarget__IPostCreationModi
     unsigned char _pad_43[0x5];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD MagicCaster* Construct(void* owner /* src: GUESS (low) */, char flags40 /* src: GUESS (low) */, void* secondary /* src: GUESS (low) */, void* tertiary /* src: GUESS (low) */, float power /* src: GUESS (low) */, char flags41 /* src: GUESS (low) */, char flags42 /* src: GUESS (low) */, void* ref38 /* src: GUESS (low) */, MagicItem* spell /* src: GUESS (medium) */); // sub_1405cfc30
+    __declspec(noinline) MagicCaster* Construct(void* owner /* src: GUESS (low) */, char flags40 /* src: GUESS (low) */, void* secondary /* src: GUESS (low) */, void* tertiary /* src: GUESS (low) */, float power /* src: GUESS (low) */, char flags41 /* src: GUESS (low) */, char flags42 /* src: GUESS (low) */, void* ref38 /* src: GUESS (low) */, MagicItem* spell /* src: GUESS (medium) */); // sub_1405cfc30
     SKD_METHOD void Invoke(ActiveEffect* activeEffect /* src: GUESS (medium) */, char* node /* src: GUESS (medium) */); // sub_1405cfcc0
     SKD_METHOD MagicCaster__PostCreationCallback* Destruct_1405d0320(int flags /* src: GUESS (medium) */); // sub_1405d0320
 };

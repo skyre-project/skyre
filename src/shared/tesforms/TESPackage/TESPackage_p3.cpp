@@ -7,7 +7,7 @@
 #include "types/PackageLocation.h"
 #include "mem_tag_scope_field64.h"
 #include "types/TESPackage.h"
-#include "types/Struct_1404a5840.h"
+#include "types/PackageTarget.h"
 #include "types/BaseFormComponent.h"
 #include "types/MemoryManager.h"
 #include "types/BGSIdleCollection.h"
@@ -188,7 +188,7 @@ static_assert(sizeof(Struct_14049a190_local_res10) == 0x60, "Struct_14049a190_lo
 }
 extern "C" void* PackageLocation_ctor_a3370(void*);  // 1404a3370
 extern "C" void* PackageTarget_ctor(void*);  // 1404a5820
-extern "C" void PackageTarget_Copy(void*, Struct_1404a5840*);  // 1404a5d10
+extern "C" void PackageTarget_Copy(void*, PackageTarget*);  // 1404a5d10
 extern "C" void PackageTarget_dtor(void*);  // 1404a5a20
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 struct Node;
@@ -447,7 +447,7 @@ void TESPackage::SetPackageLocation(PackageLocation* p /* src: GUESS (medium) */
 // sub_1404982d0  name: TESPackage::SetPackageTarget  // src: FO4_PDB (order: between 140497e90 and 140498390; position, no other candidate close, 2 direct neighbours paired; FO4 size 197, here 181)
 // sub_1404982d0 -- lazily-created helper object at +0x40: p!=0 -> create (0x18 bytes) if absent and
 // forward p to it (tail call); p==0 -> destroy the helper (dtor + sized free) and clear the slot.
-void TESPackage::SetPackageTarget(Struct_1404a5840* target /* src: GUESS (low) */) {
+void TESPackage::SetPackageTarget(PackageTarget* target /* src: GUESS (low) */) {
     SKD_FN(1404982d0);
     if (target) {
         PackageTarget* helper = this->packTarg;  // src: GUESS (medium)

@@ -1,5 +1,10 @@
 // name: RegisterStaticPair  // src: GUESS (confidence: low) (only a M1C_PAIR macro wrapper pairing one global with one init function; no body to read)
-// 0x140007b00: pair-of-globals static-init thunk (see static_init_pair.h)
-#include "static_init_pair.h"
+#include "static_object.h"
 #include "global_names.h"  // global names
-M1C_PAIR(sub_140007b00, g_MarketplaceEventHandler_RegisterHandlers_BSTArrayHeapAllocator, sub_14173bf80)
+
+extern "C" char DAT_14369ae50[];
+extern "C" void sub_14173bf80();
+
+extern "C" void sub_140007b00() {
+    static_object::Array(g_MarketplaceEventHandler_RegisterHandlers_BSTArrayHeapAllocator, sub_14173bf80);
+}

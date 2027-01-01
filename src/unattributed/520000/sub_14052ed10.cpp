@@ -11,17 +11,13 @@ struct Struct_14052ed10_self {
 };
 static_assert(sizeof(Struct_14052ed10_self) == 0x18, "Struct_14052ed10_self layout");
 }
-extern "C" long long NiTPointerMap_RemoveAll_2f8d0(void* self /* src: GUESS (high) */);  // 14052f8d0
-extern "C" void crt_NiFree(const char* mem /* src: GUESS (low) */);  // 140eaca30
+extern "C" long long NiTPointerMap_RemoveAll_2f8d0(void* self /* src: GUESS (high) */) throw(...);  // 14052f8d0
+extern "C" void crt_NiFree(const char* mem /* src: GUESS (low) */) throw(...);  // 140eaca30
 extern "C" char DAT_1418e5ea0[];
 
 extern "C" void sub_14052ed10(Struct_14052ed10_self* self /* src: GUESS (high) */) noexcept {
-    try {
-        // Set the vftable first so the base dtor dispatches correctly.
-        self->vtbl = NiTMapBase_6_WadingWaterData_Ptr_vftable;
-        NiTPointerMap_RemoveAll_2f8d0(self);
-        crt_NiFree(self->hashTable);
-    } catch (...) {
-        throw;
-    }
+    // Set the vftable first so the base dtor dispatches correctly.
+    self->vtbl = NiTMapBase_6_WadingWaterData_Ptr_vftable;
+    NiTPointerMap_RemoveAll_2f8d0(self);
+    crt_NiFree(self->hashTable);
 }

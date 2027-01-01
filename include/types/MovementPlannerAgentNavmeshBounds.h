@@ -97,7 +97,7 @@ struct MovementPlannerAgentNavmeshBounds : public MovementAgent {
     SKD_METHOD int TestSegmentAgainstBoundsEdges(float* inA /* src: GUESS (low) */, float* inB /* src: GUESS (low) */); // sub_14122eb80
     SKD_METHOD void RegisterWithController_14122d600(unsigned long long b); // sub_14122d600
     SKD_METHOD bool CheckPathAgainstPolygon(float* pos /* src: GUESS (medium) */, float radius /* src: GUESS (low) */, void* out__p); // sub_14122e3c0
-    static SKD_METHOD void* GetName();                  // sub_14122d670
+    static __declspec(noinline) void* GetName();                  // sub_14122d670
 };
 
 static_assert(sizeof(MovementPlannerAgentNavmeshBounds) == 0x318, "MovementPlannerAgentNavmeshBounds layout");

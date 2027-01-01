@@ -12,5 +12,5 @@ struct CombatPathT;  // classhdr: method type
 struct CombatPathDestinationLocation {
     SKD_METHOD void* SaveGame(BGSSaveGameBuffer* buffer /* src: GUESS (medium) */); // sub_1408db8f0
     SKD_METHOD void LoadGame(BGSLoadGameBuffer* loadBuffer /* src: GUESS (medium) */); // sub_1408db940
-    SKD_METHOD long long SetupRequest(CombatPathT* owner /* src: GUESS (medium) */); // sub_1408db850
+    __declspec(noinline) long long SetupRequest(CombatPathT* owner /* src: GUESS (medium) */); // sub_1408db850
 };

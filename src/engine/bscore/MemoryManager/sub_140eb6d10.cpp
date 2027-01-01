@@ -1,7 +1,6 @@
 // name: ArchiveManager::LoadInvalidationFile  // src: LE_MAP (?LoadInvalidationFile@ArchiveManager@@SAXPBD@Z, Diaphora SE-LE pick (sharded run), its LE name = the FO4 name (exact key); FO4 side agrees: Diaphora SE-FO4 run 2, Diaphora SE-FO4 run 1)
 // sub_140eb6d10 - read an archive's name table into the global directory / file lists.
 #include "types/MemoryManager.h"
-#include "types/Struct_14060a920.h"
 #include "fixed_string_form_externs.h"
 
 namespace {
@@ -70,7 +69,7 @@ struct NameEntry : MMAlloc {
 }
 
 // name: sub_140eb6d10  // src: GUESS (confidence: medium) (reads archive name table into dir/file lists)
-extern "C" void sub_140eb6d10(const Struct_14060a920* archiveName /* src: GUESS (medium) */) {
+extern "C" void sub_140eb6d10(const char* archiveName /* src: GUESS (medium) */) {
     if (!archiveName) return;
     Struct_140eb6d10_archive* archive = (Struct_140eb6d10_archive*)BSResource_OpenStream(archiveName, 0, 0x2800u);  // src: GUESS (medium)
     if (!archive) return;

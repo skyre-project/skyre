@@ -24,21 +24,17 @@ extern "C" void RefCountImpl_Release(void* p);  // 140cf3250
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" void sub_14117b3e0(Struct_14117b3e0_self* obj /* src: GUESS (high) */) noexcept {
-    try {
-        Struct_14117b3e0_self* self = obj;
-        Opaque_14117b3e0_child* child = (Opaque_14117b3e0_child*)self->refObject;  // src: GUESS (medium) (field at +0x18 passed to release helper)
-        if (child)
-            RefCountImpl_Release(child);
-        uintptr_t tagged = self->tagged;  // src: GUESS (low) (low 2 bits masked off, so tagged)
-        volatile long* rc = (volatile long*)((tagged & ~(uintptr_t)3) + 8);  // src: GUESS (medium) (refcount field 8 bytes into the pointee)
-        long old = _InterlockedExchangeAdd(rc, -1);  // src: GUESS (high) (previous refcount value)
-        if (old == 1) {
-            // Last reference dropped: hand the object base to the global's free-style virtual slot.
-            GMemoryHeap* allocator = GMemory_pGlobalHeap;  // src: GUESS (low) (global dispatched through vtable slot 0x60)
-            allocator->vtbl->Free(allocator, (char*)rc - 8);
-        }
-        self->identifier = -2;
-    } catch (...) {
-        throw;
+    Struct_14117b3e0_self* self = obj;
+    Opaque_14117b3e0_child* child = (Opaque_14117b3e0_child*)self->refObject;  // src: GUESS (medium) (field at +0x18 passed to release helper)
+    if (child)
+        RefCountImpl_Release(child);
+    uintptr_t tagged = self->tagged;  // src: GUESS (low) (low 2 bits masked off, so tagged)
+    volatile long* rc = (volatile long*)((tagged & ~(uintptr_t)3) + 8);  // src: GUESS (medium) (refcount field 8 bytes into the pointee)
+    long old = _InterlockedExchangeAdd(rc, -1);  // src: GUESS (high) (previous refcount value)
+    if (old == 1) {
+        // Last reference dropped: hand the object base to the global's free-style virtual slot.
+        GMemoryHeap* allocator = GMemory_pGlobalHeap;  // src: GUESS (low) (global dispatched through vtable slot 0x60)
+        allocator->vtbl->Free(allocator, (char*)rc - 8);
     }
+    self->identifier = -2;
 }

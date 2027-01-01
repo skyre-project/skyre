@@ -3,7 +3,6 @@
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with CombatThreat.cpp.
 #include "types/CombatThreat.h"
 #include "types/NiRefObject.h"
-#include "types/Struct_140863730.h"
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
@@ -41,23 +40,23 @@ struct RefGuard {
 // sub_140863730: threshold check on a1+0x40; looks up a record via sub_14017ebe0, copies fields into a1, and releases the record's refcount.
 char CombatThreat::Update() {
     SKD_FN(140863730);
-    Struct_140863730* self /* src: GUESS (medium) */ = (Struct_140863730*)this;
+    CombatThreat* self /* src: GUESS (medium) */ = (CombatThreat*)this;
     char result = 0;  // src: GUESS (medium) return flag, 1 = early out or lookup failed
     float threshold = *(float*)AITimer_fTimer;  // src: GUESS (medium) global limit compared against self+0x40
-    if (threshold > self->unk40)
+    if (threshold > (*(float*)&self->endTimeStamp))
         return 1;
     Struct_140863730_recordOut* recordOut = 0;  // src: GUESS (medium) out-param of sub_14017ebe0
-    BSPointerHandleManagerInterface_GetSmartPointer(&self->unk14[0], &recordOut);
+    BSPointerHandleManagerInterface_GetSmartPointer(&self->threatRefHandle, &recordOut);
     Struct_140863730_recordOut* record = recordOut;  // src: GUESS (medium) looked-up record, refcounted
     RefGuard recordGuard;  // src: GUESS (medium) releases record refcount on scope exit
     recordGuard.p = (char*)record;
     if (record) {
-        self->unk18 = record->locationX;
-        self->unk1C = record->locationY;
-        self->unk20 = record->locationZ;
-        self->unk24 = record->angleX;
-        self->unk28 = record->angleY;
-        self->unk2C = record->angleZ;
+        (*(uint32_t*)&self->threatLocation.x) = record->locationX;
+        (*(uint32_t*)&self->threatLocation.y) = record->locationY;
+        (*(uint32_t*)&self->threatLocation.z) = record->locationZ;
+        (*(uint32_t*)&self->threatAngle.x) = record->angleX;
+        (*(uint32_t*)&self->threatAngle.y) = record->angleY;
+        (*(uint32_t*)&self->threatAngle.z) = record->angleZ;
         CombatThreat_UpdateThreatDirection((CombatThreat*)self, record);
     } else {
         result = 1;

@@ -39,26 +39,22 @@ long long ExtraEnableStateChildren::DeletingDtor(unsigned int flags /* src: GUES
 // Destructor for ExtraDroppedItemList: drains the node list, then resets to BSExtraData vtable.
 void** ExtraEnableStateChildren::Destruct() {
     SKD_FN(140182a30);
-    try {
-        *(void**)this = ExtraEnableStateChildren_vftable_2;
-        Struct_140182a30_node* node = (Struct_140182a30_node*)this->children.next;  // src: GUESS (medium) list head
-        while (node) {
-            char** nextField = (char**)&node->next;  // src: GUESS (medium) pointer to node->next
-            node = node->next;
-            // Unlink the node from the list before freeing it.
-            *nextField = 0;
-            ExtraRoomRefDataBlock* head = (ExtraRoomRefDataBlock*)this->children.next;  // src: GUESS (medium) node being freed
-            if (head) {
-                head->BSSimpleList_ClearNodes();
-                operator_delete_sized(head, 0x10);
-            }
-            *(char**)&this->children.next = (char*)node;
+    *(void**)this = ExtraEnableStateChildren_vftable_2;
+    Struct_140182a30_node* node = (Struct_140182a30_node*)this->children.next;  // src: GUESS (medium) list head
+    while (node) {
+        char** nextField = (char**)&node->next;  // src: GUESS (medium) pointer to node->next
+        node = node->next;
+        // Unlink the node from the list before freeing it.
+        *nextField = 0;
+        ExtraRoomRefDataBlock* head = (ExtraRoomRefDataBlock*)this->children.next;  // src: GUESS (medium) node being freed
+        if (head) {
+            head->BSSimpleList_ClearNodes();
+            operator_delete_sized(head, 0x10);
         }
-        this->children.item = 0;
-        ExtraRoomRefDataBlock_BSSimpleList_ClearNodes((ExtraRoomRefDataBlock*)&this->children);
-        *(void**)this = BSExtraData_vftable;
-        return (void**)BSExtraData_vftable;
-    } catch (...) {
-        throw;
+        *(char**)&this->children.next = (char*)node;
     }
+    this->children.item = 0;
+    ExtraRoomRefDataBlock_BSSimpleList_ClearNodes((ExtraRoomRefDataBlock*)&this->children);
+    *(void**)this = BSExtraData_vftable;
+    return (void**)BSExtraData_vftable;
 }

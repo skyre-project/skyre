@@ -44,7 +44,7 @@ struct BSDistantTreeShader : public BSShader {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSDistantTreeShader* Construct();           // sub_141558ed0
-    SKD_METHOD long long Destruct();                    // sub_141558f30
+    __declspec(noinline) long long Destruct();                    // sub_141558f30
     SKD_METHOD unsigned int SetupTechnique(int techniqueID /* src: GUESS (medium) */);           // sub_141558fd0
     SKD_METHOD long long SetupGeometry(Struct_141559470* treeData /* src: GUESS (low) tree instance record passed by caller */);            // sub_141559470
     SKD_METHOD BSDistantTreeShader* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1415596b0

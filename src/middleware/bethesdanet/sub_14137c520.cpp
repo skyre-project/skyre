@@ -19,7 +19,7 @@ struct Struct_14137c520_a1 {
 static_assert(sizeof(Struct_14137c520_a1) == 0x28, "Struct_14137c520_a1 layout");
 }
 extern "C" void FixedString_Append_fb060(void*, void*, unsigned long long);  // 1412fb060
-extern "C" void* sub_14137c520(Struct_14137c520_a1* self, void* object /* src: GUESS (low) */) {
+extern "C" void* sub_14137c520(Struct_14137c520_a1* self, void* object /* src: GUESS (low) */) throw(...) {
     unsigned long long* p = (unsigned long long*)self;
     unsigned long long* q = (unsigned long long*)object;
     p[0] = 0;
@@ -29,11 +29,7 @@ extern "C" void* sub_14137c520(Struct_14137c520_a1* self, void* object /* src: G
     *(unsigned char*)&self->inlineBuffer = 0;
     p[1] = p[0];
     if (q[2] == q[0]) {
-        try {
-            FixedString_Append_fb060(self, ((Struct_14137c520_a2*)object)->inlineBuffer, q[3]);
-        } catch (...) {
-            throw;
-        }
+        FixedString_Append_fb060(self, ((Struct_14137c520_a2*)object)->inlineBuffer, q[3]);
     } else {
         if (self != object) {
             p[0] = q[0];

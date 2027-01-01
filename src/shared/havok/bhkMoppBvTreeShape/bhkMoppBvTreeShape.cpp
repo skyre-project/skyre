@@ -31,6 +31,7 @@
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/bhkShape.h"
 #include "global_names.h"  // global names
+#include "new_object.h"
 
 namespace {
 // Struct_1410b2d60_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -337,21 +338,6 @@ extern "C" char DAT_141865eb0[];
 struct MemoryManager;
 // 140cde250
 namespace {
-struct TagScope_1410b2780 {
-    int* slot;
-    int old;
-    __forceinline TagScope_1410b2780() {
-        char* tls = *(char**)((char*)__readgsqword(0x58) + (unsigned)(*(int*)&g_tls_index) * 8);
-        slot = (int*)(tls + 0x768);
-        old = *slot;
-        *slot = 0x39;
-    }
-    __forceinline ~TagScope_1410b2780() {
-        *slot = old;
-    }
-};
-}
-namespace {
 struct TagScope_1410b32d0 {
     unsigned* slot;  // src: GUESS (high)
     unsigned savedTag;  // src: GUESS (high)
@@ -425,14 +411,10 @@ void bhkMoppBvTreeShape::LoadWithEndianSwap(NiStream* ctx /* src: GUESS (low) */
 // bhkMoppBvTreeShape deleting-chain thunk: set vtable, base dtor, --counter, tail-call sub_14108a0a0.
 void* bhkMoppBvTreeShape::DeletingDtor_1410b29a0(long long flags /* src: GUESS (medium) */) {
     SKD_FN(1410b29a0);
-    try {
-        // Install bhkMoppBvTreeShape vtable before the base dtor runs.
-        *((void**)this) = bhkMoppBvTreeShape_vftable;
-        this->bhkSerializable::Kill();
-        --g_bhkMoppBvTreeShape_count;
-    } catch (...) {
-        throw;
-    }
+    // Install bhkMoppBvTreeShape vtable before the base dtor runs.
+    *((void**)this) = bhkMoppBvTreeShape_vftable;
+    this->bhkSerializable::Kill();
+    --g_bhkMoppBvTreeShape_count;
     // Tail call into the base dtor (bhkBvTreeShape::~bhkBvTreeShape); its return value is ours.
     return bhkBvTreeShape_dtor_8a0a0(this, flags);
 }
@@ -691,56 +673,48 @@ void bhkMoppBvTreeShape::Destruct_1402b4e20() {
     SKD_FN(1402b4e20);
     bhkMoppBvTreeShape* self /* src: GUESS (medium) */ = this;
     Struct_1402b4e20_obj_2* obj = (Struct_1402b4e20_obj_2*)self;  // src: GUESS (medium)
-    try {
-        // Per-thread slot used as a tag while the teardown runs.
-        ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[(unsigned)(*(int*)&g_tls_index)];  // src: GUESS (medium)
-        int* tag = (int*)&tls->memContext;  // src: GUESS (medium)
-        int saved = *tag;  // src: GUESS (medium)
-        *tag = 0x6c;
-        char** slot = (char**)&((Struct_1402b4e20_obj_3*)obj)->refSlots;  // src: GUESS (medium)
-        int remaining = 4;  // src: GUESS (high)
-        do {
-            Opaque_1402b4e20_ref* ref = (Opaque_1402b4e20_ref*)*slot;  // src: GUESS (medium)
-            if (ref) {
-                *slot = 0;
-                release_ref((char*)ref);
-            }
-            ++slot;
-        } while (--remaining);
-        char** ref49b0Slot = (char**)&obj->unk49B0;  // src: GUESS (medium)
-        Opaque_1402b4e20_ref49b0* ref49b0 = (Opaque_1402b4e20_ref49b0*)*ref49b0Slot;  // src: GUESS (medium)
-        if (ref49b0) {
-            *ref49b0Slot = 0;
-            release_ref((char*)ref49b0);
+    // Per-thread slot used as a tag while the teardown runs.
+    ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[(unsigned)(*(int*)&g_tls_index)];  // src: GUESS (medium)
+    int* tag = (int*)&tls->memContext;  // src: GUESS (medium)
+    int saved = *tag;  // src: GUESS (medium)
+    *tag = 0x6c;
+    char** slot = (char**)&((Struct_1402b4e20_obj_3*)obj)->refSlots;  // src: GUESS (medium)
+    int remaining = 4;  // src: GUESS (high)
+    do {
+        Opaque_1402b4e20_ref* ref = (Opaque_1402b4e20_ref*)*slot;  // src: GUESS (medium)
+        if (ref) {
+            *slot = 0;
+            release_ref((char*)ref);
         }
-        *tag = 0x39;
-        hkReferencedObject_RemoveReference((RefObj*)((Struct_1402b4e20_obj_3*)obj)->moppCode);
-        *tag = saved;
-        Opaque_1402b4e20_ref49b0Again* ref49b0Again = (Opaque_1402b4e20_ref49b0Again*)obj->unk49B0;  // src: GUESS (medium)
-        if (ref49b0Again)
-            release_ref((char*)ref49b0Again);
-        hkpMoppCode_dtor_b6050(((Struct_1402b4e20_obj_3*)obj)->moppCode);
-        Opaque_1402b4e20_ref4880* ref4880 = (Opaque_1402b4e20_ref4880*)obj->unk4880;  // src: GUESS (medium)
-        if (ref4880)
-            release_ref((char*)ref4880);
-        // Tears down the 4-element array of 8-byte slots.
-        CRT_EHVectorDestructorIterator(&((Struct_1402b4e20_obj_3*)obj)->refSlots, 8, 4, (void (*)(void*))NiPointerRelease_b5fc0);
-    } catch (...) {
-        throw;
+        ++slot;
+    } while (--remaining);
+    char** ref49b0Slot = (char**)&obj->unk49B0;  // src: GUESS (medium)
+    Opaque_1402b4e20_ref49b0* ref49b0 = (Opaque_1402b4e20_ref49b0*)*ref49b0Slot;  // src: GUESS (medium)
+    if (ref49b0) {
+        *ref49b0Slot = 0;
+        release_ref((char*)ref49b0);
     }
+    *tag = 0x39;
+    hkReferencedObject_RemoveReference((RefObj*)((Struct_1402b4e20_obj_3*)obj)->moppCode);
+    *tag = saved;
+    Opaque_1402b4e20_ref49b0Again* ref49b0Again = (Opaque_1402b4e20_ref49b0Again*)obj->unk49B0;  // src: GUESS (medium)
+    if (ref49b0Again)
+        release_ref((char*)ref49b0Again);
+    hkpMoppCode_dtor_b6050(((Struct_1402b4e20_obj_3*)obj)->moppCode);
+    Opaque_1402b4e20_ref4880* ref4880 = (Opaque_1402b4e20_ref4880*)obj->unk4880;  // src: GUESS (medium)
+    if (ref4880)
+        release_ref((char*)ref4880);
+    // Tears down the 4-element array of 8-byte slots.
+    CRT_EHVectorDestructorIterator(&((Struct_1402b4e20_obj_3*)obj)->refSlots, 8, 4, (void (*)(void*))NiPointerRelease_b5fc0);
 }
 
-// sub_1410b2780  name: bhkMoppBvTreeShape::Create  // src: GUESS (confidence: medium) (allocates 0x28 bytes, runs bhkRefObject ctor, sets bhkMoppBvTreeShape vtables, returns obj or null)
-// sub_1410b2780: scoped TLS tag 0x39 around allocate+construct of bhkMoppBvTreeShape (returns obj or null)
-// static
-bhkMoppBvTreeShape* bhkMoppBvTreeShape::Create() {
-    SKD_FN(1410b2780);
-    TagScope_1410b2780 tag;
-    // raw allocation of 0x28 bytes from the memory manager, before construction
-    bhkRefObject* rawMem = (bhkRefObject*)MemoryManager::Instance().Allocate(0x28ull, 0u, false);  // src: GUESS (medium)
-    bhkMoppBvTreeShape* obj = (bhkMoppBvTreeShape*)rawMem;  // src: GUESS (medium)
-    if (rawMem) {
-        rawMem->Construct();
+MADE_BY(bhkRefObject, 0x28, 141082510);
+namespace made {
+namespace {
+struct bhkMoppBvTreeShape : bhkRefObject {
+    __forceinline bhkMoppBvTreeShape() {
+        bhkRefObject* rawMem = (bhkRefObject*)this;
+        ::bhkMoppBvTreeShape* obj = (::bhkMoppBvTreeShape*)rawMem;
         obj->serializable = nullptr;
         (*(void**)obj) = bhkShape_vftable;
         obj->materialID = 0;
@@ -749,10 +723,18 @@ bhkMoppBvTreeShape* bhkMoppBvTreeShape::Create() {
         ++bhkBvTreeShape_iCount;
         (*(void**)obj) = bhkMoppBvTreeShape_vftable;
         ++g_bhkMoppBvTreeShape_count;
-    } else {
-        obj = nullptr;
     }
-    return obj;  // src: GUESS (low)
+};
+}
+}  // namespace made
+
+// sub_1410b2780  name: bhkMoppBvTreeShape::Create  // src: GUESS (confidence: medium) (allocates 0x28 bytes, runs bhkRefObject ctor, sets bhkMoppBvTreeShape vtables, returns obj or null)
+// sub_1410b2780: scoped TLS tag 0x39 around allocate+construct of bhkMoppBvTreeShape (returns obj or null)
+// static
+bhkMoppBvTreeShape* bhkMoppBvTreeShape::Create() {
+    SKD_FN(1410b2780);
+    AutoMemContext context(MC_HAVOK_MOPP);
+    return (bhkMoppBvTreeShape*)new made::bhkMoppBvTreeShape;
 }
 
 namespace {

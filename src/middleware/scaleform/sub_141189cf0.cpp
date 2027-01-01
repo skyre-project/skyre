@@ -1,7 +1,7 @@
 // name: GRendererD3D1xImpl::DrawBitmaps  // src: SCALEFORM_SDK (slot 38 of the vtable 141ab7768, where the header GRenderer.h has GRenderer::DrawBitmaps)
 // sub_141189cf0: expands 36-byte quad descriptors into 6-vertex triangles in a dynamic vertex buffer and issues D3D11 draw calls.
-#include "types/GVClass_141ab7618.h"
-#include "types/GVClass_141ab7768.h"
+#include "types/GTextureD3D1x.h"
+#include "types/GRendererD3D1xImpl.h"
 #include <stdint.h>
 
 namespace {
@@ -14,13 +14,13 @@ struct Struct_141189cf0_v6 {
 static_assert(sizeof(Struct_141189cf0_v6) == 0x88, "Struct_141189cf0_v6 layout");
 }
 
-extern "C" void GRendererD3D1xImpl_ApplyBlendMode(GVClass_141ab7768* self, unsigned int blendMode, bool sourceAlpha);  // 1411882a0
+extern "C" void GRendererD3D1xImpl_ApplyBlendMode(GRendererD3D1xImpl* self, unsigned int blendMode, bool sourceAlpha);  // 1411882a0
 extern "C" long long GRendererD3D1xImpl_ApplyMatrix(char* renderState, const float* a2);  // 1411884f0
-extern "C" __int64 GRendererD3D1xImpl_ApplyPShaderCxform(GVClass_141ab7768* renderer, char* cxformValues);  // 1411887a0
+extern "C" __int64 GRendererD3D1xImpl_ApplyPShaderCxform(GRendererD3D1xImpl* renderer, char* cxformValues);  // 1411887a0
 extern "C" long long D3D1xRenderer_LockVertices(char* self, int count, int vertexSize);  // 14118d6b0
-extern "C" long long GRendererD3D1xImpl_SetPixelShader(GVClass_141ab7768* self, int idx);  // 14118ff70
-extern "C" long long sub_14118ffc0(GVClass_141ab7768* renderer);
-extern "C" void GRendererD3D1xImpl_SetVertexShader(GVClass_141ab7768* self, unsigned int index);  // 141190100
+extern "C" long long GRendererD3D1xImpl_SetPixelShader(GRendererD3D1xImpl* self, int idx);  // 14118ff70
+extern "C" long long sub_14118ffc0(GRendererD3D1xImpl* renderer);
+extern "C" void GRendererD3D1xImpl_SetVertexShader(GRendererD3D1xImpl* self, unsigned int index);  // 141190100
 extern "C" bool GTextureImplNode_CallRecreate_a4740(void* self);  // 1411a4740
 
 namespace {
@@ -46,7 +46,7 @@ struct VertexDst {
 }
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_141189cf0(GVClass_141ab7768* self /* src: GUESS (medium) */, const char* glyphText /* src: GUESS (medium) */, __int64 a3, int baseIndex /* src: GUESS (medium) */, int quadCount /* src: GUESS (medium) */, GVClass_141ab7618* texNode /* src: GUESS (medium) */, const float* transform /* src: GUESS (medium) */) {
+extern "C" void sub_141189cf0(GRendererD3D1xImpl* self /* src: GUESS (medium) */, const char* glyphText /* src: GUESS (medium) */, __int64 a3, int baseIndex /* src: GUESS (medium) */, int quadCount /* src: GUESS (medium) */, GTextureD3D1x* texNode /* src: GUESS (medium) */, const float* transform /* src: GUESS (medium) */) {
     (void)a3;
     __int64 baseIdx = baseIndex;
     __int64 count = quadCount;

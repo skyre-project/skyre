@@ -13,13 +13,9 @@ static_assert(sizeof(Struct_141374720_a1) == 0x21FC8, "Struct_141374720_a1 layou
 }
 extern "C" void bnet_HttpTransportBase_ctor_dbad0(void* self, int zero, long long, unsigned short port, void* path, bool isSecure);  // 1413dbad0
 extern "C" char DAT_141afaba8[];
-extern "C" void* sub_141374720(Struct_141374720_a1* self, long long host /* src: GUESS (medium) */, unsigned short port /* src: GUESS (low) */, void* path /* src: GUESS (medium) */, void* callback /* src: GUESS (medium) */, bool useTls /* src: GUESS (low) */) {
-    try {
-        bnet_HttpTransportBase_ctor_dbad0(self, 0, host, port, path, useTls);
-        self->unk00 = DAT_141afaba8;
-        (*(void (**)(void*, void*))(*(char**)callback + 0x18))(callback, &self->callback);
-        return self;
-    } catch (...) {
-        throw;
-    }
+extern "C" void* sub_141374720(Struct_141374720_a1* self, long long host /* src: GUESS (medium) */, unsigned short port /* src: GUESS (low) */, void* path /* src: GUESS (medium) */, void* callback /* src: GUESS (medium) */, bool useTls /* src: GUESS (low) */) throw(...) {
+    bnet_HttpTransportBase_ctor_dbad0(self, 0, host, port, path, useTls);
+    self->unk00 = DAT_141afaba8;
+    (*(void (**)(void*, void*))(*(char**)callback + 0x18))(callback, &self->callback);
+    return self;
 }

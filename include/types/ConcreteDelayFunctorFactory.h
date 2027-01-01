@@ -30,7 +30,7 @@ struct ConcreteDelayFunctorFactory {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD long long Create_AttachAshPileFunctor(long long* slot /* src: GUESS (medium) */); // sub_140a09090
-    SKD_METHOD ConcreteDelayFunctorFactory* DeletingDtor_AttachAshPileFunctor(unsigned int flags /* src: GUESS (low) */); // sub_140a09180
+    __declspec(noinline) ConcreteDelayFunctorFactory* DeletingDtor_AttachAshPileFunctor(unsigned int flags /* src: GUESS (low) */) noexcept; // sub_140a09180
     SKD_METHOD __int64 Create_ResurrectFunctor(__int64* slot /* src: GUESS (medium) (holder swapped with new functor) */); // sub_140a09260
     SKD_METHOD ConcreteDelayFunctorFactory* DeletingDtor_ResurrectFunctor(unsigned int flags /* src: GUESS (medium) */) noexcept; // sub_140a09340
     SKD_METHOD long long Create_MoveToPackLocFunctor(char** holder /* src: GUESS (medium) */); // sub_140a09420
@@ -43,8 +43,8 @@ struct ConcreteDelayFunctorFactory {
     ConcreteDelayFunctorFactory* DeletingDtor_CastFunctor(unsigned int flags /* src: GUESS (medium) */) noexcept; // sub_140a33780
     ConcreteDelayFunctorFactory* DeletingDtor_SendPlayerToJailFunctor(unsigned int flags /* src: GUESS (medium) */) noexcept; // sub_140a36030
     SKD_METHOD __int64 Create_AddItemFunctor(__int64* refSlot /* src: GUESS (medium) (holds refcounted pointer) */); // sub_140a4fa90
-    SKD_METHOD ConcreteDelayFunctorFactory* DeletingDtor_AddItemFunctor(unsigned int flags /* src: GUESS (medium) */); // sub_140a4fb80
-    SKD_METHOD ConcreteDelayFunctorFactory* DeletingDtor_RemoveItemFunctor(unsigned int flags /* src: GUESS (medium) */); // sub_140a4fd50
+    __declspec(noinline) ConcreteDelayFunctorFactory* DeletingDtor_AddItemFunctor(unsigned int flags /* src: GUESS (medium) */) noexcept; // sub_140a4fb80
+    __declspec(noinline) ConcreteDelayFunctorFactory* DeletingDtor_RemoveItemFunctor(unsigned int flags /* src: GUESS (medium) */) noexcept; // sub_140a4fd50
     SKD_METHOD void Create_MoveToFunctor(void** slot /* src: GUESS (medium) */); // sub_140a4fe30
     SKD_METHOD ConcreteDelayFunctorFactory* DeletingDtor_MoveToFunctor(unsigned int flags /* src: GUESS (medium) */) noexcept; // sub_140a4ff20
     SKD_METHOD __int64 Create_MoveToOwnEditorLocFunctor(char** slot /* src: GUESS (high) */); // sub_140a50000
@@ -78,8 +78,8 @@ struct ConcreteDelayFunctorFactory {
     SKD_METHOD long long Create_SetScaleFunctor(void** slot /* src: GUESS (medium) */); // sub_140a51c50
     SKD_METHOD ConcreteDelayFunctorFactory* DeletingDtor_SetScaleFunctor(unsigned int flags /* src: GUESS (medium) */) noexcept; // sub_140a51d40
     SKD_METHOD long long Create_SendPlayerToJailFunctor(char** slot /* src: GUESS (high) */); // sub_140a35f40
-    SKD_METHOD void Construct_140a54a00();              // sub_140a54a00
-    SKD_METHOD void Construct_140a54c40();              // sub_140a54c40
+    __declspec(noinline) void Construct_140a54a00() noexcept;              // sub_140a54a00
+    __declspec(noinline) void Construct_140a54c40() noexcept;              // sub_140a54c40
 };
 
 static_assert(sizeof(ConcreteDelayFunctorFactory) == 0x8, "ConcreteDelayFunctorFactory layout");

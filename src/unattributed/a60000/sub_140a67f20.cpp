@@ -36,18 +36,14 @@ extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
 extern "C" char* DAT_1421a36f8;
 
-extern "C" char* sub_140a67f20(Struct_140a67f20_self* self /* src: GUESS (high) */) {
-    try {
-        g_Main_Init_ptr = (char*)self;
-        self->unk08 = 0;
-        Struct_140a67f20_sub10* sub10 = (Struct_140a67f20_sub10*)((Struct_140a67f20_self_2*)self)->firstArray;  // src: GUESS (medium) first subobject at +0x10
-        BSTArrayHeapAllocator_ctor(sub10);
-        BSTArrayBase_ctor(&sub10->count);
-        BSTArrayHeapAllocator_ctor(((Struct_140a67f20_self_2*)self)->secondArray);  // src: GUESS (low)
-        BSTArrayBase_ctor(((Struct_140a67f20_self_2*)self)->secondCount);  // src: GUESS (low)
-        self->unk44 = 0;
-        return (char*)self;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+extern "C" char* sub_140a67f20(Struct_140a67f20_self* self /* src: GUESS (high) */) throw(...) {
+    g_Main_Init_ptr = (char*)self;
+    self->unk08 = 0;
+    Struct_140a67f20_sub10* sub10 = (Struct_140a67f20_sub10*)((Struct_140a67f20_self_2*)self)->firstArray;  // src: GUESS (medium) first subobject at +0x10
+    BSTArrayHeapAllocator_ctor(sub10);
+    BSTArrayBase_ctor(&sub10->count);
+    BSTArrayHeapAllocator_ctor(((Struct_140a67f20_self_2*)self)->secondArray);  // src: GUESS (low)
+    BSTArrayBase_ctor(((Struct_140a67f20_self_2*)self)->secondCount);  // src: GUESS (low)
+    self->unk44 = 0;
+    return (char*)self;  // src: GUESS (low)
 }

@@ -16,18 +16,14 @@ struct ClipArgFrame {
 // locals: src: GUESS (confidence: medium) (named from their use)
 #pragma pack(pop)
 
-extern "C" char sub_140bdfcb0(hkbCharacter* self_, float clipArgument /* src: GUESS (medium) */, void* clipArray /* src: GUESS (medium) */) {
-    try {
-        if (!self_->behaviorGraph)
-            return 0;
-        void* functor[4];
-        functor[0] = ClipAddingFunctor_vftable;
-        functor[1] = clipArray;
-        ClipArgFrame clipArgFrame;
-        clipArgFrame.f = clipArgument;
-        clipArgFrame.v = 1;
-        return BShkbUtils_GraphTraverser_Traverse((char*)&clipArgFrame, self_, functor);
-    } catch (...) {
-        throw;
-    }
+extern "C" char sub_140bdfcb0(hkbCharacter* self_, float clipArgument /* src: GUESS (medium) */, void* clipArray /* src: GUESS (medium) */) throw(...) {
+    if (!self_->behaviorGraph)
+        return 0;
+    void* functor[4];
+    functor[0] = ClipAddingFunctor_vftable;
+    functor[1] = clipArray;
+    ClipArgFrame clipArgFrame;
+    clipArgFrame.f = clipArgument;
+    clipArgFrame.v = 1;
+    return BShkbUtils_GraphTraverser_Traverse((char*)&clipArgFrame, self_, functor);
 }

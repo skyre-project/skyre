@@ -1,6 +1,7 @@
 // TeleportDoorSearch: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TeleportDoorSearch.h
 #include "scatter_table_erase.h"
+#include "types/BSTObjectArena.h"
 #include "types/TESWorldSpace.h"
 #include "polymorphic_object.h"
 #include "types/AStarSearch.h"
@@ -40,15 +41,6 @@ struct Struct_1404e4720_RawInit_q {
     long long unk28;  // +28
     int unk30;  // 30
 };
-}
-
-namespace {
-// Struct_1404e4cf0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1404e4cf0_this {
-    unsigned char _pad_0[0x48];
-    unsigned char nodeMap[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404e4cf0_this) == 0x50, "Struct_1404e4cf0_this layout");
 }
 
 namespace {
@@ -179,7 +171,6 @@ extern "C" char vtbl_1418ddd20[];
 extern "C" char DAT_1420b32bc[];
 #include "types/_nested.h"
 #include "global_names.h"  // global names
-struct Struct_14021fd70;
 namespace {
 struct RawInit {
     char b[0x130];
@@ -264,7 +255,7 @@ extern "C" void BSPathingLocation_assign(void*, void*);  // 1411b6ae0
 extern "C" unsigned long long PathingCell_GetWorldSpace(long long);  // 1404e0270
 extern "C" unsigned long long PathingCell_GetCell(long long);  // 1404e0340
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
-extern "C" long long sub_1404e69c0(Struct_14021fd70* self);
+extern "C" long long sub_1404e69c0(BSTObjectArena* self);
 extern "C" void BSTScatterTable_u64_u64_insert_or_assign_e5650(void*, void*, void*, void*);  // 1404e5650
 extern "C" void BucketQueue_Insert(void*, void*);  // 1404e5d80
 extern "C" long long* BSTaskletManager_QInstance(void);  // 140ec3870
@@ -492,7 +483,7 @@ __forceinline Node* AddStart(Search& search, unsigned long long id) {
         node->cost = 0.0f;
         return node;
     }
-    Node* node = (Node*)sub_1404e69c0((Struct_14021fd70*)((char*)&search + 8));
+    Node* node = (Node*)sub_1404e69c0((BSTObjectArena*)((char*)&search + 8));
     node->cost = 0.0f;
     node->heuristic = 0.0f;
     node->space = search.startSpace;
@@ -685,7 +676,7 @@ char TeleportDoorSearch::GetNodeConnections(Struct_1404e4cf0* ctx /* src: GUESS 
                         }
                     }
 
-                    node = (Struct_1404e4cf0_node*)sub_1404e69c0((Struct_14021fd70*)&this->nodeHeap);
+                    node = (Struct_1404e4cf0_node*)sub_1404e69c0((BSTObjectArena*)&this->nodeHeap);
                     node->unk04 = 0;
                     node->positionX = 0;
                     node->positionZ = 0;
@@ -696,7 +687,7 @@ char TeleportDoorSearch::GetNodeConnections(Struct_1404e4cf0* ctx /* src: GUESS 
                     node->spaceKey = key;
                     node->totalCost = totalCost;
                     char dummyOut;
-                    call_4e5650((char*)((Struct_1404e4cf0_this*)this)->nodeMap, &keyLocal, &nodeLocal, &dummyOut);
+                    call_4e5650((char*)this->nodeMap, &keyLocal, &nodeLocal, &dummyOut);
                     status = 0;
 
                 found_label:

@@ -73,24 +73,18 @@ NiFormArray* NiFormArray::DeletingDtor(unsigned int flags /* src: GUESS (medium)
 // sub-object at +0x20 (vtable NiTPrimitiveArray<BGSCameraPath*>, size 0, capacity/grow 0x10000).
 NiFormArray* NiFormArray::Construct() {
     SKD_FN(140317e60);
-    try {
-        *(long long*)&this->_capacity = 0;  // src: GUESS (confidence: medium) (read off the code: member NiFormArray)
-        this->_growthSize = 1;  // count word
-        this->_size = 0;
-        this->_data = nullptr;
-        *(void**)this = vtbl_14182ce30;
-        new ((char*)((Struct_140317e60_this*)this)->cameraPaths) PrimArr();
-    } catch (...) { throw; }
+    *(long long*)&this->_capacity = 0;  // src: GUESS (confidence: medium) (read off the code: member NiFormArray)
+    this->_growthSize = 1;  // count word
+    this->_size = 0;
+    this->_data = nullptr;
+    *(void**)this = vtbl_14182ce30;
+    new ((char*)((Struct_140317e60_this*)this)->cameraPaths) PrimArr();
     return this;
 }
 
 // sub_140318470  name: NiFormArray::InitDefaultSlots  // src: GUESS (confidence: low) (stores a global pointer into slot[0], passes slot[1] onward; called from NiFormArray constructor)
-void NiFormArray::InitDefaultSlots() {
+void NiFormArray::InitDefaultSlots() noexcept {
     SKD_FN(140318470);
-    try {
-        *(char**)this = NiTLargeArray_TESForm_Ptr_NiTMallocInterface_TESForm_Ptr_vftable;
-        crt_NiFree((char*)((void**)this)[1]);
-    } catch (...) {
-        throw;
-    }
+    *(char**)this = NiTLargeArray_TESForm_Ptr_NiTMallocInterface_TESForm_Ptr_vftable;
+    crt_NiFree((char*)((void**)this)[1]);
 }

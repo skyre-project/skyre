@@ -1,6 +1,6 @@
 // name: ProcessRequestThroughCallbackTable  // src: GUESS (confidence: low) (gates on a flag at singleton+0x11f, builds an 8-slot callback table, dispatches to a handler, return)
 // sub_1405f59a0: dispatch a request through the singleton's callback table; -1 on failure paths.
-#include "types/Struct_1405f3c30.h"
+#include "types/BNETRequester.h"
 #include "types/BSWin32SystemUtility.h"
 #include "skd_ints.h"
 #include "global_names.h"  // global names
@@ -24,7 +24,7 @@ extern "C" void BNETRequester_OnRequestDone_fa810(int requestKind, long long key
 extern "C" char DAT_1419000d8[];
 extern "C" void* DAT_1431e0138;
 
-extern "C" long long sub_1405f59a0(Struct_1405f3c30* owner /* src: GUESS (low) */, unsigned requestId /* src: GUESS (medium) */, long long requestData /* src: GUESS (medium) */) {
+extern "C" long long sub_1405f59a0(BNETRequester* owner /* src: GUESS (low) */, unsigned requestId /* src: GUESS (medium) */, long long requestData /* src: GUESS (medium) */) {
     void* callbackTable[8];  // src: GUESS (medium) -- entries 0, 1, 7 are set below
     char guardBuf[48];  // src: GUESS (low) -- storage behind Guard
     if (*((char*)BSWin32SystemUtility_func() + 0x11f) == 0) {

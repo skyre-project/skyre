@@ -18,16 +18,12 @@ struct AllocFunctor {
 };
 }
 
-extern "C" bool sub_140216450(clib::BSTArray<void>* array /* src: GUESS (medium) */, unsigned index /* src: GUESS (medium) */, const __m128i* elem /* src: GUESS (medium) */) {
+extern "C" bool sub_140216450(clib::BSTArray<void>* array /* src: GUESS (medium) */, unsigned index /* src: GUESS (medium) */, const __m128i* elem /* src: GUESS (medium) */) throw(...) {
     AllocFunctor allocFunctor;  // src: GUESS (medium)
     allocFunctor.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     allocFunctor.self = array;
     bool ok;  // src: GUESS (medium)
-    try {
-        ok = BSTArrayBase_InsertUninitialized(&array->size, &allocFunctor, array->data, array->capacity, index, 0x40);  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    ok = BSTArrayBase_InsertUninitialized(&array->size, &allocFunctor, array->data, array->capacity, index, 0x40);  // src: GUESS (low)
     if (ok) {
         // copy the 64-byte element only after the slot was grown successfully
         __m128i* dst = (__m128i*)((char*)array->data + ((unsigned long long)index << 6));  // src: GUESS (medium)

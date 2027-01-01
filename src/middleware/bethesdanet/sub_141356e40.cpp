@@ -1,6 +1,6 @@
 // name: bnet::Mods::LookupContentRequest::OnResponse  // src: GUESS (confidence: medium) (slot 3 of its vtable, the answer handler: keeps the answer, checks the status and reads the JSON or fails; class from url /ugcmods/v1/content lookup)
 // sub_141356e40: SearchCollectionRequest response handler
-#include "types/Struct_14134a900.h"
+#include "bnet_http_response.h"
 #include <stdint.h>
 #include <stddef.h>
 #include <intrin.h>
@@ -91,11 +91,11 @@ struct ErrorBuf {
 };
 }
 
-extern "C" void** sub_141356e40(void** self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, Struct_14134a900* httpReply /* src: GUESS (medium) */) {
+extern "C" void** sub_141356e40(void** self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, HttpResponse* httpReply /* src: GUESS (medium) */) {
     void* jsonNode = out;
     bnet_Mods_LookupContentRequest_StoreErrorMessage(self, httpReply);
 
-    long long status = bnet_Mods_MapError(httpReply->status, httpReply->errorCode, httpReply->errorContext);
+    long long status = bnet_Mods_MapError(httpReply->status, httpReply->code, httpReply->context);
     if (bnet_HttpResponse_HasError((char*)httpReply)) {
         (*(void (**)(void**, void**, long long))(*(char**)self + 0x20))(self, out, status);
     } else {

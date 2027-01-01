@@ -43,9 +43,9 @@ struct PlayerSleepWaitMovementControllerAdapter : public BSTEventSinkT<TESSleepS
     // flat union member was: const PlayerSleepWaitMovementControllerAdapter_vtbl* vtbl; // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSEventNotifyControl ProcessEvent_140650e90(); // sub_140650e90
+    __declspec(noinline) BSEventNotifyControl ProcessEvent_140650e90(); // sub_140650e90
     SKD_METHOD BSEventNotifyControl ProcessEvent_140650ee0(); // sub_140650ee0
-    SKD_METHOD BSEventNotifyControl ProcessEvent_140650f00(); // sub_140650f00
+    __declspec(noinline) BSEventNotifyControl ProcessEvent_140650f00(); // sub_140650f00
     SKD_METHOD BSEventNotifyControl ProcessEvent_140650f50(); // sub_140650f50
     __declspec(noinline) BSEventNotifyControl ProcessEvent(PositionPlayerEvent* eventCode /* src: GUESS (medium) */);           // sub_140650f70
     SKD_METHOD PlayerSleepWaitMovementControllerAdapter* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140650fe0

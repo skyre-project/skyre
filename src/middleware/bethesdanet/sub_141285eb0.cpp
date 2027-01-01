@@ -23,25 +23,21 @@ struct Struct_141285eb0_s {
 };
 static_assert(sizeof(Struct_141285eb0_s) == 0x58, "Struct_141285eb0_s layout");
 }
-extern "C" void* sub_141285eb0(void* dest /* src: GUESS (medium) */, Struct_141285eb0_s* s) {
+extern "C" void* sub_141285eb0(void* dest /* src: GUESS (medium) */, Struct_141285eb0_s* s) throw(...) {
     Struct_141285eb0_d* d = (Struct_141285eb0_d*)dest;
-    try {
-        long long sourceNumber;
-        d->unk00 = s->unk00;
-        ((char*)d)[8] = ((char*)s)[0x11];
-        d->unk10 = s->unk48;
-        char f = ((char*)s)[0x58];
-        long long unk50;
-        if (f)
-            unk50 = s->unk50;
-        else
-            unk50 = sourceNumber;
-        long long unk18 = 0;
-        if (f)
-            unk18 = unk50;
-        d->unk18 = unk18;
-    } catch (...) {
-        throw;
-    }
+    long long sourceNumber;
+    d->unk00 = s->unk00;
+    ((char*)d)[8] = ((char*)s)[0x11];
+    d->unk10 = s->unk48;
+    char f = ((char*)s)[0x58];
+    long long unk50;
+    if (f)
+        unk50 = s->unk50;
+    else
+        unk50 = sourceNumber;
+    long long unk18 = 0;
+    if (f)
+        unk18 = unk50;
+    d->unk18 = unk18;
     return dest;
 }

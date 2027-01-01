@@ -120,7 +120,7 @@ struct bhkConvexSweepShape : public bhkConvexShape {
     SKD_METHOD void* GetOrCreateSerializable(bool* wasNull /* src: GUESS (high) */); // sub_1410ac640
     SKD_METHOD void KillCinfo(bool freeRecord /* src: GUESS (high) */);                 // sub_1410ac720
     SKD_METHOD bhkConvexSweepShape* DeletingDtor(unsigned int flags /* src: GUESS (medium) */) noexcept;       // sub_1410ac8d0
-    static SKD_METHOD bhkConvexSweepShape* Create_1410ac550(); // sub_1410ac550
+    static __declspec(noinline) bhkConvexSweepShape* Create_1410ac550(); // sub_1410ac550
 };
 
 static_assert(sizeof(bhkConvexSweepShape) == 0x28, "bhkConvexSweepShape layout");

@@ -1,9 +1,9 @@
 // name: GTextureD3D1x::InitDynamicTexture  // src: SCALEFORM_SDK (slot 2 of the vtable 141ab7618, where the header GRenderer.h has GTexture::InitDynamicTexture)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Builds a 0x40-filled buffer via vtable allocator and runs a vtable hook on a1's child; returns success flag.
-#include "types/GVClass_141ab7768.h"
+#include "types/GRendererD3D1xImpl.h"
 #include "types/GMemoryHeap.h"
-#include "types/GVClass_141ab7618.h"
+#include "types/GTextureD3D1x.h"
 #include "global_names.h"  // global names
 #include "d3d11_slots.h"
 
@@ -22,8 +22,8 @@ extern "C" void* crt_memset(void* p, int c, unsigned long long n);  // 1415a97f8
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" char sub_14118bd20(GVClass_141ab7618* self /* src: GUESS (medium) */, int texWidth /* src: GUESS (medium) */, int texHeight /* src: GUESS (medium) */, int format /* src: GUESS (medium) */, int mipCount /* src: GUESS (medium) */, int usageFlags /* src: GUESS (medium) */) {
-    GVClass_141ab7768* unk68 = self->renderer;
+extern "C" char sub_14118bd20(GTextureD3D1x* self /* src: GUESS (medium) */, int texWidth /* src: GUESS (medium) */, int texHeight /* src: GUESS (medium) */, int format /* src: GUESS (medium) */, int mipCount /* src: GUESS (medium) */, int usageFlags /* src: GUESS (medium) */) {
+    GRendererD3D1xImpl* unk68 = self->renderer;
     if (!unk68 || !unk68->device)
         return 0;
     char* unk70 = (char*)self->texture;

@@ -195,16 +195,12 @@ ConcreteExplosionFactory* ConcreteExplosionFactory::DeletingDtor_ChainExplosion(
 // sub_14064c660  name: ConcreteExplosionFactory<ChainExplosion,1>::~ConcreteExplosionFactory<ChainExplosion,1>  // src: FO4_PDB (order: between 14064bc70 and 14064c6e0; position, no other candidate close, 2 direct neighbours paired; FO4 size 39, here 49)
 void ConcreteExplosionFactory::Destruct() {
     SKD_FN(14064c660);
-    try {
-        *((void**)this) = ConcreteExplosionFactory_ChainExplosion_1_vftable;
-        ConcreteExplosionFactory* taggedSelf = this;  // src: GUESS (medium)
-        // Set the low byte of the pointer value to 1 before passing it on.
-        ((unsigned char*)&taggedSelf)[0] = 1;
-        ((void (*)(void* a))IExplosionFactory_UnregisterFactory)(taggedSelf);
-        IExplosionFactory_dtor_e3530((void**)this);
-    } catch (...) {
-        throw;
-    }
+    *((void**)this) = ConcreteExplosionFactory_ChainExplosion_1_vftable;
+    ConcreteExplosionFactory* taggedSelf = this;  // src: GUESS (medium)
+    // Set the low byte of the pointer value to 1 before passing it on.
+    ((unsigned char*)&taggedSelf)[0] = 1;
+    ((void (*)(void* a))IExplosionFactory_UnregisterFactory)(taggedSelf);
+    IExplosionFactory_dtor_e3530((void**)this);
 }
 
 // sub_1407e3470  name: ConcreteExplosionFactory<Explosion,0>::Create  // src: LE_MAP (?Create@?$ConcreteExplosionFactory@VExplosion@@$0A@@@UAEPAVExplosion@@AAUSpawnExplosionData@@@Z, matched by vtable slot 0x1 of ?$ConcreteExplosionFactory@VExplosion@@$0A@)

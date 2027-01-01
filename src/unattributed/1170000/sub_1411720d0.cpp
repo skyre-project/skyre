@@ -5,14 +5,10 @@
 
 extern "C" __int64 RefCountImpl_Release(__int64);  // 140cf3250
 
-extern "C" __int64 sub_1411720d0(s64* slotPtr /* src: GUESS (medium) */) {
+extern "C" __int64 sub_1411720d0(s64* slotPtr /* src: GUESS (medium) */) throw(...) {
     s64 ret;  // src: GUESS (low) (uninitialised fall-through value)
     s64 obj = *slotPtr;  // src: GUESS (medium) (no evidence for a pointer type: passed through as an integer)
-    try {
-        if (obj)
-            return RefCountImpl_Release(obj);
-    } catch (...) {
-        throw;
-    }
+    if (obj)
+        return RefCountImpl_Release(obj);
     return ret;  // src: GUESS (low)
 }

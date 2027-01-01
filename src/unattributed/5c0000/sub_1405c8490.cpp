@@ -12,18 +12,14 @@ struct Struct_1405c8490_obj {
 static_assert(sizeof(Struct_1405c8490_obj) == 0x28, "Struct_1405c8490_obj layout");
 }
 
-extern "C" void sub_1405c8490(s64* slot /* src: GUESS (low) */) {
-    try {
-        Struct_1405c8490_obj* obj = (Struct_1405c8490_obj*)(*slot);  // src: GUESS (medium)
-        if (obj) {
-            NiRefObject* countBlock = (NiRefObject*)&obj->handleRefObject;  // src: GUESS (medium)
-            long prevCount = _InterlockedExchangeAdd((volatile long*)&countBlock->_refCount, -1);  // src: GUESS (medium)
-            unsigned newCount = prevCount - 1;  // src: GUESS (medium)
-            // Release callback fires when the count hits a multiple of 0x400.
-            if ((newCount & 0x3ff) == 0)
-                countBlock->DeleteThis();
-        }
-    } catch (...) {
-        throw;
+extern "C" void sub_1405c8490(s64* slot /* src: GUESS (low) */) noexcept {
+    Struct_1405c8490_obj* obj = (Struct_1405c8490_obj*)(*slot);  // src: GUESS (medium)
+    if (obj) {
+        NiRefObject* countBlock = (NiRefObject*)&obj->handleRefObject;  // src: GUESS (medium)
+        long prevCount = _InterlockedExchangeAdd((volatile long*)&countBlock->_refCount, -1);  // src: GUESS (medium)
+        unsigned newCount = prevCount - 1;  // src: GUESS (medium)
+        // Release callback fires when the count hits a multiple of 0x400.
+        if ((newCount & 0x3ff) == 0)
+            countBlock->DeleteThis();
     }
 }

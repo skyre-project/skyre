@@ -125,33 +125,29 @@ char StealthMeter::Update_14093a7e0() {
 // Conditionally releases four owned slots (flag bit 0x40), then runs sub_14093ba60 and an optional sub_1415a743c(this,0x98).
 StealthMeter* StealthMeter::DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */) {
     SKD_FN(14093c220);
-    try {
-        // Byte-offset access: the GFxValue slots are declared as raw byte arrays in the header.
-        // Each slot: if its GFxValue flag bit 0x40 is set, release the object and clear the slot.
-        if (((unsigned char)(this->sneakText.type >> 6) & 1) != 0) {
-            GFxValue_ObjectInterface_ObjectRelease(this->sneakText.objectInterface, (char*)&this->sneakText, (int*)this->sneakText.value);
-            this->sneakText.objectInterface = 0;
-        }
-        if (((unsigned char)(this->sneakTextHolder.type >> 6) & 1) != 0) {
-            GFxValue_ObjectInterface_ObjectRelease(this->sneakTextHolder.objectInterface, (char*)&this->sneakTextHolder, (int*)this->sneakTextHolder.value);
-            this->sneakTextHolder.objectInterface = 0;
-        }
-        if (((unsigned char)(this->sneakAnim.type >> 6) & 1) != 0) {
-            GFxValue_ObjectInterface_ObjectRelease(this->sneakAnim.objectInterface, (char*)&this->sneakAnim, (int*)this->sneakAnim.value);
-            this->sneakAnim.objectInterface = 0;
-        }
-        if (((unsigned char)(this->stealthMeter.type >> 6) & 1) != 0) {
-            GFxValue_ObjectInterface_ObjectRelease(this->stealthMeter.objectInterface, (char*)&this->stealthMeter, (int*)this->stealthMeter.value);
-            this->stealthMeter.objectInterface = 0;
-        }
-        this->Teardown();
-        // Caller requested the storage be freed (size 0x98).
-        if ((freeFlag & 1) != 0)
-            operator_delete_sized(this, 0x98u);
-        return this;
-    } catch (...) {
-        throw;
+    // Byte-offset access: the GFxValue slots are declared as raw byte arrays in the header.
+    // Each slot: if its GFxValue flag bit 0x40 is set, release the object and clear the slot.
+    if (((unsigned char)(this->sneakText.type >> 6) & 1) != 0) {
+        GFxValue_ObjectInterface_ObjectRelease(this->sneakText.objectInterface, (char*)&this->sneakText, (int*)this->sneakText.value);
+        this->sneakText.objectInterface = 0;
     }
+    if (((unsigned char)(this->sneakTextHolder.type >> 6) & 1) != 0) {
+        GFxValue_ObjectInterface_ObjectRelease(this->sneakTextHolder.objectInterface, (char*)&this->sneakTextHolder, (int*)this->sneakTextHolder.value);
+        this->sneakTextHolder.objectInterface = 0;
+    }
+    if (((unsigned char)(this->sneakAnim.type >> 6) & 1) != 0) {
+        GFxValue_ObjectInterface_ObjectRelease(this->sneakAnim.objectInterface, (char*)&this->sneakAnim, (int*)this->sneakAnim.value);
+        this->sneakAnim.objectInterface = 0;
+    }
+    if (((unsigned char)(this->stealthMeter.type >> 6) & 1) != 0) {
+        GFxValue_ObjectInterface_ObjectRelease(this->stealthMeter.objectInterface, (char*)&this->stealthMeter, (int*)this->stealthMeter.value);
+        this->stealthMeter.objectInterface = 0;
+    }
+    this->Teardown();
+    // Caller requested the storage be freed (size 0x98).
+    if ((freeFlag & 1) != 0)
+        operator_delete_sized(this, 0x98u);
+    return this;
 }
 
 // sub_14093a930  name: StealthMeter::ShowStealthMeter  // src: LE_MAP (?ShowStealthMeter@StealthMeter@@QAEXI_N@Z, matched within its source file (tools: small pool), confidence: medium: score 11.3, gap 7.1)

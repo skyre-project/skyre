@@ -55,14 +55,14 @@ struct MovementTweenerAgentNodeFollower : public MovementTweenerAgent, public IT
     uint8_t lock[8];                          // 40  std::uint8_t [0x8]  // src: FO4_PDB +0x40 (old: unk40)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD MovementTweenerAgentNodeFollower* Construct_1407ab410();           // sub_1407ab410
+    __declspec(noinline) MovementTweenerAgentNodeFollower* Construct_1407ab410();           // sub_1407ab410
     SKD_METHOD __int64 ResolveFormReference();          // sub_1407ab530
     SKD_METHOD long long ReleaseHandler();              // sub_1407ab5f0
     SKD_METHOD __int64 SetFollowNode(__int64* aspNodeToFollow /* name src: FO4_PDB */);           // sub_1407ab8c0
     SKD_METHOD MovementTweenerAgentNodeFollower* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1407aba10
-    SKD_METHOD void Destruct();                         // sub_1407ab480
+    __declspec(noinline) void Destruct();                         // sub_1407ab480
     SKD_METHOD int64_t RegisterWithController_1407ab5c0(MovementControllerAI* registrar /* src: GUESS (high) */); // sub_1407ab5c0
-    SKD_METHOD char** GetAgentType_1407ab640();         // sub_1407ab640
+    __declspec(noinline) char** GetAgentType_1407ab640();         // sub_1407ab640
     SKD_METHOD void Update(void* /*unused*/, float* out /* src: GUESS (high) position + 3x3 rotation */); // sub_1407ab700
 };
 

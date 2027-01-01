@@ -26,7 +26,7 @@ struct AllocFn {
 }
 
 // Linear search first; if absent, grow via the allocator and store the item at the new index.
-extern "C" unsigned sub_1404dee10(s64* array /* src: GUESS (medium) */, __int64 item /* src: GUESS (medium) */) {
+extern "C" unsigned sub_1404dee10(s64* array /* src: GUESS (medium) */, __int64 item /* src: GUESS (medium) */) throw(...) {
     Struct_1404dee10_elems* elems = (Struct_1404dee10_elems*)(*array);  // src: GUESS (medium) // header block; data pointer at +0x0
     unsigned idx = 0xFFFFFFFF;  // src: GUESS (high)
     unsigned count = elems->count;  // src: GUESS (medium) // size at +0x10
@@ -40,15 +40,11 @@ extern "C" unsigned sub_1404dee10(s64* array /* src: GUESS (medium) */, __int64 
         } while (i < count);
         if (idx != 0xFFFFFFFF) return 0;
     }
-    try {
-        AllocFn f;  // src: GUESS (medium)
-        f.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        f.self = (char*)elems;
-        // capacity at +0x8 is passed to the allocator; new slot index returned
-        idx = BSTArrayBase_AddUninitialized(&elems->count, &f, elems->capacity, 8);
-        (((long long*)elems->entries))[idx] = item;
-    } catch (...) {
-        throw;
-    }
+    AllocFn f;  // src: GUESS (medium)
+    f.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+    f.self = (char*)elems;
+    // capacity at +0x8 is passed to the allocator; new slot index returned
+    idx = BSTArrayBase_AddUninitialized(&elems->count, &f, elems->capacity, 8);
+    (((long long*)elems->entries))[idx] = item;
     return 1;
 }

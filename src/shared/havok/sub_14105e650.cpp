@@ -9,9 +9,5 @@ struct Opaque_14105e650_block;
 
 
 extern "C" void sub_14105e650(Opaque_14105e650_block* block /* src: GUESS (medium) */) noexcept {
-    try {
-        MemoryManager::Instance().Deallocate(block, true);
-    } catch (...) {
-        throw;
-    }
+    MemoryManager::Instance().Deallocate(block, true);
 }

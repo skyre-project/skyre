@@ -678,22 +678,18 @@ unsigned CombatPathingRequestGeneric::GetType_CombatPathingGoalPolicyRetreat() {
     int threadEpoch = *(int*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x2a08);  // src: GUESS (medium)
     if (CombatPathT_GetGenericRequestHash_guard <= threadEpoch)
         return CombatPathT_GetGenericRequestHash_static_int;
-    try {
-        crt_Init_thread_header(&CombatPathT_GetGenericRequestHash_guard);
-        // Another thread finished initialising while we waited for the lock.
-        if (CombatPathT_GetGenericRequestHash_guard != -1)
-            return CombatPathT_GetGenericRequestHash_static_int;
-        unsigned rawSeed = 0;  // src: GUESS (medium)
-        BSCRC32_GenerateCRC_e2240(&rawSeed, str_CombatPathingRequestGeneric, 0);
-        int seedValue = rawSeed;  // src: GUESS (medium)
-        int cookie = CombatPathingGoalPolicyRetreat_GetClassType();  // src: GUESS (low)
-        cookie = cookie ^ (int)CombatNavmeshSearch_GetSearchPolicy();
-        cookie = cookie ^ seedValue;
-        CombatPathT_GetGenericRequestHash_static_int = cookie;
-        crt_Init_thread_footer(&CombatPathT_GetGenericRequestHash_guard);
-    } catch (...) {
-        throw;
-    }
+    crt_Init_thread_header(&CombatPathT_GetGenericRequestHash_guard);
+    // Another thread finished initialising while we waited for the lock.
+    if (CombatPathT_GetGenericRequestHash_guard != -1)
+        return CombatPathT_GetGenericRequestHash_static_int;
+    unsigned rawSeed = 0;  // src: GUESS (medium)
+    BSCRC32_GenerateCRC_e2240(&rawSeed, str_CombatPathingRequestGeneric, 0);
+    int seedValue = rawSeed;  // src: GUESS (medium)
+    int cookie = CombatPathingGoalPolicyRetreat_GetClassType();  // src: GUESS (low)
+    cookie = cookie ^ (int)CombatNavmeshSearch_GetSearchPolicy();
+    cookie = cookie ^ seedValue;
+    CombatPathT_GetGenericRequestHash_static_int = cookie;
+    crt_Init_thread_footer(&CombatPathT_GetGenericRequestHash_guard);
     return CombatPathT_GetGenericRequestHash_static_int;
 }
 
@@ -807,17 +803,13 @@ void CombatPathingRequestGeneric::LoadGame_CombatPathingGoalPolicyFindAttackLoca
 // sub_140890ec0  name: CombatPathingRequestGeneric<CombatPathingGoalPolicyFindAttackLocation,CombatPathingSearchPolicyStandard>::`scalar deleting destructor'  // src: LE_MAP (??_G?$CombatPathingRequestGeneric@VCombatPathingGoalPolicyFindAttackLocation@@VCombatPathingSearchPolicyStandard@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$CombatPathingRequestGeneric@VCombatPathingGoalPolicyFindAttackLocation@@VCombatPathingSearchPolicyStandard@@)
 CombatPathingRequestGeneric* CombatPathingRequestGeneric::DeletingDtor_CombatPathingGoalPolicyFindAttackLocation(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140890ec0);
-    try {
-        CombatPathingGoalPolicyFindAttackLocation_dtor(((Struct_140890ec0_this*)this)->unk138);  // src: GUESS (low)
-        NiRefObject* refcounted = (NiRefObject*)*(volatile long**)&((Struct_140890ec0_this*)this)->unk118;  // src: GUESS (medium) refcounted member at +0x118
-        if (refcounted && _InterlockedExchangeAdd(&refcounted->_refCount, -1) == 1)
-            refcounted->DeleteThis();
-        this->CombatPathingRequest::Destruct();  // src: GUESS (low)
-        if ((flags & 1) != 0)  // bit 0 requests freeing this
-            operator_delete_sized(this, 0x170);
-    } catch (...) {
-        throw;
-    }
+    CombatPathingGoalPolicyFindAttackLocation_dtor(((Struct_140890ec0_this*)this)->unk138);  // src: GUESS (low)
+    NiRefObject* refcounted = (NiRefObject*)*(volatile long**)&((Struct_140890ec0_this*)this)->unk118;  // src: GUESS (medium) refcounted member at +0x118
+    if (refcounted && _InterlockedExchangeAdd(&refcounted->_refCount, -1) == 1)
+        refcounted->DeleteThis();
+    this->CombatPathingRequest::Destruct();  // src: GUESS (low)
+    if ((flags & 1) != 0)  // bit 0 requests freeing this
+        operator_delete_sized(this, 0x170);
     return this;  // src: GUESS (low)
 }
 

@@ -13,7 +13,7 @@ struct TESRegionPointList {
     SKD_METHOD char LoadPoints(TESFile* apFile /* name src: FO4_PDB */); // sub_140259ae0
     SKD_METHOD char Add(float* point /* src: GUESS (medium) */, float minDist /* src: GUESS (low) */); // sub_140259d60
     SKD_METHOD char AddBetweenPoints(float* point /* src: GUESS (medium) */, float radius /* src: GUESS (medium) */); // sub_140259f70
-    SKD_METHOD char RemoveRPL(void* node__p, float bound /* src: GUESS (low) */); // sub_14025a0e0
+    __declspec(noinline) char RemoveRPL(void* node__p, float bound /* src: GUESS (low) */); // sub_14025a0e0
     SKD_METHOD void Clear();                            // sub_14025a220
     SKD_METHOD void* Copy(void* existingNode__p);       // sub_14025aa30
     SKD_METHOD char CanAddBetweenPoints(void* query__p, float radius /* src: GUESS (medium) */); // sub_14025ac10

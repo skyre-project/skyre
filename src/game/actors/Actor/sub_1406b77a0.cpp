@@ -1,6 +1,6 @@
 // name: TransferQueueItems  // src: GUESS (confidence: medium) (moves every pointer of one chunked queue to the back of another and nulls the source slots)
 // sub_1406b77a0: drain chunked list a1 into list a2 (allocating 0x88-byte chunks as needed).
-#include "types/Struct_14021fd70.h"
+#include "types/BSTObjectArena.h"
 
 namespace {
 // Struct_1406b77a0_dst: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -50,7 +50,7 @@ struct BlockList_1406b77a0 {
 };
 static_assert(sizeof(BlockList_1406b77a0) == 0x10, "BlockList_1406b77a0 layout");
 
-// the chunked list on both sides; same field offsets as Struct_1406b77a0_src and Struct_14021fd70
+// the chunked list on both sides; same field offsets as Struct_1406b77a0_src and BSTObjectArena
 struct ChunkQueue_1406b77a0 {
     BlockList_1406b77a0 blocks;      // 00
     Chunk_1406b77a0* writeChunk;     // 10
@@ -112,7 +112,7 @@ void** ReserveBack_1406b77a0(ChunkQueue_1406b77a0* q) {
 }
 
 // body: MUDCRAB (unmapped/support/FreeFunction_6b77a0.cpp)
-extern "C" void sub_1406b77a0(Struct_1406b77a0_src* srcListPtr /* src: GUESS (medium) */, Struct_14021fd70* dstListPtr /* src: GUESS (medium) */) {
+extern "C" void sub_1406b77a0(Struct_1406b77a0_src* srcListPtr /* src: GUESS (medium) */, BSTObjectArena* dstListPtr /* src: GUESS (medium) */) {
     ChunkQueue_1406b77a0* src = (ChunkQueue_1406b77a0*)srcListPtr;  // src: GUESS (medium)
     ChunkQueue_1406b77a0* dst = (ChunkQueue_1406b77a0*)dstListPtr;  // src: GUESS (medium)
     void** const origRead = src->readPtr;

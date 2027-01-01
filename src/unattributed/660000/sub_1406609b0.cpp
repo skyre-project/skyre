@@ -5,15 +5,11 @@ struct BSTCommonScrapHeapMessageQueue;
 
 extern "C" void* BSTCommonScrapHeapMessageQueue_BSPackedTask_dtor(BSTCommonScrapHeapMessageQueue* p);  // 140660360
 
-extern "C" void** sub_1406609b0(void** self /* src: GUESS (medium) */) {
+extern "C" void** sub_1406609b0(void** self /* src: GUESS (medium) */) throw(...) {
     char buffer[0x80];  // src: GUESS (low)
-    try {
-        // Drain: slot 4 fills the buffer until it reports no more data.
-        while ((*(unsigned char (**)(void*, void*))(*(char**)self + 0x20))(self, buffer)) {
-        }
-        CloseHandle(self[5]);
-    } catch (...) {
-        throw;
+    // Drain: slot 4 fills the buffer until it reports no more data.
+    while ((*(unsigned char (**)(void*, void*))(*(char**)self + 0x20))(self, buffer)) {
     }
+    CloseHandle(self[5]);
     return (void**)BSTCommonScrapHeapMessageQueue_BSPackedTask_dtor((BSTCommonScrapHeapMessageQueue*)self);
 }

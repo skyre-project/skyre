@@ -33,7 +33,7 @@ struct Actor__ForEachSpellVisitor {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD Actor__ForEachSpellVisitor* Destruct_1406dabd0(char flags /* src: GUESS (high) bit 0 = free storage */); // sub_1406dabd0
-    SKD_METHOD void** Destruct_14082b890();             // sub_14082b890
+    __declspec(noinline) void** Destruct_14082b890();             // sub_14082b890
 };
 
 static_assert(sizeof(Actor__ForEachSpellVisitor) == 0x28, "Actor__ForEachSpellVisitor layout");

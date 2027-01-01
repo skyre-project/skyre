@@ -15,27 +15,23 @@ static_assert(sizeof(Struct_141453de0_p) == 0x30, "Struct_141453de0_p layout");
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
-extern "C" void sub_141453de0(Struct_141453de0_p* p) {
-    try {
-        unsigned long long i = 0;
-        if (p->entryCount != 0) {
-            unsigned long long* v = (unsigned long long*)&p->entries;
-            do {
-                if (*v) {
-                    if (g_bnet_ModDetails_dtor_pItem) {
-                        void* f = g_bnet_ModDetails_dtor_ptr;
-                        if (f)
-                            ((void (*)(void*))f)((void*)*v);
-                    }
-                    v[0] = 0;
-                    v[1] = 0;
-                    v[2] = 0;
+extern "C" void sub_141453de0(Struct_141453de0_p* p) throw(...) {
+    unsigned long long i = 0;
+    if (p->entryCount != 0) {
+        unsigned long long* v = (unsigned long long*)&p->entries;
+        do {
+            if (*v) {
+                if (g_bnet_ModDetails_dtor_pItem) {
+                    void* f = g_bnet_ModDetails_dtor_ptr;
+                    if (f)
+                        ((void (*)(void*))f)((void*)*v);
                 }
-                ++i;
-                v += 12;
-            } while (i < p->entryCount);
-        }
-    } catch (...) {
-        throw;
+                v[0] = 0;
+                v[1] = 0;
+                v[2] = 0;
+            }
+            ++i;
+            v += 12;
+        } while (i < p->entryCount);
     }
 }

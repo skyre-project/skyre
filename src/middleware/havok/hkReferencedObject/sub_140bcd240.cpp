@@ -12,7 +12,7 @@
 #include "types/MemoryManager.h"
 #include <windows.h>
 #include <string.h>
-#include "types/Struct_140ab59a0.h"
+#include "types/hkCachedHashMap.h"
 #include "types/hkbCharacter.h"
 #include "global_names.h"  // global names
 #include "types/BShkbHkxDB__ProjectDBData.h"
@@ -282,7 +282,7 @@ extern "C" void* sub_140bde550(const char* a, const char* b, char* c, char* d, c
 extern "C" void* sub_140bde7b0(void* proj, ScrapArr* arr, const char* name, BehGraphTmp* g, hkbSymbolLinker* events, hkbSymbolLinker* variables);
 extern "C" bool BShkbHkxDB_ProjectDBData_BeginInit(char* obj, LoadInfo* info);  // 140bc4d90
 extern "C" void BShkbHkxDB_ProjectDBData_EndInit(char* obj);  // 140bc4ee0
-extern "C" Struct_140ab59a0* hkCachedHashMap_ctor_b5560(char* map);  // 140ab5560
+extern "C" hkCachedHashMap* hkCachedHashMap_ctor_b5560(char* map);  // 140ab5560
 extern "C" void hkbSymbolLinker_dtor(hkbSymbolLinker* self);  // 140adb640
 extern "C" hkbCharacter* hkbCharacter_ctor_d72f0(BehGraphTmp* g);  // 140ad72f0
 extern "C" void hkbCharacter_dtor_d7500(BehGraphTmp* g);  // 140ad7500

@@ -190,20 +190,16 @@ __declspec(noinline) void SaveDataEndian5_140872390(BGSSaveGameBuffer* buf, cons
 void* CombatBehaviorAcquireResource::Construct_140871f40(void* target /* src: GUESS (low) */, int kind /* src: GUESS (low) */, int count /* src: GUESS (low) */) {
     SKD_FN(140871f40);
     CombatBehaviorAcquireResource* record /* src: GUESS (medium) */ = this;
-    try {
-        record->unk00 = 0;
-        record->priority = kind;
-        record->flags = count;
-        record->childThread = 0;
-        // TLS slot index (DAT_14369a278) selects the per-thread block that holds the current object.
-        char* tls = (char*)__readgsqword(0x58);  // src: GUESS (low)
-        Struct_140871f40_blk* blk = (Struct_140871f40_blk*)((char**)tls)[(uint64_t)g_tls_index];  // src: GUESS (low)
-        Struct_140871f40_obj* obj = blk->currentThread;  // src: GUESS (low)
-        // sub_14086e370 is the CombatBehaviorResource cache lookup.
-        CombatBehaviorController_GetResource(obj->controller, target, record);  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    record->unk00 = 0;
+    record->priority = kind;
+    record->flags = count;
+    record->childThread = 0;
+    // TLS slot index (DAT_14369a278) selects the per-thread block that holds the current object.
+    char* tls = (char*)__readgsqword(0x58);  // src: GUESS (low)
+    Struct_140871f40_blk* blk = (Struct_140871f40_blk*)((char**)tls)[(uint64_t)g_tls_index];  // src: GUESS (low)
+    Struct_140871f40_obj* obj = blk->currentThread;  // src: GUESS (low)
+    // sub_14086e370 is the CombatBehaviorResource cache lookup.
+    CombatBehaviorController_GetResource(obj->controller, target, record);  // src: GUESS (low)
     return record;  // src: GUESS (low)
 }
 

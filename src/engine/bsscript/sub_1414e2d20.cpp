@@ -65,32 +65,28 @@ __forceinline void initSlot(char* bArg, const void* vt) {
 }
 }
 
-extern "C" char* sub_1414e2d20(Struct_1414e2d20_self* self) {
-    try {
-        *(char*)self = 0;
-        BSFixedString_ctor_b1040(&self->unk08, InputEvent_QUserEvent_7eed0());
-        self->unk10 = 0;
-        self->unk18 = 0;
-        sub_1414e2a80(&self->unk20);
-        self->unk50 = 0;
+extern "C" char* sub_1414e2d20(Struct_1414e2d20_self* self) throw(...) {
+    *(char*)self = 0;
+    BSFixedString_ctor_b1040(&self->unk08, InputEvent_QUserEvent_7eed0());
+    self->unk10 = 0;
+    self->unk18 = 0;
+    sub_1414e2a80(&self->unk20);
+    self->unk50 = 0;
 
-        initSlot((char*)&self->unk60, g_BSScript_Internal_CodeTasklet_ctor_data_3);
+    initSlot((char*)&self->unk60, g_BSScript_Internal_CodeTasklet_ctor_data_3);
 
-        sub_1414e2b00(&self->unk88);
-        sub_1414e2b00(&self->unkB8);
+    sub_1414e2b00(&self->unk88);
+    sub_1414e2b00(&self->unkB8);
 
-        initSlot((char*)&self->unkF0, g_BSScript_Internal_CodeTasklet_ctor_data_2);
+    initSlot((char*)&self->unkF0, g_BSScript_Internal_CodeTasklet_ctor_data_2);
 
-        sub_1414e2c00(&self->unk118);
-        sub_1414e2c00(&self->unk148);
+    sub_1414e2c00(&self->unk118);
+    sub_1414e2c00(&self->unk148);
 
-        initSlot((char*)&self->unk180, g_BSScript_Internal_CodeTasklet_ctor_data);
+    initSlot((char*)&self->unk180, g_BSScript_Internal_CodeTasklet_ctor_data);
 
-        BSFixedString_ctor_b1040(&self->unk1A8, InputEvent_QUserEvent_7eed0());
+    BSFixedString_ctor_b1040(&self->unk1A8, InputEvent_QUserEvent_7eed0());
 
-        initSlot((char*)&self->unk1B8, g_ObjectBindPolicy_DispatchEvent_data);
-    } catch (...) {
-        throw;
-    }
+    initSlot((char*)&self->unk1B8, g_ObjectBindPolicy_DispatchEvent_data);
     return (char*)self;
 }

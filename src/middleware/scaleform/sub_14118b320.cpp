@@ -1,22 +1,22 @@
 // name: GRendererD3D1xImpl::DrawIndexedTriList  // src: SCALEFORM_SDK (slot 30 of the vtable 141ab7768, where the header GRenderer.h has GRenderer::DrawIndexedTriList)
 // sub_14118b320: prepares shader/state and uploads vertex/index buffers for sub-mesh at +0x688
-#include "types/Struct_14118b320.h"
-#include "types/GVClass_141ab7768.h"
+#include "types/GPrimitiveDeviceD3D1x.h"
+#include "types/GRendererD3D1xImpl.h"
 #include <stdint.h>
 #include <string.h>
 #include "d3d11_slots.h"
 
-extern "C" __int64 GRendererD3D1x_FillStyle_Apply(unsigned int* self, GVClass_141ab7768* renderer);  // 141188040
+extern "C" __int64 GRendererD3D1x_FillStyle_Apply(unsigned int* self, GRendererD3D1xImpl* renderer);  // 141188040
 extern "C" long long GRendererD3D1xImpl_ApplyMatrix(char* renderState, const float* a2);  // 1411884f0
-extern "C" long long GPrimitiveBufferD3D1x_DrawIndexedTriList_Split(Struct_14118b320* self);  // 14118b790
-extern "C" void* GPrimitiveBufferD3D1x_LockVertices(Struct_14118b320* self, unsigned int count, unsigned int stride);  // 14118d610
-extern "C" long long D3D1xRenderer_LockVertices(Struct_14118b320* self, int count, int vertexSize);  // 14118d6b0
-extern "C" long long sub_14118ffc0(GVClass_141ab7768* renderer);
-extern "C" void GRendererD3D1xImpl_SetVertexShader(GVClass_141ab7768* self, unsigned int index);  // 141190100
-extern "C" long long GPrimitiveBufferD3D1x_UnlockAndBindIndices(Struct_14118b320* self);  // 1411901d0
-extern "C" long long GPrimitiveBufferD3D1x_UnlockAndBindVertices(Struct_14118b320* self);  // 141190210
+extern "C" long long GPrimitiveBufferD3D1x_DrawIndexedTriList_Split(GPrimitiveDeviceD3D1x* self);  // 14118b790
+extern "C" void* GPrimitiveBufferD3D1x_LockVertices(GPrimitiveDeviceD3D1x* self, unsigned int count, unsigned int stride);  // 14118d610
+extern "C" long long D3D1xRenderer_LockVertices(GPrimitiveDeviceD3D1x* self, int count, int vertexSize);  // 14118d6b0
+extern "C" long long sub_14118ffc0(GRendererD3D1xImpl* renderer);
+extern "C" void GRendererD3D1xImpl_SetVertexShader(GRendererD3D1xImpl* self, unsigned int index);  // 141190100
+extern "C" long long GPrimitiveBufferD3D1x_UnlockAndBindIndices(GPrimitiveDeviceD3D1x* self);  // 1411901d0
+extern "C" long long GPrimitiveBufferD3D1x_UnlockAndBindVertices(GPrimitiveDeviceD3D1x* self);  // 141190210
 
-extern "C" void sub_14118b320(GVClass_141ab7768* self /* src: GUESS (medium) */, unsigned int clipLeft /* src: GUESS (low) */, unsigned int clipTop /* src: GUESS (low) */, unsigned int clipRight /* src: GUESS (low) */, unsigned int clipBottom /* src: GUESS (low) */, int instanceCount /* src: GUESS (low) */) {
+extern "C" void sub_14118b320(GRendererD3D1xImpl* self /* src: GUESS (medium) */, unsigned int clipLeft /* src: GUESS (low) */, unsigned int clipTop /* src: GUESS (low) */, unsigned int clipRight /* src: GUESS (low) */, unsigned int clipBottom /* src: GUESS (low) */, int instanceCount /* src: GUESS (low) */) {
     if (!self->isInitialized || !self->vertexData || !self->unk6A8 || !self->indexFormat)
         return;
 
@@ -50,7 +50,7 @@ extern "C" void sub_14118b320(GVClass_141ab7768* self /* src: GUESS (medium) */,
     GRendererD3D1xImpl_ApplyMatrix((char*)self, (const float*)&self->currentMatrix);
     sub_14118ffc0(self);
 
-    Struct_14118b320* sub = (Struct_14118b320*)&self->primitiveDevice;
+    GPrimitiveDeviceD3D1x* sub = (GPrimitiveDeviceD3D1x*)&self->primitiveDevice;
     unsigned int tmp[4];
     tmp[0] = clipLeft;
     tmp[1] = clipTop;

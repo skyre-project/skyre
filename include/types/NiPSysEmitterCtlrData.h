@@ -106,8 +106,8 @@ struct NiPSysEmitterCtlrData : public NiObject {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD unsigned long long LoadBinary_140fad5e0(char* stream__p /* src: GUESS (medium) */); // sub_140fad5e0
     SKD_METHOD NiPSysEmitterCtlrData* Construct();           // sub_140fada10
-    SKD_METHOD NiPSysEmitterCtlrData* DeletingDtor(unsigned int flags);       // sub_140fadb30
-    SKD_METHOD void** Destruct();                       // sub_140fad900
+    __declspec(noinline) NiPSysEmitterCtlrData* DeletingDtor(unsigned int flags);       // sub_140fadb30
+    __declspec(noinline) void** Destruct();                       // sub_140fad900
     SKD_METHOD __int64 GuaranteeKeysAtStartAndEnd(float deltaTime /* src: GUESS (low) */, float ageScale /* src: GUESS (low) */); // sub_140fad970
     static __declspec(noinline) int* CreateObject();              // sub_140fad830
     static __declspec(noinline) int* Create();                    // sub_140fada60

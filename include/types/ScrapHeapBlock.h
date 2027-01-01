@@ -7,5 +7,5 @@
 #include "skd.h"
 
 struct ScrapHeapBlock {
-    SKD_METHOD void Destruct_1402635a0();               // sub_1402635a0
+    __declspec(noinline) void Destruct_1402635a0();               // sub_1402635a0
 };

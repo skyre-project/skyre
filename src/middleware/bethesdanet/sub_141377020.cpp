@@ -2,7 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_141377020: cloned from sub_141376c50 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_141377020: builds an HTTP request object from a source descriptor, copies a header/body pair, sets Accept, and attaches four 0x30-stride entry tables.
-#include "types/Struct_14134dc00.h"
+#include "bnet_request_object.h"
 #include "global_names.h"
 
 namespace {
@@ -40,22 +40,22 @@ extern "C" void bnet_Request_AddMaskedResponseField(void* self, void* p);  // 14
 extern "C" void bnet_AddMaskedField(void* self, void* p);  // 1413d4490
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void* sub_141377020(Struct_14134dc00* self, Struct_141377020_a2* object /* src: GUESS (low) */, void** callbackRef /* src: GUESS (medium) */) {
+extern "C" void* sub_141377020(bnet::JsonRequest* self, Struct_141377020_a2* object /* src: GUESS (low) */, void** callbackRef /* src: GUESS (medium) */) {
     try {
         bool hasLargeHeaders = object->maskedTextCount != 0 || object->maskedFieldCount != 0 ||
                                object->maskedResponseCount != 0 || object->extraMaskedCount != 0;
         bnet_Request_ctor_d3800(self, object->host, object->port, object->path,
                                 object->unk00, false, hasLargeHeaders, true);
-        self->unk00 = bnet_DownloadRequest_Base_vftable;
-        JsonWriter_ctor_ffec0(&self->jsonWriter);
-        self->callback = callbackRef[0];
-        self->callbackDeleter = callbackRef[1];
+        bnet::SetVtbl(self, bnet_DownloadRequest_Base_vftable);
+        JsonWriter_ctor_ffec0(bnet::WriterOf(self));
+        self->callback.object = callbackRef[0];
+        self->callback.deleter = (void (*)(void*))callbackRef[1];
         callbackRef[0] = 0;
         callbackRef[1] = 0;
         self->error = 0;
         void* acceptType = wstr_ApplicationJson;
         bnet_Request_AddHeader_49740((char*)self, wstr_Accept, &acceptType);
-        self->unk00 = DAT_141afb898;
+        bnet::SetVtbl(self, DAT_141afb898);
         bnet_Request_AddHeaders(self, &object->headers);
         for (char* i = (char*)&object->maskedTexts; i < (char*)&object->maskedTexts + 0x30 * object->maskedTextCount; i += 0x30)
             bnet_Request_AddMaskedField_d4330((long long)self, i + 0x10);

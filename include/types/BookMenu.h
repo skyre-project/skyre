@@ -67,7 +67,7 @@ struct BookMenu : public IMenu, public SimpleAnimationGraphManagerHolder, public
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BookMenu* Construct();                   // sub_140905fb0
-    SKD_METHOD long long PreDisplay_140907130();        // sub_140907130
+    __declspec(noinline) long long PreDisplay_140907130();        // sub_140907130
     SKD_METHOD void* InitBook();                        // sub_140907d90
     virtual SKD_METHOD BSEventNotifyControl ProcessEvent(const BSAnimationGraphEvent* event_ /* src: COMMONLIB (ProcessEvent a_event) */, BSTEventSourceT<BSAnimationGraphEvent>* a_eventSource) override; // base BSTEventSink<BSAnimationGraphEvent> at 48, slot 001  sub_140908800
     SKD_METHOD char SetupAnimEventSinks(long long* animGraphRef /* src: GUESS (medium) */);           // sub_140908840

@@ -1,6 +1,6 @@
 // name: StartContentDownload  // src: GUESS (confidence: medium) (refuses when a request handle is live, else hands content ids and callback to the platform; callers show download waiting)
 // sub_140648f30: lazy-init a1+0xC8 via a stack std::function-style functor, then release a1+0x40 and a3+0x38 holders.
-#include "types/Struct_140648d70.h"
+#include "types/ContentUpdater.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
 
@@ -27,7 +27,7 @@ struct Functor {
 };
 }
 
-extern "C" unsigned int sub_140648f30(Struct_140648d70* self /* src: GUESS (medium) */, long long param2 /* src: GUESS (low) */, Struct_140648f30_other* other /* src: GUESS (medium) */) {
+extern "C" unsigned int sub_140648f30(ContentUpdater* self /* src: GUESS (medium) */, long long param2 /* src: GUESS (low) */, Struct_140648f30_other* other /* src: GUESS (medium) */) {
     unsigned int initStatus = 1;  // src: GUESS (low) 1 = already initialised
     if (self->queryHandle == -1) {
         // first call: set up the lazy handle and resolve it through the manager

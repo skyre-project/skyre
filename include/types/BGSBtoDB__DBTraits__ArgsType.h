@@ -7,7 +7,7 @@
 #include "skd.h"
 
 struct BGSBtoDB__DBTraits__ArgsType {
-    SKD_METHOD long long ArgsType(long long owner /* src: GUESS (medium) */, short x /* src: GUESS (low) */, short y /* src: GUESS (low) */); // sub_1405046c0
+    __declspec(noinline) long long ArgsType(long long owner /* src: GUESS (medium) */, short x /* src: GUESS (low) */, short y /* src: GUESS (low) */); // sub_1405046c0
     SKD_METHOD void* WaitForTextures();                 // sub_140504870
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known

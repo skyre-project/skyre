@@ -4,7 +4,7 @@
 #include "types/GFxFontManager.h"
 #include "types/GFxTextDocView__DocumentText.h"
 #include "types/Struct_140dc7270.h"
-#include "types/Struct_140d4fb80.h"
+#include "types/GFxFontHandle.h"
 #include "types/GFxTextFormat.h"
 #include "types/GFxMovieRoot.h"
 #include "types/GASValue.h"
@@ -317,7 +317,7 @@ void GASTextFormatProto::GetTextExtent(GASFnCall* fnCall /* src: GUESS (medium) 
     unsigned int isBold = tf.f40 & 1;
     unsigned int isItalic = (tf.f40 >> 1) & 1;
     Struct_140cfea00* fontStr = (Struct_140cfea00*)GFxTextFormat_GetFontList((char*)&tf);
-    Struct_140d4fb80* fontHandle = (Struct_140d4fb80*)(GFxFontManager_CreateFontHandle(
+    GFxFontHandle* fontHandle = (GFxFontHandle*)(GFxFontManager_CreateFontHandle(
         docView->pFontManager,
         (const char*)((fontStr->taggedText & ~3ULL) + 0xC),
         (isBold * 2) | isItalic | 0x10u,
@@ -327,7 +327,7 @@ void GASTextFormatProto::GetTextExtent(GASFnCall* fnCall /* src: GUESS (medium) 
     double ascent = 0.0;
     double descent = 0.0;
     if (fontHandle) {
-        Struct_140dc7270* fontData = (Struct_140dc7270*)*(char**)((char*)fontHandle->font + 0x18);
+        Struct_140dc7270* fontData = (Struct_140dc7270*)*(char**)((char*)fontHandle->pFont + 0x18);
         ascent = fontData->unk10;
         descent = fontData->unk14;
         if (ascent == 0.0)

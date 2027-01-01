@@ -4,7 +4,6 @@
 #include "types/TESObjectREFR.h"
 #include "types/InterfaceStrings.h"
 #include "types/BSISoundOutputModel.h"
-#include "types/Struct_1401bb0c0.h"
 #include "types/BGSSoundDescriptorForm.h"
 #include "types/TESForm.h"
 #include "types/BSAudioManager.h"
@@ -119,7 +118,7 @@ void UIUtils::ShowCraftingMenu(TESObjectREFR* self) {
 // Otherwise resolve the form (sub_1401e5a30) and, if its type byte (+0x1a) is 0x6d, dispatch the global
 // event sink's vfunc[1](sink, &{form+0x20, 0}, 0).
 // static
-void UIUtils::PlayMenuSound(Struct_1401bb0c0* arg /* src: GUESS (low) */) {
+void UIUtils::PlayMenuSound(const char* arg /* src: GUESS (low) */) {
     SKD_FN(1409920a0);
     BGSSoundDescriptorForm* o = BGSAudio_GetSoundDescriptor_59a70(arg);  // src: GUESS (medium) -- object from handle lookup, byte-offset use kept
     if (o) {

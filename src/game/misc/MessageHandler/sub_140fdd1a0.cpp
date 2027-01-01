@@ -18,31 +18,27 @@ struct IAllocatorFunctor;
 extern "C" char DAT_1417e16e8[];
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
 
-extern "C" unsigned sub_140fdd1a0(Struct_140fdd1a0_bstArray* bstArray /* src: GUESS (medium) */, unsigned long long* needle /* src: GUESS (medium) */) {
+extern "C" unsigned sub_140fdd1a0(Struct_140fdd1a0_bstArray* bstArray /* src: GUESS (medium) */, unsigned long long* needle /* src: GUESS (medium) */) throw(...) {
     unsigned foundIndex = 0xFFFFFFFFu;  // src: GUESS (medium)
     unsigned idx = 0;  // src: GUESS (high)
     unsigned count;  // src: GUESS (high)
-    try {
-        count = bstArray->count;
-        if (count) {
-            do {
-                if (foundIndex != 0xFFFFFFFFu) break;
-                foundIndex = idx;
-                if (((unsigned long long*)*(void**)bstArray)[idx] != *needle) foundIndex = 0xFFFFFFFFu;
-                idx++;
-            } while (idx < count);
-        }
-        if (foundIndex == 0xFFFFFFFFu) {
-            // Not found: append via the allocator functor (data ptr, owner).
-            void* allocFunctor[2];  // src: GUESS (medium)
-            allocFunctor[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-            allocFunctor[1] = bstArray;
-            foundIndex = BSTArrayBase_AddUninitialized(&bstArray->count, allocFunctor, bstArray->capacity, 8u);  // src: GUESS (low)
-            if (foundIndex != 0xFFFFFFFFu)
-                ((unsigned long long*)*(void**)bstArray)[foundIndex] = *needle;
-        }
-    } catch (...) {
-        throw;
+    count = bstArray->count;
+    if (count) {
+        do {
+            if (foundIndex != 0xFFFFFFFFu) break;
+            foundIndex = idx;
+            if (((unsigned long long*)*(void**)bstArray)[idx] != *needle) foundIndex = 0xFFFFFFFFu;
+            idx++;
+        } while (idx < count);
+    }
+    if (foundIndex == 0xFFFFFFFFu) {
+        // Not found: append via the allocator functor (data ptr, owner).
+        void* allocFunctor[2];  // src: GUESS (medium)
+        allocFunctor[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+        allocFunctor[1] = bstArray;
+        foundIndex = BSTArrayBase_AddUninitialized(&bstArray->count, allocFunctor, bstArray->capacity, 8u);  // src: GUESS (low)
+        if (foundIndex != 0xFFFFFFFFu)
+            ((unsigned long long*)*(void**)bstArray)[foundIndex] = *needle;
     }
     return foundIndex;  // src: GUESS (low)
 }

@@ -36,7 +36,7 @@ struct HUDObject {
     clib::GFxValue root;                      // 10  GFxValue
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD long long Teardown();                    // sub_14093ba60
+    __declspec(noinline) long long Teardown();                    // sub_14093ba60
     SKD_METHOD HUDObject* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);        // sub_14093c120
 };
 

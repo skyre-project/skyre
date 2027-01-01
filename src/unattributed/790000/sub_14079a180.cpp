@@ -27,27 +27,23 @@ static_assert(sizeof(Struct_14079a180_self) == 0x20, "Struct_14079a180_self layo
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(struct ScrapArray* arr /* src: GUESS (medium) */);  // 140ce11f0
 
-extern "C" void sub_14079a180(Struct_14079a180_self* self /* src: GUESS (medium) */) {
-    try {
-        char** entries = (char**)self->entries;  // src: GUESS (medium) array of refcounted pointers at +0x8
-        unsigned int* count = (unsigned int*)&self->count;  // src: GUESS (medium) element count at +0x18
-        if (entries) {
-            if (*count) {
-                unsigned int remaining = *count;  // src: GUESS (high) loop counter over the element count
-                do {
-                    Struct_14079a180_entry* entry = (Struct_14079a180_entry*)*entries;  // src: GUESS (medium) current refcounted element
-                    // Drop one reference; the last owner releases through the object's vtable slot 0.
-                    if (entry && _InterlockedExchangeAdd((volatile long*)&entry->refCount, -1) == 1)
-                        ((PolymorphicObject*)entry)->DeletingDtor(1);
-                    ++entries;
-                    --remaining;
-                } while (remaining);
-            }
-            BSScrapArrayAllocator_Deallocate((ScrapArray*)self);
-            *count = 0;
+extern "C" void sub_14079a180(Struct_14079a180_self* self /* src: GUESS (medium) */) throw(...) {
+    char** entries = (char**)self->entries;  // src: GUESS (medium) array of refcounted pointers at +0x8
+    unsigned int* count = (unsigned int*)&self->count;  // src: GUESS (medium) element count at +0x18
+    if (entries) {
+        if (*count) {
+            unsigned int remaining = *count;  // src: GUESS (high) loop counter over the element count
+            do {
+                Struct_14079a180_entry* entry = (Struct_14079a180_entry*)*entries;  // src: GUESS (medium) current refcounted element
+                // Drop one reference; the last owner releases through the object's vtable slot 0.
+                if (entry && _InterlockedExchangeAdd((volatile long*)&entry->refCount, -1) == 1)
+                    ((PolymorphicObject*)entry)->DeletingDtor(1);
+                ++entries;
+                --remaining;
+            } while (remaining);
         }
-        BSTArrayBase_dtor_e0ca0(count);
-    } catch (...) {
-        throw;
+        BSScrapArrayAllocator_Deallocate((ScrapArray*)self);
+        *count = 0;
     }
+    BSTArrayBase_dtor_e0ca0(count);
 }

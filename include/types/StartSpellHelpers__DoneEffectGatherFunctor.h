@@ -25,12 +25,12 @@ static_assert(sizeof(StartSpellHelpers__DoneEffectGatherFunctor_vtbl) == 0x10, "
 struct StartSpellHelpers__DoneEffectGatherFunctor : public StartSpellHelpers__EffectGatherFunctor {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~StartSpellHelpers__DoneEffectGatherFunctor(); // slot 000
-    virtual SKD_METHOD int32_t Accept(ActiveEffect* obj__p) override; // slot 001  sub_1405d4380
+    virtual __declspec(noinline) int32_t Accept(ActiveEffect* obj__p) override; // slot 001  sub_1405d4380
 
     // flat union member was: const StartSpellHelpers__DoneEffectGatherFunctor_vtbl* vtbl; // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD StartSpellHelpers__DoneEffectGatherFunctor* Destruct_1405d4750(char flags /* src: GUESS (medium) */); // sub_1405d4750
+    __declspec(noinline) StartSpellHelpers__DoneEffectGatherFunctor* Destruct_1405d4750(char flags /* src: GUESS (medium) */); // sub_1405d4750
 };
 
 static_assert(sizeof(StartSpellHelpers__DoneEffectGatherFunctor) == 0x20, "StartSpellHelpers__DoneEffectGatherFunctor layout");

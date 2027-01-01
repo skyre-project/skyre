@@ -6,7 +6,7 @@
 #include "types/hkbExpressionCondition.h"
 #include <windows.h>
 #include <stdint.h>
-#include "types/Struct_140ab59a0.h"
+#include "types/hkCachedHashMap.h"
 #include "types/hkMemoryAllocator.h"
 #include "global_names.h"  // global names
 #include "types/hkbBehaviorGraph.h"
@@ -65,7 +65,7 @@ extern "C" const char str_1419c0018[];
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" hkStringBuf* hkStringBuf_ctor_ad430(char* dest, unsigned long long* a2);  // 140aad430
 extern "C" int hkStringBuf_replace_ae870(StrBuf* builder, const char* from, const char* to, int rtype);  // 140aae870
-extern "C" Struct_140ab59a0* hkCachedHashMap_ctor_b5560(void** out);  // 140ab5560
+extern "C" hkCachedHashMap* hkCachedHashMap_ctor_b5560(void** out);  // 140ab5560
 extern "C" void hkCachedHashMap_dtor_b55b0(char* a);  // 140ab55b0
 extern "C" void hkCachedHashMap_insert_b5b10(Tab140ab5b10* t, const char* key, void* val);
 extern "C" RefObj* hkbCompiledExpressionSet_ctor(void* mem);  // 140b1f8e0

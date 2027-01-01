@@ -22,17 +22,13 @@ struct Struct_1401c7dc0_fn {
     void* vtbl;                         // 00
     clib::BSTArray<void>* owner;        // 08
 };
-extern "C" bool sub_1401c7dc0(clib::BSTArray<void>* array /* src: GUESS (medium) */, unsigned index /* src: GUESS (medium) */, Struct_1401c7dc0_elem* elem /* src: GUESS (low) */) {
+extern "C" bool sub_1401c7dc0(clib::BSTArray<void>* array /* src: GUESS (medium) */, unsigned index /* src: GUESS (medium) */, Struct_1401c7dc0_elem* elem /* src: GUESS (low) */) throw(...) {
     Struct_1401c7dc0_fn allocFunctor;  // src: GUESS (medium) allocator functor pair (vtable, owner)
-    try {
-        allocFunctor.vtbl = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        allocFunctor.owner = array;
-        // BSTArrayBase::InsertSlot: grows storage through the allocator if capacity is exhausted
-        bool inserted = BSTArrayBase_InsertUninitialized(&array->size, &allocFunctor, array->data, array->capacity, index, 8);  // src: GUESS (medium)
-        if (inserted)
-            ((void**)array->data)[(unsigned long long)index] = elem->unk00;
-        return inserted;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    allocFunctor.vtbl = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+    allocFunctor.owner = array;
+    // BSTArrayBase::InsertSlot: grows storage through the allocator if capacity is exhausted
+    bool inserted = BSTArrayBase_InsertUninitialized(&array->size, &allocFunctor, array->data, array->capacity, index, 8);  // src: GUESS (medium)
+    if (inserted)
+        ((void**)array->data)[(unsigned long long)index] = elem->unk00;
+    return inserted;  // src: GUESS (low)
 }

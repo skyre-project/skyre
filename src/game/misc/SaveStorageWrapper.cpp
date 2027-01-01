@@ -1,6 +1,6 @@
 // SaveStorageWrapper: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/SaveStorageWrapper.h
-#include "types/Struct_140ec2310.h"
+#include "types/BSStorageDefs__StreamBuffer.h"
 #include "types/SaveBufferedWriter.h"
 #include "types/Struct_14063a310.h"
 #include "types/MemoryManager.h"
@@ -104,7 +104,7 @@ void SaveStorageWrapper::Destruct() {
     SKD_FN(14063a450);
     BSMemStorage* self = (BSMemStorage*)this;
     *(void**)self = SaveStorageWrapper_vftable;
-    Struct_140ec2310* buf = self->streamBuffer;  // src: GUESS (medium) -- UnkData*, holds buffer ptrs at +8/+0x10
+    BSStorageDefs__StreamBuffer* buf = self->streamBuffer;  // src: GUESS (medium) -- UnkData*, holds buffer ptrs at +8/+0x10
     if (buf && (unsigned long long)buf->head != ((unsigned long long)buf->buffer)) {
         self->useStreamBuffer = 0;
         unsigned numBytes = *(unsigned int*)&*(unsigned long long*)&buf->head - (unsigned)(*(unsigned long long*)&buf->buffer);  // src: GUESS (medium) -- pending byte count

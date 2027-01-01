@@ -355,18 +355,14 @@ BSGeometry* NiBoolInterpolator::GetSequenceInterpolator(float startTime /* src: 
 // sub_140f75fd0  name: NiBoolInterpolator::`scalar deleting destructor'  // src: LE_MAP (??_GNiBoolInterpolator@@UAEPAXI@Z, API3 amb_w1 Haiku 5.5 pick c1 (vtinherit, matcher candidates, single-name LE address; class precision on held-out truth 588/588 with truth among candidates, 625/625 counting CommonLib-vs-LE naming differences); was: NiBoolInterpolator::~NiBoolInterpolator (src: FNV_XBOX_PDB))
 NiBoolInterpolator* NiBoolInterpolator::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140f75fd0);
-    try {
-        volatile NiBoolData* boolData = this->boolData;
-        if (boolData && _InterlockedExchangeAdd((volatile long*)&*(volatile int*)&boolData->_refCount, -1) == 1)
-            ((NiRefObject*)boolData)->DeleteThis();
-        NiKeyBasedInterpolator_dtor_6e600((void**)this);
-        // bit 0 of flags requests the delete (scalar deleting dtor behaviour)
-        if ((flags & 1) != 0)
-            operator_delete_sized(this, 0x30);
-        return this;
-    } catch (...) {
-        throw;
-    }
+    volatile NiBoolData* boolData = this->boolData;
+    if (boolData && _InterlockedExchangeAdd((volatile long*)&*(volatile int*)&boolData->_refCount, -1) == 1)
+        ((NiRefObject*)boolData)->DeleteThis();
+    NiKeyBasedInterpolator_dtor_6e600((void**)this);
+    // bit 0 of flags requests the delete (scalar deleting dtor behaviour)
+    if ((flags & 1) != 0)
+        operator_delete_sized(this, 0x30);
+    return this;
 }
 
 // sub_140f75c80  name: NiBoolInterpolator::GetKeyType  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x3b of NiKeyBasedInterpolator; the LE vtable of the class has another number of slots; between two known ones equally many are open, and this is the function there; 4 of 6 other sourced functions in this slot have the name)

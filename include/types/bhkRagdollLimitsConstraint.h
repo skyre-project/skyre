@@ -117,7 +117,7 @@ struct bhkRagdollLimitsConstraint : public bhkConstraint {
     SKD_METHOD __int64 GetOrCreateCinfo(bool* wasNull /* src: GUESS (medium) */); // sub_1410ba570
     __declspec(noinline) void KillCinfo(bool releaseSerializable /* src: GUESS (low) */);           // sub_1410ba660
     __declspec(noinline) bhkRagdollLimitsConstraint* DeletingDtor(unsigned int flags /* src: GUESS (high) */) noexcept;       // sub_1410ba850
-    static SKD_METHOD bhkRagdollLimitsConstraint* Create_1410ba3a0(); // sub_1410ba3a0
+    static __declspec(noinline) bhkRagdollLimitsConstraint* Create_1410ba3a0(); // sub_1410ba3a0
     static __declspec(noinline) bhkRagdollLimitsConstraint* Create_1410ba720(); // sub_1410ba720
 };
 

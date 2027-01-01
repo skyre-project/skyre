@@ -87,7 +87,7 @@ struct MovementAgentPathFollowerVirtual {
     SKD_METHOD unsigned int ProcessFollowingVirtualPath(float* dt /* src: GUESS (high) */); // sub_14122a620
     SKD_METHOD void** DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */);       // sub_14122ac30
     SKD_METHOD void Destruct();                         // sub_141229c80
-    static SKD_METHOD void* GetPathFollowerName();      // sub_141229ed0
+    static __declspec(noinline) void* GetPathFollowerName();      // sub_141229ed0
 };
 
 static_assert(sizeof(MovementAgentPathFollowerVirtual) == 0x60, "MovementAgentPathFollowerVirtual layout");

@@ -10,15 +10,11 @@ extern "C" void* DAT_1420bc750;
 extern "C" void* DAT_1420bc728;
 extern "C" char DAT_14190d2a8[];
 
-extern "C" void** sub_1417acdd0() {
-  try {
+extern "C" void** sub_1417acdd0() throw(...) {
     if (((g_JournalInputMapping_RemapValue_Type >> 6) & 1) != 0) {
-      GFxValue_ObjectInterface_ObjectRelease((void*)g_JournalInputMapping_RemapValue_pObjectInterface, (char*)&g_JournalInputMapping_RemapValue_pObjectInterface, (int*)g_JournalInputMapping_RemapValue_Value);
-      g_JournalInputMapping_RemapValue_pObjectInterface = 0;
+  GFxValue_ObjectInterface_ObjectRelease((void*)g_JournalInputMapping_RemapValue_pObjectInterface, (char*)&g_JournalInputMapping_RemapValue_pObjectInterface, (int*)g_JournalInputMapping_RemapValue_Value);
+  g_JournalInputMapping_RemapValue_pObjectInterface = 0;
     }
-  } catch (...) {
-    throw;
-  }
   g_JournalInputMapping_RemapHandler = (void*)BSTEventSink_InputEvent_Ptr_vftable;
   return (void**)BSTEventSink_InputEvent_Ptr_vftable;
 }

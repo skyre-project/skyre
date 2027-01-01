@@ -1,4 +1,4 @@
-// NiControllerSequence__InterpArrayItem -- the class owns functions of the original (names from its link map / debug information); its members are not known yet.
+// NiControllerSequence__InterpArrayItem -- the class owns functions of the original (names from its link map / debug information); its members are known in part (below).
 // Declares the methods of src/netimmerse/NiAnimation/NiControllerSequence__InterpArrayItem.cpp;
 // keep it in step with the class file.
 #pragma once
@@ -12,4 +12,11 @@ struct NiControllerSequence__InterpArrayItem {
     SKD_METHOD long long RegisterStreamables(long long arg /* src: GUESS (low) */); // sub_140f59920
     SKD_METHOD int SaveBinary(void* target__p);         // sub_140f59970
     SKD_METHOD bool IsEqual(void* recordB__p);          // sub_140f59ab0
+
+    // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
+    void* interpolator;                       // 00  src: GUESS (medium)
+    void* unk08;                              // 08
+    unsigned char _pad_10[0x9];
+    unsigned char priority[0x7];              // 19  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
+static_assert(offsetof(NiControllerSequence__InterpArrayItem, priority) == 0x19, "NiControllerSequence__InterpArrayItem layout");

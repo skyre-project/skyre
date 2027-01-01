@@ -51,44 +51,40 @@ static_assert(sizeof(Struct_141263540_s) == 0x90, "Struct_141263540_s layout");
 extern "C" void FixedString_Append_702c0(void*, void*, unsigned long long);  // 1412702c0
 extern "C" void FixedString_Append_71060(void*, void*, unsigned long long);  // 141271060
 
-extern "C" __int64 sub_141263540(__int64 dest /* src: GUESS (medium) */, Struct_141263540_s* s) {
+extern "C" __int64 sub_141263540(__int64 dest /* src: GUESS (medium) */, Struct_141263540_s* s) throw(...) {
     Struct_141263540_p* p = (Struct_141263540_p*)dest;
-    try {
-        p->firstBegin = 0;
-        p->firstEnd = 0;
-        p->firstLimit = 0;
-        p->firstLength = 0;
-        p->firstBuffer = 0;
-        p->firstEnd = p->firstBegin;
-        void* unk00 = s->firstBegin;
-        if (s->firstLimit == unk00)
-            unk00 = &s->firstBuffer;
-        FixedString_Append_702c0(p, unk00, s->firstLength);
+    p->firstBegin = 0;
+    p->firstEnd = 0;
+    p->firstLimit = 0;
+    p->firstLength = 0;
+    p->firstBuffer = 0;
+    p->firstEnd = p->firstBegin;
+    void* unk00 = s->firstBegin;
+    if (s->firstLimit == unk00)
+        unk00 = &s->firstBuffer;
+    FixedString_Append_702c0(p, unk00, s->firstLength);
 
-        p->secondBegin = 0;
-        p->secondEnd = 0;
-        p->secondLimit = 0;
-        p->secondLength = 0;
-        p->secondBuffer = 0;
-        p->secondEnd = p->secondBegin;
-        void* unk30 = s->secondBegin;
-        if (s->secondLimit == unk30)
-            unk30 = &s->secondBuffer;
-        FixedString_Append_702c0(&p->secondBegin, unk30, s->secondLength);
+    p->secondBegin = 0;
+    p->secondEnd = 0;
+    p->secondLimit = 0;
+    p->secondLength = 0;
+    p->secondBuffer = 0;
+    p->secondEnd = p->secondBegin;
+    void* unk30 = s->secondBegin;
+    if (s->secondLimit == unk30)
+        unk30 = &s->secondBuffer;
+    FixedString_Append_702c0(&p->secondBegin, unk30, s->secondLength);
 
-        p->unk60 = s->unk60;
-        p->thirdBegin = 0;
-        p->thirdEnd = 0;
-        p->thirdLimit = 0;
-        p->thirdLength = 0;
-        p->thirdBuffer = 0;
-        p->thirdEnd = p->thirdBegin;
-        void* unk68 = s->thirdBegin;
-        if (s->thirdLimit == unk68)
-            unk68 = &s->thirdBuffer;
-        FixedString_Append_71060(&p->thirdBegin, unk68, s->thirdLength);
-    } catch (...) {
-        throw;
-    }
+    p->unk60 = s->unk60;
+    p->thirdBegin = 0;
+    p->thirdEnd = 0;
+    p->thirdLimit = 0;
+    p->thirdLength = 0;
+    p->thirdBuffer = 0;
+    p->thirdEnd = p->thirdBegin;
+    void* unk68 = s->thirdBegin;
+    if (s->thirdLimit == unk68)
+        unk68 = &s->thirdBuffer;
+    FixedString_Append_71060(&p->thirdBegin, unk68, s->thirdLength);
     return dest;
 }

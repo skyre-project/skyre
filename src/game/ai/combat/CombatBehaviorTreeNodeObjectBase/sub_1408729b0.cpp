@@ -6,7 +6,7 @@
 
 extern "C" char DAT_1417e16e8[];
 
-extern "C" bool BSTArrayBase_InsertUninitialized(void* count, void* alloc, void* data, unsigned int cap, unsigned int index, int elem);  // 140ce0ab0
+extern "C" bool BSTArrayBase_InsertUninitialized(void* count, void* alloc, void* data, unsigned int cap, unsigned int index, int elem) throw(...);  // 140ce0ab0
 
 namespace {
 struct AllocFunctor {
@@ -15,13 +15,9 @@ struct AllocFunctor {
 };
 }
 
-extern "C" bool sub_1408729b0(clib::BSTArray<void>* self /* src: GUESS (medium) */, unsigned index /* src: GUESS (low) */) {
-    try {
-        AllocFunctor f;  // src: GUESS (medium) allocator functor passed by address
-        f.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        f.owner = self;
-        return BSTArrayBase_InsertUninitialized(&self->size, &f, self->data, self->capacity, index, 0x10);
-    } catch (...) {
-        throw;
-    }
+extern "C" bool sub_1408729b0(clib::BSTArray<void>* self /* src: GUESS (medium) */, unsigned index /* src: GUESS (low) */) noexcept {
+    AllocFunctor f;  // src: GUESS (medium) allocator functor passed by address
+    f.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+    f.owner = self;
+    return BSTArrayBase_InsertUninitialized(&self->size, &f, self->data, self->capacity, index, 0x10);
 }

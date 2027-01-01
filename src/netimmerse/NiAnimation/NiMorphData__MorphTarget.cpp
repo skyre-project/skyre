@@ -62,13 +62,9 @@ void NiMorphData__MorphTarget::ReplaceTargetVerts(void* newValue__p) {
     SKD_FN(140f819c0);
     NiMorphData__MorphTarget* slot /* src: GUESS (medium) */ = this;
     Opaque_140f819c0_newValue* newValue /* src: GUESS (medium) */ = (Opaque_140f819c0_newValue*)newValue__p;
-    try {
-        Opaque_140f819c0_newValue* oldValue = (Opaque_140f819c0_newValue*)slot->targetVerts;  // src: GUESS (high)
-        MemoryManager::Instance().Deallocate(oldValue, 0);
-        slot->targetVerts = newValue;
-    } catch (...) {
-        throw;
-    }
+    Opaque_140f819c0_newValue* oldValue = (Opaque_140f819c0_newValue*)slot->targetVerts;  // src: GUESS (high)
+    MemoryManager::Instance().Deallocate(oldValue, 0);
+    slot->targetVerts = newValue;
 }
 
 // sub_140f81a50  name: NiMorphData::MorphTarget::LoadBinary  // src: FO4_PDB (order: between 140f819c0 and 140f81fb0; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 170, here 233)

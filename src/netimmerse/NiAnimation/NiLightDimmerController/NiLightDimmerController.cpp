@@ -54,13 +54,6 @@ static_assert(sizeof(Struct_140f7f040_rtti) == 0x10, "Struct_140f7f040_rtti layo
 extern "C" void NiFloatInterpController_CopyMembers();  // 140f97ed0
 extern "C" unsigned int DAT_14369a278;
 extern "C" char DAT_141a59d88[];
-namespace {
-struct TagRestore {
-    unsigned* p;
-    unsigned v;
-    ~TagRestore() { *p = v; }
-};
-}
 extern "C" void NiFloatInterpController_RegisterStreamables();  // 140f97f00
 extern "C" void NiFloatInterpController_IsEqual();  // 140f97f20
 namespace {
@@ -93,21 +86,10 @@ static_assert(sizeof(Struct_140f7f0b0_tls) == 0x770, "Struct_140f7f0b0_tls layou
 // sub_140f7eca0: TLS-tagged allocate of 0x50-byte NiLightDimmerController, set vtable, init via sub_140f97ed0.
 NiLightDimmerController* NiLightDimmerController::Clone(void* kCloning /* name src: FO4_PDB */) {
     SKD_FN(140f7eca0);
-    unsigned* tagSlot = &tls_memContext;  // src: GUESS (medium)
-    unsigned oldTag = *tagSlot;  // src: GUESS (medium)
-    *tagSlot = MC_GB_ANIMATION;
-    TagRestore tagGuard = {tagSlot, oldTag};  // src: GUESS (low)
-    NiLightDimmerController* allocation = (NiLightDimmerController*)MemoryManager::Instance().Allocate(0x50, 0, false);  // src: GUESS (medium)
-    NiLightDimmerController* result;  // src: GUESS (medium)
-    if (allocation) {
-        allocation->NiFloatInterpController::Construct();
-        (*(void**)allocation) = NiLightDimmerController_vftable;  // vtable store at offset 0
-        result = allocation;
-    } else {
-        result = nullptr;
-    }
-    ((void (*)(void*, void*, void*))NiFloatInterpController_CopyMembers)(this, result, kCloning);
-    return result;
+    AutoMemContext context(MC_GB_ANIMATION);
+    NiLightDimmerController* clone = (NiLightDimmerController*)new made::NiLightDimmerController;
+    ((void (*)(void*, void*, void*))NiFloatInterpController_CopyMembers)(this, clone, kCloning);
+    return clone;
 }
 
 // sub_140f7eda0  name: NiLightDimmerController::RegisterStreamables  // src: FO4_PDB (NiLightDimmerController::RegisterStreamables, Diaphora partial match (Local affinity, ratio 0.835), agrees with candidate rank 1)

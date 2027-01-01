@@ -3,7 +3,7 @@
 // sub_140e1e770: parser step; caches a field, decodes a flag byte into a1+0x1c, emits helper calls, tail-calls sub_140e1d800.
 #include "types/GFxFontData.h"
 #include "types/GMemoryHeap.h"
-#include "types/Struct_140d271d0.h"
+#include "types/GFxStream.h"
 #include <windows.h>
 #include "global_names.h"  // global names
 
@@ -27,41 +27,41 @@ extern "C" char DAT_141a3e3b0[];
 extern "C" char DAT_141a3e3d0[];
 extern "C" char DAT_141a3e3e0[];
 
-extern "C" void* GFxStream_ReadStringWithLength_79730(Struct_140d271d0* a, void* b);  // 140d79730
+extern "C" void* GFxStream_ReadStringWithLength_79730(GFxStream* a, void* b);  // 140d79730
 extern "C" void GFxLogBase_LogParse_634c0(void);  // 140d634c0
 extern "C" bool GFxStream_IsVerboseParse(char* a);  // 140d782a0
 extern "C" void GFxStream_PopulateBuffer1(char* a);  // 140d78530
-extern "C" unsigned short* GFxFontData_ReadCodeTable(GFxFontData* a, Struct_140d271d0* b);  // 140e1d800
+extern "C" unsigned short* GFxFontData_ReadCodeTable(GFxFontData* a, GFxStream* b);  // 140e1d800
 
-extern "C" unsigned short* sub_140e1e770(GFxFontData* self, Struct_140d271d0* object /* src: GUESS (low) */, int tagType) {
+extern "C" unsigned short* sub_140e1e770(GFxFontData* self, GFxStream* object /* src: GUESS (low) */, int tagType) {
     if (self->Name) {
         GMemoryHeap* o = GMemory_pGlobalHeap;
         o->vtbl->Free(o, self->Name);
         self->Name = 0;
     }
     self->Name = GFxStream_ReadStringWithLength_79730(object, ((Struct_140e1e770_a2*)object)->heap);
-    unsigned int unk4C = object->bufferPosition;
-    int firstBytesLeft = object->bufferedSize - (int)unk4C;
-    object->unusedBitCount = 0;
+    unsigned int unk4C = object->Pos;
+    int firstBytesLeft = object->DataSize - (int)unk4C;
+    object->UnusedBits = 0;
     if (firstBytesLeft < 1) {
         GFxStream_PopulateBuffer1((char*)object);
-        unk4C = object->bufferPosition;
+        unk4C = object->Pos;
     }
     unsigned long long firstPosition = unk4C;
     unsigned int secondPosition = unk4C + 1;
-    char ch = *(char*)(firstPosition + (char*)object->buffer);
-    object->bufferPosition = secondPosition;
+    char ch = *(char*)(firstPosition + (char*)object->pBuffer);
+    object->Pos = secondPosition;
     unsigned char c2 = 0;
     if (tagType == 0x3E) {
-        int secondBytesLeft = object->bufferedSize - (int)secondPosition;
-        object->unusedBitCount = 0;
+        int secondBytesLeft = object->DataSize - (int)secondPosition;
+        object->UnusedBits = 0;
         if (secondBytesLeft < 1) {
             GFxStream_PopulateBuffer1((char*)object);
-            secondPosition = object->bufferPosition;
+            secondPosition = object->Pos;
         }
         unsigned long long secondOffset = secondPosition;
-        c2 = *(char*)(secondOffset + (char*)object->buffer);
-        object->bufferPosition = secondPosition + 1;
+        c2 = *(char*)(secondOffset + (char*)object->pBuffer);
+        object->Pos = secondPosition + 1;
     }
     unsigned int flags = self->Flags;
     unsigned int encodedFlags;

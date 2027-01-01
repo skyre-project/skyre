@@ -16,19 +16,15 @@ struct AllocFunctor {
 };
 }
 
-extern "C" bool sub_14090d5b0(clib::BSTArray<void>* self, unsigned index /* src: GUESS (medium) element index */, unsigned* value /* src: GUESS (medium) pointer to value to store */) {
+extern "C" bool sub_14090d5b0(clib::BSTArray<void>* self, unsigned index /* src: GUESS (medium) element index */, unsigned* value /* src: GUESS (medium) pointer to value to store */) throw(...) {
     bool ok;  // src: GUESS (medium) success flag returned by grow helper
-    try {
-        AllocFunctor allocator(((char*)self));  // src: GUESS (low) allocator functor passed to grow helper
-        ok = BSTArrayBase_InsertUninitialized(&self->size, &allocator, self->data,
-                                              self->capacity, index, 4);
-        if (ok) {
-            char* data = (char*)self->data;  // src: GUESS (medium) array element storage
-            unsigned elemValue = *value;  // src: GUESS (medium) value to store
-            *(unsigned*)(data + 4 * (uint64_t)index) = elemValue;
-        }
-    } catch (...) {
-        throw;
+    AllocFunctor allocator(((char*)self));  // src: GUESS (low) allocator functor passed to grow helper
+    ok = BSTArrayBase_InsertUninitialized(&self->size, &allocator, self->data,
+                                          self->capacity, index, 4);
+    if (ok) {
+        char* data = (char*)self->data;  // src: GUESS (medium) array element storage
+        unsigned elemValue = *value;  // src: GUESS (medium) value to store
+        *(unsigned*)(data + 4 * (uint64_t)index) = elemValue;
     }
     return ok;
 }

@@ -1,5 +1,6 @@
 // CombatInventoryItemOneHandedBlock: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatInventoryItemOneHandedBlock.h
+#include "static_name_hash.h"
 #include "types/Struct_14082e1e0.h"
 #include "types/MemoryManager.h"
 #include "types/TESBoundObject.h"
@@ -34,9 +35,6 @@ extern "C" CombatInventoryItem* CombatEquipment_GetItem(void* p, unsigned int v)
 extern "C" int DAT_143254414;
 extern "C" unsigned DAT_143254410;
 extern "C" unsigned DAT_14369a278;
-extern "C" unsigned int BSCRC32_Hash(const char* s);  // 140854f50
-extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 
 // sub_14082e0e0  name: CombatInventoryItemOneHandedBlock::CombatInventoryItemOneHandedBlock  // src: LE_MAP (??0CombatInventoryItemOneHandedBlock@@QAE@PAVTESForm@@MM@Z, LE matcher vtref pair, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
 // sub_14082e0e0: CombatInventoryItemOneHandedBlock-style ctor; base init, store float at +0x30, set vftable, return this
@@ -107,24 +105,8 @@ float CombatInventoryItemOneHandedBlock::CalculateScore_14082e130() {
 }
 
 // sub_14082fb50  name: CombatInventoryItemOneHandedBlock::GetObjectType  // src: LE_MAP (?GetObjectType@CombatInventoryItemOneHandedBlock@@UBEIXZ, matched by vtable slot 0x2 of CombatInventoryItemOneHandedBlock)
-// sub_14082fb50: thread-local-epoch-guarded lazy init of a cached name hash (CombatInventoryItemOneHandedBlock).
 unsigned CombatInventoryItemOneHandedBlock::GetObjectType_14082fb50() {
     SKD_FN(14082fb50);
-    try {
-        unsigned idx = g_tls_index;  // src: GUESS (medium) (TLS slot index)
-        // per-thread block, indexed by TLS slot
-        ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)idx * 8);  // src: GUESS (medium) (per-thread data block)
-        // cached value is valid while the guard epoch has not advanced past this thread's epoch
-        if (CombatInventoryItemOneHandedBlock_GetObjectType_2fb50_guard <= tls->initThreadEpoch)
-            return CombatInventoryItemOneHandedBlock_GetObjectType_2fb50_static_int;
-        crt_Init_thread_header(&CombatInventoryItemOneHandedBlock_GetObjectType_2fb50_guard);
-        // another thread already computed the value while we waited for the lock
-        if (CombatInventoryItemOneHandedBlock_GetObjectType_2fb50_guard != -1)
-            return CombatInventoryItemOneHandedBlock_GetObjectType_2fb50_static_int;
-        CombatInventoryItemOneHandedBlock_GetObjectType_2fb50_static_int = BSCRC32_Hash("CombatInventoryItemOneHandedBlock");
-        crt_Init_thread_footer(&CombatInventoryItemOneHandedBlock_GetObjectType_2fb50_guard);
-        return CombatInventoryItemOneHandedBlock_GetObjectType_2fb50_static_int;
-    } catch (...) {
-        throw;
-    }
+    static const unsigned type = BSCRC32_Hash("CombatInventoryItemOneHandedBlock");
+    return type;
 }

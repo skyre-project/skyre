@@ -1,6 +1,6 @@
 // name: CompactingStore::Compact  // src: GUESS (confidence: medium) (allocates a handle, trims the arena via ReclaimPool under a spinlock, then finalizes the handle)
 // sub_140ce5570: allocates/initializes handle via sub_140ce4c40, trims arena under spinlock, and returns sub_140ce49c0 result.
-#include "types/Struct_140ce4c40.h"
+#include "types/CompactingStore__Store.h"
 #include <windows.h>
 #include <intrin.h>
 struct Opaque_140ce5570_a4;
@@ -41,14 +41,14 @@ struct SpinLockGuard {
 };
 }
 
-extern "C" long long sub_140ce5570(Struct_140ce4c40* self /* src: GUESS (medium) */, Opaque_140ce5570_a2* a2, Opaque_140ce5570_a3* a3, Opaque_140ce5570_a4* size /* src: GUESS (low) */, unsigned int alignment /* src: GUESS (low) */) {
+extern "C" long long sub_140ce5570(CompactingStore__Store* self /* src: GUESS (medium) */, Opaque_140ce5570_a2* a2, Opaque_140ce5570_a3* a3, Opaque_140ce5570_a4* size /* src: GUESS (low) */, unsigned int alignment /* src: GUESS (low) */) {
     HandleGuard hg;  // src: GUESS (medium)
     if (CompactingStore_Store_Allocate(self, a2, a3, &hg.p, (unsigned long long)size, alignment, nullptr, true, true)) {
         {
             // Lock guards the thread-id marker and the arena trim below.
             SpinLockGuard slg((volatile long*)&self->lock);  // src: GUESS (medium)
             self->currentThread = GetCurrentThreadId();
-            CompactingStore_Store_RequestCompact(self, self->reserveEnd - self->reserveStart);
+            CompactingStore_Store_RequestCompact(self, self->storeBlockMin - (*(uint64_t*)&self->allocBase));
             self->currentThread = 0;
         }
         volatile long* handle = hg.p;  // src: GUESS (medium)

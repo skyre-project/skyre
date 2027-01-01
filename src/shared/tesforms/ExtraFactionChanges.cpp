@@ -310,71 +310,69 @@ bool ExtraFactionChanges::HasFactionRankNone(TESFaction* key /* src: GUESS (high
 // each matching entry's +8 byte 0xff, append missing keys (also marked), under TLS tag 0x61.
 void ExtraFactionChanges::ExpelFromAllFactions(TESNPC* src /* src: GUESS (medium) */) {
     SKD_FN(140185ce0);
-    try {
-        unsigned* tagSlot = &tls_memContext;  // src: GUESS (medium)
-        unsigned savedTag = *tagSlot;  // src: GUESS (medium)
-        *tagSlot = MC_GAME_EXTRADATA;
-        bool sawDst = false;  // src: GUESS (low)
-        long long* srcIt = ((int)src->factions.size == 0) ? 0 : (long long*)src->factions.data;  // src: GUESS (medium)
+    unsigned* tagSlot = &tls_memContext;  // src: GUESS (medium)
+    unsigned savedTag = *tagSlot;  // src: GUESS (medium)
+    *tagSlot = MC_GAME_EXTRADATA;
+    bool sawDst = false;  // src: GUESS (low)
+    long long* srcIt = ((int)src->factions.size == 0) ? 0 : (long long*)src->factions.data;  // src: GUESS (medium)
 
-        while (true) {
-            long long* srcEnd = (src->factions.size == 0) ? 0  // src: GUESS (medium)
-                                                          : (long long*)((unsigned long long)src->factions.size * 0x10 + (long long)src->factions.data);
-            if (srcEnd == srcIt) {
-                Struct_140185ce0_dstIt* dstIt = (Struct_140185ce0_dstIt*)(((int)this->factionChanges.size == 0) ? 0 : (long long)this->factionChanges.data);  // src: GUESS (medium)
-                while (true) {
-                    long long dstEnd = (this->factionChanges.size == 0) ? 0  // src: GUESS (medium)
-                                                                        : (long long)((unsigned long long)this->factionChanges.size * 0x10 + (long long)this->factionChanges.data);
-                    if (dstEnd == (long long)dstIt) break;
-                    dstIt->rank = 0xff;
-                    dstIt = (Struct_140185ce0_dstIt*)(&dstIt->nextEntry);
-                }
-                *tagSlot = savedTag;
-                return;
+    while (true) {
+        long long* srcEnd = (src->factions.size == 0) ? 0  // src: GUESS (medium)
+                                                      : (long long*)((unsigned long long)src->factions.size * 0x10 + (long long)src->factions.data);
+        if (srcEnd == srcIt) {
+            Struct_140185ce0_dstIt* dstIt = (Struct_140185ce0_dstIt*)(((int)this->factionChanges.size == 0) ? 0 : (long long)this->factionChanges.data);  // src: GUESS (medium)
+            while (true) {
+                long long dstEnd = (this->factionChanges.size == 0) ? 0  // src: GUESS (medium)
+                                                                    : (long long)((unsigned long long)this->factionChanges.size * 0x10 + (long long)this->factionChanges.data);
+                if (dstEnd == (long long)dstIt) break;
+                dstIt->rank = 0xff;
+                dstIt = (Struct_140185ce0_dstIt*)(&dstIt->nextEntry);
             }
-            s64 key = *srcIt;  // src: GUESS (medium)
-            if (key != 0) {
-                *tagSlot = MC_GAME_EXTRADATA;
-                bool foundKey = false;  // src: GUESS (low)
-                s64* dstBase = (s64*)&this->factionChanges.data;  // src: GUESS (medium)
-                long long* dstScan = ((int)this->factionChanges.size == 0) ? 0 : (long long*)(*dstBase);  // src: GUESS (medium)
-                bool matched = false;  // src: GUESS (low)
-                do {
-                    bool keepScanning;  // src: GUESS (low)
-                    if (foundKey) {
-                        keepScanning = false;
-                    } else {
-                        sawDst = true;
-                        long long* dstScanEnd = (this->factionChanges.size == 0) ? 0  // src: GUESS (medium)
-                                                                                 : (long long*)((unsigned long long)this->factionChanges.size * 0x10 + *dstBase);
-                        keepScanning = (dstScanEnd != dstScan);
-                    }
-                    if (sawDst) sawDst = false;
-                    if (!keepScanning) {
-                        matched = foundKey;
-                        break;
-                    }
-                    foundKey = (*dstScan == key);
-                    if (foundKey) ((Struct_140185ce0_dstScan*)dstScan)->rank = 0xff;
-                    dstScan = dstScan + 2;
-                } while (true);
-
-                if (!matched) {
-                    AllocFunctorH allocFn;  // src: GUESS (medium)
-                    allocFn.vtbl = &BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-                    allocFn.arr = dstBase;
-                    unsigned newIndex = ((unsigned int (*)(void*, void*, unsigned int, unsigned int))BSTArrayBase_AddUninitialized)(&this->factionChanges.size, &allocFn, this->factionChanges.capacity, 0x10);  // src: GUESS (medium)
-                    if (newIndex != 0xffffffff) {
-                        Struct_140185ce0_newEntry* newEntry = (Struct_140185ce0_newEntry*)((unsigned long long)newIndex * 0x10 + *dstBase);  // src: GUESS (medium)
-                        newEntry->faction = key;
-                        newEntry->rank = 0xff;
-                    }
-                }
-            }
-            *tagSlot = MC_GAME_EXTRADATA;
-            srcIt = srcIt + 2;
+            *tagSlot = savedTag;
+            return;
         }
-    } catch (...) { throw; }
+        s64 key = *srcIt;  // src: GUESS (medium)
+        if (key != 0) {
+            *tagSlot = MC_GAME_EXTRADATA;
+            bool foundKey = false;  // src: GUESS (low)
+            s64* dstBase = (s64*)&this->factionChanges.data;  // src: GUESS (medium)
+            long long* dstScan = ((int)this->factionChanges.size == 0) ? 0 : (long long*)(*dstBase);  // src: GUESS (medium)
+            bool matched = false;  // src: GUESS (low)
+            do {
+                bool keepScanning;  // src: GUESS (low)
+                if (foundKey) {
+                    keepScanning = false;
+                } else {
+                    sawDst = true;
+                    long long* dstScanEnd = (this->factionChanges.size == 0) ? 0  // src: GUESS (medium)
+                                                                             : (long long*)((unsigned long long)this->factionChanges.size * 0x10 + *dstBase);
+                    keepScanning = (dstScanEnd != dstScan);
+                }
+                if (sawDst) sawDst = false;
+                if (!keepScanning) {
+                    matched = foundKey;
+                    break;
+                }
+                foundKey = (*dstScan == key);
+                if (foundKey) ((Struct_140185ce0_dstScan*)dstScan)->rank = 0xff;
+                dstScan = dstScan + 2;
+            } while (true);
+
+            if (!matched) {
+                AllocFunctorH allocFn;  // src: GUESS (medium)
+                allocFn.vtbl = &BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+                allocFn.arr = dstBase;
+                unsigned newIndex = ((unsigned int (*)(void*, void*, unsigned int, unsigned int))BSTArrayBase_AddUninitialized)(&this->factionChanges.size, &allocFn, this->factionChanges.capacity, 0x10);  // src: GUESS (medium)
+                if (newIndex != 0xffffffff) {
+                    Struct_140185ce0_newEntry* newEntry = (Struct_140185ce0_newEntry*)((unsigned long long)newIndex * 0x10 + *dstBase);  // src: GUESS (medium)
+                    newEntry->faction = key;
+                    newEntry->rank = 0xff;
+                }
+            }
+        }
+        *tagSlot = MC_GAME_EXTRADATA;
+        srcIt = srcIt + 2;
+    }
 }
 
 // sub_140185eb0  name: ExtraFactionChanges::AddFactionChanges  // src: FO4_PDB (?AddFactionChanges@ExtraFactionChanges@@QEAAXAEBV?$BSTArray@UFACTION_RANK@@VBSTArrayHeapAllocator@@@@@Z, matched within its source file (tools: small pool), confidence: medium: score 17.3, gap 8.8)

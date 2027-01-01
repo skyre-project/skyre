@@ -37,27 +37,23 @@ long long BSGrassShaderProperty::CopyMembers(BSGrassShaderProperty* dst /* src: 
 void BSGrassShaderProperty::GrowFadeAlphas(int count /* src: GUESS (high) */) {
     SKD_FN(14151dbf0);
     if (count) {
-        try {
-            unsigned oldCount = this->fadeAlphas.size;  // src: GUESS (medium) (current element count)
-            if ((unsigned)(count - 1) >= oldCount) {
-                unsigned added = (unsigned)count - oldCount;  // src: GUESS (medium) (number of new entries)
-                clib::BSTArray<void>* fadeArray = (clib::BSTArray<void>*)&this->fadeAlphas;  // src: GUESS (medium) (fadeAlphas BSTArray storage)
-                AllocFunctor allocator;  // src: GUESS (medium) (grow-callback functor)
-                allocator.vt = (void**)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-                allocator.arr = (char*)fadeArray;
-                if (BSTArrayBase_SetAllocSize(&this->fadeAlphas.size, &allocator,
-                                              fadeArray->capacity, oldCount + added, 4)) {
-                    unsigned curSize = fadeArray->size;  // src: GUESS (medium) (current size before append)
-                    unsigned* dst = (unsigned*)((*(char**)&fadeArray->data)) + curSize;  // src: GUESS (medium) (first new slot)
-                    if (added) {
-                        for (unsigned k = added; k; --k)  // src: GUESS (low) (loop counter)
-                            *dst++ = 0x3F800000u;  // 1.0f fill
-                    }
-                    fadeArray->size = fadeArray->size + added;
+        unsigned oldCount = this->fadeAlphas.size;  // src: GUESS (medium) (current element count)
+        if ((unsigned)(count - 1) >= oldCount) {
+            unsigned added = (unsigned)count - oldCount;  // src: GUESS (medium) (number of new entries)
+            clib::BSTArray<void>* fadeArray = (clib::BSTArray<void>*)&this->fadeAlphas;  // src: GUESS (medium) (fadeAlphas BSTArray storage)
+            AllocFunctor allocator;  // src: GUESS (medium) (grow-callback functor)
+            allocator.vt = (void**)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+            allocator.arr = (char*)fadeArray;
+            if (BSTArrayBase_SetAllocSize(&this->fadeAlphas.size, &allocator,
+                                          fadeArray->capacity, oldCount + added, 4)) {
+                unsigned curSize = fadeArray->size;  // src: GUESS (medium) (current size before append)
+                unsigned* dst = (unsigned*)((*(char**)&fadeArray->data)) + curSize;  // src: GUESS (medium) (first new slot)
+                if (added) {
+                    for (unsigned k = added; k; --k)  // src: GUESS (low) (loop counter)
+                        *dst++ = 0x3F800000u;  // 1.0f fill
                 }
+                fadeArray->size = fadeArray->size + added;
             }
-        } catch (...) {
-            throw;
         }
     }
 }

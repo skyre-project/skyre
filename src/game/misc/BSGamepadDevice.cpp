@@ -153,40 +153,36 @@ BSGamepadDevice* BSGamepadDevice::DeletingDtor(unsigned int deleteFlags /* src: 
 void** BSGamepadDevice::Destruct_140e12230() {
     SKD_FN(140e12230);
     BSPCOrbisGamepadDevice* const self_ = (BSPCOrbisGamepadDevice*)this;  // src: GUESS (medium) (typed view of the object being destroyed)
-    try {
-        BSInputDevice* self = this;  // src: GUESS (medium) (raw base for offset-based calls)
-        // Each pair: release the held buffer if set (BSTArrayBase::FreeBuffer), clear its size, then tear down both.
-        if ((self_->pendingUnregisters).data) {
-            BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)(&((Struct_140e12230_self*)self)->pendingUnregisters));
-            (self_->pendingUnregisters).size = 0;
-        }
-        BSTArrayBase_dtor_e0ca0(((Struct_140e12230_self*)self)->unregisterCount);
-        BSTArrayHeapAllocator_dtor(&((Struct_140e12230_self*)self)->pendingUnregisters);
-
-        if ((self_->pendingRegisters).data) {
-            BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)(&((Struct_140e12230_self*)self)->pendingRegisters));
-            (self_->pendingRegisters).size = 0;
-        }
-        BSTArrayBase_dtor_e0ca0(((Struct_140e12230_self*)self)->registerCount);
-        BSTArrayHeapAllocator_dtor(&((Struct_140e12230_self*)self)->pendingRegisters);
-
-        if ((self_->sinks).data) {
-            BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)(&((Struct_140e12230_self*)self)->sinks));
-            (self_->sinks).size = 0;
-        }
-        BSTArrayBase_dtor_e0ca0(((Struct_140e12230_self*)self)->sinkCount);
-        BSTArrayHeapAllocator_dtor(&((Struct_140e12230_self*)self)->sinks);
-
-        // Reset vtable to this class's table, then destroy base sub-objects.
-        *(void**)self = BSInputDevice_vftable;
-        self->ClearButtonMaps();  // BSInputDevice::ClearButtonMaps
-        BSInputDevice_FreeEntryTable(SCATTER_BODY(&self->buttonNameIDMap));  // BSInputDevice::FreeEntryTable
-        BSTHashMap_dtor_fbf10(SCATTER_BODY(&self->deviceButtons));  // BSInputPoolArray::Clear
-        *(void**)self = BSIInputDevice_vftable;
-        return (void**)BSIInputDevice_vftable;
-    } catch (...) {
-        throw;
+    BSInputDevice* self = this;  // src: GUESS (medium) (raw base for offset-based calls)
+    // Each pair: release the held buffer if set (BSTArrayBase::FreeBuffer), clear its size, then tear down both.
+    if ((self_->pendingUnregisters).data) {
+        BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)(&((Struct_140e12230_self*)self)->pendingUnregisters));
+        (self_->pendingUnregisters).size = 0;
     }
+    BSTArrayBase_dtor_e0ca0(((Struct_140e12230_self*)self)->unregisterCount);
+    BSTArrayHeapAllocator_dtor(&((Struct_140e12230_self*)self)->pendingUnregisters);
+
+    if ((self_->pendingRegisters).data) {
+        BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)(&((Struct_140e12230_self*)self)->pendingRegisters));
+        (self_->pendingRegisters).size = 0;
+    }
+    BSTArrayBase_dtor_e0ca0(((Struct_140e12230_self*)self)->registerCount);
+    BSTArrayHeapAllocator_dtor(&((Struct_140e12230_self*)self)->pendingRegisters);
+
+    if ((self_->sinks).data) {
+        BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)(&((Struct_140e12230_self*)self)->sinks));
+        (self_->sinks).size = 0;
+    }
+    BSTArrayBase_dtor_e0ca0(((Struct_140e12230_self*)self)->sinkCount);
+    BSTArrayHeapAllocator_dtor(&((Struct_140e12230_self*)self)->sinks);
+
+    // Reset vtable to this class's table, then destroy base sub-objects.
+    *(void**)self = BSInputDevice_vftable;
+    self->ClearButtonMaps();  // BSInputDevice::ClearButtonMaps
+    BSInputDevice_FreeEntryTable(SCATTER_BODY(&self->buttonNameIDMap));  // BSInputDevice::FreeEntryTable
+    BSTHashMap_dtor_fbf10(SCATTER_BODY(&self->deviceButtons));  // BSInputPoolArray::Clear
+    *(void**)self = BSIInputDevice_vftable;
+    return (void**)BSIInputDevice_vftable;
 }
 
 // sub_140cfbb90  name: BSGamepadDevice::NormalizeThumbstickValue  // src: COMMONLIB (BSGamepadDevice::NormalizeThumbstickValue, vtable slot 0xd)

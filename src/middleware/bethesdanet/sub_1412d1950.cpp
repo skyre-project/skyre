@@ -15,21 +15,17 @@ static_assert(sizeof(Struct_1412d1950_cb) == 0x10, "Struct_1412d1950_cb layout")
 typedef void* (*FnCb)(void*);
 typedef void (*VFn)(void*);
 extern "C" void* sub_1412d1950(void** callable /* src: GUESS (medium) */) noexcept {
-    try {
-        Struct_1412d1950_cb* cb = (Struct_1412d1950_cb*)callable[0x11];
-        if (cb) {
-            if (_InterlockedExchangeAdd((volatile long*)&cb->useCount, -1) == 1) {
-                (*(VFn*)(cb->unk00))(cb);
-                if (_InterlockedExchangeAdd((volatile long*)&cb->weakCount, -1) == 1)
-                    ((VFn)(((void**)cb->unk00)[1]))(cb);
-            }
+    Struct_1412d1950_cb* cb = (Struct_1412d1950_cb*)callable[0x11];
+    if (cb) {
+        if (_InterlockedExchangeAdd((volatile long*)&cb->useCount, -1) == 1) {
+            (*(VFn*)(cb->unk00))(cb);
+            if (_InterlockedExchangeAdd((volatile long*)&cb->weakCount, -1) == 1)
+                ((VFn)(((void**)cb->unk00)[1]))(cb);
         }
-        void* result = callable[2];
-        if (result)
-            result = ((FnCb)result)(callable[1]);
-        callable[1] = 0;
-        return result;
-    } catch (...) {
-        throw;
     }
+    void* result = callable[2];
+    if (result)
+        result = ((FnCb)result)(callable[1]);
+    callable[1] = 0;
+    return result;
 }

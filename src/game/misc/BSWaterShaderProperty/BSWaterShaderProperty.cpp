@@ -127,17 +127,6 @@ struct BSGeometry;
 struct BSRenderPass;
 struct BSShaderProperty;
 // sub_14152cde0: returns this+0x50; if bit1 of [this+0x88] is clear and [this+0x50]==0, calls sub_1414e78e0 with zeroed args.
-namespace {
-// Struct_14152cde0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14152cde0_p {
-    unsigned char _pad_0[0x50];
-    void* renderPasses;  // 50  src: GUESS (medium)
-    unsigned char _pad_58[0x30];
-    unsigned char waterFlags;  // 88  src: GUESS (low) (field of BSWaterShaderProperty)
-    unsigned char _pad_89[0x7];
-};
-static_assert(sizeof(Struct_14152cde0_p) == 0x90, "Struct_14152cde0_p layout");
-}
 extern "C" long long BSTHashMap_u32_u32_IncrementCount(void* self, unsigned int key);  // 1414e8390
 
 // sub_14152c0b0  name: BSWaterShaderProperty::CreateClone  // src: COMMONLIB (vtable slot 0x17: NiObject* CreateClone(NiCloningProcess& a_cloning) override)
@@ -174,31 +163,27 @@ NiObject* BSWaterShaderProperty::CreateClone(NiCloningProcess* arCloneData /* na
 // sub_14152c280: init a 0x180-byte object from manager heap, then dispatch via a2->+0x298 vtable.
 void BSWaterShaderProperty::LoadBinary(NiStream* kStream /* name src: FO4_PDB */) {
     SKD_FN(14152c280);
-    try {
-        // splitlocal_fix: retail stack record rsp+0x50..0x60 {v8 +0x0, v9 +0x8} as ONE object (were separate locals)
-        alignas(16) unsigned char slf_v8[0x0 + 0x10];  // src: GUESS (low) retail stack record
-        using slf_v8_t0 = unsigned long long;  // src: GUESS (low) layout alias
-        slf_v8_t0& heapRef = *reinterpret_cast<slf_v8_t0*>(slf_v8 + 0x0 + 0x0);  // src: GUESS (medium) manager heap handle
-        static_assert(sizeof(slf_v8_t0) <= 0x8, "splitlocal_fix: v8 overruns its retail slot");
-        using slf_v8_t1 = unsigned long long*;  // src: GUESS (low) layout alias
-        slf_v8_t1& block = *reinterpret_cast<slf_v8_t1*>(slf_v8 + 0x0 + 0x8);  // src: GUESS (medium) allocated 0x180 block
-        static_assert(sizeof(slf_v8_t1) <= 0x8, "splitlocal_fix: v9 overruns its retail slot");
-        heapRef = (unsigned long long)MemoryManager::Instance().GetThreadScrapHeap(nullptr);
-        block = ScrapHeap_Allocate((char*)heapRef, 0x180, 8);
-        BSShaderMaterial* material;  // src: GUESS (medium) stored into this->material
-        if (block)
-            material = (BSShaderMaterial*)BSWaterShaderMaterial_ctor((Mat*)block);
-        else
-            material = 0;
-        this->SetMaterial(0, false);
-        this->material = material;
-        BSShaderProperty_LoadBinary_e74e0(this, kStream, (char*)material);
-        *(int*)&heapRef = 4;
-        NiStreamLoadBinary(*kStream, this->waterFlags);
-        return;
-    } catch (...) {
-        throw;
-    }
+    // splitlocal_fix: retail stack record rsp+0x50..0x60 {v8 +0x0, v9 +0x8} as ONE object (were separate locals)
+    alignas(16) unsigned char slf_v8[0x0 + 0x10];  // src: GUESS (low) retail stack record
+    using slf_v8_t0 = unsigned long long;  // src: GUESS (low) layout alias
+    slf_v8_t0& heapRef = *reinterpret_cast<slf_v8_t0*>(slf_v8 + 0x0 + 0x0);  // src: GUESS (medium) manager heap handle
+    static_assert(sizeof(slf_v8_t0) <= 0x8, "splitlocal_fix: v8 overruns its retail slot");
+    using slf_v8_t1 = unsigned long long*;  // src: GUESS (low) layout alias
+    slf_v8_t1& block = *reinterpret_cast<slf_v8_t1*>(slf_v8 + 0x0 + 0x8);  // src: GUESS (medium) allocated 0x180 block
+    static_assert(sizeof(slf_v8_t1) <= 0x8, "splitlocal_fix: v9 overruns its retail slot");
+    heapRef = (unsigned long long)MemoryManager::Instance().GetThreadScrapHeap(nullptr);
+    block = ScrapHeap_Allocate((char*)heapRef, 0x180, 8);
+    BSShaderMaterial* material;  // src: GUESS (medium) stored into this->material
+    if (block)
+        material = (BSShaderMaterial*)BSWaterShaderMaterial_ctor((Mat*)block);
+    else
+        material = 0;
+    this->SetMaterial(0, false);
+    this->material = material;
+    BSShaderProperty_LoadBinary_e74e0(this, kStream, (char*)material);
+    *(int*)&heapRef = 4;
+    NiStreamLoadBinary(*kStream, this->waterFlags);
+    return;
 }
 
 // sub_14152c370  name: BSWaterShaderProperty::LinkObject  // src: COMMONLIB (vtable slot 0x19: void LinkObject(NiStream& a_stream) override)
@@ -571,12 +556,12 @@ BSWaterShaderProperty* BSWaterShaderProperty::Create() {
 // sub_14152cde0  name: BSWaterShaderProperty::GetEmbeddedData  // src: GUESS (confidence: low) (returns this+0x50 after lazily initializing it via sub_1414e78e0 when a flag bit is clear and the po)
 char* BSWaterShaderProperty::GetEmbeddedData() {
     SKD_FN(14152cde0);
-    Struct_14152cde0_p* p = (Struct_14152cde0_p*)this;
+    BSWaterShaderProperty* p = (BSWaterShaderProperty*)this;
     if (p->waterFlags & 2)
-        return (char*)&p->renderPasses;
-    if (!p->renderPasses)
-        ((BSRenderPass * (*)(void* a, BSShader* b, BSShaderProperty* c, BSGeometry* d, int e, char f, void* g, void* h, void* i, void* j)) BSShaderProperty_RenderPassArray_Add)(&p->renderPasses, 0, 0, 0, 0, false, 0, 0, 0, 0);
-    return (char*)&p->renderPasses;
+        return (char*)&(*(void**)&p->debugRenderPassList);
+    if (!(*(void**)&p->debugRenderPassList))
+        ((BSRenderPass * (*)(void* a, BSShader* b, BSShaderProperty* c, BSGeometry* d, int e, char f, void* g, void* h, void* i, void* j)) BSShaderProperty_RenderPassArray_Add)(&(*(void**)&p->debugRenderPassList), 0, 0, 0, 0, false, 0, 0, 0, 0);
+    return (char*)&(*(void**)&p->debugRenderPassList);
 }
 
 // sub_14152d1e0  name: BSWaterShaderProperty::PrecacheVariantKeys  // src: GUESS (confidence: low) (loops over 0x800 keys and a bit-packed key grid, calling IncrementCount on each; self only passed th)

@@ -9,7 +9,7 @@
 #include "types/Struct_1404a7690.h"
 #include "types/TESConditionItem.h"
 #include <intrin.h>
-#include "types/Struct_14044bcd0.h"
+#include "types/BGSPackageDataList.h"
 #include "global_names.h"  // global names
 #include "types/Struct_scriptFunctions_el.h"
 
@@ -209,7 +209,7 @@ unsigned char TESConditionItem::IsTrue(char* ctx /* src: GUESS (medium) */) {
         if (heldRef) AddRef(heldRef);
         subject = 0;
         target = 0;
-        Struct_14044bcd0* packageList = (Struct_14044bcd0*)(((Struct_1404a7b10_ctx*)ctx)->packageDataList);
+        BGSPackageDataList* packageList = (BGSPackageDataList*)(((Struct_1404a7b10_ctx*)ctx)->packageDataList);
         if (packageList && heldRef) {
             long long r = BGSPackageDataList_GetByUID((long long)packageList, (*(unsigned char*)&this->data.dataID));
             if (r) {
@@ -297,7 +297,7 @@ unsigned char TESConditionItem::IsTrue(char* ctx /* src: GUESS (medium) */) {
         unsigned char rhsIdx = rhsVal;  // src: GUESS (low)
         lhsVal = 0;
         rhsVal = 0;
-        Struct_14044bcd0* paramList = (Struct_14044bcd0*)(((Struct_1404a7b10_ctx*)ctx)->packageDataList);  // src: GUESS (low)
+        BGSPackageDataList* paramList = (BGSPackageDataList*)(((Struct_1404a7b10_ctx*)ctx)->packageDataList);  // src: GUESS (low)
         if (paramList) {
             if (TESParameters_GetParamIsReference(condIdx, 0)) {
                 long long o = BGSPackageDataList_GetByUID((long long)paramList, lhsIdx);

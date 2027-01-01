@@ -1,6 +1,6 @@
 // name: BSGraphics::Renderer::EmitStateSlots  // src: GUESS (confidence: low) (reads flag bits at +0x30 to emit slot records, then flushes via SetRenderTarget and ApplyState)
 // Conditional slot-record emission driven by flag bits at a1+0x30; flushes via sub_1410155b0.
-#include "types/Struct_14101e4e0.h"
+#include "types/TemporalAAPass.h"
 #include "global_names.h"  // global names
 extern "C" char DAT_143331f40[];
 extern "C" char DAT_143335600[];
@@ -9,8 +9,8 @@ extern "C" void BSGraphics_Renderer_ApplyState(long long self, char flag);  // 1
 extern "C" float BSGraphics_Renderer_RestorePreviousClearColor(char* a);  // 14100a460
 extern "C" void BSGraphics_Renderer_SetRenderTarget(void* unused, unsigned slot, int v, int mode, char flush);  // 1410155b0
 
-extern "C" void sub_141545360(Struct_14101e4e0* self /* src: GUESS (medium) */) {
-    Struct_14101e4e0* base = self;  // src: GUESS (medium) view of the object for flag reads at +0x30
+extern "C" void sub_141545360(TemporalAAPass* self /* src: GUESS (medium) */) {
+    TemporalAAPass* base = self;  // src: GUESS (medium) view of the object for flag reads at +0x30
     unsigned emitted = 0;  // src: GUESS (medium) count of slots already written
     unsigned slotCount = 0;  // src: GUESS (medium) next free slot index
     unsigned pendingFlags;  // src: GUESS (high) flag bits not yet handled

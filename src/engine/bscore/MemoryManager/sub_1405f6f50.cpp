@@ -5,7 +5,7 @@
 //   it (vtable, refcounts=1, code=p2, name string, p4), takes a shared reference
 //   (lock inc), enqueues via sub_1405f7ea0, releases (lock xadd -1 -> destroy+free
 //   via vtbl[0]/[1]). String temps destroyed on scope exit => -2 EH frame.
-#include "types/Struct_1405f3c30.h"
+#include "types/BNETRequester.h"
 #include "types/MemoryManager.h"
 #include <intrin.h>
 
@@ -64,7 +64,7 @@ struct Str {
 };
 }
 
-extern "C" void sub_1405f6f50(Struct_1405f3c30* queue /* src: GUESS (low) */, unsigned requestCode /* src: GUESS (medium) */, unsigned char* srcName /* src: GUESS (medium) */, unsigned reqParam /* src: GUESS (low) */) {
+extern "C" void sub_1405f6f50(BNETRequester* queue /* src: GUESS (low) */, unsigned requestCode /* src: GUESS (medium) */, unsigned char* srcName /* src: GUESS (medium) */, unsigned reqParam /* src: GUESS (low) */) {
     Struct_1405f6f50_block* requestObj = 0;  // src: GUESS (medium)
 
     Str name;

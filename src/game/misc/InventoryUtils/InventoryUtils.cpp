@@ -24,14 +24,10 @@ struct WornHasKeywordVisitor {
 unsigned char InventoryUtils::WornHasKeyword(BGSKeyword* keyword /* src: GUESS (medium) */) {
     SKD_FN(14022b6d0);
     InventoryChanges* self = (InventoryChanges*)this;
-    try {
-        WornHasKeywordVisitor visitor;  // src: GUESS (high) local visitor passed to VisitWornItems
-        visitor.vt = InventoryUtils_WornHasKeywordVisitor_vftable;  // visitor vtable (address constant)
-        visitor.keyword = keyword;
-        visitor.result = 0;
-        self->VisitWornItems(&visitor);
-        return visitor.result;
-    } catch (...) {
-        throw;
-    }
+    WornHasKeywordVisitor visitor;  // src: GUESS (high) local visitor passed to VisitWornItems
+    visitor.vt = InventoryUtils_WornHasKeywordVisitor_vftable;  // visitor vtable (address constant)
+    visitor.keyword = keyword;
+    visitor.result = 0;
+    self->VisitWornItems(&visitor);
+    return visitor.result;
 }

@@ -2,8 +2,7 @@
 // sub_14064fa90: refcounted-holder release/update with flag-driven dispatch (size 369)
 #include "polymorphic_object.h"
 #include "types/BSNavmesh.h"
-#include "types/Struct_1411f2e50.h"
-#include "types/Struct_140650a90.h"
+#include "types/BSPathManager.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
 
@@ -39,7 +38,7 @@ struct Struct_14064fa90_self {
 static_assert(sizeof(Struct_14064fa90_self) == 0xE8, "Struct_14064fa90_self layout");
 }
 
-extern "C" Struct_140650a90* BSPathManager_GetSingleton(void);  // 1404d45c0
+extern "C" BSPathManager* BSPathManager_GetSingleton(void);  // 1404d45c0
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 extern "C" bool BSReadWriteLock_TryLockForWrite_On(long long);  // 1411c07c0
 extern "C" void BSReadWriteLock_UnlockForWrite_On(long long);  // 1411c07e0
@@ -74,12 +73,12 @@ extern "C" long long sub_14064fa90(Struct_14064fa90_self* self /* src: GUESS (me
         return 1;
     }
     if (self->isPauseRequested != 0) {
-        Struct_140650a90* singleton = BSPathManager_GetSingleton();  // src: GUESS (low)
+        BSPathManager* singleton = BSPathManager_GetSingleton();  // src: GUESS (low)
         if (!BSPathManager_QPaused(singleton))
             return 1;
         sub_140650780(holder, 0, 1);
         self->isPauseRequested = 0;
-        Struct_1411f2e50* singleton2 = (Struct_1411f2e50*)BSPathManager_GetSingleton();  // src: GUESS (low)
+        BSPathManager* singleton2 = (BSPathManager*)BSPathManager_GetSingleton();  // src: GUESS (low)
         BSPathManager_Resume(singleton2);
         return 1;
     }
@@ -90,7 +89,7 @@ extern "C" long long sub_14064fa90(Struct_14064fa90_self* self /* src: GUESS (me
     }
     if ((unsigned)self->navmeshCount < 0x32u)
         return 0;
-    Struct_1411f2e50* singleton3 = (Struct_1411f2e50*)BSPathManager_GetSingleton();  // src: GUESS (low)
+    BSPathManager* singleton3 = (BSPathManager*)BSPathManager_GetSingleton();  // src: GUESS (low)
     BSPathManager_RequestPause(singleton3);
     self->isPauseRequested = 1;
     return 1;

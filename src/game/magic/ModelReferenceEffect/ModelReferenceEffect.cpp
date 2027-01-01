@@ -330,26 +330,22 @@ ModelReferenceEffect* ModelReferenceEffect::Construct_1405d6890(long long* targe
 // ModelReferenceEffect dtor: reset vtables, release refcounted members, member dtors, tail to base dtor.
 void* ModelReferenceEffect::Destruct_1405d6970() {
     SKD_FN(1405d6970);
-    try {
-        // Vtable pointers are reset first so base-class calls see the derived layout.
-        ((void**)this)[0] = ModelReferenceEffect_vftable;
-        ((void**)this)[9] = ModelReferenceEffect_vftable_SimpleAnimationGraphManagerHolder;
-        ((void**)this)[0xC] = ModelReferenceEffect_vftable_BSTEventSink;
-        this->ReferenceEffect::Detach();  // ReferenceEffect::Detach
-        NiRefObject* refCountObj = (NiRefObject*)((void**)this)[0x19];  // src: GUESS (medium)
-        if (refCountObj && _InterlockedExchangeAdd((volatile long*)&refCountObj->_refCount, -1) == 1)
-            refCountObj->DeleteThis();
-        BGSArtObjectCloneTask* ownedObj = (BGSArtObjectCloneTask*)((void**)this)[0x18];  // src: GUESS (medium)
-        if (ownedObj && _InterlockedExchangeAdd((volatile long*)&ownedObj->refCount, -1) == 1)
-            ((void (*)(void*, int))(*(const BGSArtObjectCloneTask_vtbl**)ownedObj)->__vecDelDtor)(ownedObj, 1);
-        BSFixedString_Release((clib::BSFixedString*)&((void**)this)[0x15]);  // retail 0x1405d69f4: rcx = this+0xa8
-        BSAttachTechniques_AttachTechniqueInput_dtor(&((void**)this)[0xD]);  // BSAttachTechniques::AttachTechniqueInput dtor
-        ((void**)this)[0xC] = BSTEventSink_BSAnimationGraphEvent_vftable;
-        SimpleAnimationGraphManagerHolder_dtor_56240(&((void**)this)[9]);
-        return this->ReferenceEffect::Destruct();
-    } catch (...) {
-        throw;
-    }
+    // Vtable pointers are reset first so base-class calls see the derived layout.
+    ((void**)this)[0] = ModelReferenceEffect_vftable;
+    ((void**)this)[9] = ModelReferenceEffect_vftable_SimpleAnimationGraphManagerHolder;
+    ((void**)this)[0xC] = ModelReferenceEffect_vftable_BSTEventSink;
+    this->ReferenceEffect::Detach();  // ReferenceEffect::Detach
+    NiRefObject* refCountObj = (NiRefObject*)((void**)this)[0x19];  // src: GUESS (medium)
+    if (refCountObj && _InterlockedExchangeAdd((volatile long*)&refCountObj->_refCount, -1) == 1)
+        refCountObj->DeleteThis();
+    BGSArtObjectCloneTask* ownedObj = (BGSArtObjectCloneTask*)((void**)this)[0x18];  // src: GUESS (medium)
+    if (ownedObj && _InterlockedExchangeAdd((volatile long*)&ownedObj->refCount, -1) == 1)
+        ((void (*)(void*, int))(*(const BGSArtObjectCloneTask_vtbl**)ownedObj)->__vecDelDtor)(ownedObj, 1);
+    BSFixedString_Release((clib::BSFixedString*)&((void**)this)[0x15]);  // retail 0x1405d69f4: rcx = this+0xa8
+    BSAttachTechniques_AttachTechniqueInput_dtor(&((void**)this)[0xD]);  // BSAttachTechniques::AttachTechniqueInput dtor
+    ((void**)this)[0xC] = BSTEventSink_BSAnimationGraphEvent_vftable;
+    SimpleAnimationGraphManagerHolder_dtor_56240(&((void**)this)[9]);
+    return this->ReferenceEffect::Destruct();
 }
 
 // sub_1405d6a50  name: ModelReferenceEffect::Init  // src: COMMONLIB (vtable slot 0x36: void Init() override)

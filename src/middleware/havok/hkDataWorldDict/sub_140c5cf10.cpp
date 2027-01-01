@@ -1,6 +1,6 @@
 // name: hkDataWorldDict::ObjectTracker::ObjectTracker  // src: HAVOK_SDK (called from a matched function 0.782, 3 matched callees agree; the same declaration in the 2010.2.0-r1 x86 libraries; declared hkDataWorldDict::ObjectTracker::ObjectTracker(hkMemoryAllocator *))
 #include "types/Struct_140c5bc50.h"
-#include "types/Struct_140ab59a0.h"
+#include "types/hkCachedHashMap.h"
 
 namespace {
 // Struct_140c5cf10_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -15,7 +15,7 @@ struct Struct_140c5cf10_a1 {
 };
 static_assert(sizeof(Struct_140c5cf10_a1) == 0xC8, "Struct_140c5cf10_a1 layout");
 }
-extern "C" Struct_140ab59a0* hkCachedHashMap_ctor_b5560(void** out);  // 140ab5560
+extern "C" hkCachedHashMap* hkCachedHashMap_ctor_b5560(void** out);  // 140ab5560
 
 extern "C" char* sub_140c5cf10(Struct_140c5bc50* self, unsigned long long mall /* name src: FO4_PDB */) {
     volatile unsigned char v4;

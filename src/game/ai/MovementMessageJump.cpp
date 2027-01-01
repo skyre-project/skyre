@@ -110,19 +110,15 @@ MovementMessageJump* MovementMessageJump::Construct_14121b2e0(float jumpHeight /
 // static
 int MovementMessageJump::GetClassType() {
     SKD_FN(14121b360);
-    try {
-        ModuleTlsBlock* threadBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (low) (per-thread TLS block)
-        if (MovementMessageJump_GetClassType_guard <= threadBlock->initThreadEpoch)
-            return MovementMessageJump_GetClassType_static_data;
-        crt_Init_thread_header(&MovementMessageJump_GetClassType_guard);
-        if (MovementMessageJump_GetClassType_guard != -1)
-            return MovementMessageJump_GetClassType_static_data;
-        MovementMessageJump_GetClassType_static_data = BSCRC32_GenerateCRC_e2240(&MovementMessageJump_GetClassType_static_data, "MovementMessageJump", 0);
-        crt_Init_thread_footer(&MovementMessageJump_GetClassType_guard);
+    ModuleTlsBlock* threadBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (low) (per-thread TLS block)
+    if (MovementMessageJump_GetClassType_guard <= threadBlock->initThreadEpoch)
         return MovementMessageJump_GetClassType_static_data;
-    } catch (...) {
-        throw;
-    }
+    crt_Init_thread_header(&MovementMessageJump_GetClassType_guard);
+    if (MovementMessageJump_GetClassType_guard != -1)
+        return MovementMessageJump_GetClassType_static_data;
+    MovementMessageJump_GetClassType_static_data = BSCRC32_GenerateCRC_e2240(&MovementMessageJump_GetClassType_static_data, "MovementMessageJump", 0);
+    crt_Init_thread_footer(&MovementMessageJump_GetClassType_guard);
+    return MovementMessageJump_GetClassType_static_data;
 }
 
 // sub_14121b410  name: MovementMessageJump::Read  // src: LE_MAP (by vtable slot, confidence: high: slot 0x3 of MovementMessage; the LE vtable of the class has the same number of slots and this function there; 4 of 4 other sourced functions in this slot have the name)

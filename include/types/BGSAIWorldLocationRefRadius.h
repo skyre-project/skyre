@@ -88,7 +88,7 @@ struct BGSAIWorldLocationRefRadius : public BGSTypedItem {
     SKD_METHOD unsigned int IsRefAt(float* pos /* src: GUESS (low) */);       // sub_1404481e0
     SKD_METHOD float GetOrientation();                            // sub_1404482d0
     SKD_METHOD int* GetLocationCoord();                 // sub_140448350
-    SKD_METHOD long long GetParentCell();               // sub_1404483c0
+    __declspec(noinline) long long GetParentCell();               // sub_1404483c0
     SKD_METHOD TESWorldSpace* GetWorldSpace_140448430();          // sub_140448430
     SKD_METHOD unsigned int IsMobile();                 // sub_1404484b0
     SKD_METHOD unsigned int IsTargetLocation();         // sub_140448540

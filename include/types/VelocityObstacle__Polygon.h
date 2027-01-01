@@ -9,7 +9,7 @@
 
 struct VelocityObstacle__Polygon {
     SKD_METHOD unsigned* Polygon();                     // sub_141246ee0
-    SKD_METHOD void Destruct_141246f40();               // sub_141246f40
+    __declspec(noinline) void Destruct_141246f40();               // sub_141246f40
     SKD_METHOD bool GetSide(float* point /* src: GUESS (high) */); // sub_1412471c0
     SKD_METHOD long long CheckRay(const float* src /* src: GUESS (low) */, const float* dst /* src: GUESS (low) */); // sub_1412472e0
     SKD_METHOD unsigned CheckRay_141247310(const float* segStart /* src: GUESS (high) */, const float* segEnd /* src: GUESS (high) */, char forwardOnly /* src: GUESS (medium) */, void* out__p); // sub_141247310

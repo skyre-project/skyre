@@ -743,26 +743,22 @@ void bhkBlendCollisionObject::ForceUpdateWorldData() {
 // static
 bhkBlendCollisionObject* bhkBlendCollisionObject::Create() {
     SKD_FN(14108cc30);
-    try {
-        AutoMemContext tag(MC_GB_COLLISION);
-        bhkBlendCollisionObject* blendObj = (bhkBlendCollisionObject*)MemoryManager::Instance().Allocate(0x48, 0, false);  // src: GUESS (high)
-        if (blendObj) {
-            blendObj->Construct_14106add0();  // src: GUESS (low)
-            (*(void**)blendObj) = bhkBlendCollisionObject_vftable;
-            ++g_bhkBlendCollisionObject_count;
-            *(int*)&blendObj->heirGain = 0;
-            blendObj->velGain = 1.0f;
-            blendObj->prevType = 8;
-            blendObj->storedWorld = nullptr;
-            blendObj->forceAddCount = 0;
-            *(unsigned short*)&blendObj->flags &= 0xfeff;  // clears flag bit 0x100
-        } else {
-            blendObj = nullptr;
-        }
-        return blendObj;  // src: GUESS (low)
-    } catch (...) {
-        throw;
+    AutoMemContext tag(MC_GB_COLLISION);
+    bhkBlendCollisionObject* blendObj = (bhkBlendCollisionObject*)MemoryManager::Instance().Allocate(0x48, 0, false);  // src: GUESS (high)
+    if (blendObj) {
+        blendObj->Construct_14106add0();  // src: GUESS (low)
+        (*(void**)blendObj) = bhkBlendCollisionObject_vftable;
+        ++g_bhkBlendCollisionObject_count;
+        *(int*)&blendObj->heirGain = 0;
+        blendObj->velGain = 1.0f;
+        blendObj->prevType = 8;
+        blendObj->storedWorld = nullptr;
+        blendObj->forceAddCount = 0;
+        *(unsigned short*)&blendObj->flags &= 0xfeff;  // clears flag bit 0x100
+    } else {
+        blendObj = nullptr;
     }
+    return blendObj;  // src: GUESS (low)
 }
 
 // sub_14108d610  name: bhkBlendCollisionObject::UpdateAddedToWorld  // src: LE_MAP (?UpdateAddedToWorld@bhkBlendCollisionObject@@QAEXXZ, best candidate within its source file (tools: small pool), confidence: low: score 6.5, 2.1 above the next one)

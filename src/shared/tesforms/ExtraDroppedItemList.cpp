@@ -36,25 +36,21 @@ ExtraDroppedItemList* ExtraDroppedItemList::DeletingDtor(unsigned int flags /* s
 // Destructor for ExtraDroppedItemList: drains the node list, then resets to BSExtraData vtable.
 void** ExtraDroppedItemList::Destruct() {
     SKD_FN(140184ec0);
-    try {
-        *(void**)this = ExtraDroppedItemList_vftable_2;
-        Struct_140184ec0_node* node = (Struct_140184ec0_node*)this->droppedItemList.next;  // src: GUESS (medium) list head at +0x18
-        while (node) {
-            char** nextLink = (char**)&node->next;  // src: GUESS (medium) next pointer at +0x8
-            node = node->next;
-            *nextLink = 0;  // detach node from the list before freeing it
-            ExtraRoomRefDataBlock* head = (ExtraRoomRefDataBlock*)this->droppedItemList.next;  // src: GUESS (low) node being released
-            if (head) {
-                head->BSSimpleList_ClearNodes();
-                operator_delete_sized(head, 0x10);  // free node (size 0x10)
-            }
-            *(char**)&this->droppedItemList.next = (char*)node;
+    *(void**)this = ExtraDroppedItemList_vftable_2;
+    Struct_140184ec0_node* node = (Struct_140184ec0_node*)this->droppedItemList.next;  // src: GUESS (medium) list head at +0x18
+    while (node) {
+        char** nextLink = (char**)&node->next;  // src: GUESS (medium) next pointer at +0x8
+        node = node->next;
+        *nextLink = 0;  // detach node from the list before freeing it
+        ExtraRoomRefDataBlock* head = (ExtraRoomRefDataBlock*)this->droppedItemList.next;  // src: GUESS (low) node being released
+        if (head) {
+            head->BSSimpleList_ClearNodes();
+            operator_delete_sized(head, 0x10);  // free node (size 0x10)
         }
-        this->droppedItemList.item = 0;
-        ExtraRoomRefDataBlock_BSSimpleList_ClearNodes((ExtraRoomRefDataBlock*)&this->droppedItemList);
-        *(void**)this = BSExtraData_vftable;  // restore base BSExtraData vtable
-        return (void**)BSExtraData_vftable;
-    } catch (...) {
-        throw;
+        *(char**)&this->droppedItemList.next = (char*)node;
     }
+    this->droppedItemList.item = 0;
+    ExtraRoomRefDataBlock_BSSimpleList_ClearNodes((ExtraRoomRefDataBlock*)&this->droppedItemList);
+    *(void**)this = BSExtraData_vftable;  // restore base BSExtraData vtable
+    return (void**)BSExtraData_vftable;
 }

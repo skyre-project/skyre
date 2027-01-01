@@ -85,13 +85,9 @@ void* ScriptEffect::Construct(long long apCaster /* name src: FO4_PDB */, char* 
 // ScriptEffect dtor thunk: set vftable, call base dtor, tail-call sub_1405bccd0.
 void ScriptEffect::Destruct() {
     SKD_FN(1405dd320);
-    try {
-        (*(void**)this) = ScriptEffect_vftable;
-        this->ClearTarget();
-        return this->Destruct_1405bccd0();
-    } catch (...) {
-        throw;
-    }
+    (*(void**)this) = ScriptEffect_vftable;
+    this->ClearTarget();
+    return this->Destruct_1405bccd0();
 }
 
 // sub_1405dd360  name: ScriptEffect::ClearTargetImpl  // src: COMMONLIB (vtable slot 0x12: virtual void ClearTargetImpl() override)

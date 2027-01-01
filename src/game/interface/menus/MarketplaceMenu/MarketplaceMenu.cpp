@@ -1,6 +1,5 @@
 // MarketplaceMenu: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MarketplaceMenu.h
-#include "types/Struct_1401bb0c0.h"
 #include "types/IMenu.h"
 #include "types/MarketplaceMenu.h"
 #include <stddef.h>
@@ -162,8 +161,8 @@ void MarketplaceMenu::AdvanceMovie_14057f450(float interval /* src: GUESS (mediu
     if (count) {
         unsigned idx = 0;  // src: GUESS (medium)
         do {
-            Struct_1401bb0c0* sound = (Struct_1401bb0c0*)queueBegin[2 * idx];  // src: GUESS (medium)
-            if (!sound) sound = (Struct_1401bb0c0*)str_Empty_19;  // empty entry falls back to a default string
+            const char* sound = (const char*)queueBegin[2 * idx];  // src: GUESS (medium)
+            if (!sound) sound = (const char*)str_Empty_19;  // empty entry falls back to a default string
             UIUtils_PlayMenuSound_920a0(sound);
             ++idx;
             queueBegin = g_Cleanup_GlobalPairVector_vector;

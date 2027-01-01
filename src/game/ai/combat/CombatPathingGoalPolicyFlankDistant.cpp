@@ -35,21 +35,17 @@ void CombatPathingGoalPolicyFlankDistant::LoadGame(BGSLoadGameBuffer* stream /* 
 // static
 int CombatPathingGoalPolicyFlankDistant::GetClassType() {
     SKD_FN(14089d930);
-    try {
-        unsigned tlsSlot = g_tls_index;  // src: GUESS (medium) per-thread slot index
-        ModuleTlsBlock** tlsBlocks = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) TLS array base
-        Struct_14089d930_threadData* threadData = (Struct_14089d930_threadData*)tlsBlocks[tlsSlot];  // src: GUESS (low) per-thread data block
-        if (CombatPathingGoalPolicyFlankDistant_GetClassType_guard <= threadData->initThreadEpoch)
-            return CombatPathingGoalPolicyFlankDistant_GetClassType_static_int;
-        crt_Init_thread_header(&CombatPathingGoalPolicyFlankDistant_GetClassType_guard);
-        if (CombatPathingGoalPolicyFlankDistant_GetClassType_guard != -1)
-            return CombatPathingGoalPolicyFlankDistant_GetClassType_static_int;
-        unsigned flankDistant = 0;  // src: GUESS (medium) value read from the named setting
-        BSCRC32_GenerateCRC_e2240(&flankDistant, "CombatPathingGoalPolicyFlankDistant", 0);
-        CombatPathingGoalPolicyFlankDistant_GetClassType_static_int = flankDistant;
-        crt_Init_thread_footer(&CombatPathingGoalPolicyFlankDistant_GetClassType_guard);
+    unsigned tlsSlot = g_tls_index;  // src: GUESS (medium) per-thread slot index
+    ModuleTlsBlock** tlsBlocks = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) TLS array base
+    Struct_14089d930_threadData* threadData = (Struct_14089d930_threadData*)tlsBlocks[tlsSlot];  // src: GUESS (low) per-thread data block
+    if (CombatPathingGoalPolicyFlankDistant_GetClassType_guard <= threadData->initThreadEpoch)
         return CombatPathingGoalPolicyFlankDistant_GetClassType_static_int;
-    } catch (...) {
-        throw;
-    }
+    crt_Init_thread_header(&CombatPathingGoalPolicyFlankDistant_GetClassType_guard);
+    if (CombatPathingGoalPolicyFlankDistant_GetClassType_guard != -1)
+        return CombatPathingGoalPolicyFlankDistant_GetClassType_static_int;
+    unsigned flankDistant = 0;  // src: GUESS (medium) value read from the named setting
+    BSCRC32_GenerateCRC_e2240(&flankDistant, "CombatPathingGoalPolicyFlankDistant", 0);
+    CombatPathingGoalPolicyFlankDistant_GetClassType_static_int = flankDistant;
+    crt_Init_thread_footer(&CombatPathingGoalPolicyFlankDistant_GetClassType_guard);
+    return CombatPathingGoalPolicyFlankDistant_GetClassType_static_int;
 }

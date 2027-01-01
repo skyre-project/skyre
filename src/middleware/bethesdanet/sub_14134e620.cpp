@@ -1,6 +1,6 @@
 // name: bnet::Mods::CreateCollectionRequest::OnResponse  // src: GUESS (confidence: medium) (slot 3 of its vtable, the answer handler: keeps the answer, checks the status and reads the JSON or fails; class from the error texts of its answer handler)
 // Reconstruct sub_14134e620 (CreateCollectionRequest JSON response handler)
-#include "types/Struct_14134a900.h"
+#include "bnet_http_response.h"
 #include <stdint.h>
 #include <stddef.h>
 #include <string.h>
@@ -84,14 +84,14 @@ struct ErrBuf {
 
 }  // namespace
 
-extern "C" uint64_t* sub_14134e620(uint64_t* self /* src: GUESS (medium) */, uint64_t* out /* src: GUESS (medium) */, Struct_14134a900* httpReply /* src: GUESS (medium) */) {
+extern "C" uint64_t* sub_14134e620(uint64_t* self /* src: GUESS (medium) */, uint64_t* out /* src: GUESS (medium) */, HttpResponse* httpReply /* src: GUESS (medium) */) {
     uint64_t* respNode = out;
     bnet_Mods_CollectionRequest_StoreErrorMessage(self, (char*)httpReply);
 
     long long statusVal = bnet_Mods_MapError(
         httpReply->status,
-        httpReply->errorCode,
-        httpReply->errorContext);
+        httpReply->code,
+        httpReply->context);
 
     if (bnet_HttpResponse_HasError((char*)httpReply)) {
         (*(void (**)(uint64_t*, uint64_t*, long long))(*self + 0x20))(self, out, statusVal);

@@ -1,8 +1,7 @@
 // CombatBehaviorTreeCreateContextNode1: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorTreeCreateContextNode1.h
-#include "types/Struct_14055ebd0.h"
 #include "stored_function.h"
-#include "types/Struct_14055f110.h"
+#include "types/_nested.h"
 #include "types/CombatBehaviorTreeNode.h"
 #include "types/CombatBehaviorTreeCreateContextNode1.h"
 #include <intrin.h>
@@ -174,7 +173,7 @@ void CombatBehaviorTreeCreateContextNode1::ResolveAndSwapSlot(char* self /* src:
     Opaque_14055f2f0_dstPtr* dstPtr;  // src: GUESS (medium)
     Opaque_14055f2f0_srcPtr* srcPtr;  // src: GUESS (medium)
     Struct_14055f2f0_handle* handle;  // src: GUESS (low)
-    Struct_14055f110* slotPtr;  // src: GUESS (medium)
+    clib::CombatBehaviorStack__ObjectPtr* slotPtr;  // src: GUESS (medium)
 
     ByteBuffer_ReserveAdvance((void**)self, (void**)&savedSlot, 8);
     dst = 0;
@@ -197,9 +196,9 @@ void CombatBehaviorTreeCreateContextNode1::ResolveAndSwapSlot(char* self /* src:
     CombatBehaviorContextRanged_ctor(dstPtr, handle->inventoryItem);
 
     slot = *(OW*)((Struct_14055f2f0_threadState*)self)->currentContext;
-    slotPtr = (Struct_14055f110*)ByteBuffer_ReserveAdvance((void**)self, (void**)outBuf, 0x10);
-    if (slotPtr->buffer)
-        dst = *(char**)slotPtr->buffer + slotPtr->offset;
+    slotPtr = (clib::CombatBehaviorStack__ObjectPtr*)ByteBuffer_ReserveAdvance((void**)self, (void**)outBuf, 0x10);
+    if (slotPtr->stack)
+        dst = *(char**)slotPtr->stack + slotPtr->pos;
 
     *(OW*)dst = slot;
     *(OW*)((Struct_14055f2f0_threadState*)self)->currentContext = savedSlot;
@@ -229,9 +228,9 @@ void CombatBehaviorTreeCreateContextNode1::Enter_CombatBehaviorEquipContext(char
     unsigned int value = (*(FunctionPointer<unsigned int(void*)>*)((Struct_14087c870_this*)this)->valueFunction)(tlsBlock->currentThread);  // src: GUESS (low)
     sub_14088cc40(dst, value);
     OW_14087c870 saved = *(OW_14087c870*)((Struct_14055f2f0_threadState*)self)->currentContext;  // src: GUESS (medium)
-    Struct_14055f110* slotPtr = (Struct_14055f110*)ByteBuffer_ReserveAdvance((void**)self, (void**)slotBuf, 0x10);  // src: GUESS (low)
-    Struct_14055ebd0* slotBase = (Struct_14055ebd0*)slotPtr->buffer;  // src: GUESS (low)
-    char* dstRec = slotBase ? ((char*)slotBase->buffer + slotPtr->offset) : (char*)0;  // src: GUESS (low)
+    clib::CombatBehaviorStack__ObjectPtr* slotPtr = (clib::CombatBehaviorStack__ObjectPtr*)ByteBuffer_ReserveAdvance((void**)self, (void**)slotBuf, 0x10);  // src: GUESS (low)
+    CombatBehaviorThread* slotBase = (CombatBehaviorThread*)slotPtr->stack;  // src: GUESS (low)
+    char* dstRec = slotBase ? ((char*)(*(void**)&slotBase->stack.buffer) + slotPtr->pos) : (char*)0;  // src: GUESS (low)
     *(OW_14087c870*)dstRec = saved;
     *(OW_14087c870*)((Struct_14055f2f0_threadState*)self)->currentContext = *(OW_14087c870*)outRecord;
     CombatBehaviorThread_Descend(self, 0);
@@ -273,9 +272,9 @@ void CombatBehaviorTreeCreateContextNode1::Enter_CombatBehaviorContextMagic(char
     CombatBehaviorContextMagic_ctor((long long*)arrBase, (CombatInventoryItemMagicT*)fnResult->inventoryItem);  // likely CombatMagicCaster::Initialize (known name list)
 
     slot = *(__m128i*)((Struct_14055f2f0_threadState*)self)->currentContext;
-    Struct_14055f110* slotRef = (Struct_14055f110*)ByteBuffer_ReserveAdvance((void**)self, (void**)scratch, 0x10);  // src: GUESS (low) reference returned by helper
+    clib::CombatBehaviorStack__ObjectPtr* slotRef = (clib::CombatBehaviorStack__ObjectPtr*)ByteBuffer_ReserveAdvance((void**)self, (void**)scratch, 0x10);  // src: GUESS (low) reference returned by helper
     if (*(char**)slotRef)
-        dest = (__m128i*)(**(char***)slotRef + slotRef->offset);
+        dest = (__m128i*)(**(char***)slotRef + slotRef->pos);
     *dest = slot;
     *(__m128i*)((Struct_14055f2f0_threadState*)self)->currentContext = savedSlot;
     return ((void (*)(char* self /* src: GUESS (medium) */, char* zero /* src: GUESS (low) passed as 0 */))CombatBehaviorThread_Descend)(self, 0);
@@ -300,10 +299,10 @@ void CombatBehaviorTreeCreateContextNode1::InitializeContextSlot(char* ctx /* sr
     char tmpBuf[24];  // src: GUESS (low)     // scratch passed to sub_14055f110
     sub_1408d1b00(ctx, &incoming, ((Struct_14087c870_this*)this)->valueFunction);
     saved = *(__m128i*)((Struct_14055f2f0_threadState*)ctx)->currentContext;
-    Struct_14055f110* slotPtr = (Struct_14055f110*)ByteBuffer_ReserveAdvance((void**)ctx, (void**)tmpBuf, 0x10);  // src: GUESS (low)
+    clib::CombatBehaviorStack__ObjectPtr* slotPtr = (clib::CombatBehaviorStack__ObjectPtr*)ByteBuffer_ReserveAdvance((void**)ctx, (void**)tmpBuf, 0x10);  // src: GUESS (low)
     __m128i* dest;  // src: GUESS (low)     // target slot for the swap
     if (*((void**)slotPtr))
-        dest = (__m128i*)((char*)(size_t)slotPtr->offset + *(size_t*)*((void**)slotPtr));
+        dest = (__m128i*)((char*)(size_t)slotPtr->pos + *(size_t*)*((void**)slotPtr));
     else
         dest = nullptr;
     *dest = saved;

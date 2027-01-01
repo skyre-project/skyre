@@ -56,7 +56,7 @@ struct CombatPathingRequestAdapter : public CombatPathingRequest {
     SKD_METHOD void LoadGame(BGSLoadGameBuffer* ctx /* src: GUESS (low) */);       // sub_1408e5490
     SKD_METHOD CombatPathingRequestAdapter* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_1408e6740
     SKD_METHOD CombatPathingRequestAdapter* Construct(PathingRequestFly* request /* src: GUESS (medium) */);           // sub_1408ef190
-    static SKD_METHOD int GetType_1408e7bd0();          // sub_1408e7bd0
+    static __declspec(noinline) int GetType_1408e7bd0();          // sub_1408e7bd0
 };
 
 static_assert(sizeof(CombatPathingRequestAdapter) == 0x120, "CombatPathingRequestAdapter layout");

@@ -14,28 +14,23 @@ extern "C" char DAT_143244d20[];
 
 typedef void (*Fn1)(void*);
 
-extern "C" void sub_14179b660()
-{
-  try {
+extern "C" void sub_14179b660() throw(...) {
     if (GetStaticRecordTable_static_BSTArrayHeapAllocator_2) {
-      BSTArrayHeapAllocator_Deallocate(&GetStaticRecordTable_static_BSTArrayHeapAllocator_2);
-      *(int*)GetStaticRecordTable_static_BSTArrayBase_3 = 0;
-      ((Fn1)BSTArrayBase_dtor_e0ca0)(GetStaticRecordTable_static_BSTArrayBase_3);
+  BSTArrayHeapAllocator_Deallocate(&GetStaticRecordTable_static_BSTArrayHeapAllocator_2);
+  *(int*)GetStaticRecordTable_static_BSTArrayBase_3 = 0;
+  ((Fn1)BSTArrayBase_dtor_e0ca0)(GetStaticRecordTable_static_BSTArrayBase_3);
     }
     ((Fn1)BSTArrayHeapAllocator_dtor)(&GetStaticRecordTable_static_BSTArrayHeapAllocator_2);
     if (GetStaticRecordTable_static_BSTArrayHeapAllocator) {
-      BSTArrayHeapAllocator_Deallocate(&GetStaticRecordTable_static_BSTArrayHeapAllocator);
-      *(int*)GetStaticRecordTable_static_BSTArrayBase_2 = 0;
-      ((Fn1)BSTArrayBase_dtor_e0ca0)(GetStaticRecordTable_static_BSTArrayBase_2);
+  BSTArrayHeapAllocator_Deallocate(&GetStaticRecordTable_static_BSTArrayHeapAllocator);
+  *(int*)GetStaticRecordTable_static_BSTArrayBase_2 = 0;
+  ((Fn1)BSTArrayBase_dtor_e0ca0)(GetStaticRecordTable_static_BSTArrayBase_2);
     }
     ((Fn1)BSTArrayHeapAllocator_dtor)(&GetStaticRecordTable_static_BSTArrayHeapAllocator);
     if (GetStaticRecordTable_static_data) {
-      BSTArrayHeapAllocator_Deallocate(&GetStaticRecordTable_static_data);
-      *(int*)GetStaticRecordTable_static_BSTArrayBase = 0;
-      ((Fn1)BSTArrayBase_dtor_e0ca0)(GetStaticRecordTable_static_BSTArrayBase);
+  BSTArrayHeapAllocator_Deallocate(&GetStaticRecordTable_static_data);
+  *(int*)GetStaticRecordTable_static_BSTArrayBase = 0;
+  ((Fn1)BSTArrayBase_dtor_e0ca0)(GetStaticRecordTable_static_BSTArrayBase);
     }
     ((Fn1)BSTArrayHeapAllocator_dtor)(&GetStaticRecordTable_static_data);
-  } catch (...) {
-    throw;
-  }
 }

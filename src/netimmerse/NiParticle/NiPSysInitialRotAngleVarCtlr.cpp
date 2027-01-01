@@ -1,5 +1,6 @@
 // NiPSysInitialRotAngleVarCtlr: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiPSysInitialRotAngleVarCtlr.h
+#include "ni_target_modifier.h"
 #include "mem_context.h"
 #include "types/NiObjectNET.h"
 #include "types/MemoryManager.h"
@@ -10,24 +11,6 @@
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include <intrin.h>
 #include <stddef.h>
-
-namespace {
-// Struct_140fb2220_owner: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140fb2220_owner {
-    unsigned char _pad_0[0x168];
-    void* modifiers;  // 168  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140fb2220_owner) == 0x170, "Struct_140fb2220_owner layout");
-}
-
-namespace {
-// Struct_140fb2220_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140fb2220_unk00 {
-    unsigned char _pad_0[0x10];
-    unsigned char getRtti[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140fb2220_unk00) == 0x18, "Struct_140fb2220_unk00 layout");
-}
 
 namespace {
 struct Struct_140fb2220_chain;
@@ -42,15 +25,6 @@ struct Struct_140fb2220_chain {
 static_assert(sizeof(Struct_140fb2220_chain) == 0x10, "Struct_140fb2220_chain layout");
 }
 
-namespace {
-// Struct_140fb2220_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140fb2220_entry {
-    void* next;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    Struct_140fb2220_entry* match;  // 10  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140fb2220_entry) == 0x18, "Struct_140fb2220_entry layout");
-}
 #include <stdint.h>
 #include "global_names.h"  // global names
 #include "new_object.h"
@@ -85,18 +59,10 @@ extern "C" int DAT_14369a278;
 // sub_140fb1fe0: TLS-tagged allocate+construct NiPSysInitialRotAngleCtlr (0x60 bytes), call helper, restore tag.
 NiObject* NiPSysInitialRotAngleVarCtlr::CreateClone(void* cloning /* src: GUESS (low) */) {
     SKD_FN(140fb1fe0);
-    AutoMemContext g(MC_GB_PARTICLES);
-    NiPSysModifierFloatCtlr* mem = (NiPSysModifierFloatCtlr*)MemoryManager::Instance().Allocate(0x60ULL, 0, false);  // src: GUESS (medium) [retyped mem -> NiPSysModifierFloatCtlr: GUESS (confidence: medium), read off the code]
-    void** clone;  // src: GUESS (medium)
-    if (mem) {
-        mem->Construct();
-        *(void**)mem = NiPSysInitialRotAngleVarCtlr_vftable;
-        clone = (void**)mem;
-    } else {
-        clone = nullptr;
-    }
+    AutoMemContext context(MC_GB_PARTICLES);
+    void** clone = (void**)new made::NiPSysInitialRotAngleVarCtlr;
     ((void (*)(char*, void*, void*))NiPSysModifierFloatCtlr_CopyMembers)((char*)this, clone, cloning);
-    return (NiObject*)(clone);  // src: GUESS (low)
+    return (NiObject*)clone;
 }
 
 // sub_140fb21c0  name: NiPSysInitialRotAngleVarCtlr::NiPSysInitialRotAngleVarCtlr  // src: FO4_PDB (order: between 140fb1fe0 and 140fb2220; same size, bytes alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 33, here 33)
@@ -117,35 +83,9 @@ NiPSysInitialRotAngleVarCtlr* NiPSysInitialRotAngleVarCtlr::Construct_140fb21f0(
 }
 
 // sub_140fb2220  name: NiPSysInitialRotAngleVarCtlr::InterpTargetIsCorrectType  // src: FNV_XBOX_PDB (vtable slot 0x3c of NiPSysInitialRotAngleVarCtlr, by order between named slots)
-// Walks a2->list (+0x168) for an entry whose key matches a1->+0x50, invokes its vfunc+0x10, and scans the result chain for DAT_14331f478.
 bool NiPSysInitialRotAngleVarCtlr::InterpTargetIsCorrectType(NiObjectNET* owner /* src: FO4_PDB */ /* src: GUESS (low) */) {
     SKD_FN(140fb2220);
-    if (!((NiPSysModifierCtlr*)this)->InterpTargetIsCorrectType((char*)owner))
-        return 0;
-    Struct_140fb2220_entry* entry = (Struct_140fb2220_entry*)*(void***)&((Struct_140fb2220_owner*)owner)->modifiers;  // src: GUESS (medium) list head at +0x168
-    if (!entry)
-        return 0;
-    Struct_140fb2220_entry* match;  // src: GUESS (medium) list entry whose key equals this->unk50
-    for (;;) {
-        match = entry->match;
-        entry = (Struct_140fb2220_entry*)entry->next;
-        if (match) {
-            if (match->match == *(void**)&this->modifierName)
-                break;
-        }
-        if (!entry)
-            return 0;
-    }
-    Struct_140fb2220_chain* chain = (Struct_140fb2220_chain*)(*(void* (**)(void*))((Struct_140fb2220_unk00*)match->next)->getRtti)(match);  // src: GUESS (low) vfunc+0x10 result
-    if (chain) {
-        while ((char*)chain != NiPSysRotationModifier_ms_RTTI) {
-            chain = chain->next;
-            if (!chain)
-                return 0;
-        }
-        return 1;
-    }
-    return 0;
+    return modifier_ctlr::TargetHasModifier(this, owner, NiPSysRotationModifier_ms_RTTI);
 }
 
 // sub_140fb2390  name: NiPSysInitialRotAngleVarCtlr::~NiPSysInitialRotAngleVarCtlr  // src: FNV_XBOX_PDB (vtable slot 0x0 of NiPSysInitialRotAngleVarCtlr, by order between named slots)

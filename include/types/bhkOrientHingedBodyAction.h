@@ -115,7 +115,7 @@ struct bhkOrientHingedBodyAction : public bhkUnaryAction {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD bhkOrientHingedBodyAction* Construct_1410c0060(); // sub_1410c0060
     SKD_METHOD bhkOrientHingedBodyAction* Construct_1410c00b0(void* ctorArgs /* src: GUESS (low) */); // sub_1410c00b0
-    SKD_METHOD void Destruct();                         // sub_1410c01f0
+    __declspec(noinline) void Destruct();                         // sub_1410c01f0
     SKD_METHOD void* Create(void* extra /* src: GUESS (low) */); // sub_1410c0310
     SKD_METHOD void KillCinfo(bool doFree /* src: GUESS (medium) */);     // sub_1410c0570
     SKD_METHOD void LoadBinary_1410c0710(NiStream* stream /* src: GUESS (medium) */); // sub_1410c0710

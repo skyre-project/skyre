@@ -1,6 +1,5 @@
 // TESModel: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESModel.h
-#include "types/Struct_1401f2c80.h"
 #include <stddef.h>
 #include "types/TESModel.h"
 extern "C" __declspec(dllimport) int strcpy_s(char* dst, size_t n, const char* src);

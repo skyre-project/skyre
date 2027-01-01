@@ -53,17 +53,13 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 // MovementMessageWarpToLocation ctor: vtable, base ctor at +0x10, copy 3 float defaults into +0x40..+0x48; returns this.
 MovementMessageWarpToLocation* MovementMessageWarpToLocation::Construct_141217b90() {
     SKD_FN(141217b90);
-    try {
-        this->_refCount = 0;
-        (*(void**)this) = MovementMessageWarpToLocation_vftable;
-        // base ctor runs on the embedded subobject at +0x10
-        BSPathingLocation_ctor_b65c0(&this->location[0]);
-        this->eulerAngles.x = NiPoint3_ZERO;
-        this->eulerAngles.y = g_HighProcessData_ctor_float;
-        this->eulerAngles.z = g_HighProcessData_ctor_float_2;
-    } catch (...) {
-        throw;
-    }
+    this->_refCount = 0;
+    (*(void**)this) = MovementMessageWarpToLocation_vftable;
+    // base ctor runs on the embedded subobject at +0x10
+    BSPathingLocation_ctor_b65c0(&this->location[0]);
+    this->eulerAngles.x = NiPoint3_ZERO;
+    this->eulerAngles.y = g_HighProcessData_ctor_float;
+    this->eulerAngles.z = g_HighProcessData_ctor_float_2;
     return this;
 }
 

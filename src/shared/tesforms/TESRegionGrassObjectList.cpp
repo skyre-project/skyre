@@ -89,16 +89,8 @@ struct Struct_1402547c0_cur {
 static_assert(sizeof(Struct_1402547c0_cur) == 0x10, "Struct_1402547c0_cur layout");
 }
 namespace {
-// Struct_1402547c0_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// TESRegionGrassObjectList: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of TESRegionGrassObjectList at the same offsets
-struct Struct_1402547c0_list {
-    unsigned char _pad_0[0x8];
-    unsigned char item[0x8];           // 08
-    void* next;                        // 10
-    unsigned char _pad_18[0x4];
-    int count;  // 1C
-};
-static_assert(sizeof(Struct_1402547c0_list) == 0x20, "Struct_1402547c0_list layout");
 }
 struct MemoryManager;
 struct TESRegionGrassObjectList;
@@ -205,7 +197,7 @@ TESRegionGrassObjectList* TESRegionGrassObjectList::DeletingDtor(unsigned int fl
 // +0x10 to its tail and append a pooled node holding the payload (or store into an empty tail), then bump +0x1c.
 void TESRegionGrassObjectList::AddTailSimple(TESRegionGrassObject* payload /* src: GUESS (medium) */) {
     SKD_FN(1402547c0);
-    Struct_1402547c0_list* list /* src: GUESS (medium) */ = (Struct_1402547c0_list*)this;
+    TESRegionGrassObjectList* list /* src: GUESS (medium) */ = (TESRegionGrassObjectList*)this;
     if (payload == nullptr) {
         // null payload only counts
         (list->count)++;

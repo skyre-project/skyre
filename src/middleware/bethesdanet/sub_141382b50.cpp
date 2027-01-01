@@ -10,21 +10,17 @@ struct Struct_141382b50_a1 {
 };
 static_assert(sizeof(Struct_141382b50_a1) == 0x28, "Struct_141382b50_a1 layout");
 }
-extern "C" void sub_141382b50(Struct_141382b50_a1* self /* src: GUESS (medium) */) {
+extern "C" void sub_141382b50(Struct_141382b50_a1* self /* src: GUESS (medium) */) throw(...) {
     unsigned long long i = 0;
-    try {
-        if (self->entryCount) {
-            char* p = (char*)&self->entries;
-            do {
-                void (*f)(void*) = *(void (**)(void*))(p + 8);
-                if (f)
-                    f(*(void**)p);
-                *(void**)p = 0;
-                ++i;
-                p += 0x10;
-            } while (i < self->entryCount);
-        }
-    } catch (...) {
-        throw;
+    if (self->entryCount) {
+        char* p = (char*)&self->entries;
+        do {
+            void (*f)(void*) = *(void (**)(void*))(p + 8);
+            if (f)
+                f(*(void**)p);
+            *(void**)p = 0;
+            ++i;
+            p += 0x10;
+        } while (i < self->entryCount);
     }
 }

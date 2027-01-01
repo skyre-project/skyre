@@ -35,7 +35,7 @@ extern "C" void MemoryManager_AutoScrapBuffer_dtor(void* pp);  // 140cddfd0
 extern "C" unsigned int BSResource_GetOrCreateBaseStream(const char* path, void* out, unsigned char noArchive, void* a4);  // 140ecec80
 extern "C" void SkyrimScript_LoadScriptFromFullFilename(char* line, __int64 a1);  // 1409cf100
 
-extern "C" __int64 sub_1409ce6d0(BSScript__Internal__VirtualMachine* owner /* src: GUESS (low) (passed to line callback and notify vtbl slot 0x18) */) {
+extern "C" __int64 sub_1409ce6d0(BSScript__Internal__VirtualMachine* owner /* src: GUESS (low) (passed to line callback and notify vtbl slot 0x18) */) throw(...) {
     char Buffer[304];
     Struct_1409ce6d0_stream* stream;  // src: GUESS (medium)
     ptrdiff_t bytesReadOut;  // src: GUESS (medium)
@@ -60,9 +60,7 @@ extern "C" __int64 sub_1409ce6d0(BSScript__Internal__VirtualMachine* owner /* sr
     int newRefs;  // src: GUESS (medium)
 
     // Build "Scripts/" + "ScriptArchiveOrder.txt" into Buffer.
-    try {
-        crt_sprintf_s_18990(Buffer, 0x104, "%s%s", "Scripts/", "ScriptArchiveOrder.txt");
-    } catch (...) { throw; }
+    crt_sprintf_s_18990(Buffer, 0x104, "%s%s", "Scripts/", "ScriptArchiveOrder.txt");
     stream = 0;
     if (BSResource_GetOrCreateBaseStream(Buffer, &stream, 0, 0))
         goto LABEL_29;
@@ -80,9 +78,7 @@ extern "C" __int64 sub_1409ce6d0(BSScript__Internal__VirtualMachine* owner /* sr
             1);
     } else {
         remaining = stream->totalSize;
-        try {
-            MemoryManager_AutoScrapBuffer_ctor(&dataBlock, remaining, 8);
-        } catch (...) { throw; }
+        MemoryManager_AutoScrapBuffer_ctor(&dataBlock, remaining, 8);
         data = dataBlock;
         dataOffset = 0;
         streamCopy = (BSResource__Stream*)stream;
@@ -119,9 +115,7 @@ extern "C" __int64 sub_1409ce6d0(BSScript__Internal__VirtualMachine* owner /* sr
                         idx = 0x103;
                     Buffer[idx] = 0;
                     if (Buffer[0]) {
-                        try {
-                            SkyrimScript_LoadScriptFromFullFilename(Buffer, (__int64)owner);
-                        } catch (...) { throw; }
+                        SkyrimScript_LoadScriptFromFullFilename(Buffer, (__int64)owner);
                         Buffer[0] = 0;
                         lineLen = 0;
                     }
@@ -137,12 +131,8 @@ extern "C" __int64 sub_1409ce6d0(BSScript__Internal__VirtualMachine* owner /* sr
             lineLen = 0x103;
         Buffer[lineLen] = 0;
         if (Buffer[0])
-            try {
-                SkyrimScript_LoadScriptFromFullFilename(Buffer, (__int64)owner);
-            } catch (...) { throw; }
-        try {
-            MemoryManager_AutoScrapBuffer_dtor(&dataBlock);
-        } catch (...) { throw; }
+            SkyrimScript_LoadScriptFromFullFilename(Buffer, (__int64)owner);
+        MemoryManager_AutoScrapBuffer_dtor(&dataBlock);
         result = 0;
     }
     // Drop the reference taken above; free the stream when the ref count hits zero.

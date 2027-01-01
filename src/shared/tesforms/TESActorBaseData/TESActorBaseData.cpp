@@ -710,29 +710,25 @@ unsigned char TESActorBaseData::HasUnflaggedFactionEntry(TESFaction* key) {
 // sub_1401de460  name: TESActorBaseData::~TESActorBaseData  // src: EXE (stores the vtables TESActorBaseData -> BaseFormComponent into its object in this order (RTTI))
 TESActorBaseData* TESActorBaseData::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1401de460);
-    try {
-        (*(void**)(this)) = TESActorBaseData_vftable;
-        // sub_140ce0ed0 is BSTArrayBase::FreeBuffer
-        if (*(void**)&this->factions) {
-            BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)&this->factions);  // src: GUESS (low)
-            this->factions.size = 0;  // reset array count after releasing buffer
-        }
-        char* tail;  // src: GUESS (low)
-        if (*(void**)&this->factions) {
-            BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)&this->factions);  // src: GUESS (low)
-            tail = (char*)&this->factions.size;
-            this->factions.size = 0;
-        } else {
-            tail = (char*)&this->factions.size;
-        }
-        BSTArrayBase_dtor_e0ca0(tail);
-        BSTArrayHeapAllocator_dtor(&this->factions);
-        (*(void**)(this)) = BaseFormComponent_vftable;
-        if ((flags & 1) != 0)
-            operator_delete_sized(this, 0x58);
-    } catch (...) {
-        throw;
+    (*(void**)(this)) = TESActorBaseData_vftable;
+    // sub_140ce0ed0 is BSTArrayBase::FreeBuffer
+    if (*(void**)&this->factions) {
+        BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)&this->factions);  // src: GUESS (low)
+        this->factions.size = 0;  // reset array count after releasing buffer
     }
+    char* tail;  // src: GUESS (low)
+    if (*(void**)&this->factions) {
+        BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)&this->factions);  // src: GUESS (low)
+        tail = (char*)&this->factions.size;
+        this->factions.size = 0;
+    } else {
+        tail = (char*)&this->factions.size;
+    }
+    BSTArrayBase_dtor_e0ca0(tail);
+    BSTArrayHeapAllocator_dtor(&this->factions);
+    (*(void**)(this)) = BaseFormComponent_vftable;
+    if ((flags & 1) != 0)
+        operator_delete_sized(this, 0x58);
     return this;  // src: GUESS (low)
 }
 

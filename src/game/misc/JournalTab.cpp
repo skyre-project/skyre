@@ -20,15 +20,11 @@ extern "C" long long FxDelegate_RegisterHandler(FxDelegate* p /* src: GUESS (low
 // sub_1409a30c0: JournalTab dtor -- reset vptr, release member at +0x10 (vslot 0x228), rebase to FxDelegateHandler, tail-call base dtor
 void JournalTab::Destruct_1409a30c0() {
     SKD_FN(1409a30c0);
-    try {
-        *((void**)this) = JournalTab_vftable;
-        GFxMovieView* member10 = (GFxMovieView*)this->view;  // src: COMMONLIB (JournalTab::view, GPtr<GFxMovieView>) -- released below
-        if (member10)
-            (*(GFxMovieView_vtbl**)member10)->Release(member10);
-        *((void**)this) = FxDelegateHandler_vftable;
-    } catch (...) {
-        throw;
-    }
+    *((void**)this) = JournalTab_vftable;
+    GFxMovieView* member10 = (GFxMovieView*)this->view;  // src: COMMONLIB (JournalTab::view, GPtr<GFxMovieView>) -- released below
+    if (member10)
+        (*(GFxMovieView_vtbl**)member10)->Release(member10);
+    *((void**)this) = FxDelegateHandler_vftable;
     GRefCountImplCore_dtor_f3100(this);
 }
 
@@ -57,15 +53,11 @@ JournalTab* JournalTab::DeletingDtor(unsigned int deleteFlags /* src: GUESS (med
 // sub_1409ad2c0: JournalTab dtor -- reset vptr, release +0x10 member via vfunc 0x228, set FxDelegateHandler vptr, tail-call base dtor.
 void JournalTab::Destruct_1409ad2c0() {
     SKD_FN(1409ad2c0);
-    try {
-        *((void**)this) = JournalTab_vftable;
-        void* member = ((void**)this)[2];  // src: GUESS (medium) -- object at +0x10
-        if (member)
-            (*(void (**)(void*))(*(char**)member + 0x228))(member);
-        *((void**)this) = FxDelegateHandler_vftable;
-    } catch (...) {
-        throw;
-    }
+    *((void**)this) = JournalTab_vftable;
+    void* member = ((void**)this)[2];  // src: GUESS (medium) -- object at +0x10
+    if (member)
+        (*(void (**)(void*))(*(char**)member + 0x228))(member);
+    *((void**)this) = FxDelegateHandler_vftable;
     GRefCountImplCore_dtor_f3100(this);
 }
 

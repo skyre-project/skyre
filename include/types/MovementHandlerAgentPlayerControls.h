@@ -74,7 +74,7 @@ struct MovementHandlerAgentPlayerControls : public MovementHandlerAgent, public 
     SKD_METHOD void SetFreezeDirectionOnLargeDelta(char flag /* src: GUESS (medium) */); // sub_1407a49b0
     SKD_METHOD void SetInputType(int aeInputType /* name src: FO4_PDB */);   // sub_1407a4a10
     SKD_METHOD MovementHandlerAgentPlayerControls* DeletingDtor(unsigned int freeSelf /* src: GUESS (medium) */);       // sub_1407a4d90
-    SKD_METHOD void* GetAgentType_1407a3f10();          // sub_1407a3f10
+    __declspec(noinline) void* GetAgentType_1407a3f10();          // sub_1407a3f10
 };
 
 static_assert(sizeof(MovementHandlerAgentPlayerControls) == 0x50, "MovementHandlerAgentPlayerControls layout");

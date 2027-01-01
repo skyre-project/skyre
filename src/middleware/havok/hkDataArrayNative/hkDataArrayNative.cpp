@@ -2,37 +2,12 @@
 // Layout: types/hkDataArrayNative.h
 #include "types/hkDataArrayNative.h"
 #include <stdint.h>
-namespace {
-// Struct_140c64da0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140c64da0_a1 {
-    unsigned char _pad_0[0x18];
-    unsigned long long elements;  // 18  src: GUESS (medium)
-    unsigned char _pad_20[0x4];
-    int stride;                          // 24  src: GUESS (medium)
-    int elementType;                          // 28  src: GUESS (medium)
-    unsigned char _pad_2C[0x4];
-};
-static_assert(sizeof(Struct_140c64da0_a1) == 0x30, "Struct_140c64da0_a1 layout");
-}
-namespace {
-// Struct_140c65160_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140c65160_a1 {
-    unsigned char _pad_0[0x18];
-    void* elements;  // 18  src: GUESS (medium)
-    unsigned char _pad_20[0x4];
-    int stride;                          // 24  src: GUESS (medium)
-    int type;                          // 28  src: GUESS (low)
-    unsigned char _pad_2C[0x4];
-};
-static_assert(sizeof(Struct_140c65160_a1) == 0x30, "Struct_140c65160_a1 layout");
-}
-
 // sub_140c64da0  name: hkDataArrayNative::asInt  // src: LE_MAP (?asInt@hkDataArrayNative@@UBEHH@Z, matched by vtable slot 0x11 of hkDataArrayNative)
 // locals: src: GUESS (confidence: high) (named from their use)
 // sub_140c64da0: reads an integer element at index index from a typed buffer descriptor
 int hkDataArrayNative::asInt_140c64da0(int index /* src: GUESS (high) */) {
     SKD_FN(140c64da0);
-    const Struct_140c64da0_a1* self = (const Struct_140c64da0_a1*)this;
+    const hkDataArrayNative* self = (const hkDataArrayNative*)this;
     const char* p = (const char* const)self->elements + (const int)self->stride * index;
     switch ((const int)self->elementType) {
     case 1:
@@ -61,8 +36,8 @@ int hkDataArrayNative::asInt_140c64da0(int index /* src: GUESS (high) */) {
 // sub_140c65160: reads a float element from a strided buffer (format 0xB = f32, 0x20 = top-16-bit f32)
 float hkDataArrayNative::asReal_140c65160(int index /* src: GUESS (high) */) {
     SKD_FN(140c65160);
-    Struct_140c65160_a1* self = (Struct_140c65160_a1*)this;
-    int type = self->type;
+    hkDataArrayNative* self = (hkDataArrayNative*)this;
+    int type = self->elementType;
     if (type == 0x0B) {
         int offset = self->stride * index;
         char* data = (char*)self->elements;

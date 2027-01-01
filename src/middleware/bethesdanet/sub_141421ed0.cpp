@@ -40,24 +40,20 @@ extern "C" void bnet_Subscription_Detach(char* self);  // 14130a840
 extern "C" void bnet_Buffer_dtor_21e30(char* self);  // 141421e30
 
 extern "C" void* sub_141421ed0(Struct_141421ed0_p* p) noexcept {
-    try {
-        *(void**)p = DAT_141b133f8;
-        p->observable = DAT_141b13430;
-        bnet_Subscription_Detach((char*)&p->observable);
-        std_shared_ptr_dtor_84e80((void**)&p->unk2098);
-        bnet_Buffer_dtor_21e30((char*)&p->receiveBuffer);
-        void (*f)(void*) = *(void (**)(void*))(&p->callbackDeleter);
-        if (f)
-            f(p->callback);
-        p->callback = nullptr;
-        volatile Struct_141421ed0_v* v = (Struct_141421ed0_v*)*(volatile long**)&p->weakControl;
-        if (v && _InterlockedExchangeAdd((volatile long*)&v->weakCount, -1) == 1)
-            (*(void (**)(volatile long*))(*(char**)v + 8))(&v->unk00);
-        p->observable = bnet_impl_Observable_AsyncOperation_vftable;
-        bnet_Subscription_Detach((char*)&p->observable);
-        *(void**)p = bnet_Job_vftable;
-        return bnet_Job_vftable;
-    } catch (...) {
-        throw;
-    }
+    *(void**)p = DAT_141b133f8;
+    p->observable = DAT_141b13430;
+    bnet_Subscription_Detach((char*)&p->observable);
+    std_shared_ptr_dtor_84e80((void**)&p->unk2098);
+    bnet_Buffer_dtor_21e30((char*)&p->receiveBuffer);
+    void (*f)(void*) = *(void (**)(void*))(&p->callbackDeleter);
+    if (f)
+        f(p->callback);
+    p->callback = nullptr;
+    volatile Struct_141421ed0_v* v = (Struct_141421ed0_v*)*(volatile long**)&p->weakControl;
+    if (v && _InterlockedExchangeAdd((volatile long*)&v->weakCount, -1) == 1)
+        (*(void (**)(volatile long*))(*(char**)v + 8))(&v->unk00);
+    p->observable = bnet_impl_Observable_AsyncOperation_vftable;
+    bnet_Subscription_Detach((char*)&p->observable);
+    *(void**)p = bnet_Job_vftable;
+    return bnet_Job_vftable;
 }

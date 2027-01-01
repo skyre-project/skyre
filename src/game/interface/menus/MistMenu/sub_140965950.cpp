@@ -28,22 +28,14 @@ extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 
-extern "C" void sub_140965950() {
+extern "C" void sub_140965950() throw(...) {
     if (MistMenu_pMenu) {
         if (StatsMenu_InitSkills_guard > *(int*)(*((char**)__readgsqword(0x58) + g_tls_index) + 0x2a08)) {
-            try {
-                crt_Init_thread_header(&StatsMenu_InitSkills_guard);
-            } catch (...) { throw; }
+            crt_Init_thread_header(&StatsMenu_InitSkills_guard);
             if (StatsMenu_InitSkills_guard == -1) {
-                try {
-                    FixedStrings_ctor(g_FixedStrings);
-                } catch (...) { throw; }
-                try {
-                    crt_atexit(AtExit_FixedStrings);
-                } catch (...) { throw; }
-                try {
-                    crt_Init_thread_footer(&StatsMenu_InitSkills_guard);
-                } catch (...) { throw; }
+                FixedStrings_ctor(g_FixedStrings);
+                crt_atexit(AtExit_FixedStrings);
+                crt_Init_thread_footer(&StatsMenu_InitSkills_guard);
             }
         }
         ((IAnimationGraphManagerHolder*)&((Struct_140965950_DAT_143258430*)MistMenu_pMenu)->animationHolder[0])->NotifyAnimationGraph(g_strStopEffect);

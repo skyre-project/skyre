@@ -1,6 +1,6 @@
 // ActorPackage -- minimal class header: no layout source has this class yet;
 // it declares only what is certain (the name) so the class's functions can
-// live in a class file. fields: types/Struct_1406e01d0.h. Name: // src: LE_MAP (member functions of the class in the LE map)
+// live in a class file. Name: // src: LE_MAP (member functions of the class in the LE map)
 // CLASS MODE: virtual slots and the methods of src/game/actors/Actor/ActorPackage.cpp, src/game/actors/ActorPackage.cpp, src/shared/tesforms/ActorPackage.cpp;
 // keep it in step with the class file.
 #pragma once
@@ -35,4 +35,19 @@ struct ActorPackage {
     SKD_METHOD void ResetAndReleaseHeldObject();        // sub_1406e01d0
     SKD_METHOD void* GetProcedureExecState();           // sub_1406e0620
     SKD_METHOD void SetProcedureExecState();            // sub_1406e0640
+
+    // members: what the code uses; offsets from the original's code, the end of the class is not known
+    unsigned char _pad_0[0x8];
+    void* package;                            // 08  // src: FO4_PDB (confidence: high) ActorPackage::pPackage (old: unk08)
+    void* packageData;                        // 10  // src: GUESS (confidence: medium) (replaced by the set package data function, holds execution state)
+    uint32_t unk18;                           // 18  std::uint32_t
+    uint32_t currentProcedureIndex;           // 1C  std::uint32_t  // src: FO4_PDB (confidence: high) ActorPackage::iCurrentProcedureIndex (old: unk1C)
+    uint32_t packageStartTime;                // 20  std::uint32_t  // src: FO4_PDB (confidence: high) ActorPackage::fPackageStartTime (old: unk20)
+    uint32_t modifiedPackageFlag;             // 24  std::uint32_t  // src: FO4_PDB (confidence: medium) ActorPackage::iModifiedPackageFlag (old: unk24)
 };
+static_assert(offsetof(ActorPackage, package) == 0x08, "ActorPackage layout");
+static_assert(offsetof(ActorPackage, packageData) == 0x10, "ActorPackage layout");
+static_assert(offsetof(ActorPackage, unk18) == 0x18, "ActorPackage layout");
+static_assert(offsetof(ActorPackage, currentProcedureIndex) == 0x1C, "ActorPackage layout");
+static_assert(offsetof(ActorPackage, packageStartTime) == 0x20, "ActorPackage layout");
+static_assert(offsetof(ActorPackage, modifiedPackageFlag) == 0x24, "ActorPackage layout");

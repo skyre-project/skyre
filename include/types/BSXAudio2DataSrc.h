@@ -62,7 +62,7 @@ struct BSXAudio2DataSrc : public BSAudioDataSrc {
     SKD_METHOD char InitWithExternalData(char* src);    // sub_140cdbff0
     SKD_METHOD BSXAudio2DataSrc* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_140cdc8e0
     SKD_METHOD BSXAudio2DataSrc* Construct();           // sub_140cdb520
-    SKD_METHOD void Destruct();                         // sub_140cdb5a0
+    __declspec(noinline) void Destruct();                         // sub_140cdb5a0
     SKD_METHOD void GetLoopRange(unsigned* outLoopStart /* src: GUESS (medium) */, unsigned* outLoopEnd /* src: GUESS (medium) */); // sub_140cdc0f0
     SKD_METHOD uint32_t GetTotalSamples();              // sub_140cdc1b0
     SKD_METHOD uint32_t GetPlayBegin();                 // sub_140cdc210

@@ -7,7 +7,7 @@
 #include "ref_release.h"
 #include "types/TESModel.h"
 #include "types/TESObjectREFR.h"
-#include "types/Struct_140152b50.h"
+#include "types/BSResourceEntry.h"
 #include "types/TESNPC.h"
 #include "types/AIProcess.h"
 #include "types/Actor.h"
@@ -809,7 +809,7 @@ void BipedAnim::LoadBipedParts(float weightOverride, char force) {
                     args2.c = 0;
                     args2.d = (fp || fp2) ? 1 : 0;
                     args2.e = 0x100;
-                    Struct_140152b50* handle2 = 0;  // rbp-0x70
+                    BSResourceEntry* handle2 = 0;  // rbp-0x70
                     bool ok;
                     if (mp[len - 5] == '1') {
                         if (modelNode) {
@@ -818,7 +818,7 @@ void BipedAnim::LoadBipedParts(float weightOverride, char force) {
                         }
                         dest[len - 5] = '0';
                         if (BSModelDB_Demand_c8fe0(dest, (char**)&handle2, &args2) == 0) {
-                            char* n = (char*)handle2->resource;
+                            char* n = (char*)handle2->loadedObject;
                             char* old = modelNode;
                             if (old != n) {
                                 if (n)
@@ -838,7 +838,7 @@ void BipedAnim::LoadBipedParts(float weightOverride, char force) {
                     } else {
                         dest[len - 5] = '1';
                         if (BSModelDB_Demand_c8fe0(dest, (char**)&handle2, &args2) == 0) {
-                            char* n = (char*)handle2->resource;
+                            char* n = (char*)handle2->loadedObject;
                             if (n) {
                                 niAddRef(n);
                                 other = n;

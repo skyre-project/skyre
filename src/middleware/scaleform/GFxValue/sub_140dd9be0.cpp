@@ -4,7 +4,7 @@
 // Checked against the asm (record copy uses unaligned 16-byte members, as retail movups).
 #include "types/GFxLoadProcess.h"
 #include "types/GMemoryHeap.h"
-#include "types/Struct_140d271d0.h"
+#include "types/GFxStream.h"
 #include <stdint.h>
 #include <stddef.h>
 #include <string.h>
@@ -83,7 +83,7 @@ extern "C" long long GFxMatrix2D_SetIdentity(unsigned long long* matrix);  // 14
 extern "C" unsigned short GFxLoadProcess_ReadU16(char* self);  // 140d4faa0
 extern "C" char* GRenderer_Cxform_ctor(char* a);  // 140d6dcf0
 extern "C" int GFxStream_GetTagEndPosition(char* stream);  // 140d78120
-extern "C" bool GFxStream_PopulateBuffer(Struct_140d271d0* self, int need);  // 140d78540
+extern "C" bool GFxStream_PopulateBuffer(GFxStream* self, int need);  // 140d78540
 extern "C" long long GFxStream_SetPosition(char* self, int position);  // 140d79cc0
 extern "C" void GArray_GFxFilterDesc_Append(long long* self, char* src, unsigned long long count);  // 140dd6ee0
 extern "C" void GConstructorMov_GFxButtonAction_DestructArray(void* recordBase, unsigned long long recordCount);  // 140dd70b0
@@ -209,10 +209,10 @@ extern "C" void sub_140dd9be0(Struct_140dd9be0_a1* buttonDef /* src: GUESS (low)
     } else if (tagType == 0x22) {
         buttonDef->unk20 = (unsigned char)GFxLoadProcess_ReadU8((char*)process) != 0;
         unsigned int skipOffset = GFxLoadProcess_ReadU16((char*)process);
-        Struct_140d271d0* stream = (Struct_140d271d0*)(char*)process->pAltStream;
+        GFxStream* stream = (GFxStream*)(char*)process->pAltStream;
         if (!stream)
-            stream = (Struct_140d271d0*)&process->ProcessInfo.Stream;
-        int offsetPos = (int)(skipOffset - 2) + (stream->filePosition - stream->bufferedSize + (int)stream->bufferPosition);
+            stream = (GFxStream*)&process->ProcessInfo.Stream;
+        int offsetPos = (int)(skipOffset - 2) + (stream->FilePos - stream->DataSize + (int)stream->Pos);
         InitRecord(&rec);
         if (GFxButtonRecord_Read(&rec, (char*)process, 0x22, 0)) {
             SkyArr32* arr = (SkyArr32*)&buttonDef->buttonRecords;
@@ -272,19 +272,19 @@ extern "C" void sub_140dd9be0(Struct_140dd9be0_a1* buttonDef /* src: GUESS (low)
             GFxStream_SetPosition(s0, offsetPos);
             SkyArr32* actArr = (SkyArr32*)&buttonDef->ButtonActions_Data;
             for (;;) {
-                Struct_140d271d0* s = (Struct_140d271d0*)(char*)process->pAltStream;
+                GFxStream* s = (GFxStream*)(char*)process->pAltStream;
                 if (!s)
-                    s = (Struct_140d271d0*)&process->ProcessInfo.Stream;
-                unsigned int pos = s->bufferPosition;
-                int avail = s->bufferedSize - (int)pos;
-                s->unusedBitCount = 0;
+                    s = (GFxStream*)&process->ProcessInfo.Stream;
+                unsigned int pos = s->Pos;
+                int avail = s->DataSize - (int)pos;
+                s->UnusedBits = 0;
                 if (avail < 2) {
                     GFxStream_PopulateBuffer(s, 2);
-                    pos = s->bufferPosition;
+                    pos = s->Pos;
                 }
-                unsigned char* buf = (unsigned char*)s->buffer;
+                unsigned char* buf = (unsigned char*)s->pBuffer;
                 unsigned int nextOff = ((unsigned int)buf[pos + 1] << 8) | (unsigned int)buf[pos];
-                s->bufferPosition = pos + 2;
+                s->Pos = pos + 2;
                 int curPos = Scaleform_GFx_LoadProcess_Tell((char*)process);
                 unsigned long long newActSize = buttonDef->ButtonActions_Size + 1;
                 unsigned long long oldActSize = actArr->size;

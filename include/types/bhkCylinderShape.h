@@ -117,7 +117,7 @@ struct bhkCylinderShape : public bhkConvexShape {
     // flat union member was: const bhkCylinderShape_vtbl* vtbl;            // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void** DeletingDtor_1410af790(long long unusedArg /* src: GUESS (low) */); // sub_1410af790
+    __declspec(noinline) void** DeletingDtor_1410af790(long long unusedArg /* src: GUESS (low) */) noexcept; // sub_1410af790
     SKD_METHOD void* CreateAndRegisterObject(void* payload /* src: GUESS (low) */); // sub_1410af870
     SKD_METHOD __int64 GetScaledShapeData(bhkShape* extra /* src: GUESS (low) */, void* instance /* src: GUESS (low) */); // sub_1410af940
     SKD_METHOD __int64 GetOrCreateShapeInfo(bool* wasCreated /* src: GUESS (medium) */); // sub_1410af9d0

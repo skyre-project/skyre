@@ -200,7 +200,7 @@ NiObject* NiBSBoneLODController::CreateClone(void* cloning /* src: GUESS (medium
     SKD_FN(140feb370);
     NiBSBoneLODController* memBlock;  // src: GUESS (medium)
     NiBSBoneLODController* newObj;  // src: GUESS (medium)
-    try {
+    {
         memBlock = (NiBSBoneLODController*)MemoryManager::Instance().Allocate(0x68u, 0, 0);
         if (memBlock)
             newObj = memBlock->Construct();  // src: GUESS (low)
@@ -211,8 +211,6 @@ NiObject* NiBSBoneLODController::CreateClone(void* cloning /* src: GUESS (medium
         newObj->LOD = this->LOD;
         newObj->numLODs = this->numLODs;
         return newObj;  // src: GUESS (low)
-    } catch (...) {
-        throw;
     }
 }
 
@@ -466,9 +464,8 @@ unsigned int NiBSBoneLODController::PostLinkObject() {
 // NiBSBoneLODController ctor: base init, vptr, fields, embedded NiTPrimitiveArray at +0x50.
 NiBSBoneLODController* NiBSBoneLODController::Construct() {
     SKD_FN(140fecc60);
-    try {
-        this->NiTimeController::Construct();
-    } catch (...) { throw; }  // base NiTimeController ctor runs first
+    // base NiTimeController ctor runs first
+    this->NiTimeController::Construct();
     (*(void**)this) = NiBSBoneLODController_vftable;
     this->LOD = -1;
     this->numLODs = 0;

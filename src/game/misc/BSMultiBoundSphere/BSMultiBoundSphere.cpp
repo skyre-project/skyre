@@ -63,24 +63,20 @@ BSMultiBoundSphere* BSMultiBoundSphere::DeletingDtor(unsigned int freeFlag /* sr
 BSMultiBoundSphere* BSMultiBoundSphere::CreateClone(NiCloningProcess* initArg /* src: GUESS (low) */) {
     SKD_FN(140fe5190);
     BSMultiBoundSphere* result;  // src: GUESS (medium)
-    try {
-        BSMultiBoundSphere* mem = (BSMultiBoundSphere*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (medium)
-        result = mem;
-        if (mem) {
-            mem->BSMultiBoundShape::Construct();
-            *(void**)mem = BSMultiBoundSphere_vftable;
-            *(void**)&mem->center.x = 0;
-            *(unsigned int*)&mem->center.z = 0;
-        } else {
-            result = 0;
-        }
-        BSMultiBoundShape_CopyMembers((char*)this, (char*)result, (char*)initArg);
-        // vtbl slot 0x168 = SetCenter; pass the this's center (+0x18)
-        result->SetCenter(&this->center.x);
-        result->radius = this->radius;
-    } catch (...) {
-        throw;
+    BSMultiBoundSphere* mem = (BSMultiBoundSphere*)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (medium)
+    result = mem;
+    if (mem) {
+        mem->BSMultiBoundShape::Construct();
+        *(void**)mem = BSMultiBoundSphere_vftable;
+        *(void**)&mem->center.x = 0;
+        *(unsigned int*)&mem->center.z = 0;
+    } else {
+        result = 0;
     }
+    BSMultiBoundShape_CopyMembers((char*)this, (char*)result, (char*)initArg);
+    // vtbl slot 0x168 = SetCenter; pass the this's center (+0x18)
+    result->SetCenter(&this->center.x);
+    result->radius = this->radius;
     return result;
 }
 

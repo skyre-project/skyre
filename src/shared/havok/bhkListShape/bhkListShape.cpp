@@ -377,22 +377,18 @@ struct TagScope_1410b5730 {
 bhkRefObject* bhkListShape::Construct(void* initArg /* src: GUESS (low) */) {
     SKD_FN(141068c80);
     bhkListShape* self /* src: GUESS (high) */ = this;
-    try {
-        ((bhkRefObject*)self)->Construct();
-        self->serializable = 0;
-        (*(void**)self) = bhkShape_vftable;
-        self->materialID = 0;
-        ++bhkShape_iCount;
-        (*(void**)self) = bhkShapeCollection_vftable;
-        ++g_bhkListShape_ctor_count;
-        (*(void**)self) = bhkListShape_vftable;
-        *((char*)&((bhkListShape*)self)->hasContainerChild) = 0;
-        self->Init_1410b4e40((char*)initArg);
-        ++g_bhkListShape_count;
-        return self;
-    } catch (...) {
-        throw;
-    }
+    ((bhkRefObject*)self)->Construct();
+    self->serializable = 0;
+    (*(void**)self) = bhkShape_vftable;
+    self->materialID = 0;
+    ++bhkShape_iCount;
+    (*(void**)self) = bhkShapeCollection_vftable;
+    ++g_bhkListShape_ctor_count;
+    (*(void**)self) = bhkListShape_vftable;
+    *((char*)&((bhkListShape*)self)->hasContainerChild) = 0;
+    self->Init_1410b4e40((char*)initArg);
+    ++g_bhkListShape_count;
+    return self;
 }
 
 // sub_141069ad0  name: bhkListShape::~bhkListShape  // src: COMMONLIB (vtable slot 0x0: ~bhkListShape() override)
@@ -507,107 +503,99 @@ long long bhkListShape::RegisterStreamables_1410b4730(NiStream* stream /* src: G
 // Swaps a record's buffers with temporaries, runs the dispatch chain, then frees the buffers via the allocator vtable.
 long long bhkListShape::SaveBinary_1410b47c0(NiStream* stream) {
     SKD_FN(1410b47c0);
-    try {
-        int cinfoFlags[2];
-        Struct_1410b47c0_rec* rec = (Struct_1410b47c0_rec*)this->CreateCinfo((bool*)cinfoFlags);  // src: GUESS (medium)
-        // splitlocal_fix: retail stack record rsp+0x38..0x44 {savedPtrA +0x0, savedCountA +0x8} as ONE object (were separate locals)
-        alignas(16) unsigned char slf_v16[0x8 + 0x20];
-        using slf_v16_t0 = long long;
-        slf_v16_t0& savedPtrA = *reinterpret_cast<slf_v16_t0*>(slf_v16 + 0x8 + 0x0);
-        static_assert(sizeof(slf_v16_t0) <= 0x8, "splitlocal_fix: savedPtrA overruns its retail slot");
-        using slf_v16_t1 = int;
-        slf_v16_t1& savedCountA = *reinterpret_cast<slf_v16_t1*>(slf_v16 + 0x8 + 0x8);
-        static_assert(sizeof(slf_v16_t1) <= 0x4, "splitlocal_fix: savedCountA overruns its retail slot");
-        savedPtrA = 0;
-        savedCountA = 0;
-        // slf_extend: savedCapA [rsp+0x44] = record slf_v16 + 0xc (retail); was a stand-alone local outside the record
-        using slf_v16_t2 = int;
-        slf_v16_t2& savedCapA = *reinterpret_cast<slf_v16_t2*>(slf_v16 + 0x8 + 0xc);
-        static_assert(sizeof(slf_v16_t2) <= 0x4, "slf_extend: savedCapA overruns its retail slot");
-        savedCapA = 0x80000000;
-        char* buf = (char*)rec->buffer;  // src: GUESS (medium)
-        rec->buffer = 0;
-        // slf_extend: savedBufPtr [rsp+0x48] = record slf_v16 + 0x10 (retail); was a stand-alone local outside the record
-        using slf_v16_t3 = long long;
-        slf_v16_t3& savedBufPtr = *reinterpret_cast<slf_v16_t3*>(slf_v16 + 0x8 + 0x10);
-        static_assert(sizeof(slf_v16_t3) <= 0x8, "slf_extend: savedBufPtr overruns its retail slot");
-        savedBufPtr = (long long)buf;
-        int elemCount = rec->elemCount;
-        int elemCountSaved = elemCount;
-        rec->elemCount = 0;
-        // slf_extend: savedCountB [rsp+0x50] = record slf_v16 + 0x18 (retail); was a stand-alone local outside the record
-        using slf_v16_t4 = int;
-        slf_v16_t4& savedCountB = *reinterpret_cast<slf_v16_t4*>(slf_v16 + 0x8 + 0x18);
-        static_assert(sizeof(slf_v16_t4) <= 0x4, "slf_extend: savedCountB overruns its retail slot");
-        savedCountB = elemCountSaved;
-        int savedCapB = rec->capB;
-        rec->capB = 0x80000000;
-        // slf_extend: savedCapCopy [rsp+0x54] = record slf_v16 + 0x1c (retail); was a stand-alone local outside the record
-        using slf_v16_t5 = int;
-        slf_v16_t5& savedCapCopy = *reinterpret_cast<slf_v16_t5*>(slf_v16 + 0x8 + 0x1c);
-        static_assert(sizeof(slf_v16_t5) <= 0x4, "slf_extend: savedCapCopy overruns its retail slot");
-        savedCapCopy = savedCapB;
-        long long savedDataPtr = rec->filterInfos;
-        rec->filterInfos = savedPtrA;
-        savedPtrA = savedDataPtr;
-        int t = rec->countA;
-        rec->countA = savedCountA;
-        savedCountA = t;
-        t = rec->capA;
-        rec->capA = savedCapA;
-        savedCapA = t;
-        if (stream->saveLittleEndian != 1) {
-            int swapCount = ((int (*)(char*))(*(const bhkListShape_vtbl**)this)->QCinfoSize)((char*)this);
-            ByteSwapDWordArray((long long)rec, swapCount, (__m128i*)&rec->filterInfos);
-            ByteSwapDWordArray((long long)rec, swapCount, (__m128i*)&rec->buffer);
-        }
-        unsigned writeCount = elemCount;
-        elemCount = 4;
-        NiStreamSaveBinary(*stream, writeCount);
-        for (unsigned i = 0; i < writeCount; ++i) {
-            Struct_1410b47c0_child* child = (Struct_1410b47c0_child*)*(char**)(buf + 8LL * (int)i);  // src: GUESS (low)
-            NiObject* linkObj;
-            if (child)
-                linkObj = (NiObject*)child->linkObj;
-            else
-                linkObj = 0;
-            stream->SaveLinkID(linkObj);
-        }
-        this->bhkShape::SaveBinary(stream);
-        long long result = SaveHkArrayUInt32(stream, &savedPtrA);
-        if (stream->saveLittleEndian != 1) {
-            int swapCountB = ((int (*)(char*))(*(const bhkListShape_vtbl**)this)->QCinfoSize)((char*)this);
-            ByteSwapDWordArray((long long)rec, swapCountB, (__m128i*)&rec->filterInfos);
-            ByteSwapDWordArray((long long)rec, swapCountB, (__m128i*)&rec->buffer);
-        }
-        savedCountA = 0;
-        if (savedCapA >= 0)
-            result = ((long long (*)(void*, void*, unsigned))(*(hkContainerHeapAllocator__Allocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)(hkContainerHeapAllocator_s_alloc, (void*)savedPtrA, 4 * savedCapA);
-        savedPtrA = 0;
-        savedCapA = 0x80000000;
-        if (savedCapB >= 0)
-            return ((long long (*)(void*, void*, unsigned))(*(hkContainerHeapAllocator__Allocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)(hkContainerHeapAllocator_s_alloc, buf, 8 * savedCapB);
-        return result;
-    } catch (...) {
-        throw;
+    int cinfoFlags[2];
+    Struct_1410b47c0_rec* rec = (Struct_1410b47c0_rec*)this->CreateCinfo((bool*)cinfoFlags);  // src: GUESS (medium)
+    // splitlocal_fix: retail stack record rsp+0x38..0x44 {savedPtrA +0x0, savedCountA +0x8} as ONE object (were separate locals)
+    alignas(16) unsigned char slf_v16[0x8 + 0x20];
+    using slf_v16_t0 = long long;
+    slf_v16_t0& savedPtrA = *reinterpret_cast<slf_v16_t0*>(slf_v16 + 0x8 + 0x0);
+    static_assert(sizeof(slf_v16_t0) <= 0x8, "splitlocal_fix: savedPtrA overruns its retail slot");
+    using slf_v16_t1 = int;
+    slf_v16_t1& savedCountA = *reinterpret_cast<slf_v16_t1*>(slf_v16 + 0x8 + 0x8);
+    static_assert(sizeof(slf_v16_t1) <= 0x4, "splitlocal_fix: savedCountA overruns its retail slot");
+    savedPtrA = 0;
+    savedCountA = 0;
+    // slf_extend: savedCapA [rsp+0x44] = record slf_v16 + 0xc (retail); was a stand-alone local outside the record
+    using slf_v16_t2 = int;
+    slf_v16_t2& savedCapA = *reinterpret_cast<slf_v16_t2*>(slf_v16 + 0x8 + 0xc);
+    static_assert(sizeof(slf_v16_t2) <= 0x4, "slf_extend: savedCapA overruns its retail slot");
+    savedCapA = 0x80000000;
+    char* buf = (char*)rec->buffer;  // src: GUESS (medium)
+    rec->buffer = 0;
+    // slf_extend: savedBufPtr [rsp+0x48] = record slf_v16 + 0x10 (retail); was a stand-alone local outside the record
+    using slf_v16_t3 = long long;
+    slf_v16_t3& savedBufPtr = *reinterpret_cast<slf_v16_t3*>(slf_v16 + 0x8 + 0x10);
+    static_assert(sizeof(slf_v16_t3) <= 0x8, "slf_extend: savedBufPtr overruns its retail slot");
+    savedBufPtr = (long long)buf;
+    int elemCount = rec->elemCount;
+    int elemCountSaved = elemCount;
+    rec->elemCount = 0;
+    // slf_extend: savedCountB [rsp+0x50] = record slf_v16 + 0x18 (retail); was a stand-alone local outside the record
+    using slf_v16_t4 = int;
+    slf_v16_t4& savedCountB = *reinterpret_cast<slf_v16_t4*>(slf_v16 + 0x8 + 0x18);
+    static_assert(sizeof(slf_v16_t4) <= 0x4, "slf_extend: savedCountB overruns its retail slot");
+    savedCountB = elemCountSaved;
+    int savedCapB = rec->capB;
+    rec->capB = 0x80000000;
+    // slf_extend: savedCapCopy [rsp+0x54] = record slf_v16 + 0x1c (retail); was a stand-alone local outside the record
+    using slf_v16_t5 = int;
+    slf_v16_t5& savedCapCopy = *reinterpret_cast<slf_v16_t5*>(slf_v16 + 0x8 + 0x1c);
+    static_assert(sizeof(slf_v16_t5) <= 0x4, "slf_extend: savedCapCopy overruns its retail slot");
+    savedCapCopy = savedCapB;
+    long long savedDataPtr = rec->filterInfos;
+    rec->filterInfos = savedPtrA;
+    savedPtrA = savedDataPtr;
+    int t = rec->countA;
+    rec->countA = savedCountA;
+    savedCountA = t;
+    t = rec->capA;
+    rec->capA = savedCapA;
+    savedCapA = t;
+    if (stream->saveLittleEndian != 1) {
+        int swapCount = ((int (*)(char*))(*(const bhkListShape_vtbl**)this)->QCinfoSize)((char*)this);
+        ByteSwapDWordArray((long long)rec, swapCount, (__m128i*)&rec->filterInfos);
+        ByteSwapDWordArray((long long)rec, swapCount, (__m128i*)&rec->buffer);
     }
+    unsigned writeCount = elemCount;
+    elemCount = 4;
+    NiStreamSaveBinary(*stream, writeCount);
+    for (unsigned i = 0; i < writeCount; ++i) {
+        Struct_1410b47c0_child* child = (Struct_1410b47c0_child*)*(char**)(buf + 8LL * (int)i);  // src: GUESS (low)
+        NiObject* linkObj;
+        if (child)
+            linkObj = (NiObject*)child->linkObj;
+        else
+            linkObj = 0;
+        stream->SaveLinkID(linkObj);
+    }
+    this->bhkShape::SaveBinary(stream);
+    long long result = SaveHkArrayUInt32(stream, &savedPtrA);
+    if (stream->saveLittleEndian != 1) {
+        int swapCountB = ((int (*)(char*))(*(const bhkListShape_vtbl**)this)->QCinfoSize)((char*)this);
+        ByteSwapDWordArray((long long)rec, swapCountB, (__m128i*)&rec->filterInfos);
+        ByteSwapDWordArray((long long)rec, swapCountB, (__m128i*)&rec->buffer);
+    }
+    savedCountA = 0;
+    if (savedCapA >= 0)
+        result = ((long long (*)(void*, void*, unsigned))(*(hkContainerHeapAllocator__Allocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)(hkContainerHeapAllocator_s_alloc, (void*)savedPtrA, 4 * savedCapA);
+    savedPtrA = 0;
+    savedCapA = 0x80000000;
+    if (savedCapB >= 0)
+        return ((long long (*)(void*, void*, unsigned))(*(hkContainerHeapAllocator__Allocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)(hkContainerHeapAllocator_s_alloc, buf, 8 * savedCapB);
+    return result;
 }
 
 // sub_1410b4ac0  name: bhkListShape::ScalarDeletingDtor  // src: GUESS (confidence: medium) (resets vtable, calls base teardown Unk_30, decrements counter, tail-calls free; the dtor is already )
 // sub_1410b4ac0: bhkListShape scalar dtor body: set vtable, base teardown, --counter, tail-call free.
 void* bhkListShape::ScalarDeletingDtor(long long unused /* src: GUESS (low) */) {
     SKD_FN(1410b4ac0);
-    try {
-        // reset vtable to the bhkListShape vtable before base teardown
-        (*(void**)this) = bhkListShape_vftable;
-        // base teardown (bhkSerializable::Unk_30)
-        this->bhkSerializable::Kill();
-        --g_bhkListShape_count;
-        // tail-call base dtor (bhkShape::~bhkShape)
-        return bhkShapeCollection_dtor_c9b50(this);
-    } catch (...) {
-        throw;
-    }
+    // reset vtable to the bhkListShape vtable before base teardown
+    (*(void**)this) = bhkListShape_vftable;
+    // base teardown (bhkSerializable::Unk_30)
+    this->bhkSerializable::Kill();
+    --g_bhkListShape_count;
+    // tail-call base dtor (bhkShape::~bhkShape)
+    return bhkShapeCollection_dtor_c9b50(this);
 }
 
 // sub_1410b4c20  name: bhkListShape::CreateCinfo  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x2f of bhkSerializable; the LE vtable of the class has another number of slots; between two known ones equally many are open, and this is the function there)

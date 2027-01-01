@@ -12,7 +12,7 @@
 struct BSResource__LooseFileLocation;  // classhdr: method type
 struct Struct_140546d20;  // classhdr: method type
 struct BSResource__ID;
-struct Struct_140152b50;  // classhdr: method type
+struct BSResourceEntry;
 struct Struct_1404231a0;  // classhdr: method type
 struct Struct_140507d00;  // classhdr: method type
 struct BSResourceLoaderContext;  // classhdr: method type
@@ -24,8 +24,6 @@ struct Struct_140514060;  // classhdr: method type
 struct BSResourceCacheSlot;  // classhdr: method type
 struct QueuedTerrainDowngradeLink;  // classhdr: method type
 struct Struct_14051e180;  // classhdr: method type
-struct Struct_14060a920;  // classhdr: method type
-struct Struct_140bc6940;  // classhdr: method type
 struct Struct_1411760b0;  // classhdr: method type
 struct Struct_14042d8f0;  // classhdr: method type
 struct Struct_140427d10;  // classhdr: method type
@@ -39,7 +37,7 @@ struct BSResource {
     static SKD_METHOD void RegisterLocation(BSResource__LooseFileLocation* self /* src: GUESS (medium) */, unsigned priority /* src: GUESS (medium) */); // sub_140ece470
     static SKD_METHOD void** GetLocationRoot(void*** outTable /* src: GUESS (medium) */, char useAltTable /* src: GUESS (low) */); // sub_140ece4c0
     static __declspec(noinline) long long RegisterGlobalPath(long long path /* src: GUESS (low) */); // sub_140ece650
-    static SKD_METHOD __int64 RegisterDBForExtension(int key /* src: GUESS (low) */, Struct_140546d20* payload /* src: GUESS (low) */); // sub_140ece7f0
+    static __declspec(noinline) __int64 RegisterDBForExtension(int key /* src: GUESS (low) */, Struct_140546d20* payload /* src: GUESS (low) */); // sub_140ece7f0
     static SKD_METHOD unsigned int GetStream(BSResource__ID* key /* src: GUESS (low) */, volatile long** owner /* src: GUESS (low) */); // sub_140ece9b0
     static SKD_METHOD unsigned GetOrCreateBaseStream(const char* path /* src: GUESS (high) */, void** out /* src: GUESS (medium) */, unsigned char noArchive /* src: GUESS (medium) */, void* ctx__p); // sub_140ecec80
     static SKD_METHOD bool Exists(void* path /* src: GUESS (medium) */, void* treeRoot /* src: GUESS (low) */); // sub_140ecefb0
@@ -47,8 +45,8 @@ struct BSResource {
     static SKD_METHOD void RegisterArchive(const char* path /* src: GUESS (high) */, void* pathTree /* src: GUESS (low) */, void* cb__p); // sub_140ecf2e0
     static SKD_METHOD const unsigned char* SkipPrefix_140ecf9f0(const unsigned char* hay, const unsigned char* needle, const unsigned char* tbl); // sub_140ecf9f0
     static SKD_METHOD int GetInfo(void* key__p, void* arg__p, void* ctx__p); // sub_140ecfa70
-    static SKD_METHOD errno_t GetModulePath(char* dst /* src: GUESS (high) */, unsigned int dstSize /* src: GUESS (high) */); // sub_140ed78c0
-    static SKD_METHOD unsigned long long ResolveQueuedRequest(void* /*owner*/, Struct_140152b50* req /* src: GUESS (high) */, void* data /* src: GUESS (medium) */, void* loader__p, void* outRef__p); // sub_140152e60
+    static __declspec(noinline) errno_t GetModulePath(char* dst /* src: GUESS (high) */, unsigned int dstSize /* src: GUESS (high) */); // sub_140ed78c0
+    static SKD_METHOD unsigned long long ResolveQueuedRequest(void* /*owner*/, BSResourceEntry* req /* src: GUESS (high) */, void* data /* src: GUESS (medium) */, void* loader__p, void* outRef__p); // sub_140152e60
     static SKD_METHOD void DrainQueue(void* queue__p, char drain /* src: GUESS (medium) */); // sub_140246390
     static SKD_METHOD void QueueEntryForDeferredRelease(long long slots /* src: GUESS (medium) */, long long entry /* src: GUESS (medium) */, unsigned int index /* src: GUESS (medium) */); // sub_140246e80
     static SKD_METHOD void EntryRelease(Struct_1404231a0* entry /* src: GUESS (high) */); // sub_140246fe0
@@ -78,11 +76,11 @@ struct BSResource {
     static SKD_METHOD void* GetOrCreateEntry(void* table__p, const uint32_t* key); // sub_14051e8a0
     static SKD_METHOD void FlushDeferredBuckets(void* self__p, unsigned char flag /* src: GUESS (medium) */); // sub_14051f510
     static SKD_METHOD void ClearEntryArray_14063c720(void* self__p); // sub_14063c720
-    static SKD_METHOD unsigned EnumerateLooseFileNames(Struct_14060a920* path /* src: GUESS (high) */, long long filterFlags /* src: GUESS (low) */, void* outArray__p); // sub_140647fd0
+    static SKD_METHOD unsigned EnumerateLooseFileNames(const char* path /* src: GUESS (high) */, long long filterFlags /* src: GUESS (low) */, void* outArray__p); // sub_140647fd0
     static SKD_METHOD void ReleaseArchiveReaderRef(int** refSlot /* src: GUESS (medium) */); // sub_140660810
-    static SKD_METHOD void DecRefAndRelease(Struct_140bc6940* object /* src: GUESS (medium) */); // sub_140bc8780
+    static SKD_METHOD void DecRefAndRelease(BSResourceEntry* object /* src: GUESS (medium) */); // sub_140bc8780
     static SKD_METHOD uint8_t GetRandomFileInDirectory(char* path /* src: GUESS (medium) */, char* outPath /* src: GUESS (medium) */, unsigned int initialMask /* src: GUESS (medium) */); // sub_140eb62b0
-    static SKD_METHOD unsigned DeleteFile_140ec0250(const Struct_14060a920* path /* src: GUESS (high) */); // sub_140ec0250
+    static SKD_METHOD unsigned DeleteFile_140ec0250(const char* path /* src: GUESS (high) */); // sub_140ec0250
     static SKD_METHOD bool NormalizePath(const char* src /* src: GUESS (high) */, char* dst /* src: GUESS (high) */, char flag /* src: GUESS (medium) */); // sub_140ec1280
     static SKD_METHOD void ParseCommaList_ByAddress(void* a); // sub_140ec7de0
     static SKD_METHOD void ArchiveIndexShutdown();      // sub_140ec8040

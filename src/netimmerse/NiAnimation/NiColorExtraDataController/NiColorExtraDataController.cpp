@@ -58,19 +58,10 @@ struct MemoryManager;
 // sub_140f7bf00: sets TLS tag 0x3f, lazily inits the 0x60-byte NiColorExtraDataController via the MM allocator, runs sub_140f96db0, restores tag, returns the object.
 NiColorExtraDataController* NiColorExtraDataController::Create(void* kCloning /* name src: FO4_PDB */) {
     SKD_FN(140f7bf00);
-    unsigned* slot = &tls_memContext;  // src: GUESS (medium)
-    AutoMemContext g(MC_GB_ANIMATION);  // src: GUESS (medium)
-    // allocate and construct the object only on first use
-    NiColorExtraDataController* obj = (NiColorExtraDataController*)MemoryManager::Instance().Allocate(0x60, 0, 0);  // src: GUESS (medium)
-    if (obj) {
-        obj->CControlRectTracker();  // src: GUESS (low)
-        // install the NiColorExtraDataController vtable
-        (*(void**)obj) = NiColorExtraDataController_vftable;
-    } else {
-        obj = nullptr;
-    }
-    NiExtraDataController_CopyMembers(this, obj, kCloning);  // src: GUESS (low)
-    return obj;  // src: GUESS (low)
+    AutoMemContext context(MC_GB_ANIMATION);
+    NiColorExtraDataController* clone = (NiColorExtraDataController*)new made::NiColorExtraDataController;
+    NiExtraDataController_CopyMembers(this, clone, kCloning);  // src: GUESS (low)
+    return clone;
 }
 
 // sub_140f7c0e0  name: NiColorExtraDataController::NiColorExtraDataController  // src: FO4_PDB (order: between 140f7bf00 and 140f7c110; same size, bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 33, here 33)
@@ -134,15 +125,11 @@ L13:
 // sub_140f7c200  name: NiColorExtraDataController::CreatePoseInterpolator  // src: FNV_XBOX_PDB (vtable slot 0x37 of NiColorExtraDataController, by order between named slots)
 NiInterpolator* NiColorExtraDataController::CreatePoseInterpolator(uint16_t index) {
     SKD_FN(140f7c200);
-    try {
-        NiColorInterpolator* poseMem = (NiColorInterpolator*)MemoryManager::Instance().Allocate(0x38ull, 0, false);  // src: GUESS (medium) (0x38-byte MM block for the interpolator)
-        if (!poseMem)
-            return nullptr;
-        Pair16 argPair = *(Pair16*)&this->extraData->value;  // src: GUESS (low) (16-byte copy passed by address)
-        return poseMem->Construct_140f62740(&argPair);
-    } catch (...) {
-        throw;
-    }
+    NiColorInterpolator* poseMem = (NiColorInterpolator*)MemoryManager::Instance().Allocate(0x38ull, 0, false);  // src: GUESS (medium) (0x38-byte MM block for the interpolator)
+    if (!poseMem)
+        return nullptr;
+    Pair16 argPair = *(Pair16*)&this->extraData->value;  // src: GUESS (low) (16-byte copy passed by address)
+    return poseMem->Construct_140f62740(&argPair);
 }
 
 // sub_140f7c280  name: NiColorExtraDataController::SynchronizePoseInterpolator  // src: FNV_XBOX_PDB (vtable slot 0x38 of NiColorExtraDataController, by order between named slots)
@@ -182,14 +169,10 @@ void NiColorExtraDataController::SynchronizePoseInterpolator(NiInterpolator* obj
 NiBlendInterpolator* NiColorExtraDataController::CreateBlendInterpolator(uint16_t index /* src: GUESS (low) */, bool managerControlled /* src: GUESS (medium) */, bool accumulateAnimations /* src: GUESS (low) */, float weightThreshold /* src: GUESS (medium) */, unsigned char arraySize /* src: GUESS (medium) */) {
     SKD_FN(140f7c300);
     NiBlendColorInterpolator* alloc;  // src: GUESS (medium)
-    try {
-        alloc = (NiBlendColorInterpolator*)MemoryManager::Instance().Allocate(0x60, 0, 0);
-        if (alloc)
-            return (NiBlendInterpolator*)alloc->Construct_140f734f0(managerControlled, weightThreshold, arraySize);
-        return nullptr;
-    } catch (...) {
-        throw;
-    }
+    alloc = (NiBlendColorInterpolator*)MemoryManager::Instance().Allocate(0x60, 0, 0);
+    if (alloc)
+        return (NiBlendInterpolator*)alloc->Construct_140f734f0(managerControlled, weightThreshold, arraySize);
+    return nullptr;
 }
 
 // sub_140f7c380  name: NiColorExtraDataController::NiColorExtraDataController  // src: FO4_PDB (NiColorExtraDataController::NiColorExtraDataController, grow rv6 G3)

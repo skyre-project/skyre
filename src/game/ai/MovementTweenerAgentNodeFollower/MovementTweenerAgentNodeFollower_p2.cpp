@@ -17,22 +17,18 @@ extern "C" char DAT_14324fe98[];
 // sub_1407ab480  name: MovementTweenerAgentNodeFollower::~MovementTweenerAgentNodeFollower  // src: FO4_PDB (order: between 1407ab3e0 and 1407ab530; bytes partly alike, no other candidate close, 2 direct neighbours paired; FO4 size 134, here 156)
 void MovementTweenerAgentNodeFollower::Destruct() {
     SKD_FN(1407ab480);
-    try {
-        (*(void**)this) = MovementTweenerAgentNodeFollower_vftable;
-        this->__vftable_IMovementTweenerAgent_ = MovementTweenerAgentNodeFollower_vftable_IMovementTweenerAgent;
-        (*(void**)((char*)(this) + 0x20)) = MovementTweenerAgentNodeFollower_vftable_ITweenerNodeFollowerSetup;
-        MovementControllerAI* unk28Ref = (MovementControllerAI*)this->registerInterface;  // src: GUESS (low)
-        if (unk28Ref) {
-            ((void (*)(void*, void*))(*(MovementControllerAI_vtbl**)unk28Ref)->UnregisterInterface)(unk28Ref, ITweenerNodeFollowerSetup_TypeString);
-            this->registerInterface = 0;
-        }
-        NiRefObject* refCounted = (NiRefObject*)this->nodeToFollow;  // src: GUESS (low)
-        if (refCounted && _InterlockedExchangeAdd((volatile long*)&refCounted->_refCount, -1) == 1)
-            refCounted->DeleteThis();
-        (*(void**)((char*)(this) + 0x20)) = ITweenerNodeFollowerSetup_vftable;
-        IMovementInterface_dtor_15fa0(&(*(void**)((char*)(this) + 0x20)));
-    } catch (...) {
-        throw;
+    (*(void**)this) = MovementTweenerAgentNodeFollower_vftable;
+    this->__vftable_IMovementTweenerAgent_ = MovementTweenerAgentNodeFollower_vftable_IMovementTweenerAgent;
+    (*(void**)((char*)(this) + 0x20)) = MovementTweenerAgentNodeFollower_vftable_ITweenerNodeFollowerSetup;
+    MovementControllerAI* unk28Ref = (MovementControllerAI*)this->registerInterface;  // src: GUESS (low)
+    if (unk28Ref) {
+        ((void (*)(void*, void*))(*(MovementControllerAI_vtbl**)unk28Ref)->UnregisterInterface)(unk28Ref, ITweenerNodeFollowerSetup_TypeString);
+        this->registerInterface = 0;
     }
+    NiRefObject* refCounted = (NiRefObject*)this->nodeToFollow;  // src: GUESS (low)
+    if (refCounted && _InterlockedExchangeAdd((volatile long*)&refCounted->_refCount, -1) == 1)
+        refCounted->DeleteThis();
+    (*(void**)((char*)(this) + 0x20)) = ITweenerNodeFollowerSetup_vftable;
+    IMovementInterface_dtor_15fa0(&(*(void**)((char*)(this) + 0x20)));
     return this->MovementTweenerAgent::Destruct();
 }

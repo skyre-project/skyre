@@ -1,5 +1,6 @@
 // CombatBehaviorTreeNodeEvaluateFunction: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorTreeNodeEvaluateFunction.h
+#include "static_fixed_name.h"
 #include "types/CombatBehaviorThread.h"
 #include "stored_function.h"
 #include "types/CombatBehaviorTreeNode.h"
@@ -52,10 +53,6 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 extern "C" unsigned int DAT_14369a278;
 extern "C" int DAT_143254d90;
 extern "C" char DAT_143254d88[];
-extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" void dtor_1417a1f40(void);
 extern "C" void CombatBehaviorThread_Ascend(char* self);  // 140872fa0
 namespace {
@@ -92,26 +89,10 @@ CombatBehaviorTreeNodeEvaluateFunction* CombatBehaviorTreeNodeEvaluateFunction::
 }
 
 // sub_14087cea0  name: CombatBehaviorTreeNodeEvaluateFunction<CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorEquipContext,bool (__cdecl CombatBehaviorEquipContext::*)(void) __ptr64> > >::GetType  // src: GUESS (confidence: high) (by vtable slot: slot 0x9 of CombatBehaviorTreeNode; 115 of 115 other sourced functions in this slot have the name)
-// sub_14087cea0: thread-safe static accessor for CombatBehaviorTreeNodeEvaluateFunction object; registers atexit dtor.
 void* CombatBehaviorTreeNodeEvaluateFunction::GetTypeName() {
     SKD_FN(14087cea0);
-    ModuleTlsBlock** tlsSlots = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) TLS array indexed by DAT_14369a278
-    int threadEpoch = tlsSlots[g_tls_index]->initThreadEpoch;  // src: GUESS (low) per-thread value at +0x2A08
-    if (CombatBehaviorTreeNodeEvaluateFunction_CombatBehaviorExpression_GetType_7cea0_guard <= threadEpoch)
-        return CombatBehaviorTreeNodeEvaluateFunction_CombatBehaviorExpression_GetType_7cea0_static_data;
-    // Guard lock: double-checked init so the object is constructed once.
-    crt_Init_thread_header(&CombatBehaviorTreeNodeEvaluateFunction_CombatBehaviorExpression_GetType_7cea0_guard);
-    if (CombatBehaviorTreeNodeEvaluateFunction_CombatBehaviorExpression_GetType_7cea0_guard != -1)
-        return CombatBehaviorTreeNodeEvaluateFunction_CombatBehaviorExpression_GetType_7cea0_static_data;
-    try {
-        // Construct the static object (BSFixedString-style ctor), then register its atexit dtor.
-        BSFixedString_ctor_b0f90((char**)CombatBehaviorTreeNodeEvaluateFunction_CombatBehaviorExpression_GetType_7cea0_static_data, "CombatBehaviorTreeNodeEvaluateFunction");
-        crt_atexit(dtor_1417a1f40);
-    } catch (...) {
-        throw;
-    }
-    crt_Init_thread_footer(&CombatBehaviorTreeNodeEvaluateFunction_CombatBehaviorExpression_GetType_7cea0_guard);
-    return CombatBehaviorTreeNodeEvaluateFunction_CombatBehaviorExpression_GetType_7cea0_static_data;
+    static StaticFixedName name("CombatBehaviorTreeNodeEvaluateFunction");
+    return (void*)&name;
 }
 
 // sub_14087d8f0  name: CombatBehaviorTreeNodeEvaluateFunction<CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorEquipContext,bool (__cdecl CombatBehaviorEquipContext::*)(void) __ptr64> > >::Update  // src: FO4_PDB (CombatBehaviorTreeNodeEvaluateFunction<CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorEquipContext,bool (__cdecl CombatBehaviorEquipContext::*)(void) __ptr64> > >::Update, vtable sim 0.75)
@@ -166,21 +147,10 @@ CombatBehaviorTreeNodeEvaluateFunction* CombatBehaviorTreeNodeEvaluateFunction::
 }
 
 // sub_1408a80f0  name: CombatBehaviorTreeNodeEvaluateFunction<CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatState,bool (__cdecl CombatState::*)(void) __ptr64> > >::GetType  // src: GUESS (confidence: high) (by vtable slot: slot 0x9 of CombatBehaviorTreeNode; 115 of 115 other sourced functions in this slot have the name)
-// Lazy thread-safe init of the "CombatBehaviorTreeNodeEvaluateFunction" name string; returns its storage.
 void* CombatBehaviorTreeNodeEvaluateFunction::GetStaticName() {
     SKD_FN(1408a80f0);
-    EhScope ehGuard;  // src: GUESS (low) (unwind scope, no runtime effect)
-    unsigned int tlsIndex = g_tls_index;  // src: GUESS (medium) (index into per-thread block table)
-    ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[tlsIndex];  // src: GUESS (medium) (per-thread block from TEB TLS slot)
-    if (CombatBehaviorTreeNodeEvaluateFunction_CombatBehaviorExpression_GetType_a80f0_guard <= tlsBlock->initThreadEpoch)
-        return CombatBehaviorTreeNodeEvaluateFunction_CombatBehaviorExpression_GetType_a80f0_static_data;
-    crt_Init_thread_header(&CombatBehaviorTreeNodeEvaluateFunction_CombatBehaviorExpression_GetType_a80f0_guard);
-    if (CombatBehaviorTreeNodeEvaluateFunction_CombatBehaviorExpression_GetType_a80f0_guard != -1)
-        return CombatBehaviorTreeNodeEvaluateFunction_CombatBehaviorExpression_GetType_a80f0_static_data;
-    BSFixedString_ctor_b0f90((char**)CombatBehaviorTreeNodeEvaluateFunction_CombatBehaviorExpression_GetType_a80f0_static_data, "CombatBehaviorTreeNodeEvaluateFunction");
-    crt_atexit(dtor_1417a2410);
-    crt_Init_thread_footer(&CombatBehaviorTreeNodeEvaluateFunction_CombatBehaviorExpression_GetType_a80f0_guard);
-    return CombatBehaviorTreeNodeEvaluateFunction_CombatBehaviorExpression_GetType_a80f0_static_data;
+    static StaticFixedName name("CombatBehaviorTreeNodeEvaluateFunction");
+    return (void*)&name;
 }
 
 // sub_1408a8f50  name: CombatBehaviorTreeNodeEvaluateFunction<CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextFlee,bool (__cdecl CombatBehaviorContextFlee::*)(void)const __ptr64> > >::Update  // src: FO4_PDB (CombatBehaviorTreeNodeEvaluateFunction<CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextFlee,bool (__cdecl CombatBehaviorContextFlee::*)(void)const __ptr64> > >::Update, vtable sim 0.75)

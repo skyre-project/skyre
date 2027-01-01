@@ -6,7 +6,7 @@
 // state@0x28 data_type@0x48 adler@0x4c}; deflate_state{strm@0 status@8 pending_buf@0x10 pending_buf_size@0x18
 // pending_out@0x20 pending@0x28 wrap@0x2c gzhead@0x30 gzindex@0x38 last_flush@0x40 w_bits@0x48 head@0x68
 // hash_size@0x74 block_start@0x84 strstart@0x94 lookahead@0x9c level@0xac strategy@0xb0 insert@0x170c}.
-#include "types/Struct_140a97980.h"
+#include "types/deflate_state.h"
 #include "field_vcall_ref_extra_handle.h"
 #include "global_names.h"  // global names
 
@@ -32,10 +32,10 @@ static_assert(sizeof(Struct_140a985b0_z) == 0x50, "Struct_140a985b0_z layout");
 extern "C" unsigned crc32(unsigned crc, const void* buf, unsigned len);  // 140a9ac80: crc32
 extern "C" unsigned adler32(unsigned a, const void* buf, unsigned len);  // 140a9a8b0: adler32
 extern "C" void zlib_flush_pending(void* strm);  // 140a9a670: flush_pending
-extern "C" int deflate_huff(Struct_140a97980* s, int flush);  // 140a99e00: deflate_huff
-extern "C" int deflate_rle(Struct_140a97980* s, int flush);  // 140a9a030: deflate_rle
+extern "C" int deflate_huff(deflate_state* s, int flush);  // 140a99e00: deflate_huff
+extern "C" int deflate_rle(deflate_state* s, int flush);  // 140a9a030: deflate_rle
 extern "C" void crt_tr_align(void* s);  // 140a9bea0: _tr_align
-extern "C" void crt_tr_stored_block(Struct_140a97980* s, const void* buf, unsigned len, int last);  // 140a9c370: _tr_stored_block
+extern "C" void crt_tr_stored_block(deflate_state* s, const void* buf, unsigned len, int last);  // 140a9c370: _tr_stored_block
 extern "C" void* crt_memset(void* dst, int c, unsigned long long n);  // 1415a97f8: memset
 extern "C" void* DAT_1419b74b8[];  // configuration_table (func @ [i*2])
 extern "C" const char* DAT_1419b9570;  // "stream error"
@@ -47,7 +47,7 @@ extern "C" const char* DAT_1419b9588;  // "buffer error"
 
 extern "C" int sub_140a985b0(Struct_140a985b0_z* z, int flush) {
     if (!z || !z->state || (unsigned)flush > 5) return -2;
-    Struct_140a97980* s = (Struct_140a97980*)z->state;
+    deflate_state* s = (deflate_state*)z->state;
     if (!z->nextOutput || (!z->nextInput && z->inputAvailable != 0) || (DS(int, 8) == 0x29a && flush != 4)) {
         *(const char**)&z->message = Pointer_StreamError;
         return -2;

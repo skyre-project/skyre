@@ -99,7 +99,7 @@ struct NiStringsExtraData : public NiExtraData {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD long long LoadBinary_140eee790(NiStream* stream); // sub_140eee790
-    SKD_METHOD NiStringsExtraData* Construct(unsigned int count /* src: GUESS (high) */, void* strings /* src: GUESS (high) */);           // sub_140eeea80
+    __declspec(noinline) NiStringsExtraData* Construct(unsigned int count /* src: GUESS (high) */, void* strings /* src: GUESS (high) */);           // sub_140eeea80
     SKD_METHOD NiStringsExtraData* DeletingDtor(int flags /* src: GUESS (medium) */);       // sub_140eeee30
     SKD_METHOD void CopyMembers(NiStringsExtraData* dst /* src: GUESS (medium) */, NiCloningProcess* cloning /* src: GUESS (low) */); // sub_140eee690
     SKD_METHOD int SetArray(unsigned int count /* src: GUESS (medium) */, char* sourceStrings /* src: GUESS (medium) */);   // sub_140eeeb80

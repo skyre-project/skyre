@@ -2,6 +2,8 @@
 // Layout: types/BGSDestructibleObjectForm.h
 // Part 4: methods whose helper headers / declarations cannot share a translation unit with BGSDestructibleObjectForm.cpp.
 #include "mem_context.h"
+struct NiAVObject;
+struct BipedAnim;
 #include "mem_context.h"
 #include "types/BGSDestructibleObjectForm.h"
 #include "types/BGSPreloadable.h"
@@ -32,7 +34,6 @@
 #include "types/IAnimationGraphManagerHolder.h"
 #include "types/TES.h"
 #include "types/ShadowSceneNode.h"
-#include "types/Struct_1401eeb10.h"
 #include "types/Struct_1402e1700.h"
 #include "types/BSExtraData.h"
 #include "types/ExtraLock.h"
@@ -58,7 +59,6 @@
 #include "types/ScriptEventSourceHolder.h"
 #include "types/Struct_1407e16e0.h"
 #include "types/Struct_1402cdb80.h"
-#include "types/Struct_1402dd7d0.h"
 #include "types/BGSSaveLoadGame.h"
 #include "types/TESTopic.h"
 #include "types/ExtraDismemberedLimbs.h"
@@ -71,9 +71,9 @@
 #include "types/NiControllerSequence.h"
 #include "types/BSDismemberSkinInstance.h"
 #include "types/NiControllerManager.h"
-#include "types/Struct_140667100.h"
+#include "types/TaskQueueInterface.h"
 #include "types/bhkWorld.h"
-#include "types/Struct_1402ddd00.h"
+#include "types/REFR_LIGHT.h"
 #include "types/BaseExtraList.h"
 #include "types/TESWorldSpace.h"
 #include "types/TESWaterForm.h"
@@ -82,7 +82,6 @@
 #include "types/SpellItem.h"
 #include "types/EffectSetting.h"
 #include "types/AnimationUpdateData.h"
-#include "types/Struct_14021f3b0.h"
 #include "types/_nested.h"
 
 namespace {

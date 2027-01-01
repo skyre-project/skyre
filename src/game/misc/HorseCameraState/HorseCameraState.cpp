@@ -338,39 +338,35 @@ void HorseCameraState::ProcessWeaponDrawnChange(bool drawn /* src: COMMONLIB (vt
 unsigned long long HorseCameraState::Init() {
     SKD_FN(1408f7110);
     TESObjectREFR* smartPtr = 0;  // src: GUESS (medium) out of GetSmartPointer on horseRefHandle
-    try {
-        BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&this->horseRefHandle, (char**)&smartPtr);
-        Struct_1408f7010_refObjCopy* horseRef = (Struct_1408f7010_refObjCopy*)smartPtr;  // src: GUESS (medium) resolved horse reference
-        if (horseRef) {
-            Struct_1408f7110_horseData* horseData = (Struct_1408f7110_horseData*)horseRef->horseCameraInfo;  // src: GUESS (low) horse reference data block
-            if (horseData) {
-                // copy the horse's position block into the actual offset
-                *(int*)&this->posOffsetActual.x = horseData->cameraOffsetX;
-                *(int*)&this->posOffsetActual.y = horseData->cameraOffsetY;
-                *(int*)&this->posOffsetActual.z = horseData->cameraOffsetZ;
-                goto join;
-            }
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&this->horseRefHandle, (char**)&smartPtr);
+    Struct_1408f7010_refObjCopy* horseRef = (Struct_1408f7010_refObjCopy*)smartPtr;  // src: GUESS (medium) resolved horse reference
+    if (horseRef) {
+        Struct_1408f7110_horseData* horseData = (Struct_1408f7110_horseData*)horseRef->horseCameraInfo;  // src: GUESS (low) horse reference data block
+        if (horseData) {
+            // copy the horse's position block into the actual offset
+            *(int*)&this->posOffsetActual.x = horseData->cameraOffsetX;
+            *(int*)&this->posOffsetActual.y = horseData->cameraOffsetY;
+            *(int*)&this->posOffsetActual.z = horseData->cameraOffsetZ;
+            goto join;
         }
-        // no horse data available: fall back to the default offset
-        this->posOffsetActual.x = fOverShoulderHorsePosX_Camera;
-        this->posOffsetActual.y = fOverShoulderHorseAddY_Camera;
-        this->posOffsetActual.z = fOverShoulderHorsePosZ_Camera;
-    join:
-        *(int*)&this->posOffsetExpected.x = *(int*)&this->posOffsetActual.x;
-        *(int*)&this->posOffsetExpected.y = *(int*)&this->posOffsetActual.y;
-        *(int*)&this->posOffsetExpected.z = *(int*)&this->posOffsetActual.z;
-        if (smartPtr) {
-            // release the smart pointer reference taken by GetSmartPointer
-            BSHandleRefObject* refTarget = &static_cast<BSHandleRefObject&>(*smartPtr);  // src: GUESS (low) refcounted target inside the smart pointer
-            long refCount = _InterlockedDecrement((volatile long*)&smartPtr->_refCount);  // src: GUESS (medium) decremented refcount
-            if ((refCount & 0x3ff) == 0)
-                ((void (*)(void*))(*(const BSHandleRefObject_vtbl**)refTarget)->DeleteThis)(refTarget);
-            return (unsigned long long)(unsigned)refCount;
-        }
-        return 0;
-    } catch (...) {
-        throw;
     }
+    // no horse data available: fall back to the default offset
+    this->posOffsetActual.x = fOverShoulderHorsePosX_Camera;
+    this->posOffsetActual.y = fOverShoulderHorseAddY_Camera;
+    this->posOffsetActual.z = fOverShoulderHorsePosZ_Camera;
+    join:
+    *(int*)&this->posOffsetExpected.x = *(int*)&this->posOffsetActual.x;
+    *(int*)&this->posOffsetExpected.y = *(int*)&this->posOffsetActual.y;
+    *(int*)&this->posOffsetExpected.z = *(int*)&this->posOffsetActual.z;
+    if (smartPtr) {
+        // release the smart pointer reference taken by GetSmartPointer
+        BSHandleRefObject* refTarget = &static_cast<BSHandleRefObject&>(*smartPtr);  // src: GUESS (low) refcounted target inside the smart pointer
+        long refCount = _InterlockedDecrement((volatile long*)&smartPtr->_refCount);  // src: GUESS (medium) decremented refcount
+        if ((refCount & 0x3ff) == 0)
+            ((void (*)(void*))(*(const BSHandleRefObject_vtbl**)refTarget)->DeleteThis)(refTarget);
+        return (unsigned long long)(unsigned)refCount;
+    }
+    return 0;
 }
 
 // sub_1408f71e0  name: HorseCameraState::HandleLookInput  // src: COMMONLIB (vtable slot 0xf: void HandleLookInput(const NiPoint2& a_input) override)

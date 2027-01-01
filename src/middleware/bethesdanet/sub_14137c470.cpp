@@ -28,32 +28,28 @@ static_assert(sizeof(Struct_14137c470_a2) == 0x28, "Struct_14137c470_a2 layout")
 extern "C" void FixedString_Append_70a00(long long* target, long long from, unsigned long long size);  // 141270a00
 
 // Move-construct-style transfer of a string/vector-like record from source into dst; returns dst.
-extern "C" char* sub_14137c470(Struct_14137c470_a1* dst /* src: GUESS (medium) */, Struct_14137c470_a2* source /* src: GUESS (high) */) {
-    try {
-        dst->textBegin = 0;
-        dst->textEnd = 0;
-        dst->textLimit = 0;
-        dst->textLength = 0;
-        dst->textChars = 0;
-        dst->textEnd = dst->textBegin;
-        if (source->textLimit == source->textBegin) {
-            FixedString_Append_70a00((long long*)dst, (long long)&source->textChars, source->textLength);
-        } else {
-            if ((char*)dst != (char*)source) {
-                dst->textBegin = source->textBegin;
-                dst->textEnd = source->textEnd;
-                dst->textLimit = source->textLimit;
-                source->textBegin = 0;
-                source->textEnd = 0;
-                source->textLimit = 0;
-            }
-            dst->textLength = source->textLength;
+extern "C" char* sub_14137c470(Struct_14137c470_a1* dst /* src: GUESS (medium) */, Struct_14137c470_a2* source /* src: GUESS (high) */) throw(...) {
+    dst->textBegin = 0;
+    dst->textEnd = 0;
+    dst->textLimit = 0;
+    dst->textLength = 0;
+    dst->textChars = 0;
+    dst->textEnd = dst->textBegin;
+    if (source->textLimit == source->textBegin) {
+        FixedString_Append_70a00((long long*)dst, (long long)&source->textChars, source->textLength);
+    } else {
+        if ((char*)dst != (char*)source) {
+            dst->textBegin = source->textBegin;
+            dst->textEnd = source->textEnd;
+            dst->textLimit = source->textLimit;
+            source->textBegin = 0;
+            source->textEnd = 0;
+            source->textLimit = 0;
         }
-        source->textLength = 0;
-        source->textChars = 0;
-        source->textEnd = source->textBegin;
-        return (char*)dst;
-    } catch (...) {
-        throw;
+        dst->textLength = source->textLength;
     }
+    source->textLength = 0;
+    source->textChars = 0;
+    source->textEnd = source->textBegin;
+    return (char*)dst;
 }

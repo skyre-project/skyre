@@ -48,33 +48,29 @@ extern "C" unsigned sub_14055a7d0(clib::BSTArray<void>* array /* src: GUESS (hig
                                   unsigned flags /* src: GUESS (low) */,
                                   float* pos /* src: GUESS (medium) */,
                                   float value /* src: GUESS (low) */,
-                                  __m128i* src /* src: GUESS (medium) */) {
-    try {
-        float posX = pos[0];  // src: GUESS (medium)
-        float posY = pos[1];  // src: GUESS (medium)
-        float posZ = pos[2];  // src: GUESS (medium)
-        __m128 headPart = _mm_loadu_ps((const float*)src);  // src: GUESS (low)
-        __m128 tailPart = _mm_loadu_ps(&((Struct_14055a7d0_src*)src)->unk10);  // src: GUESS (low)
-        unsigned tailFlags = ((Struct_14055a7d0_src*)src)->tailFlags;  // src: GUESS (low)
+                                  __m128i* src /* src: GUESS (medium) */) throw(...) {
+    float posX = pos[0];  // src: GUESS (medium)
+    float posY = pos[1];  // src: GUESS (medium)
+    float posZ = pos[2];  // src: GUESS (medium)
+    __m128 headPart = _mm_loadu_ps((const float*)src);  // src: GUESS (low)
+    __m128 tailPart = _mm_loadu_ps(&((Struct_14055a7d0_src*)src)->unk10);  // src: GUESS (low)
+    unsigned tailFlags = ((Struct_14055a7d0_src*)src)->tailFlags;  // src: GUESS (low)
 
-        ArrAllocFunctor allocator;  // src: GUESS (medium)
-        allocator.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        allocator.owner = array;
+    ArrAllocFunctor allocator;  // src: GUESS (medium)
+    allocator.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+    allocator.owner = array;
 
-        // Grow the array; returns the index of the new slot.
-        unsigned idx = BSTArrayBase_AddUninitialized(&array->size, &allocator,
-                                                     array->capacity, 0x38);  // src: GUESS (medium)
-        Struct_14055a7d0_e* e = (Struct_14055a7d0_e*)(*(char**)array + (size_t)idx * 0x38);  // src: GUESS (medium)
-        e->posX = posX;
-        e->posY = posY;
-        e->posZ = posZ;
-        e->flags = flags;
-        e->unk10 = value;
-        _mm_storeu_ps((float*)&e->headPart, headPart);
-        _mm_storeu_ps(&e->tailPart, tailPart);
-        e->tailFlags = tailFlags;
-        return idx;
-    } catch (...) {
-        throw;
-    }
+    // Grow the array; returns the index of the new slot.
+    unsigned idx = BSTArrayBase_AddUninitialized(&array->size, &allocator,
+                                                 array->capacity, 0x38);  // src: GUESS (medium)
+    Struct_14055a7d0_e* e = (Struct_14055a7d0_e*)(*(char**)array + (size_t)idx * 0x38);  // src: GUESS (medium)
+    e->posX = posX;
+    e->posY = posY;
+    e->posZ = posZ;
+    e->flags = flags;
+    e->unk10 = value;
+    _mm_storeu_ps((float*)&e->headPart, headPart);
+    _mm_storeu_ps(&e->tailPart, tailPart);
+    e->tailFlags = tailFlags;
+    return idx;
 }

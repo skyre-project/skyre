@@ -87,36 +87,32 @@ extern "C" void __cdecl sub_140244970(void*);
 extern "C" void __cdecl EmptyFunction_45450(void*);  // 140245450
 extern "C" char* sub_140244990(void* self);
 
-extern "C" __int64 sub_140242720() {
-    try {
-        __int64 slot = 0;  // src: GUESS (medium) out-param filled by sub_140ece4c0
-        if (!*(char**)BSResource_EntryDB_LipSynchAnim_pInstance) {
-            IEntryDB_ctor(g_BSResource_EntryDB_LipSynchAnimDB_DBTraits);
-            *(__int64*)&((Struct_140242720_DAT_1431a4400*)g_BSResource_GetOrInitResourceTable_data_2)->unk0C[0] = 0;
-            ((Struct_140242720_DAT_1431a4400*)g_BSResource_GetOrInitResourceTable_data_2)->unk14 = 0;
-            ((Struct_140242720_DAT_1431a4400*)g_BSResource_GetOrInitResourceTable_data_2)->unk18 = g_BSResource_GetOrInitResourceTable_data;
-            ((Struct_140242720_DAT_1431a4400*)g_BSResource_GetOrInitResourceTable_data_2)->unk28 = 0;
-            ((Struct_140242720_DAT_1431a4400*)g_BSResource_GetOrInitResourceTable_data_2)->unk30 = 0;
-            ((Struct_140242720_DAT_1431a4400_v*)g_BSResource_GetOrInitResourceTable_data_2)->allocatedBlock = BSResource_DAP_Allocate(0x200);
-            ((Struct_140242720_DAT_1431a4400_v*)g_BSResource_GetOrInitResourceTable_data_2)->capacity = 0x40;
-            ((Struct_140242720_DAT_1431a4400_v*)g_BSResource_GetOrInitResourceTable_data_2)->unk50 = 0;
-            ((Struct_140242720_DAT_1431a4400_v*)g_BSResource_GetOrInitResourceTable_data_2)->unk58 = 0;
-            crt_memset(((Struct_140242720_DAT_1431a4400_v*)g_BSResource_GetOrInitResourceTable_data_2)->allocatedBlock, 0, 0x200);
-            EHVectorConstructorIterator(g_BSResource_GetOrInitResourceTable_data_3, 0x18, 8, sub_140244970, EmptyFunction_45450);
-            *(unsigned*)&((Struct_140242720_g_BSResource_GetOrInitResourceTable_data_4*)g_BSResource_GetOrInitResourceTable_data_4)[-1].queueCursor = 0;
-            EHVectorConstructorIterator(g_BSResource_GetOrInitResourceTable_data_4, 0x18, 2, sub_140244970, EmptyFunction_45450);
-            ((Struct_140242720_DAT_1431a4528*)g_BSResource_GetOrInitResourceTable_data_4)->unk30 = 0;
-            ((Struct_140242720_DAT_1431a4528*)g_BSResource_GetOrInitResourceTable_data_4)->unk38 = 0;
-            sub_140244990(g_BSFixedPool);
-            ((Struct_140242720_DAT_1431a4400_v*)g_BSResource_GetOrInitResourceTable_data_2)->unk770 = 0;
-            *(char**)g_BSResource_EntryDB_LipSynchAnimDB_DBTraits = BSResource_EntryDB_LipSynchAnimDB_DBTraits_vftable;
-            *(char**)BSResource_EntryDB_LipSynchAnim_pInstance = g_BSResource_EntryDB_LipSynchAnimDB_DBTraits;
-        }
-        BSResource_GetLocationRoot(&slot, 0);
-        ((Struct_140546d20*)(*(char**)BSResource_EntryDB_LipSynchAnim_pInstance))->unk230 = slot;
-        BSResource_RegisterDBForExtension(((Struct_140242720_DAT_1431a4300*)BSResource_EntryDB_LipSynchAnim_pInstance)->primaryExtension, (void*)*(__int64*)BSResource_EntryDB_LipSynchAnim_pInstance);
-        return BSResource_RegisterDBForExtension(((Struct_140242720_DAT_1431a4300*)BSResource_EntryDB_LipSynchAnim_pInstance)->secondaryExtension, (void*)*(__int64*)BSResource_EntryDB_LipSynchAnim_pInstance);
-    } catch (...) {
-        throw;
+extern "C" __int64 sub_140242720() throw(...) {
+    __int64 slot = 0;  // src: GUESS (medium) out-param filled by sub_140ece4c0
+    if (!*(char**)BSResource_EntryDB_LipSynchAnim_pInstance) {
+        IEntryDB_ctor(g_BSResource_EntryDB_LipSynchAnimDB_DBTraits);
+        *(__int64*)&((Struct_140242720_DAT_1431a4400*)g_BSResource_GetOrInitResourceTable_data_2)->unk0C[0] = 0;
+        ((Struct_140242720_DAT_1431a4400*)g_BSResource_GetOrInitResourceTable_data_2)->unk14 = 0;
+        ((Struct_140242720_DAT_1431a4400*)g_BSResource_GetOrInitResourceTable_data_2)->unk18 = g_BSResource_GetOrInitResourceTable_data;
+        ((Struct_140242720_DAT_1431a4400*)g_BSResource_GetOrInitResourceTable_data_2)->unk28 = 0;
+        ((Struct_140242720_DAT_1431a4400*)g_BSResource_GetOrInitResourceTable_data_2)->unk30 = 0;
+        ((Struct_140242720_DAT_1431a4400_v*)g_BSResource_GetOrInitResourceTable_data_2)->allocatedBlock = BSResource_DAP_Allocate(0x200);
+        ((Struct_140242720_DAT_1431a4400_v*)g_BSResource_GetOrInitResourceTable_data_2)->capacity = 0x40;
+        ((Struct_140242720_DAT_1431a4400_v*)g_BSResource_GetOrInitResourceTable_data_2)->unk50 = 0;
+        ((Struct_140242720_DAT_1431a4400_v*)g_BSResource_GetOrInitResourceTable_data_2)->unk58 = 0;
+        crt_memset(((Struct_140242720_DAT_1431a4400_v*)g_BSResource_GetOrInitResourceTable_data_2)->allocatedBlock, 0, 0x200);
+        EHVectorConstructorIterator(g_BSResource_GetOrInitResourceTable_data_3, 0x18, 8, sub_140244970, EmptyFunction_45450);
+        *(unsigned*)&((Struct_140242720_g_BSResource_GetOrInitResourceTable_data_4*)g_BSResource_GetOrInitResourceTable_data_4)[-1].queueCursor = 0;
+        EHVectorConstructorIterator(g_BSResource_GetOrInitResourceTable_data_4, 0x18, 2, sub_140244970, EmptyFunction_45450);
+        ((Struct_140242720_DAT_1431a4528*)g_BSResource_GetOrInitResourceTable_data_4)->unk30 = 0;
+        ((Struct_140242720_DAT_1431a4528*)g_BSResource_GetOrInitResourceTable_data_4)->unk38 = 0;
+        sub_140244990(g_BSFixedPool);
+        ((Struct_140242720_DAT_1431a4400_v*)g_BSResource_GetOrInitResourceTable_data_2)->unk770 = 0;
+        *(char**)g_BSResource_EntryDB_LipSynchAnimDB_DBTraits = BSResource_EntryDB_LipSynchAnimDB_DBTraits_vftable;
+        *(char**)BSResource_EntryDB_LipSynchAnim_pInstance = g_BSResource_EntryDB_LipSynchAnimDB_DBTraits;
     }
+    BSResource_GetLocationRoot(&slot, 0);
+    ((Struct_140546d20*)(*(char**)BSResource_EntryDB_LipSynchAnim_pInstance))->unk230 = slot;
+    BSResource_RegisterDBForExtension(((Struct_140242720_DAT_1431a4300*)BSResource_EntryDB_LipSynchAnim_pInstance)->primaryExtension, (void*)*(__int64*)BSResource_EntryDB_LipSynchAnim_pInstance);
+    return BSResource_RegisterDBForExtension(((Struct_140242720_DAT_1431a4300*)BSResource_EntryDB_LipSynchAnim_pInstance)->secondaryExtension, (void*)*(__int64*)BSResource_EntryDB_LipSynchAnim_pInstance);
 }

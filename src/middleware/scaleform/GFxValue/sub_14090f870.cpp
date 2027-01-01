@@ -1,8 +1,7 @@
 // name: ItemList_SetEntryEnabled  // src: GUESS (confidence: medium) (writes enabled and equipState of an entry by its filter flag)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14090f870: computes enabled/equipState flags for a node and conditionally releases temporaries.
-#include "types/Struct_140cf5a40.h"
-#include "types/Struct_1401bb0c0.h"
+#include "types/GFxValue__ObjectInterface.h"
 #include "types/ContainerMenuItemEntry.h"
 #include <stddef.h>
 #include <intrin.h>
@@ -25,9 +24,9 @@ struct VObj;
 extern "C" unsigned int ItemList_Item_GetFilterFlag(ContainerMenuItemEntry* p);  // 140915090
 extern "C" bool sub_140940f40(char* a);
 extern "C" float TESWeightForm_GetFormWeight(char* self);  // 1401f37b0
-extern "C" bool GFxValue_ObjectInterface_GetMember(Struct_140cf5a40* ctx, VObj* obj, void* x, char* var, bool flag);
+extern "C" bool GFxValue_ObjectInterface_GetMember(GFxValue__ObjectInterface* ctx, VObj* obj, void* x, char* var, bool flag);
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
-extern "C" bool GFxValue_ObjectInterface_SetMember(Struct_140cf5a40* self, Struct_1401bb0c0* slot2, void* key, void* arg, char resolve);  // 140cf8350
+extern "C" bool GFxValue_ObjectInterface_SetMember(GFxValue__ObjectInterface* self, const char* slot2, void* key, void* arg, char resolve);  // 140cf8350
 extern "C" char DAT_141842800[];
 extern "C" char DAT_14196f668[];
 

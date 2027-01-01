@@ -1,6 +1,7 @@
 // BGSProcedureUseIdleMarker: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedureUseIdleMarker.h
 #include "types/ProcedureFactory.h"
+#include "types/BGSPackageDataList.h"
 #include "types/Struct_14048d500.h"
 #include "types/IAITarget.h"
 #include "types/BGSProcedureUseIdleMarker.h"
@@ -76,9 +77,8 @@ struct Struct_14048d500_rec {
 static_assert(sizeof(Struct_14048d500_rec) == 0x10, "Struct_14048d500_rec layout");
 }
 extern "C" char DAT_1421a4280[];
-struct Struct_14044bcd0;
 extern "C" void BGSProcessContext_SetNodeFailed(char* a);  // 140496600
-extern "C" long long BGSProcedureBase_ParameterArray_GetParam(char* self, unsigned index, Struct_14044bcd0* ctx);  // 14045c380
+extern "C" long long BGSProcedureBase_ParameterArray_GetParam(char* self, unsigned index, BGSPackageDataList* ctx);  // 14045c380
 extern "C" void BGSVisitProceduresInitActorLocation_SetInitialTarget(char* a, char* b);  // 1404964f0
 extern "C" long long BGSProcedureUseIdleMarkerExecState_ProcessLow(char* a, void** b);  // 14048dfa0
 extern "C" long long BGSProcedureUseIdleMarkerExecState_Process(BGSProcedureUseIdleMarkerExecState* a, void** b);  // 14048d930
@@ -125,7 +125,7 @@ void* BGSProcedureUseIdleMarker::InitExecState(Struct_14048d500* arContext /* na
             return cached;  // src: GUESS (low)
     }
     // Slow path: resolve the entry through the lookup helper.
-    char* found = (char*)BGSProcedureBase_ParameterArray_GetParam((char*)&this->parameters, 0, (Struct_14044bcd0*)((Struct_14048d500_unk00*)arContext->unk00)->parameterContext);  // src: GUESS (medium) resolved entry
+    char* found = (char*)BGSProcedureBase_ParameterArray_GetParam((char*)&this->parameters, 0, (BGSPackageDataList*)((Struct_14048d500_unk00*)arContext->unk00)->parameterContext);  // src: GUESS (medium) resolved entry
     if (!found || found == (char*)8)
         return ((void* (*)(char*))BGSProcessContext_SetNodeFailed)((char*)arContext);
     IAITarget* foundObj = (IAITarget*)(found - 8);  // src: GUESS (medium) object base behind the entry header
@@ -142,7 +142,7 @@ void* BGSProcedureUseIdleMarker::InitExecState(Struct_14048d500* arContext /* na
 // sub_14048d5d0: dispatch on sub_14045c380 result; tail-call sub_1404964f0 unless result is 0 or 8.
 char* BGSProcedureUseIdleMarker::InitActorLocation(void** arContext /* name src: FO4_PDB */, BGSVisitProceduresInitActorLocation* arVisitor /* name src: FO4_PDB */) {
     SKD_FN(14048d5d0);
-    char* lookupResult = (char*)BGSProcedureBase_ParameterArray_GetParam((char*)&this->parameters, 0, (Struct_14044bcd0*)((Struct_14048d5d0_arContext*)(*arContext))->packageData);  // src: GUESS (medium)
+    char* lookupResult = (char*)BGSProcedureBase_ParameterArray_GetParam((char*)&this->parameters, 0, (BGSPackageDataList*)((Struct_14048d5d0_arContext*)(*arContext))->packageData);  // src: GUESS (medium)
     if (lookupResult) {
         // 8 is a sentinel result that is returned unchanged
         if (lookupResult != (char*)8)

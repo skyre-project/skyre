@@ -14,16 +14,12 @@ static_assert(sizeof(Struct_14174c4b0_p) == 0x28, "Struct_14174c4b0_p layout");
 // sub_14174c4b0: release of global refcounted object (dec at +0x28, vtbl[1] when (count&0x3ff)==0)
 extern "C" void* DAT_1431e0778;
 
-extern "C" void sub_14174c4b0() {
-    try {
-        Struct_14174c4b0_p* p = (Struct_14174c4b0_p*)TESQuest_pLocationsTestCharacter;
-        if (p) {
-            NiRefObject* o = (NiRefObject*)&p->handleRefObject;  // src: GUESS (confidence: low) (read off the code: o -> NiRefObject)
-            unsigned n = (unsigned)_InterlockedExchangeAdd((volatile long*)&o->_refCount, -1) - 1;
-            if ((n & 0x3ff) == 0)
-                o->DeleteThis();
-        }
-    } catch (...) {
-        throw;
+extern "C" void sub_14174c4b0() noexcept {
+    Struct_14174c4b0_p* p = (Struct_14174c4b0_p*)TESQuest_pLocationsTestCharacter;
+    if (p) {
+        NiRefObject* o = (NiRefObject*)&p->handleRefObject;  // src: GUESS (confidence: low) (read off the code: o -> NiRefObject)
+        unsigned n = (unsigned)_InterlockedExchangeAdd((volatile long*)&o->_refCount, -1) - 1;
+        if ((n & 0x3ff) == 0)
+            o->DeleteThis();
     }
 }

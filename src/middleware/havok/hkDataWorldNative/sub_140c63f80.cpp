@@ -1,7 +1,7 @@
 // name: hkDataWorldNative::hkDataWorldNative  // src: HAVOK_SDK (between matched neighbours of the same object 0.653, 5 matched callees agree; the same declaration in the 2010.2.0-r1 x86 libraries; declared hkDataWorldNative::hkDataWorldNative(hkBool))
 // locals: src: GUESS (confidence: medium) (named from their use)
 #include "types/hkDataWorldNative.h"
-#include "types/Struct_140ab59a0.h"
+#include "types/hkCachedHashMap.h"
 #include "global_names.h"  // global names
 
 struct RefObj;
@@ -9,7 +9,7 @@ extern "C" char DAT_141a18928[];
 extern "C" void* DAT_143260f70;
 extern "C" void hkReferencedObject_AddReference(char* obj);  // 140aa26b0
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
-extern "C" Struct_140ab59a0* hkCachedHashMap_ctor_b5560(void** out);  // 140ab5560
+extern "C" hkCachedHashMap* hkCachedHashMap_ctor_b5560(void** out);  // 140ab5560
 
 extern "C" char* sub_140c63f80(hkDataWorldNative* self, unsigned char accessSerializeIgnored /* name src: FO4_PDB */) {
     (*(void**)self) = hkDataWorldNative_vftable;

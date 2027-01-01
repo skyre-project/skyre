@@ -6,7 +6,7 @@
 #include "types/hkaRagdollInstance.h"
 #include "types/hkpConstraintInstance.h"
 #include "types/hkpEntity.h"
-#include "types/Struct_140ad84b0.h"
+#include "types/hkbGeneratorOutput__Tracks.h"
 #include "types/Struct_140ac6fb0.h"
 #include <windows.h>
 #include <intrin.h>
@@ -424,7 +424,7 @@ __forceinline void LifoFree(void* ptr, int32_t allocSize) {
 }
 }  // namespace
 
-extern "C" void sub_140ac6fb0(hkbRagdollDriver* driver /* src: GUESS (low) */, float timestep /* src: GUESS (low) */, int64_t* a3, Struct_140ad84b0** a4) {
+extern "C" void sub_140ac6fb0(hkbRagdollDriver* driver /* src: GUESS (low) */, float timestep /* src: GUESS (low) */, int64_t* a3, hkbGeneratorOutput__Tracks** a4) {
     Struct_140ac6fb0_v7* v7 = (Struct_140ac6fb0_v7*)*(int64_t*)&driver->character->setup;
     hkaRagdollInstance* ragdoll = driver->ragdoll;
     if (!ragdoll || !(((Struct_140ac6fb0_a1_2*)driver)->isEnabled)) {
@@ -787,7 +787,7 @@ extern "C" void sub_140ac6fb0(hkbRagdollDriver* driver /* src: GUESS (low) */, f
             int32_t sizeAnim48 = (animBones * 0x30 + 0x7F) & ~0x7F;
             void* bufAnim48 = LifoAlloc(sizeAnim48);
 
-            Struct_140ad84b0* p4_2 = *a4;
+            hkbGeneratorOutput__Tracks* p4_2 = *a4;
             int32_t c32 = (p4_2->trackCount > 2) ? (int16_t)(unsigned short)p4_2->boneCount : 0;
             int64_t off34 = (int16_t)p4_2->poseOffset;
             uint32_t bitCapFlag = (uint32_t)((c32 + 0x20) >> 5) | 0x80000000u;
@@ -812,7 +812,7 @@ extern "C" void sub_140ac6fb0(hkbRagdollDriver* driver /* src: GUESS (low) */, f
             hkbRagdollDriver_scalePose(1, rdSkel->boneCount, bufRd48, bufModelSpace, scale20);
 
             Transform48 rootTransform;
-            Struct_140ad84b0* p4_3 = *a4;
+            hkbGeneratorOutput__Tracks* p4_3 = *a4;
             hkbRagdollDriver_scaleTransf(1, (void*)((int64_t)p4_3 + (int16_t)(short)p4_3->worldTransformOffset), &rootTransform);
             rootTransform.r2 = kVec4_1;
 
@@ -871,7 +871,7 @@ extern "C" void sub_140ac6fb0(hkbRagdollDriver* driver /* src: GUESS (low) */, f
                 if (curTime < val68) {
                     float t = curTime / val68;
                     void* tmpPose = LifoAlloc(size48);
-                    Struct_140ad84b0* p4_4 = *a4;
+                    hkbGeneratorOutput__Tracks* p4_4 = *a4;
                     void* ref14 = (void*)((int64_t)p4_4 + (int16_t)(short)p4_4->worldTransformOffset);
                     hkaRagdollInstance* cbRes = (hkaRagdollInstance*)hkbRagdollDriver_getRagdoll((char*)driver);
                     void* arg2 = cbRes->skeleton->parentIndices.data;

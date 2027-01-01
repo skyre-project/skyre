@@ -7,5 +7,5 @@
 #include "skd.h"
 
 struct DropObjectFunctor {
-    SKD_METHOD void Destruct_140a54a80();               // sub_140a54a80
+    __declspec(noinline) void Destruct_140a54a80() noexcept;               // sub_140a54a80
 };

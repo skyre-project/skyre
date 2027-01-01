@@ -13,18 +13,14 @@ static_assert(sizeof(Struct_1408ce5c0_sub) == 0x18, "Struct_1408ce5c0_sub layout
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
 
-extern "C" Struct_1408c98c0* sub_1408ce5c0(Struct_1408c98c0* self /* src: GUESS (high) */) {
-    try {
-        self->unk00 = 0;
-        self->LOSGridMap = nullptr;
-        Struct_1408ce5c0_sub* sub = (Struct_1408ce5c0_sub*)&self->unk10[0];  // src: GUESS (medium) first embedded sub-object
-        BSTArrayHeapAllocator_ctor(sub);
-        BSTArrayBase_ctor(&sub->count);
-        self->unk28 = 0;
-        self->unk30 = 0;
-        self->LOSMap = nullptr;
-    } catch (...) {
-        throw;
-    }
+extern "C" Struct_1408c98c0* sub_1408ce5c0(Struct_1408c98c0* self /* src: GUESS (high) */) throw(...) {
+    self->unk00 = 0;
+    self->LOSGridMap = nullptr;
+    Struct_1408ce5c0_sub* sub = (Struct_1408ce5c0_sub*)&self->unk10[0];  // src: GUESS (medium) first embedded sub-object
+    BSTArrayHeapAllocator_ctor(sub);
+    BSTArrayBase_ctor(&sub->count);
+    self->unk28 = 0;
+    self->unk30 = 0;
+    self->LOSMap = nullptr;
     return self;  // src: GUESS (low)
 }

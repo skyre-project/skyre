@@ -3,7 +3,6 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/BSShaderPackageManager.h"
-#include "types/Struct_141562af0.h"
 #include <windows.h>
 #include "types/BSIStream.h"
 #include <intrin.h>
@@ -44,7 +43,7 @@ struct Pkg {
 // sub_141562690: builds P0/V0 shader .fxp paths and forwards each to sub_141562920.
 __int64 BSShaderPackageManager::LoadAllPackages(const char* dirName /* src: GUESS (medium) */, int index /* src: GUESS (medium) */, __int64 loadFlags /* src: GUESS (low) */, __int64 loadState /* src: GUESS (low) */, const char* suffix /* src: GUESS (medium) */) {
     SKD_FN(141562690);
-    Struct_141562af0* self /* src: GUESS (low) */ = (Struct_141562af0*)this;
+    BSShaderPackageManager* self /* src: GUESS (low) */ = (BSShaderPackageManager*)this;
     const char* suffixStr = str_Empty_19;  // src: GUESS (medium) default suffix when none given
     if (suffix)
         suffixStr = suffix;
@@ -102,7 +101,7 @@ unsigned int BSShaderPackageManager::LoadPackage(const char* path /* src: GUESS 
             }
             if (extraCount) {
                 do {
-                    BSShaderPackageManager_LoadPixelShader(((Struct_141562af0*)this), (BSIStream*)&pk, &((Struct_141562af0*)this)->loadedShaderTail, ctx2);
+                    BSShaderPackageManager_LoadPixelShader(((BSShaderPackageManager*)this), (BSIStream*)&pk, &((BSShaderPackageManager*)this)->loadedShaderTail, ctx2);
                     ++recIdx;
                 } while (recIdx < extraCount);
             }

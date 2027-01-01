@@ -1,5 +1,5 @@
 // name: SumAvoidanceShapeWeights  // src: GUESS (confidence: medium) (loops shape records, tests sphere/capsule distance against radius, sums linear falloff weights)
-#include "types/Struct_1407a9f20.h"
+#include "types/RefCountedArray.h"
 #include "skd_ints.h"
 // sub_1411fe8a0: sum a falloff weight over a list of influence shapes (0x24-byte records: segment A(3) B(3),
 // radius, weight, type) for query point a2: type 1 is a capsule segment, types 0/2 are spheres around A.
@@ -12,7 +12,7 @@ struct Shape {
     int type;                           // +0x20
 };
 
-extern "C" float sub_1411fe8a0(Struct_1407a9f20* shapeList /* src: GUESS (medium) */, const float* point /* src: GUESS (medium) */) {  // src: GUESS (confidence: low) (read off the code: shapeList -> Struct_1407a9f20)
+extern "C" float sub_1411fe8a0(RefCountedArray* shapeList /* src: GUESS (medium) */, const float* point /* src: GUESS (medium) */) {  // src: GUESS (confidence: low) (read off the code: shapeList -> RefCountedArray)
     unsigned shapeCount = shapeList->entryCount;  // src: GUESS (medium)
     float weightSum = 0.0f;  // src: GUESS (medium)
     if (shapeCount) {

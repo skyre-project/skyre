@@ -141,12 +141,8 @@ bool BGSAttackData::GetAttackClipData(void* name /* src: GUESS (low) */, long lo
     if (StatsMenu_InitSkills_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&StatsMenu_InitSkills_guard);
         if (StatsMenu_InitSkills_guard == -1) {
-            try {
-                FixedStrings_ctor(g_FixedStrings);
-                crt_atexit(AtExit_FixedStrings);
-            } catch (...) {
-                throw;
-            }
+            FixedStrings_ctor(g_FixedStrings);
+            crt_atexit(AtExit_FixedStrings);
             crt_Init_thread_footer(&StatsMenu_InitSkills_guard);
         }
     }

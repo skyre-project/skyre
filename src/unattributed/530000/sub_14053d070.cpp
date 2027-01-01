@@ -17,20 +17,16 @@ extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
-extern "C" void* sub_14053d070(Struct_14053d070_slot* self /* src: GUESS (medium) */, char freeFlag /* src: GUESS (medium) */) {
-    try {
-        Struct_14053d070_slot* slot = self;  // src: GUESS (medium)
-        if (slot->entries) {
-            BSTArrayHeapAllocator_Deallocate(slot);
-            self->count = 0;
-        }
-        BSTArrayBase_dtor_e0ca0(&self->count);
-        BSTArrayHeapAllocator_dtor(self);
-        // Bit 1 of the flag requests freeing the 0x18-byte object.
-        if ((freeFlag & 1) != 0)
-            operator_delete_sized(self, 0x18);
-    } catch (...) {
-        throw;
+extern "C" void* sub_14053d070(Struct_14053d070_slot* self /* src: GUESS (medium) */, char freeFlag /* src: GUESS (medium) */) throw(...) {
+    Struct_14053d070_slot* slot = self;  // src: GUESS (medium)
+    if (slot->entries) {
+        BSTArrayHeapAllocator_Deallocate(slot);
+        self->count = 0;
     }
+    BSTArrayBase_dtor_e0ca0(&self->count);
+    BSTArrayHeapAllocator_dtor(self);
+    // Bit 1 of the flag requests freeing the 0x18-byte object.
+    if ((freeFlag & 1) != 0)
+        operator_delete_sized(self, 0x18);
     return self;
 }

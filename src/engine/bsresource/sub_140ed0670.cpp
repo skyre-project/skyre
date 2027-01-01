@@ -35,32 +35,28 @@ static_assert(sizeof(Struct_140ed0670_self) == 0xC20, "Struct_140ed0670_self lay
 }
 extern "C" void EmptyFunction_d2630(void*, void*);  // 140ed2630
 
-extern "C" void sub_140ed0670(Struct_140ed0670_self* self /* src: GUESS (high) */) {
+extern "C" void sub_140ed0670(Struct_140ed0670_self* self /* src: GUESS (high) */) throw(...) {
     s64 zero = 0;  // src: GUESS (high)
     Struct_140ed0670_entry* entry = (Struct_140ed0670_entry*)self->entries;  // src: GUESS (medium)
-    try {
-        if (!entry) {
-            // No entry array: just reset the count and the array fields.
-            *(long long*)&self->capacity = zero;
-            self->unk0C = 0;
-            return;
-        }
-        unsigned remaining = self->capacity;  // src: GUESS (medium)
-        if (remaining) {
-            do {
-                --remaining;
-                // Entries with a non-null field at +0x10 get their helper cleanup run first.
-                if (entry->next != zero) {
-                    EmptyFunction_d2630(entry, ((Struct_140ed0670_entry_2*)entry)->content);
-                    entry->next = zero;
-                }
-                ++entry;
-            } while (remaining);
-        }
+    if (!entry) {
+        // No entry array: just reset the count and the array fields.
         *(long long*)&self->capacity = zero;
-        *(long long*)&self->entries = zero;
         self->unk0C = 0;
-    } catch (...) {
-        throw;
+        return;
     }
+    unsigned remaining = self->capacity;  // src: GUESS (medium)
+    if (remaining) {
+        do {
+            --remaining;
+            // Entries with a non-null field at +0x10 get their helper cleanup run first.
+            if (entry->next != zero) {
+                EmptyFunction_d2630(entry, ((Struct_140ed0670_entry_2*)entry)->content);
+                entry->next = zero;
+            }
+            ++entry;
+        } while (remaining);
+    }
+    *(long long*)&self->capacity = zero;
+    *(long long*)&self->entries = zero;
+    self->unk0C = 0;
 }

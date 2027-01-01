@@ -35,31 +35,27 @@ static_assert(sizeof(Struct_14045cbf0_entry) == 0x18, "Struct_14045cbf0_entry la
 extern "C" void EmptyFunction_5d1e0(void*, void*);  // 14045d1e0
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 
-extern "C" void sub_14045cbf0(Struct_14045cbf0_base* self /* src: GUESS (medium) */) {
-    try {
-        Struct_14045cbf0_base* base = self;  // src: GUESS (medium)
-        Struct_14045cbf0_entry* entry = (Struct_14045cbf0_entry*)base->entries;  // src: GUESS (medium)
-        if (entry) {
-            unsigned int remaining = base->capacity;  // src: GUESS (medium)
-            if (remaining) {
-                do {
-                    --remaining;
-                    if (entry->next) {
-                        EmptyFunction_5d1e0(entry, ((Struct_14045cbf0_entry_2*)entry)->unk08);
-                        entry->next = 0;
-                        BSFixedString_Release(entry);
-                    }
-                    ++entry;  // entries are 0x18 bytes
-                } while (remaining);
-            }
-            *(unsigned long long*)&base->capacity = 0;
-            base->entries = 0;
-            base->freeIndex = 0;
-        } else {
-            *(unsigned long long*)&base->capacity = 0;
-            base->freeIndex = 0;
+extern "C" void sub_14045cbf0(Struct_14045cbf0_base* self /* src: GUESS (medium) */) throw(...) {
+    Struct_14045cbf0_base* base = self;  // src: GUESS (medium)
+    Struct_14045cbf0_entry* entry = (Struct_14045cbf0_entry*)base->entries;  // src: GUESS (medium)
+    if (entry) {
+        unsigned int remaining = base->capacity;  // src: GUESS (medium)
+        if (remaining) {
+            do {
+                --remaining;
+                if (entry->next) {
+                    EmptyFunction_5d1e0(entry, ((Struct_14045cbf0_entry_2*)entry)->unk08);
+                    entry->next = 0;
+                    BSFixedString_Release(entry);
+                }
+                ++entry;  // entries are 0x18 bytes
+            } while (remaining);
         }
-    } catch (...) {
-        throw;
+        *(unsigned long long*)&base->capacity = 0;
+        base->entries = 0;
+        base->freeIndex = 0;
+    } else {
+        *(unsigned long long*)&base->capacity = 0;
+        base->freeIndex = 0;
     }
 }

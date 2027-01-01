@@ -92,7 +92,7 @@ struct RaceSexMenu : public IMenu, public MenuEventHandler {
     SKD_METHOD void SetUpOptionSliders(TESNPC* preset, bool applyPreset); // sub_14096d6d0
     SKD_METHOD void StartClose();                       // sub_14096b7d0
     SKD_METHOD RaceSexMenu* Construct();                // sub_140967950
-    SKD_METHOD void Construct_140967b40();              // sub_140967b40
+    __declspec(noinline) void Construct_140967b40();              // sub_140967b40
     static SKD_METHOD void ChangeRace(FxDelegateArgs* self /* src: GUESS (medium) */); // sub_1409694c0
     static SKD_METHOD void ChangeSex(FxDelegateArgs* self /* src: GUESS (high) */); // sub_140969710
     static SKD_METHOD void ChangeWeight(FxDelegateArgs* self /* src: GUESS (medium) */); // sub_140969860

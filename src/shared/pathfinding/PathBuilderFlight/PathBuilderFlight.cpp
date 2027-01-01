@@ -17,7 +17,7 @@
 #include "types/BSPathingCell.h"
 #include "types/BSPathingLocation.h"
 #include "types/BSPathingLocation.h"
-#include "types/Struct_140502030.h"
+#include "types/BSPathingSolution.h"
 #include "types/Actor.h"
 struct Actor;
 struct BGSAction;
@@ -313,7 +313,7 @@ extern "C" float DAT_1417f4248;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);
 extern "C" unsigned Actor_GetProcessLevel_af250(Actor* self);
 extern "C" unsigned PathBuilderFlight_AppendWaypoint(char* self, void* src);
-extern "C" unsigned BSTArray_Add_f9830(Struct_140502030* self, void* a2, float* vec3);
+extern "C" unsigned BSTArray_Add_f9830(BSPathingSolution* self, void* a2, float* vec3);
 extern "C" void PathBuilderFlight_GetFlightPositions(char** builder, ScrapArray_1404fb4c0* outPoints, float radius, float* rot);
 extern "C" void PathBuilderFlight_PadSolution(void** a1, char** a2, float a3);
 extern "C" void PathBuilderFlight_CalculateTangents(char** a1);
@@ -558,7 +558,7 @@ void PathBuilderFlight::SmoothPositions(void* builder__p, void* pts__p) {
 // locals: src: GUESS (confidence: low) (named from their use)
 // Reconstruct sub_1404fb4c0: navmesh pathing vertical adjustment and point insertion
 // static
-bool PathBuilderFlight::BuildFlightPath(void** pathState /* src: GUESS (low) */, Struct_140502030** ctx /* src: GUESS (low) */) {
+bool PathBuilderFlight::BuildFlightPath(void** pathState /* src: GUESS (low) */, BSPathingSolution** ctx /* src: GUESS (low) */) {
     SKD_FN(1404fb4c0);
     RefGuard guard;
     Struct_1404fb4c0_p1* stateView = (Struct_1404fb4c0_p1*)*pathState;
@@ -673,7 +673,7 @@ bool PathBuilderFlight::BuildFlightPath(void** pathState /* src: GUESS (low) */,
                 Opaque_1404fb4c0_slot* slot = (Opaque_1404fb4c0_slot*)BSPathingLocation_GetCell((char*)*pathState + 0x10);  // src: GUESS (low)
                 unsigned ptLocStore[36];  // src: GUESS (low)
                 unsigned* pathLoc2 = BSPathingLocation_ctor_b6810(ptLocStore, (unsigned*)(pointBase + 0xC * (size_t)i), (char**)slot);  // src: GUESS (low)
-                Struct_140502030* ctxCur = *ctx;  // src: GUESS (low)
+                BSPathingSolution* ctxCur = *ctx;  // src: GUESS (low)
                 char recCopy[48];  // src: GUESS (low)
                 BSPathingLocation* recCopyRef = BSPathingLocation_ctor_b6600(recCopy, pathLoc2);  // src: GUESS (low)
 
@@ -681,11 +681,11 @@ bool PathBuilderFlight::BuildFlightPath(void** pathState /* src: GUESS (low) */,
                 float dfltY = g_HighProcessData_ctor_float;  // src: GUESS (low)
                 float dfltZ = g_HighProcessData_ctor_float_2;  // src: GUESS (low)
 
-                char** listPtr = (char**)&ctxCur->pathPoints;  // src: GUESS (low)
+                char** listPtr = (char**)&ctxCur->currentPathingNodes.data;  // src: GUESS (low)
                 IAllocatorFunctor_1404fb4c0 allocFunctor;  // src: GUESS (low)
                 allocFunctor.vtbl = vtbl_1417e16e8;
                 allocFunctor.alloc = listPtr;
-                unsigned int newIndex = ((unsigned (*)(unsigned* size, IAllocatorFunctor_1404fb4c0* alloc, unsigned cap, unsigned arg))BSTArrayBase_AddUninitialized)(&ctxCur->pathPointCount, &allocFunctor, ctxCur->unk98, 0x48);  // src: GUESS (low)
+                unsigned int newIndex = ((unsigned (*)(unsigned* size, IAllocatorFunctor_1404fb4c0* alloc, unsigned cap, unsigned arg))BSTArrayBase_AddUninitialized)(&ctxCur->currentPathingNodes.size, &allocFunctor, ctxCur->currentPathingNodes.capacity, 0x48);  // src: GUESS (low)
                 allocFunctor.vtbl = vtbl_1417e1408;
 
                 if (newIndex != 0xFFFFFFFF) {
@@ -727,7 +727,7 @@ bool PathBuilderFlight::BuildFlightPath(void** pathState /* src: GUESS (low) */,
 // the point's z to hit+clearance and appends the resulting 0x48-byte record (ref-counted handle + 3 floats from
 // DAT_14331c458) to the BSTArray at *pathRef + 0x90. Does nothing when the path has fewer than two points.
 // static
-void PathBuilderFlight::PadSolution(void** navRef /* src: GUESS (medium) */, Struct_140502030** pathRef /* src: GUESS (medium) */, float clearance /* src: GUESS (low) */) {
+void PathBuilderFlight::PadSolution(void** navRef /* src: GUESS (medium) */, BSPathingSolution** pathRef /* src: GUESS (medium) */, float clearance /* src: GUESS (low) */) {
     SKD_FN(140502030);
     char recCopyBuf[48];  // src: GUESS (low) scratch for the copied record handle
     char handleCopyBuf[48];  // src: GUESS (low) scratch for the second handle copy
@@ -737,13 +737,13 @@ void PathBuilderFlight::PadSolution(void** navRef /* src: GUESS (medium) */, Str
     float hitZ;  // src: GUESS (medium)
     Struct_140502030_heightObj* heightObj;  // src: GUESS (medium)
 
-    Struct_140502030* path = *pathRef;  // src: GUESS (medium)
-    unsigned pointCount = path->pathPointCount;  // src: GUESS (high)
+    BSPathingSolution* path = *pathRef;  // src: GUESS (medium)
+    unsigned pointCount = path->currentPathingNodes.size;  // src: GUESS (high)
     if (pointCount < 2)
         return;
 
     float extend = clearance + clearance;  // src: GUESS (medium)
-    char* points = (char*)path->pathPoints;  // src: GUESS (medium)
+    char* points = (char*)path->currentPathingNodes.data;  // src: GUESS (medium)
     float* last = (float*)(points + 0x48 * (pointCount - 1));  // src: GUESS (high)
     float* prev = (float*)(points + 0x48 * (pointCount - 2));  // src: GUESS (high)
     float dx = last[0] - prev[0];
@@ -788,13 +788,13 @@ void PathBuilderFlight::PadSolution(void** navRef /* src: GUESS (medium) */, Str
     Rel newRecordRef;
     newRecordRef.p = newRecBuf;
     void* rec = ((unsigned int* (*)(void* self, const NiPoint3* key, void* ref))BSPathingLocation_ctor_b6810)(newRecBuf, (const NiPoint3*)newPt, ((char* (*)(void* a))BSPathingLocation_GetCell)((char*)*navRef + 0x10));  // src: GUESS (medium)
-    Struct_140502030* pathAgain = *pathRef;  // src: GUESS (medium)
+    BSPathingSolution* pathAgain = *pathRef;  // src: GUESS (medium)
     Rel copiedRecordRef;
     copiedRecordRef.p = ((void* (*)(void* buf, const void* src))BSPathingLocation_ctor_b6600)(recCopyBuf, rec);
     float recVal0 = NiPoint3_ZERO;  // src: GUESS (low)
     float recVal1 = g_HighProcessData_ctor_float;  // src: GUESS (low)
     float recVal2 = g_HighProcessData_ctor_float_2;  // src: GUESS (low)
-    Struct_140502030_arr* arr = (Struct_140502030_arr*)&pathAgain->pathPoints;  // src: GUESS (medium)
+    Struct_140502030_arr* arr = (Struct_140502030_arr*)&pathAgain->currentPathingNodes.data;  // src: GUESS (medium)
     unsigned allocIdx;  // src: GUESS (medium)
     {
         AllocFunctor_140502030 f(((char*)arr));

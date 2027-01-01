@@ -1,6 +1,7 @@
 // HighProcessData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/HighProcessData.h
 #include "mem_context.h"
+struct TESObjectREFR;
 #include "types/BGSSoundDescriptorForm.h"
 #include "types/DialogueResponse.h"
 #include "types/TESObjectREFR.h"
@@ -50,8 +51,7 @@ struct Struct_14071fc90_fetched_p {
 static_assert(sizeof(Struct_14071fc90_fetched_p) == 0x14, "Struct_14071fc90_fetched_p layout");
 }
 
-struct Struct_14017be10;
-extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, Struct_14017be10* out);  // 14017ebe0
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, TESObjectREFR** out);  // 14017ebe0
 extern "C" unsigned DAT_14219e55c;
 extern "C" void CreateRefHandle(unsigned*, TESObjectREFR*);  // 14017e640
 // HighProcessData::RefreshHeadTrackTarget
@@ -703,7 +703,7 @@ void HighProcessData::ClearHeadtrackTarget(int idx /* src: GUESS (high) */, char
     SKD_FN(14071dcf0);
     RefP28 g;  // src: GUESS (medium)
     s64 i = idx;  // src: GUESS (medium) (the slot index, sign-extended once)
-    BSPointerHandleManagerInterface_GetSmartPointer(&((unsigned int*)this)[i + 0x50], (Struct_14017be10*)(&g.p));
+    BSPointerHandleManagerInterface_GetSmartPointer(&((unsigned int*)this)[i + 0x50], (TESObjectREFR**)(&g.p));
     TESObjectREFR* ref = (TESObjectREFR*)(g.p);  // src: GUESS (medium)
     this->headTrackTarget[i] = BSUntypedPointerHandle_16_10_hNull;
     this->headTracked[i] = 0;
@@ -747,7 +747,7 @@ void HighProcessData::ValidateTrackTargetHandles() {
     do {
         RefG20 fetched;  // src: GUESS (medium) handle ref fetched for this slot
         fetched.p = 0;
-        BSPointerHandleManagerInterface_GetSmartPointer(handleSlot, (Struct_14017be10*)&fetched.p);
+        BSPointerHandleManagerInterface_GetSmartPointer(handleSlot, (TESObjectREFR**)&fetched.p);
         // Stale when the handle is gone, or its target has bit 5 of +0x10 set.
         if (*flagByte != 0 && (fetched.p == 0 || ((((Struct_14071fc90_fetched_p*)fetched.p)->formFlags >> 5) & 1) != 0)) {
             *flagByte = 0;

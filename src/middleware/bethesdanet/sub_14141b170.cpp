@@ -13,15 +13,11 @@ static_assert(sizeof(Struct_14141b170_self) == 0x28, "Struct_14141b170_self layo
 extern "C" void operator_delete_sized();  // 1415a743c
 
 extern "C" void* sub_14141b170(Struct_14141b170_self* self, unsigned flags) noexcept {
-    try {
-        void (*fn)(void*) = *(void (**)(void*))self->deleter;
-        if (fn)
-            fn(self->resource);
-        self->resource = 0;
-        if (flags & 1)
-            ((void (*)(void*, int))operator_delete_sized)(self, 0x28);
-    } catch (...) {
-        throw;
-    }
+    void (*fn)(void*) = *(void (**)(void*))self->deleter;
+    if (fn)
+        fn(self->resource);
+    self->resource = 0;
+    if (flags & 1)
+        ((void (*)(void*, int))operator_delete_sized)(self, 0x28);
     return self;
 }

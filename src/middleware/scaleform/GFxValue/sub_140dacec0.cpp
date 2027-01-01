@@ -4,10 +4,10 @@
 #include "types/GImageInfoBase.h"
 #include "types/GFxMovieDef.h"
 #include "types/GASObject.h"
-#include "types/Struct_140d12200.h"
+#include "types/GASGlobalContext.h"
 #include "types/GFxImageResource.h"
 #include "types/GASEnvironment.h"
-#include "types/Struct_140cf42d0.h"
+#include "types/GASArrayObject.h"
 
 namespace {
 // Struct_140dacec0_v21: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -105,9 +105,9 @@ extern "C" void sub_140dacec0(void** self, GASEnvironment* environment, GFxImage
     GASObject* object = GASEnvironment_OperatorNew_2c5e0(environment, ((Struct_140dacec0_unkF0*)(*(int64_t*)&environment->StringContext_pContext))->geomPackage,
                                                          ((Struct_140dacec0_unkF0*)(*(int64_t*)&environment->StringContext_pContext))->rectangleName, 0, 0xFFFFFFFF);
     GASRectangleObject_SetProperties_a9970((char*)object, (void**)&environment->StringContext_pContext, (char*)f.v25);
-    Struct_140d12200* globalContext = (Struct_140d12200*)(*(int64_t*)&environment->StringContext_pContext);
+    GASGlobalContext* globalContext = (GASGlobalContext*)(*(int64_t*)&environment->StringContext_pContext);
     f.v20[0] = 4;
-    f.v23 = (unsigned long long)GASStringManager_CreateConstStringNode((char*)globalContext->stringManager, "rectangle", 9, 0);
+    f.v23 = (unsigned long long)GASStringManager_CreateConstStringNode((char*)globalContext->StringManager, "rectangle", 9, 0);
     ++((Struct_140dacec0_v23*)f.v23)->refCount;
     char* objectVtable = (char*)self[4];
     unsigned char* value = GASValue_ctor_0bb00(f.v21, (char*)object);

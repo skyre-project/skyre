@@ -35,7 +35,7 @@ void* BSLeafAnimNode::CreateClone(NiCloningProcess* arCloneData /* name src: FO4
     SKD_FN(1414e8770);
     BSLeafAnimNode* rawMem;  // src: GUESS (high) 0x170-byte allocation from MM
     BSLeafAnimNode* newNode;  // src: GUESS (medium) constructed object, sized like BSLeafAnimNode
-    try {
+    {
         rawMem = (BSLeafAnimNode*)MemoryManager::Instance().Allocate(0x170, 0, false);
         if (rawMem)
             newNode = rawMem->Construct_1414e88f0();  // placement ctor, BSLeafAnimNode::BSLeafAnimNode (known name)
@@ -44,8 +44,6 @@ void* BSLeafAnimNode::CreateClone(NiCloningProcess* arCloneData /* name src: FO4
         BSFadeNode_CopyMembers(this, newNode, arCloneData);  // copies fade state from this to the new node (BSFadeNode::CopyFadeState)
         BSShaderProperty_SetFadeNodeRecurse(newNode, newNode);  // src: GUESS (low)
         return newNode;  // src: GUESS (low)
-    } catch (...) {
-        throw;
     }
 }
 
@@ -60,34 +58,26 @@ bool BSLeafAnimNode::RegisterStreamables(NiStream* stream) {
 // sub_1414e88f0: BSLeafAnimNode constructor (base ctor, vtable, 1.0f fields, float from sub_1406c1190)
 BSLeafAnimNode* BSLeafAnimNode::Construct_1414e88f0() {
     SKD_FN(1414e88f0);
-    try {
-        this->Construct_1414e5a20();
-        (*(void**)this) = BSLeafAnimNode_vftable;
-        this->leafAmplitudeRefr = 1.0f;
-        this->leafFrequency = 1.0f;
-        float initValue = GetRandomFloat01();  // src: GUESS (medium) // shared fade/scale value for both fields
-        this->runningTime = initValue;
-        this->previousTimer = initValue;
-        return this;
-    } catch (...) {
-        throw;
-    }
+    this->Construct_1414e5a20();
+    (*(void**)this) = BSLeafAnimNode_vftable;
+    this->leafAmplitudeRefr = 1.0f;
+    this->leafFrequency = 1.0f;
+    float initValue = GetRandomFloat01();  // src: GUESS (medium) // shared fade/scale value for both fields
+    this->runningTime = initValue;
+    this->previousTimer = initValue;
+    return this;
 }
 
 // sub_1414e8950  name: BSLeafAnimNode::BSLeafAnimNode  // src: LE_MAP (??0BSLeafAnimNode@@QAE@PAVNiNode@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 BSLeafAnimNode* BSLeafAnimNode::Construct_1414e8950(volatile signed int* ctorArg /* src: GUESS (low) */) {
     SKD_FN(1414e8950);
-    try {
-        this->Construct_1414e5a60((Opaque_1414e5a60_src__p*)ctorArg);
-        (*(void**)this) = BSLeafAnimNode_vftable;
-        this->leafAmplitudeRefr = 1.0f;
-        this->leafFrequency = 1.0f;
-        float initialValue = GetRandomFloat01();  // src: GUESS (low)
-        this->runningTime = initialValue;
-        this->previousTimer = initialValue;
-    } catch (...) {
-        throw;
-    }
+    this->Construct_1414e5a60((Opaque_1414e5a60_src__p*)ctorArg);
+    (*(void**)this) = BSLeafAnimNode_vftable;
+    this->leafAmplitudeRefr = 1.0f;
+    this->leafFrequency = 1.0f;
+    float initialValue = GetRandomFloat01();  // src: GUESS (low)
+    this->runningTime = initialValue;
+    this->previousTimer = initialValue;
     return this;
 }
 

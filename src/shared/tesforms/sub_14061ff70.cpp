@@ -9,27 +9,23 @@
 struct Opaque_14061ff70_ptr;
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 
-extern "C" void sub_14061ff70(clib::BSTArray<void>* array /* src: GUESS (medium) */, bool releaseHolder /* src: GUESS (low) */) {
-    try {
-        unsigned n = array->size;
-        if (n) {
-            void** cur = (void**)array->data;  // src: GUESS (medium)
-            void** end = cur + n;  // src: GUESS (medium)
-            if (cur != end) {
-                do {
-                    Opaque_14061ff70_ptr* ptr = (Opaque_14061ff70_ptr*)*cur;  // src: GUESS (medium)
-                    // lazy-init the MM singleton once
-                    MemoryManager::Instance().Deallocate(ptr, false);
-                    ++cur;
-                } while (cur != end);
-            }
+extern "C" void sub_14061ff70(clib::BSTArray<void>* array /* src: GUESS (medium) */, bool releaseHolder /* src: GUESS (low) */) throw(...) {
+    unsigned n = array->size;
+    if (n) {
+        void** cur = (void**)array->data;  // src: GUESS (medium)
+        void** end = cur + n;  // src: GUESS (medium)
+        if (cur != end) {
+            do {
+                Opaque_14061ff70_ptr* ptr = (Opaque_14061ff70_ptr*)*cur;  // src: GUESS (medium)
+                // lazy-init the MM singleton once
+                MemoryManager::Instance().Deallocate(ptr, false);
+                ++cur;
+            } while (cur != end);
         }
-        if (array->data) {
-            if (releaseHolder)
-                BSTArrayHeapAllocator_Deallocate(array);
-            array->size = 0;
-        }
-    } catch (...) {
-        throw;
+    }
+    if (array->data) {
+        if (releaseHolder)
+            BSTArrayHeapAllocator_Deallocate(array);
+        array->size = 0;
     }
 }

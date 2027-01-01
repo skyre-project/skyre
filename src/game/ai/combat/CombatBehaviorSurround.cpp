@@ -1,6 +1,7 @@
 // CombatBehaviorSurround: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorSurround.h
 #include "types/CombatBehaviorSurround.h"
+#include "types/CombatSearchLocation.h"
 #include "polymorphic_object.h"
 #include "types/CombatPath.h"
 #include "types/CombatController.h"
@@ -247,7 +248,7 @@ void CombatBehaviorSurround::Enter() {
 
     unsigned int posBuf[48];  // src: GUESS (low)
     unsigned* posB = actorB->GetWorldLocation(posBuf);  // src: GUESS (low)
-    if (combatCtx->CheckMovement((Struct_1408c78c0*)posB, midDist)) {  // retail: rdx = the position, xmm2 = midDist (2026-11-12)
+    if (combatCtx->CheckMovement((CombatSearchLocation*)posB, midDist)) {  // retail: rdx = the position, xmm2 = midDist (2026-11-12)
         float curDistSq = CombatUtilities_CalculateDistanceSquared_6a730(actorA, actorB);  // src: GUESS (medium)
         if (curDistSq > maxDist * maxDist) {
             long long newProc = CombatPathUtilities_CreatePath_ecc80((char*)actorA, (long long)actorB, midDist, 3);  // src: GUESS (medium)
@@ -323,22 +324,22 @@ done:
     }
 }
 
-#include "game_heap_new.h"
+#include "new_object.h"
+
+MADE_BY(CombatBehaviorTreeNode_Base, 0x28, 1408752f0);
+namespace made {
 namespace {
-// CombatBehaviorTreeNodeObject<CombatBehaviorSurround> as its factory builds it: zeroed, base constructor, then the vtable
-struct SurroundNodeBase : GameHeapObject {
-    void* vtbl;
-    unsigned long long unk08;
-    unsigned long long unk10;
-    unsigned long long unk18;
-    unsigned long long unk20;
-    SurroundNodeBase() {
-        CombatBehaviorTreeNode_ctor((CombatBehaviorTreeNode*)this);
-        vtbl = CombatBehaviorTreeNodeObject_CombatBehaviorSurround_vftable;
-    }
-};
-struct SurroundNode : SurroundNodeBase {};
+// zeroed before its constructor runs
+struct CombatBehaviorTreeNode : CombatBehaviorTreeNode_Base {};
 }
+}  // namespace made
+namespace made {
+namespace {
+struct CombatBehaviorTreeNodeObject_CombatBehaviorSurround : CombatBehaviorTreeNode {
+    __forceinline CombatBehaviorTreeNodeObject_CombatBehaviorSurround() : CombatBehaviorTreeNode() { vtable = CombatBehaviorTreeNodeObject_CombatBehaviorSurround_vftable; }
+};
+}
+}  // namespace made
 
 // sub_140887a40  name: CombatBehaviorSurround::Create  // src: GUESS (confidence: medium) (allocates 0x28-byte node, zeroes it, runs ctor, sets vtable)
 // Allocating ctor for CombatBehaviorTreeNodeObject<CombatBehaviorSurround> (0x28 bytes); returns nullptr on alloc failure.
@@ -347,7 +348,7 @@ struct SurroundNode : SurroundNodeBase {};
 // static
 CombatBehaviorTreeNodeObject* CombatBehaviorSurround::Create() throw(...) {
     SKD_FN(140887a40);
-    return (CombatBehaviorTreeNodeObject*)new SurroundNode();
+    return (CombatBehaviorTreeNodeObject*)new made::CombatBehaviorTreeNodeObject_CombatBehaviorSurround;
 }
 
 // sub_1408839f0  name: CombatBehaviorSurround::Update  // src: FO4_PDB (order: between 1408832b0 and 140884280; bytes alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 146, here 144)

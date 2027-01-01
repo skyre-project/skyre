@@ -17,7 +17,6 @@
 struct BSAnimationGraphChannel;
 struct BSAnimationGraphManager;
 
-struct Struct_140547a50;  // classhdr: method type
 struct AnimationStreamSaveGame;  // classhdr: method type
 struct AnimationStreamLoadGame;  // classhdr: method type
 struct BSAnimationGraphEvent;  // classhdr: method type
@@ -46,7 +45,7 @@ struct BSAnimationGraphManager : public BSTEventSinkT<BSAnimationGraphEvent>, pu
     unsigned char _pad_B4[0x4];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD char GetClipInfoFromEvent(int flags /* src: GUESS (low) */, long long scope /* src: GUESS (low) */, Struct_140547a50* outArr /* src: GUESS (medium) */); // sub_140547a50
+    SKD_METHOD char GetClipInfoFromEvent(int flags /* src: GUESS (low) */, long long scope /* src: GUESS (low) */, clib::BSScrapArray<void>* outArr /* src: GUESS (medium) */); // sub_140547a50
     SKD_METHOD unsigned int sub_140549d10(char* ctx /* src: GUESS (low) */); // sub_140549d10
     SKD_METHOD int sub_14054baf0(char*** ownerSlot /* src: GUESS (medium) */); // sub_14054baf0
     SKD_METHOD void RemoveTypedEntries(long long** ctx /* src: GUESS (low) */); // sub_14054bcd0

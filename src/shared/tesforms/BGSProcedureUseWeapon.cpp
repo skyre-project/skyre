@@ -1,6 +1,7 @@
 // BGSProcedureUseWeapon: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedureUseWeapon.h
 #include "types/AutoRegisterCreator.h"
+#include "types/BGSProcessContext.h"
 #include "types/BGSProcedureUseWeaponExecState.h"
 #include "types/IAITarget.h"
 #include "ref_handle.h"
@@ -14,7 +15,7 @@
 #include "types/BGSAIWorldLocationRefRadius.h"
 #include "types/Actor.h"
 #include <windows.h>
-#include "types/Struct_14044bcd0.h"
+#include "types/BGSPackageDataList.h"
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 
@@ -39,7 +40,7 @@ static_assert(sizeof(Struct_1404916f0_link) == 0x10, "Struct_1404916f0_link layo
 }
 extern "C" void ExtraDataList_SetForcedTarget(char* self, int* ahRef);  // 1401722f0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
-extern "C" char* BGSProcedureBase_ParameterArray_GetParam(char* self, unsigned int index, Struct_14044bcd0* a3);  // 14045c380
+extern "C" char* BGSProcedureBase_ParameterArray_GetParam(char* self, unsigned int index, BGSPackageDataList* a3);  // 14045c380
 extern "C" void BGSProcessContext_SetNodeFailed(char* a);  // 140496600
 extern "C" void AIProcess_SetMiddleHigh_AlwaysHit(char* a, char* b);  // 140727d10
 extern "C" unsigned int DAT_1421a4280[];
@@ -64,7 +65,7 @@ struct PackageUser {
 struct ProcedureContext {
     struct {
         PackageUser user;
-        Struct_14044bcd0* packageData;
+        BGSPackageDataList* packageData;
     }* actorPackage;
     BGSProcedureUseWeaponExecState* state;
 };
@@ -92,8 +93,8 @@ void BGSProcedureUseWeapon::InitExecState(long long** contextData /* src: GUESS 
     IAIWorldLocation*& location = (IAIWorldLocation*&)state->location;
     if (location && location->IsValid()) return;
 
-    Struct_14044bcd0* const packageData = context->actorPackage->packageData;
-    this->AllocateLocation((Struct_1404696e0*)context, 0, (s64*)&location);
+    BGSPackageDataList* const packageData = context->actorPackage->packageData;
+    this->AllocateLocation((BGSProcessContext*)context, 0, (s64*)&location);
     user.package = context->actorPackage->user.package;
 
     char* const targetParameter = BGSProcedureBase_ParameterArray_GetParam((char*)&this->parameters, kTargetParameter, packageData);

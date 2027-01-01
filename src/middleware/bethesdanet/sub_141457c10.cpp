@@ -29,22 +29,18 @@ struct Struct_141457c10_a2 {
 static_assert(sizeof(Struct_141457c10_a2) == 0x48, "Struct_141457c10_a2 layout");
 }
 extern "C" void FixedString_Append_ae090(void*, void*, unsigned long long);  // 1412ae090
-extern "C" void* sub_141457c10(Struct_141457c10_a1* self, Struct_141457c10_a2* object /* src: GUESS (low) */) {
-    try {
-        self->textBegin = 0;
-        self->textEnd = 0;
-        self->textOwner = 0;
-        self->textLength = 0;
-        self->inlineText = 0;
-        *(void**)&self->textEnd = (void*)self->textBegin;
-        void* unk00 = object->textBegin;
-        if (object->textOwner == unk00)
-            unk00 = &object->inlineText;
-        FixedString_Append_ae090(self, unk00, object->textLength);
-        void* obj = object->entryValue;
-        (*(void (**)(void*, void*))(*(char**)obj + 0x10))(obj, &self->entryValue);
-    } catch (...) {
-        throw;
-    }
+extern "C" void* sub_141457c10(Struct_141457c10_a1* self, Struct_141457c10_a2* object /* src: GUESS (low) */) throw(...) {
+    self->textBegin = 0;
+    self->textEnd = 0;
+    self->textOwner = 0;
+    self->textLength = 0;
+    self->inlineText = 0;
+    *(void**)&self->textEnd = (void*)self->textBegin;
+    void* unk00 = object->textBegin;
+    if (object->textOwner == unk00)
+        unk00 = &object->inlineText;
+    FixedString_Append_ae090(self, unk00, object->textLength);
+    void* obj = object->entryValue;
+    (*(void (**)(void*, void*))(*(char**)obj + 0x10))(obj, &self->entryValue);
     return self;
 }

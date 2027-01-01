@@ -1,8 +1,8 @@
 // name: Actor::CollectNeighbours  // src: GUESS (confidence: low) (builds a position key from ref, runs a range-visitor callback into a scrap array, then links the res)
 // sub_1406f52d0: builds a 3-float key + context record, dispatches via sub_1401ba6c0, links a node into a1's list.
-#include "types/Struct_14022af40.h"
+#include "types/ExtraDataList.h"
 #include "types/InventoryEntryData.h"
-#include "types/Struct_140228200.h"
+#include "types/_nested.h"
 #include "types/MemoryManager.h"
 #include "types/Actor.h"
 #include "types/TESObjectCELL.h"
@@ -136,24 +136,24 @@ extern "C" void* sub_1406f52d0(Struct_1406f52d0_list* list /* src: GUESS (low) *
                 result = InventoryEntryData_ctor(mem, entry->boundObject, 1);
             else
                 result = 0;
-            Struct_140228200* slot = (Struct_140228200*)result->extraLists;  // src: GUESS (low)
-            Struct_14022af40* head = (Struct_14022af40*)entry->extraData;  // src: GUESS (low)
+            clib::BSSimpleList<ExtraDataList*>* slot = (clib::BSSimpleList<ExtraDataList*>*)result->extraLists;  // src: GUESS (low)
+            ExtraDataList* head = (ExtraDataList*)entry->extraData;  // src: GUESS (low)
             if (head) {
-                if (slot->extraList) {
+                if (slot->item) {
                     Opaque_1406f52d0_node* node = (Opaque_1406f52d0_node*)MemoryManager::Instance().Allocate(0x10, 0, false);  // src: GUESS (medium)
-                    Struct_140228200* nodePtr = (Struct_140228200*)node;  // src: GUESS (low)
+                    clib::BSSimpleList<ExtraDataList*>* nodePtr = (clib::BSSimpleList<ExtraDataList*>*)node;  // src: GUESS (low)
                     tmpPtr = node;
                     if (node) {
-                        nodePtr->extraList = slot->extraList;
+                        nodePtr->item = slot->item;
                         nodePtr->next = 0;
                     } else {
                         nodePtr = 0;
                     }
                     nodePtr->next = slot->next;
                     slot->next = nodePtr;
-                    head = (Struct_14022af40*)entry->extraData;
+                    head = (ExtraDataList*)entry->extraData;
                 }
-                slot->extraList = head;
+                slot->item = (ExtraDataList*)head;
             }
         }
         if (scrapData) {

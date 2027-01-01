@@ -47,7 +47,7 @@ struct BSTEventSink {
     SKD_METHOD BSTEventSink* DeletingDtor_MenuModeChangeEvent(unsigned int flags /* src: GUESS (high) */); // sub_1405e80a0
     SKD_METHOD BSTEventSink* DeletingDtor_1405e8540(unsigned int flags /* src: GUESS (medium) */); // sub_1405e8540
     SKD_METHOD BSTEventSink* DeletingDtor_BGSActorDeathEvent(unsigned int deleteFlags /* src: GUESS (medium) */); // sub_1405eaef0
-    SKD_METHOD void** Destruct_TESLoadGameEvent();      // sub_140607df0
+    __declspec(noinline) void** Destruct_TESLoadGameEvent();      // sub_140607df0
     SKD_METHOD BSTEventSink* DeletingDtor_TESLoadGameEvent(unsigned int deleteFlags /* src: GUESS (medium) */); // sub_14060ae30
     SKD_METHOD BSTEventSink* DeletingDtor_NameChangedEvent(unsigned int deleteFlags /* src: GUESS (medium) */); // sub_14062dd00
     SKD_METHOD BSTEventSink* DeletingDtor_BSSaveDataEvent(unsigned int flags); // sub_14062dd30
@@ -60,7 +60,7 @@ struct BSTEventSink {
     SKD_METHOD BSTEventSink* DeletingDtor_TESOpenCloseEvent(unsigned int flags /* src: GUESS (medium) */); // sub_1406511d0
     SKD_METHOD BSTEventSink* DeletingDtor_TESSleepStartEvent(unsigned int freeFlag /* src: GUESS (medium) */); // sub_140651200
     SKD_METHOD BSTEventSink* DeletingDtor_TESSleepStopEvent(unsigned int deleteFlags /* src: GUESS (medium) */); // sub_140651230
-    SKD_METHOD void** Destruct_140661110();             // sub_140661110
+    __declspec(noinline) void** Destruct_140661110();             // sub_140661110
     SKD_METHOD BSTEventSink* DeletingDtor_BGSCollisionSoundEvent(unsigned int deleteFlags /* src: GUESS (high) */); // sub_140661b10
     SKD_METHOD BSTEventSink* DeletingDtor_BGSCombatImpactEvent(unsigned int flags /* src: GUESS (medium) */); // sub_140661b40
     SKD_METHOD BSTEventSink* DeletingDtor_BGSFootstepEvent(unsigned int deleteFlags /* src: GUESS (medium) */); // sub_140661b70
@@ -111,23 +111,23 @@ struct BSTEventSink {
     SKD_METHOD BSTEventSink* DeletingDtor_BGSEventProcessedEvent(unsigned int flags /* src: GUESS (medium) */); // sub_1406f0000
     SKD_METHOD BSTEventSink* DeletingDtor_TESTrackedStatsEvent(unsigned int flags /* src: GUESS (medium) */); // sub_140769360
     SKD_METHOD BSTEventSink* DeletingDtor_UserEventEnabledEvent(unsigned int flags /* src: GUESS (medium) */); // sub_140769390
-    SKD_METHOD BSTEventSink* Construct_140779270(char* target /* src: GUESS (low) */); // sub_140779270
+    __declspec(noinline) BSTEventSink* Construct_140779270(char* target /* src: GUESS (low) */); // sub_140779270
     SKD_METHOD void** Destruct_140779350();             // sub_140779350
     SKD_METHOD BSTEventSink* DeletingDtor_TESFurnitureEvent(unsigned int deleteFlags /* src: GUESS (high) */); // sub_1407b1960
     SKD_METHOD char* Construct_1407b59e0();             // sub_1407b59e0
     SKD_METHOD BSTEventSink* DeletingDtor_BSProceduralGeomEvent(unsigned int flags /* src: GUESS (medium) */); // sub_1407e1080
     SKD_METHOD BSTEventSink* DeletingDtor_BSRemoteGamepadEvent(unsigned int deleteFlags /* src: GUESS (medium) */); // sub_14093bbd0
     SKD_METHOD void** Destruct_14095ee10();             // sub_14095ee10
-    SKD_METHOD void** Construct_14098c970();            // sub_14098c970
+    __declspec(noinline) void** Construct_14098c970();            // sub_14098c970
     SKD_METHOD BSTEventSink* DeletingDtor_1409a33b0(unsigned int flags /* src: GUESS (medium) */); // sub_1409a33b0
     SKD_METHOD BSTEventSink* DeletingDtor_1409a3560(unsigned int deleteFlags /* src: GUESS (medium) */); // sub_1409a3560
-    SKD_METHOD void** Destruct_1409a4870();             // sub_1409a4870
-    SKD_METHOD void** Destruct_1409a48d0();             // sub_1409a48d0
-    SKD_METHOD void** Construct_Event();                // sub_1409a4930
-    SKD_METHOD void** Destruct_1409a4990();             // sub_1409a4990
+    __declspec(noinline) void** Destruct_1409a4870();             // sub_1409a4870
+    __declspec(noinline) void** Destruct_1409a48d0();             // sub_1409a48d0
+    __declspec(noinline) void** Construct_Event();                // sub_1409a4930
+    __declspec(noinline) void** Destruct_1409a4990();             // sub_1409a4990
     SKD_METHOD void* Destruct_1409a4a00();              // sub_1409a4a00
     SKD_METHOD void** Destruct_1409a4a70();             // sub_1409a4a70
-    SKD_METHOD void** Construct_1409c1cd0();            // sub_1409c1cd0
+    __declspec(noinline) void** Construct_1409c1cd0();            // sub_1409c1cd0
     SKD_METHOD BSTEventSink* DeletingDtor_BSPathEvent(unsigned int deleteFlags /* src: GUESS (medium) */); // sub_1409c2a80
     SKD_METHOD BSTEventSink* DeletingDtor_TESQuestStartStopEvent(unsigned int deleteFlags /* src: GUESS (medium) */); // sub_1409cb0f0
     SKD_METHOD BSTEventSink* DeletingDtor_StatsEvent(unsigned int flags /* src: GUESS (medium) */); // sub_1409efa50

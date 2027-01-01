@@ -14,15 +14,11 @@ extern "C" void bnet_SharedMutex_lock_shared();  // 141382200
 extern "C" void bnet_SharedMutex_unlock_shared();  // 141382260
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void* sub_141305620(Struct_141305620_a1* session /* src: GUESS (medium) */) {
-    try {
-        char* lock = (char*)&session->lock;
-        if (lock)
-            ((void (*)(void*))bnet_SharedMutex_lock_shared)(lock);
-        if (lock)
-            ((void (*)(void*))bnet_SharedMutex_unlock_shared)(lock);
-        return &session->persistentUUID;
-    } catch (...) {
-        throw;
-    }
+extern "C" void* sub_141305620(Struct_141305620_a1* session /* src: GUESS (medium) */) throw(...) {
+    char* lock = (char*)&session->lock;
+    if (lock)
+        ((void (*)(void*))bnet_SharedMutex_lock_shared)(lock);
+    if (lock)
+        ((void (*)(void*))bnet_SharedMutex_unlock_shared)(lock);
+    return &session->persistentUUID;
 }

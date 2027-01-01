@@ -9,7 +9,6 @@
 #include <stdint.h>
 #include <stddef.h>
 #include <intrin.h>
-#include "types/Struct_1401bb0c0.h"
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 
@@ -89,7 +88,7 @@ extern "C" bool BGSMessage_IsValidMessageText(unsigned char* a1);  // 140324370
 extern "C" void BGSQuestInstanceText_ParseString(void* a, TESQuest* p, int n);  // 140399c40
 extern "C" unsigned int TESCondition_IsTrue_a6e20(void* self, void* p2, void* p3);  // 1404a6e20
 extern "C" unsigned char MessageBoxMenu_Create_62940(const char** self, char** p2, bool p3, unsigned int messageType, int p5, char* p6);  // 140962940
-extern "C" void SendHUDMessage_ShowHUDMessage(const char* text, Struct_1401bb0c0* ctx, bool dedupe);  // 140991a30
+extern "C" void SendHUDMessage_ShowHUDMessage(const char* text, const char* ctx, bool dedupe);  // 140991a30
 extern "C" void SkyrimScript_LogFormError(BGSScene* item, void* a2, VObj* obj, int a4, unsigned a5);  // 1409cf6e0
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20

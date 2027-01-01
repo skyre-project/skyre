@@ -17,20 +17,16 @@ extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserv
 extern "C" char DAT_141b58020[];
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" char sub_140136f30(Struct_140136f30_a1* entry /* src: GUESS (medium) */, char** source /* src: GUESS (medium) */) {
-    try {
-        char* textSource = str_Empty_19;
-        char* chars = *source;
-        if (chars)
-            textSource = chars;
-        char result = (char)BSString_Set_0d710((BSStr*)&entry->text, textSource, 0);
-        char* ownedChars = *source;
-        if (ownedChars) {
-            MemoryManager::Instance().Deallocate(ownedChars, 0);
-            *source = nullptr;
-        }
-        return result;
-    } catch (...) {
-        throw;
+extern "C" char sub_140136f30(Struct_140136f30_a1* entry /* src: GUESS (medium) */, char** source /* src: GUESS (medium) */) throw(...) {
+    char* textSource = str_Empty_19;
+    char* chars = *source;
+    if (chars)
+        textSource = chars;
+    char result = (char)BSString_Set_0d710((BSStr*)&entry->text, textSource, 0);
+    char* ownedChars = *source;
+    if (ownedChars) {
+        MemoryManager::Instance().Deallocate(ownedChars, 0);
+        *source = nullptr;
     }
+    return result;
 }

@@ -4,14 +4,10 @@ struct ScrapHeap;
 
 // Opaque_1414a8550_block: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1414a8550_block;
-extern "C" void ScrapHeap_Deallocate(ScrapHeap* heap, void* p);  // 140cdfc60
+extern "C" void ScrapHeap_Deallocate(ScrapHeap* heap, void* p) throw(...);  // 140cdfc60
 
-extern "C" void sub_1414a8550(Opaque_1414a8550_block* block /* src: GUESS (medium) */) {
+extern "C" void sub_1414a8550(Opaque_1414a8550_block* block /* src: GUESS (medium) */) noexcept {
     if (block) {
-        try {
-            ScrapHeap_Deallocate((ScrapHeap*)*(char**)((char*)block - 8), (char*)block - 8);
-        } catch (...) {
-            throw;
-        }
+        ScrapHeap_Deallocate((ScrapHeap*)*(char**)((char*)block - 8), (char*)block - 8);
     }
 }

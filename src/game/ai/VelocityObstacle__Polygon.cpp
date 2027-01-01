@@ -133,17 +133,13 @@ unsigned* VelocityObstacle__Polygon::Polygon() {
 void VelocityObstacle__Polygon::Destruct_141246f40() {
     SKD_FN(141246f40);
     VelocityObstacle__Polygon* self /* src: GUESS (low) */ = this;
-    try {
-        Struct_141246f40_recordBase* recordBase = (Struct_141246f40_recordBase*)((Struct_141246f40_self*)self)->points;  // src: GUESS (medium) (self+0x18 sub-record)
-        Opaque_141246f40_target* target = (Opaque_141246f40_target*)((recordBase->capacityFlags >= 0) ? recordBase->storage : (void*)&recordBase->storage);  // src: GUESS (medium) (resolved pointer or inline slot)
-        if (target) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(recordBase);
-            recordBase->size = 0;  // clears the field at self+0x98
-        }
-        BSTArrayBase_dtor_e0ca0();
-    } catch (...) {
-        throw;
+    Struct_141246f40_recordBase* recordBase = (Struct_141246f40_recordBase*)((Struct_141246f40_self*)self)->points;  // src: GUESS (medium) (self+0x18 sub-record)
+    Opaque_141246f40_target* target = (Opaque_141246f40_target*)((recordBase->capacityFlags >= 0) ? recordBase->storage : (void*)&recordBase->storage);  // src: GUESS (medium) (resolved pointer or inline slot)
+    if (target) {
+        BSTSmallArrayHeapAllocatorCore_Deallocate(recordBase);
+        recordBase->size = 0;  // clears the field at self+0x98
     }
+    BSTArrayBase_dtor_e0ca0();
 }
 
 // sub_1412471c0  name: VelocityObstacle::Polygon::GetSide  // src: LE_MAP (?GetSide@Polygon@VelocityObstacle@@QBE_NABVNiPoint3@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)

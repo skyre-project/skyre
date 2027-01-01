@@ -59,7 +59,7 @@ struct CombatMeleeAimController : public CombatTrackTargetAimController {
     __declspec(noinline) void* Clone_14080b440();                 // sub_14080b440
     SKD_METHOD void Load(BGSLoadGameBuffer* apLoadGameBuffer /* name src: FO4_PDB */); // sub_14080b5d0
     SKD_METHOD CombatMeleeAimController* Destruct_14080d570(unsigned int flags /* src: GUESS (medium) */) noexcept; // sub_14080d570
-    SKD_METHOD unsigned GetObjectType_14080db00();      // sub_14080db00
+    __declspec(noinline) unsigned GetObjectType_14080db00();      // sub_14080db00
 };
 
 static_assert(sizeof(CombatMeleeAimController) == 0x58, "CombatMeleeAimController layout");

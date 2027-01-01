@@ -1,7 +1,7 @@
 // ArrowAttachHandler: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ArrowAttachHandler.h
-#include "types/Struct_1401944d0.h"
 #include "types/TESBoundObject.h"
+struct BipedAnim;
 #include "types/InventoryEntryData.h"
 #include "types/AIProcess.h"
 #include "types/TESAmmo.h"
@@ -45,7 +45,7 @@ char ArrowAttachHandler::executeHandler(Actor* actor /* src: GUESS (medium) */) 
     } else if (weaponType != 7 || !(*(&ammo->data_110.flags) & 4)) {
         return 1;
     }
-    Struct_1401944d0* attachPoint = (Struct_1401944d0*)actor->GetBiped2();  // src: GUESS (low)
+    BipedAnim** attachPoint = (BipedAnim**)actor->GetBiped2();  // src: GUESS (low)
     actor->AttachArrow(attachPoint);
     actor->actorState1.lifeState &= 0x0FFFFFFFu;
     actor->actorState1.lifeState |= 0x90000000u;

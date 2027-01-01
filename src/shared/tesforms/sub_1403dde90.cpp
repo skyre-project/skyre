@@ -4,7 +4,6 @@
 #include "types/NiRefObject.h"
 #include "types/MemoryManager.h"
 #include "types/TESObjectREFR.h"
-#include "types/Struct_1402dd7d0.h"
 #include "types/TESQuest.h"
 #include "types/BGSLocAlias.h"
 #include "types/TESForm.h"
@@ -85,7 +84,7 @@ extern "C" void* sub_1403dde90(Struct_1403dde90_self* self /* src: GUESS (medium
     TESObjectREFR* instance = (TESObjectREFR*)TESQuest_pLocationsTestCharacter;  // src: GUESS (low)
     if (!instance) {
         // Singleton not created yet: allocate and construct it.
-        Struct_1402dd7d0* mem = (Struct_1402dd7d0*)(AllocObj::operator new(0xA0));  // src: GUESS (medium)
+        TESObjectREFR* mem = (TESObjectREFR*)(AllocObj::operator new(0xA0));  // src: GUESS (medium)
         TESObjectREFR* singleton = 0;  // src: GUESS (medium)
         if (mem)
             singleton = TESObjectREFR_ctor(mem, 0, 0, 0);

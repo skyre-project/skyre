@@ -18,6 +18,7 @@
 #include "form_create_load_mem_field.h"
 #include "types/TESForm.h"
 #include "global_names.h"  // global names
+#include "new_object.h"
 extern "C" TESBoundObject* TESBoundObject_ctor(char* self);  // 140276920
 extern "C" void* BGSLocalizedString_ctor(void* self);  // 14020d030
 extern "C" TESModel* TESModel_ctor(void** self);  // 1401ea8e0
@@ -240,21 +241,6 @@ struct Reverb : FormAlloc {
     }
 };
 }
-extern "C" char vtbl_14183a0c8[];
-namespace {
-struct Global : FormAlloc {
-    char d[0x38];
-    Global() {
-        TESForm_ctor(this);
-        *(void**)this = vtbl_14183a0c8;
-        ((TESGlobal*)d)->formEditorID.data = nullptr;
-        *(unsigned*)&((TESGlobal*)d)->formEditorID.size = 0;
-        d[0x30] = 0x73;
-        ((TESGlobal*)d)->value = 0.0f;
-        d[0x1a] = 9;
-    }
-};
-}
 
 // sub_1402602b0  name: ConcreteFormFactory<BGSExplosion,87>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IFormFactory; the name our header has for it from CommonLib; LE: Create)
 // BGSExplosion factory allocator & constructor
@@ -301,10 +287,31 @@ TESForm* ConcreteFormFactory::CreateImpl_BGSReverbParameters() {
     return (TESForm*)(new Reverb());
 }
 
+extern "C" char DAT_14183a0c8[];
+MADE_BY(TESForm_Base, 0x20, 1401e3020);
+namespace made {
+namespace {
+struct TESGlobal : TESForm_Base {
+    char more[0x18];
+
+    __forceinline TESGlobal() {
+        ::TESGlobal* obj = (::TESGlobal*)this;
+        *(void**)obj = TESGlobal_vftable;
+        obj->formEditorID.data = 0;
+        obj->formEditorID.size = 0;
+        obj->formEditorID.capacity = 0;
+        obj->type = 0x73;
+        obj->value = 0.0f;
+        obj->formType = 9;
+    }
+};
+}
+}  // namespace made
+
 // sub_140340780  name: ConcreteFormFactory<TESGlobal,9>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IFormFactory; the name our header has for it from CommonLib; LE: Create)
 // sub_140340780 -- GLOB ConcreteFormFactory::CreateImpl_ScrollItem (factory vtbl[1]): allocate 0x38 bytes, TESForm
 // base ctor, TESGlobal vtable, zero value/type fields, type char 0x73 ('s') at +0x30, formType 9.
 TESForm* ConcreteFormFactory::CreateImpl_TESGlobal() {
     SKD_FN(140340780);
-    return (TESForm*)(new Global());
+    return (TESForm*)new made::TESGlobal;
 }

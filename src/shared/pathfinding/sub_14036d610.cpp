@@ -4,7 +4,7 @@
 // destroys the array members.
 #include "polymorphic_object.h"
 #include "types/PathingDoor.h"
-#include "types/Struct_14036d610.h"
+#include "types/BSScrapNavmeshInfoPath.h"
 #include <intrin.h>
 extern "C" void BSScrapArrayAllocator_Deallocate(void*);  // 140ce11f0
 extern "C" void BSTArrayBase_dtor_e0ca0(void*);  // 140ce0ca0
@@ -14,7 +14,7 @@ struct MemG {
     ~MemG() { BSTArrayBase_dtor_e0ca0(p); }
 };
 }
-extern "C" void sub_14036d610(Struct_14036d610* self) {
+extern "C" void sub_14036d610(BSScrapNavmeshInfoPath* self) {
     MemG arrayGuard = {(char*)&self->navmeshInfoCount};  // src: GUESS (low) guard that frees the array at +0x18 on exit
     {
         unsigned* count = &self->portalCount;  // src: GUESS (medium) element count of the array at +0x28

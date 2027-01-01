@@ -73,7 +73,7 @@ int CombatPathingGoalPolicyReturnToCombatArea::GetClassType() {
     // DAT_143255550 is the guard/epoch word; DAT_14325554c holds the cached id.
     if (CombatPathingGoalPolicyReturnToCombatArea_GetClassType_guard <= tlsBlock->initThreadEpoch)
         return CombatPathingGoalPolicyReturnToCombatArea_GetClassType_static_int;
-    try {
+    {
         crt_Init_thread_header(&CombatPathingGoalPolicyReturnToCombatArea_GetClassType_guard);
         if (CombatPathingGoalPolicyReturnToCombatArea_GetClassType_guard != -1)
             return CombatPathingGoalPolicyReturnToCombatArea_GetClassType_static_int;
@@ -83,7 +83,5 @@ int CombatPathingGoalPolicyReturnToCombatArea::GetClassType() {
         CombatPathingGoalPolicyReturnToCombatArea_GetClassType_static_int = policyId;
         crt_Init_thread_footer(&CombatPathingGoalPolicyReturnToCombatArea_GetClassType_guard);
         return CombatPathingGoalPolicyReturnToCombatArea_GetClassType_static_int;
-    } catch (...) {
-        throw;
     }
 }

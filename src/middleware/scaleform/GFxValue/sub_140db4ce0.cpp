@@ -1,6 +1,6 @@
 // name: GASNumberCtorFunction::CreateNewObject  // src: SCALEFORM_SDK (slot 15 of GASNumberCtorFunction's vtable 141a33ae0 in the GFx 3.3.94 library)
 // Allocates a 0x78-byte object via the factory vtable, constructs it, and dispatches its +0x68 virtual.
-#include "types/Struct_140d12200.h"
+#include "types/GASGlobalContext.h"
 #include "types/GASEnvironment.h"
 #include <windows.h>
 #include "global_names.h"
@@ -14,8 +14,8 @@ extern "C" unsigned long long GASGlobalContext_GetPrototype(char* self, int key)
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140db4ce0(void* a1, GASEnvironment* environment /* src: GUESS (medium) */) {
-    Struct_140d12200* p = (Struct_140d12200*)(*(int64_t*)&environment->StringContext_pContext);
-    char* obj = (char*)p->heap;
+    GASGlobalContext* p = (GASGlobalContext*)(*(int64_t*)&environment->StringContext_pContext);
+    char* obj = (char*)p->pHeap;
     void* result = (*(void* (**)(void*, unsigned int, int))(*(char**)obj + 0x50))(obj, 0x78u, 0);
     void** numberObject = (void**)result;
     if (result) {

@@ -41,27 +41,23 @@ static_assert(sizeof(Struct_1407887b0_handle) == 0x18, "Struct_1407887b0_handle 
 extern "C" float DAT_143275608;
 extern "C" void* DAT_1431a5720;
 
-extern "C" void* sub_1407887b0(Struct_1407887b0_handle* handle /* src: GUESS (medium) */, Struct_1407887b0_srcPtr* srcPtr /* src: GUESS (medium) */, Opaque_1407887b0_tag* tag /* src: GUESS (medium) */, float scale /* src: GUESS (medium) */) {
-    try {
-        handle->target = srcPtr->target;
-        Opaque_1407887b0_obj* obj = (Opaque_1407887b0_obj*)srcPtr->target;  // src: GUESS (medium)
-        if (obj)
-            // the handle holds its own reference to obj
-            _InterlockedIncrement((volatile long*)((Struct_1407887b0_obj*)obj)->refCount);
-        handle->target = obj;
-        handle->tag = tag;
-        handle->scale = scale;
-        if (scale == 0.0f) {
-            // scale 0 means "use the global default"
-            handle->scale = appTimer_2;
-            VATS* ctx = (VATS*)VATS_pInstance;  // src: GUESS (low)
-            if (ctx->mode == 4 && obj == (void*)ctx->target) {
-                float scaled = ctx->GetTargetUpdateMult();  // src: GUESS (low)
-                handle->scale = scaled * handle->scale;
-            }
+extern "C" void* sub_1407887b0(Struct_1407887b0_handle* handle /* src: GUESS (medium) */, Struct_1407887b0_srcPtr* srcPtr /* src: GUESS (medium) */, Opaque_1407887b0_tag* tag /* src: GUESS (medium) */, float scale /* src: GUESS (medium) */) throw(...) {
+    handle->target = srcPtr->target;
+    Opaque_1407887b0_obj* obj = (Opaque_1407887b0_obj*)srcPtr->target;  // src: GUESS (medium)
+    if (obj)
+        // the handle holds its own reference to obj
+        _InterlockedIncrement((volatile long*)((Struct_1407887b0_obj*)obj)->refCount);
+    handle->target = obj;
+    handle->tag = tag;
+    handle->scale = scale;
+    if (scale == 0.0f) {
+        // scale 0 means "use the global default"
+        handle->scale = appTimer_2;
+        VATS* ctx = (VATS*)VATS_pInstance;  // src: GUESS (low)
+        if (ctx->mode == 4 && obj == (void*)ctx->target) {
+            float scaled = ctx->GetTargetUpdateMult();  // src: GUESS (low)
+            handle->scale = scaled * handle->scale;
         }
-        return handle;  // src: GUESS (low)
-    } catch (...) {
-        throw;
     }
+    return handle;  // src: GUESS (low)
 }

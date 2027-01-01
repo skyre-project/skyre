@@ -77,15 +77,6 @@ extern "C" void MoviePlaybackEntry_Shutdown(MoviePlaybackEntry* p) throw(...);  
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 // sub_1411b3ef0: if obj->+0x18 is non-null, BinkPause(*(obj->+0x18), 1), move +0x18 to +0x20, clear +0x18.
 // MoviePlaybackEntry in sub_1411b3ef0: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
-namespace {
-// Struct_1411b3ef0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1411b3ef0_self {
-    unsigned char _pad_0[0x18];
-    void* currentMovie;                 // 18  // src: FO4_PDB (confidence: high) (MoviePlayer::pCurrentMovie)
-    long long pausedMovie;              // 20  // src: FO4_PDB (confidence: medium) (MoviePlayer::pPausedMovie)
-};
-static_assert(sizeof(Struct_1411b3ef0_self) == 0x28, "Struct_1411b3ef0_self layout");
-}
 // MoviePlaybackEntry in sub_1411b42a0: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 namespace {
 // Struct_1411b42e0_vtable: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -306,13 +297,13 @@ void MoviePlayer::Stop() throw(...) {
 // sub_1411b3ef0: if obj->+0x18 is non-null, BinkPause(*(obj->+0x18), 1), move +0x18 to +0x20, clear +0x18.
 __int64 MoviePlayer::Pause() {
     SKD_FN(1411b3ef0);
-    Struct_1411b3ef0_self* self /* src: GUESS (medium) */ = (Struct_1411b3ef0_self*)this;
+    MoviePlayer* self /* src: GUESS (medium) */ = (MoviePlayer*)this;
     __int64 prevHandle;  // src: GUESS (medium)
     MoviePlaybackEntry* binkHandle = (MoviePlaybackEntry*)self->currentMovie;  // src: GUESS (medium)
     if (binkHandle) {
         BinkPause(binkHandle->binkHandle, 1);
         prevHandle = (long long)self->currentMovie;
-        self->pausedMovie = prevHandle;  // keeps the handle for later resume/close
+        self->pausedMovie = (MoviePlaybackEntry*)prevHandle;  // keeps the handle for later resume/close
         self->currentMovie = 0;
     }
     return prevHandle;  // src: GUESS (low)

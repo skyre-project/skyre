@@ -57,7 +57,7 @@ struct TESRegionDataObjects : public TESRegionData {
     unsigned char _pad_19[0x7];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD TESRegionDataObjects* Construct_140252110(); // sub_140252110
+    __declspec(noinline) TESRegionDataObjects* Construct_140252110(); // sub_140252110
     SKD_METHOD TESRegionDataObjects* Construct_1402521a0(TESRegionDataObjects* src /* src: GUESS (high) */); // sub_1402521a0
     SKD_METHOD TESRegionDataObjects* Construct_140252200(TESRegionDataObjects* src /* src: GUESS (medium) */); // sub_140252200
     SKD_METHOD void Destruct();                         // sub_1402522c0

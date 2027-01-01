@@ -11,7 +11,6 @@
 #include "types/BSFile.h"
 #include <stdint.h>
 #include "types/Struct_140eb3600.h"
-#include "types/Struct_1401f2c80.h"
 #include "skd_ints.h"
 #include <string.h>
 #include <intrin.h>
@@ -240,7 +239,7 @@ unsigned long long* FileFinder::BuildSingleFileList(char* path /* src: GUESS (me
             ++dirLen;
         while (dirPath[dirLen]);
         char* dirSep /* src: GUESS (medium) */ = (char*)crt_strrchr_a97fe(dirPath, 0x5C);
-        Struct_1401f2c80* pathSep /* src: GUESS (medium) */ = (Struct_1401f2c80*)crt_strrchr_a97fe(path, 0x5C);
+        char* pathSep /* src: GUESS (medium) */ = (char*)crt_strrchr_a97fe(path, 0x5C);
         if (dirSep) {
             if (pathSep) {
                 u64 tailLen /* src: GUESS (medium) */ = 0xFFFFFFFFFFFFFFFFull;
@@ -248,7 +247,7 @@ unsigned long long* FileFinder::BuildSingleFileList(char* path /* src: GUESS (me
                     ++tailLen;
                 while (dirSep[tailLen + 1]);
                 u64 prefixLen /* src: GUESS (medium) */ = dirLen - tailLen;
-                const char* fileName /* src: GUESS (medium) */ = &pathSep->textAfterSeparator;
+                const char* fileName /* src: GUESS (medium) */ = &pathSep[1];
                 do
                     ++fileNameLen;
                 while (fileName[fileNameLen]);
@@ -458,7 +457,7 @@ unsigned int FileFinder::PlatformBuildFileList(const char* searchPattern /* src:
         u64 dirPrefixLen = ~0ull;  // src: GUESS (medium)
         do ++dirPrefixLen;
         while (dirPath[dirPrefixLen]);
-        Struct_1401f2c80* lastSep = (Struct_1401f2c80*)crt_strrchr_a97fe(dirPath, 0x5c);  // src: GUESS (medium) [retyped lastSep -> Struct_1401f2c80: GUESS (confidence: low), read off the code]
+        char* lastSep = (char*)crt_strrchr_a97fe(dirPath, 0x5c);  // src: GUESS (medium) [retyped lastSep -> char: GUESS (confidence: low), read off the code]
         if (lastSep) {
             u64 lastSepLen = ~0ull;  // src: GUESS (medium)
             do ++lastSepLen;
@@ -473,9 +472,9 @@ unsigned int FileFinder::PlatformBuildFileList(const char* searchPattern /* src:
             char* path = (char*)MemoryManager::Instance().Allocate(bufSize, 0, 0);  // src: GUESS (medium)
             crt_memcpy(path, dirPath, (size_t)(long long)(int)dirPrefixLen);
             path[(int)dirPrefixLen] = 0;
-            Struct_1401f2c80* fileNameStart = (Struct_1401f2c80*)crt_strrchr_a97fe(path, 0x5c);  // src: GUESS (medium)
+            char* fileNameStart = (char*)crt_strrchr_a97fe(path, 0x5c);  // src: GUESS (medium)
             if (fileNameStart) {
-                strcpy_s(&fileNameStart->textAfterSeparator, (size_t)path + bufSize - (size_t)&fileNameStart->textAfterSeparator, findData.cFileName);
+                strcpy_s(&fileNameStart[1], (size_t)path + bufSize - (size_t)&fileNameStart[1], findData.cFileName);
                 if (path) {
                     if (listHead->path) {
                         Struct_140ec3fb0_listHead* node = (Struct_140ec3fb0_listHead*)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (medium)

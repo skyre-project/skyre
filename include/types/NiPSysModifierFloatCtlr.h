@@ -134,7 +134,7 @@ struct NiPSysModifierFloatCtlr : public NiPSysModifierCtlr {
     SKD_METHOD void* LoadBinary_140fc0930(NiStream* stream /* src: GUESS (high) */); // sub_140fc0930
     SKD_METHOD NiFloatInterpolator* LinkObject_140fc0970(NiStream* stream /* src: GUESS (medium) */); // sub_140fc0970
     SKD_METHOD char Update(float* time /* src: GUESS (medium) */);           // sub_140fc0a70
-    SKD_METHOD long long CreatePoseInterpolator();           // sub_140fc0b50
+    __declspec(noinline) long long CreatePoseInterpolator();           // sub_140fc0b50
     SKD_METHOD void* SynchronizePoseInterpolator(void* object /* src: GUESS (low) */);           // sub_140fc0bd0
     __declspec(noinline) long long CreateBlendInterpolator(void* indexArg /* src: GUESS (low) */, bool managerControlled /* src: GUESS (medium) */, void* unusedArg4 /* src: GUESS (low) */, float weightThreshold /* src: GUESS (medium) */, unsigned char arraySize /* src: GUESS (medium) */) throw(...);           // sub_140fc0c60
     SKD_METHOD NiPSysModifierFloatCtlr* ctor(const char* str /* src: GUESS (high) */); // sub_140fc0ce0

@@ -3,12 +3,11 @@
 // Logs an error and returns false at the first thing that cannot be read.
 #include <intrin.h>
 #include "pex7_common.h"
+#include "types/BSScript__ErrorLogger.h"
 #include "types/BSMemStorage.h"
 #include "types/CompiledScriptStringTable.h"
 #include "types/MemoryManager.h"
 #include "global_names.h"  // global names
-
-struct Struct_141499f20;  // BSScript::ErrorLogger
 
 namespace {
 // A string that cannot be changed and is shared. The empty one stands for "none".
@@ -76,7 +75,7 @@ static_assert(sizeof(Function) == 0xE8, "Function layout");
 extern "C" void BSScript_UnlinkedTypes_Function_SetArgumentCount(Function* function, unsigned int count);  // 1414dce80: SetParameterCount
 extern "C" void UnlinkedTypes_Function_SetLocalCount(Function* function, unsigned int count);  // 1414dcf00: SetLocalCount
 extern "C" bool BSScript_UnlinkedTypes_InstructionStream_ReadFromStorage(InstructionStream* stream, const CompiledScriptStringTable* strings, const BSMemStorage* storage, unsigned char majorVersion,
-                                                                         unsigned char minorVersion, bool unk, const char* fileName, Struct_141499f20* errorLogger);  // InstructionStream::ReadFromStorage
+                                                                         unsigned char minorVersion, bool unk, const char* fileName, BSScript__ErrorLogger* errorLogger);  // InstructionStream::ReadFromStorage
 
 namespace {
 __forceinline unsigned int SwapBytes(unsigned int value) { return _byteswap_ulong(value); }
@@ -87,7 +86,7 @@ struct Reader {
     CompiledScriptStringTable* strings;
     BSMemStorage* storage;
     const char* fileName;
-    Struct_141499f20* errorLogger;
+    BSScript__ErrorLogger* errorLogger;
 
     __forceinline bool Fail(const char* message) const {
         const unsigned int kError = 3;
@@ -176,7 +175,7 @@ __forceinline bool ReadInstructions(const Reader& reader, Function* function, un
 }
 
 extern "C" bool sub_1414dac00(Function* function, CompiledScriptStringTable* strings, BSMemStorage* storage, unsigned char majorVersion, unsigned char minorVersion,
-                              bool unk, bool loadDocumentation, const char* fileName, Struct_141499f20* errorLogger) {
+                              bool unk, bool loadDocumentation, const char* fileName, BSScript__ErrorLogger* errorLogger) {
     const Reader reader = {strings, storage, fileName, errorLogger};
     const unsigned char kGlobal = 1, kNative = 2;
     unsigned int userFlags = 0;

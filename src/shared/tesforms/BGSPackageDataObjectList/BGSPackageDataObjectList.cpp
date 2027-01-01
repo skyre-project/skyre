@@ -380,27 +380,23 @@ char BGSPackageDataObjectList::IsRefAtLocation(Opaque_140451cf0_context* context
 // Returns cached ptr at this->[0x20]->[0x18]; if null, fetches via sub_14017ed00 and releases the refcounted result.
 long long BGSPackageDataObjectList::GetAcquireType() {
     SKD_FN(140451d90);
-    try {
-        if (this->unk30 != 0) {
-            ObjectListItem* item = this->array;  // src: GUESS (medium) (holds cached pointer at +0x18)
-            long long cached = (int64_t)item->object;  // src: GUESS (medium) (cached target, null until fetched)
-            if (!cached) {
-                TESObjectREFR* smartPtr = 0;  // src: GUESS (medium) (out-param of GetSmartPointer, refcounted)
-                BSPointerHandleManagerInterface_GetSmartPointer_7ed00((unsigned*)&item->ref, (char**)&smartPtr);
-                if (smartPtr) {
-                    cached = (long long)smartPtr->data.objectReference;
-                    char* refHolder = (char*)&static_cast<BSHandleRefObject&>(*smartPtr);  // src: GUESS (medium) (refcount block, vtable at +0x20)
-                    long refCountAfter = _InterlockedExchangeAdd(&smartPtr->_refCount, -1) - 1;  // src: GUESS (medium) (refcount after release)
-                    if ((refCountAfter & 0x3ff) == 0)
-                        ((NiRefObject*)refHolder)->DeleteThis();
-                }
+    if (this->unk30 != 0) {
+        ObjectListItem* item = this->array;  // src: GUESS (medium) (holds cached pointer at +0x18)
+        long long cached = (int64_t)item->object;  // src: GUESS (medium) (cached target, null until fetched)
+        if (!cached) {
+            TESObjectREFR* smartPtr = 0;  // src: GUESS (medium) (out-param of GetSmartPointer, refcounted)
+            BSPointerHandleManagerInterface_GetSmartPointer_7ed00((unsigned*)&item->ref, (char**)&smartPtr);
+            if (smartPtr) {
+                cached = (long long)smartPtr->data.objectReference;
+                char* refHolder = (char*)&static_cast<BSHandleRefObject&>(*smartPtr);  // src: GUESS (medium) (refcount block, vtable at +0x20)
+                long refCountAfter = _InterlockedExchangeAdd(&smartPtr->_refCount, -1) - 1;  // src: GUESS (medium) (refcount after release)
+                if ((refCountAfter & 0x3ff) == 0)
+                    ((NiRefObject*)refHolder)->DeleteThis();
             }
-            return cached;  // src: GUESS (low)
         }
-        return 0;
-    } catch (...) {
-        throw;
+        return cached;  // src: GUESS (low)
     }
+    return 0;
 }
 
 // sub_140451e30  name: BGSPackageDataObjectList::IsValidTarget  // src: LE_MAP (?IsValidTarget@BGSPackageDataObjectList@@UBE_NAAVAITargetContext@@ABVTESObjectREFR@@@Z, LE matcher vttail_head candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)

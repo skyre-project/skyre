@@ -68,7 +68,7 @@ struct BSFaceGenDB__TRI__QueuedHandles {
     uint8_t unk80[8];                         // 80  std::uint8_t [0x8]
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void* Destruct_140434760(long long unused /* src: GUESS (low) */); // sub_140434760
+    __declspec(noinline) void* Destruct_140434760(long long unused /* src: GUESS (low) */); // sub_140434760
     SKD_METHOD BSFaceGenDB__TRI__QueuedHandles* Destruct_140434a40(unsigned int flags /* src: GUESS (high) */); // sub_140434a40
     SKD_METHOD long long AddRequest(TESModel* model /* src: GUESS (medium) */, void* arg__p); // sub_140428340
     SKD_METHOD void* sub_140434934(unsigned int deleteFlags /* src: GUESS (medium) */);    // sub_140434934

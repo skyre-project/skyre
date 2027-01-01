@@ -1,6 +1,6 @@
 // name: RebuildPerEntryArraysFromCursor  // src: GUESS (confidence: low) (walks cursor at self+0x110 via ab5aa0/ab59e0, rebuilds per-entry arrays, returns 1 or 0 on cursor va)
 // sub_140c6e1e0: iterate ab5aa0/ab59e0 cursor over a1+0x110, rebuild per-entry arrays, returns 1 on success / 0 if cursor empty.
-#include "types/Struct_140ab59a0.h"
+#include "types/hkCachedHashMap.h"
 
 // Opaque_140c6e1e0_tmp: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140c6e1e0_tmp;
@@ -38,7 +38,7 @@ struct Struct_140c6e1e0_self {
 }
 
 extern "C" __int64 sub_140c6e1e0(Struct_140c6e1e0_self* self /* src: GUESS (medium) */) {
-    Struct_140ab59a0* cursorBase = (Struct_140ab59a0*)&self->unk110;  // src: GUESS (medium) (sub-structure at +0x110)
+    hkCachedHashMap* cursorBase = (hkCachedHashMap*)&self->unk110;  // src: GUESS (medium) (sub-structure at +0x110)
     Opaque_140c6e1e0_cursor* cursor = (Opaque_140c6e1e0_cursor*)hkCachedHashMap_getIterator_b59a0((char*)cursorBase);  // src: GUESS (low) (initial cursor)
     bool ok;  // src: GUESS (high) (written by ab5ce0 as validity flag)
     hkCachedHashMap_isValid((char*)cursorBase, (char*)&ok, (char*)cursor);

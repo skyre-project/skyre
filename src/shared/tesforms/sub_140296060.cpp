@@ -32,36 +32,32 @@ extern "C" char* sub_140227ed0(void* a);
 extern "C" void sub_140296110(void* a);
 extern "C" int DAT_14219e55c;
 
-extern "C" Struct_140295fb0* sub_140296060(Struct_140295fb0* self /* src: GUESS (medium) */, Struct_140296060_form* form /* src: GUESS (medium) */, TESObjectREFR* ref /* src: GUESS (medium) */) {
-    try {
-        s64 zero = 0;  // src: GUESS (high)
-        self->unk00 = form->formType;
-        *(char**)&self->unk08 = (char*)form;
-        self->unk10 = (int)zero;
-        self->unk20 = (int)zero;
-        *(long long*)&self->unk30 = zero;
-        self->unk38 = zero;
-        self->unk40 = zero;
-        self->unk48 = zero;
-        Struct_140296060_subRecord* subRecord = (Struct_140296060_subRecord*)&self->unk50[0];  // src: GUESS (medium)
-        Struct_140296060_subRecord* handleSlot = subRecord;  // src: GUESS (low) (CreateRefHandle writes the handle through this slot)
-        sub_140227ed0(subRecord);
-        subRecord->unk18 = zero;
-        subRecord->unk20 = zero;
-        subRecord->unk28 = zero;
-        subRecord->unk30 = zero;
-        sub_140296110(self);  // src: GUESS (low)
-        int handle;  // src: GUESS (medium)
-        // no ref, or ref busy (refcount low bits set): fall back to the cached global handle
-        if (!ref || (ref->_refCount & 0x3FF) != 0) {
-            CreateRefHandle(&handleSlot, ref);
-            handle = *(int*)&handleSlot;
-        } else {
-            handle = BSUntypedPointerHandle_16_10_hNull;
-        }
-        self->unk10 = handle;
-        return self;  // src: GUESS (low)
-    } catch (...) {
-        throw;
+extern "C" Struct_140295fb0* sub_140296060(Struct_140295fb0* self /* src: GUESS (medium) */, Struct_140296060_form* form /* src: GUESS (medium) */, TESObjectREFR* ref /* src: GUESS (medium) */) throw(...) {
+    s64 zero = 0;  // src: GUESS (high)
+    self->unk00 = form->formType;
+    *(char**)&self->unk08 = (char*)form;
+    self->unk10 = (int)zero;
+    self->unk20 = (int)zero;
+    *(long long*)&self->unk30 = zero;
+    self->unk38 = zero;
+    self->unk40 = zero;
+    self->unk48 = zero;
+    Struct_140296060_subRecord* subRecord = (Struct_140296060_subRecord*)&self->unk50[0];  // src: GUESS (medium)
+    Struct_140296060_subRecord* handleSlot = subRecord;  // src: GUESS (low) (CreateRefHandle writes the handle through this slot)
+    sub_140227ed0(subRecord);
+    subRecord->unk18 = zero;
+    subRecord->unk20 = zero;
+    subRecord->unk28 = zero;
+    subRecord->unk30 = zero;
+    sub_140296110(self);  // src: GUESS (low)
+    int handle;  // src: GUESS (medium)
+    // no ref, or ref busy (refcount low bits set): fall back to the cached global handle
+    if (!ref || (ref->_refCount & 0x3FF) != 0) {
+        CreateRefHandle(&handleSlot, ref);
+        handle = *(int*)&handleSlot;
+    } else {
+        handle = BSUntypedPointerHandle_16_10_hNull;
     }
+    self->unk10 = handle;
+    return self;  // src: GUESS (low)
 }

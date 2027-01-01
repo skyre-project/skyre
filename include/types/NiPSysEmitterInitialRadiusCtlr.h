@@ -126,7 +126,7 @@ struct NiPSysEmitterInitialRadiusCtlr : public NiPSysModifierFloatCtlr {
     // flat union member was: const NiPSysEmitterInitialRadiusCtlr_vtbl* vtbl; // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void** CreateClone(NiCloningProcess* cloning /* src: FO4_PDB */ /* src: GUESS (low) */); // sub_140fae3e0
+    __declspec(noinline) void** CreateClone(NiCloningProcess* cloning /* src: FO4_PDB */ /* src: GUESS (low) */); // sub_140fae3e0
     SKD_METHOD NiPSysEmitterInitialRadiusCtlr* Construct_140fae5c0(const char* name /* src: GUESS (medium) */); // sub_140fae5c0
     SKD_METHOD NiPSysEmitterInitialRadiusCtlr* Construct_140fae5f0(); // sub_140fae5f0
     SKD_METHOD bool InterpTargetIsCorrectType(NiObjectNET* ctx /* src: FO4_PDB */ /* src: GUESS (low) */);           // sub_140fae620

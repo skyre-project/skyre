@@ -16,7 +16,7 @@ struct Elem5A8 {
 };
 }
 
-extern "C" Elem5A8* sub_1413f7be0(Elem5A8** items /* src: GUESS (medium) */, Elem5A8* place /* src: GUESS (medium) */, long long item /* src: GUESS (medium) */) {
+extern "C" Elem5A8* sub_1413f7be0(Elem5A8** items /* src: GUESS (medium) */, Elem5A8* place /* src: GUESS (medium) */, long long item /* src: GUESS (medium) */) throw(...) {
     Elem5A8* first = items[0];
     intptr_t off = place - first;
     intptr_t old_size = items[1] - first;
@@ -36,42 +36,38 @@ extern "C" Elem5A8* sub_1413f7be0(Elem5A8** items /* src: GUESS (medium) */, Ele
     }
 
     Elem5A8* new_vec = nullptr;
-    try {
-        new_vec = (Elem5A8*)g_bnet_ModDetails_dtor_pItem(new_cap * sizeof(Elem5A8));
-        Elem5A8* ins = new_vec + off;
-        bnet_Mods_MediaInfo_MediaInfo_Move((long long)ins, item);
+    new_vec = (Elem5A8*)g_bnet_ModDetails_dtor_pItem(new_cap * sizeof(Elem5A8));
+    Elem5A8* ins = new_vec + off;
+    bnet_Mods_MediaInfo_MediaInfo_Move((long long)ins, item);
 
-        Elem5A8* last = items[1];
-        if (place == last) {
-            Elem5A8* src = items[0];
-            if (src != last) {
-                intptr_t delta = (char*)new_vec - (char*)src;
-                do {
-                    bnet_Mods_MediaInfo_MediaInfo_Move((long long)((char*)src + delta), (long long)src);
-                    ++src;
-                } while (src != last);
-            }
-        } else {
-            Elem5A8* src = items[0];
-            if (src != place) {
-                intptr_t delta = (char*)new_vec - (char*)src;
-                do {
-                    bnet_Mods_MediaInfo_MediaInfo_Move((long long)((char*)src + delta), (long long)src);
-                    ++src;
-                } while (src != place);
-                last = items[1];
-            }
-            if (place != last) {
-                intptr_t delta = (char*)(ins + 1) - (char*)place;
-                Elem5A8* cur = place;
-                do {
-                    bnet_Mods_MediaInfo_MediaInfo_Move((long long)((char*)cur + delta), (long long)cur);
-                    ++cur;
-                } while (cur != last);
-            }
+    Elem5A8* last = items[1];
+    if (place == last) {
+        Elem5A8* src = items[0];
+        if (src != last) {
+            intptr_t delta = (char*)new_vec - (char*)src;
+            do {
+                bnet_Mods_MediaInfo_MediaInfo_Move((long long)((char*)src + delta), (long long)src);
+                ++src;
+            } while (src != last);
         }
-    } catch (...) {
-        throw;
+    } else {
+        Elem5A8* src = items[0];
+        if (src != place) {
+            intptr_t delta = (char*)new_vec - (char*)src;
+            do {
+                bnet_Mods_MediaInfo_MediaInfo_Move((long long)((char*)src + delta), (long long)src);
+                ++src;
+            } while (src != place);
+            last = items[1];
+        }
+        if (place != last) {
+            intptr_t delta = (char*)(ins + 1) - (char*)place;
+            Elem5A8* cur = place;
+            do {
+                bnet_Mods_MediaInfo_MediaInfo_Move((long long)((char*)cur + delta), (long long)cur);
+                ++cur;
+            } while (cur != last);
+        }
     }
 
     std_vector_Change_array_02670((char*)items, (char*)new_vec, new_size, new_cap);

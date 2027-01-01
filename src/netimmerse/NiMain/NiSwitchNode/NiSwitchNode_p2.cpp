@@ -50,24 +50,20 @@ long long NiSwitchNode::CopyMembers(char* pkDest /* name src: FO4_PDB */, NiClon
 // NiSwitchNode ctor: init base, vtables, flags, NiTArray child at +0x138.
 NiSwitchNode* NiSwitchNode::Construct() {
     SKD_FN(140eed630);
-    try {
-        this->Ctor(0);
-        (*(void**)this) = NiSwitchNode_vftable;
-        this->flags_128 = 0;
-        this->index = -1;
-        // savedTime is a float; it is zeroed as raw int bits
-        *(int*)&this->savedTime = 0;
-        this->revID = 1;
-        // childRevID is a NiTArray<uint32_t>; initialised through raw offsets
-        Struct_140eed630_arr* arr = (Struct_140eed630_arr*)&this->childRevID;  // src: GUESS (medium)
-        arr->vtbl = NiTArray_int_NiTMallocInterface_int_vftable;
-        arr->capacity = 1;
-        arr->unk14 = 0x10000;
-        arr->items = (void*)crt_NiMalloc(4);
-        arr->vtbl = NiTPrimitiveArray_int_vftable;
-        this->flags_128 |= 3;
-    } catch (...) {
-        throw;
-    }
+    this->Ctor(0);
+    (*(void**)this) = NiSwitchNode_vftable;
+    this->flags_128 = 0;
+    this->index = -1;
+    // savedTime is a float; it is zeroed as raw int bits
+    *(int*)&this->savedTime = 0;
+    this->revID = 1;
+    // childRevID is a NiTArray<uint32_t>; initialised through raw offsets
+    Struct_140eed630_arr* arr = (Struct_140eed630_arr*)&this->childRevID;  // src: GUESS (medium)
+    arr->vtbl = NiTArray_int_NiTMallocInterface_int_vftable;
+    arr->capacity = 1;
+    arr->unk14 = 0x10000;
+    arr->items = (void*)crt_NiMalloc(4);
+    arr->vtbl = NiTPrimitiveArray_int_vftable;
+    this->flags_128 |= 3;
     return this;
 }

@@ -4,7 +4,7 @@
 #include "types/GASFnCall.h"
 #include "types/GASObject.h"
 #include "types/GASEnvironment.h"
-#include "types/Struct_140cf42d0.h"
+#include "types/GASArrayObject.h"
 #include <string.h>
 #include "global_names.h"  // global names
 

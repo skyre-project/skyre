@@ -17,7 +17,6 @@ struct TESQuest;
 struct TESTopic;
 struct TESTopicInfo;
 
-struct Struct_14068ddc0;  // classhdr: method type
 struct BGSSaveGameBuffer;  // classhdr: method type
 struct BGSLoadGameBuffer;  // classhdr: method type
 struct DialogueItem {
@@ -38,7 +37,7 @@ struct DialogueItem {
     SKD_METHOD void Destruct();                         // sub_1405ec640
     SKD_METHOD bool FirstResponse();                    // sub_1405ec750
     SKD_METHOD bool NextResponse();                     // sub_1405ec770
-    SKD_METHOD Struct_14068ddc0* GetCurrentResponse();  // sub_1405ec790
+    SKD_METHOD DialogueResponse* GetCurrentResponse();  // sub_1405ec790
     SKD_METHOD void SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */); // sub_1405eca60
     SKD_METHOD TESObjectREFR* LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */); // sub_1405ecb90
     SKD_METHOD void RunResult(unsigned tag /* src: GUESS (low) */, bool notify /* src: GUESS (low) */); // sub_1405ec7b0

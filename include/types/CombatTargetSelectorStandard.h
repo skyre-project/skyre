@@ -48,7 +48,7 @@ struct CombatTargetSelectorStandard : public CombatTargetSelector {
     SKD_METHOD unsigned* GetTarget(uint32_t* out /* src: GUESS (medium) */); // sub_140862040
     __declspec(noinline) CombatTargetSelectorStandard* DeletingDtor(unsigned int flags /* src: GUESS (medium) */) throw(...);       // sub_140862bd0
     SKD_METHOD bool IsValidTarget(Actor* actor /* src: GUESS (medium) */, Character* obj /* src: GUESS (medium) */, BGSEncounterZone* ctx /* src: GUESS (low) */); // sub_1408629a0
-    SKD_METHOD unsigned GetObjectType_140863330();      // sub_140863330
+    __declspec(noinline) unsigned GetObjectType_140863330();      // sub_140863330
 };
 
 static_assert(sizeof(CombatTargetSelectorStandard) == 0x30, "CombatTargetSelectorStandard layout");

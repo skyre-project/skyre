@@ -22,7 +22,7 @@
 #include "types/BSPortalGraph.h"
 #include "types/MemoryManager.h"
 #include "types/NiRefObject.h"
-#include "types/Struct_1401d3420.h"
+#include "types/TESFileArray.h"
 #include "global_names.h"  // global names
 #include "skd_ints.h"
 #include "polymorphic_object.h"
@@ -816,7 +816,7 @@ bool TESWorldSpace::GetExtCellDataFromFileByEditorID(const char* edid /* src: GU
     TESForm* const self_ = this;
     AutoMemContext tagScope(MC_GAME_WORLD);  // tag scope restored on every return path
 
-    Struct_1401d3420* arr = (Struct_1401d3420*)self_->sourceFiles.array;  // src: GUESS (medium)
+    TESFileArray* arr = (TESFileArray*)self_->sourceFiles.array;  // src: GUESS (medium)
     unsigned int idx = 0;  // src: GUESS (high)
     unsigned int count = arr ? (unsigned int)arr->numElements : 0;  // src: GUESS (medium)
     if (!count)

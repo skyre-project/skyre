@@ -150,28 +150,24 @@ void BSTSmartPointerArray::Destruct_140557160() noexcept {
 void BSTSmartPointerArray::Destruct_140650300() {
     SKD_FN(140650300);
     BSTSmartPointerArray* self /* src: GUESS (high) */ = this;
-    try {
-        clib::BSTArray<void>* base = (clib::BSTArray<void>*)self;  // byte view of self, used for the 0x10 count offset (src: GUESS (low))
-        void** elements = (void**)base->data;  // src: GUESS (medium)
-        volatile long* count = (volatile long*)&base->size;  // src: GUESS (medium)
-        if (elements) {
-            if (*count) {
-                unsigned int remaining = *count;  // src: GUESS (medium)
-                do {
-                    Struct_140650300_element* element = (Struct_140650300_element*)*elements;  // src: GUESS (medium)
-                    // drop one reference on each non-null element; the last release destroys it
-                    if (element && _InterlockedExchangeAdd((volatile long*)&element->refCount, -1) == 1)
-                        ((PolymorphicObject*)element)->DeletingDtor(1);
-                    ++elements;
-                    --remaining;
-                } while (remaining);
-            }
-            BSTArrayHeapAllocator_Deallocate(self);
-            *count = 0;
+    clib::BSTArray<void>* base = (clib::BSTArray<void>*)self;  // byte view of self, used for the 0x10 count offset (src: GUESS (low))
+    void** elements = (void**)base->data;  // src: GUESS (medium)
+    volatile long* count = (volatile long*)&base->size;  // src: GUESS (medium)
+    if (elements) {
+        if (*count) {
+            unsigned int remaining = *count;  // src: GUESS (medium)
+            do {
+                Struct_140650300_element* element = (Struct_140650300_element*)*elements;  // src: GUESS (medium)
+                // drop one reference on each non-null element; the last release destroys it
+                if (element && _InterlockedExchangeAdd((volatile long*)&element->refCount, -1) == 1)
+                    ((PolymorphicObject*)element)->DeletingDtor(1);
+                ++elements;
+                --remaining;
+            } while (remaining);
         }
-        BSTArrayBase_dtor_e0ca0(&base->size);
-        BSTArrayHeapAllocator_dtor(self);
-    } catch (...) {
-        throw;
+        BSTArrayHeapAllocator_Deallocate(self);
+        *count = 0;
     }
+    BSTArrayBase_dtor_e0ca0(&base->size);
+    BSTArrayHeapAllocator_dtor(self);
 }

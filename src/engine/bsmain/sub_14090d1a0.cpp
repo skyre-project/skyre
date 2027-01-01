@@ -20,25 +20,21 @@ struct IAllocatorFunctor;
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
 extern "C" char DAT_1417e16e8[];
 
-extern "C" unsigned sub_14090d1a0(clib::BSTArray<void>* self /* src: GUESS (medium) */) {
-    try {
-        void* allocator[4];  // src: GUESS (low) allocator functor on stack
-        allocator[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        allocator[1] = self;
-        // reserve one slot; 0xFFFFFFFF means allocation failed
-        unsigned index = BSTArrayBase_AddUninitialized(&self->size,
-                                                       allocator,
-                                                       self->capacity, 0x30);  // src: GUESS (low) new element index
-        if (index != 0xFFFFFFFFu) {
-            Struct_14090d1a0_elem* elem = (Struct_14090d1a0_elem*)(*(char**)self + 0x30LL * (unsigned)index);  // src: GUESS (medium) new 0x30-byte element
-            elem->nameChars = 0;
-            elem->nameLength = 0;
-            elem->commandChars = 0;
-            elem->commandLength = 0;
-            elem->unk20 = 0;
-        }
-        return index;
-    } catch (...) {
-        throw;
+extern "C" unsigned sub_14090d1a0(clib::BSTArray<void>* self /* src: GUESS (medium) */) throw(...) {
+    void* allocator[4];  // src: GUESS (low) allocator functor on stack
+    allocator[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+    allocator[1] = self;
+    // reserve one slot; 0xFFFFFFFF means allocation failed
+    unsigned index = BSTArrayBase_AddUninitialized(&self->size,
+                                                   allocator,
+                                                   self->capacity, 0x30);  // src: GUESS (low) new element index
+    if (index != 0xFFFFFFFFu) {
+        Struct_14090d1a0_elem* elem = (Struct_14090d1a0_elem*)(*(char**)self + 0x30LL * (unsigned)index);  // src: GUESS (medium) new 0x30-byte element
+        elem->nameChars = 0;
+        elem->nameLength = 0;
+        elem->commandChars = 0;
+        elem->commandLength = 0;
+        elem->unk20 = 0;
     }
+    return index;
 }

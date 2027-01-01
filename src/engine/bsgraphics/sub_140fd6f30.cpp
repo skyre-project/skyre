@@ -19,30 +19,26 @@ extern "C" void ReleasePooledNodeRef(NiRefObject* node);  // 14024dc20: ReleaseP
 extern "C" void BSTArrayBase_dtor_e0ca0(void*);  // 140ce0ca0
 extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(void* rec);  // 140ce2900: ReleaseOwnedBuffer
 
-extern "C" void sub_140fd6f30(Struct_140fd6f30_self* self /* src: GUESS (low) */) {
+extern "C" void sub_140fd6f30(Struct_140fd6f30_self* self /* src: GUESS (low) */) throw(...) {
     unsigned* entryCount = &self->count;  // src: GUESS (medium) count at +0x28
-    try {
-        int flags = ((int*)self)[0];  // src: GUESS (low) sign bit gates the storage path
-        void** entries = &self->entries;  // src: GUESS (medium) base of entry pointer array
-        void** checkPtr = entries;  // src: GUESS (low) non-null check target
-        if (flags >= 0) checkPtr = (void**)*entries;
-        if (checkPtr) {
-            if (flags >= 0) entries = (void**)*entries;
-            if (*entryCount) {
-                // each entry is a (sub-object, node) pair; clean both per entry
-                unsigned long long remaining = *entryCount;  // src: GUESS (medium) loop counter
-                do {
-                    BSFixedString_Release(entries + 1);
-                    ReleasePooledNodeRef((NiRefObject*)*entries);
-                    entries += 2;
-                    --remaining;
-                } while (remaining);
-            }
-            BSTSmallArrayHeapAllocatorCore_Deallocate(self);
-            *entryCount = 0;
+    int flags = ((int*)self)[0];  // src: GUESS (low) sign bit gates the storage path
+    void** entries = &self->entries;  // src: GUESS (medium) base of entry pointer array
+    void** checkPtr = entries;  // src: GUESS (low) non-null check target
+    if (flags >= 0) checkPtr = (void**)*entries;
+    if (checkPtr) {
+        if (flags >= 0) entries = (void**)*entries;
+        if (*entryCount) {
+            // each entry is a (sub-object, node) pair; clean both per entry
+            unsigned long long remaining = *entryCount;  // src: GUESS (medium) loop counter
+            do {
+                BSFixedString_Release(entries + 1);
+                ReleasePooledNodeRef((NiRefObject*)*entries);
+                entries += 2;
+                --remaining;
+            } while (remaining);
         }
-    } catch (...) {
-        throw;
+        BSTSmallArrayHeapAllocatorCore_Deallocate(self);
+        *entryCount = 0;
     }
     BSTArrayBase_dtor_e0ca0(entryCount);
 }

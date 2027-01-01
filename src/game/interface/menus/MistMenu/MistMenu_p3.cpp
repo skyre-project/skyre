@@ -70,15 +70,6 @@ struct Struct_1409669d0_node {
 };
 static_assert(sizeof(Struct_1409669d0_node) == 0xE8, "Struct_1409669d0_node layout");
 }
-namespace {
-// Struct_1409669d0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409669d0_a1 {
-    unsigned char _pad_0[0xC0];
-    long long handleData;  // C0  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1409669d0_a1) == 0xC8, "Struct_1409669d0_a1 layout");
-}
-
 // sub_1409668f0  name: MistMenu::GetProbeDelta  // src: GUESS (confidence: low) (writes constant to out, then stores to-from x/y after a probe call with a delegate at +0x28)
 // sub_1409668f0: out = constant; if flag ok, call sub_140ef0970 and store (v6 - v8) x/y to out.
 long long MistMenu::GetProbeDelta(void* out__p) {
@@ -113,8 +104,8 @@ long long MistMenu::GetProbeDelta(void* out__p) {
 // locals: src: GUESS (confidence: medium) (named from their use)
 long long MistMenu::ComputeClampedBoundsRatio(u64* outRatio /* src: GUESS (high) */) {
     SKD_FN(1409669d0);
-    Struct_1409669d0_a1* mistSelf /* src: GUESS (high) */ = (Struct_1409669d0_a1*)this;
-    Struct_1409669d0_a1* self = mistSelf;
+    MistMenu* mistSelf /* src: GUESS (high) */ = (MistMenu*)this;
+    MistMenu* self = mistSelf;
     float* out = (float*)outRatio;  // src: GUESS (medium) (output pair written at the end)
     Struct_1409669d0_handleData* handleData;  // src: GUESS (low) (object at self+0xC0, fields 0x28/0xC read below)
     float lo[3], hi[3];  // src: GUESS (medium) (lo/hi are the two bounds passed to sub_140ef0970)
@@ -125,12 +116,12 @@ long long MistMenu::ComputeClampedBoundsRatio(u64* outRatio /* src: GUESS (high)
     hi[0] = NiPoint3_ZERO;
     hi[1] = g_HighProcessData_ctor_float;
     hi[2] = g_HighProcessData_ctor_float_2;
-    handleData = (Struct_1409669d0_handleData*)self->handleData;
+    handleData = (Struct_1409669d0_handleData*)(*(long long*)&self->loadScreenModelHandle);
     if (handleData) {
         unsigned int flags = handleData->flags & 0x70000000u;  // src: GUESS (low) (type bits of field 0xC)
         flags += 0xd0000000u;
         if (!(flags & 0xefffffffu)) {
-            handleData = (Struct_1409669d0_handleData*)self->handleData;
+            handleData = (Struct_1409669d0_handleData*)(*(long long*)&self->loadScreenModelHandle);
             Struct_1409669d0_node* node = (Struct_1409669d0_node*)handleData->model;  // src: GUESS (low) (pointer at handleData+0x28)
             if (node) {
                 float clampRange = kFloat_1em5;  // src: GUESS (low) (float constant passed through)

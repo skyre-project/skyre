@@ -21,11 +21,7 @@ static_assert(sizeof(Struct_140ec0e20_self) == 0x250, "Struct_140ec0e20_self lay
 void BSFindFile::Destruct_140ec0b30() {
     SKD_FN(140ec0b30);
     BSFindFile* self = this;
-    try {
-        BSFindFile_Close(self);
-    } catch (...) {
-        throw;
-    }
+    BSFindFile_Close(self);
 }
 
 // sub_140ec0e20  name: BSFindFile::Close  // src: GUESS (confidence: medium) (calls FindClose on the handle unless INVALID_HANDLE_VALUE, then returns the status stored at +0x24c)

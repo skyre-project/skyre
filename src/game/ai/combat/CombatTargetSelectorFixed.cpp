@@ -1,5 +1,6 @@
 // CombatTargetSelectorFixed: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatTargetSelectorFixed.h
+#include "static_name_hash.h"
 #include "types/TESObjectREFR.h"
 #include "types/CombatTargetSelectorFixed.h"
 #include <intrin.h>
@@ -82,9 +83,6 @@ struct CombatTargetSelectorFixed_140862a40 : CombatTargetSelectorBase {
 extern "C" int DAT_14369a278;
 extern "C" int DAT_143254b94;
 extern "C" unsigned DAT_143254b90;
-extern "C" unsigned int BSCRC32_Hash(const char* s);  // 140854f50
-extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 
 // sub_140862ad0  name: CombatTargetSelectorFixed::Update  // src: LE_MAP (?Update@CombatTargetSelectorFixed@@UAEXXZ, matched by vtable slot 0x5 of CombatTargetSelectorFixed)
 int CombatTargetSelectorFixed::ResolveAndValidateTarget() {
@@ -145,21 +143,8 @@ void* CombatTargetSelectorFixed::Construct_140862a40(char* selectorBuf /* src: G
 }
 
 // sub_1408632b0  name: CombatTargetSelectorFixed::GetObjectType  // src: LE_MAP (?GetObjectType@CombatTargetSelectorFixed@@UBEIXZ, LE matcher vtable pair, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 2)
-// sub_1408632b0: TLS-slot-checked lazy init of CombatTargetSelectorFixed id; caches result in DAT_143254b90.
 unsigned CombatTargetSelectorFixed::GetObjectType_1408632b0() {
     SKD_FN(1408632b0);
-    try {
-        // Fast path: the per-thread slot already covers this guard, so the cached id is valid.
-        if (CombatTargetSelectorFixed_GetObjectType_632b0_guard <= *(int*)(*(char**)((char*)__readgsqword(0x58) + (unsigned)g_tls_index * 8) + 0x2a08))
-            return CombatTargetSelectorFixed_GetObjectType_632b0_static_int;
-        crt_Init_thread_header(&CombatTargetSelectorFixed_GetObjectType_632b0_guard);
-        // Another thread finished the lookup while we waited on the guard.
-        if (CombatTargetSelectorFixed_GetObjectType_632b0_guard != -1)
-            return CombatTargetSelectorFixed_GetObjectType_632b0_static_int;
-        CombatTargetSelectorFixed_GetObjectType_632b0_static_int = BSCRC32_Hash("CombatTargetSelectorFixed");
-        crt_Init_thread_footer(&CombatTargetSelectorFixed_GetObjectType_632b0_guard);
-        return CombatTargetSelectorFixed_GetObjectType_632b0_static_int;
-    } catch (...) {
-        throw;
-    }
+    static const unsigned type = BSCRC32_Hash("CombatTargetSelectorFixed");
+    return type;
 }

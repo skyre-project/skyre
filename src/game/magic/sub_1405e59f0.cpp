@@ -13,9 +13,9 @@ struct Struct_1405e59f0_owner {
 static_assert(sizeof(Struct_1405e59f0_owner) == 0x30, "Struct_1405e59f0_owner layout");
 }
 // sub_1405e59f0: if *a1 is non-null, release the refcounted subobject at +0x20 (XADD -1 on +0x28); when (new count & 0x3FF)==0, call its vtable slot 1.
-extern "C" __int64 sub_1405e59f0(s64* objectSlot /* src: GUESS (medium) */) {
+extern "C" __int64 sub_1405e59f0(s64* objectSlot /* src: GUESS (medium) */) throw(...) {
     s64 result;  // src: GUESS (high)
-    try {
+    {
         Struct_1405e59f0_owner* owner = (Struct_1405e59f0_owner*)(*objectSlot);  // src: GUESS (medium)
         if (owner) {
             volatile long* refCount = (volatile long*)&owner->refCount;  // src: GUESS (high)
@@ -28,7 +28,5 @@ extern "C" __int64 sub_1405e59f0(s64* objectSlot /* src: GUESS (medium) */) {
             }
         }
         return result;
-    } catch (...) {
-        throw;
     }
 }

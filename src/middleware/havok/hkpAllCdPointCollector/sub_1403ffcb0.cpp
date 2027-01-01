@@ -5,9 +5,5 @@
 
 
 extern "C" void sub_1403ffcb0(void* p) noexcept {
-    try {
-        MemoryManager::Instance().Deallocate(p, true);
-    } catch (...) {
-        throw;
-    }
+    MemoryManager::Instance().Deallocate(p, true);
 }

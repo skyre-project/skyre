@@ -1,7 +1,7 @@
 // name: BSPlatform::RegisterBNetCallbacks  // src: GUESS (confidence: medium) (registers a fn via sub_1412576f0 on a global ctx, then runs cleanup and returns registration success)
 // Registers a BNet result callback, runs cleanup over a 0x28-stride record array, returns registration success.
 #include "types/MessageBoxData.h"
-#include "types/Struct_140352f10.h"
+#include "types/UI.h"
 #include <windows.h>
 #include <intrin.h>
 #include <string.h>
@@ -26,7 +26,7 @@ extern "C" unsigned int StartContentDownload(void* ctx, void* a, void* b);  // 1
 extern "C" void GetCreationClubContentIds(void* p);  // 1406043d0
 extern "C" void MessageBoxMenu_CloseMessage(MessageBoxData* p);  // 140963370
 extern "C" void* CreationsMenu_OnDownloadsFinished(bool a, bool b);  // 140607700
-extern "C" Struct_140352f10* DownloadAll_OnDownloadListReady(int forceFlag, long long a2);  // 140606890
+extern "C" void* DownloadAll_OnDownloadListReady(int forceFlag, long long a2);  // 140606890
 
 extern "C" char DAT_1419051f0[];
 extern "C" char DAT_1419051b8[];

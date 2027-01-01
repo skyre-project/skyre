@@ -7,15 +7,6 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_140c64120_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140c64120_a1 {
-    unsigned char _pad_0[0x38];
-    unsigned char contents[0x8];  // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c64120_a1) == 0x40, "Struct_140c64120_a1 layout");
-}
-
-namespace {
 // Struct_140c64120_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c64120_v5 {
     void* vtbl;                        // 00  src: GUESS (medium)
@@ -27,42 +18,12 @@ static_assert(sizeof(Struct_140c64120_v5) == 0x28, "Struct_140c64120_v5 layout")
 }
 
 namespace {
-// Struct_140c641a0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140c641a0_a1 {
-    unsigned char _pad_0[0x10];
-    char* registry;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c641a0_a1) == 0x18, "Struct_140c641a0_a1 layout");
-}
-
-namespace {
-// Struct_140c643e0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140c643e0_a1 {
-    unsigned char _pad_0[0x10];
-    void* classRegistry;  // 10  src: GUESS (medium)
-    unsigned char _pad_18[0x8];
-    unsigned char loadedClasses[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c643e0_a1) == 0x28, "Struct_140c643e0_a1 layout");
-}
-
-namespace {
 // Struct_140c644a0_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c644a0_v7 {
     unsigned char _pad_0[0x8];
     unsigned short memSize;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c644a0_v7) == 0xA, "Struct_140c644a0_v7 layout");
-}
-
-namespace {
-// Struct_140c642b0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140c642b0_self {
-    void* unk00;  // 00
-    unsigned char _pad_8[0x8];
-    void* lister;  // 10  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140c642b0_self) == 0x18, "Struct_140c642b0_self layout");
 }
 
 namespace {
@@ -108,13 +69,13 @@ extern "C" void* hkDataObjectNative_ctor(void** self, void** a2, char* world);  
 // sub_140c64120: TLS-allocate 0x28-byte hkDataObjectNative, init from self, pass to sub_140c5a8f0; returns buf.
 char* hkDataWorldNative::getContents(char* buf /* src: GUESS (low) */) {
     SKD_FN(140c64120);
-    Struct_140c64120_a1* self = (Struct_140c64120_a1*)this;
+    hkDataWorldNative* self = (hkDataWorldNative*)this;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* f = (hkMemoryAllocator*)(char*)tls->heap;
     Struct_140c64120_v5* dataObj = (Struct_140c64120_v5*)(char*)f->blockAlloc(0x28);
     dataObj->memSizeAndFlags = 0xFFFF;
     dataObj->vtbl = hkDataObjectNative_vftable;
-    sub_140ab05b0((char*)&dataObj->contents, (char*)&self->contents);
+    sub_140ab05b0((char*)&dataObj->contents, (char*)&self->rootObject);
     dataObj->world = (char*)self;
     hkRefPtr_ctor(buf, (char*)dataObj);
     return buf;
@@ -125,8 +86,8 @@ char* hkDataWorldNative::getContents(char* buf /* src: GUESS (low) */) {
 // locals: src: GUESS (confidence: medium) (named from their use)
 long long hkDataWorldNative::newObject(char* dataClass /* src: GUESS (medium) */) {
     SKD_FN(140c641a0);
-    Struct_140c641a0_a1* self = (Struct_140c641a0_a1*)this;
-    char* unk10 = self->registry;
+    hkDataWorldNative* self = (hkDataWorldNative*)this;
+    char* unk10 = (char*)self->classNameRegistry;
     char* vtableRegistry = *(char**)unk10;
     char* className = reinterpret_cast<char* (*)(char*)>(hkDataClass_getName)(dataClass);
     char* nativeClass = (*(char* (**)(char*, char*))(vtableRegistry + 0x20))(unk10, className);
@@ -154,9 +115,9 @@ long long hkDataWorldNative::newObject(char* dataClass /* src: GUESS (medium) */
 // Reconstructed sub_140c642b0: visits objects from a1[2] via vfunc, transforms each non-flagged entry through a1's vfunc +0x48 and appends results to classesOut (growing via sub_140aa3780), then frees the temp buffer through a global's vfunc +0x20.
 void hkDataWorldNative::findAllClasses(void* a2__p) {
     SKD_FN(140c642b0);
-    Struct_140c642b0_self* self = (Struct_140c642b0_self*)this;
+    hkDataWorldNative* self = (hkDataWorldNative*)this;
     ArrData* classesOut = (ArrData*)a2__p;
-    void* lister = self->lister;
+    void* lister = self->classNameRegistry;
     if (lister) {
         ArrData local;
         local.data = 0;
@@ -168,7 +129,7 @@ void hkDataWorldNative::findAllClasses(void* a2__p) {
             long long off = 0;
             do {
                 if ((*(unsigned char*)hkClass_GetFlagsAddress(*(char**)((char*)local.data + off)) & 1) == 0) {
-                    char* vt = (char*)self->unk00;
+                    char* vt = (char*)(*(void**)&self->__vftable);
                     void* className = (void*)hkClass_getName(*(char**)((char*)local.data + off));
                     void* wrappedClass = (*(void* (**)(void*, void*))(vt + 0x48))(self, className);
                     if (classesOut->size == (int)(classesOut->cap & 0x3fffffff))
@@ -191,13 +152,13 @@ void hkDataWorldNative::findAllClasses(void* a2__p) {
 // locals: src: GUESS (confidence: medium) (named from their use)
 void* hkDataWorldNative::findClass(void* name /* name src: FO4_PDB */) {
     SKD_FN(140c643e0);
-    Struct_140c643e0_a1* self = (Struct_140c643e0_a1*)this;
+    hkDataWorldNative* self = (hkDataWorldNative*)this;
     void* loadedClass;
     if (name) {
-        void* r = hkCachedHashMap_getWithDefault(&self->loadedClasses, name, 0);
+        void* r = hkCachedHashMap_getWithDefault(&self->classMap, name, 0);
         if (r)
             return r;
-        void* obj = self->classRegistry;
+        void* obj = self->classNameRegistry;
         loadedClass = (*(void* (**)(void*, void*))(*(char**)obj + 0x20))(obj, name);
     } else {
         loadedClass = 0;
@@ -209,7 +170,7 @@ void* hkDataWorldNative::findClass(void* name /* name src: FO4_PDB */) {
     val->vtbl = hkDataClassNative_vftable;
     val->nativeClass = loadedClass;
     val->world = self;
-    hkCachedHashMap_insert_b5b10((Tab140ab5b10*)&self->loadedClasses, (const char*)name, val);
+    hkCachedHashMap_insert_b5b10((Tab140ab5b10*)&self->classMap, (const char*)name, val);
     return val;
 }
 

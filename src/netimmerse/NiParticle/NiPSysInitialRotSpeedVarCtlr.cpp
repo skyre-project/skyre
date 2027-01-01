@@ -1,5 +1,6 @@
 // NiPSysInitialRotSpeedVarCtlr: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiPSysInitialRotSpeedVarCtlr.h
+#include "ni_target_modifier.h"
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/NiObjectNET.h"
@@ -14,14 +15,6 @@
 namespace {
 struct Struct_140fb2a20_entry;
 }
-namespace {
-// Struct_140fb2a20_ctx: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140fb2a20_ctx {
-    unsigned char _pad_0[0x168];
-    Struct_140fb2a20_entry* modifierList;  // 168  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140fb2a20_ctx) == 0x170, "Struct_140fb2a20_ctx layout");
-}
 
 namespace {
 // Struct_140fb2a20_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -30,15 +23,6 @@ struct Struct_140fb2a20_unk00 {
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140fb2a20_unk00) == 0x18, "Struct_140fb2a20_unk00 layout");
-}
-
-namespace {
-// Struct_140fb2a20_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140fb2a20_result {
-    unsigned char _pad_0[0x8];
-    Struct_140fb2a20_result* next;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140fb2a20_result) == 0x10, "Struct_140fb2a20_result layout");
 }
 
 namespace {
@@ -81,17 +65,8 @@ struct Struct_140fb2a20_item {
 static_assert(sizeof(Struct_140fb2a20_item) == 0x18, "Struct_140fb2a20_item layout");
 }
 extern "C" void NiPSysModifierFloatCtlr_CopyMembers();  // 140fc0920
-extern "C" void** NiPSysModifierFloatCtlr_ctor(void** self);  // 140fc0d30
 extern "C" unsigned int DAT_14369a278;
 extern "C" char DAT_141a65718[];
-namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    TagScope(unsigned* s) : slot(s), old(*s) { *s = 0x42; }
-    ~TagScope() { *slot = old; }  // restores the previous TLS tag on every return path
-};
-}
 extern "C" char DAT_14331f478[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct MemoryManager;
@@ -100,17 +75,10 @@ struct NiPSysModifierFloatCtlr;
 // Allocates a 0x60 NiPSysInitialRotSpeedVarCtlr via MM, constructs it, forwards to sub_140fc0920 under a TLS tag scope.
 void** NiPSysInitialRotSpeedVarCtlr::CreateClone(long long ctx /* src: GUESS (low) */) {
     SKD_FN(140fb27e0);
-    unsigned int* tagSlot = &tls_memContext;  // src: GUESS (medium)
-    TagScope tag(tagSlot);
-    void** obj = (void**)MemoryManager::Instance().Allocate(0x60, 0, 0);  // src: GUESS (medium)
-    if (obj) {
-        ::NiPSysModifierFloatCtlr_ctor(obj);  // src: GUESS (low)
-        *obj = NiPSysInitialRotSpeedVarCtlr_vftable;
-    } else {
-        obj = nullptr;
-    }
-    ((void (*)(long long, void**, long long))NiPSysModifierFloatCtlr_CopyMembers)((long long)this, obj, ctx);
-    return obj;  // src: GUESS (low)
+    AutoMemContext context(MC_GB_PARTICLES);
+    void** clone = (void**)new made::NiPSysInitialRotSpeedVarCtlr;
+    ((void (*)(long long, void**, long long))NiPSysModifierFloatCtlr_CopyMembers)((long long)this, clone, ctx);
+    return clone;
 }
 
 // sub_140fb29c0  name: NiPSysInitialRotSpeedVarCtlr::NiPSysInitialRotSpeedVarCtlr  // src: FO4_PDB (order: between 140fb27e0 and 140fb2a20; same size, bytes alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 33, here 33)
@@ -134,38 +102,9 @@ NiPSysInitialRotSpeedVarCtlr* NiPSysInitialRotSpeedVarCtlr::Construct_140fb29f0(
 }
 
 // sub_140fb2a20  name: NiPSysInitialRotSpeedVarCtlr::InterpTargetIsCorrectType  // src: FNV_XBOX_PDB (vtable slot 0x3c of NiPSysInitialRotSpeedVarCtlr, by order between named slots)
-// Walks a2->list (+0x168) for an entry whose ->+0x10 matches a1+0x50, calls its vfunc+0x10, then scans result chain for DAT_14331f478.
 bool NiPSysInitialRotSpeedVarCtlr::InterpTargetIsCorrectType(NiObjectNET* ctx /* src: FO4_PDB */ /* src: GUESS (low) */) {
     SKD_FN(140fb2a20);
-    Struct_140fb2a20_entry* entry;  // src: GUESS (medium) list node walked from ctx+0x168
-    Struct_140fb2a20_item* item;  // src: GUESS (medium) payload of the current list node
-    Struct_140fb2a20_result* result;  // src: GUESS (medium) return value of the matched item's vfunc
-    if (!((NiPSysModifierCtlr*)this)->InterpTargetIsCorrectType((char*)ctx))
-        goto L6;
-    entry = ((Struct_140fb2a20_ctx*)ctx)->modifierList;
-    if (!entry)
-        goto L6;
-    for (;;) {
-        item = entry->modifier;
-        entry = entry->next;
-        if (item) {
-            if ((char*)item->name == (char*)(*(void**)&this->modifierName))
-                break;
-        }
-        if (!entry)
-            goto L6;
-    }
-    result = (Struct_140fb2a20_result*)(*(char* (**)(void*))(item->vtbl)->unk10)(item);
-    if (result) {
-        while ((char*)result != NiPSysRotationModifier_ms_RTTI) {
-            result = result->next;
-            if (!result)
-                return 0;
-        }
-        return 1;
-    }
-L6:
-    return 0;
+    return modifier_ctlr::TargetHasModifier(this, ctx, NiPSysRotationModifier_ms_RTTI);
 }
 
 // sub_140fb2b90  name: NiPSysInitialRotSpeedVarCtlr::~NiPSysInitialRotSpeedVarCtlr  // src: FNV_XBOX_PDB (vtable slot 0x0 of NiPSysInitialRotSpeedVarCtlr, by order between named slots)

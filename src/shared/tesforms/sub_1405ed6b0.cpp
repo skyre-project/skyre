@@ -43,84 +43,80 @@ extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstSize, const 
 
 extern "C" char DAT_141b58020[];
 
-extern "C" void* sub_1405ed6b0(Struct_1405ed6b0_self* self /* src: GUESS (medium) string buffer object */) {
-    try {
-        unsigned len;  // src: GUESS (low) length, set to -1 on alloc failure
-        char* oldBuf;  // src: GUESS (medium) buffer before this call
-        unsigned short capacity;  // src: GUESS (medium) allocated size at +0xA
-        char* buf;  // src: GUESS (medium) current buffer
-        int ok;  // src: GUESS (medium) allocation success flag
-        char* newBuf;  // src: GUESS (medium) freshly allocated buffer
-        bool sameAddr;  // src: GUESS (low) source equals destination
-        unsigned short clampedLen;  // src: GUESS (medium) len clamped to 16 bits
-        char* p;  // src: GUESS (medium) same buffer as buf, for terminator
+extern "C" void* sub_1405ed6b0(Struct_1405ed6b0_self* self /* src: GUESS (medium) string buffer object */) throw(...) {
+    unsigned len;  // src: GUESS (low) length, set to -1 on alloc failure
+    char* oldBuf;  // src: GUESS (medium) buffer before this call
+    unsigned short capacity;  // src: GUESS (medium) allocated size at +0xA
+    char* buf;  // src: GUESS (medium) current buffer
+    int ok;  // src: GUESS (medium) allocation success flag
+    char* newBuf;  // src: GUESS (medium) freshly allocated buffer
+    bool sameAddr;  // src: GUESS (low) source equals destination
+    unsigned short clampedLen;  // src: GUESS (medium) len clamped to 16 bits
+    char* p;  // src: GUESS (medium) same buffer as buf, for terminator
 
-        // Zero the string header fields.
-        self->buffer = nullptr;
-        *(int*)&self->length = 0;
-        self->unk18 = 0;
-        self->unk20 = 0;
-        self->unk4A = 0;
-        self->unk40 = 0;
-        self->unk28 = 0;
-        self->unk50 = 0;
-        self->unk30 = 0;
-        len = 0;
-        oldBuf = *(char* volatile*)&self->buffer;
-        capacity = *(volatile unsigned short*)&self->capacity;
-        buf = oldBuf;
-        ok = 1;
+    // Zero the string header fields.
+    self->buffer = nullptr;
+    *(int*)&self->length = 0;
+    self->unk18 = 0;
+    self->unk20 = 0;
+    self->unk4A = 0;
+    self->unk40 = 0;
+    self->unk28 = 0;
+    self->unk50 = 0;
+    self->unk30 = 0;
+    len = 0;
+    oldBuf = *(char* volatile*)&self->buffer;
+    capacity = *(volatile unsigned short*)&self->capacity;
+    buf = oldBuf;
+    ok = 1;
+    if (!capacity) {
+        // No buffer yet: allocate one through the memory manager.
+        newBuf = (char*)MemoryManager::Instance().Allocate(1, 0, false);
+        self->buffer = newBuf;
+        capacity = newBuf != 0;
+        self->capacity = (unsigned char)capacity;
+        if (!newBuf)
+            ok = 0;
+        buf = newBuf;
+        if (!ok)
+            len = 0xFFFFFFFF;
+    }
+    if (buf) {
         if (!capacity) {
-            // No buffer yet: allocate one through the memory manager.
-            newBuf = (char*)MemoryManager::Instance().Allocate(1, 0, false);
-            self->buffer = newBuf;
-            capacity = newBuf != 0;
-            self->capacity = (unsigned char)capacity;
-            if (!newBuf)
-                ok = 0;
-            buf = newBuf;
-            if (!ok)
-                len = 0xFFFFFFFF;
+            self->length = 0;
+            goto LABEL20;
         }
-        if (buf) {
-            if (!capacity) {
-                self->length = 0;
-                goto LABEL20;
+        sameAddr = buf == str_Empty_19;
+        if (buf > str_Empty_19) {
+            // Source overlaps the tail of the destination: copy with move semantics.
+            if (buf <= str_Empty_19 + len) {
+                crt_memmove_s_0c1d0(buf, capacity, str_Empty_19, len);
+                goto LABEL16;
             }
             sameAddr = buf == str_Empty_19;
-            if (buf > str_Empty_19) {
-                // Source overlaps the tail of the destination: copy with move semantics.
-                if (buf <= str_Empty_19 + len) {
-                    crt_memmove_s_0c1d0(buf, capacity, str_Empty_19, len);
-                    goto LABEL16;
-                }
-                sameAddr = buf == str_Empty_19;
-            }
-            if (!sameAddr)
-                crt_memcpy_s_0c240(buf, capacity, str_Empty_19, len);
-            goto LABEL16;
         }
-        goto LABEL25;
+        if (!sameAddr)
+            crt_memcpy_s_0c240(buf, capacity, str_Empty_19, len);
+        goto LABEL16;
+    }
+    goto LABEL25;
 
     LABEL16:
-        // Terminate the copied string and store its length, clamped to 16 bits.
-        p = self->buffer;
-        p[len] = 0;
-        clampedLen = 0xFFFF;
-        if (len <= 0xFFFF)
-            clampedLen = len;
-        self->length = clampedLen;
+    // Terminate the copied string and store its length, clamped to 16 bits.
+    p = self->buffer;
+    p[len] = 0;
+    clampedLen = 0xFFFF;
+    if (len <= 0xFFFF)
+        clampedLen = len;
+    self->length = clampedLen;
 
     LABEL20:
-        // Release the previous buffer if it was replaced.
-        if (oldBuf != self->buffer && oldBuf) {
-            MemoryManager::Instance().Deallocate(oldBuf, false);
-        }
+    // Release the previous buffer if it was replaced.
+    if (oldBuf != self->buffer && oldBuf) {
+        MemoryManager::Instance().Deallocate(oldBuf, false);
+    }
 
     LABEL25:
-        *(unsigned short*)((Struct_1405ed6b0_self_2*)self)->unk11 = 0;
-    } catch (...) {
-        throw;
-    }
+    *(unsigned short*)((Struct_1405ed6b0_self_2*)self)->unk11 = 0;
     return self;  // src: GUESS (low)
 }

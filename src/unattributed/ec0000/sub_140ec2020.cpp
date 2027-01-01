@@ -7,14 +7,10 @@
 struct Opaque_140ec2020_obj;
 
 extern "C" void sub_140ec2020(Struct_140ec2020* slot /* src: GUESS (medium) */) noexcept {
-    try {
-        Opaque_140ec2020_obj* obj = (Opaque_140ec2020_obj*)slot->unk00;  // src: GUESS (medium)
-        if (obj) {
-            // Lazily initialise the manager once (state 2 means already done).
-            MemoryManager::Instance().Deallocate(obj, false);
-            slot->unk00 = nullptr;
-        }
-    } catch (...) {
-        throw;
+    Opaque_140ec2020_obj* obj = (Opaque_140ec2020_obj*)slot->unk00;  // src: GUESS (medium)
+    if (obj) {
+        // Lazily initialise the manager once (state 2 means already done).
+        MemoryManager::Instance().Deallocate(obj, false);
+        slot->unk00 = nullptr;
     }
 }

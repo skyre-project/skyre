@@ -23,7 +23,6 @@
 #include "types/BGSLocation.h"
 #include "types/PlayerCharacter.h"
 #include "types/BSTEventSource.h"
-#include "types/Struct_1401bb0c0.h"
 #include "types/MemoryManager.h"
 #include "types/BaseExtraList.h"
 #include <stddef.h>
@@ -266,7 +265,7 @@ extern "C" void* BGSStoryEventManager_func();  // 14036dc90
 extern "C" float TESForm_GetTemperedFormSkillAdvanceAmount(void* self, float a2, float a3);  // 140421960
 extern "C" void* BGSCraftItemEvent_ctor(void* self, TESObjectREFR* ref, long long a3, long long a4);  // 140530710
 extern "C" int BSTEventSource_ItemCrafted_Event_Notify(BSTEventSource* self, void* a2);  // 1409242d0
-extern "C" void UIUtils_PlayMenuSound_920a0(Struct_1401bb0c0* arg);  // 1409920a0
+extern "C" void UIUtils_PlayMenuSound_920a0(const char* arg);  // 1409920a0
 extern "C" void InventoryChanges_SetHealthOnItem(void* self, void* key, ExtraDataList* existing, float a4);  // 14023ee00
 extern "C" unsigned int sub_14025e640(void* a1, unsigned int a2);
 extern "C" unsigned int* AIProcess_GetOccupiedFurniture(void* self, unsigned int* out);  // 140725300
@@ -818,7 +817,7 @@ void CraftingSubMenus__SmithingMenu::FinishCraftItem() {
     GFxValue_ObjectInterface_Invoke((void**)self->craftingMenu.objectInterface, (char*)(*(void**)&self->craftingMenu.value), 0, str_UpdateItemDisplay, nullptr, 0, resolve);
 
     // sound depends on the menu mode value at 0x158
-    Struct_1401bb0c0* soundName = (Struct_1401bb0c0*)((self->smithingType == 0x29) ? str_UISmithingImproveWeapon : str_UISmithingImproveArmor);  // src: GUESS (medium)
+    const char* soundName = (const char*)((self->smithingType == 0x29) ? str_UISmithingImproveWeapon : str_UISmithingImproveArmor);  // src: GUESS (medium)
     UIUtils_PlayMenuSound_920a0(soundName);
 }
 

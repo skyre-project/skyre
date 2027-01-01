@@ -1,18 +1,10 @@
 // name: ReleaseStaticGlobalBuffer  // src: GUESS (confidence: medium) (frees global DAT_143204d90 via MemoryManager::Deallocate, ensures once-init first, then nulls it)
-// sub_141790f40: if DAT_143204d90 is set, ensure MM once-init, release it via sub_140cde6a0 (unaligned), then clear the global.
-#include "types/MemoryManager.h"
+// Runs when the game ends: frees the block the global holds.
+#include "free_global_block.h"
 #include "global_names.h"  // global names
-struct Opaque_141790f40_p;
+
 extern "C" void* DAT_143204d90;
 
 extern "C" void sub_141790f40() {
-  try {
-    Opaque_141790f40_p* p = (Opaque_141790f40_p*)(g_LoginMenu_ResetGlobals_data);
-    if (p) {
-      MemoryManager::Instance().Deallocate(p, false);
-      g_LoginMenu_ResetGlobals_data = 0;
-    }
-  } catch (...) {
-    throw;
-  }
+    FreeGlobalBlock(g_LoginMenu_ResetGlobals_data);
 }

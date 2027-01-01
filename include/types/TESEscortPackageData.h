@@ -36,7 +36,7 @@ struct TESEscortPackageData : public TESPackageData {
     virtual bool Compare(TESPackageData* package) override; // slot 002  retail: sub_1404a0ac0
     virtual void InitItem(TESForm* form) override;      // slot 003  retail: sub_1404a0b40
     virtual void SaveGame(void* buf) override;          // slot 004  retail: sub_1404a0b50
-    virtual SKD_METHOD void LoadGame(void* buf__p /* src: GUESS (medium) */) override; // slot 005  sub_1404a0bd0
+    virtual __declspec(noinline) void LoadGame(void* buf__p /* src: GUESS (medium) */) override; // slot 005  sub_1404a0bd0
 
     // flat union member was: const TESEscortPackageData_vtbl* vtbl;        // classhdr: vtable access
 

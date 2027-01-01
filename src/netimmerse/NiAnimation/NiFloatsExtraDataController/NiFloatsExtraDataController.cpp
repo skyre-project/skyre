@@ -128,14 +128,10 @@ bool NiFloatsExtraDataController::IsEqual(NiObject* other__p /* src: GUESS (low)
 // sub_140f7c7f0  name: NiFloatsExtraDataController::NiFloatsExtraDataController  // src: FO4_PDB (order: between 140f7c5f0 and 140f7c880; bytes partly alike, no other candidate close, 2 direct neighbours paired; FO4 size 59, here 75)
 long long NiFloatsExtraDataController::Construct_140f7c7f0(long long baseArg /* src: GUESS (low) */, int value60 /* src: GUESS (low) */) {
     SKD_FN(140f7c7f0);
-    try {
-        this->Construct_140f97200((char**)baseArg);
-        (*(const NiFloatsExtraDataController_vtbl**)this) = (const NiFloatsExtraDataController_vtbl*)NiFloatsExtraDataController_vftable;
-        this->floatsExtraDataIndex = value60;
-        BSFixedString_ctor_b0f90((char**)&this->ctlrID, nullptr);
-    } catch (...) {
-        throw;
-    }
+    this->Construct_140f97200((char**)baseArg);
+    (*(const NiFloatsExtraDataController_vtbl**)this) = (const NiFloatsExtraDataController_vtbl*)NiFloatsExtraDataController_vftable;
+    this->floatsExtraDataIndex = value60;
+    BSFixedString_ctor_b0f90((char**)&this->ctlrID, nullptr);
     return (long long)this;
 }
 
@@ -200,16 +196,12 @@ void NiFloatsExtraDataController::Update(void* pTime__p /* src: GUESS (medium) p
 // sub_140f7c960: lazy-init MM singleton, allocate 0x30 bytes, init from a1's fields (returns 0 on alloc failure)
 NiInterpolator* NiFloatsExtraDataController::CreatePoseInterpolator(uint16_t index) {
     SKD_FN(140f7c960);
-    try {
-        // 0x30-byte block is the new NiFloatInterpolator (sub_140f61650 ctor)
-        NiFloatInterpolator* block = (NiFloatInterpolator*)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (medium) (MemoryManager allocation of 0x30 bytes)
-        if (!block)
-            return 0;
-        float scale = NiFloatsExtraData_GetValue(this->extraData, this->floatsExtraDataIndex);  // src: GUESS (low) (float derived from unk58/unk60)
-        return block->Construct_140f61650(scale);
-    } catch (...) {
-        throw;
-    }
+    // 0x30-byte block is the new NiFloatInterpolator (sub_140f61650 ctor)
+    NiFloatInterpolator* block = (NiFloatInterpolator*)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (medium) (MemoryManager allocation of 0x30 bytes)
+    if (!block)
+        return 0;
+    float scale = NiFloatsExtraData_GetValue(this->extraData, this->floatsExtraDataIndex);  // src: GUESS (low) (float derived from unk58/unk60)
+    return block->Construct_140f61650(scale);
 }
 
 // sub_140f7c9f0  name: NiFloatsExtraDataController::SynchronizePoseInterpolator  // src: FNV_XBOX_PDB (vtable slot 0x38 of NiFloatsExtraDataController, by order between named slots)
@@ -247,15 +239,11 @@ void NiFloatsExtraDataController::SynchronizePoseInterpolator(NiInterpolator* li
 // sub_140f7ca70: lazily init the MM singleton, allocate 0x50 bytes, and forward to sub_140f689d0 (returns 0 on alloc failure).
 NiBlendInterpolator* NiFloatsExtraDataController::CreateBlendInterpolator(uint16_t index /* src: GUESS (low) */, bool managerControlled /* src: GUESS (medium) */, bool accumulate /* src: GUESS (low) */, float weightThreshold /* src: GUESS (medium) */, unsigned char arraySize /* src: GUESS (medium) */) {
     SKD_FN(140f7ca70);
-    try {
-        // Lazily initialise the memory manager singleton once.
-        NiBlendFloatInterpolator* block = (NiBlendFloatInterpolator*)MemoryManager::Instance().Allocate(0x50, 0, 0);  // src: GUESS (medium)
-        if (block)
-            return block->Construct_140f689d0(managerControlled, weightThreshold, arraySize);
-        return nullptr;
-    } catch (...) {
-        throw;
-    }
+    // Lazily initialise the memory manager singleton once.
+    NiBlendFloatInterpolator* block = (NiBlendFloatInterpolator*)MemoryManager::Instance().Allocate(0x50, 0, 0);  // src: GUESS (medium)
+    if (block)
+        return block->Construct_140f689d0(managerControlled, weightThreshold, arraySize);
+    return nullptr;
 }
 
 // sub_140f7caf0  name: NiFloatsExtraDataController::GetCtlrID  // src: FNV_XBOX_PDB (vtable slot 0x36 of NiFloatsExtraDataController, by order between named slots)
@@ -294,14 +282,10 @@ const char* NiFloatsExtraDataController::GetCtlrID() {
 // NiFloatsExtraDataController ctor: base ctor, vtable, +0x60=-1, string member at +0x68 from nullptr.
 NiFloatsExtraDataController* NiFloatsExtraDataController::Construct_140f7cbd0() {
     SKD_FN(140f7cbd0);
-    try {
-        this->CControlRectTracker();
-        (*(void**)this) = NiFloatsExtraDataController_vftable;
-        this->floatsExtraDataIndex = -1;
-        BSFixedString_ctor_b0f90((char**)&this->ctlrID, nullptr);
-    } catch (...) {
-        throw;
-    }
+    this->CControlRectTracker();
+    (*(void**)this) = NiFloatsExtraDataController_vftable;
+    this->floatsExtraDataIndex = -1;
+    BSFixedString_ctor_b0f90((char**)&this->ctlrID, nullptr);
     return this;
 }
 

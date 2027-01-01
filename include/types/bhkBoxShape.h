@@ -118,7 +118,7 @@ struct bhkBoxShape : public bhkConvexShape {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD bhkBoxShape* Construct_1402f7b70(void* params__p); // sub_1402f7b70
     SKD_METHOD bhkBoxShape* DeletingDtor(unsigned int flag);       // sub_1402f92c0
-    SKD_METHOD void* Destruct();                        // sub_1410891e0
+    __declspec(noinline) void* Destruct();                        // sub_1410891e0
     SKD_METHOD void* CreateClone(__int64 source /* src: GUESS (low) */); // sub_1410892c0
     SKD_METHOD __int64 CopyMembers(bhkBoxShape* ctx /* src: GUESS (low) */, __int64 copySource /* src: GUESS (low) */);        // sub_141089390
     SKD_METHOD bhkSerializable* GetOrCreateSerializable(bool* isNull /* src: GUESS (medium) */); // sub_1410893f0

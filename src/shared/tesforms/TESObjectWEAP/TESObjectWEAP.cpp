@@ -1418,15 +1418,11 @@ float TESObjectWEAP::GetSneakAttackMultiplier() {
 void** TESObjectWEAP::Construct_14028d970() {
     SKD_FN(14028d970);
     void** self = (void**)this;
-    try {
-        // base ctor (TESModel::TESModel) runs first
-        TESModel_ctor((TESModel*)self);
-        // +0x28 is inside boundData; cleared before the virtual call
-        self[5] = 0;
-        // vtbl slot 05 called with an int 0 argument, so the typed vtbl wrapper is not used
-        (*(void (**)(void*, int))(*(char**)self + 0x28))(self, 0);
-    } catch (...) {
-        throw;
-    }
+    // base ctor (TESModel::TESModel) runs first
+    TESModel_ctor((TESModel*)self);
+    // +0x28 is inside boundData; cleared before the virtual call
+    self[5] = 0;
+    // vtbl slot 05 called with an int 0 argument, so the typed vtbl wrapper is not used
+    (*(void (**)(void*, int))(*(char**)self + 0x28))(self, 0);
     return self;
 }

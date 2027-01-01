@@ -70,7 +70,8 @@ struct GFxFontDataCompactedGfx {
     void* byteSource;                         // 50  // src: GUESS (confidence: medium) (container from whose bytes the glyphs are read)
     uint32_t unk58;                           // 58
     int32_t glyphTableOffset;                 // 5C  // src: GUESS (confidence: medium) (start of the glyph table with eight bytes per glyph)
-    unsigned char _pad_60[0x8];
+    int kerningCount;                         // 60  src: GUESS (medium)
+    unsigned int tableOff;                    // 64  src: GUESS (low)
     void* unk68;                              // 68
     unsigned char _pad_70[0x14];
     uint32_t unk84;                           // 84

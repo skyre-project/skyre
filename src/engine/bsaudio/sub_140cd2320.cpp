@@ -35,7 +35,7 @@ static_assert(sizeof(Struct_140cd2320_head) == 0x10, "Struct_140cd2320_head layo
 }
 
 
-extern "C" void sub_140cd2320(Struct_140cd2320_listHead* listHead /* src: GUESS (medium) */) {
+extern "C" void sub_140cd2320(Struct_140cd2320_listHead* listHead /* src: GUESS (medium) */) throw(...) {
     Struct_140cd2320_head* head = (Struct_140cd2320_head*)listHead->sentinel;  // src: GUESS (medium)
     if (head) {
         void** node = (void**)head->next;  // src: GUESS (medium)
@@ -43,9 +43,7 @@ extern "C" void sub_140cd2320(Struct_140cd2320_listHead* listHead /* src: GUESS 
             void** next;  // src: GUESS (medium)
             do {
                 next = (void**)*node;
-                try {
-                    MemoryManager::Instance().Deallocate(node, false);
-                } catch (...) { throw; }
+                MemoryManager::Instance().Deallocate(node, false);
                 node = next;
                 head = (Struct_140cd2320_head*)listHead->sentinel;
             } while (next != (void**)listHead->sentinel);
@@ -54,9 +52,7 @@ extern "C" void sub_140cd2320(Struct_140cd2320_listHead* listHead /* src: GUESS 
         *(void**)listHead->sentinel = listHead->sentinel;
         Struct_140cd2320_sentinel* sentinel = listHead->sentinel;  // src: GUESS (low)
         if (sentinel) {
-            try {
-                MemoryManager::Instance().Deallocate(sentinel, false);
-            } catch (...) { throw; }
+            MemoryManager::Instance().Deallocate(sentinel, false);
             listHead->sentinel = 0;
         }
     }

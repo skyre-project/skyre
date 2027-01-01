@@ -35,11 +35,9 @@ extern "C" __declspec(dllimport) void __cdecl free(void*);
 extern "C" void (*DAT_143280d90)(void*);
 extern "C" void std_Tree_Erase_a5aa0(void* self, void* node);  // 140ea5aa0
 
-extern "C" void sub_140ea5860(Struct_140ea5860_self* self) {
+extern "C" void sub_140ea5860(Struct_140ea5860_self* self) throw(...) {
     Struct_140ea5860_head* head = (Struct_140ea5860_head*)self->head;
-    try {
-        std_Tree_Erase_a5aa0(self, head->parent);
-    } catch (...) { throw; }
+    std_Tree_Erase_a5aa0(self, head->parent);
     ((Struct_140ea5860_unk00*)self->head)->parent = (char*)self->head;
     *(char**)self->head = (char*)self->head;
     ((Struct_140ea5860_unk00*)self->head)->right = (char*)self->head;

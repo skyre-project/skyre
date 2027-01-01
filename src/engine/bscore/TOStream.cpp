@@ -22,26 +22,22 @@ extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 // sub_140fe4bd0  name: BSTIOStream::TOStream<BSIOStreamTraits>::TOStream  // src: EXE (RTTI ?$TOStream@UBSIOStreamTraits@@@BSTIOStream; constructor stores vtbl_141a6d800)
 TOStream* TOStream::Construct(void** src /* src: GUESS (high) */) {
     SKD_FN(140fe4bd0);
-    try {
-        *(void**)&this->stream = *src;
-        BSIOStreamRefCountBlock* obj = (BSIOStreamRefCountBlock*)*src;  // src: GUESS (medium)
-        if (obj) {
-            // lock-free add of 0x1000 to the refcount field at +0x10
-            long cur;  // src: GUESS (low)
-            long expected;  // src: GUESS (low)
-            cur = obj->refCount;
-            do {
-                expected = cur;
-                cur = _InterlockedCompareExchange((volatile long*)&obj->refCount, expected + 0x1000, expected);
-            } while (cur != expected);
-        }
-        this->valid = *((char*)((Struct_140fe4bd0_src*)src)->isValid);
-        BSFixedString_ctor_b1040(&this->fileName, src + 2);  // src: GUESS (low)
-        (*(void**)this) = BSTIOStream_TOStream_BSIOStreamTraits_vftable;  // vtable pointer lives at offset 0
-        return this;  // src: GUESS (low)
-    } catch (...) {
-        throw;
+    *(void**)&this->stream = *src;
+    BSIOStreamRefCountBlock* obj = (BSIOStreamRefCountBlock*)*src;  // src: GUESS (medium)
+    if (obj) {
+        // lock-free add of 0x1000 to the refcount field at +0x10
+        long cur;  // src: GUESS (low)
+        long expected;  // src: GUESS (low)
+        cur = obj->refCount;
+        do {
+            expected = cur;
+            cur = _InterlockedCompareExchange((volatile long*)&obj->refCount, expected + 0x1000, expected);
+        } while (cur != expected);
     }
+    this->valid = *((char*)((Struct_140fe4bd0_src*)src)->isValid);
+    BSFixedString_ctor_b1040(&this->fileName, src + 2);  // src: GUESS (low)
+    (*(void**)this) = BSTIOStream_TOStream_BSIOStreamTraits_vftable;  // vtable pointer lives at offset 0
+    return this;  // src: GUESS (low)
 }
 
 // sub_140fe4cc0  name: BSTIOStream::TOStream<BSIOStreamTraits>::~TOStream<BSIOStreamTraits>  // src: FO4_PDB (BSTIOStream::TOStream<BSIOStreamTraits>::~TOStream<BSIOStreamTraits>, Diaphora partial match (Same nodes, edges, loops and strongly connected components, ratio 0.867), agrees with candidate rank 1)

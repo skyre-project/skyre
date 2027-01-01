@@ -161,7 +161,7 @@ struct NiPathInterpolator : public NiKeyBasedInterpolator {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD NiPathInterpolator* CreateClone(char* cloning /* src: GUESS (low) */); // sub_140f64540
-    SKD_METHOD NiPathInterpolator* Construct(NiPosData* posData /* src: GUESS (medium) */, NiFloatData* floatData /* src: GUESS (medium) */);           // sub_140f64f40
+    __declspec(noinline) NiPathInterpolator* Construct(NiPosData* posData /* src: GUESS (medium) */, NiFloatData* floatData /* src: GUESS (medium) */);           // sub_140f64f40
     SKD_METHOD void Destruct();                         // sub_140f65010
     SKD_METHOD bool Update(float time /* src: GUESS (medium) */, NiNode* unusedArg /* src: GUESS (low) */, char* outBuf /* src: GUESS (medium) */); // sub_140f650e0
     SKD_METHOD float* GetActiveTimeRange(float* beginTime, float* endTime);           // sub_140f658c0
@@ -177,13 +177,13 @@ struct NiPathInterpolator : public NiKeyBasedInterpolator {
     SKD_METHOD unsigned int ReadUInt32FromStream(unsigned int* outValue /* src: GUESS (medium) */); // sub_140f66f50
     SKD_METHOD float PathLength(int startIndex /* src: GUESS (low) */, int endIndex /* src: GUESS (low) */, float span /* src: GUESS (low) */);       // sub_140f66bf0
     SKD_METHOD long long GetKeyPtr(int index /* src: GUESS (medium) */, uint16_t channel /* src: GUESS (medium) */); // sub_140f6e6d0
-    static SKD_METHOD NiPathInterpolator* CreateObject(); // sub_140f64e20
+    static __declspec(noinline) NiPathInterpolator* CreateObject(); // sub_140f64e20
     SKD_METHOD void ReplacePathKeys(float* values /* src: GUESS (low) */, unsigned count /* src: GUESS (medium) */, int channel /* src: GUESS (medium) */); // sub_140f65430
     SKD_METHOD uint32_t GetKeyType_140f65800(uint16_t index); // sub_140f65800
     SKD_METHOD uint32_t GetKeyContent_140f65830(uint16_t typeIndex /* src: GUESS (high) */); // sub_140f65830
     SKD_METHOD void* GetKeyArray_140f65850(int16_t index); // sub_140f65850
     SKD_METHOD float* GetLoc(float time /* src: GUESS (high) */, unsigned* lowIdx /* src: GUESS (high) */, unsigned* highIdx /* src: GUESS (high) */, float* fraction /* src: GUESS (high) */); // sub_140f668d0
-    static SKD_METHOD NiPathInterpolator* Create();     // sub_140f66d10
+    static __declspec(noinline) NiPathInterpolator* Create();     // sub_140f66d10
 };
 
 static_assert(sizeof(NiPathInterpolator) == 0x78, "NiPathInterpolator layout");

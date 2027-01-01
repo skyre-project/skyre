@@ -3,7 +3,7 @@
 #include "types/GASValue.h"
 #include "types/GASFnCall.h"
 #include "types/Struct_140cf4d20.h"
-#include "types/Struct_140d12200.h"
+#include "types/GASGlobalContext.h"
 #include "types/GASEnvironment.h"
 #include "types/GASArrayObject.h"
 #include <stdint.h>
@@ -115,8 +115,8 @@ extern "C" void sub_140d69610(GASFnCall* call /* src: GUESS (medium) */) {
         unsigned long long strLen = buf.size;
 
         GASEnvironment* env2 = call->Env;
-        Struct_140d12200* stringContext = (Struct_140d12200*)(*(int64_t*)&env2->StringContext_pContext);
-        Struct_140cf4d20* strNode = (Struct_140cf4d20*)GASStringManager_CreateStringNode_0a130(stringContext->stringManager, strData, strLen);
+        GASGlobalContext* stringContext = (GASGlobalContext*)(*(int64_t*)&env2->StringContext_pContext);
+        Struct_140cf4d20* strNode = (Struct_140cf4d20*)GASStringManager_CreateStringNode_0a130(stringContext->StringManager, strData, strLen);
         ++strNode->refCount;
 
         GASValue* res = call->Result;

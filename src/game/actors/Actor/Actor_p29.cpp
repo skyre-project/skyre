@@ -1,7 +1,7 @@
 // Actor: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/Actor.h
 #include "types/BGSSoundOutput.h"
-#include "types/Struct_14068ddc0.h"
+#include "types/DialogueResponse.h"
 #include "types/TESTopicInfo.h"
 #include "types/BSResource__ID.h"
 #include "types/DialogueItem.h"
@@ -46,7 +46,7 @@ static_assert(sizeof(Struct_14068ddc0_voiceFile) == 0x18, "Struct_14068ddc0_voic
 extern "C" TESForm* BGSDefaultObjectManager_GetDefaultObject(int index);  // 140154440
 extern "C" BGSSoundOutput* BSTHashMap_Find_f2930(TESTopicInfo* key);  // 1403f2930
 extern "C" void DialogueItem_FirstResponse(DialogueItem* p);  // 1405ec750
-extern "C" Struct_14068ddc0* DialogueItem_GetCurrentResponse(DialogueItem* p);  // 1405ec790
+extern "C" DialogueResponse* DialogueItem_GetCurrentResponse(DialogueItem* p);  // 1405ec790
 extern "C" void Actor_SayToCallBack(void* a, char set);  // 1406a1d70
 extern "C" void AIProcess_SetSoundHandle(AIProcess* self, int b, int* handle);  // 1406f6bd0
 extern "C" void SubtitleManager_ShowSubtitle(char* self, Actor* ref, const char* name, bool flag);  // 140983e80
@@ -95,7 +95,7 @@ void Actor::VoiceSoundFunctionEx(int* soundHandle /* src: GUESS (medium) */, TES
     }
 
     DialogueItem_FirstResponse(voiceCtx);
-    Struct_14068ddc0* voiceInfo = DialogueItem_GetCurrentResponse(voiceCtx);  // src: GUESS (low)
+    DialogueResponse* voiceInfo = DialogueItem_GetCurrentResponse(voiceCtx);  // src: GUESS (low)
     if (!voiceInfo)
         return;
 
@@ -103,7 +103,7 @@ void Actor::VoiceSoundFunctionEx(int* soundHandle /* src: GUESS (medium) */, TES
     char dst[0x108];  // src: GUESS (medium)
     const char* saved_path;  // src: GUESS (medium)
 
-    Struct_14068ddc0_voiceFile* voiceFile = (Struct_14068ddc0_voiceFile*)voiceInfo->unk30;  // src: GUESS (low)
+    Struct_14068ddc0_voiceFile* voiceFile = (Struct_14068ddc0_voiceFile*)voiceInfo->voiceSound;  // src: GUESS (low)
     if (voiceFile && ((this->boolBits >> 7) & 1) != 0) {
         unsigned int formId = voiceFile->formId;  // src: GUESS (low)
         sh.id = 0xFFFFFFFF;
@@ -121,16 +121,16 @@ void Actor::VoiceSoundFunctionEx(int* soundHandle /* src: GUESS (medium) */, TES
         this->boolBits &= ~0x80u;
         this->voiceTimer = (float)dur * kFloat_0p001;
     } else if (((this->boolBits >> 7) & 1) != 0) {
-        char* soundPath = (char*)voiceInfo->voicePath;  // src: GUESS (medium)
+        char* soundPath = (char*)voiceInfo->voice.data;  // src: GUESS (medium)
         if (soundPath) {
             if (!descPtr) {
                 NiAVObject* node3D = this->Get3D2();  // src: GUESS (medium)
                 descPtr = (Struct_14068ddc0_descPtr*)BGSDefaultObjectManager_GetDefaultObject(node3D ? 0x93 : 0x94);
-                soundPath = (char*)voiceInfo->voicePath;
+                soundPath = (char*)voiceInfo->voice.data;
             }
             saved_path = BSResource_PrepareName(dst, 0x104, soundPath, "sound\\");
             BSResource_ID_ctor((long long*)&sh, saved_path);
-            char* soundFile = (char*)voiceInfo->voicePath;  // src: GUESS (medium)
+            char* soundFile = (char*)voiceInfo->voice.data;  // src: GUESS (medium)
             BSAudioManager* mgr = (BSAudioManager*)BSAudioManager_GetSingleton_ca610();  // src: GUESS (medium)
             BSAudioManager_GetSoundHandleByFile(mgr, soundHandle, &sh, 0x10, 0x80, soundFile);
             BSSoundHandle_SetOutputModel(soundHandle, descPtr ? (char*)&descPtr->outputModel : 0);
@@ -157,7 +157,7 @@ void Actor::VoiceSoundFunctionEx(int* soundHandle /* src: GUESS (medium) */, TES
 
     if (!skipNotify) {
         bool flag = (voiceData && ((voiceData->data.flags >> 9) & 1) != 0);  // src: GUESS (low)
-        const char* name = voiceInfo->responseText ? (const char*)voiceInfo->responseText : str_Empty_19;  // src: GUESS (low)
+        const char* name = voiceInfo->text.data ? (const char*)voiceInfo->text.data : str_Empty_19;  // src: GUESS (low)
         SubtitleManager_ShowSubtitle(SubtitleManager_pInstance, this, name, flag);
     }
 }

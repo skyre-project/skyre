@@ -21,33 +21,29 @@ static_assert(sizeof(Struct_141255600_a2) == 0x40, "Struct_141255600_a2 layout")
 }
 extern "C" long long BSPlatform_BNet_UserContentManager_QueryAuthored(void* rcx, void* rdx);  // 1412bdf10
 
-extern "C" long long sub_141255600(Struct_141255600_a1* self /* src: GUESS (medium) */, Struct_141255600_a2* object /* src: GUESS (low) */) {
+extern "C" long long sub_141255600(Struct_141255600_a1* self /* src: GUESS (medium) */, Struct_141255600_a2* object /* src: GUESS (low) */) throw(...) {
     long long authored = -1;
-    try {
-        if (((char*)self)[9]) {
-            void* unkC8 = self->platform;
-            if (unkC8) {
-                alignas(8) unsigned char v9_ff[0x40];  // frame_fix: retail frame object v9 (v9,v10), class 25
-                typedef char v9_ff_t[0x38];
-                v9_ff_t& buffer = *reinterpret_cast<v9_ff_t*>(v9_ff + 0x0);
-                typedef volatile long long v10_ff_t;
-                v10_ff_t& copy = *reinterpret_cast<v10_ff_t*>(v9_ff + 0x38);
-                copy = 0;
-                void* obj = object->callback;
-                if (obj) {
-                    copy = (*(long long (**)(void*, void*))(*(char**)obj))(obj, buffer);
-                    unkC8 = self->platform;
-                }
-                authored = BSPlatform_BNet_UserContentManager_QueryAuthored(unkC8, buffer);
+    if (((char*)self)[9]) {
+        void* unkC8 = self->platform;
+        if (unkC8) {
+            alignas(8) unsigned char v9_ff[0x40];  // frame_fix: retail frame object v9 (v9,v10), class 25
+            typedef char v9_ff_t[0x38];
+            v9_ff_t& buffer = *reinterpret_cast<v9_ff_t*>(v9_ff + 0x0);
+            typedef volatile long long v10_ff_t;
+            v10_ff_t& copy = *reinterpret_cast<v10_ff_t*>(v9_ff + 0x38);
+            copy = 0;
+            void* obj = object->callback;
+            if (obj) {
+                copy = (*(long long (**)(void*, void*))(*(char**)obj))(obj, buffer);
+                unkC8 = self->platform;
             }
+            authored = BSPlatform_BNet_UserContentManager_QueryAuthored(unkC8, buffer);
         }
-        void* unk38 = object->callback;
-        if (unk38) {
-            (*(void (**)(void*, bool))(*(char**)unk38 + 0x20))(unk38, unk38 != (void*)object);
-            object->callback = 0;
-        }
-    } catch (...) {
-        throw;
+    }
+    void* unk38 = object->callback;
+    if (unk38) {
+        (*(void (**)(void*, bool))(*(char**)unk38 + 0x20))(unk38, unk38 != (void*)object);
+        object->callback = 0;
     }
     return authored;
 }

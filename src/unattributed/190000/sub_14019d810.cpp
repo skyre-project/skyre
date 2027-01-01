@@ -13,18 +13,14 @@ extern "C" void dtor_14173e920(void);
 extern "C" char DAT_14219e5a0[];
 extern "C" int DAT_14219e5b4;
 
-extern "C" void* sub_14019d810() {
-    try {
-        if (PlayerCharacter_PositionPlayerExterior_guard > _Init_thread_epoch) {
-            crt_Init_thread_header(&PlayerCharacter_PositionPlayerExterior_guard);
-            if (PlayerCharacter_PositionPlayerExterior_guard == -1) {
-                MemoryLevelManager_ctor(PlayerCharacter_PositionPlayerExterior_static_data);
-                crt_atexit(dtor_14173e920);
-                crt_Init_thread_footer(&PlayerCharacter_PositionPlayerExterior_guard);
-            }
+extern "C" void* sub_14019d810() throw(...) {
+    if (PlayerCharacter_PositionPlayerExterior_guard > _Init_thread_epoch) {
+        crt_Init_thread_header(&PlayerCharacter_PositionPlayerExterior_guard);
+        if (PlayerCharacter_PositionPlayerExterior_guard == -1) {
+            MemoryLevelManager_ctor(PlayerCharacter_PositionPlayerExterior_static_data);
+            crt_atexit(dtor_14173e920);
+            crt_Init_thread_footer(&PlayerCharacter_PositionPlayerExterior_guard);
         }
-        return PlayerCharacter_PositionPlayerExterior_static_data;
-    } catch (...) {
-        throw;
     }
+    return PlayerCharacter_PositionPlayerExterior_static_data;
 }

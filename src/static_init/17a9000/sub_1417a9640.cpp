@@ -11,14 +11,10 @@ extern "C" char DAT_1432584e0[];
 extern "C" char DAT_1432584b8[];
 extern "C" char DAT_1432584a0[];
 
-extern "C" long long sub_1417a9640() {
-    try {
-        BSTArray_ReleaseRefCountedEntries_73680(g_RaceSexMenu_PrecacheHeadPartData_BSTArrayHeapAllocator, true);
-        BSTArrayBase_dtor_e0ca0();
-        BSTArrayHeapAllocator_dtor();
-        sub_1409727f0(g_PreloadTextureStreams_BSTArrayHeapAllocator);
-        BSTArray_Clear_eb2c0(g_QueueSlotMeshesForPreload_BSTArrayHeapAllocator);
-    } catch (...) {
-        throw;
-    }
+extern "C" void sub_1417a9640() throw(...) {
+    BSTArray_ReleaseRefCountedEntries_73680(g_RaceSexMenu_PrecacheHeadPartData_BSTArrayHeapAllocator, true);
+    BSTArrayBase_dtor_e0ca0();
+    BSTArrayHeapAllocator_dtor();
+    sub_1409727f0(g_PreloadTextureStreams_BSTArrayHeapAllocator);
+    BSTArray_Clear_eb2c0(g_QueueSlotMeshesForPreload_BSTArrayHeapAllocator);
 }

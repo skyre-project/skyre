@@ -142,34 +142,30 @@ struct SandBoxObj : BasePart {
 // 0x7f / 0x80 byte patterns).  Returns this.
 SandBoxActorPackageData* SandBoxActorPackageData::Construct() {
     SKD_FN(1407bd510);
-    try {
-        ((void**)this)[0] = vtbl_141936a90;
-        F_(unsigned, (void**)this, 0x14) = 0;
-        // embedded array members at +0x28 and +0x38 (each initialised by its own helper)
-        BSTArrayHeapAllocator_ctor((void**)this + 5);
-        BSTArrayBase_ctor((void**)this + 7);
-        this->targetObjectHandle = 0;
-        F_(unsigned, (void**)this, 0x54) = 0;
-        (*(unsigned*)&this->currentActivity) = 0xffffffffu;
-        this->activityDuration = 0;
-        *(void**)&this->activityStartHour = 0;
-        this->nextScanTime = 0;
-        this->nextLocationTime = 0xffffffffu;
-        F_(unsigned, (void**)this, 0x44) = 1;
-        this->targetObjectHandle = BSUntypedPointerHandle_16_10_hNull;
-        F_(unsigned, (void**)this, 0x54) = BSUntypedPointerHandle_16_10_hNull;
-        this->targetMarkerIndex = 0x7f;
-        F_(unsigned, (void**)this, 0x14) = BSUntypedPointerHandle_16_10_hNull;
-        F_(unsigned, (void**)this, 8) = 0;
-        F_(unsigned long long, (void**)this, 0x5c) = 0;
-        F_(unsigned, (void**)this, 0x64) = 0;
-        F_(unsigned, (void**)this, 0x68) = 0xffffffffu;
-        F_(unsigned, (void**)this, 0x6c) = 0x80808080u;
-        F_(unsigned short, (void**)this, 0x70) = 0x8080;
-        F_(unsigned char, (void**)this, 0x72) = 0x80;
-    } catch (...) {
-        throw;
-    }
+    ((void**)this)[0] = vtbl_141936a90;
+    F_(unsigned, (void**)this, 0x14) = 0;
+    // embedded array members at +0x28 and +0x38 (each initialised by its own helper)
+    BSTArrayHeapAllocator_ctor((void**)this + 5);
+    BSTArrayBase_ctor((void**)this + 7);
+    this->targetObjectHandle = 0;
+    F_(unsigned, (void**)this, 0x54) = 0;
+    (*(unsigned*)&this->currentActivity) = 0xffffffffu;
+    this->activityDuration = 0;
+    *(void**)&this->activityStartHour = 0;
+    this->nextScanTime = 0;
+    this->nextLocationTime = 0xffffffffu;
+    F_(unsigned, (void**)this, 0x44) = 1;
+    this->targetObjectHandle = BSUntypedPointerHandle_16_10_hNull;
+    F_(unsigned, (void**)this, 0x54) = BSUntypedPointerHandle_16_10_hNull;
+    this->targetMarkerIndex = 0x7f;
+    F_(unsigned, (void**)this, 0x14) = BSUntypedPointerHandle_16_10_hNull;
+    F_(unsigned, (void**)this, 8) = 0;
+    F_(unsigned long long, (void**)this, 0x5c) = 0;
+    F_(unsigned, (void**)this, 0x64) = 0;
+    F_(unsigned, (void**)this, 0x68) = 0xffffffffu;
+    F_(unsigned, (void**)this, 0x6c) = 0x80808080u;
+    F_(unsigned short, (void**)this, 0x70) = 0x8080;
+    F_(unsigned char, (void**)this, 0x72) = 0x80;
     return this;
 }
 

@@ -1,5 +1,6 @@
 // MovementPlannerArbiter: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MovementPlannerArbiter.h
+#include "static_fixed_name.h"
 #include "array_element.h"
 #include "types/MovementAgent.h"
 #include "types/IMovementPlannerSetArbitration.h"
@@ -293,8 +294,6 @@ static_assert(sizeof(Struct_1412250c0_records) == 0x20, "Struct_1412250c0_record
 }
 extern "C" int DAT_143351020;
 extern "C" char DAT_143351018[];
-extern "C" void BSFixedString_ctor_b0f90(void* self, const char* str);  // 140eb0f90
-extern "C" void BSFixedString_Release_On_b7490(void);  // 1417b7490
 
 // sub_1412247c0  name: MovementPlannerArbiter::MovementPlannerArbiter  // src: GUESS (confidence: medium) (placement new of ArbiterObj into self)
 // sub_1412247c0: constructs a MovementPlannerArbiter and initializes its default null-tracker singleton.
@@ -752,23 +751,9 @@ long long MovementPlannerArbiter::CheckVelocityAgainstMovingSpheres(void* record
 }
 
 // sub_141224a00  name: MovementPlannerArbiter::GetSingleton  // src: GUESS (confidence: medium) (magic-static guard, "Planner Arbiter" string)
-// Thread-safe magic-static accessor for the "Planner Arbiter" string-like singleton at DAT_143351018.
 // static
 void* MovementPlannerArbiter::GetSingleton() {
     SKD_FN(141224a00);
-    try {
-        // Fast path: guard already initialised for this thread.
-        if (MovementPlannerArbiter_GetSingleton_guard <= _Init_thread_epoch)
-            return MovementPlannerArbiter_GetSingleton_static_data;
-        crt_Init_thread_header(&MovementPlannerArbiter_GetSingleton_guard);
-        // Another thread finished initialisation while we waited.
-        if (MovementPlannerArbiter_GetSingleton_guard != -1)
-            return MovementPlannerArbiter_GetSingleton_static_data;
-        BSFixedString_ctor_b0f90(MovementPlannerArbiter_GetSingleton_static_data, "Planner Arbiter");
-        crt_atexit(BSFixedString_Release_On_b7490);
-        crt_Init_thread_footer(&MovementPlannerArbiter_GetSingleton_guard);
-        return MovementPlannerArbiter_GetSingleton_static_data;
-    } catch (...) {
-        throw;
-    }
+    static StaticFixedName name("Planner Arbiter");
+    return (void*)&name;
 }

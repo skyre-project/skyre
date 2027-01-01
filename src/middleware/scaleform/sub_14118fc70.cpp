@@ -1,13 +1,13 @@
 // name: GRendererD3D1xImpl::SetDependentVideoMode  // src: GUESS (confidence: medium) (takes over device, context and swap chain, creates the fixed resources and the buffers and marks the renderer as ready)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14118fc70: stateful set-request/acquire helper (fills request block, calls vtbl+0xb0, sets flag at +0xc0)
-#include "types/GVClass_141ab7768.h"
+#include "types/GRendererD3D1xImpl.h"
 #include <windows.h>
 #include "d3d11_slots.h"
 #include "array_element.h"
 
 extern "C" char GRendererD3D1xImpl_CreateFixedResources(void* self);  // 14118c300
-extern "C" void BSScaleformRenderer_ReleaseResources(GVClass_141ab7768* self);  // 14118ec60
+extern "C" void BSScaleformRenderer_ReleaseResources(GRendererD3D1xImpl* self);  // 14118ec60
 extern "C" char GPrimitiveBufferD3D1x_Initialize(void* pair);  // 141189850
 extern "C" void crt_security_check_cookie(unsigned long long cookie);  // 1415a89e0
 
@@ -22,7 +22,7 @@ struct Req {
 };
 }
 
-extern "C" char sub_14118fc70(GVClass_141ab7768* self /* src: GUESS (medium) */, void** device /* src: GUESS (medium) */, void* deviceContext /* src: GUESS (medium) */, int renderFlags /* src: GUESS (medium) */) {
+extern "C" char sub_14118fc70(GRendererD3D1xImpl* self /* src: GUESS (medium) */, void** device /* src: GUESS (medium) */, void* deviceContext /* src: GUESS (medium) */, int renderFlags /* src: GUESS (medium) */) {
     Req r;
     void* unk498;
     void* unk490;

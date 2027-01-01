@@ -5,7 +5,7 @@
 #include "global_names.h"  // global names
 
 
-extern "C" void sub_141282770(__int64 a1, void* buffer /* src: GUESS (medium) */) {
+extern "C" void sub_141282770(__int64 a1, void* buffer /* src: GUESS (medium) */) throw(...) {
     try {
         MemoryManager::Instance().Deallocate(buffer, false);
     } catch (...) {

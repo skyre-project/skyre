@@ -5,7 +5,7 @@
 // !sub_1411f27c0(centroid, a1+0x48, 128, -16)  (the centroid must be inside the bounds).
 // Callees: sub_1411fa5f0 = IsPointInTriangleXYWithHeightRange, sub_1411f27c0 = PointInTransformedBounds.
 #include "types/BSNavmesh.h"
-#include "types/Struct_14124b080.h"
+#include "types/BSNavmeshObstacleCutter.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -25,7 +25,7 @@ extern "C" float DAT_1420d4d68;  // setting values (128.0 / -16.0)
 extern "C" float DAT_1420d4d80;
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" bool sub_14124f6c0(Struct_14124b080* ctx /* src: GUESS (low) */, unsigned short* idxA /* src: GUESS (medium) */, unsigned short* idxB /* src: GUESS (medium) */, unsigned short* idxC /* src: GUESS (medium) */) {
+extern "C" bool sub_14124f6c0(BSNavmeshObstacleCutter* ctx /* src: GUESS (low) */, unsigned short* idxA /* src: GUESS (medium) */, unsigned short* idxB /* src: GUESS (medium) */, unsigned short* idxC /* src: GUESS (medium) */) {
     float* vertBase = (float*)ctx->navmesh->vertices.data;  // src: GUESS (medium) vertex array base
     float vA[3], vB[3], vC[3], recPos[3], centroid[4];  // src: GUESS (medium) triangle corners, record vertex, centroid
     float dz;  // src: GUESS (medium) height offset from sub_1411fa5f0

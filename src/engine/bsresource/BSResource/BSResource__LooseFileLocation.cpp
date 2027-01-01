@@ -99,44 +99,35 @@ extern "C" bool BSResource_LooseFileLocation_FileExists(const char* path, unsign
 // BSResource::LooseFileLocation dtor (sub_14020b1e0): vptr reset, member cleanup at +0x10, conditional deleting-call via global fn ptr.
 void** BSResource__LooseFileLocation::Destruct_14020b1e0() {
     SKD_FN(14020b1e0);
-    try {
-        // reset vptr to this class's vtable
-        *(void**)this = BSResource_LooseFileLocation_vftable;
-        BSFixedString_Release(&this->prefix);
-        void** baseVtbl = (void**)BSResource_Location_vftable;  // src: GUESS (medium) base-class vtable value
-        // switch vptr to base-class vtable
-        *(void**)this = BSResource_Location_vftable;
-        // flag at +0x08 requests deleting destructor
-        if (((char*)this)[8])
-            return (void**)((void* (*)(void*))BSResource_Location_vftable_slot2)(this);
-        return baseVtbl;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    // reset vptr to this class's vtable
+    *(void**)this = BSResource_LooseFileLocation_vftable;
+    BSFixedString_Release(&this->prefix);
+    void** baseVtbl = (void**)BSResource_Location_vftable;  // src: GUESS (medium) base-class vtable value
+    // switch vptr to base-class vtable
+    *(void**)this = BSResource_Location_vftable;
+    // flag at +0x08 requests deleting destructor
+    if (((char*)this)[8])
+        return (void**)((void* (*)(void*))BSResource_Location_vftable_slot2)(this);
+    return baseVtbl;  // src: GUESS (low)
 }
 
 // sub_14020b360  name: BSResource::LooseFileLocation::`scalar deleting destructor'  // src: LE_MAP (??_GLooseFileLocation@BSResource@@UAEPAXI@Z, matched by vtable slot 0x0 of BSResource::LooseFileLocation)
 // sub_14020b360 -- BSResource::LooseFileLocation scalar deleting destructor: destroy the member at +0x10,
 // fall back to the base Location vtable, run its close hook if open, free the 0x20-byte object on bit0.
-BSResource__LooseFileLocation* BSResource__LooseFileLocation::Destruct_14020b360(unsigned flags /* src: GUESS (high) */) {
+BSResource__LooseFileLocation* BSResource__LooseFileLocation::Destruct_14020b360(unsigned flags /* src: GUESS (high) */) noexcept {
     SKD_FN(14020b360);
     *((void**)this) = vtbl_1417ff6e0;
     // +0x10 is the prefix BSFixedString; release it
-    try {
-        BSFixedString_Release(&this->prefix);
-    } catch (...) { throw; }
+    BSFixedString_Release(&this->prefix);
     *((void**)this) = vtbl_1417ff5b8;
     // byte at +0x08 flags an open file; run its close hook
     if (((BSResource__LooseFileLocation*)((void**)this))->mounted != 0) {
-        try {
-            ((void (*)(void*))((const BSResource__Location_vtbl*)vtbl_1417ff5b8)->DoUnmount)(this);
-        } catch (...) { throw; }  // class: GUESS (confidence: medium) (read, not recorded)
+        // class: GUESS (confidence: medium) (read, not recorded)
+        ((void (*)(void*))((const BSResource__Location_vtbl*)vtbl_1417ff5b8)->DoUnmount)(this);
     }
     // bit0 of flags requests freeing the object (scalar deleting destructor)
     if ((flags & 1) != 0) {
-        try {
-            operator_delete_sized(this /* src: GUESS (low) */, 0x20);
-        } catch (...) { throw; }
+        operator_delete_sized(this /* src: GUESS (low) */, 0x20);
     }
     return this;  // src: GUESS (low)
 }

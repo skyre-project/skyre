@@ -38,9 +38,9 @@ struct ExtraLargeRefOwnerCells : public BSExtraData {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD ExtraLargeRefOwnerCells* DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */);       // sub_14017cdf0
-    SKD_METHOD unsigned long ThreadSafeArrayRemove(TESObjectCELL* cell /* src: GUESS (medium) */); // sub_14017fb50
+    __declspec(noinline) unsigned long ThreadSafeArrayRemove(TESObjectCELL* cell /* src: GUESS (medium) */); // sub_14017fb50
     SKD_METHOD unsigned int GetGridKey();         // sub_140294130
-    SKD_METHOD unsigned long BSTArray_AddUniqueLocked(TESObjectCELL* item /* src: GUESS (medium) */); // sub_14017e150
+    __declspec(noinline) unsigned long BSTArray_AddUniqueLocked(TESObjectCELL* item /* src: GUESS (medium) */); // sub_14017e150
 };
 
 static_assert(sizeof(ExtraLargeRefOwnerCells) == 0x30, "ExtraLargeRefOwnerCells layout");

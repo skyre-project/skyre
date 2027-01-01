@@ -2,7 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1405f6ab0: locked lookup/unlink of a keyed node in a1's list (refcounted payload handoff), returns bool.
 #include "types/Struct_1405f3e70.h"
-#include "types/Struct_1405f3c30.h"
+#include "types/BNETRequester.h"
 #include <intrin.h>
 #include <windows.h>
 #include "global_names.h"  // global names
@@ -43,7 +43,7 @@ struct CsGuard {
 }
 
 // locals: src: GUESS (confidence: low) (named from their use)
-extern "C" unsigned char sub_1405f6ab0(Struct_1405f3c30* self /* src: GUESS (medium) */, char* handle /* src: GUESS (low) */) {
+extern "C" unsigned char sub_1405f6ab0(BNETRequester* self /* src: GUESS (medium) */, char* handle /* src: GUESS (low) */) {
     unsigned char r = FileStreamRequests_Cancel(handle);
     if (r)
         return r;

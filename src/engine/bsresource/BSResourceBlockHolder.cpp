@@ -11,9 +11,5 @@ extern "C" void BSResource_DAP_Deallocate(void* p);
 void BSResourceBlockHolder::Destruct_1411753e0() {
     SKD_FN(1411753e0);
     BSResourceBlockHolder* slot /* src: GUESS (low) */ = this;
-    try {
-        BSResource_DAP_Deallocate(slot->unk00);
-    } catch (...) {
-        throw;
-    }
+    BSResource_DAP_Deallocate(slot->unk00);
 }

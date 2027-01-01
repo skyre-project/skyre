@@ -6,7 +6,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include "types/StyledTextContextRecord.h"
-#include "types/Struct_140d4fb80.h"
+#include "types/GFxFontHandle.h"
 #include <stdint.h>
 #include <stddef.h>
 #include <intrin.h>
@@ -140,56 +140,6 @@ static_assert(sizeof(Struct_140e49670_v50) == 0x8, "Struct_140e49670_v50 layout"
 }
 // Opaque_140e49670_v37: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140e49670_v37;
-namespace {
-// Struct_140e49670_layout: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140e49670_layout {
-    unsigned long long docView;  // 00  src: GUESS (low)
-    unsigned char _pad_8[0x8];
-    unsigned long long paraStyle;           // 10  src: GUESS (low)
-    void* tempLine;                        // 18  src: GUESS (medium)
-    unsigned long long lastGlyph;           // 20  src: GUESS (medium)
-    unsigned long long fontHandle;           // 28  src: GUESS (medium)
-    unsigned char _pad_30[0x8];
-    float lastAdvance;                        // 38  src: GUESS (medium)
-    int lastGlyphWidth;                          // 3C  src: GUESS (low)
-    int unk40;                          // 40
-    unsigned char _pad_44[0x2C];
-    unsigned long long unk70;           // 70
-    int runningHeight;                          // 78  src: GUESS (low)
-    int indentOffset;                          // 7C  src: GUESS (low)
-    unsigned int unk80;                 // 80
-    float ascent;                        // 84  src: GUESS (medium)
-    float descent;                        // 88  src: GUESS (medium)
-    float lineHeight;                        // 8C  src: GUESS (low)
-    unsigned char _pad_90[0x58];
-    int indent;                          // E8  src: GUESS (medium)
-    int leftMargin;                          // EC  src: GUESS (medium)
-    int rightMargin;                          // F0  src: GUESS (medium)
-    unsigned char _pad_F4[0x14];
-    unsigned int glyphCount;  // 108  src: GUESS (low)
-    unsigned char _pad_10C[0x4];
-    unsigned int styleCount;  // 110  src: GUESS (low)
-    unsigned char _pad_114[0x4];
-    unsigned int spaceCount;                // 118  src: GUESS (medium)
-    unsigned int trailingSpaceCount;                // 11C  src: GUESS (medium)
-    unsigned char _pad_120[0x5];
-    char isParagraphEnd;  // 125  src: GUESS (low)
-    unsigned char _pad_126[0x36A];
-    float viewWidth;  // 490  src: GUESS (medium)
-    unsigned char _pad_494[0x264];
-    void* lineCursor;  // 6F8  src: GUESS (medium)
-    unsigned char _pad_700[0x408];
-    int offsetY;                         // B08  src: GUESS (medium)
-    unsigned int unkB0C;                // B0C
-    unsigned char _pad_B10[0x8];
-    int blockBottom;                         // B18  src: GUESS (medium)
-    int unkB1C;                         // B1C
-    unsigned char _pad_B20[0x4];
-    char unkB24;  // B24
-    unsigned char _pad_B25[0x3];
-};
-static_assert(sizeof(Struct_140e49670_layout) == 0xB28, "Struct_140e49670_layout layout");
-}
 typedef long long i64;
 extern "C" i64 Scaleform_Render_Text_LineBuffer_InsertNewLine(void* arr, int idx, i64 a, i64 b, int flag);  // 140e33360
 extern "C" void* GFxTextLineBuffer_Line_GetFormatData(i64 line);  // 140e331c0
@@ -573,7 +523,7 @@ static __forceinline void AddHyphen(Formatter* self) {
 // Scaleform GFx text layout: finalizes the current text line (rounds pen/ascent/descent metrics), allocates a new line record in the line buffer, copies glyph/style data, optionally distributes extra vertical space across lines, and resets the layout cursor state.
 long long Scaleform__Render__Text__ParagraphFormatter::FinalizeLine() {
     SKD_FN(140e49670);
-    Struct_140e49670_layout* layout /* src: GUESS (low) */ = (Struct_140e49670_layout*)this;
+    Scaleform__Render__Text__ParagraphFormatter* layout /* src: GUESS (low) */ = (Scaleform__Render__Text__ParagraphFormatter*)this;
     float unk38 = layout->lastAdvance;
     i64 curLine = layout->lastGlyph;  // src: GUESS (medium)
     int unk3C = rnd(unk38);

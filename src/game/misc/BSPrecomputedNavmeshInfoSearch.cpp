@@ -49,9 +49,7 @@ long long* BSPrecomputedNavmeshInfoSearch::Construct() {
     this->startAStarNode = 0;
     long long* volatile guardSlot = (long long*)this + 0x26;  // src: GUESS (low) volatile slot, kept for codegen
     (*(unsigned int*)&((BSPrecomputedNavmeshInfoSearch*)((long long*)this))->connectedNodesCapacity) = 0x80000000;
-    try {
-        BSTArrayBase_ctor((long long*)this + 0x3d);
-    } catch (...) { throw; }
+    BSTArrayBase_ctor((long long*)this + 0x3d);
     (*(signed char*)&((BSPrecomputedNavmeshInfoSearch*)((long long*)this))->isOnTaskletThread) = 0;
     *(long long*)&this->unk1F8 = 0;
     (*(int*)&((BSPrecomputedNavmeshInfoSearch*)((long long*)this))->unk200) = 0;

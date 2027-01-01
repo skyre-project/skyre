@@ -1,7 +1,7 @@
 // name: BSScript::Internal::VirtualMachine::SaveStackTable  // src: LE_MAP (?SaveStackTable@VirtualMachine@Internal@BSScript@@ABE_NAAVBSStorage@@@Z, LE matcher tufill candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
 // Writes stack-table word and follow-up data to save stream; on failure reports "Unable to write stack table to save game".
 #include "types/BSScript__Internal__VirtualMachine.h"
-#include "types/Struct_140ec2310.h"
+#include "types/BSStorageDefs__StreamBuffer.h"
 #include "types/BSMemStorage.h"
 #include <intrin.h>
 
@@ -39,7 +39,7 @@ extern "C" unsigned char sub_1414c0040(Struct_1414c0040_vm* vm /* src: GUESS (lo
     if (akStorage->useStreamBuffer && akStorage->streamBuffer) {
         if (BSStorage_PrepareStreamBuffer(akStorage, 4))
             goto fail;
-        Struct_140ec2310* cursor = akStorage->streamBuffer;  // src: GUESS (low)
+        BSStorageDefs__StreamBuffer* cursor = akStorage->streamBuffer;  // src: GUESS (low)
         *(unsigned*)cursor->head = word;
         *(unsigned long long*)&cursor->head += 4;
     } else {

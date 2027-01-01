@@ -1,5 +1,6 @@
 // name: `anonymous namespace'::OutputInfoStream::~OutputInfoStream  // src: FO4_PDB (??1OutputInfoStream@?A0x9ab36f01@@UEAA@XZ, matched within its source file (tools: small pool), confidence: medium: score 10.7, gap 4.5)
 #include "skd_ints.h"
+#include "types/BSSystemFile.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -14,7 +15,6 @@ struct Struct_140383c90_self {
 static_assert(sizeof(Struct_140383c90_self) == 0x234, "Struct_140383c90_self layout");
 }
 // sub_140383c90: OutputInfoStream dtor body -- set vtable, flush pending count, release buffer, chain to base dtor
-struct Struct_140ec01e0;
 extern "C" void NiBinaryStream_dtor_ae160(void* a);  // 140eae160
 extern "C" void BSSystemFile_dtor(void* self);  // 140ebfdc0
 extern "C" int BSSystemFile_DoWrite(void* f, const void* buf, unsigned long n, void* written);  // 140ec0600

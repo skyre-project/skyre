@@ -329,9 +329,7 @@ BaseExtraList* ExtraDataList::Construct() {
     (*(void**)this) = vtbl_1417e99a8;
     this->_extraData.data = nullptr;
     ((BaseExtraList*)this)->presence = nullptr;
-    try {
-        BSReadWriteLock_ctor(&this->_lock);
-    } catch (...) { throw; }
+    BSReadWriteLock_ctor(&this->_lock);
     return ((BaseExtraList*)this);
 }
 // sub_140164630  name: ExtraDataList::IsWorn  // src: GUESS (confidence: medium) (Reads presence byte +2 bits 6/7 under lock; callers are equip/unequip/worn-item code)

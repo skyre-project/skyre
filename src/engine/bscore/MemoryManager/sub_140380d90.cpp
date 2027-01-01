@@ -31,47 +31,43 @@ struct BNetOut {
 };
 }
 
-extern "C" char sub_140380d90(SCRIPT_PARAMETER* unused1 /* src: GUESS (low) */, SCRIPT_FUNCTION__ScriptData* unused2 /* src: GUESS (low) */, TESObjectREFR* unused3 /* src: GUESS (low) */, TESObjectREFR* unused4 /* src: GUESS (low) */, Script* unused5 /* src: GUESS (low) */, ScriptLocals* unused6 /* src: GUESS (low) */, double* resultBits /* src: GUESS (medium) */) {
-    try {
-        *((unsigned long long*)resultBits) = 0;
-        BNetOut out;
-        out.p = 0;
-        out.n = 0;
-        int result = sub_141253440(g_pBSPlatform_BSBethesdaPlatform, &out);  // src: GUESS (medium)
-        if (result) {
-            int codeMinus3 = result - 3;  // src: GUESS (low)
-            if (codeMinus3) {
-                int codeMinus4 = codeMinus3 - 1;  // src: GUESS (low)
-                if (codeMinus4) {
-                    if (codeMinus4 == 1)
-                        ConsoleLog_PrintLine(g_pConsoleLog, str_UnableToGetUserSBNetIdentifierNoUserLoggedIn);
-                    else
-                        ConsoleLog_PrintLine(g_pConsoleLog, str_UnableToGetUserSBNetIdentifier);
-                } else {
-                    ConsoleLog_PrintLine(g_pConsoleLog, str_UnableToGetUserSBNetIdentifierBethesdaNet);
-                }
+extern "C" char sub_140380d90(SCRIPT_PARAMETER* unused1 /* src: GUESS (low) */, SCRIPT_FUNCTION__ScriptData* unused2 /* src: GUESS (low) */, TESObjectREFR* unused3 /* src: GUESS (low) */, TESObjectREFR* unused4 /* src: GUESS (low) */, Script* unused5 /* src: GUESS (low) */, ScriptLocals* unused6 /* src: GUESS (low) */, double* resultBits /* src: GUESS (medium) */) throw(...) {
+    *((unsigned long long*)resultBits) = 0;
+    BNetOut out;
+    out.p = 0;
+    out.n = 0;
+    int result = sub_141253440(g_pBSPlatform_BSBethesdaPlatform, &out);  // src: GUESS (medium)
+    if (result) {
+        int codeMinus3 = result - 3;  // src: GUESS (low)
+        if (codeMinus3) {
+            int codeMinus4 = codeMinus3 - 1;  // src: GUESS (low)
+            if (codeMinus4) {
+                if (codeMinus4 == 1)
+                    ConsoleLog_PrintLine(g_pConsoleLog, str_UnableToGetUserSBNetIdentifierNoUserLoggedIn);
+                else
+                    ConsoleLog_PrintLine(g_pConsoleLog, str_UnableToGetUserSBNetIdentifier);
             } else {
-                ConsoleLog_PrintLine(g_pConsoleLog, str_UnableToGetUserSBNetIdentifierBethesdaNetIs);
+                ConsoleLog_PrintLine(g_pConsoleLog, str_UnableToGetUserSBNetIdentifierBethesdaNet);
             }
         } else {
-            const char* name = str_Empty_19;  // src: GUESS (medium)
-            if (out.p) name = (char*)out.p;
-            ConsoleLog_PrintLine(g_pConsoleLog, str_UserSBNetIdentifierIsS, name);
-            char* text = str_Empty_19;  // src: GUESS (medium)
-            if (out.p) text = (char*)out.p;
-            if (UI_CopyTextToClipboard(text)) {
-                const char* text2 = str_Empty_19;  // src: GUESS (medium)
-                if (out.p) text2 = (char*)out.p;
-                ConsoleLog_PrintLine(g_pConsoleLog, str_CopiedSToClipboard, text2);
-            }
-            *((unsigned long long*)resultBits) = 0x3FF0000000000000ULL;  // 1.0 as double bits
+            ConsoleLog_PrintLine(g_pConsoleLog, str_UnableToGetUserSBNetIdentifierBethesdaNetIs);
         }
-        Opaque_140380d90_identifier* identifier = (Opaque_140380d90_identifier*)out.p;  // src: GUESS (medium)
-        if (identifier) {
-            MemoryManager::Instance().Deallocate(identifier, false);  // MemoryManager::Deallocate
+    } else {
+        const char* name = str_Empty_19;  // src: GUESS (medium)
+        if (out.p) name = (char*)out.p;
+        ConsoleLog_PrintLine(g_pConsoleLog, str_UserSBNetIdentifierIsS, name);
+        char* text = str_Empty_19;  // src: GUESS (medium)
+        if (out.p) text = (char*)out.p;
+        if (UI_CopyTextToClipboard(text)) {
+            const char* text2 = str_Empty_19;  // src: GUESS (medium)
+            if (out.p) text2 = (char*)out.p;
+            ConsoleLog_PrintLine(g_pConsoleLog, str_CopiedSToClipboard, text2);
         }
-        return 1;
-    } catch (...) {
-        throw;
+        *((unsigned long long*)resultBits) = 0x3FF0000000000000ULL;  // 1.0 as double bits
     }
+    Opaque_140380d90_identifier* identifier = (Opaque_140380d90_identifier*)out.p;  // src: GUESS (medium)
+    if (identifier) {
+        MemoryManager::Instance().Deallocate(identifier, false);  // MemoryManager::Deallocate
+    }
+    return 1;
 }

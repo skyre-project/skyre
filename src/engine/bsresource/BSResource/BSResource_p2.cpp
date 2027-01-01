@@ -3,7 +3,7 @@
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BSResource.cpp.
 #include "mem_context.h"
 #include "types/BSResource.h"
-#include "types/Struct_140152b50.h"
+#include "types/BSResourceEntry.h"
 #include "mem_tag_aligned_stl_free.h"
 #include <intrin.h>
 #include "skd_ints.h"
@@ -31,9 +31,7 @@
 #include "types/Struct_14051e180.h"
 #include "types/MemoryManager.h"
 #include <stddef.h>
-#include "types/Struct_14060a920.h"
 #include "types/BSStringPool__Entry.h"
-#include "types/Struct_140bc6940.h"
 #include "types/NiRefObject.h"
 #include "types/Archive.h"
 #include "field_spin_array_push.h"
@@ -2040,7 +2038,7 @@ __forceinline bool TryCas(volatile long* target /* src: GUESS (medium) refcount 
 // Rounds repeat until an object has been published (returns 0), loading fails (loader's code), the
 // request has no data (2) or there is no loader (1). The three smart refs are released on exit.
 // static
-unsigned long long BSResource::ResolveQueuedRequest(void* /*owner*/, Struct_140152b50* req /* src: GUESS (high) */, void* data /* src: GUESS (medium) */, void* loader__p, void* outRef__p) {
+unsigned long long BSResource::ResolveQueuedRequest(void* /*owner*/, BSResourceEntry* req /* src: GUESS (high) */, void* data /* src: GUESS (medium) */, void* loader__p, void* outRef__p) {
     SKD_FN(140152e60);
     Struct_140152e60_loader* loader /* src: GUESS (medium) */ = (Struct_140152e60_loader*)loader__p;
     QObj** outRef /* src: GUESS (high) */ = (QObj**)outRef__p;
@@ -2050,7 +2048,7 @@ unsigned long long BSResource::ResolveQueuedRequest(void* /*owner*/, Struct_1401
     r.loaded = 0;
     r.cur = 0;
     QObj* prevCur = 0;  // src: GUESS (low) (holder carried between rounds)
-    QObj* curHolder = (QObj*)req->stream;  // src: GUESS (medium) (req+0x20 holder, per header comment)
+    QObj* curHolder = (QObj*)req->resourceStream;  // src: GUESS (medium) (req+0x20 holder, per header comment)
     if (curHolder) {
         QAddRef(curHolder);
         prevCur = curHolder;
@@ -2058,7 +2056,7 @@ unsigned long long BSResource::ResolveQueuedRequest(void* /*owner*/, Struct_1401
     }
     for (;;) {
         curHolder = prevCur;
-        bool foundNow = BSTSmartPointer_CompareExchange_51e20(&req->stream, &r.cur, &r.found) != 0;  // src: GUESS (medium) (lookup result flag)
+        bool foundNow = BSTSmartPointer_CompareExchange_51e20(&req->resourceStream, &r.cur, &r.found) != 0;  // src: GUESS (medium) (lookup result flag)
         if (foundNow && curHolder != 0) {
             QObj* prevOut = *outRef;  // src: GUESS (medium) (object currently published)
             result = 0;
@@ -3369,11 +3367,11 @@ void BSResource::ClearEntryArray_14063c720(void* self__p) {
 // The path object `a1` is finalised with sub_140ec0250 on exit. Returns 0 on success, 3 if the path
 // could not be opened, otherwise the failing step's code.
 // static
-unsigned BSResource::EnumerateLooseFileNames(Struct_14060a920* path /* src: GUESS (high) */, long long filterFlags /* src: GUESS (low) */, void* outArray__p) {
+unsigned BSResource::EnumerateLooseFileNames(const char* path /* src: GUESS (high) */, long long filterFlags /* src: GUESS (low) */, void* outArray__p) {
     SKD_FN(140647fd0);
     Struct_140647fd0_outArray* outArray /* src: GUESS (high) */ = (Struct_140647fd0_outArray*)outArray__p;
     Finish fin;
-    fin.p = path;
+    fin.p = (void*)path;
     unsigned status;  // src: GUESS (medium) -- holds the first failing step's code
     FileObj file;
     BSSystemFileStorage_ctor((BSSystemFileStorage*)&file, path, 0, 0);
@@ -3444,13 +3442,13 @@ void BSResource::ReleaseArchiveReaderRef(int** refSlot /* src: GUESS (medium) */
 // sub_140bc8780: atomic refcount/state release with handoff to sub_140bc8620 on 0x30000001 -> 0x40000000
 // static
 // body: MUDCRAB (unmapped/support/FreeFunction_bc8780.cpp)
-void BSResource::DecRefAndRelease(Struct_140bc6940* object /* src: GUESS (medium) */) {
+void BSResource::DecRefAndRelease(BSResourceEntry* object /* src: GUESS (medium) */) {
     SKD_FN(140bc8780);
     if (!object)
         return;
 
     Struct_140bc8780_manager* manager = (Struct_140bc8780_manager*)BSResource_EntryDB_BShkbHkxDB_pInstance;  // src: GUESS (medium) global manager block
-    volatile long* refCount = (volatile long*)&object->stateAndRefCount;  // src: GUESS (high) refcount at +0xC
+    volatile long* refCount = (volatile long*)&object->refCount;  // src: GUESS (high) refcount at +0xC
     long current = *refCount;  // src: GUESS (medium) last value seen by CAS
     bool done;
     do {
@@ -3642,7 +3640,7 @@ fail:
 // sub_140ec0250  name: BSResource::DeleteFile  // src: GUESS (confidence: medium) (thin wrapper over DeleteFileA returning 0 or 7; callers are file save/close paths)
 // sub_140ec0250 -- DeleteFileA wrapper: 0 on success, 7 on failure (GetLastError result dropped).
 // static
-unsigned BSResource::DeleteFile_140ec0250(const Struct_14060a920* path /* src: GUESS (high) */) {
+unsigned BSResource::DeleteFile_140ec0250(const char* path /* src: GUESS (high) */) {
     SKD_FN(140ec0250);
     int deleted = DeleteFileA((const char*)path);  // src: GUESS (high)
     unsigned status = deleted ? 0 : 7;  // src: GUESS (medium)

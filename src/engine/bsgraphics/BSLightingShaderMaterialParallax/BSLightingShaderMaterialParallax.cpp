@@ -11,6 +11,7 @@
 #include "types/BSTextureSet.h"
 #include "types/NiRefObject.h"
 #include "global_names.h"  // global names
+#include "new_object.h"
 
 namespace {
 // Struct_141525e50_newTexture: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -90,21 +91,24 @@ void BSLightingShaderMaterialParallax::Destruct() {
     this->BSLightingShaderMaterialBase::Destruct();
 }
 
+MADE_BY(BSLightingShaderMaterialBase, 0xA8, 1415235f0);
+namespace made {
+namespace {
+struct BSLightingShaderMaterialParallax : BSLightingShaderMaterialBase {
+    __forceinline BSLightingShaderMaterialParallax() {
+        ::BSLightingShaderMaterialParallax* material = (::BSLightingShaderMaterialParallax*)this;
+        *(void**)material = BSLightingShaderMaterialParallax_vftable;  // vtable pointer
+        material->heightTexture = 0;  // zero the trailing 8-byte pointer
+    }
+};
+}
+}  // namespace made
+
 // sub_141525dc0  name: BSLightingShaderMaterialParallax::Create  // src: COMMONLIB (vtable slot 0x1: BSShaderMaterial* Create() override)
 // Allocates a 0xA8-byte BSLightingShaderMaterialParallax, runs its init, sets vtable, returns it (or null).
 void* BSLightingShaderMaterialParallax::Create() {
     SKD_FN(141525dc0);
-    try {
-        BSLightingShaderMaterialParallax* material = (BSLightingShaderMaterialParallax*)MemoryManager::Instance().Allocate(0xA8u, 0, false);  // src: GUESS (medium)
-        if (!material)
-            return nullptr;
-        material->BSLightingShaderMaterialBase::Construct();  // base ctor runs first (src: GUESS (low))
-        *(void**)material = BSLightingShaderMaterialParallax_vftable;  // vtable pointer
-        material->heightTexture = 0;  // zero the trailing 8-byte pointer
-        return material;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    return new made::BSLightingShaderMaterialParallax;
 }
 
 // sub_141525e50  name: BSLightingShaderMaterialParallax::CopyMembers  // src: COMMONLIB (vtable slot 0x2: void CopyMembers(BSShaderMaterial* a_src) override)

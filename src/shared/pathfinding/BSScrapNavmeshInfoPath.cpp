@@ -1,7 +1,6 @@
 // BSScrapNavmeshInfoPath: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSScrapNavmeshInfoPath.h
 #include "types/BSScrapNavmeshInfoPath.h"
-#include "types/Struct_14036d610.h"
 namespace {
 // Struct_1411b8d60_block1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411b8d60_block1 {
@@ -22,9 +21,9 @@ namespace { struct Functor { void* vt; void* owner; }; }
 // sub_1411b8d60  name: BSScrapNavmeshInfoPath::BSScrapNavmeshInfoPath  // src: LE_MAP (??0BSScrapNavmeshInfoPath@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1411b8d60 -- ctor: two (ptr,ptr,int,BSTArray) blocks at +0 and +0x20, each given a scrap-array allocator with 8-byte-aligned 0x20-elem grow
-Struct_14036d610* BSScrapNavmeshInfoPath::Construct_1411b8d60() {
+BSScrapNavmeshInfoPath* BSScrapNavmeshInfoPath::Construct_1411b8d60() {
     SKD_FN(1411b8d60);
-    Struct_14036d610* self = (Struct_14036d610*)this;
+    BSScrapNavmeshInfoPath* self = (BSScrapNavmeshInfoPath*)this;
   self->unk00 = 0;
   self->navmeshInfos = 0;
   self->navmeshInfoCapacity = 0;

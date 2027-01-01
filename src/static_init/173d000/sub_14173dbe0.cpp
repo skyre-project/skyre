@@ -1,19 +1,7 @@
-// name: SpellItem::InitFormFactory  // src: GUESS (confidence: medium) (swaps global vtable pointer around sub_1401e2e400x16, then returns the IFormFactory vtable)
-// sub_14173dbe0: SpellItem form-factory init thunk (vtable swap around sub_1401e2e40(22)); returns IFormFactory vtable.
-#include "global_names.h"  // global names
-extern "C" void IFormFactory_UnregisterFormFactory(unsigned char idx);  // 1401e2e40
+// name: ConcreteFormFactory<SpellItem, 22>::~ConcreteFormFactory  // src: EXE (the vtable it sets is the one of ConcreteFormFactory<SpellItem, 22>, by its RTTI; called for the static object when the game ends)
+#include "form_factory.h"
+
 extern "C" char DAT_1417e5820[];
-extern "C" char DAT_1417df350[];
-extern "C" void* DAT_142076da0;
-namespace {
-struct FactoryScope { ~FactoryScope() {} };
-}
-extern "C" void** sub_14173dbe0() {
-  {
-    FactoryScope g;
-    g_ConcreteFormFactory_SpellItem_22 = ConcreteFormFactory_SpellItem_22_vftable;
-    IFormFactory_UnregisterFormFactory(0x16);
-  }
-  g_ConcreteFormFactory_SpellItem_22 = IFormFactory_vftable;
-  return (void**)IFormFactory_vftable;
-}
+extern "C" form_factory::Factory<22, ConcreteFormFactory_SpellItem_22_vftable> DAT_142076da0;
+
+extern "C" void sub_14173dbe0() throw(...) { g_ConcreteFormFactory_SpellItem_22.~Factory(); }

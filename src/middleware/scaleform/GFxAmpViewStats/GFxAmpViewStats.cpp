@@ -48,16 +48,6 @@ struct Struct_140de85f0_firstNode {
 static_assert(sizeof(Struct_140de85f0_firstNode) == 0x18, "Struct_140de85f0_firstNode layout");
 }
 namespace {
-// Struct_140de85f0_self: a record only this function uses, as far as it is known; src: SHAPE (used as GFxAmpViewStats by the code it comes from or goes to, field names from there)
-struct Struct_140de85f0_self {
-    unsigned char _pad_0[0x60];
-    long long firstNode;  // 60  src: GUESS (low)
-    unsigned char _pad_68[0x8];
-    unsigned char ViewLock_cs[0x8];  // 70  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140de85f0_self) == 0x78, "Struct_140de85f0_self layout");
-}
-namespace {
 // Struct_140de85f0_handleTable: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140de85f0_handleTable {
     unsigned char _pad_0[0x60];
@@ -151,7 +141,7 @@ void GFxAmpViewStats::ClearAmpFunctionStats() {
 // Enters CS at this+0x70, zeroes free-slot links in the table at this+0x60, leaves CS.
 void GFxAmpViewStats::ClearAmpSourceLineStats() {
     SKD_FN(140de85f0);
-    Struct_140de85f0_self* self /* src: GUESS (medium) */ = (Struct_140de85f0_self*)this;
+    GFxAmpViewStats* self /* src: GUESS (medium) */ = (GFxAmpViewStats*)this;
     EnterCriticalSection((LPCRITICAL_SECTION)&self->ViewLock_cs);
     Struct_140de85f0_firstNode* firstNode = (Struct_140de85f0_firstNode*)self->firstNode;  // src: GUESS (medium)
     long long* nodePtr = &self->firstNode;  // src: GUESS (medium)

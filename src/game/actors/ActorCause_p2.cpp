@@ -19,8 +19,6 @@ struct Struct_140441af0_prev {
     unsigned long long next;  // 08  src: GUESS (medium)
 };
 }
-namespace {
-}
 struct BGSSaveLoadGame;
 namespace {
 // Struct_140441af0_cur: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -51,11 +49,6 @@ extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(void* hand
 // BGSSaveGameBuffer::SaveDataEndian
 namespace {
 // src: SHAPE (record saved by sub_140442290: handle key, 12-byte block, 4-byte tail)
-struct Struct_140442290_source {
-    int handle;
-    unsigned char unk04[12];
-    unsigned char unk10[4];
-};
 }
 
 // sub_140441af0  name: ActorCause::~ActorCause  // src: FO4_PDB (??1ActorCause@@QEAA@XZ, best candidate within its source file (tools: small pool), confidence: medium: score 8.9, 3.0 above the next one)
@@ -141,12 +134,12 @@ L27:
 // Copies two fields from *source into dest, looks up a ref-counted object, and releases it.
 long long ActorCause::SaveGame(BGSSaveGameBuffer* dest /* src: GUESS (medium) */) {
     SKD_FN(140442290);
-    Struct_140442290_source* source /* src: GUESS (medium) */ = (Struct_140442290_source*)this;
+    ActorCause* source /* src: GUESS (medium) */ = (ActorCause*)this;
     TESObjectREFR* ptrOut = 0;  // src: GUESS (medium) out-param of GetSmartPointer
     try {
-        dest->SaveDataEndian(source->unk04, 12);
-        dest->SaveDataEndian(source->unk10, 4);
-        int handle = source->handle;  // src: GUESS (medium) handle key read from *source
+        dest->SaveDataEndian(&source->origin, 12);
+        dest->SaveDataEndian(&source->actorCauseID, 4);
+        int handle = (*(int*)&source->actor);  // src: GUESS (medium) handle key read from *source
         ptrOut = 0;
         BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&handle, &ptrOut);
         TESObjectREFR* refObj = ptrOut;  // src: GUESS (medium) object returned by the lookup

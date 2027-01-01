@@ -28,7 +28,7 @@ extern "C" char DAT_1417c8640[];  // import slot (initdata/import_thunks.cpp)
 extern "C" char DAT_1417c8778[];  // import slot (initdata/import_thunks.cpp)
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" char sub_140a80060(char* self /* src: GUESS (medium) */) {
+extern "C" char sub_140a80060(char* self /* src: GUESS (medium) */) throw(...) {
     switch ((signed char)self[8]) {
     case 0:
         return 0;
@@ -41,25 +41,23 @@ extern "C" char sub_140a80060(char* self /* src: GUESS (medium) */) {
     if (self[8] != 5) {
         alignas(16) char store[0x110];
         char* frame = store + 0xC;  // the stream object (frame + 4) 16-aligned
-        try {
-            Struct_140a80060_obj* obj = (Struct_140a80060_obj*)(frame + 4);
-            int* streamBase = (int*)frame;
-            obj->unk00 = std_basic_ostringstream_char_vbtable;
-            ((void (*)(void*))(*(void**)import_0_basic_ios_DU_char_traits_D_std_std_IEAA_XZ))(&obj->ios);
-            ((void (*)(void*, void*, int, int))(*(void**)import_basic_ostream_char_ctor_streambuf))(obj, &obj->streamBuffer, 0, 0);
-            {
-                int* vb = (int*)obj->unk00;
-                *(void**)((char*)obj + vb[1]) = std_basic_ostringstream_char_std_char_traits_char_std_allocator_char_vftable_at_88;
-                *(int*)((char*)streamBase + vb[1]) = vb[1] - 0x88;
-            }
-            ((void (*)(void*))(*(void**)import_0_basic_streambuf_DU_char_traits_D_std_std_IEAA_XZ))(&obj->streamBuffer);
-            obj->streamBuffer = std_basic_stringbuf_char_std_char_traits_char_std_allocator_char_vftable;
-            obj->unk70 = 0;
-            obj->unk78 = 4;
-            std_write_82b80((long long*)obj, "Value is not convertible to bool.");
-            _wassert(L"false && oss.str().c_str()", L"e:\\skyrim10\\sdk10\\jsoncpp\\src\\lib_json\\jsoncpp.cpp", 0xC83u);
-            abort();
-        } catch (...) { throw; }
+        Struct_140a80060_obj* obj = (Struct_140a80060_obj*)(frame + 4);
+        int* streamBase = (int*)frame;
+        obj->unk00 = std_basic_ostringstream_char_vbtable;
+        ((void (*)(void*))(*(void**)import_0_basic_ios_DU_char_traits_D_std_std_IEAA_XZ))(&obj->ios);
+        ((void (*)(void*, void*, int, int))(*(void**)import_basic_ostream_char_ctor_streambuf))(obj, &obj->streamBuffer, 0, 0);
+        {
+            int* vb = (int*)obj->unk00;
+            *(void**)((char*)obj + vb[1]) = std_basic_ostringstream_char_std_char_traits_char_std_allocator_char_vftable_at_88;
+            *(int*)((char*)streamBase + vb[1]) = vb[1] - 0x88;
+        }
+        ((void (*)(void*))(*(void**)import_0_basic_streambuf_DU_char_traits_D_std_std_IEAA_XZ))(&obj->streamBuffer);
+        obj->streamBuffer = std_basic_stringbuf_char_std_char_traits_char_std_allocator_char_vftable;
+        obj->unk70 = 0;
+        obj->unk78 = 4;
+        std_write_82b80((long long*)obj, "Value is not convertible to bool.");
+        _wassert(L"false && oss.str().c_str()", L"e:\\skyrim10\\sdk10\\jsoncpp\\src\\lib_json\\jsoncpp.cpp", 0xC83u);
+        abort();
     }
     return *self;
 }

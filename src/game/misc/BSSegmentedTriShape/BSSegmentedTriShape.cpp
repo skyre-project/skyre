@@ -86,17 +86,8 @@ struct Struct_140f1d900_dst {
 static_assert(sizeof(Struct_140f1d900_dst) == 0x150, "Struct_140f1d900_dst layout");
 }
 namespace {
-// Struct_140f1d900_src: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// BSSegmentedTriShape: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of BSSegmentedTriShape at the same offsets
-struct Struct_140f1d900_src {
-    unsigned char _pad_0[0x138];
-    void* segmentDataSegments;                       // 138
-    unsigned int segmentDataNumSegments;                // 140
-    unsigned char _pad_144[0x4];
-    unsigned char unk148;  // 148
-    unsigned char _pad_149[0x7];
-};
-static_assert(sizeof(Struct_140f1d900_src) == 0x150, "Struct_140f1d900_src layout");
 }
 struct MemoryManager;
 extern "C" unsigned DAT_14369a278;
@@ -196,14 +187,10 @@ void BSSegmentedTriShape::SaveBinary(NiStream* streamCtx /* src: GUESS (medium) 
 // BSSegmentedTriShape dtor: set vptr, MM-free field at +0x138, tail-call base dtor.
 void BSSegmentedTriShape::Destruct() {
     SKD_FN(140f1e010);
-    try {
-        (*(void**)this) = BSSegmentedTriShape_vftable;
-        Opaque_140f1da70_oldTable* allocation = (Opaque_140f1da70_oldTable*)this->segmentDataSegments;  // src: GUESS (medium) field freed below
-        MemoryManager::Instance().Deallocate(allocation, false);
-        NiTriShape_dtor_183c0((void**)this);  // base dtor takes a generic void** this
-    } catch (...) {
-        throw;
-    }
+    (*(void**)this) = BSSegmentedTriShape_vftable;
+    Opaque_140f1da70_oldTable* allocation = (Opaque_140f1da70_oldTable*)this->segmentDataSegments;  // src: GUESS (medium) field freed below
+    MemoryManager::Instance().Deallocate(allocation, false);
+    NiTriShape_dtor_183c0((void**)this);  // base dtor takes a generic void** this
 }
 
 // sub_140f1e320  name: BSSegmentedTriShape::OnVisible  // src: FNV_XBOX_PDB (vtable slot 0x34 of BSSegmentedTriShape, by order between named slots)
@@ -234,26 +221,22 @@ BSSegmentedTriShape* BSSegmentedTriShape::Construct() {
 // BSSegmentedTriShape scalar deleting dtor: reset vtable, free +0x138 buffer, base dtor, optional sized delete(0x150).
 BSSegmentedTriShape* BSSegmentedTriShape::DeletingDtor(unsigned int freeStorage /* src: GUESS (medium) */) {
     SKD_FN(140f1e490);
-    try {
-        (*(void**)this) = BSSegmentedTriShape_vftable;
-        // buffer at +0x138 is released below
-        Opaque_140f1da70_oldTable* buffer = (Opaque_140f1da70_oldTable*)this->segmentDataSegments;  // src: GUESS (low)
-        MemoryManager::Instance().Deallocate(buffer, false);
-        NiTriShape_dtor_183c0((void**)this);  // src: GUESS (low)
-        // bit 0 set: also free the object's storage (sized delete, 0x150)
-        if ((freeStorage & 1) != 0)
-            operator_delete_sized(this, 0x150);
-        return this;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    (*(void**)this) = BSSegmentedTriShape_vftable;
+    // buffer at +0x138 is released below
+    Opaque_140f1da70_oldTable* buffer = (Opaque_140f1da70_oldTable*)this->segmentDataSegments;  // src: GUESS (low)
+    MemoryManager::Instance().Deallocate(buffer, false);
+    NiTriShape_dtor_183c0((void**)this);  // src: GUESS (low)
+    // bit 0 set: also free the object's storage (sized delete, 0x150)
+    if ((freeStorage & 1) != 0)
+        operator_delete_sized(this, 0x150);
+    return this;  // src: GUESS (low)
 }
 
 // sub_140f1d900  name: BSSegmentedTriShape::CopyMembers  // src: LE_MAP (?CopyMembers@BSSegmentedTriShape@@IAEXPAV1@AAVNiCloningProcess@@@Z, best candidate within its source file (tools: small pool), confidence: medium: score 9.7, 6.2 above the next one)
 // sub_140f1d900: copy record array (stride 0x14) from src (a1) to dst (a2), reallocating dst's buffer.
 void BSSegmentedTriShape::CopyMembers_140f1d900(void* dst__p, void* unused /* src: GUESS (low) */) {
     SKD_FN(140f1d900);
-    Struct_140f1d900_src* src /* src: GUESS (medium) */ = (Struct_140f1d900_src*)this;
+    BSSegmentedTriShape* src /* src: GUESS (medium) */ = (BSSegmentedTriShape*)this;
     Struct_140f1d900_dst* dst /* src: GUESS (medium) */ = (Struct_140f1d900_dst*)dst__p;
     (void)unused;
     ((void (*)(void*, void*, long long))sub_140f17b80)(src, dst, (long long)unused);

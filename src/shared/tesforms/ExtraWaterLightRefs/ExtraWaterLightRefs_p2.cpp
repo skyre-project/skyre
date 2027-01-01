@@ -22,15 +22,6 @@ extern "C" char DAT_1417e9f58[];
 extern "C" char DAT_1417e5f20[];
 extern "C" void LinkedList_ClearNodes(void* self);  // 14017b860
 extern "C" void BSSimpleList_Clear_7f6b0(long long* list, void (*cb)(long long, void*), void* arg);  // 14017f6b0
-namespace {
-// Struct_140183e60_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140183e60_self {
-    unsigned char _pad_0[0x10];
-    long long unk10;                    // 10
-    unsigned char nextNode[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140183e60_self) == 0x20, "Struct_140183e60_self layout");
-}
 typedef void (*Callback)(void*, void*);
 // 1415a743c
 namespace {
@@ -48,14 +39,6 @@ struct Node {
 };
 }
 struct MemoryManager;
-namespace {
-// Struct_140184030_list: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140184030_list {
-    unsigned char _pad_0[0x10];
-    unsigned char refList[0x8];  // 10  src: SHAPE (embedded object: address only)  // src: FO4_PDB (confidence: medium) (ExtraWaterLightRefs::RefList)
-};
-static_assert(sizeof(Struct_140184030_list) == 0x18, "Struct_140184030_list layout");
-}
 namespace {
 // Struct_140184030_insertedNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140184030_insertedNode {
@@ -113,9 +96,9 @@ void** ExtraWaterLightRefs::Destruct() {
 // sub_140183e60: clear BSSimpleList at +0x10 under TLS alloc tag 0x61
 void ExtraWaterLightRefs::ClearReferenceData() {
     SKD_FN(140183e60);
-    Struct_140183e60_self* self = (Struct_140183e60_self*)this;
+    ExtraWaterLightRefs* self = (ExtraWaterLightRefs*)this;
     AutoMemContext allocTag(MC_GAME_EXTRADATA);  // src: GUESS (low) RAII tag restore
-    Node** listHead = (Node**)&self->nextNode;  // src: GUESS (medium) list head slot
+    Node** listHead = (Node**)&self->refs.next;  // src: GUESS (medium) list head slot
     for (Node* node = *listHead; node; *listHead = node) {  // src: GUESS (medium) walk cursor
         Node** nextField = &node->next;  // src: GUESS (medium) next link of node
         node = *nextField;
@@ -125,18 +108,18 @@ void ExtraWaterLightRefs::ClearReferenceData() {
             delete victim;
         }
     }
-    self->unk10 = 0;
+    self->refs.item = 0;
 }
 
 // sub_140184030  name: ExtraWaterLightRefs::AddReference  // src: FO4_PDB (?AddReference@ExtraWaterLightRefs@@QEAAXPEAVTESObjectREFR@@@Z, best candidate within its source file (tools: small pool), confidence: medium: score 8.6, 3.1 above the next one)
 long long* ExtraWaterLightRefs::AddReference(s64 key /* src: GUESS (medium) */) {
     SKD_FN(140184030);
-    Struct_140184030_list* list /* src: GUESS (medium) */ = (Struct_140184030_list*)this;
+    ExtraWaterLightRefs* list /* src: GUESS (medium) */ = (ExtraWaterLightRefs*)this;
     unsigned* tlsFlag = &tls_memContext;  // src: GUESS (medium)
     int savedFlag = *tlsFlag;  // src: GUESS (medium)
     *tlsFlag = MC_GAME_EXTRADATA;
-    Struct_140184030_insertedNode* sentinel = (Struct_140184030_insertedNode*)&list->refList;  // src: GUESS (medium)
-    Struct_140184030_insertedNode* node = (Struct_140184030_insertedNode*)&list->refList;  // src: GUESS (medium)
+    Struct_140184030_insertedNode* sentinel = (Struct_140184030_insertedNode*)&list->refs;  // src: GUESS (medium)
+    Struct_140184030_insertedNode* node = (Struct_140184030_insertedNode*)&list->refs;  // src: GUESS (medium)
     long long* newNode;  // src: GUESS (medium)
     Struct_140184030_insertedNode* insertedNode;  // src: GUESS (medium)
     if ((char*)list == (char*)-16) goto LABEL_4;

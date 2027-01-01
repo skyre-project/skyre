@@ -46,7 +46,7 @@ struct CombatAreaHoldPosition : public CombatAreaReference {
     SKD_METHOD CombatAreaHoldPosition* Construct_14080f590(char* owner /* src: GUESS (medium) */, TESObjectREFR* src /* src: GUESS (medium) */, float radius /* src: GUESS (medium) */); // sub_14080f590
     SKD_METHOD __int64 Update_14080f730();              // sub_14080f730
     SKD_METHOD CombatAreaHoldPosition* DeletingDtor(unsigned int freeMemory /* src: GUESS (high) */);       // sub_14080f970
-    SKD_METHOD unsigned GetObjectType_140810030();      // sub_140810030
+    __declspec(noinline) unsigned GetObjectType_140810030();      // sub_140810030
 };
 
 static_assert(sizeof(CombatAreaHoldPosition) == 0x60, "CombatAreaHoldPosition layout");

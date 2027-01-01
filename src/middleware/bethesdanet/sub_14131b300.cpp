@@ -7,14 +7,10 @@ extern "C" void* DAT_143356368;
 extern "C" void* bnet_DeleteObject_1a490(void* p);  // 14131a490
 extern "C" void bnet_AuthInfo_ctor_1a7e0(void* self, void* src);  // 14131a7e0
 
-extern "C" void** sub_14131b300(void* other /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */) {
+extern "C" void** sub_14131b300(void* other /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */) throw(...) {
     void** memory;
-    try {
-        memory = (void**)((void* (*)(size_t))g_bnet_ModDetails_dtor_pItem)(0x458);
-        bnet_AuthInfo_ctor_1a7e0(memory, other);
-    } catch (...) {
-        throw;
-    }
+    memory = (void**)((void* (*)(size_t))g_bnet_ModDetails_dtor_pItem)(0x458);
+    bnet_AuthInfo_ctor_1a7e0(memory, other);
     *memory = bnet_GogExternalAuthInfo_vftable;
     *out = memory;
     out[1] = (void*)bnet_DeleteObject_1a490;

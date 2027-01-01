@@ -3,7 +3,7 @@
 #include "types/CombatBehaviorSearch.h"
 #include "polymorphic_object.h"
 #include "types/Actor.h"
-#include "types/Struct_1408c78c0.h"
+#include "types/CombatSearchLocation.h"
 #include "types/CombatPath.h"
 #include "types/Struct_1408c7060.h"
 #include "types/Struct_1408c69a0.h"
@@ -365,28 +365,10 @@ struct NavMeshPtr {
 
 }
 struct BGSSaveGameBuffer;
-namespace {
-// Struct_1408c7380_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408c7380_self {
-    void* path;                        // 00  src: GUESS (low)
-    float searchTimer;                        // 08  src: GUESS (low)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1408c7380_self) == 0x10, "Struct_1408c7380_self layout");
-}
 struct VObj;
 extern "C" void AITimer_SaveGame(void* self, BGSSaveGameBuffer* stream);  // 140736e90
 extern "C" void CombatObject_Save(BGSSaveGameBuffer* stream, void* obj);  // 140854fa0
 struct BGSLoadGameBuffer;
-namespace {
-// Struct_1408c73c0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408c73c0_self {
-    void* aimController;                        // 00  src: GUESS (low)
-    float timer;                        // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1408c73c0_self) == 0x10, "Struct_1408c73c0_self layout");
-}
 extern "C" void AITimer_LoadGame(void* self /* src: GUESS (medium) */, BGSLoadGameBuffer* stream /* src: GUESS (medium) */);  // 140736f20
 extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream /* src: GUESS (medium) */);  // 140855090
 
@@ -444,7 +426,7 @@ void CombatBehaviorSearch::Enter() {
             float vy = g_HighProcessData_ctor_float;
             float vz = g_HighProcessData_ctor_float_2;
 
-            Struct_1408c78c0* found = (Struct_1408c78c0*)CombatGroup_FindSearchLocation((char*)groupState, (char*)targetRef, 0, kFloat_NegMax);
+            CombatSearchLocation* found = (CombatSearchLocation*)CombatGroup_FindSearchLocation((char*)groupState, (char*)targetRef, 0, kFloat_NegMax);
             if (found != nullptr) {
                 char* fowner = (char*)found->unk10;
                 if (fowner == (char*)targetRef->GetSpace()) {
@@ -757,7 +739,7 @@ void CombatBehaviorSearch::Update() {
 // sub_1408c7380: calls sub_140854fa0(stream, *(a1)) then tail-calls sub_140736e90(a1+8, stream).
 void CombatBehaviorSearch::SaveGame(BGSSaveGameBuffer* stream /* src: GUESS (medium) */) {
     SKD_FN(1408c7380);
-    Struct_1408c7380_self* self /* src: GUESS (medium) */ = (Struct_1408c7380_self*)this;
+    CombatBehaviorSearch* self /* src: GUESS (medium) */ = (CombatBehaviorSearch*)this;
     CombatObject_Save(stream, self->path);
     return AITimer_SaveGame(&self->searchTimer, stream);
 }
@@ -765,16 +747,16 @@ void CombatBehaviorSearch::SaveGame(BGSSaveGameBuffer* stream /* src: GUESS (med
 // sub_1408c73c0  name: CombatBehaviorSearch::LoadGame  // src: FO4_PDB (order: between 1408c7380 and 1408c8990; bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 83, here 92)
 void CombatBehaviorSearch::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */) {
     SKD_FN(1408c73c0);
-    Struct_1408c73c0_self* self /* src: GUESS (high) */ = (Struct_1408c73c0_self*)this;
+    CombatBehaviorSearch* self /* src: GUESS (high) */ = (CombatBehaviorSearch*)this;
     CombatProjectileAimController* newPtr = ReadTaggedObject_55090(stream);  // src: GUESS (medium) result of the lookup on stream
-    NiRefObject* oldPtr = (NiRefObject*)self->aimController;  // src: GUESS (medium) previous pointer held at self+0
-    if (self->aimController != (void*)newPtr) {
+    NiRefObject* oldPtr = (NiRefObject*)self->path;  // src: GUESS (medium) previous pointer held at self+0
+    if (self->path != (void*)newPtr) {
         if (newPtr)
             _InterlockedIncrement((volatile long*)(&newPtr->_refCount));  // acquire ref on new object (refcount at +8)
-        self->aimController = newPtr;
+        self->path = newPtr;
         // drop the old reference; last owner runs the vtable release at slot 1
         if (oldPtr && _InterlockedExchangeAdd((volatile long*)&oldPtr->_refCount, -1) == 1)
             oldPtr->DeleteThis();
     }
-    AITimer_LoadGame(&self->timer, stream);
+    AITimer_LoadGame(&self->searchTimer, stream);
 }

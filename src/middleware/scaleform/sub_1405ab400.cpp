@@ -2,7 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1405ab400: iterate a 0x28-stride record array on the object from sub_1405869a0 and dispatch error/log messages via sub_1405f4ee0.
 #include "types/MarketplaceContent.h"
-#include "types/Struct_1405869a0.h"
+#include "types/BSPlatform__ContentId.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -30,7 +30,7 @@ struct BSStr {
     unsigned n;
 };
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
-extern "C" void* FindMarketplaceContent(Struct_1405869a0* obj);
+extern "C" void* FindMarketplaceContent(BSPlatform__ContentId* obj);
 extern "C" void BSPlatform_ContentId_dtor(char* self);  // 14125ad10
 extern "C" bool NamedEntry_GetFlag0x8C(void* p);  // 1405891d0
 extern "C" long long BNETRequester_StartRequest_f4ee0(void* mgr, unsigned id, const char* s, bool flag);  // 1405f4ee0
@@ -39,7 +39,7 @@ extern "C" void* DAT_1432049c0;
 
 // returns sub_1405f4ee0's result (retail tail-jumps; the caller at 0x1405a7cb6 compares it with -1)
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" long long sub_1405ab400(Struct_1405869a0* object /* src: GUESS (low) */, unsigned command /* src: GUESS (low) */) {
+extern "C" long long sub_1405ab400(BSPlatform__ContentId* object /* src: GUESS (low) */, unsigned command /* src: GUESS (low) */) {
     MarketplaceContent* namedEntry = (MarketplaceContent*)FindMarketplaceContent(object);
     const char* unk18 = str_Empty_19;
     bool bpl = false;

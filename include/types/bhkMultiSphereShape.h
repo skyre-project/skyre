@@ -117,7 +117,7 @@ struct bhkMultiSphereShape : public bhkSphereRepShape {
     // flat union member was: const bhkMultiSphereShape_vtbl* vtbl;         // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void** DeletingDtor_1410b0620(long long unused /* src: GUESS (low) */); // sub_1410b0620
+    __declspec(noinline) void** DeletingDtor_1410b0620(long long unused /* src: GUESS (low) */); // sub_1410b0620
     SKD_METHOD void** CreateClone(unsigned long long extra /* src: GUESS (low) */); // sub_1410b0750
     SKD_METHOD __int64 CopyMembers(bhkShape* context /* src: GUESS (low) (passed through to base Unk_32) */, __int64 scaleInfo /* src: GUESS (low) (object holding the scale factor at +0x68) */);  // sub_1410b0830
     SKD_METHOD bhkSerializable* GetOrCreateSerializable(bool* out /* src: GUESS (medium) (receives whether the record was just created) */); // sub_1410b08c0
@@ -126,7 +126,7 @@ struct bhkMultiSphereShape : public bhkSphereRepShape {
     SKD_METHOD bhkMultiSphereShape* DeletingDtor_1410b10e0(int flags /* src: GUESS (high) */) noexcept; // sub_1410b10e0
     static SKD_METHOD bhkMultiSphereShape* CreateClone_1410b0660(); // sub_1410b0660
     SKD_METHOD void CopySphereArray(void* owner__p);    // sub_1410b0e40
-    static SKD_METHOD bhkMultiSphereShape* CreateClone_1410b0f40(); // sub_1410b0f40
+    static __declspec(noinline) bhkMultiSphereShape* CreateClone_1410b0f40(); // sub_1410b0f40
 };
 
 static_assert(sizeof(bhkMultiSphereShape) == 0x28, "bhkMultiSphereShape layout");

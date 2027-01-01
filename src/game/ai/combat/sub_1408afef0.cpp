@@ -11,7 +11,7 @@ struct Struct_1408afef0_self {
 static_assert(sizeof(Struct_1408afef0_self) == 0x40C, "Struct_1408afef0_self layout");
 }
 struct IAllocatorFunctor;
-extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
+extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg) throw(...);  // 140ce0a20
 extern "C" char DAT_1417f8c68[];
 
 namespace {
@@ -21,16 +21,12 @@ struct ArrAllocFunctor {
 };
 }
 
-extern "C" unsigned sub_1408afef0(Struct_1408afef0_self* self /* src: GUESS (low) */) {
-    try {
-        // Stack-built allocator that points back at the owning object.
-        ArrAllocFunctor allocator;  // src: GUESS (medium)
-        allocator.vt = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_1024_vftable;
-        allocator.owner = (unsigned*)self;
-        // Low 31 bits of the first dword hold the capacity.
-        unsigned cap = *(unsigned*)self & 0x7FFFFFFFu;  // src: GUESS (medium)
-        return BSTArrayBase_AddUninitialized(&self->count, &allocator, cap, 8);
-    } catch (...) {
-        throw;
-    }
+extern "C" unsigned sub_1408afef0(Struct_1408afef0_self* self /* src: GUESS (low) */) noexcept {
+    // Stack-built allocator that points back at the owning object.
+    ArrAllocFunctor allocator;  // src: GUESS (medium)
+    allocator.vt = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_1024_vftable;
+    allocator.owner = (unsigned*)self;
+    // Low 31 bits of the first dword hold the capacity.
+    unsigned cap = *(unsigned*)self & 0x7FFFFFFFu;  // src: GUESS (medium)
+    return BSTArrayBase_AddUninitialized(&self->count, &allocator, cap, 8);
 }

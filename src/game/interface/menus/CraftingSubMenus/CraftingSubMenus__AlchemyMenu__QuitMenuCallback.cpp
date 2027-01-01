@@ -22,19 +22,15 @@ struct HeldRef_14091d9e0 {
 // sub_14091d9e0  name: CraftingSubMenus::AlchemyMenu::QuitMenuCallback::`scalar deleting destructor'  // src: LE_MAP (??_GQuitMenuCallback@AlchemyMenu@CraftingSubMenus@@UAEPAXI@Z, API3 amb_w1 Haiku 5.5 pick c1 (vtable, matcher candidates, single-name LE address; class precision on held-out truth 588/588 with truth among candidates, 625/625 counting CommonLib-vs-LE naming differences))
 // IMessageBoxCallback scalar deleting destructor (sub_14091d9e0).
 // body: MUDCRAB (leaves/PtrWrapDeletingDtor.cpp)
-CraftingSubMenus__AlchemyMenu__QuitMenuCallback* CraftingSubMenus__AlchemyMenu__QuitMenuCallback::Destruct_14091d9e0(unsigned int deleteFlags /* src: GUESS (high) */) {
+CraftingSubMenus__AlchemyMenu__QuitMenuCallback* CraftingSubMenus__AlchemyMenu__QuitMenuCallback::Destruct_14091d9e0(unsigned int deleteFlags /* src: GUESS (high) */) noexcept {
     SKD_FN(14091d9e0);
     void** self /* src: GUESS (high) */ = (void**)this;
-    try {
-        {
-            // the counted pointer at 10 is released when this scope ends, before the vtable reset
-            HeldRef_14091d9e0 held = {(Opaque_14091d9e0_heldObject*)subMenu};  // src: GUESS (medium)
-        }
-        self[0] = IMessageBoxCallback_vftable;
-        if (deleteFlags & 1)
-            operator_delete_sized(self, 0x18);
-    } catch (...) {
-        throw;
+    {
+        // the counted pointer at 10 is released when this scope ends, before the vtable reset
+        HeldRef_14091d9e0 held = {(Opaque_14091d9e0_heldObject*)subMenu};  // src: GUESS (medium)
     }
+    self[0] = IMessageBoxCallback_vftable;
+    if (deleteFlags & 1)
+        operator_delete_sized(self, 0x18);
     return (CraftingSubMenus__AlchemyMenu__QuitMenuCallback*)self;  // src: GUESS (low)
 }

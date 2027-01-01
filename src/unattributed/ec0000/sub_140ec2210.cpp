@@ -2,6 +2,7 @@
 // sub_140ec2210: sums per-entry sizes over a 16-byte-stride array (scoped helper calls ebfd70/ebfdc0), returns 8 + total.
 #include <windows.h>
 #include "skd_ints.h"
+#include "types/BSSystemFile.h"
 
 namespace {
 // Struct_140ec2210_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -15,7 +16,6 @@ static_assert(sizeof(Struct_140ec2210_self) == 0x18, "Struct_140ec2210_self layo
 }
 
 extern "C" long long BSFixedString_length(void* self);  // 140eb1380
-struct Struct_140ec01e0;
 extern "C" unsigned int* BSSystemFile_ctor_bfd70(void* self, const void* a2, void* a3, void* a4, bool flag, void* a6);  // 140ebfd70
 extern "C" void BSSystemFile_dtor(void* self);  // 140ebfdc0
 extern "C" int BSSystemFile_DoGetSize(void* self, void* out);  // 140ec0710

@@ -21,7 +21,7 @@
 #include "types/ConsoleLog.h"
 #include "polymorphic_object.h"
 #include "types/FileFinder.h"
-#include "types/Struct_140650a90.h"
+#include "types/BSPathManager.h"
 #include "types/BSWin32TaskletManager.h"
 #include "types/INISettingCollection.h"
 #include "types/BSAudioManager.h"
@@ -46,7 +46,7 @@
 #include "types/TESQuest.h"
 #include "types/PlayerCamera.h"
 #include "types/BGSSaveLoadGame.h"
-#include "types/Struct_14067d590.h"
+#include "types/VATS.h"
 #include "types/IOManager.h"
 #include "types/SkyrimVM.h"
 #include "types/MistMenu.h"
@@ -438,7 +438,7 @@ extern "C" long long BSTreeManager_dtor(void* self);  // 14043e460
 extern "C" void sub_140442f60(char* self);
 extern "C" void sub_140456550();
 extern "C" void BSTempEffectWeaponBlood_ClearAllEffects();  // 1404b5de0
-extern "C" Struct_140650a90* BSPathManager_GetSingleton(void);  // 1404d45c0
+extern "C" BSPathManager* BSPathManager_GetSingleton(void);  // 1404d45c0
 extern "C" unsigned int BGSTerrainManager_KillSDM();  // 140516c90
 extern "C" void* sub_14051d6f0();
 extern "C" long long ReleaseGlobalSubsystems();  // 140549be0
@@ -673,14 +673,6 @@ __forceinline void DestroyArrayHolder(char*& ptr, size_t off) {
     }
 }
 
-}
-namespace {
-// Struct_1406553f0_settings: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406553f0_settings {
-    unsigned char _pad_0[0x18];
-    unsigned long long mainWindow;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1406553f0_settings) == 0x20, "Struct_1406553f0_settings layout");
 }
 extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
 extern "C" void* GetGlobal_42e80();  // 140242e80
@@ -1883,7 +1875,7 @@ void Main::Shutdown() {
 // sub_1406553f0: initialize subsystem config from settings globals and register with singleton
 void Main::Main_AudioInit() {
     SKD_FN(1406553f0);
-    Struct_1406553f0_settings* settings /* src: GUESS (low) */ = (Struct_1406553f0_settings*)this;
+    Main* settings /* src: GUESS (low) */ = (Main*)this;
     Config cfg((void* const*)InputEvent_QUserEvent_7eed0());  // src: GUESS (medium) config block filled from settings
     {
         const char* s = sAudioAPI_Audio;  // src: GUESS (medium) default-string global
@@ -1894,7 +1886,7 @@ void Main::Main_AudioInit() {
         }
         BSFixedString_assign_b11e0(&cfg.s0.p, &tmp.p);
     }
-    cfg.f08 = settings->mainWindow;
+    cfg.f08 = (*(unsigned long long*)&settings->wnd);
     cfg.f10 = (bEnableAudio_Audio == 0);
     cfg.f11 = (char)bEnableAudioCache_Audio;
     cfg.f14 = uiInitialCacheSize_Audio;
@@ -2546,9 +2538,9 @@ void Main::PerformGameReset() {
         TaskQueueInterface_RunQueuedTasks((__int64*)(*(char**)&TaskQueueInterface_pInstance));
         pSaveLoadGame->globalFlags |= 1u;
 
-        Struct_14067d590* mgr = (Struct_14067d590*)VATS_pInstance;
+        VATS* mgr = (VATS*)VATS_pInstance;
         ReleaseRef1024((char**)&mgr->attacker);
-        ReleaseRef1024((char**)&mgr->unkB0);
+        ReleaseRef1024((char**)&mgr->stranger);
         ReleaseRef1024((char**)&mgr->target);
 
         for (unsigned int i = 0; i < g_BSCullingProcess_GatherRenderableRoots_index; ++i) {

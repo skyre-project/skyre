@@ -168,24 +168,20 @@ void* LoadingMenu::Construct() {
 // sub_14094b5b0  name: LoadingMenu::Accept  // src: COMMONLIB (vtable slot 0x1: void Accept(CallbackProcessor* a_processor) override)
 long long LoadingMenu::Accept(void** processor /* src: GUESS (medium) */) {
     SKD_FN(14094b5b0);
-    try {
-        void* nameFirst;  // src: GUESS (low)  // GString buffer, filled by GString::ctor (sub_140cfc860)
-        void* nameSecond;  // src: GUESS (low)  // GString buffer, filled by GString::ctor (sub_140cfc860)
-        long long callResult;  // src: GUESS (medium)
-        GString_ctor_fc860(&nameFirst, str_RequestPlayerInfo);
-        ((FxDelegateHandler__CallbackProcessor*)processor)->Process(&nameFirst, (void*)LoadingMenu_RequestPlayerInfo);
-        // release the first string's refcounted buffer
-        if (_InterlockedExchangeAdd((volatile long*)&((TaggedRef*)((uintptr_t)nameFirst & ~(uintptr_t)3))->refCount, -1) == 1)
-            ((long long (*)(void*, void*))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, (void*)((uintptr_t)nameFirst & ~(uintptr_t)3));
-        GString_ctor_fc860(&nameSecond, str_RequestLoadingText);
-        callResult = ((long long (*)(void*, void*, void*))(*(const FxDelegateHandler__CallbackProcessor_vtbl**)processor)->Process)(processor, &nameSecond, (void*)LoadingMenu_RequestLoadingText);
-        // release the second string's refcounted buffer
-        if (_InterlockedExchangeAdd((volatile long*)&((TaggedRef*)((uintptr_t)nameSecond & ~(uintptr_t)3))->refCount, -1) == 1)
-            return ((long long (*)(void*, void*))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, (void*)((uintptr_t)nameSecond & ~(uintptr_t)3));
-        return callResult;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    void* nameFirst;  // src: GUESS (low)  // GString buffer, filled by GString::ctor (sub_140cfc860)
+    void* nameSecond;  // src: GUESS (low)  // GString buffer, filled by GString::ctor (sub_140cfc860)
+    long long callResult;  // src: GUESS (medium)
+    GString_ctor_fc860(&nameFirst, str_RequestPlayerInfo);
+    ((FxDelegateHandler__CallbackProcessor*)processor)->Process(&nameFirst, (void*)LoadingMenu_RequestPlayerInfo);
+    // release the first string's refcounted buffer
+    if (_InterlockedExchangeAdd((volatile long*)&((TaggedRef*)((uintptr_t)nameFirst & ~(uintptr_t)3))->refCount, -1) == 1)
+        ((long long (*)(void*, void*))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, (void*)((uintptr_t)nameFirst & ~(uintptr_t)3));
+    GString_ctor_fc860(&nameSecond, str_RequestLoadingText);
+    callResult = ((long long (*)(void*, void*, void*))(*(const FxDelegateHandler__CallbackProcessor_vtbl**)processor)->Process)(processor, &nameSecond, (void*)LoadingMenu_RequestLoadingText);
+    // release the second string's refcounted buffer
+    if (_InterlockedExchangeAdd((volatile long*)&((TaggedRef*)((uintptr_t)nameSecond & ~(uintptr_t)3))->refCount, -1) == 1)
+        return ((long long (*)(void*, void*))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, (void*)((uintptr_t)nameSecond & ~(uintptr_t)3));
+    return callResult;  // src: GUESS (low)
 }
 
 // sub_14094b680  name: LoadingMenu::ProcessMessage  // src: COMMONLIB (vtable slot 0x4: UI_MESSAGE_RESULTS ProcessMessage(UIMessage& a_message) override)

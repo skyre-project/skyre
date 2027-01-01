@@ -47,50 +47,48 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 // BSImagespaceShader constructor
 BSImagespaceShaderLensFlareVisibility* BSImagespaceShaderLensFlareVisibility::BSLensFlareVisibilityShader() {
     SKD_FN(141530170);
-    try {
-        // base ctor (BSImagespaceShader::Ctor)
-        this->Ctor("LensFlareVisibility");
-        (*(void**)(this)) = vtbl_141b416c0;
-        (*(void**)&static_cast<NiBoneMatrixSetterI&>(*this)) = vtbl_141b41740;
-        this->__vftable_BSReloadShaderI_ = vtbl_141b41758;
-        (*(void**)&static_cast<ImageSpaceEffect&>(*this)) = vtbl_141b41768;
-        this->depthTexture = 0;
-        this->unk1B0 = -1;
-        *(long long*)&this->unk1B4 = 0;
-        this->unk1BC = 0;
-        this->unk1C0 = 0;
-        this->unk1C8 = 0;
-        this->unk1D0 = -1;
-        *(long long*)&this->unk1D4 = 0;
-        this->unk1DC = 0;
-        this->unk1E0 = 0;
-        this->name = "BGSLensFlareVisibilityPass";
-        this->originalShaderName = "LensFlare";
-        NiTArray_SetSize(&this->effectTextures, 2);
-        RESERVE((char*)&this->psConstantNames, 0x10);
-        PUSH_NAME((char*)&this->psConstantNames, "ScreenSpaceLightPos");
-        PUSH_NAME((char*)&this->psConstantNames, "ScreenSpaceLightPos[1]");
-        PUSH_NAME((char*)&this->psConstantNames, "ScreenSpaceLightPos[2]");
-        PUSH_NAME((char*)&this->psConstantNames, "ScreenSpaceLightPos[3]");
-        PUSH_NAME((char*)&this->psConstantNames, "ScreenSpaceLightPos[4]");
-        PUSH_NAME((char*)&this->psConstantNames, "ScreenSpaceLightPos[5]");
-        PUSH_NAME((char*)&this->psConstantNames, "ScreenSpaceLightPos[6]");
-        PUSH_NAME((char*)&this->psConstantNames, "ScreenSpaceLightPos[7]");
-        PUSH_NAME((char*)&this->psConstantNames, "ScreenSpaceLightPos[8]");
-        PUSH_NAME((char*)&this->psConstantNames, "ScreenSpaceLightPos[9]");
-        PUSH_NAME((char*)&this->psConstantNames, "ScreenSpaceLightPos[10]");
-        PUSH_NAME((char*)&this->psConstantNames, "ScreenSpaceLightPos[11]");
-        PUSH_NAME((char*)&this->psConstantNames, "ScreenSpaceLightPos[12]");
-        PUSH_NAME((char*)&this->psConstantNames, "ScreenSpaceLightPos[13]");
-        PUSH_NAME((char*)&this->psConstantNames, "ScreenSpaceLightPos[14]");
-        PUSH_NAME((char*)&this->psConstantNames, "ScreenSpaceLightPos[15]");
-        PUSH_NAME((char*)&this->samplerNames, "DepthSampler");
-        ImageSpaceTexture_SetTextureRenderTarget(&this->depthTexture, 0x28);
-        ImageSpaceEffect_SetEffectTexture((ImageSpaceEffect*)&(*(void**)&static_cast<ImageSpaceEffect&>(*this)), 0, &this->depthTexture, 0);
-        this->version = 1;
-        // loads shader programs (BSImagespaceShader::LoadShaders)
-        this->BSImagespaceShader::LoadShaders();
-    } catch (...) { throw; }
+    // base ctor (BSImagespaceShader::Ctor)
+    this->Ctor("LensFlareVisibility");
+    (*(void**)(this)) = vtbl_141b416c0;
+    (*(void**)&static_cast<NiBoneMatrixSetterI&>(*this)) = vtbl_141b41740;
+    this->__vftable_BSReloadShaderI_ = vtbl_141b41758;
+    (*(void**)&static_cast<ImageSpaceEffect&>(*this)) = vtbl_141b41768;
+    this->depthTexture = 0;
+    this->unk1B0 = -1;
+    *(long long*)&this->unk1B4 = 0;
+    this->unk1BC = 0;
+    this->unk1C0 = 0;
+    this->unk1C8 = 0;
+    this->unk1D0 = -1;
+    *(long long*)&this->unk1D4 = 0;
+    this->unk1DC = 0;
+    this->unk1E0 = 0;
+    this->name = "BGSLensFlareVisibilityPass";
+    this->originalShaderName = "LensFlare";
+    NiTArray_SetSize(&this->effectTextures, 2);
+    RESERVE((char*)&this->psConstantNames, 0x10);
+    PUSH_NAME((char*)&this->psConstantNames, "ScreenSpaceLightPos");
+    PUSH_NAME((char*)&this->psConstantNames, "ScreenSpaceLightPos[1]");
+    PUSH_NAME((char*)&this->psConstantNames, "ScreenSpaceLightPos[2]");
+    PUSH_NAME((char*)&this->psConstantNames, "ScreenSpaceLightPos[3]");
+    PUSH_NAME((char*)&this->psConstantNames, "ScreenSpaceLightPos[4]");
+    PUSH_NAME((char*)&this->psConstantNames, "ScreenSpaceLightPos[5]");
+    PUSH_NAME((char*)&this->psConstantNames, "ScreenSpaceLightPos[6]");
+    PUSH_NAME((char*)&this->psConstantNames, "ScreenSpaceLightPos[7]");
+    PUSH_NAME((char*)&this->psConstantNames, "ScreenSpaceLightPos[8]");
+    PUSH_NAME((char*)&this->psConstantNames, "ScreenSpaceLightPos[9]");
+    PUSH_NAME((char*)&this->psConstantNames, "ScreenSpaceLightPos[10]");
+    PUSH_NAME((char*)&this->psConstantNames, "ScreenSpaceLightPos[11]");
+    PUSH_NAME((char*)&this->psConstantNames, "ScreenSpaceLightPos[12]");
+    PUSH_NAME((char*)&this->psConstantNames, "ScreenSpaceLightPos[13]");
+    PUSH_NAME((char*)&this->psConstantNames, "ScreenSpaceLightPos[14]");
+    PUSH_NAME((char*)&this->psConstantNames, "ScreenSpaceLightPos[15]");
+    PUSH_NAME((char*)&this->samplerNames, "DepthSampler");
+    ImageSpaceTexture_SetTextureRenderTarget(&this->depthTexture, 0x28);
+    ImageSpaceEffect_SetEffectTexture((ImageSpaceEffect*)&(*(void**)&static_cast<ImageSpaceEffect&>(*this)), 0, &this->depthTexture, 0);
+    this->version = 1;
+    // loads shader programs (BSImagespaceShader::LoadShaders)
+    this->BSImagespaceShader::LoadShaders();
     return this;
 }
 

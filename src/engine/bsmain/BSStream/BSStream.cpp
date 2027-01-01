@@ -210,14 +210,6 @@ struct ScopedObj {
 };
 }
 // sub_140fd1500 -- sub_140ee3f50(self); self->+0x2a8 = 0; tail-call sub_140ee7040(self).
-namespace {
-// Struct_140fd1500_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140fd1500_self {
-    unsigned char _pad_0[0x2A8];
-    unsigned long long unk2A8;  // 2A8
-};
-static_assert(sizeof(Struct_140fd1500_self) == 0x2B0, "Struct_140fd1500_self layout");
-}
 extern "C" void NiStream_RemoveAllObjects(void* self);
 namespace {
 // Struct_140fd1a80_loaderRegistry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -607,9 +599,9 @@ unsigned char BSStream::Load_140fd1530(const char* path, void** stream /* src: G
 // sub_140fd1500 -- sub_140ee3f50(self); self->+0x2a8 = 0; tail-call sub_140ee7040(self).
 void BSStream::FreeAllObjects() {
     SKD_FN(140fd1500);
-    Struct_140fd1500_self* self = (Struct_140fd1500_self*)this;
+    BSStream* self = (BSStream*)this;
     NiStream_RemoveAllObjects(self);
-    self->unk2A8 = 0;
+    (*(unsigned long long*)&self->linkIndex) = 0;
     ((void (*)(void* self))NiStream_FreeLoadData)(self);
 }
 

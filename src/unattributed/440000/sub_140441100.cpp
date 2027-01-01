@@ -17,28 +17,24 @@ extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor();  // 140ce0f30
 
-extern "C" void sub_140441100(volatile long*** holder /* src: GUESS (medium) */) {
-    try {
-        volatile long** entries = *holder;  // src: GUESS (medium)
-        unsigned* count = &((Struct_140441100_holder*)holder)->count;  // src: GUESS (medium)
-        if (*holder) {
-            if (*count) {
-                size_t remaining = *count;  // src: GUESS (medium)
-                do {
-                    NiRefObject* entry = (NiRefObject*)*entries;  // src: GUESS (medium)
-                    // Drop one reference; the last release runs the object's vtable destructor slot.
-                    if (entry && _InterlockedExchangeAdd((volatile long*)&entry->_refCount, -1) == 1)
-                        entry->DeleteThis();
-                    ++entries;
-                    --remaining;
-                } while (remaining);
-            }
-            BSTArrayHeapAllocator_Deallocate(holder);
-            *count = 0;
+extern "C" void sub_140441100(volatile long*** holder /* src: GUESS (medium) */) throw(...) {
+    volatile long** entries = *holder;  // src: GUESS (medium)
+    unsigned* count = &((Struct_140441100_holder*)holder)->count;  // src: GUESS (medium)
+    if (*holder) {
+        if (*count) {
+            size_t remaining = *count;  // src: GUESS (medium)
+            do {
+                NiRefObject* entry = (NiRefObject*)*entries;  // src: GUESS (medium)
+                // Drop one reference; the last release runs the object's vtable destructor slot.
+                if (entry && _InterlockedExchangeAdd((volatile long*)&entry->_refCount, -1) == 1)
+                    entry->DeleteThis();
+                ++entries;
+                --remaining;
+            } while (remaining);
         }
-        BSTArrayBase_dtor_e0ca0();
-    } catch (...) {
-        throw;
+        BSTArrayHeapAllocator_Deallocate(holder);
+        *count = 0;
     }
+    BSTArrayBase_dtor_e0ca0();
     BSTArrayHeapAllocator_dtor();
 }

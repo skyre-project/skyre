@@ -3,8 +3,8 @@
 // node+0x38 (prev). Returns the node (unlinked) or 0 when the list is empty.
 #include "types/BSAudioMessageListNode.h"
 #include "types/BSAudioMessageList.h"
-#include "types/Struct_140ccdc90.h"
-extern "C" Struct_140ccdc90* sub_140cd4d50(BSAudioMessageList* list /* src: GUESS (medium) */) {
+#include "types/BSSoundMessage.h"
+extern "C" BSSoundMessage* sub_140cd4d50(BSAudioMessageList* list /* src: GUESS (medium) */) {
     BSAudioMessageListNode* node = list->head;  // src: GUESS (medium)
     if (!node && !list->tail)
         return nullptr;
@@ -19,5 +19,5 @@ extern "C" Struct_140ccdc90* sub_140cd4d50(BSAudioMessageList* list /* src: GUES
         node->next = 0;
         node->prev = 0;
     }
-    return (Struct_140ccdc90*)node;
+    return (BSSoundMessage*)node;
 }

@@ -11,10 +11,6 @@ static_assert(sizeof(Struct_140507300_slot) == 0x8, "Struct_140507300_slot layou
 
 extern "C" void BSResource_DAP_Deallocate(void* p);  // 140ecf9a0
 
-extern "C" void sub_140507300(Struct_140507300_slot* slot /* src: GUESS (low) */) {
-    try {
-        BSResource_DAP_Deallocate(slot->allocation);
-    } catch (...) {
-        throw;
-    }
+extern "C" void sub_140507300(Struct_140507300_slot* slot /* src: GUESS (low) */) throw(...) {
+    BSResource_DAP_Deallocate(slot->allocation);
 }

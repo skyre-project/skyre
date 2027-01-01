@@ -124,14 +124,10 @@ extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...)
 // sub_140554780: IAnimationGraphManagerLoadingTask ctor (vtables, vector-ctor of 2 at +0x98, then base dtor tail-call)
 long long IAnimationGraphManagerLoadingTask::Construct_140554780() {
     SKD_FN(140554780);
-    try {
-        *(void**)this = IAnimationGraphManagerLoadingTask_vftable;
-        this->__vftable_BSResource__IEntryDB__PostFlushNotify_ = IAnimationGraphManagerLoadingTask_vftable_BSResource_IEntryDB_PostFlushNotify;
-        CRT_EHVectorDestructorIterator((long long*)this + 0x13, 0x118, 2, (void (*)(void*))QueueData_dtor);
-        return ((BShkbHkxDB__QueuedHandles*)this)->QueuedHandles_140bc55e0();
-    } catch (...) {
-        throw;
-    }
+    *(void**)this = IAnimationGraphManagerLoadingTask_vftable;
+    this->__vftable_BSResource__IEntryDB__PostFlushNotify_ = IAnimationGraphManagerLoadingTask_vftable_BSResource_IEntryDB_PostFlushNotify;
+    CRT_EHVectorDestructorIterator((long long*)this + 0x13, 0x118, 2, (void (*)(void*))QueueData_dtor);
+    return ((BShkbHkxDB__QueuedHandles*)this)->QueuedHandles_140bc55e0();
 }
 
 // sub_1405547e0  name: IAnimationGraphManagerLoadingTask::Process  // src: LE_MAP (?Process@IAnimationGraphManagerLoadingTask@@UAE_NXZ, matched by vtable slot 0x5 of AnimationSystemUtils::QueuedReferenceAnimationTask +2 more)

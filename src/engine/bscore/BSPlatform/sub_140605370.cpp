@@ -27,23 +27,19 @@ extern "C" int* BSPlatform_ContentId_assign(void* dst, void* src);  // 14058ef50
 extern "C" void* BSPlatform_ContentId_ctor_5ac80(void* self);  // 14125ac80
 extern "C" char* DAT_1431e0138;
 
-extern "C" int* sub_140605370(Struct_140605370_self* self /* src: GUESS (low) */, int* out /* src: GUESS (medium) */) {
+extern "C" int* sub_140605370(Struct_140605370_self* self /* src: GUESS (low) */, int* out /* src: GUESS (medium) */) throw(...) {
     volatile int state = 0;  // src: GUESS (low) -- stays volatile, marks progress for the unwind path
-    try {
-        BSPlatform_ContentId_ctor_5ac80(out);  // src: GUESS (low)
-        state = 1;
-        int kind = ((Struct_140605370_DAT_1431e0138*)g_pBSPlatform_BSBethesdaPlatform)->platformKind;  // src: GUESS (medium) -- selects which sub-object to copy
-        if (kind == 6) {
-            BSPlatform_ContentId_assign(out, &self->unk28);  // src: GUESS (low)
-            return out;  // src: GUESS (low)
-        }
-        if (kind == 7) {
-            BSPlatform_ContentId_assign(out, self);  // src: GUESS (low)
-            return out;  // src: GUESS (low)
-        }
-        BSPlatform_ContentId_assign(out, &self->unk50);  // src: GUESS (low)
+    BSPlatform_ContentId_ctor_5ac80(out);  // src: GUESS (low)
+    state = 1;
+    int kind = ((Struct_140605370_DAT_1431e0138*)g_pBSPlatform_BSBethesdaPlatform)->platformKind;  // src: GUESS (medium) -- selects which sub-object to copy
+    if (kind == 6) {
+        BSPlatform_ContentId_assign(out, &self->unk28);  // src: GUESS (low)
         return out;  // src: GUESS (low)
-    } catch (...) {
-        throw;
     }
+    if (kind == 7) {
+        BSPlatform_ContentId_assign(out, self);  // src: GUESS (low)
+        return out;  // src: GUESS (low)
+    }
+    BSPlatform_ContentId_assign(out, &self->unk50);  // src: GUESS (low)
+    return out;  // src: GUESS (low)
 }

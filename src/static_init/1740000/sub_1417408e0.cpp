@@ -8,14 +8,10 @@ extern "C" char* DAT_1421a37b0;
 extern "C" void NiTMapBase_RemoveAll_d6f00(void** self);  // 1401d6f00
 extern "C" void crt_NiFree(char* a);  // 140eaca30
 
-extern "C" void sub_1417408e0() {
-    try {
-        g_NiTMapBase_20_6_int = NiTMap_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_20_6_int_vftable;
-        NiTMapBase_RemoveAll_d6f00(&g_NiTMapBase_20_6_int);
-        g_NiTMapBase_20_6_int = NiTMapBase_20_6_int_vftable;
-        NiTMapBase_RemoveAll_d6f00(&g_NiTMapBase_20_6_int);
-        crt_NiFree(DAT_1421a37b0);
-    } catch (...) {
-        throw;
-    }
+extern "C" void sub_1417408e0() throw(...) {
+    g_NiTMapBase_20_6_int = NiTMap_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_20_6_int_vftable;
+    NiTMapBase_RemoveAll_d6f00(&g_NiTMapBase_20_6_int);
+    g_NiTMapBase_20_6_int = NiTMapBase_20_6_int_vftable;
+    NiTMapBase_RemoveAll_d6f00(&g_NiTMapBase_20_6_int);
+    crt_NiFree(DAT_1421a37b0);
 }

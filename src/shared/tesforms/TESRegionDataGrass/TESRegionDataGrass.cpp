@@ -74,25 +74,21 @@ TESRegionDataGrass* TESRegionDataGrass::Construct_14024ffe0(TESRegionDataGrass* 
 // Ctor: base init, vtable store, conditional allocation/lookup stored at +0x10; returns this.
 TESRegionDataGrass* TESRegionDataGrass::Construct_140250040(char* src /* src: GUESS (medium) */) {
     SKD_FN(140250040);
-    try {
-        TESRegionData_ctor_4fe90((char*)this, src);  // src: GUESS (low)
-        // install the grass vtable
-        (*(void**)this) = TESRegionDataGrass_vftable;
-        void* payload;  // src: GUESS (low)
-        // virtual slot 3 on src returns a type code; 6 takes the list-building path
-        if (((unsigned int (*)(char*))(*(TESRegionDataGrass_vtbl**)src)->GetType)(src) == 6) {
-            payload = TESRegionGrassObjectList_Copy((TESRegionGrassObjectList*)((Struct_140250040_src*)src)->grassList, 0);  // BuildGrassObjectList
-        } else {
-            // one-time init of the memory manager before the first allocation
-            payload = MemoryManager::Instance().Allocate(0x20, 0, 0);  // MemoryManager::GetThreadScrapHeap
-            if (payload)
-                payload = TESRegionGrassObjectList_ctor(payload, true);
-        }
-        *(void**)&this->objects = payload;
-        return this;  // src: GUESS (low)
-    } catch (...) {
-        throw;
+    TESRegionData_ctor_4fe90((char*)this, src);  // src: GUESS (low)
+    // install the grass vtable
+    (*(void**)this) = TESRegionDataGrass_vftable;
+    void* payload;  // src: GUESS (low)
+    // virtual slot 3 on src returns a type code; 6 takes the list-building path
+    if (((unsigned int (*)(char*))(*(TESRegionDataGrass_vtbl**)src)->GetType)(src) == 6) {
+        payload = TESRegionGrassObjectList_Copy((TESRegionGrassObjectList*)((Struct_140250040_src*)src)->grassList, 0);  // BuildGrassObjectList
+    } else {
+        // one-time init of the memory manager before the first allocation
+        payload = MemoryManager::Instance().Allocate(0x20, 0, 0);  // MemoryManager::GetThreadScrapHeap
+        if (payload)
+            payload = TESRegionGrassObjectList_ctor(payload, true);
     }
+    *(void**)&this->objects = payload;
+    return this;  // src: GUESS (low)
 }
 
 // sub_1402500f0  name: TESRegionDataGrass::~TESRegionDataGrass  // src: FO4_PDB (TESRegionDataGrass::~TESRegionDataGrass, Diaphora partial match (Same KOKA hash and MD-Index, ratio 0.944), agrees with candidate rank 1)
@@ -150,17 +146,13 @@ char TESRegionDataGrass::LoadRegionDataGrass(TESFile* apFile /* name src: FO4_PD
 // Allocates and constructs a TESRegionDataGrass-style object from a1; returns it or nullptr.
 TESRegionDataGrass* TESRegionDataGrass::Copy() {
     SKD_FN(1402502f0);
-    try {
-        TESRegionDataGrass* copy = (TESRegionDataGrass*)MemoryManager::Instance().Allocate(0x18, 0, false);  // src: GUESS (medium)
-        if (!copy)
-            return nullptr;
-        TESRegionData_ctor_4fe90((char*)copy, (char*)this);  // src: GUESS (low)
-        (*(void**)(copy)) = TESRegionDataGrass_vftable;
-        copy->objects = TESRegionGrassObjectList_Copy((TESRegionGrassObjectList*)(*(void**)&this->objects), 0);  // src: GUESS (low)
-        return copy;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    TESRegionDataGrass* copy = (TESRegionDataGrass*)MemoryManager::Instance().Allocate(0x18, 0, false);  // src: GUESS (medium)
+    if (!copy)
+        return nullptr;
+    TESRegionData_ctor_4fe90((char*)copy, (char*)this);  // src: GUESS (low)
+    (*(void**)(copy)) = TESRegionDataGrass_vftable;
+    copy->objects = TESRegionGrassObjectList_Copy((TESRegionGrassObjectList*)(*(void**)&this->objects), 0);  // src: GUESS (low)
+    return copy;  // src: GUESS (low)
 }
 
 // sub_140250390  name: TESRegionDataGrass::Blend  // src: LE_MAP (by vtable slot, confidence: high: slot 0x5 of TESRegionData; the LE vtable of the class has the same number of slots and this function there; 3 of 3 other sourced functions in this slot have the name)

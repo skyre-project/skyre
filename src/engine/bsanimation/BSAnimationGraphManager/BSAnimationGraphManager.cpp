@@ -8,7 +8,6 @@
 #include "types/BSTAnimationGraphDataChannel.h"
 #include "types/BSAnimationGraphChannel.h"
 #include "types/Struct_140bc0e70.h"
-#include "types/Struct_140547a50.h"
 #include "types/_nested.h"
 #include "types/Struct_140bc2bb0.h"
 #include "types/BSAnimationGraphManager.h"
@@ -24,6 +23,7 @@
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 #include "array_element.h"
+#include "creator_managers.h"
 
 namespace {
 // Struct_140547a50_cur_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -165,15 +165,6 @@ struct Struct_140bc0e70_request {
     int count;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bc0e70_request) == 0x14, "Struct_140bc0e70_request layout");
-}
-
-namespace {
-// Struct_140bc1230_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140bc1230_unk00 {
-    unsigned char _pad_0[0x2A08];
-    int initThreadEpoch;  // 2A08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140bc1230_unk00) == 0x2A0C, "Struct_140bc1230_unk00 layout");
 }
 
 namespace {
@@ -447,7 +438,6 @@ extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" char sub_140bc1860(long long self, long long a3, int idx, void* key, void* out);
 extern "C" char AnimationClipDataSingleton_GetClipInformation(long long reg, void* key, void* elem, void* out);  // 14053fa80
-extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" long long DAT_1431e09f0;
 extern "C" char vtbl_1417efb40[];
 extern "C" char vtbl_1417e1408[];
@@ -687,18 +677,7 @@ struct ScrapGuard {
 }
 extern "C" unsigned char BShkbAnimationGraph_SaveImpl(void* p, AnimationStreamSaveGame* v, unsigned char f);  // 140bd0690
 extern "C" unsigned char BShkbAnimationGraph_LoadGame(long long, AnimationStreamLoadGame*);  // 140bd1690
-extern "C" void sub_1417b06a0();
-extern "C" void crt_Init_thread_header(void*);  // 1415a7d0c
-extern "C" void crt_Init_thread_footer(void*);  // 1415a7cac
-extern "C" int crt_atexit(void (*)());  // 1415a7930
 extern "C" unsigned _tls_index;
-extern "C" char DAT_143267388[];
-extern "C" long long DAT_14326738c;
-extern "C" unsigned DAT_143267394;
-extern "C" long long DAT_143267398;
-extern "C" long long DAT_143267460;
-extern "C" int DAT_143267468;
-extern "C" char DAT_1420c5a30[];
 namespace {
 struct LockGuard_140bc1230 {
     char* v;
@@ -910,7 +889,7 @@ extern "C" void sub_140bc3410(void* obj, void* a3, void* out);
 // &results) into a local scrap array of 0x20-byte entries, then for every entry resolves its key (sub_14053fa80 against the
 // global registry) to a (ptr, ptr) pair and, if both are non-null, appends {ptr0, ptr1, f(+8), f(+0x10), byte(+0x18)} to a4.
 // Returns whether anything was appended. Cleans up the local array (element dtors sub_140eb1100, free, size reset).
-char BSAnimationGraphManager::GetClipInfoFromEvent(int flags /* src: GUESS (low) */, long long scope /* src: GUESS (low) */, Struct_140547a50* outArr /* src: GUESS (medium) */) {
+char BSAnimationGraphManager::GetClipInfoFromEvent(int flags /* src: GUESS (low) */, long long scope /* src: GUESS (low) */, clib::BSScrapArray<void>* outArr /* src: GUESS (medium) */) {
     SKD_FN(140547a50);
     char result = 0;  // src: GUESS (high) returned as the "appended" flag
     ScrapArr sa;  // src: GUESS (medium) local scrap array of 0x20-byte entries
@@ -942,10 +921,10 @@ char BSAnimationGraphManager::GetClipInfoFromEvent(int flags /* src: GUESS (low)
                         Functor g;  // src: GUESS (medium) functor for the append reserve call
                         g.vt = vtbl_1417efb40;
                         g.owner = outArr;
-                        unsigned slot = BSTArrayBase_AddUninitialized(&((Struct_140547a50_outArr*)outArr)->entryCount, &g, outArr->unk10, 0x20);  // src: GUESS (medium) index of appended slot
+                        unsigned slot = BSTArrayBase_AddUninitialized(&((Struct_140547a50_outArr*)outArr)->entryCount, &g, (*(int32_t*)&outArr->capacity), 0x20);  // src: GUESS (medium) index of appended slot
                         g.vt = vtbl_1417e1408;
                         if (slot != 0xFFFFFFFFu) {
-                            Struct_140547a50_dst* dst = &((Struct_140547a50_dst*)outArr->unk08)[slot];  // src: GUESS (medium) destination record
+                            Struct_140547a50_dst* dst = &((Struct_140547a50_dst*)outArr->data)[slot];  // src: GUESS (medium) destination record
                             dst->unk00 = ptr0;
                             dst->unk08 = ptr1;
                             dst->fieldX = fieldX;
@@ -961,13 +940,11 @@ char BSAnimationGraphManager::GetClipInfoFromEvent(int flags /* src: GUESS (low)
             ++elem;
         }
     }
-    BSFixedString_Release((clib::BSFixedString*)&key);
     if (sa.data) {
         if (sa.size) {
             u64 remaining = sa.size;  // src: GUESS (high) loop counter for element dtors
             char* it = (char*)sa.data;  // src: GUESS (high) walks entries for destruction
             do {
-                BSFixedString_Release((clib::BSFixedString*)it);
                 it += 0x20;
                 --remaining;
             } while (remaining);
@@ -1285,7 +1262,6 @@ int BSAnimationGraphManager::sub_140550ec0(long long* outKey /* src: GUESS (low)
                             }
                         }
                     L16:
-                        BSFixedString_Release((clib::BSFixedString*)&tmpList);
                         outObj->isFound = found;
                         keepGoing = 0;
                     } else {
@@ -1729,26 +1705,15 @@ unsigned char BSAnimationGraphManager::Load(AnimationStreamLoadGame* visitor /* 
                 else
                     allMatched = 0;
             } else {
-                if (BSAnimationGraphManager_Load_guard > ((Struct_140bc1230_unk00*)tlsSlot->graph)->initThreadEpoch) {
-                    crt_Init_thread_header(&BSAnimationGraphManager_Load_guard);
-                    if (BSAnimationGraphManager_Load_guard == -1) {
-                        memset(BSAnimationGraphManager_Load_static_data, 0, 0xe0);
-                        BSAnimationGraphManager_Load_static_qword = 0;
-                        BSAnimationGraphManager_Load_static_int = 0;
-                        BSAnimationGraphManager_Load_static_qword_2 = (long long)AutoRegisterCreator_StaticInit_de320_static_data;
-                        BSAnimationGraphManager_Load_static_qword_3 = 0;
-                        crt_atexit(sub_1417b06a0);
-                        crt_Init_thread_footer(&BSAnimationGraphManager_Load_guard);
-                    }
-                }
+                creator_managers::AnimationGraphLoadScrappers* animationGraphLoadScrappers = creator_managers::AnimationGraphLoadScrappers::GetSingleton();
                 int hash;  // src: GUESS (low)
                 BSCRC32_CRC_8Bytes((unsigned*)&hash, handle.v);
-                if (BSAnimationGraphManager_Load_static_qword_3) {
-                    Struct_140bc1230_bucket* bucket = &((Struct_140bc1230_bucket*)BSAnimationGraphManager_Load_static_qword_3)[(hash & (unsigned)(BSAnimationGraphManager_Load_static_qword - 1))];  // src: GUESS (low)
+                if (((long long)animationGraphLoadScrappers->creators.entries)) {
+                    Struct_140bc1230_bucket* bucket = &((Struct_140bc1230_bucket*)((long long)animationGraphLoadScrappers->creators.entries))[(hash & (unsigned)((*(long long*)&animationGraphLoadScrappers->creators.capacity) - 1))];  // src: GUESS (low)
                     if (bucket->next) {
                         while (bucket->key != handle.v) {
                             bucket = bucket->next;
-                            if ((long long*)bucket == (long long*)BSAnimationGraphManager_Load_static_qword_2)
+                            if ((long long*)bucket == (long long*)((long long)animationGraphLoadScrappers->creators.sentinel))
                                 goto L21;
                         }
                         Struct_14054bcd0_slot* entry = bucket->streamEntry;  // src: GUESS (low)

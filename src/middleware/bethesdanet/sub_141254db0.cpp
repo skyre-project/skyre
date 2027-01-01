@@ -18,19 +18,15 @@ extern "C" Rec* BSPlatform_ContentId_ContentId_Copy(Rec* dst, const Rec* src);  
 extern "C" void BSPlatform_ContentId_dtor(char* self);  // 14125ad10
 extern "C" unsigned int BSPlatform_BSBethesdaPlatform_operation_AndWait_c3e80(void* self, void* rec);  // 1412c3e80
 
-extern "C" unsigned int sub_141254db0(Struct_141254db0_a1* self /* src: GUESS (medium) */, Rec* object /* src: GUESS (low) */) {
+extern "C" unsigned int sub_141254db0(Struct_141254db0_a1* self /* src: GUESS (medium) */, Rec* object /* src: GUESS (low) */) throw(...) {
     unsigned int result;
-    try {
-        Rec tmp;
-        if (((char*)self)[9] && self->modsService) {
-            Rec* r = BSPlatform_ContentId_ContentId_Copy(&tmp, object);
-            result = BSPlatform_BSBethesdaPlatform_operation_AndWait_c3e80(self->modsService, r);
-        } else {
-            result = 4;
-        }
-        BSPlatform_ContentId_dtor((char*)object);
-    } catch (...) {
-        throw;
+    Rec tmp;
+    if (((char*)self)[9] && self->modsService) {
+        Rec* r = BSPlatform_ContentId_ContentId_Copy(&tmp, object);
+        result = BSPlatform_BSBethesdaPlatform_operation_AndWait_c3e80(self->modsService, r);
+    } else {
+        result = 4;
     }
+    BSPlatform_ContentId_dtor((char*)object);
     return result;
 }

@@ -37,15 +37,6 @@ struct Elem8 {
 };
 }
 // sub_1402a8af0 -- constructor: zero the dword at +4.
-namespace {
-// Struct_1402a8af0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402a8af0_self {
-    unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
-};
-static_assert(sizeof(Struct_1402a8af0_self) == 0x8, "Struct_1402a8af0_self layout");
-}
-
 // sub_140f90850  name: NiLinFloatKey::CreateFromStream  // src: FO4_PDB (?CreateFromStream@NiLinFloatKey@@KAPEAVNiAnimationKey@@AEAVNiStream@@I@Z, best candidate within its source file (tools: small pool), confidence: medium: score 8.3, 5.5 above the next one)
 // Allocates a count-prefixed array of a2 qwords via the MM allocator, runs ctor helper per element, returns element base.
 // static
@@ -155,7 +146,7 @@ bool NiLinFloatKey::Insert(float keyTime /* src: GUESS (high) */, void* keysPtr_
 // sub_1402a8af0 -- constructor: zero the dword at +4.
 char* NiLinFloatKey::Construct_1402a8af0() {
     SKD_FN(1402a8af0);
-    Struct_1402a8af0_self* self = (Struct_1402a8af0_self*)this;
+    NiLinFloatKey* self = (NiLinFloatKey*)this;
     self->unk04 = 0;
     return (char*)self;
 }

@@ -16,18 +16,14 @@ static_assert(sizeof(Struct_14141d1f0_a1) == 0x28, "Struct_14141d1f0_a1 layout")
 extern "C" unsigned long long bnet_StringLength(void*);  // 14128eb90
 extern "C" void FixedStringW_AssignFromChar(void*, void*, unsigned long long);  // 14141ffa0
 
-extern "C" void* sub_14141d1f0(Struct_14141d1f0_a1* self, void* object /* src: GUESS (low) */) {
-    try {
-        self->first = 0;
-        self->last = 0;
-        self->end = 0;
-        self->unk18 = 0;
-        self->unk20 = 0;
-        self->last = *(volatile unsigned long long*)&self->first;
-        unsigned long long n = bnet_StringLength(object);
-        FixedStringW_AssignFromChar(self, object, n + 1);
-    } catch (...) {
-        throw;
-    }
+extern "C" void* sub_14141d1f0(Struct_14141d1f0_a1* self, void* object /* src: GUESS (low) */) throw(...) {
+    self->first = 0;
+    self->last = 0;
+    self->end = 0;
+    self->unk18 = 0;
+    self->unk20 = 0;
+    self->last = *(volatile unsigned long long*)&self->first;
+    unsigned long long n = bnet_StringLength(object);
+    FixedStringW_AssignFromChar(self, object, n + 1);
     return self;
 }

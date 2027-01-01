@@ -15,7 +15,7 @@ struct Elem968 {
 };
 }
 
-extern "C" Elem968* sub_14140fdf0(Elem968** vec /* src: GUESS (low) */, Elem968* place /* src: GUESS (medium) */, Elem968* val /* src: GUESS (low) */) {
+extern "C" Elem968* sub_14140fdf0(Elem968** vec /* src: GUESS (low) */, Elem968* place /* src: GUESS (medium) */, Elem968* val /* src: GUESS (low) */) throw(...) {
     Elem968* first = vec[0];
     ptrdiff_t off = place - first;
     ptrdiff_t old_size = vec[1] - first;
@@ -38,39 +38,35 @@ extern "C" Elem968* sub_14140fdf0(Elem968** vec /* src: GUESS (low) */, Elem968*
     size_t byte_off = (size_t)off * sizeof(Elem968);
     char* ins_ptr = new_vec + byte_off;
 
-    try {
-        bnet_Messages_MessagePart_MessagePart_MoveMembers((__int64)ins_ptr, (__int64)val);
-        Elem968* last = vec[1];
-        if (place == last) {
-            Elem968* cur = vec[0];
-            if (cur != last) {
-                ptrdiff_t diff = new_vec - (char*)cur;
-                do {
-                    bnet_Messages_MessagePart_MessagePart_MoveMembers((__int64)((char*)cur + diff), (__int64)cur);
-                    ++cur;
-                } while (cur != last);
-            }
-        } else {
-            Elem968* cur = vec[0];
-            if (cur != place) {
-                ptrdiff_t diff = new_vec - (char*)cur;
-                do {
-                    bnet_Messages_MessagePart_MessagePart_MoveMembers((__int64)((char*)cur + diff), (__int64)cur);
-                    ++cur;
-                } while (cur != place);
-                last = vec[1];
-            }
-            if (place != last) {
-                Elem968* p = place;
-                ptrdiff_t diff = (new_vec + byte_off + sizeof(Elem968)) - (char*)p;
-                do {
-                    bnet_Messages_MessagePart_MessagePart_MoveMembers((__int64)((char*)p + diff), (__int64)p);
-                    ++p;
-                } while (p != last);
-            }
+    bnet_Messages_MessagePart_MessagePart_MoveMembers((__int64)ins_ptr, (__int64)val);
+    Elem968* last = vec[1];
+    if (place == last) {
+        Elem968* cur = vec[0];
+        if (cur != last) {
+            ptrdiff_t diff = new_vec - (char*)cur;
+            do {
+                bnet_Messages_MessagePart_MessagePart_MoveMembers((__int64)((char*)cur + diff), (__int64)cur);
+                ++cur;
+            } while (cur != last);
         }
-    } catch (...) {
-        throw;
+    } else {
+        Elem968* cur = vec[0];
+        if (cur != place) {
+            ptrdiff_t diff = new_vec - (char*)cur;
+            do {
+                bnet_Messages_MessagePart_MessagePart_MoveMembers((__int64)((char*)cur + diff), (__int64)cur);
+                ++cur;
+            } while (cur != place);
+            last = vec[1];
+        }
+        if (place != last) {
+            Elem968* p = place;
+            ptrdiff_t diff = (new_vec + byte_off + sizeof(Elem968)) - (char*)p;
+            do {
+                bnet_Messages_MessagePart_MessagePart_MoveMembers((__int64)((char*)p + diff), (__int64)p);
+                ++p;
+            } while (p != last);
+        }
     }
 
     std_vector_Change_array_11bd0((char*)vec, new_vec, new_size, new_cap);

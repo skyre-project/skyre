@@ -19,28 +19,24 @@ extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 
-extern "C" void sub_1411f7590(clib::BSTArray<void>* arrayHolder /* src: GUESS (medium) */) {
-    try {
-        void** entries = (void**)arrayHolder->data;  // src: GUESS (medium)
-        unsigned int* count = &arrayHolder->size;  // src: GUESS (medium)
-        if (entries) {
-            if (*count) {
-                ptrdiff_t remaining = (unsigned int)*count;  // src: GUESS (medium)
-                do {
-                    Struct_1411f7590_entry* entry = (Struct_1411f7590_entry*)*entries;  // src: GUESS (medium)
-                    // refcount at +0x28; drop our reference and destroy the entry on the last release
-                    if (entry && _InterlockedExchangeAdd((volatile long*)&entry->refCount, -1) == 1)
-                        ((PolymorphicObject*)entry)->DeletingDtor(1);  // vtbl slot 0: destroy
-                    ++entries;
-                    --remaining;
-                } while (remaining);
-            }
-            BSTArrayHeapAllocator_Deallocate(arrayHolder);
-            *count = 0;
+extern "C" void sub_1411f7590(clib::BSTArray<void>* arrayHolder /* src: GUESS (medium) */) throw(...) {
+    void** entries = (void**)arrayHolder->data;  // src: GUESS (medium)
+    unsigned int* count = &arrayHolder->size;  // src: GUESS (medium)
+    if (entries) {
+        if (*count) {
+            ptrdiff_t remaining = (unsigned int)*count;  // src: GUESS (medium)
+            do {
+                Struct_1411f7590_entry* entry = (Struct_1411f7590_entry*)*entries;  // src: GUESS (medium)
+                // refcount at +0x28; drop our reference and destroy the entry on the last release
+                if (entry && _InterlockedExchangeAdd((volatile long*)&entry->refCount, -1) == 1)
+                    ((PolymorphicObject*)entry)->DeletingDtor(1);  // vtbl slot 0: destroy
+                ++entries;
+                --remaining;
+            } while (remaining);
         }
-        BSTArrayBase_dtor_e0ca0(count);
-        BSTArrayHeapAllocator_dtor(arrayHolder);
-    } catch (...) {
-        throw;
+        BSTArrayHeapAllocator_Deallocate(arrayHolder);
+        *count = 0;
     }
+    BSTArrayBase_dtor_e0ca0(count);
+    BSTArrayHeapAllocator_dtor(arrayHolder);
 }

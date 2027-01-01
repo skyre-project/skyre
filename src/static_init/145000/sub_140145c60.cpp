@@ -18,19 +18,15 @@ extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 
-extern "C" BGSKeyword* /* src: LE_MAP */ sub_140145c60(void) {
+extern "C" BGSKeyword* /* src: LE_MAP */ sub_140145c60(void) throw(...) {
     u64 idx = g_tls_index;  // src: GUESS (confidence: low) (read off the code: idx -> u64)
     ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)((char*)__readgsqword(0x58) + idx * 8);
     if (Papyrus_ObjectReference_Say_guard > tls->initThreadEpoch) {
-        try {
-            crt_Init_thread_header(&Papyrus_ObjectReference_Say_guard);
-            if (Papyrus_ObjectReference_Say_guard == -1) {
-                BGSDefaultObjectManager_ctor((void**)g_BGSDefaultObjectManager);
-                crt_atexit(DestroyDefaultObjectManagerAtExit);
-                crt_Init_thread_footer(&Papyrus_ObjectReference_Say_guard);
-            }
-        } catch (...) {
-            throw;
+        crt_Init_thread_header(&Papyrus_ObjectReference_Say_guard);
+        if (Papyrus_ObjectReference_Say_guard == -1) {
+            BGSDefaultObjectManager_ctor((void**)g_BGSDefaultObjectManager);
+            crt_atexit(DestroyDefaultObjectManagerAtExit);
+            crt_Init_thread_footer(&Papyrus_ObjectReference_Say_guard);
         }
     }
     return (BGSKeyword*)(DAT_14219de05 ? DAT_14219d7c8 : 0);

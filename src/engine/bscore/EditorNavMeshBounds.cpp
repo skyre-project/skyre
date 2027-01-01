@@ -324,18 +324,14 @@ struct MeshBuilder {
 char* EditorNavMeshBounds::Construct_1411ed1d0() {
     SKD_FN(1411ed1d0);
     EditorNavMeshBounds* self /* src: GUESS (high) */ = this;
-    try {
-        self->unk00 = 0;
-        self->vertices = 0;
-        self->unk10 = 0;
-        ((char* (*)(void* a))BSTArrayBase_ctor)(&self->vertexCount);  // src: GUESS (low)
-        self->unk20 = 0;
-        self->triangles = 0;
-        self->unk30 = 0;
-        ((char* (*)(void* a))BSTArrayBase_ctor)(&self->triangleCount);  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    self->unk00 = 0;
+    self->vertices = 0;
+    self->unk10 = 0;
+    ((char* (*)(void* a))BSTArrayBase_ctor)(&self->vertexCount);  // src: GUESS (low)
+    self->unk20 = 0;
+    self->triangles = 0;
+    self->unk30 = 0;
+    ((char* (*)(void* a))BSTArrayBase_ctor)(&self->triangleCount);  // src: GUESS (low)
     return (char*)self;  // src: GUESS (low)
 }
 

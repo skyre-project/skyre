@@ -76,7 +76,7 @@ struct CombatInventoryItemMelee : public CombatInventoryItem {
     SKD_METHOD unsigned int CheckBusy(CombatController* apCombatController /* name src: FO4_PDB */);             // sub_14082d530
     SKD_METHOD CombatInventoryItemMelee* DeletingDtor(unsigned int flags);       // sub_14082f220
     static SKD_METHOD float CalculateScore_14082d3c0(Struct_14082d3c0* self_ /* src: GUESS (low) */, TESObjectWEAP* state /* src: GUESS (low) */); // sub_14082d3c0
-    SKD_METHOD unsigned GetObjectType_14082fad0();      // sub_14082fad0
+    __declspec(noinline) unsigned GetObjectType_14082fad0();      // sub_14082fad0
 };
 
 static_assert(sizeof(CombatInventoryItemMelee) == 0x38, "CombatInventoryItemMelee layout");

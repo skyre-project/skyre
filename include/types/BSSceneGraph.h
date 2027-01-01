@@ -120,7 +120,7 @@ struct BSSceneGraph : public NiNode {
     virtual void* GetRTTI() override;                   // slot 002  retail: sub_140ff4e40
     virtual SKD_METHOD float GetFarDistance();          // slot 03E  sub_140ff4b70
     virtual float GetNearDistance();                    // slot 03F
-    virtual SKD_METHOD void SetViewDistanceBasedOnFrameRate(float frameRate /* src: COMMONLIB (vtable param name) */); // slot 040  sub_140ff4bc0
+    virtual __declspec(noinline) void SetViewDistanceBasedOnFrameRate(float frameRate /* src: COMMONLIB (vtable param name) */); // slot 040  sub_140ff4bc0
 
     // flat union member was: const BSSceneGraph_vtbl* vtbl;                // classhdr: vtable access
 

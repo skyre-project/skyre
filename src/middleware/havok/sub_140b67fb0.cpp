@@ -4,7 +4,7 @@
 // entry first). Each non-null entry gets vtbl[1](entry, self), bracketed by
 // profiler zone markers ("TtentAddCb" begin / end) in the per-thread buffer.
 #include "types/hkpEntity.h"
-#include "types/Struct_140b4abb0.h"
+#include "types/hkpEntity__ExtendedListeners.h"
 #include "types/hkpRigidBody.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
@@ -43,15 +43,15 @@ extern "C" char DAT_1419c09c0[];  // zone-end name
 
 extern "C" void sub_140b67fb0(hkpEntity* entity) {
     hkpRigidBody* const self_ = (hkpRigidBody*)entity;
-    Struct_140b4abb0* extendedListeners = (Struct_140b4abb0*)*(long long*)&self_->extendedListeners;
+    hkpEntity__ExtendedListeners* extendedListeners = (hkpEntity__ExtendedListeners*)*(long long*)&self_->extendedListeners;
     if (extendedListeners == 0)
         return;
-    int lastIndex = (int)extendedListeners->entityListenerCount - 1;
+    int lastIndex = (int)extendedListeners->entityListeners.size - 1;
     if (lastIndex < 0)
         return;
     long long remaining = lastIndex;
     do {
-        if (((long long*)extendedListeners->entityListeners)[remaining] != 0) {
+        if (((long long*)extendedListeners->entityListeners.data)[remaining] != 0) {
             Struct_140b67fb0_tls* tls = (Struct_140b67fb0_tls*)TlsGetValue(hkMonitorStream_m_instance);
             void** pp = &((Struct_140b67fb0_tls_2*)tls)->writeCursor;
             Struct_140b67fb0_puVar2* monitorEntry = (Struct_140b67fb0_puVar2*)*pp;
@@ -60,7 +60,7 @@ extern "C" void sub_140b67fb0(hkpEntity* entity) {
                 monitorEntry->timestamp = __rdtsc();
                 *pp = (unsigned long long*)monitorEntry + 2;
             }
-            long long* listener = ((long long**)extendedListeners->entityListeners)[remaining];
+            long long* listener = ((long long**)extendedListeners->entityListeners.data)[remaining];
             ((void (*)(void*, long long))((void**)*(void**)listener)[1])(listener, (long long)entity);
 
             tls = (Struct_140b67fb0_tls*)TlsGetValue(hkMonitorStream_m_instance);

@@ -1,7 +1,7 @@
 // name: MenuCursor::UpdatePosition  // src: GUESS (confidence: medium) (calls GetCursorPos and converts to client coords, else clamps mouse deltas into state bounds)
 // sub_14117a340: cursor-relative or clamped mouse-delta update, then TLS-tagged call pair.
 #include "types/Struct_14092a1d0.h"
-#include "types/Struct_140352f10.h"
+#include "types/UI.h"
 #include "types/MenuCursorState.h"
 #include <windows.h>
 #include <intrin.h>
@@ -42,7 +42,7 @@ struct TagScope {
 };
 }
 
-extern "C" Struct_140352f10* sub_14117a340(MenuCursorState* state /* src: GUESS (medium) */, Struct_14092a1d0* delta /* src: GUESS (medium) */) {
+extern "C" void* sub_14117a340(MenuCursorState* state /* src: GUESS (medium) */, Struct_14092a1d0* delta /* src: GUESS (medium) */) {
     if (bBackgroundMouse_Controls) {
         // Cursor mode: store the position relative to the foreground window's client area.
         POINT cursorPos;  // src: GUESS (high)
@@ -80,5 +80,5 @@ extern "C" Struct_140352f10* sub_14117a340(MenuCursorState* state /* src: GUESS 
         void* record = BSInputEventPool_AddMouseEvent(g_BSInputDeviceManager_ctor_ptr, 1, 0, state->cursorX, state->cursorY, 0.0f, 0);  // src: GUESS (low)
         queueResult = UIMessageQueue_AddScaleformEvent(&base->cursorMenu, record);  // src: GUESS (low)
     }
-    return (Struct_140352f10*)queueResult;  // src: GUESS (low)
+    return (void*)queueResult;  // src: GUESS (low)
 }

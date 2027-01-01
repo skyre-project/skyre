@@ -1,5 +1,6 @@
 // NiPSysFieldMagnitudeCtlr: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiPSysFieldMagnitudeCtlr.h
+#include "ni_target_modifier.h"
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/NiObjectNET.h"
@@ -14,14 +15,6 @@
 namespace {
 struct Struct_140fafe20_node;
 }
-namespace {
-// Struct_140fafe20_ctx: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140fafe20_ctx {
-    unsigned char _pad_0[0x168];
-    Struct_140fafe20_node* modifierListHead;  // 168  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140fafe20_ctx) == 0x170, "Struct_140fafe20_ctx layout");
-}
 
 namespace {
 // Struct_140fafe20_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -30,15 +23,6 @@ struct Struct_140fafe20_unk00 {
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140fafe20_unk00) == 0x18, "Struct_140fafe20_unk00 layout");
-}
-
-namespace {
-// Struct_140fafe20_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140fafe20_entry {
-    unsigned char _pad_0[0x8];
-    Struct_140fafe20_entry* next;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140fafe20_entry) == 0x10, "Struct_140fafe20_entry layout");
 }
 
 namespace {
@@ -82,7 +66,6 @@ struct NiPSysFieldMagnitudeCtlr : NiPSysModifierFloatCtlr {
 }  // namespace made
 extern "C" char DAT_141a64450[];
 extern "C" void NiPSysModifierFloatCtlr_CopyMembers();  // 140fc0920
-extern "C" void** NiPSysModifierFloatCtlr_ctor(void** self);  // 140fc0d30
 extern "C" char DAT_14331f530[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct MemoryManager;
@@ -93,20 +76,10 @@ extern "C" unsigned int DAT_14369a278;
 // sub_140fafbe0: TLS-tagged allocate+construct NiPSysInitialRotAngleCtlr (0x60 bytes), call helper, restore tag.
 void** NiPSysFieldMagnitudeCtlr::CreateClone(NiCloningProcess* extra /* src: FO4_PDB */ /* src: GUESS (low) */) {
     SKD_FN(140fafbe0);
-    // tag the TLS slot while allocating so the allocator knows the caller's context
-    AutoMemContext g(MC_GB_PARTICLES);  // src: GUESS (low)
-    void** allocated = (void**)MemoryManager::Instance().Allocate(0x60ULL, 0, false);  // src: GUESS (medium)
-    void** result;  // src: GUESS (medium)
-    if (allocated) {
-        ::NiPSysModifierFloatCtlr_ctor(allocated);
-        *allocated = NiPSysFieldMagnitudeCtlr_vftable;
-        result = allocated;
-    } else {
-        result = nullptr;
-    }
-    // attach the new object to this via the helper (called with the raw pointers)
-    ((void (*)(char*, void*, void*))NiPSysModifierFloatCtlr_CopyMembers)((char*)this, result, extra);
-    return result;
+    AutoMemContext context(MC_GB_PARTICLES);
+    void** clone = (void**)new made::NiPSysFieldMagnitudeCtlr;
+    ((void (*)(char*, void*, void*))NiPSysModifierFloatCtlr_CopyMembers)((char*)this, clone, extra);
+    return clone;
 }
 
 // sub_140fafdc0  name: NiPSysFieldMagnitudeCtlr::NiPSysFieldMagnitudeCtlr  // src: FO4_PDB (order: between 140fafbe0 and 140fafe20; same size, bytes alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 33, here 33)
@@ -129,33 +102,9 @@ NiPSysFieldMagnitudeCtlr* NiPSysFieldMagnitudeCtlr::NiParticle() {
 }
 
 // sub_140fafe20  name: NiPSysFieldMagnitudeCtlr::InterpTargetIsCorrectType  // src: FNV_XBOX_PDB (vtable slot 0x3c of NiPSysFieldMagnitudeCtlr, by order between named slots)
-// sub_140fafe20: find node in a2->list with ->obj->key == a1->key, then scan a vcall result's list for DAT_14331f530
 bool NiPSysFieldMagnitudeCtlr::InterpTargetIsCorrectType(NiObjectNET* ctx /* src: FO4_PDB */ /* src: GUESS (low) */) {
     SKD_FN(140fafe20);
-    if (!((NiPSysModifierCtlr*)this)->InterpTargetIsCorrectType((char*)ctx))
-        return 0;
-    Struct_140fafe20_node* node = ((Struct_140fafe20_ctx*)ctx)->modifierListHead;  // src: GUESS (low) list head at +0x168
-    if (!node)
-        return 0;
-    Struct_140fafe20_match* match;  // src: GUESS (medium) node whose key equals this->unk50
-    for (;;) {
-        match = node->match;
-        node = node->next;
-        if (match && match->name == *(void**)&this->modifierName)
-            break;
-        if (!node)
-            return 0;
-    }
-    Struct_140fafe20_entry* entry = (Struct_140fafe20_entry*)(*(void* (**)(void*))(match->vtbl)->unk10)(match);  // src: GUESS (medium) vcall returns list head
-    if (entry) {
-        while ((char*)entry != NiPSysFieldModifier_ms_RTTI) {
-            entry = entry->next;
-            if (!entry)
-                return 0;
-        }
-        return 1;
-    }
-    return 0;
+    return modifier_ctlr::TargetHasModifier(this, ctx, NiPSysFieldModifier_ms_RTTI);
 }
 
 // sub_140faff90  name: NiPSysFieldMagnitudeCtlr::~NiPSysFieldMagnitudeCtlr  // src: FNV_XBOX_PDB (vtable slot 0x0 of NiPSysFieldMagnitudeCtlr, by order between named slots)

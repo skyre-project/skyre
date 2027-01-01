@@ -1,39 +1,34 @@
 // name: NiDirectionalLight::CreateObject  // src: GAMEBRYO_SRC (CoreLibs/NiMain/NiDirectionalLight.cpp (NiImplementCreateObject))
 // NiDirectionalLight::CreateObject
-#include "mem_context.h"
-#include "types/NiObject.h"
-#include "types/MemoryManager.h"
-#include "types/NiLight.h"
-#include <stddef.h>
-#include <stdint.h>
 #include "global_names.h"  // global names
-struct MemoryManager;
-struct NiLight;
+#include "mem_context.h"
+#include "new_object.h"
+#include "types/NiObject.h"
+#include "types/NiDirectionalLight.h"
 
-extern "C" void* vtbl_141a4af98[];
+extern "C" char DAT_141a4af98[];
 
-extern "C" NiLight* NiLight_ctor(NiLight* self);  // 140eed140
-
+MADE_BY(NiLight, 0x140, 140eed140);
+namespace made {
 namespace {
+struct NiDirectionalLight : NiLight {
+    char more[0x18];
 
-struct NiDirectionalLightDummy {
-    char pad[0x158];
-    static void* operator new(size_t sz) {
-        return MemoryManager::Instance().Allocate(sz, 0, false);
-    }
-    static void operator delete(void*, size_t) noexcept {}
-    __forceinline NiDirectionalLightDummy() {
-        NiLight_ctor((NiLight*)this);
-        *(void***)this = vtbl_141a4af98;
-        *(uint64_t*)((char*)this + 0x14c) = 0;
-        *(uint32_t*)((char*)this + 0x154) = 0;
-        *(uint64_t*)((char*)this + 0x140) = 0x3f800000ULL;
-        *(uint32_t*)((char*)this + 0x148) = 0;
+    __forceinline NiDirectionalLight() {
+        ::NiDirectionalLight* light = (::NiDirectionalLight*)this;
+        *(void**)light = NiDirectionalLight_vftable;
+        light->effectColor.red = 0.0f;
+        light->effectColor.green = 0.0f;
+        light->effectColor.blue = 0.0f;
+        light->worldDir.x = 1.0f;
+        light->worldDir.y = 0.0f;
+        light->worldDir.z = 0.0f;
     }
 };
-}  // namespace
+}
+}  // namespace made
 
-extern "C" NiObject* /* src: FO4_PDB */ sub_140f04600() {
-    AutoMemContext scope(MC_GB_SYSTEM);
-    return (NiObject*)(new NiDirectionalLightDummy());
+extern "C" NiObject* /* src: FO4_PDB */ sub_140f04600() throw(...) {
+    AutoMemContext context(MC_GB_SYSTEM);
+    return (NiObject*)new made::NiDirectionalLight;
 }

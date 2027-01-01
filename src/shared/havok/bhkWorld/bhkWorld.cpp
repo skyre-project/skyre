@@ -1312,18 +1312,14 @@ void bhkWorld::AdjustRefCount(char increment /* src: GUESS (high) */) {
 // sub_141051590: calls sub_141048e80((bhkWorld*)a1), then dispatches on deleteFlags bits (0x1 / 0x4) to a1-based helpers; returns a1.
 bhkWorld* bhkWorld::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(141051590);
-    try {
-        this->Destruct();
-        if ((deleteFlags & 1) == 0)
-            return this;
-        if ((deleteFlags & 4) != 0) {
-            crt_global_delete(this, 0xC710);
-            return this;
-        }
-        MemoryManager::Instance().Deallocate(this, true);
-    } catch (...) {
-        throw;
+    this->Destruct();
+    if ((deleteFlags & 1) == 0)
+        return this;
+    if ((deleteFlags & 4) != 0) {
+        crt_global_delete(this, 0xC710);
+        return this;
     }
+    MemoryManager::Instance().Deallocate(this, true);
     return this;
 }
 

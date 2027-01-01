@@ -745,14 +745,10 @@ TESForm* TESForm::CreateNewEnchantment(bool useAlt /* src: GUESS (low) */) {
 unsigned TESForm::AddItem_1406bce30(u64* value /* src: GUESS (low) */) {
     SKD_FN(1406bce30);
     unsigned idx;  // src: GUESS (medium)
-    try {
-        AllocFunctor alloc;  // src: GUESS (medium)
-        alloc.vt = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-        alloc.owner = this;
-        idx = BSTArrayBase_AddUninitialized((unsigned*)&this->inGameFormFlags, (IAllocatorFunctor*)&alloc, this->formFlags, 8);  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    AllocFunctor alloc;  // src: GUESS (medium)
+    alloc.vt = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
+    alloc.owner = this;
+    idx = BSTArrayBase_AddUninitialized((unsigned*)&this->inGameFormFlags, (IAllocatorFunctor*)&alloc, this->formFlags, 8);  // src: GUESS (low)
     // -1 means the allocation failed; nothing is stored in that case
     if (idx != 0xFFFFFFFFu)
         ((unsigned long long*)this->sourceFiles.array)[idx] = *value;

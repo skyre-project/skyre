@@ -12,7 +12,7 @@ static_assert(sizeof(Struct_140179ef0_val) == 0x8, "Struct_140179ef0_val layout"
 }
 extern "C" char vtbl_1417e16e8[];
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void*, void*, unsigned int, unsigned int);  // 140ce0a20
-extern "C" unsigned sub_140179ef0(clib::BSTArray<void>* arr /* src: GUESS (medium) */, Struct_140179ef0_val* val /* src: GUESS (medium) */) {
+extern "C" unsigned sub_140179ef0(clib::BSTArray<void>* arr /* src: GUESS (medium) */, Struct_140179ef0_val* val /* src: GUESS (medium) */) throw(...) {
     unsigned found = 0xFFFFFFFFu, prevFound = 0xFFFFFFFFu, idx = 0;  // src: GUESS (medium) index scan state
     unsigned count = arr->size;  // src: GUESS (high) element count at arr[2]
     if (count) {
@@ -29,9 +29,7 @@ extern "C" unsigned sub_140179ef0(clib::BSTArray<void>* arr /* src: GUESS (mediu
             void* vt;
             void** a;
         } fn = {vtbl_1417e16e8, (void**)arr};  // src: GUESS (low) allocator callback block (vt, a)
-        try {
-            found = BSTArrayBase_AddUninitialized(&arr->size, &fn, arr->capacity, 8);
-        } catch (...) { throw; }
+        found = BSTArrayBase_AddUninitialized(&arr->size, &fn, arr->capacity, 8);
         if (found != 0xFFFFFFFFu) ((void**)arr->data)[found] = val->element;
     }
     return found;  // src: GUESS (low)

@@ -4,12 +4,12 @@
 // locals: src: GUESS (confidence: high) (named from their use)
 #include "types/BSNavmesh.h"
 #include "types/BSNavmeshObstacleUndoData.h"
-#include "types/Struct_14124b080.h"
+#include "types/BSNavmeshObstacleCutter.h"
 
 extern "C" char vtbl_1417e16e8[];
 extern "C" char vtbl_1417e1408[];
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* alloc, unsigned cap, unsigned arg);  // 140ce0a20
-extern "C" char* sub_14124fc10(Struct_14124b080* self, unsigned short a2, char a3, char a4, char a5);
+extern "C" char* sub_14124fc10(BSNavmeshObstacleCutter* self, unsigned short a2, char a3, char a4, char a5);
 extern "C" char* BSNavmeshObstacleCutter_CreateEdge(void* poolRef, void* a2, void* a3, int a4);  // 14124fd30
 extern "C" bool BSNavmesh_GetMatchingEdge_dfdd0(char* self, unsigned short a, unsigned b, long long* o1, unsigned short* o2, unsigned* o3);  // 1411dfdd0
 extern "C" bool sub_1411e6810(char* self, unsigned short key, void** outRef);
@@ -116,7 +116,7 @@ Vertex* FindOrAddVertex(Hole* hole, unsigned short id, bool isAtOutside, bool is
         vertex->isAtBorder = vertex->isAtBorder || isAtBorder;
         return vertex;
     }
-    Vertex* const vertex = (Vertex*)sub_14124fc10((Struct_14124b080*)hole, id, 0, isAtOutside, isAtBorder);
+    Vertex* const vertex = (Vertex*)sub_14124fc10((BSNavmeshObstacleCutter*)hole, id, 0, isAtOutside, isAtBorder);
     Append(&hole->vertices, vertex);
     return vertex;
 }
@@ -161,7 +161,7 @@ void AddEdge(Hole* hole, unsigned short index, const Triangle* triangle, int sid
 
 }  // namespace
 
-extern "C" void sub_14124d020(Struct_14124b080* cutHole /* src: GUESS (medium) */) {
+extern "C" void sub_14124d020(BSNavmeshObstacleCutter* cutHole /* src: GUESS (medium) */) {
     Hole* const hole = (Hole*)cutHole;
     for (unsigned i = 0; i < hole->undo->touchedTriangles.size; ++i) {
         const unsigned short index = TouchedTriangles(hole)[i];

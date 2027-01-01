@@ -7,5 +7,5 @@
 #include "skd.h"
 
 struct ScaleformImageRef {
-    SKD_METHOD long long Destruct_141173990();          // sub_141173990
+    __declspec(noinline) long long Destruct_141173990();          // sub_141173990
 };

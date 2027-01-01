@@ -18,14 +18,9 @@ extern "C" char* BSTArrayBase_ctor(void* a);
 char* VCombatObject::Construct_1408da690() {
     SKD_FN(1408da690);
     VCombatObject* self /* src: GUESS (medium) */ = this;
-    try {
-        self->unk00 = 0;
-        Struct_1408da690_subobj* subobj = (Struct_1408da690_subobj*)&self->unk08;  // src: GUESS (low)
-        BSTArrayHeapAllocator_ctor(subobj);
-        BSTArrayBase_ctor(&subobj->count);  // the array's count at +0x18 (retail: lea rcx,[rbx+0x10])
-    } catch (...) {
-        // rethrow only; the handler keeps the original EH unwind behaviour
-        throw;
-    }
+    self->unk00 = 0;
+    Struct_1408da690_subobj* subobj = (Struct_1408da690_subobj*)&self->unk08;  // src: GUESS (low)
+    BSTArrayHeapAllocator_ctor(subobj);
+    BSTArrayBase_ctor(&subobj->count);  // the array's count at +0x18 (retail: lea rcx,[rbx+0x10])
     return (char*)self;  // src: GUESS (low)
 }

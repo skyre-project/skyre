@@ -56,7 +56,7 @@ struct BGSStoryTeller : public BSTSingletonSDM, public BSTEventSink {
     SKD_METHOD void ProcessStartQuestQueue();           // sub_14053a370
     SKD_METHOD int BeginStartUpQuest(TESQuest* apQuest /* name src: FO4_PDB */); // sub_14053aa50
     SKD_METHOD unsigned long UpdateRunningQuests(char* a2); // sub_14053ad40
-    SKD_METHOD void* ShutDownQuestHelper(void* obj /* src: GUESS (medium) */); // sub_14053c260
+    __declspec(noinline) void* ShutDownQuestHelper(void* obj /* src: GUESS (medium) */); // sub_14053c260
     SKD_METHOD BGSStoryTeller* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_14053d110
     SKD_METHOD void LoadGame(BGSLoadGameBuffer* buf /* src: GUESS (high) */);     // sub_14053b7b0
     static SKD_METHOD void* StartUpQuests();            // sub_14053bcf0
@@ -67,7 +67,7 @@ struct BGSStoryTeller : public BSTSingletonSDM, public BSTEventSink {
     SKD_METHOD long long* RunStartUpQuests();           // sub_14053bbf0
     SKD_METHOD TESTopicInfo* GetRunningQuestTopicInfo(unsigned topicId /* src: GUESS (low) */, unsigned queryFlags /* src: GUESS (low) */, Actor* keyA /* src: GUESS (low) */, Actor* keyB /* src: GUESS (low) */, uint64_t p6 /* src: GUESS (low) */, uint64_t p7 /* src: GUESS (low) */); // sub_14053bdd0
     SKD_METHOD void Destruct();                         // sub_14053a0c0
-    SKD_METHOD BGSStoryTeller* Construct_140539f70();   // sub_140539f70
+    __declspec(noinline) BGSStoryTeller* Construct_140539f70();   // sub_140539f70
     SKD_METHOD void BeginShutDownQuest(void* obj);      // sub_14053ab80
     SKD_METHOD void SaveGame(BGSSaveGameBuffer* buffer /* src: GUESS (high) */);    // sub_14053b480
     SKD_METHOD void Revert();                           // sub_14053baf0

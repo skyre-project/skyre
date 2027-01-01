@@ -5,13 +5,9 @@ extern "C" void* (*DAT_143356368)(unsigned int);
 extern "C" void* bnet_CustomData_StringValue_StringValue_Copy(void*, void*);  // 141409a10
 extern "C" void* bnet_DeleteObject_08d30(void* p);  // 141408d30
 
-extern "C" void** sub_14140a300(void* src /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */) {
-    try {
-        void* v = g_bnet_ModDetails_dtor_pItem(0xB0);
-        *out = bnet_CustomData_StringValue_StringValue_Copy(v, src);
-        out[1] = (void*)bnet_DeleteObject_08d30;
-    } catch (...) {
-        throw;
-    }
+extern "C" void** sub_14140a300(void* src /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */) throw(...) {
+    void* v = g_bnet_ModDetails_dtor_pItem(0xB0);
+    *out = bnet_CustomData_StringValue_StringValue_Copy(v, src);
+    out[1] = (void*)bnet_DeleteObject_08d30;
     return out;
 }

@@ -5,13 +5,9 @@
 
 extern "C" void sub_140557e40(void* p /* src: GUESS (low) */, float scale /* src: GUESS (low) */);
 
-extern "C" Struct_1405573c0* sub_1405573c0(Struct_1405573c0* buf /* src: GUESS (low) */, float scale /* src: GUESS (low) */) {
-    try {
-        buf->body = 0;
-        buf->unk08 = 0;
-        sub_140557e40(buf, scale);  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+extern "C" Struct_1405573c0* sub_1405573c0(Struct_1405573c0* buf /* src: GUESS (low) */, float scale /* src: GUESS (low) */) throw(...) {
+    buf->body = 0;
+    buf->unk08 = 0;
+    sub_140557e40(buf, scale);  // src: GUESS (low)
     return buf;  // src: GUESS (low)
 }

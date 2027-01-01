@@ -24,7 +24,7 @@ struct BSDirectInputManager {
     SKD_METHOD void* ReleaseDevice(void* device /* src: GUESS (medium) */); // sub_140cfaeb0
     SKD_METHOD void GetDeviceState(void* obj /* src: GUESS (high) */, unsigned int size /* src: GUESS (medium) */, void* buf /* src: GUESS (medium) */); // sub_140cfaee0
     SKD_METHOD void GetDeviceData(void* manager /* src: GUESS (medium) */, unsigned* result /* src: GUESS (medium) */, Opaque_140cfaf60_query* query /* src: GUESS (low) */); // sub_140cfaf60
-    SKD_METHOD long long Shutdown();                    // sub_140cfadd0
+    __declspec(noinline) long long Shutdown();                    // sub_140cfadd0
 };
 
 static_assert(sizeof(BSDirectInputManager) == 0x10, "BSDirectInputManager layout");

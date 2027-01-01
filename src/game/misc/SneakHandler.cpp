@@ -56,7 +56,7 @@ SneakHandler* SneakHandler::DeletingDtor(unsigned int freeMemory /* src: GUESS (
 long long SneakHandler::ProcessButton(ButtonEvent* event /* src: GUESS (medium) */) {
     SKD_FN(1407b3a80);
     long long remainingRefs;  // src: GUESS (medium) (holds the refcount result, returned on fallthrough)
-    try {
+    {
         // Only act on a held-down event with a non-zero value.
         if (event->value != 0.0f && event->heldDownSecs == 0.0f) {
             if (((PlayerCharacter*)g_pPlayer)->playerFlags.dragonRideTargetLocked & 4) {
@@ -77,8 +77,6 @@ long long SneakHandler::ProcessButton(ButtonEvent* event /* src: GUESS (medium) 
             }
         }
         return remainingRefs;  // src: GUESS (low)
-    } catch (...) {
-        throw;
     }
 }
 

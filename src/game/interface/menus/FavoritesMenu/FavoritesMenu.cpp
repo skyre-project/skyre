@@ -25,7 +25,7 @@
 #include "types/AIProcess.h"
 #include "types/_enums.h"
 #include <stddef.h>
-#include "types/Struct_1406de5c0.h"
+#include "types/ActorEquipManager.h"
 #include "types/ExtraDataList.h"
 #include "types/Struct_140926900.h"
 #include "types/FxDelegateArgs.h"
@@ -104,15 +104,6 @@ struct Struct_14092c660_self {
     unsigned char _pad_74[0x4];
 };
 static_assert(sizeof(Struct_14092c660_self) == 0x78, "Struct_14092c660_self layout");
-}
-
-namespace {
-// Struct_14092cda0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14092cda0_self {
-    unsigned char _pad_0[0x40];
-    unsigned char flagOld;  // 40  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14092cda0_self) == 0x41, "Struct_14092cda0_self layout");
 }
 
 namespace {
@@ -379,6 +370,15 @@ typedef long long (*GetterFn)();
 
 }
 
+namespace {
+// Struct_14092cda0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14092cda0_self {
+    unsigned char _pad_0[0x40];
+    unsigned char flagOld;  // 40  src: GUESS (low)
+};
+static_assert(sizeof(Struct_14092cda0_self) == 0x41, "Struct_14092cda0_self layout");
+}
+
 // sub_14092c660  name: FavoritesMenu::FavoritesMenu  // src: LE_MAP (??0FavoritesMenu@@QAE@XZ, matched by unique string "bPCControlsReady")
 // locals: src: GUESS (confidence: medium) (named from their use)
 // FavoritesMenu constructor: sets vtables/fields, creates the MenuHolder movie refs, and caches UI flags.
@@ -619,14 +619,14 @@ bool FavoritesMenu::UseHotkeyItem(unsigned char hotkeySlot /* src: GUESS (medium
                 }
                 Character* player = (Character*)(*(char**)&g_pPlayer);  // src: GUESS (medium) [retyped player -> Character: GUESS (confidence: medium), read off the code]
                 if ((unsigned long long)player->selectedSpells[0] != (unsigned long long)boundForm) {
-                    Struct_1406de5c0* eqMan = (Struct_1406de5c0*)ActorEquipManager_pInstance;  // src: GUESS (medium)
+                    ActorEquipManager* eqMan = (ActorEquipManager*)ActorEquipManager_pInstance;  // src: GUESS (medium)
                     long long slot = ((long long (*)())BGSEquipSlot_GetLeftHandSlot)();  // src: GUESS (medium)
                     ActorEquipManager_EquipSpell(eqMan, player, boundForm, slot);
                     UIUtils_PlayMenuSound_920a0("UIFavorite");
                     return true;
                 }
                 if ((unsigned long long)player->selectedSpells[1] != (unsigned long long)boundForm) {
-                    Struct_1406de5c0* eqMan = (Struct_1406de5c0*)ActorEquipManager_pInstance;  // src: GUESS (medium)
+                    ActorEquipManager* eqMan = (ActorEquipManager*)ActorEquipManager_pInstance;  // src: GUESS (medium)
                     long long slot = ((long long (*)())BGSEquipSlot_GetRightHandSlot)();  // src: GUESS (medium)
                     ActorEquipManager_EquipSpell(eqMan, player, boundForm, slot);
                     UIUtils_PlayMenuSound_920a0("UIFavorite");

@@ -1,6 +1,6 @@
 // name: TryLookupEntryNames  // src: GUESS (confidence: low) (vtable-driven lookup, conditional name copy via sub_140ec0e50, interlocked refcount release on held )
 // Vtable-driven lookup + conditional dispatch with interlocked refcount release (sub_140be0b90).
-#include "types/Struct_140be0b90.h"
+#include "types/BSStaticStringT260.h"
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
@@ -82,7 +82,7 @@ struct Frame {
 };
 }
 
-extern "C" bool sub_140be0b90(Opaque_140be0b90_lookup* lookup /* src: GUESS (low) */, long long hash /* src: GUESS (low) */, Struct_140be0b90* ctx /* src: GUESS (low) */) {
+extern "C" bool sub_140be0b90(Opaque_140be0b90_lookup* lookup /* src: GUESS (low) */, long long hash /* src: GUESS (low) */, BSStaticStringT260* ctx /* src: GUESS (low) */) {
     bool r = false;
     Frame f;
     Struct_140be0b90_entry* entry = (Struct_140be0b90_entry*)(*(char* (**)(void*, char*, long long, void*, unsigned long long))(*(char**)f.d + 0x18))(  // src: GUESS (low)
@@ -99,8 +99,8 @@ extern "C" bool sub_140be0b90(Opaque_140be0b90_lookup* lookup /* src: GUESS (low
             if (node->characterCount > 0) {
                 BShkbUtils_BuildResourcePath((char*)lookup, (const void*)(node->rootPath & 0xFFFFFFFFFFFFFFFEull), ctx);
                 const char* name = str_Empty_19;  // src: GUESS (medium) default name when ctx has none
-                if (ctx->pathText)
-                    name = (const char*)ctx->pathText;
+                if (ctx->text)
+                    name = (const char*)ctx->text;
                 BShkbUtils_BuildResourcePath(name, (const void*)(*(unsigned long long*)(node->characterPaths) & 0xFFFFFFFFFFFFFFFEull), ctx);
                 r = true;
             }

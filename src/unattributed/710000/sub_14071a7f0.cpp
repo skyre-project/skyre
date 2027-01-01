@@ -29,28 +29,24 @@ struct Functor {
     void* self;
 };
 }
-extern "C" unsigned sub_14071a7f0(clib::BSTArray<void>* self, unsigned* rec, float posX /* src: GUESS (low) */, float posY /* src: GUESS (low) */, unsigned flags /* src: GUESS (low) */) {
+extern "C" unsigned sub_14071a7f0(clib::BSTArray<void>* self, unsigned* rec, float posX /* src: GUESS (low) */, float posY /* src: GUESS (low) */, unsigned flags /* src: GUESS (low) */) throw(...) {
     Functor f;
     f.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     f.self = self;
     unsigned index;  // src: GUESS (medium) (result of the grow call, index of new record)
-    try {
-        index = BSTArrayBase_AddUninitialized(&self->size, &f, self->capacity, 0x24);  // src: GUESS (low)
-        if (index != 0xFFFFFFFFu) {
-            char* data = (char*)self->data;
-            // 36-byte records: index * 9 dwords
-            Struct_14071a7f0_entry* entry = (Struct_14071a7f0_entry*)(data + ((size_t)index * 9) * 4);  // src: GUESS (medium) (record base address)
-            entry->sourceX = rec[0];
-            entry->sourceY = rec[1];
-            entry->sourceZ = rec[2];
-            (*(unsigned long long*)&entry->unk0C) = 0;
-            entry->unk14 = 0;
-            entry->posX = posX;
-            entry->posY = posY;
-            entry->flags = flags;
-        }
-    } catch (...) {
-        throw;
+    index = BSTArrayBase_AddUninitialized(&self->size, &f, self->capacity, 0x24);  // src: GUESS (low)
+    if (index != 0xFFFFFFFFu) {
+        char* data = (char*)self->data;
+        // 36-byte records: index * 9 dwords
+        Struct_14071a7f0_entry* entry = (Struct_14071a7f0_entry*)(data + ((size_t)index * 9) * 4);  // src: GUESS (medium) (record base address)
+        entry->sourceX = rec[0];
+        entry->sourceY = rec[1];
+        entry->sourceZ = rec[2];
+        (*(unsigned long long*)&entry->unk0C) = 0;
+        entry->unk14 = 0;
+        entry->posX = posX;
+        entry->posY = posY;
+        entry->flags = flags;
     }
     return index;  // src: GUESS (low)
 }

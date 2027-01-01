@@ -4,13 +4,9 @@
 
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
 
-extern "C" Struct_140a78e30* sub_140a7e590(unsigned long long* srcBits /* src: GUESS (medium) */) {
+extern "C" Struct_140a78e30* sub_140a7e590(unsigned long long* srcBits /* src: GUESS (medium) */) throw(...) {
     Struct_140a78e30* r;
-    try {
-        r = (Struct_140a78e30*)MemoryManager_Allocate_0b9f0(0x40);
-    } catch (...) {
-        throw;
-    }
+    r = (Struct_140a78e30*)MemoryManager_Allocate_0b9f0(0x40);
     *(unsigned long long*)r = *srcBits;
     ((unsigned long long*)r)[1] = *srcBits;
     ((unsigned long long*)r)[2] = *srcBits;

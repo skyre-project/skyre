@@ -23,19 +23,15 @@ struct BSStr;
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
 extern "C" char* BSTArray_ModListRecord_ctor(void* self, void* arg);  // 1405fbd30
 
-extern "C" void* sub_1405f3420(Struct_1405f3420_self* self /* src: GUESS (high) */, int kind /* src: GUESS (low) */, const char* name /* src: GUESS (high) */, int extra /* src: GUESS (low) */, Struct_1405fbd30* arg /* src: GUESS (low) */) {
-    try {
-        self->typeId = kind;
-        self->name = 0;
-        self->nameLength = 0;
-        BSString_Set_0d710(&self->name, name, 0);
-        self->extraValue = extra;
-        self->unk28 = 0;
-        self->unk30 = 0;
-        // sub-init of the trailing member block
-        BSTArray_ModListRecord_ctor(&self->modRecords, arg);
-    } catch (...) {
-        throw;
-    }
+extern "C" void* sub_1405f3420(Struct_1405f3420_self* self /* src: GUESS (high) */, int kind /* src: GUESS (low) */, const char* name /* src: GUESS (high) */, int extra /* src: GUESS (low) */, Struct_1405fbd30* arg /* src: GUESS (low) */) throw(...) {
+    self->typeId = kind;
+    self->name = 0;
+    self->nameLength = 0;
+    BSString_Set_0d710(&self->name, name, 0);
+    self->extraValue = extra;
+    self->unk28 = 0;
+    self->unk30 = 0;
+    // sub-init of the trailing member block
+    BSTArray_ModListRecord_ctor(&self->modRecords, arg);
     return self;
 }

@@ -4,15 +4,11 @@
 
 extern "C" long long RefCountImpl_Release(long long);  // 140cf3250
 
-extern "C" long long sub_141172130(s64* slot /* src: GUESS (low) */) {
+extern "C" long long sub_141172130(s64* slot /* src: GUESS (low) */) throw(...) {
     s64 uninitResult;  // src: GUESS (low) never assigned on the zero path, so the return value is garbage
     long long value = *slot;  // src: GUESS (medium) loaded from *slot
     if (value) {
-        try {
-            return RefCountImpl_Release(value);
-        } catch (...) {
-            throw;
-        }
+        return RefCountImpl_Release(value);
     }
     return uninitResult;  // src: GUESS (low)
 }

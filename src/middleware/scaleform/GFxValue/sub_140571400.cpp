@@ -1,8 +1,7 @@
 // name: ContentMenu_CancelImageForObject  // src: GUESS (confidence: medium) (reads imageTextureName, stops its request and writes imageLoadState, then calls onDataObjectChange)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140571400: resolve imageTextureName/imageLoadState from a2 into a1 texture slots, notify onDataObjectChange.
-#include "types/Struct_140cf5a40.h"
-#include "types/Struct_1401bb0c0.h"
+#include "types/GFxValue__ObjectInterface.h"
 #include "types/Struct_140571400.h"
 #include "types/MemoryManager.h"
 #include "global_names.h"  // global names
@@ -28,10 +27,10 @@ extern "C" void* ImageLoader_FindSlotByName(char* self, void* p);  // 140576d30
 extern "C" void sub_140576400(void* p);
 extern "C" unsigned char sub_1405f69e0(void* mm, unsigned id, void* obj, void* out);
 extern "C" void ImageLoader_DeleteEntryByName(char* self, const char* s);  // 1405773c0
-extern "C" bool GFxValue_ObjectInterface_GetMember(Struct_140cf5a40* ctx, VObj* obj, void* x, char* var, bool flag);
+extern "C" bool GFxValue_ObjectInterface_GetMember(GFxValue__ObjectInterface* ctx, VObj* obj, void* x, char* var, bool flag);
 extern "C" unsigned char GFxValue_ObjectInterface_Invoke(void** self, char* slot2, long long extra, const char* name, char* recs, unsigned count, char resolve);  // 140cf6160
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
-extern "C" bool GFxValue_ObjectInterface_SetMember(Struct_140cf5a40* self, Struct_1401bb0c0* slot2, void* key, void* arg, char resolve);  // 140cf8350
+extern "C" bool GFxValue_ObjectInterface_SetMember(GFxValue__ObjectInterface* self, const char* slot2, void* key, void* arg, char resolve);  // 140cf8350
 
 namespace {
 struct Pair {

@@ -369,14 +369,6 @@ extern "C" bool BGSSaveLoadChangesMap_CheckChangeFlags(void* obj /* src: GUESS (
 // Opaque_140616e00_out: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140616e00_out;
 namespace {
-// Struct_140616e00_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140616e00_self {
-    unsigned char _pad_0[0x330];
-    void* changesMap;  // 330  // src: FO4_PDB (confidence: medium) (BGSSaveLoadGame::pChangesMap)
-};
-static_assert(sizeof(Struct_140616e00_self) == 0x338, "Struct_140616e00_self layout");
-}
-namespace {
 // Struct_140616e00_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140616e00_src {
     unsigned char _pad_0[0x14];
@@ -982,7 +974,7 @@ bool BGSSaveLoadGame::ShutdownCellItemVisitor(TESForm* item, void* passthru__p) 
 // sub_140616e00: forwards this->[0x330], out-ptr and a3->[0x14] (dword) to sub_140613330; returns out-ptr.
 void* BGSSaveLoadGame::GetChangeFlags(void* out__p, void* src__p) {
     SKD_FN(140616e00);
-    Struct_140616e00_self* self /* src: GUESS (medium) */ = (Struct_140616e00_self*)this;
+    BGSSaveLoadGame* self /* src: GUESS (medium) */ = (BGSSaveLoadGame*)this;
     Opaque_140616e00_out* out /* src: GUESS (medium) */ = (Opaque_140616e00_out*)out__p;
     Struct_140616e00_src* src /* src: GUESS (medium) */ = (Struct_140616e00_src*)src__p;
     // sub_140613330 is BSScatterTable::Lookup (known name, comment only)

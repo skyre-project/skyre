@@ -26,17 +26,13 @@ struct Struct_140bd9510_obj {
 static_assert(sizeof(Struct_140bd9510_obj) == 0x10, "Struct_140bd9510_obj layout");
 }
 
-extern "C" void hkMemoryAllocator_SizedHeaderFree(void*, void*);  // 140aa3a70
+extern "C" void hkMemoryAllocator_SizedHeaderFree(void*, void*) throw(...);  // 140aa3a70
 extern "C" DWORD DAT_14325a844;
 
 extern "C" void sub_140bd9510(Struct_140bd9510_obj* obj /* src: GUESS (low) */) noexcept {
-    try {
-        if (obj->isOwned) {
-            Opaque_140bd9510_payload* payload = (Opaque_140bd9510_payload*)obj->buffer;  // src: GUESS (low)
-            hkMemoryRouter* tlsData = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium)
-            hkMemoryAllocator_SizedHeaderFree(tlsData->heap, payload);
-        }
-    } catch (...) {
-        throw;
+    if (obj->isOwned) {
+        Opaque_140bd9510_payload* payload = (Opaque_140bd9510_payload*)obj->buffer;  // src: GUESS (low)
+        hkMemoryRouter* tlsData = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium)
+        hkMemoryAllocator_SizedHeaderFree(tlsData->heap, payload);
     }
 }

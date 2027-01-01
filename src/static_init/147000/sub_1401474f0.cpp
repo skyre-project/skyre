@@ -7,15 +7,11 @@ extern "C" void TESObject_dtor_76980(void** a);  // 140276980
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" char DAT_1417dfd20[];
 
-extern "C" void* sub_1401474f0(BGSDualCastData* self, char freeFlag /* src: GUESS (medium) */) {
-  try {
+extern "C" void* sub_1401474f0(BGSDualCastData* self, char freeFlag /* src: GUESS (medium) */) throw(...) {
     *((void**)self) = (void*)BGSDualCastData_vftable;
     TESForm_ClearData((void**)self);
     TESObject_dtor_76980((void**)self);
     if ((freeFlag & 1) != 0)
-      operator_delete_sized((void**)self, 0x60);
-  } catch (...) {
-    throw;
-  }
+  operator_delete_sized((void**)self, 0x60);
   return ((void**)self);
 }

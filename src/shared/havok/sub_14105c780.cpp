@@ -15,17 +15,13 @@ static_assert(sizeof(Struct_14105c780_self) == 0x28, "Struct_14105c780_self layo
 }
 extern "C" char DAT_1420bce08[];
 
-extern "C" void sub_14105c780(Struct_14105c780_self* self /* src: GUESS (medium) (array header object) */) {
-    try {
-        self->size = 0;
-        int count = self->count;  // src: GUESS (medium) (high bit flags, low 30 bits = count)
-        if (count >= 0) {
-            unsigned byteSize = (unsigned)(count & 0x3fffffff) * 8u;  // src: GUESS (medium) (8-byte elements)
-            ((void* (*)(void*, void*, unsigned))(*(hkContainerHeapAllocator__Allocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)(hkContainerHeapAllocator_s_alloc, self->buffer, byteSize);
-        }
-        self->buffer = 0;
-        self->count = 0x80000000u;
-    } catch (...) {
-        throw;
+extern "C" void sub_14105c780(Struct_14105c780_self* self /* src: GUESS (medium) (array header object) */) throw(...) {
+    self->size = 0;
+    int count = self->count;  // src: GUESS (medium) (high bit flags, low 30 bits = count)
+    if (count >= 0) {
+        unsigned byteSize = (unsigned)(count & 0x3fffffff) * 8u;  // src: GUESS (medium) (8-byte elements)
+        ((void* (*)(void*, void*, unsigned))(*(hkContainerHeapAllocator__Allocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)(hkContainerHeapAllocator_s_alloc, self->buffer, byteSize);
     }
+    self->buffer = 0;
+    self->count = 0x80000000u;
 }

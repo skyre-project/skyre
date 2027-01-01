@@ -66,28 +66,24 @@ extern "C" uint32_t DAT_14207b5c0;
 // sub_14028ecd0  name: TESSoulGem::TESSoulGem  // src: LE_MAP (??0TESSoulGem@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 TESSoulGem* TESSoulGem::Construct() {
     SKD_FN(14028ecd0);
-    try {
-        ::TESObjectMISC_ctor(this);
-        (*(void**)this) = TESSoulGem_vftable;
-        (*(void**)&static_cast<TESFullName&>(*this)) = TESSoulGem_vftable_TESFullName;
-        (*(void**)&static_cast<TESModelTextureSwap&>(*this)) = TESSoulGem_vftable_TESModelTextureSwap;
-        (*(void**)&static_cast<TESIcon&>(*this)) = TESSoulGem_vftable_TESIcon;
-        (*(void**)&static_cast<TESValueForm&>(*this)) = TESSoulGem_vftable_TESValueForm;
-        (*(void**)&static_cast<TESWeightForm&>(*this)) = TESSoulGem_vftable_TESWeightForm;
-        (*(void**)&static_cast<BGSDestructibleObjectForm&>(*this)) = TESSoulGem_vftable_BGSDestructibleObjectForm;
-        (*(void**)&static_cast<BGSMessageIcon&>(*this)) = TESSoulGem_vftable_BGSMessageIcon;
-        (*(void**)&static_cast<BGSPickupPutdownSounds&>(*this)) = TESSoulGem_vftable_BGSPickupPutdownSounds;
-        (*(void**)&static_cast<BGSKeywordForm&>(*this)) = TESSoulGem_vftable_BGSKeywordForm;
-        this->formType = 0x34;
-        // linkedSoulGem is zeroed with one 8-byte store
-        this->linkedSoulGem = nullptr;
-        // currentSoul and soulCapacity are cleared together with one 16-bit store
-        *(unsigned short*)&this->currentSoul = 0;
-        TESForm_InitializeData(this);
-        return this;
-    } catch (...) {
-        throw;
-    }
+    ::TESObjectMISC_ctor(this);
+    (*(void**)this) = TESSoulGem_vftable;
+    (*(void**)&static_cast<TESFullName&>(*this)) = TESSoulGem_vftable_TESFullName;
+    (*(void**)&static_cast<TESModelTextureSwap&>(*this)) = TESSoulGem_vftable_TESModelTextureSwap;
+    (*(void**)&static_cast<TESIcon&>(*this)) = TESSoulGem_vftable_TESIcon;
+    (*(void**)&static_cast<TESValueForm&>(*this)) = TESSoulGem_vftable_TESValueForm;
+    (*(void**)&static_cast<TESWeightForm&>(*this)) = TESSoulGem_vftable_TESWeightForm;
+    (*(void**)&static_cast<BGSDestructibleObjectForm&>(*this)) = TESSoulGem_vftable_BGSDestructibleObjectForm;
+    (*(void**)&static_cast<BGSMessageIcon&>(*this)) = TESSoulGem_vftable_BGSMessageIcon;
+    (*(void**)&static_cast<BGSPickupPutdownSounds&>(*this)) = TESSoulGem_vftable_BGSPickupPutdownSounds;
+    (*(void**)&static_cast<BGSKeywordForm&>(*this)) = TESSoulGem_vftable_BGSKeywordForm;
+    this->formType = 0x34;
+    // linkedSoulGem is zeroed with one 8-byte store
+    this->linkedSoulGem = nullptr;
+    // currentSoul and soulCapacity are cleared together with one 16-bit store
+    *(unsigned short*)&this->currentSoul = 0;
+    TESForm_InitializeData(this);
+    return this;
 }
 
 // sub_14028eda0  name: TESSoulGem::~TESSoulGem  // src: LE_MAP (??1TESSoulGem@@UAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
@@ -122,15 +118,11 @@ long long TESSoulGem::GetDefaultKeyword_14028ee70() {
     // Per-thread block selected by TLS slot; epoch counter lives at +0x2A08
     Struct_14028ee70_tlsBlock* tlsBlock = (Struct_14028ee70_tlsBlock*)*(char**)((char*)__readgsqword(0x58) + tlsIndex * 8);  // src: GUESS (medium) (TLS block pointer)
     if (Papyrus_ObjectReference_Say_guard > tlsBlock->initThreadEpoch) {
-        try {
-            crt_Init_thread_header(&Papyrus_ObjectReference_Say_guard);
-            if (Papyrus_ObjectReference_Say_guard == -1) {
-                BGSDefaultObjectManager_ctor((void**)g_BGSDefaultObjectManager);
-                crt_atexit(DestroyDefaultObjectManagerAtExit);
-                crt_Init_thread_footer(&Papyrus_ObjectReference_Say_guard);
-            }
-        } catch (...) {
-            throw;
+        crt_Init_thread_header(&Papyrus_ObjectReference_Say_guard);
+        if (Papyrus_ObjectReference_Say_guard == -1) {
+            BGSDefaultObjectManager_ctor((void**)g_BGSDefaultObjectManager);
+            crt_atexit(DestroyDefaultObjectManagerAtExit);
+            crt_Init_thread_footer(&Papyrus_ObjectReference_Say_guard);
         }
     }
     return g_TESSoulGem_GetDefaultKeyword_flag ? g_TESSoulGem_GetDefaultKeyword_qword : 0;
@@ -181,27 +173,23 @@ void TESSoulGem::InitImpl() {
 // TESSoulGem ctor: installs vtables at multiple base offsets, base init, optional sized free (a2&1).
 TESSoulGem* TESSoulGem::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14028f1e0);
-    try {
-        // Each secondary vtable pointer lives at its base-class offset inside TESSoulGem.
-        (*(void**)this) = TESSoulGem_vftable;
-        (*(void**)&static_cast<TESFullName&>(*this)) = TESSoulGem_vftable_TESFullName;
-        (*(void**)&static_cast<TESModelTextureSwap&>(*this)) = TESSoulGem_vftable_TESModelTextureSwap;
-        (*(void**)&static_cast<TESIcon&>(*this)) = TESSoulGem_vftable_TESIcon;
-        (*(void**)&static_cast<TESValueForm&>(*this)) = TESSoulGem_vftable_TESValueForm;
-        (*(void**)&static_cast<TESWeightForm&>(*this)) = TESSoulGem_vftable_TESWeightForm;
-        (*(void**)&static_cast<BGSDestructibleObjectForm&>(*this)) = TESSoulGem_vftable_BGSDestructibleObjectForm;
-        (*(void**)&static_cast<BGSMessageIcon&>(*this)) = TESSoulGem_vftable_BGSMessageIcon;
-        (*(void**)&static_cast<BGSPickupPutdownSounds&>(*this)) = TESSoulGem_vftable_BGSPickupPutdownSounds;
-        (*(void**)&static_cast<BGSKeywordForm&>(*this)) = TESSoulGem_vftable_BGSKeywordForm;
-        TESForm_ClearData();
-        TESObjectMISC_dtor_86830(this);
-        // Bit 0 of flags requests a sized delete of the object.
-        if ((flags & 1) != 0)
-            operator_delete_sized(this, 0x110);
-        return this;
-    } catch (...) {
-        throw;
-    }
+    // Each secondary vtable pointer lives at its base-class offset inside TESSoulGem.
+    (*(void**)this) = TESSoulGem_vftable;
+    (*(void**)&static_cast<TESFullName&>(*this)) = TESSoulGem_vftable_TESFullName;
+    (*(void**)&static_cast<TESModelTextureSwap&>(*this)) = TESSoulGem_vftable_TESModelTextureSwap;
+    (*(void**)&static_cast<TESIcon&>(*this)) = TESSoulGem_vftable_TESIcon;
+    (*(void**)&static_cast<TESValueForm&>(*this)) = TESSoulGem_vftable_TESValueForm;
+    (*(void**)&static_cast<TESWeightForm&>(*this)) = TESSoulGem_vftable_TESWeightForm;
+    (*(void**)&static_cast<BGSDestructibleObjectForm&>(*this)) = TESSoulGem_vftable_BGSDestructibleObjectForm;
+    (*(void**)&static_cast<BGSMessageIcon&>(*this)) = TESSoulGem_vftable_BGSMessageIcon;
+    (*(void**)&static_cast<BGSPickupPutdownSounds&>(*this)) = TESSoulGem_vftable_BGSPickupPutdownSounds;
+    (*(void**)&static_cast<BGSKeywordForm&>(*this)) = TESSoulGem_vftable_BGSKeywordForm;
+    TESForm_ClearData();
+    TESObjectMISC_dtor_86830(this);
+    // Bit 0 of flags requests a sized delete of the object.
+    if ((flags & 1) != 0)
+        operator_delete_sized(this, 0x110);
+    return this;
 }
 
 // sub_14028ee50  name: TESSoulGem::InitializeData  // src: COMMONLIB (TESSoulGem::InitializeData, vtable slot 4; FO4_PDB ?InitializeData@TESSoulGem@@UEAAXXZ agrees)

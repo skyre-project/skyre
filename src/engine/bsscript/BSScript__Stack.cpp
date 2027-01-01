@@ -17,7 +17,7 @@
 #include "types/BSScript__IFunction.h"
 #include "types/Struct_14149ca70.h"
 #include "types/Struct_1414a04e0.h"
-#include "types/Struct_1414aafe0.h"
+#include "types/BSScript__Internal__WritableStringTable.h"
 #include "types/BSScript__IVMSaveLoadInterface.h"
 #include "types/BSScript__IVirtualMachine.h"
 #include "types/BSScript__Internal__VirtualMachine.h"
@@ -143,15 +143,6 @@ extern "C" bool BSScript_StackFrame_InitFrame(BSScript__StackFrame* ctx /* src: 
 struct BSScript__IVMSaveLoadInterface;
 struct BSScript__IVirtualMachine;
 namespace {
-// Struct_14149edc0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14149edc0_self {
-    unsigned char _pad_0[0x60];
-    unsigned char topFrame[0x10];          // 60  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char returnValue[0x8];     // 70  src: SHAPE (embedded object: address only)  // src: FO4_PDB (confidence: medium) (BSScript::Stack::kReturnValue)
-};
-static_assert(sizeof(Struct_14149edc0_self) == 0x78, "Struct_14149edc0_self layout");
-}
-namespace {
 // Struct_14149edc0_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14149edc0_list {
     unsigned char _pad_0[0x18];
@@ -251,28 +242,6 @@ struct Struct_14149f110_head {
     unsigned char _pad_84[0x4];
 };
 static_assert(sizeof(Struct_14149f110_head) == 0x88, "Struct_14149f110_head layout");
-}
-namespace {
-// Struct_14149f110_stack: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14149f110_stack {
-    unsigned char _pad_0[0x58];
-    unsigned int count;  // 58  src: GUESS (low)
-    unsigned char _pad_5C[0x4];
-    void* top;                        // 60  src: GUESS (low) (field of BSScript__Stack)
-    unsigned char state;                // 68  src: GUESS (low) (field of BSScript__Stack)
-    unsigned char _pad_69[0x3];
-    unsigned char freezeState;  // 6C  src: GUESS (low) (field of BSScript__Stack)
-    unsigned char _pad_6D[0x3];
-    unsigned int savedVariable;  // 70  src: GUESS (low)
-    unsigned char _pad_74[0xC];
-    unsigned int stackID;                 // 80  src: GUESS (low) (field of BSScript__Stack)
-    unsigned char stackType;                // 84  src: GUESS (low) (field of BSScript__Stack)
-    unsigned char _pad_85[0x3];
-    void* owningTasklet;                        // 88  src: GUESS (low) (field of BSScript__Stack)
-    unsigned char callback[0x8];           // 90  src: GUESS (low) (field of BSScript__Stack)
-    void* nextStack;                        // 98  src: GUESS (low) (field of BSScript__Stack)
-};
-static_assert(sizeof(Struct_14149f110_stack) == 0xA0, "Struct_14149f110_stack layout");
 }
 namespace {
 struct Stream;
@@ -807,15 +776,15 @@ __int64 BSScript__Stack::ResolveTableEntry(long long kind /* src: GUESS (low) */
 // sub_14149edc0: iterates a linked list at +0x60, serializing/processing node entries and segmented buffer spans
 void BSScript__Stack::PreSave(BSScript__IVMSaveLoadInterface* akSaveLoadInterface /* name src: FO4_PDB */, BSScript__IVirtualMachine* akVM /* name src: FO4_PDB */) {
     SKD_FN(14149edc0);
-    Struct_14149edc0_self* self /* src: GUESS (medium) */ = (Struct_14149edc0_self*)this;
+    BSScript__Stack* self /* src: GUESS (medium) */ = (BSScript__Stack*)this;
     BSScript_Variable_PreSave(&self->returnValue, akSaveLoadInterface);
-    Struct_14149edc0_node* node = (Struct_14149edc0_node*)*(uintptr_t*)&self->topFrame;  // src: GUESS (medium) list head at +0x60
+    Struct_14149edc0_node* node = (Struct_14149edc0_node*)*(uintptr_t*)&self->top;  // src: GUESS (medium) list head at +0x60
     if (!node)
         return;
 
     uintptr_t entry = (uintptr_t)node;  // src: GUESS (medium) copy of current node, used before advancing
     do {
-        Struct_1414aafe0* out = (Struct_1414aafe0*)(((void*** (*)(void*))(*(BSScript__IVMSaveLoadInterface_vtbl**)akSaveLoadInterface)->GetWritableStringTable2)(akSaveLoadInterface));  // src: GUESS (medium) output buffer from ctx vtbl; class: GUESS (confidence: medium) (read, not recorded)
+        BSScript__Internal__WritableStringTable* out = (BSScript__Internal__WritableStringTable*)(((void*** (*)(void*))(*(BSScript__IVMSaveLoadInterface_vtbl**)akSaveLoadInterface)->GetWritableStringTable2)(akSaveLoadInterface));  // src: GUESS (medium) output buffer from ctx vtbl; class: GUESS (confidence: medium) (read, not recorded)
         BSScript_Internal_WritableStringTable_AddToStringTableCI(out, (void*)((uintptr_t)node->objectType + 8));
 
         void* obj10 = node->function;  // src: GUESS (medium) child object
@@ -933,7 +902,7 @@ void BSScript__Stack::PreSave(BSScript__IVMSaveLoadInterface* akSaveLoadInterfac
 // Reconstruct sub_14149f110: serializes a script stack and its frames to a stream.
 bool BSScript__Stack::SaveStack(BSMemStorage* arkStorage /* name src: FO4_PDB */, BSScript__IVMSaveLoadInterface* akSaveLoadInterface /* name src: FO4_PDB */, BSScript__Internal__VirtualMachine* akVM /* name src: FO4_PDB */, void* akStackCallbackSaveInterface /* name src: FO4_PDB */) {
     SKD_FN(14149f110);
-    Struct_14149f110_stack* stack /* src: GUESS (medium) */ = (Struct_14149f110_stack*)this;
+    BSScript__Stack* stack /* src: GUESS (medium) */ = (BSScript__Stack*)this;
     unsigned char b;
     bool isHeaderWritten;
 
@@ -957,7 +926,7 @@ bool BSScript__Stack::SaveStack(BSMemStorage* arkStorage /* name src: FO4_PDB */
         goto fail1;
     }
 
-    if (BSScript_Variable_WriteVariable(&stack->savedVariable, arkStorage, (char*)akSaveLoadInterface)) {
+    if (BSScript_Variable_WriteVariable(&(*(unsigned int*)&stack->returnValue), arkStorage, (char*)akSaveLoadInterface)) {
         isHeaderWritten = true;
         goto after1;
     }
@@ -1007,16 +976,16 @@ after2:
     }
 
     if (!(*(bool(__fastcall**)(void*, char*, char*))(*(char**)akStackCallbackSaveInterface + 0x8))(akStackCallbackSaveInterface, (char*)arkStorage, (char*)&stack->callback) ||
-        BSStream_WriteUInt32((char*)arkStorage, stack->count)) {
+        BSStream_WriteUInt32((char*)arkStorage, (*(unsigned int*)&stack->frames))) {
         return false;
     }
 
     bool res = true;
-    unsigned int count = stack->count;
+    unsigned int count = (*(unsigned int*)&stack->frames);
     if (count) {
         ScrapPtrArray arr(count);
         Struct_14149f110_cur* cur = (Struct_14149f110_cur*)stack->top;
-        unsigned int idx = stack->count - 1;
+        unsigned int idx = (*(unsigned int*)&stack->frames) - 1;
         char buffer[1024];
 
         if (cur) {

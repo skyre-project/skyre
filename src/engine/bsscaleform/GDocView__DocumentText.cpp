@@ -5,21 +5,12 @@
 #include "types/GFxTextDocView__DocumentText.h"
 // sub_140e4f640: tail call of vfunc 0x10 of the object at +0x48
 // Leaf without unwind data (no row in layout.csv), written from the retail asm (2026-11-26); it was a trap stub.
-namespace {
-// Struct_140e4f640_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140e4f640_self {
-    unsigned char _pad_0[0x48];
-    void* unk48;  // 48
-};
-static_assert(sizeof(Struct_140e4f640_self) == 0x50, "Struct_140e4f640_self layout");
-}
-
 // sub_140e4f640  name: GDocView::DocumentText::OnParagraphRemoving  // src: FO4_PDB (order: Scaleform::Render::Text::DocView::DocumentText::OnParagraphRemoving; same size, bytes nearly identical, no other candidate close, 1 direct neighbour paired; FO4 size 11, here 11)
 // sub_140e4f640: tail call of vfunc 0x10 of the object at +0x48
 // Leaf without unwind data (no row in layout.csv), written from the retail asm (2026-11-26); it was a trap stub.
 long long GDocView__DocumentText::OnParagraphRemoving() {
     SKD_FN(140e4f640);
-    Struct_140e4f640_self* self = (Struct_140e4f640_self*)this;
+    GDocView__DocumentText* self = (GDocView__DocumentText*)this;
     char* obj = (char*)self->unk48;
     return (*(long long (**)(char*))(*(char**)obj + 0x10))(obj);
 }

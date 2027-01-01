@@ -30,18 +30,14 @@ struct AllocFunctor {
 };
 }
 
-extern "C" char* sub_140bd6fd0(Struct_140bd6fd0_p* p, unsigned int n) {
-    try {
-        p->heap = 0;
-        p->entries = 0;
-        p->capacity = 0;
-        BSTArrayBase_ctor((char*)&p->count);
-        AllocFunctor f;
-        f.vt = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-        f.self = (char*)p;
-        BSTArrayBase_InitialReserve(&p->count, (void***)&f, n, 0x10);
-    } catch (...) {
-        throw;
-    }
+extern "C" char* sub_140bd6fd0(Struct_140bd6fd0_p* p, unsigned int n) throw(...) {
+    p->heap = 0;
+    p->entries = 0;
+    p->capacity = 0;
+    BSTArrayBase_ctor((char*)&p->count);
+    AllocFunctor f;
+    f.vt = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
+    f.self = (char*)p;
+    BSTArrayBase_InitialReserve(&p->count, (void***)&f, n, 0x10);
     return (char*)p;
 }

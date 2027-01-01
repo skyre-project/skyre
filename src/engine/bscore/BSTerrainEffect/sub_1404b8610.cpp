@@ -8,15 +8,11 @@ struct RefObj {
     volatile long refCount;
 };  // src: GUESS (medium)
 
-extern "C" void sub_1404b8610(RefObj** refSlot /* src: GUESS (medium) */) {
-    try {
-        RefObj* obj = *refSlot;  // src: GUESS (medium)
-        if (obj) {
-            if (_InterlockedExchangeAdd(&obj->refCount, -1) == 1) {
-                ((NiRefObject*)obj)->DeleteThis();  // slot 1 (+8) of the refcounted object's vtable
-            }
+extern "C" void sub_1404b8610(RefObj** refSlot /* src: GUESS (medium) */) noexcept {
+    RefObj* obj = *refSlot;  // src: GUESS (medium)
+    if (obj) {
+        if (_InterlockedExchangeAdd(&obj->refCount, -1) == 1) {
+            ((NiRefObject*)obj)->DeleteThis();  // slot 1 (+8) of the refcounted object's vtable
         }
-    } catch (...) {
-        throw;
     }
 }

@@ -50,35 +50,31 @@ extern "C" char DAT_1419350d0[];
 // SixaxisEvent ctor: zero-init fields, vtable, and fill the 16-byte block at +0x80 via sub_140ef8a30.
 SixaxisEvent* SixaxisEvent::ctor() {
     SKD_FN(1407b1380);
-    try {
-        __m128 zero = _mm_setzero_ps();  // src: GUESS (high)
-        __m128 block;  // src: GUESS (medium) 16-byte block at +0x80
-        this->next = nullptr;
-        this->userEvent.data = nullptr;
-        this->idCode = 0xFFFFFFFFu;
-        (*(void**)this) = SixaxisEvent_vftable;  // vtable
-        *(int*)&this->data = 0;
-        ((Struct_1407b1380_this*)this)->unk30 = 0;
-        this->device = 2;
-        this->eventType = 6;
-        _mm_store_sd(&((Struct_1407b1380_this*)this)->unk38, _mm_castps_pd(_mm_unpacklo_ps(zero, zero)));
-        ((Struct_1407b1380_this*)this)->unk40 = 0;
-        _mm_store_sd((double*)((Struct_1407b1380_this*)this)->unk44, _mm_castps_pd(_mm_unpacklo_ps(zero, zero)));
-        ((Struct_1407b1380_this*)this)->unk4C = 0;
-        _mm_store_sd(&((Struct_1407b1380_this*)this)->unk50, _mm_castps_pd(_mm_unpacklo_ps(zero, zero)));
-        ((Struct_1407b1380_this*)this)->unk58 = 0;
-        _mm_store_sd((double*)((Struct_1407b1380_this*)this)->unk5C, _mm_castps_pd(_mm_unpacklo_ps(zero, zero)));
-        ((Struct_1407b1380_this*)this)->unk64 = 0;
-        _mm_store_sd(&((Struct_1407b1380_this*)this)->unk68, _mm_castps_pd(_mm_unpacklo_ps(zero, zero)));
-        ((Struct_1407b1380_this*)this)->unk70 = 0;
-        ((Struct_1407b1380_block*)(&block))->unk08 = 0;
-        _mm_store_sd((double*)((Struct_1407b1380_this*)this)->unk74, _mm_castps_pd(_mm_unpacklo_ps(zero, zero)));
-        ((Struct_1407b1380_this*)this)->unk7C = 0;
-        NiQuaternion_ctor_f8a30(&block, 0.0f, 0.0f, 0.0f, 0.0f);
-        _mm_storeu_ps(&((Struct_1407b1380_this*)this)->orientation, block);
-    } catch (...) {
-        throw;
-    }
+    __m128 zero = _mm_setzero_ps();  // src: GUESS (high)
+    __m128 block;  // src: GUESS (medium) 16-byte block at +0x80
+    this->next = nullptr;
+    this->userEvent.data = nullptr;
+    this->idCode = 0xFFFFFFFFu;
+    (*(void**)this) = SixaxisEvent_vftable;  // vtable
+    *(int*)&this->data = 0;
+    ((Struct_1407b1380_this*)this)->unk30 = 0;
+    this->device = 2;
+    this->eventType = 6;
+    _mm_store_sd(&((Struct_1407b1380_this*)this)->unk38, _mm_castps_pd(_mm_unpacklo_ps(zero, zero)));
+    ((Struct_1407b1380_this*)this)->unk40 = 0;
+    _mm_store_sd((double*)((Struct_1407b1380_this*)this)->unk44, _mm_castps_pd(_mm_unpacklo_ps(zero, zero)));
+    ((Struct_1407b1380_this*)this)->unk4C = 0;
+    _mm_store_sd(&((Struct_1407b1380_this*)this)->unk50, _mm_castps_pd(_mm_unpacklo_ps(zero, zero)));
+    ((Struct_1407b1380_this*)this)->unk58 = 0;
+    _mm_store_sd((double*)((Struct_1407b1380_this*)this)->unk5C, _mm_castps_pd(_mm_unpacklo_ps(zero, zero)));
+    ((Struct_1407b1380_this*)this)->unk64 = 0;
+    _mm_store_sd(&((Struct_1407b1380_this*)this)->unk68, _mm_castps_pd(_mm_unpacklo_ps(zero, zero)));
+    ((Struct_1407b1380_this*)this)->unk70 = 0;
+    ((Struct_1407b1380_block*)(&block))->unk08 = 0;
+    _mm_store_sd((double*)((Struct_1407b1380_this*)this)->unk74, _mm_castps_pd(_mm_unpacklo_ps(zero, zero)));
+    ((Struct_1407b1380_this*)this)->unk7C = 0;
+    NiQuaternion_ctor_f8a30(&block, 0.0f, 0.0f, 0.0f, 0.0f);
+    _mm_storeu_ps(&((Struct_1407b1380_this*)this)->orientation, block);
     return this;
 }
 

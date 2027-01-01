@@ -8,5 +8,5 @@
 
 struct BSSimpleList {
     SKD_METHOD void* Construct_140506bb0();             // sub_140506bb0
-    SKD_METHOD void* Destruct_140eb40b0(char flags /* src: GUESS (low) */); // sub_140eb40b0
+    __declspec(noinline) void* Destruct_140eb40b0(char flags /* src: GUESS (low) */); // sub_140eb40b0
 };

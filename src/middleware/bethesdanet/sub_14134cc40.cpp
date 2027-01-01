@@ -17,17 +17,13 @@ extern "C" void* DAT_143356368;
 extern "C" void (*DAT_143356370)(void*);
 
 extern "C" void sub_14134cc40(Struct_14134cc40_self* self) noexcept {
-    try {
-        void* v = self->entriesBegin;
-        if (v) {
-            if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
-                g_bnet_ModDetails_dtor_ptr(v);
-            self->entriesBegin = 0;
-            self->entriesEnd = 0;
-            self->capacityEnd = 0;
-        }
-    } catch (...) {
-        throw;
+    void* v = self->entriesBegin;
+    if (v) {
+        if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
+            g_bnet_ModDetails_dtor_ptr(v);
+        self->entriesBegin = 0;
+        self->entriesEnd = 0;
+        self->capacityEnd = 0;
     }
     return bnet_AccountRecord_dtor((char*)self);
 }

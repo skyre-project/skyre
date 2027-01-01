@@ -50,42 +50,40 @@ static __forceinline void freeTmp(SmallStr& t) {
         g_bnet_ModDetails_dtor_ptr(t.begin);
 }
 
-extern "C" unsigned long long sub_14141ffa0(WFixed* self /* src: GUESS (high) */, void* text /* src: GUESS (medium) */, unsigned long long length /* src: GUESS (medium) */) {
-    try {
-        self->len = 0;
-        self->inl[0] = 0;
-        unsigned long long r = (unsigned long long)self->begin;
-        self->end = self->begin;
-        if (length) {
-            SmallStr t;
-            FixedString_ctor_1cf80(&t, text, length);
-            unsigned long long n = bnet_Utf8ToWide(0, 0, t.data(), length);
-            if (n == 0xFFFFFFFFFFFFFFFFULL) {
-                reportFail(t);
-                freeTmp(t);
+extern "C" unsigned long long sub_14141ffa0(WFixed* self /* src: GUESS (high) */, void* text /* src: GUESS (medium) */, unsigned long long length /* src: GUESS (medium) */) throw(...) {
+    self->len = 0;
+    self->inl[0] = 0;
+    unsigned long long r = (unsigned long long)self->begin;
+    self->end = self->begin;
+    if (length) {
+        SmallStr t;
+        FixedString_ctor_1cf80(&t, text, length);
+        unsigned long long n = bnet_Utf8ToWide(0, 0, t.data(), length);
+        if (n == 0xFFFFFFFFFFFFFFFFULL) {
+            reportFail(t);
+            freeTmp(t);
+        } else {
+            if ((self->cap - self->begin) != 0) {
+                std_vector_wchar_t_resize(self, n + 1);
+            } else if (n <= 0x95) {
+                unsigned long long cur = self->len;
+                if (n <= cur)
+                    self->inl[n] = 0;
+                else
+                    memset((char*)self + 2 * cur + 0x20, 0, 2 * (n - cur) + 2);
             } else {
-                if ((self->cap - self->begin) != 0) {
-                    std_vector_wchar_t_resize(self, n + 1);
-                } else if (n <= 0x95) {
-                    unsigned long long cur = self->len;
-                    if (n <= cur)
-                        self->inl[n] = 0;
-                    else
-                        memset((char*)self + 2 * cur + 0x20, 0, 2 * (n - cur) + 2);
-                } else {
-                    std_vector_wchar_t_resize(self, n + 1);
-                    crt_memcpy_s_21070(self->begin, 2 * (unsigned long long)(self->cap - self->begin), self->inl, 2 * self->len + 2);
-                }
-                self->len = n;
-                wchar_t* dst = self->begin;
-                if ((self->cap - self->begin) == 0)
-                    dst = self->inl;
-                r = bnet_Utf8ToWide(dst, n + 1, t.data(), length);
-                if (r == 0xFFFFFFFFFFFFFFFFULL)
-                    reportFail(t);
-                freeTmp(t);
+                std_vector_wchar_t_resize(self, n + 1);
+                crt_memcpy_s_21070(self->begin, 2 * (unsigned long long)(self->cap - self->begin), self->inl, 2 * self->len + 2);
             }
+            self->len = n;
+            wchar_t* dst = self->begin;
+            if ((self->cap - self->begin) == 0)
+                dst = self->inl;
+            r = bnet_Utf8ToWide(dst, n + 1, t.data(), length);
+            if (r == 0xFFFFFFFFFFFFFFFFULL)
+                reportFail(t);
+            freeTmp(t);
         }
-        return r;
-    } catch (...) { throw; }
+    }
+    return r;
 }

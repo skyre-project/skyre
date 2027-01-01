@@ -50,7 +50,7 @@ struct BSSaveDataSystemUtility__Entry {
     uint32_t pad19C;                          // 19C  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void Destruct();                         // sub_14062c140
+    __declspec(noinline) void Destruct();                         // sub_14062c140
     SKD_METHOD void ParseFileName(const char* path /* src: GUESS (high) */); // sub_14159bbc0
     SKD_METHOD BSSaveDataSystemUtility__Entry* Entry(); // sub_14159acc0
     SKD_METHOD unsigned int GetCharacterID();           // sub_14159aea0

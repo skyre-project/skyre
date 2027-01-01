@@ -15,9 +15,9 @@ static_assert(sizeof(Struct_1402d4500_obj) == 0x18, "Struct_1402d4500_obj layout
 // sub_1402d4500: release a refcounted control block at a2+0x10, then sized-free a2 (0x18 bytes).
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
-extern "C" __int64 sub_1402d4500(NiTMap* unusedCtx /* src: GUESS (low) */, Struct_1402d4500_obj* obj /* src: GUESS (medium) */) {
+extern "C" __int64 sub_1402d4500(NiTMap* unusedCtx /* src: GUESS (low) */, Struct_1402d4500_obj* obj /* src: GUESS (medium) */) throw(...) {
     s64 oldRefCount = 0;  // src: GUESS (medium) (value returned by the interlocked decrement of the control block)
-    try {
+    {
         Struct_1402d4500_obj* self = obj;  // src: GUESS (medium)
         NiRefObject* ctrl = (NiRefObject*)self->ctrl;  // src: GUESS (medium)
         if (ctrl) {
@@ -36,7 +36,5 @@ extern "C" __int64 sub_1402d4500(NiTMap* unusedCtx /* src: GUESS (low) */, Struc
             return ((__int64 (*)(void*, int))operator_delete_sized)(self, 0x18);
         }
         return oldRefCount;  // src: GUESS (low)
-    } catch (...) {
-        throw;
     }
 }

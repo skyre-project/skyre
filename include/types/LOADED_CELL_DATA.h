@@ -16,7 +16,9 @@ struct LOADED_CELL_DATA {
 
     Struct_1402bd4b0* portalGraph;            // 00  // src: FO4_PDB (confidence: high) LOADED_CELL_DATA::spPortalGraph (portal graph released by ClearPortalGraph on the cell loaded data)
     void* cell3D;                             // 08  // src: FO4_PDB (confidence: high) LOADED_CELL_DATA::spCell3D (node detached from its parent and released when the loaded data is freed)
-    unsigned char _pad_10[0x18];
+    unsigned long long unk10;                 // 10
+    unsigned long long unk18;                 // 18
+    unsigned long long unk20;                 // 20
     void* waterFlowMapNode;                   // 28  // src: GUESS (confidence: medium) (node whose first child geometry is used to load the cell water flow map)
     int32_t largeAnimatedRefs;                // 30  std::int32_t  // src: GUESS (confidence: medium) (list of animated refs with bound radius over 3000, filled by AddAnimatedRef)
     unsigned char _pad_34[0x4];
@@ -38,11 +40,15 @@ struct LOADED_CELL_DATA {
     uint32_t multiboundRefMapSize;            // B8  std::uint32_t  // src: FO4_PDB (confidence: high) LOADED_CELL_DATA::MultiboundRefMap.uiSize (bucket count used in AttachMultiBoundNodes)
     unsigned char _pad_BC[0x4];
     void* multiboundRefMapTable;              // C0  // src: FO4_PDB (confidence: high) LOADED_CELL_DATA::MultiboundRefMap.pTable (bucket array walked in AttachMultiBoundNodes)
-    unsigned char _pad_C8[0x28];
+    unsigned char _pad_C8[0x8];
+    unsigned char unkD0[0x20];                // D0
     uint32_t activatingRefs;                  // F0  std::uint32_t  // src: FO4_PDB (confidence: high) LOADED_CELL_DATA::ActivatingRefs (list changed by AddActivatingRef and RemoveActivatingRef in both games)
     unsigned char _pad_F4[0x4];
     void* activatingRefsNext;                 // F8  // src: FO4_PDB (confidence: high) LOADED_CELL_DATA::ActivatingRefs.m_pkNext (next link of the list, released node by node in FreeLoadedData)
-    unsigned char _pad_100[0x18];
+    unsigned int unk100;                      // 100
+    unsigned char _pad_104[0x4];
+    unsigned long long unk108;                // 108
+    unsigned long long unk110;                // 110
     clib::BSTArray<void> movingRefs;          // 118  BSTArray  // src: FO4_PDB (confidence: high) LOADED_CELL_DATA::MovingRefs (handle array of AddMovingRef and RunReferenceMovement in both games) // size: src: FO4_PDB (confidence: high) LOADED_CELL_DATA::MovingRefs.iSize (element count used in RemoveMovingRef in both games)
     clib::BSTArray<void> decalRefs;           // 130  BSTArray  // src: FO4_PDB (confidence: high) LOADED_CELL_DATA::DecalRefsA (handle array changed by RemoveDecalRef in both games) // size: src: FO4_PDB (confidence: high) LOADED_CELL_DATA::DecalRefsA.iSize (element count used in RemoveDecalRef in both games)
     clib::BSTArray<void> skyActors;           // 148  BSTArray  src: SHAPE (gap member)  // src: FO4_PDB (confidence: high) LOADED_CELL_DATA::SkyActorsA (array of AddSkyActorRef and CheckSkyCellActorsProcessLevel in both games) // size: src: FO4_PDB (confidence: high) LOADED_CELL_DATA::SkyActorsA.iSize (loop bound in CheckSkyCellActorsProcessLevel in both games)
@@ -52,7 +58,8 @@ struct LOADED_CELL_DATA {
     int32_t queuedRefCount;                   // 170  std::int32_t  // src: FO4_PDB (confidence: high) LOADED_CELL_DATA::iQueuedRefCount (lowered and kept at zero in DecQueuedRefCount in both games)
     int32_t queuedDistantRefCount;            // 174  std::int32_t  // src: FO4_PDB (confidence: high) LOADED_CELL_DATA::iQueuedDistantRefCount (lowered in DecQueuedDistantRefCount in both games)
     uint32_t fadeInEndTime;                   // 178  std::uint32_t  // src: GUESS (confidence: medium) (set to app time plus BSFadeNode fade-in time once distant refs are loaded)
-    unsigned char _pad_17C[0x4];
+    unsigned char unk17C;                     // 17C
+    unsigned char _pad_17D[0x3];
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD char* Construct_1402d06c0();             // sub_1402d06c0

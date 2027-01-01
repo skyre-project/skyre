@@ -83,17 +83,13 @@ TESObjectANIO* TESObjectANIO::Construct() {
 // sub_14027b6e0: ctor-style init of TESObjectANIO vtables; member releases then tail-call to base dtor.
 void TESObjectANIO::Destruct() {
     SKD_FN(14027b6e0);
-    try {
-        (*(void**)this) = TESObjectANIO_vftable;
-        (*(void**)&static_cast<TESModelTextureSwap&>(*this)) = TESObjectANIO_vftable_TESModelTextureSwap;
-        TESForm_ClearData();
-        BSFixedString_Release(&this->unloadEventName);  // retail 0x14027b712: rcx = this+0x60
-        BSFixedString_Release(&this->formEditorID);  // retail: rcx = this+0x58
-        BGSModelMaterialSwap_dtor(&(*(void**)&static_cast<TESModelTextureSwap&>(*this)));
-        this->TESForm::Destruct();
-    } catch (...) {
-        throw;
-    }
+    (*(void**)this) = TESObjectANIO_vftable;
+    (*(void**)&static_cast<TESModelTextureSwap&>(*this)) = TESObjectANIO_vftable_TESModelTextureSwap;
+    TESForm_ClearData();
+    BSFixedString_Release(&this->unloadEventName);  // retail 0x14027b712: rcx = this+0x60
+    BSFixedString_Release(&this->formEditorID);  // retail: rcx = this+0x58
+    BGSModelMaterialSwap_dtor(&(*(void**)&static_cast<TESModelTextureSwap&>(*this)));
+    this->TESForm::Destruct();
 }
 
 // sub_14027b750  name: TESObjectANIO::Load  // src: COMMONLIB (vtable slot 0x6: bool Load(TESFile* a_mod) override)

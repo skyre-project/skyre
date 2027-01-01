@@ -38,15 +38,6 @@ static_assert(sizeof(Struct_1405d8fa0_obj) == 0x2C, "Struct_1405d8fa0_obj layout
 }
 
 namespace {
-// Struct_1405d8fa0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405d8fa0_self {
-    unsigned char _pad_0[0x50];
-    unsigned char casterHandle[0x8];  // 50  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405d8fa0_self) == 0x58, "Struct_1405d8fa0_self layout");
-}
-
-namespace {
 // Struct_1405d90c0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405d90c0_unk00 {
     unsigned char _pad_0[0x58];
@@ -154,6 +145,15 @@ struct EmbeddedBase {
 };
 }
 struct TESObjectREFR;
+
+namespace {
+// Struct_1405d8fa0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1405d8fa0_self {
+    unsigned char _pad_0[0x50];
+    unsigned char casterHandle[0x8];  // 50  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+};
+static_assert(sizeof(Struct_1405d8fa0_self) == 0x58, "Struct_1405d8fa0_self layout");
+}
 
 // sub_1405d8e80  name: NonActorMagicCaster::CastSpellImmediate  // src: COMMONLIB (vtable slot 0x1: void CastSpellImmediate(MagicItem* a_spell, bool a_noHitEffectArt, TESObjectREFR* a_target, float a_effectiveness, bool a_hostileEffectivenessOnly, float a_magnitudeOverride, Actor* a_blameActor) override)
 // sub_1405d8e80: caches a8 dword into a1+0x50, runs CA500 setup, then vtable-driven checks and dispatch to sub_1405d92b0.

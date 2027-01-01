@@ -1630,62 +1630,58 @@ unsigned long SkyrimScript__ObjectBindPolicy::StartSaveLoad() {
 // sub_1409bc3f0: iterate tagged entries under a recursive lock, call sub_1409bbec0 per entry, then release the lock.
 unsigned int SkyrimScript__ObjectBindPolicy::ProcessAllBindings() {
     SKD_FN(1409bc3f0);
-    try {
-        unsigned int ret;  // src: GUESS (low)
-        Opaque_1409bc3f0_guardLock* guardLock;  // src: GUESS (medium) -- BSAutoLock output, holds the recursive lock record
-        long long* entry;  // src: GUESS (medium) -- cursor over attachedScripts-style table
-        long long* end;  // src: GUESS (medium) -- end cursor of the table
-        unsigned long long entryEnd;  // src: GUESS (medium) -- end address as an integer
-        long long entries;  // src: GUESS (medium) -- table base pointer
-        char found;  // src: GUESS (medium) -- set once a populated slot is seen
-        s64 value;  // src: GUESS (medium) -- slot value field
-        unsigned int* lockRec;  // src: GUESS (medium) -- [0] owner thread id, [1] recursion count, [1+1] refcount
+    unsigned int ret;  // src: GUESS (low)
+    Opaque_1409bc3f0_guardLock* guardLock;  // src: GUESS (medium) -- BSAutoLock output, holds the recursive lock record
+    long long* entry;  // src: GUESS (medium) -- cursor over attachedScripts-style table
+    long long* end;  // src: GUESS (medium) -- end cursor of the table
+    unsigned long long entryEnd;  // src: GUESS (medium) -- end address as an integer
+    long long entries;  // src: GUESS (medium) -- table base pointer
+    char found;  // src: GUESS (medium) -- set once a populated slot is seen
+    s64 value;  // src: GUESS (medium) -- slot value field
+    unsigned int* lockRec;  // src: GUESS (medium) -- [0] owner thread id, [1] recursion count, [1+1] refcount
 
-        ret = (unsigned int)(unsigned long long)((void* (*)(void* guard, void* lock))BSAutoLock_BSSpinLock_ctor)(&guardLock, &this->lock);  // src: GUESS (low)
-        entry = 0;
-        entryEnd = 0;
-        entries = (long long)this->boundHandles.entries;
-        if (entries) {
-            entryEnd = entries + 0x10LL * this->boundHandles.capacity;
-            found = 0;
-            entry = (long long*)entries;
-            do {
-                if ((unsigned long long)entry >= entryEnd)
-                    break;
-                value = entry[1];
-                if (value)
-                    found = 1;
-                if (!value)
-                    entry += 2;
-            } while (!found);
-            end = (long long*)(entries + 0x10LL * this->boundHandles.capacity);
-        } else {
-            end = 0;
-        }
-        while (entry != end) {
-            ret = ((unsigned int (*)(SkyrimScript__ObjectBindPolicy* self, void* arg))::sub_1409bbec0)(this, (void*)*entry);  // src: GUESS (low)
-            do
+    ret = (unsigned int)(unsigned long long)((void* (*)(void* guard, void* lock))BSAutoLock_BSSpinLock_ctor)(&guardLock, &this->lock);  // src: GUESS (low)
+    entry = 0;
+    entryEnd = 0;
+    entries = (long long)this->boundHandles.entries;
+    if (entries) {
+        entryEnd = entries + 0x10LL * this->boundHandles.capacity;
+        found = 0;
+        entry = (long long*)entries;
+        do {
+            if ((unsigned long long)entry >= entryEnd)
+                break;
+            value = entry[1];
+            if (value)
+                found = 1;
+            if (!value)
                 entry += 2;
-            while ((unsigned long long)entry < entryEnd && !entry[1]);
-        }
-        lockRec = (unsigned int*)guardLock;
-        if (lockRec) {
-            _mm_lfence();
-            ret = GetCurrentThreadId();
-            if (lockRec[0] == ret) {
-                if (lockRec[1] == 1) {
-                    lockRec[0] = 0;
-                    _mm_mfence();
-                    return _InterlockedCompareExchange((lockRec + 1), 0, 1);
-                } else {
-                    _InterlockedDecrement((lockRec + 1));
-                }
+        } while (!found);
+        end = (long long*)(entries + 0x10LL * this->boundHandles.capacity);
+    } else {
+        end = 0;
+    }
+    while (entry != end) {
+        ret = ((unsigned int (*)(SkyrimScript__ObjectBindPolicy* self, void* arg))::sub_1409bbec0)(this, (void*)*entry);  // src: GUESS (low)
+        do
+            entry += 2;
+        while ((unsigned long long)entry < entryEnd && !entry[1]);
+    }
+    lockRec = (unsigned int*)guardLock;
+    if (lockRec) {
+        _mm_lfence();
+        ret = GetCurrentThreadId();
+        if (lockRec[0] == ret) {
+            if (lockRec[1] == 1) {
+                lockRec[0] = 0;
+                _mm_mfence();
+                return _InterlockedCompareExchange((lockRec + 1), 0, 1);
+            } else {
+                _InterlockedDecrement((lockRec + 1));
             }
         }
-        return ret;  // src: GUESS (low)
-    } catch (...) {
-        throw;
     }
+    return ret;  // src: GUESS (low)
 }
 
 // sub_1409be180  name: SkyrimScript::ObjectBindPolicy::ReadAliases  // src: LE_MAP (?ReadAliases@ObjectBindPolicy@SkyrimScript@@AAEXGABUIHandleReaderWriter@BSScript@@ABVBSStorage@@@Z, best candidate within its source file (tools: small pool), confidence: low: score 6.6, 3.0 above the next one)

@@ -36,7 +36,7 @@ extern "C" char DAT_14217e940[];
 extern "C" char DAT_14217baf8[];
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void* sub_1412affa0(Struct_1412affa0_a1* self /* src: GUESS (medium) */, void* other /* src: GUESS (medium) */) {
+extern "C" void* sub_1412affa0(Struct_1412affa0_a1* self /* src: GUESS (medium) */, void* other /* src: GUESS (medium) */) throw(...) {
     char paramsStorage[1152];
     // splitlocal_fix: retail stack record rsp+0x38..0x78 {v11 +0x0, v12 +0x38} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v11[0x8 + 0x40];
@@ -48,32 +48,28 @@ extern "C" void* sub_1412affa0(Struct_1412affa0_a1* self /* src: GUESS (medium) 
     static_assert(sizeof(slf_v11_t1) <= 0x8, "splitlocal_fix: v12 overruns its retail slot");
     int v14;
     long long savedKey;
-    try {
-        char** callbackParams = (char**)bnet_CallbackParams_CallbackParams_Move(paramsStorage, (char*)other);
-        char* requestId = callbackParams[0];
-        char* key = callbackParams[3];
-        void* asyncRequestMap = BSPlatform_BSAsyncRequestMap_Find((unsigned long long)requestId);
-        if (asyncRequestMap) {
-            Struct_1412affa0_v7* typedRequest = (Struct_1412affa0_v7*)RTDynamicCast_a97da(asyncRequestMap, 0, BSPlatform_BSAsyncRequestBase_TypeDescriptor, BSAsyncRequest_u64_TypeDescriptor, 0);
-            if (typedRequest) {
-                int status = BSPlatform_GetBNetResultFromError(key);
-                copy = 0;
-                BSPlatform_Mods_UpdateFirstPartyEntitlements(self->requestOwner, buffer);
-                char* unk80 = typedRequest->callbackImpl;
-                if (unk80) {
-                    savedKey = (long long)requestId;
-                    v14 = status;
-                    (*(void (**)(void*, int*, long long*))(*(char**)unk80 + 0x10))(unk80, &v14, &savedKey);
-                }
+    char** callbackParams = (char**)bnet_CallbackParams_CallbackParams_Move(paramsStorage, (char*)other);
+    char* requestId = callbackParams[0];
+    char* key = callbackParams[3];
+    void* asyncRequestMap = BSPlatform_BSAsyncRequestMap_Find((unsigned long long)requestId);
+    if (asyncRequestMap) {
+        Struct_1412affa0_v7* typedRequest = (Struct_1412affa0_v7*)RTDynamicCast_a97da(asyncRequestMap, 0, BSPlatform_BSAsyncRequestBase_TypeDescriptor, BSAsyncRequest_u64_TypeDescriptor, 0);
+        if (typedRequest) {
+            int status = BSPlatform_GetBNetResultFromError(key);
+            copy = 0;
+            BSPlatform_Mods_UpdateFirstPartyEntitlements(self->requestOwner, buffer);
+            char* unk80 = typedRequest->callbackImpl;
+            if (unk80) {
+                savedKey = (long long)requestId;
+                v14 = status;
+                (*(void (**)(void*, int*, long long*))(*(char**)unk80 + 0x10))(unk80, &v14, &savedKey);
             }
-            BSPlatform_BSAsyncRequestMap_Remove_Thunk(*(char**)self->requestOwner, requestId);
         }
-        void* (*result)(void*) = (void* (*)(void*))callbackParams[2];
-        if (result)
-            result = (void* (*)(void*))result(callbackParams[1]);
-        callbackParams[1] = 0;
-        return (void*)result;
-    } catch (...) {
-        throw;
+        BSPlatform_BSAsyncRequestMap_Remove_Thunk(*(char**)self->requestOwner, requestId);
     }
+    void* (*result)(void*) = (void* (*)(void*))callbackParams[2];
+    if (result)
+        result = (void* (*)(void*))result(callbackParams[1]);
+    callbackParams[1] = 0;
+    return (void*)result;
 }

@@ -1,7 +1,7 @@
 // BGSPackageDataTargetSelector: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSPackageDataTargetSelector.h
 #include "types/Struct_14044e470.h"
-#include "types/Struct_1404a5840.h"
+#include "types/PackageTarget.h"
 #include "types/TESFile.h"
 #include "types/BGSPackageDataTargetSelector.h"
 #include <intrin.h>
@@ -26,7 +26,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 void BGSPackageDataTargetSelector::InternalLoad(TESFile* apFile /* name src: FO4_PDB */) {
     SKD_FN(14044e470);
     unsigned subRecordType = apFile->GetCurrentSubRecordType();  // src: GUESS (medium) (callee is GetCurrentSubRecordType)
-    Struct_1404a5840* src;  // src: GUESS (low)
+    PackageTarget* src;  // src: GUESS (low)
     char scratch[40];  // src: GUESS (low)
     if (subRecordType == 0x41445450) {
         Buf16 buf;  // src: GUESS (medium)
@@ -38,7 +38,7 @@ void BGSPackageDataTargetSelector::InternalLoad(TESFile* apFile /* name src: FO4
         if (apFile->isBigEndian)
             ByteSwapWordPair(&buf);
         apFile->NextChunk();
-        src = (Struct_1404a5840*)PackageTarget_ctor_a5930(scratch, &buf);
+        src = (PackageTarget*)PackageTarget_ctor_a5930(scratch, &buf);
     } else {
         if (subRecordType != 0x54445450)
             return;
@@ -51,12 +51,12 @@ void BGSPackageDataTargetSelector::InternalLoad(TESFile* apFile /* name src: FO4
         if (apFile->isBigEndian)
             PACK_TARG_FILE_Endian(&buf);
         apFile->NextChunk();
-        src = (Struct_1404a5840*)TESPackage_CopyPackageTarget(scratch, &buf);
+        src = (PackageTarget*)TESPackage_CopyPackageTarget(scratch, &buf);
     }
     Struct_14044e470* dst = (Struct_14044e470*)this->target;  // src: GUESS (medium) (target is the destination pointer)
     __m128i chunk = _mm_loadu_si128((__m128i*)src);  // src: GUESS (low)
     _mm_storeu_si128((__m128i*)dst, chunk);
-    dst->unk10 = *(double*)&src->unk10;
+    dst->unk10 = *(double*)&src->value;
     PackageTarget_dtor();
 }
 

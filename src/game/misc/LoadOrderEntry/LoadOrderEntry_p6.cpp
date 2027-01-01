@@ -15,20 +15,6 @@ struct Struct_141620170_texture {
     volatile long refCount;                                    // 08
 };
 
-// Struct_141620170_row: the row as this function uses it; src: SHAPE (unk<offset>, as in sub_141620590)
-struct Struct_141620170_row {
-    unsigned char _pad_0[0x50];
-    int kind;  // 50  src: GUESS (low)
-    unsigned char _pad_54[0x4];
-    UI_Text3* titleText;                    // 58  the title  src: GUESS (medium)
-    UI_Text3* sizeText;                    // 60  the size  src: GUESS (medium)
-    UI_Text3* extraText;                    // 68  src: GUESS (low)
-    UI_Text3* descriptionText;                    // 70  the description  src: GUESS (medium)
-    unsigned char _pad_78[0x38];
-    Struct_141620170_texture* texture;  // B0  the texture of the highlight picture  src: GUESS (low)
-};
-static_assert(offsetof(Struct_141620170_row, titleText) == 0x58 && offsetof(Struct_141620170_row, texture) == 0xB0, "Struct_141620170_row layout");
-static_assert(sizeof(Struct_141620170_row) == 0xB8, "Struct_141620170_row layout");
 
 enum { kPicture_Highlight = 0xC };  // src: GUESS (confidence: medium) (as in sub_141620590)
 const int kKind_3 = 3;  // src: GUESS (confidence: low) (as in sub_141620590)
@@ -60,23 +46,23 @@ extern "C" void LoadOrderEntry_SetupText(void* unused1, UI_Text3* text, void* un
 // four texts (title, size, the third one, description) with their font sizes, and draws the first two half transparent.
 void LoadOrderEntry::MakeTexts() {
     SKD_FN(141620170);
-    Struct_141620170_row* row /* src: GUESS (high) */ = (Struct_141620170_row*)this;
+    LoadOrderEntry* row /* src: GUESS (high) */ = (LoadOrderEntry*)this;
     Struct_141620170_texture* const texture = (Struct_141620170_texture*)ui::FindPicture(kPicture_Highlight)->texture;
     AddRef(texture);  // the copy
     AddRef(texture);  // the member's reference
-    Release(row->texture);
-    row->texture = texture;
+    Release((*(Struct_141620170_texture**)&row->highlightTexture));
+    (*(Struct_141620170_texture**)&row->highlightTexture) = texture;
     Release(texture);  // the copy goes
 
     row->titleText = ui::NewText((UI_element*)row, "");
     row->sizeText = ui::NewText((UI_element*)row, "");
-    row->extraText = ui::NewText((UI_element*)row, "");
+    row->versionText = ui::NewText((UI_element*)row, "");
     row->descriptionText = ui::NewText((UI_element*)row, "");
     LoadOrderEntry_SetupText(nullptr, row->titleText, nullptr, 0x4B);
     LoadOrderEntry_SetupText(nullptr, row->sizeText, nullptr, 0x3B);
-    LoadOrderEntry_SetupText(nullptr, row->extraText, nullptr, 0x30);
+    LoadOrderEntry_SetupText(nullptr, row->versionText, nullptr, 0x30);
     LoadOrderEntry_SetupText(nullptr, row->descriptionText, nullptr, 0x35);
-    row->kind = kKind_3;
+    (*(int*)&row->hitKind) = kKind_3;
     SetAlpha(row->titleText, kHalfAlpha);
     SetAlpha(row->sizeText, kHalfAlpha);
 }

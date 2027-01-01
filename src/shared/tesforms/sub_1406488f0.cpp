@@ -1,6 +1,5 @@
 // name: TESDataHandler::LoadFileList  // src: GUESS (confidence: low) (loops a path array, closes plugins via TESFile::CloseTES, adds .ba2/.bsa archives, then loads each p)
 // sub_1406488f0 - load every path in an array; true when all succeeded (stops at first non-zero).
-#include "types/Struct_14060a920.h"
 #include "types/TESFile.h"
 #include "fixed_string_form_externs.h"
 #include "global_names.h"  // global names
@@ -61,8 +60,8 @@ extern "C" bool sub_1406488f0(Struct_1406488f0_pathList* pathList /* src: GUESS 
         const char* path = str_Empty_19;  // src: GUESS (medium) (formatted path or empty string)
         if (fmt.ptr) path = fmt.ptr;
         if (FileFinder_Exist(FileFinder_pFinder, path, 0, 1, -1)) {
-            const Struct_14060a920* resolved = (Struct_14060a920*)str_Empty_19;  // src: GUESS (medium) (same path as above, re-read)
-            if (fmt.ptr) resolved = (Struct_14060a920*)fmt.ptr;
+            const char* resolved = (const char*)str_Empty_19;  // src: GUESS (medium) (same path as above, re-read)
+            if (fmt.ptr) resolved = (const char*)fmt.ptr;
             status = BSResource_DeleteFile((const char*)resolved);
         }
         if (++i >= pathList->count) return status == 0;

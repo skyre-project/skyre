@@ -1,18 +1,10 @@
 // name: ReleaseGlobalMemory  // src: GUESS (confidence: low) (frees global DAT_14322ff90 via MemoryManager::Deallocate, then nulls it; static-init folder)
-#include "types/MemoryManager.h"
+// Runs when the game ends: frees the block the global holds.
+#include "free_global_block.h"
 #include "global_names.h"  // global names
-struct Opaque_141793e80_rbx;
+
 extern "C" void* DAT_14322ff90;
 
-// Releases the global pointer DAT_14322ff90 via the MM singleton, clearing it afterwards.
 extern "C" void sub_141793e80() {
-  try {
-    Opaque_141793e80_rbx* rbx = (Opaque_141793e80_rbx*)(g_ReleaseGlobalMemory_data);
-    if (rbx) {
-      MemoryManager::Instance().Deallocate(rbx, false);
-      g_ReleaseGlobalMemory_data = 0;
-    }
-  } catch (...) {
-    throw;
-  }
+    FreeGlobalBlock(g_ReleaseGlobalMemory_data);
 }

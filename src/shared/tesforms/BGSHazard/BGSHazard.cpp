@@ -136,15 +136,6 @@ struct Struct_1402624f0_self {
 static_assert(sizeof(Struct_1402624f0_self) == 0x50, "Struct_1402624f0_self layout");
 }
 extern "C" long long BSFixedString_length(char* const* self);  // 140eb1380
-namespace {
-// Struct_1402624a0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402624a0_self {
-    unsigned char _pad_0[0xA8];
-    void* table;  // A8  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1402624a0_self) == 0xB0, "Struct_1402624a0_self layout");
-}
-
 // sub_140261f30  name: BGSHazard::~BGSHazard  // src: LE_MAP (??1BGSHazard@@UAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_140261f30: BGSHazard-style ctor; sets vtables at +0/+0x30/+0x40/+0x30, calls init helpers, tail-jumps to sub_140276980.
 void BGSHazard::Destruct() {
@@ -374,8 +365,8 @@ long long BGSHazard::TestHavokLayer() {
 // sub_1402624a0  name: BGSHazard::GetDecalTextureSet  // src: FO4_PDB (order: between 1402622f0 and 1402624f0; same size, bytes alike, no other candidate close; FO4 size 42, here 42)
 long long BGSHazard::GetDecalTextureSet(unsigned key /* src: GUESS (low) */) {
     SKD_FN(1402624a0);
-    Struct_1402624a0_self* self /* src: GUESS (medium) */ = (Struct_1402624a0_self*)this;
-    BGSImpactDataSet* table = (BGSImpactDataSet*)self->table;  // src: GUESS (medium)
+    BGSHazard* self /* src: GUESS (medium) */ = (BGSHazard*)this;
+    BGSImpactDataSet* table = (BGSImpactDataSet*)self->data.impactDataSet;  // src: GUESS (medium)
     Struct_140261400* entry;  // src: GUESS (medium)
     if (table && (entry = (Struct_140261400*)table->GetImpactData(key)) != 0)
         return (long long)entry->decalTextureSet;

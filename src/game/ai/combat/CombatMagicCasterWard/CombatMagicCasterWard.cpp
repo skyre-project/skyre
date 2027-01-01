@@ -1,5 +1,6 @@
 // CombatMagicCasterWard: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatMagicCasterWard.h
+#include "static_name_hash.h"
 #include "types/CombatInventory.h"
 #include "types/TESObjectREFR.h"
 #include "types/CombatInventoryItemMagicT.h"
@@ -165,9 +166,6 @@ extern "C" unsigned DAT_14369a278;
 extern "C" int DAT_1432546d4;
 extern "C" unsigned DAT_1432546d0;
 extern "C" char DAT_1419537a8[];
-extern "C" unsigned int BSCRC32_Hash(const char* s);  // 140854f50
-extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 
 // sub_1408343c0  name: CombatMagicCasterWard::CheckStartCast  // src: COMMONLIB (vtable slot 0x6: bool CheckStartCast(CombatController* a_combatController) override)
 // sub_1408343c0: gated type/flag check on a1 (float threshold at a1[2]+0x38) selecting between byte result, sub_140856750, or OR of two predicates.
@@ -452,22 +450,8 @@ CombatMagicCasterWard* CombatMagicCasterWard::Construct(CombatInventoryItemMagic
 }
 
 // sub_140850ef0  name: CombatMagicCasterWard::GetObjectType  // src: LE_MAP (?GetObjectType@CombatMagicCasterWard@@UBEIXZ, LE matcher vtable pair, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 3)
-// sub_140850ef0: TLS-indexed cached-value getter with one-time init of "CombatMagicCasterWard"
 unsigned CombatMagicCasterWard::GetObjectType_140850ef0() {
     SKD_FN(140850ef0);
-    try {
-        ModuleTlsBlock** tlsSlots = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) TEB->ThreadLocalStoragePointer
-        Struct_140850ef0_threadLocal* threadLocal = (Struct_140850ef0_threadLocal*)tlsSlots[g_tls_index];  // src: GUESS (medium) per-thread data block for this index
-        int threadGen = threadLocal->threadGen;  // src: GUESS (low) per-thread generation counter
-        if (CombatMagicCasterWard_GetObjectType_50ef0_guard <= threadGen)
-            return CombatMagicCasterWard_GetObjectType_50ef0_static_int;
-        crt_Init_thread_header(&CombatMagicCasterWard_GetObjectType_50ef0_guard);
-        if (CombatMagicCasterWard_GetObjectType_50ef0_guard != -1)
-            return CombatMagicCasterWard_GetObjectType_50ef0_static_int;
-        CombatMagicCasterWard_GetObjectType_50ef0_static_int = BSCRC32_Hash(str_CombatMagicCasterWard);
-        crt_Init_thread_footer(&CombatMagicCasterWard_GetObjectType_50ef0_guard);
-        return CombatMagicCasterWard_GetObjectType_50ef0_static_int;
-    } catch (...) {
-        throw;
-    }
+    static const unsigned type = BSCRC32_Hash("CombatMagicCasterWard");
+    return type;
 }

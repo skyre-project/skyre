@@ -1,5 +1,6 @@
 // MovementPlannerAgentKeepOffset: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MovementPlannerAgentKeepOffset.h
+#include "static_fixed_name.h"
 #include "types/NiRefObject.h"
 #include "types/MovementControllerAI.h"
 #include "types/MovementPlannerAgent.h"
@@ -73,21 +74,12 @@ namespace {
 extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" int DAT_14324fe58;
 extern "C" char DAT_14324fe50[];
-extern "C" void BSFixedString_ctor_b0f90(void* self, const char* str);  // 140eb0f90
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void BSFixedString_Release_On_9df70(void);  // 14179df70
 
 // sub_1407a84d0  name: MovementPlannerAgentKeepOffset::MovementPlannerAgentKeepOffset  // src: EXE (RTTI MovementPlannerAgentKeepOffset; stores vtbl_1419317a8 as its own vptr)
 // MovementPlannerAgentKeepOffset::ctor (sub_1407a84d0): base ctor, vtables, member ctor, field init.
 MovementPlannerAgentKeepOffset* MovementPlannerAgentKeepOffset::Construct_1407a84d0() {
     SKD_FN(1407a84d0);
-    try {
-        this->Construct();
-    } catch (...) {
-        throw;
-    }
+    this->Construct();
     *(void**)this = MovementPlannerAgentKeepOffset_vftable;
     this->__vftable_IMovementPlannerAgent_ = MovementPlannerAgentKeepOffset_vftable_IMovementPlannerAgent;
     (*(void**)&static_cast<IMovementSetKeepOffsetFromActor&>(*this)) = MovementPlannerAgentKeepOffset_vftable_IMovementSetKeepOffsetFromActor;
@@ -228,21 +220,8 @@ int64_t MovementPlannerAgentKeepOffset::RegisterWithController_1407a8610(Movemen
 }
 
 // sub_1407a8690  name: MovementPlannerAgentKeepOffset::GetAgentType  // src: LE_MAP (?GetAgentType@MovementPlannerAgentKeepOffset@@UBEABVBSFixedString@@XZ, matched by vtable slot 0x1 of MovementPlannerAgentKeepOffset)
-// Thread-safe magic-static accessor for the "Planner Keep Offset" string-like singleton at DAT_14324fe50.
 void* MovementPlannerAgentKeepOffset::GetAgentType_1407a8690() {
     SKD_FN(1407a8690);
-    try {
-        // Fast path: guard already initialised for this thread.
-        if (MovementPlannerAgentKeepOffset_GetAgentType_a8690_guard <= _Init_thread_epoch)
-            return MovementPlannerAgentKeepOffset_GetAgentType_a8690_static_data;
-        crt_Init_thread_header(&MovementPlannerAgentKeepOffset_GetAgentType_a8690_guard);
-        if (MovementPlannerAgentKeepOffset_GetAgentType_a8690_guard != -1)
-            return MovementPlannerAgentKeepOffset_GetAgentType_a8690_static_data;
-        BSFixedString_ctor_b0f90(MovementPlannerAgentKeepOffset_GetAgentType_a8690_static_data, "Planner Keep Offset");
-        crt_atexit(BSFixedString_Release_On_9df70);
-        crt_Init_thread_footer(&MovementPlannerAgentKeepOffset_GetAgentType_a8690_guard);
-        return MovementPlannerAgentKeepOffset_GetAgentType_a8690_static_data;
-    } catch (...) {
-        throw;
-    }
+    static StaticFixedName name("Planner Keep Offset");
+    return (void*)&name;
 }

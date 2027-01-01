@@ -3,7 +3,7 @@
 #include "types/GASEnvironment.h"
 #include "types/GASStageCtorFunction.h"
 #include "types/GASObject.h"
-#include "types/Struct_140cf42d0.h"
+#include "types/GASArrayObject.h"
 
 namespace {
 // Struct_140db0540_prov: a record only this function uses, as far as it is known; src: SHAPE (class not known)

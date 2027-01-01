@@ -5,10 +5,10 @@
 #include "types/NiObject.h"
 #include "types/IBSTCreator.h"
 #include "types/IPackageData.h"
-#include "types/Struct_14044b5a0.h"
 #include "mem_tag_ref8_release_rwlock.h"
 #include "skd_ints.h"
 #include "global_names.h"  // global names
+#include "creator_managers.h"
 
 namespace {
 // Struct_14044ba30_self: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -50,25 +50,12 @@ struct MMTag {};
 void* operator new[](unsigned long long n, MMTag) { return MMAlloc(n); }
 extern "C" void BGSPackageDataList_DeleteData(void*);
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(void*, unsigned long long);
-extern "C" void* crt_memset(void*, int, unsigned long long);
-extern "C" int crt_atexit(void*);
-extern "C" void crt_Init_thread_header(void*);
-extern "C" void crt_Init_thread_footer(void*);
-extern "C" __declspec(thread) int _Init_thread_epoch;
-extern "C" int DAT_1431e9188;
-extern "C" char DAT_1431e7968[];
-extern "C" unsigned DAT_1431e796c[2];
-extern "C" unsigned DAT_1431e7974;
-extern "C" void* DAT_1431e7978;
-extern "C" char* DAT_1431e9180;
-extern "C" char DAT_1420b0f10[];
-extern "C" void AtExit_CreatorRegistry();
 
 // sub_14044ba30  name: BGSPackageDataList::Copy  // src: FO4_PDB (?Copy@BGSPackageDataList@@QEAAXAEBV1@@Z, matched within its source file (tools: small pool), confidence: high: second source: the LE pair found the same way)
 // sub_14044ba30 -- clone a (ptr[], flags[]) array pair: allocate both arrays, for each source entry map its key (vcall 0x58 -> *key) through a static hash map of factories (lazily constructed, thread-safe-static guard DAT_1431e9188), create the clone via factory vcall 8, init it with vcall 0x18, and copy the flag bytes.
 void BGSPackageDataList::Copy(void* src__p) {
     SKD_FN(14044ba30);
-    Struct_14044b5a0* self /* src: GUESS (medium) */ = (Struct_14044b5a0*)this;
+    BGSPackageDataList* self /* src: GUESS (medium) */ = (BGSPackageDataList*)this;
     Struct_14044ba30_src* src /* src: GUESS (medium) */ = (Struct_14044ba30_src*)src__p;
     BGSPackageDataList_DeleteData(self);
     unsigned short entryCount = src->entryCount;  // src: GUESS (medium)
@@ -76,7 +63,7 @@ void BGSPackageDataList::Copy(void* src__p) {
     if (entryCount != 0) {
         u64 allocCount = entryCount;  // src: GUESS (medium)
         ((long long*)self)[0] = (long long)new (memTag) long long[allocCount];
-        self->UIDsA = (long long)new (memTag) char[allocCount];
+        (*(uint64_t*)&self->uids) = (long long)new (memTag) char[allocCount];
         u64 remaining = allocCount;  // src: GUESS (medium)
         long long byteOff = 0;  // src: GUESS (medium)
         do {
@@ -85,24 +72,13 @@ void BGSPackageDataList::Copy(void* src__p) {
             if (srcEntry) {
                 // key is read through the entry's vtable; the result addresses the hash lookup key
                 s64* keyPtr = (long long*)((IPackageData*)srcEntry)->GetTypeName();  // src: GUESS (medium)
-                if (_Init_thread_epoch < BSTSingletonImplicit_BSTFactoryManager_BSFixedString_IBSTCreator_IPackageData_25_guard) {
-                    crt_Init_thread_header(&BSTSingletonImplicit_BSTFactoryManager_BSFixedString_IBSTCreator_IPackageData_25_guard);
-                    if (BSTSingletonImplicit_BSTFactoryManager_BSFixedString_IBSTCreator_IPackageData_25_guard == -1) {
-                        crt_memset(BSTSingletonImplicit_BSTFactoryManager_BSFixedString_IBSTCreator_IPackageData_25_static_data_2, 0, 0x1820);
-                        *(unsigned long long*)BSTSingletonImplicit_BSTFactoryManager_BSFixedString_IBSTCreator_IPackageData_25_static_qword = 0;
-                        BSTSingletonImplicit_BSTFactoryManager_BSFixedString_IBSTCreator_IPackageData_25_static_pScatterEntry = BSTSingletonImplicit_BSTFactoryManager_BSFixedString_IBSTCreator_IPackageData_25_static_data;
-                        BSTSingletonImplicit_BSTFactoryManager_BSFixedString_IBSTCreator_IPackageData_25_static_int = 0;
-                        BSTSingletonImplicit_BSTFactoryManager_BSFixedString_IBSTCreator_IPackageData_25_static_ptr = nullptr;
-                        crt_atexit((void*)AtExit_CreatorRegistry);
-                        crt_Init_thread_footer(&BSTSingletonImplicit_BSTFactoryManager_BSFixedString_IBSTCreator_IPackageData_25_guard);
-                    }
-                }
+                creator_managers::PackageData* packageData = creator_managers::PackageData::GetSingleton();
                 unsigned hash;  // src: GUESS (medium)
                 BSCRC32_CRC_8Bytes(&hash, *keyPtr);
-                if (BSTSingletonImplicit_BSTFactoryManager_BSFixedString_IBSTCreator_IPackageData_25_static_ptr != 0) {
+                if (((char*)packageData->creators.entries) != 0) {
                     // open-chained bucket walk over the factory map
-                    unsigned long long bucket = (BSTSingletonImplicit_BSTFactoryManager_BSFixedString_IBSTCreator_IPackageData_25_static_qword[0] - 1u) & hash;  // src: GUESS (medium)
-                    Struct_14044ba30_node* node = &((Struct_14044ba30_node*)BSTSingletonImplicit_BSTFactoryManager_BSFixedString_IBSTCreator_IPackageData_25_static_ptr)[bucket];  // src: GUESS (medium)
+                    unsigned long long bucket = (packageData->creators.capacity - 1u) & hash;  // src: GUESS (medium)
+                    Struct_14044ba30_node* node = &((Struct_14044ba30_node*)((char*)packageData->creators.entries))[bucket];  // src: GUESS (medium)
                     if (node->next != 0) {
                         do {
                             clone = 0;
@@ -111,7 +87,7 @@ void BGSPackageDataList::Copy(void* src__p) {
                                 break;
                             }
                             node = (Struct_14044ba30_node*)node->next;
-                        } while ((long long*)node != (long long*)BSTSingletonImplicit_BSTFactoryManager_BSFixedString_IBSTCreator_IPackageData_25_static_pScatterEntry);
+                        } while ((long long*)node != (long long*)((void*)packageData->creators.sentinel));
                     }
                 }
                 ((void (*)(void*, void*))(*(const IPackageData_vtbl**)clone)->Assign)(clone, srcEntry);  // class: RECORDED (receiver seen in the original game)
@@ -123,7 +99,7 @@ void BGSPackageDataList::Copy(void* src__p) {
         long long flagIdx = 0;  // src: GUESS (medium)
         remaining = allocCount;
         do {
-            *(char*)(flagIdx + self->UIDsA) = *(char*)(flagIdx + src->uidList);
+            *(char*)(flagIdx + (*(uint64_t*)&self->uids)) = *(char*)(flagIdx + src->uidList);
             remaining--;
             flagIdx++;
         } while (remaining != 0);

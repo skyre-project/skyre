@@ -35,7 +35,7 @@ struct ModManager__ReportMod_ConfirmCallback : public IMessageBoxCallback {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void Execute(char mode /* src: GUESS (medium) */); // sub_1405b78e0
-    SKD_METHOD ModManager__ReportMod_ConfirmCallback* Destruct_1405b7ef0(char freeFlag /* src: GUESS (medium) */); // sub_1405b7ef0
+    __declspec(noinline) ModManager__ReportMod_ConfirmCallback* Destruct_1405b7ef0(char freeFlag /* src: GUESS (medium) */); // sub_1405b7ef0
 };
 
 static_assert(sizeof(ModManager__ReportMod_ConfirmCallback) == 0x28, "ModManager__ReportMod_ConfirmCallback layout");

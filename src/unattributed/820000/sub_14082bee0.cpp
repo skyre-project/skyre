@@ -27,16 +27,12 @@ struct FunctorSlots {
 };
 }
 
-extern "C" bool sub_14082bee0(Struct_14082bee0_self* self /* src: GUESS (medium) */, int index /* src: GUESS (medium) */) {
+extern "C" bool sub_14082bee0(Struct_14082bee0_self* self /* src: GUESS (medium) */, int index /* src: GUESS (medium) */) throw(...) {
     FunctorSlots allocator;  // src: GUESS (medium)
     allocator.v[0] = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_2048_vftable;
     allocator.v[1] = self;
-    try {
-        // Flag sign bit selects inline storage (+8) versus a heap pointer stored at +8.
-        Opaque_14082bee0_data* data = (Opaque_14082bee0_data*)((self->capacity >= 0) ? (char*)self->entries : (char*)&self->entries);  // src: GUESS (medium)
-        return BSTArrayBase_InsertUninitialized(&self->count, &allocator, data,
-                                                (unsigned int)self->capacity & 0x7FFFFFFFu, index, 0x10);
-    } catch (...) {
-        throw;
-    }
+    // Flag sign bit selects inline storage (+8) versus a heap pointer stored at +8.
+    Opaque_14082bee0_data* data = (Opaque_14082bee0_data*)((self->capacity >= 0) ? (char*)self->entries : (char*)&self->entries);  // src: GUESS (medium)
+    return BSTArrayBase_InsertUninitialized(&self->count, &allocator, data,
+                                            (unsigned int)self->capacity & 0x7FFFFFFFu, index, 0x10);
 }

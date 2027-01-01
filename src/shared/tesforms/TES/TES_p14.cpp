@@ -218,14 +218,6 @@ struct Node {
 }
 // Opaque_1401a71c0_context: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1401a71c0_context;
-namespace {
-// Struct_1401a71c0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401a71c0_self {
-    unsigned char _pad_0[0x148];
-    void* cached;  // 148  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1401a71c0_self) == 0x150, "Struct_1401a71c0_self layout");
-}
 extern "C" void* TESWorldSpace_GetMapNameForLocation(void* p, void* a2);  // 14030e510
 extern "C" void* BGSLocalizedString_ctor_0d060(void* out, const char* name);  // 14020d060
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
@@ -1102,11 +1094,11 @@ void TES::ClearSimpleListItems() {
 // sub_1401a71c0  name: TES::GetThreadLocalSingleton  // src: GUESS (confidence: low) (TLS-generation guard, one-time init with name string and atexit, returns a global object)
 void* TES::GetThreadLocalSingleton(void* context__p, TESWorldSpace* cached /* src: GUESS (medium) */) {
     SKD_FN(1401a71c0);
-    Struct_1401a71c0_self* self /* src: GUESS (medium) */ = (Struct_1401a71c0_self*)this;
+    TES* self /* src: GUESS (medium) */ = (TES*)this;
     Opaque_1401a71c0_context* context /* src: GUESS (low) */ = (Opaque_1401a71c0_context*)context__p;
     if (cached)
         return TESWorldSpace_GetMapNameForLocation(cached, context);  // retail tail jmp: rdx = context untouched
-    cached = (TESWorldSpace*)self->cached;
+    cached = (TESWorldSpace*)self->worldSpace;
     if (cached)
         return TESWorldSpace_GetMapNameForLocation(cached, context);  // retail tail jmp: rdx = context untouched
     // gs:[0x58] is the TLS array; index by the per-module TLS slot to reach this thread's block

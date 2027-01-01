@@ -55,11 +55,11 @@ struct MovementPlannerAgentDirectControl : public MovementPlannerAgent {
     SKD_METHOD MovementPlannerAgentDirectControl* DeletingDtor(unsigned int freeSelf /* src: GUESS (high) */);       // sub_1407a7d20
     SKD_METHOD void ClearTargetMovement();              // sub_1407a7c50
     SKD_METHOD void RegisterWithController_1407a7890(unsigned long long b); // sub_1407a7890
-    SKD_METHOD void* GetAgentType_1407a78d0();          // sub_1407a78d0
+    __declspec(noinline) void* GetAgentType_1407a78d0();          // sub_1407a78d0
     SKD_METHOD void UpdateSmallDelta(void* /*unused*/, float* out /* src: GUESS (medium) */); // sub_1407a7990
     SKD_METHOD void SetTargetDirection(unsigned int* src /* src: GUESS (medium) */); // sub_1407a7b30
     SKD_METHOD void SetTargetSpeed(float value /* src: GUESS (high) */); // sub_1407a7b90
-    SKD_METHOD void SetTargetAngle(unsigned int* src);  // sub_1407a7bf0
+    __declspec(noinline) void SetTargetAngle(unsigned int* src);  // sub_1407a7bf0
     SKD_METHOD float GetCurrentSpeed();                 // sub_1407a7a80
 };
 

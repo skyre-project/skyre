@@ -40,35 +40,31 @@ extern "C" bool sub_140381e60(SCRIPT_PARAMETER* params /* src: GUESS (medium) */
                               char* script /* src: GUESS (medium) */,  // forwarded to ParseParameters
                               Opaque_140381e60_ctx* ctx /* src: GUESS (medium) */,  // forwarded to ParseParameters
                               long long reserved /* src: GUESS (low) */,  // unused in body
-                              unsigned* off /* src: GUESS (medium) */) {  // offset out-param of ParseParameters
+                              unsigned* off /* src: GUESS (medium) */) throw(...) {  // offset out-param of ParseParameters
     int32_t param0 = 0;  // src: GUESS (medium)
     int32_t param1 = 0;  // src: GUESS (medium)
     int32_t param2 = 0;  // src: GUESS (medium)
     uint32_t param3 = 0xFFFFFFFF;  // src: GUESS (medium)
 
-    try {
-        if (!Script_ParseParameters((char*)params, data, off, extra1, extra2, script, (char*)ctx, &param0, &param1, &param2, &param3))
-            return false;
+    if (!Script_ParseParameters((char*)params, data, off, extra1, extra2, script, (char*)ctx, &param0, &param1, &param2, &param3))
+        return false;
 
-        // Lazy one-time init of the event table guarded by DAT_1421a0590.
-        if (BookMenu_InitBook_guard > _Init_thread_epoch) {
-            crt_Init_thread_header(&BookMenu_InitBook_guard);
-            if (BookMenu_InitBook_guard == -1) {
-                ScriptEventSourceHolder_ctor(g_ScriptEventSourceHolder);
-                crt_atexit(AtExit_EventSourceHolder);
-                crt_Init_thread_footer(&BookMenu_InitBook_guard);
-            }
+    // Lazy one-time init of the event table guarded by DAT_1421a0590.
+    if (BookMenu_InitBook_guard > _Init_thread_epoch) {
+        crt_Init_thread_header(&BookMenu_InitBook_guard);
+        if (BookMenu_InitBook_guard == -1) {
+            ScriptEventSourceHolder_ctor(g_ScriptEventSourceHolder);
+            crt_atexit(AtExit_EventSourceHolder);
+            crt_Init_thread_footer(&BookMenu_InitBook_guard);
         }
-
-        EventData evt;
-        evt.f0 = param0;
-        evt.f4 = param1;
-        evt.f6 = param2;
-        evt.f8 = 0;
-        evt.fC = param3;
-        BSTEventSource_Notify_84ef0((Source*)g_OnAmiiboTouch_Execute_pSource, &evt);
-        return true;
-    } catch (...) {
-        throw;
     }
+
+    EventData evt;
+    evt.f0 = param0;
+    evt.f4 = param1;
+    evt.f6 = param2;
+    evt.f8 = 0;
+    evt.fC = param3;
+    BSTEventSource_Notify_84ef0((Source*)g_OnAmiiboTouch_Execute_pSource, &evt);
+    return true;
 }

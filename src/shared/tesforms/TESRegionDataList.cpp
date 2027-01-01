@@ -161,58 +161,54 @@ long long TESRegionDataList::Initialize(long long apRegion /* name src: FO4_PDB 
 char TESRegionDataList::RemoveItem(TESRegionData* apData /* name src: FO4_PDB */) {
     SKD_FN(140251000);
     ListContainer* list /* src: GUESS (medium) */ = (ListContainer*)this;
-    try {
-        TESRegionData* target = apData;  // src: GUESS (medium)
-        if (!apData) return 0;
+    TESRegionData* target = apData;  // src: GUESS (medium)
+    if (!apData) return 0;
 
-        ListNode* curr = &list->head;  // src: GUESS (medium)
-        if (list) {
-            while (curr->item != apData) {
-                curr = curr->next;
-                if (!curr) goto find_by_id;
+    ListNode* curr = &list->head;  // src: GUESS (medium)
+    if (list) {
+        while (curr->item != apData) {
+            curr = curr->next;
+            if (!curr) goto find_by_id;
+        }
+    } else {
+    find_by_id:
+        // Fall back to resolving the item's id and removing by key
+        int form_id = ((int (*)(void*))(*(const TESRegionData_vtbl**)apData)->GetType)(apData);  // src: GUESS (medium); class: GUESS (confidence: medium) (read, not recorded)
+        target = TESRegionDataList_Find((TESRegionDataList*)list, form_id);
+    }
+
+    if (!target) return 0;
+
+    ListNode* next_node = list->head.next;  // src: GUESS (high)
+    if (next_node || list->head.item) {
+        ListNode* node = &list->head;  // src: GUESS (medium)
+        ListNode* prev = &list->head;  // src: GUESS (medium)
+        while (node->item != target) {
+            prev = node;
+            node = node->next;
+            if (!node) goto finish;
+        }
+        if (node == &list->head) {
+            // Head match: pull the next node up into the head slot
+            if (next_node) {
+                list->head.next = next_node->next;
+                list->head.item = next_node->item;
+                next_node->next = nullptr;
+                ((void (*)(ListNode* a1, DrainCallback a2, Opaque_1402515a0_callbackArg* a3))DrainList)(next_node, nullptr, nullptr);
+                ((void (*)(__int64 aw1))operator_delete_sized)(reinterpret_cast<__int64>(next_node));
+            } else {
+                list->head.item = nullptr;
             }
         } else {
-        find_by_id:
-            // Fall back to resolving the item's id and removing by key
-            int form_id = ((int (*)(void*))(*(const TESRegionData_vtbl**)apData)->GetType)(apData);  // src: GUESS (medium); class: GUESS (confidence: medium) (read, not recorded)
-            target = TESRegionDataList_Find((TESRegionDataList*)list, form_id);
+            prev->next = node->next;
+            node->next = nullptr;
+            ((void (*)(ListNode* a1, DrainCallback a2, Opaque_1402515a0_callbackArg* a3))DrainList)(node, nullptr, nullptr);
+            ((void (*)(__int64 aw1))operator_delete_sized)(reinterpret_cast<__int64>(node));
         }
-
-        if (!target) return 0;
-
-        ListNode* next_node = list->head.next;  // src: GUESS (high)
-        if (next_node || list->head.item) {
-            ListNode* node = &list->head;  // src: GUESS (medium)
-            ListNode* prev = &list->head;  // src: GUESS (medium)
-            while (node->item != target) {
-                prev = node;
-                node = node->next;
-                if (!node) goto finish;
-            }
-            if (node == &list->head) {
-                // Head match: pull the next node up into the head slot
-                if (next_node) {
-                    list->head.next = next_node->next;
-                    list->head.item = next_node->item;
-                    next_node->next = nullptr;
-                    ((void (*)(ListNode* a1, DrainCallback a2, Opaque_1402515a0_callbackArg* a3))DrainList)(next_node, nullptr, nullptr);
-                    ((void (*)(__int64 aw1))operator_delete_sized)(reinterpret_cast<__int64>(next_node));
-                } else {
-                    list->head.item = nullptr;
-                }
-            } else {
-                prev->next = node->next;
-                node->next = nullptr;
-                ((void (*)(ListNode* a1, DrainCallback a2, Opaque_1402515a0_callbackArg* a3))DrainList)(node, nullptr, nullptr);
-                ((void (*)(__int64 aw1))operator_delete_sized)(reinterpret_cast<__int64>(node));
-            }
-        }
-    finish:
-        if (list->delete_items) {
-            ((PolymorphicObject*)target)->DeletingDtor(1);
-        }
-        return 1;
-    } catch (...) {
-        throw;
     }
+    finish:
+    if (list->delete_items) {
+        ((PolymorphicObject*)target)->DeletingDtor(1);
+    }
+    return 1;
 }

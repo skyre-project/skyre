@@ -29,22 +29,18 @@ struct Frame {
 }
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_1405b1b20(Opaque_1405b1b20_a1* unusedArg /* src: GUESS (low) */) {
-    try {
-        Frame f;
-        f.v12 = nullptr;
-        f.v13 = 0;
-        Opaque_1405b1b20_v1* folderName = (Opaque_1405b1b20_v1*)(g_pszMods);
-        BSGameDataSystemUtility* lazyStaticSingleton = (BSGameDataSystemUtility*)BSGameDataSystemUtility_QInstance();
-        BSString_Format_c9390(f.v11, "%s%s", (char*)&lazyStaticSingleton->modsStagingDirectory, (char*)folderName);
-        BSSystemDir_MakeDir(f.v12 ? (void*)f.v12 : (void*)str_Empty_19);
-        BSGameDataSystemUtility* gameDataSystemUtility = (BSGameDataSystemUtility*)BSGameDataSystemUtility_QInstance();
-        BSString_Format_c9390(f.v11, "%sdata", (char*)&gameDataSystemUtility->modsStagingDirectory);
-        BSSystemDir_MakeDir(f.v12 ? (void*)f.v12 : (void*)str_Empty_19);
-        Opaque_1405b1b20_v7* modsFolder = (Opaque_1405b1b20_v7*)(g_pszMods);
-        BSGameDataSystemUtility* dataUtility = (BSGameDataSystemUtility*)BSGameDataSystemUtility_QInstance();
-        FormatString_27190(g_strModsStagingPath, "%s%s/", &dataUtility->modsStagingDirectory, modsFolder);
-    } catch (...) {
-        throw;
-    }
+extern "C" void sub_1405b1b20(Opaque_1405b1b20_a1* unusedArg /* src: GUESS (low) */) throw(...) {
+    Frame f;
+    f.v12 = nullptr;
+    f.v13 = 0;
+    Opaque_1405b1b20_v1* folderName = (Opaque_1405b1b20_v1*)(g_pszMods);
+    BSGameDataSystemUtility* lazyStaticSingleton = (BSGameDataSystemUtility*)BSGameDataSystemUtility_QInstance();
+    BSString_Format_c9390(f.v11, "%s%s", (char*)&lazyStaticSingleton->modsStagingDirectory, (char*)folderName);
+    BSSystemDir_MakeDir(f.v12 ? (void*)f.v12 : (void*)str_Empty_19);
+    BSGameDataSystemUtility* gameDataSystemUtility = (BSGameDataSystemUtility*)BSGameDataSystemUtility_QInstance();
+    BSString_Format_c9390(f.v11, "%sdata", (char*)&gameDataSystemUtility->modsStagingDirectory);
+    BSSystemDir_MakeDir(f.v12 ? (void*)f.v12 : (void*)str_Empty_19);
+    Opaque_1405b1b20_v7* modsFolder = (Opaque_1405b1b20_v7*)(g_pszMods);
+    BSGameDataSystemUtility* dataUtility = (BSGameDataSystemUtility*)BSGameDataSystemUtility_QInstance();
+    FormatString_27190(g_strModsStagingPath, "%s%s/", &dataUtility->modsStagingDirectory, modsFolder);
 }

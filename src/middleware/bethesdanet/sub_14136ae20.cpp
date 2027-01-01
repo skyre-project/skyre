@@ -1,7 +1,7 @@
 // name: bnet::Mods::StartUploadRequest::StartUploadRequest  // src: GUESS (confidence: medium) (constructor: sets up the base request, sets the vtable 141af8c10 and stores the arguments; class from the error texts of its answer handler)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Builds the /ugcmods/v2/upload/initiate request object: sets vtables, moves the SP payload from a5, adds headers, and releases a2's control block.
-#include "types/Struct_14134dc00.h"
+#include "bnet_request_object.h"
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"
@@ -55,19 +55,19 @@ extern "C" char str_141b0d650[];
 extern "C" char str_141af2028[];
 extern "C" char str_141af2398[];
 
-extern "C" char* sub_14136ae20(Struct_14134dc00* self, void** session /* src: GUESS (low) */, void* contentId /* src: GUESS (medium) */, void* upload /* src: GUESS (medium) */, void* callback /* src: GUESS (low) */) {
+extern "C" char* sub_14136ae20(bnet::JsonRequest* self, void** session /* src: GUESS (low) */, void* contentId /* src: GUESS (medium) */, void* upload /* src: GUESS (medium) */, void* callback /* src: GUESS (low) */) {
     void* copy[2];
     Struct_14136ae20_v10* sessionBlock;
     Struct_14136ae20_v11* releasedBlock;
 
     bnet_Request_ctor_d39a0(self, 10, str_ugcmodsV2UploadInitiate, 1, 0, 0);
-    self->unk00 = bnet_Mods_StartUploadRequest_Base_vftable;
-    JsonWriter_ctor_ffec0(&(*(unsigned char*)&self->jsonWriter));
+    bnet::SetVtbl(self, bnet_Mods_StartUploadRequest_Base_vftable);
+    JsonWriter_ctor_ffec0(bnet::WriterOf(self));
 
     {
         void** src = (void**)callback;
-        self->callback = src[0];
-        self->callbackDeleter = src[1];
+        self->callback.object = src[0];
+        self->callback.deleter = (void (*)(void*))src[1];
         src[0] = 0;
         src[1] = 0;
     }
@@ -76,7 +76,7 @@ extern "C" char* sub_14136ae20(Struct_14134dc00* self, void** session /* src: GU
     bnet_Request_AddAgentHeader_6b0f0(self);
     callback = wstr_ApplicationJson;
     bnet_Request_AddHeader_49740((char*)self, wstr_Accept, &callback);
-    self->unk00 = DAT_141af8c10;
+    bnet::SetVtbl(self, DAT_141af8c10);
     bnet_Request_AddStandardHeaders(self);
 
     copy[0] = 0;

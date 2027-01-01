@@ -185,31 +185,27 @@ bool PatrolActorPackageData::BuildReferenceArray(unsigned* handle /* src: GUESS 
 // sub_1407bcda0: indexed handle lookup, release sub-object, refcount drop with vtable release
 int PatrolActorPackageData::ClearReservedPatrolRef() {
     SKD_FN(1407bcda0);
-    try {
-        unsigned idx = this->currentReference;  // src: GUESS (medium)
-        char result = idx;  // src: GUESS (low)
-        // bounds check against the handle count at +0x28
-        if (idx < this->references.size) {
-            unsigned* handle = &((unsigned*)(*(void**)&this->references))[(size_t)idx];  // src: GUESS (medium)
-            char* subObj = 0;  // src: GUESS (medium)
-            BSPointerHandleManagerInterface_GetSmartPointer(handle, &subObj);
-            Struct_1407bcda0_obj* obj = (Struct_1407bcda0_obj*)subObj;  // src: GUESS (medium)
-            if (obj && (&obj->extraList) != nullptr) {
-                result = ExtraDataList_SetPatrolRefInUse(&obj->extraList, 0);
-            }
-            if (obj) {
-                // drop one reference on the sub-object; release when the low bits hit zero
-                volatile long* refCount = (volatile long*)&obj->refCount;  // src: GUESS (medium)
-                unsigned n = (unsigned)_InterlockedExchangeAdd(refCount, -1) - 1;
-                result = n;
-                if ((n & 0x3ff) == 0) {
-                    Struct_1407bcda0_vt* vt = (Struct_1407bcda0_vt*)obj->handleRefObject;  // src: GUESS (medium)
-                    result = ((char (*)(void*))(*(const NiRefObject_vtbl**)&obj->handleRefObject)->DeleteThis)(&obj->handleRefObject);
-                }
+    unsigned idx = this->currentReference;  // src: GUESS (medium)
+    char result = idx;  // src: GUESS (low)
+    // bounds check against the handle count at +0x28
+    if (idx < this->references.size) {
+        unsigned* handle = &((unsigned*)(*(void**)&this->references))[(size_t)idx];  // src: GUESS (medium)
+        char* subObj = 0;  // src: GUESS (medium)
+        BSPointerHandleManagerInterface_GetSmartPointer(handle, &subObj);
+        Struct_1407bcda0_obj* obj = (Struct_1407bcda0_obj*)subObj;  // src: GUESS (medium)
+        if (obj && (&obj->extraList) != nullptr) {
+            result = ExtraDataList_SetPatrolRefInUse(&obj->extraList, 0);
+        }
+        if (obj) {
+            // drop one reference on the sub-object; release when the low bits hit zero
+            volatile long* refCount = (volatile long*)&obj->refCount;  // src: GUESS (medium)
+            unsigned n = (unsigned)_InterlockedExchangeAdd(refCount, -1) - 1;
+            result = n;
+            if ((n & 0x3ff) == 0) {
+                Struct_1407bcda0_vt* vt = (Struct_1407bcda0_vt*)obj->handleRefObject;  // src: GUESS (medium)
+                result = ((char (*)(void*))(*(const NiRefObject_vtbl**)&obj->handleRefObject)->DeleteThis)(&obj->handleRefObject);
             }
         }
-        return result;
-    } catch (...) {
-        throw;
     }
+    return result;
 }

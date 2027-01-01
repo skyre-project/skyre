@@ -49,7 +49,7 @@ struct CombatPathT_Generic_Search_Standard_None : public CombatPathT {
     SKD_METHOD unsigned int CheckDestinationValid();    // sub_1408cd170
     SKD_METHOD void* GetOrCreatePathingRequest();       // sub_1408cd1e0
     SKD_METHOD void* CloneRequest_1408cd2d0();          // sub_1408cd2d0
-    SKD_METHOD unsigned long long* Destruct_1408cd3e0(char flags /* src: GUESS (medium) */); // sub_1408cd3e0
+    __declspec(noinline) unsigned long long* Destruct_1408cd3e0(char flags /* src: GUESS (medium) */); // sub_1408cd3e0
 };
 
 static_assert(sizeof(CombatPathT_Generic_Search_Standard_None) == 0x80, "CombatPathT_Generic_Search_Standard_None layout");

@@ -426,37 +426,33 @@ extern "C" char DAT_14331f140[];
 // sub_1404ae570: BSTempEffectParticle constructor (base init, vtable, default fields, embedded sub-object init)
 BSTempEffectParticle* BSTempEffectParticle::Construct() {
     SKD_FN(1404ae570);
-    try {
-        this->Construct_1404a9860(0, 0.0f);
-        *(void**)this = BSTempEffectParticle_vftable;
-        this->particleObject = nullptr;
-        this->cloneTask = nullptr;
-        this->modelName = nullptr;
-        this->dynamicCellNode = nullptr;
-        this->particleEffectTransform.translate.x = NiPoint3_ZERO;
-        this->particleEffectTransform.translate.y = g_HighProcessData_ctor_float;
-        this->particleEffectTransform.translate.z = g_HighProcessData_ctor_float_2;
-        this->particleEffectTransform.scale = 1.0f;
-        this->spawnNode = nullptr;
-        *(unsigned long long*)&this->spawnNodeTransform.translate.x = 0;
-        *(unsigned int*)&this->spawnNodeTransform.translate.z = 0;
-        this->impactData = nullptr;
-        this->sound1.soundID = 0xffffffffu;
-        *(unsigned char*)&this->sound1.assumeSuccess = 0;
-        this->sound1.state = 0;
-        this->sound2.soundID = 0xffffffffu;
-        *(unsigned char*)&this->sound2.assumeSuccess = 0;
-        this->sound2.state = 0;
-        this->unkE8 = 0;
-        *(unsigned long long*)&this->particleEffectTransform.rotate.entry[0][0] = 0x3f800000;
-        *(unsigned long long*)&this->particleEffectTransform.rotate.entry[0][2] = 0;
-        *(unsigned long long*)&this->particleEffectTransform.rotate.entry[1][1] = 0x3f800000;
-        *(unsigned long long*)&this->particleEffectTransform.rotate.entry[2][0] = 0;
-        this->particleEffectTransform.rotate.entry[2][2] = 1.0f;
-        NiTransform_MakeIdentity(&this->spawnNodeTransform);
-    } catch (...) {
-        throw;
-    }
+    this->Construct_1404a9860(0, 0.0f);
+    *(void**)this = BSTempEffectParticle_vftable;
+    this->particleObject = nullptr;
+    this->cloneTask = nullptr;
+    this->modelName = nullptr;
+    this->dynamicCellNode = nullptr;
+    this->particleEffectTransform.translate.x = NiPoint3_ZERO;
+    this->particleEffectTransform.translate.y = g_HighProcessData_ctor_float;
+    this->particleEffectTransform.translate.z = g_HighProcessData_ctor_float_2;
+    this->particleEffectTransform.scale = 1.0f;
+    this->spawnNode = nullptr;
+    *(unsigned long long*)&this->spawnNodeTransform.translate.x = 0;
+    *(unsigned int*)&this->spawnNodeTransform.translate.z = 0;
+    this->impactData = nullptr;
+    this->sound1.soundID = 0xffffffffu;
+    *(unsigned char*)&this->sound1.assumeSuccess = 0;
+    this->sound1.state = 0;
+    this->sound2.soundID = 0xffffffffu;
+    *(unsigned char*)&this->sound2.assumeSuccess = 0;
+    this->sound2.state = 0;
+    this->unkE8 = 0;
+    *(unsigned long long*)&this->particleEffectTransform.rotate.entry[0][0] = 0x3f800000;
+    *(unsigned long long*)&this->particleEffectTransform.rotate.entry[0][2] = 0;
+    *(unsigned long long*)&this->particleEffectTransform.rotate.entry[1][1] = 0x3f800000;
+    *(unsigned long long*)&this->particleEffectTransform.rotate.entry[2][0] = 0;
+    this->particleEffectTransform.rotate.entry[2][2] = 1.0f;
+    NiTransform_MakeIdentity(&this->spawnNodeTransform);
     return this;
 }
 

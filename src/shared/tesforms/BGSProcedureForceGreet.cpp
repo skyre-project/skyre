@@ -1,6 +1,7 @@
 // BGSProcedureForceGreet: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedureForceGreet.h
 #include "types/ProcedureFactory.h"
+#include "types/BGSProcessContext.h"
 #include "types/NiRefObject.h"
 #include "types/IBSTCreator.h"
 #include "types/Actor.h"
@@ -178,8 +179,8 @@ void* BGSProcedureForceGreet::InitExecState(void* request /* src: GUESS (low) */
         } else {
             // no live state: initialise a fresh child
             child->actorToSpeakToHandle = hPlayer;
-            this->AllocateLocation((Struct_1404696e0*)request, 1, (s64*)&child->waitLocation);
-            this->AllocateLocation((Struct_1404696e0*)request, 2, (s64*)&child->targetTriggerLocation);
+            this->AllocateLocation((BGSProcessContext*)request, 1, (s64*)&child->waitLocation);
+            this->AllocateLocation((BGSProcessContext*)request, 2, (s64*)&child->targetTriggerLocation);
             child->headTrackTarget = 1;
             Struct_140472cd0_setupObj* setupObj = (Struct_140472cd0_setupObj*)BGSProcedureBase_ParameterArray_GetParam(&this->parameters, 0, ((Struct_140472cd0_request_b*)(*(char**)request))->packageData);  // src: GUESS (medium)
             __m128i copied = _mm_loadu_si128((__m128i*)&setupObj->topicData);  // src: GUESS (low)

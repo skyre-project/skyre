@@ -234,30 +234,26 @@ void TESFullName::LoadFullNameChunk(TESFile* rec /* src: GUESS (medium) (subreco
 // form type +0x1a = 0x1c, +0xb9 = 0, +0xc0/+0xc8 null. Returns this. (Promoted from drafts: vtables were DAT_ names.)
 TESFullName* TESFullName::TESObjectCONT_140281350() {
     SKD_FN(140281350);
-    try {
-        TESBoundAnimObject_ctor((char*)this);
-        TESContainer_ctor((char*)&((Struct_140281350_this*)this)->container);
-        Struct_140281350_fullName* fullName = (Struct_140281350_fullName*)((Struct_140281350_this*)this)->fullName;  // src: GUESS (medium) TESFullName sub-object at +0x48
-        fullName->vtbl = vtbl_1417e1430;
-        BGSLocalizedString_ctor(&fullName->fullName);
-        BGSModelMaterialSwap_ctor(&((Struct_140281350_this*)this)->modelSwap);
-        TESWeightForm_ctor((char*)&((Struct_140281350_this*)this)->weightForm);
-        BGSDestructibleObjectForm_ctor((char*)&((Struct_140281350_this*)this)->unkA0);
-        *(void**)this = vtbl_141817558;
-        ((Struct_140281350_this*)this)->container = vtbl_1418177f8;
-        fullName->vtbl = vtbl_141817820;
-        ((Struct_140281350_this*)this)->modelSwap = vtbl_141817858;
-        ((Struct_140281350_this*)this)->weightForm = vtbl_141817898;
-        ((Struct_140281350_this*)this)->unkA0 = vtbl_1418178c0;
-        ((Struct_140281350_this*)this)->unkB0 = vtbl_1418178e8;
-        ((Struct_140281350_this*)this)->formType = 0x1c;
-        ((Struct_140281350_this*)this)->unkB9 = 0;
-        ((Struct_140281350_this*)this)->openSound = 0;
-        ((Struct_140281350_this*)this)->closeSound = 0;
-        return this;
-    } catch (...) {
-        throw;
-    }
+    TESBoundAnimObject_ctor((char*)this);
+    TESContainer_ctor((char*)&((Struct_140281350_this*)this)->container);
+    Struct_140281350_fullName* fullName = (Struct_140281350_fullName*)((Struct_140281350_this*)this)->fullName;  // src: GUESS (medium) TESFullName sub-object at +0x48
+    fullName->vtbl = vtbl_1417e1430;
+    BGSLocalizedString_ctor(&fullName->fullName);
+    BGSModelMaterialSwap_ctor(&((Struct_140281350_this*)this)->modelSwap);
+    TESWeightForm_ctor((char*)&((Struct_140281350_this*)this)->weightForm);
+    BGSDestructibleObjectForm_ctor((char*)&((Struct_140281350_this*)this)->unkA0);
+    *(void**)this = vtbl_141817558;
+    ((Struct_140281350_this*)this)->container = vtbl_1418177f8;
+    fullName->vtbl = vtbl_141817820;
+    ((Struct_140281350_this*)this)->modelSwap = vtbl_141817858;
+    ((Struct_140281350_this*)this)->weightForm = vtbl_141817898;
+    ((Struct_140281350_this*)this)->unkA0 = vtbl_1418178c0;
+    ((Struct_140281350_this*)this)->unkB0 = vtbl_1418178e8;
+    ((Struct_140281350_this*)this)->formType = 0x1c;
+    ((Struct_140281350_this*)this)->unkB9 = 0;
+    ((Struct_140281350_this*)this)->openSound = 0;
+    ((Struct_140281350_this*)this)->closeSound = 0;
+    return this;
 }
 
 // sub_140282800  name: TESObjectDOOR::TESObjectDOOR  // src: LE_MAP (??0TESObjectDOOR@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
@@ -302,15 +298,11 @@ long long TESFullName::SetFullName(const char* apFullName /* name src: FO4_PDB *
 // Copy-constructs a TESFullName-style object: vtable, member at +8 via sub_140eb1040, then trailing bytes/word.
 TESFullName* TESFullName::Construct(TESFullName* other /* src: GUESS (high) */) {
     SKD_FN(140995970);
-    try {
-        void* volatile saved_self = this;  // src: GUESS (low) keeps this live across the call
-        (*(void**)this) = vtbl_1417e1430;
-        void* member = &this->fullName;  // src: GUESS (medium) sub-object at +8
-        void* volatile saved_member = member;  // src: GUESS (low) keeps member live across the call
-        BSFixedString_ctor_b1040((void**)member, (void* const*)&other->fullName);
-    } catch (...) {
-        throw;
-    }
+    void* volatile saved_self = this;  // src: GUESS (low) keeps this live across the call
+    (*(void**)this) = vtbl_1417e1430;
+    void* member = &this->fullName;  // src: GUESS (medium) sub-object at +8
+    void* volatile saved_member = member;  // src: GUESS (low) keeps member live across the call
+    BSFixedString_ctor_b1040((void**)member, (void* const*)&other->fullName);
     *((unsigned char*)((Struct_140995970_this*)this)->unk10) = *((unsigned char*)((Struct_140995970_this*)other)->unk10);
     *((unsigned char*)((Struct_140995970_this*)this)->unk11) = *((unsigned char*)((Struct_140995970_this*)other)->unk11);
     ((Struct_140995970_this*)this)->unk12 = ((Struct_140995970_this*)other)->unk12;

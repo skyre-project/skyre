@@ -257,9 +257,7 @@ void GarbageCollector::Add(long long* obj /* src: GUESS (medium) */) {
             GarbageCollection* owner = this->garbageCollection;  // src: GUESS (medium) (owner of the BSTArray at +0x20)
             Functor functor((char*)&owner->queuedForms);  // src: GUESS (low) (functor over the array slot)
             unsigned index;  // src: GUESS (medium) (array insert index)
-            try {
-                index = BSTArrayBase_AddUninitialized(&owner->queuedForms.size, &functor, owner->queuedForms.capacity, 8);
-            } catch (...) { throw; }
+            index = BSTArrayBase_AddUninitialized(&owner->queuedForms.size, &functor, owner->queuedForms.capacity, 8);
             if (index != 0xFFFFFFFFu) ((long long**)owner->queuedForms.data)[index] = obj;
             unsigned long* recLock = (unsigned long*)this->garbageCollection;  // src: GUESS (medium) (recursive lock: tid, count)
             unsigned long threadId = GetCurrentThreadId();  // src: GUESS (high) (GetCurrentThreadId result)
@@ -287,9 +285,7 @@ void GarbageCollector::Add(BSFadeNode* object /* src: GUESS (medium) */) {
         GarbageCollection* owner = this->garbageCollection;  // src: GUESS (medium)
         Functor f((char*)&owner->queuedNodes);
         unsigned idx;  // src: GUESS (medium)
-        try {
-            idx = BSTArrayBase_AddUninitialized(&owner->queuedNodes.size, &f, owner->queuedNodes.capacity, 8);
-        } catch (...) { throw; }
+        idx = BSTArrayBase_AddUninitialized(&owner->queuedNodes.size, &f, owner->queuedNodes.capacity, 8);
         if (idx != 0xFFFFFFFFu) {
             ((long long*)owner->queuedNodes.data)[idx] = (long long)object;
             if (object != nullptr) _InterlockedIncrement((volatile long*)&object->_refCount);

@@ -1,7 +1,7 @@
 // name: InventoryMenu::BeginItemRename  // src: GUESS (confidence: medium) (Invokes Scaleform "EditItemName" or Steam Deck virtual keyboard; bails if entry already has custom n)
 // sub_140924f20: trigger item name edit via virtual keyboard or Scaleform "EditItemName"
 #include "types/InventoryEntryData.h"
-#include "types/Struct_140228200.h"
+#include "types/_nested.h"
 #include "types/CraftingSubMenus__EnchantConstructMenu.h"
 #include "types/ExtraTextDisplayData.h"
 #include "types/BSWin32SystemUtility.h"
@@ -63,9 +63,9 @@ extern "C" void sub_140924f20(CraftingSubMenus__EnchantConstructMenu* self /* sr
         return;
 
     InventoryEntryData* pEntry = self->craftItemPreview;  // src: GUESS (medium)
-    Struct_140228200* pExtraList = (Struct_140228200*)pEntry->extraLists;  // src: GUESS (medium)
-    if (pExtraList && pExtraList->extraList) {
-        ExtraTextDisplayData* extra = ExtraDataList_GetTextData(pExtraList->extraList);  // src: GUESS (medium)
+    clib::BSSimpleList<ExtraDataList*>* pExtraList = (clib::BSSimpleList<ExtraDataList*>*)pEntry->extraLists;  // src: GUESS (medium)
+    if (pExtraList && pExtraList->item) {
+        ExtraTextDisplayData* extra = ExtraDataList_GetTextData(pExtraList->item);  // src: GUESS (medium)
         // Bail out when the entry already has a custom name or owner quest
         if (extra && (extra->displayNameText != nullptr || extra->ownerQuest != nullptr))
             return;

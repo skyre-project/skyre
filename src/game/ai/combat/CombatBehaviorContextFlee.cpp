@@ -16,7 +16,7 @@
 #include "types/CombatTargetLocation.h"
 #include "types/CombatController.h"
 #include "types/Struct_140194c20.h"
-#include "types/Struct_1407a9f20.h"
+#include "types/RefCountedArray.h"
 #include "types/IMovementControllerRegisterInterface.h"
 #include "types/CombatPathingRequest.h"
 #include "types/CombatPath.h"

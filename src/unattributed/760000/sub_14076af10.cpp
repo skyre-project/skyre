@@ -22,16 +22,12 @@ struct Struct_14076af10_fn {
     void* vtbl;                         // 00
     clib::BSScrapArray<void>* owner;    // 08
 };
-extern "C" bool sub_14076af10(clib::BSScrapArray<void>* array /* src: GUESS (medium) */, unsigned index /* src: GUESS (medium) */, Struct_14076af10_elem* elem /* src: GUESS (medium) */) {
-    try {
-        Struct_14076af10_fn allocInfo;  // src: GUESS (medium) — allocator vtable plus owner, passed to sub_140ce0ab0
-        allocInfo.vtbl = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-        allocInfo.owner = array;
-        bool ok = BSTArrayBase_InsertUninitialized(&array->size, &allocInfo, array->data, array->capacity, index, 8);  // src: GUESS (high)
-        if (ok)
-            ((void**)array->data)[index] = elem->unk00;  // store only when the grow/insert succeeded
-        return ok;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+extern "C" bool sub_14076af10(clib::BSScrapArray<void>* array /* src: GUESS (medium) */, unsigned index /* src: GUESS (medium) */, Struct_14076af10_elem* elem /* src: GUESS (medium) */) throw(...) {
+    Struct_14076af10_fn allocInfo;  // src: GUESS (medium) — allocator vtable plus owner, passed to sub_140ce0ab0
+    allocInfo.vtbl = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
+    allocInfo.owner = array;
+    bool ok = BSTArrayBase_InsertUninitialized(&array->size, &allocInfo, array->data, array->capacity, index, 8);  // src: GUESS (high)
+    if (ok)
+        ((void**)array->data)[index] = elem->unk00;  // store only when the grow/insert succeeded
+    return ok;  // src: GUESS (low)
 }

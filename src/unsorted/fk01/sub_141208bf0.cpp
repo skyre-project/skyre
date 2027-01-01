@@ -3,7 +3,7 @@
 #include "types/PathingRequest.h"
 #include "types/IPathBuilderTracker.h"
 #include "types/BSNavmesh.h"
-#include "types/Struct_141207fd0.h"
+#include "types/BSPathingLocation.h"
 #include "types/BSPathBuilder.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -117,7 +117,7 @@ struct ScrapArrayU32 : ScrapArrayBase {
 }  // namespace
 
 // locals: src: GUESS (confidence: low) (named from their use)
-extern "C" char sub_141208bf0(BSPathBuilder* pathState /* src: GUESS (low) */, Struct_141207fd0* startLoc /* src: GUESS (low) */, float* goalPos /* src: GUESS (low) */, Rec* outLoc /* src: GUESS (low) */) {
+extern "C" char sub_141208bf0(BSPathBuilder* pathState /* src: GUESS (low) */, BSPathingLocation* startLoc /* src: GUESS (low) */, float* goalPos /* src: GUESS (low) */, Rec* outLoc /* src: GUESS (low) */) {
     BSPathingLocation_ResolveNavMeshInfoOnly((char*)startLoc);
     NavMesh* pcurrentMesh /* name src: FO4_PDB */ = nullptr;
     unsigned long long h = BSPathingLocation_GetBestNavMeshInfo((char*)startLoc);
@@ -125,7 +125,7 @@ extern "C" char sub_141208bf0(BSPathBuilder* pathState /* src: GUESS (low) */, S
         return 0;
     }
 
-    if ((startLoc->locationFlags & 2) != 0) {
+    if (((*(char*)&startLoc->clientData) & 2) != 0) {
         float* p = (float*)BSPathingLocation_GetBestNavMeshInfo((char*)startLoc);
         float dz = goalPos[2] - p[3];
         float dy = goalPos[1] - p[2];

@@ -76,32 +76,28 @@ struct BleedoutCameraState_1408fc4f0 : Base {
 // sub_1408f3b90: VATS playback init on object (fills fields, lazy TLS-guarded init) then tail-calls sub_140cc95d0
 void BleedoutCameraState::Begin() {
     SKD_FN(1408f3b90);
-    try {
-        _mm_storeu_ps((float*)&this->rotationMtx, _mm_loadu_ps((const float*)NiMatrix3_IDENTITY));
-        _mm_storeu_ps(&this->rotationMtx.entry[1][1], _mm_loadu_ps((const float*)g_Sun_Update_float));
-        *(unsigned int*)&this->rotationMtx.entry[2][2] = g_Sun_Update_float_2;
-        this->show3rdPersonModel = 1;
-        unsigned idx = g_tls_index;  // src: GUESS (low) TLS slot index
-        ModuleTlsBlock* base = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[idx];  // src: GUESS (low) per-thread data block
-        // one-time guarded init of the shared random seed
-        if (ImageSpaceEffectTemporalAA_Render_guard > base->initThreadEpoch) {
-            crt_Init_thread_header(&ImageSpaceEffectTemporalAA_Render_guard);
-            if (ImageSpaceEffectTemporalAA_Render_guard == -1) {
-                MersenneTwister_ctor(g_MersenneTwister);
-                crt_atexit(AtExit_SharedRandomGenerator);
-                crt_Init_thread_footer(&ImageSpaceEffectTemporalAA_Render_guard);
-            }
+    _mm_storeu_ps((float*)&this->rotationMtx, _mm_loadu_ps((const float*)NiMatrix3_IDENTITY));
+    _mm_storeu_ps(&this->rotationMtx.entry[1][1], _mm_loadu_ps((const float*)g_Sun_Update_float));
+    *(unsigned int*)&this->rotationMtx.entry[2][2] = g_Sun_Update_float_2;
+    this->show3rdPersonModel = 1;
+    unsigned idx = g_tls_index;  // src: GUESS (low) TLS slot index
+    ModuleTlsBlock* base = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[idx];  // src: GUESS (low) per-thread data block
+    // one-time guarded init of the shared random seed
+    if (ImageSpaceEffectTemporalAA_Render_guard > base->initThreadEpoch) {
+        crt_Init_thread_header(&ImageSpaceEffectTemporalAA_Render_guard);
+        if (ImageSpaceEffectTemporalAA_Render_guard == -1) {
+            MersenneTwister_ctor(g_MersenneTwister);
+            crt_atexit(AtExit_SharedRandomGenerator);
+            crt_Init_thread_footer(&ImageSpaceEffectTemporalAA_Render_guard);
         }
-        this->randHeading = (float)(long long)BSRandom_UnsignedInt(g_MersenneTwister, 0xFFFFFFFFu) * kFloat_2p396918em5;
-        SendHUDMessage_PushHUDMode(str_VATSPlayback);
-        VATS_SetMagicTimeSlowdown(VATS_pInstance, kFloat_0p8_copy2, kFloat_0p8_copy2);
-        char* soundName = sDeathCameraEffect_Audio;  // src: GUESS (medium) sound name passed to handle lookup
-        BSAudioManager* audioManager = (BSAudioManager*)BSAudioManager_GetSingleton_ca610();  // src: GUESS (medium) BSAudioManager singleton
-        audioManager->GetSoundHandleByName((unsigned*)&this->activeSound, soundName, 0x802);
-        return (void)(BSSoundHandle_Play(&this->activeSound));
-    } catch (...) {
-        throw;
     }
+    this->randHeading = (float)(long long)BSRandom_UnsignedInt(g_MersenneTwister, 0xFFFFFFFFu) * kFloat_2p396918em5;
+    SendHUDMessage_PushHUDMode(str_VATSPlayback);
+    VATS_SetMagicTimeSlowdown(VATS_pInstance, kFloat_0p8_copy2, kFloat_0p8_copy2);
+    char* soundName = sDeathCameraEffect_Audio;  // src: GUESS (medium) sound name passed to handle lookup
+    BSAudioManager* audioManager = (BSAudioManager*)BSAudioManager_GetSingleton_ca610();  // src: GUESS (medium) BSAudioManager singleton
+    audioManager->GetSoundHandleByName((unsigned*)&this->activeSound, soundName, 0x802);
+    return (void)(BSSoundHandle_Play(&this->activeSound));
 }
 
 // sub_1408f3cd0  name: BleedoutCameraState::End  // src: COMMONLIB (vtable slot 0x2: void End() override)

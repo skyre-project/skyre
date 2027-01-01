@@ -27,7 +27,7 @@ extern "C" unsigned DAT_14219e810[];
 extern "C" int DAT_14219f1dc;
 extern "C" __declspec(thread) int _Init_thread_epoch;
 
-extern "C" float sub_1408f3410(Actor* self /* src: GUESS (low) */, Actor* other /* src: GUESS (low) */) {
+extern "C" float sub_1408f3410(Actor* self /* src: GUESS (low) */, Actor* other /* src: GUESS (low) */) throw(...) {
     float scale = CombatAIFormulas_CalcModifiedOffensiveMult(self);  // src: GUESS (low)
     float baseRange = fCombatRangedAttackHoldTimeMinDistance;  // src: GUESS (low)
     float ownerRange = CombatUtilities_GetAttackerTargetExtents(self, other);  // src: GUESS (low)
@@ -37,18 +37,14 @@ extern "C" float sub_1408f3410(Actor* self /* src: GUESS (low) */, Actor* other 
     }
     float interp = CombatAIFormulas_Interpolate_ByFactor(scale, fCombatRangedAttackHoldTimeMax, fCombatRangedAttackHoldTimeMin);  // src: GUESS (low)
     float lowBound = fCombatRangedAttackHoldTimeAbsoluteMin;  // src: GUESS (low)
-    try {
-        // lazy init of the magic-static RNG state
-        if (ImageSpaceEffectTemporalAA_Render_guard > _Init_thread_epoch) {
-            crt_Init_thread_header(&ImageSpaceEffectTemporalAA_Render_guard);
-            if (ImageSpaceEffectTemporalAA_Render_guard == -1) {
-                MersenneTwister_ctor(g_MersenneTwister);
-                crt_atexit(AtExit_SharedRandomGenerator);
-                crt_Init_thread_footer(&ImageSpaceEffectTemporalAA_Render_guard);
-            }
+    // lazy init of the magic-static RNG state
+    if (ImageSpaceEffectTemporalAA_Render_guard > _Init_thread_epoch) {
+        crt_Init_thread_header(&ImageSpaceEffectTemporalAA_Render_guard);
+        if (ImageSpaceEffectTemporalAA_Render_guard == -1) {
+            MersenneTwister_ctor(g_MersenneTwister);
+            crt_atexit(AtExit_SharedRandomGenerator);
+            crt_Init_thread_footer(&ImageSpaceEffectTemporalAA_Render_guard);
         }
-    } catch (...) {
-        throw;
     }
     unsigned rnd = BSRandom_UnsignedInt(g_MersenneTwister, 0xFFFFFFFFu);  // src: GUESS (low)
     return (float)(uint64_t)rnd * kFloat_2p328306em10 * (interp - lowBound) + lowBound;

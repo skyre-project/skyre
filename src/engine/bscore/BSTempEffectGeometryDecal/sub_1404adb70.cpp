@@ -7,11 +7,7 @@
 #include "global_names.h"  // global names
 
 
-extern "C" void sub_1404adb70(u64* key /* src: GUESS (low) */) {
-    try {
-        ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(0);  // src: GUESS (medium) heap returned by the manager lookup
-        heap->Deallocate(*key);
-    } catch (...) {
-        throw;
-    }
+extern "C" void sub_1404adb70(u64* key /* src: GUESS (low) */) throw(...) {
+    ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(0);  // src: GUESS (medium) heap returned by the manager lookup
+    heap->Deallocate(*key);
 }

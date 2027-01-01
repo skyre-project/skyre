@@ -21,22 +21,18 @@ static_assert(sizeof(Struct_1412631a0_a1) == 0x28, "Struct_1412631a0_a1 layout")
 extern "C" void FixedString_Append_71510(void*, void*, void*);  // 141271510
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void* sub_1412631a0(Struct_1412631a0_a1* self, Struct_1412631a0_a2* source /* src: GUESS (medium) */) {
-    try {
-        unsigned long long* p = (unsigned long long*)self;
-        p[0] = 0;
-        p[1] = 0;
-        p[2] = 0;
-        p[3] = 0;
-        *(unsigned char*)&self->inlineBuffer = 0;
-        p[1] = p[0];
-        void* length = ((void**)source)[3];
-        void* unk20 = ((void**)source)[0];
-        if (((void**)source)[2] == unk20)
-            unk20 = &source->inlineBuffer;
-        FixedString_Append_71510(self, unk20, length);
-    } catch (...) {
-        throw;
-    }
+extern "C" void* sub_1412631a0(Struct_1412631a0_a1* self, Struct_1412631a0_a2* source /* src: GUESS (medium) */) throw(...) {
+    unsigned long long* p = (unsigned long long*)self;
+    p[0] = 0;
+    p[1] = 0;
+    p[2] = 0;
+    p[3] = 0;
+    *(unsigned char*)&self->inlineBuffer = 0;
+    p[1] = p[0];
+    void* length = ((void**)source)[3];
+    void* unk20 = ((void**)source)[0];
+    if (((void**)source)[2] == unk20)
+        unk20 = &source->inlineBuffer;
+    FixedString_Append_71510(self, unk20, length);
     return self;
 }

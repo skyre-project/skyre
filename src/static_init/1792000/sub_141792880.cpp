@@ -3,13 +3,9 @@
 #include "types/GFxMovieView.h"
 #include "global_names.h"
 extern "C" void* DAT_143211b18;
-extern "C" void* sub_141792880() {
+extern "C" void* sub_141792880() throw(...) {
   void* result;
-  try {
     if (g_MessageOfTheDay_pMovie)
-      return ((void * (*)(void *))(*(const GFxMovieView_vtbl**)g_MessageOfTheDay_pMovie)->Release)(g_MessageOfTheDay_pMovie);  // class: GUESS (confidence: medium) (read, not recorded)
-  } catch (...) {
-    throw;
-  }
+  return ((void * (*)(void *))(*(const GFxMovieView_vtbl**)g_MessageOfTheDay_pMovie)->Release)(g_MessageOfTheDay_pMovie);  // class: GUESS (confidence: medium) (read, not recorded)
   return result;
 }

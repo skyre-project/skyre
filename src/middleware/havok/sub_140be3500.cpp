@@ -36,29 +36,25 @@ extern "C" char DAT_1420bce08[];
 extern "C" unsigned long long hkLifoAllocator_slowBlockFree(void* arena, unsigned long long off, unsigned int n);  // 140aa3430
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" unsigned long long sub_140be3500(Struct_140be3500_a1* self) {
-    try {
-        unsigned long long unk10 = self->localStorage;
-        if (unk10 == self->entries)
-            self->count = 0;
-        int unk18 = self->localCapacity;
-        hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        int alignedSize = (0x10 * unk18 + 0x7F) & 0xFFFFFF80;
-        int size = (alignedSize + 0xF) & 0xFFFFFFF0;
-        unsigned long long result;
-        if (alignedSize > Value->stack.slabSize || (result = unk10 + (long long)size, result != (unsigned long long)Value->stack.cur) || (unsigned long long)Value->stack.firstNonLifoEnd == unk10)
-            result = hkLifoAllocator_slowBlockFree(Value, unk10, size);
-        else
-            *(unsigned long long*)&Value->stack.cur = unk10;
+extern "C" unsigned long long sub_140be3500(Struct_140be3500_a1* self) throw(...) {
+    unsigned long long unk10 = self->localStorage;
+    if (unk10 == self->entries)
         self->count = 0;
-        int unk0C = self->capacityAndFlags;
-        if (unk0C >= 0)
-            result = ((unsigned long long (*)(hkMemoryAllocator*, unsigned long long, unsigned int))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, self->entries,
-                                                                                                                                                                                  (unsigned int)(unk0C & 0x3fffffff) << 4);
-        self->entries = 0;
-        self->capacityAndFlags = 0x80000000;
-        return result;
-    } catch (...) {
-        throw;
-    }
+    int unk18 = self->localCapacity;
+    hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    int alignedSize = (0x10 * unk18 + 0x7F) & 0xFFFFFF80;
+    int size = (alignedSize + 0xF) & 0xFFFFFFF0;
+    unsigned long long result;
+    if (alignedSize > Value->stack.slabSize || (result = unk10 + (long long)size, result != (unsigned long long)Value->stack.cur) || (unsigned long long)Value->stack.firstNonLifoEnd == unk10)
+        result = hkLifoAllocator_slowBlockFree(Value, unk10, size);
+    else
+        *(unsigned long long*)&Value->stack.cur = unk10;
+    self->count = 0;
+    int unk0C = self->capacityAndFlags;
+    if (unk0C >= 0)
+        result = ((unsigned long long (*)(hkMemoryAllocator*, unsigned long long, unsigned int))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, self->entries,
+                                                                                                                                                                              (unsigned int)(unk0C & 0x3fffffff) << 4);
+    self->entries = 0;
+    self->capacityAndFlags = 0x80000000;
+    return result;
 }

@@ -17,25 +17,21 @@ extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);  // 140ce11f0
 extern "C" void BSFixedString_Release(void);  // 140eb1100
 
-extern "C" void* sub_140bd79d0(Struct_140bd79d0_a1* self /* src: GUESS (high) */) {
-    try {
-        char* b = self->items;
-        unsigned* cnt = (unsigned*)&self->count;
-        if (b) {
-            if (*cnt) {
-                size_t n = *cnt;
-                do {
-                    TwoScrapArrays0x40_dtor(b + 8);
-                    ((void (*)(char*))BSFixedString_Release)(b);
-                    b += 0x48;
-                    --n;
-                } while (n);
-            }
-            BSScrapArrayAllocator_Deallocate((ScrapArray*)self);
-            *cnt = 0;
+extern "C" void* sub_140bd79d0(Struct_140bd79d0_a1* self /* src: GUESS (high) */) throw(...) {
+    char* b = self->items;
+    unsigned* cnt = (unsigned*)&self->count;
+    if (b) {
+        if (*cnt) {
+            size_t n = *cnt;
+            do {
+                TwoScrapArrays0x40_dtor(b + 8);
+                ((void (*)(char*))BSFixedString_Release)(b);
+                b += 0x48;
+                --n;
+            } while (n);
         }
-        return ((void* (*)(void*))BSTArrayBase_dtor_e0ca0)(cnt);
-    } catch (...) {
-        throw;
+        BSScrapArrayAllocator_Deallocate((ScrapArray*)self);
+        *cnt = 0;
     }
+    return ((void* (*)(void*))BSTArrayBase_dtor_e0ca0)(cnt);
 }

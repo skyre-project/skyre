@@ -12,7 +12,7 @@
 #include "types/PlayerCameraTransitionState.h"
 #include "types/ThirdPersonState.h"
 #include "types/VATSCameraPlaybackState.h"
-#include "types/Struct_14067d590.h"
+#include "types/VATS.h"
 #include "types/MemoryManager.h"
 #include "types/NiRefObject.h"
 #include "types/bhkRigidBody.h"
@@ -1181,9 +1181,9 @@ bool PlayerCamera::ApplyCameraCaster(float* cameraPos /* src: GUESS (low) */, bo
             char* hitRef = nullptr;  // src: GUESS (medium) (out-param of collision cast, compared to player later)
             TESObjectREFR* playerRef = (TESObjectREFR*)(cameraTargetRef.p);  // src: GUESS (medium) (camera target ref)
 
-            Struct_14067d590* vatsState = (Struct_14067d590*)VATS_pInstance;
+            VATS* vatsState = (VATS*)VATS_pInstance;
             if ((unsigned int)vatsState->mode != 0) {
-                VATSCameraPlaybackState* vatsPlayback = vatsState->cameraShot;
+                VATSCameraPlaybackState* vatsPlayback = (VATSCameraPlaybackState*)vatsState->cameraShot;
                 Struct_1408fa5d0_v13* vatsRoot;
                 if (vatsPlayback && (vatsRoot = (Struct_1408fa5d0_v13*)vatsPlayback->unk88) != nullptr) {
                     NiObject* vatsNode = (NiObject*)vatsRoot->vatsNode;

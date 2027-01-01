@@ -188,20 +188,16 @@ long long Options::RegisterCreationsSurePrompt() {
     unsigned long long promptFuncA[8];  // src: GUESS (medium) (first bound functor, calls sub_141606cb0)
     unsigned long long promptFuncB[8];  // src: GUESS (medium) (second bound functor, calls sub_1416047d0)
     Options* junk = nullptr;  // src: GUESS (low) (unused first arg); HARMLESS: callee only home-spills rcx and reuses the slot before reading it
-    try {
-        promptFuncA[0] = (unsigned long long)std_Options_Ptr_void_vftable;
-        promptFuncA[1] = (unsigned long long)&EmptyFunction_06cb0;
-        promptFuncA[2] = (unsigned long long)this;
-        promptFuncA[7] = (unsigned long long)promptFuncA;
-        promptFuncB[0] = (unsigned long long)std_Options_Ptr_void_vftable;
-        promptFuncB[1] = (unsigned long long)&sub_1416047d0;
-        promptFuncB[2] = (unsigned long long)this;
-        promptFuncB[7] = (unsigned long long)promptFuncB;
-        unsigned long long* settingName = StringInternMap_GetOrInsert("CreationsSurePromptDownloadAllCC");  // src: GUESS (medium) (interned setting key)
-        return junk->CreateYesNoDialog((long long)settingName, (Struct_1416049c0*)promptFuncB, promptFuncA);
-    } catch (...) {
-        throw;
-    }
+    promptFuncA[0] = (unsigned long long)std_Options_Ptr_void_vftable;
+    promptFuncA[1] = (unsigned long long)&EmptyFunction_06cb0;
+    promptFuncA[2] = (unsigned long long)this;
+    promptFuncA[7] = (unsigned long long)promptFuncA;
+    promptFuncB[0] = (unsigned long long)std_Options_Ptr_void_vftable;
+    promptFuncB[1] = (unsigned long long)&sub_1416047d0;
+    promptFuncB[2] = (unsigned long long)this;
+    promptFuncB[7] = (unsigned long long)promptFuncB;
+    unsigned long long* settingName = StringInternMap_GetOrInsert("CreationsSurePromptDownloadAllCC");  // src: GUESS (medium) (interned setting key)
+    return junk->CreateYesNoDialog((long long)settingName, (Struct_1416049c0*)promptFuncB, promptFuncA);
 }
 
 // sub_1416050d0  name: Options::SelectPreviousEntry  // src: GUESS (confidence: medium) (decrements the selected index clamped at 0, deselects old entry flag 0 and selects new one flag 1)

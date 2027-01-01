@@ -5,17 +5,13 @@
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 extern "C" void sub_1413819e0(void** ownedSlot /* src: GUESS (medium) */) noexcept {
-    try {
-        if (ownedSlot[0]) {
-            if (g_bnet_ModDetails_dtor_pItem) {
-                if (g_bnet_ModDetails_dtor_ptr)
-                    ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)(ownedSlot[0]);
-            }
-            ownedSlot[0] = 0;
-            ownedSlot[1] = 0;
-            ownedSlot[2] = 0;
+    if (ownedSlot[0]) {
+        if (g_bnet_ModDetails_dtor_pItem) {
+            if (g_bnet_ModDetails_dtor_ptr)
+                ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)(ownedSlot[0]);
         }
-    } catch (...) {
-        throw;
+        ownedSlot[0] = 0;
+        ownedSlot[1] = 0;
+        ownedSlot[2] = 0;
     }
 }

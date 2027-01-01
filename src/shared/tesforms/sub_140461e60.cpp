@@ -32,46 +32,42 @@ extern "C" void Actor_EndInterruptPackage(Actor* self, char quick);  // 14068708
 extern "C" long long BGSProcessContext_SetNodeSucceeded(void* a);  // 1404965e0
 extern "C" long long BGSProcedureDialogueExecState_ProcessHigh(Struct_140461e60* self, void** procRef);  // 1404620b0: BGSProcedureDialogue::UpdateDialogueState
 
-extern "C" long long sub_140461e60(Struct_140461e60* self /* src: GUESS (medium) */, void** objRef /* src: GUESS (medium) */) {
-    try {
-        int dispatchCode = Actor_GetProcessLevel_af250((Actor*)*(void**)*objRef);  // src: GUESS (medium) dispatch result
-        if (dispatchCode < 0)
-            return dispatchCode;  // src: GUESS (low)
-        if (dispatchCode <= 1)
-            return BGSProcedureDialogueExecState_ProcessHigh(self, objRef);
-        if (dispatchCode > 3)
-            return dispatchCode;  // src: GUESS (low)
-        if (!*(long long*)(*(char**)*objRef + 0xF8))
-            return (long long)*objRef;
+extern "C" long long sub_140461e60(Struct_140461e60* self /* src: GUESS (medium) */, void** objRef /* src: GUESS (medium) */) throw(...) {
+    int dispatchCode = Actor_GetProcessLevel_af250((Actor*)*(void**)*objRef);  // src: GUESS (medium) dispatch result
+    if (dispatchCode < 0)
+        return dispatchCode;  // src: GUESS (low)
+    if (dispatchCode <= 1)
+        return BGSProcedureDialogueExecState_ProcessHigh(self, objRef);
+    if (dispatchCode > 3)
+        return dispatchCode;  // src: GUESS (low)
+    if (!*(long long*)(*(char**)*objRef + 0xF8))
+        return (long long)*objRef;
 
-        char* firstHandleObj = 0;  // src: GUESS (low) ref-counted handle at self+0xC
-        BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&self->actorHandle, &firstHandleObj);
-        Struct_140461e60_firstObj* firstObj = (Struct_140461e60_firstObj*)firstHandleObj;  // src: GUESS (low) held for release below
-        if (firstObj)
-            Actor_EndInterruptPackage((Actor*)firstObj, 0);
+    char* firstHandleObj = 0;  // src: GUESS (low) ref-counted handle at self+0xC
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&self->actorHandle, &firstHandleObj);
+    Struct_140461e60_firstObj* firstObj = (Struct_140461e60_firstObj*)firstHandleObj;  // src: GUESS (low) held for release below
+    if (firstObj)
+        Actor_EndInterruptPackage((Actor*)firstObj, 0);
 
-        char* secondHandleObj = 0;  // src: GUESS (low) ref-counted handle at self+0x10
-        BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&self->partnerHandle, &secondHandleObj);
-        Struct_140461e60_secondObj* secondObj = (Struct_140461e60_secondObj*)secondHandleObj;  // src: GUESS (low) held for release below
-        if (secondObj)
-            Actor_EndInterruptPackage((Actor*)secondObj, 0);
+    char* secondHandleObj = 0;  // src: GUESS (low) ref-counted handle at self+0x10
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&self->partnerHandle, &secondHandleObj);
+    Struct_140461e60_secondObj* secondObj = (Struct_140461e60_secondObj*)secondHandleObj;  // src: GUESS (low) held for release below
+    if (secondObj)
+        Actor_EndInterruptPackage((Actor*)secondObj, 0);
 
-        self->isFinished = 1;
-        long long result = BGSProcessContext_SetNodeSucceeded(objRef);
+    self->isFinished = 1;
+    long long result = BGSProcessContext_SetNodeSucceeded(objRef);
 
-        if (secondObj) {
-            long releaseCount = _InterlockedExchangeAdd((volatile long*)&secondObj->refCount, -1) - 1;  // src: GUESS (medium) refcount after release
-            result = releaseCount;
-            if ((releaseCount & 0x3FF) == 0)
-                result = ((long long (*)(void*))(*(const NiRefObject_vtbl**)&secondObj->handleRefBase)->DeleteThis)(&secondObj->handleRefBase);
-            firstObj = (Struct_140461e60_firstObj*)firstHandleObj;
-        }
-        if (firstObj) {
-            if (((_InterlockedExchangeAdd((volatile long*)&firstObj->refCount, -1) - 1) & 0x3FF) == 0)
-                return ((long long (*)(void*))(*(const NiRefObject_vtbl**)&firstObj->handleRefBase)->DeleteThis)(&firstObj->handleRefBase);
-        }
-        return result;
-    } catch (...) {
-        throw;
+    if (secondObj) {
+        long releaseCount = _InterlockedExchangeAdd((volatile long*)&secondObj->refCount, -1) - 1;  // src: GUESS (medium) refcount after release
+        result = releaseCount;
+        if ((releaseCount & 0x3FF) == 0)
+            result = ((long long (*)(void*))(*(const NiRefObject_vtbl**)&secondObj->handleRefBase)->DeleteThis)(&secondObj->handleRefBase);
+        firstObj = (Struct_140461e60_firstObj*)firstHandleObj;
     }
+    if (firstObj) {
+        if (((_InterlockedExchangeAdd((volatile long*)&firstObj->refCount, -1) - 1) & 0x3FF) == 0)
+            return ((long long (*)(void*))(*(const NiRefObject_vtbl**)&firstObj->handleRefBase)->DeleteThis)(&firstObj->handleRefBase);
+    }
+    return result;
 }

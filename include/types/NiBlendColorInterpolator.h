@@ -141,7 +141,7 @@ struct NiBlendColorInterpolator : public NiBlendInterpolator {
     SKD_METHOD char StoreSingleValue(float time /* src: GUESS (high) */, NiObjectNET* interpTarget /* src: GUESS (medium) */, void* out__p);           // sub_140f73660
     SKD_METHOD char BlendValues(float time /* src: GUESS (medium) */, NiObjectNET* extraArg /* src: GUESS (low) */, void* out__p);         // sub_140f736e0
     SKD_METHOD unsigned long long CopyMembers_140f732a0(NiBlendColorInterpolator* dst /* src: GUESS (high) */, void* extra__p); // sub_140f732a0
-    static SKD_METHOD NiBlendColorInterpolator* CreateObject(); // sub_140f73430
+    static __declspec(noinline) NiBlendColorInterpolator* CreateObject(); // sub_140f73430
     static SKD_METHOD NiBlendColorInterpolator* Create(); // sub_140f738a0
 };
 

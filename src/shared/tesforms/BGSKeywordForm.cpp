@@ -59,19 +59,15 @@ struct Container {
 // Teardown for BGSKeywordForm: restore vtable, free owned component via MM, set BaseFormComponent vtable.
 void** BGSKeywordForm::Destruct() {
     SKD_FN(1401d8600);
-    try {
-        *((void**)this) = BGSKeywordForm_vftable;
-        BGSKeywordForm* component = (BGSKeywordForm*)this->keywords;  // src: GUESS (medium) (owned component at +8)
-        if (component) {
-            MemoryManager::Instance().Deallocate(component, false);
-            *((void**)this) = BaseFormComponent_vftable;
-            return (void**)BaseFormComponent_vftable;
-        }
+    *((void**)this) = BGSKeywordForm_vftable;
+    BGSKeywordForm* component = (BGSKeywordForm*)this->keywords;  // src: GUESS (medium) (owned component at +8)
+    if (component) {
+        MemoryManager::Instance().Deallocate(component, false);
         *((void**)this) = BaseFormComponent_vftable;
         return (void**)BaseFormComponent_vftable;
-    } catch (...) {
-        throw;
     }
+    *((void**)this) = BaseFormComponent_vftable;
+    return (void**)BaseFormComponent_vftable;
 }
 
 // sub_1401d86b0  name: BGSKeywordForm::CopyComponent  // src: COMMONLIB (vtable slot 0x3: void CopyComponent(BaseFormComponent* a_rhs) override)

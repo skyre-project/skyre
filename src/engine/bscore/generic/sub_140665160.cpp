@@ -1,7 +1,6 @@
 // name: `anonymous namespace'::MemoryManagerFileFactory::OpenSingletonFile  // src: LE_MAP (by vtable slot, confidence: high: slot 0x2 of IMemoryManagerFileFactory; the LE vtable of the class has the same number of slots and this function there)
 #include "types/_A0x3b6c7024__MemoryManagerFileFactory.h"
 #include <intrin.h>
-#include "types/Struct_14060a920.h"
 #include "global_names.h"  // global names
 
 namespace {

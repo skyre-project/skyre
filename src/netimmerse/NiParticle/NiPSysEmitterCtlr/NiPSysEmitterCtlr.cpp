@@ -1,5 +1,6 @@
 // NiPSysEmitterCtlr: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiPSysEmitterCtlr.h
+#include "ni_target_modifier.h"
 #include "mem_context.h"
 #include "engine_views.h"
 #include "types/NiBlendInterpolator.h"
@@ -68,24 +69,6 @@ static_assert(sizeof(Struct_140f9aaf0_target) == 0x190, "Struct_140f9aaf0_target
 }
 
 namespace {
-// Struct_140f9bbb0_particleSystem: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140f9bbb0_particleSystem {
-    unsigned char _pad_0[0x168];
-    void* modifiers;  // 168  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140f9bbb0_particleSystem) == 0x170, "Struct_140f9bbb0_particleSystem layout");
-}
-
-namespace {
-// Struct_140f9bbb0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140f9bbb0_unk00 {
-    unsigned char _pad_0[0x10];
-    unsigned char getRtti[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140f9bbb0_unk00) == 0x18, "Struct_140f9bbb0_unk00 layout");
-}
-
-namespace {
 struct Struct_140f9bc50_listNode;
 }
 namespace {
@@ -95,15 +78,6 @@ struct Struct_140f9bc50_target {
     Struct_140f9bc50_listNode* modifiers;  // 168  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f9bc50_target) == 0x170, "Struct_140f9bc50_target layout");
-}
-
-namespace {
-// Struct_140f9bbb0_chainHead: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140f9bbb0_chainHead {
-    unsigned char _pad_0[0x8];
-    Struct_140f9bbb0_chainHead* next;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140f9bbb0_chainHead) == 0x10, "Struct_140f9bbb0_chainHead layout");
 }
 
 namespace {
@@ -157,16 +131,6 @@ struct Struct_140f9a270_ptrs {
     void* unk08;                        // 08
 };
 static_assert(sizeof(Struct_140f9a270_ptrs) == 0x10, "Struct_140f9a270_ptrs layout");
-}
-
-namespace {
-// Struct_140f9bbb0_entryNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140f9bbb0_entryNode {
-    void* next;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    Struct_140f9bbb0_entryNode* entryNode;  // 10  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140f9bbb0_entryNode) == 0x18, "Struct_140f9bbb0_entryNode layout");
 }
 
 namespace {
@@ -280,16 +244,6 @@ struct Struct_140f9b820_vtbl {
 static_assert(sizeof(Struct_140f9b820_vtbl) == 0x10, "Struct_140f9b820_vtbl layout");
 }
 namespace {
-// Struct_140f9b820_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140f9b820_self {
-    unsigned char _pad_0[0x48];
-    void* primaryInterpolator;  // 48  src: GUESS (low)
-    unsigned char _pad_50[0x10];
-    void* secondaryInterpolator;  // 60  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140f9b820_self) == 0x68, "Struct_140f9b820_self layout");
-}
-namespace {
 struct RefObj {
     Struct_140f9b820_vtbl* vtbl;
     volatile long refCount;
@@ -303,7 +257,6 @@ NiPSysEmitterCtlr* NiPSysEmitterCtlr::CreateClone(void* cloning /* src: GUESS (m
     ModuleTlsBlock** tlsArr = (ModuleTlsBlock**)__readgsqword(0x58);
     char* tls /* src: GUESS (medium) */ = (char*)tlsArr[g_tls_index];
     TagScope tag /* src: GUESS (low) */ (tls);
-
 
     NiPSysEmitterCtlr* clone /* src: GUESS (medium) */ = (NiPSysEmitterCtlr*)MemoryManager::Instance().Allocate(0x90, 0, false);
     if (clone) {
@@ -748,24 +701,20 @@ NiInterpolator* NiPSysEmitterCtlr::GetInterpolator(uint16_t index) {
 // Dispatch on 16-bit selector: lazily init MM, alloc 0x30 bytes, call per-case initializer.
 void* NiPSysEmitterCtlr::CreatePoseInterpolator(short selector /* src: GUESS (high) */) {
     SKD_FN(140f9b880);
-    try {
-        if (selector == 0) {
-            // lazily init the memory manager once
-            void* block = MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (medium)
-            if (block)
-                return NiFloatInterpolator_ctor_61650(block, 0.0f);  // src: GUESS (low)
-            return block;  // src: GUESS (low)
-        }
-        if (selector == 1) {
-            void* block = MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (medium)
-            if (block)
-                return NiBoolInterpolator_ctor_75ae0(block, 0);  // src: GUESS (low)
-            return block;  // src: GUESS (low)
-        }
-        return nullptr;
-    } catch (...) {
-        throw;
+    if (selector == 0) {
+        // lazily init the memory manager once
+        void* block = MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (medium)
+        if (block)
+            return NiFloatInterpolator_ctor_61650(block, 0.0f);  // src: GUESS (low)
+        return block;  // src: GUESS (low)
     }
+    if (selector == 1) {
+        void* block = MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (medium)
+        if (block)
+            return NiBoolInterpolator_ctor_75ae0(block, 0);  // src: GUESS (low)
+        return block;  // src: GUESS (low)
+    }
+    return nullptr;
 }
 
 // sub_140f9b950  name: NiPSysEmitterCtlr::CreateBlendInterpolator  // src: FNV_XBOX_PDB (vtable slot 0x39 of NiPSysEmitterCtlr, by order between named slots)
@@ -854,35 +803,7 @@ char NiPSysEmitterCtlr::InterpolatorIsCorrectType(void* list_owner /* src: GUESS
 // sub_140f9bbb0  name: NiPSysEmitterCtlr::InterpTargetIsCorrectType  // src: FNV_XBOX_PDB (vtable slot 0x3c of NiPSysEmitterCtlr, by order between named slots)
 char NiPSysEmitterCtlr::InterpTargetIsCorrectType(char* particleSystem /* src: GUESS (low) */) {
     SKD_FN(140f9bbb0);
-    Struct_140f9bbb0_entryNode* listEntry;  // src: GUESS (medium)
-    Struct_140f9bbb0_entryNode* entryNode;  // src: GUESS (medium)
-    Struct_140f9bbb0_chainHead* chainHead;  // src: GUESS (low)
-    if (!((NiPSysModifierCtlr*)this)->InterpTargetIsCorrectType(particleSystem))  // class: GUESS (confidence: medium) (read, not recorded)
-        goto LABEL_6;
-    listEntry = (Struct_140f9bbb0_entryNode*)*(char***)&((Struct_140f9bbb0_particleSystem*)particleSystem)->modifiers;
-    if (!listEntry)
-        goto LABEL_6;
-    for (;;) {
-        entryNode = listEntry->entryNode;
-        listEntry = (Struct_140f9bbb0_entryNode*)listEntry->next;
-        if (entryNode) {
-            if (entryNode->entryNode == (*(void**)&this->modifierName))
-                break;
-        }
-        if (!listEntry)
-            goto LABEL_6;
-    }
-    chainHead = (Struct_140f9bbb0_chainHead*)(*(char* (**)(void*))((Struct_140f9bbb0_unk00*)entryNode->next)->getRtti)(entryNode);
-    if (chainHead) {
-        while ((char*)chainHead != NiPSysEmitter_ms_RTTI) {
-            chainHead = chainHead->next;
-            if (!chainHead)
-                return 0;
-        }
-        return 1;
-    }
-LABEL_6:
-    return 0;
+    return modifier_ctlr::TargetHasModifier(this, particleSystem, NiPSysEmitter_ms_RTTI);
 }
 
 // sub_140f9bc50  name: NiPSysEmitterCtlr::TargetIsRequiredType  // src: FNV_XBOX_PDB (vtable slot 0x2e of NiPSysEmitterCtlr, by order between named slots)
@@ -938,24 +859,20 @@ NiPSysEmitterCtlr* NiPSysEmitterCtlr::DeletingDtor(unsigned int freeMemory /* sr
 // static
 NiPSysEmitterCtlr* NiPSysEmitterCtlr::CreateObject() {
     SKD_FN(140f9a970);
-    try {
-        AutoMemContext scope(MC_GB_PARTICLES);
-        NiPSysEmitterCtlr* ctlr = (NiPSysEmitterCtlr*)MemoryManager::Instance().Allocate(0x90, 0, false);  // src: GUESS (medium)
-        if (ctlr) {
-            ((NiPSysModifierCtlr * (*)(NiPSysModifierCtlr * self)) NiPSysModifierCtlr_ctor_a0cf0)((NiPSysModifierCtlr*)ctlr);  // src: GUESS (low)
-            (*(void**)ctlr) = NiPSysEmitterCtlr_vftable;
-            ctlr->emitterActiveInterpolator = 0;
-            ctlr->lastBirthRateInterpolator = 0;
-            *(uint32_t*)&ctlr->lastScaledTime = 0xff7fffff;  // float bits of -FLT_MAX
-            *(uint32_t*)&ctlr->fracParticle = 0;
-            ctlr->lastActive = 0;
-            ctlr->emitTimes = 0;
-            *(void**)&ctlr->emitTimeCapacity = 0;
-        }
-        return ctlr;  // src: GUESS (low)
-    } catch (...) {
-        throw;
+    AutoMemContext scope(MC_GB_PARTICLES);
+    NiPSysEmitterCtlr* ctlr = (NiPSysEmitterCtlr*)MemoryManager::Instance().Allocate(0x90, 0, false);  // src: GUESS (medium)
+    if (ctlr) {
+        ((NiPSysModifierCtlr * (*)(NiPSysModifierCtlr * self)) NiPSysModifierCtlr_ctor_a0cf0)((NiPSysModifierCtlr*)ctlr);  // src: GUESS (low)
+        (*(void**)ctlr) = NiPSysEmitterCtlr_vftable;
+        ctlr->emitterActiveInterpolator = 0;
+        ctlr->lastBirthRateInterpolator = 0;
+        *(uint32_t*)&ctlr->lastScaledTime = 0xff7fffff;  // float bits of -FLT_MAX
+        *(uint32_t*)&ctlr->fracParticle = 0;
+        ctlr->lastActive = 0;
+        ctlr->emitTimes = 0;
+        *(void**)&ctlr->emitTimeCapacity = 0;
     }
+    return ctlr;  // src: GUESS (low)
 }
 
 // sub_140f9b770  name: NiPSysEmitterCtlr::GetInterpolatorID  // src: FO4_PDB (NiPSysEmitterCtlr::GetInterpolatorID, Diaphora partial match (Local affinity, ratio 0.803), agrees with candidate rank 1)
@@ -976,25 +893,25 @@ void* NiPSysEmitterCtlr::GetInterpolatorID_140f9b770(short index /* src: GUESS (
 // sub_140f9b820: sets refcounted slot +0x48 (index 0) or +0x60 (index 1) on object
 void NiPSysEmitterCtlr::SetInterpolator_140f9b820(void* obj__p, unsigned short index) {
     SKD_FN(140f9b820);
-    Struct_140f9b820_self* self = (Struct_140f9b820_self*)this;
+    NiPSysEmitterCtlr* self = (NiPSysEmitterCtlr*)this;
     RefObj* obj = (RefObj*)obj__p;
     RefObj* old;
     if (index == 0) {
-        old = (RefObj*)self->primaryInterpolator;
+        old = (RefObj*)(*(void**)&self->interpolator);
         if (old == obj)
             return;
         if (obj)
             _InterlockedIncrement(&obj->refCount);
-        self->primaryInterpolator = obj;
+        (*(void**)&self->interpolator) = obj;
     } else {
         if (index != 1)
             return;
-        old = (RefObj*)self->secondaryInterpolator;
+        old = (RefObj*)(*(void**)&self->emitterActiveInterpolator);
         if (old == obj)
             return;
         if (obj)
             _InterlockedIncrement(&obj->refCount);
-        self->secondaryInterpolator = obj;
+        (*(void**)&self->emitterActiveInterpolator) = obj;
     }
     if (old && _InterlockedExchangeAdd(&old->refCount, -1) == 1) {
         ((NiRefObject*)old)->DeleteThis();
@@ -1006,22 +923,18 @@ void NiPSysEmitterCtlr::SetInterpolator_140f9b820(void* obj__p, unsigned short i
 // static
 NiPSysEmitterCtlr* NiPSysEmitterCtlr::Create() {
     SKD_FN(140f9bf90);
-    try {
-        AutoMemContext scope(MC_GB_PARTICLES);
-        NiPSysEmitterCtlr* emitter = (NiPSysEmitterCtlr*)MemoryManager::Instance().Allocate(0x90, 0, false);  // src: GUESS (medium)
-        if (emitter) {
-            ((NiPSysModifierCtlr * (*)(NiPSysModifierCtlr * self)) NiPSysModifierCtlr_ctor_a0cf0)((NiPSysModifierCtlr*)emitter);  // src: GUESS (low)
-            (*(void**)emitter) = NiPSysEmitterCtlr_vftable;
-            emitter->emitterActiveInterpolator = 0;
-            emitter->lastBirthRateInterpolator = 0;
-            *(uint32_t*)&emitter->lastScaledTime = 0xff7fffff;
-            *(uint32_t*)&emitter->fracParticle = 0;
-            emitter->lastActive = 0;
-            emitter->emitTimes = 0;
-            *(void**)&emitter->emitTimeCapacity = 0;
-        }
-        return emitter;  // src: GUESS (low)
-    } catch (...) {
-        throw;
+    AutoMemContext scope(MC_GB_PARTICLES);
+    NiPSysEmitterCtlr* emitter = (NiPSysEmitterCtlr*)MemoryManager::Instance().Allocate(0x90, 0, false);  // src: GUESS (medium)
+    if (emitter) {
+        ((NiPSysModifierCtlr * (*)(NiPSysModifierCtlr * self)) NiPSysModifierCtlr_ctor_a0cf0)((NiPSysModifierCtlr*)emitter);  // src: GUESS (low)
+        (*(void**)emitter) = NiPSysEmitterCtlr_vftable;
+        emitter->emitterActiveInterpolator = 0;
+        emitter->lastBirthRateInterpolator = 0;
+        *(uint32_t*)&emitter->lastScaledTime = 0xff7fffff;
+        *(uint32_t*)&emitter->fracParticle = 0;
+        emitter->lastActive = 0;
+        emitter->emitTimes = 0;
+        *(void**)&emitter->emitTimeCapacity = 0;
     }
+    return emitter;  // src: GUESS (low)
 }

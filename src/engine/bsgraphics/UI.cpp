@@ -23,7 +23,6 @@
 #include "types/UIMessageQueue.h"
 #include "types/GRefCountImplCore.h"
 #include "types/BSScaleformManager.h"
-#include "types/Struct_140352f10.h"
 #include "types/MemoryManager.h"
 #include "types/Struct_1415ef5b0.h"
 #include "types/Struct_1415ee690.h"
@@ -1194,26 +1193,26 @@ void UI::RenderMenus() {
 // sub_14116b5f0: map lookup at this+0x128; if the entry's flag bit differs from a3, flip it, update counter at this+0x160, and notify via sub_14116d200 on zero-crossing.
 char UI::UpdateMenuMode(Struct_141169d20* key /* src: GUESS (high) */, bool flag /* src: GUESS (high) */) {
     SKD_FN(14116b5f0);
-    Struct_140352f10* self /* src: GUESS (high) */ = (Struct_140352f10*)this;
+    UI* self /* src: GUESS (high) */ = (UI*)this;
     long long lookupOut[2];  // src: GUESS (medium) out-pair filled by map lookup
     lookupOut[0] = 0;
     lookupOut[1] = 0;
-    char result = ((bool (*)(void* map /* src: GUESS (low) */, void* key /* src: GUESS (low) */, void* out /* src: GUESS (low) */))BSTCRC32Map_Find)(&self->unk128[0], key, lookupOut);  // src: GUESS (medium) lookup result, reused as return value
+    char result = ((bool (*)(void* map /* src: GUESS (low) */, void* key /* src: GUESS (low) */, void* out /* src: GUESS (low) */))BSTCRC32Map_Find)(&self->menuMap, key, lookupOut);  // src: GUESS (medium) lookup result, reused as return value
     Struct_14116b5f0_entry* entry = (Struct_14116b5f0_entry*)lookupOut[0];  // src: GUESS (medium) map entry pointer
     if (entry) {
         int entryFlags = entry->entryFlags;  // src: GUESS (medium) flags word of the entry
         result = (entryFlags & 1) != 0;
         if ((bool)result != flag) {
-            int oldCount = self->menuModeCount;  // src: GUESS (medium) counter before update
+            int oldCount = self->numPausesGame;  // src: GUESS (medium) counter before update
             char newState;  // src: GUESS (medium) zero-crossing state for notify
             if (flag) {
                 entry->entryFlags = entryFlags | 1;
-                ++*(int*)&self->menuModeCount;
+                ++*(int*)&self->numPausesGame;
             } else {
                 entry->entryFlags = entryFlags & 0xFFFFFFFE;
-                --*(int*)&self->menuModeCount;
+                --*(int*)&self->numPausesGame;
             }
-            result = (char)(int)self->menuModeCount;
+            result = (char)(int)self->numPausesGame;
             if (oldCount) {
                 if (result) goto L12;
                 newState = 0;
@@ -1225,7 +1224,7 @@ char UI::UpdateMenuMode(Struct_141169d20* key /* src: GUESS (high) */, bool flag
                 Tmp notify;  // src: GUESS (medium) scope object that cleans up via sub_140eb1100
                 ((void* (*)(void* dst /* src: GUESS (low) */, void* src /* src: GUESS (low) */))BSFixedString_ctor_b1040)(&notify.payload, key);
                 notify.state = newState;
-                ((void (*)(void* source /* src: GUESS (low) */, void* eventData /* src: GUESS (low) */))BSTEventSource_ProcessPendingListeners)(&self->unk60[0], &notify.payload);
+                ((void (*)(void* source /* src: GUESS (low) */, void* eventData /* src: GUESS (low) */))BSTEventSource_ProcessPendingListeners)(&self->menuModeChange, &notify.payload);
             }
         }
     }

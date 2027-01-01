@@ -15,22 +15,18 @@ struct MemoryManager;
 struct TESObjectREFR;
 extern "C" void* ActorCause_ctor(void* self, TESObjectREFR* ref);  // 140441cb0
 
-extern "C" long long sub_140a48a20(BSScript__Internal__VirtualMachine* self /* src: GUESS (high) */, long long unused2 /* src: GUESS (high) */, TESObjectREFR* obj /* src: GUESS (medium) */, Actor* ref /* src: GUESS (medium) */) {
-    try {
-        Ctx* wrapper;  // src: GUESS (medium) (result of the ref wrapper build, or null)
-        if (ref) {
-            // one-time init guard for the allocator before first use
-            ActorCause* alloc /* src: GUESS (medium) */ = (ActorCause*)MemoryManager::Instance().Allocate(0x18, 0, false);
-            if (alloc)
-                wrapper = (Ctx*)ActorCause_ctor(alloc, ref);
-            else
-                wrapper = 0;
-        } else {
+extern "C" long long sub_140a48a20(BSScript__Internal__VirtualMachine* self /* src: GUESS (high) */, long long unused2 /* src: GUESS (high) */, TESObjectREFR* obj /* src: GUESS (medium) */, Actor* ref /* src: GUESS (medium) */) throw(...) {
+    Ctx* wrapper;  // src: GUESS (medium) (result of the ref wrapper build, or null)
+    if (ref) {
+        // one-time init guard for the allocator before first use
+        ActorCause* alloc /* src: GUESS (medium) */ = (ActorCause*)MemoryManager::Instance().Allocate(0x18, 0, false);
+        if (alloc)
+            wrapper = (Ctx*)ActorCause_ctor(alloc, ref);
+        else
             wrapper = 0;
-        }
-        // tail-dispatch through the object's vtable slot at +0x280 (beyond the known vtbl, so raw offset)
-        return ((long long (*)(void*, void*))(*(TESObjectREFR_vtbl**)obj)->SetActorCause)(obj, wrapper);
-    } catch (...) {
-        throw;
+    } else {
+        wrapper = 0;
     }
+    // tail-dispatch through the object's vtable slot at +0x280 (beyond the known vtbl, so raw offset)
+    return ((long long (*)(void*, void*))(*(TESObjectREFR_vtbl**)obj)->SetActorCause)(obj, wrapper);
 }

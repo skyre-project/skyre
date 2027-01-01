@@ -10,12 +10,8 @@ extern "C" unsigned int DAT_14325a844;
 
 extern "C" void sub_14107adc0(Opaque_14107adc0_payload* payload /* src: GUESS (low) */) noexcept {
     if (payload) {
-        try {
-            // per-thread slot at +0x58 holds the target object; its vfn[2] takes (obj, payload, 0x50)
-            char* obj = *(char**)((char*)TlsGetValue(hkMemoryRouter_s_memoryRouter) + 0x58);  // src: GUESS (low)
-            (*(void (**)(void*, void*, unsigned int))(*(char**)obj + 0x10))(obj, payload, 0x50);
-        } catch (...) {
-            throw;
-        }
+        // per-thread slot at +0x58 holds the target object; its vfn[2] takes (obj, payload, 0x50)
+        char* obj = *(char**)((char*)TlsGetValue(hkMemoryRouter_s_memoryRouter) + 0x58);  // src: GUESS (low)
+        (*(void (**)(void*, void*, unsigned int))(*(char**)obj + 0x10))(obj, payload, 0x50);
     }
 }

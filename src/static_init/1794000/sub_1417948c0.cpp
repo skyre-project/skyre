@@ -7,15 +7,11 @@
 
 extern "C" void* DAT_143230768;
 
-extern "C" void sub_1417948c0() {
-  try {
+extern "C" void sub_1417948c0() noexcept {
     NiRefObject* o = (NiRefObject*)Main_spFog;
     if (o) {
-      if (_InterlockedExchangeAdd((volatile long*)&o->_refCount, -1) == 1) {
-        o->DeleteThis();
-      }
-    }
-  } catch (...) {
-    throw;
+  if (_InterlockedExchangeAdd((volatile long*)&o->_refCount, -1) == 1) {
+    o->DeleteThis();
   }
+    }
 }

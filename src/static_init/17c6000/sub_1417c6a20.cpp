@@ -14,15 +14,11 @@ struct RefObj {
 };
 
 }  // namespace
-extern "C" void sub_1417c6a20() {
-    try {
-        RefObj* o = (RefObj*)BSLight_spGeomListFenceObject;
-        if (o) {
-            if (_InterlockedExchangeAdd(&o->rc, -1) == 1) {
-                ((NiRefObject*)o)->DeleteThis();
-            }
+extern "C" void sub_1417c6a20() noexcept {
+    RefObj* o = (RefObj*)BSLight_spGeomListFenceObject;
+    if (o) {
+        if (_InterlockedExchangeAdd(&o->rc, -1) == 1) {
+            ((NiRefObject*)o)->DeleteThis();
         }
-    } catch (...) {
-        throw;
     }
 }

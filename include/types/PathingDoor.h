@@ -72,7 +72,7 @@ struct PathingDoor : public BSPathingDoor {
     unsigned char _pad_73[0x5];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD PathingDoor* Construct(int value /* src: GUESS (low) */);           // sub_1404e0e00
+    __declspec(noinline) PathingDoor* Construct(int value /* src: GUESS (low) */);           // sub_1404e0e00
     SKD_METHOD unsigned int GetStaticTypeID();          // sub_1404e0ea0
     SKD_METHOD unsigned int Read(PathingStreamMasterFileRead* arStream /* name src: FO4_PDB */);       // sub_1404e0f00
     SKD_METHOD unsigned int IsOpen_1404e0f60();         // sub_1404e0f60

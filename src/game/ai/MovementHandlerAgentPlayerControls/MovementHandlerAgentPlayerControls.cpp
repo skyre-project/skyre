@@ -1,5 +1,6 @@
 // MovementHandlerAgentPlayerControls: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MovementHandlerAgentPlayerControls.h
+#include "static_fixed_name.h"
 #include "types/ControllerInputTimedBuffer.h"
 #include "types/IMovementMessageInterface.h"
 #include "types/IMovementSelectIdle.h"
@@ -82,9 +83,6 @@ struct Struct_1407a3fd0_sub70 {
 static_assert(sizeof(Struct_1407a3fd0_sub70) == 0x1C, "Struct_1407a3fd0_sub70 layout");
 }
 
-
-
-
 namespace {
 // Struct_1407a3fd0_DAT_143230778: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407a3fd0_DAT_143230778 {
@@ -150,8 +148,6 @@ struct Struct_1407a3fd0_DAT_1420b80f0 {
 static_assert(sizeof(Struct_1407a3fd0_DAT_1420b80f0) == 0x9, "Struct_1407a3fd0_DAT_1420b80f0 layout");
 }
 
-
-
 namespace {
 // Struct_1407a3fd0_path: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407a3fd0_path {
@@ -165,7 +161,6 @@ struct Struct_1407a3fd0_path {
 };
 static_assert(sizeof(Struct_1407a3fd0_path) == 0x218, "Struct_1407a3fd0_path layout");
 }
-
 
 namespace {
 // Struct_1407a3fd0_out: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -240,11 +235,6 @@ struct RdGuard {
 extern "C" void BSReadWriteLock_LockForWrite(volatile unsigned long* lock);  // 140ce32d0
 extern "C" void BSReadWriteLock_UnlockForWrite(char* lock);  // 140ce3520
 extern "C" void* MovementHandlerAgentPlayerControls_GetAgentType_a3f10(void);  // 1407a3f10
-extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb0f90
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
-extern "C" void BSFixedString_Release_On_9dd40(void);  // 14179dd40
 extern "C" unsigned int DAT_14369a278;
 extern "C" int DAT_14324fda0;
 extern "C" char DAT_14324fd98[];
@@ -662,24 +652,8 @@ MovementHandlerAgentPlayerControls* MovementHandlerAgentPlayerControls::Deleting
 }
 
 // sub_1407a3f10  name: MovementHandlerAgentPlayerControls::GetAgentType  // src: LE_MAP (?GetAgentType@MovementHandlerAgentPlayerControls@@UBEABVBSFixedString@@XZ, matched by vtable slot 0x1 of MovementHandlerAgentPlayerControls)
-// sub_1407a3f10: thread-safe function-local static accessor (Player Controls), init + atexit dtor
 void* MovementHandlerAgentPlayerControls::GetAgentType_1407a3f10() {
     SKD_FN(1407a3f10);
-    try {
-        // per-thread block indexed by the TLS slot; holds the thread's init counter
-        ModuleTlsBlock* tls_block = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (low)
-        if (MovementHandlerAgentPlayerControls_GetAgentType_a3f10_guard <= tls_block->initThreadEpoch)
-            return &MovementHandlerAgentPlayerControls_GetAgentType_a3f10_static_data;
-        crt_Init_thread_header(&MovementHandlerAgentPlayerControls_GetAgentType_a3f10_guard);
-        if (MovementHandlerAgentPlayerControls_GetAgentType_a3f10_guard != -1)
-            return &MovementHandlerAgentPlayerControls_GetAgentType_a3f10_static_data;
-        BSFixedString_ctor_b0f90(MovementHandlerAgentPlayerControls_GetAgentType_a3f10_static_data, "Player Controls");
-        try {
-            crt_atexit(BSFixedString_Release_On_9dd40);
-        } catch (...) { throw; }
-        crt_Init_thread_footer(&MovementHandlerAgentPlayerControls_GetAgentType_a3f10_guard);
-        return &MovementHandlerAgentPlayerControls_GetAgentType_a3f10_static_data;
-    } catch (...) {
-        throw;
-    }
+    static StaticFixedName name("Player Controls");
+    return (void*)&name;
 }

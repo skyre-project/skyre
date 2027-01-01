@@ -1,5 +1,6 @@
 // NiPSysFieldMaxDistanceCtlr: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiPSysFieldMaxDistanceCtlr.h
+#include "ni_target_modifier.h"
 #include "mem_context.h"
 #include "types/NiObjectNET.h"
 #include "types/NiCloningProcess.h"
@@ -20,15 +21,6 @@ static_assert(sizeof(Struct_140fb0220_unk00) == 0x18, "Struct_140fb0220_unk00 la
 }
 
 namespace {
-// Struct_140fb0220_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140fb0220_cur {
-    unsigned char _pad_0[0x8];
-    Struct_140fb0220_cur* next;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140fb0220_cur) == 0x10, "Struct_140fb0220_cur layout");
-}
-
-namespace {
 struct Struct_140fb0220_node;
 }
 
@@ -43,15 +35,6 @@ struct Struct_140fb0220_node {
     Struct_140fb0220_candidate* modifier;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fb0220_node) == 0x18, "Struct_140fb0220_node layout");
-}
-
-namespace {
-// Struct_140fb0220_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140fb0220_owner {
-    unsigned char _pad_0[0x168];
-    Struct_140fb0220_node* modifierList;  // 168  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140fb0220_owner) == 0x170, "Struct_140fb0220_owner layout");
 }
 
 #include <stdint.h>
@@ -77,17 +60,8 @@ struct Struct_140fb0220_candidate {
 static_assert(sizeof(Struct_140fb0220_candidate) == 0x18, "Struct_140fb0220_candidate layout");
 }
 extern "C" void NiPSysModifierFloatCtlr_CopyMembers();  // 140fc0920
-extern "C" void** NiPSysModifierFloatCtlr_ctor(void** self /* src: GUESS (low) */);  // 140fc0d30
 extern "C" unsigned DAT_14369a278;
 extern "C" char DAT_141a646d0[];
-namespace {
-struct TagScope {
-    int* p;  // src: GUESS (low)
-    int old;  // src: GUESS (low)
-    explicit TagScope(int* q /* src: GUESS (low) */) : p(q), old(*q) { *p = 0x42; }
-    ~TagScope() { *p = old; }
-};
-}
 extern "C" char DAT_14331f530[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct MemoryManager;
@@ -96,19 +70,10 @@ struct NiPSysModifierFloatCtlr;
 // sub_140faffe0: TLS-tagged once-guarded alloc of 0x60-byte object (vtbl 141a646d0), init, then sub_140fc0920(a1, obj, a2).
 void** NiPSysFieldMaxDistanceCtlr::CreateClone(NiCloningProcess* initData /* src: FO4_PDB */ /* src: GUESS (low) */) {
     SKD_FN(140faffe0);
-    int* tag = (int*)&tls_memContext;  // src: GUESS (medium)
-    TagScope tagGuard(tag);  // src: GUESS (low)
-    void** allocated;  // src: GUESS (medium)
-    void** alloc = (void**)MemoryManager::Instance().Allocate(0x60, 0, false);  // src: GUESS (medium)
-    allocated = alloc;
-    if (alloc) {
-        ::NiPSysModifierFloatCtlr_ctor(alloc);
-        *allocated = NiPSysFieldMaxDistanceCtlr_vftable;
-    } else {
-        allocated = nullptr;
-    }
-    ((void (*)(void*, void*, void*))NiPSysModifierFloatCtlr_CopyMembers)(this, allocated, initData);
-    return allocated;  // src: GUESS (low)
+    AutoMemContext context(MC_GB_PARTICLES);
+    void** clone = (void**)new made::NiPSysFieldMaxDistanceCtlr;
+    ((void (*)(void*, void*, void*))NiPSysModifierFloatCtlr_CopyMembers)(this, clone, initData);
+    return clone;
 }
 
 // sub_140fb01c0  name: NiPSysFieldMaxDistanceCtlr::NiPSysFieldMaxDistanceCtlr  // src: FO4_PDB (order: between 140faffe0 and 140fb0220; same size, bytes alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 33, here 33)
@@ -129,35 +94,9 @@ NiPSysFieldMaxDistanceCtlr* NiPSysFieldMaxDistanceCtlr::Construct_140fb01f0() {
 }
 
 // sub_140fb0220  name: NiPSysFieldMaxDistanceCtlr::InterpTargetIsCorrectType  // src: FNV_XBOX_PDB (vtable slot 0x3c of NiPSysFieldMaxDistanceCtlr, by order between named slots)
-// sub_140fb0220: checks helper sub_140fa0d30, walks list at a2+0x168 for entry keyed by a1+0x50, then scans chain for sentinel DAT_14331f530.
 bool NiPSysFieldMaxDistanceCtlr::InterpTargetIsCorrectType(NiObjectNET* owner__p /* src: FO4_PDB */ /* src: GUESS (low) */) {
     SKD_FN(140fb0220);
-    Struct_140fb0220_owner* owner = (Struct_140fb0220_owner*)owner__p;
-    if (!((NiPSysModifierCtlr*)this)->InterpTargetIsCorrectType((char*)owner))
-        return 0;
-    Struct_140fb0220_node* node = owner->modifierList;  // list head at +0x168 (src: GUESS (low))
-    if (!node)
-        return 0;
-    Struct_140fb0220_candidate* candidate;  // src: GUESS (low)
-    for (;;) {
-        candidate = node->modifier;
-        node = node->next;
-        if (candidate) {
-            if ((char*)candidate->name == (char*)(*(void**)&this->modifierName))
-                break;
-        }
-        if (!node)
-            return 0;
-    }
-    Struct_140fb0220_cur* cur = (Struct_140fb0220_cur*)(*(void* (**)(void*))(candidate->vtbl)->unk10)(candidate);  // src: GUESS (low)
-    if (!cur)
-        return 0;
-    while ((char*)cur != NiPSysFieldModifier_ms_RTTI) {
-        cur = cur->next;
-        if (!cur)
-            return 0;
-    }
-    return 1;
+    return modifier_ctlr::TargetHasModifier(this, owner__p, NiPSysFieldModifier_ms_RTTI);
 }
 
 // sub_140fb03a0  name: NiPSysFieldMaxDistanceCtlr::~NiPSysFieldMaxDistanceCtlr  // src: FNV_XBOX_PDB (vtable slot 0x0 of NiPSysFieldMaxDistanceCtlr, by order between named slots)

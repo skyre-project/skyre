@@ -127,17 +127,6 @@ static_assert(sizeof(Struct_1403fca90_entry) == 0x10, "Struct_1403fca90_entry la
 }
 extern "C" unsigned long long* hkpWorldObject_GetProperty_47d80(unsigned long long* out, hkpWorldObject* self, int key);  // 141047d80
 extern "C" char DAT_143337690[];
-namespace {
-// Struct_140b4d460_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140b4d460_a1 {
-    unsigned char _pad_0[0x160];
-    char motionType;  // 160  src: GUESS (medium)
-    unsigned char _pad_161[0x117];
-    unsigned long long storedMotion;  // 278  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b4d460_a1) == 0x280, "Struct_140b4d460_a1 layout");
-}
-
 // sub_140b4c880  name: hkpRigidBody::hkpRigidBody  // src: EXE (RTTI hkpRigidBody; stores its vtable into this last (constructor), in no vtable slot)
 // sub_140b4c880 -- hkpRigidBody::hkpRigidBody(const hkpRigidBodyCinfo&) (Havok 2010.2):
 // hkpEntity base ctor (sub_140b4b7c0 with the shape), vtable, collision filter/response
@@ -387,9 +376,9 @@ NiCollisionObject* hkpRigidBody::Getbhk() {
 // sub_140b4d460: returns qword at +0x278 if byte at +0x160 is 4 or 5, else 0
 hkpMotion* hkpRigidBody::getStoredDynamicMotion() {
     SKD_FN(140b4d460);
-    const Struct_140b4d460_a1* self = (const Struct_140b4d460_a1*)this;
-    uint8_t v = static_cast<uint8_t>((const char)self->motionType);
+    const hkpRigidBody* self = (const hkpRigidBody*)this;
+    uint8_t v = static_cast<uint8_t>((const char)self->motion.type);
     if (static_cast<uint8_t>(v - 4) > 1u)
         return nullptr;
-    return (hkpMotion*)self->storedMotion;
+    return (hkpMotion*)self->motion.savedMotion;
 }

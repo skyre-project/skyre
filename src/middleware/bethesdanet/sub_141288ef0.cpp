@@ -18,16 +18,12 @@ extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserv
 extern "C" void std_vector_0x20_vector_Copy(void* self, void* src);  // 141288830
 extern "C" char DAT_141b58020[];
 
-extern "C" void* sub_141288ef0(Struct_141288ef0_self* self, void** args) {
+extern "C" void* sub_141288ef0(Struct_141288ef0_self* self, void** args) throw(...) {
     self->text = 0;
     self->textLength = 0;
     const char* v = args[0] ? (const char*)args[0] : str_Empty_19;
-    try {
-        BSString_Set_0d710((BSStr*)self, v, 0);
-        std_vector_0x20_vector_Copy(&self->unk10, args + 2);
-        std_vector_0x20_vector_Copy(&self->unk28, args + 5);
-    } catch (...) {
-        throw;
-    }
+    BSString_Set_0d710((BSStr*)self, v, 0);
+    std_vector_0x20_vector_Copy(&self->unk10, args + 2);
+    std_vector_0x20_vector_Copy(&self->unk28, args + 5);
     return self;
 }

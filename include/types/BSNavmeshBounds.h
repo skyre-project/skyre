@@ -9,7 +9,7 @@
 
 struct BSNavmeshBounds {
     SKD_METHOD void* Construct_1411ebd20();             // sub_1411ebd20
-    SKD_METHOD void Destruct_1411ebd60();               // sub_1411ebd60
+    __declspec(noinline) void Destruct_1411ebd60();               // sub_1411ebd60
     SKD_METHOD void Read(void* stream__p);              // sub_1411ebe20
     SKD_METHOD void Write(void* archive /* src: GUESS (medium) */); // sub_1411ec0b0
     SKD_METHOD void Clear();                            // sub_1411ec200

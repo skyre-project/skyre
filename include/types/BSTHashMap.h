@@ -9,10 +9,10 @@
 
 struct BSTHashMap {
     SKD_METHOD void Destruct_1401f9bb0();               // sub_1401f9bb0
-    SKD_METHOD long long Destruct_140293b10();          // sub_140293b10
+    __declspec(noinline) long long Destruct_140293b10();          // sub_140293b10
     SKD_METHOD void Destruct_14029c8f0();               // sub_14029c8f0
     SKD_METHOD void Destruct_14062bf20();               // sub_14062bf20
-    SKD_METHOD void Destruct_140cfbf10();               // sub_140cfbf10
+    __declspec(noinline) void Destruct_140cfbf10();               // sub_140cfbf10
     SKD_METHOD __int64 Construct_1407c7eb0(clib::BSTScatterTable* src /* src: GUESS (medium) */); // sub_1407c7eb0
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known

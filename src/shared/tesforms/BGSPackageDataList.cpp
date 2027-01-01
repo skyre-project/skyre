@@ -4,7 +4,6 @@
 #include "types/IBSTCreator.h"
 #include "types/IPackageData.h"
 #include "types/MemoryManager.h"
-#include "types/Struct_14044b5a0.h"
 #include "types/TESFile.h"
 #include <stdint.h>
 #include <string.h>
@@ -21,8 +20,8 @@
 #include <stddef.h>
 #include "global_names.h"  // global names
 #include "array_element.h"
-#include "types/Struct_14044bcd0.h"
 #include "types/BGSPackageDataTargetSelector.h"
+#include "creator_managers.h"
 namespace {
 // Struct_14044b5a0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14044b5a0_unk00 {
@@ -63,8 +62,6 @@ struct IAllocatorFunctor {
 };
 
 }
-extern "C" float BSFixedString_Release(void* p);
-extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);
 // 140eb0f90
 namespace {
 struct FixedStringScope {
@@ -142,43 +139,18 @@ struct MMArray8 {
     void* p;
 };
 }
-extern "C" char DAT_1420b0f10[];
-extern "C" char DAT_1431e7968[];
-extern "C" unsigned long long DAT_1431e796c;
-extern "C" unsigned int DAT_1431e7974;
-extern "C" void* DAT_1431e7978;
-extern "C" char* DAT_1431e9180;
-extern "C" int DAT_1431e9188;
 extern "C" unsigned int _tls_index;
 extern "C" void TESFile_GetChunkData(char* a, char* b);
-extern "C" void BGSPackageDataList_DeleteData(Struct_14044b5a0* self);
+extern "C" void BGSPackageDataList_DeleteData(BGSPackageDataList* self);
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);
-extern "C" int crt_atexit(void (*func)(void));
-extern "C" void crt_Init_thread_footer(int* guard);
-extern "C" void crt_Init_thread_header(int* guard);
-extern "C" void AtExit_CreatorRegistry();
 namespace {
-// Struct_14044b9e0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// BGSPackageDataList: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of BGSPackageDataList at the same offsets
-struct Struct_14044b9e0_self {
-    void* data;  // 00
-    unsigned char _pad_8[0x8];
-    unsigned short dataSize;  // 10
-    unsigned char _pad_12[0x6];
-};
-static_assert(sizeof(Struct_14044b9e0_self) == 0x18, "Struct_14044b9e0_self layout");
 }
 namespace {
-// Struct_14044be80_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// BGSPackageDataList: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of BGSPackageDataList at the same offsets
-struct Struct_14044be80_table {
-    long long data;                    // 00
-    long long uids;                    // 08
-    unsigned short dataSize;               // 10
-    unsigned char _pad_12[0x6];
-};
-static_assert(sizeof(Struct_14044be80_table) == 0x18, "Struct_14044be80_table layout");
 }
 struct MemoryManager;
 // Opaque_14044bf20_newPtrs: an object the code only passes on; src: SHAPE (class not known)
@@ -196,25 +168,8 @@ static __forceinline void MMFree(void* buffer /* src: GUESS (medium) */) {
     MemoryManager::Instance().Deallocate(buffer, 0);
 }
 }
-namespace {
-// Struct_14044c3e0_self: a record only this function uses, as far as it is known; src: SHAPE (used as BGSPackageDataList by the code it comes from or goes to, field names from there)
-struct Struct_14044c3e0_self {
-    void* data;  // 00
-    unsigned char _pad_8[0x8];
-    unsigned short dataSize;  // 10
-    unsigned char _pad_12[0x6];
-};
-static_assert(sizeof(Struct_14044c3e0_self) == 0x18, "Struct_14044c3e0_self layout");
-}
 // Opaque_14044c4d0_dstPairs: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14044c4d0_dstPairs;
-namespace {
-// Struct_14044c4d0_recName: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14044c4d0_recName {
-    void* unk00;  // 00
-};
-static_assert(sizeof(Struct_14044c4d0_recName) == 0x8, "Struct_14044c4d0_recName layout");
-}
 namespace {
 struct PairTab {
     void** items;
@@ -233,8 +188,6 @@ static_assert(sizeof(Struct_14044c610_namePtr) == 0x8, "Struct_14044c610_namePtr
 struct Opaque_14044c6e0_a1;
 struct BGSLoadGameBuffer;
 extern "C" unsigned int BGSPackageDataList_Add(void* self, void* entry, unsigned char initialTag);
-extern "C" void* crt_memset(void* dest, int Val, unsigned long long Size);
-extern "C" void dtor_14178afc0();
 extern "C" __declspec(thread) int _Init_thread_epoch;
 namespace {
 
@@ -258,34 +211,19 @@ struct KeyedArray {
 
 }
 namespace {
-// Struct_14044c930_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// BGSPackageDataList: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of BGSPackageDataList at the same offsets
-struct Struct_14044c930_self {
-    unsigned char _pad_0[0x8];
-    void* uids;                        // 08
-    unsigned short dataSize;               // 10
-    unsigned char nextUID;                // 12
-    unsigned char _pad_13[0x5];
-};
-static_assert(sizeof(Struct_14044c930_self) == 0x18, "Struct_14044c930_self layout");
 }
 namespace {
-// Struct_14044c460_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// BGSPackageDataList: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of BGSPackageDataList at the same offsets
-struct Struct_14044c460_self {
-    void* data;  // 00
-    unsigned char _pad_8[0x8];
-    unsigned short dataSize;  // 10
-    unsigned char _pad_12[0x6];
-};
-static_assert(sizeof(Struct_14044c460_self) == 0x18, "Struct_14044c460_self layout");
 }
 
 // sub_14044b5a0  name: BGSPackageDataList::Load  // src: FO4_PDB (order: between 14044b580 and 14044b9e0; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 892, here 1075)
 // sub_14044b5a0: loads ANAM/UNAM/XNAM subrecords via factory scatter table
 void BGSPackageDataList::Load(TESFile* file /* src: GUESS (medium) */, unsigned int subrecordCount /* src: GUESS (medium) */) {
     SKD_FN(14044b5a0);
-    Struct_14044b5a0* self /* src: GUESS (low) */ = (Struct_14044b5a0*)this;
+    BGSPackageDataList* self /* src: GUESS (low) */ = (BGSPackageDataList*)this;
     char* flagPtr = (char*)&self->nextUID;  // src: GUESS (medium) flag byte at +0x12
     *flagPtr = 0;
 
@@ -303,30 +241,19 @@ void BGSPackageDataList::Load(TESFile* file /* src: GUESS (medium) */, unsigned 
 
                 FixedStringScope fs((const char*)vec1.arr.data);
 
-                if (BSTSingletonImplicit_BSTFactoryManager_BSFixedString_IBSTCreator_IPackageData_25_guard > tlsPtr->tlsBlock->initThreadEpoch) {
-                    crt_Init_thread_header(&BSTSingletonImplicit_BSTFactoryManager_BSFixedString_IBSTCreator_IPackageData_25_guard);
-                    if (BSTSingletonImplicit_BSTFactoryManager_BSFixedString_IBSTCreator_IPackageData_25_guard == -1) {
-                        memset(BSTSingletonImplicit_BSTFactoryManager_BSFixedString_IBSTCreator_IPackageData_25_static_data_2, 0, 0x1820);
-                        BSTSingletonImplicit_BSTFactoryManager_BSFixedString_IBSTCreator_IPackageData_25_static_qword = 0;
-                        BSTSingletonImplicit_BSTFactoryManager_BSFixedString_IBSTCreator_IPackageData_25_static_int = 0;
-                        BSTSingletonImplicit_BSTFactoryManager_BSFixedString_IBSTCreator_IPackageData_25_static_pScatterEntry = BSTSingletonImplicit_BSTFactoryManager_BSFixedString_IBSTCreator_IPackageData_25_static_data;
-                        BSTSingletonImplicit_BSTFactoryManager_BSFixedString_IBSTCreator_IPackageData_25_static_ptr = 0;
-                        crt_atexit(AtExit_CreatorRegistry);
-                        crt_Init_thread_footer(&BSTSingletonImplicit_BSTFactoryManager_BSFixedString_IBSTCreator_IPackageData_25_guard);
-                    }
-                }
+                creator_managers::PackageData* packageData = creator_managers::PackageData::GetSingleton();
 
                 unsigned int hash;
                 BSCRC32_CRC_8Bytes(&hash, (unsigned long long)fs.str);
-                if (BSTSingletonImplicit_BSTFactoryManager_BSFixedString_IBSTCreator_IPackageData_25_static_ptr) {
-                    Struct_14044b5a0_entry* entry = &((Struct_14044b5a0_entry*)BSTSingletonImplicit_BSTFactoryManager_BSFixedString_IBSTCreator_IPackageData_25_static_ptr)[(hash & ((unsigned int)BSTSingletonImplicit_BSTFactoryManager_BSFixedString_IBSTCreator_IPackageData_25_static_qword - 1))];
+                if (((char*)packageData->creators.entries)) {
+                    Struct_14044b5a0_entry* entry = &((Struct_14044b5a0_entry*)((char*)packageData->creators.entries))[(hash & (packageData->creators.capacity - 1))];
                     if (entry->next) {
                         while ((char*)entry->key != fs.str) {
                             entry = entry->next;
-                            if ((uint64_t*)entry == (uint64_t*)BSTSingletonImplicit_BSTFactoryManager_BSFixedString_IBSTCreator_IPackageData_25_static_pScatterEntry)
+                            if ((uint64_t*)entry == (uint64_t*)((void*)packageData->creators.sentinel))
                                 goto next_iter;
                         }
-                        Struct_14044b5a0* fac = (Struct_14044b5a0*)entry->fac;
+                        BGSPackageDataList* fac = (BGSPackageDataList*)entry->fac;
                         if (fac) {
                             IPackageData* obj = (IPackageData*)((IBSTCreator*)fac)->CreateImpl();
                             if (obj) {
@@ -365,7 +292,7 @@ void BGSPackageDataList::Load(TESFile* file /* src: GUESS (medium) */, unsigned 
             } while (rem);
         }
 
-        *(void**)&self->UIDsA = MemoryManager::Instance().Allocate(finalSize, 0, false);
+        *(void**)&(*(uint64_t*)&self->uids) = MemoryManager::Instance().Allocate(finalSize, 0, false);
 
         unsigned int i = 0;
         if ((unsigned int)finalSize) {
@@ -374,10 +301,10 @@ void BGSPackageDataList::Load(TESFile* file /* src: GUESS (medium) */, unsigned 
                 if (file->GetCurrentSubRecordType() == 0x4D414E55) {
                     unsigned int byteVal;
                     file->ReadData(&byteVal, 1);
-                    *((uint8_t*)(*(void**)&self->UIDsA) + idx) = byteVal;
+                    *((uint8_t*)(*(void**)&(*(uint64_t*)&self->uids)) + idx) = byteVal;
                     file->NextChunk();
                 } else {
-                    *((uint8_t*)(*(void**)&self->UIDsA) + idx) = i;
+                    *((uint8_t*)(*(void**)&(*(uint64_t*)&self->uids)) + idx) = i;
                     *flagPtr = (uint8_t)(i + 1);
                 }
                 ++i;
@@ -386,7 +313,7 @@ void BGSPackageDataList::Load(TESFile* file /* src: GUESS (medium) */, unsigned 
         }
     }
 
-    self->itemCount = finalSize;
+    self->dataSize = finalSize;
     if (file->GetCurrentSubRecordType() == 0x4D414E58) {
         file->ReadData(flagPtr, 1);
         file->NextChunk();
@@ -397,7 +324,7 @@ void BGSPackageDataList::Load(TESFile* file /* src: GUESS (medium) */, unsigned 
 // sub_14044b9e0: for each element of self's pointer array, call vtable slot 1 (+8) with a2; returns count
 __int64 BGSPackageDataList::InitItems(TESPackage* apOwner /* name src: FO4_PDB */) {
     SKD_FN(14044b9e0);
-    Struct_14044b9e0_self* self = (Struct_14044b9e0_self*)this;
+    BGSPackageDataList* self = (BGSPackageDataList*)this;
     __int64 count /* src: GUESS (medium) */;  // holds the 16-bit element count at self+0x10
     unsigned index /* src: GUESS (high) */ = 0;
     if (self->dataSize) {
@@ -415,7 +342,7 @@ __int64 BGSPackageDataList::InitItems(TESPackage* apOwner /* name src: FO4_PDB *
 // Scan byte-key table for a_2; on match, release old slot entry (vcall slot0, arg 1), store a3, return true.
 unsigned char BGSPackageDataList::SetByUID(char key /* src: GUESS (medium) */, long long value /* src: GUESS (medium) */) {
     SKD_FN(14044be80);
-    Struct_14044be80_table* table /* src: GUESS (medium) */ = (Struct_14044be80_table*)this;
+    BGSPackageDataList* table /* src: GUESS (medium) */ = (BGSPackageDataList*)this;
     unsigned short count = table->dataSize;  // src: GUESS (medium)
     unsigned char found = 0;  // src: GUESS (high)
     unsigned long long index = 0;  // src: GUESS (high)
@@ -444,7 +371,7 @@ unsigned char BGSPackageDataList::SetByUID(char key /* src: GUESS (medium) */, l
 // Rolling 8-bit tag allocator over a {qword* ptrs; byte* tags; u16 count; u8 counter} table; grows arrays by one.
 unsigned int BGSPackageDataList::Add(void* entry /* src: GUESS (medium) */, unsigned char initialTag /* src: GUESS (medium) */) {
     SKD_FN(14044bf20);
-    Struct_14044b5a0* self /* src: GUESS (medium) */ = (Struct_14044b5a0*)this;
+    BGSPackageDataList* self /* src: GUESS (medium) */ = (BGSPackageDataList*)this;
     unsigned char tag = initialTag;  // src: GUESS (medium)
     unsigned i = 0;  // src: GUESS (low)
     if (initialTag == 0xFF) {
@@ -458,17 +385,17 @@ unsigned int BGSPackageDataList::Add(void* entry /* src: GUESS (medium) */, unsi
             self->nextUID = (char)nextCounter;
             unsigned char found = 0;  // src: GUESS (high)
             unsigned j = 0;  // src: GUESS (medium)
-            if (self->itemCount) {
-                char* tags = (char*)self->UIDsA;  // src: GUESS (medium)
+            if (self->dataSize) {
+                char* tags = (char*)(*(uint64_t*)&self->uids);  // src: GUESS (medium)
                 unsigned next;  // src: GUESS (low)
                 do {
                     if (tags[j] == (char)tag)
                         found = 1;
-                    next = self->itemCount;
+                    next = self->dataSize;
                     if (tags[j] != (char)tag)
                         next = j;
                     j = next + 1;
-                } while (next + 1 < self->itemCount);
+                } while (next + 1 < self->dataSize);
                 if (found)
                     continue;
             }
@@ -478,31 +405,31 @@ unsigned int BGSPackageDataList::Add(void* entry /* src: GUESS (medium) */, unsi
     }
 LABEL_16:
     if (tag != 0xFF) {
-        unsigned long long newCount = (unsigned long long)self->itemCount + 1ULL;  // src: GUESS (medium)
+        unsigned long long newCount = (unsigned long long)self->dataSize + 1ULL;  // src: GUESS (medium)
         u64 ptrsBytes = 8ULL * newCount;  // src: GUESS (medium)
         if (newCount > 0x1FFFFFFFFFFFFFFFULL)
             ptrsBytes = ~0ULL;
         char* newPtrs = (char*)MemoryManager::Instance().Allocate(ptrsBytes, 0, 0);  // src: GUESS (medium)
-        unsigned oldCount = self->itemCount;  // src: GUESS (medium)
+        unsigned oldCount = self->dataSize;  // src: GUESS (medium)
         char* newTags = (char*)MemoryManager::Instance().Allocate(oldCount + 1, 0, 0);  // src: GUESS (medium)
-        unsigned count = self->itemCount;  // src: GUESS (medium)
+        unsigned count = self->dataSize;  // src: GUESS (medium)
         if ((unsigned short)count) {
             do {
-                ((void**)newPtrs)[i] = (((void**)self->dataA))[i];
-                newTags[i] = ((char*)self->UIDsA)[i];
+                ((void**)newPtrs)[i] = (((void**)(*(uint64_t*)&self->data)))[i];
+                newTags[i] = ((char*)(*(uint64_t*)&self->uids))[i];
                 i = i + 1;
-                count = self->itemCount;
+                count = self->dataSize;
             } while (i < count);
         }
         ((void**)newPtrs)[(unsigned short)count] = entry;
-        unsigned short* countPtr = &self->itemCount;  // src: GUESS (high)
+        unsigned short* countPtr = &self->dataSize;  // src: GUESS (high)
         newTags[(*countPtr)++] = tag;
-        Opaque_14044bf20_newPtrs* oldPtrs = (Opaque_14044bf20_newPtrs*)self->dataA;  // src: GUESS (medium)
+        Opaque_14044bf20_newPtrs* oldPtrs = (Opaque_14044bf20_newPtrs*)(*(uint64_t*)&self->data);  // src: GUESS (medium)
         MemoryManager::Instance().Deallocate(oldPtrs, 0);
-        char* oldTags = (char*)self->UIDsA;  // src: GUESS (medium)
+        char* oldTags = (char*)(*(uint64_t*)&self->uids);  // src: GUESS (medium)
         MemoryManager::Instance().Deallocate(oldTags, 0);
-        *(char**)&self->dataA = newPtrs;
-        *(char**)&self->UIDsA = newTags;
+        *(char**)&(*(uint64_t*)&self->data) = newPtrs;
+        *(char**)&(*(uint64_t*)&self->uids) = newTags;
     }
     return (unsigned char)(tag);
 }
@@ -512,22 +439,22 @@ LABEL_16:
 // delete each non-null item (vfunc[0](1)), free both buffers via the MemoryManager, zero the container.
 void BGSPackageDataList::DeleteData() {
     SKD_FN(14044c300);
-    Struct_14044b5a0* self = (Struct_14044b5a0*)this;
-    if (self->itemCount != 0) {
+    BGSPackageDataList* self = (BGSPackageDataList*)this;
+    if (self->dataSize != 0) {
         unsigned index = 0;  // src: GUESS (medium)
-        if ((unsigned short)0 < self->itemCount) {
+        if ((unsigned short)0 < self->dataSize) {
             do {
-                Struct_14044c300_item* item = (Struct_14044c300_item*)((void**)self->dataA)[index];  // src: GUESS (medium)
+                Struct_14044c300_item* item = (Struct_14044c300_item*)((void**)(*(uint64_t*)&self->data))[index];  // src: GUESS (medium)
                 if (item) ((PolymorphicObject*)item)->DeletingDtor(1);
                 index++;
-            } while (index < self->itemCount);
+            } while (index < self->dataSize);
         }
-        MMFree(((void*)self->dataA));
-        MMFree(((void*)self->UIDsA));
+        MMFree(((void*)(*(uint64_t*)&self->data)));
+        MMFree(((void*)(*(uint64_t*)&self->uids)));
     }
-    self->dataA = 0;
-    self->UIDsA = 0;
-    self->itemCount = 0;
+    (*(uint64_t*)&self->data) = 0;
+    (*(uint64_t*)&self->uids) = 0;
+    self->dataSize = 0;
     self->nextUID = 0;
 }
 
@@ -536,7 +463,7 @@ void BGSPackageDataList::DeleteData() {
 // virtual +0x30 with (a, b, &copy-of-*c).
 void BGSPackageDataList::RemapInterruptData(unsigned key /* src: GUESS (low) */, unsigned flags /* src: GUESS (low) */, unsigned* data /* src: GUESS (low) */) {
     SKD_FN(14044c3e0);
-    Struct_14044c3e0_self* self = (Struct_14044c3e0_self*)this;
+    BGSPackageDataList* self = (BGSPackageDataList*)this;
     for (unsigned index = 0; index < self->dataSize; index++) {  // src: GUESS (medium) loop index
         void** listener = ((void***)self->data)[index];  // src: GUESS (medium) listener pointer from array
         if (listener) {
@@ -635,30 +562,18 @@ void BGSPackageDataList::LoadGame(BGSLoadGameBuffer* loadBuffer /* src: GUESS (h
 
         IPackageData* obj = nullptr;
 
-        if (BSTSingletonImplicit_BSTFactoryManager_BSFixedString_IBSTCreator_IPackageData_25_guard > *tlsEpoch) {
-            ((void (*)(void* guard))crt_Init_thread_header)(&BSTSingletonImplicit_BSTFactoryManager_BSFixedString_IBSTCreator_IPackageData_25_guard);
-            if (BSTSingletonImplicit_BSTFactoryManager_BSFixedString_IBSTCreator_IPackageData_25_guard == -1) {
-                crt_memset(BSTSingletonImplicit_BSTFactoryManager_BSFixedString_IBSTCreator_IPackageData_25_static_data_2, 0, 0x1820);
-                _ReadWriteBarrier();
-                BSTSingletonImplicit_BSTFactoryManager_BSFixedString_IBSTCreator_IPackageData_25_static_qword = 0;
-                BSTSingletonImplicit_BSTFactoryManager_BSFixedString_IBSTCreator_IPackageData_25_static_int = 0;
-                BSTSingletonImplicit_BSTFactoryManager_BSFixedString_IBSTCreator_IPackageData_25_static_pScatterEntry = BSTSingletonImplicit_BSTFactoryManager_BSFixedString_IBSTCreator_IPackageData_25_static_data;
-                BSTSingletonImplicit_BSTFactoryManager_BSFixedString_IBSTCreator_IPackageData_25_static_ptr = nullptr;
-                crt_atexit(dtor_14178afc0);
-                ((void (*)(void* guard))crt_Init_thread_footer)(&BSTSingletonImplicit_BSTFactoryManager_BSFixedString_IBSTCreator_IPackageData_25_guard);
-            }
-        }
+        creator_managers::PackageData* packageData = creator_managers::PackageData::GetSingleton();
 
         unsigned int hash;
         ((unsigned long long (*)(void* out, unsigned long long key))BSCRC32_CRC_8Bytes)(&hash, (unsigned long long)name.data);
 
-        char* table = BSTSingletonImplicit_BSTFactoryManager_BSFixedString_IBSTCreator_IPackageData_25_static_ptr;
+        char* table = ((char*)packageData->creators.entries);
         if (table) {
-            unsigned int mask = (unsigned int)BSTSingletonImplicit_BSTFactoryManager_BSFixedString_IBSTCreator_IPackageData_25_static_qword - 1;
+            unsigned int mask = packageData->creators.capacity - 1;
             ScatterEntry* e = (ScatterEntry*)(table + (unsigned long long)(hash & mask) * 0x18);
             if (e->next) {
                 char* target = name.data;
-                ScatterEntry* sentinel = (ScatterEntry*)BSTSingletonImplicit_BSTFactoryManager_BSFixedString_IBSTCreator_IPackageData_25_static_pScatterEntry;
+                ScatterEntry* sentinel = (ScatterEntry*)((void*)packageData->creators.sentinel);
                 while (e->key != target) {
                     e = e->next;
                     if (e == sentinel)
@@ -704,7 +619,7 @@ void BGSPackageDataList::LoadGame(BGSLoadGameBuffer* loadBuffer /* src: GUESS (h
 // sub_14044c930: finds and returns an unused 8-bit ID from 0..0xFE, or 0xFF if full.
 uint8_t BGSPackageDataList::GetNextUID() {
     SKD_FN(14044c930);
-    Struct_14044c930_self* self /* src: GUESS (medium) */ = (Struct_14044c930_self*)this;
+    BGSPackageDataList* self /* src: GUESS (medium) */ = (BGSPackageDataList*)this;
     uint32_t tries = 0;  // src: GUESS (medium) attempt counter, bounded by 0xFF
     while (tries < 0xFF) {
         uint8_t candidateId = self->nextUID;  // src: GUESS (medium) ID under test
@@ -738,7 +653,7 @@ uint8_t BGSPackageDataList::GetNextUID() {
 // sub_14044b580: EH-framed forwarder to sub_14044c300(self)
 void BGSPackageDataList::Destruct_14044b580() {
     SKD_FN(14044b580);
-    Struct_14044b5a0* self = (Struct_14044b5a0*)this;
+    BGSPackageDataList* self = (BGSPackageDataList*)this;
     try {
         ((void (*)(void* self))BGSPackageDataList_DeleteData)(self);
     } catch (...) {
@@ -750,12 +665,12 @@ void BGSPackageDataList::Destruct_14044b580() {
 long long BGSPackageDataList::GetByUID(char key /* src: GUESS (medium) */) {
     SKD_FN(14044bcd0);
     long long found = 0;  // src: GUESS (medium)
-    unsigned entryCount = ((Struct_14044bcd0*)this)->unk10;  // src: GUESS (medium)
+    unsigned entryCount = ((BGSPackageDataList*)this)->dataSize;  // src: GUESS (medium)
     if (entryCount) {
         unsigned index = 0;  // src: GUESS (medium)
         do {
-            if (*(char*)((long long)((Struct_14044bcd0*)this)->unk08 + index) == key) {
-                found = ((long long*)((Struct_14044bcd0*)this)->processingActor)[index];
+            if (*(char*)((long long)((BGSPackageDataList*)this)->uids + index) == key) {
+                found = ((long long*)((BGSPackageDataList*)this)->data)[index];
                 index = entryCount;  // stop the loop after the first match
             }
             ++index;
@@ -767,12 +682,12 @@ long long BGSPackageDataList::GetByUID(char key /* src: GUESS (medium) */) {
 // sub_14044c140  name: BGSPackageDataList::GetUIDForData  // src: LE_MAP (matched by hand, confidence: medium: object order, body, callers; BGSPackageDataList::GetUIDForData: goes over the package data and gives the UID of the given one, ff without it)
 char BGSPackageDataList::GetUIDForData(__int64 needle /* src: GUESS (low) */) {
     SKD_FN(14044c140);
-    Struct_14044bcd0* table /* src: GUESS (low) */ = (Struct_14044bcd0*)this;
-    unsigned int count = table->unk10;  // src: GUESS (medium) count field at +0x10
+    BGSPackageDataList* table /* src: GUESS (low) */ = (BGSPackageDataList*)this;
+    unsigned int count = table->dataSize;  // src: GUESS (medium) count field at +0x10
     unsigned int i = 0;  // src: GUESS (high) loop index
     unsigned int found = 0xFFFFFFFF;  // src: GUESS (high) first matching index, sentinel when absent
     if (count) {
-        __int64 entries = table->processingActor;  // src: GUESS (medium) first array in the struct
+        __int64 entries = table->data;  // src: GUESS (medium) first array in the struct
         do {
             unsigned int matchIdx = i;  // src: GUESS (medium)
             if (*(__int64*)(entries + 8 * (__int64)i) != needle)
@@ -786,7 +701,7 @@ char BGSPackageDataList::GetUIDForData(__int64 needle /* src: GUESS (low) */) {
     }
     if (found >= count)
         return 0xFF;
-    return *(char*)((__int64)found + (long long)table->unk08);
+    return *(char*)((__int64)found + (long long)table->uids);
 }
 
 // sub_14044c460  name: BGSPackageDataList::QUsesCurrLoc  // src: FO4_PDB (order: between 14044bcd0 and 14044ce20; same size, bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 91, here 91)
@@ -794,7 +709,7 @@ char BGSPackageDataList::GetUIDForData(__int64 needle /* src: GUESS (low) */) {
 // body: MUDCRAB (skyrim/ai/BGSPackageDataList_44c460.cpp)
 bool BGSPackageDataList::QUsesCurrLoc() {
     SKD_FN(14044c460);
-    Struct_14044c460_self* self = (Struct_14044c460_self*)this;
+    BGSPackageDataList* self = (BGSPackageDataList*)this;
     bool anyTrue = false;  // src: GUESS (medium) set when any element's vtbl+0x60 call returns true
     for (unsigned int index = 0; index < self->dataSize; ++index) {
         IPackageData* element = (IPackageData*)((((char**)self->data))[index]);  // src: GUESS (medium) array element at current index [retyped element -> BGSPackageDataTargetSelector: GUESS (confidence: medium), read off the code]

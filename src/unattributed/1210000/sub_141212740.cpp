@@ -18,13 +18,9 @@ extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 extern "C" void* DAT_1432309e8;
 
-extern "C" void sub_141212740(Struct_141212740_self* self /* src: GUESS (high) */) {
-    try {
-        BSTArray_Clear_12d30(&self->boundsArray, true);
-        BSTArrayBase_dtor_e0ca0(&self->boundsCount);
-        BSTArrayHeapAllocator_dtor(&self->boundsArray);
-        MovementNavmeshBoundsManager_pInstance = 0;
-    } catch (...) {
-        throw;
-    }
+extern "C" void sub_141212740(Struct_141212740_self* self /* src: GUESS (high) */) throw(...) {
+    BSTArray_Clear_12d30(&self->boundsArray, true);
+    BSTArrayBase_dtor_e0ca0(&self->boundsCount);
+    BSTArrayHeapAllocator_dtor(&self->boundsArray);
+    MovementNavmeshBoundsManager_pInstance = 0;
 }

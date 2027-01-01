@@ -25,35 +25,31 @@ extern "C" void sub_14130a960(void* self);
 extern "C" long long bnet_AsyncOperationProxy_IsPending(char* self);  // 1412ed8d0
 extern "C" void bnet_JobQueueSet_Push_dd9e0(char** self, long long* rec);  // 1412dd9e0
 
-extern "C" long long sub_141484160(void* object /* src: GUESS (low) */) {
+extern "C" long long sub_141484160(void* object /* src: GUESS (low) */) throw(...) {
     Struct_141484160_p* p = (Struct_141484160_p*)object;
     long long result;
-    try {
-        sub_14130a960(object);
-        result = p->isTerminated;
-        if ((unsigned char)result) {
-            void* receiver = (*(void* (**)(void*))(*(char**)p + 0x40))(object);
-            long long unk38 = p->unk38;
-            result = unk38 + (*(long long (**)(void*))(*(char**)receiver + 0x28))(receiver);
-            if (!result) {
-                result = bnet_AsyncOperationProxy_IsPending((char*)&p->pendingOperation);
-                if (!(char)result) {
-                    if (p->callback) {
-                        p->unk140 = p->unk08;
-                        long long unk240 = p->callback;
-                        long long (*unk248)(long long) = (long long (*)(long long))p->callbackDeleter;
-                        p->callback = 0;
-                        p->callbackDeleter = 0;
-                        bnet_JobQueueSet_Push_dd9e0((char**)&p->jobQueues, &unk240);
-                        result = (long long)unk248;
-                        if (unk248)
-                            return unk248(unk240);
-                    }
+    sub_14130a960(object);
+    result = p->isTerminated;
+    if ((unsigned char)result) {
+        void* receiver = (*(void* (**)(void*))(*(char**)p + 0x40))(object);
+        long long unk38 = p->unk38;
+        result = unk38 + (*(long long (**)(void*))(*(char**)receiver + 0x28))(receiver);
+        if (!result) {
+            result = bnet_AsyncOperationProxy_IsPending((char*)&p->pendingOperation);
+            if (!(char)result) {
+                if (p->callback) {
+                    p->unk140 = p->unk08;
+                    long long unk240 = p->callback;
+                    long long (*unk248)(long long) = (long long (*)(long long))p->callbackDeleter;
+                    p->callback = 0;
+                    p->callbackDeleter = 0;
+                    bnet_JobQueueSet_Push_dd9e0((char**)&p->jobQueues, &unk240);
+                    result = (long long)unk248;
+                    if (unk248)
+                        return unk248(unk240);
                 }
             }
         }
-    } catch (...) {
-        throw;
     }
     return result;
 }

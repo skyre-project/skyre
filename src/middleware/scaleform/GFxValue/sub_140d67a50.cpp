@@ -5,7 +5,7 @@
 #include "types/GASEnvironment.h"
 #include "types/GASObject.h"
 #include "types/GASFnCall.h"
-#include "types/Struct_140cf42d0.h"
+#include "types/GASArrayObject.h"
 #include "types/GFxTaggedValueSlot.h"
 
 namespace {
@@ -36,7 +36,7 @@ extern "C" bool GASFnCall_CheckThisPtr(GASFnCall* self, int id);  // 140d0c840
 extern "C" void GASValue_SetAsObject(char* var, char* obj);  // 140d0d6d0
 extern "C" void GASFnCall_ThisPtrError(char* a, const char* b, long long c, long long d);  // 140d0dd80
 extern "C" GASObject* GASEnvironment_OperatorNew_2c5e0(void* ctx, char* prov, void* key, unsigned argumentCount, unsigned firstArgument);  // 140d2c5e0
-extern "C" long long GASArrayObject_Concat(Struct_140cf42d0* self, long long* scriptEnv, char* environment, UnusedArg value);  // 140d6ba50
+extern "C" long long GASArrayObject_Concat(GASArrayObject* self, long long* scriptEnv, char* environment, UnusedArg value);  // 140d6ba50
 extern "C" void* GASFnCall_Arg(char* self, int i);  // 140d0c7f0
 
 // locals: src: GUESS (confidence: medium) (named from their use)
@@ -57,12 +57,12 @@ extern "C" void sub_140d67a50(GASFnCall* fnCall) {
     if (object) {
         unsigned char environment[32];
         GASValue_ctor_0bb00(environment, (char*)arrayBase);
-        GASArrayObject_Concat((Struct_140cf42d0*)object, (long long*)(*(void**)&fnCall->Env), (char*)environment, UnusedArg());
+        GASArrayObject_Concat((GASArrayObject*)object, (long long*)(*(void**)&fnCall->Env), (char*)environment, UnusedArg());
         GASValue_dtor((char*)environment);
         if (fnCall->NArgs > 0) {
             do {
                 void* argumentValue = GASFnCall_Arg((char*)fnCall, index);
-                GASArrayObject_Concat((Struct_140cf42d0*)object, (long long*)(*(void**)&fnCall->Env), (char*)argumentValue, UnusedArg());
+                GASArrayObject_Concat((GASArrayObject*)object, (long long*)(*(void**)&fnCall->Env), (char*)argumentValue, UnusedArg());
                 ++index;
             } while (index < fnCall->NArgs);
         }

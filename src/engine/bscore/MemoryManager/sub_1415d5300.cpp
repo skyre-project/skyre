@@ -25,21 +25,17 @@ struct MemoryManager;
 extern "C" char* vector_void_ptr_EmplaceReallocate(void*, void* where, void* val);  // 140121b60
 extern "C" long long* sub_1415d5c60(void* out, const char* name, void* params);
 
-extern "C" void* sub_1415d5300(const char* name /* src: GUESS (low) */, unsigned* flags /* src: GUESS (low) */) {
-    try {
-        Struct_1415d5c60* entry = (Struct_1415d5c60*)MemoryManager::Instance().Allocate(0x48, 0, false);  // src: GUESS (medium) 0x48-byte entry
-        if (entry)
-            entry = (Struct_1415d5c60*)sub_1415d5c60(entry, name, flags);  // src: GUESS (low)
-        Struct_1415d5300_vecEnd* vecEnd = (Struct_1415d5300_vecEnd*)g_EraseElementShiftTail8_vector;  // src: GUESS (medium) end pointer of global vector
-        if ((char*)vecEnd == g_vector_void_ptr_EmplaceReallocate_ptr) {
-            Opaque_1415d5300_slot* slot;  // src: GUESS (low) uninitialized slot passed to grow helper
-            vector_void_ptr_EmplaceReallocate(slot, vecEnd, &entry);  // src: GUESS (low)
-            return entry;  // src: GUESS (low)
-        }
-        vecEnd->unk00 = entry;
-        g_EraseElementShiftTail8_vector = (char*)&vecEnd->unk08;
+extern "C" void* sub_1415d5300(const char* name /* src: GUESS (low) */, unsigned* flags /* src: GUESS (low) */) throw(...) {
+    Struct_1415d5c60* entry = (Struct_1415d5c60*)MemoryManager::Instance().Allocate(0x48, 0, false);  // src: GUESS (medium) 0x48-byte entry
+    if (entry)
+        entry = (Struct_1415d5c60*)sub_1415d5c60(entry, name, flags);  // src: GUESS (low)
+    Struct_1415d5300_vecEnd* vecEnd = (Struct_1415d5300_vecEnd*)g_EraseElementShiftTail8_vector;  // src: GUESS (medium) end pointer of global vector
+    if ((char*)vecEnd == g_vector_void_ptr_EmplaceReallocate_ptr) {
+        Opaque_1415d5300_slot* slot;  // src: GUESS (low) uninitialized slot passed to grow helper
+        vector_void_ptr_EmplaceReallocate(slot, vecEnd, &entry);  // src: GUESS (low)
         return entry;  // src: GUESS (low)
-    } catch (...) {
-        throw;
     }
+    vecEnd->unk00 = entry;
+    g_EraseElementShiftTail8_vector = (char*)&vecEnd->unk08;
+    return entry;  // src: GUESS (low)
 }

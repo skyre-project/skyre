@@ -223,7 +223,7 @@ struct MagicItem : public TESBoundObject, public TESFullName, public BGSKeywordF
     SKD_METHOD char HasScript(unsigned long long apScript /* name src: FO4_PDB */);      // sub_140151510
     SKD_METHOD void ClearEffects();                     // sub_140151700
     SKD_METHOD void* GetUsageMonitorEffect();           // sub_140151990
-    SKD_METHOD void* GetCostliestEffectItem(unsigned arg /* src: GUESS (low) */, unsigned char flag /* src: GUESS (low) */); // sub_140151a00
+    __declspec(noinline) void* GetCostliestEffectItem(unsigned arg /* src: GUESS (low) */, unsigned char flag /* src: GUESS (low) */); // sub_140151a00
     SKD_METHOD unsigned GetLargestArea();               // sub_140151bd0
     SKD_METHOD void Destruct();                         // sub_1401500c0
     SKD_METHOD bool IsSelfTargetedOnly();               // sub_1401502a0
@@ -231,7 +231,7 @@ struct MagicItem : public TESBoundObject, public TESFullName, public BGSKeywordF
     SKD_METHOD void Unload();                           // sub_140150df0
     SKD_METHOD void RemoveEffect(char* effectItem /* src: GUESS (high) */);             // sub_140151230
     SKD_METHOD bool IsDisabled();                       // sub_140151330
-    SKD_METHOD bool HasEffect(void* target__p);         // sub_140151370
+    __declspec(noinline) bool HasEffect(void* target__p);         // sub_140151370
     SKD_METHOD bool HasEffect_1401514d0(uint32_t key);  // sub_1401514d0
     SKD_METHOD bool HasSummonedActorEffect();           // sub_1401516b0
     SKD_METHOD uint32_t GetEffectItemIndex(void* target); // sub_140151c60

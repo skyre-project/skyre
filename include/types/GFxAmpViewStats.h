@@ -35,7 +35,8 @@ struct GFxAmpViewStats {
     int32_t NextTreeItemId;                   // 50  // src: SCALEFORM_SDK +0x50 (old: unk50)
     unsigned char _pad_54[0x4];
     int64_t InstructionTimingsMap;            // 58  // src: SCALEFORM_SDK +0x58 (old: unk58)
-    unsigned char _pad_60[0x10];
+    long long firstNode;                      // 60  src: GUESS (low)
+    unsigned char _pad_68[0x8];
     void* ViewLock_cs;                        // 70  // src: SCALEFORM_SDK +0x70 (old: unk70)
     unsigned char _pad_78[0x20];
     uint32_t ViewHandle;                      // 98  // src: SCALEFORM_SDK +0x98 (old: unk98)

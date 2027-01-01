@@ -76,7 +76,7 @@ struct MovementPathManagerAgentAvoidBox : public MovementPathManagerAgent {
     unsigned char _pad_A9[0x7];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD MovementPathManagerAgentAvoidBox* Construct();           // sub_14122f370
+    __declspec(noinline) MovementPathManagerAgentAvoidBox* Construct();           // sub_14122f370
     SKD_METHOD void Destruct();                         // sub_14122f430
     SKD_METHOD __int64 ReleaseLock();                   // sub_14122f5f0
     SKD_METHOD long long SetNewPath(void** agentPtr /* src: GUESS (medium) */);      // sub_14122f740
@@ -87,7 +87,7 @@ struct MovementPathManagerAgentAvoidBox : public MovementPathManagerAgent {
     SKD_METHOD MovementPathManagerAgentAvoidBox* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_141230440
     SKD_METHOD unsigned Update();                       // sub_14122fb60
     SKD_METHOD void RegisterWithController_14122f5c0(unsigned long long b); // sub_14122f5c0
-    static SKD_METHOD unsigned long long* GetSingleton(); // sub_14122f680
+    static __declspec(noinline) unsigned long long* GetSingleton(); // sub_14122f680
 };
 
 static_assert(sizeof(MovementPathManagerAgentAvoidBox) == 0xB0, "MovementPathManagerAgentAvoidBox layout");

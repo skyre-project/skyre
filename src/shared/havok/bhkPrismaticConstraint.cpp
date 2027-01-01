@@ -103,15 +103,11 @@ bhkPrismaticConstraint* bhkPrismaticConstraint::DeletingDtor(unsigned int delete
 
 // sub_141092c20  name: bhkPrismaticConstraint::~bhkPrismaticConstraint  // src: LE_MAP (??1bhkPrismaticConstraint@@UAE@XZ, matched by the vtables it references: bhkPrismaticConstraint)
 // bhkPrismaticConstraint scalar-deleting-style dtor thunk: set vtable, base dtor, --count, tail-call sub_141091830.
-void* bhkPrismaticConstraint::Destruct() {
+void* bhkPrismaticConstraint::Destruct() noexcept {
     SKD_FN(141092c20);
     // Rethrowing catch-all kept from the original; it does not alter behaviour.
-    try {
-        *((void**)this) = bhkPrismaticConstraint_vftable;
-        this->bhkSerializable::Kill();
-    } catch (...) {
-        throw;
-    }
+    *((void**)this) = bhkPrismaticConstraint_vftable;
+    this->bhkSerializable::Kill();
     --bhkPrismaticConstraint_iCount;
     return bhkConstraint_dtor_91830(this);
 }

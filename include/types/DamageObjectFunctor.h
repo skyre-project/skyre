@@ -7,5 +7,5 @@
 #include "skd.h"
 
 struct DamageObjectFunctor {
-    SKD_METHOD void Destruct_140a549c0();               // sub_140a549c0
+    __declspec(noinline) void Destruct_140a549c0() noexcept;               // sub_140a549c0
 };

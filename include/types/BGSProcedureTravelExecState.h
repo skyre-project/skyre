@@ -22,7 +22,7 @@ struct BGSSaveGameBuffer;  // classhdr: method type
 struct CustomActorPackageData;  // classhdr: method type
 struct BGSLoadGameBuffer;  // classhdr: method type
 struct BGSAIWorldLocationRefRadius;  // classhdr: method type
-struct Struct_1404696e0;  // classhdr: method type
+struct BGSProcessContext;
 struct BGSProcedureTravelExecState_vtbl {
     /* 000 */ void* vf0;
     /* 001 */ void* vf1;
@@ -67,7 +67,7 @@ struct BGSProcedureTravelExecState : public BGSTypedItem {
     SKD_METHOD BGSProcedureTravelExecState* Construct();           // sub_140488390
     SKD_METHOD void ProcessMiddleHigh(char*** processContext /* src: GUESS (medium) */, char allowRepath /* src: GUESS (medium) */); // sub_1404893d0
     SKD_METHOD long long Init(BGSAIWorldLocationRefRadius* apDestination /* name src: FO4_PDB */);          // sub_1404884f0
-    SKD_METHOD void Process(Struct_1404696e0* arContext /* name src: FO4_PDB */, unsigned char abRideHorse /* name src: FO4_PDB */);       // sub_140488530
+    SKD_METHOD void Process(BGSProcessContext* arContext /* name src: FO4_PDB */, unsigned char abRideHorse /* name src: FO4_PDB */);       // sub_140488530
 };
 
 static_assert(sizeof(BGSProcedureTravelExecState) == 0x28, "BGSProcedureTravelExecState layout");

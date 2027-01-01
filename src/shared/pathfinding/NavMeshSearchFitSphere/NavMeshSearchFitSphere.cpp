@@ -512,16 +512,12 @@ bool NavMeshSearchFitSphere::BuildPathStep() {
 void* NavMeshSearchFitSphere::Destruct_1404ebb30() {
     SKD_FN(1404ebb30);
     clib::BSTArray<void>* self /* src: GUESS (high) */ = (clib::BSTArray<void>*)this;
-    try {
-        if (self->data) {
-            BSTArrayHeapAllocator_Deallocate(self);
-            self->size = 0;
-            BSTArrayBase_dtor_e0ca0((char*)self + 0x10);
-        } else {
-            BSTArrayBase_dtor_e0ca0((char*)self + 0x10);
-        }
-    } catch (...) {
-        throw;
+    if (self->data) {
+        BSTArrayHeapAllocator_Deallocate(self);
+        self->size = 0;
+        BSTArrayBase_dtor_e0ca0((char*)self + 0x10);
+    } else {
+        BSTArrayBase_dtor_e0ca0((char*)self + 0x10);
     }
     return ((void* (*)(void*))BSTArrayHeapAllocator_dtor)(self);
 }

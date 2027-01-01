@@ -201,14 +201,6 @@ struct Struct_1410646d0_block {
 };
 static_assert(sizeof(Struct_1410646d0_block) == 0x50, "Struct_1410646d0_block layout");
 }
-namespace {
-// Struct_1410646d0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410646d0_self {
-    unsigned char _pad_0[0x280];
-    void* linked;  // 280  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1410646d0_self) == 0x288, "Struct_1410646d0_self layout");
-}
 // bhkShape in sub_1410646d0: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 extern "C" char DAT_1419ba670[];
 // Conditionally dispatches vtable calls on the object at this+0x270 when its flag byte (+0x38) differs from a2.
@@ -240,14 +232,8 @@ struct Struct_141064c30_obj {
 static_assert(sizeof(Struct_141064c30_obj) == 0x40, "Struct_141064c30_obj layout");
 }
 namespace {
-// Struct_141064c30_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// bhkCharacterController: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of bhkCharacterController at the same offsets
-struct Struct_141064c30_self {
-    Struct_141064c30_unk00* vtbl;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x268];
-    void* collisionBox;  // 270  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141064c30_self) == 0x278, "Struct_141064c30_self layout");
 }
 struct RefObj;
 extern "C" void hkReferencedObject_RemoveReference(hkReferencedObject* obj);  // 140aa2770
@@ -411,8 +397,8 @@ void bhkCharacterController::Jump(float jumpHeightRaw /* src: GUESS (medium) */)
 // Adjusts the 0x280-linked record's vector blocks by a2 and stores a2 at +0x20.
 void bhkCharacterController::AdjustLinkedBlockZOffset(float delta /* src: GUESS (low) */) {
     SKD_FN(1410646d0);
-    Struct_1410646d0_self* self /* src: GUESS (medium) */ = (Struct_1410646d0_self*)this;
-    bhkShape* linked = (bhkShape*)self->linked;  // src: GUESS (medium)
+    bhkCharacterController* self /* src: GUESS (medium) */ = (bhkCharacterController*)this;
+    bhkShape* linked = (bhkShape*)(*(void**)&self->shapes);  // src: GUESS (medium)
     if (!linked) return;
     Struct_1410646d0_block* block = (Struct_1410646d0_block*)linked->referencedObject;  // src: GUESS (medium)
     if (!block) return;
@@ -447,11 +433,11 @@ void bhkCharacterController::AdjustLinkedBlockZOffset(float delta /* src: GUESS 
 // Conditionally dispatches vtable calls on the object at this+0x270 when its flag byte (+0x38) differs from a2.
 void bhkCharacterController::SyncSubobjectActiveState(bool flag /* src: GUESS (medium) */) {
     SKD_FN(141064c30);
-    Struct_141064c30_self* self /* src: GUESS (medium) */ = (Struct_141064c30_self*)this;
+    bhkCharacterController* self /* src: GUESS (medium) */ = (bhkCharacterController*)this;
     Struct_141064c30_obj* obj = (Struct_141064c30_obj*)self->collisionBox;  // src: GUESS (medium)
     if (obj && obj->isActive != flag) {
         if (flag) {
-            long long value = (*(long long (**)(void*))(self->vtbl)->unk78)(self);  // src: GUESS (low)
+            long long value = (*(long long (**)(void*))((*(Struct_141064c30_unk00**)self))->unk78)(self);  // src: GUESS (low)
             (*(void (**)(void*, long long))(obj->vtbl)->unk148)(obj, value);
         } else {
             (*(void (**)(void*))(obj->vtbl)->unk150)(obj);

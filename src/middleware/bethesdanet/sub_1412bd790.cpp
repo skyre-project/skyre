@@ -12,15 +12,11 @@ static_assert(sizeof(Struct_1412bd790_m) == 0x18, "Struct_1412bd790_m layout");
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 
-extern "C" void* sub_1412bd790(void** self, void* backing /* src: GUESS (medium) */, void* capacity /* src: GUESS (medium) */) {
+extern "C" void* sub_1412bd790(void** self, void* backing /* src: GUESS (medium) */, void* capacity /* src: GUESS (medium) */) throw(...) {
     *self = backing;
     Struct_1412bd790_m* m = (Struct_1412bd790_m*)(self + 1);
-    try {
-        BSTArrayHeapAllocator_ctor((char*)m);
-        BSTArrayBase_ctor((char*)&m->size);
-    } catch (...) {
-        throw;
-    }
+    BSTArrayHeapAllocator_ctor((char*)m);
+    BSTArrayBase_ctor((char*)&m->size);
     self[4] = capacity;
     return self;
 }

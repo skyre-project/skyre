@@ -21,16 +21,12 @@ static_assert(sizeof(Struct_140863210_buffer) == 0x410, "Struct_140863210_buffer
 extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
 extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(void* rec);  // 140ce2900
 
-extern "C" void sub_140863210(Struct_140863210_buffer* buffer /* src: GUESS (medium) */) {
-    try {
-        // Pointer is either stored at +8 or the inline storage at +8, depending on the flag at offset 0.
-        Opaque_140863210_payload* payload = (Opaque_140863210_payload*)((buffer->allocFlags >= 0) ? (char*)buffer->entries : (char*)&buffer->entries);  // src: GUESS (medium)
-        if (payload) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(buffer);
-            buffer->count = 0;
-        }
-        BSTArrayBase_dtor_e0ca0();
-    } catch (...) {
-        throw;
+extern "C" void sub_140863210(Struct_140863210_buffer* buffer /* src: GUESS (medium) */) throw(...) {
+    // Pointer is either stored at +8 or the inline storage at +8, depending on the flag at offset 0.
+    Opaque_140863210_payload* payload = (Opaque_140863210_payload*)((buffer->allocFlags >= 0) ? (char*)buffer->entries : (char*)&buffer->entries);  // src: GUESS (medium)
+    if (payload) {
+        BSTSmallArrayHeapAllocatorCore_Deallocate(buffer);
+        buffer->count = 0;
     }
+    BSTArrayBase_dtor_e0ca0();
 }

@@ -1,7 +1,7 @@
 // BGSProcedureActivateExecState: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedureActivateExecState.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BGSProcedureActivateExecState.cpp.
-#include "types/Struct_14045c070.h"
+#include "types/BGSProcessContext.h"
 #include "types/BGSAIWorldLocationRefRadius.h"
 #include "types/BGSProcedureActivateExecState.h"
 #include "global_names.h"  // global names
@@ -30,7 +30,7 @@ extern "C" char DAT_1418c9918[];
 
 // sub_14045f430  name: BGSProcedureActivateExecState::Process  // src: FO4_PDB (BGSProcedureActivateExecState::Process, loose hash (mnemonics + operand kinds), unique on both sides)
 // sub_14045f430: dispatch on a1 state and sub_1406af250 result (tail-call shaped)
-void BGSProcedureActivateExecState::Process(Struct_14045c070* arContext /* name src: FO4_PDB */) {
+void BGSProcedureActivateExecState::Process(BGSProcessContext* arContext /* name src: FO4_PDB */) {
     SKD_FN(14045f430);
     // Bail out to the fallback handler if either package or furniture slot is empty.
     if (!this->activateItem) {

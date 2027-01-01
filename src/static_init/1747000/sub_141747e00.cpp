@@ -15,7 +15,7 @@ extern "C" unsigned int DAT_1431a5768;
 extern "C" long long DAT_1431a5740;
 extern "C" unsigned int DAT_1431a5750;
 
-extern "C" void sub_141747e00() {
+extern "C" void sub_141747e00() throw(...) {
   try {
     if (LocationCleared_GetEventSource_static_BSTArrayHeapAllocator_2) {
       BSTArrayHeapAllocator_Deallocate((void**)&LocationCleared_GetEventSource_static_BSTArrayHeapAllocator_2);

@@ -1,5 +1,5 @@
 // name: `anonymous namespace'::SceneActionResultsCallBack::Save  // src: LE_MAP (by vtable slot, confidence: high: slot 0x2 of REFREventCallbacks::IEventCallback; the LE vtable of the class has the same number of slots and this function there; 2 of 2 other sourced functions in this slot have the name)
-#include "types/Struct_140ec2310.h"
+#include "types/BSStorageDefs__StreamBuffer.h"
 #include "types/REFREventCallbacks__IEventCallback.h"
 #include "types/_A0x77e528f2__SceneActionResultsCallBack.h"
 #include "types/BSMemStorage.h"
@@ -34,7 +34,7 @@ extern "C" char sub_1403acab0(_A0x77e528f2__SceneActionResultsCallBack* self /* 
             value = _byteswap_ulong(value);
         if (((char*)dst)[0x18] && dst->streamBuffer) {
             if (!BSStorage_PrepareStreamBuffer(dst, 4)) {
-                Struct_140ec2310* buf = dst->streamBuffer;  // src: GUESS (low)
+                BSStorageDefs__StreamBuffer* buf = dst->streamBuffer;  // src: GUESS (low)
                 *(unsigned int*)buf->head = value;
                 *(long long*)&buf->head += 4;
                 return 1;

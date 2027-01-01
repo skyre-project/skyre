@@ -4,14 +4,14 @@
 #include "types/hkMemoryRouter.h"
 #include "types/hkDefaultClassNameRegistry.h"
 #include <windows.h>
-#include "types/Struct_140ab59a0.h"
+#include "types/hkCachedHashMap.h"
 #include "global_names.h"  // global names
 
 extern "C" DWORD DAT_14325a844;
 extern "C" char DAT_1419e5730[];
 extern "C" char DAT_1419e5800[];
 extern "C" char DAT_1419e5858[];
-extern "C" Struct_140ab59a0* hkCachedHashMap_ctor_b5560(void** out);  // 140ab5560
+extern "C" hkCachedHashMap* hkCachedHashMap_ctor_b5560(void** out);  // 140ab5560
 
 extern "C" hkDefaultClassNameRegistry* sub_140c01390() {
     hkMemoryRouter* value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);

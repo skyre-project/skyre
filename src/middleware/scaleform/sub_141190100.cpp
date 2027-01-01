@@ -1,6 +1,6 @@
 // name: GRendererD3D1xImpl::SetVertexShader  // src: GUESS (confidence: medium) (sets the vertex shader of an index, the 3D version when a world matrix is set, unless it is the present one)
 // Updates the active slot index at +0xCC and invokes vfunc +0x58 on the object at +0x498.
-#include "types/GVClass_141ab7768.h"
+#include "types/GRendererD3D1xImpl.h"
 #include <stdint.h>
 #include "d3d11_slots.h"
 
@@ -12,7 +12,7 @@ struct Struct_141190100_self_h {
 };
 }
 
-extern "C" void sub_141190100(GVClass_141ab7768* self, int index) {
+extern "C" void sub_141190100(GRendererD3D1xImpl* self, int index) {
     int idx = self->worldMatrix ? (index + 6) : index;
     if (self->vertexShaderIndex != idx) {
         self->vertexShaderIndex = idx;

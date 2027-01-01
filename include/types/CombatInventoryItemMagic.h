@@ -93,7 +93,7 @@ struct CombatInventoryItemMagic : public CombatInventoryItem {
     static SKD_METHOD float CalculateScore_14082eaf0(CombatController* config /* src: GUESS (medium) */, MagicItem* owner /* src: GUESS (low) */, int index /* src: GUESS (medium) */, float threshold /* src: GUESS (medium) */); // sub_14082eaf0
     static SKD_METHOD float CalculateScoreMult(CombatController* combatController, MagicItem* magicItem, int multiplierIndex /* src: GUESS (medium) */, float value /* src: GUESS (low) */); // sub_14082ec10
     SKD_METHOD TESForm* GetMagic_14082ec70();           // sub_14082ec70
-    static SKD_METHOD unsigned GetClassType();          // sub_140850570
+    static __declspec(noinline) unsigned GetClassType();          // sub_140850570
 };
 
 static_assert(sizeof(CombatInventoryItemMagic) == 0x50, "CombatInventoryItemMagic layout");

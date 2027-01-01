@@ -16,16 +16,12 @@ static_assert(sizeof(Struct_1402f8410_self) == 0x28, "Struct_1402f8410_self layo
 }
 extern "C" char DAT_1420bce08[];
 
-extern "C" void sub_1402f8410(Struct_1402f8410_self* self) {
-    try {
-        self->count = 0;
-        int cap = self->capacity;
-        if (cap >= 0) {
-            ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(self->entries, (unsigned)(8 * (cap & 0x3fffffff)));
-        }
-        self->entries = 0;
-        self->capacity = 0x80000000u;
-    } catch (...) {
-        throw;
+extern "C" void sub_1402f8410(Struct_1402f8410_self* self) throw(...) {
+    self->count = 0;
+    int cap = self->capacity;
+    if (cap >= 0) {
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(self->entries, (unsigned)(8 * (cap & 0x3fffffff)));
     }
+    self->entries = 0;
+    self->capacity = 0x80000000u;
 }

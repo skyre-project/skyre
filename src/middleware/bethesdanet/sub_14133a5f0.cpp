@@ -21,19 +21,15 @@ typedef void* (*FnT)(void*);
 extern "C" void* bnet_CallbackParams_ctor_34ba0(void* buf, void* other);  // 141334ba0
 extern "C" void ProcessUserContentListRequest(void* a, void* b, void* c, void* d, const char* name);  // 14133d380
 
-extern "C" void* sub_14133a5f0(void* unusedArg /* src: GUESS (low) */, void* other /* src: GUESS (medium) */) {
+extern "C" void* sub_14133a5f0(void* unusedArg /* src: GUESS (low) */, void* other /* src: GUESS (medium) */) throw(...) {
     char paramsStorage[1120];
-    try {
-        Struct_14133a5f0_v2* callbackParams = (Struct_14133a5f0_v2*)bnet_CallbackParams_ctor_34ba0(paramsStorage, other);
-        ProcessUserContentListRequest(callbackParams->requestId, callbackParams->resource, callbackParams->errorKey, &callbackParams->logInfo,
-                                      "GetVerifiedCreatorBundlesAsync");
-        FnT fn = *(FnT*)&callbackParams->deleter;
-        void* result = 0;
-        if (fn)
-            result = fn(callbackParams->resource);
-        callbackParams->resource = 0;
-        return result;
-    } catch (...) {
-        throw;
-    }
+    Struct_14133a5f0_v2* callbackParams = (Struct_14133a5f0_v2*)bnet_CallbackParams_ctor_34ba0(paramsStorage, other);
+    ProcessUserContentListRequest(callbackParams->requestId, callbackParams->resource, callbackParams->errorKey, &callbackParams->logInfo,
+                                  "GetVerifiedCreatorBundlesAsync");
+    FnT fn = *(FnT*)&callbackParams->deleter;
+    void* result = 0;
+    if (fn)
+        result = fn(callbackParams->resource);
+    callbackParams->resource = 0;
+    return result;
 }

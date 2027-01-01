@@ -1,6 +1,6 @@
 // name: hkSingletonInitNode::populate  // src: HAVOK_SDK (the callees / constants / strings it shares with a function of a neighbour's object 0.400, 2 matched callees agree; declared static void hkSingletonInitNode::populate(hkSingletonInitNode *,hkSingletonInitNode const *))
 // locals: src: GUESS (confidence: medium) (named from their use)
-#include "types/Struct_140ab59a0.h"
+#include "types/hkCachedHashMap.h"
 
 namespace {
 // Struct_140aaa550_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -34,7 +34,7 @@ static_assert(sizeof(Struct_140aaa550_a2) == 0x18, "Struct_140aaa550_a2 layout")
 }
 struct Tab140ab5b10;
 extern "C" void sub_140aa2870(char* a);
-extern "C" Struct_140ab59a0* hkCachedHashMap_ctor_b5560(void** out);  // 140ab5560
+extern "C" hkCachedHashMap* hkCachedHashMap_ctor_b5560(void** out);  // 140ab5560
 extern "C" void hkCachedHashMap_dtor_b55b0(char* a);  // 140ab55b0
 extern "C" void* hkCachedHashMap_getWithDefault(void* a, void* b, void* c);  // 140ab5ab0
 extern "C" void hkCachedHashMap_insert_b5b10(Tab140ab5b10* t, const char* key, void* val);

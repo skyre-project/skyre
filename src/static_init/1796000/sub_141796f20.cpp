@@ -21,19 +21,15 @@ static_assert(sizeof(Struct_141796f20_q) == 0x10, "Struct_141796f20_q layout");
 }
 // sub_141796f20: release refcounted global DAT_1432307f0+0x20; if (count & 0x3ff)==0 call its vtable[+8]
 extern "C" void* DAT_1432307f0;
-extern "C" __int64 sub_141796f20() {
-    try {
-        Struct_141796f20_p* p = (Struct_141796f20_p*)DAT_1432307f0;
-        __int64 result = (__int64)p;
-        if (p) {
-            Struct_141796f20_q* q = (Struct_141796f20_q*)&p->handleRefObject;
-            unsigned int n = (unsigned int)_InterlockedExchangeAdd((volatile long*)&q->refCount, -1) - 1;
-            result = n;
-            if ((n & 0x3FF) == 0)
-                return ((long long (*)(void *))(*(const NiRefObject_vtbl**)q)->DeleteThis)(q);
-        }
-        return result;
-    } catch (...) {
-        throw;
+extern "C" __int64 sub_141796f20() throw(...) {
+    Struct_141796f20_p* p = (Struct_141796f20_p*)DAT_1432307f0;
+    __int64 result = (__int64)p;
+    if (p) {
+        Struct_141796f20_q* q = (Struct_141796f20_q*)&p->handleRefObject;
+        unsigned int n = (unsigned int)_InterlockedExchangeAdd((volatile long*)&q->refCount, -1) - 1;
+        result = n;
+        if ((n & 0x3FF) == 0)
+            return ((long long (*)(void *))(*(const NiRefObject_vtbl**)q)->DeleteThis)(q);
     }
+    return result;
 }

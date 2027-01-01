@@ -1,7 +1,7 @@
 // name: ProcessDoubleBufferedMessageQueues  // src: GUESS (confidence: low) (drains two queues under global spinlock, swaps queue index at queues[2], called from Main::Update)
 // sub_140667270: drains both double-buffered message queues under global spinlock
 #include "types/BSTMessageQueue.h"
-#include "types/Struct_140667100.h"
+#include "types/TaskQueueInterface.h"
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
@@ -74,14 +74,14 @@ __forceinline void UnlockGlobal() {
 }  // namespace
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_140667270(Struct_140667100* queues /* src: GUESS (medium) */) {
+extern "C" void sub_140667270(TaskQueueInterface* queues /* src: GUESS (medium) */) {
     ScopeGuard guard;  // src: GUESS (medium)
     char buf1[128];  // src: GUESS (low)
     char buf2[128];  // src: GUESS (low)
 
     // queues[2] holds the queue index currently being drained
     LockGlobal();
-    queues->currentQueue = queues->primaryQueue;
+    queues->activeQueue = queues->queue;
     UnlockGlobal();
 
     Struct_140667270_q1* secondQueue = (Struct_140667270_q1*)queues->secondaryQueue;  // src: GUESS (medium)
@@ -91,16 +91,16 @@ extern "C" void sub_140667270(Struct_140667100* queues /* src: GUESS (medium) */
     }
 
     LockGlobal();
-    queues->currentQueue = queues->secondaryQueue;
+    queues->activeQueue = queues->secondaryQueue;
     UnlockGlobal();
 
-    Struct_140667270_q1* firstQueue = (Struct_140667270_q1*)queues->primaryQueue;  // src: GUESS (medium)
+    Struct_140667270_q1* firstQueue = (Struct_140667270_q1*)queues->queue;  // src: GUESS (medium)
     while (((BSTMessageQueue*)firstQueue)->TryPop(buf2)) {
         Handler handle = *(Handler*)firstQueue->handler;
         handle(buf2);
     }
 
     LockGlobal();
-    queues->currentQueue = queues->primaryQueue;
+    queues->activeQueue = queues->queue;
     UnlockGlobal();
 }

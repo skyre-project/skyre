@@ -1,6 +1,7 @@
 // BGSProcedureGuard: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedureGuard.h
 #include "types/ProcedureFactory.h"
+#include "types/PackageTarget.h"
 #include "ref_handle.h"
 #include "types/NiRefObject.h"
 #include "types/Struct_140473420.h"
@@ -342,7 +343,7 @@ void BGSProcedureGuard::ProcessTargetMovement(char*** context /* src: GUESS (med
         clib::NiPoint3 location = intruder->data.location;
         Actor_RequestRotate_a5bf0(guard, &location.x, -1.0f);
         unsigned who = intruderHandle, what = guardedHandle;
-        guard->InitiateImmediateWarningGuardPackage(&who, post, &what, warnRadius, postRadius, attackRadius, (Struct_1404a5840*)state->target);
+        guard->InitiateImmediateWarningGuardPackage(&who, post, &what, warnRadius, postRadius, attackRadius, (PackageTarget*)state->target);
     }
 }
 

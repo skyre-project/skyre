@@ -14,20 +14,16 @@ extern "C" void* Subscription_delete(void* p, int flag);  // 141417f10
 extern "C" long long DAT_143356368;
 extern "C" void* DAT_143356370;
 
-extern "C" void* sub_141418640(Struct_141418640_a1* self /* src: GUESS (medium) */) {
+extern "C" void* sub_141418640(Struct_141418640_a1* self /* src: GUESS (medium) */) throw(...) {
     void* unk10 = self->subscription;
     void* result = 0;
-    try {
-        if (unk10) {
-            result = Subscription_delete(unk10, 0);
-            if (g_bnet_ModDetails_dtor_pItem) {
-                result = g_bnet_ModDetails_dtor_ptr;
-                if (result)
-                    return ((void* (*)(void*))g_bnet_ModDetails_dtor_ptr)(unk10);
-            }
+    if (unk10) {
+        result = Subscription_delete(unk10, 0);
+        if (g_bnet_ModDetails_dtor_pItem) {
+            result = g_bnet_ModDetails_dtor_ptr;
+            if (result)
+                return ((void* (*)(void*))g_bnet_ModDetails_dtor_ptr)(unk10);
         }
-    } catch (...) {
-        throw;
     }
     return result;
 }

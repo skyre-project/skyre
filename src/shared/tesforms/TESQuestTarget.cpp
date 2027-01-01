@@ -1,6 +1,7 @@
 // TESQuestTarget: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESQuestTarget.h
 #include "types/NiRefObject.h"
+struct TESObjectREFR;
 #include "types/TESQuest.h"
 #include "types/TESQuestTarget.h"
 #include "field_vcall_ref_extra_handle.h"
@@ -65,10 +66,9 @@ struct Struct_1403e2cf0_refObj {
 };
 static_assert(sizeof(Struct_1403e2cf0_refObj) == 0x78, "Struct_1403e2cf0_refObj layout");
 }
-struct Struct_14017be10;
 extern "C" unsigned DAT_14219e55c;
 struct BaseExtraList;
-extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, Struct_14017be10* out);  // 14017ebe0
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, TESObjectREFR** out);  // 14017ebe0
 extern "C" unsigned* ExtraDataList_GetContainerReferenceHandle(BaseExtraList* self, unsigned* out);  // 140164c80
 
 // sub_1403e2be0  name: TESQuestTarget::GetTargetRef  // src: COMMONLIB (CommonLibSSE-po3)
@@ -86,7 +86,7 @@ unsigned* TESQuestTarget::GetTargetRef(unsigned* out /* src: GUESS (medium) */, 
     }
     if (flag) {
         Struct_1403e2be0_obj* resolved = 0;  // src: GUESS (medium)
-        BSPointerHandleManagerInterface_GetSmartPointer(out, (Struct_14017be10*)&resolved);
+        BSPointerHandleManagerInterface_GetSmartPointer(out, (TESObjectREFR**)&resolved);
         RefGuard g;  // scope guard releasing the resolved ref on exit (src: GUESS (low))
         g.p = resolved;
         Struct_1403e2be0_obj_v* obj = (Struct_1403e2be0_obj_v*)resolved;  // src: GUESS (medium)
@@ -95,7 +95,7 @@ unsigned* TESQuestTarget::GetTargetRef(unsigned* out /* src: GUESS (medium) */, 
             ExtraDataList_GetContainerReferenceHandle((BaseExtraList*)obj->extraList, &containerId);
             Opaque_1403e2be0_b* b = 0;  // src: GUESS (low)
             {
-                BSPointerHandleManagerInterface_GetSmartPointer(&containerId, (Struct_14017be10*)&b);
+                BSPointerHandleManagerInterface_GetSmartPointer(&containerId, (TESObjectREFR**)&b);
                 RefGuard gb;  // scope guard releasing the re-resolved ref (src: GUESS (low))
                 gb.p = b;
             }
@@ -130,13 +130,13 @@ unsigned* TESQuestTarget::GetTrackingRef(unsigned* out /* src: GUESS (high) */, 
             handle = *quest->GetAliasedRef(aliasHandle, this->alias);
         }
         Struct_1403e2cf0_refObj* refObj = 0;  // src: GUESS (medium)
-        BSPointerHandleManagerInterface_GetSmartPointer(&handle, (Struct_14017be10*)&refObj);
+        BSPointerHandleManagerInterface_GetSmartPointer(&handle, (TESObjectREFR**)&refObj);
         Struct_1403e2cf0_refObj* trackingRef = refObj;  // src: GUESS (medium)
         if (trackingRef && (trackingRef->formFlags & 0x20)) {
             unsigned lockHandle;  // src: GUESS (low)
             char* resolvedRef = 0;  // src: GUESS (low)
             ExtraDataList_GetContainerReferenceHandle((BaseExtraList*)&trackingRef->extraList, &lockHandle);
-            BSPointerHandleManagerInterface_GetSmartPointer(&lockHandle, (Struct_14017be10*)&resolvedRef);
+            BSPointerHandleManagerInterface_GetSmartPointer(&lockHandle, (TESObjectREFR**)&resolvedRef);
             char* resolved = resolvedRef;  // src: GUESS (low)
             if (resolved) {
                 NiRefObject* refEntry = (NiRefObject*)&((Struct_1403e2cf0_resolvedRef*)resolved)->handleRefBase[0];  // src: GUESS (low)

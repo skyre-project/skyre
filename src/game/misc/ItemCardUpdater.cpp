@@ -22,7 +22,7 @@
 #include <intrin.h>
 #include "global_names.h"  // global names
 #include "types/TESWeightForm.h"
-#include "types/Struct_140228200.h"
+#include "types/_nested.h"
 #include "types/InventoryEntryData.h"
 #include "types/ItemChange.h"
 namespace {
@@ -214,10 +214,10 @@ float ItemCardUpdater::GetItemCharge(InventoryEntryData* self /* src: GUESS (med
         return defaultPct;  // src: GUESS (low)
     int chargeFlag = 0;  // src: GUESS (low)
     TESForm* form = (TESForm*)((long long*)self)[0];  // src: GUESS (medium)
-    Struct_140228200* extra = (Struct_140228200*)((long long*)self)[1];  // src: GUESS (medium)
+    clib::BSSimpleList<ExtraDataList*>* extra = (clib::BSSimpleList<ExtraDataList*>*)((long long*)self)[1];  // src: GUESS (medium)
     TESForm* fallback;  // src: GUESS (low)
     if (extra)
-        fallback = (TESForm*)extra->extraList;
+        fallback = (TESForm*)extra->item;
     else
         fallback = 0;
     TESForm* resource = (TESForm*)((EnchantmentItem * (*)(TESForm * form, void* fallback)) TESEnchantableForm_GetFormEnchanting)(form, fallback);  // src: GUESS (medium)

@@ -58,7 +58,7 @@ struct MountInteraction : public RefrInteraction {
     clib::BSTArray<void> copyOnMountChannelA; // 20  BSTArray<void>  // src: FO4_PDB +0x20 (old: unk20)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD MountInteraction* Construct_14073c970(); // sub_14073c970
+    __declspec(noinline) MountInteraction* Construct_14073c970(); // sub_14073c970
     SKD_METHOD MountInteraction* Construct_14073ca00(TESObjectREFR* baseArg1 /* src: GUESS (low) */, TESObjectREFR* baseArg2 /* src: GUESS (low) */); // sub_14073ca00
     SKD_METHOD unsigned int IsMountTargetValid();       // sub_14073cad0
     SKD_METHOD unsigned int BeginInteractionImpl(char* callbackObj /* src: GUESS (low) */, char flag /* src: GUESS (medium) */); // sub_14073cb60

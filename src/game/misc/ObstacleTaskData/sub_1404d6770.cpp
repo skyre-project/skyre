@@ -8,20 +8,16 @@
 // Releases two refcounted members of self (+0x10 then +0): vtable[0](obj,1) / vtable[1](obj) on last ref.
 #include <windows.h>
 
-extern "C" void sub_1404d6770(ObstacleTaskData* self /* src: GUESS (medium) */) {
-    try {
-        // +0x10 is unk10 (uint64_t in the header), so it is read as a raw pointer here
-        BSTaskletGroupTask* ref10 = (BSTaskletGroupTask*)*(void**)&self->groupData;  // src: GUESS (low)
-        if (ref10) {
-            if (_InterlockedExchangeAdd((volatile long*)&ref10->unk08, -1) == 1)
-                ((PolymorphicObject*)ref10)->DeletingDtor(1);
-        }
-        NiRefObject* ref0 = (NiRefObject*)*(void**)self;  // src: GUESS (low)
-        if (ref0) {
-            if (_InterlockedExchangeAdd((volatile long*)&ref0->_refCount, -1) == 1)
-                ref0->DeleteThis();
-        }
-    } catch (...) {
-        throw;
+extern "C" void sub_1404d6770(ObstacleTaskData* self /* src: GUESS (medium) */) throw(...) {
+    // +0x10 is unk10 (uint64_t in the header), so it is read as a raw pointer here
+    BSTaskletGroupTask* ref10 = (BSTaskletGroupTask*)*(void**)&self->groupData;  // src: GUESS (low)
+    if (ref10) {
+        if (_InterlockedExchangeAdd((volatile long*)&ref10->unk08, -1) == 1)
+            ((PolymorphicObject*)ref10)->DeletingDtor(1);
+    }
+    NiRefObject* ref0 = (NiRefObject*)*(void**)self;  // src: GUESS (low)
+    if (ref0) {
+        if (_InterlockedExchangeAdd((volatile long*)&ref0->_refCount, -1) == 1)
+            ref0->DeleteThis();
     }
 }

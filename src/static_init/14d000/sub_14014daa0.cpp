@@ -11,12 +11,8 @@ extern "C" char DAT_1417e1aa0[];
 extern "C" char DAT_1417e1e30[];
 extern "C" char DAT_1417e1e68[];
 
-extern "C" void* sub_14014daa0(EnchantmentItem* self) {
-    try {
-        MagicItem_ctor((void*)self);
-    } catch (...) {
-        throw;
-    }
+extern "C" void* sub_14014daa0(EnchantmentItem* self) throw(...) {
+    MagicItem_ctor((void*)self);
     (*(void**)self) = EnchantmentItem_vftable;
     *(void**)&static_cast<TESFullName&>(*self) = EnchantmentItem_vftable_30;
     *(void**)&static_cast<BGSKeywordForm&>(*self) = EnchantmentItem_vftable_40;

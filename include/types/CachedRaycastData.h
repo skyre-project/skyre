@@ -50,7 +50,7 @@ struct CachedRaycastData : public hkaRaycastInterface {
     SKD_METHOD bool* castRay(bool* outHit /* src: GUESS (medium) */, Opaque_14054af00_start__p* start__p, Opaque_14054af00_end__p* end__p, float* outHitFraction /* src: GUESS (medium) */, float* outNormal /* src: GUESS (medium) */); // sub_14054af00
     SKD_METHOD __int64 castRay(__int64 retval /* src: GUESS (medium) */, __int64 value3 /* src: GUESS (low) */, __int64 value4 /* src: GUESS (low) */, __int64 unused /* src: GUESS (high) */, __int64 value6 /* src: GUESS (low) */, __int64 value7 /* src: GUESS (low) */);       // sub_14054b1e0
     SKD_METHOD void ExtractCastInfo(unsigned* refHandle /* src: GUESS (high) passed to ref resolver */); // sub_14054b280
-    SKD_METHOD CachedRaycastData* DeletingDtor(unsigned int flags /* src: GUESS (medium) (bit 0 gates the free, bit 2 picks the allocator) */);       // sub_14054c2e0
+    __declspec(noinline) CachedRaycastData* DeletingDtor(unsigned int flags /* src: GUESS (medium) (bit 0 gates the free, bit 2 picks the allocator) */);       // sub_14054c2e0
 };
 
 static_assert(sizeof(CachedRaycastData) == 0x38, "CachedRaycastData layout");

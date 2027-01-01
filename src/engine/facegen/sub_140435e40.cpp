@@ -21,16 +21,12 @@ static_assert(sizeof(Struct_140435e40_self) == 0x40, "Struct_140435e40_self layo
 extern "C" char DAT_1420b07dc[];
 extern "C" unsigned int* BSReadWriteLock_ctor(void* p);  // 140ce3230
 
-extern "C" char* sub_140435e40(Struct_140435e40_self* self /* src: GUESS (high) */) {
-    try {
-        (*(unsigned long long*)&self->capacity) = 0;
-        self->lastFreeIndex = 0;
-        self->sentinel = g_BSFaceGenKeyframeMultiple_ctor_data;
-        self->entries = 0;
-        BSReadWriteLock_ctor(&self->lock);  // src: GUESS (low)
-        self->unk38 = 0;
-    } catch (...) {
-        throw;
-    }
+extern "C" char* sub_140435e40(Struct_140435e40_self* self /* src: GUESS (high) */) throw(...) {
+    (*(unsigned long long*)&self->capacity) = 0;
+    self->lastFreeIndex = 0;
+    self->sentinel = g_BSFaceGenKeyframeMultiple_ctor_data;
+    self->entries = 0;
+    BSReadWriteLock_ctor(&self->lock);  // src: GUESS (low)
+    self->unk38 = 0;
     return (char*)self;  // src: GUESS (low)
 }

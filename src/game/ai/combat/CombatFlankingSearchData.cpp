@@ -1,5 +1,6 @@
 // CombatFlankingSearchData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatFlankingSearchData.h
+#include "static_name_hash.h"
 #include "types/BGSSaveGameBuffer.h"
 #include "types/CombatFlankingSearchData.h"
 #include "types/NiRefObject.h"
@@ -51,9 +52,6 @@ typedef void (*LoadEndianFn)(BGSLoadGameBuffer*, void*, unsigned, unsigned);
 extern "C" unsigned DAT_14369a278;
 extern "C" int DAT_1432550c0;
 extern "C" unsigned DAT_1432550bc;
-extern "C" unsigned int BSCRC32_Hash(const char* s);
-extern "C" void crt_Init_thread_footer(void* guard);
-extern "C" void crt_Init_thread_header(void* guard);
 
 // sub_140899ae0  name: CombatFlankingSearchData::SaveGame  // src: LE_MAP (?SaveGame@CombatFlankingSearchData@@UBEXPAVBGSSaveGameBuffer@@@Z, matched by vtable slot 0x3 of CombatFlankingSearchData)
 // sub_140899ae0: copies 11 fields (3x 0xC bytes at +0x10/+0x1C/+0x28/+0x34, then 0x4-byte fields at +0x40..+0x58) via sub_140639f00.
@@ -152,22 +150,8 @@ void CombatFlankingSearchData::LoadGame(BGSLoadGameBuffer* buf) {
 }
 
 // sub_14089d7a0  name: CombatFlankingSearchData::GetObjectType  // src: LE_MAP (?GetObjectType@CombatFlankingSearchData@@UBEIXZ, matched by vtable slot 0x2 of CombatFlankingSearchData)
-// Thread-local-guarded magic static: returns cached CombatFlankingSearch tag id (sub_14089d7a0).
 unsigned CombatFlankingSearchData::GetObjectType_14089d7a0() {
     SKD_FN(14089d7a0);
-    try {
-        unsigned tlsSlot = g_tls_index;  // src: GUESS (medium) index into the TLS block table
-        ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((void**)__readgsqword(0x58))[tlsSlot];  // src: GUESS (medium) per-thread storage
-        // Fast path: this thread's cached generation is current, so return the cached tag id.
-        if (CombatFlankingSearchData_GetObjectType_9d7a0_guard <= tlsBlock->initThreadEpoch)
-            return CombatFlankingSearchData_GetObjectType_9d7a0_static_int;
-        crt_Init_thread_header(&CombatFlankingSearchData_GetObjectType_9d7a0_guard);
-        if (CombatFlankingSearchData_GetObjectType_9d7a0_guard != -1)
-            return CombatFlankingSearchData_GetObjectType_9d7a0_static_int;
-        CombatFlankingSearchData_GetObjectType_9d7a0_static_int = BSCRC32_Hash("CombatFlankingSearch");
-        crt_Init_thread_footer(&CombatFlankingSearchData_GetObjectType_9d7a0_guard);
-        return CombatFlankingSearchData_GetObjectType_9d7a0_static_int;
-    } catch (...) {
-        throw;
-    }
+    static const unsigned type = BSCRC32_Hash("CombatFlankingSearch");
+    return type;
 }

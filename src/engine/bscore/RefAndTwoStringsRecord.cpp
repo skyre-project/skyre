@@ -11,12 +11,8 @@ extern "C" void BSScript_BoundScript_DecRef(void* self);  // 140630200
 void RefAndTwoStringsRecord::Destruct_1409b7460() {
     SKD_FN(1409b7460);
     void** obj /* src: GUESS (medium) */ = (void**)this;
-    try {
-        // Tear down the two trailing pointer slots, then the first one's target.
-        BSFixedString_Release(obj + 2);
-        BSFixedString_Release(obj + 1);
-        BSScript_BoundScript_DecRef(*obj);
-    } catch (...) {
-        throw;
-    }
+    // Tear down the two trailing pointer slots, then the first one's target.
+    BSFixedString_Release(obj + 2);
+    BSFixedString_Release(obj + 1);
+    BSScript_BoundScript_DecRef(*obj);
 }

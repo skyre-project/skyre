@@ -147,7 +147,7 @@ struct SummonPlacementEffect : public ReferenceEffect, public SimpleAnimationGra
     SKD_METHOD unsigned int Update_1405e4950(float deltaTime /* src: GUESS (high) */); // sub_1405e4950
     virtual SKD_METHOD BSEventNotifyControl ProcessEvent(const BSAnimationGraphEvent* event_ /* src: GUESS (medium) */, BSTEventSourceT<BSAnimationGraphEvent>* a_eventSource) override; // base BSTEventSink<BSAnimationGraphEvent> at 60, slot 001  sub_1405e4db0
     SKD_METHOD char SetupAnimEventSinks(long long* arspAnimGraph /* name src: FO4_PDB */);           // sub_1405e5080
-    SKD_METHOD SummonPlacementEffect* Construct_1405e5120(); // sub_1405e5120
+    __declspec(noinline) SummonPlacementEffect* Construct_1405e5120(); // sub_1405e5120
     SKD_METHOD SummonPlacementEffect* DeletingDtor(unsigned int flags);       // sub_1405e5300
     SKD_METHOD bool CheckArtReady();                    // sub_1405e4ee0
 };

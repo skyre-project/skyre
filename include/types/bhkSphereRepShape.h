@@ -108,7 +108,7 @@ struct bhkSphereRepShape : public bhkShape {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD bhkSphereRepShape* DeletingDtor_1402f9620(unsigned int deleteFlags /* src: GUESS (high) */); // sub_1402f9620
-    SKD_METHOD void** DeletingDtor_141083b90(long long unused /* src: GUESS (low) */); // sub_141083b90
+    __declspec(noinline) void** DeletingDtor_141083b90(long long unused /* src: GUESS (low) */); // sub_141083b90
 };
 
 static_assert(sizeof(bhkSphereRepShape) == 0x28, "bhkSphereRepShape layout");

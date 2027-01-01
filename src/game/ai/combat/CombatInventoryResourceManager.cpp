@@ -269,19 +269,15 @@ unsigned CombatInventoryResourceManager::AddEntry(int kind /* src: GUESS (low) *
     void* allocFunctor[2];  // src: GUESS (medium) allocator functor: vtable + owner
     allocFunctor[0] = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     allocFunctor[1] = self;
-    try {
-        // reserve one slot in the scrap array; the callee returns the index or -1 on failure
-        unsigned index = BSTArrayBase_AddUninitialized(&self->unk18, allocFunctor, self->unk10, 0x10);  // src: GUESS (low)
-        if (index != 0xFFFFFFFFu) {
-            // record is 16 bytes: int kind, float weight, float weight, float extra
-            Struct_14082a1c0_record* record = &((Struct_14082a1c0_record*)self->entries)[index];  // src: GUESS (medium)
-            record->actorValueIndex = kind;
-            record->startAmount = weight;
-            record->currentAmount = weight;
-            record->restoreRate = extra;
-        }
-        return index;  // src: GUESS (low) index, or 0xFFFFFFFF if the reserve failed
-    } catch (...) {
-        throw;
+    // reserve one slot in the scrap array; the callee returns the index or -1 on failure
+    unsigned index = BSTArrayBase_AddUninitialized(&self->unk18, allocFunctor, self->unk10, 0x10);  // src: GUESS (low)
+    if (index != 0xFFFFFFFFu) {
+        // record is 16 bytes: int kind, float weight, float weight, float extra
+        Struct_14082a1c0_record* record = &((Struct_14082a1c0_record*)self->entries)[index];  // src: GUESS (medium)
+        record->actorValueIndex = kind;
+        record->startAmount = weight;
+        record->currentAmount = weight;
+        record->restoreRate = extra;
     }
+    return index;  // src: GUESS (low) index, or 0xFFFFFFFF if the reserve failed
 }

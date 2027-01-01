@@ -582,7 +582,7 @@ void BarrierProjectile::InitHavok() {
         xf.pos[0] = 0.0f;
         xf.pos[1] = 0.0f;
         xf.pos[2] = 0.0f;
-        this->GetOrientation((Struct_1402da3d0*)&xf);
+        this->GetOrientation((clib::NiMatrix3*)&xf);
         xf.scale = 1.0f;
 
         NiAVObject* root = this->Get3D2();

@@ -5,15 +5,11 @@
 // Release global refcounted object at DAT_1431f4e08; delete via vtable[1] when refcount drops to zero.
 extern "C" void* DAT_1431f4e08;
 
-extern "C" void sub_14178e210() {
-    try {
-        NiRefObject* p = (NiRefObject*)NiPointer_NiAlphaProperty_BGSDistantTreeBlock_spSharedAlpha;  // src: GUESS (confidence: low) (read off the code: p -> NiRefObject)
-        if (p) {
-            if (_InterlockedExchangeAdd((volatile long*)&p->_refCount, -1) == 1) {
-                ((NiRefObject*)p)->DeleteThis();
-            }
+extern "C" void sub_14178e210() noexcept {
+    NiRefObject* p = (NiRefObject*)NiPointer_NiAlphaProperty_BGSDistantTreeBlock_spSharedAlpha;  // src: GUESS (confidence: low) (read off the code: p -> NiRefObject)
+    if (p) {
+        if (_InterlockedExchangeAdd((volatile long*)&p->_refCount, -1) == 1) {
+            ((NiRefObject*)p)->DeleteThis();
         }
-    } catch (...) {
-        throw;
     }
 }

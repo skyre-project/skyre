@@ -11,10 +11,6 @@ static_assert(sizeof(Struct_1406d0590_slot) == 0x8, "Struct_1406d0590_slot layou
 
 extern "C" void CombatController_UnCacheActorHandles(void* p);  // 140563770
 
-extern "C" void sub_1406d0590(Struct_1406d0590_slot* slot /* src: GUESS (low) (pointer-to-pointer, only the shape is known) */) {
-    try {
-        CombatController_UnCacheActorHandles(slot->controller);
-    } catch (...) {
-        throw;
-    }
+extern "C" void sub_1406d0590(Struct_1406d0590_slot* slot /* src: GUESS (low) (pointer-to-pointer, only the shape is known) */) throw(...) {
+    CombatController_UnCacheActorHandles(slot->controller);
 }

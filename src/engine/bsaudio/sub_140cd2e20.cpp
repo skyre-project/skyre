@@ -14,17 +14,13 @@ struct AllocFunctor {
 };
 }
 
-extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* alloc, unsigned cap, unsigned arg);  // 140ce0a20
+extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* alloc, unsigned cap, unsigned arg) throw(...);  // 140ce0a20
 extern "C" char DAT_1417ff7a0[];
 
-extern "C" unsigned sub_140cd2e20(unsigned* arr /* src: GUESS (medium) */) {
-    try {
-        AllocFunctor f;  // src: GUESS (medium) allocator functor passed to ReserveSlot
-        f.vt = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_32_vftable;
-        f.self = arr;
-        unsigned cap = *arr & 0x7FFFFFFFu;  // src: GUESS (medium) low 31 bits of header are the capacity
-        return BSTArrayBase_AddUninitialized(arr + 0xA, &f, cap, 8);
-    } catch (...) {
-        throw;
-    }
+extern "C" unsigned sub_140cd2e20(unsigned* arr /* src: GUESS (medium) */) noexcept {
+    AllocFunctor f;  // src: GUESS (medium) allocator functor passed to ReserveSlot
+    f.vt = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_32_vftable;
+    f.self = arr;
+    unsigned cap = *arr & 0x7FFFFFFFu;  // src: GUESS (medium) low 31 bits of header are the capacity
+    return BSTArrayBase_AddUninitialized(arr + 0xA, &f, cap, 8);
 }

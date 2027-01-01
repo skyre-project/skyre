@@ -16,18 +16,14 @@ struct Fn {
 extern "C" char DAT_1417e16e8[];
 extern "C" bool BSTArrayBase_InsertUninitialized(void* count, void* alloc, void* data, unsigned int cap, unsigned int index, int elem);  // 140ce0ab0
 
-extern "C" bool sub_1409879f0(clib::BSTArray<void>* array /* src: GUESS (medium) */, unsigned index /* src: GUESS (medium) */, unsigned* value /* src: GUESS (medium) */) {
+extern "C" bool sub_1409879f0(clib::BSTArray<void>* array /* src: GUESS (medium) */, unsigned index /* src: GUESS (medium) */, unsigned* value /* src: GUESS (medium) */) throw(...) {
     unsigned long long index64 = index;  // src: GUESS (medium)
     Fn f;
     f.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     f.a = array;
     bool ok;  // src: GUESS (high)
-    try {
-        // array header: +0x10 is the count, +0x8 is the capacity, *array is the data pointer
-        ok = BSTArrayBase_InsertUninitialized(&array->size, &f, array->data, array->capacity, index, 4);  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    // array header: +0x10 is the count, +0x8 is the capacity, *array is the data pointer
+    ok = BSTArrayBase_InsertUninitialized(&array->size, &f, array->data, array->capacity, index, 4);  // src: GUESS (low)
     if (ok)
         ((unsigned*)array->data)[index64] = *value;
     return ok;  // src: GUESS (low)

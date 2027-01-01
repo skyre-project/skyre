@@ -449,9 +449,7 @@ void BSEffectShaderProperty::SaveBinary(NiStream* stream /* src: GUESS (high) */
 BSEffectShaderProperty* BSEffectShaderProperty::Construct_141529a00() {
     SKD_FN(141529a00);
     // base ctor first, then vtable
-    try {
-        this->Construct();
-    } catch (...) { throw; }
+    this->Construct();
     (*(void**)this) = vtbl_141b40608;
     this->externalEmitColor = nullptr;
     this->shadowMapRenderPassList = 0;
@@ -460,9 +458,7 @@ BSEffectShaderProperty* BSEffectShaderProperty::Construct_141529a00() {
     this->SetMaterial((BSShaderMaterial*)BSEffectShaderMaterial_pEffectDefault, 0);
     // SetFlags(0x1f, true) and SetFlags(0x20, true) -- sub_1414e7ef0 is BSShaderProperty::SetFlags
     BSShaderProperty_SetFlags(this, 0x1f, true);
-    try {
-        BSShaderProperty_SetFlags(this, 0x20, true);
-    } catch (...) { throw; }
+    BSShaderProperty_SetFlags(this, 0x20, true);
     return this;
 }
 

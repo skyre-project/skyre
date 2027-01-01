@@ -397,14 +397,10 @@ bool NiBlendAccumTransformInterpolator::IsEqual(NiObject* other /* src: GUESS (m
 // sub_140f6b010: NiBlendAccumTransformInterpolator cleanup: set vtable, guarded call on +0x68, tail-call base.
 long long NiBlendAccumTransformInterpolator::Destruct() {
     SKD_FN(140f6b010);
-    try {
-        (*(void**)this) = NiBlendAccumTransformInterpolator_vftable;  // reset vtable to this class before freeing members
-        Opaque_140f6b010_block* block = (Opaque_140f6b010_block*)(this->accumArray);  // src: GUESS (medium) heap block freed below
-        MemoryManager::Instance().Deallocate(block, false);
-        return this->NiBlendInterpolator::Destruct();
-    } catch (...) {
-        throw;
-    }
+    (*(void**)this) = NiBlendAccumTransformInterpolator_vftable;  // reset vtable to this class before freeing members
+    Opaque_140f6b010_block* block = (Opaque_140f6b010_block*)(this->accumArray);  // src: GUESS (medium) heap block freed below
+    MemoryManager::Instance().Deallocate(block, false);
+    return this->NiBlendInterpolator::Destruct();
 }
 
 // sub_140f6b080  name: NiBlendAccumTransformInterpolator::Update1  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x25 of NiInterpolator; the name our header has for it from CommonLib)

@@ -239,32 +239,26 @@ extern "C" TESObjectREFR* TESObjectREFR_GetLinkedRef(TESObjectREFR*, void*) thro
 // sub_1407bc0f0 -- PatrolActorPackageData constructor.
 void* PatrolActorPackageData::Construct() {
     SKD_FN(1407bc0f0);
-    try {
-        return new ((void*)this) PAPD;
-    } catch (...) { throw; }
+    return new ((void*)this) PAPD;
 }
 
 // sub_1407bc160  name: PatrolActorPackageData::~PatrolActorPackageData  // src: FO4_PDB (order: between 1407bc0b0 and 1407bc200; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 150, here 154)
 // sub_1407bc160: PatrolActorPackageData ctor (vtable store, conditional init, field defaults, tail-call base dtor/ctor)
 void PatrolActorPackageData::Destruct() {
     SKD_FN(1407bc160);
-    try {
-        // store the vtable pointer first so base-class calls see the correct type
-        *(void**)this = PatrolActorPackageData_vftable;
-        if (!(unsigned char)TESDataHandler_GetClearingData(g_pTESDataHandler))
-            PatrolActorPackageData_ClearReservedPatrolRef(this);
+    // store the vtable pointer first so base-class calls see the correct type
+    *(void**)this = PatrolActorPackageData_vftable;
+    if (!(unsigned char)TESDataHandler_GetClearingData(g_pTESDataHandler))
+        PatrolActorPackageData_ClearReservedPatrolRef(this);
+    this->references.size = 0;
+    this->state = 5;
+    this->actor = (BSUntypedPointerHandle_16_10_hNull);
+    if (*(void**)&this->references) {
+        BSTArrayHeapAllocator_Deallocate(&this->references);
         this->references.size = 0;
-        this->state = 5;
-        this->actor = (BSUntypedPointerHandle_16_10_hNull);
-        if (*(void**)&this->references) {
-            BSTArrayHeapAllocator_Deallocate(&this->references);
-            this->references.size = 0;
-        }
-        BSTArrayBase_dtor_e0ca0(&this->references.size);
-        BSTArrayHeapAllocator_dtor(&this->references);
-    } catch (...) {
-        throw;
     }
+    BSTArrayBase_dtor_e0ca0(&this->references.size);
+    BSTArrayHeapAllocator_dtor(&this->references);
     ActorPackageData_dtor((void**)this);
 }
 

@@ -199,20 +199,16 @@ extern "C" void NiNode_CopyMembers(void*, void*, void*);  // 140ee14a0
 NiObject* BSNiNode::CreateClone(void* cloning) {
     SKD_FN(141004f80);
     BSNiNode* node;  // src: GUESS (medium)
-    try {
-        BSNiNode* alloc = (BSNiNode*)MemoryManager::Instance().Allocate(0x128, 0, false);  // src: GUESS (medium)
-        node = alloc;
-        if (alloc) {
-            alloc->Ctor(0);
-            *(void**)node = BSNiNode_vftable;
-        } else {
-            node = 0;
-        }
-        this->CopyMembers(node, (NiCloningProcess*)cloning);  // src: GUESS (low)
-        node->UpdateWorldBound();
-    } catch (...) {
-        throw;
+    BSNiNode* alloc = (BSNiNode*)MemoryManager::Instance().Allocate(0x128, 0, false);  // src: GUESS (medium)
+    node = alloc;
+    if (alloc) {
+        alloc->Ctor(0);
+        *(void**)node = BSNiNode_vftable;
+    } else {
+        node = 0;
     }
+    this->CopyMembers(node, (NiCloningProcess*)cloning);  // src: GUESS (low)
+    node->UpdateWorldBound();
     return node;  // src: GUESS (low)
 }
 

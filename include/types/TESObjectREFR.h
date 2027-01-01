@@ -87,9 +87,9 @@ struct Struct_1402e1700;  // classhdr: method type
 struct NiControllerManager;  // classhdr: method type
 struct BaseExtraList;  // classhdr: method type
 struct AnimationUpdateData;  // classhdr: method type
-struct Struct_14021f3b0;  // classhdr: method type
+struct BipedAnim;
 struct bhkWorldObject;  // classhdr: method type
-struct Struct_1402ddd00;  // classhdr: method type
+struct REFR_LIGHT;
 struct TESFaction;  // classhdr: method type
 struct BGSZoneTargetListener;  // classhdr: method type
 struct BGSListForm;  // classhdr: method type
@@ -100,7 +100,6 @@ struct QueuedFile;  // classhdr: method type
 struct TESLevItem;  // classhdr: method type
 struct NiPointLight;  // classhdr: method type
 struct TESModel;  // classhdr: method type
-struct Struct_1402da3d0;  // classhdr: method type
 struct BGSMessage;  // classhdr: method type
 struct BGSEncounterZone;  // classhdr: method type
 struct DialogueItem;  // classhdr: method type
@@ -600,7 +599,7 @@ struct TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEvent
     SKD_METHOD void NotifyObstacleManagerOn3DChange(BSFadeNode* registerFlag /* src: GUESS (low) */); // sub_1402f6340
     SKD_METHOD char AddMoveChangeFlag();                // sub_1402f6420
     SKD_METHOD AnimationUpdateData* SetupAnimationUpdateDataForReference(AnimationUpdateData* updateData /* src: GUESS (low) */); // sub_1402fcb40
-    SKD_METHOD bool UpdateWeaponAnimations(Struct_14021f3b0* blockPtr /* src: GUESS (low) */, void* srcArg__p); // sub_1402fd480
+    SKD_METHOD bool UpdateWeaponAnimations(BipedAnim** blockPtr /* src: GUESS (low) */, void* srcArg__p); // sub_1402fd480
     SKD_METHOD unsigned char GetAnimationGraphPath(NiNode* lookupKey /* src: GUESS (low) */, char* out /* src: GUESS (low) */);  // sub_1402fd880
     SKD_METHOD __int64 SetGlobal(TESObjectCELL* extraPtr /* src: GUESS (medium) */);               // sub_140300810
     SKD_METHOD void SetScale(float scale /* src: GUESS (medium) */); // sub_1402e6f80
@@ -620,7 +619,7 @@ struct TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEvent
     SKD_METHOD __int64 UpdateAnimation_Controllers();   // sub_1402fdbf0
     SKD_METHOD void UpdateAnimation_GraphManager(float delta /* src: GUESS (medium) */); // sub_1402fdeb0
     SKD_METHOD float GetLightRadius_140300250();        // sub_140300250
-    SKD_METHOD Struct_1402ddd00* SetLightDimmer(float value /* src: GUESS (medium) */); // sub_140300270
+    SKD_METHOD REFR_LIGHT* SetLightDimmer(float value /* src: GUESS (medium) */); // sub_140300270
     SKD_METHOD unsigned char IsLightActive();           // sub_140300310
     SKD_METHOD uint8_t CheckEnableParentLoop();         // sub_140303010
     SKD_METHOD bool IsInSameLocationWithKeyword(Actor* refB /* src: GUESS (medium) */, BGSKeyword* key /* src: GUESS (low) */); // sub_140340650
@@ -677,7 +676,7 @@ struct TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEvent
     SKD_METHOD void FindOverlappedCells(clib::BSScrapArray<void>* outList /* src: GUESS (medium) */);    // sub_1402f59b0
     SKD_METHOD bool GetEditorDead();                    // sub_1402e3c90
     SKD_METHOD char GetObstacle(void* arg2__p, void* arg3__p, void* arg4__p);           // sub_1402e3dc0
-    SKD_METHOD bool IsPromoted();                       // sub_1402e4f00
+    __declspec(noinline) bool IsPromoted();                       // sub_1402e4f00
     SKD_METHOD bool CanBeEnableParent(TESObjectREFR* ctx /* src: GUESS (low) */);   // sub_1402e51c0
     SKD_METHOD long long DetachWaterfallHavok();        // sub_1402e9130
     SKD_METHOD void AddLight(char flag /* src: GUESS (low) (selects lookup variant) */);           // sub_1402e7860
@@ -703,7 +702,7 @@ struct TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEvent
     SKD_METHOD void ReleaseCachedName();                // sub_1402eeb40
     SKD_METHOD void ReleaseRelatedGraphics();           // sub_1402eeb70
     SKD_METHOD TESModel* GetTESModel();                 // sub_1402eebe0
-    SKD_METHOD Struct_1402da3d0* GetOrientation(Struct_1402da3d0* out /* src: GUESS (medium) */);    // sub_1402eedd0
+    SKD_METHOD clib::NiMatrix3* GetOrientation(clib::NiMatrix3* out /* src: GUESS (medium) */);    // sub_1402eedd0
     SKD_METHOD int EndSequence(NiControllerSequence* sequence /* src: GUESS (medium) */);             // sub_1402ef4f0
     SKD_METHOD int GetCauseofDeath();                   // sub_1402ef7a0
     SKD_METHOD int GetLastHitLimb();                    // sub_1402ef800
@@ -725,7 +724,7 @@ struct TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEvent
     SKD_METHOD void SetActorCause_140300c90(ActorCause* actorCause /* src: GUESS (low) */);           // sub_140300c90
     SKD_METHOD void* GetLinkedDoorTeleportRotation();   // sub_1403010e0
     SKD_METHOD char RemoveLock();                       // sub_1403011f0
-    SKD_METHOD long long ResolveExtraTargetHandle();    // sub_140301420
+    __declspec(noinline) long long ResolveExtraTargetHandle();    // sub_140301420
     SKD_METHOD void UnLock();                           // sub_140301500
     SKD_METHOD void Lock();                             // sub_140301540
     SKD_METHOD long long* GetExtraLock();               // sub_140301580
@@ -758,7 +757,7 @@ struct TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEvent
     SKD_METHOD char EvaluateAliasFillCriteria(void* a2__p); // sub_1406ef680
     SKD_METHOD unsigned AllocateAndCopyEntry(void* record__p); // sub_1406efce0
     SKD_METHOD char TryRegisterInteractionCandidate(void* a2__p); // sub_140734960
-    SKD_METHOD void ReleaseDistantDeferredObjects();    // sub_1407420f0
+    __declspec(noinline) void ReleaseDistantDeferredObjects();    // sub_1407420f0
     SKD_METHOD void* GetOrCreateActorSingleton();       // sub_14076f700
     SKD_METHOD float GetScaledBoundY();                 // sub_140866880
     SKD_METHOD bool CheckActorSegmentSweepCollision(float* segStart /* src: GUESS (medium) */, float* segEnd /* src: GUESS (medium) */, float speed /* src: GUESS (low) */, float maxDist /* src: GUESS (medium) */); // sub_140869540
@@ -849,7 +848,7 @@ struct TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEvent
     SKD_METHOD float GetMagnitude();                    // sub_1403000e0
     SKD_METHOD int CallObjectReference();               // sub_140300ed0
     SKD_METHOD void RefreshSounds();                    // sub_1407e8440
-    SKD_METHOD float GetRandomizedBoundThreshold();     // sub_1408f3550
+    __declspec(noinline) float GetRandomizedBoundThreshold();     // sub_1408f3550
     SKD_METHOD bool GetQuestObject();                   // sub_1402e5a50
     SKD_METHOD bool Is3DCritical();                     // sub_1402e6600
     SKD_METHOD bool GetAction(unsigned int b);          // sub_1402e7a20

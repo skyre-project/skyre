@@ -10,9 +10,5 @@ extern "C" void BSTimer_dtor(Script* self);  // 140ce3e00
 void Script__CompiledBufferHolder::Destruct_140611120() {
     SKD_FN(140611120);
     Script* script = (Script*)this;
-    try {
-        BSTimer_dtor(script);
-    } catch (...) {
-        throw;
-    }
+    BSTimer_dtor(script);
 }

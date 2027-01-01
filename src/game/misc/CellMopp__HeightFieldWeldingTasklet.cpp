@@ -35,15 +35,11 @@ void CellMopp__HeightFieldWeldingTasklet::ReleaseRef() throw(...) {
 
 // sub_1403fb420  name: CellMopp__HeightFieldWeldingTasklet::~CellMopp__HeightFieldWeldingTasklet  // src: GUESS (confidence: medium) (releases ref at +0x28, nulls slot, then tail-calls base cleanup on self; teardown shape)
 // sub_1403fb420: if self->+0x28 is non-null, release it, clear the slot, then tail-call sub_140ec3e00(self).
-void CellMopp__HeightFieldWeldingTasklet::Destruct() {
+void CellMopp__HeightFieldWeldingTasklet::Destruct() noexcept {
     SKD_FN(1403fb420);
-    try {
-        RefObj* heldRef = (RefObj*)this->moppShape;  // src: GUESS (medium) referenced object in moppShape
-        if (heldRef)
-            hkReferencedObject_RemoveReference(heldRef);  // hkReferencedObject::RemoveReference
-    } catch (...) {
-        throw;
-    }
+    RefObj* heldRef = (RefObj*)this->moppShape;  // src: GUESS (medium) referenced object in moppShape
+    if (heldRef)
+        hkReferencedObject_RemoveReference(heldRef);  // hkReferencedObject::RemoveReference
     this->moppShape = nullptr;
     this->BSWin32TaskletData::Destruct();
 }
@@ -52,17 +48,13 @@ void CellMopp__HeightFieldWeldingTasklet::Destruct() {
 // sub_1403fb730: scalar deleting dtor - release member +0x28, zero it, base dtor, optional delete(this,0x30)
 CellMopp__HeightFieldWeldingTasklet* CellMopp__HeightFieldWeldingTasklet::Destruct_1403fb730(char deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1403fb730);
-    try {
-        RefObj* held = (RefObj*)this->moppShape;  // src: GUESS (medium)
-        if (held)
-            hkReferencedObject_RemoveReference(held);
-        this->moppShape = 0;
-        this->BSWin32TaskletData::Destruct();
-        // bit 0 set: also free the object storage (size 0x30)
-        if ((deleteFlags & 1) != 0)
-            operator_delete_sized(this, 0x30);
-    } catch (...) {
-        throw;
-    }
+    RefObj* held = (RefObj*)this->moppShape;  // src: GUESS (medium)
+    if (held)
+        hkReferencedObject_RemoveReference(held);
+    this->moppShape = 0;
+    this->BSWin32TaskletData::Destruct();
+    // bit 0 set: also free the object storage (size 0x30)
+    if ((deleteFlags & 1) != 0)
+        operator_delete_sized(this, 0x30);
     return this;
 }

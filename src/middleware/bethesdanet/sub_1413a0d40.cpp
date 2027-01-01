@@ -1,7 +1,7 @@
 // name: bnet::Wallet::PurchaseRequest::PurchaseRequest_1413a0d40  // src: GUESS (confidence: medium) (constructor: sets up the base request, sets the vtable 141b018b0 and stores the arguments; class from the error texts of its answer handler)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1413a0d40: object init (vtables, member setup, two shared-ref copies of a2, release of a2 control block)
-#include "types/Struct_14134dc00.h"
+#include "bnet_request_object.h"
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"
@@ -38,20 +38,20 @@ extern "C" void JsonWriter_WritePriceId_a1220(char* self, void* a);  // 1413a122
 extern "C" void JsonWriter_WriteTextMember(void* self, void* a, void* b);  // 14128ab20
 extern "C" void JsonWriter_EndObject(char* self);  // 1413010b0
 
-extern "C" char* sub_1413a0d40(Struct_14134dc00* self, void** sessionPair /* src: GUESS (medium) */, void* priceId /* src: GUESS (medium) */, void* annotationText /* src: GUESS (medium) */, void** source /* src: GUESS (medium) */) {
+extern "C" char* sub_1413a0d40(bnet::JsonRequest* self, void** sessionPair /* src: GUESS (medium) */, void* priceId /* src: GUESS (medium) */, void* annotationText /* src: GUESS (medium) */, void** source /* src: GUESS (medium) */) {
     bnet_Request_ctor_d39a0(self, 0x13, str_mtxPurchase, 1, 0, 0);
-    self->unk00 = bnet_Mods_PurchaseRequest_Base_vftable;
-    JsonWriter_ctor_ffec0((char*)&self->jsonWriter);
+    bnet::SetVtbl(self, bnet_Mods_PurchaseRequest_Base_vftable);
+    JsonWriter_ctor_ffec0((char*)bnet::WriterOf(self));
     void** p = source;
-    self->callback = p[0];
-    self->callbackDeleter = p[1];
+    self->callback.object = p[0];
+    self->callback.deleter = (void (*)(void*))p[1];
     p[0] = 0;
     p[1] = 0;
     self->error = 0;
     bnet_Request_AddAgentHeader_73540((char*)self);
     void* accept = wstr_ApplicationJson;
     bnet_Request_AddHeader_49740((char*)self, wstr_Accept, &accept);
-    self->unk00 = DAT_141b018b0;
+    bnet::SetVtbl(self, DAT_141b018b0);
     bnet_Request_AddStandardHeaders(self);
 
     void* tokenSession[2];
@@ -80,10 +80,10 @@ extern "C" char* sub_1413a0d40(Struct_14134dc00* self, void** sessionPair /* src
     userSession[1] = c;
     bnet_Request_AddPersistentUserIdHeader(self, userSession);
     bnet_Request_AddHeader_d4050(self, str_ApplicationJson);
-    JsonWriter_BeginObject((char*)&self->jsonWriter);
-    JsonWriter_WritePriceId_a1220((char*)&self->jsonWriter, priceId);
-    JsonWriter_WriteTextMember(&self->jsonWriter, str_annotation, annotationText);
-    JsonWriter_EndObject((char*)&self->jsonWriter);
+    JsonWriter_BeginObject((char*)bnet::WriterOf(self));
+    JsonWriter_WritePriceId_a1220((char*)bnet::WriterOf(self), priceId);
+    JsonWriter_WriteTextMember(bnet::WriterOf(self), str_annotation, annotationText);
+    JsonWriter_EndObject((char*)bnet::WriterOf(self));
 
     volatile long* controlBlock = (volatile long*)sessionPair[1];
     if (controlBlock) {

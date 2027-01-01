@@ -9,9 +9,6 @@
 #include <stdlib.h>
 #include <windows.h>
 #include "global_names.h"  // global names
-#include "types/Struct_1401f2c80.h"
-namespace {
-}
 extern "C" void* NiString_Allocate(long long s);
 namespace {
 // Struct_14156b5e0_buf_2: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -42,18 +39,12 @@ struct Struct_14156b6c0_src {
 };
 static_assert(sizeof(Struct_14156b6c0_src) == 0x8, "Struct_14156b6c0_src layout");
 }
-namespace {
-}
 extern "C" void crt_NiFree(const char* a);
-namespace {
-}
 extern "C" void* NiString_AllocateAndCopyHandle(void* source /* src: GUESS (medium) */);
 extern "C" char* crt_strchr_a97e0(const char* s, int c);
 extern "C" char* crt_strstr_a97e6(const char* s, const char* sub);
 extern "C" unsigned int BSString_GetLength_6b750(void* self);
 extern "C" void NiStrnicmp(const void*, const void*, unsigned int);
-namespace {
-}
 // 140eaca30
 namespace {
 struct RefStr {
@@ -78,11 +69,7 @@ struct RefStr {
 // Opaque_14156c2b0_tail: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14156c2b0_tail;
 extern "C" void BSString_Reserve(void** s, unsigned int n, int z);
-namespace {
-}
 extern "C" __declspec(dllimport) int strcpy_s(char* dst, unsigned long long sz, const char* src);
-namespace {
-}
 extern "C" char DAT_141836cb8[];
 extern "C" char DAT_141836cb0[];
 // Opaque_14156cd80_ctx: an object the code only passes on; src: SHAPE (class not known)
@@ -211,14 +198,8 @@ struct Struct_14156e630_slot {
 static_assert(sizeof(Struct_14156e630_slot) == 0x8, "Struct_14156e630_slot layout");
 }
 extern "C" long long _InterlockedDecrement64(volatile long long* p);
-namespace {
-}
-namespace {
-}
 // Opaque_14156eb10_args: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14156eb10_args;
-namespace {
-}
 namespace {
 // Struct_14156eb10_header: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14156eb10_header {
@@ -265,14 +246,6 @@ struct NiStr_14156c160 {
 };
 }
 extern "C" void NiString_Concatenate_6cb40(void* self, char ch);
-namespace {
-// Struct_14156e950_slot: a record only this function uses, as far as it is known; src: SHAPE (used as NiString by the code it comes from or goes to, field names from there)
-struct Struct_14156e950_slot {
-    void* handle;  // 00
-};
-static_assert(sizeof(Struct_14156e950_slot) == 0x8, "Struct_14156e950_slot layout");
-}
-
 // sub_14156b540  name: NiString::NiString  // src: FO4_PDB (order: between 14156aff0 and 14156b590; bytes alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 57, here 60)
 char** NiString::Construct_14156b540(const char* s /* src: GUESS (medium) */) {
     SKD_FN(14156b540);
@@ -1322,7 +1295,7 @@ long long NiString::FindReverse(char searchChar /* src: GUESS (medium) */) {
     const char* text = *textPtr;  // src: GUESS (high)
     if (!text)
         return 0xFFFFFFFFLL;
-    Struct_1401f2c80* found = (Struct_1401f2c80*)crt_strrchr_a97fe(text, searchChar);  // src: GUESS (high)
+    char* found = (char*)crt_strrchr_a97fe(text, searchChar);  // src: GUESS (high)
     if (!found)
         return 0xFFFFFFFFLL;
     // A zero search character is treated as not found.
@@ -1408,7 +1381,7 @@ unsigned long long* NiString::sub_14156e0a0(char appendChar /* src: GUESS (mediu
 // sub_14156e950  name: NiString::CopyOnWrite  // src: FO4_PDB (order: between 14156e630 and 14156f970; same size, bytes alike, no other candidate close; FO4 size 80, here 80)
 void NiString::CopyOnWrite(char force /* src: GUESS (medium) */) {
     SKD_FN(14156e950);
-    Struct_14156e950_slot* slot /* src: GUESS (medium) */ = (Struct_14156e950_slot*)this;
+    NiString* slot /* src: GUESS (medium) */ = (NiString*)this;
     char* obj = (char*)slot->handle;  // src: GUESS (medium)
     if ((obj && *(unsigned long long*)(obj - 0x10) > 1) || force) {
         slot->handle = ((void* (*)(void* a))NiString_AllocateAndCopyHandle)(obj);

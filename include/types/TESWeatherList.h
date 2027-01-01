@@ -12,11 +12,11 @@ struct TESWeather;  // classhdr: method type
 struct TESFile;  // classhdr: method type
 struct TESClimate;  // classhdr: method type
 struct TESWeatherList {
-    SKD_METHOD TESRegionDataWeather* Construct();           // sub_14030a150
+    __declspec(noinline) TESRegionDataWeather* Construct();           // sub_14030a150
     SKD_METHOD long long Destruct();                    // sub_14030a190
     SKD_METHOD void CopyComponent(Struct_14030a1c0* srcList /* src: GUESS (medium) */, char clearDest /* src: GUESS (low) */); // sub_14030a1c0
     SKD_METHOD __int64* FlushList();                    // sub_14030a310
-    SKD_METHOD TESWeather* GetRandomWeather();          // sub_14030a3c0
+    __declspec(noinline) TESWeather* GetRandomWeather();          // sub_14030a3c0
     static SKD_METHOD void LoadWeatherListChunk(void* list__p, TESFile* file /* src: GUESS (medium) */, TESClimate* ctx /* src: GUESS (low) */); // sub_14030a5d0
     SKD_METHOD long long GetWeatherOfType(char bitIndex /* src: GUESS (high) */); // sub_14030a500
     SKD_METHOD bool UsesWeather(TESWeather* key /* src: GUESS (medium) */); // sub_14030a580

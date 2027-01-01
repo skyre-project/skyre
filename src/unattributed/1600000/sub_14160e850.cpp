@@ -24,22 +24,18 @@ static_assert(sizeof(Struct_14160e850_rec) == 0x58, "Struct_14160e850_rec layout
 struct Parser;
 extern "C" void MarkupParser_FeedText(void* self, const char* text);  // 14160e190
 
-extern "C" void* sub_14160e850(Struct_14160e850_rec* self /* src: GUESS (high) */, const char* text /* src: GUESS (high) */, int flags /* src: GUESS (low) */) {
+extern "C" void* sub_14160e850(Struct_14160e850_rec* self /* src: GUESS (high) */, const char* text /* src: GUESS (high) */, int flags /* src: GUESS (low) */) throw(...) {
     Struct_14160e850_rec* rec = self;  // src: GUESS (medium) record base, all offsets relative to it
-    try {
-        (*(unsigned long long*)&rec->unk14) = 0;
-        (*(unsigned long long*)&rec->unk1C) = 0;
-        rec->unk28 = 0;
-        rec->unk30 = 0;
-        rec->unk38 = 0;
-        (*(unsigned long long*)&rec->unk04) = 0;
-        rec->unk0C = 0x44D48000u;  // float default, kept as bits
-        rec->unk10 = 0x42C80000u;  // float default, kept as bits
-        rec->flags = flags;
-        rec->unk40 = 0;
-        MarkupParser_FeedText(self, text);  // MarkupParser_FeedText(self, text)
-    } catch (...) {
-        throw;
-    }
+    (*(unsigned long long*)&rec->unk14) = 0;
+    (*(unsigned long long*)&rec->unk1C) = 0;
+    rec->unk28 = 0;
+    rec->unk30 = 0;
+    rec->unk38 = 0;
+    (*(unsigned long long*)&rec->unk04) = 0;
+    rec->unk0C = 0x44D48000u;  // float default, kept as bits
+    rec->unk10 = 0x42C80000u;  // float default, kept as bits
+    rec->flags = flags;
+    rec->unk40 = 0;
+    MarkupParser_FeedText(self, text);  // MarkupParser_FeedText(self, text)
     return self;
 }

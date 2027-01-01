@@ -7,7 +7,7 @@
 #include "skd.h"
 
 struct CALCED_OBJECT {
-    SKD_METHOD void Destruct_1401de2d0();               // sub_1401de2d0
+    __declspec(noinline) void Destruct_1401de2d0();               // sub_1401de2d0
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0x8];

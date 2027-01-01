@@ -277,16 +277,12 @@ void ExtraDataList::RemoveDismembermentExtra() {
     SKD_FN(140171380);
     ExtraDataList* self /* src: GUESS (medium) */ = this;
     char* lock = (char*)&self->_lock;  // src: GUESS (medium) lock lives at +0x18
-    try {
-        ((void (*)(void* lock /* src: GUESS (medium) */))BSReadWriteLock_LockForWrite)(lock);
-        long long* found = (long long*)((BSExtraData_140171380 * (*)(void* owner /* src: GUESS (low) */, unsigned long long typeId /* src: GUESS (low) */)) BaseExtraList_GetExtraByType)(self, 0x5c);  // src: GUESS (low)
-        if (found) {
-            ((void (*)(void* self /* src: GUESS (medium) */, void* extra /* src: GUESS (low) */, bool flag /* src: GUESS (low) */))ExtraDataList_RemoveExtra)(self, found, true);
-        }
-        if (lock) {
-            ((void (*)(void* lock /* src: GUESS (medium) */))BSReadWriteLock_UnlockForWrite)(lock);
-        }
-    } catch (...) {
-        throw;
+    ((void (*)(void* lock /* src: GUESS (medium) */))BSReadWriteLock_LockForWrite)(lock);
+    long long* found = (long long*)((BSExtraData_140171380 * (*)(void* owner /* src: GUESS (low) */, unsigned long long typeId /* src: GUESS (low) */)) BaseExtraList_GetExtraByType)(self, 0x5c);  // src: GUESS (low)
+    if (found) {
+        ((void (*)(void* self /* src: GUESS (medium) */, void* extra /* src: GUESS (low) */, bool flag /* src: GUESS (low) */))ExtraDataList_RemoveExtra)(self, found, true);
+    }
+    if (lock) {
+        ((void (*)(void* lock /* src: GUESS (medium) */))BSReadWriteLock_UnlockForWrite)(lock);
     }
 }

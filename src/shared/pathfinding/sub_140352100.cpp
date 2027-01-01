@@ -4,7 +4,7 @@
 #include "types/ConsoleLog.h"
 #include "types/TESObjectREFR.h"
 #include "types/NiRefObject.h"
-#include "types/Struct_14036d610.h"
+#include "types/BSScrapNavmeshInfoPath.h"
 #include "types/Struct_1404e6a50.h"
 #include "types/PathingLockData.h"
 #include "types/TESForm.h"
@@ -121,7 +121,7 @@ extern "C" void BSPathingLocation_ctor_b6600(void* self, void* rhs);  // 1411b66
 extern "C" void BSPathingLocation_dtor_b6ab0(void* a);  // 1411b6ab0
 extern "C" unsigned long long BSPathingLocation_GetBestNavMeshInfo(char* a);  // 1411b6dc0
 extern "C" bool BSPathingLocation_ResolveNavMeshInfo_b70b0(char* a);  // 1411b70b0
-extern "C" Struct_14036d610* BSScrapNavmeshInfoPath_ctor(char* self);  // 1411b8d60
+extern "C" BSScrapNavmeshInfoPath* BSScrapNavmeshInfoPath_ctor(char* self);  // 1411b8d60
 extern "C" void BSNavmeshInfoSearch_ctor(void* a);  // 1411c7d90
 extern "C" void BSNavmeshInfoSearch_dtor(void** a);  // 1411c7ea0
 extern "C" bool BSNavmeshInfoSearch_Pathfind(char* self, long long lockData, unsigned* start, long long startMesh, unsigned* goal, long long goalMesh, char* path, unsigned doorLockDisposition, char isReversed);  // 1411c8700

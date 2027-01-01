@@ -107,28 +107,24 @@ __int64 NiLinRotKey::SaveToStream(NiStream* context /* src: GUESS (low) */, __in
 // static
 unsigned long long* NiLinRotKey::CreateArray(unsigned int elementCount /* src: GUESS (high) */) {
     SKD_FN(140f91730);
-    try {
-        unsigned long long count = elementCount;  // src: GUESS (high)
-        unsigned long long mulHi;  // src: GUESS (medium)
-        unsigned long long payloadBytes = _umul128(0x14ULL, count, &mulHi);  // src: GUESS (high)
-        // Saturate to max size on overflow of 20 * count.
-        if (mulHi)
-            payloadBytes = 0xFFFFFFFFFFFFFFFFULL;
-        u64 allocBytes = payloadBytes + 8;  // src: GUESS (high)
-        if (allocBytes < payloadBytes)
-            allocBytes = 0xFFFFFFFFFFFFFFFFULL;
-        // Lazy one-time init of the memory manager.
-        unsigned long long* header = (unsigned long long*)MemoryManager::Instance().Allocate(allocBytes, 0, false);  // src: GUESS (high)
-        if (!header)
-            return nullptr;
-        // Count header precedes the elements.
-        *header = count;
-        unsigned long long* first = header + 1;  // src: GUESS (high)
-        EHVectorConstructorIterator(header + 1, 0x14, count, NiLinRotKey_ctor, EmptyFunction_91a80);
-        return first;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    unsigned long long count = elementCount;  // src: GUESS (high)
+    unsigned long long mulHi;  // src: GUESS (medium)
+    unsigned long long payloadBytes = _umul128(0x14ULL, count, &mulHi);  // src: GUESS (high)
+    // Saturate to max size on overflow of 20 * count.
+    if (mulHi)
+        payloadBytes = 0xFFFFFFFFFFFFFFFFULL;
+    u64 allocBytes = payloadBytes + 8;  // src: GUESS (high)
+    if (allocBytes < payloadBytes)
+        allocBytes = 0xFFFFFFFFFFFFFFFFULL;
+    // Lazy one-time init of the memory manager.
+    unsigned long long* header = (unsigned long long*)MemoryManager::Instance().Allocate(allocBytes, 0, false);  // src: GUESS (high)
+    if (!header)
+        return nullptr;
+    // Count header precedes the elements.
+    *header = count;
+    unsigned long long* first = header + 1;  // src: GUESS (high)
+    EHVectorConstructorIterator(header + 1, 0x14, count, NiLinRotKey_ctor, EmptyFunction_91a80);
+    return first;  // src: GUESS (low)
 }
 
 // sub_140f91840  name: NiLinRotKey::Insert  // src: FO4_PDB (?Insert@NiLinRotKey@@KA_NMAEAPEAVNiAnimationKey@@AEAI@Z, matched within its source file (tools: small pool), confidence: high: second source: the LE pair found the same way)

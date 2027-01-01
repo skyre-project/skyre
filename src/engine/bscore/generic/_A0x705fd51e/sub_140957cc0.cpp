@@ -4,7 +4,7 @@
 // lookup in the table at a1+0x10 (entries +0x30, capacity +0x14, sentinel +0x20, 0x18-byte entries, next at +0x10);
 // insert through sub_140954ce0(a1+0x10, &formID, &a2) -- retail also leaves r9 = &hash, which the callee does not read.
 #include "types/TESBoundObject.h"
-#include "types/Struct_140231280.h"
+#include "types/_nested.h"
 #include "types/InventoryEntryData.h"
 #include "types/_A0x705fd51e__StoreEnchantedItemsVisitor.h"
 #include "types/BaseExtraList.h"
@@ -31,8 +31,8 @@ struct ScatterEntry {
 extern "C" unsigned sub_140957cc0(_A0x705fd51e__StoreEnchantedItemsVisitor* self /* src: GUESS (medium) */, InventoryEntryData* formPair /* src: GUESS (medium) */) {
     TESBoundObject* firstForm = formPair->object;  // src: GUESS (high)
     if (TESForm_GetFormByNumericID(firstForm->formID)) {
-        Struct_140231280* secondPtr = (Struct_140231280*)formPair->extraLists;  // src: GUESS (medium)
-        BaseExtraList* fallback = (BaseExtraList*)(secondPtr ? secondPtr->extraList : nullptr);  // src: GUESS (medium)
+        clib::BSSimpleList<ExtraDataList*>* secondPtr = (clib::BSSimpleList<ExtraDataList*>*)formPair->extraLists;  // src: GUESS (medium)
+        BaseExtraList* fallback = (BaseExtraList*)(secondPtr ? secondPtr->item : nullptr);  // src: GUESS (medium)
         TESForm* resolved = (TESForm*)TESEnchantableForm_GetFormEnchanting(formPair->object, fallback);
         if (resolved) {
             unsigned formId = resolved->formID;  // src: GUESS (high)

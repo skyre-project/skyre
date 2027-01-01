@@ -39,41 +39,37 @@ struct AllocFunctorT {
 };
 }
 
-extern "C" int sub_14053c650(Struct_14053c650_ctx* ctx /* src: GUESS (low) */, Struct_14053c650_entry* entry /* src: GUESS (low) */) {
-    try {
-        if (entry) {
-            if (entry->matchKey == ctx->matchKey) {
-                char* ctxParent = ctx->ctxParent;  // src: GUESS (low)
-                if (!ctxParent || ctxParent == (char*)entry) {
-                    char* listBase;  // src: GUESS (medium)
-                    unsigned slot;  // src: GUESS (medium)
-                    AllocFunctorT allocator;  // src: GUESS (medium)
-                    if (*(char*)&entry->flags & 1) {
-                        // topLevelBranches lives at +0x98 of the manager
-                        listBase = (char*)&MenuTopicManager_pInstance->topLevelBranches;
-                        allocator.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-                        allocator.self = &MenuTopicManager_pInstance->topLevelBranches;
-                        slot = BSTArrayBase_AddUninitialized(&MenuTopicManager_pInstance->topLevelBranches.size,
-                                                             &allocator,
-                                                             MenuTopicManager_pInstance->topLevelBranches.capacity, 8);
-                    } else {
-                        if ((entry->flags & 2) == 0)
-                            return 1;
-                        // blockingBranches lives at +0x80 of the manager
-                        listBase = (char*)&MenuTopicManager_pInstance->blockingBranches;
-                        allocator.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-                        allocator.self = &MenuTopicManager_pInstance->blockingBranches;
-                        slot = BSTArrayBase_AddUninitialized(&MenuTopicManager_pInstance->blockingBranches.size,
-                                                             &allocator,
-                                                             MenuTopicManager_pInstance->blockingBranches.capacity, 8);
-                    }
-                    if (slot != 0xFFFFFFFFu)
-                        ((void**)(*(char**)listBase))[slot] = entry;
+extern "C" int sub_14053c650(Struct_14053c650_ctx* ctx /* src: GUESS (low) */, Struct_14053c650_entry* entry /* src: GUESS (low) */) throw(...) {
+    if (entry) {
+        if (entry->matchKey == ctx->matchKey) {
+            char* ctxParent = ctx->ctxParent;  // src: GUESS (low)
+            if (!ctxParent || ctxParent == (char*)entry) {
+                char* listBase;  // src: GUESS (medium)
+                unsigned slot;  // src: GUESS (medium)
+                AllocFunctorT allocator;  // src: GUESS (medium)
+                if (*(char*)&entry->flags & 1) {
+                    // topLevelBranches lives at +0x98 of the manager
+                    listBase = (char*)&MenuTopicManager_pInstance->topLevelBranches;
+                    allocator.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+                    allocator.self = &MenuTopicManager_pInstance->topLevelBranches;
+                    slot = BSTArrayBase_AddUninitialized(&MenuTopicManager_pInstance->topLevelBranches.size,
+                                                         &allocator,
+                                                         MenuTopicManager_pInstance->topLevelBranches.capacity, 8);
+                } else {
+                    if ((entry->flags & 2) == 0)
+                        return 1;
+                    // blockingBranches lives at +0x80 of the manager
+                    listBase = (char*)&MenuTopicManager_pInstance->blockingBranches;
+                    allocator.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+                    allocator.self = &MenuTopicManager_pInstance->blockingBranches;
+                    slot = BSTArrayBase_AddUninitialized(&MenuTopicManager_pInstance->blockingBranches.size,
+                                                         &allocator,
+                                                         MenuTopicManager_pInstance->blockingBranches.capacity, 8);
                 }
+                if (slot != 0xFFFFFFFFu)
+                    ((void**)(*(char**)listBase))[slot] = entry;
             }
         }
-        return 1;
-    } catch (...) {
-        throw;
     }
+    return 1;
 }

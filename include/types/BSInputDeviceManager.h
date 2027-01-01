@@ -45,7 +45,7 @@ struct BSInputDeviceManager {
     SKD_METHOD __int64 PollInputDevices(float deltaTime /* src: GUESS (medium) */); // sub_140cf95f0
     SKD_METHOD __int64 Deactivate();                    // sub_140cf98d0
     static SKD_METHOD long long Update();               // sub_140659df0
-    SKD_METHOD char* Construct_140cf90c0();             // sub_140cf90c0
+    __declspec(noinline) char* Construct_140cf90c0();             // sub_140cf90c0
     SKD_METHOD unsigned int GetKeyFromName(int idx /* src: GUESS (medium) */, void* arg__p); // sub_140cf9740
     SKD_METHOD long long DestroyInputDevices();         // sub_140cf99a0
 };

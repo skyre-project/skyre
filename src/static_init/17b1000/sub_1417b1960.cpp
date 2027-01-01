@@ -14,19 +14,15 @@ static_assert(sizeof(Struct_1417b1960_g) == 0x18C, "Struct_1417b1960_g layout");
 }
 extern "C" void* DAT_1433017e8;
 
-extern "C" long long sub_1417b1960() {
-  try {
+extern "C" long long sub_1417b1960() throw(...) {
     Struct_1417b1960_g* g = (Struct_1417b1960_g*)ArchiveManager_spLastArchive;
     if (g) {
-      char* o = (char*)&g->refBase;
-      unsigned long long r = (unsigned int)_InterlockedExchangeAdd((volatile long*)&g->refCount, -1);
-      if (r == 1) {
-        return ((long long (*)(void *))(*(const NiRefObject_vtbl**)o)->DeleteThis)(o);
-      }
-      return (long long)r;
-    }
-  } catch (...) {
-    throw;
+  char* o = (char*)&g->refBase;
+  unsigned long long r = (unsigned int)_InterlockedExchangeAdd((volatile long*)&g->refCount, -1);
+  if (r == 1) {
+    return ((long long (*)(void *))(*(const NiRefObject_vtbl**)o)->DeleteThis)(o);
   }
+  return (long long)r;
+    }
   return 0;
 }

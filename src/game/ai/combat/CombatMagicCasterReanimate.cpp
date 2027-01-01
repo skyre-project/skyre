@@ -1,5 +1,6 @@
 // CombatMagicCasterReanimate: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatMagicCasterReanimate.h
+#include "static_name_hash.h"
 #include "types/CombatInventoryItemMagic.h"
 #include "types/CombatController.h"
 #include "types/MagicItem.h"
@@ -16,6 +17,7 @@
 #include "global_names.h"  // global names
 #include "types/CombatMagicCaster.h"
 #include "types/ProcessLists.h"
+#include "creator_managers.h"
 
 namespace {
 // Struct_140837980_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -34,15 +36,6 @@ struct Struct_140837980_foundRef {
     unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140837980_foundRef) == 0x30, "Struct_140837980_foundRef layout");
-}
-
-namespace {
-// Struct_14084d9a0_itemRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14084d9a0_itemRef {
-    unsigned char _pad_0[0x8];
-    int unk08;  // 08
-};
-static_assert(sizeof(Struct_14084d9a0_itemRef) == 0xC, "Struct_14084d9a0_itemRef layout");
 }
 
 // Opaque_140837980_idPtr: an object the code only passes on; src: SHAPE (class not known)
@@ -135,36 +128,10 @@ struct HandlePair {
 };
 
 }
-extern "C" unsigned int BSCRC32_Hash(const char* s);  // 140854f50
-extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
-extern "C" int DAT_14325472c;
-extern "C" unsigned DAT_143254728;
-extern "C" unsigned DAT_14369a278;
-extern "C" char DAT_141953950[];
 // Opaque_14084b8c0_unusedOut: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14084b8c0_unusedOut;
-namespace {
-// Struct_14084b8c0_slots: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14084b8c0_slots {
-    void* registrationCaster;                        // 00  src: GUESS (medium) (holds the method table that registers this class)
-    void* registrationMagicItem;                        // 08  src: GUESS (medium) (holds the method table that registers this class)
-    void* registrationShoutItem;                        // 10  src: GUESS (medium) (holds the method table that registers this class)
-    void* registrationStaffItem;                        // 18  src: GUESS (medium) (holds the method table that registers this class)
-    void* registrationPotionItem;                        // 20  src: GUESS (medium) (holds the method table that registers this class)
-    void* registrationScrollItem;                        // 28  src: GUESS (medium) (holds the method table that registers this class)
-};
-static_assert(sizeof(Struct_14084b8c0_slots) == 0x30, "Struct_14084b8c0_slots layout");
-}
 typedef unsigned long long u64;
 struct Map;
-namespace {
-struct ScopeGuard {
-    ~ScopeGuard() {}
-};
-}
-extern "C" bool BSScatterTable_Insert_0d6f0(void* m, void* pkey, void* pval, void*);  // 14080d6f0
-extern "C" void* BSTSingletonImplicit_QInstance_0dc90(void);  // 14080dc90
 extern "C" unsigned int CombatMagicCasterReanimate_GetObjectType_50bf0(void* self);  // 140850bf0
 extern "C" unsigned int CombatInventoryItemMagicT_GetObjectType_4dfc0(void);  // 14084dfc0
 extern "C" unsigned int CombatInventoryItemMagicT_GetObjectType_4f910(void);  // 14084f910
@@ -432,73 +399,33 @@ unsigned int* CombatMagicCasterReanimate::FindTarget(unsigned int* outHandle /* 
 }
 
 // sub_140850bf0  name: CombatMagicCasterReanimate::GetObjectType  // src: LE_MAP (?GetObjectType@CombatMagicCasterReanimate@@UBEIXZ, LE matcher vtable pair, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 3)
-// sub_140850bf0: TLS-gated lazy init of cached unsigned for "CombatMagicCasterReanimate"
 unsigned CombatMagicCasterReanimate::GetObjectType_140850bf0() {
     SKD_FN(140850bf0);
-    try {
-        unsigned tlsSlotOffset = 0x2a08;  // src: GUESS (medium) per-thread slot offset
-        // Index the thread's TLS array by the module's TLS index.
-        char* tlsBase = ((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium) TLS block for this thread
-        // Fast path: this thread's generation already covers the cached value.
-        if (CombatMagicCasterReanimate_GetObjectType_50bf0_guard <= *(int*)(tlsBase + tlsSlotOffset))
-            return CombatMagicCasterReanimate_GetObjectType_50bf0_static_int;
-        crt_Init_thread_header(&CombatMagicCasterReanimate_GetObjectType_50bf0_guard);
-        // Another thread may have filled the cache while we waited on the guard.
-        if (CombatMagicCasterReanimate_GetObjectType_50bf0_guard != -1)
-            return CombatMagicCasterReanimate_GetObjectType_50bf0_static_int;
-        CombatMagicCasterReanimate_GetObjectType_50bf0_static_int = BSCRC32_Hash(str_CombatMagicCasterReanimate);
-        crt_Init_thread_footer(&CombatMagicCasterReanimate_GetObjectType_50bf0_guard);
-        return CombatMagicCasterReanimate_GetObjectType_50bf0_static_int;
-    } catch (...) {
-        throw;
-    }
+    static const unsigned type = BSCRC32_Hash("CombatMagicCasterReanimate");
+    return type;
 }
 
 // sub_14084b8c0  name: CombatMagicCasterReanimate::CombatMagicCasterReanimate  // src: GUESS (confidence: medium) (Six slots each filled with an ID from a getter and inserted into a factory map; header comment says )
 // Constructs CombatMagicCasterReanimate: six AutoRegister factory/combat-object slots, each registered in the factory map.
 void** CombatMagicCasterReanimate::Construct_14084b8c0() {
     SKD_FN(14084b8c0);
-    Struct_14084b8c0_slots* slots /* src: GUESS (medium) (array of six slot pointers, returned) */ = (Struct_14084b8c0_slots*)this;
-    ScopeGuard g;
-    Opaque_14084b8c0_unusedOut* unusedOut;  // src: GUESS (medium) (fourth map-call argument, value never read)
-    int typeKey;  // src: GUESS (medium) (key passed to map insert, from slot id getters)
-    void* valuePtr;  // src: GUESS (low) (address of the slot, passed as map value)
-    // Each block: fetch slot id, store the slot's data, insert slot address into the factory map.
-    typeKey = CombatMagicCasterReanimate_GetObjectType_50bf0(slots);  // src: GUESS (low)
-    slots->registrationCaster = AutoRegisterFactory_int_CombatObject_256_vftable_4;
-    valuePtr = slots;
-    BSScatterTable_Insert_0d6f0((char*)BSTSingletonImplicit_QInstance_0dc90() + 8, &typeKey, &valuePtr, &unusedOut);
-    slots->registrationCaster = AutoRegisterCombatObject_CombatMagicCasterReanimate_vftable;
-    typeKey = CombatInventoryItemMagicT_GetObjectType_4dfc0();
-    slots->registrationMagicItem = AutoRegisterFactory_int_CombatObject_256_vftable_5;
-    valuePtr = &slots->registrationMagicItem;
-    BSScatterTable_Insert_0d6f0((char*)BSTSingletonImplicit_QInstance_0dc90() + 8, &typeKey, &valuePtr, &unusedOut);
-    slots->registrationMagicItem = AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemMagic_CombatMagicCast_vftable;
-    typeKey = CombatInventoryItemMagicT_GetObjectType_4f910();
-    slots->registrationShoutItem = AutoRegisterFactory_int_CombatObject_256_vftable_6;
-    valuePtr = &slots->registrationShoutItem;
-    BSScatterTable_Insert_0d6f0((char*)BSTSingletonImplicit_QInstance_0dc90() + 8, &typeKey, &valuePtr, &unusedOut);
-    slots->registrationShoutItem = AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemShout_CombatMagicCast_vftable_2;
-    typeKey = CombatInventoryItemMagicT_GetObjectType_50180();
-    slots->registrationStaffItem = AutoRegisterFactory_int_CombatObject_256_vftable_7;
-    valuePtr = &slots->registrationStaffItem;
-    BSScatterTable_Insert_0d6f0((char*)BSTSingletonImplicit_QInstance_0dc90() + 8, &typeKey, &valuePtr, &unusedOut);
-    slots->registrationStaffItem = AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemStaff_CombatMagicCast_vftable_2;
-    typeKey = CombatInventoryItemMagicT_GetObjectType_4e830();
-    slots->registrationPotionItem = AutoRegisterFactory_int_CombatObject_256_vftable_8;
-    valuePtr = &slots->registrationPotionItem;
-    BSScatterTable_Insert_0d6f0((char*)BSTSingletonImplicit_QInstance_0dc90() + 8, &typeKey, &valuePtr, &unusedOut);
-    slots->registrationPotionItem = AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemPotion_CombatMagicCas_vftable_2;
-    typeKey = CombatInventoryItemMagicT_GetObjectType_4f0a0();
-    slots->registrationScrollItem = AutoRegisterFactory_int_CombatObject_256_vftable_9;
-    valuePtr = &slots->registrationScrollItem;
-    BSScatterTable_Insert_0d6f0((char*)BSTSingletonImplicit_QInstance_0dc90() + 8, &typeKey, &valuePtr, &unusedOut);
-    // Final pass: overwrite the slot array with the secondary data table entries.
-    slots->registrationCaster = AutoRegisterCombatMagicCaster_CombatMagicCasterReanimate_vftable;
-    slots->registrationMagicItem = AutoRegisterCombatMagicCaster_CombatMagicCasterReanimate_vftable_AutoRegisterCombatObject;
-    slots->registrationShoutItem = AutoRegisterCombatMagicCaster_CombatMagicCasterReanimate_vftable_AutoRegisterCombatObject_2;
-    slots->registrationStaffItem = AutoRegisterCombatMagicCaster_CombatMagicCasterReanimate_vftable_AutoRegisterCombatObject_3;
-    slots->registrationPotionItem = AutoRegisterCombatMagicCaster_CombatMagicCasterReanimate_vftable_AutoRegisterCombatObject_4;
-    slots->registrationScrollItem = AutoRegisterCombatMagicCaster_CombatMagicCasterReanimate_vftable_AutoRegisterCombatObject_5;
-    return (void**)slots;  // src: GUESS (low)
+    auto_register::Creator* creators = (auto_register::Creator*)this;
+    creator_managers::RegisterCombatObject(creators[0], CombatMagicCasterReanimate_GetObjectType_50bf0(this), AutoRegisterFactory_int_CombatObject_256_vftable_4,
+                                           AutoRegisterCombatObject_CombatMagicCasterReanimate_vftable);
+    creator_managers::RegisterCombatObject(creators[1], CombatInventoryItemMagicT_GetObjectType_4dfc0(), AutoRegisterFactory_int_CombatObject_256_vftable_5,
+                                           AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemMagic_CombatMagicCast_vftable);
+    creator_managers::RegisterCombatObject(creators[2], CombatInventoryItemMagicT_GetObjectType_4f910(), AutoRegisterFactory_int_CombatObject_256_vftable_6,
+                                           AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemShout_CombatMagicCast_vftable_2);
+    creator_managers::RegisterCombatObject(creators[3], CombatInventoryItemMagicT_GetObjectType_50180(), AutoRegisterFactory_int_CombatObject_256_vftable_7,
+                                           AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemStaff_CombatMagicCast_vftable_2);
+    creator_managers::RegisterCombatObject(creators[4], CombatInventoryItemMagicT_GetObjectType_4e830(), AutoRegisterFactory_int_CombatObject_256_vftable_8,
+                                           AutoRegisterCombatObject_CombatInventoryItemMagicT_CombatInventoryItemPotion_CombatMagicCas_vftable_2);
+    creator_managers::RegisterCombatObject(creators[5], CombatInventoryItemMagicT_GetObjectType_4f0a0(), AutoRegisterFactory_int_CombatObject_256_vftable_9);
+    creators[0].vftable = AutoRegisterCombatMagicCaster_CombatMagicCasterReanimate_vftable;
+    creators[1].vftable = AutoRegisterCombatMagicCaster_CombatMagicCasterReanimate_vftable_AutoRegisterCombatObject;
+    creators[2].vftable = AutoRegisterCombatMagicCaster_CombatMagicCasterReanimate_vftable_AutoRegisterCombatObject_2;
+    creators[3].vftable = AutoRegisterCombatMagicCaster_CombatMagicCasterReanimate_vftable_AutoRegisterCombatObject_3;
+    creators[4].vftable = AutoRegisterCombatMagicCaster_CombatMagicCasterReanimate_vftable_AutoRegisterCombatObject_4;
+    creators[5].vftable = AutoRegisterCombatMagicCaster_CombatMagicCasterReanimate_vftable_AutoRegisterCombatObject_5;
+    return (void**)this;
 }

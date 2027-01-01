@@ -12,7 +12,6 @@
 #include "types/SpellItem.h"
 #include <intrin.h>
 #include <stdint.h>
-#include "types/Struct_140877130.h"
 #include "types/TESObjectREFR.h"
 #include "types/Struct_14014b780.h"
 #include "types/Struct_140560f80.h"
@@ -449,7 +448,7 @@ void CombatController::ForceStance(unsigned char b) {
 // static
 bool CombatController::IsCurrentTargetInvalid() {
     SKD_FN(1408d0ed0);
-    Struct_140877130* ctx = (Struct_140877130*)*(char**)(((Struct_1408d0ed0_currentThread*)tls_currentThread)->controller + 0x20);  // src: GUESS (medium)
+    CombatController* ctx = (CombatController*)*(char**)(((Struct_1408d0ed0_currentThread*)tls_currentThread)->controller + 0x20);  // src: GUESS (medium)
     char* target;  // src: GUESS (medium)  // object the context currently points at
     unsigned int handle;  // src: GUESS (medium)  // cached handle to the target
     if (ctx->cacheCount != 0) {

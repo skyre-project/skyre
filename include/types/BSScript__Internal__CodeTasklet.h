@@ -78,7 +78,7 @@ struct BSScript__Internal__CodeTasklet : public BSScript__Internal__IFuncCallQue
     SKD_METHOD char AssignSelfVariable(int* key /* src: GUESS (low) */, void* ctx /* src: GUESS (low) */); // sub_1414d4cc0
     SKD_METHOD unsigned long long* CastVariant(unsigned long long* out /* src: GUESS (high) */, unsigned long long* target /* src: GUESS (high) */, unsigned long long* source /* src: GUESS (high) */); // sub_1414d4e70
     SKD_METHOD unsigned long long SerializeArg(unsigned* arg /* src: GUESS (medium) */, unsigned long long jsonOut /* src: GUESS (medium) */); // sub_1414d54c0
-    SKD_METHOD char ResolveVariableTarget(int* operand /* src: GUESS (high) */, char* isObjectSlot /* src: GUESS (high) */, char* isStateSlot /* src: GUESS (high) */, long long* resolved /* src: GUESS (high) */); // sub_1414d58f0
+    __declspec(noinline) char ResolveVariableTarget(int* operand /* src: GUESS (high) */, char* isObjectSlot /* src: GUESS (high) */, char* isStateSlot /* src: GUESS (high) */, long long* resolved /* src: GUESS (high) */); // sub_1414d58f0
     SKD_METHOD char GetArrayElementSlot(unsigned int* arrayVar /* src: GUESS (medium) */, int index /* src: GUESS (medium) */, long long* outElement /* src: GUESS (medium) */); // sub_1414d5b60
     SKD_METHOD bool VariantToBool(unsigned* variant /* src: GUESS (medium) */); // sub_1414d5d40
     SKD_METHOD void ArrayGetElement(long long* stream /* src: GUESS (medium) */); // sub_1414d3a80

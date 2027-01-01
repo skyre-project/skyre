@@ -1,7 +1,7 @@
 // name: DownloadAll::OnDownloadListReady  // src: GUESS (confidence: medium) (Result callback: closes the waiting box, finishes on error or zero items, otherwise starts download all)
 // sub_140606890: clear cached global; if (a1 || !a2) call sub_140607700(1,1); else build no-alloc functor, call sub_140605880, then sub_140607700(0,0) on success. (src: GUESS (low))
 #include "types/MessageBoxData.h"
-#include "types/Struct_140352f10.h"
+#include "types/UI.h"
 #include <windows.h>
 #include <stdint.h>
 #include "skd_ints.h"
@@ -10,10 +10,10 @@
 extern "C" char DAT_141905180[];
 extern "C" void* DAT_1432207b0;
 extern "C" void* DAT_143220818;
-extern "C" Struct_140352f10* MessageBoxMenu_ShowMessage_06750(long long a1, long long a2, int doInit);  // 140606750
+extern "C" void* MessageBoxMenu_ShowMessage_06750(long long a1, long long a2, int doInit);  // 140606750
 extern "C" void MessageBoxMenu_CloseMessage(MessageBoxData*);  // 140963370
 extern "C" int sub_140605880(void*, void*, void*);
-extern "C" Struct_140352f10* CreationsMenu_OnDownloadsFinished(int, bool);  // 140607700
+extern "C" void* CreationsMenu_OnDownloadsFinished(int, bool);  // 140607700
 
 namespace {
 // std::function-style holders (0x40 bytes, the implementation pointer at +0x38). Retail (rsp+0x20 / rsp+0x60):
@@ -33,7 +33,7 @@ struct FuncOut {
 static_assert(sizeof(FuncOut) == 0x40, "FuncOut layout");
 }
 
-extern "C" Struct_140352f10* sub_140606890(int forceFlag /* src: GUESS (medium) */, s64 flags /* src: GUESS (low) */) {
+extern "C" void* sub_140606890(int forceFlag /* src: GUESS (medium) */, s64 flags /* src: GUESS (low) */) {
     int flagLow = flags;  // src: GUESS (low)
     MessageBoxData* cached = (MessageBoxData*)g_ShowDownloadWaitingMessageBox_pMessageBoxData;  // src: GUESS (medium)
     if (cached) {
@@ -51,6 +51,6 @@ extern "C" Struct_140352f10* sub_140606890(int forceFlag /* src: GUESS (medium) 
     functor.self = &functor;
     int callResult = sub_140605880(g_pDownloadAll, &functor, &outBuf);  // src: GUESS (low)
     if (!callResult)
-        return (Struct_140352f10*)((long long)callResult);
+        return (void*)((long long)callResult);
     return CreationsMenu_OnDownloadsFinished(0, false);
 }

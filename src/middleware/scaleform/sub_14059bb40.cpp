@@ -15,33 +15,29 @@ struct RefPair {
 };
 }
 
-extern "C" __int64 sub_14059bb40(int** eventRecord /* src: GUESS (low) */, s64 unusedArg /* src: GUESS (low) */) {
+extern "C" __int64 sub_14059bb40(int** eventRecord /* src: GUESS (low) */, s64 unusedArg /* src: GUESS (low) */) throw(...) {
     unsigned char result = 1;
     int eventType = **eventRecord;
-    try {
-        if (eventType == 0x12D) {
-            RefPair t = {0, 0};
-            volatile long* rc = (volatile long*)eventRecord[1];
-            if (rc) {
-                _InterlockedIncrement(rc + 2);
-                rc = (volatile long*)eventRecord[1];
-            }
-            t.p = *eventRecord;
-            t.rc = rc;
-            result = sub_14059d5e0(&t);
-        } else if ((unsigned)(eventType - 0x12E) <= 1) {
-            RefPair t = {0, 0};
-            volatile long* rc = (volatile long*)eventRecord[1];
-            if (rc) {
-                _InterlockedIncrement(rc + 2);
-                rc = (volatile long*)eventRecord[1];
-            }
-            t.p = *eventRecord;
-            t.rc = rc;
-            result = sub_14059d030(&t, *(int*)t.p == 0x12F);
+    if (eventType == 0x12D) {
+        RefPair t = {0, 0};
+        volatile long* rc = (volatile long*)eventRecord[1];
+        if (rc) {
+            _InterlockedIncrement(rc + 2);
+            rc = (volatile long*)eventRecord[1];
         }
-    } catch (...) {
-        throw;
+        t.p = *eventRecord;
+        t.rc = rc;
+        result = sub_14059d5e0(&t);
+    } else if ((unsigned)(eventType - 0x12E) <= 1) {
+        RefPair t = {0, 0};
+        volatile long* rc = (volatile long*)eventRecord[1];
+        if (rc) {
+            _InterlockedIncrement(rc + 2);
+            rc = (volatile long*)eventRecord[1];
+        }
+        t.p = *eventRecord;
+        t.rc = rc;
+        result = sub_14059d030(&t, *(int*)t.p == 0x12F);
     }
     volatile long* obj = (volatile long*)eventRecord[1];
     if (obj) {

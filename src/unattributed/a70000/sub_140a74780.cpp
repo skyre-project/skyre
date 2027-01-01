@@ -13,18 +13,14 @@ struct Struct_140a74780_self {
 static_assert(sizeof(Struct_140a74780_self) == 0x10, "Struct_140a74780_self layout");
 }
 
-extern "C" void sub_140a74780(Struct_140a74780_self* self /* src: GUESS (medium) */) {
-    try {
-        char* owner = (char*)self->owner;  // src: GUESS (medium)
-        if (owner) {
-            // slot 2 (0x10) returns the owned resource; it is released below
-            char* resource = (char*)(*(void* (**)(void*))(*(char**)owner + 0x10))(owner);  // src: GUESS (low)
-            if (resource) {
-                ((PolymorphicObject*)resource)->DeletingDtor(1);
-                return;
-            }
+extern "C" void sub_140a74780(Struct_140a74780_self* self /* src: GUESS (medium) */) throw(...) {
+    char* owner = (char*)self->owner;  // src: GUESS (medium)
+    if (owner) {
+        // slot 2 (0x10) returns the owned resource; it is released below
+        char* resource = (char*)(*(void* (**)(void*))(*(char**)owner + 0x10))(owner);  // src: GUESS (low)
+        if (resource) {
+            ((PolymorphicObject*)resource)->DeletingDtor(1);
+            return;
         }
-    } catch (...) {
-        throw;
     }
 }

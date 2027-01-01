@@ -44,7 +44,7 @@ struct Elem {
 };
 }
 
-extern "C" char* sub_14145fc60(Struct_14145fc60_self* self, char* where_ptr, Struct_14145fc60_val* val) {
+extern "C" char* sub_14145fc60(Struct_14145fc60_self* self, char* where_ptr, Struct_14145fc60_val* val) throw(...) {
     char* first = (char*)self->begin;
     ptrdiff_t idx = (where_ptr - first) / 0xC0;
     ptrdiff_t old_size = ((char*)self->end - first) / 0xC0;
@@ -68,23 +68,19 @@ extern "C" char* sub_14145fc60(Struct_14145fc60_self* self, char* where_ptr, Str
     ptrdiff_t byte_off = idx * 0xC0;
     char* constructed = new_vec + byte_off;
 
-    try {
-        FixedString_60_FixedString_Move(constructed, val);
-        FixedString_60_FixedString_Move(constructed + 0x60, &val->secondString);
+    FixedString_60_FixedString_Move(constructed, val);
+    FixedString_60_FixedString_Move(constructed + 0x60, &val->secondString);
 
-        char* last = (char*)self->end;
-        char* src_first = (char*)self->begin;
-        char* dest = new_vec;
-        if (where_ptr != last) {
-            std_uninitialized_copy_5fe30(src_first, where_ptr, new_vec);
-            dest = constructed + 0xC0;
-            last = (char*)self->end;
-            src_first = where_ptr;
-        }
-        std_uninitialized_copy_5fe30(src_first, last, dest);
-    } catch (...) {
-        throw;
+    char* last = (char*)self->end;
+    char* src_first = (char*)self->begin;
+    char* dest = new_vec;
+    if (where_ptr != last) {
+        std_uninitialized_copy_5fe30(src_first, where_ptr, new_vec);
+        dest = constructed + 0xC0;
+        last = (char*)self->end;
+        src_first = where_ptr;
     }
+    std_uninitialized_copy_5fe30(src_first, last, dest);
 
     std_vector_bnet_SocketPeer_Change_array(self, new_vec, new_size, new_cap);
     return (char*)self->begin + byte_off;

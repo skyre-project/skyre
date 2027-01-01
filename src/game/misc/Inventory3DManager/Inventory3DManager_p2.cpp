@@ -19,7 +19,7 @@
 #include "types/TESObjectREFR.h"
 #include "types/NewInventoryMenuItemLoadTask.h"
 #include "types/TESModelTextureSwap.h"
-#include "types/Struct_140352f10.h"
+#include "types/UI.h"
 #include "types/NiRefObject.h"
 #include "types/InterfaceStrings.h"
 #include "global_names.h"  // global names
@@ -179,7 +179,7 @@ struct Entry {
 extern "C" float* NiTransform_times(float* A, float* out, float* B);  // 1403059a0
 extern "C" void NiMatrix3_FromEulerAnglesZYX(unsigned int* self, float param_2, float param_3, float param_4);  // 140ede800
 extern "C" float NiTransform_MakeIdentity(char* a);  // 140ef5b60
-extern "C" Struct_140352f10* SendUIMessage_6eb60(char* a1, int msgType, char payloadFlag);  // 14116eb60
+extern "C" void* SendUIMessage_6eb60(char* a1, int msgType, char payloadFlag);  // 14116eb60
 extern "C" InterfaceStrings* DAT_1421a05c8;  // class: InterfaceStrings (src: COMMONLIB InterfaceStrings::Singleton; layout checked against the original constructor)
 extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;

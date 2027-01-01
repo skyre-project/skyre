@@ -1,16 +1,11 @@
-#include "global_names.h"
-// name: InitStaticFactoryObject_Tag32  // src: GUESS (confidence: low) (constructs global via base ctor with tag 0x32, sets vtable, registers dtor with atexit)
-// Static-initializer thunk (vtable form): constructs a global in place via sub_1401e2de0(tag, &global), installs its vtable,
-// then queues its dtor via atexit.  try/catch(...){throw;} reproduces the retail -2 EH frame + NOP.
-// VA 0x1400167b0, 58 bytes.
-extern "C" void IFormFactory_RegisterFormFactory(unsigned char tag, void* obj);  // 1401e2de0: factory base ctor
-extern "C" int crt_atexit(void (*)());  // 1415a7930: atexit
-extern "C" void sub_141745c50();
-extern "C" const char DAT_14180e558[];
-extern "C" void* DAT_14207a8a8;
+// name: ConcreteFormFactory<BGSProjectile, 50>::StaticInit  // src: EXE (the object it constructs is the static one of ConcreteFormFactory<BGSProjectile, 50>, by its RTTI)
+#include "form_factory.h"
+
+extern "C" char DAT_14180e518[];
+extern "C" char DAT_14180e558[];
+extern "C" form_factory::Factory<50, ConcreteFormFactory_BGSProjectile_50_vftable> DAT_14207a8a8;
+extern "C" void ConcreteFormFactory_BGSProjectile_50_dtor();  // 141745c50
 
 extern "C" void sub_1400167b0() {
-  try { IFormFactory_RegisterFormFactory(0x32, &g_ConcreteFormFactory_BGSProjectile_50); } catch (...) { throw; }
-  g_ConcreteFormFactory_BGSProjectile_50 = (void*)ConcreteObjectFormFactory_BGSProjectile_50_32_6_vftable;
-  crt_atexit(sub_141745c50);
+    g_ConcreteFormFactory_BGSProjectile_50.ConstructStatic(ConcreteObjectFormFactory_BGSProjectile_50_32_6_vftable, ConcreteFormFactory_BGSProjectile_50_dtor);
 }

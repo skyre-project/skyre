@@ -25,21 +25,17 @@ extern "C" void BSTArrayHeapAllocator_dtor();  // 140ce0f30
 
 extern "C" void sub_1412c10f0(void* self) noexcept {
     Struct_1412c10f0_a1* contentQuery = (Struct_1412c10f0_a1*)self;
-    try {
-        FreeBlockAndNull((void**)&contentQuery->unk90);
-        BSTArray_dtor_85690(&contentQuery->entries);
-        if (contentQuery->handles) {
-            BSTArrayHeapAllocator_Deallocate(&contentQuery->handles);
-            contentQuery->count = 0;
-        }
-        ((void (*)(void*))BSTArrayBase_dtor_e0ca0)(&contentQuery->count);
-        ((void (*)(void*))BSTArrayHeapAllocator_dtor)(&contentQuery->handles);
-        void* unk38 = contentQuery->callback;
-        if (unk38) {
-            (*(void (**)(void*, bool))(*(char**)unk38 + 0x20))(unk38, unk38 != self);
-            contentQuery->callback = 0;
-        }
-    } catch (...) {
-        throw;
+    FreeBlockAndNull((void**)&contentQuery->unk90);
+    BSTArray_dtor_85690(&contentQuery->entries);
+    if (contentQuery->handles) {
+        BSTArrayHeapAllocator_Deallocate(&contentQuery->handles);
+        contentQuery->count = 0;
+    }
+    ((void (*)(void*))BSTArrayBase_dtor_e0ca0)(&contentQuery->count);
+    ((void (*)(void*))BSTArrayHeapAllocator_dtor)(&contentQuery->handles);
+    void* unk38 = contentQuery->callback;
+    if (unk38) {
+        (*(void (**)(void*, bool))(*(char**)unk38 + 0x20))(unk38, unk38 != self);
+        contentQuery->callback = 0;
     }
 }

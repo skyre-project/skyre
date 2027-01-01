@@ -408,45 +408,41 @@ void TESTrapListener::entityRemovedCallback(char* record /* src: GUESS (medium) 
 // Allocates a TriggerEntry (0x60 bytes), initialises its sub-list, and pushes it onto listener's list head.
 long long TESTrapListener::phantomAddedCallback(char* refr /* src: GUESS (low) */) {
     SKD_FN(140407fc0);
-    try {
-        char* handleSlot = (char*)&((hkpPhantom*)refr)->collidable.shape;  // handle area inside the ref, passed to FindCollidableRef (src: GUESS (low))
-        hkpPhantom* phantom = (hkpPhantom*)refr;  // src: GUESS (confidence: medium) (read off the code: member hkpPhantom)
-        unsigned long long layerIndex = phantom->collidable.broadPhaseHandle.collisionFilterInfo & 0x7f;  // masked to 0..127
-        char* retVal = (char*)bhkCollisionFilter_pInstance;  // default return value if no match (src: GUESS (low))
-        u64 triggerMask = bhkCollisionFilter_pInstance->triggerField;
-        if (!((triggerMask >> layerIndex) & 1))
-            return (long long)retVal;
-        TESObjectREFR* collidableRef = TESHavokUtilities_FindCollidableRef(handleSlot);  // src: GUESS (low)
-        if (!collidableRef)
-            return (long long)retVal;
-        Struct_140407fc0_entry* entry = (Struct_140407fc0_entry*)MemoryManager::Instance().Allocate(0x60, 0, false);  // src: GUESS (low)
-        if (entry) {
-            unsigned handleOut /* src: GUESS (low) */;
-            entry->refHandle = *TESObjectREFR_GetHandle_f60c0(collidableRef, &handleOut);  // src: GUESS (low)
-            entry->handleSlot = handleSlot;
-            entry->unk08 = 0;
-            entry->retVal = 0;
-            entry->vtbl = TriggerEntry_vftable;
-            Struct_140407fc0_subList* subList /* src: GUESS (low) */ = (Struct_140407fc0_subList*)&entry->eventList;
-            subList->unk28 = 0;
-            subList->unk18 = 0;
-            subList->unk20 = 0;
-            subList->unk10 = BSList_TriggerEntry_TriggerEvent_Ptr_vftable;
-            subList->capacity = 0x14;
-            subList->count = 0;
-            subList->storage = MemoryManager::Instance().Allocate(0xA0, 0, false);
-            entry->startTime = BSPrecisionTimer_GetTimer();  // src: GUESS (low)
-            entry->startTime = BSPrecisionTimer_GetTimer();  // src: GUESS (low)
-        } else {
-            entry = 0;
-        }
-        retVal = (char*)((TESTrapListener*)&((Struct_140407fc0_this*)this)[-1].unk00[0])->triggerHead;
-        entry->retVal = retVal;
-        *(void**)&((TESTrapListener*)&((Struct_140407fc0_this*)this)[-1].unk00[0])->triggerHead = entry;
+    char* handleSlot = (char*)&((hkpPhantom*)refr)->collidable.shape;  // handle area inside the ref, passed to FindCollidableRef (src: GUESS (low))
+    hkpPhantom* phantom = (hkpPhantom*)refr;  // src: GUESS (confidence: medium) (read off the code: member hkpPhantom)
+    unsigned long long layerIndex = phantom->collidable.broadPhaseHandle.collisionFilterInfo & 0x7f;  // masked to 0..127
+    char* retVal = (char*)bhkCollisionFilter_pInstance;  // default return value if no match (src: GUESS (low))
+    u64 triggerMask = bhkCollisionFilter_pInstance->triggerField;
+    if (!((triggerMask >> layerIndex) & 1))
         return (long long)retVal;
-    } catch (...) {
-        throw;
+    TESObjectREFR* collidableRef = TESHavokUtilities_FindCollidableRef(handleSlot);  // src: GUESS (low)
+    if (!collidableRef)
+        return (long long)retVal;
+    Struct_140407fc0_entry* entry = (Struct_140407fc0_entry*)MemoryManager::Instance().Allocate(0x60, 0, false);  // src: GUESS (low)
+    if (entry) {
+        unsigned handleOut /* src: GUESS (low) */;
+        entry->refHandle = *TESObjectREFR_GetHandle_f60c0(collidableRef, &handleOut);  // src: GUESS (low)
+        entry->handleSlot = handleSlot;
+        entry->unk08 = 0;
+        entry->retVal = 0;
+        entry->vtbl = TriggerEntry_vftable;
+        Struct_140407fc0_subList* subList /* src: GUESS (low) */ = (Struct_140407fc0_subList*)&entry->eventList;
+        subList->unk28 = 0;
+        subList->unk18 = 0;
+        subList->unk20 = 0;
+        subList->unk10 = BSList_TriggerEntry_TriggerEvent_Ptr_vftable;
+        subList->capacity = 0x14;
+        subList->count = 0;
+        subList->storage = MemoryManager::Instance().Allocate(0xA0, 0, false);
+        entry->startTime = BSPrecisionTimer_GetTimer();  // src: GUESS (low)
+        entry->startTime = BSPrecisionTimer_GetTimer();  // src: GUESS (low)
+    } else {
+        entry = 0;
     }
+    retVal = (char*)((TESTrapListener*)&((Struct_140407fc0_this*)this)[-1].unk00[0])->triggerHead;
+    entry->retVal = retVal;
+    *(void**)&((TESTrapListener*)&((Struct_140407fc0_this*)this)[-1].unk00[0])->triggerHead = entry;
+    return (long long)retVal;
 }
 
 // sub_140408120  name: TESTrapListener::ContactPointAddedCallback  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x7 of bhkEntityListener; the name our header has for it from CommonLib; LE: contactPointAddedCallback)
@@ -562,17 +558,13 @@ TESTrapListener* TESTrapListener::DeletingDtor(unsigned int freeSelf /* src: GUE
 TrapEntry* TESTrapListener::CreateTrapEntry(int* src /* src: GUESS (medium) */, Struct_14068a450* initArg /* src: GUESS (low) */) {
     SKD_FN(140408eb0);
     (void)(this);
-    try {
-        ZoneEntry* trapEntry = (ZoneEntry*)MemoryManager::Instance().Allocate(0x30, 0, false);  // src: GUESS (medium)
-        if (!trapEntry)
-            return nullptr;
-        int key = *src;  // src: GUESS (low)
-        ZoneEntry_ctor(trapEntry, &key, initArg);  // src: GUESS (low)
-        *(char**)trapEntry = TrapEntry_vftable;
-        return (TrapEntry*)(trapEntry);  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    ZoneEntry* trapEntry = (ZoneEntry*)MemoryManager::Instance().Allocate(0x30, 0, false);  // src: GUESS (medium)
+    if (!trapEntry)
+        return nullptr;
+    int key = *src;  // src: GUESS (low)
+    ZoneEntry_ctor(trapEntry, &key, initArg);  // src: GUESS (low)
+    *(char**)trapEntry = TrapEntry_vftable;
+    return (TrapEntry*)(trapEntry);  // src: GUESS (low)
 }
 
 // sub_1404079c0  name: TESTrapListener::ClearNodes  // src: GUESS (confidence: low) (walks list at +0x30, frees each node)

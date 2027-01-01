@@ -285,14 +285,10 @@ bool bhkBinaryAction::IsEqual(NiObject* other /* src: GUESS (medium) */) {
 // sub_1410eda80: bhkBinaryAction dtor (set vtable, base dtor, --DAT_14333ace0, tail-call sub_141093160)
 void** bhkBinaryAction::DeletingDtor_1410eda80(long long unused /* src: GUESS (low) */) {
     SKD_FN(1410eda80);
-    try {
-        (*(void**)(this)) = bhkBinaryAction_vftable;
-        this->bhkSerializable::Kill();  // base dtor (bhkSerializable::Unk_30), takes the object as void**
-        --g_bhkAngularDashpotAction_ctor_count;
-        return bhkAction_dtor_93160(this);  // tail call: bhkAction::~bhkAction (deleting)
-    } catch (...) {
-        throw;
-    }
+    (*(void**)(this)) = bhkBinaryAction_vftable;
+    this->bhkSerializable::Kill();  // base dtor (bhkSerializable::Unk_30), takes the object as void**
+    --g_bhkAngularDashpotAction_ctor_count;
+    return bhkAction_dtor_93160(this);  // tail call: bhkAction::~bhkAction (deleting)
 }
 
 // sub_1410edb40  name: bhkBinaryAction::CopyMembers  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x35 of bhkBinaryAction; the LE vtable of the class has another number of slots; between two known ones equally many are open, and this is the function there)

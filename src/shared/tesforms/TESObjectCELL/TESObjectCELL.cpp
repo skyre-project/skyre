@@ -8,7 +8,7 @@
 #include "ref_release.h"
 #include "types/MemoryManager.h"
 #include "types/ExtraDataList.h"
-#include "types/Struct_1402da3d0.h"
+#include "types/_nested.h"
 #include "types/LOADED_CELL_DATA.h"
 #include "types/Struct_1401ace20.h"
 #include "types/BSMultiBoundShape.h"
@@ -1013,10 +1013,10 @@ void* TESObjectCELL::GetOrCreateRoomForRef(unsigned* handlePtr, bool flag) {
     ((BSMultiBoundShape*)shape)->SetCenter(r + 0x54);
     if ((unsigned)((BSMultiBoundShape*)shape)->GetType() == 2) {
         char transformBuf[0x30];
-        Struct_1402da3d0* tr = (Struct_1402da3d0*)TESObjectREFR_GetOrientation(r, transformBuf);  // src: GUESS (confidence: low) (read off the code: tr -> Struct_1402da3d0)
+        clib::NiMatrix3* tr = (clib::NiMatrix3*)TESObjectREFR_GetOrientation(r, transformBuf);  // src: GUESS (confidence: low) (read off the code: tr -> clib::NiMatrix3)
         _mm_storeu_ps((float*)&shape->rotationFirst, _mm_loadu_ps((const float*)tr));
-        _mm_storeu_ps((float*)&shape->rotationSecond, _mm_loadu_ps((const float*)&tr->rotationYy));
-        shape->rotationLast = tr->rotationZz;
+        _mm_storeu_ps((float*)&shape->rotationSecond, _mm_loadu_ps((const float*)&(*(unsigned*)&tr->entry[1][1])));
+        shape->rotationLast = (*(int*)&tr->entry[2][2]);
     }
 
     BSMultiBoundNode_SetMultiBound(portal, roomNode);

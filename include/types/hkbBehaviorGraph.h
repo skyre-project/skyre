@@ -14,7 +14,6 @@
 #include "types/_hk.h"
 #include "types/hkbGenerator.h"
 
-struct Struct_140acbb50;
 struct hkbBehaviorGraphData;
 struct hkbGenerator;
 struct hkbVariableBindingSet;
@@ -83,7 +82,7 @@ struct hkbBehaviorGraph : public hkbGenerator {
     hkbGenerator* rootGenerator;              // 80  hkRefPtr<hkbGenerator>
     hkbBehaviorGraphData* data;               // 88  hkRefPtr<hkbBehaviorGraphData>
     unsigned char rootGeneratorClone[0x8];            // 90  hkRefVariant
-    Struct_140acbb50* activeNodes;            // 98  NodeList*  (retail code: Struct_140acbb50)
+    clib::hkArray* activeNodes;            // 98  NodeList*  (retail code: clib::hkArray)
     clib::BV_hkbBehaviorGraph_activeNodeTemplateToIndexMap activeNodeTemplateToIndexMap; // A0  hkRefVariant (view: our accesses)
     clib::BV_hkbBehaviorGraph_activeNodesChildrenIndices activeNodesChildrenIndices; // A8  hkRefVariant (view: our accesses)
     clib::BV_hkbBehaviorGraph_globalTransitionData globalTransitionData; // B0  hkRefVariant (view: our accesses)

@@ -138,7 +138,7 @@ struct NiPSysModifierCtlr : public NiSingleInterpController {
     SKD_METHOD NiPSysModifierCtlr* Construct_140fa0c90(char** kModifierName /* name src: FO4_PDB */); // sub_140fa0c90
     SKD_METHOD NiPSysModifierCtlr* Construct_140fa0cf0(); // sub_140fa0cf0
     SKD_METHOD char InterpTargetIsCorrectType(char* list /* src: GUESS (low) */);           // sub_140fa0d30
-    SKD_METHOD NiPSysModifierCtlr* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_140fa0df0
+    __declspec(noinline) NiPSysModifierCtlr* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_140fa0df0
     SKD_METHOD NiParticleSystem* FindModifier();        // sub_140fa0e70
     SKD_METHOD char* GetCtlrID_140fa0b60();             // sub_140fa0b60
 };

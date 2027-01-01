@@ -83,7 +83,7 @@ struct MovementAgentPathFollowerFlight : public MovementAgent {
     __declspec(noinline) void UpdateSmallDelta(__int64 scale /* src: GUESS (low) */, __int64 arg3 /* src: GUESS (low) */);   // sub_1412280f0
     SKD_METHOD long long ClearPath();                   // sub_1412283f0
     SKD_METHOD unsigned int QLastGoalReached();         // sub_1412284c0
-    SKD_METHOD unsigned int IsPathing();                // sub_141228530
+    __declspec(noinline) unsigned int IsPathing();                // sub_141228530
     SKD_METHOD unsigned int IsMoving();                 // sub_141228580
     SKD_METHOD unsigned int CalculateAnticipatedLocation(float dt /* src: GUESS (low) */, Opaque_141228600_ctx* ctx /* src: GUESS (low) */); // sub_141228600
     SKD_METHOD unsigned int CalculateAnticipatedLocationAndDirection(float scale /* src: GUESS (low) */, Opaque_141228700_ctxA* ctxA /* src: GUESS (low) */, Struct_1411d8d80* ctxB /* src: GUESS (low) */); // sub_141228700
@@ -97,7 +97,7 @@ struct MovementAgentPathFollowerFlight : public MovementAgent {
     SKD_METHOD bool GetDistanceToCurrentGoal(float* remaining /* src: GUESS (medium) */); // sub_141228840
     SKD_METHOD void ProcessUpdate(float* scale /* src: GUESS (medium) */, void* out__p); // sub_141228eb0
     SKD_METHOD void ProcessFollowingVirtualPath(float* deltaTime /* src: GUESS (medium) */); // sub_141229100
-    static SKD_METHOD char** GetName();                 // sub_141227ff0
+    static __declspec(noinline) char** GetName();                 // sub_141227ff0
     SKD_METHOD char* Construct_1415741d0();             // sub_1415741d0
 };
 

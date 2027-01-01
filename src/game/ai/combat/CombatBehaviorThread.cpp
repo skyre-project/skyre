@@ -10,8 +10,6 @@
 #include <stdint.h>
 #include <intrin.h>
 #include "types/Struct_1408d3930.h"
-#include "types/Struct_140882010.h"
-#include "types/Struct_140877130.h"
 #include "types/TESRace.h"
 #include "types/NiRefObject.h"
 #include "types/Actor.h"
@@ -1049,8 +1047,8 @@ void CombatBehaviorThread::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (hig
 // static
 void CombatBehaviorThread::ValidateCombatTarget() {
     SKD_FN(140875d90);
-    Struct_140882010* tlsSys = (Struct_140882010*)tls_currentThread;  // src: GUESS (medium)
-    char* mgr1 = ((Struct_140875d90_unk158*)tlsSys->unk158)->context;  // src: GUESS (medium)
+    CombatBehaviorThread* tlsSys = (CombatBehaviorThread*)tls_currentThread;  // src: GUESS (medium)
+    char* mgr1 = ((Struct_140875d90_unk158*)tlsSys->controller)->context;  // src: GUESS (medium)
 
     HandlePair targetHandle = GetHandle1((CombatController*)mgr1);
     RefGuard targetGuard(targetHandle);
@@ -1066,8 +1064,8 @@ void CombatBehaviorThread::ValidateCombatTarget() {
         return;
     }
 
-    Struct_140877130* mgr2 = (Struct_140877130*)((Struct_140875d90_unk158_b*)(((Struct_140875d90_currentThread*)tls_currentThread)->controller))->context;  // src: GUESS (medium)
-    Struct_1408d3930* tbl1 = mgr2->unk18;  // src: GUESS (medium)
+    CombatController* mgr2 = (CombatController*)((Struct_140875d90_unk158_b*)(((Struct_140875d90_currentThread*)tls_currentThread)->controller))->context;  // src: GUESS (medium)
+    Struct_1408d3930* tbl1 = (*(Struct_1408d3930**)&mgr2->blackboard);  // src: GUESS (medium)
     u64 defPair = 0;  // src: GUESS (low)
     unsigned hash1;  // src: GUESS (low)
     BSCRC32_CRC_8Bytes(&hash1, (unsigned long long)g_CombatBlackboardKey_AITimer);
@@ -1098,7 +1096,7 @@ found_1:
         return;
     }
 
-    Struct_1408d3930* tbl2 = mgr2->unk18;  // src: GUESS (medium)
+    Struct_1408d3930* tbl2 = (*(Struct_1408d3930**)&mgr2->blackboard);  // src: GUESS (medium)
     float defFloat = 0.0f;  // src: GUESS (low)
     unsigned hash2;  // src: GUESS (low)
     BSCRC32_CRC_8Bytes(&hash2, (unsigned long long)g_CombatBlackboardKey_AITimeStamp);

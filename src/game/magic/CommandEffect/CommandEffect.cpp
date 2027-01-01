@@ -173,7 +173,7 @@ unsigned int CommandEffect::OnAdd_1405c48a0(MagicTarget* apOriginalTarget /* nam
 TESObjectREFR* CommandEffect::GetVisualsTarget() {
     SKD_FN(1405c4900);
     TESObjectREFR* object = 0;  // src: GUESS (medium)
-    try {
+    {
         // commandedActor is a handle; BSPointerHandle::get writes the target object into `object`
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&this->commandedActor, (char**)&object);  // src: GUESS (low)
         if (object) {
@@ -185,8 +185,6 @@ TESObjectREFR* CommandEffect::GetVisualsTarget() {
             return object;  // src: GUESS (low)
         }
         return object;  // src: GUESS (low)
-    } catch (...) {
-        throw;
     }
 }
 
@@ -227,17 +225,13 @@ void CommandEffect::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer /* name src: FO
     uint32_t handle = this->commandedActor;  // src: GUESS (high)
     TESObjectREFR* smartObj = 0;  // src: GUESS (medium)
     TESObjectREFR* obj;  // src: GUESS (medium)
-    try {
-        BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&handle, (char**)&smartObj);
-        obj = smartObj;
-        apSaveGameBuffer->WriteTag3((unsigned long long)smartObj);
-        if (obj) {
-            long old = _InterlockedExchangeAdd((volatile long*)&obj->_refCount, -1);
-            if ((((unsigned)(old - 1)) & 0x3ff) == 0)
-                static_cast<BSHandleRefObject&>(*obj).DeleteThis();  // src: COMMONLIB (NiRefObject::DeleteThis, slot 1)
-        }
-    } catch (...) {
-        throw;
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&handle, (char**)&smartObj);
+    obj = smartObj;
+    apSaveGameBuffer->WriteTag3((unsigned long long)smartObj);
+    if (obj) {
+        long old = _InterlockedExchangeAdd((volatile long*)&obj->_refCount, -1);
+        if ((((unsigned)(old - 1)) & 0x3ff) == 0)
+            static_cast<BSHandleRefObject&>(*obj).DeleteThis();  // src: COMMONLIB (NiRefObject::DeleteThis, slot 1)
     }
     this->ActiveEffect::SaveGame(apSaveGameBuffer);
 }
@@ -301,32 +295,28 @@ char CommandEffect::Start_1405c4c90() {
     char* casterRef = 0;  // src: GUESS (medium) out of BSPointerHandle::get(caster)
     unsigned casterHandle;  // src: GUESS (high) copy of this->caster for the lookup
     char result = 0;  // src: GUESS (high) returned value
-    try {
-        BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&this->commandedActor, &commandedRef);
-        casterHandle = this->caster;
-        casterRef = 0;
-        result = BSPointerHandleManagerInterface_GetSmartPointer_676c0(&casterHandle, &casterRef);
-        Struct_1405c4bb0_casterPtr* casterSaved = (Struct_1405c4bb0_casterPtr*)casterRef;  // src: GUESS (low) kept for the final release
-        TESObjectREFR* commandedSaved = (TESObjectREFR*)commandedRef;  // src: GUESS (low) kept for the final release
-        if (commandedRef && casterRef && commandedRef != casterRef) {
-            ((Actor*)commandedRef)->InitCommandedActor((Actor*)casterRef, this);
-            BGSDynamicPersistenceManager* promoteMgr = BGSDynamicPersistenceManager_pInstance;  // src: GUESS (medium) manager passed to PromoteReference
-            TESForm* promoteForm = TESForm_GetFormByNumericID(0x294u);  // src: GUESS (low) form looked up by id 0x294
-            result = promoteMgr->PromoteReference(commandedSaved, promoteForm);
-        }
-        if (casterSaved) {
-            // drop our ref; release the object when the low 10 bits of the count reach zero
-            long refCountAfter = _InterlockedDecrement((volatile long*)&casterSaved->refCount);  // src: GUESS (medium) refcount after release
-            result = refCountAfter;
-            if ((refCountAfter & 0x3FF) == 0)
-                ((NiRefObject*)&casterSaved->handleRefObject)->DeleteThis();
-            commandedSaved = (TESObjectREFR*)commandedRef;
-        }
-        if (commandedSaved && (_InterlockedDecrement((volatile long*)&commandedSaved->_refCount) & 0x3FF) == 0)
-            static_cast<BSHandleRefObject&>(*commandedSaved).DeleteThis();
-    } catch (...) {
-        throw;
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&this->commandedActor, &commandedRef);
+    casterHandle = this->caster;
+    casterRef = 0;
+    result = BSPointerHandleManagerInterface_GetSmartPointer_676c0(&casterHandle, &casterRef);
+    Struct_1405c4bb0_casterPtr* casterSaved = (Struct_1405c4bb0_casterPtr*)casterRef;  // src: GUESS (low) kept for the final release
+    TESObjectREFR* commandedSaved = (TESObjectREFR*)commandedRef;  // src: GUESS (low) kept for the final release
+    if (commandedRef && casterRef && commandedRef != casterRef) {
+        ((Actor*)commandedRef)->InitCommandedActor((Actor*)casterRef, this);
+        BGSDynamicPersistenceManager* promoteMgr = BGSDynamicPersistenceManager_pInstance;  // src: GUESS (medium) manager passed to PromoteReference
+        TESForm* promoteForm = TESForm_GetFormByNumericID(0x294u);  // src: GUESS (low) form looked up by id 0x294
+        result = promoteMgr->PromoteReference(commandedSaved, promoteForm);
     }
+    if (casterSaved) {
+        // drop our ref; release the object when the low 10 bits of the count reach zero
+        long refCountAfter = _InterlockedDecrement((volatile long*)&casterSaved->refCount);  // src: GUESS (medium) refcount after release
+        result = refCountAfter;
+        if ((refCountAfter & 0x3FF) == 0)
+            ((NiRefObject*)&casterSaved->handleRefObject)->DeleteThis();
+        commandedSaved = (TESObjectREFR*)commandedRef;
+    }
+    if (commandedSaved && (_InterlockedDecrement((volatile long*)&commandedSaved->_refCount) & 0x3FF) == 0)
+        static_cast<BSHandleRefObject&>(*commandedSaved).DeleteThis();
     return result;
 }
 

@@ -24,22 +24,18 @@ struct Parser;
 extern "C" void MarkupParser_FeedText(void* self, const char* text);  // 14160e190
 
 // Initializes a parser-config object (zero fields, float defaults, flags) and calls sub_14160e190.
-extern "C" void* sub_14160e7f0(Struct_14160e7f0_self* self /* src: GUESS (high) */, const char* text /* src: GUESS (high) */, int value /* src: GUESS (low) */, char flag /* src: GUESS (low) */) {
-    try {
-        (*(unsigned long long*)&self->unk14) = 0;
-        (*(unsigned long long*)&self->unk1C) = 0;
-        self->unk28 = 0;
-        self->unk30 = 0;
-        self->unk38 = 0;
-        (*(unsigned long long*)&self->unk04) = 0;
-        // float defaults stored as raw bits (0x42C80000 is 100.0f)
-        self->unk0C = 0x44D48000u;
-        self->unk10 = 0x42C80000u;
-        self->unk50 = value;
-        self->unk40 = flag;
-        MarkupParser_FeedText(self, text);
-    } catch (...) {
-        throw;
-    }
+extern "C" void* sub_14160e7f0(Struct_14160e7f0_self* self /* src: GUESS (high) */, const char* text /* src: GUESS (high) */, int value /* src: GUESS (low) */, char flag /* src: GUESS (low) */) throw(...) {
+    (*(unsigned long long*)&self->unk14) = 0;
+    (*(unsigned long long*)&self->unk1C) = 0;
+    self->unk28 = 0;
+    self->unk30 = 0;
+    self->unk38 = 0;
+    (*(unsigned long long*)&self->unk04) = 0;
+    // float defaults stored as raw bits (0x42C80000 is 100.0f)
+    self->unk0C = 0x44D48000u;
+    self->unk10 = 0x42C80000u;
+    self->unk50 = value;
+    self->unk40 = flag;
+    MarkupParser_FeedText(self, text);
     return self;
 }

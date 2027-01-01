@@ -140,7 +140,7 @@ struct NiControllerManager : public NiTimeController {
     SKD_METHOD NiControllerManager* Construct(NiObjectNET* target /* src: GUESS (medium) */, bool cumulative /* src: GUESS (high) */);           // sub_140f4fa80
     SKD_METHOD void Destruct();                         // sub_140f4fce0
     SKD_METHOD bool AddAllSequencesFromFile(char* ctx /* src: GUESS (low) */); // sub_140f50050
-    SKD_METHOD long long RemoveSequence(void* const* keySrc /* src: GUESS (medium) */, volatile long** refOut /* src: GUESS (medium) */);    // sub_140f50310
+    __declspec(noinline) long long RemoveSequence(void* const* keySrc /* src: GUESS (medium) */, volatile long** refOut /* src: GUESS (medium) */);    // sub_140f50310
     SKD_METHOD void RemoveAllSequences();               // sub_140f507a0
     SKD_METHOD unsigned char DeactivateSequenceAndRemoveFromActive(NiControllerSequence* obj /* src: GUESS (low) */); // sub_140f50860
     SKD_METHOD char StopBlendFromSequence(void* const* nameA /* src: GUESS (medium) */, void* const* nameB /* src: GUESS (medium) */, float updateTime /* src: GUESS (low) */); // sub_140f50fd0

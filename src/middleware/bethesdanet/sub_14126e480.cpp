@@ -8,9 +8,9 @@ extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" __int64 sub_14126e480(void** self) {
+extern "C" __int64 sub_14126e480(void** self) throw(...) {
     __int64 result;
-    try {
+    {
         void* bufferBegin = self[0];
         if (bufferBegin) {
             std_Destroy_range_64e70(bufferBegin, self[1], self);
@@ -24,7 +24,5 @@ extern "C" __int64 sub_14126e480(void** self) {
             return 0;
         }
         return result;
-    } catch (...) {
-        throw;
     }
 }

@@ -7,14 +7,10 @@
 
 extern "C" void* DAT_1431f4e00;
 
-extern "C" void sub_14178e1d0() {
-  try {
+extern "C" void sub_14178e1d0() noexcept {
     NiRefObject* p = (NiRefObject*)NiPointer_NiTexture_BGSDistantTreeBlock_spAtlasTexture;  // src: GUESS (confidence: low) (read off the code: p -> NiRefObject)
     if (p) {
-      if (_InterlockedExchangeAdd((volatile long*)&p->_refCount, -1) == 1)
-        ((NiRefObject*)p)->DeleteThis();
+  if (_InterlockedExchangeAdd((volatile long*)&p->_refCount, -1) == 1)
+    ((NiRefObject*)p)->DeleteThis();
     }
-  } catch (...) {
-    throw;
-  }
 }

@@ -9,12 +9,12 @@
 #include "skd_ints.h"
 
 struct Struct_1411f6c20;  // classhdr: method type
-struct Struct_141207fd0;  // classhdr: method type
+struct BSPathingLocation;
 struct PathManagerImpl {
     SKD_METHOD char BuildPath(void** taskData /* src: GUESS (low) */, void** taskArg /* src: GUESS (low) */); // sub_1411f56a0
     SKD_METHOD void Update(void* pool__p);              // sub_1411f59b0
     SKD_METHOD unsigned GetRayCastPath(unsigned long long* keyPtr /* src: GUESS (medium) */, uint64_t startLocation /* src: GUESS (low) */, uint64_t endLocation /* src: GUESS (low) */, Struct_1411f6c20* pathNodes /* src: GUESS (low) */); // sub_1411f5e60
-    SKD_METHOD unsigned int GetRayCastPathToNavmesh(unsigned long long* keyPtr /* src: GUESS (medium) */, __int64 ctxA /* src: GUESS (low) */, Struct_141207fd0* ctxB /* src: GUESS (low) */, Struct_1411f6c20* ctxC /* src: GUESS (low) */, unsigned char flag /* src: GUESS (low) */); // sub_1411f5f80
+    SKD_METHOD unsigned int GetRayCastPathToNavmesh(unsigned long long* keyPtr /* src: GUESS (medium) */, __int64 ctxA /* src: GUESS (low) */, BSPathingLocation* ctxB /* src: GUESS (low) */, Struct_1411f6c20* ctxC /* src: GUESS (low) */, unsigned char flag /* src: GUESS (low) */); // sub_1411f5f80
     SKD_METHOD unsigned RequestPause();                 // sub_1411f60b0
     SKD_METHOD void Pause();                            // sub_1411f6150
     SKD_METHOD bool Resume();                           // sub_1411f6230
@@ -36,7 +36,11 @@ struct PathManagerImpl {
     unsigned char _pad_3C[0x4];
     unsigned char updateSpinLock[0x8];       // 40  // src: FO4_PDB (confidence: medium) PathManagerImpl::UpdateSpinLock (outer lock taken by cancel and pause, as Fallout 4 takes its update lock)
     uint32_t requestPauseCount;              // 48  // src: FO4_PDB (confidence: high) PathManagerImpl::uiRequestPauseCount (raised by RequestPause and lowered by Resume)
-    unsigned char _pad_4C[0x1044];
+    unsigned char _pad_4C[0x4];
+    void* unk50;                             // 50  // src: SHAPE (read by the update of the manager)
+    unsigned char _pad_58[0x818];
+    void* unk870;                            // 870  // src: SHAPE
+    unsigned char _pad_878[0x818];
     uint32_t requestDataMapLock;             // 1090  // src: FO4_PDB (confidence: high) PathManagerImpl::RequestDataMapLock (read and write lock around the request data table)
     unsigned char _pad_1094[0x4];
     clib::BSTScatterTable requestToTaskletDataMap;    // 1098  BSTScatterTable  // src: FO4_PDB (confidence: high) PathManagerImpl::RequestToTaskletDataMap (bucket count of the request table)

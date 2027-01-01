@@ -134,17 +134,13 @@ extern "C" char desc_1420e0570[];
 // sub_140272440: TESLevSpell ctor (base init, member at +0x30, vtables, flag byte 0x52, post-init call).
 TESLevSpell* TESLevSpell::Construct() {
     SKD_FN(140272440);
-    try {
-        this->TESBoundObject::Construct();
-        // +0x30 is the TESLeveledList sub-object, initialised in place
-        TESLeveledList_ctor((char*)&static_cast<TESLeveledList&>(*this));
-        (*(void**)this) = TESLevSpell_vftable;
-        (*(void**)&static_cast<TESLeveledList&>(*this)) = TESLevSpell_vftable_TESLeveledList;
-        this->formType = 0x52;
-        TESForm_SetInitialized((char*)this, (char*)1);
-    } catch (...) {
-        throw;
-    }
+    this->TESBoundObject::Construct();
+    // +0x30 is the TESLeveledList sub-object, initialised in place
+    TESLeveledList_ctor((char*)&static_cast<TESLeveledList&>(*this));
+    (*(void**)this) = TESLevSpell_vftable;
+    (*(void**)&static_cast<TESLeveledList&>(*this)) = TESLevSpell_vftable_TESLeveledList;
+    this->formType = 0x52;
+    TESForm_SetInitialized((char*)this, (char*)1);
     return this;
 }
 
@@ -152,15 +148,11 @@ TESLevSpell* TESLevSpell::Construct() {
 // sub_1402724b0: TESLevSpell-style dtor body: set vptrs, base/member teardown, tail-call sub_140276980.
 void TESLevSpell::Destruct() {
     SKD_FN(1402724b0);
-    try {
-        // vptr at 0x00 is TESLevSpell's, the one at 0x30 is the embedded TESLeveledList base's
-        (*(void**)this) = TESLevSpell_vftable;
-        (*(void**)&static_cast<TESLeveledList&>(*this)) = TESLevSpell_vftable_TESLeveledList;
-        TESForm_ClearData(this);
-        ((TESLeveledList*)&(*(void**)&static_cast<TESLeveledList&>(*this)))->Destruct();
-    } catch (...) {
-        throw;
-    }
+    // vptr at 0x00 is TESLevSpell's, the one at 0x30 is the embedded TESLeveledList base's
+    (*(void**)this) = TESLevSpell_vftable;
+    (*(void**)&static_cast<TESLeveledList&>(*this)) = TESLevSpell_vftable_TESLeveledList;
+    TESForm_ClearData(this);
+    ((TESLeveledList*)&(*(void**)&static_cast<TESLeveledList&>(*this)))->Destruct();
     TESObject_dtor_76980((void**)this);
 }
 

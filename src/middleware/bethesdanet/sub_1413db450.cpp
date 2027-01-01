@@ -16,19 +16,15 @@ extern "C" char DAT_143356368[];
 extern "C" char DAT_143356370[];
 
 extern "C" void sub_1413db450(Struct_1413db450_self* self) noexcept {
-    try {
-        void* v2 = self->entriesBegin;
-        if (v2) {
-            if (*(void**)g_bnet_ModDetails_dtor_pItem) {
-                void* fn = *(void**)g_bnet_ModDetails_dtor_ptr;
-                if (fn)
-                    ((void (*)(void*))fn)(v2);
-            }
-            self->entriesBegin = 0;
-            self->entriesEnd = 0;
-            self->capacityEnd = 0;
+    void* v2 = self->entriesBegin;
+    if (v2) {
+        if (*(void**)g_bnet_ModDetails_dtor_pItem) {
+            void* fn = *(void**)g_bnet_ModDetails_dtor_ptr;
+            if (fn)
+                ((void (*)(void*))fn)(v2);
         }
-    } catch (...) {
-        throw;
+        self->entriesBegin = 0;
+        self->entriesEnd = 0;
+        self->capacityEnd = 0;
     }
 }

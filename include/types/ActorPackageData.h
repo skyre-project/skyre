@@ -42,7 +42,7 @@ struct ActorPackageData {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD ActorPackageData* DeletingDtor(unsigned int flags /* src: GUESS (low) */);       // sub_1404a21e0
-    static SKD_METHOD void* CreateActorPackageDataFromType(int typeId /* src: GUESS (medium) */); // sub_1406e1210
+    static __declspec(noinline) void* CreateActorPackageDataFromType(int typeId /* src: GUESS (medium) */); // sub_1406e1210
 };
 
 static_assert(sizeof(ActorPackageData) == 0x8, "ActorPackageData layout");

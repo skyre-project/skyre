@@ -45,87 +45,82 @@ extern "C" void InitBSStringArrayDefault(BSArr*, unsigned first, unsigned count)
 
 static inline const char* cstr(const BSStr* s) { return s->data ? s->data : ""; }
 
-extern "C" bool sub_14010dd10(BSArr* src, BSArr* dst)
-{
-    try {
-        unsigned* pSize = &dst->size;
-        unsigned n = src->size;
+extern "C" bool sub_14010dd10(BSArr* src, BSArr* dst) throw(...) {
+    unsigned* pSize = &dst->size;
+    unsigned n = src->size;
 
-        if (*pSize >= n) {
-            unsigned i = 0;
-            if (n != 0) {
-                BSStr* p = src->data;
-                BSStr* end = p + n;
-                if (p != end) {
-                    do {
-                        unsigned idx = i++;
-                        BSString_Set_0d710(&dst->data[idx], cstr(p), 0);
-                        ++p;
-                    } while (p != end);
-                    n = src->size;
-                }
-                if (n != 0) {
-                    unsigned have = *pSize;
-                    if (n != have) {
-                        if (dst->capacity < n) {
-                            bool ok;
-                            if (dst->capacity == 0)
-                                ok = BSTArrayHeapAllocator_Allocate(dst, n, 0x10);
-                            else
-                                ok = BSTArrayHeapAllocator_Reallocate(dst, n, have, 0, 0, 0x10);
-                            if (!ok) return true;
-                            have = *pSize;
-                        } else if (n < have) {
-                            FreeEntryRange(dst, n, have - n);
-                            *pSize = n;
-                            return true;
-                        }
-                        InitBSStringArrayDefault(dst, have, n - have);
-                    }
-                    *pSize = n;
-                    return true;
-                }
-            }
-        } else {
-            if (dst->capacity < n) {
-                AllocFunctor f(dst);
-                if (!BSTArrayBase_SetAllocSize(pSize, &f, dst->capacity, n, 0x10))
-                    return false;
-            }
-            unsigned have = *pSize;
-            unsigned i = 0;
-            if (src->size == 0) return true;
+    if (*pSize >= n) {
+        unsigned i = 0;
+        if (n != 0) {
             BSStr* p = src->data;
-            BSStr* end = p + src->size;
-            for (; p != end; ++p) {
-                if (i < have) {
+            BSStr* end = p + n;
+            if (p != end) {
+                do {
                     unsigned idx = i++;
                     BSString_Set_0d710(&dst->data[idx], cstr(p), 0);
-                } else {
-                    BSStringArray_AppendString_0dad0(dst, p);
-                }
+                    ++p;
+                } while (p != end);
+                n = src->size;
             }
-            return true;
-        }
-        // source is empty: release every element's buffer
-        BSStr* e = dst->data;
-        if (e != 0 && *pSize != 0) {
-            unsigned long long c = *pSize;
-            do {
-                char* d = e->data;
-                if (d != 0) {
-                    MMFree(d);
-                    e->data = 0;
+            if (n != 0) {
+                unsigned have = *pSize;
+                if (n != have) {
+                    if (dst->capacity < n) {
+                        bool ok;
+                        if (dst->capacity == 0)
+                            ok = BSTArrayHeapAllocator_Allocate(dst, n, 0x10);
+                        else
+                            ok = BSTArrayHeapAllocator_Reallocate(dst, n, have, 0, 0, 0x10);
+                        if (!ok) return true;
+                        have = *pSize;
+                    } else if (n < have) {
+                        FreeEntryRange(dst, n, have - n);
+                        *pSize = n;
+                        return true;
+                    }
+                    InitBSStringArrayDefault(dst, have, n - have);
                 }
-                ++e;
-                --c;
-            } while (c != 0);
-            *pSize = n;
-            return true;
+                *pSize = n;
+                return true;
+            }
         }
+    } else {
+        if (dst->capacity < n) {
+            AllocFunctor f(dst);
+            if (!BSTArrayBase_SetAllocSize(pSize, &f, dst->capacity, n, 0x10))
+                return false;
+        }
+        unsigned have = *pSize;
+        unsigned i = 0;
+        if (src->size == 0) return true;
+        BSStr* p = src->data;
+        BSStr* end = p + src->size;
+        for (; p != end; ++p) {
+            if (i < have) {
+                unsigned idx = i++;
+                BSString_Set_0d710(&dst->data[idx], cstr(p), 0);
+            } else {
+                BSStringArray_AppendString_0dad0(dst, p);
+            }
+        }
+        return true;
+    }
+    // source is empty: release every element's buffer
+    BSStr* e = dst->data;
+    if (e != 0 && *pSize != 0) {
+        unsigned long long c = *pSize;
+        do {
+            char* d = e->data;
+            if (d != 0) {
+                MMFree(d);
+                e->data = 0;
+            }
+            ++e;
+            --c;
+        } while (c != 0);
         *pSize = n;
         return true;
-    } catch (...) {
-        throw;
     }
+    *pSize = n;
+    return true;
 }

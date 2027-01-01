@@ -24,18 +24,14 @@ struct AllocFunctor {
 }
 
 // BSTArray layout: +0 data, +8 capacity, +0x10 count; elem size 8 (pointer array)
-extern "C" bool sub_1409053f0(clib::BSTArray<void>* array /* src: GUESS (medium) */, unsigned index /* src: GUESS (medium) */, Struct_1409053f0_value* value /* src: GUESS (medium) */) {
-    try {
-        AllocFunctor alloc;  // src: GUESS (medium) allocator callback passed to the grow helper
-        alloc.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        alloc.owner = (char*)array;
-        bool ok = BSTArrayBase_InsertUninitialized(&array->size, &alloc, array->data, array->capacity, index, 8);  // src: GUESS (high) success flag from grow helper
-        if (ok) {
-            u64 idx = index;
-            ((void**)array->data)[idx] = value->unk00;
-        }
-        return ok;  // src: GUESS (low)
-    } catch (...) {
-        throw;
+extern "C" bool sub_1409053f0(clib::BSTArray<void>* array /* src: GUESS (medium) */, unsigned index /* src: GUESS (medium) */, Struct_1409053f0_value* value /* src: GUESS (medium) */) throw(...) {
+    AllocFunctor alloc;  // src: GUESS (medium) allocator callback passed to the grow helper
+    alloc.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+    alloc.owner = (char*)array;
+    bool ok = BSTArrayBase_InsertUninitialized(&array->size, &alloc, array->data, array->capacity, index, 8);  // src: GUESS (high) success flag from grow helper
+    if (ok) {
+        u64 idx = index;
+        ((void**)array->data)[idx] = value->unk00;
     }
+    return ok;  // src: GUESS (low)
 }

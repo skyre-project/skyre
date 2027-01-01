@@ -51,42 +51,38 @@ extern "C" char DAT_141820be0[];
 extern "C" void* DAT_1431def00;
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" char* sub_1402b4cf0(Struct_1402b4cf0_a1* physicsData /* src: GUESS (medium) */) {
-    try {
-        Struct_1402b4cf0_v2* cursor = (Struct_1402b4cf0_v2*)&physicsData->niPointers;
-        int remaining = 4;
-        EHVectorConstructorIterator(&physicsData->niPointers, 8, 4,
-                                    (void(__cdecl*)(void*))sub_1402b5ed0,
-                                    (void(__cdecl*)(void*))NiPointerRelease_b5fc0);
-        physicsData->unk4880 = 0;
-        physicsData->minBound = 0x7F7FFFFF;
-        physicsData->maxBound = 0xFF7FFFFF;
-        hkpMoppCode* r = (hkpMoppCode*)&physicsData->moppCode;
-        *(unsigned int*)&r->memSizeAndFlags = 0x1FFFF;
-        *(void**)r = hkpMoppCode_vftable;
-        _mm_storeu_si128((__m128i*)&r->info, _mm_setzero_si128());
-        r->data.data = 0;
-        r->data.size = 0;
-        r->data.capacityAndFlags = 0x80000000;
-        r->buildType = 2;
-        physicsData->unk49B0 = 0;
-        physicsData->unk49B8 = 0;
-        physicsData->unk49C0 = 0;
-        do {
-            *(unsigned long long*)((char*)cursor - 0x4860) = 0;
-            volatile long* oldRef = *(volatile long**)cursor;
-            if (oldRef) {
-                *(void**)cursor = 0;
-                if (_InterlockedExchangeAdd(oldRef + 2, -1) == 1)
-                    (*(void (**)(void*))(*(char**)oldRef + 8))((void*)oldRef);
-            }
-            cursor->pDefText = pDefText;
-            cursor = (Struct_1402b4cf0_v2*)((Struct_1402b4cf0_v2_2*)cursor)->nextSlot;
-            --remaining;
-        } while (remaining);
-        r->AddReference();
-        return (char*)physicsData;
-    } catch (...) {
-        throw;
-    }
+extern "C" char* sub_1402b4cf0(Struct_1402b4cf0_a1* physicsData /* src: GUESS (medium) */) throw(...) {
+    Struct_1402b4cf0_v2* cursor = (Struct_1402b4cf0_v2*)&physicsData->niPointers;
+    int remaining = 4;
+    EHVectorConstructorIterator(&physicsData->niPointers, 8, 4,
+                                (void(__cdecl*)(void*))sub_1402b5ed0,
+                                (void(__cdecl*)(void*))NiPointerRelease_b5fc0);
+    physicsData->unk4880 = 0;
+    physicsData->minBound = 0x7F7FFFFF;
+    physicsData->maxBound = 0xFF7FFFFF;
+    hkpMoppCode* r = (hkpMoppCode*)&physicsData->moppCode;
+    *(unsigned int*)&r->memSizeAndFlags = 0x1FFFF;
+    *(void**)r = hkpMoppCode_vftable;
+    _mm_storeu_si128((__m128i*)&r->info, _mm_setzero_si128());
+    r->data.data = 0;
+    r->data.size = 0;
+    r->data.capacityAndFlags = 0x80000000;
+    r->buildType = 2;
+    physicsData->unk49B0 = 0;
+    physicsData->unk49B8 = 0;
+    physicsData->unk49C0 = 0;
+    do {
+        *(unsigned long long*)((char*)cursor - 0x4860) = 0;
+        volatile long* oldRef = *(volatile long**)cursor;
+        if (oldRef) {
+            *(void**)cursor = 0;
+            if (_InterlockedExchangeAdd(oldRef + 2, -1) == 1)
+                (*(void (**)(void*))(*(char**)oldRef + 8))((void*)oldRef);
+        }
+        cursor->pDefText = pDefText;
+        cursor = (Struct_1402b4cf0_v2*)((Struct_1402b4cf0_v2_2*)cursor)->nextSlot;
+        --remaining;
+    } while (remaining);
+    r->AddReference();
+    return (char*)physicsData;
 }

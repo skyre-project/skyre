@@ -15,7 +15,7 @@
 #include <intrin.h>
 #include <string.h>
 #include "types/ExtraLeveledCreature.h"
-#include "types/Struct_1405d8d20.h"
+#include "types/NonActorMagicCaster.h"
 #include "types/ExtraFactionChanges.h"
 #include "types/ExtraDismemberedLimbs.h"
 #include "skd_ints.h"
@@ -819,7 +819,7 @@ extern "C" void sub_140175910(char* list, BGSLoadGameBuffer* buf) {
             }
             case 0x31: {
                 if (!present[type]) {
-                    Struct_1405d8d20* m = (Struct_1405d8d20*)MemoryManager_Allocate_0b9f0(0x68);
+                    NonActorMagicCaster* m = (NonActorMagicCaster*)MemoryManager_Allocate_0b9f0(0x68);
                     char* e = 0;
                     if (m != 0) e = (char*)NonActorMagicCaster_ctor_d8d20(m);
                     x = ADD(e);

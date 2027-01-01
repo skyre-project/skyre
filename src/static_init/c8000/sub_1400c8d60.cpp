@@ -1,18 +1,10 @@
-// name: StaticInit_RegisterMoveToOwnEditorLocFunctor  // src: GUESS (confidence: high) (registers the script functor at 1420bcc38 (MoveToOwnEditorLocFunctor by its cleanup) under number 1)
-// sub_1400c8d60 -- static-initializer thunk: one-shot init helper call(s) on a global, then register the
-// global's atexit destructor. -2 EH frame modelled as try/catch(...){throw;} (small leaf thunk).
-#include <stdlib.h>
-#include "global_names.h"
+// name: SkyrimScript::ConcreteDelayFunctorFactory<MoveToOwnEditorLocFunctor, 1>::StaticInit  // src: EXE (the object it constructs is the static one of SkyrimScript::ConcreteDelayFunctorFactory<MoveToOwnEditorLocFunctor, 1>, by its RTTI)
+#include "delay_functor_factory.h"
 
-extern "C" void SkyrimScript_DelayFunctorFactory_RegisterFactory(unsigned int n, void* desc);  // 1409b2970
-extern "C" void dtor_1417af800(void);
-extern "C" char DAT_1420bcc38[];
+extern "C" char DAT_1419a80a8[];
+extern "C" delay_functor_factory::Factory<1, SkyrimScript_SkyrimScript_MoveToOwnEditorLocFunctor_1_vftable> DAT_1420bcc38;
+extern "C" void SkyrimScript_ConcreteDelayFunctorFactory_dtor_af800();  // 1417af800
 
-extern "C" void sub_1400c8d60(void) {
-  try {
-    SkyrimScript_DelayFunctorFactory_RegisterFactory(0x1, g_SkyrimScript_ConcreteDelayFunctorFactory_SkyrimScript_MoveToOwnEditorLocFunctor_1);
-  } catch (...) {
-    throw;
-  }
-  atexit(dtor_1417af800);
+extern "C" void sub_1400c8d60() {
+    g_SkyrimScript_ConcreteDelayFunctorFactory_SkyrimScript_MoveToOwnEditorLocFunctor_1.ConstructStatic(SkyrimScript_ConcreteDelayFunctorFactory_dtor_af800);
 }

@@ -8,10 +8,10 @@
 #include <stdint.h>
 #include "types/_nested.h"
 
-struct Struct_140819800;
+struct CombatGroup;
 
 struct Struct_1405614a0 {
-    Struct_140819800* unk00;                  // 00
+    CombatGroup* unk00;                  // 00
     void* unk08;                              // 08
     void* unk10;                              // 10
     unsigned char _pad_18[0x10];

@@ -95,15 +95,11 @@ void BGSCameraPathManager::CreateDefaultPath() {
 void BGSCameraPathManager::Destruct_140317ec0() {
     SKD_FN(140317ec0);
     TESIdleForm* self /* src: GUESS (high) */ = (TESIdleForm*)this;
-    try {
-        // Vtable is reset before each member is released.
-        *(void**)&self->conditions.head = NiTArray_BGSCameraPath_Ptr_NiTMallocInterface_BGSCameraPath_Ptr_vftable;
-        crt_NiFree(*(char**)&self->data.loopMin);
-        *(void**)self = NiTLargeArray_TESForm_Ptr_NiTMallocInterface_TESForm_Ptr_vftable;
-        crt_NiFree((char*)self->sourceFiles.array);
-    } catch (...) {
-        throw;
-    }
+    // Vtable is reset before each member is released.
+    *(void**)&self->conditions.head = NiTArray_BGSCameraPath_Ptr_NiTMallocInterface_BGSCameraPath_Ptr_vftable;
+    crt_NiFree(*(char**)&self->data.loopMin);
+    *(void**)self = NiTLargeArray_TESForm_Ptr_NiTMallocInterface_TESForm_Ptr_vftable;
+    crt_NiFree((char*)self->sourceFiles.array);
 }
 
 // sub_140318020  name: BGSCameraPathManager::AddLoadedPath  // src: LE_MAP (?AddLoadedPath@BGSCameraPathManager@@QAEXPAVBGSCameraPath@@@Z, best candidate within its source file (tools: small pool), confidence: medium: score 8.5, 5.0 above the next one)

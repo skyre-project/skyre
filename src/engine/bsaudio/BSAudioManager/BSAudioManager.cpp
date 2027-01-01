@@ -97,7 +97,7 @@ unsigned long BSAudioManager::KillAll(char waitForIdle /* src: GUESS (medium) */
     DWORD startTick;  // src: GUESS (high)
     DWORD sleepMs;  // src: GUESS (high)
     NiAVObject* calleeOut = 0;  // src: GUESS (low)
-    try {
+    {
         this->ComposeMessage(0x1B, 0, 0, 0, &calleeOut, (int*)NiPoint3_ZERO);
         elapsed = GetTickCount();
         startTick = elapsed;
@@ -118,7 +118,5 @@ unsigned long BSAudioManager::KillAll(char waitForIdle /* src: GUESS (medium) */
             } while (elapsed < timeoutMs);
         }
         return elapsed;  // src: GUESS (low)
-    } catch (...) {
-        throw;
     }
 }

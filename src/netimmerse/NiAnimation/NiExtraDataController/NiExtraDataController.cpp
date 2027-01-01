@@ -220,16 +220,12 @@ void NiExtraDataController::PostLinkObject() {
 // NiExtraDataController-style ctor: base init, vptr store, zero +0x50/+0x58, assign from arg at +0x50.
 NiExtraDataController* NiExtraDataController::Construct_140f97200(char** other /* src: GUESS (low) */) {
     SKD_FN(140f97200);
-    try {
-        this->NiSingleInterpController::Construct();
-        (*(void**)this) = NiExtraDataController_vftable;
-        NiFloatExtraData* zero = 0;  // src: GUESS (low) (constant zero reused for two stores)
-        *(void**)&this->extraDataName = zero;
-        this->extraData = zero;  // zero-init; same store as the void* zero
-        BSFixedString_assign_b11e0((char**)&this->extraDataName, other);
-    } catch (...) {
-        throw;
-    }
+    this->NiSingleInterpController::Construct();
+    (*(void**)this) = NiExtraDataController_vftable;
+    NiFloatExtraData* zero = 0;  // src: GUESS (low) (constant zero reused for two stores)
+    *(void**)&this->extraDataName = zero;
+    this->extraData = zero;  // zero-init; same store as the void* zero
+    BSFixedString_assign_b11e0((char**)&this->extraDataName, other);
     return this;
 }
 

@@ -1,5 +1,6 @@
 // CombatProjectileAimController: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatProjectileAimController.h
+#include "static_name_hash.h"
 #include <float.h>
 #include "ref_release.h"
 #include "types/NiAVObject.h"
@@ -400,9 +401,6 @@ struct Struct_14080db80_threadData {
 };
 static_assert(sizeof(Struct_14080db80_threadData) == 0x2A10, "Struct_14080db80_threadData layout");
 }
-extern "C" unsigned int BSCRC32_Hash(const char* s);  // 140854f50
-extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 extern "C" char str_141944680[];
 extern "C" unsigned int DAT_14369a278;
 extern "C" int DAT_1432542c8;
@@ -965,25 +963,21 @@ void CombatProjectileAimController::CalculateAimLocation(TESObjectREFR* target) 
 // CombatAimController deleting-dtor style teardown (sub_14080d5e0)
 CombatProjectileAimController* CombatProjectileAimController::Destruct_14080d5e0(char freeFlags /* src: GUESS (medium) */) {
     SKD_FN(14080d5e0);
-    try {
-        // BSFixedString::Release on the embedded string at unkC8
-        BSFixedString_Release(&this->fireNodeName);
-        NiRefObject* refCounted = (NiRefObject*)this->fireNode;  // src: GUESS (low)
-        if (refCounted && _InterlockedExchangeAdd((volatile long*)&refCounted->_refCount, -1) == 1)
-            refCounted->DeleteThis();
-        // reset vtable to the base-class layout before detaching from the owner
-        (*(void**)this) = CombatAimController_vftable;
-        CombatController* owner = this->combatController;  // src: GUESS (low)
-        if (owner)
-            // Actor::RemoveCombatAimController(owner, this)
-            owner->RemoveAimController(this);
-        (*(void**)this) = CombatAimControllerBase_vftable;
-        NiRefObject_dtor_54f30(this);
-        if (freeFlags & 1)
-            ((void (*)(void*, unsigned long long))operator_delete_sized)(this, 0xd0);
-    } catch (...) {
-        throw;
-    }
+    // BSFixedString::Release on the embedded string at unkC8
+    BSFixedString_Release(&this->fireNodeName);
+    NiRefObject* refCounted = (NiRefObject*)this->fireNode;  // src: GUESS (low)
+    if (refCounted && _InterlockedExchangeAdd((volatile long*)&refCounted->_refCount, -1) == 1)
+        refCounted->DeleteThis();
+    // reset vtable to the base-class layout before detaching from the owner
+    (*(void**)this) = CombatAimController_vftable;
+    CombatController* owner = this->combatController;  // src: GUESS (low)
+    if (owner)
+        // Actor::RemoveCombatAimController(owner, this)
+        owner->RemoveAimController(this);
+    (*(void**)this) = CombatAimControllerBase_vftable;
+    NiRefObject_dtor_54f30(this);
+    if (freeFlags & 1)
+        ((void (*)(void*, unsigned long long))operator_delete_sized)(this, 0xd0);
     return this;
 }
 
@@ -1229,25 +1223,10 @@ void CombatProjectileAimController::CalculateReleaseLocation(const float* inPos 
 }
 
 // sub_14080db80  name: CombatProjectileAimController::GetObjectType  // src: LE_MAP (?GetObjectType@CombatProjectileAimController@@UBEIXZ, matched by vtable slot 0x2 of CombatProjectileAimController)
-// sub_14080db80: per-thread TLS generation check; one-time init of dword_1432542C4 via sub_140854f50 guarded by _Init_thread.
 unsigned CombatProjectileAimController::GetObjectType_14080db80() {
     SKD_FN(14080db80);
-    try {
-        unsigned tlsSlot = g_tls_index;  // src: GUESS (medium) index into the TLS block table
-        ModuleTlsBlock** tlsBlocks = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) TEB->ThreadLocalStoragePointer
-        Struct_14080db80_threadData* threadData = (Struct_14080db80_threadData*)tlsBlocks[tlsSlot];  // src: GUESS (low) this thread's TLS block
-        // Fast path: the cached generation is still current for this thread.
-        if (CombatProjectileAimController_GetObjectType_0db80_guard <= threadData->initThreadEpoch)
-            return CombatProjectileAimController_GetObjectType_0db80_static_int;
-        crt_Init_thread_header(&CombatProjectileAimController_GetObjectType_0db80_guard);
-        if (CombatProjectileAimController_GetObjectType_0db80_guard != -1)
-            return CombatProjectileAimController_GetObjectType_0db80_static_int;
-        CombatProjectileAimController_GetObjectType_0db80_static_int = BSCRC32_Hash(str_CombatProjectileAimController);
-        crt_Init_thread_footer(&CombatProjectileAimController_GetObjectType_0db80_guard);
-        return CombatProjectileAimController_GetObjectType_0db80_static_int;
-    } catch (...) {
-        throw;
-    }
+    static const unsigned type = BSCRC32_Hash("CombatProjectileAimController");
+    return type;
 }
 
 // sub_14080c230  name: CombatProjectileAimController::UpdateAimPoint  // src: GUESS (confidence: medium) (adds +0x8C..0x94 offset into +0x18..0x20 position, resets and sets status flags at +0x3C)

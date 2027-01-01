@@ -1,5 +1,6 @@
 // CombatMagicCasterBoundItem: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatMagicCasterBoundItem.h
+#include "static_name_hash.h"
 #include "types/CombatInventoryItemMagic.h"
 #include "types/CombatController.h"
 #include "types/MagicItem.h"
@@ -87,9 +88,6 @@ static_assert(sizeof(Struct_140850870_moduleTls) == 0x2A10, "Struct_140850870_mo
 extern "C" int DAT_143254714;
 extern "C" unsigned DAT_143254710;
 extern "C" unsigned int DAT_14369a278;
-extern "C" unsigned int BSCRC32_Hash(const char* s);  // 140854f50
-extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 
 // sub_140836e00  name: CombatMagicCasterBoundItem::CheckStartCast  // src: COMMONLIB (vtable slot 0x6: bool CheckStartCast(CombatController* a_combatController) override)
 // sub_140836e00: conditional handle resolve + two predicate checks; releases the handle's refcounted sub-object on exit.
@@ -231,25 +229,8 @@ bool CombatMagicCasterBoundItem::CheckShouldEquip(CombatController* apCombatCont
 }
 
 // sub_140850870  name: CombatMagicCasterBoundItem::GetObjectType  // src: LE_MAP (?GetObjectType@CombatMagicCasterBoundItem@@UBEIXZ, LE matcher vtable pair, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 3)
-// sub_140850870: thread-safe static init of a string-keyed cached id (TLS-guarded magic static)
 unsigned CombatMagicCasterBoundItem::GetObjectType_140850870() {
     SKD_FN(140850870);
-    unsigned tlsSlot = g_tls_index;  // src: GUESS (medium) index of this module's TLS slot
-    char* threadTls = (char*)__readgsqword(0x58);  // src: GUESS (high) thread TLS array from gs:[0x58]
-    Struct_140850870_moduleTls* moduleTls = (Struct_140850870_moduleTls*)*(char**)(threadTls + (size_t)tlsSlot * 8);  // src: GUESS (medium) per-module TLS block
-    // Fast path: init generation already reached, return cached id.
-    if (CombatMagicCasterBoundItem_GetObjectType_50870_guard <= moduleTls->initThreadEpoch) {
-        return CombatMagicCasterBoundItem_GetObjectType_50870_static_int;
-    }
-    try {
-        crt_Init_thread_header(&CombatMagicCasterBoundItem_GetObjectType_50870_guard);
-        if (CombatMagicCasterBoundItem_GetObjectType_50870_guard != -1) {
-            return CombatMagicCasterBoundItem_GetObjectType_50870_static_int;
-        }
-        CombatMagicCasterBoundItem_GetObjectType_50870_static_int = BSCRC32_Hash("CombatMagicCasterBoundItem");
-        crt_Init_thread_footer(&CombatMagicCasterBoundItem_GetObjectType_50870_guard);
-    } catch (...) {
-        throw;
-    }
-    return CombatMagicCasterBoundItem_GetObjectType_50870_static_int;
+    static const unsigned type = BSCRC32_Hash("CombatMagicCasterBoundItem");
+    return type;
 }

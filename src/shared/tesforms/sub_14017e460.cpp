@@ -18,20 +18,16 @@ struct Struct_14017e460_arrayRef {
 };
 static_assert(sizeof(Struct_14017e460_arrayRef) == 0x8, "Struct_14017e460_arrayRef layout");
 }
-extern "C" void sub_14017e460(Struct_14017e460_arrayRef* arrayRef /* src: GUESS (medium) */, unsigned int firstIndex /* src: GUESS (high) */, unsigned int count /* src: GUESS (high) */) {
-    try {
-        if (count) {
-            unsigned long long* records = (unsigned long long*)(arrayRef->entries)[firstIndex].unk00;  // src: GUESS (medium)
-            s64 remaining = count;  // src: GUESS (medium)
-            do {
-                records[0] = 0;
-                records[1] = 0;
-                records[2] = 0;
-                records += 3;
-                --remaining;
-            } while (remaining);
-        }
-    } catch (...) {
-        throw;
+extern "C" void sub_14017e460(Struct_14017e460_arrayRef* arrayRef /* src: GUESS (medium) */, unsigned int firstIndex /* src: GUESS (high) */, unsigned int count /* src: GUESS (high) */) throw(...) {
+    if (count) {
+        unsigned long long* records = (unsigned long long*)(arrayRef->entries)[firstIndex].unk00;  // src: GUESS (medium)
+        s64 remaining = count;  // src: GUESS (medium)
+        do {
+            records[0] = 0;
+            records[1] = 0;
+            records[2] = 0;
+            records += 3;
+            --remaining;
+        } while (remaining);
     }
 }

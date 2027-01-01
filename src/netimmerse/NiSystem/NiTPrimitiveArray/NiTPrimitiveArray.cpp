@@ -186,14 +186,10 @@ void* NiTPrimitiveArray::DeletingDtor_BGSCameraPath(unsigned int freeFlag /* src
     SKD_FN(1403184f0);
     NiTPrimitiveArray* obj /* src: GUESS (medium) */ = this;
     void** self = (void**)obj;  // src: GUESS (low)
-    try {
-        self[0] = NiTArray_BGSCameraPath_Ptr_NiTMallocInterface_BGSCameraPath_Ptr_vftable;
-        crt_NiFree((char*)self[1]);
-        if ((freeFlag & 1) != 0)
-            operator_delete_sized(obj, 0x18);
-    } catch (...) {
-        throw;
-    }
+    self[0] = NiTArray_BGSCameraPath_Ptr_NiTMallocInterface_BGSCameraPath_Ptr_vftable;
+    crt_NiFree((char*)self[1]);
+    if ((freeFlag & 1) != 0)
+        operator_delete_sized(obj, 0x18);
     return obj;  // src: GUESS (low)
 }
 
@@ -273,14 +269,10 @@ NiTPrimitiveArray* NiTPrimitiveArray::DeletingDtor_Char(unsigned int flag /* src
     SKD_FN(140f1af80);
     NiTPrimitiveArray* self = this;
     ArrHdr* hdr = (ArrHdr*)self;  // src: GUESS (medium) (header view of self: vtable at +0, buffer at +8)
-    try {
-        hdr->vt = NiTArray_char_Ptr_NiTMallocInterface_char_Ptr_vftable;
-        crt_NiFree(hdr->buf);
-        if (flag & 1)
-            operator_delete_sized(self, 0x18);
-    } catch (...) {
-        throw;
-    }
+    hdr->vt = NiTArray_char_Ptr_NiTMallocInterface_char_Ptr_vftable;
+    crt_NiFree(hdr->buf);
+    if (flag & 1)
+        operator_delete_sized(self, 0x18);
     return self;
 }
 
@@ -289,15 +281,11 @@ NiTPrimitiveArray* NiTPrimitiveArray::DeletingDtor_Char(unsigned int flag /* src
 void* NiTPrimitiveArray::DeletingDtor_NiBoundingVolume(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140f3e2a0);
     Struct_140f3e2a0_obj* obj = (Struct_140f3e2a0_obj*)this;  // src: GUESS (medium)
-    try {
-        obj->vtbl = NiTArray_NiBoundingVolume_Ptr_NiTMallocInterface_NiBoundingVolume_Ptr_vftable;
-        crt_NiFree(obj->elements);  // src: GUESS (low)
-        // bit 0 of flags requests freeing the object itself (size 0x18)
-        if (flags & 1)
-            operator_delete_sized(obj, 0x18);
-    } catch (...) {
-        throw;
-    }
+    obj->vtbl = NiTArray_NiBoundingVolume_Ptr_NiTMallocInterface_NiBoundingVolume_Ptr_vftable;
+    crt_NiFree(obj->elements);  // src: GUESS (low)
+    // bit 0 of flags requests freeing the object itself (size 0x18)
+    if (flags & 1)
+        operator_delete_sized(obj, 0x18);
     return obj;  // src: GUESS (low)
 }
 
@@ -306,15 +294,11 @@ void* NiTPrimitiveArray::DeletingDtor_NiBoundingVolume(unsigned int flags /* src
 NiTPrimitiveArray* NiTPrimitiveArray::DeletingDtor_BSAnimReceiverType(unsigned int freeFlag /* src: GUESS (medium) */) {
     SKD_FN(140f6a740);
     NiTPrimitiveArray* self /* src: GUESS (medium) */ = this;
-    try {
-        *(char**)self = NiTArray_BSAnimNoteListener_BSAnimReceiverType_Ptr_vftable;  // reset vtable to the NiTPrimitiveArray vtable
-        crt_NiFree(*((char**)self + 1));  // destroy the member at +8 (src: GUESS (low))
-        if ((freeFlag & 1) != 0)  // scalar deleting dtor: free only when bit 0 is set
-            operator_delete_sized(self, 0x18);
-        return self;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    *(char**)self = NiTArray_BSAnimNoteListener_BSAnimReceiverType_Ptr_vftable;  // reset vtable to the NiTPrimitiveArray vtable
+    crt_NiFree(*((char**)self + 1));  // destroy the member at +8 (src: GUESS (low))
+    if ((freeFlag & 1) != 0)  // scalar deleting dtor: free only when bit 0 is set
+        operator_delete_sized(self, 0x18);
+    return self;  // src: GUESS (low)
 }
 
 // sub_140fa3cd0  name: NiTPrimitiveArray<NiTObjectArray<NiPointer<NiAVObject> > * __ptr64>::`scalar deleting destructor'  // src: FO4_PDB (NiTPrimitiveArray<NiTObjectArray<NiPointer<NiAVObject> > * __ptr64>::`scalar deleting destructor', vtable sim 0.68)
@@ -322,15 +306,11 @@ NiTPrimitiveArray* NiTPrimitiveArray::DeletingDtor_BSAnimReceiverType(unsigned i
 NiTPrimitiveArray* NiTPrimitiveArray::DeletingDtor_NiTObjectArray(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140fa3cd0);
     Struct_140fa3cd0_self* self /* src: GUESS (high) */ = (Struct_140fa3cd0_self*)this;
-    try {
-        self->vtbl = NiTArray_NiPointer_NiAVObject_Ptr_vftable;
-        crt_NiFree(self->elements);  // src: GUESS (low)
-        // bit 0 of flags requests freeing the 0x18-byte object
-        if (flags & 1)
-            operator_delete_sized(self, 0x18);
-    } catch (...) {
-        throw;
-    }
+    self->vtbl = NiTArray_NiPointer_NiAVObject_Ptr_vftable;
+    crt_NiFree(self->elements);  // src: GUESS (low)
+    // bit 0 of flags requests freeing the 0x18-byte object
+    if (flags & 1)
+        operator_delete_sized(self, 0x18);
     return (NiTPrimitiveArray*)self;  // src: GUESS (low)
 }
 
@@ -352,14 +332,10 @@ NiTPrimitiveArray* NiTPrimitiveArray::DeletingDtor_NiPointer(unsigned int delete
 NiTPrimitiveArray* NiTPrimitiveArray::Destruct_140fed070(char freeSelf /* src: GUESS (medium) */) {
     SKD_FN(140fed070);
     void** self /* src: GUESS (high) */ = (void**)this;
-    try {
-        self[0] = NiTArray_NiNode_Ptr_vftable;
-        crt_NiFree((char*)self[1]);  // src: GUESS (low)
-        if (freeSelf & 1)
-            operator_delete_sized(self, 0x18u);
-    } catch (...) {
-        throw;
-    }
+    self[0] = NiTArray_NiNode_Ptr_vftable;
+    crt_NiFree((char*)self[1]);  // src: GUESS (low)
+    if (freeSelf & 1)
+        operator_delete_sized(self, 0x18u);
     return (NiTPrimitiveArray*)self;  // src: GUESS (low)
 }
 
@@ -409,18 +385,14 @@ NiTPrimitiveArray* NiTPrimitiveArray::DeletingDtor_bool(unsigned int freeFlag /*
 NiTPrimitiveArray* NiTPrimitiveArray::DeletingDtor_Int(unsigned int freeSelf /* src: GUESS (medium) */) {
     SKD_FN(141554be0);
     NiTPrimitiveArray* self /* src: GUESS (high) */ = this;
-    try {
-        // vtable pointer is at offset 0
-        *(void**)self = NiTArray_int_NiTMallocInterface_int_vftable_2;
-        // buffer pointer at +8 is released first
-        crt_NiFree(((Struct_1401c7090_self*)self)->elements);  // src: GUESS (low)
-        // bit 0 of the flag selects whether the object memory itself is freed
-        if ((freeSelf & 1) != 0)
-            operator_delete_sized(self, 0x18);
-        return self;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    // vtable pointer is at offset 0
+    *(void**)self = NiTArray_int_NiTMallocInterface_int_vftable_2;
+    // buffer pointer at +8 is released first
+    crt_NiFree(((Struct_1401c7090_self*)self)->elements);  // src: GUESS (low)
+    // bit 0 of the flag selects whether the object memory itself is freed
+    if ((freeSelf & 1) != 0)
+        operator_delete_sized(self, 0x18);
+    return self;  // src: GUESS (low)
 }
 
 // sub_141554c30  name: NiTPrimitiveArray<ImageSpaceEffect::EffectInput * __ptr64>::`scalar deleting destructor'  // src: FO4_PDB (NiTPrimitiveArray<ImageSpaceEffect::EffectInput * __ptr64>::`scalar deleting destructor', vtable sim 0.68)
@@ -442,15 +414,11 @@ NiTPrimitiveArray* NiTPrimitiveArray::DeletingDtor_EffectInput(unsigned int flag
 NiTPrimitiveArray* NiTPrimitiveArray::DeletingDtor_ImageSpaceEffectParam(unsigned int freeSelf /* src: GUESS (medium) */) {
     SKD_FN(141554c80);
     NiTPrimitiveArray* self /* src: GUESS (high) */ = this;
-    try {
-        *(void**)self = NiTArray_ImageSpaceEffectParam_Ptr_NiTMallocInterface_ImageSpaceEffectParam_Ptr_vftable;  // reset vtable before teardown
-        crt_NiFree(*((char**)self + 1));  // src: GUESS (low)
-        if ((freeSelf & 1) != 0)
-            operator_delete_sized(self, 0x18);  // free the object, size 0x18
-        return self;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    *(void**)self = NiTArray_ImageSpaceEffectParam_Ptr_NiTMallocInterface_ImageSpaceEffectParam_Ptr_vftable;  // reset vtable before teardown
+    crt_NiFree(*((char**)self + 1));  // src: GUESS (low)
+    if ((freeSelf & 1) != 0)
+        operator_delete_sized(self, 0x18);  // free the object, size 0x18
+    return self;  // src: GUESS (low)
 }
 
 // sub_141554cd0  name: NiTPrimitiveArray<ImageSpaceTexture * __ptr64>::`scalar deleting destructor'  // src: FO4_PDB (NiTPrimitiveArray<ImageSpaceTexture * __ptr64>::`scalar deleting destructor', vtable sim 0.68)

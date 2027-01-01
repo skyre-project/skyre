@@ -91,23 +91,6 @@ struct Struct_1414d8f30_owner {
 };
 static_assert(sizeof(Struct_1414d8f30_owner) == 0x30, "Struct_1414d8f30_owner layout");
 }
-namespace {
-// Struct_1414d8f30_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1414d8f30_self {
-    void* pool;                        // 00  src: GUESS (low)
-    unsigned int opcode;                 // 08  src: GUESS (medium)
-    bool isVarargCall;                         // 0C  src: GUESS (low)
-    unsigned char _pad_D[0x3];
-    unsigned int unk10;  // 10
-    unsigned char _pad_14[0x4];
-    void* streamOffset;                        // 18  src: GUESS (medium)
-    bool unk20;                         // 20
-    unsigned char _pad_21[0x7];
-    unsigned char argumentArray[0x10];          // 28  src: GUESS (low)
-    unsigned char argumentCount[0x1];           // 38 only its address is used: extent unknown  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1414d8f30_self) == 0x40, "Struct_1414d8f30_self layout");
-}
 extern "C" char* BSTArrayBase_ctor(void* a);
 extern "C" char* BSTArrayHeapAllocator_ctor(void* a);
 
@@ -221,7 +204,7 @@ void BSScript__UnlinkedTypes__InstructionBuilder::RevertAllArguments() {
 // sub_1414d8f30: init record (ptr, id, flag, zeroed fields, two sub-inits, bump counter at *(*self)+0x28 by 12).
 char* BSScript__UnlinkedTypes__InstructionBuilder::InstructionBuilder(void* owner__p, unsigned id /* src: GUESS (medium) */, bool allowMatch /* src: GUESS (low) */) {
     SKD_FN(1414d8f30);
-    Struct_1414d8f30_self* self = (Struct_1414d8f30_self*)this;
+    BSScript__UnlinkedTypes__InstructionBuilder* self = (BSScript__UnlinkedTypes__InstructionBuilder*)this;
     Struct_1414d8f30_owner* owner /* src: GUESS (low) */ = (Struct_1414d8f30_owner*)owner__p;
     self->pool = owner;
     self->opcode = id;

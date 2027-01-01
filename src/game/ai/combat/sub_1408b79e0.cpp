@@ -26,18 +26,14 @@ static_assert(sizeof(Struct_1408b79e0_self) == 0x40, "Struct_1408b79e0_self layo
 extern "C" char* BSTArrayBase_ctor(void* subObj /* src: GUESS (low) */);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(void* subObj /* src: GUESS (low) */);  // 140ce0cb0
 
-extern "C" char* sub_1408b79e0(Struct_1408b79e0_self* self /* src: GUESS (high) */) {
-    try {
-        Struct_1408b79e0_subObject* subObject = (Struct_1408b79e0_subObject*)&self->entries;  // src: GUESS (medium)
-        self->startTime = -0x800001LL;
-        self->unk10 = 0;
-        BSTArrayHeapAllocator_ctor(subObject);
-        BSTArrayBase_ctor(&subObject->count);
-        self->unk30 = 0;
-        self->unk34 = 0x3f800000u;
-        self->unk38 = 0;
-        return (char*)self;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+extern "C" char* sub_1408b79e0(Struct_1408b79e0_self* self /* src: GUESS (high) */) throw(...) {
+    Struct_1408b79e0_subObject* subObject = (Struct_1408b79e0_subObject*)&self->entries;  // src: GUESS (medium)
+    self->startTime = -0x800001LL;
+    self->unk10 = 0;
+    BSTArrayHeapAllocator_ctor(subObject);
+    BSTArrayBase_ctor(&subObject->count);
+    self->unk30 = 0;
+    self->unk34 = 0x3f800000u;
+    self->unk38 = 0;
+    return (char*)self;  // src: GUESS (low)
 }

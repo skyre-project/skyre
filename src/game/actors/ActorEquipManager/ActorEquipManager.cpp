@@ -1,7 +1,7 @@
 // ActorEquipManager: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ActorEquipManager.h
 #include "types/ActorEquipManager.h"
-#include "types/Struct_1406de5c0.h"
+#include "types/ActorEquipManager.h"
 #include "types/Struct_1406c93b0.h"
 #include "types/Actor.h"
 #include "types/TESForm.h"
@@ -31,8 +31,8 @@
 #include "types/ActorEquipCache.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 extern "C" char ExtraDataList_IsWorn(void* e, char a, int b);  // 140164630
-extern "C" long long ActorEquipManager_GetDesiredEquipSlot(Struct_1406de5c0* a, Actor* b, void* form);  // 1406dd610
-extern "C" void ActorEquipManager_EquipItemInternal(Struct_1406de5c0* a, Actor* b, long long c, void* rec);  // 1406de920
+extern "C" long long ActorEquipManager_GetDesiredEquipSlot(ActorEquipManager* a, Actor* b, void* form);  // 1406dd610
+extern "C" void ActorEquipManager_EquipItemInternal(ActorEquipManager* a, Actor* b, long long c, void* rec);  // 1406de920
 namespace {
 struct Node {
     long long* data;
@@ -47,16 +47,16 @@ struct Rec {
     char f;
 };
 }
-extern "C" void ActorEquipManager_Equip_SpellItem_ptr64_MagicEquipParams(Struct_1406de5c0*, void*, TESForm*, void*);
+extern "C" void ActorEquipManager_Equip_SpellItem_ptr64_MagicEquipParams(ActorEquipManager*, void*, TESForm*, void*);
 extern "C" long long BGSEquipSlot_GetLeftHandSlot();  // 14038fa30
 extern "C" long long BGSEquipSlot_GetRightHandSlot();  // 14038fa40
 extern "C" long long BGSEquipSlot_GetVoiceSlot();  // 14038fa60
-extern "C" void ActorEquipManager_EquipSpell(Struct_1406de5c0*, TESObjectREFR*, SpellItem*, long long);  // 1406dc4f0
+extern "C" void ActorEquipManager_EquipSpell(ActorEquipManager*, TESObjectREFR*, SpellItem*, long long);  // 1406dc4f0
 struct Tmp {
     void* p;
     bool f;
 };
-extern "C" void ActorEquipManager_EquipMagicItem(Struct_1406de5c0*, Actor*, TESForm*, Tmp*);  // 1406dec80
+extern "C" void ActorEquipManager_EquipMagicItem(ActorEquipManager*, Actor*, TESForm*, Tmp*);  // 1406dec80
 namespace {
 // Struct_1406dc610_form: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406dc610_form {
@@ -84,7 +84,7 @@ extern "C" void DisplacedItems_AddDisplacedItem(SavedEquipEntry* list, long long
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* functor, unsigned cap, unsigned elemSize);  // 140ce0a20
 extern "C" void BSScrapArrayAllocator_Deallocate(char* arr);  // 140ce11f0
 extern "C" void BSTArrayBase_dtor_e0ca0(char* base);  // 140ce0ca0
-extern "C" void ActorEquipManager_EquipObject_dc310(Struct_1406de5c0* mgr, Actor* actor, TESBoundObject* object, BaseExtraList* extra, unsigned count, long long slot, unsigned char queue, unsigned char force, unsigned char sounds, unsigned char apply);  // 1406dc310
+extern "C" void ActorEquipManager_EquipObject_dc310(ActorEquipManager* mgr, Actor* actor, TESBoundObject* object, BaseExtraList* extra, unsigned count, long long slot, unsigned char queue, unsigned char force, unsigned char sounds, unsigned char apply);  // 1406dc310
 extern "C" char* DAT_1431df300;
 extern "C" char vtbl_1417e16e8[];
 namespace {
@@ -102,7 +102,7 @@ static_assert(sizeof(Scrap) == 0x20, "scrap array");
 struct PlayerCharacter;
 extern "C" PlayerCharacter* DAT_143230778;
 extern "C" char DAT_14191e1e8[];
-extern "C" void ActorEquipManager_UnequipSpell_dcd30(Struct_1406de5c0* a, Actor* b, void* c, BGSEquipSlot* d);  // 1406dcd30
+extern "C" void ActorEquipManager_UnequipSpell_dcd30(ActorEquipManager* a, Actor* b, void* c, BGSEquipSlot* d);  // 1406dcd30
 extern "C" unsigned long long AIProcess_GetEquippedLeftHand(char* a);  // 1406eb4a0
 extern "C" unsigned long long AIProcess_GetEquippedRightHand(char* a);  // 1406eb4b0
 extern "C" unsigned int sub_140778cb0(char* a);
@@ -114,10 +114,10 @@ struct UnequipVisitor {
 };
 }
 extern "C" unsigned int InventoryEntryData_GetCountDelta(char* a);  // 140228e80
-extern "C" unsigned long long ActorEquipManager_UnequipObject(Struct_1406de5c0* self, Actor* actor, long long item, BaseExtraList* list, unsigned count, long long handSlot, unsigned char queue, unsigned char force, unsigned char silent, unsigned char applyNow, long long slotToReplace);  // 1406dcb00
-extern "C" long long ActorEquipManager_GetDesiredUnequipSlot(Struct_1406de5c0*, Actor*, void*);  // 1406dd720
-extern "C" void ActorEquipManager_FinishEquipItem(Struct_1406de5c0*, Actor*, TESBoundObject*, void*);  // 1406df010
-extern "C" void ActorEquipManager_EquipObject_df550(Struct_1406de5c0*, Actor*, TESShout*, void*);  // 1406df550
+extern "C" unsigned long long ActorEquipManager_UnequipObject(ActorEquipManager* self, Actor* actor, long long item, BaseExtraList* list, unsigned count, long long handSlot, unsigned char queue, unsigned char force, unsigned char silent, unsigned char applyNow, long long slotToReplace);  // 1406dcb00
+extern "C" long long ActorEquipManager_GetDesiredUnequipSlot(ActorEquipManager*, Actor*, void*);  // 1406dd720
+extern "C" void ActorEquipManager_FinishEquipItem(ActorEquipManager*, Actor*, TESBoundObject*, void*);  // 1406df010
+extern "C" void ActorEquipManager_EquipObject_df550(ActorEquipManager*, Actor*, TESShout*, void*);  // 1406df550
 namespace {
 struct Entry {
     TESForm* form;  // src: GUESS (medium)
@@ -211,7 +211,7 @@ extern "C" void Actor_StoreReplacedItemType(Actor*, void*);  // 14067e8d0
 extern "C" void UIUtils_PlayMenuSound_920a0(const char*);  // 1409920a0
 extern "C" void* PlayerCharacter_GetLastOneHandItem(void*, int);  // 140778d60
 extern "C" void PlayerCharacter_SetLastOneHandItem(PlayerCharacter* self, int idx, TESBoundObject* obj);  // 140778cd0
-extern "C" void ActorEquipManager_RestoreLastOneHandItem(Struct_1406de5c0*, void*, SpellItem*, void*);  // 1406dd7b0
+extern "C" void ActorEquipManager_RestoreLastOneHandItem(ActorEquipManager*, void*, SpellItem*, void*);  // 1406dd7b0
 extern "C" long long Actor_ClearProcessFlag8(void*);  // 1406c9110
 extern "C" char str_14191e218[];
 extern "C" __declspec(thread) unsigned long long tls_slotCurrentlyBeingReplaced;
@@ -228,7 +228,7 @@ extern "C" void Actor_EquipObject_de040(void* a, Actor* b, void* c, ActorEquipCa
 // sub_1406dc220 -- find first usable list entry of c, build a request record and dispatch via sub_1406de920
 void ActorEquipManager::EquipObject(Actor* target /* src: GUESS (low) */, Struct_1406c93b0* listHead /* src: GUESS (medium) */, unsigned flags /* src: GUESS (low) */, long long resultRef /* src: GUESS (low) */) {
     SKD_FN(1406dc220);
-    Struct_1406de5c0* ctx /* src: GUESS (low) */ = (Struct_1406de5c0*)this;
+    ActorEquipManager* ctx /* src: GUESS (low) */ = (ActorEquipManager*)this;
     if (target != 0 && listHead != 0 && listHead->item != nullptr) {
         if (resultRef == 0) resultRef = ActorEquipManager_GetDesiredEquipSlot(ctx, target, listHead->item);  // retail 0x1406dc24f: rcx=ctx, rdx=target, r8=*listHead (callee reads +0x1a)
         Node* node = (Node*)listHead->unk08;  // src: GUESS (high)
@@ -253,7 +253,7 @@ void ActorEquipManager::EquipObject(Actor* target /* src: GUESS (low) */, Struct
 // sub_1406dc4f0  name: ActorEquipManager::EquipSpell  // src: COMMONLIB (CommonLibSSE-po3)
 void ActorEquipManager::EquipSpell(TESObjectREFR* actor /* src: GUESS (medium) */, SpellItem* spell /* src: GUESS (medium) */, long long slotId /* src: GUESS (low) */) {
     SKD_FN(1406dc4f0);
-    Struct_1406de5c0* self /* src: GUESS (high) */ = (Struct_1406de5c0*)this;
+    ActorEquipManager* self /* src: GUESS (high) */ = (ActorEquipManager*)this;
     if (actor && spell) {
         // slot 0 means no slot was given, so ask the validator for one
         if (slotId == 0) slotId = ActorEquipManager_GetDesiredEquipSlot(self, (Actor*)actor, spell);
@@ -270,7 +270,7 @@ void ActorEquipManager::EquipSpell(TESObjectREFR* actor /* src: GUESS (medium) *
 // sub_1406dc560  name: ActorEquipManager::EquipSpellForSlot  // src: GUESS (confidence: medium) (dispatches k to one of three values, then calls EquipSpell)
 void ActorEquipManager::EquipSpellForSlot(PlayerCharacter* apActor /* name src: FO4_PDB */, SpellItem* apSpell /* name src: FO4_PDB */, int aeSource /* name src: FO4_PDB */) {
     SKD_FN(1406dc560);
-    Struct_1406de5c0* manager /* src: GUESS (medium) */ = (Struct_1406de5c0*)this;
+    ActorEquipManager* manager /* src: GUESS (medium) */ = (ActorEquipManager*)this;
     // Both actor and spell must be non-null before anything is equipped.
     if (apActor && apSpell) {
         long long value;  // src: GUESS (low)
@@ -290,7 +290,7 @@ void ActorEquipManager::EquipSpellForSlot(PlayerCharacter* apActor /* name src: 
 // sub_1406dc5d0 -- forwarding wrapper: if both args non-null, call sub_1406dec80(a,b,c,&{0,false}).
 void ActorEquipManager::EquipShout(Actor* actor /* src: GUESS (medium) */, TESShout* shout /* src: GUESS (medium) */) {
     SKD_FN(1406dc5d0);
-    Struct_1406de5c0* manager /* src: GUESS (low) */ = (Struct_1406de5c0*)this;
+    ActorEquipManager* manager /* src: GUESS (low) */ = (ActorEquipManager*)this;
     // Both actor and shout must be set before the equip call is forwarded.
     if (actor && shout) {
         Tmp t = {0, false};
@@ -307,7 +307,7 @@ void ActorEquipManager::EquipShout(Actor* actor /* src: GUESS (medium) */, TESSh
 // Then sub_1406dc310(a1, actor, object, 0, 1, slot, 0, 1, 1, 1).
 void ActorEquipManager::EquipSummonedWeapon(Actor* actor /* src: GUESS (high) */, TESBoundObject* object /* src: GUESS (high) */, SavedEquipEntry* list /* src: GUESS (medium) */, char* slotIn /* src: GUESS (medium) */) {
     SKD_FN(1406dc610);
-    Struct_1406de5c0* mgr /* src: GUESS (medium) */ = (Struct_1406de5c0*)this;
+    ActorEquipManager* mgr /* src: GUESS (medium) */ = (ActorEquipManager*)this;
     if (!actor || !object)
         return;
     AIProcess* proc = (AIProcess*)(*(char**)&actor->currentProcess);  // src: GUESS (medium) (actor+0xf8 process pointer)
@@ -365,7 +365,7 @@ void ActorEquipManager::EquipSummonedWeapon(Actor* actor /* src: GUESS (high) */
 // Unequip-all dispatch: optional visitor pass over the actor, then per-slot dispatch to sub_1406dcd30.
 long long ActorEquipManager::UnequipAll(Actor* actor /* src: GUESS (high) */) {
     SKD_FN(1406dc8a0);
-    Struct_1406de5c0* self /* src: GUESS (medium) */ = (Struct_1406de5c0*)this;
+    ActorEquipManager* self /* src: GUESS (medium) */ = (ActorEquipManager*)this;
     if (actor) {
         if ((long long)actor == ((long long)TESObjectREFR_pPlayerRefr))
             sub_140778cb0((char*)g_pPlayer);
@@ -397,7 +397,7 @@ long long ActorEquipManager::UnequipAll(Actor* actor /* src: GUESS (high) */) {
 // sub_1406dc980  name: ActorEquipManager::UnequipItem  // src: FO4_PDB (matched by hand, confidence: medium: object order, body, callers; ActorEquipManager::UnequipItem: takes an inventory entry off for a slot, once for each hand; the packages that need free hands call it)
 void ActorEquipManager::UnequipItem(Actor* actor /* src: GUESS (low) */, InventoryEntryData* slotInfo /* src: GUESS (medium) */, BGSEquipSlot* itemForm /* src: GUESS (low) */) {
     SKD_FN(1406dc980);
-    Struct_1406de5c0* equipManager /* src: GUESS (medium) */ = (Struct_1406de5c0*)this;
+    ActorEquipManager* equipManager /* src: GUESS (medium) */ = (ActorEquipManager*)this;
     if (!actor || !slotInfo)
         return;
 
@@ -442,7 +442,7 @@ void ActorEquipManager::UnequipItem(Actor* actor /* src: GUESS (low) */, Invento
 // sub_1406dcd30  name: ActorEquipManager::UnequipSpell  // src: LE_MAP (?UnequipSpell@ActorEquipManager@@QAEXPAVActor@@PAVSpellItem@@PBVBGSEquipSlot@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 void ActorEquipManager::UnequipSpell(Actor* entry /* src: GUESS (low) */, TESBoundObject* container /* src: GUESS (low) */, BGSEquipSlot* handle /* src: GUESS (low) */) {
     SKD_FN(1406dcd30);
-    Struct_1406de5c0* self /* src: GUESS (low) */ = (Struct_1406de5c0*)this;
+    ActorEquipManager* self /* src: GUESS (low) */ = (ActorEquipManager*)this;
     if (entry && container) {
         if (handle == 0) handle = (BGSEquipSlot*)ActorEquipManager_GetDesiredUnequipSlot(self, entry, container);
         struct {
@@ -458,7 +458,7 @@ void ActorEquipManager::UnequipSpell(Actor* entry /* src: GUESS (low) */, TESBou
 // sub_1406dcda0  name: ActorEquipManager::UnequipSpell  // src: LE_MAP (?UnequipSpell@ActorEquipManager@@QAEXPAVActor@@PAVSpellItem@@W4CastingSource@MagicSystem@@@Z, matched within its source file (tools: small pool), confidence: medium: score 11.6, gap 3.7)
 void ActorEquipManager::UnequipSpell(Actor* b /* src: GUESS (low) */, TESBoundObject* c /* src: GUESS (low) */, int sel /* src: GUESS (medium) */) {
     SKD_FN(1406dcda0);
-    Struct_1406de5c0* manager /* src: GUESS (low) */ = (Struct_1406de5c0*)this;
+    ActorEquipManager* manager /* src: GUESS (low) */ = (ActorEquipManager*)this;
     // b and c must both be present before a getter is chosen
     if (b && c) {
         BGSEquipSlot* v;  // src: GUESS (low) selected getter result, passed on as the fourth argument
@@ -478,7 +478,7 @@ void ActorEquipManager::UnequipSpell(Actor* b /* src: GUESS (low) */, TESBoundOb
 // sub_1406dce10 -- if both a2 and a3 are non-null: sub_1406df550(a1, a2, a3, &{0,0}).
 void ActorEquipManager::UnequipShout(Actor* first /* src: GUESS (low) */, TESShout* second /* src: GUESS (low) */) {
     SKD_FN(1406dce10);
-    Struct_1406de5c0* manager /* src: GUESS (low) */ = (Struct_1406de5c0*)this;
+    ActorEquipManager* manager /* src: GUESS (low) */ = (ActorEquipManager*)this;
     if (first != 0 && second != 0) {
         // sub_1406df550 is ActorEquipManager::EquipObject; the zeroed block is its default options.
         struct {
@@ -498,7 +498,7 @@ void ActorEquipManager::UnequipShout(Actor* first /* src: GUESS (low) */, TESSho
 // EH unwind map: scrap array dtor sub_1406df820.
 void ActorEquipManager::UnequipSlot(Actor* actor /* src: GUESS (medium) */, BGSEquipSlot* query /* src: GUESS (low) */, bool flag /* src: GUESS (medium) */) {
     SKD_FN(1406dce50);
-    Struct_1406de5c0* self /* src: GUESS (low) */ = (Struct_1406de5c0*)this;
+    ActorEquipManager* self /* src: GUESS (low) */ = (ActorEquipManager*)this;
     if (!actor) return;
     if (!query) return;
     AIProcess* process = actor->currentProcess;  // src: GUESS (low)
@@ -509,9 +509,9 @@ void ActorEquipManager::UnequipSlot(Actor* actor /* src: GUESS (medium) */, BGSE
         TESForm* form = e->form;  // src: GUESS (medium)
         if (form) {
             if (form->formType == 0x16)
-                ((void (*)(Struct_1406de5c0*, Actor*, void*, void*))ActorEquipManager_UnequipSpell_dcd30)(self, actor, form, e->extra);
+                ((void (*)(ActorEquipManager*, Actor*, void*, void*))ActorEquipManager_UnequipSpell_dcd30)(self, actor, form, e->extra);
             else
-                ((void (*)(Struct_1406de5c0*, Actor*, void*, void*, int, void*, bool, bool, bool, bool, void*))ActorEquipManager_UnequipObject)(self, actor, form, 0, 1, e->extra, flag, true, false, false, 0);
+                ((void (*)(ActorEquipManager*, Actor*, void*, void*, int, void*, bool, bool, bool, bool, void*))ActorEquipManager_UnequipObject)(self, actor, form, 0, 1, e->extra, flag, true, false, false, 0);
         }
     }
 }
@@ -519,7 +519,7 @@ void ActorEquipManager::UnequipSlot(Actor* actor /* src: GUESS (medium) */, BGSE
 // sub_1406dcfc0  name: ActorEquipManager::UnequipSummonedWeapon  // src: LE_MAP (?UnequipSummonedWeapon@ActorEquipManager@@QAEXPAVActor@@AAVDisplacedItems@@@Z, matched within its source file (tools: small pool), confidence: medium: score 13.1, gap 9.1)
 void ActorEquipManager::UnequipSummonedWeapon(Actor* actorHandle /* src: GUESS (low) */, void* recordArray__p) {
     SKD_FN(1406dcfc0);
-    Struct_1406de5c0* equipManager /* src: GUESS (low) */ = (Struct_1406de5c0*)this;
+    ActorEquipManager* equipManager /* src: GUESS (low) */ = (ActorEquipManager*)this;
     Struct_1406dcfc0_recordArray* recordArray /* src: GUESS (medium) */ = (Struct_1406dcfc0_recordArray*)recordArray__p;
     if (actorHandle) {
         long long* cursor = 0;  // src: GUESS (medium)
@@ -540,7 +540,7 @@ void ActorEquipManager::UnequipSummonedWeapon(Actor* actorHandle /* src: GUESS (
             }
             TESForm* form = (TESForm*)(*cursor);  // src: GUESS (medium)
             if (form->formType != FormType::kSpell) {
-                ((void (*)(Struct_1406de5c0* param_1, Actor* param_2, long long param_3, long long param_4, unsigned param_5, long long param_6, unsigned char param_7, unsigned char param_8, unsigned char param_9, unsigned char param_10))ActorEquipManager_EquipObject_dc310)(equipManager, actorHandle, (long long)form, cursor[1], 1, 0, 0, 0, 1, 0);
+                ((void (*)(ActorEquipManager* param_1, Actor* param_2, long long param_3, long long param_4, unsigned param_5, long long param_6, unsigned char param_7, unsigned char param_8, unsigned char param_9, unsigned char param_10))ActorEquipManager_EquipObject_dc310)(equipManager, actorHandle, (long long)form, cursor[1], 1, 0, 0, 0, 1, 0);
                 cursor += 3;
                 continue;
             }
@@ -565,7 +565,7 @@ void ActorEquipManager::UnequipSummonedWeapon(Actor* actorHandle /* src: GUESS (
 // sub_1406dcb00 / sub_1406dc310, with a "UIMenuCancel" shortcut for the cancel key on the main menu object.
 void ActorEquipManager::ToggleEquipItem(Actor* eventSource /* src: GUESS (low) */, Struct_1406dd100* ev /* src: GUESS (medium) */, long long hand /* src: GUESS (low) */, bool twoHanded /* src: GUESS (low) */) {
     SKD_FN(1406dd100);
-    Struct_1406de5c0* manager /* src: GUESS (low) */ = (Struct_1406de5c0*)this;
+    ActorEquipManager* manager /* src: GUESS (low) */ = (ActorEquipManager*)this;
     TESForm* form = (TESForm*)ev->item;  // src: GUESS (medium)
     BaseExtraList* primaryItem = (BaseExtraList*)((long long (*)(long long* ev, char which))InventoryEntryData_GetWornExtra)((long long*)ev, 1);  // src: GUESS (low)
     BaseExtraList* secondaryItem = (BaseExtraList*)((long long (*)(long long* ev, char which))InventoryEntryData_GetWornExtra)((long long*)ev, 0);  // src: GUESS (low) [retyped secondaryItem -> BaseExtraList: GUESS (confidence: low), read off the code]
@@ -643,7 +643,7 @@ void ActorEquipManager::ToggleEquipItem(Actor* eventSource /* src: GUESS (low) *
 // sub_1406dd410: resolve-and-dispatch helper (compare v4/a2 fields, call 1406df010 or 1406de5c0)
 long long ActorEquipManager::ResolveEquipAction(Actor* actor /* src: GUESS (medium) */, TESBoundObject* key /* src: GUESS (low) */, char* cached /* src: GUESS (low) */) {
     SKD_FN(1406dd410);
-    Struct_1406de5c0* ctx /* src: GUESS (low) */ = (Struct_1406de5c0*)this;
+    ActorEquipManager* ctx /* src: GUESS (low) */ = (ActorEquipManager*)this;
     struct Arg {
         char* v;
         char b;
@@ -671,11 +671,11 @@ long long ActorEquipManager::ResolveEquipAction(Actor* actor /* src: GUESS (medi
     if (matched) {
         if (actor && key) {
             if (!cachedHandle)
-                cachedHandle = ((long long (*)(Struct_1406de5c0* a1, Actor* a2, long long a3))ActorEquipManager_GetDesiredUnequipSlot)(ctx, actor, (long long)key);
+                cachedHandle = ((long long (*)(ActorEquipManager* a1, Actor* a2, long long a3))ActorEquipManager_GetDesiredUnequipSlot)(ctx, actor, (long long)key);
             Arg t;
             t.v = (char*)cachedHandle;
             t.b = 0;
-            return ((long long (*)(Struct_1406de5c0* a1, Actor* a2, TESBoundObject* a3, char** a4))ActorEquipManager_FinishEquipItem)(ctx, actor, key, (char**)&t);
+            return ((long long (*)(ActorEquipManager* a1, Actor* a2, TESBoundObject* a3, char** a4))ActorEquipManager_FinishEquipItem)(ctx, actor, key, (char**)&t);
         }
     } else if (actor && key) {
         if (!cachedHandle)
@@ -692,7 +692,7 @@ long long ActorEquipManager::ResolveEquipAction(Actor* actor /* src: GUESS (medi
 // sub_1406dd510: dispatch on sub_1406d7070(a2) result vs a3, zeroed out-slot, returns rax.
 unsigned long long ActorEquipManager::ToggleEquipShout(Actor* form /* src: GUESS (low) */, TESBoundObject* target /* src: GUESS (low) */) {
     SKD_FN(1406dd510);
-    Struct_1406de5c0* self /* src: GUESS (low) */ = (Struct_1406de5c0*)this;
+    ActorEquipManager* self /* src: GUESS (low) */ = (ActorEquipManager*)this;
     unsigned long long lookup = Actor_GetEquippedShout((char*)form);  // src: GUESS (low)
     if (form) {
         if (lookup == (unsigned long long)target) {
@@ -717,7 +717,7 @@ unsigned long long ActorEquipManager::ToggleEquipShout(Actor* form /* src: GUESS
 // getter's result (sub_14038fa30 / sub_14038fa40 / sub_14038fa60); else 0.
 long long ActorEquipManager::GetDesiredUnequipSlot(Actor* self /* src: GUESS (high) */, long long equippedObject /* src: GUESS (medium) */) {
     SKD_FN(1406dd720);
-    Struct_1406de5c0* ctx /* src: GUESS (low) */ = (Struct_1406de5c0*)this;
+    ActorEquipManager* ctx /* src: GUESS (low) */ = (ActorEquipManager*)this;
     long long process;  // src: GUESS (medium)
     if (self != nullptr && (process = (long long)self->currentProcess) != 0) {
         if (equippedObject == ((long long (*)(long long))AIProcess_GetEquippedLeftHand)(process)) return BGSEquipSlot_GetLeftHandSlot();
@@ -734,7 +734,7 @@ long long ActorEquipManager::GetDesiredUnequipSlot(Actor* self /* src: GUESS (hi
 // sub_1406dc310 (ActorEquipManager::EquipObject) with the full transfer descriptor.
 void ActorEquipManager::RestoreLastOneHandItem(PlayerCharacter* actor /* src: GUESS (medium) */, SpellItem* item /* src: GUESS (medium) */, BGSEquipSlot* destination /* src: GUESS (medium) */) {
     SKD_FN(1406dd7b0);
-    Struct_1406de5c0* equipManager /* src: GUESS (medium) */ = (Struct_1406de5c0*)this;
+    ActorEquipManager* equipManager /* src: GUESS (medium) */ = (ActorEquipManager*)this;
     if (!actor) return;
     if (!item || !destination) return;
     // form type byte at +0x1A; 0x16 takes the spell path
@@ -744,7 +744,7 @@ void ActorEquipManager::RestoreLastOneHandItem(PlayerCharacter* actor /* src: GU
             container = (BGSEquipSlot*)((void* (*)())BGSEquipSlot_GetLeftHandSlot)();  // src: GUESS (low)
         else
             container = (BGSEquipSlot*)((void* (*)())BGSEquipSlot_GetRightHandSlot)();  // src: GUESS (low)
-        ((void (*)(Struct_1406de5c0*, TESObjectREFR*, SpellItem*, void*))ActorEquipManager_EquipSpell)(equipManager, actor, item, container);  // src: GUESS (low)
+        ((void (*)(ActorEquipManager*, TESObjectREFR*, SpellItem*, void*))ActorEquipManager_EquipSpell)(equipManager, actor, item, container);  // src: GUESS (low)
         return;
     }
     InventoryChanges* inventory = (InventoryChanges*)((void* (*)(void*))TESObjectREFR_GetInventoryChanges)(actor);  // src: GUESS (medium)
@@ -753,14 +753,14 @@ void ActorEquipManager::RestoreLastOneHandItem(PlayerCharacter* actor /* src: GU
         BaseExtraList* extraOther = InventoryChanges_WearingObject(inventory, item, 0, 0);  // src: GUESS (low)
         int count = inventory->GetObjectCount(item);  // src: GUESS (medium)
         if (count > 0 && ((extraDefault == 0 && extraOther == 0) || count > 1))
-            ((void (*)(Struct_1406de5c0*, Actor*, TESBoundObject*, long long, int, void*, char, char, char, char))ActorEquipManager_EquipObject_dc310)(equipManager, actor, item, 0, 1, destination, 0, 0, 1, 0);
+            ((void (*)(ActorEquipManager*, Actor*, TESBoundObject*, long long, int, void*, char, char, char, char))ActorEquipManager_EquipObject_dc310)(equipManager, actor, item, 0, 1, destination, 0, 0, 1, 0);
     }
 }
 
 // sub_1406de440  name: ActorEquipManager::IsWeaponValidForAttack  // src: GUESS (confidence: low) (checks race flag bit 30, compares expected against two sentinels, then tests formType == weapon)
 bool ActorEquipManager::IsWeaponValidForAttack(Actor* actor /* src: GUESS (high) */, TESForm* form /* src: GUESS (medium) */, BGSEquipSlot* expected /* src: GUESS (low) */) {
     SKD_FN(1406de440);
-    Struct_1406de5c0* unused /* src: GUESS (low) */ = (Struct_1406de5c0*)this;
+    ActorEquipManager* unused /* src: GUESS (low) */ = (ActorEquipManager*)this;
     bool result = false;  // src: GUESS (high)
     if ((((TESRace*)(*(char**)&actor->race))->data.flags >> 0x1e) & 1) {
         if ((expected) == ((void* (*)())BGSEquipSlot_GetLeftHandSlot)() || (expected) == ((void* (*)())BGSEquipSlot_GetRightHandSlot)()) {
@@ -773,7 +773,7 @@ bool ActorEquipManager::IsWeaponValidForAttack(Actor* actor /* src: GUESS (high)
 // sub_1406de540  name: ActorEquipManager::IsWeaponUsableByRace  // src: GUESS (confidence: low) (gates on race flag bit 30, compares expected against two globals, returns true only for kWeapon form)
 bool ActorEquipManager::IsWeaponUsableByRace(Actor* actor /* src: GUESS (medium) */, TESForm* form /* src: GUESS (medium) */, BGSEquipSlot* expected /* src: GUESS (low) */) {
     SKD_FN(1406de540);
-    Struct_1406de5c0* unused /* src: GUESS (low) */ = (Struct_1406de5c0*)this;
+    ActorEquipManager* unused /* src: GUESS (low) */ = (ActorEquipManager*)this;
     bool result = false;  // src: GUESS (high)
     // Race flag bit 30 gates the check; expected must match one of the two globals.
     if ((*(unsigned*)((char*)((*(char**)&actor->race)) + 0x108) >> 0x1e) & 1) {
@@ -792,7 +792,7 @@ bool ActorEquipManager::IsWeaponUsableByRace(Actor* actor /* src: GUESS (medium)
 // ctx flag is set and the player is involved, refresh both hand entries via the UI singleton. Tail-calls sub_1406c9110(actor).
 long long ActorEquipManager::FinishEquipItem(Actor* actor /* src: GUESS (medium) */, TESBoundObject* item /* src: GUESS (medium) */, void* outSlot__p) {
     SKD_FN(1406df010);
-    Struct_1406de5c0* ctx /* src: GUESS (low) */ = (Struct_1406de5c0*)this;
+    ActorEquipManager* ctx /* src: GUESS (low) */ = (ActorEquipManager*)this;
     Struct_1406df010_outSlot* outSlot /* src: GUESS (medium) */ = (Struct_1406df010_outSlot*)outSlot__p;
     if (((char*)actor) == TESObjectREFR_pPlayerRefr && actor->actorState1.lifeState >= 0x10000000u && (unsigned char)(((char*)item)[0x1a] - 0x29) <= 1u) actor->StopAttack();
     BGSEquipType* itemBase = ((BGSEquipType * (*)(TESBoundObject*)) BGSEquipType_GetFormAsEquipType)(item);  // src: GUESS (medium)
@@ -878,7 +878,7 @@ bool ActorEquipManager::IsWeaponValidForSlot(Actor* actor /* src: GUESS (medium)
 // sub_1406df300: resolve target through a4 cache, update per-object state, run dispatch hooks, tail-call sub_1406c9110.
 void ActorEquipManager::ProcessEquipChange(Actor* actor /* src: GUESS (medium) */, TESBoundObject* item /* src: GUESS (medium) */, ActorEquipCache* cache /* src: GUESS (low) */) {
     SKD_FN(1406df300);
-    Struct_1406de5c0* equipCtx /* src: GUESS (low) */ = (Struct_1406de5c0*)this;
+    ActorEquipManager* equipCtx /* src: GUESS (low) */ = (ActorEquipManager*)this;
     if (((char*)actor) == (char*)TESObjectREFR_pPlayerRefr && actor->actorState1.lifeState >= 0x10000000u &&
         (unsigned char)((unsigned char)item->formType - 0x29) <= 1)
         actor->StopAttack();

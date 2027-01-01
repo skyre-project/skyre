@@ -2,7 +2,7 @@
 // sub_140acfc70: per-node update over active 0x90-byte sub-entries
 #include "types/Struct_140acfc70.h"
 #include "types/hkbBehaviorGraph.h"
-#include "types/Struct_140acbb50.h"
+#include "types/_nested.h"
 #include <stdint.h>
 
 namespace {
@@ -71,7 +71,7 @@ extern "C" void sub_140acfc70(hkbBehaviorGraph* graph /* src: GUESS (medium) */,
     unsigned char savedFlag = ctxPtr->isEventHandled;
     Struct_140acfc70_owner* owner = (Struct_140acfc70_owner*)ctx->unk18;
     ctxPtr->isEventHandled = 0;
-    long long count = *(int*)&graph->activeNodes->count;
+    long long count = *(int*)&graph->activeNodes->size;
     if (!owner)
         owner = (Struct_140acfc70_owner*)((Struct_140acfc70_unk00*)ctx->character)->eventQueue;
 

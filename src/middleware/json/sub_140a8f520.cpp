@@ -38,27 +38,25 @@ extern "C" char DAT_1417c85a8[];  // import slot (initdata/import_thunks.cpp)
 extern "C" char DAT_1417c8640[];  // import slot (initdata/import_thunks.cpp)
 extern "C" char DAT_1417c8778[];  // import slot (initdata/import_thunks.cpp)
 
-extern "C" __declspec(noreturn) void sub_140a8f520(Struct_140a8f520_a1* msg /* src: GUESS (medium) */) {
+extern "C" __declspec(noreturn) void sub_140a8f520(Struct_140a8f520_a1* msg /* src: GUESS (medium) */) throw(...) {
     alignas(16) char frame[0x100];
-    try {
-        Struct_140a8f520_obj* obj = (Struct_140a8f520_obj*)frame;  // std::ostringstream: ostream at +0, stringbuf at +8, virtual basic_ios at +0x88
-        obj->unk00 = std_basic_ostringstream_char_vbtable;
-        ((void (*)(void*))(*(void**)import_0_basic_ios_DU_char_traits_D_std_std_IEAA_XZ))(&obj->unk88);
-        ((void (*)(void*, void*, int, int))(*(void**)import_basic_ostream_char_ctor_streambuf))(obj, &obj->unk08, 0, 0);
-        {
-            int vbo = ((int*)obj->unk00)[1];
-            *(void**)((char*)obj + vbo) = std_basic_ostringstream_char_std_char_traits_char_std_allocator_char_vftable_at_88;
-            *(int*)((char*)obj + vbo - 4) = vbo - 0x88;
-        }
-        ((void (*)(void*))(*(void**)import_0_basic_streambuf_DU_char_traits_D_std_std_IEAA_XZ))(&obj->unk08);
-        obj->unk08 = std_basic_stringbuf_char_std_char_traits_char_std_allocator_char_vftable;
-        obj->highMark = 0;
-        obj->streamMode = 4;
-        unsigned long long n = msg->length;
-        const char* s = (const char*)msg;
-        if (msg->capacity >= 0x10) s = (const char*)msg->heapBuffer;
-        std_Insert_string(obj, s, n);
-        _wassert(L"false && oss.str().c_str()", L"e:\\skyrim10\\sdk10\\jsoncpp\\src\\lib_json\\jsoncpp.cpp", 0xA0Au);
-        abort();
-    } catch (...) { throw; }
+    Struct_140a8f520_obj* obj = (Struct_140a8f520_obj*)frame;  // std::ostringstream: ostream at +0, stringbuf at +8, virtual basic_ios at +0x88
+    obj->unk00 = std_basic_ostringstream_char_vbtable;
+    ((void (*)(void*))(*(void**)import_0_basic_ios_DU_char_traits_D_std_std_IEAA_XZ))(&obj->unk88);
+    ((void (*)(void*, void*, int, int))(*(void**)import_basic_ostream_char_ctor_streambuf))(obj, &obj->unk08, 0, 0);
+    {
+        int vbo = ((int*)obj->unk00)[1];
+        *(void**)((char*)obj + vbo) = std_basic_ostringstream_char_std_char_traits_char_std_allocator_char_vftable_at_88;
+        *(int*)((char*)obj + vbo - 4) = vbo - 0x88;
+    }
+    ((void (*)(void*))(*(void**)import_0_basic_streambuf_DU_char_traits_D_std_std_IEAA_XZ))(&obj->unk08);
+    obj->unk08 = std_basic_stringbuf_char_std_char_traits_char_std_allocator_char_vftable;
+    obj->highMark = 0;
+    obj->streamMode = 4;
+    unsigned long long n = msg->length;
+    const char* s = (const char*)msg;
+    if (msg->capacity >= 0x10) s = (const char*)msg->heapBuffer;
+    std_Insert_string(obj, s, n);
+    _wassert(L"false && oss.str().c_str()", L"e:\\skyrim10\\sdk10\\jsoncpp\\src\\lib_json\\jsoncpp.cpp", 0xA0Au);
+    abort();
 }

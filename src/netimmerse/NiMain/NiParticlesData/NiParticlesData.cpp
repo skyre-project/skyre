@@ -401,15 +401,11 @@ NiParticlesData* NiParticlesData::CreateObject() {
 // static
 NiParticlesData* NiParticlesData::CreateOldRotatingParticlesObject() {
     SKD_FN(140f14f80);
-    try {
-        NiParticlesData* particles = static_cast<NiParticlesData*>(MemoryManager::Instance().Allocate(0x90, 0, 0));  // src: GUESS (medium)
-        if (particles)
-            particles = particles->Construct();  // src: GUESS (low)
-        particles->hasRotations = true;  // flag at +0x10 set on the returned object
-        return particles;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    NiParticlesData* particles = static_cast<NiParticlesData*>(MemoryManager::Instance().Allocate(0x90, 0, 0));  // src: GUESS (medium)
+    if (particles)
+        particles = particles->Construct();  // src: GUESS (low)
+    particles->hasRotations = true;  // flag at +0x10 set on the returned object
+    return particles;  // src: GUESS (low)
 }
 
 // sub_140f151d0  name: NiParticlesData::GetActiveVertexCount  // src: COMMONLIB (vtable slot 0x26)

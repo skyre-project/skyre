@@ -2,6 +2,7 @@
 // retail proves their `this` is a CombatPathT_Generic_FindHideCover_Standard_None (it reaches members CombatPathT_Generic_FindHideCover_Standard_None has beyond its CombatPathT part, or passes
 // `this` to such a method). Methods of CombatPathT's class files keep their address tags and SKD_FN markers.
 #include "polymorphic_object.h"
+struct BSPathingRequest;
 #include "types/Actor.h"
 #include "types/CombatPathingRequestGeneric.h"
 #include "types/MemoryManager.h"
@@ -82,10 +83,9 @@ extern "C" char* PathingStreamLoadGame_ctor(char* a, char* b);  // 1407abae0
 extern "C" void PathingStreamLoadGame_dtor(void** a);  // 1407abb00
 extern "C" void CombatPath_Queue(CombatPath* self);  // 1408d8fd0
 struct Struct_14089b3c0;
-struct Struct_1408dc9d0;
 extern "C" void CombatPathingSearchPolicyStandard_LoadGame(char* out, BGSLoadGameBuffer* buffer);  // 1408e45b0
 extern "C" void* DAT_143254a80;
-extern "C" unsigned char CombatPathManager_QueueRequest(long long owner, long long payload, Struct_1408dc9d0* keyPtr);
+extern "C" unsigned char CombatPathManager_QueueRequest(long long owner, long long payload, BSPathingRequest** keyPtr);
 extern "C" char* PathingStreamSaveGame_ctor(char* a, char* b);  // 1407ac290
 extern "C" void PathingStreamSaveGame_dtor(void** a);  // 1407ac2b0
 extern "C" void CombatPathingSearchPolicyStandard_SaveGame(Struct_14089b3c0* src, BGSSaveGameBuffer* buf);  // 1408e44b0
@@ -231,7 +231,7 @@ unsigned int CombatPathT_Generic_FindHideCover_Standard_None::IsValidDestination
     g.p = (void**)this->request;
     if (g.p)
         _InterlockedIncrement((volatile long*)((Struct_1408a4b90_tmpRef*)g.p)->refCount);
-    unsigned char valid = CombatPathManager_QueueRequest((long long)CombatPathManager_pInstance, (long long)this, (Struct_1408dc9d0*)&g.p);  // src: GUESS (medium)
+    unsigned char valid = CombatPathManager_QueueRequest((long long)CombatPathManager_pInstance, (long long)this, (BSPathingRequest**)&g.p);  // src: GUESS (medium)
     return (unsigned int)(unsigned char)(valid);
 }
 // sub_1408a4e60  name: CombatPathT<CombatPathRequestGeneric<CombatPathingGoalPolicyFindHideCover,CombatPathingSearchPolicyStandard>,CombatPathDestinationNone>::CreateRequest  // src: LE_MAP (?CreateRequest@?$CombatPathT@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyFindHideCover@@VCombatPathingSearchPolicyStandard@@@@VCombatPathDestinationNone@@@@MAEPAVCombatPathingRequest@@XZ, matched by vtable slot 0xb of ?$CombatPathT@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyFindHideCover@@VCombatPathingSearchPolicyStandard@@@@VCombatPathDestinationNone@@)

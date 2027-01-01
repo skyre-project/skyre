@@ -964,31 +964,27 @@ L27: {
 // Releases three holder pairs (+0x30/+0x40, +0x18/+0x28, +0x00/+0x10) then the object at a1.
 __int64 BSTEventSource::Reset() {
     SKD_FN(1401b0b90);
-    try {
-        // Each pair: free the buffer if present, reset the count, then run the two helpers.
-        if (this->pendingUnregisters.data) {
-            BSTArrayHeapAllocator_Deallocate(&this->pendingUnregisters);
-            this->pendingUnregisters.size = 0;
-        }
-        BSTArrayBase_dtor_e0ca0(&this->pendingUnregisters.size);
-        BSTArrayHeapAllocator_dtor(&this->pendingUnregisters);
-
-        if (this->pendingRegisters.data) {
-            BSTArrayHeapAllocator_Deallocate(&this->pendingRegisters);
-            this->pendingRegisters.size = 0;
-        }
-        BSTArrayBase_dtor_e0ca0(&this->pendingRegisters.size);
-        BSTArrayHeapAllocator_dtor(&this->pendingRegisters);
-
-        if (this->sinks.data) {
-            BSTArrayHeapAllocator_Deallocate(this);
-            this->sinks.size = 0;
-        }
-        BSTArrayBase_dtor_e0ca0(&this->sinks.size);
-        BSTArrayHeapAllocator_dtor(this);
-    } catch (...) {
-        throw;
+    // Each pair: free the buffer if present, reset the count, then run the two helpers.
+    if (this->pendingUnregisters.data) {
+        BSTArrayHeapAllocator_Deallocate(&this->pendingUnregisters);
+        this->pendingUnregisters.size = 0;
     }
+    BSTArrayBase_dtor_e0ca0(&this->pendingUnregisters.size);
+    BSTArrayHeapAllocator_dtor(&this->pendingUnregisters);
+
+    if (this->pendingRegisters.data) {
+        BSTArrayHeapAllocator_Deallocate(&this->pendingRegisters);
+        this->pendingRegisters.size = 0;
+    }
+    BSTArrayBase_dtor_e0ca0(&this->pendingRegisters.size);
+    BSTArrayHeapAllocator_dtor(&this->pendingRegisters);
+
+    if (this->sinks.data) {
+        BSTArrayHeapAllocator_Deallocate(this);
+        this->sinks.size = 0;
+    }
+    BSTArrayBase_dtor_e0ca0(&this->sinks.size);
+    BSTArrayHeapAllocator_dtor(this);
     return 0;
 }
 
@@ -1224,9 +1220,7 @@ void BSTEventSource::SendEvent_140cfa8f0(void* event__p) {
     Opaque_140cfa8f0_event* event /* src: GUESS (low) */ = (Opaque_140cfa8f0_event*)event__p;
     Struct_140cfa8f0_owner* guard = 0;  // src: GUESS (medium)
     Opaque_140cfa8f0_event* eventCopy = event;  // src: GUESS (medium)
-    try {
-        ((void* (*)(void* guard, void* lock))BSAutoLock_BSSpinLock_ctor)(&guard, &this->lock);
-    } catch (...) { throw; }
+    ((void* (*)(void* guard, void* lock))BSAutoLock_BSSpinLock_ctor)(&guard, &this->lock);
     unsigned char reentered = *(unsigned char*)&this->notifying;  // src: GUESS (medium)
     *(unsigned char*)&this->notifying = 1;
 
@@ -1289,9 +1283,7 @@ void BSTEventSource::SendEvent_140cfa8f0(void* event__p) {
                     unsigned moveCount = 1;  // src: GUESS (low)
                     unsigned tail = size - index - 1;  // src: GUESS (low)
                     if (tail < moveCount) moveCount = tail;
-                    try {
-                        ((void (*)(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize))BSTArrayBase_MoveItems)(&this->sinks.size, this->sinks.data, index, size - moveCount, moveCount, 8);
-                    } catch (...) { throw; }
+                    ((void (*)(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize))BSTArrayBase_MoveItems)(&this->sinks.size, this->sinks.data, index, size - moveCount, moveCount, 8);
                     --this->sinks.size;
                 }
             }
@@ -1322,9 +1314,7 @@ void BSTEventSource::FlushPendingChanges(void* arg__p) {
     Opaque_14116cf60_arg* arg /* src: GUESS (medium) */ = (Opaque_14116cf60_arg*)arg__p;
     BSTEventSource* self = this;
     Struct_14116cf60_lockPtr* spinLockGuard;  // src: GUESS (medium) // BSAutoLock output, lock this record
-    try {
-        ((void* (*)(void* guard, void* lock))BSAutoLock_BSSpinLock_ctor)(&spinLockGuard, &self->lock);
-    } catch (...) { throw; }
+    ((void* (*)(void* guard, void* lock))BSAutoLock_BSSpinLock_ctor)(&spinLockGuard, &self->lock);
     unsigned char prevFlushing = *(unsigned char*)&self->notifying;  // src: GUESS (medium) // re-entrancy flag at +0x50
     *(unsigned char*)&self->notifying = 1;
     if (!prevFlushing && self->pendingRegisters.size) {
@@ -1420,9 +1410,7 @@ void BSTEventSource::FlushPendingChanges(void* arg__p) {
                     int count2 = 1;  // src: GUESS (medium)
                     if ((int)mainCount2 - removeIdx2 == 1)
                         count2 = (int)mainCount2 - removeIdx2 - 1;
-                    try {
-                        ((void (*)(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize))BSTArrayBase_MoveItems)(&self->sinks.size, self->sinks.data, removeIdx2, mainCount2 - count2, count2, 8);
-                    } catch (...) { throw; }
+                    ((void (*)(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize))BSTArrayBase_MoveItems)(&self->sinks.size, self->sinks.data, removeIdx2, mainCount2 - count2, count2, 8);
                     --*(int*)&self->sinks.size;
                 }
             LABEL_42:;
@@ -1452,9 +1440,7 @@ void BSTEventSource::ProcessPendingListeners(char* ctx /* src: GUESS (low) */) {
     SKD_FN(14116d200);
     Struct_14116d200_owner* guard = 0;  // src: GUESS (medium) lock-owner record filled by BSAutoLock
     char* cbArg = ctx;  // src: GUESS (low) argument forwarded to callbacks
-    try {
-        ((void* (*)(void* guard, void* lock))BSAutoLock_BSSpinLock_ctor)(&guard, &this->lock);
-    } catch (...) { throw; }
+    ((void* (*)(void* guard, void* lock))BSAutoLock_BSSpinLock_ctor)(&guard, &this->lock);
     unsigned char wasBusy = *(unsigned char*)&this->notifying;  // src: GUESS (medium) re-entrancy flag
     *(unsigned char*)&this->notifying = 1;
 
@@ -1517,9 +1503,7 @@ void BSTEventSource::ProcessPendingListeners(char* ctx /* src: GUESS (low) */) {
                     unsigned chunk = 1;  // src: GUESS (low) elements to shift
                     unsigned tail = oldCount - idx - 1;  // src: GUESS (medium) elements after the removed one
                     if (tail < chunk) chunk = tail;
-                    try {
-                        ((void (*)(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize))BSTArrayBase_MoveItems)(&this->sinks.size, this->sinks.data, idx, oldCount - chunk, chunk, 8);
-                    } catch (...) { throw; }
+                    ((void (*)(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize))BSTArrayBase_MoveItems)(&this->sinks.size, this->sinks.data, idx, oldCount - chunk, chunk, 8);
                     --this->sinks.size;
                 }
             }
@@ -1549,9 +1533,7 @@ void BSTEventSource::SendEvent_14116d4a0(char* evt /* src: GUESS (low) */) {
     SKD_FN(14116d4a0);
     Struct_14116d4a0_guardRec* autoLock = 0;  // src: GUESS (medium)
     char* cbArg = evt;  // src: GUESS (medium)
-    try {
-        ((void* (*)(void* guard, void* lock))BSAutoLock_BSSpinLock_ctor)(&autoLock, &this->lock);
-    } catch (...) { throw; }
+    ((void* (*)(void* guard, void* lock))BSAutoLock_BSSpinLock_ctor)(&autoLock, &this->lock);
     unsigned char wasBusy = *(unsigned char*)&this->notifying;  // src: GUESS (medium)
     *(unsigned char*)&this->notifying = 1;
 
@@ -1614,9 +1596,7 @@ void BSTEventSource::SendEvent_14116d4a0(char* evt /* src: GUESS (low) */) {
                     unsigned moveCount = 1;  // src: GUESS (medium)
                     unsigned tailCount = curCount - foundIdx - 1;  // src: GUESS (medium)
                     if (tailCount < moveCount) moveCount = tailCount;
-                    try {
-                        ((void (*)(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize))BSTArrayBase_MoveItems)(&this->sinks.size, this->sinks.data, foundIdx, curCount - moveCount, moveCount, 8);
-                    } catch (...) { throw; }
+                    ((void (*)(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize))BSTArrayBase_MoveItems)(&this->sinks.size, this->sinks.data, foundIdx, curCount - moveCount, moveCount, 8);
                     --this->sinks.size;
                 }
             }

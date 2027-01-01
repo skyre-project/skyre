@@ -23,7 +23,7 @@
 #include <intrin.h>
 #include "global_names.h"  // global names
 #include "types/TESWeightForm.h"
-#include "types/Struct_140228200.h"
+#include "types/_nested.h"
 #include "types/InventoryEntryData.h"
 #include "types/ItemChange.h"
 namespace {

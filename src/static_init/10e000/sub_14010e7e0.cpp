@@ -46,65 +46,60 @@ static inline unsigned long long calcGrowth(unsigned long long oldCap, unsigned 
     return geo;
 }
 
-extern "C" char* sub_14010e7e0(Vec* v, char* where, const void* val)
-{
-    try {
-        char* first = v->first;
-        long long off = where - first;
-        long long size = (v->last - first) >> 5;
-        if (size == 0x7ffffffffffffffLL)
-            std_vector_Xlength_0ef10();
-        unsigned long long newSize = size + 1;
-        unsigned long long oldCap = (unsigned long long)((v->end - first) >> 5);
-        unsigned long long newCap = calcGrowth(oldCap, newSize);
-        unsigned long long newBytes = newCap << 5;
-        unsigned long long allocBytes = newBytes;
-        if (newCap > 0x7ffffffffffffffULL) allocBytes = (unsigned long long)-1;
+extern "C" char* sub_14010e7e0(Vec* v, char* where, const void* val) throw(...) {
+    char* first = v->first;
+    long long off = where - first;
+    long long size = (v->last - first) >> 5;
+    if (size == 0x7ffffffffffffffLL)
+        std_vector_Xlength_0ef10();
+    unsigned long long newSize = size + 1;
+    unsigned long long oldCap = (unsigned long long)((v->end - first) >> 5);
+    unsigned long long newCap = calcGrowth(oldCap, newSize);
+    unsigned long long newBytes = newCap << 5;
+    unsigned long long allocBytes = newBytes;
+    if (newCap > 0x7ffffffffffffffULL) allocBytes = (unsigned long long)-1;
 
-        char* nv = MemoryManager_AllocAligned_0ec50(allocBytes);
-        Struct_14010e7e0_slot* slot = (Struct_14010e7e0_slot*)(nv + (off & ~0x1fLL));
-        char* afterSlot = (char*)&slot->unk20;
-        std_string_ctor_0cbc0(slot, val);
+    char* nv = MemoryManager_AllocAligned_0ec50(allocBytes);
+    Struct_14010e7e0_slot* slot = (Struct_14010e7e0_slot*)(nv + (off & ~0x1fLL));
+    char* afterSlot = (char*)&slot->unk20;
+    std_string_ctor_0cbc0(slot, val);
 
-        if (where == v->last) {
-            // append: move the old elements one by one (string move, source reset to empty)
-            char* dst = nv;
-            char* last = v->last;
-            for (char* src = v->first; src != last; src += 0x20) {
-                Str32* d = (Str32*)dst;
-                Str32* s = (Str32*)src;
-                d->size = 0;
-                d->cap = 0;
-                *(Str32*)d = *(Str32*)s;
-                s->size = 0;
-                s->cap = 0xf;
-                s->buf[0] = 0;
-                dst += 0x20;
-            }
-            DestroyStringRange(dst, dst, v);
-        } else {
-            std_Uninitialized_move_0f060(v, v->first, where, nv);
-            std_Uninitialized_move_0f060(v, where, v->last, afterSlot);
+    if (where == v->last) {
+        // append: move the old elements one by one (string move, source reset to empty)
+        char* dst = nv;
+        char* last = v->last;
+        for (char* src = v->first; src != last; src += 0x20) {
+            Str32* d = (Str32*)dst;
+            Str32* s = (Str32*)src;
+            d->size = 0;
+            d->cap = 0;
+            *(Str32*)d = *(Str32*)s;
+            s->size = 0;
+            s->cap = 0xf;
+            s->buf[0] = 0;
+            dst += 0x20;
         }
-
-        if (v->first != 0) {
-            DestroyStringRange(v->first, v->last, v);
-            void* p = v->first;
-            unsigned long long bytes = (unsigned long long)(v->end - (char*)p) & ~0x1fULL;
-            if (bytes >= 0x1000) {
-                bytes += 0x27;
-                void* raw = ((void**)p)[-1];
-                if ((unsigned long long)(((char*)p - (char*)raw) - 8) > 0x1f)
-                    _invalid_parameter_noinfo_noreturn();
-                p = raw;
-            }
-            operator_delete_sized(p, bytes);
-        }
-        v->first = nv;
-        v->last = nv + newSize * 0x20;
-        v->end = nv + newBytes;
-        return v->first + (off & ~0x1fLL);
-    } catch (...) {
-        throw;
+        DestroyStringRange(dst, dst, v);
+    } else {
+        std_Uninitialized_move_0f060(v, v->first, where, nv);
+        std_Uninitialized_move_0f060(v, where, v->last, afterSlot);
     }
+
+    if (v->first != 0) {
+        DestroyStringRange(v->first, v->last, v);
+        void* p = v->first;
+        unsigned long long bytes = (unsigned long long)(v->end - (char*)p) & ~0x1fULL;
+        if (bytes >= 0x1000) {
+            bytes += 0x27;
+            void* raw = ((void**)p)[-1];
+            if ((unsigned long long)(((char*)p - (char*)raw) - 8) > 0x1f)
+                _invalid_parameter_noinfo_noreturn();
+            p = raw;
+        }
+        operator_delete_sized(p, bytes);
+    }
+    v->first = nv;
+    v->last = nv + newSize * 0x20;
+    v->end = nv + newBytes;
+    return v->first + (off & ~0x1fLL);
 }

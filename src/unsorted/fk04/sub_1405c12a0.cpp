@@ -18,7 +18,7 @@ extern "C" void* DAT_1421a3cb0;
 extern "C" int DAT_1421a3cb8;
 extern "C" __declspec(thread) int _Init_thread_epoch;
 
-extern "C" void* sub_1405c12a0(ActorMagicCaster* self) {
+extern "C" void* sub_1405c12a0(ActorMagicCaster* self) throw(...) {
     int v = self->castingSource;
     switch (v) {
     case 0:
@@ -31,13 +31,9 @@ extern "C" void* sub_1405c12a0(ActorMagicCaster* self) {
         if (BSFixedString_QEmptyString_guard > _Init_thread_epoch) {
             crt_Init_thread_header(&BSFixedString_QEmptyString_guard);
             if (BSFixedString_QEmptyString_guard == -1) {
-                try {
-                    void* const* src = (void* const*)InputEvent_QUserEvent_7eed0();
-                    BSFixedString_ctor_b1040(&BSFixedString_QEmptyString_empty, (void*)src);
-                    crt_atexit(AtExit_BSFixedString_41290);
-                } catch (...) {
-                    throw;
-                }
+                void* const* src = (void* const*)InputEvent_QUserEvent_7eed0();
+                BSFixedString_ctor_b1040(&BSFixedString_QEmptyString_empty, (void*)src);
+                crt_atexit(AtExit_BSFixedString_41290);
                 crt_Init_thread_footer(&BSFixedString_QEmptyString_guard);
             }
         }

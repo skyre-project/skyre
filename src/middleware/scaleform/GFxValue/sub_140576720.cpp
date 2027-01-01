@@ -21,23 +21,15 @@ extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" unsigned int* BSReadWriteLock_ctor(unsigned int* p);  // 140ce3230
 
-extern "C" char* sub_140576720(Struct_140576720_a1* self /* src: GUESS (high) */) {
+extern "C" char* sub_140576720(Struct_140576720_a1* self /* src: GUESS (high) */) throw(...) {
     self->unk00 = 0;
     self->unk08 = 0;
     self->unk10 = 0;
     BSReadWriteLock_ctor((unsigned int*)&self->unk18);
-    try {
-        BSTArrayHeapAllocator_ctor((char*)&self->unk20);
-    } catch (...) { throw; }
-    try {
-        BSTArrayBase_ctor((char*)&self->unk30);
-    } catch (...) { throw; }
+    BSTArrayHeapAllocator_ctor((char*)&self->unk20);
+    BSTArrayBase_ctor((char*)&self->unk30);
     BSReadWriteLock_ctor((unsigned int*)&self->unk38);
-    try {
-        BSTArrayHeapAllocator_ctor((char*)&self->unk40);
-    } catch (...) { throw; }
-    try {
-        BSTArrayBase_ctor((char*)&self->unk50);
-    } catch (...) { throw; }
+    BSTArrayHeapAllocator_ctor((char*)&self->unk40);
+    BSTArrayBase_ctor((char*)&self->unk50);
     return (char*)self;
 }

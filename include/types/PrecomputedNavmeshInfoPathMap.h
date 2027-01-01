@@ -6,9 +6,8 @@
 #include <stdint.h>
 #include "skd.h"
 
-struct Struct_1411f0590;  // classhdr: method type
 struct PrecomputedNavmeshInfoPathMap {
-    SKD_METHOD Struct_1411f0590* Construct_1404c8360(); // sub_1404c8360
+    SKD_METHOD PrecomputedNavmeshInfoPathMap* Construct_1404c8360(); // sub_1404c8360
     SKD_METHOD void PrecomputePathsFromRoadMarkers();   // sub_1404c83b0
     SKD_METHOD void Destruct_1404c8380();               // sub_1404c8380
     __declspec(noinline) long long SingletonManager();            // sub_1411f0590
@@ -23,7 +22,8 @@ struct PrecomputedNavmeshInfoPathMap {
     uint32_t unk24;                          // 24
     uint32_t unk28;                          // 28
     uint32_t unk2C;                          // 2C
-    unsigned char _pad_30[0x10];
+    void* unk30;                              // 30
+    unsigned char _pad_38[0x8];
     void* unk40;                             // 40
 };
 static_assert(offsetof(PrecomputedNavmeshInfoPathMap, unk40) == 0x40, "PrecomputedNavmeshInfoPathMap layout");

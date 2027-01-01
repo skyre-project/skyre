@@ -1,22 +1,10 @@
 // name: ReleaseCachedGlobalBuffer  // src: GUESS (confidence: low) (frees cached global ptr via MemoryManager::Deallocate after once-init, then nulls it)
-// sub_141793e20: if cached ptr g_14322ffa0 non-null, lazy-init MM once-guard, free via MM, clear ptr.
-#include "types/MemoryManager.h"
-#include <windows.h>
+// Runs when the game ends: frees the block the global holds.
+#include "free_global_block.h"
 #include "global_names.h"  // global names
-struct Opaque_141793e20_v0;
-
 
 extern "C" void* DAT_14322ffa0;
 
-// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_141793e20() {
-  try {
-    Opaque_141793e20_v0* saveBuf = (Opaque_141793e20_v0*)(g_BGSSaveLoadManager_data_7);
-    if (saveBuf) {
-      MemoryManager::Instance().Deallocate(saveBuf, false);
-      g_BGSSaveLoadManager_data_7 = 0;
-    }
-  } catch (...) {
-    throw;
-  }
+    FreeGlobalBlock(g_BGSSaveLoadManager_data_7);
 }

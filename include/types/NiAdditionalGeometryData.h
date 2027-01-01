@@ -103,9 +103,9 @@ struct NiAdditionalGeometryData : public NiObject {
     unsigned char _pad_33[0x5];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void** Destruct();                       // sub_140f1c110
+    __declspec(noinline) void** Destruct();                       // sub_140f1c110
     SKD_METHOD NiAdditionalGeometryData* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140f1d5e0
-    static SKD_METHOD NiAdditionalGeometryData* CreateObject(); // sub_140f1c040
+    static __declspec(noinline) NiAdditionalGeometryData* CreateObject(); // sub_140f1c040
     SKD_METHOD char SetDataBlock(const void* data /* src: GUESS (medium) */, unsigned int size /* src: GUESS (medium) */, char owned /* src: GUESS (medium) */); // sub_140f1c210
     SKD_METHOD char RemoveDataBlock(char clearRecords /* src: GUESS (medium) */); // sub_140f1c2f0
     SKD_METHOD void SetDataStreamCount(unsigned int newCount /* src: GUESS (high) */); // sub_140f1c390

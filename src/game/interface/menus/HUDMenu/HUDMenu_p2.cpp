@@ -13,7 +13,6 @@
 #include "types/UIMessageQueue.h"
 #include "types/ExtraDataList.h"
 #include "types/HUDData.h"
-#include "types/Struct_140378e80.h"
 #include "types/PlayerCharacter.h"
 #include "types/BaseExtraList.h"
 #include "types/IUIMessageData.h"
@@ -292,14 +291,14 @@ unsigned HUDMenu::ProcessMessage_140933180(UIMessage* msg) {
     unsigned char notHint = 1;
     HUDData* data = 0;
     unsigned type = msg->type;
-    Struct_140378e80* strs = (Struct_140378e80*)*(char**)g_pInterfaceStrings;
-    if ((type == 0 || type == 7) && *(char**)&msg->data && *(char**)(((char*)msg) + 0) == (char*)strs->unkA0) {
+    InterfaceStrings* strs = (InterfaceStrings*)*(char**)g_pInterfaceStrings;
+    if ((type == 0 || type == 7) && *(char**)&msg->data && *(char**)(((char*)msg) + 0) == (char*)strs->hudMenu.data) {
         data = (HUDData*)(*(char**)&msg->data);
         notHint = (data->type == 0x17) ? 0 : 1;
     }
     if (!*(char**)&this->uiMovie)
         return 2;
-    if (UI_GetMenuOpen_69530(*(char**)UI_pInstance, (char*)&strs->unkE8) &&
+    if (UI_GetMenuOpen_69530(*(char**)UI_pInstance, (char*)&strs->loadingMenu.data) &&
         !UIMessageQueue_HasMessage((char*)g_pUIMessageQueue, *(char**)g_pInterfaceStrings + 0xe8, 3) && notHint)
         return 2;
 
@@ -398,7 +397,7 @@ unsigned HUDMenu::ProcessMessage_140933180(UIMessage* msg) {
             return 2;
         }
     }
-    if (*(char**)(((char*)msg) + 0) != *(char**)&((Struct_140378e80*)(*(char**)g_pInterfaceStrings))->unkA0)
+    if (*(char**)(((char*)msg) + 0) != *(char**)&((InterfaceStrings*)(*(char**)g_pInterfaceStrings))->hudMenu.data)
         return 2;
 
     switch (data->type) {

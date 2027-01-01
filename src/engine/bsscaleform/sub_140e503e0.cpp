@@ -1,6 +1,6 @@
 // name: GFxHashTable::Resize  // src: GUESS (confidence: medium) (rehashes 24-byte buckets into a new power-of-two array, frees old table; count==0 clears; called fro)
 // Table resize/rehash (a3!=0) or clear+free (a3==0) for 24-byte entries at +0x10 with -2 empty sentinel.
-#include "types/Struct_140d4fb80.h"
+#include "types/GFxFontHandle.h"
 #include "types/GFxHashTableRef.h"
 #include "types/GMemoryHeap.h"
 #include "skd_ints.h"
@@ -53,7 +53,7 @@ extern "C" unsigned long long* sub_140e503e0(GFxHashTableRef* tableRef /* src: G
                 unsigned long long* table = (unsigned long long*)tableRef->buckets;  // src: GUESS (medium) current old table
                 if (((Struct_140e503e0_table*)((char*)table + offset))->probe != 0xFFFFFFFFFFFFFFFEULL) {
                     BSTHashMap_InsertOrReplace(&newTable, heap, (char*)table + offset + 0x18, ((Struct_140e503e0_table*)((char*)table + offset))->key);
-                    Struct_140d4fb80* entryValue = *(Struct_140d4fb80**)&((Struct_140e503e0_table*)((char*)table + offset))->fontHandle;  // src: GUESS (low) owned pointer [retyped entryValue -> Struct_140d4fb80: GUESS (confidence: low), read off the code]
+                    GFxFontHandle* entryValue = *(GFxFontHandle**)&((Struct_140e503e0_table*)((char*)table + offset))->fontHandle;  // src: GUESS (low) owned pointer [retyped entryValue -> GFxFontHandle: GUESS (confidence: low), read off the code]
                     if (entryValue)
                         GFxFontHandle_Release(entryValue);
                     ((Struct_140e503e0_table*)((char*)table + offset))->probe = 0xFFFFFFFFFFFFFFFEULL;
@@ -73,7 +73,7 @@ extern "C" unsigned long long* sub_140e503e0(GFxHashTableRef* tableRef /* src: G
             do {
                 unsigned long long* table = (unsigned long long*)tableRef->buckets;  // src: GUESS (medium) current table
                 if (((Struct_140e503e0_table*)((char*)table + offset))->probe != 0xFFFFFFFFFFFFFFFEULL) {
-                    Struct_140d4fb80* entryValue = *(Struct_140d4fb80**)&((Struct_140e503e0_table*)((char*)table + offset))->fontHandle;  // src: GUESS (low) owned pointer
+                    GFxFontHandle* entryValue = *(GFxFontHandle**)&((Struct_140e503e0_table*)((char*)table + offset))->fontHandle;  // src: GUESS (low) owned pointer
                     if (entryValue)
                         GFxFontHandle_Release(entryValue);
                     ((Struct_140e503e0_table*)((char*)table + offset))->probe = 0xFFFFFFFFFFFFFFFEULL;

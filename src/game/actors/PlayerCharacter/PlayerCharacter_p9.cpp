@@ -2,6 +2,7 @@
 // Layout: types/PlayerCharacter.h
 // Part 9: methods whose helper headers / declarations cannot share a translation unit with PlayerCharacter.cpp.
 #include "mem_context.h"
+struct BipedAnim;
 #include "types/BGSEntryPointFunctionData.h"
 #include "polymorphic_object.h"
 #include "types/NiCamera.h"
@@ -29,7 +30,6 @@
 #include "types/TESObjectCELL.h"
 #include "skd_ints.h"
 #include "types/AIProcess.h"
-#include "types/Struct_1406e8240.h"
 #include "types/TESGlobal.h"
 #include "types/ScriptEventSourceHolder.h"
 #include "types/PathingLockData.h"
@@ -45,7 +45,6 @@
 #include "types/BSAudioManager.h"
 #include "types/BSSceneGraph.h"
 #include "types/SceneGraph.h"
-#include "types/Struct_14021f3b0.h"
 #include "types/TESBoundObject.h"
 #include "types/NiPoint3.h"
 #include "types/MemoryManager.h"
@@ -78,8 +77,7 @@
 #include "types/BGSPerk.h"
 #include "types/BGSSaveGameBuffer.h"
 #include "types/BSTEventSource.h"
-#include "types/Struct_140231280.h"
-#include "types/Struct_1406de5c0.h"
+#include "types/ActorEquipManager.h"
 #include "types/TESAmmo.h"
 #include "global_names.h"  // global names
 #include "ni_point_copy.h"
@@ -261,14 +259,6 @@ struct Struct_140744600_mount {
     char* parentCell;  // 60  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140744600_mount) == 0x68, "Struct_140744600_mount layout");
-}
-namespace {
-// Struct_140744600_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140744600_self {
-    unsigned char _pad_0[0x390];
-    unsigned char unk390[0x8];  // 390  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140744600_self) == 0x398, "Struct_140744600_self layout");
 }
 namespace {
 // Struct_140744600_mountNow: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -1353,7 +1343,7 @@ extern "C" int DAT_143245068;
 extern "C" long long Actor_GetCurrentWeapon(long long, int) throw(...);  // 1406ca140
 extern "C" long long TESObjectREFR_GetInventoryChanges(long long) throw(...);  // 14022b2c0
 extern "C" long long InventoryChanges_GetWeakestAmmo(InventoryChanges*, bool) throw(...);  // 1402351b0
-extern "C" void ActorEquipManager_EquipObject_dc310(Struct_1406de5c0*, long long, TESBoundObject*, BaseExtraList*, int, long long, char, char, char, char) throw(...);  // 1406dc310
+extern "C" void ActorEquipManager_EquipObject_dc310(ActorEquipManager*, long long, TESBoundObject*, BaseExtraList*, int, long long, char, char, char, char) throw(...);  // 1406dc310
 extern "C" void ActorEquipManager_UnequipObject(long long, long long, TESBoundObject*, long long, int, long long, char, char, char, char, long long) throw(...);  // 1406dcb00
 extern "C" void HUDMenu_ShowArrowCount(const char*, int, int) throw(...);  // 140935800
 extern "C" void InventoryEntryData_dtor(long long*);  // 140228110
@@ -1745,7 +1735,7 @@ void PlayerCharacter::FastTravel(TESObjectREFR* apRef /* name src: FO4_PDB */, b
     this->sleepSeconds = (int)(long long)travelTime;
 
     int stateFlag1 = 1;  // src: GUESS (low)
-    BSTEventSource_PositionPlayerEvent_Notify((char*)((Struct_140744600_self*)this)->unk390, (char*)&stateFlag1);
+    BSTEventSource_PositionPlayerEvent_Notify((char*)&this->__vftable_BSTEventSource__390, (char*)&stateFlag1);
 
     float timeBefore = Calendar_GetDaysPassedExact(Calendar_pInstance) * kFloat_24;  // src: GUESS (low)
     Calendar_Update(Calendar_pInstance, travelTime);
@@ -1789,7 +1779,7 @@ void PlayerCharacter::FastTravel(TESObjectREFR* apRef /* name src: FO4_PDB */, b
     TES_ShowLoadingMenu(1, refLocPtr, 0, 1);
 
     int stateFlag2 = 2;  // src: GUESS (low)
-    BSTEventSource_PositionPlayerEvent_Notify((char*)((Struct_140744600_self*)this)->unk390, (char*)&stateFlag2);
+    BSTEventSource_PositionPlayerEvent_Notify((char*)&this->__vftable_BSTEventSource__390, (char*)&stateFlag2);
 
     TESWorldSpace* selfKey = this->GetWorldSpace();  // src: GUESS (low)
     TESWorldSpace* selfKeyCopy = selfKey;  // src: GUESS (low)
@@ -3666,10 +3656,10 @@ void PlayerCharacter::AutoAmmo() throw(...) {
             InventoryEntryData_SetCountDelta((char*)entry, inventory->GetObjectCount(entry->object));
         }
         if (entry && (int)InventoryEntryData_GetCountDelta((char*)entry) > 0) {
-            Struct_140231280* firstItem = (Struct_140231280*)entry->extraLists;  // src: GUESS (low)
-            BaseExtraList* extra = (BaseExtraList*)(firstItem ? (long long)firstItem->extraList : 0);  // src: GUESS (low)
+            clib::BSSimpleList<ExtraDataList*>* firstItem = (clib::BSSimpleList<ExtraDataList*>*)entry->extraLists;  // src: GUESS (low)
+            BaseExtraList* extra = (BaseExtraList*)(firstItem ? (long long)firstItem->item : 0);  // src: GUESS (low)
             TESBoundObject* object = entry->object;  // src: GUESS (low)
-            Struct_1406de5c0* manager = (Struct_1406de5c0*)ActorEquipManager_pInstance;  // src: GUESS (medium)
+            ActorEquipManager* manager = (ActorEquipManager*)ActorEquipManager_pInstance;  // src: GUESS (medium)
             ActorEquipManager_EquipObject_dc310(manager, (long long)self, object, extra, (int)InventoryEntryData_GetCountDelta((char*)entry), 0, 0, 0, 1, 0);
             const int count = (int)InventoryEntryData_GetCountDelta((char*)entry);  // src: GUESS (medium)
             HUDMenu_ShowArrowCount(((ItemChange*)entry)->GetDisplayFullName(), count, 0);

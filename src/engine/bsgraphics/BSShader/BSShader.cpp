@@ -185,27 +185,23 @@ void* BSShader::MakeRenderPass(BSShaderProperty* ownerAlt /* src: GUESS (low) */
 // sub_141578980: BSShader-style object constructor; NiRefObject base init, shader vtables/fields, takes a ref on a2.
 BSShader* BSShader::Construct(void* refObj /* src: GUESS (low) */) {
     SKD_FN(141578980);
-    try {
-        (*(void**)this) = vtbl_1417fffb8;
-        this->_refCount = 0;
-        _InterlockedIncrement(&NiRefObject_ms_uiObjects);
-        (*(void**)this) = vtbl_141b4cb78;
-        (*(void**)&static_cast<NiBoneMatrixSetterI&>(*this)) = vtbl_141b4cbd0;
-        this->__vftable_BSReloadShaderI_ = vtbl_141b4cbe8;
-        *(unsigned long long*)&this->vertexShaders.capacity = 0;
-        this->vertexShaders.good = 0;
-        this->vertexShaders.sentinel = g_BSShader_ctor_data_2;
-        this->vertexShaders.entries = nullptr;
-        *(unsigned long long*)&this->pixelShaders.capacity = 0;
-        this->pixelShaders.good = 0;
-        this->pixelShaders.sentinel = g_BSShader_ctor_data;
-        this->pixelShaders.entries = nullptr;
-        this->fxpFilename = (char*)refObj;
-        if (refObj)
-            BSShaderManager_RegisterShaderLoader(refObj);
-    } catch (...) {
-        throw;
-    }
+    (*(void**)this) = vtbl_1417fffb8;
+    this->_refCount = 0;
+    _InterlockedIncrement(&NiRefObject_ms_uiObjects);
+    (*(void**)this) = vtbl_141b4cb78;
+    (*(void**)&static_cast<NiBoneMatrixSetterI&>(*this)) = vtbl_141b4cbd0;
+    this->__vftable_BSReloadShaderI_ = vtbl_141b4cbe8;
+    *(unsigned long long*)&this->vertexShaders.capacity = 0;
+    this->vertexShaders.good = 0;
+    this->vertexShaders.sentinel = g_BSShader_ctor_data_2;
+    this->vertexShaders.entries = nullptr;
+    *(unsigned long long*)&this->pixelShaders.capacity = 0;
+    this->pixelShaders.good = 0;
+    this->pixelShaders.sentinel = g_BSShader_ctor_data;
+    this->pixelShaders.entries = nullptr;
+    this->fxpFilename = (char*)refObj;
+    if (refObj)
+        BSShaderManager_RegisterShaderLoader(refObj);
     return this;
 }
 

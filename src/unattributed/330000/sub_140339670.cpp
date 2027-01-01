@@ -1,5 +1,5 @@
 // name: GetActorCrimePlayerEnemy_Condition  // src: EXE (script command table entry 1420879b0 "GetActorCrimePlayerEnemy": its condition function)
-#include "types/Struct_140339670.h"
+#include "types/_nested.h"
 #include "types/TESObjectREFR.h"
 #include "types/BaseExtraList.h"
 #include <windows.h>
@@ -32,7 +32,7 @@ extern "C" char sub_140339670(TESObjectREFR* self /* src: GUESS (medium) */, Opa
         if (target) {
             BaseExtraList* container = (BaseExtraList*)&target->extraList;  // src: GUESS (low)
             if (ExtraDataList_GetPlayerCrimeList(container)) {
-                Struct_140339670* entries = (Struct_140339670*)ExtraDataList_GetPlayerCrimeList(container);  // src: GUESS (low)
+                clib::BSSimpleList<void*>* entries = (clib::BSSimpleList<void*>*)ExtraDataList_GetPlayerCrimeList(container);  // src: GUESS (low)
                 if (entries->next || entries->item)
                     *outValue = 1.0;
             }

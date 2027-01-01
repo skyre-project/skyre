@@ -16,18 +16,12 @@ void BSResource__RecordA::Destruct_1401ae860() {
     clib::BSTArray<void>* self /* src: GUESS (high) */ = (clib::BSTArray<void>*)this;
     if (self->data) {
         // release the element storage before clearing the count
-        try {
-            BSTArrayHeapAllocator_Deallocate(self);
-        } catch (...) { throw; }
+        BSTArrayHeapAllocator_Deallocate(self);
         self->size = 0;
-        try {
-            BSTArrayBase_dtor_e0ca0(&self->size);
-        } catch (...) { throw; }
+        BSTArrayBase_dtor_e0ca0(&self->size);
         BSTArrayHeapAllocator_dtor(self);
     } else {
-        try {
-            BSTArrayBase_dtor_e0ca0(&self->size);
-        } catch (...) { throw; }
+        BSTArrayBase_dtor_e0ca0(&self->size);
         BSTArrayHeapAllocator_dtor(self);
     }
 }
@@ -40,18 +34,12 @@ void BSResource__RecordA::Destruct_140ed02b0() {
     SKD_FN(140ed02b0);
     clib::BSTArray<void>* self /* src: GUESS (high) */ = (clib::BSTArray<void>*)this;
     if (self->data) {
-        try {
-            BSTArrayHeapAllocator_Deallocate(self);
-        } catch (...) { throw; }
+        BSTArrayHeapAllocator_Deallocate(self);
         self->size = 0;
-        try {
-            BSTArrayBase_dtor_e0ca0(&self->size);
-        } catch (...) { throw; }
+        BSTArrayBase_dtor_e0ca0(&self->size);
         BSTArrayHeapAllocator_dtor(self);
     } else {
-        try {
-            BSTArrayBase_dtor_e0ca0(&self->size);
-        } catch (...) { throw; }
+        BSTArrayBase_dtor_e0ca0(&self->size);
         BSTArrayHeapAllocator_dtor(self);
     }
 }

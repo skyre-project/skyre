@@ -10,14 +10,10 @@ struct Struct_140feccc0_array {
 };
 static_assert(sizeof(Struct_140feccc0_array) == 0x10, "Struct_140feccc0_array layout");
 }
-extern "C" void crt_NiFree(const char* a);  // 140eaca30
+extern "C" void crt_NiFree(const char* a) throw(...);  // 140eaca30
 extern "C" char DAT_141a6e9f0[];
 
-extern "C" void sub_140feccc0(Struct_140feccc0_array* array /* src: GUESS (medium) */) {
-    try {
-        array->vtbl = NiTArray_NiNode_Ptr_vftable;
-        crt_NiFree((char*)array->entries);
-    } catch (...) {
-        throw;
-    }
+extern "C" void sub_140feccc0(Struct_140feccc0_array* array /* src: GUESS (medium) */) noexcept {
+    array->vtbl = NiTArray_NiNode_Ptr_vftable;
+    crt_NiFree((char*)array->entries);
 }

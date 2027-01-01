@@ -5,13 +5,9 @@ struct Opaque_1417918d0_p;
 extern "C" void* DAT_143210fe8;
 extern "C" long long RefCountImpl_Release(void* p);  // 140cf3250
 
-extern "C" long long sub_1417918d0() {
-    try {
-        Opaque_1417918d0_p* p = (Opaque_1417918d0_p*)(g_TextureCreator_StartImageCreationThread_ptr);
-        if (p)
-            return RefCountImpl_Release(p);
-        return 0;
-    } catch (...) {
-        throw;
-    }
+extern "C" long long sub_1417918d0() throw(...) {
+    Opaque_1417918d0_p* p = (Opaque_1417918d0_p*)(g_TextureCreator_StartImageCreationThread_ptr);
+    if (p)
+        return RefCountImpl_Release(p);
+    return 0;
 }

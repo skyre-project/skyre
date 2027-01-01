@@ -4,15 +4,11 @@
 struct ScrapHeap;
 
 // sub_140cdfc60 is ScrapHeap::Deallocate (comment use only).
-extern "C" void ScrapHeap_Deallocate(ScrapHeap* heap, void* p);  // 140cdfc60
+extern "C" void ScrapHeap_Deallocate(ScrapHeap* heap, void* p) throw(...);  // 140cdfc60
 
 // The heap pointer sits 8 bytes before the user block, so the release uses block - 8.
-extern "C" void sub_1414ae540(char* block /* src: GUESS (medium) */) {
+extern "C" void sub_1414ae540(char* block /* src: GUESS (medium) */) noexcept {
     if (block) {
-        try {
-            ScrapHeap_Deallocate((ScrapHeap*)*(char**)(block - 8), block - 8);
-        } catch (...) {
-            throw;
-        }
+        ScrapHeap_Deallocate((ScrapHeap*)*(char**)(block - 8), block - 8);
     }
 }

@@ -1,7 +1,7 @@
 // name: BSTScatterTable::Insert  // src: GUESS (confidence: medium) (open-addressed hash insert with grow-on-load, chained 0x18-byte nodes, displacement relinking, retur)
 // sub_140d7abd0: hash-table insert (open addressing, 0x18-byte nodes, grow-on-load) returning the new/moved value slot
 #include "types/Struct_140d7abd0.h"
-#include "types/Struct_140cfe3d0.h"
+#include "types/GStringDH.h"
 #include "skd_ints.h"
 
 namespace {
@@ -39,8 +39,8 @@ extern "C" unsigned long long* GString_ctor_fc640(GString* self, void* src);  //
 extern "C" void GString_assign_fd1f0(void* self, void* src);  // 140cfd1f0
 extern "C" void BSTScatterTable_Resize_84290(unsigned long long** table /* src: GUESS (medium) */, unsigned long long* ctx /* src: GUESS (low) */, unsigned long long newSize /* src: GUESS (medium) */, unsigned long long* allocCtx /* src: GUESS (low) */);  // 140d84290
 
-extern "C" unsigned long long* sub_140d7abd0(Struct_140cfe3d0* table /* src: GUESS (medium) */, Struct_140cfe3d0* ctx /* src: GUESS (low) */, Struct_140cfe3d0* valueSrc /* src: GUESS (medium) */, u64 hash /* src: GUESS (medium) */) {
-    Struct_140d7abd0* oldTable = (Struct_140d7abd0*)table->unk00;  // src: GUESS (medium)
+extern "C" unsigned long long* sub_140d7abd0(GStringDH* table /* src: GUESS (medium) */, GStringDH* ctx /* src: GUESS (low) */, GStringDH* valueSrc /* src: GUESS (medium) */, u64 hash /* src: GUESS (medium) */) {
+    Struct_140d7abd0* oldTable = (Struct_140d7abd0*)table->HeapTypeBits;  // src: GUESS (medium)
     unsigned long long newSize;  // src: GUESS (low)
     unsigned long long bucket;  // src: GUESS (medium)
     Struct_140d7abd0* tbl;  // src: GUESS (medium)
@@ -55,9 +55,9 @@ extern "C" unsigned long long* sub_140d7abd0(Struct_140cfe3d0* table /* src: GUE
     }
     BSTScatterTable_Resize_84290((unsigned long long**)table, (unsigned long long*)ctx, newSize, (unsigned long long*)ctx);
 L6:
-    bucket = ((Struct_140d7abd0_unk00*)table->unk00)->sizeMask & hash;
-    ++((unsigned long long*)table->unk00)[0];
-    tbl = (Struct_140d7abd0*)table->unk00;
+    bucket = ((Struct_140d7abd0_unk00*)table->HeapTypeBits)->sizeMask & hash;
+    ++((unsigned long long*)table->HeapTypeBits)[0];
+    tbl = (Struct_140d7abd0*)table->HeapTypeBits;
     {
         unsigned long long key = ((Struct_140d7abd0_tbl_el*)tbl)[bucket].chainNext;  // src: GUESS (medium)
         Struct_140d7abd0_dstNode* node = (Struct_140d7abd0_dstNode*)((Struct_140d7abd0_tbl_el*)tbl)[bucket].unk00;  // src: GUESS (medium)

@@ -16,27 +16,23 @@ extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 
-extern "C" void sub_14116c400(clib::BSTArray<void>* array /* src: GUESS (medium) */) {
+extern "C" void sub_14116c400(clib::BSTArray<void>* array /* src: GUESS (medium) */) throw(...) {
     void** entries = (void**)array->data;  // src: GUESS (medium) array data pointer
     unsigned* count = (unsigned*)((Struct_14116c400_array*)array)->count;  // src: GUESS (medium) element count at +0x10
-    try {
-        if (entries) {
-            if (*count) {
-                unsigned long long remaining = *count;  // src: GUESS (medium) loop counter
-                do {
-                    // release each non-null element
-                    if (*entries)
-                        RefCountImpl_Release(*entries);
-                    ++entries;
-                    --remaining;
-                } while (remaining);
-            }
-            BSTArrayHeapAllocator_Deallocate(array);
-            *count = 0;
-            BSTArrayBase_dtor_e0ca0(count);
+    if (entries) {
+        if (*count) {
+            unsigned long long remaining = *count;  // src: GUESS (medium) loop counter
+            do {
+                // release each non-null element
+                if (*entries)
+                    RefCountImpl_Release(*entries);
+                ++entries;
+                --remaining;
+            } while (remaining);
         }
-        BSTArrayHeapAllocator_dtor(array);
-    } catch (...) {
-        throw;
+        BSTArrayHeapAllocator_Deallocate(array);
+        *count = 0;
+        BSTArrayBase_dtor_e0ca0(count);
     }
+    BSTArrayHeapAllocator_dtor(array);
 }

@@ -12,12 +12,8 @@ static_assert(sizeof(Struct_1414c7330_self) == 0x10, "Struct_1414c7330_self layo
 
 // Opaque_1414c7330_self: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1414c7330_self;
-extern "C" void BSTHashMap_ClearEntries_c4e10(void*, void*, bool);  // 1414c4e10
-extern "C" void EmptyFunction_ca940(void*, void*);  // a code address (was DAT_1414ca940, a zero data stub)
-extern "C" void sub_1414c7330(Opaque_1414c7330_self* self /* src: GUESS (low) */) {
-    try {
-        BSTHashMap_ClearEntries_c4e10(((Struct_1414c7330_self*)self)->hashMap, ((char*)&EmptyFunction_ca940), true);
-    } catch (...) {
-        throw;
-    }
+extern "C" void BSTHashMap_ClearEntries_c4e10(void*, void*, bool) throw(...);  // 1414c4e10
+extern "C" void EmptyFunction_ca940(void*, void*) throw(...);  // a code address (was DAT_1414ca940, a zero data stub)
+extern "C" void sub_1414c7330(Opaque_1414c7330_self* self /* src: GUESS (low) */) noexcept {
+    BSTHashMap_ClearEntries_c4e10(((Struct_1414c7330_self*)self)->hashMap, ((char*)&EmptyFunction_ca940), true);
 }

@@ -1,6 +1,6 @@
 // name: ObjectHolder_InvokeOnHeldRef  // src: GUESS (confidence: low) (fetches a refcounted object from holder at +0x38 via vtable slot, calls sub_140547a50 on it, then re)
 #include "polymorphic_object.h"
-#include "types/Struct_140547a50.h"
+#include "types/_nested.h"
 #include <intrin.h>
 // sub_1405479b0: query a holder at +0x38 for a refcounted object, call sub_140547a50 on it if present, then release the reference.
 #include <windows.h>
@@ -25,7 +25,7 @@ static_assert(sizeof(Struct_1405479b0_self) == 0x40, "Struct_1405479b0_self layo
 
 extern "C" char AnimationSystemUtils_GetClipInfoFromEvent(void* self, int a2, void* a3, void* outArr);  // 140547a50
 
-extern "C" unsigned char sub_1405479b0(Struct_1405479b0_self* self /* src: GUESS (medium) */, long long event /* src: GUESS (medium) */, Struct_140547a50* clipInfo /* src: GUESS (medium) */) {
+extern "C" unsigned char sub_1405479b0(Struct_1405479b0_self* self /* src: GUESS (medium) */, long long event /* src: GUESS (medium) */, clib::BSScrapArray<void>* clipInfo /* src: GUESS (medium) */) {
     unsigned char result = 0;  // src: GUESS (medium)
     long long refObj = 0;  // src: GUESS (medium)
     try {

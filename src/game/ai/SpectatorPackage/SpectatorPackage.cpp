@@ -148,32 +148,28 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 // sub_140497810((TESPackage*)this, 0x18) and set the remaining scalar defaults (+0xe0, +0xe8, +0xf0 = 0, +0xd8 = 0xe).
 SpectatorPackage* SpectatorPackage::Construct() {
     SKD_FN(1407c08a0);
-    try {
-        this->TESPackage::Construct();
-        ((void**)this)[0] = vtbl_141936e20;
-        ((SpectatorPackage*)((void**)this))->eventCenterX = NiPoint3_ZERO;
-        *(float*)&((SpectatorPackage*)((void**)this))->eventCenterY = g_HighProcessData_ctor_float;
-        *(float*)&((SpectatorPackage*)((void**)this))->eventCenterZ = g_HighProcessData_ctor_float_2;
-        Struct_1407c08a0_arr* arr = (Struct_1407c08a0_arr*)&this->threatInfoList;  // src: GUESS (medium)
-        BSTArrayHeapAllocator_ctor(arr);
-        BSTArrayBase_ctor(&arr->count);
-        *(unsigned int*)&arr->count = 0;
-        struct Functor {
-            void* vtbl;
-            void* owner;
-        } f;  // src: GUESS (medium)
-        f.vtbl = vtbl_1417e16e8;
-        f.owner = arr;
-        BSTArrayBase_InitialReserve(&arr->count, &f, 0x20, 0x40);
-        this->debugGeometry = 0;
-        this->SetPackType(0x18);
-        this->lastPathRequestTime = 0;
-        *(int64_t*)&this->aiSpectatorCommentTimer = 0;
-        this->flagCompleted = 0;
-        this->procedureType = 0xe;
-    } catch (...) {
-        throw;
-    }
+    this->TESPackage::Construct();
+    ((void**)this)[0] = vtbl_141936e20;
+    ((SpectatorPackage*)((void**)this))->eventCenterX = NiPoint3_ZERO;
+    *(float*)&((SpectatorPackage*)((void**)this))->eventCenterY = g_HighProcessData_ctor_float;
+    *(float*)&((SpectatorPackage*)((void**)this))->eventCenterZ = g_HighProcessData_ctor_float_2;
+    Struct_1407c08a0_arr* arr = (Struct_1407c08a0_arr*)&this->threatInfoList;  // src: GUESS (medium)
+    BSTArrayHeapAllocator_ctor(arr);
+    BSTArrayBase_ctor(&arr->count);
+    *(unsigned int*)&arr->count = 0;
+    struct Functor {
+        void* vtbl;
+        void* owner;
+    } f;  // src: GUESS (medium)
+    f.vtbl = vtbl_1417e16e8;
+    f.owner = arr;
+    BSTArrayBase_InitialReserve(&arr->count, &f, 0x20, 0x40);
+    this->debugGeometry = 0;
+    this->SetPackType(0x18);
+    this->lastPathRequestTime = 0;
+    *(int64_t*)&this->aiSpectatorCommentTimer = 0;
+    this->flagCompleted = 0;
+    this->procedureType = 0xe;
     return this;
 }
 

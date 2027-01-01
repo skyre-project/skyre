@@ -50,7 +50,7 @@ struct MovementHandlerAgentDirectControl : public MovementHandlerAgent {
     float stateMovementSpeedMult;             // 2C  // src: FO4_PDB (confidence: high) MovementHandlerAgentDirectControl::State.fMovementSpeedMult (normalized speed stored in Init and returned by GetMovementSpeed)
     clib::NiPoint3 stateMovementRotationSpeedMult; // 30  NiPoint3  // src: FO4_PDB (confidence: high) MovementHandlerAgentDirectControl::State.MovementRotationSpeedMult (set by SetRotationSpeed in both games)
     int32_t stateMovementDirectionEulerTimeLeft; // 3C  std::int32_t  // src: FO4_PDB (confidence: high) MovementHandlerAgentDirectControl::State.fMovementDirectionEulerTimeLeft (zeroed by SetMovementDirection in both games)
-    unsigned char _pad_40[0x4];
+    int unk40;                                // 40
     uint32_t stateMovementRotationSpeedMultTimeLeft; // 44  std::uint32_t  // src: FO4_PDB (confidence: high) MovementHandlerAgentDirectControl::State.fMovementRotationSpeedMultTimeLeft (zeroed by SetRotationSpeed in both games)
     void* registerInterface;                  // 48  // src: FO4_PDB +0x48 (old: unk48)
     uint8_t lock[8];                          // 50  std::uint8_t [0x8]  // src: FO4_PDB +0x50 (old: unk50)
@@ -60,19 +60,19 @@ struct MovementHandlerAgentDirectControl : public MovementHandlerAgent {
     unsigned char _pad_74[0x4];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD MovementHandlerAgentDirectControl* Construct_1407a2900();           // sub_1407a2900
+    __declspec(noinline) MovementHandlerAgentDirectControl* Construct_1407a2900();           // sub_1407a2900
     SKD_METHOD void RefreshCachedAgentState();          // sub_1407a2a70
     SKD_METHOD void UpdateSmallDelta(Struct_1407a2bc0* io /* src: GUESS (medium) */);        // sub_1407a2bc0
     SKD_METHOD MovementHandlerAgentDirectControl* DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */);       // sub_1407a3750
-    SKD_METHOD void SetMovementDirection(unsigned int* point /* src: GUESS (medium) */); // sub_1407a2ec0
+    __declspec(noinline) void SetMovementDirection(unsigned int* point /* src: GUESS (medium) */); // sub_1407a2ec0
     SKD_METHOD void SetRotationSpeed(uint32_t* vec /* src: GUESS (medium) vec3 source */); // sub_1407a2fa0
     SKD_METHOD void RegisterWithController_1407a2a40(unsigned long long b); // sub_1407a2a40
-    SKD_METHOD void* GetAgentType_1407a2b00();          // sub_1407a2b00
-    SKD_METHOD void SetMovementSpeed(float speed /* src: GUESS (high) */);         // sub_1407a2f40
+    __declspec(noinline) void* GetAgentType_1407a2b00();          // sub_1407a2b00
+    __declspec(noinline) void SetMovementSpeed(float speed /* src: GUESS (high) */);         // sub_1407a2f40
     SKD_METHOD void RampToMovementDirection(void* a2__p, float rampTime /* src: GUESS (medium) */); // sub_1407a3020
     SKD_METHOD void RampToMovementSpeed(float value /* src: GUESS (low) */, float rate /* src: GUESS (low) */); // sub_1407a3260
     SKD_METHOD void RampToRotationSpeed(const uint32_t* multiplier /* src: GUESS (medium) */, float value /* src: GUESS (low) */); // sub_1407a3300
-    SKD_METHOD float GetMovementSpeed();                // sub_1407a2e10
+    __declspec(noinline) float GetMovementSpeed();                // sub_1407a2e10
 };
 
 static_assert(sizeof(MovementHandlerAgentDirectControl) == 0x78, "MovementHandlerAgentDirectControl layout");

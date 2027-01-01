@@ -4,7 +4,7 @@
 // result to UTF-8 in the shared narrow scratch buffer and assign it to the BSString `out` (inlined
 // BSString::Set: grow via MemoryManager, overlap-aware copy, clamp sizes to 0xFFFF, free the old
 // buffer); on a miss assign `key` itself. Returns whether the lookup hit (false if no translator).
-#include "types/Struct_140605670.h"
+#include "types/DownloadAll.h"
 #include "types/MemoryManager.h"
 #include "skd_ints.h"
 struct BSScaleformManager;
@@ -47,7 +47,7 @@ struct BSStr {
 };
 }  // namespace
 
-extern "C" bool sub_1406061f0(Struct_140605670* self /* src: GUESS (medium) */, const char* key /* src: GUESS (high) */,
+extern "C" bool sub_1406061f0(DownloadAll* self /* src: GUESS (medium) */, const char* key /* src: GUESS (high) */,
                               BSStr* out /* src: GUESS (high) */) {
     if (BSScaleformManager_pInstance) {
         u64 converted;

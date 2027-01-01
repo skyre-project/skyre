@@ -1,6 +1,7 @@
 // BSTerrainEffect: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSTerrainEffect.h
 #include "polymorphic_object.h"
+#include "types/_nested.h"
 #include "types/BSHandleRefObject.h"
 #include "types/NiTimeController.h"
 #include "types/Actor.h"
@@ -287,22 +288,6 @@ static_assert(offsetof(Struct_1404b7de0_entry, offset) == 0x30, "entry offset");
 static_assert(sizeof(Struct_1404b7de0_entry) == 0x38, "Struct_1404b7de0_entry layout");
 
 // The effect's two entry lists; src: SHAPE (class not known)
-struct Struct_1404b7de0_effect {
-    unsigned char _pad_0[0x58];
-    Struct_1404b7de0_entry* firstList;  // 58  // src: GUESS (confidence: low)
-    unsigned char _pad_60[0x8];
-    unsigned int firstCount;  // 68  // src: GUESS (confidence: low)
-    unsigned char _pad_6C[0x4];
-    Struct_1404b7de0_entry* secondList;  // 70  // src: GUESS (confidence: low)
-    unsigned char _pad_78[0x8];
-    unsigned int secondCount;  // 80  // src: GUESS (confidence: low)
-    unsigned char _pad_84[0x4];
-};
-static_assert(offsetof(Struct_1404b7de0_effect, firstList) == 0x58, "firstList");
-static_assert(offsetof(Struct_1404b7de0_effect, firstCount) == 0x68, "firstCount");
-static_assert(offsetof(Struct_1404b7de0_effect, secondList) == 0x70, "secondList");
-static_assert(offsetof(Struct_1404b7de0_effect, secondCount) == 0x80, "secondCount");
-static_assert(sizeof(Struct_1404b7de0_effect) == 0x88, "Struct_1404b7de0_effect layout");
 
 __forceinline void CommitEntry(Struct_1404b7de0_entry* entry) {
     Struct_1404b7de0_target* target = entry->target;
@@ -530,7 +515,7 @@ unsigned int BSTerrainEffect::SetupTerrainEffect(void* refProbe /* src: GUESS (l
         refGuard.p = (char*)ref;
         if (ref) {
             float mat[12];  // src: GUESS (medium)
-            const float* m = (const float*)ref->GetOrientation((Struct_1402da3d0*)mat);  // src: GUESS (medium)
+            const float* m = (const float*)ref->GetOrientation((clib::NiMatrix3*)mat);  // src: GUESS (medium)
             NiQuaternion_FromRotation((float*)&this->orientation, m);
             float x = ref->data.location.x;  // src: GUESS (high)
             this->location.x = x;
@@ -592,11 +577,11 @@ BSTerrainEffect* BSTerrainEffect::DeletingDtor(unsigned int deleteFlags /* src: 
 // and adds the entry's float offset to that object's float at +0x74. The object's +0x70 and +0x6C are written back unchanged.
 void BSTerrainEffect::ApplyAdjustments() {
     SKD_FN(1404b7de0);
-    Struct_1404b7de0_effect* effect /* src: GUESS (high) */ = (Struct_1404b7de0_effect*)this;
-    for (Struct_1404b7de0_entry* entry = ListBegin(effect->firstList, effect->firstCount);
-         entry != ListEnd(effect->firstList, effect->firstCount); ++entry)
+    BSTerrainEffect* effect /* src: GUESS (high) */ = (BSTerrainEffect*)this;
+    for (Struct_1404b7de0_entry* entry = ListBegin((*(Struct_1404b7de0_entry**)&effect->terrainAdjustments.data), (*(unsigned int*)&effect->terrainAdjustments.size));
+         entry != ListEnd((*(Struct_1404b7de0_entry**)&effect->terrainAdjustments.data), (*(unsigned int*)&effect->terrainAdjustments.size)); ++entry)
         CommitEntry(entry);
-    for (Struct_1404b7de0_entry* entry = ListBegin(effect->secondList, effect->secondCount);
-         entry != ListEnd(effect->secondList, effect->secondCount); ++entry)
+    for (Struct_1404b7de0_entry* entry = ListBegin((*(Struct_1404b7de0_entry**)&effect->dynamicAdjustments.data), (*(unsigned int*)&effect->dynamicAdjustments.size));
+         entry != ListEnd((*(Struct_1404b7de0_entry**)&effect->dynamicAdjustments.data), (*(unsigned int*)&effect->dynamicAdjustments.size)); ++entry)
         CommitEntry(entry);
 }

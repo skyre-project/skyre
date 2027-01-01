@@ -3,7 +3,7 @@
 #include "types/hkStringBuf.h"
 #include "types/hkbCharacterStringData.h"
 #include <string.h>
-#include "types/Struct_140ab59a0.h"
+#include "types/hkCachedHashMap.h"
 #include "types/hkMemoryAllocator.h"
 #include "global_names.h"  // global names
 
@@ -28,7 +28,7 @@ struct Tab140ab5b10;
 extern "C" void crt_strrchr_a5c00();  // 140aa5c00
 extern "C" void* hkStringBuf_ctor_ad370(char* self, const char* src);  // 140aad370
 extern "C" hkStringBuf* hkStringBuf_assign(char* self, const char* p2);  // 140aad6c0
-extern "C" Struct_140ab59a0* hkCachedHashMap_ctor_b5560(void** out);  // 140ab5560
+extern "C" hkCachedHashMap* hkCachedHashMap_ctor_b5560(void** out);  // 140ab5560
 extern "C" void hkCachedHashMap_dtor_b55b0(char* a);  // 140ab55b0
 extern "C" void* hkCachedHashMap_getWithDefault(void* a, void* b, void* c);  // 140ab5ab0
 extern "C" void hkCachedHashMap_insert_b5b10(Tab140ab5b10* t, const char* key, void* val);

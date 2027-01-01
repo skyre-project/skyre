@@ -1,6 +1,6 @@
 // name: bnet::Wallet::PurchaseRequest::PurchaseRequest_1413a0b80  // src: GUESS (confidence: medium) (constructor: sets up the base request, sets the vtable 141b018b0 and stores the arguments; class from the error texts of its answer handler)
 // locals: src: GUESS (confidence: medium) (named from their use)
-#include "types/Struct_14134dc00.h"
+#include "bnet_request_object.h"
 #include <intrin.h>
 #include "global_names.h"
 
@@ -42,19 +42,19 @@ extern "C" void bnet_Request_AddPersistentUserIdHeader(void* self, SP* sp);  // 
 extern "C" void JsonWriter_WritePriceId_a1220(void* self, void* body);  // 1413a1220
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void* sub_1413a0b80(Struct_14134dc00* self, SP* object /* src: GUESS (low) */, void* priceId /* src: GUESS (medium) */, SP* callback /* src: GUESS (low) */) {
+extern "C" void* sub_1413a0b80(bnet::JsonRequest* self, SP* object /* src: GUESS (low) */, void* priceId /* src: GUESS (medium) */, SP* callback /* src: GUESS (low) */) {
     bnet_Request_ctor_d39a0(self, 0x13, str_mtxPurchase, 1, 0, 0);
-    self->unk00 = bnet_Mods_PurchaseRequest_Base_vftable;
-    JsonWriter_ctor_ffec0(&self->jsonWriter);
-    self->callback = callback->p;
-    self->callbackDeleter = callback->rc;
+    bnet::SetVtbl(self, bnet_Mods_PurchaseRequest_Base_vftable);
+    JsonWriter_ctor_ffec0(bnet::WriterOf(self));
+    self->callback.object = callback->p;
+    self->callback.deleter = (void (*)(void*))callback->rc;
     callback->p = 0;
     callback->rc = 0;
     self->error = 0;
     bnet_Request_AddAgentHeader_73540(self);
     void* acceptType = wstr_ApplicationJson;
     bnet_Request_AddHeader_49740((char*)self, wstr_Accept, &acceptType);
-    self->unk00 = DAT_141b018b0;
+    bnet::SetVtbl(self, DAT_141b018b0);
     bnet_Request_AddStandardHeaders(self);
 
     SP sessionToken;
@@ -83,9 +83,9 @@ extern "C" void* sub_1413a0b80(Struct_14134dc00* self, SP* object /* src: GUESS 
     copy.rc = rc;
     bnet_Request_AddPersistentUserIdHeader(self, &copy);
     bnet_Request_AddHeader_d4050(self, str_ApplicationJson);
-    JsonWriter_BeginObject((char*)&self->jsonWriter);
-    JsonWriter_WritePriceId_a1220(&self->jsonWriter, priceId);
-    JsonWriter_EndObject((Q*)&self->jsonWriter);
+    JsonWriter_BeginObject((char*)bnet::WriterOf(self));
+    JsonWriter_WritePriceId_a1220(bnet::WriterOf(self), priceId);
+    JsonWriter_EndObject((Q*)bnet::WriterOf(self));
 
     volatile long* controlBlock = (volatile long*)object->rc;
     if (controlBlock) {

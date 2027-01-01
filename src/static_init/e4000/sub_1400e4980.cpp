@@ -7,12 +7,8 @@ extern "C" void sub_1417b19a0(void);
 extern "C" char DAT_1433017f8[];
 extern "C" char DAT_143301838[];
 
-extern "C" int sub_1400e4980(void) {
-    try {
-        EHVectorConstructorIterator(DAT_1433017f8, 8, 8, sub_140eba3f0, sub_140eba450);
-        EHVectorConstructorIterator(DAT_143301838, 8, 9, sub_140eba3f0, sub_140eba450);
-        return crt_atexit(sub_1417b19a0);
-    } catch (...) {
-        throw;
-    }
+extern "C" int sub_1400e4980(void) throw(...) {
+    EHVectorConstructorIterator(DAT_1433017f8, 8, 8, sub_140eba3f0, sub_140eba450);
+    EHVectorConstructorIterator(DAT_143301838, 8, 9, sub_140eba3f0, sub_140eba450);
+    return crt_atexit(sub_1417b19a0);
 }

@@ -35,14 +35,10 @@ bool BSXFlags::RegisterStreamables(NiStream* stream) {
 // BSXFlags constructor: base init, flags=0, vtable store, then secondary init with &DAT_143327878.
 BSXFlags* BSXFlags::Construct_140fd2ec0() {
     SKD_FN(140fd2ec0);
-    try {
-        this->Construct_140ef9a70();
-        this->value = 0;  // flags field at +0x18
-        *(void**)this = BSXFlags_vftable;  // vtable store
-        ((void (*)(char*, char*))NiExtraData_SetName)((char*)this, BSXFlags_TagS);
-    } catch (...) {
-        throw;
-    }
+    this->Construct_140ef9a70();
+    this->value = 0;  // flags field at +0x18
+    *(void**)this = BSXFlags_vftable;  // vtable store
+    ((void (*)(char*, char*))NiExtraData_SetName)((char*)this, BSXFlags_TagS);
     return this;
 }
 
@@ -50,14 +46,10 @@ BSXFlags* BSXFlags::Construct_140fd2ec0() {
 // BSXFlags ctor: base init, store flags int at +0x18, set vtable, call member init (2-arg alias of sub_140ef9b50).
 BSXFlags* BSXFlags::Construct_140fd2f10(int flags /* src: GUESS (medium) */) {
     SKD_FN(140fd2f10);
-    try {
-        this->Construct_140ef9a70();
-        this->value = flags;  // flags stored at +0x18
-        *(char**)this = BSXFlags_vftable;  // vtable pointer
-        sub_140ef9b50_2((char*)this, BSXFlags_TagS);
-    } catch (...) {
-        throw;
-    }
+    this->Construct_140ef9a70();
+    this->value = flags;  // flags stored at +0x18
+    *(char**)this = BSXFlags_vftable;  // vtable pointer
+    sub_140ef9b50_2((char*)this, BSXFlags_TagS);
     return this;
 }
 

@@ -50,7 +50,7 @@ extern "C" char DAT_1418eec78[];
 extern "C" char* DAT_1431e0138;
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" long long sub_14056ffd0(Struct_14056ffd0* object /* src: GUESS (low) */, Struct_14056ffd0_a2* handlers /* src: GUESS (low) */) {
+extern "C" long long sub_14056ffd0(Struct_14056ffd0* object /* src: GUESS (low) */, Struct_14056ffd0_a2* handlers /* src: GUESS (low) */) throw(...) {
     Struct_14056ffd0_v4* unk08 = (Struct_14056ffd0_v4*)((Struct_14056ffd0_a1*)object)->loginCallback;
     char buffer[0x40];
     char* clonedFunction = 0;
@@ -67,78 +67,76 @@ extern "C" long long sub_14056ffd0(Struct_14056ffd0* object /* src: GUESS (low) 
     long long result;
     char* ownFunction;
 
-    try {
-        clonedFunction = 0;
-        newFunction = 0;
-        {
-            void** sourceFunction = (void**)handlers->callbackImpl;
-            if (sourceFunction) {
-                newFunction = (char*)(*(void* (**)(void*, void*))(*(char**)sourceFunction))(sourceFunction, buffer);
-                clonedFunction = newFunction;
-            }
+    clonedFunction = 0;
+    newFunction = 0;
+    {
+        void** sourceFunction = (void**)handlers->callbackImpl;
+        if (sourceFunction) {
+            newFunction = (char*)(*(void* (**)(void*, void*))(*(char**)sourceFunction))(sourceFunction, buffer);
+            clonedFunction = newFunction;
         }
+    }
+    if (newFunction != buffer) {
+        unk38 = unk08->function;
+        if (unk38 != (char*)unk08) {
+            clonedFunction = unk38;
+            unk08->function = newFunction;
+            goto LABEL_15;
+        }
+    }
+    copy = 0;
+    if (newFunction) {
         if (newFunction != buffer) {
-            unk38 = unk08->function;
-            if (unk38 != (char*)unk08) {
-                clonedFunction = unk38;
-                unk08->function = newFunction;
-                goto LABEL_15;
-            }
+            copy = (void**)newFunction;
+            goto LABEL_11;
         }
-        copy = 0;
-        if (newFunction) {
-            if (newFunction != buffer) {
-                copy = (void**)newFunction;
-                goto LABEL_11;
-            }
-            copy = (void**)(*(void* (**)(void*, void*))(*(char**)newFunction + 8))(newFunction, callback);
-            if (clonedFunction) {
-                (*(void (**)(void*, char))(*(char**)clonedFunction + 0x20))(clonedFunction, clonedFunction != buffer);
-            LABEL_11:
-                clonedFunction = 0;
-            }
+        copy = (void**)(*(void* (**)(void*, void*))(*(char**)newFunction + 8))(newFunction, callback);
+        if (clonedFunction) {
+            (*(void (**)(void*, char))(*(char**)clonedFunction + 0x20))(clonedFunction, clonedFunction != buffer);
+        LABEL_11:
+            clonedFunction = 0;
         }
-        sub_140576250(buffer, unk08);
-        sub_140576250(unk08, callback);
-        if (copy) {
-            (*(void (**)(void*, char))(*(char**)copy + 0x20))(copy, copy != (void**)callback);
-        }
-        unk38 = clonedFunction;
+    }
+    sub_140576250(buffer, unk08);
+    sub_140576250(unk08, callback);
+    if (copy) {
+        (*(void (**)(void*, char))(*(char**)copy + 0x20))(copy, copy != (void**)callback);
+    }
+    unk38 = clonedFunction;
     LABEL_15:
-        if (unk38) {
-            (*(void (**)(void*, char))(*(char**)unk38 + 0x20))(unk38, unk38 != buffer);
-        }
-        object->unk15C = 0;
-        {
-            void** obj = (void**)object->movieView;
-            (*(void (**)(void*, void*, long long, long long, int))((*(char**)obj) + 0x68))(obj, ((Struct_14056ffd0_a1*)object)->unk98, 0, 0, 0);
-        }
-        object->unk158 = 2;
-        ImageLoader_AllocateSlots((char*)((Struct_14056ffd0_a1*)object)->imageLoader, 0xFA, ((Struct_14056ffd0_a1*)object)->unk98);
-        *(unsigned short*)((Struct_14056ffd0_a1*)object)->unkF9 = 0x100;
-        GFxValue_ObjectInterface_Invoke((void**)object->menuObjectInterface, (char*)object->menuObjectData, 0, str_HideNewAccountPage, 0, 0,
-                                        (object->menuObjectType & 0x8F) == 8);
-        ContentMenu_ShowSpinner(object, str_LoggingYouIn);
-        {
-            void* systemUtility = BSWin32SystemUtility_func();
-            (*(void (**)(void*, char**, char*))((*(char**)systemUtility) + 0x18))(systemUtility, &userName, &loginBuffer);
-        }
-        if (userName && *userName) {
-            callback[0] = std_Func_impl_no_alloc_void_cdecl_void_ptr64_BSPlatform_BNetResult_void_void_ptr64_BSPlatform_BNetResult_vftab;
-            callback[1] = (void*)(&ContentMenu_OnLoginStateAnswer);
-            copy = callback;
-            result = BNetLogin_Start(callback, (char*)object);
-        } else if (BSPlatform_BSBethesdaPlatform_IsAvailable(g_pBSPlatform_BSBethesdaPlatform)) {
-            result = ContentMenu_OnLoginSuccess((char*)object);
-        } else {
-            object->unkFA = 0;
-            result = ContentMenu_ShowLoginPage(object, 0);
-        }
-        ownFunction = (char*)handlers->callbackImpl;
-        if (ownFunction) {
-            result = (*(long long (**)(void*, char))(*(char**)ownFunction + 0x20))(ownFunction, ownFunction != (char*)handlers);
-            handlers->callbackImpl = 0;
-        }
-    } catch (...) { throw; }
+    if (unk38) {
+        (*(void (**)(void*, char))(*(char**)unk38 + 0x20))(unk38, unk38 != buffer);
+    }
+    object->unk15C = 0;
+    {
+        void** obj = (void**)object->movieView;
+        (*(void (**)(void*, void*, long long, long long, int))((*(char**)obj) + 0x68))(obj, ((Struct_14056ffd0_a1*)object)->unk98, 0, 0, 0);
+    }
+    object->unk158 = 2;
+    ImageLoader_AllocateSlots((char*)((Struct_14056ffd0_a1*)object)->imageLoader, 0xFA, ((Struct_14056ffd0_a1*)object)->unk98);
+    *(unsigned short*)((Struct_14056ffd0_a1*)object)->unkF9 = 0x100;
+    GFxValue_ObjectInterface_Invoke((void**)object->menuObjectInterface, (char*)object->menuObjectData, 0, str_HideNewAccountPage, 0, 0,
+                                    (object->menuObjectType & 0x8F) == 8);
+    ContentMenu_ShowSpinner(object, str_LoggingYouIn);
+    {
+        void* systemUtility = BSWin32SystemUtility_func();
+        (*(void (**)(void*, char**, char*))((*(char**)systemUtility) + 0x18))(systemUtility, &userName, &loginBuffer);
+    }
+    if (userName && *userName) {
+        callback[0] = std_Func_impl_no_alloc_void_cdecl_void_ptr64_BSPlatform_BNetResult_void_void_ptr64_BSPlatform_BNetResult_vftab;
+        callback[1] = (void*)(&ContentMenu_OnLoginStateAnswer);
+        copy = callback;
+        result = BNetLogin_Start(callback, (char*)object);
+    } else if (BSPlatform_BSBethesdaPlatform_IsAvailable(g_pBSPlatform_BSBethesdaPlatform)) {
+        result = ContentMenu_OnLoginSuccess((char*)object);
+    } else {
+        object->unkFA = 0;
+        result = ContentMenu_ShowLoginPage(object, 0);
+    }
+    ownFunction = (char*)handlers->callbackImpl;
+    if (ownFunction) {
+        result = (*(long long (**)(void*, char))(*(char**)ownFunction + 0x20))(ownFunction, ownFunction != (char*)handlers);
+        handlers->callbackImpl = 0;
+    }
     return result;
 }

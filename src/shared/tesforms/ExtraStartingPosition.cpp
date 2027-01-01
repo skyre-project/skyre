@@ -25,22 +25,18 @@ ExtraStartingPosition* ExtraStartingPosition::DeletingDtor(unsigned int flags /*
 // ExtraStartingPosition ctor: sets vtable, copies 6 dwords from source, stores sub_1402f3b70(src) at +0x28.
 ExtraStartingPosition* ExtraStartingPosition::Construct(TESObjectREFR* src /* src: GUESS (medium) */) {
     SKD_FN(140181250);
-    try {
-        this->next = nullptr;
-        *(void**)this = ExtraStartingPosition_vftable;
-        *(unsigned long long*)&this->startPosition.pos.x = 0;
-        *(unsigned long long*)&this->startPosition.pos.z = 0;
-        *(unsigned long long*)&this->startPosition.rot.y = 0;
-        this->startPosition.pos.x = src->data.location.x;
-        this->startPosition.pos.y = src->data.location.y;
-        this->startPosition.pos.z = src->data.location.z;
-        this->startPosition.rot.x = src->data.angle.x;
-        this->startPosition.rot.y = src->data.angle.y;
-        this->startPosition.rot.z = src->data.angle.z;
-        this->location = src->GetCurrentLocation();  // GetCurrentLocation of source
-    } catch (...) {
-        throw;
-    }
+    this->next = nullptr;
+    *(void**)this = ExtraStartingPosition_vftable;
+    *(unsigned long long*)&this->startPosition.pos.x = 0;
+    *(unsigned long long*)&this->startPosition.pos.z = 0;
+    *(unsigned long long*)&this->startPosition.rot.y = 0;
+    this->startPosition.pos.x = src->data.location.x;
+    this->startPosition.pos.y = src->data.location.y;
+    this->startPosition.pos.z = src->data.location.z;
+    this->startPosition.rot.x = src->data.angle.x;
+    this->startPosition.rot.y = src->data.angle.y;
+    this->startPosition.rot.z = src->data.angle.z;
+    this->location = src->GetCurrentLocation();  // GetCurrentLocation of source
     return this;
 }
 

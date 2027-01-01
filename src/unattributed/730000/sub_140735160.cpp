@@ -25,19 +25,15 @@ struct ScrapArray;
 extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 
-extern "C" void sub_140735160(Struct_140735160_self* self /* src: GUESS (medium) */) {
-    try {
-        Struct_140735160_scrapArray* scrapArray = (Struct_140735160_scrapArray*)&self->scrapArray;  // src: GUESS (medium) - sub-object at +0x8, passed to sub_140ce11f0
-        char* target;  // src: GUESS (medium) - argument for sub_140ce0ca0 (rcx)
-        if (self->arrayData) {
-            BSScrapArrayAllocator_Deallocate(scrapArray);
-            target = (char*)&scrapArray->count;
-            scrapArray->count = 0;
-        } else {
-            target = (char*)&self->count;
-        }
-        BSTArrayBase_dtor_e0ca0(target);
-    } catch (...) {
-        throw;
+extern "C" void sub_140735160(Struct_140735160_self* self /* src: GUESS (medium) */) throw(...) {
+    Struct_140735160_scrapArray* scrapArray = (Struct_140735160_scrapArray*)&self->scrapArray;  // src: GUESS (medium) - sub-object at +0x8, passed to sub_140ce11f0
+    char* target;  // src: GUESS (medium) - argument for sub_140ce0ca0 (rcx)
+    if (self->arrayData) {
+        BSScrapArrayAllocator_Deallocate(scrapArray);
+        target = (char*)&scrapArray->count;
+        scrapArray->count = 0;
+    } else {
+        target = (char*)&self->count;
     }
+    BSTArrayBase_dtor_e0ca0(target);
 }

@@ -44,7 +44,10 @@ struct PathingLockData : public BSPathingLockData {
     uint32_t actorHandle;                     // 10  std::uint32_t  // src: FO4_PDB +0x10 (old: unk10)
     unsigned char _pad_14[0x4];
     uint64_t lockData;                        // 18  std::uint64_t  // src: FO4_PDB (confidence: high) PathingLockData::LockData (actor lock data assigned by Copy and Read)
-    unsigned char _pad_20[0x20];
+    unsigned short unk20;                     // 20
+    char isAlarmed;                           // 22  src: GUESS (medium)
+    char actorFlag;                           // 23  src: GUESS (low)
+    unsigned char _pad_24[0x1C];
     uint8_t respectMinUse;                    // 40  std::uint8_t  // src: FO4_PDB +0x40 (old: unk40)
     unsigned char _pad_41[0x7];
 
@@ -52,7 +55,7 @@ struct PathingLockData : public BSPathingLockData {
     SKD_METHOD PathingLockData* Construct_1404e2430();  // sub_1404e2430
     SKD_METHOD PathingLockData* Construct_1404e2480(unsigned* idp /* src: GUESS (medium) handle id pointer */, unsigned char flag /* src: GUESS (medium) stored at +0x40 */); // sub_1404e2480
     SKD_METHOD unsigned int GetTypeID();                // sub_1404e2590
-    SKD_METHOD PathingLockData* Clone();                // sub_1404e25f0
+    __declspec(noinline) PathingLockData* Clone();                // sub_1404e25f0
     SKD_METHOD long long CanTraverse(long long key /* src: GUESS (low) */);            // sub_1404e26a0
     SKD_METHOD unsigned int EvaluateTargetWeight(void* refIn__p, float* outWeight /* src: GUESS (medium) */); // sub_1404e26d0
     SKD_METHOD long long Visit(PathingStreamSaveGame* sink /* src: GUESS (low) */); // sub_1404e28f0

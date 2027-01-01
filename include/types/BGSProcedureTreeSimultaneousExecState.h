@@ -48,7 +48,7 @@ struct BGSProcedureTreeSimultaneousExecState : public BGSTypedItem {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void** Destruct();                       // sub_140456fd0
-    SKD_METHOD BGSProcedureTreeSimultaneousExecState* DeletingDtor(int flags /* src: GUESS (medium) */);       // sub_140459160
+    __declspec(noinline) BGSProcedureTreeSimultaneousExecState* DeletingDtor(int flags /* src: GUESS (medium) */);       // sub_140459160
     SKD_METHOD long long CleanUp(long long arContext /* name src: FO4_PDB */);         // sub_140459510
     SKD_METHOD long long GetDialogueTopicSelection();   // sub_14045ac40
     SKD_METHOD long long GetHoldPositionLocation();     // sub_14045ad00

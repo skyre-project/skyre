@@ -1,7 +1,7 @@
 // name: ReleaseCacheEntry  // src: GUESS (confidence: medium) (lock-free refcount decrement on entry+0xC, deferred slot return to pool at cache+0x168, final state )
 // sub_140bc83a0 - lock-free state-machine release of a cache entry
 #include "types/Struct_140546ee0.h"
-#include "types/BSResourceCacheEntry.h"
+#include "types/BSResourceEntry.h"
 #include <intrin.h>
 #include "skd_ints.h"
 
@@ -12,7 +12,6 @@ struct Struct_140bc83a0_poolBase {
     unsigned char freeList[0x8];  // 6000  src: GUESS (low)
 };
 }
-struct BSResourceCacheEntry;
 
 namespace {
 // Struct_140bc83a0_cache: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -29,11 +28,11 @@ static_assert(sizeof(Struct_140bc83a0_cache) == 0x8170, "Struct_140bc83a0_cache 
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
 extern "C" void BSResource_EntryQueue_Push_c8620(void*, void*, unsigned int);  // 140bc8620
-extern "C" unsigned int sub_140bc8220(void*, BSResourceCacheEntry*, void*, void*, int);
+extern "C" unsigned int sub_140bc8220(void*, BSResourceEntry*, void*, void*, int);
 extern "C" void BSResource_LockFreePool_Release(void*, unsigned long long);  // 140bc7860
 extern "C" void BSFixedString_Release(void*);  // 140eb1100
 
-extern "C" void sub_140bc83a0(long long cache /* src: GUESS (medium) */, BSResourceCacheEntry* entry /* src: GUESS (medium) */) {
+extern "C" void sub_140bc83a0(long long cache /* src: GUESS (medium) */, BSResourceEntry* entry /* src: GUESS (medium) */) {
     long state = entry->refCount;  // src: GUESS (medium)
     long snapshot;  // src: GUESS (medium)
     int flagBits;  // src: GUESS (medium)
@@ -77,10 +76,10 @@ extern "C" void sub_140bc83a0(long long cache /* src: GUESS (medium) */, BSResou
                 break;
             state = _InterlockedCompareExchange((volatile long*)&entry->refCount, 0xF0000000, state);
             if (state == snapshot) {
-                slot = (unsigned long long)entry->poolSlot;
+                slot = (unsigned long long)entry->loadRequest;
                 poolBase = cache + 0x168;
                 spins = 0;
-                entry->poolSlot = 0;
+                entry->loadRequest = 0;
                 if (slot && slot >= poolBase && slot < (unsigned long long)(cache + 0x6168)) {
                     BSFixedString_Release((void*)&((Struct_140546ee0*)slot)->name);
                     slotAddr = poolBase + 8LL * (unsigned int)_InterlockedExchangeAdd((volatile long*)&((Struct_140bc83a0_cache*)cache)->freeIndex[0], 1);
@@ -111,8 +110,8 @@ extern "C" void sub_140bc83a0(long long cache /* src: GUESS (medium) */, BSResou
                 break;
         }
     }
-    node = (Struct_140546ee0*)entry->poolSlot;
-    entry->poolSlot = 0;
+    node = (Struct_140546ee0*)entry->loadRequest;
+    entry->loadRequest = 0;
     result = sub_140bc8220((void*)cache, entry, (void*)node->name, node, flagBits);
     BSResource_LockFreePool_Release((void*)&((Struct_140bc83a0_cache*)cache)->entryPool[0], (unsigned long long)node);
     if (result) {

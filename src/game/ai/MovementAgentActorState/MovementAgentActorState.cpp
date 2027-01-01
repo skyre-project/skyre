@@ -1,5 +1,6 @@
 // MovementAgentActorState: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MovementAgentActorState.h
+#include "static_fixed_name.h"
 #include "types/IMovementQueryPathFollowing.h"
 #include "types/IMovementSetState.h"
 #include "polymorphic_object.h"
@@ -186,19 +187,7 @@ extern "C" char DAT_141b5be28[];
 extern "C" unsigned int DAT_14369a278;
 extern "C" int DAT_143350920;
 extern "C" unsigned long long DAT_143350918;
-extern "C" void BSFixedString_Release_On_b5d20(void);  // 1417b5d20
-extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb0f90
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 // 1415a7d0c
-namespace {
-struct InitGuard {
-    int* g;
-    InitGuard() : g(&MovementAgentActorState_GetStateName_guard) {}
-    ~InitGuard() {}
-};
-}
 
 // sub_1411ca500  name: MovementAgentActorState::MovementAgentActorState  // src: EXE (RTTI MovementAgentActorState; stores vtbl_141abd018 as its own vptr)
 MovementAgentActorState* MovementAgentActorState::Construct_1411ca500() {
@@ -394,14 +383,10 @@ char* MovementAgentActorState::GetLockedSubobject() {
     SKD_FN(1411cad40);
     IMovementQueryState* self = (IMovementQueryState*)(void*)this;
     char* lockObj;  // src: GUESS (confidence: medium)
-    try {
-        lockObj = (char*)((Struct_1411cad40_self*)self)->lock;
-        BSReadWriteLock_LockForRead((unsigned*)lockObj);
-        if (lockObj)
-            BSReadWriteLock_UnlockForRead(lockObj);
-    } catch (...) {
-        throw;
-    }
+    lockObj = (char*)((Struct_1411cad40_self*)self)->lock;
+    BSReadWriteLock_LockForRead((unsigned*)lockObj);
+    if (lockObj)
+        BSReadWriteLock_UnlockForRead(lockObj);
     return (char*)((Struct_1411cad40_self*)self)->unk08;
 }
 
@@ -517,15 +502,6 @@ void MovementAgentActorState::SetFaceTarget_1411cac60(char* b) {
 // static
 unsigned long long* MovementAgentActorState::GetStateName() {
     SKD_FN(1411ca860);
-    InitGuard guard;
-    unsigned long long* stateName = &MovementAgentActorState_GetStateName_static_data;  // src: GUESS (medium) (static BSFixedString storage)
-    if (MovementAgentActorState_GetStateName_guard > *(int*)((char*)((char**)__readgsqword(0x58))[g_tls_index] + 0x2A08)) {
-        crt_Init_thread_header(&MovementAgentActorState_GetStateName_guard);
-        if (MovementAgentActorState_GetStateName_guard == -1) {
-            BSFixedString_ctor_b0f90(stateName, "Actor State");  // src: GUESS (low)
-            crt_atexit(BSFixedString_Release_On_b5d20);
-            crt_Init_thread_footer(&MovementAgentActorState_GetStateName_guard);
-        }
-    }
-    return stateName;  // src: GUESS (low)
+    static StaticFixedName name("Actor State");
+    return (unsigned long long*)&name;
 }

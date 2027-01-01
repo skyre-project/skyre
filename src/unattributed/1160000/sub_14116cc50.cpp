@@ -23,10 +23,8 @@ static_assert(sizeof(Struct_14116cc50_self) == 0x20, "Struct_14116cc50_self layo
 extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
 extern "C" long RefCountImpl_AddRef(void* p);  // 140cf31e0
 
-extern "C" void* sub_14116cc50(Struct_14116cc50_self* self /* src: GUESS (medium) */, Opaque_14116cc50_ctx* ctx /* src: GUESS (low) */, void* const* base_src /* src: GUESS (low) */, Struct_14116bfb0* handle_pair /* src: GUESS (medium) */) {
-    try {
-        BSFixedString_ctor_b1040(self, (void*)base_src);
-    } catch (...) { throw; }
+extern "C" void* sub_14116cc50(Struct_14116cc50_self* self /* src: GUESS (medium) */, Opaque_14116cc50_ctx* ctx /* src: GUESS (low) */, void* const* base_src /* src: GUESS (low) */, Struct_14116bfb0* handle_pair /* src: GUESS (medium) */) throw(...) {
+    BSFixedString_ctor_b1040(self, (void*)base_src);
     GRefCountImplCore* first = (GRefCountImplCore*)handle_pair->unk00;  // src: GUESS (medium)
     if (first) {
         RefCountImpl_AddRef(first);

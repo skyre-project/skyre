@@ -5,27 +5,13 @@
 #include "global_names.h"  // global names
 // Initializes object fields after base call sub_1412436f0(this, 0x20); stores args, scales float by constant; returns this.
 namespace {
-// Struct_1412416e0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// PathSmootherAddNodeForWaterPath: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of PathSmootherAddNodeForWaterPath at the same offsets
-struct Struct_1412416e0_self {
-    unsigned char _pad_0[0x20];
-    long long startLocation;                    // 20
-    long long endLocation;                    // 28
-    long long unitDelta;                    // 30
-    float actorRadius;                        // 38
-    float maxDistanceFromNavmesh;                        // 3C
-    long long pointOnPlane;             // 40  // src: FO4_PDB (confidence: medium) (PathSmootherAddNodeForWaterPath::rPointOnPlane)
-    long long planeNormal;              // 48  // src: FO4_PDB (confidence: medium) (PathSmootherAddNodeForWaterPath::rPlaneNormal)
-    long long outNodes;                 // 50  // src: FO4_PDB (confidence: medium) (PathSmootherAddNodeForWaterPath::rOutNodes)
-};
-static_assert(sizeof(Struct_1412416e0_self) == 0x58, "Struct_1412416e0_self layout");
 }
 extern "C" void BSScrapArray_ctor_436f0(void* self, int n);  // 1412436f0
 extern "C" float DAT_1420d4bf8;
 // sub_141241770: copies a 16-byte record from a2, calls two predicates, and conditionally invokes sub_141243c90; always returns 1.
 struct BSNavmesh;
-namespace {
-}
 extern "C" bool BSNavmeshMath_SnapPointToPlane(void* p1, void* p2, void* p3, void* p4);  // 1411fd240
 extern "C" long long BSNavmesh_ComputeTriangleZForLocation(BSNavmesh* self, unsigned short triIndex, void* query, void* outHeight);  // 1411e3a50
 extern "C" unsigned int BSTArray_BSFastNavmeshEdgeLocation_BSScrapArrayAllocator_Add(void* obj, void* record);  // 141243c90
@@ -33,17 +19,17 @@ extern "C" unsigned int BSTArray_BSFastNavmeshEdgeLocation_BSScrapArrayAllocator
 // sub_1412416e0  name: PathSmootherAddNodeForWaterPath::PathSmootherAddNodeForWaterPath  // src: FO4_PDB (order: between 141241670 and 141241770; position, no other candidate close, 2 direct neighbours paired; FO4 size 205, here 135)
 void* PathSmootherAddNodeForWaterPath::Construct_1412416e0(s64 ptr40 /* src: GUESS (low) */, s64 ptr48 /* src: GUESS (low) */, s64 ptr50 /* src: GUESS (low) */, s64 ptr20 /* src: GUESS (low) */, s64 ptr28 /* src: GUESS (low) */, s64 ptr30 /* src: GUESS (low) */, float planeDist /* src: GUESS (low) */, float scale /* src: GUESS (low) */) {
     SKD_FN(1412416e0);
-    Struct_1412416e0_self* self /* src: GUESS (high) */ = (Struct_1412416e0_self*)this;
+    PathSmootherAddNodeForWaterPath* self /* src: GUESS (high) */ = (PathSmootherAddNodeForWaterPath*)this;
     BSScrapArray_ctor_436f0(self, 0x20);
-    self->startLocation = ptr20;
-    self->endLocation = ptr28;
-    self->unitDelta = ptr30;
+    self->startLocation = (void*)ptr20;
+    self->endLocation = (void*)ptr28;
+    self->unitDelta = (void*)ptr30;
     self->actorRadius = planeDist;
     float scaled = fMaxDistanceFromNavmeshMult_Pathfinding * scale;  // src: GUESS (low)
-    self->pointOnPlane = ptr40;
-    self->outNodes = ptr50;
+    self->pointOnPlane = (void*)ptr40;
+    self->outNodes = (void*)ptr50;
     self->maxDistanceFromNavmesh = scaled;
-    self->planeNormal = ptr48;
+    self->planeNormal = (void*)ptr48;
     return self;
 }
 

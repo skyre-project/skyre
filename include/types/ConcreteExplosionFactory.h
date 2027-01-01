@@ -29,7 +29,7 @@ struct ConcreteExplosionFactory {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD ConcreteExplosionFactory* DeletingDtor_ChainExplosion(unsigned int deleteFlags /* src: GUESS (medium) */) noexcept; // sub_14064b310
-    SKD_METHOD void Destruct();                         // sub_14064c660
+    __declspec(noinline) void Destruct();                         // sub_14064c660
     __declspec(noinline) __int64 Create(__int64 arData /* name src: FO4_PDB */ /* src: GUESS (low) */);        // sub_1407e3470
     SKD_METHOD ConcreteExplosionFactory* DeletingDtor_Explosion(unsigned int flags /* src: GUESS (medium) */); // sub_1407e34e0
 };

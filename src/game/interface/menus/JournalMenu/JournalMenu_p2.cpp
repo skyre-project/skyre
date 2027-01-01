@@ -10,7 +10,6 @@
 #include "types/JournalMenu.h"
 #include "types/BSWin32SystemUtility.h"
 #include <windows.h>
-#include "types/Struct_140378e80.h"
 #include "types/UIMessage.h"
 #include "types/IMenu.h"
 #include "types/BSUIMessageData.h"

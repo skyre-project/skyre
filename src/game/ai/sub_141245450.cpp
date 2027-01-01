@@ -26,23 +26,19 @@ struct FunctorObj {
 }
 
 // Array element store: find/alloc slot via sub_140ce0a20, then write *value into it (inline or heap storage).
-extern "C" unsigned sub_141245450(Struct_141245450_self* self /* src: GUESS (medium) */, unsigned* value /* src: GUESS (medium) */) {
-    try {
-        FunctorObj f;  // src: GUESS (medium) allocator functor carrying the array owner
-        f.vt = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_4_vftable;
-        f.self = (char*)self;
-        unsigned idx = BSTArrayBase_AddUninitialized(&self->count, &f,  // src: GUESS (medium) slot index returned by ReserveSlot
-                                                     self->capacity & 0x7FFFFFFFu, 4u);  // low 31 bits hold capacity
-        if (idx != 0xFFFFFFFFu) {
-            unsigned* base;  // src: GUESS (medium) element storage: heap pointer when sign bit set is clear, else inline [retyped base -> unsigned*: GUESS (confidence: low), read off the code]
-            if ((int)self->capacity >= 0)
-                base = (unsigned*)self->entries;
-            else
-                base = (unsigned*)&self->entries;
-            base[(size_t)idx] = *value;
-        }
-        return idx;
-    } catch (...) {
-        throw;
+extern "C" unsigned sub_141245450(Struct_141245450_self* self /* src: GUESS (medium) */, unsigned* value /* src: GUESS (medium) */) throw(...) {
+    FunctorObj f;  // src: GUESS (medium) allocator functor carrying the array owner
+    f.vt = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_4_vftable;
+    f.self = (char*)self;
+    unsigned idx = BSTArrayBase_AddUninitialized(&self->count, &f,  // src: GUESS (medium) slot index returned by ReserveSlot
+                                                 self->capacity & 0x7FFFFFFFu, 4u);  // low 31 bits hold capacity
+    if (idx != 0xFFFFFFFFu) {
+        unsigned* base;  // src: GUESS (medium) element storage: heap pointer when sign bit set is clear, else inline [retyped base -> unsigned*: GUESS (confidence: low), read off the code]
+        if ((int)self->capacity >= 0)
+            base = (unsigned*)self->entries;
+        else
+            base = (unsigned*)&self->entries;
+        base[(size_t)idx] = *value;
     }
+    return idx;
 }

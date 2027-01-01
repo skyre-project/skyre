@@ -19,6 +19,7 @@
 #include <string.h>
 #include <stddef.h>
 #include "global_names.h"  // global names
+#include "creator_managers.h"
 
 namespace {
 // Struct_collect_a1: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -344,7 +345,6 @@ struct LockGuard_141213650 {
 };
 }
 extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
-extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 namespace {
 struct LockGuard_141213720 {
     char* lock;  // src: GUESS (medium)
@@ -530,26 +530,10 @@ struct Struct_141213890_rm {
 }
 extern "C" char vtbl_1417eab50[];
 extern "C" char vtbl_141835d38[];
-extern "C" char DAT_14324f408[];
-extern "C" char DAT_14324f0e8[];
-extern "C" char DAT_14324f0ec[];
-extern "C" char DAT_14324f0f4[];
-extern "C" char DAT_14324f0f8[];
-extern "C" char DAT_14324f400[];
-extern "C" char DAT_1420b80b0[];
-extern "C" char DAT_14324f738[];
-extern "C" char DAT_14324f418[];
-extern "C" char DAT_14324f41c[];
-extern "C" char DAT_14324f424[];
-extern "C" char DAT_14324f428[];
-extern "C" char DAT_14324f730[];
-extern "C" char DAT_1420b80b4[];
 extern "C" void BSTSmallArrayHeapAllocatorCore_Adopt(char* dst, void* src, int count, int elemSize, unsigned inlineBytes);  // 140ce2970
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" bool FindArbiterByNameFunctor_16030(void* entry, unsigned long long* id);  // 141216030
 extern "C" bool FindAgentByNameFunctor_160b0(void* entry, unsigned long long* id);  // 1412160b0
-extern "C" void sub_14179da60();
-extern "C" void AtExit_MovementHandlerAgentTable();  // 14179da50
 namespace {
 typedef unsigned long long u64;
 }
@@ -642,31 +626,19 @@ __forceinline void clearList(char* a, int capOff, int sizeOff) {
 }
 }
 namespace {
-// creator registry lookup (static BSTHashMap<id, creator*>): returns a new object or 0
-__forceinline u64 create(u64 id, char* guard, char* map, char* capQ, char* d4, char* sentinelQ, char* sentinel,
-                         char* entriesQ, void (*dtor)()) {
+// asks the creator with this name for a new object; 0 when there is none
+template <class Manager> __forceinline u64 create(u64 id) {
     u64 obj = 0;
-    if (*(int*)guard > _Init_thread_epoch) {
-        ((void (*)(void* guard))crt_Init_thread_header)(guard);
-        if (*(int*)guard == -1) {
-            memset(map, 0, 0x320);
-            *(u64*)capQ = 0;
-            *(int*)d4 = 0;
-            *(char**)sentinelQ = sentinel;
-            *(u64*)entriesQ = 0;
-            ((int (*)(void (*fn)()))crt_atexit)(dtor);
-            ((void (*)(void* guard))crt_Init_thread_footer)(guard);
-        }
-    }
+    Manager* manager = Manager::GetSingleton();
     unsigned h;
     BSCRC32_CRC_8Bytes(&h, id);
-    char* entries = *(char**)entriesQ;
+    char* entries = (char*)manager->creators.entries;
     if (entries) {
-        u64* e = (u64*)&((Struct_create_entries_el*)entries)[(h & (unsigned)(*(int*)capQ - 1))];
+        u64* e = (u64*)&((Struct_create_entries_el*)entries)[(h & (manager->creators.capacity - 1))];
         if (((Struct_create_e*)e)->unk10) {
             while (e[0] != id) {
                 e = (u64*)((Struct_create_e*)e)->unk10;
-                if (e == *(u64**)sentinelQ) return 0;
+                if (e == (u64*)manager->creators.sentinel) return 0;
             }
             char* c = (char*)((Struct_create_e*)e)->unk08;
             if (c) obj = ((unsigned long long (*)(char*))(*(const AutoRegisterCreator_vtbl**)c)->Create)(c);  // class: GUESS (confidence: low) (read, not recorded)
@@ -818,8 +790,6 @@ __forceinline uintptr_t get_a2_118(uintptr_t a2) {
 
 }
 struct MovementArbiter;
-namespace {
-}
 extern "C" bool FindArbiterByStageFunctor(const MovementArbiter* obj, void* ctx);  // 141216070
 
 // sub_141212f50  name: MovementControllerAI::MovementControllerAI  // src: LE_MAP (??0MovementControllerAI@@QAE@I@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
@@ -828,27 +798,23 @@ extern "C" bool FindArbiterByStageFunctor(const MovementArbiter* obj, void* ctx)
 // +0x110 = value, +0x118 = &MovementControllerNullDataTracker static (thread-safe magic static, vtbl 0x141ac43e0).
 MovementControllerAI* MovementControllerAI::Construct(int value /* src: GUESS (low) */) {
     SKD_FN(141212f50);
-    try {
-        this->_refCount = 0;
-        *(char**)this = MovementControllerAI_vftable;
-        this->arbiterCapacity = 0x80000000u;
-        BSTArrayBase_ctor((char*)&this->arbitersSize);
-        this->agentCapacity = 0x80000000u;
-        BSTArrayBase_ctor((char*)&this->agentsSize);
-        this->interfaceCapacity = 0x80000000u;
-        BSTArrayBase_ctor((char*)&this->interfacesSize.size);
-        BSReadWriteLock_ctor((unsigned int*)&this->interfacesLock);
-        this->myID = value;
-        if (MovementControllerAI_ctor_guard > _Init_thread_epoch) {
-            crt_Init_thread_header(&MovementControllerAI_ctor_guard);
-            if (MovementControllerAI_ctor_guard == -1) {
-                g_MovementControllerNullDataTracker = MovementControllerNullDataTracker_vftable;
-                crt_atexit(IMovementControllerDataTracker_dtor);
-                crt_Init_thread_footer(&MovementControllerAI_ctor_guard);
-            }
+    this->_refCount = 0;
+    *(char**)this = MovementControllerAI_vftable;
+    this->arbiterCapacity = 0x80000000u;
+    BSTArrayBase_ctor((char*)&this->arbitersSize);
+    this->agentCapacity = 0x80000000u;
+    BSTArrayBase_ctor((char*)&this->agentsSize);
+    this->interfaceCapacity = 0x80000000u;
+    BSTArrayBase_ctor((char*)&this->interfacesSize.size);
+    BSReadWriteLock_ctor((unsigned int*)&this->interfacesLock);
+    this->myID = value;
+    if (MovementControllerAI_ctor_guard > _Init_thread_epoch) {
+        crt_Init_thread_header(&MovementControllerAI_ctor_guard);
+        if (MovementControllerAI_ctor_guard == -1) {
+            g_MovementControllerNullDataTracker = MovementControllerNullDataTracker_vftable;
+            crt_atexit(IMovementControllerDataTracker_dtor);
+            crt_Init_thread_footer(&MovementControllerAI_ctor_guard);
         }
-    } catch (...) {
-        throw;
     }
     *(char**)&this->dataTracker = (char*)&g_MovementControllerNullDataTracker;
     return this;
@@ -1367,8 +1333,7 @@ bool MovementControllerAI::LoadSet(int* source /* src: GUESS (medium) */) {
                 --self->arbiterCount;
             } else {
                 u64* id = &elems((char*)source)[i];
-                u64 obj = create(*id, MovementControllerAI_LoadSet_guard, MovementControllerAI_LoadSet_static_data_3, MovementControllerAI_LoadSet_static_ptr, MovementControllerAI_LoadSet_static_int, MovementControllerAI_LoadSet_static_ptr_2,
-                                 MovementControllerAI_LoadSet_static_data, MovementControllerAI_LoadSet_static_ptr_3, sub_14179da60);
+                u64 obj = create<creator_managers::MovementArbiters>(*id);
                 u64 held = obj;
                 addRef(held);
                 ok = held != 0;
@@ -1462,8 +1427,7 @@ phase2: {
                 --self->agentCount;
             } else {
                 u64* id = &elems((char*)&((TwoArrays*)source)->second)[j];
-                u64 obj = create(*id, MovementControllerAI_LoadSet_guard_2, MovementControllerAI_LoadSet_static_data_4, MovementControllerAI_LoadSet_static_ptr_4, MovementControllerAI_LoadSet_static_int_2,
-                                 MovementControllerAI_LoadSet_static_ptr_5, MovementControllerAI_LoadSet_static_data_2, MovementControllerAI_LoadSet_static_ptr_6, AtExit_MovementHandlerAgentTable);
+                u64 obj = create<creator_managers::MovementAgents>(*id);
                 u64 held = obj;
                 addRef(held);
                 ok = held != 0;
@@ -1577,18 +1541,14 @@ bool MovementControllerAI::GetMovementAgent(uint64_t* target /* src: GUESS (medi
 // sub_141213070: MovementControllerAI ctor - sets vtable, runs 4 member inits, switches vtable to IMovementControllerRegisterInterface
 void** MovementControllerAI::Destruct_141213070() {
     SKD_FN(141213070);
-    try {
-        // install base vtable first so the member inits run under it
-        (*(void**)this) = MovementControllerAI_vftable;
-        this->DestroyAllAgents();
-        RecordEntries_Clear(&this->interfaceCapacity);       // +0x48 member block (RecordEntries::Clear)
-        BSTSmallArray_MovementControllerAI_ActiveAgentSmartPtr_1_dtor(&this->agentCapacity);             // +0x30 member block
-        ClearRefcountedSlotArray(&this->arbiterCapacity);  // +0x10 member block
-        // final vtable: IMovementControllerRegisterInterface
-        (*(void**)this) = IMovementControllerRegisterInterface_vftable;
-    } catch (...) {
-        throw;
-    }
+    // install base vtable first so the member inits run under it
+    (*(void**)this) = MovementControllerAI_vftable;
+    this->DestroyAllAgents();
+    RecordEntries_Clear(&this->interfaceCapacity);       // +0x48 member block (RecordEntries::Clear)
+    BSTSmallArray_MovementControllerAI_ActiveAgentSmartPtr_1_dtor(&this->agentCapacity);             // +0x30 member block
+    ClearRefcountedSlotArray(&this->arbiterCapacity);  // +0x10 member block
+    // final vtable: IMovementControllerRegisterInterface
+    (*(void**)this) = IMovementControllerRegisterInterface_vftable;
     return (void**)IMovementControllerRegisterInterface_vftable;
 }
 

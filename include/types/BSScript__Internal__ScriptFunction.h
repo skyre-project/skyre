@@ -93,7 +93,7 @@ struct BSScript__Internal__ScriptFunction : public BSScript__IFunction {
     SKD_METHOD long long GetDescTableEntry(unsigned int index /* src: GUESS (medium) */, char** out /* src: GUESS (medium) */, long long* outValue /* src: GUESS (medium) */); // sub_1414e5370
     SKD_METHOD int GetStackFrameSize_1414e53d0();       // sub_1414e53d0
     SKD_METHOD long long InitializeLocalVariables(long long* args /* src: GUESS (low) */); // sub_1414e5460
-    SKD_METHOD int Call_e5520(BSScript__Internal__ScriptFunction** target /* src: GUESS (medium) */, SkyrimScript__Logger* unusedArg3 /* src: GUESS (low) */, void* other /* src: GUESS (low) */, char flag /* src: GUESS (medium) */); // sub_1414e5520
+    __declspec(noinline) int Call_e5520(BSScript__Internal__ScriptFunction** target /* src: GUESS (medium) */, SkyrimScript__Logger* unusedArg3 /* src: GUESS (low) */, void* other /* src: GUESS (low) */, char flag /* src: GUESS (medium) */); // sub_1414e5520
     SKD_METHOD char GetLineNumber(unsigned int index /* src: GUESS (low) */, unsigned int* outValue /* src: GUESS (medium) */); // sub_1414e5590
     SKD_METHOD unsigned int GetVariableEntry(unsigned int idx /* src: GUESS (high) */, char** out /* src: GUESS (medium) */); // sub_1414e5600
     SKD_METHOD BSScript__Internal__ScriptFunction* Destruct_1414e5700(unsigned char flags /* src: GUESS (medium) (bit 0 tests whether the object is freed after teardown) */); // sub_1414e5700

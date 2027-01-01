@@ -24,29 +24,25 @@ static_assert(sizeof(Struct_14079a2f0_self) == 0x620, "Struct_14079a2f0_self lay
 }
 extern "C" void EmptyFunction_9acf0();  // 14079acf0
 
-extern "C" void sub_14079a2f0(Struct_14079a2f0_self* self /* src: GUESS (medium) receiver whose table is cleared */) {
-    try {
-        Struct_14079a2f0_entry* entry = (Struct_14079a2f0_entry*)self->entries;  // src: GUESS (medium) current table entry
-        if (entry) {
-            unsigned remaining = self->capacity;  // src: GUESS (medium) entry count
-            if (remaining) {
-                do {
-                    --remaining;
-                    if (entry->next) {
-                        EmptyFunction_9acf0();
-                        entry->next = 0;
-                    }
-                    ++entry;
-                } while (remaining);
-            }
-            *(long long*)&self->capacity = 0;
-            self->entries = 0;
-            self->freeCursor = 0;
-        } else {
-            *(long long*)&self->capacity = 0;
-            self->freeCursor = 0;
+extern "C" void sub_14079a2f0(Struct_14079a2f0_self* self /* src: GUESS (medium) receiver whose table is cleared */) throw(...) {
+    Struct_14079a2f0_entry* entry = (Struct_14079a2f0_entry*)self->entries;  // src: GUESS (medium) current table entry
+    if (entry) {
+        unsigned remaining = self->capacity;  // src: GUESS (medium) entry count
+        if (remaining) {
+            do {
+                --remaining;
+                if (entry->next) {
+                    EmptyFunction_9acf0();
+                    entry->next = 0;
+                }
+                ++entry;
+            } while (remaining);
         }
-    } catch (...) {
-        throw;
+        *(long long*)&self->capacity = 0;
+        self->entries = 0;
+        self->freeCursor = 0;
+    } else {
+        *(long long*)&self->capacity = 0;
+        self->freeCursor = 0;
     }
 }

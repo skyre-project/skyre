@@ -18,32 +18,28 @@ static_assert(sizeof(Struct_141453380_a1) == 0x60, "Struct_141453380_a1 layout")
 extern "C" long long DAT_143356368;
 extern "C" void* DAT_143356370;
 
-extern "C" void* sub_141453380(Struct_141453380_a1* self) {
+extern "C" void* sub_141453380(Struct_141453380_a1* self) throw(...) {
     void* result = 0;
-    try {
-        void* unk48 = self->unk48;
-        if (unk48) {
-            if (g_bnet_ModDetails_dtor_pItem) {
-                result = g_bnet_ModDetails_dtor_ptr;
-                if (g_bnet_ModDetails_dtor_ptr)
-                    result = ((void* (*)(void*))g_bnet_ModDetails_dtor_ptr)(unk48);
-            }
-            self->unk48 = 0;
-            self->unk50 = 0;
-            self->unk58 = 0;
+    void* unk48 = self->unk48;
+    if (unk48) {
+        if (g_bnet_ModDetails_dtor_pItem) {
+            result = g_bnet_ModDetails_dtor_ptr;
+            if (g_bnet_ModDetails_dtor_ptr)
+                result = ((void* (*)(void*))g_bnet_ModDetails_dtor_ptr)(unk48);
         }
-        if (self->unk00) {
-            if (g_bnet_ModDetails_dtor_pItem) {
-                result = g_bnet_ModDetails_dtor_ptr;
-                if (g_bnet_ModDetails_dtor_ptr)
-                    result = ((void* (*)(void*))g_bnet_ModDetails_dtor_ptr)(self->unk00);
-            }
-            self->unk00 = 0;
-            self->unk08 = 0;
-            self->unk10 = 0;
+        self->unk48 = 0;
+        self->unk50 = 0;
+        self->unk58 = 0;
+    }
+    if (self->unk00) {
+        if (g_bnet_ModDetails_dtor_pItem) {
+            result = g_bnet_ModDetails_dtor_ptr;
+            if (g_bnet_ModDetails_dtor_ptr)
+                result = ((void* (*)(void*))g_bnet_ModDetails_dtor_ptr)(self->unk00);
         }
-    } catch (...) {
-        throw;
+        self->unk00 = 0;
+        self->unk08 = 0;
+        self->unk10 = 0;
     }
     return result;
 }

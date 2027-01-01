@@ -1,5 +1,6 @@
 // MovementHandlerAgentDirectControl: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MovementHandlerAgentDirectControl.h
+#include "static_fixed_name.h"
 #include "types/IMovementState.h"
 #include "types/Struct_1407a2bc0.h"
 #include "types/MovementHandlerAgent.h"
@@ -82,11 +83,7 @@ struct Unlock {
 };
 }
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);
-extern "C" int crt_atexit(void (*func)(void));
 extern "C" void crt_Init_thread_footer(void* guard);
-extern "C" void crt_Init_thread_header(void* guard);
-extern "C" void BSFixedString_Release_On_9da90(void);
 extern "C" unsigned int DAT_14369a278;
 extern "C" int DAT_14324fd80;
 extern "C" char DAT_14324fd78[];
@@ -183,32 +180,28 @@ struct ReadWriteLockGuard {
 // MovementHandlerAgentDirectControl-style ctor: base init, vtables, float/zero fields, sub-object ctor at +0x50.
 MovementHandlerAgentDirectControl* MovementHandlerAgentDirectControl::Construct_1407a2900() {
     SKD_FN(1407a2900);
-    try {
-        this->Construct();
-        // derived vtables replace the base ones set by the base ctor
-        (*(void**)this) = MovementHandlerAgentDirectControl_vftable;
-        this->__vftable_IMovementHandlerAgent_ = MovementHandlerAgentDirectControl_vftable_IMovementHandlerAgent;
-        this->stateMovementDirectionEulerX = NiPoint3_ZERO;
-        this->stateMovementDirectionEulerY = g_HighProcessData_ctor_float;
-        this->movementDirectionEulerZ = g_HighProcessData_ctor_float_2;
-        this->stateMovementSpeedMult = 0;
-        this->stateMovementRotationSpeedMult.x = NiPoint3_ZERO;
-        this->stateMovementRotationSpeedMult.y = g_HighProcessData_ctor_float;
-        this->stateMovementRotationSpeedMult.z = g_HighProcessData_ctor_float_2;
-        *(unsigned long long*)&this->stateMovementDirectionEulerTimeLeft = 0;  // 8-byte store spans stateMovementDirectionEulerTimeLeft and padding
-        this->stateMovementRotationSpeedMultTimeLeft = 0;
-        this->registerInterface = nullptr;  // 8-byte store, keeps the original width
-        BSReadWriteLock_ctor((unsigned int*)&this->lock[0]);  // sub-object at +0x50
-        this->targetMovementDirectionEuler.x = NiPoint3_ZERO;
-        this->targetMovementDirectionEuler.y = g_HighProcessData_ctor_float;
-        this->targetMovementDirectionEuler.z = g_HighProcessData_ctor_float_2;
-        this->targetMovementSpeedMult = 0;
-        this->targetMovementRotationSpeedMult.x = NiPoint3_ZERO;
-        this->targetMovementRotationSpeedMult.y = g_HighProcessData_ctor_float;
-        this->targetMovementRotationSpeedMult.z = g_HighProcessData_ctor_float_2;
-    } catch (...) {
-        throw;
-    }
+    this->Construct();
+    // derived vtables replace the base ones set by the base ctor
+    (*(void**)this) = MovementHandlerAgentDirectControl_vftable;
+    this->__vftable_IMovementHandlerAgent_ = MovementHandlerAgentDirectControl_vftable_IMovementHandlerAgent;
+    this->stateMovementDirectionEulerX = NiPoint3_ZERO;
+    this->stateMovementDirectionEulerY = g_HighProcessData_ctor_float;
+    this->movementDirectionEulerZ = g_HighProcessData_ctor_float_2;
+    this->stateMovementSpeedMult = 0;
+    this->stateMovementRotationSpeedMult.x = NiPoint3_ZERO;
+    this->stateMovementRotationSpeedMult.y = g_HighProcessData_ctor_float;
+    this->stateMovementRotationSpeedMult.z = g_HighProcessData_ctor_float_2;
+    *(unsigned long long*)&this->stateMovementDirectionEulerTimeLeft = 0;  // 8-byte store spans stateMovementDirectionEulerTimeLeft and padding
+    this->stateMovementRotationSpeedMultTimeLeft = 0;
+    this->registerInterface = nullptr;  // 8-byte store, keeps the original width
+    BSReadWriteLock_ctor((unsigned int*)&this->lock[0]);  // sub-object at +0x50
+    this->targetMovementDirectionEuler.x = NiPoint3_ZERO;
+    this->targetMovementDirectionEuler.y = g_HighProcessData_ctor_float;
+    this->targetMovementDirectionEuler.z = g_HighProcessData_ctor_float_2;
+    this->targetMovementSpeedMult = 0;
+    this->targetMovementRotationSpeedMult.x = NiPoint3_ZERO;
+    this->targetMovementRotationSpeedMult.y = g_HighProcessData_ctor_float;
+    this->targetMovementRotationSpeedMult.z = g_HighProcessData_ctor_float_2;
     return this;
 }
 
@@ -323,16 +316,8 @@ void MovementHandlerAgentDirectControl::RegisterWithController_1407a2a40(unsigne
 // sub_1407a2b00  name: MovementHandlerAgentDirectControl::GetAgentType  // src: LE_MAP (?GetAgentType@MovementHandlerAgentDirectControl@@UBEABVBSFixedString@@XZ, matched by vtable slot 0x1 of MovementHandlerAgentDirectControl)
 void* MovementHandlerAgentDirectControl::GetAgentType_1407a2b00() {
     SKD_FN(1407a2b00);
-    ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((void**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium) (per-thread block indexed by TLS slot)
-    if (MovementHandlerAgentDirectControl_GetAgentType_a2b00_guard <= tlsBlock->initThreadEpoch)
-        return MovementHandlerAgentDirectControl_GetAgentType_a2b00_static_data;
-    crt_Init_thread_header(&MovementHandlerAgentDirectControl_GetAgentType_a2b00_guard);
-    if (MovementHandlerAgentDirectControl_GetAgentType_a2b00_guard != -1)
-        return MovementHandlerAgentDirectControl_GetAgentType_a2b00_static_data;
-    InitFooter initFooter = {&MovementHandlerAgentDirectControl_GetAgentType_a2b00_guard};  // src: GUESS (low) (destructor releases the init guard)
-    BSFixedString_ctor_b0f90(&MovementHandlerAgentDirectControl_GetAgentType_a2b00_static_data, "Direct Control");
-    crt_atexit(BSFixedString_Release_On_9da90);
-    return MovementHandlerAgentDirectControl_GetAgentType_a2b00_static_data;
+    static StaticFixedName name("Direct Control");
+    return (void*)&name;
 }
 
 // sub_1407a2f40  name: MovementHandlerAgentDirectControl::SetMovementSpeed  // src: FO4_PDB (order: between 1407a2ec0 and 1407a2fa0; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 79, here 90)
@@ -340,17 +325,13 @@ void* MovementHandlerAgentDirectControl::GetAgentType_1407a2b00() {
 void MovementHandlerAgentDirectControl::SetMovementSpeed(float speed /* src: GUESS (high) */) {
     SKD_FN(1407a2f40);
     Struct_1407a2f40_self* self = (Struct_1407a2f40_self*)this;
-    try {
-        clib::BSReadWriteLock* p = (clib::BSReadWriteLock*)&self->lock;
-        BSReadWriteLock_LockForWrite(p);
-        self->stateMovementSpeedMult = speed;
-        self->targetMovementSpeedMult = speed;
-        self->unk40 = 0;
-        if (p)
-            BSReadWriteLock_UnlockForWrite(p);
-    } catch (...) {
-        throw;
-    }
+    clib::BSReadWriteLock* p = (clib::BSReadWriteLock*)&self->lock;
+    BSReadWriteLock_LockForWrite(p);
+    self->stateMovementSpeedMult = speed;
+    self->targetMovementSpeedMult = speed;
+    self->unk40 = 0;
+    if (p)
+        BSReadWriteLock_UnlockForWrite(p);
 }
 
 // sub_1407a3020  name: MovementHandlerAgentDirectControl::RampToMovementDirection  // src: FO4_PDB (order: between 1407a2bc0 and 1407a33d0; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 522, here 561)
@@ -428,14 +409,10 @@ void MovementHandlerAgentDirectControl::RampToRotationSpeed(const uint32_t* mult
 // Calls lock-acquire on obj+0x50, reads float at obj+0x2c, calls lock-release, returns the float.
 float MovementHandlerAgentDirectControl::GetMovementSpeed() {
     SKD_FN(1407a2e10);
-    try {
-        void* lock = &this->lock[0];  // src: GUESS (medium) lock sits in the 0x50 padding
-        ((void (*)(void* lock))BSReadWriteLock_LockForRead)(lock);
-        float value = this->stateMovementSpeedMult;  // src: GUESS (medium) stateMovementSpeedMult is uint32 in header; read as float here
-        if (lock)
-            BSReadWriteLock_UnlockForRead(lock);
-        return value;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    void* lock = &this->lock[0];  // src: GUESS (medium) lock sits in the 0x50 padding
+    ((void (*)(void* lock))BSReadWriteLock_LockForRead)(lock);
+    float value = this->stateMovementSpeedMult;  // src: GUESS (medium) stateMovementSpeedMult is uint32 in header; read as float here
+    if (lock)
+        BSReadWriteLock_UnlockForRead(lock);
+    return value;  // src: GUESS (low)
 }

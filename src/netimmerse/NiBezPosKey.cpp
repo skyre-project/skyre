@@ -285,25 +285,21 @@ void NiBezPosKey::Copy(unsigned int* dst, const unsigned int* src) {
 // static
 unsigned long long* NiBezPosKey::CreateArray(unsigned int elementCount /* src: GUESS (medium) */) {
     SKD_FN(140f8e750);
-    try {
-        u64 count = elementCount;  // src: GUESS (high) element count, also stored in header
-        u64 mulHigh;  // src: GUESS (high) high half of count * 0x40
-        unsigned long long byteSize = _umul128(count, 0x40ULL, &mulHigh);  // src: GUESS (medium) payload bytes
-        if (mulHigh)
-            byteSize = 0xFFFFFFFFFFFFFFFFULL;  // overflow saturates
-        u64 allocSize = byteSize + 8;  // src: GUESS (medium) payload plus 8-byte count header
-        if (allocSize < byteSize)
-            allocSize = 0xFFFFFFFFFFFFFFFFULL;  // overflow saturates
-        u64* block = (u64*)MemoryManager::Instance().Allocate(allocSize, 0, false);  // src: GUESS (medium) raw allocation
-        if (!block)
-            return nullptr;
-        *block = count;
-        unsigned long long* elements = block + 1;  // src: GUESS (medium) array base after header
-        EHVectorConstructorIterator(elements, 0x40, count, sub_140f8f240, EmptyFunction_8f270);  // src: GUESS (low)
-        return elements;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    u64 count = elementCount;  // src: GUESS (high) element count, also stored in header
+    u64 mulHigh;  // src: GUESS (high) high half of count * 0x40
+    unsigned long long byteSize = _umul128(count, 0x40ULL, &mulHigh);  // src: GUESS (medium) payload bytes
+    if (mulHigh)
+        byteSize = 0xFFFFFFFFFFFFFFFFULL;  // overflow saturates
+    u64 allocSize = byteSize + 8;  // src: GUESS (medium) payload plus 8-byte count header
+    if (allocSize < byteSize)
+        allocSize = 0xFFFFFFFFFFFFFFFFULL;  // overflow saturates
+    u64* block = (u64*)MemoryManager::Instance().Allocate(allocSize, 0, false);  // src: GUESS (medium) raw allocation
+    if (!block)
+        return nullptr;
+    *block = count;
+    unsigned long long* elements = block + 1;  // src: GUESS (medium) array base after header
+    EHVectorConstructorIterator(elements, 0x40, count, sub_140f8f240, EmptyFunction_8f270);  // src: GUESS (low)
+    return elements;  // src: GUESS (low)
 }
 
 // sub_140f8ef40  name: NiBezPosKey::Interpolate  // src: FO4_PDB (order: between 140f8e6a0 and 140f8fe00; same size, bytes alike, no other candidate close; FO4 size 111, here 111)

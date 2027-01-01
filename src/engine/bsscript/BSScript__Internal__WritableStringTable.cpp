@@ -9,7 +9,6 @@
 #include "types/ScrapHeap.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
-#include "types/Struct_1414aafe0.h"
 struct ScrapHeap;
 namespace {
 // Struct_1414ab2f0_second: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -90,16 +89,6 @@ struct OldRelease {
         }
     }
 };
-}
-namespace {
-// Struct_1414aafc0_buf: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1414aafc0_buf {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
-    int indexSize;                          // 10  src: GUESS (low)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_1414aafc0_buf) == 0x18, "Struct_1414aafc0_buf layout");
 }
 // Opaque_1414ab270_built: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1414ab270_built;
@@ -254,9 +243,9 @@ u64* BSScript__Internal__WritableStringTable::GetReferenceMap() {
 // sub_1414aafc0: initializes a 24-byte structure (two 64-bit fields zeroed, +0x10 set to a2)
 void* BSScript__Internal__WritableStringTable::WritableStringTable(int value /* src: GUESS (medium) */) {
     SKD_FN(1414aafc0);
-    Struct_1414aafc0_buf* buf /* src: GUESS (medium) */ = (Struct_1414aafc0_buf*)this;
-    buf->unk00 = 0;
-    buf->unk08 = 0;
+    BSScript__Internal__WritableStringTable* buf /* src: GUESS (medium) */ = (BSScript__Internal__WritableStringTable*)this;
+    buf->stringTable = 0;
+    buf->strReferenceMap = 0;
     buf->indexSize = value;
     return buf;  // src: GUESS (low)
 }
@@ -265,7 +254,7 @@ void* BSScript__Internal__WritableStringTable::WritableStringTable(int value /* 
 // sub_1414ab270: calls sub_140eb1040 to build a temp, forwards it to sub_1414aafe0, then calls sub_140eb1100 cleanup.
 void BSScript__Internal__WritableStringTable::AddToStringTable(void* const* name /* src: GUESS (low) */) {
     SKD_FN(1414ab270);
-    Struct_1414aafe0* out /* src: GUESS (low) */ = (Struct_1414aafe0*)this;
+    BSScript__Internal__WritableStringTable* out /* src: GUESS (low) */ = (BSScript__Internal__WritableStringTable*)this;
     try {
         void* temp;  // src: GUESS (medium) temp string built from name, freed below
         Opaque_1414ab270_built* built = (Opaque_1414ab270_built*)BSFixedString_ctor_b1040(&temp, (void*)name);  // src: GUESS (medium) returned temp handle
@@ -291,7 +280,7 @@ unsigned char BSScript__Internal__WritableStringTable::WriteString_1414ab620(Sav
 // Lazy-create 0x40-byte node in *a1 if null; release previous occupant via sub_1414ae630.
 void** BSScript__Internal__WritableStringTable::GetStringTable() {
     SKD_FN(1414ab6e0);
-    Struct_1414aafe0* slot /* src: GUESS (medium) */ = (Struct_1414aafe0*)this;
+    BSScript__Internal__WritableStringTable* slot /* src: GUESS (medium) */ = (BSScript__Internal__WritableStringTable*)this;
     if (slot->stringTable)
         return (void**)slot->stringTable;
     void** node = (void**)MemoryManager::Instance().Allocate(0x40, 0, false);  // src: GUESS (medium)

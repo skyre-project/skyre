@@ -1,6 +1,6 @@
 // name: BSScript::UnlinkedTypes::Function::AddToStringTable  // src: FO4_PDB (order: between 1414d9f40 and 1414da7d0; position, no other candidate close, 2 direct neighbours paired; FO4 size 373, here 436)
 // BSScript::UnlinkedTypes string-collect walk over a1's name tables (sub_1414da610)
-#include "types/Struct_1414aafe0.h"
+#include "types/BSScript__Internal__WritableStringTable.h"
 #include "skd_ints.h"
 #include "types/Struct_1414a1170.h"
 #include "global_names.h"  // global names
@@ -22,7 +22,7 @@ struct Ref {
 };
 }
 
-extern "C" void sub_1414da610(Struct_1414a1170* unlinked /* src: GUESS (medium) */, Struct_1414aafe0* strings /* src: GUESS (medium) */) {  // src: GUESS (confidence: low) (read off the code: unlinked -> Struct_1414a1170)
+extern "C" void sub_1414da610(Struct_1414a1170* unlinked /* src: GUESS (medium) */, BSScript__Internal__WritableStringTable* strings /* src: GUESS (medium) */) {  // src: GUESS (confidence: low) (read off the code: unlinked -> Struct_1414a1170)
     Struct_1414a1170* const self_ = unlinked;
     unsigned i;  // src: GUESS (high)
     u64 index = 0;  // src: GUESS (medium)

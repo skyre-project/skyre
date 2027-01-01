@@ -21,41 +21,37 @@ extern "C" unsigned CombatPathingGoalPolicyFindAttackLocation_GetClassType(void)
 extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 
-extern "C" unsigned sub_1408926f0(void) {
-    try {
-        // Per-thread block from the TLS slot indexed by DAT_14369a278.
-        ModuleTlsBlock* threadLocalBlock = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
-        // Per-thread epoch counter; guards are re-run when a guard value is behind it.
-        int* threadEpoch = &threadLocalBlock->initThreadEpoch;  // src: GUESS (low)
-        int cachedEc4;  // src: GUESS (low)
-        int cachedFf4;  // src: GUESS (low)
-        if (CombatPathT_GetObjectType_926f0_guard > *threadEpoch) {
-            crt_Init_thread_header(&CombatPathT_GetObjectType_926f0_guard);
-            if (CombatPathT_GetObjectType_926f0_guard == -1) {
-                if (CombatPathT_GetObjectType_926f0_guard_2 > *threadEpoch) {
-                    crt_Init_thread_header(&CombatPathT_GetObjectType_926f0_guard_2);
-                    if (CombatPathT_GetObjectType_926f0_guard_2 == -1) {
-                        int nameHashA = BSCRC32_Hash(str_CombatPathRequestHover);  // src: GUESS (low)
-                        int combinedHash = (int)CombatPathingGoalPolicyFindAttackLocation_GetClassType() ^ nameHashA;  // src: GUESS (low)
-                        CombatPathT_GetObjectType_926f0_static_int = combinedHash ^ (int)CombatNavmeshSearch_GetSearchPolicy();
-                        crt_Init_thread_footer(&CombatPathT_GetObjectType_926f0_guard_2);
-                    }
+extern "C" unsigned sub_1408926f0(void) throw(...) {
+    // Per-thread block from the TLS slot indexed by DAT_14369a278.
+    ModuleTlsBlock* threadLocalBlock = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
+    // Per-thread epoch counter; guards are re-run when a guard value is behind it.
+    int* threadEpoch = &threadLocalBlock->initThreadEpoch;  // src: GUESS (low)
+    int cachedEc4;  // src: GUESS (low)
+    int cachedFf4;  // src: GUESS (low)
+    if (CombatPathT_GetObjectType_926f0_guard > *threadEpoch) {
+        crt_Init_thread_header(&CombatPathT_GetObjectType_926f0_guard);
+        if (CombatPathT_GetObjectType_926f0_guard == -1) {
+            if (CombatPathT_GetObjectType_926f0_guard_2 > *threadEpoch) {
+                crt_Init_thread_header(&CombatPathT_GetObjectType_926f0_guard_2);
+                if (CombatPathT_GetObjectType_926f0_guard_2 == -1) {
+                    int nameHashA = BSCRC32_Hash(str_CombatPathRequestHover);  // src: GUESS (low)
+                    int combinedHash = (int)CombatPathingGoalPolicyFindAttackLocation_GetClassType() ^ nameHashA;  // src: GUESS (low)
+                    CombatPathT_GetObjectType_926f0_static_int = combinedHash ^ (int)CombatNavmeshSearch_GetSearchPolicy();
+                    crt_Init_thread_footer(&CombatPathT_GetObjectType_926f0_guard_2);
                 }
-                cachedFf4 = CombatPathT_GetObjectType_926f0_static_int;
-                if (CombatPathT_GetObjectType_d6ff0_guard > *threadEpoch) {
-                    crt_Init_thread_header(&CombatPathT_GetObjectType_d6ff0_guard);
-                    if (CombatPathT_GetObjectType_d6ff0_guard == -1) {
-                        CombatPathT_GetObjectType_d6ff0_static_int = BSCRC32_Hash(str_CombatPathDestinationNone);
-                        crt_Init_thread_footer(&CombatPathT_GetObjectType_d6ff0_guard);
-                    }
-                }
-                cachedEc4 = CombatPathT_GetObjectType_d6ff0_static_int;
-                g_CombatPathT_GetObjectType_926f0_int = cachedFf4 ^ cachedEc4 ^ (int)BSCRC32_Hash(str_CombatPathT);
-                crt_Init_thread_footer(&CombatPathT_GetObjectType_926f0_guard);
             }
+            cachedFf4 = CombatPathT_GetObjectType_926f0_static_int;
+            if (CombatPathT_GetObjectType_d6ff0_guard > *threadEpoch) {
+                crt_Init_thread_header(&CombatPathT_GetObjectType_d6ff0_guard);
+                if (CombatPathT_GetObjectType_d6ff0_guard == -1) {
+                    CombatPathT_GetObjectType_d6ff0_static_int = BSCRC32_Hash(str_CombatPathDestinationNone);
+                    crt_Init_thread_footer(&CombatPathT_GetObjectType_d6ff0_guard);
+                }
+            }
+            cachedEc4 = CombatPathT_GetObjectType_d6ff0_static_int;
+            g_CombatPathT_GetObjectType_926f0_int = cachedFf4 ^ cachedEc4 ^ (int)BSCRC32_Hash(str_CombatPathT);
+            crt_Init_thread_footer(&CombatPathT_GetObjectType_926f0_guard);
         }
-        return g_CombatPathT_GetObjectType_926f0_int;
-    } catch (...) {
-        throw;
     }
+    return g_CombatPathT_GetObjectType_926f0_int;
 }

@@ -2,7 +2,7 @@
 // Layout: types/BSCullingProcess.h
 #include "mem_context.h"
 #include "polymorphic_object.h"
-#include "types/Struct_14021fd70.h"
+#include "types/BSTObjectArena.h"
 #include "types/MemoryManager.h"
 #include <string.h>
 #include <intrin.h>
@@ -361,7 +361,7 @@ extern "C" __int64 BSLockFreeQueue_Push_eee50(unsigned int* ring, s64 value);  /
 struct IAllocatorFunctor_140fee400;
 extern "C" char vtbl_1417e16e8[];
 extern "C" char vtbl_1417e1408[];
-extern "C" void* DefaultAllocator_Allocate(Struct_14021fd70* self, unsigned long long size);  // 140ce3e60
+extern "C" void* DefaultAllocator_Allocate(BSTObjectArena* self, unsigned long long size);  // 140ce3e60
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" void BSTScatterTable_uint64_t_bool_InsertOrAssign(void* table, const unsigned long long* key, const void* val, void* out);  // 140feeb30
 namespace {
@@ -798,7 +798,7 @@ long long BSCullingProcess::ProcessPendingGeometry() {
     Struct_140fee400_entry* entry;  // src: GUESS (medium) (value returned by the pending-queue pop)
     Struct_140fee400_entry* entryNode;  // src: GUESS (medium) (same entry, kept for the later calls)
     unsigned long long index;  // src: GUESS (high) (entry +8, signed test below)
-    Struct_14021fd70* group;  // src: GUESS (medium) (bucket object for index)
+    BSTObjectArena* group;  // src: GUESS (medium) (bucket object for index)
     void** chunkTail;  // src: GUESS (low) (current chunk tail cursor)
     Struct_140fee400_chunk* chunk;  // src: GUESS (medium) (chunk being appended to)
     unsigned bucketIndex;  // src: GUESS (medium) (slot returned by sub_140ce0a20)
@@ -837,26 +837,26 @@ long long BSCullingProcess::ProcessPendingGeometry() {
                 this, entryNode->geometry, entryNode->appendFlags);
             BSLockFreeQueue_Push_eee50(&((Struct_140fee400_this*)this)->freeQueue, (s64)entryNode);
         } else {
-            group = (Struct_14021fd70*)((char**)self->alphaGroups.data)[index];
-            Struct_140fee400_chunk* groupChunk = (Struct_140fee400_chunk*)group->lastPage;  // src: GUESS (low)
-            void** chunkSlot = &group->nextFreeSlot;  // src: GUESS (low)
+            group = (BSTObjectArena*)((char**)self->alphaGroups.data)[index];
+            Struct_140fee400_chunk* groupChunk = (Struct_140fee400_chunk*)group->current;  // src: GUESS (low)
+            void** chunkSlot = &group->currentAddPos;  // src: GUESS (low)
             chunkTail = chunkSlot;
             if (!groupChunk || (chunk = (Struct_140fee400_chunk*)*chunkSlot, (char*)*chunkSlot == (char*)&groupChunk->next)) {
-                chunk = (Struct_140fee400_chunk*)group->freePages;
+                chunk = (Struct_140fee400_chunk*)group->available;
                 if (chunk)
-                    group->freePages = chunk->next;
+                    group->available = chunk->next;
                 else
                     chunk = (Struct_140fee400_chunk*)DefaultAllocator_Allocate(group, 0x108);
                 chunk->next = 0;
-                *(void**)group->pageTailLink = chunk;
-                *(void**)&group->pageTailLink = &chunk->next;
-                group->lastPage = chunk;
+                *(void**)group->tail = chunk;
+                *(void**)&group->tail = &chunk->next;
+                group->current = chunk;
                 *chunkSlot = chunk;
-                if (!group->firstElement)
-                    group->firstElement = chunk;
+                if (!group->currentHeadPos)
+                    group->currentHeadPos = chunk;
             }
             *chunkSlot = (void**)chunk + 1;
-            ++group->elementCount;
+            ++group->size;
             chunk->entries = entryNode->geometry;
             BSLockFreeQueue_Push_eee50(&((Struct_140fee400_this*)this)->freeQueue, (s64)entryNode);
         }

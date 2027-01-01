@@ -29,11 +29,7 @@ void* bhkShapePhantom::Destruct(unsigned long long flags /* src: GUESS (low) */)
     SKD_FN(1410873b0);
     bhkSimpleShapePhantom* self = (bhkSimpleShapePhantom*)this;
     ((void**)self)[0] = bhkShapePhantom_vftable;
-    try {
-        self->bhkSerializable::Kill();
-    } catch (...) {
-        throw;
-    }
+    self->bhkSerializable::Kill();
     --bhkShapePhantom_iCount;
     // tail-call into bhkPhantom::~bhkPhantom (sub_141083220)
     return bhkPhantom_dtor_83220(self, flags);

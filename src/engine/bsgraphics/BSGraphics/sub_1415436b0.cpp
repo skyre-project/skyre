@@ -67,7 +67,7 @@ __forceinline void DispatchCS(void* cs, unsigned int x, unsigned int y, unsigned
 }  // namespace
 
 // locals: src: GUESS (confidence: low) (named from their use)
-extern "C" void sub_1415436b0(PassState* state /* src: GUESS (medium) */, const float* projParams /* src: GUESS (low) */) {
+extern "C" void sub_1415436b0(PassState* state /* src: GUESS (medium) */, const float* projParams /* src: GUESS (low) */) throw(...) {
     state->flag ^= 1u;
 
     float projectionX = projParams[0x58];
@@ -105,13 +105,9 @@ extern "C" void sub_1415436b0(PassState* state /* src: GUESS (medium) */, const 
     if (ImageSpaceEffectTemporalAA_Render_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&ImageSpaceEffectTemporalAA_Render_guard);
         if (ImageSpaceEffectTemporalAA_Render_guard == -1) {
-            try {
-                MersenneTwister_ctor(g_MersenneTwister);
-                crt_atexit(AtExit_SharedRandomGenerator);
-                crt_Init_thread_footer(&ImageSpaceEffectTemporalAA_Render_guard);
-            } catch (...) {
-                throw;
-            }
+            MersenneTwister_ctor(g_MersenneTwister);
+            crt_atexit(AtExit_SharedRandomGenerator);
+            crt_Init_thread_footer(&ImageSpaceEffectTemporalAA_Render_guard);
         }
     }
 

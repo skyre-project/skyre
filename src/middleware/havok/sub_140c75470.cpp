@@ -5,7 +5,7 @@
 #include "types/Options.h"
 #include "types/hkBinaryPackfileWriter.h"
 #include <string.h>
-#include "types/Struct_140ab59a0.h"
+#include "types/hkCachedHashMap.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -28,7 +28,7 @@ extern "C" void saveFileHeader(void* a, void* b, void* c, unsigned int d);  // 1
 extern "C" void hkBinaryPackfileWriter_writeAllObjects(void* self, void* blob);  // 140c75810
 extern "C" void hkBinaryPackfileWriter_doDeferredWrites(void* a1, void* blob, unsigned int d);  // 140c760c0
 extern "C" void hkBinaryPackfileWriter_SaveContext_dtor(void* blob);  // 140c765a0
-extern "C" Struct_140ab59a0* hkCachedHashMap_ctor_b5560(void** out);  // 140ab5560
+extern "C" hkCachedHashMap* hkCachedHashMap_ctor_b5560(void** out);  // 140ab5560
 extern "C" unsigned int sub_140c76590(char* a);
 
 namespace {

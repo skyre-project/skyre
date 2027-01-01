@@ -64,7 +64,7 @@ struct MovementStateTweener : public MovementAgent, public IMovementState {
     SKD_METHOD void DoGetRotationMatrix(void* target__p); // sub_1411d66a0
     SKD_METHOD void DoGetCurrentMaxSpeeds_141233bd0();  // sub_141233bd0
     SKD_METHOD void DoGetIdleThresholds_141233cd0();    // sub_141233cd0
-    static SKD_METHOD void* GetUntweenedStateName();    // sub_141233270
+    static __declspec(noinline) void* GetUntweenedStateName();    // sub_141233270
 };
 
 static_assert(sizeof(MovementStateTweener) == 0x28, "MovementStateTweener layout");

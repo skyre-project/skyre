@@ -1,5 +1,6 @@
 // CombatInventoryItemTorch: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatInventoryItemTorch.h
+#include "static_name_hash.h"
 #include "types/Actor.h"
 #include "types/ActorValueOwner.h"
 #include "types/CombatController.h"
@@ -125,9 +126,6 @@ struct Handle {
     char* p;
 };
 }
-extern "C" unsigned int BSCRC32_Hash(const char* s);  // 140854f50
-extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 extern "C" int DAT_14325441c;
 extern "C" unsigned int DAT_143254418;
 extern "C" unsigned int DAT_14369a278;
@@ -381,20 +379,8 @@ float CombatInventoryItemTorch::GetMaxRange() {
 }
 
 // sub_14082fcd0  name: CombatInventoryItemTorch::GetObjectType  // src: LE_MAP (?GetObjectType@CombatInventoryItemTorch@@UBEIXZ, matched by vtable slot 0x2 of CombatInventoryItemTorch)
-// sub_14082fcd0: thread-safe static init of CombatInventoryItemTorch form id, with per-thread TLS epoch check.
 unsigned CombatInventoryItemTorch::GetObjectType_14082fcd0() {
     SKD_FN(14082fcd0);
-    try {
-        // Fast path: this thread's TLS epoch slot already covers the guard, so the cached id is valid.
-        if (CombatInventoryItemTorch_GetObjectType_2fcd0_guard <= *(int*)(*(char**)(__readgsqword(0x58) + (unsigned __int64)g_tls_index * 8) + 0x2a08))
-            return CombatInventoryItemTorch_GetObjectType_2fcd0_static_int;
-        crt_Init_thread_header(&CombatInventoryItemTorch_GetObjectType_2fcd0_guard);
-        if (CombatInventoryItemTorch_GetObjectType_2fcd0_guard != -1)
-            return CombatInventoryItemTorch_GetObjectType_2fcd0_static_int;
-        CombatInventoryItemTorch_GetObjectType_2fcd0_static_int = BSCRC32_Hash("CombatInventoryItemTorch");
-        crt_Init_thread_footer(&CombatInventoryItemTorch_GetObjectType_2fcd0_guard);
-        return CombatInventoryItemTorch_GetObjectType_2fcd0_static_int;
-    } catch (...) {
-        throw;
-    }
+    static const unsigned type = BSCRC32_Hash("CombatInventoryItemTorch");
+    return type;
 }

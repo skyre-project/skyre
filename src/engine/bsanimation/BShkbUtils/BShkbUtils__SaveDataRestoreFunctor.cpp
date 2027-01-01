@@ -16,7 +16,6 @@
 #include "types/hkbStateMachineProspectiveTransitionInfo.h"
 #include "types/hkbStateMachine__StateInfo.h"
 #include "types/hkbStateMachine__TransitionInfoArray.h"
-#include "types/Struct_140c40020.h"
 
 namespace {
 // Struct_140c3f7c0_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -581,7 +580,7 @@ struct Struct_140c40d00_target {
 static_assert(sizeof(Struct_140c40d00_target) == 0xB8, "Struct_140c40d00_target layout");
 }
 extern "C" hkbNode* hkbBehaviorGraph_getNodeClone_ce660(hkbBehaviorGraph* a, hkbNode* b);  // 140ace660
-extern "C" long long hkbBehaviorGraph_setStateOfStateMachine(char* a, hkbBehaviorGraph* b, char* c, int d, Struct_140c40020* e, bool f, bool g, bool h);  // 140ace690
+extern "C" long long hkbBehaviorGraph_setStateOfStateMachine(char* a, hkbBehaviorGraph* b, char* c, int d, hkbContext* e, bool f, bool g, bool h);  // 140ace690
 
 // sub_140c3f7c0  name: BShkbUtils::SaveDataRestoreFunctor::operator()  // src: LE_MAP (by vtable slot, confidence: high: slot 0x4 of BShkbUtils::GraphInspectionFunctor; the LE vtable of the class has the same number of slots and this function there; 1 of 1 other sourced functions in this slot have the name)
 // sub_140c3f7c0: populates modifier fields from scatter tables by RTTI type and fixed-string key
@@ -929,7 +928,7 @@ namespace {
 // the behavior graph calls a state switch uses
 struct StateSwitchGraph {
     hkbNode* getNodeClone(hkbNode* node) const { return hkbBehaviorGraph_getNodeClone_ce660((hkbBehaviorGraph*)this, node); }
-    void setStateOfStateMachine(hkbBehaviorGraph* owner, hkbNode* machine, int stateId, Struct_140c40020* context, bool a, bool b, bool c) {
+    void setStateOfStateMachine(hkbBehaviorGraph* owner, hkbNode* machine, int stateId, hkbContext* context, bool a, bool b, bool c) {
         hkbBehaviorGraph_setStateOfStateMachine((char*)this, owner, (char*)machine, stateId, context, a, b, c);
     }
 };
@@ -937,14 +936,14 @@ struct StateSwitchGraph {
 
 // sub_140c40d00  name: BShkbUtils::SaveDataRestoreFunctor::SetMachineState  // src: GUESS (confidence: medium) (gets the state machine's clone and calls hkbBehaviorGraph::setStateOfStateMachine; RestoreTransition passes the machine and fromStateId)
 // body: MUDCRAB (gamebryo/nianimation/BShkbUtils__SaveDataRestoreFunctor_c40d00.cpp)
-void BShkbUtils__SaveDataRestoreFunctor::SetMachineState(Struct_140c40020* state /* src: GUESS (medium) */, char* key /* src: GUESS (low) */, int flags /* src: GUESS (low) */) {
+void BShkbUtils__SaveDataRestoreFunctor::SetMachineState(hkbContext* state /* src: GUESS (medium) */, char* key /* src: GUESS (low) */, int flags /* src: GUESS (low) */) {
     SKD_FN(140c40d00);
     StateSwitchGraph* graph = (StateSwitchGraph*)((Struct_140c40d00_unk00*)state->character)->graph;
-    hkbBehaviorGraph* behavior = (hkbBehaviorGraph*)*(char**)&state->rootBehavior;
+    hkbBehaviorGraph* behavior = (hkbBehaviorGraph*)*(char**)&(*(uint64_t*)&state->behavior);
     // the switch runs without a current behavior in the context
-    *(char**)&state->rootBehavior = 0;
+    *(char**)&(*(uint64_t*)&state->behavior) = 0;
     hkbNode* clone = graph->getNodeClone((hkbNode*)key);
     graph->setStateOfStateMachine(behavior, clone, flags, state, true, true, true);
-    *(char**)&state->rootBehavior = (char*)behavior;
-    state->transitionFlags = 0;
+    *(char**)&(*(uint64_t*)&state->behavior) = (char*)behavior;
+    (*(uint8_t*)&state->eventTriggeredTransition) = 0;
 }

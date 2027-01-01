@@ -3,7 +3,6 @@
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with ActorValueStorage.cpp.
 #include "mem_context.h"
 #include "types/ActorValueStorage.h"
-#include "types/Struct_1406e2c00.h"
 #include "types/MemoryManager.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
@@ -20,7 +19,7 @@ extern "C" char DAT_141b58020[];
 // sub_1406e3dc0: under a TLS tag scope (0x68), release the ref at a+0x18 under lock, reset the Default string at a+0x10, then run sub_1406e3430.
 void ActorValueStorage::ClearData() {
     SKD_FN(1406e3dc0);
-    Struct_1406e2c00* self /* src: GUESS (high) */ = (Struct_1406e2c00*)this;
+    ActorValueStorage* self /* src: GUESS (high) */ = (ActorValueStorage*)this;
     AutoMemContext tag(MC_GAME_ACTOR);  // src: GUESS (low) RAII guard for the 0x68 TLS tag
     if (self->modifiers) {
         BSReadWriteLock_LockForWrite(AVLock);

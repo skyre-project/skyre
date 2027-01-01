@@ -1,5 +1,5 @@
 // name: BSScript_SaveHandleWithChild  // src: GUESS (confidence: low) (writes a 4-byte field at +0x80, then a presence bool, then recursively serializes owner[1] when set)
-#include "types/Struct_140ec2310.h"
+#include "types/BSStorageDefs__StreamBuffer.h"
 #include "types/BSMemStorage.h"
 #include <intrin.h>
 struct BSScript__Internal__IFuncCallQuery;
@@ -38,7 +38,7 @@ extern "C" char sub_1414af680(Struct_1414af680_owner* owner /* src: GUESS (low) 
     if (((char*)storage)[0x18] && storage->streamBuffer) {
         status = BSStorage_PrepareStreamBuffer(storage, 4);
         if (!status) {
-            Struct_140ec2310* cursor = storage->streamBuffer;  // src: GUESS (medium)
+            BSStorageDefs__StreamBuffer* cursor = storage->streamBuffer;  // src: GUESS (medium)
             *(unsigned int*)cursor->head = value;
             *(char**)&cursor->head += 4;
         }

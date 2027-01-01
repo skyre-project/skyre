@@ -157,20 +157,16 @@ struct Iter {
 // Constructor for SkyrimScript::Internal::AnimationCallbacks: init fields, call sub_1402fe580(a4, this), return this.
 long long SkyrimScript__Internal__AnimationCallbacks::AnimationCallbacks(long long owner /* src: GUESS (low) */, int flags /* src: GUESS (low) */, long long* registry /* src: GUESS (low) */) {
     SKD_FN(1409ae5e0);
-    try {
-        this->BSIntrusiveRefCounted::_refCount = 0;
-        (*(void**)this) = SkyrimScript_Internal_AnimationCallbacks_vftable;
-        *(long long*)&this->handlePolicy = owner;
-        this->targetFormID = flags;
-        *(long long*)&this->eventCallbacks.capacity = 0;
-        this->eventCallbacks.good = 0;
-        this->eventCallbacks.sentinel = g_SkyrimScript_Internal_AnimationCallbacks_ctor_data;
-        this->eventCallbacks.entries = nullptr;
-        // registry is handed the new object so it can register these callbacks
-        BSTEventSource_BSAnimationGraphEvent_RegisterSink(registry, (long long)this);
-    } catch (...) {
-        throw;
-    }
+    this->BSIntrusiveRefCounted::_refCount = 0;
+    (*(void**)this) = SkyrimScript_Internal_AnimationCallbacks_vftable;
+    *(long long*)&this->handlePolicy = owner;
+    this->targetFormID = flags;
+    *(long long*)&this->eventCallbacks.capacity = 0;
+    this->eventCallbacks.good = 0;
+    this->eventCallbacks.sentinel = g_SkyrimScript_Internal_AnimationCallbacks_ctor_data;
+    this->eventCallbacks.entries = nullptr;
+    // registry is handed the new object so it can register these callbacks
+    BSTEventSource_BSAnimationGraphEvent_RegisterSink(registry, (long long)this);
     return (long long)this;
 }
 
@@ -179,16 +175,12 @@ long long SkyrimScript__Internal__AnimationCallbacks::AnimationCallbacks(long lo
 BSEventNotifyControl SkyrimScript__Internal__AnimationCallbacks::DispatchCallback(BSAnimationGraphEvent* callbackArg /* src: GUESS (low) */) {
     SKD_FN(1409ae6a0);
     SkyrimScript__Internal__AnimationCallbacks* heldRef;  // src: GUESS (low)
-    try {
-        heldRef = this;
-        if (this)
-            _InterlockedIncrement((&this->_refCount));
-        SkyrimScript_AnimCallbackMgr_ProcessAnimationEvent(*(void**)GameScript_AnimCallbackMgr_pInstance, &heldRef, callbackArg);
-        if (this && _InterlockedExchangeAdd((&this->_refCount), -1) == 1)
-            ((void (*)(void*, int))(*(const SkyrimScript__Internal__AnimationCallbacks_vtbl**)this)->vf0)(this, 1);
-    } catch (...) {
-        throw;
-    }
+    heldRef = this;
+    if (this)
+        _InterlockedIncrement((&this->_refCount));
+    SkyrimScript_AnimCallbackMgr_ProcessAnimationEvent(*(void**)GameScript_AnimCallbackMgr_pInstance, &heldRef, callbackArg);
+    if (this && _InterlockedExchangeAdd((&this->_refCount), -1) == 1)
+        ((void (*)(void*, int))(*(const SkyrimScript__Internal__AnimationCallbacks_vtbl**)this)->vf0)(this, 1);
     return BSEventNotifyControl::kContinue;
 }
 
@@ -386,18 +378,14 @@ SkyrimScript__Internal__AnimationCallbacks* SkyrimScript__Internal__AnimationCal
 // sub_1409ae640  name: SkyrimScript::Internal::AnimationCallbacks::~AnimationCallbacks  // src: LE_MAP (??1AnimationCallbacks@Internal@SkyrimScript@@UAE@XZ, matched within its source file (tools: small pool), confidence: medium: score 10.8, gap 5.1)
 void** SkyrimScript__Internal__AnimationCallbacks::Destruct_1409ae640() {
     SKD_FN(1409ae640);
-    try {
-        // install the first vtable, then look up the registry by the id at +0x18
-        *(void**)this = SkyrimScript_Internal_AnimationCallbacks_vftable;
-        Registry* registry = (Registry*)((BSTEventSource * (*)(unsigned int id)) SkyrimScript_GetEventSource)(this->targetFormID);  // src: GUESS (medium) (GetReferenceByFormID)
-        if (registry)
-            ((void (*)(void* self, void* x))BSTEventSource_BSAnimationGraphEvent_UnregisterSink)(registry, this);  // ActorAnimationRegistry::RemoveActor
-        sub_1409b0ea0(SCATTER_BODY(&this->eventCallbacks));  // ScriptEntryList::Free
-        *(void**)this = BSTEventSink_BSAnimationGraphEvent_vftable;
-        return (void**)BSTEventSink_BSAnimationGraphEvent_vftable;
-    } catch (...) {
-        throw;
-    }
+    // install the first vtable, then look up the registry by the id at +0x18
+    *(void**)this = SkyrimScript_Internal_AnimationCallbacks_vftable;
+    Registry* registry = (Registry*)((BSTEventSource * (*)(unsigned int id)) SkyrimScript_GetEventSource)(this->targetFormID);  // src: GUESS (medium) (GetReferenceByFormID)
+    if (registry)
+        ((void (*)(void* self, void* x))BSTEventSource_BSAnimationGraphEvent_UnregisterSink)(registry, this);  // ActorAnimationRegistry::RemoveActor
+    sub_1409b0ea0(SCATTER_BODY(&this->eventCallbacks));  // ScriptEntryList::Free
+    *(void**)this = BSTEventSink_BSAnimationGraphEvent_vftable;
+    return (void**)BSTEventSink_BSAnimationGraphEvent_vftable;
 }
 
 // sub_1409ae8b0  name: SkyrimScript::Internal::AnimationCallbacks::AddEvent  // src: LE_MAP (?AddEvent@AnimationCallbacks@Internal@SkyrimScript@@QAEXABVBSFixedStringCI@@_K@Z, matched within its source file (tools: small pool), confidence: medium: score 11.4, gap 4.6)

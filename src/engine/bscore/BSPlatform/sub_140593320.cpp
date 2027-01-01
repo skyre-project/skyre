@@ -1,6 +1,6 @@
 // name: ProcessObjectTypeAndRelease  // src: GUESS (confidence: low) (switches on type id at +0x18 for a flag, runs finalize for type 0, then drops owner[1] refcount)
 #include "types/Struct_140593320.h"
-#include "types/Struct_140575800.h"
+#include "msvc_shared_ptr.h"
 #include "types/NiRefObject.h"
 #include <intrin.h>
 
@@ -16,9 +16,9 @@ static_assert(sizeof(Struct_140593320_subObj) == 0x14, "Struct_140593320_subObj 
 extern "C" void BSPlatform_NotifyUserContentEvent(unsigned int, void*, unsigned int, bool);  // 140587640
 extern "C" long long ReleaseSharedControlBlock_75800(void*);
 
-extern "C" char sub_140593320(void* unused /* src: GUESS (high) */, Struct_140575800* owner /* src: GUESS (medium) */) {
+extern "C" char sub_140593320(void* unused /* src: GUESS (high) */, msvc::SharedPointer* owner /* src: GUESS (medium) */) {
     (void)unused;
-    Struct_140593320* obj = owner->response;  // src: GUESS (medium)
+    Struct_140593320* obj = (*(Struct_140593320**)&owner->object);  // src: GUESS (medium)
     long long typeId = obj->resultCode;  // src: GUESS (medium)
     char isKnownType;  // src: GUESS (medium)
     switch (typeId) {
@@ -51,7 +51,7 @@ extern "C" char sub_140593320(void* unused /* src: GUESS (high) */, Struct_14057
         }
         BSPlatform_NotifyUserContentEvent(0x25, subObj, subKey, 0);
     }
-    NiRefObject* refCounted = (NiRefObject*)owner->controlBlock;  // src: GUESS (medium)
+    NiRefObject* refCounted = (NiRefObject*)(*(void**)&owner->count);  // src: GUESS (medium)
     // Drop the reference on owner[1]; destroy it when the last ref goes.
     if (refCounted && _InterlockedExchangeAdd((volatile long*)&refCounted->_refCount, -1) == 1) {
         ((void (*)(void*))(*(NiRefObject_vtbl**)refCounted)->__vecDelDtor)(refCounted);

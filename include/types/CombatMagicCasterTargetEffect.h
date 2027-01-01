@@ -54,7 +54,7 @@ struct CombatMagicCasterTargetEffect : public CombatMagicCaster {
     __declspec(noinline) CombatMagicCasterTargetEffect* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_1408403d0
     SKD_METHOD int GetCategory_140837410();             // sub_140837410
     static SKD_METHOD bool CheckShouldEquip(CombatController* apCombatController /* name src: FO4_PDB */, CombatInventoryItemMagicT* apMagicItem /* name src: FO4_PDB */); // sub_140837440
-    SKD_METHOD unsigned GetObjectType_140850e70();      // sub_140850e70
+    __declspec(noinline) unsigned GetObjectType_140850e70();      // sub_140850e70
 };
 
 static_assert(sizeof(CombatMagicCasterTargetEffect) == 0x20, "CombatMagicCasterTargetEffect layout");

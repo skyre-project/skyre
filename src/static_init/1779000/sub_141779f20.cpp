@@ -9,7 +9,7 @@ extern "C" char DAT_1420ab0d0[];
 extern "C" char DAT_1417e0360[];
 extern "C" void* GameSettingCollection_GetSingleton(void);  // 1401499e0
 
-extern "C" void sub_141779f20() {
+extern "C" void sub_141779f20() throw(...) {
     try {
         *(void**)fWortcraftStrCostDenom_Setting = (void*)SettingT_GameSettingCollection_vftable;
         GameSettingCollection* obj = (GameSettingCollection*)GameSettingCollection_GetSingleton();

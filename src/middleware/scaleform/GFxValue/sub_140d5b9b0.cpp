@@ -11,7 +11,7 @@
 #include "types/Struct_140d3aaa0.h"
 #include "types/GFxSprite.h"
 #include "types/GMemoryHeap.h"
-#include "types/Struct_140d4aca0.h"
+#include "types/GFxMovieRoot__ActionEntry.h"
 #include <string.h>
 #include "types/GFxMovieRoot.h"
 #include "global_names.h"  // global names
@@ -577,23 +577,23 @@ extern "C" GFxSprite* sub_140d5b9b0(GFxSprite* self, Struct_140d5b9b0_a2* positi
             unsigned long long arrA[3];
             if (GASGlobalContext_FindRegisteredClass(globalContext, (char*)&spriteEnvironment->stringContext, (long long)&className, (long long*)&pctorFunction)) {
                 arrA[0] = arrA[1] = arrA[2] = 0;
-                Struct_140d4aca0* constructAction = (Struct_140d4aca0*)GFxMovieRoot_ActionQueueType_InsertEntry(unk2510, 1);
+                GFxMovieRoot__ActionEntry* constructAction = (GFxMovieRoot__ActionEntry*)GFxMovieRoot_ActionQueueType_InsertEntry(unk2510, 1);
                 Val v145;
                 GASValue_ctor_0baa0((unsigned char*)&v145, (long long*)&pctorFunction);
                 GArrayDataBase_GASValue_ResizeNoConstruct((long long*)arrA, (long long)arrA, 1);
                 GASValue_ctor_0b700((void*)(0x20 * arrA[1] + arrA[0] - 0x20), &v145);
                 GASValue_dtor(&v145);
                 if (constructAction) {
-                    constructAction->actionType = 4;
+                    (*(int32_t*)&constructAction->Type) = 4;
                     ++pcharacter->RefCount;
-                    char* o = (char*)constructAction->character;
+                    char* o = (char*)constructAction->pCharacter;
                     if (o) GRefCountNTSImpl_Release(o);
-                    constructAction->character = pcharacter;
-                    o = (char*)constructAction->unk18;
+                    constructAction->pCharacter = (GFxASCharacter*)pcharacter;
+                    o = (char*)constructAction->pActionBuffer;
                     if (o) GRefCountNTSImpl_Release(o);
-                    constructAction->unk18 = 0;
-                    constructAction->callback = (void*)GFx_InitializeClassInstance;
-                    GArray_GASValue_assign((unsigned long long*)&constructAction->callArguments, arrA);
+                    constructAction->pActionBuffer = 0;
+                    (*(void**)&constructAction->CFunction) = (void*)GFx_InitializeClassInstance;
+                    GArray_GASValue_assign((unsigned long long*)&(*(void**)&constructAction->FunctionParams), arrA);
                 }
                 Struct_140d5df40* loadAction = (Struct_140d5df40*)GFxMovieRoot_ActionQueueType_InsertEntry(unk2510, 3);
                 if (loadAction) {
@@ -622,34 +622,34 @@ extern "C" GFxSprite* sub_140d5b9b0(GFxSprite* self, Struct_140d5b9b0_a2* positi
                         GASValue_SetAsObjectInterface((char*)&v141, v74);
                         GArrayDataBase_GASValue_ResizeNoConstruct((long long*)arrA, (long long)arrA, arrA[1] + 1);
                         GASValue_ctor_0b700((void*)(arrA[0] - 0x20 + 0x20 * arrA[1]), &v141);
-                        Struct_140d4aca0* eventLoadAction = (Struct_140d4aca0*)GFxMovieRoot_ActionQueueType_InsertEntry(unk2510, 3);
+                        GFxMovieRoot__ActionEntry* eventLoadAction = (GFxMovieRoot__ActionEntry*)GFxMovieRoot_ActionQueueType_InsertEntry(unk2510, 3);
                         if (eventLoadAction) {
-                            eventLoadAction->actionType = 4;
+                            (*(int32_t*)&eventLoadAction->Type) = 4;
                             ++pcharacter->RefCount;
-                            char* o = (char*)eventLoadAction->character;
+                            char* o = (char*)eventLoadAction->pCharacter;
                             if (o) GRefCountNTSImpl_Release(o);
-                            eventLoadAction->character = pcharacter;
-                            o = (char*)eventLoadAction->unk18;
+                            eventLoadAction->pCharacter = (GFxASCharacter*)pcharacter;
+                            o = (char*)eventLoadAction->pActionBuffer;
                             if (o) GRefCountNTSImpl_Release(o);
-                            eventLoadAction->unk18 = 0;
-                            eventLoadAction->callback = (void*)GFx_InitObjectMembers;
-                            GArray_GASValue_assign((unsigned long long*)&eventLoadAction->callArguments, arrA);
+                            eventLoadAction->pActionBuffer = 0;
+                            (*(void**)&eventLoadAction->CFunction) = (void*)GFx_InitObjectMembers;
+                            GArray_GASValue_assign((unsigned long long*)&(*(void**)&eventLoadAction->FunctionParams), arrA);
                         }
                         GASValue_dtor(&v141);
                     }
                 }
                 hasQueuedInit = 1;
-                Struct_140d4aca0* secondLoadAction = (Struct_140d4aca0*)GFxMovieRoot_ActionQueueType_InsertEntry(unk2510, 3);
+                GFxMovieRoot__ActionEntry* secondLoadAction = (GFxMovieRoot__ActionEntry*)GFxMovieRoot_ActionQueueType_InsertEntry(unk2510, 3);
                 if (secondLoadAction) {
-                    secondLoadAction->actionType = 3;
+                    (*(int32_t*)&secondLoadAction->Type) = 3;
                     ++pcharacter->RefCount;
-                    char* o = (char*)secondLoadAction->character;
+                    char* o = (char*)secondLoadAction->pCharacter;
                     if (o) GRefCountNTSImpl_Release(o);
-                    secondLoadAction->character = pcharacter;
-                    o = (char*)secondLoadAction->unk18;
+                    secondLoadAction->pCharacter = (GFxASCharacter*)pcharacter;
+                    o = (char*)secondLoadAction->pActionBuffer;
                     if (o) GRefCountNTSImpl_Release(o);
-                    secondLoadAction->unk18 = 0;
-                    GASFunctionRefBase_Assign((long long*)&secondLoadAction->unk30, (long long*)&pctorFunction);
+                    secondLoadAction->pActionBuffer = 0;
+                    GASFunctionRefBase_Assign((long long*)&(*(void**)&secondLoadAction->Function), (long long*)&pctorFunction);
                 }
                 arr = arrA;
                 GArray_GASValue_2_GArrayDefaultPolicy_dtor(arr);
@@ -665,18 +665,18 @@ extern "C" GFxSprite* sub_140d5b9b0(GFxSprite* self, Struct_140d5b9b0_a2* positi
                     GArrayDataBase_GASValue_ResizeNoConstruct((long long*)arrB, (long long)arrB, 1);
                     GASValue_ctor_0b700((void*)(arrB[0] - 0x20 + 0x20 * arrB[1]), &v142);
                     GASValue_dtor(&v142);
-                    Struct_140d4aca0* initializeAction = (Struct_140d4aca0*)GFxMovieRoot_ActionQueueType_InsertEntry(unk2510, 3);
+                    GFxMovieRoot__ActionEntry* initializeAction = (GFxMovieRoot__ActionEntry*)GFxMovieRoot_ActionQueueType_InsertEntry(unk2510, 3);
                     if (initializeAction) {
-                        initializeAction->actionType = 4;
+                        (*(int32_t*)&initializeAction->Type) = 4;
                         ++pcharacter->RefCount;
-                        char* o = (char*)initializeAction->character;
+                        char* o = (char*)initializeAction->pCharacter;
                         if (o) GRefCountNTSImpl_Release(o);
-                        initializeAction->character = pcharacter;
-                        o = (char*)initializeAction->unk18;
+                        initializeAction->pCharacter = (GFxASCharacter*)pcharacter;
+                        o = (char*)initializeAction->pActionBuffer;
                         if (o) GRefCountNTSImpl_Release(o);
-                        initializeAction->unk18 = 0;
-                        initializeAction->callback = (void*)GFx_FindClassAndInitializeClassInstance;
-                        GArray_GASValue_assign((unsigned long long*)&initializeAction->callArguments, arrB);
+                        initializeAction->pActionBuffer = 0;
+                        (*(void**)&initializeAction->CFunction) = (void*)GFx_FindClassAndInitializeClassInstance;
+                        GArray_GASValue_assign((unsigned long long*)&(*(void**)&initializeAction->FunctionParams), arrB);
                     }
                     needsConstruct = false;
                     GArray_GASValue_2_GArrayDefaultPolicy_dtor(arrB);
@@ -717,18 +717,18 @@ extern "C" GFxSprite* sub_140d5b9b0(GFxSprite* self, Struct_140d5b9b0_a2* positi
             GASValue_SetAsObjectInterface((char*)&v144, pinitSource);
             GArrayDataBase_GASValue_ResizeNoConstruct((long long*)arrC, (long long)arrC, 1);
             GASValue_ctor_0b700((void*)(arrC[0] - 0x20 + 0x20 * arrC[1]), &v144);
-            Struct_140d4aca0* finalLoadAction = (Struct_140d4aca0*)GFxMovieRoot_ActionQueueType_InsertEntry(unk2510, 3);
+            GFxMovieRoot__ActionEntry* finalLoadAction = (GFxMovieRoot__ActionEntry*)GFxMovieRoot_ActionQueueType_InsertEntry(unk2510, 3);
             if (finalLoadAction) {
-                finalLoadAction->actionType = 4;
+                (*(int32_t*)&finalLoadAction->Type) = 4;
                 ++pcharacter->RefCount;
-                char* o = (char*)finalLoadAction->character;
+                char* o = (char*)finalLoadAction->pCharacter;
                 if (o) GRefCountNTSImpl_Release(o);
-                finalLoadAction->character = pcharacter;
-                o = (char*)finalLoadAction->unk18;
+                finalLoadAction->pCharacter = (GFxASCharacter*)pcharacter;
+                o = (char*)finalLoadAction->pActionBuffer;
                 if (o) GRefCountNTSImpl_Release(o);
-                finalLoadAction->unk18 = 0;
-                finalLoadAction->callback = (void*)GFx_InitObjectMembers;
-                GArray_GASValue_assign((unsigned long long*)&finalLoadAction->callArguments, arrC);
+                finalLoadAction->pActionBuffer = 0;
+                (*(void**)&finalLoadAction->CFunction) = (void*)GFx_InitObjectMembers;
+                GArray_GASValue_assign((unsigned long long*)&(*(void**)&finalLoadAction->FunctionParams), arrC);
             }
             GASValue_dtor(&v144);
             GArray_GASValue_2_GArrayDefaultPolicy_dtor(arrC);

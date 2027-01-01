@@ -1,6 +1,7 @@
 // FleePackage: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/FleePackage.h
 #include "types/TESForm.h"
+#include "types/PackageTarget.h"
 #include "polymorphic_object.h"
 #include "types/Struct_1407bb190.h"
 #include "types/BGSSaveFormBuffer.h"  // sigunify retype: slot parameter type
@@ -196,7 +197,7 @@ struct Flee : Mid {
             ((TESPackage*)self)->SetPackageLocation((PackageLocation*)o);
             if (o) ((PolymorphicObject*)o)->DeletingDtor(1);
             Obj2* p = new Obj2();
-            ((TESPackage*)self)->SetPackageTarget((Struct_1404a5840*)p);
+            ((TESPackage*)self)->SetPackageTarget((PackageTarget*)p);
             if (p) {
                 PackageTarget_dtor(p);
                 operator_delete_sized(p, 0x18);

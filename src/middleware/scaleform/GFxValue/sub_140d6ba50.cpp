@@ -4,7 +4,7 @@
 #include "types/GASGlobalContext.h"
 #include "types/GASEnvironment.h"
 #include "types/GASValue.h"
-#include "types/Struct_140cf42d0.h"
+#include "types/GASArrayObject.h"
 
 namespace {
 // Struct_140d6ba50_unk68: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -42,7 +42,7 @@ extern "C" void GArrayDataBase_Reserve_6d440(void** self, void* pheapAddr, unsig
 extern "C" void GASArrayObject_Resize(char* self, int newLength);  // 140d6d6a0
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_140d6ba50(Struct_140cf42d0* self, GASEnvironment* scriptEnv /* src: GUESS (medium) */, GASValue* environment, long long value) {
+extern "C" void sub_140d6ba50(GASArrayObject* self, GASEnvironment* scriptEnv /* src: GUESS (medium) */, GASValue* environment, long long value) {
     (void)value;
     char* contextHeap;
     long long argumentObject;
@@ -74,7 +74,7 @@ extern "C" void sub_140d6ba50(Struct_140cf42d0* self, GASEnvironment* scriptEnv 
         else
             appendedValue = 0;
         unk78 = self->elementCount;
-        unk80 = self->unk80;
+        unk80 = self->elementCapacity;
         newSize = unk78 + 1;
         if (newSize >= unk78) {
             if (newSize >= unk80) {

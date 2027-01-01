@@ -8,14 +8,10 @@ extern "C" void BSScript_Object_Dtor(Rec* r);  // 14148e1a0
 extern "C" int BSScript_Object_DecRef(char* self);  // 14148ef60
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_1417c0450() {
-  try {
+extern "C" void sub_1417c0450() throw(...) {
     void* scriptRef = g_BSScript_Variable_AsObjectReference_data;
     if (scriptRef && !BSScript_Object_DecRef((char*)scriptRef)) {
-      BSScript_Object_Dtor((Rec*)scriptRef);
-      MemoryManager::Instance().Deallocate(scriptRef, false);
+  BSScript_Object_Dtor((Rec*)scriptRef);
+  MemoryManager::Instance().Deallocate(scriptRef, false);
     }
-  } catch (...) {
-    throw;
-  }
 }

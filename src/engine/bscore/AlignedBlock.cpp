@@ -9,9 +9,5 @@ extern "C" long long MemoryManager_FreeAligned16(long long a1);
 long long AlignedBlock::Destruct_141025630() {
     SKD_FN(141025630);
     long long block = (long long)this;
-    try {
-        return MemoryManager_FreeAligned16(block);
-    } catch (...) {
-        throw;
-    }
+    return MemoryManager_FreeAligned16(block);
 }

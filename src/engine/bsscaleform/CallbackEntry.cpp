@@ -2,7 +2,7 @@
 // Layout: types/CallbackEntry.h
 #include "types/CallbackEntry.h"
 #include "types/GString.h"
-#include "types/Struct_140cfe3d0.h"
+#include "types/GStringDH.h"
 
 namespace {
 // Struct_14117b030_dst: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -55,14 +55,14 @@ unsigned long long* CallbackEntry::Construct_14117b030(unsigned long long* src /
     unsigned long long* dst /* src: GUESS (high) */ = (unsigned long long*)this;
     dst[0] = src[0];
     ((Struct_14117b030_dst*)dst)->unk08 = ((Struct_14117b030_a1*)src)->unk08;
-    Struct_140cfe3d0* srcSub = (Struct_140cfe3d0*)&((Struct_14117b030_a1*)src)->unk10[0];  // src: GUESS (high) sub-object at +0x10 of source
+    GStringDH* srcSub = (GStringDH*)&((Struct_14117b030_a1*)src)->unk10[0];  // src: GUESS (high) sub-object at +0x10 of source
     GString* dstSub = (GString*)(dst + 2);  // src: GUESS (high) sub-object at +0x10 of destination [retyped dstSub -> GString: GUESS (confidence: low), read off the code]
     GString_ctor_fc640(dstSub, srcSub);
     GString* dstPair = dstSub + 1;  // src: GUESS (medium) ptr pair at +0x18
-    unsigned long long ptr = srcSub->unk08;  // src: GUESS (medium) held pointer being copied
+    unsigned long long ptr = (*(unsigned long long*)&srcSub->pHeap);  // src: GUESS (medium) held pointer being copied
     if (ptr) {
         RefCountImpl_AddRef((void*)ptr);
-        ptr = srcSub->unk08;
+        ptr = (*(unsigned long long*)&srcSub->pHeap);
     }
     dstPair->_dataDesc.unk00 = ptr;
     (((Struct_14117b030_dstPair_2*)dstPair)->unk08) = (((Struct_14117b030_srcSub*)srcSub)->unk10);

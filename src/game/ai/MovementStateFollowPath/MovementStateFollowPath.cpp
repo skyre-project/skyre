@@ -1,5 +1,6 @@
 // MovementStateFollowPath: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MovementStateFollowPath.h
+#include "static_fixed_name.h"
 #include "types/MovementControllerAI.h"
 #include "types/IMovementQueryTweener.h"
 #include "types/IMovementQueryPathFollowing.h"
@@ -105,15 +106,6 @@ struct Struct_1412349b0_a {
 }
 
 namespace {
-// Struct_1412342b0_ifaceThis: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1412342b0_ifaceThis {
-    unsigned char _pad_0[0x8];
-    void* iface;  // 08  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1412342b0_ifaceThis) == 0x10, "Struct_1412342b0_ifaceThis layout");
-}
-
-namespace {
 // Struct_141234370_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141234370_self {
     unsigned char _pad_0[0x8];
@@ -216,10 +208,15 @@ extern "C" char DAT_1433511b8[];
 extern "C" int DAT_1433511c0;
 extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" void dtor_1417b78e0(void);
-extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);
-extern "C" int crt_atexit(void (*func)(void));
-extern "C" void crt_Init_thread_footer(void* guard);
-extern "C" void crt_Init_thread_header(void* guard);
+
+namespace {
+// Struct_1412342b0_ifaceThis: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1412342b0_ifaceThis {
+    unsigned char _pad_0[0x8];
+    void* iface;  // 08  src: GUESS (low)
+};
+static_assert(sizeof(Struct_1412342b0_ifaceThis) == 0x10, "Struct_1412342b0_ifaceThis layout");
+}
 
 // sub_141233fe0  name: MovementStateFollowPath::MovementStateFollowPath  // src: FO4_PDB (??0MovementStateFollowPath@@QEAA@XZ, best candidate within its source file (tools: small pool), confidence: medium: score 9.4, 5.7 above the next one)
 // sub_141233fe0: MovementStateFollowPath constructor (base ctor, zero +0x20, set two vtable pointers).
@@ -535,21 +532,9 @@ void MovementStateFollowPath::DoGetCharacterState_1412349b0() {
 }
 
 // sub_1412340c0  name: MovementStateFollowPath::GetStateName  // src: GUESS (confidence: medium) (function-local static init of the "Path Following Movement State" string)
-// sub_1412340c0: function-local static "Path Following Movement State" accessor (thread-safe static init, guard 1433511c0).
 // static
 void* MovementStateFollowPath::GetStateName() {
     SKD_FN(1412340c0);
-    try {
-        if (MovementStateFollowPath_GetStateName_guard <= _Init_thread_epoch)
-            return MovementStateFollowPath_GetStateName_static_data;
-        crt_Init_thread_header(&MovementStateFollowPath_GetStateName_guard);
-        if (MovementStateFollowPath_GetStateName_guard != -1)
-            return MovementStateFollowPath_GetStateName_static_data;
-        BSFixedString_ctor_b0f90(MovementStateFollowPath_GetStateName_static_data, "Path Following Movement State");
-        crt_atexit(dtor_1417b78e0);
-        crt_Init_thread_footer(&MovementStateFollowPath_GetStateName_guard);
-        return MovementStateFollowPath_GetStateName_static_data;
-    } catch (...) {
-        throw;
-    }
+    static StaticFixedName name("Path Following Movement State");
+    return (void*)&name;
 }

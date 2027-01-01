@@ -38,18 +38,14 @@ typedef void (*SizedFreeFn)(void*, unsigned);
 // ExtraPlayerCrimeList ctor: set vtable, zero +8, allocate 16-byte list block into +0x10, return this.
 ExtraPlayerCrimeList* ExtraPlayerCrimeList::Construct_140181b00() {
     SKD_FN(140181b00);
-    try {
-        this->next = 0;
-        (*(void**)(this)) = ExtraPlayerCrimeList_vftable;
-        Struct_140181b00* listBlock = (Struct_140181b00*)MemoryManager::Instance().Allocate(0x10, 0, false);  // src: GUESS (medium) (allocated 16-byte list block)
-        if (listBlock) {
-            listBlock->item = 0;
-            listBlock->next = 0;
-        }
-        this->crimes = (clib::BSSimpleList<Crime*>*)listBlock;
-    } catch (...) {
-        throw;
+    this->next = 0;
+    (*(void**)(this)) = ExtraPlayerCrimeList_vftable;
+    Struct_140181b00* listBlock = (Struct_140181b00*)MemoryManager::Instance().Allocate(0x10, 0, false);  // src: GUESS (medium) (allocated 16-byte list block)
+    if (listBlock) {
+        listBlock->item = 0;
+        listBlock->next = 0;
     }
+    this->crimes = (clib::BSSimpleList<Crime*>*)listBlock;
     return this;
 }
 

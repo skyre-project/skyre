@@ -31,6 +31,7 @@ __forceinline void rel_nz(char* off /* src: GUESS (high) */) {
 }
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 extern "C" void BSLightingShaderMaterialBase_CopyMembers(long long self, long long param_2);  // 1415237e0
 extern "C" int BSCRC32_GenerateCRC_e2240(unsigned* out, const char* s, int mode);  // 140ce2240
 extern "C" void* BSCRC32_GenerateCRC_e2510(void* out, const void* in, int n);  // 140ce2510
@@ -67,25 +68,27 @@ void BSLightingShaderMaterialFacegen::Destruct() {
     this->BSLightingShaderMaterialBase::Destruct();
 }
 
+MADE_BY(BSLightingShaderMaterialBase, 0xB8, 1415235f0);
+namespace made {
+namespace {
+struct BSLightingShaderMaterialFacegen : BSLightingShaderMaterialBase {
+    __forceinline BSLightingShaderMaterialFacegen() {
+        ::BSLightingShaderMaterialFacegen* mem = (::BSLightingShaderMaterialFacegen*)this;
+        ::BSLightingShaderMaterialFacegen* self = mem;
+        *(char**)self = BSLightingShaderMaterialFacegen_vftable;  // vtable pointer store
+        self->tintTexture = nullptr;  // +0xA0..+0xB0 cleared
+        self->detailTexture = nullptr;
+        self->subsurfaceTexture = nullptr;
+    }
+};
+}
+}  // namespace made
+
 // sub_1415268c0  name: BSLightingShaderMaterialFacegen::Create  // src: COMMONLIB (vtable slot 0x1: BSShaderMaterial* Create() override)
 // sub_1415268c0: lazy MM-alloc 0xB8 BSLightingShaderMaterialFacegen, ctor, set vtbl, zero +0xA0..+0xB0
 void* BSLightingShaderMaterialFacegen::Create() {
     SKD_FN(1415268c0);
-    try {
-        BSLightingShaderMaterialFacegen* mem = (BSLightingShaderMaterialFacegen*)MemoryManager::Instance().Allocate(0xB8, 0, false);  // src: GUESS (medium) raw allocation result
-        BSLightingShaderMaterialFacegen* self = mem;  // src: GUESS (medium) new material object
-        if (mem) {
-            self->BSLightingShaderMaterialBase::Construct();
-            *(char**)self = BSLightingShaderMaterialFacegen_vftable;  // vtable pointer store
-            self->tintTexture = nullptr;  // +0xA0..+0xB0 cleared
-            self->detailTexture = nullptr;
-            self->subsurfaceTexture = nullptr;
-            return self;
-        }
-        return mem;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    return new made::BSLightingShaderMaterialFacegen;
 }
 
 // sub_141526950  name: BSLightingShaderMaterialFacegen::CopyMembers  // src: COMMONLIB (vtable slot 0x2: void CopyMembers(BSShaderMaterial* a_other) override)

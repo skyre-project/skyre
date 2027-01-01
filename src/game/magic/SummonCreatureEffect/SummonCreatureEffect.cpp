@@ -183,17 +183,13 @@ SummonCreatureEffect* SummonCreatureEffect::Construct(TESObjectREFR* apCaster /*
 // SummonCreatureEffect dtor: reset vptr, base dtor, release +0xB0 refcount, tail-call base free.
 void SummonCreatureEffect::Destruct() {
     SKD_FN(1405e2fa0);
-    try {
-        (*(void**)(this)) = SummonCreatureEffect_vftable;
-        // base-class teardown (ActiveEffect::ClearTarget)
-        this->ClearTarget();
-        SummonPlacementEffect* placement = this->summonPlacementEffect;  // src: GUESS (medium) (member type)
-        // drop our reference; release via vfunc slot 1 when it was the last one
-        if (placement && _InterlockedExchangeAdd((volatile long*)(reinterpret_cast<char*>(placement) + 8), -1) == 1)
-            ((void (*)(char*))(*(const SummonPlacementEffect_vtbl**)(placement))->DeleteThis)(reinterpret_cast<char*>(placement));
-    } catch (...) {
-        throw;
-    }
+    (*(void**)(this)) = SummonCreatureEffect_vftable;
+    // base-class teardown (ActiveEffect::ClearTarget)
+    this->ClearTarget();
+    SummonPlacementEffect* placement = this->summonPlacementEffect;  // src: GUESS (medium) (member type)
+    // drop our reference; release via vfunc slot 1 when it was the last one
+    if (placement && _InterlockedExchangeAdd((volatile long*)(reinterpret_cast<char*>(placement) + 8), -1) == 1)
+        ((void (*)(char*))(*(const SummonPlacementEffect_vtbl**)(placement))->DeleteThis)(reinterpret_cast<char*>(placement));
     ActiveEffect_dtor_bccd0(reinterpret_cast<void**>(this));
 }
 

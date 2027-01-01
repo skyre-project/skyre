@@ -34,7 +34,6 @@
 #include "types/BGSSaveLoadGame.h"
 #include "types/bhkCharacterController.h"
 #include "types/PackageProcedureNodeState.h"
-#include "types/Struct_1401bb0c0.h"
 #include "types/BGSSoundDescriptorForm.h"
 #include "types/NiNode.h"
 #include "types/BSAudioManager.h"
@@ -584,7 +583,7 @@ bool Actor::IsTargetInAggroRadius(TESObjectREFR* other /* src: GUESS (medium) */
 }
 
 // sub_1406a1cb0  name: Actor::PlaySoundByEditorName  // src: LE_MAP (?PlaySoundByEditorName@Actor@@QAE?AVBSSoundHandle@@PBD_NI1@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-void* Actor::PlaySoundByEditorName(unsigned* soundHandle /* src: GUESS (medium) */, Struct_1401bb0c0* node /* src: GUESS (low) */, void* unused__p, unsigned flags /* src: GUESS (low) */) {
+void* Actor::PlaySoundByEditorName(unsigned* soundHandle /* src: GUESS (medium) */, const char* node /* src: GUESS (low) */, void* unused__p, unsigned flags /* src: GUESS (low) */) {
     SKD_FN(1406a1cb0);
     TESObjectREFR* self = this;
     Opaque_1406a1cb0_unused* unused /* src: GUESS (low) */ = (Opaque_1406a1cb0_unused*)unused__p;

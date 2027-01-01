@@ -12,12 +12,8 @@ static_assert(sizeof(Struct_14082b170_self) == 0x18, "Struct_14082b170_self layo
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
 
-extern "C" char* sub_14082b170(Struct_14082b170_self* self /* src: GUESS (low) (object pointer, only shape known) */) {
-    try {
-        BSTArrayHeapAllocator_ctor(self);  // base-part init, self at offset 0
-        BSTArrayBase_ctor(&self->count);  // member init at offset 0x10
-    } catch (...) {
-        throw;
-    }
+extern "C" char* sub_14082b170(Struct_14082b170_self* self /* src: GUESS (low) (object pointer, only shape known) */) throw(...) {
+    BSTArrayHeapAllocator_ctor(self);  // base-part init, self at offset 0
+    BSTArrayBase_ctor(&self->count);  // member init at offset 0x10
     return (char*)self;
 }

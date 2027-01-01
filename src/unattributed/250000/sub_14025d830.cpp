@@ -4,7 +4,7 @@
 #include "global_names.h"  // global names
 extern "C" char DAT_1417eab50[];
 struct IAllocatorFunctor;
-extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
+extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg) throw(...);  // 140ce0a20
 
 namespace {
 struct AllocFunctor {
@@ -13,15 +13,11 @@ struct AllocFunctor {
 };
 }
 
-extern "C" unsigned sub_14025d830(unsigned* self /* src: GUESS (medium) */) {
+extern "C" unsigned sub_14025d830(unsigned* self /* src: GUESS (medium) */) noexcept {
     AllocFunctor alloc;  // src: GUESS (high)
     alloc.vt = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_16_vftable;
     alloc.self = self;
     // Capacity is the low 31 bits of the count word at offset 0.
     unsigned cap = *self & 0x7FFFFFFFu;  // src: GUESS (medium)
-    try {
-        return BSTArrayBase_AddUninitialized(self + 6, &alloc, cap, 0x10u);
-    } catch (...) {
-        throw;
-    }
+    return BSTArrayBase_AddUninitialized(self + 6, &alloc, cap, 0x10u);
 }

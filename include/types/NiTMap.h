@@ -46,7 +46,7 @@ struct NiTMap : public NiTMapBase {
     SKD_METHOD NiTMap* DeletingDtor_unsignedlong(unsigned int flags /* src: GUESS (medium) */) noexcept; // sub_140f02990
     SKD_METHOD void* NewItem_unsignedlong();            // sub_140f02ab0
     SKD_METHOD NiTMap* DeletingDtor_NiAVObject(unsigned int flag /* src: GUESS (medium) (bit 0 gates the free) */); // sub_1402dc8c0
-    SKD_METHOD void DeleteItem(char* self /* src: GUESS (medium) */);    // sub_1402dca60
+    __declspec(noinline) void DeleteItem(char* self /* src: GUESS (medium) */);    // sub_1402dca60
     __declspec(noinline) void* NewItem_NiAVObject_QUEUED_ATTACH(); // sub_1402dcb90
     SKD_METHOD void* NewItem_NiTexture_TEX_USER_DATA(); // sub_140216570
     __declspec(noinline) void* NewItem_BSMultiBoundNode();        // sub_1402d4840

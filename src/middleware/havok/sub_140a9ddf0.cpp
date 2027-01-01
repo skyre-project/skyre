@@ -8,7 +8,7 @@
 //   input (IN): +0x00, +0x10 orig ankle rotation, +0x30/40/50 world-from-model qs transform, +0x60 use-ground byte,
 //              +0x70..0x88 gains
 //   output(OUT): +0x00 ground normal, +0x10 float, +0x14 hit flag
-#include "types/Struct_140aa0a10.h"
+#include "types/hkaPose.h"
 #include <intrin.h>
 #include <xmmintrin.h>
 #include "global_names.h"  // global names
@@ -75,11 +75,11 @@ struct Struct_140a9ddf0_OUT {
 static_assert(sizeof(Struct_140a9ddf0_OUT) == 0x14, "Struct_140a9ddf0_OUT layout");
 }
 
-extern "C" char* hkaPose_calculateBoneModelSpace(Struct_140aa0a10* pose, int idx);  // 140aa0650
+extern "C" char* hkaPose_calculateBoneModelSpace(hkaPose* pose, int idx);  // 140aa0650
 extern "C" unsigned hkQuaternionf_setShortestRotation(__m128* outQ, __m128* from, __m128* to);  // 1403fa250
-extern "C" __m128* hkaPose_accessBoneModelSpace(Struct_140aa0a10* pose, int idx, int propagate);  // 140a9fc60
+extern "C" __m128* hkaPose_accessBoneModelSpace(hkaPose* pose, int idx, int propagate);  // 140a9fc60
 extern "C" char hkaFootPlacementIkSolver_castFoot(char* self, char* in, __m128* ankleWS, __m128* footWS, __m128* hitPos, float* hitNormal);  // 140a9ec70
-extern "C" void* hkaTwoJointsIkSolver_solve(void* result, void* setup, Struct_140aa0a10* pose);
+extern "C" void* hkaTwoJointsIkSolver_solve(void* result, void* setup, hkaPose* pose);
 
 extern "C" char DAT_1418ea790[];  // {-0,-0,-0,+0}  quaternion conjugate mask
 extern "C" char DAT_1419ba680[];  // {1,1,1,1}
@@ -168,7 +168,7 @@ static_assert(sizeof(IkSetup) == 0x90, "IkSetup size");
 }  // namespace
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_140a9ddf0(char* S, char* IN, Struct_140a9ddf0_OUT* OUT, Struct_140aa0a10* P) {
+extern "C" void sub_140a9ddf0(char* S, char* IN, Struct_140a9ddf0_OUT* OUT, hkaPose* P) {
     const __m128 h = KV(kVec4_Neg0p5);
     __m128 q0 = LD(IN + 0x40);
     __m128 t0 = LD(IN + 0x30);

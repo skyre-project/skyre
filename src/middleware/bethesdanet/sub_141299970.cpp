@@ -16,18 +16,14 @@ static_assert(sizeof(Struct_141299970_a1) == 0x28, "Struct_141299970_a1 layout")
 extern "C" void bnet_FixedString_Append_9a650(void* self, long long v);  // 14129a650
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void* sub_141299970(Struct_141299970_a1* self, long long* textPtr /* src: GUESS (medium) */) {
-    try {
-        long long text = *textPtr;
-        self->begin = 0;
-        self->end = 0;
-        self->capacityEnd = 0;
-        self->length = 0;
-        self->inlineText = 0;
-        self->end = self->begin;
-        bnet_FixedString_Append_9a650(self, text);
-    } catch (...) {
-        throw;
-    }
+extern "C" void* sub_141299970(Struct_141299970_a1* self, long long* textPtr /* src: GUESS (medium) */) throw(...) {
+    long long text = *textPtr;
+    self->begin = 0;
+    self->end = 0;
+    self->capacityEnd = 0;
+    self->length = 0;
+    self->inlineText = 0;
+    self->end = self->begin;
+    bnet_FixedString_Append_9a650(self, text);
     return self;
 }

@@ -36,7 +36,7 @@ static_assert(sizeof(CombatBehaviorTreeNodeCondition_vtbl) == 0x50, "CombatBehav
 struct CombatBehaviorTreeNodeCondition : public CombatBehaviorTreeNode {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~CombatBehaviorTreeNodeCondition();  // slot 000
-    virtual SKD_METHOD void* GetType() override;        // slot 009  sub_1408b0f90
+    virtual __declspec(noinline) void* GetType() override;        // slot 009  sub_1408b0f90
 
     // flat union member was: const CombatBehaviorTreeNodeCondition_vtbl* vtbl; // classhdr: vtable access
 

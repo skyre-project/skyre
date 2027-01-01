@@ -27,29 +27,27 @@ extern "C" void BSFixedString_Release(void* p);  // 140eb1100
 extern "C" void NiPointer_Release_9adc0(void* p);  // 14019adc0
 extern "C" long long BSTArrayBase_dtor_e0ca0(void* p);  // 140ce0ca0
 
-extern "C" long long sub_14025d580(Struct_14025d580_array* array /* src: GUESS (medium) */) {
+extern "C" long long sub_14025d580(Struct_14025d580_array* array /* src: GUESS (medium) */) throw(...) {
     int storageFlags = ((int*)array)[0];  // src: GUESS (low) sign bit selects heap vs inline storage
     Struct_14025d580_elems* elems = (Struct_14025d580_elems*)&array->buffer;  // src: GUESS (medium) 16-byte record array
     long long dataStart = (long long)(&array->buffer);  // src: GUESS (low) inline buffer address
     if (storageFlags >= 0)
         dataStart = *(long long*)elems;
     unsigned int* count = &array->count;  // src: GUESS (medium) element count
-    try {
-        if (dataStart) {
-            if (storageFlags >= 0)
-                elems = (Struct_14025d580_elems*)*(long long*)elems;
-            if (*count) {
-                unsigned long long remaining = *count;  // src: GUESS (medium) loop counter
-                do {
-                    BSFixedString_Release(elems->name);
-                    NiPointer_Release_9adc0(elems);
-                    ++elems;
-                    --remaining;
-                } while (remaining);
-            }
-            BSTSmallArrayHeapAllocatorCore_Deallocate(array);
-            *count = 0;
+    if (dataStart) {
+        if (storageFlags >= 0)
+            elems = (Struct_14025d580_elems*)*(long long*)elems;
+        if (*count) {
+            unsigned long long remaining = *count;  // src: GUESS (medium) loop counter
+            do {
+                BSFixedString_Release(elems->name);
+                NiPointer_Release_9adc0(elems);
+                ++elems;
+                --remaining;
+            } while (remaining);
         }
-    } catch (...) { throw; }
+        BSTSmallArrayHeapAllocatorCore_Deallocate(array);
+        *count = 0;
+    }
     return BSTArrayBase_dtor_e0ca0(count);
 }

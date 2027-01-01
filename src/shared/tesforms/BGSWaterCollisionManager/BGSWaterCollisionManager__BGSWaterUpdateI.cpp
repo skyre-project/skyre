@@ -883,128 +883,126 @@ unsigned int BGSWaterCollisionManager__BGSWaterUpdateI::RegisterCollisionRef(cha
 // becomes empty tear it down (reset the owner's timing fields, notify, free the 0x28-byte record) and drop the array entry.
 unsigned int BGSWaterCollisionManager__BGSWaterUpdateI::RemoveCollisionEntry(char* entry /* src: GUESS (high) */) {
     SKD_FN(140525b10);
-    try {
-        char* root = entry;  // src: GUESS (high) (topmost node of the +0x18 parent chain)
-        unsigned char result = 0;  // src: GUESS (medium) (set once an entry was removed)
-        if (entry) {
-            for (Struct_140525b10_node* node = (Struct_140525b10_node*)*(char**)&((hkpCdBody*)entry)->parent; node; node = node->parent)
-                root = (char*)node;
-            unsigned slotIdx = 0xFFFFFFFF;  // src: GUESS (medium) (index of the record owning root)
-            unsigned recCount = this->collisionEntries.size;  // src: GUESS (medium) (record array count)
-            TESObjectREFR* actorRef = 0;  // src: GUESS (low) (actor whose state needs notification)
-            unsigned scanIdx = 0;  // src: GUESS (medium) (scan index over records)
-            if (recCount) {
-                unsigned long long byteOff = 0;  // src: GUESS (medium) (offset into record pointer array)
-                for (;;) {
-                    unsigned prevSlot = slotIdx;  // src: GUESS (medium)
-                    if (slotIdx != 0xFFFFFFFF)
-                        break;
-                    slotIdx = scanIdx;
-                    if (!BGSWaterCollisionManager_FindByBodyId(*(void**)(byteOff + *(unsigned long long*)&this->collisionEntries), root))
-                        slotIdx = prevSlot;
-                    ++scanIdx;
-                    byteOff += 8;
-                    if (scanIdx >= recCount) {
-                        if (slotIdx == 0xFFFFFFFF)
-                            goto done;
-                        break;
-                    }
+    char* root = entry;  // src: GUESS (high) (topmost node of the +0x18 parent chain)
+    unsigned char result = 0;  // src: GUESS (medium) (set once an entry was removed)
+    if (entry) {
+        for (Struct_140525b10_node* node = (Struct_140525b10_node*)*(char**)&((hkpCdBody*)entry)->parent; node; node = node->parent)
+            root = (char*)node;
+        unsigned slotIdx = 0xFFFFFFFF;  // src: GUESS (medium) (index of the record owning root)
+        unsigned recCount = this->collisionEntries.size;  // src: GUESS (medium) (record array count)
+        TESObjectREFR* actorRef = 0;  // src: GUESS (low) (actor whose state needs notification)
+        unsigned scanIdx = 0;  // src: GUESS (medium) (scan index over records)
+        if (recCount) {
+            unsigned long long byteOff = 0;  // src: GUESS (medium) (offset into record pointer array)
+            for (;;) {
+                unsigned prevSlot = slotIdx;  // src: GUESS (medium)
+                if (slotIdx != 0xFFFFFFFF)
+                    break;
+                slotIdx = scanIdx;
+                if (!BGSWaterCollisionManager_FindByBodyId(*(void**)(byteOff + *(unsigned long long*)&this->collisionEntries), root))
+                    slotIdx = prevSlot;
+                ++scanIdx;
+                byteOff += 8;
+                if (scanIdx >= recCount) {
+                    if (slotIdx == 0xFFFFFFFF)
+                        goto done;
+                    break;
                 }
-                Struct_140525b10_record* record = (Struct_140525b10_record*)((int**)(*(unsigned long long*)&this->collisionEntries))[slotIdx];  // src: GUESS (medium) (owning record)
-                unsigned payloadIdx = 0xFFFFFFFF;  // src: GUESS (medium)
-                void* shiftBase = record->entryCount;  // src: GUESS (low) (base for the slot-erase move)
-                unsigned payloadCount = *(int*)&record->entryCount;  // src: GUESS (medium) (count of payload slots)
-                unsigned long long scanPos = 0;  // src: GUESS (low)
-                int moveCount = 1;  // src: GUESS (low)
-                if (payloadCount) {
-                    int* payloadRoot = (int*)record + 2;  // src: GUESS (low)
-                    while (payloadIdx == 0xFFFFFFFF) {
-                        int* slotArr = (int*)record + 2;  // src: GUESS (low)
-                        if (*(int*)record >= 0)
-                            slotArr = *(int**)payloadRoot;
-                        payloadIdx = scanPos;
-                        if (*(char**)&slotArr[4 * (unsigned)scanPos] != root)
-                            payloadIdx = 0xFFFFFFFF;
-                        scanPos = (unsigned)(scanPos + 1);
-                        if ((unsigned)scanPos >= payloadCount) {
-                            if (payloadIdx == 0xFFFFFFFF)
-                                goto L29;
-                            break;
-                        }
-                    }
-                    if (payloadCount - payloadIdx == 1)
-                        moveCount = 0;
-                    int* slotArr2 = (int*)record + 2;  // src: GUESS (low)
-                    if (*(int*)record >= 0)
-                        slotArr2 = *(int**)payloadRoot;
-                    Struct_140525b10_slot* slot = (Struct_140525b10_slot*)&slotArr2[4 * payloadIdx];  // src: GUESS (low)
-                    Opaque_140525b10_payload* payload = (Opaque_140525b10_payload*)slot->payload;  // src: GUESS (medium) (owned payload to release)
-                    if (payload) {
-                        hkReferencedObject_RemoveReference(payload);
-                        shiftBase = record->entryCount;
-                    }
-                    slot->payload = 0;
-                    if (*(int*)record >= 0)
-                        payloadRoot = *(int**)payloadRoot;
-                    BSTArrayBase_MoveItems(shiftBase, payloadRoot, payloadIdx, *(int*)&record->entryCount - moveCount, moveCount, 0x10);
-                    payloadCount = --*(int*)&record->entryCount;
-                    moveCount = 1;
-                }
-            L29:
-                char resetTiming;  // src: GUESS (medium) (true when the owner's timing fields were reset)
-                if (((unsigned char (*)(char*, unsigned long long))(*(const BGSWaterCollisionManager__BGSWaterUpdateI_vtbl**)this)->vf6)((char*)this, scanPos) && ((int*)record)[9] == 2) {
-                    resetTiming = 1;
-                    TESWaterSystem_SetUnderwaterVariables(qword_1421a05e8, 0, kFloat_Max);
-                    Struct_140525b10_globals* globals = (Struct_140525b10_globals*)qword_143230778;  // src: GUESS (low)
-                    Struct_140525b10_globalSub* globalSub = ((Struct_140525b10_qword_143230778*)qword_143230778)->waterState;  // src: GUESS (low)
-                    if (globalSub) {
-                        globalSub->waterHeight = 0xFF7FFFFF;
-                        globals->waterState->waterObject = 0;
-                    }
-                } else {
-                    resetTiming = 0;
-                }
-                if (!payloadCount) {
-                    TESObjectREFR* refRaw = 0;  // src: GUESS (medium) (owner reference resolved from the handle)
-                    char tmpBuf[8];  // src: GUESS (low) (scratch passed to sub_140687400)
-                    BSPointerHandleManagerInterface_GetSmartPointer_7ed00((unsigned*)((int*)record + 8), (char**)&refRaw);
-                    TESObjectREFR* ref = refRaw;  // src: GUESS (medium) (owner reference)
-                    if (!resetTiming && refRaw) {
-                        LOADED_REF_DATA* refSub = refRaw->loadedData;  // src: GUESS (low)
-                        if (refSub) {
-                            *(int*)&refSub->relevantWaterHeight = 0xFF7FFFFF;
-                            ((LOADED_REF_DATA*)ref->loadedData)->currentWaterType = nullptr;
-                        }
-                        if (ref->formType == FormType::kActorCharacter)
-                            actorRef = ref;
-                        if (actorRef) {
-                            Opaque_140525b10_notifyMgr* notifyMgr = (Opaque_140525b10_notifyMgr*)TaskQueueInterface_pInstance;  // src: GUESS (low)
-                            Opaque_140525b10_notifyArg* notifyArg = (Opaque_140525b10_notifyArg*)((Actor*)ref)->GetActorHandle((unsigned*)tmpBuf);  // src: GUESS (low)
-                            TaskQueueInterface_QueueUpdateActorInWater(notifyMgr, notifyArg, 0);  // src: GUESS (low)
-                        }
-                        ((void (*)(TESObjectREFR* ref, int a))TESObjectREFR_SetUnderwater)(ref, 0);
-                    }
-                    if (this->collisionEntries.size - slotIdx == 1)
-                        moveCount = this->collisionEntries.size - slotIdx - 1;
-                    BSTArrayBase_MoveItems(&this->collisionEntries.size, *(void**)&this->collisionEntries, slotIdx, this->collisionEntries.size - moveCount, moveCount, 8);
-                    --this->collisionEntries.size;
-                    ReleaseRefObjArray(record);
-                    operator_delete_sized(record, 0x28);
-                    if (ref && (_InterlockedDecrement(&ref->_refCount) & 0x3FF) == 0)
-                        static_cast<BSHandleRefObject&>(*ref).DeleteThis();
-                }
-                result = 1;
             }
-        done:
-            hkpWorldObject* tail = (hkpWorldObject*)(root + ((hkpCollidable*)root)->ownerOffset);  // src: GUESS (low)
-            if (tail) {
-                bhkWorldObject* tailObj = (bhkWorldObject*)tail->userData;  // src: GUESS (low)
-                if (tailObj)
-                    bhkWorldObject_SetUnderwater(tailObj, 0, this);
+            Struct_140525b10_record* record = (Struct_140525b10_record*)((int**)(*(unsigned long long*)&this->collisionEntries))[slotIdx];  // src: GUESS (medium) (owning record)
+            unsigned payloadIdx = 0xFFFFFFFF;  // src: GUESS (medium)
+            void* shiftBase = record->entryCount;  // src: GUESS (low) (base for the slot-erase move)
+            unsigned payloadCount = *(int*)&record->entryCount;  // src: GUESS (medium) (count of payload slots)
+            unsigned long long scanPos = 0;  // src: GUESS (low)
+            int moveCount = 1;  // src: GUESS (low)
+            if (payloadCount) {
+                int* payloadRoot = (int*)record + 2;  // src: GUESS (low)
+                while (payloadIdx == 0xFFFFFFFF) {
+                    int* slotArr = (int*)record + 2;  // src: GUESS (low)
+                    if (*(int*)record >= 0)
+                        slotArr = *(int**)payloadRoot;
+                    payloadIdx = scanPos;
+                    if (*(char**)&slotArr[4 * (unsigned)scanPos] != root)
+                        payloadIdx = 0xFFFFFFFF;
+                    scanPos = (unsigned)(scanPos + 1);
+                    if ((unsigned)scanPos >= payloadCount) {
+                        if (payloadIdx == 0xFFFFFFFF)
+                            goto L29;
+                        break;
+                    }
+                }
+                if (payloadCount - payloadIdx == 1)
+                    moveCount = 0;
+                int* slotArr2 = (int*)record + 2;  // src: GUESS (low)
+                if (*(int*)record >= 0)
+                    slotArr2 = *(int**)payloadRoot;
+                Struct_140525b10_slot* slot = (Struct_140525b10_slot*)&slotArr2[4 * payloadIdx];  // src: GUESS (low)
+                Opaque_140525b10_payload* payload = (Opaque_140525b10_payload*)slot->payload;  // src: GUESS (medium) (owned payload to release)
+                if (payload) {
+                    hkReferencedObject_RemoveReference(payload);
+                    shiftBase = record->entryCount;
+                }
+                slot->payload = 0;
+                if (*(int*)record >= 0)
+                    payloadRoot = *(int**)payloadRoot;
+                BSTArrayBase_MoveItems(shiftBase, payloadRoot, payloadIdx, *(int*)&record->entryCount - moveCount, moveCount, 0x10);
+                payloadCount = --*(int*)&record->entryCount;
+                moveCount = 1;
             }
+        L29:
+            char resetTiming;  // src: GUESS (medium) (true when the owner's timing fields were reset)
+            if (((unsigned char (*)(char*, unsigned long long))(*(const BGSWaterCollisionManager__BGSWaterUpdateI_vtbl**)this)->vf6)((char*)this, scanPos) && ((int*)record)[9] == 2) {
+                resetTiming = 1;
+                TESWaterSystem_SetUnderwaterVariables(qword_1421a05e8, 0, kFloat_Max);
+                Struct_140525b10_globals* globals = (Struct_140525b10_globals*)qword_143230778;  // src: GUESS (low)
+                Struct_140525b10_globalSub* globalSub = ((Struct_140525b10_qword_143230778*)qword_143230778)->waterState;  // src: GUESS (low)
+                if (globalSub) {
+                    globalSub->waterHeight = 0xFF7FFFFF;
+                    globals->waterState->waterObject = 0;
+                }
+            } else {
+                resetTiming = 0;
+            }
+            if (!payloadCount) {
+                TESObjectREFR* refRaw = 0;  // src: GUESS (medium) (owner reference resolved from the handle)
+                char tmpBuf[8];  // src: GUESS (low) (scratch passed to sub_140687400)
+                BSPointerHandleManagerInterface_GetSmartPointer_7ed00((unsigned*)((int*)record + 8), (char**)&refRaw);
+                TESObjectREFR* ref = refRaw;  // src: GUESS (medium) (owner reference)
+                if (!resetTiming && refRaw) {
+                    LOADED_REF_DATA* refSub = refRaw->loadedData;  // src: GUESS (low)
+                    if (refSub) {
+                        *(int*)&refSub->relevantWaterHeight = 0xFF7FFFFF;
+                        ((LOADED_REF_DATA*)ref->loadedData)->currentWaterType = nullptr;
+                    }
+                    if (ref->formType == FormType::kActorCharacter)
+                        actorRef = ref;
+                    if (actorRef) {
+                        Opaque_140525b10_notifyMgr* notifyMgr = (Opaque_140525b10_notifyMgr*)TaskQueueInterface_pInstance;  // src: GUESS (low)
+                        Opaque_140525b10_notifyArg* notifyArg = (Opaque_140525b10_notifyArg*)((Actor*)ref)->GetActorHandle((unsigned*)tmpBuf);  // src: GUESS (low)
+                        TaskQueueInterface_QueueUpdateActorInWater(notifyMgr, notifyArg, 0);  // src: GUESS (low)
+                    }
+                    ((void (*)(TESObjectREFR* ref, int a))TESObjectREFR_SetUnderwater)(ref, 0);
+                }
+                if (this->collisionEntries.size - slotIdx == 1)
+                    moveCount = this->collisionEntries.size - slotIdx - 1;
+                BSTArrayBase_MoveItems(&this->collisionEntries.size, *(void**)&this->collisionEntries, slotIdx, this->collisionEntries.size - moveCount, moveCount, 8);
+                --this->collisionEntries.size;
+                ReleaseRefObjArray(record);
+                operator_delete_sized(record, 0x28);
+                if (ref && (_InterlockedDecrement(&ref->_refCount) & 0x3FF) == 0)
+                    static_cast<BSHandleRefObject&>(*ref).DeleteThis();
+            }
+            result = 1;
         }
-        return (unsigned char)(result);
-    } catch (...) { throw; }
+    done:
+        hkpWorldObject* tail = (hkpWorldObject*)(root + ((hkpCollidable*)root)->ownerOffset);  // src: GUESS (low)
+        if (tail) {
+            bhkWorldObject* tailObj = (bhkWorldObject*)tail->userData;  // src: GUESS (low)
+            if (tailObj)
+                bhkWorldObject_SetUnderwater(tailObj, 0, this);
+        }
+    }
+    return (unsigned char)(result);
 }
 
 // sub_140527440  name: BGSWaterCollisionManager::bshkAutoWater::IsActive  // src: COMMUNITY (CrashLogger; the code agrees: virtual on water update interface embedded at bshkAutoWater+0x130)

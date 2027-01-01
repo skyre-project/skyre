@@ -1,6 +1,6 @@
 // name: Actor::WaitForFormLoadState  // src: GUESS (confidence: low) (loops on form load-state bits at +0xc, pumps ProcessDeferredJobs, backs off with Sleep)
 // sub_140bc94a0 -- wait for a form's load-state bits to settle (spin / yield / pump)
-#include "types/Struct_140bc6940.h"
+#include "types/BSResourceEntry.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
 
@@ -35,7 +35,7 @@ extern "C" unsigned _tls_index;
 extern "C" char DAT_14331b50c;
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
 
-extern "C" int sub_140bc94a0(Struct_140bc94a0_self* self, Struct_140bc6940** formHandle /* src: GUESS (medium) */, bool skipPump /* src: GUESS (low) */) {
+extern "C" int sub_140bc94a0(Struct_140bc94a0_self* self, BSResourceEntry** formHandle /* src: GUESS (medium) */, bool skipPump /* src: GUESS (low) */) {
     if ((*formHandle) == nullptr) return 1;
     unsigned state = *(unsigned*)((char*)*formHandle + 0xc) & 0x70000000;  // src: GUESS (medium) load-state bits at +0xc
     unsigned spins = 0;  // src: GUESS (medium)

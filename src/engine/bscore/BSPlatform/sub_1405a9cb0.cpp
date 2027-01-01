@@ -2,7 +2,7 @@
 // sub_1405a9cb0: processes user content download/query result and dispatches BNet or local notification
 #include "types/MarketplaceContent.h"
 #include "types/Struct_140593320.h"
-#include "types/Struct_140575800.h"
+#include "msvc_shared_ptr.h"
 #include "types/MemoryManager.h"
 #include <stdint.h>
 #include <stddef.h>
@@ -137,12 +137,12 @@ static __forceinline void DestroyArray(ArrayData* arr) {
 }
 
 // locals: src: GUESS (confidence: low) (named from their use)
-extern "C" bool sub_1405a9cb0(Struct_140575800* req /* src: GUESS (medium) */) {
+extern "C" bool sub_1405a9cb0(msvc::SharedPointer* req /* src: GUESS (medium) */) {
     Guard ehGuard;
 
-    Struct_140593320* reqVal = req->response;  // src: GUESS (low)
+    Struct_140593320* reqVal = (*(Struct_140593320**)&req->object);  // src: GUESS (low)
     if (BSPlatform_IsErrorResult(reqVal->resultCode)) {
-        uint32_t code = *(uint32_t*)((uint64_t)req->response + 0x18);
+        uint32_t code = *(uint32_t*)((uint64_t)(*(Struct_140593320**)&req->object) + 0x18);
         if (code != 0x84 && code != 0x87) {
             ReleaseSharedControlBlock_75800(req);
             return false;
@@ -150,7 +150,7 @@ extern "C" bool sub_1405a9cb0(Struct_140575800* req /* src: GUESS (medium) */) {
     }
 
     const char* defStr = str_Empty_19;  // src: GUESS (medium)
-    const char* initStr = *(const char**)((uint64_t)req->response + 8);  // src: GUESS (medium)
+    const char* initStr = *(const char**)((uint64_t)(*(Struct_140593320**)&req->object) + 8);  // src: GUESS (medium)
     if (!initStr)
         initStr = defStr;
 
@@ -158,7 +158,7 @@ extern "C" bool sub_1405a9cb0(Struct_140575800* req /* src: GUESS (medium) */) {
     BSPlatform_ContentId_ContentId_FromPath(&mainRec, initStr);
 
     unsigned int status = 0xFFFFFFF6u;  // src: GUESS (medium)
-    uint32_t code = *(uint32_t*)((uint64_t)req->response + 0x18);
+    uint32_t code = *(uint32_t*)((uint64_t)(*(Struct_140593320**)&req->object) + 0x18);
     if (code == 0 || code == 0x87) {
         ArrayData arr;  // src: GUESS (medium)
         BSTArrayHeapAllocator_ctor(&arr.data);
@@ -198,7 +198,7 @@ extern "C" bool sub_1405a9cb0(Struct_140575800* req /* src: GUESS (medium) */) {
         DestroyArray(&arr);
     }
 
-    if (*(uint32_t*)((uint64_t)req->response + 0x18) == 0x84)
+    if (*(uint32_t*)((uint64_t)(*(Struct_140593320**)&req->object) + 0x18) == 0x84)
         status = 0xFFFFFFF7u;
 
     {
@@ -253,7 +253,7 @@ extern "C" bool sub_1405a9cb0(Struct_140575800* req /* src: GUESS (medium) */) {
 
 done:
     BSPlatform_ContentId_dtor(&mainRec);
-    volatile long* rcObj = (volatile long*)req->controlBlock;  // src: GUESS (medium)
+    volatile long* rcObj = (volatile long*)(*(void**)&req->count);  // src: GUESS (medium)
     if (rcObj) {
         if (_InterlockedExchangeAdd(rcObj + 2, -1) == 1) {
             (**(void (***)(volatile long*))rcObj)(rcObj);

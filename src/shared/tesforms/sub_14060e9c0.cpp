@@ -1,6 +1,5 @@
 // name: TES_SetLoadingFreezeWorker  // src: GUESS (confidence: medium) (sole caller is TES::SetLoadingFreeze; signals ServingThread event, drains via Main::PumpMessages, re)
 // sub_14060e9c0: signal/unsignal worker event; if a1==0, release owner-thread lock and drain event.
-#include "types/Struct_140352f10.h"
 #include "types/JobListManager__ServingThread.h"
 #include <windows.h>
 #include <intrin.h>
@@ -53,15 +52,15 @@ extern "C" void sub_14060e9c0(char signal /* src: GUESS (medium) */) {
     int ownerId = lockState->ownerId;  // src: GUESS (medium) owner thread id
     bool ownedByMe = (ownerId == (int)curThread);  // src: GUESS (medium) caller owns the lock
     if (ownerId == (int)curThread) {
-        Struct_140352f10* lockRelease = (Struct_140352f10*)UI_pInstance;  // src: GUESS (low) re-read of lock block
+        UI* lockRelease = (UI*)UI_pInstance;  // src: GUESS (low) re-read of lock block
         _mm_lfence();
-        if (lockRelease->unk158 == (int)GetCurrentThreadId()) {
-            if (lockRelease->lockCount == 1) {  // src: GUESS (medium) recursion count
-                lockRelease->unk158 = 0;
+        if ((*(int32_t*)&lockRelease->processMessagesLock.owningThread) == (int)GetCurrentThreadId()) {
+            if ((*(int32_t*)&lockRelease->processMessagesLock.lockCount) == 1) {  // src: GUESS (medium) recursion count
+                (*(int32_t*)&lockRelease->processMessagesLock.owningThread) = 0;
                 _mm_mfence();
-                _InterlockedCompareExchange((volatile long*)&lockRelease->lockCount, 0, 1);
+                _InterlockedCompareExchange((volatile long*)&(*(int32_t*)&lockRelease->processMessagesLock.lockCount), 0, 1);
             } else {
-                _InterlockedDecrement((volatile long*)&lockRelease->lockCount);
+                _InterlockedDecrement((volatile long*)&(*(int32_t*)&lockRelease->processMessagesLock.lockCount));
             }
         }
     }

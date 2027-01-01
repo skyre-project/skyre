@@ -10,22 +10,18 @@ extern "C" char DAT_1420bce08[];
 extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* buffer, unsigned int bytes);  // 140aa3c80
 
 // locals: src: GUESS (confidence: high) (named from their use)
-extern "C" __int64 sub_140403230(clib::hkArray* p) {
+extern "C" __int64 sub_140403230(clib::hkArray* p) throw(...) {
     clib::hkArray* a = p;
     __int64 result;
-    try {
-        a->size = 0;
-        int capacity = a->capacityAndFlags;
-        if (capacity < 0) {
-            a->data = 0;
-            a->capacityAndFlags = 0x80000000;
-        } else {
-            result = ((__int64 (*)(hkMemoryAllocator*, void*, unsigned))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, a->data, 8 * (capacity & 0x3fffffff));
-            a->data = 0;
-            a->capacityAndFlags = 0x80000000;
-        }
-    } catch (...) {
-        throw;
+    a->size = 0;
+    int capacity = a->capacityAndFlags;
+    if (capacity < 0) {
+        a->data = 0;
+        a->capacityAndFlags = 0x80000000;
+    } else {
+        result = ((__int64 (*)(hkMemoryAllocator*, void*, unsigned))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, a->data, 8 * (capacity & 0x3fffffff));
+        a->data = 0;
+        a->capacityAndFlags = 0x80000000;
     }
     return result;
 }

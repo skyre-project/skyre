@@ -4,7 +4,7 @@
 #include "types/BSQueuedResourceCollection.h"
 #include "types/BShkbHkxDB__QueuedHandles.h"
 #include <intrin.h>
-#include "types/Struct_140bc6940.h"
+#include "types/BSResourceEntry.h"
 #include "global_names.h"  // global names
 struct BSQueuedResourceCollection;
 namespace {
@@ -50,8 +50,8 @@ struct Opts {
 void BShkbHkxDB__QueuedHandles::LoadAnimEventResource(unsigned* resId /* src: GUESS (medium) */, bool create /* src: GUESS (medium) */, char flag0 /* src: GUESS (low) */, char flag1 /* src: GUESS (low) */) {
     SKD_FN(140bc5630);
     AutoMemContext tag(MC_HAVOK_BEHAVIOR);
-    Struct_140bc6940* outHandle = 0;  // src: GUESS (medium) -- refcounted load handle
-    Struct_140bc6940* held = 0;  // src: GUESS (medium) -- handle kept for release
+    BSResourceEntry* outHandle = 0;  // src: GUESS (medium) -- refcounted load handle
+    BSResourceEntry* held = 0;  // src: GUESS (medium) -- handle kept for release
     Opts opts;  // src: GUESS (low) -- load options block
     opts.q = 0;
     opts.b0 = flag0;
@@ -70,7 +70,7 @@ void BShkbHkxDB__QueuedHandles::LoadAnimEventResource(unsigned* resId /* src: GU
         if (status) {
             if (status != 6) {
                 if (held) {
-                    Struct_140bc6940* old = held;  // src: GUESS (low) -- handle to release
+                    BSResourceEntry* old = held;  // src: GUESS (low) -- handle to release
                     held = 0;
                     outHandle = 0;
                     BSResource_DecRefAndRelease(old);
@@ -90,18 +90,18 @@ void BShkbHkxDB__QueuedHandles::LoadAnimEventResource(unsigned* resId /* src: GU
 label15:
     if (held) {
         Struct_140bc5630_resMgr* resMgr = (Struct_140bc5630_resMgr*)BSResource_EntryDB_BShkbHkxDB_pInstance;  // src: GUESS (medium) -- resource manager
-        long stateWord = held->stateAndRefCount;  // src: GUESS (medium) -- state word
+        long stateWord = held->refCount;  // src: GUESS (medium) -- state word
         long expected;  // src: GUESS (low) -- last observed state
         do {
             for (;;) {
                 expected = stateWord;
                 if (stateWord == 0x30000001)
                     break;
-                stateWord = _InterlockedCompareExchange((volatile long*)&held->stateAndRefCount, stateWord - 1, stateWord);
+                stateWord = _InterlockedCompareExchange((volatile long*)&held->refCount, stateWord - 1, stateWord);
                 if (stateWord == expected)
                     return;
             }
-            stateWord = _InterlockedCompareExchange((volatile long*)&held->stateAndRefCount, 0x40000000, 0x30000001);
+            stateWord = _InterlockedCompareExchange((volatile long*)&held->refCount, 0x40000000, 0x30000001);
         } while (stateWord != 0x30000001);
         BSResource_EntryQueue_Push_c8620(&resMgr->releaseQueue, outHandle, resMgr->queueSelector + 1);
     }

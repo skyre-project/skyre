@@ -22,19 +22,15 @@ struct Struct_1408a66b0_self {
 static_assert(sizeof(Struct_1408a66b0_self) == 0x10, "Struct_1408a66b0_self layout");
 }
 // Releases the two refcounted pointers held at self[1] and self[0] (shared-ptr style release).
-extern "C" void sub_1408a66b0(Struct_1408a66b0_self* self) {
-    try {
-        NiRefObject* second = (NiRefObject*)self->unk08;  // src: GUESS (medium)
-        if (second) {
-            if (_InterlockedExchangeAdd((volatile long*)&second->_refCount, -1) == 1)
-                second->DeleteThis();
-        }
-        Struct_1408a66b0_first* first = (Struct_1408a66b0_first*)self->unk00;  // src: GUESS (medium)
-        if (first) {
-            if (_InterlockedExchangeAdd((volatile long*)&first->refCount, -1) == 1)
-                ((PolymorphicObject*)first)->DeletingDtor(1);
-        }
-    } catch (...) {
-        throw;
+extern "C" void sub_1408a66b0(Struct_1408a66b0_self* self) throw(...) {
+    NiRefObject* second = (NiRefObject*)self->unk08;  // src: GUESS (medium)
+    if (second) {
+        if (_InterlockedExchangeAdd((volatile long*)&second->_refCount, -1) == 1)
+            second->DeleteThis();
+    }
+    Struct_1408a66b0_first* first = (Struct_1408a66b0_first*)self->unk00;  // src: GUESS (medium)
+    if (first) {
+        if (_InterlockedExchangeAdd((volatile long*)&first->refCount, -1) == 1)
+            ((PolymorphicObject*)first)->DeletingDtor(1);
     }
 }

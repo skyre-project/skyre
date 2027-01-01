@@ -2,7 +2,6 @@
 // Layout: types/NiPath.h
 #include <string.h>
 #include "types/NiPath.h"
-#include "types/Struct_1401f2c80.h"
 #include <stdint.h>
 #include "skd_ints.h"
 #include <windows.h>
@@ -93,12 +92,12 @@ unsigned long long NiPath::ConvertToRelative(char* Destination, size_t SizeInByt
         if (((StrNiFn)NiStrnicmp)(targetTail, remainder, len) == 0)
             break;
         strcat_s(Destination, SizeInBytes, str_Punctuation_copy4);
-        Struct_1401f2c80* sep = (Struct_1401f2c80*)crt_strrchr_a97fe(remainder, 0x5C);  // src: GUESS (medium)
+        char* sep = (char*)crt_strrchr_a97fe(remainder, 0x5C);  // src: GUESS (medium)
         if (!sep) {
             remainder[0] = 0;
             break;
         }
-        sep->separatorChar = 0;
+        sep[0] = 0;
     }
     u64 lastLen = 0xFFFFFFFFFFFFFFFFULL;  // src: GUESS (medium)
     do

@@ -4,21 +4,17 @@
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
-extern "C" void sub_14135fa30(void** self /* src: GUESS (medium) */) {
+extern "C" void sub_14135fa30(void** self /* src: GUESS (medium) */) throw(...) {
     if (!self)
         return;
-    try {
-        void* v = self[0];
-        if (v) {
-            if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
-                ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)(v);
-            self[0] = 0;
-            self[1] = 0;
-            self[2] = 0;
-        }
+    void* v = self[0];
+    if (v) {
         if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
-            ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)(self);
-    } catch (...) {
-        throw;
+            ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)(v);
+        self[0] = 0;
+        self[1] = 0;
+        self[2] = 0;
     }
+    if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
+        ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)(self);
 }

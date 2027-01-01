@@ -2,7 +2,7 @@
 // Layout: types/SkyrimScript___A0xa72c052e__EnableFunctor.h
 #include "polymorphic_object.h"
 #include "types/BSFadeNode.h"
-#include "types/Struct_140ec2310.h"
+#include "types/BSStorageDefs__StreamBuffer.h"
 #include "types/BSScript__IVirtualMachine.h"
 #include "types/NiObject.h"
 #include "types/TESObjectREFR.h"
@@ -140,7 +140,7 @@ char SkyrimScript___A0xa72c052e__EnableFunctor::Save(BSMemStorage* writer /* src
             if (!writer->Write(1, &byteValue))
                 return 1;
         } else if (!BSStorage_PrepareStreamBuffer((struct Stream*)writer, 1)) {
-            Struct_140ec2310* buffer = writer->streamBuffer;  // src: GUESS (medium)
+            BSStorageDefs__StreamBuffer* buffer = writer->streamBuffer;  // src: GUESS (medium)
             char* cursor = (char*)buffer->head;  // src: GUESS (medium)
             *cursor = byteValue;
             ++*(char**)&buffer->head;

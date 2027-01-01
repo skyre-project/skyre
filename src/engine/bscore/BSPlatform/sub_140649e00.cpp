@@ -1,6 +1,6 @@
 // name: BSPlatformManager::ProcessHandleRequest  // src: GUESS (confidence: low) (builds an item array, scans records for matching 0x60 handle, calls handler, notifies listener vtabl)
 // sub_140649e00: processes an array of items, finds matching entry by handle, invokes handler and notifies listener
-#include "types/Struct_140648d70.h"
+#include "types/ContentUpdater.h"
 #include <stdint.h>
 #include <stddef.h>
 #include "global_names.h"  // global names
@@ -114,7 +114,7 @@ struct InputArray {
 
 }  // namespace
 
-extern "C" long long sub_140649e00(Struct_140648d70* self /* src: GUESS (medium) */, int mode /* src: GUESS (low) */, uint64_t handle /* src: GUESS (medium) */, InputArray* items /* src: GUESS (medium) */) {
+extern "C" long long sub_140649e00(ContentUpdater* self /* src: GUESS (medium) */, int mode /* src: GUESS (low) */, uint64_t handle /* src: GUESS (medium) */, InputArray* items /* src: GUESS (medium) */) {
     unsigned int status = 4;  // src: GUESS (low)
     if (mode == 0) {
         LocalArray arr;

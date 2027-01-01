@@ -5,20 +5,16 @@
 
 struct IAllocatorFunctor;
 
-extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
+extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg) throw(...);  // 140ce0a20
 extern "C" char DAT_141835d38[];
 
-extern "C" unsigned sub_1404e62f0(unsigned* header /* src: GUESS (medium) */) {
+extern "C" unsigned sub_1404e62f0(unsigned* header /* src: GUESS (medium) */) noexcept {
     struct Fn {
         void* vt;
         unsigned* owner;
     } f;
     f.vt = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_8_vftable;
     f.owner = header;
-    try {
-        // header[0] holds the owner capacity (high bit masked off); the array starts at header+4.
-        return BSTArrayBase_AddUninitialized(header + 4, &f, *header & 0x7FFFFFFFu, 8);
-    } catch (...) {
-        throw;
-    }
+    // header[0] holds the owner capacity (high bit masked off); the array starts at header+4.
+    return BSTArrayBase_AddUninitialized(header + 4, &f, *header & 0x7FFFFFFFu, 8);
 }

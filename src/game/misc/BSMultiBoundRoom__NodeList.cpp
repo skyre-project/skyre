@@ -12,9 +12,5 @@ extern "C" long long BSMultiBoundRoom_ClearNodeList(long long list);
 long long BSMultiBoundRoom__NodeList::Destruct_140fce4e0() {
     SKD_FN(140fce4e0);
     BSMultiBoundRoom__NodeList* nodeList = this;
-    try {
-        return BSMultiBoundRoom_ClearNodeList((long long)nodeList);
-    } catch (...) {
-        throw;
-    }
+    return BSMultiBoundRoom_ClearNodeList((long long)nodeList);
 }

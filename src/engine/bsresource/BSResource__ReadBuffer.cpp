@@ -40,19 +40,15 @@ static_assert(sizeof(Struct_140edba70_cursor) == 0x10, "Struct_140edba70_cursor 
 // static
 void BSResource__ReadBuffer::KillSDM() {
     SKD_FN(140edb870);
-    try {
-        Struct_140edb870_cached* cached = (Struct_140edb870_cached*)g_BSResource_InitReadAheadArena_pBSResourceArenaBlock;  // src: GUESS (medium) global holding a cached object
-        if (cached) {
-            // object pointer stored at +8 of the cached block
-            Opaque_140edb870_payload* payload = (Opaque_140edb870_payload*)cached->buffer;  // src: GUESS (low)
-            if (payload) {
-                // run the one-time init guard before first use of the MM
-                MemoryManager::Instance().Deallocate(payload, true);
-            }
-            g_BSResource_InitReadAheadArena_pBSResourceArenaBlock = 0;
+    Struct_140edb870_cached* cached = (Struct_140edb870_cached*)g_BSResource_InitReadAheadArena_pBSResourceArenaBlock;  // src: GUESS (medium) global holding a cached object
+    if (cached) {
+        // object pointer stored at +8 of the cached block
+        Opaque_140edb870_payload* payload = (Opaque_140edb870_payload*)cached->buffer;  // src: GUESS (low)
+        if (payload) {
+            // run the one-time init guard before first use of the MM
+            MemoryManager::Instance().Deallocate(payload, true);
         }
-    } catch (...) {
-        throw;
+        g_BSResource_InitReadAheadArena_pBSResourceArenaBlock = 0;
     }
 }
 

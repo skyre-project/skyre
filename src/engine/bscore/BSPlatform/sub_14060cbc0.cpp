@@ -1,5 +1,5 @@
 // name: sub_14060cbc0 (recursive directory walk)  // src: GUESS (confidence: medium) (recurses into subdirectories and accumulates results)
-#include "types/Struct_140ec0af0.h"
+#include "types/BSSystemDir.h"
 #include <string.h>
 // Recursive directory walk: enumerates entries under dirPath, recursing into subdirectories and accumulating results.
 #include <stdint.h>

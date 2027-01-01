@@ -27,20 +27,16 @@ extern "C" void bhkWorld_UnlockForRead(char* a);  // 14104fcc0
 extern "C" void bhkWorld_UnlockForWrite(void* a);  // 14104fd00
 
 // Release-and-reset of the object pointed to by holder (state word at +8 set to 2).
-extern "C" void sub_1401b3060(Struct_1401b3060_holder* holder /* src: GUESS (medium) */) {
-    try {
-        Struct_1401b3060_obj* obj = (Struct_1401b3060_obj*)holder->world;  // src: GUESS (medium)
-        if (obj) {
-            Opaque_1401b3060_inner* inner = (Opaque_1401b3060_inner*)obj->worldWrapper;  // src: GUESS (medium)
-            if (holder->lockMode) {
-                if (inner) bhkWorld_UnlockForWrite(inner);
-            } else if (inner) {
-                bhkWorld_UnlockForRead((char*)inner);
-            }
-            holder->world = 0;
-            holder->lockMode = 2;
+extern "C" void sub_1401b3060(Struct_1401b3060_holder* holder /* src: GUESS (medium) */) throw(...) {
+    Struct_1401b3060_obj* obj = (Struct_1401b3060_obj*)holder->world;  // src: GUESS (medium)
+    if (obj) {
+        Opaque_1401b3060_inner* inner = (Opaque_1401b3060_inner*)obj->worldWrapper;  // src: GUESS (medium)
+        if (holder->lockMode) {
+            if (inner) bhkWorld_UnlockForWrite(inner);
+        } else if (inner) {
+            bhkWorld_UnlockForRead((char*)inner);
         }
-    } catch (...) {
-        throw;
+        holder->world = 0;
+        holder->lockMode = 2;
     }
 }

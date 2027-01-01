@@ -168,15 +168,11 @@ bhkOrientHingedBodyAction* bhkOrientHingedBodyAction::Construct_1410c00b0(void* 
 // bhkOrientHingedBodyAction scalar/deleting dtor: vptr store, base dtor, counter--, tail-call free
 void bhkOrientHingedBodyAction::Destruct() {
     SKD_FN(1410c01f0);
-    try {
-        // install this class's vtable before the base dtor runs
-        (*(void**)this) = bhkOrientHingedBodyAction_vftable;
-        this->bhkSerializable::Kill();
-        --g_bhkOrientHingedBodyAction_count;
-        bhkUnaryAction_dtor_90bb0(this);
-    } catch (...) {
-        throw;
-    }
+    // install this class's vtable before the base dtor runs
+    (*(void**)this) = bhkOrientHingedBodyAction_vftable;
+    this->bhkSerializable::Kill();
+    --g_bhkOrientHingedBodyAction_count;
+    bhkUnaryAction_dtor_90bb0(this);
 }
 
 // sub_1410c0310  name: bhkOrientHingedBodyAction::CreateClone  // src: LE_MAP (by vtable slot, confidence: high: slot 0x17 of NiObject; 214 of 214 other sourced functions in this slot have the name)

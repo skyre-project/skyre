@@ -15,15 +15,11 @@ static_assert(sizeof(Struct_1412ff310_r) == 0x20, "Struct_1412ff310_r layout");
 }
 extern "C" void* (*DAT_143356368)(unsigned int);
 
-extern "C" void* sub_1412ff310() {
-    try {
-        Struct_1412ff310_r* r = (Struct_1412ff310_r*)g_bnet_ModDetails_dtor_pItem(0xD8);
-        r->left = r;
-        r->parent = r;
-        r->right = r;
-        r->nodeFlags = 0x101;
-        return r;
-    } catch (...) {
-        throw;
-    }
+extern "C" void* sub_1412ff310() throw(...) {
+    Struct_1412ff310_r* r = (Struct_1412ff310_r*)g_bnet_ModDetails_dtor_pItem(0xD8);
+    r->left = r;
+    r->parent = r;
+    r->right = r;
+    r->nodeFlags = 0x101;
+    return r;
 }

@@ -65,7 +65,7 @@ struct BSImagespaceShaderLensFlareVisibility : public BSImagespaceShader {
     unsigned char _pad_1E1[0x7];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSImagespaceShaderLensFlareVisibility* BSLensFlareVisibilityShader(); // sub_141530170
+    __declspec(noinline) BSImagespaceShaderLensFlareVisibility* BSLensFlareVisibilityShader(); // sub_141530170
     SKD_METHOD BSImagespaceShaderLensFlareVisibility* DeletingDtor(unsigned int flags);       // sub_141530820
 };
 

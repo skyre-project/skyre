@@ -52,57 +52,52 @@ extern "C" void  sub_140127de0(Rec* rec, RefObj** payload, int a, int b);   // i
 extern "C" void  sub_140127e90(Rec* rec);                                   // plain init
 extern "C" Rec** RBTreeU64_FindOrInsert(Mgr* m, unsigned long long* key);  // 140128470: map operator[]
 
-extern "C" void sub_1401279d0(void*, unsigned long long key, RefObj** payload, int a, int b, int mode)
-{
-    try {
-        Mgr* m = g_pTreeNode;
-        Node* head = m->head;
-        Node* found = head;
-        Node* x = head->parent;
-        while (x->isnil == 0) {
-            if (x->key < key) {
-                x = x->right;
-            } else {
-                found = x;
-                x = x->left;
-            }
+extern "C" void sub_1401279d0(void*, unsigned long long key, RefObj** payload, int a, int b, int mode) throw(...) {
+    Mgr* m = g_pTreeNode;
+    Node* head = m->head;
+    Node* found = head;
+    Node* x = head->parent;
+    while (x->isnil == 0) {
+        if (x->key < key) {
+            x = x->right;
+        } else {
+            found = x;
+            x = x->left;
         }
-        if (!(found != head && found->key <= key))
-            found = head;
+    }
+    if (!(found != head && found->key <= key))
+        found = head;
 
-        if (found == head) {
-            Rec* r = new Rec;
-            if (r != 0) {
-                r->key = key;
-                r->mode = 0;
-                r->flag = 0;
-                r->handle = 0;
-                r->state = 0;
-                r->stamp = 0;
-            }
-            if (mode == 0) {
-                if (*payload != 0) _InterlockedExchangeAdd(&(*payload)->refs, 1);
-                RefObj* tmp = *payload;
-                sub_140127de0(r, &tmp, a, b);
-            } else {
-                sub_140127e90(r);
-            }
-            *RBTreeU64_FindOrInsert(m, &key) = r;
-        } else if (mode == 0) {
+    if (found == head) {
+        Rec* r = new Rec;
+        if (r != 0) {
+            r->key = key;
+            r->mode = 0;
+            r->flag = 0;
+            r->handle = 0;
+            r->state = 0;
+            r->stamp = 0;
+        }
+        if (mode == 0) {
             if (*payload != 0) _InterlockedExchangeAdd(&(*payload)->refs, 1);
             RefObj* tmp = *payload;
-            sub_140127de0(found->value, &tmp, a, b);
+            sub_140127de0(r, &tmp, a, b);
         } else {
-            sub_140127e90(found->value);
+            sub_140127e90(r);
         }
+        *RBTreeU64_FindOrInsert(m, &key) = r;
+    } else if (mode == 0) {
+        if (*payload != 0) _InterlockedExchangeAdd(&(*payload)->refs, 1);
+        RefObj* tmp = *payload;
+        sub_140127de0(found->value, &tmp, a, b);
+    } else {
+        sub_140127e90(found->value);
+    }
 
-        ++m->count;
-        RefObj* p = *payload;
-        if (p != 0) {
-            if (_InterlockedExchangeAdd(&p->refs, -1) == 1 && p != 0)
-                ((PolymorphicObject*)p)->DeletingDtor(1);
-        }
-    } catch (...) {
-        throw;
+    ++m->count;
+    RefObj* p = *payload;
+    if (p != 0) {
+        if (_InterlockedExchangeAdd(&p->refs, -1) == 1 && p != 0)
+            ((PolymorphicObject*)p)->DeletingDtor(1);
     }
 }

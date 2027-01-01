@@ -6,7 +6,7 @@
 #include "types/hkBsdSocket.h"
 #include <windows.h>
 #include <stdint.h>
-#include "types/Struct_140aaf000.h"
+#include "types/hkOstream.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -22,7 +22,7 @@ extern "C" __int64 hkContainerTempAllocator_Allocator_bufFree(__int64 a1, __int6
 extern "C" void** hkErrStream_ctor(void** self, char* buf, int size);  // 140aa6e90
 extern "C" void hkStringBuf_printf(char* s, const char* fmt, ...);  // 140aadd40
 extern "C" void hkOstream_dtor_aeed0(void** self);  // 140aaeed0
-extern "C" Struct_140aaf000* hkOstream_isOk(void* self, void* a2);  // 140aaf2f0
+extern "C" hkOstream* hkOstream_isOk(void* self, void* a2);  // 140aaf2f0
 
 extern "C" int select_ac75a(int nfds, void* readfds, void* writefds, void* exceptfds, void* timeout);  // 140eac75a
 extern "C" int crt_WSAFDIsSet(uint64_t fd, void* set);  // 140eac712

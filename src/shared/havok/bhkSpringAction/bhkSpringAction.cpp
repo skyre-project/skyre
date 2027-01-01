@@ -17,6 +17,7 @@
 #include <string.h>
 #include "types/NiStream.h"
 #include "global_names.h"  // global names
+#include "new_object.h"
 
 namespace {
 // Struct_1410c0c60_settings: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -127,14 +128,6 @@ extern "C" __int64 bhkBinaryAction_SaveBinary(bhkBinaryAction* action /* src: GU
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct MemoryManager;
 namespace {
-struct TagScope_1410c0aa0 {
-    int* slot;
-    int old;
-    TagScope_1410c0aa0(int* s) : slot(s), old(*s) { *s = 0x31; }
-    ~TagScope_1410c0aa0() { *slot = old; }
-};
-}
-namespace {
 struct TagScope_1410c1240 {
     int* slot;  // src: GUESS (medium) per-thread tag location
     int old;  // src: GUESS (medium) saved tag value
@@ -145,16 +138,12 @@ struct TagScope_1410c1240 {
 
 // sub_1410c0a60  name: bhkSpringAction::~bhkSpringAction  // src: GUESS (confidence: medium) (vtable store, base dtor, global decrement, free tail-call)
 // bhkSpringAction teardown: set vtable, base dtor, decrement global counter, tail-call free.
-void* bhkSpringAction::DeletingDtor_1410c0a60(long long unk_arg /* src: GUESS (low) */) {
+void* bhkSpringAction::DeletingDtor_1410c0a60(long long unk_arg /* src: GUESS (low) */) noexcept {
     SKD_FN(1410c0a60);
-    try {
-        // Reset the vtable to bhkSpringAction before the base destructor runs.
-        // sub_141082b90 is bhkSerializable::Unk_30 (known name, comment only).
-        (*(void**)this) = bhkSpringAction_vftable;
-        this->bhkSerializable::Kill();
-    } catch (...) {
-        throw;
-    }
+    // Reset the vtable to bhkSpringAction before the base destructor runs.
+    // sub_141082b90 is bhkSerializable::Unk_30 (known name, comment only).
+    (*(void**)this) = bhkSpringAction_vftable;
+    this->bhkSerializable::Kill();
     // Global live-object counter, decremented on destruction.
     --g_bhkSpringAction_count;
     // Tail-call into the base destructor chain (sub_1410eda80 = bhkBinaryAction::~bhkBinaryAction).
@@ -166,28 +155,24 @@ void* bhkSpringAction::DeletingDtor_1410c0a60(long long unk_arg /* src: GUESS (l
 bhkSpringAction* bhkSpringAction::Create(void* context /* src: GUESS (low) */) {
     SKD_FN(1410c0b80);
     bhkSpringAction* result;  // src: GUESS (medium) new object, or null on allocation failure
-    try {
-        bhkRefObject* obj = (bhkRefObject*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (low)
-        result = (bhkSpringAction*)obj;
-        if (obj) {
-            obj->Construct();  // src: GUESS (low)
-            result->serializable = 0;
-            (*(void**)result) = bhkAction_vftable;
-            ++bhkAction_iCount;
-            (*(void**)result) = bhkBinaryAction_vftable;
-            ++g_bhkAngularDashpotAction_ctor_count;
-            (*(void**)result) = bhkSpringAction_vftable;
-            ++g_bhkSpringAction_count;
-        } else {
-            result = 0;
-        }
-        SpinLock_Acquire();
-        // vf35 (slot 035, +0x1a8) is the post-construction hook on this
-        ((void (*)(bhkSpringAction*, bhkSpringAction*, void*))(*(const bhkSpringAction_vtbl**)(this))->CopyMembers)(this, result, context);
-        SpinLock_Release();
-    } catch (...) {
-        throw;
+    bhkRefObject* obj = (bhkRefObject*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (low)
+    result = (bhkSpringAction*)obj;
+    if (obj) {
+        obj->Construct();  // src: GUESS (low)
+        result->serializable = 0;
+        (*(void**)result) = bhkAction_vftable;
+        ++bhkAction_iCount;
+        (*(void**)result) = bhkBinaryAction_vftable;
+        ++g_bhkAngularDashpotAction_ctor_count;
+        (*(void**)result) = bhkSpringAction_vftable;
+        ++g_bhkSpringAction_count;
+    } else {
+        result = 0;
     }
+    SpinLock_Acquire();
+    // vf35 (slot 035, +0x1a8) is the post-construction hook on this
+    ((void (*)(bhkSpringAction*, bhkSpringAction*, void*))(*(const bhkSpringAction_vtbl**)(this))->CopyMembers)(this, result, context);
+    SpinLock_Release();
     return result;
 }
 
@@ -381,16 +366,12 @@ bhkSpringAction* bhkSpringAction::DeletingDtor_1410c1380(int flag /* src: GUESS 
     return this;
 }
 
-// sub_1410c0aa0  name: bhkSpringAction::Create  // src: GUESS (confidence: medium) (0x20 alloc, vtable chain, bhkSpringAction-sized object)
-// sub_1410c0aa0: allocates and constructs a bhkSpringAction (bhkAction -> bhkBinaryAction -> bhkSpringAction vtable chain) under a TLS tag scope.
-// static
-bhkSpringAction* bhkSpringAction::Create_1410c0aa0() {
-    SKD_FN(1410c0aa0);
-    int* tagSlot = (int*)&tls_memContext;  // src: GUESS (low)
-    TagScope_1410c0aa0 tagScope(tagSlot);  // src: GUESS (medium) RAII restore of the tag
-    bhkSpringAction* spring = (bhkSpringAction*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (high) 0x20 == sizeof(bhkSpringAction)
-    if (spring) {
-        spring->Construct();  // src: GUESS (low) base constructor runs first
+MADE_BY(bhkRefObject, 0x20, 141082510);
+namespace made {
+namespace {
+struct bhkSpringAction : bhkRefObject {
+    __forceinline bhkSpringAction() {
+        ::bhkSpringAction* spring = (::bhkSpringAction*)this;
         spring->serializable = nullptr;
         (*(const bhkSpringAction_vtbl**)(spring)) = (const bhkSpringAction_vtbl*)bhkAction_vftable;
         ++bhkAction_iCount;
@@ -398,10 +379,18 @@ bhkSpringAction* bhkSpringAction::Create_1410c0aa0() {
         ++g_bhkAngularDashpotAction_ctor_count;
         (*(const bhkSpringAction_vtbl**)(spring)) = (const bhkSpringAction_vtbl*)bhkSpringAction_vftable;
         ++g_bhkSpringAction_count;
-    } else {
-        spring = nullptr;
     }
-    return spring;
+};
+}
+}  // namespace made
+
+// sub_1410c0aa0  name: bhkSpringAction::Create  // src: GUESS (confidence: medium) (0x20 alloc, vtable chain, bhkSpringAction-sized object)
+// sub_1410c0aa0: allocates and constructs a bhkSpringAction (bhkAction -> bhkBinaryAction -> bhkSpringAction vtable chain) under a TLS tag scope.
+// static
+bhkSpringAction* bhkSpringAction::Create_1410c0aa0() {
+    SKD_FN(1410c0aa0);
+    AutoMemContext context(MC_HAVOK_ACTION);
+    return (bhkSpringAction*)new made::bhkSpringAction;
 }
 
 namespace {

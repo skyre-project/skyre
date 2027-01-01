@@ -166,9 +166,7 @@ struct BSPortalSharedNode_140fe9c20 : MidNode {
 // sub_140fe9d10 -- BSPortalSharedNode ctor: base node ctor, vtable, a heap array (+0x128) + its allocator (+0x138), flag 0x800, owner.
 void* BSPortalSharedNode::Construct(BSPortal* owner) {
     SKD_FN(140fe9d10);
-    try {
-        return body(this, owner);
-    } catch (...) { throw; }
+    return body(this, owner);
 }
 
 // sub_140fe9d90  name: BSPortalSharedNode::~BSPortalSharedNode  // src: EXE (RTTI BSPortalSharedNode; destructor stores vtbl_141a6dfd8)

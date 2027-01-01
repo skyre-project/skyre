@@ -56,12 +56,8 @@ void LocalMapCamera::SetZRotation(float angle /* src: GUESS (medium) */) {
 void LocalMapCamera::Destruct_1402495e0() {
     SKD_FN(1402495e0);
     LocalMapCamera* base = (LocalMapCamera*)this;  // src: GUESS (high)
-    try {
-        release_ref((char**)&base->maxExtent.z);
-        release_ref((char**)&base->translationInput);
-        release_ref((char**)&base->rotationInput);
-        release_ref(&((Struct_1402495e0_base_2*)base)->unk00);
-    } catch (...) {
-        throw;
-    }
+    release_ref((char**)&base->maxExtent.z);
+    release_ref((char**)&base->translationInput);
+    release_ref((char**)&base->rotationInput);
+    release_ref(&((Struct_1402495e0_base_2*)base)->unk00);
 }

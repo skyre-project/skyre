@@ -21,27 +21,23 @@ extern "C" void* DAT_143356368;
 extern "C" void (*DAT_143356370)(void*);
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" long long sub_1414416a0(Struct_1414416a0_self* self) {
-    try {
-        if (self) {
-            if (self->unk290)
-                self->unk290 = 0;
-            long long result = std_vector_dtor_73040(&self->unk38);
-            void* buffer = self->buffer;
-            if (buffer) {
-                if (g_bnet_ModDetails_dtor_pItem) {
-                    if (g_bnet_ModDetails_dtor_ptr)
-                        g_bnet_ModDetails_dtor_ptr(buffer);
-                }
-                self->buffer = 0;
-                self->last = 0;
-                self->end = 0;
-                return 0;
+extern "C" long long sub_1414416a0(Struct_1414416a0_self* self) throw(...) {
+    if (self) {
+        if (self->unk290)
+            self->unk290 = 0;
+        long long result = std_vector_dtor_73040(&self->unk38);
+        void* buffer = self->buffer;
+        if (buffer) {
+            if (g_bnet_ModDetails_dtor_pItem) {
+                if (g_bnet_ModDetails_dtor_ptr)
+                    g_bnet_ModDetails_dtor_ptr(buffer);
             }
-            return result;
+            self->buffer = 0;
+            self->last = 0;
+            self->end = 0;
+            return 0;
         }
-        return 0;
-    } catch (...) {
-        throw;
+        return result;
     }
+    return 0;
 }

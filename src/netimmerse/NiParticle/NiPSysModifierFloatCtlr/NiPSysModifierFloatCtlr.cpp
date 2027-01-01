@@ -159,19 +159,15 @@ L13: {
 // sub_140fc0b50: calls vtable slot 0x1f0 for a float, lazily inits a global once-guard, allocates 0x30 bytes from the MM, and forwards the float to sub_140f61650 (0 if alloc fails).
 long long NiPSysModifierFloatCtlr::CreatePoseInterpolator() {
     SKD_FN(140fc0b50);
-    try {
-        float fValue /* name src: FO4_PDB */;  // name was: time (GUESS low) (out-param filled by vf3E)
-        ((void (*)(char*, float*))(*(const NiPSysModifierFloatCtlr_vtbl**)this)->GetTargetFloatValue)((char*)this, &fValue);
-        // one-time init of the MM global before allocating
-        // 0x30-byte allocation from the MM; NULL on failure
-        NiFloatInterpolator* block;  // src: GUESS (medium)
-        block = (NiFloatInterpolator*)MemoryManager::Instance().Allocate(0x30, 0, false);
-        if (block)
-            return (long long)block->Construct_140f61650(fValue);
-        return 0;
-    } catch (...) {
-        throw;
-    }
+    float fValue /* name src: FO4_PDB */;  // name was: time (GUESS low) (out-param filled by vf3E)
+    ((void (*)(char*, float*))(*(const NiPSysModifierFloatCtlr_vtbl**)this)->GetTargetFloatValue)((char*)this, &fValue);
+    // one-time init of the MM global before allocating
+    // 0x30-byte allocation from the MM; NULL on failure
+    NiFloatInterpolator* block;  // src: GUESS (medium)
+    block = (NiFloatInterpolator*)MemoryManager::Instance().Allocate(0x30, 0, false);
+    if (block)
+        return (long long)block->Construct_140f61650(fValue);
+    return 0;
 }
 
 // sub_140fc0bd0  name: NiPSysModifierFloatCtlr::SynchronizePoseInterpolator  // src: FNV_XBOX_PDB (vtable slot 0x38 of NiPSysModifierFloatCtlr, by order between named slots)

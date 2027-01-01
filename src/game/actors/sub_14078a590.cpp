@@ -73,7 +73,6 @@ static_assert(sizeof(Struct_14078a590_flags) == 0x8, "Struct_14078a590_flags lay
 }
 
 extern "C" bool Actor_ChangeProcessLevel_88740(Actor* self, void* changed, bool deferred, bool flush);  // 140688740
-struct Struct_14077be80;
 extern "C" unsigned int ProcessLists_AddActorToTempChangeList(ProcessLists* listOwner, Actor* actor);  // 1407812e0
 extern "C" int Actor_GetCurrentProcessType(Actor* obj);  // 140675520
 extern "C" ProcessLists* DAT_14219e570;

@@ -1,10 +1,11 @@
-// ActorValueStorage -- the class owns functions of the original (names from its link map / debug information); its members are not known yet.
+// ActorValueStorage -- the class owns functions of the original (names from its link map / debug information); its members are known in part (below)
 // Declares the methods of src/game/actors/ActorValueStorage.cpp;
 // keep it in step with the class file.
 #pragma once
 #include <stddef.h>
 #include <stdint.h>
 #include "skd.h"
+#include "types/_nested.h"
 
 struct BGSLoadGameBuffer;  // classhdr: method type
 struct ActorValueStorage {
@@ -20,4 +21,14 @@ struct ActorValueStorage {
     SKD_METHOD char* FindOrInsertValueRecord(char byteArg /* src: GUESS (medium) */); // sub_1406e3590
     SKD_METHOD void RemoveSortedByteKeyEntry(char keyByte /* src: GUESS (medium) */); // sub_1406e3860
     SKD_METHOD void ClearData();                        // sub_1406e3dc0
+
+    // members: what the code uses; offsets from the original's code, the end of the class is not known
+    uint64_t unk00;                           // 00  std::uint64_t
+    void* baseValues;                         // 08  // src: GUESS (confidence: medium) (array of base values, freed when they are cleared)
+    uint8_t unk10[8];                         // 10  std::uint8_t [0x8]
+    void* modifiers;                          // 18  // src: GUESS (confidence: medium) (array of modifier entries looked up by the value key)
 };
+static_assert(offsetof(ActorValueStorage, unk00) == 0x00, "ActorValueStorage layout");
+static_assert(offsetof(ActorValueStorage, baseValues) == 0x08, "ActorValueStorage layout");
+static_assert(offsetof(ActorValueStorage, unk10) == 0x10, "ActorValueStorage layout");
+static_assert(offsetof(ActorValueStorage, modifiers) == 0x18, "ActorValueStorage layout");

@@ -17,25 +17,21 @@ struct ScrapArray;
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0: BSScrapArray::Clear
 
-extern "C" void* sub_14071c0f0(ScrapArray* arr /* src: GUESS (medium) */) {
-    try {
-        char* elements = ((Struct_14071c0f0_arr*)arr)->entries;  // src: GUESS (medium) element buffer at +8
-        unsigned int* count = &((Struct_14071c0f0_arr*)arr)->count;  // src: GUESS (medium) element count at +0x18
-        if (elements) {
-            if (*count) {
-                size_t remaining = *count;  // src: GUESS (high) loop counter
-                do {
-                    // destroy each element via its vtable slot 0
-                    ((PolymorphicObject*)elements)->DeletingDtor(0);
-                    elements += 0x68;  // element stride is 0x68 bytes
-                    --remaining;
-                } while (remaining);
-            }
-            BSScrapArrayAllocator_Deallocate(arr);
-            *count = 0;
+extern "C" void* sub_14071c0f0(ScrapArray* arr /* src: GUESS (medium) */) throw(...) {
+    char* elements = ((Struct_14071c0f0_arr*)arr)->entries;  // src: GUESS (medium) element buffer at +8
+    unsigned int* count = &((Struct_14071c0f0_arr*)arr)->count;  // src: GUESS (medium) element count at +0x18
+    if (elements) {
+        if (*count) {
+            size_t remaining = *count;  // src: GUESS (high) loop counter
+            do {
+                // destroy each element via its vtable slot 0
+                ((PolymorphicObject*)elements)->DeletingDtor(0);
+                elements += 0x68;  // element stride is 0x68 bytes
+                --remaining;
+            } while (remaining);
         }
-        return ((void* (*)(void*))BSTArrayBase_dtor_e0ca0)(count);
-    } catch (...) {
-        throw;
+        BSScrapArrayAllocator_Deallocate(arr);
+        *count = 0;
     }
+    return ((void* (*)(void*))BSTArrayBase_dtor_e0ca0)(count);
 }

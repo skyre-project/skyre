@@ -22,18 +22,14 @@ struct Struct_14179c9a0_p {
 static_assert(sizeof(Struct_14179c9a0_p) == 0x28, "Struct_14179c9a0_p layout");
 }
 extern "C" void* DAT_143244c88;
-extern "C" long long sub_14179c9a0() {
-  try {
+extern "C" long long sub_14179c9a0() throw(...) {
     Struct_14179c9a0_p* p = (Struct_14179c9a0_p*)spContainerOwner;
     if (p) {
-      Struct_14179c9a0_o* o = (Struct_14179c9a0_o*)&p->handleRefObject;
-      unsigned r = (unsigned)_InterlockedExchangeAdd((volatile long*)&o->refCount, -1) - 1;
-      if ((r & 0x3FF) == 0)
-        return ((long long (*)(void *))(*(const NiRefObject_vtbl**)o)->DeleteThis)(o);
-      return (long long)r;
+  Struct_14179c9a0_o* o = (Struct_14179c9a0_o*)&p->handleRefObject;
+  unsigned r = (unsigned)_InterlockedExchangeAdd((volatile long*)&o->refCount, -1) - 1;
+  if ((r & 0x3FF) == 0)
+    return ((long long (*)(void *))(*(const NiRefObject_vtbl**)o)->DeleteThis)(o);
+  return (long long)r;
     }
     return (long long)p;
-  } catch (...) {
-    throw;
-  }
 }

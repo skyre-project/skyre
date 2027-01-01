@@ -12,14 +12,6 @@
 struct BSQueuedResourceCollectionBase;
 struct QueuedFile;
 
-namespace {
-// Struct_140152060_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140152060_this {
-    unsigned char _pad_0[0x38];
-    unsigned char unk38[0x8];  // 38  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140152060_this) == 0x40, "Struct_140152060_this layout");
-}
 extern "C" void BSResource_IEntryDB_PostFlushNotify_dtor(void* p);  // 140ecd3f0
 extern "C" void* QueuedFile_dtor_c79a0(QueuedFile* self);  // 140fc79a0
 extern "C" volatile long DAT_14331f578;
@@ -80,15 +72,13 @@ struct Opaque_140192ff0_obj;
 // Opaque_140192ff0_x: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140192ff0_x;
 extern "C" void TESModelDB_TESQueuedHandles_AddRequest(TESModelDB__TESQueuedHandles* self, TESModel* owner, void* x);  // 1401d1790
-namespace {
-}
 extern "C" void BSTArray_dtor_9aa30(void* p);  // 14019aa30
 
 // sub_140152060  name: BSQueuedResourceCollectionBase::~BSQueuedResourceCollectionBase  // src: FO4_PDB (order: between 140151fc0 and 140152160; same size, bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 31, here 31)
 // sub_140152060 (SkyrimSE.exe 1.7.104.0): sub_140ecd3f0(self+0x38); tail sub_140fc79a0(self)
 void QueuedModel::Destruct_140152060() {
     SKD_FN(140152060);
-    BSResource_IEntryDB_PostFlushNotify_dtor(((Struct_140152060_this*)this)->unk38);
+    BSResource_IEntryDB_PostFlushNotify_dtor(&this->__vftable_BSResource__IEntryDB__PostFlushNotify_);
     QueuedFile_dtor_c79a0((QueuedFile*)this);
 }
 

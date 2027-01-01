@@ -7,14 +7,10 @@
 extern "C" void BSScript_Array_dtor(void* p);  // 14149bce0
 extern "C" void* DAT_1433d37a8;
 
-extern "C" void sub_1417c03e0() {
-  try {
+extern "C" void sub_1417c03e0() throw(...) {
     void* p = BSScript_Variable_Assign_static_data;
     if (p && _InterlockedExchangeAdd((volatile long*)p, -1) == 1) {
-      BSScript_Array_dtor(p);
-      MemoryManager::Instance().Deallocate(p, false);
+  BSScript_Array_dtor(p);
+  MemoryManager::Instance().Deallocate(p, false);
     }
-  } catch (...) {
-    throw;
-  }
 }

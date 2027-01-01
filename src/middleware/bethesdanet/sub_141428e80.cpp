@@ -18,21 +18,17 @@ struct Struct_141428e80_p {
 };
 static_assert(sizeof(Struct_141428e80_p) == 0x28, "Struct_141428e80_p layout");
 }
-extern "C" void sub_141428e80(Struct_141428e80_p* p) {
-    try {
-        size_t i = 0;
-        if (*(size_t*)((Struct_141428e80_p_2*)p)->entryCount) {
-            char* e = (char*)&p->entries;
-            do {
-                void (*f)(void*) = *(void (**)(void*))(e + 8);
-                if (f)
-                    f(*(void**)e);
-                *(void**)e = 0;
-                ++i;
-                e += 0x10;
-            } while (i < *(size_t*)((Struct_141428e80_p_2*)p)->entryCount);
-        }
-    } catch (...) {
-        throw;
+extern "C" void sub_141428e80(Struct_141428e80_p* p) throw(...) {
+    size_t i = 0;
+    if (*(size_t*)((Struct_141428e80_p_2*)p)->entryCount) {
+        char* e = (char*)&p->entries;
+        do {
+            void (*f)(void*) = *(void (**)(void*))(e + 8);
+            if (f)
+                f(*(void**)e);
+            *(void**)e = 0;
+            ++i;
+            e += 0x10;
+        } while (i < *(size_t*)((Struct_141428e80_p_2*)p)->entryCount);
     }
 }

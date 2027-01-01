@@ -6,14 +6,10 @@ extern "C" void std_vector_dtor_6e7a0(void* p);  // 14126e7a0
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
-extern "C" void* sub_14135b0f0(void* self /* src: GUESS (medium) */) {
+extern "C" void* sub_14135b0f0(void* self /* src: GUESS (medium) */) throw(...) {
     void* result;
     if (self) {
-        try {
-            CRT_EHVectorDestructorIterator(self, 0x18, 0xC, std_vector_dtor_6e7a0);
-        } catch (...) {
-            throw;
-        }
+        CRT_EHVectorDestructorIterator(self, 0x18, 0xC, std_vector_dtor_6e7a0);
         if (g_bnet_ModDetails_dtor_pItem) {
             if (g_bnet_ModDetails_dtor_ptr)
                 return ((void* (*)(void*))g_bnet_ModDetails_dtor_ptr)(self);

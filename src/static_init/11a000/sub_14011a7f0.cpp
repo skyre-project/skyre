@@ -16,16 +16,12 @@ struct ScrapArray;
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);  // 140ce11f0
 
-extern "C" void sub_14011a7f0(Struct_14011a7f0_a1* scrapArray /* src: GUESS (medium) */) {
+extern "C" void sub_14011a7f0(Struct_14011a7f0_a1* scrapArray /* src: GUESS (medium) */) throw(...) {
     if (scrapArray->entries == 0) {
         BSTArrayBase_dtor_e0ca0((char*)&scrapArray->count);
         return;
     }
-    try {
-        BSScrapArrayAllocator_Deallocate((ScrapArray*)scrapArray);
-    } catch (...) {
-        throw;
-    }
+    BSScrapArrayAllocator_Deallocate((ScrapArray*)scrapArray);
     scrapArray->count = 0;
     BSTArrayBase_dtor_e0ca0((char*)&scrapArray->count);
 }

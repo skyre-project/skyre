@@ -24,7 +24,7 @@ struct TESPackage;  // classhdr: method type
 struct BGSEquipSlot;  // classhdr: method type
 struct TESTopic;  // classhdr: method type
 struct TESTopicInfo;  // classhdr: method type
-struct Struct_14068fb70;  // classhdr: method type
+struct Crime;
 struct BGSLoadGameBuffer;  // classhdr: method type
 struct Opaque_14070abf0_ptrArg__p;  // classhdr: method type
 struct InventoryEntryData;  // classhdr: method type
@@ -36,7 +36,7 @@ struct ActiveEffect;  // classhdr: method type
 struct Struct_14072a2c0;  // classhdr: method type
 struct BGSActionData;  // classhdr: method type
 struct TESObjectCELL;  // classhdr: method type
-struct Struct_140818d00;  // classhdr: method type
+struct CombatGroup;
 struct BGSLoadFormBuffer;  // classhdr: method type
 struct Struct_14071cc20;  // classhdr: method type
 struct ActorEquipCache;  // classhdr: method type
@@ -151,7 +151,7 @@ struct AIProcess {
     SKD_METHOD void RemoveSpokenToActor(Actor* key /* src: GUESS (medium) */);       // sub_1406f3840
     SKD_METHOD void QueueDialogueToSay(Actor* actor /* src: GUESS (medium) */, int requestType /* src: GUESS (medium) */, int subType /* src: GUESS (medium) */, TESTopic* target /* src: GUESS (medium) */); // sub_1406f4820
     SKD_METHOD void ClearQueueofGreetings();            // sub_1406f4b40
-    SKD_METHOD void CallforHelp(TESObjectREFR* actor /* src: GUESS (medium) */, Struct_14068fb70* ev /* src: GUESS (medium) */);                  // sub_1406f5820
+    SKD_METHOD void CallforHelp(TESObjectREFR* actor /* src: GUESS (medium) */, Crime* ev /* src: GUESS (medium) */);                  // sub_1406f5820
     SKD_METHOD void SetActorsAnimation(Actor* pathHandle /* src: GUESS (medium) */, int speedParam /* src: GUESS (medium) */, char applyFlagBits /* src: GUESS (low) */);        // sub_1406f5b00
     SKD_METHOD void InitLoadGame(BGSLoadGameBuffer* saveBuf /* src: GUESS (medium) */); // sub_1406fc0d0
     SKD_METHOD unsigned GetFadeState();                 // sub_1406fe000
@@ -278,7 +278,7 @@ struct AIProcess {
     SKD_METHOD unsigned GetHighProcessUnk368();         // sub_1406f51c0
     __declspec(noinline) void ClearLastHitData();                 // sub_140727a40
     SKD_METHOD bool GetReactedToDeadBody(int* key /* src: GUESS (medium) */); // sub_140727bf0
-    SKD_METHOD unsigned long long EnterCombat(Actor* actor /* src: GUESS (medium) */, Actor* target /* src: GUESS (medium) */, Struct_140818d00* combatTeam /* src: GUESS (low) */);       // sub_1406f5520
+    SKD_METHOD unsigned long long EnterCombat(Actor* actor /* src: GUESS (medium) */, Actor* target /* src: GUESS (medium) */, CombatGroup* combatTeam /* src: GUESS (low) */);       // sub_1406f5520
     SKD_METHOD void StartCombatFleePackage(TESObjectREFR* target /* src: GUESS (low) */, Actor* extra /* src: GUESS (low) */);         // sub_1406f5730
     SKD_METHOD unsigned int CalculateMoveMode(Actor* ref /* src: GUESS (low) */, float camDistance /* src: GUESS (low) */, float minDistance /* src: GUESS (low) */, float maxDistance /* src: GUESS (low) */, char forceFlag /* src: GUESS (medium) */, char groupFlag /* src: GUESS (low) */);        // sub_1406f59a0
     SKD_METHOD float GetProcedureEvalTimer();           // sub_1406f5e80
@@ -326,7 +326,7 @@ struct AIProcess {
     SKD_METHOD void ProcessMountHorse_High(Actor* actor /* src: GUESS (high) */, Actor* form /* src: GUESS (medium) */); // sub_140716fb0
     SKD_METHOD void UpdateMountPathPackage(Actor* actor /* src: GUESS (high) */); // sub_1407170b0
     SKD_METHOD char ProcessSleepOneHour_High(Actor* target /* src: GUESS (low) */);   // sub_140719ee0
-    SKD_METHOD void ClearData();                        // sub_14071a3b0
+    __declspec(noinline) void ClearData();                        // sub_14071a3b0
     SKD_METHOD InventoryEntryData* GetLinkedQword220(); // sub_140720700
     SKD_METHOD InventoryEntryData* GetChildPtr260();    // sub_140720720
     SKD_METHOD bool SetCurrentAmmo(InventoryEntryData* newRecord /* src: GUESS (medium) */); // sub_140720cd0
@@ -463,7 +463,7 @@ struct AIProcess {
     SKD_METHOD void StartDeferredKillTimer();           // sub_14072b860
     SKD_METHOD void UpdateMountDismountTimer(Actor* actor /* src: GUESS (high) (passed to Actor::GetMount) */, float dt /* src: GUESS (medium) (subtracted from timer each call) */); // sub_14072b9f0
     SKD_METHOD void UpdateMiddleHigh_14072bb00(Actor* actor); // sub_14072bb00
-    SKD_METHOD bool EnterCombat_MiddleHigh(Actor* actor /* src: GUESS (medium) */, TESObjectREFR* target /* src: GUESS (medium) */, Struct_140818d00* forceFlag /* src: GUESS (low) */); // sub_14072eb90
+    SKD_METHOD bool EnterCombat_MiddleHigh(Actor* actor /* src: GUESS (medium) */, TESObjectREFR* target /* src: GUESS (medium) */, CombatGroup* forceFlag /* src: GUESS (low) */); // sub_14072eb90
     SKD_METHOD void ProcessFleeNonCombat_MiddleHigh(Actor* actor /* src: GUESS (medium) */); // sub_14072f1c0
     SKD_METHOD void ProcessAcquire_MiddleHigh(TESObjectREFR* target /* src: GUESS (medium) */); // sub_14072fa90
     SKD_METHOD void ProcessEscort_MiddleHigh(TESObjectREFR* target /* src: GUESS (medium) */); // sub_1407309b0

@@ -5,16 +5,12 @@ extern "C" void bnet_Response_dtor(void*);  // 141390aa0
 extern "C" void operator_delete_sized();  // 1415a743c
 
 extern "C" void* sub_141392550(Struct_141392550* self, unsigned flags) noexcept {
-    try {
-        bnet_Response_dtor(&self->message);
-        void (*f)(void*) = *(void (**)(void*))(&self->payloadDeleter);
-        if (f)
-            f(self->payload);
-        self->payload = 0;
-        if (flags & 1)
-            ((void (*)(void*, unsigned))operator_delete_sized)(self, 0xab0);
-    } catch (...) {
-        throw;
-    }
+    bnet_Response_dtor(&self->message);
+    void (*f)(void*) = *(void (**)(void*))(&self->payloadDeleter);
+    if (f)
+        f(self->payload);
+    self->payload = 0;
+    if (flags & 1)
+        ((void (*)(void*, unsigned))operator_delete_sized)(self, 0xab0);
     return self;
 }

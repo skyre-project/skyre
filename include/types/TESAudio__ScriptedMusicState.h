@@ -36,7 +36,7 @@ struct TESAudio__ScriptedMusicState {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD TESAudio__ScriptedMusicState* sub_1405eaf70(unsigned int flags); // sub_1405eaf70
     SKD_METHOD void SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */, __int64 aw3 /* src: GUESS (low) */, __int64 aw4 /* src: GUESS (low) */); // sub_1405ea0c0
-    SKD_METHOD __int64 Add(BGSMusicType* item /* src: GUESS (low) */); // sub_1405e9f70
+    __declspec(noinline) __int64 Add(BGSMusicType* item /* src: GUESS (low) */); // sub_1405e9f70
     SKD_METHOD long long Remove(BGSMusicType* entry /* src: GUESS (medium) */); // sub_1405ea010
     SKD_METHOD unsigned LoadGame(BGSLoadGameBuffer* source /* src: GUESS (low) */); // sub_1405ea150
 };

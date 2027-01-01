@@ -1,6 +1,6 @@
 // name: AnimationSystemUtils::GetRootBehaviorFilenameFromProject  // src: LE_MAP (?GetRootBehaviorFilenameFromProject@AnimationSystemUtils@@YA_NPBD0AAV?$BSStringT@D$0BAE@VFixedLengthMemoryManagementPol@@@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_140549370 -- resolve name via sub_140ec10e0, look up in global table, apply; true if found
-#include "types/Struct_140be0b90.h"
+#include "types/BSStaticStringT260.h"
 #include "global_names.h"  // global names
 struct Opaque_140549370_b;
 
@@ -25,7 +25,7 @@ struct Hdl {
     ~Hdl() { BSFixedString_Release(&p); }
 };
 }
-extern "C" bool sub_140549370(Opaque_140549370_a* a, Opaque_140549370_b* b, Struct_140be0b90* c) throw(...) {
+extern "C" bool sub_140549370(Opaque_140549370_a* a, Opaque_140549370_b* b, BSStaticStringT260* c) throw(...) {
     bool found = false;  // src: GUESS (medium) set when the table lookup succeeds
     struct {
         char buf[0x108];

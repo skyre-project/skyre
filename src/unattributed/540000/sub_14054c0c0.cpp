@@ -6,25 +6,21 @@ extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 
-extern "C" long long sub_14054c0c0(clib::BSTArray<void>* self) {
-    try {
-        char* elem = (char*)self->data;  // src: GUESS (medium) (current element of the array)
-        unsigned int* countPtr = &self->size;  // src: GUESS (medium) (element count field)
-        if (elem) {
-            unsigned int remaining = *countPtr;  // src: GUESS (high) (loop counter over elements)
-            if (remaining) {
-                do {
-                    ((PolymorphicObject*)elem)->DeletingDtor(0);
-                    elem += 0x38;
-                    --remaining;
-                } while (remaining);
-            }
-            BSTArrayHeapAllocator_Deallocate(self);
-            *countPtr = 0;
+extern "C" long long sub_14054c0c0(clib::BSTArray<void>* self) throw(...) {
+    char* elem = (char*)self->data;  // src: GUESS (medium) (current element of the array)
+    unsigned int* countPtr = &self->size;  // src: GUESS (medium) (element count field)
+    if (elem) {
+        unsigned int remaining = *countPtr;  // src: GUESS (high) (loop counter over elements)
+        if (remaining) {
+            do {
+                ((PolymorphicObject*)elem)->DeletingDtor(0);
+                elem += 0x38;
+                --remaining;
+            } while (remaining);
         }
-        BSTArrayBase_dtor_e0ca0(countPtr);
-        return ((long long (*)(void*))BSTArrayHeapAllocator_dtor)(self);
-    } catch (...) {
-        throw;
+        BSTArrayHeapAllocator_Deallocate(self);
+        *countPtr = 0;
     }
+    BSTArrayBase_dtor_e0ca0(countPtr);
+    return ((long long (*)(void*))BSTArrayHeapAllocator_dtor)(self);
 }

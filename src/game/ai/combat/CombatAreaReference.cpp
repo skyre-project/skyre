@@ -1,6 +1,8 @@
 // CombatAreaReference: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatAreaReference.h
+#include "static_name_hash.h"
 #include "types/CombatController.h"
+struct TESObjectREFR;
 #include "types/TESObjectREFR.h"
 #include <intrin.h>
 #include <windows.h>
@@ -65,9 +67,8 @@ extern "C" char DAT_1417fffb8[];
 extern "C" char DAT_1419447f8[];
 extern "C" char DAT_141944860[];
 extern "C" long dword_14331c620;
-struct Struct_14017be10;
 extern "C" float DAT_14324430c;
-extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, Struct_14017be10* out);  // 14017ebe0
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, TESObjectREFR** out);  // 14017ebe0
 namespace {
 struct RefGuard {
     char* h;  // src: GUESS (medium) reference handle owned by this guard
@@ -124,9 +125,6 @@ extern "C" unsigned DAT_14369a278;
 extern "C" int DAT_14325430c;
 extern "C" unsigned DAT_143254308;
 extern "C" char DAT_141944e00[];
-extern "C" unsigned int BSCRC32_Hash(const char* s);  // 140854f50
-extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 
 // sub_14080ed10  name: CombatAreaRadius::CombatAreaRadius  // src: EXE (stores the vtables NiRefObject -> CombatAreaRadius into its object in this order (RTTI))
 CombatAreaReference* CombatAreaReference::Construct_14080ed10(Opaque_14080ed10_owner* owner /* src: GUESS (medium) */, TESObjectREFR* src /* src: GUESS (medium) */, float scale /* src: GUESS (low) */) {
@@ -168,7 +166,7 @@ void CombatAreaReference::RefreshCachedReference() {
     if ((AITimer_fTimer - this->updateRefTimer.startTime) > this->updateRefTimer.targetTime) {
         if (this->refHandle) {
             char* h = 0;  // src: GUESS (medium) acquired handle, released by RefGuard
-            BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)&this->refHandle, (Struct_14017be10*)&h);
+            BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)&this->refHandle, (TESObjectREFR**)&h);
             {
                 RefGuard g = {h};  // src: GUESS (medium) scope guard for h
                 if (h) {
@@ -204,7 +202,7 @@ void CombatAreaReference::SaveGame(BGSSaveGameBuffer* stream /* src: GUESS (medi
     stream->SaveDataEndian(&this->combatAreaStandardRadius, 4u);
     unsigned handleId = this->refHandle;  // src: GUESS (low)
     Struct_14080ef80_outPtr* outPtr = 0;  // src: GUESS (low)
-    BSPointerHandleManagerInterface_GetSmartPointer(&handleId, (Struct_14017be10*)&outPtr);
+    BSPointerHandleManagerInterface_GetSmartPointer(&handleId, (TESObjectREFR**)&outPtr);
     Struct_14080ef80_outPtr* subObj = outPtr;  // src: GUESS (medium)
     stream->WriteTag3((unsigned long long)outPtr);
     if (subObj) {
@@ -302,21 +300,6 @@ CombatAreaHoldPosition* CombatAreaReference::Construct_14080f690(CombatControlle
 // sub_140810130  name: CombatAreaReference::GetObjectType  // src: LE_MAP (?GetObjectType@CombatAreaReference@@UBEIXZ, matched by vtable slot 0x2 of CombatAreaReference)
 unsigned CombatAreaReference::GetObjectType_140810130() {
     SKD_FN(140810130);
-    try {
-        unsigned tlsSlot = g_tls_index;  // src: GUESS (medium) (index into the per-thread slot table)
-        char** tls = (char**)__readgsqword(0x58);  // src: GUESS (medium) (TEB ThreadLocalStoragePointer)
-        unsigned threadOffset = 0x2a08;  // src: GUESS (low) (fixed offset of this module's thread data)
-        // Fast path: the per-thread guard already says the id is initialised.
-        if (CombatAreaReference_GetObjectType_10130_guard <= *(int*)(tls[tlsSlot] + threadOffset))
-            return CombatAreaReference_GetObjectType_10130_static_int;
-        crt_Init_thread_header(&CombatAreaReference_GetObjectType_10130_guard);
-        // Another thread finished initialising while we waited for the lock.
-        if (CombatAreaReference_GetObjectType_10130_guard != -1)
-            return CombatAreaReference_GetObjectType_10130_static_int;
-        CombatAreaReference_GetObjectType_10130_static_int = BSCRC32_Hash(str_CombatAreaReference);
-        crt_Init_thread_footer(&CombatAreaReference_GetObjectType_10130_guard);
-        return CombatAreaReference_GetObjectType_10130_static_int;
-    } catch (...) {
-        throw;
-    }
+    static const unsigned type = BSCRC32_Hash("CombatAreaReference");
+    return type;
 }

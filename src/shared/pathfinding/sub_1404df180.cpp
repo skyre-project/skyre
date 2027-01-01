@@ -34,21 +34,17 @@ struct AllocFunctor {
 };
 }
 
-extern "C" unsigned sub_1404df180(clib::BSScrapArray<void>* self /* src: GUESS (medium) */, Struct_1404df180_src* src /* src: GUESS (medium) */) {
-    try {
-        AllocFunctor functor;  // src: GUESS (medium)
-        functor.vt = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-        functor.self = self;
-        unsigned slot = BSTArrayBase_AddUninitialized(&self->size, &functor, self->capacity, 8);  // src: GUESS (medium)
-        // 0xFFFFFFFF means the slot allocation failed; nothing is stored in that case.
-        if (slot != 0xFFFFFFFFu) {
-            ((void**)self->data)[(size_t)slot] = src->element;
-            Opaque_1404df180_obj* obj = (Opaque_1404df180_obj*)src->element;  // src: GUESS (medium)
-            if (obj)
-                _InterlockedIncrement((volatile long*)((Struct_1404df180_obj*)obj)->refCount);
-        }
-        return slot;  // src: GUESS (low)
-    } catch (...) {
-        throw;
+extern "C" unsigned sub_1404df180(clib::BSScrapArray<void>* self /* src: GUESS (medium) */, Struct_1404df180_src* src /* src: GUESS (medium) */) throw(...) {
+    AllocFunctor functor;  // src: GUESS (medium)
+    functor.vt = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
+    functor.self = self;
+    unsigned slot = BSTArrayBase_AddUninitialized(&self->size, &functor, self->capacity, 8);  // src: GUESS (medium)
+    // 0xFFFFFFFF means the slot allocation failed; nothing is stored in that case.
+    if (slot != 0xFFFFFFFFu) {
+        ((void**)self->data)[(size_t)slot] = src->element;
+        Opaque_1404df180_obj* obj = (Opaque_1404df180_obj*)src->element;  // src: GUESS (medium)
+        if (obj)
+            _InterlockedIncrement((volatile long*)((Struct_1404df180_obj*)obj)->refCount);
     }
+    return slot;  // src: GUESS (low)
 }

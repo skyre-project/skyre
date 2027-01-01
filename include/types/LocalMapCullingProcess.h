@@ -7,5 +7,5 @@
 #include "skd.h"
 
 struct LocalMapCullingProcess {
-    SKD_METHOD void Destruct_140248530();               // sub_140248530
+    __declspec(noinline) void Destruct_140248530();               // sub_140248530
 };

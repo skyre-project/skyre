@@ -14,20 +14,16 @@ struct Struct_1402d1a80_sub {
 static_assert(sizeof(Struct_1402d1a80_sub) == 0xC, "Struct_1402d1a80_sub layout");
 }
 
-extern "C" long long sub_1402d1a80(s64* owner /* src: GUESS (low) */) {
-    try {
-        long long base = *owner;  // src: GUESS (low)
-        if (base) {
-            Struct_1402d1a80_sub* sub = (Struct_1402d1a80_sub*)(base + 0x20);  // src: GUESS (medium)
-            unsigned newRefCount = (unsigned)_InterlockedExchangeAdd((volatile long*)&sub->refCount, -1) - 1;  // src: GUESS (medium)
-            // Low 10 bits are checked, not the full count: the release runs only when they reach zero.
-            if ((newRefCount & 0x3FF) == 0) {
-                return ((long long (*)(void*))(*(const NiRefObject_vtbl**)sub)->DeleteThis)(sub);
-            }
-            return newRefCount;
+extern "C" long long sub_1402d1a80(s64* owner /* src: GUESS (low) */) throw(...) {
+    long long base = *owner;  // src: GUESS (low)
+    if (base) {
+        Struct_1402d1a80_sub* sub = (Struct_1402d1a80_sub*)(base + 0x20);  // src: GUESS (medium)
+        unsigned newRefCount = (unsigned)_InterlockedExchangeAdd((volatile long*)&sub->refCount, -1) - 1;  // src: GUESS (medium)
+        // Low 10 bits are checked, not the full count: the release runs only when they reach zero.
+        if ((newRefCount & 0x3FF) == 0) {
+            return ((long long (*)(void*))(*(const NiRefObject_vtbl**)sub)->DeleteThis)(sub);
         }
-        return 0;
-    } catch (...) {
-        throw;
+        return newRefCount;
     }
+    return 0;
 }

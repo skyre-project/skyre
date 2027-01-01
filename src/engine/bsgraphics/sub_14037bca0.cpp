@@ -2,7 +2,6 @@
 // sub_14037bca0: calls sub_140344ca0 to fetch a tag buffer, matches "mv\0"/"Str1"/"smask" tags and updates game state
 #include "types/Struct_14037bca0.h"
 #include "skd_ints.h"
-#include "types/Struct_14043c9d0.h"
 #include "types/SCRIPT_FUNCTION__ScriptData.h"
 #include "types/ScriptLocals.h"
 #include "types/Script.h"

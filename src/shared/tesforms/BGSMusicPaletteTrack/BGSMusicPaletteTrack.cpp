@@ -82,20 +82,16 @@ extern "C" void BSTArrayHeapAllocator_dtor();  // 140ce0f30
 // BGSMusicPaletteTrack::BGSMusicPaletteTrack() -- base ctor, vtable, 3x0x18 array at +0x20, init tail fields
 BGSMusicPaletteTrack* BGSMusicPaletteTrack::Construct_140324930() {
     SKD_FN(140324930);
-    try {
-        this->Construct();
-        (*(void**)this) = BGSMusicPaletteTrack_vftable;
-        EHVectorConstructorIterator(this->layers, 0x18, 3, BGSMusicPaletteTrack_Init, BGSMusicPaletteTrack_dtor_25320);
-        // duration and fadeOutTime are cleared together as one 8-byte store
-        *(unsigned long long*)&this->duration = 0;
-        this->playTime = 0;
-        this->pauseTime = 0;
-        // playingIndexes[0..1] set to -1 as one 8-byte store
-        *(unsigned long long*)this->playingIndexes = 0xFFFFFFFFFFFFFFFFULL;
-        *(unsigned int*)&this->playingIndexes[2] = 0xFFFFFFFF;
-    } catch (...) {
-        throw;
-    }
+    this->Construct();
+    (*(void**)this) = BGSMusicPaletteTrack_vftable;
+    EHVectorConstructorIterator(this->layers, 0x18, 3, BGSMusicPaletteTrack_Init, BGSMusicPaletteTrack_dtor_25320);
+    // duration and fadeOutTime are cleared together as one 8-byte store
+    *(unsigned long long*)&this->duration = 0;
+    this->playTime = 0;
+    this->pauseTime = 0;
+    // playingIndexes[0..1] set to -1 as one 8-byte store
+    *(unsigned long long*)this->playingIndexes = 0xFFFFFFFFFFFFFFFFULL;
+    *(unsigned int*)&this->playingIndexes[2] = 0xFFFFFFFF;
     return this;
 }
 
@@ -430,17 +426,13 @@ unsigned int BGSMusicPaletteTrack::GetTrackTypeS() {
 void BGSMusicPaletteTrack::Destruct_140325320() {
     SKD_FN(140325320);
     clib::BSTArray<void>* array /* src: GUESS (high) */ = (clib::BSTArray<void>*)this;
-    try {
-        if (array->data) {
-            // release the held block, then clear the size dword
-            BSTArrayHeapAllocator_Deallocate(array);
-            array->size = 0;
-            BSTArrayBase_dtor_e0ca0();
-        } else {
-            BSTArrayBase_dtor_e0ca0();
-        }
-    } catch (...) {
-        throw;
+    if (array->data) {
+        // release the held block, then clear the size dword
+        BSTArrayHeapAllocator_Deallocate(array);
+        array->size = 0;
+        BSTArrayBase_dtor_e0ca0();
+    } else {
+        BSTArrayBase_dtor_e0ca0();
     }
     BSTArrayHeapAllocator_dtor();
 }

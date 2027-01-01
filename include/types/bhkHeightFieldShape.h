@@ -108,7 +108,7 @@ struct bhkHeightFieldShape : public bhkShape {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD bhkHeightFieldShape* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_1410b1b30
-    SKD_METHOD void** Destruct_1410ec530();             // sub_1410ec530
+    __declspec(noinline) void** Destruct_1410ec530() noexcept;             // sub_1410ec530
 };
 
 static_assert(sizeof(bhkHeightFieldShape) == 0x28, "bhkHeightFieldShape layout");

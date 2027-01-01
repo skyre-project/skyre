@@ -8,7 +8,7 @@
 #include "types/Struct_140d18bb0.h"
 #include "types/GASFnCall.h"
 #include "types/GMemoryHeap.h"
-#include "types/Struct_140cf42d0.h"
+#include "types/GASArrayObject.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
 
@@ -93,7 +93,7 @@ extern "C" void GASValue_SetAsObject(char* var, char* obj);  // 140d0d6d0
 extern "C" GFxASCharacter* GASValue_ToASCharacter(char* v, void* x);  // 140d0dda0
 extern "C" void GASEnvironment_GetMovieRoot(char* a);  // 140d27d70
 extern "C" GASObject* GASEnvironment_OperatorNew_2c5e0(void* ctx, char* prov, void* key, unsigned argumentCount, unsigned firstArgument);  // 140d2c5e0
-extern "C" long long GASArrayObject_PushBack_6cd40(Struct_140cf42d0* self, char* value);  // 140d6cd40
+extern "C" long long GASArrayObject_PushBack_6cd40(GASArrayObject* self, char* value);  // 140d6cd40
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 // locals: src: GUESS (confidence: medium) (named from their use)
@@ -158,7 +158,7 @@ extern "C" void sub_140dc4f80(GASFnCall* fnCall) {
             ValueBox valueBox;
             valueBox.type = 4;
             valueBox.val = index;
-            GASArrayObject_PushBack_6cd40((Struct_140cf42d0*)object, (char*)&valueBox);
+            GASArrayObject_PushBack_6cd40((GASArrayObject*)object, (char*)&valueBox);
             GASValue_dtor((char*)&valueBox);
         }
         if (focusedCharacter)

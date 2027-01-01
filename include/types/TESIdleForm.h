@@ -119,8 +119,8 @@ struct TESIdleForm : public TESForm {
     SKD_METHOD long long InitItemImpl_1403b7240();      // sub_1403b7240
     SKD_METHOD char* GetIdleToPlay(void* arg, int* skip);       // sub_1403b78d0
     SKD_METHOD TESIdleForm* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_1403b8200
-    SKD_METHOD NiFormArray* CreateChildArray();         // sub_1403b8240
-    SKD_METHOD long long Destruct();                    // sub_1403b8400
+    __declspec(noinline) NiFormArray* CreateChildArray();         // sub_1403b8240
+    __declspec(noinline) long long Destruct();                    // sub_1403b8400
     SKD_METHOD void VisitIdleTree(char* ctx /* src: GUESS (low) */); // sub_1403ba220
     SKD_METHOD void VisitIdleTree_1403ba2c0(long long* rec /* src: GUESS (medium) rec: 4-qword visit record */); // sub_1403ba2c0
     SKD_METHOD char CheckParents(NiTLargePrimitiveArray* apParentArray /* name src: FO4_PDB */); // sub_1403b7650
@@ -129,7 +129,7 @@ struct TESIdleForm : public TESForm {
     SKD_METHOD unsigned char GetRandomByteInRange();    // sub_1403b77d0
     SKD_METHOD bool CheckIdleEvent();                   // sub_1403b78b0
     SKD_METHOD unsigned long long GetChildIdleToPlay(Opaque_1403b78d0_arg* argA /* src: GUESS (low) (forwarded to child visitor) */, Opaque_1403b7a50_argB* argB /* src: GUESS (low) (forwarded to child visitor) */); // sub_1403b7a50
-    SKD_METHOD void LinkChildIdle(unsigned int idx /* src: GUESS (high) */, TESIdleForm* node /* src: GUESS (high) */); // sub_1403b7bc0
+    __declspec(noinline) void LinkChildIdle(unsigned int idx /* src: GUESS (high) */, TESIdleForm* node /* src: GUESS (high) */); // sub_1403b7bc0
     SKD_METHOD void AddChildIdle(BGSCameraPath* key /* src: GUESS (low) */, TESIdleForm* record /* src: GUESS (medium) */); // sub_1403b7cd0
     SKD_METHOD void RemoveChildAtIndex(unsigned int slot /* src: GUESS (medium) */); // sub_1403b7e00
     SKD_METHOD void RemoveChildIdle_1403b7ea0(BGSCameraPath* key /* src: GUESS (medium) */); // sub_1403b7ea0

@@ -11,13 +11,9 @@ namespace {
 void* _Fac_node::Destruct_1415a6cec() {
     SKD_FN(1415a6cec);
     _Fac_node* self = this;
-    try {
-        char* child = (char*)self->unk08;  // src: GUESS (medium)
-        void* released = (*(void* (**)(void*))(*(char**)child + 0x10))(child);  // src: GUESS (low)
-        if (released)
-            return ((PolymorphicObject*)released)->DeletingDtor(1);
-        return released;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    char* child = (char*)self->unk08;  // src: GUESS (medium)
+    void* released = (*(void* (**)(void*))(*(char**)child + 0x10))(child);  // src: GUESS (low)
+    if (released)
+        return ((PolymorphicObject*)released)->DeletingDtor(1);
+    return released;  // src: GUESS (low)
 }

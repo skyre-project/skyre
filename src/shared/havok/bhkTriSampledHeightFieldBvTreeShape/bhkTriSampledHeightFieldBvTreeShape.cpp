@@ -233,14 +233,10 @@ bhkTriSampledHeightFieldBvTreeShape* bhkTriSampledHeightFieldBvTreeShape::Deleti
 
 // sub_141093430  name: bhkTriSampledHeightFieldBvTreeShape::~bhkTriSampledHeightFieldBvTreeShape  // src: LE_MAP (??1bhkTriSampledHeightFieldBvTreeShape@@UAE@XZ, matched by the vtables it references: bhkTriSampledHeightFieldBvTreeShape)
 // bhkTriSampledHeightFieldBvTreeShape dtor: set vtable, base dtor, counter--, tail-call next stage.
-void** bhkTriSampledHeightFieldBvTreeShape::DeletingDtor_141093430(long long unusedArg /* src: GUESS (low) */) {
+void** bhkTriSampledHeightFieldBvTreeShape::DeletingDtor_141093430(long long unusedArg /* src: GUESS (low) */) noexcept {
     SKD_FN(141093430);
-    try {
-        *((void**)this) = bhkTriSampledHeightFieldBvTreeShape_vftable;
-        this->bhkSerializable::Kill();
-    } catch (...) {
-        throw;
-    }
+    *((void**)this) = bhkTriSampledHeightFieldBvTreeShape_vftable;
+    this->bhkSerializable::Kill();
     // global instance counter is released after the base-class teardown
     --bhkTriSampledHeightFieldBvTreeShape_iCount;
     return this->Destruct();

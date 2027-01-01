@@ -50,11 +50,11 @@ struct ImageSpaceShaderParam : public ImageSpaceEffectParam {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void AllocateConstantGroups(int vertexCount /* src: GUESS (medium) */, int pixelCount /* src: GUESS (medium) */); // sub_14150b630
-    SKD_METHOD ImageSpaceShaderParam* Construct();           // sub_14152ae10
+    __declspec(noinline) ImageSpaceShaderParam* Construct();           // sub_14152ae10
     SKD_METHOD void** Destruct();                       // sub_14152aeb0
     SKD_METHOD void SetPixelConstant(int index /* src: GUESS (medium) */, float x /* src: GUESS (high) */, float y /* src: GUESS (high) */, float z /* src: GUESS (high) */, float w /* src: GUESS (high) */); // sub_14152b170
     SKD_METHOD ImageSpaceShaderParam* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14152b590
-    SKD_METHOD void ClearConstantGroup();               // sub_14152afd0
+    __declspec(noinline) void ClearConstantGroup();               // sub_14152afd0
     SKD_METHOD void* SetPixelConstant_14152b1b0(int index /* src: GUESS (medium) */, const void* src /* src: GUESS (medium) */, int size /* src: GUESS (medium) */); // sub_14152b1b0
     SKD_METHOD void SetVertexConstant(int index, float x, float y, float z, float w); // sub_14152b0e0
 };

@@ -117,10 +117,10 @@ struct NiPSysData : public NiParticlesData {
     SKD_METHOD NiPSysData* Construct();                 // sub_140fab530
     SKD_METHOD NiPSysData* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140fab640
     SKD_METHOD long long CopyMembers(NiPSysData* pkDest /* name src: FO4_PDB */, NiCloningProcess* kCloning /* name src: FO4_PDB */); // sub_140faa990
-    SKD_METHOD void Replace(NiParticleInfo* newInfo /* src: GUESS (medium) */);         // sub_140fab300
+    __declspec(noinline) void Replace(NiParticleInfo* newInfo /* src: GUESS (medium) */);         // sub_140fab300
     SKD_METHOD void ReplaceRotationSpeeds(void* pfRotationSpeeds /* name src: FO4_PDB */); // sub_140fab380
-    static SKD_METHOD NiPSysData* CreateObject();       // sub_140fab1b0
-    static SKD_METHOD NiPSysData* CreateObject_140fab570(); // sub_140fab570
+    static __declspec(noinline) NiPSysData* CreateObject();       // sub_140fab1b0
+    static __declspec(noinline) NiPSysData* CreateObject_140fab570(); // sub_140fab570
 };
 
 static_assert(sizeof(NiPSysData) == 0xA8, "NiPSysData layout");

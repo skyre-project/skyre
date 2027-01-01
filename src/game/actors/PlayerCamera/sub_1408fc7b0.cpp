@@ -3,7 +3,7 @@
 #include "global_names.h"  // global names
 struct IAllocatorFunctor;
 
-extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
+extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg) throw(...);  // 140ce0a20
 extern "C" char DAT_14196dc48[];
 
 namespace {
@@ -13,16 +13,12 @@ struct Functor {
 };
 }
 
-extern "C" unsigned sub_1408fc7b0(unsigned* self /* src: GUESS (medium) */) {
-    try {
-        Functor allocFunctor;  // src: GUESS (medium)
-        allocFunctor.vt = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_104_vftable;
-        allocFunctor.self = self;
-        // low 31 bits of the first dword act as the capacity
-        unsigned capacity = *self & 0x7FFFFFFFu;  // src: GUESS (medium)
-        // 0x1C dwords == byte offset 0x70 (the state array inside PlayerCamera)
-        return BSTArrayBase_AddUninitialized(self + 0x1C, &allocFunctor, capacity, 8);
-    } catch (...) {
-        throw;
-    }
+extern "C" unsigned sub_1408fc7b0(unsigned* self /* src: GUESS (medium) */) noexcept {
+    Functor allocFunctor;  // src: GUESS (medium)
+    allocFunctor.vt = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_104_vftable;
+    allocFunctor.self = self;
+    // low 31 bits of the first dword act as the capacity
+    unsigned capacity = *self & 0x7FFFFFFFu;  // src: GUESS (medium)
+    // 0x1C dwords == byte offset 0x70 (the state array inside PlayerCamera)
+    return BSTArrayBase_AddUninitialized(self + 0x1C, &allocFunctor, capacity, 8);
 }

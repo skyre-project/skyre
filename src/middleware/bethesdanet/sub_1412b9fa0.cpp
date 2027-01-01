@@ -58,61 +58,57 @@ extern "C" void DestroyObject_bd570(void*** a);  // 1412bd570
 extern "C" unsigned int sub_1412e28b0();
 extern "C" void Ugc_SendDownloadStartEvent(void* out, void* a, void* b, void* c);  // 141328c10
 
-extern "C" long long sub_1412b9fa0(void** owner /* src: GUESS (medium) */, Struct_1412b9fa0_a2* object /* src: GUESS (low) */) {
+extern "C" long long sub_1412b9fa0(void** owner /* src: GUESS (medium) */, Struct_1412b9fa0_a2* object /* src: GUESS (low) */) throw(...) {
     char F[0x550];
     Struct_1412b9fa0_B* B = (Struct_1412b9fa0_B*)(F + 0x100);
     long long ret = -1;
     void** rec = (void**)(F + 0x20);
-    try {
-        if (BSPlatform_BSBethesdaPlatform_IsAvailable(g_pBSPlatform_BSBethesdaPlatform)) {
-            rec[0] = 0;
-            ((Struct_1412b9fa0_F*)F)->unk50 = 0;
-            rec[1] = owner[0];
-            rec[2] = str_STANDARD;
-            rec[3] = owner[1];
-            rec[4] = owner[2];
-            rec[5] = (void*)1;
-            ((Struct_1412b9fa0_F*)F)->unk50 = sub_1412e28b0();
-            *(void**)((char*)B - 0x60) = bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_bnet_std_void_t_bn_7;
-            *(void**)((char*)B - 0x70) = (char*)B - 0x60;
-            *(void**)((char*)B - 0x68) = (void*)&DestroyObject_bd570;
-            B->unk00 = -1;
-            B->unk10 = 0;
-            B->unk18 = -1;
-            B->unk28 = 0;
-            ((char*)B)[0x30] = 0;
-            B->unk238 = 0;
-            ((char*)B)[0x240] = 0;
-            B->unk440 = 0;
-            ((char*)B)[0x448] = 0;
-            *(void**)((char*)B - 0x78) = bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_vftable;
-            void** globalContext = ((void** (*)())sub_1412b71c0)();
-            Ugc_SendDownloadStartEvent(F + 0x60, *globalContext, rec, (char*)B - 0x78);
-            void* fn = *(void**)((char*)B - 0x68);
-            if (fn)
-                ((void (*)(void*))fn)(*(void**)((char*)B - 0x70));
-            *(void**)((char*)B - 0x70) = nullptr;
-            ret = ((Struct_1412b9fa0_F*)F)->requestId;
-            if (ret != -1) {
-                void* unk480 = MemoryManager::Instance().Allocate(0x88, 0, false);
-                B->allocation = unk480;
-                void** asyncRequest;
-                if (unk480)
-                    asyncRequest = BSPlatform_BSAsyncRequest_ctor_99a70((void**)unk480, F + 0x60, (void**)object);
-                else
-                    asyncRequest = nullptr;
-                BSPlatform_BSAsyncRequestMap_Add(ret, (unsigned long long)asyncRequest);
-                BSPlatform_BSAsyncRequestMap_SetRequestName((void*)ret, str_bnetModsTelemetry, 0, 0);
-            }
-            std_shared_ptr_dtor_84e80((void**)(F + 0x70));
+    if (BSPlatform_BSBethesdaPlatform_IsAvailable(g_pBSPlatform_BSBethesdaPlatform)) {
+        rec[0] = 0;
+        ((Struct_1412b9fa0_F*)F)->unk50 = 0;
+        rec[1] = owner[0];
+        rec[2] = str_STANDARD;
+        rec[3] = owner[1];
+        rec[4] = owner[2];
+        rec[5] = (void*)1;
+        ((Struct_1412b9fa0_F*)F)->unk50 = sub_1412e28b0();
+        *(void**)((char*)B - 0x60) = bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_bnet_std_void_t_bn_7;
+        *(void**)((char*)B - 0x70) = (char*)B - 0x60;
+        *(void**)((char*)B - 0x68) = (void*)&DestroyObject_bd570;
+        B->unk00 = -1;
+        B->unk10 = 0;
+        B->unk18 = -1;
+        B->unk28 = 0;
+        ((char*)B)[0x30] = 0;
+        B->unk238 = 0;
+        ((char*)B)[0x240] = 0;
+        B->unk440 = 0;
+        ((char*)B)[0x448] = 0;
+        *(void**)((char*)B - 0x78) = bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_vftable;
+        void** globalContext = ((void** (*)())sub_1412b71c0)();
+        Ugc_SendDownloadStartEvent(F + 0x60, *globalContext, rec, (char*)B - 0x78);
+        void* fn = *(void**)((char*)B - 0x68);
+        if (fn)
+            ((void (*)(void*))fn)(*(void**)((char*)B - 0x70));
+        *(void**)((char*)B - 0x70) = nullptr;
+        ret = ((Struct_1412b9fa0_F*)F)->requestId;
+        if (ret != -1) {
+            void* unk480 = MemoryManager::Instance().Allocate(0x88, 0, false);
+            B->allocation = unk480;
+            void** asyncRequest;
+            if (unk480)
+                asyncRequest = BSPlatform_BSAsyncRequest_ctor_99a70((void**)unk480, F + 0x60, (void**)object);
+            else
+                asyncRequest = nullptr;
+            BSPlatform_BSAsyncRequestMap_Add(ret, (unsigned long long)asyncRequest);
+            BSPlatform_BSAsyncRequestMap_SetRequestName((void*)ret, str_bnetModsTelemetry, 0, 0);
         }
-        char* unk38 = object->impl;
-        if (unk38) {
-            (*(void (**)(void*, bool))(*(char**)unk38 + 0x20))(unk38, unk38 != (char*)object);
-            object->impl = nullptr;
-        }
-    } catch (...) {
-        throw;
+        std_shared_ptr_dtor_84e80((void**)(F + 0x70));
+    }
+    char* unk38 = object->impl;
+    if (unk38) {
+        (*(void (**)(void*, bool))(*(char**)unk38 + 0x20))(unk38, unk38 != (char*)object);
+        object->impl = nullptr;
     }
     return ret;
 }

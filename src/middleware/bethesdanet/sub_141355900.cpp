@@ -1,6 +1,6 @@
 // name: bnet::Mods::LookupCollectionRequest::OnResponse  // src: GUESS (confidence: medium) (handles SearchCollectionRequest JSON response and populates collection result)
 // sub_141355900: handles SearchCollectionRequest JSON response and populates collection result
-#include "types/Struct_14134a900.h"
+#include "bnet_http_response.h"
 #include <stdint.h>
 #include <stddef.h>
 #include "global_names.h"  // global names
@@ -95,10 +95,10 @@ struct MsgBuf {
 
 }  // namespace
 
-extern "C" void** sub_141355900(uint64_t* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, Struct_14134a900* response /* src: GUESS (medium) */) {
+extern "C" void** sub_141355900(uint64_t* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, HttpResponse* response /* src: GUESS (medium) */) {
     const char* jsonNode = (const char*)out;
     bnet_Request_KeepResponse_55ca0(self, response);
-    long long err = bnet_Mods_MapError(response->status, response->errorCode, response->errorContext);
+    long long err = bnet_Mods_MapError(response->status, response->code, response->context);
     if (bnet_HttpResponse_HasError((char*)response)) {
         (*(void (**)(uint64_t*, void**, long long))(*self + 0x20))(self, out, err);
     } else {

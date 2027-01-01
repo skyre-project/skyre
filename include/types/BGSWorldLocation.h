@@ -1,4 +1,4 @@
-// BGSWorldLocation -- the class owns functions of the original (names from its link map / debug information); its members are not known yet.
+// BGSWorldLocation -- the class owns functions of the original (names from its link map / debug information); its members are known in part (below).
 // Declares the methods of src/game/ai/combat/BGSWorldLocation.cpp;
 // keep it in step with the class file.
 #pragma once
@@ -20,4 +20,11 @@ struct BGSWorldLocation {
     __declspec(noinline) TESObjectCELL* FindCellAtPosition();     // sub_1402a0cf0
     SKD_METHOD unsigned char IsLocationLoaded();        // sub_1402a0e90
     SKD_METHOD void SaveGame(BGSSaveGameBuffer* dst /* src: GUESS (medium) */); // sub_1402a1070
+
+    // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
+    float x;                                  // 00  src: GUESS (medium)
+    float y;                                  // 04  src: GUESS (medium)
+    unsigned char _pad_8[0x8];
+    unsigned long long cellOrWorld;           // 10  src: GUESS (medium)
 };
+static_assert(offsetof(BGSWorldLocation, cellOrWorld) == 0x10, "BGSWorldLocation layout");

@@ -16,31 +16,27 @@ extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
-extern "C" int sub_1403db240(void* ctx /* src: GUESS (low) */, Struct_1403db240_cfg* cfg /* src: GUESS (low) */, clib::BSTArray<void>* holderArray /* src: GUESS (medium) */) {
+extern "C" int sub_1403db240(void* ctx /* src: GUESS (low) */, Struct_1403db240_cfg* cfg /* src: GUESS (low) */, clib::BSTArray<void>* holderArray /* src: GUESS (medium) */) throw(...) {
     char* innerHolder;  // src: GUESS (medium)
     (void)ctx;
-    try {
-        if (holderArray) {
+    if (holderArray) {
+        if (holderArray->data) {
+            BSTArrayHeapAllocator_Deallocate(holderArray);
+            innerHolder = (char*)&holderArray->size;
+            holderArray->size = 0;
+        } else {
+            innerHolder = (char*)&holderArray->size;
+        }
+        // cfg+0x38 is a small state field gating the cleanup path
+        if (cfg && cfg->state < 2) {
             if (holderArray->data) {
                 BSTArrayHeapAllocator_Deallocate(holderArray);
-                innerHolder = (char*)&holderArray->size;
-                holderArray->size = 0;
-            } else {
-                innerHolder = (char*)&holderArray->size;
+                *(int*)innerHolder = 0;
             }
-            // cfg+0x38 is a small state field gating the cleanup path
-            if (cfg && cfg->state < 2) {
-                if (holderArray->data) {
-                    BSTArrayHeapAllocator_Deallocate(holderArray);
-                    *(int*)innerHolder = 0;
-                }
-                BSTArrayBase_dtor_e0ca0(innerHolder);
-                BSTArrayHeapAllocator_dtor(holderArray);
-                operator_delete_sized(holderArray, 0x18);
-            }
+            BSTArrayBase_dtor_e0ca0(innerHolder);
+            BSTArrayHeapAllocator_dtor(holderArray);
+            operator_delete_sized(holderArray, 0x18);
         }
-    } catch (...) {
-        throw;
     }
     return 1;
 }

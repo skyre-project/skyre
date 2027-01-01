@@ -69,14 +69,6 @@ struct Struct_141203c00_dst {
 static_assert(sizeof(Struct_141203c00_dst) == 0x8, "Struct_141203c00_dst layout");
 }
 namespace {
-// Struct_141203bc0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141203bc0_self {
-    unsigned char _pad_0[0x30];
-    void* actionAtNode;  // 30  // src: FO4_PDB (confidence: medium) (BSVirtualPathingNode::spActionAtNode)
-};
-static_assert(sizeof(Struct_141203bc0_self) == 0x38, "Struct_141203bc0_self layout");
-}
-namespace {
 // Struct_141203bc0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141203bc0_obj {
     void* unk00;  // 00
@@ -335,7 +327,7 @@ BSVirtualPathingNode* BSVirtualPathingNode::Copy() {
 // sub_141203bc0: compare vslot1 of self->+0x30 object against sub_141217570().
 unsigned char BSVirtualPathingNode::IsVirtualTeleportDoorNode() {
     SKD_FN(141203bc0);
-    Struct_141203bc0_self* self /* src: GUESS (medium) */ = (Struct_141203bc0_self*)this;
+    BSVirtualPathingNode* self /* src: GUESS (medium) */ = (BSVirtualPathingNode*)this;
     Struct_141203bc0_obj* obj = (Struct_141203bc0_obj*)*(void***)&self->actionAtNode;  // src: GUESS (medium) (object stored at +0x30)
     if (obj != 0) {
         int vslot1Result = ((MovementMessage*)obj)->GetType();  // src: GUESS (medium) (result of vtable slot 1)

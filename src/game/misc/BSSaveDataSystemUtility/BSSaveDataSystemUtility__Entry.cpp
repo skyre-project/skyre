@@ -120,22 +120,18 @@ struct TempStr {
 // Teardown: conditionally release slot +0x160 via the global mm, release four sub-slots, clear +0x110.
 void BSSaveDataSystemUtility__Entry::Destruct() {
     SKD_FN(14062c140);
-    try {
-        Opaque_140629280_blob* slotData = (Opaque_140629280_blob*)this->headerData;  // src: GUESS (low)
-        if (slotData) {
-            // one-time init guard before releasing through the global memory manager
-            MemoryManager::Instance().Deallocate(slotData, false);
-        }
-        // release the embedded string/pointer members (FreeBlockAndNull on each slot)
-        FreeBlockAndNull((void**)&this->characterName);
-        FreeBlockAndNull((void**)&this->playTimeText);
-        FreeBlockAndNull((void**)&this->locationName);
-        FreeBlockAndNull((void**)&this->unk120);
-        if (this->fileNamePtr.data)
-            this->fileNamePtr.data = nullptr;
-    } catch (...) {
-        throw;
+    Opaque_140629280_blob* slotData = (Opaque_140629280_blob*)this->headerData;  // src: GUESS (low)
+    if (slotData) {
+        // one-time init guard before releasing through the global memory manager
+        MemoryManager::Instance().Deallocate(slotData, false);
     }
+    // release the embedded string/pointer members (FreeBlockAndNull on each slot)
+    FreeBlockAndNull((void**)&this->characterName);
+    FreeBlockAndNull((void**)&this->playTimeText);
+    FreeBlockAndNull((void**)&this->locationName);
+    FreeBlockAndNull((void**)&this->unk120);
+    if (this->fileNamePtr.data)
+        this->fileNamePtr.data = nullptr;
 }
 
 // sub_14159bbc0  name: BSSaveDataSystemUtility::Entry::ParseFileName  // src: GUESS (confidence: medium) (splits path on '_' and '.', validates tokens, writes saveTypeName, saveNumber, characterID, modded, )

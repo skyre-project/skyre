@@ -34,7 +34,6 @@ struct BGSLoadGameBuffer;  // classhdr: method type
 struct Opaque_14049db00_unk3;  // classhdr: method type
 struct Opaque_14049db00_unk4;  // classhdr: method type
 struct BGSPackageDataLocation;  // classhdr: method type
-struct Struct_1404a5840;  // classhdr: method type
 struct TESWorldSpace;  // classhdr: method type
 struct TESObjectCELL;  // classhdr: method type
 struct Struct_1407ba090;  // classhdr: method type
@@ -170,7 +169,7 @@ struct TESPackage : public TESForm {
     SKD_METHOD float GetPackageRadiusActorToLocation(TESObjectREFR* loadContext /* src: GUESS (low) */, char selectData /* src: GUESS (medium) */); // sub_14049e290
     SKD_METHOD void* CreateActorPackageData();                   // sub_1406e1000
     SKD_METHOD void SetPackageLocation(PackageLocation* p /* src: GUESS (medium) */); // sub_140497dd0
-    SKD_METHOD void SetPackageTarget(Struct_1404a5840* target /* src: GUESS (low) */); // sub_1404982d0
+    SKD_METHOD void SetPackageTarget(PackageTarget* target /* src: GUESS (low) */); // sub_1404982d0
     SKD_METHOD void SetPackageConditions(void** srcConditions /* src: GUESS (medium) */); // sub_1404983f0
     SKD_METHOD void SetPackageIdles(BaseFormComponent* child /* src: GUESS (low) */); // sub_140498450
     SKD_METHOD TESPackageData* GetOrCreateUseWeaponPackageData(); // sub_140499ac0

@@ -4,10 +4,8 @@
 #include "global_names.h"  // global names
 
 extern "C" void sub_14125ccd0(void** heldPointer /* src: GUESS (medium) */) noexcept {
-    try {
-        void* v = *heldPointer;
-        if (v) {
-            MemoryManager::Instance().Deallocate(v, false);
-        }
-    } catch (...) { throw; }
+    void* v = *heldPointer;
+    if (v) {
+        MemoryManager::Instance().Deallocate(v, false);
+    }
 }

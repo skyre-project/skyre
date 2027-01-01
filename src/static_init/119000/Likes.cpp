@@ -22,39 +22,35 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 // child constructors / string build.
 void* Likes::Construct(void* parentWidget /* src: GUESS (medium) */) {
     SKD_FN(140119320);
-    try {
-        V4 rect = { 0.0f, 0.0f, 250.0f, 80.0f };
-        this->UI_element::Construct(parentWidget, 0, (const float*)&rect);
+    V4 rect = { 0.0f, 0.0f, 250.0f, 80.0f };
+    this->UI_element::Construct(parentWidget, 0, (const float*)&rect);
 
-        *(void**)this = &Likes_vftable;
+    *(void**)this = &Likes_vftable;
 
-        UI_image* a = (UI_image*)MMAlloc(0xb8);
-        void* child1 = 0;
-        if (a != 0) {
-            a->Construct((void*)this);
-            *(void**)a = &UI_image3_vftable;
-            child1 = (void*)a;
-        }
-        this->icon = child1;
-
-        UI_Text3* b = (UI_Text3*)MMAlloc(0xf8);
-        void* child2 = 0;
-        if (b != 0) {
-            Str s;
-            s.ptr = 0;
-            s.cap = 0xf;
-            s.buf[0] = 0;
-            std_string_assign_0d1b0(&s, &str_Empty_19, 0);
-
-            rect.a = 0.0f; rect.b = 0.0f; rect.c = 1.0f; rect.d = 1.0f;
-            child2 = UI_Text3_ctor((void*)b, (void*)this, &s, 0, &rect);
-        }
-        *(void**)&this->label = child2;
-
-        this->unk50 = 0x10;
-    } catch (...) {
-        throw;
+    UI_image* a = (UI_image*)MMAlloc(0xb8);
+    void* child1 = 0;
+    if (a != 0) {
+        a->Construct((void*)this);
+        *(void**)a = &UI_image3_vftable;
+        child1 = (void*)a;
     }
+    this->icon = child1;
+
+    UI_Text3* b = (UI_Text3*)MMAlloc(0xf8);
+    void* child2 = 0;
+    if (b != 0) {
+        Str s;
+        s.ptr = 0;
+        s.cap = 0xf;
+        s.buf[0] = 0;
+        std_string_assign_0d1b0(&s, &str_Empty_19, 0);
+
+        rect.a = 0.0f; rect.b = 0.0f; rect.c = 1.0f; rect.d = 1.0f;
+        child2 = UI_Text3_ctor((void*)b, (void*)this, &s, 0, &rect);
+    }
+    *(void**)&this->label = child2;
+
+    this->unk50 = 0x10;
     return (void*)this;
 }
 

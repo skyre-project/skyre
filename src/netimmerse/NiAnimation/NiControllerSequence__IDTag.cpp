@@ -17,17 +17,6 @@ typedef long long (*sub_140eb1100_fn)(void*);
 struct BSStringPool__Entry;
 extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);
 extern "C" char* BSFixedString_MoveAssign(void* a, void* b);
-namespace {
-// Struct_140f5b5c0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140f5b5c0_self {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
-    void* unk10;                        // 10
-    void* unk18;                        // 18
-    void* unk20;                        // 20
-};
-static_assert(sizeof(Struct_140f5b5c0_self) == 0x28, "Struct_140f5b5c0_self layout");
-}
 // 140eb1250
 typedef char* (*cleanup_fn)(char**);
 // sub_140f5b430: zero five pointer slots, run sub_140f5b5c0 and five sub_140eb11e0 member initializers.
@@ -130,20 +119,20 @@ void NiControllerSequence__IDTag::HandleDeprecatedExtraData(NiStringPalette* str
 // sub_140f5b5c0  name: NiControllerSequence::IDTag::ClearValues  // src: FO4_PDB (?ClearValues@IDTag@NiControllerSequence@@QEAAXXZ, matched within its source file (tools: small pool), confidence: medium: score 10.0, gap 10.0)
 __int64 NiControllerSequence__IDTag::ClearValues() {
     SKD_FN(140f5b5c0);
-    Struct_140f5b5c0_self* slots /* src: GUESS (medium) */ = (Struct_140f5b5c0_self*)this;
-    Struct_140f5b5c0_self* self = slots;
+    NiControllerSequence__IDTag* slots /* src: GUESS (medium) */ = (NiControllerSequence__IDTag*)this;
+    NiControllerSequence__IDTag* self = slots;
     char* tmp;  // src: GUESS (medium) string temp, filled by sub_140eb0f90 (BSFixedString ctor)
     try {
         // each slot gets a fresh string temp, released right after assignment
         BSFixedString_MoveAssign(self, BSFixedString_ctor_b0f90(&tmp, nullptr));
         ((cleanup_fn)BSFixedString_Release)(&tmp);
-        BSFixedString_MoveAssign(&self->unk08, BSFixedString_ctor_b0f90(&tmp, nullptr));
+        BSFixedString_MoveAssign(&self->propertyType, BSFixedString_ctor_b0f90(&tmp, nullptr));
         ((cleanup_fn)BSFixedString_Release)(&tmp);
-        BSFixedString_MoveAssign(&self->unk10, BSFixedString_ctor_b0f90(&tmp, nullptr));
+        BSFixedString_MoveAssign(&self->ctlrType, BSFixedString_ctor_b0f90(&tmp, nullptr));
         ((cleanup_fn)BSFixedString_Release)(&tmp);
-        BSFixedString_MoveAssign(&self->unk18, BSFixedString_ctor_b0f90(&tmp, nullptr));
+        BSFixedString_MoveAssign(&self->ctlrID, BSFixedString_ctor_b0f90(&tmp, nullptr));
         ((cleanup_fn)BSFixedString_Release)(&tmp);
-        BSFixedString_MoveAssign(&self->unk20, BSFixedString_ctor_b0f90(&tmp, nullptr));
+        BSFixedString_MoveAssign(&self->interpolatorID, BSFixedString_ctor_b0f90(&tmp, nullptr));
         return (__int64)((cleanup_fn)BSFixedString_Release)(&tmp);
     } catch (...) {
         throw;

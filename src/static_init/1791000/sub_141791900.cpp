@@ -6,7 +6,7 @@ extern "C" void* DAT_1432111c8;
 extern "C" unsigned int DAT_1432111d0;
 extern "C" void* DAT_1432111d8;
 
-extern "C" void sub_141791900() {
+extern "C" void sub_141791900() throw(...) {
     try {
         unsigned int r = g_ModManagerMenu_Call_int_3 >> 6;
         if (r & 1) {

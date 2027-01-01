@@ -37,7 +37,7 @@ extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 extern "C" void AtExit_BSFixedString_41290();  // 141741290
 
-extern "C" void** sub_141498b60(Struct_1409bd620* slot /* src: GUESS (low) */) {
+extern "C" void** sub_141498b60(Struct_1409bd620* slot /* src: GUESS (low) */) throw(...) {
     // Fast path: the slot already caches an instance (or a second cached one).
     Struct_141498b60_cached* cached = (Struct_141498b60_cached*)slot->primaryScript;  // src: GUESS (medium)
     if (cached)
@@ -45,23 +45,19 @@ extern "C" void** sub_141498b60(Struct_1409bd620* slot /* src: GUESS (low) */) {
     cached = (Struct_141498b60_cached*)slot->fallbackScript;
     if (cached)
         return (void**)&cached->userEvent;
-    try {
-        // Per-thread slot lookup: TLS index -> thread-local block -> init generation.
-        unsigned int tlsIndex = g_tls_index;  // src: GUESS (medium)
-        char* tlsBase = (char*)__readgsqword(0x58);  // src: GUESS (medium)
-        int threadGeneration = ((Struct_141498b60_tlsBase*)(*ARRAY_ELEMENT(char*, tlsBase, tlsIndex)))->initThreadEpoch;  // src: GUESS (low)
-        if (BSFixedString_QEmptyString_guard <= threadGeneration)
-            return &BSFixedString_QEmptyString_empty;
-        crt_Init_thread_header(&BSFixedString_QEmptyString_guard);
-        if (BSFixedString_QEmptyString_guard != -1)
-            return &BSFixedString_QEmptyString_empty;
-        // First initialisation: construct the instance and register its teardown.
-        Opaque_141498b60_instance* instance = (Opaque_141498b60_instance*)InputEvent_QUserEvent_7eed0();  // src: GUESS (medium)
-        BSFixedString_ctor_b1040(&BSFixedString_QEmptyString_empty, instance);
-        crt_atexit((void (*)(void))AtExit_BSFixedString_41290);
-        crt_Init_thread_footer(&BSFixedString_QEmptyString_guard);
-    } catch (...) {
-        throw;
-    }
+    // Per-thread slot lookup: TLS index -> thread-local block -> init generation.
+    unsigned int tlsIndex = g_tls_index;  // src: GUESS (medium)
+    char* tlsBase = (char*)__readgsqword(0x58);  // src: GUESS (medium)
+    int threadGeneration = ((Struct_141498b60_tlsBase*)(*ARRAY_ELEMENT(char*, tlsBase, tlsIndex)))->initThreadEpoch;  // src: GUESS (low)
+    if (BSFixedString_QEmptyString_guard <= threadGeneration)
+        return &BSFixedString_QEmptyString_empty;
+    crt_Init_thread_header(&BSFixedString_QEmptyString_guard);
+    if (BSFixedString_QEmptyString_guard != -1)
+        return &BSFixedString_QEmptyString_empty;
+    // First initialisation: construct the instance and register its teardown.
+    Opaque_141498b60_instance* instance = (Opaque_141498b60_instance*)InputEvent_QUserEvent_7eed0();  // src: GUESS (medium)
+    BSFixedString_ctor_b1040(&BSFixedString_QEmptyString_empty, instance);
+    crt_atexit((void (*)(void))AtExit_BSFixedString_41290);
+    crt_Init_thread_footer(&BSFixedString_QEmptyString_guard);
     return &BSFixedString_QEmptyString_empty;
 }

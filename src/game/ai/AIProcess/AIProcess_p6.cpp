@@ -2,6 +2,7 @@
 // Layout: types/AIProcess.h
 // Part 6: methods whose helper headers / declarations cannot share a translation unit with AIProcess.cpp.
 #include "mem_context.h"
+struct BipedAnim;
 #include "types/MagicItem.h"
 #include "types/IAIWorldLocation.h"
 #include "ai_world_location.h"
@@ -9,7 +10,7 @@
 #include "types/BSPathingRequest.h"
 #include <float.h>
 #include "types/PlayerCharacter.h"
-#include "types/Struct_140818d00.h"
+#include "types/CombatGroup.h"
 #include "types/TESPackage.h"
 #include "types/TESObjectREFR.h"
 #include "types/Actor.h"
@@ -29,7 +30,6 @@
 #include "types/BGSSaveGameBuffer.h"
 #include <windows.h>
 #include "types/BGSLoadFormBuffer.h"
-#include "types/Struct_1401944d0.h"
 #include "types/TESBoundObject.h"
 #include "types/Struct_1406374d0.h"
 #include "types/TESObjectWEAP.h"
@@ -839,7 +839,7 @@ __forceinline void Deliver(AIProcess* process, Actor* actor, TESPackage* package
 // sub_1406f5520: dispatch for a per-actor query. When the object has no sub-object at +0x10 it
 // falls through to one of two helpers; otherwise it runs the main path, clears a pending flag,
 // and conditionally forwards to the global player-state helper.
-unsigned long long AIProcess::EnterCombat(Actor* actor /* src: GUESS (medium) */, Actor* target /* src: GUESS (medium) */, Struct_140818d00* combatTeam /* src: GUESS (low) */) {
+unsigned long long AIProcess::EnterCombat(Actor* actor /* src: GUESS (medium) */, Actor* target /* src: GUESS (medium) */, CombatGroup* combatTeam /* src: GUESS (low) */) {
     SKD_FN(1406f5520);
     if (this->high == nullptr) {
         if (this->middleHigh == nullptr)
@@ -1179,7 +1179,7 @@ void AIProcess::FinishLoadGame(BGSLoadFormBuffer* loadBuffer /* src: GUESS (medi
                         TESAmmo* ammo = actor->GetCurrentAmmo();  // src: GUESS (medium)
                         if (((ammo->data_110.flags >> 2) & 1) == 0) {
                             uintptr_t vtbl = *(uintptr_t*)actor;
-                            Struct_1401944d0* ammoRet = (Struct_1401944d0*)actor->GetBiped2();  // src: GUESS (low)
+                            BipedAnim** ammoRet = (BipedAnim**)actor->GetBiped2();  // src: GUESS (low)
                             ((void (*)(char*, void*))((const Actor_vtbl*)vtbl)->AttachArrow)((char*)actor, ammoRet);
                         }
                     }

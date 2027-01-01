@@ -349,11 +349,7 @@ __int64 BSCubeMapCamera::AddScene(NiNode* obj /* src: GUESS (medium) */) {
     Fn f;  // src: GUESS (medium)
     f.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     f.p = &this->scenes;
-    try {
-        result = BSTArrayBase_AddUninitialized(&this->scenes.size, &f, this->scenes.capacity, 8);
-    } catch (...) {
-        throw;
-    }
+    result = BSTArrayBase_AddUninitialized(&this->scenes.size, &f, this->scenes.capacity, 8);
     if ((unsigned)result != 0xFFFFFFFFu) {
         s64 index = (unsigned)result;  // src: GUESS (medium)
         char* sceneData = (char*)this->scenes.data;  // src: GUESS (medium)

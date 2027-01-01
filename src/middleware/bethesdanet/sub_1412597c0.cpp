@@ -21,19 +21,15 @@ struct Struct_1412597c0_p {
 };
 static_assert(sizeof(Struct_1412597c0_p) == 0x90, "Struct_1412597c0_p layout");
 }
-extern "C" void* sub_1412597c0(Struct_1412597c0_p* p) {
-    try {
-        void (*f)(void*) = *(void (**)(void*))(&p->otherDeleter);
-        if (f)
-            f(p->otherResource);
-        p->otherResource = nullptr;
-        void* (*g)(void*) = *(void* (**)(void*))((Struct_1412597c0_p_2*)p)->deleter;
-        void* r = 0;
-        if (g)
-            r = g(p->resource);
-        p->resource = nullptr;
-        return r;
-    } catch (...) {
-        throw;
-    }
+extern "C" void* sub_1412597c0(Struct_1412597c0_p* p) throw(...) {
+    void (*f)(void*) = *(void (**)(void*))(&p->otherDeleter);
+    if (f)
+        f(p->otherResource);
+    p->otherResource = nullptr;
+    void* (*g)(void*) = *(void* (**)(void*))((Struct_1412597c0_p_2*)p)->deleter;
+    void* r = 0;
+    if (g)
+        r = g(p->resource);
+    p->resource = nullptr;
+    return r;
 }

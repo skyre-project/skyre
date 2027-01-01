@@ -42,18 +42,6 @@ struct Struct_14061a590_ref {
 };
 static_assert(sizeof(Struct_14061a590_ref) == 0x28, "Struct_14061a590_ref layout");
 }
-namespace {
-// Struct_14061a590_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14061a590_self {
-    unsigned char _pad_0[0xA4];
-    int capacity;                          // A4  src: GUESS (medium)
-    int freeCount;                          // A8  src: GUESS (low)
-    int lastFreeIndex;                          // AC  src: GUESS (low)
-    unsigned char _pad_B0[0x10];
-    void* slotTable;  // C0  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14061a590_self) == 0xC8, "Struct_14061a590_self layout");
-}
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(void* handle, void* out);  // 14018ff80
 extern "C" unsigned int BGSSaveLoadInitialData_GetInitialDataType_204c0(TESForm* self, unsigned int flags);  // 1406204c0
 extern "C" void Actor_InitPackageLocations_867d0(Actor* a, void* b);  // 1406867d0
@@ -64,10 +52,10 @@ extern "C" char DAT_143223e18[];
 // Walks the self+0xC0 slot table, releasing each live entry (refcounted) and zeroing its pointer.
 void BGSSaveLoadGame::PerformQueuedInitPackageLocations() {
     SKD_FN(14061a590);
-    Struct_14061a590_self* self /* src: GUESS (high) */ = (Struct_14061a590_self*)this;
-    Struct_14061a590_slotTable* slotTable = (Struct_14061a590_slotTable*)self->slotTable;  // src: GUESS (medium) (slot table base at +0xC0)
+    BGSSaveLoadGame* self /* src: GUESS (high) */ = (BGSSaveLoadGame*)this;
+    Struct_14061a590_slotTable* slotTable = (Struct_14061a590_slotTable*)self->queuedInitPackageLocations.entries;  // src: GUESS (medium) (slot table base at +0xC0)
     if (slotTable) {
-        int remaining = self->capacity;  // src: GUESS (medium) (entry count at +0xA4)
+        int remaining = self->queuedInitPackageLocations.capacity;  // src: GUESS (medium) (entry count at +0xA4)
         if (remaining) {
             char* entry = (char*)&slotTable->firstObject;  // src: GUESS (medium) (16-byte entries, handle at -4, ptr at +0)
             do {
@@ -96,12 +84,12 @@ void BGSSaveLoadGame::PerformQueuedInitPackageLocations() {
                 }
                 entry += 0x10;
             } while (remaining);
-            remaining = self->capacity;
+            remaining = self->queuedInitPackageLocations.capacity;
         }
-        self->freeCount = remaining;
-        self->lastFreeIndex = remaining;
+        self->queuedInitPackageLocations.free = remaining;
+        self->queuedInitPackageLocations.good = remaining;
     } else {
-        *(char**)&self->capacity = 0;  // src: GUESS (confidence: low) (read off the code: member Struct_14061a590_self)
-        self->lastFreeIndex = 0;
+        *(char**)&self->queuedInitPackageLocations.capacity = 0;  // src: GUESS (confidence: low) (read off the code: member BGSSaveLoadGame)
+        self->queuedInitPackageLocations.good = 0;
     }
 }

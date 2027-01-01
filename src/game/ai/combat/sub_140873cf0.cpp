@@ -8,10 +8,6 @@
 struct Opaque_140873cf0_block;
 
 extern "C" void sub_140873cf0(s64* slot /* src: GUESS (medium) */) noexcept {
-    try {
-        Opaque_140873cf0_block* block = (Opaque_140873cf0_block*)(*slot);  // src: GUESS (medium) pointer loaded from the slot
-        MemoryManager::Instance().Deallocate(block, false);
-    } catch (...) {
-        throw;
-    }
+    Opaque_140873cf0_block* block = (Opaque_140873cf0_block*)(*slot);  // src: GUESS (medium) pointer loaded from the slot
+    MemoryManager::Instance().Deallocate(block, false);
 }

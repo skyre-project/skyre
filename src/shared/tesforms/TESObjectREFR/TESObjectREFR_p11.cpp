@@ -1001,32 +1001,28 @@ long long TESObjectREFR::ResolveExtraTargetHandle() {
     TESObjectREFR* other;  // src: GUESS (medium)
     unsigned handleId;  // src: GUESS (low)
     TESObjectREFR* smartPtr;  // src: GUESS (medium)
-    try {
-        found = (REFR_LOCK*)ExtraDataList_GetLock(&this->extraList);
-        if (found)
-            return (int)found->REFR_LOCK::GetLevel(this);
-        lookup = ExtraDataList_GetTeleport(&this->extraList);
-        handleId = (BSUntypedPointerHandle_16_10_hNull);
-        smartPtr = 0;
-        // resolve the smart pointer to the other reference
-        ((bool (*)(unsigned* handle, char** out))BSPointerHandleManagerInterface_GetSmartPointer_7ed00)(&handleId, (char**)&smartPtr);
-        BSPointerHandle_AssignSmartPointer((unsigned*)lookup, (long long*)&smartPtr);
-        other = smartPtr;
-        found = nullptr;
-        if (other)
-            found = (REFR_LOCK*)ExtraDataList_GetLock(&other->extraList);
-        if (other) {
-            // release the refcount taken by GetSmartPointer
-            volatile long* rc = (volatile long*)&other->_refCount;
-            if (((unsigned)(_InterlockedExchangeAdd(rc, -1) - 1) & 0x3ff) == 0)
-                static_cast<BSHandleRefObject&>(*other).DeleteThis();
-        }
-        if (found)
-            return (int)found->REFR_LOCK::GetLevel(this);
-        return 0;
-    } catch (...) {
-        throw;
+    found = (REFR_LOCK*)ExtraDataList_GetLock(&this->extraList);
+    if (found)
+        return (int)found->REFR_LOCK::GetLevel(this);
+    lookup = ExtraDataList_GetTeleport(&this->extraList);
+    handleId = (BSUntypedPointerHandle_16_10_hNull);
+    smartPtr = 0;
+    // resolve the smart pointer to the other reference
+    ((bool (*)(unsigned* handle, char** out))BSPointerHandleManagerInterface_GetSmartPointer_7ed00)(&handleId, (char**)&smartPtr);
+    BSPointerHandle_AssignSmartPointer((unsigned*)lookup, (long long*)&smartPtr);
+    other = smartPtr;
+    found = nullptr;
+    if (other)
+        found = (REFR_LOCK*)ExtraDataList_GetLock(&other->extraList);
+    if (other) {
+        // release the refcount taken by GetSmartPointer
+        volatile long* rc = (volatile long*)&other->_refCount;
+        if (((unsigned)(_InterlockedExchangeAdd(rc, -1) - 1) & 0x3ff) == 0)
+            static_cast<BSHandleRefObject&>(*other).DeleteThis();
     }
+    if (found)
+        return (int)found->REFR_LOCK::GetLevel(this);
+    return 0;
 }
 
 // sub_140301500  name: TESObjectREFR::UnLock  // src: FO4_PDB (TESObjectREFR::UnLock, loose hash (mnemonics + operand kinds), unique on both sides)
@@ -1857,66 +1853,62 @@ L22:
 // Drains the global deferred-object list at DAT_143244cc0/cc8, releasing entries that pass the predicate.
 void TESObjectREFR::ReleaseDistantDeferredObjects() {
     SKD_FN(1407420f0);
-    try {
-        if (g_RemoveFromGlobalSimpleList_ptr || g_RemoveFromGlobalSimpleList_data) {
-            Struct_1407420f0_cur* cursor;  // src: GUESS (medium)
-            long long headValue = 0;  // src: GUESS (low)
-            Struct_1407420f0* entry;  // src: GUESS (medium)
-            do {
-                cursor = (Struct_1407420f0_cur*)&g_RemoveFromGlobalSimpleList_data;
-                for (;;) {
-                    headValue = cursor->headValue;
-                    NiAVObject* obj = (NiAVObject*)((*(void* (**)(long long))(*(char**)cursor->headValue + 0x380))(cursor->headValue));  // src: GUESS (medium)
-                    if (!obj)
-                        break;
-                    if (!((PlayerCharacter*)this)->IsConflictingObject(obj)) {
-                        obj->flags &= ~1u;
-                        bhkWorld_EnableCollision(obj, 1, 1, 0);
-                        break;
-                    }
-                    cursor = (Struct_1407420f0_cur*)cursor->next;
-                    if (!cursor)
-                        return;
-                }
-                entry = (Struct_1407420f0*)g_RemoveFromGlobalSimpleList_ptr;
-                if (!g_RemoveFromGlobalSimpleList_ptr && !g_RemoveFromGlobalSimpleList_data)
+    if (g_RemoveFromGlobalSimpleList_ptr || g_RemoveFromGlobalSimpleList_data) {
+        Struct_1407420f0_cur* cursor;  // src: GUESS (medium)
+        long long headValue = 0;  // src: GUESS (low)
+        Struct_1407420f0* entry;  // src: GUESS (medium)
+        do {
+            cursor = (Struct_1407420f0_cur*)&g_RemoveFromGlobalSimpleList_data;
+            for (;;) {
+                headValue = cursor->headValue;
+                NiAVObject* obj = (NiAVObject*)((*(void* (**)(long long))(*(char**)cursor->headValue + 0x380))(cursor->headValue));  // src: GUESS (medium)
+                if (!obj)
                     break;
-                Struct_1407420f0_cur* cur = (Struct_1407420f0_cur*)&g_RemoveFromGlobalSimpleList_data;  // src: GUESS (medium)
-                Struct_1407420f0_cur* prev = (Struct_1407420f0_cur*)&g_RemoveFromGlobalSimpleList_data;  // src: GUESS (medium) [retyped prev -> Struct_1407420f0_cur: GUESS (confidence: low), read off the code]
-                bool found = true;  // src: GUESS (medium)
-                while (cur->headValue != headValue) {
-                    prev = cur;
-                    cur = (Struct_1407420f0_cur*)cur->next;
-                    if (!cur) {
-                        found = false;
-                        break;
-                    }
+                if (!((PlayerCharacter*)this)->IsConflictingObject(obj)) {
+                    obj->flags &= ~1u;
+                    bhkWorld_EnableCollision(obj, 1, 1, 0);
+                    break;
                 }
-                if (found) {
-                    long long released;  // src: GUESS (low)
-                    if ((long long*)cur == &g_RemoveFromGlobalSimpleList_data) {
-                        if (!g_RemoveFromGlobalSimpleList_ptr) {
-                            g_RemoveFromGlobalSimpleList_data = 0;
-                            return;
-                        }
-                        g_RemoveFromGlobalSimpleList_ptr = entry->next;
-                        g_RemoveFromGlobalSimpleList_data = entry->unk00;
-                        entry->next = 0;
-                        BSSimpleList_Clear_7f6b0((long long*)entry, 0, 0);
-                        released = (long long)entry;
-                    } else {
-                        prev->next = cur->next;
-                        cur->next = 0;
-                        BSSimpleList_Clear_7f6b0((long long*)cur, 0, 0);
-                        released = (long long)cur;
-                    }
-                    operator_delete_sized((void*)released, 0x10);
-                    entry = (Struct_1407420f0*)g_RemoveFromGlobalSimpleList_ptr;
+                cursor = (Struct_1407420f0_cur*)cursor->next;
+                if (!cursor)
+                    return;
+            }
+            entry = (Struct_1407420f0*)g_RemoveFromGlobalSimpleList_ptr;
+            if (!g_RemoveFromGlobalSimpleList_ptr && !g_RemoveFromGlobalSimpleList_data)
+                break;
+            Struct_1407420f0_cur* cur = (Struct_1407420f0_cur*)&g_RemoveFromGlobalSimpleList_data;  // src: GUESS (medium)
+            Struct_1407420f0_cur* prev = (Struct_1407420f0_cur*)&g_RemoveFromGlobalSimpleList_data;  // src: GUESS (medium) [retyped prev -> Struct_1407420f0_cur: GUESS (confidence: low), read off the code]
+            bool found = true;  // src: GUESS (medium)
+            while (cur->headValue != headValue) {
+                prev = cur;
+                cur = (Struct_1407420f0_cur*)cur->next;
+                if (!cur) {
+                    found = false;
+                    break;
                 }
-            } while (entry || g_RemoveFromGlobalSimpleList_data);
-        }
-    } catch (...) {
-        throw;
+            }
+            if (found) {
+                long long released;  // src: GUESS (low)
+                if ((long long*)cur == &g_RemoveFromGlobalSimpleList_data) {
+                    if (!g_RemoveFromGlobalSimpleList_ptr) {
+                        g_RemoveFromGlobalSimpleList_data = 0;
+                        return;
+                    }
+                    g_RemoveFromGlobalSimpleList_ptr = entry->next;
+                    g_RemoveFromGlobalSimpleList_data = entry->unk00;
+                    entry->next = 0;
+                    BSSimpleList_Clear_7f6b0((long long*)entry, 0, 0);
+                    released = (long long)entry;
+                } else {
+                    prev->next = cur->next;
+                    cur->next = 0;
+                    BSSimpleList_Clear_7f6b0((long long*)cur, 0, 0);
+                    released = (long long)cur;
+                }
+                operator_delete_sized((void*)released, 0x10);
+                entry = (Struct_1407420f0*)g_RemoveFromGlobalSimpleList_ptr;
+            }
+        } while (entry || g_RemoveFromGlobalSimpleList_data);
     }
 }
 

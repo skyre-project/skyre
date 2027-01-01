@@ -50,14 +50,10 @@ bhkConvexShape* bhkConvexShape::DeletingDtor(char deleteFlags /* src: GUESS (hig
 // bhkConvexShape dtor: set vptr, base dtor, decrement global counter, tail-call sub_141083b90.
 void** bhkConvexShape::Destruct(__int64 extraArg /* src: GUESS (low) */) {
     SKD_FN(141083bd0);
-    try {
-        (*(const bhkConvexShape_vtbl**)this) = (const bhkConvexShape_vtbl*)bhkConvexShape_vftable;  // bhkConvexShape vtable
-        this->bhkSerializable::Kill();
-        --bhkConvexShape_iCount;
-        return bhkSphereRepShape_dtor_83b90(this);
-    } catch (...) {
-        throw;
-    }
+    (*(const bhkConvexShape_vtbl**)this) = (const bhkConvexShape_vtbl*)bhkConvexShape_vftable;  // bhkConvexShape vtable
+    this->bhkSerializable::Kill();
+    --bhkConvexShape_iCount;
+    return bhkSphereRepShape_dtor_83b90(this);
 }
 
 // sub_141083c10  name: bhkConvexShape::LoadBinary  // src: LE_MAP (matched by hand, confidence: medium: object order, body, callers; bhkConvexShape::LoadBinary: in the exe before SaveBinary as in the .obj; calls bhkShape::LoadBinary and reads the convex radius)

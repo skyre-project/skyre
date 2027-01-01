@@ -61,7 +61,7 @@ struct CombatMagicCasterWard : public CombatMagicCaster {
     SKD_METHOD bool CheckForIncomingProjectile(char* owner__p /* src: GUESS (medium) */); // sub_140834b30
     SKD_METHOD CombatMagicCasterWard* DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */);       // sub_14083e300
     SKD_METHOD CombatMagicCasterWard* Construct(CombatInventoryItemMagic* wrapped__p /* src: FO4_PDB */ /* src: GUESS (medium) */);           // sub_14084cd20
-    SKD_METHOD unsigned GetObjectType_140850ef0();      // sub_140850ef0
+    __declspec(noinline) unsigned GetObjectType_140850ef0();      // sub_140850ef0
     static SKD_METHOD unsigned char CheckShouldEquip(CombatController* apCombatController /* name src: FO4_PDB */, CombatInventoryItemMagicT* apMagicItem /* name src: FO4_PDB */); // sub_1408341b0
 };
 

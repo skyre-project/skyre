@@ -10,7 +10,7 @@
 #include "types/BGSPackageDataPointerTemplate.h"
 #include "types/BGSPackageDataTargetSelector.h"
 #include "types/BGSNamedPackageData.h"
-#include "types/Struct_1404a5840.h"
+#include "types/PackageTarget.h"
 
 namespace {
 // Struct_1404537c0_this: the fields this code uses; src: SHAPE (2 accesses, class not known)
@@ -110,7 +110,7 @@ extern "C" void BGSPackageDataPointerTemplate_dtor_50690(void*);  // 140450690
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" char* PackageTarget_ctor(char* a);  // 1404a5820
 extern "C" void PackageTarget_dtor(void* self);  // 1404a5a20
-extern "C" void PackageTarget_Copy(unsigned char* dst, Struct_1404a5840* src);  // 1404a5d10
+extern "C" void PackageTarget_Copy(unsigned char* dst, PackageTarget* src);  // 1404a5d10
 extern "C" char DAT_1420ee6d0[];
 extern "C" char PackageTarget_Compare(void*, void*);  // 1404a5de0
 extern "C" char DAT_1420ed808[];

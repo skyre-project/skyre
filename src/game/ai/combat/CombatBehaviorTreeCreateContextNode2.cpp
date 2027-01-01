@@ -1,6 +1,6 @@
 // CombatBehaviorTreeCreateContextNode2: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorTreeCreateContextNode2.h
-#include "types/Struct_14055f110.h"
+#include "types/_nested.h"
 #include "types/CombatBehaviorTreeNode.h"
 #include "types/CombatBehaviorTreeCreateContextNode2.h"
 #include <windows.h>
@@ -96,11 +96,11 @@ long long CombatBehaviorTreeCreateContextNode2::UpdateTargetHandle(char* owner /
     u64* slot = (u64*)(*(void* (**)(void*))((Struct_1408815f0_this*)this)->data1)((void*)srcAddr);  // src: GUESS (low) lookup via this callback
     CombatBehaviorContextMelee_ctor(dstBase, (void*)(*slot), this->data2);  // src: GUESS (low)
     tmp.x = _mm_loadu_si128((__m128i*)&((Struct_1408815f0_owner*)owner)->contextStack[0]);
-    Struct_14055f110* dstSlot = (Struct_14055f110*)ByteBuffer_ReserveAdvance(owner, tmpBuf, 0x10);  // src: GUESS (low) output slot of the 16-byte copy
+    clib::CombatBehaviorStack__ObjectPtr* dstSlot = (clib::CombatBehaviorStack__ObjectPtr*)ByteBuffer_ReserveAdvance(owner, tmpBuf, 0x10);  // src: GUESS (low) output slot of the 16-byte copy
     char* dstPtr = *(char**)dstSlot;  // src: GUESS (low)
     Opaque_1408815f0_dstAddr* dstAddr;  // src: GUESS (medium) destination for the staged ref
     if (dstPtr)
-        dstAddr = (Opaque_1408815f0_dstAddr*)(*(unsigned long long*)dstPtr + dstSlot->offset);
+        dstAddr = (Opaque_1408815f0_dstAddr*)(*(unsigned long long*)dstPtr + dstSlot->pos);
     else
         dstAddr = 0;
     _mm_storeu_si128((__m128i*)dstAddr, tmp.x);

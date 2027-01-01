@@ -117,7 +117,7 @@ struct NiSkinInstance : public NiObject {
     SKD_METHOD NiSkinInstance* DeletingDtor(unsigned flags);       // sub_140ef6f50
     SKD_METHOD void* LinkObject_140f096e0(NiStream* kStream /* name src: FO4_PDB */); // sub_140f096e0
     SKD_METHOD NiSkinInstance* Construct(NiSkinInstance* ctx /* src: GUESS (low) forwarded to CopyFrom/ProcessClone */, __int64 extra /* src: GUESS (low) forwarded unchanged */);           // sub_140f09ab0
-    SKD_METHOD void* Destruct();                        // sub_140f0a770
+    __declspec(noinline) void* Destruct();                        // sub_140f0a770
     SKD_METHOD void UpdateBoneMatrices(float* outTransform /* src: GUESS (low) */); // sub_141015800
     SKD_METHOD NiSkinInstance* Create();                // sub_140f0a690
     SKD_METHOD long long CopyMembers(NiSkinInstance* pkDest /* name src: FO4_PDB */, NiCloningProcess* kCloning /* name src: FO4_PDB */); // sub_140f09600

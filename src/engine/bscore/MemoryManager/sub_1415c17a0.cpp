@@ -35,41 +35,39 @@ static __forceinline void freeBlock(void* p, unsigned long long bytes) {
     operator_delete_sized(p, bytes);
 }
 
-extern "C" void sub_1415c17a0(unsigned int callbackArg /* src: GUESS (low) */, PtrVec* entries /* src: GUESS (medium) */) {
-    try {
-        PtrVec nameList = {0, 0, 0};  // src: GUESS (medium) collected name strings
-        u64 index = 0;  // src: GUESS (high) loop counter over entries
-        if (((entries->last - entries->first)) != 0) {
-            char** cursor = nameList.last;  // src: GUESS (medium) write position
-            do {
-                Struct_1415c17a0_entry* entry = (Struct_1415c17a0_entry*)entries->first[index];  // src: GUESS (medium) current entry
-                char* name = (char*)entry->name;  // src: GUESS (medium) name string at +0x80
-                if (!name)
-                    name = str_Empty_19;  // empty-string fallback
-                long long nameVal = (long long)name;  // src: GUESS (low) name as integer for insert
-                if (nameList.end == cursor) {
-                    std_vector_void_Reallocate_insert_16fe0(&nameList, cursor, &nameVal);
-                    cursor = nameList.last;
-                } else {
-                    *cursor = name;
-                    cursor = ++nameList.last;
-                }
-                ++index;
-            } while (index < (unsigned long long)(entries->last - entries->first));
-        }
-        if (g_MemoryManager_Shutdown_bb9b0_ptr_7)
-            g_MemoryManager_Shutdown_bb9b0_ptr_7(callbackArg, &nameList);
-        if (nameList.first) {
-            freeBlock(nameList.first, (unsigned long long)(nameList.end - nameList.first) * 8);
-            nameList.first = 0;
-            nameList.last = 0;
-            nameList.end = 0;
-        }
-        if (entries->first) {
-            freeBlock(entries->first, (unsigned long long)((char*)entries->end - (char*)entries->first) & ~7ULL);
-        }
-        entries->first = 0;
-        entries->last = 0;
-        entries->end = 0;
-    } catch (...) { throw; }
+extern "C" void sub_1415c17a0(unsigned int callbackArg /* src: GUESS (low) */, PtrVec* entries /* src: GUESS (medium) */) throw(...) {
+    PtrVec nameList = {0, 0, 0};  // src: GUESS (medium) collected name strings
+    u64 index = 0;  // src: GUESS (high) loop counter over entries
+    if (((entries->last - entries->first)) != 0) {
+        char** cursor = nameList.last;  // src: GUESS (medium) write position
+        do {
+            Struct_1415c17a0_entry* entry = (Struct_1415c17a0_entry*)entries->first[index];  // src: GUESS (medium) current entry
+            char* name = (char*)entry->name;  // src: GUESS (medium) name string at +0x80
+            if (!name)
+                name = str_Empty_19;  // empty-string fallback
+            long long nameVal = (long long)name;  // src: GUESS (low) name as integer for insert
+            if (nameList.end == cursor) {
+                std_vector_void_Reallocate_insert_16fe0(&nameList, cursor, &nameVal);
+                cursor = nameList.last;
+            } else {
+                *cursor = name;
+                cursor = ++nameList.last;
+            }
+            ++index;
+        } while (index < (unsigned long long)(entries->last - entries->first));
+    }
+    if (g_MemoryManager_Shutdown_bb9b0_ptr_7)
+        g_MemoryManager_Shutdown_bb9b0_ptr_7(callbackArg, &nameList);
+    if (nameList.first) {
+        freeBlock(nameList.first, (unsigned long long)(nameList.end - nameList.first) * 8);
+        nameList.first = 0;
+        nameList.last = 0;
+        nameList.end = 0;
+    }
+    if (entries->first) {
+        freeBlock(entries->first, (unsigned long long)((char*)entries->end - (char*)entries->first) & ~7ULL);
+    }
+    entries->first = 0;
+    entries->last = 0;
+    entries->end = 0;
 }

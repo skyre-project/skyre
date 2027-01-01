@@ -6,8 +6,8 @@
 // (sub_140d09c80) from ctx->+0xf0->+0x4f8, hold a reference across target->vtbl[3](target, ctx, &ref,
 // &scratch, &flag), drop the ref (free via sub_140d0a7e0 at zero), destroy scratch, return the bool.
 #include "types/ItemCard.h"
-#include "types/Struct_140cf5a40.h"
-#include "types/Struct_1401bb0c0.h"
+#include "types/GFxValue__ObjectInterface.h"
+#include "types/GASStringNode.h"
 
 namespace {
 // Struct_140cf8350_unkF0: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -50,25 +50,25 @@ extern "C" void* GASStringManager_CreateStringNode_09c80(void* table, void* key)
 extern "C" void GASStringNode_ReleaseNode(void* obj);  // 140d0a7e0
 extern "C" void GASValue_dtor(void* scratch);  // 140d0be30
 
-extern "C" bool sub_140cf8350(Struct_140cf5a40* self, Struct_1401bb0c0* slot2, void* key, ItemCard* arg, char resolve) {
+extern "C" bool sub_140cf8350(GFxValue__ObjectInterface* self, GASStringNode* slot2, void* key, ItemCard* arg, char resolve) {
     // slot2 is the incoming target; after it is copied to `target` its home slot is reused to hold the
     // ref-counted lookup result (its address is passed to the handler), exactly as retail does.
     void** target = (void**)slot2;
     if (resolve) {
-        Struct_140cf8350_owner* owner = (Struct_140cf8350_owner*)GFxCharacterHandle_ResolveCharacter(target, self->movieRoot);
+        Struct_140cf8350_owner* owner = (Struct_140cf8350_owner*)GFxCharacterHandle_ResolveCharacter(target, self->pMovieRoot);
         if (!owner || !(target = (void**)&owner->objectInterface)) return false;
     }
-    Struct_140cf8350_obj* obj = (Struct_140cf8350_obj*)self->movieRoot;
+    Struct_140cf8350_obj* obj = (Struct_140cf8350_obj*)self->pMovieRoot;
     void** srv = (void**)obj->srv;
     Struct_140cf8350_ctx* ctx = (Struct_140cf8350_ctx*)((char* (*)(void*))(*(void***)srv)[0xe0 / 8])(srv);
     char scratch[32];
     scratch[0] = 0;
-    GFxMovieRoot_GFxValue2ASValue(self->movieRoot, arg, scratch);
+    GFxMovieRoot_GFxValue2ASValue(self->pMovieRoot, arg, scratch);
     resolve = 0;
-    slot2 = (Struct_1401bb0c0*)GASStringManager_CreateStringNode_09c80(ctx->context->unk4F8, key);
-    ++slot2->refCount;
+    slot2 = (GASStringNode*)GASStringManager_CreateStringNode_09c80(ctx->context->unk4F8, key);
+    ++slot2->RefCount;
     bool r = ((bool (*)(void*, void*, void*, void*, void*))(*(void***)target)[3])(target, ctx, &slot2, scratch, &resolve);
-    if (--slot2->refCount == 0) GASStringNode_ReleaseNode(slot2);
+    if (--slot2->RefCount == 0) GASStringNode_ReleaseNode(slot2);
     GASValue_dtor(scratch);
     return r;
 }

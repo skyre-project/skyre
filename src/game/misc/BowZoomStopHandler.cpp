@@ -2,7 +2,7 @@
 // Layout: types/BowZoomStopHandler.h
 #include "types/PlayerCharacter.h"
 #include "types/PlayerCamera.h"
-#include "types/Struct_14067d590.h"
+#include "types/VATS.h"
 #include "types/Actor.h"
 #include "types/BowZoomStopHandler.h"
 #include <string.h>
@@ -27,8 +27,8 @@ bool BowZoomStopHandler::executeHandler(Actor* ev /* src: GUESS (high) (event pa
     SKD_FN(1407cdfc0);
     volatile char copy[0x2b8];  // src: GUESS (medium) (dead copy of the event, retail keeps it)
     memcpy((void*)copy, ev, sizeof(copy));
-    Struct_14067d590* cameraCtl = (Struct_14067d590*)*(char**)VATS_pInstance;  // src: GUESS (medium) (camera/control singleton, mode at +0x20)
-    if (cameraCtl->mode == 0 && !(fabsf(cameraCtl->unk80) > 0.0001f))
+    VATS* cameraCtl = (VATS*)*(char**)VATS_pInstance;  // src: GUESS (medium) (camera/control singleton, mode at +0x20)
+    if (cameraCtl->mode == 0 && !(fabsf(cameraCtl->magicTimeSlowdown) > 0.0001f))
         BSTimer_SetGlobalTimeMultiplier(g_appTimer, 1.0f, false);  // restore time scale to 1
     PlayerCamera* controls = PlayerCamera_pInstance;  // src: GUESS (medium) (player-controls singleton, flag at +0x161)
     if (controls->bowZoomedIn) {

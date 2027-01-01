@@ -28,7 +28,7 @@ struct BSIStream {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSIStream* OpenFile(const char* name /* src: GUESS (medium) */, Opaque_140eceac0_p4* ctx /* src: GUESS (low) */);            // sub_140fe46b0
     SKD_METHOD BSIStream* Construct_140fe47a0(void** objRef /* src: GUESS (medium) */); // sub_140fe47a0
-    SKD_METHOD void Destruct();                         // sub_140fe48a0
+    __declspec(noinline) void Destruct() noexcept;                         // sub_140fe48a0
     SKD_METHOD BSIStream* DeletingDtor(unsigned int deleteFlag /* src: GUESS (medium) */);       // sub_140fe4e10
 };
 

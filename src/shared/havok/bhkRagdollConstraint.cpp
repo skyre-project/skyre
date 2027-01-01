@@ -15,6 +15,7 @@
 #include <stddef.h>
 #include "global_names.h"  // global names
 #include "types/Struct_bhkConstraint_vftable.h"
+#include "new_object.h"
 
 namespace {
 // Struct_1410b9a10_cinfo: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -46,14 +47,6 @@ extern "C" void bhkConstraint_GetCinfo(bhkRefObject* self, char* p);  // 1410923
 extern "C" char DAT_141a8a4f8[];
 struct MemoryManager;
 extern "C" bhkRefObject* bhkRefObject_ctor(bhkRefObject* self /* src: GUESS (medium) */) throw(...);  // 141082510
-namespace {
-struct TagScope_1410b9840 {
-    unsigned* slot;
-    unsigned old;
-    TagScope_1410b9840(unsigned* s /* src: GUESS (medium) */) : slot(s), old(*s) {}
-    ~TagScope_1410b9840() { *slot = old; }
-};
-}
 namespace {
 struct TagScope_1410b9bc0 {
     unsigned* slot;
@@ -152,27 +145,29 @@ void bhkRagdollConstraint::ReleaseSerializable(char flag /* src: GUESS (medium) 
     }
 }
 
-// sub_1410b9840  name: bhkRagdollConstraint::Create  // src: GUESS (confidence: medium) (TLS-tagged allocation of 0x20 bytes, base ctor, then vtable stores; a factory for the ragdoll constr)
-// sub_1410b9840: TLS-tag scoped allocation and construction of bhkRagdollConstraint over bhkConstraint.
-// static
-bhkRagdollConstraint* bhkRagdollConstraint::Create_1410b9840() {
-    SKD_FN(1410b9840);
-    // per-thread TLS slot holding the current allocation tag; restored on scope exit
-    unsigned* tagSlot = &tls_memContext;  // src: GUESS (medium)
-    TagScope_1410b9840 tagScope(tagSlot);  // src: GUESS (high)
-    *tagSlot = MC_HAVOK_CONSTRAINT;
-    void** constraint = (void**)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium)
-    if (constraint) {
-        bhkRefObject_ctor((bhkRefObject*)constraint);  // src: GUESS (low)
+MADE_BY(bhkRefObject, 0x20, 141082510);
+namespace made {
+namespace {
+struct bhkRagdollConstraint : bhkRefObject {
+    __forceinline bhkRagdollConstraint() {
+        void** constraint = (void**)this;
         constraint[3] = 0;
         constraint[0] = bhkConstraint_vftable;
         ++bhkConstraint_iCount;
         constraint[0] = bhkRagdollConstraint_vftable;
         ++g_bhkRagdollConstraint_count;
-    } else {
-        constraint = nullptr;
     }
-    return (bhkRagdollConstraint*)constraint;  // src: GUESS (low)
+};
+}
+}  // namespace made
+
+// sub_1410b9840  name: bhkRagdollConstraint::Create  // src: GUESS (confidence: medium) (TLS-tagged allocation of 0x20 bytes, base ctor, then vtable stores; a factory for the ragdoll constr)
+// sub_1410b9840: TLS-tag scoped allocation and construction of bhkRagdollConstraint over bhkConstraint.
+// static
+bhkRagdollConstraint* bhkRagdollConstraint::Create_1410b9840() {
+    SKD_FN(1410b9840);
+    AutoMemContext context(MC_HAVOK_CONSTRAINT);
+    return (bhkRagdollConstraint*)new made::bhkRagdollConstraint;
 }
 
 namespace {

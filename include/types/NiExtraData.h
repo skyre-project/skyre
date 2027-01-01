@@ -98,7 +98,7 @@ struct NiExtraData : public NiObject {
 
     // ---- class methods (classhdr.py) ----
     __declspec(noinline) NiExtraData* Construct_140ef9a70() throw(...); // sub_140ef9a70
-    SKD_METHOD NiExtraData* Construct_140ef9aa0(void* name /* src: GUESS (medium) */); // sub_140ef9aa0
+    __declspec(noinline) NiExtraData* Construct_140ef9aa0(void* name /* src: GUESS (medium) */); // sub_140ef9aa0
     SKD_METHOD NiExtraData* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_140ef9c50
     SKD_METHOD void Destruct_140ef9b00();               // sub_140ef9b00
     SKD_METHOD void CopyMembers(NiExtraData* pDest /* name src: FO4_PDB */, NiCloningProcess* kCloning /* name src: FO4_PDB */); // sub_140ef9840

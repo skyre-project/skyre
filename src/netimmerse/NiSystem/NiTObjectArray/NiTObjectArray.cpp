@@ -479,19 +479,15 @@ long long NiTObjectArray::Resize_1403fb9e0(unsigned int newCount /* src: GUESS (
 // NiTArray<NiPointer<NiNode>> scalar deleting destructor (sub_1405e1d90)
 NiTObjectArray* NiTObjectArray::DeletingDtor_NiNode(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1405e1d90);
-    try {
-        (*(void**)this) = NiTArray_NiPointer_NiNode_NiTNewInterface_NiPointer_NiNode_vftable;  // vtable pointer lives at offset 0
-        char* elements = (char*)this->_data;  // src: GUESS (medium) data buffer, count stored in the 8 bytes before it
-        if (elements) {
-            char* allocHeader = elements - 8;  // src: GUESS (medium) allocation header holding the element count
-            CRT_EHVectorDestructorIterator(elements, 8, *(unsigned long long*)(elements - 8), ReleaseRefCountedPtr_473f0);
-            operator_delete_array_sized(allocHeader, 8 * *(unsigned long long*)allocHeader + 8);
-        }
-        if (deleteFlags & 1)
-            operator_delete_sized(this, 0x18);
-    } catch (...) {
-        throw;
+    (*(void**)this) = NiTArray_NiPointer_NiNode_NiTNewInterface_NiPointer_NiNode_vftable;  // vtable pointer lives at offset 0
+    char* elements = (char*)this->_data;  // src: GUESS (medium) data buffer, count stored in the 8 bytes before it
+    if (elements) {
+        char* allocHeader = elements - 8;  // src: GUESS (medium) allocation header holding the element count
+        CRT_EHVectorDestructorIterator(elements, 8, *(unsigned long long*)(elements - 8), ReleaseRefCountedPtr_473f0);
+        operator_delete_array_sized(allocHeader, 8 * *(unsigned long long*)allocHeader + 8);
     }
+    if (deleteFlags & 1)
+        operator_delete_sized(this, 0x18);
     return this;  // src: GUESS (low)
 }
 
@@ -500,20 +496,16 @@ NiTObjectArray* NiTObjectArray::DeletingDtor_NiNode(unsigned int deleteFlags /* 
 // NiTObjectArray<NiPointer<NiAVObject>> (identical body to sub_140ee3210, separate COMDAT).
 NiTObjectArray* NiTObjectArray::DeletingDtor_NiAVObject(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140ee32a0);
-    try {
-        ((void**)this)[0] = vtbl_141a46520;
-        void* data = this->_data;  // src: GUESS (medium)
-        if (data) {
-            // Header word just before the element data holds the element count.
-            unsigned long long* hdr = (unsigned long long*)data - 1;  // src: GUESS (medium)
-            CRT_EHVectorDestructorIterator(data, 8, *hdr, (void (*)(void*))&NiSmartPointerRelease);
-            operator_delete_array_sized(hdr, *hdr * 8 + 8);
-        }
-        if (flags & 1)
-            operator_delete_sized(this, 0x18);
-    } catch (...) {
-        throw;
+    ((void**)this)[0] = vtbl_141a46520;
+    void* data = this->_data;  // src: GUESS (medium)
+    if (data) {
+        // Header word just before the element data holds the element count.
+        unsigned long long* hdr = (unsigned long long*)data - 1;  // src: GUESS (medium)
+        CRT_EHVectorDestructorIterator(data, 8, *hdr, (void (*)(void*))&NiSmartPointerRelease);
+        operator_delete_array_sized(hdr, *hdr * 8 + 8);
     }
+    if (flags & 1)
+        operator_delete_sized(this, 0x18);
     return this;
 }
 
@@ -657,15 +649,11 @@ unsigned int NiTObjectArray::InsertRef(void* newRef__p) {
     // Per-thread guard: wait for the global init lock when the TLS counter is behind.
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[_tls_index];  // src: GUESS (medium)
     if (NiControllerSequence_CreateAllSequencesFromFile_55900_guard > tlsBase->initThreadEpoch) {
-        try {
-            crt_Init_thread_header(&NiControllerSequence_CreateAllSequencesFromFile_55900_guard);
-            if (NiControllerSequence_CreateAllSequencesFromFile_55900_guard == -1) {
-                g_pNiRefObject_2 = nullptr;
-                crt_atexit(ReleaseGlobalRefCountedObject_b2090);
-                crt_Init_thread_footer(&NiControllerSequence_CreateAllSequencesFromFile_55900_guard);
-            }
-        } catch (...) {
-            throw;
+        crt_Init_thread_header(&NiControllerSequence_CreateAllSequencesFromFile_55900_guard);
+        if (NiControllerSequence_CreateAllSequencesFromFile_55900_guard == -1) {
+            g_pNiRefObject_2 = nullptr;
+            crt_atexit(ReleaseGlobalRefCountedObject_b2090);
+            crt_Init_thread_footer(&NiControllerSequence_CreateAllSequencesFromFile_55900_guard);
         }
     }
 
@@ -708,89 +696,83 @@ unsigned int NiTObjectArray::InsertRef(void* newRef__p) {
 void NiTObjectArray::ClearSequences() {
     SKD_FN(140f53c20);
     unsigned short index = 0;  // src: GUESS (high) loop index over the entry array
-    try {
-        for (index = 0; index < this->_freeIdx; ++index) {
-            // Each array slot holds a pointer to a refcounted object.
-            volatile long** entry = (volatile long**)(&((unsigned long long*)this->_data)[index]);  // src: GUESS (medium)
-            NiRefObject* refObj = (NiRefObject*)*entry;  // src: GUESS (medium)
-            if (refObj) {
-                *entry = 0;
-                // Refcount lives at +8 of the object; the last release calls the vtable's slot 1 (destructor-like).
-                if (_InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) == 1) {
-                    refObj->DeleteThis();
-                }
+    for (index = 0; index < this->_freeIdx; ++index) {
+        // Each array slot holds a pointer to a refcounted object.
+        volatile long** entry = (volatile long**)(&((unsigned long long*)this->_data)[index]);  // src: GUESS (medium)
+        NiRefObject* refObj = (NiRefObject*)*entry;  // src: GUESS (medium)
+        if (refObj) {
+            *entry = 0;
+            // Refcount lives at +8 of the object; the last release calls the vtable's slot 1 (destructor-like).
+            if (_InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) == 1) {
+                refObj->DeleteThis();
             }
         }
-        *(unsigned int*)&this->_freeIdx = 0;
-    } catch (...) {
-        throw;
     }
+    *(unsigned int*)&this->_freeIdx = 0;
 }
 
 // sub_140f53d80  name: NiTArray<NiPointer<NiControllerSequence>,NiTNewInterface<NiPointer<NiControllerSequence> > >::SetSize  // src: GUESS (confidence: high) (resizes NiControllerManager's sequenceArray, keeping counted pointers)
 void NiTObjectArray::SetSize(unsigned int newCount /* src: GUESS (high) */) {
     SKD_FN(140f53d80);
-    try {
-        // +0x10 = logical count, +0x12 = slots in use, +0x14 = live (non-null) slot count
-        if (newCount == this->_capacity)
-            return;
-        if (newCount < this->_freeIdx) {
-            unsigned short idx = newCount;  // src: GUESS (medium)
-            if (idx < this->_freeIdx) {
-                do {
-                    char** arr = (char**)this->_data;  // src: GUESS (medium)
-                    char* slot = arr[idx];  // src: GUESS (medium)
-                    if (slot) {
-                        arr[idx] = 0;
-                        RcRelease(slot);
-                        --this->_size;
-                    }
-                    ++idx;
-                } while (idx < this->_freeIdx);
-            }
-            this->_freeIdx = newCount;
-        }
-        char* oldArr = (char*)this->_data;  // src: GUESS (medium)
-        this->_capacity = newCount;
-        if (newCount) {
-            *(char**)&this->_data = (char*)NiTNewInterface_NiPointer_NiControllerSequence_Allocate((unsigned short)newCount);
-            unsigned short i = 0;  // src: GUESS (medium)
-            unsigned short count = this->_freeIdx;  // src: GUESS (medium)
-            if (count) {
-                do {
-                    unsigned long long offset = 8ULL * i;  // src: GUESS (medium)
-                    char** newArr = (char**)this->_data;  // src: GUESS (medium)
-                    char* dst = newArr[i];  // src: GUESS (medium)
-                    char* src = *(char**)((char*)oldArr + offset);  // src: GUESS (medium)
-                    if (dst != src) {
-                        if (src)
-                            _InterlockedIncrement((volatile long*)&((Struct_140f53d80_src*)src)->_refCount[0]);
-                        newArr[i] = src;
-                        if (dst)
-                            RcRelease(dst);
-                    }
-                    ++i;
-                } while (i < this->_freeIdx);
-                count = this->_freeIdx;
-            }
-            // Clear any slots beyond the copied range that still hold references.
-            for (; count < this->_capacity; ++count) {
+    // +0x10 = logical count, +0x12 = slots in use, +0x14 = live (non-null) slot count
+    if (newCount == this->_capacity)
+        return;
+    if (newCount < this->_freeIdx) {
+        unsigned short idx = newCount;  // src: GUESS (medium)
+        if (idx < this->_freeIdx) {
+            do {
                 char** arr = (char**)this->_data;  // src: GUESS (medium)
-                char* slot = arr[count];  // src: GUESS (medium)
+                char* slot = arr[idx];  // src: GUESS (medium)
                 if (slot) {
-                    arr[count] = 0;
+                    arr[idx] = 0;
                     RcRelease(slot);
+                    --this->_size;
                 }
+                ++idx;
+            } while (idx < this->_freeIdx);
+        }
+        this->_freeIdx = newCount;
+    }
+    char* oldArr = (char*)this->_data;  // src: GUESS (medium)
+    this->_capacity = newCount;
+    if (newCount) {
+        *(char**)&this->_data = (char*)NiTNewInterface_NiPointer_NiControllerSequence_Allocate((unsigned short)newCount);
+        unsigned short i = 0;  // src: GUESS (medium)
+        unsigned short count = this->_freeIdx;  // src: GUESS (medium)
+        if (count) {
+            do {
+                unsigned long long offset = 8ULL * i;  // src: GUESS (medium)
+                char** newArr = (char**)this->_data;  // src: GUESS (medium)
+                char* dst = newArr[i];  // src: GUESS (medium)
+                char* src = *(char**)((char*)oldArr + offset);  // src: GUESS (medium)
+                if (dst != src) {
+                    if (src)
+                        _InterlockedIncrement((volatile long*)&((Struct_140f53d80_src*)src)->_refCount[0]);
+                    newArr[i] = src;
+                    if (dst)
+                        RcRelease(dst);
+                }
+                ++i;
+            } while (i < this->_freeIdx);
+            count = this->_freeIdx;
+        }
+        // Clear any slots beyond the copied range that still hold references.
+        for (; count < this->_capacity; ++count) {
+            char** arr = (char**)this->_data;  // src: GUESS (medium)
+            char* slot = arr[count];  // src: GUESS (medium)
+            if (slot) {
+                arr[count] = 0;
+                RcRelease(slot);
             }
-        } else {
-            this->_data = nullptr;
         }
-        // Old block carries its capacity in the 8 bytes before the data pointer.
-        if (oldArr) {
-            CRT_EHVectorDestructorIterator(oldArr, 8, ((Struct_140f53d80_oldArr*)oldArr)[-1].elementCount, NiPointer_Release_20e30);
-            operator_delete_array_sized(oldArr - 8, 8ULL * ((Struct_140f53d80_oldArr*)oldArr)[-1].elementCount + 8);
-        }
-    } catch (...) { throw; }
+    } else {
+        this->_data = nullptr;
+    }
+    // Old block carries its capacity in the 8 bytes before the data pointer.
+    if (oldArr) {
+        CRT_EHVectorDestructorIterator(oldArr, 8, ((Struct_140f53d80_oldArr*)oldArr)[-1].elementCount, NiPointer_Release_20e30);
+        operator_delete_array_sized(oldArr - 8, 8ULL * ((Struct_140f53d80_oldArr*)oldArr)[-1].elementCount + 8);
+    }
 }
 
 // sub_140f87c00  name: NiTObjectArray<NiPointer<NiTransformController> >::`scalar deleting destructor'  // src: FO4_PDB (NiTObjectArray<NiPointer<NiTransformController> >::`scalar deleting destructor', vtable sim 0.60)
@@ -831,21 +813,17 @@ NiTObjectArray* NiTObjectArray::DeletingDtor_BSTriShape(unsigned int freeSelf /*
 // NiTArray<NiPointer<NiGeometry>> scalar deleting destructor (sub_140fb4bc0)
 NiTObjectArray* NiTObjectArray::DeletingDtor_NiGeometry(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140fb4bc0);
-    try {
-        (*(void**)this) = NiTArray_NiPointer_NiGeometry_NiTNewInterface_NiPointer_NiGeometry_vftable;
-        T* data = this->_data;
-        if (data) {
-            // Element storage is preceded by an 8-byte count header.
-            char* hdr = (char*)data - 8;  // src: GUESS (high)
-            CRT_EHVectorDestructorIterator(data, 8, *(unsigned long long*)hdr, NiPointer_Release_b46f0);
-            operator_delete_array_sized(hdr, 8 * *(unsigned long long*)hdr + 8);
-        }
-        // Bit 0 of flags requests freeing the 0x18-byte object itself.
-        if (flags & 1)
-            operator_delete_sized(this, 0x18);
-    } catch (...) {
-        throw;
+    (*(void**)this) = NiTArray_NiPointer_NiGeometry_NiTNewInterface_NiPointer_NiGeometry_vftable;
+    T* data = this->_data;
+    if (data) {
+        // Element storage is preceded by an 8-byte count header.
+        char* hdr = (char*)data - 8;  // src: GUESS (high)
+        CRT_EHVectorDestructorIterator(data, 8, *(unsigned long long*)hdr, NiPointer_Release_b46f0);
+        operator_delete_array_sized(hdr, 8 * *(unsigned long long*)hdr + 8);
     }
+    // Bit 0 of flags requests freeing the 0x18-byte object itself.
+    if (flags & 1)
+        operator_delete_sized(this, 0x18);
     return this;
 }
 
@@ -853,21 +831,17 @@ NiTObjectArray* NiTObjectArray::DeletingDtor_NiGeometry(unsigned int flags /* sr
 // NiTArray<NiPointer<NiTexture>> destructor body (vtable store, element teardown, conditional free)
 NiTObjectArray* NiTObjectArray::DeletingDtor_NiTexture(unsigned int freeSelf /* src: GUESS (medium) */) {
     SKD_FN(14152b480);
-    try {
-        (*(void**)this) = NiTArray_NiPointer_NiTexture_NiTNewInterface_NiPointer_NiTexture_vftable;
-        void* elements = this->_data;  // src: GUESS (medium) (data pointer at +8)
-        if (elements) {
-            // element count is stored in the 8 bytes just before the data
-            unsigned long long* header = (unsigned long long*)((char*)elements - 8);  // src: GUESS (medium) (allocation header)
-            CRT_EHVectorDestructorIterator(elements, 8, *header, NiPointer_Release_b29d0);
-            operator_delete_array_sized(header, 8 * *header + 8);
-        }
-        if (freeSelf & 1)
-            operator_delete_sized(this, 0x18);
-        return this;
-    } catch (...) {
-        throw;
+    (*(void**)this) = NiTArray_NiPointer_NiTexture_NiTNewInterface_NiPointer_NiTexture_vftable;
+    void* elements = this->_data;  // src: GUESS (medium) (data pointer at +8)
+    if (elements) {
+        // element count is stored in the 8 bytes just before the data
+        unsigned long long* header = (unsigned long long*)((char*)elements - 8);  // src: GUESS (medium) (allocation header)
+        CRT_EHVectorDestructorIterator(elements, 8, *header, NiPointer_Release_b29d0);
+        operator_delete_array_sized(header, 8 * *header + 8);
     }
+    if (freeSelf & 1)
+        operator_delete_sized(this, 0x18);
+    return this;
 }
 
 // sub_141536550  name: NiTObjectArray::AddFirstEmpty  // src: GUESS (confidence: medium) (scans for a null slot below firstFreeEntry, else grows and appends; returns index)
@@ -876,63 +850,59 @@ unsigned int NiTObjectArray::AddFirstEmpty(void* elem__p) {
     SKD_FN(141536550);
     NiTObjectArray* self = this;
     NiPtr* elem /* src: GUESS (medium) */ = (NiPtr*)elem__p;
-    try {
-        // Reject a null object up front; the array must not store empty pointers.
-        RefObj_141536550* newObj = elem->p;  // src: GUESS (high)
-        if (!newObj)
-            return 0xFFFFFFFF;
+    // Reject a null object up front; the array must not store empty pointers.
+    RefObj_141536550* newObj = elem->p;  // src: GUESS (high)
+    if (!newObj)
+        return 0xFFFFFFFF;
 
-        unsigned short idx = 0;  // src: GUESS (medium)
-        unsigned short end = self->_freeIdx;  // src: GUESS (medium)
-        if (end) {
-            // Scan the used prefix for a free slot before growing.
-            NiPtr* data = (NiPtr*)self->_data;
-            while (data[idx].p) {
-                if (++idx >= end)
-                    goto grow_and_set;
-            }
-            data[idx].Assign(newObj);
-            ++self->_size;
-            return idx;
+    unsigned short idx = 0;  // src: GUESS (medium)
+    unsigned short end = self->_freeIdx;  // src: GUESS (medium)
+    if (end) {
+        // Scan the used prefix for a free slot before growing.
+        NiPtr* data = (NiPtr*)self->_data;
+        while (data[idx].p) {
+            if (++idx >= end)
+                goto grow_and_set;
         }
+        data[idx].Assign(newObj);
+        ++self->_size;
+        return idx;
+    }
 
     grow_and_set:
-        idx = end;
-        if (idx >= self->_capacity)
-            NiTObjectArray_SetSize_368a0(self, (unsigned)idx + self->_growthSize);
+    idx = end;
+    if (idx >= self->_capacity)
+        NiTObjectArray_SetSize_368a0(self, (unsigned)idx + self->_growthSize);
 
-        // One-time guarded initialisation of the shared sentinel pointer.
-        if (NiTObjectArray_AddFirstEmpty_guard > _Init_thread_epoch) {
-            crt_Init_thread_header(&NiTObjectArray_AddFirstEmpty_guard);
-            if (NiTObjectArray_AddFirstEmpty_guard == -1) {
-                NiTObjectArray_AddFirstEmpty_static_pRefObj = 0;
-                crt_atexit(sub_1417c2cb0);
-                crt_Init_thread_footer(&NiTObjectArray_AddFirstEmpty_guard);
-            }
+    // One-time guarded initialisation of the shared sentinel pointer.
+    if (NiTObjectArray_AddFirstEmpty_guard > _Init_thread_epoch) {
+        crt_Init_thread_header(&NiTObjectArray_AddFirstEmpty_guard);
+        if (NiTObjectArray_AddFirstEmpty_guard == -1) {
+            NiTObjectArray_AddFirstEmpty_static_pRefObj = 0;
+            crt_atexit(sub_1417c2cb0);
+            crt_Init_thread_footer(&NiTObjectArray_AddFirstEmpty_guard);
         }
-
-        NiPtr* data;
-        if (idx < self->_freeIdx) {
-            // Overwriting an existing slot: adjust the live count by empty/non-empty transitions.
-            data = (NiPtr*)self->_data;
-            if (elem->p == (RefObj_141536550*)NiTObjectArray_AddFirstEmpty_static_pRefObj) {
-                if (data[idx].p != (RefObj_141536550*)NiTObjectArray_AddFirstEmpty_static_pRefObj)
-                    --self->_size;
-            } else {
-                if (data[idx].p == (RefObj_141536550*)NiTObjectArray_AddFirstEmpty_static_pRefObj)
-                    ++self->_size;
-            }
-        } else {
-            // Appending past the high-water mark.
-            self->_freeIdx = end + 1;
-            if (elem->p != (RefObj_141536550*)NiTObjectArray_AddFirstEmpty_static_pRefObj)
-                ++self->_size;
-            data = (NiPtr*)self->_data;
-        }
-
-        data[idx].Assign(elem->p);
-        return idx;
-    } catch (...) {
-        throw;
     }
+
+    NiPtr* data;
+    if (idx < self->_freeIdx) {
+        // Overwriting an existing slot: adjust the live count by empty/non-empty transitions.
+        data = (NiPtr*)self->_data;
+        if (elem->p == (RefObj_141536550*)NiTObjectArray_AddFirstEmpty_static_pRefObj) {
+            if (data[idx].p != (RefObj_141536550*)NiTObjectArray_AddFirstEmpty_static_pRefObj)
+                --self->_size;
+        } else {
+            if (data[idx].p == (RefObj_141536550*)NiTObjectArray_AddFirstEmpty_static_pRefObj)
+                ++self->_size;
+        }
+    } else {
+        // Appending past the high-water mark.
+        self->_freeIdx = end + 1;
+        if (elem->p != (RefObj_141536550*)NiTObjectArray_AddFirstEmpty_static_pRefObj)
+            ++self->_size;
+        data = (NiPtr*)self->_data;
+    }
+
+    data[idx].Assign(elem->p);
+    return idx;
 }

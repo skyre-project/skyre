@@ -1,8 +1,8 @@
 // name: BSPathManager::Resume  // src: LE_MAP (matched by reading the code, confidence: high: lowers the pause count and at zero waits until running; called after saving; LE map)
 #include "mem_context.h"
 #include "mem_context.h"
-#include "types/Struct_1411f3000.h"
-#include "types/Struct_1411f2e50.h"
+#include "types/PathManagerImpl.h"
+#include "types/BSPathManager.h"
 #include "types/Struct_140ec3aa0.h"
 #include <windows.h>
 #include <intrin.h>
@@ -23,26 +23,26 @@ extern "C" unsigned DAT_14369a278;
 extern "C" void BSRecursiveLock_Lock(void* lock, unsigned int spins);  // 1401b4d80
 extern "C" void PathManagerImpl_Update(void* obj, void*);  // 1411f59b0
 
-extern "C" bool sub_1411f3b30(Struct_1411f2e50* objHandle /* src: GUESS (medium) */) {
+extern "C" bool sub_1411f3b30(BSPathManager* objHandle /* src: GUESS (medium) */) {
     AutoMemContext tag(MC_NM_PATH);  // src: GUESS (medium)
 
-    Struct_1411f3000* obj = objHandle->impl;  // src: GUESS (medium)
-    Struct_1411f3b30_lock* lock = (Struct_1411f3b30_lock*)&(*(uint32_t*)&obj->lock);  // src: GUESS (medium)
+    PathManagerImpl* obj = objHandle->impl;  // src: GUESS (medium)
+    Struct_1411f3b30_lock* lock = (Struct_1411f3b30_lock*)&(*(uint32_t*)&obj->updateSpinLock);  // src: GUESS (medium)
     BSRecursiveLock_Lock(lock, 0);
 
-    int refCount = (*(int32_t*)&obj->lock[8]);  // src: GUESS (medium)
+    int refCount = (*(int32_t*)&obj->updateSpinLock[8]);  // src: GUESS (medium)
     bool wasLast = (refCount == 1);  // src: GUESS (medium)
     int newCount = refCount - 1;  // src: GUESS (medium)
-    (*(int32_t*)&obj->lock[8]) = newCount;
+    (*(int32_t*)&obj->updateSpinLock[8]) = newCount;
     if (!newCount) {
         // Last reference dropped: settle the state field at 0x28 before waiting on it.
-        int state = obj->pauseState;  // src: GUESS (low)
+        int state = obj->state;  // src: GUESS (low)
         if (state == 1) {
-            obj->pauseState = 0;
+            obj->state = 0;
             state = 0;
-        } else if ((int32_t)obj->pauseState == 2) {
+        } else if ((int32_t)obj->state == 2) {
             state = 3;
-            obj->pauseState = 3;
+            obj->state = 3;
         }
         unsigned spinCount = 0;  // src: GUESS (medium)
         if (state) {
@@ -56,7 +56,7 @@ extern "C" bool sub_1411f3b30(Struct_1411f2e50* objHandle /* src: GUESS (medium)
                     sleepMs = 0;
                 }
                 Sleep(sleepMs);
-            } while ((int32_t)obj->pauseState);
+            } while ((int32_t)obj->state);
         }
     }
     // Release the lock; only the owning thread clears it.

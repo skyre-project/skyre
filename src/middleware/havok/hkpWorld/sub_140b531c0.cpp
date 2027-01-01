@@ -28,7 +28,7 @@
 #include <stddef.h>
 #include "types/hkpSimulation.h"
 #include "types/hkpTypedBroadPhaseDispatcher.h"
-#include "types/Struct_140aaf000.h"
+#include "types/hkOstream.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -70,7 +70,7 @@ extern "C" unsigned int hkMultiThreadCheck_disableChecks(char* a);  // 140aa9690
 extern "C" void* hkCriticalSection_ctor(void* cs, unsigned long spin);  // 140aa9b80
 extern "C" void hkOstream_dtor_aeed0(void** self);  // 140aaeed0
 extern "C" void* hkOstream_write_char_const(char* self, const char* str);  // 140aaf000
-extern "C" Struct_140aaf000* hkOstream_write_int(char* self, unsigned arg);  // 140aaf0d0
+extern "C" hkOstream* hkOstream_write_int(char* self, unsigned arg);  // 140aaf0d0
 extern "C" char* hkOstream_write_unsigned_int(char* self, int a);  // 140aaf120
 extern "C" char* hkpCollisionDispatcher_ctor(hkpCollisionDispatcher* self, void* defaultCollisionAgent, void* defaultContactMgrFactory);  // 140b34430
 extern "C" __int64 hkpWorld_InitCollisionInputFromCinfo(hkpCollisionDispatcher* dispatcher, CollisionQualitySetup* setup);  // 140b35320

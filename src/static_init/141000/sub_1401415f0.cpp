@@ -46,54 +46,50 @@ extern "C" void  UI_element_dtor(void*);  // 1415e7980
 extern "C" void  operator_delete_sized(void*, unsigned long long);  // 1415a743c: scrap/aligned free(ptr,size)
 extern "C" void  _invalid_parameter_noinfo_noreturn(void);
 
-extern "C" void* sub_1401415f0(void* self /* src: GUESS (medium) */, unsigned freeFlag /* src: GUESS (medium) */) {
+extern "C" void* sub_1401415f0(void* self /* src: GUESS (medium) */, unsigned freeFlag /* src: GUESS (medium) */) throw(...) {
     Struct_1401415f0_p* p = (Struct_1401415f0_p*)self;
     p->vtbl = &LoadOrderArchive_vftable;
-    try {
-        Sizing_mpSizer_DeleteAllChildren(p->sizer);
+    Sizing_mpSizer_DeleteAllChildren(p->sizer);
 
-        Struct_1401415f0_arr* arr = (Struct_1401415f0_arr*)p->entries;
-        if (arr != 0) {
-            unsigned long long cnt = p->count;
-            if (cnt != 0) {
-                char* e = (char*)&arr->controlBlocks;
-                do {
-                    void* obj = *(void**)e;
-                    if (obj != 0) SharedPtrControlBlock_Decref(obj);
-                    e += 0x10;
-                } while (--cnt != 0);
-            }
-            BSTArrayHeapAllocator_Deallocate((char*)&p->entries);
-            p->count = 0;
+    Struct_1401415f0_arr* arr = (Struct_1401415f0_arr*)p->entries;
+    if (arr != 0) {
+        unsigned long long cnt = p->count;
+        if (cnt != 0) {
+            char* e = (char*)&arr->controlBlocks;
+            do {
+                void* obj = *(void**)e;
+                if (obj != 0) SharedPtrControlBlock_Decref(obj);
+                e += 0x10;
+            } while (--cnt != 0);
         }
-        ReleaseEntryArray_0bf00((char*)&p->entries);
-
-        char* begin = p->itemsBegin;
-        if (begin != 0) {
-            long long           count = (long long*)p->itemsCapacityEnd - (long long*)begin;
-            unsigned long long  size  = (unsigned long long)count * 8;
-            char* base = begin;
-            if (size >= 0x1000) {
-                size += 0x27;
-                char* real = *(char**)(begin - 8);
-                if ((unsigned long long)((begin - real) - 8) > 0x1f)
-                    _invalid_parameter_noinfo_noreturn();
-                base = real;
-            }
-            operator_delete_sized(base, size);
-            p->itemsBegin = 0;
-            p->itemsEnd = 0;
-            p->itemsCapacityEnd = 0;
-        }
-
-        DestroyElementVector((char*)&p->unk80);
-        DestroyElementVector((char*)&p->unk68);
-        UI_element_dtor(p);
-
-        if ((freeFlag & 1) != 0)
-            operator_delete_sized(p, 0x100);
-    } catch (...) {
-        throw;
+        BSTArrayHeapAllocator_Deallocate((char*)&p->entries);
+        p->count = 0;
     }
+    ReleaseEntryArray_0bf00((char*)&p->entries);
+
+    char* begin = p->itemsBegin;
+    if (begin != 0) {
+        long long           count = (long long*)p->itemsCapacityEnd - (long long*)begin;
+        unsigned long long  size  = (unsigned long long)count * 8;
+        char* base = begin;
+        if (size >= 0x1000) {
+            size += 0x27;
+            char* real = *(char**)(begin - 8);
+            if ((unsigned long long)((begin - real) - 8) > 0x1f)
+                _invalid_parameter_noinfo_noreturn();
+            base = real;
+        }
+        operator_delete_sized(base, size);
+        p->itemsBegin = 0;
+        p->itemsEnd = 0;
+        p->itemsCapacityEnd = 0;
+    }
+
+    DestroyElementVector((char*)&p->unk80);
+    DestroyElementVector((char*)&p->unk68);
+    UI_element_dtor(p);
+
+    if ((freeFlag & 1) != 0)
+        operator_delete_sized(p, 0x100);
     return p;
 }

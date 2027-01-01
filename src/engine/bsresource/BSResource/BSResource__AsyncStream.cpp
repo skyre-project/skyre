@@ -51,15 +51,6 @@ struct Strm : Base {
 }
 extern "C" char vtbl_141a43b90[];
 extern "C" void operator_delete_sized(void* p, unsigned long long n);  // 1415a743c
-namespace {
-// Struct_140cdc9a0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140cdc9a0_self {
-    unsigned char _pad_0[0x10];
-    int flags;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140cdc9a0_self) == 0x14, "Struct_140cdc9a0_self layout");
-}
-
 // sub_140ec9b20  name: BSResource::AsyncArchiveStream::AsyncArchiveStream  // src: GUESS (confidence: high) (placement-new constructor; sets AsyncStream then AsyncArchiveStream vtables, refcounts archive via a)
 // sub_140ec9b20 -- BSResource::(anonymous)::AsyncArchiveStream constructor.
 //   base AsyncStream part: +8 = total size (zero-extended), +0x10 = 0, vtable = AsyncStream (vtbl_141a43bc0),
@@ -88,7 +79,7 @@ BSResource__AsyncStream* BSResource__AsyncStream::Destruct_140eca740(unsigned fl
 // Leaf without unwind data (no row in layout.csv), written from the retail asm (2026-11-25); it was a trap stub.
 long long BSResource__AsyncStream::Open() {
     SKD_FN(140cdc9a0);
-    Struct_140cdc9a0_self* self = (Struct_140cdc9a0_self*)this;
+    BSResource__AsyncStream* self = (BSResource__AsyncStream*)this;
     _InterlockedOr((volatile long*)&self->flags, 8);
     return ((long long (*)(char*))(*(const BSResource__AsyncStream_vtbl**)self)->DoOpen)((char*)self);
 }

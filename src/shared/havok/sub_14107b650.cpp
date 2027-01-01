@@ -3,7 +3,7 @@
 #include "types/hkaRagdollInstance.h"
 #include "types/HavokError.h"
 #include <intrin.h>
-#include "types/Struct_140aaf000.h"
+#include "types/hkOstream.h"
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 
@@ -95,7 +95,7 @@ static_assert(sizeof(Struct_14107b650_self) == 0x30, "Struct_14107b650_self layo
 
 extern "C" void** hkErrStream_ctor(void** self, char* buf, int size);  // 140aa6e90
 extern "C" void hkOstream_dtor_aeed0(void** self);  // 140aaeed0
-extern "C" void* hkOstream_write_char_const(Struct_140aaf000* self, const char*);
+extern "C" void* hkOstream_write_char_const(hkOstream* self, const char*);
 extern "C" char* hkOstream_write_af170(char* ostream, float f);  // 140aaf170
 extern "C" void* hkOstream_write_hkStringPtr_const(char* ostream, unsigned long long* text);  // 140aaf270
 extern "C" char DAT_1433377f8[];
@@ -162,9 +162,9 @@ extern "C" unsigned char sub_14107b650(Struct_14107b650_self* self /* src: GUESS
                             StrBuf msgBuilder;  // src: GUESS (medium)
                             char msgBuf[544];  // src: GUESS (medium)
                             hkErrStream_ctor(msgBuilder.v, msgBuf, 0x200);
-                            Struct_140aaf000* afterLabel = (Struct_140aaf000*)((StrAppendFn)hkOstream_write_char_const)((char*)msgBuilder.v, "Bones A:");  // src: GUESS (medium)
+                            hkOstream* afterLabel = (hkOstream*)((StrAppendFn)hkOstream_write_char_const)((char*)msgBuilder.v, "Bones A:");  // src: GUESS (medium)
                             Opaque_14107b650_afterBoneA* afterBoneA = (Opaque_14107b650_afterBoneA*)hkOstream_write_hkStringPtr_const((char*)afterLabel, (unsigned long long*)boneA);  // src: GUESS (medium)
-                            Struct_140aaf000* afterSep = (Struct_140aaf000*)((StrAppendFn)hkOstream_write_char_const)((char*)afterBoneA, " and B:");  // src: GUESS (medium)
+                            hkOstream* afterSep = (hkOstream*)((StrAppendFn)hkOstream_write_char_const)((char*)afterBoneA, " and B:");  // src: GUESS (medium)
                             Opaque_14107b650_afterBoneB* afterBoneB = (Opaque_14107b650_afterBoneB*)hkOstream_write_hkStringPtr_const((char*)afterSep, (unsigned long long*)boneB);  // src: GUESS (medium)
                             void* afterErrLabel = ((StrAppendFn)hkOstream_write_char_const)((char*)afterBoneB, " are not fully aligned (error :");  // src: GUESS (medium)
                             Opaque_14107b650_errEnd* errEnd = (Opaque_14107b650_errEnd*)hkOstream_write_af170((char*)afterErrLabel, dist);  // src: GUESS (medium)

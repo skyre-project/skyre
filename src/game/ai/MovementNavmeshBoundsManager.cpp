@@ -117,12 +117,8 @@ unsigned MovementNavmeshBoundsManager::RemoveAllPendingOperations() {
                     // Last reference: destroy and free the object.
                     status = _InterlockedExchangeAdd(&obj->refCount, -1);
                     if (status == 1) {
-                        try {
-                            BSPathingLocation_dtor_b6ab0((char*)&obj->location);
-                        } catch (...) { throw; }
-                        try {
-                            BSTArray_dtor_12bf0((char*)&obj->unk08);
-                        } catch (...) { throw; }
+                        BSPathingLocation_dtor_b6ab0((char*)&obj->location);
+                        BSTArray_dtor_12bf0((char*)&obj->unk08);
                         operator_delete_sized((void*)obj, 0x2f8);
                     }
                 }

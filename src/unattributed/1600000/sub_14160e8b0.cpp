@@ -22,20 +22,16 @@ static_assert(sizeof(Struct_14160e8b0_self) == 0x48, "Struct_14160e8b0_self layo
 struct Parser;
 extern "C" void MarkupParser_FeedText(void* self /* src: GUESS (medium) */, const char* text /* src: GUESS (medium) */);  // 14160e190
 
-extern "C" void* sub_14160e8b0(Parser* self /* src: GUESS (high) */, const char* text /* src: GUESS (high) */) {
-    try {
-        *(unsigned long long*)((Struct_14160e8b0_self*)self)->unk14 = 0;
-        *(unsigned long long*)((Struct_14160e8b0_self*)self)->unk1C = 0;
-        ((Struct_14160e8b0_self*)self)->unk28 = 0;
-        ((Struct_14160e8b0_self*)self)->unk30 = 0;
-        ((Struct_14160e8b0_self*)self)->unk38 = 0;
-        *(unsigned long long*)((Struct_14160e8b0_self*)self)->unk04 = 0;
-        ((Struct_14160e8b0_self*)self)->unk0C = 0x44D48000;
-        ((Struct_14160e8b0_self*)self)->unk10 = 0x42C80000;
-        ((Struct_14160e8b0_self*)self)->unk40 = 0;
-        MarkupParser_FeedText(self, text);  // retail forwards rdx (the text)
-        return self;
-    } catch (...) {
-        throw;
-    }
+extern "C" void* sub_14160e8b0(Parser* self /* src: GUESS (high) */, const char* text /* src: GUESS (high) */) throw(...) {
+    *(unsigned long long*)((Struct_14160e8b0_self*)self)->unk14 = 0;
+    *(unsigned long long*)((Struct_14160e8b0_self*)self)->unk1C = 0;
+    ((Struct_14160e8b0_self*)self)->unk28 = 0;
+    ((Struct_14160e8b0_self*)self)->unk30 = 0;
+    ((Struct_14160e8b0_self*)self)->unk38 = 0;
+    *(unsigned long long*)((Struct_14160e8b0_self*)self)->unk04 = 0;
+    ((Struct_14160e8b0_self*)self)->unk0C = 0x44D48000;
+    ((Struct_14160e8b0_self*)self)->unk10 = 0x42C80000;
+    ((Struct_14160e8b0_self*)self)->unk40 = 0;
+    MarkupParser_FeedText(self, text);  // retail forwards rdx (the text)
+    return self;
 }

@@ -15,14 +15,12 @@ struct Opaque_1411721d0_obj;
 
 extern "C" long long RefCountImpl_Release(void* p);  // 140cf3250
 
-extern "C" long long sub_1411721d0(Struct_1411721d0_slot* slot /* src: GUESS (medium) */) {
+extern "C" long long sub_1411721d0(Struct_1411721d0_slot* slot /* src: GUESS (medium) */) throw(...) {
     s64 result;
-    try {
+    {
         Opaque_1411721d0_obj* obj = (Opaque_1411721d0_obj*)slot->refObject;  // src: GUESS (medium)
         if (obj)
             return RefCountImpl_Release(obj);
         return result;
-    } catch (...) {
-        throw;
     }
 }

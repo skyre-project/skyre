@@ -9,24 +9,20 @@ extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
-extern "C" void* sub_140119270(ImageScroller* self, int freeFlag /* src: GUESS (medium) */) {
-    try {
-        *(void**)self = (void*)ImageScroller_vftable;
-        if (*(void**)&self->images) {
-            BSTArrayHeapAllocator_Deallocate((void**)((char*)&self->images));
-            *(int32_t*)&self->images.size = 0;
-        }
-        if (*(void**)&self->images) {
-            BSTArrayHeapAllocator_Deallocate((void**)((char*)&self->images));
-            *(int32_t*)&self->images.size = 0;
-        }
-        BSTArrayBase_dtor_e0ca0((char*)&self->images.size);
-        BSTArrayHeapAllocator_dtor((char*)&self->images);
-        self->Destruct();
-        if (freeFlag & 1)
-            operator_delete_sized((void*)self, 0xc0);
-    } catch (...) {
-        throw;
+extern "C" void* sub_140119270(ImageScroller* self, int freeFlag /* src: GUESS (medium) */) throw(...) {
+    *(void**)self = (void*)ImageScroller_vftable;
+    if (*(void**)&self->images) {
+        BSTArrayHeapAllocator_Deallocate((void**)((char*)&self->images));
+        *(int32_t*)&self->images.size = 0;
     }
+    if (*(void**)&self->images) {
+        BSTArrayHeapAllocator_Deallocate((void**)((char*)&self->images));
+        *(int32_t*)&self->images.size = 0;
+    }
+    BSTArrayBase_dtor_e0ca0((char*)&self->images.size);
+    BSTArrayHeapAllocator_dtor((char*)&self->images);
+    self->Destruct();
+    if (freeFlag & 1)
+        operator_delete_sized((void*)self, 0xc0);
     return (void*)self;
 }

@@ -1,24 +1,7 @@
-#include "global_names.h"
-// name: KeywordFormFactory::~KeywordFormFactory  // src: GUESS (confidence: medium) (atexit teardown restores vtables and unregisters form type 4 KYWD from the factory table)
-// sub_14174b120 -- atexit destructor of a static ConcreteFormFactory (DAT_14209a240, registered by the static
-// initialiser sub_14001ef60): restore the derived factory vtable, unregister form type 4 from the factory
-// table (sub_1401e2e40), then drop to the IFormFactory base vtable. Not a function head in the Ghidra/IDA
-// databases; generated from the bytes (same shape as sub_141749970).
-extern "C" {
-extern char vtbl_141855c10[];
-extern char vtbl_1417df350[];
-extern void* DAT_14209a240;
-void IFormFactory_UnregisterFormFactory(unsigned char formType);
-}
+// name: ConcreteFormFactory<BGSKeyword, 4>::~ConcreteFormFactory  // src: EXE (the vtable it sets is the one of ConcreteFormFactory<BGSKeyword, 4>, by its RTTI; called for the static object when the game ends)
+#include "form_factory.h"
 
-namespace {
-struct FactoryVptr {
-  ~FactoryVptr() { g_ConcreteFormFactory_BGSKeyword_4 = vtbl_1417df350; }
-};
-}
+extern "C" char DAT_141855c10[];
+extern "C" form_factory::Factory<4, ConcreteFormFactory_BGSKeyword_4_vftable> DAT_14209a240;
 
-extern "C" void sub_14174b120(void) {
-  g_ConcreteFormFactory_BGSKeyword_4 = vtbl_141855c10;
-  FactoryVptr base;
-  IFormFactory_UnregisterFormFactory(4);
-}
+extern "C" void sub_14174b120() throw(...) { g_ConcreteFormFactory_BGSKeyword_4.~Factory(); }

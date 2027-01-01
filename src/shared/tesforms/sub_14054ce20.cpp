@@ -10,15 +10,11 @@ struct Struct_14054ce20_self {
 static_assert(sizeof(Struct_14054ce20_self) == 0x18, "Struct_14054ce20_self layout");
 }
 struct RefObj;
-extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
+extern "C" void hkReferencedObject_RemoveReference(RefObj* obj) throw(...);  // 140aa2770
 
-extern "C" void sub_14054ce20(Struct_14054ce20_self* self) {
-    try {
-        RefObj* refObj = (RefObj*)self->havokObject;  // src: GUESS (medium) (passed to hkReferencedObject::RemoveReference)
-        if (refObj)
-            hkReferencedObject_RemoveReference(refObj);
-    } catch (...) {
-        throw;
-    }
+extern "C" void sub_14054ce20(Struct_14054ce20_self* self) noexcept {
+    RefObj* refObj = (RefObj*)self->havokObject;  // src: GUESS (medium) (passed to hkReferencedObject::RemoveReference)
+    if (refObj)
+        hkReferencedObject_RemoveReference(refObj);
     self->havokObject = 0;
 }

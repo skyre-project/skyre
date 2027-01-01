@@ -1,6 +1,8 @@
 // CombatBehaviorContextMelee: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorContextMelee.h
 #include "types/CombatBehaviorContextMelee.h"
+#include "types/CombatSearchLocation.h"
+#include "types/_nested.h"
 #include "types/IAnimationGraphManagerHolder.h"
 #include "types/CombatInventoryItem.h"
 #include "types/CombatAimController.h"
@@ -166,21 +168,6 @@ struct Struct_1408b7a60_combatCtl {
 };
 static_assert(sizeof(Struct_1408b7a60_combatCtl) == 0xD8, "Struct_1408b7a60_combatCtl layout");
 }
-namespace {
-// Struct_1408b7a60_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1408b7a60_self {
-    float reach;                        // 00  src: GUESS (low)
-    int attackType;                          // 04  src: GUESS (medium)
-    unsigned long long lastAttackTime;           // 08  src: GUESS (low)
-    unsigned long long unk10;           // 10
-    unsigned char entries[0x10];          // 18  src: GUESS (medium)
-    unsigned char entryCount[0x8];           // 28  src: GUESS (medium)
-    unsigned int extraReach;                 // 30  src: GUESS (low)
-    float weaponSpeedScale;                        // 34  src: GUESS (medium)
-    void* aimController;                        // 38  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408b7a60_self) == 0x40, "Struct_1408b7a60_self layout");
-}
 extern "C" FixedStrings* FixedStrings_GetSingleton(void);  // 1401544f0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
 extern "C" void* BGSEquipSlot_GetLeftHandSlot(void);  // 14038fa30
@@ -245,7 +232,6 @@ extern "C" float DAT_1420a18b8;
 extern "C" float DAT_1420a18d0;
 extern "C" char* DAT_1431df300;
 // 1402676c0
-struct Struct_1408c78c0;
 extern "C" float Actor_GetCurrentMovementSpeed_Process(char* a);  // 1406af0d0
 extern "C" bool sub_140869540(char* self, float* segStart, float* segEnd, float a4, float maxDist);
 extern "C" float CombatUtilities_CalculateMeleeDistanceSquared(void** a1, float* a2, void** a3, float* a4);  // 14086a7b0
@@ -290,7 +276,7 @@ struct RefHolder {
 };
 
 __forceinline char CallCheck563180(void* a1, void* a2, float a3) {
-    return ((CombatController*)a1)->CheckMovement((Struct_1408c78c0*)a2, a3);
+    return ((CombatController*)a1)->CheckMovement((CombatSearchLocation*)a2, a3);
 }
 
 }
@@ -890,7 +876,7 @@ struct CandEntry {
 // Written by hand from the asm (draft fk05 as a guide; its array-member "destructors" were invented).
 char* CombatBehaviorContextMelee::Construct_1408b7a60(CombatInventoryItem* attackData /* src: GUESS (medium) */, int kindArg /* src: GUESS (medium) */) {
     SKD_FN(1408b7a60);
-    Struct_1408b7a60_self* self /* src: GUESS (high) */ = (Struct_1408b7a60_self*)this;
+    CombatBehaviorContextMelee* self /* src: GUESS (high) */ = (CombatBehaviorContextMelee*)this;
     *(uint32_t*)self = 0xBF800000;
     self->attackType = kindArg;
     self->lastAttackTime = 0xFFFFFFFFFF7FFFFFull;
@@ -1041,7 +1027,7 @@ bool CombatBehaviorContextMelee::CheckAttack(void* query__p) {
     }
 
     float mat[10];
-    float* m = (float*)srcActor->GetOrientation((Struct_1402da3d0*)mat);  // src: GUESS (low)
+    float* m = (float*)srcActor->GetOrientation((clib::NiMatrix3*)mat);  // src: GUESS (low)
     float vx = query->hitOffsetX;  // src: GUESS (low)
     float vy = query->hitOffsetY;  // src: GUESS (low)
     float vz = query->hitOffsetZ;  // src: GUESS (low)

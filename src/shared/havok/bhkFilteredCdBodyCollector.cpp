@@ -39,19 +39,15 @@ extern "C" unsigned long long hkpAllCdBodyPairCollector_addCdBodyPair(void* self
 // sub_1406d0850: conditional release of a1 via flag bits in a2 (bit0 gate, bit2 direct path, else TLS-vtable dispatch)
 bhkFilteredCdBodyCollector* bhkFilteredCdBodyCollector::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1406d0850);
-    try {
-        bhkFilteredCdBodyCollector_dtor(this);
-        if ((flags & 1) != 0) {
-            if ((flags & 4) != 0) {
-                crt_global_delete(this, 0x220);
-            } else if (this) {
-                // TLS slot holds a per-thread context; slot 11 is the dispatch object
-                void* tlsCtx = ((void**)TlsGetValue(hkMemoryRouter_s_memoryRouter))[11];  // src: GUESS (low)
-                (*(void (**)(void*, void*, unsigned int))(*(char**)tlsCtx + 0x10))(tlsCtx, this, 0x220);
-            }
+    bhkFilteredCdBodyCollector_dtor(this);
+    if ((flags & 1) != 0) {
+        if ((flags & 4) != 0) {
+            crt_global_delete(this, 0x220);
+        } else if (this) {
+            // TLS slot holds a per-thread context; slot 11 is the dispatch object
+            void* tlsCtx = ((void**)TlsGetValue(hkMemoryRouter_s_memoryRouter))[11];  // src: GUESS (low)
+            (*(void (**)(void*, void*, unsigned int))(*(char**)tlsCtx + 0x10))(tlsCtx, this, 0x220);
         }
-    } catch (...) {
-        throw;
     }
     return this;
 }

@@ -18,25 +18,21 @@ struct Struct_140132500_a3 {
 };
 static_assert(sizeof(Struct_140132500_a3) == 0x40, "Struct_140132500_a3 layout");
 }
-extern "C" void sub_140132500(void* allocator /* src: GUESS (medium) */, Struct_140132500_a2* out /* src: GUESS (medium) */, Struct_140132500_a3* other /* src: GUESS (low) */) {
+extern "C" void sub_140132500(void* allocator /* src: GUESS (medium) */, Struct_140132500_a2* out /* src: GUESS (medium) */, Struct_140132500_a3* other /* src: GUESS (low) */) throw(...) {
   (void)allocator;
-  try {
     out->target = 0;
     void* v = other->target;
     if (v) {
-      if (v == other) {
-        out->target = (*(void* (**)(void*))(*(char**)v + 8))(v);
-        void* w = other->target;
-        if (w) {
-          (*(void (**)(void*, bool))(*(char**)w + 0x20))(w, w != other);
-          other->target = 0;
-        }
-      } else {
-        out->target = v;
-        other->target = 0;
-      }
+  if (v == other) {
+    out->target = (*(void* (**)(void*))(*(char**)v + 8))(v);
+    void* w = other->target;
+    if (w) {
+      (*(void (**)(void*, bool))(*(char**)w + 0x20))(w, w != other);
+      other->target = 0;
     }
-  } catch (...) {
-    throw;
+  } else {
+    out->target = v;
+    other->target = 0;
   }
+    }
 }

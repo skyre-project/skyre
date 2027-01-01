@@ -112,8 +112,8 @@ struct NiKeyframeManager : public NiTimeController {
     SKD_METHOD NiKeyframeManager* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140f7dfa0
     SKD_METHOD char Add(NiSequence* refObj /* src: FO4_PDB */ /* src: GUESS (medium) */); // sub_140f7dc10
     SKD_METHOD unsigned char Add_140f7db10(long long id /* src: GUESS (low) */, const char* name /* src: GUESS (medium) */, unsigned int flags /* src: GUESS (low) */); // sub_140f7db10
-    static SKD_METHOD NiKeyframeManager* Construct_140f7d930(); // sub_140f7d930
-    static SKD_METHOD NiKeyframeManager* Construct_140f7dc40(); // sub_140f7dc40
+    static __declspec(noinline) NiKeyframeManager* Construct_140f7d930(); // sub_140f7d930
+    static __declspec(noinline) NiKeyframeManager* Construct_140f7dc40(); // sub_140f7dc40
 };
 
 static_assert(sizeof(NiKeyframeManager) == 0x70, "NiKeyframeManager layout");

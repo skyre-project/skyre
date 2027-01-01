@@ -1,5 +1,6 @@
 // MovementPathManagerAgentLoadedAreaMonitor: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MovementPathManagerAgentLoadedAreaMonitor.h
+#include "static_fixed_name.h"
 #include "types/BSPathingCell.h"
 #include "types/IMovementState.h"
 #include "types/MovementPathManagerAgent.h"
@@ -112,10 +113,6 @@ extern "C" char DAT_143351040[];
 extern "C" int DAT_143351048;
 extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" void dtor_1417b74b0(void);
-extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);
-extern "C" int crt_atexit(void (*func)(void));
-extern "C" void crt_Init_thread_footer(void* guard);
-extern "C" void crt_Init_thread_header(void* guard);
 
 // sub_141227560  name: MovementPathManagerAgentLoadedAreaMonitor::MovementPathManagerAgentLoadedAreaMonitor  // src: FO4_PDB (??0MovementPathManagerAgentLoadedAreaMonitor@@QEAA@XZ, matched within its source file (tools: small pool), confidence: medium: score 12.4, gap 5.6)
 MovementPathManagerAgentLoadedAreaMonitor* MovementPathManagerAgentLoadedAreaMonitor::Construct() {
@@ -299,22 +296,9 @@ int64_t MovementPathManagerAgentLoadedAreaMonitor::LoadGame_141227a20(PathingStr
 }
 
 // sub_141227650  name: MovementPathManagerAgentLoadedAreaMonitor::GetLoadedAreaName  // src: GUESS (confidence: medium) (function-local static BSFixedString "Loaded Area Monitor")
-// sub_141227650: function-local static "Loaded Area Monitor" accessor (thread-safe static init, guard 143351048).
 // static
 void* MovementPathManagerAgentLoadedAreaMonitor::GetLoadedAreaName() {
     SKD_FN(141227650);
-    try {
-        // Fast path: this thread's epoch has already seen the initialized static.
-        if (MovementPathManagerAgentLoadedAreaMonitor_GetLoadedAreaName_guard <= _Init_thread_epoch)
-            return MovementPathManagerAgentLoadedAreaMonitor_GetLoadedAreaName_static_data;
-        crt_Init_thread_header(&MovementPathManagerAgentLoadedAreaMonitor_GetLoadedAreaName_guard);
-        if (MovementPathManagerAgentLoadedAreaMonitor_GetLoadedAreaName_guard != -1)
-            return MovementPathManagerAgentLoadedAreaMonitor_GetLoadedAreaName_static_data;
-        BSFixedString_ctor_b0f90(MovementPathManagerAgentLoadedAreaMonitor_GetLoadedAreaName_static_data, "Loaded Area Monitor");
-        crt_atexit(dtor_1417b74b0);
-        crt_Init_thread_footer(&MovementPathManagerAgentLoadedAreaMonitor_GetLoadedAreaName_guard);
-        return MovementPathManagerAgentLoadedAreaMonitor_GetLoadedAreaName_static_data;
-    } catch (...) {
-        throw;
-    }
+    static StaticFixedName name("Loaded Area Monitor");
+    return (void*)&name;
 }

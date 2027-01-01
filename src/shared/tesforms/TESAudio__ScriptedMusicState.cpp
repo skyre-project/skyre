@@ -43,15 +43,6 @@ struct FullObj : BasePart {
 };
 }
 namespace {
-// Struct_1405ea0c0_self: a record only this function uses, as far as it is known; src: SHAPE (used as TESAudio::ScriptedMusicState by the code it comes from or goes to, field names from there)
-struct Struct_1405ea0c0_self {
-    unsigned char _pad_0[0x10];
-    unsigned char musicTypeCapacity[0x18];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESAudio__ScriptedMusicState)
-    unsigned int currentTypesSize;                 // 28
-};
-static_assert(sizeof(Struct_1405ea0c0_self) == 0x2C, "Struct_1405ea0c0_self layout");
-}
-namespace {
 // Struct_1405ea0c0_entryArr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405ea0c0_entryArr {
     int capacity;  // 00  src: GUESS (medium)
@@ -78,7 +69,7 @@ TESAudio__ScriptedMusicState* TESAudio__ScriptedMusicState::sub_1405eaf70(unsign
 // sub_1405ea0c0: serializes small-buffer pointer array at self + 0x10 into stream
 void TESAudio__ScriptedMusicState::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */, __int64 aw3 /* src: GUESS (low) */, __int64 aw4 /* src: GUESS (low) */) {
     SKD_FN(1405ea0c0);
-    Struct_1405ea0c0_self* self = (Struct_1405ea0c0_self*)this;
+    TESAudio__ScriptedMusicState* self = (TESAudio__ScriptedMusicState*)this;
     Struct_1405ea0c0_entryArr* entryArr = (Struct_1405ea0c0_entryArr*)&self->musicTypeCapacity;  // src: GUESS (low) inline array at +0x10
     uint32_t count = entryArr ? self->currentTypesSize : 0;  // src: GUESS (medium) element count at +0x28
     buf->SaveVariableSizedValue(count, (void*)aw3, (void*)aw4);

@@ -440,43 +440,39 @@ void** LoadOrderArchive::UpdateNodes(float f /* src: GUESS (medium) */) {
 // LoadOrderArchive dtor: reset vptr, release members at +0x58/+0xe8/+0xc0/+0x80/+0x68, tail-call base dtor sub_1415e7980.
 void LoadOrderArchive::Destruct() {
     SKD_FN(141618840);
-    try {
-        (*(void**)this) = LoadOrderArchive_vftable;
-        Sizing_mpSizer_DeleteAllChildren((char*)this->bottomBar);
-        long long arrayBlock = (long long)(*(void**)&this->unkE8);  // src: GUESS (medium) array block pointer at +0xe8
-        if (arrayBlock) {
-            unsigned entryCount = this->unkE8.size;  // src: GUESS (medium) entry count
-            if (entryCount) {
-                long long* entryCursor = (long long*)(arrayBlock + 8);  // src: GUESS (low) entry cursor
-                size_t remaining = entryCount;  // src: GUESS (low) remaining entries
-                do {
-                    if (*entryCursor)
-                        SharedPtrControlBlock_Decref((void*)*entryCursor);
-                    entryCursor += 2;
-                    --remaining;
-                } while (remaining);
-            }
-            BSTArrayHeapAllocator_Deallocate((void**)&this->unkE8);
-            this->unkE8.size = 0;
+    (*(void**)this) = LoadOrderArchive_vftable;
+    Sizing_mpSizer_DeleteAllChildren((char*)this->bottomBar);
+    long long arrayBlock = (long long)(*(void**)&this->unkE8);  // src: GUESS (medium) array block pointer at +0xe8
+    if (arrayBlock) {
+        unsigned entryCount = this->unkE8.size;  // src: GUESS (medium) entry count
+        if (entryCount) {
+            long long* entryCursor = (long long*)(arrayBlock + 8);  // src: GUESS (low) entry cursor
+            size_t remaining = entryCount;  // src: GUESS (low) remaining entries
+            do {
+                if (*entryCursor)
+                    SharedPtrControlBlock_Decref((void*)*entryCursor);
+                entryCursor += 2;
+                --remaining;
+            } while (remaining);
         }
-        ReleaseEntryArray_0bf00(&this->unkE8);
-        char* bufferStart = (char*)this->buttons;  // src: GUESS (medium) buffer start
-        if (bufferStart) {
-            if ((((size_t)this->buttonsCapacityEnd - (size_t)bufferStart) & ~(size_t)7) >= 0x1000) {
-                if ((size_t)(bufferStart - *(char**)(bufferStart - 8) - 8) > 0x1f)
-                    _invalid_parameter_noinfo_noreturn();
-                bufferStart = *(char**)(bufferStart - 8);
-            }
-            ((void (*)(char*))operator_delete_sized)(bufferStart);
-            this->buttons = NULL;
-            this->buttonsEnd = NULL;
-            this->buttonsCapacityEnd = NULL;
-        }
-        DestroyElementVector(&this->unk80);
-        DestroyElementVector(&this->entries);
-    } catch (...) {
-        throw;
+        BSTArrayHeapAllocator_Deallocate((void**)&this->unkE8);
+        this->unkE8.size = 0;
     }
+    ReleaseEntryArray_0bf00(&this->unkE8);
+    char* bufferStart = (char*)this->buttons;  // src: GUESS (medium) buffer start
+    if (bufferStart) {
+        if ((((size_t)this->buttonsCapacityEnd - (size_t)bufferStart) & ~(size_t)7) >= 0x1000) {
+            if ((size_t)(bufferStart - *(char**)(bufferStart - 8) - 8) > 0x1f)
+                _invalid_parameter_noinfo_noreturn();
+            bufferStart = *(char**)(bufferStart - 8);
+        }
+        ((void (*)(char*))operator_delete_sized)(bufferStart);
+        this->buttons = NULL;
+        this->buttonsEnd = NULL;
+        this->buttonsCapacityEnd = NULL;
+    }
+    DestroyElementVector(&this->unk80);
+    DestroyElementVector(&this->entries);
     this->UI_element::Destruct();
 }
 

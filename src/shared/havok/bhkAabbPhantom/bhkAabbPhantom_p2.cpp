@@ -9,6 +9,7 @@
 #include "types/bhkAabbPhantom.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 extern "C" unsigned DAT_14369a278;
 extern "C" int DAT_143337898;
 extern "C" int DAT_1433378b0;
@@ -20,24 +21,29 @@ extern "C" char DAT_141827460[];
 extern "C" char vtbl_1418272c0[];
 extern "C" char vtbl_141827460[];
 
-// sub_1410832e0  name: bhkAabbPhantom::Create  // src: GUESS (confidence: medium) (allocates 0x30 bytes, runs base then derived ctor, sets vtables, returns object or null)
-// sub_1410832e0: allocate and construct a bhkAabbPhantom (0x30 bytes) under a TLS tag scope; returns it or null.
-// static
-bhkAabbPhantom* bhkAabbPhantom::Create_1410832e0() {
-    SKD_FN(1410832e0);
-    unsigned* slot = &tls_memContext;  // src: GUESS (medium) per-thread tag slot
-    AutoMemContext tag(MC_HAVOK_PHANTOM);  // src: GUESS (medium) RAII restore of tag slot
-    bhkAabbPhantom* phantom = (bhkAabbPhantom*)MemoryManager::Instance().Allocate(0x30ull, 0u, false);  // src: GUESS (medium) allocation is a bhkAabbPhantom
-    if (phantom) {
-        phantom->Construct();
+MADE_BY(bhkWorldObject, 0x30, 141047aa0);
+namespace made {
+namespace {
+struct bhkAabbPhantom : bhkWorldObject {
+    __forceinline bhkAabbPhantom() {
+        ::bhkAabbPhantom* phantom = (::bhkAabbPhantom*)this;
         (*(void**)phantom) = bhkPhantom_vftable;
         ++bhkPhantom_iCount;
         (*(void**)phantom) = bhkAabbPhantom_vftable;
         ++bhkAabbPhantom_iCount;
         ((char*)phantom)[0x28] = 0;  // byte store to the first byte of unk28
-        return phantom;
     }
-    return nullptr;
+};
+}
+}  // namespace made
+
+// sub_1410832e0  name: bhkAabbPhantom::Create  // src: GUESS (confidence: medium) (allocates 0x30 bytes, runs base then derived ctor, sets vtables, returns object or null)
+// sub_1410832e0: allocate and construct a bhkAabbPhantom (0x30 bytes) under a TLS tag scope; returns it or null.
+// static
+bhkAabbPhantom* bhkAabbPhantom::Create_1410832e0() {
+    SKD_FN(1410832e0);
+    AutoMemContext context(MC_HAVOK_PHANTOM);
+    return (bhkAabbPhantom*)new made::bhkAabbPhantom;
 }
 
 // sub_141083a30  name: bhkAabbPhantom::Create  // src: GUESS (confidence: high) (0x30 alloc, bhkPhantom and bhkAabbPhantom vtbl chain)

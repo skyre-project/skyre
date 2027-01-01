@@ -2,6 +2,7 @@
 // Layout: types/PlayerCharacter.h
 // Part 4: methods whose helper headers / declarations cannot share a translation unit with PlayerCharacter.cpp.
 #include "mem_context.h"
+struct BipedAnim;
 #include "record_of.h"
 #include "types/BGSSaveLoadManager.h"
 #include "polymorphic_object.h"
@@ -26,7 +27,6 @@
 #include "types/UIMessageQueue.h"
 #include "types/InterfaceStrings.h"
 #include "skd_ints.h"
-#include "types/Struct_14021f3b0.h"
 #include "types/TESBoundObject.h"
 #include "types/NiPoint3.h"
 #include "types/MemoryManager.h"
@@ -47,7 +47,6 @@
 #include "scatter_body.h"  // SCATTER_BODY: the BSTScatterTableBody (+8) of a BSTScatterTable member
 #include "types/TESWorldSpace.h"
 #include "types/TES.h"
-#include "types/Struct_1401bb0c0.h"
 #include "types/PlayerRegionState.h"
 #include "types/BSHandleRefObject.h"
 #include "types/PlayerControls.h"
@@ -60,7 +59,7 @@
 #include "types/ControlMap.h"
 #include "types/TESObject.h"
 #include "types/Struct_1403546c0.h"
-#include "types/Struct_14074cec0.h"
+#include "types/Crime.h"
 #include "types/Struct_1407e16e0.h"
 #include "types/Struct_1402cdb80.h"
 #include "types/Struct_14073b010.h"
@@ -605,7 +604,7 @@ extern "C" TES* DAT_1432303b8;
 extern "C" PlayerRegionState* DAT_1421a36f0;
 extern "C" void* DAT_1420acc20;
 extern "C" bool TESWorldSpace_TestFlagsBit2(char* a);  // 14030dc30
-extern "C" void SendHUDMessage_ShowHUDMessage(const char* text, Struct_1401bb0c0* ctx, bool dedupe);  // 140991a30
+extern "C" void SendHUDMessage_ShowHUDMessage(const char* text, const char* ctx, bool dedupe);  // 140991a30
 extern "C" bool PlayerRegionState_TestPointInRegions(void* a, void* b);  // 1407798f0
 extern "C" void PlayerCharacter_SetLastKnownGoodPosition(void* self);  // 140748650
 namespace {
@@ -1153,7 +1152,7 @@ extern "C" char HashMap_InsertOrAssign_66180(char* map, unsigned* key, long long
 extern "C" char BSScatterTable_Insert_664b0(char* map, unsigned long long* key, unsigned* value);  // 1407664b0
 extern "C" char BSTScatterTable_u64_u16_4_insert(char* a1, void* a2, void* a3, void* a4);  // 140766670
 extern "C" void PlayerRegionState_LoadGame(char* self, BGSLoadGameBuffer* buffer);  // 140779a10
-extern "C" Struct_14074cec0* ProcessLists_GetCrimeByIndex(void* self, int bucket, uint16_t index);  // 1407828c0
+extern "C" Crime* ProcessLists_GetCrimeByIndex(void* self, int bucket, uint16_t index);  // 1407828c0
 extern "C" void* PlayerCharacter_LoadSkillData(Struct_14073b010* dataPtr, BGSLoadGameBuffer* self);  // 14078e780
 extern "C" void* FindEntryByKey_541f0(void* self, unsigned key);  // 1408541f0
 extern "C" void PlayerCamera_LoadGame(char* self, BGSLoadGameBuffer* stream);  // 1408fbbf0
@@ -1249,14 +1248,6 @@ static_assert(sizeof(Struct_1407543b0_container_2) == 0xB0, "Struct_1407543b0_co
 }
 namespace {
 struct Struct_1407543b0_container;
-}
-namespace {
-// Struct_1407543b0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407543b0_self {
-    unsigned char _pad_0[0x40];
-    Struct_1407543b0_container* baseForm;  // 40  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407543b0_self) == 0x48, "Struct_1407543b0_self layout");
 }
 namespace {
 // Struct_1407543b0_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -3545,8 +3536,8 @@ unsigned int PlayerCharacter::LoadGame_14074e600(BGSLoadGameBuffer* loadBuffer /
 // sub_1407543b0  name: PlayerCharacter::SetPlayerStartSpells  // src: FO4_PDB (?SetPlayerStartSpells@PlayerCharacter@@QEAAXXZ, matched within its source file (tools: small pool), confidence: medium: score 10.3, gap 10.0)
 void PlayerCharacter::SetPlayerStartSpells() {
     SKD_FN(1407543b0);
-    Struct_1407543b0_self* self /* src: GUESS (medium) */ = (Struct_1407543b0_self*)this;
-    Struct_1407543b0_container_2* container = (Struct_1407543b0_container_2*)self->baseForm;  // src: GUESS (medium) (object at self+0x40)
+    PlayerCharacter* self /* src: GUESS (medium) */ = (PlayerCharacter*)this;
+    Struct_1407543b0_container_2* container = (Struct_1407543b0_container_2*)(*(Struct_1407543b0_container**)&self->data);  // src: GUESS (medium) (object at self+0x40)
     if (container) {
         EffectSettingCollection_ClearKnownEffects();  // ClearAllPlayerKnownForms
         unsigned index = 0;  // src: GUESS (high) (loop counter into entry list)

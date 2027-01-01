@@ -51,7 +51,7 @@ struct InventoryChanges {
     SKD_METHOD void VisitInventory(InventoryChanges__IItemChangeVisitor* visitor /* src: GUESS (medium) */); // sub_1402372c0
     SKD_METHOD void VisitWornItems(void* visitor /* src: GUESS (high) */); // sub_140237300
     SKD_METHOD void RemoveFavorite(void** keyRef /* src: GUESS (low) */, char* extraNode /* src: GUESS (medium) */); // sub_140237a20
-    SKD_METHOD long long GetArmorInSlot(int slot /* src: GUESS (high) */); // sub_140239820
+    __declspec(noinline) long long GetArmorInSlot(int slot /* src: GUESS (high) */); // sub_140239820
     SKD_METHOD float RemoveAllItems(void* b, TESObjectREFR* c, unsigned char d, unsigned char e, unsigned char f); // sub_140239e60
     SKD_METHOD float GetInventoryWeight();              // sub_14023b710
     SKD_METHOD long long* InitLeveledItems();           // sub_14023c380

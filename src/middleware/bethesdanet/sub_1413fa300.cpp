@@ -12,44 +12,40 @@ struct SmallVec {
     unsigned long long inl[1];
 };
 
-extern "C" SmallVec* sub_1413fa300(SmallVec* self /* src: GUESS (medium) */, SmallVec* object /* src: GUESS (low) */) {
-    try {
-        self->b = 0;
-        self->e = 0;
-        self->c = 0;
-        self->n = 0;
-        _ReadWriteBarrier();
-        if (self->b != self->e)
-            self->e = self->b;
-        self->n = 0;
-        if (object->e == object->b) {
-            unsigned long long i = 0;
-            if (object->n) {
-                unsigned long long* dst = self->inl;
-                do {
-                    *dst = *(unsigned long long*)((char*)dst + ((char*)object - (char*)self));
-                    ++i;
-                    ++dst;
-                } while (i < object->n);
-            }
-            self->n = object->n;
-            if (object->b != object->e)
-                object->e = object->b;
-            object->n = 0;
-        } else {
-            if (self != object) {
-                self->b = object->b;
-                self->e = object->e;
-                self->c = object->c;
-                object->b = 0;
-                object->e = 0;
-                object->c = 0;
-            }
-            self->n = object->n;
-            object->n = 0;
+extern "C" SmallVec* sub_1413fa300(SmallVec* self /* src: GUESS (medium) */, SmallVec* object /* src: GUESS (low) */) throw(...) {
+    self->b = 0;
+    self->e = 0;
+    self->c = 0;
+    self->n = 0;
+    _ReadWriteBarrier();
+    if (self->b != self->e)
+        self->e = self->b;
+    self->n = 0;
+    if (object->e == object->b) {
+        unsigned long long i = 0;
+        if (object->n) {
+            unsigned long long* dst = self->inl;
+            do {
+                *dst = *(unsigned long long*)((char*)dst + ((char*)object - (char*)self));
+                ++i;
+                ++dst;
+            } while (i < object->n);
         }
-        return self;
-    } catch (...) {
-        throw;
+        self->n = object->n;
+        if (object->b != object->e)
+            object->e = object->b;
+        object->n = 0;
+    } else {
+        if (self != object) {
+            self->b = object->b;
+            self->e = object->e;
+            self->c = object->c;
+            object->b = 0;
+            object->e = 0;
+            object->c = 0;
+        }
+        self->n = object->n;
+        object->n = 0;
     }
+    return self;
 }

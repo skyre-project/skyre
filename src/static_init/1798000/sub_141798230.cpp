@@ -8,13 +8,9 @@ extern "C" void ReleaseRefCountedEntries_bd730(void*, bool);  // 1406bd730
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 
 // Registers world-post-simulation listener vtable and returns it.
-extern "C" void** sub_141798230() {
-    try {
-        ReleaseRefCountedEntries_bd730(DAT_1420b6cc8, true);
-        BSTArrayBase_dtor_e0ca0(DAT_1420b6dc0);
-        g_NavmeshMovementPostPhysicsListener = (void*)hkpWorldPostSimulationListener_vftable;
-    } catch (...) {
-        throw;
-    }
+extern "C" void** sub_141798230() throw(...) {
+    ReleaseRefCountedEntries_bd730(DAT_1420b6cc8, true);
+    BSTArrayBase_dtor_e0ca0(DAT_1420b6dc0);
+    g_NavmeshMovementPostPhysicsListener = (void*)hkpWorldPostSimulationListener_vftable;
     return (void**)hkpWorldPostSimulationListener_vftable;
 }

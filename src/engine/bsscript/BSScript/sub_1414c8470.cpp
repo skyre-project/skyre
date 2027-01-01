@@ -1,6 +1,7 @@
 // name: BSScript::Internal::`anonymous namespace'::WriteObjectTableEntryFunctor::operator()  // src: LE_MAP (??RWriteObjectTableEntryFunctor@?A0x961a2929@Internal@BSScript@@QAE?AW4ForEachResult@BSContainer@@ABVAttachedScript@23@@Z, LE matcher string_inl candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
 // sub_1414c8470: writes a Papyrus script object table entry to the save game stream
 #include "mem_context.h"
+#include "types/BSStorageDefs__StreamBuffer.h"
 #include "types/BSScript__IHandleReaderWriter.h"
 #include "types/BSScript__Internal__WritableStringTable.h"
 #include "types/BSScript__IVMSaveLoadInterface.h"
@@ -132,7 +133,7 @@ extern "C" unsigned int sub_1414c8470(Struct_1414c8470_ctx* ctx /* src: GUESS (l
                 BSMemStorage* buf = (BSMemStorage*)stream->streamBuffer;
                 uint8_t* dst = (uint8_t*)buf->streamBuffer;
                 *dst = byteVal;
-                buf->streamBuffer = (Struct_140ec2310*)(dst + 1);
+                buf->streamBuffer = (BSStorageDefs__StreamBuffer*)(dst + 1);
                 written = 1;
             }
         } else {

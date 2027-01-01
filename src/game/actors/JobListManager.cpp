@@ -559,21 +559,17 @@ int JobListManager::CombatAndMagic() {
     SKD_FN(1406e5420);
     char* handle;  // src: GUESS (low)
     char scope[8];  // src: GUESS (low)
-    try {
-        handle = JobListManager_GetJobList((char*)2);
-        ((char* (*)(void*, void*))sub_140ebb430)(scope, handle);
-        sub_140851f50((*(char**)&pCombatManager), handle);
-        ((void (*)(void* self))sub_140ebb440)(scope);
-        BSJobs_JobList_Submit(handle, 0, 0);
-        TaskGroupHandle_Wait(handle);
-        sub_140ebb260(handle);
-        // bracket the global call with state 10 and state 11
-        BSThreadStagesManager_SetThreadStage(10);
-        ProcessLists_RunActorMagicUpdates((*(ProcessLists_1406e5420**)&ProcessLists_pInstance));
-        return BSThreadStagesManager_SetThreadStage(11);
-    } catch (...) {
-        throw;
-    }
+    handle = JobListManager_GetJobList((char*)2);
+    ((char* (*)(void*, void*))sub_140ebb430)(scope, handle);
+    sub_140851f50((*(char**)&pCombatManager), handle);
+    ((void (*)(void* self))sub_140ebb440)(scope);
+    BSJobs_JobList_Submit(handle, 0, 0);
+    TaskGroupHandle_Wait(handle);
+    sub_140ebb260(handle);
+    // bracket the global call with state 10 and state 11
+    BSThreadStagesManager_SetThreadStage(10);
+    ProcessLists_RunActorMagicUpdates((*(ProcessLists_1406e5420**)&ProcessLists_pInstance));
+    return BSThreadStagesManager_SetThreadStage(11);
 }
 
 // sub_1406e55a0  name: JobListManager::RagdollPostPhysics  // src: GUESS (confidence: high) (the exe's job table gives this function the text "Ragdoll post physics"; the class is Fallout 4's name for these jobs)
@@ -727,21 +723,17 @@ void JobListManager::AnimatedCellObjectUpdate(void* self__p) {
     SKD_FN(1406e6310);
     Opaque_1406e6310_self* self /* src: GUESS (medium) */ = (Opaque_1406e6310_self*)self__p;
     char outBuf[8];  // src: GUESS (low) out-param filled by sub_140ebb430
-    try {
-        // sub_14066c250 = UpdateAndReleaseGlobalObjects
-        sub_14066c250((char*)self);
-        Opaque_1406e6310_newObj* newObj = (Opaque_1406e6310_newObj*)JobListManager_GetJobList((char*)6);  // src: GUESS (medium) object created by helper
-        ((char* (*)(void*, void*))sub_140ebb430)(outBuf, newObj);
-        // sub_14066c370 = BSDeferredRefQueue::FlushPendingReleases
-        BSDeferredRefQueue_FlushPendingReleases((char*)newObj);
-        ((void (*)(void* self))sub_140ebb440)(outBuf);
-        BSJobs_JobList_Submit(newObj, nullptr, nullptr);
-        TaskGroupHandle_Wait(newObj);
-        sub_140ebb260(newObj);
-        // sub_1401a18a0 = TESForm::GetRelevantCell
-        if (!bTaskletCellTransformsUpdate_General)
-            TES_UpdateDeferredCellAnimationTransforms(g_tes);
-    } catch (...) {
-        throw;
-    }
+    // sub_14066c250 = UpdateAndReleaseGlobalObjects
+    sub_14066c250((char*)self);
+    Opaque_1406e6310_newObj* newObj = (Opaque_1406e6310_newObj*)JobListManager_GetJobList((char*)6);  // src: GUESS (medium) object created by helper
+    ((char* (*)(void*, void*))sub_140ebb430)(outBuf, newObj);
+    // sub_14066c370 = BSDeferredRefQueue::FlushPendingReleases
+    BSDeferredRefQueue_FlushPendingReleases((char*)newObj);
+    ((void (*)(void* self))sub_140ebb440)(outBuf);
+    BSJobs_JobList_Submit(newObj, nullptr, nullptr);
+    TaskGroupHandle_Wait(newObj);
+    sub_140ebb260(newObj);
+    // sub_1401a18a0 = TESForm::GetRelevantCell
+    if (!bTaskletCellTransformsUpdate_General)
+        TES_UpdateDeferredCellAnimationTransforms(g_tes);
 }

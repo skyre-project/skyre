@@ -3,12 +3,8 @@
 #include "types/GFxMovieView.h"
 #include "global_names.h"  // global names
 extern "C" void* DAT_143204d18;
-extern "C" void sub_141790f10() {
-  try {
+extern "C" void sub_141790f10() noexcept {
     void* o = g_LoginMenu_loginMenu_dtor_7b830_ptr;
     if (o)
-      ((GFxMovieView*)o)->vtbl->Release((GFxMovieView*)o);  // class: GUESS (confidence: medium) (read, not recorded)
-  } catch (...) {
-    throw;
-  }
+  ((GFxMovieView*)o)->vtbl->Release((GFxMovieView*)o);  // class: GUESS (confidence: medium) (read, not recorded)
 }

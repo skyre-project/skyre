@@ -218,28 +218,24 @@ void MovementPathManagerArbiter::UpdateProcessingPath(Opaque_1411d4650_arg* cont
 // sub_1411d4e50: resolve a service via this+0x40 vtbl[3], build a refcounted handle, pass it to vtbl[2], release refs.
 void MovementPathManagerArbiter::SetStaticPathState(unsigned char key /* src: GUESS (low) */) {
     SKD_FN(1411d4e50);
-    try {
-        MovementControllerNPC* controller = this->registerInterface;  // src: GUESS (medium) (MovementControllerNPC at this+0x40)
-        if (!controller) return;
-        IMovementMessageInterface* service = (IMovementMessageInterface*)((char* (*)(char*, char*))(*(MovementControllerNPC_vtbl**)(controller))->GetInterface_3)((char*)controller, IMovementMessageInterface_TypeString);  // src: GUESS (low)
-        if (!service) return;
-        Opaque_1411d4e50_node* node = (Opaque_1411d4e50_node*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium) (0x18-byte refcounted block)
-        Struct_1411d4e50_handle* handle = (Struct_1411d4e50_handle*)(node ? MovementMessageSetStaticPath_ctor((char*)node, (char*)(uintptr_t)key) : 0);  // src: GUESS (medium)
-        if (handle)
-            _InterlockedIncrement((volatile long*)&handle->refCount);
-        Struct_1411d4e50_handleRef* handleRef = (Struct_1411d4e50_handleRef*)handle;  // src: GUESS (medium)
-        if (handle)
-            _InterlockedIncrement((volatile long*)&handle->refCount);
-        service->PostMessage(&handleRef);
-        char* releasedRef = (char*)handleRef;  // src: GUESS (medium)
-        if (handleRef && _InterlockedExchangeAdd((volatile long*)&handleRef->refCount, -1) == 1)
-            ((PolymorphicObject*)releasedRef)->DeletingDtor(1);
-        if (handle) {
-            if (_InterlockedExchangeAdd((volatile long*)&handle->refCount, -1) == 1)
-                ((PolymorphicObject*)handle)->DeletingDtor(1);
-        }
-    } catch (...) {
-        throw;
+    MovementControllerNPC* controller = this->registerInterface;  // src: GUESS (medium) (MovementControllerNPC at this+0x40)
+    if (!controller) return;
+    IMovementMessageInterface* service = (IMovementMessageInterface*)((char* (*)(char*, char*))(*(MovementControllerNPC_vtbl**)(controller))->GetInterface_3)((char*)controller, IMovementMessageInterface_TypeString);  // src: GUESS (low)
+    if (!service) return;
+    Opaque_1411d4e50_node* node = (Opaque_1411d4e50_node*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium) (0x18-byte refcounted block)
+    Struct_1411d4e50_handle* handle = (Struct_1411d4e50_handle*)(node ? MovementMessageSetStaticPath_ctor((char*)node, (char*)(uintptr_t)key) : 0);  // src: GUESS (medium)
+    if (handle)
+        _InterlockedIncrement((volatile long*)&handle->refCount);
+    Struct_1411d4e50_handleRef* handleRef = (Struct_1411d4e50_handleRef*)handle;  // src: GUESS (medium)
+    if (handle)
+        _InterlockedIncrement((volatile long*)&handle->refCount);
+    service->PostMessage(&handleRef);
+    char* releasedRef = (char*)handleRef;  // src: GUESS (medium)
+    if (handleRef && _InterlockedExchangeAdd((volatile long*)&handleRef->refCount, -1) == 1)
+        ((PolymorphicObject*)releasedRef)->DeletingDtor(1);
+    if (handle) {
+        if (_InterlockedExchangeAdd((volatile long*)&handle->refCount, -1) == 1)
+            ((PolymorphicObject*)handle)->DeletingDtor(1);
     }
 }
 
@@ -339,15 +335,11 @@ void MovementPathManagerArbiter::ClearPath(char flag /* src: GUESS (medium) */) 
 // sub_1411d56f0: if (*a1) { ed0(a1); a1[+0x10]=0; } ca0(a1+0x10); tail f30(a1)
 void MovementPathManagerArbiter::Destruct() {
     SKD_FN(1411d56f0);
-    try {
-        // Vtable is set: release the held object and clear its 32-bit slot at unk10.
-        if ((*(void**)this)) {
-            BSTArrayHeapAllocator_Deallocate((void**)this);
-            *(unsigned*)&this->movementState = 0;
-        }
-        ((void (*)(void*))BSTArrayBase_dtor_e0ca0)(&this->movementState);
-        BSTArrayHeapAllocator_dtor(this);
-    } catch (...) {
-        throw;
+    // Vtable is set: release the held object and clear its 32-bit slot at unk10.
+    if ((*(void**)this)) {
+        BSTArrayHeapAllocator_Deallocate((void**)this);
+        *(unsigned*)&this->movementState = 0;
     }
+    ((void (*)(void*))BSTArrayBase_dtor_e0ca0)(&this->movementState);
+    BSTArrayHeapAllocator_dtor(this);
 }

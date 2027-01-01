@@ -7,7 +7,7 @@
 #include "skd.h"
 
 struct VCombatObject {
-    SKD_METHOD char* Construct_1408da690();             // sub_1408da690
+    __declspec(noinline) char* Construct_1408da690();             // sub_1408da690
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     void* unk00;                             // 00

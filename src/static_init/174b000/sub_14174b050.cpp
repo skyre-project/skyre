@@ -1,24 +1,7 @@
-#include "global_names.h"
-// name: ConcreteFormFactory::AtExitDestructor  // src: GUESS (confidence: medium) (restores derived vtable, unregisters form type 0x78 via sub_1401e2e40, then resets base vtable)
-// sub_14174b050 -- atexit destructor of a static ConcreteFormFactory (DAT_14209a210, registered by the static
-// initialiser sub_14001ee70): restore the derived factory vtable, unregister form type 0x78 from the factory
-// table (sub_1401e2e40), then drop to the IFormFactory base vtable. Not a function head in the Ghidra/IDA
-// databases; generated from the bytes (same shape as sub_141749970).
-extern "C" {
-extern char vtbl_141854d28[];
-extern char vtbl_1417df350[];
-extern void* DAT_14209a210;
-void IFormFactory_UnregisterFormFactory(unsigned char formType);
-}
+// name: ConcreteFormFactory<BGSEquipSlot, 120>::~ConcreteFormFactory  // src: EXE (the vtable it sets is the one of ConcreteFormFactory<BGSEquipSlot, 120>, by its RTTI; called for the static object when the game ends)
+#include "form_factory.h"
 
-namespace {
-struct FactoryVptr {
-  ~FactoryVptr() { g_ConcreteFormFactory_BGSEquipSlot_120 = vtbl_1417df350; }
-};
-}
+extern "C" char DAT_141854d28[];
+extern "C" form_factory::Factory<120, ConcreteFormFactory_BGSEquipSlot_120_vftable> DAT_14209a210;
 
-extern "C" void sub_14174b050(void) {
-  g_ConcreteFormFactory_BGSEquipSlot_120 = vtbl_141854d28;
-  FactoryVptr base;
-  IFormFactory_UnregisterFormFactory(0x78);
-}
+extern "C" void sub_14174b050() throw(...) { g_ConcreteFormFactory_BGSEquipSlot_120.~Factory(); }

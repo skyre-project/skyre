@@ -45,7 +45,7 @@ struct QueuedPromoteReferencesTask : public IOTask {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void* Destruct();                        // sub_1402040c0
-    SKD_METHOD unsigned Append(Opaque_1402041d0_elem__p* elem__p /* src: GUESS (medium) */); // sub_1402041d0
+    __declspec(noinline) unsigned Append(Opaque_1402041d0_elem__p* elem__p /* src: GUESS (medium) */); // sub_1402041d0
     SKD_METHOD QueuedPromoteReferencesTask* DeletingDtor(unsigned int freeAfter /* src: GUESS (low) */);       // sub_140205e30
 };
 

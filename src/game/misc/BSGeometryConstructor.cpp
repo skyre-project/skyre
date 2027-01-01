@@ -309,16 +309,6 @@ struct Arrow {
 };
 }
 namespace {
-// Struct_141573640_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_141573640_self {
-    unsigned char _pad_0[0x20];
-    void* parentNode;                        // 20  src: GUESS (medium)
-    unsigned char _pad_28[0x20];
-    void* currentNode;                        // 48  src: GUESS (low)
-};
-static_assert(sizeof(Struct_141573640_self) == 0x50, "Struct_141573640_self layout");
-}
-namespace {
 // Struct_14158ed40_newRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14158ed40_newRef {
     unsigned char _pad_0[0x8];
@@ -343,17 +333,6 @@ struct Struct_14158ed40_srcPos {
     unsigned int unk20;                 // 20
 };
 static_assert(sizeof(Struct_14158ed40_srcPos) == 0x24, "Struct_14158ed40_srcPos layout");
-}
-namespace {
-// Struct_14158ed40_buf: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14158ed40_buf {
-    unsigned int vertexCount;                 // 00  src: GUESS (medium)
-    unsigned int indexCount;                 // 04  src: GUESS (medium)
-    char* positions;                        // 08  src: GUESS (low)
-    char* vtxBuffer;                        // 10  src: GUESS (low)
-    char* idxBuffer;                        // 18  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14158ed40_buf) == 0x20, "Struct_14158ed40_buf layout");
 }
 extern "C" unsigned long long BSNiTriShapeConstructor_CreateGeometry(void*);  // 14158f1e0
 extern "C" void* DAT_14331d7c0;
@@ -784,7 +763,7 @@ void BSGeometryConstructor::CastBSArrowSweep(float* start /* src: GUESS (medium)
 // sub_141573640  name: BSGeometryConstructor::SetParentNode  // src: FO4_PDB (?SetParentNode@BSGeometryConstructor@@QEAAXPEAVNiNode@@@Z, best candidate within its source file (tools: small pool), confidence: low: score 7.8, 5.7 above the next one)
 __int64 BSGeometryConstructor::SetParentNode(volatile long* newRef /* src: GUESS (medium) */) {
     SKD_FN(141573640);
-    Struct_141573640_self* self /* src: GUESS (medium) */ = (Struct_141573640_self*)this;
+    BSGeometryConstructor* self /* src: GUESS (medium) */ = (BSGeometryConstructor*)this;
     // First slot at +0x20: swap in newRef, release the old one.
     volatile long* oldRef1 = (volatile long*)self->parentNode;  // src: GUESS (medium)
     __int64 lastRelease = 0;  // src: GUESS (medium) (holds the value returned from the first release path)
@@ -816,7 +795,7 @@ __int64 BSGeometryConstructor::SetParentNode(volatile long* newRef /* src: GUESS
 // sub_14158ed40: grow-and-fill buffer update (record copy + strided vertex/index fill, refcounted swap at +0x128)
 unsigned long long BSGeometryConstructor::AppendRecord(unsigned count /* src: GUESS (medium) */, void* srcPos__p, float* srcVec /* src: GUESS (medium) */) {
     SKD_FN(14158ed40);
-    Struct_14158ed40_buf* buf /* src: GUESS (medium) */ = (Struct_14158ed40_buf*)this;
+    BSGeometryConstructor* buf /* src: GUESS (medium) */ = (BSGeometryConstructor*)this;
     Struct_14158ed40_srcPos* srcPos /* src: GUESS (medium) */ = (Struct_14158ed40_srcPos*)srcPos__p;  // src: GUESS (confidence: low) (read off the code: srcVec -> float*)
   // Grow path: when capacity would be exceeded, reallocate and swap the refcounted object at +0x128.
   if (buf->vertexCount + count > 0xFFFF || buf->indexCount + count > 0x2FFFD) {

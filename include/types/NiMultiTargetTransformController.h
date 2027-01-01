@@ -127,7 +127,7 @@ struct NiMultiTargetTransformController : public NiInterpController {
     virtual NiInterpolator* GetInterpolator(uint16_t index) override; // slot 033  retail: sub_140f5df00
     virtual void SetInterpolator(NiInterpolator* interpolator, uint16_t index) override; // slot 034  retail: sub_140f5df20
     virtual void ResetTimeExtrema() override;           // slot 035  retail: sub_140f5df30
-    virtual SKD_METHOD NiInterpolator* CreatePoseInterpolator(unsigned short index /* src: GUESS (medium) */) override; // slot 037  sub_140f5e150
+    virtual __declspec(noinline) NiInterpolator* CreatePoseInterpolator(unsigned short index /* src: GUESS (medium) */) override; // slot 037  sub_140f5e150
     virtual void SynchronizePoseInterpolator(NiInterpolator* interp, uint16_t index) override; // slot 038  retail: sub_140f5e250
     virtual NiBlendInterpolator* CreateBlendInterpolator(uint16_t index, bool managerControlled, bool accumulateAnimations, float weightThreshold, uint8_t arraySize) override; // slot 039  retail: sub_140f5e260
     virtual SKD_METHOD void GuaranteeTimeRange(float startTime /* src: GUESS (high) */, float endTime /* src: GUESS (high) */) override; // slot 03A  sub_140f5e280

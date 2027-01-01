@@ -6,13 +6,6 @@
 // Opaque_140552f10_arg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140552f10_arg;
 namespace {
-// Struct_140552f10_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140552f10_self {
-    void* unk00;  // 00
-};
-static_assert(sizeof(Struct_140552f10_self) == 0x8, "Struct_140552f10_self layout");
-}
-namespace {
 // Struct_140552f10_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140552f10_target {
     unsigned char _pad_0[0x40];
@@ -32,12 +25,12 @@ extern "C" void sub_140549350(void*, void*);
 // sub_140552f10  name: IAnimationGraphManagerHolder::GetAnimationGraphProjectName  // src: LE_MAP (?GetAnimationGraphProjectName@IAnimationGraphManagerHolder@@QBEXAAVBSFixedString@@@Z, best candidate within its source file (tools: small pool), confidence: low: score 6.9, 4.8 above the next one)
 void IAnimationGraphManagerHolder::GetAnimationGraphProjectName(void* arg__p) {
     SKD_FN(140552f10);
-    Struct_140552f10_self* self = (Struct_140552f10_self*)this;
+    IAnimationGraphManagerHolder* self = (IAnimationGraphManagerHolder*)this;
     Opaque_140552f10_arg* arg = (Opaque_140552f10_arg*)arg__p;
     AutoMemContext tag(MC_HAVOK_BEHAVIOR);  // src: GUESS (low) -- allocation tag scope for this routine
     RefP8 ref;  // src: GUESS (medium) -- ref-counted holder filled by vfn 0x10
     Opaque_140552f10_arg* argCopy = arg;  // src: GUESS (medium) -- by-value copy of arg, passed by address below
-    if (((char (*)(void*, void*))(((void**)self->unk00))[0x10 / 8])(self, &ref.p) != 0) {
+    if (((char (*)(void*, void*))(((void**)(*(void**)self)))[0x10 / 8])(self, &ref.p) != 0) {
         Struct_140552f10_target* target = (Struct_140552f10_target*)ref.p;  // src: GUESS (medium) -- object resolved through vfn 0x10
         AutoMemContext tag2(MC_HAVOK_BEHAVIOR);  // src: GUESS (low) -- nested allocation tag scope under the lock
         LockGuard guard(((char*)&target->updateLock));  // src: GUESS (medium) -- lock at +0xa0 guards the cursor

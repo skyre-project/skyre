@@ -10,12 +10,8 @@ extern "C" void CombatManager_ClearData(NiTPrimitiveArray* p);  // 1408514f0
 extern "C" void crt_NiFree(const char* a);  // 140eaca30
 extern "C" char DAT_141953fd0[];
 
-extern "C" void sub_140851290(clib::NiTArray<void>* obj /* object base, reused for the +8 member access  // src: GUESS (medium) */) {
-    try {
-        CombatManager_ClearData((NiTPrimitiveArray*)obj);  // base class dtor
-    } catch (...) {
-        throw;
-    }
+extern "C" void sub_140851290(clib::NiTArray<void>* obj /* object base, reused for the +8 member access  // src: GUESS (medium) */) throw(...) {
+    CombatManager_ClearData((NiTPrimitiveArray*)obj);  // base class dtor
     obj->__vftable = NiTArray_CombatGroup_Ptr_NiTMallocInterface_CombatGroup_Ptr_vftable;  // reset vtable to this class's
     crt_NiFree((char*)obj->data);  // free the member at +8
 }

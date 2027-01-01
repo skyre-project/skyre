@@ -9,7 +9,7 @@
 struct BGSSaveGameBuffer;  // classhdr: method type
 struct BGSLoadGameBuffer;  // classhdr: method type
 struct CombatPathingGoalPolicyRetreat {
-    static SKD_METHOD int GetClassType();               // sub_140889a80
+    static __declspec(noinline) int GetClassType();               // sub_140889a80
     SKD_METHOD bool IsGoal(const float* candidate /* src: GUESS (medium) */);            // sub_1408ee630
     SKD_METHOD float GetHeuristic(const float* candidate /* src: GUESS (medium) */); // sub_1408ee680
     SKD_METHOD void* SaveGame(BGSSaveGameBuffer* dst /* src: GUESS (medium) */); // sub_1408ee6e0

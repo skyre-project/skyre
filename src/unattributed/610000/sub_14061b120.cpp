@@ -17,18 +17,14 @@ static_assert(sizeof(Struct_14061b120_self) == 0x1008, "Struct_14061b120_self la
 
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 
-extern "C" void sub_14061b120(Struct_14061b120_self* self) {
-    try {
-        unsigned long long savedPtr = self->buffer;  // src: GUESS (low) (value stored at self+0x1000, compared to self)
-        if (savedPtr != (unsigned long long)self) {
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                savedPtr = self->buffer;
-            }
-            ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium) (MemoryManager accessor result, passed to ScrapHeap::Deallocate)
-            heap->Deallocate(savedPtr);
+extern "C" void sub_14061b120(Struct_14061b120_self* self) throw(...) {
+    unsigned long long savedPtr = self->buffer;  // src: GUESS (low) (value stored at self+0x1000, compared to self)
+    if (savedPtr != (unsigned long long)self) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
+            savedPtr = self->buffer;
         }
-    } catch (...) {
-        throw;
+        ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium) (MemoryManager accessor result, passed to ScrapHeap::Deallocate)
+        heap->Deallocate(savedPtr);
     }
 }

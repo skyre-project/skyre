@@ -1,6 +1,7 @@
 // TESPackage: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESPackage.h
 #include "mem_context.h"
+#include "types/_nested.h"
 #include "types/NiRefObject.h"
 #include "types/BSHandleRefObject.h"
 #include "types/TESNPC.h"
@@ -443,18 +444,6 @@ struct Opaque_140499a20_child;
 struct Opaque_140499a20_ctx;
 // Opaque_140499a20_result: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140499a20_result;
-namespace {
-// Struct_140499a20_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140499a20_node {
-    unsigned char _pad_0[0x24];
-    char packType;  // 24  src: GUESS (medium)
-    unsigned char _pad_25[0x5];
-    char packageFlags;  // 2A  src: GUESS (medium)
-    unsigned char _pad_2B[0xD];
-    void* packLoc;  // 38  // src: FO4_PDB (confidence: high) (TESPackage::pPackLoc)
-};
-static_assert(sizeof(Struct_140499a20_node) == 0x40, "Struct_140499a20_node layout");
-}
 struct Selector_14049a450;
 struct Ref_14049a450;
 extern "C" Ref_14049a450* PackageLocation_GetRunningPackageLocReference(Selector_14049a450* sel, Ref_14049a450* ref);  // 1404a4c30
@@ -1144,7 +1133,7 @@ bool TESPackage::IsActorAtRefTarget(Actor* actor /* src: GUESS (high) */, int ra
             pos.z = pathPoint[2];
         } else if (targetTransform) {
             NiMatrix3 mat;
-            float* rotMatrix = (float*)targetRef->GetOrientation((Struct_1402da3d0*)&mat);  // src: GUESS (low)
+            float* rotMatrix = (float*)targetRef->GetOrientation((clib::NiMatrix3*)&mat);  // src: GUESS (low)
             float localX = targetTransform[6];  // src: GUESS (low)
             float localY = targetTransform[7];  // src: GUESS (low)
             float localZ = targetTransform[8];  // src: GUESS (low)
@@ -1891,10 +1880,10 @@ void TESPackage::SetPackageSchedule(void* value__p) {
 // sub_140499a20: type-dispatched check on a1 (+0x24 type byte, +0x38 child, +0x2a flags); returns 0 or 1
 char TESPackage::IsReadyToRun(void* apActor__p) {
     SKD_FN(140499a20);
-    Struct_140499a20_node* node /* src: GUESS (low) */ = (Struct_140499a20_node*)this;
+    TESPackage* node /* src: GUESS (low) */ = (TESPackage*)this;
     Opaque_140499a20_ctx* apActor /* name src: FO4_PDB */ = (Opaque_140499a20_ctx*)apActor__p;
     // type byte at +0x24 selects which child check applies
-    int typeDelta = (signed char)node->packType - 6;  // src: GUESS (medium)
+    int typeDelta = (signed char)node->packData.packType - 6;  // src: GUESS (medium)
     Opaque_140499a20_child* child;  // src: GUESS (medium)
     if (typeDelta == 0) goto load;
     typeDelta -= 6;
@@ -1905,7 +1894,7 @@ load:
     goto call302;
 c12:
     // flag bit 0x40 skips the child type check
-    if (node->packageFlags & 0x40) goto call302;
+    if (node->packData.packageSpecificFlags & 0x40) goto call302;
     child = (Opaque_140499a20_child*)node->packLoc;
     if (!child) return 1;
     if (PackageLocation_GetLocType((char*)child) != 6) return 1;

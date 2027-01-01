@@ -3,7 +3,7 @@
 // sub_140ad87b0: builds an out-record {ptr, lo, ctl} and dispatches sub_140ad8720 then vtbl[4] on DAT_1420bce08.
 #include "types/hkMemoryAllocator.h"
 #include "types/Struct_140bb8930.h"
-#include "types/Struct_140ad84b0.h"
+#include "types/hkbGeneratorOutput__Tracks.h"
 #include "global_names.h"  // global names
 #include "array_element.h"
 
@@ -26,8 +26,8 @@ struct OutRec {
 
 struct Opaque_140ad87b0_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 // locals: src: GUESS (confidence: high) (named from their use)
-extern "C" void* sub_140ad87b0(Struct_140ad84b0** output /* src: GUESS (medium) */, Struct_140bb8930* skeleton /* src: GUESS (medium) */, Opaque_140ad87b0_a3* transforms /* src: GUESS (medium) */) {
-    Struct_140ad84b0* track = *output;
+extern "C" void* sub_140ad87b0(hkbGeneratorOutput__Tracks** output /* src: GUESS (medium) */, Struct_140bb8930* skeleton /* src: GUESS (medium) */, Opaque_140ad87b0_a3* transforms /* src: GUESS (medium) */) {
+    hkbGeneratorOutput__Tracks* track = *output;
     int unk32;
     if (track->trackCount <= 2)
         unk32 = 0;

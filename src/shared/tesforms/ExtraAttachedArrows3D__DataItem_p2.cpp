@@ -4,7 +4,6 @@
 #include "types/ExtraAttachedArrows3D__DataItem.h"
 #include "types/NiRefObject.h"
 #include "types/NiObject.h"
-#include "types/Struct_14018adb0.h"
 #include "types/NiNode.h"
 #include "mem_tag_ref_assign_new_base.h"
 #include "skd_ints.h"
@@ -52,7 +51,7 @@ extern "C" void TESObjectREFR_DetachAddonNodes(long long);  // 1402e6190
 extern "C" void bhkWorld_RemoveObjects(long long, int, int);  // 14104ca70
 extern "C" void TESHavokUtilities_RemoveHavokFromSceneGraph(long long);  // 140404ff0
 extern "C" long long GetCollisionObjectByIndexInSceneGraph(NiNode*, unsigned, int, int, int);  // 140223d90
-extern "C" void ExtraAttachedArrows3D_DataItem_Release(Struct_14018adb0*);  // 14018ff30
+extern "C" void ExtraAttachedArrows3D_DataItem_Release(ExtraAttachedArrows3D__DataItem*);  // 14018ff30
 extern "C" void NiAVObject_Update(long long, void*);  // 140ee0930
 namespace {
 // Struct_14018a930_target: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -74,7 +73,7 @@ extern "C" bool ExtraAttachedArrows3D_DataItem_IsFadingOut(s64* handle /* src: G
 // re-home the projectile, then release the temp node reference.
 void ExtraAttachedArrows3D__DataItem::FinishLoadGame(NiNode* manager /* src: GUESS (low) */) {
     SKD_FN(14018adb0);
-    Struct_14018adb0* self = (Struct_14018adb0*)this;
+    ExtraAttachedArrows3D__DataItem* self = (ExtraAttachedArrows3D__DataItem*)this;
     unsigned long nowTicks = GetTickCount();  // src: GUESS (high) (GetTickCount result)
     self->startTime = (unsigned long long)nowTicks - (long long)self->startTime;
     if (self->source == nullptr)

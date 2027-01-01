@@ -188,19 +188,15 @@ void BGSAddonNode::AddMasterParticleSystemToManager(BSValueNode* extra /* src: G
 // BGSAddonNode deleting-style destructor: resets vptrs, unregisters, runs base dtors, optionally frees (flag&1).
 BGSAddonNode* BGSAddonNode::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14025c0e0);
-    try {
-        *((void**)this) = BGSAddonNode_vftable;
-        *(void**)&static_cast<TESModelTextureSwap&>(*this) = BGSAddonNode_vftable_TESModelTextureSwap;
-        if (g_pTESDataHandler)
-            g_pTESDataHandler->RemoveAddonNode(this);
-        BGSModelMaterialSwap_dtor((void**)this + 6);
-        TESObject_dtor_76980((void**)this);
-        if (flags & 1)
-            operator_delete_sized(this, 0x80);
-        return this;
-    } catch (...) {
-        throw;
-    }
+    *((void**)this) = BGSAddonNode_vftable;
+    *(void**)&static_cast<TESModelTextureSwap&>(*this) = BGSAddonNode_vftable_TESModelTextureSwap;
+    if (g_pTESDataHandler)
+        g_pTESDataHandler->RemoveAddonNode(this);
+    BGSModelMaterialSwap_dtor((void**)this + 6);
+    TESObject_dtor_76980((void**)this);
+    if (flags & 1)
+        operator_delete_sized(this, 0x80);
+    return this;
 }
 
 // sub_14025bac0  name: BGSAddonNode::InitItemImpl  // src: COMMONLIB (vtable slot 0x13: void InitItemImpl() override)

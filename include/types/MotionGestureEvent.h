@@ -38,7 +38,7 @@ struct MotionGestureEvent : public IDEvent {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD MotionGestureEvent* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_140cfa5b0
-    SKD_METHOD MotionGestureEvent* Construct(char* src /* src: GUESS (medium) */); // sub_140cfb230
+    __declspec(noinline) MotionGestureEvent* Construct(char* src /* src: GUESS (medium) */); // sub_140cfb230
 };
 
 static_assert(sizeof(MotionGestureEvent) == 0x38, "MotionGestureEvent layout");

@@ -1,22 +1,10 @@
 // name: FreeGlobalMMAllocation  // src: GUESS (confidence: low) (nulls global pointer after MemoryManager::Deallocate, lazily runs OneTimeInit; no owner class visibl)
-// Releases the global MM-allocated pointer (qword_143210EC0) via the MM singleton, initializing the once-flag if needed.
-#include "types/MemoryManager.h"
-#include <windows.h>
+// Runs when the game ends: frees the block the global holds.
+#include "free_global_block.h"
 #include "global_names.h"  // global names
-struct Opaque_141791770_v0;
-
 
 extern "C" void* DAT_143210ec0;
 
-// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_141791770() {
-    try {
-        Opaque_141791770_v0* allocBuf = (Opaque_141791770_v0*)(g_FreeGlobalMMAllocation_data);
-        if (allocBuf) {
-            MemoryManager::Instance().Deallocate(allocBuf, false);
-            g_FreeGlobalMMAllocation_data = 0;
-        }
-    } catch (...) {
-        throw;
-    }
+    FreeGlobalBlock(g_FreeGlobalMMAllocation_data);
 }

@@ -47,13 +47,13 @@ struct PathingRequestClosestGoal : public PathingRequest {
     unsigned char _pad_11C[0x4];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD PathingRequestClosestGoal* Construct();           // sub_1404f28b0
+    __declspec(noinline) PathingRequestClosestGoal* Construct();           // sub_1404f28b0
     SKD_METHOD unsigned int GetType_1404f2990();        // sub_1404f2990
     SKD_METHOD __int64 Write(PathingStreamSaveGame* arStream /* name src: FO4_PDB */); // sub_1404f2a10
     SKD_METHOD __int64 Read(__int64 arStream /* name src: FO4_PDB */); // sub_1404f2aa0
     SKD_METHOD PathingRequestClosestGoal* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1404f38c0
     static SKD_METHOD unsigned GetClassType_1404f29d0(); // sub_1404f29d0
-    SKD_METHOD void Destruct_1404f3660();               // sub_1404f3660
+    __declspec(noinline) void Destruct_1404f3660();               // sub_1404f3660
 };
 
 static_assert(sizeof(PathingRequestClosestGoal) == 0x120, "PathingRequestClosestGoal layout");

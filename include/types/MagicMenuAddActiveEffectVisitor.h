@@ -41,7 +41,7 @@ struct MagicMenuAddActiveEffectVisitor {
     MagicItemList* itemList;                  // 80
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD MagicMenuAddActiveEffectVisitor* Construct(void* target /* src: GUESS (low) */, void* owner /* src: GUESS (low) */);           // sub_1409555c0
+    __declspec(noinline) MagicMenuAddActiveEffectVisitor* Construct(void* target /* src: GUESS (low) */, void* owner /* src: GUESS (low) */);           // sub_1409555c0
 };
 
 static_assert(sizeof(MagicMenuAddActiveEffectVisitor) == 0x88, "MagicMenuAddActiveEffectVisitor layout");

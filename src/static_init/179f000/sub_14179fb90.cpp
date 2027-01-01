@@ -21,18 +21,14 @@ struct Struct_14179fb90_DAT_143250790 {
 static_assert(sizeof(Struct_14179fb90_DAT_143250790) == 0x28, "Struct_14179fb90_DAT_143250790 layout");
 }
 extern "C" void* DAT_143250790;
-extern "C" __int64 sub_14179fb90() {
-  try {
+extern "C" __int64 sub_14179fb90() throw(...) {
     __int64 result = (__int64)g_spstaticTeleportDoor;
     if (g_spstaticTeleportDoor) {
-      Struct_14179fb90_p* p = (Struct_14179fb90_p*)((Struct_14179fb90_DAT_143250790*)g_spstaticTeleportDoor)->handleRefObject;
-      long old = _InterlockedExchangeAdd((volatile long*)&p->refCount, -1);
-      result = (unsigned int)(old - 1);
-      if ((result & 0x3FF) == 0)
-        return ((long long (*)(void *))(*(const NiRefObject_vtbl**)p)->DeleteThis)(p);
+  Struct_14179fb90_p* p = (Struct_14179fb90_p*)((Struct_14179fb90_DAT_143250790*)g_spstaticTeleportDoor)->handleRefObject;
+  long old = _InterlockedExchangeAdd((volatile long*)&p->refCount, -1);
+  result = (unsigned int)(old - 1);
+  if ((result & 0x3FF) == 0)
+    return ((long long (*)(void *))(*(const NiRefObject_vtbl**)p)->DeleteThis)(p);
     }
     return result;
-  } catch (...) {
-    throw;
-  }
 }

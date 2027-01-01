@@ -77,12 +77,12 @@ struct ActiveEffectReferenceEffectController : public ReferenceEffectController 
     virtual bool GetEffectPersists() override;          // slot 008  retail: sub_1405dc810
     virtual bool GetGoryVisuals() override;             // slot 009  retail: sub_1405dc830
     virtual void RemoveHitEffect(ReferenceEffect* refEffect) override; // slot 00A  retail: sub_1405dc850
-    virtual SKD_METHOD TESObjectREFR* GetTargetReference() override; // slot 00B  sub_1405dc8e0
+    virtual __declspec(noinline) TESObjectREFR* GetTargetReference() override; // slot 00B  sub_1405dc8e0
     virtual SKD_METHOD BGSArtObject* GetHitEffectArt() override; // slot 00C  sub_1405dc950
     virtual SKD_METHOD TESEffectShader* GetHitEffectShader() override; // slot 00D  sub_1405dc990
     virtual bool GetManagerHandlesSaveLoad() override;  // slot 00E  retail: sub_1405dc9d0
     virtual SKD_METHOD bool EffectShouldFaceTarget() override; // slot 017  sub_1405dc9e0
-    virtual SKD_METHOD TESObjectREFR* GetFacingTarget() override; // slot 018  sub_1405dca40
+    virtual __declspec(noinline) TESObjectREFR* GetFacingTarget() override; // slot 018  sub_1405dca40
     virtual void SetWindPoint(void* point) override;    // slot 01E  retail: sub_1405dcac0
     virtual void* GetWindPoint() override;              // slot 01F  retail: sub_1405dcae0
     virtual SKD_METHOD bool GetAllowNo3D() override;    // slot 020  sub_1405dcaf0

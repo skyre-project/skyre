@@ -14,21 +14,17 @@ extern "C" char DAT_143220db0[];
 extern "C" char DAT_143220df0[];
 extern "C" char DAT_143220e30[];
 
-extern "C" int sub_140097ff0() {
-    try {
-        char recordA[24];
-        char recordB[40];
-        Opaque_140097ff0_r* r;
-        r = (Opaque_140097ff0_r*)((void*)BSPlatform_ContentVersion_ctor((Rec*)recordA, 0x16, 0, 0));
-        MakeContentIdWithVersion(g_RegisterStaticTables_data, 0xdd1, r);
-        r = (Opaque_140097ff0_r*)((void*)BSPlatform_ContentVersion_ctor((Rec*)recordB, 3, 0, 0));
-        MakeContentIdWithVersion(DAT_143220db0, 0x1bbc, r);
-        r = (Opaque_140097ff0_r*)((void*)BSPlatform_ContentVersion_ctor((Rec*)recordA, 0x14, 0, 0));
-        MakeContentIdWithVersion(DAT_143220df0, 0xb380, r);
-        r = (Opaque_140097ff0_r*)((void*)BSPlatform_ContentVersion_ctor((Rec*)recordB, 5, 0, 0));
-        MakeContentIdWithVersion(DAT_143220e30, 0xc77d, r);
-        return crt_atexit(sub_1417934c0);
-    } catch (...) {
-        throw;
-    }
+extern "C" int sub_140097ff0() throw(...) {
+    char recordA[24];
+    char recordB[40];
+    Opaque_140097ff0_r* r;
+    r = (Opaque_140097ff0_r*)((void*)BSPlatform_ContentVersion_ctor((Rec*)recordA, 0x16, 0, 0));
+    MakeContentIdWithVersion(g_RegisterStaticTables_data, 0xdd1, r);
+    r = (Opaque_140097ff0_r*)((void*)BSPlatform_ContentVersion_ctor((Rec*)recordB, 3, 0, 0));
+    MakeContentIdWithVersion(DAT_143220db0, 0x1bbc, r);
+    r = (Opaque_140097ff0_r*)((void*)BSPlatform_ContentVersion_ctor((Rec*)recordA, 0x14, 0, 0));
+    MakeContentIdWithVersion(DAT_143220df0, 0xb380, r);
+    r = (Opaque_140097ff0_r*)((void*)BSPlatform_ContentVersion_ctor((Rec*)recordB, 5, 0, 0));
+    MakeContentIdWithVersion(DAT_143220e30, 0xc77d, r);
+    return crt_atexit(sub_1417934c0);
 }

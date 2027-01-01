@@ -8,18 +8,14 @@ extern "C" void ExtraDataList_RemoveExtra(char* self, void* a, bool b);  // 1401
 extern "C" void BSReadWriteLock_LockForWrite(volatile unsigned long* lock);  // 140ce32d0
 extern "C" void BSReadWriteLock_UnlockForWrite(char* lock);  // 140ce3520
 
-extern "C" void sub_14016ed10(ExtraDataList* self /* src: GUESS (high) */) {
+extern "C" void sub_14016ed10(ExtraDataList* self /* src: GUESS (high) */) throw(...) {
     char* lock = (char*)&self->_lock;  // src: GUESS (high) (lock embedded at +0x18)
-    try {
-        BSReadWriteLock_LockForWrite((volatile unsigned long*)lock);
-        long long* subobject = BaseExtraList_GetExtraByType((long long)self, 0x8e);  // src: GUESS (medium) (BaseExtraList::GetExtraByType, ID 0x8e)
-        if (subobject) {
-            ExtraDataList_RemoveExtra((char*)self, subobject, true);
-        }
-        if (lock) {
-            BSReadWriteLock_UnlockForWrite(lock);
-        }
-    } catch (...) {
-        throw;
+    BSReadWriteLock_LockForWrite((volatile unsigned long*)lock);
+    long long* subobject = BaseExtraList_GetExtraByType((long long)self, 0x8e);  // src: GUESS (medium) (BaseExtraList::GetExtraByType, ID 0x8e)
+    if (subobject) {
+        ExtraDataList_RemoveExtra((char*)self, subobject, true);
+    }
+    if (lock) {
+        BSReadWriteLock_UnlockForWrite(lock);
     }
 }

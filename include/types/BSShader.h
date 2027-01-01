@@ -61,7 +61,7 @@ struct BSShader : public NiRefObject, public NiBoneMatrixSetterI {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void* MakeRenderPass(BSShaderProperty* ownerAlt /* src: GUESS (low) */, BSTriShape* ownerThird /* src: GUESS (low) */, int passType /* src: GUESS (low) */, unsigned char dataCount /* src: GUESS (medium) */, void* dataSrc /* src: GUESS (medium) */); // sub_141555820
-    SKD_METHOD BSShader* Construct(void* refObj /* src: GUESS (low) */);           // sub_141578980
+    __declspec(noinline) BSShader* Construct(void* refObj /* src: GUESS (low) */);           // sub_141578980
     SKD_METHOD long long SetupBoneMatrices(NiSkinInstance* skinInstance /* src: GUESS (high) */, void* geometry /* src: GUESS (medium) */, void* extra /* src: GUESS (low) */); // sub_141578c80
     SKD_METHOD BSShader* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1415796f0
     SKD_METHOD void DeleteShaders();                    // sub_141579050

@@ -866,18 +866,14 @@ void BSPortalGraph::AddPortal(NiNode* obj /* src: GUESS (medium) */) {
     SKD_FN(140fdac50);
     if (!obj)
         return;
-    try {
-        FnObj f;  // src: GUESS (low) allocator functor passed to ReserveSlot
-        f.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        f.self = &this->unboundNodes;
-        unsigned idx = ((unsigned int (*)(void* size, void* alloc, unsigned int cap, unsigned int arg))BSTArrayBase_AddUninitialized)(&this->unboundNodes.size, &f, this->unboundNodes.capacity, 8u);  // src: GUESS (medium) slot index returned by ReserveSlot
-        if (idx != 0xFFFFFFFFu) {
-            // unkA8 holds refcounted objects; store and AddRef the new one
-            void** data = (void**)this->unboundNodes.data;
-            data[idx] = obj;
-            _InterlockedIncrement((volatile long*)&obj->_refCount);
-        }
-    } catch (...) {
-        throw;
+    FnObj f;  // src: GUESS (low) allocator functor passed to ReserveSlot
+    f.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+    f.self = &this->unboundNodes;
+    unsigned idx = ((unsigned int (*)(void* size, void* alloc, unsigned int cap, unsigned int arg))BSTArrayBase_AddUninitialized)(&this->unboundNodes.size, &f, this->unboundNodes.capacity, 8u);  // src: GUESS (medium) slot index returned by ReserveSlot
+    if (idx != 0xFFFFFFFFu) {
+        // unkA8 holds refcounted objects; store and AddRef the new one
+        void** data = (void**)this->unboundNodes.data;
+        data[idx] = obj;
+        _InterlockedIncrement((volatile long*)&obj->_refCount);
     }
 }

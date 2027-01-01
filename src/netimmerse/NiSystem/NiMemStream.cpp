@@ -86,17 +86,13 @@ void NiMemStream::Destruct() {
 // NiMemStream vtable-set destructor body: release member at +0x20, base dtor, optional free (size 0x38).
 NiMemStream* NiMemStream::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14156ac10);
-    try {
-        (*(void**)this) = NiMemStream_vftable;
-        if (!((char*)this)[0x34] && !((char*)this)[0x35])
-            crt_NiFree((char*)this->buffer);  // src: GUESS (low)
-        NiBinaryStream_dtor_ae160(this);  // src: GUESS (low)
-        if (flags & 1)  // bit 0 requests freeing the object
-            operator_delete_sized((char*)this, 0x38);  // src: GUESS (low)
-        return this;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    (*(void**)this) = NiMemStream_vftable;
+    if (!((char*)this)[0x34] && !((char*)this)[0x35])
+        crt_NiFree((char*)this->buffer);  // src: GUESS (low)
+    NiBinaryStream_dtor_ae160(this);  // src: GUESS (low)
+    if (flags & 1)  // bit 0 requests freeing the object
+        operator_delete_sized((char*)this, 0x38);  // src: GUESS (low)
+    return this;  // src: GUESS (low)
 }
 
 // sub_14156aab0  name: NiMemStream::set_endian_swap  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x5 of NiBinaryStream; the name our header has for it from CommonLib; LE: SetEndianSwap)

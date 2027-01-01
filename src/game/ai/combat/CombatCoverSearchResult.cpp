@@ -1,5 +1,6 @@
 // CombatCoverSearchResult: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatCoverSearchResult.h
+#include "static_name_hash.h"
 #include "types/BGSLoadGameBuffer.h"
 #include "types/CombatObject.h"
 #include "types/NiRefObject.h"
@@ -72,9 +73,6 @@ extern "C" volatile long DAT_14331c620;
 extern "C" unsigned int DAT_14369a278;
 extern "C" int DAT_1432543b8;
 extern "C" unsigned int DAT_1432543b4;
-extern "C" unsigned int BSCRC32_Hash(const char* s);  // 140854f50
-extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 
 // sub_140814640  name: CombatCoverSearchResult::~CombatCoverSearchResult  // src: FO4_PDB (order: between 1408145f0 and 140814810; position, same number of functions between, no other candidate close, 2 direct neighbours paired; FO4 size 154, here 199)
 // Dtor-style cleanup: reset vtable, release recursive lock guard, drop two refcounts, tail-call base dtor.
@@ -224,19 +222,8 @@ CombatCoverSearchResult* CombatCoverSearchResult::Construct_1408145f0(CombatCove
 }
 
 // sub_140816e00  name: CombatCoverSearchResult::GetObjectType  // src: LE_MAP (?GetObjectType@CombatCoverSearchResult@@UBEIXZ, matched by vtable slot 0x2 of CombatCoverSearchResult)
-// Function-local static getter with TLS-slot fast path; slow path inits "CombatCoverSearchResult" under _Init_thread guard.
 unsigned CombatCoverSearchResult::GetObjectType_140816e00() {
     SKD_FN(140816e00);
-    try {
-        if (CombatCoverSearchResult_GetObjectType_16e00_guard <= *(int*)((char*)((void**)__readgsqword(0x58))[g_tls_index] + 0x2a08))
-            return CombatCoverSearchResult_GetObjectType_16e00_static_int;
-        crt_Init_thread_header(&CombatCoverSearchResult_GetObjectType_16e00_guard);
-        if (CombatCoverSearchResult_GetObjectType_16e00_guard != -1)
-            return CombatCoverSearchResult_GetObjectType_16e00_static_int;
-        CombatCoverSearchResult_GetObjectType_16e00_static_int = BSCRC32_Hash("CombatCoverSearchResult");
-        crt_Init_thread_footer(&CombatCoverSearchResult_GetObjectType_16e00_guard);
-        return CombatCoverSearchResult_GetObjectType_16e00_static_int;
-    } catch (...) {
-        throw;
-    }
+    static const unsigned type = BSCRC32_Hash("CombatCoverSearchResult");
+    return type;
 }

@@ -2,7 +2,7 @@
 // sub_14021e5e0 -- drain-and-relink a node container (p2: head +0, tail +0x10, cursor +0x28, count +0x30, link
 // +0x18) into p1's sequence: release each entry via sub_14020c650, relink nodes with their +0x80 links, then move
 // elements from the p1 range into fresh slots via sub_14021fd70 until the cursor reaches the end.
-#include "types/Struct_14021fd70.h"
+#include "types/BSTObjectArena.h"
 
 namespace {
 // Struct_14021fd70_unk18: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
@@ -63,57 +63,57 @@ static_assert(sizeof(Struct_14021e5e0_seq) == 0x30, "Struct_14021e5e0_seq layout
 extern "C" void BSModelDB_ReleaseEntry(void* p);  // 14020c650
 extern "C" long long BlockPool_AllocateSlot(void* p);  // 14021fd70
 
-extern "C" void sub_14021e5e0(Struct_14021e5e0_seq* seq /* src: GUESS (low) */, Struct_14021fd70* container /* src: GUESS (low) */) {
-    Struct_14021fd70* containerBytes = container;  // container bytes, accessed by raw offset (src: GUESS (low))
+extern "C" void sub_14021e5e0(Struct_14021e5e0_seq* seq /* src: GUESS (low) */, BSTObjectArena* container /* src: GUESS (low) */) {
+    BSTObjectArena* containerBytes = container;  // container bytes, accessed by raw offset (src: GUESS (low))
     void** rangeBegin = nullptr;  // src: GUESS (low)
     void** headNode = nullptr;  // src: GUESS (medium)
     Struct_14021e5e0_nextNode* nextNode = nullptr;  // src: GUESS (medium)
     void** cursorNode = nullptr;  // src: GUESS (low)
-    if (containerBytes->elementCount == 0) {
-        headNode = (void**)containerBytes->firstPage;
+    if (containerBytes->size == 0) {
+        headNode = (void**)containerBytes->head;
     } else {
         do {
-            BSModelDB_ReleaseEntry(*(void**)(containerBytes->firstElement));  // release entry at cursor
-            headNode = (void**)containerBytes->firstPage;
-            containerBytes->firstElement = ((Struct_14021e5e0_unk28*)containerBytes->firstElement)->nextEntry;
+            BSModelDB_ReleaseEntry(*(void**)(containerBytes->currentHeadPos));  // release entry at cursor
+            headNode = (void**)containerBytes->head;
+            containerBytes->currentHeadPos = ((Struct_14021e5e0_unk28*)containerBytes->currentHeadPos)->nextEntry;
             void** linkField = headNode + 0x10;  // node's +0x80 link field (src: GUESS (medium))
-            if ((unsigned long long)linkField <= (unsigned long long)containerBytes->firstElement) {
+            if ((unsigned long long)linkField <= (unsigned long long)containerBytes->currentHeadPos) {
                 nextNode = (Struct_14021e5e0_nextNode*)*linkField;
                 cursorNode = (void**)nextNode;
-                if (headNode == (void**)containerBytes->lastPage) {
-                    containerBytes->nextFreeSlot = nullptr;
-                    containerBytes->pageTailLink = container;
-                    containerBytes->lastPage = nullptr;
+                if (headNode == (void**)containerBytes->current) {
+                    containerBytes->currentAddPos = nullptr;
+                    containerBytes->tail = container;
+                    containerBytes->current = nullptr;
                     cursorNode = rangeBegin;
                 }
-                containerBytes->firstElement = cursorNode;
-                *linkField = containerBytes->freePages;
-                containerBytes->freePages = containerBytes->firstPage;
-                containerBytes->firstPage = nextNode;
+                containerBytes->currentHeadPos = cursorNode;
+                *linkField = containerBytes->available;
+                containerBytes->available = containerBytes->head;
+                containerBytes->head = nextNode;
                 headNode = (void**)nextNode;
             }
-            containerBytes->elementCount = containerBytes->elementCount - 1;
-        } while (containerBytes->elementCount != 0);
+            containerBytes->size = containerBytes->size - 1;
+        } while (containerBytes->size != 0);
     }
     while (headNode != nullptr) {
         nextNode = (Struct_14021e5e0_nextNode*)((Struct_14021fd70_unk18*)headNode)->unk80;
         cursorNode = (void**)nextNode;
-        if (headNode == (void**)containerBytes->lastPage) {
-            containerBytes->nextFreeSlot = nullptr;
-            containerBytes->pageTailLink = container;
-            containerBytes->lastPage = nullptr;
+        if (headNode == (void**)containerBytes->current) {
+            containerBytes->currentAddPos = nullptr;
+            containerBytes->tail = container;
+            containerBytes->current = nullptr;
             cursorNode = rangeBegin;
         }
-        containerBytes->firstElement = cursorNode;
-        ((Struct_14021e5e0_unk00*)containerBytes->firstPage)->nextBlock = containerBytes->freePages;
-        containerBytes->freePages = containerBytes->firstPage;
-        containerBytes->firstPage = nextNode;
+        containerBytes->currentHeadPos = cursorNode;
+        ((Struct_14021e5e0_unk00*)containerBytes->head)->nextBlock = containerBytes->available;
+        containerBytes->available = containerBytes->head;
+        containerBytes->head = nextNode;
         headNode = (void**)nextNode;
     }
-    containerBytes->pageTailLink = container;
-    containerBytes->lastPage = nullptr;
-    containerBytes->nextFreeSlot = nullptr;
-    containerBytes->firstElement = nullptr;
+    containerBytes->tail = container;
+    containerBytes->current = nullptr;
+    containerBytes->currentAddPos = nullptr;
+    containerBytes->currentHeadPos = nullptr;
     headNode = (void**)seq->headNode;
     Struct_14021e5e0_seqCurrent* seqCurrent = seq->seqCurrent;  // src: GUESS (low)
     if (seq->rangeBegin == (void*)headNode) {

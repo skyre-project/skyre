@@ -40,10 +40,10 @@ struct UIBlurManager : public BSTSingletonSDM, public BSTEventSink {
     uint32_t pad1C;                           // 1C  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD UIBlurManager* Construct();              // sub_14098c910
+    __declspec(noinline) UIBlurManager* Construct();              // sub_14098c910
     SKD_METHOD short IncrementBlurCount();              // sub_14098ca60
-    SKD_METHOD BSEventNotifyControl ProcessEvent();     // sub_14098c9c0
-    SKD_METHOD UIBlurManager* DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */);       // sub_14098cb10
+    __declspec(noinline) BSEventNotifyControl ProcessEvent();     // sub_14098c9c0
+    __declspec(noinline) UIBlurManager* DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */);       // sub_14098cb10
 };
 
 static_assert(sizeof(UIBlurManager) == 0x20, "UIBlurManager layout");

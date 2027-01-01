@@ -106,7 +106,7 @@ struct BGSDialogueBranch : public TESForm {
     SKD_METHOD long long* Construct();                  // sub_14038ca10
     SKD_METHOD void Destruct();                         // sub_14038ca50
     SKD_METHOD unsigned int InitItemImpl_14038cd70();   // sub_14038cd70
-    SKD_METHOD BGSDialogueBranch* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_14038cf60
+    __declspec(noinline) BGSDialogueBranch* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_14038cf60
     SKD_METHOD unsigned char GetContainsDialogueOfSubtype(int key /* src: GUESS (low) */); // sub_14038ce30
     SKD_METHOD long long SetQuest(TESQuest* newQuest /* src: GUESS (medium) */); // sub_14038cea0
 };

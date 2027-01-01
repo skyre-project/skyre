@@ -74,17 +74,6 @@ struct Container {
     uint32_t count;
 };
 }
-namespace {
-// Struct_1403db0f0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1403db0f0_self {
-    unsigned char _pad_0[0x58];
-    void* elements;  // 58  src: GUESS (low)
-    unsigned char _pad_60[0x8];
-    unsigned int count;  // 68  src: GUESS (low)
-    unsigned char _pad_6C[0x4];
-};
-static_assert(sizeof(Struct_1403db0f0_self) == 0x70, "Struct_1403db0f0_self layout");
-}
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);
 namespace {
 // Struct_1403dd070_arrayBase_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -215,17 +204,17 @@ void* TESQuest::FindEntryByKey(const u64* key) {
 // Drains the element array at +0x58 (count at +0x68), calling the deleting dtor of each removed head element.
 unsigned int TESQuest::ClearAndDeleteElements() {
     SKD_FN(1403db0f0);
-    Struct_1403db0f0_self* self /* src: GUESS (medium) */ = (Struct_1403db0f0_self*)this;
-    unsigned int count = self->count;  // src: GUESS (high) (count at +0x68 per comment)
+    TESQuest* self /* src: GUESS (medium) */ = (TESQuest*)this;
+    unsigned int count = self->aliases.size;  // src: GUESS (high) (count at +0x68 per comment)
     while (count) {
-        char* elements = (char*)self->elements;  // src: GUESS (medium) (element array at +0x58 per comment)
+        char* elements = (char*)self->aliases.data;  // src: GUESS (medium) (element array at +0x58 per comment)
         void* removed = *(void**)elements;  // src: GUESS (medium) (head element that is removed)
-        BSTArrayBase_MoveItems(&self->count, elements, 0, count - (count != 1), count != 1, 8);
-        count = --self->count;
+        BSTArrayBase_MoveItems(&self->aliases.size, elements, 0, count - (count != 1), count != 1, 8);
+        count = --self->aliases.size;
         if (removed) {
             // Deleting dtor, flag 1 frees the object.
             ((PolymorphicObject*)removed)->DeletingDtor(1);
-            count = self->count;
+            count = self->aliases.size;
         }
     }
     return count;

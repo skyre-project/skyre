@@ -5,7 +5,7 @@
 
 extern "C" char DAT_1418c03e8[];
 struct IAllocatorFunctor;
-extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
+extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg) throw(...);  // 140ce0a20
 
 namespace {
 struct AllocFunctor {
@@ -15,14 +15,10 @@ struct AllocFunctor {
 };
 }
 
-extern "C" unsigned sub_140439060(unsigned* arr /* src: GUESS (medium) */) {
-    try {
-        AllocFunctor f;  // src: GUESS (medium)
-        f.vt = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_4_vftable;
-        f.owner = arr;
-        unsigned cap = *arr & 0x7FFFFFFFu;  // src: GUESS (high) capacity bits masked from first dword
-        return BSTArrayBase_AddUninitialized(arr + 4, &f, cap, 1);
-    } catch (...) {
-        throw;
-    }
+extern "C" unsigned sub_140439060(unsigned* arr /* src: GUESS (medium) */) noexcept {
+    AllocFunctor f;  // src: GUESS (medium)
+    f.vt = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_4_vftable;
+    f.owner = arr;
+    unsigned cap = *arr & 0x7FFFFFFFu;  // src: GUESS (high) capacity bits masked from first dword
+    return BSTArrayBase_AddUninitialized(arr + 4, &f, cap, 1);
 }

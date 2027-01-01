@@ -1,19 +1,11 @@
 // name: FixedString_self_Init  // src: EXE (constructs the BSFixedString at 143259fb8 from "self")
-// sub_1400c7a80 -- static-initializer thunk: one-shot init helper call(s) on a global, then register the
-// global's atexit destructor. -2 EH frame modelled as try/catch(...){throw;} (small leaf thunk).
-#include <stdlib.h>
-#include "global_names.h"
+#include "static_object.h"
+#include "global_names.h"  // global names
 
-extern "C" void BSFixedString_ctor_b0f90(void* obj, const void* src);  // 140eb0f90
-extern "C" void dtor_1417af100(void);
 extern "C" char DAT_143259fb8[];
 extern "C" const char DAT_1417f4a78[];
+extern "C" void sub_1417af100();
 
-extern "C" void sub_1400c7a80(void) {
-  try {
-    BSFixedString_ctor_b0f90(DAT_143259fb8, str_self);
-  } catch (...) {
-    throw;
-  }
-  atexit(dtor_1417af100);
+extern "C" void sub_1400c7a80() {
+    static_object::StringNoexcept(DAT_143259fb8, str_self, sub_1417af100);
 }

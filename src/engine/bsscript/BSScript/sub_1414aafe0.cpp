@@ -1,6 +1,6 @@
 // name: BSScriptHashTable::FindOrInsert  // src: GUESS (confidence: medium) (probes a hash table for the key, lazily creates table and node chunk, then tail-calls BSScriptHashTa)
 // sub_1414aafe0: find-or-insert *a2 in a per-container hash table (a1[1]=table, a1[0]=list head); tail-calls sub_1414adee0 on insert.
-#include "types/Struct_1414aafe0.h"
+#include "types/BSScript__Internal__WritableStringTable.h"
 #include "types/MemoryManager.h"
 #include "types/ScrapHeap.h"
 
@@ -40,8 +40,8 @@ extern "C" void BSTScatterTable_Clear_ae2e0(void* p);  // 1414ae2e0
 extern "C" void BSScript_Container_dtor(void* a, void* old);  // 1414ae630
 extern "C" char sub_1414adee0(void* self, void* key, void* pv18, void* pv17);
 
-extern "C" unsigned long long sub_1414aafe0(Struct_1414aafe0* container /* src: GUESS (low) */, unsigned long long* key /* src: GUESS (medium) */) {
-    u64* table = (u64*)container->lookupTable;  // src: GUESS (medium) current hash table
+extern "C" unsigned long long sub_1414aafe0(BSScript__Internal__WritableStringTable* container /* src: GUESS (low) */, unsigned long long* key /* src: GUESS (medium) */) {
+    u64* table = (u64*)container->strReferenceMap;  // src: GUESS (medium) current hash table
     void* hashOut;  // src: GUESS (low) hash output slot
     u64 tmp;  // src: GUESS (low) scratch pointer for callee
     u64* tableData;  // src: GUESS (low) table payload start
@@ -74,12 +74,12 @@ extern "C" unsigned long long sub_1414aafe0(Struct_1414aafe0* container /* src: 
         } else {
             table = nullptr;
         }
-        oldTable = (u64*)container->lookupTable;
-        container->lookupTable = table;
+        oldTable = (u64*)container->strReferenceMap;
+        container->strReferenceMap = table;
         if (oldTable) {
             BSTScatterTable_Clear_ae2e0(oldTable + 1);
             ScrapHeap_Deallocate((ScrapHeap*)oldTable[-1], oldTable - 1);
-            table = (u64*)container->lookupTable;
+            table = (u64*)container->strReferenceMap;
         }
     }
     tableData = table + 1;

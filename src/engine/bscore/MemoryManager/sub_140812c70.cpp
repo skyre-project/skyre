@@ -17,20 +17,16 @@ struct AllocFunctor {
 };
 }
 
-extern "C" bool sub_140812c70(clib::BSTArray<void>* array /* src: GUESS (medium) */, unsigned index /* src: GUESS (medium) */, Opaque_140812c70_elem* elem /* src: GUESS (medium) */) {
-    try {
-        AllocFunctor allocator;  // src: GUESS (low)
-        allocator.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        allocator.self = array;
-        bool reserved = BSTArrayBase_InsertUninitialized(&array->size, &allocator,  // src: GUESS (low)
-                                                         array->data, array->capacity, index, 0x10);  // src: GUESS (low)
-        if (reserved) {
-            __m128i* data = (__m128i*)array->data;  // src: GUESS (medium) 16-byte elements
-            _mm_storeu_si128(data + (size_t)index,
-                             _mm_loadu_si128((const __m128i*)elem));
-        }
-        return reserved;  // src: GUESS (low)
-    } catch (...) {
-        throw;
+extern "C" bool sub_140812c70(clib::BSTArray<void>* array /* src: GUESS (medium) */, unsigned index /* src: GUESS (medium) */, Opaque_140812c70_elem* elem /* src: GUESS (medium) */) throw(...) {
+    AllocFunctor allocator;  // src: GUESS (low)
+    allocator.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+    allocator.self = array;
+    bool reserved = BSTArrayBase_InsertUninitialized(&array->size, &allocator,  // src: GUESS (low)
+                                                     array->data, array->capacity, index, 0x10);  // src: GUESS (low)
+    if (reserved) {
+        __m128i* data = (__m128i*)array->data;  // src: GUESS (medium) 16-byte elements
+        _mm_storeu_si128(data + (size_t)index,
+                         _mm_loadu_si128((const __m128i*)elem));
     }
+    return reserved;  // src: GUESS (low)
 }

@@ -350,21 +350,17 @@ char* CombatPathingGoalPolicySearchWander::sub_1408ce940(void* src__p) {
 // static
 int CombatPathingGoalPolicySearchWander::GetClassType() {
     SKD_FN(1408cfb00);
-    try {
-        char* tlsSlots = (char*)__readgsqword(0x58);  // src: GUESS (high) (gs:0x58 is the TLS slot array)
-        Struct_1408cfb00_tlsBlock* tlsBlock = (Struct_1408cfb00_tlsBlock*)*(char**)(tlsSlots + (unsigned long long)(unsigned)g_tls_index * 8);  // src: GUESS (medium) (per-thread block for this module)
-        // Fast path: the per-thread generation already covers the guard.
-        if (CombatPathingGoalPolicySearchWander_GetClassType_guard <= tlsBlock->initThreadEpoch)
-            return CombatPathingGoalPolicySearchWander_GetClassType_static_int;
-        crt_Init_thread_header(&CombatPathingGoalPolicySearchWander_GetClassType_guard);
-        if (CombatPathingGoalPolicySearchWander_GetClassType_guard != -1)
-            return CombatPathingGoalPolicySearchWander_GetClassType_static_int;
-        unsigned cachedId = 0;  // src: GUESS (medium) (out-param filled from the named string)
-        BSCRC32_GenerateCRC_e2240(&cachedId, str_CombatPathingGoalPolicySearchWander, 0);
-        CombatPathingGoalPolicySearchWander_GetClassType_static_int = cachedId;
-        crt_Init_thread_footer(&CombatPathingGoalPolicySearchWander_GetClassType_guard);
+    char* tlsSlots = (char*)__readgsqword(0x58);  // src: GUESS (high) (gs:0x58 is the TLS slot array)
+    Struct_1408cfb00_tlsBlock* tlsBlock = (Struct_1408cfb00_tlsBlock*)*(char**)(tlsSlots + (unsigned long long)(unsigned)g_tls_index * 8);  // src: GUESS (medium) (per-thread block for this module)
+    // Fast path: the per-thread generation already covers the guard.
+    if (CombatPathingGoalPolicySearchWander_GetClassType_guard <= tlsBlock->initThreadEpoch)
         return CombatPathingGoalPolicySearchWander_GetClassType_static_int;
-    } catch (...) {
-        throw;
-    }
+    crt_Init_thread_header(&CombatPathingGoalPolicySearchWander_GetClassType_guard);
+    if (CombatPathingGoalPolicySearchWander_GetClassType_guard != -1)
+        return CombatPathingGoalPolicySearchWander_GetClassType_static_int;
+    unsigned cachedId = 0;  // src: GUESS (medium) (out-param filled from the named string)
+    BSCRC32_GenerateCRC_e2240(&cachedId, str_CombatPathingGoalPolicySearchWander, 0);
+    CombatPathingGoalPolicySearchWander_GetClassType_static_int = cachedId;
+    crt_Init_thread_footer(&CombatPathingGoalPolicySearchWander_GetClassType_guard);
+    return CombatPathingGoalPolicySearchWander_GetClassType_static_int;
 }

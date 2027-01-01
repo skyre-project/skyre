@@ -19,16 +19,12 @@ static_assert(sizeof(Struct_1407a4ce0_self) == 0x28, "Struct_1407a4ce0_self layo
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(void* rec);  // 140ce2900: ReleaseOwnedBuffer
 
-extern "C" void sub_1407a4ce0(Struct_1407a4ce0_self* self /* src: GUESS (medium) */) {
-    try {
-        int* recHead = (int*)&self->capacity;  // src: GUESS (medium) (base of the record header at +0x08) [retyped recHead -> int*: GUESS (confidence: low), read off the code]
-        Opaque_1407a4ce0_dataPtr* dataPtr = (Opaque_1407a4ce0_dataPtr*)((*recHead >= 0) ? self->entries : (void*)&self->entries);  // src: GUESS (low) (inline or pointed-to storage)
-        if (dataPtr) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(recHead);  // releases the owned buffer before clearing the slot
-            self->count = 0;
-        }
-        BSTArrayBase_dtor_e0ca0(&self->count);
-    } catch (...) {
-        throw;
+extern "C" void sub_1407a4ce0(Struct_1407a4ce0_self* self /* src: GUESS (medium) */) throw(...) {
+    int* recHead = (int*)&self->capacity;  // src: GUESS (medium) (base of the record header at +0x08) [retyped recHead -> int*: GUESS (confidence: low), read off the code]
+    Opaque_1407a4ce0_dataPtr* dataPtr = (Opaque_1407a4ce0_dataPtr*)((*recHead >= 0) ? self->entries : (void*)&self->entries);  // src: GUESS (low) (inline or pointed-to storage)
+    if (dataPtr) {
+        BSTSmallArrayHeapAllocatorCore_Deallocate(recHead);  // releases the owned buffer before clearing the slot
+        self->count = 0;
     }
+    BSTArrayBase_dtor_e0ca0(&self->count);
 }

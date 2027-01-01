@@ -19,7 +19,9 @@ struct BSScript__Internal__WritableStringTable {
     SKD_METHOD void** GetStringTable();                 // sub_1414ab6e0
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    unsigned char _pad_0[0x8];
+    void* stringTable;                       // 00  // src: GUESS (confidence: medium) (string table created on first use and handed out)
     void* strReferenceMap;                   // 08  // src: FO4_PDB (confidence: medium) (BSScript::Internal::WritableStringTable::spStrReferenceMap)
+    int indexSize;                            // 10  src: GUESS (low)
 };
+static_assert(offsetof(BSScript__Internal__WritableStringTable, indexSize) == 0x10, "BSScript__Internal__WritableStringTable layout");
 static_assert(offsetof(BSScript__Internal__WritableStringTable, strReferenceMap) == 0x8, "BSScript__Internal__WritableStringTable layout");

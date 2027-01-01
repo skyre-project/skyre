@@ -217,16 +217,6 @@ struct Struct_140eb9500_self {
 static_assert(sizeof(Struct_140eb9500_self) == 0x210, "Struct_140eb9500_self layout");
 }
 // sub_140eb90e0: find the section whose [base, base+16*count) range contains ptr; return sub_140eb8db0(self, idx, (ptr-base)>>4) or 0.
-namespace {
-// Struct_140eb90e0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140eb90e0_self {
-    unsigned char _pad_0[0x1A0];
-    unsigned int sectionCount;  // 1A0  src: GUESS (low)
-    unsigned char _pad_1A4[0x14];
-    void* sections;  // 1B8  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140eb90e0_self) == 0x1C0, "Struct_140eb90e0_self layout");
-}
 extern "C" long long Archive_dtor(void*, unsigned);
 
 // sub_140eba4d0  name: Archive::~Archive  // src: COMMONLIB (vtable slot 0x0: ~Archive() override)
@@ -560,13 +550,13 @@ void Archive::DeleteFileData() {
 // sub_140eb90e0: find the section whose [base, base+16*count) range contains ptr; return sub_140eb8db0(self, idx, (ptr-base)>>4) or 0.
 char* Archive::GetFileNameForFileEntry(unsigned long long ptr /* src: GUESS (medium) */) {
     SKD_FN(140eb90e0);
-    Struct_140eb90e0_self* self = (Struct_140eb90e0_self*)this;
-    unsigned int sectionCount = self->sectionCount;  // src: GUESS (medium)
+    Archive* self = (Archive*)this;
+    unsigned int sectionCount = self->directories;  // src: GUESS (medium)
     unsigned int idx = 0;  // src: GUESS (medium)
     if (!sectionCount)
         return 0;
     // section table entries are 0x18 bytes: block count at +0x08, base address at +0x10
-    char* sections = (char*)self->sections;  // src: GUESS (medium)
+    char* sections = (char*)self->directoryEntries;  // src: GUESS (medium)
     for (;;) {
         unsigned long long base = *(unsigned long long*)(sections + 0x18 * (unsigned long long)idx + 0x10);
         if (ptr >= base && ptr < base + 0x10ULL * *(unsigned int*)(sections + 0x18 * (unsigned long long)idx + 8))

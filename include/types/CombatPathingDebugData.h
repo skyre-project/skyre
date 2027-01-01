@@ -44,8 +44,8 @@ struct CombatPathingDebugData : public CombatObject {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void* Construct();                       // sub_1408e5e30
-    SKD_METHOD CombatPathingDebugData* DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */);       // sub_1408e75d0
-    SKD_METHOD unsigned GetObjectType_1408e7ac0();      // sub_1408e7ac0
+    __declspec(noinline) CombatPathingDebugData* DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */);       // sub_1408e75d0
+    __declspec(noinline) unsigned GetObjectType_1408e7ac0();      // sub_1408e7ac0
 };
 
 static_assert(sizeof(CombatPathingDebugData) == 0x68, "CombatPathingDebugData layout");

@@ -1,7 +1,7 @@
 // name: BlockPool::AllocateSlot  // src: GUESS (confidence: medium) (carves 8-byte slots from 0x88 blocks, uses free list, falls back to allocation)
 // sub_14021fd70 -- pool allocator: carve the next 8-byte slot from the current 0x88-byte block; when the block is exhausted (or
 // none) take a block from the free list / allocate one, chain it, and bump the block count.
-#include "types/Struct_14021fd70.h"
+#include "types/BSTObjectArena.h"
 
 namespace {
 // Struct_14021fd70_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -28,25 +28,25 @@ struct Struct_14021fd70_pool {
 static_assert(sizeof(Struct_14021fd70_pool) == 0x38, "Struct_14021fd70_pool layout");
 }
 extern "C" void* DefaultAllocator_Allocate(void*, unsigned long long);  // 140ce3e60
-extern "C" long long sub_14021fd70(Struct_14021fd70* pool /* src: GUESS (medium) */) {
-    long long block = (long long)pool->lastPage;  // src: GUESS (medium) current block
+extern "C" long long sub_14021fd70(BSTObjectArena* pool /* src: GUESS (medium) */) {
+    long long block = (long long)pool->current;  // src: GUESS (medium) current block
     Struct_14021fd70_cur* cur;  // src: GUESS (medium) slot cursor within the block
-    if (block == 0 || (cur = (Struct_14021fd70_cur*)pool->nextFreeSlot, (long long)cur == block + 0x80)) {
+    if (block == 0 || (cur = (Struct_14021fd70_cur*)pool->currentAddPos, (long long)cur == block + 0x80)) {
         // current block exhausted or none: take one from the free list, else allocate
-        cur = (Struct_14021fd70_cur*)pool->freePages;
+        cur = (Struct_14021fd70_cur*)pool->available;
         if (cur == 0) {
             cur = (Struct_14021fd70_cur*)DefaultAllocator_Allocate(pool, 0x88);
         } else {
-            *(long long*)&pool->freePages = cur->next;
+            *(long long*)&pool->available = cur->next;
         }
         cur->next = 0;
-        *(long long*)pool->pageTailLink = (long long)cur;
-        *(long long*)&pool->pageTailLink = (long long)&cur->next;
-        pool->lastPage = cur;
-        pool->nextFreeSlot = cur;
-        if (pool->firstElement == nullptr) pool->firstElement = cur;
+        *(long long*)pool->tail = (long long)cur;
+        *(long long*)&pool->tail = (long long)&cur->next;
+        pool->current = cur;
+        pool->currentAddPos = cur;
+        if (pool->currentHeadPos == nullptr) pool->currentHeadPos = cur;
     }
-    pool->elementCount += 1;  // block count
-    pool->nextFreeSlot = &cur->items;
+    pool->size += 1;  // block count
+    pool->currentAddPos = &cur->items;
     return (long long)cur;
 }

@@ -26,10 +26,6 @@ struct Struct_14095ec30_self {
 };
 static_assert(sizeof(Struct_14095ec30_self) == 0x10, "Struct_14095ec30_self layout");
 }
-extern "C" __int64 sub_14095ec30(Struct_14095ec30_self* self /* src: GUESS (medium) */, Struct_14095ec30_ptrArg* ptrArg /* src: GUESS (low) */, Struct_14095ec30_flagArg* flagArg /* src: GUESS (low) */) {
-    try {
-        return (((long long (*)(void*, unsigned int))self->callback))(ptrArg->unk00, flagArg->unk00);
-    } catch (...) {
-        throw;
-    }
+extern "C" __int64 sub_14095ec30(Struct_14095ec30_self* self /* src: GUESS (medium) */, Struct_14095ec30_ptrArg* ptrArg /* src: GUESS (low) */, Struct_14095ec30_flagArg* flagArg /* src: GUESS (low) */) noexcept {
+    return (((long long (*)(void*, unsigned int))self->callback))(ptrArg->unk00, flagArg->unk00);
 }

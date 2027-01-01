@@ -34,21 +34,17 @@ extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
 
 // Initializes a 0x30-byte record: zero int, float triple pairs, then two sub-object ctors.
-extern "C" char* sub_140602620(Struct_140602620_self* self /* src: GUESS (medium) */) {
-    try {
-        self->unk00 = 0;
-        // Two float triples at +0x4 and +0x10, both filled from the same three globals.
-        self->unk04 = NiPoint3_ZERO;
-        self->unk08 = g_HighProcessData_ctor_float;
-        self->unk0C = g_HighProcessData_ctor_float_2;
-        self->unk10 = NiPoint3_ZERO;
-        self->unk14 = g_HighProcessData_ctor_float;
-        self->unk18 = g_HighProcessData_ctor_float_2;
-        Struct_140602620_subA* subA = (Struct_140602620_subA*)&self->entries;  // src: GUESS (medium) first sub-object, constructed at +0x20
-        BSTArrayHeapAllocator_ctor(subA);
-        BSTArrayBase_ctor(&subA->arrayBase);
-    } catch (...) {
-        throw;
-    }
+extern "C" char* sub_140602620(Struct_140602620_self* self /* src: GUESS (medium) */) throw(...) {
+    self->unk00 = 0;
+    // Two float triples at +0x4 and +0x10, both filled from the same three globals.
+    self->unk04 = NiPoint3_ZERO;
+    self->unk08 = g_HighProcessData_ctor_float;
+    self->unk0C = g_HighProcessData_ctor_float_2;
+    self->unk10 = NiPoint3_ZERO;
+    self->unk14 = g_HighProcessData_ctor_float;
+    self->unk18 = g_HighProcessData_ctor_float_2;
+    Struct_140602620_subA* subA = (Struct_140602620_subA*)&self->entries;  // src: GUESS (medium) first sub-object, constructed at +0x20
+    BSTArrayHeapAllocator_ctor(subA);
+    BSTArrayBase_ctor(&subA->arrayBase);
     return (char*)self;  // src: GUESS (low)
 }

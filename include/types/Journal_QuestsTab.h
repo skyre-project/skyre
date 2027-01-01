@@ -37,8 +37,8 @@ struct Journal_QuestsTab : public JournalTab {
     uint32_t unk34;                           // 34  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD Journal_QuestsTab* Construct();           // sub_1409a1450
-    SKD_METHOD void Destruct();                         // sub_1409a14b0
+    __declspec(noinline) Journal_QuestsTab* Construct();           // sub_1409a1450
+    __declspec(noinline) void Destruct();                         // sub_1409a14b0
     SKD_METHOD Journal_QuestsTab* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1409a3210
     SKD_METHOD void Accept_1409a1540(void* a2__p);      // sub_1409a1540
     SKD_METHOD void ShowTargetOnMap();                  // sub_1409a2d60

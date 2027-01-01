@@ -1,8 +1,9 @@
 // NavMeshInfoMap: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NavMeshInfoMap.h
 #include "mem_context.h"
+#include "types/PrecomputedNavmeshInfoPathMap.h"
 #include "polymorphic_object.h"
-#include "types/Struct_1404c3b90.h"
+#include "types/BSNavmeshInfo.h"
 #include "types/PathingCell.h"
 #include "types/NavMesh.h"
 #include "types/BSNavmeshInfoMap.h"
@@ -143,9 +144,8 @@ extern "C" char vtbl_1418da810[];
 extern "C" char vtbl_1418da9f0[];
 extern "C" char DAT_1420b3204[];
 extern "C" char DAT_1420b3200[];
-struct Struct_1411f0590;
 extern "C" void BSNavmeshInfoMap_ctor(void*);  // 1411ef8d0
-extern "C" Struct_1411f0590* PrecomputedNavmeshInfoPathMap_ctor(Struct_1411f0590* self);  // 1404c8360
+extern "C" PrecomputedNavmeshInfoPathMap* PrecomputedNavmeshInfoPathMap_ctor(PrecomputedNavmeshInfoPathMap* self);  // 1404c8360
 extern "C" void BSReadWriteLock_ctor(void*);  // 140ce3230
 extern "C" char DAT_1418da810[];
 extern "C" char DAT_1418da9f0[];
@@ -447,16 +447,6 @@ struct Struct_1404c6980_group {
 static_assert(sizeof(Struct_1404c6980_group) == 0x18, "Struct_1404c6980_group layout");
 }
 namespace {
-// Struct_1404c6980_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1404c6980_self {
-    unsigned char _pad_0[0xBC];
-    unsigned int recordCapacity;  // BC  src: GUESS (medium)
-    unsigned char _pad_C0[0x18];
-    void* records;  // D8  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1404c6980_self) == 0xE0, "Struct_1404c6980_self layout");
-}
-namespace {
 struct ClearPrecomputedPathFlag {
     void* vt;
     ~ClearPrecomputedPathFlag() {}
@@ -473,7 +463,7 @@ NavMeshInfoMap* NavMeshInfoMap::Construct_1404c3a50() {
     Guard g;
     this->TESForm::Construct();
     BSNavmeshInfoMap_ctor(&static_cast<BSNavmeshInfoMap&>(*this));
-    PrecomputedNavmeshInfoPathMap_ctor((Struct_1411f0590*)&this->allPaths);
+    PrecomputedNavmeshInfoPathMap_ctor((PrecomputedNavmeshInfoPathMap*)&this->allPaths);
     *(void**)this = vtbl_1418da810;
     *(void**)&static_cast<BSNavmeshInfoMap&>(*this) = vtbl_1418da9f0;
     this->updateAll = false;
@@ -577,8 +567,8 @@ bool NavMeshInfoMap::Load(TESFile* apFile /* name src: FO4_PDB */) {
             }
         } else if (t == 0x494D564Eu) {
             // NVMI
-            Struct_1404c3b90* mem = (Struct_1404c3b90*)MemoryManager::Instance().Allocate(0x48, 0, false);  // src: GUESS (medium)
-            Struct_1404c3b90* info = (Struct_1404c3b90*)(mem ? (char*)NavMeshInfo_ctor_c2880(mem) : 0);  // src: GUESS (medium)
+            BSNavmeshInfo* mem = (BSNavmeshInfo*)MemoryManager::Instance().Allocate(0x48, 0, false);  // src: GUESS (medium)
+            BSNavmeshInfo* info = (BSNavmeshInfo*)(mem ? (char*)NavMeshInfo_ctor_c2880(mem) : 0);  // src: GUESS (medium)
             unsigned sz = apFile->actualChunkSize;  // src: GUESS (medium)
             unsigned long long buf;  // src: GUESS (medium)
             MemoryManager_AutoScrapBuffer_ctor(&buf, sz, 8);
@@ -1095,15 +1085,15 @@ void NavMeshInfoMap::AddNavMeshInfo(unsigned* info /* src: GUESS (medium) */) {
 // Walks a[0xD8] 0x18-byte records (count a[0xBC]); returns 0 if any group has too few live members.
 unsigned char NavMeshInfoMap::CheckAllNavmeshBoundingBoxes() {
     SKD_FN(1404c6980);
-    Struct_1404c6980_self* self /* src: GUESS (medium) */ = (Struct_1404c6980_self*)this;
-    char* records = (char*)self->records;  // src: GUESS (medium) (array base at a[0xD8])
+    NavMeshInfoMap* self /* src: GUESS (medium) */ = (NavMeshInfoMap*)this;
+    char* records = (char*)self->ckNavMeshInfoMap.entries;  // src: GUESS (medium) (array base at a[0xD8])
     Struct_1404c6980_cursor* cursor = 0;  // src: GUESS (medium) (walks records, skipping entries with null +0x10)
     char* recordsEnd = 0;  // src: GUESS (medium) (one past last record)
     unsigned char result = 1;  // src: GUESS (medium) (cleared when a group is too sparse)
     if (records) {
         char foundLive = 0;  // src: GUESS (low) (set once a live entry is found)
         cursor = (Struct_1404c6980_cursor*)records;
-        recordsEnd = records + (size_t)(self->recordCapacity) * 0x18;
+        recordsEnd = records + (size_t)(self->ckNavMeshInfoMap.capacity) * 0x18;
         do {
             if ((char*)cursor >= recordsEnd) break;
             if (cursor->next)
@@ -1114,7 +1104,7 @@ unsigned char NavMeshInfoMap::CheckAllNavmeshBoundingBoxes() {
     }
     for (;;) {
         char* end = 0;  // src: GUESS (medium) (end of record array)
-        if (records) end = records + (size_t)(self->recordCapacity) * 0x18;
+        if (records) end = records + (size_t)(self->ckNavMeshInfoMap.capacity) * 0x18;
         if ((char*)cursor == end) break;
         Struct_1404c6980_group* group = 0;  // src: GUESS (medium) (group pointer from record +8)
         if (cursor) group = (Struct_1404c6980_group*)cursor->group;

@@ -249,18 +249,6 @@ static_assert(sizeof(Struct_140ba4350_unk48) == 0x18, "Struct_140ba4350_unk48 la
 }
 
 namespace {
-// Struct_140ba4350_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140ba4350_self {
-    unsigned char _pad_0[0x38];
-    char* unregisterEntries;                        // 38  src: GUESS (medium)
-    int unregisterCount;                          // 40  src: GUESS (low)
-    unsigned char _pad_44[0x4];
-    Struct_140ba4350_unk48* worldHolder;  // 48  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140ba4350_self) == 0x50, "Struct_140ba4350_self layout");
-}
-
-namespace {
 // Struct_140bc9aa0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bc9aa0_self {
     char* vtbl;                        // 00  src: GUESS (medium)
@@ -1609,8 +1597,8 @@ void BShkbAnimationGraph::SetGraphVariableFloat(ahkpWorld* world /* src: GUESS (
 // Tears down the object's ref lists: unbinds the owner, calls vfunc 0x20 and releases each entry, then zeroes both counts.
 void BShkbAnimationGraph::SetGraphVariableInt() {
     SKD_FN(140ba4350);
-    Struct_140ba4350_self* self = (Struct_140ba4350_self*)this;
-    Opaque_140ba4350_owner* owner = (Opaque_140ba4350_owner*)(self->worldHolder)->unk10;  // src: GUESS (low)
+    BShkbAnimationGraph* self = (BShkbAnimationGraph*)this;
+    Opaque_140ba4350_owner* owner = (Opaque_140ba4350_owner*)((*(Struct_140ba4350_unk48**)&self->pendingUnregisters.capacity))->unk10;  // src: GUESS (low)
     hkpWorld_removeWorldPostSimulationListener(owner, &this->sinks.capacity);
     sub_140ba4820(owner);
     int registerCount = (this->pendingRegisters.capacity);  // src: GUESS (medium)
@@ -1619,16 +1607,16 @@ void BShkbAnimationGraph::SetGraphVariableInt() {
             self, *(void**)(((char*)this->pendingRegisters.data) + 8 * (long long)i), 6);
         hkReferencedObject_RemoveReference(*(RefObj**)(((char*)this->pendingRegisters.data) + 8 * (long long)i));
     }
-    int unregisterCount = self->unregisterCount;  // src: GUESS (medium)
+    int unregisterCount = (*(int*)&self->pendingUnregisters.data);  // src: GUESS (medium)
     if (unregisterCount > 0) {
         long long entryOffset = 0;  // src: GUESS (low)
         do {
-            hkReferencedObject_RemoveReference(*(RefObj**)(entryOffset + self->unregisterEntries + 8));
+            hkReferencedObject_RemoveReference(*(RefObj**)(entryOffset + (*(char**)&self->pendingRegisters.size) + 8));
             entryOffset += 0x18;
             --unregisterCount;
         } while (unregisterCount);
     }
-    self->unregisterCount = 0;
+    (*(int*)&self->pendingUnregisters.data) = 0;
     this->pendingRegisters.capacity = 0;
 }
 
@@ -2771,18 +2759,14 @@ char BShkbAnimationGraph::SetVariableInt(unsigned long long* key /* src: GUESS (
 // sub_140bd9970: flag-driven release/dispatch on object a1 (calls via mm singleton at DAT_14369a810)
 BShkbAnimationGraph* BShkbAnimationGraph::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(140bd9970);
-    try {
-        this->Destruct();
-        if ((deleteFlags & 1) == 0)
-            return this;
-        if ((deleteFlags & 4) != 0) {
-            crt_global_delete(this, 0x250);
-            return this;
-        }
-        MemoryManager::Instance().Deallocate(this, true);
-    } catch (...) {
-        throw;
+    this->Destruct();
+    if ((deleteFlags & 1) == 0)
+        return this;
+    if ((deleteFlags & 4) != 0) {
+        crt_global_delete(this, 0x250);
+        return this;
     }
+    MemoryManager::Instance().Deallocate(this, true);
     return this;
 }
 

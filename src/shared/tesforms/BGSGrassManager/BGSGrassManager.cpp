@@ -7,7 +7,6 @@
 #include "types/BSInstanceTriShape.h"
 #include "types/NiRefObject.h"
 #include "types/CellGrassArray.h"
-#include "types/Struct_140206b80.h"
 #include "types/MemoryManager.h"
 #include "types/TESObjectCELL.h"
 #include "types/BaseExtraList.h"
@@ -60,7 +59,7 @@ extern "C" bool ExtraDataList_GetGIDBuffer(long long self, unsigned long long* o
 extern "C" void BaseExtraList_RemoveExtraByType_0xb2(char* a);  // 140173530
 extern "C" CellGrassArray* ExtraDataList_GetGrassHandleArray(BaseExtraList* self, char create);  // 140173540
 extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
-extern "C" BSMultiStreamInstanceTriShape* BGSGrassManager_LoadGrassType(Struct_140206b80* cache, void* srcDesc, int gridX, int gridY, void* outKey, void* outPath);  // 140209c60
+extern "C" BSMultiStreamInstanceTriShape* BGSGrassManager_LoadGrassType(BGSGrassManager* cache, void* srcDesc, int gridX, int gridY, void* outKey, void* outPath);  // 140209c60
 extern "C" void* CellGrassData_ctor(void* storage);  // 14020a990
 extern "C" unsigned int TESObjectCELL_GetDataXandY(char* a, char* b, char* c);  // 1402bc660
 extern "C" bool TESObjectCELL_LoadGrassData(char* self);  // 1402cb2a0
@@ -443,7 +442,7 @@ namespace {
 __forceinline float fsqrt(float x) { return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(x))); }
 __forceinline void put(char* a1, unsigned& idx, float v) {
     unsigned short s = ConvertFloatToHalfFloat(v);
-    (*(unsigned short**)&((Struct_140206b80*)a1)->instanceBuffer)[idx] = s;
+    (*(unsigned short**)&((BGSGrassManager*)a1)->instanceBuffer)[idx] = s;
     ++idx;
 }
 }
@@ -452,16 +451,6 @@ extern "C" float DAT_142079390;
 struct Opaque_140208f60_ctx;
 // Opaque_140208f60_extra: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140208f60_extra;
-namespace {
-// Struct_140208f60_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140208f60_self {
-    unsigned char _pad_0[0x60];
-    float scale;  // 60  src: GUESS (low)
-    unsigned char _pad_64[0x4];
-    void* rootNode;  // 68  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140208f60_self) == 0x70, "Struct_140208f60_self layout");
-}
 namespace {
 // Struct_140208f60_cur: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140208f60_cur {
@@ -482,7 +471,7 @@ static_assert(sizeof(Struct_140208f60_cur) == 0x188, "Struct_140208f60_cur layou
 // sub_140207980: deserialises navmesh / pathing data records and populates array entries
 bool BGSGrassManager::AddCellGrassFromBuffer(TESObjectCELL* cellData /* src: GUESS (low) */) {
     SKD_FN(140207980);
-    Struct_140206b80* grassMgr /* src: GUESS (medium) */ = (Struct_140206b80*)this;
+    BGSGrassManager* grassMgr /* src: GUESS (medium) */ = (BGSGrassManager*)this;
     unsigned long long srcAddr = 0;
     unsigned int srcSize = 0;
 
@@ -676,7 +665,7 @@ bool BGSGrassManager::AddCellGrassFromBuffer(TESObjectCELL* cellData /* src: GUE
 // sub_1402081a0: loads Grass\%sx%04dy%04d.gid stream and populates grass instance data for a cell
 unsigned char BGSGrassManager::AddCellGrassFromFile(TESObjectCELL* targetCell /* src: GUESS (high) */) {
     SKD_FN(1402081a0);
-    Struct_140206b80* manager = (Struct_140206b80*)this;
+    BGSGrassManager* manager = (BGSGrassManager*)this;
     TESObjectCELL* cell = targetCell;
     unsigned int idx = 0;
     int x = 0;
@@ -895,7 +884,7 @@ void BGSGrassManager::RemoveCellGrass(TESObjectCELL* arCell /* name src: FO4_PDB
 // sub_140208c20: this->+0x88 = flag && DAT_1420793a0 && DAT_1420793e8 >= DAT_1420793b8 + 0.5
 void BGSGrassManager::SetEnabled(char flag /* src: GUESS (medium) */) {
     SKD_FN(140208c20);
-    Struct_140206b80* self = (Struct_140206b80*)this;
+    BGSGrassManager* self = (BGSGrassManager*)this;
     unsigned char result = 0;  // src: GUESS (medium)
     if (flag && bDrawShaderGrass_Grass) {
         // threshold is the base float plus a global offset (0.5 per the summary above)
@@ -910,7 +899,7 @@ void BGSGrassManager::SetEnabled(char flag /* src: GUESS (medium) */) {
 #pragma float_control(precise, on, push)  // /fp:fast swaps the minimum, the original does not
 void BGSGrassManager::UpdateGrassRadius() {
     SKD_FN(140208c60);
-    Struct_140206b80* self /* src: GUESS (medium) */ = (Struct_140206b80*)this;
+    BGSGrassManager* self /* src: GUESS (medium) */ = (BGSGrassManager*)this;
     float sum = fGrassFadeRange_Grass + fGrassStartFadeDistance_Grass;  // src: GUESS (medium)
     self->renderDistance = sum;
     float clamped = (float)(uint32_t)(uGridsToLoad_General << 12);  // src: GUESS (medium)
@@ -1045,7 +1034,7 @@ L26:
 // Returns (record ushorts written) / dword_142079394. Runs under alloc tag 0x22.
 unsigned BGSGrassManager::CreateGrass(void* a2__p) {
     SKD_FN(140209020);
-    Struct_140206b80* manager = (Struct_140206b80*)this;
+    BGSGrassManager* manager = (BGSGrassManager*)this;
     Struct_140209020_a2* settings = (Struct_140209020_a2*)a2__p;
     AutoMemContext tag(MC_RENDER_GRASS);
     Struct_140209020_X* X = (Struct_140209020_X*)settings->grassForm;
@@ -1317,20 +1306,20 @@ bool BGSGrassManager::CheckCreateFromDensity(float scale /* src: GUESS (medium) 
 // sub_140208f60  name: BGSGrassManager::UpdateGrassScale  // src: GUESS (confidence: low) (reads a scale from self+0x60, clamps it, then pushes the scaled value into child entries of type 0xA)
 long long BGSGrassManager::UpdateGrassScale(void* ctx__p, void* extra__p) {
     SKD_FN(140208f60);
-    Struct_140208f60_self* self /* src: GUESS (high) */ = (Struct_140208f60_self*)this;
+    BGSGrassManager* self /* src: GUESS (high) */ = (BGSGrassManager*)this;
     Opaque_140208f60_ctx* ctx /* src: GUESS (low) */ = (Opaque_140208f60_ctx*)ctx__p;
     Opaque_140208f60_extra* extra /* src: GUESS (low) */ = (Opaque_140208f60_extra*)extra__p;
-    float scale = self->scale;  // src: GUESS (low)
+    float scale = self->renderDistance;  // src: GUESS (low)
     float scaledX = scale * g_BGSGrassManager_UpdateGrassScale_float;  // src: GUESS (low)
     float clamped = _mm_cvtss_f32(_mm_min_ss(_mm_set_ss(scale), _mm_set_ss(fGrassStartFadeDistance_Grass)));  // src: GUESS (medium)
     sub_14151dca0(0.0f, 0.0f, clamped * g_BGSGrassManager_UpdateGrassScale_float, scaledX);
-    Struct_140208f60_cur* cur = (Struct_140208f60_cur*)self->rootNode;  // src: GUESS (medium)
+    Struct_140208f60_cur* cur = (Struct_140208f60_cur*)self->grassNode;  // src: GUESS (medium)
     unsigned long long offset = 0;  // src: GUESS (medium)
     unsigned short count = cur->count;  // src: GUESS (medium)
     if (count) {
         u64 remaining = count;  // src: GUESS (high)
         do {
-            cur = (Struct_140208f60_cur*)self->rootNode;
+            cur = (Struct_140208f60_cur*)self->grassNode;
             char* entry = *(char**)(offset + cur->childArray);  // src: GUESS (medium)
             if (entry) {
                 cur = (Struct_140208f60_cur*)(*(void* (**)(void*))(*(char**)entry + 0x38))(entry);

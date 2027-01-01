@@ -26,7 +26,7 @@
 #include "types/Struct_1407e16e0.h"
 #include "types/Struct_1402cdb80.h"
 #include "skd_ints.h"
-#include "types/Struct_140228200.h"
+#include "types/_nested.h"
 #include "types/InventoryEntryData.h"
 #include "types/NiSwitchNode.h"
 #include "types/BSFadeNode.h"
@@ -731,9 +731,9 @@ Inventory3DManager* Inventory3DManager::DeletingDtor(unsigned int deleteFlag /* 
 void Inventory3DManager::LoadInventoryItem_14093ddd0(InventoryEntryData* inventoryEntryData) {
     SKD_FN(14093ddd0);
     if (inventoryEntryData) {
-        Struct_140228200* next = (Struct_140228200*)inventoryEntryData->extraLists;
+        clib::BSSimpleList<ExtraDataList*>* next = (clib::BSSimpleList<ExtraDataList*>*)inventoryEntryData->extraLists;
         if (next)
-            this->LoadInventoryItem((TESForm*)inventoryEntryData->object, (char*)next->extraList);
+            this->LoadInventoryItem((TESForm*)inventoryEntryData->object, (char*)next->item);
         else
             this->LoadInventoryItem((TESForm*)inventoryEntryData->object, nullptr);
     }

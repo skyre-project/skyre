@@ -112,7 +112,7 @@ struct BSTempEffectWeaponBlood : public BSTempEffect {
     unsigned char _pad_3C[0x4];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSTempEffectWeaponBlood* Construct(float lifetime /* src: GUESS (medium) */, NiAVObject* weapon3D /* src: GUESS (medium) */);           // sub_1404b5aa0
+    __declspec(noinline) BSTempEffectWeaponBlood* Construct(float lifetime /* src: GUESS (medium) */, NiAVObject* weapon3D /* src: GUESS (medium) */);           // sub_1404b5aa0
     SKD_METHOD void ClearEffectForWeapon();             // sub_1404b5d00
     SKD_METHOD void** Destruct();                       // sub_1404b6010
     SKD_METHOD BSTempEffectWeaponBlood* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1404b64c0

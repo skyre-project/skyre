@@ -8,7 +8,6 @@
 #include "types/Struct_140a9f1e0.h"
 #include <windows.h>
 #include <intrin.h>
-#include "types/Struct_140aa0a10.h"
 #include "mem_tag_scope_field64.h"
 #include "global_names.h"  // global names
 #include "types/Struct_140a9f6c0_a1_el.h"
@@ -135,21 +134,6 @@ __forceinline void MulInv(const char* parent, const char* child, char* out) {
 }
 }
 // sub_140aa00a0: calls sub_140a9f4e0(this), then tail-returns sub_140aa0110(this).
-namespace {
-// Struct_140aa00a0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140aa00a0_self {
-    void* unk00;                        // 00
-    long long unk08;                    // 08
-    unsigned char _pad_10[0x8];
-    long long unk18;  // 18
-    unsigned char _pad_20[0x8];
-    long long unk28;  // 28
-    unsigned char _pad_30[0x8];
-    char unk38;  // 38
-    unsigned char _pad_39[0x7];
-};
-static_assert(sizeof(Struct_140aa00a0_self) == 0x40, "Struct_140aa00a0_self layout");
-}
 extern "C" void hkaPose_syncModelSpace(void* self);
 extern "C" long long hkaPose_accessUnsyncedPoseModelSpace(void* self);
 // sub_140aa00d0: resets a per-element state array: rec+0x28 -> int[ count ] (count = *(int*)(*rec + 0x30)) all set
@@ -424,7 +408,7 @@ char* hkaPose::accessBoneLocalSpace(int bone /* src: GUESS (high) */) {
 // sub_140aa00a0: calls sub_140a9f4e0(this), then tail-returns sub_140aa0110(this).
 long long hkaPose::accessSyncedPoseModelSpace() {
     SKD_FN(140aa00a0);
-    Struct_140aa00a0_self* self /* src: GUESS (high) */ = (Struct_140aa00a0_self*)this;
+    hkaPose* self /* src: GUESS (high) */ = (hkaPose*)this;
     hkaPose_syncModelSpace(self);
     return hkaPose_accessUnsyncedPoseModelSpace(self);
 }
@@ -496,7 +480,7 @@ void hkaPose::enforceSkeletonConstraintsLocalSpace() {
 // (rotate position by the parent quaternion, quaternion product, per-axis scale). SSE.
 void* hkaPose::calculateBoneModelSpace(int idx /* src: GUESS (high) */) {
     SKD_FN(140aa0650);
-    Struct_140aa0a10* self = (Struct_140aa0a10*)this;
+    hkaPose* self = (hkaPose*)this;
     Xf* localPose = (Xf*)self->unk08;  // src: GUESS (medium)
     Xf* worldPose = (Xf*)self->modelSpacePose;  // src: GUESS (medium)
     unsigned* boneFlags = (unsigned*)self->boneFlags;  // src: GUESS (medium)

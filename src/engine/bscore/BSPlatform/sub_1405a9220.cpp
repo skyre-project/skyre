@@ -2,7 +2,7 @@
 // sub_1405a9220: dispatches sub_1405f4380 with callback or logs error vector based on node type at +0x18
 #include "types/MarketplaceContent.h"
 #include "types/Struct_140593320.h"
-#include "types/Struct_140575800.h"
+#include "msvc_shared_ptr.h"
 #include <windows.h>
 #include <intrin.h>
 #include <stdint.h>
@@ -74,12 +74,12 @@ struct alignas(16) FuncPtr {
 }
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" char sub_1405a9220(Struct_140575800* entry /* src: GUESS (medium) */, unsigned char useAltCallback /* src: GUESS (medium) */) {
-    Struct_140593320* nodeData = entry->response;  // src: GUESS (medium)
+extern "C" char sub_1405a9220(msvc::SharedPointer* entry /* src: GUESS (medium) */, unsigned char useAltCallback /* src: GUESS (medium) */) {
+    Struct_140593320* nodeData = (*(Struct_140593320**)&entry->object);  // src: GUESS (medium)
     int nodeType = nodeData->resultCode;  // src: GUESS (medium)
     if (nodeType == 0x4B || nodeType == 0x31) {
         // Release the refcounted object held in entry[1]; destroy it when both counts hit zero.
-        volatile long* counted = (volatile long*)entry->controlBlock;  // src: GUESS (medium)
+        volatile long* counted = (volatile long*)(*(void**)&entry->count);  // src: GUESS (medium)
         if (counted) {
             if (_InterlockedExchangeAdd(counted + 2, -1) == 1) {
                 (**(void (***)(volatile long*))counted)(counted);

@@ -6,7 +6,7 @@
 
 struct IAllocatorFunctor;
 
-extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
+extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg) throw(...);  // 140ce0a20
 extern "C" char DAT_141abcd98[];
 // Struct_141216d90_fn: an allocator functor on the stack, {vtable, owner} (CommonLib BSTArrayAllocatorFunctor shape); src: SHAPE (placeholder)
 struct Struct_141216d90_fn {
@@ -14,13 +14,9 @@ struct Struct_141216d90_fn {
     unsigned* owner;                    // 08
 };
 
-extern "C" unsigned sub_141216d90(unsigned* arr /* src: GUESS (medium) */) {
+extern "C" unsigned sub_141216d90(unsigned* arr /* src: GUESS (medium) */) noexcept {
     Struct_141216d90_fn allocator;  // src: GUESS (medium) functor: vtable pointer, then arr
     allocator.vtbl = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_176_vftable;
     allocator.owner = arr;
-    try {
-        return BSTArrayBase_AddUninitialized(arr + 0x2E, &allocator, *arr & 0x7FFFFFFF, 0x10);
-    } catch (...) {
-        throw;
-    }
+    return BSTArrayBase_AddUninitialized(arr + 0x2E, &allocator, *arr & 0x7FFFFFFF, 0x10);
 }

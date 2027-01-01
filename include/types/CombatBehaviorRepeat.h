@@ -10,7 +10,7 @@
 struct BGSLoadGameBuffer;  // classhdr: method type
 struct CombatBehaviorRepeat {
     SKD_METHOD void Update();                           // sub_140870fc0
-    static SKD_METHOD unsigned long long* Create();     // sub_14087bf20
+    static __declspec(noinline) unsigned long long* Create();     // sub_14087bf20
     SKD_METHOD void LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */); // sub_140871130
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known

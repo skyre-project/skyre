@@ -87,7 +87,7 @@ struct BoundItemEffect : public ActiveEffect, public BSTEventSinkT<ActorInventor
     SKD_METHOD long long Start_1405c37e0();             // sub_1405c37e0
     SKD_METHOD void Update();                           // sub_1405c39e0
     SKD_METHOD BoundItemEffect* DeletingDtor(unsigned int flag) noexcept;       // sub_1405c3fb0
-    SKD_METHOD void Destruct();                         // sub_1405c3450
+    __declspec(noinline) void Destruct();                         // sub_1405c3450
     SKD_METHOD void SetUpWeapon(Actor* ctx /* src: GUESS (low) */);     // sub_1405c3eb0
     SKD_METHOD long long DoSummon(void** handler /* src: GUESS (low) */); // sub_1405c3d60
     SKD_METHOD char* GetChildOfType29();                // sub_1405c3d30

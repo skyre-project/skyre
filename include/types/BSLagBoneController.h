@@ -105,7 +105,7 @@ struct BSLagBoneController : public NiTimeController {
 
     // flat union member was: const BSLagBoneController_vtbl* vtbl;         // classhdr: vtable access
 
-    unsigned char _pad_48[0x10];
+    clib::NiQuaternion localRotation;         // 48  src: FO4_PDB +0x48
     clib::NiPoint3 localPosition;             // 58  NiPoint3  // src: FO4_PDB +0x58 (old: unk58, unk5C, unk60)
     float linVelocity;                        // 64  // src: FO4_PDB +0x64 (old: unk64)
     float rotVelocity;                        // 68  // src: FO4_PDB +0x68 (old: unk68)

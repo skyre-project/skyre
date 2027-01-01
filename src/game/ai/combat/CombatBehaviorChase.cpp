@@ -18,8 +18,8 @@
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 #include "types/NiRefObject.h"
-#include "types/Struct_140882010.h"
-#include "types/Struct_14055f110.h"
+#include "types/CombatBehaviorThread.h"
+#include "types/_nested.h"
 #include "types/Struct_1408d3930.h"
 #include <windows.h>
 #include "types/BGSSaveGameBuffer.h"
@@ -230,7 +230,7 @@ struct Struct_1408980d0_ctx {
 };
 static_assert(sizeof(Struct_1408980d0_ctx) == 0x38, "Struct_1408980d0_ctx layout");
 }
-extern "C" Struct_14055f110* ByteBuffer_ReserveAdvance(void** self, void** out, unsigned n);
+extern "C" clib::CombatBehaviorStack__ObjectPtr* ByteBuffer_ReserveAdvance(void** self, void** out, unsigned n);
 extern "C" char BSTHashMap_Insert_644c0(void* a1, unsigned long long* a2, unsigned* a3);  // 1405644c0
 extern "C" char CombatTargetLocationSearchResult_GetResult(char* self, char** outRef);  // 14085a890
 extern "C" bool CombatBehavior_CheckTargetChanged();  // 14086d700
@@ -505,7 +505,7 @@ void CombatBehaviorChase::Update() {
         found:
             *(float*)((char*)tbl->valueBuffer + offset) = val;
         }
-        Struct_140882010* t = (Struct_140882010*)tls_currentThread;  // src: GUESS (medium) TLS record passed to commit
+        CombatBehaviorThread* t = (CombatBehaviorThread*)tls_currentThread;  // src: GUESS (medium) TLS record passed to commit
         CombatBehaviorThread_SetStatus((char*)t, (char*)1);
         CombatBehaviorThread_Ascend((char*)t);
     } else if (state - 1 > 2 || CombatBehavior_CheckTargetChanged()) {

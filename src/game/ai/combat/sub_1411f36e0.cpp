@@ -2,9 +2,9 @@
 // sub_1411f36e0: locked hash-table lookup; dispatches to sub_1411f4e90 with a refcounted entry under a TLS alloc tag
 #include "mem_context.h"
 #include "polymorphic_object.h"
-#include "types/Struct_141207fd0.h"
+#include "types/BSPathingLocation.h"
 #include "types/PathingTaskData.h"
-#include "types/Struct_1411f2e50.h"
+#include "types/BSPathManager.h"
 #include "types/Struct_1411f6c20.h"
 #include "types/Struct_140ec3aa0.h"
 #include <intrin.h>
@@ -64,7 +64,7 @@ struct LockGuard {
 };
 }
 
-extern "C" unsigned int sub_1411f36e0(Struct_1411f2e50* ownerHandle /* src: GUESS (low) */, u64* keyPtr /* src: GUESS (medium) */, long long rayOrigin /* src: GUESS (low) */, Struct_141207fd0* rayDirection /* src: GUESS (low) */, Struct_1411f6c20* rayResult /* src: GUESS (low) */, char rayFlag /* src: GUESS (low) */) {  // src: GUESS (confidence: low) (read off the code: rayDirection -> Struct_141207fd0)
+extern "C" unsigned int sub_1411f36e0(BSPathManager* ownerHandle /* src: GUESS (low) */, u64* keyPtr /* src: GUESS (medium) */, long long rayOrigin /* src: GUESS (low) */, BSPathingLocation* rayDirection /* src: GUESS (low) */, Struct_1411f6c20* rayResult /* src: GUESS (low) */, char rayFlag /* src: GUESS (low) */) {  // src: GUESS (confidence: low) (read off the code: rayDirection -> BSPathingLocation)
     AutoMemContext tag(MC_NM_PATH);  // src: GUESS (medium) scopes the TLS alloc tag for this call
     Struct_140ec3aa0* self = (Struct_140ec3aa0*)ownerHandle->impl;
     PathingTaskData* entry = 0;  // src: GUESS (medium) hash-table entry object, refcounted

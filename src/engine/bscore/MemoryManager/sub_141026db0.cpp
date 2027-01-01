@@ -9,16 +9,12 @@ struct Struct_141026db0_objSlot {
 static_assert(sizeof(Struct_141026db0_objSlot) == 0x8, "Struct_141026db0_objSlot layout");
 }
 
-extern "C" __int64 sub_141026db0(Struct_141026db0_objSlot* objSlot /* src: GUESS (medium) */) {
+extern "C" __int64 sub_141026db0(Struct_141026db0_objSlot* objSlot /* src: GUESS (medium) */) throw(...) {
     __int64 returnValue;  // src: GUESS (medium) return value of the vfunc call
-    try {
-        void* obj = objSlot->unk00;  // src: GUESS (medium) object pointer read from the slot
-        if (obj) {
-            returnValue = (*(__int64 (**)(void*))(*(char**)obj + 0x10))(obj);
-            objSlot->unk00 = 0;
-        }
-    } catch (...) {
-        throw;
+    void* obj = objSlot->unk00;  // src: GUESS (medium) object pointer read from the slot
+    if (obj) {
+        returnValue = (*(__int64 (**)(void*))(*(char**)obj + 0x10))(obj);
+        objSlot->unk00 = 0;
     }
     return returnValue;  // src: GUESS (low)
 }

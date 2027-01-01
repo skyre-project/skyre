@@ -5,7 +5,7 @@
 #include "types/CombatState.h"
 #include "types/CombatArea.h"
 #include "types/CombatAreaStandard.h"
-#include "types/Struct_1408c78c0.h"
+#include "types/CombatSearchLocation.h"
 #include "types/CombatController.h"
 #include "types/CombatAimController.h"
 #include "types/Struct_1406c6e80.h"
@@ -20,7 +20,7 @@
 #include "types/ScriptEventSourceHolder.h"
 #include "types/CombatTargetSelector.h"
 #include "types/Struct_1405614a0.h"
-#include "types/Struct_140563540.h"
+#include "types/CombatBlackboard.h"
 #include "types/BGSSaveGameBuffer.h"
 #include "types/BGSLoadFormBuffer.h"
 #include "types/CombatProjectileAimController.h"
@@ -253,7 +253,7 @@ struct BGSSaveGameBuffer;
 struct VObj;
 extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer* self, const void* src, unsigned n, unsigned elementSize, unsigned flags);  // 140639f00
 extern "C" void AITimer_SaveGame(float* self, BGSSaveGameBuffer* stream);  // 140736e90
-extern "C" void CombatBlackboard_SaveGame(Struct_140563540* self, BGSSaveGameBuffer* saveBuf, void* a3, void* a4);  // 140810470
+extern "C" void CombatBlackboard_SaveGame(CombatBlackboard* self, BGSSaveGameBuffer* saveBuf, void* a3, void* a4);  // 140810470
 extern "C" void CombatInventory_SaveGame(void* self, BGSSaveGameBuffer* saveBuffer);  // 140825510
 extern "C" void CombatObject_Save(BGSSaveGameBuffer* stream, VObj* obj);  // 140854fa0
 extern "C" void CombatState_SaveGame(void* self, BGSSaveGameBuffer* saveBuf);  // 140857130
@@ -1299,7 +1299,7 @@ static_assert(sizeof(Struct_140563a50_self) == 0x80, "Struct_140563a50_self layo
 // sub_140563180: combat controller position check: true when the controller has no combat area (+0x98), else the
 // area's vfunc 0x28(pos, range). Retail forwards its own rdx / xmm2 untouched (every caller passes the position and
 // a range in xmm2); this used to call vfunc 0x28(area) with neither (2026-11-12).
-char CombatController::CheckMovement(Struct_1408c78c0* pos /* src: GUESS (high) */, float range /* src: GUESS (medium) */) {
+char CombatController::CheckMovement(CombatSearchLocation* pos /* src: GUESS (high) */, float range /* src: GUESS (medium) */) {
     SKD_FN(140563180);
     CombatAreaStandard* combatArea = (CombatAreaStandard*)this->targetSelectors.data;  // src: GUESS (medium) [retyped combatArea -> CombatAreaStandard: GUESS (confidence: medium), read off the code]
     if (!combatArea)
@@ -1925,13 +1925,13 @@ bool CombatController::SetupPath(float slotValue /* src: GUESS (medium) */) {
     owner->GetWorldLocation(keyBuf);
     CombatAreaStandard* matcher = (CombatAreaStandard*)(this->targetSelectors.data);  // src: GUESS (medium) [retyped matcher -> CombatAreaStandard: GUESS (confidence: medium), read off the code]
     if (matcher && !((bool (*)(void*, void*, float))(*(const CombatArea_vtbl**)matcher)->CheckLocation)(matcher, keyBuf, slotValue)) {
-        Struct_140563540* table = this->blackboard;  // src: GUESS (medium)
+        CombatBlackboard* table = this->blackboard;  // src: GUESS (medium)
         unsigned hashKey;  // src: GUESS (medium)
         BSCRC32_CRC_8Bytes(&hashKey, (unsigned long long)TargetUnreachableDistanceKey);
         unsigned slotOffset;  // src: GUESS (medium)
-        char* bucketArray = (char*)table->buckets;  // src: GUESS (medium)
+        char* bucketArray = (char*)table->mapEntries;  // src: GUESS (medium)
         if (bucketArray) {
-            Struct_140563320_node* node = &((Struct_140563320_node*)bucketArray)[(hashKey & (unsigned)(table->capacity - 1))];  // src: GUESS (medium)
+            Struct_140563320_node* node = &((Struct_140563320_node*)bucketArray)[(hashKey & (unsigned)(table->mapCapacity - 1))];  // src: GUESS (medium)
             bool atEnd = node->next == 0;  // src: GUESS (medium)
             while (!atEnd) {
                 if (node->key == TargetUnreachableDistanceKey) {
@@ -1939,19 +1939,19 @@ bool CombatController::SetupPath(float slotValue /* src: GUESS (medium) */) {
                     goto LABEL_24;
                 }
                 node = (Struct_140563320_node*)node->next;
-                atEnd = node == table->sentinel;
+                atEnd = node == table->mapSentinel;
             }
         }
         {
             // Key not found: grow the slot array if needed, then insert the new key.
             unsigned newCount = (((Struct_140563320_table_2*)table)->storageSize) + 4;  // src: GUESS (medium)
             if (newCount > (((Struct_140563320_table_2*)table)->storageCapacity)) {
-                Opaque_140563320_newData* oldData = (Opaque_140563320_newData*)table->valueStorage;  // src: GUESS (medium)
+                Opaque_140563320_newData* oldData = (Opaque_140563320_newData*)table->stackBuffer;  // src: GUESS (medium)
                 unsigned newCapacity = 0x10;  // src: GUESS (medium)
                 if (2 * newCount > 0x10) newCapacity = 2 * newCount;
                 (((Struct_140563320_table_2*)table)->storageCapacity) = newCapacity;
                 Opaque_140563320_newData* newData = (Opaque_140563320_newData*)MemoryManager::Instance().Allocate(newCapacity, 0, 0);  // src: GUESS (medium)
-                table->valueStorage = newData;
+                table->stackBuffer = newData;
                 if (oldData) {
                     crt_memcpy_s_0c240(newData, (((Struct_140563320_table_2*)table)->storageCapacity), oldData, (((Struct_140563320_table_2*)table)->storageSize));
                     MemoryManager::Instance().Deallocate(oldData, 0);
@@ -1965,7 +1965,7 @@ bool CombatController::SetupPath(float slotValue /* src: GUESS (medium) */) {
             BSTHashMap_Insert_644c0((char*)&(*(unsigned char(*)[4])((Struct_140563320_table_2*)table)->keyMap), (void**)&keyPtr, &keyIndex, &keyOut);
         }
     LABEL_24:
-        *(float*)((char*)table->valueStorage + slotOffset) = slotValue;
+        *(float*)((char*)table->stackBuffer + slotOffset) = slotValue;
         result = false;
     }
     // Drop the extra reference taken on refHolder; release it when the count hits zero.
@@ -1981,21 +1981,21 @@ bool CombatController::IsTargetReachable(float threshold /* src: GUESS (medium) 
     RefRelease releaser;  // src: GUESS (medium)
     unsigned keyBuf[4];  // src: GUESS (low)
     keyBuf[0] = 0;
-    Struct_140563540* table = this->blackboard;  // src: GUESS (medium)
+    CombatBlackboard* table = this->blackboard;  // src: GUESS (medium)
     char* tempRef = 0;  // src: GUESS (medium)
     BSCRC32_CRC_8Bytes(&keyBuf[2], (unsigned long long)TargetUnreachableDistanceKey);
     float cachedValue = 0.0f;  // src: GUESS (medium)
-    char* entries = (char*)table->buckets;  // src: GUESS (low)
+    char* entries = (char*)table->mapEntries;  // src: GUESS (low)
     if (entries) {
-        Struct_140563540_node* node = (Struct_140563540_node*)(entries + 0x18 * (size_t)(keyBuf[2] & (unsigned)(table->capacity - 1)));  // src: GUESS (medium)
+        Struct_140563540_node* node = (Struct_140563540_node*)(entries + 0x18 * (size_t)(keyBuf[2] & (unsigned)(table->mapCapacity - 1)));  // src: GUESS (medium)
         if (node->next) {
             for (;;) {
                 if (node->key == TargetUnreachableDistanceKey) {
-                    cachedValue = *(float*)(node->valueOffset + (char*)table->valueStorage);
+                    cachedValue = *(float*)(node->valueOffset + (char*)table->stackBuffer);
                     break;
                 }
                 node = (Struct_140563540_node*)node->next;
-                if (node == table->sentinel)
+                if (node == table->mapSentinel)
                     break;
             }
         }

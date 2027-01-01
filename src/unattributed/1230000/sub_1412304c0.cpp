@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <stddef.h>
 #include "global_names.h"  // global names
+#include "creator_managers.h"
 
 namespace {
 // Struct_1412304c0_found: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -56,19 +57,6 @@ static_assert(sizeof(Struct_1412304c0_node) == 0x18, "Struct_1412304c0_node layo
 }
 
 extern "C" void BSCRC32_CRC_4Bytes(void* out, unsigned long long key);  // 140ce2570
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
-extern "C" void* crt_memset(void* dst, int c, unsigned long long n);  // 1415a97f8
-extern "C" void dtor_14178dd10(void);
-extern "C" char DAT_1420b32b4[];
-extern "C" char DAT_1431ed948[];
-extern "C" unsigned int DAT_14369a278;
-extern "C" int DAT_1431edf68;
-extern "C" char* DAT_1431edf60;
-extern "C" unsigned int DAT_1431ed94c;
-extern "C" int DAT_1431ed954;
-extern "C" char* DAT_1431ed958;
 
 extern "C" char sub_1412304c0(PathingStreamLoadGame* self /* src: GUESS (high) */, Struct_1412304c0_outRef* outRef /* src: GUESS (medium) */) {
     int lookupId;  // src: GUESS (medium)
@@ -77,33 +65,21 @@ extern "C" char sub_1412304c0(PathingStreamLoadGame* self /* src: GUESS (high) *
     self->DoRead_4(&lookupId);
     if (lookupId) {
         Struct_1412304c0_found* found = 0;  // src: GUESS (medium)
-        if (ResolveIdKeyedRef_guard > *(int*)((((char**)__readgsqword(0x58))[g_tls_index]) + 0x2a08)) {
-            crt_Init_thread_header(&ResolveIdKeyedRef_guard);
-            if (ResolveIdKeyedRef_guard == -1) {
-                // one-time init of the lookup table and its sentinel node
-                crt_memset(ResolveIdKeyedRef_static_data_2, 0, 0x620);
-                *(unsigned long long*)&ResolveIdKeyedRef_static_qword = 0;
-                ResolveIdKeyedRef_static_ptr = ResolveIdKeyedRef_static_data;
-                ResolveIdKeyedRef_static_int = 0;
-                ResolveIdKeyedRef_static_ptr_2 = 0;
-                crt_atexit(dtor_14178dd10);
-                crt_Init_thread_footer(&ResolveIdKeyedRef_guard);
-            }
-        }
+        creator_managers::PathingLockData* pathingLockData = creator_managers::PathingLockData::GetSingleton();
         BSCRC32_CRC_4Bytes(&hash, (unsigned)lookupId);
-        if (ResolveIdKeyedRef_static_ptr_2) {
-            size_t bucket = hash & (ResolveIdKeyedRef_static_qword - 1);  // src: GUESS (medium)
-            Struct_1412304c0_node* node = (Struct_1412304c0_node*)(ResolveIdKeyedRef_static_ptr_2 + 0x18 * bucket);  // src: GUESS (medium)
+        if (((char*)pathingLockData->creators.entries)) {
+            size_t bucket = hash & ((*(unsigned int*)&pathingLockData->creators.capacity) - 1);  // src: GUESS (medium)
+            Struct_1412304c0_node* node = (Struct_1412304c0_node*)(((char*)pathingLockData->creators.entries) + 0x18 * bucket);  // src: GUESS (medium)
             if (node->next) {
                 do {
                     if (node->key == lookupId) {
                         char* entryObj = (char*)node->entryObj;  // src: GUESS (medium)
                         if (entryObj)
-                            found = (Struct_1412304c0_found*)(*(char* (**)(void*, void*))(*(char**)entryObj + 8))(entryObj, ResolveIdKeyedRef_static_ptr);
+                            found = (Struct_1412304c0_found*)(*(char* (**)(void*, void*))(*(char**)entryObj + 8))(entryObj, ((char*)pathingLockData->creators.sentinel));
                         goto label10;
                     }
                     node = (Struct_1412304c0_node*)node->next;
-                } while ((char*)node != ResolveIdKeyedRef_static_ptr);
+                } while ((char*)node != ((char*)pathingLockData->creators.sentinel));
             }
         }
     label10: {

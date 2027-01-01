@@ -96,21 +96,17 @@ void BSScrapMap::Destruct_1401edcb0() {
             long long* node = ((long long**)self->buckets)[(unsigned long long)bucketIndex];  // src: GUESS (medium) head of bucket chain
             while (node != 0) {
                 long long* nextNode = (long long*)*node;  // src: GUESS (medium) saved before the node is freed
-                try {
-                    ((void (*)(void*, void*))(*(const BSMapBase_vtbl**)self)->ClearValue)(self, node);
-                } catch (...) { throw; }  // class: GUESS (confidence: medium) (read, not recorded)
-                try {
-                    ((void (*)(void*, void*))(*(const BSMapBase_vtbl**)self)->DeleteItem)(self, node);
-                } catch (...) { throw; }  // class: GUESS (confidence: medium) (read, not recorded)
+                // class: GUESS (confidence: medium) (read, not recorded)
+                ((void (*)(void*, void*))(*(const BSMapBase_vtbl**)self)->ClearValue)(self, node);
+                // class: GUESS (confidence: medium) (read, not recorded)
+                ((void (*)(void*, void*))(*(const BSMapBase_vtbl**)self)->DeleteItem)(self, node);
                 node = nextNode;
             }
             ++bucketIndex;
         } while (bucketIndex < self->bucketCount);
     }
     self->entryCount = 0;
-    try {
-        ((ScrapHeap*)self->scrapHeap)->Deallocate((unsigned long long)self->buckets);
-    } catch (...) { throw; }
+    ((ScrapHeap*)self->scrapHeap)->Deallocate((unsigned long long)self->buckets);
     self->buckets = 0;
     self->entryCount = 0;
     self->bucketCount = 0;

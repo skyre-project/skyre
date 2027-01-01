@@ -31,7 +31,7 @@ struct BGSDistantObjectBlock {
     __declspec(noinline) void Detach();                 // sub_1405055f0
     SKD_METHOD void Attach();                           // sub_140505710
     SKD_METHOD void Prepare();                          // sub_140505970
-    SKD_METHOD void ReleaseNode();                      // sub_140505580
+    __declspec(noinline) void ReleaseNode();                      // sub_140505580
     SKD_METHOD long long GetMesh(unsigned int* auiMesh /* name src: FO4_PDB */);              // sub_140505690
     static SKD_METHOD long long UpdateMultiBoundVisibility(NiCamera* self, BSCullingProcess* handle /* src: GUESS (high) */); // sub_1405057e0
 };

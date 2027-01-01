@@ -133,17 +133,13 @@ void** NiRefObject::Destruct() {
 // sub_140fb71b0: release refcounted member at +0x38, set NiRefObject vptr, decrement global counter.
 void** NiRefObject::Destruct_140fb71b0() {
     SKD_FN(140fb71b0);
-    try {
-        // +0x38 holds a refcounted object; drop one ref and destroy it on the last release
-        NiRefObject* refCounted = (NiRefObject*)((void**)this)[7];  // src: GUESS (medium)
-        if (refCounted && _InterlockedExchangeAdd((volatile long*)&refCounted->_refCount, -1) == 1)
-            refCounted->DeleteThis();
-        (*(void**)this) = NiRefObject_vftable;  // vptr is the union's void* member at offset 0
-        _InterlockedDecrement(&NiRefObject_ms_uiObjects);
-        return (void**)NiRefObject_vftable;
-    } catch (...) {
-        throw;
-    }
+    // +0x38 holds a refcounted object; drop one ref and destroy it on the last release
+    NiRefObject* refCounted = (NiRefObject*)((void**)this)[7];  // src: GUESS (medium)
+    if (refCounted && _InterlockedExchangeAdd((volatile long*)&refCounted->_refCount, -1) == 1)
+        refCounted->DeleteThis();
+    (*(void**)this) = NiRefObject_vftable;  // vptr is the union's void* member at offset 0
+    _InterlockedDecrement(&NiRefObject_ms_uiObjects);
+    return (void**)NiRefObject_vftable;
 }
 
 // sub_140f8a7f0  name: NiRefObject::~NiRefObject  // src: EXE (RTTI NiRefObject; destructor stores vtbl_1417fffb8)

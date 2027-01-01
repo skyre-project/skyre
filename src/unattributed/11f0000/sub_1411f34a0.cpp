@@ -8,24 +8,20 @@
 
 extern "C" unsigned int DAT_14369a278;
 
-extern "C" char sub_1411f34a0(s64* owner /* src: GUESS (medium) */, long long unusedArg /* src: GUESS (low) */, char useAltSubobject /* src: GUESS (medium) */) {
+extern "C" char sub_1411f34a0(s64* owner /* src: GUESS (medium) */, long long unusedArg /* src: GUESS (low) */, char useAltSubobject /* src: GUESS (medium) */) throw(...) {
     unsigned* tlsFlag;  // src: GUESS (medium) flag at +0x768 of the thread-local object
     unsigned savedFlag;  // src: GUESS (medium) value to restore after the call
     long long subobj;  // src: GUESS (medium) subobject pointer passed to the virtual call
-    try {
-        tlsFlag = &tls_memContext;
-        savedFlag = *tlsFlag;
-        // mark this thread as inside the call so the callee can see the flag
-        *tlsFlag = 7;
-        subobj = *owner;
-        if (useAltSubobject)
-            subobj += 0x50;
-        else
-            subobj += 0x870;
-        (*(void (**)(void*))(*(char**)subobj + 8))((void*)subobj);
-        *tlsFlag = savedFlag;
-    } catch (...) {
-        throw;
-    }
+    tlsFlag = &tls_memContext;
+    savedFlag = *tlsFlag;
+    // mark this thread as inside the call so the callee can see the flag
+    *tlsFlag = 7;
+    subobj = *owner;
+    if (useAltSubobject)
+        subobj += 0x50;
+    else
+        subobj += 0x870;
+    (*(void (**)(void*))(*(char**)subobj + 8))((void*)subobj);
+    *tlsFlag = savedFlag;
     return 1;
 }

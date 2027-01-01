@@ -7,5 +7,5 @@
 #include "skd.h"
 
 struct PathIdleData {
-    SKD_METHOD char* Construct_1411d26a0();             // sub_1411d26a0
+    __declspec(noinline) char* Construct_1411d26a0();             // sub_1411d26a0
 };

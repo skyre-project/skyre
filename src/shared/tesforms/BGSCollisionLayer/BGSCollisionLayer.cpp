@@ -389,15 +389,11 @@ BGSCollisionLayer* BGSCollisionLayer::DeletingDtor(unsigned int deleteFlags /* s
 // sub_14031acb0: if (a1->+8) { sub_140ce11f0(a1); a1->+0x18 = 0; } then sub_140ce0ca0(&a1->+0x18)
 void BGSCollisionLayer::ReleaseData() {
     SKD_FN(14031acb0);
-    try {
-        if (this->sourceFiles.array) {
-            ((void (*)(ScrapArray_14031acb0* arr))BSScrapArrayAllocator_Deallocate)((ScrapArray_14031acb0*)this);
-            *(int*)&this->inGameFormFlags = 0;
-            ((void (*)(void* self))BSTArrayBase_dtor_e0ca0)(&this->inGameFormFlags);
-        } else {
-            ((void (*)(void* self))BSTArrayBase_dtor_e0ca0)(&this->inGameFormFlags);
-        }
-    } catch (...) {
-        throw;
+    if (this->sourceFiles.array) {
+        ((void (*)(ScrapArray_14031acb0* arr))BSScrapArrayAllocator_Deallocate)((ScrapArray_14031acb0*)this);
+        *(int*)&this->inGameFormFlags = 0;
+        ((void (*)(void* self))BSTArrayBase_dtor_e0ca0)(&this->inGameFormFlags);
+    } else {
+        ((void (*)(void* self))BSTArrayBase_dtor_e0ca0)(&this->inGameFormFlags);
     }
 }

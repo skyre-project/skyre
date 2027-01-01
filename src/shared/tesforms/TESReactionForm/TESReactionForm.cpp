@@ -158,14 +158,6 @@ extern "C" bool BGSLoadGameBuffer_LoadFormID_37ab0(char* s, int* out);  // 14063
 extern "C" void BGSLoadGameBuffer_LoadDataEndian(char* s, void* dst, unsigned n);  // 140637e70
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" char vtbl_1417fbb78[];
-namespace {
-// Struct_1401efe00_self: a record only this function uses, as far as it is known; src: SHAPE (used as TESReactionForm by the code it comes from or goes to, field names from there)
-struct Struct_1401efe00_self {
-    unsigned char _pad_0[0x8];
-    unsigned char reactions[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1401efe00_self) == 0x10, "Struct_1401efe00_self layout");
-}
 // Opaque_1401efe00_ctx: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1401efe00_ctx;
 namespace {
@@ -261,14 +253,6 @@ __forceinline Item* AllocItem() {
     return (Item*)MemoryManager::Instance().Allocate(0x10, 0, false);
 }
 
-}
-namespace {
-// Struct_1401f00f0_self: a record only this function uses, as far as it is known; src: SHAPE (used as TESReactionForm by the code it comes from or goes to, field names from there)
-struct Struct_1401f00f0_self {
-    unsigned char _pad_0[0x8];
-    unsigned char reactions[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1401f00f0_self) == 0x10, "Struct_1401f00f0_self layout");
 }
 // Opaque_1401f00f0_key: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1401f00f0_key;
@@ -445,16 +429,12 @@ void TESReactionForm::LoadGame(char* reader /* src: GUESS (low) */) {
 // sub_1401f08c0: TESReactionForm scalar deleting dtor (vptr sets, base/member teardown, optional free of 0x20 bytes)
 TESReactionForm* TESReactionForm::DeletingDtor(unsigned int deleteFlag /* src: GUESS (medium) */) {
     SKD_FN(1401f08c0);
-    try {
-        *(void**)this = TESReactionForm_vftable;
-        this->ClearReactionList();  // TESReactionForm::ClearReactionList  // src: GUESS (low)
-        TESReactionForm_ClearChildNodes(&this->reactions);  // TESReactionForm::ClearChildNodes on the embedded member  // src: GUESS (low)
-        *(void**)this = BaseFormComponent_vftable;
-        if (deleteFlag & 1)  // bit 0 set: free the object after teardown
-            ((void (*)(void*, unsigned))operator_delete_sized)(this, 0x20);
-    } catch (...) {
-        throw;
-    }
+    *(void**)this = TESReactionForm_vftable;
+    this->ClearReactionList();  // TESReactionForm::ClearReactionList  // src: GUESS (low)
+    TESReactionForm_ClearChildNodes(&this->reactions);  // TESReactionForm::ClearChildNodes on the embedded member  // src: GUESS (low)
+    *(void**)this = BaseFormComponent_vftable;
+    if (deleteFlag & 1)  // bit 0 set: free the object after teardown
+        ((void (*)(void*, unsigned))operator_delete_sized)(this, 0x20);
     return this;  // src: GUESS (low)
 }
 
@@ -474,7 +454,7 @@ TESReactionForm* TESReactionForm::Construct() {
 // Scan linked list at this+8 for max-priority node passing optional predicate; returns priority or 0.
 int TESReactionForm::GetHighestReaction(void* outData__p, unsigned char (*pred)(void*, void*), void* ctx__p) {
     SKD_FN(1401efe00);
-    Struct_1401efe00_self* self = (Struct_1401efe00_self*)this;
+    TESReactionForm* self = (TESReactionForm*)this;
     Struct_1401efe00_outData* outData /* src: GUESS (medium) */ = (Struct_1401efe00_outData*)outData__p;
     Opaque_1401efe00_ctx* ctx = (Opaque_1401efe00_ctx*)ctx__p;
     Link* link = (Link*)&self->reactions;  // src: GUESS (medium)
@@ -599,7 +579,7 @@ void TESReactionForm::SetReaction(void* reactTarget /* src: GUESS (medium) */, i
 // sub_1401f00f0: find entry in embedded BSSimpleList at +0x8 by key and return its 32-bit value at +0x8
 uint32_t TESReactionForm::GetReaction(void* key__p) {
     SKD_FN(1401f00f0);
-    Struct_1401f00f0_self* self = (Struct_1401f00f0_self*)this;
+    TESReactionForm* self = (TESReactionForm*)this;
     Opaque_1401f00f0_key* key = (Opaque_1401f00f0_key*)key__p;
     if (key) {
         Node_1401f00f0* node = reinterpret_cast<Node_1401f00f0*>(&self->reactions);

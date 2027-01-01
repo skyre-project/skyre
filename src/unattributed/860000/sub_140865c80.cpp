@@ -9,14 +9,10 @@ struct Struct_140865c80_self {
 };
 static_assert(sizeof(Struct_140865c80_self) == 0x10, "Struct_140865c80_self layout");
 }
-extern "C" long long sub_1408658a0(void* self /* src: GUESS (low) */, void* fn /* src: GUESS (medium) */, bool flag /* src: GUESS (medium) */);
-extern "C" void EmptyFunction_65e40(void*, void*);  // 140865e40
+extern "C" long long sub_1408658a0(void* self /* src: GUESS (low) */, void* fn /* src: GUESS (medium) */, bool flag /* src: GUESS (medium) */) throw(...);
+extern "C" void EmptyFunction_65e40(void*, void*) throw(...);  // 140865e40
 
-extern "C" long long sub_140865c80(Struct_140865c80_self* self /* src: GUESS (low) */) {
-    try {
-        // +8 selects the embedded sub-object that the callee operates on
-        return sub_1408658a0(&self->map, (void*)EmptyFunction_65e40, true);
-    } catch (...) {
-        throw;
-    }
+extern "C" long long sub_140865c80(Struct_140865c80_self* self /* src: GUESS (low) */) noexcept {
+    // +8 selects the embedded sub-object that the callee operates on
+    return sub_1408658a0(&self->map, (void*)EmptyFunction_65e40, true);
 }

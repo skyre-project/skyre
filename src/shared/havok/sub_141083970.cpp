@@ -46,32 +46,28 @@ extern "C" void bhkWorld_UnlockForRead(char* a);  // 14104fcc0
 extern "C" char DAT_1419ba670[];
 
 // Copies a 32-byte block from self->field(+0x10) (or a constant) into dst+0x30/+0x40, calling the +0x430 hooks.
-extern "C" void sub_141083970(bhkRefObject* self /* src: GUESS (high) */, Struct_141083970_dst* dst /* src: GUESS (medium) */) {
-    try {
-        bhkWorldObject_GetCollisionFilterInfo(self, (hkWorldObjectCinfo*)dst);
-        Struct_141083970_data* data = (Struct_141083970_data*)self->referencedObject;  // src: GUESS (medium)
-        if (data) {
-            Struct_141083970_owner* owner = (Struct_141083970_owner*)(*(void* (**)(char*))(*(char**)self + 0x140))((char*)self);  // src: GUESS (medium)
-            if (owner) {
-                Opaque_141083970_hook* hook = (Opaque_141083970_hook*)owner->hook;  // src: GUESS (medium)
-                if (hook)
-                    bhkWorld_LockForRead((char*)hook);
-            }
-            __m128 block0 = _mm_loadu_ps(&data->unkF0);  // src: GUESS (medium)
-            __m128 block1 = _mm_loadu_ps(&data->unk100);  // src: GUESS (medium)
-            if (owner) {
-                Opaque_141083970_hook* hook2 = (Opaque_141083970_hook*)owner->hook;  // src: GUESS (medium)
-                if (hook2)
-                    bhkWorld_UnlockForRead((char*)hook2);
-            }
-            _mm_storeu_ps(&dst->unk30, block0);
-            _mm_storeu_ps(&dst->unk40, block1);
-        } else {
-            __m128 constant = *(__m128*)kVec4_Zero_copy2;  // src: GUESS (medium)
-            _mm_storeu_ps(&dst->unk30, constant);
-            _mm_storeu_ps(&dst->unk40, constant);
+extern "C" void sub_141083970(bhkRefObject* self /* src: GUESS (high) */, Struct_141083970_dst* dst /* src: GUESS (medium) */) throw(...) {
+    bhkWorldObject_GetCollisionFilterInfo(self, (hkWorldObjectCinfo*)dst);
+    Struct_141083970_data* data = (Struct_141083970_data*)self->referencedObject;  // src: GUESS (medium)
+    if (data) {
+        Struct_141083970_owner* owner = (Struct_141083970_owner*)(*(void* (**)(char*))(*(char**)self + 0x140))((char*)self);  // src: GUESS (medium)
+        if (owner) {
+            Opaque_141083970_hook* hook = (Opaque_141083970_hook*)owner->hook;  // src: GUESS (medium)
+            if (hook)
+                bhkWorld_LockForRead((char*)hook);
         }
-    } catch (...) {
-        throw;
+        __m128 block0 = _mm_loadu_ps(&data->unkF0);  // src: GUESS (medium)
+        __m128 block1 = _mm_loadu_ps(&data->unk100);  // src: GUESS (medium)
+        if (owner) {
+            Opaque_141083970_hook* hook2 = (Opaque_141083970_hook*)owner->hook;  // src: GUESS (medium)
+            if (hook2)
+                bhkWorld_UnlockForRead((char*)hook2);
+        }
+        _mm_storeu_ps(&dst->unk30, block0);
+        _mm_storeu_ps(&dst->unk40, block1);
+    } else {
+        __m128 constant = *(__m128*)kVec4_Zero_copy2;  // src: GUESS (medium)
+        _mm_storeu_ps(&dst->unk30, constant);
+        _mm_storeu_ps(&dst->unk40, constant);
     }
 }

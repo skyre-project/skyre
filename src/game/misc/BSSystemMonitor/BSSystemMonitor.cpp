@@ -694,14 +694,6 @@ static_assert(sizeof(Struct_141596460_base) == 0x148, "Struct_141596460_base lay
 // sub_141594560: calls sub_140eb0f90 on a2 into a local, stores sub_140eb1250(this+0x90, result), then returns sub_140eb1100(&local).
 // Opaque_141594560_initResult: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141594560_initResult;
-namespace {
-// Struct_141594560_self: a record only this function uses, as far as it is known; src: SHAPE (used as BSSystemMonitor by the code it comes from or goes to, field names from there)
-struct Struct_141594560_self {
-    unsigned char _pad_0[0x90];
-    unsigned char versionString[0x8];  // 90  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_141594560_self) == 0x98, "Struct_141594560_self layout");
-}
 extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb0f90
 extern "C" char* BSFixedString_MoveAssign(void* a, void* b);  // 140eb1250
 
@@ -1278,7 +1270,7 @@ __int64 BSSystemMonitor::Construct_141596460() {
 // sub_141594560: calls sub_140eb0f90 on a2 into a local, stores sub_140eb1250(this+0x90, result), then returns sub_140eb1100(&local).
 long long BSSystemMonitor::SetVersionString(const char* str /* src: GUESS (medium) */) {
     SKD_FN(141594560);
-    Struct_141594560_self* self = (Struct_141594560_self*)this;
+    BSSystemMonitor* self = (BSSystemMonitor*)this;
     char* fixedString;  // src: GUESS (medium)
     Opaque_141594560_initResult* initResult;  // src: GUESS (low)
     try {

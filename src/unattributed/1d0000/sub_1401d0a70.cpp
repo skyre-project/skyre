@@ -34,24 +34,20 @@ extern "C" void* sub_1401d0a70(Struct_1401d0a70_head* obj /* src: GUESS (high) *
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // Recursively frees a singly linked list hanging off +8; optionally sized-deletes self (flag&1).
-extern "C" void* sub_1401d0a70(Struct_1401d0a70_head* obj /* src: GUESS (low) */, char freeFlag /* src: GUESS (low) */) {
-    try {
-        Struct_1401d0a70_self* self = (Struct_1401d0a70_self*)obj;  // src: GUESS (high) (same object as the parameter)
-        Struct_1401d0a70_node* node = (Struct_1401d0a70_node*)self->head;  // src: GUESS (low)
-        while (node) {
-            void** nextLink = (void**)&node->next;  // src: GUESS (medium) (link field at +8 of node)
-            node = (Struct_1401d0a70_node*)*nextLink;
-            *nextLink = 0;
-            Struct_1401d0a70_head* head = (Struct_1401d0a70_head*)self->head;  // src: GUESS (medium) (current list head)
-            if (head)
-                sub_1401d0a70(head, 1);
-            self->head = node;
-        }
-        self->unk00 = 0;
-        if (freeFlag & 1)
-            operator_delete_sized(self, 0x10);
-        return self;
-    } catch (...) {
-        throw;
+extern "C" void* sub_1401d0a70(Struct_1401d0a70_head* obj /* src: GUESS (low) */, char freeFlag /* src: GUESS (low) */) throw(...) {
+    Struct_1401d0a70_self* self = (Struct_1401d0a70_self*)obj;  // src: GUESS (high) (same object as the parameter)
+    Struct_1401d0a70_node* node = (Struct_1401d0a70_node*)self->head;  // src: GUESS (low)
+    while (node) {
+        void** nextLink = (void**)&node->next;  // src: GUESS (medium) (link field at +8 of node)
+        node = (Struct_1401d0a70_node*)*nextLink;
+        *nextLink = 0;
+        Struct_1401d0a70_head* head = (Struct_1401d0a70_head*)self->head;  // src: GUESS (medium) (current list head)
+        if (head)
+            sub_1401d0a70(head, 1);
+        self->head = node;
     }
+    self->unk00 = 0;
+    if (freeFlag & 1)
+        operator_delete_sized(self, 0x10);
+    return self;
 }

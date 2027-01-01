@@ -5,7 +5,7 @@
 
 extern "C" char DAT_1420bce08[];
 
-extern "C" __int64 sub_140be3430(clib::hkArray* self /* src: GUESS (high) */) {
+extern "C" __int64 sub_140be3430(clib::hkArray* self /* src: GUESS (high) */) throw(...) {
     __int64 result = 0;
     self->size = 0;
     int v2 = self->capacityAndFlags;
@@ -13,11 +13,7 @@ extern "C" __int64 sub_140be3430(clib::hkArray* self /* src: GUESS (high) */) {
         self->data = 0;
         self->capacityAndFlags = 0x80000000;
     } else {
-        try {
-            result = ((__int64 (*)(hkMemoryAllocator*, void*, unsigned))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, self->data, (v2 & 0x3fffffff) << 4);
-        } catch (...) {
-            throw;
-        }
+        result = ((__int64 (*)(hkMemoryAllocator*, void*, unsigned))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, self->data, (v2 & 0x3fffffff) << 4);
         self->data = 0;
         self->capacityAndFlags = 0x80000000;
     }

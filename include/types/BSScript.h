@@ -18,7 +18,7 @@ struct BSScript__Stack;
 struct BSScript__IVirtualMachine;  // classhdr: method type
 struct Struct_1409bfad0;  // classhdr: method type
 struct BGSKeyword;  // classhdr: method type
-struct Struct_141492010;  // classhdr: method type
+struct BSScript__ObjectTypeInfo;
 struct SkyrimScript__Store;  // classhdr: method type
 struct CompiledScriptObjectTemplate;  // classhdr: method type
 struct BSScript {
@@ -35,7 +35,7 @@ struct BSScript {
     static SKD_METHOD void DecRefAndFree(volatile long* refCount /* src: GUESS (medium) */); // sub_140a13500
     static SKD_METHOD long long ClearEntries(void* self__p); // sub_140a18520
     static SKD_METHOD void SwapEntries(void** lhs /* src: GUESS (high) */, void** rhs /* src: GUESS (high) */); // sub_141495340
-    static SKD_METHOD void* FindEntryByName(Struct_141492010* self /* src: GUESS (low) */, void** entries /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */, const char* name /* src: GUESS (medium) */); // sub_141495500
+    static SKD_METHOD void* FindEntryByName(BSScript__ObjectTypeInfo* self /* src: GUESS (low) */, void** entries /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */, const char* name /* src: GUESS (medium) */); // sub_141495500
     static SKD_METHOD unsigned ReadLengthPrefixedString(SkyrimScript__Store* self /* src: GUESS (high) */, CompiledScriptObjectTemplate* out /* src: GUESS (medium) */, bool wide /* src: GUESS (high) */); // sub_1402fec90
     static SKD_METHOD long long LookupOrInsertRefCounted(void* owner__p, long long* value /* src: GUESS (low) */, long long* holder /* src: GUESS (low) */); // sub_1414c91e0
 };

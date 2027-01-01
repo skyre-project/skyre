@@ -12,7 +12,7 @@
 #include "types/BSQueuedResourceCollectionBase.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
-#include "types/Struct_140195980.h"
+#include "types/ModelLoader.h"
 
 namespace {
 // Struct_14025d340_elemBase_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -89,13 +89,6 @@ struct Struct_14025d220_obj {
 };
 static_assert(sizeof(Struct_14025d220_obj) == 0x90, "Struct_14025d220_obj layout");
 }
-namespace {
-// Struct_14025d220_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14025d220_slot {
-    void* cloneTask;  // 00  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14025d220_slot) == 0x8, "Struct_14025d220_slot layout");
-}
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" void QueuedFile_QueueMe(char* self);  // 140fc7a60
 extern "C" char DAT_14180b9f8[];
@@ -169,7 +162,7 @@ void BGSArtObjectCloneTask::TryQueueUpdate() {
         return;
     if ((int)this->taskState == 6)
         return;
-    BackgroundProcessThread_QueueObjectToBucket(*(char**)&((Struct_140195980*)(*(char**)ModelLoader_pInstance))->backgroundThread, (void**)this);
+    BackgroundProcessThread_QueueObjectToBucket(*(char**)&((ModelLoader*)(*(char**)ModelLoader_pInstance))->backgroundProcessThread, (void**)this);
 }
 
 // sub_14025d4c0  name: BGSArtObjectCloneTask::Process  // src: LE_MAP (?Process@BGSArtObjectCloneTask@@MAE_NXZ, matched by vtable slot 0x5 of BGSArtObjectCloneTask)
@@ -221,7 +214,7 @@ BGSArtObjectCloneTask* BGSArtObjectCloneTask::DeletingDtor(unsigned int flags /*
 // sub_14025d220  name: BGSArtObjectCloneTask::Create  // src: FO4_PDB (BGSArtObjectCloneTask::Create, grow rv6 G1)
 void BGSArtObjectCloneTask::Create(BGSArtObject* apArtObject /* name src: FO4_PDB */) {
     SKD_FN(14025d220);
-    Struct_14025d220_slot* arspCloneTask /* name src: FO4_PDB */ = (Struct_14025d220_slot*)this;
+    BGSArtObjectCloneTask* arspCloneTask /* name src: FO4_PDB */ = (BGSArtObjectCloneTask*)this;
     Struct_14025d220_obj* obj;  // src: GUESS (medium)
     BSQueuedResourceCollectionBase* alloc = (BSQueuedResourceCollectionBase*)MemoryManager::Instance().Allocate(0x90, 0, 0);  // src: GUESS (low)
     obj = (Struct_14025d220_obj*)alloc;
@@ -239,14 +232,14 @@ void BGSArtObjectCloneTask::Create(BGSArtObject* apArtObject /* name src: FO4_PD
     } else {
         obj = 0;
     }
-    char* old = (char*)arspCloneTask->cloneTask;  // src: GUESS (medium)
+    char* old = (char*)(*(void**)arspCloneTask);  // src: GUESS (medium)
     if (old != (char*)obj) {
         if (obj)
             _InterlockedIncrement((volatile long*)&obj->refCount);
-        arspCloneTask->cloneTask = obj;
+        (*(void**)arspCloneTask) = obj;
         // release previous holder; last reference runs its destructor
         if (old && _InterlockedExchangeAdd((volatile long*)&((BGSArtObject*)old)->sourceFiles.array, -1) == 1)
             (*(BGSArtObject_vtbl**)old)->__vecDelDtor((BGSArtObject*)old, 1);
     }
-    QueuedFile_QueueMe((char*)arspCloneTask->cloneTask);
+    QueuedFile_QueueMe((char*)(*(void**)arspCloneTask));
 }

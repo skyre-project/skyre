@@ -60,7 +60,7 @@ struct MovementAgent : public BSIntrusiveRefCounted {
     SKD_METHOD bool FindAgentByNameFunctor(unsigned long long* expected /* src: GUESS (low) */); // sub_1412160b0
     __declspec(noinline) MovementAgent* Construct();              // sub_141220020
     SKD_METHOD MovementAgent* DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */);       // sub_1412204c0
-    SKD_METHOD void* Construct_14079beb0();             // sub_14079beb0
+    __declspec(noinline) void* Construct_14079beb0();             // sub_14079beb0
 };
 
 static_assert(sizeof(MovementAgent) == 0x18, "MovementAgent layout");

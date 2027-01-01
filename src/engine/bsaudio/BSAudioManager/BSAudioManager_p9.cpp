@@ -149,17 +149,13 @@ long long BSAudioManager::Shutdown() {
 // sub_140ccafe0: if this->+0xf8 is non-null and not flagged (+0x61), issue sub_140ccd1a0(0x27) and wait on its +0x58 handle; else return the pointer.
 int BSAudioManager::SuspendAudioThread() {
     SKD_FN(140ccafe0);
-    try {
-        BSAudioManagerThread* ownerThread = this->ownerThread;
-        if (ownerThread && !ownerThread->suspended) {
-            NiAVObject* composedMessage = 0;  // src: GUESS (medium) out-param of ComposeMessage
-            this->ComposeMessage(0x27, 0, 0, 0, &composedMessage, (int*)NiPoint3_ZERO);
-            return WaitForSingleObject(this->ownerThread->semaphore2, 0xFFFFFFFF);
-        }
-        return (int)(intptr_t)ownerThread;
-    } catch (...) {
-        throw;
+    BSAudioManagerThread* ownerThread = this->ownerThread;
+    if (ownerThread && !ownerThread->suspended) {
+        NiAVObject* composedMessage = 0;  // src: GUESS (medium) out-param of ComposeMessage
+        this->ComposeMessage(0x27, 0, 0, 0, &composedMessage, (int*)NiPoint3_ZERO);
+        return WaitForSingleObject(this->ownerThread->semaphore2, 0xFFFFFFFF);
     }
+    return (int)(intptr_t)ownerThread;
 }
 
 // sub_140ccb0e0  name: BSAudioManager::GetSoundHandleByNumericID  // src: LE_MAP (?GetSoundHandleByNumericID@BSAudioManager@@QAEXAAVBSSoundHandle@@II@Z, matched within its source file (tools: small pool), confidence: medium: score 11.9, gap 7.6)

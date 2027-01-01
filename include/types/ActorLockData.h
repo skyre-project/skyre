@@ -7,7 +7,7 @@
 #include "skd.h"
 
 struct ActorLockData {
-    SKD_METHOD void Destruct();                         // sub_140268280
+    __declspec(noinline) void Destruct() noexcept;                         // sub_140268280
     SKD_METHOD char* Construct_140268130(void* src__p); // sub_140268130
     SKD_METHOD long long* sub_1402682f0(void* src__p);  // sub_1402682f0
 

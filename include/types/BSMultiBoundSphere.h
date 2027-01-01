@@ -119,7 +119,7 @@ struct BSMultiBoundSphere : public BSMultiBoundShape {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSMultiBoundSphere* DeletingDtor(unsigned int freeFlag /* src: GUESS (high) */);       // sub_140213b30
-    SKD_METHOD BSMultiBoundSphere* CreateClone(NiCloningProcess* initArg /* src: GUESS (low) */); // sub_140fe5190
+    __declspec(noinline) BSMultiBoundSphere* CreateClone(NiCloningProcess* initArg /* src: GUESS (low) */); // sub_140fe5190
     SKD_METHOD bool RegisterStreamables_140fe5310(NiStream* arStream /* name src: FO4_PDB */); // sub_140fe5310
     SKD_METHOD BSMultiBoundSphere* Construct();           // sub_140fe5490
     SKD_METHOD int ContainsBound(BSMultiBound* otherBound__p /* src: GUESS (medium) */); // sub_140fe5570

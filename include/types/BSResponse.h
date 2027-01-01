@@ -30,7 +30,8 @@ struct BSResponse : public BSIntrusiveRefCounted {
 
     unsigned char _pad_C[0x4];
     void* unk10;                              // 10  // src: SHAPE (gap member: 1 accesses in 1 functions, width from our code; no class evidence)
-    unsigned char _pad_18[0x28];
+    unsigned char entryArray[0x8];            // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char _pad_20[0x20];
     void* backupResponse;                     // 40  // src: FO4_PDB +0x40 (old: unk40)
 
     // ---- class methods (classhdr.py) ----

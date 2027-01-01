@@ -29,9 +29,9 @@ extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard /* src: GUESS (medium) *
 extern "C" void BSSimpleList_ClearWithCallback(BSSimpleListNode* node, void* flags, Opaque_1402166e0_callbackArg* extra);
 extern "C" int operator_delete_sized(void* mem /* src: GUESS (low) */, unsigned size /* src: GUESS (medium) */);  // 1415a743c
 
-extern "C" int sub_1415613c0(BSSimpleListNode* node /* src: GUESS (medium) */, Struct_1415613c0_listHead* listHead /* src: GUESS (medium) */) {
+extern "C" int sub_1415613c0(BSSimpleListNode* node /* src: GUESS (medium) */, Struct_1415613c0_listHead* listHead /* src: GUESS (medium) */) throw(...) {
     int result;  // src: GUESS (medium) return value
-    try {
+    {
         AutoMemContext scope(MC_RENDER_ACCUMULATOR);  // src: GUESS (low) RAII restore of the TLS alloc tag
         if (listHead) {
             Struct_1415613c0_lockRec* lockRec = 0;  // src: GUESS (medium) lock owner record: +0 thread id, +4 recursion count
@@ -57,5 +57,5 @@ extern "C" int sub_1415613c0(BSSimpleListNode* node /* src: GUESS (medium) */, S
             result = operator_delete_sized(node, 0x10);
         }
         return result;
-    } catch (...) { throw; }
+    }
 }

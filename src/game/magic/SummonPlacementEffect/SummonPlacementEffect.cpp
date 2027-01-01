@@ -433,23 +433,19 @@ char SummonPlacementEffect::SetupAnimEventSinks(long long* arspAnimGraph /* name
 // sub_1405e5120: SummonPlacementEffect ctor (base ctor, member ctor at +0x48, vtable stores, zero-init tail fields)
 SummonPlacementEffect* SummonPlacementEffect::Construct_1405e5120() {
     SKD_FN(1405e5120);
-    try {
-        this->Construct_1405dafd0();
-        SimpleAnimationGraphManagerHolder_ctor((char*)&static_cast<SimpleAnimationGraphManagerHolder&>(*this));
-        (*(void**)this) = SummonPlacementEffect_vftable;
-        (*(void**)&static_cast<SimpleAnimationGraphManagerHolder&>(*this)) = SummonPlacementEffect_vftable_SimpleAnimationGraphManagerHolder;
-        (*(void**)&static_cast<BSTEventSinkT<BSAnimationGraphEvent>&>(*this)) = SummonPlacementEffect_vftable_BSTEventSink;
-        this->artObject = nullptr;
-        *(long long*)&this->location.x = 0;  // location (NiPoint3) zeroed as two qwords
-        *(int*)&this->location.z = 0;  // location.z
-        this->artObject3D = nullptr;
-        this->loadedDataSubBuffer.buffer.buffer = nullptr;  // loadedDataSubBuffer
-        this->cloneTask = nullptr;
-        this->animationComplete = false;
-        return this;
-    } catch (...) {
-        throw;
-    }
+    this->Construct_1405dafd0();
+    SimpleAnimationGraphManagerHolder_ctor((char*)&static_cast<SimpleAnimationGraphManagerHolder&>(*this));
+    (*(void**)this) = SummonPlacementEffect_vftable;
+    (*(void**)&static_cast<SimpleAnimationGraphManagerHolder&>(*this)) = SummonPlacementEffect_vftable_SimpleAnimationGraphManagerHolder;
+    (*(void**)&static_cast<BSTEventSinkT<BSAnimationGraphEvent>&>(*this)) = SummonPlacementEffect_vftable_BSTEventSink;
+    this->artObject = nullptr;
+    *(long long*)&this->location.x = 0;  // location (NiPoint3) zeroed as two qwords
+    *(int*)&this->location.z = 0;  // location.z
+    this->artObject3D = nullptr;
+    this->loadedDataSubBuffer.buffer.buffer = nullptr;  // loadedDataSubBuffer
+    this->cloneTask = nullptr;
+    this->animationComplete = false;
+    return this;
 }
 
 // sub_1405e5300  name: SummonPlacementEffect::`scalar deleting destructor'  // src: FO4_PDB (order: between 1405e5250 and 1405e5350; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 85, here 52)

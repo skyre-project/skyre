@@ -8,7 +8,7 @@
 #include "types/GroundPathRayValidator.h"
 #include "types/ISmoothingRayValidator.h"
 #include "types/PathSmootherPovSearchState.h"
-#include "types/Struct_14021fd70.h"
+#include "types/BSTObjectArena.h"
 #include "types/Struct_14123f6f0.h"
 #include "types/Struct_141238fb0.h"
 #include "types/PathingRequest.h"
@@ -315,15 +315,6 @@ struct Struct_14123c050_a2 {
     char* avoidNode;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14123c050_a2) == 0x48, "Struct_14123c050_a2 layout");
-}
-
-namespace {
-// Struct_14123d240_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14123d240_this {
-    unsigned char _pad_0[0x48];
-    unsigned char nodeMap[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14123d240_this) == 0x50, "Struct_14123d240_this layout");
 }
 
 namespace {
@@ -726,14 +717,14 @@ struct SearchObj {
     __forceinline void init_base() {
         AStarSearch* p = (AStarSearch*)raw;
         *(void**)p = vtbl_141acaac8;
-        Struct_14021fd70* r8 = (Struct_14021fd70*)&p->nodeHeap;
-        r8->firstPage = nullptr;
-        r8->pageTailLink = r8;
-        r8->lastPage = nullptr;
-        r8->freePages = nullptr;
-        r8->nextFreeSlot = nullptr;
-        r8->firstElement = nullptr;
-        r8->elementCount = 0;
+        BSTObjectArena* r8 = (BSTObjectArena*)&p->nodeHeap;
+        r8->head = nullptr;
+        r8->tail = r8;
+        r8->current = nullptr;
+        r8->available = nullptr;
+        r8->currentAddPos = nullptr;
+        r8->currentHeadPos = nullptr;
+        r8->size = 0;
         *(uint64_t*)&p->nodeMapCapacity = 0;
         p->nodeMapGood = 0;
         *(void**)&p->nodeMapSentinel = g_BSPathSmootherPOVSearch_ctor_data;
@@ -1219,19 +1210,8 @@ struct Struct_141238eb0_bytes {
 static_assert(sizeof(Struct_141238eb0_bytes) == 0x48, "Struct_141238eb0_bytes layout");
 }
 namespace {
-// Struct_141238eb0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// BSPathSmootherPOVSearch: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of BSPathSmootherPOVSearch at the same offsets
-struct Struct_141238eb0_self {
-    unsigned char _pad_0[0x1C0];
-    int startX;                         // 1C0  src: GUESS (low)
-    int startY;                         // 1C4  src: GUESS (low)
-    int startZ;                         // 1C8  src: GUESS (low)
-    unsigned char _pad_1CC[0x114];
-    void* startPov;  // 2E0  // src: FO4_PDB (confidence: medium) (BSPathSmootherPOVSearch::pStartPov)
-    unsigned char _pad_2E8[0x8];
-    void* tracker;  // 2F0
-};
-static_assert(sizeof(Struct_141238eb0_self) == 0x2F8, "Struct_141238eb0_self layout");
 }
 namespace {
 // Struct_141239d30_unk00_el: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -1363,18 +1343,8 @@ struct Struct_14123a6f0_block {
 static_assert(sizeof(Struct_14123a6f0_block) == 0x48, "Struct_14123a6f0_block layout");
 }
 namespace {
-// Struct_14123a6f0_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// BSPathSmootherPOVSearch: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of BSPathSmootherPOVSearch at the same offsets
-struct Struct_14123a6f0_owner {
-    unsigned char _pad_0[0x1E0];
-    int goalX;                         // 1E0  src: GUESS (low)
-    int goalY;                         // 1E4  src: GUESS (low)
-    int goalZ;                         // 1E8  src: GUESS (low)
-    unsigned char _pad_1EC[0xFC];
-    void* goalPov;                      // 2E8  // src: FO4_PDB (confidence: medium) (BSPathSmootherPOVSearch::pGoalPov)
-    void* tracker;                       // 2F0
-};
-static_assert(sizeof(Struct_14123a6f0_owner) == 0x2F8, "Struct_14123a6f0_owner layout");
 }
 
 // sub_141237f50  name: BSPathSmootherPOVSearch::BSPathSmootherPOVSearch  // src: LE_MAP (??0BSPathSmootherPOVSearch@@QAE@AAVBSPathingRequest@@AAV?$BSScrapArray@UBSFastNavmeshEdgeHandle@@@@ABV?$BSScrapArray@UBSFastNavmeshTriLocation@@@@ABV2@AAUIPathSmootherRayCast@@AAUISmoothingRayValidator@@AAUIPathingNodeGenerator@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
@@ -2313,7 +2283,7 @@ int BSPathSmootherPOVSearch::GetOrCreateAStarNode(unsigned long long key /* src:
     unsigned long long bucketIdx;  // src: GUESS (medium)
     Struct_14123d240_node* node;  // src: GUESS (medium)
     Struct_14123d240_payloadRef* payloadRef;  // src: GUESS (low)
-    Struct_14021fd70* pool;  // src: GUESS (low)
+    BSTObjectArena* pool;  // src: GUESS (low)
     unsigned long long payloadValue;  // src: GUESS (low)
     int payloadInt;  // src: GUESS (low)
     unsigned long long chunkCur;  // src: GUESS (low)
@@ -2355,27 +2325,27 @@ int BSPathSmootherPOVSearch::GetOrCreateAStarNode(unsigned long long key /* src:
 
 LABEL_5:
     payloadRef = (Struct_14123d240_payloadRef*)((Struct_14123d240_a3*)allocCtx)->nodeKey;
-    pool = (Struct_14021fd70*)allocCtx[0];
+    pool = (BSTObjectArena*)allocCtx[0];
     payloadValue = payloadRef->payloadValue;
     payloadInt = payloadRef->payloadInt;
-    chunkCur = (unsigned long long)pool->lastPage;
-    if (!chunkCur || (newTask = (Struct_14123d240_newTask*)pool->nextFreeSlot, (unsigned long long)newTask == chunkCur + 0x13000)) {
+    chunkCur = (unsigned long long)pool->current;
+    if (!chunkCur || (newTask = (Struct_14123d240_newTask*)pool->currentAddPos, (unsigned long long)newTask == chunkCur + 0x13000)) {
         // Current chunk is full or missing: reuse a free chunk or allocate a new one.
-        newTask = (Struct_14123d240_newTask*)pool->freePages;
+        newTask = (Struct_14123d240_newTask*)pool->available;
         if (newTask)
-            *(unsigned long long*)&pool->freePages = newTask->nextChunk;
+            *(unsigned long long*)&pool->available = newTask->nextChunk;
         else
             newTask = (Struct_14123d240_newTask*)DefaultAllocator_Allocate(pool, 0x13008);
         newTask->nextChunk = 0;
-        *(unsigned long long*)pool->pageTailLink = (unsigned long long)newTask;
-        *(unsigned long long*)&pool->pageTailLink = (unsigned long long)&newTask->nextChunk;
-        pool->lastPage = newTask;
-        pool->nextFreeSlot = newTask;
-        if (!pool->firstElement)
-            pool->firstElement = newTask;
+        *(unsigned long long*)pool->tail = (unsigned long long)newTask;
+        *(unsigned long long*)&pool->tail = (unsigned long long)&newTask->nextChunk;
+        pool->current = newTask;
+        pool->currentAddPos = newTask;
+        if (!pool->currentHeadPos)
+            pool->currentHeadPos = newTask;
     }
-    ++pool->elementCount;
-    pool->nextFreeSlot = &newTask->remainingNodes;
+    ++pool->size;
+    pool->currentAddPos = &newTask->remainingNodes;
     newTask->cost = 0;
     newTask->payloadValue = payloadValue;
     newTask->payloadInt = payloadInt;
@@ -2389,7 +2359,7 @@ LABEL_5:
     *outTask = (unsigned long long)newTask;
     newTask->key = key;
     *(float*)*outTask = time;
-    BSTScatterTable_SetAt_3d7a0((char*)((Struct_14123d240_this*)this)->nodeMap, &keyCopy, outTask, &keyHash);
+    BSTScatterTable_SetAt_3d7a0((char*)this->nodeMap, &keyCopy, outTask, &keyHash);
     return 0;
 }
 
@@ -2524,7 +2494,7 @@ void BSPathSmootherPOVSearch::ClearPOVList() {
 // sub_141238eb0: lazy-init mgr, alloc 0x48 record into this+0x2e0, fill it, tail-call this+0x2f0 vfunc slot 1
 void* BSPathSmootherPOVSearch::AddStartPOV() {
     SKD_FN(141238eb0);
-    Struct_141238eb0_self* self /* src: GUESS (medium) */ = (Struct_141238eb0_self*)this;
+    BSPathSmootherPOVSearch* self /* src: GUESS (medium) */ = (BSPathSmootherPOVSearch*)this;
     ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(nullptr);  // src: GUESS (medium) (allocator returned by MemoryManager::GetThreadScrapHeap)
     u64* rec = heap->Allocate(0x48, 8);  // src: GUESS (medium) (0x48-byte record allocation)
     if (rec) {
@@ -2543,9 +2513,9 @@ void* BSPathSmootherPOVSearch::AddStartPOV() {
     self->startPov = rec;
     *(int*)rec = 2;
     Struct_141238eb0_ret* cur = (Struct_141238eb0_ret*)self->startPov;  // src: GUESS (low)
-    cur->positionX = self->startX;
-    cur->startY = self->startY;
-    cur->positionZ = self->startZ;
+    cur->positionX = (*(int*)&self->startTriLocationLocation.x);
+    cur->startY = (*(int*)&self->startTriLocationLocation.y);
+    cur->positionZ = (*(int*)&self->startTriLocationLocation.z);
     Struct_141238eb0_ret* ret = (Struct_141238eb0_ret*)self->startPov;  // src: GUESS (medium) (record stored at this+0x2e0)
     ret->unk10 = 0;
     char* listener = (char*)self->tracker;  // src: GUESS (medium) (callback object at this+0x2f0)
@@ -2668,7 +2638,7 @@ void BSPathSmootherPOVSearch::AddPOVsFromAvoidNodes() {
 // sub_14123a6f0  name: BSPathSmootherPOVSearch::AddGoalPOV  // src: FO4_PDB (order: between 14123a350 and 14123a7f0; bytes alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 235, here 250)
 u64 BSPathSmootherPOVSearch::AddGoalPOV() {
     SKD_FN(14123a6f0);
-    Struct_14123a6f0_owner* owner /* src: GUESS (low) */ = (Struct_14123a6f0_owner*)this;
+    BSPathSmootherPOVSearch* owner /* src: GUESS (low) */ = (BSPathSmootherPOVSearch*)this;
     // 0x48-byte allocation from the global memory manager's heap
     Struct_14123a6f0_block* block = (Struct_14123a6f0_block*)MemoryManager::Instance().GetThreadScrapHeap(0)->Allocate(0x48, 8);  // src: GUESS (medium)
     Struct_14123a6f0_block* effectBlock;  // src: GUESS (medium)
@@ -2690,9 +2660,9 @@ u64 BSPathSmootherPOVSearch::AddGoalPOV() {
     // owner+0x2e8 holds the effect block; fill its position from owner+0x1e0..0x1e8
     Struct_14123a6f0_pending* pending = (Struct_14123a6f0_pending*)owner->goalPov;  // src: GUESS (medium)
     pending->unk01 = 0;
-    pending->positionX = owner->goalX;
-    pending->goalY = owner->goalY;
-    pending->positionZ = owner->goalZ;
+    pending->positionX = (*(int*)&owner->goalTriLocationLocation.x);
+    pending->goalY = (*(int*)&owner->goalTriLocationLocation.y);
+    pending->positionZ = (*(int*)&owner->goalTriLocationLocation.z);
     ((Struct_14123a6f0_unk2E8*)owner->goalPov)->unk10 = 0;
     char* sink = (char*)owner->tracker;  // src: GUESS (medium)
     if (sink)

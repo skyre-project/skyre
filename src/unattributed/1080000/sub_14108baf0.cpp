@@ -8,10 +8,6 @@ struct Opaque_14108baf0_block;
 
 // Frees a block through the MemoryManager singleton (sub_140cde6a0 = MemoryManager::Deallocate).
 extern "C" void sub_14108baf0(Opaque_14108baf0_block* block /* src: GUESS (medium) */) noexcept {
-    try {
-        // Run the singleton's one-time init until the once-flag reads 2.
-        MemoryManager::Instance().Deallocate(block, true);
-    } catch (...) {
-        throw;
-    }
+    // Run the singleton's one-time init until the once-flag reads 2.
+    MemoryManager::Instance().Deallocate(block, true);
 }

@@ -17,13 +17,21 @@ struct BGSBodyPart {
     SKD_METHOD void TestHavokLayer();                   // sub_14038aeb0
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (its address only)
+    void* nodeName;                          // 00  // src: FO4_PDB (confidence: high) BGSBodyPart::NodeName
+    void* targetName;                        // 08  // src: FO4_PDB (confidence: high) BGSBodyPart::TargetName
     unsigned char unk10[0x8];           // 10  src: SHAPE (its address only)
     char* unk18;                        // 18
     unsigned char unk20[0x8];           // 20  src: SHAPE (its address only)
     void* explosionSpecialDebris;            // 28  // src: FO4_PDB (confidence: high) BGSBodyPart::ExplosionSpecialDebris (embedded model whose path is set, queued and child data loaded as in Load)
-    unsigned char modelPath[0x58];           // 30  // src: GUESS (confidence: medium) (string whose length decides whether the model is queued for loading)
+    unsigned char modelPath[0x4C];           // 30  // src: GUESS (confidence: medium) (string whose length decides whether the model is queued for loading)
+    uint8_t flags;                           // 7C  // src: FO4_PDB (confidence: medium) BGSBodyPart::Data.cFlags (single bits tested)
+    uint8_t type;                            // 7D  // src: FO4_PDB (confidence: medium) BGSBodyPart::Data.cType
+    uint8_t healthPercent;                   // 7E  // src: FO4_PDB (confidence: high) BGSBodyPart::Data.cHealthPercent (used as a percentage)
+    uint8_t actorValue;                      // 7F  // src: GUESS (confidence: high) (read as an actor value index; Fallout 4 has a pointer instead)
+    uint8_t toHitChance;                     // 80  // src: FO4_PDB (confidence: medium) BGSBodyPart::Data.cToHitChance
+    uint8_t explosionChance;                 // 81  // src: FO4_PDB (confidence: medium) BGSBodyPart::Data.cExplosionChance
+    uint8_t explosionGenericDebrisCount;     // 82  // src: FO4_PDB (confidence: medium) BGSBodyPart::Data.cExplosionGenericDebrisCount
+    unsigned char _pad_83[0x5];
     void* explosionGenericDebris;            // 88  // src: FO4_PDB (confidence: high) BGSBodyPart::Data.pExplosionGenericDebris (first debris form, resolved and queued in the same order)
     void* explosion;                         // 90  // src: FO4_PDB (confidence: high) BGSBodyPart::Data.pExplosion (first explosion form, queued right after the first debris)
     unsigned char _pad_98[0x4];

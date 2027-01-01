@@ -263,13 +263,9 @@ struct L {
 TESRegionDataWeather* TESWeatherList::Construct() {
     SKD_FN(14030a150);
     TESRegionDataWeather* self = (TESRegionDataWeather*)this;
-    try {
-        ((unsigned long long*)self)[0] = 0;
-        *(unsigned long long*)&self->dataHeader.flags = 0;
-        TESWeatherList_FlushList(self);  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    ((unsigned long long*)self)[0] = 0;
+    *(unsigned long long*)&self->dataHeader.flags = 0;
+    TESWeatherList_FlushList(self);  // src: GUESS (low)
     return self;  // src: GUESS (low)
 }
 
@@ -392,13 +388,9 @@ TESWeather* TESWeatherList::GetRandomWeather() {
     if (ImageSpaceEffectTemporalAA_Render_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&ImageSpaceEffectTemporalAA_Render_guard);
         if (ImageSpaceEffectTemporalAA_Render_guard == -1) {
-            try {
-                MersenneTwister_ctor(g_MersenneTwister);
-                crt_atexit(AtExit_SharedRandomGenerator);
-                crt_Init_thread_footer(&ImageSpaceEffectTemporalAA_Render_guard);
-            } catch (...) {
-                throw;
-            }
+            MersenneTwister_ctor(g_MersenneTwister);
+            crt_atexit(AtExit_SharedRandomGenerator);
+            crt_Init_thread_footer(&ImageSpaceEffectTemporalAA_Render_guard);
         }
     }
 

@@ -391,18 +391,14 @@ void CachedRaycastData::ExtractCastInfo(unsigned* refHandle /* src: GUESS (high)
 // sub_14054c2e0: hkaRaycastInterface ctor-dtor thunk; sets vptr, conditionally frees 0x38 bytes, returns this.
 CachedRaycastData* CachedRaycastData::DeletingDtor(unsigned int flags /* src: GUESS (medium) (bit 0 gates the free, bit 2 picks the allocator) */) {
     SKD_FN(14054c2e0);
-    try {
-        (*(void**)(this)) = hkaRaycastInterface_vftable;
-        if (flags & 1) {
-            if (!(flags & 4)) {
-                hkMemoryAllocator* memMgr = (hkMemoryAllocator*)*(char**)((char*)TlsGetValue(hkMemoryRouter_s_memoryRouter) + 0x58);  // src: GUESS (medium) (per-thread memory manager from TLS slot)
-                memMgr->blockFree(this, 0x38);
-            } else {
-                crt_global_delete(this, 0x38);
-            }
+    (*(void**)(this)) = hkaRaycastInterface_vftable;
+    if (flags & 1) {
+        if (!(flags & 4)) {
+            hkMemoryAllocator* memMgr = (hkMemoryAllocator*)*(char**)((char*)TlsGetValue(hkMemoryRouter_s_memoryRouter) + 0x58);  // src: GUESS (medium) (per-thread memory manager from TLS slot)
+            memMgr->blockFree(this, 0x38);
+        } else {
+            crt_global_delete(this, 0x38);
         }
-    } catch (...) {
-        throw;
     }
     return this;
 }

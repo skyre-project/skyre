@@ -16,30 +16,26 @@ struct ScrapArray;
 extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
 
-extern "C" void sub_14109c050(Struct_14109c050_self* self /* src: GUESS (low) */) {
-    try {
-        unsigned long long arrData = self->arrData;  // src: GUESS (medium) array data pointer
-        unsigned int* countPtr = (unsigned int*)&self->count;  // src: GUESS (medium) element count
-        if (arrData) {
-            if (*countPtr) {
-                unsigned long long remaining = *countPtr;  // src: GUESS (medium) loop counter
-                do {
-                    if (*(unsigned long long*)arrData) {
-                        // release one refcounted entry; the last reference destroys it
-                        char* refObj = *(char**)arrData + 0x10;  // src: GUESS (low) refcounted object
-                        if (_InterlockedExchangeAdd((volatile long*)(*(char**)arrData + 0x18), -1) == 1)
-                            ((NiRefObject*)refObj)->DeleteThis();
-                    }
-                    arrData += 8;
-                    --remaining;
-                } while (remaining);
-            }
-            // BSScrapArray::Clear: frees the entry buffer
-            BSScrapArrayAllocator_Deallocate(self);
-            *countPtr = 0;
+extern "C" void sub_14109c050(Struct_14109c050_self* self /* src: GUESS (low) */) throw(...) {
+    unsigned long long arrData = self->arrData;  // src: GUESS (medium) array data pointer
+    unsigned int* countPtr = (unsigned int*)&self->count;  // src: GUESS (medium) element count
+    if (arrData) {
+        if (*countPtr) {
+            unsigned long long remaining = *countPtr;  // src: GUESS (medium) loop counter
+            do {
+                if (*(unsigned long long*)arrData) {
+                    // release one refcounted entry; the last reference destroys it
+                    char* refObj = *(char**)arrData + 0x10;  // src: GUESS (low) refcounted object
+                    if (_InterlockedExchangeAdd((volatile long*)(*(char**)arrData + 0x18), -1) == 1)
+                        ((NiRefObject*)refObj)->DeleteThis();
+                }
+                arrData += 8;
+                --remaining;
+            } while (remaining);
         }
-    } catch (...) {
-        throw;
+        // BSScrapArray::Clear: frees the entry buffer
+        BSScrapArrayAllocator_Deallocate(self);
+        *countPtr = 0;
     }
     BSTArrayBase_dtor_e0ca0();
 }

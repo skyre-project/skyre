@@ -38,16 +38,8 @@ struct NiObject;
 struct Opaque_140f718f0_buf;
 // sub_140f71940: copy this+0x18 into a local, call sub_140f606c0(1, this->+0x20, &local, this+0x10, a2, a3), store local back to this+0x18.
 namespace {
-// Struct_140f71940_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// NiPosData: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of NiPosData at the same offsets
-struct Struct_140f71940_self {
-    unsigned char _pad_0[0x10];
-    unsigned char numKeys[0x8];           // 10  src: GUESS (low) (field of NiPosData)
-    long long pkKeys;                    // 18
-    int type;                          // 20
-    unsigned char _pad_24[0x4];
-};
-static_assert(sizeof(Struct_140f71940_self) == 0x28, "Struct_140f71940_self layout");
 }
 extern "C" void NiAnimationKey_GuaranteeKeyAtStartAndEnd(int, int, void*, void*, float, float);
 struct NiPosData;
@@ -215,11 +207,11 @@ void NiPosData::SetAnim(void* buf__p, unsigned int count, int type) {
 // sub_140f71940: copy this+0x18 into a local, call sub_140f606c0(1, this->+0x20, &local, this+0x10, startTime, endTime), store local back to this+0x18.
 long long NiPosData::GuaranteeKeysAtStartAndEnd(float startTime /* src: GUESS (low) */, float endTime /* src: GUESS (low) */) {
     SKD_FN(140f71940);
-    Struct_140f71940_self* self /* src: GUESS (medium) */ = (Struct_140f71940_self*)this;
+    NiPosData* self /* src: GUESS (medium) */ = (NiPosData*)this;
     int key = self->type;  // src: GUESS (low)
-    long long value = self->pkKeys;  // src: GUESS (medium) value is round-tripped through the callee
+    long long value = (long long)self->pkKeys;  // src: GUESS (medium) value is round-tripped through the callee
     NiAnimationKey_GuaranteeKeyAtStartAndEnd(1, key, &value, &self->numKeys, startTime, endTime);  // src: GUESS (low)
-    self->pkKeys = value;
+    self->pkKeys = (NiPosDataKey*)value;
     return value;  // src: GUESS (low)
 }
 

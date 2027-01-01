@@ -132,7 +132,7 @@ struct BSBlendTreadTransfInterpolator : public NiBlendInterpolator {
     unsigned char _pad_4C[0x4];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD long long DeletingDtor_140f5f650(int deleteFlags /* src: GUESS (high) */); // sub_140f5f650
+    __declspec(noinline) long long DeletingDtor_140f5f650(int deleteFlags /* src: GUESS (high) */); // sub_140f5f650
     SKD_METHOD BSBlendTreadTransfInterpolator* Construct();           // sub_140f6d010
     SKD_METHOD bool Update1(float time /* src: GUESS (medium) */, Opaque_140f6d060_interpTarget* interpTarget /* src: GUESS (low) */, Struct_140f6d060* outTransform /* src: GUESS (medium) */); // sub_140f6d060
     SKD_METHOD BSBlendTreadTransfInterpolator* DeletingDtor_140f6d700(unsigned int flags /* src: GUESS (medium) */); // sub_140f6d700

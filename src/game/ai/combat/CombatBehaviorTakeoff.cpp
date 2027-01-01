@@ -9,17 +9,8 @@
 #include "types/CombatBehaviorTreeNode.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "new_object.h"
 
-namespace {
-// Struct_1408aed60_a0: the fields this code uses; src: SHAPE (4 accesses, class not known)
-struct Struct_1408aed60_a0 {
-    unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
-    void* unk18;                        // 18
-    void* unk20;                        // 20
-};
-}
 namespace {
 struct Struct_1408a93b0_playerCtx;
 struct Struct_1408a93b0_tlsCtx;
@@ -77,7 +68,6 @@ struct Rel {
 extern "C" char DAT_1419606b0[];
 struct CombatBehaviorTreeNode;
 struct MemoryManager;
-extern "C" CombatBehaviorTreeNode* CombatBehaviorTreeNode_ctor(CombatBehaviorTreeNode* a);  // 1408752f0
 
 // sub_1408a93b0  name: CombatBehaviorTakeoff::Enter  // src: FO4_PDB (?Enter@CombatBehaviorTakeoff@@QEAAXXZ, best candidate within its source file (tools: small pool), confidence: medium: score 8.5, 5.4 above the next one)
 // sub_1408a93b0: TLS-resolved actor lookup, call sub_1406a42f0, then release refcounted holder at +0x20.
@@ -110,26 +100,25 @@ void CombatBehaviorTakeoff::Enter() {
     actor->RequestFlight();
 }
 
+MADE_BY(CombatBehaviorTreeNode_Base, 0x28, 1408752f0);
+namespace made {
+namespace {
+// zeroed before its constructor runs
+struct CombatBehaviorTreeNode : CombatBehaviorTreeNode_Base {};
+}
+}  // namespace made
+namespace made {
+namespace {
+struct CombatBehaviorTreeNodeObject_CombatBehaviorTakeoff : CombatBehaviorTreeNode {
+    __forceinline CombatBehaviorTreeNodeObject_CombatBehaviorTakeoff() : CombatBehaviorTreeNode() { vtable = CombatBehaviorTreeNodeObject_CombatBehaviorTakeoff_vftable; }
+};
+}
+}  // namespace made
+
 // sub_1408aed60  name: CombatBehaviorTakeoff::Create  // src: GUESS (confidence: medium) (lazy-inits MemoryManager, allocates 0x28 bytes, zeroes fields, calls CombatBehaviorTreeNode::Ctor, t)
 // sub_1408aed60: lazy-init MM singleton, alloc 0x28-byte CombatBehaviorTakeoff node, zero, base-init, set vtable.
 // static
 CombatBehaviorTreeNode* CombatBehaviorTakeoff::Create() {
     SKD_FN(1408aed60);
-    void** node;  // src: GUESS (medium) freshly allocated CombatBehaviorTakeoff node
-    try {
-        node = (void**)MemoryManager::Instance().Allocate(0x28, 0, 0);  // src: GUESS (low)
-        if (!node)
-            return nullptr;
-        node[0] = 0;
-        ((Struct_1408aed60_a0*)node)->unk08 = 0;
-        ((Struct_1408aed60_a0*)node)->unk10 = 0;
-        ((Struct_1408aed60_a0*)node)->unk18 = 0;
-        ((Struct_1408aed60_a0*)node)->unk20 = 0;
-        // base-init (CombatBehaviorTreeNode::Ctor) runs before the derived vtable is installed
-        CombatBehaviorTreeNode_ctor((CombatBehaviorTreeNode*)node);  // src: GUESS (low)
-        node[0] = CombatBehaviorTreeNodeObject_CombatBehaviorTakeoff_vftable;
-        return (CombatBehaviorTreeNode*)node;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    return (CombatBehaviorTreeNode*)new made::CombatBehaviorTreeNodeObject_CombatBehaviorTakeoff;
 }

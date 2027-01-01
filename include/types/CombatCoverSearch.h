@@ -60,12 +60,12 @@ struct CombatCoverSearch : public CombatObject {
     SKD_METHOD __int64 LoadFromBuffer(BGSLoadGameBuffer* stream /* src: GUESS (medium) */); // sub_140814520
     SKD_METHOD CombatCoverSearch* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_140816100
     SKD_METHOD bool AllPointsClear(const float* point /* src: GUESS (medium) */, float minDist /* src: GUESS (medium) */); // sub_140813c70
-    SKD_METHOD CombatCoverSearch* Construct(char* initData /* src: GUESS (low) */);           // sub_140814110
+    __declspec(noinline) CombatCoverSearch* Construct(char* initData /* src: GUESS (low) */);           // sub_140814110
     SKD_METHOD int SetCoverLocation(long long* srcRef /* src: GUESS (medium) */); // sub_1408141f0
     SKD_METHOD unsigned long ReleaseSearchLock();       // sub_1408142c0
-    SKD_METHOD void Destruct_140813af0();               // sub_140813af0
+    __declspec(noinline) void Destruct_140813af0();               // sub_140813af0
     SKD_METHOD void StartedSearch();                    // sub_1408141b0
-    SKD_METHOD unsigned GetObjectType_140816d00();      // sub_140816d00
+    __declspec(noinline) unsigned GetObjectType_140816d00();      // sub_140816d00
 };
 
 static_assert(sizeof(CombatCoverSearch) == 0x88, "CombatCoverSearch layout");

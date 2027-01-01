@@ -87,7 +87,7 @@ struct FirstPersonState : public TESCameraState {
     SKD_METHOD unsigned long long InitializeNodes(NiAVObject* sourceNode /* src: GUESS (medium) */); // sub_1408f5370
     SKD_METHOD float GetCameraPitchFromNode();          // sub_1408f55b0
     SKD_METHOD void Revert_1408f5740();                 // sub_1408f5740
-    SKD_METHOD void UpdateSittingRotation();            // sub_1408f57c0
+    __declspec(noinline) void UpdateSittingRotation();            // sub_1408f57c0
     SKD_METHOD float GetInitialPitchOffsetMult();       // sub_1408f5970
     SKD_METHOD void UpdatePitchOffset();                // sub_1408f5b60
 };
