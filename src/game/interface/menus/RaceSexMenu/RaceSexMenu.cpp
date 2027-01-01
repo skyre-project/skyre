@@ -434,8 +434,8 @@ extern "C" void TESObjectREFR_GetBaseFullName(char* a);  // 1402f0b30
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
 extern "C" void UpdateTaggedString(void* a, const char* b);  // 14020d150
 extern "C" void GFxValueArray_PushBack(void* a, void* b);  // 140905790
-extern "C" void* RaceSexMenuEvent_GetNameChangedEventSource();  // 1409676e0
-extern "C" void BSTEventSource_SendEvent_742a0(void* a, void* b);  // 1409742a0
+extern "C" void* RaceSexMenuEvent_QNameChangedEventSource();  // 1409676e0
+extern "C" void BSTEventSource_RaceSexMenuEvent_NameChangedEvent_Notify(void* a, void* b);  // 1409742a0
 extern "C" void ReleaseGFxValueArray(void* a, void* b);  // 140905220
 namespace {
 struct TagScope {
@@ -2003,8 +2003,8 @@ void RaceSexMenu::ChangeName(const char* name /* src: GUESS (high) */) {
     // Queue SetNameText on the Fx provider using the args gathered above.
     FxValue_AssignAndInvokeCall(this->uiMovie, "SetNameText", (Provider*)&fxArgs, unusedArg);
     unsigned long long textId = ((unsigned long long (*)(char*))TESObjectREFR_GetBaseFullName)((char*)g_pPlayer);  // src: GUESS (low)
-    void* textObj = RaceSexMenuEvent_GetNameChangedEventSource();  // src: GUESS (low)
-    BSTEventSource_SendEvent_742a0(textObj, &textId);
+    void* textObj = RaceSexMenuEvent_QNameChangedEventSource();  // src: GUESS (low)
+    BSTEventSource_RaceSexMenuEvent_NameChangedEvent_Notify(textObj, &textId);
     self->StartClose();
     ReleaseGFxValueArray((void*)fxArgs.lo, (void*)fxArgs.hi);
     // Final dispatch goes through the global object's vtable slot 0x60.

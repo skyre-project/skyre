@@ -1211,8 +1211,8 @@ extern "C" bool Actor_IsOnFlyingMount(void* self, void* p);  // 1406abb10
 extern "C" TESForm* BGSDefaultObjectManager_GetDefaultObject(int index);  // 140154440
 extern "C" int TESShout_GetHighestKnownVariation(void* obj);  // 140387da0
 extern "C" unsigned TESShout_GetLowestVariation(void* obj);  // 140387e60
-extern "C" void* ShoutAttack_GetEventSource();  // 14076f240
-extern "C" void BSTEventSource_Event_SendEvent_6cd50(void* self, void* p);  // 14076cd50
+extern "C" void* ShoutAttack_QEventSource();  // 14076f240
+extern "C" void BSTEventSource_ShoutAttack_Event_Notify(void* self, void* p);  // 14076cd50
 extern "C" int MagicSystem_RegisterNoCastReason(void* fn);  // 140153890
 extern "C" void GetSetting_sTESVDLC2FlyingDragonNoCastMessage();  // 140764b90
 extern "C" int DAT_1420b7700;
@@ -1378,8 +1378,8 @@ extern "C" float ActorValueOwner_GetClampedActorValue(void* actorValueOwner, int
 extern "C" void Actor_PickpocketAlarm(Actor* thief, void* target, void* a3, int a4);  // 1406827e0
 extern "C" int Actor_RequestDetectionLevel(void* actor, void* target, int valueId);  // 1406a2520
 extern "C" void Actor_ForceDetectEvent(void* actor, void* target);  // 1406a2580
-extern "C" void BSTEventSource_Event_SendEvent_6c690(void* source, void* event);  // 14076c690
-extern "C" void* Pickpocket_GetEventSource();  // 14076ef70
+extern "C" void BSTEventSource_Pickpocket_Event_Notify(void* source, void* event);  // 14076c690
+extern "C" void* Pickpocket_QEventSource();  // 14076ef70
 extern "C" char* MersenneTwister_ctor(char* rng);  // 140ce4400
 extern "C" unsigned BSRandom_UnsignedInt(unsigned* rng, unsigned n);  // 140ce44e0
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
@@ -1625,9 +1625,9 @@ extern "C" BSSpinLock DAT_143244cd0;
 extern "C" char AnimationSystemUtils_GetEventSourcePointerFromGraph(void*, unsigned, long long*);  // 140765b90
 extern "C" char GetAnimationGraphEventSource(void*, unsigned, long long*);  // 140765930
 extern "C" void BSTEventSource_UnregisterSink_c3a50(long long, long long);  // 1406c3a50
-extern "C" void BSTEventSource_UnregisterSink_c2dd0(long long, long long);  // 1406c2dd0
-extern "C" void BSTEventSource_AddEventSink_c1c70(long long, long long);  // 1406c1c70
-extern "C" void BSTEventSource_BSAnimationGraphEvent_AddEventSink(long long, long long);  // 1402fe580
+extern "C" void BSTEventSource_BSAnimationGraphEvent_UnregisterSink(long long, long long);  // 1406c2dd0
+extern "C" void BSTEventSource_RegisterSink_c1c70(long long, long long);  // 1406c1c70
+extern "C" void BSTEventSource_BSAnimationGraphEvent_RegisterSink(long long, long long);  // 1402fe580
 extern "C" void sub_140766cf0(long long, long long*);
 extern "C" void BSAnimationGraphManager_SetActiveGraph(long long, unsigned);  // 140bc0d60
 extern "C" void sub_140765350(long long, void*);
@@ -1764,8 +1764,8 @@ extern "C" bool MapMarkerData_GetTravelLoc(char* a);  // 140190b40
 extern "C" void MapMarkerData_SetTravelLoc(TESFile* a, bool b);  // 140190b50
 extern "C" unsigned short MapMarkerData_GetMarkerType(char* a);  // 140190bc0
 extern "C" char* TESObjectREFR_GetMapMarkerData(char* a);  // 140301120
-extern "C" LocationDiscoveryEventSource* LocationDiscovery_GetEventSource();  // 14076ee80
-extern "C" void BSTEventSource_Event_SendEvent_6c450(void* self, void* pair);  // 14076c450
+extern "C" LocationDiscoveryEventSource* LocationDiscovery_QEventSource();  // 14076ee80
+extern "C" void BSTEventSource_LocationDiscovery_Event_Notify(void* self, void* pair);  // 14076c450
 extern "C" void HUDMenu_ShowLocationName(char* a1);  // 1409359b0
 extern "C" void ShowHUDNotification(char* text, unsigned int a2);  // 140936680
 extern "C" long long BSPrecisionTimer_GetTimer();  // 140ce43d0
@@ -3624,8 +3624,8 @@ L25:
                 if (result) {
                     this->AddPlayerAction(0xd, 0);
                     shoutRef = shout;
-                    eventSource = (Opaque_140758200_eventSource*)ShoutAttack_GetEventSource();
-                    BSTEventSource_Event_SendEvent_6cd50(eventSource, &shoutRef);
+                    eventSource = (Opaque_140758200_eventSource*)ShoutAttack_QEventSource();
+                    BSTEventSource_ShoutAttack_Event_Notify(eventSource, &shoutRef);
                 }
             }
         }
@@ -4081,7 +4081,7 @@ bool PlayerCharacter::AttemptPickpocket(TESObjectREFR* targetRef /* src: GUESS (
 
     if ((int)BSRandom_UnsignedInt(g_MersenneTwister, 0x64) < chance) {
         void* event[2] = {(char*)this, (char*)target};  // src: GUESS (medium)
-        BSTEventSource_Event_SendEvent_6c690(Pickpocket_GetEventSource(), event);
+        BSTEventSource_Pickpocket_Event_Notify(Pickpocket_QEventSource(), event);
         this->valueStolen += value;
         char* vtbl = *(char**)this;
         float use = sub_140421ca0((float)(long long)(unsigned long long)value);  // src: GUESS (medium) skill use amount
@@ -4918,7 +4918,7 @@ void PlayerCharacter::SwitchBehaviorGraph() {
         found = GetAnimationGraphEventSource(&ref.p, ref.p ? ((Struct_14075e770_p_2*)ref.p)->activeGraph : 0, &lookupB);  // src: GUESS (low)
     }
     if (found)
-        BSTEventSource_UnregisterSink_c2dd0(lookupB, ActorMediator_pInstance);
+        BSTEventSource_BSAnimationGraphEvent_UnregisterSink(lookupB, ActorMediator_pInstance);
 
     SPb resultRef;  // src: GUESS (low) temp ref released on scope exit
     sub_140766cf0(obj.p, &resultRef.p);
@@ -4933,7 +4933,7 @@ void PlayerCharacter::SwitchBehaviorGraph() {
         found = AnimationSystemUtils_GetEventSourcePointerFromGraph(&ref.p, ref.p ? ((Struct_14075e770_p_2*)ref.p)->activeGraph : 0, &lookupA);  // src: GUESS (low)
     }
     if (found)
-        BSTEventSource_AddEventSink_c1c70(lookupA, this ? (long long)this + 0xD0 : 0);
+        BSTEventSource_RegisterSink_c1c70(lookupA, this ? (long long)this + 0xD0 : 0);
 
     {
         SPa ref;  // src: GUESS (low)
@@ -4941,7 +4941,7 @@ void PlayerCharacter::SwitchBehaviorGraph() {
         found = GetAnimationGraphEventSource(&ref.p, ref.p ? ((Struct_14075e770_p_2*)ref.p)->activeGraph : 0, &lookupB);  // src: GUESS (low)
     }
     if (found)
-        BSTEventSource_BSAnimationGraphEvent_AddEventSink(lookupB, ActorMediator_pInstance);
+        BSTEventSource_BSAnimationGraphEvent_RegisterSink(lookupB, ActorMediator_pInstance);
 
     sub_140766cf0(obj.p, &resultRef.p);
 }
@@ -5225,8 +5225,8 @@ void PlayerCharacter::UpdateNearbyMapMarkers() {
                                 void* editorId = (void*)worldSpace->GetFormEditorID();  // src: GUESS (confidence: high)
                                 PairArg pair{((char*)extra), editorId};
                                 // sub_14076ee80 = LocationDiscovery::GetEventSource
-                                LocationDiscoveryEventSource* mgr = LocationDiscovery_GetEventSource();
-                                BSTEventSource_Event_SendEvent_6c450(mgr, &pair);
+                                LocationDiscoveryEventSource* mgr = LocationDiscovery_QEventSource();
+                                BSTEventSource_LocationDiscovery_Event_Notify(mgr, &pair);
                             }
                         }
                     }

@@ -808,8 +808,8 @@ __forceinline bool HasDisabledBit9(Struct_140687450_HasDisabledBit9_p* p) {
 struct Opaque_14068b750_v8;
 extern "C" void TESObjectREFR_DropAddOn3DReplacement(TESObjectREFR* self, long long* source);  // 1402e87e0
 extern "C" void TESObjectREFR_SetDroppedItemData(TESObjectREFR* a, TESObjectREFR* b);  // 140303a80
-extern "C" void sub_1406bf4b0(void* a, void* b);
-extern "C" BSTEventSource* DisarmedEvent_GetEventSource(void);  // 1406c0db0
+extern "C" void BSTEventSource_DisarmedEvent_Event_Notify(void* a, void* b);  // 1406bf4b0
+extern "C" BSTEventSource* DisarmedEvent_QEventSource(void);  // 1406c0db0
 extern "C" unsigned long long ActorEquipManager_UnequipObject(void* self, Actor* actor, long long item, long long list, unsigned count, long long handSlot, unsigned char queue, unsigned char force, unsigned char silent, unsigned char applyNow, long long slotToReplace);  // 1406dcb00
 extern "C" unsigned long long AIProcess_SetCurrentWeapon(long long self, long long* weaponEntry, unsigned char isLeftHand, long long param_4);  // 140720740
 extern "C" NiNode* AIProcess_GetWeaponBone_21400(AIProcess* self, long long* p);  // 140721400
@@ -1797,7 +1797,7 @@ extern "C" float EffectItem_GetMagnitude(char* a);  // 1401488a0
 extern "C" unsigned char EffectItem_IsHostile(char* a);  // 1401489c0
 extern "C" unsigned* Actor_PlayASound(char* self, unsigned* rec, unsigned a, void* unused, unsigned flags);  // 1406a1be0
 extern "C" unsigned int Actor_GetProcessLevel_af250(char* a);  // 1406af250
-extern "C" void BSTEventSource_Event_SendEvent_db320(char* a, void* b);  // 1406db320
+extern "C" void BSTEventSource_Notify_db320(char* a, void* b);  // 1406db320
 extern "C" void AIProcess_SetMiddleHigh_WardState(char* a, char* b);  // 140727f60
 extern "C" void* vtbl_14191df60[];
 namespace {
@@ -1928,7 +1928,7 @@ extern "C" unsigned int MagicFormulas_GetActorSoulLevel(unsigned int a1, unsigne
 extern "C" void Actor_GetLevel(char* a);  // 1406797a0
 extern "C" unsigned char Actor_IsNPC(Actor* a);  // 1406acad0
 extern "C" void BSTEventSource_SoulsTrapped_Event_Notify(void* self, void* ev);  // 1406daea0
-extern "C" void* SoulsTrapped_GetEventSource();  // 1406db5e0
+extern "C" void* SoulsTrapped_QEventSource();  // 1406db5e0
 extern "C" void sub_140728560(char* a);
 extern "C" unsigned char AIProcess_GetSoulTrapped(char* a);  // 140728580
 extern "C" void* vtbl_14191dec0[];
@@ -3220,8 +3220,8 @@ bool Actor::Disarm(TESObjectCELL* cell /* src: GUESS (medium) */) {
                     EventPair_14068b750 ev;
                     ev.a2 = cell;
                     ev.a1 = actor;
-                    BSTEventSource* src = DisarmedEvent_GetEventSource();
-                    sub_1406bf4b0(src, &ev);
+                    BSTEventSource* src = DisarmedEvent_QEventSource();
+                    BSTEventSource_DisarmedEvent_Event_Notify(src, &ev);
                 }
             }
         }
@@ -4210,7 +4210,7 @@ bool Actor::CheckWardPower(char* source /* src: GUESS (low) */, MagicItem* magic
             char* evtSrc = static_cast<char*>(ScriptEventSourceHolder::GetSingleton());
             {
                 EventData ev(ownGuard.p, sourceGuard.p, formId, status);
-                BSTEventSource_Event_SendEvent_db320(evtSrc + 0x790, &ev);
+                BSTEventSource_Notify_db320(evtSrc + 0x790, &ev);
             }
         }
     }
@@ -4310,7 +4310,7 @@ bool Actor::TrapSoul(Actor* target /* src: GUESS (medium) */) {
                     SoulTrapEvent ev;  // src: GUESS (medium)
                     ev.trapper = self;
                     ev.target = target;
-                    void* eventSrc = SoulsTrapped_GetEventSource();  // src: GUESS (medium)
+                    void* eventSrc = SoulsTrapped_QEventSource();  // src: GUESS (medium)
                     BSTEventSource_SoulsTrapped_Event_Notify(eventSrc, &ev);
                 } else {
                     SendHUDMessage_ShowHUDMessage(sSoulGemTooSmall, nullptr, true);

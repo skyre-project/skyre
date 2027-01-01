@@ -41,21 +41,21 @@ struct Struct_140677370_ref {
 static_assert(sizeof(Struct_140677370_ref) == 0x2C, "Struct_140677370_ref layout");
 }
 typedef long long (*VF)(...);
-extern "C" long long TESWorldSpace_GetCellFromWorldCoord(long long, long long);
-extern "C" void TESObjectREFR_SetLocationOnReference(TESObjectREFR*, long long);
-extern "C" char Actor_CanInteractionTeleport(Actor*);
-extern "C" void ExtraDataList_AddBadPositionExtra(long long*);
-extern "C" void Actor_StopInteractingQuick(Actor*, int);
-extern "C" void TaskQueueInterface_QueueActorSetPosition(long long, Actor*, long long, float, int);
-extern "C" void Actor_ClearPath(Actor*);
-extern "C" void AIProcess_ComputeLastTimeProcessed(long long);
-extern "C" char TaskQueueInterface_ShouldUseTaskQueue();
+extern "C" long long TESWorldSpace_GetCellFromWorldCoord(long long, long long);  // 14030e8d0
+extern "C" void TESObjectREFR_SetLocationOnReference(TESObjectREFR*, long long);  // 1402f0ef0
+extern "C" char Actor_CanInteractionTeleport(Actor*);  // 1406d2f90
+extern "C" void ExtraDataList_AddBadPositionExtra(long long*);  // 140169a90
+extern "C" void Actor_StopInteractingQuick(Actor*, int);  // 1406d2a40
+extern "C" void TaskQueueInterface_QueueActorSetPosition(long long, Actor*, long long, float, int);  // 140668bd0
+extern "C" void Actor_ClearPath(Actor*);  // 1406a61f0
+extern "C" void AIProcess_ComputeLastTimeProcessed(long long);  // 1406e8370
+extern "C" char TaskQueueInterface_ShouldUseTaskQueue();  // 1406e49e0
 extern "C" void sub_140668f20(long long, Actor*);
-extern "C" unsigned AIProcess_CheckforNewPackage(long long, Actor*, int);
-extern "C" void AIProcess_ClearKnockState(long long, Actor*);
-extern "C" void BSTEventSource_SendEvent_fabd0(long long, long long**);
-extern "C" void BSAutoLock_BSSpinLock_ctor(void*, long long);
-extern "C" char TES_IsCellLoaded(long long, long long, int);
+extern "C" unsigned AIProcess_CheckforNewPackage(long long, Actor*, int);  // 1406e8240
+extern "C" void AIProcess_ClearKnockState(long long, Actor*);  // 140723ff0
+extern "C" void BSTEventSource_Notify_fabd0(long long, long long**);  // 1402fabd0
+extern "C" void BSAutoLock_BSSpinLock_ctor(void*, long long);  // 140199fa0
+extern "C" char TES_IsCellLoaded(long long, long long, int);  // 1401a2200
 // 1401a2200
 __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
 extern "C" long long DAT_1432303b8;
@@ -121,7 +121,7 @@ unsigned Actor::WarpTo(ptrdiff_t pos /* src: GUESS (medium) */, float heading /*
         ev.ref = (long long*)this;
         ev.oldLoc = oldLocation;
         ev.newLoc = newWorldspace;
-        BSTEventSource_SendEvent_fabd0(lv + 0x108, (long long**)&ev);
+        BSTEventSource_Notify_fabd0(lv + 0x108, (long long**)&ev);
         if (ev.ref != 0) {
             int o = _InterlockedExchangeAdd((long*)&((Struct_140677370_ref*)ev.ref)->refCount, -1);
             if (((unsigned)(o - 1) & 0x3ff) == 0)

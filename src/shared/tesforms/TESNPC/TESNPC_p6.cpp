@@ -72,7 +72,7 @@ TESNPC* TESNPC_ctor(void* self) throw(...);
 void TESNPC_CopyHeadData(TESNPC& self, const TESNPC* other) throw(...);
 void TESNPC_AutoCalcSkillsAttributes(TESNPC& self) throw(...);
 struct MemoryManager;
-void BSTEventSource_Event_SendEvent_ccba0(char* source, const unsigned* formId) throw(...);
+void BSTEventSource_Notify_ccba0(char* source, const unsigned* formId) throw(...);
 char** BSFixedString_assign_b11e0(char** self, char** other);
 void operator_delete_sized(void* p, unsigned long long size);
 int crt_atexit(void (*func)(void));
@@ -328,7 +328,7 @@ void TESNPC::CopyFromTemplateForms(TESForm* templateForm /* src: GUESS (medium) 
             crt_Init_thread_footer(&BookMenu_InitBook_guard);
         }
     }
-    BSTEventSource_Event_SendEvent_ccba0(g_TESNPC_CopyFromTemplateForms_data, &formId);  // a TESResolveNPCTemplatesEvent
+    BSTEventSource_Notify_ccba0(g_TESNPC_CopyFromTemplateForms_data, &formId);  // a TESResolveNPCTemplatesEvent
 
     TESNPC* source = nullptr;
     if (!sub_1401dcb80(base))

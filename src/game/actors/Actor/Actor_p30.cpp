@@ -46,8 +46,6 @@ struct RefG {
 };
 }
 extern "C" int DAT_14219e55c;
-extern "C" LocationDiscoveryEventSource* LocationDiscovery_GetEventSource(void*);  // 14076ee80
-extern "C" void* ListenerSet_RemoveListener(void*, void*);  // 140773bb0
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 140eb1040
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
@@ -206,14 +204,6 @@ __forceinline void ResetHigherProcess(AIProcess* process, Actor* actor) {
     AIProcess_ClearHeadtrackTarget(process, true);
 }
 }  // namespace
-
-// sub_14073e210  name: Actor::UnregisterLocationDiscoveryListener  // src: GUESS (confidence: medium) (gets event source from self via GetEventSource, then removes self as listener from that set)
-// sub_14073e210: calls sub_14076ee80(a1) then tail-jumps sub_140773bb0(result, a1).
-void* Actor::UnregisterLocationDiscoveryListener() {
-    SKD_FN(14073e210);
-    LocationDiscoveryEventSource* eventSource = LocationDiscovery_GetEventSource(this);  // src: GUESS (medium)
-    return ListenerSet_RemoveListener(eventSource, this);
-}
 
 // sub_1407da9b0  name: Actor::SendAnimationEvent  // src: GUESS (confidence: medium) (lazy-inits a static BSFixedString event name, probes actor via sub_1407db1c0, then dispatches throug)
 // sub_1407da9b0: lazy-init a global handle, probe via sub_1407db1c0, dispatch via sub_1407daac0, release handle.

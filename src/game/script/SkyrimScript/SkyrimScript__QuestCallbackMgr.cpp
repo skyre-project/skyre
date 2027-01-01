@@ -178,9 +178,9 @@ extern "C" char DAT_1420bca44[];
 extern "C" char DAT_1420bca40[];
 extern "C" char DAT_1420bca3c[];
 extern "C" void* DAT_1432590b0;
-extern "C" void sub_14053d9b0(void* set /* src: GUESS (low) (LockedPointerSet::RemoveItem arg) */, void* item /* src: GUESS (low) */);
-extern "C" void sub_1409cb930(void* keyLists /* src: GUESS (low) (UpdateKeyLists arg) */, void* key /* src: GUESS (low) */);
-extern "C" void sub_14071f010(HighProcessData* lastSpoken /* src: GUESS (low) (HighProcessData::RemoveFromLastSpokenTo arg) */, void* form /* src: GUESS (low) */);
+extern "C" void BSTEventSource_RegisterSink_3d9b0(void* set /* src: GUESS (low) (LockedPointerSet::RemoveItem arg) */, void* item /* src: GUESS (low) */);  // 14053d9b0
+extern "C" void BSTEventSource_RegisterSink_cb930(void* keyLists /* src: GUESS (low) (UpdateKeyLists arg) */, void* key /* src: GUESS (low) */);  // 1409cb930
+extern "C" void BSTEventSource_RegisterSink_1f010(HighProcessData* lastSpoken /* src: GUESS (low) (HighProcessData::RemoveFromLastSpokenTo arg) */, void* form /* src: GUESS (low) */);  // 14071f010
 extern "C" void** BSAutoLock_BSSpinLock_ctor(void** guard, volatile unsigned long* lock);  // 140199fa0
 extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" bool SkyrimScript_QuestCallbackMgr_GetQuestStageCallbacks(void* self, void* key, void** out);  // 1409cb510
@@ -360,9 +360,9 @@ struct GFxVal : Variant {
 };
 
 }
-extern "C" void BSTEventSource_TESQuestStageItemDoneEvent_RemoveEventSink(void* a, void* b);  // 14053dfa0
-extern "C" void ListenerSet_Remove_ccaa0(void* a, void* b);  // 1409ccaa0
-extern "C" void BSTEventSource_RemoveListener_cc910(void* a, void* b);  // 1409cc910
+extern "C" void BSTEventSource_UnregisterSink_3dfa0(void* a, void* b);  // 14053dfa0
+extern "C" void BSTEventSource_UnregisterSink_ccaa0(void* a, void* b);  // 1409ccaa0
+extern "C" void BSTEventSource_UnregisterSink_cc910(void* a, void* b);  // 1409cc910
 extern "C" void SkyrimScript_QuestCallbackMgr_ClearEventProcessedCallbacks(void* a, void* fn, bool b);  // 1409ca190
 extern "C" void SkyrimScript_QuestCallbackMgr_ClearQuestStageCallbacks(void* a, void* fn, bool b);  // 1409ca290
 extern "C" void ReleaseRefCountedEntries_ca390(void* a, void* fn, bool b);  // 1409ca390
@@ -813,11 +813,11 @@ void* SkyrimScript__QuestCallbackMgr::Script_1409c6260() {
 
     // Register with the script event source holder singletons.
     Struct_1409c6260_eventHolder* eventHolder = (Struct_1409c6260_eventHolder*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (medium)
-    sub_14053d9b0(&eventHolder->unkAA8, base);
+    BSTEventSource_RegisterSink_3d9b0(&eventHolder->unkAA8, base);
     Struct_1409c6260_eventHolder2* eventHolder2 = (Struct_1409c6260_eventHolder2*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (medium)
-    sub_1409cb930(&eventHolder2->unkB00, &((SkyrimScript__QuestCallbackMgr*)base)->__vftable_BSTEventSink);
+    BSTEventSource_RegisterSink_cb930(&eventHolder2->unkB00, &((SkyrimScript__QuestCallbackMgr*)base)->__vftable_BSTEventSink);
     HighProcessData* eventHolder3 = (HighProcessData*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (medium)
-    sub_14071f010(eventHolder3, &((SkyrimScript__QuestCallbackMgr*)base)->__vftable_BSTEventSink_10);
+    BSTEventSource_RegisterSink_1f010(eventHolder3, &((SkyrimScript__QuestCallbackMgr*)base)->__vftable_BSTEventSink_10);
     return self;  // src: GUESS (low)
 }
 
@@ -1054,11 +1054,11 @@ SkyrimScript__QuestCallbackMgr* SkyrimScript__QuestCallbackMgr::Construct(char f
     this->__vftable_BSTEventSink = SkyrimScript_QuestCallbackMgr_vftable_BSTEventSink;
     this->__vftable_BSTEventSink_10 = SkyrimScript_QuestCallbackMgr_vftable_BSTEventSink_2;
     ScriptEventSourceHolder* scriptHolder = (ScriptEventSourceHolder*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (high) (ScriptEventSourceHolder::GetSingleton)
-    BSTEventSource_TESQuestStageItemDoneEvent_RemoveEventSink(&static_cast<BSTEventSourceT<TESQuestStageItemDoneEvent>&>(*scriptHolder), this);  // src: GUESS (low)
+    BSTEventSource_UnregisterSink_3dfa0(&static_cast<BSTEventSourceT<TESQuestStageItemDoneEvent>&>(*scriptHolder), this);  // src: GUESS (low)
     ScriptEventSourceHolder* holderB = (ScriptEventSourceHolder*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (medium) (second singleton fetch)
-    ListenerSet_Remove_ccaa0(&static_cast<BSTEventSourceT<TESQuestStartStopEvent>&>(*holderB), (void**)this + 1);  // src: GUESS (low)
+    BSTEventSource_UnregisterSink_ccaa0(&static_cast<BSTEventSourceT<TESQuestStartStopEvent>&>(*holderB), (void**)this + 1);  // src: GUESS (low)
     Opaque_1409cb120_holderC* holderC = (Opaque_1409cb120_holderC*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (medium) (third singleton fetch)
-    BSTEventSource_RemoveListener_cc910(holderC, (void**)this + 2);  // src: GUESS (low)
+    BSTEventSource_UnregisterSink_cc910(holderC, (void**)this + 2);  // src: GUESS (low)
     // register sub-listeners embedded in the object
     SkyrimScript_QuestCallbackMgr_ClearEventProcessedCallbacks(this->eventProcessedCallbacks, EmptyFunction_cb8f0, true);  // src: GUESS (low)
     SkyrimScript_QuestCallbackMgr_ClearQuestStageCallbacks(&this->questStageCallbacks.pad08, EmptyFunction_cb910, true);  // src: GUESS (low)

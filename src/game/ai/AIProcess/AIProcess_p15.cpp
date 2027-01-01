@@ -439,7 +439,7 @@ struct Ref28 {
 extern "C" uint32_t* BSPointerHandleManager_GetHandle(uint32_t* outHandle, TESObjectREFR* ref);  // 14017e4b0
 extern "C" unsigned int* CreateRefHandle(void* outHandle, TESObjectREFR* refr);  // 14017e640
 extern "C" unsigned int PackageTarget_GetTargType(void* a);  // 1404a5b10
-extern "C" long long PackageTarget_GetTargObject(PackageTarget* a);
+extern "C" long long PackageTarget_GetTargObject(PackageTarget* a);  // 1404a5b20
 extern "C" unsigned int PackageTarget_GetTargValue(void* a);  // 1404a5ba0
 extern "C" float Calendar_GetHour(void* a);  // 140645fe0
 extern "C" bool Actor_IsPathingComplete(Actor* self);  // 1406a6940
@@ -577,7 +577,7 @@ extern "C" void BSRecursiveLock_Lock(unsigned* lock, unsigned spins);  // 1401b4
 extern "C" unsigned long long sub_140556050(void* flag, void* in);
 extern "C" void IAnimationGraphManagerHolder_SetRagdollPhysicsWorld(IAnimationGraphManagerHolder* self, void* arg);  // 1406b7e60
 extern "C" void AIProcess_SetupCharacterControllerForSitSleep(AIProcess* self, TESObjectREFR* obj, char* form, unsigned p4);  // 14072b3f0
-extern "C" void sub_1402fa990(void* self, void* a2);
+extern "C" void BSTEventSource_Notify_fa990(void* self, void* a2);  // 1402fa990
 namespace {
 
 // BSHandleRefObject-style ref: count at +0x28 (low 10 bits = refs), released through vtbl slot 1 of the

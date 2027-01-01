@@ -44,8 +44,8 @@ void DestroyElementArrayAndReleaseRef(void*);
 void BSAnimationGraphVariableCache_SetAnimationGraph(void*, void*);
 void BSTSmallArray_NiPointer8_Assign(void*, void*);
 void BSAutoLock_BSSpinLock_ctor(void*, void*);
-void BSTEventSource_UnregisterSink_c2dd0(void*, void*);
-void BSTEventSource_BSAnimationGraphEvent_AddEventSink(void*, void*);
+void BSTEventSource_BSAnimationGraphEvent_UnregisterSink(void*, void*);
+void BSTEventSource_BSAnimationGraphEvent_RegisterSink(void*, void*);
 extern char vtbl_141a05798[];
 __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 }
@@ -131,8 +131,8 @@ struct Obj : Base {
         unsigned index = d->index;  // src: GUESS (medium) -- element index into the 0x40 array
         Guard g(&d->unkA0);  // src: GUESS (medium) -- scope guard for the lock at +0xa0
         if (index < d->unk50) {
-            BSTEventSource_UnregisterSink_c2dd0(((char**)(arrdata((Struct_140bc00b0_arrdata_arr*)d->unk40)))[d->index] + 0x68, this);
-            BSTEventSource_BSAnimationGraphEvent_AddEventSink(((char**)(arrdata((Struct_140bc00b0_arrdata_arr*)d->unk40)))[index] + 0x68, this);
+            BSTEventSource_BSAnimationGraphEvent_UnregisterSink(((char**)(arrdata((Struct_140bc00b0_arrdata_arr*)d->unk40)))[d->index] + 0x68, this);
+            BSTEventSource_BSAnimationGraphEvent_RegisterSink(((char**)(arrdata((Struct_140bc00b0_arrdata_arr*)d->unk40)))[index] + 0x68, this);
             BSAnimationGraphVariableCache_SetAnimationGraph(d->unk70, arrdata((Struct_140bc00b0_arrdata_arr*)d->unk40) + 8ull * index);
             d->index = index;
         }

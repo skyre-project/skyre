@@ -60,7 +60,7 @@ extern "C" void* DAT_14219e5c0;
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" void BSTEventSource_RegisterSink_44f40(void* a, void* b);  // 140644f40
-extern "C" void BSTEventSource_RegisterSink(void* a, void* b);  // 1405eb480
+extern "C" void BSTEventSource_MenuModeChangeEvent_RegisterSink(void* a, void* b);  // 1405eb480
 extern "C" void MenuControls_CreateInputHandlers(void* a);  // 140960440
 extern "C" InterfaceStrings* DAT_1421a05c8;  // class: InterfaceStrings (src: COMMONLIB InterfaceStrings::Singleton; layout checked against the original constructor)
 extern "C" ControlMap* DAT_1431a5690;
@@ -109,7 +109,7 @@ MenuControls* MenuControls::Construct() {
         this->screenshotHandler = nullptr;
         self->isProcessing = 0;
         BSTEventSource_RegisterSink_44f40(g_Main_ctor_ptr, self);  // src: GUESS (low)
-        BSTEventSource_RegisterSink(((Struct_14095ed10_DAT_14219e5c0*)UI_pInstance)->unk60, &self->menuEventSink);  // src: GUESS (low)
+        BSTEventSource_MenuModeChangeEvent_RegisterSink(((Struct_14095ed10_DAT_14219e5c0*)UI_pInstance)->unk60, &self->menuEventSink);  // src: GUESS (low)
         MenuControls_CreateInputHandlers(self);  // src: GUESS (low)
         return (MenuControls*)self;  // src: GUESS (low)
     } catch (...) {

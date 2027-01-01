@@ -1853,7 +1853,7 @@ extern "C" char* DAT_14331b538;
 extern "C" long long BSResource_SkipPrefix_cf9f0(void* path, void* a, void* b);  // 140ecf9f0
 extern "C" bool BSResource_ExtensionToDB_GetDB(void* obj, unsigned int ext, void* slot);  // 140ed2250
 extern "C" unsigned int sub_140ecd730(long long bucket, void* map, void* id, void* out);
-extern "C" void BSTEventSource_SendEvent_d2ac0(void* reg, void* args);  // 140ed2ac0
+extern "C" void BSTEventSource_Notify_d2ac0(void* reg, void* args);  // 140ed2ac0
 // 140ed2ac0
 namespace {
 struct Id {
@@ -3995,7 +3995,7 @@ void BSResource::ResolveResource(void* self__p, void* resPath /* src: GUESS (hig
         if (outRef) ReleaseRef((char*)outRef);
     }
     void* args[3] = {resPath, &id, (void**)loader};
-    BSTEventSource_SendEvent_d2ac0(g_BSResource_pPolymorphicObject + 0x10, args);
+    BSTEventSource_Notify_d2ac0(g_BSResource_pPolymorphicObject + 0x10, args);
 }
 
 // sub_140eda370  name: BSResource::CopyStreamData  // src: GUESS (confidence: medium) (copy loop reads from src stream, writes to dst stream, reports errors via callbacks, pause/resume ha)

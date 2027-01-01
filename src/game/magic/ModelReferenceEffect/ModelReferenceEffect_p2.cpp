@@ -69,7 +69,7 @@ struct NiMatrix3 {
 
 }
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
-extern "C" unsigned long long BSTEventSource_BSAnimationGraphEvent_AddEventSink(long long* self, long long sink);  // 1402fe580
+extern "C" unsigned long long BSTEventSource_BSAnimationGraphEvent_RegisterSink(long long* self, long long sink);  // 1402fe580
 namespace {
 struct RelGuard {
     long long p;
@@ -287,14 +287,14 @@ bool ModelReferenceEffect::SetupAnimEventSinks(long long* animGraphRef /* src: G
     if (!animGraph)
         return 0;
     long long sinkBase = (((long long)self) == 0x48) ? 0 : (long long)self + 0x18;  // src: GUESS (low) (base offset of holder)
-    BSTEventSource_BSAnimationGraphEvent_AddEventSink((long long*)(animGraph + 0x68), sinkBase);
+    BSTEventSource_BSAnimationGraphEvent_RegisterSink((long long*)(animGraph + 0x68), sinkBase);
     unsigned handle = *(unsigned*)&((Struct_1405d82e0_self*)self)[-1].targetHandle;  // src: GUESS (high) (target handle at self+0x38, passed by pointer to the lookup)
     long long smartPtr = 0;  // src: GUESS (medium) (out-param of the handle lookup)
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&handle, (char**)&smartPtr);
     {
         RelGuard g = {smartPtr};
         if (smartPtr)
-            BSTEventSource_BSAnimationGraphEvent_AddEventSink((long long*)(*animGraphRef + 0x68), smartPtr + 0x30);
+            BSTEventSource_BSAnimationGraphEvent_RegisterSink((long long*)(*animGraphRef + 0x68), smartPtr + 0x30);
     }
     return 1;
 }

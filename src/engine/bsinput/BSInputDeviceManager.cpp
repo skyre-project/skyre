@@ -23,7 +23,7 @@ struct ControlMap;
 extern "C" unsigned int sub_140cfba10(void* a);
 extern "C" void ControlMap_MapEvents(void* a, InputEvent* b);  // 140cef3b0
 extern "C" unsigned long Rumble_Update(float f);  // 140cee700
-extern "C" void BSTEventSource_DispatchEvent(void* a, void* b);  // 140cfa650
+extern "C" void BSTEventSource_Notify_fa650(void* a, void* b);  // 140cfa650
 extern "C" __int64 BSTEventSource_SendEvent_fa8f0(char* a, void* b);  // 140cfa8f0
 extern "C" char* DAT_14325a7d8;
 extern "C" ControlMap* DAT_1431a5690;
@@ -156,7 +156,7 @@ __int64 BSInputDeviceManager::PollInputDevices(float deltaTime /* src: GUESS (me
     ControlMap_MapEvents(ControlMap_pInstance, (InputEvent*)((Struct_140cf95f0_DAT_14325a7d8*)BSInputEventQueue_pInstance)->queueHead);
     Rumble_Update(deltaTime);
     unsigned long long savedState = (unsigned long long)((Struct_140cf95f0_DAT_14325a7d8*)BSInputEventQueue_pInstance)->queueHead;  // src: GUESS (low)
-    BSTEventSource_DispatchEvent(this, &savedState);
+    BSTEventSource_Notify_fa650(this, &savedState);
     sub_140cfba10(BSInputEventQueue_pInstance);
     // Read and clear the pending flag before the conditional follow-up.
     unsigned char pendingFlag = ((unsigned char*)&this->isRemoteGamepadEventPending)[0];  // src: GUESS (medium)

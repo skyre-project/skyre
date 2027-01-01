@@ -1637,8 +1637,8 @@ extern "C" unsigned long long BSUtilities_GetObjectByName(void* obj, void* key, 
 extern "C" void TESObjectREFR_SetLightNodesOn(void* self, void* a2, bool show);  // 1402e7640
 extern "C" unsigned char EffectSetting_IsExplosionScaleOverridden(char* a);  // 14014b840
 extern "C" char* Explosion_SpawnExplosion(void* d);  // 1407e42b0
-extern "C" long long* InventoryKill_GetEventSource();  // 1408053c0
-extern "C" void BSTEventSource_Event_SendEvent_05180(void* src, void* evt);  // 140805180
+extern "C" long long* InventoryKill_QEventSource();  // 1408053c0
+extern "C" void BSTEventSource_InventoryKill_Event_Notify(void* src, void* evt);  // 140805180
 extern "C" void Actor_Kill(char* s, void* obj, float x, char a, char b);  // 1406779c0
 extern "C" unsigned sub_140261310(char* a);
 namespace {
@@ -3516,7 +3516,7 @@ __forceinline void KillCarrier(Projectile* projectile) {
         Actor* killer;
         Projectile* projectile;
     } killed = {victim, killer, projectile};
-    BSTEventSource_Event_SendEvent_05180(InventoryKill_GetEventSource(), &killed);
+    BSTEventSource_InventoryKill_Event_Notify(InventoryKill_QEventSource(), &killed);
     Actor_Kill((char*)victim, killer, 0.0f, 1, 0);
     AIProcess* const process = killer->currentProcess;
     process->SetActorsDetectionEvent(killer, (const unsigned*)&victim->data.location, sub_140261310((char*)projectile->explosion), victim);

@@ -137,8 +137,8 @@ extern "C" unsigned BSRandom_UnsignedInt(void*, int);  // 140ce44e0
 extern "C" float MagicFormulas_CalcDiseaseTransferChance(int);  // 140422080
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
 extern "C" void SendHUDMessage_ShowHUDMessage(const char* text, Struct_1401bb0c0* ctx, bool dedupe);  // 140991a30
-extern "C" void* ContractedDisease_GetEventSource();  // 1406d1660
-extern "C" void sub_1406d0eb0(void*, void*);
+extern "C" void* ContractedDisease_QEventSource();  // 1406d1660
+extern "C" void BSTEventSource_ContractedDisease_Event_Notify(void*, void*);  // 1406d0eb0
 extern "C" float sub_140727e50(AIProcess* p);
 struct AlchemyItem;
 struct CombatController;
@@ -1048,8 +1048,8 @@ void Actor::DoCombatSpellApply(SpellItem* actor /* src: GUESS (medium) */, TESFo
         const char* name = nameComp->GetFullName();
         crt_sprintf_s_18990(msgBuf, 0x200, "%s %s.", sContractedDisease, name);
         SendHUDMessage_ShowHUDMessage(msgBuf, 0, true);
-        Opaque_1406cc990_uiObj* uiObj = (Opaque_1406cc990_uiObj*)ContractedDisease_GetEventSource();  // src: GUESS (low)
-        sub_1406d0eb0(uiObj, scratch);
+        Opaque_1406cc990_uiObj* uiObj = (Opaque_1406cc990_uiObj*)ContractedDisease_QEventSource();  // src: GUESS (low)
+        BSTEventSource_ContractedDisease_Event_Notify(uiObj, scratch);
     }
 }
 

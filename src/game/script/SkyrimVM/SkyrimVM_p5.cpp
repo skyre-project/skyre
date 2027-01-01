@@ -871,55 +871,55 @@ struct SingleObjectRefrHandleArgument_1409e0340 : BaseArg_1409e0340 {
 };
 
 }
-extern "C" void sub_1409f1eb0(char* queue, long long member);
-extern "C" void sub_1409f2020(char* queue, long long member);
-extern "C" void BSTCommonMessageQueue_RemovePointer(char* queue, long long member);  // 1409f2190
-extern "C" void sub_1409f25e0(char* queue, long long member);
-extern "C" void sub_1409f2750(char* queue, long long member);
-extern "C" void BSTCommonMessageQueue_RemovePending(char* queue, long long member);  // 1409f28c0
-extern "C" void sub_1409f2a30(char* queue, long long member);
-extern "C" void BSTCommonMessageQueue_RemoveItem_f2ba0(char* queue, long long member);  // 1409f2ba0
-extern "C" void BSTCommonMessageQueue_RemovePendingEntry(char* queue, long long member);  // 1409f2d10
-extern "C" void sub_1409f2e80(char* queue, long long member);
-extern "C" void sub_1409f2ff0(char* queue, long long member);
-extern "C" void sub_1409f3160(char* queue, long long member);
-extern "C" void BSTCommonMessageQueue_RemoveItem_f3440(char* queue, long long member);  // 1409f3440
+extern "C" void BSTEventSource_RegisterSink_f1eb0(char* queue, long long member);  // 1409f1eb0
+extern "C" void BSTEventSource_RegisterSink_f2020(char* queue, long long member);  // 1409f2020
+extern "C" void BSTEventSource_RegisterSink_f2190(char* queue, long long member);  // 1409f2190
+extern "C" void BSTEventSource_RegisterSink_f25e0(char* queue, long long member);  // 1409f25e0
+extern "C" void BSTEventSource_RegisterSink_f2750(char* queue, long long member);  // 1409f2750
+extern "C" void BSTEventSource_RegisterSink_f28c0(char* queue, long long member);  // 1409f28c0
+extern "C" void BSTEventSource_RegisterSink_f2a30(char* queue, long long member);  // 1409f2a30
+extern "C" void BSTEventSource_RegisterSink_f2ba0(char* queue, long long member);  // 1409f2ba0
+extern "C" void BSTEventSource_RegisterSink_f2d10(char* queue, long long member);  // 1409f2d10
+extern "C" void BSTEventSource_RegisterSink_f2e80(char* queue, long long member);  // 1409f2e80
+extern "C" void BSTEventSource_RegisterSink_f2ff0(char* queue, long long member);  // 1409f2ff0
+extern "C" void BSTEventSource_TESEquipEvent_RegisterSink(char* queue, long long member);  // 1409f3160
+extern "C" void BSTEventSource_RegisterSink_f3440(char* queue, long long member);  // 1409f3440
 extern "C" void BSTEventSource_TESFurnitureEvent_RegisterSink(char* queue, long long member);  // 1407b49d0
-extern "C" void BSTCommonMessageQueue_RemoveItem_f35b0(char* queue, long long member);  // 1409f35b0
-extern "C" void sub_1409f3720(char* queue, long long member);
-extern "C" void sub_14060b0a0(char* queue, long long member);
-extern "C" void sub_1409f3a00(char* queue, long long member);
-extern "C" void sub_1409f3b70(char* queue, long long member);
-extern "C" void sub_1409f3ce0(char* queue, long long member);
-extern "C" void sub_1409f3e50(char* queue, long long member);
-extern "C" void RemovePointerFromLockedArrays(char* queue, long long member);  // 1409f3fc0
-extern "C" void sub_1409f4130(char* queue, long long member);
-extern "C" void sub_140663730(char* queue, long long member);
-extern "C" void sub_1409f42a0(char* queue, long long member);
-extern "C" void BSTCommonMessageQueue_RemoveItem_f4410(char* queue, long long member);  // 1409f4410
-extern "C" void BSTCommonMessageQueue_RemoveItem_f46f0(char* queue, long long member);  // 1409f46f0
-extern "C" void sub_1409f4860(char* queue, long long member);
-extern "C" void sub_1409f49d0(char* queue, long long member);
-extern "C" void sub_1409f4b40(char* queue, long long member);
-extern "C" void sub_1409f4e20(char* queue, long long member);
-extern "C" void BSTCommonMessageQueue_RemoveItem_f4cb0(char* queue, long long member);  // 1409f4cb0
-extern "C" void BSTCommonMessageQueue_RemoveItem_f4f90(char* queue, long long member);  // 1409f4f90
-extern "C" void sub_1409f5100(char* queue, long long member);
+extern "C" void BSTEventSource_RegisterSink_f35b0(char* queue, long long member);  // 1409f35b0
+extern "C" void BSTEventSource_RegisterSink_f3720(char* queue, long long member);  // 1409f3720
+extern "C" void BSTEventSource_RegisterSink_0b0a0(char* queue, long long member);  // 14060b0a0
+extern "C" void BSTEventSource_RegisterSink_f3a00(char* queue, long long member);  // 1409f3a00
+extern "C" void BSTEventSource_RegisterSink_f3b70(char* queue, long long member);  // 1409f3b70
+extern "C" void BSTEventSource_RegisterSink_f3ce0(char* queue, long long member);  // 1409f3ce0
+extern "C" void BSTEventSource_RegisterSink_f3e50(char* queue, long long member);  // 1409f3e50
+extern "C" void BSTEventSource_RegisterSink_f3fc0(char* queue, long long member);  // 1409f3fc0
+extern "C" void BSTEventSource_RegisterSink_f4130(char* queue, long long member);  // 1409f4130
+extern "C" void BSTEventSource_TESOpenCloseEvent_RegisterSink(char* queue, long long member);  // 140663730
+extern "C" void BSTEventSource_TESPackageEvent_RegisterSink(char* queue, long long member);  // 1409f42a0
+extern "C" void BSTEventSource_RegisterSink_f4410(char* queue, long long member);  // 1409f4410
+extern "C" void BSTEventSource_RegisterSink_f46f0(char* queue, long long member);  // 1409f46f0
+extern "C" void BSTEventSource_RegisterSink_f4860(char* queue, long long member);  // 1409f4860
+extern "C" void BSTEventSource_RegisterSink_f49d0(char* queue, long long member);  // 1409f49d0
+extern "C" void BSTEventSource_RegisterSink_f4b40(char* queue, long long member);  // 1409f4b40
+extern "C" void BSTEventSource_RegisterSink_f4e20(char* queue, long long member);  // 1409f4e20
+extern "C" void BSTEventSource_RegisterSink_f4cb0(char* queue, long long member);  // 1409f4cb0
+extern "C" void BSTEventSource_TESScenePhaseEvent_RegisterSink(char* queue, long long member);  // 1409f4f90
+extern "C" void BSTEventSource_RegisterSink_f5100(char* queue, long long member);  // 1409f5100
 extern "C" void BSTEventSource_TESSleepStartEvent_RegisterSink(char* queue, long long member);  // 1406638b0
 extern "C" void BSTEventSource_TESSleepStopEvent_RegisterSink(char* queue, long long member);  // 140663a30
-extern "C" void BSTEventSource_TESSpellCastEvent_RegisterSink(char* queue, long long member);  // 140485650
-extern "C" void sub_1409f53e0(char* queue, long long member);
-extern "C" void sub_140770ee0(char* queue, long long member);
-extern "C" void sub_1409f5550(char* queue, long long member);
-extern "C" void BSTCommonMessageQueue_RemoveMessage(char* queue, long long member);  // 1409f5830
-extern "C" void sub_1409f56c0(char* queue, long long member);
-extern "C" void BSTCommonMessageQueue_RemoveItem_f59a0(char* queue, long long member);  // 1409f59a0
-extern "C" void BSTCommonMessageQueue_RemoveItem_f5b10(char* queue, long long member);  // 1409f5b10
-extern "C" void BSTCommonMessageQueue_RemoveEntry(char* queue, long long member);  // 1409f5270
-extern "C" void sub_1409f2470(char* queue, long long member);
-extern "C" void sub_1409f2300(char* queue, long long member);
-extern "C" void sub_1409f4580(char* queue, long long member);
-extern "C" void sub_1409f32d0(char* queue, long long member);
+extern "C" void BSTEventSource_RegisterSink_85650(char* queue, long long member);  // 140485650
+extern "C" void BSTEventSource_RegisterSink_f53e0(char* queue, long long member);  // 1409f53e0
+extern "C" void BSTEventSource_RegisterSink_70ee0(char* queue, long long member);  // 140770ee0
+extern "C" void BSTEventSource_TESTrapHitEvent_RegisterSink(char* queue, long long member);  // 1409f5550
+extern "C" void BSTEventSource_RegisterSink_f5830(char* queue, long long member);  // 1409f5830
+extern "C" void BSTEventSource_RegisterSink_f56c0(char* queue, long long member);  // 1409f56c0
+extern "C" void BSTEventSource_RegisterSink_f59a0(char* queue, long long member);  // 1409f59a0
+extern "C" void BSTEventSource_RegisterSink_f5b10(char* queue, long long member);  // 1409f5b10
+extern "C" void BSTEventSource_RegisterSink_f5270(char* queue, long long member);  // 1409f5270
+extern "C" void BSTEventSource_RegisterSink_f2470(char* queue, long long member);  // 1409f2470
+extern "C" void BSTEventSource_RegisterSink_f2300(char* queue, long long member);  // 1409f2300
+extern "C" void BSTEventSource_RegisterSink_f4580(char* queue, long long member);  // 1409f4580
+extern "C" void BSTEventSource_RegisterSink_f32d0(char* queue, long long member);  // 1409f32d0
 extern "C" bool Actor_HasLineOfSight_d19f0(void* self, void* reference, bool* outFlag);  // 1409d19f0
 extern "C" void BSFixedString_Release_On_ae1c0();  // 1417ae1c0
 extern "C" void BSFixedString_Release_On_ae220();  // 1417ae220
@@ -1857,81 +1857,81 @@ void SkyrimVM::RegisterForAllGameEvents() {
         char* singleton = (char*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (high)
         long long member = (long long)this + 0x10;  // src: GUESS (medium)
         if (!this) member = 0;
-        sub_1409f1eb0(singleton + 0x58, member);
+        BSTEventSource_RegisterSink_f1eb0(singleton + 0x58, member);
     }
     {
         char* singleton = (char*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (high)
         long long member = (long long)this + 0x18;  // src: GUESS (medium)
         if (!this) member = 0;
-        sub_1409f2020(singleton + 0xb0, member);
+        BSTEventSource_RegisterSink_f2020(singleton + 0xb0, member);
     }
     {
         char* singleton = (char*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (high)
         long long member = (long long)this + 0x20;  // src: GUESS (medium)
         if (!this) member = 0;
-        BSTCommonMessageQueue_RemovePointer(singleton + 0x108, member);
+        BSTEventSource_RegisterSink_f2190(singleton + 0x108, member);
     }
     {
         char* singleton = (char*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (high)
         long long member = (long long)this + 0x28;  // src: GUESS (medium)
         if (!this) member = 0;
-        sub_1409f25e0(singleton + 0x160, member);
+        BSTEventSource_RegisterSink_f25e0(singleton + 0x160, member);
     }
     {
         char* singleton = (char*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (high)
         AutoMemContext tag(MC_GAME_CELL);
         long long member = (long long)this + 0x30;  // src: GUESS (medium)
         if (!this) member = 0;
-        sub_1409f2750(singleton + 0x1b8, member);
+        BSTEventSource_RegisterSink_f2750(singleton + 0x1b8, member);
     }
     {
         char* singleton = (char*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (high)
         AutoMemContext tag(MC_GAME_CELL);
         long long member = (long long)this + 0x38;  // src: GUESS (medium)
         if (!this) member = 0;
-        BSTCommonMessageQueue_RemovePending(singleton + 0x210, member);
+        BSTEventSource_RegisterSink_f28c0(singleton + 0x210, member);
     }
     {
         char* singleton = (char*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (high)
         long long member = (long long)this + 0x40;  // src: GUESS (medium)
         if (!this) member = 0;
-        sub_1409f2a30(singleton + 0x2c0, member);
+        BSTEventSource_RegisterSink_f2a30(singleton + 0x2c0, member);
     }
     {
         char* singleton = (char*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (high)
         long long member = (long long)this + 0x48;  // src: GUESS (medium)
         if (!this) member = 0;
-        BSTCommonMessageQueue_RemoveItem_f2ba0(singleton + 0x318, member);
+        BSTEventSource_RegisterSink_f2ba0(singleton + 0x318, member);
     }
     {
         char* singleton = (char*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (high)
         long long member = (long long)this + 0x50;  // src: GUESS (medium)
         if (!this) member = 0;
-        BSTCommonMessageQueue_RemovePendingEntry(singleton + 0x370, member);
+        BSTEventSource_RegisterSink_f2d10(singleton + 0x370, member);
     }
     {
         char* singleton = (char*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (high)
         long long member = (long long)this + 0x58;  // src: GUESS (medium)
         if (!this) member = 0;
-        sub_1409f2e80(singleton + 0x3c8, member);
+        BSTEventSource_RegisterSink_f2e80(singleton + 0x3c8, member);
     }
     {
         char* singleton = (char*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (high)
         long long member = (long long)this + 0x60;  // src: GUESS (medium)
         if (!this) member = 0;
-        sub_1409f2ff0(singleton + 0x420, member);
+        BSTEventSource_RegisterSink_f2ff0(singleton + 0x420, member);
     }
     {
         char* singleton = (char*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (high)
         long long member = (long long)this + 0x68;  // src: GUESS (medium)
         if (!this) member = 0;
-        sub_1409f3160(singleton + 0x478, member);
+        BSTEventSource_TESEquipEvent_RegisterSink(singleton + 0x478, member);
     }
     {
         char* singleton = (char*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (high)
         long long member = (long long)this + 0x70;  // src: GUESS (medium)
         if (!this) member = 0;
-        BSTCommonMessageQueue_RemoveItem_f3440(singleton + 0x4d0, member);
+        BSTEventSource_RegisterSink_f3440(singleton + 0x4d0, member);
     }
     {
         char* singleton = (char*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (high)
@@ -1943,121 +1943,121 @@ void SkyrimVM::RegisterForAllGameEvents() {
         char* singleton = (char*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (high)
         long long member = (long long)this + 0x80;  // src: GUESS (medium)
         if (!this) member = 0;
-        BSTCommonMessageQueue_RemoveItem_f35b0(singleton + 0x580, member);
+        BSTEventSource_RegisterSink_f35b0(singleton + 0x580, member);
     }
     {
         char* singleton = (char*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (high)
         long long member = (long long)this + 0x88;  // src: GUESS (medium)
         if (!this) member = 0;
-        sub_1409f3720(singleton + 0x5d8, member);
+        BSTEventSource_RegisterSink_f3720(singleton + 0x5d8, member);
     }
     {
         char* singleton = (char*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (high)
         long long member = (long long)this + 0x98;  // src: GUESS (medium)
         if (!this) member = 0;
-        sub_14060b0a0(singleton + 0x688, member);
+        BSTEventSource_RegisterSink_0b0a0(singleton + 0x688, member);
     }
     {
         char* singleton = (char*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (high)
         long long member = (long long)this + 0xa0;  // src: GUESS (medium)
         if (!this) member = 0;
-        sub_1409f3a00(singleton + 0x6e0, member);
+        BSTEventSource_RegisterSink_f3a00(singleton + 0x6e0, member);
     }
     {
         char* singleton = (char*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (high)
         long long member = (long long)this + 0xa8;  // src: GUESS (medium)
         if (!this) member = 0;
-        sub_1409f3b70(singleton + 0x738, member);
+        BSTEventSource_RegisterSink_f3b70(singleton + 0x738, member);
     }
     {
         char* singleton = (char*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (high)
         long long member = (long long)this + 0xb0;  // src: GUESS (medium)
         if (!this) member = 0;
-        sub_1409f3ce0(singleton + 0x790, member);
+        BSTEventSource_RegisterSink_f3ce0(singleton + 0x790, member);
     }
     {
         char* singleton = (char*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (high)
         long long member = (long long)this + 0xb8;  // src: GUESS (medium)
         if (!this) member = 0;
-        sub_1409f3e50(singleton + 0x7e8, member);
+        BSTEventSource_RegisterSink_f3e50(singleton + 0x7e8, member);
     }
     {
         char* singleton = (char*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (high)
         long long member = (long long)this + 0xc0;  // src: GUESS (medium)
         if (!this) member = 0;
-        RemovePointerFromLockedArrays(singleton + 0x840, member);
+        BSTEventSource_RegisterSink_f3fc0(singleton + 0x840, member);
     }
     {
         char* singleton = (char*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (high)
         long long member = (long long)this + 0xc8;  // src: GUESS (medium)
         if (!this) member = 0;
-        sub_1409f4130(singleton + 0x898, member);
+        BSTEventSource_RegisterSink_f4130(singleton + 0x898, member);
     }
     {
         char* singleton = (char*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (high)
         long long member = (long long)this + 0xd0;  // src: GUESS (medium)
         if (!this) member = 0;
-        sub_140663730(singleton + 0x8f0, member);
+        BSTEventSource_TESOpenCloseEvent_RegisterSink(singleton + 0x8f0, member);
     }
     {
         char* singleton = (char*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (high)
         long long member = (long long)this + 0xd8;  // src: GUESS (medium)
         if (!this) member = 0;
-        sub_1409f42a0(singleton + 0x948, member);
+        BSTEventSource_TESPackageEvent_RegisterSink(singleton + 0x948, member);
     }
     {
         char* singleton = (char*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (high)
         long long member = (long long)this + 0xe0;  // src: GUESS (medium)
         if (!this) member = 0;
-        BSTCommonMessageQueue_RemoveItem_f4410(singleton + 0x9a0, member);
+        BSTEventSource_RegisterSink_f4410(singleton + 0x9a0, member);
     }
     {
         char* singleton = (char*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (high)
         long long member = (long long)this + 0xe8;  // src: GUESS (medium)
         if (!this) member = 0;
-        BSTCommonMessageQueue_RemoveItem_f46f0(singleton + 0x9f8, member);
+        BSTEventSource_RegisterSink_f46f0(singleton + 0x9f8, member);
     }
     {
         char* singleton = (char*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (high)
         long long member = (long long)this + 0xf0;  // src: GUESS (medium)
         if (!this) member = 0;
-        sub_1409f4860(singleton + 0xa50, member);
+        BSTEventSource_RegisterSink_f4860(singleton + 0xa50, member);
     }
     {
         char* singleton = (char*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (high)
         long long member = (long long)this + 0xf8;  // src: GUESS (medium)
         if (!this) member = 0;
-        sub_1409f49d0(singleton + 0xb58, member);
+        BSTEventSource_RegisterSink_f49d0(singleton + 0xb58, member);
     }
     {
         char* singleton = (char*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (high)
         long long member = (long long)this + 0x100;  // src: GUESS (medium)
         if (!this) member = 0;
-        sub_1409f4b40(singleton + 0xbb0, member);
+        BSTEventSource_RegisterSink_f4b40(singleton + 0xbb0, member);
     }
     {
         char* singleton = (char*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (high)
         long long member = (long long)this + 0x108;  // src: GUESS (medium)
         if (!this) member = 0;
-        sub_1409f4e20(singleton + 0xc08, member);
+        BSTEventSource_RegisterSink_f4e20(singleton + 0xc08, member);
     }
     {
         char* singleton = (char*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (high)
         long long member = (long long)this + 0x110;  // src: GUESS (medium)
         if (!this) member = 0;
-        BSTCommonMessageQueue_RemoveItem_f4cb0(singleton + 0xc60, member);
+        BSTEventSource_RegisterSink_f4cb0(singleton + 0xc60, member);
     }
     {
         char* singleton = (char*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (high)
         long long member = (long long)this + 0x118;  // src: GUESS (medium)
         if (!this) member = 0;
-        BSTCommonMessageQueue_RemoveItem_f4f90(singleton + 0xcb8, member);
+        BSTEventSource_TESScenePhaseEvent_RegisterSink(singleton + 0xcb8, member);
     }
     {
         char* singleton = (char*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (high)
         long long member = (long long)this + 0x120;  // src: GUESS (medium)
         if (!this) member = 0;
-        sub_1409f5100(singleton + 0xd10, member);
+        BSTEventSource_RegisterSink_f5100(singleton + 0xd10, member);
     }
     {
         char* singleton = (char*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (high)
@@ -2075,79 +2075,79 @@ void SkyrimVM::RegisterForAllGameEvents() {
         char* singleton = (char*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (high)
         long long member = (long long)this + 0x138;  // src: GUESS (medium)
         if (!this) member = 0;
-        BSTEventSource_TESSpellCastEvent_RegisterSink(singleton + 0xe18, member);
+        BSTEventSource_RegisterSink_85650(singleton + 0xe18, member);
     }
     {
         char* singleton = (char*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (high)
         long long member = (long long)this + 0x140;  // src: GUESS (medium)
         if (!this) member = 0;
-        sub_1409f53e0(singleton + 0xec8, member);
+        BSTEventSource_RegisterSink_f53e0(singleton + 0xec8, member);
     }
     {
         char* singleton = (char*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (high)
         long long member = (long long)this + 0x148;  // src: GUESS (medium)
         if (!this) member = 0;
-        sub_140770ee0(singleton + 0xf20, member);
+        BSTEventSource_RegisterSink_70ee0(singleton + 0xf20, member);
     }
     {
         char* singleton = (char*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (high)
         long long member = (long long)this + 0x150;  // src: GUESS (medium)
         if (!this) member = 0;
-        sub_1409f5550(singleton + 0xf78, member);
+        BSTEventSource_TESTrapHitEvent_RegisterSink(singleton + 0xf78, member);
     }
     {
         char* singleton = (char*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (high)
         long long member = (long long)this + 0x158;  // src: GUESS (medium)
         if (!this) member = 0;
-        BSTCommonMessageQueue_RemoveMessage(singleton + 0xfd0, member);
+        BSTEventSource_RegisterSink_f5830(singleton + 0xfd0, member);
     }
     {
         char* singleton = (char*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (high)
         long long member = (long long)this + 0x160;  // src: GUESS (medium)
         if (!this) member = 0;
-        sub_1409f56c0(singleton + 0x1028, member);
+        BSTEventSource_RegisterSink_f56c0(singleton + 0x1028, member);
     }
     {
         char* singleton = (char*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (high)
         long long member = (long long)this + 0x168;  // src: GUESS (medium)
         if (!this) member = 0;
-        BSTCommonMessageQueue_RemoveItem_f59a0(singleton + 0x1080, member);
+        BSTEventSource_RegisterSink_f59a0(singleton + 0x1080, member);
     }
     {
         char* singleton = (char*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (high)
         long long member = (long long)this + 0x170;  // src: GUESS (medium)
         if (!this) member = 0;
-        BSTCommonMessageQueue_RemoveItem_f5b10(singleton + 0x10d8, member);
+        BSTEventSource_RegisterSink_f5b10(singleton + 0x10d8, member);
     }
     {
         char* singleton = (char*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (high)
         long long member = (long long)this + 0x178;  // src: GUESS (medium)
         if (!this) member = 0;
-        BSTCommonMessageQueue_RemoveEntry(singleton + 0x11e0, member);
+        BSTEventSource_RegisterSink_f5270(singleton + 0x11e0, member);
     }
     {
         char* singleton = (char*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (high)
         long long member = (long long)this + 0x180;  // src: GUESS (medium)
         if (!this) member = 0;
-        sub_1409f2470(singleton + 0x1290, member);
+        BSTEventSource_RegisterSink_f2470(singleton + 0x1290, member);
     }
     {
         char* singleton = (char*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (high)
         long long member = (long long)this + 0x188;  // src: GUESS (medium)
         if (!this) member = 0;
-        sub_1409f2300(singleton + 0x12e8, member);
+        BSTEventSource_RegisterSink_f2300(singleton + 0x12e8, member);
     }
     {
         char* singleton = (char*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (high)
         long long member = (long long)this + 0x190;  // src: GUESS (medium)
         if (!this) member = 0;
-        sub_1409f4580(singleton + 0xe70, member);
+        BSTEventSource_RegisterSink_f4580(singleton + 0xe70, member);
     }
     {
         char* singleton = (char*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (high)
         long long member = (long long)this + 0x198;  // src: GUESS (medium)
         if (!this) member = 0;
-        sub_1409f32d0(singleton + 0x1238, member);
+        BSTEventSource_RegisterSink_f32d0(singleton + 0x1238, member);
     }
 }
 

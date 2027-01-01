@@ -50,7 +50,7 @@ static_assert(sizeof(Struct_14149a2d0_n) == 0x18, "Struct_14149a2d0_n layout");
 }
 extern "C" void BSCRC32_CRC_4Bytes(unsigned*, unsigned);  // 140ce2570
 extern "C" bool ErrorLogger_CounterMap_Insert(void*, void*, void*, void*);  // 14149b2d0
-extern "C" void BSTEventSource_SendEvent_9b770(void*, void*);  // 14149b770
+extern "C" void BSTEventSource_Notify_9b770(void*, void*);  // 14149b770
 namespace {
 struct SpinLock_141499d90 {
     unsigned owner; /* src: GUESS (medium) */
@@ -132,7 +132,7 @@ void BSScript__ErrorLogger::RecordError(void* a /* src: GUESS (low) */, unsigned
         void* a; /* src: GUESS (medium) */
         int kind; /* src: GUESS (medium) */
     } rec = {a, (int)kind};  // src: GUESS (medium)
-    BSTEventSource_SendEvent_9b770(&this->sinks, &rec);
+    BSTEventSource_Notify_9b770(&this->sinks, &rec);
 }
 
 // sub_14149a1f0  name: BSScript::ErrorLogger::GetThreadErrorCount  // src: GUESS (confidence: high) (locks owner, hashes thread id into map, returns per-thread error counter c0)

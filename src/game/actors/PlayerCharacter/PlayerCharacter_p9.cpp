@@ -353,7 +353,7 @@ extern "C" bool AIProcess_CheckforNewPackage(long long* self, void* a, unsigned 
 extern "C" unsigned int AIProcess_ComputeLastTimeProcessed(char* a);  // 1406e8370
 extern "C" Actor* PlayerCharacter_GetActorDoingPlayerCommand(PlayerCharacter* self);  // 14075adf0
 extern "C" void BSTEventSource_PositionPlayerEvent_Notify(char* self, char* a2);  // 14076d890
-extern "C" void BSTEventSource_Event_SendEvent_6db30(char* src, void* evt);  // 14076db30
+extern "C" void BSTEventSource_Notify_6db30(char* src, void* evt);  // 14076db30
 extern "C" void PlayerCharacter_StopPlayerCombat(PlayerCharacter* self);  // 140776a40
 extern "C" void ProcessLists_ChangeProcessLevelTempList(char* self);  // 14077abd0
 extern "C" void ProcessLists_UpdateNonHighActors(char* self, float a2, unsigned char a3, unsigned int runLowHelpers);  // 14077bbc0
@@ -459,8 +459,8 @@ struct Opaque_1407472e0_data2;
 struct Opaque_140747490_sink;
 extern "C" unsigned int BGSRelationship_GetRelationshipLevel_a4e00(TESNPC* a, TESNPC* b);  // 1403a4e00
 extern "C" void BGSRelationshipChangeRankEvent_ctor(char* buf, char* apActor1, TESObjectREFR* apActor2, unsigned int x, unsigned int y);  // 140530990
-extern "C" Struct_1407705e0* RelationshipChange_GetEventSource();  // 14076f150
-extern "C" unsigned long long BSTEventSource_SendEvent_6cb10(void* a, void* b);  // 14076cb10
+extern "C" Struct_1407705e0* RelationshipChange_QEventSource();  // 14076f150
+extern "C" unsigned long long BSTEventSource_RelationshipChange_Event_Notify(void* a, void* b);  // 14076cb10
 extern "C" unsigned int DAT_14209a548[];
 extern "C" unsigned int DAT_1420b3aa4;
 struct Obj_140749300;
@@ -473,8 +473,8 @@ extern "C" bool TESForm_IsCreated(char* self);  // 1401e6010
 extern "C" void BGSCreatedObjectManager_DecrementRef(long long owner, long long* form);  // 14063f650
 extern "C" void SendUIMessage_SendInventoryUpdateMessage(TESObjectREFR* a, TESBoundObject* b);  // 14098dea0
 extern "C" void UIUtils_PlayMenuSound_920a0(void* arg);  // 1409920a0
-extern "C" Struct_140772620* PoisonedWeapon_GetEventSource();  // 14076f060
-extern "C" void BSTEventSource_Event_SendEvent_6c8d0(void* a, void* b);  // 14076c8d0
+extern "C" Struct_140772620* PoisonedWeapon_QEventSource();  // 14076f060
+extern "C" void BSTEventSource_PoisonedWeapon_Event_Notify(void* a, void* b);  // 14076c8d0
 extern "C" int* AIProcess_GetFollowTarget(void*, void*);  // 1406e9720
 namespace {
 // Struct_14074aeb0_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -1305,14 +1305,7 @@ static_assert(sizeof(Struct_1407620c0_record) == 0x10, "Struct_1407620c0_record 
 }
 extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n, unsigned elementSize, unsigned flags);  // 140639f00
 typedef void (*Fn5)(char*, const void*, unsigned, unsigned, unsigned);
-extern "C" BSTEventSource* Jailing_GetEventSource(void);  // 14076ed90
-extern "C" long long BSTEventSource_Event_SendEvent_6c210(BSTEventSource*, char*);  // 14076c210
 // sub_140762400: calls sub_14076eca0 for an object, then sub_14076bfd0(obj, &local).
-struct Obj_140762400;
-extern "C" void BSTEventSource_SendEvent_6bfd0(Obj_140762400* set, void* a2);  // 14076bfd0
-extern "C" void* JailEscape_GetEventSource(void);  // 14076eca0
-extern "C" void* Bounty_GetEventSource(void* a1, int a2);  // 14076e8e0
-extern "C" long long BSTEventSource_Dispatch_6b6d0(BSTEventSource* self, void* a2);  // 14076b6d0
 extern "C" unsigned DAT_1420a0418;
 extern "C" char DAT_1420de278[];
 namespace {
@@ -1355,7 +1348,6 @@ struct Struct_14076f420_statics {
 };
 static_assert(sizeof(Struct_14076f420_statics) == 0x58, "Struct_14076f420_statics layout");
 }
-extern "C" void sub_14179ba20();
 extern "C" char DAT_143245010[];
 extern "C" int DAT_143245068;
 extern "C" long long Actor_GetCurrentWeapon(long long, int) throw(...);  // 1406ca140
@@ -1985,7 +1977,7 @@ void PlayerCharacter::FastTravel(TESObjectREFR* apRef /* name src: FO4_PDB */, b
 
     Struct_140744600_stateMgr* stateMgr = (Struct_140744600_stateMgr*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (low)
     float delta = timeDelta;  // src: GUESS (low)
-    BSTEventSource_Event_SendEvent_6db30((char*)&stateMgr->unk1238, &delta);
+    BSTEventSource_Notify_6db30((char*)&stateMgr->unk1238, &delta);
 
     ReleaseRef(mount);
 }
@@ -2144,8 +2136,8 @@ unsigned long long PlayerCharacter::CheckedAddRelationshipRankChangeEvent(TESObj
             unsigned int b;
             unsigned int c;
         } record = {((unsigned long long)secondKey), aiOldLevel, resolved};  // src: GUESS (medium)
-        Opaque_140747490_sink* sink = (Opaque_140747490_sink*)(RelationshipChange_GetEventSource());  // src: GUESS (low)
-        return BSTEventSource_SendEvent_6cb10(sink, &record);
+        Opaque_140747490_sink* sink = (Opaque_140747490_sink*)(RelationshipChange_QEventSource());  // src: GUESS (low)
+        return BSTEventSource_RelationshipChange_Event_Notify(sink, &record);
     }
     return index;  // src: GUESS (low)
 }
@@ -2176,8 +2168,8 @@ PlayerCharacter* PlayerCharacter::PoisonWeapon() {
                     char eventData;  // src: GUESS (low)
                     player->RemoveItem((unsigned int*)&eventData, (TESForm*)player->pendingPoison, 1, 0, 0, 0, 0, 0);
                     SendUIMessage_SendInventoryUpdateMessage(player, 0);  // src: GUESS (low)
-                    Struct_140772620* queue = PoisonedWeapon_GetEventSource();  // src: GUESS (low)
-                    BSTEventSource_Event_SendEvent_6c8d0(queue, &eventData);
+                    Struct_140772620* queue = PoisonedWeapon_QEventSource();  // src: GUESS (low)
+                    BSTEventSource_PoisonedWeapon_Event_Notify(queue, &eventData);
                     UIUtils_PlayMenuSound_920a0(str_ITMPoisonUse);
                     if (TESForm_IsCreated((char*)player->pendingPoison))
                         BGSCreatedObjectManager_DecrementRef(BGSCreatedObjectManager_pInstance, (long long*)player->pendingPoison);  // src: GUESS (low)
@@ -3569,43 +3561,8 @@ long long PlayerCharacter::DispatchIndexedValueEvent(int index /* src: GUESS (lo
     rec.p = this;
     rec.x = index;
     rec.y = value;
-    Struct_1407705e0* resolved = ((Struct_1407705e0 * (*)(void*, int)) RelationshipChange_GetEventSource)(this, index);  // src: GUESS (medium) result of first callee
-    return ((long long (*)(void*, void*))BSTEventSource_SendEvent_6cb10)(resolved, &rec);
-}
-
-// sub_1407623d0  name: Jailing::NotifyOfJailing  // src: LE_MAP (matched by reading the code, confidence: high: sends the jailing event to its source; order of the event classes)
-// static
-long long PlayerCharacter::NotifyOfJailing() {
-    SKD_FN(1407623d0);
-    char outByte;  // src: GUESS (low)
-    BSTEventSource* playerData = Jailing_GetEventSource();  // src: GUESS (low)
-    return BSTEventSource_Event_SendEvent_6c210(playerData, &outByte);
-}
-
-// sub_140762400  name: JailEscape::NotifyOfJailEscape  // src: LE_MAP (matched by reading the code, confidence: high: sends the jail escape event to its source; order of the event classes)
-// sub_140762400: calls sub_14076eca0 for an object, then sub_14076bfd0(obj, &local).
-// static
-void PlayerCharacter::NotifyOfJailEscape() {
-    SKD_FN(140762400);
-    char outValue;  // src: GUESS (low) -- out-parameter written by sub_14076bfd0
-    BSTEventSource_SendEvent_6bfd0(static_cast<Obj_140762400*>(JailEscape_GetEventSource()), &outValue);
-}
-
-// sub_140762430  name: Bounty::NotifyOfBountyChange  // src: LE_MAP (matched by reading the code, confidence: high: packs faction and both amounts into a bounty event; this is the faction)
-// sub_140762430: pack (self,key,arg) into a local record, call sub_14076e8e0(self,key), then sub_14076b6d0(result,&rec).
-long long PlayerCharacter::SendEvent(int formKey /* src: GUESS (low) */, int eventArg /* src: GUESS (low) */) {
-    SKD_FN(140762430);
-    struct Rec {
-        PlayerCharacter* owner;  // src: GUESS (medium)
-        int key;  // src: GUESS (low)
-        int arg;  // src: GUESS (low)
-    };
-    Rec rec;  // src: GUESS (medium)
-    rec.owner = this;
-    rec.key = formKey;
-    rec.arg = eventArg;
-    BSTEventSource* dispatchTarget = (BSTEventSource*)Bounty_GetEventSource(this, formKey);  // src: GUESS (medium)
-    return BSTEventSource_Dispatch_6b6d0(dispatchTarget, &rec);
+    Struct_1407705e0* resolved = ((Struct_1407705e0 * (*)(void*, int)) RelationshipChange_QEventSource)(this, index);  // src: GUESS (medium) result of first callee
+    return ((long long (*)(void*, void*))BSTEventSource_RelationshipChange_Event_Notify)(resolved, &rec);
 }
 
 // sub_140762ac0  name: PlayerCharacter::SetPlayerRefPosition  // src: GUESS (confidence: medium) (looks up a global form key, casts to TESObjectREFR, forwards pos to SetPosition; called from HandleC)
@@ -3651,32 +3608,6 @@ long long PlayerCharacter::SetFlyingMountPatrolLocation(char flag /* src: GUESS 
         }
     }
     return result;
-}
-
-// sub_14076f420  name: WeaponAttack::GetEventSource  // src: GUESS (confidence: medium) (static event source notified with the attacking weapon; FavoriteWeaponHandler registers itself on it)
-// sub_14076f420 -- getter for retail's thread-safe static DAT_143245010 (guard DAT_143245068): three {A,B} pairs
-// (A = sub_140ce0cb0 at +0/+0x18/+0x30, B = sub_140ce0970 at +0x10/+0x28/+0x40), then qword +0x48 = 0 and byte +0x50 = 0,
-// atexit sub_14179ba20. Uses retail's own object and guard (a private function-local static split the singleton).
-// static
-void* PlayerCharacter::GetEventSource() {
-    SKD_FN(14076f420);
-    if (PlayerCharacter_GetSwingTrackerStatics_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&PlayerCharacter_GetSwingTrackerStatics_guard);
-        if (PlayerCharacter_GetSwingTrackerStatics_guard == -1) {
-            Struct_14076f420_statics* statics = (Struct_14076f420_statics*)PlayerCharacter_GetSwingTrackerStatics_static_data;  // src: GUESS (medium) base of the static block
-            ((void (*)(void*))BSTArrayHeapAllocator_ctor)(((Struct_14076f420_statics_2*)statics)->unk00);
-            ((void (*)(void*))BSTArrayBase_ctor)(&statics->unk10);
-            ((void (*)(void*))BSTArrayHeapAllocator_ctor)(&statics->unk18);
-            ((void (*)(void*))BSTArrayBase_ctor)(&statics->unk28);
-            ((void (*)(void*))BSTArrayHeapAllocator_ctor)(&statics->unk30);
-            ((void (*)(void*))BSTArrayBase_ctor)(&statics->unk40);
-            statics->unk48 = 0;
-            statics->unk50 = 0;
-            crt_atexit(sub_14179ba20);
-            crt_Init_thread_footer(&PlayerCharacter_GetSwingTrackerStatics_guard);
-        }
-    }
-    return PlayerCharacter_GetSwingTrackerStatics_static_data;
 }
 
 namespace {

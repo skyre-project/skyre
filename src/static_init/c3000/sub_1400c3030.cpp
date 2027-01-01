@@ -9,7 +9,7 @@ extern "C" {
 void BSTArrayHeapAllocator_ctor(void* arr);
 void BSTArrayBase_ctor(void* holder);
 void BSTArrayBase_SetAllocSize(void* holder, void* functor, unsigned a, unsigned b, int c);
-void sub_14073e420(void* obj);
+void WeaponAttack_RegisterSink(void* obj);
 int  atexit(void (*)());
 void dtor_1417accb0();
 extern char DAT_1420bc6a0[];
@@ -33,7 +33,7 @@ extern "C" void sub_1400c3030() {
         try { BSTArrayBase_SetAllocSize(g_Journal_StatsTab_LoadGame_BSTArrayBase, &f, g_Setting_iFavoriteItemQueueSize_Interface_Init_c3030_int, DAT_1420bc688, 8); } catch (...) { throw; }
         f.vptr = vtbl_1417e1408;
         g_FavoriteItemHandler_TESObjectWEAP_WeaponAttack_Event = vtbl_1419880b8;
-        sub_14073e420(&g_FavoriteItemHandler_TESObjectWEAP_WeaponAttack_Event);
+        WeaponAttack_RegisterSink(&g_FavoriteItemHandler_TESObjectWEAP_WeaponAttack_Event);
     }
     atexit(dtor_1417accb0);
 }

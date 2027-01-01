@@ -231,7 +231,7 @@ extern "C" float sub_140421be0(BGSConstructibleObject* self);
 extern "C" void* BGSCraftItemEvent_ctor(void* self, TESObjectREFR* ref, long long a3, long long a4);  // 140530710
 extern "C" unsigned* AIProcess_GetOccupiedFurniture(void* self, unsigned* out);  // 140725300
 extern "C" int BSTEventSource_ItemCrafted_Event_Notify(BSTEventSource* self, void* a2);  // 1409242d0
-extern "C" char* ItemCrafted_GetEventSource();  // 140924920
+extern "C" char* ItemCrafted_QEventSource();  // 140924920
 extern "C" void HUDMenu_ShowPlayerItemMessage(void* item, unsigned n, bool added, bool notify, const char* name);  // 140935d60
 extern "C" void UIUtils_PlayMenuSound_920a0(void* arg);  // 1409920a0
 extern "C" PlayerCharacter* DAT_143230778;
@@ -636,7 +636,7 @@ void CraftingSubMenus__ConstructibleObjectMenu::FinishCraftItem() {
     craftEvt.unk08 = 1;
     craftEvt.unk0A = matched;
 
-    BSTEventSource* craftSource = (BSTEventSource*)ItemCrafted_GetEventSource();  // src: GUESS (medium) ItemCrafted event source
+    BSTEventSource* craftSource = (BSTEventSource*)ItemCrafted_QEventSource();  // src: GUESS (medium) ItemCrafted event source
     BSTEventSource_ItemCrafted_Event_Notify(craftSource, &craftEvt);
 
     ((void (*)(CraftingSubMenus__ConstructibleObjectMenu* self))CraftingSubMenus_ConstructibleObjectMenu_RebuildList)(this);

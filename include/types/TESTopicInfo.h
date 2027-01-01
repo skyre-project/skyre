@@ -150,7 +150,6 @@ struct TESTopicInfo : public TESForm {
     SKD_METHOD unsigned long long LookupLockedMapping(); // sub_1405ed570
     __declspec(noinline) void ClearResponseData_1403f41f0() noexcept;  // sub_1403f41f0
     SKD_METHOD void SetInfoIndex(unsigned short b);     // sub_1403f2620
-    SKD_METHOD void StartScene(void* ctx__p);           // sub_1403f4800
 };
 
 static_assert(sizeof(TESTopicInfo) == 0x50, "TESTopicInfo layout");

@@ -35,7 +35,7 @@ extern "C" void* BGSDefaultObjectManager_ctor(void** self);  // 14031b830
 extern "C" char TriggerEntry_HandleCollidableInTrigger(char* self, char* a2, char** a3);  // 140406d80
 extern "C" __int64 sub_1404072e0(Struct_1404066c0* list);
 extern "C" void BSTArrayBase_dtor_086e0(void* self);  // 1404086e0
-extern "C" void BSTEventSource_SendEvent_09240(void* src, void* evt);  // 140409240
+extern "C" void BSTEventSource_Notify_09240(void* src, void* evt);  // 140409240
 extern "C" void ScriptEventSourceHolder_SendTriggerLeaveEvent(void* self, char** a2, char** a3);  // 140409900
 extern "C" __int64 Actor_HandleMustStopTrigger(__int64 self);  // 1406d70b0
 extern "C" long long BSPrecisionTimer_GetTimer();  // 140ce43d0
@@ -221,7 +221,7 @@ __forceinline void TellEnter(ReferencePointer& trigger, TESObjectREFR* visitor) 
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(visitor->GetHandle(&handle), (char**)&held.p);
     char* const listeners = (char*)ScriptEventSourceHolder::GetSingleton() + 0x1028;
     EnterEvent event(trigger.p, held.p);
-    BSTEventSource_SendEvent_09240(listeners, &event);
+    BSTEventSource_Notify_09240(listeners, &event);
 }
 
 __forceinline void TellLeave(ReferencePointer& trigger, TESObjectREFR* visitor) {

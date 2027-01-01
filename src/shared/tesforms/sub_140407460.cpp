@@ -33,7 +33,7 @@ struct Opaque_140407460_source;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(void* a, void* out);  // 14017ebe0
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned int id);  // 1401e5860
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(void* a, void* out);  // 14017ed00
-extern "C" void sub_1404096c0(void* self, void* pair);
+extern "C" void BSTEventSource_Notify_096c0(void* self, void* pair);  // 1404096c0
 extern "C" void* ScriptEventSourceHolder_ctor(void* p);  // 1401acfc0
 extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
@@ -115,7 +115,7 @@ extern "C" void sub_140407460(int* self, Opaque_140407460_source* source /* src:
                                 }
                             }
                             Pair pr(ownerHandle, handle1);  // src: GUESS (medium)
-                            sub_1404096c0(g_FormList_NotifyFormRefsOfOwner_data, &pr);
+                            BSTEventSource_Notify_096c0(g_FormList_NotifyFormRefsOfOwner_data, &pr);
                         }
                     }
                     ++idIt;

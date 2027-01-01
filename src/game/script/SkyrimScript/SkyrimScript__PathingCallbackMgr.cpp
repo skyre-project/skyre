@@ -22,10 +22,10 @@ extern "C" char DAT_14198be40[];
 extern "C" char DAT_1420bca28[];
 extern "C" void* DAT_143259048;
 extern "C" BSPathEventManager* DAT_1432309f0;  // class: BSPathEventManager (te: heap scan)
-extern "C" void sub_1409c2c00(BSTEventSource* a, SkyrimScript__PathingCallbackMgr* b);
+extern "C" void BSTEventSource_BSPathEvent_RegisterSink(BSTEventSource* a, SkyrimScript__PathingCallbackMgr* b);  // 1409c2c00
 extern "C" char DAT_14198be28[];
 extern "C" void sub_1409c2720(void*, void (*)(), bool);
-extern "C" void sub_1409c3070(void*, BSTEventSink*);
+extern "C" void BSTEventSource_BSPathEvent_UnregisterSink(void*, BSTEventSink*);  // 1409c3070
 extern "C" void EmptyFunction_c2bf0();  // 1409c2bf0
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 namespace {
@@ -181,7 +181,7 @@ struct Struct_1409c1e60_cursor {
 static_assert(sizeof(Struct_1409c1e60_cursor) == 0x8, "Struct_1409c1e60_cursor layout");
 }
 struct Stream;
-extern "C" int BSStorage_PrepareStreamBuffer(void* s, unsigned long long n);
+extern "C" int BSStorage_PrepareStreamBuffer(void* s, unsigned long long n);  // 1402fec00
 extern "C" unsigned char sub_1409c2500(void* table, void* visitor);
 namespace {
 
@@ -255,7 +255,7 @@ SkyrimScript__PathingCallbackMgr* SkyrimScript__PathingCallbackMgr::ScriptEventS
     this->callbackSentinel = g_ScriptEventSink_ctor_data;
     this->callbackEntries = nullptr;
     if (BSPathEventManager_pInstance)
-        sub_1409c2c00((BSTEventSource*)&BSPathEventManager_pInstance->eventSource, self);  // src: GUESS (low)
+        BSTEventSource_BSPathEvent_RegisterSink((BSTEventSource*)&BSPathEventManager_pInstance->eventSource, self);  // src: GUESS (low)
     return self;  // src: GUESS (low)
 }
 
@@ -265,7 +265,7 @@ SkyrimScript__PathingCallbackMgr* SkyrimScript__PathingCallbackMgr::Destruct_140
     SKD_FN(1409c2ab0);
     (*(void**)this) = SkyrimScript_PathingCallbackMgr_vftable;
     if (BSPathEventManager_pInstance)
-        sub_1409c3070((char*)&BSPathEventManager_pInstance->eventSource.data, this);  // src: GUESS (low)
+        BSTEventSource_BSPathEvent_UnregisterSink((char*)&BSPathEventManager_pInstance->eventSource.data, this);  // src: GUESS (low)
     sub_1409c2720(&this->callbacks[0], EmptyFunction_c2bf0, true);  // src: GUESS (low)
     (*(void**)this) = BSTEventSink_BSPathEvent_vftable;
     GameScript_PathingCallbackMgr_pInstance = nullptr;

@@ -19,7 +19,7 @@ extern "C" void* DAT_1421a36d8;
 extern "C" AppResourceCachingManager* DAT_143230100;
 extern "C" void sub_140ecf7b0(void* nameFoundSink) throw(...);
 extern "C" void BSResource_UnregisterNameFoundEventSink(void* sink) throw(...);  // 140ecf260
-extern "C" void BSTEventSource_RemoveEventSink(void* source, void* sink) throw(...);  // 14063e1e0
+extern "C" void BSTEventSource_UnregisterSink_3e1e0(void* source, void* sink) throw(...);  // 14063e1e0
 extern "C" void sub_14063c660(void* smallArray) throw(...);
 extern "C" void BSResourceEntryArray_Clear_3c8a0(void* table) throw(...);  // 14063c8a0
 extern "C" void BSResource_EntryDB_Clear_3c7e0(void* table) throw(...);  // 14063c7e0
@@ -30,7 +30,7 @@ extern "C" __declspec(dllimport) int toupper(int);
 namespace app_resource_caching {
 __forceinline void RemoveNameFoundSink(void* sink) noexcept { sub_140ecf7b0(sink); }
 __forceinline void RemoveArchiveSink(void* sink) noexcept { BSResource_UnregisterNameFoundEventSink(sink); }
-__forceinline void RemoveFileListSink(void* sink) noexcept { BSTEventSource_RemoveEventSink(TESDataHandlerPostBuildFileListS_pInstance, sink); }
+__forceinline void RemoveFileListSink(void* sink) noexcept { BSTEventSource_UnregisterSink_3e1e0(TESDataHandlerPostBuildFileListS_pInstance, sink); }
 
 // The manager in parts, in the order of their addresses, each with what its destructor does.
 template <char* kVtable> struct Sink {  // BSTEventSink

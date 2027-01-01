@@ -6,8 +6,8 @@
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" char DAT_141805898[];
 struct Source;
-extern "C" void BSTEventSource_T_SendEvent_411a0(void* self, const void* evn);  // 1402411a0
-extern "C" void* Inventory_GetEventSource(void);  // 140241aa0
+extern "C" void BSTEventSource_Inventory_Event_Notify(void* self, const void* evn);  // 1402411a0
+extern "C" void* Inventory_QEventSource(void);  // 140241aa0
 extern "C" long long DAT_143230778;
 namespace {
 struct EvnRec {
@@ -40,6 +40,6 @@ int32_t Inventory__StatInventoryVisitor::Visit(InventoryEntryData* entryData) {
     rec.p = entryData;
     rec.v = entryData->countDelta;
     rec.z = 0;
-    BSTEventSource_T_SendEvent_411a0((Source*)Inventory_GetEventSource(), &rec);
+    BSTEventSource_Inventory_Event_Notify((Source*)Inventory_QEventSource(), &rec);
     return 1;
 }

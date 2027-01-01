@@ -1131,7 +1131,6 @@ struct Actor : public TESObjectREFR, public MagicTarget, public ActorValueOwner,
     SKD_METHOD int PruneInvalidHandles();               // sub_14077df10
     SKD_METHOD void HitMe(float* arData /* name src: FO4_PDB */); // sub_1406ca640
     SKD_METHOD void DecayVoiceRecoveryTime(float delta /* src: GUESS (high) */); // sub_1406c47a0
-    SKD_METHOD void* UnregisterLocationDiscoveryListener(); // sub_14073e210
     SKD_METHOD unsigned char SendAnimationEvent_1407da9b0(int* eventId /* src: GUESS (medium) */, BSAnimationGraphManager* graphManager /* src: GUESS (low) */, unsigned int param4 /* src: GUESS (low) */, ProcessCallbackAdapter* param5 /* src: GUESS (low) */); // sub_1407da9b0
     SKD_METHOD bool PerformDefaultAction(int* id /* src: GUESS (medium) */, Opaque_1407db1c0_outEvent* outEvent /* src: GUESS (medium) */); // sub_1407db1c0
     SKD_METHOD void InitiateSummonCreatureDefendPackage(TESForm* form /* src: GUESS (high) */); // sub_14067ff40
@@ -1403,8 +1402,6 @@ struct Actor : public TESObjectREFR, public MagicTarget, public ActorValueOwner,
     SKD_METHOD void SetupGraphTweener(void* pos__p, float* rot /* src: GUESS (medium) */);                // sub_1406b6920
     SKD_METHOD long long Repath();                      // sub_1406b6a90
     SKD_METHOD void StartFlightActionEntry();           // sub_1406b6cb0
-    SKD_METHOD long long GetKillEventSinkResult(void* key__p); // sub_1406b7130
-    static SKD_METHOD __int64 NotifyOfHorseTheft();        // sub_1406b7230
     SKD_METHOD void ProcessExtraDataList_1406b7260();   // sub_1406b7260
     SKD_METHOD void QueueWornItemModels();              // sub_1406b72c0
     SKD_METHOD void* dtor();          // sub_1406ba3b0
@@ -1420,7 +1417,6 @@ struct Actor : public TESObjectREFR, public MagicTarget, public ActorValueOwner,
     SKD_METHOD void CarryWeightModifiedCallback(void* unused__p, float rangeMin /* src: GUESS (low) */, float rangeDelta /* src: GUESS (low) */); // sub_1406c67c0
     SKD_METHOD BGSSaveLoadGame* GetActiveProcessor(); // sub_1406c6860
     SKD_METHOD void UpdateConcentrationCast(unsigned unusedArg /* src: GUESS (low) */, float timeLeft /* src: GUESS (low) */, float delta /* src: GUESS (low) */); // sub_1406c6c40
-    static SKD_METHOD long long SendDragonSoulsGainedEvent_1406c6fc0(); // sub_1406c6fc0
     SKD_METHOD void SetValueAndNotify(int kind /* src: GUESS (low) */, clib::BSTArray<void>* slotTable /* src: GUESS (low) */, void* eventArg__p); // sub_1406c6fe0
     SKD_METHOD void ApplyActorValueDelta_1406c7080(unsigned int kind /* src: GUESS (medium) */, clib::BSTArray<void>* ctx /* src: GUESS (low) */, void* extra__p); // sub_1406c7080
     SKD_METHOD void ProcessValueChange(unsigned int kind /* src: GUESS (medium) */, clib::BSTArray<void>* data /* src: GUESS (low) */, void* extra__p); // sub_1406c7160
@@ -1487,7 +1483,6 @@ struct Actor : public TESObjectREFR, public MagicTarget, public ActorValueOwner,
     SKD_METHOD void sub_1407416b0();                    // sub_1407416b0
     SKD_METHOD void UpdateLookAtBlend();                // sub_14074a1a0
     SKD_METHOD unsigned ClampMovementModeForMount(unsigned mode /* src: GUESS (medium) */); // sub_14075e1b0
-    static SKD_METHOD long long NotifyOfPoisonedWeapon();       // sub_1407624c0
     static SKD_METHOD long long UpdatePlayerMount();    // sub_140762a20
     static SKD_METHOD void CancelDragonLanding(); // sub_140762c30
     static SKD_METHOD char FlushDeferredUpdate();       // sub_140762ec0
@@ -1727,7 +1722,6 @@ struct Actor : public TESObjectREFR, public MagicTarget, public ActorValueOwner,
     SKD_METHOD float GetMiddleHighProcessFloat();       // sub_1406af210
     SKD_METHOD bool TestField27B();                     // sub_1406af630
     SKD_METHOD void AddTrackedRef(void* ref__p);        // sub_1406bcea0
-    SKD_METHOD void RegisterHandle(unsigned long long newHandle /* src: GUESS (medium) */); // sub_1406c17f0
     SKD_METHOD char* FaceGen_GetKeyedSubBlock(int key); // sub_1406c55e0
     SKD_METHOD float GetKeyedSubobjectValueSum(unsigned int key); // sub_1406c61b0
     SKD_METHOD void ResetAIProcessState(void* arg2__p, void* arg3__p, float deltaTime /* src: GUESS (low) */); // sub_1406c6f20

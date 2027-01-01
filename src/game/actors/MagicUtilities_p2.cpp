@@ -24,8 +24,8 @@
 #include "global_names.h"  // global names
 // Opaque_1405d56c0_smartObj: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1405d56c0_smartObj;
-extern "C" void ScriptEventSourceHolder_ctor(void* p);
-extern "C" void BSTEventSource_SendEvent_d61c0(void* table, void* refSlot);
+extern "C" void ScriptEventSourceHolder_ctor(void* p);  // 1401acfc0
+extern "C" void BSTEventSource_Notify_d61c0(void* table, void* refSlot);  // 1405d61c0
 extern "C" void _Init_thread_header(int*);
 extern "C" void _Init_thread_footer(int*);
 extern "C" __declspec(thread) int _Init_thread_epoch;
@@ -79,7 +79,7 @@ void MagicUtilities::SendSwitchRaceComplete(Actor* self) {
             if (tableRef.p)
                 _InterlockedIncrement((volatile long*)(tableRef.p + 0x28));
             tableRef.p = ptrRef.p;
-            BSTEventSource_SendEvent_d61c0(g_MagicUtilities_SendSwitchRaceComplete_data, &tableRef.p);
+            BSTEventSource_Notify_d61c0(g_MagicUtilities_SendSwitchRaceComplete_data, &tableRef.p);
         }
         self->raceSwitchFlags &= 0xFE;  // clear the flag bit0
     }

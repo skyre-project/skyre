@@ -464,7 +464,7 @@ struct SetGuard {
 };
 }
 extern "C" void ExtraDataList_GetUniqueID(BaseExtraList*, void*, void*);  // 140171e90
-extern "C" void BSTEventSource_SendEvent_413e0(void*, void*);  // 1402413e0
+extern "C" void BSTEventSource_Notify_413e0(void*, void*);  // 1402413e0
 namespace {
 struct Ref {
     char* p;
@@ -1261,7 +1261,7 @@ void InventoryChanges::SendContainerChangedEvent(BaseExtraList* srcRef /* src: G
     eventRec.d = extra;
     eventRec.e = resultId;
     eventRec.f = shortField;
-    BSTEventSource_SendEvent_413e0(&static_cast<BSTEventSourceT<TESContainerChangedEvent>&>(*eventSource), &eventRec);
+    BSTEventSource_Notify_413e0(&static_cast<BSTEventSourceT<TESContainerChangedEvent>&>(*eventSource), &eventRec);
 }
 
 // sub_140236360  name: InventoryChanges::GetBestArmor  // src: LE_MAP (?GetBestArmor@InventoryChanges@@QAEPAVItemChange@@PAVTESObjectREFR@@W4BIPED_OBJECT@@_N@Z, matched within its source file (tools: small pool), confidence: medium: score 14.7, gap 4.0)

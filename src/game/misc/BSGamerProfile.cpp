@@ -92,7 +92,7 @@ struct Profile : Sink {
 };
 }
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-extern "C" void BSTEventSource_UnregisterSink_309a0(void*, void*);  // 1406309a0
+extern "C" void BSTEventSource_BSSaveDataEvent_UnregisterSink(void*, void*);  // 1406309a0
 extern "C" char DAT_141a27538[];
 extern "C" char DAT_14190ac28[];
 // Opaque_140d02b90_buf: an object the code only passes on; src: SHAPE (class not known)
@@ -147,7 +147,7 @@ BSGamerProfile* BSGamerProfile::DeletingDtor(unsigned int deleteFlag /* src: GUE
     SKD_FN(140d03090);
     (*(void**)this) = BSGamerProfile_vftable;
     BSWin32SaveDataSystemUtility* saveUtil = (BSWin32SaveDataSystemUtility*)((void* (*)(void*))BSWin32SaveDataSystemUtility_GetSingleton)(this);  // src: GUESS (medium)
-    BSTEventSource_UnregisterSink_309a0(&saveUtil->sinks, this);
+    BSTEventSource_BSSaveDataEvent_UnregisterSink(&saveUtil->sinks, this);
     BSTEventSource_BSGamerProfileEvent_dtor(&this->profileEventSource);
     (*(void**)this) = BSTEventSink_BSSaveDataEvent_vftable;
     if ((deleteFlag & 1) != 0)

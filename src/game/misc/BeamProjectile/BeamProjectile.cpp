@@ -151,7 +151,7 @@ extern "C" float DAT_14331c458[3];
 extern "C" void* sub_140639f00_r(char* buf, const void* src, unsigned n, int r9, int stk);
 #pragma comment(linker, "/alternatename:sub_140639f00_r=sub_140639f00")
 extern "C" bool Projectile_IsValidImpact(TESObjectREFR* a, char* eff, Projectile* p3, void* p4);  // 1408002d0
-extern "C" void BSTEventSource_SendEvent_e11c0(char* a, void* b);  // 1407e11c0
+extern "C" void BSTEventSource_Notify_e11c0(char* a, void* b);  // 1407e11c0
 extern "C" long long Projectile_AddImpact(Projectile* a, TESObjectREFR* b, float* c, int* d, char* e, int f, char g);  // 140800410
 // retail: xorps xmm1, xmm1 (float 0.0); was an int (2026-11-12)
 namespace {
@@ -430,7 +430,7 @@ long long BeamProjectile::AddImpact(TESObjectREFR* ref /* src: GUESS (medium) */
     pos.z = targetLoc[2];
     pos.y = targetLoc[1];
     pos.p = (char*)this;
-    BSTEventSource_SendEvent_e11c0((char*)&this->sinks, &pos);
+    BSTEventSource_Notify_e11c0((char*)&this->sinks, &pos);
     long long added = Projectile_AddImpact(this, ref, targetLoc, (int*)velocity, (char*)collidable, shapeKey, isSpellCast);  // src: GUESS (medium) - AddImpact result
     if (added) {
         // Range is the distance from the owner's stored location to the impact point.

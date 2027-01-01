@@ -100,7 +100,7 @@ extern "C" char DAT_141973850[];
 extern "C" void GRefCountImplCore_dtor_f3100(void* self);  // 140cf3100
 extern "C" void FreeBlockAndNull(void* fixedString);  // 14010d6a0
 extern "C" void Inventory3DManager_End3D(void* p);  // 14093dba0
-extern "C" void BSTEventSource_UnregisterSink_b5680(void* sources, void* sink);  // 1407b5680
+extern "C" void BSTEventSource_TESFurnitureEvent_UnregisterSink(void* sources, void* sink);  // 1407b5680
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 namespace {
 // GFx::Value-like member: {obj, flags(+8), ctx(+0x10)}; bit 6 of flags = owns an object.
@@ -366,7 +366,7 @@ void CraftingSubMenus__CraftingSubMenu::Destruct_14091c1f0() {
     }
     if (*(int*)(((char*)g_pInventory3DManager) + 0x34))
         Inventory3DManager_End3D(g_pInventory3DManager);
-    BSTEventSource_UnregisterSink_b5680((char*)ScriptEventSourceHolder::GetSingleton() + 0x528, &static_cast<BSTEventSinkT<TESFurnitureEvent>&>(*this));
+    BSTEventSource_TESFurnitureEvent_UnregisterSink((char*)ScriptEventSourceHolder::GetSingleton() + 0x528, &static_cast<BSTEventSinkT<TESFurnitureEvent>&>(*this));
 
     // Eight GFx::Value members are released in reverse layout order.
     ReleaseValue((char*)&this->buttonText);

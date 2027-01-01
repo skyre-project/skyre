@@ -75,7 +75,7 @@ void sub_1401ae660(void*);
 void TESNPC_ClearThreadLocalStorage();
 void sub_140ec7db0(void*);
 void* BSWin32SystemUtility_func();
-void BSTEventSource_RemoveEventSink_b5f10(void*, void*);
+void BSTEventSource_UnregisterSink_b5f10(void*, void*);
 
 extern char vtbl_1417f3ea0[];
 extern char vtbl_1417f3eb0[];
@@ -354,7 +354,7 @@ void TES::Destruct_14019f8d0() {
     r = FLD<RefObj*>(self, 0x2b8);
     if (r) rel1(r);
     FLD<void*>(self, 0x298) = vtbl_1417f3e88;
-    BSTEventSource_RemoveEventSink_b5f10((char*)&((BSSystemUtility*)(BSWin32SystemUtility_func()))->sinks.data, &self->systemEventAdapter.unk08);
+    BSTEventSource_UnregisterSink_b5f10((char*)&((BSSystemUtility*)(BSWin32SystemUtility_func()))->sinks.data, &self->systemEventAdapter.unk08);
     FLD<void*>(self, 0x298) = vtbl_1417f3e70;
     r = FLD<RefObj*>(self, 0x178);
     if (r) rel0(r);

@@ -192,8 +192,8 @@ extern "C" void OBJ_BOOK_SetFlag(unsigned char* p, unsigned int bit, bool set); 
 extern "C" void BGSEntryPoint_HandleEntryPoint(int id_, Obj* obj, ...);  // 14038cff0
 extern "C" void sub_140749a20(char* a, char* b, char* c);
 extern "C" void SendHUDMessage_ShowHUDMessage(const char* text, void* ctx, bool dedupe);  // 140991a30
-extern "C" void* BooksRead_GetEventSource(void);  // 140280bd0
-extern "C" void BSTEventSource_SendEvent_80990(void* a, void* b);  // 140280990
+extern "C" void* BooksRead_QEventSource(void);  // 140280bd0
+extern "C" void BSTEventSource_BooksRead_Event_Notify(void* a, void* b);  // 140280990
 extern "C" bool Actor_AddSpell(void* a, void* b);  // 1406d3d60
 extern "C" char* DAT_143230778;
 extern "C" const char* DAT_1420af4e8;
@@ -638,8 +638,8 @@ LABEL_18:
         notify = learned && (learnIndex - 6 <= 0x11);
         evt.p = (char*)this;
         evt.b = notify;
-        handler = (BSTEventSource*)BooksRead_GetEventSource();
-        BSTEventSource_SendEvent_80990(handler, &evt);
+        handler = (BSTEventSource*)BooksRead_QEventSource();
+        BSTEventSource_BooksRead_Event_Notify(handler, &evt);
         this->data_110.flags |= 8;
         this->AddChange(0x40);
     }

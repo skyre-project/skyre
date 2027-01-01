@@ -408,8 +408,8 @@ extern "C" char* DAT_14207af08;
 extern "C" char TESFurniture_CanSleepOn(long long*);  // 14026e6a0
 extern "C" char TESFurniture_CanSitOn(long long*);  // 14026e680
 extern "C" void* DAT_1431df300;
-extern "C" void* ActorItemEquipped_GetEventSource();  // 1406c0ae0
-extern "C" void BSTEventSource_Event_SendEvent_bedf0(void*, void*);  // 1406bedf0
+extern "C" void* ActorItemEquipped_QEventSource();  // 1406c0ae0
+extern "C" void BSTEventSource_ActorItemEquipped_Event_Notify(void*, void*);  // 1406bedf0
 struct NiAVObject;
 namespace {
 struct Struct_1402769a0_rtti;

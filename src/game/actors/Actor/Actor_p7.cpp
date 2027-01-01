@@ -2643,7 +2643,7 @@ extern "C" unsigned* ExtraDataList_GetContainerReferenceHandle(BaseExtraList* se
 extern "C" void ExtraDataList_GetUniqueID(BaseExtraList* self, unsigned short* out16, unsigned* out32);  // 140171e90
 extern "C" bool ExtraDataList_HasQuestObjectAlias(void* self);  // 140172d30
 extern "C" BaseExtraList* InventoryEntryData_GetWornExtra(InventoryEntryData* s, char flag);  // 140228e10
-extern "C" void BSTEventSource_SendEvent_413e0(char* self, void* arg);  // 1402413e0
+extern "C" void BSTEventSource_Notify_413e0(char* self, void* arg);  // 1402413e0
 extern "C" void* BGSEquipSlot_GetLeftHandSlot();  // 14038fa30
 extern "C" void* Actor_PlaySoundByEditorName(TESObjectREFR* t, unsigned* out, void* a, void* unused, unsigned flags);  // 1406a1cb0
 extern "C" void ActorItemEquipped_NotifyOfEquip(void* a, Actor* b);  // 1406b70f0
@@ -2885,8 +2885,8 @@ extern "C" void Actor_SetInjured(Actor* self, unsigned char dl);  // 140673cc0
 extern "C" void HUDData_SetHUDPickRef(unsigned int* crosshairHandle);  // 14098db30
 extern "C" __m128 DAT_1417ed6c0;
 extern "C" void sub_1409369c0();
-extern "C" void* DragonSoulsGained_GetEventSource();  // 1406c7680
-extern "C" void BSTEventSource_SendEvent_c7440(void* a, void* b);  // 1406c7440
+extern "C" void* DragonSoulGained_QEventSource();  // 1406c7680
+extern "C" void BSTEventSource_DragonSoulGained_Event_Notify(void* a, void* b);  // 1406c7440
 extern "C" long long* BipedAnim_GetShieldObject(char* self);  // 14021b950
 extern "C" char* BipedAnim_GetBodyObject(char* self);  // 14021ba00
 extern "C" unsigned long long Actor_GetCharController(char* a);  // 140675310
@@ -2976,7 +2976,7 @@ struct RefGuard_1406d39c0 {
     }
 };
 }
-extern "C" void* SoulsTrapped_GetEventSource(void* self);  // 1406db5e0
+extern "C" void* SoulsTrapped_QEventSource(void* self);  // 1406db5e0
 extern "C" long long BSTEventSource_SoulsTrapped_Event_UnregisterSink(void* p, void* a1);  // 1406dbb80
 namespace {
 
@@ -7250,7 +7250,7 @@ check_count:
         ev.equipped = 1;
         ev.origRefFormID = ingOrigRefID;
         ev.uniqueID = ingUniqueID;
-        BSTEventSource_SendEvent_413e0(mgr + 0x318, &ev);
+        BSTEventSource_Notify_413e0(mgr + 0x318, &ev);
         Actor_Eat(this, (char*)item, params->extraDataList);
         ((void (*)(void*, void*, unsigned int, bool))(*(const Actor_vtbl**)(this))->PlayPickUpSound)(this, item, 1, true);
         ActorItemEquipped_NotifyOfEquip(item, this);
@@ -7288,7 +7288,7 @@ check_count:
         ev.equipped = 1;
         ev.origRefFormID = alchOrigRefID;
         ev.uniqueID = alchUniqueID;
-        BSTEventSource_SendEvent_413e0(mgr + 0x318, &ev);
+        BSTEventSource_Notify_413e0(mgr + 0x318, &ev);
         if (((MagicItem*)item)->IsPoison()) {
             if ((this) == TESObjectREFR_pPlayerRefr) {
                 ((PlayerCharacter*)(*(char**)&g_pPlayer))->CheckPoisonWeapon((long long)item);
@@ -8252,8 +8252,8 @@ void Actor::SendDragonSoulsGainedEvent(Opaque_1406c6f50_arg2* arg2 /* src: GUESS
     char eventBuffer;  // src: GUESS (medium) out-buffer passed by address
     if (value > 0.0f) {
         sub_1409369c0();
-        Opaque_1406c6f50_source* eventSource = (Opaque_1406c6f50_source*)DragonSoulsGained_GetEventSource();  // src: GUESS (high) DragonSoulsGained::GetEventSource (a BSTEventSource)
-        BSTEventSource_SendEvent_c7440(eventSource, &eventBuffer);
+        Opaque_1406c6f50_source* eventSource = (Opaque_1406c6f50_source*)DragonSoulGained_QEventSource();  // src: GUESS (high) DragonSoulsGained::GetEventSource (a BSTEventSource)
+        BSTEventSource_DragonSoulGained_Event_Notify(eventSource, &eventBuffer);
     }
 }
 

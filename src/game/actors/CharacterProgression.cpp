@@ -50,7 +50,7 @@ extern "C" unsigned char ActorValueList_GetSkillUsageData(char* a, char* b, char
 extern "C" char* sub_140530970(char* a, char* b);
 extern "C" BGSStoryEventManager* BGSStoryEventManager_ctor_32f90(void* self);  // 140532f90
 extern "C" unsigned int BGSStoryEventManager_AddEvent_Impl(BGSStoryEventManager* self, unsigned int a, void* b);  // 1405339b0
-extern "C" long long SkillIncrease_SendSkillIncreaseEvent(void* a, unsigned int b);  // 14073af50
+extern "C" long long SkillIncrease_NotifyOfSkillUp(void* a, unsigned int b);  // 14073af50
 extern "C" HUDData* HUDNotifications_ShowNotification(int a1, const char* a2, TESQuest* a3, BGSQuestObjective* a4);  // 1409364b0
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
@@ -94,7 +94,7 @@ extern "C" void TESActorBaseData_SetLevel(TESActorBaseData* a, void* b);  // 140
 extern "C" void* BGSStoryEventManager_func();  // 14036dc90
 extern "C" char* sub_140530980(char* a, char* b);
 extern "C" unsigned long long BSAudioManager_GetSingleton_ca610();  // 140cca610
-extern "C" __int64 LevelIncrease_SendEvent(PlayerCharacter* levelIncrease, int a2);  // 14073afe0
+extern "C" __int64 LevelIncrease_NotifyOfLevelUp(PlayerCharacter* levelIncrease, int a2);  // 14073afe0
 extern "C" float crt_powf(float a, float b);  // 1415a98ca
 extern "C" float DAT_141b5bf14;
 
@@ -197,7 +197,7 @@ void CharacterProgression::UseSkill(unsigned int skillId /* src: GUESS (high) */
 
         **((float**)this) += (floorNext - floorCur) * fXPPerSkillRank;
 
-        SkillIncrease_SendSkillIncreaseEvent((*(char**)&g_pPlayer), skillId);
+        SkillIncrease_NotifyOfSkillUp((*(char**)&g_pPlayer), skillId);
         curLevel = nextLevel;
         if (nextLevel >= 100.0f) {
             goto done_loop;
@@ -235,7 +235,7 @@ void CharacterProgression::BeginLevelUp(s64 unused /* src: GUESS (low) */) {
         BGSStoryEventManager* storyEventMgr = (BGSStoryEventManager*)BGSStoryEventManager_func();  // src: GUESS (medium)
         storyEventMgr->AddEvent_Impl(BGSIncreaseLevelEvent_uiIndex, &eventData);
         unsigned short nextLevel = ((unsigned short (*)(char*))Actor_GetLevel)((char*)g_pPlayer) + 1;  // src: GUESS (medium)
-        LevelIncrease_SendEvent(g_pPlayer, nextLevel);
+        LevelIncrease_NotifyOfLevelUp(g_pPlayer, nextLevel);
         TESActorBaseData_SetLevel((TESActorBaseData*)(((char*)g_pPlayer->data.objectReference) + 0x30), (char*)(uintptr_t)nextLevel);
         return;
     }

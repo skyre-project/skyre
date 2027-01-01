@@ -99,7 +99,7 @@ struct TargetEntry;
 struct TrapEntry;
 extern "C" long long BSPrecisionTimer_GetTimer();  // 140ce43d0
 extern "C" void TrapTargetEntry_CalculateTrapPositionAndVelocity(TargetEntry* a1, TrapEntry* a2, __m128* arkVelocity, __m128* arkPosition);  // 1404062b0
-extern "C" int BSTEventSource_TESTrapHitEvent_SendEvent(BSTEventSource* self, void* callbackArg);  // 140409000
+extern "C" int BSTEventSource_TESTrapHitEvent_Notify(BSTEventSource* self, void* callbackArg);  // 140409000
 extern "C" char DAT_1420ccad8[];
 extern "C" char DAT_14209e468[];
 namespace {
@@ -226,7 +226,7 @@ char TrapTargetEntry::Run(char* other /* src: GUESS (low) */, char* outFailed /*
             pay.c = counter;
             pay.d = flag160;
             pay.e = flags;
-            BSTEventSource_TESTrapHitEvent_SendEvent((BSTEventSource*)&manager->unkF78, &pay);
+            BSTEventSource_TESTrapHitEvent_Notify((BSTEventSource*)&manager->unkF78, &pay);
             release_(pay.p1);
             release_(pay.p0);
             release_(otherObj);
@@ -275,7 +275,7 @@ void TrapTargetEntry::DataSetupFinished(char* apZone /* name src: FO4_PDB */, ch
 
         {
             EventPayload payload{refB, refA, 0, vec1, vec2, val50, flag160, flag08};  // src: GUESS (medium) (refcounted event payload)
-            BSTEventSource_TESTrapHitEvent_SendEvent((BSTEventSource*)&eventHolder->unkF78, &payload);
+            BSTEventSource_TESTrapHitEvent_Notify((BSTEventSource*)&eventHolder->unkF78, &payload);
         }
     }
 }

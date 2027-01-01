@@ -363,7 +363,7 @@ void* sub_140ec19d0(void*, int);
 void MainLoop_SetupJobs();
 void sub_14152bc50();
 void BGSMoviePlayer_CreateInstance();
-void sub_1406632b0(void*, void*);
+void BSTEventSource_RegisterSink_632b0(void*, void*);
 }
 namespace {
 typedef void (*VFn)(void*);
@@ -977,7 +977,7 @@ bool Main::Init_140652ab0() {
     tag = tls_memContext;
     tls_memContext = MC_UI_MOVIE;
     BGSMoviePlayer_CreateInstance();
-    sub_1406632b0((char*)&((BGSMoviePlayer*)pMoviePlayer)->sinks.data, g_pBSMusicManager);
+    BSTEventSource_RegisterSink_632b0((char*)&((BGSMoviePlayer*)pMoviePlayer)->sinks.data, g_pBSMusicManager);
     tls_memContext = tag;
     return true;
 }

@@ -815,9 +815,9 @@ extern "C" char DAT_1420b55a8[];
 extern "C" unsigned int DAT_1420b5530;
 struct EventSource;
 extern "C" void BSThread_Close(void* self);  // 140ce4190
-extern "C" void* sub_140967680(void* listener);
-extern "C" void BSTEventSource_RemoveEventSink_b5f10(EventSource* self, void* sink);  // 1401b5f10
-extern "C" void BSTEventSource_UnregisterSink_309a0(void* self, void* item);  // 1406309a0
+extern "C" void* RaceSexMenuEvent_UnregisterSink(void* listener);  // 140967680
+extern "C" void BSTEventSource_UnregisterSink_b5f10(EventSource* self, void* sink);  // 1401b5f10
+extern "C" void BSTEventSource_BSSaveDataEvent_UnregisterSink(void* self, void* item);  // 1406309a0
 extern "C" void BSThread_dtor_e3fe0(char* self) noexcept;  // 140ce3fe0
 extern "C" void sub_14062bb20(void** array);
 extern "C" void BSTScatterTable_BSFixedString_BSFixedString_dtor(char* self);  // 14062c000
@@ -936,11 +936,11 @@ struct BGSSaveLoadManager_14062dd90 {
         m348 = 0;
         SetEvent(m350.h);
         BSThread_Close(&m2F8);
-        sub_140967680(&s1);
+        RaceSexMenuEvent_UnregisterSink(&s1);
         char* sys = (char*)BSWin32SystemUtility_func();
-        BSTEventSource_RemoveEventSink_b5f10((EventSource*)&((BSWin32SystemUtility*)sys)->sinks.data, &s2);
+        BSTEventSource_UnregisterSink_b5f10((EventSource*)&((BSWin32SystemUtility*)sys)->sinks.data, &s2);
         char* sd = (char*)BSWin32SaveDataSystemUtility::GetSingleton();
-        BSTEventSource_UnregisterSink_309a0((char*)&((BSWin32SaveDataSystemUtility*)sd)->sinks.data, this);
+        BSTEventSource_BSSaveDataEvent_UnregisterSink((char*)&((BSWin32SaveDataSystemUtility*)sd)->sinks.data, this);
         BGSSaveLoadManager_ClearSaveEntries((BGSSaveLoadManager*)this, (clib::BSTArray<void>*)&m100);
         char* p = m2B8;
         if (p) {

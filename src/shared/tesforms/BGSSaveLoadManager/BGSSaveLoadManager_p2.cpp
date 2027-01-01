@@ -133,15 +133,15 @@ extern "C" char DAT_14190ac40[];
 extern "C" char DAT_14190ac28[];
 extern "C" char DAT_1417f3e70[];
 extern "C" void BSThread_Close(void* self);  // 140ce4190
-extern "C" void sub_140967680(void* self);
-extern "C" void BSTEventSource_UnregisterSink_309a0(void* a, void* b);  // 1406309a0
+extern "C" void RaceSexMenuEvent_UnregisterSink(void* self);  // 140967680
+extern "C" void BSTEventSource_BSSaveDataEvent_UnregisterSink(void* a, void* b);  // 1406309a0
 extern "C" void BGSSaveLoadManager_DestroyMembers(void* self);  // 140614570
 extern "C" void sub_14062bb20(void* self);
 extern "C" void BSTScatterTable_BSFixedString_BSFixedString_dtor(void* self);  // 14062c000
 extern "C" void BSTScatterTableBase_unsigned_int_BSFixedString_KillTable(void* self, void* fn, bool flag);  // 14062ae20
 extern "C" void sub_14062be10(void* self);
 extern "C" void EmptyFunction_2f270();  // 14062f270
-extern "C" void BSTEventSource_RemoveEventSink_b5f10(EventSource* self, void* sink);  // 1401b5f10
+extern "C" void BSTEventSource_UnregisterSink_b5f10(EventSource* self, void* sink);  // 1401b5f10
 extern "C" void BSTArray_BSFixedString_dtor(char** self);  // 1401c6510
 extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
@@ -363,11 +363,11 @@ void** BGSSaveLoadManager::Destruct() {
     this->saveLoadTasksThreadIsRunnning = 0;
     SetEvent(this->saveLoadTasksThreadHaveTask);
     BSThread_Close(&this->saveLoadThread);
-    sub_140967680(&static_cast<BSTEventSinkT<RaceSexMenuEvent__NameChangedEvent>&>(*this));
+    RaceSexMenuEvent_UnregisterSink(&static_cast<BSTEventSinkT<RaceSexMenuEvent__NameChangedEvent>&>(*this));
     BSWin32SystemUtility* sysUtil = BSWin32SystemUtility_func();  // src: GUESS (medium)
-    BSTEventSource_RemoveEventSink_b5f10((EventSource*)&sysUtil->sinks, &((Struct_1406220c0_this*)this)->__vftable_BSTEventSink__10);
+    BSTEventSource_UnregisterSink_b5f10((EventSource*)&sysUtil->sinks, &((Struct_1406220c0_this*)this)->__vftable_BSTEventSink__10);
     BSWin32SaveDataSystemUtility* saveUtil = BSWin32SaveDataSystemUtility::GetSingleton();  // src: GUESS (medium)
-    BSTEventSource_UnregisterSink_309a0(&saveUtil->sinks, this);
+    BSTEventSource_BSSaveDataEvent_UnregisterSink(&saveUtil->sinks, this);
     this->ClearSaveEntries((clib::BSTArray<void>*)&this->saveGameList);
     char* obj2b8 = (char*)this->pendingLoadEntry;  // src: GUESS (low)
     if (obj2b8) {

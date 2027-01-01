@@ -159,8 +159,8 @@ extern "C" unsigned Actor_RequestDetectionLevel(char* self, void* b, int c);  //
 extern "C" void ProcessLists_AlertWitnesses(char* self, Ctx* ctx);  // 1406b8570
 extern "C" void sub_1406bace0(H* self);
 extern "C" bool IsActorUnsetOrAlive(long long* self);  // 1406be290
-extern "C" void sub_1406bf270(void* self, void* out);
-extern "C" void* AssaultCrime_GetEventSource(void);  // 1406c0cc0
+extern "C" void BSTEventSource_AssaultCrime_Event_Notify(void* self, void* out);  // 1406bf270
+extern "C" void* AssaultCrime_QEventSource(void);  // 1406c0cc0
 extern "C" bool Actor_IsInCombatantFaction(char* a);  // 1406c8d10
 extern "C" bool Actor_InKillMove(char* a);  // 1406cc8f0
 extern "C" void AIProcess_SetEndAlarm(char* a, unsigned char b);  // 1406eb4f0
@@ -1002,7 +1002,7 @@ __forceinline void AccusePlayer(Actor* victim, CrimeRecord* crime) {
     Player()->unkB18 = crime;  // resistArrestCrime
     Player()->unkBEB &= ~0x40u;
     char unk[8];
-    sub_1406bf270(AssaultCrime_GetEventSource(), unk);
+    BSTEventSource_AssaultCrime_Event_Notify(AssaultCrime_QEventSource(), unk);
 }
 
 }  // namespace attack_alarm

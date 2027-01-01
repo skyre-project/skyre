@@ -184,7 +184,7 @@ extern "C" char DAT_14185ec08[];
 extern "C" char DAT_1418f02e0[];
 extern "C" char* DAT_14219e5c0;
 extern "C" TESObjectREFR* DAT_143257ff0;
-extern "C" void BSTEventSource_UnregisterSink(char* subobject /* src: GUESS (low) */, char* slot /* src: GUESS (low) */);  // 1403cd9e0
+extern "C" void BSTEventSource_MenuOpenCloseEvent_UnregisterSink(char* subobject /* src: GUESS (low) */, char* slot /* src: GUESS (low) */);  // 1403cd9e0
 extern "C" void BSModelDB_ReleaseEntry(char* node);  // 14020c650
 extern "C" void LockpickingMenu_RotateLockInputHelper(void* self, float v);  // 1409502f0
 extern "C" void LockpickingMenu_RotateLockpick(void* self, float v);  // 14094fad0
@@ -384,8 +384,8 @@ extern "C" char DAT_141979af8[];
 struct Obj;
 extern "C" float LockpickingMenu_GetSkillUsage(int);  // 1404215f0
 extern "C" unsigned char LockpickingMenu_CheckForLockpickingCrime(LockpickingMenu* self);  // 140950420
-extern "C" void* LocksPicked_func();  // 140950ba0
-extern "C" void BSTEventSource_SendEvent_50960(void* picks /* src: GUESS (medium) */, float* outChance /* src: GUESS (medium) */);  // 140950960
+extern "C" void* LocksPicked_QEventSource();  // 140950ba0
+extern "C" void BSTEventSource_LocksPicked_Event_Notify(void* picks /* src: GUESS (medium) */, float* outChance /* src: GUESS (medium) */);  // 140950960
 extern "C" void* GetSharedRandomGenerator();  // 1401ea850
 extern "C" void BGSEntryPoint_HandleEntryPoint(int id_, void* obj, ...);  // 14038cff0
 extern "C" void HUDMenu_ShowPlayerItemMessage(TESBoundObject* item /* src: GUESS (medium) */, unsigned n, bool added, bool notify, const char* name);  // 140935d60
@@ -487,7 +487,7 @@ void LockpickingMenu::Destruct() {
     (*(char**)this) = LockpickingMenu_vftable;
     *(char**)&static_cast<MenuEventHandler&>(*this) = LockpickingMenu_vftable_MenuEventHandler;
     *(char**)&static_cast<BSTEventSinkT<MenuOpenCloseEvent>&>(*this) = LockpickingMenu_vftable_BSTEventSink;
-    BSTEventSource_UnregisterSink(UI_pInstance + 8, (char*)&static_cast<BSTEventSinkT<MenuOpenCloseEvent>&>(*this));
+    BSTEventSource_MenuOpenCloseEvent_UnregisterSink(UI_pInstance + 8, (char*)&static_cast<BSTEventSinkT<MenuOpenCloseEvent>&>(*this));
     this->CleanupMenu();
     LockpickingMenu_pLockTarget_S = 0;
     BSModelDB_ReleaseEntry((char*)this->pickModel.entry);
@@ -789,8 +789,8 @@ void LockpickingMenu::OnLockOpen() {
             (LockpickingMenu_pLockTarget_S)->AddLockChange();
         }
         float chance;  // src: GUESS (low)
-        Opaque_14094f0c0_picks* picks = (Opaque_14094f0c0_picks*)LocksPicked_func();  // src: GUESS (low)
-        BSTEventSource_SendEvent_50960(picks, &chance);
+        Opaque_14094f0c0_picks* picks = (Opaque_14094f0c0_picks*)LocksPicked_QEventSource();  // src: GUESS (low)
+        BSTEventSource_LocksPicked_Event_Notify(picks, &chance);
         if (!this->crimeDetected)
             LockpickingMenu_CheckForLockpickingCrime(this);
         LockpickingMenu_pLockTarget_S->UnLock();

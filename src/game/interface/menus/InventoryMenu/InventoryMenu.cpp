@@ -495,7 +495,7 @@ extern "C" bool ExtraDataList_IsWorn(BaseExtraList_tu* self, char a, char b);  /
 extern "C" void ItemChange_SetItemCurrentCharge(void* self, float a2, void* a3, BaseExtraList* a4);  // 140229a20
 extern "C" void* BGSDefaultObjectManager_ctor(void** self);  // 14031b830
 extern "C" float GamePlayFormulas_GetRechargeSkillUsage(float a1);  // 140421830
-extern "C" void BSTEventSource_Event_SendEvent_468f0(Source* src, void* evt);  // 1409468f0
+extern "C" void BSTEventSource_SoulGemsUsed_Event_Notify(Source* src, void* evt);  // 1409468f0
 extern "C" char* SoulGemsUsed_QEventSource();  // 140946b30
 extern "C" void UIUtils_PlayMenuSound_920a0(void* arg);  // 1409920a0
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
@@ -1471,7 +1471,7 @@ void InventoryMenu::ItemCardListCallback(FxDelegateArgs* self) {
                 }
 
                 Source* threadSafeSingleton = (Source*)SoulGemsUsed_QEventSource();
-                BSTEventSource_Event_SendEvent_468f0(threadSafeSingleton, &removeHandle);
+                BSTEventSource_SoulGemsUsed_Event_Notify(threadSafeSingleton, &removeHandle);
                 UIUtils_PlayMenuSound_920a0("UIEnchantRecharge");
                 ((void (*)(char* a1, char* a2))ItemList_Update_Impl)((char*)menu->itemList, (char*)(*(PlayerCharacter**)&g_pPlayer));
             }

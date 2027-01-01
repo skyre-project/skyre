@@ -7,7 +7,7 @@
 #include "global_names.h"  // global names
 extern "C" void sub_140ecf240(void* archiveSink) throw(...);
 extern "C" void sub_140ecf790(void* nameFoundSink) throw(...);
-extern "C" void BSResourceContext_RemoveEntry(void* source, void* sink) throw(...);  // 14063d8d0
+extern "C" void BSTEventSource_RegisterSink_3d8d0(void* source, void* sink) throw(...);  // 14063d8d0
 extern "C" char* BSResource_GetCacheDrive(void* out);  // 140ed79d0
 extern "C" void* BSResource_CacheDrive_Pause(void* h, int flag);  // 140ed8180
 extern "C" long long BSResource_CacheDrive_Resume(long long handle /* src: GUESS (low) */);  // 140ed8250
@@ -26,11 +26,11 @@ void AppResourceCaching::Enable(bool enable /* src: GUESS (high) */) {
         if (enable) {
             sub_140ecf790(manager);
             sub_140ecf240(archiveSink);
-            BSResourceContext_RemoveEntry(TESDataHandlerPostBuildFileListS_pInstance, fileListSink);
+            BSTEventSource_RegisterSink_3d8d0(TESDataHandlerPostBuildFileListS_pInstance, fileListSink);
         } else {
             sub_140ecf7b0(manager);
             BSResource_UnregisterNameFoundEventSink(archiveSink);
-            BSTEventSource_RemoveEventSink(TESDataHandlerPostBuildFileListS_pInstance, fileListSink);
+            BSTEventSource_UnregisterSink_3e1e0(TESDataHandlerPostBuildFileListS_pInstance, fileListSink);
         }
     }
 }

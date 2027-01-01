@@ -38,8 +38,8 @@ struct Struct_140737590_this {
 static_assert(sizeof(Struct_140737590_this) == 0x10, "Struct_140737590_this layout");
 }
 extern "C" void BSTEventSource_BGSActorCellEvent_RegisterSink(void* self /* src: GUESS (low) */, void* arg /* src: GUESS (low) */);  // 1405eb300
-extern "C" void* LockedArrayRemovePointer(void* self /* src: GUESS (low) */, void* arg /* src: GUESS (low) */);  // 1407377c0
-extern "C" int BSTEventSource_SendEvent_44ca0(void* a, void* b);  // 140644ca0
+extern "C" void* BSTEventSource_RegisterSink_377c0(void* self /* src: GUESS (low) */, void* arg /* src: GUESS (low) */);  // 1407377c0
+extern "C" int BSTEventSource_Notify_44ca0(void* a, void* b);  // 140644ca0
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned int key);  // 1401e5860
 extern "C" void* RTDynamicCast_a97da(void* obj, long offset, void* fromType, void* toType, int isReference);  // 1415a97da
 extern "C" char desc_1420db9f8[];
@@ -59,7 +59,7 @@ __int64 BGSPlayerMusicChanger::SetPlayer(TESObjectREFR* apPlayer /* name src: FO
     if (apPlayer) {
         this->player = apPlayer;
         BSTEventSource_BGSActorCellEvent_RegisterSink(&((PlayerCharacter*)apPlayer)->sinks, this);
-        return (__int64)LockedArrayRemovePointer(&((PlayerCharacter*)apPlayer)->__vftable_BSTEventSource_, ((Struct_140737590_this*)this)->__vftable_BSTEventSink);
+        return (__int64)BSTEventSource_RegisterSink_377c0(&((PlayerCharacter*)apPlayer)->__vftable_BSTEventSource_, ((Struct_140737590_this*)this)->__vftable_BSTEventSink);
     }
     return result;
 }
@@ -78,7 +78,7 @@ void BGSPlayerMusicChanger::Revert() {
         request.k = 2;
         request.p = handle + 0x20;
         // +0x10 is the BSTEventSource subobject that receives the request
-        BSTEventSource_SendEvent_44ca0(&this->musicEventSource, &request);
+        BSTEventSource_Notify_44ca0(&this->musicEventSource, &request);
         // clear the cached handle once the call has consumed it
         this->lastCellMusic = nullptr;
     }
@@ -97,11 +97,11 @@ void BGSPlayerMusicChanger::LoadGame(BGSLoadGameBuffer* idString /* src: GUESS (
         MusicArg arg;  // src: GUESS (medium)
         arg.flag = 2;
         arg.ptr = oldMusicType ? (char*)&oldMusicType->musicType : nullptr;
-        BSTEventSource_SendEvent_44ca0(&this->musicEventSource, &arg);
+        BSTEventSource_Notify_44ca0(&this->musicEventSource, &arg);
 
         arg.ptr = musicType ? (char*)&musicType->musicType : nullptr;
         arg.flag = 0;
-        BSTEventSource_SendEvent_44ca0(&this->musicEventSource, &arg);
+        BSTEventSource_Notify_44ca0(&this->musicEventSource, &arg);
 
         this->lastCellMusic = (BGSMusicType*)musicType;
     }

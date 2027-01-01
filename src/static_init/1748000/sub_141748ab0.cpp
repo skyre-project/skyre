@@ -11,7 +11,7 @@ struct Struct_141748ab0_v0 {
 };
 static_assert(sizeof(Struct_141748ab0_v0) == 0x270, "Struct_141748ab0_v0 layout");
 }
-extern "C" void sub_1402d6650(void*, void*);
+extern "C" void BSTEventSource_UnregisterSink_d6650(void*, void*);  // 1402d6650
 extern "C" char DAT_141821430[];
 extern "C" char DAT_141821418[];
 extern "C" void* DAT_14207bb38;
@@ -21,7 +21,7 @@ extern "C" void* sub_141748ab0(void) {
     try {
         g_DecalApplier = (void*)DecalApplier_vftable;
         Struct_141748ab0_v0* eventSource = (Struct_141748ab0_v0*)ScriptEventSourceHolder::GetSingleton();
-        sub_1402d6650((char*)&eventSource->unk268, (void*)&g_DecalApplier);
+        BSTEventSource_UnregisterSink_d6650((char*)&eventSource->unk268, (void*)&g_DecalApplier);
         g_DecalApplier = (void*)BSTEventSink_TESCellReadyToApplyDecalsEvent_vftable;
         return (void*)BSTEventSink_TESCellReadyToApplyDecalsEvent_vftable;
     } catch (...) {

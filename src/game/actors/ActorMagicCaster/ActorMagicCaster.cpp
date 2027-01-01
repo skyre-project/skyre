@@ -197,7 +197,7 @@ extern "C" void BSFixedString_Release_On_91d10();  // 141791d10
 extern "C" char* DAT_143211410;
 extern "C" int DAT_143211418;
 extern "C" __declspec(thread) int _Init_thread_epoch;
-extern "C" unsigned long long BSTEventSource_BSAnimationGraphEvent_AddEventSink(long long* eventSource /* src: GUESS (low) */, long long sinkArg /* src: GUESS (low) */);  // 1402fe580
+extern "C" unsigned long long BSTEventSource_BSAnimationGraphEvent_RegisterSink(long long* eventSource /* src: GUESS (low) */, long long sinkArg /* src: GUESS (low) */);  // 1402fe580
 namespace {
 struct Tmp10 {
     int a;
@@ -728,7 +728,7 @@ char ActorMagicCaster::SetupAnimEventSinks(long long* a_animGraph /* src: COMMON
     long long subobjectArg = (long long)self + 0x18;  // src: GUESS (low)
     if (((long long)self) == 0x48)
         subobjectArg = 0;
-    BSTEventSource_BSAnimationGraphEvent_AddEventSink((long long*)(animGraphPtr + 0x68), subobjectArg);
+    BSTEventSource_BSAnimationGraphEvent_RegisterSink((long long*)(animGraphPtr + 0x68), subobjectArg);
     return 1;
 }
 

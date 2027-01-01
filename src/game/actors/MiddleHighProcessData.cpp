@@ -43,7 +43,7 @@ extern "C" void TaskQueueInterface_QueueDeleteActiveEffect(void* disp, ActiveEff
 extern "C" void* sub_1405be9a0(void* self, unsigned flags);
 extern "C" void InventoryEntryData_dtor(void* self);  // 140228110
 extern "C" unsigned long long hkpWorldObject_GetProperty_668a0(int key, hkpWorldObject* obj);  // 1410668a0
-extern "C" void BSTEventSource_UnregisterSink_c3be0(char* self, unsigned long long item);  // 1406c3be0
+extern "C" void BSTEventSource_bhkCharacterMoveFinishEvent_UnregisterSink(char* self, unsigned long long item);  // 1406c3be0
 extern "C" void bhkCharacterController_SetNiObject(bhkCharacterController* self, BSFadeNode* arg);  // 141064ae0
 extern "C" void ActorPackage_NullOut(char* self);  // 1406e0300
 extern "C" void BSSimpleList_Clear_7f6b0(void* list, void* cb, void* arg);  // 14017f6b0
@@ -246,7 +246,7 @@ __forceinline void LeaveWorld(MiddleHighProcessData* process) {
         const unsigned long long owner = hkpWorldObject_GetProperty_668a0(kActorProperty, process->charController->GetBodyImpl());
         const int kSink = 0xD8;         // of the events of the character's body; src: GUESS (medium)
         if (owner)
-            BSTEventSource_UnregisterSink_c3be0((char*)&process->charController->sinks, owner + kSink);
+            BSTEventSource_bhkCharacterMoveFinishEvent_UnregisterSink((char*)&process->charController->sinks, owner + kSink);
         bhkCharacterController_SetNiObject(process->charController, nullptr);
     }
     Reset(process->charController);

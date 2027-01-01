@@ -164,7 +164,7 @@ struct BufGuard {
     ~BufGuard() { BSSoundHandle_Play((int*)p); }
 };
 }
-extern "C" unsigned long long BSTEventSource_BSAnimationGraphEvent_AddEventSink(long long* self, long long sink);  // 1402fe580
+extern "C" unsigned long long BSTEventSource_BSAnimationGraphEvent_RegisterSink(long long* self, long long sink);  // 1402fe580
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
 // sub_1405e46a0  name: SummonPlacementEffect::SummonPlacementEffect  // src: FO4_PDB (SummonPlacementEffect::SummonPlacementEffect, tufill sim 0.83)
@@ -425,7 +425,7 @@ char SummonPlacementEffect::SetupAnimEventSinks(long long* arspAnimGraph /* name
     long long subobjectArg = (long long)self + 0x18;  // src: GUESS (low) (adjusted subobject pointer)
     if (((long long)self) == 0x48)
         subobjectArg = 0;
-    BSTEventSource_BSAnimationGraphEvent_AddEventSink((long long*)(graphPtr + 0x68), subobjectArg);
+    BSTEventSource_BSAnimationGraphEvent_RegisterSink((long long*)(graphPtr + 0x68), subobjectArg);
     return 1;
 }
 

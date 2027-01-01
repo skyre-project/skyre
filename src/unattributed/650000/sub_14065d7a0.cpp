@@ -57,18 +57,18 @@ extern "C" void* DAT_1432309c8;
 extern "C" char* DAT_143230a10;
 extern "C" char DAT_1432313f0[];
 
-extern "C" void BSTEventSource_AddEventSink(void* self, void* sink);  // 1401b5440
+extern "C" void BSTEventSource_RegisterSink_b5440(void* self, void* sink);  // 1401b5440
 extern "C" long long TESDataHandler_UpdateAutoCalcNPCs(void* self);  // 1401b7260
 extern "C" void sub_14024a0e0();
 extern "C" void* ScreenSplatter_Init(void* a1);  // 14024c550
 extern "C" bhkCollisionFilter* CollisionLayerTable_Rebuild(void);  // 1403fd820
 extern "C" void BSTEventSource_PositionPlayerEvent_RegisterSink(void* self, void* key);  // 1404b8a50
 extern "C" void BSTEventSource_CellAttachDetachEvent_RegisterSink(void* self, unsigned long long item);  // 140663430
-extern "C" void sub_140663730(void* self, BSTEventSink* key);
+extern "C" void BSTEventSource_TESOpenCloseEvent_RegisterSink(void* self, BSTEventSink* key);  // 140663730
 extern "C" void BSTEventSource_TESSleepStartEvent_RegisterSink(void* self, long long entry);  // 1406638b0
 extern "C" void BSTEventSource_TESSleepStopEvent_RegisterSink(void* list, void* item);  // 140663a30
-extern "C" void sub_140663bb0(void* self, void* item);
-extern "C" void sub_140663d30(char* self, void* target);
+extern "C" void BSTEventSource_RegisterSink_63bb0(void* self, void* item);  // 140663bb0
+extern "C" void BSTEventSource_RegisterSink_63d30(char* self, void* target);  // 140663d30
 extern "C" void sub_14066ecb0();
 extern "C" long long sub_1407371a0(void* a1);
 extern "C" long long sub_1407c5060();
@@ -89,22 +89,22 @@ extern "C" long long sub_14065d7a0() {
 
         BSTEventSource_TESSleepStartEvent_RegisterSink((char*)ScriptEventSourceHolder::GetSingleton() + 0xd68, (long long)g_PathManagerPositionPlayerAdapter_2);
         BSTEventSource_TESSleepStopEvent_RegisterSink((char*)ScriptEventSourceHolder::GetSingleton() + 0xdc0, g_PathManagerPositionPlayerAdapter_3);
-        sub_140663bb0((char*)ScriptEventSourceHolder::GetSingleton() + 0x1130, g_PathManagerPositionPlayerAdapter_4);
-        sub_140663d30((char*)ScriptEventSourceHolder::GetSingleton() + 0x1188, g_PathManagerPositionPlayerAdapter_5);
+        BSTEventSource_RegisterSink_63bb0((char*)ScriptEventSourceHolder::GetSingleton() + 0x1130, g_PathManagerPositionPlayerAdapter_4);
+        BSTEventSource_RegisterSink_63d30((char*)ScriptEventSourceHolder::GetSingleton() + 0x1188, g_PathManagerPositionPlayerAdapter_5);
 
         BSTEventSource_PositionPlayerEvent_RegisterSink(g_pPlayer + 0x390, g_CharacterCollisionMessagePlayerAdapter);
 
         BSTEventSource_TESSleepStartEvent_RegisterSink((char*)ScriptEventSourceHolder::GetSingleton() + 0xd68, (long long)g_PlayerSleepWaitMovementControllerAdapter);
         BSTEventSource_TESSleepStopEvent_RegisterSink((char*)ScriptEventSourceHolder::GetSingleton() + 0xdc0, g_PlayerSleepWaitMovementControllerAdapter_2);
-        sub_140663bb0((char*)ScriptEventSourceHolder::GetSingleton() + 0x1130, g_PlayerSleepWaitMovementControllerAdapter_3);
-        sub_140663d30((char*)ScriptEventSourceHolder::GetSingleton() + 0x1188, g_PlayerSleepWaitMovementControllerAdapter_4);
+        BSTEventSource_RegisterSink_63bb0((char*)ScriptEventSourceHolder::GetSingleton() + 0x1130, g_PlayerSleepWaitMovementControllerAdapter_3);
+        BSTEventSource_RegisterSink_63d30((char*)ScriptEventSourceHolder::GetSingleton() + 0x1188, g_PlayerSleepWaitMovementControllerAdapter_4);
 
         BSTEventSource_PositionPlayerEvent_RegisterSink(g_pPlayer + 0x390, g_PlayerSleepWaitMovementControllerAdapter_5);
         BSTEventSource_PositionPlayerEvent_RegisterSink(g_pPlayer + 0x390, GameVM_pInstance ? (GameVM_pInstance + 0x1a0) : nullptr);
 
-        sub_140663730((char*)ScriptEventSourceHolder::GetSingleton() + 0x8f0, (BSTEventSink*)g_DoorObstacleAdapter);
+        BSTEventSource_TESOpenCloseEvent_RegisterSink((char*)ScriptEventSourceHolder::GetSingleton() + 0x8f0, (BSTEventSink*)g_DoorObstacleAdapter);
         // BSWin32SystemUtility::sinks sits at 0x08
-        BSTEventSource_AddEventSink(&BSWin32SystemUtility_func()->sinks, g_SystemEventAdapter);
+        BSTEventSource_RegisterSink_b5440(&BSWin32SystemUtility_func()->sinks, g_SystemEventAdapter);
     }
     {
         // tag 0x6a: UI/menu sink registrations

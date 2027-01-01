@@ -392,7 +392,7 @@ extern "C" __int64 BGSCreatedObjectManager_AddArmorEnchantment(char* self, __int
 extern "C" unsigned* AIProcess_GetOccupiedFurniture(void* self, unsigned* out);  // 140725300
 extern "C" void CraftingSubMenus_EnchantConstructMenu_RebuildList(char* self, bool refreshFlag);  // 1409212b0
 extern "C" int BSTEventSource_ItemCrafted_Event_Notify(BSTEventSource* self, void* a2);  // 1409242d0
-extern "C" char* ItemCrafted_GetEventSource();  // 140924920
+extern "C" char* ItemCrafted_QEventSource();  // 140924920
 extern "C" void HUDMenu_ShowPlayerItemMessage(TESBoundObject* item, unsigned n, bool added, bool notify, const char* name);  // 140935d60
 extern "C" void UIUtils_PlayMenuSound_920a0(void* arg);  // 1409920a0
 extern "C" float DAT_141b5be28;
@@ -991,7 +991,7 @@ void CraftingSubMenus__EnchantConstructMenu::CraftItem() {
     entry.form = itemPair->object;
     entry.flags = 0x100;
     entry.pad = 0;
-    BSTEventSource* eventSource = (BSTEventSource*)ItemCrafted_GetEventSource();  // src: GUESS (low)
+    BSTEventSource* eventSource = (BSTEventSource*)ItemCrafted_QEventSource();  // src: GUESS (low)
     BSTEventSource_ItemCrafted_Event_Notify(eventSource, &entry);
 
     CraftingSubMenus_EnchantConstructMenu_RebuildList((char*)menu, true);

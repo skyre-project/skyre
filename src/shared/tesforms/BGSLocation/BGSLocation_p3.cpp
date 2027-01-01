@@ -153,8 +153,6 @@ struct Elem {
     unsigned pad;  // src: GUESS (low) padding
 };
 }
-extern "C" void* LocationCleared_GetEventSource(void* p);  // 14029d2a0
-extern "C" void BSTEventSource_Event_SendEvent_9d060(void* r, void* buf);  // 14029d060
 
 // sub_140299ca0  name: BGSLocation::LoadPersistentRefChunk  // src: LE_MAP (?LoadPersistentRefChunk@BGSLocation@@QAE_NAAV?$BSTArray@UUnloadedRefData@@VBSTArrayHeapAllocator@@@@@Z, matched by call graph: the one unmatched callee of a matched caller)
 // sub_140299ca0: BGSLocation: gather the persistent location reference records for this location into the BSTArray out
@@ -530,12 +528,4 @@ void BGSLocation::AddSpecialRef(TESObjectREFR* refr /* src: GUESS (medium) */) {
         char* data = (char*)this->specialRefs.data;  // src: GUESS (high) entry array base
         *(Elem*)(data + (unsigned long long)idx * 0x18) = entry;
     }
-}
-
-// sub_14029bc00  name: BGSLocation::SendLocationClearedEvent  // src: GUESS (confidence: medium) (gets LocationCleared event source via accessor, then calls SendEvent with a 32-byte payload)
-void BGSLocation::SendLocationClearedEvent() {
-    SKD_FN(14029bc00);
-    unsigned char eventData[32];  // src: GUESS (low) (32-byte event payload buffer)
-    BSTEventSource* eventSource = (BSTEventSource*)LocationCleared_GetEventSource(this);  // src: GUESS (medium) (returned by LocationCleared::GetEventSource)
-    BSTEventSource_Event_SendEvent_9d060(eventSource, eventData);  // SendEvent on the event source
 }

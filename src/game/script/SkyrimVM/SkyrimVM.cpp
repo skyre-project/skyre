@@ -1083,7 +1083,7 @@ extern "C" void* SkyrimScript_Store_delete(void* self, unsigned flags);  // 1409
 extern "C" void SkyrimVM_RegisterForAllGameEvents(long long self);  // 1409e27f0
 extern "C" char* BSTArray_SkyrimVM_WaitCall_BSTArrayHeapAllocator_ctor(char* self, unsigned count);  // 1409ebf60
 extern "C" char* sub_1409ebfe0(char* self, unsigned count);
-extern "C" void sub_1409f3890(char* self, long long target);
+extern "C" void BSTEventSource_RegisterSink_f3890(char* self, long long target);  // 1409f3890
 extern "C" long long SkyrimScript_BindSkyrimToScript(void* a1);  // 140a325a0
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
@@ -1255,7 +1255,7 @@ extern "C" void BigObj_dtor(void* self);  // 1409ecf90
 extern "C" void SkyrimScript_ObjectBindPolicy_ReleaseMembers(void* self);  // 1409ed2c0
 extern "C" void CompiledScriptLoader_StringTable_dtor(Tbl* self);  // 1409ed3e0
 extern "C" __int64 EmptyFunction_f1930(__int64 a1, __int64 a2);  // 1409f1930
-extern "C" void sub_1409f8f30(void* self, void* entry);
+extern "C" void BSTEventSource_UnregisterSink_f8f30(void* self, void* entry);  // 1409f8f30
 extern "C" void* GameScript_CleanupAllBindings(void* apVM);  // 140a32960
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" void BSScript_IFreezeQuery_dtor(void** a);  // 141496db0
@@ -2589,7 +2589,7 @@ char* SkyrimVM::Construct() {
         SkyrimVM_RegisterForAllGameEvents((long long)self);
         ((BSScript__IVirtualMachine*)(*vmSlot))->RegisterForStatsEvent(&self->vtables.statsEvent);
         Struct_1409d5760_v19* eventHolder = (Struct_1409d5760_v19*)ScriptEventSourceHolder::GetSingleton();
-        sub_1409f3890((char*)&eventHolder->initScriptEventSource, (long long)&self->vtables.initScriptEvent);
+        BSTEventSource_RegisterSink_f3890((char*)&eventHolder->initScriptEventSource, (long long)&self->vtables.initScriptEvent);
 
         char Buffer[1096];
         crt_sprintf_s_18990(
@@ -2703,7 +2703,7 @@ void SkyrimVM::Destruct() {
         ((void (*)(void*, void*))(*(BSScript__IVirtualMachine_vtbl**)vmRef)->UnregisterForStatsEvent)(vmRef, &(*(void**)&static_cast<BSTEventSinkT<BSScript__StatsEvent>&>(*this)));
 
         Struct_1409d6580_holder* holder = (Struct_1409d6580_holder*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (medium)
-        sub_1409f8f30(&holder->initScriptEventSource, &vtables->initScriptEvent);
+        BSTEventSource_UnregisterSink_f8f30(&holder->initScriptEventSource, &vtables->initScriptEvent);
 
         // Release each 0x18-byte entry that still holds an object, then reset the count.
         Struct_1409d6580_entries* entries = (Struct_1409d6580_entries*)this->userLogMap.entries;  // src: GUESS (medium)

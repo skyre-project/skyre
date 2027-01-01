@@ -213,8 +213,6 @@ extern "C" void PlayerCamera_ModFreeRotation(TESCamera* a, void* b);  // 1408f90
 extern "C" float crt_cosf(float x);  // 1415a98e8
 extern "C" char Actor_IsOnFlyingMount(Actor*);  // 1406abb10
 BSA33_DEFINE_REFG20()
-extern "C" Struct_140772620* PoisonedWeapon_GetEventSource(void);  // 14076f060
-extern "C" long long BSTEventSource_Event_SendEvent_6c8d0(void* p, char* out);  // 14076c8d0
 struct PlayerCharacter;
 extern "C" unsigned int DAT_143244a84;
 extern "C" char DAT_143244a81;
@@ -519,7 +517,7 @@ struct Functor {
 };
 }
 extern "C" BSTEventSource* Trespass_QEventSource();  // 1407c35d0
-extern "C" __int64 BSTEventSource_Event_SendEvent_c3390(BSTEventSource*, __int64*);  // 1407c3390
+extern "C" __int64 BSTEventSource_Trespass_Event_Notify(BSTEventSource*, __int64*);  // 1407c3390
 extern "C" unsigned* AIProcess_GetOccupiedFurniture(AIProcess* self, unsigned* out);  // 140725300
 extern "C" void SitSleepIdleHandlerHelper_SetActorSitSleepState(AIProcess* a, Actor* b, unsigned c, unsigned* d, unsigned e);  // 1407246a0
 // Opaque_1407d9cd0_actionTarget: an object the code only passes on; src: SHAPE (class not known)
@@ -972,16 +970,6 @@ unsigned Actor::ClampMovementModeForMount(unsigned mode /* src: GUESS (medium) *
         }
     }
     return mode;
-}
-
-// sub_1407624c0  name: PoisonedWeapon::NotifyOfPoisonedWeapon  // src: LE_MAP (matched by reading the code, confidence: high: sends the poisoned weapon event to its source; order of the event classes)
-// sub_1407624c0: calls sub_14076f060() and forwards its result plus &local to sub_14076c8d0.
-// static
-long long Actor::NotifyOfPoisonedWeapon() {
-    SKD_FN(1407624c0);
-    char outBuf;  // src: GUESS (low)
-    Struct_140772620* handle = PoisonedWeapon_GetEventSource();  // src: GUESS (low)
-    return BSTEventSource_Event_SendEvent_6c8d0(handle, &outBuf);
 }
 
 // sub_140762a20  name: Actor::UpdatePlayerMount  // src: GUESS (confidence: low) (clears flag, gets mount of global player actor via sub_1406d32c0, then evaluates the mount's package)

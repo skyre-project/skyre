@@ -544,7 +544,7 @@ struct ScrapVariantArray : ScrapArray {
     }
 };
 }
-extern "C" void sub_1414cb210(char* self, void* item);
+extern "C" void BSTEventSource_RegisterSink_cb210(char* self, void* item);  // 1414cb210
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
 extern "C" void* memset(void*, int, unsigned long long);
 extern "C" __declspec(dllimport) int* __cdecl _errno(void);
@@ -918,7 +918,7 @@ unsigned int BSScript__Internal__VirtualMachine::DispatchMethodCall(long long* s
 void BSScript__Internal__VirtualMachine::RemoveHandlerEntryScoped(void* payload /* src: GUESS (low) */) {
     SKD_FN(1414b4d10);
     AutoMemContext g(MC_VM_SYSTEM);
-    sub_1414cb210((char*)&this->sinks, payload);
+    BSTEventSource_RegisterSink_cb210((char*)&this->sinks, payload);
 }
 
 // sub_1414b5160  name: BSScript::Internal::VirtualMachine::HandleLoadedBinding  // src: LE_MAP (by vtable slot, confidence: high: slot 0x4 of BSScript::IVMObjectBindInterface; the LE vtable of the same class and base has the same number of slots (11) and this function there)

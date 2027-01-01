@@ -160,7 +160,7 @@ static_assert(sizeof(Struct_1403011f0_obj) == 0x78, "Struct_1403011f0_obj layout
 extern "C" void* ExtraDataList_GetLock(void* self);  // 140164480
 extern "C" void ExtraDataList_RemoveLockPtr(char* a);  // 14016e7d0
 extern "C" unsigned* TESObjectREFR_GetHandle_f60c0(char* src, unsigned* out);  // 1402f60c0
-extern "C" void sub_1402fb290(char* self, void* a2);
+extern "C" void BSTEventSource_Notify_fb290(char* self, void* a2);  // 1402fb290
 extern "C" void ScriptEventSourceHolder_SendLockChangedEvent(char* self, char** pp);  // 1402fbd10
 extern "C" unsigned char REFR_LOCK_SetLocked(char* self, char on);  // 140180d30
 namespace {
@@ -976,7 +976,7 @@ char TESObjectREFR::RemoveLock() {
             _InterlockedIncrement((volatile long*)&obj->refCount);
             obj = (Struct_1403011f0_obj*)heldRef;
             ptrSlots[0] = heldRef;
-            sub_1402fb290((char*)&holderSub->lockEventSource, ptrSlots);
+            BSTEventSource_Notify_fb290((char*)&holderSub->lockEventSource, ptrSlots);
             result = (long long)ptrSlots[0];
             if (ptrSlots[0]) {
                 subobj = ptrSlots[0] + 0x20;

@@ -18,7 +18,7 @@ struct Opaque_14024a380_entryKey;
 
 struct Source;
 
-extern "C" void BSTEventSource_Event_SendEvent_4aa30(void* src, void* evt);  // 14024aa30
+extern "C" void BSTEventSource_Notify_4aa30(void* src, void* evt);  // 14024aa30
 extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 
@@ -76,5 +76,5 @@ extern "C" void sub_14024a380(void* const* eventName /* src: GUESS (medium) */) 
     FixedStr eventStr(eventName);  // src: GUESS (medium) copy of the event name
     Struct_14024a380_holder* holder = (Struct_14024a380_holder*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (medium) singleton holder, source lives at +0xF20
     EventObj eventObj(eventStr, val);  // src: GUESS (medium) event object passed to dispatch
-    BSTEventSource_Event_SendEvent_4aa30(&holder->unkF20, &eventObj);
+    BSTEventSource_Notify_4aa30(&holder->unkF20, &eventObj);
 }

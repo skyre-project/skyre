@@ -4,53 +4,53 @@
 #include "types/ScriptEventSourceHolder.h"
 #include "types/SkyrimVM.h"
 
-extern "C" void sub_1409f7730(void* source, void* sink);
-extern "C" void sub_1409f78b0(void* source, void* sink);
-extern "C" void sub_1409f7a30(void* source, void* sink);
-extern "C" void sub_1409f7bb0(void* source, void* sink);
-extern "C" void sub_1409f7d30(void* source, void* sink);
-extern "C" void sub_1409f7eb0(void* source, void* sink);
-extern "C" void sub_1409f8030(void* source, void* sink);
-extern "C" void sub_1409f81b0(void* source, void* sink);
-extern "C" void sub_1409f8330(void* source, void* sink);
-extern "C" void sub_1409f84b0(void* source, void* sink);
-extern "C" void sub_1409f8630(void* source, void* sink);
-extern "C" void sub_1409f87b0(void* source, void* sink);
-extern "C" void sub_1409f8ab0(void* source, void* sink);
-extern "C" void BSTEventSource_UnregisterSink_b5680(void* source, void* sink);  // 1407b5680
-extern "C" void sub_1409f8c30(void* source, void* sink);
-extern "C" void sub_1409f8db0(void* source, void* sink);
-extern "C" void BSTEventSource_RemoveSink_0b2e0(void* source, void* sink);  // 14060b2e0
-extern "C" void sub_1409f90b0(void* source, void* sink);
-extern "C" void UnregisterEntry(void* source, void* sink);  // 1409f9230
-extern "C" void sub_1409f93b0(void* source, void* sink);
-extern "C" void Container_RemoveEntry(void* source, void* sink);  // 1409f9530
-extern "C" void sub_1409f96b0(void* source, void* sink);
-extern "C" void sub_1409f9830(void* source, void* sink);
-extern "C" void sub_1409f99b0(void* source, void* sink);
-extern "C" void sub_1409f9b30(void* source, void* sink);
-extern "C" void sub_1409f9cb0(void* source, void* sink);
-extern "C" void sub_1409f9fb0(void* source, void* sink);
-extern "C" void sub_1409fa130(void* source, void* sink);
-extern "C" void sub_1409fa2b0(void* source, void* sink);
-extern "C" void sub_1409fa430(void* source, void* sink);
-extern "C" void sub_1409fa730(void* source, void* sink);
-extern "C" void sub_1409fa5b0(void* source, void* sink);
-extern "C" void TrackedArray_Remove(void* source, void* sink);  // 1409fa8b0
-extern "C" void sub_1409faa30(void* source, void* sink);
-extern "C" void sub_1409fabb0(void* source, void* sink);
-extern "C" void sub_1409fad30(void* source, void* sink);
-extern "C" void BSTEventSource_RemoveListener(void* source, void* sink);  // 140485830
-extern "C" void sub_1409fb030(void* source, void* sink);
-extern "C" void sub_1407749c0(void* source, void* sink);
-extern "C" void sub_1409fb1b0(void* source, void* sink);
-extern "C" void sub_1409fb4b0(void* source, void* sink);
-extern "C" void sub_1409fb330(void* source, void* sink);
-extern "C" void sub_1409fb630(void* source, void* sink);
-extern "C" void sub_1409fb7b0(void* source, void* sink);
-extern "C" void sub_1409faeb0(void* source, void* sink);
-extern "C" void sub_1409f9e30(void* source, void* sink);
-extern "C" void sub_1409f8930(void* source, void* sink);
+extern "C" void BSTEventSource_UnregisterSink_f7730(void* source, void* sink);  // 1409f7730
+extern "C" void BSTEventSource_UnregisterSink_f78b0(void* source, void* sink);  // 1409f78b0
+extern "C" void BSTEventSource_UnregisterSink_f7a30(void* source, void* sink);  // 1409f7a30
+extern "C" void BSTEventSource_UnregisterSink_f7bb0(void* source, void* sink);  // 1409f7bb0
+extern "C" void BSTEventSource_UnregisterSink_f7d30(void* source, void* sink);  // 1409f7d30
+extern "C" void BSTEventSource_UnregisterSink_f7eb0(void* source, void* sink);  // 1409f7eb0
+extern "C" void BSTEventSource_UnregisterSink_f8030(void* source, void* sink);  // 1409f8030
+extern "C" void BSTEventSource_UnregisterSink_f81b0(void* source, void* sink);  // 1409f81b0
+extern "C" void BSTEventSource_UnregisterSink_f8330(void* source, void* sink);  // 1409f8330
+extern "C" void BSTEventSource_UnregisterSink_f84b0(void* source, void* sink);  // 1409f84b0
+extern "C" void BSTEventSource_UnregisterSink_f8630(void* source, void* sink);  // 1409f8630
+extern "C" void BSTEventSource_TESEquipEvent_UnregisterSink(void* source, void* sink);  // 1409f87b0
+extern "C" void BSTEventSource_UnregisterSink_f8ab0(void* source, void* sink);  // 1409f8ab0
+extern "C" void BSTEventSource_TESFurnitureEvent_UnregisterSink(void* source, void* sink);  // 1407b5680
+extern "C" void BSTEventSource_UnregisterSink_f8c30(void* source, void* sink);  // 1409f8c30
+extern "C" void BSTEventSource_UnregisterSink_f8db0(void* source, void* sink);  // 1409f8db0
+extern "C" void BSTEventSource_UnregisterSink_0b2e0(void* source, void* sink);  // 14060b2e0
+extern "C" void BSTEventSource_UnregisterSink_f90b0(void* source, void* sink);  // 1409f90b0
+extern "C" void BSTEventSource_UnregisterSink_f9230(void* source, void* sink);  // 1409f9230
+extern "C" void BSTEventSource_UnregisterSink_f93b0(void* source, void* sink);  // 1409f93b0
+extern "C" void BSTEventSource_UnregisterSink_f9530(void* source, void* sink);  // 1409f9530
+extern "C" void BSTEventSource_UnregisterSink_f96b0(void* source, void* sink);  // 1409f96b0
+extern "C" void BSTEventSource_UnregisterSink_f9830(void* source, void* sink);  // 1409f9830
+extern "C" void BSTEventSource_TESOpenCloseEvent_UnregisterSink(void* source, void* sink);  // 1409f99b0
+extern "C" void BSTEventSource_TESPackageEvent_UnregisterSink(void* source, void* sink);  // 1409f9b30
+extern "C" void BSTEventSource_UnregisterSink_f9cb0(void* source, void* sink);  // 1409f9cb0
+extern "C" void BSTEventSource_UnregisterSink_f9fb0(void* source, void* sink);  // 1409f9fb0
+extern "C" void BSTEventSource_UnregisterSink_fa130(void* source, void* sink);  // 1409fa130
+extern "C" void BSTEventSource_UnregisterSink_fa2b0(void* source, void* sink);  // 1409fa2b0
+extern "C" void BSTEventSource_UnregisterSink_fa430(void* source, void* sink);  // 1409fa430
+extern "C" void BSTEventSource_UnregisterSink_fa730(void* source, void* sink);  // 1409fa730
+extern "C" void BSTEventSource_UnregisterSink_fa5b0(void* source, void* sink);  // 1409fa5b0
+extern "C" void BSTEventSource_TESScenePhaseEvent_UnregisterSink(void* source, void* sink);  // 1409fa8b0
+extern "C" void BSTEventSource_UnregisterSink_faa30(void* source, void* sink);  // 1409faa30
+extern "C" void BSTEventSource_TESSleepStartEvent_UnregisterSink(void* source, void* sink);  // 1409fabb0
+extern "C" void BSTEventSource_TESSleepStopEvent_UnregisterSink(void* source, void* sink);  // 1409fad30
+extern "C" void BSTEventSource_UnregisterSink_85830(void* source, void* sink);  // 140485830
+extern "C" void BSTEventSource_UnregisterSink_fb030(void* source, void* sink);  // 1409fb030
+extern "C" void BSTEventSource_UnregisterSink_749c0(void* source, void* sink);  // 1407749c0
+extern "C" void BSTEventSource_TESTrapHitEvent_UnregisterSink(void* source, void* sink);  // 1409fb1b0
+extern "C" void BSTEventSource_UnregisterSink_fb4b0(void* source, void* sink);  // 1409fb4b0
+extern "C" void BSTEventSource_UnregisterSink_fb330(void* source, void* sink);  // 1409fb330
+extern "C" void BSTEventSource_UnregisterSink_fb630(void* source, void* sink);  // 1409fb630
+extern "C" void BSTEventSource_UnregisterSink_fb7b0(void* source, void* sink);  // 1409fb7b0
+extern "C" void BSTEventSource_UnregisterSink_faeb0(void* source, void* sink);  // 1409faeb0
+extern "C" void BSTEventSource_UnregisterSink_f9e30(void* source, void* sink);  // 1409f9e30
+extern "C" void BSTEventSource_UnregisterSink_f8930(void* source, void* sink);  // 1409f8930
 
 namespace {
 // `remove` is the event source's own function that takes a listener out.
@@ -61,51 +61,51 @@ template <class Event> __forceinline void StopListening(SkyrimVM* vm, void (*rem
 }
 
 extern "C" void sub_1409e2e30(SkyrimVM* vm /* src: GUESS (high) */) {
-    StopListening<TESActivateEvent>(vm, sub_1409f7730);
-    StopListening<TESActiveEffectApplyRemoveEvent>(vm, sub_1409f78b0);
-    StopListening<TESActorLocationChangeEvent>(vm, sub_1409f7a30);
-    StopListening<TESBookReadEvent>(vm, sub_1409f7bb0);
-    StopListening<TESCellAttachDetachEvent>(vm, sub_1409f7d30);
-    StopListening<TESCellFullyLoadedEvent>(vm, sub_1409f7eb0);
-    StopListening<TESCombatEvent>(vm, sub_1409f8030);
-    StopListening<TESContainerChangedEvent>(vm, sub_1409f81b0);
-    StopListening<TESDeathEvent>(vm, sub_1409f8330);
-    StopListening<TESDestructionStageChangedEvent>(vm, sub_1409f84b0);
-    StopListening<TESEnterBleedoutEvent>(vm, sub_1409f8630);
-    StopListening<TESEquipEvent>(vm, sub_1409f87b0);
-    StopListening<TESFormDeleteEvent>(vm, sub_1409f8ab0);
-    StopListening<TESFurnitureEvent>(vm, BSTEventSource_UnregisterSink_b5680);
-    StopListening<TESGrabReleaseEvent>(vm, sub_1409f8c30);
-    StopListening<TESHitEvent>(vm, sub_1409f8db0);
-    StopListening<TESLoadGameEvent>(vm, BSTEventSource_RemoveSink_0b2e0);
-    StopListening<TESLockChangedEvent>(vm, sub_1409f90b0);
-    StopListening<TESMagicEffectApplyEvent>(vm, UnregisterEntry);
-    StopListening<TESMagicWardHitEvent>(vm, sub_1409f93b0);
-    StopListening<TESMoveAttachDetachEvent>(vm, Container_RemoveEntry);
-    StopListening<TESObjectLoadedEvent>(vm, sub_1409f96b0);
-    StopListening<TESObjectREFRTranslationEvent>(vm, sub_1409f9830);
-    StopListening<TESOpenCloseEvent>(vm, sub_1409f99b0);
-    StopListening<TESPackageEvent>(vm, sub_1409f9b30);
-    StopListening<TESPerkEntryRunEvent>(vm, sub_1409f9cb0);
-    StopListening<TESQuestInitEvent>(vm, sub_1409f9fb0);
-    StopListening<TESQuestStageEvent>(vm, sub_1409fa130);
-    StopListening<TESResetEvent>(vm, sub_1409fa2b0);
-    StopListening<TESResolveNPCTemplatesEvent>(vm, sub_1409fa430);
-    StopListening<TESSceneEvent>(vm, sub_1409fa730);
-    StopListening<TESSceneActionEvent>(vm, sub_1409fa5b0);
-    StopListening<TESScenePhaseEvent>(vm, TrackedArray_Remove);
-    StopListening<TESSellEvent>(vm, sub_1409faa30);
-    StopListening<TESSleepStartEvent>(vm, sub_1409fabb0);
-    StopListening<TESSleepStopEvent>(vm, sub_1409fad30);
-    StopListening<TESSpellCastEvent>(vm, BSTEventSource_RemoveListener);
-    StopListening<TESTopicInfoEvent>(vm, sub_1409fb030);
-    StopListening<TESTrackedStatsEvent>(vm, sub_1407749c0);
-    StopListening<TESTrapHitEvent>(vm, sub_1409fb1b0);
-    StopListening<TESTriggerEvent>(vm, sub_1409fb4b0);
-    StopListening<TESTriggerEnterEvent>(vm, sub_1409fb330);
-    StopListening<TESTriggerLeaveEvent>(vm, sub_1409fb630);
-    StopListening<TESUniqueIDChangeEvent>(vm, sub_1409fb7b0);
-    StopListening<TESSwitchRaceCompleteEvent>(vm, sub_1409faeb0);
-    StopListening<TESPlayerBowShotEvent>(vm, sub_1409f9e30);
-    StopListening<TESFastTravelEndEvent>(vm, sub_1409f8930);
+    StopListening<TESActivateEvent>(vm, BSTEventSource_UnregisterSink_f7730);
+    StopListening<TESActiveEffectApplyRemoveEvent>(vm, BSTEventSource_UnregisterSink_f78b0);
+    StopListening<TESActorLocationChangeEvent>(vm, BSTEventSource_UnregisterSink_f7a30);
+    StopListening<TESBookReadEvent>(vm, BSTEventSource_UnregisterSink_f7bb0);
+    StopListening<TESCellAttachDetachEvent>(vm, BSTEventSource_UnregisterSink_f7d30);
+    StopListening<TESCellFullyLoadedEvent>(vm, BSTEventSource_UnregisterSink_f7eb0);
+    StopListening<TESCombatEvent>(vm, BSTEventSource_UnregisterSink_f8030);
+    StopListening<TESContainerChangedEvent>(vm, BSTEventSource_UnregisterSink_f81b0);
+    StopListening<TESDeathEvent>(vm, BSTEventSource_UnregisterSink_f8330);
+    StopListening<TESDestructionStageChangedEvent>(vm, BSTEventSource_UnregisterSink_f84b0);
+    StopListening<TESEnterBleedoutEvent>(vm, BSTEventSource_UnregisterSink_f8630);
+    StopListening<TESEquipEvent>(vm, BSTEventSource_TESEquipEvent_UnregisterSink);
+    StopListening<TESFormDeleteEvent>(vm, BSTEventSource_UnregisterSink_f8ab0);
+    StopListening<TESFurnitureEvent>(vm, BSTEventSource_TESFurnitureEvent_UnregisterSink);
+    StopListening<TESGrabReleaseEvent>(vm, BSTEventSource_UnregisterSink_f8c30);
+    StopListening<TESHitEvent>(vm, BSTEventSource_UnregisterSink_f8db0);
+    StopListening<TESLoadGameEvent>(vm, BSTEventSource_UnregisterSink_0b2e0);
+    StopListening<TESLockChangedEvent>(vm, BSTEventSource_UnregisterSink_f90b0);
+    StopListening<TESMagicEffectApplyEvent>(vm, BSTEventSource_UnregisterSink_f9230);
+    StopListening<TESMagicWardHitEvent>(vm, BSTEventSource_UnregisterSink_f93b0);
+    StopListening<TESMoveAttachDetachEvent>(vm, BSTEventSource_UnregisterSink_f9530);
+    StopListening<TESObjectLoadedEvent>(vm, BSTEventSource_UnregisterSink_f96b0);
+    StopListening<TESObjectREFRTranslationEvent>(vm, BSTEventSource_UnregisterSink_f9830);
+    StopListening<TESOpenCloseEvent>(vm, BSTEventSource_TESOpenCloseEvent_UnregisterSink);
+    StopListening<TESPackageEvent>(vm, BSTEventSource_TESPackageEvent_UnregisterSink);
+    StopListening<TESPerkEntryRunEvent>(vm, BSTEventSource_UnregisterSink_f9cb0);
+    StopListening<TESQuestInitEvent>(vm, BSTEventSource_UnregisterSink_f9fb0);
+    StopListening<TESQuestStageEvent>(vm, BSTEventSource_UnregisterSink_fa130);
+    StopListening<TESResetEvent>(vm, BSTEventSource_UnregisterSink_fa2b0);
+    StopListening<TESResolveNPCTemplatesEvent>(vm, BSTEventSource_UnregisterSink_fa430);
+    StopListening<TESSceneEvent>(vm, BSTEventSource_UnregisterSink_fa730);
+    StopListening<TESSceneActionEvent>(vm, BSTEventSource_UnregisterSink_fa5b0);
+    StopListening<TESScenePhaseEvent>(vm, BSTEventSource_TESScenePhaseEvent_UnregisterSink);
+    StopListening<TESSellEvent>(vm, BSTEventSource_UnregisterSink_faa30);
+    StopListening<TESSleepStartEvent>(vm, BSTEventSource_TESSleepStartEvent_UnregisterSink);
+    StopListening<TESSleepStopEvent>(vm, BSTEventSource_TESSleepStopEvent_UnregisterSink);
+    StopListening<TESSpellCastEvent>(vm, BSTEventSource_UnregisterSink_85830);
+    StopListening<TESTopicInfoEvent>(vm, BSTEventSource_UnregisterSink_fb030);
+    StopListening<TESTrackedStatsEvent>(vm, BSTEventSource_UnregisterSink_749c0);
+    StopListening<TESTrapHitEvent>(vm, BSTEventSource_TESTrapHitEvent_UnregisterSink);
+    StopListening<TESTriggerEvent>(vm, BSTEventSource_UnregisterSink_fb4b0);
+    StopListening<TESTriggerEnterEvent>(vm, BSTEventSource_UnregisterSink_fb330);
+    StopListening<TESTriggerLeaveEvent>(vm, BSTEventSource_UnregisterSink_fb630);
+    StopListening<TESUniqueIDChangeEvent>(vm, BSTEventSource_UnregisterSink_fb7b0);
+    StopListening<TESSwitchRaceCompleteEvent>(vm, BSTEventSource_UnregisterSink_faeb0);
+    StopListening<TESPlayerBowShotEvent>(vm, BSTEventSource_UnregisterSink_f9e30);
+    StopListening<TESFastTravelEndEvent>(vm, BSTEventSource_UnregisterSink_f8930);
 }

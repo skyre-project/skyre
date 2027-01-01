@@ -13,7 +13,7 @@ struct Struct_14001a870_owner {
 };
 static_assert(sizeof(Struct_14001a870_owner) == 0x270, "Struct_14001a870_owner layout");
 }
-extern "C" void sub_1402d57d0(void* self, const void* vftable);
+extern "C" void BSTEventSource_RegisterSink_d57d0(void* self, const void* vftable);  // 1402d57d0
 extern "C" void InitDecalApplierEventSink();  // 141748ab0
 extern "C" const char DAT_14207bb38[];
 
@@ -21,7 +21,7 @@ extern "C" void sub_14001a870() {
   {
     Struct_14001a870_owner* owner = (Struct_14001a870_owner*)ScriptEventSourceHolder::GetSingleton();   // fetched before the tag scope opens
     AutoMemContext g(MC_GAME_CELL);
-    sub_1402d57d0((char*)&owner->unk268, g_DecalApplier);
+    BSTEventSource_RegisterSink_d57d0((char*)&owner->unk268, g_DecalApplier);
   }
   crt_atexit(InitDecalApplierEventSink);
 }

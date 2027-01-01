@@ -29,7 +29,7 @@ extern "C" Journal_QuestsTab* Journal_QuestsTab_ctor(Journal_QuestsTab* questsTa
 extern "C" Journal_SystemTab* Journal_SystemTab_ctor(Journal_SystemTab* systemTab /* src: GUESS (medium) */);  // 1409a5d20
 extern "C" long long JournalTab_InitTab(JournalTab* target /* src: GUESS (low) */, void* object /* src: GUESS (low) */, void* owner /* src: GUESS (low) */);  // 1409ad7b0
 extern "C" void MenuControls_RegisterHandler(MenuControls* inputMgr /* src: GUESS (medium) */, MenuEventHandler* handler /* src: GUESS (medium) */);  // 14095f4b0
-extern "C" void BSTEventSource_AddEventSink(void* eventSource /* src: GUESS (medium) */, void* sink /* src: GUESS (medium) */);  // 1401b5440
+extern "C" void BSTEventSource_RegisterSink_b5440(void* eventSource /* src: GUESS (medium) */, void* sink /* src: GUESS (medium) */);  // 1401b5440
 extern "C" void SendHUDMessage_PushHUDMode(const void* hudMode /* src: GUESS (medium) */);  // 140935090
 extern "C" bool UI_QPauseMenuDisabled(void* obj /* src: GUESS (low) */);  // 1411696e0
 extern "C" BSWin32SystemUtility* BSWin32SystemUtility_func(void);  // 141598ef0
@@ -54,7 +54,7 @@ extern "C" long long FxDelegate_UnregisterHandler(FxDelegate* a, IMenu* b);  // 
 extern "C" void Journal_SystemTab_dtor_a5e10(Journal_SystemTab* self);  // 1409a5e10
 extern "C" void UIBlurManager_DecrementBlurCount(void* a);  // 14098caa0
 extern "C" void Journal_QuestsTab_dtor_a14b0(Journal_QuestsTab* self);  // 1409a14b0
-extern "C" void BSTEventSource_RemoveEventSink_b5f10(void* self, void* sink);  // 1401b5f10
+extern "C" void BSTEventSource_UnregisterSink_b5f10(void* self, void* sink);  // 1401b5f10
 extern "C" void SendHUDMessage_PopHUDMode(const void* a);  // 1409350a0
 extern "C" void GRefCountImplCore_dtor_f3100(void* a);  // 140cf3100
 
@@ -91,7 +91,7 @@ JournalMenu* JournalMenu::Construct() {
         this->inputContext = 0xC;
         this->depthPriority = 5;
         BSWin32SystemUtility* sysUtil = BSWin32SystemUtility_func();  // src: GUESS (medium) (returns BSWin32SystemUtility singleton)
-        BSTEventSource_AddEventSink(&sysUtil->sinks, &static_cast<BSTEventSinkT<BSSystemEvent>&>(*this));  // register event sink on singleton
+        BSTEventSource_RegisterSink_b5440(&sysUtil->sinks, &static_cast<BSTEventSinkT<BSSystemEvent>&>(*this));  // register event sink on singleton
         g_pUIBlurManager->IncrementBlurCount();
     }
     return this;
@@ -116,7 +116,7 @@ void JournalMenu::Destruct() {
     g_pMenuControls->UnregisterHandler(&static_cast<MenuEventHandler&>(*this));
     BSWin32SystemUtility* utility = BSWin32SystemUtility_func();  // src: GUESS (medium) singleton returned by sub_141598ef0
     // drop this menu's event sink from the utility's event source (sink at +8)
-    BSTEventSource_RemoveEventSink_b5f10(&utility->sinks, &static_cast<BSTEventSinkT<BSSystemEvent>&>(*this));
+    BSTEventSource_UnregisterSink_b5f10(&utility->sinks, &static_cast<BSTEventSinkT<BSSystemEvent>&>(*this));
     UIBlurManager_DecrementBlurCount(g_pUIBlurManager);
     Journal_SystemTab_dtor_a5e10((Journal_SystemTab*)&this->systemTab);
     this->statsTab.unk00 = JournalTab_vftable;

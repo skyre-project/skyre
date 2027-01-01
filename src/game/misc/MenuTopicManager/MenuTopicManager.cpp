@@ -595,7 +595,7 @@ inline void* allocBytes(unsigned long long n) {
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 extern "C" void MenuTopicManager_ClearData(void* p);  // 1405ee910
-extern "C" void BSTEventSource_UnregisterSink(void* list, void* node);  // 1403cd9e0
+extern "C" void BSTEventSource_MenuOpenCloseEvent_UnregisterSink(void* list, void* node);  // 1403cd9e0
 extern "C" void BSSimpleList_dtor_f2130(void* p);  // 1405f2130
 extern "C" char DAT_1417f3e58[];
 extern "C" char DAT_14185ec08[];
@@ -1584,7 +1584,7 @@ MenuTopicManager* MenuTopicManager::DeletingDtor(unsigned int deleteFlag /* src:
     (*(void**)this) = MenuTopicManager_vftable;
     *(char**)&this->unk08 = MenuTopicManager_vftable_BSTEventSink;
     MenuTopicManager_ClearData(this);
-    BSTEventSource_UnregisterSink((char*)(*(void**)&UI_pInstance) + 8, this);
+    BSTEventSource_MenuOpenCloseEvent_UnregisterSink((char*)(*(void**)&UI_pInstance) + 8, this);
 
     // Each BSTArray is cleared before its own destructor runs.
     if (this->topics.data) {
@@ -1631,7 +1631,7 @@ void MenuTopicManager::Destruct_1405ee4d0() {
         *(void**)this = vtbl_1418fea40;
         *(void**)&this->unk08 = vtbl_1418fea58;
         MenuTopicManager_ClearData(this);
-        BSTEventSource_UnregisterSink(UI_pInstance + 8, this);
+        BSTEventSource_MenuOpenCloseEvent_UnregisterSink(UI_pInstance + 8, this);
         DestroyArray((char*)&this->topics);
         DestroyArray((char*)&this->topLevelBranches);
         DestroyArray((char*)&this->blockingBranches);

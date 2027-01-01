@@ -9,14 +9,14 @@ extern "C" void* DAT_1420bc698;
 extern "C" void* DAT_1420bc6a0;
 extern "C" unsigned DAT_1420bc6b0;
 
-extern "C" void sub_14073e450(void* obj);
+extern "C" void WeaponAttack_UnregisterSink(void* obj);  // 14073e450
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_dtor();  // 140ce0f30
 
 extern "C" void** sub_1417accb0() {
     g_FavoriteItemHandler_TESObjectWEAP_WeaponAttack_Event = (void*)FavoriteWeaponHandler_vftable;
-    sub_14073e450((void*)&g_FavoriteItemHandler_TESObjectWEAP_WeaponAttack_Event);
+    WeaponAttack_UnregisterSink((void*)&g_FavoriteItemHandler_TESObjectWEAP_WeaponAttack_Event);
     if (g_FavoriteWeaponHandler_StaticInit_data) {
         BSTArrayHeapAllocator_Deallocate((void**)&g_FavoriteWeaponHandler_StaticInit_data);
         g_Journal_StatsTab_LoadGame_BSTArrayBase = 0;

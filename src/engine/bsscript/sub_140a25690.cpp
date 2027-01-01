@@ -19,7 +19,7 @@ extern "C" TESDataHandler* DAT_14219ded8;
 extern "C" PlayerCharacter* DAT_143230778;
 extern "C" SpellItem* TESShout_GetSpell(TESShout* a, TESWordOfPower* b);  // 140387fb0
 extern "C" HUDData* sub_140936900(const char* a, TESWordOfPower* b);
-extern "C" long long sub_14073e600(char a);
+extern "C" long long WordLearned_NotifyOfWordLearned(char a);  // 14073e600
 extern "C" long long sub_140a25690(BSScript__Internal__VirtualMachine* self /* src: GUESS (medium) */, unsigned value /* src: GUESS (low) */, Opaque_140a25690_unused* unused /* src: GUESS (low) */, TESWordOfPower* form /* src: GUESS (medium) */) {
     // No form: fall back to the owner's virtual handler with the given value.
     if (!form)
@@ -49,6 +49,6 @@ extern "C" long long sub_140a25690(BSScript__Internal__VirtualMachine* self /* s
     }
     // Only notify the game-state side if this call actually discovered the form.
     if (wasUnknown)
-        sub_14073e600(anyChanged);
+        WordLearned_NotifyOfWordLearned(anyChanged);
     return iterEnd;  // src: GUESS (low)
 }

@@ -28,7 +28,7 @@ static_assert(sizeof(Struct_14066f750_self) == 0x110, "Struct_14066f750_self lay
 
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
 extern "C" long long ReleaseRefCountedEntries_bd730(void* rec, char doCleanup);  // 1406bd730
-extern "C" unsigned int BSTEventSource_bhkCharacterMoveFinishEvent_SendEvent(void* self, void* evt);  // 1406c0470
+extern "C" unsigned int BSTEventSource_bhkCharacterMoveFinishEvent_Notify(void* self, void* evt);  // 1406c0470
 extern "C" void bhkWorld_LockForWrite(void* a);  // 14104fce0
 extern "C" void bhkWorld_UnlockForWrite(void* a);  // 14104fd00
 extern "C" long long* hkpWorld_removeWorldPostSimulationListener(ahkpWorld* self, void* listener);  // 140b591a0
@@ -109,7 +109,7 @@ extern "C" void sub_14066f750(_A0xafcbe69d__NavmeshMovementPostPhysicsListener* 
                 if (*sbo_cap >= 0)
                     base2 = *(char**)base2;
                 Struct_14066f750_elem2* elem2 = (Struct_14066f750_elem2*)*(char**)(base2 + offset);
-                BSTEventSource_bhkCharacterMoveFinishEvent_SendEvent(&elem2->eventSource, scaled);
+                BSTEventSource_bhkCharacterMoveFinishEvent_Notify(&elem2->eventSource, scaled);
 
                 offset += 8;
                 --rem;

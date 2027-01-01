@@ -8,9 +8,9 @@
 struct EventSource;
 extern "C" char DAT_1417f3e88[];
 extern "C" BSWin32SystemUtility* BSWin32SystemUtility_func(void) throw(...);  // 141598ef0
-extern "C" void BSTEventSource_AddEventSink(void* self, void* sink);  // 1401b5440
+extern "C" void BSTEventSource_RegisterSink_b5440(void* self, void* sink);  // 1401b5440
 extern "C" char DAT_1417f3e70[];
-extern "C" void BSTEventSource_RemoveEventSink_b5f10(void* self, void* sink) throw(...);  // 1401b5f10
+extern "C" void BSTEventSource_UnregisterSink_b5f10(void* self, void* sink) throw(...);  // 1401b5f10
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_1401abb50  name: TES::SystemEventAdapter::SystemEventAdapter  // src: GUESS (confidence: medium) (sets vptr, clears flag byte at +8, registers self with the BSWin32SystemUtility event source, return)
@@ -24,7 +24,7 @@ TES__SystemEventAdapter* TES__SystemEventAdapter::SystemEventAdapter_1401abb50()
         this->unk08 = 0;
         BSWin32SystemUtility* sys = BSWin32SystemUtility_func();  // src: GUESS (high) (return type from prototype)
         // register with the event source embedded at sys->sinks
-        BSTEventSource_AddEventSink(&sys->sinks, this);
+        BSTEventSource_RegisterSink_b5440(&sys->sinks, this);
     } catch (...) {
         throw;
     }
@@ -43,7 +43,7 @@ struct DtorBody1401b45f0 : DtorBase1401b45f0 {
     ~DtorBody1401b45f0() throw(...) {
         *(char**)this = TES_SystemEventAdapter_vftable;
         BSWin32SystemUtility* sys = BSWin32SystemUtility_func();  // src: GUESS (medium)
-        BSTEventSource_RemoveEventSink_b5f10(&sys->sinks, this);
+        BSTEventSource_UnregisterSink_b5f10(&sys->sinks, this);
     }
 };
 }

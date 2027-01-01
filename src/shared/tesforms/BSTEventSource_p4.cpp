@@ -7,9 +7,7 @@
 #include "types/BSTEventSink.h"
 #include "global_names.h"  // global names
 // Opaque_14076b6d0_evt: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14076b6d0_evt;
 extern "C" void** BSAutoLock_BSSpinLock_ctor(void** guard, volatile unsigned long* lock);  // 140199fa0
-extern "C" unsigned BSTArray_push_back_696a0(char* owner /* src: GUESS (medium) */, void** item /* src: GUESS (medium) */);  // 1407696a0
 extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 namespace {
 // Holds the re-entrant lock at base+0x48 for the duration of the dispatch.
@@ -71,84 +69,6 @@ __forceinline unsigned FindIdx(void** data, unsigned count, void* val) {
         if (data[i] == val) return i;
     return 0xFFFFFFFFu;
 }
-}
-
-// sub_14076b6d0  name: BSTEventSource::Dispatch  // src: GUESS (confidence: medium) (listener array with deferred add/remove, dispatch loop)
-// sub_14076b6d0: dispatch event a2 to every listener in the array at +0x00 (count +0x10) under the lock at +0x48.
-// While dispatching (flag +0x50), listener additions (+0x18/+0x28) and removals (+0x30/+0x40) are deferred and
-// applied before/after the pass. Stops at the first listener returning non-zero and returns that value.
-unsigned int BSTEventSource::Dispatch(void* evt__p) {
-    SKD_FN(14076b6d0);
-    Opaque_14076b6d0_evt* evt /* src: GUESS (medium) */ = (Opaque_14076b6d0_evt*)evt__p;
-    BSTEventSource* base = this;  // src: GUESS (high)
-    LockGuard guard(((char*)base));  // src: GUESS (medium)
-    unsigned char wasDispatching = *(unsigned char*)&base->notifying;  // dispatch-in-progress flag, prior value  // src: GUESS (medium)
-    *(unsigned char*)&base->notifying = 1;
-    unsigned listenerResult = 0;  // first non-zero listener return  // src: GUESS (medium)
-
-    if (!wasDispatching && base->pendingRegisters.size) {
-        unsigned n = base->pendingRegisters.size;  // src: GUESS (medium)
-        if (n) {
-            void** p = base->pendingRegisters.items;  // src: GUESS (medium)
-            void** end = p + n;  // src: GUESS (medium)
-            if (p != end) {
-                do {
-                    unsigned cnt = base->sinks.size;  // src: GUESS (medium)
-                    if (!cnt || findIdx((void***)base, cnt, *p) == 0xFFFFFFFFu)
-                        BSTArray_push_back_696a0((char*)base, p);
-                    ++p;
-                } while (p != end);
-            }
-        }
-        if (base->pendingRegisters.data)
-            base->pendingRegisters.size = 0;
-    }
-
-    unsigned n = base->sinks.size;  // src: GUESS (medium)
-    if (n) {
-        void*** p = (void***)base->sinks.data;  // src: GUESS (medium)
-        void*** end = p + n;  // src: GUESS (medium)
-        listenerResult = 0;
-        if (end != p) {
-            do {
-                if (listenerResult)
-                    break;
-                unsigned rc = base->pendingUnregisters.size;  // src: GUESS (medium)
-                if (!rc || findIdx((void***)&base->pendingUnregisters, rc, *p) == 0xFFFFFFFFu) {
-                    _A0x76ca921f__BountyToMiscStatHandler* l = (_A0x76ca921f__BountyToMiscStatHandler*)*p;  // src: GUESS (medium) [retyped l -> _A0x76ca921f__BountyToMiscStatHandler: GUESS (confidence: medium), read off the code]
-                    listenerResult = ((unsigned (*)(void*, void*, void*))(*(_A0x76ca921f__BountyToMiscStatHandler_vtbl**)l)->ProcessEvent)(l, evt, base);
-                }
-                ++p;
-            } while (end != p);
-        }
-    }
-
-    *(unsigned char*)&base->notifying = wasDispatching;
-    if (!wasDispatching && base->pendingUnregisters.size) {
-        unsigned rn = base->pendingUnregisters.size;  // src: GUESS (medium)
-        if (rn) {
-            void** p = base->pendingUnregisters.items;  // src: GUESS (medium)
-            void** end = p + rn;  // src: GUESS (medium)
-            if (p != end) {
-                do {
-                    unsigned cnt = base->sinks.size;  // src: GUESS (medium)
-                    if (cnt) {
-                        unsigned idx = findIdx((void***)base, cnt, *p);  // src: GUESS (medium)
-                        if (idx != 0xFFFFFFFFu) {
-                            unsigned rest = cnt - idx - 1;  // src: GUESS (low)
-                            unsigned c = rest < 1u ? rest : 1u;  // src: GUESS (low)
-                            BSTArrayBase_MoveItems(&base->sinks.size, (char*)base->sinks.data, idx, cnt - c, c, 8);
-                            --base->sinks.size;
-                        }
-                    }
-                    ++p;
-                } while (p != end);
-            }
-        }
-        if (base->pendingUnregisters.data)
-            base->pendingUnregisters.size = 0;
-    }
-    return listenerResult;  // src: GUESS (low)
 }
 
 // sub_14076d890  name: BSTEventSource<PositionPlayerEvent>::Notify  // src: GUESS (confidence: high) (calls all sinks of the player's source at 0x390 while moving or fast travelling the player)

@@ -9,7 +9,7 @@ struct EventSource;
 extern "C" char DAT_141914528[];
 extern "C" char DAT_1417f3e70[];
 extern "C" BSWin32SystemUtility* BSWin32SystemUtility_func(void);  // 141598ef0
-extern "C" void BSTEventSource_RemoveEventSink_b5f10(void* self, void* sink);  // 1401b5f10
+extern "C" void BSTEventSource_UnregisterSink_b5f10(void* self, void* sink);  // 1401b5f10
 extern "C" void operator_delete_sized(void* block, unsigned long long size) throw(...);  // 1415a743c
 
 namespace {
@@ -24,7 +24,7 @@ struct DtorBody140661c80 : DtorBase140661c80 {
     ~DtorBody140661c80() {
         *(void**)this = DetectSignOut_vftable;
         BSWin32SystemUtility* sysUtility = BSWin32SystemUtility_func();
-        BSTEventSource_RemoveEventSink_b5f10(&sysUtility->sinks, this);
+        BSTEventSource_UnregisterSink_b5f10(&sysUtility->sinks, this);
     }
 };
 }
@@ -48,7 +48,7 @@ void** DetectSignOut::Destruct_140660a00() {
         *((void**)this) = DetectSignOut_vftable;
         BSWin32SystemUtility* utility = BSWin32SystemUtility_func();  // src: GUESS (medium) singleton that owns the event sources
         // sinks lives at +0x08; the event source is registered at that offset
-        BSTEventSource_RemoveEventSink_b5f10(&utility->sinks, this);
+        BSTEventSource_UnregisterSink_b5f10(&utility->sinks, this);
         *((void**)this) = BSTEventSink_BSSystemEvent_vftable;
         return (void**)BSTEventSink_BSSystemEvent_vftable;
     } catch (...) {

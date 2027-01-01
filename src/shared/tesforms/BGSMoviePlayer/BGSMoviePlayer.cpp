@@ -144,7 +144,7 @@ extern "C" TESForm* BGSDefaultObjectManager_GetDefaultObject(int index);  // 140
 extern "C" char* InitPointerHolder(char* a, char* b);  // 140cd48e0
 extern "C" void* BSSoundCategoryHandle_Pause(char* a, int b);  // 140cd48f0
 extern "C" void* BSSoundCategoryHandle_UnPause(void* a, int b);  // 140cd4940
-extern "C" void BSTEventSource_SendEvent_44ca0(char* self, void* event);  // 140644ca0
+extern "C" void BSTEventSource_Notify_44ca0(char* self, void* event);  // 140644ca0
 namespace {
 struct Key {
     long long a;
@@ -216,7 +216,7 @@ void BGSMoviePlayer::PauseMusic() {
     Key k;
     k.a = 0;
     k.b = 3;
-    return (void)(BSTEventSource_SendEvent_44ca0((char*)(&this->sinks), &k));
+    return (void)(BSTEventSource_Notify_44ca0((char*)(&this->sinks), &k));
 }
 
 // sub_1406448a0  name: BGSMoviePlayer::UnPauseMusic  // src: COMMONLIB (vtable slot 0x4: void UnPauseMusic() override)
@@ -227,7 +227,7 @@ void BGSMoviePlayer::UnPauseMusic() {
     t.v = 0;
     t.w = 4;
     // sinks lives at +0x60; passed by address, same as the original (char*)((Struct_1406448a0_a1*)a1)->unk60
-    return (void)(BSTEventSource_SendEvent_44ca0((char*)&this->sinks, &t));
+    return (void)(BSTEventSource_Notify_44ca0((char*)&this->sinks, &t));
 }
 
 // sub_140644960  name: BGSMoviePlayer::CheckContinuePlaying  // src: LE_MAP (by vtable slot, confidence: medium: slot 0xd of MoviePlayer; LE vtables with another number of slots have it there)

@@ -335,7 +335,7 @@ extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 1401
 extern "C" void** SceneResultsCallBack_delete(void** self, char freeMemory);  // 1403a5e00
 extern "C" void BGSScene_SetSceneActive(long long* self, char enable, unsigned long long p3, unsigned long long p4);  // 1403a8060
 extern "C" int BGSScene_CanActorsRunSceneFunctor_call(char* state, unsigned int aliasId);  // 1403a9a00
-extern "C" int ListenerList_Dispatch(long long self, void** evt);  // 1403aa810
+extern "C" int BSTEventSource_Notify_aa810(long long self, void** evt);  // 1403aa810
 extern "C" float GetRandomFloatInRange(float a, float b);  // 14041fa20
 extern "C" char vtbl_141858b80[];
 extern "C" float DAT_14209f968;
@@ -1165,7 +1165,7 @@ void BGSScene::Update() {
             Struct_1403a76b0_eventHolder* eventHolder = (Struct_1403a76b0_eventHolder*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (medium)
             {
                 SceneEvent evt(cb.p, h);  // src: GUESS (medium)
-                ListenerList_Dispatch((long long)&eventHolder->unkC08, (void**)&evt);
+                BSTEventSource_Notify_aa810((long long)&eventHolder->unkC08, (void**)&evt);
             }
             this->startPhase = 0;
             this->ForEachAction(1);
@@ -1344,7 +1344,7 @@ void BGSScene::SetSceneActive(char enable /* src: GUESS (high) */, BGSScene* oth
         evt.callback = obj;
         evt.formID = formID;
         evt.kind = 1;
-        ListenerList_Dispatch(scriptHolder + 0xc08, (void**)&evt);
+        BSTEventSource_Notify_aa810(scriptHolder + 0xc08, (void**)&evt);
         if (evt.callback != 0) {
             if (_InterlockedExchangeAdd((long*)&((Struct_1403a8060_callback*)evt.callback)->refCount, -1) == 1)
                 ((PolymorphicObject*)evt.callback)->DeletingDtor(1);
@@ -1473,7 +1473,7 @@ long long BGSScene::ForceSceneStart() {
         _InterlockedIncrement((volatile long*)&callback->_refCount);
     eventFormId = selfId;
     eventKind = 0;
-    ListenerList_Dispatch((long long)&singleton->unkC08, (void**)&callbackHolder);
+    BSTEventSource_Notify_aa810((long long)&singleton->unkC08, (void**)&callbackHolder);
     listener = (char**)callbackHolder;
     if (callbackHolder && _InterlockedExchangeAdd((volatile long*)(callbackHolder + 8), -1) == 1)
         ((PolymorphicObject*)listener)->DeletingDtor(1);

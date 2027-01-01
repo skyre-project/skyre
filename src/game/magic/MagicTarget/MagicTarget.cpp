@@ -252,7 +252,7 @@ struct Table;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
 extern "C" Table* ScriptEventSourceHolder_ctor(Table* self);  // 1401acfc0
 extern "C" bool MagicTarget_CheckAddEffect(void* self, void** data);  // 1405d30d0
-extern "C" void BSTEventSource_Event_SendEvent_d4e30(void* self, void* rec);  // 1405d4e30
+extern "C" void BSTEventSource_Notify_d4e30(void* self, void* rec);  // 1405d4e30
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
@@ -501,7 +501,7 @@ struct Struct_1405d3000_node {
 };
 static_assert(sizeof(Struct_1405d3000_node) == 0x80, "Struct_1405d3000_node layout");
 }
-extern "C" bool ActiveEffect_IsCaster(ActiveEffect* self, const Actor* x);
+extern "C" bool ActiveEffect_IsCaster(ActiveEffect* self, const Actor* x);  // 1405bc830
 namespace {
 // Struct_1405d1170_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405d1170_node {
@@ -530,8 +530,8 @@ struct Struct_1405d1630_node {
 };
 static_assert(sizeof(Struct_1405d1630_node) == 0x10, "Struct_1405d1630_node layout");
 }
-extern "C" EnchantmentItem* TESEnchantableForm_GetFormEnchanting(TESForm* form, void* fallback);
-extern "C" unsigned char EffectItem_IsHostile(Effect* effectRecord /* src: GUESS (low) */);
+extern "C" EnchantmentItem* TESEnchantableForm_GetFormEnchanting(TESForm* form, void* fallback);  // 1401e1fd0
+extern "C" unsigned char EffectItem_IsHostile(Effect* effectRecord /* src: GUESS (low) */);  // 1401489c0
 // sub_1405d2710: walk list from vfunc+0x38, call item vfunc+0x28 (bool=1, float=0) on each non-null entry
 namespace {
 // Struct_1405d2710_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -559,7 +559,7 @@ struct Struct_1405d2f30_node {
 static_assert(sizeof(Struct_1405d2f30_node) == 0x10, "Struct_1405d2f30_node layout");
 }
 extern "C" char DAT_1418f8e70[];
-extern "C" unsigned int FindActiveEffectByIDFunctor_Accept(char* a, char* b);
+extern "C" unsigned int FindActiveEffectByIDFunctor_Accept(char* a, char* b);  // 1405d3fb0
 // 1405d3fb0
 namespace {
 struct Eff {
@@ -838,7 +838,7 @@ bool MagicTarget::AddTarget(void** arData /* name src: FO4_PDB */) {
 
         {
             EventPair pair(ref1, ref2, v10);  // src: GUESS (medium)
-            BSTEventSource_Event_SendEvent_d4e30(g_MagicTarget_AddTarget_data, &pair);
+            BSTEventSource_Notify_d4e30(g_MagicTarget_AddTarget_data, &pair);
         }
     }
 

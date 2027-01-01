@@ -213,7 +213,7 @@ extern "C" long long CraftingSubMenus_AlchemyMenu_ModEffectivenessFunctor_call(l
 extern "C" void CraftingSubMenus_AlchemyMenu_RebuildList(char* menu, bool keepSelection);  // 1409222d0
 extern "C" void CraftingSubMenus_AlchemyMenu_LinkedEffectData_GetCreationEffects(void* self, void* a2, unsigned useMask, unsigned char hostileOnly);  // 140922b60
 extern "C" int BSTEventSource_ItemCrafted_Event_Notify(char* self, void* a2);  // 1409242d0
-extern "C" long long* ItemCrafted_GetEventSource();  // 140924920
+extern "C" long long* ItemCrafted_QEventSource();  // 140924920
 extern "C" unsigned CraftingSubMenus_AlchemyMenu_SetPreviewItem(char* self, void* craft);  // 1409265a0
 extern "C" void HUDMenu_ShowPlayerItemMessage(void* item, unsigned n, bool added, bool notify, const char* name);  // 140935d60
 extern "C" unsigned char MessageBoxMenu_QueueMessage(long long self);  // 140962a90
@@ -399,7 +399,7 @@ void CraftingSubMenus__AlchemyMenu::CraftItem() {
         sed.form = kwForm;
         sed.unk08 = 1;
         sed.unk0A = 0;
-        BSTEventSource* stMgr = (BSTEventSource*)ItemCrafted_GetEventSource();
+        BSTEventSource* stMgr = (BSTEventSource*)ItemCrafted_QEventSource();
         BSTEventSource_ItemCrafted_Event_Notify((char*)stMgr, &sed);
 
         if (createCount) {

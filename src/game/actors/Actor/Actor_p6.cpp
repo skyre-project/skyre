@@ -293,7 +293,7 @@ extern "C" void BSTempEffectParticle_Spawn_ae870(void* self, float a2, void* a3,
 extern "C" char BGSImpactManager_PlayImpactDataSounds(void* param_1, long long* param_2, void* param_3);  // 140642610
 extern "C" unsigned Actor_CalcRestrictions(long long* self, float v);  // 1406a5f80
 extern "C" void* Actor_GetWeaponPosition(Actor* self, bool b);  // 1406c9fa0
-extern "C" void BSTEventSource_Event_SendEvent_d1330(Source* src, void* evt);  // 1406d1330
+extern "C" void BSTEventSource_Notify_d1330(Source* src, void* evt);  // 1406d1330
 extern "C" unsigned long long AIProcess_GetEquippedLeftHand(char* a);  // 1406eb4a0
 extern "C" unsigned long long AIProcess_GetEquippedRightHand(char* a);  // 1406eb4b0
 extern "C" void* sub_1406f66f0(char* self, bool b);
@@ -735,7 +735,7 @@ char* Actor::ObjectHit() {
                 evt.projFormID = 0;
                 evt.flags &= 0xF0;
 
-                BSTEventSource_Event_SendEvent_d1330((Source*)&evtMgr->unk5D8, &evt);
+                BSTEventSource_Notify_d1330((Source*)&evtMgr->unk5D8, &evt);
 
                 ReleaseRef3FF(evt.aggressor);
                 ReleaseRef3FF(evt.target);

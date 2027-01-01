@@ -307,7 +307,7 @@ extern "C" long long MessageOfTheDay_Register(unsigned int);  // 140600210
 extern "C" bool BSString_Assign_9ebc0(void* self, const char* src, unsigned int want);  // 14019ebc0
 extern "C" long long StartMenu_BindLoginCodeObject(IMenu* self);  // 14095c820
 extern "C" void BSTEventSource_BSSaveDataEvent_RegisterSink(void* a, void* b);  // 14062f900
-extern "C" void BSTEventSource_AddEventSink(void* self, void* sink);  // 1401b5440
+extern "C" void BSTEventSource_RegisterSink_b5440(void* self, void* sink);  // 1401b5440
 extern "C" void* BSWin32GamerProfile_GetSingleton(void);  // 140cfac80
 // 140cfac80
 namespace {
@@ -571,7 +571,7 @@ MainMenu* MainMenu::Create() {
         BSWin32SaveDataSystemUtility* saveUtil = BSWin32SaveDataSystemUtility::GetSingleton();  // src: GUESS (medium)
         BSTEventSource_BSSaveDataEvent_RegisterSink(&saveUtil->sinks, &static_cast<BSTEventSinkT<BSSaveDataEvent>&>(*menu));  // src: GUESS (low)
         BSWin32SystemUtility* systemUtil = ((BSWin32SystemUtility * (*)()) BSWin32SystemUtility_func)();  // src: GUESS (medium)
-        BSTEventSource_AddEventSink(&systemUtil->sinks, &static_cast<BSTEventSinkT<BSSystemEvent>&>(*menu));  // src: GUESS (low)
+        BSTEventSource_RegisterSink_b5440(&systemUtil->sinks, &static_cast<BSTEventSinkT<BSSystemEvent>&>(*menu));  // src: GUESS (low)
         ((long long (*)(BSScaleformExternalTexture* a, NiTexture*))BSScaleformExternalTexture_SetTexture)((BSScaleformExternalTexture*)&menu->gamerIconTexture, 0);  // src: GUESS (low)
         // Release the movie loaded above, then the previous global menu, before replacing it.
         GRefCountImplCore* movie = (GRefCountImplCore*)(menu->uiMovie);  // src: GUESS (medium)

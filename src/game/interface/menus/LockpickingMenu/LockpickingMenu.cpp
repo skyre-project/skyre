@@ -355,7 +355,7 @@ extern "C" char DAT_141979aa8[];
 extern "C" char DAT_14185ec08[];
 extern "C" char DAT_1418f02e0[];
 extern "C" void* DAT_143275ae0;
-extern "C" void BSTEventSource_UnregisterSink(void* dst, void* src);  // 1403cd9e0
+extern "C" void BSTEventSource_MenuOpenCloseEvent_UnregisterSink(void* dst, void* src);  // 1403cd9e0
 extern "C" void BSModelDB_ReleaseEntry(char* node);  // 14020c650
 extern "C" void crt_global_delete(void* block, unsigned int size);  // 141177a80
 struct GFxValue;
@@ -788,7 +788,7 @@ LockpickingMenu* LockpickingMenu::DeletingDtor(unsigned int flags /* src: GUESS 
     *(void**)menu = LockpickingMenu_vftable;
     *(void**)&static_cast<MenuEventHandler&>(*menu) = LockpickingMenu_vftable_MenuEventHandler;
     *(void**)&static_cast<BSTEventSinkT<MenuOpenCloseEvent>&>(*menu) = LockpickingMenu_vftable_BSTEventSink;
-    BSTEventSource_UnregisterSink(&((UI*)UI_pInstance)->menuOpenClose, &static_cast<BSTEventSinkT<MenuOpenCloseEvent>&>(*menu));  // src: GUESS (low)
+    BSTEventSource_MenuOpenCloseEvent_UnregisterSink(&((UI*)UI_pInstance)->menuOpenClose, &static_cast<BSTEventSinkT<MenuOpenCloseEvent>&>(*menu));  // src: GUESS (low)
     menu->CleanupMenu();  // src: GUESS (low)
     LockpickingMenu_pLockTarget_S = 0;
     BSModelDB_ReleaseEntry((char*)menu->pickModel.entry);  // src: GUESS (low)

@@ -181,7 +181,7 @@ struct M128DU {
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
 extern "C" void* ScriptEventSourceHolder_GetSingleton(void);  // 1401da8f0
 extern "C" long long BGSZoneTargetListener_RemoveTargetFromZone_f7620(char* self, void* key, int* a3);  // 1403f7620
-extern "C" int BSTEventSource_TESTrapHitEvent_SendEvent(void* self, void* a2);  // 140409000
+extern "C" int BSTEventSource_TESTrapHitEvent_Notify(void* self, void* a2);  // 140409000
 namespace {
 
 struct RefPtr {
@@ -527,7 +527,7 @@ bool TESTrapListener::ContactPointRemovedCallback(Struct_140408200* collisionEve
             xmm_val,
             0,
             0};
-        BSTEventSource_TESTrapHitEvent_SendEvent(&scriptHolder->unkF78, &ev);
+        BSTEventSource_TESTrapHitEvent_Notify(&scriptHolder->unkF78, &ev);
     }
     return hit;  // src: GUESS (low)
 }

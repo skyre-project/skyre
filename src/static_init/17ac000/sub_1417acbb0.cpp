@@ -6,7 +6,7 @@ extern "C" char DAT_141915ce8[];
 extern "C" void* DAT_1420bc6d8;
 extern "C" void* DAT_1420bc6e0;
 extern "C" int DAT_1420bc6f0;
-extern "C" void ShoutAttack_NotifyEventSource(void*);  // 14073e4b0
+extern "C" void ShoutAttack_UnregisterSink(void*);  // 14073e4b0
 extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor();  // 140ce0f30
@@ -14,7 +14,7 @@ extern "C" void BSTArrayHeapAllocator_dtor();  // 140ce0f30
 extern "C" void** sub_1417acbb0() {
     try {
         g_FavoriteItemHandler_TESShout_ShoutAttack_Event = FavoriteShoutHandler_vftable;
-        ShoutAttack_NotifyEventSource(&g_FavoriteItemHandler_TESShout_ShoutAttack_Event);
+        ShoutAttack_UnregisterSink(&g_FavoriteItemHandler_TESShout_ShoutAttack_Event);
         if (g_InitFavoriteShoutHandlerStatics_data) {
             BSTArrayHeapAllocator_Deallocate(&g_InitFavoriteShoutHandlerStatics_data);
             g_Journal_StatsTab_LoadGame_BSTArrayBase_3 = 0;

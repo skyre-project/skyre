@@ -51,7 +51,7 @@ extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(int* rec);  // 140ce2900
 extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 140eb1040
 extern "C" void BSFixedString_Release(void);  // 140eb1100
-extern "C" void ListenerSet_PumpDeferred(void* self, void* arg);  // 1402fa4b0
+extern "C" void BSTEventSource_Notify_fa4b0(void* self, void* arg);  // 1402fa4b0
 
 namespace {
 // BSAnimationGraphEvent {BSFixedString tag; TESObjectREFR* holder; BSFixedString payload;} -- ONE stack object
@@ -78,7 +78,7 @@ extern "C" long long sub_140bcf360(Struct_140bcf360_self* graphState /* src: GUE
         BSFixedString_ctor_b1040(&ev.tag, (void* const*)eventEntry);
         ev.holder = actorRef;
         BSFixedString_ctor_b1040(&ev.payload, (void* const*)&eventEntry->payload);
-        ListenerSet_PumpDeferred(&self->eventListeners, &ev);
+        BSTEventSource_Notify_fa4b0(&self->eventListeners, &ev);
         ((void (*)(void*))BSFixedString_Release)(&ev.payload);
         ((void (*)(void*))BSFixedString_Release)(&ev.tag);
     }

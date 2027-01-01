@@ -17,12 +17,12 @@ static_assert(sizeof(Struct_14066d430_subsystem) == 0xF28, "Struct_14066d430_sub
 }
 // Opaque_14066d430_subsystem: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14066d430_subsystem;
-extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);
+extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb0f90
 // 140eb0f90
 struct BSStringPool__Entry;
-extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);
-extern "C" void BSFixedString_Release(void* str);
-extern "C" void BSTEventSource_Event_SendEvent_4aa30(void* self, void* arg);
+extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
+extern "C" void BSFixedString_Release(void* str);  // 140eb1100
+extern "C" void BSTEventSource_Notify_4aa30(void* self, void* arg);  // 14024aa30
 extern "C" char DAT_141915770[];
 extern "C" void* DAT_1431df300;
 namespace {
@@ -51,7 +51,7 @@ BSEventNotifyControl LevelIncreaseToMiscStatHandler::ProcessEvent(LevelIncrease_
         Pair logMsg;  // src: GUESS (medium) message record passed to the subsystem
         BSFixedString_ctor_b1040(&logMsg, &levelText);
         logMsg.lvl = level;
-        BSTEventSource_Event_SendEvent_4aa30(((Struct_14066d430_subsystem*)subsystem)->unkF20, &logMsg);  // BSTEventSource<Event>::SendEvent
+        BSTEventSource_Notify_4aa30(((Struct_14066d430_subsystem*)subsystem)->unkF20, &logMsg);  // BSTEventSource<Event>::SendEvent
         BSFixedString_Release(&logMsg);  // BSFixedString::Release
     }
     return BSEventNotifyControl::kContinue;

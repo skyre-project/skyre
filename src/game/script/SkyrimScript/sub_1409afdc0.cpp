@@ -55,7 +55,7 @@ struct Struct_1409afdc0_self {
 };
 static_assert(sizeof(Struct_1409afdc0_self) == 0x28, "Struct_1409afdc0_self layout");
 }
-extern "C" unsigned long long BSTEventSource_BSAnimationGraphEvent_AddEventSink(void* self, long long sink);  // 1402fe580
+extern "C" unsigned long long BSTEventSource_BSAnimationGraphEvent_RegisterSink(void* self, long long sink);  // 1402fe580
 extern "C" bool sub_1409b1600(void* a, void* b, void* c);
 extern "C" BSTEventSource* SkyrimScript_GetEventSource(unsigned int ecx);  // 1409b1790
 extern "C" char BSTHashMap_InsertOrUpdate_b0700(void* a, void* b, void* c, void* d);  // 1409b0700
@@ -123,7 +123,7 @@ extern "C" bool sub_1409afdc0(Struct_1409afdc0_self* self /* src: GUESS (medium)
                 obj->eventCallbacks.good = 0;
                 obj->eventCallbacks.sentinel = g_SkyrimScript_Internal_AnimationCallbacks_ctor_data;
                 obj->eventCallbacks.entries = 0;
-                BSTEventSource_BSAnimationGraphEvent_AddEventSink(container, (long long)obj);
+                BSTEventSource_BSAnimationGraphEvent_RegisterSink(container, (long long)obj);
             } else {
                 newRef = 0;
             }

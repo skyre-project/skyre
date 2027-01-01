@@ -96,7 +96,7 @@ extern "C" void BSRecursiveLock_Lock(unsigned* lock, unsigned spins);  // 1401b4
 extern "C" void* BGSStoryEventManager_func();  // 14036dc90
 extern "C" void TESQuest_ClearPartialQuestData();  // 1403d2ec0
 extern "C" unsigned char TESQuest_FillAliases(char* self, int a2, long long* a3, bool* a4);  // 1403d3d10
-extern "C" int BSTEventSource_TESQuestStartStopEvent_Notify(char* self, void* a2);  // 1403dfc60
+extern "C" int BSTEventSource_Notify_dfc60(char* self, void* a2);  // 1403dfc60
 extern "C" long long BGSStoryEvent_ctor_32790(long long self, int* src);  // 140532790
 extern "C" char* BGSStoryEvent_QForm(char* a, char* b);  // 140532a10
 extern "C" char* BGSStoryEventManager_GetEventData(char* a, char* b);  // 1405331e0
@@ -319,7 +319,7 @@ extern "C" void BSTArrayHeapAllocator_Deallocate(clib::BSTArray<void>* arrayHold
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 extern "C" void ClearSlotArray(char* self, bool resetSlots);  // 14053c880
 extern "C" void sub_14053cea0(char* self) noexcept;
-extern "C" void BSTEventSource_TESQuestStageItemDoneEvent_RemoveEventSink(char* self, __int64 key);  // 14053dfa0
+extern "C" void BSTEventSource_UnregisterSink_3dfa0(char* self, __int64 key);  // 14053dfa0
 extern "C" char vtbl_1418e8928[];
 extern "C" char vtbl_1418e8940[];
 namespace {
@@ -385,7 +385,7 @@ struct QuestStageSink : BaseSink {
         this->vftable = vtbl_1418e8940;
         ClearSlotArray((char*)&this->unkA8, false);
         char* mgr = (char*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (medium) script event source holder manager
-        BSTEventSource_TESQuestStageItemDoneEvent_RemoveEventSink(mgr + 0xAA8, (__int64)this);
+        BSTEventSource_UnregisterSink_3dfa0(mgr + 0xAA8, (__int64)this);
     }
 };
 }
@@ -399,7 +399,7 @@ struct Struct_140539f70_arr {
 };
 static_assert(sizeof(Struct_140539f70_arr) == 0x18, "Struct_140539f70_arr layout");
 }
-extern "C" void sub_14053d9b0(BSTEventSource* a, SkyrimScript__QuestCallbackMgr* b);
+extern "C" void BSTEventSource_RegisterSink_3d9b0(BSTEventSource* a, SkyrimScript__QuestCallbackMgr* b);  // 14053d9b0
 extern "C" char DAT_1420b3ba0[];
 struct MenuTopicManager;
 extern "C" void BSTArrayBase_RemoveRange_3dec0(void* self, int a2, unsigned int a3);  // 14053dec0
@@ -671,7 +671,7 @@ __forceinline void FindQuestOfScript(Event& event, TimeLimit& time, bool& isOutO
         Msg60 failed;
         failed.a = quest->formID;
         failed.b = 0x101;  // two flags; src: GUESS (low)
-        BSTEventSource_TESQuestStartStopEvent_Notify((char*)ScriptEventSourceHolder::GetSingleton() + 0xB00, &failed);
+        BSTEventSource_Notify_dfc60((char*)ScriptEventSourceHolder::GetSingleton() + 0xB00, &failed);
     }
 }
 
@@ -889,7 +889,7 @@ __forceinline bool Start(BGSStoryTeller* teller, Quests& running, TESQuest* ques
         bool hasFailed;
     } event = {quest->formID, true, false};  // TESQuestStartStopEvent
     EnsureEventSources();
-    BSTEventSource_TESQuestStartStopEvent_Notify(g_TESQuest_Disable_data, &event);
+    BSTEventSource_Notify_dfc60(g_TESQuest_Disable_data, &event);
     return true;
 }
 
@@ -1180,7 +1180,7 @@ BGSStoryTeller* BGSStoryTeller::Construct_140539f70() {
         this->questStageWaitMap.entries = nullptr;
         // register with the event source (sub_1401da8f0 is ScriptEventSourceHolder::GetSingleton)
         char* src = (char*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (medium)
-        sub_14053d9b0((BSTEventSource*)(src + 0xaa8), (SkyrimScript__QuestCallbackMgr*)this);  // src: GUESS (low)
+        BSTEventSource_RegisterSink_3d9b0((BSTEventSource*)(src + 0xaa8), (SkyrimScript__QuestCallbackMgr*)this);  // src: GUESS (low)
         return this;  // src: GUESS (low)
     } catch (...) {
         throw;

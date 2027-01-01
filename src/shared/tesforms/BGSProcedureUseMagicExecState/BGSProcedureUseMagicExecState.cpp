@@ -75,7 +75,7 @@ struct Opaque_140491020_singleton;
 extern "C" char DAT_1418d1d60[];
 extern "C" char DAT_1418d1db0[];
 extern "C" int DAT_14219e55c;
-extern "C" void BSTEventSource_TESSpellCastEvent_RegisterSink(void*, void*);  // 140485650
+extern "C" void BSTEventSource_RegisterSink_85650(void*, void*);  // 140485650
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
 namespace {
 struct RefHold {
@@ -156,7 +156,7 @@ __forceinline void* LookupAndCreate(u64 key) {
 
 }
 extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
-extern "C" void BSTEventSource_RemoveListener(void* a, void* b) throw(...);  // 140485830
+extern "C" void BSTEventSource_UnregisterSink_85830(void* a, void* b) throw(...);  // 140485830
 extern "C" char DAT_1418d0280[];
 extern "C" char DAT_1418c6910[];
 namespace {
@@ -186,7 +186,7 @@ BGSProcedureUseMagicExecState* BGSProcedureUseMagicExecState::Construct() {
     this->spellsToCast = 0;
     *(long long*)&this->timer = 0;  // 8-byte store spans unk54; keep width
     Struct_140490420_singleton* singleton = (Struct_140490420_singleton*)ScriptEventSourceHolder::GetSingleton();  // ScriptEventSourceHolder singleton  // src: GUESS (medium)
-    BSTEventSource_TESSpellCastEvent_RegisterSink(&singleton->unkE18, &static_cast<BSTEventSinkT<TESSpellCastEvent>&>(*this));
+    BSTEventSource_RegisterSink_85650(&singleton->unkE18, &static_cast<BSTEventSinkT<TESSpellCastEvent>&>(*this));
     return this;
 }
 
@@ -417,7 +417,7 @@ char* BGSProcedureUseMagicExecState::DeletingDtor(unsigned int flags /* src: GUE
     this->travelExecState = 0;
     // Unregister the BSTEventSink from the ScriptEventSourceHolder singleton's listener table.
     Opaque_140491020_singleton* singleton = (Opaque_140491020_singleton*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (medium)
-    ::BSTEventSource_RemoveListener(((Struct_140491020_singleton*)singleton)->unkE18, &(*(void**)&static_cast<BSTEventSinkT<TESSpellCastEvent>&>(*this)));
+    ::BSTEventSource_UnregisterSink_85830(((Struct_140491020_singleton*)singleton)->unkE18, &(*(void**)&static_cast<BSTEventSinkT<TESSpellCastEvent>&>(*this)));
     (*(void**)&static_cast<BSTEventSinkT<TESSpellCastEvent>&>(*this)) = BSTEventSink_TESSpellCastEvent_vftable;
     (*(void**)this) = IProcedureTreeExecState_vftable;
     if (flags & 1)

@@ -325,7 +325,7 @@ extern "C" void* InventoryChanges_EntryList_dtor(void* node, unsigned flags);  /
 extern "C" void BSSimpleList_Append_40b70(ListNode* list, InvEntry** entry, void* fn, Opaque_140240b70_arg* arg);
 extern "C" unsigned* BSPointerHandleManagerInterface_GetHandle(unsigned* out, char* ref);  // 140240f50
 extern "C" bool ExtraDataList_HasExtra(char* list, unsigned type);  // 1402410c0
-extern "C" void BSTEventSource_SendEvent_41620(char* source, ItemSoldEvent* event);  // 140241620
+extern "C" void BSTEventSource_Notify_41620(char* source, ItemSoldEvent* event);  // 140241620
 extern "C" void TESObjectREFR_SetScale(char* ref, float scale);  // 1402e6f80
 extern "C" bool TESObjectREFR_RemoveWornItem(char* ref, char* item, int count, char* list);  // 1402e8300
 extern "C" TESContainer* TESObjectREFR_GetContainer(TESObjectREFR* self);  // 1402e8660
@@ -1465,7 +1465,7 @@ unsigned* InventoryChanges::RemoveItem(unsigned* outHandle, char* ref, char* ite
                                             RefAddRef(seller);
                                         ev.value = value;
                                         ev.count = sold;
-                                        BSTEventSource_SendEvent_41620(source + 0xd10, &ev);
+                                        BSTEventSource_Notify_41620(source + 0xd10, &ev);
                                         if (ev.seller)
                                             RefRelease(ev.seller);
                                         if (seller)

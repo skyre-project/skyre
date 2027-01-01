@@ -186,8 +186,8 @@ struct Opaque_140cddb20_apInfoDest;
 // Opaque_140cdde40_extra: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140cdde40_extra;
 extern "C" unsigned long _tls_index;
-extern "C" void* GetPairs3Instance();  // 140cdeea0
-extern "C" void BSTEventSource_SendEvent_dec60(void*, void*);  // 140cdec60
+extern "C" void* BSTSingletonImplicit_MemoryManagement_PMPEventSource_QInstance();  // 140cdeea0
+extern "C" void BSTEventSource_MemoryManagement_PMPEvent_Notify(void*, void*);  // 140cdec60
 extern "C" unsigned MemoryManager_ProcessMemoryProblemImpl(Struct_14063b4b0*, void*, unsigned, void*);
 extern "C" __declspec(dllimport) void* malloc(unsigned long long);
 extern "C" __declspec(dllimport) void* _aligned_malloc(unsigned long long, unsigned long long);
@@ -819,7 +819,7 @@ unsigned MemoryManager::ProcessMemoryProblem(IMemoryStoreBase* second /* src: GU
     Opaque_140cdde40_extra* extra /* src: GUESS (low) */ = (Opaque_140cdde40_extra*)extra__p;
     int notifyState[4];  // src: GUESS (medium) notify payload, [0] is the on/off flag
     notifyState[0] = 0;
-    BSTEventSource_SendEvent_dec60(GetPairs3Instance(), notifyState);
+    BSTEventSource_MemoryManagement_PMPEvent_Notify(BSTSingletonImplicit_MemoryManagement_PMPEventSource_QInstance(), notifyState);
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)_tls_index * 8);  // src: GUESS (medium) per-thread block
     tlsBlock->inPMPCount = tlsBlock->inPMPCount + 1;
     // nested call: reuse the mode saved by the outermost call
@@ -828,7 +828,7 @@ unsigned MemoryManager::ProcessMemoryProblem(IMemoryStoreBase* second /* src: GU
     tlsBlock->inPMPCount = tlsBlock->inPMPCount - 1;
     tlsBlock->passNumber = result;
     notifyState[0] = 1;
-    BSTEventSource_SendEvent_dec60(GetPairs3Instance(), notifyState);
+    BSTEventSource_MemoryManagement_PMPEvent_Notify(BSTSingletonImplicit_MemoryManagement_PMPEventSource_QInstance(), notifyState);
     return tlsBlock->passNumber;
 }
 

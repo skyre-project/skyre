@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_1402b75e0_holder) == 0x270, "Struct_1402b75e0_holder
 }
 extern "C" char DAT_141821430[];
 extern "C" char DAT_141821418[];
-extern "C" void sub_1402d6650(BSTEventSource* list /* src: GUESS (low) */, void* self /* src: GUESS (medium) */) throw(...);
+extern "C" void BSTEventSource_UnregisterSink_d6650(BSTEventSource* list /* src: GUESS (low) */, void* self /* src: GUESS (medium) */) throw(...);  // 1402d6650
 extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 
 namespace {
@@ -30,7 +30,7 @@ struct DtorBody_1402b75e0 : DtorBase_1402b75e0 {
     ~DtorBody_1402b75e0() {
         *(void**)this = DecalApplier_vftable;
         Struct_1402b75e0_holder* holder = (Struct_1402b75e0_holder*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (medium)
-        sub_1402d6650((BSTEventSource*)&holder->unk268, this);  // unregister from holder list at +0x268
+        BSTEventSource_UnregisterSink_d6650((BSTEventSource*)&holder->unk268, this);  // unregister from holder list at +0x268
     }
 };
 }

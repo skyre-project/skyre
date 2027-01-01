@@ -19,7 +19,7 @@ extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
-extern "C" void MenuEventSource_RemoveListener(void* a, void* b);  // 140774b50
+extern "C" void BSTEventSource_UnregisterSink_74b50(void* a, void* b);  // 140774b50
 extern "C" void BSTEventSource_BSRemoteGamepadEvent_UnregisterSink(void* a, void* b);  // 14093d020
 
 // sub_140933000  name: HUDMenu::~HUDMenu  // src: FO4_PDB (order: between 140932540 and 140933180; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 314, here 374)
@@ -53,7 +53,7 @@ void HUDMenu::Destruct() {
     }
 
     BSTEventSource_BSRemoteGamepadEvent_UnregisterSink(g_Main_ctor_ptr + 0x98, &static_cast<BSTEventSinkT<BSRemoteGamepadEvent>&>(*this));
-    MenuEventSource_RemoveListener(&ControlMap_pInstance->sinks, &static_cast<BSTEventSinkT<UserEventEnabledEvent>&>(*this));
+    BSTEventSource_UnregisterSink_74b50(&ControlMap_pInstance->sinks, &static_cast<BSTEventSinkT<UserEventEnabledEvent>&>(*this));
     g_HUDMenu_dtor_33000_flag = 0;
 
     // Bit 6 of the flags at +0x80 gates release of the GFx value at +0x78.

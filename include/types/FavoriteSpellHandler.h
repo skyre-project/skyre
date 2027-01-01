@@ -7,6 +7,5 @@
 #include "skd.h"
 
 struct FavoriteSpellHandler {
-    SKD_METHOD long long RemoveSink();                  // sub_1407ad400
     SKD_METHOD BSEventNotifyControl ProcessEvent(void* objRef__p); // sub_1409a36d0
 };

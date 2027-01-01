@@ -495,11 +495,11 @@ extern "C" void BSInputDeviceManager_InitDirectInput(void* a, void* b);  // 140c
 extern "C" long long BSInputDeviceManager_ctor(void* a);  // 140cf90c0
 extern "C" char* ReturnZero_f9890(long long a);  // 140cf9890
 extern "C" BSWin32SystemUtility* BSWin32SystemUtility_func();  // 141598ef0
-extern "C" void sub_140663130(void* a, void* b);
+extern "C" void BSTEventSource_RegisterSink_63130(void* a, void* b);  // 140663130
 extern "C" void Console_InitModifierKeyCodes();  // 140909ba0
 extern "C" long long BSMusicManager_InitSDM(void* a);  // 1411b45f0
-extern "C" void sub_1406632b0(void* a, long long b);
-extern "C" void sub_140662fb0(void* a, void* b);
+extern "C" void BSTEventSource_RegisterSink_632b0(void* a, long long b);  // 1406632b0
+extern "C" void BSTEventSource_RegisterSink_62fb0(void* a, void* b);  // 140662fb0
 extern "C" void TaskQueueInterface_Instantiate(void* a, void* b);  // 1406697c0
 extern "C" void SetThreadName_aed40(unsigned id, const char* name);  // 140eaed40
 extern "C" char* BSWin32GamerProfile_GetSingleton();  // 140cfac80
@@ -1178,7 +1178,7 @@ Main* Main::Construct(long long hwnd /* src: GUESS (medium) */, long long hInsta
             g_Main_ctor_ptr = g;
         }
         Struct_1406514e0_o* o = (Struct_1406514e0_o*)ReturnZero_f9890(g);
-        if (o) sub_140663130(&o->unk70, BSWin32SystemUtility_func());
+        if (o) BSTEventSource_RegisterSink_63130(&o->unk70, BSWin32SystemUtility_func());
         Console_InitModifierKeyCodes();
         if (!g_pMenuControls) g_pMenuControls = (long long)g_MenuControls.Construct();
         if (!PlayerControls_pInstance) PlayerControls_pInstance = (long long)g_PlayerControls.Ctor();
@@ -1217,7 +1217,7 @@ Main* Main::Construct(long long hwnd /* src: GUESS (medium) */, long long hInsta
         BGSImpactManager_pInstance = (long long)g_BGSImpactManager;
         eventSource = (BSTEventSource*)g_Main_ctor_pBSTEventSource;
     }
-    sub_140662fb0(eventSource, (void*)impactManager);
+    BSTEventSource_RegisterSink_62fb0(eventSource, (void*)impactManager);
     if (!g_pBGSAnimSoundStateManager) {
         *(void**)g_BGSAnimSoundStateManager = vtbl_1417fc308;
         g_Main_ctor_qword_5 = 0;
@@ -1274,7 +1274,7 @@ Main* Main::Construct(long long hwnd /* src: GUESS (medium) */, long long hInsta
             musicManager = BSMusicManager_InitSDM(g_BSMusicManager);
             g_pBSMusicManager = musicManager;
         }
-        sub_1406632b0((char*)BGSPlayerMusicChanger::GetSingleton() + 0x10, musicManager);
+        BSTEventSource_RegisterSink_632b0((char*)BGSPlayerMusicChanger::GetSingleton() + 0x10, musicManager);
         BSAudioManager_InitAudioPlatform();
     }
     ::BSTEventSource_BSGamerProfileEvent_RegisterSink(BSWin32GamerProfile_GetSingleton() + 8, &(*(void**)&static_cast<BSTEventSinkT<BSGamerProfileEvent>&>(*this)));

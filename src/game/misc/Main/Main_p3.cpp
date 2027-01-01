@@ -101,7 +101,7 @@ extern "C" void BSTArray_BSFixedString_dtor(void* self);  // 1401c6510
 extern "C" void BSTEventSource_BSGamerProfileEvent_UnregisterSink(void* self, void* item);  // 1405b9bd0
 extern "C" void* BSTCommonScrapHeapMessageQueue_BSPackedTask_dtor(BSTCommonScrapHeapMessageQueue* self);  // 140660360
 extern "C" void sub_140660460(void* self);
-extern "C" void BSTEventSource_RemoveEventSink_64370(void* self, void* listener);  // 140664370
+extern "C" void BSTEventSource_UnregisterSink_64370(void* self, void* listener);  // 140664370
 extern "C" void TaskQueueInterface_Shutdown();  // 140669850
 extern "C" void ScrapHeap_dtor_df620(void* a);  // 140cdf620
 extern "C" long long* BSWin32GamerProfile_GetSingleton();  // 140cfac80
@@ -243,7 +243,7 @@ struct MainObj : Base0, Base1 {
         Main_pObjectLOD = nullptr;
         Main_pWaterLOD = nullptr;
 
-        BSTEventSource_RemoveEventSink_64370((void*)g_Main_ctor_pBSTEventSource, BGSImpactManager_pInstance);
+        BSTEventSource_UnregisterSink_64370((void*)g_Main_ctor_pBSTEventSource, BGSImpactManager_pInstance);
         __int64 subsystem = g_Main_ctor_pBSTEventSource;  // src: GUESS (medium) subsystem object pointer
         if (subsystem) {
             BSTArray_BSFixedString_dtor((char**)(subsystem + 0x60));
@@ -466,7 +466,7 @@ extern "C" void DestroyMovementNameSet(int* self);  // 140661010
 extern "C" void sub_1406611a0(char* self);
 extern "C" int BSTEventSource_MainStatus_StageEvent_Notify(void* self, void* a2);  // 1406629f0
 extern "C" void* BSTSingletonImplicit_StageEventSource_QInstance();  // 140662e10
-extern "C" void RemoveItemFromTrackedArrays(void* self, void* item);  // 140664500
+extern "C" void BSTEventSource_CellAttachDetachEvent_UnregisterSink(void* self, void* item);  // 140664500
 extern "C" long long Actor_RegisterStaticTables();  // 14066f070
 extern "C" void EmptyFunction_6f680();  // 14066f680
 extern "C" void* Actor_MessageMapKillSDM();  // 1406a7f30
@@ -1062,8 +1062,8 @@ extern "C" void TES_UnloadDefaultModels(TES* self);  // 1401a8a30
 extern "C" void TES_UnPreloadForms(TES* self);  // 1401a8ca0
 extern "C" long long TES_CleanupTemporaryParticleCache(TES* self);  // 1401a9160
 extern "C" unsigned int sub_1401a9770();
-extern "C" void BSTEventSource_AddEventSink(EventSource* self, void* sink);  // 1401b5440
-extern "C" void BSTEventSource_RemoveEventSink_b5f10(EventSource* self, void* sink);  // 1401b5f10
+extern "C" void BSTEventSource_RegisterSink_b5440(EventSource* self, void* sink);  // 1401b5440
+extern "C" void BSTEventSource_UnregisterSink_b5f10(EventSource* self, void* sink);  // 1401b5f10
 extern "C" long long TESDataHandler_UpdateAutoCalcNPCs(char* self);  // 1401b7260
 extern "C" undefined8 TESDataHandler_CompileFiles(longlong self, char flag);  // 1401bec90
 extern "C" undefined8 TESDataHandler_ClearData(longlong self);  // 1401bf060
@@ -1127,13 +1127,13 @@ struct DetectSignOut {
         void*** mgr = (void***)BSWin32SystemUtility_func();
         flag = !BSSystemUtility_CallVirtualSlot8(mgr);
         char* mgr2 = (char*)BSWin32SystemUtility_func();
-        BSTEventSource_AddEventSink((EventSource*)(mgr2 + 8), this);
+        BSTEventSource_RegisterSink_b5440((EventSource*)(mgr2 + 8), this);
     }
 
     __forceinline ~DetectSignOut() {
         vftable = vtbl_141914528;
         char* mgr = (char*)BSWin32SystemUtility_func();
-        BSTEventSource_RemoveEventSink_b5f10((EventSource*)(mgr + 8), this);
+        BSTEventSource_UnregisterSink_b5f10((EventSource*)(mgr + 8), this);
     }
 };
 
@@ -1495,9 +1495,9 @@ void Main::Shutdown() {
     SkyrimVM_BeginShutdown(GameVM_pInstance);
     sub_1403969d0();
 
-    RemoveItemFromTrackedArrays(((Struct_140654610_DAT_1432303b8*)g_tes)->unk08, Pathing_pInstance ? (&((Pathing*)Pathing_pInstance)->__vftable_BSTEventSink_) : nullptr);
-    RemoveItemFromTrackedArrays(((Struct_140654610_DAT_1432303b8*)g_tes)->unk08, StaticAvoidNodeManager_pInstance ? (StaticAvoidNodeManager_pInstance + 0x8) : nullptr);
-    RemoveItemFromTrackedArrays(((Struct_140654610_DAT_1432303b8*)g_tes)->unk08, NavMeshObstacleManager_pInstance);
+    BSTEventSource_CellAttachDetachEvent_UnregisterSink(((Struct_140654610_DAT_1432303b8*)g_tes)->unk08, Pathing_pInstance ? (&((Pathing*)Pathing_pInstance)->__vftable_BSTEventSink_) : nullptr);
+    BSTEventSource_CellAttachDetachEvent_UnregisterSink(((Struct_140654610_DAT_1432303b8*)g_tes)->unk08, StaticAvoidNodeManager_pInstance ? (StaticAvoidNodeManager_pInstance + 0x8) : nullptr);
+    BSTEventSource_CellAttachDetachEvent_UnregisterSink(((Struct_140654610_DAT_1432303b8*)g_tes)->unk08, NavMeshObstacleManager_pInstance);
 
     if (g_tes) {
         VCall0(g_tes, 1);

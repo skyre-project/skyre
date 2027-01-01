@@ -8,8 +8,6 @@
 #include <intrin.h>
 #include "skd.h"
 #include "types/_nested.h"
-extern "C" long long SpellAttack_QEventSource(long long);  // 1407b4740
-extern "C" long long sub_1407b54f0(BSTEventSource*, long long);
 namespace {
 // Struct_1409a36d0_objRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409a36d0_objRef {
@@ -21,15 +19,6 @@ static_assert(sizeof(Struct_1409a36d0_objRef) == 0x8, "Struct_1409a36d0_objRef l
 struct Opaque_1409a36d0_items;
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 extern "C" unsigned int BSTArray_push_back_a4b10(void* self, void* obj);  // 1409a4b10
-
-// sub_1407ad400  name: FavoriteSpellHandler::RemoveSink  // src: GUESS (confidence: low) (takes a listener out of the event source of GetStaticManagerInstance; FavoriteSpellHandler's destructor calls it)
-// sub_1407ad400: forwards a1 through sub_1407b4740, then tail-calls sub_1407b54f0(result, a1).
-long long FavoriteSpellHandler::RemoveSink() {
-    SKD_FN(1407ad400);
-    BSTEventSink* input /* src: GUESS (low) */ = (BSTEventSink*)this;
-    BSTEventSource* intermediate = (BSTEventSource*)SpellAttack_QEventSource((long long)input);  // src: GUESS (medium) [retyped intermediate -> BSTEventSource: GUESS (confidence: low), read off the code]
-    return sub_1407b54f0(intermediate, (long long)input);
-}
 
 // sub_1409a36d0  name: FavoriteSpellHandler::ProcessEvent  // src: COMMONLIB (BSTEventSink<SpellAttack::Event>::ProcessEvent, slot 1 of vtable 141988100 by the exe's RTTI)
 // sub_1409a36d0: vtable-keyed dispatch on bitmask 0x221D; shrink/pop array at this+8/+0x18, then call sub_1409a4b10.
