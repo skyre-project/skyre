@@ -1639,8 +1639,7 @@ extern "C" float DAT_1420a1d20;
 extern "C" float DAT_1420a1d38;
 
 // sub_1403ccaa0  name: Actor::IsTargetable  // src: GUESS (confidence: medium) (checks two actor state flags 0x200 set, 0x400 clear, an extra-data flag, and returns a boolean valid)
-// sub_1403ccaa0 -- bool: sub_1406e1530(this+0xc0, 0x200) && !sub_1406e1530(this+0xc0, 0x400), and (unless flag bit1 of +0x204)
-// !(locked sub_1401573e0(this+0x70, 0xa9)). Lock = this+0x88 (null-checked release). Compile: -EHs + lock guard.
+// sub_1403ccaa0: Says whether the actor can be targeted.
 char Actor::IsTargetable() {
     SKD_FN(1403ccaa0);
     if (!ActorState_DoGetMoveModeBits(&static_cast<ActorState&>(*this), 0x200) || ActorState_DoGetMoveModeBits(&static_cast<ActorState&>(*this), 0x400)) return 0;
@@ -1657,9 +1656,7 @@ char Actor::IsTargetable() {
 }
 
 // sub_1406742a0  name: Actor::IsRunning  // src: COMMONLIB (CommonLibSSE-po3)
-// sub_1406742a0 -- fetch the interface object v3 = (*(self+0x150))->vfunc[3](p, &DAT_143350af0); fill a 0x2c-byte
-// record through (self+0xc0)->vfunc[8](self+0xc0, rec) (zeroed first); if both succeed, with t = (DAT_1420a03e8 + 1) * 0.5
-// return v3->vfunc[1](v3) >= (1 - t) * rec[4] + rec[5] * t  (floats at record +0x10/+0x14).
+// sub_1406742a0: Says whether the actor moves at running speed.
 bool Actor::IsRunning() {
     SKD_FN(1406742a0);
     MovementControllerNPC* movementCtrl = this->movementController;  // src: GUESS (medium)
@@ -1680,9 +1677,7 @@ bool Actor::IsRunning() {
 }
 
 // sub_1406756b0  name: Actor::IsGhost  // src: COMMONLIB (CommonLibSSE-po3)
-// sub_1406756b0 -- b = this->+0x40->+0x30 sub-object ->vf[0x28](); under the lock this+0x88 (sub_140ce3250 / null-checked 3510)
-// c = sub_1401573e0(this+0x70, 0x1f); if (!c) return b; o = this->+0xf8; if (!o) return sub_140164790(this+0x70);
-// return o->+0x50 ? (o->+0x50->+0x2c >> 20) & 1 : 0. Compile: -EHs + lock guard.
+// sub_1406756b0: Says whether the actor is a ghost, from the base actor, the extra data or the process cache.
 unsigned char Actor::IsGhost() {
     SKD_FN(1406756b0);
     // sub-object at +0x30 of the object referenced by this->data; its vtable slot 0x28 gives the base flag
@@ -1704,7 +1699,8 @@ unsigned char Actor::IsGhost() {
 }
 
 // sub_140676c60  name: Actor::SetParentCell  // src: COMMONLIB (vtable slot 0x98: void SetParentCell(TESObjectCELL* a_cell) override)
-// Sets the cell/actor link at +0x60 to newCell, releasing the old cell's state and refreshing the new cell's data.
+// Moves the actor to another cell: locks doors and ends warnings in the old one and sets up physics in a newly
+// attached one.
 void Actor::SetParentCell(TESObjectCELL* apCell /* name src: FO4_PDB */) {
     SKD_FN(140676c60);
     TESObjectCELL* oldCell = this->parentCell;  // src: GUESS (high)
@@ -1745,7 +1741,7 @@ void Actor::SetParentCell(TESObjectCELL* apCell /* name src: FO4_PDB */) {
 }
 
 // sub_140677190  name: Actor::GetLinearVelocity  // src: COMMONLIB (vtable slot 0x86: void GetLinearVelocity(NiPoint3& a_velocity) const override)
-// sub_140677190: copy 12-byte record from a1->[0xf8] resolved block (+0x180) or global default into a2; returns third dword.
+// sub_140677190: Returns the linear velocity of the character controller, or zero.
 char Actor::GetLinearVelocity(void* velocity__p /* src: GUESS (high) */) {
     SKD_FN(140677190);
     unsigned int* velocity = (unsigned int*)velocity__p;
@@ -1768,20 +1764,7 @@ copy:
 
 // sub_14067a7e0  name: Actor::Update  // src: COMMONLIB (vtable slot 0xad: virtual void Update(float a_delta))
 // locals: src: GUESS (confidence: medium) (named from their use)
-// sub_14067a7e0 -- (self, float dt): per-frame character-state update for an actor whose process record (+0x60) is in
-// state 7 and which has a parent/cell object (vfunc +0x380).  Roughly, in order:
-//   * dt >= 900 -> sub_140727240(rec, 1) and bail;
-//   * clear the "sit-down" request bit (flag 0x40 of +0x204), firing the TESActionData (action 0x4d via
-//     sub_140154440) for movement-types 0xe00000/0x1000000;  sub_140691b20 / sub_1406b5520;
-//   * record bookkeeping on the high-process object (sub_140722110): the ground-contact cache (+0x31d/+0x314/+0x318)
-//     and sub_141064c90 with the camera vector from sub_1408f89b0;  sub_140727550; sub_140424410 gates;
-//   * sound handle upkeep for the actor's list at +0x70 (sub_140164b80 / sub_1401612a0 / sub_140cc9xxx);
-//   * the "carry"/"AI-driven" flag (+0x160) vs sub_1403ccaa0, firing action 2 when it changes;
-//   * the swim/fall state machine on the character controller's value waterDepth = sub_140685c30((TESObjectREFR*)(...)): thresholds 0.01 / 0.7 /
-//     0.875 drive flags in +0xe8 / +0x204 / the process record (+0x218, +0x21c, +0x25c, +0x240), the drowning/splash
-//     sounds ("NPCHumanDrowning", "CWaterHumanoid"), the splash particle (sub_1404aeaf0) and fall/land actions;
-//   * finally the head-tracking part for movement-type 0x200000 and the bookkeeping at LABEL_121d.
-// Written from the asm (labels are the retail offsets).  Hex-Rays drops many xmm arguments here; see the calls.
+// sub_14067a7e0: Does the actor's update for one frame.
 void Actor::Update_14067a7e0(float dt) {
     SKD_FN(14067a7e0);
     AIProcess* rec;  // rbx / v3 = ((char*)this)[0xf8]
@@ -2364,7 +2347,7 @@ L1270:
 }
 
 // sub_1406861a0  name: Actor::GetNormalizedAcceleration  // src: LE_MAP (matched by hand, confidence: medium: object order, body, callers; Actor::GetNormalizedAcceleration: 1 divided by the race's acceleration rate, 1 for a rate near 0)
-// sub_1406861a0 -- 1.0 / (float at (*(self+0x1f8))+0x120), or 1.0 when null or |value| <= DAT_1417ed698.
+// sub_1406861a0: Returns 1 divided by the race's acceleration, or 1.
 float Actor::GetNormalizedAcceleration() {
     SKD_FN(1406861a0);
     TESRace* race = this->race;
@@ -2377,7 +2360,7 @@ float Actor::GetNormalizedAcceleration() {
 }
 
 // sub_1406861e0  name: Actor::GetNormalizedDeceleration  // src: FO4_PDB (order: between 1406861a0 and 140686220; position, no other candidate close, 2 direct neighbours paired; FO4 size 42, here 52)
-// sub_1406861e0 -- 1.0 / (float at (*(self+0x1f8))+0x124), or 1.0 when null or |value| <= DAT_1417ed698.
+// sub_1406861e0: Returns 1 divided by the race's deceleration, or 1.
 float Actor::GetNormalizedDeceleration() {
     SKD_FN(1406861e0);
     TESRace* raceData = this->race;  // src: GUESS (medium) race-object base pointer, read at +0x124
@@ -2390,7 +2373,7 @@ float Actor::GetNormalizedDeceleration() {
 }
 
 // sub_140686220  name: Actor::GetNormalizedAngleAcceleration  // src: LE_MAP (matched by hand, confidence: medium: object order, body, callers; Actor::GetNormalizedAngleAcceleration: 1 divided by the race's angular acceleration rate, 1 for a rate near 0)
-// sub_140686220 -- 1.0 / (float at (*(self+0x1f8))+0x15c), or 1.0 when null or |value| <= DAT_1417ed698.
+// sub_140686220: Returns 1 divided by the race's angle acceleration, or 1.
 float Actor::GetNormalizedAngleAcceleration() {
     SKD_FN(140686220);
     TESRace* race = this->race;  // src: GUESS (medium) race record, field at +0x1f8
@@ -2404,13 +2387,7 @@ float Actor::GetNormalizedAngleAcceleration() {
 }
 
 // sub_140687080  name: Actor::EndInterruptPackage  // src: COMMONLIB (CommonLibSSE-po3)
-// sub_140687080 -- reference teardown/detach ("unload") for object `self` (ext = self->+0xf8, the extra-data block) under alloc-tag
-// scope 0x70. Unless `quick`, runs self->vfunc[0x6d0/8](); notifies sub_1406ea020/sub_1406f5180 (and the global tracker
-// DAT_1431df408), clears the cached (char*)DAT_143230778->+0x6c0 if it equals ext->+0x20, tells the world (sub_140790b40(sub_1406a5540(self))),
-// and for the owner (ext->+0x20, validated by sub_14049c4d0) switches on its type byte (+0x24): 0x17 decrements a counter (+0xf8);
-// 0x22 scans a linked list (sub_140164df0(self+0x70)) for the matching free node (target resolved like sub_14067ea40) and claims it;
-// 0x25/0x26 on the global player ref DAT_1431df300 call sub_1407559f0. Finally self->vfunc[0x58/8](0), sub_1406e99e0/sub_1406eac50,
-// sub_1406e8240 if nothing else owns it, and for type 0x18 self->vfunc[0x250/8]() -> sub_1403a7de0(r, self, 3, true). Compile: -EHs + AutoMemContext.
+// sub_140687080: Ends the interrupt package: dialogue, alert state and the rest, and picks a new package.
 void Actor::EndInterruptPackage(char quick) {
     SKD_FN(140687080);
     AutoMemContext tag(MC_AI_HIGH);
@@ -2478,15 +2455,7 @@ done:
 
 // sub_140689370  name: Actor::Move  // src: COMMONLIB (vtable slot 0xc8: virtual bhkCharacterController* Move(float a_arg2, const NiPoint3& a_position))
 // locals: src: GUESS (confidence: medium) (named from their use)
-// sub_140689370 -- (self, float dt, float* delta): apply a movement delta to an actor whose havok character-proxy
-// record (sub_140722110(self[0xf8]), "rec") exists.  Without self[0x68] the position is just pushed to the rec
-// (vfunc +0x18, pos * 0.0142875).  Otherwise: sanitise the delta (and self+0x48 rotation) with sub_140edbd10, gather
-// per-body callbacks (sub_1406bb800 over rec[0x2f8], 0x40-byte entries with a live +0x38), decide whether the
-// proxy-driven path applies (flag A: class flag 0x200 or movement type 0x1200000) and hand the rotated delta to
-// the proxy (vfunc +0x10 reads its velocity, sub_141065c60 / sub_141064d20 / sub_141066290 apply the motion block
-// SD {dt, rot[3], vel[3], f, b}), updating swimming/fall sounds & actions, the standing check
-// (sub_1401a53d0) and finally vfunc +0x548 (set position).  Returns rec (or 0).
-// Written from the asm; labels are retail offsets.
+// sub_140689370: Moves the actor by one frame's displacement through its character controller.
 void* Actor::Move(float dt, float* moveDelta /* src: GUESS (medium) */) {
     SKD_FN(140689370);
     float pos[3];  // [rsp+0x30] src: GUESS (medium) actor position copy
@@ -3771,14 +3740,8 @@ unsigned int Actor::InitiateDialogue(Actor* target, PackageLocation* loc1, Packa
 
 // sub_14068fb70  name: Actor::InitiateAlarm  // src: FO4_PDB (order: between 14068fb00 and 140690420; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 2155, here 2203)
 // locals: src: GUESS (confidence: low) (named from their use)
-// sub_14068fb70 -- hand the AI process of actor param_1 off to a new package/activity for the target
-// param_2 (optional cell param_5), under module-TLS tag 0x70. Bails early for busy/locked states. For
-// a "leave/evacuate" package it detaches the actor from its current location owner (swapping 0x60
-// linkage, notifying via vfuncs 0x5b8/0x5b0), dynamic_casts the current package to FleePackage
-// (sub_1415a97da with TESPackage->FleePackage descriptors) to seed the flee target, then builds and
-// installs a fresh package object (sub_14010b9f0 alloc + sub_1407b7e70 ctor, flags from the old one),
-// wires its target data (sub_1404a3370/sub_1404a5820 lists) and activates it (vfunc 0x6f8,
-// sub_1406e9750). All temporary refs use the intrusive +0x28 counter (last ref -> vtable[1] @+0x20).
+// sub_14068fb70: Starts the alarm reaction with a package that fits: responding to, fleeing from or watching the
+// source.
 void Actor::InitiateAlarm(long long sourceRef /* src: GUESS (low) */, unsigned flags /* src: GUESS (low) */, char allowRedirect /* src: GUESS (low) */, long long* targetActor /* src: GUESS (medium) */) {
     SKD_FN(14068fb70);
     unsigned saved = tls_memContext;
@@ -4919,7 +4882,7 @@ void Actor::FinishLoadGame(BGSLoadFormBuffer* a2__p) {
 }
 
 // sub_1406aef60  name: Actor::IsBlocking  // src: COMMONLIB (CommonLibSSE-po3)
-// sub_1406aef60 -- local byte=0; obj=this+0x38; obj->vf[0x90](obj, sub_1401544f0()+0x2b8, &byte); return byte.
+// sub_1406aef60: Says whether the actor is blocking, from its animation graph.
 char Actor::IsBlocking() {
     SKD_FN(1406aef60);
     char isBlocking = 0;  // src: GUESS (medium) out-parameter of the virtual query
@@ -4930,7 +4893,7 @@ char Actor::IsBlocking() {
 }
 
 // sub_1406aefa0  name: Actor::IsMoving  // src: COMMONLIB (CommonLibSSE-po3)
-// sub_1406aefa0 -- bool: this->+0x150 -> vf[0x18](&DAT_143350af0) -> p; p->vf[8]() (float) >= 5.0f.
+// sub_1406aefa0: Says whether the actor moves at 5 units or more per second.
 bool Actor::IsMoving() {
     SKD_FN(1406aefa0);
     MovementControllerNPC* movementController = this->movementController;
@@ -5021,13 +4984,7 @@ bool Actor::InitializeAnimationGraphVariables(char** graphHandle /* src: GUESS (
 }
 
 // sub_1406b1ab0  name: Actor::ProcessEvent  // src: LE_MAP (by vtable slot, confidence: high: slot 0x1 of BSTEventSink<BSTransformDeltaEvent>; the LE vtable of the class has the same number of slots and this function there)
-// sub_1406b1ab0 -- secondary-base thunk-sized worker (this = actor+0xd0): apply the transform `a2` (rot 3x3 floats
-// + translation at [9..11]) to the actor's collision proxy record (rdi = sub_140722110(this->0x28 handle)): extract
-// euler angles (sub_140edf800), rebuild the proxy's local rotation (Rz of the actor yaw when flags 0x1c0000 are 0 /
-// 0x140000, else the transposed sub_14120e350 matrix), push position / euler into the proxy (1407023e0, 1407024f0,
-// 140702430, 140702470); then, if the actor is in the world (sub_140687c20) and the sub-object at this-0x98
-// resolves a reference (vcall +0x10) fetch its node-transform under the node's spinlock (+0xa0, tag 0x3a) and
-// write the proxy / actor from it (vcall +0x18 of rdi, 1402f0e20, 1402f0ef0). The ref is released at the end.
+// sub_1406b1ab0: Applies the ragdoll's transform to the actor's character controller and position.
 long long Actor::ProcessEvent(float* transform /* src: GUESS (medium) */) {
     SKD_FN(1406b1ab0);
     const WholeObject<Actor, 0xD0> self(this);  // called through the BSTEventSink<BSTransformDeltaEvent> part at D0

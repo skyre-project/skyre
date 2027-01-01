@@ -1154,7 +1154,8 @@ InventoryMenu* InventoryMenu::DeletingDtor(unsigned int freeFlags /* src: GUESS 
 }
 
 // sub_140943f20  name: InventoryMenu::ItemSelect  // src: EXE (FxDelegate callback "ItemSelect" registered by sub_140943850, vtable slot of that class)
-// sub_140943f20: Selects the highlighted item; with PC controls, only for the expected argument.
+// sub_140943f20: Selects the highlighted item; under PC controls the movie's number picks the hand: 0 right, 1 left, and any
+// other number does nothing.
 // static
 long long InventoryMenu::ItemSelect(FxDelegateArgs* self /* src: GUESS (low) */) {
     SKD_FN(140943f20);
@@ -1587,7 +1588,7 @@ void InventoryMenu::RequestItemCardInfo() {
 }
 
 // sub_140943ed0  name: InventoryMenu::CloseTweenMenu  // src: EXE (FxDelegate callback "CloseTweenMenu" registered by sub_140943850, vtable slot of that class)
-// sub_140943ed0: Opens the tween menu again and marks the menu as closing.
+// sub_140943ed0: Closes the tween menu and marks the menu as closing.
 void InventoryMenu::CloseTweenMenu() {
     SKD_FN(140943ed0);
     FxDelegateArgs* self /* src: GUESS (medium) */ = (FxDelegateArgs*)this;

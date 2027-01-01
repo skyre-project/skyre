@@ -2622,7 +2622,8 @@ char* TESObjectREFR::sub_1402754e0() {
 }
 
 // sub_1402dd3e0  name: TESObjectREFR_Util::ExistInSameSpace  // src: LE_MAP (?ExistInSameSpace@TESObjectREFR_Util@@YA_NPBVTESObjectREFR@@0_N@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_1402dd3e0: Says whether two references have the same base object.
+// sub_1402dd3e0: Says whether two references are in the same place: the same interior cell, or, outdoors, the same parent world
+// space.
 bool TESObjectREFR::IsSameBaseObject(long long* ref2__p /* src: GUESS (medium) */, char flag /* src: GUESS (low) */) {
     TESObjectREFR* ref2 = (TESObjectREFR*)ref2__p;
     SKD_FN(1402dd3e0);
@@ -4149,7 +4150,8 @@ void TESObjectREFR::AddObjectToContainer(TESBoundObject* object /* src: GUESS (h
 
 // sub_1402e8b90  name: TESObjectREFR::GetLookingAtLocation  // src: COMMONLIB (vtable slot 0x5b: virtual NiPoint3 GetLookingAtLocation() const)
 // locals: src: GUESS (confidence: medium) (named from their use)
-// sub_1402e8b90: Returns the point the reference looks at: above the middle of its bounds.
+// sub_1402e8b90: Returns the point to look at on the reference: the center of the bound of its 3D, or else the middle of its
+// own bounds.
 float* TESObjectREFR::GetLookingAtLocation(float* outLocation /* src: GUESS (medium) */) {
     SKD_FN(1402e8b90);
   NiAVObject* node;
@@ -6739,7 +6741,8 @@ void* TESObjectREFR::SaveGameTest() {
 }
 
 // sub_1402f3b70  name: TESObjectREFR::GetCurrentLocation  // src: COMMONLIB (CommonLibSSE-po3)
-// sub_1402f3b70: Returns the location the reference is in: the player's current one, or that of its cell.
+// sub_1402f3b70: Returns the location the reference is in: for the player the current location, else that of its cell or,
+// outdoors, of its position.
 BGSLocation* TESObjectREFR::GetCurrentLocation() {
     SKD_FN(1402f3b70);
   // player (formID 0x14) uses the global player location
@@ -7813,7 +7816,7 @@ struct ReferenceOfHandle : refhandle::ReferencePointer {
 }
 
 // sub_140300740  name: TESObjectREFR::SetOwner  // src: COMMONLIB (CommonLibSSE-po3)
-// sub_140300740: Sets the owner of the reference and of the door on the other side.
+// sub_140300740: Sets the owner of the reference and clears the owner of the door on the other side.
 void TESObjectREFR::SetOwner(TESForm* a /* src: GUESS (low) */) {
     SKD_FN(140300740);
     ExtraDataList_SetOwnership(&this->extraList, a);

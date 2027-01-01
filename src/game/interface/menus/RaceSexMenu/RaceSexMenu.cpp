@@ -1853,7 +1853,8 @@ char RaceSexMenu::ProcessThumbstick(ButtonEvent* event) {
 }
 
 // sub_1409718d0  name: RaceSexMenu::ChangeName  // src: COMMONLIB (CommonLibSSE-po3)
-// Gives the player the entered name and shows it in the menu.
+// Gives the player the entered name, shows it in the menu, sends the name changed event and starts closing the
+// menu.
 void RaceSexMenu::ChangeName(const char* name /* src: GUESS (high) */) {
     SKD_FN(1409718d0);
     RaceSexMenu* self /* src: GUESS (medium) */ = this;
@@ -2218,7 +2219,8 @@ long long RaceSexMenu::ChangeHeadPreset_14096ae30(char flag /* src: GUESS (mediu
 }
 
 // sub_14096b480  name: RaceSexMenu::ProcessButton  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x7 of MenuEventHandler; CommonLib's name; its number is 0x5: this build has two more slots here, the order follows from the event types the functions read)
-// Notes a sideways mouse drag or stick press that should turn the character.
+// On a button press with the cursor past 45 percent of the width, sets the flag that lets the character turn;
+// clears it on release.
 bool RaceSexMenu::ProcessButton_14096b480(void* buttonEvent__p) {
     SKD_FN(14096b480);
     const WholeObject<RaceSexMenu, 0x30> self(this);  // called through the MenuEventHandler part at 30

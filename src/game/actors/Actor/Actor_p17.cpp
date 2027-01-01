@@ -588,7 +588,7 @@ unsigned char Actor::MatchScrapName(TESIdleForm* source /* src: GUESS (medium) *
 }
 
 // sub_140420a20  name: Actor::GetScaledValue  // src: GUESS (confidence: low) (returns a global float constant times a helper's result; no callers or names to confirm)
-// sub_140420a20: returns DAT_1420aa460 * sub_140420900(a1, a2) as float.
+// sub_140420a20: Returns the value multiplied by the swimming speed factor.
 float Actor::GetScaledValue(float arg /* src: GUESS (low) */) {
     SKD_FN(140420a20);
     float value = sub_140420900(this, arg);  // src: GUESS (medium)
@@ -596,8 +596,8 @@ float Actor::GetScaledValue(float arg /* src: GUESS (low) */) {
 }
 
 // sub_140547910  name: AnimationSystemUtils::GetClipInfoFromEvent  // src: GUESS (confidence: high) (TESObjectREFR overload: fetches the graph manager and forwards to the manager overload of the same name)
-// sub_140547910 -- fetch a counted object through the provider at +0x38 (virtual +0x10 fills an out ref), and if present
-// run sub_140547a50(obj, id, a, b) on it; the ref is released on exit. Returns the result (0 when nothing fetched).
+// sub_140547910: Looks up the clip information of an event in the actor's animation graph; returns 0 without a
+// graph.
 unsigned char Actor::GetClipInfoFromEvent(void* ctx__p, unsigned id /* src: GUESS (low) id forwarded to callee */, clib::BSScrapArray<void>* extra /* src: GUESS (low) passed through to callee */) {
     SKD_FN(140547910);
     Opaque_140547910_ctx* ctx /* src: GUESS (low) passed through to callee */ = (Opaque_140547910_ctx*)ctx__p;
@@ -610,7 +610,7 @@ unsigned char Actor::GetClipInfoFromEvent(void* ctx__p, unsigned id /* src: GUES
 }
 
 // sub_1405d18b0  name: MagicTarget::IsTakingHealthDamageFromActiveEffect  // src: FO4_PDB (?IsTakingHealthDamageFromActiveEffect@MagicTarget@@QEAA_NXZ, best candidate within its source file (tools: small pool), confidence: medium: score 9.3, 3.4 above the next one)
-// Walks a linked list from a1->vfunc[0x38]() calling a local functor per item; returns its flag byte.
+// Says whether one of the active effects causes damage.
 unsigned char Actor::VisitActiveEffects() {
     SKD_FN(1405d18b0);
     EffectsFunctor visitor;  // src: GUESS (medium)
@@ -636,7 +636,7 @@ unsigned int Actor::FightsInWater() {
 }
 
 // sub_1406744d0  name: Actor::IsFightingOrAlarmed  // src: FO4_PDB (order: between 1406742a0 and 1406746d0; same size, bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 105, here 105)
-// sub_1406744d0 -- vf(0x718) true, or the attached controller's owner has type byte 0x15
+// sub_1406744d0: Says whether the actor is in combat or runs an alarm package.
 bool Actor::IsFightingOrAlarmed() {
     SKD_FN(1406744d0);
     bool r = false;
@@ -652,7 +652,7 @@ bool Actor::IsFightingOrAlarmed() {
 }
 
 // sub_140674640  name: Actor::IsAllowedToFall  // src: FO4_PDB (order: between 1406742a0 and 1406746d0; bytes alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 130, here 127)
-// Returns true if the object reached via this->[0xf8]->[0x20] (or the this+0x70 fallback) has flag bit 19 set.
+// Says whether the package of the actor allows it to fall.
 bool Actor::IsAllowedToFall() {
     SKD_FN(140674640);
     Struct_140674640_flagObj* flagObj = (Struct_140674640_flagObj*)this->currentProcess;  // src: GUESS (low) (object whose +0x20 holds the flagged target)
@@ -666,8 +666,7 @@ bool Actor::IsAllowedToFall() {
 }
 
 // sub_1406746d0  name: Actor::IsWaiting  // src: FO4_PDB (Actor::IsWaiting, Diaphora partial match (Same rare KOKA hash, ratio 0.868), agrees with candidate rank 1)
-// sub_1406746d0 -- if self->+0xf8 and sub_1406e9a80() give an object whose +0xd8 index != -1: return true unless (flag +0x22 bit0 clear and
-// the table PTR_DAT_1420b7dc0[idx][sub_1406e9ab0(self->+0xf8)] != 0xc). Else false.
+// sub_1406746d0: Says whether the running package is at a waiting step.
 bool Actor::IsWaiting() {
     SKD_FN(1406746d0);
     AIProcess* process = (AIProcess*)(*(long long*)&this->currentProcess);  // src: GUESS (medium)
@@ -688,8 +687,7 @@ bool Actor::IsWaiting() {
 }
 
 // sub_140674750  name: Actor::IsEating  // src: FO4_PDB (Actor::IsEating, Diaphora partial match (Same rare KOKA hash, ratio 0.806), agrees with candidate rank 1)
-// sub_140674750 -- returns (not sub_1407235c0()) && rec->+0x20 with byte +0x24 == 3 and the
-// indexed table entry (*(PTR_DAT_1420b7dc0 + idx*8))[i] == 5; otherwise the first flag.
+// sub_140674750: Says whether the actor is eating.
 unsigned long long Actor::IsEating() {
     SKD_FN(140674750);
     if (this->currentProcess == nullptr) return 0;
@@ -705,9 +703,7 @@ unsigned long long Actor::IsEating() {
 }
 
 // sub_140674890  name: Actor::IsFalling  // src: FO4_PDB (?IsFalling@Actor@@QEAA_NXZ, matched within its source file (tools: small pool), confidence: medium: score 15.2, gap 12.2)
-// sub_140674890 -- predicate: the object at self+0xf8 (when present) resolves via sub_140722110 to a
-// sub-object whose state at +0x1e0 reports 2 (sub_140b97880); then compare its float at +0x98 (scaled)
-// against the negated global threshold.
+// sub_140674890: Says whether the actor is in the air and moving down faster than the threshold.
 bool Actor::IsFalling() {
     SKD_FN(140674890);
     AIProcess* process = this->currentProcess;  // src: GUESS (medium)
@@ -720,7 +716,7 @@ bool Actor::IsFalling() {
 }
 
 // sub_140674920  name: Actor::IsSurfacing  // src: FO4_PDB (order: between 140674750 and 140674970; same size, bytes alike, no other candidate close, callees or strings agree; FO4 size 63, here 63)
-// sub_140674920: returns true if self->+0xf8 resolves (via sub_1406e9a80) to an object with byte +0x24 == 0x1D
+// sub_140674920: Says whether the running package is the one for coming to the surface.
 bool Actor::IsSurfacing() {
     SKD_FN(140674920);
     bool result = false;  // src: GUESS (high)
@@ -736,10 +732,7 @@ bool Actor::IsSurfacing() {
 }
 
 // sub_140674dc0  name: Actor::CalculateIsFacingActor  // src: LE_MAP (?CalculateIsFacingActor@Actor@@QBE_NPAVTESObjectREFR@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_140674dc0 -- turn-angle check: with the actor-like object o = sub_140727440(self->+0xf8): delta = a2->pos(+0x54) - o->pos(+0xa0); heading error =
-// sub_140edbe70(delta) - (angle from sub_140edf800(o+0x7c, ...)), wrapped to [-pi,pi]; threshold DAT_14209ff68 (or DAT_14209ff80 when the
-// +0x150 interface's vtbl[1]() >= 5.0); if |err in degrees| > threshold and self flag (+0xe8 bit22): ask self+0x38 vtbl[0x12](&flag) when permitted;
-// return !flag. Default true.
+// sub_140674dc0: Says whether the actor's head faces the target within the allowed angle.
 bool Actor::CalculateIsFacingActor(TESObjectREFR* target /* src: GUESS (medium) */) {
     SKD_FN(140674dc0);
     long long process = (long long)this->currentProcess;  // src: GUESS (medium)
@@ -794,7 +787,8 @@ bool Actor::CalculateIsFacingActor(TESObjectREFR* target /* src: GUESS (medium) 
 }
 
 // sub_140675840  name: Actor::CanSkipActorUpdate  // src: FO4_PDB (order: between 140675770 and 140675930; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 233, here 193)
-// sub_140675840: actor-like bool check: gate on sub_1402e5a50, state checks, virtual dispatch, then sub_1414e68f0 test.
+// sub_140675840: Says whether the update of the actor can be skipped, mainly when it is out of view and doing
+// nothing that matters.
 bool Actor::CanSkipActorUpdate() {
     SKD_FN(140675840);
     TESObjectREFR* ref /* src: GUESS (medium) */ = this;
@@ -870,7 +864,7 @@ fail:
 }
 
 // sub_140676030  name: Actor::RemoveFarSkinObject  // src: LE_MAP (matched by hand, confidence: medium: object order, body, callers; Actor::RemoveFarSkinObject: in the exe before DoMoveToHigh as in the .obj; frees the far skin and queues the actor's own model again; the changes between process levels call it)
-// sub_140676030 -- if linked ref set and eligible: run vcall 0x2b0 on the 0x210 child, clear link flag, then notify
+// sub_140676030: Removes the actor's far skin object and queues the 3D to load again.
 void Actor::RemoveFarSkinObject() {
     SKD_FN(140676030);
     char tmp[8];  // src: GUESS (low) scratch buffer passed to the vcall
@@ -1012,7 +1006,7 @@ long long Actor::GetClassFullName() {
 }
 
 // sub_140676760  name: Actor::GetRaceFullName  // src: FO4_PDB (order: between 140676140 and 1406768e0; same size, bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 63, here 63)
-// sub_140676760: returns virtual string from a1->[0x1f8] (slot 5) if slot 4 succeeds, else &DAT_141b58020.
+// sub_140676760: Returns the full name of the race, or an empty string.
 const char* Actor::GetRaceFullName() {
     SKD_FN(140676760);
     // sub-object at +0x1f8 is not named in the Actor header yet, so it stays a raw offset
@@ -1023,7 +1017,7 @@ const char* Actor::GetRaceFullName() {
 }
 
 // sub_140677c40  name: Actor::GetKillQueued  // src: FO4_PDB (?GetKillQueued@Actor@@QEBA_NXZ, matched within its source file (tools: small pool), confidence: medium: score 13.2, gap 6.7)
-// sub_140677c40 -- if this->+0xf8 non-null and sub_140727f20(ptr) is true, return true; else false.
+// sub_140677c40: Says whether a kill is queued for the actor.
 bool Actor::GetKillQueued() {
     SKD_FN(140677c40);
     AIProcess* process = this->currentProcess;  // src: GUESS (low)
@@ -1256,7 +1250,7 @@ void Actor::DropAddOnObjects() {
 }
 
 // sub_140678a50  name: Actor::RecalcLeveledActor  // src: LE_MAP (matched by hand, confidence: medium: object order, body, callers; Actor::RecalcLeveledActor: takes the original base of a levelled actor again and calculates a new one; called when references are reset)
-// Conditional state transition on a1 (vtable dispatch at +0x420), returns 1 on success, 0 otherwise.
+// Rebuilds a levelled actor from its template when it should reset; returns whether it did.
 char Actor::RecalcLeveledActor(unsigned int stateFlags /* src: GUESS (low) */) {
     SKD_FN(140678a50);
     // this[8] holds the currently active target; the new one must differ from it
@@ -1357,7 +1351,7 @@ bool Actor::IsAIProcessActive() {
 }
 
 // sub_140679330  name: Actor::IsCurrentProcessTargetOfClass  // src: GUESS (confidence: low) (gates on state bits at +0xC8, resolves process handle via GetSmartPointer, classifies target as 1/2/)
-// sub_140679330: check flags at +0xC8, resolve object at +0xF8, classify via predicates (1/2/4), compare with a2, release ref.
+// sub_140679330: Says whether the furniture the actor uses is of the given class.
 bool Actor::IsCurrentProcessTargetOfClass(int expectedClass /* src: GUESS (medium) */) {
     SKD_FN(140679330);
     // Bits 0x3C000 of the actor state gate the whole check.
@@ -1394,8 +1388,7 @@ bool Actor::IsCurrentProcessTargetOfClass(int expectedClass /* src: GUESS (mediu
 }
 
 // sub_140679460  name: Actor::IsInSittingSleepingState  // src: LE_MAP (matched by hand, confidence: medium: object order, body, callers; Actor::IsInSittingSleepingState: sit/sleep state 3 (sitting) or 7 (sleeping), not for one who rides unless the parameter asks for it; LE signature bool (bool))
-// sub_140679460 -- true when the object (flags at +0xc8, mask 0x3c000) is in state 0xc000 or
-// 0x1c000, unless `force` is clear and sub_140285a30((Actor*)()) vetoes it.
+// sub_140679460: Says whether the actor is sitting or sleeping.
 bool Actor::IsInSittingSleepingState(char force /* src: GUESS (medium) skip the veto check when set */) {
     SKD_FN(140679460);
     if (force == 0) {
@@ -1439,7 +1432,7 @@ void Actor::StartFurnitureScaleAnim(float magnitude /* src: GUESS (medium) */) {
 }
 
 // sub_140679bc0  name: Actor::RestoreFullHealthAndConditions  // src: FO4_PDB (?RestoreFullHealthAndConditions@Actor@@QEAAXXZ, best candidate within its source file (tools: small pool), confidence: medium: score 9.2, 4.0 above the next one)
-// sub_140679bc0: if !sub_1401c2280(global) and sub_1406c5440(a1,2,0x18) < 0, tail-call sub_1406c47f0(a1,0x18,1.0f - r).
+// sub_140679bc0: Restores the health damage of the actor to full.
 void Actor::RestoreFullHealthAndConditions() {
     SKD_FN(140679bc0);
     if (!TESDataHandler_GetClearingData(g_pTESDataHandler)) {
@@ -1449,7 +1442,7 @@ void Actor::RestoreFullHealthAndConditions() {
 }
 
 // sub_140679c20  name: Actor::GetAggression  // src: GUESS (confidence: high) (AIDATA_GAME_DATA of CommonLib: bits 0-1 aggression; the function returns them from the actor base's TESAIForm)
-// sub_140679c20: returns (uint8)sub_1401de960(*(this+0x40) + 0xB0)
+// sub_140679c20: Returns the aggression of the base actor.
 __int64 Actor::GetAggression() {
     SKD_FN(140679c20);
     // data (OBJ_REFR) sits at 0x40; its first pointer field is dereferenced, then +0xB0 is passed on
@@ -1464,7 +1457,7 @@ __int64 Actor::GetConfidence() {
 }
 
 // sub_140679c80  name: Actor::GetActorBaseEnergyLevel  // src: LE_MAP (matched by hand, confidence: medium: object order, body, callers; Actor::GetActorBaseEnergyLevel: gives the energy level of the AI data of the actor's base; the sandbox procedures compare it)
-// sub_140679c80 -- returns sub_1401deb20(this->+0x40 + 0xb0) as a byte.
+// sub_140679c80: Returns the energy level of the base actor.
 unsigned int Actor::GetActorBaseEnergyLevel() {
     SKD_FN(140679c80);
     TESObjectREFR* self = this;
@@ -1472,14 +1465,14 @@ unsigned int Actor::GetActorBaseEnergyLevel() {
 }
 
 // sub_140679cd0  name: Actor::GetMood  // src: GUESS (confidence: high) (AIDATA_GAME_DATA of CommonLib: bits 15-17 mood; the function returns them from the actor base's TESAIForm)
-// sub_140679cd0: returns sub_1401debb0(*(this+0x40) + 0xB0) zero-extended from a byte.
+// sub_140679cd0: Returns the mood of the base actor.
 unsigned long long Actor::GetMood() {
     SKD_FN(140679cd0);
     return (unsigned char)sub_1401debb0((char*)&static_cast<TESAIForm&>(*(TESActorBase*)this->data.objectReference));
 }
 
 // sub_140679d00  name: Actor::GetSpeedMult  // src: LE_MAP (?GetSpeedMult@Actor@@QBEMXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_140679d00 -- v = self->+0xb8 vtbl[1](0x1e); r = |v| * 0.01; return r == 0 ? 1.0 : r.
+// sub_140679d00: Returns the speed multiplier from the actor value, 1 when it is 0.
 float Actor::GetSpeedMult() {
     SKD_FN(140679d00);
     float actorValue = (&static_cast<ActorValueOwner&>(*this))->GetActorValue(0x1e);  // src: GUESS (medium)
@@ -1526,7 +1519,7 @@ int Actor::UpdateMovement_ResetBumpTimer() {
 }
 
 // sub_14067d8c0  name: Actor::ShouldSaveAnimationData  // src: FO4_PDB (order: between 14067d590 and 14067e830; same size, bytes alike, no other candidate close; FO4 size 99, here 99)
-// sub_14067d8c0: flag-gated virtual predicate on a1 using global DAT_143223e18 (+0x340 bit 2).
+// sub_14067d8c0: Says whether the animation state should be saved, on saving or on unloading.
 char Actor::ShouldSaveAnimationData() {
     SKD_FN(14067d8c0);
     TESObjectREFR* self /* src: GUESS (high) */ = this;
@@ -1545,7 +1538,7 @@ char Actor::ShouldSaveAnimationData() {
 }
 
 // sub_14067de90  name: Actor::ClearAttackStates  // src: FO4_PDB (?ClearAttackStates@Actor@@QEAAXXZ, best candidate within its source file (tools: small pool), confidence: low: score 7.9, 4.7 above the next one)
-// Clears flag bits at +0xc8 and +0x204, calls vtable slot 0xa8 on the subobject at +0xc0, returns its result.
+// Clears the attack state of the actor, its move mode and one of its flags.
 long long Actor::ClearAttackStates() {
     SKD_FN(14067de90);
     this->actorState1.lifeState &= 0x0FFFFFFFu;
@@ -1556,7 +1549,7 @@ long long Actor::ClearAttackStates() {
 }
 
 // sub_14067e300  name: Actor::UpdateQueuedScenegraph  // src: FO4_PDB (order: between 14067d590 and 14067e830; bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 48, here 46)
-// sub_14067e300: if flag bit0 at +0xE8 is set, call sub_1406afef0, clear the bit, return true; else false.
+// sub_14067e300: Updates the scene graph if that was put off; returns whether it did.
 char Actor::UpdateQueuedScenegraph() {
     SKD_FN(14067e300);
     // boolBits is read as a byte here; keep the byte access to preserve the emitted code
@@ -1568,13 +1561,7 @@ char Actor::UpdateQueuedScenegraph() {
 }
 
 // sub_140690eb0  name: Actor::IsAngryWithPlayer  // src: FO4_PDB (Actor::IsAngryWithPlayer, Diaphora partial match (Same nodes, edges, loops and strongly connected components, ratio 0.860), agrees with candidate rank 1)
-// sub_140690eb0 -- is this actor's stolen/owned-item situation "enough" to trigger a crime check?
-//   Always true when flag bit 11 of +0x204 is set. With bit 30 of +0xe8 set: compare the player's
-//   two counts against the target (vfuncs +0x958/+0x960) with the thresholds DAT_1420a0808 /
-//   DAT_1420a07f0. Otherwise: true if the target passes sub_1403b4a90; else, unless the actor's
-//   current package type is 0x22/0x23, sum the values (sub_1407b7de0) of the inventory entries
-//   owned by the actor's handle (sub_1407b7180) until DAT_1420a8eb8 is reached -- then flag the
-//   player (+0xe8 |= 0x8000) and return true.
+// sub_140690eb0: Says whether the actor is angry enough with the player to act against them.
 bool Actor::IsAngryWithPlayer() {
     SKD_FN(140690eb0);
     bool result = false;  // src: GUESS (high) (returned directly)
@@ -1631,7 +1618,8 @@ bool Actor::IsAngryWithPlayer() {
 
 // sub_1409d19f0  name: Actor::CalculateLOS  // src: COMMONLIB (CommonLibSSE-po3)
 // locals: src: GUESS (confidence: medium) (named from their use)
-// sub_1409d19f0: checks actor/character form and dispatches to sub_14074bbe0 or sub_1406a2400.
+// sub_1409d19f0: Says whether the actor has line of sight to the reference: computed for the player, from
+// detection for other actors.
 unsigned char Actor::CalculateLOS_1409d19f0(TESObjectREFR* reference, bool* out /* src: GUESS (medium) */) {
     SKD_FN(1409d19f0);
     char* object /* src: GUESS (low) */ = (char*)this;  // src: GUESS (confidence: low) (read off the code: a2 -> TESObjectREFR)

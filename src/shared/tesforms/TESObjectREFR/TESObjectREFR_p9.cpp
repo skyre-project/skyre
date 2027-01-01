@@ -709,7 +709,7 @@ void* TESObjectREFR::GetLinkedObjectOfType() {
 }
 
 // sub_140164540  name: TESObjectREFR::GetAttachedWeaponBase  // src: GUESS (confidence: low) (fetches sub-object by id 0x21, follows +0x10 pointer, returns it only if type byte is 0x0B)
-// sub_140164540 (SkyrimSE.exe 1.7.104.0): Returns the base form of the attached weapon, or null.
+// Returns the owner from the ownership extra data when it is a faction, else null.
 void* TESObjectREFR::GetAttachedWeaponBase() {
     SKD_FN(140164540);
     ExtraOwnership* holder = (ExtraOwnership*)BaseExtraList_GetExtraByType(this, 0x21);  // src: GUESS (low)

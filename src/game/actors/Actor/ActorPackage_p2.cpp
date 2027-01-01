@@ -19,7 +19,7 @@ void ActorPackage::ResetAndReleaseHeldObject() noexcept {
 }
 
 // sub_1406e0620  name: ActorPackage::GetProcedureExecState  // src: FO4_PDB (order: between 1406e0300 and 1406e08a0; same size, bytes nearly identical, no other candidate close, 1 direct neighbour paired; FO4 size 19, here 19)
-// sub_1406e0620 -- call virtual slot 2 (+0x10) of the object at this+0x10, or 0 if none.
+// sub_1406e0620: Returns the execution state of the package's procedure data, or 0 without data.
 void* ActorPackage::GetProcedureExecState() {
     SKD_FN(1406e0620);
     PackageProcedureNodeState* self = (PackageProcedureNodeState*)this;

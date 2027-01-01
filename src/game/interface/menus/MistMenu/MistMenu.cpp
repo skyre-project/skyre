@@ -631,7 +631,7 @@ void MistMenu::AdvanceMovie(float seconds /* src: GUESS (high) */, unsigned time
 }
 
 // sub_140965180  name: MistMenu::PostDisplay  // src: COMMONLIB (vtable slot 0x6: void PostDisplay() override)
-// sub_140965180: Draws the mist with the menu's own render state, unless the loading screen covers it.
+// sub_140965180: Draws the mist with its own ambient colors; draws nothing when the effect is stopped and an item menu is open.
 long long MistMenu::PostDisplay(long long unusedArg /* src: GUESS (low) */) {
     SKD_FN(140965180);
     // loading overlay flag (the sub_ comment calls this a1+0x137)

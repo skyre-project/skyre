@@ -2634,7 +2634,7 @@ void PlayerCharacter::Resurrect(bool resetInventory, bool attach3D) {
 }
 
 // sub_14074a500  name: PlayerCharacter::IsInvulnerable  // src: COMMONLIB (vtable slot 0x4: virtual bool IsInvulnerable())
-// sub_14074a500: Says whether the player cannot be hurt, by a global switch, as a ghost or by the checks of any actor.
+// sub_14074a500: Says whether the player cannot be hurt: a global switch is on, or the player is a ghost.
 char PlayerCharacter::IsInvulnerable_14074a500() {
     SKD_FN(14074a500);
     const WholeObject<PlayerCharacter, 0xA0> self(this);  // called through the MagicTarget part at A0
@@ -3680,8 +3680,8 @@ int PlayerCharacter::ModCrimeGoldValue(TESFaction* faction /* src: GUESS (high) 
 
 // sub_140759040  name: PlayerCharacter::RemoveCrimeGoldValue  // src: COMMONLIB (vtable slot 0xb7: virtual void RemoveCrimeGoldValue(TESFaction* a_faction, bool a_violent, std::int32_t a_amount))
 // locals: src: GUESS (confidence: medium) (named from their use)
-// sub_140759040: Takes crime gold off the violent or non-violent amount of a faction, not below zero, and sends the crime gold
-// event.
+// sub_140759040: Adds the signed amount to the violent or non-violent crime gold of a faction and to its accumulated total,
+// neither below zero, and sends the crime gold event.
 void PlayerCharacter::RemoveCrimeGoldValue(TESFaction* faction /* src: GUESS (high) */, bool violent /* src: GUESS (high) */, int amount /* src: GUESS (high) */) {
     SKD_FN(140759040);
     if (!faction)
@@ -3904,7 +3904,8 @@ void PlayerCharacter::PayFine(TESFaction* faction, bool goToJail /* src: GUESS (
 }
 
 // sub_14075a890  name: PlayerCharacter::SetEscaping  // src: COMMONLIB (CommonLibSSE-po3)
-// sub_14075a890: Records whether the player is escaping; when asked, takes the payment for the pending crime gold first.
+// sub_14075a890: Records whether the player is escaping from jail; when asked, also adds the faction's escape crime gold, shows
+// the message and sends the jail escape event.
 void PlayerCharacter::SetEscaping(unsigned char escapingFlag /* src: GUESS (medium) */, char payNow /* src: GUESS (medium) */) {
     SKD_FN(14075a890);
     TESFaction* crimeRec = this->currentPrisonFaction;  // src: GUESS (medium)
@@ -3973,7 +3974,8 @@ long long PlayerCharacter::WeaponSwingCallBack_14075ac60() {
 
 // sub_14075ad40  name: PlayerCharacter::GetLookingAtLocation  // src: COMMONLIB (vtable slot 0x5b: NiPoint3 GetLookingAtLocation() const override)
 // locals: src: GUESS (confidence: medium) (named from their use)
-// sub_14075ad40: Returns where the player looks: a fixed point in first person, else the Character's answer.
+// sub_14075ad40: Returns where the player looks: in first person the camera's position raised by a fixed offset, else the
+// Character's answer.
 float* PlayerCharacter::GetLookingAtLocation(float* position /* src: GUESS (medium) */) {
     SKD_FN(14075ad40);
     char tmp[0x18];
@@ -4055,7 +4057,7 @@ void* PlayerCharacter::AdjustLocationForFirstPerson(float* origin /* src: GUESS 
 }
 
 // sub_14075c250  name: PlayerCharacter::DrinkPotion  // src: COMMONLIB (vtable slot 0x10f: virtual bool DrinkPotion(AlchemyItem* a_potion, ExtraDataList* a_extralist))
-// sub_14075c250: Drinks the potion; with one menu open also starts its spell.
+// sub_14075c250: Drinks the potion; while a menu pauses the game, also starts its spell.
 unsigned int PlayerCharacter::DrinkPotion_14075c250(AlchemyItem* potion /* src: GUESS (high) */, ExtraDataList* extralist /* src: GUESS (high) */) {
     SKD_FN(14075c250);
     unsigned char drank = this->Actor::DrinkPotion(potion, extralist);  // src: GUESS (medium) (bool result of Actor::DrinkPotion)
@@ -4818,7 +4820,8 @@ unsigned int PlayerCharacter::CheckValidTarget_140776c10(TESObjectREFR* target) 
 }
 
 // sub_140776c90  name: PlayerCharacter::UseAmmo  // src: COMMONLIB (vtable slot 0xd2: virtual std::uint32_t UseAmmo(std::uint32_t a_shotCount))
-// sub_140776c90: Returns what the Actor method leaves of the ammunition; a fixed count under a global switch.
+// sub_140776c90: Uses ammunition through the Actor method and picks new ammunition when none is left; under a global switch it
+// uses none and returns 100.
 unsigned int PlayerCharacter::UseAmmo(int shotCount /* src: GUESS (medium) */) {
     SKD_FN(140776c90);
     AIProcess* aiProcess = (AIProcess*)(*(long long*)&this->currentProcess);  // src: GUESS (confidence: medium)

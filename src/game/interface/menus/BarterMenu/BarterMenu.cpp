@@ -951,7 +951,7 @@ void BarterMenu::Accept(FxDelegateHandler__CallbackProcessor* a2__p) {
 }
 
 // sub_140901cc0  name: BarterMenu::OpenMenu  // src: COMMONLIB (CommonLibSSE-po3)
-// sub_140901cc0: Opens the menu for the merchant, unless a menu that pauses the game is already open.
+// sub_140901cc0: Opens the menu for the merchant, unless the pause menu is disabled at the moment.
 bool BarterMenu::OpenMenu() {
     SKD_FN(140901cc0);
     typedef bool (*TailFn)(char*, void*, int, void*);  // src: GUESS (medium) (tail-call signature)

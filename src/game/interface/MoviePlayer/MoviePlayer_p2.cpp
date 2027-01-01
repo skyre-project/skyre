@@ -320,7 +320,7 @@ void MoviePlayer::WaitForSequenceToBegin() {
 }
 
 // sub_1411b42e0  name: MoviePlayer::CalculateScale  // src: FO4_PDB (MoviePlayer::CalculateScale, exact hash of the masked bytes, unique on both sides)
-// sub_1411b42e0: Returns the scale from a screen size to the given size, horizontal or vertical.
+// sub_1411b42e0: Returns the screen width or height divided by the given size.
 float MoviePlayer::CalculateScale(unsigned int divisorIfFlag /* src: GUESS (low) */, unsigned int divisorElse /* src: GUESS (low) */, bool useFirstDivisor /* src: GUESS (medium) */) {
     SKD_FN(1411b42e0);
     BGSMoviePlayer* self = (BGSMoviePlayer*)this;

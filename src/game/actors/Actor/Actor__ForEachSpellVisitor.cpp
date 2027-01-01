@@ -21,7 +21,7 @@ Actor__ForEachSpellVisitor* Actor__ForEachSpellVisitor::Destruct_1406dabd0(char 
 }
 
 // sub_14082b890  name: ForEachSpellVisitor::~ForEachSpellVisitor  // src: GUESS (confidence: medium) (conditionally releases scrap array, then stores vtable into self; teardown pattern)
-// sub_14082b890: Actor::ForEachSpellVisitor teardown; conditional scrap-array release, then vtable store.
+// sub_14082b890: Frees the visitor's array when it was used.
 void** Actor__ForEachSpellVisitor::Destruct_14082b890() {
     SKD_FN(14082b890);
     // Release the scrap array only if it was populated.

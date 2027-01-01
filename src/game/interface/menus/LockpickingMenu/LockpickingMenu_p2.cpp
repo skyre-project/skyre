@@ -690,7 +690,8 @@ long long LockpickingMenu::ResetLock() {
 }
 
 // sub_14094f000  name: LockpickingMenu::PlayPickIntroAnimation  // src: LE_MAP (?PlayPickIntroAnimation@LockpickingMenu@@IAEXXZ, matched by unique string "UILockpickingEnter")
-// sub_14094f000: Plays the pick intro animation, when the player has a lockpick or the skeleton key.
+// sub_14094f000: Plays the pick intro animation when the player has a lockpick or the skeleton key, else says so and closes the
+// menu.
 void LockpickingMenu::PlayPickIntroAnimation() {
     SKD_FN(14094f000);
     // Lookup of form 5; a non-null form with a positive count also passes the check

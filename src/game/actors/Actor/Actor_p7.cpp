@@ -2788,7 +2788,8 @@ void Actor::ModHeading(float headingOffset /* src: GUESS (medium) */) {
 }
 
 // sub_140674390  name: Actor::CanRun  // src: LE_MAP (?CanRun@Actor@@QBE_NXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_140674390: Says whether the actor can run: not in one animation action, and the player not while over the carry weight.
+// sub_140674390: Says whether the actor can run: not in one animation action, and the player not while over the carry weight or
+// dragging something heavy.
 int Actor::CanRun() {
     SKD_FN(140674390);
     if (this->currentProcess != nullptr && AIProcess_GetAnimAction(this->currentProcess) == 7) return 0;
@@ -4014,7 +4015,8 @@ InventoryEntryData* Actor::GetDisarmableWeapon() {
 }
 
 // sub_14068c5e0  name: Actor::ShouldAttackWithoutCrime  // src: FO4_PDB (order: between 14068c060 and 14068cc00; position, no other candidate close, 2 direct neighbours paired; FO4 size 230, here 200)
-// sub_14068c5e0: Says whether the actor would attack the target without it being a crime, from aggression and detection.
+// sub_14068c5e0: Says whether the actor would attack the target without it being a crime, from its aggression and the reaction
+// between their factions.
 bool Actor::ShouldAttackWithoutCrime(Struct_14068c5e0* target /* src: GUESS (high) */) {
     SKD_FN(14068c5e0);
     float f = static_cast<ActorValueOwner&>(*this).GetActorValue(0);  // src: COMMONLIB (ActorValueOwner::GetActorValue, slot 1)
@@ -7699,7 +7701,8 @@ LABEL_24:
 }
 
 // sub_1406c6ae0  name: Actor::UpdateMagicCasters  // src: GUESS (confidence: medium) (loops four MagicCaster slots at +0x1a8, interrupts casts whose spell state is 2, then tail-calls the)
-// sub_1406c6ae0: Updates the magic casters once the time left has run out.
+// sub_1406c6ae0: When a change takes an actor value from above zero to zero, interrupts the concentration casts; then updates
+// the damaged flag of that value.
 void Actor::UpdateMagicCasters(unsigned int updateFlags /* src: GUESS (low) */, float deltaTime /* src: GUESS (low) */, float timeLeft /* src: GUESS (low) */) {
     SKD_FN(1406c6ae0);
     if (deltaTime > 0.0f && (float)(deltaTime + timeLeft) <= 0.0001f) {
@@ -8032,7 +8035,8 @@ void Actor::AttackedBy(Actor* attacker, Effect* effect, unsigned int crimeValue)
 }
 
 // sub_1406d39c0  name: Actor::GetInteractionHandle  // src: LE_MAP (?GetInteractionHandle@Actor@@QBE?AV?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BA@$09@@@@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_1406d39c0: Returns the handle of the furniture the actor is using, or else its own.
+// sub_1406d39c0: Returns the handle of what the actor is using: its furniture, else its cart, else, on a horse, the target of
+// its interaction.
 unsigned* Actor::GetInteractionHandle(unsigned* out /* src: GUESS (medium) */, Opaque_1406d39c0_unusedParam3* unusedParam3 /* src: GUESS (low) */, Opaque_1406d39c0_unusedParam4* unusedParam4 /* src: GUESS (low) */) {
     SKD_FN(1406d39c0);
     unsigned tmp;  // src: GUESS (low) (scratch out-param for the child id lookup)
@@ -8131,7 +8135,7 @@ __int64 Actor::LoadCastPowers(BGSLoadGameBuffer* buffer /* src: GUESS (medium) *
 }
 
 // sub_1406d5c60  name: Actor::CanCastWornEnchantments  // src: GUESS (confidence: medium) (resolves a form, walks its entry list at +0x58/+0x68, visits each via MagicTarget at self+0xA0 with )
-// sub_1406d5c60: Says whether every enchantment of the worn items can be cast.
+// sub_1406d5c60: Says whether every effect of the worn item's enchantment passes the check against the actor's active effects.
 unsigned char Actor::CanCastWornEnchantments(Struct_1405d6400* formPair /* src: GUESS (low) */) {
     SKD_FN(1406d5c60);
     Struct_1406d5c60* fallbackSlot = formPair->unk08;  // src: GUESS (low)
@@ -8296,7 +8300,7 @@ void Actor::ApplySpell(TESForm* obj /* src: GUESS (medium) */) {
 }
 
 // sub_1406d6e90  name: Actor::SetSelectedPower  // src: LE_MAP (?SetSelectedPower@Actor@@QAEXPAVTESForm@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_1406d6e90: Changes the selected power and tells both the old and the new one.
+// sub_1406d6e90: Changes the selected power and sends the unequip and equip events for the old and the new one.
 void Actor::SetSelectedPower(long long* newPower /* src: GUESS (medium) */) {
     SKD_FN(1406d6e90);
     if (this->selectedPower != nullptr && (long long*)this->selectedPower != newPower) {

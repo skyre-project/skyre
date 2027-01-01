@@ -1505,7 +1505,7 @@ void MainMenu::LoadLogoMovie() {
 
 // sub_140959310  name: MainMenu::LoadDLC  // src: EXE (FxDelegate callback "LoadDLC" registered by sub_140958690, vtable slot of that class)
 // locals: src: GUESS (confidence: medium) (named from their use)
-// sub_140959310: Sends the list of plugins to the movie.
+// sub_140959310: Fills the movie's list with the names of the three add-on plugins.
 void MainMenu::LoadDLC() {
     SKD_FN(140959310);
     Struct_14117a8a0* delegateArgs = (Struct_14117a8a0*)this;

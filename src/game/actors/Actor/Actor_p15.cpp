@@ -792,7 +792,8 @@ struct RefPtr {
 };
 }
 // sub_1406cbab0  name: Actor::IsAttackReady  // src: GUESS (confidence: medium) (next attack state for the held weapon, or graph variable isAttackReady when not attacking)
-// sub_1406cbab0: returns false if flag 0x100000 set at +0x204; else tests high nibble of +0xC8 (nonzero: compare against a type-code lookup via sub_140720660), or (zero: virtual query at +0x90 of this+0x38 with out-byte).
+// sub_1406cbab0: Says whether the actor can attack right now: from its attack state and the attack-ready
+// variable of the graph.
 bool Actor::IsAttackReady() {
     SKD_FN(1406cbab0);
     if ((this->boolFlags >> 20) & 1)
@@ -824,7 +825,7 @@ bool Actor::IsAttackReady() {
 }
 
 // sub_1406cbb70  name: Actor::CanBash  // src: LE_MAP (?CanBash@Actor@@QBE_NXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_1406cbb70: returns true when the object is below the 0x10000000 threshold, the virtual query at +0x90 reports success, and bit 20 of +0x204 is clear.
+// sub_1406cbb70: Says whether the actor can bash now.
 bool Actor::CanBash() {
     SKD_FN(1406cbb70);
     if (this->actorState1.lifeState < 0x10000000u) {
@@ -839,7 +840,8 @@ bool Actor::CanBash() {
 }
 
 // sub_1406cbc60  name: Actor::CanPerformVoiceAction  // src: GUESS (confidence: low) (flag-gated switch on mode; mode 2 requires GetVoiceRecoveryTime==0 and a vtable check on FixedString)
-// sub_1406cbc60: flag-gated 4-way predicate dispatch on a2 via vtable at a1+0x38
+// sub_1406cbc60: Says whether the actor can perform the voice action of the given kind now, from the animation
+// graph.
 char Actor::CanPerformVoiceAction(int mode /* src: GUESS (low) */) {
     SKD_FN(1406cbc60);
     if ((unsigned char)(this->boolFlags >> 21) & 1)
@@ -875,7 +877,7 @@ char Actor::CanPerformVoiceAction(int mode /* src: GUESS (low) */) {
 }
 
 // sub_1406cbd70  name: Actor::GetFixedStringBoolFlag  // src: GUESS (confidence: low) (fetches FixedStrings singleton, passes its +0x340 string to a virtual on this+0x38, returns the outp)
-// sub_1406cbd70: calls sub_1401544f0(), dispatches vslot 0x90 on this+0x38 with (rax+0x340, &out), returns out byte.
+// sub_1406cbd70: Returns the equip-OK variable of the animation graph.
 unsigned char Actor::GetFixedStringBoolFlag() {
     SKD_FN(1406cbd70);
     unsigned char result = 0;  // src: GUESS (medium) output byte written by the dispatched call
@@ -886,8 +888,8 @@ unsigned char Actor::GetFixedStringBoolFlag() {
 }
 
 // sub_1406cc490  name: Actor::FindMeleeTarget  // src: LE_MAP (?FindMeleeTarget@Actor@@QAEPAV1@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_1406cc490 -- resolve the ref held by (self+0x70): sub_14017ed00(sub_140172410(self+0x70,tmp), &ref); if self->vtbl[0xe3]() is false and the resolved object is of
-// type '>' return it as-is; else pick a context (self[0x1f] ? *sub_140700c60((AIProcess*)(self[0x1f])) : DAT_1431e7950) and return sub_140866260(self, speed(self), ctx). Drops the ref.
+// sub_1406cc490: Returns the target for a melee attack: the forced target outside combat, else the one the actor
+// is facing within reach.
 Character* Actor::FindMeleeTarget() {
     SKD_FN(1406cc490);
     char tmp[8];  // src: GUESS (low)
@@ -914,11 +916,8 @@ Character* Actor::FindMeleeTarget() {
 }
 
 // sub_1406cc990  name: Actor::DoCombatSpellApply  // src: LE_MAP (?DoCombatSpellApply@Actor@@QAEXAAVMagicItem@@PAVTESObjectREFR@@@Z, matched within its source file (tools: small pool), confidence: medium: score 10.3, gap 3.5)
-// sub_1406cc990 -- (this, actor/target a, optional source b): when a->vtbl[0x298]()==1, roll against
-// a probability derived from the source's value (vtbl slot 8 of sub-object +0xb8, id 0x2d, for form type
-// 0x3e; else 100) via sub_140422080; if the roll fails bail.  Otherwise ask this->vtbl[0x2e0](3) for a
-// handler and run sub_1405cab50; on success, if the source is the special global actor, format
-// "<DAT_1420af8c0> <name>." and display it (sub_140991a30 + sub_1406d1660/sub_1406d0eb0).
+// sub_1406cc990: Applies a spell in combat; a disease is rolled against disease resistance, and the player is
+// told when they catch it.
 void Actor::DoCombatSpellApply(SpellItem* actor /* src: GUESS (medium) */, TESForm* source /* src: GUESS (medium) */) {
     SKD_FN(1406cc990);
     char scratch[8];  // src: GUESS (low)
@@ -1000,7 +999,7 @@ unsigned char Actor::GetAnimGraphVariableBool() {
 }
 
 // sub_1406cf330  name: Actor::HandleBleedoutHealthModification  // src: LE_MAP (?HandleBleedoutHealthModification@Actor@@IAEXMM@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_1406cf330: if a3>0, polls sub_140727e50 on a1+0xF8 and calls sub_140693200((Actor*)a1, 0) when a2+a3 >= result and flag 0x20 clear.
+// sub_1406cf330: Ends the bleedout when the time in it reaches the limit; returns that limit.
 float Actor::HandleBleedoutHealthModification(float elapsed /* src: GUESS (low) */, float window /* src: GUESS (low) */) {
     SKD_FN(1406cf330);
     float threshold = 0.0f;  // src: GUESS (medium)
@@ -1178,9 +1177,7 @@ void Actor::ProcessDeferredStateUpdate() {
 }
 
 // sub_1406d2f90  name: Actor::CanInteractionTeleport  // src: FO4_PDB (order: between 1406d2a40 and 1406d3050; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 162, here 182)
-// sub_1406d2f90 -- predicate: under the lock at this+0x88 check sub_1401573e0(this+0x70, 0xa9); if set,
-// fetch a ref-counted handler via sub_1402e6710(this, &out) and return its vtbl[0x20]() result; the handler
-// reference is dropped (lock xadd -1; destroy via vtbl[0] when it was the last).
+// sub_1406d2f90: Says whether the interaction the actor is part of allows teleporting.
 bool Actor::CanInteractionTeleport() {
     SKD_FN(1406d2f90);
     RefG_1406d2f90 r;
@@ -1201,7 +1198,7 @@ bool Actor::CanInteractionTeleport() {
 }
 
 // sub_1406d3120  name: Actor::GetMountHandle  // src: FO4_PDB (order: between 1406d3050 and 1406d32c0; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 192, here 202)
-// sub_1406d3120: conditional refcounted-object fetch (vtbl+0x10 read into *a2), returns a2
+// sub_1406d3120: Returns a handle to the actor this one is mounted on.
 unsigned int* Actor::GetMountHandle(unsigned int* outValue /* src: GUESS (medium) */) {
     SKD_FN(1406d3120);
     *outValue = BSUntypedPointerHandle_16_10_hNull;
@@ -1225,7 +1222,7 @@ unsigned int* Actor::GetMountHandle(unsigned int* outValue /* src: GUESS (medium
 }
 
 // sub_1406d31f0  name: Actor::GetRiderHandle  // src: FO4_PDB (order: between 1406d3050 and 1406d32c0; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 184, here 192)
-// sub_1406d31f0: reads flag bit 1 of a1+0x204 under a lock at a1+0x88, may fetch a ref'd object, stores its +0x14 dword to *a2, then releases it.
+// sub_1406d31f0: Returns a handle to the rider of this mount.
 unsigned* Actor::GetRiderHandle(unsigned* outValue /* src: GUESS (medium) */) {
     SKD_FN(1406d31f0);
     *outValue = BSUntypedPointerHandle_16_10_hNull;
@@ -1254,8 +1251,7 @@ unsigned* Actor::GetRiderHandle(unsigned* outValue /* src: GUESS (medium) */) {
 }
 
 // sub_1406d3ad0  name: Actor::HandleFailedInteractionPackage  // src: LE_MAP (?HandleFailedInteractionPackage@Actor@@QAEXXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_1406d3ad0 -- for an actor whose +0xf8 record (sub_140721f50) has a type byte in [0x29,0x2a]: key = default handle DAT_14219e55c or sub_1404a5a30(rec->+0x40,&{self,0}); resolve the ref with
-// sub_14017ed00; when it is a '>' object with flag bit1 (+0x204), call sub_140686420(self, 0) and sub_140686420((Actor*)other, 0).
+// sub_1406d3ad0: Dismounts both when the interaction package of a mount has failed.
 void Actor::HandleFailedInteractionPackage() {
     SKD_FN(1406d3ad0);
     long long procHandle = (long long)this->currentProcess;  // src: GUESS (medium) (currentProcess handle at +0xf8)
@@ -1282,7 +1278,7 @@ void Actor::HandleFailedInteractionPackage() {
 }
 
 // sub_1406d4260  name: Actor::RemoveShout  // src: GUESS (confidence: high) (RemoveShout_Execute calls it: takes the form out of the actor base's spell list and clears selectedPower when it is that shout)
-// Conditional update of a1[0x3D] with refcount release; returns 1 on success, 0 if the guard check fails.
+// Removes a shout from the base actor and unequips it; returns 0 when the actor didn't have it.
 char Actor::RemoveShout(void* form /* src: GUESS (low) */) {
     SKD_FN(1406d4260);
     TESNPC* obj = (TESNPC*)this->data.objectReference;  // src: GUESS (low)
@@ -1339,11 +1335,8 @@ bool Actor::IsRefractive() {
 }
 
 // sub_1406d5550  name: Actor::Eat  // src: LE_MAP (?Eat@Actor@@QAEXPAVTESBoundObject@@PAVExtraDataList@@@Z, Diaphora SE-LE pick (sharded run), its LE name = the FO4 name (name key); FO4 side agrees: FO4 candidate rank 1)
-// sub_1406d5550 -- player consumes an alchemy ingredient: when the actor is the player
-// (DAT_1431df300) and the form type is 0x1e, work out how many effects are learned (round of a
-// skill-derived float, capped by the effect count at +0x68), post a "discovered from" UI message
-// for every newly known effect (UIAlchemyLearnEffect), then perform the consume (virtual 0x2b0)
-// with DAT_1420766f0 temporarily set to -1.0 when new effects were learned.
+// sub_1406d5550: Uses an alchemy item or ingredient: the player learns effects from an ingredient, its effects
+// are applied, and one is removed.
 void Actor::Eat(char* alchemyItem /* src: GUESS (medium) */, ExtraDataList* extraData /* src: GUESS (medium) */) {
     SKD_FN(1406d5550);
     if (!alchemyItem) return;
@@ -1407,7 +1400,7 @@ void Actor::Eat(char* alchemyItem /* src: GUESS (medium) */, ExtraDataList* extr
 }
 
 // sub_1406d63e0  name: Actor::PreloadPermanentMagic  // src: LE_MAP (?PreloadPermanentMagic@Actor@@QAEXXZ, LE matcher callgraph_x candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
-// sub_1406d63e0: walk two actor/form lists, dispatch on vtbl+0x298 type codes (bits 1,4,10), then RTTI-cast a new 0x18 object to SpellItem and act on it.
+// sub_1406d63e0: Preloads the actor's permanent spells.
 long long Actor::PreloadPermanentMagic() {
     SKD_FN(1406d63e0);
     // bit mask of accepted type codes (bits 1, 4, 10)
@@ -1467,7 +1460,7 @@ long long Actor::PreloadPermanentMagic() {
 }
 
 // sub_1406d6520  name: Actor::UnloadPermanentMagic  // src: LE_MAP (?UnloadPermanentMagic@Actor@@QAEXXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_1406d6520: teardown of a form's child-object tables, then dynamic-cast cleanup of a new 0x18 object.
+// sub_1406d6520: Unloads the actor's permanent spells.
 long long Actor::UnloadPermanentMagic() {
     SKD_FN(1406d6520);
     unsigned int i = 0;  // src: GUESS (high) loop index over object table
@@ -1552,7 +1545,7 @@ bool Actor::HasCastableSpell(int aeWhichHand /* name src: FO4_PDB */) {
 }
 
 // sub_1406d70b0  name: Actor::HandleMustStopTrigger  // src: FO4_PDB (?HandleMustStopTrigger@Actor@@QEAAXXZ, matched within its source file (tools: small pool), confidence: medium: score 13.5, gap 13.5)
-// sub_1406d70b0: looks up form 0x3F; if found, builds TESActionData/BGSActionData records, tears them down, returns the teardown result.
+// sub_1406d70b0: Runs the default action for a stop trigger.
 __int64 Actor::HandleMustStopTrigger() {
     SKD_FN(1406d70b0);
     TESForm* form = BGSDefaultObjectManager_GetDefaultObject(0x3F);  // src: GUESS (medium)
@@ -1586,11 +1579,7 @@ __int64 Actor::HandleMustStopTrigger() {
 
 // sub_1406d7160  name: Actor::WouldSpellKill  // src: LE_MAP (matched by hand, confidence: medium: object order, body, callers; Actor::WouldSpellKill: adds the spell's damage up and compares it with the target's health, false for essential actors; the killing camera asks before the spell is cast)
 // locals: src: GUESS (confidence: medium) (named from their use)
-// sub_1406d7160 -- accumulates a weighted total over a container's entry array (count @+0x68, data @+0x58):
-// for each entry whose item (entry+0x10) has flag bit 2 set, type (+0xc4)==0x18 and passes sub_14014b890,
-// take a per-entry magnitude (zero if the optional distance gate p7 trips), scale by a per-entry weight from the
-// sub-object at this+0xa0 (vtbl slot 0x50), and add into two running sums plus a max-weight.  Compares the totals
-// against the capacity stats at this+0xb8 (ids 0x18 / 0x3f), writes the two out-floats and returns a "fits" flag.
+// sub_1406d7160: Says whether the spell's damage would kill the actor, and returns the damage figures.
 bool Actor::WouldSpellKill(TESObjectREFR* tgt /* src: GUESS (medium) */, MagicItem* cont /* src: GUESS (high) */, char useScale /* src: GUESS (medium) */, float* out1 /* src: GUESS (high) */, float* out2 /* src: GUESS (high) */, char gate /* src: GUESS (medium) */) {
     SKD_FN(1406d7160);
     TESObjectREFR* self = this;
@@ -1668,8 +1657,7 @@ bool Actor::WouldSpellKill(TESObjectREFR* tgt /* src: GUESS (medium) */, MagicIt
 }
 
 // sub_1406d7510  name: Actor::ReAddCasterLights  // src: FO4_PDB (Actor::ReAddCasterLights, Diaphora partial match (Local affinity, ratio 0.871), agrees with candidate rank 1)
-// sub_1406d7510 -- for each of the four object pointers at this+0x1a8..0x1c8, if non-null call
-// sub_1405c17e0(ptr, arg).
+// sub_1406d7510: Adds the lights of the four magic casters to the scene again.
 void Actor::ReAddCasterLights(ShadowSceneNode* arShadowSceneNode /* name src: FO4_PDB */) {
     SKD_FN(1406d7510);
     void** objPtr = (void**)&this->magicCasters[0];  // src: GUESS (medium)
@@ -1683,7 +1671,7 @@ void Actor::ReAddCasterLights(ShadowSceneNode* arShadowSceneNode /* name src: FO
 }
 
 // sub_1406d8400  name: Actor::EvaluateCollisionProbe  // src: GUESS (confidence: low) (flag-gated probe struct, vector compared to a global reference, writes a default float back to +0x40)
-// sub_1406d8400: gated float-compare probe; on failure writes default-1.0 result back to a2+0x40
+// sub_1406d8400: Lets a ward block a hostile effect; returns whether it got through.
 char Actor::EvaluateCollisionProbe(void* probe__p) {
     SKD_FN(1406d8400);
     Struct_1406d8400_probe* probe /* src: GUESS (low) */ = (Struct_1406d8400_probe*)probe__p;
@@ -1711,7 +1699,8 @@ char Actor::EvaluateCollisionProbe(void* probe__p) {
 }
 
 // sub_1406d87a0  name: Actor::InitCommandedActor  // src: FO4_PDB (Actor::InitCommandedActor, Diaphora partial match (Same rare MD Index, ratio 0.795), agrees with candidate rank 1)
-// sub_1406d87a0: guarded dispatch on object a1 with key from a2 (no EH frame; plain body)
+// sub_1406d87a0: Makes the actor obey the commander, gives it the commanded-actor spell and starts the defend
+// package for a summon.
 void Actor::InitCommandedActor(Actor* apCommander /* name src: FO4_PDB */, ActiveEffect* apActiveEffect /* name src: FO4_PDB */) {
     SKD_FN(1406d87a0);
     // Only act when the actor has a live process and the process level is low enough.
@@ -1732,7 +1721,7 @@ void Actor::InitCommandedActor(Actor* apCommander /* name src: FO4_PDB */, Activ
 }
 
 // sub_1406d8ac0  name: Actor::CleanupCommandedActor  // src: FO4_PDB (Actor::CleanupCommandedActor, Diaphora partial match (Same rare KOKA hash, ratio 0.799), agrees with candidate rank 1)
-// sub_1406d8ac0: conditional dispatch on a1+0xf8, flag OR into a1+0xe8, returns 64-bit result.
+// sub_1406d8ac0: Ends the command over the actor and removes the commanded-actor spell.
 long long Actor::CleanupCommandedActor(ActiveEffect* apActiveEffect /* name src: FO4_PDB */ /* src: GUESS (low) */) {
     SKD_FN(1406d8ac0);
     AIProcess* process = this->currentProcess;  // src: GUESS (medium)
@@ -1754,8 +1743,7 @@ long long Actor::CleanupCommandedActor(ActiveEffect* apActiveEffect /* name src:
 }
 
 // sub_1406d8d00  name: Actor::CheckSummonedActor  // src: LE_MAP (?CheckSummonedActor@Actor@@QAEPAVActiveEffect@@_N@Z, LE matcher callgraph_seq candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
-// sub_1406d8d00 -- build a CheckSummonedActorEffect visitor {vtbl, 0, self, flag}; key = default handle DAT_14219e55c or sub_140726eb0((AIProcess*)(self->+0xf8), ..); resolve the ref with
-// sub_1402676c0(key,&ref); if found, sub_1405d2ed0(ref+0xa0, &visitor) and drop the ref. Returns visitor.result (+8).
+// sub_1406d8d00: Visits the effects of the commanding actor to check the summon of this one.
 long long Actor::CheckSummonedActor(char flag) {
     SKD_FN(1406d8d00);
     V visitor;  // src: GUESS (medium)
@@ -1777,7 +1765,7 @@ long long Actor::CheckSummonedActor(char flag) {
 }
 
 // sub_1406d9500  name: Actor::GetSoul  // src: COMMUNITY (CrashLogger; the code agrees: returns soul level from level, zero if soul trapped)
-// sub_1406d9500: check a1->[0xF8] and sub_140728580 flag; else chain acad0/797a0/221e0 into 28ef80.
+// sub_1406d9500: Returns the value of the actor's soul for a soul gem; 0 when it is already trapped.
 int Actor::GetSoul() {
     SKD_FN(1406d9500);
     // No current process, or the process check passes: return the fallback result.
@@ -1825,8 +1813,8 @@ void Actor::PostReanimate() {
 }
 
 // sub_1406d9c70  name: Actor::HandleKillBlowRecharge  // src: LE_MAP (?HandleKillBlowRecharge@Actor@@QAEXPAV1@PAVTESBoundObject@@PAVMagicItem@@W4CastingSource@MagicSystem@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_1406d9c70 -- compute a weighted float from the record p2 (sub_14038cff0 out-param, sub_1405d51c0
-// index) and, when positive and valid, hand it to the handler at self+0xb8 through its slot +0x30.
+// sub_1406d9c70: On a killing blow, gives back some of the weapon's or spell's resource in proportion to the
+// victim's soul.
 void Actor::HandleKillBlowRecharge(Actor* record /* src: GUESS (medium) */, TESBoundObject* sourceObject /* src: GUESS (medium) */, MagicItem* resourceRecord /* src: GUESS (low) */, int resourceValue /* src: GUESS (low) */) {
     SKD_FN(1406d9c70);
     if (record == 0) return;
@@ -1844,7 +1832,7 @@ void Actor::HandleKillBlowRecharge(Actor* record /* src: GUESS (medium) */, TESB
 }
 
 // sub_1406e5320  name: JobListManager::QuestsForEvents  // src: FO4_PDB (matched by hand, confidence: high: text in the exe's job table; JobListManager::QuestsForEvents: the exe's job table gives this function the text "Quest for events")
-// sub_1406e5320: acquire handle via sub_14060e940, bind guard, notify, release guard, finalize and tail-call sub_140ebb260.
+// sub_1406e5320: Runs the story events queued for the quests in a job and waits for it.
 // static
 void Actor::NotifyAndReleaseHandle() {
     SKD_FN(1406e5320);
@@ -1892,7 +1880,7 @@ long long Actor::RunDebugInterfaceAction() {
 }
 
 // sub_14071a570  name: Actor::QueueForScrapList  // src: GUESS (confidence: low) (filters item by flags and a type byte, then appends it to a list's BSTArray via ReserveSlot)
-// sub_14071a570: if a1 passes flag/type checks and sub_140301090 returns non-null, insert a1 into a2's scrap array via sub_140ce0a20.
+// sub_14071a570: Adds the reference to the list when it is an enabled teleport door.
 char Actor::QueueForScrapList(clib::BSScrapArray<void>* list /* src: GUESS (medium) */) {
     SKD_FN(14071a570);
     TESObjectREFR* item /* src: GUESS (medium) */ = this;
@@ -1914,9 +1902,7 @@ char Actor::QueueForScrapList(clib::BSScrapArray<void>* list /* src: GUESS (medi
 }
 
 // sub_14071d540  name: `anonymous namespace'::CheckShouldAggro  // src: LE_MAP (?CheckShouldAggro@?A0xd0b24259@@YA_NPAVActor@@0@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_14071d540 -- predicate (A, B): A lacks bit 26 of +0xe8, not (sub_1406c8d10(B) && sub_1406c8d50(B)),
-// B (if it has bit 26) is closer to the player than DAT_14209f638, B not flagged by vtbl[0x4c8],
-// sub_1406c9f60(A,B) false, and sub_14068c110((Actor*)A, B, 0xff) passes.
+// sub_14071d540: Says whether the actor may take the other one as a new combat target.
 bool Actor::CanAcquireCombatTarget(Actor* B) {
     SKD_FN(14071d540);
     if (((this->boolBits >> 0x1a) & 1) == 0) {
@@ -1935,8 +1921,8 @@ bool Actor::CanAcquireCombatTarget(Actor* B) {
 }
 
 // sub_14071d610  name: `anonymous namespace'::CheckShouldArrest  // src: LE_MAP (?CheckShouldArrest@?A0xd0b24259@@YA_NPAVActor@@0@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_14071d610 -- predicate: given the player global (a2 must equal it) decide whether the interaction should be vetoed
-// (consumes the 0x8000 flag, or the resolved ref is blocked / over the global thresholds).
+// sub_14071d610: Says whether talking or interacting is refused because of the player's crime with the actor's
+// faction.
 bool Actor::IsInteractionVetoedByCrime(PlayerCharacter* player /* src: GUESS (high) */) {
     SKD_FN(14071d610);
     bool veto = false;  // src: GUESS (medium)
@@ -1972,9 +1958,8 @@ bool Actor::IsInteractionVetoedByCrime(PlayerCharacter* player /* src: GUESS (hi
 }
 
 // sub_14071d790  name: `anonymous namespace'::CheckShouldAvoid  // src: LE_MAP (?CheckShouldAvoid@?A0xd0b24259@@YA_NPAVActor@@0@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_14071d790 -- predicate (A, B): neither A->vtbl[0x718]() nor B->vtbl[0x4c8](0); A's stat id 0 (sub-object at
-// +0xb8) is <= 0; sub_14068c110(B, (Actor*)A, 0xff) passes; and the ratio sub_1406c9130(A,-1)/sub_1406c9130(B,-1)
-// (divisor 1.0 when zero) is below the table value sub_1401dea10((int)stat id 1).
+// sub_14071d790: Says whether the actor should give in to the other one: not in combat, with aggression 0, and
+// too weak for its confidence.
 bool Actor::IsOutmatchedBy(Actor* other /* src: GUESS (medium) */) {
     SKD_FN(14071d790);
     bool outmatched = false;  // src: GUESS (medium)
@@ -1995,8 +1980,7 @@ bool Actor::IsOutmatchedBy(Actor* other /* src: GUESS (medium) */) {
 }
 
 // sub_14071d8c0  name: `anonymous namespace'::CheckShouldCallTrespassAlarm  // src: LE_MAP (?CheckShouldCallTrespassAlarm@?A0xd0b24259@@YA_NPAVActor@@0@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_14071d8c0 -- predicate (A, B): (B is not the player or A lacks bit 26 of +0xe8), B has bit 12 of +0x204,
-// B->vtbl[0x4c8](0) is false and sub_140690b20((Actor*)A) is false.
+// sub_14071d8c0: Says whether a living target with a certain flag may be attacked, outside a trespass alarm.
 bool Actor::IsValidCombatTarget_14071d8c0(Actor* target /* src: GUESS (medium) */) {
     SKD_FN(14071d8c0);
     // vtbl slot 0x4c8 / 8 = 0x99 -> IsDead(target, notEssential = false)
@@ -2009,9 +1993,8 @@ bool Actor::IsValidCombatTarget_14071d8c0(Actor* target /* src: GUESS (medium) *
 }
 
 // sub_14071d920  name: `anonymous namespace'::CheckShouldHelp  // src: LE_MAP (?CheckShouldHelp@?A0xd0b24259@@YA_NPAVActor@@0@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_14071d920 -- predicate (A, B): B->vtbl[0x718]() set, sub_140681d60(A) false, not (sub_1406c8d10(B) &&
-// sub_1406c8d50(B)), B->vtbl[0x4c8](0) false and the two objects' vtbl[0x6a0]() ids differ -> tail-call
-// sub_140852560(DAT_143254a78, (Actor*)A, B).
+// sub_14071d920: Says whether the actor wants to help the other one's fight, when they are in different combat
+// groups.
 char Actor::IsValidTargetFor(Actor* B) {
     SKD_FN(14071d920);
     if (B->IsInCombat() != 0) {
@@ -2030,10 +2013,7 @@ char Actor::IsValidTargetFor(Actor* B) {
 }
 
 // sub_14071d9d0  name: `anonymous namespace'::CheckShouldReactToDeadBody  // src: LE_MAP (?CheckShouldReactToDeadBody@?A0xd0b24259@@YA_NPAVActor@@0@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_14071d9d0 -- predicate (A, B): A's id-slot (sub_14069c120((Actor*)A, &tmp)) equals the sentinel DAT_14219e55c,
-// sub_1406744d0((Actor*)A) false, B->vtbl[0x4c8](true) set, sub_1402e3c90(B) false, B is within DAT_14209... range
-// (dist(B,A) <= DAT_1420a05e0^2), sub_140674970((Actor*)A, 3) false, and sub_140727bf0(A->+0xf8, sub_140687400(B,&tmp))
-// returns false.
+// sub_14071d9d0: Says whether the actor should react to the body of the dead one.
 bool Actor::IsValidCombatTarget_14071d9d0(Actor* target /* src: GUESS (medium) */) {
     SKD_FN(14071d9d0);
     char idBuf[16];  // src: GUESS (medium) -- scratch key buffer shared with the helper calls
@@ -2050,10 +2030,7 @@ bool Actor::IsValidCombatTarget_14071d9d0(Actor* target /* src: GUESS (medium) *
 }
 
 // sub_14071db80  name: `anonymous namespace'::CheckShouldWarnToLeave  // src: LE_MAP (?CheckShouldWarnToLeave@?A0xd0b24259@@YA_NPAVActor@@0@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_14071db80 -- predicate (A, B): A has no process state (sub_140721f50(A->+0xf8)) and A->vtbl[0x718]() is
-// false; take A's package/ref at +0x60 with flag bit 0 and bit 9 of the u16 at +0x40; sub_1402be800(ref, (TESObjectREFR*)A) true;
-// B->vtbl[0x4c8](0) false, B+0xc8 mode bits (0x1e00000) not 0x200000 nor 0x600000, sub_140687a20(B) false, B+0xe8
-// sign bit clear, sub_1402bb630(ref, (TESObjectREFR*)B) false -> result of sub_14068c110((Actor*)A, B, 1).
+// sub_14071db80: Says whether the actor should target the other one for being in its owned interior cell.
 // body: MUDCRAB (unmapped/support/FreeFunction_71db80.cpp)
 char Actor::CanTargetActor(Actor* B /* src: GUESS (low) */) {
     SKD_FN(14071db80);
@@ -2083,11 +2060,7 @@ char Actor::CanTargetActor(Actor* B /* src: GUESS (low) */) {
 }
 
 // sub_140720440  name: AIProcess::SetTarget_MiddleHigh  // src: LE_MAP (?SetTarget_MiddleHigh@AIProcess@@QAEXPAVActor@@V?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BA@$09@@@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_140720440 -- retarget the process (self) to the reference handle *handle: resolve both the current target
-// (self+0x114) and the new one; if there was a current target, detach from it (sub_14071a600); store the new
-// handle in the active package data (self+8 -> +0x58 when it has +0x60, else self+0x18) and in +0x114; if the
-// new target exists and the package (+0x20) accepts it (sub_14049d1c0), cache sub_1402ff940(target, actor) in
-// (self+8)+0x2e4. EH unwind map: smart-pointer dtors sub_14017bca0 / sub_14017b620.
+// sub_140720440: Changes the target reference of the process, releasing and taking marker reservations.
 void Actor::RetargetProcessHandle(Actor* actor /* src: GUESS (medium) */, unsigned* handle /* src: GUESS (medium) */) {
     SKD_FN(140720440);
     if (*handle == (unsigned)((*(int32_t*)&this->underWaterTimer))) return;
@@ -2109,8 +2082,7 @@ void Actor::RetargetProcessHandle(Actor* actor /* src: GUESS (medium) */, unsign
 }
 
 // sub_1406c8d50  name: Actor::AreCombatTargetsInCombatantFaction  // src: FO4_PDB (Actor::AreCombatTargetsInCombatantFaction, Diaphora partial match (Local affinity, ratio 0.730), agrees with candidate rank 1)
-// sub_1406c8d50 -- list = self->vtbl[0xd4]() (items of 0xa8 bytes, count +0x18, array +8); for each item resolve its handle (first dword) to a ref via sub_1402676c0; the item passes when the
-// resolved object's record (obj[0x1f]->+0x50) has bit27 clear else (vtbl[0xd3]() or record flag bit3); the first failing item makes the function return 0, otherwise 1.
+// sub_1406c8d50: Says whether every combat target of the actor's group is in a combatant faction.
 long long Actor::AreCombatTargetsInCombatantFaction() {
     SKD_FN(1406c8d50);
     CombatGroupRecord* itemList = (CombatGroupRecord*)this->GetCombatGroup();  // src: GUESS (medium) list returned by vtbl[0xd4]

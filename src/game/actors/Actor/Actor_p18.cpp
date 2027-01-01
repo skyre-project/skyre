@@ -281,10 +281,7 @@ extern "C" char* AIProcess_GetActorKnowledge(void* process, void* target);  // 1
 extern "C" bool Actor_CanMove(Actor* self);  // 1406878c0
 
 // sub_14067e8d0  name: Actor::StoreReplacedItemType  // src: LE_MAP (?StoreReplacedItemType@Actor@@QAEXPBVBGSEquipSlot@@@Z, matched within its source file (tools: small pool), confidence: medium: score 12.7, gap 5.0)
-// sub_14067e8d0 -- if the +0xf8 child exists and the +0xcc state (mask 0xe0) is >= 0x60: for each
-// of two key ids (sub_14038fa30 / sub_14038fa40) that matches `key` (sub_14038f910), look up a
-// 16-bit value through the +0x38 sub-object vslot 0x11 (table +0x388 / +0x390) and push it to the
-// child with sub_1406ffeb0((AIProcess*)child, index, value).
+// sub_14067e8d0: Remembers the graph's item type of each hand that a new equip slot takes over.
 void Actor::StoreReplacedItemType(BGSEquipSlot* key /* src: GUESS (low) */) {
     SKD_FN(14067e8d0);
     if (this->currentProcess && (this->actorState2.weaponState & 0xe0) >= 0x60) {
@@ -304,8 +301,8 @@ void Actor::StoreReplacedItemType(BGSEquipSlot* key /* src: GUESS (low) */) {
 }
 
 // sub_14067ea40  name: Actor::GetCrimeTrackingFaction  // src: LE_MAP (?GetCrimeTrackingFaction@Actor@@QAEPAVTESFaction@@XZ, LE matcher callgraph_seq candidate, its LE name = the FO4 name (name key); FO4 side agrees: FO4 candidate rank 1, Diaphora SE-FO4 run 2, Diaphora SE-FO4 run 1)
-// sub_14067ea40 -- resolve a pointer for this: skip (0) when bit0 of byte +0x206 is set; p = sub_140171100(this+0x70);
-// if p has a non-null +0x28 return it; if p has byte +0x30 set return 0; else fall back to this->+0x40->+0x230 (when +0x40 set).
+// sub_14067ea40: Returns the faction that counts crimes against the actor: from the extra data, else from the
+// base actor.
 TESFaction* Actor::GetCrimeTrackingFaction() {
     SKD_FN(14067ea40);
     TESObjectREFR* self = this;
@@ -322,7 +319,7 @@ TESFaction* Actor::GetCrimeTrackingFaction() {
 }
 
 // sub_14067eab0  name: Character::SetCrimeFaction  // src: COMMUNITY (CrashLogger; the code agrees: adds crime-tracking faction and records it in extra data)
-// sub_14067eab0: conditional object-state update on this->+0x40 / obj flags, then tail-returns sub_140171180(this+0x70, obj).
+// sub_14067eab0: Sets the crime faction of the actor from the given faction, joining it first if needed.
 long long Actor::AddPackage(TESFaction* obj /* src: GUESS (medium) */) {
     SKD_FN(14067eab0);
     unsigned objFlagsShifted;  // src: GUESS (low)
@@ -358,7 +355,7 @@ long long Actor::AddPackage(TESFaction* obj /* src: GUESS (medium) */) {
 }
 
 // sub_14067f090  name: Actor::FindClosestLandingZones  // src: LE_MAP (?FindClosestLandingZones@Actor@@QAEXABVNiPoint3@@AAPAVTESObjectREFR@@1@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_14067f090: list lookup with refcounted handle release, fallback via sub_1402f3e00/sub_140310520, then vfunc-gated clear of *outRefB.
+// sub_14067f090: Finds the landing zones near the actor.
 __int64 Actor::FindClosestLandingZones(unsigned* outId /* src: GUESS (low) */, void** outRefA /* src: GUESS (low) */, void** outRefB /* src: GUESS (low) */) {
     SKD_FN(14067f090);
     TESObjectREFR* self /* src: GUESS (medium) */ = this;
@@ -427,7 +424,7 @@ void* Actor::GetCurrentPackageCoordinate(float* outPos /* src: GUESS (medium) */
 }
 
 // sub_14067f510  name: Actor::SetCurrentTarget  // src: FO4_PDB (order: between 14067f470 and 14067f5b0; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 81, here 100)
-// sub_14067f510 -- forward a form-id (default if form invalid) to the +0xf8 child
+// sub_14067f510: Gives the process a new target reference.
 void Actor::SetCurrentTarget(TESObjectREFR* form /* src: GUESS (medium) */) {
     SKD_FN(14067f510);
     if (this->currentProcess != nullptr) {
@@ -443,7 +440,7 @@ void Actor::SetCurrentTarget(TESObjectREFR* form /* src: GUESS (medium) */) {
 }
 
 // sub_14067f620  name: Actor::CheckForCurrentAliasPackage  // src: COMMONLIB (vtable slot 0x49: TESPackage* CheckForCurrentAliasPackage() override)
-// sub_14067f620: if this+0x70 is non-null, vcall[0x4c8](this,true) is false, and (this->[0xc8] & 0x1E00000) != 0x800000, tail-call sub_140172f60(this+0x70, this); else return 0.
+// sub_14067f620: Returns the package the actor's current alias gives, unless the actor is dead or in one state.
 long long Actor::CheckForCurrentAliasPackage(Actor* unusedArg /* src: GUESS (low) */) {
     SKD_FN(14067f620);
     ExtraDataList* extraList = (ExtraDataList*)&this->extraList;  // src: GUESS (medium) (member at 0x70 is extraList)
@@ -457,8 +454,7 @@ long long Actor::CheckForCurrentAliasPackage(Actor* unusedArg /* src: GUESS (low
 }
 
 // sub_14067f6f0  name: Actor::UnlockLockDoorsProcedure  // src: LE_MAP (matched by hand, confidence: medium: object order, body, callers; Actor::UnlockLockDoorsProcedure: goes over the references within 5000 units and unlocks the doors that the actor owns, by the package's flag; changes of the process call it)
-// sub_14067f6f0 -- if the actor has a process (+0xf8), is not blocked (virtual +0x4c8(0) false, singleton flag bit1 clear) and its
-// sub-object chain is usable, schedule the callback sub_1406e6530 on the world task queue for the position at +0x54.
+// sub_14067f6f0: Queues unlocking the doors near the actor when its package asks for it.
 void Actor::UnlockLockDoorsProcedure() {
     SKD_FN(14067f6f0);
     if ((long long)this->currentProcess != 0 && (char)this->IsDead(0) == 0 &&
@@ -549,7 +545,8 @@ void Actor::InitiateAggroRadiusGuardPackage(unsigned* handle /* src: GUESS (medi
 }
 
 // sub_1406809a0  name: Actor::InitiateAvoidPackage  // src: FO4_PDB (order: between 14067fd10 and 140680b40; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 400, here 402)
-// sub_1406809a0: TLS-tagged scope; if a1's component is idle and not blocked, builds a 0x1f record and dispatches via vtable +0x6f8.
+// sub_1406809a0: Starts a package to avoid something, unless the actor is in combat or runs a one-time package;
+// returns whether it did.
 unsigned char Actor::InitiateAvoidPackage(TESObjectREFR* ctx /* src: GUESS (low) */, float timeStep /* src: GUESS (low) */) {
     SKD_FN(1406809a0);
     AutoMemContext scope(MC_AI_HIGH);
@@ -585,7 +582,7 @@ unsigned char Actor::InitiateAvoidPackage(TESObjectREFR* ctx /* src: GUESS (low)
 }
 
 // sub_140681110  name: Actor::InitiateLandingPackageAtLocation  // src: LE_MAP (?InitiateLandingPackageAtLocation@Actor@@QAEXPBVPackageLocation@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// Sets TLS tag 0x70 for the scope, conditionally flags an object at a1[0xC] (bit 0x2000), invokes its vfunc 0x6f8, and releases a temp ref.
+// Starts a package to land at the given location, in an attached cell.
 unsigned int Actor::InitiateLandingPackageAtLocation(PackageLocation* pkgData /* src: GUESS (low) */, bool setFlag800 /* src: GUESS (medium) */, bool setFlag1000 /* src: GUESS (medium) */) {
     SKD_FN(140681110);
     AutoMemContext tag(MC_AI_HIGH);  // src: GUESS (medium) (RAII TLS tag restore for the call scope)
@@ -626,7 +623,7 @@ unsigned int Actor::InitiateLandingPackageAtLocation(PackageLocation* pkgData /*
 }
 
 // sub_1406812a0  name: Actor::InitiateWaitForDialoguePackage  // src: FO4_PDB (order: between 14067fc60 and 140681de0; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 360, here 371)
-// sub_1406812a0: allocates and dispatches packet type 0x12 with state update
+// sub_1406812a0: Starts the package that waits for dialogue.
 void Actor::InitiateWaitForDialoguePackage() {
     SKD_FN(1406812a0);
     // RAII: sets the TLS alloc tag for this scope and restores it on exit
@@ -668,7 +665,7 @@ void Actor::InitiateWaitForDialoguePackage() {
 }
 
 // sub_140681420  name: Actor::InitiateWarnToLeavePackage  // src: FO4_PDB (order: between 1406812a0 and 140681560; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 324, here 314)
-// sub_140681420: allocates and configures packet type 0x12 with subtype 0x31
+// sub_140681420: Starts a package that warns somebody to leave.
 // body: MUDCRAB (skyrim_shared/actors/Actor_681420.cpp)
 void Actor::InitiateWarnToLeavePackage(TESObjectREFR* locData /* src: GUESS (low) */, BGSPackageDataLocation* locExtra /* src: GUESS (low) */) throw(...) {
     SKD_FN(140681420);
@@ -698,8 +695,7 @@ void Actor::InitiateWarnToLeavePackage(TESObjectREFR* locData /* src: GUESS (low
 }
 
 // sub_1406846b0  name: Actor::WarpActorAndFollowers  // src: FO4_PDB (order: between 140684520 and 140685930; bytes alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 142, here 133)
-// sub_1406846b0 -- forwarding wrapper: calls sub_1406845f0(a, &obj->pos(+0x54), obj->+0x50, 0.0f, obj->+0x60,
-// extra(obj) [sub_1402f3e00], flags...).
+// sub_1406846b0: Moves the actor, and its followers, to the reference.
 void Actor::WarpActorAndFollowers(TESObjectREFR* obj, unsigned char flag1 /* src: GUESS (low) */, unsigned char flag2 /* src: GUESS (low) */, unsigned char flag3 /* src: GUESS (low) */) {
     SKD_FN(1406846b0);
     TESObjectCELL* parentCell = obj->parentCell;
@@ -708,7 +704,7 @@ void Actor::WarpActorAndFollowers(TESObjectREFR* obj, unsigned char flag1 /* src
 }
 
 // sub_140685970  name: Actor::GetActorWidthOrRefDiameter  // src: FO4_PDB (matched by hand, confidence: medium: object order, body, callers; Actor::GetActorWidthOrRefDiameter: the cached width of the high process, else computed; callers use half of it as a radius)
-// sub_140685970 -- the float at (*(self+0xf8))+0x50 -> [1] when its flags (+0x2c) bit 1 is set, else sub_1406a79d0(self).
+// sub_140685970: Returns the actor's cached width, or computes it.
 float Actor::GetActorWidthOrRefDiameter() {
     SKD_FN(140685970);
     AIProcess* process = this->currentProcess;  // src: GUESS (medium)
@@ -721,7 +717,7 @@ float Actor::GetActorWidthOrRefDiameter() {
 }
 
 // sub_1406878c0  name: Actor::CanMove  // src: LE_MAP (?CanMove@Actor@@QAE_NXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_1406878c0 -- bool predicate over form flags (+0xc8/+0xe8) and virtual query vfunc[0x4c8](0).
+// sub_1406878c0: Says whether the actor can move: alive and in no state that keeps it in place.
 bool Actor::CanMove() {
     SKD_FN(1406878c0);
     if (this->boolBits >> 31) return false;
@@ -737,8 +733,8 @@ bool Actor::CanMove() {
 }
 
 // sub_140688e40  name: Actor::GetDesiredProcessLevel  // src: LE_MAP (?GetDesiredProcessLevel@Actor@@QAE?AW4PROCESS_TYPE@@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_140688e40 -- classify a ref against the player (DAT_143230778) into a relation code: 0/1/2/3, or the
-// ref->+0xf8 object's byte +0x137 (0xffffffff if none) when the player is in the special state.
+// sub_140688e40: Returns the process level the actor should have, from loading, the player's state and whether
+// its cell is loaded.
 unsigned Actor::GetDesiredProcessLevel() {
     SKD_FN(140688e40);
     if (PlayerCharacter_IsSleepingorResting(g_pPlayer) ||
@@ -761,7 +757,7 @@ unsigned Actor::GetDesiredProcessLevel() {
 }
 
 // sub_14068bf00  name: Actor::AlertAccompanyToPackageChange  // src: FO4_PDB (order: between 14068ba50 and 14068c060; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 251, here 206)
-// sub_14068bf00 -- for each handle in list at this+0x70, resolve and (if its +0xf8 object is type 7) call setter(obj+0xf8,0).
+// sub_14068bf00: Restarts the procedure of followers that run an accompany package.
 void Actor::AlertAccompanyToPackageChange(void*, void*, void*) {
     SKD_FN(14068bf00);
     Struct_14068bf00_handleList* handleList = (Struct_14068bf00_handleList*)ExtraDataList_GetFollowerExtra(&this->extraList);  // src: GUESS (medium)
@@ -795,8 +791,7 @@ struct CachedDPSView {
 }
 
 // sub_14068c020  name: Actor::GetCachedDPS  // src: GUESS (confidence: medium) (returns the process's cached damage per second when valid, else CalculateCachedDPS)
-// sub_14068c020: float getter: if self+0xF8 -> +0x50 object exists and its flags (+0x2C) bit 3 is set, returns
-// the float at +0x10 of it, else falls back to sub_1406cc570(self).
+// sub_14068c020: Returns the cached damage per second, or computes it.
 // body: MUDCRAB (skyrim_shared/actors/Character_68c020.cpp)
 float Actor::GetCachedDPS() {
     SKD_FN(14068c020);
@@ -809,7 +804,7 @@ float Actor::GetCachedDPS() {
 }
 
 // sub_140690940  name: Actor::InitiatePickPocketWarning  // src: FO4_PDB (order: between 140690420 and 140690b20; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 482, here 464)
-// Tag-scoped dispatch on a1's component at +0xf8: sets TLS tag 0x70, runs virtual/callee sequence, restores tag.
+// Starts a warning for pickpocketing, unless in combat.
 void** Actor::InitiatePickPocketWarning(TESObjectREFR* targetRef /* src: GUESS (low) */) {
     SKD_FN(140690940);
     unsigned* tagSlot = &tls_memContext;  // TLS tag slot (src: GUESS (low))
@@ -862,7 +857,7 @@ void** Actor::InitiatePickPocketWarning(TESObjectREFR* targetRef /* src: GUESS (
 }
 
 // sub_140690b60  name: Actor::CanActivate  // src: GUESS (confidence: low) (called from TESNPC::Activate; returns 0 with HUD notice when a check blocks activation)
-// sub_140690b60: virtual-query gate; if sub_1403a7630 passes, notify via sub_140991a30 and return false, else true.
+// sub_140690b60: Says whether the actor can be activated now; a blocking scene shows a message.
 char Actor::CanActivate_140690b60() {
     SKD_FN(140690b60);
     BGSScene* queried = this->GetCurrentScene();  // src: GUESS (low)
@@ -880,7 +875,7 @@ char Actor::CanActivate_140690b60() {
 }
 
 // sub_1406925f0  name: Actor::SetProcessCachedFloat  // src: GUESS (confidence: low) (writes float at +0x18 of process cached record, then sets dirty bit 0x1000)
-// sub_1406925f0 -- store a float at +0x18 of the record (+0x50) of the handle at self+0xf8 and set its 0x1000 dirty flag.
+// sub_1406925f0: Caches the walk speed in the process.
 long long Actor::SetProcessCachedFloat(float value /* src: GUESS (high) */) {
     SKD_FN(1406925f0);
     AIProcess* process = this->currentProcess;  // src: GUESS (medium)
@@ -898,7 +893,8 @@ long long Actor::SetProcessCachedFloat(float value /* src: GUESS (high) */) {
 }
 
 // sub_14069d340  name: Actor::RemoveEnemyFlagFromAllFactions  // src: FO4_PDB (Actor::RemoveEnemyFlagFromAllFactions, Diaphora partial match (Local affinity, ratio 0.715), agrees with candidate rank 1)
-// sub_14069d340: walk list at this+0x70 calling sub_1403b4b40 on each node's +0x60 object; if flag bit 11 of +0x204 set, call sub_14069cf00 with global and clear the bit.
+// sub_14069d340: Ends the player being an enemy of the factions of the player crime list and clears the actor's
+// anger at the player.
 long long Actor::RemoveEnemyFlagFromAllFactions() {
     SKD_FN(14069d340);
     Actor* self /* src: GUESS (medium) */ = this;
@@ -922,7 +918,7 @@ long long Actor::RemoveEnemyFlagFromAllFactions() {
 }
 
 // sub_1406a02f0  name: Actor::SetInDialogueFlag  // src: GUESS (confidence: low) (sets or clears bit 22 of boolFlags; sole caller is a dialogue scene action)
-// sub_1406a02f0 -- set/clear bit 22 of the flags word at self+0x204.
+// sub_1406a02f0: Sets whether the actor is in dialogue.
 unsigned Actor::SetInDialogueFlag(char on /* src: GUESS (medium) */) {
     SKD_FN(1406a02f0);
     unsigned flags = this->boolFlags;  // src: GUESS (low)
@@ -934,7 +930,7 @@ unsigned Actor::SetInDialogueFlag(char on /* src: GUESS (medium) */) {
 }
 
 // sub_1406a0350  name: Actor::SetSpaceTransitionFlag  // src: GUESS (confidence: low) (sets or clears bit 0x2000000 at self+0x204 and returns prior flags; caller is MoveRefToNewSpace)
-// sub_1406a0350 -- set/clear bit 25 of the flags word at self+0x204.
+// sub_1406a0350: Sets the flag for moving between spaces.
 unsigned Actor::SetSpaceTransitionFlag(char on /* src: GUESS (medium) */) {
     SKD_FN(1406a0350);
     unsigned flags = this->boolFlags;  // src: GUESS (high)
@@ -956,7 +952,7 @@ void Actor::SetNotShowOnStealthMeter(bool set /* src: GUESS (high) */) {
 }
 
 // sub_1406a03b0  name: Actor::IsImmobile  // src: GUESS (confidence: medium) (race flag 0x200, the immobile flag; such actors are not staggered and guards do not walk back)
-// sub_1406a03b0 -- bit 9 of the flags word at (self+0x1f8)->+0x108; returns the pointer (low byte replaced) when null.
+// sub_1406a03b0: Says whether the race cannot move.
 char Actor::IsImmobile() {
     SKD_FN(1406a03b0);
     TESRace* p = this->race;
@@ -965,7 +961,8 @@ char Actor::IsImmobile() {
 }
 
 // sub_1406a03d0  name: Actor::CanChildUseObject  // src: FO4_PDB (order: between 14069f990 and 1406a0410; bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 44, here 43)
-// sub_1406a03d0 -- (a2->+0x40) record: type byte at +0x1a; for types 24, 36, 47 return bit 29 of its flags (+0x10), else true.
+// sub_1406a03d0: Says whether a child may use the object: furniture, doors of one kind and the like need the
+// object's own flag.
 bool Actor::CanChildUseObject(TESObjectREFR* refr /* src: GUESS (medium) */) {
     SKD_FN(1406a03d0);
     TESForm* form = refr->data.objectReference;  // src: GUESS (medium)
@@ -975,7 +972,7 @@ bool Actor::CanChildUseObject(TESObjectREFR* refr /* src: GUESS (medium) */) {
 }
 
 // sub_1406a1120  name: Actor::IsTryingToEnterFurniture  // src: FO4_PDB (Actor::IsTryingToEnterFurniture, confidence: high; stands at the same place in 2 paired functions; 6 neighbours of the same source file paired; size 2.29; callees same 0, other 0)
-// sub_1406a1120 -- true when the 0x3c000 field of self+0xc8 is non-zero and neither 0xc000 nor 0x1c000.
+// sub_1406a1120: Says whether the actor is in a sit or sleep transition.
 bool Actor::IsInSpecialMovementState() {
     SKD_FN(1406a1120);
     unsigned stateBits = *(unsigned*)(&this->actorState1) & 0x3c000u;  // src: GUESS (medium) actorState1 at 0xc8 read as a dword
@@ -983,7 +980,7 @@ bool Actor::IsInSpecialMovementState() {
 }
 
 // sub_1406a15e0  name: Actor::IsinDialogue  // src: LE_MAP (matched by hand, confidence: medium: object order, body, callers; Actor::IsinDialogue: true if the current package has the type 0x1c (dialogue))
-// sub_1406a15e0 -- bool: this->+0xf8 resolves (sub_1406e9a80) to an object whose type byte (+0x24) is 0x1c.
+// sub_1406a15e0: Says whether the running package is a dialogue package.
 bool Actor::IsinDialogue() {
     SKD_FN(1406a15e0);
     if (this->currentProcess) {
@@ -994,10 +991,7 @@ bool Actor::IsinDialogue() {
 }
 
 // sub_1406a22d0  name: Actor::GetDetectionState  // src: FO4_PDB (order: between 1406a2150 and 1406a23c0; same size, bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 42, here 42)
-// sub_1406a22d0 -- if this->+0xf8: l = sub_1406ff530(it, target) (the process's knowledge of `target`);
-// return l ? l->+0x20 : 0
-// 2026-11-12: retail forwards rdx (target) untouched; the one-parameter version passed whatever rdx held to the
-// knowledge binary search (sub_14071e100 keys on target->formID).
+// sub_1406a22d0: Returns what the actor knows about detecting the target, or null.
 DetectionState* Actor::GetDetectionState(Actor* target) {
     SKD_FN(1406a22d0);
     if (this->currentProcess != 0) {
@@ -1008,9 +1002,7 @@ DetectionState* Actor::GetDetectionState(Actor* target) {
 }
 
 // sub_1406a5bf0  name: Actor::RequestRotate  // src: FO4_PDB (order: between 1406a58b0 and 1406a6050; same size, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 188, here 188)
-// sub_1406a5bf0 -- bool: true (skip) unless the ref passes sub_1406878c0, has the right flag bits (+0xc8 & 0x1c0000
-// is 0 or 0xc0000) and no active +0xf8 record; otherwise forward the position + float arg to
-// sub_140790ef0(sub_1406a5540((Actor*)this), &pos, t).
+// sub_1406a5bf0: Asks the mover to rotate towards the position; returns true when rotating is not possible now.
 bool Actor::RequestRotate(float* pos /* src: GUESS (medium) */, float t /* src: GUESS (low) */) {
     SKD_FN(1406a5bf0);
     // Early-out: the ref must pass the validity check before any flag test.

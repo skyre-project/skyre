@@ -2569,7 +2569,7 @@ Lef8:
 
 // sub_14067d590  name: Actor::UpdateAnimation  // src: COMMONLIB (vtable slot 0x7d: void UpdateAnimation(float a_delta) override)
 // locals: src: GUESS (confidence: medium) (named from their use)
-// Updates the actor's 3D and animation, and puts the outfit on by distance.
+// Updates the actor's 3D and animation, and adds or removes the far skin object by distance.
 void Actor::UpdateAnimation_14067d590(float deltaTime /* src: GUESS (medium) */) {
     SKD_FN(14067d590);
     Actor_UpdateHavokTransforms(this);
@@ -3583,7 +3583,7 @@ unsigned char Actor::HasBeenAttacked_1406ca480() {
 }
 
 // sub_1406ca540  name: Actor::AnticipateHit  // src: FO4_PDB (order: between 1406ca4a0 and 1406ca640; position, same number of functions between, no other candidate close, 2 direct neighbours paired; FO4 size 284, here 248)
-// sub_1406ca540: Lets a blocking target react to the coming hit, when it is within the strike angle.
+// sub_1406ca540: While the actor is blocking, makes it react to a coming hit from a target within the strike angle.
 void Actor::AnticipateHit(TESObjectREFR* target /* src: GUESS (medium) */) {
     SKD_FN(1406ca540);
     if (!target)
@@ -3929,7 +3929,7 @@ bool Actor::IsInCastPowerList(uint64_t key /* src: GUESS (high) */) {
 }
 
 // sub_1406d5380  name: Actor::SaveCastPowers  // src: LE_MAP (?SaveCastPowers@Actor@@QAEXPAVBGSSaveFormBuffer@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_1406d5380: Saves the cast power entries.
+// sub_1406d5380: Saves the cast power entries: their count, then the first entry's values once for each entry.
 void Actor::SaveCastPowers(BGSSaveGameBuffer* buf) {
     SKD_FN(1406d5380);
     ListNode_1406d5380* head = (ListNode_1406d5380*)this->castPowerItems;

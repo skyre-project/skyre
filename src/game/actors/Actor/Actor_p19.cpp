@@ -440,8 +440,8 @@ struct RefGuard {
 
 // sub_140683550  name: Actor::MurderAlarm  // src: LE_MAP (?MurderAlarm@Actor@@QAEXPAVTESObjectREFR@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // locals: src: GUESS (confidence: medium) (named from their use)
-// Retail 0x140683550 (1803 B). self = the victim (Actor), killer = the reference credited with the kill.
-// Returns nothing useful (retail leaves al garbage; the only caller ignores it).
+// Somebody has killed this actor. If that counts as murder, the crime is recorded and witnesses react; a story
+// event for the kill is sent.
 char Actor::MurderAlarm(TESForm* killer) {
     SKD_FN(140683550);
     Actor* killerActor = (Actor*)(killer->formType == 0x3e ? ((char*)killer) : nullptr);  // src: GUESS (high)
@@ -609,7 +609,7 @@ char Actor::MurderAlarm(TESForm* killer) {
 }
 
 // sub_14068be80  name: Actor::HasObjects  // src: LE_MAP (?HasObjects@Actor@@QAE_NPAVTESBoundObject@@W4PACKAGE_OBJECT_TYPE@@HIAAW43@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_14068be80 -- forwarding thunk: r = sub_140164c20(this+0x70); if (r) return sub_140234560(r, a, b, c, e, d, this).
+// sub_14068be80: Says whether the actor's inventory holds the asked number of items for the key.
 unsigned char Actor::HasObjects(TESKey* key /* src: GUESS (low) */, unsigned reqCount /* src: GUESS (low) */, unsigned flagsB /* src: GUESS (low) */, unsigned slot /* src: GUESS (low) */, void* extra__p) {
     SKD_FN(14068be80);
     Opaque_14068be80_extra* extra /* src: GUESS (low) */ = (Opaque_14068be80_extra*)extra__p;
@@ -804,11 +804,7 @@ bool Actor::GetOverrideOrBaseData(void* out__p) {
 }
 
 // sub_1406ae9c0  name: Actor::SetFlyState  // src: LE_MAP (?SetFlyState@Actor@@QAE_NW4FLY_STATE@@@Z, LE matcher callgraph_seq candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
-// sub_1406ae9c0 - set a reference's ownership/occupancy state (param_1+0xc8 bits
-// 0x1c0000) to param_2 and propagate: push the collision/AI flag to the 3D
-// (+0xf8 -> sub_140722110), notify the owning cell's handler (vfunc 0x88), and
-// add/remove the ref from the cell's object list (sub_140311510 / sub_140311270)
-// based on the new state, plus the furniture marker refresh (sub_1402f0c30).
+// sub_1406ae9c0: Changes the actor's fly state and everything that depends on it.
 long long Actor::SetFlyState(unsigned newState /* src: GUESS (high) */, long long arg3 /* src: GUESS (low) */, long long arg4 /* src: GUESS (low) */) {
     SKD_FN(1406ae9c0);
     Actor* self /* src: GUESS (high) */ = this;
@@ -899,7 +895,7 @@ void Actor::SetGraphVariableBool_1406aec10(bool set /* src: GUESS (medium) */) {
 }
 
 // sub_1406af1d0  name: Actor::GetMiddleHighProcessAngle  // src: GUESS (confidence: low) (walks currentProcess->middleHigh, returns float at +0xB0 as radians, 0 on null)
-// sub_1406af1d0: float at (*(a1+0xF8))->+8 ->+0xB0, 0.0f when either link is null (radians; sub_1407c6b70 converts).
+// sub_1406af1d0: Returns the rotation angle kept in the process data, or 0.
 float Actor::GetMiddleHighProcessAngle() {
     SKD_FN(1406af1d0);
     AIProcess* process = this->currentProcess;  // src: GUESS (medium)
@@ -921,11 +917,7 @@ void Actor::ClearTweenerData() {
 }
 
 // sub_1406c6ec0  name: Actor::ForwardIfMagnitudeAboveEpsilon  // src: GUESS (confidence: low) (null-checks obj, tail-calls vfunc +0x650 only when |a4| exceeds 0.0001 threshold)
-// sub_1406c6ec0: callback thunk (registered by address in sub_1400a2560 / sub_1406c5680): when the object is set and
-// |a4| > 0.0001 (DAT_1417ed698), tail-call its vfunc +0x650 with the arguments unchanged. A leaf without unwind data
-// (not in functions_all.csv); written from the retail bytes (2026-11-17):
-//   test rcx,rcx; je ret; andps xmm3,[1417ed6c0]; comiss xmm3,[1417ed698]; jbe ret; mov rax,[rcx]; jmp [rax+0x650]
-// (retail passes the masked |a4| on in xmm3, as here).
+// sub_1406c6ec0: Passes the call on only when the magnitude is not close to zero.
 void Actor::ForwardIfMagnitudeAboveEpsilon(void* arg2__p, void* arg3__p, float magnitude /* src: GUESS (low) */) {
     SKD_FN(1406c6ec0);
     BaseFormComponent* self /* src: GUESS (medium) */ = this;
@@ -940,12 +932,7 @@ void Actor::ForwardIfMagnitudeAboveEpsilon(void* arg2__p, void* arg3__p, float m
 }
 
 // sub_1406c6f80  name: Actor::OnActorValueChangedFlag  // src: GUESS (confidence: low) (sets bit 0x200 at actor+0xCC when value leaves 0 and clears it when value drops to 0 or below; callb)
-// sub_1406c6f80: actor-value change callback (registered by address in sub_1400a2560 -> DAT_143243bd8; signature
-// (actor, av, float old, float delta) as its neighbours). Old == 0 and delta > 0 sets bit 9 (0x200) of the dword at
-// actor+0xcc; old > 0 and old + delta <= 0 clears it. No null check on the actor. A leaf without unwind data (not in
-// functions_all.csv); written from the retail bytes (gaps3, 2026-11-22):
-//   xorps xmm0,xmm0; ucomiss xmm2,xmm0; jne L1; comiss xmm3,xmm0; jbe L1; or dword [rcx+0xcc],0x200; ret
-//   L1: comiss xmm2,xmm0; jbe ret; addss xmm2,xmm3; comiss xmm2,xmm0; ja ret; and dword [rcx+0xcc],0xfffffdff; ret
+// sub_1406c6f80: Sets or clears a state flag of the actor when the value starts or stops being above zero.
 void Actor::OnActorValueChangedFlag(void* av /* src: GUESS (low) */, float oldValue /* src: GUESS (medium) */, float delta /* src: GUESS (medium) */) {
     SKD_FN(1406c6f80);
     (void)av;
@@ -959,8 +946,8 @@ void Actor::OnActorValueChangedFlag(void* av /* src: GUESS (low) */, float oldVa
 }
 
 // sub_1406c9130  name: Actor::CalculateCombatStrength  // src: LE_MAP (?CalculateCombatStrength@Actor@@QAEMM@Z, LE matcher callgraph_seq candidate, its LE name = the FO4 name (name key); FO4 side agrees: FO4 candidate rank 1)
-// sub_1406c9130 -- scaled rate: x (default sub_14068c020 when negative) / (1 - clamp(0.01*k*DAT_1420a7d78 + virtual +0x738,
-// max DAT_1417ff7d0)) * stat(0x18) where stats come from the table at +0xb8 (vtable slot 1).
+// sub_1406c9130: Returns the combat strength: damage per second divided by what armour lets through, times
+// health.
 float Actor::CalculateCombatStrength(float value /* src: GUESS (low) */) {
     SKD_FN(1406c9130);
     if (value < 0.0f) value = Actor_GetCachedDPS(this);
@@ -975,7 +962,7 @@ float Actor::CalculateCombatStrength(float value /* src: GUESS (low) */) {
 }
 
 // sub_1406c9ec0  name: Actor::HandleCombatProcessLevelChange  // src: FO4_PDB (Actor::HandleCombatProcessLevelChange, Diaphora partial match (Same KOKA hash and MD-Index, ratio 0.741), agrees with candidate rank 1)
-// sub_1406c9ec0 -- if the global's flags (+0x340) bit1 is clear or bit3 is set, forward (this->+0x160, a2, a3) to sub_140560bf0.
+// sub_1406c9ec0: Passes a change of process level on to the combat controller; during loading only in one case.
 void Actor::HandleCombatProcessLevelChange(unsigned int value2 /* src: GUESS (low) */, unsigned int value3 /* src: GUESS (low) */) {
     SKD_FN(1406c9ec0);
     uint32_t globalFlags = pSaveLoadGame->globalFlags;  // src: GUESS (medium) (flags word of the global)
@@ -986,7 +973,7 @@ void Actor::HandleCombatProcessLevelChange(unsigned int value2 /* src: GUESS (lo
 }
 
 // sub_1406cb940  name: Actor::IsAttacking  // src: LE_MAP (matched by hand, confidence: medium: object order, body, callers; Actor::IsAttacking: true for the attack states of the melee swings and of the bow; the melee item asks it or IsBlocking of the target)
-// Checks if the upper 4 bits of the dword at +0xC8 are in {1, 2, 3, 6, 8, 9, 10, 11, 12}.
+// Says whether the actor's attack state is one of the active ones.
 bool Actor::IsInActiveState() {
     SKD_FN(1406cb940);
     uint32_t stateBits = *(const uint32_t*)&this->actorState1 >> 28;  // src: GUESS (medium)
@@ -1058,8 +1045,7 @@ void Actor::StartKillMove(TESObjectREFR* obj /* src: GUESS (medium) */) {
 }
 
 // sub_1406cc930  name: Actor::AddDeferredKill  // src: FO4_PDB (?AddDeferredKill@Actor@@QEAAXXZ, best candidate within its source file (tools: small pool), confidence: medium: score 8.5, 2.1 above the next one)
-// sub_1406cc930: advances the non-zero counter at +0x2f8 of the high process data ([actor +0xf8] +8); retail tail-jumps to the
-// process part (0x1407285f0, a chunk of this function). Written from the retail asm (reached in a retail combat scene).
+// sub_1406cc930: Counts up the deferred kill when one is pending.
 void Actor::AddDeferredKill() {
     SKD_FN(1406cc930);
     AIProcess* process = this->currentProcess;
@@ -1097,11 +1083,7 @@ void Actor::UpdateBleedout(float x /* src: GUESS (low) */) {
 }
 
 // sub_1406d5ab0  name: Actor::CheckCastWhenStrikesEnchantment  // src: LE_MAP (?CheckCastWhenStrikesEnchantment@Actor@@QAEXPAVItemChange@@_NPAV1@@Z, matched within its source file (tools: small pool), confidence: medium: score 10.0, gap 3.1)
-// sub_1406d5ab0 -- PARTIAL: resolve the actor's active handle via sub_14022a290, optionally run
-// sub_14038cff0 + sub_1406d6c50 for a new handle, pick a slot with sub_1405d51c0 and apply the
-// threshold check against vtbl[1](param_1+0x17, slot). The fallback branch uses vtbl[0x2e0/8] +
-// sub_1405cab50; finally sub_140228cf0 releases the second handle. Helper argument marshalling for
-// the Ghidra stack placeholders is approximate; not byte-matched.
+// sub_1406d5ab0: Applies the effects of a weapon strike: a perk's spell and the weapon's enchantment.
 void Actor::CheckCastWhenStrikesEnchantment(InventoryEntryData* handle /* src: GUESS (medium) */, unsigned char forceFlag /* src: GUESS (low) */, Actor* targetRef /* src: GUESS (low) */) {
     SKD_FN(1406d5ab0);
     if (handle == nullptr) return;
@@ -1191,9 +1173,7 @@ void Actor::HandleCastingAudioVisuals(int idx /* src: GUESS (medium) */, unsigne
 }
 
 // sub_1406d9400  name: Actor::RefreshChargeExtra  // src: LE_MAP (?RefreshChargeExtra@Actor@@QAE_NPAVTESBoundObject@@PAVExtraDataList@@@Z, matched within its source file (tools: small pool), confidence: medium: score 18.1, gap 6.0)
-// sub_1406d9400 -- (this, a, b): look up a slot via sub_1401e1fd0(a,b); resolve a stat index with
-// sub_1405d51c0(slot, !sub_140164630(b,0,1)); compare the stat value (vtbl slot 8 of this+0xb8) against
-// the u16 sub_1401e2040(a,b): below -> sub_140160960(b, value), else under b's lock+0x18 run sub_140157020(b, 0x28).
+// sub_1406d9400: Says whether the charge of the weapon is too low for a use, and removes the charge data then.
 bool Actor::RefreshChargeExtra(TESObjectWEAP* owner /* src: GUESS (low) */, BaseExtraList* extraList /* src: GUESS (medium) (passed to ExtraDataList::SetCurrentCharge) */) {
     SKD_FN(1406d9400);
     if (owner != 0 && extraList != 0) {
@@ -1234,7 +1214,7 @@ void Actor::SetAIStateFlag(char on) {
 }
 
 // sub_1406f6f30  name: AIProcess::SetDetectionModifier  // src: FO4_PDB (order: between 1406f6c10 and 1406f9370; bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 39, here 38)
-// sub_1406f6f30 -- when this->+0x10 is set: store float DAT_1420a05b0 to +0x3a4 and the float arg to +0x3a0.
+// sub_1406f6f30: Stores a movement speed override.
 void Actor::SetMovementSpeedOverride(float value /* src: GUESS (medium) */) {
     SKD_FN(1406f6f30);
     Struct_14014b780* subObject = (Struct_14014b780*)*(char**)&this->formFlags;  // src: GUESS (low)
@@ -1264,7 +1244,7 @@ float* Actor::GetProcessFloat3B0(float* out /* src: GUESS (medium) */) {
 }
 
 // sub_140755c20  name: PlayerCharacter::GetBumpedActor  // src: FO4_PDB (?GetBumpedActor@PlayerCharacter@@QEAAPEAVActor@@XZ, best candidate within its source file (tools: small pool), confidence: low: score 7.0, 3.9 above the next one)
-// sub_140755c20: looks up a node via a chain of calls, bumps its refcount, and returns it if its type byte is 0x3E (releases the ref on exit).
+// sub_140755c20: Returns the actor that owns the character controller of this one, or null.
 TESForm* Actor::FindActorFor3D() {
     SKD_FN(140755c20);
     TESForm* self /* src: GUESS (low) */ = this;

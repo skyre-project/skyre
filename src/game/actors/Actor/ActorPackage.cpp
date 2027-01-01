@@ -145,9 +145,7 @@ static_assert(sizeof(Struct_1406e01a0_self) == 0x28, "Struct_1406e01a0_self layo
 }
 
 // sub_1406e0210  name: ActorPackage::Clear  // src: LE_MAP (?Clear@ActorPackage@@QAEXAAVActor@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_1406e0210 -- under a scoped recursive-lock guard (acquired by sub_140199fa0): notify the owner (this->+0x10)
-// through vfunc[2]/vfunc[4] around sub_1406e0e60(this, ownerInfo, {arg, this}), reset sub_1406e0f50(this,0) and
-// the cached state fields (+0x18..+0x28 = idle / -1.0f). The guard releases the lock on scope exit.
+// sub_1406e0210: Clears the actor's running package and its progress.
 void ActorPackage::Clear(Actor* arg /* src: GUESS (low) */) {
     SKD_FN(1406e0210);
     ActorPackage* self = this;
@@ -173,11 +171,7 @@ void ActorPackage::Clear(Actor* arg /* src: GUESS (low) */) {
 }
 
 // sub_1406e0420  name: ActorPackage::InitFromPackage  // src: FO4_PDB (order: between 1406e0300 and 1406e0610; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 406, here 462)
-// sub_1406e0420 -- switch the controller's active instance (self+8) to `inst`: under self's recursive lock,
-// tear down the current one (visit with the {arg,self} functor via sub_1406e0e60, notify the sink at +0x10,
-// reset state fields); then if `inst` is set, stamp the timer (sub_140645fe0), attach it (ref-counted at
-// +0xdc), load its data (sub_1406e1000 -> sub_1406e0f50), record the owner reference handle and copy its
-// id/flags. EH unwind map: lock guard dtor sub_14017b5d0 (x2).
+// sub_1406e0420: Switches to another package: ends the current one and starts the new one from its data.
 void ActorPackage::InitFromPackage(TESPackage* instance /* src: GUESS (medium) */, TESObjectREFR* ref /* src: GUESS (medium) */, Actor* arg /* src: GUESS (medium) */) {
     SKD_FN(1406e0420);
     ActorPackage* self = this;
@@ -223,7 +217,7 @@ void ActorPackage::InitFromPackage(TESPackage* instance /* src: GUESS (medium) *
 }
 
 // sub_1406e0680  name: ActorPackage::SaveGame  // src: LE_MAP (?SaveGame@ActorPackage@@QAEXPAVBGSSaveFormBuffer@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// Serializes object fields through a stream/archive vtable and releases a refcounted helper.
+// Saves the running package and its progress.
 long long ActorPackage::SaveGame(BGSSaveFormBuffer* archive /* src: GUESS (medium) */) {
     SKD_FN(1406e0680);
     clib::ActorPackage* record /* src: GUESS (low) */ = (clib::ActorPackage*)this;
@@ -282,7 +276,7 @@ long long ActorPackage::SaveGame(BGSSaveFormBuffer* archive /* src: GUESS (mediu
 }
 
 // sub_1406e0db0  name: ActorPackage::ApplyFlagOverrides  // src: LE_MAP (?ApplyFlagOverrides@ActorPackage@@QAEXPBVBGSPackageFlagOverrides@@@Z, best candidate within its source file (tools: small pool), confidence: medium: score 9.4, 8.5 above the next one)
-// Copies flag fields from a source record, calls sub_140498860, and merges optional masked flags from a2.
+// Takes the package's flags and speed, then applies the caller's overrides.
 unsigned int ActorPackage::ApplyFlagOverrides(void* mask__p) {
     SKD_FN(1406e0db0);
     Struct_1406e0db0_mask* mask /* src: GUESS (medium) */ = (Struct_1406e0db0_mask*)mask__p;
@@ -307,8 +301,7 @@ unsigned int ActorPackage::ApplyFlagOverrides(void* mask__p) {
 }
 
 // sub_1406e01a0  name: ActorPackage::ActorPackage  // src: FO4_PDB (??0ActorPackage@@QEAA@XZ, best candidate within its source file (tools: small pool), confidence: low: score 7.4, 5.6 above the next one)
-// sub_1406e01a0 -- default-initialises the 0x2c-byte record embedded at +0x58 of the sub_140732de0 AI record:
-// three null qwords, a zero dword, handle 0xffffffff at +0x1c, -1.0f at +0x20, zero qword at +0x24; returns self.
+// sub_1406e01a0: Initialises an empty running package.
 char* ActorPackage::Construct_1406e01a0() {
     SKD_FN(1406e01a0);
     Struct_1406e01a0_self* self = (Struct_1406e01a0_self*)this;

@@ -537,7 +537,8 @@ extern "C" float DAT_1420a75e0;
 extern "C" float DAT_1420a75f8;
 
 // sub_1406a79d0  name: Actor::ComputeScaledBoundExtent  // src: GUESS (confidence: medium) (takes bound min/max X extent, scales by GetScale, clamps to 32, caches in AIProcess)
-// sub_1406a79d0: vtable-driven float delta * sub_1402e6f30 clamped >= 32.0, stored to self->[0xF8]->[0x50]
+// sub_1406a79d0: Computes the actor's width from its bounds and scale, at least 32, and caches it in the
+// process.
 float Actor::ComputeScaledBoundExtent() {
     SKD_FN(1406a79d0);
     float boundMax[4];  // src: GUESS (medium)
@@ -562,7 +563,8 @@ float Actor::ComputeScaledBoundExtent() {
 }
 
 // sub_1406a7a80  name: Actor::UpdateHeight  // src: GUESS (confidence: medium) (computes bound height times scale, clamps to 32, writes result into the process data and returns it)
-// sub_1406a7a80: vtable-driven height delta * scale, clamped >= 32, stored into node flag/field.
+// sub_1406a7a80: Computes the actor's length from its bounds and scale, at least 32, and caches it in the
+// process.
 float Actor::UpdateHeight() {
     SKD_FN(1406a7a80);
     struct P {
@@ -605,7 +607,7 @@ float Actor::UpdateHeight() {
 }
 
 // sub_1406a7b30  name: Actor::CalculateCachedForwardLength  // src: FO4_PDB (order: between 1406a6a00 and 1406a92a0; bytes alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 146, here 150)
-// Computes a scaled float from two vtable getters and writes it to a sub-object (flag 0x8000 set).
+// Computes the actor's forward length from its bounds and scale and caches it in the process.
 float Actor::CalculateCachedForwardLength() {
     SKD_FN(1406a7b30);
     Slot boundMax, boundMin;  // src: GUESS (medium)
@@ -629,7 +631,8 @@ float Actor::CalculateCachedForwardLength() {
 }
 
 // sub_1406a7bd0  name: Actor::CalculateCachedEyeLevel  // src: LE_MAP (?CalculateCachedEyeLevel@Actor@@QBEMXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_1406a7bd0 -- f = (vslot 0x630 nonzero) ? sub_1402e6f30((TESObjectREFR*)self)*DAT_143230778->0x908 : (vslot 0x3a0 pos.y - vslot 0x398 pos.y)*0.75; then self->+0xf8->+0x50: store f at +0x14, set bit 0x200 at +0x2c.
+// sub_1406a7bd0: Computes the actor's eye height, from the camera for the player or three quarters of its
+// height, and caches it.
 float Actor::CalculateCachedEyeLevel() {
     SKD_FN(1406a7bd0);
     unsigned char outA[12];  // src: GUESS (low) vslot 0x3a0 out-buffer
@@ -670,7 +673,7 @@ void* Actor::UpdateRootNodeHeight() {
 }
 
 // sub_1406a7ce0  name: Actor::SyncProcessMovementSpeed  // src: GUESS (confidence: low) (queries float via vfunc +0x768, writes it into currentProcess obj +0x24, sets dirty flag 0x400)
-// sub_1406a7ce0: call vfunc +0x768 (returns float), store it to node->obj->+0x24 and set flag 0x400 at +0x2C.
+// sub_1406a7ce0: Caches the fast walk speed in the process.
 void* Actor::SyncProcessMovementSpeed() {
     SKD_FN(1406a7ce0);
     // vfunc slot 0x768 = Actor_vtbl slot 0xED (GetFastWalkSpeed), a typed call
@@ -705,7 +708,7 @@ void* Actor::UpdateModelScale() {
 }
 
 // sub_1406a7dd0  name: Actor::PrecacheData  // src: COMMUNITY (CrashLogger; the code agrees: recomputes all cached actor radius, speed and owner values)
-// sub_1406a7dd0: refresh cached float params via vtable dispatch and tail-call vfunc +0x698
+// sub_1406a7dd0: Fills the cached values of the actor: sizes, damage per second, speeds and faction flags.
 void* Actor::PrecacheData_a7dd0() {
     SKD_FN(1406a7dd0);
     AIProcess* process;  // src: GUESS (medium)
@@ -821,7 +824,7 @@ long long Actor::OnMovementBlocked() {
 }
 
 // sub_1406a9570  name: Actor::OnSetStaticPath  // src: FO4_PDB (order: between 1406a92a0 and 1406a97e0; same size, bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 35, here 35)
-// sub_1406a9570: if (a1->field_150) sub_1407983c0(field_150, a2->byte_10); return 1;
+// sub_1406a9570: Passes the static path of the message to the movement controller; always returns 1.
 __int64 Actor::OnSetStaticPath(MovementMessageSetStaticPath* src /* src: GUESS (low) */) {
     SKD_FN(1406a9570);
     MovementControllerNPC* movementController = this->movementController;
@@ -831,7 +834,8 @@ __int64 Actor::OnSetStaticPath(MovementMessageSetStaticPath* src /* src: GUESS (
 }
 
 // sub_1406a95a0  name: Actor::SyncMovementControllerState  // src: GUESS (confidence: low) (compares two state bytes at +0x18/+0x58, forwards the new state to a movement controller at self+0x1)
-// sub_1406a95a0: compares two sub_14120eb60 results on a2; if they differ and a1->[0x150] is set, calls sub_140798400; returns 1.
+// sub_1406a95a0: Switches the translation controller type when the new movement type differs in whether it can
+// strafe.
 __int64 Actor::SyncMovementControllerState(MovementMessageMovementTypeChange* other /* src: GUESS (low) */) {
     SKD_FN(1406a95a0);
     unsigned char stateA = MovementUtils_CanStrafe((char*)&other->oldTypeData);  // src: GUESS (medium)
@@ -888,7 +892,7 @@ long long Actor::ProcessActionRequest(void* actionData__p) {
 }
 
 // sub_1406a9700  name: Actor::OnApproachDoor  // src: FO4_PDB (order: between 1406a92a0 and 1406a97e0; position, no other candidate close, 1 direct neighbour paired; FO4 size 145, here 204)
-// Checks refcounted source at a2+0x10 and triggers target at a1+0xF8 via sub_1406fe0b0 / sub_140703340.
+// Fades the actor out when it approaches a teleport door.
 unsigned int Actor::OnApproachDoor(void* source__p) {
     SKD_FN(1406a9700);
     Struct_1406a9700_source* source /* src: GUESS (low) */ = (Struct_1406a9700_source*)source__p;
@@ -944,7 +948,7 @@ void Actor::SendPlacementRequest(unsigned int* formId /* src: GUESS (low) */, fl
 }
 
 // sub_1406a9dd0  name: Actor::ClearKeepOffsetFromActor  // src: COMMUNITY (CrashLogger; the code agrees: clears keep-offset flag that the KeepOffset path sets)
-// sub_1406a9dd0: NiPointer-guarded call to sub_1407983e0 on member at +0x150
+// sub_1406a9dd0: Ends keeping an offset from another actor.
 void Actor::ClearKeepOffsetFromActor_a9dd0() {
     SKD_FN(1406a9dd0);
     // movementController is a smart pointer; take a counted reference through RefObj
@@ -974,7 +978,8 @@ char Actor::UsesHorseControls() {
 }
 
 // sub_1406abaa0  name: Actor::QMountCanEnterCombat  // src: FO4_PDB (?QMountCanEnterCombat@Actor@@QEBA_NXZ, matched within its source file (tools: small pool), confidence: medium: score 12.1, gap 7.2)
-// sub_1406abaa0: virtual-dispatch gate; returns inverted vfunc result or flag bit 4 of this->+0x1f8
+// sub_1406abaa0: Says whether the actor can enter combat while mounted: no with a certain default keyword, else
+// by a race flag.
 bool Actor::QMountCanEnterCombat() {
     SKD_FN(1406abaa0);
     Struct_1406abaa0_defaultObjMgr* defaultObjMgr = (Struct_1406abaa0_defaultObjMgr*)BGSDefaultObjectManager_func();  // src: GUESS (medium)
@@ -1182,8 +1187,7 @@ unsigned char Actor::PlaceMountAtClosestMountMarker(Actor* actor /* src: GUESS (
 }
 
 // sub_1406ac9c0  name: Actor::UpdateExtraArrows3D  // src: LE_MAP (?UpdateExtraArrows3D@Actor@@QAEX_N@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_1406ac9c0 -- allocate a 0x98-byte object from the pool at this+0x70; if it succeeded run its
-// initializer with the bool flag.
+// sub_1406ac9c0: Updates the 3D of the arrows stuck in the actor.
 void Actor::UpdateExtraArrows3D(bool flag /* src: GUESS (medium) */) {
     SKD_FN(1406ac9c0);
     ExtraAttachedArrows3D* poolObj = (ExtraAttachedArrows3D*)BaseExtraList_GetExtraByType(&this->extraList, 0x98);  // src: GUESS (medium) pool slot at +0x70
@@ -1192,7 +1196,7 @@ void Actor::UpdateExtraArrows3D(bool flag /* src: GUESS (medium) */) {
 }
 
 // sub_1406aca00  name: Actor::RemoveExtraArrows3D  // src: LE_MAP (?RemoveExtraArrows3D@Actor@@QAEXXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_1406aca00: acquire lock at this+0x88, call list op on this+0x70 (size 0x98), release lock if non-null.
+// sub_1406aca00: Removes the data of the arrows stuck in the actor.
 void Actor::RemoveExtraArrows3D() {
     SKD_FN(1406aca00);
     BaseExtraList* list = (BaseExtraList*)(&this->extraList);  // src: GUESS (medium)
@@ -1204,7 +1208,8 @@ void Actor::RemoveExtraArrows3D() {
 }
 
 // sub_1406acc10  name: Actor::CanUseMount  // src: FO4_PDB (order: between 1406acb90 and 1406acc90; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 101, here 115)
-// sub_1406acc10: returns false if flag bit1 of +0x204 set; else lock +0x88, test +0x70 idx 0xA9, unlock, return !result
+// sub_1406acc10: Says whether the actor may use a mount: not when it is a mount itself or already has an
+// interaction.
 bool Actor::CanUseMount() {
     SKD_FN(1406acc10);
     if ((this->boolFlags >> 1) & 1)
@@ -1219,8 +1224,7 @@ bool Actor::CanUseMount() {
 }
 
 // sub_1406ad910  name: Actor::UnloadRaceData  // src: FO4_PDB (Actor::UnloadRaceData, obj order: same position between paired neighbours, sim 0.73)
-// sub_1406ad910 -- lock the sub-object at this+0x88 (scope guard around sub_140ce32d0 / sub_140ce3520) and
-// invoke sub_140157020(this+0x70, 0xb1).
+// sub_1406ad910: Removes one piece of extra data of the actor's race data.
 void Actor::UnloadRaceData() {
     SKD_FN(1406ad910);
     BaseExtraList* base = (BaseExtraList*)(&this->extraList);  // src: GUESS (high) (base of extraList at 0x70)
@@ -1229,7 +1233,7 @@ void Actor::UnloadRaceData() {
 }
 
 // sub_1406adb90  name: Actor::IsAimModifierActive  // src: LE_MAP (?IsAimModifierActive@Actor@@QBE_NXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_1406adb90: calls vfunc+0x90 on this+0x38 with (result of sub_1401544f0()+0x5b0, &flag), returns flag.
+// sub_1406adb90: Returns the aim-active variable of the animation graph.
 bool Actor::IsAimModifierActive() {
     SKD_FN(1406adb90);
     bool result = false;  // src: GUESS (medium) out-flag written by the callee
@@ -1240,8 +1244,7 @@ bool Actor::IsAimModifierActive() {
 }
 
 // sub_1406add10  name: Actor::GetAimHeading  // src: LE_MAP (matched by hand, confidence: medium: object order, body, callers; Actor::GetAimHeading: the heading minus the graph variable of the aim; aiming and projectiles use it as an angle)
-// sub_1406add10 -- float getter: v = 0; (this+0x38)->vfunc[0x80/8](this+0x38, G()+0x548, &v);
-// returns this->vfunc[0x520/8](0) - v.
+// sub_1406add10: Returns the heading the actor aims in: its heading less the aim offset of the animation graph.
 float Actor::GetAimHeading() {
     SKD_FN(1406add10);
     float accum = 0.0f;  // src: GUESS (low)
@@ -1252,7 +1255,8 @@ float Actor::GetAimHeading() {
 }
 
 // sub_1406add70  name: Actor::GetAimLooking  // src: LE_MAP (matched by hand, confidence: medium: object order, body, callers; Actor::GetAimLooking: stands behind GetAimHeading; gives the pitch from the graph while it aims, else the actor's own x angle)
-// sub_1406add70 -- float: query flag (sub-object @+0x38 vfn[18], key sub_1401544f0()+0x5b0); if set return -(value from vfn[16], key +0x550) else self->float(+0x48).
+// sub_1406add70: Returns the pitch the actor aims at: from the animation graph while aiming, else the actor's
+// own.
 float Actor::GetAimLooking() {
     SKD_FN(1406add70);
     TESObjectREFR* self = this;
@@ -1269,7 +1273,7 @@ float Actor::GetAimLooking() {
 }
 
 // sub_1406ade00  name: Actor::GetMaximumAimHeadingAngle  // src: LE_MAP (?GetMaximumAimHeadingAngle@Actor@@QBEMXZ, best candidate within its source file (tools: small pool), confidence: medium: score 8.0, 2.4 above the next one)
-// sub_1406ade00: calls vtbl[+0x80] on this+0x38 with (sub_1401544f0()+0x538, &out); returns out (scaled by a constant when the call succeeds).
+// sub_1406ade00: Returns the largest aim heading angle from the animation graph, in radians.
 float Actor::GetMaximumAimHeadingAngle() {
     SKD_FN(1406ade00);
     float outValue = 0.0f;  // src: GUESS (medium)
@@ -1283,7 +1287,7 @@ float Actor::GetMaximumAimHeadingAngle() {
 }
 
 // sub_1406ade50  name: Actor::GetScaledFloatSetting  // src: GUESS (confidence: low) (vcall on self+0x38 with FixedStrings key writes a float, then scaled by a global multiplier)
-// sub_1406ade50: vcall(this+0x38)[+0x80] on sub_1401544f0()+0x540 out-float; returns out * DAT_1418121c8 if ok, else out.
+// sub_1406ade50: Returns an aim angle limit from the animation graph, in radians.
 float Actor::GetScaledFloatSetting() {
     SKD_FN(1406ade50);
     float value = 0.0f;  // src: GUESS (medium)
@@ -1296,7 +1300,7 @@ float Actor::GetScaledFloatSetting() {
 }
 
 // sub_1406adea0  name: Actor::GetFreezeGraphLocomotionChannel  // src: LE_MAP (?GetFreezeGraphLocomotionChannel@Actor@@QBE_NXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_1406adea0: returns (a1->field_f8 != null) && sub_140701360(a1->field_f8)
+// sub_1406adea0: Says whether the locomotion channel of the graph is frozen.
 bool Actor::GetFreezeGraphLocomotionChannel() {
     SKD_FN(1406adea0);
     AIProcess* process = this->currentProcess;  // src: GUESS (high)
@@ -1304,7 +1308,7 @@ bool Actor::GetFreezeGraphLocomotionChannel() {
 }
 
 // sub_1406adef0  name: Actor::GetFreezeGraphLocomotionEvents  // src: LE_MAP (?GetFreezeGraphLocomotionEvents@Actor@@QBE_NXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_1406adef0: returns (this->field_f8 != null) && sub_1407013a0(this->field_f8)
+// sub_1406adef0: Says whether the locomotion events of the graph are frozen.
 bool Actor::GetFreezeGraphLocomotionEvents() {
     SKD_FN(1406adef0);
     AIProcess* process = this->currentProcess;  // src: GUESS (medium)
@@ -1312,7 +1316,7 @@ bool Actor::GetFreezeGraphLocomotionEvents() {
 }
 
 // sub_1406adf40  name: Actor::ResetTweenerReferenceFrame  // src: FO4_PDB (order: between 1406ad970 and 1406ae9c0; same size, bytes alike, no other candidate close; FO4 size 53, here 53)
-// Fetch this->[0x150]; if non-null, call vfunc+0x18 with &DAT_143350a38, then tail-call vfunc+0x10 on the non-null result.
+// Clears the tweener data of the movement controller.
 void Actor::ResetTweenerReferenceFrame() {
     SKD_FN(1406adf40);
     MovementControllerNPC* movementController = this->movementController;
@@ -1325,7 +1329,8 @@ void Actor::ResetTweenerReferenceFrame() {
 }
 
 // sub_1406ae010  name: Actor::ShouldEscortPlayerToRef  // src: FO4_PDB (order: between 1406ad970 and 1406ae9c0; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 418, here 415)
-// sub_1406ae010: pair-of-points predicate on a Path resource; releases the held object (refcount, dtor, free)
+// sub_1406ae010: Says whether an escort package should take the player to the reference, judged by the path to
+// it.
 bool Actor::ShouldEscortPlayerToRef(TESObjectREFR* refKey /* src: GUESS (low) */) {
     SKD_FN(1406ae010);
     Path* pathOut[2];  // src: GUESS (medium) holds Path* resource pointer [retyped pathOut -> Path: GUESS (confidence: low), read off the code]
@@ -1372,7 +1377,7 @@ bool Actor::ShouldEscortPlayerToRef(TESObjectREFR* refKey /* src: GUESS (low) */
 
 // sub_1406ae230  name: Actor::ForceUpdateCachedMovementType  // src: FO4_PDB (?ForceUpdateCachedMovementType@Actor@@QEAAXXZ, matched within its source file (tools: small pool), confidence: medium: score 10.5, gap 3.6)
 // locals: src: GUESS (confidence: low) (named from their use)
-// sub_1406ae230: per-object update sequence over a1+0xf8 / a1+0x150 (EH-guarded cleanup)
+// sub_1406ae230: Works out the movement type again and passes it on to the movement controller.
 void Actor::ForceUpdateCachedMovementType() {
     SKD_FN(1406ae230);
     if (!this->currentProcess) return;
@@ -1505,7 +1510,7 @@ bool Actor::ComputeMovementSpeeds(BGSMovementType* src /* src: GUESS (low) */, u
 }
 
 // sub_1406ae890  name: Actor::SetSwimming  // src: LE_MAP (matched by hand, confidence: medium: object order, body, callers; Actor::SetSwimming: sets the swimming bit of the actor state and does the action for the begin or the end of swimming when it changes)
-// sub_1406ae890: toggles a flag pair at this+0xC0, then dispatches a TESActionData/BGSActionData action when the state changes.
+// sub_1406ae890: Starts or stops swimming and runs the matching action when the state changes.
 char Actor::SetSwimming(char enable /* src: GUESS (medium) */) {
     SKD_FN(1406ae890);
     unsigned char prevState;  // src: GUESS (medium)
@@ -1556,7 +1561,7 @@ char Actor::SetSwimming(char enable /* src: GUESS (medium) */) {
 }
 
 // sub_1406aec50  name: Actor::GetWantSprinting  // src: FO4_PDB (order: between 1406ae9c0 and 1406aeca0; position, no other candidate close, 1 direct neighbour paired; FO4 size 48, here 63)
-// sub_1406aec50: calls vfunc+0x88 on this+0x38 with (sub_1401544f0()+0x358, &out); returns out > 0
+// sub_1406aec50: Says whether the animation graph wants to sprint.
 bool Actor::GetWantSprinting() {
     SKD_FN(1406aec50);
     int value = 0;  // src: GUESS (medium) out-param for the vfunc query
@@ -1566,7 +1571,7 @@ bool Actor::GetWantSprinting() {
 }
 
 // sub_1406aeff0  name: Actor::GetTurning  // src: FO4_PDB (Actor::GetTurning, Diaphora partial match (Same KOKA hash and MD-Index, ratio 0.859), agrees with candidate rank 1)
-// sub_1406aeff0 -- if self->+0x150 interface exists and QueryInterface(DAT_143350af0) gives an object p: return |p->vtbl[3]()->+8| >= 0.017453292 (1 degree in radians).
+// sub_1406aeff0: Says whether the actor's rotation speed is 1 degree or more.
 bool Actor::GetTurning() {
     SKD_FN(1406aeff0);
     long long* iface = (long long*)this->movementController;  // src: GUESS (low) (movement controller, queried for an interface)
@@ -1581,7 +1586,7 @@ bool Actor::GetTurning() {
 }
 
 // sub_1406af050  name: Actor::GetHadTimeToFindPathErrors  // src: FO4_PDB (order: between 1406aeff0 and 1406af440; bytes partly alike, no other candidate close, 2 direct neighbours paired; FO4 size 61, here 55)
-// sub_1406af050: if (this->+0x150) { p = vt[3](obj, &DAT_143350b18); if (p) return vt[3](p); } return 0;
+// sub_1406af050: Says whether there was time to find path errors.
 char Actor::GetHadTimeToFindPathErrors() {
     SKD_FN(1406af050);
     MovementControllerNPC* movementCtrl = this->movementController;  // src: GUESS (medium)
@@ -1595,7 +1600,7 @@ char Actor::GetHadTimeToFindPathErrors() {
 }
 
 // sub_1406af090  name: Actor::GetGraphSprinting  // src: FO4_PDB (order: between 1406aeff0 and 1406af440; position, no other candidate close, 1 direct neighbour paired; FO4 size 43, here 57)
-// sub_1406af090: zero a byte, call vtable slot +0x90 on this+0x38 with (this+0x38, sub_1401544f0()+0x350, &out), return out.
+// sub_1406af090: Returns the sprinting variable of the animation graph.
 unsigned char Actor::GetGraphSprinting() {
     SKD_FN(1406af090);
     unsigned char outByte = 0;  // src: GUESS (high) result byte written by the callee
@@ -1674,11 +1679,7 @@ __m128i_hack:;
 
 // sub_1406af9d0  name: Actor::FindMissedPackages  // src: FO4_PDB (order: between 1406aeff0 and 1406b00b0; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 629, here 700)
 // locals: src: GUESS (confidence: low) (named from their use)
-// sub_1406af9d0 -- walk a refs array (a2: data +8, count +0x18) and append to the scrap array `out` (a3) the entries
-// with flag bit 2 whose record (+0x50: signed bytes +0/+1/+2, +3/+4 fraction) passes the limits derived from the
-// iterator state a4[0..3] (radius/step, a4[1] / a4[2] / a4[3] cursor) and the bounds a5[0..3]; then advance the cursor
-// (a4[1] up to table 0x142079df0[a4[2]], then a4[2] up to 12, then a4[3]) and repeat until it reaches a5's cursor or
-// nothing new was added. Retail quirks kept: sub_14049e730 gets (entry, a7); `cnt` only counts when not first pass.
+// sub_1406af9d0: Collects the scheduled packages that were missed between two points in time.
 unsigned Actor::FindMissedPackages(void* refs__p, void* scrap__p, int* cursor /* src: GUESS (medium) iterator state a4 */, int* bounds /* src: GUESS (medium) limits a5 */, int maxByte /* src: GUESS (low) compared with signed record byte */, TESObjectREFR* extra /* src: GUESS (low) passed to sub_14049e730 */) {
     SKD_FN(1406af9d0);
     Struct_1406af9d0_refs* refs /* src: GUESS (high) refs array per header comment */ = (Struct_1406af9d0_refs*)refs__p;
@@ -1752,7 +1753,7 @@ unsigned Actor::FindMissedPackages(void* refs__p, void* scrap__p, int* cursor /*
 }
 
 // sub_1406afca0  name: Actor::UpdateAnimGraphHandVariables  // src: LE_MAP (?UpdateAnimGraphHandVariables@Actor@@IAEXXZ, matched within its source file (tools: small pool), confidence: medium: score 11.6, gap 4.5)
-// sub_1406afca0: if obj->+0xF8 is set, update two sub-entries at obj+0x38 from the +0xF8 chain's values.
+// sub_1406afca0: Sets the animation graph variables for the equip types of both hands.
 void Actor::UpdateAnimGraphHandVariables() {
     SKD_FN(1406afca0);
     if (this->currentProcess) {
@@ -1774,7 +1775,7 @@ void Actor::UpdateAnimGraphHandVariables() {
 }
 
 // sub_1406afef0  name: Actor::UpdateSceneGraph  // src: LE_MAP (?UpdateSceneGraph@Actor@@IAEXXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_1406afef0: conditional vtable dispatch on a1 (0x380 getter, 0x160 notify) or set a1+0xE8 bit 0
+// sub_1406afef0: Updates the actor's 3D at once while loading, else marks it for later.
 void* Actor::UpdateSceneGraph() {
     SKD_FN(1406afef0);
     Struct_1406afef0_object3D* object3D;  // src: GUESS (medium) 3D object from Get3D2, reused as a config pointer on the other branch
