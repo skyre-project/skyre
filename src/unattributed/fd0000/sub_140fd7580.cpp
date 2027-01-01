@@ -9,7 +9,7 @@ struct Struct_140fd7580_slot {
 static_assert(sizeof(Struct_140fd7580_slot) == 0x8, "Struct_140fd7580_slot layout");
 }
 
-extern "C" void BSResource_DAP_Deallocate(void* p);  // 140ecf9a0
-extern "C" void sub_140fd7580(Struct_140fd7580_slot* slot /* src: GUESS (low) */) throw(...) {
+extern "C" void BSResource_DAP_Deallocate(void* p) throw(...);  // 140ecf9a0
+extern "C" void sub_140fd7580(Struct_140fd7580_slot* slot /* src: GUESS (low) */) noexcept {
     BSResource_DAP_Deallocate(slot->unk00);
 }

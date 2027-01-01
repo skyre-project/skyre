@@ -7,7 +7,7 @@
 #include "skd.h"
 
 struct BSFindFile {
-    __declspec(noinline) void Destruct_140ec0b30();               // sub_140ec0b30
+    __declspec(noinline) void Destruct_140ec0b30() noexcept;      // sub_140ec0b30
     SKD_METHOD unsigned Close();                        // sub_140ec0e20
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known

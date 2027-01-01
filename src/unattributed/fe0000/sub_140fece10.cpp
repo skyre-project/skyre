@@ -9,8 +9,8 @@ struct Struct_140fece10_slot {
 static_assert(sizeof(Struct_140fece10_slot) == 0x8, "Struct_140fece10_slot layout");
 }
 
-extern "C" void crt_NiFree(const char* a);  // 140eaca30
+extern "C" void crt_NiFree(const char* a) throw(...);  // 140eaca30
 
-extern "C" void sub_140fece10(Struct_140fece10_slot* slot /* src: GUESS (low) */) throw(...) {
+extern "C" void sub_140fece10(Struct_140fece10_slot* slot /* src: GUESS (low) */) noexcept {
     crt_NiFree((char*)slot->buffer);
 }

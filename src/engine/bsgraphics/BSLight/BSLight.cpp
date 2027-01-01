@@ -177,7 +177,7 @@ extern "C" void BSTArrayBase_dtor_e0ca0(void* p);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* p);  // 140ce0f30
 extern "C" void BSShaderPropertyLightData_RemoveLight(void* self, BSLight* arg);  // 141569260
-extern "C" void NiTListBase_RemoveAll(void* p);  // 141578890
+extern "C" void NiTListBase_RemoveAll(void* p) throw(...);  // 141578890
 extern "C" void BSLight_dtor_787b0(void* p);  // 1415787b0
 #define CALL1(x) try { x; } catch (...) { throw; }
 #define DROP_ARRAY(OFF) do {     char* m = self + (OFF);     if (*(void**)m) {         CALL1(BSTArrayHeapAllocator_Deallocate(m));         ((clib::BSTArray<void>*)m)->size = 0;     } } while (0)
@@ -918,7 +918,7 @@ long long BSLight::Destruct_1415787b0() {
 
 // sub_141578820  name: BSLight::ClearNodeList  // src: GUESS (confidence: medium) (ClearRefcountedNodeList on the light)
 // sub_141578820: forwards a1 to sub_141578890 under an EH frame (leaf thunk).
-long long BSLight::ClearNodeList() {
+long long BSLight::ClearNodeList() noexcept {
     SKD_FN(141578820);
     return ((long long (*)(void* p))NiTListBase_RemoveAll)(this);
 }

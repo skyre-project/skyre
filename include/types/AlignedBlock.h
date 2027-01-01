@@ -7,5 +7,5 @@
 #include "skd.h"
 
 struct AlignedBlock {
-    __declspec(noinline) long long Destruct_141025630();          // sub_141025630
+    __declspec(noinline) long long Destruct_141025630() noexcept;          // sub_141025630
 };

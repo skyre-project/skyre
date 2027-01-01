@@ -3,6 +3,7 @@
 // sub_140eb2570 is BSStringPool::Entry::release16 (known name, comment only).
 #include "types/BSStringPool__Entry.h"
 
-extern "C" __int64 sub_140eb1a70(BSStringPool__Entry* entry /* src: GUESS (low) */) throw(...) {
-    return entry->release16();
+extern "C" long long BSStringPool_Entry_release16(void* string) throw(...);  // 140eb2570
+extern "C" __int64 sub_140eb1a70(BSStringPool__Entry* entry /* src: GUESS (low) */) noexcept {
+    return BSStringPool_Entry_release16(entry);
 }

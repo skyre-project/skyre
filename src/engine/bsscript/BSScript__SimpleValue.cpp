@@ -2,11 +2,11 @@
 // Layout: types/BSScript__SimpleValue.h
 #include "types/BSScript__SimpleValue.h"
 #include "types/MemoryManager.h"
-extern "C" void BSScript_BoundScript_SimpleValue_DestructValue(MemoryManager* a1);
+extern "C" void BSScript_BoundScript_SimpleValue_DestructValue(MemoryManager* a1) throw(...);
 
 // sub_141497120  name: BSScript::SimpleValue::~SimpleValue  // src: GUESS (confidence: high) (calls BSScript::BoundScript::SimpleValue::DestructValue)
 // sub_141497120: thunk forwarding its single argument to sub_141497c50 and returning the result.
-void BSScript__SimpleValue::Destruct_141497120() {
+void BSScript__SimpleValue::Destruct_141497120() noexcept {
     SKD_FN(141497120);
     MemoryManager* arg /* src: GUESS (low) */ = (MemoryManager*)this;
     BSScript_BoundScript_SimpleValue_DestructValue(arg);

@@ -7,5 +7,5 @@
 #include "skd.h"
 
 struct IntrusivePointerHolder {
-    __declspec(noinline) void Destruct_1409b7310();               // sub_1409b7310
+    __declspec(noinline) void Destruct_1409b7310() noexcept;               // sub_1409b7310
 };
