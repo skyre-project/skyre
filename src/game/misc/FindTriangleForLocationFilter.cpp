@@ -6,7 +6,7 @@ extern "C" char DAT_141868408[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_14040b400  name: FindTriangleForLocationFilter::~FindTriangleForLocationFilter  // src: COMMONLIB (vtable slot 0x0: virtual ~FindTriangleForLocationFilter() = default)
-// FindTriangleForLocationFilter scalar deleting dtor: set vptr, conditionally free (size 8), return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 FindTriangleForLocationFilter* FindTriangleForLocationFilter::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(14040b400);
     *((void**)this) = FindTriangleForLocationFilter_vftable;

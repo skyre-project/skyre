@@ -26,7 +26,7 @@ bool BGSEntryPointFunctionDataText::LoadImpl(TESFile* mod /* src: GUESS (medium)
 }
 
 // sub_14038ed10  name: BGSEntryPointFunctionDataText::~BGSEntryPointFunctionDataText  // src: COMMONLIB (vtable slot 0x0: ~BGSEntryPointFunctionDataText() override)
-// sub_14038ed10: BGSEntryPointFunctionData scalar deleting dtor (base dtor at +8, vptr store, optional free of 0x10 bytes)
+// sub_14038ed10: Destroys the object; the caller's flag says whether its memory is freed too.
 BGSEntryPointFunctionData* BGSEntryPointFunctionDataText::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(14038ed10);
     BGSEntryPointFunctionDataText* self /* src: GUESS (medium) */ = this;  // src: GUESS (confidence: low) (read off the code: self -> BGSEntryPointFunctionDataText)

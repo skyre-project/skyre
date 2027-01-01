@@ -177,7 +177,7 @@ long long PathingRequestFly::Read(long long* reader /* src: GUESS (low) */) {
 }
 
 // sub_1404f56c0  name: PathingRequestFly::~PathingRequestFly  // src: GUESS (confidence: medium) (vtable slot 0 of PathingRequestFly; calls sub_1404e3290 then frees 0x128-byte self when flags&1)
-// Calls sub_1404e3290(this); if (flags & 1) sub_1415a743c(this, 0x128); returns this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 PathingRequestFly* PathingRequestFly::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1404f56c0);
     PathingRequest_dtor((void**)this);  // src: GUESS (low)

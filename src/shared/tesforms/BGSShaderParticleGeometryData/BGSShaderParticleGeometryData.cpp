@@ -245,7 +245,6 @@ long long BGSShaderParticleGeometryData::Construct() {
 }
 
 // sub_14029f0b0  name: BGSShaderParticleGeometryData::~BGSShaderParticleGeometryData  // src: LE_MAP (??1BGSShaderParticleGeometryData@@UAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_14029f0b0: BGSShaderParticleGeometryData-style dtor body (vtbl store, member teardown, tail-free).
 void** BGSShaderParticleGeometryData::Destruct_14029f0b0() {
     SKD_FN(14029f0b0);
     // Reset the vtable pointer to the base class vtable before tearing members down.

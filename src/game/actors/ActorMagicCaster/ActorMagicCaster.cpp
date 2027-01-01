@@ -677,7 +677,6 @@ bool ActorMagicCaster::InitializeAnimationGraphVariables(char** aspNewGraph /* n
 }
 
 // sub_1405c1fa0  name: ActorMagicCaster::SetupAnimEventSinks  // src: COMMONLIB (vtable slot 0x8: virtual bool SetupAnimEventSinks(const BSTSmartPointer<BShkbAnimationGraph>& a_animGraph))
-// sub_1405c1fa0: cloned from sub_1405e5080 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_1405c1fa0: if (*a2) { sub_1402fe580(*a2 + 0x68, a1 == 0x48 ? 0 : a1 + 0x18); return 1; } return 0;
 char ActorMagicCaster::SetupAnimEventSinks(long long* a_animGraph /* src: COMMONLIB */) {
     SKD_FN(1405c1fa0);

@@ -664,7 +664,6 @@ void LoadOrder::Destruct() {
 
 // sub_1415f7f10  name: LoadOrder::LoadOrder  // src: GUESS (confidence: high) (sets object vtable at +0x00, builds child UI widgets and listeners, returns self; folder constructor)
 // locals: src: GUESS (confidence: low) (named from their use)
-// sub_1415f7f10: LoadOrder constructor
 LoadOrder* LoadOrder::Construct() {
     SKD_FN(1415f7f10);
     unsigned char ph = (unsigned char)(uintptr_t)((char*)this);  // src: GUESS (medium)

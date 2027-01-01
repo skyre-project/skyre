@@ -50,7 +50,7 @@ void CombatArea::Load(BGSLoadGameBuffer* stream /* src: GUESS (medium) */) {
 }
 
 // sub_14080f870  name: CombatArea::`scalar deleting destructor'  // src: LE_MAP (??_GCombatArea@@UAEPAXI@Z, matched by vtable slot 0x0 of CombatArea)
-// sub_14080f870: CombatArea scalar deleting destructor (vtable store, base dtor, conditional free of 0x30 bytes).
+// sub_14080f870: Destroys the object; the caller's flag says whether its memory is freed too.
 CombatArea* CombatArea::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14080f870);
     *(void**)this = CombatArea_vftable;

@@ -56,7 +56,6 @@ BSPlatform__BSAsyncRequestBase* BSPlatform__BSAsyncRequestBase::BSAsyncFileReque
 }
 
 // sub_1412b2090  name: BSPlatform::BSAsyncRequestBase::~BSAsyncRequestBase  // src: GUESS (confidence: high) (stores vtable first, tears down member at +0x38 and base at +0x18, folder is BSAsyncRequestBase)
-// sub_1412b2090: BSPlatform::BSAsyncRequestBase dtor thunk (vtable store, member dtor at +0x38, base cleanup at +0x18)
 __int64 BSPlatform__BSAsyncRequestBase::Destruct_1412b2090() {
     SKD_FN(1412b2090);
     BSAsyncRequest* self /* src: GUESS (high) */ = (BSAsyncRequest*)this;
@@ -102,7 +101,7 @@ void BSPlatform__BSAsyncRequestBase::Destruct_1412b35d0(long long unusedArg /* s
 }
 
 // sub_1412b3860  name: BSPlatform::BSAsyncRequestBase::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of BSPlatform::BSAsyncRequestBase; 2 of 2 other sourced functions in this slot have the name)
-// sub_1412b3860: scalar deleting dtor for BSAsyncRequestBase-derived object (vtbl store, member dtors at +0x38/+0x18, optional free of 0x48 bytes)
+// sub_1412b3860: Destroys the object; the caller's flag says whether its memory is freed too.
 BSPlatform__BSAsyncRequestBase* BSPlatform__BSAsyncRequestBase::Destruct_1412b3860(unsigned char flags /* src: GUESS (medium) (deleting-dtor flag bit 0 frees memory) */) {
     SKD_FN(1412b3860);
     // install this class's vtable before tearing down members

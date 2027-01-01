@@ -43,7 +43,6 @@ extern "C" long long ReleaseRefCountedSlot_54ed0(void* p);  // 141554ed0
 extern "C" void operator_delete_sized(char*, unsigned long long);  // 1415a743c
 
 // sub_141550840  name: ImageSpaceEffectDepthOfField::~ImageSpaceEffectDepthOfField  // src: LE_MAP (??1ImageSpaceEffectDepthOfField@@UAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// Destructor for ImageSpaceEffectDepthOfField: releases owned slots, tears down members, tail-calls base dtor.
 void ImageSpaceEffectDepthOfField::Destruct() {
     SKD_FN(141550840);
     // Reset vtable to this class's table before releasing owned objects.

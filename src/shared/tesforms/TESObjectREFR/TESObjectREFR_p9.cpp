@@ -709,7 +709,7 @@ void* TESObjectREFR::GetLinkedObjectOfType() {
 }
 
 // sub_140164540  name: TESObjectREFR::GetAttachedWeaponBase  // src: GUESS (confidence: low) (fetches sub-object by id 0x21, follows +0x10 pointer, returns it only if type byte is 0x0B)
-// sub_140164540 (SkyrimSE.exe 1.7.104.0): r = sub(self,0x21); p = r->+0x10; return p if p->+0x1a == 0x0b else 0
+// sub_140164540 (SkyrimSE.exe 1.7.104.0): Returns the base form of the attached weapon, or null.
 void* TESObjectREFR::GetAttachedWeaponBase() {
     SKD_FN(140164540);
     ExtraOwnership* holder = (ExtraOwnership*)BaseExtraList_GetExtraByType(this, 0x21);  // src: GUESS (low)
@@ -728,7 +728,7 @@ void* TESObjectREFR::GetLinkedRef_140164fa0() {
 }
 
 // sub_140165790  name: ExtraDataList::IsEnableStateInverse  // src: FO4_PDB (order: between 140165660 and 140165800; bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 32, here 35)
-// sub_140165790 (SkyrimSE.exe 1.7.104.0): form-id getter: lookup(id=0x36) -> bit0 of u8 @+0x10, else 0
+// sub_140165790 (SkyrimSE.exe 1.7.104.0): Says whether the state of the enable parent is inverted.
 unsigned char TESObjectREFR::GetLookupFlag0x36() {
     SKD_FN(140165790);
     ExtraEnableStateParent* entry = (ExtraEnableStateParent*)BaseExtraList_GetExtraByType(this, 0x36);  // src: GUESS (low) lookup record for id 0x36
@@ -737,7 +737,7 @@ unsigned char TESObjectREFR::GetLookupFlag0x36() {
 }
 
 // sub_140165800  name: ExtraDataList::ShouldPopInWhenEnabledByParent  // src: FO4_PDB (order: between 140165660 and 1401658e0; bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 34, here 37)
-// sub_140165800 (SkyrimSE.exe 1.7.104.0): form-id getter: lookup(id=0x36) -> bit1 of u8 @+0x10, else 0
+// sub_140165800 (SkyrimSE.exe 1.7.104.0): Says whether the enable state parent pops the reference in.
 unsigned char TESObjectREFR::IsDisabled() {
     SKD_FN(140165800);
     ExtraEnableStateParent* lookupResult = (ExtraEnableStateParent*)BaseExtraList_GetExtraByType(this, 0x36);  // src: GUESS (low)
@@ -746,7 +746,7 @@ unsigned char TESObjectREFR::IsDisabled() {
 }
 
 // sub_140165830  name: ExtraDataList::SetPopInWhenEnabledByParent  // src: FO4_PDB (order: between 140165800 and 140165870; bytes partly alike, no other candidate close, 2 direct neighbours paired; FO4 size 45, here 56)
-// sub_140165830: if sub_14017e840(a1,0x36) != NULL, set (a2) or clear bit 0x02 of its byte at +0x10; return it.
+// sub_140165830: Sets or clears the pop-in flag of the enable state parent.
 long long* TESObjectREFR::SetExtraDataFlag02(bool set /* src: GUESS (high) */) {
     SKD_FN(140165830);
     Struct_140165830_extraData* extraData = (Struct_140165830_extraData*)((long long* (*)(long long param_1, unsigned long long param_2))BaseExtraList_GetExtraByType)((long long)this, 0x36);  // src: GUESS (medium)
@@ -780,7 +780,7 @@ void TESObjectREFR::SetCachedRecordByte(unsigned char value /* src: GUESS (mediu
 }
 
 // sub_140166cf0  name: ExtraDataList::GetLocationRefType  // src: LE_MAP (?GetLocationRefType@ExtraDataList@@QAEPAVBGSLocationRefType@@XZ, best candidate within its source file (tools: small pool), confidence: low: score 6.7, 2.4 above the next one)
-// sub_140166cf0 (SkyrimSE.exe 1.7.104.0): form-id field getter: lookup(id=0x8b) -> ptr @+0x10, else 0
+// sub_140166cf0 (SkyrimSE.exe 1.7.104.0): Returns the location ref type from the extra data, or null.
 void* TESObjectREFR::GetExtraDataPayload_140166cf0() {
     SKD_FN(140166cf0);
     ExtraLocationRefType* entry = (ExtraLocationRefType*)BaseExtraList_GetExtraByType(this, 0x8b);  // src: GUESS (low)

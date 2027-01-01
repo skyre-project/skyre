@@ -304,7 +304,6 @@ extern "C" void hkbNode_dtor_d1a70(Obj* self);
 extern "C" void hkStringPtr_dtor(void* p);
 
 // sub_140bb9c10  name: BSLookAtModifier::BSLookAtModifier  // src: FO4_PDB (??0BSLookAtModifier@@QEAA@XZ, matched within its source file (tools: small pool), confidence: medium: score 10.0, gap 3.0)
-// sub_140bb9c10: BSLookAtModifier-style node constructor (sets vptrs, inits fields, returns this)
 BSLookAtModifier* BSLookAtModifier::Construct_140bb9c10() {
     SKD_FN(140bb9c10);
     // Field defaults; the vptr is written twice, first the base class and then the derived class.
@@ -346,7 +345,6 @@ BSLookAtModifier* BSLookAtModifier::Construct_140bb9c10() {
 }
 
 // sub_140bb9d10  name: BSLookAtModifier::BSLookAtModifier  // src: FO4_PDB (??0BSLookAtModifier@@QEAA@VhkFinishLoadedObjectFlag@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the LE pair found the same way)
-// sub_140bb9d10: BSLookAtModifier ctor (hkbNode base init, vtable install, field zeroing); returns this.
 BSLookAtModifier* BSLookAtModifier::Construct_140bb9d10() {
     SKD_FN(140bb9d10);
     BSLookAtModifier* self /* src: GUESS (high) (ctor returns this) */ = this;  // src: GUESS (confidence: low) (read off the code: self -> BSLookAtModifier)

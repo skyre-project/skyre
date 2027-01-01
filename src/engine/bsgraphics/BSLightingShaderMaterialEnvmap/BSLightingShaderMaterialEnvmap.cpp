@@ -44,7 +44,6 @@ extern "C" NiSourceTexture* DAT_143336430;
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
 // sub_141524a60  name: BSLightingShaderMaterialEnvmap::BSLightingShaderMaterialEnvmap  // src: LE_MAP (??0BSLightingShaderMaterialEnvmap@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: both programs; CommonLib: BSLightingShaderMaterialEnvmap::Ctor)
-// sub_141524a60: ctor for BSLightingShaderMaterialEnvmap-like object; base ctor, vptr, zero fields, float 1.0 at +0xb0, returns this
 BSLightingShaderMaterialEnvmap* BSLightingShaderMaterialEnvmap::Construct() {
     SKD_FN(141524a60);
     this->BSLightingShaderMaterialBase::Construct();

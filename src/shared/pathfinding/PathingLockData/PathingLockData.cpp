@@ -132,7 +132,6 @@ extern "C" void* ExtraDataList_GetInventoryChanges(void*);  // 140164c20
 extern "C" void sub_140234840(void*, void*);
 
 // sub_1404e2430  name: PathingLockData::PathingLockData  // src: FO4_PDB (??0PathingLockData@@QEAA@XZ, matched within its source file (tools: small pool), confidence: medium: score 12.9, gap 7.5)
-// PathingLockData ctor: vtbl store, zero fields, member ctor at +0x18, flag byte at +0x40, returns this.
 PathingLockData* PathingLockData::Construct_1404e2430() {
     SKD_FN(1404e2430);
     // +0x08 is still unnamed in the layout, so it is accessed by offset

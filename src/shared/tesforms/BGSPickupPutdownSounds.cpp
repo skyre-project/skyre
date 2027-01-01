@@ -60,7 +60,7 @@ long long BGSPickupPutdownSounds::InitComponent(ScrollItem* form /* src: GUESS (
 }
 
 // sub_1401db880  name: BGSPickupPutdownSounds::~BGSPickupPutdownSounds  // src: COMMONLIB (vtable slot 0x0: ~BGSPickupPutdownSounds() override)
-// BaseFormComponent scalar deleting dtor: set vptr, conditionally free (size 0x18), return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BGSPickupPutdownSounds* BGSPickupPutdownSounds::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1401db880);
     *(void**)this = BaseFormComponent_vftable;

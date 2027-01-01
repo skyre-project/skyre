@@ -38,7 +38,6 @@ struct Vec3 {
 }
 
 // sub_1407a7ef0  name: MovementPlannerAgentHorseControls::MovementPlannerAgentHorseControls  // src: LE_MAP (??0MovementPlannerAgentHorseControls@@QAE@XZ, matched within its source file (tools: small pool), confidence: medium: score 11.5, gap 5.0)
-// sub_1407a7ef0: MovementPlannerAgentHorseControls ctor (base ctor call, zero +0x20, set vptrs)
 MovementPlannerAgentHorseControls* MovementPlannerAgentHorseControls::Construct_1407a7ef0() {
     SKD_FN(1407a7ef0);
     // base ctor first, then clear the +0x20 member and set the vtable pointers

@@ -17,7 +17,6 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" char DAT_1418df1d8[];
 
 // sub_1404f41c0  name: PathingRequestCover::PathingRequestCover  // src: LE_MAP (??0PathingRequestCover@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_1404f41c0 -- PathingRequestCover constructor.
 PathingRequestCover* PathingRequestCover::Construct() {
     SKD_FN(1404f41c0);
     this->Construct_1404e3260();
@@ -88,7 +87,7 @@ void PathingRequestCover::CopyTo(BSPathingRequest* apDest /* name src: FO4_PDB *
 }
 
 // sub_1404f4ce0  name: PathingRequestCover::~PathingRequestCover  // src: GUESS (confidence: high) (slot 0 of PathingRequestCover vtable; calls dtor body then frees on flag bit0)
-// sub_1404f4ce0: deleting-dtor style wrapper: run dtor body (sub_1404e3290), free 0x140-byte block if flag bit0 set, return this.
+// sub_1404f4ce0: Destroys the object; the caller's flag says whether its memory is freed too.
 PathingRequestCover* PathingRequestCover::DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) (bit0 selects free) */) {
     SKD_FN(1404f4ce0);
     PathingRequest_dtor(this);  // src: GUESS (low)

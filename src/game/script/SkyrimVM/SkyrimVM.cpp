@@ -1831,7 +1831,6 @@ __forceinline bool ReadU32(unsigned char* stream, volatile unsigned int* out) {
 
 // sub_1409d5760  name: SkyrimVM::SkyrimVM  // src: LE_MAP (??0SkyrimVM@@QAE@XZ, matched by unique string "Update budget: %fms (Extra tasklet budget: %fms,...")
 // locals: src: GUESS (confidence: low) (named from their use)
-// sub_1409d5760: SkyrimVM constructor
 char* SkyrimVM::Construct() {
     SKD_FN(1409d5760);
     Struct_1409d5760_self* self /* src: GUESS (high) */ = (Struct_1409d5760_self*)this;
@@ -4514,7 +4513,6 @@ bool SkyrimVM::SaveVMState(void* ctx /* src: GUESS (low) */, SaveStorageWrapper*
 
 // sub_1409e5840  name: SkyrimVM::LoadGameImpl  // src: LE_MAP (?LoadGameImpl@SkyrimVM@@AAE_NABVBSStorage@@AA_N@Z, matched by unique string "SkyrimVM save file version number is too new. Ex...")
 // locals: src: GUESS (confidence: medium) (named from their use)
-// sub_1409e5840: SkyrimVM::LoadGameImpl
 bool SkyrimVM::LoadGameImpl(BSMemStorage* stream /* src: GUESS (medium) */, char* outFlag /* src: GUESS (medium) */) {
     SKD_FN(1409e5840);
     BSScript__ErrorLogger* log = (BSScript__ErrorLogger*)&this->logger;  // src: GUESS (low) logger lives in this area
@@ -4643,7 +4641,7 @@ LABEL_SET_OUT_TRUE:
 }
 
 // sub_1409f0d90  name: SkyrimVM::~SkyrimVM  // src: COMMONLIB (vtable slot 0x0: ~SkyrimVM() override)
-// sub_1409f0d90: calls sub_1409d6580(self); if (flag & 1) sub_1415a743c(self); returns self.
+// sub_1409f0d90: Destroys the object; the caller's flag says whether its memory is freed too.
 SkyrimVM* SkyrimVM::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1409f0d90);
     this->Destruct();

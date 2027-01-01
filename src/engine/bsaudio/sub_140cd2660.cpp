@@ -1,5 +1,4 @@
 // name: BSAudio::ClearEntryArray  // src: GUESS (confidence: medium) (walks a 0x18-stride array at +0xD8, releases each entry's pointer at +0x10, then zeroes count and ba)
-// sub_140cd2660: cloned from sub_140bc3a70 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_140cd2660: clear array at a1+0xD8 (stride 0x18, count at a1+4), reset a1+0xC/+4/+0xD8.
 
 namespace {

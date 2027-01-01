@@ -5,8 +5,8 @@
 extern "C" bool REFREventCallbacks_IEventCallback_Load();  // 1402fe9c0
 extern "C" unsigned int BGSNumericIDIndex_func(void* p);  // 140632cc0
 
-// retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and this is a
-// virtual: its callers may test eax). The value in al is unchanged.
+// Sets the whole return value, not just its low byte, as the original does:
+// this is a virtual method, so a caller may test all of it.
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" unsigned int sub_1403a5da0(_A0x01a9fa1f__SceneResultsCallBack* self /* src: GUESS (low) */, BSMemStorage* query /* src: GUESS (low) */) {
     bool result;  // src: GUESS (medium)

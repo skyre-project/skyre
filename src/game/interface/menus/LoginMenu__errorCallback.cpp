@@ -21,7 +21,7 @@ void LoginMenu__errorCallback::Invoke() {
 }
 
 // sub_14057dff0  name: LoginMenu::errorCallback::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of IMessageBoxCallback; 17 of 17 other sourced functions in this slot have the name)
-// sub_14057dff0: IMessageBoxCallback scalar deleting destructor (set vptr; if flag&1, sized delete 0x18; return this)
+// sub_14057dff0: Destroys the object; the caller's flag says whether its memory is freed too.
 LoginMenu__errorCallback* LoginMenu__errorCallback::Destruct_14057dff0(char flags /* src: GUESS (medium) */) {
     SKD_FN(14057dff0);
     // Install the IMessageBoxCallback vtable pointer before any delete path runs.

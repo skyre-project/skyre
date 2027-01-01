@@ -12,7 +12,7 @@ extern "C" void RagDollData_dtor(void*);  // 14024b110
 extern "C" bool RagDollData_Compare(void* a, void* b);  // 14024b470
 
 // sub_14017d720  name: ExtraRagDollData::~ExtraRagDollData  // src: COMMONLIB (vtable slot 0x0: ~ExtraRagDollData() override)
-// sub_14017d720: calls sub_140181dc0, conditionally calls sub_1415a743c when bit0 of flags is set, returns self.
+// sub_14017d720: Destroys the object; the caller's flag says whether its memory is freed too.
 void* ExtraRagDollData::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14017d720);
     ExtraRagDollData* self /* src: GUESS (medium) */ = this;

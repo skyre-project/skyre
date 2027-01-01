@@ -167,7 +167,6 @@ NavMeshSearchMultipleGoals* NavMeshSearchMultipleGoals::Construct_1404f0b00() {
 }
 
 // sub_1404f0b60  name: NavMeshSearchMultipleGoals::~NavMeshSearchMultipleGoals  // src: EXE (RTTI NavMeshSearchMultipleGoals; destructor stores vtbl_1418de9f0)
-// NavMeshSearchMultipleGoals::~NavMeshSearchMultipleGoals (sub_1404f0b60)
 void NavMeshSearchMultipleGoals::Destruct() {
     SKD_FN(1404f0b60);
     // reset the vtable to the base class before tearing down members
@@ -182,7 +181,7 @@ void NavMeshSearchMultipleGoals::Destruct() {
 }
 
 // sub_1404f10e0  name: NavMeshSearchMultipleGoals::`scalar deleting destructor'  // src: FO4_PDB (NavMeshSearchMultipleGoals::`scalar deleting destructor', vtable sim 0.64)
-// NavMeshSearchMultipleGoals deleting dtor (vtable reset, member teardown, optional free)
+// Destroys the object; the caller's flag says whether its memory is freed too.
 NavMeshSearchMultipleGoals* NavMeshSearchMultipleGoals::DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */) {
     SKD_FN(1404f10e0);
     (*(void**)(this)) = NavMeshSearchMultipleGoals_vftable;

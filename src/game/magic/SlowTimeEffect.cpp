@@ -53,7 +53,6 @@ static_assert(sizeof(Struct_1405e2500_threadCtx) == 0x76C, "Struct_1405e2500_thr
 extern "C" unsigned int DAT_14369a278;
 
 // sub_1405e2460  name: SlowTimeEffect::SlowTimeEffect  // src: LE_MAP (??0SlowTimeEffect@@QAE@PAVActor@@PAVMagicItem@@PAVEffectItem@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// SlowTimeEffect ctor: base ctor call, set vtable and fields at +0xA0/+0xA4/+0xA8, return this.
 SlowTimeEffect* SlowTimeEffect::Construct(long long baseArg2 /* src: GUESS (low) */, char* baseArg3 /* src: GUESS (low) */, void* baseArg4 /* src: GUESS (low) */) {
     SKD_FN(1405e2460);
     this->ScriptEffect::Construct(baseArg2, baseArg3, baseArg4);

@@ -1031,7 +1031,6 @@ MapMenu* MapMenu::Construct() {
 }
 
 // sub_14099b220  name: MapMenu::~MapMenu  // src: LE_MAP (??1MapMenu@@UAE@XZ, matched within its source file (tools: small pool), confidence: medium: score 21.0, gap 17.4)
-// sub_14099b220: MapMenu::~MapMenu
 void MapMenu::Destruct() {
     SKD_FN(14099b220);
     MapMenuLayout* self = (MapMenuLayout*)this;
@@ -1040,7 +1039,7 @@ void MapMenu::Destruct() {
 
 // sub_14099bd30  name: MapMenu::AdvanceMovie  // src: COMMONLIB (vtable slot 0x5: void AdvanceMovie(float a_interval, std::uint32_t a_currentTime) override)
 // locals: src: GUESS (confidence: medium) (named from their use)
-// sub_14099bd30: MapMenu update and marker/camera state synchronization
+// sub_14099bd30: Updates the map, its local map, the markers and the camera.
 void MapMenu::AdvanceMovie(float interval /* src: GUESS (high) */, unsigned currentTime /* src: GUESS (high) */) {
     SKD_FN(14099bd30);
     IMenu_AdvanceMovie(this, _mm_cvtsd_f64(_mm_castps_pd(_mm_set_ss(interval))), currentTime);
@@ -1149,7 +1148,6 @@ void MapMenu::AdvanceMovie(float interval /* src: GUESS (high) */, unsigned curr
 
 // sub_14099c180  name: MapMenu::ProcessMessage  // src: COMMONLIB (vtable slot 0x4: UI_MESSAGE_RESULTS ProcessMessage(UIMessage& a_message) override)
 // locals: src: GUESS (confidence: medium) (named from their use)
-// sub_14099c180: MapMenu::ProcessMessage
 __int64 MapMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium) */) {
     SKD_FN(14099c180);
     void** uiMovie = (void**)&this->uiMovie;  // src: GUESS (high) IMenu::uiMovie at 0x10
@@ -1555,7 +1553,7 @@ void MapMenu::Accept(FxDelegateHandler__CallbackProcessor* processor /* src: GUE
 
 // sub_14099d2d0  name: MapMenu::RefreshMapMarkers  // src: GUESS (confidence: medium) (clears marker arrays, rebuilds mapMarkers, pushes WorldMap.MarkerData and SetNumMarkers to uiMovie)
 // locals: src: GUESS (confidence: medium) (named from their use)
-// sub_14099d2d0: refreshes world map marker array and populates Scaleform WorldMap.MarkerData
+// sub_14099d2d0: Collects the map markers and sends them to the movie.
 void MapMenu::RefreshMapMarkers() {
     SKD_FN(14099d2d0);
     clib::BSTArray<clib::MapMenuMarker>* arr1 = &this->mapMarkers;
@@ -1722,7 +1720,7 @@ void MapMenu::RefreshMapMarkers() {
 }
 
 // sub_14099d820  name: MapMenu::UpdateEdgePan  // src: GUESS (confidence: medium) (computes cursor-edge pan factors from screen bounds, applies translation to a target; called from Ma)
-// sub_14099d820: updates edge-panning translation from cursor bounds and applies movement
+// sub_14099d820: Pans the map when the cursor is at the edge of the screen.
 void MapMenu::UpdateEdgePan(float scale /* src: GUESS (low) */) {
     SKD_FN(14099d820);
     if ((*(char*)&this->menuFlags & 4) == 0)
@@ -1815,7 +1813,7 @@ void MapMenu::UpdateEdgePan(float scale /* src: GUESS (low) */) {
 }
 
 // sub_14099e7f0  name: MapMenu::PlaceMarker  // src: COMMONLIB (CommonLibSSE-po3)
-// sub_14099e7f0: place player marker / refresh UI state when gating flags are clear
+// sub_14099e7f0: Places or asks about the player's own map marker.
 void MapMenu::PlaceMarker() {
     SKD_FN(14099e7f0);
     if ((*(int*)&this->markerPickCountdown) == 0 && *(char*)&this->controlsReady && !this->localMapMenu.unk303FC) {
@@ -1945,7 +1943,7 @@ MapMenu* MapMenu::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
 }
 
 // sub_14099ed20  name: MapMenu::ToggleMap  // src: LE_MAP (?ToggleMap@MapMenu@@IAEXXZ, rv3 audit: MapMenu::ToggleMap (hand check: QIsInWorldState + QRenderLocalMap gate -> SetRenderLocalMap(!flag)))
-// sub_14099ed20: if sub_140996a00(this+0x304a0) and (flag@+0x3058c or flag@+0x3045c), tail-call sub_14099e640(this, flag@+0x3045c==0)
+// sub_14099ed20: Switches between the world map and the local map, when the camera allows it.
 char MapMenu::ToggleMap() {
     SKD_FN(14099ed20);
     // 0x3045c lies inside localMapMenu (0x60..0x30460); read it as a byte there
@@ -1956,7 +1954,7 @@ char MapMenu::ToggleMap() {
 }
 
 // sub_14099ba30  name: MapMenu::ToggleMapCallback  // src: EXE (FxDelegate callback "ToggleMapCallback" registered by sub_14099cdc0, vtable slot of that class)
-// sub_14099ba30: if state->+0x18 is set, passes its gate checks, call sub_14099e640(state, !flag) as a tail call.
+// sub_14099ba30: Switches between the world map and the local map.
 void MapMenu::ToggleMapCallback() {
     SKD_FN(14099ba30);
     FxDelegateArgs* self /* src: GUESS (medium) */ = (FxDelegateArgs*)this;
@@ -1968,7 +1966,7 @@ void MapMenu::ToggleMapCallback() {
 }
 
 // sub_14099f180  name: MapMenu::PlayerInTopmostWorldSpace  // src: LE_MAP (?PlayerInTopmostWorldSpace@MapMenu@@IAE_NXZ, best candidate within its source file (tools: small pool), confidence: low: score 6.7, 3.8 above the next one)
-// returns true unless the global passes sub_1402f3da0 or its +0x638 child passes sub_14030e090.
+// Says whether the player is outdoors in a world space without a parent.
 bool MapMenu::PlayerInTopmostWorldSpace() {
     SKD_FN(14099f180);
     if (!g_pPlayer->GetInterior()) {

@@ -29,21 +29,21 @@ bool NativeFunction2::MarshallAndDispatch_Actor_TESFactionInt(const script::Vari
 }
 
 // sub_140a2a8f0  name: BSScript::NativeFunction2<BSScript::StaticFunctionTag,void,BSFixedString const & __ptr64,int>::`scalar deleting destructor'  // src: FO4_PDB (BSScript::NativeFunction2<BSScript::StaticFunctionTag,void,BSFixedString const & __ptr64,int>::`scalar deleting destructor', vtable sim 0.74)
-// sub_140a2a8f0: scalar deleting dtor wrapper (dtor, then free(this,0x58) if flags&1); returns this
+// sub_140a2a8f0: Destroys the script function; the caller's flag says whether its memory is freed too.
 NativeFunction2* NativeFunction2::DeletingDtor_Global_StringInt(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140a2a8f0);
     return DeletingDestructor<script::NativeFunctionBase>(this, flags);
 }
 
 // sub_140a36490  name: BSScript::NativeFunction2<TESFaction,void,TESFaction *,int>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BSScript::IFunction; 295 of 295 other sourced functions in this slot have the name)
-// sub_140a36490: scalar deleting dtor (base dtor, conditional sized free 0x58), returns this
+// sub_140a36490: Destroys the script function; the caller's flag says whether its memory is freed too.
 NativeFunction2* NativeFunction2::DeletingDtor_TESFaction_TESFactionInt(unsigned int flags) {
     SKD_FN(140a36490);
     return DeletingDestructor<script::NativeFunctionBase>(this, flags);
 }
 
 // sub_140a556d0  name: BSScript::NativeFunction2<TESObjectREFR,void,BSFixedString const & __ptr64,int>::`scalar deleting destructor'  // src: FO4_PDB (BSScript::NativeFunction2<TESObjectREFR,void,BSFixedString const & __ptr64,int>::`scalar deleting destructor', vtable sim 0.74)
-// sub_140a556d0: scalar deleting destructor; runs base dtor, frees this (size 0x58) if flag bit0 set, returns this.
+// sub_140a556d0: Destroys the script function; the caller's flag says whether its memory is freed too.
 long long NativeFunction2::DeletingDtor_TESObjectREFR_StringInt(unsigned int deleteFlag /* src: GUESS (high) */) {
     SKD_FN(140a556d0);
     BSScript_NF_util_NativeFunctionBase_dtor((BSScript__NF_util__NativeFunctionBase*)this);

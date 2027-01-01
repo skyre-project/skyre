@@ -203,7 +203,7 @@ struct SceneSpinLockGuard {
 }
 
 // sub_14098aae0  name: UI3DSceneManager::AttachChild  // src: COMMONLIB (CommonLibSSE-po3)
-// Recursive owner-thread lock at a1+0x28 wrapping a virtual dispatch on a1->sub[a3-1].
+// Attaches the node to the scene of one light scheme slot.
 // body: MUDCRAB (skyrim/interface/UI3DSceneManager_98aae0.cpp)
 void UI3DSceneManager::AttachChild(NiAVObject* child /* src: GUESS (low) */, int slot /* src: GUESS (medium) */) {
     SKD_FN(14098aae0);
@@ -213,7 +213,7 @@ void UI3DSceneManager::AttachChild(NiAVObject* child /* src: GUESS (low) */, int
 }
 
 // sub_14098abb0  name: UI3DSceneManager::DetachChild  // src: COMMONLIB (CommonLibSSE-po3)
-// sub_14098abb0: call-with-recursive-lock helper; invokes vtable slot 0x1c0 on a->[idx*8+0x38] under owner-thread lock.
+// sub_14098abb0: Detaches the node from the scene of the current light scheme.
 unsigned int UI3DSceneManager::DetachChild(BSFadeNode* child /* src: GUESS (medium) */) {
     SKD_FN(14098abb0);
     LockScope lockScope;  // src: GUESS (medium) RAII guard for the spin lock
@@ -243,7 +243,7 @@ unsigned int UI3DSceneManager::DetachChild(BSFadeNode* child /* src: GUESS (medi
 }
 
 // sub_14098b0d0  name: UI3DSceneManager::SetCameraPosition  // src: FO4_PDB (order: between 1409894d0 and 14098b1d0; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 70, here 62)
-// sets a 3-float/int vector on the child object at +0x20 then calls update with zeroed pair
+// Moves the camera of the 3D scene.
 void UI3DSceneManager::SetCameraPosition(int* rotation /* src: GUESS (medium) */) {
     SKD_FN(14098b0d0);
     NiCamera* camera = this->camera;  // NiCamera body; NiCamera layout not in the shown headers
@@ -260,7 +260,7 @@ void UI3DSceneManager::SetCameraPosition(int* rotation /* src: GUESS (medium) */
 }
 
 // sub_14098b180  name: UI3DSceneManager::SetCameraRotate  // src: COMMONLIB (CommonLibSSE-po3)
-// Copies a 0x2C-byte record from a2 into *(a1+0x20) and calls sub_140ee0930 with a zeroed {float,int} temp.
+// Sets the local transform of the camera and updates it.
 void UI3DSceneManager::SetCameraRotate(Struct_14098b180* record /* src: GUESS (medium) */) {
     SKD_FN(14098b180);
     NiCamera* cam = this->camera;  // src: GUESS (medium) camera bytes, written as raw offsets
@@ -277,7 +277,7 @@ void UI3DSceneManager::SetCameraRotate(Struct_14098b180* record /* src: GUESS (m
 }
 
 // sub_14098b1d0  name: UI3DSceneManager::SetCameraFOV  // src: COMMONLIB (CommonLibSSE-po3)
-// sub_14098b1d0: if obj->+0x20 is set, rebuild a frustum-style 2-vector record from tanf(a2*k) and dispatch to sub_140eefae0.
+// sub_14098b1d0: Sets the camera's field of view.
 // locals: src: GUESS (confidence: medium) (named from their use)
 long long UI3DSceneManager::SetCameraFOV(float fov /* src: GUESS (medium) */) {
     SKD_FN(14098b1d0);
@@ -383,7 +383,7 @@ void UI3DSceneManager::Destruct_140989240() {
 }
 
 // sub_14098ac60  name: UI3DSceneManager::DetachChild  // src: LE_MAP (matched by hand, confidence: medium: object order, body, callers; UI3DSceneManager::DetachChild: takes a node out of the scene with the given number under the lock; the inventory's 3D item is removed with it)
-// Calls a guard-acquire helper, dispatches a vtable call on a[a3], then releases a recursive thread-owned lock.
+// Detaches the node from the scene of one light scheme slot.
 // body: MUDCRAB (skyrim/interface/UI3DSceneManager_98ac60.cpp)
 void UI3DSceneManager::DetachChild_14098ac60(NiNode* node /* src: GUESS (medium) */, int slot /* src: GUESS (medium) */) {
     SKD_FN(14098ac60);
@@ -397,7 +397,7 @@ void UI3DSceneManager::DetachChild_14098ac60(NiNode* node /* src: GUESS (medium)
 }
 
 // sub_14098afe0  name: UI3DSceneManager::RestoreCamera  // src: FO4_PDB (order: between 1409894d0 and 14098b1d0; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 340, here 229)
-// sub_14098afe0: copy a1 fields into *(a1+0x20), call helpers, reset a1 defaults, call sub_140ee0930.
+// sub_14098afe0: Restores the camera from the saved values.
 void UI3DSceneManager::RestoreCamera() {
     SKD_FN(14098afe0);
     Struct_14098afe0_self* self /* src: GUESS (high) */ = (Struct_14098afe0_self*)this;
@@ -427,14 +427,14 @@ void UI3DSceneManager::RestoreCamera() {
 }
 
 // sub_14098b2c0  name: UI3DSceneManager::GetRayFromScreenPoint  // src: LE_MAP (?GetRayFromScreenPoint@UI3DSceneManager@@QAEXAAVNiPoint3@@0AAVNiPoint2@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_14098b2c0: forwards (a1->+0x20, (int)a4[0], (int)a4[1], a3, a2, (float)DAT_c4, (float)DAT_c8) to sub_140ef0050
+// sub_14098b2c0: Returns the ray from the camera through a point of the screen.
 long long UI3DSceneManager::GetRayFromScreenPoint(long long rayDirOut /* src: GUESS (low) */, long long rayOriginOut /* src: GUESS (low) */, float* windowPoint /* src: GUESS (medium) */) {
     SKD_FN(14098b2c0);
     return NiCamera_WindowPointToRay(this->camera, (int)windowPoint[0], (int)windowPoint[1], rayOriginOut, rayDirOut, (float)g_BSGraphics_Renderer_Init_07b70_int_33, (float)g_BSGraphics_Renderer_Init_07b70_int_34);
 }
 
 // sub_14098b320  name: UI3DSceneManager::AddImageSpaceMod  // src: LE_MAP (?AddImageSpaceMod@UI3DSceneManager@@QAEXAAV?$NiPointer@VImageSpaceModifierInstance@@@@@Z, best candidate within its source file (tools: small pool), confidence: medium: score 8.2, 4.8 above the next one)
-// Appends a unique refcounted pointer to the BSTArray at +0xB0.
+// Adds the image space modifier to the list, unless it is there already.
 void UI3DSceneManager::AddImageSpaceMod(void* valueSlot__p) {
     SKD_FN(14098b320);
     RefObj** valueSlot /* src: GUESS (high) */ = (RefObj**)valueSlot__p;

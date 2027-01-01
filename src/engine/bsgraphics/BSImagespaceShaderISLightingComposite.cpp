@@ -84,7 +84,7 @@ BSImagespaceShaderISLightingComposite* BSImagespaceShaderISLightingComposite::Co
 }
 
 // sub_141508ad0  name: BSImagespaceShaderISLightingComposite::~BSImagespaceShaderISLightingComposite  // src: GUESS (confidence: high) (calls base cleanup, then frees object with size 0x1a8 when flags bit0 is set scalar deleting destruc)
-// sub_141508ad0: run base cleanup on object; if flag bit0 set, deleting-style call with size 0x1a8; returns object.
+// sub_141508ad0: Destroys the object; the caller's flag says whether its memory is freed too.
 BSImagespaceShaderISLightingComposite* BSImagespaceShaderISLightingComposite::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(141508ad0);
     this->Destruct_1415647f0();

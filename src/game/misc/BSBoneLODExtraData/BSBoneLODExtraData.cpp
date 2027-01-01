@@ -281,7 +281,7 @@ BSBoneLODExtraData* BSBoneLODExtraData::Destruct() {
 }
 
 // sub_140fffe50  name: BSBoneLODExtraData::`scalar deleting destructor'  // src: LE_MAP (??_GBSBoneLODExtraData@@UAEPAXI@Z, matched by vtable slot 0x0 of BSBoneLODExtraData)
-// BSBoneLODExtraData scalar deleting dtor: vptr store, member/base dtors, optional free(size 0x30).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BSBoneLODExtraData* BSBoneLODExtraData::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140fffe50);
     // slot 0 is the vtable pointer; the vtbl is kept as a raw address here
@@ -295,7 +295,6 @@ BSBoneLODExtraData* BSBoneLODExtraData::DeletingDtor(unsigned int deleteFlags /*
 }
 
 // sub_140fff720  name: BSBoneLODExtraData::CreateObject  // src: FO4_PDB (order: between 140fff640 and 140fff7e0; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 203, here 179)
-// sub_140fff720: cloned from sub_140ff12e0 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_140fff720 - NiStream creator for BSFurnitureMarkerNode: allocate 0x30 bytes from the
 // game MemoryManager, run the NiExtraData base ctor, install the vtable, construct the
 // marker array (+0x18) and its trailing count (+0x28), assign the "FRN" name; then (also when

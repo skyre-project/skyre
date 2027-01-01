@@ -393,7 +393,7 @@ long long BSPathSmootherPOVSearch::CreatePathingNodes(void* pairs__p, void* skel
 }
 
 // sub_14123e0b0  name: BSPathSmootherPOVSearch::~BSPathSmootherPOVSearch  // src: GUESS (confidence: high) (calls the class destructor, then frees 0x2f8 bytes when flags&1 is set)
-// sub_14123e0b0: BSPathSmootherPOVSearch scalar deleting destructor
+// sub_14123e0b0: Destroys the object; the caller's flag says whether its memory is freed too.
 void* BSPathSmootherPOVSearch::Destruct_14123e0b0(unsigned int flags) {
     SKD_FN(14123e0b0);
     BSPathSmootherPOVSearch_14123e0b0* self = (BSPathSmootherPOVSearch_14123e0b0*)this;

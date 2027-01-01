@@ -330,7 +330,6 @@ __forceinline void ref_add(char* obj /* src: GUESS (medium) */) {
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
 // sub_14044a060  name: BGSAttackDataMap::BGSAttackDataMap  // src: FO4_PDB (BGSAttackDataMap::BGSAttackDataMap, Diaphora partial match (Nodes, edges, complexity and mnemonics with small differences, ratio 0.869), agrees with candidate rank 1)
-// sub_14044a060: BGSAttackDataMap::BGSAttackDataMap constructor
 BGSAttackDataMap* BGSAttackDataMap::Construct() {
     SKD_FN(14044a060);
     // first vtable is the base class, replaced by the derived one below

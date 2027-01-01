@@ -39,7 +39,7 @@ struct DerivedFunctor : BaseFunctor {
 }
 
 // sub_1401527c0  name: MagicItemTraversalFunctor::~MagicItemTraversalFunctor  // src: COMMONLIB (vtable slot 0x0: virtual ~MagicItemTraversalFunctor() = default)
-// sub_1401527c0: MagicItemTraversalFunctor scalar deleting destructor (sets vtable, frees 0x10-byte object if a2&1).
+// sub_1401527c0: Destroys the object; the caller's flag says whether its memory is freed too.
 MagicItemTraversalFunctor* MagicItemTraversalFunctor::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1401527c0);
     // Reset the vtable first; bit 0 of the flags requests freeing the 0x10-byte object.

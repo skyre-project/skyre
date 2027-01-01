@@ -53,7 +53,6 @@ extern "C" unsigned int TESForm_SetInitialized(char* a, char* b);  // 1401e60b0
 extern "C" char DAT_141833cc8[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 // sub_1403270f0  name: BGSMusicTrackFormWrapper::BGSMusicTrackFormWrapper  // src: FO4_PDB (BGSMusicTrackFormWrapper::BGSMusicTrackFormWrapper, Diaphora partial match (Local affinity, ratio 0.752), agrees with candidate rank 1)
-// BGSMusicTrackFormWrapper ctor: base ctor, vptrs, field init, returns this.
 long long* BGSMusicTrackFormWrapper::Construct() {
     SKD_FN(1403270f0);
     this->TESForm::Construct();

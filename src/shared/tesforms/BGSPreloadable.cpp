@@ -6,7 +6,7 @@ extern "C" char DAT_1417df548[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_1402601a0  name: BGSPreloadable::~BGSPreloadable  // src: COMMONLIB (vtable slot 0x0: ~BGSPreloadable() override)
-// BaseFormComponent scalar deleting destructor: set vtable, optionally free (size 8).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BGSPreloadable* BGSPreloadable::DeletingDtor(unsigned int flag) {
     SKD_FN(1402601a0);
     *((void**)this) = BaseFormComponent_vftable;

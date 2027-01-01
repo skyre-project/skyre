@@ -422,7 +422,7 @@ void BGSImpactDataSet::QueueModelsImpl(Struct_14031e890* queuedModels /* src: GU
 }
 
 // sub_14031f620  name: BGSImpactDataSet::~BGSImpactDataSet  // src: COMMONLIB (vtable slot 0x0: ~BGSImpactDataSet() override)
-// BGSImpactDataSet scalar deleting destructor (sub_14031f620)
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BGSImpactDataSet* BGSImpactDataSet::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(14031f620);
     ((void**)this)[0] = BGSImpactDataSet_vftable;

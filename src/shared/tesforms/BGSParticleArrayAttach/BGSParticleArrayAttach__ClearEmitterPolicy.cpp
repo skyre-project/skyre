@@ -6,7 +6,7 @@ extern "C" char DAT_1417fc980[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_1401f7e60  name: BGSParticleArrayAttach::EmitterPolicy::~EmitterPolicy  // src: EXE (RTTI BGSParticleArrayAttach::EmitterPolicy; scalar deleting destructor stores vtbl_1417fc980)
-// BGSParticleArrayAttach::EmitterPolicy scalar deleting dtor: set vtable, optional sized free.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BGSParticleArrayAttach__ClearEmitterPolicy* BGSParticleArrayAttach__ClearEmitterPolicy::Destruct_1401f7e60(char deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1401f7e60);
     // vtable pointer is written into the first qword before any free

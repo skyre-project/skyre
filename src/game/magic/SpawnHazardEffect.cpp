@@ -91,7 +91,7 @@ long long SpawnHazardEffect::Finish_140666c00() {
 }
 
 // sub_140666c80  name: SpawnHazardEffect::~SpawnHazardEffect  // src: COMMONLIB (vtable slot 0x13: virtual ~SpawnHazardEffect())
-// SpawnHazardEffect scalar deleting dtor: reset vptr, release +0x90 ptr, base dtor, conditional delete.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 SpawnHazardEffect* SpawnHazardEffect::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140666c80);
     (*(void**)this) = SpawnHazardEffect_vftable;

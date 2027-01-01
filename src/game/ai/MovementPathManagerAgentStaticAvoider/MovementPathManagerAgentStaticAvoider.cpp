@@ -256,7 +256,6 @@ extern "C" int DAT_143350b28;
 extern "C" unsigned int DAT_14369a278;
 
 // sub_14121c470  name: MovementPathManagerAgentStaticAvoider::MovementPathManagerAgentStaticAvoider  // src: FO4_PDB (order: between 14121c400 and 14121c720; bytes partly alike, no other candidate close, 2 direct neighbours paired; FO4 size 132, here 153)
-// MovementPathManagerAgentStaticAvoider ctor: base init, vtables, field zeroing; returns this.
 MovementPathManagerAgentStaticAvoider* MovementPathManagerAgentStaticAvoider::Construct_14121c470() {
     SKD_FN(14121c470);
     this->Construct();
@@ -705,7 +704,6 @@ MovementPathManagerAgentStaticAvoider* MovementPathManagerAgentStaticAvoider::De
 }
 
 // sub_14121c510  name: MovementPathManagerAgentStaticAvoider::~MovementPathManagerAgentStaticAvoider  // src: FO4_PDB (??1MovementPathManagerAgentStaticAvoider@@UEAA@XZ, matched within its source file (tools: small pool), confidence: medium: score 12.2, gap 6.0)
-// Destructor body for MovementPathManagerAgentStaticAvoider (sub_14121c510).
 long long MovementPathManagerAgentStaticAvoider::Destruct_14121c510() {
     SKD_FN(14121c510);
     (*(void**)this) = MovementPathManagerAgentStaticAvoider_vftable;

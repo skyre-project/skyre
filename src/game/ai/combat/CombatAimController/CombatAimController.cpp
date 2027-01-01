@@ -165,7 +165,6 @@ void* CombatAimController::Construct_140809f80(Opaque_140809f80_owner* owner /* 
 }
 
 // sub_14080a060  name: CombatAimController::~CombatAimController  // src: EXE (RTTI CombatAimController; destructor stores vtbl_141943e28)
-// CombatAimController::~CombatAimController (sub_14080a060)
 __int64 CombatAimController::Destruct() {
     SKD_FN(14080a060);
     // reset the vtable to the base class before tearing down members

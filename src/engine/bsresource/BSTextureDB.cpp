@@ -127,7 +127,6 @@ struct Struct_140fd4010_cache {
 static_assert(sizeof(Struct_140fd4010_cache) == 0x20, "Struct_140fd4010_cache layout");
 }
 extern "C" long long BSResource_ConcurrentCache_FindSlot(void* tbl, void* key, void* hint);  // 140fd5a50
-// sub_140fd42f0: cloned from sub_14050d080 (same instruction shape; address references re-pointed by shapeclone.py)
 // Drains three intrusive node lists rooted at a1+0x8 / a1+0x20 (next at +0x400), then tail-calls sub_140ce3f60(a1).
 namespace {
 // Struct_140fd42f0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -669,7 +668,6 @@ bool BSTextureDB::GetCached(char* base_dir /* src: GUESS (low) */, s64* out_hand
 }
 
 // sub_140fd42f0  name: BSTextureDB::SetTexture  // src: FO4_PDB (?SetTexture@BSTextureDB@@YAXPEAVNiTexture@@@Z, best candidate within its source file (tools: small pool), confidence: medium: score 8.4, 2.1 above the next one)
-// sub_140fd42f0: cloned from sub_14050d080 (same instruction shape; address references re-pointed by shapeclone.py)
 // Drains three intrusive node lists rooted at a1+0x8 / a1+0x20 (next at +0x400), then tail-calls sub_140ce3f60(a1).
 // static
 long long BSTextureDB::SetTexture(void* self__p) {

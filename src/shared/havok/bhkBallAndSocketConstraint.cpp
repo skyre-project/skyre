@@ -76,7 +76,7 @@ extern "C" char vtbl_141864f78[];
 extern "C" char vtbl_141a8a0c0[];
 
 // sub_14109e5e0  name: bhkBallAndSocketConstraint::~bhkBallAndSocketConstraint  // src: FNV_XBOX_PDB (vtable slot 0x0 of bhkBallAndSocketConstraint, by order between named slots)
-// sub_14109e5e0: calls sub_1410b5dd0(this); if (flags & 1) sub_1415a743c(this, 0x20); returns this.
+// sub_14109e5e0: Destroys the object; the caller's flag says whether its memory is freed too.
 bhkBallAndSocketConstraint* bhkBallAndSocketConstraint::DeletingDtor_14109e5e0(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(14109e5e0);
     bhkBallAndSocketConstraint_dtor_b5dd0(this);
@@ -118,7 +118,6 @@ void** bhkBallAndSocketConstraint::CreateRefObject(void* context /* src: GUESS (
 }
 
 // sub_1410b5fe0  name: bhkBallAndSocketConstraint::CreateCinfo  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x2f of bhkSerializable; the LE vtable of the class has another number of slots; between two known ones equally many are open, and this is the function there)
-// sub_1410b5fe0: cloned from sub_141092e30 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_1410b5fe0: lazily allocates and caches an hkPrismaticConstraintCinfo at a1+0x18 under a TLS tag scope; returns the cached pointer.
 bhkSerializable* bhkBallAndSocketConstraint::GetCinfo(bool* isNull /* src: GUESS (medium) */) {
     SKD_FN(1410b5fe0);

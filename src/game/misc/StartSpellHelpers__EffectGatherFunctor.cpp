@@ -10,7 +10,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" char DAT_141840138[];
 
 // sub_1405d47d0  name: StartSpellHelpers::EffectGatherFunctor::`scalar deleting destructor'  // src: LE_MAP (??_GEffectGatherFunctor@StartSpellHelpers@@UAEPAXI@Z, matched by vtable slot 0x0 of StartSpellHelpers::EffectGatherFunctor)
-// sub_1405d47d0: scalar deleting dtor for MagicTarget::ForEachActiveEffectVisitor (frees 0x20 bytes if a2&1)
+// sub_1405d47d0: Destroys the object; the caller's flag says whether its memory is freed too.
 StartSpellHelpers__EffectGatherFunctor* StartSpellHelpers__EffectGatherFunctor::Destruct_1405d47d0(char deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1405d47d0);
     Opaque_1405d47d0_subobj* subobj;  // src: GUESS (low)

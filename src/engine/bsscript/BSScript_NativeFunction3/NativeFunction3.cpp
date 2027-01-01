@@ -56,7 +56,7 @@ __forceinline Variant_140a2d300::~Variant_140a2d300() {
 }
 
 // sub_140a0d230  name: BSScript::NativeFunction3<Actor,void,bool,bool,bool>::`scalar deleting destructor'  // src: FO4_PDB (BSScript::NativeFunction3<Actor,void,bool,bool,bool>::`scalar deleting destructor', vtable sim 0.74)
-// Scalar deleting-dtor shape: base teardown, optional sized free (0x58) when flag bit0 set, returns this.
+// Destroys the script function; the caller's flag says whether its memory is freed too.
 NativeFunction3* NativeFunction3::DeletingDtor_Actor_BoolBoolBool(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140a0d230);
     return DeletingDestructor<script::NativeFunctionBase>(this, flags);
@@ -93,7 +93,7 @@ bool NativeFunction3::MarshallAndDispatch_Global_BoolBoolBool(const script::Vari
 }
 
 // sub_140a55b10  name: BSScript::NativeFunction3<TESObjectREFR,bool,float,float,float>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BSScript::IFunction; the LE vtable of the class has the same number of slots and this function there; 295 of 295 other sourced functions in this slot have the name)
-// Deleting dtor: base dtor, optional sized delete (0x58) when flag bit0 set, returns this.
+// Destroys the script function; the caller's flag says whether its memory is freed too.
 long long NativeFunction3::DeletingDtor_TESObjectREFR_FloatFloatFloat_ToBool(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140a55b10);
     BSScript_NF_util_NativeFunctionBase_dtor((BSScript__NF_util__NativeFunctionBase*)this);

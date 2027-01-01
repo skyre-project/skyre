@@ -490,7 +490,7 @@ char BGSDestructibleObjectForm::UpdateCurrentDamageStage(TESObjectREFR* ref /* s
 }
 
 // sub_1401d67f0  name: BGSDestructibleObjectForm::~BGSDestructibleObjectForm  // src: COMMONLIB (vtable slot 0x0: ~BGSDestructibleObjectForm() override)
-// sub_1401d67f0: scalar deleting dtor for BGSDestructibleObjectForm (releases +8, optional sized free)
+// sub_1401d67f0: Destroys the object; the caller's flag says whether its memory is freed too.
 BGSDestructibleObjectForm* BGSDestructibleObjectForm::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1401d67f0);
     (*(void**)this) = BGSDestructibleObjectForm_vftable;

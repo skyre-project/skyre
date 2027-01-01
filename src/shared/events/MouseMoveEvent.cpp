@@ -8,7 +8,7 @@ extern "C" char DAT_1419350d0[];
 extern "C" char vtbl_141a23bc0[];
 
 // sub_140cfa600  name: MouseMoveEvent::~MouseMoveEvent  // src: COMMONLIB (vtable slot 0x0: ~MouseMoveEvent() override)
-// Deleting destructor for InputEvent (size 0x30): member dtor at +0x18, vptr store, conditional free.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 MouseMoveEvent* MouseMoveEvent::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140cfa600);
     // member destructor for the sub-object at +0x18

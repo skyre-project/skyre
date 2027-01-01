@@ -53,7 +53,6 @@ static_assert(sizeof(Struct_1411960a0_unk10) == 0x74, "Struct_1411960a0_unk10 la
 extern "C" void BSZlibStream_Seek(Struct_141196120* obj /* src: GUESS (low) */, unsigned int v /* src: GUESS (low) */);
 
 // sub_141195ad0  name: GZLibFile::~GZLibFile  // src: SCALEFORM_SDK (similar code, object vote 0.923; declared GZLibFile::~GZLibFile(void))
-// sub_141195ad0: vtable-set + owned-object teardown, then tail-call sub_140cf3100
 void GZLibFile::Destruct_141195ad0() {
     SKD_FN(141195ad0);
     Struct_141195ad0* owned = (Struct_141195ad0*)this->pImpl;  // src: GUESS (medium)

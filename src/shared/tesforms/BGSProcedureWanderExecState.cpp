@@ -299,7 +299,6 @@ long long BGSProcedureWanderExecState::Process(char*** recPtr /* src: GUESS (med
 }
 
 // sub_140494ef0  name: BGSProcedureWanderExecState::~BGSProcedureWanderExecState  // src: GUESS (confidence: medium) (resets vptr twice, releases held sub-state and refcounted member at +0x18, returns base vtable)
-// BGSProcedureWanderExecState dtor-like teardown; resets vptr to IProcedureTreeExecState and releases members.
 void** BGSProcedureWanderExecState::Destruct() {
     SKD_FN(140494ef0);
     *((void**)this) = BGSProcedureWanderExecState_vftable;

@@ -361,7 +361,7 @@ void TESReactionForm::LoadGame(char* reader /* src: GUESS (low) */) {
 }
 
 // sub_1401f08c0  name: TESReactionForm::~TESReactionForm  // src: COMMONLIB (vtable slot 0x0: ~TESReactionForm() override)
-// sub_1401f08c0: TESReactionForm scalar deleting dtor (vptr sets, base/member teardown, optional free of 0x20 bytes)
+// sub_1401f08c0: Destroys the object; the caller's flag says whether its memory is freed too.
 TESReactionForm* TESReactionForm::DeletingDtor(unsigned int deleteFlag /* src: GUESS (medium) */) {
     SKD_FN(1401f08c0);
     *(void**)this = TESReactionForm_vftable;

@@ -382,7 +382,6 @@ void** LoadOrderArchive::UpdateNodes(float f /* src: GUESS (medium) */) {
 }
 
 // sub_141618840  name: LoadOrderArchive::~LoadOrderArchive  // src: GUESS (confidence: high) (resets vptr to class vtable, releases members, then tail-calls base dtor sub_1415e7980)
-// LoadOrderArchive dtor: reset vptr, release members at +0x58/+0xe8/+0xc0/+0x80/+0x68, tail-call base dtor sub_1415e7980.
 void LoadOrderArchive::Destruct() {
     SKD_FN(141618840);
     (*(void**)this) = LoadOrderArchive_vftable;

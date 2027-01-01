@@ -442,7 +442,6 @@ static_assert(offsetof(ViewportParams, one0) == 0x28 && offsetof(ViewportParams,
 }
 
 // sub_140906110  name: BookMenu::~BookMenu  // src: FO4_PDB (BookMenu::~BookMenu, grow rv6 G3)
-// sub_140906110: BookMenu::~BookMenu
 void BookMenu::Destruct() {
     SKD_FN(140906110);
     BookMenu_140906110* self = (BookMenu_140906110*)this;

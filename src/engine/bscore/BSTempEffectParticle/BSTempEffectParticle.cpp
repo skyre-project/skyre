@@ -411,7 +411,6 @@ extern "C" char DAT_14331f120[];
 extern "C" char DAT_14331f140[];
 
 // sub_1404ae570  name: BSTempEffectParticle::BSTempEffectParticle  // src: GUESS (confidence: high) (calls base init, sets vtable pointer at offset 0, initializes default fields and embedded sub-object)
-// sub_1404ae570: BSTempEffectParticle constructor (base init, vtable, default fields, embedded sub-object init)
 BSTempEffectParticle* BSTempEffectParticle::Construct() {
     SKD_FN(1404ae570);
     this->Construct_1404a9860(0, 0.0f);

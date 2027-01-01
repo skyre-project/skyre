@@ -1218,7 +1218,7 @@ void BSXAudio2GameSound::OnBufferEnd(char mask /* src: GUESS (medium) */) {
 }
 
 // sub_140cdb290  name: BSXAudio2GameSound::~BSXAudio2GameSound  // src: COMMONLIB (vtable slot 0x1: ~BSXAudio2GameSound() override)
-// sub_140cdb290: BSXAudio2GameSound scalar deleting destructor
+// sub_140cdb290: Destroys the object; the caller's flag says whether its memory is freed too.
 BSXAudio2GameSound* BSXAudio2GameSound::DeletingDtor(unsigned int flags) {
     SKD_FN(140cdb290);
     GameSound* self = (GameSound*)this;

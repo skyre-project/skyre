@@ -126,7 +126,7 @@ long long TESSound::InitItemImpl_1403887e0() {
 }
 
 // sub_1403888d0  name: TESSound::~TESSound  // src: COMMONLIB (vtable slot 0x0: ~TESSound() override)
-// TESSound scalar deleting destructor: set vtable, base dtor, conditional sized free (0x38).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 TESSound* TESSound::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1403888d0);
     *((void**)this) = TESSound_vftable;

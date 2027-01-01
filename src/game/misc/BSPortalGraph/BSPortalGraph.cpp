@@ -703,7 +703,7 @@ void BSPortalGraph::RemoveUnboundNode(NiNode* node /* src: GUESS (high) */) {
 }
 
 // sub_140fdb1b0  name: BSPortalGraph::~BSPortalGraph  // src: COMMONLIB (vtable slot 0x0: ~BSPortalGraph() override)
-// sub_140fdb1b0: calls sub_140fd9c70(p); if (flags & 1) sub_1415a743c(p, 0xc8); returns p
+// sub_140fdb1b0: Destroys the object; the caller's flag says whether its memory is freed too.
 BSPortalGraph* BSPortalGraph::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(140fdb1b0);
   this->Destruct();

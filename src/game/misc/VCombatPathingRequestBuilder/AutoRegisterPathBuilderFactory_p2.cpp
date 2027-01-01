@@ -112,7 +112,7 @@ unsigned int AutoRegisterPathBuilderFactory::BuildPath_PathingRequestFly(char** 
 }
 
 // sub_1404fafe0  name: AutoRegisterPathBuilderFactory<PathingRequestFly,PathBuilderFlight::PathBuilderFlyPath>::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterPathBuilderFactory<PathingRequestFly,PathBuilderFlight::PathBuilderFlyPath>::`scalar deleting destructor', vtable sim 0.73)
-// sub_1404fafe0: IPathBuilderFactoryBase scalar deleting dtor (sets vptr, frees if flags&1)
+// sub_1404fafe0: Destroys the object; the caller's flag says whether its memory is freed too.
 AutoRegisterPathBuilderFactory* AutoRegisterPathBuilderFactory::DeletingDtor_PathingRequestFly(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1404fafe0);
     *(void**)this = IPathBuilderFactoryBase_vftable;
@@ -156,7 +156,7 @@ unsigned int AutoRegisterPathBuilderFactory::BuildPath_PathingRequestFlyAction(v
 }
 
 // sub_1404fb0d0  name: AutoRegisterPathBuilderFactory<PathingRequestFlyAction,PathBuilderFlight::PathBuilderFlyActionPath>::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterPathBuilderFactory<PathingRequestFlyAction,PathBuilderFlight::PathBuilderFlyActionPath>::`scalar deleting destructor', vtable sim 0.73)
-// sub_1404fb0d0: IPathBuilderFactoryBase scalar deleting dtor (set vptr; if (flags&1) free(this, 8)); returns this
+// sub_1404fb0d0: Destroys the object; the caller's flag says whether its memory is freed too.
 AutoRegisterPathBuilderFactory* AutoRegisterPathBuilderFactory::DeletingDtor_PathingRequestFlyAction(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1404fb0d0);
     *((void**)this) = IPathBuilderFactoryBase_vftable;
@@ -192,7 +192,7 @@ unsigned int AutoRegisterPathBuilderFactory::BuildPath_PathingRequestFlyHover(ch
 }
 
 // sub_1404fb1c0  name: AutoRegisterPathBuilderFactory<PathingRequestFlyHover,PathBuilderFlight::PathBuilderFlyHoverPath>::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterPathBuilderFactory<PathingRequestFlyHover,PathBuilderFlight::PathBuilderFlyHoverPath>::`scalar deleting destructor', vtable sim 0.73)
-// sub_1404fb1c0: IPathBuilderFactoryBase scalar deleting dtor (vftable store, optional free of 8-byte object)
+// sub_1404fb1c0: Destroys the object; the caller's flag says whether its memory is freed too.
 AutoRegisterPathBuilderFactory* AutoRegisterPathBuilderFactory::DeletingDtor_PathingRequestFlyHover(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1404fb1c0);
     *(void**)this = IPathBuilderFactoryBase_vftable;
@@ -273,7 +273,7 @@ unsigned int AutoRegisterPathBuilderFactory::BuildPath_PathingRequestFlyLand(cha
 }
 
 // sub_1404fb3a0  name: AutoRegisterPathBuilderFactory<PathingRequestFlyLand,PathBuilderFlight::PathBuilderFlyLandPath>::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterPathBuilderFactory<PathingRequestFlyLand,PathBuilderFlight::PathBuilderFlyLandPath>::`scalar deleting destructor', vtable sim 0.73)
-// Scalar deleting dtor for IPathBuilderFactoryBase: set vptr, free if flag bit 0 set.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 AutoRegisterPathBuilderFactory* AutoRegisterPathBuilderFactory::DeletingDtor_PathingRequestFlyLand(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1404fb3a0);
     *(void**)this = IPathBuilderFactoryBase_vftable;
@@ -312,7 +312,7 @@ unsigned int AutoRegisterPathBuilderFactory::BuildPath_PathingRequestFlyTakeOff(
 }
 
 // sub_1404fb490  name: AutoRegisterPathBuilderFactory<PathingRequestFlyTakeOff,PathBuilderFlight::PathBuilderFlyTakeOffPath>::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterPathBuilderFactory<PathingRequestFlyTakeOff,PathBuilderFlight::PathBuilderFlyTakeOffPath>::`scalar deleting destructor', vtable sim 0.73)
-// sub_1404fb490: IPathBuilderFactoryBase scalar deleting dtor (vptr store, optional free of size 8)
+// sub_1404fb490: Destroys the object; the caller's flag says whether its memory is freed too.
 AutoRegisterPathBuilderFactory* AutoRegisterPathBuilderFactory::DeletingDtor_PathingRequestFlyTakeOff(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1404fb490);
     *(void**)this = IPathBuilderFactoryBase_vftable;

@@ -191,7 +191,7 @@ void BSScript__SimpleAllocMemoryPagePolicy::Deallocate(unsigned** blockPtr /* sr
 }
 
 // sub_1414a3f80  name: BSScript::IMemoryPagePolicy::~IMemoryPagePolicy  // src: EXE (RTTI BSScript::IMemoryPagePolicy; scalar deleting destructor stores vtbl_141b257a0)
-// BSScript::IMemoryPagePolicy scalar deleting dtor: set vtable, optional delete(this, 0x28), return this
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BSScript__SimpleAllocMemoryPagePolicy* BSScript__SimpleAllocMemoryPagePolicy::Destruct_1414a3f80(char deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1414a3f80);
     *(void**)this = BSScript_IMemoryPagePolicy_vftable;

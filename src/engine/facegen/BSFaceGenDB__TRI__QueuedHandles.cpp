@@ -157,7 +157,6 @@ struct AllocFunctor {
 }
 
 // sub_140434760  name: BSFaceGenDB::TRI::QueuedHandles::~QueuedHandles  // src: FO4_PDB (??1QueuedHandles@TRI@BSFaceGenDB@@UEAA@XZ, best candidate within its source file (tools: small pool), confidence: medium: score 8.6, 7.3 above the next one)
-// sub_140434760: QueuedHandles teardown: reset vtables, release members at +0x58/+0x80/+0x38, tail-call base.
 void* BSFaceGenDB__TRI__QueuedHandles::Destruct_140434760(long long unused /* src: GUESS (low) */) {
     SKD_FN(140434760);
     // reset the primary vtable before releasing members

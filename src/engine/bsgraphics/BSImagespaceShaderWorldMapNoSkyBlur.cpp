@@ -49,7 +49,7 @@ BSImagespaceShaderWorldMapNoSkyBlur* BSImagespaceShaderWorldMapNoSkyBlur::ISWorl
 }
 
 // sub_141509b10  name: BSImagespaceShaderWorldMapNoSkyBlur::~BSImagespaceShaderWorldMapNoSkyBlur  // src: GUESS (confidence: high) (scalar deleting dtor, vtbl slot 0)
-// sub_141509b10: call sub_1415647f0(this); if (flags & 1) sized-free(this, 0x1a8); return this.
+// sub_141509b10: Destroys the object; the caller's flag says whether its memory is freed too.
 BSImagespaceShaderWorldMapNoSkyBlur* BSImagespaceShaderWorldMapNoSkyBlur::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(141509b10);
   this->Destruct_1415647f0();

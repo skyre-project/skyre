@@ -27,7 +27,7 @@ inline char* e27b_elems(char* hdr /* src: GUESS (medium) */) {
 
 // sub_14017cf80  name: ExtraLinkedRef::~ExtraLinkedRef  // src: COMMONLIB (vtable slot 0x0: ~ExtraLinkedRef() override = default)
 // locals: src: GUESS (confidence: medium) (named from their use)
-// BSExtraData-style init: optional release of +0x10 handle, zero +0x28, set vftable, conditional free if (flags & 1).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 ExtraLinkedRef* ExtraLinkedRef::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14017cf80);
     void* handle;  // src: GUESS (medium) - +0x18 pointer or inline buffer address

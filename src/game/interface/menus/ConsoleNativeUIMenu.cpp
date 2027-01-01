@@ -21,7 +21,6 @@ struct DtorScope14090f650 {
 }
 
 // sub_14090f5d0  name: ConsoleNativeUIMenu::ConsoleNativeUIMenu  // src: LE_MAP (??0ConsoleNativeUIMenu@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// ConsoleNativeUIMenu ctor: base ctor call, init +0x30 flag, vptr, +0x1c = 1; returns this.
 ConsoleNativeUIMenu* ConsoleNativeUIMenu::Construct() {
     SKD_FN(14090f5d0);
     this->IMenu::Construct();
@@ -32,7 +31,7 @@ ConsoleNativeUIMenu* ConsoleNativeUIMenu::Construct() {
 }
 
 // sub_14090f650  name: ConsoleNativeUIMenu::~ConsoleNativeUIMenu  // src: COMMONLIB (vtable slot 0x0: ~ConsoleNativeUIMenu() override)
-// ConsoleNativeUIMenu scalar deleting destructor (sub_14090f650)
+// Destroys the object; the caller's flag says whether its memory is freed too.
 // body: MUDCRAB (unmapped/support/Obj90f650.cpp)
 ConsoleNativeUIMenu* ConsoleNativeUIMenu::DeletingDtor(unsigned int flags /* src: GUESS (high) */) noexcept {
     SKD_FN(14090f650);

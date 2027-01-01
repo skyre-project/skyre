@@ -40,7 +40,6 @@ BSLines* BSLines::Construct_141570bc0(void* ctorArg1 /* src: GUESS (low) */, voi
 }
 
 // sub_141570c10  name: BSLines::BSLines  // src: FO4_PDB (order: between 1415709f0 and 141570c50; same size, bytes alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 48, here 48)
-// BSLines ctor: base init, sets vtable, flags byte +0x150 = 0xC, dword +0x158 = 0; returns this.
 BSLines* BSLines::Construct_141570c10() {
     SKD_FN(141570c10);
     this->Construct_140efc4b0();
@@ -64,7 +63,7 @@ void BSLines::Destruct() {
 }
 
 // sub_141570cb0  name: BSLines::`scalar deleting destructor'  // src: FO4_PDB (BSLines::`scalar deleting destructor', vtinherit sim 0.62)
-// BSLines scalar deleting destructor (sub_141570cb0): vtable store, release +0x138, base dtor, optional sized delete.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BSLines* BSLines::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(141570cb0);
     (*(void**)this) = BSLines_vftable;

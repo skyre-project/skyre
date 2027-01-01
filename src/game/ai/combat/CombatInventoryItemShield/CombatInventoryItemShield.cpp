@@ -107,7 +107,6 @@ extern "C" unsigned DAT_143254408;
 extern "C" unsigned DAT_14369a278;
 
 // sub_14082dc20  name: CombatInventoryItemShield::CombatInventoryItemShield  // src: LE_MAP (??0CombatInventoryItemShield@@QAE@PAVTESForm@@MM@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_14082dc20: CombatInventoryItemShield ctor-like init; calls base init, stores float at +0x30, sets vptr, returns this.
 CombatInventoryItemShield* CombatInventoryItemShield::Construct(TESObjectARMO* owner /* src: GUESS (low) */, float baseValue /* src: GUESS (low) */, float extraValue /* src: GUESS (low) */) {
     SKD_FN(14082dc20);
     this->Construct_14082cbf0(owner, baseValue);
@@ -240,7 +239,7 @@ void CombatInventoryItemShield::LoadGame(BGSLoadGameBuffer* buf /* src: GUESS (h
 }
 
 // sub_14082f2a0  name: CombatInventoryItemShield::~CombatInventoryItemShield  // src: GUESS (confidence: high) (scalar deleting dtor; calls base dtor sub_14082cd30, conditionally frees 0x38 bytes)
-// sub_14082f2a0: scalar deleting destructor (dtor; if (flags & 1) delete(this, 0x38); return this)
+// sub_14082f2a0: Destroys the object; the caller's flag says whether its memory is freed too.
 CombatInventoryItemShield* CombatInventoryItemShield::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14082f2a0);
     CombatInventoryItem_dtor_2cd30((CII*)this);

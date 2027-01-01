@@ -5,7 +5,7 @@ extern "C" void BSScript_UnlinkedTypes_Function_ConvertTypeFunctor_dtor_d9810(vo
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 
 // sub_1414a1520  name: BSScript::UnlinkedTypes::Function::ConvertTypeFunctor::~ConvertTypeFunctor  // src: GUESS (confidence: high) (calls a destructor-like routine on self, then frees self when flag bit 0 is set scalar deleting dtor)
-// sub_1414a1520: call sub_1414d9810(a1); if (a2 & 1) sub_1415a743c(); return a1.
+// sub_1414a1520: Destroys the object; the caller's flag says whether its memory is freed too.
 BSScript__UnlinkedTypes__Function__ConvertTypeFunctor* BSScript__UnlinkedTypes__Function__ConvertTypeFunctor::Destruct_1414a1520(unsigned int freeFlag /* src: GUESS (medium) */) {
     SKD_FN(1414a1520);
     BSScript_UnlinkedTypes_Function_ConvertTypeFunctor_dtor_d9810(this);

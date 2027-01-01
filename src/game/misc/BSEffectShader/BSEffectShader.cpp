@@ -959,7 +959,7 @@ void* BSEffectShader::RestoreGeometry(void* stateRef__p /* src: GUESS (low) */, 
 }
 
 // sub_141558850  name: BSEffectShader::`scalar deleting destructor'  // src: FO4_PDB (BSEffectShader::`scalar deleting destructor', vtinherit sim 0.76)
-// sub_141558850: BSEffectShader-style ctor (3 vptrs, clear global); if (flags&1) free via sub_1415a743c(this,0x98)
+// sub_141558850: Destroys the object; the caller's flag says whether its memory is freed too.
 BSEffectShader* BSEffectShader::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(141558850);
     // three vtables: primary at 0x00, then the two interface vptrs at 0x10 and 0x18

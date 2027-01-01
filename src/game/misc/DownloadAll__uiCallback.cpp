@@ -59,7 +59,7 @@ long long DownloadAll__uiCallback::FinishDownloadAll(char confirmed /* src: GUES
 }
 
 // sub_1406072c0  name: DownloadAll::uiCallback::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of IMessageBoxCallback; 17 of 17 other sourced functions in this slot have the name)
-// IMessageBoxCallback scalar deleting dtor: set vtable, optionally free (size 0x10), return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 DownloadAll__uiCallback* DownloadAll__uiCallback::Destruct_1406072c0(char flag /* src: GUESS (high) */) {
     SKD_FN(1406072c0);
     *(void**)this = IMessageBoxCallback_vftable;

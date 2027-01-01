@@ -142,7 +142,6 @@ __forceinline void ClearStrArray(BSTArr& arr) {
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
 // sub_14062c2d0  name: LoadGameMissingContentDownloadCallBack::~LoadGameMissingContentDownloadCallBack  // src: GUESS (confidence: medium) (writes derived vptr, destroys members at +0x50/+0x38/+0x20, then resets to base IMessageBoxCallback )
-// sub_14062c2d0: LoadGameMissingContentDownloadCallBack dtor; resets vptr to IMessageBoxCallback and returns it
 void* LoadGameMissingContentDownloadCallBack::Destruct() {
     SKD_FN(14062c2d0);
     *((void**)this) = LoadGameMissingContentDownloadCallBack_vftable;
@@ -443,7 +442,7 @@ void LoadGameMissingContentDownloadCallBack::Run(char mode /* src: GUESS (medium
 }
 
 // sub_14062e100  name: LoadGameMissingContentDownloadCallBack::~LoadGameMissingContentDownloadCallBack  // src: GUESS (confidence: high) (scalar deleting dtor pattern; vtable reset, member teardown, frees 0x68-byte object when bit 0 set)
-// sub_14062e100: LoadGameMissingContentDownloadCallBack scalar deleting dtor (size 0x68)
+// sub_14062e100: Destroys the object; the caller's flag says whether its memory is freed too.
 LoadGameMissingContentDownloadCallBack* LoadGameMissingContentDownloadCallBack::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(14062e100);
     // Reset vtable to the base class before tearing down members.

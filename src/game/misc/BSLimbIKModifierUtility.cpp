@@ -86,7 +86,6 @@ extern "C" void BSILimbIKModifierSingleton_dtor(void** a);  // 140baf120
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
 // sub_140552760  name: BSLimbIKModifierUtility::BSLimbIKModifierUtility  // src: FO4_PDB (??0BSLimbIKModifierUtility@@QEAA@XZ, matched within its source file (tools: small pool), confidence: medium: score 14.4, gap 14.4)
-// Constructor-style init: calls base init, sets global to this (0 if this==-8), installs vtable, returns this.
 BSLimbIKModifierUtility* BSLimbIKModifierUtility::Construct() {
     SKD_FN(140552760);
     BSILimbIKModifierSingleton_ctor((void**)this);  // src: GUESS (low)
@@ -188,7 +187,7 @@ bool* BSLimbIKModifierUtility::ConstructPickCacheImpl(bool* outSuccess /* src: G
 }
 
 // sub_140552da0  name: BSLimbIKModifierUtility::`scalar deleting destructor'  // src: LE_MAP (??_GBSLimbIKModifierUtility@@UAEPAXI@Z, matched by vtable slot 0x0 of BSLimbIKModifierUtility)
-// sub_140552da0: set vtable, clear DAT_143204678, base dtor sub_140baf120, if (flags&1) sized delete(this,0x10); return this.
+// sub_140552da0: Destroys the object; the caller's flag says whether its memory is freed too.
 BSLimbIKModifierUtility* BSLimbIKModifierUtility::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140552da0);
     *((void**)this) = BSLimbIKModifierUtility_vftable;

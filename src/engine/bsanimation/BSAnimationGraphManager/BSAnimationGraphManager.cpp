@@ -1377,7 +1377,6 @@ int BSAnimationGraphManager::SetGraphVariableFloat(char* ctx /* src: GUESS (medi
 }
 
 // sub_140bbffd0  name: BSAnimationGraphManager::BSAnimationGraphManager  // src: FO4_PDB (??0BSAnimationGraphManager@@QEAA@XZ, matched within its source file (tools: small pool), confidence: medium: score 18.4, gap 12.7)
-// sub_140bbffd0 -- BSAnimationGraphManager-style ctor
 void* BSAnimationGraphManager::Construct_140bbffd0() {
     SKD_FN(140bbffd0);
     __assume(this != 0);

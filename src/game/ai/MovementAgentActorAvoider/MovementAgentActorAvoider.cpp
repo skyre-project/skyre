@@ -327,7 +327,6 @@ extern "C" void MovementAgent_dtor_200c0(void** a);  // 1412200c0
 
 // sub_14121d9a0  name: MovementAgentActorAvoider::MovementAgentActorAvoider  // src: FO4_PDB (order: between 14121d950 and 14121dba0; bytes partly alike, no other candidate close, 2 direct neighbours paired; FO4 size 127, here 152)
 // ctor: MovementAgentActorAvoider::MovementAgentActorAvoider  // src: GUESS (confidence: high) (base ctor, vtable stores, member ctors, returns this)
-// MovementAgentActorAvoider ctor: base ctor, vtable stores, member ctors, field init; returns this.
 MovementAgentActorAvoider* MovementAgentActorAvoider::Construct() {
     SKD_FN(14121d9a0);
     this->MovementAgent::Construct();
@@ -825,7 +824,7 @@ bool MovementAgentActorAvoider::IsActorOverlappingPath(float* point /* src: GUES
 }
 
 // sub_14121f980  name: MovementAgentActorAvoider::~MovementAgentActorAvoider  // src: GUESS (confidence: high) (scalar deleting dtor, resets vtables)
-// MovementAgentActorAvoider scalar deleting-dtor body: reset vtables, release members, optional delete (size 0x70).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 MovementAgentActorAvoider* MovementAgentActorAvoider::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14121f980);
     (*(void**)this) = MovementAgentActorAvoider_vftable;

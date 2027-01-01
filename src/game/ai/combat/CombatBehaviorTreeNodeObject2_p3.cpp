@@ -42,7 +42,7 @@ extern "C" void CombatBehaviorThread_Descend(void* a, void* b);  // 140872ff0
 extern "C" unsigned int DAT_14369a278;
 
 // sub_1408d6860  name: CombatBehaviorTreeNodeObject2<CombatBehaviorRepeat,float,CombatBehaviorRepeat::FLAGS>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of CombatBehaviorTreeNode; the LE vtable of the class has the same number of slots and this function there; 199 of 199 other sourced functions in this slot have the name)
-// sub_1408d6860: call sub_140875320((CombatBehaviorTreeNode*)self); if (flag & 1) sub_1415a743c(self, 0x30); return self.
+// sub_1408d6860: Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeNodeObject2* CombatBehaviorTreeNodeObject2::DeletingDtor_CombatBehaviorRepeat(unsigned int flag /* src: GUESS (medium) */) {
     SKD_FN(1408d6860);
     this->Destruct();

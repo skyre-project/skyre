@@ -118,7 +118,6 @@ CommandEffect* CommandEffect::Construct(TESObjectREFR* apCaster /* name src: FO4
 }
 
 // sub_1405c4760  name: CommandEffect::~CommandEffect  // src: GUESS (confidence: high) (sets vtable, runs base dtor, tail-calls ActiveEffect::~ActiveEffect; called by ReanimateEffect dtor)
-// ~ExternalContextBase: set vftable, base dtor, tail-call sub_1405bccd0
 void CommandEffect::Destruct() noexcept {
     SKD_FN(1405c4760);
     *((void**)this) = CommandEffect_vftable;
@@ -360,7 +359,7 @@ struct CommandEffectPart : ActiveEffectPart {
 }
 
 // sub_1405c4e40  name: CommandEffect::~CommandEffect  // src: COMMONLIB (vtable slot 0x13: ~CommandEffect() override)
-// sub_1405c4e40: CommandEffect scalar deleting destructor (vtable store, base/member dtors, sized free if flags&1)
+// sub_1405c4e40: Destroys the object; the caller's flag says whether its memory is freed too.
 // body: MUDCRAB (leaves/EventFactoryDeletingDtor.cpp)
 CommandEffect* CommandEffect::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1405c4e40);

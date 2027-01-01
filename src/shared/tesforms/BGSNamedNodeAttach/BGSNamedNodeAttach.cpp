@@ -34,7 +34,7 @@ long long BGSNamedNodeAttach::ApplyDetachPolicy() {
 }
 
 // sub_1401f7da0  name: BGSNamedNodeAttach::~BGSNamedNodeAttach  // src: GUESS (confidence: high) (calls base dtor sub_140fe0250, then frees self via sub_1415a743cself, 8 when flags&1 is set)
-// sub_1401f7da0: calls sub_140fe0250(a1); if (a2 & 1) calls sub_1415a743c(a1, 8); returns a1
+// sub_1401f7da0: Destroys the object; the caller's flag says whether its memory is freed too.
 BGSNamedNodeAttach* BGSNamedNodeAttach::DeletingDtor(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(1401f7da0);
     BSAttachTechniques_BSAttachTechnique_dtor(this);

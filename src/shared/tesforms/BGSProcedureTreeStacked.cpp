@@ -87,7 +87,7 @@ struct ActionParam {
 }
 
 // sub_1404592e0  name: BGSProcedureTreeStacked::`scalar deleting destructor'  // src: FO4_PDB (order: between 140459160 and 140459320; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 85, here 52)
-// sub_1404592e0: calls sub_14048a880; if (a2 & 1) calls sub_1415a743c(a1, 0x30); returns a1.
+// sub_1404592e0: Destroys the object; the caller's flag says whether its memory is freed too.
 BGSProcedureTreeStacked* BGSProcedureTreeStacked::DeletingDtor(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(1404592e0);
     BGSProcedureTreeBranch_dtor(this);

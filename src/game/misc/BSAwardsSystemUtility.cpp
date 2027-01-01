@@ -7,7 +7,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" char DAT_141b52758[];
 
 // sub_14159f180  name: BSAwardsSystemUtility::`scalar deleting destructor'  // src: FO4_PDB (BSAwardsSystemUtility::`scalar deleting destructor', vtable sim 0.73)
-// BSAwardsSystemUtility scalar deleting destructor: set vtable, optional free(this, 8), return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BSAwardsSystemUtility* BSAwardsSystemUtility::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(14159f180);
     // Vtable pointer is the first qword of the object.

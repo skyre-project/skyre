@@ -268,7 +268,7 @@ bool NavMeshSearchHide::IsGoalNode(char* apNode /* name src: FO4_PDB */) {
 }
 
 // sub_1404ee790  name: NavMeshSearchHide::`scalar deleting destructor'  // src: LE_MAP (??_GNavMeshSearchHide@@UAEPAXI@Z, matched by vtable slot 0x0 of NavMeshSearchHide)
-// sub_1404ee790: NavMeshSearchHide scalar deleting dtor (vtable set, base dtor, optional delete size 0x208)
+// sub_1404ee790: Destroys the object; the caller's flag says whether its memory is freed too.
 NavMeshSearchHide* NavMeshSearchHide::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1404ee790);
     *((void**)this) = NavMeshSearchHide_vftable;

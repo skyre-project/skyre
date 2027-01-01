@@ -27,7 +27,7 @@ bool BGSEntryPointFunctionDataTwoValue::LoadImpl(TESFile* file /* src: GUESS (me
 }
 
 // sub_14038ed60  name: BGSEntryPointFunctionDataTwoValue::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BGSEntryPointFunctionData; the LE vtable of the class has the same number of slots and this function there; 6 of 6 other sourced functions in this slot have the name)
-// BGSEntryPointFunctionData scalar deleting dtor: set vtable, conditionally free 0x10-byte object, return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BGSEntryPointFunctionDataTwoValue* BGSEntryPointFunctionDataTwoValue::DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */) {
     SKD_FN(14038ed60);
     *(void**)this = BGSEntryPointFunctionData_vftable;

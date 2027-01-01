@@ -13,7 +13,7 @@ extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* p);  // 140ce0f30
 
 // sub_1401b45b0  name: ICellAttachDetachEventSource::~ICellAttachDetachEventSource  // src: COMMONLIB (vtable slot 0x0: virtual ~ICellAttachDetachEventSource())
-// sub_1401b45b0: call sub_1402cd120(this); if (flag & 1) call sub_1415a743c(this, 0x60); return this.
+// sub_1401b45b0: Destroys the object; the caller's flag says whether its memory is freed too.
 ICellAttachDetachEventSource* ICellAttachDetachEventSource::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1401b45b0);
     this->Destruct();

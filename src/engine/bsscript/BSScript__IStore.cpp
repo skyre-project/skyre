@@ -6,7 +6,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" char DAT_14198ceb0[];
 
 // sub_1409cf060  name: BSScript::IStore::`scalar deleting destructor'  // src: LE_MAP (??_GIStore@BSScript@@UAEPAXI@Z, matched by vtable slot 0x0 of BSScript::IStore)
-// sub_1409cf060: BSScript::IStore scalar deleting dtor (vftable set, base dtor, optional free of 0x20 bytes)
+// sub_1409cf060: Destroys the object; the caller's flag says whether its memory is freed too.
 BSScript__IStore* BSScript__IStore::Destruct_1409cf060(char flags) {
     SKD_FN(1409cf060);
     *(void**)this = BSScript_IStore_vftable;

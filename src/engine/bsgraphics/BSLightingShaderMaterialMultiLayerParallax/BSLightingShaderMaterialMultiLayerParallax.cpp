@@ -311,7 +311,7 @@ void BSLightingShaderMaterialMultiLayerParallax::LoadBinary(NiStream* kStream /*
 }
 
 // sub_141529070  name: BSLightingShaderMaterialMultiLayerParallax::~BSLightingShaderMaterialMultiLayerParallax  // src: COMMONLIB (vtable slot 0x0: ~BSLightingShaderMaterialMultiLayerParallax() override)
-// sub_141529070 -- BSLightingShaderMaterialMultiLayerParallax scalar deleting destructor (flags bit0 = also free the 0xd0-byte object).
+// sub_141529070: Destroys the object; the caller's flag says whether its memory is freed too.
 BSLightingShaderMaterialMultiLayerParallax* BSLightingShaderMaterialMultiLayerParallax::DeletingDtor(unsigned flags) {
     SKD_FN(141529070);
     this->Destruct();

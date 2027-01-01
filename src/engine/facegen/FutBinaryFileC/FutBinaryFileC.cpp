@@ -430,7 +430,7 @@ char FutBinaryFileC::readHeader_1415a0890(void* buf__p, unsigned int size /* src
 }
 
 // sub_140427950  name: FutBinaryFileC::`scalar deleting destructor'  // src: LE_MAP (??_GFutBinaryFileC@@UAEPAXI@Z, matched by vtable slot 0x0 of FutBinaryFileC)
-// sub_140427950: call sub_140427820(self); if (flags & 1) sub_1415a743c(self, 0x50); return self.
+// sub_140427950: Destroys the object; the caller's flag says whether its memory is freed too.
 FutBinaryFileC* FutBinaryFileC::sub_140427950(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140427950);
     FutBinaryFileC_dtor(this);

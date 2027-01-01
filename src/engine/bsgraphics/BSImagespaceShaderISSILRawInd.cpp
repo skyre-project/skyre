@@ -30,7 +30,7 @@ BSImagespaceShaderISSILRawInd* BSImagespaceShaderISSILRawInd::Construct() {
 }
 
 // sub_141509050  name: BSImagespaceShaderISSILRawInd::~BSImagespaceShaderISSILRawInd  // src: GUESS (confidence: high) (scalar deleting-dtor shape: calls teardown, conditionally frees 0x1a8 bytes on bit0, returns this)
-// sub_141509050: deleting-dtor shape; runs teardown sub_1415647f0, frees (size 0x1a8) if flag bit0 set, returns this
+// sub_141509050: Destroys the object; the caller's flag says whether its memory is freed too.
 BSImagespaceShaderISSILRawInd* BSImagespaceShaderISSILRawInd::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) (bit0 tested as free request) */) {
     SKD_FN(141509050);
     this->Destruct_1415647f0();

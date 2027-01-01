@@ -406,7 +406,6 @@ struct EndArg {
 }
 
 // sub_14026b240  name: TESEffectShader::TESEffectShader  // src: LE_MAP (??0TESEffectShader@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// TESEffectShader ctor: base init, vtable store, sub-object inits at +0x20/+0x1C0..+0x200, field zeroing.
 TESEffectShader* TESEffectShader::Construct() {
     SKD_FN(14026b240);
     // base TESForm init first
@@ -908,7 +907,7 @@ float TESEffectShader::AnimateEdgeEffectAlpha(float x /* src: GUESS (low) */, fl
 }
 
 // sub_14026d350  name: TESEffectShader::~TESEffectShader  // src: COMMONLIB (vtable slot 0x0: ~TESEffectShader() override)
-// sub_14026d350: TESEffectShader-style scalar dtor (vptr, 2 refcount releases, 5 member dtors, base dtor, optional free of 0x220 bytes).
+// sub_14026d350: Destroys the object; the caller's flag says whether its memory is freed too.
 TESEffectShader* TESEffectShader::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14026d350);
     *((void**)this) = vtbl_141810b78;

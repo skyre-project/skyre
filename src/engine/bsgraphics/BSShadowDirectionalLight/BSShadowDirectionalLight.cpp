@@ -663,7 +663,7 @@ void BSShadowDirectionalLight::UpdateFullFrustumCulling(char** contextTable /* s
 
 // sub_141581e90  name: BSShadowDirectionalLight::~BSShadowDirectionalLight  // src: COMMONLIB (vtable slot 0x0: ~BSShadowDirectionalLight() override)
 // locals: src: GUESS (confidence: medium) (named from their use)
-// BSShadowDirectionalLight-style teardown with optional deleting-dtor tail (sub_141581e90).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 void* BSShadowDirectionalLight::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(141581e90);
     BSShadowDirectionalLight* base = this;  // src: GUESS (low) byte-offset alias of this

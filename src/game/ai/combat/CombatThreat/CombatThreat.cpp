@@ -227,7 +227,7 @@ void CombatThreat::Load(BGSLoadGameBuffer* apLoadGameBuffer /* name src: FO4_PDB
 }
 
 // sub_140865230  name: CombatThreat::~CombatThreat  // src: GUESS (confidence: high) (scalar deleting dtor pattern; calls base dtor, conditionally frees 0x68-byte object)
-// sub_140865230: scalar deleting destructor for a 0x68-byte object (dtor, then sized free if flag bit 0 set); returns this.
+// sub_140865230: Destroys the object; the caller's flag says whether its memory is freed too.
 CombatThreat* CombatThreat::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140865230);
     NiRefObject_dtor_54f30(this);

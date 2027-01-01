@@ -356,7 +356,6 @@ NavMeshInfoMap* NavMeshInfoMap::Construct_1404c3a50() {
 }
 
 // sub_1404c3b10  name: NavMeshInfoMap::~NavMeshInfoMap  // src: LE_MAP (??1NavMeshInfoMap@@UAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_1404c3b10: NavMeshInfoMap ctor/dtor body; sets vptrs, destroys members, tail-calls base cleanup.
 void NavMeshInfoMap::Destruct_1404c3b10() noexcept {
     SKD_FN(1404c3b10);
     // vptr for the primary base, then the BSNavmeshInfoMap secondary vtable at +0x20
@@ -773,7 +772,7 @@ void NavMeshInfoMap::BuildListOfConnectedInfos_1404c5190(char* apNavMeshInfo /* 
 }
 
 // sub_1404c78b0  name: NavMeshInfoMap::~NavMeshInfoMap  // src: COMMONLIB (vtable slot 0x0: ~NavMeshInfoMap() override)
-// sub_1404c78b0: NavMeshInfoMap ctor/teardown with optional sized free (flags bit 0).
+// sub_1404c78b0: Destroys the object; the caller's flag says whether its memory is freed too.
 NavMeshInfoMap* NavMeshInfoMap::DeletingDtor_1404c78b0(unsigned int flags) noexcept {
     SKD_FN(1404c78b0);
     (*(void**)this) = NavMeshInfoMap_vftable;

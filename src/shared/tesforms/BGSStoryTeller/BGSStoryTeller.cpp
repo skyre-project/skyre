@@ -952,7 +952,7 @@ void* BGSStoryTeller::ShutDownQuestHelper(void* obj /* src: GUESS (medium) */) {
 }
 
 // sub_14053d110  name: BGSStoryTeller::~BGSStoryTeller  // src: COMMONLIB (vtable slot 0x0: ~BGSStoryTeller() override)
-// sub_14053d110: runs sub_14053a0c0(this); if (flags & 1) frees this with size 0xd8; returns this.
+// sub_14053d110: Destroys the object; the caller's flag says whether its memory is freed too.
 BGSStoryTeller* BGSStoryTeller::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(14053d110);
     BGSStoryTeller_dtor(this);

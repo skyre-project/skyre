@@ -490,10 +490,7 @@ char LockpickingMenu::ProcessSixaxis(Struct_14094d980* a_event /* src: GUESS (lo
 }
 
 // sub_14094dde0  name: LockpickingMenu::Init3DElements  // src: FO4_PDB (order: between 14094d350 and 14094e2d0; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 1507, here 1256)
-// sub_14094dde0: once per menu (+0x11c): the pick model (skeleton key model when the player has one) and the lock model are loaded into
-// +0x50 / +0x48, placed for the screen's aspect ratio, their sequences (Intro / Rotate / PickDamage / PickBreak) cached at +0x90..+0xb8,
-// and both nodes handed to the 3D interface manager.
-// Reconstructed from the retail asm (11-25; was a trap stub: every lockpicking menu crashed on the missing models).
+// sub_14094dde0: Loads the lock and pick models, once, and hands them to the 3D interface manager.
 void LockpickingMenu::Init3DElements() {
     SKD_FN(14094dde0);
     if (this->modelsInit)
@@ -607,7 +604,7 @@ void LockpickingMenu::Init3DElements() {
 }
 
 // sub_14094e2d0  name: LockpickingMenu::CleanupMenu  // src: FO4_PDB (LockpickingMenu::CleanupMenu, tufill sim 0.62)
-// sub_14094e2d0: guarded InventoryMode teardown; releases nodes at +0x50/+0x48 and sets done flag +0x11f.
+// sub_14094e2d0: Stops the rumble and releases the lock and pick models, once.
 void LockpickingMenu::CleanupMenu() {
     SKD_FN(14094e2d0);
     if (this->menuCleanedUp) {
@@ -642,7 +639,7 @@ void LockpickingMenu::CleanupMenu() {
 }
 
 // sub_14094e440  name: LockpickingMenu::SendLockInfoToMenu  // src: LE_MAP (?SendLockInfoToMenu@LockpickingMenu@@IAEXXZ, matched by unique string "SetLockInfo")
-// sub_14094e440: builds FxResponseArgs<6> for "SetLockInfo" and invokes Scaleform response
+// sub_14094e440: Sends the lock's level and the player's skill information to the movie.
 void LockpickingMenu::SendLockInfoToMenu() {
     SKD_FN(14094e440);
     Provider_14094e440 resp;  // src: GUESS (medium) (response args passed to ctx)
@@ -681,7 +678,7 @@ void LockpickingMenu::SendLockInfoToMenu() {
 }
 
 // sub_14094ef90  name: LockpickingMenu::ResetLock  // src: LE_MAP (?ResetLock@LockpickingMenu@@IAEXXZ, rv1 closed triangle: LE 0x9cce90 = FO4 F pair LockpickingMenu::ResetLock (Diaphora run 1+2, rank 1, Haiku); hand check)
-// sub_14094ef90: init float global, clear flag at +0x11e, run helper chain, tail-call sub_14094e440.
+// sub_14094ef90: Starts over with a new pick: full health, intro animation and the pick at its current angle.
 long long LockpickingMenu::ResetLock() {
     SKD_FN(14094ef90);
     LockpickingMenu_fPickHealth_S = kFloat_100;
@@ -693,7 +690,7 @@ long long LockpickingMenu::ResetLock() {
 }
 
 // sub_14094f000  name: LockpickingMenu::PlayPickIntroAnimation  // src: LE_MAP (?PlayPickIntroAnimation@LockpickingMenu@@IAEXXZ, matched by unique string "UILockpickingEnter")
-// sub_14094f000: if a menu/state check passes, call sub_14094f2e0 and show "UILockpickingEnter"; otherwise notify and tail-call sub_1401b47f0.
+// sub_14094f000: Plays the pick intro animation, when the player has a lockpick or the skeleton key.
 void LockpickingMenu::PlayPickIntroAnimation() {
     SKD_FN(14094f000);
     // Lookup of form 5; a non-null form with a positive count also passes the check
@@ -758,7 +755,7 @@ void LockpickingMenu::OnLockOpen() {
 }
 
 // sub_14094f2e0  name: LockpickingMenu::PlayAnimation  // src: FO4_PDB (LockpickingMenu::PlayAnimation, Diaphora partial match (Local affinity, ratio 0.798), agrees with candidate rank 1)
-// sub_14094f2e0: if a2 && a3, call sub_140f57d50(a3,0,1,c,0.0f,0,0), then store a3 into a1+0xD0 or a1+0xC0 (by a2 == a1+0x88), zero the paired dword, and set a1+0x11D.
+// sub_14094f2e0: Activates the sequence and remembers it as the one running on the lock or the pick.
 char LockpickingMenu::PlayAnimation(char* slot /* src: GUESS (low) */, NiControllerSequence* sequence /* src: GUESS (high) */) {
     SKD_FN(14094f2e0);
     char activateResult;  // src: GUESS (high)
@@ -846,7 +843,7 @@ void LockpickingMenu::UpdateAnimations(Opaque_14094f380_arg* arg /* src: GUESS (
 }
 
 // sub_14094f530  name: LockpickingMenu::OnAnimationFinished  // src: LE_MAP (?OnAnimationFinished@LockpickingMenu@@IAEXPAVNiControllerSequence@@@Z, rv1 closed triangle: LE 0x9cbf40 = FO4 LockpickingMenu::OnAnimationFinished (rank 1, Haiku); hand check)
-// sub_14094f530: key-dispatch over three cached slots (+0x90/+0xA8/+0xB8) on this object.
+// sub_14094f530: Goes on with the next animation when one has finished.
 void LockpickingMenu::OnAnimationFinished(char* key /* src: GUESS (medium) */) {
     SKD_FN(14094f530);
     // Slot at +0x90: play its sequence, then open the tutorial with an offset id.
@@ -967,9 +964,7 @@ void LockpickingMenu::RotateLockpick(float delta /* src: GUESS (high) */) {
 
 // sub_14094fd40  name: LockpickingMenu::RotateLockpickModel  // src: LE_MAP (?RotateLockpickModel@LockpickingMenu@@IAEXM@Z, LE matcher tufill candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
 // locals: src: GUESS (confidence: medium) (named from their use)
-// sub_14094fd40: recompute the translation (+0x6c..+0x74) and a 3x3 rotation block (+0x48..+0x68) of the child
-// transform at (*(a1+0x50))+0x28 by rotating around a pivot, with two sincos terms (a2 and a stored angle at +0xe0),
-// then notifies the child via sub_140ee0930(child, &zero2).
+// sub_14094fd40: Turns the lock model around its rotation center.
 long long LockpickingMenu::RotateLockpickModel(float angle /* src: GUESS (medium) */) {
     SKD_FN(14094fd40);
     struct {
@@ -1093,7 +1088,7 @@ double LockpickingMenu::RotateLockModel(float scale /* src: GUESS (medium) */) {
 }
 
 // sub_1409502f0  name: LockpickingMenu::RotateLockInputHelper  // src: LE_MAP (?RotateLockInputHelper@LockpickingMenu@@IAEXM@Z, matched by unique string "UILockpickingCylinderTurn")
-// sub_1409502f0: lockpicking cylinder turn update (non-zero turn input / zero-input reset)
+// sub_1409502f0: Starts or stops turning the lock according to the turn input.
 void LockpickingMenu::RotateLockInputHelper(float turnInput /* src: GUESS (medium) */) {
     SKD_FN(1409502f0);
     LockpickingMenu* base = this;  // src: GUESS (medium) byte view of the same object
@@ -1145,7 +1140,7 @@ void* LockpickingMenu::GetLockCenterOffset(void* out__p) {
 }
 
 // sub_140950420  name: LockpickingMenu::CheckForLockpickingCrime  // src: LE_MAP (?CheckForLockpickingCrime@LockpickingMenu@@IAE_NXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_140950420: alert/crime-check gate; sets byte +0x121 when threshold passes, returns it.
+// sub_140950420: Marks the lockpicking as detected when the lock is owned and the crime check passes.
 unsigned char LockpickingMenu::CheckForLockpickingCrime() {
     SKD_FN(140950420);
     if (!LockpickingMenu_pLockTarget_S->GetOwner())
@@ -1172,7 +1167,7 @@ unsigned char LockpickingMenu::CheckForLockpickingCrime() {
 }
 
 // sub_14094db30  name: LockpickingMenu::QueueLockpickMeshes  // src: GUESS (confidence: medium) (three QueueMeshByName calls with identical descriptors, in the LockpickingMenu folder)
-// sub_14094db30: calls sub_140fc8e80 three times with globals 0x143258038/40/48 and string-table entries 0x143258050/58/60.
+// sub_14094db30: Requests the models of the lock and the picks.
 // static
 int LockpickingMenu::QueueLockpickMeshes() {
     SKD_FN(14094db30);

@@ -231,7 +231,6 @@ __int64 IAnimationGraphManagerHolder::VisitChildRefs(void* ctx /* src: GUESS (lo
 }
 
 // sub_1406b8080  name: Actor::ForEachContainerElement  // src: GUESS (confidence: low) (fetches a refcounted container via vfn[0x10], loops its elements calling a callback until it returns)
-// sub_1406b8080: cloned from sub_1406b7c40 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_1406b8080 -- fetch a ref-counted container via self->vfn[0x10](&holder); if ok, under alloc-tag 0x3a and a scoped
 // recursive lock (obj+0xa0) call sub_1405561a0(arg, &elem[i]) over the container's elements (obj+0x48 inline / ptr if +0x40>=0,
 // count at +0x50) while each call returns 1; then release the holder (xadd -1 -> vfn[0](p,1)).

@@ -133,7 +133,6 @@ BSDistTriggerModifier* BSDistTriggerModifier::Construct_140bb6b50() {
 }
 
 // sub_140bb6be0  name: BSDistTriggerModifier::BSDistTriggerModifier  // src: LE_MAP (??0BSDistTriggerModifier@@QAE@VhkFinishLoadedObjectFlag@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_140bb6be0: hkbNode-derived BSDistTriggerModifier constructor; sets fields, calls member ctor at +0x38, returns this.
 BSDistTriggerModifier* BSDistTriggerModifier::Construct_140bb6be0() {
     SKD_FN(140bb6be0);
     BSDistTriggerModifier* self /* src: GUESS (high) */ = this;  // src: GUESS (confidence: low) (read off the code: self -> BSDistTriggerModifier)

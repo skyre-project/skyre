@@ -206,7 +206,6 @@ struct Struct_14025f180_unk00 {
 static_assert(sizeof(Struct_14025f180_unk00) == 0x10, "Struct_14025f180_unk00 layout");
 }
 // sub_14025eb70  name: BGSDebris::~BGSDebris  // src: GUESS (confidence: high) (wrapper calls ~BGSDebris, which resets vtables and frees the debris list nodes)
-// sub_14025eb70: BGSDebris destructor
 void BGSDebris::Destruct_14025eb70() {
     SKD_FN(14025eb70);
     BGSDebris_14025eb70* self = (BGSDebris_14025eb70*)this;

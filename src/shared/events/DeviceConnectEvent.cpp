@@ -6,7 +6,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" char DAT_1419350d0[];
 
 // sub_140cfa530  name: DeviceConnectEvent::~DeviceConnectEvent  // src: COMMONLIB (vtable slot 0x0: ~DeviceConnectEvent() override)
-// InputEvent scalar deleting destructor (vtable store; optional sized delete of 0x20 bytes).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 DeviceConnectEvent* DeviceConnectEvent::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140cfa530);
     // Reset the vtable pointer to the DeviceConnectEvent vtable before any optional free.

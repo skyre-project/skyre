@@ -2066,7 +2066,7 @@ void BSNavmesh::CompactEdgeRecords() {
 }
 
 // sub_1411e99f0  name: BSNavmesh::~BSNavmesh  // src: COMMONLIB (vtable slot 0x0: virtual ~BSNavmesh())
-// Calls sub_1411debe0(a1); if (deleteFlags & 1) sub_1415a743c(a1, 0x118); returns a1.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BSNavmesh* BSNavmesh::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1411e99f0);
     this->Destruct();

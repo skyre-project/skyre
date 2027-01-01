@@ -329,7 +329,7 @@ void* CombatInventoryItemTorch::LoadGame_14082e780(BGSLoadGameBuffer* buf /* src
 }
 
 // sub_14082f320  name: CombatInventoryItemTorch::~CombatInventoryItemTorch  // src: GUESS (confidence: high) (scalar deleting wrapper; calls base dtor sub_14082cd30, frees 0x38 bytes when flags&1)
-// sub_14082f320: scalar deleting wrapper; runs sub_14082cd30(self), frees self (size 0x38) if flags&1, returns self
+// sub_14082f320: Destroys the object; the caller's flag says whether its memory is freed too.
 CombatInventoryItemTorch* CombatInventoryItemTorch::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(14082f320);
     this->Destruct();

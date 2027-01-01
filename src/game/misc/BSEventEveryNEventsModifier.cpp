@@ -103,7 +103,6 @@ extern "C" void hkReferencedObject_AddReference(hkReferencedObject* obj);  // 14
 struct RefObj_140bb7340;
 
 // sub_140bb7020  name: BSEventEveryNEventsModifier::BSEventEveryNEventsModifier  // src: LE_MAP (??0BSEventEveryNEventsModifier@@QAE@VhkFinishLoadedObjectFlag@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_140bb7020: ctor for BSEventEveryNEventsModifier (hkbNode base), returns this
 BSEventEveryNEventsModifier* BSEventEveryNEventsModifier::Construct() {
     SKD_FN(140bb7020);
     BSEventEveryNEventsModifier* self /* src: GUESS (high) */ = this;

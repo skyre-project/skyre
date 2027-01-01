@@ -112,7 +112,7 @@ void bhkWindListener::Update(float dt /* src: GUESS (medium) */) {
 }
 
 // sub_14105db60  name: bhkWindListener::~bhkWindListener  // src: FNV_XBOX_PDB (vtable slot 0x0 of bhkWindListener, by order between named slots)
-// hkpEntityListener scalar deleting destructor: base dtor, set vtable, optional delete (size 0x18).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 bhkWindListener* bhkWindListener::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(14105db60);
     BSTList_NiPointer_bhkEntity_BSTListHeapAllocator_dtor((char*)this + 0x10);  // base-class destructor on the embedded base at +0x10 (src: GUESS (low))

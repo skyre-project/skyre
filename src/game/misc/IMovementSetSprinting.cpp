@@ -12,7 +12,7 @@ extern "C" char DAT_14324f0c8[];
 extern "C" void dtor_14179da70(void);
 
 // sub_1407a63f0  name: IMovementSetSprinting::`scalar deleting destructor'  // src: LE_MAP (??_GIMovementSetSprinting@@UAEPAXI@Z, matched by vtable slot 0x0 of IMovementSetSprinting)
-// IMovementSetSprinting ctor: set vptr, call base ctor, optional sized delete when (flags & 1).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 IMovementSetSprinting* IMovementSetSprinting::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1407a63f0);
     *((void**)this) = IMovementSetSprinting_vftable;

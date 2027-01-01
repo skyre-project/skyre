@@ -261,8 +261,8 @@ void* BGSMaterialType::GetColorByMaterial(s64 key /* src: GUESS (medium) */) {
 }
 
 // sub_1403227b0  name: BGSMaterialType::GetIsStairs  // src: FO4_PDB (order: between 1403225d0 and 1403230f0; same size, bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 30, here 30)
-// retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and its
-// address is taken -- a callback / function-pointer table entry: the indirect caller may test eax). The value in al is unchanged.
+// Sets the whole return value, not just its low byte, as the original does:
+// its address is used as a function pointer, so a caller may test all of it.
 // static
 unsigned int BGSMaterialType::GetIsStairs(s64 key /* src: GUESS (medium) */) {
     SKD_FN(1403227b0);

@@ -41,7 +41,7 @@ bool BowZoomStopHandler::executeHandler(Actor* ev /* src: GUESS (high) (event pa
 }
 
 // sub_1407d3b20  name: BowZoomStopHandler::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IHandlerFunctor<Actor,BSFixedStringCI>; the LE vtable of the class has the same number of slots and this function there; 21 of 21 other sourced functions in this slot have the name)
-// IHandlerFunctor<Actor,BSFixedStringCI> scalar deleting dtor: set vtable, optionally sized-delete (this,16).
+// Destroys the handler; the caller's flag says whether its memory is freed too.
 BowZoomStopHandler* BowZoomStopHandler::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1407d3b20);
     *((void**)this) = IHandlerFunctor_Actor_BSFixedStringCI_vftable;

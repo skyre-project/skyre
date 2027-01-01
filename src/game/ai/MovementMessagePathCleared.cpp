@@ -29,7 +29,6 @@ extern "C" unsigned DAT_143242fcc;
 extern "C" char DAT_14191c160[];
 
 // sub_141237120  name: MovementMessagePathCleared::~MovementMessagePathCleared  // src: FO4_PDB (??1MovementMessagePathCleared@@UEAA@XZ, best candidate within its source file (tools: small pool), confidence: medium: score 14.2, 2.6 above the next one)
-// MovementMessagePathCleared dtor chain (vptr stores, two refcount releases, returns MovementMessage vftable)
 void** MovementMessagePathCleared::Destruct() {
     SKD_FN(141237120);
     volatile long* refCount = (volatile long*)((void**)this)[3];  // src: GUESS (medium)

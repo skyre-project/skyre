@@ -21,7 +21,7 @@ BSEventNotifyControl MovementAvoidBoxEventAdapter::ProcessEvent(const PositionPl
 }
 
 // sub_140650980  name: MovementAvoidBoxEventAdapter::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BSTEventSink<PositionPlayerEvent>; the LE vtable of the class has the same number of slots and this function there; 9 of 9 other sourced functions in this slot have the name)
-// BSTEventSink<PositionPlayerEvent> scalar deleting dtor: set vtable, conditionally free (size 8), return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 MovementAvoidBoxEventAdapter* MovementAvoidBoxEventAdapter::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140650980);
     *((void**)this) = BSTEventSink_PositionPlayerEvent_vftable;

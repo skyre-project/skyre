@@ -301,8 +301,6 @@ void* BSTArray::Destruct_1402f7e70() {
 }
 
 // sub_140314200  name: BSTArray::BSTArray  // src: GUESS (confidence: high) (constructs an empty array: allocator part, then the size)
-// sub_140314200 -- constructor of a two-member object: members at +0 (sub_140ce0cb0) and
-// +0x10 (sub_140ce0970), each with a destructor.
 void* BSTArray::Construct_140314200() {
     SKD_FN(140314200);
     Obj* self = (Obj*)this;
@@ -599,7 +597,6 @@ void BSTArray::Destruct_1409cac50() noexcept {
 }
 
 // sub_140a74470  name: BSTArray::~BSTArray  // src: GUESS (confidence: medium) (loops destructing 0x80-byte elements, frees buffer via sub_140ce0ed0, zeroes size; a templated dtor)
-// sub_140a74470: BSTArray<Elem0x80>::~BSTArray dtor
 // body: MUDCRAB (bscore/Paira74470.cpp)
 void BSTArray::Destruct_140a74470() noexcept {
     SKD_FN(140a74470);

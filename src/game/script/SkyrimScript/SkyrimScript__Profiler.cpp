@@ -333,7 +333,7 @@ long long SkyrimScript__Profiler::EndProfileCall(unsigned id /* src: GUESS (medi
 }
 
 // sub_1409c55a0  name: SkyrimScript::Profiler::~Profiler  // src: EXE (RTTI SkyrimScript::Profiler; scalar deleting destructor slot 0 of vtbl_14198c2e0)
-// SkyrimScript::Profiler scalar deleting dtor (sub_1409c55a0)
+// Destroys the object; the caller's flag says whether its memory is freed too.
 SkyrimScript__Profiler* SkyrimScript__Profiler::Destruct_1409c55a0(char flags /* src: GUESS (medium) */) {
     SKD_FN(1409c55a0);
     (*(void**)this) = SkyrimScript_Profiler_vftable;

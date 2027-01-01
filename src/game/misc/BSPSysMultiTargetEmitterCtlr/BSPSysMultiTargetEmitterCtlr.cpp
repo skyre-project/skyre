@@ -144,7 +144,6 @@ __forceinline InterpolatorObject* DynamicCast(InterpolatorObject* obj) {
 }
 
 // sub_140ff4e50  name: BSPSysMultiTargetEmitterCtlr::CreateClone  // src: FO4_PDB (BSPSysMultiTargetEmitterCtlr::CreateClone, vttail_end sim 0.71)
-// sub_140ff4e50: BSPSysMultiTargetEmitterCtlr::Clone
 void* BSPSysMultiTargetEmitterCtlr::Clone(void* cloning /* src: GUESS (low) */) {
     SKD_FN(140ff4e50);
     AutoMemContext tag(MC_GB_SYSTEM);  // src: GUESS (low) scoped allocation tag held for the clone

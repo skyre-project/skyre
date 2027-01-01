@@ -48,7 +48,7 @@ extern "C" int BSGraphics_UnbindPixelShaderTexture(void* p, int x);  // 14155526
 extern "C" double DAT_14331c658;
 
 // sub_1415099d0  name: BSImagespaceShaderWaterFlow::~BSImagespaceShaderWaterFlow  // src: GUESS (confidence: medium) (scalar deleting destructor: calls base dtor, then frees 0x1a8-byte object when flags bit 0 is set)
-// sub_1415099d0: calls sub_1415647f0(o); if (flags & 1) sub_1415a743c(o, 0x1a8); returns o.
+// sub_1415099d0: Destroys the object; the caller's flag says whether its memory is freed too.
 BSImagespaceShaderWaterFlow* BSImagespaceShaderWaterFlow::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1415099d0);
     this->Destruct_1415647f0();

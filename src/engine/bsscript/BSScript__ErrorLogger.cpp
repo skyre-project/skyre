@@ -217,7 +217,6 @@ BSScript__ErrorLogger* BSScript__ErrorLogger::ErrorLogger() {
 }
 
 // sub_141499d60  name: BSScript::ErrorLogger::~ErrorLogger  // src: EXE (RTTI BSScript::ErrorLogger; destructor stores vtbl_141b23e38)
-// BSScript::ErrorLogger dtor: set vptr, destroy member at +0x70, tail-call base dtor at +8.
 void BSScript__ErrorLogger::Destruct_141499d60() {
     SKD_FN(141499d60);
     *(void**)this = BSScript_ErrorLogger_vftable;

@@ -168,7 +168,7 @@ char LocalMapMenu__InputHandler::HandleMapDrag(Struct_140994bd0* inputDelta /* s
 }
 
 // sub_140995ea0  name: LocalMapMenu::InputHandler::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of MenuEventHandler; 22 of 22 other sourced functions in this slot have the name)
-// MenuEventHandler scalar deleting dtor: set vptr; if (flags & 1) free(this, 0x18); return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 LocalMapMenu__InputHandler* LocalMapMenu__InputHandler::Destruct_140995ea0(char flags /* src: GUESS (medium) */) {
     SKD_FN(140995ea0);
     *(void**)this = MenuEventHandler_vftable;

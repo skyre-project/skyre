@@ -113,7 +113,6 @@ __forceinline BSSaveDataSystemUtility_14159b0c0::BSSaveDataSystemUtility_14159b0
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_14159aa30  name: BSSaveDataSystemUtility::~BSSaveDataSystemUtility  // src: GUESS (confidence: medium) (writes the vtable of this class and doesn't return this, so a destructor, goes on to the base's)
-// BSSaveDataSystemUtility-style ctor: set vtable, init member at +0x70, tail-call base init at +8.
 void BSSaveDataSystemUtility::Construct_14159aa30() {
     SKD_FN(14159aa30);
     *(void**)this = BSSaveDataSystemUtility_vftable;  // vtable pointer at offset 0
@@ -141,7 +140,7 @@ void* BSSaveDataSystemUtility::Construct() {
 }
 
 // sub_14159b320  name: BSSaveDataSystemUtility::~BSSaveDataSystemUtility  // src: COMMONLIB (vtable slot 0x0: virtual ~BSSaveDataSystemUtility())
-// sub_14159b320: BSSaveDataSystemUtility scalar deleting dtor (vftable store, member teardown, optional free of 0x228 bytes)
+// sub_14159b320: Destroys the object; the caller's flag says whether its memory is freed too.
 BSSaveDataSystemUtility* BSSaveDataSystemUtility::DeletingDtor(unsigned int deleteFlag /* src: GUESS (medium) */) {
     SKD_FN(14159b320);
     *(void**)this = BSSaveDataSystemUtility_vftable;

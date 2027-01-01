@@ -7,7 +7,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" char DAT_1417e5f20[];
 
 // sub_14018f670  name: ExtraPersistentCell::~ExtraPersistentCell  // src: COMMONLIB (vtable slot 0x0: virtual ~ExtraPersistentCell())
-// BSExtraData scalar deleting destructor: set vptr, optionally free (size 0x18), return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 ExtraPersistentCell* ExtraPersistentCell::DeletingDtor(unsigned int flags) {
     SKD_FN(14018f670);
     *(void**)this = BSExtraData_vftable;

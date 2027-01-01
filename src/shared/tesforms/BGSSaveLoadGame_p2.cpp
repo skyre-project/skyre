@@ -679,7 +679,6 @@ BGSSaveLoadGame* BGSSaveLoadGame::Construct_140615280() {
 }
 
 // sub_140615400  name: BGSSaveLoadGame::~BGSSaveLoadGame  // src: FO4_PDB (order: between 140615280 and 140615500; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 314, here 241)
-// Teardown: releases owned object at +0x330, member slots at +0x318..+0x30, then tail-calls base teardown sub_1401c6a00.
 void BGSSaveLoadGame::Destruct_140615400() {
     SKD_FN(140615400);
     Opaque_140615400_owned* owned = (Opaque_140615400_owned*)this->changesMap;  // src: GUESS (medium)

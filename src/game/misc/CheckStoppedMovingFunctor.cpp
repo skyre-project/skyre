@@ -11,7 +11,6 @@ extern "C" void ICheckEndReachedFunctor_dtor(ICheckEndReachedFunctor* a);  // 14
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_1411cc980  name: CheckStoppedMovingFunctor::CheckStoppedMovingFunctor  // src: FO4_PDB (CheckStoppedMovingFunctor::CheckStoppedMovingFunctor, tufill sim 1.00)
-// sub_1411cc980: CheckStoppedMovingFunctor ctor; base init, then set vptr, return this.
 CheckStoppedMovingFunctor* CheckStoppedMovingFunctor::Construct() {
     SKD_FN(1411cc980);
     ICheckEndReachedFunctor_ctor(this);  // src: GUESS (low)

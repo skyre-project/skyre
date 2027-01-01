@@ -63,7 +63,7 @@ BSImagespaceShaderApplyReflections* BSImagespaceShaderApplyReflections::Construc
 }
 
 // sub_141507d00  name: BSImagespaceShaderApplyReflections::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of NiRefObject; 480 of 480 other sourced functions in this slot have the name)
-// sub_141507d00: calls sub_1415647f0(this); if (flag & 1) sub_1415a743c(this, 0x1a8); returns this.
+// sub_141507d00: Destroys the object; the caller's flag says whether its memory is freed too.
 BSImagespaceShaderApplyReflections* BSImagespaceShaderApplyReflections::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(141507d00);
     this->Destruct_1415647f0();

@@ -438,7 +438,7 @@ long long BGSProcedureSandbox::Process(void** arContext /* name src: FO4_PDB */)
 }
 
 // sub_140482b80  name: BGSProcedureSandbox::`scalar deleting destructor'  // src: LE_MAP (??_GBGSProcedureSandbox@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSProcedureSandbox)
-// BGSProcedureSandbox scalar deleting dtor: set vtable, base dtor, optional sized delete(0x38).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BGSProcedureSandbox* BGSProcedureSandbox::DeletingDtor(unsigned int flags) {
     SKD_FN(140482b80);
     *((void**)this) = BGSProcedureSandbox_vftable;

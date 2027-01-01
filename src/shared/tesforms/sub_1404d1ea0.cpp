@@ -1,5 +1,4 @@
 // name: BSTArray_UInt64::RemoveKey  // src: GUESS (confidence: medium) (linear search of 8-byte elements by qword key, then erases the match and decrements count at +0x10)
-// sub_1404d1ea0: cloned from sub_14017ace0 (same instruction shape; address references re-pointed by shapeclone.py)
 // Find qword key in array (count at +0x10); if found, erase it via sub_140ce0980 and decrement count.
 
 namespace {

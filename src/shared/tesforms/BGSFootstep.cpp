@@ -55,7 +55,6 @@ extern "C" void TESForm_AddCompileIndex(unsigned* hdr, TESFile* ctx);  // 1401e6
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
 // sub_14031c730  name: BGSFootstep::BGSFootstep  // src: LE_MAP (??0BGSFootstep@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// BGSFootstep-style ctor: base ctor, vptr store, zero +0x20/+0x28, byte +0x1a = 0x6E, return self.
 long long* BGSFootstep::Construct() {
     SKD_FN(14031c730);
     this->TESForm::Construct();
@@ -172,7 +171,7 @@ long long BGSFootstep::InitItemImpl_14031ca20() {
 }
 
 // sub_14031cac0  name: BGSFootstep::~BGSFootstep  // src: COMMONLIB (vtable slot 0x0: ~BGSFootstep() override)
-// sub_14031cac0: calls sub_140eb1100(self+0x20), sub_1401e3350(self), and optionally sub_1415a743c(self, 0x30) when flag bit 0 is set; returns self.
+// sub_14031cac0: Destroys the object; the caller's flag says whether its memory is freed too.
 BGSFootstep* BGSFootstep::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(14031cac0);
     BSFixedString_Release(&this->tag);

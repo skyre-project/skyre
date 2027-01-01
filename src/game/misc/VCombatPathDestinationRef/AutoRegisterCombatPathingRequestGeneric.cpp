@@ -22,7 +22,7 @@ AutoRegisterCombatPathingRequestGeneric* AutoRegisterCombatPathingRequestGeneric
 }
 
 // sub_140893970  name: AutoRegisterCombatPathingRequestGeneric<CombatPathingGoalPolicyFlank,CombatPathingSearchPolicyFlank,CombatPathDestinationRef>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<BSPathingRequest>; the LE vtable of the class has the same number of slots and this function there; 120 of 120 other sourced functions in this slot have the name)
-// sub_140893970: scalar deleting dtor for a 0x18-byte object with three vtables; frees when a2&1.
+// sub_140893970: Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCombatPathingRequestGeneric* AutoRegisterCombatPathingRequestGeneric::DeletingDtor_CombatPathingGoalPolicyFlank(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(140893970);
     ((void**)this)[2] = IBSTCreator_CombatObject_vftable;

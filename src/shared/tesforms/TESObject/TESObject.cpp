@@ -156,7 +156,6 @@ static_assert(sizeof(Struct_140275fa0_niNode) == 0x128, "Struct_140275fa0_niNode
 extern "C" long long TESObject_FindGeometryByName(Struct_140275fa0_node* node /* src: GUESS (high) */, const char* name /* src: GUESS (high) */);
 
 // sub_140275af0  name: TESObject::TESObject  // src: FO4_PDB (TESObject::TESObject, Diaphora partial match (Nodes, edges, complexity and mnemonics with small differences, ratio 0.902), agrees with candidate rank 1)
-// sub_140275af0 -- base-ctor: sub_1401e3020(this); set vptr to TESObject vtable; return this.
 TESObject* TESObject::Construct() {
     SKD_FN(140275af0);
     TESObject* self = this;

@@ -237,7 +237,6 @@ struct FormGuard {
 }
 
 // sub_1405d67d0  name: ModelReferenceEffect::ModelReferenceEffect  // src: LE_MAP (??0ModelReferenceEffect@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// ModelReferenceEffect constructor: base init, sub-object at +0x48, vtable installs, field zeroing.
 ModelReferenceEffect* ModelReferenceEffect::Construct_1405d67d0() {
     SKD_FN(1405d67d0);
     {
@@ -295,7 +294,6 @@ ModelReferenceEffect* ModelReferenceEffect::Construct_1405d6890(long long* targe
 }
 
 // sub_1405d6970  name: ModelReferenceEffect::~ModelReferenceEffect  // src: FO4_PDB (order: between 1405d6770 and 1405d6a40; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 171, here 199)
-// ModelReferenceEffect dtor: reset vtables, release refcounted members, member dtors, tail to base dtor.
 void* ModelReferenceEffect::Destruct_1405d6970() {
     SKD_FN(1405d6970);
     // Vtable pointers are reset first so base-class calls see the derived layout.

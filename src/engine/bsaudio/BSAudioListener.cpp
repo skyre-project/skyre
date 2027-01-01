@@ -6,7 +6,7 @@ extern "C" char DAT_141a208f8[];
 extern "C" void operator_delete_sized(void**, unsigned long long);  // 1415a743c
 
 // sub_140cd6980  name: BSAudioListener::~BSAudioListener  // src: COMMONLIB (vtable slot 0x0: virtual ~BSAudioListener())
-// BSAudioListener scalar deleting dtor: set vtable, conditionally free (flags & 1).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BSAudioListener* BSAudioListener::DeletingDtor(unsigned int flags) {
     SKD_FN(140cd6980);
     *((void**)this) = BSAudioListener_vftable;

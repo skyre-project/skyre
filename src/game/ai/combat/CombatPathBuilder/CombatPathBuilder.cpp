@@ -559,7 +559,6 @@ CombatPathBuilder* CombatPathBuilder::Construct(void** srcRef /* src: GUESS (med
 }
 
 // sub_1408decc0  name: CombatPathBuilder::~CombatPathBuilder  // src: EXE (RTTI CombatPathBuilder; destructor stores vtbl_141968530)
-// CombatPathBuilder::~CombatPathBuilder (sub_1408decc0)
 void CombatPathBuilder::Destruct() {
     SKD_FN(1408decc0);
     *((void**)this) = CombatPathBuilder_vftable;
@@ -1050,7 +1049,7 @@ bool CombatPathBuilder::ConstructVirtualPath(Opaque_1408dfd20_input__p* input__p
 }
 
 // sub_1408e3850  name: CombatPathBuilder::`scalar deleting destructor'  // src: LE_MAP (??_GCombatPathBuilder@@UAEPAXI@Z, matched by vtable slot 0x0 of CombatPathBuilder)
-// sub_1408e3850: deleting-dtor shape. Calls sub_1408decc0(this); if (flags & 1) sub_1415a743c(this, 0x50); returns this.
+// sub_1408e3850: Destroys the object; the caller's flag says whether its memory is freed too.
 CombatPathBuilder* CombatPathBuilder::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1408e3850);
     this->Destruct();

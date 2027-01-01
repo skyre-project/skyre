@@ -66,7 +66,6 @@ extern "C" char DAT_141806460[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
 // sub_1408ffa20  name: VATSCameraState::VATSCameraState  // src: GUESS (confidence: medium) (constructor sets vtable, stores camera pointer and id, initializes float fields; class taken from th)
-// sub_1408ffa20: VATSCameraState constructor
 VATSCameraState* VATSCameraState::Construct(PlayerCamera* camera /* src: GUESS (medium) */, int id /* src: GUESS (low) */) {
     SKD_FN(1408ffa20);
     this->_refCount = 0;
@@ -239,7 +238,7 @@ void VATSCameraState::GetRotation(float* out /* src: GUESS (high) */) {
 }
 
 // sub_1409002c0  name: VATSCameraState::~VATSCameraState  // src: COMMONLIB (vtable slot 0x0: ~VATSCameraState() override)
-// sub_1409002c0: TESCameraState scalar deleting dtor (vptr set, conditional free of 0x38 bytes)
+// sub_1409002c0: Destroys the object; the caller's flag says whether its memory is freed too.
 VATSCameraState* VATSCameraState::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1409002c0);
     // Reset the vtable pointer to the base class before any free.

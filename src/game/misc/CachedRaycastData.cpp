@@ -350,7 +350,7 @@ void CachedRaycastData::ExtractCastInfo(unsigned* refHandle /* src: GUESS (high)
 }
 
 // sub_14054c2e0  name: CachedRaycastData::`scalar deleting destructor'  // src: LE_MAP (??_GCachedRaycastData@@UAEPAXI@Z, matched by vtable slot 0x0 of CachedRaycastData)
-// sub_14054c2e0: hkaRaycastInterface ctor-dtor thunk; sets vptr, conditionally frees 0x38 bytes, returns this.
+// sub_14054c2e0: Destroys the object; the caller's flag says whether its memory is freed too.
 CachedRaycastData* CachedRaycastData::DeletingDtor(unsigned int flags /* src: GUESS (medium) (bit 0 gates the free, bit 2 picks the allocator) */) {
     SKD_FN(14054c2e0);
     (*(void**)(this)) = hkaRaycastInterface_vftable;

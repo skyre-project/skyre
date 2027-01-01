@@ -353,7 +353,6 @@ void VATS::SetMagicTimeSlowdown(float timeScale /* src: GUESS (medium) */, float
 
 // sub_140805bb0  name: VATS::~VATS  // src: FO4_PDB (??1VATS@@UEAA@XZ, matched within its source file (tools: small pool), confidence: medium: score 11.4, gap 6.6)
 // locals: src: GUESS (confidence: low) (named from their use)
-// sub_140805bb0: teardown of object fields at +0x28..+0x70, +0x98..+0xB0 with refcount releases, then reset of global.
 void VATS::Destruct_140805bb0() {
     SKD_FN(140805bb0);
     Struct_1405574f0* self /* src: GUESS (medium) */ = (Struct_1405574f0*)this;

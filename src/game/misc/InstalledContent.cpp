@@ -238,7 +238,7 @@ BSEventNotifyControl InstalledContent::ProcessEvent() {
 }
 
 // sub_14060ae60  name: InstalledContent::~InstalledContent  // src: GUESS (confidence: medium) (scalar deleting dtor: resets vtable, tears down members, unregisters from ScriptEventSourceHolder, f)
-// sub_14060ae60: scalar deleting dtor for a BSTEventSink<TESLoadGameEvent>-derived object (size 0x58)
+// sub_14060ae60: Destroys the object; the caller's flag says whether its memory is freed too.
 InstalledContent* InstalledContent::DeletingDtor(unsigned int flags /* src: GUESS (medium) (bit 0 selects delete of the 0x58 block) */) {
     SKD_FN(14060ae60);
     // Reset vtable to the base-class table before tearing down members.

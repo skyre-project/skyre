@@ -23,7 +23,7 @@ extern "C" int DAT_143254650;
 extern "C" unsigned int DAT_14325464c;
 
 // sub_14083bc50  name: CombatInventoryItemStaff::~CombatInventoryItemStaff  // src: COMMONLIB (vtable slot 0x0: ~CombatInventoryItemStaff() override)
-// Scalar deleting destructor for a 0x50-byte object: runs dtor, frees if flags&1, returns this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 CombatInventoryItemStaff* CombatInventoryItemStaff::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14083bc50);
     // base dtor first, then optional free with the object's 0x50 size

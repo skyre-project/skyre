@@ -98,7 +98,7 @@ __forceinline void* vcall(char* o) {
 }
 
 // sub_14049e850  name: DialoguePackage::~DialoguePackage  // src: COMMONLIB (vtable slot 0x0: ~DialoguePackage() override)
-// sub_14049e850: calls sub_1407b8f10((DialoguePackage*)()); if (deleteFlags & 1) sub_1415a743c(a1, 0x100); returns a1.
+// sub_14049e850: Destroys the object; the caller's flag says whether its memory is freed too.
 DialoguePackage* DialoguePackage::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(14049e850);
     DialoguePackage_dtor_b8f10(this);
@@ -252,7 +252,6 @@ bool DialoguePackage::Update() {
 }
 
 // sub_1407b8f10  name: DialoguePackage::~DialoguePackage  // src: GUESS (confidence: medium) (resets vtable, clears two manager slots pointing to self, then tail-calls TESPackage::~TESPackage; l)
-// sub_1407b8f10: DialoguePackage destructor
 void** DialoguePackage::Destruct_1407b8f10() {
     SKD_FN(1407b8f10);
     *((void**)this) = vtbl_1418d5468;

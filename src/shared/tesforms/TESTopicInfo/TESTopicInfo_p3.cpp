@@ -845,7 +845,6 @@ struct ScatterTable403f4130 {
 }
 
 // sub_1403f4130  name: TESTopicInfo::ClearResponseData  // src: GUESS (confidence: medium) (clears counted 0x18-byte array at +0x20, destroys live payloads, frees via MemoryManager::Deallocate)
-// sub_1403f4130: cloned from sub_14020ade0 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_1403f4130 -- clear a counted array of 0x18-byte elements (count at +4, storage at +0x20):
 // for each element with a live payload (+0x10) destroy it (sub_1403f47b0(elem, elem+8)) and null
 // it, then free the storage through the memory manager and zero the header.
@@ -939,7 +938,6 @@ struct ScatterTable403f4370 {
 }
 
 // sub_1403f4370  name: TESTopicInfo::ClearEntryArray  // src: GUESS (confidence: medium) (destroys each element's payload, frees storage via MemoryManager::Deallocate, zeroes count and heade)
-// sub_1403f4370: cloned from sub_14020ade0 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_1403f4370 -- clear a counted array of 0x18-byte elements (count at +4, storage at +0x20):
 // for each element with a live payload (+0x10) destroy it (sub_1403f47e0(elem, elem+8)) and null
 // it, then free the storage through the memory manager and zero the header.
@@ -1272,7 +1270,6 @@ void TESTopicInfo::ReleaseOwnedRefs() {
 }
 
 // sub_1403f5850  name: TESTopicInfo::Erase  // src: GUESS (confidence: medium) (hashes key to bucket, unlinks node from chain, decrements count, returns removed flag)
-// sub_1403f5850: cloned from sub_1409bbb20 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_1403f5850: hash-table erase by key (unlinks node, decrements count); returns 1 if removed.
 bool TESTopicInfo::Erase(u64* key /* src: GUESS (medium) */) {
     SKD_FN(1403f5850);

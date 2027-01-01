@@ -88,7 +88,6 @@ namespace {
 extern "C" unsigned int* Actor_GetCollisionFilter(Actor* self, void* out);
 
 // sub_1405525c0  name: BSLimbIKModifierUtilityCastInfo::BSLimbIKModifierUtilityCastInfo  // src: LE_MAP (??0BSLimbIKModifierUtilityCastInfo@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_1405525c0: BSLimbIKModifierUtilityCastInfo-style ctor; base init, set vptr, zero fields, return this.
 BSLimbIKModifierUtilityCastInfo* BSLimbIKModifierUtilityCastInfo::Construct() {
     SKD_FN(1405525c0);
     BSLimbIKModifierCastInfo_ctor(this);  // src: GUESS (low)  // base-class init runs first

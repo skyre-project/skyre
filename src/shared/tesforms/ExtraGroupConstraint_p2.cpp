@@ -209,7 +209,6 @@ void ExtraGroupConstraint::ConfigureConstraint(TESObjectREFR* rec /* src: GUESS 
 }
 
 // sub_14018c530  name: ExtraGroupConstraint::ExtraGroupConstraint  // src: GUESS (confidence: high) (assigns the vftable and zeroes or defaults every field, returns self)
-// ExtraGroupConstraint default constructor (sub_14018c530)
 void* ExtraGroupConstraint::Construct_14018c530() {
     SKD_FN(14018c530);
     ExtraGroupConstraint_14018c530* self = (ExtraGroupConstraint_14018c530*)this;

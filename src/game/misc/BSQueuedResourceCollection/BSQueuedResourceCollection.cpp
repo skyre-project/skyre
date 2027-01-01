@@ -596,7 +596,6 @@ void BSQueuedResourceCollection::EnqueueNode() {
 }
 
 // sub_140547590  name: BSQueuedResourceCollection<BSResource::EntryDB<BShkbHkxDB::DBTraits>,2>::Run  // src: LE_MAP (by vtable slot, confidence: high: slot 0x1 of BSTask; the LE vtable of the class has the same number of slots and this function there; 11 of 11 other sourced functions in this slot have the name)
-// sub_140547590: cloned from sub_140434c70 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_140547590: iterate a1[0x80] entries, flush per-entry flags via callees, zero a1[0x50]
 long long BSQueuedResourceCollection::Run_140547590() {
     SKD_FN(140547590);

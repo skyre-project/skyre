@@ -22,7 +22,7 @@ NativeFunction2* NativeFunction2::DeletingDtor(unsigned int flag /* src: GUESS (
 }
 
 // sub_1409fde90  name: BSScript::NativeFunction2<ActiveEffect,bool,TESObjectREFR *,BSFixedString const &>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BSScript::IFunction; 295 of 295 other sourced functions in this slot have the name)
-// sub_1409fde90: base-dtor call, then optional sized free (size 0x58) when flags bit0 set; returns self
+// sub_1409fde90: Destroys the script function; the caller's flag says whether its memory is freed too.
 NativeFunction2* NativeFunction2::DeletingDtor_ActiveEffect_TESObjectREFRString_ToBool(unsigned int flags) {
     SKD_FN(1409fde90);
     return DeletingDestructor<script::NativeFunctionBase>(this, flags);
@@ -65,7 +65,7 @@ bool NativeFunction2::MarshallAndDispatch_BGSBaseAlias_TESObjectREFRString_ToBoo
 }
 
 // sub_140a21730  name: BSScript::NativeFunction2<BSScript::StaticFunctionTag,void,BSFixedString const & __ptr64,BSScript::Object * __ptr64>::`scalar deleting destructor'  // src: FO4_PDB (BSScript::NativeFunction2<BSScript::StaticFunctionTag,void,BSFixedString const & __ptr64,BSScript::Object * __ptr64>::`scalar deleting destructor', tufill sim 0.74)
-// Scalar deleting destructor: base dtor, optional sized free (size 0x58), returns this.
+// Destroys the script function; the caller's flag says whether its memory is freed too.
 NativeFunction2* NativeFunction2::DeletingDtor_Global_TESObjectREFRString(unsigned int freeMemory /* src: GUESS (high) */) {
     SKD_FN(140a21730);
     // Run the base destructor first, then free the block only when the delete flag (bit 0) is set.
@@ -79,7 +79,7 @@ NativeFunction2* NativeFunction2::DeletingDtor_TESForm_TESObjectREFRString(unsig
 }
 
 // sub_140a39180  name: BSScript::NativeFunction2<TESForm,bool,TESObjectREFR *,BSFixedString const &>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BSScript::IFunction; 295 of 295 other sourced functions in this slot have the name)
-// sub_140a39180: scalar deleting destructor (base dtor, then sized delete if flags&1), returns this
+// sub_140a39180: Destroys the script function; the caller's flag says whether its memory is freed too.
 NativeFunction2* NativeFunction2::DeletingDtor_TESForm_TESObjectREFRString_ToBool(unsigned int flags) {
     SKD_FN(140a39180);
     return DeletingDestructor<script::NativeFunctionBase>(this, flags);
@@ -92,7 +92,7 @@ bool NativeFunction2::MarshallAndDispatch_TESForm_TESObjectREFRString_ToBool(con
 }
 
 // sub_140a55910  name: BSScript::NativeFunction2<TESObjectREFR,bool,TESObjectREFR *,BSFixedString const &>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BSScript::IFunction; 295 of 295 other sourced functions in this slot have the name)
-// sub_140a55910: scalar deleting-dtor thunk; calls base dtor, frees with size 0x58 if bit0 of flags set, returns this.
+// sub_140a55910: Destroys the script function; the caller's flag says whether its memory is freed too.
 NativeFunction2* NativeFunction2::DeletingDtor_TESObjectREFR_TESObjectREFRString_ToBool(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140a55910);
     return DeletingDestructor<script::NativeFunctionBase>(this, flags);

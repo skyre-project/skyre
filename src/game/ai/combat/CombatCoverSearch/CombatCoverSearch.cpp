@@ -27,7 +27,6 @@ extern "C" void CombatCoverSearchData_LoadGame(void* p, BGSLoadGameBuffer* q);  
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_140814180  name: CombatCoverSearch::~CombatCoverSearch  // src: GUESS (confidence: high) (stores class vtable, destroys member at +0x10, tail-calls base dtor)
-// sub_140814180: CombatCoverSearch dtor body (vptr store, member dtor at +0x10, tail-call base dtor)
 long long CombatCoverSearch::Destruct() {
     SKD_FN(140814180);
     // install this class's vtable before tearing down members
@@ -104,7 +103,7 @@ __int64 CombatCoverSearch::LoadFromBuffer(BGSLoadGameBuffer* stream /* src: GUES
 }
 
 // sub_140816100  name: CombatCoverSearch::`scalar deleting destructor'  // src: LE_MAP (??_GCombatCoverSearch@@UAEPAXI@Z, matched by vtable slot 0x0 of CombatCoverSearch)
-// CombatCoverSearch scalar deleting dtor: vtbl set, member/base dtors, optional free (size 0x88).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 CombatCoverSearch* CombatCoverSearch::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(140816100);
     (*(void**)this) = CombatCoverSearch_vftable;

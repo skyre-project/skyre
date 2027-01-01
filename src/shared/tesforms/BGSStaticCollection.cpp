@@ -66,7 +66,6 @@ __forceinline bool testBit3(unsigned v) {
 }
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 // sub_140266a20  name: BGSStaticCollection::BGSStaticCollection  // src: LE_MAP (??0BGSStaticCollection@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// BGSStaticCollection ctor: base ctor, member ctor at +0x30, vptrs, byte at +0x1A = 0x23.
 BGSStaticCollection* BGSStaticCollection::Construct() {
     SKD_FN(140266a20);
     BaseCtorGuard g((char*)this);

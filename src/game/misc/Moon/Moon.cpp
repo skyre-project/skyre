@@ -240,7 +240,6 @@ extern "C" void AllocateFromScrapHeap(void* a, void* b);  // 140ce3f70
 extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb0f90
 
 // sub_14040d500  name: Moon::Moon  // src: LE_MAP (??0Moon@@QAE@PBDMMMMMI@Z, matched by unique string "Data/Textures/Sky/%s_%s.dds")
-// sub_14040d500: Moon::Moon constructor
 void* Moon::Construct_14040d500(const char* name /* src: GUESS (high) */, float a3, float a4, float a5, float a6, float a7, int a8) {
     SKD_FN(14040d500);
     __assume(this != nullptr);
@@ -590,7 +589,7 @@ done:
 }
 
 // sub_14040e9f0  name: Moon::~Moon  // src: COMMONLIB (vtable slot 0x0: ~Moon() override)
-// Scalar deleting destructor: runs base dtor, frees object (size 0xd8) when flag bit 0 set, returns this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 Moon* Moon::DeletingDtor_14040e9f0(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(14040e9f0);
     this->Destruct_14040d7a0();

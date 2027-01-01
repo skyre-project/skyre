@@ -71,7 +71,7 @@ struct KeyGuard {
 }
 
 // sub_140458db0  name: BGSProcedureGuardExecState::`scalar deleting destructor'  // src: LE_MAP (??_GBGSProcedureGuardExecState@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSProcedureGuardExecState)
-// sub_140458db0: calls sub_140473ae0(); if (a2 & 1) sub_1415a743c(a1, 0x18); returns a1.
+// sub_140458db0: Destroys the object; the caller's flag says whether its memory is freed too.
 BGSProcedureGuardExecState* BGSProcedureGuardExecState::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140458db0);
     this->Destruct();

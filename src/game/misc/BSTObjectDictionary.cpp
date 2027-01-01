@@ -36,7 +36,7 @@ extern "C" char DAT_14193b9b0[];
 extern "C" void* DAT_143252080;
 
 // sub_1407db040  name: BSTObjectDictionary<BSTSmartPointer<BSResponse<BSFixedStringCI,Actor,BSFixedStringCI,DoNothingUnhandledPolicy>,BSTSmartPointerIntrusiveRefCount>,BSFixedStringCI,ResponseDefinitionMissPolicy,PreloadResponsesInitializationPolicy>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of ResponseDefinitionMissPolicy<BSTSmartPointer<BSResponse<BSFixedStringCI,Actor,BSFixedStringCI,DoNothingUnhandledPolicy>,BSTSmartPointerIntrusiveRefCount>,BSFixedStringCI>; the LE vtable of the class has the same number of slots and this function there; 1 of 1 other sourced functions in this slot have the name)
-// sub_1407db040: PreloadResponsesInitializationPolicy/ResponseDefinitionMissPolicy ctor; if (flags&1) sized delete(this,0x50); returns this.
+// sub_1407db040: Destroys the object; the caller's flag says whether its memory is freed too.
 BSTObjectDictionary* BSTObjectDictionary::DeletingDtor_BSFixedStringCI(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1407db040);
     BSTObjectDictionary* self /* src: GUESS (high) */ = this;
@@ -52,7 +52,7 @@ BSTObjectDictionary* BSTObjectDictionary::DeletingDtor_BSFixedStringCI(unsigned 
 }
 
 // sub_1407db0a0  name: BSTObjectDictionary<BSTSmartPointer<IHandlerFunctor<Actor,BSFixedStringCI>,BSTSmartPointerIntrusiveRefCount>,BSFixedStringCI,HandlerCreationMissPolicy,NoInitializationPolicy>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSTObjectDictionary@V?$BSTSmartPointer@V?$IHandlerFunctor@VActor@@VBSFixedStringCI@@@@UBSTSmartPointerIntrusiveRefCount@@@@VBSFixedStringCI@@VHandlerCreationMissPolicy@@VNoInitializationPolicy@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSTObjectDictionary@V?$BSTSmartPointer@V?$IHandlerFunctor@VActor@@VBSFixedStringCI@@@@UBSTSmartPointerIntrusiveRefCount@@@@VBSFixedStringCI@@VHandlerCreationMissPolicy@@VNoInitializationPolicy@@)
-// sub_1407db0a0: init HandlerCreationMissPolicy/NoInitializationPolicy object; if (flag&1) sized-delete(this,0x50); returns this.
+// sub_1407db0a0: Destroys the handler; the caller's flag says whether its memory is freed too.
 BSTObjectDictionary* BSTObjectDictionary::DeletingDtor_Actor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1407db0a0);
     BSTObjectDictionary* self /* src: GUESS (high) */ = this;

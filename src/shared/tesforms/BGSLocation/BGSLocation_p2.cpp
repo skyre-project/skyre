@@ -63,7 +63,6 @@ __forceinline void DestroyArray(char* arrArg /* src: GUESS (medium) */) {
 }
 
 // sub_140298250  name: BGSLocation::~BGSLocation  // src: GUESS (confidence: high) (resets vtables in sequence, tears down members, calls BGSKeywordForm destructor and base-class destr)
-// sub_140298250: BGSLocation destructor
 void* BGSLocation::Destruct() {
     SKD_FN(140298250);
     {

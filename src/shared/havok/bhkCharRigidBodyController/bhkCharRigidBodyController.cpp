@@ -607,7 +607,6 @@ struct ScrapHold {
 static_assert(sizeof(ScrapHold) == 0x20, "BSScrapArray");
 
 // sub_141099a40  name: bhkCharRigidBodyController::bhkCharRigidBodyController  // src: FO4_PDB (bhkCharRigidBodyController::bhkCharRigidBodyController, vtref sim 0.70)
-// Constructor for bhkCharRigidBodyController: base ctor, vtable/field init, member ctors, then sub_14109a720.
 bhkCharRigidBodyController* bhkCharRigidBodyController::Construct(bhkCharRigidBodyControllerCinfo* arInfo /* name src: FO4_PDB */) {
     SKD_FN(141099a40);
     bhkCharRigidBodyController* self /* src: GUESS (medium) */ = this;
@@ -631,7 +630,6 @@ bhkCharRigidBodyController* bhkCharRigidBodyController::Construct(bhkCharRigidBo
 }
 
 // sub_141099af0  name: bhkCharRigidBodyController::~bhkCharRigidBodyController  // src: EXE (RTTI bhkCharRigidBodyController; destructor stores vtbl_141a89bf0)
-// bhkCharRigidBodyController::~bhkCharRigidBodyController (vtable reset, member teardown, base dtor tail call)
 void** bhkCharRigidBodyController::Destruct() {
     SKD_FN(141099af0);
     ahkpCharacterRigidBody* ctrlData;  // src: GUESS (low) (field a1[0x6A], passed to sub_140b988c0)

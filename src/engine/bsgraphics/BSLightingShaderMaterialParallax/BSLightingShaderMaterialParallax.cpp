@@ -44,7 +44,6 @@ extern "C" NiSourceTexture* DAT_143336428;
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
 // sub_141525cf0  name: BSLightingShaderMaterialParallax::BSLightingShaderMaterialParallax  // src: LE_MAP (??0BSLightingShaderMaterialParallax@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: both programs; CommonLib: BSLightingShaderMaterialParallax::Ctor)
-// BSLightingShaderMaterialParallax ctor: base ctor, set vptr, zero +0xa0, return this.
 BSLightingShaderMaterialParallax* BSLightingShaderMaterialParallax::Construct() {
     SKD_FN(141525cf0);
     this->BSLightingShaderMaterialBase::Construct();

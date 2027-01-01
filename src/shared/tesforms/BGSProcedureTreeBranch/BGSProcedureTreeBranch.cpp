@@ -187,7 +187,6 @@ static_assert(offsetof(BranchConstructor, children) == 0x10 && offsetof(BranchCo
 }
 
 // sub_140456a90  name: BGSProcedureTreeBranch::BGSProcedureTreeBranch  // src: GUESS (confidence: medium) (sets vtables and runs member ctors; called by the Random/Simultaneous/Stacked Create functions)
-// sub_140456a90: constructor for a BGSProcedureTreeBranch-derived object; sets vtables, runs member ctors, zeroes +0x28.
 BGSProcedureTreeBranch* BGSProcedureTreeBranch::Construct() {
     SKD_FN(140456a90);
     ((BranchConstructor*)this)->BranchConstructor::BranchConstructor();

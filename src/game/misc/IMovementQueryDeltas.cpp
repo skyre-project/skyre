@@ -8,7 +8,7 @@ extern "C" void IMovementInterface_dtor_15fa0(void* a);  // 141215fa0
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_14121c180  name: IMovementQueryDeltas::`scalar deleting destructor'  // src: FO4_PDB (IMovementQueryDeltas::`scalar deleting destructor', vtable sim 0.71)
-// IMovementQueryDeltas scalar deleting destructor: set vtable, base dtor, optional free(this,8).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 IMovementQueryDeltas* IMovementQueryDeltas::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(14121c180);
     *((void**)this) = IMovementQueryDeltas_vftable;

@@ -86,7 +86,7 @@ static_assert(sizeof(Struct_140462340_childD) == 0x30, "Struct_140462340_childD 
 extern "C" void Actor_EndInterruptPackage(Actor* self, char quick);  // 140687080
 
 // sub_140458cc0  name: BGSProcedureDialogueExecState::`scalar deleting destructor'  // src: LE_MAP (??_GBGSProcedureDialogueExecState@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSProcedureDialogueExecState)
-// sub_140458cc0: calls sub_140461e10(this); if (flags & 1) sub_1415a743c(this, 0x30); returns this.
+// sub_140458cc0: Destroys the object; the caller's flag says whether its memory is freed too.
 BGSProcedureDialogueExecState* BGSProcedureDialogueExecState::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140458cc0);
     this->Destruct();

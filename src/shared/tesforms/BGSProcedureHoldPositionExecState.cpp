@@ -39,7 +39,7 @@ struct Guard {
 
 
 // sub_140458df0  name: BGSProcedureHoldPositionExecState::`scalar deleting destructor'  // src: LE_MAP (??_GBGSProcedureHoldPositionExecState@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSProcedureHoldPositionExecState)
-// sub_140458df0: call sub_140474240; if (a2 & 1) call sub_1415a743c(a1, 0x10); return a1.
+// sub_140458df0: Destroys the object; the caller's flag says whether its memory is freed too.
 BGSProcedureHoldPositionExecState* BGSProcedureHoldPositionExecState::DeletingDtor(unsigned int releaseStorage /* src: GUESS (medium) */) {
     SKD_FN(140458df0);
     this->Destruct();

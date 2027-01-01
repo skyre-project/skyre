@@ -166,7 +166,7 @@ int BSBloodSplatterShaderProperty::ForEachTexture(void* visitor /* src: GUESS (m
 }
 
 // sub_14152dab0  name: BSBloodSplatterShaderProperty::~BSBloodSplatterShaderProperty  // src: COMMONLIB (vtable slot 0x0: ~BSBloodSplatterShaderProperty() override)
-// BSBloodSplatterShaderProperty dtor (vptr set, release +0x88 array, base dtor, optional sized delete)
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BSBloodSplatterShaderProperty* BSBloodSplatterShaderProperty::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(14152dab0);
     (*(void**)this) = BSBloodSplatterShaderProperty_vftable;

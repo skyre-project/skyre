@@ -73,7 +73,6 @@ extern "C" unsigned DAT_143254b48;
 extern "C" char str_1419558e0[];
 
 // sub_14085a7c0  name: CombatTargetLocationSearchResult::~CombatTargetLocationSearchResult  // src: FO4_PDB (order: between 14085a770 and 14085a990; position, same number of functions between, no other candidate close, 2 direct neighbours paired; FO4 size 148, here 196)
-// sub_14085a7c0: CombatTargetLocationSearchResult dtor body (vptr reset, lock release, two refcount releases, tail-call base dtor)
 void** CombatTargetLocationSearchResult::Destruct() {
     SKD_FN(14085a7c0);
     (*(void**)this) = CombatTargetLocationSearchResult_vftable;

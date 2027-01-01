@@ -483,7 +483,6 @@ long long CraftingSubMenus__ConstructibleObjectMenu::Destruct_14091d220(char fla
 }
 
 // sub_14091de10  name: CraftingSubMenus::ConstructibleObjectMenu::Accept  // src: LE_MAP (?Accept@ConstructibleObjectMenu@CraftingSubMenus@@UAEXPAVCallbackProcessor@FxDelegateHandler@@@Z, matched by vtable slot 0x1 of CraftingSubMenus::ConstructibleObjectMenu)
-// sub_14091de10: cloned from sub_14091e420 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_14091de10: seven string-keyed virtual lookups, each handle released via refcount; returns last lookup result
 __int64 CraftingSubMenus__ConstructibleObjectMenu::RegisterCallbacks(void* registry /* src: GUESS (medium) */) {
     SKD_FN(14091de10);

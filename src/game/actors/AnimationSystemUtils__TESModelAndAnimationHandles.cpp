@@ -108,7 +108,7 @@ AnimationSystemUtils__TESModelAndAnimationHandles* AnimationSystemUtils__TESMode
 }
 
 // sub_140152890  name: TESModelDB::TESQueuedHandles::~TESQueuedHandles  // src: EXE (RTTI TESModelDB::TESQueuedHandles; scalar deleting destructor stores vtbl_1417e2dc8)
-// TESModelDB::TESQueuedHandles scalar deleting destructor (vtables, base dtor, optional free of 0x98 bytes)
+// Destroys the object; the caller's flag says whether its memory is freed too.
 // body: MUDCRAB (unmapped/support/Obj152890.cpp)
 AnimationSystemUtils__TESModelAndAnimationHandles* AnimationSystemUtils__TESModelAndAnimationHandles::Destruct_140152890(unsigned int freeFlags /* src: GUESS (medium) */) {
     SKD_FN(140152890);

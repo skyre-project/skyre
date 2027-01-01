@@ -2026,7 +2026,6 @@ void UI_detailsPage::ProcessInput(void* input__p) {
 
 // sub_1415cc240  name: UI_detailsPage::UI_detailsPage  // src: GUESS (confidence: high) (writes the page vtable to a1, initializes member arrays, and builds child text, button, image, and s)
 // locals: src: GUESS (confidence: low) (named from their use)
-// sub_1415cc240: UI_detailsPage constructor
 UI_detailsPage* UI_detailsPage::Construct_1415cc240() {
     SKD_FN(1415cc240);
     __m128 rectTmp = kVec4_0_0_1_1;

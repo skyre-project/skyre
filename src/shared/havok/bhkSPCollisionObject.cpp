@@ -52,7 +52,7 @@ extern "C" unsigned int DAT_14369a278;
 // module TLS +0x768
 
 // sub_1407dfcf0  name: bhkSPCollisionObject::~bhkSPCollisionObject  // src: COMMONLIB (vtable slot 0x0: ~bhkSPCollisionObject() override)
-// sub_1407dfcf0: calls sub_14106ae50((bhkNiCollisionObject*)this); if (flags & 1) sub_1415a743c(this, 0x28); returns this.
+// sub_1407dfcf0: Destroys the object; the caller's flag says whether its memory is freed too.
 bhkSPCollisionObject* bhkSPCollisionObject::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1407dfcf0);
     this->Destruct();

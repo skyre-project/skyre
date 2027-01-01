@@ -194,7 +194,7 @@ void bhkRagdollTemplate::Destruct() {
 }
 
 // sub_14109e660  name: bhkRagdollTemplate::~bhkRagdollTemplate  // src: FNV_XBOX_PDB (vtable slot 0x0 of bhkRagdollTemplate, by order between named slots)
-// sub_14109e660: bhkRagdollTemplate-style dtor; releases ref array at +0x18, optional free when a2&1.
+// sub_14109e660: Destroys the object; the caller's flag says whether its memory is freed too.
 bhkRagdollTemplate* bhkRagdollTemplate::DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */) {
     SKD_FN(14109e660);
     // reset vtable to this class's before releasing members

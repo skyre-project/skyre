@@ -28,7 +28,7 @@ extern "C" char* DAT_143254c90;
 extern "C" int DAT_143254c98;
 
 // sub_140874480  name: CombatBehaviorTreeLinkNode::~CombatBehaviorTreeLinkNode  // src: COMMONLIB (vtable slot 0x0: virtual ~CombatBehaviorTreeNode() = default)
-// Calls sub_140eb1100(this+0x28), sub_140875320(this), optionally sub_1415a743c(this,0x30) when flag bit0 set; returns this.
+// Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeLinkNode* CombatBehaviorTreeLinkNode::DeletingDtor(unsigned int flag /* src: GUESS (low) (bit0 selects free-with-size path) */) {
     SKD_FN(140874480);
     BSFixedString_Release(&this->linkName);

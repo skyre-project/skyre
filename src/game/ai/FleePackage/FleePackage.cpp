@@ -646,7 +646,7 @@ LABEL_16:
 }
 
 // sub_1407bb850  name: FleePackage::`scalar deleting destructor'  // src: LE_MAP (??_GFleePackage@@UAEPAXI@Z, matched by vtable slot 0x0 of FleePackage)
-// sub_1407bb850: FleePackage scalar deleting destructor.
+// sub_1407bb850: Destroys the object; the caller's flag says whether its memory is freed too.
 FleePackage* FleePackage::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1407bb850);
     FleePackage_1407bb850* self = (FleePackage_1407bb850*)this;

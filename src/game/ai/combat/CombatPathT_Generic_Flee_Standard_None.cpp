@@ -159,7 +159,6 @@ long long CombatPathT_Generic_Flee_Standard_None::LoadGame_1408a4360(BGSLoadGame
     return result;
 }
 // sub_1408a44b0  name: CombatPathT<CombatPathRequestGeneric<CombatPathingGoalPolicyFlee,CombatPathingSearchPolicyStandard>,CombatPathDestinationNone>::StartRequest  // src: LE_MAP (by vtable slot, confidence: high: slot 0x9 of CombatPath; the LE vtable of the class has the same number of slots and this function there; 6 of 6 other sourced functions in this slot have the name)
-// sub_1408a44b0: cloned from sub_1408940d0 (same instruction shape; address references re-pointed by shapeclone.py)
 unsigned int CombatPathT_Generic_Flee_Standard_None::RefreshTargetRef() {
     SKD_FN(1408a44b0);
     ObjRel_1408a44b0 g;  // src: GUESS (low) guard that releases the looked-up object on return
@@ -287,7 +286,6 @@ struct RequestRelease_1408a4850 {
 }
 
 // sub_1408a4850  name: CombatPathT<CombatPathRequestGeneric<CombatPathingGoalPolicyFlee,CombatPathingSearchPolicyStandard>,CombatPathDestinationNone>::`scalar deleting destructor'  // src: LE_MAP (??_G?$CombatPathT@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyFlee@@VCombatPathingSearchPolicyStandard@@@@VCombatPathDestinationNone@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$CombatPathT@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyFlee@@VCombatPathingSearchPolicyStandard@@@@VCombatPathDestinationNone@@)
-// sub_1408a4850: vptr set, base dtors, refcount release at +0x38, optional sized free (0x70) on bit0 of a2
 // body: MUDCRAB (leaves/RefPathDeletingDtor.cpp)
 CombatPathT_Generic_Flee_Standard_None* CombatPathT_Generic_Flee_Standard_None::Destruct_1408a4850(unsigned int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(1408a4850);

@@ -711,7 +711,6 @@ void SideBar::Update(float deltaTime /* src: GUESS (low) */) {
 }
 
 // sub_1415fd1e0  name: SideBar::SideBar  // src: GUESS (confidence: high) (sets the vtable, zeroes member fields, calls base init, returns this)
-// SideBar ctor: base init via sub_1415e7a50, set vtable, zero fields, return this.
 SideBar* SideBar::Construct() {
     SKD_FN(1415fd1e0);
     __m128 rect = _mm_load_ps((const float*)kVec4_0_0_1_1);  // src: GUESS (medium) base rect passed to parent init
@@ -865,7 +864,6 @@ void SideBar::HandleFocusChange(void* key__p) {
 }
 
 // sub_1415fc340  name: SideBar::~SideBar  // src: GUESS (confidence: high) (resets vtable, releases members at +0xB0/+0xD0, frees buffer at +0x68, tail-calls base dtor)
-// SideBar dtor: reset vtable, release members at +0xB0/+0xD0, free buffer at +0x68, tail-call base dtor.
 void SideBar::Destruct_1415fc340() {
     SKD_FN(1415fc340);
     *(void**)this = SideBar_vftable;

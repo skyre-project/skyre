@@ -18,7 +18,6 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" char DAT_1418dfa30[];
 
 // sub_1404f7310  name: PathingRequestFlyOrbit::PathingRequestFlyOrbit  // src: LE_MAP (??0PathingRequestFlyOrbit@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_1404f7310: PathingRequestFlyOrbit constructor (base ctor, vptr, fields at +0x128..+0x138); returns this.
 PathingRequestFlyOrbit* PathingRequestFlyOrbit::Construct_1404f7310() {
     SKD_FN(1404f7310);
     this->Construct_1404f5230();
@@ -82,7 +81,7 @@ void PathingRequestFlyOrbit::Save(BSPathingStreamWrite* writer /* src: FO4_PDB *
 }
 
 // sub_1404f76e0  name: PathingRequestFlyOrbit::~PathingRequestFlyOrbit  // src: GUESS (confidence: medium) (deleting-dtor wrapper, frees 0x140 bytes)
-// Deleting-style wrapper: run base teardown, optionally free 0x140-byte block, return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 PathingRequestFlyOrbit* PathingRequestFlyOrbit::DeletingDtor(unsigned int freeFlag /* src: GUESS (high) */) {
     SKD_FN(1404f76e0);
     PathingRequest_dtor(this);  // src: GUESS (low)

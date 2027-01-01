@@ -7,7 +7,7 @@ extern "C" char DAT_1418ecbc8[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_1407b1ae0  name: HeldStateHandler::~HeldStateHandler  // src: COMMONLIB (vtable slot 0x0: ~HeldStateHandler() override = default)
-// PlayerInputHandler scalar deleting destructor: set vtable, optional sized free (0x18), return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 HeldStateHandler* HeldStateHandler::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1407b1ae0);
     // reset vtable to HeldStateHandler before any teardown

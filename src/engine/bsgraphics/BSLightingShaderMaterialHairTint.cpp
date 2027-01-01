@@ -114,7 +114,7 @@ void BSLightingShaderMaterialHairTint::LoadBinary(NiStream* stream) {
 }
 
 // sub_141528fb0  name: BSLightingShaderMaterialHairTint::~BSLightingShaderMaterialHairTint  // src: COMMONLIB (vtable slot 0x0: ~BSLightingShaderMaterialHairTint() override)
-// sub_141528fb0 -- BSLightingShaderMaterialHairTint scalar deleting destructor (flags bit0 = also free the 0xb0-byte object).
+// sub_141528fb0: Destroys the object; the caller's flag says whether its memory is freed too.
 BSLightingShaderMaterialHairTint* BSLightingShaderMaterialHairTint::DeletingDtor(unsigned flags) {
     SKD_FN(141528fb0);
     this->Destruct();

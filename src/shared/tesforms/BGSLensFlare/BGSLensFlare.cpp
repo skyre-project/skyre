@@ -104,7 +104,6 @@ struct Struct_1402629c0_fn {
     void* owner;                        // 08
 };
 // sub_1402629c0  name: BGSLensFlare::BGSLensFlare  // src: FO4_PDB (??0BGSLensFlare@@QEAA@XZ, matched within its source file (tools: small pool), confidence: medium: score 12.3, gap 7.8)
-// sub_1402629c0: BGSLensFlare ctor (base ctor, member ctors, BSTArray init, vtable + field stores)
 BGSLensFlare* BGSLensFlare::Construct() {
     SKD_FN(1402629c0);
     this->TESForm::Construct();
@@ -127,7 +126,6 @@ BGSLensFlare* BGSLensFlare::Construct() {
 
 // sub_140262a70  name: BGSLensFlare::~BGSLensFlare  // src: GUESS (confidence: high) (puts the vtable back, releases the sprites and frees their array, then destroys the base)
 // locals: src: GUESS (confidence: medium) (named from their use)
-// sub_140262a70: BGSLensFlare-style dtor body; releases array elements at +0x28 (count +0x38), then base dtor tail-call
 void BGSLensFlare::Destruct() {
     SKD_FN(140262a70);
     ((void**)this)[0] = BGSLensFlare_vftable;

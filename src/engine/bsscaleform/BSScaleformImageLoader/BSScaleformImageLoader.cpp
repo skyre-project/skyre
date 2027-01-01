@@ -566,7 +566,6 @@ char* BSScaleformImageLoader::Construct_141172d00() {
 }
 
 // sub_141172d50  name: BSScaleformImageLoader::~BSScaleformImageLoader  // src: GUESS (confidence: medium) (resets vptr, destroys member at +0x20, then tail-calls base GFxState dtor; ctor reading contradicts )
-// sub_141172d50: BSScaleformImageLoader ctor (vptr set, member init at +0x20, GFxState base dtor tail call).
 void BSScaleformImageLoader::Destruct_141172d50() {
     SKD_FN(141172d50);
     *((void**)this) = BSScaleformImageLoader_vftable;

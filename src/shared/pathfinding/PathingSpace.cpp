@@ -51,7 +51,7 @@ bool PathingSpace::GetMaximumHeightAtPosition(float* origin /* src: GUESS (low) 
 }
 
 // sub_1404e3a80  name: PathingSpace::`scalar deleting destructor'  // src: LE_MAP (??_GPathingSpace@@UAEPAXI@Z, matched by vtable slot 0x3 of PathingSpace)
-// sub_1404e3a80: scalar deleting destructor for BSPathingSpace (vtable 0x1418dda28); frees 0x20-byte object when flag bit 0 set.
+// sub_1404e3a80: Destroys the object; the caller's flag says whether its memory is freed too.
 PathingSpace* PathingSpace::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1404e3a80);
     // Reset the vtable pointer to BSPathingSpace before any free.
@@ -62,7 +62,6 @@ PathingSpace* PathingSpace::DeletingDtor(unsigned int flags /* src: GUESS (mediu
 }
 
 // sub_1404e3890  name: PathingSpace::PathingSpace  // src: FO4_PDB (PathingSpace::PathingSpace, Diaphora partial match (Mnemonics and names, ratio 0.969), agrees with candidate rank 1)
-// sub_1404e3890: PathingSpace constructor
 PathingSpace* PathingSpace::Construct_1404e3890(TESWorldSpace* worldSpace, void* object__p) {
     SKD_FN(1404e3890);
     TESObjectCELL* object /* src: GUESS (low) */ = (TESObjectCELL*)object__p;

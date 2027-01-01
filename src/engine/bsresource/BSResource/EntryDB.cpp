@@ -541,7 +541,6 @@ struct Guard_140fd8740 {
 }
 
 // sub_1402454a0  name: BSResource::EntryDB<LipSynchAnimDB::DBTraits>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BSResource::IEntryDB; 4 of 4 other sourced functions in this slot have the name)
-// sub_1402454a0: cloned from sub_141175520 (same instruction shape; address references re-pointed by shapeclone.py)
 // Lock-free bucketed drain of 8 slots, then final cleanup; returns self.
 EntryDB* EntryDB::DeletingDtor_1402454a0(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(1402454a0);
@@ -991,7 +990,6 @@ struct DrainArgs {
 }
 
 // sub_14042d040  name: BSResource::EntryDB<BSFaceGenDB::FG::DBTraits>::DoFlushLoads  // src: LE_MAP (by vtable slot, confidence: high: slot 0x3 of BSResource::IEntryDB; 5 of 5 other sourced functions in this slot have the name)
-// sub_14042d040: cloned from sub_14051f270 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_14042d040: a1 += 0xd0; pair={a1,a2}; sub_140429e50(a1+0x60, pair, retaddr+8); return 0-init dword
 // body: MUDCRAB (unmapped/support/Function_42d040.cpp)
 unsigned int EntryDB::DoFlushLoads_14042d040(void* arg /* src: GUESS (low) */) {
@@ -1032,7 +1030,6 @@ void EntryDB::FlushReleases_DBTraits() {
 }
 
 // sub_140507350  name: BSResource::EntryDB<BGSBtoDB::DBTraits>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BSResource::IEntryDB; 4 of 4 other sourced functions in this slot have the name)
-// sub_140507350: cloned from sub_140512df0 (same instruction shape; address references re-pointed by shapeclone.py)
 // Drains 8 lock-protected free-list buckets, runs teardown callees, optionally calls sub_1415a743c (flag bit 0).
 long long* EntryDB::DeletingDtor_140507350(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140507350);
@@ -1156,7 +1153,6 @@ void EntryDB::CancelLoads_1405079f0() {
 }
 
 // sub_140508150  name: BSResource::EntryDB<BGSBtoDB::DBTraits>::DoFlushLoads  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x3 of BSResource::IEntryDB; the LE vtable of the class has 13 slots, here 6; between two slots with known names the same number is open, and this is the function there)
-// sub_140508150: cloned from sub_14051f270 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_140508150: a1 += 0xd0; pair={a1,a2}; sub_140506a30(a1+0x60, pair, retaddr+8); return 0-init dword
 // body: MUDCRAB (unmapped/support/Function_508150.cpp)
 unsigned int EntryDB::DispatchToSubobject(void* payload /* src: GUESS (low) */) {
@@ -1283,7 +1279,6 @@ void EntryDB::DrainBucketQueue() {
 }
 
 // sub_14050e2b0  name: BSResource::EntryDB<BGSBttDB::DBTraits>::DoFlushLoads  // src: LE_MAP (by vtable slot, confidence: high: slot 0x3 of BSResource::IEntryDB; 5 of 5 other sourced functions in this slot have the name)
-// sub_14050e2b0: cloned from sub_14051f270 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_14050e2b0: a1 += 0xd0; pair={a1,a2}; sub_14050cec0(a1+0x60, pair, retaddr+8); return 0-init dword
 // sub_14050cec0 is BSResourceEntryPool::DrainReleaseSlot (comment only)
 // body: MUDCRAB (unmapped/support/Function_50e2b0.cpp)
@@ -1789,7 +1784,6 @@ void EntryDB::ProcessBucketedReleaseQueue() {
 }
 
 // sub_140bc7ca0  name: BSResource::EntryDB<BShkbHkxDB::DBTraits>::DoFlushLoads  // src: LE_MAP (by vtable slot, confidence: high: slot 0x3 of BSResource::IEntryDB; 5 of 5 other sourced functions in this slot have the name)
-// sub_140bc7ca0: cloned from sub_14051f270 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_140bc7ca0: a1 += 0xd0; pair={a1,a2}; sub_140bc5c60(a1+0x60, pair, retaddr+8); return 0-init dword
 // body: MUDCRAB (unmapped/support/Function_bc7ca0.cpp)
 unsigned int EntryDB::DoFlushLoads_140bc7ca0(void* ctx /* src: GUESS (low) */) {
@@ -1878,7 +1872,6 @@ void EntryDB::DrainSlottedFreeLists() {
 }
 
 // sub_140fcaf60  name: BSResource::EntryDB<BSModelDB::DBTraits>::DoFlushLoads  // src: LE_MAP (by vtable slot, confidence: high: slot 0x3 of BSResource::IEntryDB; 5 of 5 other sourced functions in this slot have the name)
-// sub_140fcaf60: cloned from sub_14051f270 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_140fcaf60: a1 += 0xd0; pair={a1,a2}; sub_140fca1f0(a1+0x60, pair, retaddr+8); return 0-init dword
 // body: MUDCRAB (unmapped/support/Function_fcaf60.cpp)
 unsigned int EntryDB::DoFlushLoads_140fcaf60(void* arg /* src: GUESS (low) */) {

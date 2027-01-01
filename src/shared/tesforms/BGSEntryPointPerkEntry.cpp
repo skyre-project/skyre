@@ -128,7 +128,6 @@ extern "C" void sub_14069f950(char* a);
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
 // sub_140396030  name: BGSEntryPointPerkEntry::~BGSEntryPointPerkEntry  // src: GUESS (confidence: medium) (resets vtable to base then frees array at +0x20 and releases object at +0x18; class name from the ex)
-// BGSEntryPointPerkEntry dtor: free array at +0x20, release object at +0x18, reset to BGSPerkEntry vtable.
 void** BGSEntryPointPerkEntry::Destruct() {
     SKD_FN(140396030);
     *(void***)this = (void**)BGSEntryPointPerkEntry_vftable;
@@ -361,7 +360,7 @@ void BGSEntryPointPerkEntry::ApplyPerkEntry(Actor* apActor /* name src: FO4_PDB 
 }
 
 // sub_140398120  name: BGSEntryPointPerkEntry::~BGSEntryPointPerkEntry  // src: COMMONLIB (vtable slot 0x3: ~BGSEntryPointPerkEntry() override)
-// sub_140398120: BGSEntryPointPerkEntry scalar deleting dtor (array + owned ptr teardown, optional delete)
+// sub_140398120: Destroys the object; the caller's flag says whether its memory is freed too.
 BGSEntryPointPerkEntry* BGSEntryPointPerkEntry::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140398120);
     // Reset vtable to the base-class value before tearing down members.

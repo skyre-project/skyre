@@ -37,7 +37,6 @@ extern "C" char DAT_1418bdef8[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
 // sub_1404271b0  name: BSResourceFaceGenBinaryFile::BSResourceFaceGenBinaryFile  // src: FO4_PDB (BSResourceFaceGenBinaryFile::BSResourceFaceGenBinaryFile, Diaphora partial match (Nodes, edges, complexity and mnemonics with small differences, ratio 0.912), agrees with candidate rank 1)
-// sub_1404271b0 -- constructor: base init, clear +0x50, install vtable
 BSResourceFaceGenBinaryFile* BSResourceFaceGenBinaryFile::Construct(void* aFileType /* name src: FO4_PDB */) {
     SKD_FN(1404271b0);
     FutBinaryFileC_ctor((FutBinaryFileC*)this, aFileType);
@@ -130,7 +129,6 @@ void BSResourceFaceGenBinaryFile::CloseStream() {
 }
 
 // sub_1404277e0  name: BSResourceFaceGenBinaryFile::~BSResourceFaceGenBinaryFile  // src: FO4_PDB (BSResourceFaceGenBinaryFile::~BSResourceFaceGenBinaryFile, exact hash of the masked bytes, unique on both sides)
-// sub_1404277e0: BSResourceFaceGenBinaryFile dtor -- set vptr, release +0x50 member, tail-call base dtor.
 void BSResourceFaceGenBinaryFile::Destruct() {
     SKD_FN(1404277e0);
     (*(void**)this) = BSResourceFaceGenBinaryFile_vftable;
@@ -142,7 +140,7 @@ void BSResourceFaceGenBinaryFile::Destruct() {
 }
 
 // sub_1404278f0  name: BSResourceFaceGenBinaryFile::`scalar deleting destructor'  // src: LE_MAP (??_GBSResourceFaceGenBinaryFile@@UAEPAXI@Z, matched by vtable slot 0x0 of BSResourceFaceGenBinaryFile)
-// sub_1404278f0: BSResourceFaceGenBinaryFile scalar deleting destructor (releases +0x50 member, base dtor, optional free of 0x58 bytes)
+// sub_1404278f0: Destroys the object; the caller's flag says whether its memory is freed too.
 BSResourceFaceGenBinaryFile* BSResourceFaceGenBinaryFile::DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */) {
     SKD_FN(1404278f0);
     (*(void**)this) = BSResourceFaceGenBinaryFile_vftable;

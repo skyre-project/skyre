@@ -115,7 +115,7 @@ CombatPathingRequestAdapter* CombatPathT_Landing_Location::RebuildPathingRequest
     return chain;  // src: GUESS (low)
 }
 // sub_1408ebec0  name: CombatPathT<CombatPathRequestLanding,CombatPathDestinationLocation>::`scalar deleting destructor'  // src: LE_MAP (??_G?$CombatPathT@VCombatPathRequestLanding@@VCombatPathDestinationLocation@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$CombatPathT@VCombatPathRequestLanding@@VCombatPathDestinationLocation@@)
-// CombatPathT<CombatPathRequestLanding,CombatPathDestinationLocation> scalar deleting dtor (size 0x70)
+// Destroys the object; the caller's flag says whether its memory is freed too.
 long long CombatPathT_Landing_Location::Destruct_1408ebec0(char deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1408ebec0);
     // reset vtable to the base class before tearing down members

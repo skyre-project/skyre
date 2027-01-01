@@ -73,7 +73,6 @@ CombatPathingRequestStandard* CombatPathingRequestStandard::DeletingDtor(unsigne
 }
 
 // sub_1408e7090  name: CombatPathingRequestStandard::CreateBuilder  // src: LE_MAP (?CreateBuilder@CombatPathingRequestStandard@@UAEPAVCombatPathBuilder@@ABV?$BSTSmartPointer@VBSPathingSolution@@UBSTSmartPointerIntrusiveRefCount@@@@@Z, matched by vtable slot 0xa of CombatPathingRequestStandard)
-// sub_1408e7090: cloned from sub_1408e6f70 (same instruction shape; address references re-pointed by shapeclone.py)
 CombatPathBuilderT* CombatPathingRequestStandard::CreateBuilder(volatile int** arspSolution /* name src: FO4_PDB */) {
     SKD_FN(1408e7090);
     CleanupGuard g;  // src: GUESS (high)

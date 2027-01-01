@@ -30,7 +30,6 @@ struct Pair16 {
 }
 
 // sub_14158c9f0  name: BSGraphics_CopyRecordToPoolAndSubmit  // src: GUESS (confidence: low) (copies a 16-byte record into a pool slot, zeroes on null src, then two vtable submits on a global se)
-// sub_14158c9f0: cloned from sub_14158c920 (same instruction shape; address references re-pointed by shapeclone.py)
 // Copies a 16-byte record into a pool-allocated slot (or zeroes it on null src), sets errno/invalid-param on failure, then issues two vtable calls on the global service object.
 // body: MUDCRAB (bsshader/Rendering_158c9f0.cpp)
 void BSImagespaceShaderISWaterBlend::sub_14158c9f0(void* src /* src: GUESS (medium) */) {

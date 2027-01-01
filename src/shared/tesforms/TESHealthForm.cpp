@@ -22,7 +22,7 @@ long long TESHealthForm::Copy(BaseFormComponent* baseComp /* src: GUESS (medium)
 }
 
 // sub_1401e8570  name: TESHealthForm::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of BaseFormComponent; 458 of 458 other sourced functions in this slot have the name)
-// BaseFormComponent scalar deleting destructor: set vftable, conditionally free (size 0x10).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 TESHealthForm* TESHealthForm::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1401e8570);
     *(char**)this = BaseFormComponent_vftable;

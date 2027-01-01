@@ -39,7 +39,6 @@ struct RefHold {
 }
 
 // sub_140fe0b60  name: BSPSysArrayEmitter::CopyMembers  // src: GUESS (confidence: high) (calls base-class copy first, then copies the refcounted pointer array at +0x88 with its count at +0x)
-// sub_140fe0b60: BSPSysArrayEmitter::CopyMembers
 void BSPSysArrayEmitter::CopyMembers(Struct_140fe0b60* dst__p, __int64 ctx /* src: GUESS (low) */) {
     SKD_FN(140fe0b60);
     Struct_140fe0b60* dst /* src: GUESS (medium) */ = dst__p;

@@ -26,7 +26,7 @@ extern "C" UserEvents* DAT_1432048d0;
 extern "C" bool Actor_IsOnHorse(char* self);  // 140285a30
 
 // sub_1407b1ce0  name: ShoutHandler::~ShoutHandler  // src: COMMONLIB (vtable slot 0x0: ~ShoutHandler() override)
-// PlayerInputHandler scalar deleting dtor: member dtor at +0x18, vptr store, conditional free (size 0x20).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 ShoutHandler* ShoutHandler::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1407b1ce0);
     // destroy embedded member at +0x18

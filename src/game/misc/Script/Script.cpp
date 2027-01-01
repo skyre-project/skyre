@@ -94,7 +94,6 @@ void* RTDynamicCast_a97da(void* ptr, long offset, void* fromType, void* toType, 
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
 // sub_140342a40  name: Script::Script  // src: EXE (RTTI Script; constructor stores vtbl_14183ad68)
-// Script::Script(this): base ctor call, vtable store, member zeroing, TLS byte clear, flag 0x13.
 long long Script::Construct() {
     SKD_FN(140342a40);
     Script* self = this;  // src: GUESS (high) byte-offset view of the Script object
@@ -583,7 +582,7 @@ bool Script::ParseParameters(char* data, unsigned* off, TESObjectREFR* primaryRe
 }
 
 // sub_140346a60  name: Script::~Script  // src: COMMONLIB (vtable slot 0x0: ~Script() override)
-// sub_140346a60: scalar deleting destructor thunk (base dtor, optional free of 0x80-byte object, return this)
+// sub_140346a60: Destroys the object; the caller's flag says whether its memory is freed too.
 Script* Script::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(140346a60);
     this->Destruct();

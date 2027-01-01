@@ -463,7 +463,6 @@ struct AllocF {
 
 // sub_140fed6e0  name: BSCullingProcess::BSCullingProcess  // src: LE_MAP (??0BSCullingProcess@@QAE@PAVNiVisibleArray@@@Z, best candidate within its source file (tools: small pool), confidence: medium: score 9.3, 4.9 above the next one)
 // locals: src: GUESS (confidence: medium) (named from their use)
-// sub_140fed6e0 -- BSCullingProcess constructor
 BSCullingProcess* BSCullingProcess::Construct(long long owner /* src: GUESS (medium) */) {
     SKD_FN(140fed6e0);
     __assume(this != nullptr);

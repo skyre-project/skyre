@@ -145,7 +145,7 @@ __int64 CombatAreaHoldPosition::Update_14080f730() {
 }
 
 // sub_14080f970  name: CombatAreaHoldPosition::`scalar deleting destructor'  // src: LE_MAP (??_GCombatAreaHoldPosition@@UAEPAXI@Z, matched by vtable slot 0x0 of CombatAreaHoldPosition)
-// CombatArea scalar deleting destructor: vftable store, base dtor, conditional sized free (0x60).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 CombatAreaHoldPosition* CombatAreaHoldPosition::DeletingDtor(unsigned int freeMemory /* src: GUESS (high) */) {
     SKD_FN(14080f970);
     *((void**)this) = CombatArea_vftable;

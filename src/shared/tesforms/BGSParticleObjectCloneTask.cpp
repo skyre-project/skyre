@@ -84,7 +84,7 @@ __int64 BGSParticleObjectCloneTask::Destruct() {
 }
 
 // sub_1404b0330  name: BGSParticleObjectCloneTask::`scalar deleting destructor'  // src: LE_MAP (??_GBGSParticleObjectCloneTask@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSParticleObjectCloneTask)
-// BGSParticleObjectCloneTask scalar deleting destructor (sub_1404b0330)
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BGSParticleObjectCloneTask* BGSParticleObjectCloneTask::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1404b0330);
     (*(void**)this) = BGSParticleObjectCloneTask_vftable;

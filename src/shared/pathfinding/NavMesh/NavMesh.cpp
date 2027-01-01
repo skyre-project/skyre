@@ -780,7 +780,6 @@ NavMesh* NavMesh::Construct_1404b8f60() {
 }
 
 // sub_1404b8fd0  name: NavMesh::~NavMesh  // src: LE_MAP (??1NavMesh@@UAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// NavMesh-derived destructor: reset vtables, release +0x138 member, destroy +0x28 sub-object, tail-call base dtor.
 void NavMesh::Destruct_1404b8fd0() {
     SKD_FN(1404b8fd0);
     NavMesh* self = this;

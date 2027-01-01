@@ -575,7 +575,7 @@ bool CraftingSubMenus__EnchantConstructMenu::ProcessUserEvent(void* userEvent__p
 }
 
 // sub_140924080  name: CraftingSubMenus::EnchantConstructMenu::ModifyItemCard  // src: LE_MAP (?ModifyItemCard@EnchantConstructMenu@CraftingSubMenus@@UAEXAAVGFxValue@@@Z, matched within its source file (tools: small pool), confidence: medium: score 16.2, gap 9.5)
-// sub_140924080: serialize charge/slider stats (type, totalCharges, usedCharge, sliderShown) via sub_140cf8350.
+// sub_140924080: Sends the charge slider's values to the movie.
 long long CraftingSubMenus__EnchantConstructMenu::PopulateChargeSliderData(Struct_140924080* ctx /* src: GUESS (low) */) {
     SKD_FN(140924080);
     s64 result = 0;
@@ -689,7 +689,7 @@ void CraftingSubMenus__EnchantConstructMenu::RenameItem_Impl(char* node__p /* sr
 }
 
 // sub_140928890  name: CraftingSubMenus::EnchantConstructMenu::UpdateInterface  // src: COMMONLIB (CommonLibSSE-po3)
-// sub_140928890: state dispatch on object a1 (vtable/handler selection), then UpdateButtonText refresh
+// sub_140928890: Updates the item preview and the button texts for the current category.
 unsigned char CraftingSubMenus__EnchantConstructMenu::UpdateInterface() {
     SKD_FN(140928890);
     InventoryEntryData* handler = this->craftItemPreview;  // src: GUESS (medium)
@@ -800,7 +800,7 @@ L18:
 }
 
 // sub_140920860  name: CraftingSubMenus::EnchantConstructMenu::CraftItem  // src: LE_MAP (?CraftItem@EnchantConstructMenu@CraftingSubMenus@@QAEXXZ, matched within its source file (tools: small pool), confidence: medium: score 18.1, gap 9.4)
-// sub_140920860: EnchantConstructMenu::CraftItem
+// sub_140920860: Enchants the chosen item with the chosen effects and soul gem.
 void CraftingSubMenus__EnchantConstructMenu::CraftItem() {
     SKD_FN(140920860);
     CraftingSubMenus__EnchantConstructMenu* const self_ = this;
@@ -924,7 +924,7 @@ void CraftingSubMenus__EnchantConstructMenu::CraftItem() {
 }
 
 // sub_140921de0  name: CraftingSubMenus::EnchantConstructMenu::DisenchantSelectedItem  // src: LE_MAP (?DisenchantSelectedItem@EnchantConstructMenu@CraftingSubMenus@@QAEXXZ, matched within its source file (tools: small pool), confidence: medium: score 18.2, gap 4.3)
-// Enchanting/UI item-display refresh: resolves a form, drives vtable updates, allocates and initialises a UI record.
+// Disenchants the selected item.
 long long CraftingSubMenus__EnchantConstructMenu::DisenchantSelectedItem() {
     SKD_FN(140921de0);
     unsigned long long index = this->highlightIndex;  // src: GUESS (medium) current entry index
@@ -977,7 +977,7 @@ long long CraftingSubMenus__EnchantConstructMenu::DisenchantSelectedItem() {
 }
 
 // sub_140922270  name: CraftingSubMenus::EnchantConstructMenu::RenameItem  // src: GUESS (confidence: medium) (stores the name at +0x130, calls RenameItem_Impl, then tail-calls UpdateInterface)
-// sub_140922270: conditionally init BSStr at +0x130 and dispatch via sub_140926150, then tail-call sub_140928890.
+// sub_140922270: Gives the crafted item the new name and leaves text entry.
 __int64 CraftingSubMenus__EnchantConstructMenu::RenameItem(const char* newName /* src: GUESS (medium) */) {
     SKD_FN(140922270);  // src: GUESS (confidence: low) (read off the code: menu -> CraftingSubMenus__EnchantConstructMenu)
     // Only store and rename when a name was supplied.
@@ -1021,7 +1021,7 @@ void CraftingSubMenus__EnchantConstructMenu::EndItemRename() {
 }
 
 // sub_140926950  name: CraftingSubMenus::EnchantConstructMenu::SetSelectedItem  // src: EXE (FxDelegate callback "SetSelectedItem" registered by sub_14091e050, vtable slot of that class)
-// sub_140926950: clamp a1->[0x28]->double into v1->[0x208] index (UIMenuFocus notify on change), then sub_140928890(v1).
+// sub_140926950: Highlights the entry the movie points at.
 void CraftingSubMenus__EnchantConstructMenu::SetSelectedItem() {
     SKD_FN(140926950);
     FxDelegateArgs* self /* src: GUESS (medium) */ = (FxDelegateArgs*)this;

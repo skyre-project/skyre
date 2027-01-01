@@ -125,7 +125,7 @@ bhkBoxShape* bhkBoxShape::Construct_1402f7b70(void* params__p) {
 }
 
 // sub_1402f92c0  name: bhkBoxShape::~bhkBoxShape  // src: FNV_XBOX_PDB (vtable slot 0x0 of bhkBoxShape, by order between named slots)
-// sub_1402f92c0: call dtor body; if (flag & 1) sized-delete this (0x28); return this
+// sub_1402f92c0: Destroys the object; the caller's flag says whether its memory is freed too.
 bhkBoxShape* bhkBoxShape::DeletingDtor(unsigned int flag) {
     SKD_FN(1402f92c0);
     this->Destruct();

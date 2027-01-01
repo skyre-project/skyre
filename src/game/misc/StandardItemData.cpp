@@ -189,7 +189,6 @@ void* StandardItemData::Construct(void* movieRef__p, uint64_t id /* src: GUESS (
 }
 
 // sub_140904500  name: StandardItemData::~StandardItemData  // src: GUESS (confidence: high) (calls base dtor first, conditionally releases +0x18 handle, then resets vtable)
-// StandardItemData dtor: base dtor, conditional release of +0x18 when flags&0x40, set vtable.
 void** StandardItemData::Destruct() {
     SKD_FN(140904500);
     ItemList_Item_FreeEntryData(this);
@@ -203,7 +202,7 @@ void** StandardItemData::Destruct() {
 }
 
 // sub_140904d50  name: StandardItemData::~StandardItemData  // src: COMMONLIB (vtable slot 0x0: virtual ~StandardItemData())
-// sub_140904d50: StandardItemData scalar deleting dtor (vptr store, optional free with size 0x18)
+// sub_140904d50: Destroys the object; the caller's flag says whether its memory is freed too.
 StandardItemData* StandardItemData::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140904d50);
     StandardItemData* self /* src: GUESS (high) */ = this;

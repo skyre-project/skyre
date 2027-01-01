@@ -354,7 +354,6 @@ struct AnimCallbacksDtor1409b10d0 {
 }
 
 // sub_1409b10d0  name: SkyrimScript::Internal::AnimationCallbacks::`scalar deleting destructor'  // src: LE_MAP (??_GAnimationCallbacks@Internal@SkyrimScript@@UAEPAXI@Z, matched by vtable slot 0x0 of SkyrimScript::Internal::AnimationCallbacks)
-// sub_1409b10d0: AnimationCallbacks dtor (vtbl reset, release +0x18 handle, dtor +0x28, optional delete)
 // body: MUDCRAB (unmapped/support/Obj9b10d0.cpp)
 SkyrimScript__Internal__AnimationCallbacks* SkyrimScript__Internal__AnimationCallbacks::Destruct_1409b10d0(unsigned int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(1409b10d0);

@@ -72,7 +72,7 @@ void MovementHandlerAgentStrafing::UpdateSmallDelta(float** owner /* src: GUESS 
 }
 
 // sub_14122cce0  name: MovementHandlerAgentStrafing::~MovementHandlerAgentStrafing  // src: GUESS (confidence: high) (scalar deleting dtor pattern, 0x20 free)
-// sub_14122cce0: scalar deleting destructor (base dtor, then conditional free of 0x20-byte object), returns this
+// sub_14122cce0: Destroys the object; the caller's flag says whether its memory is freed too.
 MovementHandlerAgentStrafing* MovementHandlerAgentStrafing::DeletingDtor(unsigned int freeSelf /* src: GUESS (medium) */) {
     SKD_FN(14122cce0);
     this->Destruct();

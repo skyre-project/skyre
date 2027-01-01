@@ -185,7 +185,7 @@ unsigned int BGSDialogueBranch::InitItemImpl_14038cd70() {
 }
 
 // sub_14038cf60  name: BGSDialogueBranch::~BGSDialogueBranch  // src: COMMONLIB (vtable slot 0x0: ~BGSDialogueBranch() override)
-// BGSDialogueBranch scalar deleting destructor (sub_14038cf60)
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BGSDialogueBranch* BGSDialogueBranch::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(14038cf60);
     // install this class's vtable before tearing down the sub-objects

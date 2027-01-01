@@ -49,7 +49,6 @@ extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
 // sub_1407c2e10  name: TrespassPackage::TrespassPackage  // src: FO4_PDB (order: between 1407c2a50 and 1407c30c0; same size, bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 69, here 69)
-// sub_1407c2e10 -- TrespassPackage default constructor
 long long* TrespassPackage::Construct_1407c2e10() {
     SKD_FN(1407c2e10);
     this->Construct();

@@ -171,7 +171,6 @@ static_assert(offsetof(GridMapConstructor, refCount) == offsetof(BSPathingLOSGri
 }
 
 // sub_141200230  name: BSPathingLOSGridMap::BSPathingLOSGridMap  // src: EXE (RTTI BSPathingLOSGridMap; constructor stores vtbl_141ac1dc8)
-// BSPathingLOSGridMap::BSPathingLOSGridMap (ctor) -- sets vtable, zero-inits fields, calls sub-object inits at +0x40 and +0x78.
 BSPathingLOSGridMap* BSPathingLOSGridMap::Construct() {
     SKD_FN(141200230);
     ((GridMapConstructor*)this)->GridMapConstructor::GridMapConstructor();
@@ -393,7 +392,7 @@ char BSPathingLOSGridMap::Setup(Struct_1412010e0* refs /* src: GUESS (medium) */
 }
 
 // sub_1412027a0  name: BSPathingLOSGridMap::`scalar deleting destructor'  // src: FO4_PDB (BSPathingLOSGridMap::`scalar deleting destructor', vtable sim 0.69)
-// BSPathingLOSGridMap scalar deleting destructor: vtable store, member teardown, optional free(this, 0x88).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BSPathingLOSGridMap* BSPathingLOSGridMap::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1412027a0);
     // Install this class's vtable before tearing down members.

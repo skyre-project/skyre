@@ -55,7 +55,7 @@ void* ExtraFollower::Construct() {
 }
 
 // sub_14017c9a0  name: ExtraFollower::~ExtraFollower  // src: COMMONLIB (vtable slot 0x0: ~ExtraFollower() override)
-// BSExtraData scalar deleting dtor: release +0x10 holder, zero +0x20, set vtable, free if flag&1 (size 0x28).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 ExtraFollower* ExtraFollower::Destruct_14017c9a0(char flags /* src: GUESS (medium) */) {
     SKD_FN(14017c9a0);
     char* tail;  // src: GUESS (low)

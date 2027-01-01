@@ -147,7 +147,6 @@ BShkbHkxDB__ProjectDBData* BShkbHkxDB__ProjectDBData::ProjectDBData() {
 }
 
 // sub_140bc4b50  name: BShkbHkxDB::ProjectDBData::~ProjectDBData  // src: EXE (RTTI BShkbHkxDB::ProjectDBData; destructor stores vtbl_141a06028)
-// BShkbHkxDB::ProjectDBData::~ProjectDBData (member teardown, then DBData base dtor tail-call)
 __int64 BShkbHkxDB__ProjectDBData::Destruct_140bc4b50() {
     SKD_FN(140bc4b50);
     BShkbHkxDB__ProjectDBData* self /* src: GUESS (high) */ = this;

@@ -423,7 +423,7 @@ long long BGSProcedureHover::Process(char** arContext /* name src: FO4_PDB */) {
 }
 
 // sub_140475b20  name: BGSProcedureHover::`scalar deleting destructor'  // src: LE_MAP (??_GBGSProcedureHover@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSProcedureHover)
-// BGSProcedureHover scalar deleting dtor: set vtable, base dtor, optional delete(this, 0x38)
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BGSProcedureHover* BGSProcedureHover::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140475b20);
     *((void**)this) = BGSProcedureHover_vftable;

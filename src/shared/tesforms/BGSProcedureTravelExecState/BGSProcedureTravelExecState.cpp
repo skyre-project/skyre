@@ -838,7 +838,6 @@ BGSProcedureTravelExecState* BGSProcedureTravelExecState::DeletingDtor(unsigned 
 }
 
 // sub_140488390  name: BGSProcedureTravelExecState::BGSProcedureTravelExecState  // src: FO4_PDB (BGSProcedureTravelExecState::BGSProcedureTravelExecState, Diaphora partial match (Same low complexity and names, ratio 0.844), agrees with candidate rank 1)
-// sub_140488390: ctor for BGSProcedureTravelExecState (vtable 0x1418d0f20).
 BGSProcedureTravelExecState* BGSProcedureTravelExecState::Construct() {
     SKD_FN(140488390);
     // word 0 is the vtable pointer; the header has no vtable struct, so it is written raw

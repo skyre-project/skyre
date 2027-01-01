@@ -590,7 +590,7 @@ struct TopicDtorBody_1403f0910 {
 }
 
 // sub_1403f0910  name: TESTopic::~TESTopic  // src: COMMONLIB (vtable slot 0x0: ~TESTopic() override)
-// TESTopic dtor body (sub_1403f0910): reset vtables, release entries, base dtors, optional delete(size 0x60).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 // body: MUDCRAB (unmapped/support/TESTopic_3f0910.cpp)
 TESTopic* TESTopic::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) noexcept {
     SKD_FN(1403f0910);

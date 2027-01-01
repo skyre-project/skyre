@@ -260,7 +260,6 @@ extern "C" unsigned long long* hkStringPtr_ctor_a77f0(void* self, void* v, int u
 extern "C" float DAT_141829400;
 
 // sub_140bb3a30  name: BSCyclicBlendTransitionGenerator::BSCyclicBlendTransitionGenerator  // src: GUESS (confidence: high) (vtable stores at self twice, hkbNode-style field init, folder bb0000 and the comment name the ctor)
-// sub_140bb3a30: BSCyclicBlendTransitionGenerator ctor (hkbNode base fields, embedded sub-object at +0x38)
 BSCyclicBlendTransitionGenerator* BSCyclicBlendTransitionGenerator::Construct_140bb3a30() {
     SKD_FN(140bb3a30);
     BSCyclicBlendTransitionGenerator* self /* src: GUESS (medium) */ = this;

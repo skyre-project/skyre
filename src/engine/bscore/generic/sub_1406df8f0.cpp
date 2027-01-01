@@ -4,7 +4,7 @@
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" char DAT_141805898[];
 
-// Scalar deleting dtor for InventoryChanges::IItemChangeVisitor (vtbl set, optional sized free).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 extern "C" _A0x2e88eb60__nequipAllVisitor* sub_1406df8f0(_A0x2e88eb60__nequipAllVisitor* self /* src: GUESS (high) */, char deleteFlags /* src: GUESS (medium) */) {
     *(void**)self = InventoryChanges_IItemChangeVisitor_vftable;
     if ((deleteFlags & 1) != 0)

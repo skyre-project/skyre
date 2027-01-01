@@ -458,7 +458,6 @@ TweenMenu* TweenMenu::DeletingDtor(unsigned int flags /* src: GUESS (medium) */)
 }
 
 // sub_140987ac0  name: TweenMenu::TweenMenu  // src: LE_MAP (??0TweenMenu@@QAE@XZ, matched within its source file (tools: small pool), confidence: medium: score 14.5, gap 7.1)
-// sub_140987ac0: TweenMenu constructor
 IMenu* TweenMenu::Construct_140987ac0() {
     SKD_FN(140987ac0);
     IMenu* self = (IMenu*)this;

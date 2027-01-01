@@ -775,7 +775,7 @@ bool NavMeshSearchFlee::IsGoalNode(char* node /* src: GUESS (medium) */) {
 }
 
 // sub_1404eddb0  name: NavMeshSearchFlee::`scalar deleting destructor'  // src: LE_MAP (??_GNavMeshSearchFlee@@UAEPAXI@Z, matched by vtable slot 0x0 of NavMeshSearchFlee)
-// NavMeshSearchFlee scalar deleting dtor: vptr set, release member at +0x160, base dtor, optional sized free.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 NavMeshSearchFlee* NavMeshSearchFlee::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1404eddb0);
     (*(void**)this) = NavMeshSearchFlee_vftable;

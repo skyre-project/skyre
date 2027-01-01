@@ -1316,7 +1316,6 @@ void TESRace::ClearData() {
 
 // sub_1403e5930  name: TESRace::InitItemImpl  // src: COMMONLIB (vtable slot 0x13: void InitItemImpl() override)
 // locals: src: GUESS (confidence: medium) (named from their use)
-// sub_1403e5930: TESRace::InitItemImpl
 void TESRace::InitItemImpl() {
     SKD_FN(1403e5930);
     if (((this->formFlags >> 3) & 1) != 0)
@@ -1801,7 +1800,7 @@ long long TESRace::LookupSlotHashValue(int slot /* src: GUESS (medium) */, unsig
 }
 
 // sub_1403eb840  name: TESRace::~TESRace  // src: COMMONLIB (vtable slot 0x0: ~TESRace() override)
-// Scalar deleting destructor: base dtor, then sized free (0x4b8) if flag bit 0 set.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 TESRace* TESRace::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1403eb840);
     TESRace_dtor_e3350(this);

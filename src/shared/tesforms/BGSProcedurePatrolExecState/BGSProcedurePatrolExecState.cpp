@@ -140,7 +140,6 @@ extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...)
 extern "C" void BGSPackageDataPointerTemplate_dtor_54360(void* p) throw(...);  // 140454360
 
 // sub_14047bbc0  name: BGSProcedurePatrolExecState::BGSProcedurePatrolExecState  // src: LE_MAP (??0BGSProcedurePatrolExecState@@QAE@XZ, matched within its source file (tools: small pool), confidence: medium: score 15.4, gap 10.0)
-// sub_14047bbc0: BGSProcedurePatrolExecState constructor
 BGSProcedurePatrolExecState* BGSProcedurePatrolExecState::Construct() {
     SKD_FN(14047bbc0);
     (*(void**)this) = vtbl_1418ced50;
@@ -337,7 +336,7 @@ void ReleaseProcedureState_14047c9b0(void* state) {
 }
 
 // sub_14047c9b0  name: BGSProcedurePatrolExecState::`scalar deleting destructor'  // src: LE_MAP (??_GBGSProcedurePatrolExecState@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSProcedurePatrolExecState)
-// sub_14047c9b0: BGSProcedurePatrolExecState dtor (deleting when a2&1), returns this
+// sub_14047c9b0: Destroys the object; the caller's flag says whether its memory is freed too.
 // body: MUDCRAB (unmapped/support/CombatInventoryItemMagicT_CombatInventoryItemPotion_CombatMagicCasterCloak__47c9b0.cpp)
 BGSProcedurePatrolExecState* BGSProcedurePatrolExecState::DeletingDtor(unsigned int deleteFlag /* src: GUESS (medium) */) noexcept {
     SKD_FN(14047c9b0);

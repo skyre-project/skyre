@@ -18,7 +18,7 @@ NativeLatentFunction5* NativeLatentFunction5::DeletingDtor_TESObjectREFR_TESObje
 }
 
 // sub_140a56150  name: BSScript::NativeLatentFunction5<TESObjectREFR,bool,BSFixedString const & __ptr64,BSFixedString const & __ptr64,TESObjectREFR * __ptr64,BSFixedString const & __ptr64,BSFixedString const & __ptr64>::`scalar deleting destructor'  // src: FO4_PDB (BSScript::NativeLatentFunction5<TESObjectREFR,bool,BSFixedString const & __ptr64,BSFixedString const & __ptr64,TESObjectREFR * __ptr64,BSFixedString const & __ptr64,BSFixedString const & __ptr64>::`scalar deleting destructor', vtable sim 0.74)
-// sub_140a56150: scalar deleting destructor; base teardown, then sized free (0x58) if flags&1.
+// sub_140a56150: Destroys the object; the caller's flag says whether its memory is freed too.
 NativeLatentFunction5* NativeLatentFunction5::DeletingDtor_TESObjectREFR_StringStringTESObjectREFRStringString_ToBool(unsigned int flags) {
     SKD_FN(140a56150);
     return DeletingDestructor<script::NativeFunctionBase>(this, flags);

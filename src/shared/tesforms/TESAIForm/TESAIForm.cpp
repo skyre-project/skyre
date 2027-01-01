@@ -61,7 +61,6 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 extern "C" float* DAT_1420781e8[];
 
 // sub_1401de750  name: TESAIForm::TESAIForm  // src: FO4_PDB (TESAIForm::TESAIForm, vtref sim 0.84)
-// sub_1401de750 -- TESAIForm ctor
 void* TESAIForm::Construct() {
     SKD_FN(1401de750);
     *((long long*)this) = (long long)vtbl_1417f8f80;
@@ -230,7 +229,7 @@ void TESAIForm::LoadGame(char* apLoadGameBuffer /* name src: FO4_PDB */) {
 }
 
 // sub_1401df010  name: TESAIForm::~TESAIForm  // src: COMMONLIB (vtable slot 0x0: ~TESAIForm() override)
-// sub_1401df010: TESAIForm ctor -> BaseFormComponent vtbl, member +0x18 ctor/dtor, optional delete (size 0x28).
+// sub_1401df010: Destroys the object; the caller's flag says whether its memory is freed too.
 TESAIForm* TESAIForm::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1401df010);
     *(void**)this = TESAIForm_vftable;

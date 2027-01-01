@@ -75,7 +75,7 @@ BGSEquipType* BGSEquipType::InitEquipSlotFromEquipType(BaseFormComponent* apCopy
 }
 
 // sub_1401d75c0  name: BGSEquipType::~BGSEquipType  // src: COMMONLIB (vtable slot 0x0: ~BGSEquipType() override)
-// BaseFormComponent scalar deleting destructor: set vtable, optionally free (size 16), return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BGSEquipType* BGSEquipType::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1401d75c0);
     *(char**)this = BaseFormComponent_vftable;

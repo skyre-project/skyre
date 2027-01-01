@@ -588,7 +588,6 @@ void TESWorldSpace::AddToSky(void** ref /* src: GUESS (medium) */) {
 }
 
 // sub_14030afe0  name: TESWorldSpace::~TESWorldSpace  // src: GUESS (confidence: medium) (Source comment calls it the TESWorldSpace destructor; body resets vtables, frees members, and unlock)
-// sub_14030afe0: TESWorldSpace destructor
 void TESWorldSpace::Destruct_14030afe0() {
     SKD_FN(14030afe0);
     WorldSpace* self = (WorldSpace*)this;

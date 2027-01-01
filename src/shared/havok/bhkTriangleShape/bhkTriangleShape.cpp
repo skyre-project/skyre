@@ -136,7 +136,6 @@ void** bhkTriangleShape::Destruct(__int64 flags /* src: GUESS (medium) */) {
 }
 
 // sub_1410b1d20  name: bhkTriangleShape::CreateClone  // src: LE_MAP (by vtable slot, confidence: high: slot 0x17 of NiObject; 214 of 214 other sourced functions in this slot have the name)
-// sub_1410b1d20: cloned from sub_141088490 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_1410b1d20: TLS-tagged allocate-and-dispatch helper; returns the allocated object (or null).
 bhkTriangleShape* bhkTriangleShape::Clone(void* cloning /* src: GUESS (low) */) {
     SKD_FN(1410b1d20);
@@ -166,7 +165,6 @@ __int64 bhkTriangleShape::GetScaledTransform(bhkShape* unusedArg /* src: GUESS (
 }
 
 // sub_1410b1f80  name: bhkTriangleShape::KillCinfo  // src: LE_MAP (by vtable slot, confidence: high: slot 0x2b of bhkSerializable; 4 of 4 other sourced functions in this slot have the name)
-// sub_1410b1f80: cloned from sub_1410acfd0 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_1410b1f80: TLS-tagged teardown of a1->+0x18 via the 0x14369a810 manager (sets tag 0x35 for the duration).
 // body: MUDCRAB (leaves/ScopedScrapFree.cpp)
 void bhkTriangleShape::KillCinfo(bool teardown /* src: GUESS (low) */) {

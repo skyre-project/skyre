@@ -17,7 +17,7 @@ extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
 
 // sub_1402a0b60  name: BSParticleShaderCubeEmitter::~BSParticleShaderCubeEmitter  // src: COMMONLIB (vtable slot 0x0: ~BSParticleShaderCubeEmitter() override)
-// sub_1402a0b60: call sub_1415355b0; if (flags & 1) sub_1415a743c(obj, 0xfe0); return obj
+// sub_1402a0b60: Destroys the object; the caller's flag says whether its memory is freed too.
 BSParticleShaderCubeEmitter* BSParticleShaderCubeEmitter::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1402a0b60);
     BSParticleShaderEmitter_dtor_355b0((BSParticleShaderEmitter*)this);  // src: GUESS (low)
@@ -27,7 +27,6 @@ BSParticleShaderCubeEmitter* BSParticleShaderCubeEmitter::DeletingDtor(unsigned 
 }
 
 // sub_1402a0830  name: BSParticleShaderCubeEmitter::BSParticleShaderCubeEmitter  // src: GUESS (confidence: high) (sets base then derived vtables, initializes a large emitter-state block, returns self; comment names)
-// sub_1402a0830: BSParticleShaderCubeEmitter constructor
 Struct_1402a0830* BSParticleShaderCubeEmitter::Construct_1402a0830(uint16_t typeId /* src: GUESS (high) */) {
     SKD_FN(1402a0830);
     ((*(void**)this)) = vtbl_1417fffb8;

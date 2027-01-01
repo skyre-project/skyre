@@ -28,7 +28,6 @@ extern "C" void PathingRequest_dtor(PathingRequest* a);  // 1404e3290
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_1404f7b80  name: PathingRequestHide::PathingRequestHide  // src: LE_MAP (??0PathingRequestHide@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// PathingRequestHide ctor: base ctor, vptr, member ctor at +0x100, set float 128.0 at +0x130, flag |= 2 at +0x82.
 PathingRequestHide* PathingRequestHide::Construct_1404f7b80() {
     SKD_FN(1404f7b80);
     this->Construct_1404e3260();
@@ -97,7 +96,7 @@ long long PathingRequestHide::Read(PathingStreamLoadGame* target /* src: GUESS (
 }
 
 // sub_1404f7e10  name: PathingRequestHide::~PathingRequestHide  // src: GUESS (confidence: high) (tears down +0x100 subobject, calls base dtor, conditionally sized-frees 0x138 on flag bit0)
-// sub_1404f7e10: init-at-+0x100 + base init, optional sized release (0x138) when flag bit0 set; returns this
+// sub_1404f7e10: Destroys the object; the caller's flag says whether its memory is freed too.
 PathingRequestHide* PathingRequestHide::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1404f7e10);
     // embedded sub-object at +0x100 is initialised first

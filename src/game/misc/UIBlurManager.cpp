@@ -33,7 +33,7 @@ BSEventNotifyControl UIBlurManager::ProcessEvent() {
 }
 
 // sub_14098cb10  name: UIBlurManager::~UIBlurManager  // src: COMMONLIB (vtable slot 0x0: ~UIBlurManager() override)
-// sub_14098cb10: ~BSTEventSink<DefaultObjectsReadyEvent::Event> (scalar deleting dtor, size 0x20 free when a2&1)
+// sub_14098cb10: Destroys the object; the caller's flag says whether its memory is freed too.
 UIBlurManager* UIBlurManager::DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */) {
     SKD_FN(14098cb10);
     *(void**)this = UIBlurManager_vftable;

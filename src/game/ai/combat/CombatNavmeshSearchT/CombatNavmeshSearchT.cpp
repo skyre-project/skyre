@@ -1381,7 +1381,7 @@ CombatNavmeshSearchT* CombatNavmeshSearchT::Construct_140887ba0(void* arg2 /* sr
 }
 
 // sub_140888560  name: CombatNavmeshSearchT<CombatPathingGoalPolicyRetreat,CombatPathingSearchPolicyStandard>::`scalar deleting destructor'  // src: FO4_PDB (CombatNavmeshSearchT<CombatPathingGoalPolicyRetreat,CombatPathingSearchPolicyStandard>::`scalar deleting destructor', vtinherit sim 0.74)
-// sub_140888560: calls sub_140860940(self); if (flags & 1) sub_1415a743c(self, 0x208); returns self.
+// sub_140888560: Destroys the object; the caller's flag says whether its memory is freed too.
 CombatNavmeshSearchT* CombatNavmeshSearchT::DeletingDtor_CombatPathingGoalPolicyRetreat(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140888560);
     CombatNavmeshSearchT_dtor((CombatNavmeshSearch*)this);
@@ -1391,7 +1391,7 @@ CombatNavmeshSearchT* CombatNavmeshSearchT::DeletingDtor_CombatPathingGoalPolicy
 }
 
 // sub_1408885a0  name: CombatNavmeshSearchT<CombatPathingGoalPolicyStandard,CombatPathingSearchPolicyStandard>::`scalar deleting destructor'  // src: FO4_PDB (CombatNavmeshSearchT<CombatPathingGoalPolicyStandard,CombatPathingSearchPolicyStandard>::`scalar deleting destructor', vtinherit sim 0.74)
-// sub_1408885a0: call sub_140860940(this); if (flags & 1) sub_1415a743c(this, 0x218); return this.
+// sub_1408885a0: Destroys the object; the caller's flag says whether its memory is freed too.
 CombatNavmeshSearchT* CombatNavmeshSearchT::DeletingDtor_CombatPathingGoalPolicyStandard(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1408885a0);
     // base teardown first, then optional sized free when bit 0 is set
@@ -2261,7 +2261,7 @@ bool CombatNavmeshSearchT::IsGoalNode_CombatPathingGoalPolicyFindAttackLocation(
 }
 
 // sub_140890580  name: CombatNavmeshSearchT<CombatPathingGoalPolicyFindAttackLocation,CombatPathingSearchPolicyStandard>::`scalar deleting destructor'  // src: LE_MAP (??_G?$CombatNavmeshSearchT@VCombatPathingGoalPolicyFindAttackLocation@@VCombatPathingSearchPolicyStandard@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$CombatNavmeshSearchT@VCombatPathingGoalPolicyFindAttackLocation@@VCombatPathingSearchPolicyStandard@@)
-// sub_140890580: destructor-style cleanup (member dtor, refcount release, base dtor, optional sized delete).
+// sub_140890580: Destroys the object; the caller's flag says whether its memory is freed too.
 CombatNavmeshSearchT* CombatNavmeshSearchT::DeletingDtor_CombatPathingGoalPolicyFindAttackLocation(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140890580);
     CombatNavmeshSearchForFindAttackLocation* search = static_cast<CombatNavmeshSearchForFindAttackLocation*>(this);
@@ -2386,7 +2386,7 @@ unsigned int CombatNavmeshSearchT::IsGoalNode_CombatPathingGoalPolicyFlankDistan
 }
 
 // sub_140895ee0  name: CombatNavmeshSearchT<CombatPathingGoalPolicyFlankDistant,CombatPathingSearchPolicyStandard>::`scalar deleting destructor'  // src: FO4_PDB (CombatNavmeshSearchT<CombatPathingGoalPolicyFlankDistant,CombatPathingSearchPolicyStandard>::`scalar deleting destructor', vtinherit sim 0.74)
-// sub_140895ee0: scalar deleting dtor wrapper (teardown; if (flags&1) free(this, 0x218); return this)
+// sub_140895ee0: Destroys the object; the caller's flag says whether its memory is freed too.
 CombatNavmeshSearchT* CombatNavmeshSearchT::DeletingDtor_CombatPathingGoalPolicyFlankDistant(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140895ee0);
     CombatNavmeshSearchT_dtor((CombatNavmeshSearch*)this);  // src: GUESS (low)
@@ -3273,7 +3273,7 @@ unsigned CombatNavmeshSearchT::IsGoalNode_CombatPathingGoalPolicyFlee(char* cand
 }
 
 // sub_1408a3120  name: CombatNavmeshSearchT<CombatPathingGoalPolicyFlee,CombatPathingSearchPolicyStandard>::`scalar deleting destructor'  // src: FO4_PDB (CombatNavmeshSearchT<CombatPathingGoalPolicyFlee,CombatPathingSearchPolicyStandard>::`scalar deleting destructor', vtinherit sim 0.74)
-// sub_1408a3120: call sub_140860940(p); if (flags & 1) sub_1415a743c(p, 0x210); return p.
+// sub_1408a3120: Destroys the object; the caller's flag says whether its memory is freed too.
 CombatNavmeshSearchT* CombatNavmeshSearchT::DeletingDtor_CombatPathingGoalPolicyFlee(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1408a3120);
     CombatNavmeshSearchT_dtor((CombatNavmeshSearch*)this);  // src: GUESS (low)
@@ -3995,7 +3995,7 @@ unsigned int CombatNavmeshSearchT::IsGoalNode(Struct_1408bea00* query /* src: GU
 }
 
 // sub_1408beb00  name: CombatNavmeshSearchT<CombatPathingGoalPolicyExitWater,CombatPathingSearchPolicyStandard>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of AStarSearch<BSFastNavmeshTriLocation,BSFastNavmeshEdgeHandle,3>; the LE vtable of the class has the same number of slots and this function there; 21 of 21 other sourced functions in this slot have the name)
-// sub_1408beb00: call sub_140860940(a1); if (a2 & 1) sub_1415a743c(a1, 0x210); return a1.
+// sub_1408beb00: Destroys the object; the caller's flag says whether its memory is freed too.
 CombatNavmeshSearchT* CombatNavmeshSearchT::DeletingDtor_CombatPathingGoalPolicyExitWater(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(1408beb00);
     CombatNavmeshSearchT_dtor((CombatNavmeshSearch*)this);  // src: GUESS (low)
@@ -4384,7 +4384,7 @@ DONE:
 }
 
 // sub_1408cad50  name: CombatNavmeshSearchT<CombatPathingGoalPolicySearchWander,CombatPathingSearchPolicyStandard>::`scalar deleting destructor'  // src: LE_MAP (??_G?$CombatNavmeshSearchT@VCombatPathingGoalPolicySearchWander@@VCombatPathingSearchPolicyStandard@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$CombatNavmeshSearchT@VCombatPathingGoalPolicySearchWander@@VCombatPathingSearchPolicyStandard@@)
-// sub_1408cad50: conditional teardown of object at this+0x1e8 and this, optional sized free (0x230), returns this
+// sub_1408cad50: Destroys the object; the caller's flag says whether its memory is freed too.
 CombatNavmeshSearchT* CombatNavmeshSearchT::DeletingDtor_CombatPathingGoalPolicySearchWander(unsigned int freeSelf /* src: GUESS (medium) */) {
     SKD_FN(1408cad50);
     CombatNavmeshSearchForSearchWander* search = static_cast<CombatNavmeshSearchForSearchWander*>(this);
@@ -4766,7 +4766,7 @@ char CombatNavmeshSearchT::GetNodeConnections_CombatPathingGoalPolicySearch(char
 }
 
 // sub_1408cba50  name: CombatNavmeshSearchT<CombatPathingGoalPolicySearch,CombatPathingSearchPolicyStandard>::`scalar deleting destructor'  // src: LE_MAP (??_G?$CombatNavmeshSearchT@VCombatPathingGoalPolicySearch@@VCombatPathingSearchPolicyStandard@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$CombatNavmeshSearchT@VCombatPathingGoalPolicySearch@@VCombatPathingSearchPolicyStandard@@)
-// sub_1408cba50: scalar deleting dtor (member dtor at +0x1e8, base dtor, optional sized free 0x240)
+// sub_1408cba50: Destroys the object; the caller's flag says whether its memory is freed too.
 CombatNavmeshSearchT* CombatNavmeshSearchT::DeletingDtor_CombatPathingGoalPolicySearch(unsigned int freeMemory /* src: GUESS (medium) */) {
     SKD_FN(1408cba50);
     CombatNavmeshSearchForSearch* search = static_cast<CombatNavmeshSearchForSearch*>(this);
@@ -5056,7 +5056,7 @@ CombatNavmeshSearchT* CombatNavmeshSearchT::Construct_1408e7270(void* arg2 /* sr
 }
 
 // sub_1408e7550  name: CombatNavmeshSearchT<CombatPathingGoalPolicyLocation,CombatPathingSearchPolicyStandard>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of AStarSearch<BSFastNavmeshTriLocation,BSFastNavmeshEdgeHandle,3>; the LE vtable of the class has the same number of slots and this function there; 21 of 21 other sourced functions in this slot have the name)
-// sub_1408e7550: calls sub_140860940(a1); if (a2 & 1) sub_1415a743c(a1, 0x218); returns a1.
+// sub_1408e7550: Destroys the object; the caller's flag says whether its memory is freed too.
 CombatNavmeshSearchT* CombatNavmeshSearchT::DeletingDtor_CombatPathingGoalPolicyLocation(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(1408e7550);
     CombatNavmeshSearchT_dtor((CombatNavmeshSearch*)this);  // src: GUESS (low)

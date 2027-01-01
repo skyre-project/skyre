@@ -98,7 +98,6 @@ TailAnimationGraphManagerHolder* TailAnimationGraphManagerHolder::Construct(char
 }
 
 // sub_140557000  name: TailAnimationGraphManagerHolder::SetManagerAsDependent  // src: LE_MAP (?SetManagerAsDependent@TailAnimationGraphManagerHolder@@EAEXAAVIAnimationGraphManagerHolder@@@Z, matched by vtable slot 0x13 of TailAnimationGraphManagerHolder)
-// sub_140557000: cloned from sub_1405570b0 (same instruction shape; address references re-pointed by shapeclone.py)
 void TailAnimationGraphManagerHolder::SetManagerAsDependent(void* queryObj /* src: GUESS (low) */) {
     SKD_FN(140557000);
     BSAnimationGraphManager* queriedObj = 0;  // src: GUESS (medium) [retyped queriedObj -> BSAnimationGraphManager: GUESS (confidence: medium), read off the code]

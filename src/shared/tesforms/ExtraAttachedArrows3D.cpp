@@ -144,7 +144,7 @@ ExtraAttachedArrows3D* ExtraAttachedArrows3D::DeletingDtor_14017b0d0(unsigned co
 }
 
 // sub_14017c330  name: ExtraAttachedArrows3D::~ExtraAttachedArrows3D  // src: COMMONLIB (vtable slot 0x0: ~ExtraAttachedArrows3D() override)
-// sub_14017c330: run sub_140189ea0 on self; if flags&1, release self (size 0x30); return self.
+// sub_14017c330: Destroys the object; the caller's flag says whether its memory is freed too.
 char* ExtraAttachedArrows3D::DeletingDtor_14017c330(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14017c330);
     ExtraAttachedArrows3D* self = this;

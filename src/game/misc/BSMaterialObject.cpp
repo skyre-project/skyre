@@ -28,7 +28,7 @@ struct EhGuard {
 }
 
 // sub_140321da0  name: BSMaterialObject::~BSMaterialObject  // src: COMMONLIB (vtable slot 0x0: virtual ~BSMaterialObject())
-// sub_140321da0: calls sub_141534110(this); if (flag & 1) sub_1415a743c(this, 0x58); returns this.
+// sub_140321da0: Destroys the object; the caller's flag says whether its memory is freed too.
 BSMaterialObject* BSMaterialObject::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140321da0);
     this->Destruct();  // BSMaterialObject::Destruct; src: GUESS (low)
@@ -39,7 +39,6 @@ BSMaterialObject* BSMaterialObject::DeletingDtor(unsigned int flags /* src: GUES
 }
 
 // sub_141534110  name: BSMaterialObject::~BSMaterialObject  // src: LE_MAP (??1BSMaterialObject@@UAE@XZ, matched by the vtables it references: BSMaterialObject)
-// BSMaterialObject teardown: reset vptr, release two refcounted ptr arrays at +0x40/+0x50, then tail teardown calls.
 void BSMaterialObject::Destruct() {
     SKD_FN(141534110);
     EhGuard guard;  // src: GUESS (medium)

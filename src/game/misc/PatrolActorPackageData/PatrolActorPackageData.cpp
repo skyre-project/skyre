@@ -227,7 +227,6 @@ struct TESObjectREFR;
 extern "C" TESObjectREFR* TESObjectREFR_GetLinkedRef(TESObjectREFR*, void*) throw(...);  // 140302050
 
 // sub_1407bc0f0  name: PatrolActorPackageData::PatrolActorPackageData  // src: LE_MAP (??0PatrolActorPackageData@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_1407bc0f0 -- PatrolActorPackageData constructor.
 void* PatrolActorPackageData::Construct() {
     SKD_FN(1407bc0f0);
     return new ((void*)this) PAPD;

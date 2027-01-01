@@ -52,7 +52,6 @@ struct Struct_1407b1690_this_1407b1690 {
 }
 
 // sub_1407b16d0  name: InputEvent::~InputEvent  // src: GUESS (confidence: medium) (writes the vtable of this class and doesn't return this, so a destructor)
-// sub_1407b16d0: InputEvent ctor - init embedded sub-object at +0x18, set vptr, return vtable.
 void* InputEvent::Construct_1407b16d0() {
     SKD_FN(1407b16d0);
     // Construct the embedded sub-object at +0x18 first.
@@ -74,7 +73,6 @@ void* InputEvent::Construct_1407b1710() {
 }
 
 // sub_1407b1740  name: InputEvent::~InputEvent  // src: GUESS (confidence: medium) (writes the vtable of this class and doesn't return this, so a destructor)
-// sub_1407b1740: InputEvent-style ctor; base-init sub-object at +0x18, set vftable at +0, return vftable.
 void** InputEvent::Construct_1407b1740() {
     SKD_FN(1407b1740);
     BSFixedString_Release(((Struct_1407b1690_this*)this)->unk18);
@@ -84,7 +82,7 @@ void** InputEvent::Construct_1407b1740() {
 }
 
 // sub_1407b1b60  name: InputEvent::~InputEvent  // src: COMMONLIB (vtable slot 0x0: virtual ~InputEvent())
-// InputEvent scalar deleting destructor: set vtable, optionally free (size 0x18), return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 InputEvent* InputEvent::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1407b1b60);
     // Install the InputEvent vtable before anything else runs.
@@ -115,7 +113,6 @@ void** InputEvent::Construct_140cfa350() {
 }
 
 // sub_140cfa3b0  name: InputEvent::~InputEvent  // src: GUESS (confidence: medium) (tears down members at +0x28 and +0x18, resets vptr to class vtable, returns it)
-// sub_140cfa3b0: InputEvent-style dtor thunk; member dtors at +0x28/+0x18, sets vptr, returns vptr.
 void** InputEvent::Destruct_140cfa3b0() {
     SKD_FN(140cfa3b0);
     // release the two BSFixedString members before the vptr is reset

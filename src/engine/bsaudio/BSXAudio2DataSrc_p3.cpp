@@ -41,7 +41,6 @@ extern "C" char DAT_141a216a0[];
 extern "C" unsigned DAT_14369a278;
 
 // sub_140cdb520  name: BSXAudio2DataSrc::BSXAudio2DataSrc  // src: FO4_PDB (BSXAudio2DataSrc::BSXAudio2DataSrc, confidence: high; stands at the same place in 3 paired functions; 3 neighbours of the same source file paired; size 0.64; callees same 0, other 2)
-// sub_140cdb520: BSXAudio2DataSrc default constructor
 BSXAudio2DataSrc* BSXAudio2DataSrc::Construct() {
     SKD_FN(140cdb520);
     *(uint64_t*)&this->_refCount = 0;

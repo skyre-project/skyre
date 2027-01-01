@@ -41,7 +41,6 @@ extern "C" char* DAT_1432303b8;
 extern "C" char* DAT_1431a57c8;
 
 // sub_1402a35b0  name: ImageSpaceModifierInstanceForm::ImageSpaceModifierInstanceForm  // src: FO4_PDB (ImageSpaceModifierInstanceForm::ImageSpaceModifierInstanceForm, vtref sim 0.80)
-// sub_1402a35b0 -- ImageSpaceModifierInstanceForm ctor
 ImageSpaceModifierInstanceForm* ImageSpaceModifierInstanceForm::Construct_1402a35b0(TESImageSpaceModifier* imod /* src: GUESS (high) */, float age /* src: GUESS (high) */, float strength /* src: GUESS (high) */, NiAVObject* target /* src: GUESS (high) */) {
     SKD_FN(1402a35b0);
     NiObject_ctor(this);  // base class ctor runs first

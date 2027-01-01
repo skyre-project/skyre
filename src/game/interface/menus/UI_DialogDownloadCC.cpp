@@ -269,7 +269,6 @@ static __forceinline void RegisterListener(
 }
 
 // sub_141610680  name: UI_DialogDownloadCC::~UI_DialogDownloadCC  // src: GUESS (confidence: medium) (resets vtable, frees entry array at +0xC0, then tail-calls base cleanup)
-// UI_DialogDownloadCC teardown: reset vtable, release entry array at +0xC0, tail-call base cleanup.
 long long UI_DialogDownloadCC::Destruct() {
     SKD_FN(141610680);
     *(void**)this = UI_DialogDownloadCC_vftable;  // install UI_DialogDownloadCC vtable

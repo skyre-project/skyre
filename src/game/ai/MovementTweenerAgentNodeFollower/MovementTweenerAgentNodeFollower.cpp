@@ -81,7 +81,6 @@ struct RefTransform {
 }
 
 // sub_1407ab410  name: MovementTweenerAgentNodeFollower::MovementTweenerAgentNodeFollower  // src: FO4_PDB (??0MovementTweenerAgentNodeFollower@@QEAA@XZ, matched within its source file (tools: small pool), confidence: medium: score 11.6, gap 7.1)
-// sub_1407ab410: MovementTweenerAgentNodeFollower ctor (base ctor, vptr stores, zero fields, member ctor at +0x40)
 MovementTweenerAgentNodeFollower* MovementTweenerAgentNodeFollower::Construct_1407ab410() {
     SKD_FN(1407ab410);
     // base (MovementTweenerAgent) ctor runs first

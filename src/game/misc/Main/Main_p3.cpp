@@ -1250,7 +1250,6 @@ struct Vec3 {
 }
 
 // sub_140652600  name: Main::~Main  // src: EXE (stores the vtables Main -> BSTEventSink<PositionPlayerEvent> into its object in this order (RTTI))
-// sub_140652600: Main::~Main destructor
 void Main::Destruct_140652600() {
     SKD_FN(140652600);
     MainObj* self = (MainObj*)this;

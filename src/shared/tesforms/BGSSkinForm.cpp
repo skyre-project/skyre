@@ -87,7 +87,7 @@ TESObjectARMO* BGSSkinForm::InitComponent(TESForm* form /* src: GUESS (medium) *
 }
 
 // sub_1401dbab0  name: BGSSkinForm::~BGSSkinForm  // src: COMMONLIB (vtable slot 0x0: ~BGSSkinForm() override)
-// sub_1401dbab0: BaseFormComponent scalar deleting dtor (sets vptr, conditional free of 0x10 bytes, returns this)
+// sub_1401dbab0: Destroys the object; the caller's flag says whether its memory is freed too.
 BGSSkinForm* BGSSkinForm::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1401dbab0);
     *(char**)this = BaseFormComponent_vftable;

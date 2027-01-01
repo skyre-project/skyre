@@ -105,7 +105,7 @@ void** ExtraFollowerSwimBreadcrumbs::Destruct() {
 }
 
 // sub_14018f250  name: ExtraFollowerSwimBreadcrumbs::~ExtraFollowerSwimBreadcrumbs  // src: COMMONLIB (vtable slot 0x0: virtual ~ExtraFollowerSwimBreadcrumbs())
-// ExtraFollowerSwimBreadcrumbs scalar deleting dtor: free list at +0x28, base dtor, optional free(this,0x38)
+// Destroys the object; the caller's flag says whether its memory is freed too.
 ExtraFollowerSwimBreadcrumbs* ExtraFollowerSwimBreadcrumbs::DeletingDtor(unsigned int freeSelf /* src: GUESS (medium) */) {
     SKD_FN(14018f250);
     ExtraFollowerSwimBreadcrumbs* self = this;  // src: GUESS (high)
@@ -130,7 +130,6 @@ ExtraFollowerSwimBreadcrumbs* ExtraFollowerSwimBreadcrumbs::DeletingDtor(unsigne
 }
 
 // sub_140186fd0  name: ExtraFollowerSwimBreadcrumbs::ExtraFollowerSwimBreadcrumbs  // src: LE_MAP (??0ExtraFollowerSwimBreadcrumbs@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_140186fd0: ExtraFollowerSwimBreadcrumbs constructor
 ExtraFollowerSwimBreadcrumbs* ExtraFollowerSwimBreadcrumbs::Construct_140186fd0() {
     SKD_FN(140186fd0);
     (*(void**)this) = vtbl_1417ed590;

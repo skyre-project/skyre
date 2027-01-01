@@ -33,7 +33,6 @@ extern "C" void BSTArray_BSPathingGoal_BSTArrayHeapAllocator_dtor(void* a);  // 
 extern "C" char DAT_1418df7b8[];
 
 // sub_1404f60c0  name: PathingRequestFlyHover::PathingRequestFlyHover  // src: LE_MAP (??0PathingRequestFlyHover@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// PathingRequestFlyHover ctor: base init, vtable, float fields at +0x128/+0x130, members at +0x138 and +0x148
 PathingRequestFlyHover* PathingRequestFlyHover::Construct() {
     SKD_FN(1404f60c0);
     // base ctor first, then overwrite the vtable slot with the Hover one

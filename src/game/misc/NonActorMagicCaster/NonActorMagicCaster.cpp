@@ -260,7 +260,6 @@ NonActorMagicCaster* NonActorMagicCaster::DeletingDtor(unsigned int deleteFlag /
 }
 
 // sub_1405d8d20  name: NonActorMagicCaster::NonActorMagicCaster  // src: LE_MAP (??0NonActorMagicCaster@@QAE@XZ, matched within its source file (tools: small pool), confidence: medium: score 13.8, gap 6.6)
-// sub_1405d8d20: NonActorMagicCaster-style ctor; base init at +0, member init at +0x10, zero fields, returns this.
 Struct_1405d8d20* NonActorMagicCaster::Construct_1405d8d20() {
     SKD_FN(1405d8d20);
     Struct_1405d8d20* self /* src: GUESS (medium) */ = (Struct_1405d8d20*)this;
@@ -275,7 +274,6 @@ Struct_1405d8d20* NonActorMagicCaster::Construct_1405d8d20() {
 }
 
 // sub_1405d8d90  name: NonActorMagicCaster::NonActorMagicCaster  // src: LE_MAP (??0NonActorMagicCaster@@QAE@PAVTESObjectREFR@@@Z, matched within its source file (tools: small pool), confidence: medium: score 14.5, gap 7.5)
-// NonActorMagicCaster ctor (sub_1405d8d90): stores vtables, runs embedded base ctor, sets fields at +0x58/+0x60.
 Struct_1405d8d90* NonActorMagicCaster::Construct_1405d8d90(TESObjectREFR* owner /* src: GUESS (low) */) {
     SKD_FN(1405d8d90);
     // primary vtable first, then clear the field at +0x8 before the embedded base is built

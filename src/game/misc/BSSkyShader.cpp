@@ -231,7 +231,7 @@ unsigned int BSSkyShader::SetupTechnique_141552280(unsigned int techniqueID /* s
 }
 
 // sub_141552ef0  name: BSSkyShader::`scalar deleting destructor'  // src: FO4_PDB (BSSkyShader::`scalar deleting destructor', vtinherit sim 0.76)
-// BSSkyShader deleting destructor: reset vtables, clear global, call base dtor, optionally free
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BSSkyShader* BSSkyShader::DeletingDtor(unsigned flags) {
     SKD_FN(141552ef0);
     // Reset each vtable slot to this class's vtable pointers before the base dtor runs

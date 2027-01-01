@@ -123,7 +123,6 @@ void MainMenu::InvokeFadeIn() {
 }
 
 // sub_140959b90  name: MainMenu::OpenCreationClubMenu  // src: GUESS (confidence: medium) (builds a "$CONTINUE" MessageBoxData with a BNET connect-error string, then queues it; the early path)
-// sub_140959b90: MainMenu::OpenCreationClubMenu
 void MainMenu::OpenCreationClubMenu() {
     SKD_FN(140959b90);
     long long menuState /* src: GUESS (low) */ = (long long)this;

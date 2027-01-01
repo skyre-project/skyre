@@ -135,7 +135,6 @@ struct ScrapElem1410ba660 : ScrapVtbl1410ba660, ScrapElemTail1410ba660 {};
 }
 
 // sub_1410ba660  name: bhkRagdollLimitsConstraint::KillCinfo  // src: LE_MAP (by vtable slot, confidence: high: slot 0x2b of bhkSerializable; 4 of 4 other sourced functions in this slot have the name)
-// sub_1410ba660: cloned from sub_1410b8a30 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_1410ba660: TLS-tagged release of the object held at +0x18 (guarded by a2), then clear +0x18.
 // body: MUDCRAB (leaves/ScopedScrapDtor.cpp)
 void bhkRagdollLimitsConstraint::KillCinfo(bool releaseSerializable /* src: GUESS (low) */) {

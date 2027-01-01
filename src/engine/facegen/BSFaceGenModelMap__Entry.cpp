@@ -9,7 +9,7 @@ extern "C" char DAT_1417fffb8[];
 extern "C" long DAT_14331c620;
 
 // sub_140436b90  name: BSFaceGenModelMap::Entry::`scalar deleting destructor'  // src: LE_MAP (??_GEntry@BSFaceGenModelMap@@UAEPAXI@Z, matched by vtable slot 0x0 of BSFaceGenModelMap::Entry; was: BSFaceGenModelMap::Entry::~Entry (src: FNV_XBOX_PDB))
-// Scalar deleting dtor: release ref at +0x10, reset vtable, dec global, free 0x20 block if flag bit0.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BSFaceGenModelMap__Entry* BSFaceGenModelMap__Entry::Destruct_140436b90(char flags /* src: GUESS (high) */) {
     SKD_FN(140436b90);
     // Drop the held ref; the last holder runs its release (vtable slot 1).

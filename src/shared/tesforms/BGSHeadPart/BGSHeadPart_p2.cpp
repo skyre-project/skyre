@@ -24,7 +24,7 @@ extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 
 // sub_140390e30  name: BGSHeadPart::~BGSHeadPart  // src: COMMONLIB (vtable slot 0x0: ~BGSHeadPart() override)
-// sub_140390e30: BGSHeadPart ctor/deleting-dtor; resets vtables, tears down members, frees if flags&1.
+// sub_140390e30: Destroys the object; the caller's flag says whether its memory is freed too.
 BGSHeadPart* BGSHeadPart::DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */) {
     SKD_FN(140390e30);
     char* entry;  // src: GUESS (medium) (stride cursor; its first qword is a vtable)

@@ -20,7 +20,7 @@ extern "C" int DAT_143337898;
 extern "C" char bhkWorld_RemovePhantom(bhkSerializable*, void*);  // 14104a6e0
 
 // sub_1402f9400  name: bhkPhantom::~bhkPhantom  // src: COMMONLIB (vtable slot 0x0: ~bhkPhantom() override)
-// sub_1402f9400: calls sub_141083220; if (a2 & 1) calls sub_1415a743c(a1, 0x30); returns a1.
+// sub_1402f9400: Destroys the object; the caller's flag says whether its memory is freed too.
 bhkPhantom* bhkPhantom::DeletingDtor_1402f9400(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1402f9400);
     bhkPhantom_dtor_83220(this);  // src: GUESS (low)

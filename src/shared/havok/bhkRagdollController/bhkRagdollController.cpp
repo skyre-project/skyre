@@ -642,7 +642,6 @@ __forceinline RagdollState::RagdollState(NiNode* source, NiAVObject* actor, cons
 
 // sub_14106c040  name: bhkRagdollController::bhkRagdollController  // src: LE_MAP (??0bhkRagdollController@@QAE@PAVNiAVObject@@0PBD@Z, matched by call graph: the one unmatched caller of a matched callee)
 // locals: src: GUESS (confidence: medium) (named from their use)
-// sub_14106c040: bhkRagdollController constructor
 bhkRagdollController* bhkRagdollController::Construct_14106c040(NiNode* source /* src: GUESS (low) */, void* actor /* src: GUESS (low) */, void* extra /* src: GUESS (low) */) throw(...) {
     SKD_FN(14106c040);
     ((RagdollState*)this)->RagdollState::RagdollState(source, (NiAVObject*)actor, (const char*)extra);

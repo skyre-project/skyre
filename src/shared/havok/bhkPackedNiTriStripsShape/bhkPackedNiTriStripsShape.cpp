@@ -380,7 +380,7 @@ unsigned bhkPackedNiTriStripsShape::KillCinfo(bool releaseSerializable /* src: G
 }
 
 // sub_14108c860  name: bhkPackedNiTriStripsShape::~bhkPackedNiTriStripsShape  // src: FNV_XBOX_PDB (vtable slot 0x0 of bhkPackedNiTriStripsShape, by order between named slots)
-// bhkPackedNiTriStripsShape scalar deleting dtor (sub_14108c860)
+// Destroys the object; the caller's flag says whether its memory is freed too.
 bhkPackedNiTriStripsShape* bhkPackedNiTriStripsShape::DeletingDtor_14108c860(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14108c860);
     *(void**)this = bhkPackedNiTriStripsShape_vftable;

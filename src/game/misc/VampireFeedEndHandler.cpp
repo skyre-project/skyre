@@ -38,7 +38,7 @@ char VampireFeedEndHandler::executeHandler_cf4a0(Struct_1407cf4a0* ref /* src: G
 }
 
 // sub_1407d4720  name: VampireFeedEndHandler::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of IHandlerFunctor<Actor,BSFixedStringCI>; 21 of 21 other sourced functions in this slot have the name)
-// IHandlerFunctor<Actor,BSFixedStringCI> scalar deleting dtor: set vtable, optionally free (size 0x10), return this.
+// Destroys the handler; the caller's flag says whether its memory is freed too.
 void* VampireFeedEndHandler::DeletingDtor(unsigned int flag /* src: GUESS (high) */) {
     SKD_FN(1407d4720);
     VampireFeedEndHandler* self = this;

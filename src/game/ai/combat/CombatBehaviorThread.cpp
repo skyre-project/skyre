@@ -1202,7 +1202,6 @@ void CombatBehaviorThread::Update() {
 }
 
 // sub_1408d13e0  name: CombatBehaviorThread::TryAscend  // src: GUESS (confidence: low) (TLS context fetch, handle resolve via BSPointerHandle::get, then conditional call to CombatBehaviorT)
-// sub_1408d13e0: cloned from sub_1408d2280 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_1408d13e0: TLS context fetch, helper calls, guarded refcount release, conditional cleanup calls.
 // static
 void CombatBehaviorThread::TryAscend() {

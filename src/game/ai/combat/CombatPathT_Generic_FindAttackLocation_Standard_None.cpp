@@ -205,7 +205,6 @@ long long CombatPathT_Generic_FindAttackLocation_Standard_None::LoadGame_1408906
     return status;  // src: GUESS (low)
 }
 // sub_140890840  name: CombatPathT<CombatPathRequestGeneric<CombatPathingGoalPolicyFindAttackLocation,CombatPathingSearchPolicyStandard>,CombatPathDestinationNone>::StartRequest  // src: LE_MAP (by vtable slot, confidence: high: slot 0x9 of CombatPath; the LE vtable of the class has the same number of slots and this function there; 6 of 6 other sourced functions in this slot have the name)
-// sub_140890840: cloned from sub_1408940d0 (same instruction shape; address references re-pointed by shapeclone.py)
 unsigned int CombatPathT_Generic_FindAttackLocation_Standard_None::RefreshTargetActor() {
     SKD_FN(140890840);
     ObjRel g;  // src: GUESS (low) scope guard releasing the held target on exit
@@ -365,7 +364,7 @@ struct PathDtor_140890c50 : PathBase_140890c50 {
 };
 }
 
-// sub_140890c50: scalar deleting destructor (vptr, base/member dtors, optional sized delete 0xA0)
+// sub_140890c50: Destroys the object; the caller's flag says whether its memory is freed too.
 // body: MUDCRAB (unmapped/support/Obj890c50.cpp)
 unsigned long long* CombatPathT_Generic_FindAttackLocation_Standard_None::Destruct_140890c50(unsigned int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(140890c50);

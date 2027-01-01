@@ -29,7 +29,7 @@ char ChairFurnitureExitHandler::executeHandler(Actor* actor /* src: GUESS (mediu
 }
 
 // sub_1407d3c10  name: ChairFurnitureExitHandler::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IHandlerFunctor<Actor,BSFixedStringCI>; the LE vtable of the class has the same number of slots and this function there; 21 of 21 other sourced functions in this slot have the name)
-// IHandlerFunctor<Actor,BSFixedStringCI> scalar deleting dtor: set vptr, optionally sized-delete (16 bytes).
+// Destroys the handler; the caller's flag says whether its memory is freed too.
 ChairFurnitureExitHandler* ChairFurnitureExitHandler::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1407d3c10);
     // Install the functor's vtable pointer before any deletion.

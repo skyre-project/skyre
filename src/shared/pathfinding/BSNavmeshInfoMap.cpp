@@ -157,7 +157,7 @@ struct EhGuard {
 }
 
 // sub_1411f01d0  name: BSNavmeshInfoMap::~BSNavmeshInfoMap  // src: COMMONLIB (vtable slot 0x0: virtual ~BSNavmeshInfoMap())
-// BSNavmeshInfoMap ctor/scalar-dtor: set vptr, clear global, optionally free (flag bit 0).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BSNavmeshInfoMap* BSNavmeshInfoMap::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1411f01d0);
     *(void**)this = BSNavmeshInfoMap_vftable;

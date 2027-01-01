@@ -64,7 +64,7 @@ BGSTypedItem* BGSTypedItem::DeletingDtor_BGSAIWorldLocationInteriorCell(unsigned
 }
 
 // sub_140449660  name: BGSTypedItem<BGSAIWorldLocationPointRadius,BGSAIWorldLocation>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IAIWorldLocation; the LE vtable of the class has the same number of slots and this function there; 2 of 2 other sourced functions in this slot have the name)
-// IAIWorldLocation scalar deleting dtor: set vptr, conditionally free(this, 8).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BGSTypedItem* BGSTypedItem::DeletingDtor_BGSAIWorldLocationPointRadius(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140449660);
     // bit 0 of the flags requests freeing the object's storage
@@ -94,7 +94,7 @@ BGSTypedItem* BGSTypedItem::DeletingDtor_BGSProcedureDialogueExecState(unsigned 
 }
 
 // sub_1404580e0  name: BGSTypedItem<BGSProcedureDoneExecState,IProcedureTreeExecState>::`scalar deleting destructor'  // src: FO4_PDB (BGSTypedItem<BGSProcedureDoneExecState,IProcedureTreeExecState>::`scalar deleting destructor', vtable sim 0.73)
-// Scalar deleting destructor for IProcedureTreeExecState: set vtable, free if flag bit0 set, return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BGSTypedItem* BGSTypedItem::DeletingDtor_BGSProcedureDoneExecState(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1404580e0);
     *((void**)this) = IProcedureTreeExecState_vftable;
@@ -104,7 +104,7 @@ BGSTypedItem* BGSTypedItem::DeletingDtor_BGSProcedureDoneExecState(unsigned int 
 }
 
 // sub_140458110  name: BGSTypedItem<BGSProcedureEatExecState,IProcedureTreeExecState>::`scalar deleting destructor'  // src: FO4_PDB (BGSTypedItem<BGSProcedureEatExecState,IProcedureTreeExecState>::`scalar deleting destructor', vtable sim 0.73)
-// Scalar deleting destructor for IProcedureTreeExecState: set vtable, conditionally free 8-byte object.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BGSTypedItem* BGSTypedItem::DeletingDtor_BGSProcedureEatExecState(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140458110);
     *(char**)this = IProcedureTreeExecState_vftable;
@@ -115,7 +115,7 @@ BGSTypedItem* BGSTypedItem::DeletingDtor_BGSProcedureEatExecState(unsigned int d
 }
 
 // sub_140458140  name: BGSTypedItem<BGSProcedureFindExecState,IProcedureTreeExecState>::`scalar deleting destructor'  // src: FO4_PDB (BGSTypedItem<BGSProcedureFindExecState,IProcedureTreeExecState>::`scalar deleting destructor', vtable sim 0.73)
-// sub_140458140: IProcedureTreeExecState scalar deleting dtor (vtable store; if (flags&1) free(this, 8); return this)
+// sub_140458140: Destroys the object; the caller's flag says whether its memory is freed too.
 BGSTypedItem* BGSTypedItem::DeletingDtor_BGSProcedureFindExecState(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140458140);
     *((void**)this) = IProcedureTreeExecState_vftable;
@@ -136,7 +136,7 @@ BGSTypedItem* BGSTypedItem::DeletingDtor_BGSProcedureGuardExecState(unsigned int
 }
 
 // sub_1404581a0  name: BGSTypedItem<BGSProcedureHoldPositionExecState,IProcedureTreeExecState>::`scalar deleting destructor'  // src: FO4_PDB (BGSTypedItem<BGSProcedureHoldPositionExecState,IProcedureTreeExecState>::`scalar deleting destructor', vtable sim 0.73)
-// IProcedureTreeExecState scalar deleting dtor: set vtable, conditionally free(this, 8)
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BGSTypedItem* BGSTypedItem::DeletingDtor_BGSProcedureHoldPositionExecState(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1404581a0);
     *(void**)this = IProcedureTreeExecState_vftable;
@@ -147,7 +147,7 @@ BGSTypedItem* BGSTypedItem::DeletingDtor_BGSProcedureHoldPositionExecState(unsig
 }
 
 // sub_1404581d0  name: BGSTypedItem<BGSProcedureKeepAnEyeOnExecState,IProcedureTreeExecState>::`scalar deleting destructor'  // src: FO4_PDB (BGSTypedItem<BGSProcedureKeepAnEyeOnExecState,IProcedureTreeExecState>::`scalar deleting destructor', vtable sim 0.73)
-// sub_1404581d0: IProcedureTreeExecState scalar deleting dtor (vptr store, optional free of size 8, return this)
+// sub_1404581d0: Destroys the object; the caller's flag says whether its memory is freed too.
 BGSTypedItem* BGSTypedItem::DeletingDtor_BGSProcedureKeepAnEyeOnExecState(unsigned int freeFlags /* src: GUESS (medium) */) {
     SKD_FN(1404581d0);
     *(void**)this = IProcedureTreeExecState_vftable;
@@ -166,7 +166,7 @@ BGSTypedItem* BGSTypedItem::DeletingDtor_BGSProcedureSayExecState(unsigned int f
 }
 
 // sub_140458230  name: BGSTypedItem<BGSProcedureTreeRandom,BGSProcedureTreeBranch>::`scalar deleting destructor'  // src: FO4_PDB (BGSTypedItem<BGSProcedureTreeRandom,BGSProcedureTreeBranch>::`scalar deleting destructor', tufill sim 0.74)
-// sub_140458230: calls sub_14048a880; if (flag & 1) calls sub_1415a743c(this, 0x30); returns this.
+// sub_140458230: Destroys the object; the caller's flag says whether its memory is freed too.
 BGSTypedItem* BGSTypedItem::DeletingDtor_BGSProcedureTreeRandom(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140458230);
     ((BGSProcedureTreeBranch*)this)->Destruct();  // src: GUESS (low)
@@ -239,7 +239,7 @@ BGSTypedItem* BGSTypedItem::DeletingDtor_BGSProcedureTreeSequenceExecState(unsig
 }
 
 // sub_140458370  name: BGSTypedItem<BGSProcedureTreeSimultaneous,BGSProcedureTreeBranch>::`scalar deleting destructor'  // src: FO4_PDB (BGSTypedItem<BGSProcedureTreeSimultaneous,BGSProcedureTreeBranch>::`scalar deleting destructor', tufill sim 0.74)
-// sub_140458370: calls sub_14048a880(this); if (flags & 1) sub_1415a743c(this, 0x30); returns this.
+// sub_140458370: Destroys the object; the caller's flag says whether its memory is freed too.
 BGSTypedItem* BGSTypedItem::DeletingDtor_BGSProcedureTreeSimultaneous(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140458370);
     ((BGSProcedureTreeBranch*)this)->Destruct();  // src: GUESS (low)
@@ -281,7 +281,7 @@ BGSTypedItem* BGSTypedItem::DeletingDtor_BGSProcedureTreeStackedExecState(unsign
 }
 
 // sub_140458480  name: BGSTypedItem<BGSProcedureWaitExecState,IProcedureTreeExecState>::`scalar deleting destructor'  // src: FO4_PDB (BGSTypedItem<BGSProcedureWaitExecState,IProcedureTreeExecState>::`scalar deleting destructor', vtable sim 0.73)
-// sub_140458480: IProcedureTreeExecState scalar deleting destructor (vtable store, optional sized free of 8 bytes)
+// sub_140458480: Destroys the object; the caller's flag says whether its memory is freed too.
 BGSTypedItem* BGSTypedItem::DeletingDtor_BGSProcedureWaitExecState(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140458480);
     ((void**)this)[0] = IProcedureTreeExecState_vftable;
@@ -291,7 +291,7 @@ BGSTypedItem* BGSTypedItem::DeletingDtor_BGSProcedureWaitExecState(unsigned int 
 }
 
 // sub_14045ebf0  name: BGSTypedItem<BGSProcedureAcquireExecState,IProcedureTreeExecState>::`scalar deleting destructor'  // src: FO4_PDB (BGSTypedItem<BGSProcedureAcquireExecState,IProcedureTreeExecState>::`scalar deleting destructor', vtable sim 0.73)
-// IProcedureTreeExecState scalar deleting destructor: set vptr, optionally free (size 8), return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BGSTypedItem* BGSTypedItem::DeletingDtor_BGSProcedureAcquireExecState(unsigned int deleteFlag /* src: GUESS (medium) */) {
     SKD_FN(14045ebf0);
     // Reset the vtable pointer to IProcedureTreeExecState before any free.
@@ -321,7 +321,7 @@ BGSTypedItem* BGSTypedItem::DeletingDtor_BGSProcedureDialogueActivateExecState(u
 }
 
 // sub_140467cd0  name: BGSTypedItem<BGSProcedureEscortExecState,IProcedureTreeExecState>::`scalar deleting destructor'  // src: FO4_PDB (BGSTypedItem<BGSProcedureEscortExecState,IProcedureTreeExecState>::`scalar deleting destructor', vtable sim 0.73)
-// IProcedureTreeExecState scalar deleting destructor: set vptr, optionally free (sized 8).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BGSTypedItem* BGSTypedItem::DeletingDtor_BGSProcedureEscortExecState(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140467cd0);
     *((void**)this) = IProcedureTreeExecState_vftable;
@@ -331,7 +331,7 @@ BGSTypedItem* BGSTypedItem::DeletingDtor_BGSProcedureEscortExecState(unsigned in
 }
 
 // sub_14046d0f0  name: BGSTypedItem<BGSProcedureFleeExecState,IProcedureTreeExecState>::`scalar deleting destructor'  // src: FO4_PDB (BGSTypedItem<BGSProcedureFleeExecState,IProcedureTreeExecState>::`scalar deleting destructor', vtable sim 0.73)
-// sub_14046d0f0: IProcedureTreeExecState scalar deleting destructor (vptr store; free(this,8) if flags&1)
+// sub_14046d0f0: Destroys the object; the caller's flag says whether its memory is freed too.
 BGSTypedItem* BGSTypedItem::DeletingDtor_BGSProcedureFleeExecState(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(14046d0f0);
     // Store the IProcedureTreeExecState vtable pointer before the optional free.
@@ -352,7 +352,7 @@ BGSTypedItem* BGSTypedItem::DeletingDtor_BGSProcedureFlightGrabExecState(unsigne
 }
 
 // sub_140472430  name: BGSTypedItem<BGSProcedureFollowExecState,IProcedureTreeExecState>::`scalar deleting destructor'  // src: FO4_PDB (BGSTypedItem<BGSProcedureFollowExecState,IProcedureTreeExecState>::`scalar deleting destructor', vtable sim 0.73)
-// IProcedureTreeExecState scalar deleting dtor: set vtable; if (flags & 1) free(this, 8); return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BGSTypedItem* BGSTypedItem::DeletingDtor_BGSProcedureFollowExecState(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140472430);
     *(void**)this = IProcedureTreeExecState_vftable;
@@ -384,7 +384,7 @@ BGSTypedItem* BGSTypedItem::DeletingDtor_BGSProcedureLockUnlockExecState(unsigne
 }
 
 // sub_140479000  name: BGSTypedItem<BGSProcedureOrbitExecState,IProcedureTreeExecState>::`scalar deleting destructor'  // src: FO4_PDB (BGSTypedItem<BGSProcedureOrbitExecState,IProcedureTreeExecState>::`scalar deleting destructor', vtable sim 0.73)
-// IProcedureTreeExecState scalar deleting dtor: set vptr, optional sized free, return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BGSTypedItem* BGSTypedItem::DeletingDtor_BGSProcedureOrbitExecState(unsigned int flags) {
     SKD_FN(140479000);
     *((void**)this) = IProcedureTreeExecState_vftable;
@@ -395,7 +395,7 @@ BGSTypedItem* BGSTypedItem::DeletingDtor_BGSProcedureOrbitExecState(unsigned int
 }
 
 // sub_14047c910  name: BGSTypedItem<BGSProcedurePatrolExecState,IProcedureTreeExecState>::`scalar deleting destructor'  // src: FO4_PDB (BGSTypedItem<BGSProcedurePatrolExecState,IProcedureTreeExecState>::`scalar deleting destructor', vtable sim 0.73)
-// IProcedureTreeExecState scalar deleting dtor: set vptr, conditionally free (size 8), return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BGSTypedItem* BGSTypedItem::DeletingDtor_BGSProcedurePatrolExecState(unsigned int deleteFlag /* src: GUESS (medium) */) {
     SKD_FN(14047c910);
     *(void**)this = IProcedureTreeExecState_vftable;
@@ -437,7 +437,7 @@ BGSTypedItem* BGSTypedItem::DeletingDtor_BGSProcedureSitSleepExecState(unsigned 
 }
 
 // sub_140489f40  name: BGSTypedItem<BGSProcedureTravelExecState,IProcedureTreeExecState>::`scalar deleting destructor'  // src: FO4_PDB (BGSTypedItem<BGSProcedureTravelExecState,IProcedureTreeExecState>::`scalar deleting destructor', vtable sim 0.73)
-// IProcedureTreeExecState scalar deleting dtor: set vptr; if (flags & 1) free(this, 8); return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BGSTypedItem* BGSTypedItem::DeletingDtor_BGSProcedureTravelExecState(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140489f40);
     // store vtable pointer for IProcedureTreeExecState
@@ -460,7 +460,7 @@ BGSTypedItem* BGSTypedItem::Destruct_14048cf10(char flags /* src: GUESS (low) */
 }
 
 // sub_14048eb90  name: BGSTypedItem<BGSProcedureUseIdleMarkerExecState,IProcedureTreeExecState>::`scalar deleting destructor'  // src: FO4_PDB (BGSTypedItem<BGSProcedureUseIdleMarkerExecState,IProcedureTreeExecState>::`scalar deleting destructor', vtable sim 0.73)
-// IProcedureTreeExecState scalar deleting dtor: set vtable, conditionally sized-delete (size 8).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BGSTypedItem* BGSTypedItem::DeletingDtor_BGSProcedureUseIdleMarkerExecState(unsigned int deleteFlag /* src: GUESS (high) */) {
     SKD_FN(14048eb90);
     *(void**)this = IProcedureTreeExecState_vftable;  // install IProcedureTreeExecState vtable
@@ -470,7 +470,7 @@ BGSTypedItem* BGSTypedItem::DeletingDtor_BGSProcedureUseIdleMarkerExecState(unsi
 }
 
 // sub_140490f80  name: BGSTypedItem<BGSProcedureUseMagicExecState,IProcedureTreeExecState>::`scalar deleting destructor'  // src: FO4_PDB (BGSTypedItem<BGSProcedureUseMagicExecState,IProcedureTreeExecState>::`scalar deleting destructor', vtable sim 0.73)
-// IProcedureTreeExecState scalar deleting destructor: set vptr, free if flags&1, return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BGSTypedItem* BGSTypedItem::DeletingDtor_BGSProcedureUseMagicExecState(unsigned int flags) {
     SKD_FN(140490f80);
     *(void**)this = IProcedureTreeExecState_vftable;
@@ -489,7 +489,7 @@ BGSTypedItem* BGSTypedItem::DeletingDtor_BGSProcedureUseWeaponExecState(unsigned
 }
 
 // sub_140496110  name: BGSTypedItem<BGSProcedureWanderExecState,IProcedureTreeExecState>::`scalar deleting destructor'  // src: FO4_PDB (BGSTypedItem<BGSProcedureWanderExecState,IProcedureTreeExecState>::`scalar deleting destructor', vtable sim 0.73)
-// sub_140496110: IProcedureTreeExecState scalar deleting dtor (sets vftable; if (flags&1) sized free(this,8))
+// sub_140496110: Destroys the object; the caller's flag says whether its memory is freed too.
 BGSTypedItem* BGSTypedItem::DeletingDtor_BGSProcedureWanderExecState(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140496110);
     *((void**)this) = IProcedureTreeExecState_vftable;

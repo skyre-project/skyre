@@ -10,7 +10,7 @@ struct Main;
 extern "C" Main* DAT_143230530;
 
 // sub_140600a50  name: BNETSystem::ModsChanged_ConfirmResetCallback::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of IMessageBoxCallback; 17 of 17 other sourced functions in this slot have the name)
-// IMessageBoxCallback scalar deleting destructor: set vftable, optionally free (size 0x10), return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BNETSystem__ModsChanged_ConfirmResetCallback* BNETSystem__ModsChanged_ConfirmResetCallback::Destruct_140600a50(char flags /* src: GUESS (medium) */) {
     SKD_FN(140600a50);
     *(void**)this = IMessageBoxCallback_vftable;

@@ -632,7 +632,7 @@ void CombatPathingRequestGeneric::LoadGame_CombatPathingGoalPolicyFlankDistant(B
 }
 
 // sub_140894750  name: CombatPathingRequestGeneric<CombatPathingGoalPolicyFlankDistant,CombatPathingSearchPolicyStandard>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BSPathingRequest; the LE vtable of the class has the same number of slots and this function there; 18 of 18 other sourced functions in this slot have the name)
-// sub_140894750: call sub_1408e4de0(a1); if (a2 & 1) sub_1415a743c(a1, 0x148); return a1
+// sub_140894750: Destroys the object; the caller's flag says whether its memory is freed too.
 CombatPathingRequestGeneric* CombatPathingRequestGeneric::DeletingDtor_CombatPathingGoalPolicyFlankDistant(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140894750);
     this->CombatPathingRequest::Destruct();  // src: GUESS (low)
@@ -786,7 +786,7 @@ __int64 CombatPathingRequestGeneric::LoadGame_CombatPathingGoalPolicyFlee(BGSLoa
 }
 
 // sub_1408a4a90  name: CombatPathingRequestGeneric<CombatPathingGoalPolicyFlee,CombatPathingSearchPolicyStandard>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BSPathingRequest; the LE vtable of the class has the same number of slots and this function there; 18 of 18 other sourced functions in this slot have the name)
-// sub_1408a4a90: calls sub_1408e4de0(a1); if (a2 & 1) sub_1415a743c(a1, 0x140); returns a1.
+// sub_1408a4a90: Destroys the object; the caller's flag says whether its memory is freed too.
 CombatPathingRequestGeneric* CombatPathingRequestGeneric::DeletingDtor_CombatPathingGoalPolicyFlee(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1408a4a90);
     // destroys the CombatPathingRequest base (sub_1408e4de0 = ~CombatPathingRequest)
@@ -990,7 +990,7 @@ long long CombatPathingRequestGeneric::LoadGame_CombatPathingGoalPolicyExitWater
 }
 
 // sub_1408c0220  name: CombatPathingRequestGeneric<CombatPathingGoalPolicyExitWater,CombatPathingSearchPolicyStandard>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BSPathingRequest; the LE vtable of the class has the same number of slots and this function there; 18 of 18 other sourced functions in this slot have the name)
-// sub_1408c0220: call sub_1408e4de0(p); if (flags & 1) sub_1415a743c(p, 0x140); return p.
+// sub_1408c0220: Destroys the object; the caller's flag says whether its memory is freed too.
 CombatPathingRequestGeneric* CombatPathingRequestGeneric::DeletingDtor_CombatPathingGoalPolicyExitWater(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1408c0220);
     this->CombatPathingRequest::Destruct();  // src: GUESS (low)
@@ -1150,7 +1150,7 @@ long long CombatPathingRequestGeneric::SaveGame_CombatPathingGoalPolicySearchWan
 }
 
 // sub_1408cce30  name: CombatPathingRequestGeneric<CombatPathingGoalPolicySearchWander,CombatPathingSearchPolicyStandard>::`scalar deleting destructor'  // src: LE_MAP (??_G?$CombatPathingRequestGeneric@VCombatPathingGoalPolicySearchWander@@VCombatPathingSearchPolicyStandard@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$CombatPathingRequestGeneric@VCombatPathingGoalPolicySearchWander@@VCombatPathingSearchPolicyStandard@@)
-// sub_1408cce30: scalar-deleting-style teardown of sub-object at +0x118, then base teardown; frees (size 0x158) if flag bit0 set; returns this.
+// sub_1408cce30: Destroys the object; the caller's flag says whether its memory is freed too.
 CombatPathingRequestGeneric* CombatPathingRequestGeneric::DeletingDtor_CombatPathingGoalPolicySearchWander(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1408cce30);
     CombatPathingRequestForSearchWander* request = static_cast<CombatPathingRequestForSearchWander*>(this);

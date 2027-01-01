@@ -6,8 +6,8 @@
 struct Opaque_14056cbd0_shapeB;
 extern "C" unsigned DAT_1432049a4;
 extern "C" bool CombatMathUtilities_CheckIntersection(void* p, void* q);  // 14056cbd0
-// retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and its
-// address is taken -- a callback / function-pointer table entry: the indirect caller may test eax). The value in al is unchanged.
+// Sets the whole return value, not just its low byte, as the original does:
+// its address is used as a function pointer, so a caller may test all of it.
 extern "C" unsigned int sub_14056f480(float* params /* src: GUESS (low) */, Opaque_14056cbd0_shapeB* other /* src: GUESS (low) */) {
     float key[9];  // src: GUESS (low) -- 9-float block passed to sub_14056cbd0
     key[1] = params[2];

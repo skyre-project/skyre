@@ -284,9 +284,7 @@ BookMenu* BookMenu::Construct() {
 }
 
 // sub_140907090  name: BookMenu::AdvanceMovie  // src: COMMONLIB (vtable slot 0x5: void AdvanceMovie(float a_interval, std::uint32_t a_currentTime) override)
-// Advances the book's own movie (this->[0x68], vtable slot 0x128 = Advance(interval, 2)), then tail-jumps to the
-// IMenu base AdvanceMovie sub_14116ee30((IMenu*)this, interval, currentTime). interval arrives in xmm1 (kept in xmm6 across
-// the vcall), currentTime in r8d.
+// Advances the book's movie, then the menu.
 void BookMenu::AdvanceMovie(float interval, uint32_t currentTime) {
     SKD_FN(140907090);
     void* obj = this->book;
@@ -296,7 +294,7 @@ void BookMenu::AdvanceMovie(float interval, uint32_t currentTime) {
 }
 
 // sub_1409070e0  name: BookMenu::PostDisplay  // src: COMMONLIB (vtable slot 0x6: void PostDisplay() override)
-// sub_1409070e0: if a1->+0x10 non-null, virtual +0x130 call, sub_1410107b0(&DAT_143331f40), tail-call sub_1409899c0(DAT_143230a00, 3, 0, 0)
+// sub_1409070e0: Draws the movie, then the 3D book.
 void BookMenu::PostDisplay() {
     SKD_FN(1409070e0);
     GFxMovieView* uiMovie = (GFxMovieView*)this->uiMovie;
@@ -347,7 +345,7 @@ long long BookMenu::PreDisplay_140907130() {
 
 // sub_140907d90  name: BookMenu::InitBook  // src: LE_MAP (?InitBook@BookMenu@@IAEXXZ, matched by unique string "ShowTakeButton")
 // locals: src: GUESS (confidence: medium) (named from their use)
-// sub_140907d90: initializes book menu render target, UV bounds, and invokes ShowTakeButton
+// sub_140907d90: Sets up the 3D book and its page textures.
 void* BookMenu::InitBook() {
     SKD_FN(140907d90);
     this->numRenderTargets = 0;
@@ -603,7 +601,7 @@ skip_init:
 }
 
 // sub_140908800  name: BookMenu::ProcessEvent  // src: COMMONLIB (vtable slot 0x1: BSEventNotifyControl ProcessEvent(const BSAnimationGraphEvent* a_event, BSTEventSource<BSAnimationGraphEvent>* a_eventSource) override)
-// sub_140908800: if sub_1401f5040(a2) and sub_140eb1380(a2+2) succeed, call sub_1409920a0(a2[2]); always return 1.
+// sub_140908800: Plays the sound named by the animation event.
 BSEventNotifyControl BookMenu::ProcessEvent(const BSAnimationGraphEvent* event_ /* src: COMMONLIB (ProcessEvent a_event) */, BSTEventSourceT<BSAnimationGraphEvent>* a_eventSource) {
     SKD_FN(140908800);
     BSAnimationGraphEvent* event = (BSAnimationGraphEvent*)event_;  // EVID1 w10: the typed parameter, read as before
@@ -642,7 +640,7 @@ BookMenu* BookMenu::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
 }
 
 // sub_1409078c0  name: BookMenu::PrepareBookText  // src: LE_MAP (?PrepareBookText@BookMenu@@IAEXPADI@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// Reconstruct sub_1409078c0: parses <img> tags in text buffer, loads textures/PNGs into array, and normalizes quotes/CRs.
+// Loads the images the book text refers to and tidies quotes and line breaks.
 void BookMenu::PrepareBookText(char* text /* src: GUESS (high) */, unsigned int textLen /* src: GUESS (high) */) {
     SKD_FN(1409078c0);
     if (!textLen)
@@ -712,7 +710,7 @@ void BookMenu::PrepareBookText(char* text /* src: GUESS (high) */, unsigned int 
 }
 
 // sub_140908b70  name: BookMenu::Create  // src: GUESS (confidence: high) (factory allocating 0xA8 block, initializing BookMenu fields, loading movies, pushing HUD mode)
-// BookMenu factory: allocates and initialises a BookMenu object (0xA8 bytes), returns it or null.
+// Creates the menu.
 // static
 BookMenu* BookMenu::Create() {
     SKD_FN(140908b70);

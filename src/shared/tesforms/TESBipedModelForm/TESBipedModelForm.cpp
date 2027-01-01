@@ -176,7 +176,7 @@ struct BipedModelForm_1401df2e0 : FormBase_1401df2e0 {
 };
 }
 
-// sub_1401df2e0: TESBipedModelForm dtor body: vptr reset, member dtors, array dtors, base vptr; returns base vtable.
+// sub_1401df2e0:
 // body: MUDCRAB (skyrim_shared/forms/TESBipedModelForm_1df2e0.cpp)
 void** TESBipedModelForm::Destruct() noexcept {
     SKD_FN(1401df2e0);

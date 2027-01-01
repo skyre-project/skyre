@@ -250,37 +250,24 @@ TESForm* ConcreteFormFactory::CreateImpl_BGSExplosion() {
 }
 
 // sub_14031f9f0  name: ConcreteFormFactory<BGSListForm,91>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IFormFactory; the name our header has for it from CommonLib; LE: Create)
-// sub_14031f9f0 -- FLST ConcreteFormFactory::CreateImpl_ScrollItem (factory vtbl[1]): allocate 0x48 bytes from the
-// MemoryManager, run the TESForm base ctor, install BGSListForm's vtable, construct the form-id
-// array (+0x20 BSTArray head, +0x30 size/capacity), then finalise (formType 0x5b, count/head zeroed).
 TESForm* ConcreteFormFactory::CreateImpl_BGSListForm() {
     SKD_FN(14031f9f0);
     return (TESForm*)(new ListForm());
 }
 
 // sub_140321f10  name: ConcreteFormFactory<BGSMaterialType,99>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IFormFactory; the name our header has for it from CommonLib; LE: Create)
-// sub_140321f10 -- MATT ConcreteFormFactory::CreateImpl_ScrollItem (factory vtbl[1]): allocate 0x50 bytes, TESForm
-// base ctor, BGSMaterialType vtable, zero the sound/name fields, copy the default 12-byte colour/vector
-// from the static table at 0x1420cee50 into +0x34, set the default scale (1.0f in the low dword of
-// +0x40), formType 0x63.
 TESForm* ConcreteFormFactory::CreateImpl_BGSMaterialType() {
     SKD_FN(140321f10);
     return (TESForm*)(new Matt());
 }
 
 // sub_1403277a0  name: ConcreteFormFactory<BGSMusicType,109>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IFormFactory; the name our header has for it from CommonLib; LE: Create)
-// sub_1403277a0 -- MUSC ConcreteFormFactory::CreateImpl_ScrollItem (factory vtbl[1]): allocate 0x78 bytes, TESForm
-// base ctor, build the BSIMusicType sub-object at +0x20 (defaults 0x32 priority, two BSTArray pairs at
-// +0x38/+0x48 and +0x50/+0x60), install BGSMusicType's vtables at +0 and +0x20, formType 0x6d.
 TESForm* ConcreteFormFactory::CreateImpl_BGSMusicType() {
     SKD_FN(1403277a0);
     return (TESForm*)(new Music());
 }
 
 // sub_1403289d0  name: ConcreteFormFactory<BGSReverbParameters,134>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IFormFactory; the name our header has for it from CommonLib; LE: Create)
-// sub_1403289d0 -- REVB ConcreteFormFactory::CreateImpl_ScrollItem (factory vtbl[1]): allocate 0x38 bytes, TESForm
-// base ctor, BGSReverbParameters vtables at +0 and +0x20, formType 0x86, and the default reverb DATA
-// block at +0x28 (decay 0x04e2, diffusion 0x0032, room/hf/etc. 0x64...).
 // body: MUDCRAB (leaves/EhCreateDerived1.cpp)
 TESForm* ConcreteFormFactory::CreateImpl_BGSReverbParameters() {
     SKD_FN(1403289d0);
@@ -309,8 +296,6 @@ struct TESGlobal : TESForm_Base {
 }  // namespace made
 
 // sub_140340780  name: ConcreteFormFactory<TESGlobal,9>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IFormFactory; the name our header has for it from CommonLib; LE: Create)
-// sub_140340780 -- GLOB ConcreteFormFactory::CreateImpl_ScrollItem (factory vtbl[1]): allocate 0x38 bytes, TESForm
-// base ctor, TESGlobal vtable, zero value/type fields, type char 0x73 ('s') at +0x30, formType 9.
 TESForm* ConcreteFormFactory::CreateImpl_TESGlobal() {
     SKD_FN(140340780);
     return (TESForm*)new made::TESGlobal;

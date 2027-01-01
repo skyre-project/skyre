@@ -67,7 +67,7 @@ TESForm* TESValueForm::SetFormValue(int value /* src: GUESS (medium) */) {
 }
 
 // sub_1401f36d0  name: TESValueForm::~TESValueForm  // src: COMMONLIB (vtable slot 0x0: ~TESValueForm() override)
-// sub_1401f36d0: BaseFormComponent scalar deleting dtor (set vptr; if (flags&1) free(this, 16); return this)
+// sub_1401f36d0: Destroys the object; the caller's flag says whether its memory is freed too.
 TESValueForm* TESValueForm::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1401f36d0);
     *(void**)this = BaseFormComponent_vftable;

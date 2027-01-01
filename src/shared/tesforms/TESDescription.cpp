@@ -115,7 +115,7 @@ void TESDescription::GetDescriptionFormatted(Opaque_1401e1530_owner* owner /* sr
 }
 
 // sub_1401e1e00  name: TESDescription::~TESDescription  // src: COMMONLIB (vtable slot 0x0: ~TESDescription() override)
-// BaseFormComponent scalar deleting dtor: set vtable, optionally free (size 0x10), return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 TESDescription* TESDescription::DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */) {
     SKD_FN(1401e1e00);
     // Reset the vtable pointer first; bit 0 of freeFlags selects the deleting path.

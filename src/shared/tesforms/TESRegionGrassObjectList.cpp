@@ -166,7 +166,6 @@ static_assert(sizeof(Struct_1402549f0_cur) == 0x10, "Struct_1402549f0_cur layout
 }
 
 // sub_1402545e0  name: TESRegionGrassObjectList::~TESRegionGrassObjectList  // src: GUESS (confidence: high) (wrapper explicitly calls the class destructor, which drains the item list and resets vtable)
-// sub_1402545e0: TESRegionGrassObjectList destructor
 void TESRegionGrassObjectList::Destruct() {
     SKD_FN(1402545e0);
     TESRegionGrassObjectList_1402545e0* self = (TESRegionGrassObjectList_1402545e0*)this;
@@ -174,7 +173,7 @@ void TESRegionGrassObjectList::Destruct() {
 }
 
 // sub_140254f10  name: TESRegionGrassObjectList::`scalar deleting destructor'  // src: LE_MAP (??_GTESRegionGrassObjectList@@UAEPAXI@Z, matched by vtable slot 0x0 of TESRegionGrassObjectList)
-// sub_140254f10: TESRegionGrassObjectList scalar deleting destructor
+// sub_140254f10: Destroys the object; the caller's flag says whether its memory is freed too.
 TESRegionGrassObjectList* TESRegionGrassObjectList::DeletingDtor(unsigned int flags) {
     SKD_FN(140254f10);
     TESRegionGrassObjectList_140254f10* self = (TESRegionGrassObjectList_140254f10*)this;

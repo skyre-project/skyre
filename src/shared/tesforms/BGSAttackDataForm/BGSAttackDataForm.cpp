@@ -92,7 +92,6 @@ struct Holder {
 }
 
 // sub_1401d1a10  name: BGSAttackDataForm::~BGSAttackDataForm  // src: LE_MAP (??1BGSAttackDataForm@@UAE@XZ, best candidate within its source file (tools: small pool), confidence: medium: score 9.7, 6.9 above the next one)
-// sub_1401d1a10: BGSAttackDataForm dtor; releases refcounted member at +8, resets vptr to BaseFormComponent.
 void** BGSAttackDataForm::Destruct_1401d1a10() {
     SKD_FN(1401d1a10);
     // Vptr is swapped before and after the release so the base vtable is in place at the end.

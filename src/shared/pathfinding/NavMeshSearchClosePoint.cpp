@@ -219,7 +219,6 @@ NavMeshSearchClosePoint* NavMeshSearchClosePoint::Construct() {
 }
 
 // sub_1404e78d0  name: NavMeshSearchClosePoint::~NavMeshSearchClosePoint  // src: FO4_PDB (??1NavMeshSearchClosePoint@@UEAA@XZ, matched within its source file (tools: small pool), confidence: medium: score 15.3, gap 5.1)
-// sub_1404e78d0 -- NavMeshSearchClosePoint dtor: vptr, release ref at +0x160, tail-call base dtor
 void NavMeshSearchClosePoint::Destruct() {
     SKD_FN(1404e78d0);
     (*(void**)this) = vtbl_1418de238;

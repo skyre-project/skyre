@@ -215,8 +215,7 @@ unsigned int BSFile::ReadF(void* buf, unsigned int n) {
 }
 
 // sub_140ebeb10  name: BSFile::~BSFile  // src: COMMONLIB (vtable slot 0x0: virtual ~BSFile())
-// sub_140ebeb10 -- BSFile scalar deleting destructor: run the dtor body, then free the 0x180-byte
-// object when bit 0 of the flags is set. Returns the object.
+// sub_140ebeb10: Destroys the object; the caller's flag says whether its memory is freed too.
 void* BSFile::DeletingDtor(unsigned flags) {
     SKD_FN(140ebeb10);
     BSFile* self = this;
@@ -339,7 +338,6 @@ unsigned BSFile::WriteF(char* dst, unsigned n) {
 }
 
 // sub_140ebf980  name: BSFile::BSFile  // src: LE_MAP (??0BSFile@@IAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_140ebf980 -- BSFile constructor: base ctor, vtable, zero-init members.
 BSFile* BSFile::Construct_140ebf980() {
     SKD_FN(140ebf980);
     char* self = (char*)this;

@@ -142,7 +142,6 @@ struct Menu_14056fac0 : MenuBase_14056fac0 {
 
 // body: MUDCRAB (skyrim/ui/ContentMenu_56fac0.cpp)
 // sub_14056fac0  name: ContentMenu::ContentMenu  // src: GUESS (confidence: low) (ctor: vtable store, field zeroing, member ctors, returns this)
-// ContentMenu-like object constructor (sub_14056fac0): vtable + field init + member ctors, returns this.
 ContentMenu* ContentMenu::Construct() {
     SKD_FN(14056fac0);
     ((Menu_14056fac0*)this)->Menu_14056fac0::Menu_14056fac0();

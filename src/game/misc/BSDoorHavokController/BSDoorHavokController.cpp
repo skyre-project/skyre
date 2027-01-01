@@ -113,7 +113,6 @@ BSDoorHavokController* BSDoorHavokController::CreateClone(Opaque_140737940_initD
 }
 
 // sub_140737a20  name: BSDoorHavokController::BSDoorHavokController  // src: FO4_PDB (BSDoorHavokController::BSDoorHavokController, name bridge: our GUESS name, sim 0.91, call graph consistent)
-// sub_140737a20: BSDoorHavokController ctor - base ctor, clear +0x48 flag, set vtable, return this.
 BSDoorHavokController* BSDoorHavokController::Construct_140737a20() {
     SKD_FN(140737a20);
     this->Construct();

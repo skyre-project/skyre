@@ -229,7 +229,6 @@ inline char* e29b_rec_block(TESObjectARMO* armor /* src: GUESS (high) */) {
 }
 
 // sub_14027d710  name: TESObjectARMO::TESObjectARMO  // src: EXE (RTTI TESObjectARMO; constructor stores vtbl_141816580)
-// TESObjectARMO::TESObjectARMO constructor (sub_14027d710)
 void* TESObjectARMO::Construct() {
     SKD_FN(14027d710);
     __assume(this != nullptr);

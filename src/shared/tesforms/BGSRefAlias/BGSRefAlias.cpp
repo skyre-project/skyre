@@ -868,7 +868,6 @@ extern "C" void Actor_RemoveSpell(void* a, void* b);  // 1406d3f70
 extern "C" unsigned int DAT_14369a278;
 
 // sub_14039ef00  name: BGSRefAlias::BGSRefAlias  // src: GUESS (confidence: medium) (base vtable, +8 init, derived vtable, field zeroing)
-// Constructor: BGSRefAlias object (base vtable, member at +8 init, then derived vtable and field zeroing).
 BGSRefAlias* BGSRefAlias::Construct_14039ef00() {
     SKD_FN(14039ef00);
     // Base vtable is written first, then the +8 member is initialised.
@@ -938,7 +937,6 @@ BGSRefAlias* BGSRefAlias::Construct_14039f040(Opaque_14039f040_owner* owner /* s
 }
 
 // sub_14039f0c0  name: BGSRefAlias::~BGSRefAlias  // src: EXE (stores the vtables BGSRefAlias -> BGSBaseAlias into its object in this order (RTTI))
-// sub_14039f0c0: BGSRefAlias::~BGSRefAlias
 void BGSRefAlias::Destruct() {
     SKD_FN(14039f0c0);
     BGSRefAlias_14039f0c0* self /* src: GUESS (high) (destructor receiver) */ = (BGSRefAlias_14039f0c0*)this;
@@ -1282,7 +1280,7 @@ void BGSRefAlias::InitItem(TESForm* quest /* src: GUESS (high) */) {
 }
 
 // sub_1403a2e60  name: BGSRefAlias::~BGSRefAlias  // src: COMMONLIB (vtable slot 0x0: ~BGSRefAlias() override)
-// sub_1403a2e60: deleting-dtor style wrapper; runs body, frees 0x48-byte object if flag bit0 set, returns this.
+// sub_1403a2e60: Destroys the object; the caller's flag says whether its memory is freed too.
 BGSRefAlias* BGSRefAlias::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1403a2e60);
     this->Destruct();

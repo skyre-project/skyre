@@ -127,7 +127,6 @@ CombatTargetSelector* CombatTargetSelector::Construct(long long target /* src: G
 }
 
 // sub_140861d50  name: CombatTargetSelector::~CombatTargetSelector  // src: FO4_PDB (order: between 140861ce0 and 140861db0; bytes partly alike, no other candidate close, 2 direct neighbours paired; FO4 size 49, here 59)
-// Dtor thunk: sets CombatTargetSelector vtable, releases member at +0x10, tail-calls base dtor.
 void** CombatTargetSelector::Destruct() noexcept {
     SKD_FN(140861d50);
     (*(void**)(this)) = CombatTargetSelector_vftable;
@@ -368,7 +367,7 @@ struct TargetSelector_140862b70 : TargetSelectorBase_140862b70 {
 
 // body: MUDCRAB (skyrim/ai/combat/CombatTargetSelector_862b70.cpp)
 // sub_140862b70  name: CombatTargetSelector::`scalar deleting destructor'  // src: LE_MAP (??_GCombatTargetSelector@@UAEPAXI@Z, matched by vtable slot 0x0 of CombatTargetSelector)
-// CombatTargetSelector scalar deleting destructor: set vptr, release member at +0x10, base dtor, optional free(0x28).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 CombatTargetSelector* CombatTargetSelector::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140862b70);
     ((TargetSelector_140862b70*)this)->~TargetSelector_140862b70();

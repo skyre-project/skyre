@@ -57,7 +57,7 @@ struct TagScope_1410b9bc0 {
 }
 
 // sub_14109e620  name: bhkRagdollConstraint::~bhkRagdollConstraint  // src: FNV_XBOX_PDB (vtable slot 0x0 of bhkRagdollConstraint, by order between named slots)
-// sub_14109e620: calls sub_1410b9800; if (deleteFlags & 1) sub_1415a743c(a1, 0x20); returns a1.
+// sub_14109e620: Destroys the object; the caller's flag says whether its memory is freed too.
 bhkRagdollConstraint* bhkRagdollConstraint::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(14109e620);
     this->Destruct();
@@ -67,7 +67,6 @@ bhkRagdollConstraint* bhkRagdollConstraint::DeletingDtor(unsigned int deleteFlag
 }
 
 // sub_1410b9800  name: bhkRagdollConstraint::~bhkRagdollConstraint  // src: GUESS (confidence: high) (sets ragdoll vptr, calls base cleanup, decrements global counter, tail-calls bhkConstraint dtor)
-// sub_1410b9800: bhkRagdollConstraint dtor: set vptr, base dtor, dec global, tail-call member cleanup.
 void** bhkRagdollConstraint::Destruct() {
     SKD_FN(1410b9800);
     *((void**)this) = bhkRagdollConstraint_vftable;
@@ -105,7 +104,6 @@ bhkRagdollConstraint* bhkRagdollConstraint::Create(void* arg /* src: GUESS (medi
 }
 
 // sub_1410b9a10  name: bhkRagdollConstraint::CreateCinfo  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x2f of bhkSerializable; the LE vtable of the class has another number of slots; between two known ones equally many are open, and this is the function there)
-// sub_1410b9a10: cloned from sub_141092e30 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_1410b9a10: lazily allocates and caches an hkPrismaticConstraintCinfo at self+0x18 under a TLS tag scope; returns the cached pointer.
 __int64 bhkRagdollConstraint::GetOrCreateCinfo(bool* outWasNull /* src: GUESS (medium) */) {
     SKD_FN(1410b9a10);

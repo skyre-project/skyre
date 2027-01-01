@@ -203,7 +203,6 @@ bhkSerializable* bhkPlaneShape::GetOrCreateSerializable(bool* wasNull /* src: GU
 }
 
 // sub_1410b1540  name: bhkPlaneShape::KillCinfo  // src: LE_MAP (by vtable slot, confidence: high: slot 0x2b of bhkSerializable; 4 of 4 other sourced functions in this slot have the name)
-// sub_1410b1540: cloned from sub_1410acfd0 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_1410b1540: TLS-tagged teardown of a1->+0x18 via the 0x14369a810 manager (sets tag 0x35 for the duration).
 // body: MUDCRAB (leaves/ScopedScrapFree.cpp)
 void bhkPlaneShape::KillCinfo(bool freeSerializable /* src: GUESS (medium) */) {

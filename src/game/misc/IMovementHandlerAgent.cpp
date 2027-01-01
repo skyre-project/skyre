@@ -7,7 +7,7 @@ extern "C" void IPipelineStageInterface_dtor(void* a);  // 141215fc0
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_1411d2bd0  name: IMovementHandlerAgent::`scalar deleting destructor'  // src: FO4_PDB (IMovementHandlerAgent::`scalar deleting destructor', vtable sim 0.74)
-// sub_1411d2bd0: call sub_141215fc0(a1); if (a2 & 1) sub_1415a743c(a1, 8); return a1.
+// sub_1411d2bd0: Destroys the object; the caller's flag says whether its memory is freed too.
 IMovementHandlerAgent* IMovementHandlerAgent::DeletingDtor(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(1411d2bd0);
     IPipelineStageInterface_dtor(this);

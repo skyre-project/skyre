@@ -23,7 +23,7 @@ extern "C" void sub_14117b3e0(void* p);
 extern "C" unsigned long long* CallbackEntry_ctor(void* dst, void* src);  // 14117b030
 
 // sub_14117b360  name: RemoveCallbackVisitor::~RemoveCallbackVisitor  // src: COMMONLIB (vtable slot 0x0: ~RemoveCallbackVisitor() override = default)
-// FxDelegateHandler::CallbackProcessor scalar deleting dtor: set vtable, free (16 bytes) if bit0 of flags.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 RemoveCallbackVisitor* RemoveCallbackVisitor::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(14117b360);
     *((void**)this) = FxDelegateHandler_CallbackProcessor_vftable;

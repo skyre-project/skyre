@@ -67,7 +67,6 @@ extern "C" int DAT_14324fe58;
 extern "C" char DAT_14324fe50[];
 
 // sub_1407a84d0  name: MovementPlannerAgentKeepOffset::MovementPlannerAgentKeepOffset  // src: EXE (RTTI MovementPlannerAgentKeepOffset; stores vtbl_1419317a8 as its own vptr)
-// MovementPlannerAgentKeepOffset::ctor (sub_1407a84d0): base ctor, vtables, member ctor, field init.
 MovementPlannerAgentKeepOffset* MovementPlannerAgentKeepOffset::Construct_1407a84d0() {
     SKD_FN(1407a84d0);
     this->Construct();
@@ -190,7 +189,7 @@ struct DtorBody1407a8de0 {
 }
 
 // sub_1407a8de0  name: MovementPlannerAgentKeepOffset::`scalar deleting destructor'  // src: LE_MAP (??_GMovementPlannerAgentKeepOffset@@UAEPAXI@Z, matched by vtable slot 0x0 of MovementPlannerAgentKeepOffset)
-// MovementPlannerAgentKeepOffset deleting dtor: the class destructor body on this, then optional sized delete 0x60.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 // body: MUDCRAB (unmapped/support/MovementPlannerAgentKeepOffset_7a8de0.cpp)
 MovementPlannerAgentKeepOffset* MovementPlannerAgentKeepOffset::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) noexcept {
     SKD_FN(1407a8de0);

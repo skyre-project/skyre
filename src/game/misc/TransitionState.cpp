@@ -126,7 +126,7 @@ int TransitionState::UpdateTargetFromCameraRef() {
 }
 
 // sub_140997390  name: TransitionState::`scalar deleting destructor'  // src: LE_MAP (??_GTransitionState@@UAEPAXI@Z, matched by vtable slot 0x0 of TransitionState)
-// TESCameraState-like dtor: release member at +0x70, set vtable, optional sized delete (flag bit 0).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 TransitionState* TransitionState::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140997390);
     TESCameraState* refObj = (TESCameraState*)this->targetState;  // src: GUESS (medium)

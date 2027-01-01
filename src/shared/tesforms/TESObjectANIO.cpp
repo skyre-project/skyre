@@ -80,7 +80,6 @@ TESObjectANIO* TESObjectANIO::Construct() {
 }
 
 // sub_14027b6e0  name: TESObjectANIO::~TESObjectANIO  // src: LE_MAP (??1TESObjectANIO@@UAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_14027b6e0: ctor-style init of TESObjectANIO vtables; member releases then tail-call to base dtor.
 void TESObjectANIO::Destruct() {
     SKD_FN(14027b6e0);
     (*(void**)this) = TESObjectANIO_vftable;
@@ -190,7 +189,7 @@ bool TESObjectANIO::SetFormEditorID(const char* str /* src: GUESS (high) */) {
 }
 
 // sub_14027bae0  name: TESObjectANIO::~TESObjectANIO  // src: COMMONLIB (vtable slot 0x0: ~TESObjectANIO() override)
-// TESObjectANIO deleting destructor (sub_14027bae0): reset vtables, run member/base dtors, optional sized delete.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 TESObjectANIO* TESObjectANIO::DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */) {
     SKD_FN(14027bae0);
     ((void**)this)[0] = TESObjectANIO_vftable;

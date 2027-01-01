@@ -146,7 +146,6 @@ extern "C" BGSMoviePlayer* DAT_1433508d0;
 extern "C" Main* DAT_143230530;
 struct MemoryManager;
 // sub_140644690  name: BGSMoviePlayer::BGSMoviePlayer  // src: GUESS (confidence: high) (Placement-new of MoviePlayer into self; sets vtables, reads audio manager flags, folder is BGSMovieP)
-// sub_140644690: BGSMoviePlayer constructor
 void* BGSMoviePlayer::Construct_140644690() {
     SKD_FN(140644690);
     __assume(this != nullptr);

@@ -119,7 +119,6 @@ extern "C" void BSBoneSwitchGenerator_dtor(__int64, __int64, __int64, __int64); 
 extern "C" void crt_global_delete();  // 141177a80
 
 // sub_140bb2fd0  name: BSBoneSwitchGenerator::BSBoneSwitchGenerator  // src: LE_MAP (??0BSBoneSwitchGenerator@@QAE@XZ, best candidate within its source file (tools: small pool), confidence: medium: score 10.9, 2.1 above the next one)
-// sub_140bb2fd0: hkbNode-derived BSBoneSwitchGenerator constructor (inits fields, vtables, member at +0x38; returns this)
 BSBoneSwitchGenerator* BSBoneSwitchGenerator::Construct_140bb2fd0() {
     SKD_FN(140bb2fd0);
     BSBoneSwitchGenerator* self /* src: GUESS (medium) */ = this;

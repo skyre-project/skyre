@@ -31,7 +31,7 @@ static_assert(sizeof(Struct_140ffb0a0_self) == 0x18, "Struct_140ffb0a0_self layo
 }
 
 // sub_140661ea0  name: RegSettingCollection::~RegSettingCollection  // src: COMMONLIB (vtable slot 0x0: ~RegSettingCollection() override)
-// sub_140661ea0: base dtor call, then conditional sized delete (0x128) if flag bit0 set; returns this.
+// sub_140661ea0: Destroys the object; the caller's flag says whether its memory is freed too.
 RegSettingCollection* RegSettingCollection::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(140661ea0);
     SettingCollectionList_Setting_dtor(this);

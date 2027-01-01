@@ -98,7 +98,6 @@ extern "C" void hkbNode_dtor_d1a70(Obj* self);  // 140ad1a70
 extern "C" char* hkStringPtr_ctor_a76c0(void* a);  // 140aa76c0
 
 // sub_140bb6680  name: BSDirectAtModifier::BSDirectAtModifier  // src: LE_MAP (??0BSDirectAtModifier@@QAE@VhkFinishLoadedObjectFlag@@@Z, matched within its source file (tools: small pool), confidence: medium: score 12.4, gap 7.5)
-// sub_140bb6680: BSDirectAtModifier ctor (hkbNode base), returns this
 BSDirectAtModifier* BSDirectAtModifier::Construct() {
     SKD_FN(140bb6680);
     BSDirectAtModifier* self /* src: GUESS (high) */ = this;  // src: GUESS (confidence: low) (read off the code: self -> BSDirectAtModifier)

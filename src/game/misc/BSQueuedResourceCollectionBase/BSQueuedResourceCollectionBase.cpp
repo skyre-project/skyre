@@ -74,7 +74,6 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 extern "C" void QueuedFile_dtor_c79a0(QueuedFile* p);  // 140fc79a0
 
 // sub_140fc8310  name: BSQueuedResourceCollectionBase::BSQueuedResourceCollectionBase  // src: LE_MAP (??0BSQueuedResourceCollectionBase@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// BSQueuedResourceCollectionBase-style ctor: base init, member init at +0x38, vtables, flags at +0x50/+0x54; returns this.
 BSQueuedResourceCollectionBase* BSQueuedResourceCollectionBase::Construct_140fc8310() {
     SKD_FN(140fc8310);
     BaseGuard g(this);  // src: GUESS (medium)
@@ -180,7 +179,7 @@ long long BSQueuedResourceCollectionBase::SubmitPendingTask() {
 }
 
 // sub_140fc86a0  name: BSQueuedResourceCollectionBase::`scalar deleting destructor'  // src: LE_MAP (??_GBSQueuedResourceCollectionBase@@UAEPAXI@Z, matched by vtable slot 0x0 of BSQueuedResourceCollectionBase)
-// sub_140fc86a0: calls sub_140ecd3f0(self+0x38), sub_140fc79a0(self), and if (flag&1) frees self with size 0x58; returns self.
+// sub_140fc86a0: Destroys the object; the caller's flag says whether its memory is freed too.
 BSQueuedResourceCollectionBase* BSQueuedResourceCollectionBase::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140fc86a0);
     BSResource_IEntryDB_PostFlushNotify_dtor(&(*(void**)&static_cast<BSResource__IEntryDB__PostFlushNotify&>(*this)));  // +0x38 sub-object

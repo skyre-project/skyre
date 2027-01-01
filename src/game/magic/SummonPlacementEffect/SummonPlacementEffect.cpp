@@ -400,7 +400,6 @@ char SummonPlacementEffect::SetupAnimEventSinks(long long* arspAnimGraph /* name
 }
 
 // sub_1405e5120  name: SummonPlacementEffect::SummonPlacementEffect  // src: FO4_PDB (order: between 1405e5080 and 1405e5250; bytes alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 106, here 128)
-// sub_1405e5120: SummonPlacementEffect ctor (base ctor, member ctor at +0x48, vtable stores, zero-init tail fields)
 SummonPlacementEffect* SummonPlacementEffect::Construct_1405e5120() {
     SKD_FN(1405e5120);
     this->Construct_1405dafd0();
@@ -419,7 +418,7 @@ SummonPlacementEffect* SummonPlacementEffect::Construct_1405e5120() {
 }
 
 // sub_1405e5300  name: SummonPlacementEffect::`scalar deleting destructor'  // src: FO4_PDB (order: between 1405e5250 and 1405e5350; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 85, here 52)
-// Scalar deleting dtor: base dtor, conditional sized free (0xA0 bytes), returns this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 SummonPlacementEffect* SummonPlacementEffect::DeletingDtor(unsigned int flags) {
     SKD_FN(1405e5300);
     this->DtorBody();

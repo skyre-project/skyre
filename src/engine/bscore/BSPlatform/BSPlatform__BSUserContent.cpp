@@ -292,7 +292,7 @@ __forceinline void AppendRecord(const Struct_140599c40_rec* rec) {
 }
 
 // sub_140585a10  name: BSPlatform::BSUserContent::~BSUserContent  // src: GUESS (confidence: high) (calls the named BSUserContent dtor, then frees the 0x2a8-byte block when flag bit 0 is set)
-// sub_140585a10: scalar deleting destructor for a 0x2a8-byte object (dtor, then optional sized free); returns this.
+// sub_140585a10: Destroys the object; the caller's flag says whether its memory is freed too.
 BSPlatform__BSUserContent* BSPlatform__BSUserContent::Destruct_140585a10(unsigned int flags) {
     SKD_FN(140585a10);
     UserContent* self = (UserContent*)this;
@@ -340,14 +340,12 @@ BSPlatform__BSUserContent* BSPlatform__BSUserContent::BSUserContent_14125cf90(ch
 }
 
 // sub_14125d050  name: BSUserContentCollection::BSUserContentCollection  // src: GUESS (confidence: medium) (placement-new constructor sets vtable at DAT_1418f0928, calls base init and a second init with arg2;)
-// sub_14125d050: cloned from sub_141275120 (same instruction shape; address references re-pointed by shapeclone.py)
 // CMFCRibbonTabsGroup-family ctor: BSUserContentCollection::BSUserContentCollection(arg) -> this
 BSPlatform__BSUserContent* BSPlatform__BSUserContent::BSUserContentCollection_14125d050(long long bundle /* src: GUESS (low) */) {
     return (BSPlatform__BSUserContent*)new (this) ContentFromBundle(bundle);
 }
 
 // sub_14125d0a0  name: BSUserContentCollection::BSUserContentCollection  // src: GUESS (confidence: medium) (placement-new constructs object, sets vtable pointer, calls base init; the comment names the class)
-// sub_14125d0a0: cloned from sub_141275120 (same instruction shape; address references re-pointed by shapeclone.py)
 // CMFCRibbonTabsGroup-family ctor: BSUserContentCollection::BSUserContentCollection(arg) -> this
 BSPlatform__BSUserContent* BSPlatform__BSUserContent::BSUserContentCollection_14125d0a0(long long arg /* src: GUESS (low) */) {
     return (BSPlatform__BSUserContent*)new (this) ContentFromDetails(arg);

@@ -17,7 +17,7 @@ __forceinline long long* vcall_ref(void* o) {
 }
 
 // sub_1407b1c10  name: MovementHandler::~MovementHandler  // src: COMMONLIB (vtable slot 0x0: ~MovementHandler() override)
-// PlayerInputHandler scalar deleting destructor: set vtable, optionally sized-free (size 0x10).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 MovementHandler* MovementHandler::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1407b1c10);
     *(void**)this = PlayerInputHandler_vftable;

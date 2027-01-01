@@ -822,7 +822,6 @@ long long* BGSProcedureSitSleepExecState::Process(long long** arContext /* name 
 }
 
 // sub_1404867e0  name: BGSProcedureSitSleepExecState::BGSProcedureSitSleepExecState  // src: FO4_PDB (BGSProcedureSitSleepExecState::BGSProcedureSitSleepExecState, Diaphora partial match (Same low complexity and names, ratio 0.891), agrees with candidate rank 1)
-// sub_1404867e0: ctor for BGSProcedureSitSleepExecState (vtable 0x1418d0a18).
 BGSProcedureSitSleepExecState* BGSProcedureSitSleepExecState::Construct() {
     SKD_FN(1404867e0);
     // vtable pointer, three zeroed fields, then a flag byte at +0x20

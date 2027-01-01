@@ -112,7 +112,7 @@ static_assert(sizeof(Struct_141090d30_slot) == 0x10, "Struct_141090d30_slot layo
 extern "C" long long bhkSerializable_CopyMembers(bhkSerializable* self, bhkSerializable* a2, void* a3);
 
 // sub_1403f9410  name: bhkUnaryAction::~bhkUnaryAction  // src: COMMONLIB (vtable slot 0x0: ~bhkUnaryAction() override)
-// sub_1403f9410: call sub_141090bb0(this); if (flags & 1) sub_1415a743c(this, 0x20); return this
+// sub_1403f9410: Destroys the object; the caller's flag says whether its memory is freed too.
 bhkUnaryAction* bhkUnaryAction::DeletingDtor_1403f9410(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1403f9410);
     bhkUnaryAction_dtor_90bb0(this);

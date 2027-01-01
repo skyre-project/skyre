@@ -5,7 +5,7 @@ extern "C" void IMemoryManagerFile_dtor(void* a);  // 140cde9c0
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_1406653d0  name: IMemoryManagerFile::`scalar deleting destructor'  // src: LE_MAP (??_GIMemoryManagerFile@@UAEPAXI@Z, matched by vtable slot 0x0 of IMemoryManagerFile)
-// sub_1406653d0: calls sub_140cde9c0(a1); if (a2 & 1) calls sub_1415a743c(a1, 8); returns a1.
+// sub_1406653d0: Destroys the object; the caller's flag says whether its memory is freed too.
 IMemoryManagerFile* IMemoryManagerFile::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1406653d0);
     IMemoryManagerFile_dtor(this);

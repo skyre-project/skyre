@@ -439,7 +439,6 @@ struct Vec3 {
 }
 
 // sub_14150c000  name: ShadowSceneNode::~ShadowSceneNode  // src: FO4_PDB (order: between 14150ba50 and 14150c280; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 484, here 631)
-// sub_14150c000: ShadowSceneNode::~ShadowSceneNode
 void ShadowSceneNode::Destruct() {
     SKD_FN(14150c000);
     ShadowSceneNode_14150c000* self = (ShadowSceneNode_14150c000*)this;
@@ -1029,7 +1028,7 @@ void ShadowSceneNode::SetPortalGraph(BSPortalGraph* ctx) {
 }
 
 // sub_141514280  name: ShadowSceneNode::~ShadowSceneNode  // src: COMMONLIB (vtable slot 0x0: ~ShadowSceneNode() override)
-// deleting dtor: sub_14150c000(this); if (flags & 1) free(this, 0x308); return this
+// Destroys the object; the caller's flag says whether its memory is freed too.
 ShadowSceneNode* ShadowSceneNode::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(141514280);
     this->Destruct();

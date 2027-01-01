@@ -126,7 +126,7 @@ unsigned int AutoRegisterPathBuilderFactory::BuildPath_PathingRequestClosePoint(
 }
 
 // sub_1404f9800  name: AutoRegisterPathBuilderFactory<PathingRequestClosePoint,`anonymous namespace'::PathBuilderClosePointPath>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IPathBuilderFactoryBase; the LE vtable of the class has the same number of slots and this function there; 25 of 25 other sourced functions in this slot have the name)
-// Scalar deleting dtor for IPathBuilderFactoryBase: set vptr, conditionally free (size 8), return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 AutoRegisterPathBuilderFactory* AutoRegisterPathBuilderFactory::DeletingDtor_PathingRequestClosePoint(unsigned int freeSelf /* src: GUESS (high) */) {
     SKD_FN(1404f9800);
     *(void**)this = IPathBuilderFactoryBase_vftable;
@@ -169,7 +169,7 @@ unsigned int AutoRegisterPathBuilderFactory::BuildPath_PathingRequest(char** ppO
 }
 
 // sub_1404f9e60  name: AutoRegisterPathBuilderFactory<PathingRequest,`anonymous namespace'::PathBuilderPathingRequest>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IPathBuilderFactoryBase; the LE vtable of the class has the same number of slots and this function there; 25 of 25 other sourced functions in this slot have the name)
-// Scalar deleting destructor shape for IPathBuilderFactoryBase: sets vtable, conditionally frees via sub_1415a743c.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 AutoRegisterPathBuilderFactory* AutoRegisterPathBuilderFactory::DeletingDtor_PathingRequest(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1404f9e60);
     *((void**)this) = IPathBuilderFactoryBase_vftable;
@@ -254,7 +254,7 @@ unsigned int AutoRegisterPathBuilderFactory::BuildPath_PathingRequestRotate(char
 }
 
 // sub_1404fa120  name: AutoRegisterPathBuilderFactory<PathingRequestRotate,`anonymous namespace'::PathBuilderRotatePath>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IPathBuilderFactoryBase; the LE vtable of the class has the same number of slots and this function there; 25 of 25 other sourced functions in this slot have the name)
-// sub_1404fa120: IPathBuilderFactoryBase scalar deleting dtor (set vtable; if (flags&1) free(this, 8)).
+// sub_1404fa120: Destroys the object; the caller's flag says whether its memory is freed too.
 AutoRegisterPathBuilderFactory* AutoRegisterPathBuilderFactory::DeletingDtor_PathingRequestRotate(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1404fa120);
     // Reset the object's vtable pointer before any free.

@@ -172,7 +172,7 @@ long long HighActorCuller::Operate(Actor* apMob /* name src: FO4_PDB */) {
 }
 
 // sub_14073c770  name: HighActorCuller::~HighActorCuller  // src: COMMONLIB (vtable slot 0x0: ~HighActorCuller() override)
-// sub_14073c770: scalar deleting destructor (base dtor, then sized free if flags&1), returns this
+// sub_14073c770: Destroys the object; the caller's flag says whether its memory is freed too.
 HighActorCuller* HighActorCuller::DeletingDtor(unsigned int f) {
     SKD_FN(14073c770);
     HighActorCuller_dtor_3c1e0(this);
@@ -182,7 +182,6 @@ HighActorCuller* HighActorCuller::DeletingDtor(unsigned int f) {
 }
 
 // sub_14073c1e0  name: HighActorCuller::~HighActorCuller  // src: GUESS (confidence: medium) (wrapper calls the in-place dtor that resets the vtable, releases three SmartPtr members, and tears d)
-// sub_14073c1e0: HighActorCuller destructor
 void HighActorCuller::Destruct_14073c1e0() {
     SKD_FN(14073c1e0);
     HighActorCullerDtor* self /* src: GUESS (high) */ = (HighActorCullerDtor*)this;

@@ -82,7 +82,7 @@ void BGSMessageIcon::CopyComponent(BaseFormComponent* rhs) {
 }
 
 // sub_1401d9350  name: BGSMessageIcon::~BGSMessageIcon  // src: COMMONLIB (vtable slot 0x0: ~BGSMessageIcon() override)
-// Scalar deleting dtor for BGSMessageIcon: member dtor chain, optional free(this, 0x18) when flag bit0 set.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BGSMessageIcon* BGSMessageIcon::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1401d9350);
     // install the BGSMessageIcon vtable before tearing down the embedded TESIcon

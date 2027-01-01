@@ -14,7 +14,6 @@ extern "C" void* DAT_143350990;
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_1411d30f0  name: MovementPathManagerAgent::MovementPathManagerAgent  // src: FO4_PDB (??0MovementPathManagerAgent@@QEAA@XZ, matched within its source file (tools: small pool), confidence: medium: score 14.9, gap 13.7)
-// sub_1411d30f0: MovementPathManagerAgent ctor; base init, set two vtable pointers, return this.
 MovementPathManagerAgent* MovementPathManagerAgent::Construct() {
     SKD_FN(1411d30f0);
     ((MovementAgent*)this)->Construct();
@@ -44,7 +43,7 @@ void* MovementPathManagerAgent::GetPipelineStageInterface(void** type) {
 }
 
 // sub_1411d5ac0  name: MovementPathManagerAgent::~MovementPathManagerAgent  // src: GUESS (confidence: high) (scalar deleting dtor, vtables at +0 and +0x18)
-// MovementPathManagerAgent scalar deleting dtor (vtables at +0 and +0x18, optional sized delete 0x20).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 MovementPathManagerAgent* MovementPathManagerAgent::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1411d5ac0);
     (*(void**)this) = MovementPathManagerAgent_vftable;

@@ -35,7 +35,7 @@ BSImagespaceShaderHDRTonemapBlendCinematic* BSImagespaceShaderHDRTonemapBlendCin
 }
 
 // sub_141508610  name: BSImagespaceShaderHDRTonemapBlendCinematic::`scalar deleting destructor'  // src: FO4_PDB (BSImagespaceShaderHDRTonemapBlendCinematic::`scalar deleting destructor', vtinherit sim 0.74)
-// sub_141508610: run base cleanup on object; if flag bit0 set, release with size 0x1a8; return object.
+// sub_141508610: Destroys the object; the caller's flag says whether its memory is freed too.
 BSImagespaceShaderHDRTonemapBlendCinematic* BSImagespaceShaderHDRTonemapBlendCinematic::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(141508610);
     this->Destruct_1415647f0();

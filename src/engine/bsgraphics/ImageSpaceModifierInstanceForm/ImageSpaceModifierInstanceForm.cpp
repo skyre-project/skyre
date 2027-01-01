@@ -179,7 +179,6 @@ static_assert(sizeof(Struct_1402a4270_firstNode) == 0x10, "Struct_1402a4270_firs
 extern "C" float DAT_1420d68d4;
 
 // sub_1402a3560  name: ImageSpaceModifierInstanceForm::ImageSpaceModifierInstanceForm  // src: FO4_PDB (??0ImageSpaceModifierInstanceForm@@QEAA@XZ, best candidate within its source file (tools: small pool), confidence: medium: score 9.4, 5.5 above the next one)
-// sub_1402a3560: ImageSpaceModifierInstanceForm ctor (base ctor call, vptr set, zero fields)
 ImageSpaceModifierInstanceForm* ImageSpaceModifierInstanceForm::Construct_1402a3560() {
     SKD_FN(1402a3560);
     NiObject_ctor(this);

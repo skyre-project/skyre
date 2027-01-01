@@ -24,7 +24,6 @@ uint64_t* BGSTextureModel::SetModel(const char* apModel /* name src: FO4_PDB */)
 }
 
 // sub_1403eafb0  name: BGSTextureModel::BGSTextureModel  // src: FO4_PDB (BGSTextureModel::BGSTextureModel, vtref sim 1.00)
-// BGSTextureModel ctor thunk: base init via sub_1401ea8e0, set vtable, return this.
 BGSTextureModel* BGSTextureModel::Construct() {
     SKD_FN(1403eafb0);
     this->TESModel::Construct();
@@ -33,7 +32,7 @@ BGSTextureModel* BGSTextureModel::Construct() {
 }
 
 // sub_1403eb800  name: BGSTextureModel::~BGSTextureModel  // src: COMMONLIB (vtable slot 0x0: ~BGSTextureModel() override)
-// sub_1403eb800: teardown of self via sub_1401ea9e0; if (flags & 1) sized-free(self, 0x28); return self.
+// sub_1403eb800: Destroys the object; the caller's flag says whether its memory is freed too.
 BGSTextureModel* BGSTextureModel::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1403eb800);
     this->Destruct();

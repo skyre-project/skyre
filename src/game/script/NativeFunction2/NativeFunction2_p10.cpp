@@ -95,7 +95,7 @@ __forceinline Variant_140a59e40::~Variant_140a59e40() {
 }
 
 // sub_140a0cef0  name: BSScript::NativeFunction2<Actor,void,float,float>::`scalar deleting destructor'  // src: FO4_PDB (BSScript::NativeFunction2<Actor,void,float,float>::`scalar deleting destructor', tufill sim 0.74)
-// sub_140a0cef0: scalar deleting destructor; calls base dtor, frees with size 0x58 if flag bit 0 set
+// sub_140a0cef0: Destroys the script function; the caller's flag says whether its memory is freed too.
 NativeFunction2* NativeFunction2::DeletingDtor_Actor_UIntUInt(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140a0cef0);
     return DeletingDestructor<script::NativeFunctionBase>(this, flags);
@@ -145,14 +145,14 @@ NativeFunction2* NativeFunction2::DeletingDtor_TESFaction_IntBool(unsigned int d
 }
 
 // sub_140a364d0  name: BSScript::NativeFunction2<TESFaction,void,bool,bool>::`scalar deleting destructor'  // src: FO4_PDB (BSScript::NativeFunction2<TESFaction,void,bool,bool>::`scalar deleting destructor', vtable sim 0.74)
-// sub_140a364d0: scalar deleting dtor wrapper (base dtor, then optional free if flags&1), returns this
+// sub_140a364d0: Destroys the script function; the caller's flag says whether its memory is freed too.
 NativeFunction2* NativeFunction2::DeletingDtor_TESFaction_BoolBool(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140a364d0);
     return DeletingDestructor<script::NativeFunctionBase>(this, flags);
 }
 
 // sub_140a36510  name: BSScript::NativeFunction2<TESFaction,bool,bool,bool>::`scalar deleting destructor'  // src: FO4_PDB (BSScript::NativeFunction2<TESFaction,bool,bool,bool>::`scalar deleting destructor', vtable sim 0.74)
-// sub_140a36510: scalar deleting destructor (base dtor, then sized free of 0x58 bytes if flag bit 0 set); returns this.
+// sub_140a36510: Destroys the script function; the caller's flag says whether its memory is freed too.
 NativeFunction2* NativeFunction2::DeletingDtor_TESFaction_BoolBool_ToBool(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140a36510);
     return DeletingDestructor<script::NativeFunctionBase>(this, flags);
@@ -185,7 +185,7 @@ NativeFunction2* NativeFunction2::Construct_TESObjectREFR(const char* name /* sr
 }
 
 // sub_140a55790  name: BSScript::NativeFunction2<TESObjectREFR,void,float,float>::`scalar deleting destructor'  // src: FO4_PDB (BSScript::NativeFunction2<TESObjectREFR,void,float,float>::`scalar deleting destructor', vtable sim 0.74)
-// Scalar deleting dtor thunk: base dtor, then optional free(this, 0x58) when flag&1; returns this.
+// Destroys the script function; the caller's flag says whether its memory is freed too.
 NativeFunction2* NativeFunction2::DeletingDtor_TESObjectREFR_FloatFloat(unsigned int flag) {
     SKD_FN(140a55790);
     return DeletingDestructor<script::NativeFunctionBase>(this, flag);
@@ -198,7 +198,7 @@ NativeFunction2* NativeFunction2::DeletingDtor_TESObjectREFR_BoolBool(unsigned i
 }
 
 // sub_140a558d0  name: BSScript::NativeFunction2<TESObjectREFR,bool,unsigned int,bool>::`scalar deleting destructor'  // src: FO4_PDB (BSScript::NativeFunction2<TESObjectREFR,bool,unsigned int,bool>::`scalar deleting destructor', vtable sim 0.74)
-// Scalar deleting destructor for a 0x58-byte object: runs base dtor, frees if flags&1, returns this.
+// Destroys the script function; the caller's flag says whether its memory is freed too.
 NativeFunction2* NativeFunction2::DeletingDtor_TESObjectREFR_UIntBool_ToBool(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140a558d0);
     return DeletingDestructor<script::NativeFunctionBase>(this, flags);
@@ -241,7 +241,7 @@ NativeFunction2* NativeFunction2::DeletingDtor_TESWeather(unsigned int flags /* 
 }
 
 // sub_140a66230  name: BSScript::NativeFunction2<BSScript::StaticFunctionTag,int,int,int>::`scalar deleting destructor'  // src: FO4_PDB (BSScript::NativeFunction2<BSScript::StaticFunctionTag,int,int,int>::`scalar deleting destructor', vtable sim 0.74)
-// Wrapper: init-call on self, optional sized release (0x58) when flag bit0 set, returns self.
+// Destroys the script function; the caller's flag says whether its memory is freed too.
 NativeFunction2* NativeFunction2::DeletingDtor_Global_IntInt_ToInt(unsigned int flag) {
     SKD_FN(140a66230);
     return DeletingDestructor<script::NativeFunctionBase>(this, flag);

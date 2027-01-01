@@ -82,7 +82,6 @@ void* ScriptEffect::Construct(long long apCaster /* name src: FO4_PDB */, char* 
 }
 
 // sub_1405dd320  name: ScriptEffect::~ScriptEffect  // src: GUESS (confidence: high) (sets ScriptEffect vftable, calls base cleanup, tail-calls ActiveEffect::~ActiveEffect; SlowTimeEffec)
-// ScriptEffect dtor thunk: set vftable, call base dtor, tail-call sub_1405bccd0.
 void ScriptEffect::Destruct() noexcept {
     SKD_FN(1405dd320);
     (*(void**)this) = ScriptEffect_vftable;
@@ -210,7 +209,7 @@ struct DtorBody_1405dda80 : DtorBase_1405dda80 {
 }
 
 // sub_1405dda80  name: ScriptEffect::~ScriptEffect  // src: COMMONLIB (vtable slot 0x13: virtual ~ScriptEffect())
-// sub_1405dda80: ScriptEffect scalar deleting dtor (vtbl store, base dtors, optional sized delete 0xa0)
+// sub_1405dda80: Destroys the object; the caller's flag says whether its memory is freed too.
 // body: MUDCRAB (leaves/EventFactoryDeletingDtor.cpp)
 ScriptEffect* ScriptEffect::DeletingDtor(unsigned int flags /* src: GUESS (medium) (bit 1 = free memory) */) noexcept {
     SKD_FN(1405dda80);

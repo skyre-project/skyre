@@ -16,21 +16,21 @@ extern "C" char DAT_14182a8f0[];
 extern "C" char DAT_14182aeb8[];
 
 // sub_14028f410  name: ConcreteObjectFormFactory<BGSEncounterZone,103,61,7>::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of IFormFactory; 67 of 67 other sourced functions in this slot have the name)
-// sub_14028f410: ConcreteFormFactory<BGSEncounterZone,103> dtor chain; conditional sized free (16 bytes) when a2&1.
+// sub_14028f410: Destroys the form factory; the caller's flag says whether its memory is freed too.
 ConcreteObjectFormFactory* ConcreteObjectFormFactory::DeletingDtor_BGSEncounterZone(unsigned int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(14028f410);
     return (ConcreteObjectFormFactory*)((form_factory::Factory<103, ConcreteFormFactory_BGSEncounterZone_103_vftable>*)this)->DeletingDestructor(flags);
 }
 
 // sub_1402954a0  name: ConcreteObjectFormFactory<BGSLightingTemplate,108,87,7>::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of IFormFactory; 67 of 67 other sourced functions in this slot have the name)
-// sub_1402954a0: ConcreteFormFactory<BGSLightingTemplate,108> scalar dtor (vtable reset, optional free of 0x10-byte object)
+// sub_1402954a0: Destroys the form factory; the caller's flag says whether its memory is freed too.
 ConcreteObjectFormFactory* ConcreteObjectFormFactory::DeletingDtor_BGSLightingTemplate(unsigned int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(1402954a0);
     return (ConcreteObjectFormFactory*)((form_factory::Factory<108, ConcreteFormFactory_BGSLightingTemplate_108_vftable>*)this)->DeletingDestructor(flags);
 }
 
 // sub_140298030  name: ConcreteObjectFormFactory<BGSLocation,104,71,7>::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of IFormFactory; 67 of 67 other sourced functions in this slot have the name)
-// sub_140298030: scalar-deleting-style dtor for IFormFactory/ConcreteFormFactory<BGSLocation,104>; optionally frees (size 0x10) when bit0 of a2 is set.
+// sub_140298030: Destroys the form factory; the caller's flag says whether its memory is freed too.
 ConcreteObjectFormFactory* ConcreteObjectFormFactory::DeletingDtor_BGSLocation(unsigned int deleteFlags /* src: GUESS (medium) */) noexcept {
     SKD_FN(140298030);
     return (ConcreteObjectFormFactory*)((form_factory::Factory<104, ConcreteFormFactory_BGSLocation_104_vftable>*)this)->DeletingDestructor(deleteFlags);
@@ -51,7 +51,7 @@ ConcreteObjectFormFactory* ConcreteObjectFormFactory::DeletingDtor_BGSReferenceE
 }
 
 // sub_14029eee0  name: ConcreteObjectFormFactory<BGSShaderParticleGeometryData,56,88,7>::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of IFormFactory; 67 of 67 other sourced functions in this slot have the name)
-// sub_14029eee0: ConcreteFormFactory<BGSShaderParticleGeometryData,56> dtor-style init; optional delete if a2&1.
+// sub_14029eee0: Destroys the form factory; the caller's flag says whether its memory is freed too.
 ConcreteObjectFormFactory* ConcreteObjectFormFactory::DeletingDtor_BGSShaderParticleGeometryData(unsigned int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(14029eee0);
     return (ConcreteObjectFormFactory*)((form_factory::Factory<56, ConcreteFormFactory_BGSShaderParticleGeometryData_56_vftable>*)this)->DeletingDestructor(flags);
@@ -72,7 +72,7 @@ ConcreteObjectFormFactory* ConcreteObjectFormFactory::DeletingDtor_TESWaterForm(
 }
 
 // sub_140307ca0  name: ConcreteObjectFormFactory<TESWeather,54,55,7>::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of IFormFactory; 67 of 67 other sourced functions in this slot have the name)
-// Scalar deleting-style teardown of ConcreteFormFactory<TESWeather,54>: reset vtables, base teardown, optional free.
+// Destroys the form factory; the caller's flag says whether its memory is freed too.
 ConcreteObjectFormFactory* ConcreteObjectFormFactory::DeletingDtor_TESWeather(unsigned int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(140307ca0);
     return (ConcreteObjectFormFactory*)((form_factory::Factory<54, ConcreteFormFactory_TESWeather_54_vftable>*)this)->DeletingDestructor(flags);

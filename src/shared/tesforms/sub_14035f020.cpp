@@ -21,8 +21,8 @@ extern "C" unsigned int DAT_14369a278;
 extern "C" void* DAT_1431dfb70;
 extern "C" char DAT_14183e818[];
 
-// retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and its
-// address is taken -- a callback / function-pointer table entry: the indirect caller may test eax). The value in al is unchanged.
+// Sets the whole return value, not just its low byte, as the original does:
+// its address is used as a function pointer, so a caller may test all of it.
 extern "C" unsigned int sub_14035f020(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCRIPT_FUNCTION__ScriptData* unusedArg2 /* src: GUESS (low) */, TESObjectREFR* form /* src: GUESS (high) */, TESObjectREFR* unusedArg4 /* src: GUESS (low) */, Script* unusedArg5 /* src: GUESS (low) */, ScriptLocals* unusedArg6 /* src: GUESS (low) */, double* valueOut /* src: GUESS (medium) */) {
     unsigned char calleeResult = IsInDangerousWater_Condition(form, 0, 0, valueOut);  // src: GUESS (medium)
     // TLS block for the current thread; flag at +0x600 gates the log

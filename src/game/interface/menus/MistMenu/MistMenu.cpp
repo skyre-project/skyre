@@ -631,9 +631,7 @@ void MistMenu::AdvanceMovie(float seconds /* src: GUESS (high) */, unsigned time
 }
 
 // sub_140965180  name: MistMenu::PostDisplay  // src: COMMONLIB (vtable slot 0x6: void PostDisplay() override)
-// sub_140965180: MistMenu draw (vfunc +0x30): unless the loading overlay is up (a1+0x137 and the global's +0x164),
-// save the current 0x48-byte render state into a local, apply the menu's state (a1+0x58), ask the sub-object at
-// a1+0x48 (vfunc +8) whether to draw, render through sub_1409899c0, then restore the saved state.
+// sub_140965180: Draws the mist with the menu's own render state, unless the loading screen covers it.
 long long MistMenu::PostDisplay(long long unusedArg /* src: GUESS (low) */) {
     SKD_FN(140965180);
     // loading overlay flag (the sub_ comment calls this a1+0x137)
@@ -658,7 +656,7 @@ long long MistMenu::PostDisplay(long long unusedArg /* src: GUESS (low) */) {
 }
 
 // sub_140965340  name: MistMenu::ProcessMouseMove  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x6 of MenuEventHandler; CommonLib's name; its number is 0x4: this build has two more slots here, the order follows from the event types the functions read)
-// sub_140965340: gated float update of this+0xB8 with range check and callbacks
+// sub_140965340: Turns the loading screen model while the left button is held.
 char MistMenu::ProcessMouseMove(char* args /* src: GUESS (low) */) {
     SKD_FN(140965340);
     const WholeObject<MistMenu, 0x48> self(this);  // called through the MenuEventHandler part at 48
@@ -923,7 +921,7 @@ MistMenu* MistMenu::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
 }
 
 // sub_140965490  name: MistMenu::SetLogoNIF  // src: LE_MAP (?SetLogoNIF@MistMenu@@SAXPBVTESModel@@MVNiPoint3@@1PBDMM@Z, matched within its source file (tools: small pool), confidence: medium: score 13.2, gap 13.2)
-// sub_140965490: guarded state update of the global object at DAT_143258430 (handle relink, float commit).
+// sub_140965490: Sets the logo model of the loading screen.
 // static
 void* MistMenu::SetLogoNIF(TESModelTextureSwap* sourceModel /* src: GUESS (low) */, float blend /* src: GUESS (low) */, float* fromPos /* src: GUESS (low) */, float* toPos /* src: GUESS (low) */, void* altTarget__p, float extraX /* src: GUESS (low) */, float extraY /* src: GUESS (low) */) {
     SKD_FN(140965490);
@@ -1044,7 +1042,7 @@ bool MistMenu::ProcessButton(ButtonEvent* buttonEvent /* src: GUESS (medium) */)
 }
 
 // sub_140965a30  name: MistMenu::Open  // src: GUESS (confidence: medium) (calls a UI-manager-style helper on a global, then sets two fields on the MistMenu global and returns)
-// sub_140965a30: calls sub_14116eb60 on qword_1421A05C8+0x178, then sets two dword fields of the global at 143258430 and returns it.
+// sub_140965a30: Asks to open the menu and resets its fade-out timer.
 // static
 MistMenu* MistMenu::Open() {
     SKD_FN(140965a30);
@@ -1060,7 +1058,7 @@ MistMenu* MistMenu::Open() {
 }
 
 // sub_140966c50  name: MistMenu::Create  // src: GUESS (confidence: medium) (allocates 0x140 bytes via memory manager, passes buffer to sub_1409644d0 likely placement constructo)
-// sub_140966c50: sets TLS tag 0x46, allocates 0x140 bytes via MM vtable+0x50, runs sub_1409644d0 on non-null, restores tag.
+// sub_140966c50: Creates the menu.
 // static
 MistMenu* MistMenu::Create() {
     SKD_FN(140966c50);

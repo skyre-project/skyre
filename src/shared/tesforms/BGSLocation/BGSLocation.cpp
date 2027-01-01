@@ -741,7 +741,6 @@ __forceinline bool TestBit30(unsigned v) {
 }
 
 // sub_1402980f0  name: BGSLocation::BGSLocation  // src: LE_MAP (??0BGSLocation@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_1402980f0: BGSLocation constructor
 char* BGSLocation::Construct() {
     SKD_FN(1402980f0);
     __assume(this != nullptr);
@@ -1497,7 +1496,7 @@ void BGSLocation::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer /* name src: FO4_
 }
 
 // sub_14029cd00  name: BGSLocation::~BGSLocation  // src: COMMONLIB (vtable slot 0x0: ~BGSLocation() override)
-// sub_14029cd00: calls sub_140298250(this); if (flags & 1) sub_1415a743c(this, 0xf0); returns this.
+// sub_14029cd00: Destroys the object; the caller's flag says whether its memory is freed too.
 BGSLocation* BGSLocation::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(14029cd00);
     this->Destruct();

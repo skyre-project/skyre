@@ -840,7 +840,7 @@ bool HUDNotifications::ProcessMessage(UIMessage* message__p /* src: GUESS (mediu
 }
 
 // sub_14093c080  name: HUDNotifications::~HUDNotifications  // src: COMMONLIB (vtable slot 0x0: ~HUDNotifications() override)
-// sub_14093c080: scalar deleting destructor for 0x78-byte object
+// sub_14093c080: Destroys the object; the caller's flag says whether its memory is freed too.
 // locals: src: GUESS (confidence: medium) (named from their use)
 void* HUDNotifications::DeletingDtor(unsigned int flags) {
     SKD_FN(14093c080);

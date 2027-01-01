@@ -63,7 +63,6 @@ struct RequestRef_1408eb840 {
 }
 
 // sub_1408eb840  name: CombatPathT<CombatPathRequestRotatePath,CombatPathDestinationLocation>::`scalar deleting destructor'  // src: LE_MAP (??_G?$CombatPathT@VCombatPathRequestRotatePath@@VCombatPathDestinationLocation@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$CombatPathT@VCombatPathRequestRotatePath@@VCombatPathDestinationLocation@@)
-// CombatPathT<CombatPathRequestRotatePath,CombatPathDestinationLocation> scalar dtor: base dtors, release +0x38, optional delete.
 // body: MUDCRAB (leaves/RefPathDeletingDtor.cpp)
 long long CombatPathT_RotatePath_Location::Destruct_1408eb840(unsigned int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(1408eb840);

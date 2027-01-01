@@ -51,7 +51,7 @@ extern "C" char* CombatBehaviorContextMelee_ctor(void* a, void* b, int c);  // 1
 extern "C" unsigned DAT_14369a278;
 
 // sub_1408812e0  name: CombatBehaviorTreeCreateContextNode2<CombatBehaviorContextBlock,CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorEquipContext,NiPointer<CombatInventoryItem> const & (__cdecl CombatBehaviorEquipContext::*)(void)const __ptr64> >,CombatBehaviorContextMelee::ATTACK_TYPE>::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of CombatBehaviorTreeNode; 199 of 199 other sourced functions in this slot have the name)
-// Scalar deleting destructor: base dtor, conditional sized delete (0x38), returns this.
+// Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeCreateContextNode2* CombatBehaviorTreeCreateContextNode2::DeletingDtor_CombatBehaviorContextBlock(unsigned int deleteFlag /* src: GUESS (medium) */) {
     SKD_FN(1408812e0);
     this->Destruct();

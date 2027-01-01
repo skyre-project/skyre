@@ -119,7 +119,6 @@ struct BGSEquipSlot_14038fb00 : TESFormBase {
 }
 
 // sub_14038f350  name: BGSEquipSlot::BGSEquipSlot  // src: LE_MAP (??0BGSEquipSlot@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_14038f350: BGSEquipSlot constructor
 void* BGSEquipSlot::Construct() {
     SKD_FN(14038f350);
     __assume(this != nullptr);
@@ -127,7 +126,6 @@ void* BGSEquipSlot::Construct() {
 }
 
 // sub_14038f490  name: BGSEquipSlot::ClearData  // src: COMMONLIB (vtable slot 0x5: void ClearData() override)
-// sub_14038f490: cloned from sub_140264820 (same instruction shape; address references re-pointed by shapeclone.py)
 // Sets TLS tag word to 0x65 for the scope; if this->+0x20 is non-null, releases it and clears this->+0x30.
 void BGSEquipSlot::ClearData() {
     SKD_FN(14038f490);
@@ -279,7 +277,7 @@ bool BGSEquipSlot::UsesSlot(BGSEquipSlot* target /* src: GUESS (medium) */) {
 }
 
 // sub_14038fb00  name: BGSEquipSlot::~BGSEquipSlot  // src: COMMONLIB (vtable slot 0x0: ~BGSEquipSlot() override)
-// sub_14038fb00: BGSEquipSlot scalar deleting destructor
+// sub_14038fb00: Destroys the object; the caller's flag says whether its memory is freed too.
 void* BGSEquipSlot::Destruct_14038fb00(unsigned int flags) {
     SKD_FN(14038fb00);
     BGSEquipSlot_14038fb00* self = (BGSEquipSlot_14038fb00*)this;

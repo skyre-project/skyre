@@ -27,7 +27,7 @@ extern "C" char* FffTriFileDataS_GetStatMorph(void* p, void* slot, unsigned int 
 extern "C" void BSFaceGenMorph_Apply(void* p, BSDynamicTriShape* dynamicTriShape, float a3);  // 140436ff0
 
 // sub_140438f80  name: BSFaceGenMorphDataHair::`scalar deleting destructor'  // src: LE_MAP (??_GBSFaceGenMorphDataHair@@UAEPAXI@Z, matched by vtable slot 0x0 of BSFaceGenMorphDataHair; was: BSFaceGenMorphDataHair::~BSFaceGenMorphDataHair (src: FNV_XBOX_PDB))
-// NiRefObject scalar deleting dtor: set vptr, _InterlockedDecrement global, conditional free(this, 0x20), return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BSFaceGenMorphDataHair* BSFaceGenMorphDataHair::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140438f80);
     // Reset vptr to the base class vtable before releasing the shared refcount.
@@ -40,7 +40,6 @@ BSFaceGenMorphDataHair* BSFaceGenMorphDataHair::DeletingDtor(unsigned int delete
 }
 
 // sub_1404387f0  name: BSFaceGenMorphDataHair::BSFaceGenMorphDataHair  // src: FO4_PDB (order: between 140436b90 and 140438e70; same size, bytes alike, no other candidate close; FO4 size 58, here 58)
-// sub_1404387f0: BSFaceGenMorphDataHair constructor
 BSFaceGenMorphDataHair* BSFaceGenMorphDataHair::Construct_1404387f0(void* morphData__p) {
     SKD_FN(1404387f0);
     Struct_1404387f0_morphData* morphData = (Struct_1404387f0_morphData*)morphData__p;

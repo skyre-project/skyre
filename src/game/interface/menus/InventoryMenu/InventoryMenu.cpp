@@ -742,7 +742,7 @@ void InventoryMenu::Destruct() {
 }
 
 // sub_140943810  name: InventoryMenu::PostDisplay  // src: COMMONLIB (vtable slot 0x6: void PostDisplay() override)
-// sub_140943810: if (a1->+0x10) { vcall +0x130 on it; return sub_14093dae0(DAT_1432309f8); } (else returns stale rax)
+// sub_140943810: Draws the movie, then the 3D model of the item.
 long long InventoryMenu::PostDisplay() {
     SKD_FN(140943810);
     s64 staleResult;  // src: GUESS (low) (uninitialised; the else path returns whatever is in rax)
@@ -755,7 +755,7 @@ long long InventoryMenu::PostDisplay() {
 }
 
 // sub_140943850  name: InventoryMenu::Accept  // src: COMMONLIB (vtable slot 0x1: void Accept(CallbackProcessor* a_processor) override)
-// sub_140943850: registers 16 Scaleform callback functions on a processor via temporary GFxStrings
+// sub_140943850: Registers the menu's Scaleform callbacks.
 void InventoryMenu::Accept(FxDelegateHandler__CallbackProcessor* a2__p) {
     SKD_FN(140943850);
     FxDelegateArgsProcessor* a2 = (FxDelegateArgsProcessor*)a2__p;
@@ -828,7 +828,7 @@ void InventoryMenu::Accept(FxDelegateHandler__CallbackProcessor* a2__p) {
 
 // sub_1409451e0  name: InventoryMenu::RefreshBottomBar  // src: COMMONLIB (CommonLibSSE-po3)
 // locals: src: GUESS (confidence: medium) (named from their use)
-// sub_1409451e0: builds a 2-element FxResponseArgs array, calls 1405759c0 on [this+0x58], registers "UpdatePlayerInfo" on [this+0x10], then destroys the array via RAII.
+// sub_1409451e0: Updates the player information in the bottom bar.
 void InventoryMenu::RefreshBottomBar() {
     SKD_FN(1409451e0);
     // one record {vtable, values, index} as in retail (was: separate locals -> the provider read stale stack)
@@ -853,7 +853,7 @@ void InventoryMenu::RefreshBottomBar() {
 }
 
 // sub_1409452b0  name: InventoryMenu::RefreshItemList  // src: COMMONLIB (CommonLibSSE-po3)
-// sub_1409452b0: populates, sorts, filters, and invalidates the magic menu item list
+// sub_1409452b0: Fills the item list anew, or applies the pending item updates.
 // locals: src: GUESS (confidence: medium) (named from their use)
 void InventoryMenu::RefreshItemList() {
     SKD_FN(1409452b0);
@@ -1038,7 +1038,7 @@ void InventoryMenu::RefreshItemList() {
 }
 
 // sub_1409458f0  name: InventoryMenu::FlushPendingUpdates  // src: GUESS (confidence: medium) (drains pendingUpdateObjects in two passes, refreshing or freeing entries, then clears the array; cal)
-// sub_1409458f0: flushes and processes array elements at +0x60, updating or deleting each entry
+// sub_1409458f0: Applies the pending item updates.
 void InventoryMenu::FlushPendingUpdates() {
     SKD_FN(1409458f0);
     __int64* pendingIt = nullptr;  // src: GUESS (medium) cursor over pendingUpdateObjects
@@ -1154,7 +1154,7 @@ InventoryMenu* InventoryMenu::DeletingDtor(unsigned int freeFlags /* src: GUESS 
 }
 
 // sub_140943f20  name: InventoryMenu::ItemSelect  // src: EXE (FxDelegate callback "ItemSelect" registered by sub_140943850, vtable slot of that class)
-// sub_140943f20: guarded dispatch on a double field at +0x10 of a[+0x28], tail-calls sub_140945bf0.
+// sub_140943f20: Selects the highlighted item; with PC controls, only for the expected argument.
 // static
 long long InventoryMenu::ItemSelect(FxDelegateArgs* self /* src: GUESS (low) */) {
     SKD_FN(140943f20);
@@ -1177,7 +1177,7 @@ long long InventoryMenu::ItemSelect(FxDelegateArgs* self /* src: GUESS (low) */)
 }
 
 // sub_140943fb0  name: InventoryMenu::ItemDrop  // src: EXE (FxDelegate callback "ItemDrop" registered by sub_140943850, vtable slot of that class)
-// sub_140943fb0: resolve node from a1->18, dispatch log/virtual call, release (void).
+// sub_140943fb0: Drops the selected item; a quest item gives a warning instead.
 // static
 void InventoryMenu::ItemDrop(FxDelegateArgs* self /* src: GUESS (medium) */) {
     SKD_FN(140943fb0);
@@ -1314,7 +1314,7 @@ void InventoryMenu::ShowSoulGemList(FxDelegateArgs* self /* src: GUESS (low) */)
 
 // sub_140944590  name: InventoryMenu::ItemCardListCallback  // src: EXE (FxDelegate callback "ItemCardListCallback" registered by sub_140943850, vtable slot of that class)
 // locals: src: GUESS (confidence: medium) (named from their use)
-// sub_140944590: recharges an enchanted item using a selected soul gem from the inventory menu
+// sub_140944590: Recharges the enchanted item with the selected soul gem.
 // static
 void InventoryMenu::ItemCardListCallback(FxDelegateArgs* self) {
     SKD_FN(140944590);
@@ -1399,7 +1399,7 @@ void InventoryMenu::ItemCardListCallback(FxDelegateArgs* self) {
 }
 
 // sub_140944910  name: InventoryMenu::QuantitySliderOpen  // src: EXE (FxDelegate callback "QuantitySliderOpen" registered by sub_140943850, vtable slot of that class)
-// sub_140944910: dispatch on flag at [a1+0x28]+0x10 and [a1+0x18]+0x80, issuing event calls on the global singleton.
+// sub_140944910: Pushes or pops the input context as the quantity slider opens or closes.
 // static
 long long InventoryMenu::QuantitySliderOpen(FxDelegateArgs* self /* src: GUESS (medium) */) {
     SKD_FN(140944910);
@@ -1426,7 +1426,7 @@ long long InventoryMenu::QuantitySliderOpen(FxDelegateArgs* self /* src: GUESS (
 }
 
 // sub_140945050  name: InventoryMenu::SetCategoriesList  // src: LE_MAP (?SetCategoriesList@InventoryMenu@@IAEXXZ, best candidate within its source file (tools: small pool), confidence: medium: score 9.9, 5.4 above the next one)
-// sub_140945050: populates an FxResponseArgsList and invokes "SetCategoriesList"
+// sub_140945050: Sends the category list to the movie.
 void InventoryMenu::SetCategoriesList() {
     SKD_FN(140945050);
     FxResponseArgsList list;
@@ -1438,7 +1438,7 @@ void InventoryMenu::SetCategoriesList() {
 }
 
 // sub_140945ae0  name: InventoryMenu::ToggleFavorite  // src: LE_MAP (?ToggleFavorite@InventoryMenu@@IAEXXZ, matched within its source file (tools: small pool), confidence: medium: score 15.5, gap 5.1)
-// UI favorite / menu-cancel handler: resolves a record from listItem+0x48 and dispatches favorite or cancel UI action.
+// Adds the selected item to the favorites or removes it.
 InventoryEntryData* InventoryMenu::ToggleFavorite() {
     SKD_FN(140945ae0);
     InventoryMenu* listItem /* src: GUESS (low) */ = this;
@@ -1474,7 +1474,7 @@ InventoryEntryData* InventoryMenu::ToggleFavorite() {
 }
 
 // sub_140945e20  name: InventoryMenu::RestoreSavedIndices  // src: LE_MAP (?RestoreSavedIndices@InventoryMenu@@IAEXXZ, matched within its source file (tools: small pool), confidence: medium: score 10.9, gap 4.8)
-// sub_140945e20: builds FxResponseArgsList and invokes "RestoreIndices"
+// sub_140945e20: Sends the saved list positions to the movie.
 void InventoryMenu::RestoreSavedIndices() {
     SKD_FN(140945e20);
     Provider_140945e20 args;
@@ -1491,7 +1491,7 @@ void InventoryMenu::RestoreSavedIndices() {
 }
 
 // sub_140946710  name: InventoryMenu::Create  // src: GUESS (confidence: medium) (allocates 0x88-byte object, sets vtable, calls LoadMovie, pushes input contexts and HUD mode)
-// sub_140946710: Allocates and initialises an InventoryMenu object (0x88 bytes), sets up Menu_mc, returns it or null.
+// sub_140946710: Creates the menu and sets up its movie.
 // static
 InventoryMenu* InventoryMenu::Create() {
     SKD_FN(140946710);
@@ -1541,7 +1541,7 @@ InventoryMenu* InventoryMenu::Create() {
 }
 
 // sub_140943d00  name: InventoryMenu::UpdateItem3D  // src: EXE (FxDelegate callback "UpdateItem3D" registered by sub_140943850, vtable slot of that class)
-// sub_140943d00: null-checked dispatch on a1->+0x18 via flag at a1->+0x28->+0x10
+// sub_140943d00: Shows or hides the 3D model of the selected item.
 void InventoryMenu::UpdateItem3D() {
     SKD_FN(140943d00);
     FxDelegateArgs* self /* src: GUESS (medium) */ = (FxDelegateArgs*)this;
@@ -1562,7 +1562,7 @@ void InventoryMenu::UpdateItem3D() {
 }
 
 // sub_140943d80  name: InventoryMenu::RequestItemCardInfo  // src: EXE (FxDelegate callback "RequestItemCardInfo" registered by sub_140943850, vtable slot of that class)
-// sub_140943d80: builds a 2-element FxResponseArgs<1> vector on the stack, looks up a child via sub_140905370, and dispatches to sub_14117a8a0.
+// sub_140943d80: Sends the item card information to the movie.
 void InventoryMenu::RequestItemCardInfo() {
     SKD_FN(140943d80);
     FxDelegateArgs* self /* src: GUESS (medium) */ = (FxDelegateArgs*)this;
@@ -1587,7 +1587,7 @@ void InventoryMenu::RequestItemCardInfo() {
 }
 
 // sub_140943ed0  name: InventoryMenu::CloseTweenMenu  // src: EXE (FxDelegate callback "CloseTweenMenu" registered by sub_140943850, vtable slot of that class)
-// sub_140943ed0: caches this+0x18 object, calls two engine routines, then sets byte +0x81 of that object to 1.
+// sub_140943ed0: Opens the tween menu again and marks the menu as closing.
 void InventoryMenu::CloseTweenMenu() {
     SKD_FN(140943ed0);
     FxDelegateArgs* self /* src: GUESS (medium) */ = (FxDelegateArgs*)this;

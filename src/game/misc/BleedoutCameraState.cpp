@@ -118,7 +118,7 @@ void** BleedoutCameraState::Destruct() {
 
 // sub_1408fc4f0  name: BleedoutCameraState::~BleedoutCameraState  // src: COMMONLIB (vtable slot 0x0: ~BleedoutCameraState() override)
 // locals: src: GUESS (confidence: medium) (named from their use)
-// BleedoutCameraState scalar deleting dtor: reset vtables, release +0x120 refcount, base dtor, optional delete(0x138).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 void* BleedoutCameraState::DeletingDtor(unsigned int flags) {
     SKD_FN(1408fc4f0);
     BleedoutCameraState_1408fc4f0* state = (BleedoutCameraState_1408fc4f0*)this;

@@ -61,7 +61,7 @@ void BGSPackageDataTargetSelector::InternalLoad(TESFile* apFile /* name src: FO4
 }
 
 // sub_14044f850  name: BGSPackageDataTargetSelector::`scalar deleting destructor'  // src: LE_MAP (??_GBGSPackageDataTargetSelector@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSPackageDataTargetSelector)
-// sub_14044f850: calls sub_140450620; if (a2 & 1) calls sub_1415a743c(a1, 0x18); returns a1.
+// sub_14044f850: Destroys the object; the caller's flag says whether its memory is freed too.
 BGSPackageDataTargetSelector* BGSPackageDataTargetSelector::DeletingDtor(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(14044f850);
     BGSPackageDataPointerTemplate_dtor_50620(this);

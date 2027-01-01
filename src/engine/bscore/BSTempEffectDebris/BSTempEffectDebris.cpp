@@ -98,7 +98,6 @@ struct Node {
 }
 
 // sub_1404aa240  name: BSTempEffectDebris::BSTempEffectDebris  // src: FO4_PDB (??0BSTempEffectDebris@@QEAA@XZ, matched within its source file (tools: small pool), confidence: medium: score 11.6, gap 11.6)
-// BSTempEffectDebris ctor: base init, set vtable, zero +0x30/+0x38/+0x40.
 BSTempEffectDebris* BSTempEffectDebris::Construct_1404aa240() {
     SKD_FN(1404aa240);
     try {
@@ -137,7 +136,6 @@ long long BSTempEffectDebris::Construct_1404aa290(TESObjectCELL* parent /* src: 
 }
 
 // sub_1404aa3d0  name: BSTempEffectDebris::BSTempEffectDebris  // src: GUESS (confidence: high) (calls base BSTempEffect init, sets vtable, nulls debris3D, then runs the debris init helper)
-// sub_1404aa3d0: BSTempEffectDebris ctor (base init, vtable, fields, then sub_1404aaa60 init)
 BSTempEffectDebris* BSTempEffectDebris::Construct_1404aa3d0(TESObjectCELL* owner /* src: GUESS (low) */, float lifetime /* src: GUESS (medium) */, char* debrisFileName /* src: GUESS (medium) */, long long debrisData /* src: GUESS (low) */, int* debrisCounter /* src: GUESS (low) */, char* modelPath /* src: GUESS (low) */, float* initPos /* src: GUESS (low) */, float* initRot /* src: GUESS (low) */, float scale /* src: GUESS (low) */, char flags /* src: GUESS (low) */, char unk40Init /* src: GUESS (medium) */) {
     SKD_FN(1404aa3d0);
     // xmm2 untouched: the incoming float lifetime passes through
@@ -249,7 +247,7 @@ bool BSTempEffectDebris::Update(float deltaTime /* src: GUESS (medium) */) {
 }
 
 // sub_1404aae00  name: BSTempEffectDebris::~BSTempEffectDebris  // src: COMMONLIB (vtable slot 0x0: ~BSTempEffectDebris() override)
-// Scalar deleting destructor: base dtor sub_1404aa490(this); if (flags & 1) free this with size 0x48; return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BSTempEffectDebris* BSTempEffectDebris::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1404aae00);
     this->Cleanup();

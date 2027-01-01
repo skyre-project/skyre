@@ -56,7 +56,7 @@ MovementArbitrationMaxWeight* MovementArbitrationMaxWeight::DeletingDtor_BSTSmar
 }
 
 // sub_1411fdac0  name: MovementArbitrationMaxWeight<NiPoint3>::`scalar deleting destructor'  // src: FO4_PDB (MovementArbitrationMaxWeight<NiPoint3>::`scalar deleting destructor', vtable sim 0.73)
-// sub_1411fdac0: MovementArbitrationScheme<NiPoint3> scalar deleting dtor (vptr set, optional free of 0x10-byte object)
+// sub_1411fdac0: Destroys the object; the caller's flag says whether its memory is freed too.
 MovementArbitrationMaxWeight* MovementArbitrationMaxWeight::DeletingDtor_NiPoint3(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1411fdac0);
     // Reset the vtable pointer to the scheme's vtable before the optional free.

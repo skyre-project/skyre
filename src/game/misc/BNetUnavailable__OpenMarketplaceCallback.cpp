@@ -23,7 +23,7 @@ void BNetUnavailable__OpenMarketplaceCallback::Invoke(char skipQuery /* src: GUE
 }
 
 // sub_14095e6d0  name: BNetUnavailable::OpenMarketplaceCallback::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of IMessageBoxCallback; 17 of 17 other sourced functions in this slot have the name)
-// sub_14095e6d0: IMessageBoxCallback scalar deleting dtor (vptr store; if (flags&1) free(this,0x10); return this)
+// sub_14095e6d0: Destroys the object; the caller's flag says whether its memory is freed too.
 BNetUnavailable__OpenMarketplaceCallback* BNetUnavailable__OpenMarketplaceCallback::Destruct_14095e6d0(char flags /* src: GUESS (medium) */) {
     SKD_FN(14095e6d0);
     *(void**)this = IMessageBoxCallback_vftable;

@@ -32,7 +32,7 @@ BSImagespaceShaderWaterSmoothHeightmap* BSImagespaceShaderWaterSmoothHeightmap::
 }
 
 // sub_141509a50  name: BSImagespaceShaderWaterSmoothHeightmap::`scalar deleting destructor'  // src: FO4_PDB (BSImagespaceShaderWaterSmoothHeightmap::`scalar deleting destructor', vtinherit sim 0.74)
-// sub_141509a50: calls sub_1415647f0(this); if (flag & 1) releases this with size 0x1a8; returns this.
+// sub_141509a50: Destroys the object; the caller's flag says whether its memory is freed too.
 BSImagespaceShaderWaterSmoothHeightmap* BSImagespaceShaderWaterSmoothHeightmap::DeletingDtor(unsigned int releaseFlag /* src: GUESS (medium) */) {
     SKD_FN(141509a50);
     this->Destruct_1415647f0();

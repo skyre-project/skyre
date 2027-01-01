@@ -4,7 +4,7 @@
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
 // sub_141509010  name: BSImagespaceShaderISSILComposite::~BSImagespaceShaderISSILComposite  // src: GUESS (confidence: high) (calls base teardown, then sized free of 0x1A8 bytes when flag bit 0 set, the scalar deleting-destruc)
-// sub_141509010: call sub_1415647f0(self); if (flag & 1) sized-free(self, 0x1a8); return self
+// sub_141509010: Destroys the object; the caller's flag says whether its memory is freed too.
 BSImagespaceShaderISSILComposite* BSImagespaceShaderISSILComposite::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(141509010);
     this->Destruct_1415647f0();

@@ -199,7 +199,7 @@ void BGSProcedureUseWeapon::Process(long long* actionData /* src: GUESS (low) */
 }
 
 // sub_1404941f0  name: BGSProcedureUseWeapon::`scalar deleting destructor'  // src: LE_MAP (??_GBGSProcedureUseWeapon@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSProcedureUseWeapon)
-// sub_1404941f0: BGSProcedureUseWeapon deleting destructor (vtable store, base dtor, conditional free of 0x38 bytes)
+// sub_1404941f0: Destroys the object; the caller's flag says whether its memory is freed too.
 BGSProcedureUseWeapon* BGSProcedureUseWeapon::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1404941f0);
     *((void**)this) = BGSProcedureUseWeapon_vftable;

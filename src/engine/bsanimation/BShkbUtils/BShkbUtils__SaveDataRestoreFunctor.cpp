@@ -836,7 +836,7 @@ LABEL_11:
 }
 
 // sub_140c407f0  name: BShkbUtils::SaveDataRestoreFunctor::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BShkbUtils::GraphInspectionFunctor; the LE vtable of the class has the same number of slots and this function there; 2 of 2 other sourced functions in this slot have the name)
-// sub_140c407f0: GraphInspectionFunctor scalar deleting dtor (set vptr; if (flags&1) free)
+// sub_140c407f0: Destroys the object; the caller's flag says whether its memory is freed too.
 BShkbUtils__SaveDataRestoreFunctor* BShkbUtils__SaveDataRestoreFunctor::Destruct_140c407f0(unsigned char flags /* src: GUESS (high) */) {
     SKD_FN(140c407f0);
     *(void**)this = BShkbUtils_GraphInspectionFunctor_vftable;

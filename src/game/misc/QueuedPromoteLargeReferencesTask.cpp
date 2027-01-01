@@ -148,7 +148,7 @@ QueuedPromoteLargeReferencesTask* QueuedPromoteLargeReferencesTask::Construct(TE
 }
 
 // sub_140293f10  name: QueuedPromoteLargeReferencesTask::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BSTask; the LE vtable of the class has the same number of slots and this function there; 29 of 29 other sourced functions in this slot have the name)
-// sub_140293f10: deleting-dtor style teardown; calls base dtor, conditionally frees 0x58-byte object, returns this.
+// sub_140293f10: Destroys the object; the caller's flag says whether its memory is freed too.
 QueuedPromoteLargeReferencesTask* QueuedPromoteLargeReferencesTask::DeletingDtor(unsigned int deleteFlag /* src: GUESS (medium) */) {
     SKD_FN(140293f10);
     // base-class teardown runs first, unconditionally

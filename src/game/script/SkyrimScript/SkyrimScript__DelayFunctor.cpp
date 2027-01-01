@@ -91,7 +91,7 @@ char SkyrimScript__DelayFunctor::ReadFormID(BSStorage* reader /* src: GUESS (med
 }
 
 // sub_1409b2a20  name: SkyrimScript::DelayFunctor::~DelayFunctor  // src: EXE (RTTI SkyrimScript::DelayFunctor; scalar deleting destructor slot 0 of vtbl_14198a5d8)
-// SkyrimScript::DelayFunctor scalar deleting dtor: set vtable, optionally free (size 0x10), return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 SkyrimScript__DelayFunctor* SkyrimScript__DelayFunctor::Destruct_1409b2a20(char flags /* src: GUESS (medium) */) {
     SKD_FN(1409b2a20);
     *(void**)this = SkyrimScript_DelayFunctor_vftable;

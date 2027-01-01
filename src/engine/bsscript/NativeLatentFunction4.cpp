@@ -11,7 +11,7 @@ NativeLatentFunction4* NativeLatentFunction4::DeletingDtor_Actor(unsigned int fl
 }
 
 // sub_140a2ac70  name: BSScript::NativeLatentFunction4<BSScript::StaticFunctionTag,bool,TESObjectREFR *,BSFixedString const &,TESObjectREFR *,BSFixedString const &>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BSScript::IFunction; 288 of 288 other functions with a known name in this slot have it)
-// Scalar deleting destructor: base dtor, then sized delete (0x58) if flag bit 0 is set; returns this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 NativeLatentFunction4* NativeLatentFunction4::DeletingDtor_StaticFunctionTag(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140a2ac70);
     return DeletingDestructor<script::NativeFunctionBase>(this, flags);

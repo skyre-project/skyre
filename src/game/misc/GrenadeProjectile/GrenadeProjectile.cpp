@@ -279,7 +279,6 @@ GrenadeProjectile* GrenadeProjectile::Construct_1407eb640(Struct_1407dfe20* laun
 }
 
 // sub_1407eba00  name: GrenadeProjectile::~GrenadeProjectile  // src: GUESS (confidence: medium) (dtor body tail-calls Projectile::~Projectile)
-// GrenadeProjectile dtor body: reset vtables, release owned object at +0x1e0, tail-call base dtor.
 void* GrenadeProjectile::Destruct() {
     SKD_FN(1407eba00);
     (*(void**)this) = GrenadeProjectile_vftable;

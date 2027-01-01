@@ -394,7 +394,7 @@ void bhkCartTether::Update(long long ctx /* src: GUESS (low) */) {
 }
 
 // sub_1403f9290  name: bhkCartTether::~bhkCartTether  // src: GUESS (confidence: high) (Scalar deleting destructor: runs the inlined ~CartTether body, then frees storage when flags bit 0 i)
-// sub_1403f9290: bhkCartTether scalar deleting destructor
+// sub_1403f9290: Destroys the object; the caller's flag says whether its memory is freed too.
 bhkCartTether* bhkCartTether::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1403f9290);
     CartTether* self /* src: GUESS (high) */ = (CartTether*)this;

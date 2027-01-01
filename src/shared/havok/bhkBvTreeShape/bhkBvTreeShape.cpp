@@ -104,7 +104,7 @@ extern "C" unsigned int DAT_14369a278;
 extern "C" unsigned long long bhkShape_GetCinfo(bhkRefObject* self /* src: GUESS (high) */, void* outData /* src: GUESS (low) */);  // 141082fb0
 
 // sub_1403fb790  name: bhkBvTreeShape::~bhkBvTreeShape  // src: FNV_XBOX_PDB (vtable slot 0x0 of bhkBvTreeShape, by order between named slots)
-// Scalar deleting destructor wrapper: runs dtor sub_14108a0a0((bhkBvTreeShape*)this); if (flags & 1) frees via sub_1415a743c; returns this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 bhkBvTreeShape* bhkBvTreeShape::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1403fb790);
     this->Destruct();
@@ -193,7 +193,6 @@ void bhkBvTreeShape::SaveBinary(NiStream* stream /* src: GUESS (medium) */) {
 }
 
 // sub_14108a0a0  name: bhkBvTreeShape::~bhkBvTreeShape  // src: LE_MAP (??1bhkBvTreeShape@@UAE@XZ, matched by the vtables it references: bhkBvTreeShape)
-// sub_14108a0a0: bhkBvTreeShape dtor thunk: set vptr, base dtor, --DAT_143337990, tail-call sub_141082e30
 void** bhkBvTreeShape::Destruct() noexcept {
     SKD_FN(14108a0a0);
     (*(void**)this) = bhkBvTreeShape_vftable;

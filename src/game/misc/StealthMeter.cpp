@@ -114,7 +114,7 @@ char StealthMeter::Update_14093a7e0() {
 }
 
 // sub_14093c220  name: StealthMeter::~StealthMeter  // src: COMMONLIB (vtable slot 0x0: ~StealthMeter() override)
-// Conditionally releases four owned slots (flag bit 0x40), then runs sub_14093ba60 and an optional sub_1415a743c(this,0x98).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 StealthMeter* StealthMeter::DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */) {
     SKD_FN(14093c220);
     // Byte-offset access: the GFxValue slots are declared as raw byte arrays in the header.

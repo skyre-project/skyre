@@ -18,7 +18,6 @@ extern "C" unsigned long long BSTScatterTable_Lookup_5d070(void* self, void* key
 extern "C" void* BGSPackageDataPointerTemplate_dtor_54360(BGSPackageDataPointerTemplate* self);  // 140454360
 
 // sub_14047bd20  name: BGSProcedurePatrolExecState::~BGSProcedurePatrolExecState  // src: FO4_PDB (order: between 14047bbc0 and 14047be40; position, same number of functions between, no other candidate close, 2 direct neighbours paired; FO4 size 260, here 271)
-// BGSProcedurePatrolExecState dtor: releases members, runs base dtor on +0x28, returns base vtable.
 void** BGSProcedurePatrolExecState::Destruct() {
     SKD_FN(14047bd20);
     (*(void**)this) = BGSProcedurePatrolExecState_vftable;

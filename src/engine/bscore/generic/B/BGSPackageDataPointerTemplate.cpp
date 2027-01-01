@@ -162,7 +162,7 @@ long long BGSPackageDataPointerTemplate::LoadPackage_IPackageData(TESFile* strea
 }
 
 // sub_14044f810  name: BGSPackageDataPointerTemplate<IPackageData,PackageTarget,kPackageDataTargetSelectorTypeName>::`scalar deleting destructor'  // src: FO4_PDB (BGSPackageDataPointerTemplate<IPackageData,PackageTarget,kPackageDataTargetSelectorTypeName>::`scalar deleting destructor', callerprop (fixpoint) sim 0.74)
-// sub_14044f810: calls sub_140450620; if (a2 & 1) calls sub_1415a743c(a1, 0x18); returns a1.
+// sub_14044f810: Destroys the object; the caller's flag says whether its memory is freed too.
 BGSPackageDataPointerTemplate* BGSPackageDataPointerTemplate::DeletingDtor(unsigned int shouldFree /* src: GUESS (medium) */) {
     SKD_FN(14044f810);
     BGSPackageDataPointerTemplate_dtor_50620(this);  // src: GUESS (low)
@@ -227,7 +227,7 @@ long long BGSPackageDataPointerTemplate::LoadPackage_IAITarget(TESFile* arg /* s
 }
 
 // sub_1404539a0  name: BGSPackageDataPointerTemplate<IAITarget,PackageTarget,&BSFixedString const kPackageDataRef2TypeName>::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of IAIWorldLocationHandle; 10 of 10 other sourced functions in this slot have the name)
-// sub_1404539a0: scalar deleting dtor - base dtor, then optional free(this, 0x20) when flag bit0 set; returns this.
+// sub_1404539a0: Destroys the object; the caller's flag says whether its memory is freed too.
 BGSPackageDataPointerTemplate* BGSPackageDataPointerTemplate::DeletingDtor_IAITarget(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1404539a0);
     this->Destruct_140454360();

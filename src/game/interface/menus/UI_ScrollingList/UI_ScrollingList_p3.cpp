@@ -9,7 +9,6 @@ extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo_noreturn
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 
 // sub_14161b5e0  name: UI_ScrollingList::~UI_ScrollingList  // src: GUESS (confidence: medium) (sets vtable, frees buffer at +0xa0 via allocator, clears fields, tail-calls base dtor)
-// UI_ScrollingList dtor: set vtable, free buffer at +0xa0, clear fields, tail-call base dtor.
 void UI_ScrollingList::Destruct() {
     SKD_FN(14161b5e0);
     *(char**)this = UI_ScrollingList_vftable;

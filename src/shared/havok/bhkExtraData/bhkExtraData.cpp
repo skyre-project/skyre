@@ -331,7 +331,6 @@ void bhkExtraData::SaveBinary_1410c1db0(NiStream* stream /* src: GUESS (high) */
 }
 
 // sub_1410c1f10  name: bhkExtraData::~bhkExtraData  // src: GUESS (confidence: high) (body is a destructor that releases refcounted array entries, clears the BSTArray, and resets the vta)
-// sub_1410c1f10: bhkExtraData destructor
 void bhkExtraData::Destruct() {
     SKD_FN(1410c1f10);
     ExtraData* self /* src: GUESS (high) */ = (ExtraData*)this;

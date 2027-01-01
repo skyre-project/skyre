@@ -80,7 +80,6 @@ char* CombatDisableActionController::Construct(Actor* target /* src: GUESS (medi
 }
 
 // sub_1408bcbc0  name: CombatDisableActionController::~CombatDisableActionController  // src: FO4_PDB (order: between 1408bc6b0 and 1408bcc40; bytes partly alike, no other candidate close, 2 direct neighbours paired; FO4 size 110, here 120)
-// sub_1408bcbc0: CombatDisableActionController teardown (vtbl store, handle release, tail-call base dtor)
 void** CombatDisableActionController::Destruct() {
     SKD_FN(1408bcbc0);
     (*(void**)this) = CombatDisableActionController_vftable;
@@ -139,7 +138,7 @@ unsigned int CombatDisableActionController::ResolveActorFromFormID(BGSLoadGameBu
 }
 
 // sub_1408c0bb0  name: CombatDisableActionController::`scalar deleting destructor'  // src: LE_MAP (??_GCombatDisableActionController@@UAEPAXI@Z, matched by vtable slot 0x0 of CombatDisableActionController)
-// CombatDisableActionController deleting dtor (sub_1408c0bb0): reset vptr, release handle, base dtor, optional delete(this,0x18).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 CombatDisableActionController* CombatDisableActionController::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1408c0bb0);
     (*(void**)this) = CombatDisableActionController_vftable;

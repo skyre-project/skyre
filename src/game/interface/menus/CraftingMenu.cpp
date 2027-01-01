@@ -268,7 +268,6 @@ CraftingMenu* CraftingMenu::Construct() {
 }
 
 // sub_140916140  name: CraftingMenu::~CraftingMenu  // src: EXE (RTTI CraftingMenu; destructor stores vtbl_141973868)
-// CraftingMenu::~CraftingMenu (sub_140916140): vtable reset, member teardown, base dtor tail-call.
 void CraftingMenu::Destruct() {
     SKD_FN(140916140);
     (*(void**)this) = CraftingMenu_vftable;

@@ -1,5 +1,4 @@
 // name: BSResourceFreeList::Drain  // src: GUESS (confidence: low) (drains two linked lists of 0x400-stride blocks, calling a release helper per node, then tail-calls a)
-// sub_14042a1f0: cloned from sub_14050d080 (same instruction shape; address references re-pointed by shapeclone.py)
 // Drains three intrusive node lists rooted at self+0x8 / self+0x20 (next at +0x400), then tail-calls sub_140ce3f60(self).
 
 namespace {

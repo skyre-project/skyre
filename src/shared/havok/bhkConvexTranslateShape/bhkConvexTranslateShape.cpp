@@ -296,7 +296,6 @@ void bhkConvexTranslateShape::SaveBinary_1410ad790(NiStream* stream /* src: GUES
 }
 
 // sub_1410ad8f0  name: bhkConvexTranslateShape::~bhkConvexTranslateShape  // src: GUESS (confidence: medium) (vptr store, base dtor call, global dec)
-// sub_1410ad8f0: bhkConvexTranslateShape dtor thunk (vptr set, base call, global dec, tail call)
 void** bhkConvexTranslateShape::Destruct(__int64 unused /* src: GUESS (low) */) {
     SKD_FN(1410ad8f0);
     // reset vptr to this class before running the base dtor
@@ -309,7 +308,6 @@ void** bhkConvexTranslateShape::Destruct(__int64 unused /* src: GUESS (low) */) 
 MADE_BY(bhkConvexTranslateShape, 0x28, 1410ae090);
 
 // sub_1410ad930  name: bhkConvexTranslateShape::CreateClone  // src: LE_MAP (by vtable slot, confidence: high: slot 0x17 of NiObject; 214 of 214 other sourced functions in this slot have the name)
-// sub_1410ad930: cloned from sub_141088490 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_1410ad930: TLS-tagged allocate-and-dispatch helper; returns the allocated object (or null).
 void* bhkConvexTranslateShape::Clone(void* cloning /* src: GUESS (medium) */) {
     SKD_FN(1410ad930);
@@ -361,7 +359,6 @@ long long bhkConvexTranslateShape::GetOrCreateTranslateRecord(bool* isNull /* sr
 }
 
 // sub_1410adb30  name: bhkConvexTranslateShape::KillCinfo  // src: LE_MAP (by vtable slot, confidence: high: slot 0x2b of bhkSerializable; 4 of 4 other sourced functions in this slot have the name)
-// sub_1410adb30: cloned from sub_1410acfd0 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_1410adb30: TLS-tagged teardown of a1->+0x18 via the 0x14369a810 manager (sets tag 0x35 for the duration).
 void bhkConvexTranslateShape::KillCinfo(bool freeSerializable /* src: GUESS (medium) */) {
     SKD_FN(1410adb30);
@@ -496,7 +493,7 @@ struct DtorBody1410ae150 : DtorBase1410ae150 {
 }
 
 // sub_1410ae150  name: bhkConvexTranslateShape::~bhkConvexTranslateShape  // src: GUESS (confidence: high) (scalar deleting dtor; resets vtable, calls base dtor, frees object when flags bit 0 set)
-// bhkConvexTranslateShape scalar deleting destructor (sub_1410ae150)
+// Destroys the object; the caller's flag says whether its memory is freed too.
 // body: MUDCRAB (unmapped/support/BhkConvexTranslateShape_10ae150.cpp)
 bhkConvexTranslateShape* bhkConvexTranslateShape::DeletingDtor(unsigned int flags /* src: GUESS (high) */) noexcept {
     SKD_FN(1410ae150);

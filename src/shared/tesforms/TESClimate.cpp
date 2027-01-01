@@ -105,7 +105,6 @@ long long TESClimate::Construct() {
 }
 
 // sub_1402a5980  name: TESClimate::~TESClimate  // src: LE_MAP (??1TESClimate@@UAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// TESClimate ctor: set vptr, base ctor, array ctor at +0x58, member teardown at +0x48/+0x20, tail-call sub_1401e3350.
 void TESClimate::Destruct() {
     SKD_FN(1402a5980);
     *((void**)this) = TESClimate_vftable;
@@ -248,7 +247,7 @@ TESWeather* TESClimate::MakeDefault() {
 }
 
 // sub_1402a5e70  name: TESClimate::~TESClimate  // src: COMMONLIB (vtable slot 0x0: ~TESClimate() override)
-// sub_1402a5e70: TESClimate scalar deleting dtor (vptr store, member teardown, optional free of 0x80 bytes)
+// sub_1402a5e70: Destroys the object; the caller's flag says whether its memory is freed too.
 TESClimate* TESClimate::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1402a5e70);
     // store vptr first; member teardown below runs against the TESClimate layout

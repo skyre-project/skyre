@@ -230,7 +230,7 @@ void BGSProcedureFlee::Process(char** arContext /* name src: FO4_PDB */) {
 }
 
 // sub_14046d150  name: BGSProcedureFlee::`scalar deleting destructor'  // src: LE_MAP (??_GBGSProcedureFlee@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSProcedureFlee)
-// sub_14046d150: BGSProcedureFlee ctor (vptr store, base init, optional delete when flags&1)
+// sub_14046d150: Destroys the object; the caller's flag says whether its memory is freed too.
 BGSProcedureFlee* BGSProcedureFlee::DeletingDtor(unsigned int flags) {
     SKD_FN(14046d150);
     *((void**)this) = BGSProcedureFlee_vftable;

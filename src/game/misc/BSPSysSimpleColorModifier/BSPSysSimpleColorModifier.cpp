@@ -326,7 +326,6 @@ void BSPSysSimpleColorModifier::UpdateTargetDataLink(NiParticleSystem* apTarget 
 }
 
 // sub_14157d740  name: BSPSysSimpleColorModifier::BSPSysSimpleColorModifier  // src: FO4_PDB (BSPSysSimpleColorModifier::BSPSysSimpleColorModifier, Diaphora partial match (Local affinity, ratio 0.874), agrees with candidate rank 1)
-// BSPSysSimpleColorModifier ctor: base ctor, vptr store, zero fields at +0x30..+0x58 and byte +0x78, return this.
 BSPSysSimpleColorModifier* BSPSysSimpleColorModifier::Construct_14157d740() {
     SKD_FN(14157d740);
     this->Construct_140fa12b0();
@@ -342,7 +341,7 @@ BSPSysSimpleColorModifier* BSPSysSimpleColorModifier::Construct_14157d740() {
 }
 
 // sub_14157dcd0  name: BSPSysSimpleColorModifier::~BSPSysSimpleColorModifier  // src: FNV_XBOX_PDB (vtable slot 0x0 of BSPSysSimpleColorModifier, by order between named slots)
-// sub_14157dcd0: init self via sub_140fa1360; if (flags&1) release via sub_1415a743c(self,0x80); return self
+// sub_14157dcd0: Destroys the object; the caller's flag says whether its memory is freed too.
 void** BSPSysSimpleColorModifier::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14157dcd0);
     NiPSysModifier_dtor_a1360(reinterpret_cast<void**>(this));

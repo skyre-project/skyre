@@ -247,7 +247,6 @@ void BSInputDevice::SetButtonState(unsigned long long key, float step, bool setM
 }
 
 // sub_140e12630  name: BSInputDevice::~BSInputDevice  // src: EXE (stores the vtables BSInputDevice -> BSIInputDevice into its object in this order (RTTI))
-// BSInputDevice-derived dtor: sets vptrs, runs base dtor and member dtors at +0x48/+0x18.
 void** BSInputDevice::Destruct_140e12630() {
     SKD_FN(140e12630);
     BSKeyboardDevice* self /* src: GUESS (high) */ = (BSKeyboardDevice*)this;

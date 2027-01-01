@@ -635,7 +635,7 @@ unsigned int MovementAgentPathFollowerVirtual::ProcessFollowingVirtualPath(float
 }
 
 // sub_14122ac30  name: MovementAgentPathFollowerVirtual::~MovementAgentPathFollowerVirtual  // src: GUESS (confidence: high) (vtable reset at entry, member releases, optional sized free with flag bit 1)
-// sub_14122ac30: MovementAgentPathFollowerVirtual dtor body (vtable reset, releases, optional sized free if a2&1)
+// sub_14122ac30: Destroys the object; the caller's flag says whether its memory is freed too.
 void** MovementAgentPathFollowerVirtual::DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */) {
     SKD_FN(14122ac30);
     void** raw /* src: GUESS (high) */ = (void**)this;

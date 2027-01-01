@@ -6,7 +6,7 @@ extern "C" char DAT_1417e5f20[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_14017cc40  name: ExtraHasNoRumors::~ExtraHasNoRumors  // src: COMMONLIB (vtable slot 0x0: ~ExtraHasNoRumors() override)
-// BSExtraData scalar deleting dtor: set vtable, conditionally free(this, 0x18), return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 ExtraHasNoRumors* ExtraHasNoRumors::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(14017cc40);
     // Store the ExtraHasNoRumors vtable pointer into the object's first slot.

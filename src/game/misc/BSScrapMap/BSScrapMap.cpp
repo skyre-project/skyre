@@ -114,7 +114,7 @@ void BSScrapMap::Destruct_1401edcb0() {
 }
 
 // sub_1401edeb0  name: BSScrapMap::~BSScrapMap  // src: GUESS (confidence: medium) (calls the real dtor sub_1401edcb0, then frees 0x28-byte object when flag bit 0 is set)
-// sub_1401edeb0: scalar deleting dtor wrapper (dtor(this); if (flag&1) free(this, 0x28); return this)
+// sub_1401edeb0: Destroys the object; the caller's flag says whether its memory is freed too.
 long long* BSScrapMap::DeletingDtor_Int(unsigned int flag) {
     SKD_FN(1401edeb0);
     this->Destruct_1401edcb0();
@@ -151,7 +151,7 @@ void BSScrapMap::Destruct_1402d0cf0() {
 }
 
 // sub_1402d34b0  name: BSScrapMap::~BSScrapMap  // src: GUESS (confidence: high) (deleting-dtor shape: calls inner dtor sub_1402d0cf0, then frees 0x28-byte self when flags&1)
-// sub_1402d34b0: deleting-dtor shape; runs dtor sub_1402d0cf0(self), frees self (size 0x28) if flags&1, returns self.
+// sub_1402d34b0: Destroys the object; the caller's flag says whether its memory is freed too.
 BSScrapMap* BSScrapMap::DeletingDtor_1402d34b0(unsigned int flags) {
     SKD_FN(1402d34b0);
     this->Destruct_1402d0cf0();
@@ -214,7 +214,7 @@ void** BSScrapMap::Destruct_TESObjectREFR() {
 }
 
 // sub_140304350  name: BSScrapMap::~BSScrapMap  // src: GUESS (confidence: high) (calls inner destructor, then if flag bit 0 set frees self with size 0x28)
-// sub_140304350: calls sub_140304050(a1); if (a2 & 1) sub_1415a743c(a1, 0x28); returns a1.
+// sub_140304350: Destroys the object; the caller's flag says whether its memory is freed too.
 BSScrapMap* BSScrapMap::DeletingDtor_UInt_Bool(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(140304350);
     this->Destruct_140304050();  // src: GUESS (low)
@@ -283,7 +283,7 @@ void** BSScrapMap::Destruct_BGSTextureSet() {
 }
 
 // sub_14031f5a0  name: BSScrapMap::~BSScrapMap  // src: GUESS (confidence: medium) (dtor then sized free of 0x28 bytes when bit 0 set)
-// sub_14031f5a0: calls sub_14031f1f0(p); if (flag & 1) sub_1415a743c(p, 0x28); returns p.
+// sub_14031f5a0: Destroys the object; the caller's flag says whether its memory is freed too.
 BSScrapMap* BSScrapMap::DeletingDtor_BGSImpactData(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(14031f5a0);
     this->Destruct_BGSImpactData();  // src: GUESS (low)
@@ -294,7 +294,7 @@ BSScrapMap* BSScrapMap::DeletingDtor_BGSImpactData(unsigned int deleteFlags /* s
 }
 
 // sub_14031f5e0  name: BSScrapMap::~BSScrapMap  // src: GUESS (confidence: high) (calls a destructor body, then frees 0x28 bytes when flags bit 0 is set scalar deleting destructor)
-// sub_14031f5e0: call sub_14031f2b0(this); if (flags & 1) sub_1415a743c(this, 0x28); return this.
+// sub_14031f5e0: Destroys the object; the caller's flag says whether its memory is freed too.
 BSScrapMap* BSScrapMap::DeletingDtor_BGSTextureSet(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14031f5e0);
     this->Destruct_BGSTextureSet();  // src: GUESS (low)
@@ -329,7 +329,7 @@ void** BSScrapMap::Destruct_TESGlobal() {
 }
 
 // sub_14061e920  name: BSScrapMap::~BSScrapMap  // src: GUESS (confidence: high) (calls the base destructor, then frees 0x28-byte object when flag bit 0 is set)
-// sub_14061e920: calls sub_14061e7c0(this); if (flag & 1) calls sub_1415a743c(this, 0x28); returns this.
+// sub_14061e920: Destroys the object; the caller's flag says whether its memory is freed too.
 BSScrapMap* BSScrapMap::DeletingDtor_TESGlobal(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(14061e920);
     this->Destruct_TESGlobal();
@@ -364,7 +364,7 @@ void** BSScrapMap::Destruct_14086f060() {
 }
 
 // sub_14086f2e0  name: BSScrapMap::~BSScrapMap  // src: GUESS (confidence: medium) (calls an inner teardown, then frees a 0x28-byte block when flag bit 0 is set; scalar deleting destru)
-// sub_14086f2e0: call sub_14086f060(this); if (flag & 1) sub_1415a743c(this, 0x28); return this.
+// sub_14086f2e0: Destroys the object; the caller's flag says whether its memory is freed too.
 BSScrapMap* BSScrapMap::DeletingDtor_UInt_CombatBehaviorThread(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14086f2e0);
     this->Destruct_14086f060();  // src: GUESS (low)

@@ -1,5 +1,4 @@
 // name: BSScatterTable_FindKeySlot  // src: GUESS (confidence: medium) (open-addressing probe with mask and i*5+1 step; 12-byte key compared; returns match or first free sl)
-// sub_140520ad0: cloned from sub_1404305d0 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_140520ad0 -- open-addressing probe (mask = size-1, step i*5+1) for a 12-byte key {u32 a, u32 b, u32 c} in a table of node pointers; returns the matching slot, else the first free/hinted slot.
 
 namespace {

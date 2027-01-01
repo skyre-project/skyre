@@ -5,8 +5,8 @@
 
 extern "C" void BSNavmeshMath_ProjectPointOntoSegment_f9030(const float* p, const float* a, const float* b, float* t, float* out);  // 1411f9030
 
-// retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and its
-// address is taken -- a callback / function-pointer table entry: the indirect caller may test eax). The value in al is unchanged.
+// Sets the whole return value, not just its low byte, as the original does:
+// its address is used as a function pointer, so a caller may test all of it.
 extern "C" unsigned int sub_1411da200(float* posA /* src: GUESS (medium) */,
                                       const float* srcA /* src: GUESS (low) */,
                                       const float* srcB /* src: GUESS (low) */,

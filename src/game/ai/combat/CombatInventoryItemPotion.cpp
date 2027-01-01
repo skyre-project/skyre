@@ -16,7 +16,7 @@ extern "C" unsigned int DAT_143254654;
 extern "C" char DAT_141949f18[];
 
 // sub_14083bd60  name: CombatInventoryItemPotion::~CombatInventoryItemPotion  // src: COMMONLIB (vtable slot 0x0: ~CombatInventoryItemPotion() override)
-// sub_14083bd60: scalar deleting dtor for CII (runs base dtor; if flag bit0, frees 0x50-byte block); returns this
+// sub_14083bd60: Destroys the object; the caller's flag says whether its memory is freed too.
 // locals: src: GUESS (confidence: medium) (named from their use)
 void* CombatInventoryItemPotion::DeletingDtor(unsigned int flags) {
     SKD_FN(14083bd60);

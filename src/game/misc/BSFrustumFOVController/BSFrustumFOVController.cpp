@@ -81,7 +81,6 @@ struct MemoryManager;
 // 140cde250
 
 // sub_140f8d4e0  name: BSFrustumFOVController::CreateClone  // src: FO4_PDB (BSFrustumFOVController::CreateClone, vttail_end sim 0.67)
-// sub_140f8d4e0: cloned from sub_140f8a130 (same instruction shape; address references re-pointed by shapeclone.py)
 // Allocates an NiVisController (0x50 bytes) under a TLS tag scope, runs sub_140f97ed0 on it, and returns it.
 BSFrustumFOVController* BSFrustumFOVController::CreateClone(Opaque_140f8d4e0_cloning* kCloning /* name src: FO4_PDB */) {
     SKD_FN(140f8d4e0);
@@ -92,7 +91,6 @@ BSFrustumFOVController* BSFrustumFOVController::CreateClone(Opaque_140f8d4e0_clo
 }
 
 // sub_140f8d6c0  name: BSFrustumFOVController::BSFrustumFOVController  // src: FO4_PDB (BSFrustumFOVController::BSFrustumFOVController, name bridge: our GUESS name, sim 1.00, call graph consistent)
-// BSFrustumFOVController ctor: base ctor call, set vptr, return this
 BSFrustumFOVController* BSFrustumFOVController::Construct() {
     SKD_FN(140f8d6c0);
     ((NiFloatInterpController*)this)->Construct();

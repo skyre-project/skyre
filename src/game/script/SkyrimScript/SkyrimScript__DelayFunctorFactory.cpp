@@ -6,7 +6,7 @@ extern "C" char DAT_14198a618[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_1409b2a50  name: SkyrimScript::DelayFunctorFactory::`scalar deleting destructor'  // src: LE_MAP (??_GDelayFunctorFactory@SkyrimScript@@UAEPAXI@Z, matched by vtable slot 0x0 of SkyrimScript::DelayFunctorFactory)
-// sub_1409b2a50: SkyrimScript::DelayFunctorFactory scalar deleting dtor (vftable set, optional free(this,8)).
+// sub_1409b2a50: Destroys the object; the caller's flag says whether its memory is freed too.
 SkyrimScript__DelayFunctorFactory* SkyrimScript__DelayFunctorFactory::Destruct_1409b2a50(char deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1409b2a50);
     // Install the DelayFunctorFactory vftable before any optional free.

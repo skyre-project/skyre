@@ -37,7 +37,6 @@ extern "C" void sub_14019b5e0(QueuedActor*);
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_140199220  name: QueuedPlayer::QueuedPlayer  // src: GUESS (confidence: low) (base init call, zeroes +0x2e0/+0x2e8, sets two vtables at offsets 0 and +0x38, returns this)
-// QueuedPlayer-style ctor: base init via sub_140193040, zero +0x2e0/+0x2e8, set two vtables, return this.
 QueuedPlayer* QueuedPlayer::Construct(unsigned aePriority /* name src: FO4_PDB */) {
     SKD_FN(140199220);
     unsigned baseInit = hPlayer;  // copied by value, then passed by address to the base init (src: GUESS (low))
@@ -82,7 +81,7 @@ unsigned int QueuedPlayer::UpdateQueuedRef() {
 }
 
 // sub_14019c270  name: QueuedPlayer::~QueuedPlayer  // src: FNV_XBOX_PDB (vtable slot 0x0 of QueuedPlayer, by order between named slots)
-// sub_14019c270: calls sub_14019b5e0(self); if (flag & 1) sub_1415a743c(self, 0x2f0); returns self.
+// sub_14019c270: Destroys the object; the caller's flag says whether its memory is freed too.
 QueuedPlayer* QueuedPlayer::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(14019c270);
     sub_14019b5e0(this);

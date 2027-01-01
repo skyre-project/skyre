@@ -289,7 +289,6 @@ void** StorageSpaceBar::UpdateLayout() {
 }
 
 // sub_1415f3690  name: StorageSpaceBar::~StorageSpaceBar  // src: GUESS (confidence: high) (resets vtable, releases entry array at +0xC0, tail-calls base destructor)
-// sub_1415f3690: StorageSpaceBar teardown; clears vtable, releases entry array at +0xC0, tail-calls base dtor.
 void StorageSpaceBar::Destruct_1415f3690() {
     SKD_FN(1415f3690);
     (*(void**)this) = StorageSpaceBar_vftable;

@@ -98,7 +98,7 @@ void BSLightingShaderMaterialSnow::LoadBinary(NiStream* stream) {
 }
 
 // sub_141529210  name: BSLightingShaderMaterialSnow::~BSLightingShaderMaterialSnow  // src: COMMONLIB (vtable slot 0x0: ~BSLightingShaderMaterialSnow() override)
-// sub_141529210 -- BSLightingShaderMaterialSnow scalar deleting destructor (flags bit0 = also free the 0xb0-byte object).
+// sub_141529210: Destroys the object; the caller's flag says whether its memory is freed too.
 void* BSLightingShaderMaterialSnow::DeletingDtor(unsigned flags) {
     SKD_FN(141529210);
     BSLightingShaderMaterialBase* self = this;

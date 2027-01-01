@@ -63,7 +63,6 @@ extern "C" void NiRefObject_dtor_54f30(NiRefObject* p);  // 140854f30
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
 // sub_1408ae830  name: DiveBombSpeedController::SaveGame  // src: LE_MAP (by vtable slot, confidence: high: slot 0x3 of CombatObject; the LE vtable of the class has the same number of slots and this function there; 47 of 47 other sourced functions in this slot have the name)
-// sub_1408ae830: cloned from sub_1408bcc40 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_1408ae830: fetch handle via sub_14018ff80, call sub_140639b00, then release the refcounted object (if any).
 __int64 DiveBombSpeedController::GetTargetRefName(BGSSaveGameBuffer* dest /* src: GUESS (low) */) {
     SKD_FN(1408ae830);
@@ -133,7 +132,7 @@ void DiveBombSpeedController::Update(CombatPath* handleOwner__p /* src: GUESS (m
 }
 
 // sub_1408aea60  name: DiveBombSpeedController::~DiveBombSpeedController  // src: GUESS (confidence: medium) (scalar deleting dtor: vtbl slot 0, frees 0x18 bytes when bit 0 set)
-// sub_1408aea60: call sub_140854f30((NiRefObject*)this); if (flag & 1) sub_1415a743c(this, 0x18); return this.
+// sub_1408aea60: Destroys the object; the caller's flag says whether its memory is freed too.
 DiveBombSpeedController* DiveBombSpeedController::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1408aea60);
     NiRefObject_dtor_54f30(this);

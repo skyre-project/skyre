@@ -31,7 +31,7 @@ int SkyrimVM__EffectEventRelayFunctor::RelayActiveEffectEvent(ActiveEffect* acti
 }
 
 // sub_1409f0650  name: SkyrimVM::EffectEventRelayFunctor::`scalar deleting destructor'  // src: LE_MAP (??_GEffectEventRelayFunctor@SkyrimVM@@UAEPAXI@Z, matched by vtable slot 0x0 of SkyrimVM::EffectEventRelayFunctor)
-// sub_1409f0650: ForEachActiveEffectVisitor ctor at this, base at this+8, vtable store, optional sized delete(0x28) if flags&1.
+// sub_1409f0650: Destroys the object; the caller's flag says whether its memory is freed too.
 SkyrimVM__EffectEventRelayFunctor* SkyrimVM__EffectEventRelayFunctor::ForEachActiveEffectVisitor(unsigned char flags /* src: GUESS (medium) */) {
     SKD_FN(1409f0650);
     BSFixedString_Release(&this->eventName);

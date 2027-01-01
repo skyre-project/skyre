@@ -284,7 +284,6 @@ L28: {
 }
 
 // sub_1403e1aa0  name: TESQuestStageItem::TESQuestStageItem  // src: LE_MAP (??0TESQuestStageItem@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_1403e1aa0: constructor-style init; base init, member init at +0x10, zero fields, return this
 char* TESQuestStageItem::Construct() {
     SKD_FN(1403e1aa0);
     TESQuestStageItem* self /* src: GUESS (high) */ = this;

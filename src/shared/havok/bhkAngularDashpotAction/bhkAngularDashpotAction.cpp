@@ -168,7 +168,6 @@ bhkSerializable* bhkAngularDashpotAction::GetOrCreateParameters(bool* outCreated
 }
 
 // sub_1410bcbf0  name: bhkAngularDashpotAction::KillCinfo  // src: LE_MAP (by vtable slot, confidence: high: slot 0x2b of bhkSerializable; 4 of 4 other sourced functions in this slot have the name)
-// sub_1410bcbf0: cloned from sub_1410c0570 (same instruction shape; address references re-pointed by shapeclone.py)
 // Under alloc-tag 0x31 scope: if flag set, free the object at +0x18 via the MemoryManager heap and clear it.
 void bhkAngularDashpotAction::KillCinfo(bool doFree /* src: GUESS (medium) */) {
     SKD_FN(1410bcbf0);
@@ -270,7 +269,7 @@ struct DtorBody_1410bd0c0 : DtorBase_1410bd0c0 {
 }
 
 // sub_1410bd0c0  name: bhkAngularDashpotAction::~bhkAngularDashpotAction  // src: FNV_XBOX_PDB (vtable slot 0x0 of bhkAngularDashpotAction, by order between named slots)
-// bhkAngularDashpotAction scalar deleting destructor (sub_1410bd0c0)
+// Destroys the object; the caller's flag says whether its memory is freed too.
 // body: MUDCRAB (unmapped/support/BhkAngularDashpotAction_10bd0c0.cpp)
 bhkAngularDashpotAction* bhkAngularDashpotAction::DeletingDtor(unsigned int flags /* src: GUESS (high) */) noexcept {
     SKD_FN(1410bd0c0);

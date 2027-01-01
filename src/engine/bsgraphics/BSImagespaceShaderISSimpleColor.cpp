@@ -76,7 +76,7 @@ BSImagespaceShaderISSimpleColor* BSImagespaceShaderISSimpleColor::Construct() {
 }
 
 // sub_141509090  name: BSImagespaceShaderISSimpleColor::~BSImagespaceShaderISSimpleColor  // src: GUESS (confidence: high) (calls base teardown, then conditionally frees a 0x1a8-byte object when flags&1, the scalar deleting-)
-// sub_141509090: calls sub_1415647f0(this); if (flags & 1) sub_1415a743c(this, 0x1a8); returns this.
+// sub_141509090: Destroys the object; the caller's flag says whether its memory is freed too.
 BSImagespaceShaderISSimpleColor* BSImagespaceShaderISSimpleColor::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(141509090);
   this->Destruct_1415647f0();

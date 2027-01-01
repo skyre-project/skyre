@@ -52,7 +52,7 @@ struct CII_140848900;
 extern "C" char DAT_14194f2f8[];
 
 // sub_14083c970  name: CombatInventoryItemMagicT<CombatInventoryItemPotion,CombatMagicCasterScript>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of NiRefObject; the LE vtable of the class has the same number of slots and this function there; 480 of 480 other sourced functions in this slot have the name)
-// sub_14083c970: deleting-destructor wrapper (dtor, then sized free of 0x50 bytes if flag&1), returns this.
+// sub_14083c970: Destroys the object; the caller's flag says whether its memory is freed too.
 CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInventoryItemPotion_CombatMagicCasterScript(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14083c970);
     CII* self /* src: GUESS (high) */ = (CII*)this;

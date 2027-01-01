@@ -543,7 +543,6 @@ bhkNiCollisionObject* bhkNiCollisionObject::Construct_14106ae10(NiNode* ctorArg 
 }
 
 // sub_14106ae50  name: bhkNiCollisionObject::~bhkNiCollisionObject  // src: GUESS (confidence: high) (resets vptr to class vtable, releases body holder with refcount, tail-calls base dtor, and derived d)
-// sub_14106ae50: bhkNiCollisionObject-style destructor (vptr reset, release of +0x20 holder, tail to base dtor).
 long long bhkNiCollisionObject::Destruct() {
     SKD_FN(14106ae50);
     // reset vptr to this class's vtable before releasing members

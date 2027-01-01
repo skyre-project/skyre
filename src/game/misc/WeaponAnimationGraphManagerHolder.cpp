@@ -71,7 +71,6 @@ static_assert(sizeof(Struct_140556bc0_oldMgr) == 0x10, "Struct_140556bc0_oldMgr 
 }
 
 // sub_140556ad0  name: WeaponAnimationGraphManagerHolder::WeaponAnimationGraphManagerHolder  // src: LE_MAP (??0WeaponAnimationGraphManagerHolder@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_140556ad0 -- WeaponAnimationGraphManagerHolder ctor: base ctor, zero fields, set vtable.
 WeaponAnimationGraphManagerHolder* WeaponAnimationGraphManagerHolder::Construct() {
     SKD_FN(140556ad0);
     // base ctor first, then zero the fields and install this class's vtable

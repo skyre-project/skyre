@@ -185,7 +185,7 @@ bool MapLookHandler::ProcessThumbstick(ButtonEvent* event /* src: GUESS (high) *
 }
 
 // sub_14099f920  name: MapLookHandler::~MapLookHandler  // src: COMMONLIB (vtable slot 0x0: ~MapLookHandler() override)
-// MenuEventHandler scalar deleting destructor: set vtable; if (flags & 1) sized-delete(this, 0x20); return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 MapLookHandler* MapLookHandler::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(14099f920);
     *(void**)this = MenuEventHandler_vftable;

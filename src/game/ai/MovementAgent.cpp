@@ -67,7 +67,7 @@ MovementAgent* MovementAgent::Construct() {
 }
 
 // sub_1412204c0  name: MovementAgent::~MovementAgent  // src: GUESS (confidence: high) (scalar deleting dtor: vftable store, optional free of 0x18 bytes)
-// MovementAgent scalar deleting destructor: set vftable, optionally free (size 0x18), return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 MovementAgent* MovementAgent::DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */) {
     SKD_FN(1412204c0);
     *((void**)this) = MovementAgent_vftable;

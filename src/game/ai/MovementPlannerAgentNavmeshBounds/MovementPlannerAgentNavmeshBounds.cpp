@@ -585,7 +585,6 @@ __int64 MovementPlannerAgentNavmeshBounds::LoadGame(PathingStreamLoadGame* obj) 
 }
 
 // sub_14122eca0  name: MovementPlannerAgentNavmeshBounds::~MovementPlannerAgentNavmeshBounds  // src: GUESS (confidence: high) (resets vtable slots, releases refcounted members, frees self with 0x318 size when flag bit 0 set)
-// sub_14122eca0: MovementPlannerAgentNavmeshBounds dtor body with optional delete (size 0x318)
 MovementPlannerAgentNavmeshBounds* MovementPlannerAgentNavmeshBounds::Destruct_14122eca0(unsigned int deleteFlag /* src: GUESS (medium) */) {
     SKD_FN(14122eca0);
     // the 8 bytes at 0x30 are read and cleared as one raw 64-bit value

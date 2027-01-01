@@ -376,7 +376,6 @@ extern "C" unsigned int DAT_1432542c4;
 
 // sub_14080b650  name: CombatProjectileAimController::CombatProjectileAimController  // src: FO4_PDB (order: between 14080b5d0 and 14080b950; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 909, here 752)
 // locals: src: GUESS (confidence: medium) (named from their use)
-// sub_14080b650: CombatProjectileAimController constructor
 CombatProjectileAimController* CombatProjectileAimController::Construct(void* ctxArg /* src: GUESS (low) */, BGSProjectile* target /* src: GUESS (medium) */, SpellItem* scaleSource /* src: GUESS (low) */, void* sharedRef__p, float maxRange /* src: GUESS (low) */, int ctorFlag /* src: GUESS (low) */) {
     SKD_FN(14080b650);
     RefObj* sharedRef /* src: GUESS (medium) */ = (RefObj*)sharedRef__p;
@@ -928,7 +927,7 @@ void CombatProjectileAimController::CalculateAimLocation(TESObjectREFR* target) 
 }
 
 // sub_14080d5e0  name: CombatAimController::~CombatAimController  // src: EXE (stores the vtables CombatAimController -> CombatAimControllerBase into its object in this order (RTTI))
-// CombatAimController deleting-dtor style teardown (sub_14080d5e0)
+// Destroys the object; the caller's flag says whether its memory is freed too.
 CombatProjectileAimController* CombatProjectileAimController::Destruct_14080d5e0(char freeFlags /* src: GUESS (medium) */) {
     SKD_FN(14080d5e0);
     // BSFixedString::Release on the embedded string at unkC8

@@ -131,7 +131,7 @@ unsigned int BSBloodSplatterShader::SetupTechnique(int eventId /* src: GUESS (me
 }
 
 // sub_14152e550  name: BSBloodSplatterShader::`scalar deleting destructor'  // src: FO4_PDB (BSBloodSplatterShader::`scalar deleting destructor', vtinherit sim 0.60)
-// BSBloodSplatterShader ctor with optional scalar-deleting free (size 0x98).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BSBloodSplatterShader* BSBloodSplatterShader::DeletingDtor(unsigned int freeSelf /* src: GUESS (high) */) {
     SKD_FN(14152e550);
     (*(void**)this) = BSBloodSplatterShader_vftable;

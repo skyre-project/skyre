@@ -152,7 +152,7 @@ void ImageSpaceModifierInstanceRB::PrintInfo(char* dstBuf /* src: GUESS (low) */
 }
 
 // sub_1402a5670  name: ImageSpaceModifierInstanceRB::~ImageSpaceModifierInstanceRB  // src: FNV_XBOX_PDB (vtable slot 0x0 of ImageSpaceModifierInstanceRB, by order between named slots)
-// sub_1402a5670: calls sub_1402a52d0(this); if (flag & 1) sub_1415a743c(this, 0x78); returns this.
+// sub_1402a5670: Destroys the object; the caller's flag says whether its memory is freed too.
 ImageSpaceModifierInstanceRB* ImageSpaceModifierInstanceRB::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1402a5670);
     this->ImageSpaceModifierInstance::Destruct();

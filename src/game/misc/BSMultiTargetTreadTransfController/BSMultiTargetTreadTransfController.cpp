@@ -208,7 +208,6 @@ BSMultiTargetTreadTransfController* BSMultiTargetTreadTransfController::CreateCl
 }
 
 // sub_140f5e9f0  name: BSMultiTargetTreadTransfController::BSMultiTargetTreadTransfController  // src: FO4_PDB (BSMultiTargetTreadTransfController::BSMultiTargetTreadTransfController, exact hash of the masked bytes, unique on both sides)
-// sub_140f5e9f0: BSMultiTargetTreadTransfController ctor (base ctor call, vptr set, zero fields +0x48..+0x60)
 BSMultiTargetTreadTransfController* BSMultiTargetTreadTransfController::Construct_140f5e9f0() {
     SKD_FN(140f5e9f0);
     this->Construct();

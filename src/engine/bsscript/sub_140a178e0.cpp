@@ -39,8 +39,8 @@ struct ScatterTable {
 };
 }
 
-// retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and its
-// address is taken -- a callback / function-pointer table entry: the indirect caller may test eax). The value in al is unchanged.
+// Sets the whole return value, not just its low byte, as the original does:
+// its address is used as a function pointer, so a caller may test all of it.
 extern "C" unsigned int sub_140a178e0(BSScript__Internal__VirtualMachine* self /* src: GUESS (low) */, unsigned int errorCode /* src: GUESS (low) */, BGSLocation* candidateLoc /* src: GUESS (medium) */, BGSLocation* refLoc /* src: GUESS (medium) */, BGSKeyword* ctx /* src: GUESS (low) */) throw(...) {
     bool result = false;  // src: GUESS (medium) (set when candidate is found in the table)
     if (refLoc) {

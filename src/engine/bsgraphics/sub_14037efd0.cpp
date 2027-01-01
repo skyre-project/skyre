@@ -25,8 +25,8 @@ extern "C" unsigned char DAT_1434363bd;
 
 #pragma intrinsic(strcmp)
 
-// retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and its
-// address is taken -- a callback / function-pointer table entry: the indirect caller may test eax). The value in al is unchanged.
+// Sets the whole return value, not just its low byte, as the original does:
+// its address is used as a function pointer, so a caller may test all of it.
 extern "C" unsigned int sub_14037efd0(SCRIPT_PARAMETER* self /* src: GUESS (high) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (high) */, TESObjectREFR* reserved3 /* src: GUESS (low) */, TESObjectREFR* reserved4 /* src: GUESS (low) */, Script* script /* src: GUESS (medium) */, ScriptLocals* ctx /* src: GUESS (medium) */, double* reserved7 /* src: GUESS (low) */, unsigned* off /* src: GUESS (high) */) {
     (void)reserved7;
     char str1[512];  // src: GUESS (high) (setting name parsed from params)

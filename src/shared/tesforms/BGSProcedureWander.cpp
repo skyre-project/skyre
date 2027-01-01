@@ -189,7 +189,7 @@ void* BGSProcedureWander::InitExecState(void* arContext /* name src: FO4_PDB */)
 }
 
 // sub_140496170  name: BGSProcedureWander::`scalar deleting destructor'  // src: LE_MAP (??_GBGSProcedureWander@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSProcedureWander)
-// BGSProcedureWander scalar deleting dtor: set vtable, base dtor, optional sized free (size 0x38)
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BGSProcedureWander* BGSProcedureWander::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140496170);
     *((void**)this) = BGSProcedureWander_vftable;

@@ -103,7 +103,7 @@ extern "C" void* hkpAabbPhantom_ctor_4e380(hkpAabbPhantom*, void*, unsigned);  /
 extern "C" void hkReferencedObject_RemoveReference(void*);  // 140aa2770
 
 // sub_1402f91f0  name: bhkAabbPhantom::~bhkAabbPhantom  // src: FNV_XBOX_PDB (vtable slot 0x0 of bhkAabbPhantom, by order between named slots)
-// sub_1402f91f0: calls sub_1410832a0((bhkAabbPhantom*)self); if (deleteFlags & 1) sub_1415a743c(self, 0x30); returns self.
+// sub_1402f91f0: Destroys the object; the caller's flag says whether its memory is freed too.
 bhkAabbPhantom* bhkAabbPhantom::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1402f91f0);
     this->Destruct();

@@ -131,7 +131,6 @@ struct SharedGuard {
 
 // sub_1415f0720  name: UI_Manager::UI_Manager  // src: GUESS (confidence: high) (returns `this`, zeroes many members, allocates and wires UI_image and other UI subobjects, matches t)
 // locals: src: GUESS (confidence: medium) (named from their use)
-// sub_1415f0720: UI_Manager constructor
 char* UI_Manager::Construct_1415f0720(int menuMode /* src: GUESS (low) */) {
     SKD_FN(1415f0720);
     UI_Manager* object /* src: GUESS (low) */ = this;

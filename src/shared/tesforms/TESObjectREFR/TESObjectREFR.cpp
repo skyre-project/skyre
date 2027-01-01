@@ -2328,9 +2328,7 @@ extern "C" void SKD_MAY_THROW(140237300)(InventoryChanges* self, void* visitor) 
 extern "C" char DAT_1418f91e0[];
 
 // sub_14017fcd0  name: TESObjectREFR::TrySet3D  // src: GUESS (confidence: medium) (tries referenceLock, calls virtual Set3Dnode, flag, unlocks; gives up when another thread holds it)
-// sub_14017fcd0 -- try-lock wrapper: recursive lock {owner tid @+0x90, count @+0x94}. If the owner is this thread bump the count,
-// otherwise CAS count 0->1 (give up if contended) and record the owner; then call this->vfunc[0x360/8](a, (bool)b);
-// then release (inlined leave: owner check, count==1 -> clear owner + CAS 1->0, else decrement).
+// sub_14017fcd0: Rebuilds the reference's 3D under the reference lock; gives up when another thread holds it.
 void TESObjectREFR::TrySet3D(void* a, bool b) {
     SKD_FN(14017fcd0);
   volatile unsigned* owner = (volatile unsigned*)&this->referenceLock;
@@ -2358,7 +2356,7 @@ void TESObjectREFR::TrySet3D(void* a, bool b) {
 }
 
 // sub_14019d8a0  name: TESObjectREFR::QVisibleDistantNonTree  // src: LE_MAP (?QVisibleDistantNonTree@TESObjectREFR@@QBE_NXZ, best candidate within its source file (tools: small pool), confidence: low: score 7.7, 3.4 above the next one)
-// sub_14019d8a0 -- bool: sub_1402e49c0() && target(+0x40) flag bit6 clear && target type byte (+0x1a) != '&'
+// sub_14019d8a0: Says whether the reference is visible in the distance and is not a tree.
 bool TESObjectREFR::QVisibleDistantNonTree() {
     SKD_FN(14019d8a0);
   if (TESObjectREFR_GetVisibleDistant((char*)this) != 0) {
@@ -2491,9 +2489,7 @@ unsigned char TESObjectREFR::UpdateActivationCollision(char* tagHolder /* src: G
 }
 
 // sub_1401da760  name: `anonymous namespace'::PlayOpenCloseAnimHelper  // src: LE_MAP (?PlayOpenCloseAnimHelper@?A0xfa63286b@@YAXAAVTESObjectREFR@@AAVNiControllerManager@@AAVNiControllerSequence@@2_N@Z, matched within its source file (tools: small pool), confidence: high: second source: both programs; CommonLib: TESObjectREFR::PlayAnimation_Impl)
-// sub_1401da760 -- under alloc-tag scope 0x3f: mark a2 (+0x10 |= 8); with a5 set, reset/rewire a1/a3/a4
-// (sub_140161fb0, vslot 0x128 resets, sub_140f57d50 init, sub_140ee0930/1402dfa00/14106b550 updates);
-// else just reset a4 and re-init a3.
+// sub_1401da760: Stops or resets the running sequences and starts the new one.
 void TESObjectREFR::PlayAnimation_Impl(NiTimeController* ctrl /* src: GUESS (medium) */, char* seqPrimary /* src: GUESS (low) */, char* seqSecondary /* src: GUESS (low) */, bool forceRebind /* src: GUESS (low) */) {
     SKD_FN(1401da760);
   AutoMemContext tag(MC_GB_ANIMATION);  // src: GUESS (medium) alloc-tag scope for the whole call
@@ -2518,9 +2514,8 @@ void TESObjectREFR::PlayAnimation_Impl(NiTimeController* ctrl /* src: GUESS (med
 }
 
 // sub_14022b2e0  name: TESObjectREFR::MakeInventoryChanges  // src: COMMONLIB (CommonLibSSE-po3)
-// sub_14022b2e0 -- the inventory changes of this reference; creates them, with an empty entry list,
-//   and adds them to the extra data if there are none yet. Null when there is no reference or
-//   GetCalcLevel is 0. Memory is counted under tag 0x62.
+// sub_14022b2e0: Returns the inventory changes of the reference, creating them when it has none yet; null without a container.
+// The memory is counted under the inventory's tag.
 InventoryChanges* TESObjectREFR::MakeInventoryChanges() {
     SKD_FN(14022b2e0);
     InventoryChanges* record = 0;                       // src: GUESS (medium) return value
@@ -2565,7 +2560,7 @@ InventoryChanges* TESObjectREFR::MakeInventoryChanges() {
 
 // sub_14022b5e0  name: TESObjectREFR::GetStealValue  // src: COMMONLIB (CommonLibSSE-po3)
 // locals: src: GUESS (confidence: medium) (named from their use)
-// sub_14022b5e0: walks a linked list of items accumulating a weighted sum (no EH frame)
+// sub_14022b5e0: Adds up the value of what taking the item would steal.
 int TESObjectREFR::GetStealValue(void** entryData /* src: GUESS (medium) */, int count /* src: GUESS (medium) */, bool includeUnowned /* src: GUESS (medium) */) {
     SKD_FN(14022b5e0);
     int total = 0;
@@ -2627,7 +2622,7 @@ char* TESObjectREFR::sub_1402754e0() {
 }
 
 // sub_1402dd3e0  name: TESObjectREFR_Util::ExistInSameSpace  // src: LE_MAP (?ExistInSameSpace@TESObjectREFR_Util@@YA_NPBVTESObjectREFR@@0_N@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_1402dd3e0 -- compare the base objects of two refs (with optional resolve-through step)
+// sub_1402dd3e0: Says whether two references have the same base object.
 bool TESObjectREFR::IsSameBaseObject(long long* ref2__p /* src: GUESS (medium) */, char flag /* src: GUESS (low) */) {
     TESObjectREFR* ref2 = (TESObjectREFR*)ref2__p;
     SKD_FN(1402dd3e0);
@@ -2673,7 +2668,7 @@ bool TESObjectREFR::IsSameBaseObject(long long* ref2__p /* src: GUESS (medium) *
 }
 
 // sub_1402ddc80  name: TESObjectREFR::InitializeData  // src: COMMONLIB (vtable slot 0x4: void InitializeData() override)
-// sub_1402ddc80: resets state fields on self (+0x40..+0x98) and conditionally calls sub_1402f65b0
+// sub_1402ddc80: Resets the reference's data, keeping its base object.
 void TESObjectREFR::InitializeData() {
     SKD_FN(1402ddc80);
     // data component at +0x40 is kept; the three following qwords are cleared
@@ -2733,18 +2728,7 @@ TESObjectREFR* TESObjectREFR::CreateDuplicateForm(bool unused2 /* src: GUESS (lo
 }
 
 // sub_1402de330  name: TESObjectREFR::Load  // src: COMMONLIB (vtable slot 0x6: bool Load(TESFile* a_mod) override)
-// sub_1402de330 -- TESObjectREFR::Load (vtbl+0x30; the same function serves Actor/Character): load a placed
-// reference from its record. `file` is the TESFile positioned in the record; subrecords are walked with
-// sub_1401cdc10 ((TESFile*)(current sig), 0 at end) / sub_1401cdc60 ((TESFile*)advance).
-//   NAME  -> form-map lookup of the base object, dynamic_cast<TESBoundObject> -> ref+0x40 (unless the
-//            data handler says the already-set base must be kept while loading a save); a miss sets the
-//            "no base" latch, which also suppresses a later DATA
-//   DATA  -> 24 bytes: position -> +0x54/+0x58/+0x5C, rotation -> +0x48/+0x4C/+0x50 (byte-swapped if the file is BE)
-//   XSCL  -> scale*100 rounded to u16 at +0x98          EDID -> SetEditorID (vtbl+0x198) under alloc tag 0x65
-//   OBND -> vtbl+0x130, ONAM -> extra flag 8, VMAD -> script loader, XLRL -> location-ref-type extra
-//   every other X-extra subrecord of the set below -> ExtraDataList::Load(ref+0x70, file, ref)
-// A deleted reference (formflag 0x20) only resets its extra list and re-reads NAME. Returns true iff the
-// base form resolved (ref+0x40 != 0). Sets formflag 0x200000 ("InitItem pending") on entry.
+// sub_1402de330: Loads a placed reference, actors included, from its record in the plugin file.
 bool TESObjectREFR::Load(TESFile* mod) {
     SKD_FN(1402de330);
     bool noBase = false;        // src: GUESS (medium) latch set when NAME finds no base form
@@ -2950,12 +2934,7 @@ unsigned int TESObjectREFR::BelongsInGroup(FORM* form /* src: GUESS (medium) */,
 }
 
 // sub_1402df840  name: TESObjectREFR::AddLockChange  // src: COMMONLIB (CommonLibSSE-po3)
-// sub_1402df840 -- re-evaluate the ownership/location cache for the reference param_1. If this ref is
-// itself the authoritative holder (sub_140301410 returns 0) it instead resolves the referenced object
-// (sub_140301090 -> handle -> sub_14017ed00), flags it dirty (vfunc 0x50 with 0x1000), computes its
-// cell handle (default DAT_14219e55c or sub_14017e640) and publishes it into the manager slot
-// (sub_1401da8f0()+... via sub_1402fbd10), releasing the temporaries. Otherwise it does the same
-// directly on param_1. Intrusive refcounts live at +0x28 (base object @+0x20, last ref -> vfunc[1]).
+// sub_1402df840: Marks the change of the lock on the reference that holds it.
 void TESObjectREFR::AddLockChange() {
     SKD_FN(1402df840);
   if (TESObjectREFR_GetMyLock(this) == 0) {
@@ -3120,13 +3099,7 @@ __int64 TESObjectREFR::Update3DPosition(unsigned char warp /* src: GUESS (high) 
 }
 
 // sub_1402e0870  name: TESObjectREFR::SetDialogueWithPlayer  // src: COMMONLIB (vtable slot 0x41: virtual bool SetDialogueWithPlayer(bool a_flag, bool a_forceGreet, TESTopicInfo* a_topic))
-// sub_1402e0870 -- TESObjectREFR vtbl "start/stop interaction" helper (a1 = ref, a2 = begin flag).
-//   a2 == 0: nudge the player's accumulated value -- sub_140749e90(player, -sub_140749eb0(player)); returns false.
-//   a2 != 0: unless a4 is supplied, resolve the interaction owner (vtbl+0x268, else sub_1405f0250 on the manager);
-//            with an owner holding a handler (+0x30) call sub_1403ef3c0, otherwise post the default request
-//            sub_14053bdd0(DAT_1421a36e8, 7, 0x4f, ref, player, 0, 0).  The resulting handle goes to
-//            sub_1405ef4c0(manager, ref, 0, handle, 0); on success the player value is bumped by DAT_1420a0310.
-//   Returns the sub_1405ef4c0 result.
+// sub_1402e0870: Starts or ends a dialogue of the reference with the player.
 bool TESObjectREFR::SetDialogueWithPlayer(bool beginFlag /* src: GUESS (high) */, bool a3, TESTopicInfo* topic) {
     SKD_FN(1402e0870);
     if (!beginFlag) {
@@ -3157,8 +3130,7 @@ bool TESObjectREFR::SetDialogueWithPlayer(bool beginFlag /* src: GUESS (high) */
 }
 
 // sub_1402e09d0  name: TESObjectREFR::DamageObject  // src: COMMONLIB (vtable slot 0x42: virtual void DamageObject(float a_objectHealth, bool a_arg3))
-// sub_1402e09d0 -- if flag bit 24 of the form flags (+0x10) is set and (bit 23 is clear or `force`),
-// look up the owner via sub_1401d3490(self->+0x40) and forward (self, value, force) to sub_1401d36e0.
+// sub_1402e09d0: Damages the destructible object, when the flags allow it or the damage is forced.
 void TESObjectREFR::DamageObject(float v /* src: COMMONLIB (a_objectHealth) */, bool force /* src: GUESS (medium) */) {
     SKD_FN(1402e09d0);
     TESObjectREFR* self /* src: GUESS (high) */ = this;
@@ -3196,7 +3168,7 @@ unsigned int TESObjectREFR::CheckSaveGame(BGSSaveGameBuffer* buf /* src: GUESS (
 }
 
 // sub_1402e0b10  name: TESObjectREFR::SaveGame  // src: COMMONLIB (vtable slot 0xe: void SaveGame(BGSSaveFormBuffer* a_buf) override)
-// Flag-driven dispatcher on buf->+0x1b bits (0x80, 0x10, 0x8000020, 0x10000000); calls helpers and returns result.
+// Saves the parts of the reference that have changed.
 long long TESObjectREFR::SaveGame(char* buf /* src: GUESS (high) */) {
     SKD_FN(1402e0b10);
     unsigned flags;                 // src: GUESS (high) buf+0x1b save-flag word
@@ -3307,11 +3279,7 @@ long long TESObjectREFR::InitLoadGame(char* buf /* src: GUESS (medium) */) {
 }
 
 // sub_1402e3780  name: TESObjectREFR::CreateReference  // src: COMMONLIB (CommonLibSSE-po3)
-// sub_1402e3780 - reference factory by form type 0x3D..0x46 (REFR, ACHR, missile, arrow, grenade,
-// beam, flame, cone, barrier, hazard): allocate the object (tag 0x67 on the TLS allocation
-// context), run its constructor and write the resulting BSPointerHandle (u32) into *out.
-// ACHR registers the handle itself (sub_14017e4b0); every other type (and a failed alloc)
-// goes through sub_14017e640 when no handle was produced. Returns out.
+// sub_1402e3780: Creates a reference of the given type and returns its handle.
 unsigned* TESObjectREFR::CreateReference(unsigned char formType /* src: GUESS (high) */, unsigned char flag /* src: GUESS (low) */) {
     SKD_FN(1402e3780);
     unsigned* outHandle /* src: GUESS (high) */ = (unsigned*)this;
@@ -3383,7 +3351,7 @@ unsigned* TESObjectREFR::CreateReference(unsigned char formType /* src: GUESS (h
 }
 
 // sub_1402e3ac0  name: TESObjectREFR::SetVisibleOnMap  // src: GUESS (confidence: low) (sets or clears formFlags bit 0x100, skips base types 0x1d/0x1f; marker-placement callers)
-// sub_1402e3ac0 -- TESObjectREFR: set/clear flag bit 8 (+0x10), unless the base form type (+0x1a) is 0x1d or 0x1f.
+// sub_1402e3ac0: Sets or clears the visible-on-map flag, except for two base form types.
 void TESObjectREFR::SetVisibleOnMap(bool on /* src: GUESS (high) */) {
     SKD_FN(1402e3ac0);
   unsigned char baseFormType = this->data.objectReference->formType;  // src: GUESS (medium) (form type byte at +0x1a of base form)
@@ -3394,7 +3362,7 @@ void TESObjectREFR::SetVisibleOnMap(bool on /* src: GUESS (high) */) {
 }
 
 // sub_1402e3bf0  name: TESObjectREFR::IsHeadingMarker  // src: COMMONLIB (vtable slot 0x1a: bool IsHeadingMarker() const override)
-// sub_1402e3bf0 -- TESObjectREFR: base form type 0x1f ? (byte +0x12 & 1) : 0.
+// sub_1402e3bf0: For a light base object returns the heading marker flag of the reference, else false.
 unsigned int TESObjectREFR::IsHeadingMarker_1402e3bf0() {
     SKD_FN(1402e3bf0);
   if (this->data.objectReference->formType == 0x1f) return (unsigned int)(unsigned char)(((Struct_1402e3bf0_this*)this)->formFlagsHigh & 1);
@@ -3435,7 +3403,7 @@ long long TESObjectREFR::SetFullLODRef(char set /* src: GUESS (high) */) {
 }
 
 // sub_1402e3de0  name: TESObjectREFR::SetDelete  // src: COMMONLIB (vtable slot 0x23: void SetDelete(bool a_set) override)
-// sub_1402e3de0 -- if enabling and global tracker present & obj flag bit10 clear: conditionally notify sub_140616ee0; then tail-call base sub_1401e6070.
+// sub_1402e3de0: Marks the reference deleted; a created one also loses its saved changes.
 void TESObjectREFR::SetDelete(bool set /* src: GUESS (low) */) {
     SKD_FN(1402e3de0);
   // Only track deletion-enable transitions for refs without flag bit 10.
@@ -3464,7 +3432,7 @@ __int64 TESObjectREFR::GetSequencer() {
 }
 
 // sub_1402e3ee0  name: TESObjectREFR::IsWater  // src: COMMONLIB (vtable slot 0x2a: bool IsWater() const override)
-// sub_1402e3ee0: tail-calls vfunc +0x150 on *(void**)(self + 0x40) if non-null, else returns false.
+// sub_1402e3ee0: Says whether the base object is water.
 bool TESObjectREFR::IsWater() {
     SKD_FN(1402e3ee0);
     TESBoundObject* boundObj = this->data.objectReference;  // src: GUESS (medium)
@@ -3474,7 +3442,7 @@ bool TESObjectREFR::IsWater() {
 }
 
 // sub_1402e3fd0  name: TESObjectREFR::IsDecalRef  // src: LE_MAP (matched by hand, confidence: medium: object order, body, callers; TESObjectREFR::IsDecalRef: true if the base is a texture set or a light-like object with a decal; the cell keeps such references apart when it attaches them)
-// sub_1402e3fd0 -- TESObjectREFR: base type 7 -> true; base type 0x32 -> base+0xf8 != 0; else false.
+// sub_1402e3fd0: Says whether the reference is a decal, by the type of its base form.
 bool TESObjectREFR::IsDecalRef() {
     SKD_FN(1402e3fd0);
   TESBoundObject* base = this->data.objectReference;  // src: GUESS (medium)
@@ -3676,7 +3644,7 @@ void TESObjectREFR::ApplyDecal() {
 }
 
 // sub_1402e4790  name: TESObjectREFR::GetOnLocalMap  // src: COMMONLIB (vtable slot 0x1f: bool GetOnLocalMap() const override)
-// sub_1402e4790: returns false if flags@+0x10 has bit 0x200; else returns vfunc+0xF8 result of obj@+0x40 as bool.
+// sub_1402e4790: Says whether the reference shows on the local map.
 bool TESObjectREFR::GetOnLocalMap() {
     SKD_FN(1402e4790);
   if (this->formFlags & 0x200) return false;
@@ -3686,7 +3654,7 @@ bool TESObjectREFR::GetOnLocalMap() {
 }
 
 // sub_1402e4800  name: TESObjectREFR::GetInaccessible  // src: FO4_PDB (TESObjectREFR::GetInaccessible, Diaphora partial match (Local affinity, ratio 0.849), agrees with candidate rank 1)
-// sub_1402e4800 -- TESObjectREFR: base type 0x1d && flag bit 8 (+0x10).
+// sub_1402e4800: Says whether the door is flagged as inaccessible.
 unsigned TESObjectREFR::GetInaccessible() {
     SKD_FN(1402e4800);
   if (this->data.objectReference->formType != 0x1d) return 0;
@@ -3694,7 +3662,7 @@ unsigned TESObjectREFR::GetInaccessible() {
 }
 
 // sub_1402e48c0  name: TESObjectREFR::GetIgnoredBySandbox  // src: COMMONLIB (vtable slot 0x22: bool GetIgnoredBySandbox() const override)
-// sub_1402e48c0: returns true if virtual check on this->[0x40] passes, else forwards this+0x70 to sub_140171b40.
+// sub_1402e48c0: Says whether sandboxing actors ignore the reference, by its base object or its extra data.
 bool TESObjectREFR::GetIgnoredBySandbox() {
     SKD_FN(1402e48c0);
     TESBoundObject* obj = this->data.objectReference;  // src: GUESS (medium)
@@ -3781,7 +3749,7 @@ char TESObjectREFR::HasQuestObject() {
 }
 
 // sub_1402e66e0  name: TESObjectREFR::IsDragonCrashMarker  // src: LE_MAP (?IsDragonCrashMarker@TESObjectREFR@@QBE_NXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_1402e66e0: return (self->+0x40 == sub_140154440(0x1e)).
+// sub_1402e66e0: Says whether the base object is the default dragon crash marker.
 unsigned char TESObjectREFR::IsDragonCrashMarker() {
     SKD_FN(1402e66e0);
     TESBoundObject* refObj = this->data.objectReference;  // src: GUESS (medium) reference stored at +0x40
@@ -3790,7 +3758,7 @@ unsigned char TESObjectREFR::IsDragonCrashMarker() {
 }
 
 // sub_1402e6870  name: TESObjectREFR::RemoveQuestAlias  // src: LE_MAP (order: between 1402e6780 and 1402e6ab0, callees or strings agree)
-// Updates extra-data on a1 and propagates it to the matching reference in the parent cell.
+// Removes the quest alias from the reference's extra data.
 void TESObjectREFR::RemoveQuestAlias(BGSBaseAlias* alias /* src: GUESS (medium) */) {
     SKD_FN(1402e6870);
     unsigned lookupHandle1;  // src: GUESS (low)
@@ -3843,7 +3811,7 @@ void TESObjectREFR::RemoveQuestAlias(BGSBaseAlias* alias /* src: GUESS (medium) 
 }
 
 // sub_1402e6e50  name: TESObjectREFR::GetExclusiveBranch  // src: COMMONLIB (vtable slot 0x4d: virtual BGSDialogueBranch* GetExclusiveBranch() const)
-// sub_1402e6e50 -- r = sub_1401692e0(p + 0x70); return r ? r->+0x20 (qword) : 0.
+// sub_1402e6e50: Returns the exclusive dialogue branch of the reference, or null.
 unsigned long long TESObjectREFR::GetExclusiveBranch() {
     SKD_FN(1402e6e50);
     // extraList sits at 0x70; the lookup result holds the branch at +0x20
@@ -3854,7 +3822,7 @@ unsigned long long TESObjectREFR::GetExclusiveBranch() {
 }
 
 // sub_1402e6e80  name: TESObjectREFR::SetExclusiveBranch  // src: COMMONLIB (vtable slot 0x4e: virtual void SetExclusiveBranch(BGSDialogueBranch* a_branch))
-// sub_1402e6e80 -- r = sub_1401692e0(p + 0x70); if (r) r->+0x20 = v (qword).
+// sub_1402e6e80: Stores the exclusive dialogue branch, when the reference has the extra data for it.
 char* TESObjectREFR::SetExclusiveBranch(BGSDialogueBranch* branch /* src: COMMONLIB (vtable slot 0x4e parameter a_branch) */) {
     SKD_FN(1402e6e80);
     ExtraSayToTopicInfo* extraData = (ExtraSayToTopicInfo*)ExtraDataList_GetExtraDataByType(&this->extraList);  // src: GUESS (medium) result of GetExtraDataByType on the extra list at 0x70 [retyped extraData -> ExtraSayToTopicInfo: GUESS (confidence: low), read off the code]
@@ -3864,8 +3832,7 @@ char* TESObjectREFR::SetExclusiveBranch(BGSDialogueBranch* branch /* src: COMMON
 }
 
 // sub_1402e6eb0  name: TESObjectREFR::StopCurrentDialogue  // src: COMMONLIB (vtable slot 0x4f: virtual void StopCurrentDialogue())
-// sub_1402e6eb0 -- r = sub_1401692e0(p1 + 0x70); if (r && sub_140cc9730(r + 0x28)): release sub-object via
-// sub_140cc96e0/sub_140cc96a0 as needed, reset with sub_140cc9dd0, copy three globals into it, set r->+0x18 = 1.
+// sub_1402e6eb0: Stops the line the reference is saying.
 void TESObjectREFR::StopCurrentDialogue() {
     SKD_FN(1402e6eb0);
     // the lookup takes the extraList block (+0x70) and returns the owner of a BSSoundHandle at +0x28
@@ -3882,8 +3849,7 @@ void TESObjectREFR::StopCurrentDialogue() {
 }
 
 // sub_1402e6f30  name: TESObjectREFR::GetScale  // src: COMMONLIB (CommonLibSSE-po3)
-// sub_1402e6f30 -- float getter: (float)u16@+0x98 * 0.01f; if the object at +0x40 has type byte 0x2b
-// (+0x1a) multiply by sub_1403c65c0(obj) (float).
+// sub_1402e6f30: Returns the scale of the reference; for an NPC also by its height.
 float TESObjectREFR::GetScale() {
     SKD_FN(1402e6f30);
   float scale = (float)this->refScale * 0.01f; // src: GUESS (medium)
@@ -3893,7 +3859,7 @@ float TESObjectREFR::GetScale() {
 }
 
 // sub_1402e71a0  name: TESObjectREFR::GetStartingAngle  // src: COMMONLIB (vtable slot 0x52: virtual NiPoint3 GetStartingAngle() const)
-// sub_1402e71a0 -- sub_140170500(p + 0x70, a, p); return a.
+// sub_1402e71a0: Returns the angle the reference started with.
 void* TESObjectREFR::GetStartingAngle(void* outAngle /* src: GUESS (medium) */) {
     SKD_FN(1402e71a0);
     // extraList (0x70) is passed to the helper along with this as the owner
@@ -3902,7 +3868,7 @@ void* TESObjectREFR::GetStartingAngle(void* outAngle /* src: GUESS (medium) */) 
 }
 
 // sub_1402e71d0  name: TESObjectREFR::GetStartingLocation  // src: COMMONLIB (vtable slot 0x53: virtual NiPoint3 GetStartingLocation() const)
-// Forwards to the starting-position helper (sub_140170570), using the ref's extra data as the first argument.
+// Returns the location the reference started at.
 void* TESObjectREFR::GetStartingLocation(void* outLocation /* src: GUESS (medium) */) {
     SKD_FN(1402e71d0);
     // extraList sits at +0x70; the callee receives the ref itself as owner
@@ -4044,7 +4010,7 @@ long long* TESObjectREFR::GetInventoryItemAt(unsigned int index /* src: GUESS (m
 
 // sub_1402e8690  name: TESObjectREFR::GetWeightInContainer  // src: COMMONLIB (CommonLibSSE-po3)
 // locals: src: GUESS (confidence: medium) (named from their use)
-// sub_1402e8690: returns min of a1->+0x40 chain's float value (via sub_14023b710/sub_1401e0a80) and sub_140685f70(self if type 0x3e)
+// sub_1402e8690: Returns the weight the reference has in a container.
 float TESObjectREFR::GetWeightInContainer() {
     SKD_FN(1402e8690);
     TESBoundObject* baseObj = this->data.objectReference;  // src: GUESS (medium)
@@ -4085,7 +4051,7 @@ L16:
 }
 
 // sub_1402e8760  name: TESObjectREFR::AddAliasContainerToInventory  // src: FO4_PDB (?AddAliasContainerToInventory@TESObjectREFR@@QEAAXPEAVTESContainer@@PEAVTESQuest@@I@Z, matched within its source file (tools: small pool), confidence: high: second source: the LE pair found the same way)
-// sub_1402e8760: resolve object via sub_14022b2e0; if non-null, forward to sub_14022d340
+// sub_1402e8760: Adds the contents of a quest alias container to the inventory.
 void TESObjectREFR::AddAliasContainerToInventory(TESContainer* container /* src: GUESS (low) */, TESQuest* quest /* src: GUESS (low) */, int aliasId /* src: GUESS (low) */) {
     SKD_FN(1402e8760);
     Actor* self /* src: GUESS (medium) */ = (Actor*)this;
@@ -4095,7 +4061,7 @@ void TESObjectREFR::AddAliasContainerToInventory(TESContainer* container /* src:
 }
 
 // sub_1402e88f0  name: TESObjectREFR::GetInventoryItem  // src: LE_MAP (?GetInventoryItem@TESObjectREFR@@QAEPAVItemChange@@PAVTESBoundObject@@I@Z, matched within its source file (tools: small pool), confidence: medium: score 10.1, gap 3.7)
-// sub_1402e88f0 -- look up the extra record in the sub-object at +0x70; if present forward (rec, a, b) to sub_14023cb30.
+// sub_1402e88f0: Returns the inventory item from the inventory changes, when there are any.
 long long TESObjectREFR::GetInventoryItem(TESBoundObject* extraArg /* src: GUESS (low) */, unsigned flags /* src: GUESS (low) */) {
     SKD_FN(1402e88f0);
   InventoryChanges* extra = (InventoryChanges*)ExtraDataList_GetInventoryChanges((BaseExtraList*)&this->extraList);  // src: GUESS (medium)
@@ -4183,7 +4149,7 @@ void TESObjectREFR::AddObjectToContainer(TESBoundObject* object /* src: GUESS (h
 
 // sub_1402e8b90  name: TESObjectREFR::GetLookingAtLocation  // src: COMMONLIB (vtable slot 0x5b: virtual NiPoint3 GetLookingAtLocation() const)
 // locals: src: GUESS (confidence: medium) (named from their use)
-// sub_1402e8b90: returns out-vector = midpoint of two vfunc (+0x3a0/+0x398) results + a1 offset, or copies a1 vector at +0xe4.
+// sub_1402e8b90: Returns the point the reference looks at: above the middle of its bounds.
 float* TESObjectREFR::GetLookingAtLocation(float* outLocation /* src: GUESS (medium) */) {
     SKD_FN(1402e8b90);
   NiAVObject* node;
@@ -4217,7 +4183,7 @@ float* TESObjectREFR::GetLookingAtLocation(float* outLocation /* src: GUESS (med
 }
 
 // sub_1402e8cc0  name: TESObjectREFR::GetMagicCaster  // src: COMMONLIB (vtable slot 0x5c: virtual MagicCaster* GetMagicCaster(MagicSystem::CastingSource a_source))
-// sub_1402e8cc0: lock self+0x88, look up slot id 0x31 at self+0x70; on miss allocate/init 0x68-byte object, store it, call vfunc+0x50; return payload+0x10 or null.
+// sub_1402e8cc0: Returns the reference's magic caster, creating it on first use.
 void* TESObjectREFR::GetMagicCaster() {
     SKD_FN(1402e8cc0);
     // this+0x88 is the lock guarding the caster table at this+0x70
@@ -4243,7 +4209,7 @@ void* TESObjectREFR::GetMagicCaster() {
 }
 
 // sub_1402e8dd0  name: TESObjectREFR::GetMagicTarget  // src: COMMONLIB (vtable slot 0x5d: virtual MagicTarget* GetMagicTarget())
-// sub_1402e8dd0: cast a1->+0x40 to TESMagicTargetForm, lock a1+0x88, find or create magic target at a1+0x70; returns target+0x10
+// sub_1402e8dd0: Returns the reference's magic target, creating it on first use, when the base object can be one.
 void* TESObjectREFR::GetMagicTarget() {
     SKD_FN(1402e8dd0);
     Struct_1402e8dd0_magicTarget* magicTarget = nullptr;  // src: GUESS (medium) (returned target object at +0x10)
@@ -4275,7 +4241,7 @@ void* TESObjectREFR::GetMagicTarget() {
 
 // sub_1402e8f80  name: TESObjectREFR::ClampToGround  // src: COMMONLIB (vtable slot 0x64: virtual bool ClampToGround())
 // locals: src: GUESS (confidence: medium) (named from their use)
-// sub_1402e8f80: if this->+0x60 non-null and sub_1402bec10 succeeds on pos vec, set vec.z from out and call sub_1402f0ef0(this, vec); returns true.
+// sub_1402e8f80: Puts the reference down on the ground of its cell.
 char TESObjectREFR::ClampToGround() {
     SKD_FN(1402e8f80);
     Obj* ref = (Obj*)this;
@@ -4376,15 +4342,7 @@ unsigned int TESObjectREFR::DetachHavok() {
 }
 
 // sub_1402e9590  name: TESObjectREFR::InitHavok  // src: COMMONLIB (vtable slot 0x66: virtual void InitHavok())
-// sub_1402e9590 -- per-reference "update physics/collision attachment" dispatcher.
-// Bails unless (!sub_140290e50((TESObjectREFR*)this) || sub_140291110((TESObjectREFR*)this)) and this->+0x60 (when set) has kind byte 6/7. Resolves the
-// 3D/collision object `o` = vfunc[0x380](), holds the world lock (sub_1401a1830(DAT_1432303b8,1/0)), and -- unless the
-// +0x68 block already carries bit0 -- dispatches the per-kind rebuild: vfunc[0x150]() -> sub_1402ebd20; owner ==
-// DAT_1431df260 -> sub_1402ed130; kind 0x10 -> sub_1402ed6a0; kind 0x18 with sub_14016d850(this+0x70) -> sub_1402ec7b0;
-// kind 0x22/0x23(+vfunc[0xe0]) -> sub_1402edbb0. Then re-resolves the controlling node (sub_1410520c0 / sub_140405a50
-// / sub_1402be9b0 vfunc[0x138] compare), applies motion-type changes via sub_14104cb90 (types 5 / 1) and a gravity-sized
-// impulse via sub_140404e40, or, when no node resolves and `o` is of kind DAT_1433d3cd8, detaches it through
-// controller->vfunc[0x1a8]. Finally sets bit0 of the +0x68 block's flags word.
+// sub_1402e9590: Sets up the physics of the reference's 3D.
 void TESObjectREFR::InitHavok() {
     SKD_FN(1402e9590);
   char res;  // src: GUESS (low)
@@ -4514,14 +4472,8 @@ void TESObjectREFR::InitHavok() {
 
 // sub_1402e9ee0  name: TESObjectREFR::Load3D  // src: COMMONLIB (vtable slot 0x6a: virtual NiAVObject* Load3D(bool a_backgroundLoading))
 // locals: src: GUESS (confidence: medium) (named from their use)
-// sub_1402e9ee0 -- (re)build a reference's 3D representation (a1 = ref, a2 = "publish through the TLS owner pair"). Returns the
-// owner/root object (referenced during the call, dangling-safe pointer returned as retail does) or 0 when the ref is flagged
-// 0x20 / 0x800. Resolves the owner (TLS pair 0x5f8/0x5f0 or this->0x68->0x68), creating it through the data object
+// sub_1402e9ee0: Builds the 3D of the reference and returns its root.
 // (vfunc[0x250]) or, when sub_14016d850(this+0x70) resolves, a fresh 0x158-byte node (sub_1414e5a20); publishes/attaches it, (src: GUESS (low))
-// then (owner present) refreshes flags (+0x8000000 / +0x1000000 handling, model texture-swap cast + sub_1401ed800, 0x2b
-// light data, sub_1402e5c00/sub_1402e5fe0 child pass, animation clock seed), copies position/rotation into the node
-// (+0x6c.. / +0x48..), sets the shared-collision flags and applies kind specific tweaks before the final
-// sub_1401eeb10((TESObjectREFR*)a1, owner) and reference drop.
 NiAVObject* TESObjectREFR::Load3D(char publish /* src: GUESS (medium) */) {
     SKD_FN(1402e9ee0);
   unsigned flags = this->formFlags;  // src: GUESS (high) copy of formFlags
@@ -4801,15 +4753,7 @@ LABEL_143:
 
 // sub_1402ea8c0  name: TESObjectREFR::Release3DRelatedData  // src: COMMONLIB (vtable slot 0x6b: virtual void Release3DRelatedData())
 // locals: src: GUESS (confidence: medium) (named from their use)
-// sub_1402ea8c0 -- reference "unload / detach" pass for a loaded 3D reference (this = ref, vfunc[0x380] = its root).
-// Gathers the ref's handle key (this+0x28 low-10 bits ? sub_14017e640 : DAT_14219e55c), registers it (sub_1402c99d0 /
-// DAT_14219e5c8 sub_1407d82b0), and -- when the data object (+0x40) is kind 7 or 0x32 (+0xf8) and sub_1401e6010 is clear --
-// drops the cached link (vfunc[0x4f8] -> sub_1402015f0, sub_140166b20) and the controller's (+0x60) pending state
-// (sub_1402da1f0). For kind-0x10 data it re-queues the ref on the controller's owner (sub_1402be9b0 +0xc5c8,
-// sub_1403f63b0/sub_1403f6400). With a live controller it clears the +0x68 flag bit 3 (sub_14052c060), runs the controller
-// teardown (sub_1402d9280 / sub_1402d97c0 / sub_1402da010), asks the data object to detach (vfunc[0x278](root)), then, per
-// data-object identity (DAT_1431df250 / DAT_1431df248 / DAT_1431df258), unlinks this ref from the matching owner list
-// (sub_140fda140 / sub_140fcdfc0 / sub_140fd9fa0, or for DAT_1431df258 removes it from both hash-list buckets and frees the node).
+// sub_1402ea8c0: Detaches and releases what belongs to the reference's loaded 3D.
 long long TESObjectREFR::Release3DRelatedData() {
     SKD_FN(1402ea8c0);
   long long result = (long long)this->Get3D2();
@@ -5362,16 +5306,7 @@ long long TESObjectREFR::Set3D(NiAVObject* replacement /* src: GUESS (high) */) 
 
 // sub_1402ebd20  name: TESObjectREFR::InitHavokForPlaceableWater  // src: FO4_PDB (?InitHavokForPlaceableWater@TESObjectREFR@@QEAAXXZ, matched within its source file (tools: small pool), confidence: high: second source: the LE pair found the same way)
 // locals: src: GUESS (confidence: medium) (named from their use)
-// sub_1402ebd20 -- build the water/fluid collision volume for a reference (this) and attach it to its +0x70 slot.
-// Needs the controller (this->0x60 -> sub_1402be9b0). When the data object (+0x40) has bit 2 of its +0xc0 byte set
-// (vfunc[0x150] true): box-phantom path -- derive the water-plane size from the controller (sub_1402bee00/sub_1402bcbf0/
-// sub_1402b0850/sub_1402bc6d0, constants 2048 * 0.0142875), then either re-use the existing phantom (data obj
-// +0x40->vfunc[0x90]->+0x20, re-pose with sub_140b4ef10 under the world lock sub_14104fce0/14104fd00) or create a new
-// AABB phantom (sub_1405263a0), register it in the controller's lists (+0xd8) and add a bhkPCollisionObject.
-// Otherwise (tag 0x35) build a bhkPlaceableWater callback shape + rigid body (sub_140b36b20/sub_1402f7c40, motion
-// type 4/5 via vfunc[0x240]) and a bhkCollisionObject. Finally, with a body: ensure the root has a kind-DAT_143327878
-// helper (tag 0x3e, flag |= 2), sub_1402f6800(this, body, root) and body->vfunc[0x148](controller); sets bit0 of the +0x68
-// block flags and drops the extra reference on the body.
+// sub_1402ebd20: Sets up the physics of placed water for the reference.
 void TESObjectREFR::InitHavokForPlaceableWater() {
     SKD_FN(1402ebd20);
   TESObjectCELL* cell = this->parentCell;  // src: GUESS (medium) (cell of the reference)
@@ -5645,7 +5580,7 @@ void TESObjectREFR::InitHavokForPlaceableWater() {
 }
 
 // sub_1402eeec0  name: TESObjectREFR::GetBoundMin  // src: COMMONLIB (vtable slot 0x73: virtual NiPoint3 GetBoundMin() const)
-// sub_1402eeec0: TLS-cached lookup of a 3-float vector delta into a2, falling back to sub_140277a00.
+// sub_1402eeec0: Returns the lower corner of the reference's bounds.
 float* TESObjectREFR::GetBoundMin(float* outDelta /* src: GUESS (medium) */) {
     SKD_FN(1402eeec0);
     Struct_1402eeec0_base* base = (Struct_1402eeec0_base*)*(char**)((char*)__readgsqword(0x58) + (uint64_t)g_tls_index * 8);  // src: GUESS (low)
@@ -5685,7 +5620,7 @@ L8:
 }
 
 // sub_1402eefc0  name: TESObjectREFR::GetBoundMax  // src: COMMONLIB (vtable slot 0x74: virtual NiPoint3 GetBoundMax() const)
-// sub_1402eefc0: TLS-selected lookup; accumulates vec3 into globals and copies to out (fallback sub_140277a40)
+// sub_1402eefc0: Returns the upper corner of the reference's bounds.
 void* TESObjectREFR::GetBoundMax(void* outVec /* src: GUESS (high) */) {
     SKD_FN(1402eefc0);
     ModuleTlsBlock** tlsBlocks = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (low)
@@ -5816,7 +5751,7 @@ __int64* TESObjectREFR::GetBiped2() {
 }
 
 // sub_1402ef720  name: TESObjectREFR::SetLimbRemoved  // src: FO4_PDB (order: between 1402ef180 and 1402ef760; bytes alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 58, here 55)
-// sub_1402ef720 -- forward to sub_140180880 (SetMatchingEntryByteField) on the object returned by sub_140171370(this+0x70).
+// sub_1402ef720: Removes a limb from the dismembered limbs of the reference, when it has that data.
 void TESObjectREFR::SetLimbRemoved(unsigned value /* src: GUESS (low) */, unsigned char flag /* src: GUESS (low) */) {
     SKD_FN(1402ef720);
   ExtraDismemberedLimbs* obj = (ExtraDismemberedLimbs*)ExtraDataList_GetDismembermentExtra(&this->extraList);  // src: GUESS (medium)
@@ -5910,9 +5845,7 @@ void TESObjectREFR::RemoveAmmo() {
 }
 
 // sub_1402f0610  name: TESObjectREFR::SetAltered  // src: COMMONLIB (vtable slot 0x24: void SetAltered(bool a_set) override)
-// sub_1402f0610 - REFR/Actor vtbl+0x120: if the ref is not form-flag 0x4000 and arg set,
-// call vtbl+0x4b8 (get parent/linked object) and ask it (vtbl+0x120, 1); then tail into
-// the TESForm-level worker sub_1401e60d0.
+// sub_1402f0610: Marks the reference as altered, and first the parent cell that is saved with it.
 void TESObjectREFR::SetAltered(bool set /* src: GUESS (high) */) {
     SKD_FN(1402f0610);
     if ((this->formFlags & 0x4000) == 0)
@@ -6096,7 +6029,7 @@ long long TESObjectREFR::GetDisplayFullName() {
 }
 
 // sub_1402f0c00  name: TESObjectREFR::SetObjectReference  // src: COMMONLIB (vtable slot 0x84: virtual void SetObjectReference(TESBoundObject* a_object))
-// sub_1402f0c00 -- store arg at this+0x40; r = sub_1401d3420((TESBoundObject*)arg); tail-call sub_1401e6560(this, (byte)r).
+// sub_1402f0c00: Sets the base object, and whether the reference is destructible with it.
 void TESObjectREFR::SetObjectReference(TESBoundObject* object) {
     SKD_FN(1402f0c00);
   this->data.objectReference = object;
@@ -6760,8 +6693,7 @@ long long TESObjectREFR::ResetInventory(char isLeveledOnly /* src: GUESS (high) 
 }
 
 // sub_1402f38a0  name: TESObjectREFR::MarkAsPickedUp  // src: FO4_PDB (order: between 1402f3330 and 1402f39f0; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 293, here 204)
-// sub_1402f38a0: object teardown helper: notifies sub-object at +0x70 under the lock at +0x88,
-// calls two virtual hooks, then tail-calls sub_14017fcd0.
+// sub_1402f38a0: Marks the reference as picked up, and updates whoever dropped it.
 void TESObjectREFR::MarkAsPickedUp() {
     SKD_FN(1402f38a0);
     // base+0x70 and base+0x88 are byte offsets, so base stays char*.
@@ -6807,10 +6739,7 @@ void* TESObjectREFR::SaveGameTest() {
 }
 
 // sub_1402f3b70  name: TESObjectREFR::GetCurrentLocation  // src: COMMONLIB (CommonLibSSE-po3)
-// sub_1402f3b70 -- resolve a "template/base" pointer for this:
-//   type (+0x14)==0x14 -> *(DAT_143230778 + 0xad8);   else if this->+0x60 -> tail sub_1402bb180(+0x60);
-//   else q = this->vfunc[0x4b8/8](); if q && !(q->flags(+0x40)&1) && q->+0x128 -> tail sub_140310ff0(q->+0x128, this+0x54);
-//   else tail sub_14016a1f0(this+0x70).
+// sub_1402f3b70: Returns the location the reference is in: the player's current one, or that of its cell.
 BGSLocation* TESObjectREFR::GetCurrentLocation() {
     SKD_FN(1402f3b70);
   // player (formID 0x14) uses the global player location
@@ -6827,10 +6756,7 @@ BGSLocation* TESObjectREFR::GetCurrentLocation() {
 }
 
 // sub_1402f3e70  name: TESObjectREFR::SetParentCell  // src: COMMONLIB (vtable slot 0x98: virtual void SetParentCell(TESObjectCELL* a_cell))
-// sub_1402f3e70 - TESObjectREFR::SetParentCell (vtbl+0x4C0). When the ref is registered with
-// the cell-bookkeeping object (DAT_14219e5e8), un-register it from the old cell and register
-// it with the new one (actor lists vs. generic item lists, depending on form flags), then
-// reset the cached water height in the ref's extra block and store the new parent cell at +0x60.
+// sub_1402f3e70: Moves the reference to another cell and updates the cell's lists.
 void TESObjectREFR::SetParentCell(TESObjectCELL* newCell /* src: GUESS (medium) */) {
     SKD_FN(1402f3e70);
     // Un-register from the old cell and register with the new one, if the ref is tracked.
@@ -6897,7 +6823,7 @@ void TESObjectREFR::SetParentCell(TESObjectCELL* newCell /* src: GUESS (medium) 
 }
 
 // sub_1402f4120  name: TESObjectREFR::GetDistance  // src: COMMONLIB (CommonLibSSE-po3)
-// sub_1402f4120 -- distance between two refs' positions (+0x54..0x5c), or FLT_MAX if excluded
+// sub_1402f4120: Returns the distance between two references, or the largest float when they can't be compared.
 float TESObjectREFR::GetDistance(TESObjectREFR* o, char a, char b) {
     SKD_FN(1402f4120);
   float big = FLT_MAX;
@@ -6915,16 +6841,7 @@ float TESObjectREFR::GetDistance(TESObjectREFR* o, char a, char b) {
 }
 
 // sub_1402f4a50  name: TESObjectREFR::IsCrimeToActivate  // src: COMMONLIB (CommonLibSSE-po3)
-// sub_1402f4a50 -- TESObjectREFR: "is this reference currently blocked/unusable by the player (G = DAT_143230778)?"
-// Dispatch on the base form's type (this->+0x40->+0x1a):
-//   0x1d : if sub_140300cf0((TESObjectREFR*)this, G, true, 0): true iff the linked ref's cell (sub_140301090 -> sub_1401918a0) is
-//          a loaded, flagged (+0x40 bit0), non-blocked cell that does not reject G (sub_1402bb630);
-//          else: false if sub_1402844d0 (use test) hits, true when the cached link (sub_140301360) has bit0,
-//          else the same cell test without the sub_1402bb630 step.
-//   0x28 : false unless sub_14026e6a0(base); then !sub_140300cf0((TESObjectREFR*)this, G, true, 0)... i.e. true when it is clear.
-//   0x2b : player-state gates (sub_1406e1530 on G+0xc0, extra-data lock + type 0xa9, vslot 0x4c8) can force the
-//          default test; otherwise true.
-//   default / forced : result = (sub_140300cf0((TESObjectREFR*)this, G, true, 0) == 0).
+// sub_1402f4a50: Says whether activating the reference would be a crime.
 bool TESObjectREFR::IsCrimeToActivate() {
     SKD_FN(1402f4a50);
     char result = 0;  // src: GUESS (low)
@@ -6986,7 +6903,7 @@ bool TESObjectREFR::IsCrimeToActivate() {
 }
 
 // sub_1402f56b0  name: TESObjectREFR::GetAnimNoteReceiver  // src: COMMONLIB (vtable slot 0x9b: virtual BSAnimNoteReceiver* GetAnimNoteReceiver())
-// sub_1402f56b0 -- r = sub_14017e840(p + 0x70, 0x69); return r ? r->+0x10 (qword) : 0.
+// sub_1402f56b0: Returns the anim note receiver from the extra data, or null.
 unsigned long long TESObjectREFR::GetAnimNoteReceiver() {
     SKD_FN(1402f56b0);
     // lookup in the extra data list (offset 0x70) for type id 0x69
@@ -6997,7 +6914,7 @@ unsigned long long TESObjectREFR::GetAnimNoteReceiver() {
 }
 
 // sub_1402f5860  name: TESObjectREFR::GetRelevantWaterHeight  // src: FO4_PDB (TESObjectREFR::GetRelevantWaterHeight, Diaphora partial match (Same rare KOKA hash, ratio 0.708), agrees with candidate rank 1)
-// sub_1402f5860 -- TESObjectREFR: extra-data float (+0x68 -> +0x20) unless it equals the sentinel DAT_1417f4248, else the parent cell's sub_1402bee00 (cell at +0x60), else the sentinel.
+// sub_1402f5860: Returns the water height that matters for the reference: its own, or that of its cell.
 float TESObjectREFR::GetRelevantWaterHeight() {
     SKD_FN(1402f5860);
   LOADED_REF_DATA* loadedData = this->loadedData;
@@ -7028,7 +6945,7 @@ bool TESObjectREFR::ProcessInWater(char* collidable /* src: GUESS (high) */, flo
 }
 
 // sub_1402f5950  name: TESObjectREFR::SetUnderwater  // src: FO4_PDB (order: between 1402f58a0 and 1402f60c0; position, no other candidate close, 1 direct neighbour paired; FO4 size 108, here 88)
-// sub_1402f5950 -- TESObjectREFR: adjust the 16-bit counter at +0x68->+0x2a by (up ? +1 : -1), clamp at 0, and mirror (count != 0) to flag bit 6 via sub_1401e5f90 for non-0x3e refs whose base is not 0x1d and count < 2.
+// sub_1402f5950: Counts the reference into or out of water and updates its underwater flag.
 void TESObjectREFR::SetUnderwater(unsigned char up /* src: GUESS (medium) */) {
     SKD_FN(1402f5950);
   LOADED_REF_DATA* loaded = this->loadedData;  // src: GUESS (high)
@@ -7054,7 +6971,7 @@ long long TESObjectREFR::GetProjectileLaunchAngles(NiNode* node /* src: GUESS (m
 }
 
 // sub_1402f90e0  name: TESObjectREFR::~TESObjectREFR  // src: COMMONLIB (vtable slot 0x0: ~TESObjectREFR() override)
-// sub_1402f90e0: TESObjectREFR-derived object destructor (vtable reset, cleanup, optional free when a2&1).
+// sub_1402f90e0: Destroys the object; the caller's flag says whether its memory is freed too.
 TESObjectREFR* TESObjectREFR::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1402f90e0);
     *(void**)this = TESObjectREFR_vftable;
@@ -7084,7 +7001,7 @@ TESObjectREFR* TESObjectREFR::DeletingDtor(unsigned int flags /* src: GUESS (hig
 }
 
 // sub_1402fc3e0  name: TESObjectREFR::SaveAnimation  // src: LE_MAP (?SaveAnimation@TESObjectREFR@@QBE_NPAVBGSSaveFormBuffer@@@Z, grow rv6 G1 (name deferred to rv8: file was claimed by another lane))
-// Builds an AnimationStreamSaveGame stream for self/streamBuf, dispatches vtable calls, releases refs, returns 1.
+// Writes the animation state of the reference into a save.
 char TESObjectREFR::SaveAnimation(BGSSaveGameBuffer* streamBuf /* src: GUESS (low) */) {
     SKD_FN(1402fc3e0);
     if (streamBuf) {
@@ -7141,7 +7058,7 @@ char TESObjectREFR::SaveAnimation(BGSSaveGameBuffer* streamBuf /* src: GUESS (lo
 
 // sub_1402fc5e0  name: TESObjectREFR::LoadAnimation  // src: FO4_PDB (order: between 1402fc3e0 and 1402fc9e0; position, no other candidate close, 2 direct neighbours paired; FO4 size 1216, here 1018)
 // locals: src: GUESS (confidence: medium) (named from their use)
-// Reconstruct sub_1402fc5e0 (AnimationStreamLoadGame loader)
+// Loads the animation state of the reference from a save.
 char TESObjectREFR::LoadAnimation(BGSLoadGameBuffer* buf /* src: GUESS (medium) */) {
     SKD_FN(1402fc5e0);
     if (!buf) {
@@ -7341,7 +7258,7 @@ char TESObjectREFR::PopulateGraphProjectsToLoad(BSFadeNode* name /* src: GUESS (
 }
 
 // sub_1402fcb80  name: TESObjectREFR::ProcessEvent  // src: COMMONLIB (vtable slot 0x1: BSEventNotifyControl ProcessEvent(const BSAnimationGraphEvent* a_event, BSTEventSource<BSAnimationGraphEvent>* a_dispatcher) override)
-// sub_1402fcb80: dispatches animation/graph console or event commands and notifies listener DAT_1421a3d68
+// sub_1402fcb80: Handles the events from the animation graph.
 long long TESObjectREFR::ProcessEvent(BSAnimationGraphEvent* event /* src: GUESS (medium) */) {
     SKD_FN(1402fcb80);
     const WholeObject<TESObjectREFR, 0x30> self(this);  // called through the BSTEventSink<BSAnimationGraphEvent> part at 30
@@ -7594,7 +7511,7 @@ char TESObjectREFR::SetupAnimEventSinks(long long* animGraphPtr /* src: GUESS (m
 
 // sub_1402fd7b0  name: TESObjectREFR::ShouldSaveAnimationOnUnloading  // src: COMMONLIB (vtable slot 0x7a: virtual bool ShouldSaveAnimationOnUnloading() const)
 // locals: src: GUESS (confidence: medium) (named from their use)
-// sub_1402fd7b0: calls sub_1402fe440 with three byte out-flags; returns (isSaveable && !isTransient) || isForced.
+// sub_1402fd7b0: Says whether the animation must be saved when the reference unloads.
 bool TESObjectREFR::ShouldSaveAnimationOnUnloading() {
     SKD_FN(1402fd7b0);
     char isSaveable = 0;
@@ -7608,7 +7525,7 @@ bool TESObjectREFR::ShouldSaveAnimationOnUnloading() {
 }
 
 // sub_1402fd800  name: TESObjectREFR::ShouldSaveAnimationOnSaving  // src: COMMONLIB (vtable slot 0x7b: virtual bool ShouldSaveAnimationOnSaving() const)
-// sub_1402fd800: calls sub_1402fe440 to fill three flag bytes, then returns the combined predicate.
+// sub_1402fd800: Says whether the animation goes into a saved game.
 bool TESObjectREFR::ShouldSaveAnimationOnSaving() {
     SKD_FN(1402fd800);
     char flagA = 0;  // src: GUESS (low)
@@ -7626,10 +7543,7 @@ bool TESObjectREFR::ShouldSaveAnimationOnSaving() {
 }
 
 // sub_1402fdd30  name: TESObjectREFR::UpdateAnimation_RootDelays  // src: LE_MAP (?UpdateAnimation_RootDelays@TESObjectREFR@@QAEXXZ, best candidate within its source file (tools: small pool), confidence: medium: score 9.4, 4.5 above the next one)
-// sub_1402fdd30 -- tick the countdown list at this+0x68: for every entry (pointer to a 0x10-byte node whose float
-// at +8 is a remaining time) subtract the frame delta DAT_143275608; entries that reach <= 0 are removed from the
-// array (BSTArray-style remove via sub_140ce0980, or just size=0 for a lone element) and freed (sized free 0x10).
-// Array header: [+0] int capacity (sign bit = inline storage at +8), [+8] data ptr, [+0x10] uint size.
+// sub_1402fdd30: Counts down the root delays and removes those that ran out.
 void TESObjectREFR::UpdateAnimation_RootDelays() {
     SKD_FN(1402fdd30);
     LOADED_REF_DATA* timerList = this->loadedData;  // src: GUESS (medium)
@@ -7691,7 +7605,7 @@ bool TESObjectREFR::HasRenderableData() {
 }
 
 // sub_1402ff6d0  name: TESObjectREFR::HasFreeMarker  // src: FO4_PDB (order: between 1402ff270 and 1402ffba0; position, no other candidate close, 2 direct neighbours paired; FO4 size 26, here 42)
-// sub_1402ff6d0 -- bool: (sub_1402ff700(self, 0, flag) != -1)
+// sub_1402ff6d0: Says whether a marker of the furniture is free.
 bool TESObjectREFR::HasFreeMarker(bool flag) {
     SKD_FN(1402ff6d0);
   bool ok = false;
@@ -7760,7 +7674,7 @@ done:
 }
 
 // sub_1402ff9f0  name: TESObjectREFR::FreeUpAllMarkers  // src: LE_MAP (?FreeUpAllMarkers@TESObjectREFR@@QAEXXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_1402ff9f0: if owner->+0x1a == 0x28, look up slot 0x12 in this+0x70 and invoke sub_14017fa30 with true.
+// sub_1402ff9f0: Frees all markers of a piece of furniture.
 void TESObjectREFR::FreeUpAllMarkers() {
     SKD_FN(1402ff9f0);
   TESBoundObject* owner = this->data.objectReference;  // src: GUESS (medium) owner ref, type not in shown headers
@@ -7775,7 +7689,7 @@ void TESObjectREFR::FreeUpAllMarkers() {
 }
 
 // sub_1402ffae0  name: TESObjectREFR::SetCurrentCharge  // src: FO4_PDB (?SetCurrentCharge@TESObjectREFR@@QEAAXM@Z, matched within its source file (tools: small pool), confidence: medium: score 14.1, gap 11.7)
-// sub_1402ffae0: if *(a1+0x40) is a TESEnchantableForm, compare a2 with the value from sub_1401e2040 and update or reset the entry at a1+0x70.
+// sub_1402ffae0: Stores the charge of an enchanted object in the extra data.
 void TESObjectREFR::SetCurrentCharge(float value /* src: GUESS (medium) */) {
     SKD_FN(1402ffae0);
     if (RTDynamicCast_a97da(this->data.objectReference, 0, TESBoundObject_TypeDescriptor, TESEnchantableForm_TypeDescriptor, 0)) {
@@ -7793,9 +7707,7 @@ void TESObjectREFR::SetCurrentCharge(float value /* src: GUESS (medium) */) {
 }
 
 // sub_1402ffba0  name: TESObjectREFR::GetHealth  // src: LE_MAP (?GetHealth@TESObjectREFR@@QAEMXZ, LE matcher callgraph_seq candidate, its LE name = the FO4 name (name key); FO4 side agrees: FO4 candidate rank 1)
-// sub_1402ffba0 -- health value: for a type-0x3e (actor?) form use the +0xb8 sub-object's virtual getter (or the
-// default constant), else dynamic_cast the base-form (+0x40) to TESHealthForm and read the 0x25 record / its virtual
-// (+0x20) count, -1.0 if no cast.
+// sub_1402ffba0: Returns the health of the reference, or -1 when it has none.
 float TESObjectREFR::GetHealth() {
     SKD_FN(1402ffba0);
   Struct_1402ffba0_actor* actor = 0;  // src: GUESS (medium) (set only when formType is actor character)
@@ -7813,7 +7725,7 @@ float TESObjectREFR::GetHealth() {
 }
 
 // sub_1402fff70  name: TESObjectREFR::GetFOV  // src: FO4_PDB (TESObjectREFR::GetFOV, Diaphora partial match (Local affinity, ratio 0.746), agrees with candidate rank 1)
-// sub_1402fff70 -- if (self->obj40->+0x1a == 0x1f) return obj40->+0xf4 (float) + sub_14016c4a0(self+0x70); else 0.
+// sub_1402fff70: Returns the field of view of a light: the base value plus the reference's own.
 float TESObjectREFR::GetFOV() {
     SKD_FN(1402fff70);
   TESBoundObject* baseObj = this->data.objectReference;  // src: GUESS (high) (object ref is the base form)
@@ -7826,7 +7738,7 @@ float TESObjectREFR::GetFOV() {
 }
 
 // sub_140300020  name: TESObjectREFR::GetFade  // src: FO4_PDB (TESObjectREFR::GetFade, Diaphora partial match (Local affinity, ratio 0.821), agrees with candidate rank 1)
-// sub_140300020 -- if type byte (*(this+0x40))+0x1a == 0x1f, offset the getter result by `add` (FLT_MAX sticks)
+// sub_140300020: Returns the fade of a light: the given value plus the reference's own.
 float TESObjectREFR::GetFade(float add) {
     SKD_FN(140300020);
   if (this->data.objectReference->formType != 0x1f) return add;
@@ -7837,7 +7749,7 @@ float TESObjectREFR::GetFade(float add) {
 }
 
 // sub_140300560  name: TESObjectREFR::GetOwnershipGlobal  // src: FO4_PDB (?GetOwnershipGlobal@TESObjectREFR@@QEAAPEAVTESGlobal@@XZ, matched within its source file (tools: small pool), confidence: high: second source: the LE pair found the same way)
-// sub_140300560: resolve a1+0x70 chain, release the temp ref via RAII guard, then tail-call sub_1402be5d0 on a1+0x60.
+// sub_140300560: Returns the ownership global, from the reference or from where it teleports to.
 void* TESObjectREFR::GetOwnershipGlobal() {
     SKD_FN(140300560);
     TESGlobal* found = (TESGlobal*)ExtraDataList_GetGlobal(&this->extraList);  // src: GUESS (low)
@@ -7901,9 +7813,7 @@ struct ReferenceOfHandle : refhandle::ReferencePointer {
 }
 
 // sub_140300740  name: TESObjectREFR::SetOwner  // src: COMMONLIB (CommonLibSSE-po3)
-// sub_140300740 -- reset/replace helper: sub_14015fda0(self+0x70, a); self->vfn[10](self, 0x40); r = sub_1401644b0(self+0x70);
-// tmp = null; k = DAT_14219e55c; sub_14017ed00(&k,&tmp); sub_140304ae0(r,&tmp); then if tmp: sub_14015fda0(tmp+0x70,0), tmp->vfn[10](tmp,0x40);
-// release tmp (rc at +0x28, when (new rc & 0x3ff)==0 call (tmp+0x20)->vfn[1]).
+// sub_140300740: Sets the owner of the reference and of the door on the other side.
 void TESObjectREFR::SetOwner(TESForm* a /* src: GUESS (low) */) {
     SKD_FN(140300740);
     ExtraDataList_SetOwnership(&this->extraList, a);
@@ -7920,7 +7830,7 @@ void TESObjectREFR::SetOwner(TESForm* a /* src: GUESS (low) */) {
 }
 
 // sub_140300cc0  name: TESObjectREFR::GetActorCause  // src: COMMONLIB (vtable slot 0x51: virtual ActorCause* GetActorCause() const)
-// sub_140300cc0: returns *(r+0x10) of sub_1401713f0(a1+0x70) when non-null, else the null result.
+// sub_140300cc0: Returns the actor cause stored on the reference, or null.
 long long TESObjectREFR::GetActorCause() {
     SKD_FN(140300cc0);
     Struct_140300cc0* causeData = (Struct_140300cc0*)((sub_1401713f0_fn)BaseExtraList_GetExtraByType_0x5d)((char*)&this->extraList);  // src: GUESS (medium)
@@ -7930,13 +7840,7 @@ long long TESObjectREFR::GetActorCause() {
 }
 
 // sub_140300cf0  name: TESObjectREFR::IsAnOwner  // src: COMMONLIB (CommonLibSSE-po3)
-// sub_140300cf0 -- resolve the effective "owner/activation" reference for an
-//   object (p1) and test it against a candidate actor (p2). Walks: if p1 is a
-//   ref ('>') use it; else try the attached handle (sub_1401644b0 + sub_14017ed00,
-//   releasing the temp), the linked object (p1+0x40 type gate), sub_140300ab0,
-//   or the container (p1+0x60 -> sub_1402be530). With a result, compares to the
-//   candidate's current (p2[8]), ownership vf[0x7c8] + detection ranges, and the
-//   player special-case. Returns a byte.
+// sub_140300cf0: Says whether the actor owns the reference.
 unsigned char TESObjectREFR::IsAnOwner(long long* candidate /* src: GUESS (medium) */, char checkOwnership /* src: GUESS (medium) */, unsigned char defaultResult /* src: GUESS (medium) */) {
     SKD_FN(140300cf0);
     TESFaction* owner = (TESFaction*)((ExtraDataList*)((TESObjectREFR*)&this->extraList))->GetOwner();  // src: GUESS (medium)
@@ -8001,7 +7905,7 @@ L_e0d:
 }
 
 // sub_140300f80  name: TESObjectREFR::AddTeleport  // src: COMMONLIB (CommonLibSSE-po3)
-// sub_140300f80: lazy-init object at this+0x70 from pool DAT_14369a810, then vcall +0x50(0x20000).
+// sub_140300f80: Returns the teleport data, adding it when there is none.
 void* TESObjectREFR::AddTeleport() {
     SKD_FN(140300f80);
     void* existing = ((ExtraDataList*)((BaseExtraList*)&this->extraList))->GetTeleport();  // src: GUESS (medium)
@@ -8042,7 +7946,7 @@ void* TESObjectREFR::AddLock() {
 }
 
 // sub_140301630  name: TESObjectREFR::IsLeveledCreature  // src: COMMONLIB (CommonLibSSE-po3)
-// sub_140301630: returns true if obj->+0x40 has type byte 0x2B and either sub_140169600(obj+0x70) or sub_1401dcb60(obj->+0x40+0x30) succeeds.
+// sub_140301630: Says whether the reference is a leveled creature.
 bool TESObjectREFR::IsLeveledCreature() {
     SKD_FN(140301630);
     TESBoundObject* baseObj = this->data.objectReference;  // src: GUESS (medium) base form pointer from objectReference
@@ -8096,7 +8000,7 @@ void TESObjectREFR::InitChildActivates(TESObjectREFR* target /* src: GUESS (medi
 }
 
 // sub_140302ef0  name: TESObjectREFR::SetEnableStateParent  // src: FO4_PDB (order: between 140302ec0 and 140303a80; bytes alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 244, here 245)
-// Calls sub_140165560/ed00/ebe0/165660 on a1+0x70 and a2, conditionally sync-links an entry, then releases two refcounted objects.
+// Sets the enable state parent of the reference.
 void TESObjectREFR::SetEnableStateParent(int* handle /* src: GUESS (low) */, bool forceLink /* src: GUESS (low) */) {
     SKD_FN(140302ef0);
     unsigned long long refPair[2];        // src: GUESS (low) refPair[0] = held refcounted object, refPair[1] = sentinel
@@ -8164,7 +8068,7 @@ void TESObjectREFR::DetachFromParentRef3D() {
 }
 
 // sub_1403038c0  name: TESObjectREFR::UpdateChildMarkerPositions  // src: FO4_PDB (?UpdateChildMarkerPositions@TESObjectREFR@@QEAAXXZ, best candidate within its source file (tools: small pool), confidence: medium: score 9.8, 2.6 above the next one)
-// sub_1403038c0: walk handle list at a1+0x70, refresh per-node cached fields, release refs.
+// sub_1403038c0: Updates the markers of the attached reference children.
 void TESObjectREFR::UpdateChildMarkerPositions() {
     SKD_FN(1403038c0);
     Struct_1403038c0_handleList* handleList = (Struct_1403038c0_handleList*)ExtraDataList_GetAttachRefChildren(&this->extraList);  // src: GUESS (medium)
@@ -8215,7 +8119,7 @@ void TESObjectREFR::UpdateChildMarkerPositions() {
 }
 
 // sub_140303a80  name: TESObjectREFR::SetDroppedItemData  // src: LE_MAP (?SetDroppedItemData@TESObjectREFR@@SAXPAV1@0@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_140303a80 -- link child `b` under parent `a` unless either is excluded, then call b->vfunc[0x50](0x80000000)
+// sub_140303a80: Records the item as dropped by this reference, unless the item must be kept.
 void TESObjectREFR::SetDroppedItemData(TESObjectREFR* child /* src: GUESS (medium) */) {
     SKD_FN(140303a80);
   // parent/child are compared against a sentinel global and excluded by two predicates before linking
@@ -8354,7 +8258,7 @@ bool TESObjectREFR::HasCollidableBody() {
 }
 
 // sub_1405d5b30  name: TESObjectREFR::UnloadWornItemEnchants  // src: GUESS (confidence: medium) (builds an UnloadWornItemEnchantsVisitor, fetches the ref's inventory changes, and dispatches the vis)
-// sub_1405d5b30: build UnloadWornItemEnchantsVisitor on stack, fetch target via sub_14022b2c0, and if non-null dispatch it through sub_140237300.
+// sub_1405d5b30: Unloads the enchantments of the worn items.
 void TESObjectREFR::UnloadWornItemEnchants() {
     SKD_FN(1405d5b30);
     stack_visitor::ItemChangeVisitor visitor(UnloadWornItemEnchantsVisitor_vftable);

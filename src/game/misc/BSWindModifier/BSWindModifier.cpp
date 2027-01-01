@@ -85,7 +85,6 @@ bool BSWindModifier::IsEqual(NiObject* object) {
 }
 
 // sub_140fd8d90  name: BSWindModifier::Ctor  // src: COMMONLIB (CommonLibSSE-po3)
-// BSWindModifier-style ctor: base ctor, vptr, +0x30 = 1.0f, +0x18 = 0xFA0, return this
 BSWindModifier* BSWindModifier::Ctor() {
     SKD_FN(140fd8d90);
     this->Construct_140fa12b0();
@@ -96,7 +95,7 @@ BSWindModifier* BSWindModifier::Ctor() {
 }
 
 // sub_140fd8f50  name: BSWindModifier::~BSWindModifier  // src: COMMONLIB (vtable slot 0x0: ~BSWindModifier() override)
-// sub_140fd8f50: scalar deleting destructor (base dtor, then sized delete of 0x38 bytes if flag bit 0 set)
+// sub_140fd8f50: Destroys the object; the caller's flag says whether its memory is freed too.
 BSWindModifier* BSWindModifier::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140fd8f50);
     // base destructor takes the untyped object pointer

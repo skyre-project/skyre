@@ -25,7 +25,7 @@ extern "C" int DAT_143337858;
 extern "C" long long bhkSerializable_CopyMembers(bhkSerializable* a, bhkSerializable* b, void* c);  // 141082860
 extern "C" void hkpInertiaTensorComputer_computeShapeVolumeMassProperties(hkReferencedObject*, float, void*);  // 140bada50
 // sub_1402f9560  name: bhkShape::~bhkShape  // src: COMMONLIB (vtable slot 0x0: ~bhkShape() override)
-// sub_1402f9560: calls sub_141082e30; if (deleteFlags & 1) calls sub_1415a743c(a1, 0x28); returns a1.
+// sub_1402f9560: Destroys the object; the caller's flag says whether its memory is freed too.
 bhkShape* bhkShape::DeletingDtor_1402f9560(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1402f9560);
     bhkShape_dtor_82e30(this);

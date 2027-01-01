@@ -1626,7 +1626,6 @@ BShkbAnimationGraph* BShkbAnimationGraph::Construct(TESObjectREFR* parent /* src
 }
 
 // sub_140bc9cf0  name: BShkbAnimationGraph::~BShkbAnimationGraph  // src: FO4_PDB (order: between 140bc9aa0 and 140bca010; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 757, here 785)
-// sub_140bc9cf0: BShkbAnimationGraph::~BShkbAnimationGraph
 void BShkbAnimationGraph::Destruct() {
     SKD_FN(140bc9cf0);
     BShkbAnimationGraph_140bc9cf0* self = (BShkbAnimationGraph_140bc9cf0*)this;

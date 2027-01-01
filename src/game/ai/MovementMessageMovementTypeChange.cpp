@@ -26,7 +26,6 @@ MovementMessageMovementTypeChange* MovementMessageMovementTypeChange::Construct(
 }
 
 // sub_1407a73a0  name: MovementMessageMovementTypeChange::~MovementMessageMovementTypeChange  // src: GUESS (confidence: high) (resets vtable, destroys members at +0x50 and +0x10, then calls base dtor)
-// Destructor for MovementMessageMovementTypeChange: set vtable, destroy members at +0x50 and +0x10, tail-call base dtor.
 void MovementMessageMovementTypeChange::Destruct() {
     SKD_FN(1407a73a0);
     *((void**)this) = MovementMessageMovementTypeChange_vftable;
@@ -53,7 +52,7 @@ long long MovementMessageMovementTypeChange::Read(long long reader /* src: GUESS
 }
 
 // sub_1407a7570  name: MovementMessageMovementTypeChange::`scalar deleting destructor'  // src: LE_MAP (??_GMovementMessageMovementTypeChange@@UAEPAXI@Z, matched by vtable slot 0x0 of MovementMessageMovementTypeChange)
-// MovementMessageMovementTypeChange scalar deleting dtor (sub_1407a7570): vtbl set, member/base teardown, optional sized free.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 MovementMessageMovementTypeChange* MovementMessageMovementTypeChange::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1407a7570);
     (*(void**)this) = MovementMessageMovementTypeChange_vftable;

@@ -7,7 +7,7 @@ extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" char DAT_1417e5f20[];
 
 // sub_14017cd00  name: ExtraHealthPerc::~ExtraHealthPerc  // src: COMMONLIB (vtable slot 0x0: ~ExtraHealthPerc() override)
-// sub_14017cd00: BSExtraData scalar deleting dtor (sets vtable, conditionally frees 0x18-byte object)
+// sub_14017cd00: Destroys the object; the caller's flag says whether its memory is freed too.
 ExtraHealthPerc* ExtraHealthPerc::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14017cd00);
     // Reset the vtable pointer to ExtraHealthPerc before optionally freeing the object.

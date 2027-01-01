@@ -50,7 +50,6 @@ struct LockGuard {
 }
 
 // sub_1410deed0  name: ahkpCharacterProxy::~ahkpCharacterProxy  // src: COMMONLIB (vtable slot 0x0: ~ahkpCharacterProxy() override)
-// sub_1410deed0: cloned from sub_1402d3b00 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_1410deed0: flag-gated dispatch on a1 via sub_140b9cb80, sub_141177a80, or TLS object vtable slot 0x10
 ahkpCharacterProxy* ahkpCharacterProxy::DeletingDtor(unsigned flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(1410deed0);

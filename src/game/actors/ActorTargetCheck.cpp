@@ -10,7 +10,7 @@ extern "C" char DAT_1418f8870[];
 extern "C" unsigned char Actor_IsGhost(Actor* self);  // 1406756b0
 
 // sub_1405d01e0  name: ActorTargetCheck::~ActorTargetCheck  // src: COMMONLIB (vtable slot 0x0: ~ActorTargetCheck() override)
-// ProcessLists::GetActorsFilter scalar deleting dtor (vptr set, optional sized delete)
+// Destroys the object; the caller's flag says whether its memory is freed too.
 ActorTargetCheck* ActorTargetCheck::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1405d01e0);
     // Reset the vptr to ActorTargetCheck's vtable before any optional free.

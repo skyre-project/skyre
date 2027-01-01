@@ -246,7 +246,7 @@ float TESRegionGrassObject::GetGenerateChance(float* pos /* src: GUESS (medium) 
 }
 
 // sub_140254510  name: TESRegionGrassObject::`scalar deleting destructor'  // src: LE_MAP (??_GTESRegionGrassObject@@UAEPAXI@Z, matched by vtable slot 0x0 of TESRegionGrassObject)
-// TESRegionObjectBase scalar deleting destructor: set vtable, optionally free (size 0x18), return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 TESRegionGrassObject* TESRegionGrassObject::DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */) {
     SKD_FN(140254510);
     *((void**)this) = TESRegionObjectBase_vftable;

@@ -99,7 +99,7 @@ bool BGSKeyword::Load(TESFile* mod /* src: GUESS (high) */) {
 }
 
 // sub_140392150  name: BGSKeyword::~BGSKeyword  // src: COMMONLIB (vtable slot 0x0: ~BGSKeyword() override)
-// BGSKeyword scalar deleting dtor (sub_140392150): vptr set, base/member dtors, optional delete(this, 0x28).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BGSKeyword* BGSKeyword::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140392150);
     *((void**)this) = BGSKeyword_vftable;

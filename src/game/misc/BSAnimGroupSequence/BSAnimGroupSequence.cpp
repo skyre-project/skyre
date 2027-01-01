@@ -160,7 +160,6 @@ static_assert(sizeof(Struct_140220120_initBlob) == 0x78, "Struct_140220120_initB
 }
 
 // sub_14021ff10  name: BSAnimGroupSequence::BSAnimGroupSequence  // src: LE_MAP (??0BSAnimGroupSequence@@QAE@XZ, best candidate within its source file (tools: small pool), confidence: medium: score 13.1, 2.1 above the next one)
-// sub_14021ff10 -- BSAnimGroupSequence ctor.
 BSAnimGroupSequence* BSAnimGroupSequence::Construct_14021ff10() {
     SKD_FN(14021ff10);
     this->Construct_140f593e0();
@@ -271,7 +270,6 @@ BSAnimGroupSequence* BSAnimGroupSequence::Construct_14021ff50(long long sharedRe
 }
 
 // sub_1402200c0  name: BSAnimGroupSequence::~BSAnimGroupSequence  // src: GUESS (confidence: high) (resets vtable to the class's, releases refcounted member at +0xb8, then calls base dtor)
-// sub_1402200c0 -- BSAnimGroupSequence dtor body: reset vtable, release member at +0xb8, chain to base dtor.
 void BSAnimGroupSequence::Destruct() {
     SKD_FN(1402200c0);
     (*(void**)this) = vtbl_1418031c0;

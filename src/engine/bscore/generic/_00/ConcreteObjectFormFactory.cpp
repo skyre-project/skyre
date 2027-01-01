@@ -34,7 +34,7 @@ ConcreteObjectFormFactory* ConcreteObjectFormFactory::DeletingDtor_BGSOutfit(uns
 }
 
 // sub_140268720  name: ConcreteObjectFormFactory<TESAmmo,42,20,1>::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of IFormFactory; 67 of 67 other sourced functions in this slot have the name)
-// sub_140268720: ConcreteFormFactory<TESAmmo,42> ctor; optional scalar delete (size 0x10) when flags&1.
+// sub_140268720: Destroys the form factory; the caller's flag says whether its memory is freed too.
 ConcreteObjectFormFactory* ConcreteObjectFormFactory::DeletingDtor_TESAmmo(unsigned int flags) noexcept {
     SKD_FN(140268720);
     return (ConcreteObjectFormFactory*)((form_factory::Factory<42, ConcreteFormFactory_TESAmmo_42_vftable>*)this)->DeletingDestructor(flags);
@@ -57,21 +57,21 @@ ConcreteObjectFormFactory* ConcreteObjectFormFactory::DeletingDtor_TESLevItem(un
 }
 
 // sub_14027bdf0  name: ConcreteObjectFormFactory<TESObjectARMA,102,57,1>::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of IFormFactory; 67 of 67 other sourced functions in this slot have the name)
-// sub_14027bdf0: scalar-deleting-style dtor for ConcreteFormFactory<TESObjectARMA,102>; resets vptrs, optional sized free.
+// sub_14027bdf0: Destroys the form factory; the caller's flag says whether its memory is freed too.
 ConcreteObjectFormFactory* ConcreteObjectFormFactory::DeletingDtor_TESObjectARMA(unsigned int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(14027bdf0);
     return (ConcreteObjectFormFactory*)((form_factory::Factory<102, ConcreteFormFactory_TESObjectARMA_102_vftable>*)this)->DeletingDestructor(flags);
 }
 
 // sub_140288780  name: ConcreteObjectFormFactory<TESObjectWEAP,41,12,1>::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of IFormFactory; 67 of 67 other sourced functions in this slot have the name)
-// sub_140288780: ConcreteFormFactory<TESObjectWEAP,41> ctor / scalar-deleting dtor (vptr writes, sub_1401e2e40(0x29), optional free of 0x10 bytes)
+// sub_140288780: Destroys the form factory; the caller's flag says whether its memory is freed too.
 ConcreteObjectFormFactory* ConcreteObjectFormFactory::DeletingDtor_TESObjectWEAP(unsigned int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(140288780);
     return (ConcreteObjectFormFactory*)((form_factory::Factory<41, ConcreteFormFactory_TESObjectWEAP_41_vftable>*)this)->DeletingDestructor(flags);
 }
 
 // sub_14028ec70  name: ConcreteFormFactory<TESSoulGem,52>::~ConcreteFormFactory  // src: EXE (stores the vtables ConcreteFormFactory<TESSoulGem,52> -> IFormFactory into its object in this order (RTTI))
-// sub_14028ec70: IFormFactory-derived ConcreteFormFactory<TESSoulGem,52> ctor + optional sized delete (scalar deleting dtor).
+// sub_14028ec70: Destroys the form factory; the caller's flag says whether its memory is freed too.
 ConcreteObjectFormFactory* ConcreteObjectFormFactory::Destruct_14028ec70(char flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(14028ec70);
     return (ConcreteObjectFormFactory*)((form_factory::Factory<52, ConcreteFormFactory_TESSoulGem_52_vftable>*)this)->DeletingDestructor(flags);

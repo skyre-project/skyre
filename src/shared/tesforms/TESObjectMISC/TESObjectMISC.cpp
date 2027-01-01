@@ -209,7 +209,6 @@ void TESObjectMISC::InitItemImpl() {
 }
 
 // sub_140286e20  name: TESObjectMISC::GetDefaultKeyword  // src: COMMONLIB (vtable slot 0x5: [[nodiscard]] BGSKeyword* GetDefaultKeyword() const override)
-// sub_140286e20: cloned from sub_140145c60 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_140286e20: TLS-epoch-gated static-local init; returns cached qword when flag byte set
 long long TESObjectMISC::GetDefaultKeyword_140286e20() {
     SKD_FN(140286e20);

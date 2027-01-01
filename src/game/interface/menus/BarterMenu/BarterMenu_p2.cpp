@@ -103,7 +103,6 @@ extern "C" ControlMap* DAT_1431a5690;
 extern "C" void* DAT_143204b30;
 
 // sub_140901a30  name: BarterMenu::ZoomItemModel  // src: EXE (FxDelegate callback "ZoomItemModel" registered by sub_140901060, vtable slot of that class)
-// sub_140901a30: cloned from sub_140911ac0 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_140901a30: Scaleform callback handler for ToggleMenuFade
 void BarterMenu::ZoomItemModel() {
     SKD_FN(140901a30);

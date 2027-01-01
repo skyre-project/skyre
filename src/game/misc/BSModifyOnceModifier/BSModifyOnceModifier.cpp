@@ -86,7 +86,6 @@ BSModifyOnceModifier* BSModifyOnceModifier::Construct_140bbad60() {
 }
 
 // sub_140bbade0  name: BSModifyOnceModifier::BSModifyOnceModifier  // src: LE_MAP (??0BSModifyOnceModifier@@QAE@VhkFinishLoadedObjectFlag@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// ctor: hkbNode-derived BSModifyOnceModifier node init (sets fields, vtables, calls sub_140aa77c0 on +0x38)
 BSModifyOnceModifier* BSModifyOnceModifier::Construct_140bbade0() {
     SKD_FN(140bbade0);
     BSModifyOnceModifier* self /* src: GUESS (high) */ = this;

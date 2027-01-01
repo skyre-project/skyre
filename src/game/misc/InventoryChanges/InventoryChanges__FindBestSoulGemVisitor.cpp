@@ -61,7 +61,7 @@ int32_t InventoryChanges__FindBestSoulGemVisitor::Visit(InventoryEntryData* entr
 }
 
 // sub_1406daba0  name: InventoryChanges::FindBestSoulGemVisitor::`scalar deleting destructor'  // src: LE_MAP (??_GFindBestSoulGemVisitor@InventoryChanges@@UAEPAXI@Z, matched by vtable slot 0x0 of InventoryChanges::FindBestSoulGemVisitor)
-// sub_1406daba0: InventoryChanges::IItemChangeVisitor ctor/deleting dtor; sets vptr, frees with size 0x18 if flag bit0.
+// sub_1406daba0: Destroys the object; the caller's flag says whether its memory is freed too.
 InventoryChanges__FindBestSoulGemVisitor* InventoryChanges__FindBestSoulGemVisitor::Destruct_1406daba0(char flags) {
     SKD_FN(1406daba0);
     *((void**)this) = InventoryChanges_IItemChangeVisitor_vftable;

@@ -571,7 +571,6 @@ __forceinline void playDryFire(char* weap, char* ref, void* ai) {
 }
 
 // sub_140289310  name: TESObjectWEAP::~TESObjectWEAP  // src: GUESS (confidence: medium) (resets vtables of all bases, frees ptr1b8 and ptr168, clears m210 string; body of the destructor, wi)
-// sub_140289310: TESObjectWEAP::~TESObjectWEAP
 void TESObjectWEAP::Destruct() {
     SKD_FN(140289310);
     TESObjectWEAP_140289310* self = (TESObjectWEAP_140289310*)this;

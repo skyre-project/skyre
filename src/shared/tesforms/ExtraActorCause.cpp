@@ -7,7 +7,7 @@ extern "C" char DAT_1417e5f20[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_14017c180  name: ExtraActorCause::~ExtraActorCause  // src: COMMONLIB (vtable slot 0x0: virtual ~ExtraActorCause())
-// BSExtraData scalar-deleting dtor: release +0x10, reset vtable, optional free(0x18), return self.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 ExtraActorCause* ExtraActorCause::DeletingDtor(unsigned int flags) {
     SKD_FN(14017c180);
     // Owned sub-object at +0x10 is released before the vtable is reset.

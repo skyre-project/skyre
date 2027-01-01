@@ -174,7 +174,6 @@ __forceinline SubEntry* get_entry(Owner* o, uint32_t i) {
 }
 
 // sub_14051a840  name: BGSQueuedTerrainUpgrade::BGSQueuedTerrainUpgrade  // src: LE_MAP (??0BGSQueuedTerrainUpgrade@@QAE@PAVBGSTerrainNode@@@Z, LE matcher vtref pair, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
-// sub_14051a840: BGSQueuedTerrainUpgrade constructor
 void* BGSQueuedTerrainUpgrade::Construct(char* apNode /* name src: FO4_PDB */) {
     SKD_FN(14051a840);
     __assume(this != nullptr);

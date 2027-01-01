@@ -157,7 +157,6 @@ void CombatPathT_Generic_Search_Standard_None::UpdateDestination_1408ccf40(BGSLo
 }
 // sub_1408cd090  name: CombatPathT<CombatPathRequestGeneric<CombatPathingGoalPolicySearch,CombatPathingSearchPolicyStandard>,CombatPathDestinationNone>::StartRequest  // src: LE_MAP (by vtable slot, confidence: high: slot 0x9 of CombatPath; the LE vtable of the same class and base has the same number of slots (13) and this function there)
 // locals: src: GUESS (confidence: medium) (named from their use)
-// sub_1408cd090: cloned from sub_1408940d0 (same instruction shape; address references re-pointed by shapeclone.py)
 unsigned int CombatPathT_Generic_Search_Standard_None::IsDestinationValid_1408cd090() {
     SKD_FN(1408cd090);
     ObjRel g;
@@ -270,7 +269,7 @@ void* CombatPathT_Generic_Search_Standard_None::CloneRequest_1408cd2d0() {
     return this->request;
 }
 // sub_1408cd3e0  name: CombatPathT<CombatPathRequestGeneric<CombatPathingGoalPolicySearch,CombatPathingSearchPolicyStandard>,CombatPathDestinationNone>::`scalar deleting destructor'  // src: LE_MAP (??_G?$CombatPathT@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicySearch@@VCombatPathingSearchPolicyStandard@@@@VCombatPathDestinationNone@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$CombatPathT@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicySearch@@VCombatPathingSearchPolicyStandard@@@@VCombatPathDestinationNone@@)
-// sub_1408cd3e0: scalar deleting dtor (vtbl store, member teardown, refcount release, optional sized free)
+// sub_1408cd3e0: Destroys the object; the caller's flag says whether its memory is freed too.
 unsigned long long* CombatPathT_Generic_Search_Standard_None::Destruct_1408cd3e0(char flags /* src: GUESS (medium) */) {
     SKD_FN(1408cd3e0);
     CombatPathT_Generic_Search_Standard_None* base = this;  // src: GUESS (low)

@@ -194,7 +194,6 @@ BSPortalGraphEntry* BSPortalGraphEntry::Construct() {
 }
 
 // sub_140fd9370  name: BSPortalGraphEntry::~BSPortalGraphEntry  // src: EXE (stores the vtables BSPortalGraphEntry -> NiRefObject into its object in this order (RTTI))
-// sub_140fd9370: BSPortalGraphEntry dtor body (releases refcounted members, resets vtable, returns NiRefObject vftable)
 void** BSPortalGraphEntry::Destruct() {
     SKD_FN(140fd9370);
     *(char**)this = BSPortalGraphEntry_vftable;

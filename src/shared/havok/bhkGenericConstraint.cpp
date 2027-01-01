@@ -61,7 +61,7 @@ struct MemoryManager;
 // 140cde250
 
 // sub_1410b8cc0  name: bhkGenericConstraint::~bhkGenericConstraint  // src: FNV_XBOX_PDB (vtable slot 0x0 of bhkGenericConstraint, by order between named slots)
-// sub_1410b8cc0: call sub_1410c3770(p); if (flags & 1) sub_1415a743c(p, 0x20); return p.
+// sub_1410b8cc0: Destroys the object; the caller's flag says whether its memory is freed too.
 bhkGenericConstraint* bhkGenericConstraint::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1410b8cc0);
     bhkGenericConstraint_dtor(this);
@@ -108,7 +108,6 @@ void** bhkGenericConstraint::CreateAndAttachRefObject(void* arg /* src: GUESS (l
 }
 
 // sub_1410c3980  name: bhkGenericConstraint::CreateCinfo  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x2f of bhkSerializable; the LE vtable of the class has another number of slots; between two known ones equally many are open, and this is the function there)
-// sub_1410c3980: cloned from sub_141092e30 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_1410c3980: lazily allocates and caches an hkPrismaticConstraintCinfo at self+0x18 under a TLS tag scope; returns the cached pointer.
 bhkSerializable* bhkGenericConstraint::GetOrCreateCinfo(bool* wasNull /* src: GUESS (medium) */) {
     SKD_FN(1410c3980);

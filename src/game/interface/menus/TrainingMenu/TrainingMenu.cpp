@@ -224,7 +224,7 @@ TrainingMenu* TrainingMenu::Construct() {
 }
 
 // sub_140985670  name: TrainingMenu::Accept  // src: COMMONLIB (vtable slot 0x1: void Accept(CallbackProcessor* a_cbReg) override)
-// Acquires two handles via sub_140cfc860, calls obj vtbl[1] with each, releases them (last ref calls DAT_143275ae0 vtbl[0x60]).
+// Registers the menu's Scaleform callbacks.
 long long TrainingMenu::Accept_140985670(FxDelegateHandler__CallbackProcessor* cbReg /* src: GUESS (high) */) {
     SKD_FN(140985670);
     {
@@ -247,7 +247,7 @@ long long TrainingMenu::Accept_140985670(FxDelegateHandler__CallbackProcessor* c
 }
 
 // sub_140985740  name: TrainingMenu::ProcessMessage  // src: COMMONLIB (vtable slot 0x4: UI_MESSAGE_RESULTS ProcessMessage(UIMessage& a_message) override)
-// Dispatches on a2->type under a TLS tag scope (0x46); returns a 0/1 flag.
+// Handles the interface messages of the menu.
 __int64 TrainingMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium) */) {
     SKD_FN(140985740);
     unsigned result = 0;  // src: GUESS (medium) (0/1 return flag)
@@ -278,7 +278,7 @@ __int64 TrainingMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium) */) {
 }
 
 // sub_140985840  name: TrainingMenu::ProcessEvent  // src: COMMONLIB (vtable slot 0x1: BSEventNotifyControl ProcessEvent(const MenuOpenCloseEvent* a_event, BSTEventSource<MenuOpenCloseEvent>* a_eventSource) override)
-// sub_140985840: if *(a2) matches g->+0x98 and *(a2+8) is zero, call sub_1401b47f0(DAT_1421a05c0, g+0x170, 3, 0); return 0.
+// sub_140985840: Closes the training menu when the dialogue menu closes.
 BSEventNotifyControl TrainingMenu::ProcessEvent(const MenuOpenCloseEvent* a_event_ /* src: GUESS (high) */, BSTEventSourceT<MenuOpenCloseEvent>* a_eventSource) {
     SKD_FN(140985840);
     MenuOpenCloseEvent* a_event = (MenuOpenCloseEvent*)a_event_;  // EVID1 w10: the typed parameter, read as before
@@ -291,7 +291,7 @@ BSEventNotifyControl TrainingMenu::ProcessEvent(const MenuOpenCloseEvent* a_even
 }
 
 // sub_140985a90  name: TrainingMenu::TrainSkill  // src: GUESS (confidence: medium) (checks skill cap and gold cost, deducts gold, increments training count, updates the menu UI, and sh)
-// sub_140985a90: processes skill training purchase, updates player skill/gold, and refreshes training UI
+// sub_140985a90: Trains one skill level for gold, and refreshes the menu.
 void TrainingMenu::TrainSkill() {
     SKD_FN(140985a90);
     Actor* trainer = this->trainer;  // src: GUESS (low)
@@ -355,7 +355,7 @@ show_err:
 }
 
 // sub_140985c70  name: TrainingMenu::UpdateDisplay  // src: LE_MAP (?UpdateDisplay@TrainingMenu@@AAEXXZ, matched by unique string "%s %.0f")
-// sub_140985c70: updates five HUD/menu GFxValue text fields from player/actor state
+// sub_140985c70: Updates the text fields of the menu.
 void TrainingMenu::UpdateDisplay() {
     SKD_FN(140985c70);
     char* target = Actor_GetClass((char*)this->trainer);  // src: GUESS (high) (target actor/ref for the level lookup)
@@ -439,7 +439,7 @@ TrainingMenu* TrainingMenu::DeletingDtor(unsigned int flags /* src: GUESS (mediu
 }
 
 // sub_1409858e0  name: TrainingMenu::UpdateTrainer  // src: GUESS (confidence: medium) (swaps trainer ref with refcounting, then rebinds GFx SkillName/TrainCost/CurrentGold fields via "Tra)
-// Refreshes the training menu object: swaps the ref at +0x38, rebinds skill fields via the TrainingMenuObj lookup.
+// Changes the trainer and updates the menu for their skill.
 __int64 TrainingMenu::UpdateTrainer(s64* newRef /* src: GUESS (medium) */) {
     SKD_FN(1409858e0);
     __int64 ret = *newRef;  // src: GUESS (low)

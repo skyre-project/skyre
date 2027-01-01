@@ -97,7 +97,6 @@ static_assert(sizeof(Struct_1402b72b0_texture) == 0x2A, "TESLandTexture prefix l
 }
 
 // sub_1402b6780  name: TESLandTexture::TESLandTexture  // src: LE_MAP (??0TESLandTexture@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_1402b6780 -- TESLandTexture ctor.
 TESLandTexture* TESLandTexture::Construct() {
     SKD_FN(1402b6780);
     this->TESForm::Construct();
@@ -275,7 +274,7 @@ unsigned TESLandTexture::GetHavokMaterialType() {
 }
 
 // sub_1402b73e0  name: TESLandTexture::~TESLandTexture  // src: COMMONLIB (vtable slot 0x0: ~TESLandTexture() override)
-// sub_1402b73e0: TESLandTexture scalar deleting destructor
+// sub_1402b73e0: Destroys the object; the caller's flag says whether its memory is freed too.
 TESLandTexture* TESLandTexture::DeletingDtor(unsigned int flags) {
     SKD_FN(1402b73e0);
     TESLandTexture_1402b73e0* self = (TESLandTexture_1402b73e0*)this;

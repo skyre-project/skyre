@@ -94,7 +94,7 @@ struct Out {
 struct MemoryManager;
 
 // sub_1402f9660  name: bhkSphereShape::~bhkSphereShape  // src: FNV_XBOX_PDB (vtable slot 0x0 of bhkSphereShape, by order between named slots)
-// sub_1402f9660: call sub_141089970; if (flag & 1) release this via sub_1415a743c(this, 0x28); return this.
+// sub_1402f9660: Destroys the object; the caller's flag says whether its memory is freed too.
 bhkSphereShape* bhkSphereShape::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1402f9660);
     bhkSphereShape_dtor_89970(this);
@@ -115,7 +115,6 @@ void** bhkSphereShape::Destruct(void* flags /* src: GUESS (medium) */) {
 }
 
 // sub_141089a50  name: bhkSphereShape::CreateClone  // src: LE_MAP (by vtable slot, confidence: high: slot 0x17 of NiObject; 214 of 214 other sourced functions in this slot have the name)
-// sub_141089a50: cloned from sub_141088490 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_141089a50: TLS-tagged allocate-and-dispatch helper; returns the allocated object (or null).
 void* bhkSphereShape::Clone(void* cloning /* src: GUESS (low) */) {
     SKD_FN(141089a50);

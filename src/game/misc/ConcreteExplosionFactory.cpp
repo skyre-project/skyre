@@ -181,7 +181,7 @@ struct DtorBody_14064b310 : DtorBase_14064b310 {
 
 // sub_14064b310  name: ConcreteExplosionFactory<ChainExplosion,1>::`scalar deleting destructor'  // src: LE_MAP (??_G?$ConcreteExplosionFactory@VChainExplosion@@$00@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$ConcreteExplosionFactory@VChainExplosion@@$00)
 // body: MUDCRAB (unmapped/support/ConcreteExplosionFactory_ChainExplosion_1__64b310.cpp)
-// ConcreteExplosionFactory<ChainExplosion,1> scalar deleting dtor: sets vptr, base dtor, optional delete(this,8).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 ConcreteExplosionFactory* ConcreteExplosionFactory::DeletingDtor_ChainExplosion(unsigned int deleteFlags /* src: GUESS (medium) */) noexcept {
     SKD_FN(14064b310);
     *((void**)this) = ConcreteExplosionFactory_ChainExplosion_1_vftable;

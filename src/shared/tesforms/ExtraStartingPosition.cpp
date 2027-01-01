@@ -11,7 +11,7 @@ extern "C" char DAT_1417e5f20[];
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" char DAT_1417e9a98[];
 // sub_14017dbf0  name: ExtraStartingPosition::~ExtraStartingPosition  // src: COMMONLIB (vtable slot 0x0: virtual ~ExtraStartingPosition())
-// BSExtraData scalar deleting dtor: set vtable, conditionally free (size 0x30), return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 ExtraStartingPosition* ExtraStartingPosition::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(14017dbf0);
     *(void**)this = BSExtraData_vftable;

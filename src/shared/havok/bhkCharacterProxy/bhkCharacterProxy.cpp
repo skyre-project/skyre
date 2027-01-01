@@ -171,7 +171,7 @@ struct TagScope_1410de990 {
 }
 extern "C" void bhkRefObject_AdjustRefCount(bhkRefObject* self, char increment);  // 141082620
 // sub_141099550  name: bhkCharacterProxy::~bhkCharacterProxy  // src: COMMONLIB (vtable slot 0x0: ~bhkCharacterProxy() override)
-// Deleting dtor: run base dtor sub_1410de5d0, then if (flag & 1) free this with size 0x260 via sub_1415a743c; returns this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 bhkCharacterProxy* bhkCharacterProxy::DeletingDtor(unsigned int flag) {
     SKD_FN(141099550);
     this->Destruct();

@@ -213,7 +213,7 @@ L16: {
 }
 
 // sub_140636b80  name: BGSSaveLoadStatsMap::`scalar deleting destructor'  // src: LE_MAP (??_GBGSSaveLoadStatsMap@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSSaveLoadStatsMap)
-// sub_140636b80: calls sub_1406332f0(obj); if (flags & 1) sub_1415a743c(obj, 0x3c); returns obj.
+// sub_140636b80: Destroys the object; the caller's flag says whether its memory is freed too.
 BGSSaveLoadStatsMap* BGSSaveLoadStatsMap::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140636b80);
     this->Destruct();

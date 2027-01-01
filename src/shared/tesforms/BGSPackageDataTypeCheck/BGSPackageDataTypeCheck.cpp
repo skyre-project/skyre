@@ -7,7 +7,7 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 extern "C" char DAT_1418c90e8[];
 
 // sub_14045d6d0  name: BGSPackageDataTypeCheck<IAITarget,BGSPackageDataRef>::`scalar deleting destructor'  // src: FO4_PDB (BGSPackageDataTypeCheck<IAITarget,BGSPackageDataRef>::`scalar deleting destructor', vtable sim 0.73)
-// sub_14045d6d0: IPackageDataTypeCheck scalar deleting dtor (vtable store, conditional free with size 8)
+// sub_14045d6d0: Destroys the object; the caller's flag says whether its memory is freed too.
 BGSPackageDataTypeCheck* BGSPackageDataTypeCheck::DeletingDtor_IAITarget_BGSPackageDataRef(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(14045d6d0);
     // Store the IPackageDataTypeCheck vtable pointer into the object.
@@ -50,7 +50,7 @@ BGSPackageDataTypeCheck* BGSPackageDataTypeCheck::DeletingDtor_BGSPackageDataTop
 }
 
 // sub_1404627c0  name: BGSPackageDataTypeCheck<IPackageDataAIWorldLocationHandle,BGSPackageDataLocation>::`scalar deleting destructor'  // src: FO4_PDB (BGSPackageDataTypeCheck<IPackageDataAIWorldLocationHandle,BGSPackageDataLocation>::`scalar deleting destructor', vtable sim 0.73)
-// sub_1404627c0: IPackageDataTypeCheck scalar deleting dtor (vptr store, optional free(this, 8)).
+// sub_1404627c0: Destroys the object; the caller's flag says whether its memory is freed too.
 BGSPackageDataTypeCheck* BGSPackageDataTypeCheck::DeletingDtor_IPackageDataAIWorldLocationHandle_BGSPackageDataLocation(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1404627c0);
     // Reset the vtable pointer to the IPackageDataTypeCheck vtable before any free.
@@ -72,7 +72,7 @@ BGSPackageDataTypeCheck* BGSPackageDataTypeCheck::DeletingDtor_BGSPackageDataTar
 }
 
 // sub_140465440  name: BGSPackageDataTypeCheck<IAITarget,BGSPackageDataObjectList>::`scalar deleting destructor'  // src: FO4_PDB (BGSPackageDataTypeCheck<IAITarget,BGSPackageDataObjectList>::`scalar deleting destructor', vtable sim 0.73)
-// sub_140465440: IPackageDataTypeCheck scalar deleting dtor (vtable store, optional free of 8-byte object)
+// sub_140465440: Destroys the object; the caller's flag says whether its memory is freed too.
 BGSPackageDataTypeCheck* BGSPackageDataTypeCheck::DeletingDtor_IAITarget_BGSPackageDataObjectList(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140465440);
     *(void**)this = IPackageDataTypeCheck_vftable;
@@ -82,7 +82,7 @@ BGSPackageDataTypeCheck* BGSPackageDataTypeCheck::DeletingDtor_IAITarget_BGSPack
 }
 
 // sub_140465490  name: BGSPackageDataTypeCheck<BGSPackageDataFloat,BGSPackageDataFloat>::`scalar deleting destructor'  // src: FO4_PDB (BGSPackageDataTypeCheck<BGSPackageDataFloat,BGSPackageDataFloat>::`scalar deleting destructor', vtable sim 0.73)
-// sub_140465490: IPackageDataTypeCheck scalar deleting dtor (vptr store; if (flags&1) free(this, 8); return this)
+// sub_140465490: Destroys the object; the caller's flag says whether its memory is freed too.
 BGSPackageDataTypeCheck* BGSPackageDataTypeCheck::DeletingDtor_BGSPackageDataFloat(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140465490);
     *(void**)this = IPackageDataTypeCheck_vftable;  // store IPackageDataTypeCheck vtable
@@ -91,7 +91,7 @@ BGSPackageDataTypeCheck* BGSPackageDataTypeCheck::DeletingDtor_BGSPackageDataFlo
 }
 
 // sub_140468290  name: BGSPackageDataTypeCheck<BGSPackageDataObjectList,BGSPackageDataObjectList>::`scalar deleting destructor'  // src: FO4_PDB (BGSPackageDataTypeCheck<BGSPackageDataObjectList,BGSPackageDataObjectList>::`scalar deleting destructor', vtable sim 0.73)
-// IPackageDataTypeCheck scalar deleting dtor: set vtable, conditional delete(this, 8), return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BGSPackageDataTypeCheck* BGSPackageDataTypeCheck::DeletingDtor_BGSPackageDataObjectList(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140468290);
     *((void**)this) = IPackageDataTypeCheck_vftable;
@@ -102,7 +102,7 @@ BGSPackageDataTypeCheck* BGSPackageDataTypeCheck::DeletingDtor_BGSPackageDataObj
 }
 
 // sub_14046e9d0  name: BGSPackageDataTypeCheck<IPackageDataAIWorldLocationHandle,BGSPackageDataRef>::`scalar deleting destructor'  // src: FO4_PDB (BGSPackageDataTypeCheck<IPackageDataAIWorldLocationHandle,BGSPackageDataRef>::`scalar deleting destructor', vtable sim 0.73)
-// sub_14046e9d0: scalar deleting dtor for IPackageDataTypeCheck (vptr store, optional sized delete).
+// sub_14046e9d0: Destroys the object; the caller's flag says whether its memory is freed too.
 BGSPackageDataTypeCheck* BGSPackageDataTypeCheck::DeletingDtor_IPackageDataAIWorldLocationHandle_BGSPackageDataRef(unsigned int flags) {
     SKD_FN(14046e9d0);
     *(void**)this = IPackageDataTypeCheck_vftable;

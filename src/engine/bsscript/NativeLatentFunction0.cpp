@@ -16,21 +16,21 @@ NativeLatentFunction0* NativeLatentFunction0::DeletingDtor_Actor(unsigned int fl
 }
 
 // sub_140a217b0  name: BSScript::NativeLatentFunction0<BSScript::StaticFunctionTag,BSFixedString const &>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BSScript::IFunction; 288 of 288 other functions with a known name in this slot have it)
-// sub_140a217b0: scalar deleting destructor thunk (base dtor, then sized delete if flags&1), returns this.
+// sub_140a217b0: Destroys the object; the caller's flag says whether its memory is freed too.
 NativeLatentFunction0* NativeLatentFunction0::DeletingDtor_StaticFunctionTag(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140a217b0);
     return DeletingDestructor<script::NativeFunctionBase>(this, flags);
 }
 
 // sub_140a22be0  name: BSScript::NativeLatentFunction0<EffectSetting,BSFixedString const & __ptr64>::`scalar deleting destructor'  // src: FO4_PDB (BSScript::NativeLatentFunction0<EffectSetting,BSFixedString const & __ptr64>::`scalar deleting destructor', vtable sim 0.74)
-// Scalar deleting destructor: base dtor, then sized delete (0x58) if flags&1; returns this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 NativeLatentFunction0* NativeLatentFunction0::DeletingDtor_EffectSetting(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140a22be0);
     return DeletingDestructor<script::NativeFunctionBase>(this, flags);
 }
 
 // sub_140a55dd0  name: BSScript::NativeLatentFunction0<TESObjectREFR,void>::`scalar deleting destructor'  // src: FO4_PDB (BSScript::NativeLatentFunction0<TESObjectREFR,void>::`scalar deleting destructor', vtable sim 0.74)
-// sub_140a55dd0: scalar deleting destructor (base dtor, optional free of 0x58-byte object, return this)
+// sub_140a55dd0: Destroys the object; the caller's flag says whether its memory is freed too.
 NativeLatentFunction0* NativeLatentFunction0::DeletingDtor_TESObjectREFR(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(140a55dd0);
     return DeletingDestructor<script::NativeFunctionBase>(this, deleteFlags);

@@ -31,7 +31,7 @@ extern "C" char DAT_1417e5f20[];
 extern "C" void ExtraRoomRefDataBlock_BSSimpleList_ClearNodes(ExtraRoomRefDataBlock* self);  // 14017b8e0
 
 // sub_14017d9f0  name: ExtraRoomRefData::~ExtraRoomRefData  // src: COMMONLIB (vtable slot 0x0: ~ExtraRoomRefData() override)
-// sub_14017d9f0: call sub_140186480; if (flags & 1) sub_1415a743c(this, 0x18); return this (deleting-dtor shape)
+// sub_14017d9f0: Destroys the object; the caller's flag says whether its memory is freed too.
 void* ExtraRoomRefData::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14017d9f0);
     ExtraRoomRefData* self /* src: GUESS (high) */ = this;

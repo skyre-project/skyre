@@ -94,7 +94,6 @@ static_assert(sizeof(Struct_1404b5070_node) == 0x18, "Struct_1404b5070_node layo
 }
 
 // sub_1404b4bd0  name: BSTempEffectSPG::BSTempEffectSPG  // src: FO4_PDB (BSTempEffectSPG::BSTempEffectSPG, exact hash of the masked bytes, unique on both sides)
-// sub_1404b4bd0: BSTempEffectSPG constructor (base init, vtable set, zero fields at +0x30..+0x48).
 BSTempEffect* BSTempEffectSPG::Construct() {
     SKD_FN(1404b4bd0);
     BSTempEffectSPG* self = this;

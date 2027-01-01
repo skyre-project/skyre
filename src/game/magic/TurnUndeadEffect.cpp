@@ -11,7 +11,7 @@ extern "C" bool TargetValueModifierEffect_CheckTarget(MagicTargetRefHandle* p);
 extern "C" Actor* MagicTarget_GetTargetAsActor(MagicTarget* p);
 
 // sub_1405e5bb0  name: TurnUndeadEffect::~TurnUndeadEffect  // src: COMMONLIB (vtable slot 0x13: virtual ~TurnUndeadEffect())
-// sub_1405e5bb0: scalar deleting dtor; runs base dtor, frees 0x98-byte object if flags&1, returns this
+// sub_1405e5bb0: Destroys the object; the caller's flag says whether its memory is freed too.
 TurnUndeadEffect* TurnUndeadEffect::DeletingDtor(unsigned int flags /* src: GUESS (medium) delete flag bit 0 */) {
     SKD_FN(1405e5bb0);
     this->Destruct_1405bccd0();

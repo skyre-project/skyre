@@ -34,7 +34,6 @@ extern "C" void sub_14019b5e0(QueuedActor*);
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_140198a60  name: QueuedCharacter::QueuedCharacter  // src: GUESS (confidence: high) (calls base ctor sub_140193040, stores two vtables, zeroes two trailing members, returns self)
-// sub_140198a60 -- QueuedCharacter ctor (base ctor + two vtbl stores + clear two members)
 QueuedCharacter* QueuedCharacter::Construct(unsigned* ahRef /* name src: FO4_PDB */, unsigned long long aePriority /* name src: FO4_PDB */ /* src: GUESS (low) */) {
     SKD_FN(140198a60);
     unsigned localKey[2];  // src: GUESS (low)
@@ -86,7 +85,7 @@ void QueuedCharacter::Create3D() {
 }
 
 // sub_14019c020  name: QueuedCharacter::~QueuedCharacter  // src: FNV_XBOX_PDB (vtable slot 0x0 of QueuedCharacter, by order between named slots)
-// sub_14019c020: call sub_14019b5e0(a1); if (deleteFlags & 1) sub_1415a743c(a1, 0x2f0); return a1.
+// sub_14019c020: Destroys the object; the caller's flag says whether its memory is freed too.
 QueuedCharacter* QueuedCharacter::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(14019c020);
     sub_14019b5e0(this);

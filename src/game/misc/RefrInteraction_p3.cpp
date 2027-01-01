@@ -2488,7 +2488,6 @@ long long RefrInteraction::FinishLoadGame() {
 }
 
 // sub_14078c540  name: RefrInteraction::RefrInteraction  // src: GUESS (confidence: high) (writes vtbl_14192d890 at offset 0, zeroes fields, returns self; called from MountInteraction::Create)
-// sub_14078c540: RefrInteraction constructor
 MountInteraction* RefrInteraction::Construct_14078c540() {
     SKD_FN(14078c540);
     void* self = (void*)this;

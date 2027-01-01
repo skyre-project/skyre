@@ -34,7 +34,7 @@ long long WeaponAnimationLoadedCallback::DoAnimationSetLoadedCallback(Opaque_140
 }
 
 // sub_140735a50  name: WeaponAnimationLoadedCallback::`scalar deleting destructor'  // src: LE_MAP (??_GWeaponAnimationLoadedCallback@@UAEPAXI@Z, matched by vtable slot 0x0 of WeaponAnimationLoadedCallback)
-// IAnimationSetCallbackFunctor scalar deleting dtor (size 0x28): sets vptr, conditional delete.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 WeaponAnimationLoadedCallback* WeaponAnimationLoadedCallback::DeletingDtor(unsigned int deleteFlag /* src: GUESS (medium) */) {
     SKD_FN(140735a50);
     void** self /* src: GUESS (high) */ = (void**)this;
@@ -46,7 +46,6 @@ WeaponAnimationLoadedCallback* WeaponAnimationLoadedCallback::DeletingDtor(unsig
 
 // sub_140734270  name: WeaponAnimationLoadedCallback::WeaponAnimationLoadedCallback  // src: GUESS (confidence: high) (installs vtable at offset 0, stores three captured args at 0x10-0x20, returns self; source comment n)
 // locals: src: GUESS (confidence: low) (named from their use)
-// sub_140734270: WeaponAnimationLoadedCallback ctor
 WeaponAnimationLoadedCallback* WeaponAnimationLoadedCallback::Construct_140734270(AIProcess* aiProcess, Actor* actor, void* a4__p) {
     SKD_FN(140734270);
     Opaque_140734270_a4* ownerRef = (Opaque_140734270_a4*)a4__p;

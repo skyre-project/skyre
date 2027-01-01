@@ -104,7 +104,7 @@ struct SettingBase {
 }
 
 // sub_1401925e0  name: SettingT<INISettingCollection>::`scalar deleting destructor'  // src: LE_MAP (??_G?$SettingT@VINISettingCollection@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$SettingT@VINISettingCollection@@)
-// SettingT<INISettingCollection> deleting-style dtor: reset vtable, release owned setting, optionally free (size 0x18).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 SettingT* SettingT::DeletingDtor_INISettingCollection(unsigned int freeMemory /* src: GUESS (medium) */) {
     SKD_FN(1401925e0);
     *(char**)this = SettingT_INISettingCollection_vftable;

@@ -78,7 +78,7 @@ struct TlsRestore {
 }
 
 // sub_1407f52f0  name: bhkHingeConstraint::~bhkHingeConstraint  // src: FNV_XBOX_PDB (vtable slot 0x0 of bhkHingeConstraint, by order between named slots)
-// sub_1407f52f0: calls sub_14109fe60(this); if (flag & 1) sub_1415a743c(this, 0x20); returns this.
+// sub_1407f52f0: Destroys the object; the caller's flag says whether its memory is freed too.
 bhkHingeConstraint* bhkHingeConstraint::DeletingDtor(unsigned int flag) {
     SKD_FN(1407f52f0);
     this->Destruct();

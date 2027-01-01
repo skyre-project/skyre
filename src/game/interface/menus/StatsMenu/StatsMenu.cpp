@@ -1552,7 +1552,6 @@ struct Provider_1409790a0 {
 
 // sub_140975ff0  name: StatsMenu::StatsMenu  // src: LE_MAP (??0StatsMenu@@QAE@XZ, matched within its source file (tools: small pool), confidence: medium: score 24.1, gap 15.5)
 // locals: src: GUESS (confidence: medium) (named from their use)
-// sub_140975ff0: StatsMenu constructor
 StatsMenu* StatsMenu::Construct() {
     SKD_FN(140975ff0);
     void* tmp_slot;
@@ -1812,7 +1811,7 @@ void StatsMenu::PostDisplay() {
 }
 
 // sub_140978020  name: StatsMenu::Accept  // src: COMMONLIB (vtable slot 0x1: void Accept(CallbackProcessor* a_processor) override)
-// Registers two named callbacks via a2->vfunc[1] using temporary refcounted name strings.
+// Registers the menu's Scaleform callbacks.
 void StatsMenu::Accept(FxDelegateHandler__CallbackProcessor* processor /* src: COMMONLIB (Accept param a_processor) */) {
     SKD_FN(140978020);
     {
@@ -1841,7 +1840,7 @@ unsigned int StatsMenu::CanProcess(Opaque_140978370_a_event* a_event /* src: COM
 }
 
 // sub_140978550  name: StatsMenu::ProcessThumbstick  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x5 of MenuEventHandler; CommonLib's name; its number is 0x3: this build has two more slots here, the order follows from the event types the functions read)
-// sub_140978550: if (a2) sub_14097c9d0(a1 - 0x30, a2->f28, a2->f2c); return 1;
+// sub_140978550: Moves through the skills by the thumbstick.
 char StatsMenu::ProcessThumbstick(ButtonEvent* event /* src: GUESS (high) */) {
     SKD_FN(140978550);
     const WholeObject<StatsMenu, 0x30> self(this);  // called through the MenuEventHandler part at 30
@@ -2205,7 +2204,7 @@ char StatsMenu::ProcessButton(float* inputEvent /* src: GUESS (medium) */) {
 }
 
 // sub_140979790  name: StatsMenu::InitSkills  // src: LE_MAP (?InitSkills@StatsMenu@@IAEXXZ, matched by unique string "StatsMenu.SkillStatsA")
-// sub_140979790: StatsMenu skill list and skill stats array update
+// sub_140979790: Sends the skills and their values to the movie.
 void StatsMenu::InitSkills() {
     SKD_FN(140979790);
     if (!this->uiMovie)
@@ -2482,7 +2481,7 @@ void StatsMenu::HandleMovement(float right, float up) {
 
 // sub_14097da30  name: StatsMenu::SetPlayerInfo  // src: LE_MAP (?SetPlayerInfo@StatsMenu@@IAEXXZ, matched by unique string "SetPlayerInfo")
 // locals: src: GUESS (confidence: medium) (named from their use)
-// sub_14097da30: populates FxResponseArgs<13> and invokes "SetPlayerInfo" on the Scaleform movie
+// sub_14097da30: Sends the player's information to the movie.
 void StatsMenu::UpdatePlayerInfo() {
     SKD_FN(14097da30);
     StatsMenu* self /* src: GUESS (medium) */ = this;
@@ -2672,8 +2671,7 @@ void StatsMenu::UpdatePerkText(char perkOnly /* src: GUESS (low) */) {
 }
 
 // sub_14097ff20  name: StatsMenu::InitOrderedSkills  // src: LE_MAP (?InitOrderedSkills@StatsMenu@@IAEXXZ, matched within its source file (tools: small pool), confidence: medium: score 12.3, gap 6.4)
-// Written from the retail asm (gaps6, 2026-11-22). 18 x BSTArray push_back: grow through sub_140ce0a20 with the
-// heap-allocator functor {0x1417e16e8, &array}, element size 4, then data[idx] = actor value.
+// Fills the list of skills in the order the menu shows them.
 void StatsMenu::InitOrderedSkills() {
     SKD_FN(14097ff20);
     char* arr = (char*)&this->skillTrees;  // src: GUESS (medium) (skillTrees array on StatsMenu)
@@ -2698,7 +2696,7 @@ void StatsMenu::InitOrderedSkills() {
 }
 
 // sub_140980280  name: StatsMenu::StartCameraAnimating  // src: LE_MAP (?StartCameraAnimating@StatsMenu@@IAEXABVNiMatrix3@@ABVNiPoint3@@M@Z, matched within its source file (tools: small pool), confidence: medium: score 17.5, gap 8.2)
-// sub_140980280: sets scale/param fields, normalizes two 4-float vectors at +0x240/+0x25C, flips +0x25C if dot<0, then tail-calls sub_1409781d0.
+// sub_140980280: Starts the animation of the camera to its new place.
 // locals: src: GUESS (confidence: medium) (named from their use)
 void StatsMenu::StartCameraAnimating(Opaque_140980280_a2* rotationMatrix /* src: GUESS (medium) */, unsigned int* blendColor /* src: GUESS (medium) */, float value /* src: GUESS (low) */) {
     SKD_FN(140980280);
@@ -2772,7 +2770,7 @@ StatsMenu* StatsMenu::DeletingDtor(unsigned int flags /* src: GUESS (medium) */)
 }
 
 // sub_1409790a0  name: StatsMenu::SelectPerk  // src: LE_MAP (?SelectPerk@StatsMenu@@QAEXXZ, matched by unique string "UISkillsPerkSelect2D")
-// sub_1409790a0: StatsMenu perk selection and UI update handler
+// sub_1409790a0: Selects a perk and asks to confirm taking it.
 void StatsMenu::SelectPerk() {
     SKD_FN(1409790a0);  // src: GUESS (confidence: low) (read off the code: this -> StatsMenu)
     StatsMenu* const self = this;  // src: GUESS (high)

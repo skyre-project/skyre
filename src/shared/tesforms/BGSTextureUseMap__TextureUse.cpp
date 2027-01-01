@@ -6,7 +6,7 @@ extern "C" char DAT_1418021e0[];
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 
 // sub_140217870  name: BSShaderProperty::ForEachVisitor::~ForEachVisitor  // src: EXE (RTTI BSShaderProperty::ForEachVisitor; scalar deleting destructor stores vtbl_1418021e0)
-// BSShaderProperty::ForEachVisitor scalar deleting dtor: set vptr, free if flag bit 0.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BGSTextureUseMap__TextureUse* BGSTextureUseMap__TextureUse::Destruct_140217870(char flags /* src: GUESS (high) */) {
     SKD_FN(140217870);
     *(void**)this = BSShaderProperty_ForEachVisitor_vftable;

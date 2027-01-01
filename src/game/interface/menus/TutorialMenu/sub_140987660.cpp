@@ -1,6 +1,5 @@
 #include "array_functor.h"  // BSTArrayAllocatorFunctorImage: stack image of a BSTArrayAllocatorFunctor
 // name: SortedIntArray_Insert  // src: GUESS (confidence: medium) (binary-searches int array for key, inserts at lower bound via sub_140ce0ab0, stores value)
-// sub_140987660: cloned from sub_140987740 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_140987660 -- sorted-int array insert: binary-search *key in the int array (data ptr at +0,
 // count at +0x10), then insert at the found/lower-bound index through sub_140ce0ab0 and store the value.
 

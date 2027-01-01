@@ -141,7 +141,6 @@ NiAVObject* BSFlattenedBoneTree::GetObjectByName(void* key__p /* src: GUESS (med
 }
 
 // sub_140ef4ef0  name: BSFlattenedBoneTree::BSFlattenedBoneTree  // src: FO4_PDB (BSFlattenedBoneTree::BSFlattenedBoneTree, name bridge: our GUESS name, sim 0.83, call graph consistent)
-// sub_140ef4ef0: BSFlattenedBoneTree ctor (base ctor call, vtable store, field zeroing); returns this.
 BSFlattenedBoneTree* BSFlattenedBoneTree::Construct(unsigned short n /* src: GUESS (low) */) {
     SKD_FN(140ef4ef0);
     NiNode_Ctor((Node*)this, n);

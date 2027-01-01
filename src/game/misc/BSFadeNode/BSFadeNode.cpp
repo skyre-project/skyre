@@ -558,7 +558,6 @@ bool BSFadeNode::RegisterStreamables(NiStream* stream) {
 }
 
 // sub_1414e5a20  name: BSFadeNode::BSFadeNode  // src: LE_MAP (??0BSFadeNode@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_1414e5a20 -- BSFadeNode constructor: NiNode ctor(this,0), BSFadeNode vtable, init members.
 BSFadeNode* BSFadeNode::Construct_1414e5a20() {
     SKD_FN(1414e5a20);
     this->Ctor(0);
@@ -724,7 +723,7 @@ float BSFadeNode::ComputeFadeAmount(const float* target /* src: GUESS (low) */, 
 }
 
 // sub_1414e7240  name: BSFadeNode::~BSFadeNode  // src: COMMONLIB (vtable slot 0x0: ~BSFadeNode() override)
-// sub_1414e7240 -- BSFadeNode scalar deleting destructor (size 0x158).
+// sub_1414e7240: Destroys the object; the caller's flag says whether its memory is freed too.
 BSFadeNode* BSFadeNode::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1414e7240);
     (*(void**)this) = vtbl_141b2efb0;

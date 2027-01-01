@@ -139,7 +139,6 @@ extern "C" unsigned int DAT_1431df730;
 extern "C" char str_141833c78[];
 
 // sub_140325f50  name: BGSMusicSingleTrack::BGSMusicSingleTrack  // src: FO4_PDB (order: between 140325f10 and 140326010; position, no other candidate close, 2 direct neighbours paired; FO4 size 171, here 184)
-// sub_140325f50: BGSMusicSingleTrack constructor
 BGSMusicSingleTrack* BGSMusicSingleTrack::Construct_140325f50() {
     SKD_FN(140325f50);
     __assume(this != nullptr);
@@ -175,7 +174,6 @@ BGSMusicSingleTrack* BGSMusicSingleTrack::Construct_140325f50() {
 }
 
 // sub_140326010  name: BGSMusicSingleTrack::~BGSMusicSingleTrack  // src: FO4_PDB (BGSMusicSingleTrack::~BGSMusicSingleTrack, grow rv6 G3)
-// BGSMusicSingleTrack dtor: reset vtable, release members at +0x60/+0x38/+0x48, tail-call base dtor.
 long long BGSMusicSingleTrack::Destruct_140326010() {
     SKD_FN(140326010);
     (*(void**)this) = BGSMusicSingleTrack_vftable;  // reset to this class's vtable before releasing members
@@ -511,7 +509,7 @@ float BGSMusicSingleTrack::GetDurationImpl() {
 }
 
 // sub_140326bb0  name: BGSMusicSingleTrack::~BGSMusicSingleTrack  // src: COMMONLIB (vtable slot 0x0: ~BGSMusicSingleTrack() override)
-// BGSMusicSingleTrack scalar deleting destructor: reset vtable, release members, optionally free.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BGSMusicSingleTrack* BGSMusicSingleTrack::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140326bb0);
     *(void**)this = BGSMusicSingleTrack_vftable;

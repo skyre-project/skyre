@@ -388,7 +388,6 @@ CompactingStore__Store* CompactingStore__Store::Store(size_t initialSize /* src:
 }
 
 // sub_140ce4bf0  name: CompactingStore::~CompactingStore  // src: GUESS (confidence: high) (resets vtable, VirtualFreeMEM_RELEASE buffer, TlsFree slot, tail-calls base dtor)
-// sub_140ce4bf0: CompactingStore::Store dtor body - reset vtable, VirtualFree buffer, TlsFree slot, tail-call base dtor.
 void CompactingStore__Store::Destruct_140ce4bf0() {
     SKD_FN(140ce4bf0);
     CompactingStore__Store* self /* src: GUESS (high) */ = this;
@@ -399,7 +398,7 @@ void CompactingStore__Store::Destruct_140ce4bf0() {
 }
 
 // sub_140ce7410  name: CompactingStore::Store::~Store  // src: EXE (RTTI CompactingStore::Store; scalar deleting destructor slot 0 of vtbl_141a22268)
-// CompactingStore::Store scalar deleting-dtor body: vtable reset, VirtualFree, TlsFree, base cleanup, optional free (size 0x2a0).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 CompactingStore__Store* CompactingStore__Store::Destruct_140ce7410(char flags /* src: GUESS (medium) */) {
     SKD_FN(140ce7410);
     CompactingStore__Store* self /* src: GUESS (high) */ = this;

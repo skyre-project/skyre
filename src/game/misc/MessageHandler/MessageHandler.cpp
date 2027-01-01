@@ -105,7 +105,7 @@ void MessageHandler::Destruct() {
 }
 
 // sub_140fdd250  name: MessageHandler::~MessageHandler  // src: GUESS (confidence: high) (scalar deleting wrapper; runs the dtor body, then frees 0x28 bytes when flags&1)
-// sub_140fdd250: MessageHandler scalar deleting destructor (size 0x28).
+// sub_140fdd250: Destroys the object; the caller's flag says whether its memory is freed too.
 // body: MUDCRAB (unmapped/support/MessageHandler_fdd250.cpp)
 MessageHandler* MessageHandler::DeletingDtor(unsigned int flags) noexcept {
     SKD_FN(140fdd250);

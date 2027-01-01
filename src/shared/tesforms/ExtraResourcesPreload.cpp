@@ -65,7 +65,7 @@ void** ExtraResourcesPreload::Destruct() {
 }
 
 // sub_14018f850  name: ExtraResourcesPreload::~ExtraResourcesPreload  // src: COMMONLIB (vtable slot 0x0: virtual ~ExtraResourcesPreload())
-// ExtraResourcesPreload scalar-deleting dtor: releases +0x10 ref, resets vptr to BSExtraData, optional free.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 ExtraResourcesPreload* ExtraResourcesPreload::DeletingDtor(unsigned int deleteFlag /* src: GUESS (high) */) {
     SKD_FN(14018f850);
     *(void**)this = ExtraResourcesPreload_vftable;

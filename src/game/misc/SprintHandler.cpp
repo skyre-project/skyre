@@ -16,7 +16,7 @@ extern "C" PlayerCharacter* DAT_143230778;
 extern "C" UserEvents* DAT_1432048d0;
 
 // sub_1407b1db0  name: SprintHandler::~SprintHandler  // src: COMMONLIB (vtable slot 0x0: ~SprintHandler() override)
-// PlayerInputHandler scalar deleting dtor: set vtable, optionally free (size 0x18), return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 SprintHandler* SprintHandler::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1407b1db0);
     // Install the SprintHandler vtable before anything else runs.

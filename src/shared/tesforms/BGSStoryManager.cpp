@@ -79,7 +79,7 @@ BGSStoryManager* BGSStoryManager::BGSStoryEventManager_140533f40() {
 }
 
 // sub_140535200  name: BGSStoryManager::`scalar deleting destructor'  // src: LE_MAP (??_GBGSStoryManager@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSStoryManager)
-// sub_140535200: vtable reset + member teardown + conditional sized free (scalar deleting dtor shape)
+// sub_140535200: Destroys the object; the caller's flag says whether its memory is freed too.
 BGSStoryManager* BGSStoryManager::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140535200);
     BSLog* unk58Obj = (BSLog*)this->log;  // src: GUESS (low)

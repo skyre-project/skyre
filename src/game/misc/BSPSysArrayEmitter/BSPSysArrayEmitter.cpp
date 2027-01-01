@@ -256,7 +256,7 @@ void BSPSysArrayEmitter::LoadBinary(NiStream* stream /* src: GUESS (low) */) {
 }
 
 // sub_140fe1be0  name: BSPSysArrayEmitter::`scalar deleting destructor'  // src: LE_MAP (??_GBSPSysArrayEmitter@@UAEPAXI@Z, matched by vtable slot 0x0 of BSPSysArrayEmitter; was: BSPSysArrayEmitter::~BSPSysArrayEmitter (src: FNV_XBOX_PDB))
-// Deleting-dtor style thunk: set vtable at +0x80, release member at +0x88, base cleanup, optional sized free (0x98).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BSPSysArrayEmitter* BSPSysArrayEmitter::DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */) {
     SKD_FN(140fe1be0);
     this->objects = NiTArray_NiPointer_NiAVObject_NiTMallocInterface_NiPointer_NiAVObject_vftable;
@@ -296,7 +296,6 @@ void* BSPSysArrayEmitter::SetupArray() {
 }
 
 // sub_140fe1390  name: BSPSysArrayEmitter::BSPSysArrayEmitter  // src: FO4_PDB (order: between 140fe1270 and 140fe1b40; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 79, here 88)
-// sub_140fe1390: BSPSysArrayEmitter ctor (base ctor call, vptrs, embedded NiTPrimitiveArray init)
 __int64 BSPSysArrayEmitter::Construct_140fe1390() {
     SKD_FN(140fe1390);
     __int64 obj /* src: GUESS (high) */ = (__int64)this;

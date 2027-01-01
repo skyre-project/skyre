@@ -198,7 +198,6 @@ bool BSBoneMap::IsEqual(BSBoneMap* other /* src: GUESS (high) */) {
 }
 
 // sub_140ff39b0  name: BSBoneMap::BSBoneMap  // src: FO4_PDB (order: between 140ff37f0 and 140ff3f80; same size, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 64, here 64)
-// BSBoneMap-style ctor: base init via sub_140ef9aa0, set vptr and fields, return this.
 BSBoneMap* BSBoneMap::Construct_140ff39b0() {
     SKD_FN(140ff39b0);
     // base init first, then vptr, then zero the fields

@@ -17,8 +17,8 @@ extern "C" void ConsoleLog_PrintLine(void* a, void* b, ...);  // 14090f1b0
 extern "C" void* DAT_1431dfb70;
 extern "C" unsigned int DAT_14369a278;
 
-// retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and its
-// address is taken -- a callback / function-pointer table entry: the indirect caller may test eax). The value in al is unchanged.
+// Sets the whole return value, not just its low byte, as the original does:
+// its address is used as a function pointer, so a caller may test all of it.
 extern "C" unsigned int sub_14035ee50(SCRIPT_PARAMETER* self, SCRIPT_FUNCTION__ScriptData* a2, TESObjectREFR* actor /* src: GUESS (low) */, TESObjectREFR* a4, Script* a5, ScriptLocals* a6, double* ridingValue /* src: GUESS (low) */) {
     unsigned char firstResult = IsBeingRidden_Condition(actor, 0, 0, ridingValue);  // src: GUESS (medium)
     if (*(char*)(*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x600)) {

@@ -77,7 +77,6 @@ void BSBehaviorGraphExtraData::SaveBinary(NiStream* stream /* src: GUESS (high) 
 }
 
 // sub_140feb230  name: BSBehaviorGraphExtraData::~BSBehaviorGraphExtraData  // src: FO4_PDB (BSBehaviorGraphExtraData::~BSBehaviorGraphExtraData, Diaphora partial match (Local affinity, ratio 0.748), agrees with candidate rank 1)
-// sub_140feb230: BSBehaviorGraphExtraData dtor thunk (vtbl store, member dtor at +0x18, tail-call base dtor)
 void BSBehaviorGraphExtraData::Destruct() {
     SKD_FN(140feb230);
     *((void**)this) = BSBehaviorGraphExtraData_vftable;

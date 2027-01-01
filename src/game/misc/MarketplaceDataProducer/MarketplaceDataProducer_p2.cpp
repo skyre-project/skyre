@@ -48,7 +48,6 @@ void MarketplaceDataProducer::SetDataRef(unsigned long long* newRef /* src: GUES
 }
 
 // sub_140590ff0  name: MarketplaceDataProducer::~MarketplaceDataProducer  // src: GUESS (confidence: medium) (teardown call chain, releases and nulls self->unk10, single caller suggests destructor body)
-// sub_140590ff0: runs the teardown call chain, releases the pointer at +0x10 if non-null, then clears it.
 void MarketplaceDataProducer::Destruct_140590ff0() {
     SKD_FN(140590ff0);
     ModManager_ShutdownDownloads(this);

@@ -160,7 +160,7 @@ unsigned int MovementSelectIdleUtils__SelectClosestIdleToPath::SelectBestIdle(St
 }
 
 // sub_1412360d0  name: MovementSelectIdleUtils::SelectClosestIdleToPath::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of ISelectIdleFilter; the LE vtable of the class has the same number of slots and this function there)
-// sub_1412360d0: ISelectIdleFilter scalar deleting destructor (vtable store, optional free of 0x30 bytes, return this)
+// sub_1412360d0: Destroys the object; the caller's flag says whether its memory is freed too.
 MovementSelectIdleUtils__SelectClosestIdleToPath* MovementSelectIdleUtils__SelectClosestIdleToPath::Destruct_1412360d0(unsigned char flags /* src: GUESS (medium) */) {
     SKD_FN(1412360d0);
     *(void**)this = ISelectIdleFilter_vftable;

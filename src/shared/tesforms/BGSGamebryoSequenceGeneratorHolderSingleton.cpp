@@ -148,7 +148,7 @@ char BGSGamebryoSequenceGeneratorHolderSingleton::UpdateSequenceImpl(BGSGamebryo
 }
 
 // sub_14054ce70  name: BGSGamebryoSequenceGeneratorHolderSingleton::`scalar deleting destructor'  // src: LE_MAP (??_GBGSGamebryoSequenceGeneratorHolderSingleton@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSGamebryoSequenceGeneratorHolderSingleton)
-// sub_14054ce70: IGamebryoSequenceGeneratorHolderSingleton ctor + conditional delete (scalar deleting dtor shape)
+// sub_14054ce70: Destroys the object; the caller's flag says whether its memory is freed too.
 BGSGamebryoSequenceGeneratorHolderSingleton* BGSGamebryoSequenceGeneratorHolderSingleton::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14054ce70);
     *(void**)this = IGamebryoSequenceGeneratorHolderSingleton_vftable;

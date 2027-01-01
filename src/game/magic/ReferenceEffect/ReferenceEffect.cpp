@@ -167,7 +167,6 @@ struct Opaque_1405dbc40_dst;
 extern "C" float Actor_GetHeight(Actor* self);  // 140685a30
 
 // sub_1405dafd0  name: ReferenceEffect::ReferenceEffect  // src: FO4_PDB (ReferenceEffect::ReferenceEffect, exact hash of the masked bytes, unique on both sides)
-// ReferenceEffect ctor: base init, vtable store, zero fields, FLT_MAX at +0x10; returns self
 ReferenceEffect* ReferenceEffect::Construct_1405dafd0() {
     SKD_FN(1405dafd0);
     this->Construct_1404a9860(0, 0.0f);
@@ -217,7 +216,6 @@ ReferenceEffect* ReferenceEffect::Construct_1405db020(long long* owner /* src: G
 }
 
 // sub_1405db120  name: ReferenceEffect::~ReferenceEffect  // src: GUESS (confidence: high) (resets vptr, releases controller, tail-calls base dtor; derived ModelReferenceEffect dtor calls it)
-// sub_1405db120: ReferenceEffect dtor - reset vptr/fields, release member at +0x30, tail-call base dtor
 void* ReferenceEffect::Destruct() {
     SKD_FN(1405db120);
     (*(void**)this) = ReferenceEffect_vftable;

@@ -6,7 +6,7 @@ extern "C" char DAT_141ae1708[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_1412d22b0  name: BSPlatform::BSMarketplaceUploader::~BSMarketplaceUploader  // src: EXE (RTTI BSPlatform::BSMarketplaceUploader; scalar deleting destructor slot 0 of vtbl_141ae1708)
-// BSPlatform::BSMarketplaceUploader scalar deleting destructor (sets vtable; frees 0x10 bytes if flag bit0).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BSPlatform__BSMarketplaceUploader* BSPlatform__BSMarketplaceUploader::Destruct_1412d22b0(char flags) {
     SKD_FN(1412d22b0);
     BSPlatform__BSMarketplaceUploader* self = this;

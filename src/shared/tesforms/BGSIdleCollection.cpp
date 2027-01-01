@@ -116,7 +116,6 @@ struct BGSIdleCollection_1401d84c0 : BaseFormComponent_1401d84c0 {
 }
 
 // sub_1401d75f0  name: BGSIdleCollection::Ctor  // src: COMMONLIB (CommonLibSSE-po3)
-// sub_1401d75f0: BGSIdleCollection constructor
 BGSIdleCollection* BGSIdleCollection::Ctor() {
     SKD_FN(1401d75f0);
     BGSIdleCollection* self /* src: GUESS (high) */ = this;
@@ -385,7 +384,7 @@ void BGSIdleCollection::RemoveIdleAtIndex(unsigned int index /* src: GUESS (medi
 }
 
 // sub_1401d84c0  name: BGSIdleCollection::~BGSIdleCollection  // src: COMMONLIB (vtable slot 0x0: ~BGSIdleCollection() override)
-// sub_1401d84c0: BGSIdleCollection scalar deleting destructor
+// sub_1401d84c0: Destroys the object; the caller's flag says whether its memory is freed too.
 void* BGSIdleCollection::Destruct_1401d84c0(unsigned int flags) {
     SKD_FN(1401d84c0);
     BGSIdleCollection_1401d84c0* self = (BGSIdleCollection_1401d84c0*)this;

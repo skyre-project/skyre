@@ -270,7 +270,6 @@ struct RefGuard {
 }
 
 // sub_1404078c0  name: TESTrapListener::TESTrapListener  // src: LE_MAP (??0TESTrapListener@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_1404078c0 -- TESTrapListener constructor (base ctor + three vtable pointers).
 TESTrapListener* TESTrapListener::Construct() {
     SKD_FN(1404078c0);
     BGSZoneTargetListener_ctor(this);

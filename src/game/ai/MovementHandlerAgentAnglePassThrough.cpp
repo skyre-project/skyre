@@ -44,7 +44,6 @@ extern "C" float MovementUtils_ComputeRotationFromDelta(float, float, float);  /
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_14122c190  name: MovementHandlerAgentAnglePassThrough::MovementHandlerAgentAnglePassThrough  // src: LE_MAP (??0MovementHandlerAgentAnglePassThrough@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_14122c190: MovementHandlerAgentAnglePassThrough ctor (base init + two vptr stores), returns this
 MovementHandlerAgentAnglePassThrough* MovementHandlerAgentAnglePassThrough::Construct() {
     SKD_FN(14122c190);
     // base ctor (MovementHandlerAgent::MovementHandlerAgent) runs first

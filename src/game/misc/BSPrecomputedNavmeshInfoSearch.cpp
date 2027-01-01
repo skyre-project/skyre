@@ -64,7 +64,7 @@ long long* BSPrecomputedNavmeshInfoSearch::Construct() {
 }
 
 // sub_1411c95d0  name: BSPrecomputedNavmeshInfoSearch::`scalar deleting destructor'  // src: FO4_PDB (BSPrecomputedNavmeshInfoSearch::`scalar deleting destructor', vtable sim 0.71)
-// BSNavmeshInfoSearch scalar deleting destructor (sets vptr, base dtor, optional free of 0x238 bytes).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BSPrecomputedNavmeshInfoSearch* BSPrecomputedNavmeshInfoSearch::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1411c95d0);
     *(void**)this = BSNavmeshInfoSearch_vftable;

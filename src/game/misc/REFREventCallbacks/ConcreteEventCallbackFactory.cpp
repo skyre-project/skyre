@@ -140,7 +140,7 @@ struct SceneResultsCallBackFactory : EventCallbackFactoryBase {
 }
 
 // sub_1403a5f70  name: REFREventCallbacks::ConcreteEventCallbackFactory<`anonymous namespace'::SceneResultsCallBack>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of REFREventCallbacks::IEventCallbackFactory; the LE vtable of the class has the same number of slots and this function there; 1 of 1 other sourced functions in this slot have the name)
-// sub_1403a5f70: ConcreteEventCallbackFactory<SceneResultsCallBack> dtor (sets vtable, runs base/member dtors, optional sized delete 0x60)
+// sub_1403a5f70: Destroys the object; the caller's flag says whether its memory is freed too.
 // body: MUDCRAB (leaves/EventFactoryDeletingDtor.cpp)
 ConcreteEventCallbackFactory* ConcreteEventCallbackFactory::DeletingDtor_SceneResultsCallBack(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1403a5f70);
@@ -211,7 +211,7 @@ struct SceneActionResultsCallBackFactory : EventCallbackFactoryBase {
 }
 
 // sub_1403acdd0  name: REFREventCallbacks::ConcreteEventCallbackFactory<`anonymous namespace'::SceneActionResultsCallBack>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of REFREventCallbacks::IEventCallbackFactory; the LE vtable of the class has the same number of slots and this function there; 1 of 1 other sourced functions in this slot have the name)
-// sub_1403acdd0: scalar deleting dtor (vtable 0x141859928, dtors 0x1402feb00/0x1402fe9d0, free 0x60 if a2&1)
+// sub_1403acdd0: Destroys the object; the caller's flag says whether its memory is freed too.
 // body: MUDCRAB (leaves/EventFactoryDeletingDtor.cpp)
 ConcreteEventCallbackFactory* ConcreteEventCallbackFactory::DeletingDtor_SceneActionResultsCallBack(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1403acdd0);
@@ -349,7 +349,7 @@ struct StageItemFinishedCallbackFactory : EventCallbackFactoryBase {
 }
 
 // sub_1403e14e0  name: REFREventCallbacks::ConcreteEventCallbackFactory<`anonymous namespace'::StageItemFinishedCallback>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of REFREventCallbacks::IEventCallbackFactory; the LE vtable of the class has the same number of slots and this function there; 1 of 1 other sourced functions in this slot have the name)
-// Scalar deleting dtor: set vtable, run base/member dtors, optional sized delete (0x60) when flag bit0 set.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 // body: MUDCRAB (leaves/EventFactoryDeletingDtor.cpp)
 ConcreteEventCallbackFactory* ConcreteEventCallbackFactory::DeletingDtor_StageItemFinishedCallback(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1403e14e0);

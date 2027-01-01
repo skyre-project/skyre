@@ -39,7 +39,6 @@ extern "C" char DAT_1417e16e8[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_1402040c0  name: QueuedPromoteReferencesTask::~QueuedPromoteReferencesTask  // src: FO4_PDB (??1QueuedPromoteReferencesTask@@UEAA@XZ, matched within its source file (tools: small pool), confidence: medium: score 10.4, gap 10.4)
-// sub_1402040c0: QueuedPromoteReferencesTask dtor body (vtable store, two release blocks, tail-call base dtor)
 void* QueuedPromoteReferencesTask::Destruct() {
     SKD_FN(1402040c0);
     (*(void**)this) = QueuedPromoteReferencesTask_vftable;
@@ -98,7 +97,7 @@ unsigned QueuedPromoteReferencesTask::Append(Opaque_1402041d0_elem__p* elem__p /
 }
 
 // sub_140205e30  name: QueuedPromoteReferencesTask::`scalar deleting destructor'  // src: LE_MAP (??_GQueuedPromoteReferencesTask@@UAEPAXI@Z, matched by vtable slot 0x0 of QueuedPromoteReferencesTask)
-// sub_140205e30: QueuedPromoteReferencesTask scalar dtor body (release two members, optional free of 0x50 bytes).
+// sub_140205e30: Destroys the object; the caller's flag says whether its memory is freed too.
 QueuedPromoteReferencesTask* QueuedPromoteReferencesTask::DeletingDtor(unsigned int freeAfter /* src: GUESS (low) */) {
     SKD_FN(140205e30);
     // reset vtable to the base class, then release members

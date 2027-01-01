@@ -71,7 +71,6 @@ extern "C" void IPathFollowerState_dtor(void** a);  // 141245590
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
 // sub_141246880  name: PathFollowerStateTurnToAngle::PathFollowerStateTurnToAngle  // src: FO4_PDB (PathFollowerStateTurnToAngle::PathFollowerStateTurnToAngle, name bridge: our GUESS name, sim 0.93, call graph consistent)
-// PathFollowerStateTurnToAngle ctor: base ctor, vptr, field init, returns this.
 PathFollowerStateTurnToAngle* PathFollowerStateTurnToAngle::Construct() {
     SKD_FN(141246880);
     IPathFollowerState_ctor((void**)this);  // src: GUESS (low)
@@ -138,7 +137,7 @@ int PathFollowerStateTurnToAngle::Update(Struct_141246930* input /* src: GUESS (
 }
 
 // sub_141246ab0  name: PathFollowerStateTurnToAngle::`scalar deleting destructor'  // src: FO4_PDB (PathFollowerStateTurnToAngle::`scalar deleting destructor', vtable sim 0.71)
-// sub_141246ab0: scalar deleting dtor for PathFollowerStateTurnToAngle (vtable store, base dtor, optional delete of 0x20 bytes)
+// sub_141246ab0: Destroys the object; the caller's flag says whether its memory is freed too.
 PathFollowerStateTurnToAngle* PathFollowerStateTurnToAngle::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(141246ab0);
     *((void**)this) = PathFollowerStateTurnToAngle_vftable;

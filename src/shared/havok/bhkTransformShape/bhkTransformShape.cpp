@@ -700,7 +700,7 @@ struct DtorBody1410b4460 : DtorBase1410b4460 {
 }
 
 // sub_1410b4460  name: bhkTransformShape::~bhkTransformShape  // src: FNV_XBOX_PDB (vtable slot 0x0 of bhkTransformShape, by order between named slots)
-// bhkTransformShape scalar deleting dtor (sub_1410b4460)
+// Destroys the object; the caller's flag says whether its memory is freed too.
 // body: MUDCRAB (unmapped/support/BhkTransformShape_10b4460.cpp)
 bhkTransformShape* bhkTransformShape::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(1410b4460);

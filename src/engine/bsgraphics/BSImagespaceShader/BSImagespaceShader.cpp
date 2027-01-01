@@ -1211,7 +1211,6 @@ unsigned int BSImagespaceShader::RenderSSAO(int stage /* src: GUESS (medium) */,
 }
 
 // sub_141564680  name: BSImagespaceShader::Ctor  // src: COMMONLIB (CommonLibSSE-po3)
-// sub_141564680 -- BSImagespaceShader constructor.
 void* BSImagespaceShader::Ctor(void* ctorArg /* src: GUESS (low) */) {
     SKD_FN(141564680);
     __assume(this != nullptr);

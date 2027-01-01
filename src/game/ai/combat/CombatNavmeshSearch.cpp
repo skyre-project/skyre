@@ -99,7 +99,7 @@ CombatNavmeshSearch* CombatNavmeshSearch::Construct(void* actor /* src: GUESS (m
 }
 
 // sub_1408e3810  name: CombatNavmeshSearch::`scalar deleting destructor'  // src: LE_MAP (??_GCombatNavmeshSearch@@UAEPAXI@Z, matched by vtable slot 0x0 of CombatNavmeshSearch)
-// sub_1408e3810: calls sub_140860940(a1,a2); if (a2&1) sub_1415a743c(a1,0x1e8); returns a1
+// sub_1408e3810: Destroys the object; the caller's flag says whether its memory is freed too.
 CombatNavmeshSearch* CombatNavmeshSearch::DeletingDtor(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(1408e3810);
     CombatNavmeshSearchT_dtor(this, flags);

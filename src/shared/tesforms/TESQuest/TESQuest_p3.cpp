@@ -1638,7 +1638,6 @@ char TESQuest::VisitAliasesInMap(Struct_1403d1900* out /* src: GUESS (medium) */
 }
 
 // sub_1403d1f50  name: TESQuest::LoadGame  // src: COMMONLIB (vtable slot 0xf: void LoadGame(BGSLoadFormBuffer* a_buf) override)
-// TESQuest::LoadGame (sub_1403d1f50)
 void TESQuest::LoadGame(BGSLoadFormBuffer* buf /* src: GUESS (high) */) {
     SKD_FN(1403d1f50);
     this->TESForm::LoadGame(buf);

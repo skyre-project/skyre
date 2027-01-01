@@ -333,7 +333,7 @@ long long BGSProcedureFlightGrab::InitActorAnimPose(Struct_14046d6b0* entry /* s
 }
 
 // sub_14046e740  name: BGSProcedureFlightGrab::`scalar deleting destructor'  // src: LE_MAP (??_GBGSProcedureFlightGrab@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSProcedureFlightGrab)
-// sub_14046e740: BGSProcedureFlightGrab scalar deleting dtor (vtbl store, base dtor, conditional sized delete 0x38).
+// sub_14046e740: Destroys the object; the caller's flag says whether its memory is freed too.
 BGSProcedureFlightGrab* BGSProcedureFlightGrab::DeletingDtor(unsigned int deleteFlag /* src: GUESS (medium) */) {
     SKD_FN(14046e740);
     // Store the vtable pointer for this class before running the base destructor.

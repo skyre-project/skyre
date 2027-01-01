@@ -38,8 +38,8 @@ struct RefRelease {
 };
 }
 
-// retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and its
-// address is taken -- a callback / function-pointer table entry: the indirect caller may test eax). The value in al is unchanged.
+// Sets the whole return value, not just its low byte, as the original does:
+// its address is used as a function pointer, so a caller may test all of it.
 extern "C" unsigned int sub_14043a950(unsigned* handle /* src: GUESS (medium) */) {
     bool valid = false;  // src: GUESS (low)
     Struct_14043a950_obj* obj = nullptr;  // src: GUESS (medium)

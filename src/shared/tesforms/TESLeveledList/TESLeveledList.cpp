@@ -350,7 +350,7 @@ void TESLeveledList::LoadGame(char* stream__p /* src: GUESS (medium) */) {
 }
 
 // sub_1401ea760  name: TESLeveledList::~TESLeveledList  // src: COMMONLIB (vtable slot 0x0: ~TESLeveledList() override)
-// sub_1401ea760: TESLeveledList dtor chain; sets vtables, base teardown, optional sized free (0x28) when flag bit0 set.
+// sub_1401ea760: Destroys the object; the caller's flag says whether its memory is freed too.
 TESLeveledList* TESLeveledList::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1401ea760);
     *((void**)this) = TESLeveledList_vftable;

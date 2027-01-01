@@ -81,7 +81,6 @@ struct EhGuard {
 }
 
 // sub_1407aab10  name: MovementTweenerAgentAnimationDriven::MovementTweenerAgentAnimationDriven  // src: GUESS (confidence: high) (sets two vtables, zeroes fields, calls base init, returns this)
-// sub_1407aab10: MovementTweenerAgentAnimationDriven ctor (base init, two vtables, zeroed fields); returns this.
 MovementTweenerAgentAnimationDriven* MovementTweenerAgentAnimationDriven::Construct_1407aab10() {
     SKD_FN(1407aab10);
     // base constructor runs first, then the derived vtables replace the base ones
@@ -171,7 +170,7 @@ void MovementTweenerAgentAnimationDriven::LoadGame(PathingStreamLoadGame* query 
 }
 
 // sub_1407ab220  name: MovementTweenerAgentAnimationDriven::`scalar deleting destructor'  // src: LE_MAP (??_GMovementTweenerAgentAnimationDriven@@UAEPAXI@Z, matched by vtable slot 0x0 of MovementTweenerAgentAnimationDriven)
-// sub_1407ab220: MovementTweenerAgentAnimationDriven deleting-dtor body (vptr set, base dtor, optional sized free).
+// sub_1407ab220: Destroys the object; the caller's flag says whether its memory is freed too.
 MovementTweenerAgentAnimationDriven* MovementTweenerAgentAnimationDriven::DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */) {
     SKD_FN(1407ab220);
     bool unk28WasNull = this->movementControllerNPC == 0;  // src: GUESS (medium)

@@ -138,7 +138,6 @@ extern "C" void sub_140fcb2f0(void* self, char flag);
 extern "C" void BSTaskPool_dtor(void* self);  // 140fca770
 
 // sub_14050d9c0  name: BSResource::EntryDB<BGSBttDB::DBTraits>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x0 of BSResource::IEntryDB; 1 of 1 other functions with a known name in this slot have it)
-// sub_14050d9c0: cloned from sub_140fcaaf0 (same instruction shape; address references re-pointed by shapeclone.py)
 // Drains the 8 per-bucket intrusive lists at +0x130..+0x1f0 into sub_14050e210, then runs teardown (sub_14050e550/sub_14050d5f0/sub_140ecd4c0) and optional sub_1415a743c.
 void* EntryDB::DeletingDtor_14050d9c0(unsigned int deleteFlags /* src: GUESS (low) */) {
     SKD_FN(14050d9c0);
@@ -256,7 +255,6 @@ long long EntryDB::AddEntryLocked(void* recordKey /* src: GUESS (low) */, void* 
 }
 
 // sub_140bc6b40  name: BSResource::EntryDB<BShkbHkxDB::DBTraits>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BSResource::IEntryDB; 4 of 4 other sourced functions in this slot have the name)
-// sub_140bc6b40: cloned from sub_140fcaaf0 (same instruction shape; address references re-pointed by shapeclone.py)
 // Drains the 8 per-bucket intrusive lists at +0x130..+0x1f0 into sub_140bc7860, then runs teardown (sub_140bc7f40/sub_140bc6660/sub_140ecd4c0) and optional sub_1415a743c.
 void* EntryDB::DeletingDtor_140bc6b40(unsigned int runPostCleanup /* src: GUESS (low) */) {
     SKD_FN(140bc6b40);

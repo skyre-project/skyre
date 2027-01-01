@@ -4,7 +4,7 @@
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
 // sub_1405e5ab0  name: DemoralizeEffect::~DemoralizeEffect  // src: COMMONLIB (vtable slot 0x13: ~DemoralizeEffect() override)
-// sub_1405e5ab0: deleting dtor wrapper, base dtor then sized delete (0x98) if flags&1, returns this
+// sub_1405e5ab0: Destroys the object; the caller's flag says whether its memory is freed too.
 DemoralizeEffect* DemoralizeEffect::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1405e5ab0);
     this->Destruct_1405bccd0();

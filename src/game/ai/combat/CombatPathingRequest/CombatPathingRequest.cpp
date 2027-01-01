@@ -56,7 +56,7 @@ struct Guard_1408e51e0 {
 }
 
 // sub_1408582e0  name: CombatPathingRequest::`scalar deleting destructor'  // src: LE_MAP (??_GCombatPathingRequest@@UAEPAXI@Z, matched by vtable slot 0x0 of CombatPathingRequest)
-// sub_1408582e0: deleting-dtor style wrapper: run dtor body, optionally free (size 0x118), return this
+// sub_1408582e0: Destroys the object; the caller's flag says whether its memory is freed too.
 CombatPathingRequest* CombatPathingRequest::DeletingDtor(unsigned int freeMemory /* src: GUESS (high) */) {
     SKD_FN(1408582e0);
     this->Destruct();
@@ -100,7 +100,6 @@ CombatPathingRequest* CombatPathingRequest::Construct() {
 }
 
 // sub_1408e4de0  name: CombatPathingRequest::~CombatPathingRequest  // src: LE_MAP (??1CombatPathingRequest@@UAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// CombatPathingRequest dtor: set vtable, release refcounted ptr at +0x110, tail-call base dtor
 void CombatPathingRequest::Destruct() {
     SKD_FN(1408e4de0);
     CombatPathingRequest* req = this;  // src: GUESS (high)

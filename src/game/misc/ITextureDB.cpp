@@ -6,7 +6,7 @@ extern "C" char DAT_141a6b018[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_140fd7880  name: ITextureDB::`scalar deleting destructor'  // src: LE_MAP (??_GITextureDB@@UAEPAXI@Z, matched by vtable slot 0x0 of ITextureDB)
-// sub_140fd7880: ITextureDB scalar deleting dtor (vtable store, optional sized free(this,8), return this)
+// sub_140fd7880: Destroys the object; the caller's flag says whether its memory is freed too.
 ITextureDB* ITextureDB::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140fd7880);
     *(void**)this = ITextureDB_vftable;

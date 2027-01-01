@@ -38,7 +38,6 @@ struct TagScope {
 }
 
 // sub_1402a4720  name: ImageSpaceModifierInstanceDOF::ImageSpaceModifierInstanceDOF  // src: LE_MAP (??0ImageSpaceModifierInstanceDOF@@QAE@MMW4DepthOfFieldMode@0@MMPAVNiAVObject@@M@Z, matched by the vtables it references: ImageSpaceModifierInstanceDOF)
-// sub_1402a4720 -- ImageSpaceModifierInstanceDOF ctor
 ImageSpaceModifierInstanceDOF* ImageSpaceModifierInstanceDOF::Construct_1402a4720(float param_x /* src: GUESS (low) */, float param_y /* src: GUESS (low) */, unsigned count /* src: GUESS (low) */, float defaultC /* src: GUESS (low) */, float defaultD /* src: GUESS (low) */, char* source /* src: GUESS (medium) */, float strength /* src: GUESS (low) */) {
     SKD_FN(1402a4720);
     this->Construct(param_y, param_x, source, strength);
@@ -100,7 +99,7 @@ void ImageSpaceModifierInstanceDOF::PrintInfo(char* dstBuf /* src: GUESS (low) *
 }
 
 // sub_1402a5560  name: ImageSpaceModifierInstanceDOF::~ImageSpaceModifierInstanceDOF  // src: COMMONLIB (vtable slot 0x0: ~ImageSpaceModifierInstanceDOF() override)
-// sub_1402a5560: calls sub_1402a52d0(this); if (flags & 1) sub_1415a743c(this, 0x78); returns this
+// sub_1402a5560: Destroys the object; the caller's flag says whether its memory is freed too.
 ImageSpaceModifierInstanceDOF* ImageSpaceModifierInstanceDOF::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1402a5560);
     this->ImageSpaceModifierInstance::Destruct();

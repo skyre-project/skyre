@@ -51,7 +51,6 @@ struct MemoryManager;
 // 140cde250
 
 // sub_1405c64f0  name: DispelEffect::DispelEffect  // src: FO4_PDB (DispelEffect::DispelEffect, name bridge: our GUESS name, sim 1.00, call graph consistent)
-// DispelEffect-style ctor: base ctor call, set vptr, return this
 DispelEffect* DispelEffect::Construct(TESObjectREFR* apCaster /* name src: FO4_PDB */, MagicItem* apSpell /* name src: FO4_PDB */, long long apEffect /* name src: FO4_PDB */) {
     SKD_FN(1405c64f0);
     this->ActiveEffect::Construct(apCaster, apSpell, (void*)apEffect);  // src: GUESS (low)
@@ -81,7 +80,7 @@ void DispelEffect::Start() {
 }
 
 // sub_1405c67e0  name: DispelEffect::~DispelEffect  // src: COMMONLIB (vtable slot 0x13: virtual ~DispelEffect())
-// Scalar deleting destructor: run dtor, optionally free 0x90-byte object, return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 DispelEffect* DispelEffect::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1405c67e0);
     this->Destruct_1405bccd0();

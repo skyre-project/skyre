@@ -128,7 +128,6 @@ extern "C" unsigned DAT_14325463c;
 extern "C" unsigned long DAT_14369a278;
 
 // sub_14082e7f0  name: CombatInventoryItemMagic::CombatInventoryItemMagic  // src: LE_MAP (??0CombatInventoryItemMagic@@QAE@PAVTESForm@@M@Z, matched by the vtables it references: CombatInventoryItemMagic)
-// CombatInventoryItemMagic ctor: base ctor, set vftable, zero +0x30/+0x38/+0x48, return this.
 CombatInventoryItemMagic* CombatInventoryItemMagic::Construct(TESForm* ctx /* src: GUESS (low) */, float scale /* src: GUESS (low) */) {
     SKD_FN(14082e7f0);
     CombatInventoryItemMagic* self /* src: GUESS (high) */ = this;
@@ -278,7 +277,7 @@ long long CombatInventoryItemMagic::LoadGame_14082ee90(BGSLoadGameBuffer* buf /*
 }
 
 // sub_14082fa90  name: CombatInventoryItemMagic::~CombatInventoryItemMagic  // src: COMMONLIB (vtable slot 0x0: ~CombatInventoryItemMagic() override)
-// sub_14082fa90: scalar-deleting dtor thunk for CII (base dtor, then optional sized free of 0x50 bytes)
+// sub_14082fa90: Destroys the object; the caller's flag says whether its memory is freed too.
 CombatInventoryItemMagic* CombatInventoryItemMagic::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(14082fa90);
     CII* self /* src: GUESS (high) */ = (CII*)this;

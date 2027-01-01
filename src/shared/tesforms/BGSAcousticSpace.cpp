@@ -135,7 +135,7 @@ unsigned int BGSAcousticSpace::InitItemImpl_140315bf0() {
 }
 
 // sub_140315d50  name: BGSAcousticSpace::~BGSAcousticSpace  // src: COMMONLIB (vtable slot 0x0: ~BGSAcousticSpace() override)
-// BGSAcousticSpace scalar deleting destructor: sets vtable, runs base dtor, frees (size 0x48) if flag bit0 set.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BGSAcousticSpace* BGSAcousticSpace::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140315d50);
     *((void**)this) = BGSAcousticSpace_vftable;

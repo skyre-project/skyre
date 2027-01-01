@@ -237,7 +237,7 @@ struct SaveVisitor {
 }
 
 // sub_1409ce300  name: SkyrimScript::SoundCallbackMgr::`scalar deleting destructor'  // src: LE_MAP (??_GSoundCallbackMgr@SkyrimScript@@UAEPAXI@Z, matched by vtable slot 0x0 of SkyrimScript::SoundCallbackMgr)
-// ctor for object with vptr 0x14198cd18 + base at +0x20; optional free (size 0x48) when flags&1
+// Destroys the object; the caller's flag says whether its memory is freed too.
 SkyrimScript__SoundCallbackMgr* SkyrimScript__SoundCallbackMgr::Destruct_1409ce300(unsigned int flags /* src: GUESS (medium) (bit 0 selects the free path) */) noexcept {
     SKD_FN(1409ce300);
     *(void**)this = SkyrimScript_SoundCallbackMgr_vftable;

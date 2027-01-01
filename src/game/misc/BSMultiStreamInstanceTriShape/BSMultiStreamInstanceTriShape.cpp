@@ -428,7 +428,6 @@ NiObject* BSMultiStreamInstanceTriShape::CreateClone(void* cloningProcess /* src
 }
 
 // sub_140fe2380  name: BSMultiStreamInstanceTriShape::BSMultiStreamInstanceTriShape  // src: FO4_PDB (order: between 140fe2330 and 140fe2410; bytes partly alike, no other candidate close, 2 direct neighbours paired; FO4 size 108, here 124)
-// sub_140fe2380: BSMultiStreamInstanceTriShape ctor; runs base ctor, sets vptr, inits members, returns this.
 char* BSMultiStreamInstanceTriShape::Construct_140fe2380() {
     SKD_FN(140fe2380);
     this->Construct_140ef2250();
@@ -447,7 +446,6 @@ char* BSMultiStreamInstanceTriShape::Construct_140fe2380() {
 }
 
 // sub_140fe2410  name: BSMultiStreamInstanceTriShape::BSMultiStreamInstanceTriShape  // src: FO4_PDB (order: between 140fe21f0 and 140fe2710; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 370, here 331)
-// BSMultiStreamInstanceTriShape ctor: base init, member init, vtable call at +0x108, returns this.
 BSMultiStreamInstanceTriShape* BSMultiStreamInstanceTriShape::Construct_140fe2410(BSTriShape* source /* src: GUESS (low) */, unsigned int instanceFlags /* src: GUESS (low) */) {
     SKD_FN(140fe2410);
     Out o;
@@ -895,7 +893,7 @@ unsigned BSMultiStreamInstanceTriShape::ProcessGroupAttachQueue() {
 }
 
 // sub_140fe4280  name: BSMultiStreamInstanceTriShape::~BSMultiStreamInstanceTriShape  // src: COMMONLIB (vtable slot 0x0: ~BSMultiStreamInstanceTriShape() override)
-// sub_140fe4280: BSMultiStreamInstanceTriShape scalar deleting destructor
+// sub_140fe4280: Destroys the object; the caller's flag says whether its memory is freed too.
 void* BSMultiStreamInstanceTriShape::Destruct_140fe4280(unsigned int flags) {
     SKD_FN(140fe4280);
     BSMultiStreamInstanceTriShape_140fe4280* self = (BSMultiStreamInstanceTriShape_140fe4280*)this;

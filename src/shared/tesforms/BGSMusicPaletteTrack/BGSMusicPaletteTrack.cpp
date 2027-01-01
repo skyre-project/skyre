@@ -79,7 +79,6 @@ extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor();  // 140ce0f30
 
 // sub_140324930  name: BGSMusicPaletteTrack::BGSMusicPaletteTrack  // src: EXE (RTTI BGSMusicPaletteTrack; constructor stores vtbl_141833750)
-// BGSMusicPaletteTrack::BGSMusicPaletteTrack() -- base ctor, vtable, 3x0x18 array at +0x20, init tail fields
 BGSMusicPaletteTrack* BGSMusicPaletteTrack::Construct_140324930() {
     SKD_FN(140324930);
     this->Construct();

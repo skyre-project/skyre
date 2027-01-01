@@ -6,7 +6,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" char DAT_141acaf08[];
 
 // sub_141243c60  name: WaterPathRayValidator::`scalar deleting destructor'  // src: FO4_PDB (WaterPathRayValidator::`scalar deleting destructor', vtable sim 0.73)
-// sub_141243c60: ISmoothingRayValidator scalar deleting dtor (vftable store, conditional free of size 8)
+// sub_141243c60: Destroys the object; the caller's flag says whether its memory is freed too.
 WaterPathRayValidator* WaterPathRayValidator::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(141243c60);
     void** self /* src: GUESS (high) */ = (void**)this;

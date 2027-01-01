@@ -298,7 +298,6 @@ extern "C" void SetFactionPCMurder(void*);  // 1401de080
 extern "C" void SetFactionPCAttack(void*);  // 1401de060
 extern "C" void TESFaction_SetPCAnEnemy_0x1(void*);  // 1401de0a0
 // sub_1401dc4c0  name: TESActorBaseData::TESActorBaseData  // src: FO4_PDB (??0TESActorBaseData@@QEAA@XZ, best candidate within its source file (tools: small pool), confidence: medium: score 9.5, 9.5 above the next one)
-// sub_1401dc4c0 -- TESActorBaseData ctor
 void* TESActorBaseData::Construct() {
     SKD_FN(1401dc4c0);
     *((long long*)this) = (long long)vtbl_1417f8b98;

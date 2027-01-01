@@ -124,7 +124,6 @@ CombatTargetSelectorFixed* CombatTargetSelectorFixed::DeletingDtor(unsigned int 
 }
 
 // sub_140862a40  name: CombatTargetSelectorFixed::CombatTargetSelectorFixed  // src: FO4_PDB (CombatTargetSelectorFixed::CombatTargetSelectorFixed, vtref sim 0.77)
-// sub_140862a40 — CombatTargetSelectorFixed constructor
 void* CombatTargetSelectorFixed::Construct_140862a40(char* selectorBuf /* src: GUESS (medium) */, TESObjectREFR* reference, unsigned flags /* src: GUESS (low) */) {
     SKD_FN(140862a40);
     void* self = (void*)this;

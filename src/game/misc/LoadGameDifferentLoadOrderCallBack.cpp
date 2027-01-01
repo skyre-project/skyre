@@ -168,7 +168,7 @@ void LoadGameDifferentLoadOrderCallBack::Run(uint8_t flag /* src: GUESS (low) */
 }
 
 // sub_14062dfc0  name: LoadGameDifferentLoadOrderCallBack::~LoadGameDifferentLoadOrderCallBack  // src: GUESS (confidence: high) (restores vtables, releases +0x10 member via vtable call, frees 0x20-byte object when flag bit set)
-// Scalar deleting dtor for LoadGameDifferentLoadOrderCallBack (IMessageBoxCallback base); releases +0x10 member, optionally frees 0x20-byte object.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 LoadGameDifferentLoadOrderCallBack* LoadGameDifferentLoadOrderCallBack::DeletingDtor(unsigned int freeMemory /* src: GUESS (high) */) {
     SKD_FN(14062dfc0);
     *((void**)this) = LoadGameDifferentLoadOrderCallBack_vftable;

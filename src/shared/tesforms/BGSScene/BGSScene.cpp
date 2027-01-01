@@ -645,7 +645,6 @@ namespace {
 extern "C" long long sub_1403ac6e0(void* a, void* b, Actor* c);
 
 // sub_1403a5fd0  name: BGSScene::BGSScene  // src: LE_MAP (??0BGSScene@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_1403a5fd0: BGSScene constructor
 char* BGSScene::Construct() {
     SKD_FN(1403a5fd0);
     __assume(this != nullptr);
@@ -1740,7 +1739,7 @@ void BGSScene::ForEachAction(unsigned char flag /* src: GUESS (medium) */) {
 }
 
 // sub_1403aa560  name: BGSScene::~BGSScene  // src: COMMONLIB (vtable slot 0x0: ~BGSScene() override)
-// sub_1403aa560: calls sub_1403a6100((BGSScene*)this); if (flags & 1) sub_1415a743c(this, 0xc8); returns this
+// sub_1403aa560: Destroys the object; the caller's flag says whether its memory is freed too.
 long long BGSScene::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1403aa560);
     this->Destruct();

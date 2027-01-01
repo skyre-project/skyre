@@ -9,7 +9,7 @@ extern "C" void FreeActivateList(void* self);  // 140182d20
 extern "C" void ExtraActivateRefChildren_ClearChildList(void* self);  // 14017b660
 
 // sub_14017c140  name: ExtraActivateRefChildren::~ExtraActivateRefChildren  // src: COMMONLIB (vtable slot 0x0: virtual ~ExtraActivateRefChildren())
-// sub_14017c140: calls sub_140183220(this); if (flag & 1) sub_1415a743c(this, 0x28); returns this.
+// sub_14017c140: Destroys the object; the caller's flag says whether its memory is freed too.
 ExtraActivateRefChildren* ExtraActivateRefChildren::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14017c140);
     this->Destruct();  // src: GUESS (low)

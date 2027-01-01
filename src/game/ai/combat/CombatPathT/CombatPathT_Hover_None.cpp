@@ -134,7 +134,7 @@ CombatPathingRequestAdapter* CombatPathT_Hover_None::UpdateRequestAdapter() {
     return created;  // src: GUESS (low)
 }
 // sub_1408ec1e0  name: CombatPathT<CombatPathRequestHover,CombatPathDestinationNone>::`scalar deleting destructor'  // src: LE_MAP (??_G?$CombatPathT@VCombatPathRequestHover@@VCombatPathDestinationNone@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$CombatPathT@VCombatPathRequestHover@@VCombatPathDestinationNone@@)
-// sub_1408ec1e0: CombatPathT<Hover,DestNone> deleting dtor (vptr, member/base teardown, refcount release, optional free when a2&1)
+// sub_1408ec1e0: Destroys the object; the caller's flag says whether its memory is freed too.
 void* CombatPathT_Hover_None::Destruct_1408ec1e0(char flags /* src: GUESS (high) */) {
     SKD_FN(1408ec1e0);
     // reset vptr to this class's vtable before running base/member teardown

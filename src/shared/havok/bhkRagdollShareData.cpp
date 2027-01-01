@@ -64,7 +64,6 @@ struct Sub38Block_14107b1a0 {
 }
 
 // sub_14106bec0  name: bhkRagdollShareData::bhkRagdollShareData  // src: GUESS (confidence: high) (calls the NiObject base ctor, then stores the bhkRagdollShareData vtable and zeroes members)
-// sub_14106bec0: bhkRagdollShareData ctor (base ctor, vtable store, zero members +0x10..+0x38, return this)
 bhkRagdollShareData* bhkRagdollShareData::Construct() {
     SKD_FN(14106bec0);
     NiObject_ctor(this);

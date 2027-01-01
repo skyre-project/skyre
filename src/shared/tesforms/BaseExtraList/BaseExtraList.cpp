@@ -221,7 +221,6 @@ extern "C" void* ExtraInteraction_ctor(ExtraInteraction*, void*);  // 14018c280
 extern "C" char vtbl_1417ea458[];
 
 // sub_140156960  name: BaseExtraList::~BaseExtraList  // src: COMMONLIB (CommonLibSSE-po3)
-// sub_140156960: BaseExtraList destructor body
 void BaseExtraList::Destruct() {
     SKD_FN(140156960);
     *((void**)this) = vtbl_1417e99a8;

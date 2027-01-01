@@ -213,7 +213,6 @@ const int kLastVisibleRow = 4;  // rows 0..4 are on screen
 }
 
 // sub_14161c040  name: UI_ScrollingList::UI_ScrollingList  // src: GUESS (confidence: medium) (placement-new of UI_ScrollingList into caller storage; the body is the constructor, called by AddScr)
-// sub_14161c040 — UI_ScrollingList constructor
 void* UI_ScrollingList::Construct_14161c040(void* parent /* src: GUESS (medium) */, void* labelText /* src: GUESS (medium) */) {
     SKD_FN(14161c040);
     __assume(this != nullptr);

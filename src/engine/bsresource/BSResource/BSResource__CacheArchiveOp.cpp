@@ -84,8 +84,6 @@ struct EntryRef {
 }
 
 // sub_140eca1d0  name: BSResource::CacheArchiveOp::~CacheArchiveOp  // src: GUESS (confidence: high) (resets vtable, destroys member at +0x58, then chains to base destructor)
-// sub_140eca1d0 -- BSResource::CacheArchiveOp destructor body: set vtable, destroy member at
-// +0x58, chain to the base destructor.
 void BSResource__CacheArchiveOp::Destruct_140eca1d0() {
     SKD_FN(140eca1d0);
     *((void**)this) = vtbl_141a43e38;
@@ -94,7 +92,7 @@ void BSResource__CacheArchiveOp::Destruct_140eca1d0() {
 }
 
 // sub_140eca770  name: BSResource::CacheArchiveOp::~CacheArchiveOp  // src: GUESS (confidence: high) (sets the vtable, tears down members, frees 0x60 bytes when flags bit0 is set)
-// sub_140eca770 -- BSResource::CacheArchiveOp scalar deleting destructor (frees 0x60 bytes on bit0)
+// sub_140eca770: Destroys the object; the caller's flag says whether its memory is freed too.
 BSResource__CacheArchiveOp* BSResource__CacheArchiveOp::Destruct_140eca770(unsigned flags /* src: GUESS (high) */) {
     SKD_FN(140eca770);
     *((void**)this) = vtbl_141a43e38;

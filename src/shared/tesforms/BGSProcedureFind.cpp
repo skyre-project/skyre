@@ -378,7 +378,7 @@ void BGSProcedureFind::Process(char*** context_) {
 }
 
 // sub_140469550  name: BGSProcedureFind::`scalar deleting destructor'  // src: LE_MAP (??_GBGSProcedureFind@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSProcedureFind)
-// BGSProcedureFind scalar deleting destructor: set vtable, base dtor, optional sized free (flags&1).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BGSProcedureFind* BGSProcedureFind::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140469550);
     *((void**)this) = BGSProcedureFind_vftable;

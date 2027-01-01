@@ -827,7 +827,6 @@ void ContainerMenu::Destruct() {
 
 // sub_14090ff70  name: ContainerMenu::ProcessMessage  // src: COMMONLIB (vtable slot 0x4: UI_MESSAGE_RESULTS ProcessMessage(UIMessage& a_message) override)
 // locals: src: GUESS (confidence: medium) (named from their use)
-// ContainerMenu::ProcessMessage (sub_14090ff70)
 __int64 ContainerMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium) */) {
     SKD_FN(14090ff70);
     AutoMemContext tag(MC_UI_SYSTEM);
@@ -1242,7 +1241,7 @@ void* ContainerMenu::Construct_14090fc30() {
 }
 
 // sub_140911310  name: ContainerMenu::RequestItemCardInfo  // src: EXE (FxDelegate callback "RequestItemCardInfo" registered by sub_140910e90, vtable slot of that class)
-// sub_140911310: populates item card GFxValue fields ("favorite", "pickpocketChance") and sends FxResponseArgs<1>.
+// sub_140911310: Sends the item card of the selected item to the movie, with favorite and pickpocket chance.
 // static
 void ContainerMenu::RequestItemCardInfo(Struct_14117a8a0* menuCtx /* src: GUESS (low) */) {
     SKD_FN(140911310);
@@ -1380,7 +1379,7 @@ L27:
 }
 
 // sub_1409119d0  name: ContainerMenu::QuantitySliderOpen  // src: EXE (FxDelegate callback "QuantitySliderOpen" registered by sub_140910e90, vtable slot of that class)
-// sub_1409119d0: flag-dependent dispatch on a[0x28]->[0x10] and a[0x18]->[0xB9] using two globals.
+// sub_1409119d0: Pushes or pops the input context as the quantity slider opens or closes.
 // static
 long long ContainerMenu::QuantitySliderOpen(FxDelegateArgs* self /* src: GUESS (high) */) {
     SKD_FN(1409119d0);
@@ -1403,7 +1402,7 @@ long long ContainerMenu::QuantitySliderOpen(FxDelegateArgs* self /* src: GUESS (
 
 // sub_1409120d0  name: ContainerMenu::TransferItem  // src: LE_MAP (?TransferItem@ContainerMenu@@QAE_NPBVItemChange@@I_N@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // locals: src: GUESS (confidence: medium) (named from their use)
-// sub_1409120d0: container item transfer / equip handler
+// sub_1409120d0: Moves items between the player and the container.
 bool ContainerMenu::TransferItem(ContainerItemEntry* entry /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */, bool fromContainer /* src: GUESS (low) */) {
     SKD_FN(1409120d0);
     RefGuard_1409120d0 refGuard{nullptr};
@@ -1580,7 +1579,7 @@ bool ContainerMenu::TransferItem(ContainerItemEntry* entry /* src: GUESS (medium
 }
 
 // sub_1409126e0  name: ContainerMenu::SetCategoriesList  // src: LE_MAP (?SetCategoriesList@ContainerMenu@@IAEXXZ, matched within its source file (tools: small pool), confidence: medium: score 14.5, gap 7.4)
-// sub_1409126e0: builds SetCategoriesList FxResponseArgsList and invokes Scaleform callback
+// sub_1409126e0: Sends the category list to the movie.
 void ContainerMenu::SetCategoriesList() {
     SKD_FN(1409126e0);
     IMenu* self = this;
@@ -1619,7 +1618,7 @@ void ContainerMenu::SetCategoriesList() {
 }
 
 // sub_1409112b0  name: ContainerMenu::UpdateItem3D  // src: EXE (FxDelegate callback "UpdateItem3D" registered by sub_140910e90, vtable slot of that class)
-// sub_1409112b0: conditional dispatch on a1->+0x18 / a1->+0x28 flag, tail-calling sub_14093e1c0 or sub_14093ddd0 with the global DAT_1432309f8.
+// sub_1409112b0: Shows or hides the 3D model of the selected item.
 void ContainerMenu::UpdateItem3D() {
     SKD_FN(1409112b0);
     FxDelegateArgs* self /* src: GUESS (medium) */ = (FxDelegateArgs*)this;
@@ -1642,7 +1641,7 @@ void ContainerMenu::UpdateItem3D() {
 
 // sub_140912a80  name: ContainerMenu::RefreshItemList  // src: GUESS (confidence: medium) (rebuilds item list from player and container, sorts by sortType, invokes InvalidateListData on movie)
 // locals: src: GUESS (confidence: medium) (named from their use)
-// sub_140912a80: BarterMenu item list refresh, sort, and Scaleform InvalidateListData invoke
+// sub_140912a80: Fills the item list anew, or applies the pending item updates.
 void ContainerMenu::RefreshItemList() {
     SKD_FN(140912a80);
     ContainerMenu* menu = this;
@@ -1852,7 +1851,7 @@ void ContainerMenu::RefreshItemList() {
 }
 
 // sub_140913020  name: ContainerMenu::AttemptPickpocket  // src: GUESS (confidence: low) (calls RequestDetectionLevel on a character target, then MakeInventoryChanges, then releases the reso)
-// sub_140913020: resolve handle, type-dispatch calls on a1+0x48 owner, then refcount release of resolved object.
+// sub_140913020: Tries to pickpocket the selected item.
 long long ContainerMenu::AttemptPickpocket() {
     SKD_FN(140913020);
     ContainerMenu* menu /* src: GUESS (low) */ = this;

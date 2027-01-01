@@ -205,7 +205,6 @@ IOManager* IOManager::Construct() {
 }
 
 // sub_140fc6830  name: IOManager::~IOManager  // src: LE_MAP (??1IOManager@@UAE@XZ, LE matcher tufill candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
-// sub_140fc6830: IOManager-style dtor body; clears vtable, releases optional holder at +0xC0, then tail-calls base cleanup.
 long long IOManager::Destruct() {
     SKD_FN(140fc6830);
     // Vtable is reset first so the rest of the teardown runs as the base type.
@@ -361,7 +360,7 @@ long long IOManager::InitFlagWrapper() {
 }
 
 // sub_140fc73e0  name: IOManager::`scalar deleting destructor'  // src: LE_MAP (??_GIOManager@@UAEPAXI@Z, matched by vtable slot 0x0 of IOManager)
-// IOManager deleting destructor: resets vptr, tears down members at +0xE0/+0xC0/+0xD0, base dtor, optional delete(0x128).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 IOManager* IOManager::DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) (bit 0 gates the delete call) */) {
     SKD_FN(140fc73e0);
     (*(void**)this) = IOManager_vftable;

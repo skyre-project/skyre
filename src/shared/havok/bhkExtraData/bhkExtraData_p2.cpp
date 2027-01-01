@@ -226,7 +226,7 @@ long long bhkExtraData::FindHKEExtraEntry() {
 }
 
 // sub_1410c2450  name: bhkExtraData::~bhkExtraData  // src: FNV_XBOX_PDB (vtable slot 0x0 of bhkExtraData, by order between named slots)
-// sub_1410c2450: bhkExtraData scalar deleting destructor
+// sub_1410c2450: Destroys the object; the caller's flag says whether its memory is freed too.
 // locals: src: GUESS (confidence: medium) (named from their use)
 void* bhkExtraData::DeletingDtor(unsigned int flags) {
     SKD_FN(1410c2450);

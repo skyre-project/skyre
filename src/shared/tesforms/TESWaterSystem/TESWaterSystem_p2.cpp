@@ -548,7 +548,6 @@ void TESWaterSystem::SetUnderwaterVariables(unsigned char abUnderwater /* name s
 
 // sub_1405293a0  name: TESWaterSystem::TESWaterSystem  // src: LE_MAP (??0TESWaterSystem@@QAE@XZ, matched by unique string "%s?Water?Water2048.NIF")
 // locals: src: GUESS (confidence: medium) (named from their use)
-// sub_1405293a0: TESWaterSystem constructor
 void* TESWaterSystem::Construct_1405293a0() {
     SKD_FN(1405293a0);
     void* mem /* src: GUESS (medium) */ = this;

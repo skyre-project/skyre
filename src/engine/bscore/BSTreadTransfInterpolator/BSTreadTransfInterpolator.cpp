@@ -163,7 +163,6 @@ void BSTreadTransfInterpolator::SaveBinary(NiStream* stream /* src: GUESS (mediu
 }
 
 // sub_140f8cc10  name: BSTreadTransfInterpolator::CreateClone  // src: FO4_PDB (BSTreadTransfInterpolator::CreateClone, vttail_end sim 0.76)
-// sub_140f8cc10: BSTreadTransfInterpolator::CreateClone
 NiObject* BSTreadTransfInterpolator::CreateClone(void* initArg__p /* src: GUESS (low) */) {
     SKD_FN(140f8cc10);
     NiCloningProcess* initArg = (NiCloningProcess*)initArg__p;  // src: COMMONLIB (CreateClone(NiCloningProcess&))
@@ -206,7 +205,6 @@ BSTreadTransfInterpolator* BSTreadTransfInterpolator::Construct_140f8cf30(int ki
 }
 
 // sub_140f8cfa0  name: BSTreadTransfInterpolator::~BSTreadTransfInterpolator  // src: EXE (RTTI BSTreadTransfInterpolator; destructor stores vtbl_141a5cdc0)
-// BSTreadTransfInterpolator::~BSTreadTransfInterpolator (sub_140f8cfa0): vtable reset, array dtor, refcount release, base dtor tail-call.
 void BSTreadTransfInterpolator::Destruct() {
     SKD_FN(140f8cfa0);
     // reset vtable to the base-class value before tearing down members

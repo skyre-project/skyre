@@ -645,7 +645,7 @@ void TESModel::QueueChildData(QueuedReference* ref /* src: GUESS (medium) */, in
 
 // sub_1401ec350  name: TESModel::~TESModel  // src: COMMONLIB (vtable slot 0x0: ~TESModel() override)
 // locals: src: GUESS (confidence: high) (named from their use)
-// sub_1401ec350: TESModel scalar deleting destructor
+// sub_1401ec350: Destroys the object; the caller's flag says whether its memory is freed too.
 void* TESModel::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1401ec350);
     TESModelObj* model = (TESModelObj*)this;

@@ -21,7 +21,6 @@ extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" char vtbl_1417fffb8[];
 
 // sub_1404a9820  name: BSTempEffect::BSTempEffect  // src: FO4_PDB (BSTempEffect::BSTempEffect, exact hash of the masked bytes, unique on both sides)
-// sub_1404a9820: BSTempEffect-style constructor (base ctor, vptr store, zero fields, return this)
 BSTempEffect* BSTempEffect::Construct_1404a9820() {
     SKD_FN(1404a9820);
     NiObject_ctor(this);

@@ -6,7 +6,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" char DAT_141b52f50[];
 
 // sub_14159f440  name: BSMsgDialogSystemUtility::`scalar deleting destructor'  // src: FO4_PDB (BSMsgDialogSystemUtility::`scalar deleting destructor', vtable sim 0.73)
-// sub_14159f440: BSMsgDialogSystemUtility scalar deleting dtor (sets vtable; if (flags&1) free(this, 0x18)).
+// sub_14159f440: Destroys the object; the caller's flag says whether its memory is freed too.
 BSMsgDialogSystemUtility* BSMsgDialogSystemUtility::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14159f440);
     *(void**)this = BSMsgDialogSystemUtility_vftable;

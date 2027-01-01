@@ -32,7 +32,7 @@ extern "C" __declspec(dllimport) int strcpy_s(char* dst, unsigned long long n, c
 extern "C" __declspec(dllimport) int strncpy_s(char* dst, unsigned long long n, const char* src, unsigned long long cnt);
 
 // sub_1401925a0  name: INISettingCollection::~INISettingCollection  // src: COMMONLIB (vtable slot 0x0: ~INISettingCollection() override)
-// sub_1401925a0: calls sub_14019afb0(this); if (flags & 1) sub_1415a743c(this, 0x128); returns this
+// sub_1401925a0: Destroys the object; the caller's flag says whether its memory is freed too.
 INISettingCollection* INISettingCollection::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1401925a0);
     SettingCollectionList_Setting_dtor(this);

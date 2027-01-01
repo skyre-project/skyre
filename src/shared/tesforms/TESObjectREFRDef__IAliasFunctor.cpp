@@ -30,7 +30,7 @@ void** TESObjectREFRDef__IAliasFunctor::Destruct() {
 }
 
 // sub_140384aa0  name: TESObjectREFRDef::IAliasFunctor::`scalar deleting destructor'  // src: LE_MAP (??_GIAliasFunctor@TESObjectREFRDef@@UAEPAXI@Z, matched by vtable slot 0x0 of TESObjectREFRDef::IAliasFunctor)
-// sub_140384aa0: IAliasFunctor scalar deleting destructor (vtable store, optional free(this, 8))
+// sub_140384aa0: Destroys the object; the caller's flag says whether its memory is freed too.
 TESObjectREFRDef__IAliasFunctor* TESObjectREFRDef__IAliasFunctor::Destruct_140384aa0(char flags /* src: GUESS (high) */) {
     SKD_FN(140384aa0);
     *((void**)this) = TESObjectREFRDef_IAliasFunctor_vftable;

@@ -140,7 +140,6 @@ Journal_QuestsTab* Journal_QuestsTab::Construct() {
 }
 
 // sub_1409a14b0  name: Journal_QuestsTab::~Journal_QuestsTab  // src: GUESS (confidence: medium) (destructor chain resets vtable per base class)
-// Journal_QuestsTab destructor chain (sub_1409a14b0)
 void Journal_QuestsTab::Destruct() {
     SKD_FN(1409a14b0);
     Journal_QuestsTab* const self_ = this;

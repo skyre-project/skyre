@@ -503,7 +503,6 @@ bool TESWeatherList::UsesWeather(TESWeather* key /* src: GUESS (medium) */) {
 }
 
 // sub_14030a880  name: TESWeatherList::ClearLinkedNodes  // src: GUESS (confidence: low) (walks next-pointer at +8, unlinks and deletes each node, zeroes the head's field)
-// sub_14030a880: cloned from sub_1404195d0 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_14030a880 -- intrusive singly-linked list clear (next at +8): unlink each node, run the node dtor (recursive clear) and sized-free 0x10.
 void TESWeatherList::ClearLinkedNodes() {
     SKD_FN(14030a880);

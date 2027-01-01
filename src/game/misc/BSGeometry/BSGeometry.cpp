@@ -818,7 +818,7 @@ void* BSGeometry::CopyMembers_140efc040(BSGeometry* dst /* src: GUESS (medium) *
 }
 
 // sub_140efce40  name: BSGeometry::~BSGeometry  // src: COMMONLIB (vtable slot 0x0: ~BSGeometry() override)
-// sub_140efce40: BSGeometry scalar deleting destructor
+// sub_140efce40: Destroys the object; the caller's flag says whether its memory is freed too.
 void* BSGeometry::Destruct_140efce40(unsigned int flags) {
     SKD_FN(140efce40);
     BSGeometry_140efce40* self = (BSGeometry_140efce40*)this;

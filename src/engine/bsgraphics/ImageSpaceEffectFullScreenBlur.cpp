@@ -446,7 +446,7 @@ char* ImageSpaceEffectFullScreenBlur::ReturnTextures_141584a90() {
 
 // sub_141584bd0  name: ImageSpaceEffectFullScreenBlur::~ImageSpaceEffectFullScreenBlur  // src: FNV_XBOX_PDB (vtable slot 0x0 of ImageSpaceEffectFullScreenBlur, by order between named slots)
 // locals: src: GUESS (confidence: medium) (named from their use)
-// ImageSpaceEffectFullScreenBlur ctor/teardown: reset vptr, release 11 slots, array dtor, base dtor, optional sized free.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 ImageSpaceEffectFullScreenBlur* ImageSpaceEffectFullScreenBlur::DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */) {
     SKD_FN(141584bd0);
     // byte view: offsets 0x30/0x3A/0x3C/0x90 are not header members

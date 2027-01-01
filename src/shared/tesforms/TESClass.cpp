@@ -49,7 +49,6 @@ extern "C" float DAT_1420a13a8;
 extern "C" uint32_t DAT_1420a12a0;
 
 // sub_1403b2810  name: TESClass::~TESClass  // src: LE_MAP (??1TESClass@@UAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_1403b2810: TESClass-derived ctor; vtable stores, member ctors at +0x40/+0x28, tail-call base dtor-like sub_1401e3350.
 void TESClass::Destruct() {
     SKD_FN(1403b2810);
     ((void**)this)[0] = TESClass_vftable;

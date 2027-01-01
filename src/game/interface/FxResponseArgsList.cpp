@@ -66,7 +66,6 @@ FxResponseArgsList* FxResponseArgsList::DeletingDtor(unsigned int freeSelf /* sr
 
 // body: MUDCRAB (unmapped/support/Owner9725e0.cpp)
 // sub_1409725e0  name: FxResponseArgsList::FxResponseArgsList  // src: GUESS (confidence: high) (sets vtable pointer, zeroes member array, initializes GFxValue temp; constructor shape)
-// sub_1409725e0: FxResponseArgsList constructor
 FxResponseArgsList* FxResponseArgsList::Construct() {
     SKD_FN(1409725e0);
     ((List_1409725e0*)this)->List_1409725e0::List_1409725e0();

@@ -747,7 +747,6 @@ void* PathingDoor::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
 }
 
 // sub_1404e0dc0  name: PathingDoor::~PathingDoor  // src: FO4_PDB (??1PathingDoor@@UEAA@XZ, matched within its source file (tools: small pool), confidence: medium: score 14.7, gap 10.0)
-// PathingDoor -> BSPathingDoor dtor chain: resets vptr, tears down members at +0x48/+0x18, returns BSPathingDoor vtable.
 void* PathingDoor::Destruct_1404e0dc0() {
     SKD_FN(1404e0dc0);
     (*(void**)this) = PathingDoor_vftable;

@@ -14,7 +14,7 @@ extern "C" char vtbl_141b38438[];
 extern "C" char vtbl_141b38448[];
 
 // sub_141509990  name: BSImagespaceShaderWaterDisplacementWadingRipple::`scalar deleting destructor'  // src: FO4_PDB (BSImagespaceShaderWaterDisplacementWadingRipple::`scalar deleting destructor', vtinherit sim 0.74)
-// Calls sub_1415647f0(this); if (flag & 1) sub_1415a743c(this, 0x1a8); returns this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BSImagespaceShaderWaterDisplacementWadingRipple* BSImagespaceShaderWaterDisplacementWadingRipple::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(141509990);
     this->Destruct_1415647f0();

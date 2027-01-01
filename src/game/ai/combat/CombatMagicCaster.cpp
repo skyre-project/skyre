@@ -202,7 +202,6 @@ extern "C" char DAT_14194b320[];
 extern "C" char DAT_14194b340[];
 
 // sub_140833480  name: CombatMagicCaster::~CombatMagicCaster  // src: FO4_PDB (??1CombatMagicCaster@@UEAA@XZ, matched within its source file (tools: small pool), confidence: medium: score 11.1, gap 8.9)
-// sub_140833480: CombatMagicCaster-style dtor; sets vptr, releases refcounted member at +0x10, tail-calls base dtor.
 __int64 CombatMagicCaster::Destruct() {
     SKD_FN(140833480);
     CombatMagicCaster* self = this;

@@ -19,7 +19,7 @@ unsigned int IsSpellTargetFunctor::Accept_1405d44d0(ActiveEffect* activeEffect /
 }
 
 // sub_1405d4920  name: IsSpellTargetFunctor::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of MagicTarget::ForEachActiveEffectVisitor; the LE vtable of the class has the same number of slots and this function there; 7 of 7 other sourced functions in this slot have the name)
-// ForEachActiveEffectVisitor scalar deleting dtor: set vtable, optionally free (size 0x18), return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 IsSpellTargetFunctor* IsSpellTargetFunctor::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1405d4920);
     *(void**)this = MagicTarget_ForEachActiveEffectVisitor_vftable;

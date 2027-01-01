@@ -122,7 +122,7 @@ struct HeldRef {
 #pragma optimize("t", on)
 
 // sub_1403ab1c0  name: BGSSceneActionDialogue::~BGSSceneActionDialogue  // src: COMMONLIB (vtable slot 0x0: ~BGSSceneActionDialogue() override)
-// sub_1403ab1c0: BGSSceneAction scalar deleting dtor (vptr store, optional sized free of 0x40 bytes).
+// sub_1403ab1c0: Destroys the object; the caller's flag says whether its memory is freed too.
 BGSSceneActionDialogue* BGSSceneActionDialogue::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1403ab1c0);
     (*(void**)this) = BGSSceneAction_vftable;

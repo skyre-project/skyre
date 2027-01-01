@@ -95,7 +95,6 @@ void* QueuedModel::Construct(void* p2) {
 }
 
 // sub_14019c220  name: QueuedModel::~QueuedModel  // src: FNV_XBOX_PDB (vtable slot 0x0 of QueuedModel, by order between named slots)
-// sub_14019c220: TESQueuedHandles ctor/dtor-style: set vtables, base cleanup, optional free(this, 0x90).
 QueuedModel* QueuedModel::Destruct_14019c220(unsigned int freeFlag /* src: GUESS (medium) */) {
     SKD_FN(14019c220);
     *(char**)this = TESModelDB_TESQueuedHandles_vftable;

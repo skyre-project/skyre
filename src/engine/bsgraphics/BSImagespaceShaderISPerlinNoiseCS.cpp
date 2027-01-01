@@ -4,7 +4,7 @@
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
 // sub_141508cd0  name: BSImagespaceShaderISPerlinNoiseCS::~BSImagespaceShaderISPerlinNoiseCS  // src: GUESS (confidence: high) (scalar deleting dtor; calls base dtor sub_1415647f0, then sized free when flags&1)
-// sub_141508cd0: scalar deleting destructor thunk (dtor, then sized free if flag&1), returns this
+// sub_141508cd0: Destroys the object; the caller's flag says whether its memory is freed too.
 BSImagespaceShaderISPerlinNoiseCS* BSImagespaceShaderISPerlinNoiseCS::DeletingDtor(unsigned int flags /* src: GUESS (high) (tested with & 1 to decide the free) */) {
     SKD_FN(141508cd0);
     this->Destruct_1415647f0();

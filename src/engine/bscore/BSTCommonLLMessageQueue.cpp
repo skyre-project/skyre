@@ -188,7 +188,7 @@ void** BSTCommonLLMessageQueue::Destruct() {
 }
 
 // sub_1409ef9e0  name: BSTCommonLLMessageQueue<BSTSmartPointer<SkyrimScript::DelayFunctor,BSTSmartPointerIntrusiveRefCount> >::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSTCommonLLMessageQueue@V?$BSTSmartPointer@VDelayFunctor@SkyrimScript@@UBSTSmartPointerIntrusiveRefCount@@@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSTCommonLLMessageQueue@V?$BSTSmartPointer@VDelayFunctor@SkyrimScript@@UBSTSmartPointerIntrusiveRefCount@@@@)
-// sub_1409ef9e0: call sub_1409ec440(p); if (flags & 1) sub_1415a743c(p, 0x28); return p
+// sub_1409ef9e0: Destroys the object; the caller's flag says whether its memory is freed too.
 BSTCommonLLMessageQueue* BSTCommonLLMessageQueue::DeletingDtor_BSTSmartPointer(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1409ef9e0);
     this->Destruct();
@@ -305,7 +305,7 @@ char BSTCommonLLMessageQueue::PushInternal_BSTSmartPointer(void* itemSlot__p) {
 }
 
 // sub_1414c8790  name: BSTCommonLLMessageQueue<BSScript::Internal::FunctionMessage>::`scalar deleting destructor'  // src: FO4_PDB (BSTCommonLLMessageQueue<BSScript::Internal::FunctionMessage>::`scalar deleting destructor', vtable sim 0.74)
-// sub_1414c8790: calls sub_1414c70d0(this); if (flag & 1) calls sub_1415a743c(this, 0x28); returns this.
+// sub_1414c8790: Destroys the object; the caller's flag says whether its memory is freed too.
 BSTCommonLLMessageQueue* BSTCommonLLMessageQueue::DeletingDtor_FunctionMessage(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1414c8790);
     BSTCommonLLMessageQueue_BSScript_Internal_FunctionMessage_dtor(this);  // src: GUESS (low)

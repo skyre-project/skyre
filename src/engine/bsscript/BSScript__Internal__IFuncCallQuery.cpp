@@ -233,7 +233,7 @@ struct RawFuncCallQuery {
 }
 
 // sub_1414c8960  name: BSScript::Internal::IFuncCallQuery::`scalar deleting destructor'  // src: FO4_PDB (BSScript::Internal::IFuncCallQuery::`scalar deleting destructor', vtable sim 0.73)
-// IFuncCallQuery scalar deleting dtor: set vtable, conditionally free 0x10-byte object.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BSScript__Internal__IFuncCallQuery* BSScript__Internal__IFuncCallQuery::Destruct_1414c8960(char freeFlag /* src: GUESS (medium) */) {
     SKD_FN(1414c8960);
     *(void**)this = BSScript_Internal_IFuncCallQuery_vftable;

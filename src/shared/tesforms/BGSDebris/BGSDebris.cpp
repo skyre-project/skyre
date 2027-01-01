@@ -452,7 +452,7 @@ void** BGSDebris::QueueModelsImpl(Struct_14025f830* holder /* src: GUESS (medium
 }
 
 // sub_14025ff60  name: BGSDebris::~BGSDebris  // src: COMMONLIB (vtable slot 0x0: ~BGSDebris() override)
-// sub_14025ff60: BGSDebris scalar deleting destructor
+// sub_14025ff60: Destroys the object; the caller's flag says whether its memory is freed too.
 BGSDebris* BGSDebris::DeletingDtor(unsigned int flags) {
     SKD_FN(14025ff60);
     BGSDebris_14025ff60* self = (BGSDebris_14025ff60*)this;

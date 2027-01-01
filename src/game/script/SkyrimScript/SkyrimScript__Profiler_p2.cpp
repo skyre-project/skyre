@@ -601,7 +601,6 @@ void SkyrimScript__Profiler::FormatDiagnosticString(const char* sourceName /* sr
 }
 
 // sub_1409c5280  name: SkyrimScript::Profiler::ClearEntries  // src: GUESS (confidence: medium) (Destructor-only callers; clears a counted 0x18-byte element array at +0x20, frees storage via Memory)
-// sub_1409c5280: cloned from sub_14020ade0 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_1409c5280 -- clear a counted array of 0x18-byte elements (count at +4, storage at +0x20):
 // for each element with a live payload (+0x10) destroy it (sub_1409c5890(elem, elem+8)) and null
 // it, then free the storage through the memory manager and zero the header.
@@ -662,7 +661,6 @@ if (entry) {
 }
 
 // sub_1409c5400  name: SkyrimScript::Profiler::ClearEntries  // src: GUESS (confidence: medium) (Frees a counted 0x18-byte element array on self, nulls the header; both callers are Profiler destruc)
-// sub_1409c5400: cloned from sub_14020ade0 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_1409c5400 -- clear a counted array of 0x18-byte elements (count at +4, storage at +0x20):
 // for each element with a live payload (+0x10) destroy it (sub_1409c58b0(elem, elem+8)) and null
 // it, then free the storage through the memory manager and zero the header.

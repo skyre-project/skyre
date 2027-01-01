@@ -255,7 +255,7 @@ bool AutoRegisterPathBuilderFactory::BuildPath_CombatPathingGoalPolicyFlank(cons
 }
 
 // sub_140893720  name: AutoRegisterPathBuilderFactory<CombatPathingRequestGeneric<CombatPathingGoalPolicyFlank,CombatPathingSearchPolicyFlank>,CombatPathingRequestBuilder>::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterPathBuilderFactory<CombatPathingRequestGeneric<CombatPathingGoalPolicyFlank,CombatPathingSearchPolicyFlank>,CombatPathingRequestBuilder>::`scalar deleting destructor', vtable sim 0.73)
-// IPathBuilderFactoryBase scalar deleting dtor: set vptr, optional sized delete (size 8), return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 AutoRegisterPathBuilderFactory* AutoRegisterPathBuilderFactory::DeletingDtor_CombatPathingGoalPolicyFlank(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140893720);
     // Bit 0 of flags requests freeing the object (scalar deleting dtor convention).
@@ -266,7 +266,6 @@ AutoRegisterPathBuilderFactory* AutoRegisterPathBuilderFactory::DeletingDtor_Com
 }
 
 // sub_140893b40  name: AutoRegisterPathBuilderFactory<CombatPathingRequestGeneric<CombatPathingGoalPolicyFlankDistant,CombatPathingSearchPolicyStandard>,CombatPathingRequestBuilder>::BuildPath  // src: LE_MAP (?BuildPath@?$AutoRegisterPathBuilderFactory@V?$CombatPathingRequestGeneric@VCombatPathingGoalPolicyFlankDistant@@VCombatPathingSearchPolicyStandard@@@@VCombatPathingRequestBuilder@@@@UBE_NABV?$BSTSmartPointer@VBSPathingRequest@@UBSTSmartPoi..., matched by vtable slot 0x1 of ?$AutoRegisterPathBuilderFactory@V?$CombatPathingRequestGeneric@VCombatPathingGoalPolicyFlankDistant@@VCombatPathingSearchPolicyStandard@@@@VCombatPathingRequestBuilder@@ +1 more)
-// sub_140893b40: cloned from sub_1408a2360 (same instruction shape; address references re-pointed by shapeclone.py)
 // Refcounted ptr check/copy into sub_1408e5cd0, release both refs, then release *a3 (sized delete 0xb0).
 // body: MUDCRAB (skyrim/ai/combat/AutoRegisterPathBuilderFactory_85e2d0.cpp)
 bool AutoRegisterPathBuilderFactory::BuildPath_CombatPathingGoalPolicyFlankDistant(const FactoryRequestRef& request, FactorySolutionPtr solution) throw(...) {
@@ -308,7 +307,7 @@ bool AutoRegisterPathBuilderFactory::BuildPath_CombatPathingGoalPolicyFindHideCo
 }
 
 // sub_1408a2450  name: AutoRegisterPathBuilderFactory<CombatPathingRequestGeneric<CombatPathingGoalPolicyFindHideCover,CombatPathingSearchPolicyStandard>,CombatPathingRequestBuilder>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IPathBuilderFactoryBase; the LE vtable of the class has the same number of slots and this function there; 25 of 25 other sourced functions in this slot have the name)
-// sub_1408a2450: scalar deleting dtor for IPathBuilderFactoryBase (vptr store, optional sized delete)
+// sub_1408a2450: Destroys the object; the caller's flag says whether its memory is freed too.
 AutoRegisterPathBuilderFactory* AutoRegisterPathBuilderFactory::DeletingDtor_CombatPathingGoalPolicyFindHideCover(unsigned int flags) {
     SKD_FN(1408a2450);
     *((void**)this) = IPathBuilderFactoryBase_vftable;
@@ -318,7 +317,7 @@ AutoRegisterPathBuilderFactory* AutoRegisterPathBuilderFactory::DeletingDtor_Com
 }
 
 // sub_1408a4070  name: AutoRegisterPathBuilderFactory<CombatPathingRequestGeneric<CombatPathingGoalPolicyFlee,CombatPathingSearchPolicyStandard>,CombatPathingRequestBuilder>::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterPathBuilderFactory<CombatPathingRequestGeneric<CombatPathingGoalPolicyFlee,CombatPathingSearchPolicyStandard>,CombatPathingRequestBuilder>::`scalar deleting destructor', vtable sim 0.73)
-// IPathBuilderFactoryBase scalar deleting destructor: set vtable, optional sized delete, return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 AutoRegisterPathBuilderFactory* AutoRegisterPathBuilderFactory::DeletingDtor_CombatPathingGoalPolicyFlee(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1408a4070);
     *((void**)this) = IPathBuilderFactoryBase_vftable;  // install IPathBuilderFactoryBase vtable
@@ -343,7 +342,7 @@ bool AutoRegisterPathBuilderFactory::BuildPath_CombatPathingGoalPolicyReturnToCo
 }
 
 // sub_1408bd8e0  name: AutoRegisterPathBuilderFactory<CombatPathingRequestGeneric<CombatPathingGoalPolicyReturnToCombatArea,CombatPathingSearchPolicyStandard>,CombatPathingRequestBuilder>::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterPathBuilderFactory<CombatPathingRequestGeneric<CombatPathingGoalPolicyReturnToCombatArea,CombatPathingSearchPolicyStandard>,CombatPathingRequestBuilder>::`scalar deleting destructor', vtable sim 0.73)
-// Scalar deleting dtor for IPathBuilderFactoryBase: set vtable, conditionally sized-delete (8 bytes), return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 AutoRegisterPathBuilderFactory* AutoRegisterPathBuilderFactory::DeletingDtor_CombatPathingGoalPolicyReturnToCombatArea(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1408bd8e0);
     // Vtable pointer is written first; bit 0 of flags requests the sized delete.
@@ -369,7 +368,7 @@ bool AutoRegisterPathBuilderFactory::BuildPath_CombatPathingGoalPolicyExitWater(
 }
 
 // sub_1408bdde0  name: AutoRegisterPathBuilderFactory<CombatPathingRequestGeneric<CombatPathingGoalPolicyExitWater,CombatPathingSearchPolicyStandard>,CombatPathingRequestBuilder>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IPathBuilderFactoryBase; the LE vtable of the class has the same number of slots and this function there; 25 of 25 other sourced functions in this slot have the name)
-// sub_1408bdde0: IPathBuilderFactoryBase scalar deleting dtor (set vptr; if (flags&1) delete(this,8); return this)
+// sub_1408bdde0: Destroys the object; the caller's flag says whether its memory is freed too.
 AutoRegisterPathBuilderFactory* AutoRegisterPathBuilderFactory::DeletingDtor_CombatPathingGoalPolicyExitWater(unsigned int flags) {
     SKD_FN(1408bdde0);
     *(void**)this = IPathBuilderFactoryBase_vftable;
@@ -421,7 +420,7 @@ bool AutoRegisterPathBuilderFactory::BuildPath_CombatPathingGoalPolicySearchWand
 }
 
 // sub_1408cc350  name: AutoRegisterPathBuilderFactory<CombatPathingRequestGeneric<CombatPathingGoalPolicySearchWander,CombatPathingSearchPolicyStandard>,CombatPathingRequestBuilder>::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterPathBuilderFactory<CombatPathingRequestGeneric<CombatPathingGoalPolicySearchWander,CombatPathingSearchPolicyStandard>,CombatPathingRequestBuilder>::`scalar deleting destructor', vtable sim 0.73)
-// IPathBuilderFactoryBase scalar deleting dtor: set vptr; if (flags & 1) free(this, 8); return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 AutoRegisterPathBuilderFactory* AutoRegisterPathBuilderFactory::DeletingDtor_CombatPathingGoalPolicySearchWander(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1408cc350);
     *(void**)this = IPathBuilderFactoryBase_vftable;  // install IPathBuilderFactoryBase vtable
@@ -446,7 +445,7 @@ bool AutoRegisterPathBuilderFactory::BuildRequest(const FactoryRequestRef& reque
 }
 
 // sub_1408d51e0  name: AutoRegisterPathBuilderFactory<CombatPathingRequestGeneric<CombatPathingGoalPolicyFindCover,CombatPathingSearchPolicyStandard>,CombatPathingRequestBuilder>::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterPathBuilderFactory<CombatPathingRequestGeneric<CombatPathingGoalPolicyFindCover,CombatPathingSearchPolicyStandard>,CombatPathingRequestBuilder>::`scalar deleting destructor', vtable sim 0.73)
-// sub_1408d51e0: scalar deleting dtor for IPathBuilderFactoryBase (sets vptr; if (flags&1) delete with size 8)
+// sub_1408d51e0: Destroys the object; the caller's flag says whether its memory is freed too.
 AutoRegisterPathBuilderFactory* AutoRegisterPathBuilderFactory::DeletingDtor_CombatPathingGoalPolicyFindCover(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1408d51e0);
     // Reset the vtable pointer to the base class before any free.
@@ -473,7 +472,7 @@ bool AutoRegisterPathBuilderFactory::BuildPath_CombatPathingGoalPolicyRetreat(co
 }
 
 // sub_1408ec830  name: AutoRegisterPathBuilderFactory<CombatPathingRequestGeneric<CombatPathingGoalPolicyRetreat,CombatPathingSearchPolicyStandard>,CombatPathingRequestBuilder>::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterPathBuilderFactory<CombatPathingRequestGeneric<CombatPathingGoalPolicyRetreat,CombatPathingSearchPolicyStandard>,CombatPathingRequestBuilder>::`scalar deleting destructor', vtable sim 0.73)
-// Scalar deleting dtor for IPathBuilderFactoryBase: set vtable, optionally free (size 8), return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 AutoRegisterPathBuilderFactory* AutoRegisterPathBuilderFactory::DeletingDtor_CombatPathingGoalPolicyRetreat(unsigned int freeFlag /* src: GUESS (medium) */) {
     SKD_FN(1408ec830);
     *(void**)this = IPathBuilderFactoryBase_vftable;

@@ -222,7 +222,6 @@ extern "C" int DAT_143351158;
 extern "C" unsigned long DAT_14369a278;
 
 // sub_14122f370  name: MovementPathManagerAgentAvoidBox::MovementPathManagerAgentAvoidBox  // src: FO4_PDB (??0MovementPathManagerAgentAvoidBox@@QEAA@XZ, matched within its source file (tools: small pool), confidence: medium: score 12.1, gap 8.6)
-// sub_14122f370: MovementPathManagerAgentAvoidBox constructor
 MovementPathManagerAgentAvoidBox* MovementPathManagerAgentAvoidBox::Construct() {
     SKD_FN(14122f370);
     __assume(this != nullptr);
@@ -249,7 +248,6 @@ MovementPathManagerAgentAvoidBox* MovementPathManagerAgentAvoidBox::Construct() 
 
 // sub_14122f430  name: MovementPathManagerAgentAvoidBox::~MovementPathManagerAgentAvoidBox  // src: EXE (RTTI MovementPathManagerAgentAvoidBox; destructor stores vtbl_141ac9450)
 // locals: src: GUESS (confidence: low) (named from their use)
-// MovementPathManagerAgentAvoidBox::~MovementPathManagerAgentAvoidBox (sub_14122f430)
 void MovementPathManagerAgentAvoidBox::Destruct() {
     SKD_FN(14122f430);
     (*(void**)this) = MovementPathManagerAgentAvoidBox_vftable;
@@ -459,7 +457,7 @@ void MovementPathManagerAgentAvoidBox::LoadGame(PathingStreamLoadGame* arStream 
 }
 
 // sub_141230440  name: MovementPathManagerAgentAvoidBox::~MovementPathManagerAgentAvoidBox  // src: GUESS (confidence: high) (scalar deleting dtor, calls base dtor sub_14122f430, frees 0xB0 bytes)
-// Scalar deleting destructor: base dtor, conditional free (size 0xB0), returns this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 MovementPathManagerAgentAvoidBox* MovementPathManagerAgentAvoidBox::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(141230440);
     this->Destruct();

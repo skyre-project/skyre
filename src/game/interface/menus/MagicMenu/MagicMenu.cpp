@@ -540,7 +540,7 @@ void MagicMenu::Destruct() {
 
 // sub_140952080  name: MagicMenu::ProcessMessage  // src: COMMONLIB (vtable slot 0x4: UI_MESSAGE_RESULTS ProcessMessage(UIMessage& a_message) override)
 // locals: src: GUESS (confidence: medium) (named from their use)
-// FavoritesMenu::ProcessMessage (sub_140952080)
+// Handles the interface messages of the magic menu.
 __int64 MagicMenu::ProcessMessage(UIMessage* message /* src: GUESS (high) */) {
     SKD_FN(140952080);
     AutoMemContext tagScope(MC_UI_SYSTEM);
@@ -887,7 +887,7 @@ __int64 MagicMenu::ProcessMessage(UIMessage* message /* src: GUESS (high) */) {
 }
 
 // sub_140952cd0  name: MagicMenu::PostDisplay  // src: COMMONLIB (vtable slot 0x6: void PostDisplay() override)
-// sub_140952cd0: if (a1->+0x10) { sub_14093dae0((char*)DAT_1432309f8); return obj->vfunc[0x130](obj); } return rax;
+// sub_140952cd0: Draws the 3D model of the item, then the movie.
 long long MagicMenu::PostDisplay_140952cd0() {
     SKD_FN(140952cd0);
     s64 result;  // src: GUESS (low)
@@ -900,7 +900,7 @@ long long MagicMenu::PostDisplay_140952cd0() {
 }
 
 // sub_140952d10  name: MagicMenu::Accept  // src: COMMONLIB (vtable slot 0x1: void Accept(CallbackProcessor* a_processor) override)
-// sub_140952d10: registers 10 Scaleform callback handlers on the FxDelegateHandler processor.
+// sub_140952d10: Registers the menu's Scaleform callbacks.
 void MagicMenu::Accept(FxDelegateHandler__CallbackProcessor* processor /* src: GUESS (high) */) {
     SKD_FN(140952d10);
     (void)((void*)this);
@@ -917,7 +917,7 @@ void MagicMenu::Accept(FxDelegateHandler__CallbackProcessor* processor /* src: G
 }
 
 // sub_1409539a0  name: MagicMenu::SetCategoriesList  // src: LE_MAP (?SetCategoriesList@MagicMenu@@IAEXXZ, matched by unique string "SetCategoriesList")
-// sub_1409539a0: populates FxResponseArgsList with 9 category triples (label, id, flag), invokes "SetCategoriesList", and sets "hideButtonFlag" on the Scaleform movie.
+// sub_1409539a0: Sends the nine spell categories to the movie.
 void MagicMenu::PopulateCategoriesList() {
     SKD_FN(1409539a0);
     // Offsets 0x48-0x58 below are raw: the MagicMenu header has no members there.
@@ -971,7 +971,7 @@ void MagicMenu::PopulateCategoriesList() {
 }
 
 // sub_140954950  name: MagicMenu::SelectCategory  // src: GUESS (confidence: medium) (invokes Scaleform "SelectCategory" via ObjectInterface::Invoke, then applies the bool result to targ)
-// sub_140954950: invoke Scaleform SelectCategory method and apply result
+// sub_140954950: Calls the movie's function to select a category.
 void MagicMenu::SelectCategory(double categoryIndex /* src: GUESS (low) */, void* target /* src: GUESS (low) */) {
     SKD_FN(140954950);
     GFxArg arg(categoryIndex);  // src: GUESS (high)
@@ -1018,7 +1018,7 @@ MagicMenu* MagicMenu::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
 }
 
 // sub_1409547b0  name: MagicMenu::RestoreIndices  // src: GUESS (confidence: medium) (builds GFx args from index globals, invokes "RestoreIndices" on uiMovie, called from MagicMenu::Proc)
-// sub_1409547b0: builds an FxResponseArgsList from global index state and invokes "RestoreIndices"
+// sub_1409547b0: Sends the saved list positions to the movie.
 void MagicMenu::RestoreIndices() {
     SKD_FN(1409547b0);
     IMenu* self = (IMenu*)this;
@@ -1034,7 +1034,7 @@ void MagicMenu::RestoreIndices() {
 }
 
 // sub_140956a60  name: MagicMenu::Create  // src: GUESS (confidence: medium) (allocates 0x68 object, sets vtable, calls BSScaleformManager::LoadMovie, returns the new menu)
-// sub_140956a60: MagicMenu factory: allocate 0x68 object, init fields, bind menu, query controls ready, restore TLS tag.
+// sub_140956a60: Creates the menu and sets up its movie.
 // static
 MagicMenu* MagicMenu::Create() {
     SKD_FN(140956a60);

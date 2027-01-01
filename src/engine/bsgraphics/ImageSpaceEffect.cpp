@@ -305,7 +305,7 @@ void ImageSpaceEffect::SetEffectTexture(unsigned int index /* src: GUESS (medium
 }
 
 // sub_141554d20  name: ImageSpaceEffect::~ImageSpaceEffect  // src: COMMONLIB (vtable slot 0x0: virtual ~ImageSpaceEffect())
-// ImageSpaceEffect dtor-like teardown: reset vtables/arrays, optional free (flags&1)
+// Destroys the object; the caller's flag says whether its memory is freed too.
 ImageSpaceEffect* ImageSpaceEffect::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(141554d20);
     *(void**)this = ImageSpaceEffect_vftable;

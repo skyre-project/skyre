@@ -398,7 +398,7 @@ long long BGSPackageDataRef::InternalLoad(TESFile* tesFile /* src: GUESS (medium
 }
 
 // sub_140454170  name: BGSPackageDataRef::`scalar deleting destructor'  // src: FO4_PDB (BGSPackageDataRef::`scalar deleting destructor', vtable sim 0.74)
-// Conditionally runs sub_1415a743c(this, 0x20) on bit 0 of the flag byte; returns this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BGSPackageDataRef* BGSPackageDataRef::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140454170);
     this->Destruct_140454360();

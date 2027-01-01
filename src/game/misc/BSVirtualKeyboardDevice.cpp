@@ -9,7 +9,6 @@ extern "C" void* BSInputDevice_dtor_12630(BSInputDevice*);  // 140e12630
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_140e7c460  name: BSVirtualKeyboardDevice::BSVirtualKeyboardDevice  // src: FO4_PDB (BSVirtualKeyboardDevice::BSVirtualKeyboardDevice, Diaphora partial match (Nodes, edges, complexity and mnemonics with small differences, ratio 0.903), agrees with candidate rank 1)
-// sub_140e7c460: BSVirtualKeyboardDevice ctor -- base ctor, set vftable, return this
 BSVirtualKeyboardDevice* BSVirtualKeyboardDevice::Construct_140e7c460() {
     SKD_FN(140e7c460);
     this->Construct();
@@ -18,7 +17,7 @@ BSVirtualKeyboardDevice* BSVirtualKeyboardDevice::Construct_140e7c460() {
 }
 
 // sub_140e7c4d0  name: BSVirtualKeyboardDevice::~BSVirtualKeyboardDevice  // src: COMMONLIB (vtable slot 0x0: ~BSVirtualKeyboardDevice() override)
-// BSVirtualKeyboardDevice scalar deleting destructor (size 0x70 free when a2&1)
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BSVirtualKeyboardDevice* BSVirtualKeyboardDevice::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140e7c4d0);
     *(void**)this = BSVirtualKeyboardDevice_vftable;

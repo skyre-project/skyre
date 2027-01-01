@@ -204,7 +204,6 @@ static_assert(sizeof(Struct_140934e20_container) == 0x80, "Struct_140934e20_cont
 extern "C" long long* GFxValue_assign(void* a, void* b);  // 1405759c0
 
 // sub_140932540  name: HUDMenu::HUDMenu  // src: LE_MAP (??0HUDMenu@@QAE@XZ, matched by unique string "HUDMovieBaseInstance.RegisterComponents")
-// sub_140932540: HUDMenu constructor
 HUDMenu* HUDMenu::Construct() {
     SKD_FN(140932540);
     this->IMenu::Construct();

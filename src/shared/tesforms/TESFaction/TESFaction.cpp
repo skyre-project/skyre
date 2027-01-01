@@ -306,7 +306,6 @@ struct TESFaction_1403b6190 : TESFormBase, TESFullNameBase, TESReactionFormBase 
 }
 
 // sub_1403b3710  name: TESFaction::~TESFaction  // src: GUESS (confidence: medium) (resets vtables, frees owned members and list, then calls base dtor sub_1401e3350)
-// sub_1403b3710: TESFaction destructor body. Resets vtables, frees the +0xE0 list and owned members, then tail-calls the base dtor.
 void TESFaction::Destruct_1403b3710() {
     SKD_FN(1403b3710);
     BaseDtorGuard g;
@@ -674,7 +673,7 @@ unsigned int TESFaction::AddRankData() {
 }
 
 // sub_1403b6190  name: TESFaction::~TESFaction  // src: COMMONLIB (vtable slot 0x0: ~TESFaction() override)
-// sub_1403b6190: TESFaction scalar deleting destructor
+// sub_1403b6190: Destroys the object; the caller's flag says whether its memory is freed too.
 void* TESFaction::Destruct_1403b6190(unsigned int flags) {
     SKD_FN(1403b6190);
     TESFaction_1403b6190* self = (TESFaction_1403b6190*)this;

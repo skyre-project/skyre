@@ -84,7 +84,6 @@ inline float Clamp01(float v) {
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
 // sub_14122b590  name: MovementHandlerAgentAngleGain::MovementHandlerAgentAngleGain  // src: LE_MAP (??0MovementHandlerAgentAngleGain@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// MovementHandlerAgentAngleGain ctor: base init, set two vtable pointers, return this.
 MovementHandlerAgentAngleGain* MovementHandlerAgentAngleGain::Construct() {
     SKD_FN(14122b590);
     this->MovementHandlerAgent::Construct();
@@ -194,7 +193,7 @@ void MovementHandlerAgentAngleGain::UpdateSmallDelta(Struct_14122b6a0* io /* src
 }
 
 // sub_14122bce0  name: MovementHandlerAgentAngleGain::~MovementHandlerAgentAngleGain  // src: GUESS (confidence: high) (runs class dtor sub_141223f50, frees 0x20-byte object when flag bit 0 set, returns this)
-// sub_14122bce0: scalar deleting destructor (dtor, then optional free of 0x20-byte object), returns this
+// sub_14122bce0: Destroys the object; the caller's flag says whether its memory is freed too.
 MovementHandlerAgentAngleGain* MovementHandlerAgentAngleGain::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(14122bce0);
     this->Destruct();

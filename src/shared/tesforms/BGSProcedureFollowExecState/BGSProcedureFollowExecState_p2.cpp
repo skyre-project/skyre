@@ -874,7 +874,6 @@ static_assert(sizeof(Struct_14046f7f0_p) == 0x41, "Struct_14046f7f0_p layout");
 }
 
 // sub_14046f7f0  name: BGSProcedureFollowExecState::BGSProcedureFollowExecState  // src: GUESS (confidence: high) (Sets vtable 0x1418cc488 and zero-inits fields; the header comment names it as the ctor)
-// sub_14046f7f0: ctor for BGSProcedureFollowExecState (vtable 0x1418cc488).
 BGSProcedureFollowExecState* BGSProcedureFollowExecState::Construct_14046f7f0() {
     SKD_FN(14046f7f0);
     BGSProcedureFollowExecState* self = (BGSProcedureFollowExecState*)this;

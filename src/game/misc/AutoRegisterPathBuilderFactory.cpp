@@ -75,7 +75,7 @@ unsigned int AutoRegisterPathBuilderFactory::BuildPath_CombatPathingRequestStand
 }
 
 // sub_1408e4c40  name: AutoRegisterPathBuilderFactory<CombatPathingRequestStandard,CombatPathingRequestBuilder>::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterPathBuilderFactory<CombatPathingRequestStandard,CombatPathingRequestBuilder>::`scalar deleting destructor', vtable sim 0.73)
-// Scalar deleting dtor for IPathBuilderFactoryBase: set vptr; if (flags&1) free(this, 8); return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 AutoRegisterPathBuilderFactory* AutoRegisterPathBuilderFactory::DeletingDtor_CombatPathingRequestStandard(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1408e4c40);
     *(void**)this = IPathBuilderFactoryBase_vftable;
@@ -123,7 +123,7 @@ __int64 AutoRegisterPathBuilderFactory::BuildPath_1408e4c70(__int64* aspRequest 
 }
 
 // sub_1408e4d60  name: AutoRegisterPathBuilderFactory<CombatPathingRequestMultiGoal,CombatPathingRequestBuilder>::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterPathBuilderFactory<CombatPathingRequestMultiGoal,CombatPathingRequestBuilder>::`scalar deleting destructor', vtable sim 0.73)
-// IPathBuilderFactoryBase scalar deleting dtor: set vtable, conditional sized free, return this
+// Destroys the object; the caller's flag says whether its memory is freed too.
 AutoRegisterPathBuilderFactory* AutoRegisterPathBuilderFactory::DeletingDtor_CombatPathingRequestMultiGoal(unsigned int flags) {
     SKD_FN(1408e4d60);
     *(void**)this = IPathBuilderFactoryBase_vftable;

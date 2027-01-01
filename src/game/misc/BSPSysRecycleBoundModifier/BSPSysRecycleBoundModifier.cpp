@@ -291,7 +291,7 @@ void BSPSysRecycleBoundModifier::ProcessClone(NiCloningProcess* map /* src: GUES
 }
 
 // sub_140fbf9c0  name: BSPSysRecycleBoundModifier::`scalar deleting destructor'  // src: LE_MAP (??_GBSPSysRecycleBoundModifier@@UAEPAXI@Z, matched by vtable slot 0x0 of BSPSysRecycleBoundModifier)
-// sub_140fbf9c0: BSPSysRecycleBoundModifier-style scalar deleting dtor (vptr set, +0x48 refcount release, base dtor, optional delete).
+// sub_140fbf9c0: Destroys the object; the caller's flag says whether its memory is freed too.
 BSPSysRecycleBoundModifier* BSPSysRecycleBoundModifier::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140fbf9c0);
     (*(void**)this) = BSPSysRecycleBoundModifier_vftable;

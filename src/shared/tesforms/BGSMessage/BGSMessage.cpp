@@ -236,7 +236,6 @@ BGSMessage* BGSMessage::Construct() {
 }
 
 // sub_1403236a0  name: BGSMessage::~BGSMessage  // src: GUESS (confidence: high) (resets vtables in sequence, drains owned node list, then calls base-class teardown)
-// sub_1403236a0: BGSMessage destructor
 void* BGSMessage::Destruct() {
     SKD_FN(1403236a0);
     *((void**)this) = &(*(void**)&vtbl_141833328);

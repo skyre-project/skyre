@@ -238,7 +238,6 @@ __forceinline void InvokeArgs1(void* movie, const char* name, uint64_t v) {
 
 // sub_140942b80  name: InventoryMenu::ProcessMessage  // src: COMMONLIB (vtable slot 0x4: UI_MESSAGE_RESULTS ProcessMessage(UIMessage& a_message) override)
 // locals: src: GUESS (confidence: medium) (named from their use)
-// sub_140942b80: InventoryMenu::ProcessMessage
 unsigned int InventoryMenu::ProcessMessage(UIMessage* msg /* src: GUESS (high) */) {
     SKD_FN(140942b80);
     AutoMemContext tag(MC_UI_SYSTEM);

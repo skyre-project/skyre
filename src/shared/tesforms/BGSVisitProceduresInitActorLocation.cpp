@@ -35,7 +35,6 @@ extern "C" char DAT_141836cc8[];
 extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 
 // sub_140496410  name: BGSVisitProceduresInitActorLocation::~BGSVisitProceduresInitActorLocation  // src: LE_MAP (??1BGSVisitProceduresInitActorLocation@@UAE@XZ, matched within its source file (tools: small pool), confidence: medium: score 14.5, gap 13.3)
-// sub_140496410 -- BGSVisitProceduresInitActorLocation dtor: set derived vtable, free the owned object via sub_140450980, null it, reset to the IVisitProcedures base vtable.
 void BGSVisitProceduresInitActorLocation::Destruct() noexcept {
     SKD_FN(140496410);
     BGSVisitProceduresInitActorLocation* self /* src: GUESS (high) */ = this;  // src: GUESS (confidence: low) (read off the code: self -> BGSVisitProceduresInitActorLocation)

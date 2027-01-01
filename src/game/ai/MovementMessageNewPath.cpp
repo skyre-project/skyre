@@ -10,7 +10,7 @@ extern "C" unsigned DAT_143242fc4;
 extern "C" int BSCRC32_GenerateCRC_e2240(void* out, const char* s, int mode);  // 140ce2240
 
 // sub_1411d5a80  name: MovementMessageNewPath::~MovementMessageNewPath  // src: GUESS (confidence: high) (scalar deleting dtor comment; sets vtable, calls base dtor, conditional delete of size 0x18)
-// MovementMessageNewPath scalar deleting dtor: set vptr, base dtor, optional delete(this,0x18).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 MovementMessageNewPath* MovementMessageNewPath::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1411d5a80);
     // Install this class's vtable pointer before running the base destructor.

@@ -227,7 +227,6 @@ void BSTScatterTable::Destruct_140854890() noexcept {
 }
 
 // sub_1414dc2e0  name: BSTScatterTable::BSTScatterTable  // src: GUESS (confidence: medium) (zeroes count/free fields, installs sentinel block DAT_1420d6610, takes MMHeap allocator, nulls entry)
-// sub_1414dc2e0: cloned from sub_1414e2a80 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_1414dc2e0 -- scatter-table constructor (user-flag table, embedded at +8 of its holder): zero capacity/free
 // count and free index, install the sentinel/seed block DAT_1420d6610, take the default heap from the
 // MemoryManager as the table allocator and null the entry array. Returns the holder.

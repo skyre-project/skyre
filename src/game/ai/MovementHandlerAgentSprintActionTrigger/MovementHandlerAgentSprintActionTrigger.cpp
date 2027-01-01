@@ -204,7 +204,6 @@ struct RefGuard_1407a61e0 {
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
 // sub_1407a5a70  name: MovementHandlerAgentSprintActionTrigger::MovementHandlerAgentSprintActionTrigger  // src: FO4_PDB (MovementHandlerAgentSprintActionTrigger::MovementHandlerAgentSprintActionTrigger, exact hash of the masked bytes, unique on both sides)
-// sub_1407a5a70: MovementHandlerAgentSprintActionTrigger ctor (base ctor + vtables + field zeroing), returns this
 MovementHandlerAgentSprintActionTrigger* MovementHandlerAgentSprintActionTrigger::Construct_1407a5a70() {
     SKD_FN(1407a5a70);
     this->Construct();

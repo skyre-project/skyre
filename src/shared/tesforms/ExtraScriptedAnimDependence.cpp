@@ -198,7 +198,6 @@ struct Ref_14018cf90 {
 }
 
 // sub_14017b4a0  name: ExtraScriptedAnimDependence::ExtraScriptedAnimDependence  // src: FO4_PDB (ExtraScriptedAnimDependence::ExtraScriptedAnimDependence, vtref sim 0.73)
-// sub_14017b4a0: cloned from sub_14017b260 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_14017b4a0 -- extra-data object constructor: base fields (next=0, vptr), then two embedded members built by
 // sub_140ce0cb0 (+0x10) and sub_140ce0970 (+0x20). Returns `this`.
 void* ExtraScriptedAnimDependence::Construct() {

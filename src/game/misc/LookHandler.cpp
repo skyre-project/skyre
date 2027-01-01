@@ -145,7 +145,7 @@ extern "C" SixaxisEvent* SixaxisEvent_ctor(char* out, int ctorArg2 /* src: GUESS
 extern "C" char* BSFixedString_MoveAssign(void* dst /* src: GUESS (low) */, void* src /* src: GUESS (low) */);  // 140eb1250
 
 // sub_1407b1bc0  name: LookHandler::~LookHandler  // src: COMMONLIB (vtable slot 0x0: ~LookHandler() override)
-// PlayerInputHandler ctor (base InputEvent at +0x18, member at +0x30), optional deleting dtor with size 0xb8
+// Destroys the object; the caller's flag says whether its memory is freed too.
 LookHandler* LookHandler::DeletingDtor(unsigned int flags) {
     SKD_FN(1407b1bc0);
     BSFixedString_Release(&this->sixaxisEvent.userEvent);

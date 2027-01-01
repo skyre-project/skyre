@@ -165,7 +165,6 @@ extern "C" void NiAVObject_Cull(NiAVObject*, void*, unsigned int);  // 140ee0f30
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
 // sub_1402030e0  name: BGSDecalNode::BGSDecalNode  // src: FO4_PDB (??0BGSDecalNode@@QEAA@XZ, best candidate within its source file (tools: small pool), confidence: medium: score 9.0, 9.0 above the next one)
-// sub_1402030e0: BGSDecalNode constructor
 void* BGSDecalNode::Construct_1402030e0() {
     SKD_FN(1402030e0);
     __assume(this != nullptr);

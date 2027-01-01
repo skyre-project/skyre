@@ -181,7 +181,6 @@ struct MemoryManager;
 // 140cde250
 
 // sub_1405c4030  name: CloakEffect::CloakEffect  // src: FO4_PDB (CloakEffect::CloakEffect, name bridge: our GUESS name, sim 0.91, call graph consistent)
-// CloakEffect ctor: base ctor, zero +0x90, set vftable, return this.
 CloakEffect* CloakEffect::Construct(TESObjectREFR* apCaster /* name src: FO4_PDB */, MagicItem* apSpell /* name src: FO4_PDB */, long long apEffect /* name src: FO4_PDB */) {
     SKD_FN(1405c4030);
     this->ActiveEffect::Construct(apCaster, apSpell, (void*)apEffect);  // src: GUESS (low)
@@ -290,7 +289,7 @@ void CloakEffect::ApplyAreaEffects(float afSecondsElapsed /* name src: FO4_PDB *
 }
 
 // sub_1405c4620  name: CloakEffect::~CloakEffect  // src: COMMONLIB (vtable slot 0x13: virtual ~CloakEffect())
-// Scalar deleting destructor: base dtor, optional sized free (0x98) when flags&1, returns this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 CloakEffect* CloakEffect::DeletingDtor(unsigned int flags) {
     SKD_FN(1405c4620);
     this->Destruct_1405bccd0();

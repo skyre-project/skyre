@@ -11,7 +11,7 @@ extern "C" char DAT_1418c3ac8[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_140449780  name: IAIWorldLocation::`scalar deleting destructor'  // src: LE_MAP (??_GIAIWorldLocation@@UAEPAXI@Z, matched by vtable slot 0x0 of IAIWorldLocation)
-// IAIWorldLocation scalar deleting dtor: set vtable, optional sized delete (flags&1), return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 IAIWorldLocation* IAIWorldLocation::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140449780);
     *(void**)this = IAIWorldLocation_vftable;

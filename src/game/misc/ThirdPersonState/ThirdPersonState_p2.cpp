@@ -291,7 +291,6 @@ long long ThirdPersonState::HandleLookInput(const clib::NiPoint2* a_input /* src
 }
 
 // sub_1408fd210  name: ThirdPersonState::ThirdPersonState  // src: GUESS (confidence: medium) (Constructor storing camera and stateId, setting two vtables; called from HorseCameraState ctor)
-// sub_1408fd210: ThirdPersonState constructor
 ThirdPersonState* ThirdPersonState::Construct(PlayerCamera* camera /* src: GUESS (medium) */, int stateId /* src: GUESS (low) */) {
     SKD_FN(1408fd210);
     // Base-class fields: zeroed header, camera back-pointer, state id.

@@ -9,7 +9,7 @@ extern "C" long long BSTList_NiPointer_bhkEntity_BSTListHeapAllocator_dtor(void*
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_140408a80  name: bhkTrapListener::`scalar deleting destructor'  // src: LE_MAP (??_GbhkTrapListener@@UAEPAXI@Z, matched by vtable slot 0x0 of bhkTrapListener; was: bhkTrapListener::~bhkTrapListener (src: FNV_XBOX_PDB))
-// hkpPhantomListener scalar deleting destructor (sub_140408a80)
+// Destroys the object; the caller's flag says whether its memory is freed too.
 bhkTrapListener* bhkTrapListener::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140408a80);
     // Restore the hkpPhantomListener vtable, run base cleanup, then re-set the outer vtable.

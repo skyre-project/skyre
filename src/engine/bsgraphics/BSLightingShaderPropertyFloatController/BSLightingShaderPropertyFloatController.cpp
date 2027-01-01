@@ -112,7 +112,6 @@ struct Opaque_14157a9d0_arg3;
 struct MemoryManager;
 // 140cde250
 // sub_14157a8f0  name: BSLightingShaderPropertyFloatController::CreateClone  // src: COMMONLIB (slot 0x17 of vtbl_141b4cdb0 (RTTI BSLightingShaderPropertyFloatController) = NiObject::CreateClone in include/RE/N/NiObject.h)
-// BSLightingShaderPropertyFloatController::CreateClone (sub_14157a8f0)
 NiObject* BSLightingShaderPropertyFloatController::CreateClone(void* kCloning /* name src: FO4_PDB */) {
     SKD_FN(14157a8f0);
     BSLightingShaderPropertyFloatController* self = this;

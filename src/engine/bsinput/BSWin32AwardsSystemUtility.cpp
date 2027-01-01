@@ -70,7 +70,7 @@ void* BSWin32AwardsSystemUtility::ClearNewAchievement(int achievementIndex /* sr
 }
 
 // sub_14159f390  name: BSWin32AwardsSystemUtility::~BSWin32AwardsSystemUtility  // src: GUESS (confidence: medium) (scalar deleting dtor shape, bit 0 frees 0x10 bytes)
-// Scalar deleting destructor: tears the object down via sub_14159f0e0, then frees it (size 0x10) when bit 0 of flags is set.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BSWin32AwardsSystemUtility* BSWin32AwardsSystemUtility::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14159f390);
     BSAwardsSystemUtility_dtor(this);  // src: GUESS (low)

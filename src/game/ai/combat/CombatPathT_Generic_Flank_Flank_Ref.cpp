@@ -244,7 +244,6 @@ void CombatPathT_Generic_Flank_Flank_Ref::UpdateState_140894c00() {
     }
 }
 // sub_140894c70  name: CombatPathT<CombatPathRequestGeneric<CombatPathingGoalPolicyFlank,CombatPathingSearchPolicyFlank>,CombatPathDestinationRef>::StartRequest  // src: LE_MAP (by vtable slot, confidence: high: slot 0x9 of CombatPath; the LE vtable of the same class and base has the same number of slots (13) and this function there)
-// sub_140894c70: cloned from sub_1408940d0 (same instruction shape; address references re-pointed by shapeclone.py)
 unsigned int CombatPathT_Generic_Flank_Flank_Ref::RefreshTarget() {
     SKD_FN(140894c70);
     ObjRel g;
@@ -405,7 +404,6 @@ struct CombatPathBase1408950c0 {
 }
 
 // sub_1408950c0  name: CombatPathT<CombatPathRequestGeneric<CombatPathingGoalPolicyFlank,CombatPathingSearchPolicyFlank>,CombatPathDestinationRef>::`scalar deleting destructor'  // src: LE_MAP (??_G?$CombatPathT@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyFlank@@VCombatPathingSearchPolicyFlank@@@@VCombatPathDestinationRef@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$CombatPathT@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyFlank@@VCombatPathingSearchPolicyFlank@@@@VCombatPathDestinationRef@@)
-// sub_1408950c0: CombatPathT dtor (vtable store, member/base dtors, conditional delete of 0x108 bytes)
 // body: MUDCRAB (unmapped/support/Obj8950c0.cpp)
 void* CombatPathT_Generic_Flank_Flank_Ref::Destruct_1408950c0(unsigned int deleteFlags /* src: GUESS (medium) */) noexcept {
     SKD_FN(1408950c0);

@@ -57,7 +57,7 @@ unsigned int SkyrimScript___A0x967a6c5b__FindExactObjectFunctor::sub_1409c0b50(c
 }
 
 // sub_1409c0c00  name: SkyrimScript::`anonymous namespace'::FindExactObjectFunctor::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BSScript::IForEachScriptObjectFunctor; the LE vtable of the class has the same number of slots and this function there; 1 of 1 other sourced functions in this slot have the name)
-// sub_1409c0c00: deleting-dtor shape; tears down this+8 and base, frees via sub_1415a743c(this,0x18) if a2&1.
+// sub_1409c0c00: Destroys the object; the caller's flag says whether its memory is freed too.
 SkyrimScript___A0x967a6c5b__FindExactObjectFunctor* SkyrimScript___A0x967a6c5b__FindExactObjectFunctor::Destruct_1409c0c00(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1409c0c00);
     // this+8 is a BSFixedString member; sub_140eb1100 is BSFixedString::Release

@@ -11,7 +11,7 @@ extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);  // 140ce11f0
 
 // sub_1406dabd0  name: Actor::ForEachSpellVisitor::`scalar deleting destructor'  // src: LE_MAP (??_GForEachSpellVisitor@Actor@@UAEPAXI@Z, matched by vtable slot 0x0 of Actor::ForEachSpellVisitor)
-// sub_1406dabd0: Actor::ForEachSpellVisitor scalar deleting dtor (vptr store, conditional free of 8 bytes)
+// sub_1406dabd0: Destroys the object; the caller's flag says whether its memory is freed too.
 Actor__ForEachSpellVisitor* Actor__ForEachSpellVisitor::Destruct_1406dabd0(char flags /* src: GUESS (high) bit 0 = free storage */) {
     SKD_FN(1406dabd0);
     *((void**)this) = Actor_ForEachSpellVisitor_vftable;

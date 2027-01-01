@@ -202,7 +202,6 @@ extern "C" int DAT_14324fda0;
 extern "C" char DAT_14324fd98[];
 
 // sub_1407a3b70  name: MovementHandlerAgentPlayerControls::MovementHandlerAgentPlayerControls  // src: LE_MAP (??0MovementHandlerAgentPlayerControls@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// MovementHandlerAgentPlayerControls ctor: base ctor, 3 vptrs, sub-object at +0x30, default fields.
 MovementHandlerAgentPlayerControls* MovementHandlerAgentPlayerControls::Construct_1407a3b70() {
     SKD_FN(1407a3b70);
     this->Construct();
@@ -220,7 +219,6 @@ MovementHandlerAgentPlayerControls* MovementHandlerAgentPlayerControls::Construc
 }
 
 // sub_1407a3c00  name: MovementHandlerAgentPlayerControls::~MovementHandlerAgentPlayerControls  // src: LE_MAP (??1MovementHandlerAgentPlayerControls@@UAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_1407a3c00: MovementHandlerAgentPlayerControls dtor (vtable reset, member release, tail-call base dtor)
 long long MovementHandlerAgentPlayerControls::Destruct_1407a3c00() {
     SKD_FN(1407a3c00);
     // reset vtable and the two secondary interface vtables to the base layout
@@ -572,7 +570,7 @@ void MovementHandlerAgentPlayerControls::SetInputType(int aeInputType /* name sr
 }
 
 // sub_1407a4d90  name: MovementHandlerAgentPlayerControls::`scalar deleting destructor'  // src: LE_MAP (??_GMovementHandlerAgentPlayerControls@@UAEPAXI@Z, matched by vtable slot 0x0 of MovementHandlerAgentPlayerControls)
-// MovementHandlerAgentPlayerControls scalar deleting destructor (sub_1407a4d90).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 MovementHandlerAgentPlayerControls* MovementHandlerAgentPlayerControls::DeletingDtor(unsigned int freeSelf /* src: GUESS (medium) */) {
     SKD_FN(1407a4d90);
     (*(void**)this) = MovementHandlerAgentPlayerControls_vftable;

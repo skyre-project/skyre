@@ -7,7 +7,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" char DAT_1417e5f20[];
 
 // sub_14017dc20  name: ExtraStartingWorldOrCell::~ExtraStartingWorldOrCell  // src: COMMONLIB (vtable slot 0x0: virtual ~ExtraStartingWorldOrCell())
-// BSExtraData scalar deleting destructor: set vftable, optionally free (size 0x18), return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 void* ExtraStartingWorldOrCell::DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */) {
     SKD_FN(14017dc20);
     ExtraStartingWorldOrCell* self /* src: GUESS (high) */ = this;

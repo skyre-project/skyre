@@ -441,7 +441,7 @@ void Atmosphere::Update(Sky* sky, float arg2) {
 }
 
 // sub_14040bc50  name: Atmosphere::~Atmosphere  // src: COMMONLIB (vtable slot 0x0: virtual ~Atmosphere())
-// sub_14040bc50: scalar deleting destructor wrapper (dtor, then optional sized free of 0x38 bytes)
+// sub_14040bc50: Destroys the object; the caller's flag says whether its memory is freed too.
 Atmosphere* Atmosphere::DeletingDtor(unsigned int flags) {
     SKD_FN(14040bc50);
     this->Destruct();

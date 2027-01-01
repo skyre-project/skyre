@@ -938,7 +938,7 @@ void MainMenu::Destruct() {
 }
 
 // sub_1409581e0  name: MainMenu::AdvanceMovie  // src: COMMONLIB (vtable slot 0x5: void AdvanceMovie(float a_interval, std::uint32_t a_currentTime) override)
-// sub_1409581e0: conditional VKB text-entry notification dispatch, then tail-calls sub_140605a40.
+// sub_1409581e0: Updates the menu and starts the main menu music when it is not playing.
 void MainMenu::AdvanceMovie(float interval /* src: GUESS (high) */, uint32_t currentTime /* src: GUESS (high) */) {
     SKD_FN(1409581e0);
     this->IMenu::AdvanceMovie(interval, currentTime);
@@ -968,7 +968,7 @@ void MainMenu::AdvanceMovie(float interval /* src: GUESS (high) */, uint32_t cur
 }
 
 // sub_140958690  name: MainMenu::Accept  // src: COMMONLIB (vtable slot 0x1: void Accept(CallbackProcessor* a_processor) override)
-// sub_140958690: registers MainMenu FxDelegateHandler callbacks with Scaleform CallbackProcessor
+// sub_140958690: Registers the menu's Scaleform callbacks.
 void MainMenu::Accept(FxDelegateHandler__CallbackProcessor* a2__p) {
     SKD_FN(140958690);
     CallbackProcessor* a2 = (CallbackProcessor*)a2__p;
@@ -1003,7 +1003,7 @@ void MainMenu::Accept(FxDelegateHandler__CallbackProcessor* a2__p) {
 
 // sub_140959f90  name: MainMenu::ProcessMessage  // src: COMMONLIB (vtable slot 0x4: UI_MESSAGE_RESULTS ProcessMessage(UIMessage& a_message) override)
 // locals: src: GUESS (confidence: medium) (named from their use)
-// sub_140959f90: main-menu (press-start / login) UI message handler, switch on the message type (msg+8).
+// sub_140959f90: Handles the interface messages of the main menu.
 unsigned MainMenu::ProcessMessage_140959f90(UIMessage* msg /* src: GUESS (high) */) {
     SKD_FN(140959f90);
     switch (msg->type) {
@@ -1218,7 +1218,7 @@ unsigned MainMenu::ProcessMessage_140959f90(UIMessage* msg /* src: GUESS (high) 
 }
 
 // sub_14095c490  name: MainMenu::ProcessStartButtonPress  // src: GUESS (confidence: medium) (called from MainMenu::ProcessMessage; checks pending start flag, shows the "$SKY10_UPDATE_REQUIRED" )
-// sub_14095c490: checks creation club update status on start button press and dispatches UI message / GFx response
+// sub_14095c490: Handles the press of the start button on the title screen.
 void MainMenu::ProcessStartButtonPress() {
     SKD_FN(14095c490);
     // this[0x6e]: pending start-button flag, cleared after dispatch
@@ -1410,7 +1410,7 @@ LABEL_8:
 }
 
 // sub_140958de0  name: MainMenu::CONTINUE  // src: EXE (FxDelegate callback "CONTINUE" registered by sub_140958690, vtable slot of that class)
-// sub_140958de0: dispatches Scaleform FxResponseArgs<1>("ConfirmContinue") when continue is available
+// sub_140958de0: Asks for confirmation before continuing the most recent save, when there is one.
 // static
 void MainMenu::CONTINUE() {
     SKD_FN(140958de0);
@@ -1430,7 +1430,7 @@ void MainMenu::CONTINUE() {
 }
 
 // sub_1409598c0  name: MainMenu::DoDeleteSaveUISanityCheck  // src: EXE (FxDelegate callback "DoDeleteSaveUISanityCheck" registered by sub_140958690, vtable slot of that class)
-// sub_1409598c0: sends "OnDeleteSaveUISanityCheck" FxResponseArgs<2> to UI movie
+// sub_1409598c0: Tells the movie whether there are saves left after a deletion.
 // static
 void MainMenu::DoDeleteSaveUISanityCheck() {
     SKD_FN(1409598c0);
@@ -1443,7 +1443,7 @@ void MainMenu::DoDeleteSaveUISanityCheck() {
 }
 
 // sub_140959af0  name: MainMenu::ChangeUser  // src: EXE (FxDelegate callback "ChangeUser" registered by sub_140958690, vtable slot of that class)
-// sub_140959af0: calls sub_141598ef0 then sub_141599400 on its result, then sets byte [DAT_1431dfd78+0x83]=1.
+// sub_140959af0: Opens the user selection of the system and notes it in the menu controls.
 // static
 void MainMenu::ChangeUser() {
     SKD_FN(140959af0);
@@ -1454,7 +1454,7 @@ void MainMenu::ChangeUser() {
 }
 
 // sub_140959b20  name: MainMenu::MOD  // src: EXE (FxDelegate callback "MOD" registered by sub_140958690, vtable slot of that class)
-// sub_140959b20: if sub_14095b410() is false, run the init sequence (sub_1401b47f0, sub_140cc9ee0, store word/byte/dword globals); else return the first call's result.
+// sub_140959b20: Opens the Creations menu and fades out the main menu music.
 // static
 __int64 MainMenu::MOD() {
     SKD_FN(140959b20);
@@ -1505,7 +1505,7 @@ void MainMenu::LoadLogoMovie() {
 
 // sub_140959310  name: MainMenu::LoadDLC  // src: EXE (FxDelegate callback "LoadDLC" registered by sub_140958690, vtable slot of that class)
 // locals: src: GUESS (confidence: medium) (named from their use)
-// sub_140959310: populates DLC ESM names into Scaleform array and sends FxResponseArgs<2>
+// sub_140959310: Sends the list of plugins to the movie.
 void MainMenu::LoadDLC() {
     SKD_FN(140959310);
     Struct_14117a8a0* delegateArgs = (Struct_14117a8a0*)this;

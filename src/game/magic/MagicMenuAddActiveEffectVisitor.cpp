@@ -27,7 +27,6 @@ extern "C" char DAT_1420bb248[];
 extern "C" char DAT_1420bb24c[];
 
 // sub_1409555c0  name: MagicMenuAddActiveEffectVisitor::MagicMenuAddActiveEffectVisitor  // src: GUESS (confidence: medium) (sets vtable at entry, zeroes members, builds a string buffer; called from RebuildAddSpellList)
-// sub_1409555c0: MagicMenuAddActiveEffectVisitor constructor
 MagicMenuAddActiveEffectVisitor* MagicMenuAddActiveEffectVisitor::Construct(void* target /* src: GUESS (low) */, void* owner /* src: GUESS (low) */) {
     SKD_FN(1409555c0);
     Struct_1409555c0_self* self /* src: GUESS (high) */ = (Struct_1409555c0_self*)this;

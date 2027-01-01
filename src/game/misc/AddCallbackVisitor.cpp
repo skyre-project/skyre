@@ -21,7 +21,7 @@ struct Hold {
 }
 
 // sub_14117b210  name: AddCallbackVisitor::~AddCallbackVisitor  // src: COMMONLIB (vtable slot 0x0: ~AddCallbackVisitor() override = default)
-// sub_14117b210: FxDelegateHandler::CallbackProcessor scalar deleting dtor (vtbl store, optional free of 0x18 bytes, returns this)
+// sub_14117b210: Destroys the object; the caller's flag says whether its memory is freed too.
 AddCallbackVisitor* AddCallbackVisitor::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(14117b210);
     *((void**)this) = FxDelegateHandler_CallbackProcessor_vftable;

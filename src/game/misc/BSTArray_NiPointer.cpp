@@ -38,7 +38,6 @@ struct Owner : Pad, Cnt {
 }
 
 // sub_1404de8d0  name: BSTArray_NiPointer::~BSTArray_NiPointer  // src: GUESS (confidence: medium) (walks element array releasing each NiPointer, frees storage via sub_140ce11f0, then runs base dtor)
-// sub_1404de8d0: cloned from sub_1404c3790 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_1404de8d0 -- array owner dtor: release each NiPointer (refcount +8, vf0(p,1)), free storage, count=0; then base-subobject (+0x18) dtor
 void BSTArray_NiPointer::Destruct_1404de8d0() {
     SKD_FN(1404de8d0);

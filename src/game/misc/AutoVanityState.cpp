@@ -168,7 +168,7 @@ void AutoVanityState::GetTranslation(void* passThrough__p /* src: GUESS (low) fo
 }
 
 // sub_1408fc4b0  name: AutoVanityState::~AutoVanityState  // src: COMMONLIB (vtable slot 0x0: ~AutoVanityState() override)
-// sub_1408fc4b0: deleting-dtor style wrapper; base teardown, optional sized free (size 0x28), returns this
+// sub_1408fc4b0: Destroys the object; the caller's flag says whether its memory is freed too.
 AutoVanityState* AutoVanityState::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1408fc4b0);
     TESCameraState_dtor_f3750(this);  // src: GUESS (low)

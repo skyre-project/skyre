@@ -175,7 +175,6 @@ RunActionAnimationLoadedCallback* RunActionAnimationLoadedCallback::TESActionDat
 }
 
 // sub_14071ca10  name: RunActionAnimationLoadedCallback::~RunActionAnimationLoadedCallback  // src: GUESS (confidence: medium) (resets vptr to derived then base, releases two members, matches the dtor pattern in the provided com)
-// RunActionAnimationLoadedCallback dtor: vptr reset, two member releases, base vptr.
 void** RunActionAnimationLoadedCallback::Destruct() {
     SKD_FN(14071ca10);
     void** obj /* src: GUESS (high) */ = (void**)this;
@@ -200,7 +199,7 @@ void** RunActionAnimationLoadedCallback::Destruct() {
 }
 
 // sub_14071d220  name: RunActionAnimationLoadedCallback::`scalar deleting destructor'  // src: LE_MAP (??_GRunActionAnimationLoadedCallback@@UAEPAXI@Z, matched by vtable slot 0x0 of RunActionAnimationLoadedCallback)
-// RunActionAnimationLoadedCallback deleting dtor: resets vtables, releases two refcounted members, frees when a2&1.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 RunActionAnimationLoadedCallback* RunActionAnimationLoadedCallback::DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */) {
     SKD_FN(14071d220);
     RunActionAnimationLoadedCallback* self = this;  // src: GUESS (high)

@@ -33,7 +33,7 @@ char DisableCharacterPitchHandler::executeHandler(Opaque_1407cf1a0_obj* obj /* s
 }
 
 // sub_1407d3d00  name: DisableCharacterPitchHandler::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IHandlerFunctor<Actor,BSFixedStringCI>; the LE vtable of the class has the same number of slots and this function there; 21 of 21 other sourced functions in this slot have the name)
-// IHandlerFunctor<Actor,BSFixedStringCI> scalar deleting destructor (vtable store, optional sized delete of 0x10 bytes)
+// Destroys the handler; the caller's flag says whether its memory is freed too.
 DisableCharacterPitchHandler* DisableCharacterPitchHandler::DeletingDtor(unsigned int flags) {
     SKD_FN(1407d3d00);
     // Store the functor's vtable pointer into the first slot.

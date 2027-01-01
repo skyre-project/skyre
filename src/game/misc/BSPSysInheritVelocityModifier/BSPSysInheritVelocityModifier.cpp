@@ -152,7 +152,6 @@ bool BSPSysInheritVelocityModifier::IsEqual(float* apObject /* name src: FO4_PDB
 }
 
 // sub_140fbfec0  name: BSPSysInheritVelocityModifier::BSPSysInheritVelocityModifier  // src: FO4_PDB (BSPSysInheritVelocityModifier::BSPSysInheritVelocityModifier, name bridge: our GUESS name, sim 0.84, call graph consistent)
-// sub_140fbfec0: BSPSysInheritVelocityModifier ctor (base init, vtable, default fields); returns this
 BSPSysInheritVelocityModifier* BSPSysInheritVelocityModifier::Construct() {
     SKD_FN(140fbfec0);
     Opaque_140fbfec0_baseArg* baseArg = (Opaque_140fbfec0_baseArg*)InputEvent_QUserEvent_7eed0();  // src: GUESS (low) (value passed to base init)

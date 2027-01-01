@@ -7,7 +7,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" char DAT_141930e28[];
 
 // sub_1407a6a20  name: AutoRegisterFactory<BSTDerivedCreator<MovementMessageActorCollision,MovementMessage>,BSTSmartPointerPathingFactoryManager<MovementMessage,64> >::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterFactory<BSTDerivedCreator<MovementMessageActorCollision,MovementMessage>,BSTSmartPointerPathingFactoryManager<MovementMessage,64> >::`scalar deleting destructor', vtable sim 0.73)
-// IBSTCreator<MovementMessage> scalar deleting dtor: set vptr, free this (size 8) if flag bit0 set, return this.
+// Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterFactory* AutoRegisterFactory::DeletingDtor_MovementMessageActorCollision(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1407a6a20);
     *((void**)this) = IBSTCreator_MovementMessage_vftable;
@@ -27,7 +27,7 @@ AutoRegisterFactory* AutoRegisterFactory::DeletingDtor_MovementMessageMovementTy
 }
 
 // sub_1412170e0  name: AutoRegisterFactory<BSTDerivedCreator<MovementMessageActivateDoor,MovementMessage>,BSTSmartPointerPathingFactoryManager<MovementMessage,64> >::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterFactory<BSTDerivedCreator<MovementMessageActivateDoor,MovementMessage>,BSTSmartPointerPathingFactoryManager<MovementMessage,64> >::`scalar deleting destructor', vtable sim 0.73)
-// sub_1412170e0: scalar deleting dtor for IBSTCreator<MovementMessage>; sets vtable, frees via sub_1415a743c if (a2&1)
+// sub_1412170e0: Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterFactory* AutoRegisterFactory::DeletingDtor_MovementMessageActivateDoor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1412170e0);
     // Reset the vtable pointer to the base IBSTCreator vtable before freeing.
@@ -39,7 +39,7 @@ AutoRegisterFactory* AutoRegisterFactory::DeletingDtor_MovementMessageActivateDo
 }
 
 // sub_141217b00  name: AutoRegisterFactory<BSTDerivedCreator<MovementMessageWarpToLocation,MovementMessage>,BSTSmartPointerPathingFactoryManager<MovementMessage,64> >::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterFactory<BSTDerivedCreator<MovementMessageWarpToLocation,MovementMessage>,BSTSmartPointerPathingFactoryManager<MovementMessage,64> >::`scalar deleting destructor', vtable sim 0.73)
-// sub_141217b00: scalar deleting dtor for IBSTCreator<MovementMessage>; sets vptr, frees via sized delete if flag bit 0.
+// sub_141217b00: Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterFactory* AutoRegisterFactory::DeletingDtor_MovementMessageWarpToLocation(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(141217b00);
     // Reset the vptr to the IBSTCreator<MovementMessage> vtable before freeing.
@@ -50,7 +50,7 @@ AutoRegisterFactory* AutoRegisterFactory::DeletingDtor_MovementMessageWarpToLoca
 }
 
 // sub_141217f30  name: AutoRegisterFactory<BSTDerivedCreator<MovementMessageWarpToMultiple,MovementMessage>,BSTSmartPointerPathingFactoryManager<MovementMessage,64> >::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterFactory<BSTDerivedCreator<MovementMessageWarpToMultiple,MovementMessage>,BSTSmartPointerPathingFactoryManager<MovementMessage,64> >::`scalar deleting destructor', vtable sim 0.73)
-// IBSTCreator<MovementMessage> scalar deleting dtor: set vptr, optionally free (size 8).
+// Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterFactory* AutoRegisterFactory::DeletingDtor_MovementMessageWarpToMultiple(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(141217f30);
     *((void**)this) = IBSTCreator_MovementMessage_vftable;
@@ -79,7 +79,7 @@ AutoRegisterFactory* AutoRegisterFactory::DeletingDtor_MovementMessagePlayIdle(u
 }
 
 // sub_14121ac90  name: AutoRegisterFactory<BSTDerivedCreator<MovementMessageFreezeDirection,MovementMessage>,BSTSmartPointerPathingFactoryManager<MovementMessage,64> >::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterFactory<BSTDerivedCreator<MovementMessageFreezeDirection,MovementMessage>,BSTSmartPointerPathingFactoryManager<MovementMessage,64> >::`scalar deleting destructor', vtable sim 0.73)
-// sub_14121ac90: MovementMessage-style scalar deleting dtor (set vptr; if (flags&1) free(this, 8); return this)
+// sub_14121ac90: Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterFactory* AutoRegisterFactory::DeletingDtor_MovementMessageFreezeDirection(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(14121ac90);
     (*(void**)this) = IBSTCreator_MovementMessage_vftable;
@@ -101,7 +101,7 @@ AutoRegisterFactory* AutoRegisterFactory::DeletingDtor_MovementMessageSetStaticP
 }
 
 // sub_14121b220  name: AutoRegisterFactory<BSTDerivedCreator<MovementMessageJump,MovementMessage>,BSTSmartPointerPathingFactoryManager<MovementMessage,64> >::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterFactory<BSTDerivedCreator<MovementMessageJump,MovementMessage>,BSTSmartPointerPathingFactoryManager<MovementMessage,64> >::`scalar deleting destructor', vtable sim 0.73)
-// IBSTCreator<MovementMessage> scalar deleting dtor: set vptr, conditionally free (size 8).
+// Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterFactory* AutoRegisterFactory::DeletingDtor_MovementMessageJump(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(14121b220);
     *((void**)this) = IBSTCreator_MovementMessage_vftable;
@@ -111,7 +111,7 @@ AutoRegisterFactory* AutoRegisterFactory::DeletingDtor_MovementMessageJump(unsig
 }
 
 // sub_141237270  name: AutoRegisterFactory<BSTDerivedCreator<MovementMessageNewPath,MovementMessage>,BSTSmartPointerPathingFactoryManager<MovementMessage,64> >::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterFactory<BSTDerivedCreator<MovementMessageNewPath,MovementMessage>,BSTSmartPointerPathingFactoryManager<MovementMessage,64> >::`scalar deleting destructor', vtable sim 0.73)
-// IBSTCreator<MovementMessage> scalar deleting dtor: set vptr, free if (flags&1) with size 8, return this
+// Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterFactory* AutoRegisterFactory::DeletingDtor_MovementMessageNewPath(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(141237270);
     *(void**)this = IBSTCreator_MovementMessage_vftable;
@@ -121,7 +121,7 @@ AutoRegisterFactory* AutoRegisterFactory::DeletingDtor_MovementMessageNewPath(un
 }
 
 // sub_1412373c0  name: AutoRegisterFactory<BSTDerivedCreator<MovementMessagePathComplete,MovementMessage>,BSTSmartPointerPathingFactoryManager<MovementMessage,64> >::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterFactory<BSTDerivedCreator<MovementMessagePathComplete,MovementMessage>,BSTSmartPointerPathingFactoryManager<MovementMessage,64> >::`scalar deleting destructor', vtable sim 0.73)
-// sub_1412373c0: scalar deleting dtor for IBSTCreator<MovementMessage> (sets vtable, conditional sized free, returns this)
+// sub_1412373c0: Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterFactory* AutoRegisterFactory::DeletingDtor_MovementMessagePathComplete(unsigned int flags) {
     SKD_FN(1412373c0);
     *(void**)this = IBSTCreator_MovementMessage_vftable;

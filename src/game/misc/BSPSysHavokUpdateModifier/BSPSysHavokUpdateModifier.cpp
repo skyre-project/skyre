@@ -234,7 +234,6 @@ bool BSPSysHavokUpdateModifier::IsEqual(NiObject* other__p /* src: GUESS (low) *
 }
 
 // sub_140f9dbe0  name: BSPSysHavokUpdateModifier::BSPSysHavokUpdateModifier  // src: FO4_PDB (BSPSysHavokUpdateModifier::BSPSysHavokUpdateModifier, Diaphora partial match (Local affinity, ratio 0.775), agrees with candidate rank 1)
-// sub_140f9dbe0: BSPSysHavokUpdateModifier ctor -- base ctor, set vptr, zero +0x48/+0x50, return this
 BSPSysHavokUpdateModifier* BSPSysHavokUpdateModifier::Construct() {
     SKD_FN(140f9dbe0);
     this->Construct_140fa1b60((const char*)BSPSysHavokUpdateModifier_HavokUpdateModTagS);
@@ -246,7 +245,6 @@ BSPSysHavokUpdateModifier* BSPSysHavokUpdateModifier::Construct() {
 }
 
 // sub_140f9dc20  name: BSPSysHavokUpdateModifier::~BSPSysHavokUpdateModifier  // src: FO4_PDB (BSPSysHavokUpdateModifier::~BSPSysHavokUpdateModifier, Diaphora partial match (Local affinity, ratio 0.728), agrees with candidate rank 1)
-// BSPSysHavokUpdateModifier dtor: release +0x48 and +0x50 members, tail-call base dtor.
 void BSPSysHavokUpdateModifier::Destruct() {
     SKD_FN(140f9dc20);
     (*(void**)this) = BSPSysHavokUpdateModifier_vftable;
@@ -352,7 +350,7 @@ void BSPSysHavokUpdateModifier::ProcessClone(long long extra__p /* src: GUESS (l
 }
 
 // sub_140f9e330  name: BSPSysHavokUpdateModifier::`scalar deleting destructor'  // src: LE_MAP (??_GBSPSysHavokUpdateModifier@@UAEPAXI@Z, matched by vtable slot 0x0 of BSPSysHavokUpdateModifier)
-// sub_140f9e330: BSPSysHavokUpdateModifier deleting destructor (clears vptr, releases +0x48 and +0x50, optional free of 0x58 bytes).
+// sub_140f9e330: Destroys the object; the caller's flag says whether its memory is freed too.
 BSPSysHavokUpdateModifier* BSPSysHavokUpdateModifier::DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */) {
     SKD_FN(140f9e330);
     (*(const BSPSysHavokUpdateModifier_vtbl**)this) = (const BSPSysHavokUpdateModifier_vtbl*)BSPSysHavokUpdateModifier_vftable;
@@ -403,7 +401,6 @@ void BSPSysHavokUpdateModifier::SetCollisionObjectHandler(void* apHandler /* nam
 }
 
 // sub_140f9e2c0  name: BSPSysHavokUpdateModifier::~BSPSysHavokUpdateModifier  // src: LE_MAP (??1BSPSysHavokUpdateModifier@@UAE@XZ, best candidate within its source file (tools: small pool), confidence: medium: score 10.3, 2.2 above the next one)
-// sub_140f9e2c0: NiTArray<NiPointer<NiAVObject>> dtor body (vftable store, element array free, tail-call base dtor).
 void BSPSysHavokUpdateModifier::Destruct_140f9e2c0() {
     SKD_FN(140f9e2c0);
     NiPSysMeshUpdateModifier* self = (NiPSysMeshUpdateModifier*)this;

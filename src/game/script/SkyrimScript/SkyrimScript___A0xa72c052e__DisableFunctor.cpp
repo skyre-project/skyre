@@ -171,7 +171,6 @@ done:
 }
 
 // sub_140a50510  name: SkyrimScript::`anonymous namespace'::DisableFunctor::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of SkyrimScript::DelayFunctor; the LE vtable of the class has the same number of slots and this function there; 8 of 8 other sourced functions in this slot have the name)
-// Release refcounted member at +0x20, base dtor sub_1409b2650, conditional free (size 0x28) when flag bit0 set; returns this.
 // body: MUDCRAB (leaves/BaseSmartPtrDeletingDtor.cpp)
 SkyrimScript___A0xa72c052e__DisableFunctor* SkyrimScript___A0xa72c052e__DisableFunctor::Destruct_140a50510(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140a50510);

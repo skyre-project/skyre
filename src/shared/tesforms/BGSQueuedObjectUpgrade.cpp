@@ -182,7 +182,6 @@ __forceinline SubEntry* GetEntry(const Inner* p, uint32_t i) {
 }
 
 // sub_14051ae70  name: BGSQueuedObjectUpgrade::BGSQueuedObjectUpgrade  // src: GUESS (confidence: medium) (placement-new wrapper calling ctor that sets vtable, owner pointer, and processes owner+0x30 entry a)
-// sub_14051ae70: BGSQueuedObjectUpgrade constructor
 void* BGSQueuedObjectUpgrade::Construct(char* apNode /* name src: FO4_PDB */) {
     SKD_FN(14051ae70);
     BGSQueuedObjectUpgrade_14051ae70* self = (BGSQueuedObjectUpgrade_14051ae70*)this;

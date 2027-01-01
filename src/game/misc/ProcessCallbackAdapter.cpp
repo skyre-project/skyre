@@ -11,7 +11,7 @@ extern "C" void sub_140721a10(void* a);
 extern "C" __int64 sub_140721a30(char* a);
 
 // sub_1406bc830  name: ProcessCallbackAdapter::`scalar deleting destructor'  // src: LE_MAP (??_GProcessCallbackAdapter@@UAEPAXI@Z, matched by vtable slot 0x0 of ProcessCallbackAdapter)
-// Scalar deleting dtor for IAnimationSetCallbackFunctor: set vptr, optionally free 0x10-byte object.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 ProcessCallbackAdapter* ProcessCallbackAdapter::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1406bc830);
     *(void**)this = IAnimationSetCallbackFunctor_vftable;

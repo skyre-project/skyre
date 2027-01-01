@@ -389,7 +389,6 @@ BSEffectShaderProperty* BSEffectShaderProperty::Construct_141529a00() {
 }
 
 // sub_141529a80  name: BSEffectShaderProperty::~BSEffectShaderProperty  // src: EXE (RTTI BSEffectShaderProperty; destructor stores vtbl_141b40608)
-// BSEffectShaderProperty::~BSEffectShaderProperty: resets vtable, releases +0x70 holder and +0x90 member, tail-calls base dtor.
 void** BSEffectShaderProperty::Destruct() {
     SKD_FN(141529a80);
     (*(void**)this) = BSEffectShaderProperty_vftable;
@@ -647,7 +646,7 @@ short BSEffectShaderProperty::Unk_3B(void* param2 /* src: GUESS (low) */, void* 
 }
 
 // sub_14152acd0  name: BSEffectShaderProperty::~BSEffectShaderProperty  // src: COMMONLIB (vtable slot 0x0: ~BSEffectShaderProperty() override)
-// BSEffectShaderProperty scalar deleting destructor (sub_14152acd0)
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BSEffectShaderProperty* BSEffectShaderProperty::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(14152acd0);
     (*(void**)this) = BSEffectShaderProperty_vftable;

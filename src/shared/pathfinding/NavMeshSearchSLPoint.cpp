@@ -267,7 +267,7 @@ bool NavMeshSearchSLPoint::IsGoalNode(char* apNode /* name src: FO4_PDB */) {
 }
 
 // sub_1404f2060  name: NavMeshSearchSLPoint::`scalar deleting destructor'  // src: LE_MAP (??_GNavMeshSearchSLPoint@@UAEPAXI@Z, matched by vtable slot 0x0 of NavMeshSearchSLPoint)
-// sub_1404f2060: NavMeshSearchSLPoint scalar deleting dtor (vtable store, base dtor, optional free of 0x1f8 bytes)
+// sub_1404f2060: Destroys the object; the caller's flag says whether its memory is freed too.
 NavMeshSearchSLPoint* NavMeshSearchSLPoint::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1404f2060);
     // Reset the vtable pointer to this class before running the base destructor.

@@ -150,7 +150,7 @@ void BGSEntryPointFunctionDataBooleanGraphVariable::ApplyOnAdd(char* apOwner /* 
 }
 
 // sub_14038ec30  name: BGSEntryPointFunctionDataBooleanGraphVariable::`scalar deleting destructor'  // src: LE_MAP (??_GBGSEntryPointFunctionDataBooleanGraphVariable@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSEntryPointFunctionDataBooleanGraphVariable)
-// BGSEntryPointFunctionData scalar deleting dtor: sets vptr, runs member dtor at +8, optionally frees 0x18 bytes.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BGSEntryPointFunctionDataBooleanGraphVariable* BGSEntryPointFunctionDataBooleanGraphVariable::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14038ec30);
     FreeBlockAndNull((void**)this + 1);  // src: GUESS (low)

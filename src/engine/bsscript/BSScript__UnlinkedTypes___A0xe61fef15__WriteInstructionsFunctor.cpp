@@ -92,7 +92,7 @@ LABEL_14:
 }
 
 // sub_1414dcbc0  name: BSScript::UnlinkedTypes::`anonymous namespace'::WriteInstructionsFunctor::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BSScript::UnlinkedTypes::InstructionStream::InstructionFunctor; the LE vtable of the class has the same number of slots and this function there; 2 of 2 other sourced functions in this slot have the name)
-// Scalar deleting destructor for BSScript::UnlinkedTypes::InstructionStream::InstructionFunctor (vtable DAT_141b2d200, size 0x28).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 void** BSScript__UnlinkedTypes___A0xe61fef15__WriteInstructionsFunctor::Destruct_1414dcbc0(char flags /* src: GUESS (high) */) {
     SKD_FN(1414dcbc0);
     BSScript__UnlinkedTypes___A0xe61fef15__riteInstructionsFunctor* self /* src: GUESS (high) */ = (BSScript__UnlinkedTypes___A0xe61fef15__riteInstructionsFunctor*)this;

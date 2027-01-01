@@ -425,7 +425,7 @@ LABEL_9: {
 }
 
 // sub_140cdc8e0  name: BSXAudio2DataSrc::~BSXAudio2DataSrc  // src: COMMONLIB (vtable slot 0x0: ~BSXAudio2DataSrc() override)
-// sub_140cdc8e0: deleting-dtor style - base cleanup, optional sized free (size 0xC0) when flag bit0 set; returns this
+// sub_140cdc8e0: Destroys the object; the caller's flag says whether its memory is freed too.
 BSXAudio2DataSrc* BSXAudio2DataSrc::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(140cdc8e0);
     this->Destruct();

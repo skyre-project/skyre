@@ -109,7 +109,7 @@ unsigned int CombatPathT_WeightedMultiGoal_Refs::IsPathValid() {
     return (unsigned int)(unsigned char)(lookupOk);
 }
 // sub_1408eb4d0  name: CombatPathT<CombatPathRequestWeightedMultiGoal,CombatPathDestinationRefs>::`scalar deleting destructor'  // src: LE_MAP (??_G?$CombatPathT@VCombatPathRequestWeightedMultiGoal@@VCombatPathDestinationRefs@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$CombatPathT@VCombatPathRequestWeightedMultiGoal@@VCombatPathDestinationRefs@@)
-// Scalar deleting dtor for CombatPathT<CombatPathRequestWeightedMultiGoal,CombatPathDestinationRefs>; frees 0xA0 bytes when flag bit0 set.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 void* CombatPathT_WeightedMultiGoal_Refs::Destruct_1408eb4d0(char flags /* src: GUESS (medium) */) {
     SKD_FN(1408eb4d0);
     *(void**)this = CombatPathT_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs_vftable;

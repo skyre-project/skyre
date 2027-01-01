@@ -599,7 +599,7 @@ struct DtorBody1410b34b0 : DtorBase1410b34b0 {
 }
 
 // sub_1410b34b0  name: bhkMoppBvTreeShape::~bhkMoppBvTreeShape  // src: FNV_XBOX_PDB (vtable slot 0x0 of bhkMoppBvTreeShape, by order between named slots)
-// bhkMoppBvTreeShape scalar deleting destructor: vtable reset, base/member cleanup, optional free(0x28).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 // body: MUDCRAB (unmapped/support/BhkMoppBvTreeShape_10b34b0.cpp)
 bhkMoppBvTreeShape* bhkMoppBvTreeShape::DeletingDtor_1410b34b0(unsigned int deleteFlags /* src: GUESS (medium) */) noexcept {
     SKD_FN(1410b34b0);

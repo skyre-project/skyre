@@ -7,7 +7,7 @@ extern "C" char DAT_1419350d0[];
 extern "C" char vtbl_141a23be0[];
 
 // sub_140cfa500  name: CharEvent::~CharEvent  // src: COMMONLIB (vtable slot 0x0: ~CharEvent() override)
-// InputEvent scalar deleting destructor: set vtable, optional sized free (0x20), return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 CharEvent* CharEvent::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(140cfa500);
     *(void**)this = InputEvent_vftable;

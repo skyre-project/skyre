@@ -6,7 +6,7 @@ extern "C" char DAT_1419141d8[];
 extern "C" void* DAT_1432309c0;
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
-// Sets the vtable-like first slot, then frees the 0x10-byte object when bit 0 of flags is set.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 extern "C" _A0xd351a927__MainCullingCamera* sub_140661e60(_A0xd351a927__MainCullingCamera* self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
     g_pMainCullingCamera = 0;
     *((void**)self) = BSTreeManager_IQueryCullingCamera_vftable;

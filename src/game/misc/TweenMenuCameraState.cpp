@@ -223,7 +223,7 @@ void TweenMenuCameraState::SetCameraPosition(int mode /* src: GUESS (high) */) {
 }
 
 // sub_1408ff9f0  name: TweenMenuCameraState::~TweenMenuCameraState  // src: COMMONLIB (vtable slot 0x0: ~TweenMenuCameraState() override)
-// sub_1408ff9f0: TESCameraState scalar deleting destructor (set vtable; if (flags&1) free(this, 0x50); return this)
+// sub_1408ff9f0: Destroys the object; the caller's flag says whether its memory is freed too.
 TweenMenuCameraState* TweenMenuCameraState::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1408ff9f0);
     // Reset the vtable to the base camera state before optional free.
@@ -234,7 +234,6 @@ TweenMenuCameraState* TweenMenuCameraState::DeletingDtor(unsigned int flags /* s
 }
 
 // sub_1408ff2a0  name: TweenMenuCameraState::TweenMenuCameraState  // src: GUESS (confidence: high) (constructor initializing vtable pointer, owner and fields, returns self; caller is PlayerCamera::Set)
-// sub_1408ff2a0: TweenMenuCameraState constructor
 TweenMenuCameraState* TweenMenuCameraState::Construct_1408ff2a0(PlayerCamera* owner /* src: GUESS (low) (stored at +0x10, pointer-sized) */, int stateId /* src: GUESS (low) (stored at +0x18, 32-bit) */) {
     SKD_FN(1408ff2a0);
     this->_refCount = 0;

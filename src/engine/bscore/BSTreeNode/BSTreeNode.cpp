@@ -422,7 +422,6 @@ BSTreeNode* BSTreeNode::Construct() {
 }
 
 // sub_1414e9310  name: BSTreeNode::~BSTreeNode  // src: FO4_PDB (order: between 1414e8f80 and 1414e9650; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 153, here 179)
-// sub_1414e9310: BSTreeNode-style teardown: reset vtable, release two member slots, tail-call base dtor.
 void BSTreeNode::Destruct() {
     SKD_FN(1414e9310);
     (*(void**)this) = BSTreeNode_vftable;

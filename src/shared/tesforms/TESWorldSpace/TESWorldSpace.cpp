@@ -2007,7 +2007,7 @@ char* TESWorldSpace::GetOffsetData(char* start /* src: GUESS (medium) */) {
 }
 
 // sub_140314930  name: TESWorldSpace::~TESWorldSpace  // src: COMMONLIB (vtable slot 0x0: ~TESWorldSpace() override)
-// sub_140314930: calls sub_14030afe0(this); if (flag & 1) sub_1415a743c(this, 0x358); returns this.
+// sub_140314930: Destroys the object; the caller's flag says whether its memory is freed too.
 TESWorldSpace* TESWorldSpace::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(140314930);
     TESWorldSpace_dtor_0afe0(this);

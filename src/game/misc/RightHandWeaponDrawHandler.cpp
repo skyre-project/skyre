@@ -63,7 +63,7 @@ char RightHandWeaponDrawHandler::executeHandler(Actor* actor /* src: GUESS (medi
 }
 
 // sub_1407d4660  name: RightHandWeaponDrawHandler::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IHandlerFunctor<Actor,BSFixedStringCI>; the LE vtable of the class has the same number of slots and this function there; 21 of 21 other sourced functions in this slot have the name)
-// Scalar deleting destructor for IHandlerFunctor<Actor,BSFixedStringCI>: set vptr, optionally free (size 0x10), return this.
+// Destroys the handler; the caller's flag says whether its memory is freed too.
 RightHandWeaponDrawHandler* RightHandWeaponDrawHandler::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1407d4660);
     // Reset the vtable pointer to the base functor vtable.

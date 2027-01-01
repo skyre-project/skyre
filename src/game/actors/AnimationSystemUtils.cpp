@@ -695,7 +695,6 @@ void* AnimationSystemUtils::QMotionDrivenEvent() {
 }
 
 // sub_140549720  name: AnimationSystemUtils::QAnimationDrivenEvent  // src: LE_MAP (?QAnimationDrivenEvent@AnimationSystemUtils@@YAABUBSAnimationGraphEvent@@XZ, Diaphora SE-LE pick (sharded run), its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
-// sub_140549720: cloned from sub_140549640 (same instruction shape; address references re-pointed by shapeclone.py)
 // Thread-safe static-init getter for the StartMotionDriven object (returns &DAT_143204628).
 // static
 void* AnimationSystemUtils::QAnimationDrivenEvent() {
@@ -704,7 +703,6 @@ void* AnimationSystemUtils::QAnimationDrivenEvent() {
 }
 
 // sub_140549800  name: AnimationSystemUtils::QAllowRotationEvent  // src: LE_MAP (?QAllowRotationEvent@AnimationSystemUtils@@YAABUBSAnimationGraphEvent@@XZ, Diaphora SE-LE pick (sharded run), its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
-// sub_140549800: cloned from sub_140549640 (same instruction shape; address references re-pointed by shapeclone.py)
 // Thread-safe static-init getter for the StartMotionDriven object (returns &DAT_143204648).
 // static
 void* AnimationSystemUtils::QAllowRotationEvent() {

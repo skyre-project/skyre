@@ -1322,7 +1322,7 @@ float BGSProcedurePatrol::TravelingToNextRefLow(char** context /* src: GUESS (lo
 }
 
 // sub_14047c970  name: BGSProcedurePatrol::`scalar deleting destructor'  // src: LE_MAP (??_GBGSProcedurePatrol@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSProcedurePatrol)
-// BGSProcedurePatrol deleting-dtor: set vptr, base dtor, conditional free(0x38).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BGSProcedurePatrol* BGSProcedurePatrol::DeletingDtor(unsigned int flag /* src: GUESS (high) */) {
     SKD_FN(14047c970);
     *((void**)this) = BGSProcedurePatrol_vftable;

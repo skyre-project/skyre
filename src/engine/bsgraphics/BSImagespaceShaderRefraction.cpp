@@ -28,7 +28,7 @@ BSImagespaceShaderRefraction* BSImagespaceShaderRefraction::Construct() {
 }
 
 // sub_141509790  name: BSImagespaceShaderRefraction::`scalar deleting destructor'  // src: FO4_PDB (BSImagespaceShaderRefraction::`scalar deleting destructor', vtinherit sim 0.74)
-// sub_141509790: call sub_1415647f0(this); if (flags & 1) free-thunk(this, 0x1a8); return this.
+// sub_141509790: Destroys the object; the caller's flag says whether its memory is freed too.
 BSImagespaceShaderRefraction* BSImagespaceShaderRefraction::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(141509790);
     this->Destruct_1415647f0();

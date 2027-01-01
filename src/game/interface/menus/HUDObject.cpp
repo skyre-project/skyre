@@ -25,7 +25,7 @@ long long HUDObject::Teardown() {
 }
 
 // sub_14093c120  name: HUDObject::~HUDObject  // src: COMMONLIB (vtable slot 0x0: virtual ~HUDObject())
-// sub_14093c120: scalar deleting destructor wrapper (dtor, then optional free of 0x28 bytes); returns this.
+// sub_14093c120: Destroys the object; the caller's flag says whether its memory is freed too.
 HUDObject* HUDObject::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(14093c120);
     this->Teardown();

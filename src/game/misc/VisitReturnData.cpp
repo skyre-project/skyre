@@ -94,7 +94,7 @@ struct WeightedModifierVisitorMV {
 extern "C" char DAT_141ac7428[];
 
 // sub_141226b50  name: VisitReturnData<BSTSmartPointer<IMovementParameters,BSTSmartPointerIntrusiveRefCount>,BSTAlignedScrapArrayAllocator<16>::Allocator>::`scalar deleting destructor'  // src: FO4_PDB (VisitReturnData<BSTSmartPointer<IMovementParameters,BSTSmartPointerIntrusiveRefCount>,BSTAlignedScrapArrayAllocator<16>::Allocator>::`scalar deleting destructor', tufill sim 0.73)
-// sub_141226b50: scalar deleting dtor for WeightedModifierVisitor<BSTSmartPointer<IMovementParameters>>; sets vptr, frees 0x18-byte object if (flags & 1).
+// sub_141226b50: Destroys the object; the caller's flag says whether its memory is freed too.
 VisitReturnData* VisitReturnData::DeletingDtor_BSTSmartPointer(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(141226b50);
     *((void**)this) = WeightedModifierVisitor_BSTSmartPointer_IMovementParameters_BSTSmartPointerIntrusiveRefCou_vftable;
@@ -105,7 +105,7 @@ VisitReturnData* VisitReturnData::DeletingDtor_BSTSmartPointer(unsigned int flag
 }
 
 // sub_141226b80  name: VisitReturnData<MovementVector,BSTAlignedScrapArrayAllocator<16>::Allocator>::`scalar deleting destructor'  // src: FO4_PDB (VisitReturnData<MovementVector,BSTAlignedScrapArrayAllocator<16>::Allocator>::`scalar deleting destructor', tufill sim 0.73)
-// Scalar deleting destructor for WeightedModifierVisitor<MovementVector> (24-byte object): sets vtable, frees if flag bit0.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 VisitReturnData* VisitReturnData::DeletingDtor_MovementVector(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(141226b80);
     WeightedModifierVisitorMV* self = (WeightedModifierVisitorMV*)this;  // src: GUESS (low)
@@ -117,7 +117,7 @@ VisitReturnData* VisitReturnData::DeletingDtor_MovementVector(unsigned int flags
 }
 
 // sub_141226bb0  name: VisitReturnData<NiPoint3,BSTAlignedScrapArrayAllocator<16>::Allocator>::`scalar deleting destructor'  // src: FO4_PDB (VisitReturnData<NiPoint3,BSTAlignedScrapArrayAllocator<16>::Allocator>::`scalar deleting destructor', tufill sim 0.73)
-// sub_141226bb0: WeightedModifierVisitor<NiPoint3> scalar deleting dtor (vtbl store; if (flags&1) delete this, 0x18)
+// sub_141226bb0: Destroys the object; the caller's flag says whether its memory is freed too.
 VisitReturnData* VisitReturnData::DeletingDtor_NiPoint3(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(141226bb0);
     // Install the vtable first, then free the block only when bit 0 (delete) is set.

@@ -138,7 +138,6 @@ struct ReadWriteLockGuard {
 }
 
 // sub_1407a2900  name: MovementHandlerAgentDirectControl::MovementHandlerAgentDirectControl  // src: FO4_PDB (order: between 1407a28d0 and 1407a2a50; bytes alike, no other candidate close, callees or strings agree; FO4 size 240, here 252)
-// MovementHandlerAgentDirectControl-style ctor: base init, vtables, float/zero fields, sub-object ctor at +0x50.
 MovementHandlerAgentDirectControl* MovementHandlerAgentDirectControl::Construct_1407a2900() {
     SKD_FN(1407a2900);
     this->Construct();
@@ -252,7 +251,7 @@ void MovementHandlerAgentDirectControl::UpdateSmallDelta(Struct_1407a2bc0* io /*
 }
 
 // sub_1407a3750  name: MovementHandlerAgentDirectControl::`scalar deleting destructor'  // src: LE_MAP (??_GMovementHandlerAgentDirectControl@@UAEPAXI@Z, matched by vtable slot 0x0 of MovementHandlerAgentDirectControl)
-// sub_1407a3750: MovementHandlerAgentDirectControl dtor (vtables, clear +0x48, base dtor, optional delete size 0x78)
+// sub_1407a3750: Destroys the object; the caller's flag says whether its memory is freed too.
 MovementHandlerAgentDirectControl* MovementHandlerAgentDirectControl::DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */) {
     SKD_FN(1407a3750);
     // Only clear +0x48 when it was non-null; the store of 0 is skipped otherwise.

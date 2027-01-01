@@ -760,7 +760,6 @@ void SearchResultsPage::Update() {
 }
 
 // sub_141615610  name: SearchResultsPage::~SearchResultsPage  // src: EXE (RTTI SearchResultsPage; destructor stores vtbl_141b5b168)
-// SearchResultsPage::~SearchResultsPage (sub_141615610)
 void SearchResultsPage::Destruct() {
     SKD_FN(141615610);
     (*(const SearchResultsPage_vtbl**)this) = (const SearchResultsPage_vtbl*)SearchResultsPage_vftable;

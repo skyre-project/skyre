@@ -292,7 +292,6 @@ extern "C" void sub_140972500(BGSHeadPart*, long long* ctx /* src: GUESS (low) *
 #pragma optimize("t", on)
 
 // sub_14038ff30  name: BGSHeadPart::BGSHeadPart  // src: LE_MAP (??0BGSHeadPart@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_14038ff30: BGSHeadPart::BGSHeadPart constructor
 BGSHeadPart* BGSHeadPart::Construct() {
     SKD_FN(14038ff30);
     // vtable is written before and after the sub-object constructors

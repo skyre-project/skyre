@@ -26,7 +26,7 @@ struct Node_140cede70 {
 }
 
 // sub_14019ed70  name: INIPrefSettingCollection::~INIPrefSettingCollection  // src: COMMONLIB (vtable slot 0x0: ~INIPrefSettingCollection() override)
-// sub_14019ed70: calls sub_14019afb0(this); if (flag & 1) sub_1415a743c(this, 0x128); returns this.
+// sub_14019ed70: Destroys the object; the caller's flag says whether its memory is freed too.
 INIPrefSettingCollection* INIPrefSettingCollection::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14019ed70);
     SettingCollectionList_Setting_dtor(this);  // src: GUESS (low)

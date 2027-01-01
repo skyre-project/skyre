@@ -362,7 +362,7 @@ struct DtorBody1410485f0 : DtorBase1410485f0 {
 }
 
 // sub_1410485f0  name: bhkWorldObject::~bhkWorldObject  // src: COMMONLIB (vtable slot 0x0: ~bhkWorldObject() override)
-// sub_1410485f0: scalar deleting-dtor shape for bhkWorldObject (vtbl 0x141a7b808); frees 0x28-byte object when a2&1.
+// sub_1410485f0: Destroys the object; the caller's flag says whether its memory is freed too.
 // body: MUDCRAB (unmapped/support/BhkWorldObject_10485f0.cpp)
 bhkWorldObject* bhkWorldObject::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(1410485f0);

@@ -166,7 +166,7 @@ void BGSProcedureEat::Process(char*** params /* src: GUESS (medium) */) {
 }
 
 // sub_140465220  name: BGSProcedureEat::`scalar deleting destructor'  // src: LE_MAP (??_GBGSProcedureEat@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSProcedureEat)
-// BGSProcedureEat scalar deleting destructor (vtbl store, base dtor, optional sized delete 0x38)
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BGSProcedureEat* BGSProcedureEat::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140465220);
     // store the class vtable pointer first, then run the base destructor

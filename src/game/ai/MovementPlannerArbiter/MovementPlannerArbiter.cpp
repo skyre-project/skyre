@@ -635,7 +635,7 @@ void MovementPlannerArbiter::ModifyTranslationForObstacles(char* avoidState /* s
 }
 
 // sub_141226d10  name: MovementPlannerArbiter::~MovementPlannerArbiter  // src: GUESS (confidence: high) (resets vtables, releases held refcounted members, and conditionally frees the 0x70-byte object scala)
-// MovementPlannerArbiter deleting/non-deleting teardown (sub_141226d10).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 MovementPlannerArbiter* MovementPlannerArbiter::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(141226d10);
     MovementPlannerArbiter* const self_ = this;  // src: GUESS (high)

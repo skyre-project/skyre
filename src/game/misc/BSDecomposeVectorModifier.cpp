@@ -70,7 +70,6 @@ extern "C" hkbNode* hkbNode_ctor(hkbNode* self, const hkbNode* src);
 extern "C" char DAT_1419de6c8[];
 
 // sub_140bb6310  name: BSDecomposeVectorModifier::BSDecomposeVectorModifier  // src: LE_MAP (??0BSDecomposeVectorModifier@@QAE@XZ, best candidate within its source file (tools: small pool), confidence: medium: score 9.4, 2.1 above the next one)
-// sub_140bb6310: BSDecomposeVectorModifier constructor (hkbNode base init, member init, vtable set)
 BSDecomposeVectorModifier* BSDecomposeVectorModifier::Construct_140bb6310() {
     SKD_FN(140bb6310);
     Struct_140bb6310_self* self /* src: GUESS (high) */ = (Struct_140bb6310_self*)this;

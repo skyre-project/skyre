@@ -5,7 +5,7 @@
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
 // sub_140fe4240  name: BSInstanceTriShape::~BSInstanceTriShape  // src: COMMONLIB (vtable slot 0x0: ~BSInstanceTriShape() override)
-// sub_140fe4240: deleting-dtor shape; base teardown, optional sized free (0x160) when flag bit0 set, returns this.
+// sub_140fe4240: Destroys the object; the caller's flag says whether its memory is freed too.
 BSInstanceTriShape* BSInstanceTriShape::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140fe4240);
     this->Destruct_140ef2290();  // src: GUESS (low)

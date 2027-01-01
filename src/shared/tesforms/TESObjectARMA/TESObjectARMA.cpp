@@ -643,7 +643,7 @@ void TESObjectARMA::InitItemImpl() {
 }
 
 // sub_14027d410  name: TESObjectARMA::~TESObjectARMA  // src: COMMONLIB (vtable slot 0x0: ~TESObjectARMA() override)
-// Scalar deleting dtor for TESObjectARMA-like object (sub_14027d410): resets vtables, tears down members, optionally frees (size 0x178).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 void* TESObjectARMA::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14027d410);
     EhGuard g = {((void*)this)};

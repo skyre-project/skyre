@@ -57,7 +57,6 @@ struct FixedStrGuard {
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
 // sub_140476e90  name: BGSProcedureLockUnlockExecState::BGSProcedureLockUnlockExecState  // src: FO4_PDB (BGSProcedureLockUnlockExecState::BGSProcedureLockUnlockExecState, Diaphora best match (Same low complexity and names, ratio 1.000), agrees with candidate rank 1)
-// sub_140476e90: ctor for BGSProcedureLockUnlockExecState (vtable 0x1418cdf28).
 BGSProcedureLockUnlockExecState* BGSProcedureLockUnlockExecState::Construct() {
     SKD_FN(140476e90);
     BGSProcedureLockUnlockExecState* self = this;
@@ -69,7 +68,6 @@ BGSProcedureLockUnlockExecState* BGSProcedureLockUnlockExecState::Construct() {
 }
 
 // sub_140476ec0  name: BGSProcedureLockUnlockExecState::~BGSProcedureLockUnlockExecState  // src: GUESS (confidence: high) (resets vtable to derived then base, releases the held lock object, clears the member, matching a dto)
-// BGSProcedureLockUnlockExecState dtor: release lock, reset to IProcedureTreeExecState vtable
 void** BGSProcedureLockUnlockExecState::Destruct() {
     SKD_FN(140476ec0);
     *((void**)this) = BGSProcedureLockUnlockExecState_vftable;
@@ -153,7 +151,7 @@ struct HeldStateScope_140477940 {
 }
 
 // sub_140477940  name: BGSProcedureLockUnlockExecState::`scalar deleting destructor'  // src: LE_MAP (??_GBGSProcedureLockUnlockExecState@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSProcedureLockUnlockExecState)
-// sub_140477940: BGSProcedureLockUnlockExecState dtor (vtable reset, optional sized free when a2&1)
+// sub_140477940: Destroys the object; the caller's flag says whether its memory is freed too.
 // body: MUDCRAB (skyrim/ai/BGSProcedureLockUnlockExecState_477940.cpp)
 unsigned long long* BGSProcedureLockUnlockExecState::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(140477940);

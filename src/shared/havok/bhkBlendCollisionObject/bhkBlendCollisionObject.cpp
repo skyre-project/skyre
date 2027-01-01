@@ -368,7 +368,6 @@ char bhkBlendCollisionObject::IsEqual(bhkBlendCollisionObject* other /* src: GUE
 }
 
 // sub_14108cd60  name: bhkBlendCollisionObject::bhkBlendCollisionObject  // src: GUESS (confidence: high) (constructs the bhkCollisionObject base, sets the vtable and the default gains and counts the instance)
-// sub_14108cd60: bhkBlendCollisionObject ctor (base ctor call, vptr set, field init, returns this)
 bhkBlendCollisionObject* bhkBlendCollisionObject::Construct_14108cd60(NiNode* ctorArg /* src: GUESS (low) */) {
     SKD_FN(14108cd60);
     this->Construct_14106ae10(ctorArg);  // src: GUESS (low)

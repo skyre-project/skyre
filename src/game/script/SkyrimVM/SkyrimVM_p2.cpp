@@ -1291,7 +1291,6 @@ void SkyrimVM::SendOnAnimationEvent(void* handle__p, unsigned formId /* src: GUE
 }
 
 // sub_1409e1880  name: SkyrimVM::QueueOnLycanthropyStateChangedEvent  // src: GUESS (confidence: high) (Event name string "OnLycanthropyStateChanged" passed as event id; bool arg packed; relays via RelayE)
-// sub_1409e1880: SkyrimVM::QueueOnLycanthropyStateChangedEvent
 void SkyrimVM::QueueOnLycanthropyStateChangedEvent(void* actor, bool isLycanthrope /* src: GUESS (medium) */) {
     SKD_FN(1409e1880);
     static StaticFixedName onLycanthropyStateChanged("OnLycanthropyStateChanged");

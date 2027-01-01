@@ -591,7 +591,7 @@ union OW_1408d7610 {
 extern "C" char DAT_1420dba38[];
 
 // sub_14055ee10  name: CombatBehaviorTreeCreateContextNodeBase<CombatBehaviorContextRanged>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of CombatBehaviorTreeNode; the LE vtable of the class has the same number of slots and this function there; 199 of 199 other sourced functions in this slot have the name)
-// sub_14055ee10: calls sub_140875320((CombatBehaviorTreeNode*)self); if (flag & 1) releases self via sub_1415a743c(self, 0x28); returns self.
+// sub_14055ee10: Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeCreateContextNodeBase* CombatBehaviorTreeCreateContextNodeBase::DeletingDtor_CombatBehaviorContextRanged(unsigned int flag) {
     SKD_FN(14055ee10);
     this->Destruct();
@@ -691,7 +691,7 @@ unsigned long long CombatBehaviorTreeCreateContextNodeBase::SaveGame(Struct_1405
 }
 
 // sub_1408789c0  name: CombatBehaviorTreeCreateContextNodeBase<CombatBehaviorContextAcquireWeapon>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of CombatBehaviorTreeNode; the LE vtable of the class has the same number of slots and this function there; 199 of 199 other sourced functions in this slot have the name)
-// sub_1408789c0: call body dtor sub_140875320((CombatBehaviorTreeNode*)self); if (flags & 1) free self via sub_1415a743c(self, 0x28); return self.
+// sub_1408789c0: Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeCreateContextNodeBase* CombatBehaviorTreeCreateContextNodeBase::DeletingDtor_CombatBehaviorContextAcquireWeapon(unsigned int flags) {
     SKD_FN(1408789c0);
     this->Destruct();
@@ -883,7 +883,7 @@ void** CombatBehaviorTreeCreateContextNodeBase::LoadGame_CombatBehaviorEquipCont
 }
 
 // sub_14087f140  name: CombatBehaviorTreeCreateContextNodeBase<CombatBehaviorContextDodgeThreat>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of CombatBehaviorTreeNode; the LE vtable of the class has the same number of slots and this function there; 199 of 199 other sourced functions in this slot have the name)
-// sub_14087f140: deleting-dtor wrapper; runs base dtor, then sized free (0x28) if flags&1; returns this.
+// sub_14087f140: Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeCreateContextNodeBase* CombatBehaviorTreeCreateContextNodeBase::DeletingDtor_CombatBehaviorContextDodgeThreat(unsigned int flags) {
     SKD_FN(14087f140);
     this->Destruct();
@@ -921,7 +921,7 @@ void* CombatBehaviorTreeCreateContextNodeBase::LoadGame(char* self /* src: GUESS
 }
 
 // sub_140881320  name: CombatBehaviorTreeCreateContextNodeBase<CombatBehaviorContextBlock>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of CombatBehaviorTreeNode; the LE vtable of the class has the same number of slots and this function there; 199 of 199 other sourced functions in this slot have the name)
-// Deleting-destructor wrapper: runs base dtor sub_140875320, then frees (size 0x28) if flag bit 0 set; returns this.
+// Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeCreateContextNodeBase* CombatBehaviorTreeCreateContextNodeBase::DeletingDtor_CombatBehaviorContextBlock(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140881320);
     this->Destruct();
@@ -977,7 +977,7 @@ __int64 CombatBehaviorTreeCreateContextNodeBase::LoadGame(__int64 thread /* src:
 }
 
 // sub_140887f20  name: CombatBehaviorTreeNodeObject1<CombatBehaviorMovementIdle,float>::`scalar deleting destructor'  // src: FO4_PDB (CombatBehaviorTreeNodeObject1<CombatBehaviorMovementIdle,float>::`scalar deleting destructor', tufill sim 0.74)
-// sub_140887f20: scalar deleting dtor (base dtor, then sized delete of 0x28 bytes if flags&1), returns this.
+// sub_140887f20: Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeCreateContextNodeBase* CombatBehaviorTreeCreateContextNodeBase::Destruct_140887f20(unsigned int flags) {
     SKD_FN(140887f20);
     this->Destruct();
@@ -1062,7 +1062,7 @@ void CombatBehaviorTreeCreateContextNodeBase::SaveGame(Struct_14088bf80* ctx /* 
 }
 
 // sub_140891ee0  name: CombatBehaviorTreeCreateContextNodeBase<CombatBehaviorContextFindAttackLocation>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of CombatBehaviorTreeNode; the LE vtable of the class has the same number of slots and this function there; 199 of 199 other sourced functions in this slot have the name)
-// sub_140891ee0: run base cleanup on self; if (flags & 1), release self with size 0x28; return self.
+// sub_140891ee0: Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeCreateContextNodeBase* CombatBehaviorTreeCreateContextNodeBase::DeletingDtor_CombatBehaviorContextFindAttackLocation(unsigned int flags) {
     SKD_FN(140891ee0);
     this->Destruct();
@@ -1099,7 +1099,7 @@ void* CombatBehaviorTreeCreateContextNodeBase::LoadGame(void* self /* src: GUESS
 }
 
 // sub_14089cad0  name: CombatBehaviorTreeCreateContextNodeBase<CombatBehaviorContextFlankingMovement>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of CombatBehaviorTreeNode; the LE vtable of the class has the same number of slots and this function there; 199 of 199 other sourced functions in this slot have the name)
-// Destructor body + conditional sized free (size 0x28); returns self.
+// Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeCreateContextNodeBase* CombatBehaviorTreeCreateContextNodeBase::DeletingDtor_CombatBehaviorContextFlankingMovement(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(14089cad0);
     this->Destruct();
@@ -1172,7 +1172,7 @@ void** CombatBehaviorTreeCreateContextNodeBase::LoadGame_CombatBehaviorContextFl
 }
 
 // sub_1408a6830  name: CombatBehaviorTreeCreateContextNodeBase<CombatBehaviorContextFlee>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of CombatBehaviorTreeNode; the LE vtable of the class has the same number of slots and this function there; 199 of 199 other sourced functions in this slot have the name)
-// sub_1408a6830: calls sub_140875320(self); if (flag & 1) sub_1415a743c(self, 0x28); returns self
+// sub_1408a6830: Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeCreateContextNodeBase* CombatBehaviorTreeCreateContextNodeBase::DeletingDtor_CombatBehaviorContextFlee(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1408a6830);
     this->Destruct();
@@ -1182,7 +1182,7 @@ CombatBehaviorTreeCreateContextNodeBase* CombatBehaviorTreeCreateContextNodeBase
 }
 
 // sub_1408a6870  name: CombatBehaviorTreeCreateContextNodeBase<CombatBehaviorContextHide>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of CombatBehaviorTreeNode; the LE vtable of the class has the same number of slots and this function there; 199 of 199 other sourced functions in this slot have the name)
-// Calls sub_140875320(self); if (flag & 1) sub_1415a743c(self, 0x28); returns self.
+// Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeCreateContextNodeBase* CombatBehaviorTreeCreateContextNodeBase::DeletingDtor_CombatBehaviorContextHide(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1408a6870);
     this->Destruct();
@@ -1410,7 +1410,7 @@ void CombatBehaviorTreeCreateContextNodeBase::SaveGame_CombatBehaviorContextMagi
 }
 
 // sub_1408ba360  name: CombatBehaviorTreeCreateContextNodeBase<CombatBehaviorContextMelee>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of CombatBehaviorTreeNode; the LE vtable of the class has the same number of slots and this function there; 199 of 199 other sourced functions in this slot have the name)
-// sub_1408ba360: call sub_140875320((CombatBehaviorTreeNode*)self); if (flag & 1) release self with size 0x28; return self.
+// sub_1408ba360: Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeCreateContextNodeBase* CombatBehaviorTreeCreateContextNodeBase::DeletingDtor_CombatBehaviorContextMelee(unsigned int flag) {
     SKD_FN(1408ba360);
     this->Destruct();
@@ -1546,7 +1546,7 @@ void CombatBehaviorTreeCreateContextNodeBase::SaveGame_CombatBehaviorContextMele
 }
 
 // sub_1408c5a50  name: CombatBehaviorTreeCreateContextNodeBase<CombatBehaviorContextRangedMovement>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of CombatBehaviorTreeNode; the LE vtable of the class has the same number of slots and this function there; 199 of 199 other sourced functions in this slot have the name)
-// sub_1408c5a50: calls sub_140875320(self); if (flag & 1) sub_1415a743c(self, 0x28); returns self.
+// sub_1408c5a50: Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeCreateContextNodeBase* CombatBehaviorTreeCreateContextNodeBase::DeletingDtor_CombatBehaviorContextRangedMovement(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1408c5a50);
     this->Destruct();
@@ -1617,7 +1617,7 @@ void** CombatBehaviorTreeCreateContextNodeBase::LoadGame_CombatBehaviorContextRa
 }
 
 // sub_1408ceaa0  name: CombatBehaviorTreeCreateContextNodeBase<CombatBehaviorContextSearch>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of CombatBehaviorTreeNode; the LE vtable of the class has the same number of slots and this function there; 199 of 199 other sourced functions in this slot have the name)
-// sub_1408ceaa0: scalar deleting destructor; runs base dtor, frees object (size 0x28) if flags&1, returns this.
+// sub_1408ceaa0: Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeCreateContextNodeBase* CombatBehaviorTreeCreateContextNodeBase::DeletingDtor_CombatBehaviorContextSearch(unsigned int flags) {
     SKD_FN(1408ceaa0);
     this->Destruct();
@@ -1669,7 +1669,7 @@ void CombatBehaviorTreeCreateContextNodeBase::SaveGame(Struct_1408d0680* owner /
 }
 
 // sub_1408d1d00  name: CombatBehaviorTreeCreateContextNodeBase<CombatBehaviorContextShout>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of CombatBehaviorTreeNode; the LE vtable of the class has the same number of slots and this function there; 199 of 199 other sourced functions in this slot have the name)
-// sub_1408d1d00: deleting-dtor style wrapper; runs sub_140875320((CombatBehaviorTreeNode*)self), frees if flag bit0 set, returns self.
+// sub_1408d1d00: Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeCreateContextNodeBase* CombatBehaviorTreeCreateContextNodeBase::DeletingDtor_CombatBehaviorContextShout(unsigned int flag) {
     SKD_FN(1408d1d00);
     this->Destruct();
@@ -1701,7 +1701,6 @@ void* CombatBehaviorTreeCreateContextNodeBase::GetType_1408d2000() {
 }
 
 // sub_1408d2120  name: CombatBehaviorTreeCreateContextNodeBase<CombatBehaviorContextShout>::LoadGame  // src: LE_MAP (?LoadGame@?$CombatBehaviorTreeCreateContextNodeBase@VCombatBehaviorContextShout@@@@UBEXPAVCombatBehaviorThread@@PAVBGSLoadFormBuffer@@@Z, matched by vtable slot 0x7 of ?$CombatBehaviorTreeCreateContextNodeBase@VCombatBehaviorContextShout@@)
-// sub_1408d2120: cloned from sub_1408d89f0 (same instruction shape; address references re-pointed by shapeclone.py)
 // Fills object slot via sub_14055f110 lookups, RTTI-casts TESForm->AlchemyItem, swaps 16-byte slot at +0x128.
 void** CombatBehaviorTreeCreateContextNodeBase::LoadGame_CombatBehaviorContextShout(char* node /* src: GUESS (medium) */, BGSLoadGameBuffer* text /* src: GUESS (medium) */) {
     SKD_FN(1408d2120);
@@ -1745,7 +1744,7 @@ void CombatBehaviorTreeCreateContextNodeBase::SaveGame(Struct_1408d2230* owner /
 }
 
 // sub_1408d67e0  name: CombatBehaviorTreeCreateContextNodeBase<CombatBehaviorContextCover>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of CombatBehaviorTreeNode; the LE vtable of the class has the same number of slots and this function there; 199 of 199 other sourced functions in this slot have the name)
-// sub_1408d67e0: call sub_140875320((CombatBehaviorTreeNode*)self); if (flags & 1) sub_1415a743c(self, 0x28); return self.
+// sub_1408d67e0: Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeCreateContextNodeBase* CombatBehaviorTreeCreateContextNodeBase::DeletingDtor_CombatBehaviorContextCover(unsigned int flags) {
     SKD_FN(1408d67e0);
     this->Destruct();
@@ -1818,7 +1817,7 @@ void** CombatBehaviorTreeCreateContextNodeBase::LoadGame_CombatBehaviorContextCo
 }
 
 // sub_1408d8530  name: CombatBehaviorTreeCreateContextNodeBase<CombatBehaviorContextUsePotion>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of CombatBehaviorTreeNode; the LE vtable of the class has the same number of slots and this function there; 199 of 199 other sourced functions in this slot have the name)
-// sub_1408d8530: deleting-dtor-style wrapper; runs sub_140875320((CombatBehaviorTreeNode*)self), frees via sub_1415a743c(self, 0x28) if flags&1, returns self.
+// sub_1408d8530: Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeCreateContextNodeBase* CombatBehaviorTreeCreateContextNodeBase::DeletingDtor_CombatBehaviorContextUsePotion(unsigned int flags) {
     SKD_FN(1408d8530);
     this->Destruct();

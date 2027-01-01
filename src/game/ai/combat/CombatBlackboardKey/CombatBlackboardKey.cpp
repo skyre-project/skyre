@@ -89,7 +89,6 @@ CombatBlackboardKey* CombatBlackboardKey::DeletingDtor_AITimeStamp(unsigned int 
 }
 
 // sub_140857c60  name: CombatBlackboardKey::CombatBlackboardKey  // src: GUESS (confidence: high) (stores vtable at self, inits name at +8, registers key in static table; folder is the class)
-// sub_140857c60: cloned from sub_14084c6c0 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_140857c60: ctor for CombatBlackboardKey<AITimer>: store vtable, init the name string at +8, then (under
 // alloc tag 0x74) run the thread-safe static init of the shared registry table and register this key in it.
 CombatBlackboardKey* CombatBlackboardKey::Construct_140857c60(Opaque_140857c60_name* name /* src: GUESS (medium) */) {
@@ -119,7 +118,7 @@ void* CombatBlackboardKey::LoadObject(BGSLoadGameBuffer* keyStr /* src: GUESS (m
 }
 
 // sub_14089ece0  name: CombatBlackboardKey<BSTTuple<TESObjectREFR *,AITimeStamp> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x0 of CombatBlackboardKeyBase; 1 of 1 other sourced functions in this slot have the name)
-// sub_14089ece0: calls sub_140eb1100(a1+8), sub_140810230(a1); if (a2&1) sub_1415a743c(a1,0x10); returns a1
+// sub_14089ece0: Destroys the object; the caller's flag says whether its memory is freed too.
 CombatBlackboardKey* CombatBlackboardKey::DeletingDtor_BSTTuple(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14089ece0);
     // first call works on the embedded subobject at offset 8
@@ -131,7 +130,6 @@ CombatBlackboardKey* CombatBlackboardKey::DeletingDtor_BSTTuple(unsigned int fla
 }
 
 // sub_1408a6360  name: CombatBlackboardKey<AITimer>::CombatBlackboardKey  // src: GUESS (confidence: medium) (vtable store, name init, registry insert)
-// sub_1408a6360: cloned from sub_14084c6c0 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_1408a6360: ctor for CombatBlackboardKey<AITimer>: store vtable, init the name string at +8, then (under
 // alloc tag 0x74) run the thread-safe static init of the shared registry table and register this key in it.
 CombatBlackboardKey* CombatBlackboardKey::Construct_AITimer(Opaque_1408a6360_name_src* name_src /* src: GUESS (low) */) {
@@ -163,7 +161,6 @@ CombatBlackboardKey* CombatBlackboardKey::DeletingDtor_float(unsigned int flags 
 }
 
 // sub_1408f3270  name: CombatBlackboardKey::CombatBlackboardKey  // src: GUESS (confidence: high) (stores vtable at self, builds BSFixedString at +8, then registers key in a static table)
-// sub_1408f3270: cloned from sub_14084c6c0 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_1408f3270: ctor for CombatBlackboardKey<AITimer>: store vtable, init the name string at +8, then (under
 // alloc tag 0x74) run the thread-safe static init of the shared registry table and register this key in it.
 CombatBlackboardKey* CombatBlackboardKey::Construct_1408f3270(Opaque_1408f3270_name* name /* src: GUESS (medium) */) {

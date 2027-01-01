@@ -29,7 +29,7 @@ void BanishEffect::Start() {
 }
 
 // sub_1405e5a30  name: BanishEffect::~BanishEffect  // src: COMMONLIB (vtable slot 0x13: virtual ~BanishEffect())
-// sub_1405e5a30: run sub_1405bccd0(self); if (flag & 1) sized-free self (0x98); return self.
+// sub_1405e5a30: Destroys the object; the caller's flag says whether its memory is freed too.
 BanishEffect* BanishEffect::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1405e5a30);
     this->Destruct_1405bccd0();

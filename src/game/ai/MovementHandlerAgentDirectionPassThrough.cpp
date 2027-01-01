@@ -23,7 +23,6 @@ extern "C" void MovementUtils_ComputeRotationFromEulerAngles(float angle_x /* sr
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_14122c500  name: MovementHandlerAgentDirectionPassThrough::MovementHandlerAgentDirectionPassThrough  // src: LE_MAP (??0MovementHandlerAgentDirectionPassThrough@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// Constructor for MovementHandlerAgentDirectionPassThrough: base ctor, then set two vtable pointers, return this.
 MovementHandlerAgentDirectionPassThrough* MovementHandlerAgentDirectionPassThrough::Construct() {
     SKD_FN(14122c500);
     this->MovementHandlerAgent::Construct();
@@ -84,7 +83,7 @@ bool MovementHandlerAgentDirectionPassThrough::UpdateSmallDelta(Struct_14122c610
 }
 
 // sub_14122c8d0  name: MovementHandlerAgentDirectionPassThrough::~MovementHandlerAgentDirectionPassThrough  // src: GUESS (confidence: high) (scalar deleting dtor: calls base dtor, frees 0x20 bytes when flag bit 0 set, returns this)
-// sub_14122c8d0: scalar deleting dtor (base dtor, then sized free of 0x20 bytes if flag bit 0 set); returns this.
+// sub_14122c8d0: Destroys the object; the caller's flag says whether its memory is freed too.
 MovementHandlerAgentDirectionPassThrough* MovementHandlerAgentDirectionPassThrough::DeletingDtor(unsigned int flags /* src: GUESS (medium) (bit 0 gates the sized free) */) {
     SKD_FN(14122c8d0);
     this->Destruct();

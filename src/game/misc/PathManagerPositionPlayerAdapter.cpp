@@ -124,7 +124,7 @@ BSEventNotifyControl PathManagerPositionPlayerAdapter::ProcessEvent_140650bb0() 
 }
 
 // sub_140650c10  name: PathManagerPositionPlayerAdapter::`scalar deleting destructor'  // src: LE_MAP (??_GPathManagerPositionPlayerAdapter@@UAEPAXI@Z, matched by vtable slot 0x0 of PathManagerPositionPlayerAdapter)
-// sub_140650c10: BSTEventSink-derived ctor (5 vtables); if (flags&1) sized-delete(this,0x28); returns this.
+// sub_140650c10: Destroys the object; the caller's flag says whether its memory is freed too.
 PathManagerPositionPlayerAdapter* PathManagerPositionPlayerAdapter::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140650c10);
     (*(void**)&static_cast<BSTEventSinkT<TESWaitStopEvent>&>(*this)) = BSTEventSink_TESWaitStopEvent_vftable;

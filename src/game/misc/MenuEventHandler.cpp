@@ -41,7 +41,7 @@ extern "C" char DAT_1419778d8[];
 extern "C" Inventory3DManager* DAT_1432309f8;
 
 // sub_140582480  name: MenuEventHandler::~MenuEventHandler  // src: COMMONLIB (vtable slot 0x0: virtual ~MenuEventHandler() = default)
-// sub_140582480: MenuEventHandler scalar deleting destructor (set vtable; if (flags&1) free(this, 0x10)).
+// sub_140582480: Destroys the object; the caller's flag says whether its memory is freed too.
 MenuEventHandler* MenuEventHandler::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140582480);
     MenuEventHandler* self /* src: GUESS (high) */ = this;

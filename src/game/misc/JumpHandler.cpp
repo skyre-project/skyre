@@ -32,7 +32,7 @@ extern "C" long long Actor_Jump(Actor* self);  // 140675110
 extern "C" UserEvents* DAT_1432048d0;
 
 // sub_1407b1b90  name: JumpHandler::~JumpHandler  // src: COMMONLIB (vtable slot 0x0: ~JumpHandler() override)
-// PlayerInputHandler scalar deleting destructor (sub_1407b1b90)
+// Destroys the object; the caller's flag says whether its memory is freed too.
 JumpHandler* JumpHandler::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1407b1b90);
     *(void**)this = PlayerInputHandler_vftable;

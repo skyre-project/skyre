@@ -387,7 +387,6 @@ int TESObjectCELL::RegisterAllWaterRefs() {
 }
 
 // sub_1402c0820  name: TESObjectCELL::UnregisterAllWaterRefs  // src: FO4_PDB (?UnregisterAllWaterRefs@TESObjectCELL@@QEAAXXZ, best candidate within its source file (tools: small pool), confidence: low: score 7.1, 2.6 above the next one)
-// sub_1402c0820: cloned from sub_1402c06a0 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_1402c0820: lock this+0x120, walk list from sub_1402da3b0(this) releasing/refcounting entries, then unlock with owner check.
 int TESObjectCELL::UnregisterAllWaterRefs() {
     SKD_FN(1402c0820);

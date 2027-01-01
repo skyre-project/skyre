@@ -386,7 +386,7 @@ extern "C" void EmptyFunction_353b0();  // 1405353b0
 extern "C" void EmptyFunction_353c0();  // 1405353c0
 
 // sub_140535290  name: BGSStoryManagerQuestFinder::`scalar deleting destructor'  // src: LE_MAP (??_GBGSStoryManagerQuestFinder@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSStoryManagerQuestFinder)
-// BGSStoryManagerTreeVisitor scalar-deleting-style teardown: member dtors, vtable reset, optional free(size 0xC0).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 void* BGSStoryManagerQuestFinder::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140535290);
     BGSStoryManagerQuestFinder* self = this;  // src: GUESS (high) raw byte view of this, offsets used directly

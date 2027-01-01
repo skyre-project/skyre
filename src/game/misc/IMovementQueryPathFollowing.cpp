@@ -7,7 +7,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" char DAT_141abe0a8[];
 
 // sub_1411d2cd0  name: IMovementQueryPathFollowing::`scalar deleting destructor'  // src: FO4_PDB (IMovementQueryPathFollowing::`scalar deleting destructor', vtinherit sim 0.71)
-// sub_1411d2cd0: IMovementQueryPathFollowing vtable init; base call; optional sized delete (flag bit 0)
+// sub_1411d2cd0: Destroys the object; the caller's flag says whether its memory is freed too.
 IMovementQueryPathFollowing* IMovementQueryPathFollowing::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1411d2cd0);
     *((void**)this) = IMovementQueryPathFollowing_vftable;

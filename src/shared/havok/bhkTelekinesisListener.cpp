@@ -119,7 +119,7 @@ void bhkTelekinesisListener::contactPointCallback(void* eventData /* src: GUESS 
 }
 
 // sub_140661fb0  name: bhkTelekinesisListener::`scalar deleting destructor'  // src: LE_MAP (??_GbhkTelekinesisListener@@UAEPAXI@Z, matched by vtable slot 0x3 of bhkTelekinesisListener)
-// hkpContactListener scalar deleting dtor: clears DAT_1431e0b68, sets vptr, frees 0x10 bytes if flag&1.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 bhkTelekinesisListener* bhkTelekinesisListener::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140661fb0);
     g_Main_Init_ptr_2 = 0;

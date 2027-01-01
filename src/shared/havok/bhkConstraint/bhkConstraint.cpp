@@ -246,7 +246,7 @@ extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long k
 extern "C" long long bhkSerializable_CopyMembers(bhkSerializable* a, bhkSerializable* b, void* c);  // 141082860
 
 // sub_1403f9350  name: bhkConstraint::~bhkConstraint  // src: FNV_XBOX_PDB (vtable slot 0x0 of bhkConstraint, by order between named slots)
-// sub_1403f9350: call sub_141091830; if (flag & 1) sub_1415a743c(this, 0x20); return this
+// sub_1403f9350: Destroys the object; the caller's flag says whether its memory is freed too.
 bhkConstraint* bhkConstraint::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1403f9350);
     bhkConstraint_dtor_91830(this);
@@ -329,7 +329,6 @@ bool bhkConstraint::IsEqual(NiObject* other /* src: GUESS (medium) */) {
 }
 
 // sub_141091830  name: bhkConstraint::~bhkConstraint  // src: EXE (RTTI bhkConstraint; destructor stores vtbl_141864f78)
-// bhkConstraint::~bhkConstraint thunk: set vtable, base dtor, --DAT_143337a68, tail-call sub_1410828c0.
 void** bhkConstraint::Destruct(__int64 unused /* src: GUESS (low) */) {
     SKD_FN(141091830);
     // Install the bhkConstraint vtable before running the base destructor.

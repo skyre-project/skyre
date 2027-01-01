@@ -214,7 +214,6 @@ struct Controller : Base0, Base10 {
 
 }
 // sub_141097430  name: bhkCharProxyController::~bhkCharProxyController  // src: FO4_PDB (??1bhkCharProxyController@@UEAA@XZ, best candidate within its source file (tools: small pool), confidence: medium: score 9.9, 3.4 above the next one)
-// sub_141097430: bhkCharProxyController::~bhkCharProxyController
 void bhkCharProxyController::Destruct() {
     SKD_FN(141097430);
     Controller* self = (Controller*)this;

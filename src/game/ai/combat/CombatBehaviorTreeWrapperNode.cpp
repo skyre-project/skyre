@@ -6,7 +6,7 @@
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_14087c5f0  name: CombatBehaviorTreeWrapperNode::`scalar deleting destructor'  // src: LE_MAP (??_GCombatBehaviorTreeWrapperNode@@UAEPAXI@Z, API3 amb_w1 Haiku 5.5 pick c1 (vtable, matcher candidates, single-name LE address; class precision on held-out truth 588/588 with truth among candidates, 625/625 counting CommonLib-vs-LE naming differences))
-// sub_14087c5f0: calls sub_140875320((CombatBehaviorTreeNode*)self); if (flags & 1) calls sub_1415a743c(self, 0x30); returns self.
+// sub_14087c5f0: Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeWrapperNode* CombatBehaviorTreeWrapperNode::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14087c5f0);
     this->Destruct();

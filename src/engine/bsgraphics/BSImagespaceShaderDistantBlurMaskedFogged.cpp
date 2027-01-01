@@ -160,7 +160,7 @@ BSImagespaceShaderDistantBlurMaskedFogged* BSImagespaceShaderDistantBlurMaskedFo
 }
 
 // sub_141508300  name: BSImagespaceShaderDistantBlurMaskedFogged::~BSImagespaceShaderDistantBlurMaskedFogged  // src: GUESS (confidence: medium) (flag & 1 frees a 0x1a8-byte object)
-// sub_141508300: calls sub_1415647f0(this); if (flag & 1) sub_1415a743c(this, 0x1a8); returns this.
+// sub_141508300: Destroys the object; the caller's flag says whether its memory is freed too.
 BSImagespaceShaderDistantBlurMaskedFogged* BSImagespaceShaderDistantBlurMaskedFogged::DeletingDtor(unsigned int flag /* src: GUESS (medium) */) {
     SKD_FN(141508300);
     this->Destruct_1415647f0();

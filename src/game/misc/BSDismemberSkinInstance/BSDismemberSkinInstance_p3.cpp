@@ -73,7 +73,6 @@ void* BSDismemberSkinInstance::Create_140ef63a0() {
 }
 
 // sub_140ef6b50  name: BSDismemberSkinInstance::Create  // src: GUESS (confidence: medium) (allocates 0xA0 object under tag 0x40, runs NiObject and NiSkinInstance ctors, then sets the BSDismem)
-// sub_140ef6b50: cloned from sub_140ef63a0 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_140ef6b50 -- BSDismemberSkinInstance create function: alloc 0xA0 under tag 0x40; NiObject ctor
 // sub_140edcbc0; inlined NiSkinInstance ctor (vptr 0x141a495e0, zeroed link slots, +0x38 = -1,
 // critical section at +0x60); then the BSDismember vptr (0x141a49718), +0x88 = 0, +0x90 = 0, +0x98 = 1.

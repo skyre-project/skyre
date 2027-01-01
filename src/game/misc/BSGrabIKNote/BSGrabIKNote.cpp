@@ -129,7 +129,6 @@ BSGrabIKNote* BSGrabIKNote::Construct_140f8b310(float timeSec /* src: GUESS (med
 }
 
 // sub_140f8b380  name: BSGrabIKNote::BSGrabIKNote  // src: GUESS (confidence: high) (folder class ctor pattern: base init call, vtable store, float field set, returns this)
-// BSGrabIKNote ctor: base init, set vtable, float at +0x14, zero fields, returns this.
 BSGrabIKNote* BSGrabIKNote::Construct_140f8b380(float time /* src: GUESS (high) */) {
     SKD_FN(140f8b380);
     NiObject_ctor(this);
@@ -142,7 +141,6 @@ BSGrabIKNote* BSGrabIKNote::Construct_140f8b380(float time /* src: GUESS (high) 
 }
 
 // sub_140f8b3d0  name: BSGrabIKNote::BSGrabIKNote  // src: GUESS (confidence: high) (calls base ctor on self, stores vptr, initializes fields at +0x10/+0x18/+0x20, returns this)
-// BSGrabIKNote-style ctor: base ctor, vptr store, init fields at +0x10/+0x18/+0x20, return this.
 BSGrabIKNote* BSGrabIKNote::Construct_140f8b3d0() {
     SKD_FN(140f8b3d0);
     NiObject_ctor(this);
@@ -186,7 +184,7 @@ char BSGrabIKNote::ParseTextKey(Struct_140f8b410* tag /* src: GUESS (high) */) {
 }
 
 // sub_140f8b820  name: BSGrabIKNote::~BSGrabIKNote  // src: FNV_XBOX_PDB (vtable slot 0x0 of BSGrabIKNote, by order between named slots)
-// sub_140f8b820: scalar deleting destructor (dtor, then optional sized delete when flags&1; returns this)
+// sub_140f8b820: Destroys the object; the caller's flag says whether its memory is freed too.
 BSGrabIKNote* BSGrabIKNote::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(140f8b820);
     NiRefObject_dtor_8a7f0(this);
@@ -196,7 +194,6 @@ BSGrabIKNote* BSGrabIKNote::DeletingDtor(unsigned int deleteFlags /* src: GUESS 
 }
 
 // sub_140f8b150  name: BSGrabIKNote::CreateObject  // src: FO4_PDB (order: between 140f8b0f0 and 140f8b210; position, no other candidate close, 2 direct neighbours paired; FO4 size 174, here 182)
-// sub_140f8b150: cloned from sub_140f8b560 (same instruction shape; address references re-pointed by shapeclone.py)
 // BSGrabIKNote factory: sets TLS tag 0x3F, allocates 0x28-byte note from MM singleton, initializes it, restores tag.
 // static
 BSGrabIKNote* BSGrabIKNote::CreateObject() {

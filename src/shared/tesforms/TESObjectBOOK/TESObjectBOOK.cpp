@@ -255,7 +255,6 @@ void TESObjectBOOK::Destruct() {
 }
 
 // sub_14027f870  name: TESObjectBOOK::Load  // src: COMMONLIB (vtable slot 0x6: bool Load(TESFile* a_mod) override)
-// TESObjectBOOK::Load (sub_14027f870)
 bool TESObjectBOOK::Load(TESFile* mod /* src: COMMONLIB (vtable slot 0x6 a_mod) */) {
     SKD_FN(14027f870);
     if ((uint8_t)mod->GetTESForm() != 0x1B)

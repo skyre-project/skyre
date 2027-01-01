@@ -146,7 +146,7 @@ struct Ptr8_1404f4bf0 {
 }
 
 // sub_1404df130  name: PathingCoverLocation::`scalar deleting destructor'  // src: LE_MAP (??_GPathingCoverLocation@@UAEPAXI@Z, matched by vtable slot 0x0 of PathingCoverLocation)
-// PathingCoverLocation scalar deleting destructor (sub_1404df130).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 PathingCoverLocation* PathingCoverLocation::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1404df130);
     // Install this class's vtable before the base cleanup runs.
@@ -223,7 +223,6 @@ PathingCoverLocation* PathingCoverLocation::Construct_1404f45e0(float* pointPos 
 }
 
 // sub_1404f46a0  name: PathingCoverLocation::PathingCoverLocation  // src: LE_MAP (??0PathingCoverLocation@@QAE@ABVNiPoint3@@PBVBSNavmeshInfo@@G@Z, matched within its source file (tools: small pool), confidence: medium: score 10.2, gap 4.7)
-// sub_1404f46a0 -- PathingCoverLocation constructor.
 PathingCoverLocation* PathingCoverLocation::Construct_1404f46a0(int64_t baseArg1 /* src: GUESS (low) */, int64_t baseArg2 /* src: GUESS (low) */, int64_t baseArg3 /* src: GUESS (low) */) {
     SKD_FN(1404f46a0);
     // Construct the base subobject stored at offset 8 first.

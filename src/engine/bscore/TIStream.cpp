@@ -99,7 +99,7 @@ long long TIStream::Destruct() {
 }
 
 // sub_140fe4d90  name: BSTIOStream::TIStream<BSIOStreamTraits>::`scalar deleting destructor'  // src: LE_MAP (??_G?$TIStream@UBSIOStreamTraits@@@BSTIOStream@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$TIStream@UBSIOStreamTraits@@@BSTIOStream)
-// sub_140fe4d90: scalar deleting destructor (base dtor, then optional sized free of 0x20 bytes)
+// sub_140fe4d90: Destroys the object; the caller's flag says whether its memory is freed too.
 TIStream* TIStream::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(140fe4d90);
     this->Destruct();  // src: GUESS (low)

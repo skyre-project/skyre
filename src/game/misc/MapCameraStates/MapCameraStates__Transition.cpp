@@ -18,7 +18,7 @@ extern "C" __int64 WorldCameraMode_DoCameraMoveTransition(void);  // 1409a03e0
 extern "C" void WorldCameraMode_UndoCameraMoveTransition(void);  // 1409a0600
 
 // sub_140997330  name: MapCameraStates::Transition::`scalar deleting destructor'  // src: LE_MAP (??_GTransition@MapCameraStates@@UAEPAXI@Z, matched by vtable slot 0x0 of MapCameraStates::Transition)
-// TESCameraState scalar-deleting-style dtor: release +0x70 refcount, set vptr, optional free(0x88), return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 MapCameraStates__Transition* MapCameraStates__Transition::Destruct_140997330(char freeFlag /* src: GUESS (high) */) {
     SKD_FN(140997330);
     MapCameraStates__World* refObj = (MapCameraStates__World*)this->worldState;  // src: GUESS (medium) refcounted member at +0x70

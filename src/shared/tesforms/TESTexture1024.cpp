@@ -7,7 +7,6 @@ extern "C" char DAT_14182b1e8[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_140309b20  name: TESTexture1024::TESTexture1024  // src: FO4_PDB (TESTexture1024::TESTexture1024, vtref sim 1.00)
-// sub_140309b20: TESTexture1024 ctor - base ctor call, set vptr, return this
 TESTexture1024* TESTexture1024::Construct() {
     SKD_FN(140309b20);
     this->TESTexture::Construct();
@@ -16,7 +15,7 @@ TESTexture1024* TESTexture1024::Construct() {
 }
 
 // sub_140309cf0  name: TESTexture1024::~TESTexture1024  // src: COMMONLIB (vtable slot 0x0: ~TESTexture1024() override)
-// sub_140309cf0: scalar deleting dtor (base dtor, then sized delete of 0x10 bytes if flags&1), returns this
+// sub_140309cf0: Destroys the object; the caller's flag says whether its memory is freed too.
 TESTexture1024* TESTexture1024::DeletingDtor(unsigned int flags) {
     SKD_FN(140309cf0);
     this->Destruct();

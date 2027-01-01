@@ -327,7 +327,7 @@ long long BSDynamicTriShape::UpdateDynamicLandTextureWeights(void* dataLo__p, vo
 }
 
 // sub_140efe000  name: BSDynamicTriShape::~BSDynamicTriShape  // src: COMMONLIB (vtable slot 0x0: ~BSDynamicTriShape() override)
-// BSDynamicTriShape deleting-destructor body: reset vtable, release members, base dtor, optional free.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BSDynamicTriShape* BSDynamicTriShape::Destruct_140efe000(char freeFlags /* src: GUESS (high) */) {
     SKD_FN(140efe000);
     (*(void**)(this)) = BSDynamicTriShape_vftable;

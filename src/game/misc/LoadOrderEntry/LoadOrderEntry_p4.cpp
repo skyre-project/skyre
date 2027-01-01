@@ -137,7 +137,6 @@ __forceinline void FreeStdStr(Str& s) {
 }
 
 // sub_141600de0  name: LoadOrderEntry::LoadOrderEntry  // src: GUESS (confidence: high) (writes vtable at offset 0, zeroes member fields, builds child UI nodes; folder is LoadOrderEntry)
-// sub_141600de0: LoadOrderEntry constructor
 LoadOrderEntry* LoadOrderEntry::Construct_141600de0(void* parent /* src: GUESS (medium) */, const char* name /* src: GUESS (medium) */) {
     SKD_FN(141600de0);
     union {

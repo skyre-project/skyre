@@ -182,7 +182,6 @@ void** BSTextureDB__QueuedHandles::QueuedHandles_140fd6800() {
 }
 
 // sub_140fd78e0  name: BSTextureDB::QueuedHandles::`scalar deleting destructor'  // src: LE_MAP (??_GQueuedHandles@BSTextureDB@@UAEPAXI@Z, matched by vtable slot 0x0 of BSTextureDB::QueuedHandles)
-// sub_140fd78e0: BSTextureDB::QueuedHandles dtor (vptr stores, member teardown, optional delete of 0x88 bytes)
 BSTextureDB__QueuedHandles* BSTextureDB__QueuedHandles::Destruct_140fd78e0(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140fd78e0);
     // vptr and the +0x38 slot are reset to the class's own tables before teardown

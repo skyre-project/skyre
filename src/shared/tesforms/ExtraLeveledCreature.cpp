@@ -9,7 +9,6 @@ extern "C" char DAT_1417e5f20[];
 extern "C" void operator_delete_sized(void**, unsigned long long);  // 1415a743c
 
 // sub_140180fe0  name: ExtraLeveledCreature::ExtraLeveledCreature  // src: GUESS (confidence: high) (writes vtable pointer then zeroes fields; returns self; source comment names it a default constructo)
-// sub_140180fe0: ExtraLeveledCreature default constructor
 ExtraLeveledCreature* ExtraLeveledCreature::Construct() {
     SKD_FN(140180fe0);
     ExtraLeveledCreature* words = this;  // src: GUESS (medium) 8-byte view of the object
@@ -22,7 +21,7 @@ ExtraLeveledCreature* ExtraLeveledCreature::Construct() {
 }
 
 // sub_14018f440  name: ExtraLeveledCreature::~ExtraLeveledCreature  // src: COMMONLIB (vtable slot 0x0: virtual ~ExtraLeveledCreature())
-// BSExtraData scalar deleting destructor: set vtable, conditionally free, return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 void* ExtraLeveledCreature::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14018f440);
     ExtraLeveledCreature* self /* src: GUESS (high) */ = this;

@@ -418,7 +418,7 @@ unsigned* BGSProcedureFollow::GetFollowTarget(unsigned* outDword /* src: GUESS (
 }
 
 // sub_1404724c0  name: BGSProcedureFollow::`scalar deleting destructor'  // src: LE_MAP (??_GBGSProcedureFollow@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSProcedureFollow)
-// BGSProcedureFollow scalar deleting dtor: set vtable, base dtor, optional delete(this, 0x38)
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BGSProcedureFollow* BGSProcedureFollow::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1404724c0);
     (*(void**)this) = BGSProcedureFollow_vftable;

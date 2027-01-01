@@ -28,7 +28,7 @@ BSImagespaceShaderNonHDRBlur3* BSImagespaceShaderNonHDRBlur3::Construct() {
 }
 
 // sub_1415094d0  name: BSImagespaceShaderNonHDRBlur3::`scalar deleting destructor'  // src: FO4_PDB (BSImagespaceShaderNonHDRBlur3::`scalar deleting destructor', vtinherit sim 0.74)
-// Scalar deleting destructor: dtor(this); if (flags & 1) free(this, 0x1a8); return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BSImagespaceShaderNonHDRBlur3* BSImagespaceShaderNonHDRBlur3::DeletingDtor(unsigned int flags) {
     SKD_FN(1415094d0);
     this->Destruct_1415647f0();

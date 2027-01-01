@@ -95,7 +95,6 @@ extern "C" char DAT_141a48890[];
 extern "C" char DAT_141a48a58[];
 
 // sub_140ef1a60  name: BSTriShape::CreateClone  // src: COMMONLIB (vtable slot 0x17: NiObject* CreateClone(NiCloningProcess& a_cloning) override)
-// BSTriShape::CreateClone (sub_140ef1a60)
 NiObject* BSTriShape::CreateClone(void* cloningProcess /* src: GUESS (medium) */) {
     SKD_FN(140ef1a60);
     AutoMemContext tag(MC_GB_SYSTEM);
@@ -235,7 +234,6 @@ BSTriShape* BSTriShape::Construct_140ef2200(__int64 ctorArg2 /* src: GUESS (low)
 }
 
 // sub_140ef2250  name: BSTriShape::BSTriShape  // src: GUESS (confidence: high) (sets vptr and type 3, calls base init, returns this; derived ctors/clones call it)
-// sub_140ef2250: ctor-style init of BSTriShape-derived object (base ctor, vptr, +0x150 flag, +0x158 = 0), returns this.
 BSTriShape* BSTriShape::Construct_140ef2250() {
     SKD_FN(140ef2250);
     this->Construct_140efc4b0();

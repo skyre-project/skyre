@@ -595,7 +595,7 @@ unsigned char BSPathingLOSGrid::SetLocationSeen(Struct_141201910* ref /* src: GU
 }
 
 // sub_141202670  name: BSPathingLOSGrid::~BSPathingLOSGrid  // src: GUESS (confidence: high) (scalar deleting dtor; runs dtor body then conditionally frees via operator delete)
-// sub_141202670: BSPathingLOSGrid scalar deleting destructor
+// sub_141202670: Destroys the object; the caller's flag says whether its memory is freed too.
 void* BSPathingLOSGrid::Destruct_141202670(unsigned int flags) {
     SKD_FN(141202670);
     BSPathingLOSGrid_141202670* self = (BSPathingLOSGrid_141202670*)this;

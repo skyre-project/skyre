@@ -60,7 +60,7 @@ __forceinline bool TailCheck(char* owner /* src: GUESS (low) */) {
 }
 
 // sub_1401f7c50  name: BGSMultiTechniqueAttach::AttachPolicy::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BGSMultiTechniqueAttach::ActionPolicy; the LE vtable of the class has the same number of slots and this function there; 2 of 2 other sourced functions in this slot have the name)
-// sub_1401f7c50: BGSMultiTechniqueAttach::ActionPolicy scalar deleting dtor (vtable store, optional free(this,8))
+// sub_1401f7c50: Destroys the object; the caller's flag says whether its memory is freed too.
 BGSMultiTechniqueAttach* BGSMultiTechniqueAttach__AttachPolicy::Destruct_1401f7c50(char deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1401f7c50);
     BGSMultiTechniqueAttach* self /* src: GUESS (high) */ = (BGSMultiTechniqueAttach*)this;

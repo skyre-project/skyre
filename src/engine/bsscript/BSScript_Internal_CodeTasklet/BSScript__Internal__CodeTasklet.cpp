@@ -1618,7 +1618,7 @@ void BSScript__Internal__CodeTasklet::InitFunctionState(void* out__p) {
 }
 
 // sub_1414d6480  name: BSScript::Internal::CodeTasklet::`scalar deleting destructor'  // src: FO4_PDB (BSScript::Internal::CodeTasklet::`scalar deleting destructor', vtable sim 0.73)
-// sub_1414d6480: IFuncCallQuery scalar deleting destructor (vtable store, optional sized free of 0x50 bytes, returns this)
+// sub_1414d6480: Destroys the object; the caller's flag says whether its memory is freed too.
 BSScript__Internal__CodeTasklet* BSScript__Internal__CodeTasklet::Destruct_1414d6480(char deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1414d6480);
     *(void**)this = BSScript_Internal_IFuncCallQuery_vftable;

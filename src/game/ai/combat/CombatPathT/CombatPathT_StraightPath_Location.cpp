@@ -73,7 +73,7 @@ struct Guard_1408eb6a0 {
 };
 }
 // sub_1408eb6a0  name: CombatPathT<CombatPathRequestStraightPath,CombatPathDestinationLocation>::`scalar deleting destructor'  // src: LE_MAP (??_G?$CombatPathT@VCombatPathRequestStraightPath@@VCombatPathDestinationLocation@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$CombatPathT@VCombatPathRequestStraightPath@@VCombatPathDestinationLocation@@)
-// Scalar deleting dtor for CombatPathT<CombatPathRequestStraightPath,CombatPathDestinationLocation>; sub_1408eb6a0
+// Destroys the object; the caller's flag says whether its memory is freed too.
 // body: MUDCRAB (leaves/RefPathDeletingDtor.cpp)
 CombatPathT* CombatPathT_StraightPath_Location::Destruct_1408eb6a0(unsigned int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(1408eb6a0);

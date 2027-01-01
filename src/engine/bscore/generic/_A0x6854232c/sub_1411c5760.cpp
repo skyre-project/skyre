@@ -45,8 +45,8 @@ struct WalkOutputs_1411c5760 {
     void* tail;
 };
 
-// retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and this is a
-// virtual: its callers may test eax). The value in al is unchanged.
+// Sets the whole return value, not just its low byte, as the original does:
+// this is a virtual method, so a caller may test all of it.
 // body: MUDCRAB (unmapped/support/FreeFunction_11c5760.cpp)
 extern "C" unsigned int sub_1411c5760(_A0x6854232c__PathSmootherRayCastBuildNodesForLargeZDelta* self /* src: GUESS (medium) */, Opaque_1411c5760_inputA* inputA /* src: GUESS (low) */, Opaque_1411c5760_inputB* inputB /* src: GUESS (low) */, Struct_1411c5760_ctx* ctx /* src: GUESS (low) */, int* outFlag /* src: GUESS (low) */) {
     WalkInputs_1411c5760 inputs = {inputA, inputB};

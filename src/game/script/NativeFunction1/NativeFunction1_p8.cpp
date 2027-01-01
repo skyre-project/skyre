@@ -15,7 +15,7 @@
 
 
 // sub_140a0c8b0  name: BSScript::NativeFunction1<Actor,TESObjectWEAP *,bool>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BSScript::IFunction; 295 of 295 other sourced functions in this slot have the name)
-// sub_140a0c8b0: scalar deleting dtor wrapper (base dtor, then sized delete of 0x58 bytes if flags&1)
+// sub_140a0c8b0: Destroys the script function; the caller's flag says whether its memory is freed too.
 NativeFunction1* NativeFunction1::DeletingDtor_Actor_Bool_ToTESObjectWEAP(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140a0c8b0);
     return DeletingDestructor<script::NativeFunctionBase>(this, flags);

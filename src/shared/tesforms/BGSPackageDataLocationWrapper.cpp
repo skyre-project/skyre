@@ -35,7 +35,6 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 struct Opaque_14044e3f0_a2;
 
 // sub_14044e210  name: BGSPackageDataLocationWrapper::~BGSPackageDataLocationWrapper  // src: EXE (stores the vtables BGSPackageDataLocationWrapper -> IAIWorldLocationHandle into its object in this order (RTTI))
-// sub_14044e210: ctor for BGSPackageDataLocationWrapper; sets vtables, calls member dtor-like sub_140450980(a1[2]), returns IAIWorldLocationHandle vtable.
 void** BGSPackageDataLocationWrapper::Destruct() {
     SKD_FN(14044e210);
     ((void**)this)[0] = BGSPackageDataLocationWrapper_vftable;
@@ -85,7 +84,7 @@ __int64 BGSPackageDataLocationWrapper::GetDescription(Opaque_14044e370_out* out 
 }
 
 // sub_1404507e0  name: BGSPackageDataLocationWrapper::~BGSPackageDataLocationWrapper  // src: GUESS (confidence: high) (resets vtable pointers in teardown order, then frees the 0x18-byte object when flags bit 0 is set)
-// sub_1404507e0: scalar deleting dtor for BGSPackageDataLocationWrapper (0x18 bytes); frees if a2&1.
+// sub_1404507e0: Destroys the object; the caller's flag says whether its memory is freed too.
 BGSPackageDataLocationWrapper* BGSPackageDataLocationWrapper::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1404507e0);
     // vtable pointers are reset to the base class at each step of teardown

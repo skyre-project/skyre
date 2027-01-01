@@ -20,7 +20,7 @@ extern "C" void UIMessageQueue_AddScaleformEvent(void* target /* src: GUESS (med
 extern "C" UserEvents* DAT_1432048d0;
 
 // sub_140960b20  name: ClickHandler::~ClickHandler  // src: COMMONLIB (vtable slot 0x0: virtual ~MenuEventHandler() = default)
-// MenuEventHandler scalar deleting dtor: set vtable, optional sized free (size 0x10), return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 ClickHandler* ClickHandler::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140960b20);
     *(void**)this = MenuEventHandler_vftable;

@@ -42,7 +42,7 @@ extern "C" PlayerControls* DAT_1431a5698;
 extern "C" UserEvents* DAT_1432048d0;
 
 // sub_1407b1d80  name: SneakHandler::~SneakHandler  // src: COMMONLIB (vtable slot 0x0: ~SneakHandler() override)
-// PlayerInputHandler scalar deleting destructor: set vtable, optionally free (size 0x10), return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 SneakHandler* SneakHandler::DeletingDtor(unsigned int freeMemory /* src: GUESS (high) */) {
     SKD_FN(1407b1d80);
     *((void**)this) = PlayerInputHandler_vftable;

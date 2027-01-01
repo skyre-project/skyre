@@ -39,7 +39,7 @@ extern "C" void* CombatBehaviorAcquireResource_ctor_71f40(void* a, void* b, int 
 extern "C" char CombatBehaviorAcquireResource_Enter(char* p);  // 140872020
 
 // sub_14087c0b0  name: CombatBehaviorTreeNodeObject2<CombatBehaviorAcquireResource,BSFixedString,int>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of CombatBehaviorTreeNode; the LE vtable of the class has the same number of slots and this function there; 199 of 199 other sourced functions in this slot have the name)
-// sub_14087c0b0: init sub-object at +0x28, base init, optional release when bit0 of flag set; returns this.
+// sub_14087c0b0: Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeNodeObject2* CombatBehaviorTreeNodeObject2::DeletingDtor_CombatBehaviorAcquireResource(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14087c0b0);
     BSFixedString_Release(((Struct_14087c0b0_this*)this)->resourceName);

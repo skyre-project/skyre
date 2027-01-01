@@ -6,7 +6,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" char DAT_1417e5f20[];
 
 // sub_14017dc90  name: ExtraTeleportName::~ExtraTeleportName  // src: COMMONLIB (vtable slot 0x0: ~ExtraTeleportName() override)
-// BSExtraData scalar deleting destructor (vtable store, conditional free with size 0x18).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 ExtraTeleportName* ExtraTeleportName::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(14017dc90);
     // Reset the vtable pointer to the ExtraTeleportName vtable.

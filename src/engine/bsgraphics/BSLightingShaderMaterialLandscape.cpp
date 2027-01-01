@@ -119,7 +119,6 @@ BSLightingShaderMaterialLandscape* BSLightingShaderMaterialLandscape::Ctor() {
 }
 
 // sub_1415273e0  name: BSLightingShaderMaterialLandscape::~BSLightingShaderMaterialLandscape  // src: GUESS (confidence: medium) (vptr store, array dtors, base dtor tail call)
-// BSLightingShaderMaterialLandscape-style teardown: vptr store, refcount releases, array dtors, base dtor tail call.
 void BSLightingShaderMaterialLandscape::Destruct() {
     SKD_FN(1415273e0);
     *(void**)this = BSLightingShaderMaterialLandscape_vftable;
@@ -245,7 +244,7 @@ __int64 BSLightingShaderMaterialLandscape::ReceiveValuesFromRootMaterial(char a_
 }
 
 // sub_141529030  name: BSLightingShaderMaterialLandscape::~BSLightingShaderMaterialLandscape  // src: COMMONLIB (vtable slot 0x0: ~BSLightingShaderMaterialLandscape() override)
-// sub_141529030 -- BSLightingShaderMaterialLandscape scalar deleting destructor (flags bit0 = also free the 0x158-byte object).
+// sub_141529030: Destroys the object; the caller's flag says whether its memory is freed too.
 BSLightingShaderMaterialLandscape* BSLightingShaderMaterialLandscape::DeletingDtor(unsigned flags) {
     SKD_FN(141529030);
     this->Destruct();

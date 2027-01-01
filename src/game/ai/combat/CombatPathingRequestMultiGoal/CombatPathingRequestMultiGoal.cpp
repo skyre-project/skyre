@@ -498,7 +498,7 @@ void CombatPathingRequestMultiGoal::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer
 }
 
 // sub_1408e69d0  name: CombatPathingRequestMultiGoal::`scalar deleting destructor'  // src: LE_MAP (??_GCombatPathingRequestMultiGoal@@UAEPAXI@Z, matched by vtable slot 0x0 of CombatPathingRequestMultiGoal)
-// sub_1408e69d0: CombatPathingRequest scalar/base dtor body (vtable store, member teardown, optional sized delete).
+// sub_1408e69d0: Destroys the object; the caller's flag says whether its memory is freed too.
 CombatPathingRequestMultiGoal* CombatPathingRequestMultiGoal::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) (bit 0 gates the sized delete) */) {
     SKD_FN(1408e69d0);
     char* scratchSlot;  // src: GUESS (low)
@@ -598,7 +598,6 @@ CombatPathingRequestMultiGoal* CombatPathingRequestMultiGoal::CopyFrom(char* src
 }
 
 // sub_1408e6c60  name: CombatPathingRequestMultiGoal::CreateBuilder  // src: LE_MAP (?CreateBuilder@CombatPathingRequestMultiGoal@@UAEPAVCombatPathBuilder@@ABV?$BSTSmartPointer@VBSPathingSolution@@UBSTSmartPointerIntrusiveRefCount@@@@@Z, matched by vtable slot 0xa of CombatPathingRequestMultiGoal)
-// sub_1408e6c60: cloned from sub_1408d5df0 (same instruction shape; address references re-pointed by shapeclone.py)
 CombatPathBuilderT* CombatPathingRequestMultiGoal::CreateBuilder(void* arspSolution__p) {
     SKD_FN(1408e6c60);
     PathingRequest* source /* src: GUESS (medium) */ = this;

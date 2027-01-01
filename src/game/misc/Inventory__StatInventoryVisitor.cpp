@@ -19,7 +19,7 @@ struct EvnRec {
 }
 
 // sub_140240740  name: Inventory::StatInventoryVisitor::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of InventoryChanges::IItemChangeVisitor; 6 of 6 other sourced functions in this slot have the name)
-// sub_140240740: IItemChangeVisitor scalar deleting dtor (set vptr; if (flags&1) free(this,8)); returns this
+// sub_140240740: Destroys the object; the caller's flag says whether its memory is freed too.
 Inventory__StatInventoryVisitor* Inventory__StatInventoryVisitor::Destruct_140240740(char flags) {
     SKD_FN(140240740);
     // Reset the vptr to the IItemChangeVisitor vtable.

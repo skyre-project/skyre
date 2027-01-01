@@ -8,7 +8,7 @@ extern "C" void* ByteBuffer_ReserveAdvance(void* self, void* out, unsigned int n
 extern "C" long long CombatDisableAimController_Create(unsigned long long base, unsigned value);  // 1408bb700
 
 // sub_140878a40  name: CombatBehaviorTreeNodeObject1<CombatBehaviorDisableAim,CombatAimController::PRIORITY>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of CombatBehaviorTreeNode; the LE vtable of the class has the same number of slots and this function there; 199 of 199 other sourced functions in this slot have the name)
-// sub_140878a40: calls sub_140875320((CombatBehaviorTreeNode*)self); if (flag & 1) thunk(self, 0x30); returns self
+// sub_140878a40: Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeNodeObject1* CombatBehaviorTreeNodeObject1::DeletingDtor_CombatBehaviorDisableAim(unsigned int flag) {
     SKD_FN(140878a40);
     this->Destruct();

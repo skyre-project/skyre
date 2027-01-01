@@ -61,7 +61,6 @@ TESRegionDataGrass* TESRegionDataGrass::Construct_14024ff60() {
 }
 
 // sub_14024ffe0  name: TESRegionDataGrass::TESRegionDataGrass  // src: FO4_PDB (order: between 14024ff20 and 1402500f0; bytes partly alike, no other candidate close, 2 direct neighbours paired; FO4 size 60, here 75)
-// TESRegionDataGrass ctor: base init, vtable store, field at +0x10 from sub_140254ce0.
 TESRegionDataGrass* TESRegionDataGrass::Construct_14024ffe0(TESRegionDataGrass* src /* src: GUESS (medium) */) {
     SKD_FN(14024ffe0);
     GrassBase base((char*)this, (char*)src);  // src: GUESS (low)

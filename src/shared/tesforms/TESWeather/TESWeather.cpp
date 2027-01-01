@@ -951,7 +951,7 @@ void TESWeather::ClearData() {
 }
 
 // sub_140309d30  name: TESWeather::~TESWeather  // src: COMMONLIB (vtable slot 0x0: ~TESWeather() override)
-// sub_140309d30: TESWeather scalar deleting destructor
+// sub_140309d30: Destroys the object; the caller's flag says whether its memory is freed too.
 void* TESWeather::Destruct_140309d30(unsigned int flags) {
     SKD_FN(140309d30);
     TESWeatherObj* self = (TESWeatherObj*)this;

@@ -149,7 +149,7 @@ struct TagScope_1410defd0 {
 }
 
 // sub_14109c320  name: bhkCharacterRigidBody::~bhkCharacterRigidBody  // src: COMMONLIB (vtable slot 0x0: ~bhkCharacterRigidBody() override)
-// sub_14109c320: calls sub_1410df090(this); if (deleteFlags & 1) sub_1415a743c(this, 0x20); returns this.
+// sub_14109c320: Destroys the object; the caller's flag says whether its memory is freed too.
 bhkCharacterRigidBody* bhkCharacterRigidBody::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(14109c320);
     this->Destruct();

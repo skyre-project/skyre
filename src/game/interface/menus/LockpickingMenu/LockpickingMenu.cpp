@@ -371,7 +371,6 @@ struct FxResponseArgs3 {
 }
 
 // sub_14094ce20  name: LockpickingMenu::LockpickingMenu  // src: LE_MAP (??0LockpickingMenu@@QAE@XZ, matched by unique string "UILockpickingPickTensionLPM")
-// sub_14094ce20: LockpickingMenu constructor
 LockpickingMenu* LockpickingMenu::Construct() {
     SKD_FN(14094ce20);
     LockpickingMenu* self /* src: GUESS (high) */ = this;
@@ -567,7 +566,7 @@ struct MenuPointer {  // GPtr<IMenu>
 }
 
 // sub_14094d5d0  name: LockpickingMenu::ProcessEvent  // src: COMMONLIB (vtable slot 0x1: BSEventNotifyControl ProcessEvent(const MenuOpenCloseEvent* a_event, BSTEventSource<MenuOpenCloseEvent>* a_eventSource) override)
-// sub_14094d5d0: query global manager for object; flag if it equals this-0x40; release it; return 0.
+// sub_14094d5d0: Notes whether the lockpicking menu is the top menu.
 BSEventNotifyControl LockpickingMenu::ProcessEvent(const MenuOpenCloseEvent* a_event, BSTEventSourceT<MenuOpenCloseEvent>* a_eventSource) {
     SKD_FN(14094d5d0);
     MenuPointer topMenu;
@@ -577,7 +576,7 @@ BSEventNotifyControl LockpickingMenu::ProcessEvent(const MenuOpenCloseEvent* a_e
 }
 
 // sub_14094d640  name: LockpickingMenu::CanProcess  // src: COMMONLIB (vtable slot 0x1: bool CanProcess(InputEvent* a_event) override)
-// sub_14094d640: flag-gated predicate over a2's vfunc+0x10 result against four globals, plus a late dword check.
+// sub_14094d640: Says whether the menu handles this input event: only when on top, loaded and idle.
 bool LockpickingMenu::CanProcess(char* event /* src: GUESS (medium) */) {
     SKD_FN(14094d640);
     const WholeObject<LockpickingMenu, 0x30> self(this);  // called through the MenuEventHandler part at 30
@@ -620,7 +619,7 @@ char LockpickingMenu::HandleEvent(ButtonEvent* event /* src: GUESS (high) */) {
 }
 
 // sub_14094d7d0  name: LockpickingMenu::HandleEvent  // src: LE_MAP (?HandleEvent@LockpickingMenu@@UAE_NPBVMouseMoveEvent@@@Z, matched within its source file (tools: small pool), confidence: high: second source: both programs; CommonLib: LockpickingMenu::ProcessMouseMove)
-// sub_14094d7d0: if a1->[0xEE] is clear and a2's vfunc[0x10] result matches DAT_143258008, forward scaled a2->[0x28] to sub_14094fad0(a1-0x30).
+// sub_14094d7d0: Turns the pick by the mouse movement, unless the lock is turning.
 char LockpickingMenu::HandleEvent(char* ref /* src: GUESS (low) */) {
     SKD_FN(14094d7d0);
     const WholeObject<LockpickingMenu, 0x30> self(this);  // called through the MenuEventHandler part at 30
@@ -750,7 +749,7 @@ LockpickingMenu* LockpickingMenu::DeletingDtor(unsigned int flags /* src: GUESS 
 
 // sub_14094eb10  name: LockpickingMenu::CreateSweetSpot  // src: LE_MAP (?CreateSweetSpot@LockpickingMenu@@IAEXXZ, matched by unique string "UpdateSweetSpot")
 // locals: src: GUESS (confidence: medium) (named from their use)
-// sub_14094eb10: calculates lockpicking sweet-spot/unlock angles and invokes "UpdateSweetSpot"
+// sub_14094eb10: Places the sweet spot of the lock, by the lock's level, the skill and perks.
 void LockpickingMenu::CreateSweetSpot() {
     SKD_FN(14094eb10);
     float skill = ((ActorValueOwner*)(reinterpret_cast<char*>((*(Obj**)&g_pPlayer)) + 0xB8))->GetClampedActorValue(0xE);

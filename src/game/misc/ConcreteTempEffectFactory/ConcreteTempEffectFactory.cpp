@@ -420,7 +420,7 @@ struct DtorScope_1405d6770 {
 }
 
 // sub_1405d6770  name: ConcreteTempEffectFactory<ModelReferenceEffect,9>::`scalar deleting destructor'  // src: LE_MAP (??_G?$ConcreteTempEffectFactory@VModelReferenceEffect@@$08@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$ConcreteTempEffectFactory@VModelReferenceEffect@@$08)
-// sub_1405d6770: ConcreteTempEffectFactory<ModelReferenceEffect,9> scalar deleting dtor (flag bit0 = delete)
+// sub_1405d6770: Destroys the object; the caller's flag says whether its memory is freed too.
 // body: MUDCRAB (skyrim_shared/refs/FormFactory5d6770_5d6770.cpp)
 ConcreteTempEffectFactory* ConcreteTempEffectFactory::DeletingDtor_ModelReferenceEffect(unsigned int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(1405d6770);

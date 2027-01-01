@@ -47,7 +47,7 @@ struct BSMultiBoundShape;
 struct NiCloningProcess;
 
 // sub_140213b30  name: BSMultiBoundSphere::`scalar deleting destructor'  // src: LE_MAP (??_GBSMultiBoundSphere@@UAEPAXI@Z, API3 amb_w1 Haiku 5.5 pick c1 (vtinherit, matcher candidates, single-name LE address; class precision on held-out truth 588/588 with truth among candidates, 625/625 counting CommonLib-vs-LE naming differences); was: BSMultiBoundSphere::~BSMultiBoundSphere (src: FNV_XBOX_PDB))
-// sub_140213b30: NiRefObject scalar deleting dtor (vptr store, global refcount dec, conditional free of 0x28 bytes)
+// sub_140213b30: Destroys the object; the caller's flag says whether its memory is freed too.
 BSMultiBoundSphere* BSMultiBoundSphere::DeletingDtor(unsigned int freeFlag /* src: GUESS (high) */) {
     SKD_FN(140213b30);
     // reset vptr to the base vtable before releasing the shared refcount
@@ -122,7 +122,6 @@ bool BSMultiBoundSphere::IsEqual(NiObject* apObject /* name src: FO4_PDB */) {
 }
 
 // sub_140fe5490  name: BSMultiBoundSphere::BSMultiBoundSphere  // src: FO4_PDB (BSMultiBoundSphere::BSMultiBoundSphere, Diaphora partial match (Same low complexity and names, ratio 0.873), agrees with candidate rank 1)
-// BSMultiBoundSphere ctor: base ctor call, vtable store, zero +0x18/+0x20, return this.
 BSMultiBoundSphere* BSMultiBoundSphere::Construct() {
     SKD_FN(140fe5490);
     BSMultiBoundShape_ctor(reinterpret_cast<char*>(this));

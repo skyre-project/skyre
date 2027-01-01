@@ -87,7 +87,7 @@ int LipSynchAnimDB__LipAudioInterface::sub_140242d90(unsigned* handleKey /* src:
 }
 
 // sub_140244650  name: LipSynchAnimDB::LipAudioInterface::`scalar deleting destructor'  // src: LE_MAP (??_GLipAudioInterface@LipSynchAnimDB@@UAEPAXI@Z, matched by vtable slot 0x0 of LipSynchAnimDB::LipAudioInterface)
-// sub_140244650: BSExternalAudioIO::ExternalIOInterface scalar deleting destructor (sets vftable, optional free).
+// sub_140244650: Destroys the object; the caller's flag says whether its memory is freed too.
 LipSynchAnimDB__LipAudioInterface* LipSynchAnimDB__LipAudioInterface::Destruct_140244650(char flags) {
     SKD_FN(140244650);
     *(void**)this = BSExternalAudioIO_ExternalIOInterface_vftable;

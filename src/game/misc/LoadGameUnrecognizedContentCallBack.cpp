@@ -189,7 +189,6 @@ struct CallbackObj {
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
 // sub_14062c330  name: LoadGameUnrecognizedContentCallBack::~LoadGameUnrecognizedContentCallBack  // src: EXE (RTTI LoadGameUnrecognizedContentCallBack; destructor stores vtbl_14190b0b0)
-// LoadGameUnrecognizedContentCallBack::~LoadGameUnrecognizedContentCallBack (sub_14062c330)
 void** LoadGameUnrecognizedContentCallBack::Destruct() {
     SKD_FN(14062c330);
     // reset vtable to this class before tearing down members
@@ -312,7 +311,7 @@ void LoadGameUnrecognizedContentCallBack::Run(bool confirmed /* src: GUESS (medi
 }
 
 // sub_14062e180  name: LoadGameUnrecognizedContentCallBack::~LoadGameUnrecognizedContentCallBack  // src: GUESS (confidence: high) (Scalar deleting dtor: resets vtable, destroys members, frees 0x68-byte object when flags bit 0 set)
-// LoadGameUnrecognizedContentCallBack scalar deleting dtor (sub_14062e180).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 LoadGameUnrecognizedContentCallBack* LoadGameUnrecognizedContentCallBack::DeletingDtor(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(14062e180);
     *(void**)this = LoadGameUnrecognizedContentCallBack_vftable;

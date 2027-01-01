@@ -87,7 +87,6 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 #pragma pack(pop)
 
 // sub_14121a790  name: MovementMessagePlayIdle::MovementMessagePlayIdle  // src: GUESS (confidence: high) (placement-new of MovementMessagePlayIdle; sets vtable, refCount=0, fixed-string and sub-member init)
-// sub_14121a790: MovementMessagePlayIdle default constructor
 void* MovementMessagePlayIdle::Construct_14121a790() {
     SKD_FN(14121a790);
     __assume(this != nullptr);
@@ -111,7 +110,6 @@ MovementMessagePlayIdle* MovementMessagePlayIdle::Construct_14121a870(void* cons
 }
 
 // sub_14121a900  name: MovementMessagePlayIdle::~MovementMessagePlayIdle  // src: FO4_PDB (??1MovementMessagePlayIdle@@UEAA@XZ, matched within its source file (tools: small pool), confidence: medium: score 11.1, gap 10.2)
-// MovementMessagePlayIdle dtor: vptr reset, release +0xA0 member, member dtors +0x18/+0x10, tail base dtor.
 void MovementMessagePlayIdle::Destruct() {
     SKD_FN(14121a900);
     *(char**)this = MovementMessagePlayIdle_vftable;

@@ -32,7 +32,7 @@ BSImagespaceShaderDistantBlur* BSImagespaceShaderDistantBlur::Construct() {
 }
 
 // sub_141508280  name: BSImagespaceShaderDistantBlur::`scalar deleting destructor'  // src: FO4_PDB (BSImagespaceShaderDistantBlur::`scalar deleting destructor', vtinherit sim 0.74)
-// sub_141508280: calls sub_1415647f0(this); if (flags & 1) sub_1415a743c(this, 0x1a8); returns this.
+// sub_141508280: Destroys the object; the caller's flag says whether its memory is freed too.
 BSImagespaceShaderDistantBlur* BSImagespaceShaderDistantBlur::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(141508280);
     this->Destruct_1415647f0();

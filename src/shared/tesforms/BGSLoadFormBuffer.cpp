@@ -9,7 +9,7 @@ extern "C" unsigned int BGSSaveLoadInitialData_GetInitialDataType_204c0(TESForm*
 extern "C" long long BGSSaveLoadInitialData_LoadInitialData(char* a1, char* a2, unsigned a3, unsigned v);  // 1406210b0
 
 // sub_1401c7160  name: BGSLoadFormBuffer::`scalar deleting destructor'  // src: FO4_PDB (BGSLoadFormBuffer::`scalar deleting destructor', vtable sim 0.74)
-// sub_1401c7160: calls sub_140637850(self); if (flag & 1) sub_1415a743c(self, 0x50); returns self.
+// sub_1401c7160: Destroys the object; the caller's flag says whether its memory is freed too.
 BGSLoadFormBuffer* BGSLoadFormBuffer::DeletingDtor(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(1401c7160);
     this->Destruct();

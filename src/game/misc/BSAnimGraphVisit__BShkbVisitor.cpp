@@ -6,7 +6,7 @@ extern "C" char vtbl_14183dd68[];
 extern "C" void hkReferencedObject_RemoveReference(void* p) throw(...);  // 140aa2770
 
 // sub_14036d7a0  name: BSAnimGraphVisit::BShkbVisitor::`scalar deleting destructor'  // src: LE_MAP (??_GBShkbVisitor@BSAnimGraphVisit@@UAEPAXI@Z, matched by vtable slot 0x0 of BSAnimGraphVisit::BShkbVisitor)
-// sub_14036d7a0: call sub_140bdc810(self); if (flag & 1) sub_1415a743c(self, 0x18); return self;
+// sub_14036d7a0: Destroys the object; the caller's flag says whether its memory is freed too.
 BSAnimGraphVisit__BShkbVisitor* BSAnimGraphVisit__BShkbVisitor::Destruct_14036d7a0(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14036d7a0);
   this->Destruct_140bdc810();

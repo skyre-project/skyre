@@ -59,7 +59,6 @@ struct Scrap {
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_140388b60  name: TESWordOfPower::~TESWordOfPower  // src: GUESS (confidence: medium) (writes the vtable of this class and doesn't return this, so a destructor, goes on to the base's)
-// sub_140388b60: TESWordOfPower ctor – sets vptrs, runs member ctors at +0x30/+0x28, tail-calls base init.
 void** TESWordOfPower::Construct_140388b60() {
     SKD_FN(140388b60);
     TESWordOfPower* base = this;  // src: GUESS (medium)

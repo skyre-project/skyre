@@ -90,7 +90,6 @@ extern "C" float* BSAudioManager_GetListenerPosition(void*);  // 140cccf30
 extern "C" void sub_14174a220(void);
 
 // sub_14032a180  name: BGSSoundDescriptorForm::BGSSoundDescriptorForm  // src: FO4_PDB (BGSSoundDescriptorForm::BGSSoundDescriptorForm, Diaphora partial match (Local affinity, ratio 0.716), agrees with candidate rank 1)
-// sub_14032a180: BGSSoundDescriptorForm ctor (base ctor call, vptr stores, flag byte 0x80); returns this.
 BGSSoundDescriptorForm* BGSSoundDescriptorForm::Construct() {
     SKD_FN(14032a180);
     // base ctor runs first, then the derived vptrs and fields are set

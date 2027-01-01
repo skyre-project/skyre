@@ -325,7 +325,6 @@ long long bhkNiTriStripsShape::VisitSubShapes(NiStream* visitor /* src: GUESS (l
 }
 
 // sub_14108a770  name: bhkNiTriStripsShape::SaveBinary  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x1b of NiObject; 188 of 190 other sourced functions in this slot have the name)
-// sub_14108a770: bhkNiTriStripsShape::SaveBinary
 void bhkNiTriStripsShape::SaveBinary(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(14108a770);
     AutoMemContext tagGuard(MC_HAVOK_SHAPE);

@@ -70,7 +70,7 @@ struct TlsSlot {
 extern "C" void* CombatBehaviorController_GetCurrentCombatState();  // 14086eb40
 
 // sub_14087c070  name: CombatBehaviorTreeNodeEvaluateFunction<CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorEquipContext,bool (__cdecl CombatBehaviorEquipContext::*)(void) __ptr64> > >::`scalar deleting destructor'  // src: FO4_PDB (CombatBehaviorTreeNodeEvaluateFunction<CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorEquipContext,bool (__cdecl CombatBehaviorEquipContext::*)(void) __ptr64> > >::`scalar deleting destructor', vtable sim 0.74)
-// sub_14087c070: call sub_140875320(self); if (flag & 1) sub_1415a743c(self, 0x30); return self.
+// sub_14087c070: Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeNodeEvaluateFunction* CombatBehaviorTreeNodeEvaluateFunction::DeletingDtor_CombatBehaviorEquipContext(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14087c070);
     this->Destruct();
@@ -107,7 +107,7 @@ void CombatBehaviorTreeNodeEvaluateFunction::Update_CombatBehaviorEquipContext(C
 }
 
 // sub_1408a68b0  name: CombatBehaviorTreeNodeEvaluateFunction<CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextFlee,bool (__cdecl CombatBehaviorContextFlee::*)(void)const __ptr64> > >::`scalar deleting destructor'  // src: FO4_PDB (CombatBehaviorTreeNodeEvaluateFunction<CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextFlee,bool (__cdecl CombatBehaviorContextFlee::*)(void)const __ptr64> > >::`scalar deleting destructor', vtable sim 0.74)
-// sub_1408a68b0: call sub_140875320((CombatBehaviorTreeNode*)self); if (flag & 1) sub_1415a743c(self, 0x30); return self.
+// sub_1408a68b0: Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeNodeEvaluateFunction* CombatBehaviorTreeNodeEvaluateFunction::DeletingDtor_CombatBehaviorContextFlee(unsigned int flag) {
     SKD_FN(1408a68b0);
     this->Destruct();
@@ -117,7 +117,7 @@ CombatBehaviorTreeNodeEvaluateFunction* CombatBehaviorTreeNodeEvaluateFunction::
 }
 
 // sub_1408a68f0  name: CombatBehaviorTreeNodeEvaluateFunction<CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatState,bool (__cdecl CombatState::*)(void) __ptr64> > >::`scalar deleting destructor'  // src: FO4_PDB (CombatBehaviorTreeNodeEvaluateFunction<CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatState,bool (__cdecl CombatState::*)(void) __ptr64> > >::`scalar deleting destructor', vtable sim 0.74)
-// sub_1408a68f0: scalar deleting destructor (dtor body, then sized free of 0x30 bytes if flag&1), returns this.
+// sub_1408a68f0: Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeNodeEvaluateFunction* CombatBehaviorTreeNodeEvaluateFunction::DeletingDtor_1408a68f0(unsigned int flag) {
     SKD_FN(1408a68f0);
     this->Destruct();
@@ -127,7 +127,7 @@ CombatBehaviorTreeNodeEvaluateFunction* CombatBehaviorTreeNodeEvaluateFunction::
 }
 
 // sub_1408a6930  name: CombatBehaviorTreeNodeEvaluateFunction<CombatBehaviorExpression<CombatBehaviorUnaryExpression<CombatBehaviorMemberFunc<CombatState,bool (__cdecl CombatState::*)(void) __ptr64>,OpNot> > >::`scalar deleting destructor'  // src: FO4_PDB (CombatBehaviorTreeNodeEvaluateFunction<CombatBehaviorExpression<CombatBehaviorUnaryExpression<CombatBehaviorMemberFunc<CombatState,bool (__cdecl CombatState::*)(void) __ptr64>,OpNot> > >::`scalar deleting destructor', vtable sim 0.74)
-// sub_1408a6930: calls sub_140875320(self); if (flag & 1) sub_1415a743c(self, 0x30); returns self.
+// sub_1408a6930: Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeNodeEvaluateFunction* CombatBehaviorTreeNodeEvaluateFunction::DeletingDtor_CombatState_void_OpNot(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(1408a6930);
     this->Destruct();
@@ -199,7 +199,7 @@ long long CombatBehaviorTreeNodeEvaluateFunction::Update_CombatState_void_OpNot(
 }
 
 // sub_1408d6820  name: CombatBehaviorTreeNodeEvaluateFunction<CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextCover,bool (__cdecl CombatBehaviorContextCover::*)(void)const __ptr64> > >::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of CombatBehaviorTreeNode; 199 of 199 other sourced functions in this slot have the name)
-// Calls sub_140875320(self); if (flags & 1) calls sub_1415a743c(self, 0x30); returns self.
+// Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeNodeEvaluateFunction* CombatBehaviorTreeNodeEvaluateFunction::DeletingDtor_CombatBehaviorContextCover(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1408d6820);
     this->Destruct();

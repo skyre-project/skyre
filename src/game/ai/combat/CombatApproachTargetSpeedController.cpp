@@ -126,7 +126,7 @@ extern "C" unsigned DAT_143255a20;
 extern "C" char str_14196b678[];
 
 // sub_140888750  name: CombatApproachTargetSpeedController::~CombatApproachTargetSpeedController  // src: GUESS (confidence: high) (scalar deleting dtor, sub_140888750 description)
-// sub_140888750: scalar deleting destructor (base dtor, optional sized delete when flags&1), returns this.
+// sub_140888750: Destroys the object; the caller's flag says whether its memory is freed too.
 CombatApproachTargetSpeedController* CombatApproachTargetSpeedController::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140888750);
     NiRefObject_dtor_54f30(this);

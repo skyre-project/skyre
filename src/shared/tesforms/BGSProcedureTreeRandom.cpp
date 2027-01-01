@@ -95,7 +95,7 @@ extern "C" u64 BSTScatterTable_Lookup_5d070(char* self, u64* keyPtr);  // 14045d
 extern "C" void BSTArray_unsigned_int_BSTArrayHeapAllocator_SetSize(char* p, unsigned int v);  // 14048d360
 
 // sub_140458fa0  name: BGSProcedureTreeRandom::`scalar deleting destructor'  // src: FO4_PDB (order: between 140458f40 and 140458fe0; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 85, here 52)
-// Scalar deleting destructor thunk: runs dtor body, then sized delete (0x38) if flag bit0 set; returns this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BGSProcedureTreeRandom* BGSProcedureTreeRandom::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(140458fa0);
     BGSProcedureTreeBranch_dtor(this);

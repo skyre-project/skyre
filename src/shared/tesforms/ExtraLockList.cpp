@@ -7,7 +7,7 @@ extern "C" char DAT_1417e5f20[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_14018f500  name: ExtraLockList::~ExtraLockList  // src: COMMONLIB (vtable slot 0x0: ~ExtraLockList() override)
-// BSExtraData scalar deleting destructor: set vtable, optionally free (size 0x18), return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 void* ExtraLockList::DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */) {
     SKD_FN(14018f500);
     ExtraLockList* self /* src: GUESS (high) */ = this;

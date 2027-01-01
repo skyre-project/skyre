@@ -6,7 +6,7 @@ extern "C" char DAT_141abe478[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_1411d2d80  name: IPathFollowerAction::`scalar deleting destructor'  // src: FO4_PDB (IPathFollowerAction::`scalar deleting destructor', vtable sim 0.73)
-// IPathFollowerAction scalar deleting destructor: set vtable, conditionally free (size 8).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 IPathFollowerAction* IPathFollowerAction::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1411d2d80);
     *((void**)this) = IPathFollowerAction_vftable;

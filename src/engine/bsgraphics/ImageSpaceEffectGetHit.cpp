@@ -345,7 +345,7 @@ bool ImageSpaceEffectGetHit::UpdateParams(void* param) {
 }
 
 // sub_1415832a0  name: ImageSpaceEffectGetHit::~ImageSpaceEffectGetHit  // src: FNV_XBOX_PDB (vtable slot 0x0 of ImageSpaceEffectGetHit, by order between named slots)
-// Calls sub_141582a80((ImageSpaceEffectGetHit*)a1); if (deleteFlags & 1) calls sub_1415a743c(a1, 0xf8); returns a1.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 ImageSpaceEffectGetHit* ImageSpaceEffectGetHit::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1415832a0);
     this->ReleaseMembers();

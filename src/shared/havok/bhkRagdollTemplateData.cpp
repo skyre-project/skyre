@@ -303,7 +303,6 @@ void bhkRagdollTemplateData::SaveBinary_14109ca40(NiStream* stream /* src: GUESS
 }
 
 // sub_14109ccd0  name: bhkRagdollTemplateData::bhkRagdollTemplateData  // src: GUESS (confidence: high) (placement-new into self, sets vtable, assigns BSFixedString name from src)
-// sub_14109ccd0: bhkRagdollTemplateData constructor
 void* bhkRagdollTemplateData::Construct_14109ccd0(char** src /* src: GUESS (low) */) {
     SKD_FN(14109ccd0);
     __assume(this != nullptr);

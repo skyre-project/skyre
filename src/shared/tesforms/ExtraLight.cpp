@@ -19,7 +19,6 @@ extern "C" char DAT_1417ed290[];
 extern "C" char DAT_1417e5f20[];
 
 // sub_1401809e0  name: ExtraLight::~ExtraLight  // src: LE_MAP (??1ExtraLight@@UAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// ExtraLight dtor: reset vptr, release refcounted holder at +0x10, free holder (size 0x10)
 void** ExtraLight::Destruct() {
     SKD_FN(1401809e0);
     Struct_1401809e0_holder* holder;  // src: GUESS (medium) holder pointer stored at +0x10

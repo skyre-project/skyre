@@ -61,7 +61,7 @@ struct Node {
 }
 
 // sub_1403f69d0  name: bhkEntityListener::~bhkEntityListener  // src: COMMONLIB (vtable slot 0x0: ~bhkEntityListener() override)
-// hkpEntityListener scalar deleting destructor: base dtor, set vptr, conditional sized delete (0x18).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 bhkEntityListener* bhkEntityListener::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1403f69d0);
     // Base-class destructor runs on the subobject at +0x10.

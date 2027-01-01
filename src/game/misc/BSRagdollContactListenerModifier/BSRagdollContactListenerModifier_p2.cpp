@@ -262,7 +262,6 @@ BSRagdollContactListenerModifier* BSRagdollContactListenerModifier::Construct_14
 }
 
 // sub_140bb1db0  name: BSRagdollContactListenerModifier::BSRagdollContactListenerModifier  // src: LE_MAP (??0BSRagdollContactListenerModifier@@QAE@VhkFinishLoadedObjectFlag@@@Z, matched within its source file (tools: small pool), confidence: medium: score 12.4, gap 4.8)
-// sub_140bb1db0: constructor for BSRagdollContactListenerModifier (hkbNode base), returns this.
 BSRagdollContactListenerModifier* BSRagdollContactListenerModifier::Construct_140bb1db0() {
     SKD_FN(140bb1db0);
     this->cachedBindablesCapacityAndFlags = 0x80000000u;

@@ -69,7 +69,6 @@ extern "C" void BSLightingShaderMaterialBase_CopyMembers(BSLightingShaderMateria
 struct Opaque_141527f10_v4;
 
 // sub_141527a90  name: BSLightingShaderMaterialLODLandscape::Ctor  // src: COMMONLIB (CommonLibSSE-po3)
-// BSLightingShaderMaterialLODLandscape ctor: base init, set vtable, zero fields at +0xA0..+0xC0, return this.
 BSLightingShaderMaterialLODLandscape* BSLightingShaderMaterialLODLandscape::Ctor() {
     SKD_FN(141527a90);
     BSLightingShaderMaterialLODLandscape* self /* src: GUESS (high) */ = this;  // src: GUESS (confidence: low) (read off the code: self -> BSLightingShaderMaterialLODLandscape)
@@ -182,7 +181,7 @@ void* BSLightingShaderMaterialLODLandscape::ReceiveValuesFromRootMaterial(char a
 }
 
 // sub_141528ff0  name: BSLightingShaderMaterialLODLandscape::~BSLightingShaderMaterialLODLandscape  // src: COMMONLIB (vtable slot 0x0: ~BSLightingShaderMaterialLODLandscape() override)
-// sub_141528ff0 -- BSLightingShaderMaterialLODLandscape scalar deleting destructor (flags bit0 = also free the 0xc8-byte object).
+// sub_141528ff0: Destroys the object; the caller's flag says whether its memory is freed too.
 void* BSLightingShaderMaterialLODLandscape::DeletingDtor(unsigned flags) {
     SKD_FN(141528ff0);
     BSLightingShaderMaterialLODLandscape* self = this;

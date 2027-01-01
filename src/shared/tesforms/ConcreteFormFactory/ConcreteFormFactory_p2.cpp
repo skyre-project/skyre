@@ -606,41 +606,30 @@ struct BGSColorForm_local : Base0, Base20 {
 }
 
 // sub_140154d60  name: ConcreteFormFactory<SpellItem,22>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IFormFactory; the name our header has for it from CommonLib; LE: Create)
-// sub_140154d60 -- SpellItem factory: allocates and constructs a 0xE8-byte SpellItem via MemoryManager
 TESForm* ConcreteFormFactory::CreateImpl_SpellItem() {
     SKD_FN(140154d60);
     return (TESForm*)(new SpellItemT());
 }
 
 // sub_14029e460  name: ConcreteFormFactory<BGSLocationRefType,5>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IFormFactory; the name our header has for it from CommonLib; LE: Create)
-// sub_14029e460 -- LCRT (BGSLocationRefType) ConcreteFormFactory::CreateImpl_ScrollItem (factory vtbl[1]):
-// allocate 0x28 bytes from the MemoryManager, run the shared ctor sub_140391f50, install the
-// BGSLocationRefType vtable and set formType = 5. Returns the new form (0 if the allocation
-// failed).
 TESForm* ConcreteFormFactory::CreateImpl_BGSLocationRefType() {
     SKD_FN(14029e460);
     return (TESForm*)(new LCRT());
 }
 
 // sub_1402b65c0  name: ConcreteFormFactory<TESLandTexture,20>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IFormFactory; the name our header has for it from CommonLib; LE: Create)
-// sub_1402b65c0 -- LTEX (TESLandTexture) ConcreteFormFactory::CreateImpl_ScrollItem (factory vtbl[1]):
-// allocate 0x50 bytes, TESForm base ctor sub_1401e3020, install the TESLandTexture vtable,
-// zero +0x40/+0x48, formType = 0x14, mark flag bit 3 (sub_1401e60b0(.., 1)), then default the
-// texture fields: +0x20 = 0, +0x28 = 0x1e1e (two bytes), +0x30 = 0, +0x38 = 0x1e, +0x3c = 0.
 TESForm* ConcreteFormFactory::CreateImpl_TESLandTexture() {
     SKD_FN(1402b65c0);
     return (TESForm*)(new LTEX());
 }
 
 // sub_1403a5ad0  name: ConcreteFormFactory<BGSScene,122>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IFormFactory; the name our header has for it from CommonLib; LE: Create)
-// BGSScene factory creator (allocates and constructs a 0xC8-byte BGSScene)
 TESForm* ConcreteFormFactory::CreateImpl_BGSScene() {
     SKD_FN(1403a5ad0);
     return (TESForm*)(new BGSSceneObj());
 }
 
 // sub_1403b6750  name: ConcreteFormFactory<TESIdleForm,78>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IFormFactory; the name our header has for it from CommonLib; LE: Create)
-// Allocates and initialises a 0x68-byte TESIdleForm-like object; returns it or null.
 TESForm* ConcreteFormFactory::CreateImpl_TESIdleForm() {
     SKD_FN(1403b6750);
     TESIdleForm* idleForm;  // src: GUESS (medium)
@@ -679,7 +668,6 @@ TESForm* ConcreteFormFactory::CreateImpl_TESIdleForm() {
 }
 
 // sub_1403f0c60  name: ConcreteFormFactory<TESTopicInfo,76>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IFormFactory; the name our header has for it from CommonLib; LE: Create)
-// Allocates a 0x50-byte TESTopicInfo, initializes it, and detaches its hash-table node before finalizing.
 TESForm* ConcreteFormFactory::CreateImpl_TESTopicInfo() {
     SKD_FN(1403f0c60);
     // Lazily initialize the memory manager once.
@@ -741,28 +729,24 @@ LABEL_19:
 }
 
 // sub_140535910  name: ConcreteFormFactory<BGSStoryManagerBranchNode,112>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IFormFactory; the name our header has for it from CommonLib; LE: Create)
-// sub_140535910: allocate and construct BGSStoryManagerBranchNode (0x60 bytes)
 TESForm* ConcreteFormFactory::CreateImpl_BGSStoryManagerBranchNode() {
     SKD_FN(140535910);
     return (TESForm*)(new BranchNodeFinal());
 }
 
 // sub_140535df0  name: ConcreteFormFactory<BGSStoryManagerEventNode,114>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IFormFactory; the name our header has for it from CommonLib; LE: Create)
-// sub_140535df0: allocate and construct BGSStoryManagerEventNode (0x68 bytes)
 TESForm* ConcreteFormFactory::CreateImpl_BGSStoryManagerEventNode() {
     SKD_FN(140535df0);
     return (TESForm*)(new EventNode());
 }
 
 // sub_140537d50  name: ConcreteFormFactory<BGSStoryManagerQuestNode,113>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IFormFactory; the name our header has for it from CommonLib; LE: Create)
-// sub_140537d50: allocate and construct BGSStoryManagerQuestNode (0xE0 bytes)
 TESForm* ConcreteFormFactory::CreateImpl_BGSStoryManagerQuestNode() {
     SKD_FN(140537d50);
     return (TESForm*)(new QuestNode());
 }
 
 // sub_14031b2f0  name: ConcreteFormFactory<BGSColorForm,133>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IFormFactory; the name our header has for it from CommonLib; LE: Create)
-// sub_14031b2f0: BGSColorForm_local factory (0x38 bytes)
 // static
 void* ConcreteFormFactory::CreateImpl_BGSColorForm() {
     SKD_FN(14031b2f0);

@@ -1268,7 +1268,7 @@ static_assert(sizeof(Struct_14096cdc0_this_a_e140) == 0x18, "Struct_14096cdc0_th
 }
 
 // sub_14096cdc0  name: RaceSexMenu::SetEntryValue  // src: GUESS (confidence: medium) (refreshes cached pair from race lookup, then stores index as float into entry slot +0x130)
-// sub_14096cdc0: refresh cached pair (+8/+0xC) from a lookup when float slot >= 0, then store (float)a2 into slot +0x130.
+// sub_14096cdc0: Stores the value of a slider, refreshing the tint it belongs to.
 char* RaceSexMenu::SetEntryValue(unsigned int index /* src: GUESS (medium) */, unsigned int entryIndex /* src: GUESS (medium) */) {
     SKD_FN(14096cdc0);
     // cached pair table lives behind two indirections from this
@@ -1331,7 +1331,7 @@ void RaceSexMenu::SetSliderValue_14096cf10(float value /* src: GUESS (medium) */
 }
 
 // sub_14096cfe0  name: RaceSexMenu::SetUpCategories  // src: LE_MAP (?SetUpCategories@RaceSexMenu@@IAEXXZ, matched within its source file (tools: small pool), confidence: medium: score 12.4, gap 7.9)
-// sub_14096cfe0: populates RaceSexMenu categories list and bLimitedMenu via Scaleform FxResponseArgsList
+// sub_14096cfe0: Sends the category list to the movie, and whether the menu is limited.
 void RaceSexMenu::PopulateCategoriesList() {
     SKD_FN(14096cfe0);
     GFxValue limitedMenu(g_RaceSexMenu_flag_2 != 0);  // src: GUESS (medium) bLimitedMenu flag
@@ -1369,7 +1369,7 @@ void RaceSexMenu::PopulateCategoriesList() {
 }
 
 // sub_14096d520  name: RaceSexMenu::SetUpRaces  // src: LE_MAP (?SetUpRaces@RaceSexMenu@@IAEXXZ, matched by unique string "SetRaceList")
-// sub_14096d520: build SetRaceList response args from the race registry and invoke the Flash callback.
+// sub_14096d520: Sends the list of races to the movie.
 void RaceSexMenu::PopulateRaceList() {
     SKD_FN(14096d520);
     SA16 scrapArr;  // src: GUESS (low)

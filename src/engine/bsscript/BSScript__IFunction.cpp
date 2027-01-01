@@ -74,7 +74,7 @@ bool BSScript__IFunction::SignaturesMatch(void** rhs /* src: GUESS (medium) */) 
 }
 
 // sub_1414aa3a0  name: BSScript::IFunction::`scalar deleting destructor'  // src: FO4_PDB (BSScript::IFunction::`scalar deleting destructor', vtable sim 0.73)
-// sub_1414aa3a0: BSScript::IFunction scalar deleting destructor (vtable store, conditional sized free of 0x10 bytes)
+// sub_1414aa3a0: Destroys the object; the caller's flag says whether its memory is freed too.
 BSScript__IFunction* BSScript__IFunction::Destruct_1414aa3a0(char deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1414aa3a0);
     *(char**)this = BSScript_IFunction_vftable;

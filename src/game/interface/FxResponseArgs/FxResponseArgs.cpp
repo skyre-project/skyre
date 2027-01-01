@@ -130,7 +130,7 @@ template <int COUNT, void (*DTOR)(void*)> struct ResponseArgs_FxResponseArgs : R
 }
 
 // sub_140904af0  name: FxResponseArgs<4>::`scalar deleting destructor'  // src: LE_MAP (??_G?$FxResponseArgs@$03@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$FxResponseArgs@$03)
-// FxResponseArgsBase scalar deleting dtor: array ctor at +8, vptr set, optional free (size 0x88).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 // body: MUDCRAB (leaves/MemberArrayDeletingDtor.cpp)
 void* FxResponseArgs::DeletingDtor_140904af0(unsigned int deleteFlags /* src: GUESS (medium) */) noexcept {
     SKD_FN(140904af0);
@@ -171,7 +171,7 @@ void* FxResponseArgs::DeletingDtor_140904b50(unsigned int flags /* src: GUESS (m
 }
 
 // sub_14094ca60  name: FxResponseArgs<3>::`scalar deleting destructor'  // src: LE_MAP (??_G?$FxResponseArgs@$02@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$FxResponseArgs@$02)
-// sub_14094ca60: FxResponseArgsBase-style scalar deleting ctor/dtor; array at +8, vftable at +0, optional sized delete (0x70).
+// sub_14094ca60: Destroys the object; the caller's flag says whether its memory is freed too.
 // body: MUDCRAB (leaves/MemberArrayDeletingDtor.cpp)
 void* FxResponseArgs::DeletingDtor_14094ca60(unsigned int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(14094ca60);
@@ -224,7 +224,7 @@ void* FxResponseArgs::DeletingDtor_14095e370(unsigned int flags /* src: GUESS (m
 }
 
 // sub_140983670  name: FxResponseArgs<8>::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of FxResponseArgsBase; 10 of 10 other sourced functions in this slot have the name)
-// Scalar deleting destructor: clears the array at +8, resets the vtable, and frees the object when bit 0 of freeFlag is set.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 // body: MUDCRAB (leaves/MemberArrayDeletingDtor.cpp)
 FxResponseArgs* FxResponseArgs::DeletingDtor_140983670(unsigned int freeFlag /* src: GUESS (medium) */) noexcept {
     SKD_FN(140983670);

@@ -149,7 +149,6 @@ struct FloatInt {
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
 // sub_1404aae60  name: BSTempEffectGeometryDecal::BSTempEffectGeometryDecal  // src: FO4_PDB (order: between 1404aae00 and 1404acc30; bytes alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 114, here 102)
-// sub_1404aae60: BSTempEffectGeometryDecal constructor (base init, vtable, zero members)
 BSTempEffectGeometryDecal* BSTempEffectGeometryDecal::Construct_1404aae60() {
     SKD_FN(1404aae60);
     this->Construct_1404a9860(nullptr, 0.0f);

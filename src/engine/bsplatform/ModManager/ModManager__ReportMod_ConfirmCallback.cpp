@@ -104,7 +104,7 @@ void ModManager__ReportMod_ConfirmCallback::Execute(char mode /* src: GUESS (med
 }
 
 // sub_1405b7ef0  name: ModManager::ReportMod_ConfirmCallback::`scalar deleting destructor'  // src: FO4_PDB (ModManager::ReportMod_ConfirmCallback::`scalar deleting destructor', vtable sim 0.70)
-// Teardown for IMessageBoxCallback: releases member at +0x10 if flag 0x40, resets vptr, optionally frees (size 0x28).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 ModManager__ReportMod_ConfirmCallback* ModManager__ReportMod_ConfirmCallback::Destruct_1405b7ef0(char freeFlag /* src: GUESS (medium) */) {
     SKD_FN(1405b7ef0);
     // flag 0x40 in reportModType marks an owned reportModObjectInterface that must be released first

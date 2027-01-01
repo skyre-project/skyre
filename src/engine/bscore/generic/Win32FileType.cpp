@@ -11,7 +11,6 @@ extern "C" NiFile* BSSaveDataSystemUtilityFile_dtor_9d290(void* self);
 extern "C" char DAT_141b521a0[];
 
 // sub_14159d320  name: Win32FileType::~Win32FileType  // src: GUESS (confidence: medium) (resets vtable, VirtualFree on member buffer at +0xBD0, tail-calls base dtor)
-// sub_14159d320: Win32FileType dtor -- set vtable, VirtualFree(+0xBD0, MEM_RELEASE), tail-call base dtor sub_14159d290.
 NiFile* Win32FileType::Destruct_14159d320() {
     SKD_FN(14159d320);
     Win32FileType* self /* src: GUESS (high) */ = this;

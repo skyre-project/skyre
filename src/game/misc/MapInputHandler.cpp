@@ -6,7 +6,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" char DAT_1418f02e0[];
 
 // sub_14099f8f0  name: MapInputHandler::~MapInputHandler  // src: COMMONLIB (vtable slot 0x0: virtual ~MapInputHandler())
-// MenuEventHandler scalar deleting dtor: set vptr, conditionally free (size 0x18), return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 MapInputHandler* MapInputHandler::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(14099f8f0);
     *(void**)this = MenuEventHandler_vftable;

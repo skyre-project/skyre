@@ -152,7 +152,6 @@ SummonCreatureEffect* SummonCreatureEffect::Construct(TESObjectREFR* apCaster /*
 }
 
 // sub_1405e2fa0  name: SummonCreatureEffect::~SummonCreatureEffect  // src: GUESS (confidence: high) (resets vptr, releases refcounted member, tail-calls ActiveEffect::~ActiveEffect)
-// SummonCreatureEffect dtor: reset vptr, base dtor, release +0xB0 refcount, tail-call base free.
 void SummonCreatureEffect::Destruct() {
     SKD_FN(1405e2fa0);
     (*(void**)(this)) = SummonCreatureEffect_vftable;
@@ -456,7 +455,7 @@ int SummonCreatureEffect::FinishLoadGame_1405e4540(BGSLoadGameBuffer* buf /* src
 }
 
 // sub_1405e5280  name: SummonCreatureEffect::`scalar deleting destructor'  // src: FO4_PDB (order: between 1405e5250 and 1405e5350; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 128, here 118)
-// SummonCreatureEffect scalar deleting destructor (sub_1405e5280)
+// Destroys the object; the caller's flag says whether its memory is freed too.
 SummonCreatureEffect* SummonCreatureEffect::DeletingDtor(unsigned int deleteSelf /* src: GUESS (medium) */) {
     SKD_FN(1405e5280);
     (*(void**)this) = SummonCreatureEffect_vftable;

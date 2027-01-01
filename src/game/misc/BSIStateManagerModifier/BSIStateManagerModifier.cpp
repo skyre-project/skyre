@@ -86,7 +86,6 @@ BSIStateManagerModifier* BSIStateManagerModifier::Construct_140bb2950() {
 }
 
 // sub_140bb2a00  name: BSIStateManagerModifier::BSIStateManagerModifier  // src: LE_MAP (??0BSIStateManagerModifier@@QAE@VhkFinishLoadedObjectFlag@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_140bb2a00: BSIStateManagerModifier-style ctor (hkbNode base), returns this
 BSIStateManagerModifier* BSIStateManagerModifier::Construct_140bb2a00() {
     SKD_FN(140bb2a00);
     BSIStateManagerModifier* self /* src: GUESS (high) */ = this;

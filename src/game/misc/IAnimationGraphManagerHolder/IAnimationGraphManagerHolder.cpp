@@ -802,7 +802,6 @@ unsigned int IAnimationGraphManagerHolder::GetGraphVariableImpl2(long long* key 
 }
 
 // sub_140554650  name: IAnimationGraphManagerHolder::GetGraphVariableImpl1  // src: COMMONLIB (vtable slot 0x10: virtual bool GetGraphVariableImpl1(const BSFixedString& a_variableName, float& a_out) const)
-// sub_140554650: cloned from sub_140554520 (same instruction shape; address references re-pointed by shapeclone.py)
 // Visits the indexed item of a locked, refcounted container and restores the TLS tag; returns the visitor result.
 unsigned int IAnimationGraphManagerHolder::GetGraphVariableImpl1(long long* key /* src: GUESS (medium) */, int* out /* src: GUESS (medium) */) {
     SKD_FN(140554650);

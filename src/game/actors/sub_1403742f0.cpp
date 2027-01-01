@@ -7,8 +7,8 @@ struct TESDataHandler;
 extern "C" TESDataHandler* DAT_14219ded8;
 extern "C" int ShowQuestsFunctor(void* p);  // 140382880
 
-// retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and its
-// address is taken -- a callback / function-pointer table entry: the indirect caller may test eax). The value in al is unchanged.
+// Sets the whole return value, not just its low byte, as the original does:
+// its address is used as a function pointer, so a caller may test all of it.
 extern "C" unsigned int sub_1403742f0() {
     TESDataHandler* mgr = g_pTESDataHandler;  // src: GUESS (low) global object pointer
     unsigned int count = mgr->formArrays[77].size;  // src: GUESS (medium) element count, scaled by 8 below

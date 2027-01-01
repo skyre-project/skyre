@@ -39,7 +39,7 @@ int BSScript__UnlinkedTypes___A0xe61fef15__CollectStringsFunctor::sub_1414dbfd0(
 }
 
 // sub_1414dc8a0  name: BSScript::UnlinkedTypes::InstructionStream::InstructionFunctor::~InstructionFunctor  // src: EXE (RTTI BSScript::UnlinkedTypes::InstructionStream::InstructionFunctor; scalar deleting destructor stores vtbl_141b2d200)
-// BSScript::UnlinkedTypes::InstructionStream::InstructionFunctor scalar deleting dtor (vptr store, optional free of 0x10 bytes)
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BSScript__UnlinkedTypes___A0xe61fef15__CollectStringsFunctor* BSScript__UnlinkedTypes___A0xe61fef15__CollectStringsFunctor::Destruct_1414dc8a0(char flags) {
     SKD_FN(1414dc8a0);
     *((void**)this) = BSScript_UnlinkedTypes_InstructionStream_InstructionFunctor_vftable;

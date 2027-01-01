@@ -101,7 +101,6 @@ struct Scratch {
 }
 
 // sub_141221190  name: MovementHandlerAgentTranslationController::MovementHandlerAgentTranslationController  // src: LE_MAP (??0MovementHandlerAgentTranslationController@@QAE@XZ, best candidate within its source file (tools: small pool), confidence: medium: score 8.1, 3.6 above the next one)
-// MovementHandlerAgentTranslationController ctor: base init, vptrs, zeroed fields; returns this.
 MovementHandlerAgentTranslationController* MovementHandlerAgentTranslationController::Construct_141221190() {
     SKD_FN(141221190);
     this->Construct();
@@ -369,7 +368,7 @@ unsigned int MovementHandlerAgentTranslationController::LoadGame(PathingStreamLo
 }
 
 // sub_141221c20  name: MovementHandlerAgentTranslationController::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of MovementAgent; the LE vtable of the class has the same number of slots and this function there; 13 of 13 other sourced functions in this slot have the name)
-// Ctor for MovementHandlerAgentTranslationController; optional scalar-deleting dtor when (a2&1).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 MovementHandlerAgentTranslationController* MovementHandlerAgentTranslationController::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(141221c20);
     // Install the primary vtable, then the vtables of the two embedded interface bases.

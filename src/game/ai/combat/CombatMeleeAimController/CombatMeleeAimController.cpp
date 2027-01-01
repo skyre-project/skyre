@@ -105,7 +105,6 @@ extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...)
 extern "C" char DAT_141944600[];
 
 // sub_14080b000  name: CombatMeleeAimController::CombatMeleeAimController  // src: GUESS (confidence: high) (calls base CombatAimController ctor, sets vtable, initializes float fields and flags, returns self)
-// sub_14080b000: CombatMeleeAimController ctor (base init, flags |= 0x804, vtable, float fields, clear byte at +0x4c)
 CombatMeleeAimController* CombatMeleeAimController::Construct(CombatController* baseArg /* src: GUESS (low) */, int baseFlags /* src: GUESS (low) */, float initValue50 /* src: GUESS (low) */, float initValue48 /* src: GUESS (low) */) {
     SKD_FN(14080b000);
     // base ctor runs first, then this class's flags and vtable are set

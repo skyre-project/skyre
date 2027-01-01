@@ -7,8 +7,8 @@ extern "C" void* DAT_1431dfb70;
 extern "C" Main* DAT_143230530;  // class: Main (te: singleton (methods retail calls on it + heap scan))
 extern "C" char str_1418416dc[];
 
-// retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and its
-// address is taken -- a callback / function-pointer table entry: the indirect caller may test eax). The value in al is unchanged.
+// Sets the whole return value, not just its low byte, as the original does:
+// its address is used as a function pointer, so a caller may test all of it.
 extern "C" unsigned int sub_1403724e0() {
     ConsoleLog_PrintLine(g_pConsoleLog, str_Bye);
     *((char*)&appMain->quitGame) = 1;

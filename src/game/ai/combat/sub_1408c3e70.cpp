@@ -94,8 +94,8 @@ __forceinline HandleOrPtr GetSlot1(Struct_1408c3e70_GetSlot0_tls* tls) {
 
 }  // namespace
 
-// retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and its
-// address is taken -- a callback / function-pointer table entry: the indirect caller may test eax). The value in al is unchanged.
+// Sets the whole return value, not just its low byte, as the original does:
+// its address is used as a function pointer, so a caller may test all of it.
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned int sub_1408c3e70() {
     RefPair firstRef(GetSlot0((Struct_1408c3e70_GetSlot0_tls*)tls_currentThread));  // src: GUESS (low) first actor from slot 0

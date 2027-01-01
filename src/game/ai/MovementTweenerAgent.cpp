@@ -24,7 +24,6 @@ MovementTweenerAgent* MovementTweenerAgent::Construct() {
 }
 
 // sub_141232950  name: MovementTweenerAgent::~MovementTweenerAgent  // src: FO4_PDB (MovementTweenerAgent::~MovementTweenerAgent, Diaphora partial match (Local affinity, ratio 0.725), agrees with candidate rank 1)
-// sub_141232950: MovementTweenerAgent dtor thunk (reset vptrs, member dtor at +0x18, tail-call base dtor)
 void MovementTweenerAgent::Destruct() {
     SKD_FN(141232950);
     (*(void**)this) = MovementTweenerAgent_vftable;
@@ -35,7 +34,7 @@ void MovementTweenerAgent::Destruct() {
 }
 
 // sub_141232e30  name: MovementTweenerAgent::~MovementTweenerAgent  // src: GUESS (confidence: high) (resets vtables, tears down subobject, conditionally frees 0x20-byte block via bit 0)
-// MovementTweenerAgent scalar deleting dtor (sub_141232e30)
+// Destroys the object; the caller's flag says whether its memory is freed too.
 MovementTweenerAgent* MovementTweenerAgent::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(141232e30);
     (*(void**)this) = MovementTweenerAgent_vftable;

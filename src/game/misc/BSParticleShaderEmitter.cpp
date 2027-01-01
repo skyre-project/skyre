@@ -310,7 +310,6 @@ uint64_t BSParticleShaderEmitter::UpdateParticles(float dt /* src: GUESS (low) *
 }
 
 // sub_1415355b0  name: BSParticleShaderEmitter::~BSParticleShaderEmitter  // src: EXE (RTTI BSParticleShaderEmitter; destructor stores vtbl_14181ded0)
-// BSParticleShaderEmitter::~BSParticleShaderEmitter (sub_1415355b0)
 void** BSParticleShaderEmitter::Destruct() {
     SKD_FN(1415355b0);
     BSParticleShaderEmitter* self /* src: GUESS (high) */ = this;

@@ -30,7 +30,7 @@ long long BGSLocationRefType::Construct_14029e620() noexcept {
 }
 
 // sub_14029e6b0  name: BGSLocationRefType::~BGSLocationRefType  // src: COMMONLIB (vtable slot 0x0: ~BGSLocationRefType() override)
-// sub_14029e6b0: BGSLocationRefType scalar deleting dtor (base/member teardown, optional sized free 0x28).
+// sub_14029e6b0: Destroys the object; the caller's flag says whether its memory is freed too.
 BGSLocationRefType* BGSLocationRefType::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(14029e6b0);  // bit 0 = free storage after teardown
     *(void**)this = BGSLocationRefType_vftable;

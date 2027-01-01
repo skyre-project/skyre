@@ -24,7 +24,6 @@ void BSGameDataSystemUtility::Destruct() {
 }
 
 // sub_14159a430  name: BSGameDataSystemUtility::BSGameDataSystemUtility  // src: GUESS (confidence: high) (stores vtable at offset 0, zero-inits members, returns self; folder is the class)
-// sub_14159a430 -- BSGameDataSystemUtility ctor
 void* BSGameDataSystemUtility::Construct() {
     SKD_FN(14159a430);
     *((long long*)this) = (long long)vtbl_141b51b88;

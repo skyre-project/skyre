@@ -11,7 +11,6 @@ extern "C" char DAT_1418f6b88[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_1405c5140  name: CureEffect::CureEffect  // src: GUESS (confidence: high) (calls base ctor, stores vptr at offset 0, sets fields +0x94 to -1 and +0x90 to value, returns this)
-// sub_1405c5140: CureEffect ctor -- calls base ctor, sets vptr, fields +0x94 (-1) and +0x90 (a5), returns this.
 CureEffect* CureEffect::Construct_1405c5140(TESObjectREFR* baseArg2 /* src: GUESS (low) */, MagicItem* baseArg3 /* src: GUESS (low) */, long long baseArg4 /* src: GUESS (low) */, int value /* src: GUESS (low) */) {
     SKD_FN(1405c5140);
     this->Construct(baseArg2, baseArg3, (void*)baseArg4);  // base ctor: ActiveEffect::ActiveEffect
@@ -22,7 +21,6 @@ CureEffect* CureEffect::Construct_1405c5140(TESObjectREFR* baseArg2 /* src: GUES
 }
 
 // sub_1405c5180  name: CureEffect::CureEffect  // src: GUESS (confidence: medium) (Constructor: base init call, vtable write, stores value at +0x94; comment names CureEffect-style)
-// sub_1405c5180: CureEffect-style ctor; base init via sub_1405baa30, sets vtable, zeroes +0x90, stores a5 at +0x94, returns this.
 CureEffect* CureEffect::Construct_1405c5180(TESObjectREFR* caster /* src: GUESS (low) */, MagicItem* spell /* src: GUESS (low) */, long long effectItem /* src: GUESS (low) */, int value /* src: GUESS (low) */) {
     SKD_FN(1405c5180);
     this->Construct(caster, spell, (void*)effectItem);
@@ -34,7 +32,7 @@ CureEffect* CureEffect::Construct_1405c5180(TESObjectREFR* caster /* src: GUESS 
 }
 
 // sub_1405c55b0  name: CureEffect::~CureEffect  // src: COMMONLIB (vtable slot 0x13: virtual ~CureEffect())
-// Scalar deleting destructor: runs dtor sub_1405bccd0, frees (size 0x98) if flags&1, returns this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 CureEffect* CureEffect::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1405c55b0);
     this->Destruct_1405bccd0();

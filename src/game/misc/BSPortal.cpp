@@ -15,7 +15,7 @@ struct MemoryManager;
 extern "C" char DAT_141800560[];
 
 // sub_140213b70  name: BSPortal::~BSPortal  // src: COMMONLIB (vtable slot 0x0: ~BSPortal() override)
-// Scalar deleting dtor: releases refcounted member at +0x128, resets vtable, frees 0x130-byte object if flag bit0 set.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BSPortal* BSPortal::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140213b70);
     // sharedGeometry is released as a refcounted object (refcount at +0x10, vtable slot 1 = destroy)

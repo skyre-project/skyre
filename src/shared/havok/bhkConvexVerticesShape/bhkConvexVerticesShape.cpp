@@ -233,7 +233,6 @@ void** bhkConvexVerticesShape::Destruct() {
 }
 
 // sub_1410ae330  name: bhkConvexVerticesShape::CreateClone  // src: LE_MAP (by vtable slot, confidence: high: slot 0x17 of NiObject; 214 of 214 other sourced functions in this slot have the name)
-// sub_1410ae330: cloned from sub_141088490 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_1410ae330: TLS-tagged allocate-and-dispatch helper; returns the allocated object (or null).
 void* bhkConvexVerticesShape::Clone(void* cloning /* src: GUESS (low) */) {
     SKD_FN(1410ae330);

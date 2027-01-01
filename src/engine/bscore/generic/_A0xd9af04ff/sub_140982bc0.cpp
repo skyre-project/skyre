@@ -56,8 +56,8 @@ struct SmartPtrArg {
 };
 }  // namespace
 
-// retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and this is a
-// virtual: its callers may test eax). The value in al is unchanged.
+// Sets the whole return value, not just its low byte, as the original does:
+// this is a virtual method, so a caller may test all of it.
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" unsigned int sub_140982bc0(_A0xd9af04ff__StatsStarSelector* self /* src: GUESS (medium) */, long long* candidate /* src: GUESS (medium) */) {
     SmartPtrArg guard{candidate};

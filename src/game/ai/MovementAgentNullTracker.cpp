@@ -21,7 +21,7 @@ MovementAgentNullTracker* MovementAgentNullTracker::DeletingDtor_IMovementHandle
 }
 
 // sub_141224110  name: MovementAgentNullTracker<IMovementHandlerAgent,MovementHandlerUpdateDataSmallDelta>::`scalar deleting destructor'  // src: FO4_PDB (MovementAgentNullTracker<IMovementHandlerAgent,MovementHandlerUpdateDataSmallDelta>::`scalar deleting destructor', vtable sim 0.73)
-// sub_141224110: scalar deleting dtor for IMovementAgentDataTracker<IMovementHandlerAgent,...SmallDelta>; sets vptr, frees if flags&1 (size 8).
+// sub_141224110: Destroys the object; the caller's flag says whether its memory is freed too.
 MovementAgentNullTracker* MovementAgentNullTracker::DeletingDtor_IMovementHandlerAgent_MovementHandlerUpdateDataSmallDelta(unsigned int flags) {
     SKD_FN(141224110);
     *(char**)this = IMovementAgentDataTracker_IMovementAgentDataTracker_IMovementHandlerAgent_MovementHandlerUpd_vftable;
@@ -31,7 +31,7 @@ MovementAgentNullTracker* MovementAgentNullTracker::DeletingDtor_IMovementHandle
 }
 
 // sub_141226b20  name: MovementAgentNullTracker<IMovementPlannerAgent,MovementPlannerAgentReturnDataSmallDelta>::`scalar deleting destructor'  // src: FO4_PDB (MovementAgentNullTracker<IMovementPlannerAgent,MovementPlannerAgentReturnDataSmallDelta>::`scalar deleting destructor', vtable sim 0.73)
-// sub_141226b20: IMovementAgentDataTracker<...SmallDelta> scalar deleting dtor (vtable store, conditional free with size 8)
+// sub_141226b20: Destroys the object; the caller's flag says whether its memory is freed too.
 MovementAgentNullTracker* MovementAgentNullTracker::DeletingDtor_IMovementPlannerAgent(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(141226b20);
     // Install the tracker vtable first, then free only when bit 0 of the flags is set.

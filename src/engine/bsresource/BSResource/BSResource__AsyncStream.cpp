@@ -66,7 +66,7 @@ void* BSResource__AsyncStream::AsyncArchiveStream(void* pa__p, unsigned size, in
 }
 
 // sub_140eca740  name: BSResource::AsyncStream::`scalar deleting destructor'  // src: FO4_PDB (BSResource::AsyncStream::`scalar deleting destructor', vtinherit sim 0.73)
-// sub_140eca740 -- BSResource::StreamBase scalar deleting destructor (flags bit0 -> free 0x20 bytes).
+// sub_140eca740: Destroys the object; the caller's flag says whether its memory is freed too.
 BSResource__AsyncStream* BSResource__AsyncStream::Destruct_140eca740(unsigned flags /* src: GUESS (medium) */) {
     SKD_FN(140eca740);
     *((void**)this) = vtbl_141a43b90;

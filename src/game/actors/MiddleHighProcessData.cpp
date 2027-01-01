@@ -623,7 +623,6 @@ MiddleHighProcessData* MiddleHighProcessData::Construct_140732de0() {
 }
 
 // sub_140735010  name: MiddleHighProcessData::ClearThreeDynamicArrays  // src: GUESS (confidence: low) (frees three array data buffers at self+0x30/+0x18/+0 and zeroes their size dwords; no class context)
-// sub_140735010: cloned from sub_140ceb4a0 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_140735010 -- destructor of three consecutive dynamic arrays at self+0x30, +0x18 and +0
 // (each: data ptr, capacity, size dword at +0x10): for each, if data is allocated free it
 // (sub_140ce0ed0) and zero the size, then run the array tail routines sub_140ce0ca0(&size) and

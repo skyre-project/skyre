@@ -25,7 +25,7 @@ struct StaticProfile {  // the profile as a static object
 }
 
 // sub_140cfad30  name: BSWin32GamerProfile::~BSWin32GamerProfile  // src: GUESS (confidence: high) (sets vtable, calls base dtor, conditionally frees 0xc8-byte object via flag bit 0)
-// BSWin32GamerProfile scalar deleting dtor: set vtable, base dtor, optional sized delete(0xc8).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BSWin32GamerProfile* BSWin32GamerProfile::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140cfad30);
     *(void**)this = BSWin32GamerProfile_vftable;

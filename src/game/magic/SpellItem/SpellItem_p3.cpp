@@ -16,7 +16,6 @@ extern "C" char DAT_1417df548[];
 extern "C" void BaseFormComponent_dtor_d8f60(void* a);  // 1401d8f60
 
 // sub_140155120  name: SpellItem::~SpellItem  // src: GUESS (confidence: medium) (writes the vtable of this class and doesn't return this, so a destructor, goes on to the base's)
-// sub_140155120: SpellItem ctor chain (vtable installs, base/member init, tail call to sub_1401500c0)
 void SpellItem::Construct_140155120() {
     SKD_FN(140155120);
     // Each vtable slot is installed before base init, then reset to the final vtable.

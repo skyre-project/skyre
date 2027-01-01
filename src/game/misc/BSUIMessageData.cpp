@@ -11,7 +11,7 @@ extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 
 // sub_14066caf0  name: BSUIMessageData::~BSUIMessageData  // src: COMMONLIB (vtable slot 0x0: ~BSUIMessageData() override)
-// sub_14066caf0: BSUIMessageData deleting destructor (vtbl store, member frees, optional delete)
+// sub_14066caf0: Destroys the object; the caller's flag says whether its memory is freed too.
 BSUIMessageData* BSUIMessageData::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14066caf0);
     (*(void**)this) = BSUIMessageData_vftable;

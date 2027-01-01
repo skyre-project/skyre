@@ -41,7 +41,7 @@ void* SeenData::SaveDataEndian(BGSSaveGameBuffer* apSaveGameBuffer /* name src: 
 }
 
 // sub_140666b40  name: SeenData::`scalar deleting destructor'  // src: LE_MAP (??_GSeenData@@UAEPAXI@Z, matched by vtable slot 0x0 of SeenData)
-// SeenData scalar deleting destructor: set vftable, optionally free self (size 0x28), return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 SeenData* SeenData::DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */) {
     SKD_FN(140666b40);
     *(void**)this = SeenData_vftable;

@@ -187,7 +187,7 @@ void CombatAreaStandard::UpdateWatchedPosition() {
 }
 
 // sub_14080f930  name: CombatAreaStandard::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of NiRefObject; the LE vtable of the class has the same number of slots and this function there; 480 of 480 other sourced functions in this slot have the name)
-// sub_14080f930: CombatArea scalar deleting destructor (vftable store, base dtor, optional free of 0x50 bytes)
+// sub_14080f930: Destroys the object; the caller's flag says whether its memory is freed too.
 CombatAreaStandard* CombatAreaStandard::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(14080f930);
     *(void**)this = CombatArea_vftable;
@@ -207,7 +207,6 @@ unsigned CombatAreaStandard::GetObjectType_1408101b0() {
 
 // sub_14080f1f0  name: CombatAreaStandard::CombatAreaStandard  // src: GUESS (confidence: high) (constructor chain sets vtables, copies AreaParam into fields, returns self)
 // locals: src: GUESS (confidence: medium) (named from their use)
-// sub_14080f1f0: CombatAreaStandard constructor
 CombatAreaStandard* CombatAreaStandard::Construct_14080f1f0(CombatController* ownerController /* src: GUESS (medium) */, void* a3__p) {
     SKD_FN(14080f1f0);
     const AreaParam* spec = (const AreaParam*)a3__p;

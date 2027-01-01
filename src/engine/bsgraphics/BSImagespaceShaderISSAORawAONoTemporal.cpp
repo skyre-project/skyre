@@ -126,7 +126,7 @@ BSImagespaceShaderISSAORawAONoTemporal* BSImagespaceShaderISSAORawAONoTemporal::
 }
 
 // sub_141508fd0  name: BSImagespaceShaderISSAORawAONoTemporal::~BSImagespaceShaderISSAORawAONoTemporal  // src: GUESS (confidence: high) (deleting dtor, frees 0x1a8-byte object)
-// Deleting destructor: run base dtor, optionally free 0x1a8-byte object (flags bit 0), return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BSImagespaceShaderISSAORawAONoTemporal* BSImagespaceShaderISSAORawAONoTemporal::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(141508fd0);
     this->Destruct_1415647f0();

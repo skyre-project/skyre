@@ -154,7 +154,7 @@ struct Blk {
 }
 
 // sub_1406bc780  name: IMovementState::~IMovementState  // src: COMMONLIB (vtable slot 0x0: ~IMovementState() override)
-// IMovementState deleting-dtor thunk: set vptr, base dtor, optional sized delete.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 IMovementState* IMovementState::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1406bc780);
     *((void**)this) = IMovementState_vftable;

@@ -54,7 +54,6 @@ struct MemoryManager;
 extern "C" unsigned int DAT_14369a278;
 
 // sub_1405c4ea0  name: CommandSummonedEffect::CommandSummonedEffect  // src: FO4_PDB (CommandSummonedEffect::CommandSummonedEffect, name bridge: our GUESS name, sim 1.00, call graph consistent)
-// sub_1405c4ea0: CommandSummonedEffect constructor. Calls base ctor, sets vptr, returns this.
 CommandSummonedEffect* CommandSummonedEffect::Construct(TESObjectREFR* apCaster /* name src: FO4_PDB */, MagicItem* apSpell /* name src: FO4_PDB */, long long apEffect /* name src: FO4_PDB */) {
     SKD_FN(1405c4ea0);
     // Base constructor runs first, then the derived vtable pointer overwrites it.
@@ -87,7 +86,7 @@ void CommandSummonedEffect::Start() {
 }
 
 // sub_1405c5100  name: CommandSummonedEffect::~CommandSummonedEffect  // src: COMMONLIB (vtable slot 0x13: virtual ~CommandSummonedEffect())
-// sub_1405c5100: scalar deleting destructor (dtor, then sized delete 0x90 if flags&1), returns this
+// sub_1405c5100: Destroys the object; the caller's flag says whether its memory is freed too.
 CommandSummonedEffect* CommandSummonedEffect::DeletingDtor(unsigned int flags) {
     SKD_FN(1405c5100);
     this->Destruct_1405bccd0();

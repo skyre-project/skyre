@@ -109,7 +109,6 @@ struct Node {
 extern "C" void SynchronizedQueue_TextureCreator_createTask_dtor(InterfacedClass*, unsigned int);  // 14059dbc0
 
 // sub_14019a310  name: SynchronizedQueue::SynchronizedQueue  // src: GUESS (confidence: high) (installs vtable, builds sentinel node as head/tail, allocates cap*2 ring buffer, folder is the class)
-// sub_14019a310 -- SynchronizedQueue<NiPointer<AttachDistant3DTask>> constructor.
 SynchronizedQueue* SynchronizedQueue::Construct_14019a310(int cap /* src: GUESS (medium) */, int prio /* src: GUESS (medium) */) {
     SKD_FN(14019a310);
     (*(void**)this) = vtbl_1417ef530;
@@ -132,7 +131,6 @@ SynchronizedQueue* SynchronizedQueue::Construct_14019a310(int cap /* src: GUESS 
 }
 
 // sub_14019a480  name: SynchronizedQueue::SynchronizedQueue  // src: GUESS (confidence: high) (writes vtable at offset 0, initializes sentinel node and ring buffer, returns self; header calls it )
-// sub_14019a480 -- SynchronizedQueue<NiPointer<IOTask>> constructor.
 SynchronizedQueue* SynchronizedQueue::Construct_14019a480(int cap /* src: GUESS (medium) */, int prio /* src: GUESS (medium) */) {
     SKD_FN(14019a480);
     (*(void**)this) = vtbl_1417eef50;
@@ -246,7 +244,7 @@ void SynchronizedQueue::DecrementCount() {
 }
 
 // sub_14059dea0  name: SynchronizedQueue<TextureCreator::createTask *>::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of InterfacedClass; 4 of 4 other sourced functions in this slot have the name)
-// sub_14059dea0: calls sub_14059dbc0(this, flags); if (flags & 1) sub_1415a743c(this, 0x40); returns this.
+// sub_14059dea0: Destroys the object; the caller's flag says whether its memory is freed too.
 SynchronizedQueue* SynchronizedQueue::DeletingDtor_createTask(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14059dea0);
     SynchronizedQueue_TextureCreator_createTask_dtor(this, flags);  // src: GUESS (low)

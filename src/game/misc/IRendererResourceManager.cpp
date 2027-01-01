@@ -6,7 +6,7 @@ extern "C" char DAT_141b4e690[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_141582040  name: IRendererResourceManager::~IRendererResourceManager  // src: GUESS (confidence: medium) (stores vtable, then conditionally frees 8-byte object on flags bit 0)
-// IRendererResourceManager scalar deleting dtor: set vtable, optional sized delete(this, 8), return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 IRendererResourceManager* IRendererResourceManager::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(141582040);
     *(void**)this = IRendererResourceManager_vftable;

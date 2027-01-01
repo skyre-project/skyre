@@ -6,7 +6,7 @@ extern "C" char DAT_141a06300[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_140bc9700  name: bhkIWorldStepListener::~bhkIWorldStepListener  // src: GUESS (confidence: high) (scalar deleting dtor pattern; sets vtable pointer, flags&1 frees 8-byte object)
-// sub_140bc9700: bhkIWorldStepListener scalar deleting dtor (set vptr; if (flags&1) free(this,8)); returns this
+// sub_140bc9700: Destroys the object; the caller's flag says whether its memory is freed too.
 bhkIWorldStepListener* bhkIWorldStepListener::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140bc9700);
     *(void**)this = bhkIWorldStepListener_vftable;

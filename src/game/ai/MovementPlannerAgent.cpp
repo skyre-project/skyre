@@ -16,7 +16,6 @@ extern "C" void* DAT_143351008;
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_141226620  name: MovementPlannerAgent::MovementPlannerAgent  // src: FO4_PDB (MovementPlannerAgent::MovementPlannerAgent, name bridge: our GUESS name, sim 1.00, call graph consistent)
-// sub_141226620: MovementPlannerAgent ctor (base init, two vptr stores, returns this)
 MovementPlannerAgent* MovementPlannerAgent::Construct() {
     SKD_FN(141226620);
     ((MovementAgent*)this)->Construct();

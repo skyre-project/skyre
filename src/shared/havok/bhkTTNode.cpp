@@ -6,7 +6,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" char DAT_141863eb8[];
 
 // sub_1403f7860  name: bhkTTNode<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<20,6> > >::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of bhkTTNode<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<20,6> > >; 5 of 5 other sourced functions in this slot have the name)
-// sub_1403f7860: scalar deleting dtor for bhkTTNode<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<20,6>>>; frees 0x28-byte object when bit 0 of flags set.
+// sub_1403f7860: Destroys the object; the caller's flag says whether its memory is freed too.
 unsigned long long* bhkTTNode::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1403f7860);
     // Reset the vtable pointer to the base class before freeing.

@@ -329,7 +329,6 @@ void* BGSQuestInstanceText::Construct_140398d80() {
 }
 
 // sub_140398e80  name: BGSQuestInstanceText::~BGSQuestInstanceText  // src: FO4_PDB (??1BGSQuestInstanceText@@QEAA@XZ, matched within its source file (tools: small pool), confidence: medium: score 15.0, gap 7.7)
-// sub_140398e80: cloned from sub_14039e820 (same instruction shape; address references re-pointed by shapeclone.py)
 // Resets two paired slots (+0x20/+0x30 and +0x8/+0x18) of the object.
 void BGSQuestInstanceText::Destruct_140398e80() {
     SKD_FN(140398e80);

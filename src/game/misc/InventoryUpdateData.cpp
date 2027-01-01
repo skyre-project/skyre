@@ -7,7 +7,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" char DAT_1418eec18[];
 
 // sub_14098d8a0  name: InventoryUpdateData::~InventoryUpdateData  // src: COMMONLIB (vtable slot 0x0: ~InventoryUpdateData() override = default)
-// IUIMessageData scalar deleting dtor: set vtable, conditionally free (size 0x20), return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 InventoryUpdateData* InventoryUpdateData::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14098d8a0);
     *((void**)this) = IUIMessageData_vftable;

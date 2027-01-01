@@ -216,7 +216,7 @@ void BSResource__CacheDrive__Impl::Destruct_140eda920() {
 }
 
 // sub_140edab20  name: BSResource::CacheDrive::Impl::~Impl  // src: EXE (RTTI BSResource::CacheDrive::Impl; stores vtbl_141a45948 as its own vptr)
-// BSResource::CacheDrive::Impl deleting-style teardown (sub_140edab20).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BSResource__CacheDrive__Impl* BSResource__CacheDrive__Impl::Destruct_140edab20(char flags /* src: GUESS (medium) */) {
     SKD_FN(140edab20);
     (*(void**)this) = BSResource_CacheDrive_Impl_vftable;

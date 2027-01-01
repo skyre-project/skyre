@@ -338,7 +338,6 @@ struct Vec3_1407f2c00 {
 }
 
 // sub_1407f1fc0  name: MissileProjectile::MissileProjectile  // src: EXE (RTTI MissileProjectile; constructor stores vtbl_141940e58)
-// MissileProjectile::MissileProjectile(this) -- base ctor call, vtable stores, field init; returns this.
 MissileProjectile* MissileProjectile::Construct_1407f1fc0() {
     SKD_FN(1407f1fc0);
     MissileProjectile* self /* src: GUESS (high) */ = this;
@@ -354,7 +353,6 @@ MissileProjectile* MissileProjectile::Construct_1407f1fc0() {
 }
 
 // sub_1407f2020  name: MissileProjectile::MissileProjectile  // src: LE_MAP (??0MissileProjectile@@QAE@ABVLaunchData@Projectile@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_1407f2020 -- MissileProjectile constructor.
 MissileProjectile* MissileProjectile::Construct_1407f2020(Struct_1407dfe20* initData /* src: GUESS (low) */) {
     SKD_FN(1407f2020);
     MissileProjectile* self /* src: GUESS (high) */ = (MissileProjectile*)this;
@@ -822,7 +820,7 @@ void MissileProjectile::Handle3DLoaded() {
 }
 
 // sub_1407f5210  name: MissileProjectile::~MissileProjectile  // src: COMMONLIB (vtable slot 0x0: ~MissileProjectile() override)
-// MissileProjectile dtor (sub_1407f5210): reset vtables, release ref, base dtors, optional sized free.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 void* MissileProjectile::DeletingDtor(unsigned int flag /* src: GUESS (medium) */) {
     SKD_FN(1407f5210);
     MissileProjectile* self /* src: GUESS (high) */ = this;

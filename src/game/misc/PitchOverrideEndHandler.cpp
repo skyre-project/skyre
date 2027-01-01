@@ -20,7 +20,7 @@ char PitchOverrideEndHandler::ResetStateIfDefault() {
 }
 
 // sub_1407d4480  name: PitchOverrideEndHandler::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IHandlerFunctor<Actor,BSFixedStringCI>; the LE vtable of the class has the same number of slots and this function there; 21 of 21 other sourced functions in this slot have the name)
-// IHandlerFunctor<Actor,BSFixedStringCI> scalar deleting dtor: set vtable, optional sized free(16)
+// Destroys the handler; the caller's flag says whether its memory is freed too.
 PitchOverrideEndHandler* PitchOverrideEndHandler::DeletingDtor(unsigned int flags) {
     SKD_FN(1407d4480);
     // Install this class's vtable pointer before any optional free.

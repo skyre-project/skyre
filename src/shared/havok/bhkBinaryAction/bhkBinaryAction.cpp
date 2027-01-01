@@ -94,7 +94,7 @@ extern "C" bool bhkAction_RemoveFromCurrentWorld(bhkAction* self);  // 1410932b0
 extern "C" __int64 bhkWorld_GetFixedhkpRigidBody(bhkSerializable* self);  // 14104b6d0
 extern "C" void hkpBinaryAction_setEntityB(char* self, char* entity);  // 140c2e480
 // sub_1410bd120  name: bhkBinaryAction::~bhkBinaryAction  // src: FNV_XBOX_PDB (vtable slot 0x0 of bhkBinaryAction, by order between named slots)
-// sub_1410bd120: calls sub_1410eda80(a1); if (deleteFlags & 1) sub_1415a743c(a1, 0x20); returns a1.
+// sub_1410bd120: Destroys the object; the caller's flag says whether its memory is freed too.
 bhkBinaryAction* bhkBinaryAction::DeletingDtor_1410bd120(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1410bd120);
     bhkBinaryAction_dtor_eda80(this);

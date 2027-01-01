@@ -115,7 +115,6 @@ bhkStiffSpringConstraint* bhkStiffSpringConstraint::Create(void* arg /* src: GUE
 }
 
 // sub_1410bae80  name: bhkStiffSpringConstraint::CreateCinfo  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x2f of bhkSerializable; the LE vtable of the class has another number of slots; between two known ones equally many are open, and this is the function there)
-// sub_1410bae80: cloned from sub_141092e30 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_1410bae80: lazily allocates and caches an hkPrismaticConstraintCinfo at a1+0x18 under a TLS tag scope; returns the cached pointer.
 bhkSerializable* bhkStiffSpringConstraint::GetOrCreateCinfo(bool* wasNull /* src: GUESS (medium) */) {
     SKD_FN(1410bae80);

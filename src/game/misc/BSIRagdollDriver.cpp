@@ -6,7 +6,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" char DAT_141a07d00[];
 
 // sub_140bd9940  name: BSIRagdollDriver::~BSIRagdollDriver  // src: COMMONLIB (vtable slot 0x0: virtual ~BSIRagdollDriver())
-// BSIRagdollDriver scalar deleting destructor: set vtable, conditionally free(this, 8).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BSIRagdollDriver* BSIRagdollDriver::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140bd9940);
     *(void**)this = BSIRagdollDriver_vftable;

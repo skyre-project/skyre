@@ -180,7 +180,6 @@ static_assert(sizeof(Struct_1403a4f10_entry) == 0x10, "Struct_1403a4f10_entry la
 }
 
 // sub_1403a4580  name: BGSRelationship::BGSRelationship  // src: FO4_PDB (order: between 1403a3020 and 1403a45c0; same size, bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 58, here 58)
-// sub_1403a4580: BGSRelationship-style object init; calls base ctor, sets vtable and fields, returns this.
 long long* BGSRelationship::Construct_1403a4580() {
     SKD_FN(1403a4580);
     this->Construct();
@@ -195,7 +194,6 @@ long long* BGSRelationship::Construct_1403a4580() {
 }
 
 // sub_1403a45c0  name: BGSRelationship::BGSRelationship  // src: FO4_PDB (BGSRelationship::BGSRelationship, Diaphora partial match (Nodes, edges, complexity and mnemonics with small differences, ratio 0.791), agrees with candidate rank 1)
-// BGSRelationship-style ctor: base init, vptr, stores a2 at +0x20, zero fields, returns this.
 BGSRelationship* BGSRelationship::Construct_1403a45c0(TESNPC* npc1 /* src: GUESS (medium) */) {
     SKD_FN(1403a45c0);
     this->Construct();
@@ -576,7 +574,6 @@ done:
 }
 
 // sub_1403a59c0  name: BGSRelationship::Erase  // src: GUESS (confidence: medium) (hashes key, walks bucket chain, unlinks node, decrements count; generic hash-map erase)
-// sub_1403a59c0: cloned from sub_1409bbb20 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_1403a59c0: hash-table erase by key (unlinks node, decrements count); returns 1 if removed.
 unsigned char BGSRelationship::Erase(u64* key /* src: GUESS (high) */) {
     SKD_FN(1403a59c0);

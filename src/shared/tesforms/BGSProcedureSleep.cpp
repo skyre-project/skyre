@@ -359,7 +359,7 @@ long long BGSProcedureSleep::Process(long long* arContext /* name src: FO4_PDB *
 }
 
 // sub_140487cf0  name: BGSProcedureSleep::`scalar deleting destructor'  // src: LE_MAP (??_GBGSProcedureSleep@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSProcedureSleep)
-// BGSProcedureSleep scalar deleting destructor: set vtable, base dtor, conditional delete(size 0x38).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BGSProcedureSleep* BGSProcedureSleep::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140487cf0);
     *((void**)this) = BGSProcedureSleep_vftable;

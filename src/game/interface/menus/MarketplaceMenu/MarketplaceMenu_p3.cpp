@@ -190,7 +190,6 @@ struct MarketplaceMenu_14057f050 : Base1, Base2 {
 }
 
 // sub_14057f050  name: MarketplaceMenu::~MarketplaceMenu  // src: GUESS (confidence: high) (resets vtables to base classes, releases GFx view and ReleaseCodeObject, destroys owned members)
-// sub_14057f050: MarketplaceMenu::~MarketplaceMenu
 void MarketplaceMenu::Destruct() {
     SKD_FN(14057f050);
     MarketplaceMenu_14057f050* self = (MarketplaceMenu_14057f050*)this;

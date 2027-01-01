@@ -5,8 +5,8 @@
 
 extern "C" unsigned char AIProcess_GetHigh_GetPlantedExplosive(void* target /* src: GUESS (medium) */);  // 1406f6380
 
-// retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and its
-// address is taken -- a callback / function-pointer table entry: the indirect caller may test eax). The value in al is unchanged.
+// Sets the whole return value, not just its low byte, as the original does:
+// its address is used as a function pointer, so a caller may test all of it.
 extern "C" unsigned int sub_140339180(TESObjectREFR* self /* src: GUESS (medium) */, long long unusedA2 /* src: GUESS (low) */, long long unusedA3 /* src: GUESS (low) */, double* outValue /* src: GUESS (medium) */) {
     Actor* obj = 0;  // src: GUESS (medium)
     *outValue = 0.0;

@@ -19,7 +19,6 @@ bhkVelocityConstraintMotor* bhkVelocityConstraintMotor::DeletingDtor(unsigned fl
 }
 
 // sub_1410d0100  name: bhkVelocityConstraintMotor::bhkVelocityConstraintMotor  // src: GUESS (confidence: high) (writes vtable at offset 0 and default field values, returns self; constructor shape)
-// sub_1410d0100: bhkVelocityConstraintMotor constructor
 bhkVelocityConstraintMotor* bhkVelocityConstraintMotor::Construct_1410d0100() {
     SKD_FN(1410d0100);
     bhkVelocityConstraintMotor* p = this;

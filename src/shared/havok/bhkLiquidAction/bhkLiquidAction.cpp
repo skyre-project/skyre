@@ -414,7 +414,6 @@ struct TagScope_1410bddf0 {
 }
 
 // sub_1410bdad0  name: bhkLiquidAction::~bhkLiquidAction  // src: GUESS (confidence: medium) (non-deleting destructor body; resets vtable, unlinks and frees scatter-table list nodes, then calls )
-// sub_1410bdad0: bhkLiquidAction::~bhkLiquidAction
 void bhkLiquidAction::Destruct() {
     SKD_FN(1410bdad0);
     LiquidAction* self = (LiquidAction*)this;
@@ -644,7 +643,6 @@ bhkSerializable* bhkLiquidAction::GetOrCreateSerializable(bool* outWasEmpty /* s
 }
 
 // sub_1410beb10  name: bhkLiquidAction::KillCinfo  // src: LE_MAP (by vtable slot, confidence: high: slot 0x2b of bhkSerializable; 4 of 4 other sourced functions in this slot have the name)
-// sub_1410beb10: cloned from sub_1410c0570 (same instruction shape; address references re-pointed by shapeclone.py)
 // Under alloc-tag 0x31 scope: if flag set, free the object at +0x18 via the MemoryManager heap and clear it.
 // body: MUDCRAB (leaves/ScopedScrapFree.cpp)
 void bhkLiquidAction::KillCinfo(bool doFree /* src: GUESS (high) */) {
@@ -703,7 +701,7 @@ void bhkLiquidAction::SaveBinary_1410bed30(NiStream* stream /* src: GUESS (mediu
 }
 
 // sub_1410bf2a0  name: bhkLiquidAction::~bhkLiquidAction  // src: FNV_XBOX_PDB (vtable slot 0x0 of bhkLiquidAction, by order between named slots)
-// sub_1410bf2a0: call sub_1410bdad0(self); if (flag & 1) sub_1415a743c(self, 0x58); return self.
+// sub_1410bf2a0: Destroys the object; the caller's flag says whether its memory is freed too.
 bhkLiquidAction* bhkLiquidAction::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1410bf2a0);
     this->Destruct();

@@ -71,7 +71,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" char DAT_14190ac58[];
 
 // sub_14062dcd0  name: BSTMessageQueue<bgs::saveload::Request>::~BSTMessageQueue  // src: GUESS (confidence: medium) (writes vtable pointer, conditionally frees 0x60-byte object when flags bit 0 set)
-// sub_14062dcd0: BSTMessageQueue<bgs::saveload::Request> scalar deleting dtor (sets vptr; if flags&1 sized-delete 0x60)
+// sub_14062dcd0: Destroys the object; the caller's flag says whether its memory is freed too.
 BSTCommonStaticMessageQueue* BSTCommonStaticMessageQueue::Destruct_14062dcd0(char flags /* src: GUESS (high) */) {
     SKD_FN(14062dcd0);
     *((void**)this) = BSTMessageQueue_saveload_Request_BSTSmartPointerIntrusiveRefCount_vftable;

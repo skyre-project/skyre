@@ -202,7 +202,7 @@ void BGSProcedureUseMagic::Process(long long* arContext /* name src: FO4_PDB */)
 }
 
 // sub_140490fe0  name: BGSProcedureUseMagic::`scalar deleting destructor'  // src: LE_MAP (??_GBGSProcedureUseMagic@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSProcedureUseMagic)
-// BGSProcedureUseMagic scalar deleting destructor: set vptr, base dtor, optional sized delete.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BGSProcedureUseMagic* BGSProcedureUseMagic::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140490fe0);
     *((void**)this) = BGSProcedureUseMagic_vftable;

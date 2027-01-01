@@ -70,7 +70,7 @@ struct ScrapArr_14158fe90 {
 };
 
 // sub_141573e50  name: BSBoxConstructor::`scalar deleting destructor'  // src: FO4_PDB (order: between 141573e10 and 141573e90; bytes partly alike, no other candidate close, 2 direct neighbours paired; FO4 size 85, here 52)
-// Scalar deleting dtor: base dtor sub_14158fb70(this); if (flags & 1) free(this, 0x18); return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BSBoxConstructor* BSBoxConstructor::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(141573e50);
     BSShapeConstructor_dtor((void**)this);

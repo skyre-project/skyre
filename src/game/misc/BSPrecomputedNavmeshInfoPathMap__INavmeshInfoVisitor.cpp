@@ -6,7 +6,7 @@ extern "C" char DAT_141ac0518[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_1411f1fa0  name: BSPrecomputedNavmeshInfoPathMap::INavmeshInfoVisitor::`scalar deleting destructor'  // src: FO4_PDB (BSPrecomputedNavmeshInfoPathMap::INavmeshInfoVisitor::`scalar deleting destructor', vtable sim 0.73)
-// sub_1411f1fa0: INavmeshInfoVisitor scalar deleting dtor (vtable store; if (flags&1) free(this, 8)); returns this
+// sub_1411f1fa0: Destroys the object; the caller's flag says whether its memory is freed too.
 BSPrecomputedNavmeshInfoPathMap__INavmeshInfoVisitor* BSPrecomputedNavmeshInfoPathMap__INavmeshInfoVisitor::Destruct_1411f1fa0(char flags /* src: GUESS (medium) */) {
     SKD_FN(1411f1fa0);
     *((void**)this) = BSPrecomputedNavmeshInfoPathMap_INavmeshInfoVisitor_vftable;

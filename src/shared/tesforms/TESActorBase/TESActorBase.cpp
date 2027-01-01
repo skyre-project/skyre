@@ -244,7 +244,7 @@ long long TESActorBase::LoadGame(char* apLoadGameBuffer /* name src: FO4_PDB */)
 }
 
 // sub_1403cbc60  name: TESActorBase::~TESActorBase  // src: COMMONLIB (vtable slot 0x0: ~TESActorBase() override)
-// sub_1403cbc60: scalar deleting destructor (base dtor, then sized free of 0x150 bytes when flag bit 0 is set); returns this.
+// sub_1403cbc60: Destroys the object; the caller's flag says whether its memory is freed too.
 TESActorBase* TESActorBase::DeletingDtor(unsigned int dl) {
     SKD_FN(1403cbc60);
     TESActorBase_dtor_cb6e0(this);

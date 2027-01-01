@@ -822,7 +822,7 @@ struct FreeBlock_140a4fd50 {
 }
 
 // sub_140a4fd50  name: SkyrimScript::ConcreteDelayFunctorFactory<SkyrimScript::`anonymous namespace'::RemoveItemFunctor,24>::`scalar deleting destructor'  // src: GUESS (confidence: medium) (by vtable slot: slot 0x0 of SkyrimScript::DelayFunctorFactory; 1 of 1 other sourced functions in this slot have the name)
-// sub_140a4fd50: scalar deleting dtor (vptr set, dtor body, optional free of this when a2&1)
+// sub_140a4fd50: Destroys the object; the caller's flag says whether its memory is freed too.
 // body: MUDCRAB (leaves/DelayFactoryDtor.cpp)
 ConcreteDelayFunctorFactory* ConcreteDelayFunctorFactory::DeletingDtor_RemoveItemFunctor(unsigned int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(140a4fd50);
@@ -1124,7 +1124,7 @@ struct DtorBody140a50660 : DtorBase140a09500 {
 }
 
 // sub_140a50660  name: SkyrimScript::ConcreteDelayFunctorFactory<SkyrimScript::`anonymous namespace'::DisableFunctor,4>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of SkyrimScript::DelayFunctorFactory; the LE vtable of the class has the same number of slots and this function there; 1 of 1 other sourced functions in this slot have the name)
-// Scalar deleting dtor for ConcreteDelayFunctorFactory<DisableFunctor,4>: vtable store, base cleanup, optional sized free.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 // body: MUDCRAB (leaves/DelayFactoryDtor.cpp)
 ConcreteDelayFunctorFactory* ConcreteDelayFunctorFactory::DeletingDtor_DisableFunctor(unsigned int deleteFlags /* src: GUESS (medium) */) noexcept {
     SKD_FN(140a50660);
@@ -1182,7 +1182,7 @@ struct DtorBody140a50820 : DtorBase140a09500 {
 }
 
 // sub_140a50820  name: SkyrimScript::ConcreteDelayFunctorFactory<SkyrimScript::`anonymous namespace'::DeleteFunctor,5>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of SkyrimScript::DelayFunctorFactory; the LE vtable of the class has the same number of slots and this function there; 1 of 1 other sourced functions in this slot have the name)
-// Scalar-deleting wrapper for SkyrimScript ConcreteDelayFunctorFactory<DeleteFunctor,5>: set vtbl, base teardown, optional free(this,8).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 // body: MUDCRAB (leaves/DelayFactoryDtor.cpp)
 ConcreteDelayFunctorFactory* ConcreteDelayFunctorFactory::DeletingDtor_DeleteFunctor(unsigned int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(140a50820);
@@ -1238,7 +1238,7 @@ struct DtorBody140a509e0 : DtorBase140a09500 {
 }
 
 // sub_140a509e0  name: SkyrimScript::ConcreteDelayFunctorFactory<SkyrimScript::`anonymous namespace'::NonLatentDeleteFunctor,9>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of SkyrimScript::DelayFunctorFactory; the LE vtable of the class has the same number of slots and this function there; 1 of 1 other sourced functions in this slot have the name)
-// Scalar deleting thunk for ConcreteDelayFunctorFactory<NonLatentDeleteFunctor,9>: set vptr, cleanup, optional free.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 // body: MUDCRAB (leaves/DelayFactoryDtor.cpp)
 ConcreteDelayFunctorFactory* ConcreteDelayFunctorFactory::DeletingDtor_NonLatentDeleteFunctor(unsigned int flags /* src: GUESS (medium) (bit 0 selects the deleting path) */) noexcept {
     SKD_FN(140a509e0);
@@ -1295,7 +1295,7 @@ struct DtorBody140a50bb0 : DtorBase140a09500 {
 }
 
 // sub_140a50bb0  name: SkyrimScript::ConcreteDelayFunctorFactory<SkyrimScript::`anonymous namespace'::SetPositionFunctor,6>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of SkyrimScript::DelayFunctorFactory; the LE vtable of the class has the same number of slots and this function there; 1 of 1 other sourced functions in this slot have the name)
-// sub_140a50bb0: SetPositionFunctor scalar dtor/ctor; sets vtable, tears down base, optionally deletes (flag&1).
+// sub_140a50bb0: Destroys the object; the caller's flag says whether its memory is freed too.
 // body: MUDCRAB (leaves/DelayFactoryDtor.cpp)
 ConcreteDelayFunctorFactory* ConcreteDelayFunctorFactory::DeletingDtor_SetPositionFunctor(unsigned int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(140a50bb0);
@@ -1410,7 +1410,7 @@ struct DtorBody140a50f40 : DtorBase140a09500 {
 }
 
 // sub_140a50f40  name: SkyrimScript::ConcreteDelayFunctorFactory<SkyrimScript::`anonymous namespace'::DropObjectFunctor,12>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of SkyrimScript::DelayFunctorFactory; the LE vtable of the class has the same number of slots and this function there; 1 of 1 other sourced functions in this slot have the name)
-// sub_140a50f40: scalar deleting dtor for ConcreteDelayFunctorFactory<DropObjectFunctor,12>; sets vptr, tears down, frees if a2&1.
+// sub_140a50f40: Destroys the object; the caller's flag says whether its memory is freed too.
 // body: MUDCRAB (leaves/DelayFactoryDtor.cpp)
 ConcreteDelayFunctorFactory* ConcreteDelayFunctorFactory::DeletingDtor_DropObjectFunctor(unsigned int deleteFlags /* src: GUESS (medium) */) noexcept {
     SKD_FN(140a50f40);
@@ -1468,7 +1468,7 @@ struct DtorBody140a51110 : DtorBase140a09500 {
 }
 
 // sub_140a51110  name: SkyrimScript::ConcreteDelayFunctorFactory<SkyrimScript::`anonymous namespace'::ForceAddRemoveRagdollFunctor,16>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of SkyrimScript::DelayFunctorFactory; the LE vtable of the class has the same number of slots and this function there; 1 of 1 other sourced functions in this slot have the name)
-// Scalar deleting dtor for ConcreteDelayFunctorFactory<ForceAddRemoveRagdollFunctor,16>; frees this if a2&1.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 // body: MUDCRAB (leaves/DelayFactoryDtor.cpp)
 ConcreteDelayFunctorFactory* ConcreteDelayFunctorFactory::DeletingDtor_ForceAddRemoveRagdollFunctor(unsigned int deleteFlags /* src: GUESS (medium) */) noexcept {
     SKD_FN(140a51110);
@@ -1524,7 +1524,7 @@ struct DtorBody140a512e0 : DtorBase140a09500 {
 }
 
 // sub_140a512e0  name: SkyrimScript::ConcreteDelayFunctorFactory<SkyrimScript::`anonymous namespace'::ApplyHavokImpulseFunctor,17>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of SkyrimScript::DelayFunctorFactory; the LE vtable of the class has the same number of slots and this function there; 1 of 1 other sourced functions in this slot have the name)
-// Sets the vptr of ConcreteDelayFunctor<ApplyHavokImpulseFunctor,17>, runs base teardown, optionally frees (size 8).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 // body: MUDCRAB (leaves/DelayFactoryDtor.cpp)
 ConcreteDelayFunctorFactory* ConcreteDelayFunctorFactory::DeletingDtor_ApplyHavokImpulseFunctor(unsigned int freeFlag /* src: GUESS (medium) */) noexcept {
     SKD_FN(140a512e0);
@@ -1581,7 +1581,7 @@ struct DtorBody140a514a0 : DtorBase140a09500 {
 }
 
 // sub_140a514a0  name: SkyrimScript::ConcreteDelayFunctorFactory<SkyrimScript::`anonymous namespace'::ResetFunctor,18>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of SkyrimScript::DelayFunctorFactory; the LE vtable of the class has the same number of slots and this function there; 1 of 1 other sourced functions in this slot have the name)
-// sub_140a514a0: ResetFunctor-style ctor/dtor wrapper; sets vtable, runs base teardown, conditionally frees (size 8).
+// sub_140a514a0: Destroys the object; the caller's flag says whether its memory is freed too.
 // body: MUDCRAB (leaves/DelayFactoryDtor.cpp)
 ConcreteDelayFunctorFactory* ConcreteDelayFunctorFactory::DeletingDtor_ResetFunctor(unsigned int flags /* src: GUESS (low) */) noexcept {
     SKD_FN(140a514a0);
@@ -1635,7 +1635,7 @@ struct DtorBody140a51770 : DtorBase140a09500 {
 }
 
 // sub_140a51770  name: SkyrimScript::ConcreteDelayFunctorFactory<SkyrimScript::`anonymous namespace'::TetherFunctor,13>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of SkyrimScript::DelayFunctorFactory; the LE vtable of the class has the same number of slots and this function there; 1 of 1 other sourced functions in this slot have the name)
-// Scalar deleting dtor of TetherFunctor: set vptr, base teardown, optional free(this, 8); returns this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 // body: MUDCRAB (leaves/DelayFactoryDtor.cpp)
 ConcreteDelayFunctorFactory* ConcreteDelayFunctorFactory::DeletingDtor_TetherFunctor(unsigned int deleteFlags /* src: GUESS (medium) */) noexcept {
     SKD_FN(140a51770);

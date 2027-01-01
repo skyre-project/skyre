@@ -104,7 +104,6 @@ bool BSPSysStripUpdateModifier::Update(float time /* src: COMMONLIB (vtbl Update
 }
 
 // sub_141002ca0  name: BSPSysStripUpdateModifier::BSPSysStripUpdateModifier  // src: FO4_PDB (BSPSysStripUpdateModifier::BSPSysStripUpdateModifier, Diaphora partial match (Nodes, edges, complexity and mnemonics with small differences, ratio 0.902), agrees with candidate rank 1)
-// sub_141002ca0: BSPSysStripUpdateModifier ctor. Runs base ctor, sets vptr, returns this.
 BSPSysStripUpdateModifier* BSPSysStripUpdateModifier::Construct_141002ca0() {
     SKD_FN(141002ca0);
     this->Construct_140fa12b0();
@@ -113,7 +112,7 @@ BSPSysStripUpdateModifier* BSPSysStripUpdateModifier::Construct_141002ca0() {
 }
 
 // sub_141002d80  name: BSPSysStripUpdateModifier::`scalar deleting destructor'  // src: LE_MAP (??_GBSPSysStripUpdateModifier@@UAEPAXI@Z, matched by vtable slot 0x0 of BSPSysStripUpdateModifier; was: BSPSysStripUpdateModifier::~BSPSysStripUpdateModifier (src: FNV_XBOX_PDB))
-// BSPSysStripUpdateModifier scalar deleting destructor (vtable set, base dtor, optional sized free 0x38).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BSPSysStripUpdateModifier* BSPSysStripUpdateModifier::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(141002d80);
     // reset vtable to this class before running the base destructor

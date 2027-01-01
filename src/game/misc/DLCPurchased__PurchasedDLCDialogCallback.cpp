@@ -33,7 +33,7 @@ long long DLCPurchased__PurchasedDLCDialogCallback::OpenPurchasedDLCPage(char us
 }
 
 // sub_14095e730  name: DLCPurchased::PurchasedDLCDialogCallback::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of IMessageBoxCallback; 17 of 17 other sourced functions in this slot have the name)
-// IMessageBoxCallback scalar deleting dtor: set vftable, optionally free (size 0x10), return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 DLCPurchased__PurchasedDLCDialogCallback* DLCPurchased__PurchasedDLCDialogCallback::sub_14095e730(char flags /* src: GUESS (high) */) {
     SKD_FN(14095e730);
     *(void**)this = IMessageBoxCallback_vftable;

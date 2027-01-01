@@ -6,7 +6,7 @@ extern "C" char DAT_141857148[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_140398350  name: BGSPerkEntry::~BGSPerkEntry  // src: COMMONLIB (vtable slot 0x3: virtual ~BGSPerkEntry())
-// BGSPerkEntry scalar deleting destructor: set vtable, optionally free 0x10-byte object, return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BGSPerkEntry* BGSPerkEntry::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140398350);
     // Install this class's vtable pointer first, as the destructor body does.

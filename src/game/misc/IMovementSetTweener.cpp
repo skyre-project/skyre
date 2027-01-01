@@ -8,7 +8,7 @@ extern "C" void IMovementInterface_dtor_15fa0(void* a);  // 141215fa0
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_141232db0  name: IMovementSetTweener::`scalar deleting destructor'  // src: FO4_PDB (IMovementSetTweener::`scalar deleting destructor', vtable sim 0.71)
-// sub_141232db0: IMovementSetTweener ctor; optional free(this,8) when (flags & 1); returns this
+// sub_141232db0: Destroys the object; the caller's flag says whether its memory is freed too.
 IMovementSetTweener* IMovementSetTweener::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(141232db0);
     *(void**)this = IMovementSetTweener_vftable;  // sets the vtable pointer

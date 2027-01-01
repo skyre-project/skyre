@@ -35,7 +35,7 @@ static_assert(sizeof(Struct_140185530_source) == 0x60, "Struct_140185530_source 
 extern "C" char vtbl_1417ed4f0;
 
 // sub_14018f220  name: ExtraEditorRefMoveData::~ExtraEditorRefMoveData  // src: COMMONLIB (vtable slot 0x0: virtual ~ExtraEditorRefMoveData())
-// BSExtraData scalar deleting destructor: set vtable, free if (flags & 1), return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 ExtraEditorRefMoveData* ExtraEditorRefMoveData::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14018f220);
     // reset the vtable pointer to this class's vtable before any freeing

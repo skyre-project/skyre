@@ -20,7 +20,7 @@ void* BSResource__ArchiveFoundStreamCB::ArchiveFoundStreamCB() {
 }
 
 // sub_1409f0520  name: BSResource::ArchiveFoundStreamCB::`scalar deleting destructor'  // src: FO4_PDB (BSResource::ArchiveFoundStreamCB::`scalar deleting destructor', vtable sim 0.73)
-// sub_1409f0520 -- scalar deleting destructor of BSResource::ArchiveFoundStreamCB (flags bit0 = also free the 8-byte object)
+// sub_1409f0520: Destroys the object; the caller's flag says whether its memory is freed too.
 BSResource__ArchiveFoundStreamCB* BSResource__ArchiveFoundStreamCB::Destruct_1409f0520(unsigned flags) {
     SKD_FN(1409f0520);
     *((void**)this) = vtbl_141990d38;

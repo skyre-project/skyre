@@ -37,7 +37,7 @@ void BSSystemUtilitiesStrings::ReleaseEntries() {
 }
 
 // sub_14159de20  name: BSSystemUtilitiesStrings::`scalar deleting destructor'  // src: FO4_PDB (BSSystemUtilitiesStrings::`scalar deleting destructor', vtable sim 0.73)
-// BSSystemUtilitiesStrings scalar deleting dtor: set vtable, delete (size 0xa0) if flag bit 0.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BSSystemUtilitiesStrings* BSSystemUtilitiesStrings::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14159de20);
     // Install this class's vtable before the optional free.

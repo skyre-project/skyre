@@ -8,7 +8,7 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 extern "C" char DAT_14192fbf8[];
 
 // sub_1407a28d0  name: AutoRegisterMovementAgentCreator<MovementHandlerAgentDirectControl>::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterMovementAgentCreator<MovementHandlerAgentDirectControl>::`scalar deleting destructor', vtable sim 0.73)
-// sub_1407a28d0: scalar deleting dtor for IBSTCreator<MovementAgent>; sets vptr, frees if flags&1, returns this.
+// sub_1407a28d0: Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterMovementAgentCreator* AutoRegisterMovementAgentCreator::DeletingDtor_MovementHandlerAgentDirectControl(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1407a28d0);
     *(void**)this = IBSTCreator_MovementAgent_vftable;
@@ -18,7 +18,7 @@ AutoRegisterMovementAgentCreator* AutoRegisterMovementAgentCreator::DeletingDtor
 }
 
 // sub_1407a3b40  name: AutoRegisterMovementAgentCreator<MovementHandlerAgentPlayerControls>::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterMovementAgentCreator<MovementHandlerAgentPlayerControls>::`scalar deleting destructor', vtable sim 0.73)
-// Scalar deleting destructor for IBSTCreator<MovementAgent>: sets vtable, conditionally frees.
+// Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterMovementAgentCreator* AutoRegisterMovementAgentCreator::DeletingDtor_MovementHandlerAgentPlayerControls(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1407a3b40);
     *((void**)this) = IBSTCreator_MovementAgent_vftable;
@@ -29,7 +29,7 @@ AutoRegisterMovementAgentCreator* AutoRegisterMovementAgentCreator::DeletingDtor
 }
 
 // sub_1407a5650  name: AutoRegisterMovementAgentCreator<MovementHandlerAgentPlayerControlsActionTrigger>::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterMovementAgentCreator<MovementHandlerAgentPlayerControlsActionTrigger>::`scalar deleting destructor', vtable sim 0.73)
-// IBSTCreator<MovementAgent> scalar deleting dtor: set vptr, optional sized free, return this.
+// Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterMovementAgentCreator* AutoRegisterMovementAgentCreator::DeletingDtor_MovementHandlerAgentPlayerControlsActionTrigger(unsigned int flags) {
     SKD_FN(1407a5650);
     *(void**)this = IBSTCreator_MovementAgent_vftable;
@@ -50,7 +50,7 @@ AutoRegisterMovementAgentCreator* AutoRegisterMovementAgentCreator::DeletingDtor
 }
 
 // sub_1407a65e0  name: AutoRegisterMovementAgentCreator<MovementHandlerAgentStairsHelper>::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterMovementAgentCreator<MovementHandlerAgentStairsHelper>::`scalar deleting destructor', vtable sim 0.73)
-// sub_1407a65e0: IBSTCreator<MovementAgent> scalar deleting dtor (vptr store, conditional sized delete)
+// sub_1407a65e0: Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterMovementAgentCreator* AutoRegisterMovementAgentCreator::DeletingDtor_MovementHandlerAgentStairsHelper(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1407a65e0);
     *((void**)this) = IBSTCreator_MovementAgent_vftable;
@@ -60,7 +60,7 @@ AutoRegisterMovementAgentCreator* AutoRegisterMovementAgentCreator::DeletingDtor
 }
 
 // sub_1407a7780  name: AutoRegisterMovementAgentCreator<MovementPlannerAgentDirectControl>::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterMovementAgentCreator<MovementPlannerAgentDirectControl>::`scalar deleting destructor', vtable sim 0.73)
-// IBSTCreator<MovementAgent> scalar deleting dtor: set vptr, conditionally free (size 8), return this
+// Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterMovementAgentCreator* AutoRegisterMovementAgentCreator::DeletingDtor_MovementPlannerAgentDirectControl(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1407a7780);
     *(void**)this = IBSTCreator_MovementAgent_vftable;
@@ -71,7 +71,7 @@ AutoRegisterMovementAgentCreator* AutoRegisterMovementAgentCreator::DeletingDtor
 }
 
 // sub_1407a7ec0  name: AutoRegisterMovementAgentCreator<MovementPlannerAgentHorseControls>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<MovementAgent>; the LE vtable of the class has the same number of slots and this function there; 51 of 51 other sourced functions in this slot have the name)
-// Scalar deleting dtor for IBSTCreator<MovementAgent>: set vtable, conditionally free (size 8), return this.
+// Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterMovementAgentCreator* AutoRegisterMovementAgentCreator::DeletingDtor_MovementPlannerAgentHorseControls(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1407a7ec0);
     *((void**)this) = IBSTCreator_MovementAgent_vftable;
@@ -81,7 +81,7 @@ AutoRegisterMovementAgentCreator* AutoRegisterMovementAgentCreator::DeletingDtor
 }
 
 // sub_1407a8430  name: AutoRegisterMovementAgentCreator<MovementPlannerAgentKeepOffset>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<MovementAgent>; the LE vtable of the class has the same number of slots and this function there; 51 of 51 other sourced functions in this slot have the name)
-// sub_1407a8430: IBSTCreator<MovementAgent> scalar deleting dtor (vptr store, optional sized delete, return this)
+// sub_1407a8430: Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterMovementAgentCreator* AutoRegisterMovementAgentCreator::DeletingDtor_MovementPlannerAgentKeepOffset(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1407a8430);
     *((void**)this) = IBSTCreator_MovementAgent_vftable;
@@ -114,7 +114,7 @@ AutoRegisterMovementAgentCreator* AutoRegisterMovementAgentCreator::DeletingDtor
 }
 
 // sub_1407ab3e0  name: AutoRegisterMovementAgentCreator<MovementTweenerAgentNodeFollower>::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterMovementAgentCreator<MovementTweenerAgentNodeFollower>::`scalar deleting destructor', vtable sim 0.73)
-// sub_1407ab3e0: scalar deleting dtor for IBSTCreator<MovementAgent>; sets vptr, frees (size 8) if flags&1, returns this.
+// sub_1407ab3e0: Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterMovementAgentCreator* AutoRegisterMovementAgentCreator::DeletingDtor_MovementTweenerAgentNodeFollower(unsigned int flags) {
     SKD_FN(1407ab3e0);
     *((void**)this) = IBSTCreator_MovementAgent_vftable;
@@ -124,7 +124,7 @@ AutoRegisterMovementAgentCreator* AutoRegisterMovementAgentCreator::DeletingDtor
 }
 
 // sub_1411ca4d0  name: AutoRegisterMovementAgentCreator<MovementAgentActorState>::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterMovementAgentCreator<MovementAgentActorState>::`scalar deleting destructor', vtable sim 0.73)
-// sub_1411ca4d0: IBSTCreator<MovementAgent> scalar deleting dtor (set vptr; free if flags&1; return this)
+// sub_1411ca4d0: Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterMovementAgentCreator* AutoRegisterMovementAgentCreator::DeletingDtor_MovementAgentActorState(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1411ca4d0);
     *(void**)this = IBSTCreator_MovementAgent_vftable;  // reset vptr to the creator's vtable
@@ -134,7 +134,7 @@ AutoRegisterMovementAgentCreator* AutoRegisterMovementAgentCreator::DeletingDtor
 }
 
 // sub_1411cc570  name: AutoRegisterMovementAgentCreator<MovementAgentPathFollowerStandard>::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterMovementAgentCreator<MovementAgentPathFollowerStandard>::`scalar deleting destructor', vtable sim 0.73)
-// sub_1411cc570: IBSTCreator<MovementAgent> scalar deleting dtor (vptr store; if (flags&1) free(this, 8)).
+// sub_1411cc570: Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterMovementAgentCreator* AutoRegisterMovementAgentCreator::DeletingDtor_MovementAgentPathFollowerStandard(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1411cc570);
     *(void**)this = IBSTCreator_MovementAgent_vftable;
@@ -155,7 +155,7 @@ AutoRegisterMovementAgentCreator* AutoRegisterMovementAgentCreator::DeletingDtor
 }
 
 // sub_14121d950  name: AutoRegisterMovementAgentCreator<MovementAgentActorAvoider>::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterMovementAgentCreator<MovementAgentActorAvoider>::`scalar deleting destructor', vtable sim 0.73)
-// MovementAgent scalar deleting destructor: set vtable, conditionally sized-free, return this.
+// Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterMovementAgentCreator* AutoRegisterMovementAgentCreator::DeletingDtor_MovementAgentActorAvoider(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(14121d950);
     *(void**)this = IBSTCreator_MovementAgent_vftable;
@@ -175,7 +175,7 @@ AutoRegisterMovementAgentCreator* AutoRegisterMovementAgentCreator::DeletingDtor
 }
 
 // sub_141221f00  name: AutoRegisterMovementAgentCreator<MovementTweenerAgentFixedDelta>::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterMovementAgentCreator<MovementTweenerAgentFixedDelta>::`scalar deleting destructor', vtable sim 0.73)
-// sub_141221f00: IBSTCreator<MovementAgent> scalar deleting dtor (set vtable; optional sized free).
+// sub_141221f00: Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterMovementAgentCreator* AutoRegisterMovementAgentCreator::DeletingDtor_MovementTweenerAgentFixedDelta(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(141221f00);
     *(void**)this = IBSTCreator_MovementAgent_vftable;
@@ -196,7 +196,7 @@ AutoRegisterMovementAgentCreator* AutoRegisterMovementAgentCreator::DeletingDtor
 }
 
 // sub_141227ca0  name: AutoRegisterMovementAgentCreator<MovementAgentPathFollowerFlight>::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterMovementAgentCreator<MovementAgentPathFollowerFlight>::`scalar deleting destructor', vtable sim 0.73)
-// MovementAgent IBSTCreator scalar deleting dtor: set vptr, free if bit0 of flags, return this.
+// Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterMovementAgentCreator* AutoRegisterMovementAgentCreator::DeletingDtor_MovementAgentPathFollowerFlight(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(141227ca0);
     *((void**)this) = IBSTCreator_MovementAgent_vftable;
@@ -207,7 +207,7 @@ AutoRegisterMovementAgentCreator* AutoRegisterMovementAgentCreator::DeletingDtor
 }
 
 // sub_141229bd0  name: AutoRegisterMovementAgentCreator<MovementAgentPathFollowerVirtual>::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterMovementAgentCreator<MovementAgentPathFollowerVirtual>::`scalar deleting destructor', vtable sim 0.73)
-// sub_141229bd0: IBSTCreator<MovementAgent> scalar deleting dtor (vtable store, optional free(this, 8), return this)
+// sub_141229bd0: Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterMovementAgentCreator* AutoRegisterMovementAgentCreator::DeletingDtor_MovementAgentPathFollowerVirtual(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(141229bd0);
     *((void**)this) = IBSTCreator_MovementAgent_vftable;
@@ -217,7 +217,7 @@ AutoRegisterMovementAgentCreator* AutoRegisterMovementAgentCreator::DeletingDtor
 }
 
 // sub_14122aeb0  name: AutoRegisterMovementAgentCreator<MovementHandlerAgentAngleController>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<MovementAgent>; the LE vtable of the class has the same number of slots and this function there; 51 of 51 other sourced functions in this slot have the name)
-// sub_14122aeb0: MovementAgent IBSTCreator scalar deleting dtor (sets vtable, optional free)
+// sub_14122aeb0: Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterMovementAgentCreator* AutoRegisterMovementAgentCreator::DeletingDtor_MovementHandlerAgentAngleController(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(14122aeb0);
     *((void**)this) = IBSTCreator_MovementAgent_vftable;
@@ -228,7 +228,7 @@ AutoRegisterMovementAgentCreator* AutoRegisterMovementAgentCreator::DeletingDtor
 }
 
 // sub_14122b560  name: AutoRegisterMovementAgentCreator<MovementHandlerAgentAngleGain>::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterMovementAgentCreator<MovementHandlerAgentAngleGain>::`scalar deleting destructor', vtable sim 0.73)
-// IBSTCreator<MovementAgent> scalar deleting dtor: set vtable, conditionally free (size 8), return this.
+// Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterMovementAgentCreator* AutoRegisterMovementAgentCreator::DeletingDtor_MovementHandlerAgentAngleGain(unsigned int flags) {
     SKD_FN(14122b560);
     *((void**)this) = IBSTCreator_MovementAgent_vftable;
@@ -246,7 +246,7 @@ AutoRegisterMovementAgentCreator* AutoRegisterMovementAgentCreator::DeletingDtor
 }
 
 // sub_14122c160  name: AutoRegisterMovementAgentCreator<MovementHandlerAgentAnglePassThrough>::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterMovementAgentCreator<MovementHandlerAgentAnglePassThrough>::`scalar deleting destructor', vtable sim 0.73)
-// MovementAgent-style IBSTCreator scalar deleting dtor: set vptr, conditional free.
+// Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterMovementAgentCreator* AutoRegisterMovementAgentCreator::DeletingDtor_MovementHandlerAgentAnglePassThrough(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14122c160);
     *((void**)this) = IBSTCreator_MovementAgent_vftable;
@@ -279,7 +279,7 @@ AutoRegisterMovementAgentCreator* AutoRegisterMovementAgentCreator::DeletingDtor
 }
 
 // sub_14122ce60  name: AutoRegisterMovementAgentCreator<MovementHandlerAgentLargeDeltaIdle>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<MovementAgent>; the LE vtable of the class has the same number of slots and this function there; 51 of 51 other sourced functions in this slot have the name)
-// sub_14122ce60: MovementAgent-style IBSTCreator scalar deleting dtor (set vtable; free if flags&1; return this)
+// sub_14122ce60: Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterMovementAgentCreator* AutoRegisterMovementAgentCreator::DeletingDtor_MovementHandlerAgentLargeDeltaIdle(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(14122ce60);
     *((void**)this) = IBSTCreator_MovementAgent_vftable;
@@ -300,7 +300,7 @@ AutoRegisterMovementAgentCreator* AutoRegisterMovementAgentCreator::DeletingDtor
 }
 
 // sub_14122f340  name: AutoRegisterMovementAgentCreator<MovementPathManagerAgentAvoidBox>::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterMovementAgentCreator<MovementPathManagerAgentAvoidBox>::`scalar deleting destructor', vtable sim 0.73)
-// sub_14122f340: scalar deleting dtor for IBSTCreator<MovementAgent> (sets vtable, sized free of 8 bytes if flags&1)
+// sub_14122f340: Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterMovementAgentCreator* AutoRegisterMovementAgentCreator::DeletingDtor_MovementPathManagerAgentAvoidBox(unsigned int flags) {
     SKD_FN(14122f340);
     *(void**)this = IBSTCreator_MovementAgent_vftable;
@@ -310,7 +310,7 @@ AutoRegisterMovementAgentCreator* AutoRegisterMovementAgentCreator::DeletingDtor
 }
 
 // sub_141233160  name: AutoRegisterMovementAgentCreator<MovementStateTweener>::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterMovementAgentCreator<MovementStateTweener>::`scalar deleting destructor', vtable sim 0.73)
-// IBSTCreator<MovementAgent> scalar deleting dtor: set vtable, optionally free(this, 8), return this.
+// Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterMovementAgentCreator* AutoRegisterMovementAgentCreator::DeletingDtor_MovementStateTweener(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(141233160);
     *((void**)this) = IBSTCreator_MovementAgent_vftable;

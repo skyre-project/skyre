@@ -7,7 +7,7 @@ extern "C" char DAT_1417e5f20[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_14017c530  name: ExtraCellSkyRegion::~ExtraCellSkyRegion  // src: COMMONLIB (vtable slot 0x0: ~ExtraCellSkyRegion() override)
-// BSExtraData scalar deleting dtor: set vtable, conditionally free (size 0x18).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 void* ExtraCellSkyRegion::DeletingDtor(unsigned int freeSelf /* src: GUESS (high) */) {
     SKD_FN(14017c530);
     ExtraCellSkyRegion* self /* src: GUESS (high) */ = this;

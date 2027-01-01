@@ -1321,7 +1321,7 @@ void BGSProcedureActivateExecState::ProcessLow(long long** contextPointer /* src
 }
 
 // sub_1404618f0  name: BGSProcedureActivateExecState::`scalar deleting destructor'  // src: LE_MAP (??_GBGSProcedureActivateExecState@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSProcedureActivateExecState)
-// BGSProcedureActivateExecState scalar deleting dtor (sub_1404618f0)
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BGSProcedureActivateExecState* BGSProcedureActivateExecState::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1404618f0);
     *(void**)this = BGSProcedureActivateExecState_vftable;

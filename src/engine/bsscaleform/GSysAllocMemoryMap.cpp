@@ -302,8 +302,8 @@ long long GSysAllocMemoryMap::allocMem(u64 size /* src: GUESS (low) */, u64 alig
 }
 
 // sub_141185150  name: GSysAllocMemoryMap::AllocateAtAddress  // src: GUESS (confidence: low) (clears bitmap bits for a range at addr, decrements free count, releases empty region via virtual cal)
-// retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and this is a
-// virtual: its callers may test eax). The value in al is unchanged.
+// Sets the whole return value, not just its low byte, as the original does:
+// this is a virtual method, so a caller may test all of it.
 unsigned int GSysAllocMemoryMap::AllocateAtAddress(unsigned long long addr /* src: GUESS (low) */, size_t size /* src: GUESS (medium) */, unsigned long long alignment /* src: GUESS (medium) */) {
     SKD_FN(141185150);
     if (alignment < this->PageSize)

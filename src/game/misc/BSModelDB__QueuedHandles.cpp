@@ -48,7 +48,6 @@ BSModelDB__QueuedHandles* BSModelDB__QueuedHandles::Destruct_1401527f0(unsigned 
 }
 
 // sub_140fc9870  name: BSModelDB::QueuedHandles::~QueuedHandles  // src: GUESS (confidence: medium) (resets vtables, tears down members at +0x58 and +0x38, then tail-calls base QueuedFile dtor; derived)
-// sub_140fc9870: BSModelDB::QueuedHandles ctor/dtor-style init; sets vtables, calls sub-init, tail-calls sub_140fc79a0.
 void** BSModelDB__QueuedHandles::Destruct_140fc9870() {
     SKD_FN(140fc9870);
     (*(void**)this) = BSModelDB_QueuedHandles_vftable;

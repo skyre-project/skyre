@@ -106,7 +106,7 @@ void SynchronizedPriorityQueue::Destruct() {
 }
 
 // sub_14019bbb0  name: SynchronizedPriorityQueue<NiPointer<IOTask>>::~SynchronizedPriorityQueue  // src: GUESS (confidence: medium) (resets vtable, releases each queued IOTask, frees entry buffer, optional delete via flag bit 0)
-// sub_14019bbb0: SynchronizedPriorityQueue<NiPointer<IOTask>> teardown (dtor body, optional delete)
+// sub_14019bbb0: Destroys the object; the caller's flag says whether its memory is freed too.
 SynchronizedPriorityQueue* SynchronizedPriorityQueue::DeletingDtor(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(14019bbb0);
     (*(void**)this) = SynchronizedPriorityQueue_NiPointer_IOTask_vftable;

@@ -40,7 +40,7 @@ __forceinline int GetBucket(int val) {
 }
 
 // sub_14017d140  name: ExtraLock::~ExtraLock  // src: COMMONLIB (vtable slot 0x0: ~ExtraLock() override)
-// sub_14017d140: run sub_140180eb0; if (flags & 1) free a1 with size 0x18; return a1.
+// sub_14017d140: Destroys the object; the caller's flag says whether its memory is freed too.
 __int64 ExtraLock::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14017d140);
     ExtraLock* self /* src: GUESS (high) */ = this;
@@ -52,7 +52,6 @@ __int64 ExtraLock::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
 }
 
 // sub_140180eb0  name: ExtraLock::~ExtraLock  // src: LE_MAP (??1ExtraLock@@UAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// ExtraLock::~ExtraLock-style dtor: reset vptrs, release self[2] (size 0x20), return BSExtraData vtable.
 void** ExtraLock::Destruct() {
     SKD_FN(140180eb0);
     ExtraLock* self /* src: GUESS (medium) */ = this;

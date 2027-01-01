@@ -167,7 +167,6 @@ CharacterCollisionHandler* CharacterCollisionHandler::DeletingDtor(unsigned int 
 }
 
 // sub_140793140  name: CharacterCollisionHandler::CharacterCollisionHandler  // src: FO4_PDB (??0CharacterCollisionHandler@@QEAA@XZ, best candidate within its source file (tools: small pool), confidence: medium: score 8.9, 5.8 above the next one)
-// sub_140793140 — CharacterCollisionHandler constructor
 void* CharacterCollisionHandler::Construct() {
     SKD_FN(140793140);
     bhkCharacterCollisionHandler* self = this;

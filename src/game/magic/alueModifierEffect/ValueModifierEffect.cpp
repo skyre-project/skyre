@@ -341,7 +341,7 @@ bool ValueModifierEffect::CheckCustomSkillUseConditions() {
 }
 
 // sub_1405e7b40  name: ValueModifierEffect::~ValueModifierEffect  // src: COMMONLIB (vtable slot 0x13: ~ValueModifierEffect() override)
-// sub_1405e7b40: scalar deleting dtor thunk (dtor body, then sized delete of 0x98 bytes if flag bit 0 set)
+// sub_1405e7b40: Destroys the object; the caller's flag says whether its memory is freed too.
 ValueModifierEffect* ValueModifierEffect::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1405e7b40);
     this->Destruct_1405bccd0();

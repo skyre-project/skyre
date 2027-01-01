@@ -8,7 +8,7 @@ extern "C" char DAT_1417e5f20[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_14017dae0  name: ExtraSceneData::~ExtraSceneData  // src: COMMONLIB (vtable slot 0x0: virtual ~ExtraSceneData())
-// BSExtraData scalar deleting destructor: set vtable, conditionally free (size 0x18), return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 void* ExtraSceneData::DeletingDtor(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(14017dae0);
     ExtraSceneData* self /* src: GUESS (high) */ = this;

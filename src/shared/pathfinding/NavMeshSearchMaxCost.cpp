@@ -263,7 +263,7 @@ NavMeshSearchMaxCost* NavMeshSearchMaxCost::Construct_1404f0140(void* pathReques
 }
 
 // sub_1404f09a0  name: NavMeshSearchMaxCost::`scalar deleting destructor'  // src: LE_MAP (??_GNavMeshSearchMaxCost@@UAEPAXI@Z, matched by vtable slot 0x0 of NavMeshSearchMaxCost)
-// NavMeshSearchMaxCost scalar deleting dtor: set vptr, base dtor, optional sized free (0x1d0).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 NavMeshSearchMaxCost* NavMeshSearchMaxCost::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1404f09a0);
     *(void**)this = NavMeshSearchMaxCost_vftable;

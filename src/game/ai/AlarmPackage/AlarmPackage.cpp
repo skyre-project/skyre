@@ -122,7 +122,6 @@ struct AlarmPackage_1407b8740 : BasePackage {
 }
 
 // sub_1407b7e30  name: AlarmPackage::AlarmPackage  // src: FO4_PDB (AlarmPackage::AlarmPackage, Diaphora partial match (Nodes, edges, complexity and mnemonics with small differences, ratio 0.772), agrees with candidate rank 1)
-// sub_1407b7e30 -- AlarmPackage default constructor
 long long* AlarmPackage::Construct_1407b7e30() {
     SKD_FN(1407b7e30);
     this->Construct();
@@ -305,7 +304,7 @@ bool AlarmPackage::IsCrimeInList(Crime* crime /* src: GUESS (high) */) {
 }
 
 // sub_1407b8740  name: AlarmPackage::`scalar deleting destructor'  // src: LE_MAP (??_GAlarmPackage@@UAEPAXI@Z, matched by vtable slot 0x0 of AlarmPackage)
-// sub_1407b8740: AlarmPackage scalar deleting destructor
+// sub_1407b8740: Destroys the object; the caller's flag says whether its memory is freed too.
 // body: MUDCRAB (unmapped/support/AlarmPackage_7b8740.cpp)
 void* AlarmPackage::sub_1407b8740(unsigned int flags) noexcept {
     SKD_FN(1407b8740);

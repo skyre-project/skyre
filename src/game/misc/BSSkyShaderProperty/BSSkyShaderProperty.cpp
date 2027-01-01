@@ -149,7 +149,6 @@ void BSSkyShaderProperty::PostLinkObject(NiStream* stream) {
 }
 
 // sub_141553390  name: BSSkyShaderProperty::BSSkyShaderProperty  // src: FO4_PDB (order: between 141553300 and 141553550; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 200, here 218)
-// Ctor for BSSkyShaderProperty-like object: base ctor, vptr, 3-slot refcounted ptr array, field init.
 BSSkyShaderProperty* BSSkyShaderProperty::Construct_141553390() {
     SKD_FN(141553390);
     volatile signed __int32** slot;  // src: GUESS (medium)

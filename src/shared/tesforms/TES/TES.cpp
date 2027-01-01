@@ -817,7 +817,7 @@ BSEventNotifyControl TES::ProcessEvent(PositionPlayerEvent* state /* src: GUESS 
 }
 
 // sub_1401b4660  name: TES::~TES  // src: COMMONLIB (vtable slot 0x0: ~TES() override)
-// sub_1401b4660: call sub_14019f8d0(self); if (flag & 1) sized-free(self, 0x2c0); return self
+// sub_1401b4660: Destroys the object; the caller's flag says whether its memory is freed too.
 TES* TES::DeletingDtor(unsigned int flag) {
     SKD_FN(1401b4660);
     this->Destruct_14019f8d0();

@@ -258,7 +258,6 @@ extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 #define CALL(x) do { try { x; } catch (...) { throw; } } while (0)
 
 // sub_141227cd0  name: MovementAgentPathFollowerFlight::MovementAgentPathFollowerFlight  // src: FO4_PDB (??0MovementAgentPathFollowerFlight@@QEAA@XZ, best candidate within its source file (tools: small pool), confidence: medium: score 8.4, 7.0 above the next one)
-// sub_141227cd0: MovementAgentPathFollowerFlight ctor (base ctor, 5 vtable stores, field zeroing, two member ctors).
 MovementAgentPathFollowerFlight* MovementAgentPathFollowerFlight::Construct() {
     SKD_FN(141227cd0);
     this->MovementAgent::Construct();
@@ -533,7 +532,6 @@ void** MovementAgentPathFollowerFlight::DeletingDtor(unsigned int flags /* src: 
 }
 
 // sub_141227d80  name: MovementAgentPathFollowerFlight::~MovementAgentPathFollowerFlight  // src: FO4_PDB (order: between 141227cd0 and 141227f10; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 360, here 328)
-// MovementAgentPathFollowerFlight destructor: vtable reset, releases members, base dtor.
 void** MovementAgentPathFollowerFlight::Destruct_141227d80() {
     SKD_FN(141227d80);
     void** obj /* src: GUESS (high) */ = (void**)this;

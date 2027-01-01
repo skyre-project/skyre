@@ -206,7 +206,7 @@ struct BranchNode : BaseNode {
 }
 
 // sub_1401c71a0  name: BGSStoryManagerBranchNode::~BGSStoryManagerBranchNode  // src: COMMONLIB (vtable slot 0x0: ~BGSStoryManagerBranchNode() override)
-// sub_1401c71a0: BGSStoryManagerBranchNode scalar deleting destructor
+// sub_1401c71a0: Destroys the object; the caller's flag says whether its memory is freed too.
 BGSStoryManagerBranchNode* BGSStoryManagerBranchNode::DeletingDtor(unsigned int flags) {
     SKD_FN(1401c71a0);
     BGSStoryManagerBranchNode_1401c71a0* self = (BGSStoryManagerBranchNode_1401c71a0*)this;

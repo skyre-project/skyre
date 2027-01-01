@@ -153,7 +153,6 @@ void* BSPortalSharedNode::Construct(BSPortal* owner) {
 }
 
 // sub_140fe9d90  name: BSPortalSharedNode::~BSPortalSharedNode  // src: EXE (RTTI BSPortalSharedNode; destructor stores vtbl_141a6dfd8)
-// BSPortalSharedNode::~BSPortalSharedNode -- clears holder at +0x128, +0x140, tail-calls base dtor
 void BSPortalSharedNode::Destruct() {
     SKD_FN(140fe9d90);
     Node* self = (Node*)this;

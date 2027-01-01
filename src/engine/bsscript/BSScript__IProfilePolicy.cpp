@@ -6,7 +6,7 @@ extern "C" void BSScript_IProfilePolicy_dtor(BSScript__IProfilePolicy* a);  // 1
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_1409f08a0  name: BSScript::IProfilePolicy::`scalar deleting destructor'  // src: LE_MAP (??_GIProfilePolicy@BSScript@@UAEPAXI@Z, matched by vtable slot 0x0 of BSScript::IProfilePolicy)
-// sub_1409f08a0: calls sub_14149c7b0(this); if (flags & 1) frees this via sub_1415a743c(this, 8); returns this.
+// sub_1409f08a0: Destroys the object; the caller's flag says whether its memory is freed too.
 BSScript__IProfilePolicy* BSScript__IProfilePolicy::sub_1409f08a0(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1409f08a0);
     BSScript_IProfilePolicy_dtor(this);  // src: GUESS (low)

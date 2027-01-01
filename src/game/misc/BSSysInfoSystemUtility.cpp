@@ -10,7 +10,7 @@ extern "C" void BSSysInfoSystemUtility_ctor_9e290(void* obj) throw(...);  // 141
 extern "C" void BSSysInfoSystemUtility_ctor_9e050(void* obj);  // 14159e050: the destructor
 
 // sub_14159e2b0  name: BSSysInfoSystemUtility::`scalar deleting destructor'  // src: FO4_PDB (BSSysInfoSystemUtility::`scalar deleting destructor', vtable sim 0.73)
-// sub_14159e2b0: scalar deleting dtor for BSSysInfoSystemUtility (vtable 0x141b52458); frees 0x50-byte object when bit0 of flags set.
+// sub_14159e2b0: Destroys the object; the caller's flag says whether its memory is freed too.
 BSSysInfoSystemUtility* BSSysInfoSystemUtility::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(14159e2b0);
     *((void**)this) = BSSysInfoSystemUtility_vftable;

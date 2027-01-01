@@ -112,7 +112,7 @@ void* BSLODMultiIndexTriShape::OnVisible(NiCullingProcess* cullingProcess /* src
 }
 
 // sub_14158aa20  name: BSLODMultiIndexTriShape::`scalar deleting destructor'  // src: FO4_PDB (BSLODMultiIndexTriShape::`scalar deleting destructor', vtinherit sim 0.79)
-// Scalar deleting destructor: base dtor, then sized free (0x1f0) if flags&1; returns this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BSLODMultiIndexTriShape* BSLODMultiIndexTriShape::DeletingDtor(unsigned int flags) {
     SKD_FN(14158aa20);
     this->BSMultiIndexTriShape::Destruct();

@@ -96,7 +96,6 @@ BSSpeedSamplerModifier* BSSpeedSamplerModifier::Construct_140bbb8f0() {
 }
 
 // sub_140bbb970  name: BSSpeedSamplerModifier::BSSpeedSamplerModifier  // src: LE_MAP (??0BSSpeedSamplerModifier@@QAE@VhkFinishLoadedObjectFlag@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_140bbb970: BSSpeedSamplerModifier constructor (field init, vtable set, sub-object init); returns this.
 BSSpeedSamplerModifier* BSSpeedSamplerModifier::Construct_140bbb970() {
     SKD_FN(140bbb970);
     BSSpeedSamplerModifier* self /* src: GUESS (high) */ = (BSSpeedSamplerModifier*)this;

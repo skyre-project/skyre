@@ -25,7 +25,6 @@ struct RefRel {
 extern "C" void operator_delete_sized(void* block, unsigned long long size) throw(...);  // 1415a743c
 
 // sub_14053e250  name: BGSLOSData::~BGSLOSData  // src: GUESS (confidence: medium) (resets vtable twice, frees two owned pointers via MemoryManager::Deallocate, decrements a refcount o)
-// BGSLOSData dtor: vtable reset, two MM frees, refcount decrement (sub_14053e250)
 void** BGSLOSData::Destruct() {
     SKD_FN(14053e250);
     RefRel g = {&NiRefObject_ms_uiObjects};  // src: GUESS (medium) (scope guard for the refcount decrement)
@@ -61,7 +60,7 @@ struct DtorBody14053e630 : DtorBase14053e630 {
 }
 
 // sub_14053e630  name: BGSLOSData::~BGSLOSData  // src: GUESS (confidence: high) (scalar deleting dtor, comment above)
-// BGSLOSData scalar deleting dtor: release two MM-owned members, reset to NiRefObject vtbl, optional free(0x28).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 // body: MUDCRAB (unmapped/support/BGSLOSData_53e630.cpp)
 BGSLOSData* BGSLOSData::DeletingDtor(unsigned int flags) noexcept {
     SKD_FN(14053e630);

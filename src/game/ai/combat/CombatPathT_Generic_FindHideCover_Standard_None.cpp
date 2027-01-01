@@ -172,7 +172,6 @@ long long CombatPathT_Generic_FindHideCover_Standard_None::LoadGame_1408a4b90(BG
     return result;
 }
 // sub_1408a4d10  name: CombatPathT<CombatPathRequestGeneric<CombatPathingGoalPolicyFindHideCover,CombatPathingSearchPolicyStandard>,CombatPathDestinationNone>::StartRequest  // src: LE_MAP (by vtable slot, confidence: high: slot 0x9 of CombatPath; the LE vtable of the class has the same number of slots and this function there; 6 of 6 other sourced functions in this slot have the name)
-// sub_1408a4d10: cloned from sub_1408940d0 (same instruction shape; address references re-pointed by shapeclone.py)
 unsigned int CombatPathT_Generic_FindHideCover_Standard_None::RefreshTargetRef_1408a4d10() {
     SKD_FN(1408a4d10);
     ObjRel guard;  // src: GUESS (medium) (scope guard releasing obj on exit)
@@ -294,7 +293,6 @@ void* CombatPathT_Generic_FindHideCover_Standard_None::CloneCombatPathingRequest
     return this->request;
 }
 // sub_1408a5080  name: CombatPathT<CombatPathRequestGeneric<CombatPathingGoalPolicyFindHideCover,CombatPathingSearchPolicyStandard>,CombatPathDestinationNone>::`scalar deleting destructor'  // src: LE_MAP (??_G?$CombatPathT@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyFindHideCover@@VCombatPathingSearchPolicyStandard@@@@VCombatPathDestinationNone@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$CombatPathT@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyFindHideCover@@VCombatPathingSearchPolicyStandard@@@@VCombatPathDestinationNone@@)
-// sub_1408a5080: object teardown; releases refcounted members at +0x38/+0x40, base dtor, optional delete(0x60).
 unsigned long long* CombatPathT_Generic_FindHideCover_Standard_None::Destruct_1408a5080(char deleteSelf /* src: GUESS (high) */) {
     SKD_FN(1408a5080);
     // reset the vtable to the derived class before running base teardown

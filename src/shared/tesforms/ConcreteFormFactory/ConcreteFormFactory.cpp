@@ -1449,9 +1449,6 @@ extern "C" char DAT_1418d9588[];
 extern "C" char DAT_1418d95a0[];
 
 // sub_140154580  name: ConcreteFormFactory<ScrollItem,23>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IFormFactory; the name our header has for it from CommonLib; LE: Create)
-// sub_140154580 -- ScrollItem factory: new ScrollItem() via the MemoryManager (null-checked):
-// SpellItem base (OOL ctor) + model/destructible/pickup/weight/value components, 11 vtables,
-// formType 0x17, then the scroll init sub_1401551d0.
 TESForm* ConcreteFormFactory::CreateImpl_ScrollItem() {
     SKD_FN(140154580);
     return (TESForm*)(new ScrollItemT());
@@ -1472,7 +1469,7 @@ void** ConcreteFormFactory::Destruct_ScrollItem() noexcept {
 }
 
 // sub_140154ef0  name: ConcreteFormFactory<SpellItem,22>::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of IFormFactory; 67 of 67 other sourced functions in this slot have the name)
-// sub_140154ef0: ConcreteFormFactory<SpellItem,22> dtor (vptr reset, base teardown, optional sized delete).
+// sub_140154ef0: Destroys the form factory; the caller's flag says whether its memory is freed too.
 ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_SpellItem(unsigned int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(140154ef0);
     return (ConcreteFormFactory*)((form_factory::Factory<22, ConcreteFormFactory_SpellItem_22_vftable>*)this)->DeletingDestructor(flags);
@@ -1487,7 +1484,6 @@ void** ConcreteFormFactory::Destruct_SpellItem() noexcept {
 }
 
 // sub_14024edc0  name: ConcreteFormFactory<TESRegion,58>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IFormFactory; the name our header has for it from CommonLib; LE: Create)
-// sub_14024edc0: allocate and initialise a TESRegion (0x50) with 0x18 and 0x10 sub-allocations.
 TESForm* ConcreteFormFactory::CreateImpl_TESRegion() {
     SKD_FN(14024edc0);
     Struct_14024edc0_region* region;  // src: GUESS (medium) (allocated 0x50-byte TESRegion)
@@ -1523,7 +1519,7 @@ TESForm* ConcreteFormFactory::CreateImpl_TESRegion() {
 }
 
 // sub_14024ef20  name: ConcreteFormFactory<TESRegion,58>::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of IFormFactory; 67 of 67 other sourced functions in this slot have the name)
-// Scalar deleting dtor for ConcreteFormFactory<TESRegion,58> (base IFormFactory); frees 0x10-byte object when a2&1.
+// Destroys the form factory; the caller's flag says whether its memory is freed too.
 ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_TESRegion(unsigned int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(14024ef20);
     return (ConcreteFormFactory*)((form_factory::Factory<58, ConcreteFormFactory_TESRegion_58_vftable>*)this)->DeletingDestructor(flags);
@@ -1554,7 +1550,6 @@ struct AddonNode_14025b540 : AddonBound_14025b540 {
 }
 
 // sub_14025b540  name: ConcreteFormFactory<BGSAddonNode,94>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IFormFactory; the name our header has for it from CommonLib; LE: Create)
-// Allocates and constructs a 0x80-byte BGSAddonNode-style object; returns it or null.
 // body: MUDCRAB (unmapped/support/BGSAddonNode_25b540.cpp)
 TESForm* ConcreteFormFactory::CreateImpl_BGSAddonNode() throw(...) {
     SKD_FN(14025b540);
@@ -1562,7 +1557,7 @@ TESForm* ConcreteFormFactory::CreateImpl_BGSAddonNode() throw(...) {
 }
 
 // sub_14025b620  name: ConcreteFormFactory<BGSAddonNode,94>::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of IFormFactory; 67 of 67 other sourced functions in this slot have the name)
-// sub_14025b620: IFormFactory-derived ctor (vptr chain, base init 0x5E), optional free(this,0x10) when flag bit0 set.
+// sub_14025b620: Destroys the form factory; the caller's flag says whether its memory is freed too.
 ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_BGSAddonNode(unsigned int flag /* src: GUESS (low) (bit0 tested as a flags byte) */) noexcept {
     SKD_FN(14025b620);
     return (ConcreteFormFactory*)((form_factory::Factory<94, ConcreteFormFactory_BGSAddonNode_94_vftable>*)this)->DeletingDestructor(flag);
@@ -1577,7 +1572,6 @@ void** ConcreteFormFactory::Destruct_BGSAddonNode() noexcept {
 }
 
 // sub_14025c1e0  name: ConcreteFormFactory<BGSApparatus,33>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IFormFactory; the name our header has for it from CommonLib; LE: Create)
-// Allocates and constructs a 0x120-byte BGSApparatus-style object via the MM singleton; returns it or 0.
 TESForm* ConcreteFormFactory::CreateImpl_BGSApparatus() {
     SKD_FN(14025c1e0);
     // MemoryManager::GetThreadScrapHeap allocation of 0x120 bytes, no alignment
@@ -1612,7 +1606,6 @@ ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_BGSApparatus(unsigned int
 }
 
 // sub_14025cbe0  name: ConcreteFormFactory<BGSArtObject,125>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IFormFactory; the name our header has for it from CommonLib; LE: Create)
-// sub_14025cbe0: lazy-init guard, allocate 0x70-byte BGSArtObject, construct base + sub-object, set vtables/fields.
 TESForm* ConcreteFormFactory::CreateImpl_BGSArtObject() {
     SKD_FN(14025cbe0);
     // Object shares the TESBoundObject base layout (formType at 0x1A).
@@ -1644,7 +1637,6 @@ void** ConcreteFormFactory::Destruct_BGSArtObject() noexcept {
 }
 
 // sub_14025dbb0  name: ConcreteFormFactory<BGSConstructibleObject,49>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IFormFactory; the name our header has for it from CommonLib; LE: Create)
-// sub_14025dbb0: lazily inits allocator, allocates 0x58-byte BGSConstructibleObject, constructs it, returns it (or 0).
 TESForm* ConcreteFormFactory::CreateImpl_BGSConstructibleObject() {
     SKD_FN(14025dbb0);
     BGSConstructibleObject* object = (BGSConstructibleObject*)MemoryManager::Instance().Allocate(0x58, 0, false);  // src: GUESS (medium)
@@ -1691,7 +1683,6 @@ struct BGSDebris : TESForm_Base {
 }  // namespace made
 
 // sub_14025e870  name: ConcreteFormFactory<BGSDebris,88>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IFormFactory; the name our header has for it from CommonLib; LE: Create)
-// Allocates and initializes a BGSDebris object (0x38 bytes) from the global MM singleton; returns it or null.
 TESForm* ConcreteFormFactory::CreateImpl_BGSDebris() {
     SKD_FN(14025e870);
     return (TESForm*)new made::BGSDebris;
@@ -1711,7 +1702,7 @@ ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_BGSExplosion(unsigned int
 }
 
 // sub_140261c80  name: ConcreteFormFactory<BGSHazard,51>::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of IFormFactory; 67 of 67 other sourced functions in this slot have the name)
-// Scalar-deleting ctor for ConcreteFormFactory<BGSHazard,51>: set vptrs, base init, optional sized free.
+// Destroys the form factory; the caller's flag says whether its memory is freed too.
 ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_BGSHazard(unsigned int deleteFlags /* src: GUESS (medium) */) noexcept {
     SKD_FN(140261c80);
     return (ConcreteFormFactory*)((form_factory::Factory<51, ConcreteFormFactory_BGSHazard_51_vftable>*)this)->DeletingDestructor(deleteFlags);
@@ -1725,28 +1716,26 @@ TESForm* ConcreteFormFactory::CreateImpl_BGSLensFlare() {
 }
 
 // sub_1402628d0  name: ConcreteFormFactory<BGSLensFlare,135>::~ConcreteFormFactory  // src: GUESS (confidence: medium) (Sets vtables, calls a base teardown with 0x87, then frees self with size 0x10 when flags bit 0 is se)
-// sub_1402628d0: IFormFactory/ConcreteFormFactory<BGSLensFlare,135> ctor with optional scalar delete (flag bit 0)
+// sub_1402628d0: Destroys the form factory; the caller's flag says whether its memory is freed too.
 ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_BGSLensFlare(unsigned int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(1402628d0);
     return (ConcreteFormFactory*)((form_factory::Factory<135, ConcreteFormFactory_BGSLensFlare_135_vftable>*)this)->DeletingDestructor(flags);
 }
 
 // sub_1402636c0  name: ConcreteFormFactory<BGSVolumetricLighting,137>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IFormFactory; the name our header has for it from CommonLib; LE: Create)
-// Allocating ctor: MemoryManager alloc 0x50, base form ctor, member ctor at +0x20, set vtable and form type 0x89.
 TESForm* ConcreteFormFactory::CreateImpl_BGSVolumetricLighting() {
     SKD_FN(1402636c0);
     return (TESForm*)(new Obj());
 }
 
 // sub_140263760  name: ConcreteFormFactory<BGSVolumetricLighting,137>::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of IFormFactory; 67 of 67 other sourced functions in this slot have the name)
-// sub_140263760: ConcreteFormFactory<BGSVolumetricLighting,137> ctor / scalar deleting dtor
+// sub_140263760: Destroys the form factory; the caller's flag says whether its memory is freed too.
 ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_BGSVolumetricLighting(unsigned int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(140263760);
     return (ConcreteFormFactory*)((form_factory::Factory<137, ConcreteFormFactory_BGSVolumetricLighting_137_vftable>*)this)->DeletingDestructor(flags);
 }
 
 // sub_140263d80  name: ConcreteFormFactory<BGSMovableStatic,36>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IFormFactory; the name our header has for it from CommonLib; LE: Create)
-// sub_140263d80: lazily allocates and initialises a 0xB0-byte BGSMovableStatic-type object (TESFullName base); returns obj+0x20 or 0.
 TESForm* ConcreteFormFactory::CreateImpl_BGSMovableStatic() {
     SKD_FN(140263d80);
     BGSMovableStatic* obj;  // src: GUESS (medium) allocated 0xB0-byte object
@@ -1777,10 +1766,6 @@ ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_BGSMovableStatic(unsigned
 }
 
 // sub_140264530  name: ConcreteFormFactory<BGSOutfit,124>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IFormFactory; the name our header has for it from CommonLib; LE: Create)
-// sub_140264530 -- OTFT ConcreteFormFactory::CreateImpl_ScrollItem (factory vtbl[1]): allocate a 0x38-byte
-// BGSOutfit from the MemoryManager, run the TESForm base ctor, stamp vtbl_14180e338, construct
-// the BSTArray<formID> at +0x20 (allocator part + base part, whole-array dtor on unwind), run
-// the form's init hook and set the form type byte (+0x1a) to 0x7c ('OTFT'). Null on alloc failure.
 TESForm* ConcreteFormFactory::CreateImpl_BGSOutfit() {
     SKD_FN(140264530);
     return (TESForm*)(new Outfit());
@@ -1794,7 +1779,6 @@ ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_BGSOutfit(unsigned int fl
 }
 
 // sub_140264e60  name: ConcreteFormFactory<BGSProjectile,50>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IFormFactory; the name our header has for it from CommonLib; LE: Create)
-// Allocates and initializes a BGSProjectile (0x138 bytes) via the MM singleton; returns it or null.
 TESForm* ConcreteFormFactory::CreateImpl_BGSProjectile() {
     SKD_FN(140264e60);
     BGSProjectile* projectile;  // src: GUESS (medium) (allocated 0x138-byte form, layout not in headers)
@@ -1859,7 +1843,7 @@ TESForm* ConcreteFormFactory::CreateImpl_BGSProjectile() {
 }
 
 // sub_1402650f0  name: ConcreteFormFactory<BGSProjectile,50>::~ConcreteFormFactory  // src: GUESS (confidence: medium) (sets vtable twice, calls index-50 setup, conditionally deletes via flag bit0 scalar deleting dtor pa)
-// sub_1402650f0: ConcreteFormFactory<BGSProjectile,50> ctor (+ optional delete when flag bit0 set)
+// sub_1402650f0: Destroys the form factory; the caller's flag says whether its memory is freed too.
 ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_BGSProjectile(unsigned int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(1402650f0);
     return (ConcreteFormFactory*)((form_factory::Factory<50, ConcreteFormFactory_BGSProjectile_50_vftable>*)this)->DeletingDestructor(flags);
@@ -1880,14 +1864,13 @@ TESForm* ConcreteFormFactory::CreateImpl_BGSStaticCollection() {
 }
 
 // sub_140266930  name: ConcreteFormFactory<BGSStaticCollection,35>::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of IFormFactory; 67 of 67 other sourced functions in this slot have the name)
-// sub_140266930: ConcreteFormFactory<BGSStaticCollection,35> scalar deleting dtor (sized delete if flag&1)
+// sub_140266930: Destroys the form factory; the caller's flag says whether its memory is freed too.
 ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_BGSStaticCollection(unsigned int flags /* src: GUESS (high) */) noexcept {
     SKD_FN(140266930);
     return (ConcreteFormFactory*)((form_factory::Factory<35, ConcreteFormFactory_BGSStaticCollection_35_vftable>*)this)->DeletingDestructor(flags);
 }
 
 // sub_140266ef0  name: ConcreteFormFactory<BGSTalkingActivator,25>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IFormFactory; the name our header has for it from CommonLib; LE: Create)
-// sub_140266ef0: lazy-init MM singleton, allocate 0xD8-byte BGSTalkingActivator, construct it, return it or 0.
 TESForm* ConcreteFormFactory::CreateImpl_BGSTalkingActivator() {
     SKD_FN(140266ef0);
     // Init state 2 means the MemoryManager singleton is ready; otherwise run its one-time init.
@@ -1909,14 +1892,13 @@ TESForm* ConcreteFormFactory::CreateImpl_BGSTalkingActivator() {
 }
 
 // sub_140266fe0  name: ConcreteFormFactory<BGSTalkingActivator,25>::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of IFormFactory; 67 of 67 other sourced functions in this slot have the name)
-// sub_140266fe0: ConcreteFormFactory<BGSTalkingActivator,25> scalar dtor/ctor (conditional free, size 0x10)
+// sub_140266fe0: Destroys the form factory; the caller's flag says whether its memory is freed too.
 ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_BGSTalkingActivator(unsigned int freeSelf /* src: GUESS (medium) */) noexcept {
     SKD_FN(140266fe0);
     return (ConcreteFormFactory*)((form_factory::Factory<25, ConcreteFormFactory_BGSTalkingActivator_25_vftable>*)this)->DeletingDestructor(freeSelf);
 }
 
 // sub_140268480  name: ConcreteFormFactory<TESAmmo,42>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IFormFactory; the name our header has for it from CommonLib; LE: Create)
-// sub_140268480: TESAmmo factory constructor (allocates 0x128 bytes and initializes TESAmmo)
 TESForm* ConcreteFormFactory::CreateImpl_TESAmmo() {
     SKD_FN(140268480);
     return (TESForm*)(new Obj268480());
@@ -1943,7 +1925,6 @@ ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_TESCombatStyle(unsigned i
 }
 
 // sub_14026a8d0  name: ConcreteFormFactory<TESEffectShader,85>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IFormFactory; the name our header has for it from CommonLib; LE: Create)
-// Allocates and constructs a 0x220-byte effect-shader object via the MM singleton; returns it or null.
 TESForm* ConcreteFormFactory::CreateImpl_TESEffectShader() {
     SKD_FN(14026a8d0);
     ScopeGuard g;
@@ -1976,7 +1957,6 @@ ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_TESEffectShader(unsigned 
 }
 
 // sub_14026d2d0  name: ConcreteFormFactory<TESEffectShader,85>::~ConcreteFormFactory  // src: GUESS (confidence: medium) (resets vptr to derived then base, calls sub_1401e2e400x55 teardown, returns self)
-// sub_14026d2d0: ConcreteFormFactory<TESEffectShader,85> teardown; resets vptr, calls sub_1401e2e40(0x55), sets IFormFactory vptr.
 void* ConcreteFormFactory::Destruct_TESEffectShader() noexcept {
     SKD_FN(14026d2d0);
     ((form_factory::Factory<85, ConcreteFormFactory_TESEffectShader_85_vftable>*)this)->~Factory();
@@ -1984,7 +1964,6 @@ void* ConcreteFormFactory::Destruct_TESEffectShader() noexcept {
 }
 
 // sub_14026d5b0  name: ConcreteFormFactory<TESFlora,39>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IFormFactory; the name our header has for it from CommonLib; LE: Create)
-// Allocates and constructs a TESFlora object (0xE8 bytes) via the MM singleton; returns it or null.
 TESForm* ConcreteFormFactory::CreateImpl_TESFlora() {
     SKD_FN(14026d5b0);
     // One-time MM singleton init guard
@@ -2015,24 +1994,19 @@ ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_TESFlora(unsigned int fla
 }
 
 // sub_14026dd40  name: ConcreteFormFactory<TESFurniture,40>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IFormFactory; the name our header has for it from CommonLib; LE: Create)
-// sub_14026dd40 -- TESFurniture factory Create: allocate a 0xf0-byte TESFurniture, run the
-// TESBoundObject-chain base ctor, stamp the six per-base vtables (+0x00/0x30/0x40/0x78/0x88/0x90),
-// construct the BSTArray at +0xc8, init the workbench-type fields (+0xe0 = 0xff00, +0xe4 = 0,
-// +0xe8 = 0), set form type 0x28 ('FURN'), run the post-init hook and the TESForm init(1).
 TESForm* ConcreteFormFactory::CreateImpl_TESFurniture() {
     SKD_FN(14026dd40);
     return (TESForm*)(new Furniture());
 }
 
 // sub_14026de80  name: ConcreteFormFactory<TESFurniture,40>::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of IFormFactory; 67 of 67 other sourced functions in this slot have the name)
-// Scalar deleting dtor for ConcreteFormFactory<TESFurniture,40>: vtable set, sized free(0x28), optional free(this,0x10) on flags&1.
+// Destroys the form factory; the caller's flag says whether its memory is freed too.
 ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_TESFurniture(unsigned int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(14026de80);
     return (ConcreteFormFactory*)((form_factory::Factory<40, ConcreteFormFactory_TESFurniture_40_vftable>*)this)->DeletingDestructor(flags);
 }
 
 // sub_140270120  name: ConcreteFormFactory<TESGrass,37>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IFormFactory; the name our header has for it from CommonLib; LE: Create)
-// sub_140270120: lazily allocates and constructs a TESGrass object (0x78 bytes), returns it or null.
 TESForm* ConcreteFormFactory::CreateImpl_TESGrass() {
     SKD_FN(140270120);
     // Run the one-time init guard before the first allocation.
@@ -2059,14 +2033,13 @@ TESForm* ConcreteFormFactory::CreateImpl_TESGrass() {
 }
 
 // sub_140270210  name: ConcreteFormFactory<TESGrass,37>::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of IFormFactory; 67 of 67 other sourced functions in this slot have the name)
-// sub_140270210: ConcreteFormFactory<TESGrass,37> scalar deleting dtor (vptr set, base call, optional free of 0x10 bytes)
+// sub_140270210: Destroys the form factory; the caller's flag says whether its memory is freed too.
 ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_TESGrass(unsigned int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(140270210);
     return (ConcreteFormFactory*)((form_factory::Factory<37, ConcreteFormFactory_TESGrass_37_vftable>*)this)->DeletingDestructor(flags);
 }
 
 // sub_140270aa0  name: ConcreteFormFactory<TESKey,45>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IFormFactory; the name our header has for it from CommonLib; LE: Create)
-// sub_140270aa0: allocate and construct a TESKey-style object (0x100 bytes), init vtables, finalize.
 TESForm* ConcreteFormFactory::CreateImpl_TESKey() {
     SKD_FN(140270aa0);
     TESObjectMISC* obj;  // src: GUESS (medium) newly allocated 0x100-byte object
@@ -2101,7 +2074,6 @@ ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_TESKey(unsigned int flags
 }
 
 // sub_140271020  name: ConcreteFormFactory<TESLevCharacter,44>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IFormFactory; the name our header has for it from CommonLib; LE: Create)
-// sub_140271020: lazily init MM singleton, allocate 0x90-byte TESLevCharacter, construct sub-objects, set vtables, init.
 TESForm* ConcreteFormFactory::CreateImpl_TESLevCharacter() {
     SKD_FN(140271020);
     TESLevCharacter* levChar;  // src: GUESS (medium)
@@ -2128,7 +2100,6 @@ ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_TESLevCharacter(unsigned 
 }
 
 // sub_1402719c0  name: ConcreteFormFactory<TESLevItem,53>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IFormFactory; the name our header has for it from CommonLib; LE: Create)
-// Allocates and constructs a TESLevItem (0x58 bytes); returns the object or null.
 TESForm* ConcreteFormFactory::CreateImpl_TESLevItem() {
     SKD_FN(1402719c0);
     TESBoundObject* levItem = (TESBoundObject*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium)
@@ -2152,7 +2123,6 @@ ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_TESLevItem(unsigned int s
 }
 
 // sub_140272280  name: ConcreteFormFactory<TESLevSpell,82>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IFormFactory; the name our header has for it from CommonLib; LE: Create)
-// Allocates and constructs a TESLevSpell-style object (0x58 bytes) via the MemoryManager; returns it or null.
 TESForm* ConcreteFormFactory::CreateImpl_TESLevSpell() {
     SKD_FN(140272280);
     TESLevSpell* levSpell = (TESLevSpell*)MemoryManager::Instance().Allocate(0x58, 0, false);  // src: GUESS (medium)
@@ -2175,17 +2145,13 @@ ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_TESLevSpell(unsigned int 
 }
 
 // sub_1402734d0  name: ConcreteFormFactory<TESObjectLIGH,31>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IFormFactory; the name our header has for it from CommonLib; LE: Create)
-// sub_1402734d0 -- TESObjectLIGH factory Create: allocate a 0x130-byte TESObjectLIGH, run the base
-// ctor chain, then construct each embedded component in order (TESFullName @0x30 with its
-// BSFixedString @0x38, @0x40, @0x78, @0x88, @0xa0, @0xb0, @0xc0, @0xd0), stamp the nine per-base
-// vtables and the default light data (radius/fade defaults, form type 0x1f 'LIGH').
 TESForm* ConcreteFormFactory::CreateImpl_TESObjectLIGH() {
     SKD_FN(1402734d0);
     return (TESForm*)(new Light());
 }
 
 // sub_1402736d0  name: ConcreteFormFactory<TESObjectLIGH,31>::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of IFormFactory; 67 of 67 other sourced functions in this slot have the name)
-// sub_1402736d0: scalar deleting dtor for ConcreteFormFactory<TESObjectLIGH,31>; optionally frees storage (size 0x10).
+// sub_1402736d0: Destroys the form factory; the caller's flag says whether its memory is freed too.
 ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_TESObjectLIGH(unsigned int flags) noexcept {
     SKD_FN(1402736d0);
     return (ConcreteFormFactory*)((form_factory::Factory<31, ConcreteFormFactory_TESObjectLIGH_31_vftable>*)this)->DeletingDestructor(flags);
@@ -2200,8 +2166,6 @@ void** ConcreteFormFactory::Destruct_TESObjectLIGH() noexcept {
 }
 
 // sub_140279320  name: ConcreteFormFactory<TESObjectACTI,24>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IFormFactory; the name our header has for it from CommonLib; LE: Create)
-// Promoted from drafts/shared/tesforms/ConcreteFormFactory: vtables renamed DAT_ -> vtbl_ (they linked as plain data names).
-// Allocates and constructs a TESObjectACTI-derived object (0xC8 bytes); returns it or null.
 TESForm* ConcreteFormFactory::CreateImpl_TESObjectACTI() {
     SKD_FN(140279320);
     TESBoundAnimObject* alloc = (TESBoundAnimObject*)MemoryManager::Instance().Allocate(0xC8, 0, 0);  // src: GUESS (medium)
@@ -2233,7 +2197,7 @@ TESForm* ConcreteFormFactory::CreateImpl_TESObjectACTI() {
 }
 
 // sub_140279490  name: ConcreteFormFactory<TESObjectACTI,24>::~ConcreteFormFactory  // src: GUESS (confidence: medium) (scalar deleting dtor, frees 0x10 bytes when bit 0 of flags is set)
-// ConcreteFormFactory<TESObjectACTI,24> ctor/scalar-deleting dtor: reset vtables, base init, optional free (size 0x10).
+// Destroys the form factory; the caller's flag says whether its memory is freed too.
 ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_TESObjectACTI(unsigned int deleteFlags /* src: GUESS (medium) */) noexcept {
     SKD_FN(140279490);
     return (ConcreteFormFactory*)((form_factory::Factory<24, ConcreteFormFactory_TESObjectACTI_24_vftable>*)this)->DeletingDestructor(deleteFlags);
@@ -2248,7 +2212,6 @@ void** ConcreteFormFactory::Destruct_TESObjectACTI() noexcept {
 }
 
 // sub_14027b410  name: ConcreteFormFactory<TESObjectANIO,83>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IFormFactory; the name our header has for it from CommonLib; LE: Create)
-// Allocates and initializes a TESObjectANIO-style 0x68-byte object; returns it or null.
 TESForm* ConcreteFormFactory::CreateImpl_TESObjectANIO() {
     SKD_FN(14027b410);
     TESObjectANIO* anio = (TESObjectANIO*)MemoryManager::Instance().Allocate(0x68, 0, false);  // src: GUESS (medium)
@@ -2281,14 +2244,13 @@ ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_TESObjectANIO(unsigned in
 }
 
 // sub_14027bb90  name: ConcreteFormFactory<TESObjectARMA,102>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IFormFactory; the name our header has for it from CommonLib; LE: Create)
-// sub_14027bb90: TESObjectARMA factory constructor (allocates 0x178 bytes and initializes TESObjectARMA)
 TESForm* ConcreteFormFactory::CreateImpl_TESObjectARMA() {
     SKD_FN(14027bb90);
     return (TESForm*)(new Obj27bb90());
 }
 
 // sub_14027bd60  name: ConcreteFormFactory<TESObjectARMA,102>::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of IFormFactory; 67 of 67 other sourced functions in this slot have the name)
-// sub_14027bd60: ConcreteFormFactory<TESObjectARMA,102> scalar deleting dtor (vtable reset, base teardown, optional free of 0x10 bytes)
+// sub_14027bd60: Destroys the form factory; the caller's flag says whether its memory is freed too.
 ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_TESObjectARMA(unsigned int deleteFlags /* src: GUESS (medium) */) noexcept {
     SKD_FN(14027bd60);
     return (ConcreteFormFactory*)((form_factory::Factory<102, ConcreteFormFactory_TESObjectARMA_102_vftable>*)this)->DeletingDestructor(deleteFlags);
@@ -2309,7 +2271,6 @@ ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_TESObjectARMO(unsigned in
 }
 
 // sub_14027f1d0  name: ConcreteFormFactory<TESObjectBOOK,27>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IFormFactory; the name our header has for it from CommonLib; LE: Create)
-// sub_14027f1d0: allocate and construct a TESObjectBOOK (0x138 bytes); returns object or null.
 TESForm* ConcreteFormFactory::CreateImpl_TESObjectBOOK() {
     SKD_FN(14027f1d0);
     TESObjectBOOK* book = (TESObjectBOOK*)MemoryManager::Instance().Allocate(0x138, 0, false);  // src: GUESS (medium)
@@ -2349,15 +2310,13 @@ TESForm* ConcreteFormFactory::CreateImpl_TESObjectBOOK() {
 }
 
 // sub_14027f3d0  name: ConcreteFormFactory<TESObjectBOOK,27>::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of IFormFactory; 67 of 67 other sourced functions in this slot have the name)
-// sub_14027f3d0: ConcreteFormFactory<TESObjectBOOK,27> scalar deleting dtor (vtable reset, teardown, optional free of 0x10 bytes)
+// sub_14027f3d0: Destroys the form factory; the caller's flag says whether its memory is freed too.
 ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_TESObjectBOOK(unsigned int freeFlag /* src: GUESS (medium) */) noexcept {
     SKD_FN(14027f3d0);
     return (ConcreteFormFactory*)((form_factory::Factory<27, ConcreteFormFactory_TESObjectBOOK_27_vftable>*)this)->DeletingDestructor(freeFlag);
 }
 
 // sub_1402810f0  name: ConcreteFormFactory<TESObjectCONT,28>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IFormFactory; the name our header has for it from CommonLib; LE: Create)
-// Promoted from drafts/shared/tesforms/ConcreteFormFactory: vtables renamed DAT_ -> vtbl_ (they linked as plain data names).
-// Allocates and constructs a 0xD0-byte object (ctor chain + vtable stores) via the MM singleton; returns it or null.
 TESForm* ConcreteFormFactory::CreateImpl_TESObjectCONT() {
     SKD_FN(1402810f0);
     // one-time init of the MM singleton (state 2 = ready)
@@ -2386,16 +2345,13 @@ TESForm* ConcreteFormFactory::CreateImpl_TESObjectCONT() {
 }
 
 // sub_140281260  name: ConcreteFormFactory<TESObjectCONT,28>::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of IFormFactory; 67 of 67 other sourced functions in this slot have the name)
-// Scalar deleting dtor for ConcreteFormFactory<TESObjectCONT,28>: resets vptrs, frees 0x1C block, optionally frees object (size 0x10).
+// Destroys the form factory; the caller's flag says whether its memory is freed too.
 ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_TESObjectCONT(unsigned int deleteFlags /* src: GUESS (medium) */) noexcept {
     SKD_FN(140281260);
     return (ConcreteFormFactory*)((form_factory::Factory<28, ConcreteFormFactory_TESObjectCONT_28_vftable>*)this)->DeletingDestructor(deleteFlags);
 }
 
 // sub_140282560  name: ConcreteFormFactory<TESObjectDOOR,29>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IFormFactory; the name our header has for it from CommonLib; LE: Create)
-// sub_140282560 -- TESObjectDOOR factory Create: allocate 0xd0 bytes from the game heap and construct a
-// TESObjectDOOR (TESBoundAnimObject base, TESFullName at +0x30, TESModel at +0x40, TESDestructibleForm at +0x78,
-// sound-form pair at +0x88, BSTArray<> at +0xb8), set form-type byte 0x1d (DOOR). Returns null on alloc failure.
 TESForm* ConcreteFormFactory::CreateImpl_TESObjectDOOR() {
     SKD_FN(140282560);
     return (TESForm*)(new Door());
@@ -2416,23 +2372,19 @@ void** ConcreteFormFactory::Destruct_TESObjectDOOR() noexcept {
 }
 
 // sub_140286410  name: ConcreteFormFactory<TESObjectMISC,32>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IFormFactory; the name our header has for it from CommonLib; LE: Create)
-// sub_140286410: TESObjectMISC_tu factory (0x100 bytes)
 TESForm* ConcreteFormFactory::CreateImpl_TESObjectMISC() {
     SKD_FN(140286410);
     return (TESForm*)(new TESObjectMISC_tu());
 }
 
 // sub_1402865d0  name: ConcreteFormFactory<TESObjectMISC,32>::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of IFormFactory; 67 of 67 other sourced functions in this slot have the name)
-// sub_1402865d0: scalar deleting dtor for ConcreteFormFactory<TESObjectMISC_tu,32>; frees with size 0x10 if flags&1.
+// sub_1402865d0: Destroys the form factory; the caller's flag says whether its memory is freed too.
 ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_TESObjectMISC(unsigned int flags) noexcept {
     SKD_FN(1402865d0);
     return (ConcreteFormFactory*)((form_factory::Factory<32, ConcreteFormFactory_TESObjectMISC_32_vftable>*)this)->DeletingDestructor(flags);
 }
 
 // sub_140287140  name: ConcreteFormFactory<TESObjectSTAT,34>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IFormFactory; the name our header has for it from CommonLib; LE: Create)
-// sub_140287140 -- TESObjectSTAT factory Create: allocate 0x80 bytes from the game heap and construct a
-// TESObjectSTAT (TESBoundObject-derived base at +0, TESModel at +0x30); sets +0x68 = 90.0f, +0x70 = 0,
-// +0x78/+0x79/+0x7b = 0, form-type byte +0x1a = 0x22 (STAT). Returns null on alloc failure.
 TESForm* ConcreteFormFactory::CreateImpl_TESObjectSTAT() {
     SKD_FN(140287140);
     return (TESForm*)(new Stat());
@@ -2446,7 +2398,6 @@ ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_TESObjectSTAT(unsigned in
 }
 
 // sub_140287a00  name: ConcreteFormFactory<TESObjectTREE,38>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IFormFactory; the name our header has for it from CommonLib; LE: Create)
-// Allocates and constructs a 0xC8-byte TESObjectTREE-style object with default float fields; returns it or null.
 TESForm* ConcreteFormFactory::CreateImpl_TESObjectTREE() {
     SKD_FN(140287a00);
     // Raw object block; the TESBoundObject base sits at offset 0.
@@ -2483,7 +2434,7 @@ TESForm* ConcreteFormFactory::CreateImpl_TESObjectTREE() {
 }
 
 // sub_140287ba0  name: ConcreteFormFactory<TESObjectTREE,38>::~ConcreteFormFactory  // src: EXE (stores the vtables ConcreteFormFactory<TESObjectTREE,38> -> IFormFactory into its object in this order (RTTI))
-// Scalar deleting dtor for ConcreteFormFactory<TESObjectTREE,38>; frees 0x10-byte object when flag bit0 set.
+// Destroys the form factory; the caller's flag says whether its memory is freed too.
 ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_TESObjectTREE(unsigned int flags /* src: GUESS (high) */) noexcept {
     SKD_FN(140287ba0);
     return (ConcreteFormFactory*)((form_factory::Factory<38, ConcreteFormFactory_TESObjectTREE_38_vftable>*)this)->DeletingDestructor(flags);
@@ -2504,7 +2455,6 @@ ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_TESObjectWEAP(int flags /
 }
 
 // sub_14028eab0  name: ConcreteFormFactory<TESSoulGem,52>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IFormFactory; the name our header has for it from CommonLib; LE: Create)
-// sub_14028eab0: TESSoulGem allocate + construct (0x110 bytes), returns object or null.
 TESForm* ConcreteFormFactory::CreateImpl_TESSoulGem() {
     SKD_FN(14028eab0);
     TESSoulGem* soulGem = (TESSoulGem*)MemoryManager::Instance().Allocate(0x110, 0, false);  // src: GUESS (medium)
@@ -2537,23 +2487,19 @@ ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_TESSoulGem(unsigned int f
 }
 
 // sub_14028f2b0  name: ConcreteFormFactory<BGSEncounterZone,103>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IFormFactory; the name our header has for it from CommonLib; LE: Create)
-// sub_14028f2b0 -- BGSEncounterZone (ECZN) factory Create: allocate 0x48 bytes from the game heap, run the
-// TESForm base ctor sub_1401e3020, install the BGSEncounterZone vtable, zero +0x20..+0x47 and set form-type
-// byte +0x1a = 0x67. Returns null on alloc failure.
 TESForm* ConcreteFormFactory::CreateImpl_BGSEncounterZone() {
     SKD_FN(14028f2b0);
     return (TESForm*)(new Ecz());
 }
 
 // sub_14028f380  name: ConcreteFormFactory<BGSEncounterZone,103>::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of IFormFactory; 67 of 67 other sourced functions in this slot have the name)
-// sub_14028f380: scalar deleting dtor for ConcreteFormFactory<BGSEncounterZone,103>; frees 0x10 bytes if flag bit0 set.
+// sub_14028f380: Destroys the form factory; the caller's flag says whether its memory is freed too.
 ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_BGSEncounterZone(unsigned int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(14028f380);
     return (ConcreteFormFactory*)((form_factory::Factory<103, ConcreteFormFactory_BGSEncounterZone_103_vftable>*)this)->DeletingDestructor(flags);
 }
 
 // sub_140295300  name: ConcreteFormFactory<BGSLightingTemplate,108>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IFormFactory; the name our header has for it from CommonLib; LE: Create)
-// sub_140295300: allocate and initialise a BGSLightingTemplate (0xA0 bytes); returns object or null.
 long long ConcreteFormFactory::CreateImpl_BGSLightingTemplate() {
     SKD_FN(140295300);
     BGSLightingTemplate* alloc = (BGSLightingTemplate*)MemoryManager::Instance().Allocate(0xA0, 0, 0);  // src: GUESS (high)
@@ -2589,7 +2535,6 @@ ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_BGSLightingTemplate(unsig
 }
 
 // sub_140297de0  name: ConcreteFormFactory<BGSLocation,104>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IFormFactory; the name our header has for it from CommonLib; LE: Create)
-// sub_140297de0: allocate and construct a 0xF0-byte BGSLocation-derived object; returns it or 0.
 TESForm* ConcreteFormFactory::CreateImpl_BGSLocation() {
     SKD_FN(140297de0);
     // 0xF0-byte object from the MemoryManager; null means allocation failed.
@@ -2630,7 +2575,7 @@ TESForm* ConcreteFormFactory::CreateImpl_BGSLocation() {
 }
 
 // sub_140297fa0  name: ConcreteFormFactory<BGSLocation,104>::~ConcreteFormFactory  // src: EXE (stores the vtables ConcreteFormFactory<BGSLocation,104> -> IFormFactory into its object in this order (RTTI))
-// sub_140297fa0: ConcreteFormFactory<BGSLocation,104> ctor; sets vptrs, calls sub_1401e2e40(0x68), optional sub_1415a743c(this,0x10) if flags&1.
+// sub_140297fa0: Destroys the form factory; the caller's flag says whether its memory is freed too.
 ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_BGSLocation(unsigned int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(140297fa0);
     return (ConcreteFormFactory*)((form_factory::Factory<104, ConcreteFormFactory_BGSLocation_104_vftable>*)this)->DeletingDestructor(flags);
@@ -2650,7 +2595,7 @@ struct LocationRefTypeFactory14029e500 : FormFactoryBase14029e500 {
 }
 
 // sub_14029e500  name: ConcreteFormFactory<BGSLocationRefType,5>::`scalar deleting destructor'  // src: LE_MAP (??_G?$ConcreteFormFactory@VBGSLocationRefType@@$04@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$ConcreteFormFactory@VBGSLocationRefType@@$04)
-// ConcreteFormFactory<BGSLocationRefType,5> scalar deleting dtor (frees 0x10-byte block if flag bit0)
+// Destroys the form factory; the caller's flag says whether its memory is freed too.
 // body: MUDCRAB (skyrim_shared/forms/ConcreteFormFactory_BGSLocationRefType_5__29e500.cpp)
 ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_BGSLocationRefType(unsigned int flags /* src: GUESS (high) */) noexcept {
     SKD_FN(14029e500);
@@ -2658,7 +2603,6 @@ ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_BGSLocationRefType(unsign
 }
 
 // sub_14029e760  name: ConcreteFormFactory<BGSReferenceEffect,57>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IFormFactory; the name our header has for it from CommonLib; LE: Create)
-// sub_14029e760: once-guarded MM allocate of 0x38-byte BGSReferenceEffect, base ctor, set vtable/fields.
 TESForm* ConcreteFormFactory::CreateImpl_BGSReferenceEffect() {
     SKD_FN(14029e760);
     // Run the one-time init guard unless the flag already reads 2 (done).
@@ -2678,7 +2622,7 @@ TESForm* ConcreteFormFactory::CreateImpl_BGSReferenceEffect() {
 }
 
 // sub_14029e800  name: ConcreteFormFactory<BGSReferenceEffect,57>::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of IFormFactory; 67 of 67 other sourced functions in this slot have the name)
-// sub_14029e800: scalar deleting dtor for ConcreteFormFactory<BGSReferenceEffect,57>; frees 0x10 bytes when bit0 of a2 set.
+// sub_14029e800: Destroys the form factory; the caller's flag says whether its memory is freed too.
 ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_BGSReferenceEffect(unsigned int deleteFlags /* src: GUESS (medium) */) noexcept {
     SKD_FN(14029e800);
     return (ConcreteFormFactory*)((form_factory::Factory<57, ConcreteFormFactory_BGSReferenceEffect_57_vftable>*)this)->DeletingDestructor(deleteFlags);
@@ -2699,7 +2643,6 @@ ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_BGSShaderParticleGeometry
 }
 
 // sub_1402a5730  name: ConcreteFormFactory<TESClimate,55>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IFormFactory; the name our header has for it from CommonLib; LE: Create)
-// TESClimate allocating constructor (0x80-byte object): guarded MM alloc, base/member/array ctors, field init.
 TESForm* ConcreteFormFactory::CreateImpl_TESClimate() {
     SKD_FN(1402a5730);
     Climate* climate = new Climate();  // src: GUESS (medium) new instance being initialised
@@ -2720,7 +2663,6 @@ ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_TESClimate(unsigned int f
 }
 
 // sub_1402a5fb0  name: ConcreteFormFactory<TESImageSpace,89>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IFormFactory; the name our header has for it from CommonLib; LE: Create)
-// Allocates and initializes a TESImageSpace (0x70 bytes) via the MM allocator; returns it or null.
 long long* ConcreteFormFactory::CreateImpl_TESImageSpace() {
     SKD_FN(1402a5fb0);
     // Allocation size 0x70 is the TESImageSpace object size.
@@ -2751,7 +2693,7 @@ long long* ConcreteFormFactory::CreateImpl_TESImageSpace() {
 }
 
 // sub_1402a60d0  name: ConcreteFormFactory<TESImageSpace,89>::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of IFormFactory; 67 of 67 other sourced functions in this slot have the name)
-// sub_1402a60d0: ConcreteFormFactory<TESImageSpace,89> ctor with optional delete (flag bit 0)
+// sub_1402a60d0: Destroys the form factory; the caller's flag says whether its memory is freed too.
 ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_TESImageSpace(unsigned int flags) noexcept {
     SKD_FN(1402a60d0);
     return (ConcreteFormFactory*)((form_factory::Factory<89, ConcreteFormFactory_TESImageSpace_89_vftable>*)this)->DeletingDestructor(flags);
@@ -2780,7 +2722,6 @@ void* ConcreteFormFactory::Destruct_TESImageSpaceModifier() noexcept {
 }
 
 // sub_1402a8e90  name: ConcreteFormFactory<TESObjectLAND,72>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IFormFactory; the name our header has for it from CommonLib; LE: Create)
-// sub_1402a8e90: guarded one-time init, allocate 0x48-byte TESObjectLAND-like object, construct, set vtables/fields.
 long long ConcreteFormFactory::CreateImpl_TESObjectLAND() {
     SKD_FN(1402a8e90);
     TESObjectLAND* obj = (TESObjectLAND*)MemoryManager::Instance().Allocate(0x48, 0, false);  // src: GUESS (medium)
@@ -2820,7 +2761,7 @@ void** ConcreteFormFactory::Destruct_TESObjectLAND() noexcept {
 }
 
 // sub_1402b6690  name: ConcreteFormFactory<TESLandTexture,20>::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of IFormFactory; 67 of 67 other sourced functions in this slot have the name)
-// sub_1402b6690: ConcreteFormFactory<TESLandTexture,20> ctor; optional delete(this,16) when bit0 of flag set.
+// sub_1402b6690: Destroys the form factory; the caller's flag says whether its memory is freed too.
 ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_TESLandTexture(unsigned int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(1402b6690);
     return (ConcreteFormFactory*)((form_factory::Factory<20, ConcreteFormFactory_TESLandTexture_20_vftable>*)this)->DeletingDestructor(flags);
@@ -2891,7 +2832,7 @@ TESForm* ConcreteFormFactory::CreateImpl_TESWorldSpace() {
 }
 
 // sub_14030ac70  name: ConcreteFormFactory<TESWorldSpace,71>::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of IFormFactory; 67 of 67 other sourced functions in this slot have the name)
-// sub_14030ac70: ConcreteFormFactory<TESWorldSpace,71> dtor/scalar-delete body (flag bit0 -> free 0x10 bytes)
+// sub_14030ac70: Destroys the form factory; the caller's flag says whether its memory is freed too.
 ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_TESWorldSpace(unsigned int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(14030ac70);
     return (ConcreteFormFactory*)((form_factory::Factory<71, ConcreteFormFactory_TESWorldSpace_71_vftable>*)this)->DeletingDestructor(flags);
@@ -2906,23 +2847,19 @@ void** ConcreteFormFactory::Destruct_TESWorldSpace() noexcept {
 }
 
 // sub_140315790  name: ConcreteFormFactory<BGSAcousticSpace,16>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IFormFactory; the name our header has for it from CommonLib; LE: Create)
-// sub_140315790 - ASPC (BGSAcousticSpace) ConcreteFormFactory::CreateImpl_ScrollItem (factory vtbl[1]):
-// allocate 0x48 bytes from the game MemoryManager, run the TESForm base ctor, install the
-// BGSAcousticSpace vtable, form type 0x10, and clear the three tail members.
 TESForm* ConcreteFormFactory::CreateImpl_BGSAcousticSpace() {
     SKD_FN(140315790);
     return (TESForm*)(new Aspc);
 }
 
 // sub_140315840  name: ConcreteFormFactory<BGSAcousticSpace,16>::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of IFormFactory; 67 of 67 other sourced functions in this slot have the name)
-// sub_140315840: scalar deleting dtor for ConcreteFormFactory<BGSAcousticSpace,16>; optionally frees storage (sized delete, size 16).
+// sub_140315840: Destroys the form factory; the caller's flag says whether its memory is freed too.
 ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_BGSAcousticSpace(unsigned int flags) noexcept {
     SKD_FN(140315840);
     return (ConcreteFormFactory*)((form_factory::Factory<16, ConcreteFormFactory_BGSAcousticSpace_16_vftable>*)this)->DeletingDestructor(flags);
 }
 
 // sub_140315d90  name: ConcreteFormFactory<BGSCameraPath,97>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IFormFactory; the name our header has for it from CommonLib; LE: Create)
-// sub_140315d90: allocate and construct a BGSCameraPath (0x58 bytes) via the MM singleton; returns it or null.
 TESForm* ConcreteFormFactory::CreateImpl_BGSCameraPath() {
     SKD_FN(140315d90);
     TESForm* cameraPath = (TESForm*)MemoryManager::Instance().Allocate(0x58, 0, false);  // src: GUESS (medium)
@@ -2960,7 +2897,6 @@ void** ConcreteFormFactory::Destruct_BGSCameraPath() noexcept {
 }
 
 // sub_1403186c0  name: ConcreteFormFactory<BGSCameraShot,96>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IFormFactory; the name our header has for it from CommonLib; LE: Create)
-// sub_1403186c0: allocate and initialise a BGSCameraShot (0xC0 bytes); returns object or null.
 TESForm* ConcreteFormFactory::CreateImpl_BGSCameraShot() {
     SKD_FN(1403186c0);
     BGSCameraShot* shot = (BGSCameraShot*)MemoryManager::Instance().Allocate(0xC0, 0, 0);  // src: GUESS (medium)
@@ -2999,7 +2935,6 @@ ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_BGSCameraShot(unsigned in
 }
 
 // sub_14031a100  name: ConcreteFormFactory<BGSCollisionLayer,132>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IFormFactory; the name our header has for it from CommonLib; LE: Create)
-// BGSCollisionLayer object allocate + construct (sub_14031a100)
 TESForm* ConcreteFormFactory::CreateImpl_BGSCollisionLayer() {
     SKD_FN(14031a100);
     BGSCollisionLayer* layer = (BGSCollisionLayer*)MemoryManager::Instance().Allocate(0x60, 0, 0);  // src: GUESS (medium)
@@ -3050,7 +2985,6 @@ struct BGSFootstep : TESForm_Base {
 }  // namespace made
 
 // sub_14031c590  name: ConcreteFormFactory<BGSFootstep,110>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IFormFactory; the name our header has for it from CommonLib; LE: Create)
-// sub_14031c590: lazy MM init, allocate 0x30-byte BGSFootstep, construct, set vtable/fields, return it (or null).
 long long* ConcreteFormFactory::CreateImpl_BGSFootstep() {
     SKD_FN(14031c590);
     return (long long*)new made::BGSFootstep;
@@ -3071,14 +3005,13 @@ TESForm* ConcreteFormFactory::CreateImpl_BGSFootstepSet() {
 }
 
 // sub_14031cb80  name: ConcreteFormFactory<BGSFootstepSet,111>::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of IFormFactory; 67 of 67 other sourced functions in this slot have the name)
-// sub_14031cb80: ConcreteFormFactory<BGSFootstepSet,111> scalar dtor (vptr reset, optional free of 0x10 bytes)
+// sub_14031cb80: Destroys the form factory; the caller's flag says whether its memory is freed too.
 ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_BGSFootstepSet(unsigned int freeFlags /* src: GUESS (medium) */) noexcept {
     SKD_FN(14031cb80);
     return (ConcreteFormFactory*)((form_factory::Factory<111, ConcreteFormFactory_BGSFootstepSet_111_vftable>*)this)->DeletingDestructor(freeFlags);
 }
 
 // sub_14031d4a0  name: ConcreteFormFactory<BGSImpactData,100>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IFormFactory; the name our header has for it from CommonLib; LE: Create)
-// Allocates and initialises a BGSImpactData (0xB0 bytes) from the MM singleton; returns it or null.
 TESForm* ConcreteFormFactory::CreateImpl_BGSImpactData() {
     SKD_FN(14031d4a0);
     TESForm* rawMem = (TESForm*)MemoryManager::Instance().Allocate(0xB0, 0, 0);  // src: GUESS (high) (raw allocation result)
@@ -3110,7 +3043,7 @@ TESForm* ConcreteFormFactory::CreateImpl_BGSImpactData() {
 }
 
 // sub_14031d5c0  name: ConcreteFormFactory<BGSImpactData,100>::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of IFormFactory; 67 of 67 other sourced functions in this slot have the name)
-// sub_14031d5c0: IFormFactory/ConcreteFormFactory<BGSImpactData,100> dtor; if (a2&1) free this (size 0x10).
+// sub_14031d5c0: Destroys the form factory; the caller's flag says whether its memory is freed too.
 ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_BGSImpactData(unsigned int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(14031d5c0);
     return (ConcreteFormFactory*)((form_factory::Factory<100, ConcreteFormFactory_BGSImpactData_100_vftable>*)this)->DeletingDestructor(flags);
@@ -3146,7 +3079,6 @@ ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_BGSListForm(unsigned int 
 }
 
 // sub_140320d70  name: ConcreteFormFactory<BGSMaterialObject,126>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IFormFactory; the name our header has for it from CommonLib; LE: Create)
-// Allocates and constructs a 0xB8-byte BGSMaterialObject-derived record with default material params.
 TESForm* ConcreteFormFactory::CreateImpl_BGSMaterialObject() {
     SKD_FN(140320d70);
     BGSMaterialObject* record = (BGSMaterialObject*)MemoryManager::Instance().Allocate(0xB8, 0, false);  // src: GUESS (medium)
@@ -3177,21 +3109,20 @@ TESForm* ConcreteFormFactory::CreateImpl_BGSMaterialObject() {
 }
 
 // sub_140320ed0  name: ConcreteFormFactory<BGSMaterialObject,126>::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of IFormFactory; 67 of 67 other sourced functions in this slot have the name)
-// Scalar deleting dtor for ConcreteFormFactory<BGSMaterialObject,126>: reset vptrs, base teardown(0x7E), optional sized free.
+// Destroys the form factory; the caller's flag says whether its memory is freed too.
 ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_BGSMaterialObject(unsigned int flags /* src: GUESS (high) */) noexcept {
     SKD_FN(140320ed0);
     return (ConcreteFormFactory*)((form_factory::Factory<126, ConcreteFormFactory_BGSMaterialObject_126_vftable>*)this)->DeletingDestructor(flags);
 }
 
 // sub_140321fe0  name: ConcreteFormFactory<BGSMaterialType,99>::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of IFormFactory; 67 of 67 other sourced functions in this slot have the name)
-// sub_140321fe0: scalar deleting dtor for ConcreteFormFactory<BGSMaterialType,99> (flag bit0 => free 0x10-byte object)
+// sub_140321fe0: Destroys the form factory; the caller's flag says whether its memory is freed too.
 ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_BGSMaterialType(unsigned int flags /* src: GUESS (high) */) noexcept {
     SKD_FN(140321fe0);
     return (ConcreteFormFactory*)((form_factory::Factory<99, ConcreteFormFactory_BGSMaterialType_99_vftable>*)this)->DeletingDestructor(flags);
 }
 
 // sub_140322f30  name: ConcreteFormFactory<BGSMenuIcon,8>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IFormFactory; the name our header has for it from CommonLib; LE: Create)
-// sub_140322f30: lazily-initialised 0x30-byte object allocation with two vtable stores and flag byte +0x1a = 8; returns object or null.
 TESForm* ConcreteFormFactory::CreateImpl_BGSMenuIcon() {
     SKD_FN(140322f30);
     // Lazy one-time init of the allocator; state 2 means already initialised.
@@ -3214,7 +3145,6 @@ ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_BGSMenuIcon(unsigned int 
 }
 
 // sub_1403233e0  name: ConcreteFormFactory<BGSMessage,105>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IFormFactory; the name our header has for it from CommonLib; LE: Create)
-// Allocates and constructs a 0x68-byte BGSMessage-derived object at mm+0x68; returns it or null.
 TESForm* ConcreteFormFactory::CreateImpl_BGSMessage() {
     SKD_FN(1403233e0);
     TESForm* alloc;  // src: GUESS (medium)
@@ -3266,7 +3196,6 @@ struct BGSMusicTrackFormWrapper : TESForm_Base {
 }  // namespace made
 
 // sub_140326f50  name: ConcreteFormFactory<BGSMusicTrackFormWrapper,116>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IFormFactory; the name our header has for it from CommonLib; LE: Create)
-// Allocates and initializes a BGSMusicTrackFormWrapper (0x38 bytes) via the MM allocator; returns it or null.
 TESForm* ConcreteFormFactory::CreateImpl_BGSMusicTrackFormWrapper() {
     SKD_FN(140326f50);
     return (TESForm*)new made::BGSMusicTrackFormWrapper;
@@ -3280,7 +3209,7 @@ ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_BGSMusicTrackFormWrapper(
 }
 
 // sub_1403278c0  name: ConcreteFormFactory<BGSMusicType,109>::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of IFormFactory; 67 of 67 other sourced functions in this slot have the name)
-// sub_1403278c0: ConcreteFormFactory<BGSMusicType,109> ctor; if (flags&1) scalar-delete thunk(this,0x10)
+// sub_1403278c0: Destroys the form factory; the caller's flag says whether its memory is freed too.
 ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_BGSMusicType(unsigned int flags /* src: GUESS (high) */) noexcept {
     SKD_FN(1403278c0);
     return (ConcreteFormFactory*)((form_factory::Factory<109, ConcreteFormFactory_BGSMusicType_109_vftable>*)this)->DeletingDestructor(flags);
@@ -3301,7 +3230,6 @@ ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_BGSReverbParameters(unsig
 }
 
 // sub_140329070  name: ConcreteFormFactory<BGSSoundCategory,130>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IFormFactory; the name our header has for it from CommonLib; LE: Create)
-// Allocates and constructs a 0x58-byte BGSSoundCategory-derived object (sub_140329070).
 TESForm* ConcreteFormFactory::CreateImpl_BGSSoundCategory() {
     SKD_FN(140329070);
     BGSSoundCategory* category = 0;  // src: GUESS (medium) (returned allocation, the sound category object)
@@ -3327,7 +3255,7 @@ TESForm* ConcreteFormFactory::CreateImpl_BGSSoundCategory() {
 }
 
 // sub_140329170  name: ConcreteFormFactory<BGSSoundCategory,130>::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of IFormFactory; 67 of 67 other sourced functions in this slot have the name)
-// sub_140329170: ConcreteFormFactory<BGSSoundCategory,130> ctor; optional delete(this,0x10) when flag bit0 set.
+// sub_140329170: Destroys the form factory; the caller's flag says whether its memory is freed too.
 ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_BGSSoundCategory(unsigned int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(140329170);
     return (ConcreteFormFactory*)((form_factory::Factory<130, ConcreteFormFactory_BGSSoundCategory_130_vftable>*)this)->DeletingDestructor(flags);
@@ -3352,7 +3280,6 @@ struct SoundDescriptorBlock140329fe0 {
 }
 
 // sub_140329fe0  name: ConcreteFormFactory<BGSSoundDescriptorForm,128>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IFormFactory; the name our header has for it from CommonLib; LE: Create)
-// sub_140329fe0: lazy-init MM guard, allocate 0x30-byte BGSSoundDescriptorForm-like object, run base ctor, set vtables/flags.
 // body: MUDCRAB (leaves/EhCreateDerived1.cpp)
 TESForm* ConcreteFormFactory::CreateImpl_BGSSoundDescriptorForm() throw(...) {
     SKD_FN(140329fe0);
@@ -3360,7 +3287,7 @@ TESForm* ConcreteFormFactory::CreateImpl_BGSSoundDescriptorForm() throw(...) {
 }
 
 // sub_14032a090  name: ConcreteFormFactory<BGSSoundDescriptorForm,128>::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of IFormFactory; 67 of 67 other sourced functions in this slot have the name)
-// sub_14032a090: ConcreteFormFactory<BGSSoundDescriptorForm,128> scalar deleting dtor (vtable reset, optional free of 0x10 bytes)
+// sub_14032a090: Destroys the form factory; the caller's flag says whether its memory is freed too.
 ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_BGSSoundDescriptorForm(unsigned int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(14032a090);
     return (ConcreteFormFactory*)((form_factory::Factory<128, ConcreteFormFactory_BGSSoundDescriptorForm_128_vftable>*)this)->DeletingDestructor(flags);
@@ -3391,7 +3318,7 @@ TESForm* ConcreteFormFactory::CreateImpl_BGSSoundOutput() {
 }
 
 // sub_14032adf0  name: ConcreteFormFactory<BGSSoundOutput,131>::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of IFormFactory; 67 of 67 other sourced functions in this slot have the name)
-// FormFactory ctor (ConcreteFormFactory<BGSSoundOutput,131>): sets vptrs, calls sub_1401e2e40(0x83), optional sized delete(0x10) when flags&1.
+// Destroys the form factory; the caller's flag says whether its memory is freed too.
 ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_BGSSoundOutput(unsigned int flags /* src: GUESS (medium) (bit 0 gates the sized delete) */) noexcept {
     SKD_FN(14032adf0);
     return (ConcreteFormFactory*)((form_factory::Factory<131, ConcreteFormFactory_BGSSoundOutput_131_vftable>*)this)->DeletingDestructor(flags);
@@ -3405,21 +3332,20 @@ TESForm* ConcreteFormFactory::CreateImpl_BGSTextureSet() {
 }
 
 // sub_14032cd60  name: ConcreteFormFactory<BGSTextureSet,7>::`scalar deleting destructor'  // src: LE_MAP (??_G?$ConcreteFormFactory@VBGSTextureSet@@$06@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$ConcreteFormFactory@VBGSTextureSet@@$06)
-// sub_14032cd60: ConcreteFormFactory<BGSTextureSet,7> dtor (vptr reset, base dtor, optional free of 0x10 bytes), returns this
+// sub_14032cd60: Destroys the form factory; the caller's flag says whether its memory is freed too.
 ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_BGSTextureSet(unsigned int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(14032cd60);
     return (ConcreteFormFactory*)((form_factory::Factory<7, ConcreteFormFactory_BGSTextureSet_7_vftable>*)this)->DeletingDestructor(flags);
 }
 
 // sub_140340830  name: ConcreteFormFactory<TESGlobal,9>::`scalar deleting destructor'  // src: LE_MAP (??_G?$ConcreteFormFactory@VTESGlobal@@$08@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$ConcreteFormFactory@VTESGlobal@@$08)
-// sub_140340830: ConcreteFormFactory<TESGlobal,9> scalar dtor (vptr reset, base dtor, optional sized delete)
+// sub_140340830: Destroys the form factory; the caller's flag says whether its memory is freed too.
 ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_TESGlobal(unsigned int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(140340830);
     return (ConcreteFormFactory*)((form_factory::Factory<9, ConcreteFormFactory_TESGlobal_9_vftable>*)this)->DeletingDestructor(flags);
 }
 
 // sub_140340c20  name: ConcreteFormFactory<TESLoadScreen,81>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IFormFactory; the name our header has for it from CommonLib; LE: Create)
-// sub_140340c20: allocate and initialise a TESLoadScreen-style object (0x38 bytes), returns it or null.
 TESForm* ConcreteFormFactory::CreateImpl_TESLoadScreen() {
     SKD_FN(140340c20);
     // MemoryManager::GetThreadScrapHeap: allocate 0x38 bytes
@@ -3454,14 +3380,13 @@ TESForm* ConcreteFormFactory::CreateImpl_Script() {
 }
 
 // sub_140341900  name: ConcreteFormFactory<Script,19>::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of IFormFactory; 67 of 67 other sourced functions in this slot have the name)
-// sub_140341900: ConcreteFormFactory<Script,19> ctor; optional sized delete when (flags & 1)
+// sub_140341900: Destroys the form factory; the caller's flag says whether its memory is freed too.
 ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_Script(unsigned int flags /* src: GUESS (high) */) noexcept {
     SKD_FN(140341900);
     return (ConcreteFormFactory*)((form_factory::Factory<19, ConcreteFormFactory_Script_19_vftable>*)this)->DeletingDestructor(flags);
 }
 
 // sub_1403875f0  name: ConcreteFormFactory<TESShout,119>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IFormFactory; the name our header has for it from CommonLib; LE: Create)
-// sub_1403875f0: allocate 0xA8-byte TESShout-family object via MM, run member ctors, set vtables and zero fields.
 TESForm* ConcreteFormFactory::CreateImpl_TESShout() {
     SKD_FN(1403875f0);
     char* allocated = (char*)MemoryManager::Instance().Allocate(0xA8, 0, 0);  // src: GUESS (medium)
@@ -3507,7 +3432,6 @@ ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_TESSound(unsigned int fla
 }
 
 // sub_140388910  name: ConcreteFormFactory<TESWordOfPower,118>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IFormFactory; the name our header has for it from CommonLib; LE: Create)
-// sub_140388910: TESWordOfPower_local factory constructor
 TESForm* ConcreteFormFactory::CreateImpl_TESWordOfPower() {
     SKD_FN(140388910);
     return (TESForm*)(new TESWordOfPower_local());
@@ -3585,14 +3509,13 @@ ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_BGSDialogueBranch(unsigne
 }
 
 // sub_14038f260  name: ConcreteFormFactory<BGSEquipSlot,120>::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of IFormFactory; 67 of 67 other sourced functions in this slot have the name)
-// sub_14038f260: IFormFactory-derived ConcreteFormFactory<BGSEquipSlot,120> ctor/scalar-dtor; optional free(this,0x10) when flags&1; returns this.
+// sub_14038f260: Destroys the form factory; the caller's flag says whether its memory is freed too.
 ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_BGSEquipSlot(unsigned int flags) noexcept {
     SKD_FN(14038f260);
     return (ConcreteFormFactory*)((form_factory::Factory<120, ConcreteFormFactory_BGSEquipSlot_120_vftable>*)this)->DeletingDestructor(flags);
 }
 
 // sub_14038fcc0  name: ConcreteFormFactory<BGSHeadPart,12>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IFormFactory; the name our header has for it from CommonLib; LE: Create)
-// Allocates and constructs a 0x120-byte object (vtables, sub-objects, 3-element 0x28 array); returns it or null.
 TESForm* ConcreteFormFactory::CreateImpl_BGSHeadPart() {
     SKD_FN(14038fcc0);
     BGSHeadPart* obj = (BGSHeadPart*)MemoryManager::Instance().Allocate(0x120, 0, 0);  // src: GUESS (medium)
@@ -3643,7 +3566,6 @@ void** ConcreteFormFactory::Destruct_BGSHeadPart() noexcept {
 }
 
 // sub_140391350  name: ConcreteFormFactory<BGSIdleMarker,47>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IFormFactory; the name our header has for it from CommonLib; LE: Create)
-// sub_140391350: MM-allocate 0x78-byte BGSIdleMarker-style object, construct bases/members, set vtables, return it or 0.
 TESForm* ConcreteFormFactory::CreateImpl_BGSIdleMarker() {
     SKD_FN(140391350);
     BGSIdleMarker* idleMarker = (BGSIdleMarker*)MemoryManager::Instance().Allocate(0x78, 0, false);  // src: GUESS (medium)
@@ -3661,14 +3583,14 @@ TESForm* ConcreteFormFactory::CreateImpl_BGSIdleMarker() {
 }
 
 // sub_140391430  name: ConcreteFormFactory<BGSIdleMarker,47>::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of IFormFactory; 67 of 67 other sourced functions in this slot have the name)
-// sub_140391430: ConcreteFormFactory<BGSIdleMarker,47> dtor-style teardown; optional delete(this,0x10) when a2&1.
+// sub_140391430: Destroys the form factory; the caller's flag says whether its memory is freed too.
 ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_BGSIdleMarker(unsigned int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(140391430);
     return (ConcreteFormFactory*)((form_factory::Factory<47, ConcreteFormFactory_BGSIdleMarker_47_vftable>*)this)->DeletingDestructor(flags);
 }
 
 // sub_140391e60  name: ConcreteFormFactory<BGSKeyword,4>::`scalar deleting destructor'  // src: LE_MAP (??_G?$ConcreteFormFactory@VBGSKeyword@@$03@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$ConcreteFormFactory@VBGSKeyword@@$03)
-// sub_140391e60: ConcreteFormFactory<BGSKeyword,4> scalar dtor (vptr reset, base teardown, optional sized delete)
+// sub_140391e60: Destroys the form factory; the caller's flag says whether its memory is freed too.
 ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_BGSKeyword(unsigned int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(140391e60);
     return (ConcreteFormFactory*)((form_factory::Factory<4, ConcreteFormFactory_BGSKeyword_4_vftable>*)this)->DeletingDestructor(flags);
@@ -3689,7 +3611,6 @@ ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_BGSNote(unsigned int flag
 }
 
 // sub_140395670  name: ConcreteFormFactory<BGSPerk,92>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IFormFactory; the name our header has for it from CommonLib; LE: Create)
-// sub_140395670: BGSPerk_tu factory constructor
 TESForm* ConcreteFormFactory::CreateImpl_BGSPerk() {
     SKD_FN(140395670);
     return (TESForm*)(new BGSPerk_tu());
@@ -3725,7 +3646,7 @@ ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_BGSRelationship(unsigned 
 }
 
 // sub_1403a5c80  name: ConcreteFormFactory<BGSScene,122>::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of IFormFactory; 67 of 67 other sourced functions in this slot have the name)
-// sub_1403a5c80: ConcreteFormFactory<BGSScene,122> ctor (IFormFactory vtable reset), optional delete(this,16) when flag bit0 set.
+// sub_1403a5c80: Destroys the form factory; the caller's flag says whether its memory is freed too.
 ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_BGSScene(unsigned int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(1403a5c80);
     return (ConcreteFormFactory*)((form_factory::Factory<122, ConcreteFormFactory_BGSScene_122_vftable>*)this)->DeletingDestructor(flags);
@@ -3739,8 +3660,6 @@ ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_BGSVoiceType(unsigned int
 }
 
 // sub_1403b2510  name: ConcreteFormFactory<TESClass,10>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IFormFactory; the name our header has for it from CommonLib; LE: Create)
-// Promoted from drafts/shared/tesforms/ConcreteFormFactory: vtables renamed DAT_ -> vtbl_ (they linked as plain data names).
-// sub_1403b2510: lazy MM init, allocate 0x78-byte TESClass-derived object, run sub-ctors, set vtables and fields.
 TESForm* ConcreteFormFactory::CreateImpl_TESClass() {
     SKD_FN(1403b2510);
     TESClass* obj = (TESClass*)MemoryManager::Instance().Allocate(0x78, 0, 0);  // src: GUESS (medium) allocated object, 0x78 bytes
@@ -3775,8 +3694,6 @@ ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_TESClass(unsigned int fla
 }
 
 // sub_1403b2cc0  name: ConcreteFormFactory<TESEyes,13>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IFormFactory; the name our header has for it from CommonLib; LE: Create)
-// Promoted from drafts/shared/tesforms/ConcreteFormFactory: vtables renamed DAT_ -> vtbl_ (they linked as plain data names).
-// sub_1403b2cc0: lazy-init MM guard, allocate 0x48-byte object, construct TESEyes-style sub-objects, return it (or 0).
 TESForm* ConcreteFormFactory::CreateImpl_TESEyes() {
     SKD_FN(1403b2cc0);
     // 0x48-byte allocation from the MemoryManager; byte offsets used because sub-objects sit at fixed offsets
@@ -3803,8 +3720,6 @@ ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_TESEyes(unsigned int flag
 }
 
 // sub_1403b3330  name: ConcreteFormFactory<TESFaction,11>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IFormFactory; the name our header has for it from CommonLib; LE: Create)
-// Promoted from drafts/shared/tesforms/ConcreteFormFactory: vtables renamed DAT_ -> vtbl_ (they linked as plain data names).
-// sub_1403b3330: allocate and construct a 0x100-byte TESFaction object (vtable stores, field init).
 long long ConcreteFormFactory::CreateImpl_TESFaction() {
     SKD_FN(1403b3330);
     TESFaction* faction = (TESFaction*)MemoryManager::Instance().Allocate(0x100, 0, false);  // src: GUESS (medium) (allocated object)
@@ -3848,14 +3763,14 @@ long long ConcreteFormFactory::CreateImpl_TESFaction() {
 }
 
 // sub_1403b34e0  name: ConcreteFormFactory<TESFaction,11>::`scalar deleting destructor'  // src: LE_MAP (??_G?$ConcreteFormFactory@VTESFaction@@$0L@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$ConcreteFormFactory@VTESFaction@@$0L@)
-// ConcreteFormFactory<TESFaction,11> ctor with optional scalar-deleting free (size 0x10).
+// Destroys the form factory; the caller's flag says whether its memory is freed too.
 ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_TESFaction(unsigned int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(1403b34e0);
     return (ConcreteFormFactory*)((form_factory::Factory<11, ConcreteFormFactory_TESFaction_11_vftable>*)this)->DeletingDestructor(flags);
 }
 
 // sub_1403b68b0  name: ConcreteFormFactory<TESIdleForm,78>::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of IFormFactory; 67 of 67 other sourced functions in this slot have the name)
-// sub_1403b68b0: scalar deleting dtor for ConcreteFormFactory<TESIdleForm,78> (frees 0x10 bytes if flag bit0)
+// sub_1403b68b0: Destroys the form factory; the caller's flag says whether its memory is freed too.
 ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_TESIdleForm(unsigned int deleteFlags /* src: GUESS (medium) */) noexcept {
     SKD_FN(1403b68b0);
     return (ConcreteFormFactory*)((form_factory::Factory<78, ConcreteFormFactory_TESIdleForm_78_vftable>*)this)->DeletingDestructor(deleteFlags);
@@ -3869,7 +3784,7 @@ TESForm* ConcreteFormFactory::CreateImpl_TESNPC() {
 }
 
 // sub_1403bb5f0  name: ConcreteFormFactory<TESNPC,43>::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of IFormFactory; 67 of 67 other sourced functions in this slot have the name)
-// sub_1403bb5f0: ConcreteFormFactory<TESNPC,43> ctor/dtor step; resets vtable to IFormFactory, optional free (size 0x10).
+// sub_1403bb5f0: Destroys the form factory; the caller's flag says whether its memory is freed too.
 ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_TESNPC(unsigned int flag /* src: GUESS (medium) */) noexcept {
     SKD_FN(1403bb5f0);
     return (ConcreteFormFactory*)((form_factory::Factory<43, ConcreteFormFactory_TESNPC_43_vftable>*)this)->DeletingDestructor(flag);
@@ -3890,7 +3805,7 @@ TESForm* ConcreteFormFactory::CreateImpl_TESQuest() {
 }
 
 // sub_1403cddc0  name: ConcreteFormFactory<TESQuest,77>::~ConcreteFormFactory  // src: GUESS (confidence: medium) (flag bit0 frees self via sub_1415a743c, so it is a scalar deleting dtor; vtable writes are ambiguous)
-// sub_1403cddc0: ConcreteFormFactory<TESQuest,77> ctor/scalar-dtor; sets vtables, optional free(this,16) when flag bit0 set.
+// sub_1403cddc0: Destroys the form factory; the caller's flag says whether its memory is freed too.
 ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_TESQuest(unsigned int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(1403cddc0);
     return (ConcreteFormFactory*)((form_factory::Factory<77, ConcreteFormFactory_TESQuest_77_vftable>*)this)->DeletingDestructor(flags);
@@ -3947,7 +3862,6 @@ ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_TESTopicInfo(unsigned int
 }
 
 // sub_1404b8e30  name: ConcreteFormFactory<NavMesh,73>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IFormFactory; the name our header has for it from CommonLib; LE: Create)
-// sub_1404b8e30: MM-guarded 0x140-byte alloc + TESChildCell/NavMesh-style object init; returns obj or 0
 TESForm* ConcreteFormFactory::CreateImpl_NavMesh() {
     SKD_FN(1404b8e30);
     NavMesh* obj = (NavMesh*)MemoryManager::Instance().Allocate(0x140, 0, false);  // src: GUESS (medium) (object allocated from MM, 0x140 bytes)
@@ -3966,7 +3880,7 @@ TESForm* ConcreteFormFactory::CreateImpl_NavMesh() {
 }
 
 // sub_1404b8f00  name: ConcreteFormFactory<NavMesh,73>::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of IFormFactory; 67 of 67 other sourced functions in this slot have the name)
-// ConcreteFormFactory<NavMesh,73> ctor: set vptrs, call base init, optional sized delete on flag bit 0.
+// Destroys the form factory; the caller's flag says whether its memory is freed too.
 ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_NavMesh(unsigned int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(1404b8f00);
     return (ConcreteFormFactory*)((form_factory::Factory<73, ConcreteFormFactory_NavMesh_73_vftable>*)this)->DeletingDestructor(flags);
@@ -3981,7 +3895,7 @@ void** ConcreteFormFactory::Destruct_NavMesh() noexcept {
 }
 
 // sub_140535a00  name: ConcreteFormFactory<BGSStoryManagerBranchNode,112>::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of IFormFactory; 67 of 67 other sourced functions in this slot have the name)
-// sub_140535a00: ConcreteFormFactory<BGSStoryManagerBranchNode,112> ctor/scalar-deleting dtor (flag bit0 frees).
+// sub_140535a00: Destroys the form factory; the caller's flag says whether its memory is freed too.
 ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_BGSStoryManagerBranchNode(unsigned int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(140535a00);
     return (ConcreteFormFactory*)((form_factory::Factory<112, ConcreteFormFactory_BGSStoryManagerBranchNode_112_vftable>*)this)->DeletingDestructor(flags);
@@ -3996,7 +3910,7 @@ void* ConcreteFormFactory::Destruct_BGSStoryManagerBranchNode() noexcept {
 }
 
 // sub_140535ef0  name: ConcreteFormFactory<BGSStoryManagerEventNode,114>::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of IFormFactory; 67 of 67 other sourced functions in this slot have the name)
-// sub_140535ef0: ConcreteFormFactory<BGSStoryManagerEventNode,114> dtor (optional delete flag in bit 0), returns this
+// sub_140535ef0: Destroys the form factory; the caller's flag says whether its memory is freed too.
 ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_BGSStoryManagerEventNode(unsigned int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(140535ef0);
     return (ConcreteFormFactory*)((form_factory::Factory<114, ConcreteFormFactory_BGSStoryManagerEventNode_114_vftable>*)this)->DeletingDestructor(flags);

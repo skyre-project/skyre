@@ -260,7 +260,6 @@ BSMasterParticleSystem* BSMasterParticleSystem::Construct() {
 }
 
 // sub_140ffb5d0  name: BSMasterParticleSystem::~BSMasterParticleSystem  // src: GUESS (confidence: high) (resets vtable to the class's, releases members at +0x140/+0x150/+0x128, tail-calls NiNode::~NiNode)
-// BSMasterParticleSystem dtor: reset vtable, release members at +0x140/+0x150/+0x128, tail-call base dtor.
 void BSMasterParticleSystem::Destruct() {
     SKD_FN(140ffb5d0);
     *(void**)this = BSMasterParticleSystem_vftable;
@@ -275,7 +274,7 @@ void BSMasterParticleSystem::Destruct() {
 }
 
 // sub_140ffc390  name: BSMasterParticleSystem::~BSMasterParticleSystem  // src: COMMONLIB (vtable slot 0x0: ~BSMasterParticleSystem() override)
-// BSMasterParticleSystem deleting-dtor body: sets vtable, tears down members, optionally frees (size 0x168).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BSMasterParticleSystem* BSMasterParticleSystem::DeletingDtor(unsigned int deleteFlags /* src: GUESS (low) */) {
     SKD_FN(140ffc390);
     *(void**)this = BSMasterParticleSystem_vftable;

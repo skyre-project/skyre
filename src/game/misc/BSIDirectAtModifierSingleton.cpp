@@ -5,7 +5,7 @@ extern "C" void BSIDirectAtModifierSingleton_dtor(void* a);  // 140bb1b90
 extern "C" void operator_delete_sized(void**, unsigned long long);  // 1415a743c
 
 // sub_140bb1ba0  name: BSIDirectAtModifierSingleton::`scalar deleting destructor'  // src: LE_MAP (??_GBSIDirectAtModifierSingleton@@MAEPAXI@Z, matched by vtable slot 0x0 of BSIDirectAtModifierSingleton)
-// sub_140bb1ba0: calls sub_140bb1b90(this); if (flags & 1) sub_1415a743c(this); returns this.
+// sub_140bb1ba0: Destroys the object; the caller's flag says whether its memory is freed too.
 BSIDirectAtModifierSingleton* BSIDirectAtModifierSingleton::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140bb1ba0);
     BSIDirectAtModifierSingleton_dtor(this);  // src: GUESS (low)

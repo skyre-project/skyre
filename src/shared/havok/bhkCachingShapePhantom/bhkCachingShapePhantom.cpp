@@ -182,7 +182,6 @@ struct bhkCachingShapePhantom : bhkWorldObject {
 }  // namespace made
 
 // sub_141096520  name: bhkCachingShapePhantom::CreateClone  // src: COMMONLIB (vtable slot 0x17: NiObject* CreateClone(NiCloningProcess& a_cloning) override)
-// sub_141096520: cloned from sub_141087940 (same instruction shape; address references re-pointed by shapeclone.py)
 // Allocates and constructs a bhkPhantom-family object (0x30 bytes) under a TLS tag scope, then runs the setup calls.
 NiObject* bhkCachingShapePhantom::CreateClone(void* cloning__p /* src: GUESS (medium) */) {
     SKD_FN(141096520);
@@ -298,7 +297,7 @@ struct DtorBody141097020 : DtorBase141097020 {
 }
 
 // sub_141097020  name: bhkCachingShapePhantom::~bhkCachingShapePhantom  // src: COMMONLIB (vtable slot 0x0: ~bhkCachingShapePhantom() override)
-// sub_141097020: bhkCachingShapePhantom scalar deleting dtor (vptr set, base dtors, optional free of 0x30 bytes).
+// sub_141097020: Destroys the object; the caller's flag says whether its memory is freed too.
 // body: MUDCRAB (unmapped/support/BhkCachingShapePhantom_1097020.cpp)
 void** bhkCachingShapePhantom::DeletingDtor_141097020(unsigned int flags /* src: GUESS (high) */) noexcept {
     SKD_FN(141097020);

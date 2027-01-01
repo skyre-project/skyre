@@ -138,7 +138,6 @@ BGSConstructibleObject* BGSConstructibleObject::Construct() {
 }
 
 // sub_14025de00  name: BGSConstructibleObject::~BGSConstructibleObject  // src: LE_MAP (??1BGSConstructibleObject@@UAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// BGSConstructibleObject destructor: reset vptr, destroy members at +0x38/+0x20, tail-call base dtor.
 void BGSConstructibleObject::Destruct() {
     SKD_FN(14025de00);
     *((void**)this) = BGSConstructibleObject_vftable;

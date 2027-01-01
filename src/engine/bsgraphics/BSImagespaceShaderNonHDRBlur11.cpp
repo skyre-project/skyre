@@ -76,7 +76,7 @@ BSImagespaceShaderNonHDRBlur11* BSImagespaceShaderNonHDRBlur11::Construct() {
 }
 
 // sub_141509410  name: BSImagespaceShaderNonHDRBlur11::`scalar deleting destructor'  // src: FO4_PDB (BSImagespaceShaderNonHDRBlur11::`scalar deleting destructor', vtinherit sim 0.74)
-// sub_141509410: conditional teardown of object (base cleanup, then optional sized free if flag bit0 set); returns this.
+// sub_141509410: Destroys the object; the caller's flag says whether its memory is freed too.
 BSImagespaceShaderNonHDRBlur11* BSImagespaceShaderNonHDRBlur11::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(141509410);
     this->Destruct_1415647f0();

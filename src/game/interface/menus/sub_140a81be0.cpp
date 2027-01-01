@@ -1,5 +1,4 @@
 // name: ArrayDeleteSized_0x30  // src: GUESS (confidence: low) (sized array delete with 0x30 element stride, large-block base recovery, tail-call to free)
-// sub_140a81be0: cloned from sub_14128a8c0 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_140a81be0: sized deallocate (element size 0x30); large blocks (>= 0x1000 bytes) step back to the stored base
 // pointer (bytes += 0x27 padding), then tail-call the free routine with (ptr, bytes).
 

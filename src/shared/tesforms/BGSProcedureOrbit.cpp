@@ -490,7 +490,7 @@ __int64 BGSProcedureOrbit::Process(void** arContext /* name src: FO4_PDB */) {
 }
 
 // sub_140479060  name: BGSProcedureOrbit::`scalar deleting destructor'  // src: LE_MAP (??_GBGSProcedureOrbit@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSProcedureOrbit)
-// BGSProcedureOrbit scalar deleting destructor: set vtable, base dtor, optional free (flags & 1).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BGSProcedureOrbit* BGSProcedureOrbit::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140479060);
     *((void**)this) = BGSProcedureOrbit_vftable;

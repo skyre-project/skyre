@@ -229,7 +229,6 @@ extern "C" void hkbNode_dtor_d1a70(hkbNode* self);
 extern "C" void hkStringPtr_dtor(void* p);
 
 // sub_140bb4710  name: BSOffsetAnimationGenerator::BSOffsetAnimationGenerator  // src: LE_MAP (??0BSOffsetAnimationGenerator@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_140bb4710: BSOffsetAnimationGenerator ctor (hkbNode base init, sub-object at +0x38, derived fields)
 BSOffsetAnimationGenerator* BSOffsetAnimationGenerator::Construct_140bb4710() {
     SKD_FN(140bb4710);
     BSOffsetAnimationGenerator* self /* src: GUESS (high) */ = this;

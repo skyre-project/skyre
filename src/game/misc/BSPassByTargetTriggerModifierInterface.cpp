@@ -199,7 +199,7 @@ void BSPassByTargetTriggerModifierInterface::GetMovementDirectionImpl(void** arC
 }
 
 // sub_1407dbc30  name: BSPassByTargetTriggerModifierInterface::`scalar deleting destructor'  // src: FO4_PDB (BSPassByTargetTriggerModifierInterface::`scalar deleting destructor', vtable sim 0.73)
-// sub_1407dbc30: scalar-deleting dtor thunk: set vtable, clear global, base dtor, optional free(this,0x10)
+// sub_1407dbc30: Destroys the object; the caller's flag says whether its memory is freed too.
 BSPassByTargetTriggerModifierInterface* BSPassByTargetTriggerModifierInterface::DeletingDtor(unsigned int freeFlag /* src: GUESS (high) */) {
     SKD_FN(1407dbc30);
     // first store installs this class's vtable pointer

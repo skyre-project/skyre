@@ -286,7 +286,6 @@ unsigned int BSScript__Internal__ScriptFunction::GetVariableEntry(unsigned int i
 }
 
 // sub_1414e5700  name: BSScript::Internal::ScriptFunction::~ScriptFunction  // src: GUESS (confidence: high) (resets vtables, releases members in sequence, optionally frees 0x80-byte self scalar deleting dtor)
-// sub_1414e5700: ScriptFunction teardown (member releases, vptr resets, optional free of 0x80-byte object)
 BSScript__Internal__ScriptFunction* BSScript__Internal__ScriptFunction::Destruct_1414e5700(unsigned char flags /* src: GUESS (medium) (bit 0 tests whether the object is freed after teardown) */) {
     SKD_FN(1414e5700);
     // reset vptr to the base ScriptFunction vtable before releasing members
@@ -309,7 +308,6 @@ BSScript__Internal__ScriptFunction* BSScript__Internal__ScriptFunction::Destruct
 }
 
 // sub_1414e5250  name: BSScript::Internal::ScriptFunction::~ScriptFunction  // src: FO4_PDB (BSScript::Internal::ScriptFunction::~ScriptFunction, tufill sim 0.73)
-// ScriptFunction dtor: reset vptrs, free +0x78 via MM, destroy members, return IFunction vtable.
 void** BSScript__Internal__ScriptFunction::Destruct_1414e5250() {
     SKD_FN(1414e5250);
     // set vptr to the ScriptFunction vtable before members are torn down

@@ -513,7 +513,7 @@ bool BGSMusicType::SetFormEditorID(const char* name__p) {
 }
 
 // sub_1403286a0  name: BGSMusicType::~BGSMusicType  // src: COMMONLIB (vtable slot 0x0: ~BGSMusicType() override)
-// sub_1403286a0: BGSMusicType scalar deleting destructor
+// sub_1403286a0: Destroys the object; the caller's flag says whether its memory is freed too.
 BGSMusicType* BGSMusicType::DeletingDtor(unsigned int flags) {
     SKD_FN(1403286a0);
     BGSMusicTypeDtor* self = (BGSMusicTypeDtor*)this;

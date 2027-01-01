@@ -99,9 +99,7 @@ struct TagScope_1411b3e10 {
 extern "C" float DAT_141b5be14;
 
 // sub_1411b2690  name: MoviePlayer::SetSequenceThreadPriority  // src: FO4_PDB (MoviePlayer::SetSequenceThreadPriority, Diaphora partial match (Same rare KOKA hash, ratio 0.953), agrees with candidate rank 1)
-// sub_1411b2690 -- MoviePlayer::SetThreadPriority: store the priority level at +0x44 and map it onto the movie
-// thread (+0x10): 0 -> THREAD_PRIORITY_LOWEST, 1 -> BELOW_NORMAL, 3 -> ABOVE_NORMAL, 4 -> HIGHEST,
-// 5 -> TIME_CRITICAL, anything else -> NORMAL. Was a skipped stub (the thread kept the default priority).
+// sub_1411b2690: Stores the priority level and applies it to the movie thread: from lowest to time critical.
 int MoviePlayer::SetSequenceThreadPriority(int level) {
     SKD_FN(1411b2690);
     switch (level) {
@@ -127,7 +125,7 @@ int MoviePlayer::SetSequenceThreadPriority(int level) {
 }
 
 // sub_1411b27f0  name: MoviePlayer::ThreadLoadMovie  // src: LE_MAP (?ThreadLoadMovie@MoviePlayer@@QAEXPBDP6AXXZ@Z, matched by unique string "MovieLoader")
-// sub_1411b27f0: store ctx at +0x38, CreateThread(suspended) into +8, name thread "MovieLoader", ResumeThread.
+// sub_1411b27f0: Creates the movie loading thread suspended, names it and starts it.
 unsigned long MoviePlayer::ThreadLoadMovie(Opaque_1411b27f0_threadParam* threadParam /* src: GUESS (medium) */, Opaque_1411b27f0_ctx* ctx /* src: GUESS (high) */) {
     SKD_FN(1411b27f0);
     DWORD tid;  // src: GUESS (medium)
@@ -139,7 +137,7 @@ unsigned long MoviePlayer::ThreadLoadMovie(Opaque_1411b27f0_threadParam* threadP
 }
 
 // sub_1411b3970  name: MoviePlayer::PlayMovie  // src: GUESS (confidence: medium) (takes a movie string, sets mode 2 and a flag, delegates to sub_1411b1f30, then clears the flag)
-// sub_1411b3970: sets mode=2 and flag at +0x28, calls sub_1411b1f30, clears flag, returns result != 0
+// sub_1411b3970: Loads and plays the movie, marking that it plays from the loading thread.
 bool MoviePlayer::PlayMovie(const char* str /* src: GUESS (low) */, bool flag /* src: GUESS (medium) */) {
     SKD_FN(1411b3970);
     // +0x24 is mid-field inside pausedMovie, and +0x28 is accessed as a byte flag rather than as threadLoadedMovie, so raw offsets stay
@@ -236,7 +234,7 @@ unsigned long MoviePlayer::WaitForSequenceToEnd() {
 }
 
 // sub_1411b2540  name: MoviePlayer::PlaySequenceThread  // src: FO4_PDB (order: between 1411b1dc0 and 1411b2560; same size, bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 26, here 26)
-// sub_1411b2540: thread-proc stub; forwards lpThreadParameter with DAT_1433508d0 to sub_1411b3f60, returns 0.
+// sub_1411b2540: Plays the sequence on the movie player; this is the thread's entry point.
 // static
 unsigned long long MoviePlayer::PlaySequenceThread(void* lpThreadParameter) {
     SKD_FN(1411b2540);
@@ -294,7 +292,7 @@ void MoviePlayer::Stop() throw(...) {
 }
 
 // sub_1411b3ef0  name: MoviePlayer::Pause  // src: FO4_PDB (MoviePlayer::Pause, Diaphora partial match (Mnemonics and names, ratio 0.944), agrees with candidate rank 1)
-// sub_1411b3ef0: if obj->+0x18 is non-null, BinkPause(*(obj->+0x18), 1), move +0x18 to +0x20, clear +0x18.
+// sub_1411b3ef0: Pauses the current movie and keeps it to be resumed.
 __int64 MoviePlayer::Pause() {
     SKD_FN(1411b3ef0);
     MoviePlayer* self /* src: GUESS (medium) */ = (MoviePlayer*)this;
@@ -322,7 +320,7 @@ void MoviePlayer::WaitForSequenceToBegin() {
 }
 
 // sub_1411b42e0  name: MoviePlayer::CalculateScale  // src: FO4_PDB (MoviePlayer::CalculateScale, exact hash of the masked bytes, unique on both sides)
-// sub_1411b42e0: returns float(vcall(self)) / float(a2 or a3), selected by a4 (vtbl +0x48 / +0x50)
+// sub_1411b42e0: Returns the scale from a screen size to the given size, horizontal or vertical.
 float MoviePlayer::CalculateScale(unsigned int divisorIfFlag /* src: GUESS (low) */, unsigned int divisorElse /* src: GUESS (low) */, bool useFirstDivisor /* src: GUESS (medium) */) {
     SKD_FN(1411b42e0);
     BGSMoviePlayer* self = (BGSMoviePlayer*)this;
@@ -352,7 +350,7 @@ float MoviePlayer::GetSlotXPosition(float step /* src: GUESS (low) */, int index
 }
 
 // sub_1411b4390  name: MoviePlayer::GetCenteredYOffset  // src: GUESS (confidence: low) (returns half of screen height minus index*spacing, zero when not visible; name is a guess)
-// sub_1411b4390: if a4 then ((float)(uint)vfunc[0x50](this) - (float)a3*a2) * 0.5f else 0.0f
+// sub_1411b4390: Returns the vertical offset that centers the lines; zero when hidden.
 float MoviePlayer::GetCenteredYOffset(float spacing /* src: GUESS (low) */, int index /* src: GUESS (low) */, bool isVisible /* src: GUESS (low) */) {
     SKD_FN(1411b4390);
     if (!isVisible)

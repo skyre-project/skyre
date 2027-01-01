@@ -16,7 +16,6 @@ extern "C" void BSTHashMap_dtor_fbf10(void*) throw(...);  // 140cfbf10
 extern "C" void operator_delete_sized(void* block, unsigned long long size) throw(...);  // 1415a743c
 
 // sub_140e12f90  name: BSMouseDevice::BSMouseDevice  // src: LE_MAP (??0BSMouseDevice@@QAE@XZ, matched by the vtables it references: BSMouseDevice)
-// sub_140e12f90: BSMouseDevice-style ctor; sets fields/vtable, calls base ctor sub_140d6efd0, returns this.
 BSMouseDevice* BSMouseDevice::Construct() {
     SKD_FN(140e12f90);
     *(uint64_t*)&this->deviceButtons.capacity = 0;

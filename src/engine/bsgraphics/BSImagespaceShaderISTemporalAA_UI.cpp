@@ -79,7 +79,7 @@ BSImagespaceShaderISTemporalAA_UI* BSImagespaceShaderISTemporalAA_UI::ISTemporal
 }
 
 // sub_141509150  name: BSImagespaceShaderISTemporalAA_UI::~BSImagespaceShaderISTemporalAA_UI  // src: GUESS (confidence: medium) (scalar deleting dtor: base cleanup, then sized free of 0x1A8)
-// sub_141509150: calls sub_1415647f0(this); if (flag & 1) sub_1415a743c(this, 0x1a8); returns this.
+// sub_141509150: Destroys the object; the caller's flag says whether its memory is freed too.
 BSImagespaceShaderISTemporalAA_UI* BSImagespaceShaderISTemporalAA_UI::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(141509150);
     this->Destruct_1415647f0();

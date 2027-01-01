@@ -100,7 +100,7 @@ char BSScript__Internal__AutoPropGetFunction::GetPropertyName(__int64 unused2 /*
 }
 
 // sub_1414d7190  name: BSScript::IFunction::~IFunction  // src: EXE (RTTI BSScript::IFunction; scalar deleting destructor stores vtbl_141b26c08)
-// BSScript::IFunction scalar-deleting dtor: member dtors at +0x18/+0x10, set vptr, optional free(0x30).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BSScript__Internal__AutoPropGetFunction* BSScript__Internal__AutoPropGetFunction::Destruct_1414d7190(char deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1414d7190);
     // Release the two embedded BSFixedString members (BSFixedString::Release) before the vptr is reset.

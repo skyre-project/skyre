@@ -89,7 +89,7 @@ extern "C" unsigned DAT_14369a278;
 // 140cde250
 
 // sub_1402f93c0  name: bhkPCollisionObject::~bhkPCollisionObject  // src: COMMONLIB (vtable slot 0x0: ~bhkPCollisionObject() override)
-// sub_1402f93c0: scalar deleting-dtor shape (base dtor call, conditional free, returns this)
+// sub_1402f93c0: Destroys the object; the caller's flag says whether its memory is freed too.
 bhkPCollisionObject* bhkPCollisionObject::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1402f93c0);
     this->Destruct();

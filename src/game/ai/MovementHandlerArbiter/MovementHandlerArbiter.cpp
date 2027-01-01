@@ -148,7 +148,6 @@ struct Opaque_141223eb0_arg;
 // Opaque_141223eb0_localPtr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141223eb0_localPtr;
 // sub_141223630  name: MovementHandlerArbiter::MovementHandlerArbiter  // src: GUESS (confidence: high) (placement-new of Arbiter at self, sets vtable, function-local static guards, folder class match)
-// MovementHandlerArbiter constructor (sub_141223630)
 void* MovementHandlerArbiter::Construct() {
     SKD_FN(141223630);
     __assume(this != nullptr);

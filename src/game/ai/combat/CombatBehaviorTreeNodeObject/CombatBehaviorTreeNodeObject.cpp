@@ -539,7 +539,7 @@ struct Tmp14 {
 }
 
 // sub_14055ee90  name: CombatBehaviorTreeNodeObject<CombatBehaviorFallbackSelector<NextChildSelector> >::`scalar deleting destructor'  // src: FO4_PDB (CombatBehaviorTreeNodeObject<CombatBehaviorFallbackSelector<NextChildSelector> >::`scalar deleting destructor', vtable sim 0.74)
-// sub_14055ee90: dtor-style teardown of self via sub_140875320; if (flags&1) free with size 0x28; returns self.
+// sub_14055ee90: Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::DeletingDtor_NextChildSelector(unsigned int flags) {
     SKD_FN(14055ee90);
     this->Destruct();
@@ -549,7 +549,7 @@ CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::DeletingDtor_NextChi
 }
 
 // sub_14055eed0  name: CombatBehaviorTreeNodeObject<CombatBehaviorRangedAttack>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of CombatBehaviorTreeNode; the LE vtable of the class has the same number of slots and this function there; 199 of 199 other sourced functions in this slot have the name)
-// sub_14055eed0: calls sub_140875320(this); if (flags & 1) sub_1415a743c(this, 0x28); returns this.
+// sub_14055eed0: Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::DeletingDtor_CombatBehaviorRangedAttack(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14055eed0);
     this->Destruct();
@@ -614,7 +614,7 @@ __int64 CombatBehaviorTreeNodeObject::Enter_CombatBehaviorParallel(CombatBehavio
 }
 
 // sub_140878b40  name: CombatBehaviorTreeNodeObject<CombatBehaviorFindWeapon>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of CombatBehaviorTreeNode; the LE vtable of the class has the same number of slots and this function there; 199 of 199 other sourced functions in this slot have the name)
-// sub_140878b40: calls sub_140875320(self); if (flag & 1) calls sub_1415a743c(self, 0x28); returns self.
+// sub_140878b40: Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::DeletingDtor_CombatBehaviorFindWeapon(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(140878b40);
     this->Destruct();
@@ -625,7 +625,7 @@ CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::DeletingDtor_CombatB
 }
 
 // sub_140878b80  name: CombatBehaviorTreeNodeObject<CombatBehaviorSequence>::`scalar deleting destructor'  // src: FO4_PDB (CombatBehaviorTreeNodeObject<CombatBehaviorSequence>::`scalar deleting destructor', vtable sim 0.74)
-// Scalar deleting destructor (size 0x28): base dtor, optional sized delete when flags&1, returns this.
+// Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::DeletingDtor_CombatBehaviorSequence(unsigned int flags) {
     SKD_FN(140878b80);
     this->Destruct();
@@ -665,7 +665,7 @@ __int64 CombatBehaviorTreeNodeObject::Enter_CombatBehaviorSequence(void** apThre
 }
 
 // sub_14087c130  name: CombatBehaviorTreeNodeObject<CombatBehaviorChildSelector<ValueChildSelector> >::`scalar deleting destructor'  // src: FO4_PDB (CombatBehaviorTreeNodeObject<CombatBehaviorChildSelector<ValueChildSelector> >::`scalar deleting destructor', vtable sim 0.74)
-// sub_14087c130: destructor-then-conditional-free wrapper; returns this.
+// sub_14087c130: Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::DeletingDtor_ValueChildSelector(unsigned int freeFlag /* src: GUESS (medium) */) {
     SKD_FN(14087c130);
     this->Destruct();
@@ -675,7 +675,7 @@ CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::DeletingDtor_ValueCh
 }
 
 // sub_14087c170  name: CombatBehaviorTreeNodeObject<CombatBehaviorDynamicConditionalNode>::`scalar deleting destructor'  // src: FO4_PDB (CombatBehaviorTreeNodeObject<CombatBehaviorDynamicConditionalNode>::`scalar deleting destructor', vtable sim 0.74)
-// sub_14087c170: calls sub_140875320((CombatBehaviorTreeNode*)self); if (flag & 1) calls thunk sub_1415a743c(self, 0x28); returns self.
+// sub_14087c170: Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::DeletingDtor_CombatBehaviorDynamicConditionalNode(unsigned int flag) {
     SKD_FN(14087c170);
     this->Destruct();
@@ -685,7 +685,7 @@ CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::DeletingDtor_CombatB
 }
 
 // sub_14087c1b0  name: CombatBehaviorTreeNodeObject<CombatBehaviorEquipObject>::`scalar deleting destructor'  // src: FO4_PDB (CombatBehaviorTreeNodeObject<CombatBehaviorEquipObject>::`scalar deleting destructor', vtable sim 0.74)
-// sub_14087c1b0: scalar deleting-dtor shape; runs body, conditionally sized-frees (0x28) when flags bit0 set, returns self.
+// sub_14087c1b0: Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::DeletingDtor_CombatBehaviorEquipObject(unsigned int flags) {
     SKD_FN(14087c1b0);
     this->Destruct();
@@ -695,7 +695,7 @@ CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::DeletingDtor_CombatB
 }
 
 // sub_14087c1f0  name: CombatBehaviorTreeNodeObject<CombatBehaviorEquipRangedWeapon>::`scalar deleting destructor'  // src: FO4_PDB (CombatBehaviorTreeNodeObject<CombatBehaviorEquipRangedWeapon>::`scalar deleting destructor', vtable sim 0.74)
-// sub_14087c1f0: scalar-deleting-style thunk: base dtor, optional sized free (0x28) on flag bit 0, return this
+// sub_14087c1f0: Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::DeletingDtor_CombatBehaviorEquipRangedWeapon(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14087c1f0);
     this->Destruct();
@@ -706,7 +706,7 @@ CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::DeletingDtor_CombatB
 }
 
 // sub_14087c230  name: CombatBehaviorTreeNodeObject<CombatBehaviorEquipShout>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of CombatBehaviorTreeNode; the LE vtable of the class has the same number of slots and this function there; 199 of 199 other sourced functions in this slot have the name)
-// sub_14087c230: deleting-dtor wrapper; calls base dtor, then sub_1415a743c(self, 0x28) if flags&1; returns self.
+// sub_14087c230: Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::DeletingDtor_CombatBehaviorEquipShout(unsigned int flags) {
     SKD_FN(14087c230);
     this->Destruct();
@@ -716,7 +716,7 @@ CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::DeletingDtor_CombatB
 }
 
 // sub_14087c270  name: CombatBehaviorTreeNodeObject<CombatBehaviorEquipSpell>::`scalar deleting destructor'  // src: FO4_PDB (CombatBehaviorTreeNodeObject<CombatBehaviorEquipSpell>::`scalar deleting destructor', vtable sim 0.74)
-// Calls sub_140875320(self); if (deleteFlags & 1) calls sub_1415a743c(self, 0x28); returns self.
+// Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::DeletingDtor_CombatBehaviorEquipSpell(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(14087c270);
     this->Destruct();
@@ -726,7 +726,7 @@ CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::DeletingDtor_CombatB
 }
 
 // sub_14087c2b0  name: CombatBehaviorTreeNodeObject<CombatBehaviorPause>::`scalar deleting destructor'  // src: FO4_PDB (CombatBehaviorTreeNodeObject<CombatBehaviorPause>::`scalar deleting destructor', vtable sim 0.74)
-// sub_14087c2b0: scalar deleting dtor shape; runs base dtor, frees (size 0x28) if flags&1, returns self
+// sub_14087c2b0: Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::DeletingDtor_CombatBehaviorPause(unsigned int flags) {
     SKD_FN(14087c2b0);
     this->Destruct();
@@ -812,7 +812,7 @@ long long CombatBehaviorTreeNodeObject::Enter_CombatBehaviorPause(void** apThrea
 }
 
 // sub_14087f180  name: CombatBehaviorTreeNodeObject<CombatBehaviorDodgeThreat>::`scalar deleting destructor'  // src: FO4_PDB (CombatBehaviorTreeNodeObject<CombatBehaviorDodgeThreat>::`scalar deleting destructor', vtable sim 0.74)
-// Scalar deleting destructor: base dtor, then sized delete (0x28) if flags&1; returns this.
+// Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::DeletingDtor_CombatBehaviorDodgeThreat(unsigned int flags) {
     SKD_FN(14087f180);
     this->Destruct();
@@ -840,7 +840,7 @@ __int64 CombatBehaviorTreeNodeObject::Enter_CombatBehaviorDodgeThreat(__int64 ap
 }
 
 // sub_140881360  name: CombatBehaviorTreeNodeObject<CombatBehaviorBash>::`scalar deleting destructor'  // src: FO4_PDB (CombatBehaviorTreeNodeObject<CombatBehaviorBash>::`scalar deleting destructor', vtable sim 0.74)
-// sub_140881360: deleting-dtor wrapper; runs dtor body, frees 0x28-byte object if flag bit0 set, returns self
+// sub_140881360: Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::DeletingDtor_CombatBehaviorBash(unsigned int flag) {
     SKD_FN(140881360);
     this->Destruct();
@@ -850,7 +850,7 @@ CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::DeletingDtor_CombatB
 }
 
 // sub_1408813a0  name: CombatBehaviorTreeNodeObject<CombatBehaviorBlock>::`scalar deleting destructor'  // src: FO4_PDB (CombatBehaviorTreeNodeObject<CombatBehaviorBlock>::`scalar deleting destructor', vtable sim 0.74)
-// sub_1408813a0: scalar deleting destructor for 0x28-byte object; calls base dtor, then sized delete if flag bit 0 set; returns this.
+// sub_1408813a0: Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::DeletingDtor_CombatBehaviorBlock(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1408813a0);
     this->Destruct();
@@ -861,7 +861,7 @@ CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::DeletingDtor_CombatB
 }
 
 // sub_1408813e0  name: CombatBehaviorTreeNodeObject<CombatBehaviorBlockAttack>::`scalar deleting destructor'  // src: FO4_PDB (CombatBehaviorTreeNodeObject<CombatBehaviorBlockAttack>::`scalar deleting destructor', vtable sim 0.74)
-// sub_1408813e0: calls sub_140875320(self); if (flags & 1) calls sub_1415a743c(self, 0x28); returns self.
+// sub_1408813e0: Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::DeletingDtor_CombatBehaviorBlockAttack(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(1408813e0);
     this->Destruct();
@@ -908,7 +908,7 @@ void CombatBehaviorTreeNodeObject::Enter_CombatBehaviorBlockAttack(char* apThrea
 }
 
 // sub_140887f60  name: CombatBehaviorTreeNodeObject<CombatBehaviorChildSelector<ConditionalChildSelector> >::`scalar deleting destructor'  // src: FO4_PDB (CombatBehaviorTreeNodeObject<CombatBehaviorChildSelector<ConditionalChildSelector> >::`scalar deleting destructor', vtable sim 0.74)
-// sub_140887f60: scalar deleting destructor (base dtor, then optional sized free of 0x28 bytes); returns this
+// sub_140887f60: Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::DeletingDtor_ConditionalChildSelector(unsigned int flags) {
     SKD_FN(140887f60);
     this->Destruct();
@@ -918,7 +918,7 @@ CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::DeletingDtor_Conditi
 }
 
 // sub_140887fa0  name: CombatBehaviorTreeNodeObject<CombatBehaviorChildSelector<RandomValueChildSelector> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of CombatBehaviorTreeNode; the LE vtable of the class has the same number of slots and this function there; 199 of 199 other sourced functions in this slot have the name)
-// sub_140887fa0: scalar deleting destructor; calls base dtor, frees this (size 0x28) if flags&1, returns this.
+// sub_140887fa0: Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::DeletingDtor_RandomValueChildSelector(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140887fa0);
     this->Destruct();
@@ -928,7 +928,7 @@ CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::DeletingDtor_RandomV
 }
 
 // sub_140887fe0  name: CombatBehaviorTreeNodeObject<CombatBehaviorAdvance>::`scalar deleting destructor'  // src: FO4_PDB (CombatBehaviorTreeNodeObject<CombatBehaviorAdvance>::`scalar deleting destructor', vtable sim 0.74)
-// sub_140887fe0: call sub_140875320((CombatBehaviorTreeNode*)self); if (flag & 1) sub_1415a743c(self, 0x28); return self.
+// sub_140887fe0: Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::DeletingDtor_CombatBehaviorAdvance(unsigned int flag) {
     SKD_FN(140887fe0);
     this->Destruct();
@@ -938,7 +938,7 @@ CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::DeletingDtor_CombatB
 }
 
 // sub_140888020  name: CombatBehaviorTreeNodeObject<CombatBehaviorBackoff>::`scalar deleting destructor'  // src: FO4_PDB (CombatBehaviorTreeNodeObject<CombatBehaviorBackoff>::`scalar deleting destructor', vtable sim 0.74)
-// Scalar deleting dtor: sub_140875320(this); if (flag & 1) free(this, 0x28); return this.
+// Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::DeletingDtor_CombatBehaviorBackoff(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140888020);
     this->Destruct();
@@ -948,7 +948,7 @@ CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::DeletingDtor_CombatB
 }
 
 // sub_140888060  name: CombatBehaviorTreeNodeObject<CombatBehaviorCircle>::`scalar deleting destructor'  // src: FO4_PDB (CombatBehaviorTreeNodeObject<CombatBehaviorCircle>::`scalar deleting destructor', vtable sim 0.74)
-// sub_140888060: destructor body via sub_140875320, then conditional sized free (0x28) when flags&1; returns this.
+// sub_140888060: Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::DeletingDtor_CombatBehaviorCircle(unsigned int flags) {
     SKD_FN(140888060);
     this->Destruct();
@@ -958,7 +958,7 @@ CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::DeletingDtor_CombatB
 }
 
 // sub_1408880a0  name: CombatBehaviorTreeNodeObject<CombatBehaviorCircleDistant>::`scalar deleting destructor'  // src: FO4_PDB (CombatBehaviorTreeNodeObject<CombatBehaviorCircleDistant>::`scalar deleting destructor', vtable sim 0.74)
-// sub_1408880a0: scalar deleting dtor (base dtor, then conditional free of 0x28-byte object, returns this)
+// sub_1408880a0: Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::DeletingDtor_CombatBehaviorCircleDistant(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1408880a0);
     this->Destruct();
@@ -979,7 +979,7 @@ CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::DeletingDtor_CombatB
 }
 
 // sub_140888120  name: CombatBehaviorTreeNodeObject<CombatBehaviorFallbackToRanged>::`scalar deleting destructor'  // src: FO4_PDB (CombatBehaviorTreeNodeObject<CombatBehaviorFallbackToRanged>::`scalar deleting destructor', vtable sim 0.74)
-// sub_140888120: call sub_140875320(self); if (flag & 1) sized-release self (0x28); return self.
+// sub_140888120: Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::DeletingDtor_CombatBehaviorFallbackToRanged(unsigned int releaseFlag /* src: GUESS (medium) */) {
     SKD_FN(140888120);
     this->Destruct();
@@ -989,7 +989,7 @@ CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::DeletingDtor_CombatB
 }
 
 // sub_140888160  name: CombatBehaviorTreeNodeObject<CombatBehaviorReposition>::`scalar deleting destructor'  // src: FO4_PDB (CombatBehaviorTreeNodeObject<CombatBehaviorReposition>::`scalar deleting destructor', vtable sim 0.74)
-// sub_140888160: call sub_140875320(self); if (flag & 1) sub_1415a743c(self, 0x28); return self.
+// sub_140888160: Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::DeletingDtor_CombatBehaviorReposition(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140888160);
     this->Destruct();
@@ -1000,7 +1000,7 @@ CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::DeletingDtor_CombatB
 }
 
 // sub_1408881a0  name: CombatBehaviorTreeNodeObject<CombatBehaviorSurround>::`scalar deleting destructor'  // src: FO4_PDB (CombatBehaviorTreeNodeObject<CombatBehaviorSurround>::`scalar deleting destructor', vtable sim 0.74)
-// Scalar deleting destructor: runs base dtor sub_140875320, then sized free (0x28) if flags&1; returns this.
+// Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::DeletingDtor_CombatBehaviorSurround(unsigned int flags) {
     SKD_FN(1408881a0);
     this->Destruct();
@@ -1168,7 +1168,7 @@ void CombatBehaviorTreeNodeObject::Enter_CombatBehaviorSurround(char* apThread /
 }
 
 // sub_140891f60  name: CombatBehaviorTreeNodeObject<CombatBehaviorFindAllyAttackLocation>::`scalar deleting destructor'  // src: FO4_PDB (CombatBehaviorTreeNodeObject<CombatBehaviorFindAllyAttackLocation>::`scalar deleting destructor', vtable sim 0.74)
-// sub_140891f60: scalar deleting destructor (base dtor, then conditional sized free of 0x28 bytes); returns this.
+// sub_140891f60: Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::DeletingDtor_CombatBehaviorFindAllyAttackLocation(unsigned int deleteFlag /* src: GUESS (high) */) {
     SKD_FN(140891f60);
     this->Destruct();
@@ -1178,7 +1178,7 @@ CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::DeletingDtor_CombatB
 }
 
 // sub_140891fa0  name: CombatBehaviorTreeNodeObject<CombatBehaviorFindAttackLocation>::`scalar deleting destructor'  // src: FO4_PDB (CombatBehaviorTreeNodeObject<CombatBehaviorFindAttackLocation>::`scalar deleting destructor', vtable sim 0.74)
-// Deleting-dtor wrapper: base teardown via sub_140875320, then sized free (0x28) when flags&1; returns this.
+// Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::DeletingDtor_CombatBehaviorFindAttackLocation(unsigned int flags) {
     SKD_FN(140891fa0);
     this->Destruct();
@@ -1188,7 +1188,7 @@ CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::DeletingDtor_CombatB
 }
 
 // sub_140891fe0  name: CombatBehaviorTreeNodeObject<CombatBehaviorFindLateralAttackLocation>::`scalar deleting destructor'  // src: FO4_PDB (CombatBehaviorTreeNodeObject<CombatBehaviorFindLateralAttackLocation>::`scalar deleting destructor', vtable sim 0.74)
-// sub_140891fe0: calls sub_140875320((CombatBehaviorTreeNode*)self); if (flags & 1) sub_1415a743c(self, 0x28); returns self.
+// sub_140891fe0: Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::DeletingDtor_CombatBehaviorFindLateralAttackLocation(unsigned int flags) {
     SKD_FN(140891fe0);
     this->Destruct();
@@ -1258,7 +1258,7 @@ CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::DeletingDtor_CombatB
 }
 
 // sub_14089cbd0  name: CombatBehaviorTreeNodeObject<CombatBehaviorFlankDistant>::`scalar deleting destructor'  // src: FO4_PDB (CombatBehaviorTreeNodeObject<CombatBehaviorFlankDistant>::`scalar deleting destructor', vtable sim 0.74)
-// sub_14089cbd0: calls sub_140875320(a1); if (a2 & 1) calls sub_1415a743c(a1, 0x28); returns a1.
+// sub_14089cbd0: Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::DeletingDtor_CombatBehaviorFlankDistant(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(14089cbd0);
     this->Destruct();
@@ -1342,7 +1342,7 @@ void* CombatBehaviorTreeNodeObject::Enter_CombatBehaviorStalk(char* apThread /* 
 }
 
 // sub_1408a6a30  name: CombatBehaviorTreeNodeObject<CombatBehaviorFlee>::`scalar deleting destructor'  // src: FO4_PDB (CombatBehaviorTreeNodeObject<CombatBehaviorFlee>::`scalar deleting destructor', vtable sim 0.74)
-// sub_1408a6a30: scalar deleting-dtor shape: run base teardown, free this (size 0x28) if flags&1, return this.
+// sub_1408a6a30: Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::DeletingDtor_CombatBehaviorFlee(unsigned int flags) {
     SKD_FN(1408a6a30);
     this->Destruct();
@@ -1352,7 +1352,7 @@ CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::DeletingDtor_CombatB
 }
 
 // sub_1408a6a70  name: CombatBehaviorTreeNodeObject<CombatBehaviorFleeThroughDoor>::`scalar deleting destructor'  // src: FO4_PDB (CombatBehaviorTreeNodeObject<CombatBehaviorFleeThroughDoor>::`scalar deleting destructor', vtable sim 0.74)
-// sub_1408a6a70: calls sub_140875320((CombatBehaviorTreeNode*)self); if (flag & 1) sub_1415a743c(self, 0x28); returns self.
+// sub_1408a6a70: Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::DeletingDtor_CombatBehaviorFleeThroughDoor(unsigned int flag) {
     SKD_FN(1408a6a70);
     this->Destruct();
@@ -1362,7 +1362,7 @@ CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::DeletingDtor_CombatB
 }
 
 // sub_1408a6ab0  name: CombatBehaviorTreeNodeObject<CombatBehaviorFleeToAlly>::`scalar deleting destructor'  // src: FO4_PDB (CombatBehaviorTreeNodeObject<CombatBehaviorFleeToAlly>::`scalar deleting destructor', vtable sim 0.74)
-// sub_1408a6ab0: scalar deleting dtor wrapper (base dtor, then optional delete of 0x28-byte object if flag bit0 set; returns this)
+// sub_1408a6ab0: Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::DeletingDtor_CombatBehaviorFleeToAlly(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1408a6ab0);
     this->Destruct();
@@ -1372,7 +1372,7 @@ CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::DeletingDtor_CombatB
 }
 
 // sub_1408a6af0  name: CombatBehaviorTreeNodeObject<CombatBehaviorFleeToCover>::`scalar deleting destructor'  // src: FO4_PDB (CombatBehaviorTreeNodeObject<CombatBehaviorFleeToCover>::`scalar deleting destructor', vtable sim 0.74)
-// Scalar deleting destructor thunk: base dtor, then conditional sized delete (size 0x28) when flag bit 0 is set; returns this.
+// Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::DeletingDtor_CombatBehaviorFleeToCover(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1408a6af0);
     this->Destruct();
@@ -1382,7 +1382,7 @@ CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::DeletingDtor_CombatB
 }
 
 // sub_1408a6b30  name: CombatBehaviorTreeNodeObject<CombatBehaviorForceSuccess>::`scalar deleting destructor'  // src: FO4_PDB (CombatBehaviorTreeNodeObject<CombatBehaviorForceSuccess>::`scalar deleting destructor', vtable sim 0.74)
-// sub_1408a6b30: calls sub_140875320((CombatBehaviorTreeNode*)self); if (flags & 1) sub_1415a743c(self, 0x28); returns self.
+// sub_1408a6b30: Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::DeletingDtor_CombatBehaviorForceSuccess(unsigned int flags /* src: GUESS (low) (bit 0 gates the second call) */) {
     SKD_FN(1408a6b30);
     this->Destruct();
@@ -1392,7 +1392,7 @@ CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::DeletingDtor_CombatB
 }
 
 // sub_1408a6b70  name: CombatBehaviorTreeNodeObject<CombatBehaviorHide>::`scalar deleting destructor'  // src: FO4_PDB (CombatBehaviorTreeNodeObject<CombatBehaviorHide>::`scalar deleting destructor', vtable sim 0.74)
-// Calls sub_140875320((CombatBehaviorTreeNode*)self); if (flags & 1) calls sub_1415a743c(self, 0x28); returns self.
+// Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::DeletingDtor_CombatBehaviorHide(unsigned int flags) {
     SKD_FN(1408a6b70);
     this->Destruct();
@@ -1402,7 +1402,7 @@ CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::DeletingDtor_CombatB
 }
 
 // sub_1408a6bb0  name: CombatBehaviorTreeNodeObject<CombatBehaviorTrackTarget>::`scalar deleting destructor'  // src: FO4_PDB (CombatBehaviorTreeNodeObject<CombatBehaviorTrackTarget>::`scalar deleting destructor', vtable sim 0.74)
-// sub_1408a6bb0: scalar deleting destructor thunk (dtor; if (flags & 1) free(this, 0x28); return this)
+// sub_1408a6bb0: Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::DeletingDtor_CombatBehaviorTrackTarget(unsigned int flags) {
     SKD_FN(1408a6bb0);
     this->Destruct();
@@ -1548,7 +1548,7 @@ long long CombatBehaviorTreeNodeObject::Enter_CombatBehaviorTrackTarget(void** a
 }
 
 // sub_1408af5c0  name: CombatBehaviorTreeNodeObject<CombatBehaviorFallbackSelector<WeightedRandomChildSelector> >::`scalar deleting destructor'  // src: FO4_PDB (CombatBehaviorTreeNodeObject<CombatBehaviorFallbackSelector<WeightedRandomChildSelector> >::`scalar deleting destructor', vtable sim 0.74)
-// sub_1408af5c0: scalar-deleting wrapper, base cleanup then optional free(this, 0x28), returns this
+// sub_1408af5c0: Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::DeletingDtor_WeightedRandomChildSelector(unsigned int flags) {
     SKD_FN(1408af5c0);
     this->Destruct();
@@ -1558,7 +1558,7 @@ CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::DeletingDtor_Weighte
 }
 
 // sub_1408af600  name: CombatBehaviorTreeNodeObject<CombatBehaviorDiveBomb>::`scalar deleting destructor'  // src: FO4_PDB (CombatBehaviorTreeNodeObject<CombatBehaviorDiveBomb>::`scalar deleting destructor', vtable sim 0.74)
-// scalar deleting destructor: dtor body call, optional sized free (0x28), returns this
+// Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::DeletingDtor_CombatBehaviorDiveBomb(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1408af600);
     this->Destruct();
@@ -1569,7 +1569,7 @@ CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::DeletingDtor_CombatB
 }
 
 // sub_1408af640  name: CombatBehaviorTreeNodeObject<CombatBehaviorFlyingAttack>::`scalar deleting destructor'  // src: FO4_PDB (CombatBehaviorTreeNodeObject<CombatBehaviorFlyingAttack>::`scalar deleting destructor', vtable sim 0.74)
-// sub_1408af640: scalar deleting destructor thunk (base dtor, then optional free of 0x28 bytes); returns this
+// sub_1408af640: Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::DeletingDtor_CombatBehaviorFlyingAttack(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1408af640);
     this->Destruct();
@@ -1580,7 +1580,7 @@ CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::DeletingDtor_CombatB
 }
 
 // sub_1408af680  name: CombatBehaviorTreeNodeObject<CombatBehaviorGroundAttack>::`scalar deleting destructor'  // src: FO4_PDB (CombatBehaviorTreeNodeObject<CombatBehaviorGroundAttack>::`scalar deleting destructor', vtable sim 0.74)
-// sub_1408af680: deleting-destructor wrapper: run body, optionally free 0x28-byte block, return this.
+// sub_1408af680: Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::DeletingDtor_CombatBehaviorGroundAttack(unsigned int deleteFlag /* src: GUESS (medium) */) {
     SKD_FN(1408af680);
     this->Destruct();
@@ -1590,7 +1590,7 @@ CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::DeletingDtor_CombatB
 }
 
 // sub_1408af6c0  name: CombatBehaviorTreeNodeObject<CombatBehaviorHover>::`scalar deleting destructor'  // src: FO4_PDB (CombatBehaviorTreeNodeObject<CombatBehaviorHover>::`scalar deleting destructor', vtable sim 0.74)
-// sub_1408af6c0: scalar deleting destructor wrapper (base dtor, then optional free of 0x28-byte object)
+// sub_1408af6c0: Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::DeletingDtor_CombatBehaviorHover(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1408af6c0);
     this->Destruct();
@@ -1600,7 +1600,7 @@ CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::DeletingDtor_CombatB
 }
 
 // sub_1408af700  name: CombatBehaviorTreeNodeObject<CombatBehaviorLand>::`scalar deleting destructor'  // src: FO4_PDB (CombatBehaviorTreeNodeObject<CombatBehaviorLand>::`scalar deleting destructor', vtable sim 0.74)
-// sub_1408af700: scalar deleting destructor (base dtor, then sized delete if flags&1), returns this
+// sub_1408af700: Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::DeletingDtor_CombatBehaviorLand(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1408af700);
     this->Destruct();
@@ -1610,7 +1610,7 @@ CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::DeletingDtor_CombatB
 }
 
 // sub_1408af740  name: CombatBehaviorTreeNodeObject<CombatBehaviorOrbit>::`scalar deleting destructor'  // src: FO4_PDB (CombatBehaviorTreeNodeObject<CombatBehaviorOrbit>::`scalar deleting destructor', vtable sim 0.74)
-// Deleting-dtor thunk: run dtor body; if (flags & 1) free this with size 0x28; return this.
+// Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::DeletingDtor_CombatBehaviorOrbit(unsigned int flags) {
     SKD_FN(1408af740);
     this->Destruct();
@@ -1620,7 +1620,7 @@ CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::DeletingDtor_CombatB
 }
 
 // sub_1408af780  name: CombatBehaviorTreeNodeObject<CombatBehaviorOrbitDistant>::`scalar deleting destructor'  // src: FO4_PDB (CombatBehaviorTreeNodeObject<CombatBehaviorOrbitDistant>::`scalar deleting destructor', vtable sim 0.74)
-// sub_1408af780: call sub_140875320(self); if (flags & 1) sub_1415a743c(self, 0x28); return self.
+// sub_1408af780: Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::DeletingDtor_CombatBehaviorOrbitDistant(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1408af780);
     this->Destruct();
@@ -1631,7 +1631,7 @@ CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::DeletingDtor_CombatB
 }
 
 // sub_1408af7c0  name: CombatBehaviorTreeNodeObject<CombatBehaviorPerchAttack>::`scalar deleting destructor'  // src: FO4_PDB (CombatBehaviorTreeNodeObject<CombatBehaviorPerchAttack>::`scalar deleting destructor', vtable sim 0.74)
-// sub_1408af7c0: calls sub_140875320((CombatBehaviorTreeNode*)self); if (flag & 1) sub_1415a743c(self, 0x28); returns self.
+// sub_1408af7c0: Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::DeletingDtor_CombatBehaviorPerchAttack(unsigned int flag /* src: GUESS (high) */) {
     SKD_FN(1408af7c0);
     this->Destruct();
@@ -1641,7 +1641,7 @@ CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::DeletingDtor_CombatB
 }
 
 // sub_1408af800  name: CombatBehaviorTreeNodeObject<CombatBehaviorTakeoff>::`scalar deleting destructor'  // src: FO4_PDB (CombatBehaviorTreeNodeObject<CombatBehaviorTakeoff>::`scalar deleting destructor', vtable sim 0.74)
-// sub_1408af800: scalar deleting destructor (dtor; if (flags&1) free(this, 0x28); return this)
+// sub_1408af800: Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::DeletingDtor_CombatBehaviorTakeoff(unsigned int flags) {
     SKD_FN(1408af800);
     this->Destruct();
@@ -1840,7 +1840,7 @@ void CombatBehaviorTreeNodeObject::Enter_CombatBehaviorTakeoff(void* apThread /*
 }
 
 // sub_1408b38d0  name: CombatBehaviorTreeNodeObject<CombatBehaviorAttackLow>::`scalar deleting destructor'  // src: FO4_PDB (CombatBehaviorTreeNodeObject<CombatBehaviorAttackLow>::`scalar deleting destructor', vtable sim 0.74)
-// sub_1408b38d0: call sub_140875320((CombatBehaviorTreeNode*)self); if (flag & 1) sub_1415a743c(self, 0x28); return self.
+// sub_1408b38d0: Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::DeletingDtor_CombatBehaviorAttackLow(unsigned int flag) {
     SKD_FN(1408b38d0);
     this->Destruct();
@@ -1850,7 +1850,7 @@ CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::DeletingDtor_CombatB
 }
 
 // sub_1408b3910  name: CombatBehaviorTreeNodeObject<CombatBehaviorPursueTarget>::`scalar deleting destructor'  // src: FO4_PDB (CombatBehaviorTreeNodeObject<CombatBehaviorPursueTarget>::`scalar deleting destructor', vtable sim 0.74)
-// sub_1408b3910: call sub_140875320(self); if (flag & 1) sub_1415a743c(self, 0x28); return self
+// sub_1408b3910: Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::DeletingDtor_CombatBehaviorPursueTarget(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1408b3910);
     this->Destruct();
@@ -1884,7 +1884,7 @@ long long CombatBehaviorTreeNodeObject::Enter_CombatBehaviorPursueTarget(char* a
 }
 
 // sub_1408b68f0  name: CombatBehaviorTreeNodeObject<CombatBehaviorCastConcentrationSpell>::`scalar deleting destructor'  // src: FO4_PDB (CombatBehaviorTreeNodeObject<CombatBehaviorCastConcentrationSpell>::`scalar deleting destructor', vtable sim 0.74)
-// sub_1408b68f0: call sub_140875320((CombatBehaviorTreeNode*)self); if (flag & 1) sub_1415a743c(self, 0x28); return self.
+// sub_1408b68f0: Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::DeletingDtor_CombatBehaviorCastConcentrationSpell(unsigned int flag /* src: GUESS (medium) */) {
     SKD_FN(1408b68f0);
     this->Destruct();
@@ -1894,7 +1894,7 @@ CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::DeletingDtor_CombatB
 }
 
 // sub_1408b6930  name: CombatBehaviorTreeNodeObject<CombatBehaviorCastImmediateSpell>::`scalar deleting destructor'  // src: FO4_PDB (CombatBehaviorTreeNodeObject<CombatBehaviorCastImmediateSpell>::`scalar deleting destructor', vtable sim 0.74)
-// sub_1408b6930: calls sub_140875320((CombatBehaviorTreeNode*)self); if (flag & 1) sub_14010ba70(self, 0x28); returns self
+// sub_1408b6930: Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::DeletingDtor_CombatBehaviorCastImmediateSpell(unsigned int flag) {
     SKD_FN(1408b6930);
     this->Destruct();
@@ -1904,7 +1904,7 @@ CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::DeletingDtor_CombatB
 }
 
 // sub_1408b6970  name: CombatBehaviorTreeNodeObject<CombatBehaviorPrepareDualCast>::`scalar deleting destructor'  // src: FO4_PDB (CombatBehaviorTreeNodeObject<CombatBehaviorPrepareDualCast>::`scalar deleting destructor', vtable sim 0.74)
-// sub_1408b6970: call sub_140875320((CombatBehaviorTreeNode*)self); if (flag & 1) free-thunk(self, 0x28); return self.
+// sub_1408b6970: Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::DeletingDtor_CombatBehaviorPrepareDualCast(unsigned int flag /* src: GUESS (medium) bit 0 selects the free */) {
     SKD_FN(1408b6970);
     this->Destruct();
@@ -1964,7 +1964,7 @@ CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::DeletingDtor_CombatB
 }
 
 // sub_1408ba3e0  name: CombatBehaviorTreeNodeObject<CombatBehaviorSpecialAttack>::`scalar deleting destructor'  // src: FO4_PDB (CombatBehaviorTreeNodeObject<CombatBehaviorSpecialAttack>::`scalar deleting destructor', vtable sim 0.74)
-// sub_1408ba3e0: scalar deleting destructor (base dtor, then sized delete of 0x28 bytes if flag bit 0)
+// sub_1408ba3e0: Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::DeletingDtor_CombatBehaviorSpecialAttack(unsigned int flags) {
     SKD_FN(1408ba3e0);
     this->Destruct();
@@ -1993,7 +1993,7 @@ char CombatBehaviorTreeNodeObject::Enter_CombatBehaviorSpecialAttack(char* apThr
 }
 
 // sub_1408c19e0  name: CombatBehaviorTreeNodeObject<CombatBehaviorCheckUnreachableTarget>::`scalar deleting destructor'  // src: FO4_PDB (CombatBehaviorTreeNodeObject<CombatBehaviorCheckUnreachableTarget>::`scalar deleting destructor', vtable sim 0.74)
-// sub_1408c19e0: call sub_140875320((CombatBehaviorTreeNode*)self); if (flags & 1) free self (size 0x28); return self.
+// sub_1408c19e0: Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::DeletingDtor_CombatBehaviorCheckUnreachableTarget(unsigned int flags) {
     SKD_FN(1408c19e0);
     this->Destruct();
@@ -2004,7 +2004,7 @@ CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::DeletingDtor_CombatB
 }
 
 // sub_1408c1a20  name: CombatBehaviorTreeNodeObject<CombatBehaviorExitWater>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of CombatBehaviorTreeNode; the LE vtable of the class has the same number of slots and this function there; 199 of 199 other sourced functions in this slot have the name)
-// sub_1408c1a20: call sub_140875320((CombatBehaviorTreeNode*)self); if (flags & 1) free-sized(self, 0x28); return self.
+// sub_1408c1a20: Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::DeletingDtor_CombatBehaviorExitWater(unsigned int flags) {
     SKD_FN(1408c1a20);
     this->Destruct();
@@ -2015,7 +2015,7 @@ CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::DeletingDtor_CombatB
 }
 
 // sub_1408c1a60  name: CombatBehaviorTreeNodeObject<CombatBehaviorReturnToCombatArea>::`scalar deleting destructor'  // src: FO4_PDB (CombatBehaviorTreeNodeObject<CombatBehaviorReturnToCombatArea>::`scalar deleting destructor', vtable sim 0.74)
-// sub_1408c1a60: call sub_140875320(self); if (flags & 1) free-like sub_1415a743c(self, 0x28); return self
+// sub_1408c1a60: Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::DeletingDtor_CombatBehaviorReturnToCombatArea(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1408c1a60);
     this->Destruct();
@@ -2078,7 +2078,7 @@ void CombatBehaviorTreeNodeObject::Enter_CombatBehaviorReturnToCombatArea(void* 
 }
 
 // sub_1408c5a90  name: CombatBehaviorTreeNodeObject<CombatBehaviorMaintainOptimalRange>::`scalar deleting destructor'  // src: FO4_PDB (CombatBehaviorTreeNodeObject<CombatBehaviorMaintainOptimalRange>::`scalar deleting destructor', vtable sim 0.74)
-// sub_1408c5a90: call sub_140875320((CombatBehaviorTreeNode*)self); if (flag & 1) sized-release self (0x28); return self.
+// sub_1408c5a90: Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::DeletingDtor_CombatBehaviorMaintainOptimalRange(unsigned int flag) {
     SKD_FN(1408c5a90);
     this->Destruct();
@@ -2088,7 +2088,7 @@ CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::DeletingDtor_CombatB
 }
 
 // sub_1408c5ad0  name: CombatBehaviorTreeNodeObject<CombatBehaviorStrafe>::`scalar deleting destructor'  // src: FO4_PDB (CombatBehaviorTreeNodeObject<CombatBehaviorStrafe>::`scalar deleting destructor', vtable sim 0.74)
-// sub_1408c5ad0: base teardown on this; if flags&1, sized free (0x28) of this; returns this
+// sub_1408c5ad0: Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::DeletingDtor_CombatBehaviorStrafe(unsigned int flags) {
     SKD_FN(1408c5ad0);
     this->Destruct();
@@ -2174,7 +2174,7 @@ void* CombatBehaviorTreeNodeObject::Enter_CombatBehaviorSearchInvestigateDoor(vo
 }
 
 // sub_1408d1d40  name: CombatBehaviorTreeNodeObject<CombatBehaviorCastShout>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of CombatBehaviorTreeNode; the LE vtable of the class has the same number of slots and this function there; 199 of 199 other sourced functions in this slot have the name)
-// sub_1408d1d40: call sub_140875320(self); if (flag & 1) sub_1415a743c(self, 0x28); return self.
+// sub_1408d1d40: Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 long long CombatBehaviorTreeNodeObject::DeletingDtor_CombatBehaviorCastShout(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(1408d1d40);
     this->Destruct();
@@ -2193,7 +2193,7 @@ __int64 CombatBehaviorTreeNodeObject::Enter_CombatBehaviorCastShout(CombatBehavi
 }
 
 // sub_1408d68a0  name: CombatBehaviorTreeNodeObject<CombatBehaviorAttackFromCover>::`scalar deleting destructor'  // src: FO4_PDB (CombatBehaviorTreeNodeObject<CombatBehaviorAttackFromCover>::`scalar deleting destructor', vtable sim 0.74)
-// sub_1408d68a0: call sub_140875320((CombatBehaviorTreeNode*)self); if (flag & 1) sub_1415a743c(self, 0x28); return self
+// sub_1408d68a0: Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::DeletingDtor_CombatBehaviorAttackFromCover(unsigned int flag) {
     SKD_FN(1408d68a0);
     this->Destruct();
@@ -2203,7 +2203,7 @@ CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::DeletingDtor_CombatB
 }
 
 // sub_1408d68e0  name: CombatBehaviorTreeNodeObject<CombatBehaviorFindCover>::`scalar deleting destructor'  // src: FO4_PDB (CombatBehaviorTreeNodeObject<CombatBehaviorFindCover>::`scalar deleting destructor', vtable sim 0.74)
-// sub_1408d68e0: call sub_140875320((CombatBehaviorTreeNode*)self); if (flag & 1) sized-free(self, 0x28); return self.
+// sub_1408d68e0: Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::DeletingDtor_CombatBehaviorFindCover(unsigned int freeAfter /* src: GUESS (medium) */) {
     SKD_FN(1408d68e0);
     this->Destruct();
@@ -2213,7 +2213,7 @@ CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::DeletingDtor_CombatB
 }
 
 // sub_1408d6920  name: CombatBehaviorTreeNodeObject<CombatBehaviorWaitBehindCover>::`scalar deleting destructor'  // src: FO4_PDB (CombatBehaviorTreeNodeObject<CombatBehaviorWaitBehindCover>::`scalar deleting destructor', vtable sim 0.74)
-// sub_1408d6920: call sub_140875320((CombatBehaviorTreeNode*)self); if (flag & 1) sub_1415a743c(self, 0x28); return self
+// sub_1408d6920: Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::DeletingDtor_CombatBehaviorWaitBehindCover(unsigned int flag) {
     SKD_FN(1408d6920);
     this->Destruct();
@@ -2268,7 +2268,7 @@ void CombatBehaviorTreeNodeObject::Enter_CombatBehaviorWaitBehindCover(void* apT
 }
 
 // sub_1408d8570  name: CombatBehaviorTreeNodeObject<CombatBehaviorDrinkPotion>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of CombatBehaviorTreeNode; the LE vtable of the class has the same number of slots and this function there; 199 of 199 other sourced functions in this slot have the name)
-// sub_1408d8570: call sub_140875320((CombatBehaviorTreeNode*)self); if (flag & 1) sized-delete(self, 0x28); return self.
+// sub_1408d8570: Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::DeletingDtor_CombatBehaviorDrinkPotion(unsigned int flag) {
     SKD_FN(1408d8570);
     this->Destruct();

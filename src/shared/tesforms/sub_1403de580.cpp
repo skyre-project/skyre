@@ -1,5 +1,4 @@
 // name: ReleaseDeferredNodeLists  // src: GUESS (confidence: low) (drains three intrusive lists via a release callback, resets head/tail slots, then tail-calls a teard)
-// sub_1403de580: cloned from sub_14050d080 (same instruction shape; address references re-pointed by shapeclone.py)
 // Drains three intrusive node lists rooted at a1+0x8 / a1+0x20 (next at +0x400), then tail-calls sub_140ce3f60(a1).
 
 namespace {

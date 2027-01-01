@@ -55,7 +55,7 @@ struct Functor {
 }
 
 // sub_140575b30  name: MessageBoxData::~MessageBoxData  // src: COMMONLIB (vtable slot 0x0: ~MessageBoxData() override)
-// IUIMessageData scalar deleting dtor: release +0x40 refcount, dtor +0x20/+0x10, set vtbl, optional free.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 MessageBoxData* MessageBoxData::DeletingDtor(unsigned int flags /* src: GUESS (medium) bit 0 = also free the block */) {
     SKD_FN(140575b30);
     MessageBoxData* self = (MessageBoxData*)this;

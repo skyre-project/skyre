@@ -407,7 +407,7 @@ extern "C" int sub_1405d3e00(void*, void*);
 extern "C" unsigned int FindActiveEffectByIDFunctor_Accept(char* a, char* b);  // 1405d3fb0
 // 1405d3fb0
 // sub_14017df70  name: MagicTarget::~MagicTarget  // src: COMMONLIB (vtable slot 0x0: virtual ~MagicTarget())
-// sub_14017df70: calls sub_1405d0d60(this); if (flag & 1) sub_1415a743c(this, 0x18); returns this.
+// sub_14017df70: Destroys the object; the caller's flag says whether its memory is freed too.
 long long MagicTarget::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(14017df70);
     this->Destruct();  // src: GUESS (low)

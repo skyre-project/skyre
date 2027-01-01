@@ -94,7 +94,7 @@ const char* BGSStoryManagerEventNode::GetFormEditorID() {
 }
 
 // sub_140535d90  name: BGSStoryManagerEventNode::~BGSStoryManagerEventNode  // src: COMMONLIB (vtable slot 0x0: ~BGSStoryManagerEventNode() override)
-// BGSStoryManagerEventNode scalar deleting destructor (vtable store, base dtors, optional sized free of 0x68 bytes).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BGSStoryManagerEventNode* BGSStoryManagerEventNode::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140535d90);
     // Reset the vtable to the base-class layout before running base destructors.

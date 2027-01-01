@@ -41,7 +41,7 @@ bool ImageSpaceModifierInstanceTemp::IsExpired() {
 }
 
 // sub_1402a56b0  name: ImageSpaceModifierInstanceTemp::~ImageSpaceModifierInstanceTemp  // src: COMMONLIB (vtable slot 0x0: ~ImageSpaceModifierInstanceTemp() override)
-// sub_1402a56b0: call sub_1402a52d0(this); if (flag & 1) sub_1415a743c(this, 0x30); return this.
+// sub_1402a56b0: Destroys the object; the caller's flag says whether its memory is freed too.
 ImageSpaceModifierInstanceTemp* ImageSpaceModifierInstanceTemp::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1402a56b0);
     this->ImageSpaceModifierInstance::Destruct();  // base-class destructor: ImageSpaceModifierInstance::~ImageSpaceModifierInstance  // src: GUESS (low)

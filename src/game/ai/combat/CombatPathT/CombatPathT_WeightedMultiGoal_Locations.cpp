@@ -100,7 +100,7 @@ unsigned int CombatPathT_WeightedMultiGoal_Locations::TryResolveTarget() {
     return (unsigned int)(bool)(ok);
 }
 // sub_1408eb280  name: CombatPathT<CombatPathRequestWeightedMultiGoal,CombatPathDestinationLocations>::`scalar deleting destructor'  // src: LE_MAP (??_G?$CombatPathT@VCombatPathRequestWeightedMultiGoal@@VCombatPathDestinationLocations@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$CombatPathT@VCombatPathRequestWeightedMultiGoal@@VCombatPathDestinationLocations@@)
-// sub_1408eb280: CombatPathT<CombatPathRequestWeightedMultiGoal,CombatPathDestinationLocations> dtor (deleting when bit0 set)
+// sub_1408eb280: Destroys the object; the caller's flag says whether its memory is freed too.
 long long CombatPathT_WeightedMultiGoal_Locations::Destruct_1408eb280(char flags /* src: GUESS (medium) */) {
     SKD_FN(1408eb280);
     CombatPathT_WeightedMultiGoal_Locations* self = this;  // src: GUESS (high)

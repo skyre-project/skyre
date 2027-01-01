@@ -1235,7 +1235,7 @@ void MovementPathManagerArbiter::CompletePath() {
 }
 
 // sub_1411d5b20  name: MovementPathManagerArbiter::~MovementPathManagerArbiter  // src: GUESS (confidence: high) (scalar deleting dtor; runs the arbiter body dtor, then frees when flags bit 0 is set)
-// sub_1411d5b20: MovementPathManagerArbiter scalar deleting destructor
+// sub_1411d5b20: Destroys the object; the caller's flag says whether its memory is freed too.
 MovementPathManagerArbiter* MovementPathManagerArbiter::DeletingDtor(unsigned int flags /* src: GUESS (medium) bit 0 selects delete */) {
     SKD_FN(1411d5b20);
     Arbiter* self = (Arbiter*)this;

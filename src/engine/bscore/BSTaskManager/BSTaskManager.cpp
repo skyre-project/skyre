@@ -260,7 +260,6 @@ static_assert(sizeof(Struct_140fc3980_thread) == 0x58, "Struct_140fc3980_thread 
 }
 
 // sub_140fc27f0  name: BSTaskManager::BSTaskManager  // src: GUESS (confidence: high) (placement-new into self, sets vtable, creates worker threads and arrays; folder is BSTaskManager)
-// sub_140fc27f0: BSTaskManager constructor
 void* BSTaskManager::Construct(int ctxSize /* src: GUESS (low) */, int threadCount /* src: GUESS (medium) */, unsigned int arrLen /* src: GUESS (medium) */) {
     SKD_FN(140fc27f0);
     __assume(this != nullptr);

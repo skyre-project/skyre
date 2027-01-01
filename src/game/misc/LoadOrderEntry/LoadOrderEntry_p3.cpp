@@ -449,7 +449,6 @@ void LoadOrderEntry::Update(float dt /* src: GUESS (medium) */) {
 }
 
 // sub_141600d50  name: LoadOrderEntry::~LoadOrderEntry  // src: GUESS (confidence: high) (resets vptr, frees owned object at +0xA0 and refcounted at +0xB0, calls base teardown)
-// LoadOrderEntry teardown: reset vptr, release owned object at +0xA0 and refcounted object at +0xB0, then base teardown.
 void LoadOrderEntry::Destruct_141600d50() {
     SKD_FN(141600d50);
     (*(void**)(this)) = LoadOrderEntry_vftable;

@@ -71,7 +71,7 @@ bool CheckParameterReachedFunctor::IsEndReached(Struct_1411cc740* ctx /* src: GU
 }
 
 // sub_1411d2b10  name: CheckParameterReachedFunctor::`scalar deleting destructor'  // src: FO4_PDB (CheckParameterReachedFunctor::`scalar deleting destructor', vtable sim 0.71)
-// sub_1411d2b10: CheckParameterReachedFunctor ctor/scalar-deleting dtor (vtable store, base dtor, optional free(this,0x10))
+// sub_1411d2b10: Destroys the object; the caller's flag says whether its memory is freed too.
 CheckParameterReachedFunctor* CheckParameterReachedFunctor::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1411d2b10);
     *(char**)this = CheckParameterReachedFunctor_vftable;

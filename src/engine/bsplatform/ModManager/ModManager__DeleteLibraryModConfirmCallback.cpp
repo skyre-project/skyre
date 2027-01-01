@@ -7,7 +7,7 @@ extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, void* t, vo
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_1405b7b80  name: ModManager::DeleteLibraryMod_ConfirmCallback::`scalar deleting destructor'  // src: FO4_PDB (ModManager::DeleteLibraryMod_ConfirmCallback::`scalar deleting destructor', tufill sim 0.70)
-// IMessageBoxCallback scalar deleting-dtor body: release owned member, reset vptr, optional delete(this,0x28).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 ModManager__DeleteLibraryModConfirmCallback* ModManager__DeleteLibraryModConfirmCallback::Destruct_1405b7b80(char deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1405b7b80);
     // release owned member only when flag 0x40 is set in unk18

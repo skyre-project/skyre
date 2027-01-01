@@ -6,7 +6,7 @@ extern "C" char DAT_141827098[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_1402f8f90  name: TESObjectREFRDef::ILinkedReferenceFunctor::`scalar deleting destructor'  // src: LE_MAP (??_GILinkedReferenceFunctor@TESObjectREFRDef@@UAEPAXI@Z, matched by vtable slot 0x0 of TESObjectREFRDef::ILinkedReferenceFunctor)
-// sub_1402f8f90: ILinkedReferenceFunctor-style scalar deleting dtor (vptr store; if (flags&1) free(this,8); return this)
+// sub_1402f8f90: Destroys the object; the caller's flag says whether its memory is freed too.
 TESObjectREFRDef__ILinkedReferenceFunctor* TESObjectREFRDef__ILinkedReferenceFunctor::Destruct_1402f8f90(char flags /* src: GUESS (medium) */) {
     SKD_FN(1402f8f90);
     *(void**)this = TESObjectREFRDef_ILinkedReferenceFunctor_vftable;

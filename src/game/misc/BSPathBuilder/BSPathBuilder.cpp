@@ -2022,7 +2022,7 @@ bool BSPathBuilder::RunNavMeshSearch(float* aStartLocation /* name src: FO4_PDB 
 }
 
 // sub_141209fb0  name: BSPathBuilder::~BSPathBuilder  // src: GUESS (confidence: high) (scalar deleting dtor, frees 0x28 bytes)
-// sub_141209fb0: scalar deleting destructor; calls base dtor, conditionally sized-frees (0x28), returns this.
+// sub_141209fb0: Destroys the object; the caller's flag says whether its memory is freed too.
 BSPathBuilder* BSPathBuilder::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(141209fb0);
     this->Destruct();

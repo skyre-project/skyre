@@ -297,7 +297,6 @@ void** bhkConvexTransformShape::Destruct(__int64 a2 /* src: GUESS (low) (unused 
 }
 
 // sub_1410acd90  name: bhkConvexTransformShape::CreateClone  // src: LE_MAP (by vtable slot, confidence: high: slot 0x17 of NiObject; 214 of 214 other sourced functions in this slot have the name)
-// sub_1410acd90: cloned from sub_141088490 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_1410acd90: TLS-tagged allocate-and-dispatch helper; returns the allocated object (or null).
 void* bhkConvexTransformShape::Clone(void* cloning /* src: GUESS (low) */) {
     SKD_FN(1410acd90);

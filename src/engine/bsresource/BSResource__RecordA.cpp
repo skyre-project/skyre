@@ -7,7 +7,6 @@ extern "C" void BSTArrayBase_dtor_e0ca0(void*);
 extern "C" void BSTArrayHeapAllocator_dtor(void*);
 
 // sub_1401ae860  name: BSResource::RecordA::~RecordA  // src: GUESS (confidence: medium) (dtor shape, cloned from sub_140ed02b0)
-// sub_1401ae860: cloned from sub_140ed02b0 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_1401ae860 -- BSResource record "A" dtor (one of three identical per-group instances): if the pointer at +0 is set, runs
 // sub_140ce0ed0 on it and zeroes the count at +0x10; then the (empty) member dtor sub_140ce0ca0(+0x10) and the base-at-+0
 // dtor sub_140ce0f30 (tail call, modelled as a scope guard).

@@ -78,7 +78,7 @@ BSImagespaceShaderISCopySubRegionCS* BSImagespaceShaderISCopySubRegionCS::Constr
 }
 
 // sub_141508810  name: BSImagespaceShaderISCopySubRegionCS::~BSImagespaceShaderISCopySubRegionCS  // src: GUESS (confidence: high) (Calls base dtor, then conditionally frees self when flags&1; scalar deleting destructor pattern)
-// sub_141508810: call base init on this; if (flag & 1) call deleting-style release; return this.
+// sub_141508810: Destroys the object; the caller's flag says whether its memory is freed too.
 BSImagespaceShaderISCopySubRegionCS* BSImagespaceShaderISCopySubRegionCS::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(141508810);
     this->Destruct_1415647f0();

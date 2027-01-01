@@ -3724,7 +3724,7 @@ extern "C" void AIProcess_ClearActionHeadtrackTarget(char* a, unsigned char b); 
 extern "C" void sub_14074c2f0(char* a);
 extern "C" long long AIProcess_CleanUpGreetingInfo(AIProcess* self);  // 1406f4720
 namespace {
-// ref-counted record released like retail: lock xadd -1, on 1 -> sub_1405ec640 + sized delete 0x48
+// Releases one reference to a dialogue item and destroys it when that was the last one.
 inline void releaseRec(void* o) {
   if (o && _InterlockedExchangeAdd((volatile long*)o, -1) == 1) {
     DialogueItem_dtor(o);
@@ -3743,7 +3743,7 @@ inline unsigned handleOf(char* a1) {
     h = (BSUntypedPointerHandle_16_10_hNull);
   return h;
 }
-// drops the process-manager's pending ref (DAT_1431df408+0x78) when it belongs to this actor
+// If this actor is the last speaker, runs the result of its waiting topic info, or else clears the last speaker.
 inline void dropPending(char* a1) {
   unsigned cur = handleOf(a1);
   MenuTopicManager* pm = (MenuTopicManager*)MenuTopicManager_pInstance;
@@ -4038,7 +4038,7 @@ extern "C" unsigned int sub_1406f51c0(AIProcess* self);
 extern "C" int DAT_1420a0f58;
 extern "C" char* DAT_14219e5e0;
 namespace {
-// Effect is inactive when flags 0x180 are both set and the timer at 0x110 has run out.
+// Says whether the actor can speak: not when both flags are set and the voice timer has run out.
 __forceinline bool IsEffectActive(char* self) {
     if (((unsigned int)((Actor*)self)->boolBits & 0x180) == 0x180 && *(float*)&((Actor*)self)->voiceTimer <= 0.0f) {
         return false;
@@ -4889,9 +4889,7 @@ extern "C" char DAT_141994ee8[];
 extern "C" void SkyrimScript_LogFormError(char* item, void* a2, VObj* obj, int a4, unsigned a5);  // 1409cf6e0
 
 // sub_140285a30  name: Actor::IsOnHorse  // src: LE_MAP (matched by hand, confidence: medium: body, callers; Actor::IsOnHorse: true if the actor is no mount itself and has an ExtraInteraction (0xa9): it rides; stands with TESObjectDOOR::Activate, in whose .obj the LE map has it)
-// sub_140285a30 -- if bit 1 of the flags dword at self+0x204 is clear, take the sub-object lock at
-// self+0x88 (acquire sub_140ce3250 / release sub_140ce3510, RAII with null check) and run
-// sub_1401573e0(self+0x70, 0xa9); returns its truth value (false when the bit is set).
+// sub_140285a30: Says whether the actor is on a horse, unless the flag that rules it out is set.
 bool Actor::IsOnHorse() {
     SKD_FN(140285a30);
     unsigned flags204 = *(volatile unsigned*)&this->boolFlags;  // src: GUESS (high) dword at +0x204
@@ -4909,7 +4907,7 @@ bool Actor::IsOnHorse() {
 }
 
 // sub_1402e7ea0  name: TESObjectREFR::RemoveOutfitItems  // src: LE_MAP (?RemoveOutfitItems@TESObjectREFR@@QAEXPAVBGSOutfit@@@Z, matched within its source file (tools: small pool), confidence: high: second source: both programs; CommonLib: Actor::RemoveOutfitItems)
-// sub_1402e7ea0 -- scan a list of lists for the first entry whose helper matches id, then dispatch virtual 0x2b0
+// sub_1402e7ea0: Takes the outfit items of the given outfit out of the actor's inventory changes.
 void Actor::RemoveOutfitItems(TESForm* form /* src: GUESS (medium) */) {
     SKD_FN(1402e7ea0);
   bSkipRemovePart = 1;
@@ -4942,8 +4940,7 @@ void Actor::RemoveOutfitItems(TESForm* form /* src: GUESS (medium) */) {
 }
 
 // sub_1402e7fc0  name: Actor::HasOutfitItems  // src: COMMONLIB (CommonLibSSE-po3)
-// sub_1402e7fc0 -- true if any entry of the nested lists reachable from sub_14022b2e0()'s head
-// resolves (sub_1401648b0) to a record whose +0x10 equals obj->+0x14 (or obj's id is 0).
+// sub_1402e7fc0: Says whether the inventory holds an item of the given outfit; with no outfit form ID, of any outfit.
 bool Actor::HasOutfitItems(TESForm* obj /* src: GUESS (medium) */) {
     SKD_FN(1402e7fc0);
   if (obj == 0) return false;
@@ -5017,7 +5014,7 @@ void Actor::AddWornOutfit(TESForm* form /* src: GUESS (high) */, char flag /* sr
 }
 
 // sub_1402ef760  name: Actor::IsLimbGone  // src: COMMONLIB (CommonLibSSE-po3)
-// sub_1402ef760 -- if sub_140171370(this+0x70) yields a record, forward (record, arg) to sub_140180680.
+// sub_1402ef760: Says whether the given limb has been dismembered.
 unsigned char Actor::IsLimbGone(int arg /* src: GUESS (low) */) {
     SKD_FN(1402ef760);
   ExtraDismemberedLimbs* record = (ExtraDismemberedLimbs*)ExtraDataList_GetDismembermentExtra(&this->extraList);  // src: GUESS (medium) -- extraList at 0x70 is the lookup list
@@ -5268,7 +5265,7 @@ int Actor::GetActorDetectedTarget(Actor* defender /* src: GUESS (low) */, float 
 }
 
 // sub_14041de80  name: Actor::GetWarmthRating  // src: COMMONLIB (CommonLibSSE-po3)
-// sub_14041de80: warmth query - visits object via WarmthCalcFunc, then adds vfunc(0x4C) result.
+// sub_14041de80: Returns the warmth of the worn items plus the actor's warmth rating value.
 float Actor::GetWarmthRating() {
     SKD_FN(14041de80);
     float warmthSum = 0.0f;  // src: GUESS (medium) accumulator for visitor result
@@ -5283,7 +5280,7 @@ float Actor::GetWarmthRating() {
 }
 
 // sub_1405d5aa0  name: Actor::DispelWornItemEnchantments  // src: COMMONLIB (CommonLibSSE-po3)
-// sub_1405d5aa0 -- build a stack visitor {vtbl DispelWornItemEnchantsVisitor, self+0xa0}; obj = sub_14022b2c0(); if (obj) sub_140237300(obj, &visitor).
+// sub_1405d5aa0: Dispels the enchantments of the worn items.
 void Actor::DispelWornItemEnchantments() {
     SKD_FN(1405d5aa0);
     DispelVisitor visitor((char*)(this) + 0xA0);  // src: GUESS (high)
@@ -5293,7 +5290,7 @@ void Actor::DispelWornItemEnchantments() {
 }
 
 // sub_1405d5af0  name: PreloadWornItemEnchants  // src: GUESS (confidence: medium) (fetches inventory changes for a ref, then runs VisitWornItems with a preload visitor vtable)
-// sub_1405d5af0: calls sub_14022b2c0(a1); if non-null, visits it via sub_140237300 with the PreloadWornItemEnchantsVisitor vtable.
+// sub_1405d5af0: Preloads the enchantments of the worn items.
 void Actor::PreloadWornItemEnchants() {
     SKD_FN(1405d5af0);
     stack_visitor::ItemChangeVisitor visitor(PreloadWornItemEnchantsVisitor_vftable);
@@ -5303,7 +5300,7 @@ void Actor::PreloadWornItemEnchants() {
 }
 
 // sub_14066fc60  name: WeaponHandlerHelper::GetHandWeapon  // src: LE_MAP (?GetHandWeapon@WeaponHandlerHelper@@YAPBVTESObjectWEAP@@AAVActor@@ABW4WeaponHand@1@@Z, matched within its source file (tools: small pool), confidence: medium: score 10.8, gap 4.5)
-// sub_14066fc60: dispatch on *a2 to a getter on a1->[0xF8], return result only if its byte at +0x1A is 0x29.
+// sub_14066fc60: Returns the weapon equipped in the chosen hand, or null.
 TESObjectWEAP* Actor::GetEquippedWeapon(int* selector /* src: GUESS (medium) */) {
     SKD_FN(14066fc60);
     AIProcess* process = this->currentProcess;  // src: GUESS (medium)
@@ -5583,11 +5580,7 @@ char Actor::InitCharacterPhysics() {
 }
 
 // sub_1406709c0  name: Actor_ClearQueuedBlockLists  // src: GUESS (confidence: low) (Actor vtable slot 0xa2, CommonLib ClearQueuedBipedObjects; with a process at +0xF8 it drains the 42 block queues of the object at +0x268 and the one at +0x68)
-// sub_1406709c0: each queue is a list of 0x88-byte blocks (16 pointer slots, next at +0x80):
-//   +0x00 head block, +0x08 tail link, +0x10 last block, +0x18 free-block list, +0x20, +0x28 read cursor, +0x30 count.
-// For each queue: sub_1406b77a0(queue, sub_1406eb550(process)), then pop every element (sub_14019adc0 on its slot),
-// free every block (sub_140ce3eb0) and the free list, and reset the links. The 42 queues at (+0x268)+0x38 (stride
-// 0x78) are only touched when non-empty; the one at (+0x68)+0x30 always.
+// sub_1406709c0: Moves the queued 3D handles of the biped objects and of the loaded data to the process and empties the queues.
 void Actor::sub_1406709c0() {
     SKD_FN(1406709c0);
     AIProcess* proc = this->currentProcess;  // src: GUESS (medium)
@@ -5878,7 +5871,6 @@ NiAVObject* Actor::Load3D(char backgroundLoading /* src: GUESS (medium) forwarde
 }
 
 // sub_1406715d0  name: Actor::Set3D  // src: COMMONLIB (vtable slot 0x6c: void Set3D(NiAVObject* a_object, bool a_queue3DTasks = true) override)
-// sub_1406715d0 — Actor::SetParentCell
 void Actor::Set3D(NiAVObject* object /* src: GUESS (high) */, bool queue3DTasks /* src: COMMONLIB (a_queue3DTasks in Set3D prototype) */) {
     SKD_FN(1406715d0);
     bool had3D = this->Get3D2() != nullptr;  // src: GUESS (high)
@@ -5969,7 +5961,7 @@ void Actor::Set3D(NiAVObject* object /* src: GUESS (high) */, bool queue3DTasks 
 
 // sub_140671930  name: Actor::GetBoundMin  // src: COMMONLIB (vtable slot 0x73: NiPoint3 GetBoundMin() const override)
 // locals: src: GUESS (confidence: medium) (named from their use)
-// Computes a 3-float difference vector from a1->0xf8 record into a2; falls back to sub_1402eeec0.
+// Returns the lower corner of the bounds, taken from the process when it has its own.
 float* Actor::GetBoundMin(float* outVec /* src: GUESS (medium) */) {
     SKD_FN(140671930);
   if (this->currentProcess && AIProcess_SetRefreshFlareFlags(this->currentProcess)) {
@@ -6001,7 +5993,7 @@ float* Actor::GetBoundMin(float* outVec /* src: GUESS (medium) */) {
 }
 
 // sub_140671a10  name: Actor::GetBoundMax  // src: COMMONLIB (vtable slot 0x74: NiPoint3 GetBoundMax() const override)
-// sub_140671a10: vec3 accumulate from obj+0xF8 record into globals, or fallback to sub_1402eefc0; returns out.
+// sub_140671a10: Returns the upper corner of the bounds, taken from the process when it has its own.
 void* Actor::GetBoundMax(void* outPos__p /* src: GUESS (high) */) {
     SKD_FN(140671a10);
     float* outPos = (float*)outPos__p;
@@ -6106,7 +6098,7 @@ void Actor::UpdateRagdollShapes() {
 }
 
 // sub_140672570  name: Actor::RemoveRagdollShapes  // src: GUESS (confidence: low) (Actor: takes the shapes of slot 0x67 out of the manager and sets the three indices to 0xFFFF; CommonLib: Unk_69)
-// sub_140672570: if obj->+0xF8 is valid, notify via sub_140602200 and reset slots 0..2, then sub_140728e50(obj->+0xF8, 0).
+// sub_140672570: Removes the face target's ragdoll shapes from the process lists and clears them in the process.
 void Actor::RemoveRagdollShapes() {
     SKD_FN(140672570);
   AIProcess* process = this->currentProcess;  // src: GUESS (medium) (the AIProcess held at +0xF8)
@@ -6489,7 +6481,7 @@ long long Actor::CanUseIdle(long long node /* src: GUESS (low) */) {
 }
 
 // sub_140673820  name: Actor::GetHeading  // src: COMMONLIB (vtable slot 0xa4: virtual float GetHeading(bool a_ignoreRaceSettings) const)
-// sub_140673820: returns angle at +0x50, optionally adding +0x4C and wrapping to [0, 2*pi]
+// sub_140673820: Returns the heading; unless the raw value is asked for, some races add a second angle and wrap to a full turn.
 float Actor::GetHeading(bool raw) {
     SKD_FN(140673820);
     Actor* p = this;
@@ -6510,10 +6502,7 @@ float Actor::GetHeading(bool raw) {
 }
 
 // sub_1406740b0  name: Actor::SetHeading  // src: COMMONLIB (CommonLibSSE-po3)
-// sub_1406740b0 -- (self, float angle in xmm1): for an actor whose flags (+0xc8 & 0x1e00000) are one of 0, 0x800000,
-// 0x1000000, 0xe00000, or 0xc00000 with (+0xc8 & 0x3c000), and which is not (self+0xf8 != 0 with +0xc8 & 0xe000000):
-// wrap the angle into [0, 2pi], then when the object at +0x1f8 has bit 9 of its +0x108 flags: wrap (angle - self[0x50])
-// into [-pi, pi] and call sub_1402f0da0(self, that); otherwise sub_1402f0e20((TESObjectREFR*)self, angle).
+// sub_1406740b0: Turns the actor to the given angle, when its current state allows turning.
 void Actor::SetHeading(float angle /* src: GUESS (high) */) {
     SKD_FN(1406740b0);
   unsigned flags = this->actorState1.lifeState;  // src: GUESS (medium) (+0xc8 actor flags)
@@ -6638,9 +6627,7 @@ void Actor::SetCurrentScene_140674b90(BGSScene* scene /* src: GUESS (high) */) {
 }
 
 // sub_140674f90  name: Actor::GetIntimidatedbyPlayer  // src: LE_MAP (?GetIntimidatedbyPlayer@Actor@@QAE_NXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_140674f90 -- time-stamp validity: with t = *(self+0x184) (0x7fffffff = invalid) and not flag bit 10 of +0x204:
-// true when (((DAT_14324417c << 4) | DAT_1420b6ec8) << 9 | (signed char)DAT_143244178) <= t, else invalidate (t = 0x7fffffff)
-// and return false.
+// sub_140674f90: Says whether the intimidate or bribe time stamp still holds, and clears it once it has run out.
 bool Actor::GetIntimidatedbyPlayer() {
     SKD_FN(140674f90);
   unsigned stamp = this->intimidateBribeDayStamp;  // src: GUESS (medium) (day stamp held at +0x184)
@@ -6653,7 +6640,6 @@ bool Actor::GetIntimidatedbyPlayer() {
 }
 
 // sub_1406754b0  name: Actor::IsTalking  // src: LE_MAP (matched by hand, confidence: medium: object order, body, callers; Actor::IsTalking: the condition IsTalking gives its result; false only if both bits are set and the voice timer has run out)
-// sub_1406754b0 -- true unless (flags@0xe8 & 0x180) == 0x180 and the float at +0x110 is <= 0.
 bool Actor::CanSpeak() {
     SKD_FN(1406754b0);
   return (this->boolBits & 0x180) != 0x180 || this->voiceTimer > 0.0f;
@@ -6692,7 +6678,7 @@ L15:
 }
 
 // sub_140676110  name: Actor::DoMoveToHigh  // src: COMMONLIB (vtable slot 0x91: void DoMoveToHigh() override)
-// sub_140676110: calls vfunc +0x788 on a1, then tail-calls sub_140781460(global, a1).
+// sub_140676110: Moves the actor to high processing and takes it off the list of temporary changes.
 void Actor::DoMoveToHigh() {
     SKD_FN(140676110);
   this->MoveToHigh();
@@ -6728,7 +6714,7 @@ char Actor::SaveGameTest_140676140() {
 }
 
 // sub_1406768e0  name: Actor::GetEditorLocation2  // src: COMMONLIB (vtable slot 0x3d: bool GetEditorLocation2(NiPoint3& a_outPos, NiPoint3& a_outRot, TESForm*& a_outWorldOrCell, TESObjectCELL* a_fallback) override)
-// sub_1406768e0 -- copy out editor location; fails when editorLocForm is null.
+// sub_1406768e0: Copies out the editor location and rotation; fails when the actor has no editor location.
 bool Actor::GetEditorLocation2(uint32_t* outPos /* src: GUESS (high) */, unsigned int* outRot__p /* src: GUESS (high) */, void** outWorldOrCell__p /* src: GUESS (high) */, TESObjectCELL* fallbackCell /* src: GUESS (medium) (fallback owner cell) */) {
     SKD_FN(1406768e0);
     Struct_1406768e0_outRot* outRot = (Struct_1406768e0_outRot*)outRot__p;
@@ -6862,7 +6848,7 @@ done:
 
 // sub_140676e30  name: Actor::DetachCharController  // src: COMMONLIB (vtable slot 0xa7: virtual void DetachCharController())
 // locals: src: GUESS (confidence: high) (named from their use)
-// sub_140676e30: if this->+0xF8 resolves to a non-null object, notify it; always forward this to global dispatcher; returns whether notified.
+// sub_140676e30: Takes the character controller out of its world; returns whether there was one.
 unsigned int Actor::DetachCharController() {
     SKD_FN(140676e30);
   bool isNotified = false;
@@ -6878,7 +6864,7 @@ unsigned int Actor::DetachCharController() {
 }
 
 // sub_140676e90  name: Actor::RemoveCharController  // src: COMMONLIB (vtable slot 0xa8: virtual void RemoveCharController())
-// sub_140676e90: sets TLS tag 0x36 for scope, calls vfunc+0x538, runs conditional callee chain on a1+0xF8, returns bool.
+// sub_140676e90: Detaches the character controller, drops its event sink and releases it from the process.
 unsigned int Actor::RemoveCharController() {
     SKD_FN(140676e90);
     AutoMemContext ts(MC_HAVOK_CONTROLLER);
@@ -6900,7 +6886,7 @@ unsigned int Actor::RemoveCharController() {
 }
 
 // sub_140676f60  name: Actor::DetachHavok  // src: COMMONLIB (vtable slot 0x65: bool DetachHavok(NiAVObject* a_obj3D) override)
-// sub_140676f60: guarded cleanup on this+0xf8, vcall +0x538, clear word bit 0 at [this+0x68]+0x28; returns flag byte.
+// sub_140676f60: Detaches the character controller and removes the actor's 3D from the physics world.
 unsigned int Actor::DetachHavok() {
     SKD_FN(140676f60);
   if (this->currentProcess) {
@@ -6925,7 +6911,7 @@ unsigned int Actor::DetachHavok() {
 }
 
 // sub_140677000  name: Actor::InitHavok  // src: COMMONLIB (vtable slot 0x66: void InitHavok() override)
-// sub_140677000: enters critical section at +0x290 under TLS alloc tag 0x36, calling sub_14066ff80 if uncontended.
+// sub_140677000: Initialises the character physics, unless another thread holds the physics lock; then it only waits for it.
 void Actor::InitHavok() {
     SKD_FN(140677000);
     AutoMemContext scope(MC_HAVOK_CONTROLLER);  // src: GUESS (medium) (RAII guard for the TLS alloc tag)
@@ -6939,7 +6925,7 @@ void Actor::InitHavok() {
 }
 
 // sub_1406770a0  name: Actor::SetPosition  // src: COMMONLIB (vtable slot 0xa9: virtual void SetPosition(const NiPoint3& a_pos, bool a_updateCharController))
-// sub_1406770a0: pos-store helper; under a TLS tag 0x36 it calls sub_140722110 + sub_1406c2c50 and sets fields, then virtual call +0x380 and stores pos into result+0x6c..0x74.
+// sub_1406770a0: Places the actor and, if asked, moves its character controller there with its velocity and fall height reset.
 unsigned* Actor::SetPosition(unsigned* pos /* src: GUESS (medium) */, bool updateCharController /* src: GUESS (medium) */) {
     SKD_FN(1406770a0);
     TESObjectREFR_SetLocationOnReference(this, (const float*)pos);
@@ -7005,7 +6991,8 @@ long long Actor::RemoveWeapon(int equipIndex /* src: GUESS (medium) */) {
 }
 
 // sub_140677330  name: Actor::OnAddCellPerformQueueReference  // src: COMMONLIB (vtable slot 0x90: bool OnAddCellPerformQueueReference(TESObjectCELL& a_cell) const override)
-// sub_140677330: returns !sub_140741350(global) && a2[0x44] != 3
+// sub_140677330: Says whether the reference has to be queued when its cell is added: not while the player sleeps or rests, nor
+// for one cell state.
 bool Actor::OnAddCellPerformQueueReference(TESObjectCELL* cell) {
     SKD_FN(140677330);
     if (PlayerCharacter_IsSleepingorResting((char*)(*(void**)&g_pPlayer)))
@@ -7014,7 +7001,7 @@ bool Actor::OnAddCellPerformQueueReference(TESObjectCELL* cell) {
 }
 
 // sub_140677920  name: Actor::Update3DPosition  // src: COMMONLIB (vtable slot 0x3f: void Update3DPosition(bool a_warp) override)
-// sub_140677920: scale a1's xyz by 0.0142875 into a float[4] and pass it to a vfunc on sub_140722110(a1->+0xF8), then tail-call sub_1402dfd50.
+// sub_140677920: Moves the character controller to the actor's position, then updates the 3D position.
 __int64 Actor::Update3DPosition(unsigned char warp /* src: GUESS (medium) */) {
     SKD_FN(140677920);
   AIProcess* process = this->currentProcess;  // src: GUESS (medium)
@@ -7198,10 +7185,7 @@ char Actor::InitializeChairBedQuickAnim(TESObjectREFR* furniture /* src: GUESS (
 }
 
 // sub_1406797c0  name: Actor::DoDamage  // src: COMMONLIB (CommonLibSSE-po3)
-// sub_1406797c0 -- apply `amount` of damage to an actor-like object: bails if the sub-object at
-// +0xa0 says so (vslot 4) or flag bit 14 of +0x204 is set; scales by a difficulty factor from
-// sub_140421cc0 (unless flag is ~0 or the factor >= 1), forwards to the +0x160 / +0xf8
-// sub-systems, notifies via sub_1406c5220 and finally calls virtual slot 0x4c8.
+// sub_1406797c0: Applies the damage, unless the actor is invulnerable or flagged against it; difficulty only scales it down.
 bool Actor::DoDamage(float amount /* src: GUESS (medium) */, Actor* src /* src: GUESS (medium) */, unsigned char flag /* src: GUESS (low) */) {
     SKD_FN(1406797c0);
   if (static_cast<MagicTarget&>(*this).IsInvulnerable()) return false;  // src: COMMONLIB (MagicTarget slot 4)
@@ -7359,7 +7343,7 @@ void Actor::UpdateLowMovement(float deltaTime /* src: GUESS (medium) */) {
 }
 
 // sub_14067d370  name: Actor::UpdateCharacterControllerSimulationSettings  // src: COMMONLIB (vtable slot 0xaf: virtual void UpdateCharacterControllerSimulationSettings(bhkCharacterController& a_controller))
-// sub_14067d370 -- set/clear bit 0x100000 of the dword at (a2 + 0x218) according to the global DAT_14323042c.
+// sub_14067d370: Sets or clears one controller flag according to whether the scene is complex.
 void Actor::UpdateCharacterControllerSimulationSettings(bhkCharacterController* controller) {
     SKD_FN(14067d370);
   (void)(this);
@@ -7441,7 +7425,7 @@ long long Actor::UpdateNonRenderSafe(float deltaTime /* src: GUESS (medium) */) 
 }
 
 // sub_14067e830  name: Actor::ReparentWeapon  // src: LE_MAP (LE table ??_7Actor@@6BTESForm@@@ aligned with SE's: the slots before and after carry the same names on both sides; CommonLib: Unk_B4)
-// sub_14067e830: if a2 non-null, dispatch via sub_1406e49e0 test to sub_140668a00 or vtable+0x378 path into sub_1406b2330
+// sub_14067e830: Moves the weapon node to its new parent, through the task queue when that is required.
 void Actor::ReparentWeapon(TESObjectWEAP* ctx /* src: GUESS (low) */, unsigned char flags /* src: GUESS (low) */, char useAltPath /* src: GUESS (low) */) {
     SKD_FN(14067e830);
   if (ctx) {
@@ -7456,7 +7440,7 @@ void Actor::ReparentWeapon(TESObjectWEAP* ctx /* src: GUESS (low) */, unsigned c
 }
 
 // sub_14067e9d0  name: Actor::ModCrimeGoldValue  // src: COMMONLIB (vtable slot 0xb6: virtual void ModCrimeGoldValue(TESFaction* a_faction, bool a_violent, std::int32_t a_amount))
-// Forwards amount to sub_1403b5360, keyed by self->data.objectReference, when faction is non-null; returns amount.
+// Adds the amount to the crime gold the faction holds for this actor's base form.
 unsigned int Actor::ModCrimeGoldValue(TESFaction* faction, void* violent /* src: GUESS (low) */, unsigned int amount /* src: GUESS (medium) */) {
     SKD_FN(14067e9d0);
     // violent is not read here; the parameter keeps its pointer-width slot.
@@ -7466,10 +7450,7 @@ unsigned int Actor::ModCrimeGoldValue(TESFaction* faction, void* violent /* src:
 }
 
 // sub_14067ed10  name: Actor::CalculateCurrentVendorFaction  // src: COMMONLIB (CommonLibSSE-po3)
-// sub_14067ed10 -- refresh the cached "best match" at a1+0x168: if the timestamp at +0x170 is unset (-FLT_MAX) or
-// older than the global threshold, stamp it, clear the cache, gather candidates into a 128-slot small array
-// (sub_1401dc190 with the +0x70 source's list if present, else sub_1401dc3e0), then scan them for the first whose
-// lo/hi u16 range (+0xA8/+0xAA) brackets the global level and whose two predicate objects (+0xC0, +0xB8) accept.
+// sub_14067ed10: Refreshes the cached vendor faction, unless it was refreshed a short while ago.
 void* Actor::CalculateCurrentVendorFaction() {
     SKD_FN(14067ed10);
   unsigned bits = 0;  // src: GUESS (low)
@@ -8053,7 +8034,7 @@ float Actor::GetCurrentSpeed() {
 }
 
 // sub_140685f70  name: Actor::GetMaxCarryWeight  // src: LE_MAP (?GetMaxCarryWeight@Actor@@QAEMXZ, matched within its source file (tools: small pool), confidence: high: second source: both programs; CommonLib: Actor::GetTotalCarryWeight)
-// sub_140685f70: calls vfunc[1] of the object at this+0xB8 with 0x20, then sub_14038cff0(10, this, &out) and returns out as float.
+// sub_140685f70: Returns the carry weight actor value after the perk entry point has changed it.
 float Actor::GetMaxCarryWeight() {
     SKD_FN(140685f70);
     float carryWeight;  // src: GUESS (confidence: high)
@@ -8063,9 +8044,7 @@ float Actor::GetMaxCarryWeight() {
 }
 
 // sub_140685fc0  name: Actor::IsOverEncumbered  // src: COMMONLIB (CommonLibSSE-po3)
-// sub_140685fc0 -- bool: only for the special actor (DAT_1431df300), when neither sub_14074a4d0() nor
-// sub_140285a30(x) holds, compare two player-state values: modified value (vfunc[1](0x20), adjusted by
-// sub_14038cff0(10, ..)) < current value (vfunc[1](0x1f)).
+// sub_140685fc0: Says whether the player carries more than the carry weight allows; never for other actors or a rider.
 bool Actor::IsOverEncumbered() {
     SKD_FN(140685fc0);
   if (this == TESObjectREFR_pPlayerRefr) {
@@ -8084,7 +8063,7 @@ bool Actor::IsOverEncumbered() {
 }
 
 // sub_140686600  name: Actor::SetObjectReference  // src: COMMONLIB (vtable slot 0x84: void SetObjectReference(TESBoundObject* a_object) override)
-// sub_140686600: calls sub_1402f0c00((TESObjectREFR*)a1, (TESBoundObject*)v), then caches *(*(a1+0x40)+0x158) into a1+0x1f8 when a1+0x40 is non-null.
+// sub_140686600: Sets the base form and takes over the race from it.
 void Actor::SetObjectReference(TESBoundObject* object /* src: GUESS (medium) */) {
     SKD_FN(140686600);
     this->TESObjectREFR::SetObjectReference(object);
@@ -8123,10 +8102,10 @@ void Actor::GetEyeVector(float* pos /* src: GUESS (medium) */, float* outDir /* 
 }
 
 // sub_1406879a0  name: Actor::IsDead  // src: COMMONLIB (vtable slot 0x99: bool IsDead(bool a_notEssential = true) const override)
-// sub_1406879a0 -- Actor: is the life/knock state field (+0xC8 bits 21..24) one of the "down" states.
-// a2 != 0: states 2, 1, 5; a2 == 0: states 2, 1, 7, 5.
-// retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and this is a
-// virtual: its callers may test eax). The value in al is unchanged.
+// sub_1406879a0: Says whether the actor's life state counts as dead; unless essential actors are excluded, one more state
+// counts.
+// Sets the whole return value, not just its low byte, as the original does: this is a virtual method, so a
+// caller may test all of it.
 unsigned int Actor::IsDead_1406879a0(bool notEssential /* src: GUESS (high) */) {
     SKD_FN(1406879a0);
     unsigned stateWord = this->actorState1.lifeState;  // src: GUESS (medium) actorState1 dword
@@ -8142,8 +8121,7 @@ unsigned int Actor::IsDead_1406879a0(bool notEssential /* src: GUESS (high) */) 
 }
 
 // sub_140687ac0  name: Actor::IsMovementAnimationDriven  // src: COMMONLIB (CommonLibSSE-po3)
-// sub_140687ac0 -- bool: this->+0x150 object, queried (vfunc[3]) for interface DAT_14324f0b0, yields an object whose
-// vfunc[6]() is false.
+// sub_140687ac0: Says whether the movement controller lets the animation drive the motion.
 bool Actor::IsMovementAnimationDriven() {
     SKD_FN(140687ac0);
   // movementController (+0x150) is queried for an interface; the result is checked via vfunc[6].
@@ -8158,7 +8136,7 @@ bool Actor::IsMovementAnimationDriven() {
 }
 
 // sub_140687c90  name: Actor::SetActionComplete  // src: COMMONLIB (vtable slot 0x87: void SetActionComplete(bool a_set) override)
-// sub_140687c90: if this->f8 non-null, call sub_1406e96b0(f8, a2) then tail-call sub_1406f6dc0(f8).
+// sub_140687c90: Passes the completion to the process and clears its movement-stopped mark.
 void Actor::SetActionComplete(long long set /* src: GUESS (low) */) {
     SKD_FN(140687c90);  // header says bool; kept 64-bit to match the callee
     AIProcess* process = this->currentProcess;  // src: GUESS (low)
@@ -8170,9 +8148,7 @@ void Actor::SetActionComplete(long long set /* src: GUESS (low) */) {
 
 // sub_140687cd0  name: Actor::SetCommandState  // src: FO4_PDB (order: between 140687c90 and 140687f30; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 594, here 593)
 // locals: src: GUESS (confidence: medium) (named from their use)
-// sub_140687cd0 -- activate/deactivate a target node param_1 (isActive) under TLS tag(0x70):
-//   drive the focus pipeline, swap the global active node ((char*)DAT_143230778), recurse to deactivate
-//   the previously-active one.
+// sub_140687cd0: Starts or ends the actor being commanded by the player, ending the command on the previous one.
 void Actor::SetCommandState(char isActive /* src: GUESS (medium) */) {
     SKD_FN(140687cd0);
   Struct_140687cd0_tls* tls = (Struct_140687cd0_tls*)*(char**)(__readgsqword(0x58) + (unsigned long long)(unsigned long)_tls_index * 8);
@@ -8398,8 +8374,7 @@ void Actor::DoTrap1(void* srcBuf__p /* src: GUESS (low) */) {
 }
 
 // sub_14068ac70  name: Actor::CanUseWeapon  // src: GUESS (confidence: medium) (tests the weapon's flags and whether the actor's race allows its equip type)
-// sub_14068ac70 -- (self, rec, ignoreFlag): false when rec bit0@0x198; unless ignoreFlag, false when byte@0x19e has bit 7;
-// otherwise tail-calls sub_1403e82c0((TESRace*)(*(self+0x1f8)), (signed char)rec[0x19d]).
+// sub_14068ac70: Says whether the actor can use the weapon: its flags allow it and the race accepts its animation type.
 unsigned char Actor::CanUseWeapon(TESObjectWEAP* rec, char ignore) {
     SKD_FN(14068ac70);
   if ((*(char*)&rec->weaponData.flags2 & 1) != 0 || (!ignore && (signed char)rec->weaponData.flags < 0)) return 0;
@@ -8795,7 +8770,7 @@ bool Actor::CanAttackActor(Actor* other /* src: GUESS (high) */) {
 
 // sub_14068f1f0  name: Actor::SetSize  // src: COMMONLIB (vtable slot 0xd9: virtual void SetSize(float a_size))
 // locals: src: GUESS (confidence: high) (named from their use)
-// sub_14068f1f0: conditional dispatch on sub_1406e49e0; builds a 32-bit key from a1 or global, forwards size.
+// sub_14068f1f0: Sets the size through the task queue when that is required, or else applies it to the character controller.
 long long Actor::SetSize(float size /* src: GUESS (high) */) {
     SKD_FN(14068f1f0);
     if (TaskQueueInterface_ShouldUseTaskQueue()) {
@@ -9057,7 +9032,7 @@ void Actor::EndDialogue() {
 }
 
 // sub_14068fb00  name: Actor::SetUpTalkingActivatorActor  // src: COMMONLIB (vtable slot 0xdb: virtual Actor* SetUpTalkingActivatorActor(Actor* a_target, Actor*& a_activator))
-// sub_14068fb00: calls vtable slot 0x50 on a2 with 0x80000000, derives a flag dword (sub_14017e640 or DAT_14219e55c), forwards it to sub_1406e9750 on a1+0xf8, returns a2.
+// sub_14068fb00: Marks the target activator as changed and makes it the process's target.
 unsigned* Actor::SetUpTalkingActivatorActor(Actor* target /* src: GUESS (medium) */) {
     SKD_FN(14068fb00);
   unsigned flags; // src: GUESS (low) -- dword passed on to sub_1406e9750
@@ -9159,7 +9134,7 @@ void Actor::InitiateFlee(TESObjectREFR* fleeRef /* src: GUESS (high) */, bool ru
 }
 
 // sub_140690be0  name: Actor::GetCollisionFilter  // src: LE_MAP (?GetCollisionFilter@Actor@@QAE?AVCFilter@@XZ, matched within its source file (tools: small pool), confidence: high: second source: both programs; CommonLib: Actor::GetCollisionFilterInfo)
-// sub_140690be0 -- *out = (aux = this->+0xf8; p = aux ? sub_140722110(aux) : 0) ? p->vfunc[8](p, &tmp), tmp : 0; returns out.
+// sub_140690be0: Returns the character controller's collision filter, or zero without one.
 unsigned* Actor::GetCollisionFilter(unsigned* out /* src: GUESS (high) (result is written through *out) */) {
     SKD_FN(140690be0);
   AIProcess* aux = this->currentProcess;  // src: GUESS (medium) (currentProcess at +0xf8, passed to sub_140722110)
@@ -9177,7 +9152,7 @@ unsigned* Actor::GetCollisionFilter(unsigned* out /* src: GUESS (high) (result i
 }
 
 // sub_140690e50  name: Actor::SetDelete  // src: COMMONLIB (vtable slot 0x23: void SetDelete(bool a_set) override)
-// sub_140690e50: call sub_1402e3de0((TESObjectREFR*)self, b); if b return sub_1407812e0((char*)DAT_14219e570, (Actor*)self)
+// sub_140690e50: Marks the reference deleted or not; a deleted actor is also added to the list of temporary changes.
 long long Actor::SetDelete_140690e50(bool isDeleting /* src: GUESS (high) */) {
     SKD_FN(140690e50);
     bool shouldDelete = isDeleting;  // src: GUESS (confidence: medium)
@@ -9382,7 +9357,8 @@ unsigned long long Actor::UpdateCellPresence() {
 }
 
 // sub_1406921a0  name: Actor::GetFireNode  // src: COMMONLIB (vtable slot 0x8b: NiNode* GetFireNode() override)
-// sub_1406921a0: resolve a result from self->[0xf8] via vtable slot 0x3f8 dispatch by type byte 0x19d.
+// sub_1406921a0: Returns the node that fire comes from: the process's weapon bone, or else one chosen by the weapon's animation
+// type.
 NiNode* Actor::GetFireNode() {
     SKD_FN(1406921a0);
     TESObjectWEAP* weapon = this->GetCurrentWeapon(0);  // src: GUESS (medium) (weapon lookup result, byte read at 0x19d)
@@ -9406,8 +9382,7 @@ NiNode* Actor::GetFireNode() {
 }
 
 // sub_140692580  name: Actor::ResetAIProcessFlags  // src: GUESS (confidence: medium) (clears four bit flags in the currentProcess record at +0x50; callers are reset, load, and AI-process)
-// sub_140692580 -- clear four dirty flags (0x2000/0x1000/0x800/0x400) in the record (+0x50) of the handle at self+0xf8.
-// Each step reloads self+0xf8 and re-reads +0x50 like retail.
+// sub_140692580: Clears four flags in the process's cached values.
 long long Actor::ResetAIProcessFlags() {
     SKD_FN(140692580);
   AIProcess* process = this->currentProcess;  // src: GUESS (medium) (AIProcess* at this+0xf8, byte-offset access)
@@ -9442,7 +9417,7 @@ float Actor::GetJogSpeed() {
 }
 
 // sub_1406926b0  name: Actor::GetFastWalkSpeed  // src: COMMONLIB (vtable slot 0xed: virtual float GetFastWalkSpeed())
-// sub_1406926b0: float lerp of sub_1406924f0 and sub_140692340 results by DAT_1420a0400
+// sub_1406926b0: Returns the fast walk speed, interpolated between the walk and run speeds.
 float Actor::GetFastWalkSpeed() {
     SKD_FN(1406926b0);
     float walkSpeed = this->GetCachedWalkSpeed();  // src: GUESS (confidence: high)
@@ -10206,7 +10181,7 @@ void Actor::SpawnExplosionSpecialDebris3D(unsigned transferFlags /* src: GUESS (
 
 // sub_140697c50  name: Actor::Decapitate  // src: COMMONLIB (CommonLibSSE-po3)
 // locals: src: GUESS (confidence: medium) (named from their use)
-// sub_140697c50: guarded dispatch on self (vtbl+0x2b8), then sub_1402ef690 and tail-call sub_140668a90.
+// sub_140697c50: Decapitates the head unless it is already gone or the race has no armour for it.
 char Actor::Decapitate() {
     SKD_FN(140697c50);
     char result = this->IsLimbGone(1);
@@ -10988,7 +10963,7 @@ void Actor::Revert(BGSLoadFormBuffer* buf__p /* src: GUESS (medium) */) {
 }
 
 // sub_14069bba0  name: Actor::GetFaceGenAnimationData  // src: COMMONLIB (vtable slot 0x63: BSFaceGenAnimationData* GetFaceGenAnimationData() override)
-// sub_14069bba0: resolve a cached entry via callee chain with sentinel-list walk, then forward to sub_140727db0.
+// sub_14069bba0: Returns the face animation data of the process, looking it up through the 3D when the race has faces.
 BSFaceGenAnimationData* Actor::GetFaceGenAnimationData() {
     SKD_FN(14069bba0);
     if (!this->currentProcess)
@@ -11069,9 +11044,7 @@ bool Actor::IsAtPoint(float* pos /* src: GUESS (high) */, float radius /* src: G
 }
 
 // sub_14069ca50  name: Actor::GetFactionFightReaction  // src: LE_MAP (?GetFactionFightReaction@Actor@@QAE?AW4FIGHT_REACTION@@PAV1@@Z, matched within its source file (tools: small pool), confidence: high: second source: both programs; CommonLib: Actor::GetFactionReaction)
-// sub_14069ca50 -- if both refs have valid +0xf8 objects (other->+0xf8 byte +0x137 clear) and the pair lookup
-// sub_1406ff550(self->+0xf8, self, (TESObjectREFR*)other) yields a record of kind 4, forward it to sub_1407c4680; otherwise
-// fall back to sub_14069cad0(self, other, 0).
+// sub_14069ca50: Returns how this actor reacts to the other one: from its knowledge of them, else from their factions.
 int Actor::GetFactionFightReaction(Actor* other) {
     SKD_FN(14069ca50);
   if (other && other->currentProcess && other->currentProcess->processLevel == 0 && this->currentProcess) {
@@ -11097,7 +11070,7 @@ int Actor::GetFactionRank(TESFaction* faction /* src: GUESS (medium) */, bool al
 }
 
 // sub_14069d450  name: Actor::SetFactionRank  // src: FO4_PDB (order: between 14069d3c0 and 14069dab0; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 659, here 544)
-// Reconstruct sub_14069d450
+// Sets the actor's rank in the faction: on the base actor or as an extra on the reference.
 void Actor::SetFactionRank(TESFaction* key /* src: GUESS (low) */, char value /* src: GUESS (low) */) {
     SKD_FN(14069d450);
     Actor* self /* src: GUESS (medium) */ = this;
@@ -11219,7 +11192,7 @@ long long Actor::AddFaction(TESFaction* list /* src: GUESS (low) */, int value /
 }
 
 // sub_14069df00  name: Actor::IsInFaction  // src: COMMONLIB (vtable slot 0xf9: virtual bool IsInFaction(const TESFaction* faction) const)
-// sub_14069df00: resolve object at +0x70, test via sub_1401ddf00 on +0x40 sub-object, then chained checks 140185b20/140185a80.
+// sub_14069df00: Says whether the actor belongs to the faction, by its base actor or by its own faction changes.
 char Actor::IsInFaction(TESFaction* faction /* src: GUESS (high) */) {
     SKD_FN(14069df00);
     ExtraFactionChanges* resolved = (ExtraFactionChanges*)(((char* (*)(char*))ExtraDataList_GetFactionChangesExtra)((char*)&this->extraList));  // src: GUESS (low) object at +0x70
@@ -11231,7 +11204,7 @@ char Actor::IsInFaction(TESFaction* faction /* src: GUESS (high) */) {
 }
 
 // sub_14069df90  name: Actor::RemoveFaction  // src: LE_MAP (?RemoveFaction@Actor@@QAEXPAVTESFaction@@@Z, matched within its source file (tools: small pool), confidence: high: second source: both programs; CommonLib: Actor::RemoveFromFaction)
-// sub_14069df90: detach a1 from its per-object slot (flag-gated), run common tail, clear bit 27 of owned object's flags.
+// sub_14069df90: Takes the actor out of the faction, on the base actor or as an extra on the reference.
 long long Actor::RemoveFaction(TESFaction* faction /* src: GUESS (low) */) {
     SKD_FN(14069df90);
     Struct_14069df90_owner* owner = (Struct_14069df90_owner*)*(long long*)&this->data.objectReference;  // src: GUESS (low)
@@ -11268,7 +11241,7 @@ long long Actor::RemoveFaction(TESFaction* faction /* src: GUESS (low) */) {
 }
 
 // sub_14069f990  name: Actor::HasPerkEntries  // src: COMMONLIB (vtable slot 0xff: virtual bool HasPerkEntries(EntryPoint a_entryType) const)
-// sub_14069f990: returns true if this->[+0xF8] is non-null and sub_1407283d0 on it returns nonzero.
+// sub_14069f990: Says whether the process has perk entries of the given type.
 bool Actor::HasPerkEntries(unsigned char entryType /* src: COMMONLIB (a_entryType) */) {
     SKD_FN(14069f990);
     AIProcess* process = this->currentProcess;  // src: GUESS (low)
@@ -11280,8 +11253,7 @@ bool Actor::HasPerkEntries(unsigned char entryType /* src: COMMONLIB (a_entryTyp
 }
 
 // sub_1406a0410  name: Actor::IsInvulnerable  // src: COMMONLIB (vtable slot 0x4: virtual bool IsInvulnerable())
-// sub_1406a0410: chained virtual/helper predicate on a1 (subobjects at a1-0x60 and a1-0xa0); returns 1 if any check is true.
-// sub_1406756b0 = Actor::IsGhost (comment only; the call keeps the sub_ name)
+// sub_1406a0410: Says whether the actor cannot be hurt: its base actor is invulnerable, it is a ghost or it is a child.
 char Actor::IsInvulnerable_1406a0410() {
     SKD_FN(1406a0410);
     const WholeObject<Actor, 0xA0> self(this);  // called through the MagicTarget part at A0
@@ -11522,10 +11494,7 @@ unsigned* Actor::PlayASound(unsigned* soundRec /* src: GUESS (medium) */, unsign
 }
 
 // sub_1406a2010  name: Actor::UpdateVoiceTimer  // src: LE_MAP (?UpdateVoiceTimer@Actor@@QAEX_N@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_1406a2010 -- timer tick for a pending state change (timer at +0x110, step DAT_143275608): when the timer is idle and
-// not forced, run virtual +0x278 once unless the object is flagged (+0xe8 bit 8) or the handle check says so. When the
-// timer expires (or forced) reset it, then mark the actor-type form behind id +0x14 with state byte 2/1 (+0x278) and flag
-// bit 28 depending on the handle's sub_1406f5180 result.
+// sub_1406a2010: Counts down the voice timer; when it is over, ends or updates the dialogue state.
 void Actor::UpdateVoiceTimer(char forced /* src: GUESS (medium) */) {
     SKD_FN(1406a2010);
   float timer = this->voiceTimer;  // src: GUESS (medium)
@@ -11568,9 +11537,7 @@ void Actor::UpdateVoiceTimer(char forced /* src: GUESS (medium) */) {
 }
 
 // sub_1406a2520  name: Actor::RequestDetectionLevel  // src: COMMONLIB (CommonLibSSE-po3)
-// sub_1406a2520 -- resolve a value id: owner (+0xf8) must exist and be enabled (+0x137 clear);
-// look the object up (sub_1406ff550) then the entry (sub_1407c3eb0) and return entry->id (+0x10),
-// else the sentinel 0xfffffc18 (-1000).
+// sub_1406a2520: Returns how well this actor detects the target, or -1000 without detection data.
 unsigned Actor::RequestDetectionLevel(Actor* lookupKey /* src: GUESS (low) */, int valueId /* src: GUESS (medium) */) {
     SKD_FN(1406a2520);
     AIProcess* owner = this->currentProcess;
@@ -11634,7 +11601,7 @@ unsigned* Actor::CalculateLOSLocation(unsigned* outPos /* src: GUESS (high) */, 
 }
 
 // sub_1406a50d0  name: Actor::InitItemImpl  // src: COMMONLIB (vtable slot 0x13: void InitItemImpl() override)
-// sub_1406a50d0: post-init object fixup (vcall +0x848, guarded sub-calls, flag |= 0x4000000 when bit 6 set in owner)
+// sub_1406a50d0: Finishes loading the actor: takes the race from the base form and creates the movement controller.
 void Actor::InitItemImpl() {
     SKD_FN(1406a50d0);
     TESBoundObject* ownerBase = this->data.objectReference;  // src: GUESS (low)
@@ -11662,7 +11629,7 @@ void Actor::InitItemImpl() {
 }
 
 // sub_1406a51c0  name: Actor::CreateMovementController  // src: COMMONLIB (vtable slot 0x109: virtual void CreateMovementController())
-// sub_1406a51c0: lazy-create *(this+0x150) (0x1d0-byte object, refcounted swap), then run its init vcalls under a TLS tag scope.
+// sub_1406a51c0: Creates the movement controller when the actor has none.
 void Actor::CreateMovementController() {
     SKD_FN(1406a51c0);
     if (this->movementController == nullptr) {
@@ -11762,12 +11729,10 @@ void Actor::StopMoving(float delta /* src: GUESS (medium) */, Opaque_1406a6050_a
 }
 
 // sub_1406a6980  name: Actor::IsPathing  // src: COMMONLIB (CommonLibSSE-po3)
-// sub_1406a6980 -- tail call: sub_140791c00(sub_1406a5540()).
 unsigned char Actor::IsPathing() {
     SKD_FN(1406a6980); return ActorMover_IsPathing(this->GetCurrentActorMover()); }
 
 // sub_1406a69c0  name: Actor::IsWaitingForAvoidance  // src: FO4_PDB (Actor::IsWaitingForAvoidance, obj order: same position between paired neighbours, sim 1.00)
-// sub_1406a69c0: calls sub_1406a5540(self) and returns 0 (char).
 char Actor::OnMountRootQuery() {
     SKD_FN(1406a69c0);
     this->GetCurrentActorMover();
@@ -11775,7 +11740,6 @@ char Actor::OnMountRootQuery() {
 }
 
 // sub_1406a6bc0  name: Actor::HasLookAtTarget  // src: FO4_PDB (?HasLookAtTarget@Actor@@QEBA_NXZ, matched within its source file (tools: small pool), confidence: medium: score 11.1, gap 6.2)
-// sub_1406a6bc0: forwards self through sub_1406a5540 (Actor::GetMountRoot), then tail-jumps to sub_140790a90 (Actor::QueryResolvedRefFlag) with the result.
 void Actor::HasLookAtTarget() {
     SKD_FN(1406a6bc0);
     ActorMover* mountRoot = this->GetCurrentActorMover();  // src: GUESS (medium)
@@ -11918,7 +11882,7 @@ int Actor::OnActivateDoor(MovementMessageDoor* door /* src: GUESS (medium) */) {
 }
 
 // sub_1406acb10  name: Actor::CalculateCachedOwnerIsUndead  // src: COMMONLIB (vtable slot 0x115: virtual bool CalculateCachedOwnerIsUndead() const)
-// sub_1406acb10: sets/clears flag bit 0x4 on this->+0xF8->+0x50 based on a vtable check; returns that check.
+// sub_1406acb10: Says whether the actor has the undead keyword and caches the answer in the process.
 bool Actor::CalculateCachedOwnerIsUndead() {
     SKD_FN(1406acb10);
     BGSDefaultObjectManager* defaultObjects = BGSDefaultObjectManager_func();  // src: GUESS (medium) (BGSDefaultObjectManager singleton)
@@ -11944,7 +11908,7 @@ bool Actor::CalculateCachedOwnerIsUndead() {
 
 // sub_1406acb90  name: Actor::CalculateCachedOwnerIsNPC  // src: COMMONLIB (vtable slot 0x116: virtual bool CalculateCachedOwnerIsNPC() const)
 // locals: src: GUESS (confidence: medium) (named from their use)
-// sub_1406acb90: flag-gated bit update on this->[0xf8]->[0x50]; returns the gate result.
+// sub_1406acb90: Says whether the actor has the NPC keyword and caches the answer in the process.
 bool Actor::CalculateCachedOwnerIsNPC() {
     SKD_FN(1406acb90);
     BGSDefaultObjectManager* defaultObjMgr = BGSDefaultObjectManager_func();  // src: GUESS (low) (global manager, only the shape is known)
@@ -11994,7 +11958,7 @@ void Actor::CalculateGuard() {
 }
 
 // sub_1406ad3b0  name: Actor::InitValues  // src: COMMONLIB (vtable slot 0x118: virtual void InitValues())
-// sub_1406ad3b0: calls sub_1403c28e0(a1->+0x40, 0), sub_1406c57f0(a1, 0), then tail-returns sub_1406c5c40(a1).
+// sub_1406ad3b0: Initialises the base actor's values, then clears the cached actor values and resets the modifiers.
 long long Actor::InitValues() {
     SKD_FN(1406ad3b0);
     TESNPC_InitValues(this->data.objectReference, 0);
@@ -12048,7 +12012,7 @@ void Actor::SwitchRace(TESRace* newTarget /* src: GUESS (medium) */, unsigned ch
 }
 
 // sub_1406af250  name: Actor::GetProcessLevel  // src: GUESS (confidence: medium) (reads processLevel of currentProcess, -1 if none)
-// sub_1406af250 -- byte at (self+0xf8)->+0x137, or 0xffffffff when the handle is null.
+// sub_1406af250: Returns the process level, or -1 without a process.
 long long Actor::GetProcessLevel() {
     SKD_FN(1406af250);
   AIProcess* process = this->currentProcess;  // src: GUESS (medium)
@@ -12509,14 +12473,14 @@ long long Actor::PostChangeAnimationManager(long long* targetKey /* src: GUESS (
 }
 
 // sub_1406b1560  name: Actor::GetResponseString  // src: COMMONLIB (vtable slot 0x119: virtual const BSFixedString& GetResponseString() const)
-// sub_1406b1560: returns sub_1401544f0() + 0x3E0
+// sub_1406b1560: Returns one of the fixed strings, used as the response string.
 char* Actor::GetResponseString() {
     SKD_FN(1406b1560);
     return (char*)FixedStrings_GetSingleton() + 0x3E0;
 }
 
 // sub_1406b1580  name: Actor::ModifyMovementData  // src: COMMONLIB (vtable slot 0x11a: virtual void ModifyMovementData(float a_delta, NiPoint3& a_arg3, NiPoint3& a_arg4))
-// sub_1406b1580: if this->+0xF8 -> helper() has flags set, write 3 float constants to out[0..2]
+// sub_1406b1580: Replaces the movement data with zero for a character controller with sticky collisions that has collisions.
 void Actor::ModifyMovementData(void* delta /* src: GUESS (low) */, float* out /* src: GUESS (medium) */) {
     SKD_FN(1406b1580);
     AIProcess* process = this->currentProcess;  // src: GUESS (medium) (AIProcess pointer from +0xF8)
@@ -12536,7 +12500,7 @@ void Actor::ModifyMovementData(void* delta /* src: GUESS (low) */, float* out /*
 }
 
 // sub_1406b15f0  name: Actor::UpdateCombatControllerSettings  // src: COMMONLIB (vtable slot 0x11b: virtual void UpdateCombatControllerSettings())
-// sub_1406b15f0: if vfunc[0x718](this) low byte is set, tail-call sub_1406ca4c0(this); else return its result.
+// sub_1406b15f0: Updates the combat controller settings while the actor is in combat.
 __int64 Actor::UpdateCombatControllerSettings() {
     SKD_FN(1406b15f0);
     // IsInCombat slot (0x718 / 8 = 0xE3); only the low byte is tested
@@ -12567,7 +12531,7 @@ void Actor::UpdateFadeSettings(bhkCharacterController* controller) {
 }
 
 // sub_1406b16b0  name: Actor::UpdateFeedbackGraphSpeedAndDirection  // src: COMMONLIB (vtable slot 0x11e: virtual bool UpdateFeedbackGraphSpeedAndDirection(const ActorMotionFeedbackOutput& a_output))
-// sub_1406b16b0: if self->+0xf8 is non-null, call both helpers on it with floats from p; return non-null flag
+// sub_1406b16b0: Passes the speed and direction to the process; returns whether there is one.
 unsigned int Actor::UpdateFeedbackGraphSpeedAndDirection(float* output /* src: GUESS (medium) */) {
     SKD_FN(1406b16b0);
     AIProcess* process = this->currentProcess;  // src: GUESS (high)
@@ -12961,7 +12925,7 @@ bool Actor::AddWornItem(TESBoundObject* item, int count /* src: GUESS (medium) *
 }
 
 // sub_1406b3bf0  name: Actor::WornArmorChanged  // src: COMMONLIB (vtable slot 0x121: virtual void WornArmorChanged(void))
-// sub_1406b3bf0: if a2 != 0, query vfunc+0x3f8 on a1; if result->[0] != 0, forward to sub_1403c43b0(a1[8], a1, result, a2).
+// sub_1406b3bf0: Initialises the worn armour's parts on the actor's biped.
 void Actor::WornArmorChanged(TESObjectARMO* armor /* src: GUESS (low) */) {
     SKD_FN(1406b3bf0);
     if (armor) {
@@ -13056,7 +13020,7 @@ void Actor::Unk_123() {
 }
 
 // sub_1406b5160  name: Actor::CreateActorMover  // src: COMMONLIB (vtable slot 0x124: virtual void CreateActorMover())
-// sub_1406b5160: release the object at self+0x148 (virtual dtor, flag 1), then allocate 0x10 bytes from the MM singleton, construct into self+0x148 (or store null).
+// sub_1406b5160: Deletes the old actor mover, if any, and creates a new one.
 ActorMover* Actor::CreateActorMover() {
     SKD_FN(1406b5160);
     // Existing mover is released through its vtable dtor (flag 1) before replacement.
@@ -13074,7 +13038,7 @@ ActorMover* Actor::CreateActorMover() {
 }
 
 // sub_1406b5200  name: Actor::DestroyActorMover  // src: COMMONLIB (vtable slot 0x125: virtual void DestroyActorMover())
-// Destroys the owned ActorMover through its vtable slot 0 and clears the pointer.
+// Deletes the actor mover.
 long long Actor::DestroyActorMover() {
     SKD_FN(1406b5200);
     s64 dtorResult;  // src: GUESS (low)
@@ -13240,7 +13204,7 @@ unsigned int Actor::DoGetUseVelocityObstacles_1406b5c30() {
 }
 
 // sub_1406b5ee0  name: Actor::CalcEquippedWeight  // src: COMMONLIB (CommonLibSSE-po3)
-// sub_1406b5ee0: if sub_14022b2c0(a1) yields an object, store sub_14023bd30(obj, a1) into a1+0x200 as float; else store 0.0f.
+// sub_1406b5ee0: Caches the weight of the equipped items, or zero without inventory changes.
 void Actor::CalcEquippedWeight() {
     SKD_FN(1406b5ee0);
     InventoryChanges* weightObj = (InventoryChanges*)TESObjectREFR_GetInventoryChanges((char*)this);  // src: GUESS (medium) (object returned by lookup on this)
@@ -13395,7 +13359,7 @@ void Actor::ModifyAnimationUpdateData(BSAnimationUpdateData* desc__p /* src: GUE
 }
 
 // sub_1406b65c0  name: Actor::ShouldPerformRevert  // src: COMMONLIB (vtable slot 0x7c: bool ShouldPerformRevert() const override)
-// sub_1406b65c0: returns true unless both sub_1402e3c90(self) and sub_140687c20(self) return nonzero.
+// sub_1406b65c0: Says no only for an actor that is dead in the editor data and should be ragdolled.
 bool Actor::ShouldPerformRevert() {
     SKD_FN(1406b65c0);
     if (!TESObjectREFR_GetEditorDead(this))
@@ -13571,7 +13535,8 @@ done:
 }
 
 // sub_1406bdda0  name: Actor::GetEquippedWeight  // src: FO4_PDB (matched by hand, confidence: medium: body, callers; Actor::GetEquippedWeight: gives the cached weight of what is worn and adds it up again if the cache is negative; detection and speed depend on it)
-// Lookup-table validated cached float at a1+0x200; recomputes via callbacks when negative.
+// Returns the cached equipped weight, computing it first while it is negative; zero for a cart handle or a
+// rider.
 float Actor::GetEquippedWeight() {
     SKD_FN(1406bdda0);
     unsigned cacheKey = this->cartHandle;  // src: GUESS (low)
@@ -13609,10 +13574,8 @@ void Actor::UpdateProcessDependentState(float delta /* src: GUESS (low) */) {
 }
 
 // sub_1406c4620  name: Actor::RestoreHealth  // src: FO4_PDB (?RestoreHealth@Actor@@QEAAXM@Z, best candidate within its source file (tools: small pool), confidence: medium: score 15.8, 2.8 above the next one)
-// sub_1406c4620 -- state-change dispatcher (id 0x1a): run the primary handler sub_1406c4c10; if it did
-// not consume the event and the attached object's (this+0xf8 -> +0x50) flag bit 23 (+0x2c) is set,
-// optionally consult the sub-check sub_1406e1530 / locked sub_1401573e0(0xa9), and finally invoke the
-// fallback sub_1406c48b0 unless this is the special global actor with its +0x161 byte set.
+// sub_1406c4620: Lets the regeneration delay take the health change; if it did not, and the cached flag allows, runs the
+// follow-up.
 void Actor::HandleStateChange(float delta /* src: GUESS (low) */) {
     SKD_FN(1406c4620);
   char handled = this->UpdateRegenDelay(0x1a, delta);  // src: GUESS (medium) primary handler result
@@ -13639,9 +13602,7 @@ void Actor::HandleStateChange(float delta /* src: GUESS (low) */) {
 }
 
 // sub_1406c4730  name: Actor::HandleAIProcessEvent  // src: GUESS (confidence: low) (dispatches event 0x19 to a handler, then falls back if unhandled and process-attached flag bit 22 is)
-// sub_1406c4730 -- like sub_1406c4620 but for event 0x19 with the bit-22 flag, no secondary checks:
-// run sub_1406c4c10((Actor*)this, 0x19, a); if unhandled and the attached object's flag bit is set call the
-// fallback sub_1406c48b0.
+// sub_1406c4730: Lets the regeneration delay take the event; if it did not, and the cached flag allows, runs the follow-up.
 void Actor::HandleAIProcessEvent(float a) {
     SKD_FN(1406c4730);
   char handled = this->UpdateRegenDelay(0x19, a);  // src: GUESS (medium) nonzero when the event was handled
@@ -13759,7 +13720,7 @@ void Actor::ModBaseActorValue_1406c5100(int idx /* src: GUESS (medium) */, float
 }
 
 // sub_1406c51f0  name: Actor::ModActorValue  // src: COMMONLIB (vtable slot 0x6: virtual void ModActorValue(ACTOR_VALUE_MODIFIER a_modifier, ActorValue a_akValue, float a_value))
-// sub_1406c51f0: thunk, adjusts self by -0xB8 and forwards to sub_1406c5220 with p5=0
+// sub_1406c51f0: Changes the actor value through the Actor method.
 void Actor::ModActorValue_1406c51f0(int actorValueIdx /* src: GUESS (low) */, int modifierType /* src: GUESS (low) */, float amount /* src: GUESS (medium) */) {
     SKD_FN(1406c51f0);
     const WholeObject<Actor, 0xB8> self(this);  // called through the ActorValueOwner part at B8
@@ -13990,7 +13951,7 @@ unsigned int Actor::UseAmmo(int shotCount /* src: GUESS (high) */) {
 }
 
 // sub_1406c8d10  name: Actor::IsInCombatantFaction  // src: FO4_PDB (Actor::IsInCombatantFaction, Diaphora partial match (Local affinity, ratio 0.837), agrees with candidate rank 1)
-// sub_1406c8d10 -- if this->+0xf8 and its +0x50 object has flag bit27 of +0x2c, return bit3 of its +0x28; else vfunc[0x698](this).
+// sub_1406c8d10: Says whether the actor belongs to a combatant faction, from the cached values when they are filled.
 unsigned char Actor::IsInCombatantFaction() {
     SKD_FN(1406c8d10);
   AIProcess* process = this->currentProcess;  // src: GUESS (medium)
@@ -14086,7 +14047,7 @@ unsigned int Actor::CalculateCachedOwnerIsInCombatantFaction() {
 }
 
 // sub_1406c9070  name: Actor::GetCombatGroup  // src: COMMONLIB (vtable slot 0xd4: virtual CombatGroup* GetCombatGroup() const)
-// sub_1406c9070 -- return *(this->+0x160) or null.
+// sub_1406c9070: Returns the combat group of the combat controller, or null.
 unsigned long long Actor::GetCombatGroup() {
     SKD_FN(1406c9070);
   CombatController* p = this->combatController;
@@ -14094,7 +14055,7 @@ unsigned long long Actor::GetCombatGroup() {
 }
 
 // sub_1406c9340  name: Actor::CheckValidTarget  // src: COMMONLIB (vtable slot 0xd6: virtual bool CheckValidTarget(TESObjectREFR& a_target))
-// Virtual-gated dispatch: if gate fails or sub-object flag set return true, else forward to sub_140818c50.
+// Says whether the target is valid: always outside combat, else when the combat group has it as a target.
 char Actor::CheckValidTarget(TESObjectREFR* target) {
     SKD_FN(1406c9340);
     if (!this->IsInCombat() || *(&((CombatController*)this->combatController)->ignoringCombat))
@@ -14264,7 +14225,7 @@ void Actor::StopCombat() {
 }
 
 // sub_1406ca140  name: Actor::GetCurrentWeapon  // src: LE_MAP (?GetCurrentWeapon@Actor@@QBEPAVTESObjectWEAP@@_N@Z, best candidate within its source file (tools: small pool), confidence: medium: score 8.6, 2.0 above the next one)
-// sub_1406ca140 -- if this->+0xf8 != 0 and sub_140720660(it) returns a non-null ptr, return *ptr; else 0.
+// sub_1406ca140: Returns the weapon the process has in the given hand, or null.
 TESObjectWEAP* Actor::GetCurrentWeapon(unsigned long long flags /* src: GUESS (low) */) {
     SKD_FN(1406ca140);
   AIProcess* process = this->currentProcess;  // src: GUESS (medium)
@@ -14277,7 +14238,7 @@ TESObjectWEAP* Actor::GetCurrentWeapon(unsigned long long flags /* src: GUESS (l
 }
 
 // sub_1406ca1c0  name: Actor::GetCurrentWeaponAnimType  // src: LE_MAP (LE table ??_7Actor@@6BTESForm@@@ aligned with SE's: the slots before and after carry the same names on both sides; SE's Actor code returns the animation type of the weapon in the right hand; CommonLib: Unk_75)
-// sub_1406ca1c0: vtable[0x4c8] gate, then table lookup via sub_140720660((AIProcess*)(this->+0xf8)) -> byte at +0x19d.
+// sub_1406ca1c0: Returns the animation type of the weapon in hand; zero for a dead actor or without a weapon.
 int Actor::GetCurrentWeaponAnimType() {
     SKD_FN(1406ca1c0);
     // vtbl slot 0x99 (IsDead) gates the lookup; dead actors return 0
@@ -14469,7 +14430,7 @@ void Actor::MeleeAttack(unsigned char isLeftHand, unsigned char canHit) {
 }
 
 // sub_1406cc3d0  name: Actor::HandleHealthDamage  // src: COMMONLIB (vtable slot 0x104: virtual void HandleHealthDamage(Actor* a_attacker, float a_damage))
-// sub_1406cc3d0: virtual-gated check; if float getter result <= 0 and cef50 fails, calls sub_1406779c0
+// sub_1406cc3d0: Lets the actor bleed out on health damage, and kills it when it does not and no health is left.
 char Actor::HandleHealthDamage(Actor* attacker, float damage /* src: COMMONLIB (vtable slot 0x104 parameter) */) {
     SKD_FN(1406cc3d0);
     char isDead = this->IsDead(false);  // src: GUESS (medium) (result of IsDead virtual)
@@ -14912,7 +14873,7 @@ void Actor::SetRefraction(bool enable /* src: GUESS (low) */, float refraction /
 }
 
 // sub_1406d3d30  name: Actor::RechargeAllEnchanted  // src: LE_MAP (LE table ??_7Actor@@6BTESForm@@@ aligned with SE's: the slots before and after carry the same names on both sides; SE's code runs over the actor's InventoryChanges; CommonLib: Unk_C9)
-// sub_1406d3d30: if sub_14022b2c0(a1) is non-null, tail-call sub_140237e10 on it; else return 0.
+// sub_1406d3d30: Recharges all enchanted items in the inventory.
 unsigned long long Actor::RechargeAllEnchanted() {
     SKD_FN(1406d3d30);
     InventoryChanges* inner = (InventoryChanges*)TESObjectREFR_GetInventoryChanges((char*)this);  // src: GUESS (low) (the actor's InventoryChanges)
@@ -14988,7 +14949,7 @@ char Actor::AddSpell(MagicItem* spell /* src: GUESS (medium) */, Opaque_1406d3d6
 }
 
 // sub_1406d4200  name: Actor::AddShout  // src: COMMONLIB (vtable slot 0xcf: virtual bool AddShout(TESShout* a_shout))
-// sub_1406d4200: gated vcall on this->+0x40 (vtbl+0x50, arg 0x10), then optional sub_140561c00(+0x160, 1); returns sub_1401f18e0 result.
+// sub_1406d4200: Adds the shout to the base actor; if that worked, marks the change and tells the combat controller.
 unsigned int Actor::AddShout(TESShout* shout /* src: GUESS (high) */) {
     SKD_FN(1406d4200);
     unsigned char added = TESSpellList_AddSpell_f18e0((char*)&static_cast<TESSpellList&>(*(TESNPC*)this->data.objectReference), (char*)shout); // src: GUESS (medium) (TESSpellList base at +0xA0)
@@ -15028,7 +14989,7 @@ long long Actor::SetAlpha(float alpha /* src: GUESS (high) */) {
 }
 
 // sub_1406d45a0  name: Actor::GetAlpha  // src: COMMONLIB (vtable slot 0xe2: virtual float GetAlpha())
-// sub_1406d45a0: if sub_1406af250((Actor*)this) != 0 return float constant DAT_141b5be28; else tail-call sub_1407029b0((AIProcess*)(this->+0xF8)).
+// sub_1406d45a0: Returns the process's maximum alpha; one for an actor away from high processing.
 float Actor::GetAlpha() {
     SKD_FN(1406d45a0);
     if ((int)this->Actor::GetProcessLevel() == 0)
@@ -15057,7 +15018,7 @@ ActorMagicCaster* Actor::GetMagicCaster(int slotIndex /* src: GUESS (medium) */)
 }
 
 // sub_1406d4dd0  name: Actor::AddCastPower  // src: COMMONLIB (CommonLibSSE-po3)
-// sub_1406d4dd0: if a2 && (a2->vt[0x298](a2)==2 || a1==DAT_1431df300) { sub_1406d4fa0(a1,a2,sub_1405d5ba0(a2)); }
+// sub_1406d4dd0: Records the cast power of a spell of one type, or of any spell of the player.
 void Actor::AddCastPower(MagicItem* caster /* src: GUESS (low) */) {
     SKD_FN(1406d4dd0);
   if (!caster) return;
@@ -15134,7 +15095,7 @@ void Actor::EffectAdded_1406d50c0(ActiveEffect* effect) {
 }
 
 // sub_1406d51c0  name: Actor::EffectRemoved  // src: COMMONLIB (vtable slot 0x9: virtual void EffectRemoved(ActiveEffect* a_effect))
-// sub_1406d51c0: if a2 and a1->[0x58] and a2->[0x48] are set, and sub_1401539e0(sub_1405bb090(a2)) is nonzero, call sub_1407271e0(a1->[0x58]).
+// sub_1406d51c0: Tells the process when an effect of one kind is removed.
 void Actor::EffectRemoved_1406d51c0(ActiveEffect* effect /* src: GUESS (medium) */) {
     SKD_FN(1406d51c0);
     const WholeObject<Actor, 0xA0> self(this);  // called through the MagicTarget part at A0
@@ -15173,7 +15134,7 @@ char Actor::CheckAbsorb_1406d5210(Actor* actor /* src: GUESS (medium) */, MagicI
 
 // sub_1406d5890  name: Actor::DrinkPotion  // src: COMMONLIB (vtable slot 0x10f: virtual bool DrinkPotion(AlchemyItem* a_potion, ExtraDataList* a_extralist))
 // locals: src: GUESS (confidence: medium) (named from their use)
-// sub_1406d5890: null-checked virtual dispatch on a2, then conditional callback via DAT_14219e588; returns 1 (0 if a2 null).
+// sub_1406d5890: Casts the potion with an instant caster and takes one from the inventory; false without a potion.
 char Actor::DrinkPotion(AlchemyItem* potion, ExtraDataList* extralist) {
     SKD_FN(1406d5890);
     char v8;
@@ -15228,8 +15189,7 @@ L9:
 }
 
 // sub_1406d5e30  name: Actor::UpdateArmorAbility  // src: COMMONLIB (CommonLibSSE-po3)
-// sub_1406d5e30 -- if p2's kind byte (+0x1a) is 0x1a and sub_1401e1fd0 resolves a handle, call the
-// owner's vt[92](3) for a sub-object and register the pair via sub_1405ca5e0 (no extra flag).
+// sub_1406d5e30: Casts the enchantment of the worn armour, when it is armour and has one.
 void Actor::UpdateArmorAbility(TESBoundObject* boundObj /* src: GUESS (medium) */, BaseExtraList* extraList /* src: GUESS (low) */) {
     SKD_FN(1406d5e30);
   if (boundObj->formType != FormType::kArmor) return;
@@ -15285,7 +15245,7 @@ done:
 }
 
 // sub_1406d6690  name: Actor::InterruptCast  // src: COMMONLIB (CommonLibSSE-po3)
-// sub_1406d6690 -- forward a flag to each of the four child objects at this->+0x1a8..+0x1c8 (skipping nulls).
+// sub_1406d6690: Interrupts all four magic casters.
 void Actor::InterruptCast(unsigned char flag /* src: GUESS (medium) */) {
     SKD_FN(1406d6690);
   ActorMagicCaster** childSlot = &this->magicCasters[0];  // src: COMMONLIB (Actor::magicCasters[4])
@@ -15319,7 +15279,7 @@ char Actor::CheckCast(MagicItem* spell, unsigned char dualCast /* src: GUESS (lo
 }
 
 // sub_1406d6780  name: Actor::IsCasting  // src: COMMONLIB (CommonLibSSE-po3)
-// sub_1406d6780 -- scan 4 slots at +0x1a8; build a bitmask of vcall-0xa8 results for slots whose +0x28 matches `key` (or any if key==0)
+// sub_1406d6780: Says whether one of the magic casters is casting, the given spell or, with none, any spell.
 bool Actor::IsCasting(long long key) {
     SKD_FN(1406d6780);
   unsigned castingMask = 0;  // src: GUESS (medium)
@@ -15342,7 +15302,7 @@ bool Actor::IsCasting(long long key) {
 }
 
 // sub_1406d6dc0  name: Actor::DeselectSpell  // src: COMMONLIB (CommonLibSSE-po3)
-// sub_1406d6dc0: if a2 non-null, clear matching entries in a1[0x1c8..] and a1[0x1e8], releasing them.
+// sub_1406d6dc0: Takes the spell out of the selected spells and powers.
 void Actor::DeselectSpell(SpellItem* spell /* src: GUESS (medium) */) {
     SKD_FN(1406d6dc0);
     Actor* self /* src: GUESS (high) */ = this;
@@ -15375,7 +15335,7 @@ void Actor::DeselectSpell(SpellItem* spell /* src: GUESS (medium) */) {
 }
 
 // sub_1406d7560  name: Actor::VisitSpells  // src: COMMONLIB (CommonLibSSE-po3)
-// sub_1406d7560: walks object slot arrays via vtable+8 dispatch, then a linked-list chain from sub_1406fdae0.
+// sub_1406d7560: Calls the visitor on the actor's spells until it says to stop.
 long long Actor::VisitSpells(Actor__ForEachSpellVisitor* visitor /* src: GUESS (high) */) {
     SKD_FN(1406d7560);
   unsigned int raceSpellIdx = 0;  // src: GUESS (medium) index into race effect array
@@ -15461,7 +15421,7 @@ long long Actor::VisitSpells(Actor__ForEachSpellVisitor* visitor /* src: GUESS (
 }
 
 // sub_1406d7710  name: Actor::HasSpell  // src: COMMONLIB (CommonLibSSE-po3)
-// sub_1406d7710: build local HasSpellVisitor {vtbl, spell, found=0}, call sub_1406d7560(self, &v, visitArg), return found.
+// sub_1406d7710: Says whether the actor has the spell, by visiting its spells.
 unsigned char Actor::HasSpell(TESForm* spell /* src: GUESS (medium) */, Actor* visitArg /* src: GUESS (low) */) {
     SKD_FN(1406d7710);
     HasSpellVisitor visitor(spell);
@@ -15562,14 +15522,14 @@ unsigned int Actor::AddTarget(void* hitData__p) {
 }
 
 // sub_1406d8550  name: Actor::GetMagicTarget  // src: COMMONLIB (vtable slot 0x5d: MagicTarget* GetMagicTarget() override)
-// sub_1406d8550 -- return this+0xa0, or null for a null this.
+// sub_1406d8550: Returns the actor as a magic target, or null.
 void* Actor::GetMagicTarget() {
     SKD_FN(1406d8550);
   return this ? (char*)&static_cast<MagicTarget&>(*this) : 0;
 }
 
 // sub_1406d8570  name: Actor::CanAddActiveEffect  // src: COMMONLIB (vtable slot 0x6: virtual bool CanAddActiveEffect() = 0)
-// sub_1406d8570: calls sub_1406af250((Actor*)(void*)(this-0xA0)); true if it returns 0, or returns 1 on a second call.
+// sub_1406d8570: Says whether an effect can be added: only at the two highest process levels.
 bool Actor::CanAddActiveEffect_1406d8570() {
     SKD_FN(1406d8570);
     const WholeObject<Actor, 0xA0> self(this);  // called through the MagicTarget part at A0
@@ -15597,7 +15557,7 @@ bool Actor::IsCurrentShout(SpellItem* form /* src: GUESS (low) */) {
 }
 
 // sub_1406d9570  name: Actor::GetSoulLevel  // src: FO4_PDB (?GetSoulLevel@Actor@@QEAA?AW4SOUL_LEVEL@@XZ, matched within its source file (tools: small pool), confidence: high: second source: both programs; CommonLib: Actor::GetSoulSize)
-// sub_1406d9570: if a1[0x1F] is null or sub_140728580 says so, return 0; else tail-call sub_1404221e0(sub_1406797a0(a1), sub_1406acad0((Actor*)a1)).
+// sub_1406d9570: Returns the soul level of the actor; zero without a process or when the soul is already trapped.
 long long Actor::GetSoulLevel() {
     SKD_FN(1406d9570);
     AIProcess* process = this->currentProcess;  // src: GUESS (high)
@@ -15609,8 +15569,7 @@ long long Actor::GetSoulLevel() {
 }
 
 // sub_1406d9880  name: Actor::DispelAlteredStates  // src: COMMONLIB (CommonLibSSE-po3)
-// sub_1405d12d0 -- re-issue two state resets on the sub-object at +0xa0: id 0xb when flag bit 1 of +0xb0 is set and v != 0xb,
-// id 0x29 when sub_1406756b0(self) holds and v != 0x29.
+// sub_1405d12d0: Dispels two kinds of altered state when they apply, except the kind given.
 void Actor::DispelAlteredStates(int skipStateId /* src: GUESS (low) */) {
     SKD_FN(1406d9880);
   // Each reset is skipped when its id equals the caller's id.
@@ -15784,7 +15743,7 @@ void Actor::DispatchAIEvent(unsigned int id) {
 }
 
 // sub_14073ac40  name: `anonymous namespace'::GetInventoryDisplayDamageHelper  // src: LE_MAP (?GetInventoryDisplayDamageHelper@?A0x23f036fc@@YAMPAVCharacter@@PAVTESObjectWEAP@@PAVTESAmmo@@M@Z, best candidate within its source file (tools: small pool), confidence: low: score 6.8, 3.7 above the next one)
-// sub_14073ac40: sets float out-param via two sub_14038cff0 calls, returns vfunc(+8)(0x9a) * out.
+// sub_14073ac40: Returns the damage scale of an attack: weapon damage after the perk entry points, times an actor value.
 float Actor::GetAttackDamageScale(TESObjectWEAP* target /* src: GUESS (low) */, TESAmmo* extra /* src: GUESS (low) */, float scale /* src: GUESS (low) */) {
     SKD_FN(14073ac40);
     ActorValueOwner* subObjArg = (ActorValueOwner*)(this ? (char*)&static_cast<ActorValueOwner&>(*this) : 0);  // src: GUESS (medium) sub-object at +0xb8, passed as first arg
@@ -15866,7 +15825,7 @@ void Actor::QueueNearbyReference(char* ref /* src: GUESS (medium) */) {
 }
 
 // sub_14074b850  name: PlayerCharacter::GetTotalDistanceToTarget  // src: FO4_PDB (?GetTotalDistanceToTarget@PlayerCharacter@@QEAAMPEAVTESObjectREFR@@@Z, matched within its source file (tools: small pool), confidence: medium: score 12.4, gap 11.5)
-// sub_14074b850: returns float from a keyed lookup pair; FLT_MAX when a2 is null
+// sub_14074b850: Returns the cost of a path to the reference; the largest float without one.
 float Actor::GetCachedPathCost(TESObjectREFR* keyB /* src: GUESS (low) */) {
     SKD_FN(14074b850);
     // keyB null -> return FLT_MAX (0x7F7FFFFF)
@@ -15883,7 +15842,7 @@ float Actor::GetCachedPathCost(TESObjectREFR* keyB /* src: GUESS (low) */) {
 }
 
 // sub_140755070  name: Actor::AddAttachedLightsToScene  // src: GUESS (confidence: medium) (conditionally adds two light pointers at +0x9A8/+0x9B0 to a global scene via AddLight, then tail-cal)
-// sub_140755070: if self+0x9A8 set, call sub_14150cb10(g); if self+0x9B0 set, call it again; then tail-call sub_1406d7510(self, g).
+// sub_140755070: Adds the player's two lights and the caster lights to the shadow scene.
 void Actor::AddAttachedLightsToScene() {
     SKD_FN(140755070);
   ShadowSceneNode* shadowScene = g_pMainShadowSceneNode;  // src: GUESS (medium) global passed to both AddLight calls and the tail call
@@ -15896,7 +15855,7 @@ void Actor::AddAttachedLightsToScene() {
 }
 
 // sub_1407550d0  name: PlayerCharacter::AdjustFirstPersonLight  // src: FO4_PDB (order: between 140754de0 and 1407568c0; bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 363, here 292)
-// Offsets the input vector from two float-vector slots (a1->0x9A8->0x48 and sub_1402e76f0(a1)->[0]) and dispatches it to 4 callbacks at a1+0x1A8.
+// Moves the light and the magic casters by the shift of the world origin.
 void* Actor::ApplyOriginShift(float* delta /* src: GUESS (medium) */) {
     SKD_FN(1407550d0);
     BSLight* node = static_cast<PlayerCharacter*>(this)->firstPersonLight;  // src: GUESS (medium)
@@ -16530,12 +16489,7 @@ bool Actor::SendAnimationEvent(char* dispatchArg /* src: GUESS (low) */, int* ev
 
 // sub_1408875c0  name: CreateFindTargetLocationCombatPath  // src: GUESS (confidence: medium) (allocates 0xB8 object, builds FindTargetLocation goal and search policy, then calls CombatPath ctor )
 // locals: src: GUESS (confidence: low) (named from their use)
-// sub_1408875c0: allocate (0xB8) and build a CombatPathT<CombatPathRequestGeneric<CombatPathingGoalPolicyFindTargetLocation,
-// CombatPathingSearchPolicyStandard>, CombatPathDestinationRef> (vtbl 0x1419549c8): base ctor sub_1408d8ba0(obj, a1),
-// goal copied from a2 (+0x40 .. +0x68, a refcounted pointer at +0x60), the 16 bytes of a3 at +0x70, the search policy
-// from a4 (+0x88 .. +0xB3; the last 8 bytes are an UNALIGNED qword copy a4+0x24 -> obj+0xAC), then
-// sub_1408da190(obj) and sub_1408d95e0(obj, a5).
-// Retail builds the goal as a by-value temporary first (one extra AddRef / Release of a2+0x20 around the ctor).
+// sub_1408875c0: Builds a combat path that searches for a location near the target.
 CombatPath* Actor::CreateFindTargetLocationCombatPath(Struct_1408875c0* goalSrc /* src: GUESS (medium) */, char* posSrc /* src: GUESS (low) */, char* policySrc /* src: GUESS (medium) */, unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(1408875c0);
     CombatPathT_Generic_FindTargetLocation_Standard_Ref* obj = (CombatPathT_Generic_FindTargetLocation_Standard_Ref*)MemoryManager::Instance().Allocate(0xB8, 0, false);  // src: GUESS (medium)
@@ -16895,7 +16849,7 @@ void* Actor::CreateLandingPath(float* pos /* src: GUESS (medium) */, float speed
 }
 
 // sub_1408f2370  name: CombatAIFormulas::CalcHoverTime  // src: LE_MAP (matched by hand, confidence: medium: body, callers; CombatAIFormulas::CalcHoverTime: draws a time up to the one that hoverTimeMult of the combat style gives; the hovering of dragons waits that long)
-// sub_1408f2370: fetch self+0x88 via sub_1406c8000, call sub_1408f1b70 with two constants, tail-call sub_1401d6e40.
+// sub_1408f2370: Returns a random hover time, at least the minimum, with the maximum taken from the combat style.
 float Actor::CalcHoverTime() {
     SKD_FN(1408f2370);
     TESCombatStyle* obj = this->GetCombatStyle();  // src: GUESS (medium) sub_1406c8000 returns the sub-object
@@ -16904,7 +16858,7 @@ float Actor::CalcHoverTime() {
 }
 
 // sub_1408f24c0  name: CombatAIFormulas::CalcCastOffensiveImmediateMagicChance  // src: FO4_PDB (order: between 1408f22d0 and 1408f24f0; same size, bytes alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 34, here 34)
-// sub_1408f24c0: float wrapper; takes low float of sub_1408f1ad0(a1), tail-calls sub_1408f1b70 with two constants.
+// sub_1408f24c0: Returns the base chance to cast at once, set by the actor's offensive multiplier.
 float Actor::GetCastChanceBase() {
     SKD_FN(1408f24c0);
   float firstValue = _mm_cvtss_f32(CombatAIFormulas_CalcModifiedOffensiveMult(this));  // src: GUESS (medium) low lane of the 128-bit result

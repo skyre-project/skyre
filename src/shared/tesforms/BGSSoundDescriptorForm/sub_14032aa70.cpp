@@ -1,5 +1,5 @@
 // name: BGSSoundDescriptorForm::ClearEntries  // src: GUESS (confidence: low) (loops a 0x18-byte element array releasing entries via a callee, then zeroes count, capacity and data)
-// sub_14032aa70: cloned from sub_14073dce0 (same instruction shape; address references re-pointed by shapeclone.py)
+// sub_14032aa70:
 
 namespace {
 // Struct_14032aa70_entries_2: the part of an object this function uses; src: SHAPE (a view, class not known)

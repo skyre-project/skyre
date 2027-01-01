@@ -373,7 +373,6 @@ extern "C" long long NiTMapBase_RemoveAll_15600(void* self);  // 140315600
 extern "C" void TESObjectCELL_RemoveReference_bfe20();  // 1402bfe20
 
 // sub_14030b7a0  name: TESWorldSpace::CreateDuplicateForm  // src: COMMONLIB (vtable slot 0x9: TESForm* CreateDuplicateForm(bool a_createEditorID, NiTPointerMap<TESForm*, TESForm*>* a_copyMap) override)
-// sub_14030b7a0: TESWorldSpace::CreateDuplicateForm
 TESWorldSpace* TESWorldSpace::CreateDuplicateForm(Opaque_14030b7a0_unused* unused /* src: GUESS (low) */, Opaque_14030b7a0_copyMap* copyMap /* src: GUESS (medium) */) {
     SKD_FN(14030b7a0);
     AutoMemContext tag(MC_GAME_WORLD);  // src: GUESS (low) -- TLS allocation tag for this path

@@ -185,7 +185,7 @@ void TESRegionDataWeather::Destruct() {
 }
 
 // sub_140253ef0  name: TESRegionDataWeather::~TESRegionDataWeather  // src: COMMONLIB (vtable slot 0x0: ~TESRegionDataWeather() override)
-// TESRegionDataWeather scalar deleting destructor (vtbl store, member/base dtor, optional free 0x20).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 TESRegionDataWeather* TESRegionDataWeather::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140253ef0);
     (*(void**)this) = TESRegionDataWeather_vftable;

@@ -406,7 +406,6 @@ static_assert(sizeof(Struct_14049e750_p) == 0x20, "Struct_14049e750_p layout");
 extern "C" void TESPackage_CalculateProcedureType();  // 14049c530
 
 // sub_140496ca0  name: TESPackage::TESPackage  // src: LE_MAP (??0TESPackage@@IAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_140496ca0 -- TESPackage constructor: base ctor, vtable, member ctors, default fields
 TESPackage* TESPackage::Construct() {
     SKD_FN(140496ca0);
     this->TESForm::Construct();
@@ -1703,7 +1702,7 @@ unsigned long TESPackage::InitializeChosenPackage(Actor* actor /* src: GUESS (me
 }
 
 // sub_14049e890  name: TESPackage::~TESPackage  // src: COMMONLIB (vtable slot 0x0: ~TESPackage() override)
-// Calls sub_140496dd0((TESPackage*)this); if (flag & 1) calls sub_1415a743c(this, 0xe0); returns this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 TESPackage* TESPackage::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(14049e890);
     this->Destruct();

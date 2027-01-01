@@ -11,14 +11,14 @@ NativeLatentFunction1* NativeLatentFunction1::DeletingDtor_Global_String_ToFloat
 }
 
 // sub_140a55e10  name: BSScript::NativeLatentFunction1<TESObjectREFR,void,float>::`scalar deleting destructor'  // src: FO4_PDB (BSScript::NativeLatentFunction1<TESObjectREFR,void,float>::`scalar deleting destructor', vtable sim 0.74)
-// sub_140a55e10: scalar deleting dtor; base dtor, optional sized free (0x58) when flags&1, returns this.
+// sub_140a55e10: Destroys the object; the caller's flag says whether its memory is freed too.
 NativeLatentFunction1* NativeLatentFunction1::DeletingDtor_TESObjectREFR_Float(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140a55e10);
     return DeletingDestructor<script::NativeFunctionBase>(this, flags);
 }
 
 // sub_140a55e50  name: BSScript::NativeLatentFunction1<TESObjectREFR,void,TESObjectREFR * __ptr64>::`scalar deleting destructor'  // src: FO4_PDB (BSScript::NativeLatentFunction1<TESObjectREFR,void,TESObjectREFR * __ptr64>::`scalar deleting destructor', vtable sim 0.74)
-// sub_140a55e50: scalar deleting dtor thunk; calls base dtor, frees (size 0x58) if flag bit0 set, returns this.
+// sub_140a55e50: Destroys the object; the caller's flag says whether its memory is freed too.
 NativeLatentFunction1* NativeLatentFunction1::DeletingDtor_TESObjectREFR_TESObjectREFR(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140a55e50);
     return DeletingDestructor<script::NativeFunctionBase>(this, flags);
@@ -49,7 +49,7 @@ NativeLatentFunction1* NativeLatentFunction1::DeletingDtor_TESSound(unsigned int
 }
 
 // sub_140a662f0  name: BSScript::NativeLatentFunction1<BSScript::StaticFunctionTag,void,float>::`scalar deleting destructor'  // src: FO4_PDB (BSScript::NativeLatentFunction1<BSScript::StaticFunctionTag,void,float>::`scalar deleting destructor', vtable sim 0.74)
-// sub_140a662f0: scalar deleting dtor thunk (base dtor, then optional sized delete of 0x58 bytes), returns this
+// sub_140a662f0: Destroys the object; the caller's flag says whether its memory is freed too.
 NativeLatentFunction1* NativeLatentFunction1::DeletingDtor_Global_Float(unsigned int flags) {
     SKD_FN(140a662f0);
     return DeletingDestructor<script::NativeFunctionBase>(this, flags);

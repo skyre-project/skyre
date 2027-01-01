@@ -991,7 +991,6 @@ Sky* Sky::Construct_140410cd0() {
 }
 
 // sub_140411280  name: Sky::~Sky  // src: FO4_PDB (order: between 140410cd0 and 140411ec0; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 607, here 795)
-// sub_140411280: Sky::~Sky
 void Sky::Destruct() {
     SKD_FN(140411280);
     SkyObj* self = (SkyObj*)this;
@@ -1107,7 +1106,6 @@ after_cleanup:
 
 // sub_140411ec0  name: Sky::Update  // src: LE_MAP (?Update@Sky@@QAEXM@Z, matched by call graph: the one unmatched caller of a matched callee)
 // locals: src: GUESS (confidence: low) (named from their use)
-// sub_140411ec0: Sky::Update
 void Sky::Update(float delta /* src: GUESS (medium) */) {
     SKD_FN(140411ec0);
     Sky* self /* src: GUESS (medium) */ = this;
@@ -2310,7 +2308,7 @@ void Sky::UpdateSkyStaticReferences() {
 }
 
 // sub_140419860  name: Sky::~Sky  // src: COMMONLIB (vtable slot 0x0: virtual ~Sky())
-// sub_140419860: run base cleanup on object; if flag bit0 set, free it with size 0x2c8; return object.
+// sub_140419860: Destroys the object; the caller's flag says whether its memory is freed too.
 Sky* Sky::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(140419860);
     this->Destruct();

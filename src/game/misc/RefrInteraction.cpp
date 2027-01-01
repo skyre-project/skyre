@@ -134,7 +134,6 @@ struct InteractionConstructor : InteractionBase {
 }
 
 // sub_14078c580  name: RefrInteraction::RefrInteraction  // src: FO4_PDB (RefrInteraction::RefrInteraction, vtref sim 0.82)
-// sub_14078c580 -- RefrInteraction constructor(this, refA, refB): handle of A at +0x14, handle of B at +0x10
 RefrInteraction* RefrInteraction::Construct(TESObjectREFR* arActor /* name src: FO4_PDB */, TESObjectREFR* arTargetRefr /* name src: FO4_PDB */) {
     SKD_FN(14078c580);
     ((InteractionConstructor*)this)->InteractionConstructor::InteractionConstructor(arActor, arTargetRefr);
@@ -142,7 +141,7 @@ RefrInteraction* RefrInteraction::Construct(TESObjectREFR* arActor /* name src: 
 }
 
 // sub_14078d9e0  name: RefrInteraction::~RefrInteraction  // src: COMMONLIB (vtable slot 0x0: ~RefrInteraction() override)
-// SyncQueueObj scalar deleting dtor (sub_14078d9e0): set vtable, optionally free 0x20 bytes.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 RefrInteraction* RefrInteraction::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14078d9e0);
     void** self /* src: GUESS (high) */ = (void**)this;

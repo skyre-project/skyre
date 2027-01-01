@@ -244,7 +244,7 @@ void QueuedActor::Destruct() {
 }
 
 // sub_14019bf90  name: QueuedActor::~QueuedActor  // src: FNV_XBOX_PDB (vtable slot 0x0 of QueuedActor, by order between named slots)
-// sub_14019bf90: scalar deleting dtor (base dtor, optional free of 0x2e0-byte object, returns this)
+// sub_14019bf90: Destroys the object; the caller's flag says whether its memory is freed too.
 QueuedActor* QueuedActor::DeletingDtor(unsigned int flags) {
     SKD_FN(14019bf90);
     this->QueuedReference::Destruct();

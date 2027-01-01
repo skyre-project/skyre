@@ -78,7 +78,7 @@ __int64 BSXAudio2AudioListener::SetPosition(float* newPos /* src: GUESS (high) *
 }
 
 // sub_140cd8dd0  name: BSXAudio2AudioListener::~BSXAudio2AudioListener  // src: COMMONLIB (vtable slot 0x0: ~BSXAudio2AudioListener() override)
-// BSAudioListener scalar deleting destructor: set vtable, optionally free (size 0x78).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BSXAudio2AudioListener* BSXAudio2AudioListener::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140cd8dd0);
     *((void**)this) = BSAudioListener_vftable;

@@ -1124,7 +1124,6 @@ void BSSystemMonitor::DoMemOpsThreadProc() {
 }
 
 // sub_1415940b0  name: BSSystemMonitor::BSSystemMonitor  // src: GUESS (confidence: high) (initializes self fields, sets two BSThread vtables, creates event handles, returns self, with rollba)
-// sub_1415940b0: BSSystemMonitor constructor
 void* BSSystemMonitor::Construct_1415940b0() {
     SKD_FN(1415940b0);
     BSSystemMonitor* self /* src: GUESS (medium) */ = this;

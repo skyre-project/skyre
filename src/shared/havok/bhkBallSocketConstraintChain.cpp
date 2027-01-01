@@ -236,7 +236,7 @@ struct DtorBody1410b6ed0 : DtorBase1410b6ed0 {
 }
 
 // sub_1410b6ed0  name: bhkBallSocketConstraintChain::~bhkBallSocketConstraintChain  // src: FNV_XBOX_PDB (vtable slot 0x0 of bhkBallSocketConstraintChain, by order between named slots)
-// sub_1410b6ed0: bhkBallSocketConstraintChain scalar deleting dtor (vtable set, base dtor, optional free of 0x20 bytes)
+// sub_1410b6ed0: Destroys the object; the caller's flag says whether its memory is freed too.
 // body: MUDCRAB (unmapped/support/BhkBallSocketConstraintChain_10b6ed0.cpp)
 bhkBallSocketConstraintChain* bhkBallSocketConstraintChain::DeletingDtor(unsigned int flags /* src: GUESS (high) */) noexcept {
     SKD_FN(1410b6ed0);

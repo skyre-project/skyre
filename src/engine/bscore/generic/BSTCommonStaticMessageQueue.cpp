@@ -58,7 +58,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" char DAT_141a057b0[];
 
 // sub_140bc3bd0  name: BSTCommonStaticMessageQueue<BSTSmartPointer<BSAnimationGraphManager,BSTSmartPointerIntrusiveRefCount>,128>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BSTMessageQueue<BSTSmartPointer<BSAnimationGraphManager,BSTSmartPointerIntrusiveRefCount> >; the LE vtable of the class has the same number of slots and this function there)
-// BSTMessageQueue<BSTSmartPointer<BSAnimationGraphManager>> scalar deleting dtor: set vtable, free if DL&1.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BSTCommonStaticMessageQueue* BSTCommonStaticMessageQueue::DeletingDtor_BSTSmartPointer(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140bc3bd0);
     *(void**)this = BSTMessageQueue_BSTSmartPointer_BSAnimationGraphManager_BSTSmartPointerIntrusiveRe_vftable;

@@ -122,7 +122,6 @@ BSTimerModifier* BSTimerModifier::Construct_140bbbbd0() {
 }
 
 // sub_140bbbc60  name: BSTimerModifier::BSTimerModifier  // src: LE_MAP (??0BSTimerModifier@@QAE@VhkFinishLoadedObjectFlag@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_140bbbc60: ctor — init fields at +0x18..+0x28, vptr hkbNode then BSTimerModifier, sub-init at +0x38, returns this
 BSTimerModifier* BSTimerModifier::Construct_140bbbc60() {
     SKD_FN(140bbbc60);
     this->cachedBindables.capacityAndFlags = 0x80000000u;

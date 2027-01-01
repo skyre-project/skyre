@@ -881,7 +881,7 @@ __int64 BSParticleSystemManager::QueueMPS(Struct_140ff0110* ownedPtr /* src: GUE
 }
 
 // sub_140ff08d0  name: BSParticleSystemManager::`scalar deleting destructor'  // src: LE_MAP (??_GBSParticleSystemManager@@UAEPAXI@Z, matched by vtable slot 0x0 of BSParticleSystemManager; was: BSParticleSystemManager::~BSParticleSystemManager (src: FNV_XBOX_PDB))
-// sub_140ff08d0: BSParticleSystemManager scalar deleting destructor
+// sub_140ff08d0: Destroys the object; the caller's flag says whether its memory is freed too.
 BSParticleSystemManager* BSParticleSystemManager::DeletingDtor(unsigned int flags) {
     SKD_FN(140ff08d0);
     BSParticleSystemManager_140ff08d0* self = (BSParticleSystemManager_140ff08d0*)this;

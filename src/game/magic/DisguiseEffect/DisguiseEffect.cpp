@@ -225,7 +225,7 @@ void DisguiseEffect::Finish() {
 }
 
 // sub_1405c64a0  name: DisguiseEffect::~DisguiseEffect  // src: COMMONLIB (vtable slot 0x13: virtual ~DisguiseEffect())
-// Deleting destructor thunk: runs dtor sub_1405bccd0(this); if (flags & 1) sized-frees this (0x98 bytes); returns this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 DisguiseEffect* DisguiseEffect::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1405c64a0);
     ActiveEffect_dtor_bccd0(reinterpret_cast<void**>(this));

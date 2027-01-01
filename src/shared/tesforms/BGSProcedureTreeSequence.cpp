@@ -74,7 +74,7 @@ struct CondEvalParams {
 }
 
 // sub_140459080  name: BGSProcedureTreeSequence::~BGSProcedureTreeSequence  // src: COMMONLIB (vtable slot 0x0: ~BGSProcedureTreeSequence() override)
-// sub_140459080: calls sub_14048a880; if (deleteFlags & 1) calls sub_1415a743c(this, 0x30); returns this.
+// sub_140459080: Destroys the object; the caller's flag says whether its memory is freed too.
 BGSProcedureTreeSequence* BGSProcedureTreeSequence::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140459080);
     BGSProcedureTreeBranch_dtor(this);

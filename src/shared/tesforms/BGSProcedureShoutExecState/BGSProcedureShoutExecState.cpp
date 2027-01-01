@@ -137,7 +137,6 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 extern "C" void BSTEventSource_UnregisterSink_85830(void* a, void* b);  // 140485830
 
 // sub_1404848a0  name: BGSProcedureShoutExecState::BGSProcedureShoutExecState  // src: LE_MAP (??0BGSProcedureShoutExecState@@QAE@XZ, matched within its source file (tools: small pool), confidence: medium: score 13.3, gap 6.1)
-// BGSProcedureShoutExecState-style ctor: sets two vtables, zeroes fields, calls sub_140485650 on a sub-object.
 BGSProcedureShoutExecState* BGSProcedureShoutExecState::Construct() {
     SKD_FN(1404848a0);
     (*(void**)this) = BGSProcedureShoutExecState_vftable;

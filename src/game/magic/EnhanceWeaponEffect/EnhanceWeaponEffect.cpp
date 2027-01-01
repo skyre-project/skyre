@@ -197,7 +197,7 @@ BSEventNotifyControl EnhanceWeaponEffect::ProcessEvent(const ActorInventoryEvent
 }
 
 // sub_14064d410  name: EnhanceWeaponEffect::~EnhanceWeaponEffect  // src: COMMONLIB (vtable slot 0x13: virtual ~EnhanceWeaponEffect())
-// BSTEventSink<ActorInventoryEvent> scalar deleting dtor: set vptr, base dtor, optional free(size 0xb0).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 EnhanceWeaponEffect* EnhanceWeaponEffect::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(14064d410);
     *(void**)((char*)this + 0xa0) = BSTEventSink_ActorInventoryEvent_vftable;

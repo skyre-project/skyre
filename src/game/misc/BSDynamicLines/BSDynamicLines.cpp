@@ -190,7 +190,6 @@ void BSDynamicLines::SaveBinary(NiStream* stream /* src: GUESS (high) */) {
 }
 
 // sub_141571300  name: BSDynamicLines::BSDynamicLines  // src: FO4_PDB (order: between 141570d50 and 141571350; bytes partly alike, no other candidate close, 2 direct neighbours paired; FO4 size 69, here 62)
-// BSDynamicLines ctor: base init, vtable store, field zeroing, returns this.
 BSDynamicLines* BSDynamicLines::Construct_141571300() {
     SKD_FN(141571300);
     this->Construct_141570c10();
@@ -203,7 +202,6 @@ BSDynamicLines* BSDynamicLines::Construct_141571300() {
 }
 
 // sub_141571350  name: BSDynamicLines::~BSDynamicLines  // src: FO4_PDB (BSDynamicLines::~BSDynamicLines, Diaphora partial match (Local affinity, ratio 0.794), agrees with candidate rank 1)
-// sub_141571350: BSDynamicLines destructor body (vtable set, release members, tail-call base cleanup)
 void BSDynamicLines::Destruct_141571350() {
     SKD_FN(141571350);
     (*(void**)this) = BSDynamicLines_vftable;
@@ -220,7 +218,7 @@ void BSDynamicLines::Destruct_141571350() {
 }
 
 // sub_141571880  name: BSDynamicLines::`scalar deleting destructor'  // src: FO4_PDB (BSDynamicLines::`scalar deleting destructor', vtinherit sim 0.74)
-// BSDynamicLines deleting destructor: release members, run base dtor, optionally free 0x178 bytes
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BSDynamicLines* BSDynamicLines::DeletingDtor_141571880(unsigned flags) {
     SKD_FN(141571880);
     D* d = (D*)this;  // src: GUESS (low)
@@ -285,7 +283,6 @@ struct BSDynamicLines : BSLines {
 }  // namespace made
 
 // sub_141571190  name: BSDynamicLines::CreateObject  // src: FO4_PDB (order: between 141570d50 and 141571350; bytes partly alike, no other candidate close, 2 direct neighbours paired; FO4 size 205, here 201)
-// sub_141571190: cloned from sub_1415717b0 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_141571190: allocate and init a BSDynamicLines object under a TLS tag scope (0x3d).
 // static
 BSDynamicLines* BSDynamicLines::CreateObject() {
@@ -299,7 +296,6 @@ BSDynamicLines* BSDynamicLines::CreateObject() {
 }
 
 // sub_141571260  name: BSDynamicLines::BSDynamicLines  // src: FO4_PDB (order: between 141570d50 and 141571350; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 156, here 153)
-// sub_141571260 - BSDynamicLines::BSDynamicLines constructor
 void* BSDynamicLines::Construct_141571260(void* a2__p, uint16_t vertexCount /* src: GUESS (medium) */, uint16_t lineCount /* src: GUESS (medium) */, unsigned int vertexFlags /* src: GUESS (medium) */) {
     SKD_FN(141571260);
     BSDynamicLines* self = this;

@@ -247,7 +247,6 @@ extern "C" void* BGSGamebryoSequenceGenerator_dtor(BGSGamebryoSequenceGenerator*
 extern "C" void crt_global_delete(void*);  // 141177a80
 
 // sub_140baf300  name: BGSGamebryoSequenceGenerator::BGSGamebryoSequenceGenerator  // src: GUESS (confidence: medium) (constructor-style field init, two vtable stores, returns this; exact derived class unknown)
-// sub_140baf300: constructor-style init of a BGSGamebryoSequenceGenerator-derived node; returns this.
 BGSGamebryoSequenceGenerator* BGSGamebryoSequenceGenerator::Construct_140baf300() {
     SKD_FN(140baf300);
     BGSGamebryoSequenceGenerator* self /* src: GUESS (high) */ = this;
@@ -375,7 +374,6 @@ void* BGSGamebryoSequenceGenerator::generate(void** context /* src: GUESS (low) 
 }
 
 // sub_140baf650  name: BGSGamebryoSequenceGenerator::update  // src: LE_MAP (?update@BGSGamebryoSequenceGenerator@@UAEXABVhkbContext@@M@Z in bsanimation:BGSGamebryoSequenceGenerator.obj, pair by vtable; the FO4 pair, by string, has the same name; CommonLib: BGSGamebryoSequenceGenerator::Update)
-// sub_140baf650: BGSGamebryoSequenceGenerator::update
 void BGSGamebryoSequenceGenerator::update(Struct_140baf650* context /* src: GUESS (medium) */, float timestep /* src: GUESS (high) */) {
     SKD_FN(140baf650);
     Struct_140baf650_tls* tls = (Struct_140baf650_tls*)TlsGetValue((hkMonitorStream_m_instance));

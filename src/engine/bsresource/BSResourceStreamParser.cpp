@@ -10,7 +10,7 @@ extern "C" char DAT_141a9aae0[];
 extern "C" void BSStreamParserData_dtor(void* secondary /* src: GUESS (low) */);  // 141571920
 
 // sub_1411722c0  name: BSResourceStreamParser::`scalar deleting destructor'  // src: LE_MAP (??_GBSResourceStreamParser@@UAEPAXI@Z, matched by vtable slot 0x0 of BSResourceStreamParser)
-// sub_1411722c0: scalar deleting dtor; calls base teardown, frees with size 0x40 if flags&1, returns this
+// sub_1411722c0: Destroys the object; the caller's flag says whether its memory is freed too.
 BSResourceStreamParser* BSResourceStreamParser::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1411722c0);
     this->Destruct();

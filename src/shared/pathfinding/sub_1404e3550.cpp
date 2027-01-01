@@ -1,5 +1,4 @@
 // name: PathfindingContext::ClearEntries  // src: GUESS (confidence: low) (walks 0x18-byte entry array at +0x618, tears down live entries via callee, zeroes count and pointer;)
-// sub_1404e3550: cloned from sub_1404e1f50 (same instruction shape; address references re-pointed by shapeclone.py)
 // Clears the 0x18-byte entry array at a1+0x618 (calling sub_1404e3630 per live entry), then zeroes the count/pointer fields.
 
 namespace {

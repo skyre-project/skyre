@@ -397,7 +397,7 @@ void BSLagBoneController::SetTarget(NiObjectNET* apTarget /* name src: FO4_PDB *
 }
 
 // sub_141004bb0  name: BSLagBoneController::`scalar deleting destructor'  // src: LE_MAP (??_GBSLagBoneController@@UAEPAXI@Z, matched by vtable slot 0x0 of BSLagBoneController)
-// sub_141004bb0: scalar deleting dtor thunk -- base dtor, then optional free(this, 0x70), returns this
+// sub_141004bb0: Destroys the object; the caller's flag says whether its memory is freed too.
 BSLagBoneController* BSLagBoneController::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(141004bb0);
     // flags bit 0 = free the storage after the base dtor

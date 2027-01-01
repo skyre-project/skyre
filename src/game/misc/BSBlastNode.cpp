@@ -53,7 +53,7 @@ bool BSBlastNode::RegisterStreamables(NiStream* stream /* src: GUESS (medium) */
 }
 
 // sub_140fdfc00  name: BSBlastNode::`scalar deleting destructor'  // src: LE_MAP (??_GBSBlastNode@@UAEPAXI@Z, API3 amb_w1 Haiku 5.5 pick c1 (vtinherit, matcher candidates, single-name LE address; class precision on held-out truth 588/588 with truth among candidates, 625/625 counting CommonLib-vs-LE naming differences); was: BSBlastNode::~BSBlastNode (src: FNV_XBOX_PDB))
-// sub_140fdfc00: calls sub_141005370(a1); if (deleteFlags & 1) calls sub_1415a743c(a1, 0x130); returns a1
+// sub_140fdfc00: Destroys the object; the caller's flag says whether its memory is freed too.
 BSBlastNode* BSBlastNode::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(140fdfc00);
     BSNiNode_dtor_05370((void**)this);

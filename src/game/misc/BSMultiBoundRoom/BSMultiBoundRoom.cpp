@@ -332,7 +332,6 @@ static_assert(offsetof(RoomConstructor, lights) == offsetof(BSMultiBoundRoom, li
 }
 
 // sub_140fcdb70  name: BSMultiBoundRoom::BSMultiBoundRoom  // src: FO4_PDB (order: between 140fcd990 and 140fcddd0; bytes alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 139, here 160)
-// sub_140fcdb70 -- BSMultiBoundRoom ctor
 BSMultiBoundRoom* BSMultiBoundRoom::Construct() {
     SKD_FN(140fcdb70);
     ((RoomConstructor*)this)->RoomConstructor::RoomConstructor();

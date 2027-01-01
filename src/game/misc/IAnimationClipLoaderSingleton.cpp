@@ -223,7 +223,7 @@ void IAnimationClipLoaderSingleton::Destruct_140be7300() {
 }
 
 // sub_140beb350  name: IAnimationClipLoaderSingleton::~IAnimationClipLoaderSingleton  // src: COMMONLIB (vtable slot 0x0: virtual ~IAnimationClipLoaderSingleton())
-// sub_140beb350: IAnimationClipLoaderSingleton scalar deleting dtor (vtbl store, optional delete(this, 8))
+// sub_140beb350: Destroys the object; the caller's flag says whether its memory is freed too.
 IAnimationClipLoaderSingleton* IAnimationClipLoaderSingleton::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140beb350);
     // Reset the vtable pointer to the base class vtable.

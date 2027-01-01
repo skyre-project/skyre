@@ -252,7 +252,7 @@ struct DtorBody141089140 : DtorBase141089140 {
 }
 
 // sub_141089140  name: bhkCapsuleShape::~bhkCapsuleShape  // src: FNV_XBOX_PDB (vtable slot 0x0 of bhkCapsuleShape, by order between named slots)
-// bhkCapsuleShape scalar deleting destructor: vptr set, base dtor chain, optional sized free.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 // body: MUDCRAB (unmapped/support/BhkCapsuleShape_1089140.cpp)
 bhkCapsuleShape* bhkCapsuleShape::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(141089140);

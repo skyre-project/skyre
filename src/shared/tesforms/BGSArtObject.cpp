@@ -130,7 +130,7 @@ void BGSArtObject::InitItemImpl() {
 }
 
 // sub_14025d700  name: BGSArtObject::~BGSArtObject  // src: COMMONLIB (vtable slot 0x0: ~BGSArtObject() override)
-// BGSArtObject scalar deleting dtor: reset vtables, destroy base/member, optionally free (flag&1, size 0x70).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BGSArtObject* BGSArtObject::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14025d700);
     // primary vtable at offset 0x0

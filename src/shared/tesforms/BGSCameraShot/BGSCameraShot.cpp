@@ -326,7 +326,7 @@ char* BGSCameraShot::GetTargetPos(char* outPosition /* src: GUESS (low) */) {
 }
 
 // sub_14031a0c0  name: BGSCameraShot::~BGSCameraShot  // src: COMMONLIB (vtable slot 0x0: ~BGSCameraShot() override)
-// sub_14031a0c0: calls sub_1403189e0(this, flags); if (flags & 1) calls sub_1415a743c(this, 0xC0); returns this.
+// sub_14031a0c0: Destroys the object; the caller's flag says whether its memory is freed too.
 BGSCameraShot* BGSCameraShot::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(14031a0c0);
     BGSCameraShot_dtor_189e0(this, deleteFlags);

@@ -70,7 +70,6 @@ void bhkConvexSweepShape::LoadBinary(NiStream* stream /* src: GUESS (high) */) {
 }
 
 // sub_1410ac510  name: bhkConvexSweepShape::~bhkConvexSweepShape  // src: GUESS (confidence: medium) (writes the vtable of this class and doesn't return this, so a destructor, goes on to the base's)
-// sub_1410ac510: bhkConvexSweepShape ctor -- set vtable, base init, tail-call sub_141083bd0
 void** bhkConvexSweepShape::Construct_1410ac510() noexcept {
     SKD_FN(1410ac510);
     // install bhkConvexSweepShape vtable before base init
@@ -136,7 +135,7 @@ struct DtorBody1410ac8d0 : DtorBase1410ac8d0 {
 }
 
 // sub_1410ac8d0  name: bhkConvexSweepShape::~bhkConvexSweepShape  // src: FNV_XBOX_PDB (vtable slot 0x0 of bhkConvexSweepShape, by order between named slots)
-// bhkConvexSweepShape scalar deleting destructor (sub_1410ac8d0).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 // body: MUDCRAB (unmapped/support/BhkConvexSweepShape_10ac8d0.cpp)
 bhkConvexSweepShape* bhkConvexSweepShape::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(1410ac8d0);

@@ -6,7 +6,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" char DAT_1418e9df0[];
 
 // sub_14054ceb0  name: IGamebryoSequenceGeneratorHolderSingleton::`scalar deleting destructor'  // src: LE_MAP (??_GIGamebryoSequenceGeneratorHolderSingleton@@MAEPAXI@Z, matched by vtable slot 0x0 of IGamebryoSequenceGeneratorHolderSingleton)
-// sub_14054ceb0: IGamebryoSequenceGeneratorHolderSingleton scalar deleting dtor (vtable store, optional free(this,8)), returns this
+// sub_14054ceb0: Destroys the object; the caller's flag says whether its memory is freed too.
 IGamebryoSequenceGeneratorHolderSingleton* IGamebryoSequenceGeneratorHolderSingleton::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(14054ceb0);
     // store the vtable pointer; bit 0 of the flags requests freeing the object

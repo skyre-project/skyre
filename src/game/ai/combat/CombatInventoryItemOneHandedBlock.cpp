@@ -30,7 +30,6 @@ extern "C" unsigned DAT_143254410;
 extern "C" unsigned DAT_14369a278;
 
 // sub_14082e0e0  name: CombatInventoryItemOneHandedBlock::CombatInventoryItemOneHandedBlock  // src: LE_MAP (??0CombatInventoryItemOneHandedBlock@@QAE@PAVTESForm@@MM@Z, LE matcher vtref pair, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
-// sub_14082e0e0: CombatInventoryItemOneHandedBlock-style ctor; base init, store float at +0x30, set vftable, return this
 CombatInventoryItemOneHandedBlock* CombatInventoryItemOneHandedBlock::Construct(TESObjectWEAP* apItem /* name src: FO4_PDB */, float afScore /* name src: FO4_PDB */, float afMaxRange /* name src: FO4_PDB */) {
     SKD_FN(14082e0e0);
     this->Construct_14082cbf0(apItem, afScore);

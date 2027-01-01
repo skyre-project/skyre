@@ -39,7 +39,7 @@ NativeFunction8* NativeFunction8::DeletingDtor_TESObjectREFR_FloatFloatFloatFloa
 }
 
 // sub_140a55d50  name: BSScript::NativeFunction8<TESObjectREFR,bool,BGSImpactDataSet * __ptr64,BSFixedString const & __ptr64,float,float,float,float,bool,bool>::`scalar deleting destructor'  // src: FO4_PDB (BSScript::NativeFunction8<TESObjectREFR,bool,BGSImpactDataSet * __ptr64,BSFixedString const & __ptr64,float,float,float,float,bool,bool>::`scalar deleting destructor', vtable sim 0.74)
-// sub_140a55d50: scalar deleting dtor (base dtor, conditional sized free of 0x58 bytes, returns this)
+// sub_140a55d50: Destroys the script function; the caller's flag says whether its memory is freed too.
 NativeFunction8* NativeFunction8::DeletingDtor_TESObjectREFR_BGSImpactDataSetStringFloatFloatFloatFloatBoolBool_ToBool(unsigned int flags) {
     SKD_FN(140a55d50);
     return DeletingDestructor<script::NativeFunctionBase>(this, flags);

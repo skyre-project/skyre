@@ -158,7 +158,6 @@ struct Vec3 {
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
 // sub_1411c0890  name: TrianglePathWaterAndLedgeSplitter::~TrianglePathWaterAndLedgeSplitter  // src: FO4_PDB (order: between 1411b9360 and 1411c0a10; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 325, here 377)
-// TrianglePathWaterAndLedgeSplitter dtor: release arrays, reset vptrs to ITrianglePathSplitter.
 void** TrianglePathWaterAndLedgeSplitter::Destruct() {
     SKD_FN(1411c0890);
     *(void**)this = TrianglePathWaterAndLedgeSplitter_vftable;
@@ -249,7 +248,7 @@ bool TrianglePathWaterAndLedgeSplitter::GetRayValidatorAndNodeGeneratorForSegmen
 }
 
 // sub_1411c5560  name: TrianglePathWaterAndLedgeSplitter::`scalar deleting destructor'  // src: FO4_PDB (TrianglePathWaterAndLedgeSplitter::`scalar deleting destructor', vtable sim 0.74)
-// Scalar deleting destructor wrapper: runs sub_1411c0890(this), frees with size 0x68 if (flags & 1), returns this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 TrianglePathWaterAndLedgeSplitter* TrianglePathWaterAndLedgeSplitter::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1411c5560);
     this->Destruct();

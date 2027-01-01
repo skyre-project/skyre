@@ -60,7 +60,7 @@ int SkyrimScript___A0x74852251__FindRefrObjVisitor::Visit(char* container__p /* 
 }
 
 // sub_1409bb4f0  name: SkyrimScript::`anonymous namespace'::FindRefrObjVisitor::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of InventoryChanges::IItemChangeVisitor; the LE vtable of the class has the same number of slots and this function there; 6 of 6 other sourced functions in this slot have the name)
-// sub_1409bb4f0: IItemChangeVisitor scalar deleting dtor (vptr store, optional sized delete of 0x18 bytes)
+// sub_1409bb4f0: Destroys the object; the caller's flag says whether its memory is freed too.
 SkyrimScript___A0x74852251__FindRefrObjVisitor* SkyrimScript___A0x74852251__FindRefrObjVisitor::Destruct_1409bb4f0(unsigned char flags /* src: GUESS (medium) */) {
     SKD_FN(1409bb4f0);
     // Install the IItemChangeVisitor vtable before any teardown.

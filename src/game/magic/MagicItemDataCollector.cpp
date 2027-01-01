@@ -38,7 +38,7 @@ extern "C" char DAT_1418f6308[];
 extern "C" char DAT_1417e32a0[];
 
 // sub_1405c2a80  name: MagicItemDataCollector::~MagicItemDataCollector  // src: COMMONLIB (vtable slot 0x0: virtual ~MagicItemTraversalFunctor() = default)
-// sub_1405c2a80: deleting-dtor style wrapper; runs sub_1405c2790, then sized free (0x50) if flag bit0 set; returns this.
+// sub_1405c2a80: Destroys the object; the caller's flag says whether its memory is freed too.
 MagicItemDataCollector* MagicItemDataCollector::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1405c2a80);
     MagicItemDataCollector_dtor_c2790(this);
@@ -95,7 +95,6 @@ unsigned int MagicItemDataCollector::operator()(char* apItem /* name src: FO4_PD
 }
 
 // sub_1405c2790  name: MagicItemDataCollector::~MagicItemDataCollector  // src: LE_MAP (??1MagicItemDataCollector@@UAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_1405c2790: MagicItemDataCollector dtor body (derived vtbl, holder +0x10, dword +0x20, base vtbl)
 void** MagicItemDataCollector::Destruct_1405c2790() {
     SKD_FN(1405c2790);
     char* subobj;  // src: GUESS (medium) pointer to the +0x20 member

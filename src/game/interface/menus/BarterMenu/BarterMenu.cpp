@@ -622,7 +622,6 @@ BarterMenu* BarterMenu::Construct() {
 }
 
 // sub_1409004c0  name: BarterMenu::~BarterMenu  // src: GUESS (confidence: high) (resets vtable to BarterMenu, decrements blur count, releases members at +0x48/+0x80/+0x90, then call)
-// BarterMenu teardown: reset vtable, release members at +0x48/+0x80/+0x90, tail-call base cleanup.
 void BarterMenu::Destruct() {
     SKD_FN(1409004c0);
     Guard guard;  // src: GUESS (low)
@@ -644,7 +643,7 @@ void BarterMenu::Destruct() {
 
 // sub_140900580  name: BarterMenu::ProcessMessage  // src: COMMONLIB (vtable slot 0x4: UI_MESSAGE_RESULTS ProcessMessage(UIMessage& a_message) override)
 // locals: src: GUESS (confidence: medium) (named from their use)
-// sub_140900580: BarterMenu::ProcessMessage (UIMessage handler for BarterMenu)
+// sub_140900580: Handles the interface messages of the barter menu.
 __int64 BarterMenu::ProcessMessage(UIMessage* message /* src: GUESS (medium) */) {
     SKD_FN(140900580);
     AutoMemContext tagScope(MC_UI_SYSTEM);
@@ -920,7 +919,7 @@ __int64 BarterMenu::ProcessMessage(UIMessage* message /* src: GUESS (medium) */)
 }
 
 // sub_140901020  name: BarterMenu::PostDisplay  // src: COMMONLIB (vtable slot 0x6: void PostDisplay() override)
-// sub_140901020: if (a1->+0x10) { vcall[+0x130](obj); return sub_14093dae0((char*)DAT_1432309f8); } (else rax undefined)
+// sub_140901020: Draws the movie, then the 3D model of the item.
 long long BarterMenu::PostDisplay_140901020() {
     SKD_FN(140901020);
     s64 returnValue;  // src: GUESS (low) (uninitialised on the no-movie path)
@@ -952,7 +951,7 @@ void BarterMenu::Accept(FxDelegateHandler__CallbackProcessor* a2__p) {
 }
 
 // sub_140901cc0  name: BarterMenu::OpenMenu  // src: COMMONLIB (CommonLibSSE-po3)
-// sub_140901cc0: if sub_1411696e0(DAT_14219e5c0) is false, latch *sub_140687400(a1,&v) into DAT_143255bc4 and tail-call sub_1401b47f0; else return the bool.
+// sub_140901cc0: Opens the menu for the merchant, unless a menu that pauses the game is already open.
 bool BarterMenu::OpenMenu() {
     SKD_FN(140901cc0);
     typedef bool (*TailFn)(char*, void*, int, void*);  // src: GUESS (medium) (tail-call signature)
@@ -968,7 +967,7 @@ bool BarterMenu::OpenMenu() {
 }
 
 // sub_140901f10  name: BarterMenu::UpdatePlayerInfo  // src: LE_MAP (?UpdatePlayerInfo@BarterMenu@@IAEXXZ, matched within its source file (tools: small pool), confidence: medium: score 18.4, gap 13.3)
-// sub_140901f10: populates FxResponseArgs<4> with player level, XP, name, and formatted string, then invokes "UpdatePlayerInfo"
+// sub_140901f10: Sends the player's information to the movie.
 void BarterMenu::UpdatePlayerInfo() {
     SKD_FN(140901f10);
     Provider_140901f10 resp;  // src: GUESS (high) (FxResponseArgs<4> payload)
@@ -1088,7 +1087,7 @@ long long BarterMenu::SetCategoriesList() {
 }
 
 // sub_140905050  name: BarterMenu::Create  // src: GUESS (confidence: medium) (allocates 0xA8-byte BarterMenu under tag 0x46)
-// Allocates and initializes a BarterMenu object (0xA8 bytes) under the TLS tag 0x46 scope; returns it or null.
+// Creates the menu.
 // static
 BarterMenu* BarterMenu::Create() {
     SKD_FN(140905050);
@@ -1141,7 +1140,7 @@ BarterMenu* BarterMenu::Create() {
 }
 
 // sub_140901360  name: BarterMenu::UpdateItem3D  // src: EXE (FxDelegate callback "UpdateItem3D" registered by sub_140901060, vtable slot of that class)
-// Dispatches on the object at a1: tail-calls sub_14093e1c0 or sub_14093ddd0 with DAT_1432309f8.
+// Shows or hides the 3D model of the selected item.
 void BarterMenu::UpdateItem3D() {
     SKD_FN(140901360);
     BarterMenu* obj /* src: GUESS (medium) */ = (BarterMenu*)this;
@@ -1163,7 +1162,7 @@ void BarterMenu::UpdateItem3D() {
 
 // sub_140901840  name: BarterMenu::GetRawDealWarningString  // src: EXE (FxDelegate callback "GetRawDealWarningString" registered by sub_140901060, vtable slot of that class)
 // locals: src: GUESS (confidence: medium) (named from their use)
-// sub_140901840: formats a price string and dispatches an FxResponseArgs<1> Scaleform response
+// sub_140901840: Sends the warning about a bad deal to the movie.
 void BarterMenu::GetRawDealWarningString() {
     SKD_FN(140901840);
     Struct_140901840_a1* delegateArgs = (Struct_140901840_a1*)this;

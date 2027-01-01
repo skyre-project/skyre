@@ -200,7 +200,6 @@ L7:
 }
 
 // sub_14158b7a0  name: BSImagespaceShader::SetShaderConstants  // src: GUESS (confidence: medium) (copies 32 bytes into a looked-up constant slot, then binds it through renderer vtable calls)
-// sub_14158b7a0: cloned from sub_14158b350 (same instruction shape; address references re-pointed by shapeclone.py)
 // Copies a 32-byte record into a looked-up slot, sets errno/invalid-param on null source, then dispatches vtable calls on the global object.
 void BSImagespaceShader::SetShaderConstants(void* source /* src: GUESS (medium) */) {
     SKD_FN(14158b7a0);

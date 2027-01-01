@@ -83,7 +83,7 @@ struct AllocFunctor : IAllocatorFunctor {
 }
 
 // sub_1401f7e90  name: BGSParticleArrayAttach::CollectEmitterPolicy::`scalar deleting destructor'  // src: LE_MAP (??_GCollectEmitterPolicy@BGSParticleArrayAttach@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSParticleArrayAttach::CollectEmitterPolicy)
-// sub_1401f7e90: calls sub_1401f7a00(this); if (flag & 1) sub_1415a743c(this, 0x20); returns this.
+// sub_1401f7e90: Destroys the object; the caller's flag says whether its memory is freed too.
 BGSParticleArrayAttach__CollectEmitterPolicy* BGSParticleArrayAttach__CollectEmitterPolicy::Destruct_1401f7e90(unsigned int flag /* src: GUESS (medium) */) {
     SKD_FN(1401f7e90);
     BGSParticleArrayAttach_CollectEmitterPolicy_dtor(this);

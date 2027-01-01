@@ -395,7 +395,6 @@ void BSDismemberSkinInstance::RenderImmediate(Opaque_140ef6970_context* context 
 }
 
 // sub_140ef6e20  name: BSDismemberSkinInstance::~BSDismemberSkinInstance  // src: GUESS (confidence: high) (resets vptr, frees partitions array via MemoryManager::Deallocate, zeroes fields, tail-calls base dt)
-// sub_140ef6e20: BSDismemberSkinInstance dtor body (vptr, free +0x90 if set, zero fields, tail-call base dtor)
 void* BSDismemberSkinInstance::Destruct() {
     SKD_FN(140ef6e20);
     (*(void**)this) = BSDismemberSkinInstance_vftable;
@@ -411,7 +410,7 @@ void* BSDismemberSkinInstance::Destruct() {
 }
 
 // sub_140ef6ea0  name: BSDismemberSkinInstance::~BSDismemberSkinInstance  // src: COMMONLIB (vtable slot 0x0: ~BSDismemberSkinInstance() override)
-// BSDismemberSkinInstance dtor (vtable reset, release +0x90 buffer, base dtor, optional delete)
+// Destroys the object; the caller's flag says whether its memory is freed too.
 char* BSDismemberSkinInstance::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140ef6ea0);
     (*(void**)this) = BSDismemberSkinInstance_vftable;

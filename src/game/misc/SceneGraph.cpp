@@ -105,7 +105,7 @@ float SceneGraph::GetFarDistance() {
 }
 
 // sub_140665840  name: SceneGraph::~SceneGraph  // src: COMMONLIB (vtable slot 0x0: ~SceneGraph() override)
-// sub_140665840: SceneGraph scalar deleting destructor (vtable store, base dtor, conditional delete of 0x150 bytes).
+// sub_140665840: Destroys the object; the caller's flag says whether its memory is freed too.
 SceneGraph* SceneGraph::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140665840);
     *((void**)this) = SceneGraph_vftable;

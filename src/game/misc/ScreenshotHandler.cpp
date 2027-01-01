@@ -14,7 +14,7 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 extern "C" unsigned DAT_14369a278;
 extern "C" UserEvents* DAT_1432048d0;
 // sub_140960c80  name: ScreenshotHandler::~ScreenshotHandler  // src: COMMONLIB (vtable slot 0x0: ~ScreenshotHandler() override)
-// MenuEventHandler scalar deleting destructor: set vptr; if (flags & 1) sized-delete(this, 0x18); return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 ScreenshotHandler* ScreenshotHandler::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140960c80);
     *(char**)this = MenuEventHandler_vftable;

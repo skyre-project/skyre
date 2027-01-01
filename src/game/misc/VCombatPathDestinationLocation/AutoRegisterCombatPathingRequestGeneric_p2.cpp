@@ -24,7 +24,7 @@ AutoRegisterCombatPathingRequestGeneric* AutoRegisterCombatPathingRequestGeneric
 }
 
 // sub_1408a25f0  name: AutoRegisterCombatPathingRequestGeneric<CombatPathingGoalPolicyFindHideCover,CombatPathingSearchPolicyStandard,CombatPathDestinationNone>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<BSPathingRequest>; the LE vtable of the class has the same number of slots and this function there; 120 of 120 other sourced functions in this slot have the name)
-// sub_1408a25f0: scalar deleting dtor body (3 vtable stores, optional free of 0x18-byte object, returns this)
+// sub_1408a25f0: Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCombatPathingRequestGeneric* AutoRegisterCombatPathingRequestGeneric::DeletingDtor_CombatPathingGoalPolicyFindHideCover(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1408a25f0);
     // Stores the three vtable pointers in order (slot 2, 1, 0).
@@ -38,7 +38,7 @@ AutoRegisterCombatPathingRequestGeneric* AutoRegisterCombatPathingRequestGeneric
 }
 
 // sub_1408a4250  name: AutoRegisterCombatPathingRequestGeneric<CombatPathingGoalPolicyFlee,CombatPathingSearchPolicyStandard,CombatPathDestinationNone>::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterCombatPathingRequestGeneric<CombatPathingGoalPolicyFlee,CombatPathingSearchPolicyStandard,CombatPathDestinationNone>::`scalar deleting destructor', vtable sim 0.73)
-// sub_1408a4250: IBSTCreator<BSPathingRequest> scalar deleting dtor (3 vtable stores, optional free of 0x18 bytes).
+// sub_1408a4250: Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCombatPathingRequestGeneric* AutoRegisterCombatPathingRequestGeneric::DeletingDtor_CombatPathingGoalPolicyFlee(unsigned int freeFlag /* src: GUESS (medium) */) {
     SKD_FN(1408a4250);
     ((void**)this)[2] = IBSTCreator_CombatObject_vftable;
@@ -51,7 +51,7 @@ AutoRegisterCombatPathingRequestGeneric* AutoRegisterCombatPathingRequestGeneric
 }
 
 // sub_1408bf900  name: AutoRegisterCombatPathingRequestGeneric<CombatPathingGoalPolicyExitWater,CombatPathingSearchPolicyStandard,CombatPathDestinationNone>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<BSPathingRequest>; the LE vtable of the class has the same number of slots and this function there; 120 of 120 other sourced functions in this slot have the name)
-// Scalar deleting destructor for a 0x18-byte IBSTCreator/IPathBuilderFactoryBase object; frees when flag bit 0 is set.
+// Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCombatPathingRequestGeneric* AutoRegisterCombatPathingRequestGeneric::DeletingDtor_CombatPathingGoalPolicyExitWater(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1408bf900);
     ((void**)this)[2] = IBSTCreator_CombatObject_vftable;
@@ -77,7 +77,7 @@ AutoRegisterCombatPathingRequestGeneric* AutoRegisterCombatPathingRequestGeneric
 }
 
 // sub_1408cc520  name: AutoRegisterCombatPathingRequestGeneric<CombatPathingGoalPolicySearchWander,CombatPathingSearchPolicyStandard,CombatPathDestinationNone>::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterCombatPathingRequestGeneric<CombatPathingGoalPolicySearchWander,CombatPathingSearchPolicyStandard,CombatPathDestinationNone>::`scalar deleting destructor', vtable sim 0.73)
-// Scalar deleting dtor: installs three vtables; if (a2&1) frees the 0x18-byte object via sub_1415a743c.
+// Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCombatPathingRequestGeneric* AutoRegisterCombatPathingRequestGeneric::DeletingDtor_CombatPathingGoalPolicySearchWander(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1408cc520);
     ((void**)this)[2] = IBSTCreator_CombatObject_vftable;

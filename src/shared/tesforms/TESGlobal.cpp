@@ -27,7 +27,6 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" bool BSString_Set_0d710(void*, const char*, unsigned int);  // 14010d710
 
 // sub_140340920  name: TESGlobal::TESGlobal  // src: FO4_PDB (order: between 1403406e0 and 1403409a0; bytes alike, no other candidate close, callees or strings agree; FO4 size 49, here 53)
-// sub_140340920: ctor (TESGlobal-style) -- base ctor call, vtable set, field init, returns this
 TESGlobal* TESGlobal::Construct() {
     SKD_FN(140340920);
     this->TESForm::Construct();
@@ -95,7 +94,7 @@ bool TESGlobal::Load(TESFile* mod) {
 }
 
 // sub_140340b80  name: TESGlobal::~TESGlobal  // src: COMMONLIB (vtable slot 0x0: ~TESGlobal() override)
-// sub_140340b80: TESGlobal-style scalar deleting dtor (vptr store, member dtor at +0x20, base dtor, optional sized delete 0x38)
+// sub_140340b80: Destroys the object; the caller's flag says whether its memory is freed too.
 TESGlobal* TESGlobal::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140340b80);
     // reset the vptr to TESGlobal's vtable before tearing down members

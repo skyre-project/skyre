@@ -8,7 +8,7 @@ extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" char DAT_1417e5f20[];
 
 // sub_14017ce70  name: ExtraLastFinishedSequence::~ExtraLastFinishedSequence  // src: COMMONLIB (vtable slot 0x0: virtual ~ExtraLastFinishedSequence())
-// BSExtraData scalar deleting destructor (sub_14017ce70): base dtor on +0x10, vtable store, optional free(0x18).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 void* ExtraLastFinishedSequence::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14017ce70);
     ExtraLastFinishedSequence* self /* src: GUESS (high) */ = this;

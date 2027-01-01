@@ -321,7 +321,7 @@ BSSubIndexTriShape* BSSubIndexTriShape::Construct_140ff69f0() {
 }
 
 // sub_140ff6b10  name: BSSubIndexTriShape::~BSSubIndexTriShape  // src: COMMONLIB (vtable slot 0x0: ~BSSubIndexTriShape() override)
-// BSSubIndexTriShape scalar deleting dtor: vptr store, free +0x160 buffer, base dtor, optional delete(0x178).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BSSubIndexTriShape* BSSubIndexTriShape::DeletingDtor(unsigned int deleteFlag /* src: GUESS (medium) */) {
     SKD_FN(140ff6b10);
     BSSubIndexTriShape* self /* src: GUESS (high) */ = this;  // src: GUESS (confidence: low) (read off the code: self -> BSSubIndexTriShape)

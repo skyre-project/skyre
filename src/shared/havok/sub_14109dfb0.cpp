@@ -1,5 +1,4 @@
 // name: BSVisit::TraverseScenegraphObjects  // src: GUESS (confidence: medium) (recursive child-array walk at +0x118/+0x122 with visitor status codes 1 stops, 2 skips)
-// sub_14109dfb0: cloned from sub_1410aaf10 (same instruction shape; address references re-pointed by shapeclone.py)
 // Recursive walk over a node's child array (+0x118, count at +0x122); returns status code.
 
 namespace {

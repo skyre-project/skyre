@@ -1022,7 +1022,6 @@ long long BSPlatform__BSUserContentSearcherAgent::GetContent(char* urlSrc /* src
 }
 
 // sub_14132d840  name: bnet::Mods::GetContent  // src: GUESS (confidence: medium) (debug string "bnet::Mods::GetContent" at the dispatch site)
-// sub_14132d840: cloned from sub_14132d640 (same instruction shape; address references re-pointed by shapeclone.py)
 // builds an HTTP "GetContent" request, dispatches it, stores a pending-request object, releases callbacks
 long long BSPlatform__BSUserContentSearcherAgent::GetContent_14132d840(char* req /* src: GUESS (low) */, char* owner /* src: GUESS (low) */, bool flag /* src: GUESS (medium) */) {
     SKD_FN(14132d840);

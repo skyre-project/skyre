@@ -39,7 +39,7 @@ extern "C" __m128 sincosf_a8050(float);  // 1415a8050
 extern "C" char DAT_141986504[];
 
 // sub_1409971e0  name: MapCameraStates::Exit::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of TESCameraState; the LE vtable of the class has the same number of slots and this function there; 17 of 17 other sourced functions in this slot have the name)
-// TESCameraState scalar deleting dtor: set vptr, optionally free (size 0x20), return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 MapCameraStates__Exit* MapCameraStates__Exit::Destruct_1409971e0(char deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1409971e0);
     *((void**)this) = TESCameraState_vftable;

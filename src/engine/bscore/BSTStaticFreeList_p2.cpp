@@ -19,7 +19,6 @@ extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long siz
 extern "C" void EmptyFunction_c72b0(void* p);  // 1414c72b0
 
 // sub_1414c7880  name: BSTStaticFreeList<BSScript::Internal::FunctionMessage,1024>::BSTStaticFreeList  // src: EXE (RTTI ?$BSTStaticFreeList@UFunctionMessage@Internal@BSScript@@$0EAA; constructor stores vtbl_141b29878)
-// BSTStaticFreeList<BSScript::Internal::FunctionMessage,1024> ctor (sub_1414c7880)
 void** BSTStaticFreeList::Construct_FunctionMessage() {
     SKD_FN(1414c7880);
     // first vtable is installed before the item buffer is constructed

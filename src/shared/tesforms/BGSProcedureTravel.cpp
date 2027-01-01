@@ -210,7 +210,7 @@ char BGSProcedureTravel::InitActorAnimPose(Struct_140488210* arContext /* name s
 }
 
 // sub_140489fa0  name: BGSProcedureTravel::`scalar deleting destructor'  // src: LE_MAP (??_GBGSProcedureTravel@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSProcedureTravel)
-// sub_140489fa0: BGSProcedureTravel scalar deleting dtor (vptr set, base dtor, optional free of 0x38 bytes)
+// sub_140489fa0: Destroys the object; the caller's flag says whether its memory is freed too.
 BGSProcedureTravel* BGSProcedureTravel::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140489fa0);
     // Bit 0 of flags is the delete request, so the block is freed after the base dtor runs.

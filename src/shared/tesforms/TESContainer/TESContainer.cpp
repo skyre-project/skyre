@@ -411,7 +411,7 @@ void TESContainer::CollectUniqueInventoryObjects(Opaque_1401e0f90_scrap__p* scra
 }
 
 // sub_1401e1160  name: TESContainer::~TESContainer  // src: COMMONLIB (vtable slot 0x0: ~TESContainer() override)
-// sub_1401e1160: scalar deleting dtor (TESContainer -> BaseFormComponent), frees 0x18-byte object if a2&1
+// sub_1401e1160: Destroys the object; the caller's flag says whether its memory is freed too.
 TESContainer* TESContainer::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1401e1160);
     // vtable is swapped to the derived dtor first, then to the base vtable before the base dtor runs

@@ -30,7 +30,6 @@ extern "C" char DAT_141990e48[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_1409eceb0  name: ILoader::~ILoader  // src: GUESS (confidence: medium) (Destroys a member at +0x18, releases refcounted +0x10 via atomic decrement, then resets the vptr; a )
-// sub_1409eceb0: ILoader-style dtor: member dtor at +0x18, release refcounted +0x10, set vptr, return vptr.
 void* BSScript__ILoader::Destruct_1409eceb0() {
     SKD_FN(1409eceb0);
     CompiledScriptLoader_StringTable_dtor(((Struct_1409eceb0_this*)this)->stringTable);
@@ -43,7 +42,7 @@ void* BSScript__ILoader::Destruct_1409eceb0() {
 }
 
 // sub_1409f0840  name: BSScript::ILoader::`scalar deleting destructor'  // src: LE_MAP (??_GILoader@BSScript@@UAEPAXI@Z, matched by vtable slot 0x0 of BSScript::ILoader)
-// sub_1409f0840: BSScript::ILoader scalar deleting destructor (set vtable, optional free of size 8, return this)
+// sub_1409f0840: Destroys the object; the caller's flag says whether its memory is freed too.
 BSScript__ILoader* BSScript__ILoader::Destruct_1409f0840(char flags /* src: GUESS (medium) */) {
     SKD_FN(1409f0840);
     BSScript__ILoader* self /* src: GUESS (high) */ = this;

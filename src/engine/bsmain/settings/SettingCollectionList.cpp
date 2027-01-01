@@ -191,7 +191,7 @@ unsigned int SettingCollectionList::ReadAllSettings() {
 }
 
 // sub_140192560  name: SettingCollectionList<Setting>::`scalar deleting destructor'  // src: FO4_PDB (SettingCollectionList<Setting>::`scalar deleting destructor', vtable sim 0.74)
-// sub_140192560: deleting-dtor thunk; runs base dtor, frees (size 0x128) if flag bit0 set, returns this
+// sub_140192560: Destroys the object; the caller's flag says whether its memory is freed too.
 SettingCollectionList* SettingCollectionList::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140192560);
     SettingCollectionList* self /* src: GUESS (high) */ = this;

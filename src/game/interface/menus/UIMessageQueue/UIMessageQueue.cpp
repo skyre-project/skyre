@@ -222,9 +222,7 @@ static_assert(sizeof(Struct_14116e0d0_entry) == 0x10, "Struct_14116e0d0_entry la
 extern "C" long long BSFixedString_length(void* self);
 
 // sub_1401b47f0  name: UIMessageQueue::AddMessage  // src: COMMONLIB (CommonLibSSE-po3)
-// sub_1401b47f0 -- post an event to a sink: up to 64 events are built in an inline pool
-// inside the owner; once the pool is full a heap event is created instead (and released
-// again if the sink refuses it).
+// sub_1401b47f0: Adds a message to the queue: from the queue's own pool of 64, or from the heap once the pool is full.
 void UIMessageQueue::AddMessage(void* src /* src: GUESS (low) */, int type /* src: GUESS (low) */, IUIMessageData* data /* src: GUESS (low) */) {
     SKD_FN(1401b47f0);
     unsigned n = *(unsigned*)&this->poolUsed;  // src: GUESS (medium) (queue count, compared against pool size 0x40)
@@ -258,7 +256,7 @@ void UIMessageQueue::AddMessage(void* src /* src: GUESS (low) */, int type /* sr
 }
 
 // sub_14116e030  name: UIMessageQueue::ProcessCommands  // src: COMMONLIB (CommonLibSSE-po3)
-// Loop over 0x40 slot table at this+0x10+(i+0x1c)*0x20: release/clear entries, then zero count at +0x378.
+// Processes and releases the queued messages.
 long long UIMessageQueue::ProcessCommands() {
     SKD_FN(14116e030);
     unsigned slot = 0;  // src: GUESS (medium)
@@ -291,9 +289,7 @@ long long UIMessageQueue::ProcessCommands() {
 }
 
 // sub_14116e1b0  name: UIMessageQueue::CreateUIMessageData  // src: COMMONLIB (CommonLibSSE-po3)
-// sub_14116e1b0 -- look `*key` up in the hash map at +0x370 (bucket stride 0x18, count@+0x354,
-// sentinel@+0x360); the value is an array of object pointers. Claim and return the first object whose
-// "in use" byte (+8) is clear (setting it), or 0.
+// sub_14116e1b0: Returns an unused data object from the pool of the given kind and marks it used, or null.
 HUDData* UIMessageQueue::CreateUIMessageData(void** key /* src: GUESS (medium) */) {
     SKD_FN(14116e1b0);
     HUDData* claimed = 0;  // src: GUESS (high) (returned object, or 0 if none claimed)
@@ -319,7 +315,7 @@ HUDData* UIMessageQueue::CreateUIMessageData(void** key /* src: GUESS (medium) *
 }
 
 // sub_1409354b0  name: UIMessageQueue::CreateAndQueueMessage  // src: GUESS (confidence: medium) (creates a message via CreateUIMessageData, sets type 0xD, queues it through AddMessage, returns it)
-// sub_1409354b0: sets TLS tag word (+0x768) to 0x46 around a lookup and conditional insert, then restores it.
+// sub_1409354b0: Queues a HUD message of one type.
 // static
 HUDData* UIMessageQueue::CreateAndQueueMessage() {
     SKD_FN(1409354b0);
@@ -334,7 +330,7 @@ HUDData* UIMessageQueue::CreateAndQueueMessage() {
 }
 
 // sub_140935c20  name: UIMessageQueue::CreateAndAddMessage  // src: GUESS (confidence: medium) (creates HUDData via CreateUIMessageData, sets type 0x1F, then calls AddMessage; returns the created )
-// sub_140935c20: TLS-tagged lookup at key DAT_1421a05c8+0x10; if found, set +0x10=0x1F and call sub_1401b47f0.
+// sub_140935c20: Adds a HUD message of one type.
 // static
 HUDData* UIMessageQueue::CreateAndAddMessage() {
     SKD_FN(140935c20);
@@ -365,7 +361,7 @@ HUDData* UIMessageQueue::CreateAndQueueMessage_140935cc0() {
 }
 
 // sub_140936150  name: UIMessageQueue::CreateAndAddMessage  // src: GUESS (confidence: medium) (creates entry via CreateUIMessageData, sets type 0x20, passes it to AddMessage, restores TLS tag)
-// Sets TLS tag 0x46, looks up an entry via sub_14116e1b0, and if found sets its +0x10 field to 0x20 and calls sub_1401b47f0; restores the tag on exit.
+// Adds a HUD message of one type.
 // static
 HUDData* UIMessageQueue::CreateAndAddMessage_140936150() {
     SKD_FN(140936150);
@@ -388,7 +384,7 @@ void UIMessageQueue::AddMessage_14094ac40() {
 }
 
 // sub_14116df10  name: UIMessageQueue::Shutdown  // src: GUESS (confidence: medium) (calls the embedded ~Obj body, then clears the singleton pointer DAT_1421a05c0)
-// Destructor for the UI message queue holder: releases slot entries at +0x370, destroys sub-arrays, and resets the vtable and singleton pointer.
+// Destroys the queue and clears its global pointer.
 void UIMessageQueue::Shutdown() {
     SKD_FN(14116df10);
     Obj* obj /* src: GUESS (medium) queue holder being destroyed */ = (Obj*)this;
@@ -397,7 +393,7 @@ void UIMessageQueue::Shutdown() {
 }
 
 // sub_14116e0d0  name: UIMessageQueue::HasMessage  // src: GUESS (confidence: medium) (spin-locks the ring buffer at +0x10, scans 100 entries for a key/id match, returns found flag)
-// Scans a 100-entry ring buffer under a spin lock at a1+0x10 for an entry matching (a2, a3); returns 1 if found.
+// Says whether the queue holds a matching message.
 long long UIMessageQueue::HasMessage(clib::BSFixedString* key /* src: GUESS (medium) */, int id /* src: GUESS (medium) */) {
     SKD_FN(14116e0d0);
     Struct_14116e0d0_queue* queue /* src: GUESS (medium) */ = (Struct_14116e0d0_queue*)this;

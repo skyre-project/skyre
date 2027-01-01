@@ -210,7 +210,6 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 extern "C" float sub_14041fba0(float x);
 
 // sub_1407ddd00  name: ArrowProjectile::ArrowProjectile  // src: LE_MAP (??0ArrowProjectile@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_1407ddd00: ArrowProjectile ctor (calls base ctor sub_1407f1fc0, sets vtables, zeroes +0x1E8/+0x1F0, returns this)
 void* ArrowProjectile::Construct_1407ddd00() {
     SKD_FN(1407ddd00);
     ArrowProjectile* obj = this;  // src: GUESS (high) (same pointer as self, byte-offset view) [retyped obj -> MissileProjectile: GUESS (confidence: medium), read off the code]

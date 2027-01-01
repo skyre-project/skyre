@@ -44,7 +44,6 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 extern "C" int BSParabolicCullingProcess_ClassifySphere(BSParabolicCullingProcess* a, const void* b);
 
 // sub_1415868e0  name: BSParabolicCullingProcess::BSParabolicCullingProcess  // src: LE_MAP (??0BSParabolicCullingProcess@@QAE@PAVNiVisibleArray@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_1415868e0 -- BSParabolicCullingProcess constructor
 BSParabolicCullingProcess* BSParabolicCullingProcess::Construct(unsigned int baseArg /* src: GUESS (low) */) {
     SKD_FN(1415868e0);
     try {

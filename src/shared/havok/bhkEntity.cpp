@@ -42,7 +42,7 @@ extern "C" void bhkWorldObject_LoadBinary(bhkWorldObject* a, NiStream* b);  // 1
 extern "C" void bhkWorldObject_SaveBinary(bhkWorldObject* object /* src: GUESS (low) */, NiStream* stream /* src: GUESS (medium) */);  // 141047980
 
 // sub_1402f9380  name: bhkEntity::~bhkEntity  // src: COMMONLIB (vtable slot 0x0: ~bhkEntity() override)
-// Calls sub_141082fd0, then sub_1415a743c(a1, 0x28) if (deleteFlags & 1); returns a1.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 bhkEntity* bhkEntity::DeletingDtor_1402f9380(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1402f9380);
     bhkEntity_dtor_82fd0(this);

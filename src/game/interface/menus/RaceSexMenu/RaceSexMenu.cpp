@@ -1621,7 +1621,7 @@ __int64 RaceSexMenu::ProcessMessage(UIMessage* msg /* src: GUESS (high) */) {
 
 // sub_140968830  name: RaceSexMenu::AdvanceMovie  // src: COMMONLIB (vtable slot 0x5: void AdvanceMovie(float a_interval, std::uint32_t a_currentTime) override)
 // locals: src: GUESS (confidence: medium) (named from their use)
-// sub_140968830: updates loading menu camera/state, dispatches ThumbstickEvent and HideLoadingIcon, and tails to sub_14116ee30
+// sub_140968830: Updates the slot meshes while a sex or race change is pending, then advances the menu.
 void RaceSexMenu::AdvanceMovie(double interval /* src: GUESS (medium) */, unsigned int currentTime /* src: GUESS (medium) */) {
     SKD_FN(140968830);
     if (this->sexChangePending || this->raceChangePending) {
@@ -1722,7 +1722,7 @@ void RaceSexMenu::AdvanceMovie(double interval /* src: GUESS (medium) */, unsign
 }
 
 // sub_140968c50  name: RaceSexMenu::Accept  // src: COMMONLIB (vtable slot 0x1: void Accept(CallbackProcessor* a_processor) override)
-// sub_140968c50: registers 19 Scaleform callbacks on the processor in rdx
+// sub_140968c50: Registers the menu's Scaleform callbacks.
 void RaceSexMenu::Accept(FxDelegateHandler__CallbackProcessor* processor__p) {
     SKD_FN(140968c50);
     CallbackProcessor* processor /* src: GUESS (high) */ = (CallbackProcessor*)processor__p;
@@ -1749,7 +1749,7 @@ void RaceSexMenu::Accept(FxDelegateHandler__CallbackProcessor* processor__p) {
 }
 
 // sub_14096b0d0  name: RaceSexMenu::CanProcess  // src: GUESS (confidence: high) (by vtable slot: slot 0x1 of MenuEventHandler; 15 of 15 other functions with a known name in this slot have it)
-// sub_14096b0d0: vtable probe of a2 vs. global+0x2d8; else field checks on a2[2..3] and a call to sub_140cf9840.
+// sub_14096b0d0: Says whether the menu handles this input event.
 char RaceSexMenu::IsTargetValid(int* obj /* src: GUESS (medium) */) {
     SKD_FN(14096b0d0);
     UserEvents* globals = g_pUserEvents;  // src: GUESS (low)
@@ -1769,10 +1769,7 @@ char RaceSexMenu::IsTargetValid(int* obj /* src: GUESS (medium) */) {
 }
 
 // sub_14096b140  name: RaceSexMenu::ProcessThumbstick  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x5 of MenuEventHandler; CommonLib's name; its number is 0x3: this build has two more slots here, the order follows from the event types the functions read)
-// sub_14096b140: build a camera-relative offset from the stick input event (+0x28 x, +0x2c y): two small rotation
-// matrices from sincos of the scaled axes, multiplied with the camera matrix (+0x7c of vfunc 0x380 result) and a
-// constant basis; when the stick is past the dead zone move the player ((char*)DAT_143230778) by the offset via
-// sub_140723510; self+0x172 tracks "was moving". Always returns 1.
+// sub_14096b140: Moves the player by the thumbstick input, relative to the camera, past the dead zone.
 char RaceSexMenu::ProcessThumbstick(ButtonEvent* event) {
     SKD_FN(14096b140);
     const WholeObject<RaceSexMenu, 0x30> self(this);  // called through the MenuEventHandler part at 30
@@ -1856,7 +1853,7 @@ char RaceSexMenu::ProcessThumbstick(ButtonEvent* event) {
 }
 
 // sub_1409718d0  name: RaceSexMenu::ChangeName  // src: COMMONLIB (CommonLibSSE-po3)
-// Sets the native name text on a response-args object, queues SetNameText via the Scaleform/Fx provider, and dispatches through the global vtable.
+// Gives the player the entered name and shows it in the menu.
 void RaceSexMenu::ChangeName(const char* name /* src: GUESS (high) */) {
     SKD_FN(1409718d0);
     RaceSexMenu* self /* src: GUESS (medium) */ = this;
@@ -2151,7 +2148,7 @@ void RaceSexMenu::ChangeHeadPreset(FxDelegateArgs* self /* src: GUESS (high) */)
 }
 
 // sub_14096a1e0  name: RaceSexMenu::ChangeTintingMask  // src: EXE (FxDelegate callback "ChangeTintingMask" registered by sub_140968c50, vtable slot of that class)
-// Reconstructed UI option handler (sub_14096a1e0)
+// Applies the tinting choice to the edited face and marks the category as edited.
 // static
 void RaceSexMenu::ChangeTintingMask(FxDelegateArgs* self /* src: GUESS (medium) */) {
     SKD_FN(14096a1e0);
@@ -2221,7 +2218,7 @@ long long RaceSexMenu::ChangeHeadPreset_14096ae30(char flag /* src: GUESS (mediu
 }
 
 // sub_14096b480  name: RaceSexMenu::ProcessButton  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x7 of MenuEventHandler; CommonLib's name; its number is 0x5: this build has two more slots here, the order follows from the event types the functions read)
-// Updates flag at a1+0x175 based on input floats at a2+0x28 and a2+0x2C and a time ratio check.
+// Notes a sideways mouse drag or stick press that should turn the character.
 bool RaceSexMenu::ProcessButton_14096b480(void* buttonEvent__p) {
     SKD_FN(14096b480);
     const WholeObject<RaceSexMenu, 0x30> self(this);  // called through the MenuEventHandler part at 30
@@ -2240,7 +2237,7 @@ bool RaceSexMenu::ProcessButton_14096b480(void* buttonEvent__p) {
 }
 
 // sub_14096bcf0  name: RaceSexMenu::ResetPlayer3D  // src: LE_MAP (?ResetPlayer3D@RaceSexMenu@@IAEXXZ, matched within its source file (tools: small pool), confidence: medium: score 10.1, gap 3.4)
-// sub_14096bcf0: init-time call on DAT_143230778 object, then locked ref-released out-param.
+// sub_14096bcf0: Marks the player's face as changed and rebuilds the player's 3D.
 void RaceSexMenu::ResetPlayer3D() {
     SKD_FN(14096bcf0);
     RefGuard g;
@@ -2436,7 +2433,7 @@ void RaceSexMenu::FindTintIndex(TESNPC* targetNpc /* src: GUESS (medium) */, uns
 }
 
 // sub_140973750  name: RaceSexMenu::Create  // src: GUESS (confidence: medium) (allocates 0x1a8 bytes and passes the block to the RaceSexMenu constructor)
-// Allocates 0x1a8 bytes via the global allocator under a TLS tag scope, then runs sub_140967950 on the result.
+// Creates the menu.
 // static
 long long RaceSexMenu::Create() {
     SKD_FN(140973750);
@@ -2464,7 +2461,7 @@ struct NameValue_140969430 {
 }
 
 // sub_140969430  name: RaceSexMenu::ChangeName  // src: EXE (FxDelegate callback "ChangeName" registered by sub_140968c50, vtable slot of that class)
-// sub_140969430: conditional dispatch on a1 fields, then tail-call sub_140cefd60(qword_1431A5690, 0).
+// sub_140969430: Takes the entered name if it is a valid one.
 // body: MUDCRAB (unmapped/support/FreeFunction_969430.cpp)
 long long RaceSexMenu::ChangeName_140969430() {
     SKD_FN(140969430);
@@ -2511,7 +2508,7 @@ FaceDetailsEntry_140969af0& FaceDetailsCurrent_140969af0(FaceDetailsState_140969
 }
 
 // sub_140969af0  name: RaceSexMenu::ChangeFaceDetails  // src: EXE (FxDelegate callback "ChangeFaceDetails" registered by sub_140968c50, vtable slot of that class)
-// sub_140969af0: conditional sub_14096cf10 call, then set byte flag at entry+0x21 in table selected by a1->v1 fields
+// sub_140969af0: Sets one face detail from the slider and marks the category as edited.
 // body: MUDCRAB (unmapped/support/FreeFunction_969af0.cpp)
 void RaceSexMenu::ChangeFaceDetails() {
     SKD_FN(140969af0);
@@ -2528,7 +2525,7 @@ void RaceSexMenu::ChangeFaceDetails() {
 }
 
 // sub_140969b80  name: RaceSexMenu::ChangeMorph  // src: EXE (FxDelegate callback "ChangeMorph" registered by sub_140968c50, vtable slot of that class)
-// sub_140969b80: guarded sub_14096c470 call, then set a flag byte in the selected slot; returns slot base.
+// sub_140969b80: Sets one morph slider and marks the category as edited.
 __int64 RaceSexMenu::ChangeMorph() {
     SKD_FN(140969b80);
     FxDelegateArgs* self /* src: GUESS (medium) */ = (FxDelegateArgs*)this;
@@ -2546,7 +2543,7 @@ __int64 RaceSexMenu::ChangeMorph() {
 }
 
 // sub_140969c10  name: RaceSexMenu::ChangeDoubleMorph  // src: EXE (FxDelegate callback "ChangeDoubleMorph" registered by sub_140968c50, vtable slot of that class)
-// Guarded table-entry flag update: optional sub_14096c5e0 refresh, then set byte +0x21 to 1.
+// Sets one double morph slider and marks the category as edited.
 long long RaceSexMenu::ChangeDoubleMorph() {
     SKD_FN(140969c10);
     FxDelegateArgs* self /* src: GUESS (medium) */ = (FxDelegateArgs*)this;
@@ -2569,7 +2566,7 @@ long long RaceSexMenu::ChangeDoubleMorph() {
 }
 
 // sub_140969ca0  name: RaceSexMenu::ChangeHeadPart  // src: EXE (FxDelegate callback "ChangeHeadPart" registered by sub_140968c50, vtable slot of that class)
-// sub_140969ca0: conditionally recomputes a cell via sub_14096c230 and releases a global handle, then sets a dirty byte.
+// sub_140969ca0: Changes one head part and marks the category as edited.
 void RaceSexMenu::ChangeHeadPart() {
     SKD_FN(140969ca0);
     FxDelegateArgs* self /* src: GUESS (medium) */ = (FxDelegateArgs*)this;
@@ -2592,7 +2589,7 @@ void RaceSexMenu::ChangeHeadPart() {
 }
 
 // sub_14096a120  name: RaceSexMenu::ChangeHairColorPreset  // src: EXE (FxDelegate callback "ChangeHairColorPreset" registered by sub_140968c50, vtable slot of that class)
-// Reconstructs sub_14096a120 (Scaleform callback comparing float field and invoking sub_14096ca90)
+// Changes the hair color preset and marks the category as edited.
 void RaceSexMenu::ChangeHairColorPreset() {
     SKD_FN(14096a120);
     FxDelegateArgs* self /* src: GUESS (medium) */ = (FxDelegateArgs*)this;
@@ -2618,7 +2615,7 @@ void RaceSexMenu::ChangeHairColorPreset() {
 }
 
 // sub_14096a320  name: RaceSexMenu::ChangeMask  // src: EXE (FxDelegate callback "ChangeMask" registered by sub_140968c50, vtable slot of that class)
-// sub_14096a320: if a1->child && a1->mode==2, call child methods then set a flag byte in an indexed table entry.
+// sub_14096a320: Changes one face mask and marks the category as edited.
 void RaceSexMenu::ChangeMask() {
     SKD_FN(14096a320);
     FxDelegateArgs* self /* src: GUESS (medium) */ = (FxDelegateArgs*)this;
@@ -2640,7 +2637,7 @@ void RaceSexMenu::ChangeMask() {
 }
 
 // sub_14096a390  name: RaceSexMenu::ChangeMaskColor  // src: EXE (FxDelegate callback "ChangeMaskColor" registered by sub_140968c50, vtable slot of that class)
-// sub_14096a390 (RaceSexMenu::ApplyPendingMorph): if this->+0x18 non-null and this->+0x30==2, call SetEntryValue(obj,(i64)x,(i64)y), RefreshPlayerFaceTintTexture(obj), then set byte flag in indexed record.
+// sub_14096a390: Changes the color of one face mask and marks the category as edited.
 void RaceSexMenu::ChangeMaskColor() {
     SKD_FN(14096a390);
     FxDelegateArgs* self /* src: GUESS (medium) */ = (FxDelegateArgs*)this;
@@ -2657,7 +2654,7 @@ void RaceSexMenu::ChangeMaskColor() {
 }
 
 // sub_14096a420  name: RaceSexMenu::ConfirmDone  // src: EXE (FxDelegate callback "ConfirmDone" registered by sub_140968c50, vtable slot of that class)
-// RaceSexMenu confirmation messagebox prompt builder (sub_14096a420)
+// Asks for confirmation before leaving the menu.
 void RaceSexMenu::ConfirmDone() {
     SKD_FN(14096a420);
     FxDelegateArgs* self /* src: GUESS (medium) */ = (FxDelegateArgs*)this;

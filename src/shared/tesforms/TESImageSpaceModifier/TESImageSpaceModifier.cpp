@@ -224,7 +224,6 @@ long long* TESImageSpaceModifier::Construct() {
 }
 
 // sub_1402a6d30  name: TESImageSpaceModifier::~TESImageSpaceModifier  // src: FO4_PDB (order: between 1402a6bc0 and 1402a6fb0; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 532, here 505)
-// Teardown: resets vtable, releases 13 refcounted members at 0x268..0x2c8, frees array at 0x118, tail-calls base dtor.
 void TESImageSpaceModifier::Destruct() {
     SKD_FN(1402a6d30);
     // reset vtable to the base form vtable before releasing members
@@ -421,7 +420,7 @@ void TESImageSpaceModifier::MakeDefaultGetHit() {
 }
 
 // sub_1402a8df0  name: TESImageSpaceModifier::`scalar deleting destructor'  // src: FO4_PDB (order: between 1402a8db0 and 1402a8e70; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 85, here 52)
-// sub_1402a8df0: init base object at this, if (flags & 1) sized-free(this, 0x2e0); return this
+// sub_1402a8df0: Destroys the object; the caller's flag says whether its memory is freed too.
 TESImageSpaceModifier* TESImageSpaceModifier::DeletingDtor(unsigned int flags) {
     SKD_FN(1402a8df0);
     this->Destruct();

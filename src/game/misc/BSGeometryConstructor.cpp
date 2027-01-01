@@ -359,7 +359,6 @@ void BSGeometryConstructor::AddSphere(float radius /* src: GUESS (medium) */, vo
 
 // sub_1415723f0  name: BSGeometryConstructor::AddWireSphere  // src: FO4_PDB (?AddWireSphere@BSGeometryConstructor@@QEAAXMAEBVNiPoint3@@AEBVNiColorA@@AEBVNiMatrix3@@I@Z, best candidate within its source file (tools: small pool), confidence: medium: score 10.1, 2.3 above the next one)
 // locals: src: GUESS (confidence: medium) (named from their use)
-// sub_1415723f0: cloned from sub_141572390 (same instruction shape; address references re-pointed by shapeclone.py)
 // Builds a sphere-constructor object on the stack, forwards it to sub_141572fd0, then destroys it via sub_14158fb70.
 void BSGeometryConstructor::AddWireSphere(float radius /* src: GUESS (medium) */, void* arg3__p, void* arg4__p, void* arg5__p, int flags /* src: GUESS (low) */) {
     SKD_FN(1415723f0);

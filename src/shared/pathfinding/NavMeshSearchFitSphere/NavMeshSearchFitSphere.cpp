@@ -213,8 +213,6 @@ void* NavMeshSearchFitSphere::Construct() {
 }
 
 // sub_1404ea9e0  name: NavMeshSearchFitSphere::~NavMeshSearchFitSphere  // src: FO4_PDB (NavMeshSearchFitSphere::~NavMeshSearchFitSphere, Diaphora partial match (Local affinity, ratio 0.729), agrees with candidate rank 1)
-// sub_1404ea9e0 -- destructor of NavMeshSearchFitSphere: install its vtable, destroy the member at +0x178, chain to the
-// base destructor sub_1404ebaa0 (tail call).
 void NavMeshSearchFitSphere::Destruct() {
     SKD_FN(1404ea9e0);
     *(void**)this = vtbl_1418de610;
@@ -384,7 +382,7 @@ done:
 }
 
 // sub_1404ebed0  name: NavMeshSearchFitSphere::`scalar deleting destructor'  // src: LE_MAP (??_GNavMeshSearchFitSphere@@UAEPAXI@Z, matched by vtable slot 0x0 of NavMeshSearchFitSphere)
-// sub_1404ebed0: NavMeshSearchFitSphere ctor-style cleanup; sets vtable, tears down members, frees if flag&1.
+// sub_1404ebed0: Destroys the object; the caller's flag says whether its memory is freed too.
 NavMeshSearchFitSphere* NavMeshSearchFitSphere::DeletingDtor(unsigned int flags /* src: GUESS (medium) (bit 0 requests free) */) {
     SKD_FN(1404ebed0);
     (*(void**)this) = NavMeshSearchFitSphere_vftable;

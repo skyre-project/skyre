@@ -125,7 +125,7 @@ int BSDistantTreeShaderProperty::ForEachTexture(void* arVisitor /* name src: FO4
 }
 
 // sub_141558e70  name: BSDistantTreeShaderProperty::~BSDistantTreeShaderProperty  // src: COMMONLIB (vtable slot 0x0: ~BSDistantTreeShaderProperty() override)
-// sub_141558e70: call sub_141558b40((BSDistantTreeShaderProperty*)this); if (flag & 1) sub_1415a743c(this, 0xb0); return this.
+// sub_141558e70: Destroys the object; the caller's flag says whether its memory is freed too.
 BSDistantTreeShaderProperty* BSDistantTreeShaderProperty::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(141558e70);
     this->Destruct();

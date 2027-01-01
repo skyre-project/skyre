@@ -543,7 +543,6 @@ __forceinline SyncEntry* GetEnd(char* a1) {
 }
 
 // sub_14054cfb0  name: BGSSynchronizedAnimationInstance::~BGSSynchronizedAnimationInstance  // src: FO4_PDB (??1BGSSynchronizedAnimationInstance@@UEAA@XZ, matched within its source file (tools: small pool), confidence: medium: score 11.8, gap 6.8)
-// BGSSynchronizedAnimationInstance dtor: release refs, clear arrays, set base vtable.
 void** BGSSynchronizedAnimationInstance::Destruct() {
     SKD_FN(14054cfb0);
     (*(void**)this) = BGSSynchronizedAnimationInstance_vftable;

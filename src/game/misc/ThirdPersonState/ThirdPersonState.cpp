@@ -193,7 +193,7 @@ typedef void (*GetRotationFn)(ThirdPersonStateView*, Quat*);
 
 }
 // sub_14055d4e0  name: ThirdPersonState::~ThirdPersonState  // src: COMMONLIB (vtable slot 0x0: ~ThirdPersonState() override)
-// Scalar deleting destructor wrapper for a 0xE8-byte object: runs dtor, frees when flags&1, returns this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 ThirdPersonState* ThirdPersonState::DeletingDtor(unsigned int flags) {
     SKD_FN(14055d4e0);
     ThirdPersonState_dtor_5d3d0(this);
@@ -616,7 +616,6 @@ long long ThirdPersonState::UpdateRotation() {
 }
 
 // sub_14055d3d0  name: ThirdPersonState::~ThirdPersonState  // src: EXE (stores the vtables ThirdPersonState -> TESCameraState into its object in this order (RTTI))
-// ThirdPersonState dtor body: vtable resets, member dtor at +0xa8, refcount release at +0xa0.
 void* ThirdPersonState::Destruct_14055d3d0() {
     SKD_FN(14055d3d0);
     DragonCameraState* self /* src: GUESS (high) */ = (DragonCameraState*)this;

@@ -621,7 +621,6 @@ extern "C" void AiFormulas_ComputeRandomSandboxActivityStartAndDuration(int idx,
 
 // sub_14047dd90  name: BGSProcedureSandboxExecState::BGSProcedureSandboxExecState  // src: LE_MAP (??0BGSProcedureSandboxExecState@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // locals: src: GUESS (confidence: low) (named from their use)
-// sub_14047dd90: BGSProcedureSandboxExecState constructor
 BGSProcedureSandboxExecState* BGSProcedureSandboxExecState::Construct() {
     SKD_FN(14047dd90);
     BGSProcedureSandboxExecState* self /* src: GUESS (high) */ = this;
@@ -2143,7 +2142,7 @@ void BGSProcedureSandboxExecState::ScanWorld(Actor* userData /* src: GUESS (low)
 }
 
 // sub_140482bc0  name: BGSProcedureSandboxExecState::`scalar deleting destructor'  // src: LE_MAP (??_GBGSProcedureSandboxExecState@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSProcedureSandboxExecState)
-// BGSProcedureSandboxExecState dtor (deleting when a2&1), derived from IProcedureTreeExecState.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BGSProcedureSandboxExecState* BGSProcedureSandboxExecState::DeletingDtor(unsigned int deleting /* src: GUESS (medium) */) {
     SKD_FN(140482bc0);
     (*(void**)this) = BGSProcedureSandboxExecState_vftable;

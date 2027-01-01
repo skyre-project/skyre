@@ -57,7 +57,6 @@ BSInterpValueModifier* BSInterpValueModifier::Construct_140bb81c0() {
 }
 
 // sub_140bb8240  name: BSInterpValueModifier::BSInterpValueModifier  // src: LE_MAP (??0BSInterpValueModifier@@QAE@VhkFinishLoadedObjectFlag@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_140bb8240: hkbNode-derived ctor init (BSInterpValueModifier); returns this.
 BSInterpValueModifier* BSInterpValueModifier::Construct_140bb8240() {
     SKD_FN(140bb8240);
     BSInterpValueModifier* self /* src: GUESS (high) */ = this;

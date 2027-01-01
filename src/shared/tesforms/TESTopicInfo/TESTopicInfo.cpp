@@ -395,7 +395,6 @@ bool TESTopicInfo::Load(TESFile* mod) {
 }
 
 // sub_1403f1b90  name: TESTopicInfo::InitItemImpl  // src: COMMONLIB (vtable slot 0x13: void InitItemImpl() override)
-// sub_1403f1b90: TESTopicInfo::InitItemImpl
 void TESTopicInfo::InitItemImpl() {
     SKD_FN(1403f1b90);
     // Bail out if the info is already flagged (bit 3 of formFlags).
@@ -733,7 +732,7 @@ void TESTopicInfo::Revert(BGSLoadFormBuffer* apLoadGameBuffer /* name src: FO4_P
 }
 
 // sub_1403f45f0  name: TESTopicInfo::~TESTopicInfo  // src: COMMONLIB (vtable slot 0x0: ~TESTopicInfo() override)
-// TESTopicInfo deleting destructor: set vtable, run member/base dtors, free(this, 0x50) if flag bit0.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 TESTopicInfo* TESTopicInfo::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1403f45f0);
     (*(void**)this) = TESTopicInfo_vftable;

@@ -136,7 +136,6 @@ TESLevSpell* TESLevSpell::Construct() {
 }
 
 // sub_1402724b0  name: TESLevSpell::~TESLevSpell  // src: LE_MAP (order: between 140272220 and 140272510, callees or strings agree)
-// sub_1402724b0: TESLevSpell-style dtor body: set vptrs, base/member teardown, tail-call sub_140276980.
 void TESLevSpell::Destruct() {
     SKD_FN(1402724b0);
     // vptr at 0x00 is TESLevSpell's, the one at 0x30 is the embedded TESLeveledList base's

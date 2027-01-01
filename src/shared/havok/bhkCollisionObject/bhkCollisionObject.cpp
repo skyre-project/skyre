@@ -369,7 +369,7 @@ extern "C" unsigned int DAT_14369a278;
 extern "C" char DAT_141828388[];
 // 140cde250
 // sub_1402f9300  name: bhkCollisionObject::~bhkCollisionObject  // src: COMMONLIB (vtable slot 0x0: ~bhkCollisionObject() override)
-// sub_1402f9300: call sub_14106ae50((bhkNiCollisionObject*)this); if (flags & 1) sub_1415a743c(this, 0x28); return this
+// sub_1402f9300: Destroys the object; the caller's flag says whether its memory is freed too.
 bhkCollisionObject* bhkCollisionObject::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1402f9300);
     this->Destruct();

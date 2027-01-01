@@ -4,7 +4,7 @@
 extern "C" char DAT_141840150[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
-// Scalar deleting dtor for IAliasFunctor-style object (vtable store, conditional free of 0x10 bytes).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 extern "C" _A0xf43600f6__DispelAliasSpellVisitor* sub_1406dab40(_A0xf43600f6__DispelAliasSpellVisitor* self /* src: GUESS (high) */, char flags /* src: GUESS (medium) */) {
     *(void**)self = TESObjectREFRDef_IAliasFunctor_vftable;
     if ((flags & 1) != 0)

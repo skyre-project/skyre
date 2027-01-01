@@ -518,7 +518,6 @@ extern "C" char DAT_141b4f0f0[];
 extern "C" void operator_delete_sized(char*, unsigned long long);  // 1415a743c
 
 // sub_141587f90  name: BSShadowParabolicLight::BSShadowParabolicLight  // src: LE_MAP (??0BSShadowParabolicLight@@QAE@_N@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_141587f90: BSShadowParabolicLight constructor
 void* BSShadowParabolicLight::Construct(unsigned char extraMaps /* src: GUESS (medium) */) {
     SKD_FN(141587f90);
     __assume(this != nullptr);

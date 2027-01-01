@@ -172,7 +172,7 @@ LABEL_15:
 }
 
 // sub_140bc6f40  name: BShkbHkxDB::QueuedHandles::~QueuedHandles  // src: GUESS (confidence: medium) (resets vtable, tears down members, frees 0x98 bytes when flag bit0 set, returns this)
-// sub_140bc6f40: BShkbHkxDB::QueuedHandles ctor/scalar-deleting dtor (flag bit0 -> free 0x98 bytes), returns this
+// sub_140bc6f40: Destroys the object; the caller's flag says whether its memory is freed too.
 // body: MUDCRAB (bssystem/QueuedHandles_bc6f40.cpp)
 long long BShkbHkxDB__QueuedHandles::Destruct_140bc6f40(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140bc6f40);

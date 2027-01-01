@@ -133,7 +133,6 @@ unsigned int BSScript__Internal__AutoPropSetFunction::GetPropertyName(int flag /
 }
 
 // sub_1414d71e0  name: BSScript::Internal::AutoPropSetFunction::`scalar deleting destructor'  // src: FO4_PDB (BSScript::Internal::AutoPropSetFunction::`scalar deleting destructor', vtable sim 0.75)
-// sub_1414d71e0: BSScript::IFunction dtor (member teardown, vptr reset, optional delete of size 0x30)
 BSScript__Internal__AutoPropSetFunction* BSScript__Internal__AutoPropSetFunction::Destruct_1414d71e0(char flag) {
     SKD_FN(1414d71e0);
     BSFixedString_Release(&this->propName);

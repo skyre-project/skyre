@@ -266,7 +266,7 @@ void BGSProcedurePursue::ResolveTargetHandleAndProcess(void* arg /* src: GUESS (
 }
 
 // sub_14047d330  name: BGSProcedurePursue::`scalar deleting destructor'  // src: LE_MAP (??_GBGSProcedurePursue@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSProcedurePursue)
-// Scalar deleting destructor: runs base dtor sub_14045cc90, then sized free (0x38) if flags&1; returns this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BGSProcedurePursue* BGSProcedurePursue::DeletingDtor(unsigned int flags) {
     SKD_FN(14047d330);
     this->Destruct();

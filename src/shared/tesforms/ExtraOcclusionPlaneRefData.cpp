@@ -11,7 +11,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" char DAT_1417ea418[];
 extern "C" char DAT_1417e5f20[];
 // sub_14017d3e0  name: ExtraOcclusionPlaneRefData::~ExtraOcclusionPlaneRefData  // src: COMMONLIB (vtable slot 0x0: ~ExtraOcclusionPlaneRefData() override)
-// sub_14017d3e0: calls sub_140186320(); if (a2 & 1) sub_1415a743c(a1, 0x18); returns a1
+// sub_14017d3e0: Destroys the object; the caller's flag says whether its memory is freed too.
 ExtraOcclusionPlaneRefData* ExtraOcclusionPlaneRefData::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14017d3e0);
     this->Destruct();  // src: GUESS (low)
@@ -21,7 +21,6 @@ ExtraOcclusionPlaneRefData* ExtraOcclusionPlaneRefData::DeletingDtor(unsigned in
 }
 
 // sub_140186320  name: ExtraOcclusionPlaneRefData::~ExtraOcclusionPlaneRefData  // src: GUESS (confidence: medium) (resets vtable to derived then base, releases owned +0x10 object, dtor-shaped; caller is the same-nam)
-// ExtraOcclusionPlaneRefData dtor: release owned +0x10 object (size 0x10), reset to BSExtraData vtable.
 void** ExtraOcclusionPlaneRefData::Destruct() {
     SKD_FN(140186320);
     ((void**)this)[0] = ExtraOcclusionPlaneRefData_vftable;

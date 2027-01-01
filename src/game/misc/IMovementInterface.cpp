@@ -46,7 +46,7 @@ struct Rec {
 }
 
 // sub_1406e1b10  name: IMovementInterface::`scalar deleting destructor'  // src: LE_MAP (??_GIMovementInterface@@UAEPAXI@Z, matched by vtable slot 0x0 of IMovementInterface)
-// sub_1406e1b10: calls sub_141215fa0(this); if (flag & 1) calls sub_1415a743c(this, 8); returns this.
+// sub_1406e1b10: Destroys the object; the caller's flag says whether its memory is freed too.
 IMovementInterface* IMovementInterface::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1406e1b10);
     IMovementInterface_dtor_15fa0((void**)this);  // src: GUESS (low)

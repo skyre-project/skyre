@@ -567,7 +567,7 @@ start_loop2:
 }
 
 // sub_1409b1150  name: SkyrimScript::Internal::CallbackList::`scalar deleting destructor'  // src: LE_MAP (??_GCallbackList@Internal@SkyrimScript@@UAEPAXI@Z, matched by vtable slot 0x0 of SkyrimScript::Internal::CallbackList)
-// sub_1409b1150: SkyrimScript::Internal::CallbackList deleting destructor.
+// sub_1409b1150: Destroys the object; the caller's flag says whether its memory is freed too.
 SkyrimScript__Internal__CallbackList* SkyrimScript__Internal__CallbackList::Destruct_1409b1150(unsigned flags /* src: GUESS (high) */) {
     SKD_FN(1409b1150);
     *(void**)this = vtbl_14198a538;

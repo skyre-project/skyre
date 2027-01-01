@@ -194,7 +194,7 @@ void* BSGrassShaderProperty::GetRenderDepthPass(BSGeometry* geometry) {
 }
 
 // sub_14151dd60  name: BSGrassShaderProperty::~BSGrassShaderProperty  // src: COMMONLIB (vtable slot 0x0: virtual ~BSGrassShaderProperty())
-// BSGrassShaderProperty teardown (scalar-deleting style): vtable reset, member release, optional free(0x1d0).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BSGrassShaderProperty* BSGrassShaderProperty::DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */) {
     SKD_FN(14151dd60);
     // reset vtable to the base-class state before releasing members

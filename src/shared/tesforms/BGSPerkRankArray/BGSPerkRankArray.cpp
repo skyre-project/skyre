@@ -107,7 +107,6 @@ struct VisitorLocal {
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
 // sub_1401db0c0  name: BGSPerkRankArray::~BGSPerkRankArray  // src: FO4_PDB (order: between 1401db0a0 and 1401db100; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 42, here 52)
-// sub_1401db0c0: BGSPerkRankArray-style dtor body; set derived vptr, call base teardown(this,0), set base vptr.
 void* BGSPerkRankArray::Destruct() {
     SKD_FN(1401db0c0);
     BGSPerkRankArray* self = this;
@@ -300,7 +299,7 @@ void* BGSPerkRankArray::AllocatePerkRankArray(unsigned int auiCount /* name src:
 }
 
 // sub_1401db650  name: BGSPerkRankArray::~BGSPerkRankArray  // src: COMMONLIB (vtable slot 0x0: ~BGSPerkRankArray() override)
-// sub_1401db650: scalar deleting dtor for BGSPerkRankArray/BaseFormComponent (vptr reset, base dtor, optional sized delete 0x18)
+// sub_1401db650: Destroys the object; the caller's flag says whether its memory is freed too.
 BGSPerkRankArray* BGSPerkRankArray::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1401db650);
     *(void**)this = BGSPerkRankArray_vftable;

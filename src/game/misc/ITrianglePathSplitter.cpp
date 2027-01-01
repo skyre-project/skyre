@@ -7,7 +7,7 @@ extern "C" char DAT_141abc950[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_1411c5430  name: ITrianglePathSplitter::`scalar deleting destructor'  // src: FO4_PDB (ITrianglePathSplitter::`scalar deleting destructor', vtable sim 0.73)
-// ITrianglePathSplitter scalar deleting destructor: set vtable, conditionally free (size 8), return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 ITrianglePathSplitter* ITrianglePathSplitter::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1411c5430);
     *(void**)this = ITrianglePathSplitter_vftable;

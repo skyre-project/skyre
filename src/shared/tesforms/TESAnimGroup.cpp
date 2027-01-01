@@ -57,7 +57,6 @@ TESAnimGroup* TESAnimGroup::DeletingDtor(unsigned int deleteFlags /* src: GUESS 
 }
 
 // sub_1403b07c0  name: TESAnimGroup::TESAnimGroup  // src: GUESS (confidence: medium) (sets vtables and zeroes fields, forwards the id to sub_1403b1da0, returns this; called from TESAnimG)
-// sub_1403b07c0: ctor for NiRefObject-derived TESAnimGroup-like object; sets vtables, zero/default fields, calls sub_1403b1da0, returns this.
 TESAnimGroup* TESAnimGroup::Construct_1403b07c0(unsigned int animGroupId /* src: GUESS (medium) */) {
     SKD_FN(1403b07c0);
     (*(void**)this) = NiRefObject_vftable;

@@ -180,7 +180,6 @@ unsigned int BSMultiBoundNode::IsEqual_140ff2bc0(NiObject* object) {
 }
 
 // sub_140ff2c90  name: BSMultiBoundNode::BSMultiBoundNode  // src: LE_MAP (??0BSMultiBoundNode@@QAE@XZ, matched within its source file (tools: small pool), confidence: medium: score 15.5, gap 12.1)
-// sub_140ff2c90 -- BSMultiBoundNode ctor
 void* BSMultiBoundNode::Construct_140ff2c90() {
     SKD_FN(140ff2c90);
     this->Construct_141005040();

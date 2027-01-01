@@ -724,7 +724,7 @@ struct Struct_1408d95e0_a2 {
 extern "C" void CombatPath_SetNormalizedSpeed(void* self, float a2);  // 1408d96b0
 
 // sub_14085e100  name: CombatPath::~CombatPath  // src: COMMONLIB (vtable slot 0x0: ~CombatPath() override)
-// sub_14085e100: calls sub_1408d8c20(a1); if (deleteFlags & 1) sub_1415a743c(a1, 0x38); returns a1.
+// sub_14085e100: Destroys the object; the caller's flag says whether its memory is freed too.
 CombatPath* CombatPath::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(14085e100);
     ((void (*)(void*))CombatPath_dtor_d8c20)(this);

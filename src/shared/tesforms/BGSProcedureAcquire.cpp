@@ -386,7 +386,7 @@ void BGSProcedureAcquire::ProcessHigh(unsigned long long* actionData /* src: GUE
 }
 
 // sub_14045ec50  name: BGSProcedureAcquire::`scalar deleting destructor'  // src: LE_MAP (??_GBGSProcedureAcquire@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSProcedureAcquire)
-// BGSProcedureAcquire-style deleting dtor: set vptr, base dtor, conditional free (size 0x38).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BGSProcedureAcquire* BGSProcedureAcquire::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14045ec50);
     *((void**)this) = BGSProcedureAcquire_vftable;

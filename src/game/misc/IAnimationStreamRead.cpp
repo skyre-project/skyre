@@ -6,7 +6,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" char DAT_141829830[];
 
 // sub_1402fe2f0  name: IAnimationStreamRead::`scalar deleting destructor'  // src: LE_MAP (??_GIAnimationStreamRead@@UAEPAXI@Z, matched by vtable slot 0x0 of IAnimationStreamRead)
-// IAnimationStreamRead scalar deleting destructor: set vptr, conditionally free (size 8), return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 IAnimationStreamRead* IAnimationStreamRead::DeletingDtor(unsigned int flags) {
     SKD_FN(1402fe2f0);
     *(void**)this = IAnimationStreamRead_vftable;

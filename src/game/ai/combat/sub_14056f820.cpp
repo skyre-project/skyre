@@ -14,8 +14,8 @@ struct Rec {
 };
 }
 
-// retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and its
-// address is taken -- a callback / function-pointer table entry: the indirect caller may test eax). The value in al is unchanged.
+// Sets the whole return value, not just its low byte, as the original does:
+// its address is used as a function pointer, so a caller may test all of it.
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned int sub_14056f820(float* origin /* src: GUESS (low) */, float* dir /* src: GUESS (low) */) {
     Rec r;  // src: GUESS (medium) record filled from origin and dir

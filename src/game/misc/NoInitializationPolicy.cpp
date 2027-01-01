@@ -8,7 +8,7 @@ extern "C" char DAT_14193b9c0[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_1407db130  name: NoInitializationPolicy<BSTSmartPointer<IHandlerFunctor<Actor,BSFixedStringCI>,BSTSmartPointerIntrusiveRefCount>,BSFixedStringCI>::`scalar deleting destructor'  // src: LE_MAP (??_G?$NoInitializationPolicy@V?$BSTSmartPointer@V?$IHandlerFunctor@VActor@@VBSFixedStringCI@@@@UBSTSmartPointerIntrusiveRefCount@@@@VBSFixedStringCI@@@@MAEPAXI@Z, matched by vtable slot 0x0 of ?$NoInitializationPolicy@V?$BSTSmartPointer@V?$IHandlerFunctor@VActor@@VBSFixedStringCI@@@@UBSTSmartPointerIntrusiveRefCount@@@@VBSFixedStringCI@@)
-// sub_1407db130: scalar deleting dtor for NoInitializationPolicy<BSTSmartPointer<IHandlerFunctor<Actor>>>; frees 8-byte object when flag bit0 set.
+// sub_1407db130: Destroys the handler; the caller's flag says whether its memory is freed too.
 NoInitializationPolicy* NoInitializationPolicy::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1407db130);
     // Reset the vtable pointer before the optional free.

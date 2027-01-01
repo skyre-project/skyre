@@ -496,7 +496,6 @@ struct Struct_14042a470_entry {
 };
 static_assert(sizeof(Struct_14042a470_entry) == 0x18, "Struct_14042a470_entry layout");
 }
-// sub_14042a470: cloned from sub_140244ea0 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_14042a470: destroy entry array at a1+0x20 (count a1+4), free via sub_14042c600, zero header.
 namespace {
 // Struct_14042a470_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix

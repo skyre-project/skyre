@@ -10,8 +10,8 @@ extern "C" float DAT_1420ced68;
 extern "C" float DAT_1420ced6c;
 extern "C" float DAT_1420ced70;
 
-// retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and its
-// address is taken -- a callback / function-pointer table entry: the indirect caller may test eax). The value in al is unchanged.
+// Sets the whole return value, not just its low byte, as the original does:
+// its address is used as a function pointer, so a caller may test all of it.
 extern "C" unsigned int sub_1411da280(float* origin /* src: GUESS (high) */, long long ctxA /* src: GUESS (low) */, long long ctxB /* src: GUESS (low) */, float* target /* src: GUESS (medium) */, float* outDistance /* src: GUESS (medium) */, long long ctxC /* src: GUESS (low) */) {
     float point[3];  // the probe point, copied from origin; receives the out point from sub_1411fb880 (src: GUESS (low))
     float box[6];  // box[0..2] = max corner, box[3..5] = min corner

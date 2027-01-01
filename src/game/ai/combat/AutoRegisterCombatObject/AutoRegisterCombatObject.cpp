@@ -163,7 +163,7 @@ extern "C" char DAT_1419497a0[];
 extern "C" char DAT_1419497c0[];
 
 // sub_1408098b0  name: AutoRegisterCombatObject<CombatAimController>::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterCombatObject<CombatAimController>::`scalar deleting destructor', vtable sim 0.73)
-// sub_1408098b0: IBSTCreator<CombatObject> scalar deleting dtor (store vptr; if (flags&1) free(this,8)); returns this.
+// sub_1408098b0: Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatAimController(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1408098b0);
   // Store the vtable pointer for IBSTCreator<CombatObject>.
@@ -174,7 +174,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatAimContro
 }
 
 // sub_140809a10  name: AutoRegisterCombatObject<CombatTrackTargetAimController>::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterCombatObject<CombatTrackTargetAimController>::`scalar deleting destructor', vtable sim 0.73)
-// sub_140809a10: scalar deleting dtor for IBSTCreator<CombatObject>; sets vptr, frees (size 8) if a2&1, returns this.
+// sub_140809a10: Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatTrackTargetAimController(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140809a10);
   // Reset the vptr to the IBSTCreator<CombatObject> vtable before any free.
@@ -185,7 +185,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatTrackTarg
 }
 
 // sub_140809b70  name: AutoRegisterCombatObject<CombatMeleeAimController>::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterCombatObject<CombatMeleeAimController>::`scalar deleting destructor', vtable sim 0.73)
-// sub_140809b70: IBSTCreator<CombatObject> scalar deleting dtor (vptr store, optional free, return this)
+// sub_140809b70: Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatMeleeAimController(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140809b70);
     *((void**)this) = IBSTCreator_CombatObject_vftable;
@@ -206,7 +206,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatProjectil
 }
 
 // sub_140809e90  name: AutoRegisterCombatObject<CombatDisableAimController>::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterCombatObject<CombatDisableAimController>::`scalar deleting destructor', vtable sim 0.73)
-// Scalar deleting dtor for IBSTCreator<CombatObject>: sets vptr, frees (size 8) if flag bit0.
+// Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatDisableAimController(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140809e90);
   *(void**)this = IBSTCreator_CombatObject_vftable;
@@ -217,7 +217,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatDisableAi
 }
 
 // sub_14080fb00  name: AutoRegisterCombatObject<CombatAreaRadius>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
-// sub_14080fb00: IBSTCreator<CombatObject> scalar deleting destructor (vftable store, optional free of 8-byte object).
+// sub_14080fb00: Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatAreaRadius(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(14080fb00);
   *((void**)this) = IBSTCreator_CombatObject_vftable;  // install the base vftable
@@ -237,7 +237,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatAreaRefer
 }
 
 // sub_14080fe20  name: AutoRegisterCombatObject<CombatAreaStandard>::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterCombatObject<CombatAreaStandard>::`scalar deleting destructor', vtable sim 0.73)
-// sub_14080fe20: IBSTCreator<CombatObject> scalar deleting dtor (vtable store, optional free of 8-byte block)
+// sub_14080fe20: Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatAreaStandard(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(14080fe20);
   *(char**)this = IBSTCreator_CombatObject_vftable;
@@ -247,7 +247,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatAreaStand
 }
 
 // sub_14080ffb0  name: AutoRegisterCombatObject<CombatAreaHoldPosition>::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterCombatObject<CombatAreaHoldPosition>::`scalar deleting destructor', vtable sim 0.73)
-// IBSTCreator<CombatObject> scalar deleting dtor: set vtable, free this (size 8) if flag bit0 set, return this.
+// Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatAreaHoldPosition(unsigned int flags) {
     SKD_FN(14080ffb0);
   *((void**)this) = IBSTCreator_CombatObject_vftable;
@@ -257,7 +257,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatAreaHoldP
 }
 
 // sub_140816540  name: AutoRegisterCombatObject<CombatCoverSearch>::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterCombatObject<CombatCoverSearch>::`scalar deleting destructor', vtable sim 0.73)
-// IBSTCreator<CombatObject> scalar deleting dtor: set vptr, optionally free (size 8), return this.
+// Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatCoverSearch(unsigned int flags) {
     SKD_FN(140816540);
     *(void**)this = IBSTCreator_CombatObject_vftable;
@@ -286,7 +286,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatCoverLoca
 }
 
 // sub_1408169d0  name: AutoRegisterCombatObject<CombatCoverSearchDebugData>::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterCombatObject<CombatCoverSearchDebugData>::`scalar deleting destructor', vtable sim 0.73)
-// sub_1408169d0: IBSTCreator<CombatObject> scalar deleting dtor (vptr store, optional free of 8 bytes)
+// sub_1408169d0: Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatCoverSearchDebugData(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1408169d0);
     // Install the IBSTCreator<CombatObject> vtable before any teardown.
@@ -297,7 +297,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatCoverSear
 }
 
 // sub_14082f490  name: AutoRegisterCombatObject<CombatInventoryItemMelee>::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterCombatObject<CombatInventoryItemMelee>::`scalar deleting destructor', vtable sim 0.73)
-// Scalar deleting destructor for IBSTCreator<CombatObject>: set vtable, optional free(this, 8), return this.
+// Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventoryItemMelee(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14082f490);
     *((void**)this) = IBSTCreator_CombatObject_vftable;
@@ -307,7 +307,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventory
 }
 
 // sub_14082f5f0  name: AutoRegisterCombatObject<CombatInventoryItemRanged>::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterCombatObject<CombatInventoryItemRanged>::`scalar deleting destructor', vtable sim 0.73)
-// sub_14082f5f0: IBSTCreator<CombatObject> scalar deleting dtor (vtbl store, optional free(this, 8), return this)
+// sub_14082f5f0: Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventoryItemRanged(unsigned int flags /* src: GUESS (high) (bit 0 gates the free call) */) {
     SKD_FN(14082f5f0);
   *(void**)this = IBSTCreator_CombatObject_vftable;
@@ -317,7 +317,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventory
 }
 
 // sub_14082f750  name: AutoRegisterCombatObject<CombatInventoryItemShield>::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterCombatObject<CombatInventoryItemShield>::`scalar deleting destructor', vtable sim 0.73)
-// sub_14082f750: scalar deleting dtor for IBSTCreator<CombatObject>; sets vptr, frees if flag bit0 set, returns this.
+// sub_14082f750: Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventoryItemShield(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14082f750);
   *(void**)this = IBSTCreator_CombatObject_vftable;
@@ -347,7 +347,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventory
 }
 
 // sub_14082fdb0  name: AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemShout,CombatMagicCasterTargetEffect> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
-// sub_14082fdb0: scalar deleting dtor for IBSTCreator<CombatObject>; sets vtable, frees with size 8 if flag bit 0.
+// sub_14082fdb0: Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventoryItemShout_CombatMagicCasterTargetEffect(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14082fdb0);
   *((void**)this) = IBSTCreator_CombatObject_vftable;
@@ -357,7 +357,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventory
 }
 
 // sub_14082ff20  name: AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemStaff,CombatMagicCasterTargetEffect> >::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemStaff,CombatMagicCasterTargetEffect> >::`scalar deleting destructor', vtable sim 0.73)
-// sub_14082ff20: scalar deleting dtor for IBSTCreator<CombatObject> (vtable store, conditional sized free)
+// sub_14082ff20: Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventoryItemStaff_CombatMagicCasterTargetEffect(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(14082ff20);
   *((void**)this) = IBSTCreator_CombatObject_vftable;
@@ -368,7 +368,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventory
 }
 
 // sub_140830080  name: AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemPotion,CombatMagicCasterTargetEffect> >::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemPotion,CombatMagicCasterTargetEffect> >::`scalar deleting destructor', vtable sim 0.73)
-// sub_140830080: IBSTCreator<CombatObject> scalar deleting dtor (sets vtable, conditional free of size 8).
+// sub_140830080: Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventoryItemPotion_CombatMagicCasterTargetEffect(unsigned int deleteFlag /* src: GUESS (medium) */) {
     SKD_FN(140830080);
   *((void**)this) = IBSTCreator_CombatObject_vftable;
@@ -378,7 +378,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventory
 }
 
 // sub_140830220  name: AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterTargetEffect> >::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterTargetEffect> >::`scalar deleting destructor', vtable sim 0.73)
-// Scalar deleting dtor for IBSTCreator<CombatObject>: set vtable, optionally free (size 8).
+// Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventoryItemScroll_CombatMagicCasterTargetEffect(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140830220);
   *(void**)this = IBSTCreator_CombatObject_vftable;
@@ -388,7 +388,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventory
 }
 
 // sub_140830400  name: AutoRegisterCombatObject<CombatMagicCasterReanimate>::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterCombatObject<CombatMagicCasterReanimate>::`scalar deleting destructor', vtable sim 0.73)
-// sub_140830400: IBSTCreator<CombatObject> scalar deleting dtor (vptr store, optional sized free, return this)
+// sub_140830400: Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatMagicCasterReanimate(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140830400);
   *(void**)this = IBSTCreator_CombatObject_vftable;
@@ -407,7 +407,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventory
 }
 
 // sub_1408306d0  name: AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemShout,CombatMagicCasterReanimate> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
-// sub_1408306d0: IBSTCreator<CombatObject> scalar deleting dtor (vtable store; if (flags&1) sized delete(this, 8)).
+// sub_1408306d0: Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventoryItemShout_CombatMagicCasterReanimate(unsigned int flags) {
     SKD_FN(1408306d0);
   *((void**)this) = IBSTCreator_CombatObject_vftable;
@@ -428,7 +428,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventory
 }
 
 // sub_1408309c0  name: AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemPotion,CombatMagicCasterReanimate> >::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemPotion,CombatMagicCasterReanimate> >::`scalar deleting destructor', vtable sim 0.73)
-// sub_1408309c0: IBSTCreator<CombatObject> scalar deleting destructor (vtable store, optional free of 8-byte object).
+// sub_1408309c0: Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventoryItemPotion_CombatMagicCasterReanimate(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1408309c0);
     *(void**)this = IBSTCreator_CombatObject_vftable;
@@ -438,7 +438,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventory
 }
 
 // sub_140830b60  name: AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterReanimate> >::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterReanimate> >::`scalar deleting destructor', vtable sim 0.73)
-// sub_140830b60: IBSTCreator<CombatObject> scalar deleting dtor (vtable store, optional free with size 8)
+// sub_140830b60: Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventoryItemScroll_CombatMagicCasterReanimate(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140830b60);
   *(void**)this = IBSTCreator_CombatObject_vftable;
@@ -458,7 +458,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatMagicCast
 }
 
 // sub_140830ea0  name: AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemMagic,CombatMagicCasterParalyze> >::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemMagic,CombatMagicCasterParalyze> >::`scalar deleting destructor', vtable sim 0.73)
-// IBSTCreator<CombatObject> scalar deleting destructor: set vtable, conditional sized delete, return this.
+// Destroys the creator; the caller's flag says whether its memory is freed too.
 unsigned long long* AutoRegisterCombatObject::DeletingDtor_CombatInventoryItemMagic_CombatMagicCasterParalyze(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140830ea0);
     // Vtable is written first; the sized delete below runs only when bit 0 of flags is set.
@@ -469,7 +469,7 @@ unsigned long long* AutoRegisterCombatObject::DeletingDtor_CombatInventoryItemMa
 }
 
 // sub_140831000  name: AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemShout,CombatMagicCasterParalyze> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
-// sub_140831000: IBSTCreator<CombatObject> scalar deleting dtor (sets vptr, frees with size 8 if DL&1)
+// sub_140831000: Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventoryItemShout_CombatMagicCasterParalyze(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140831000);
   *(void**)this = IBSTCreator_CombatObject_vftable;
@@ -499,7 +499,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventory
 }
 
 // sub_1408314a0  name: AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterParalyze> >::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterParalyze> >::`scalar deleting destructor', vtable sim 0.73)
-// sub_1408314a0: IBSTCreator<CombatObject> scalar deleting dtor (set vptr; if (flags&1) free sized 8)
+// sub_1408314a0: Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventoryItemScroll_CombatMagicCasterParalyze(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1408314a0);
     // Reset the vtable pointer to the IBSTCreator<CombatObject> vtable before any free.
@@ -510,7 +510,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventory
 }
 
 // sub_140831710  name: AutoRegisterCombatObject<CombatMagicCasterOffensive>::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterCombatObject<CombatMagicCasterOffensive>::`scalar deleting destructor', vtable sim 0.73)
-// deleting destructor: set vptr, optionally free this (size 8), return this
+// Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatMagicCasterOffensive(unsigned int flags) {
     SKD_FN(140831710);
     *(void**)this = IBSTCreator_CombatObject_vftable;
@@ -522,7 +522,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatMagicCast
 }
 
 // sub_1408318a0  name: AutoRegisterCombatObject<CombatMagicCasterScript>::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterCombatObject<CombatMagicCasterScript>::`scalar deleting destructor', vtable sim 0.73)
-// sub_1408318a0: scalar deleting dtor for IBSTCreator<CombatObject>; sets vptr, frees with size 8 if a2&1
+// sub_1408318a0: Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatMagicCasterScript(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1408318a0);
   *((void**)this) = IBSTCreator_CombatObject_vftable;
@@ -533,7 +533,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatMagicCast
 }
 
 // sub_140831a00  name: AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemMagic,CombatMagicCasterOffensive> >::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemMagic,CombatMagicCasterOffensive> >::`scalar deleting destructor', vtable sim 0.73)
-// IBSTCreator<CombatObject> scalar deleting dtor: set vtable, optionally free (size 8).
+// Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventoryItemMagic_CombatMagicCasterOffensive(unsigned int flags) {
     SKD_FN(140831a00);
   *((void**)this) = IBSTCreator_CombatObject_vftable;
@@ -543,7 +543,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventory
 }
 
 // sub_140831b60  name: AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemMagic,CombatMagicCasterScript> >::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemMagic,CombatMagicCasterScript> >::`scalar deleting destructor', vtable sim 0.73)
-// IBSTCreator<CombatObject> scalar deleting dtor: set vptr, optional sized free, return this.
+// Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventoryItemMagic_CombatMagicCasterScript(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140831b60);
   *((void**)this) = IBSTCreator_CombatObject_vftable;
@@ -554,7 +554,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventory
 }
 
 // sub_140831cc0  name: AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemShout,CombatMagicCasterOffensive> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
-// IBSTCreator<CombatObject> scalar deleting dtor: set vtable, free this (size 8) if flags&1, return this.
+// Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventoryItemShout_CombatMagicCasterOffensive(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140831cc0);
     *((void**)this) = IBSTCreator_CombatObject_vftable;
@@ -565,7 +565,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventory
 }
 
 // sub_140831e20  name: AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemShout,CombatMagicCasterScript> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
-// sub_140831e20: IBSTCreator<CombatObject> scalar deleting dtor (vptr store, conditional free of 8-byte object)
+// sub_140831e20: Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventoryItemShout_CombatMagicCasterScript(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(140831e20);
     // Store the vtable pointer for the creator (DAT_141943b88 is the vtbl address)
@@ -577,7 +577,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventory
 }
 
 // sub_140831fc0  name: AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemStaff,CombatMagicCasterOffensive> >::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemStaff,CombatMagicCasterOffensive> >::`scalar deleting destructor', vtable sim 0.73)
-// IBSTCreator<CombatObject> scalar deleting destructor: set vtable, free if flag bit 0 set.
+// Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventoryItemStaff_CombatMagicCasterOffensive(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140831fc0);
   *((void**)this) = IBSTCreator_CombatObject_vftable;
@@ -587,7 +587,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventory
 }
 
 // sub_140832120  name: AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemStaff,CombatMagicCasterScript> >::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemStaff,CombatMagicCasterScript> >::`scalar deleting destructor', vtable sim 0.73)
-// IBSTCreator<CombatObject> scalar deleting dtor: set vptr; if (flags&1) free(this, 8); return this.
+// Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventoryItemStaff_CombatMagicCasterScript(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140832120);
   *(void**)this = IBSTCreator_CombatObject_vftable;
@@ -597,7 +597,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventory
 }
 
 // sub_140832280  name: AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemPotion,CombatMagicCasterOffensive> >::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemPotion,CombatMagicCasterOffensive> >::`scalar deleting destructor', vtable sim 0.73)
-// sub_140832280: IBSTCreator<CombatObject> ctor/scalar deleting dtor (vptr store, optional free(this,8))
+// sub_140832280: Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventoryItemPotion_CombatMagicCasterOffensive(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140832280);
   *(void**)this = IBSTCreator_CombatObject_vftable;
@@ -618,7 +618,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventory
 }
 
 // sub_140832540  name: AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterOffensive> >::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterOffensive> >::`scalar deleting destructor', vtable sim 0.73)
-// sub_140832540: IBSTCreator<CombatObject> scalar deleting dtor (set vptr; if (flags&1) free(this, 8)); returns this
+// sub_140832540: Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventoryItemScroll_CombatMagicCasterOffensive(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140832540);
   *(char**)this = IBSTCreator_CombatObject_vftable;
@@ -628,7 +628,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventory
 }
 
 // sub_140832650  name: AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterScript> >::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterScript> >::`scalar deleting destructor', vtable sim 0.73)
-// sub_140832650: IBSTCreator<CombatObject> scalar deleting dtor (sets vptr, optional sized free, returns this)
+// sub_140832650: Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventoryItemScroll_CombatMagicCasterScript(unsigned int flag) {
     SKD_FN(140832650);
   *((void**)this) = IBSTCreator_CombatObject_vftable;
@@ -638,7 +638,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventory
 }
 
 // sub_1408327f0  name: AutoRegisterCombatObject<CombatMagicCasterWard>::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterCombatObject<CombatMagicCasterWard>::`scalar deleting destructor', vtable sim 0.73)
-// sub_1408327f0: IBSTCreator<CombatObject> scalar deleting dtor (vtbl store, optional sized free)
+// sub_1408327f0: Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatMagicCasterWard(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1408327f0);
   // Reset the vtable pointer first, as the base destructor does.
@@ -650,7 +650,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatMagicCast
 }
 
 // sub_140832990  name: AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemMagic,CombatMagicCasterWard> >::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemMagic,CombatMagicCasterWard> >::`scalar deleting destructor', vtable sim 0.73)
-// sub_140832990: IBSTCreator<CombatObject> scalar deleting dtor (vtable store, conditional free of 8 bytes)
+// sub_140832990: Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventoryItemMagic_CombatMagicCasterWard(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140832990);
   *(char**)this = IBSTCreator_CombatObject_vftable;
@@ -660,7 +660,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventory
 }
 
 // sub_140838860  name: AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemShout,CombatMagicCasterWard> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
-// IBSTCreator<CombatObject> scalar deleting dtor: set vptr; if (flags & 1) sized delete(this, 8); return this
+// Destroys the creator; the caller's flag says whether its memory is freed too.
 unsigned long long* AutoRegisterCombatObject::DeletingDtor_CombatInventoryItemShout_CombatMagicCasterWard(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140838860);
     *((unsigned long long*)this) = (unsigned long long)IBSTCreator_CombatObject_vftable;
@@ -670,7 +670,7 @@ unsigned long long* AutoRegisterCombatObject::DeletingDtor_CombatInventoryItemSh
 }
 
 // sub_140838a00  name: AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemStaff,CombatMagicCasterWard> >::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemStaff,CombatMagicCasterWard> >::`scalar deleting destructor', vtable sim 0.73)
-// sub_140838a00: scalar deleting dtor for IBSTCreator<CombatObject>; sets vptr, frees if flag bit0 set.
+// sub_140838a00: Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventoryItemStaff_CombatMagicCasterWard(unsigned int flag) {
     SKD_FN(140838a00);
   *(void**)this = IBSTCreator_CombatObject_vftable;
@@ -680,7 +680,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventory
 }
 
 // sub_14083abe0  name: AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemPotion,CombatMagicCasterWard> >::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemPotion,CombatMagicCasterWard> >::`scalar deleting destructor', vtable sim 0.73)
-// sub_14083abe0: IBSTCreator<CombatObject> scalar deleting dtor (set vptr; if (flags&1) free).
+// sub_14083abe0: Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventoryItemPotion_CombatMagicCasterWard(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(14083abe0);
     // Reset the vtable pointer to the IBSTCreator base before optional free.
@@ -691,7 +691,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventory
 }
 
 // sub_14083b240  name: AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterWard> >::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterWard> >::`scalar deleting destructor', vtable sim 0.73)
-// sub_14083b240: IBSTCreator<CombatObject> scalar deleting dtor (vptr store, optional free(this, 8))
+// sub_14083b240: Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventoryItemScroll_CombatMagicCasterWard(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(14083b240);
   // Reset the vptr to the IBSTCreator base before any free.
@@ -711,7 +711,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatMagicCast
 }
 
 // sub_14083b580  name: AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemMagic,CombatMagicCasterRestore> >::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemMagic,CombatMagicCasterRestore> >::`scalar deleting destructor', vtable sim 0.73)
-// sub_14083b580: IBSTCreator<CombatObject> scalar deleting dtor (vptr store, optional free of 8 bytes)
+// sub_14083b580: Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventoryItemMagic_CombatMagicCasterRestore(unsigned int flags) {
     SKD_FN(14083b580);
   *((void**)this) = IBSTCreator_CombatObject_vftable;
@@ -742,7 +742,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventory
 }
 
 // sub_14083b9f0  name: AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemPotion,CombatMagicCasterRestore> >::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemPotion,CombatMagicCasterRestore> >::`scalar deleting destructor', vtable sim 0.73)
-// sub_14083b9f0: IBSTCreator<CombatObject> scalar deleting dtor (vtable store, optional sized delete)
+// sub_14083b9f0: Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventoryItemPotion_CombatMagicCasterRestore(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(14083b9f0);
   *(char**)this = IBSTCreator_CombatObject_vftable;
@@ -751,7 +751,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventory
 }
 
 // sub_14083bba0  name: AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterRestore> >::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterRestore> >::`scalar deleting destructor', vtable sim 0.73)
-// sub_14083bba0: IBSTCreator<CombatObject> scalar deleting dtor (vtable store, optional free of size 8).
+// sub_14083bba0: Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventoryItemScroll_CombatMagicCasterRestore(unsigned int flags) {
     SKD_FN(14083bba0);
   *((void**)this) = IBSTCreator_CombatObject_vftable;
@@ -772,7 +772,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatMagicCast
 }
 
 // sub_14083bfa0  name: AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemMagic,CombatMagicCasterSummon> >::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemMagic,CombatMagicCasterSummon> >::`scalar deleting destructor', vtable sim 0.73)
-// sub_14083bfa0: IBSTCreator<CombatObject> scalar deleting dtor (vtable store, optional free of size 8)
+// sub_14083bfa0: Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventoryItemMagic_CombatMagicCasterSummon(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14083bfa0);
   *((void**)this) = IBSTCreator_CombatObject_vftable;
@@ -793,7 +793,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventory
 }
 
 // sub_14083c260  name: AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemStaff,CombatMagicCasterSummon> >::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemStaff,CombatMagicCasterSummon> >::`scalar deleting destructor', vtable sim 0.73)
-// sub_14083c260: scalar deleting dtor for IBSTCreator<CombatObject>; sets vptr, frees with size 8 if flag bit0.
+// sub_14083c260: Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventoryItemStaff_CombatMagicCasterSummon(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(14083c260);
   *(void**)this = IBSTCreator_CombatObject_vftable;
@@ -804,7 +804,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventory
 }
 
 // sub_14083c3c0  name: AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemPotion,CombatMagicCasterSummon> >::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemPotion,CombatMagicCasterSummon> >::`scalar deleting destructor', vtable sim 0.73)
-// IBSTCreator<CombatObject> scalar deleting dtor: set vtable; if (flags & 1) sized-free(this, 8); return this.
+// Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventoryItemPotion_CombatMagicCasterSummon(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14083c3c0);
   *(void**)this = IBSTCreator_CombatObject_vftable;
@@ -814,7 +814,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventory
 }
 
 // sub_14083c520  name: AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterSummon> >::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterSummon> >::`scalar deleting destructor', vtable sim 0.73)
-// Scalar deleting destructor for IBSTCreator<CombatObject>: sets vtable, frees via sub_1415a743c(this, 8) if flag bit 0 set, returns this.
+// Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventoryItemScroll_CombatMagicCasterSummon(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14083c520);
     *((void**)this) = IBSTCreator_CombatObject_vftable;
@@ -824,7 +824,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventory
 }
 
 // sub_14083cf00  name: AutoRegisterCombatObject<CombatMagicCasterStagger>::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterCombatObject<CombatMagicCasterStagger>::`scalar deleting destructor', vtable sim 0.73)
-// sub_14083cf00: IBSTCreator<CombatObject> scalar deleting dtor (sets vtable, conditional free of size 8, returns this)
+// sub_14083cf00: Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatMagicCasterStagger(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14083cf00);
   *((void**)this) = IBSTCreator_CombatObject_vftable;
@@ -834,7 +834,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatMagicCast
 }
 
 // sub_14083d420  name: AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemMagic,CombatMagicCasterStagger> >::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemMagic,CombatMagicCasterStagger> >::`scalar deleting destructor', vtable sim 0.73)
-// IBSTCreator<CombatObject> scalar deleting dtor: set vtable, free if (flags & 1)
+// Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventoryItemMagic_CombatMagicCasterStagger(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14083d420);
   *((void**)this) = IBSTCreator_CombatObject_vftable;
@@ -845,7 +845,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventory
 }
 
 // sub_14083d7f0  name: AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemShout,CombatMagicCasterStagger> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
-// sub_14083d7f0: IBSTCreator<CombatObject> scalar deleting dtor (set vptr; if (flags&1) free(this, 8); return this)
+// sub_14083d7f0: Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventoryItemShout_CombatMagicCasterStagger(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14083d7f0);
   *((void**)this) = IBSTCreator_CombatObject_vftable;
@@ -856,7 +856,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventory
 }
 
 // sub_14083dd70  name: AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemStaff,CombatMagicCasterStagger> >::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemStaff,CombatMagicCasterStagger> >::`scalar deleting destructor', vtable sim 0.73)
-// sub_14083dd70: scalar deleting dtor for IBSTCreator<CombatObject> (vtable store; if (flags&1) sized free of 8 bytes; return this)
+// sub_14083dd70: Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventoryItemStaff_CombatMagicCasterStagger(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14083dd70);
   *((void**)this) = IBSTCreator_CombatObject_vftable;
@@ -888,7 +888,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventory
 }
 
 // sub_14083f360  name: AutoRegisterCombatObject<CombatMagicCasterDisarm>::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterCombatObject<CombatMagicCasterDisarm>::`scalar deleting destructor', vtable sim 0.73)
-// sub_14083f360: IBSTCreator<CombatObject> scalar deleting dtor (vtable store, optional free of 8-byte object)
+// sub_14083f360: Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatMagicCasterDisarm(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(14083f360);
   // Install the IBSTCreator vtable before any optional free.
@@ -910,7 +910,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventory
 }
 
 // sub_14083ffb0  name: AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemShout,CombatMagicCasterDisarm> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
-// sub_14083ffb0: IBSTCreator<CombatObject> scalar deleting dtor thunk (vtable store, optional free of 8-byte block, returns this)
+// sub_14083ffb0: Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventoryItemShout_CombatMagicCasterDisarm(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14083ffb0);
   *(void**)this = IBSTCreator_CombatObject_vftable;
@@ -920,7 +920,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventory
 }
 
 // sub_1408405e0  name: AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemStaff,CombatMagicCasterDisarm> >::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemStaff,CombatMagicCasterDisarm> >::`scalar deleting destructor', vtable sim 0.73)
-// IBSTCreator<CombatObject> scalar deleting dtor: set vptr, conditionally free (size 8).
+// Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventoryItemStaff_CombatMagicCasterDisarm(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1408405e0);
   *(void**)this = IBSTCreator_CombatObject_vftable;
@@ -941,7 +941,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventory
 }
 
 // sub_140840fb0  name: AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterDisarm> >::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterDisarm> >::`scalar deleting destructor', vtable sim 0.73)
-// sub_140840fb0: scalar deleting dtor for IBSTCreator<CombatObject>; sets vtable, frees with size 8 if flag bit0.
+// sub_140840fb0: Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventoryItemScroll_CombatMagicCasterDisarm(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140840fb0);
   *(void**)this = IBSTCreator_CombatObject_vftable;
@@ -951,7 +951,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventory
 }
 
 // sub_1408419c0  name: AutoRegisterCombatObject<CombatMagicCasterCloak>::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterCombatObject<CombatMagicCasterCloak>::`scalar deleting destructor', vtable sim 0.73)
-// Sets IBSTCreator<CombatObject> vtable on this; if (flags & 1) releases this with size 8; returns this.
+// Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatMagicCasterCloak(unsigned int flags) {
     SKD_FN(1408419c0);
   *(void**)this = IBSTCreator_CombatObject_vftable;
@@ -961,7 +961,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatMagicCast
 }
 
 // sub_140841d70  name: AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemMagic,CombatMagicCasterCloak> >::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemMagic,CombatMagicCasterCloak> >::`scalar deleting destructor', vtable sim 0.73)
-// IBSTCreator<CombatObject> scalar deleting dtor: set vtable, optionally free (size 8).
+// Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventoryItemMagic_CombatMagicCasterCloak(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140841d70);
   *((void**)this) = IBSTCreator_CombatObject_vftable;
@@ -972,7 +972,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventory
 }
 
 // sub_1408422f0  name: AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemShout,CombatMagicCasterCloak> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
-// Scalar deleting dtor for IBSTCreator<CombatObject>: set vtable, optionally free (size 8), return this.
+// Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventoryItemShout_CombatMagicCasterCloak(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1408422f0);
   *(void**)this = IBSTCreator_CombatObject_vftable;
@@ -982,7 +982,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventory
 }
 
 // sub_140842870  name: AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemStaff,CombatMagicCasterCloak> >::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemStaff,CombatMagicCasterCloak> >::`scalar deleting destructor', vtable sim 0.73)
-// Scalar deleting dtor for IBSTCreator<CombatObject> (sets vptr; frees 8-byte object if flag bit0).
+// Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventoryItemStaff_CombatMagicCasterCloak(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140842870);
   *(void**)this = IBSTCreator_CombatObject_vftable;
@@ -993,7 +993,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventory
 }
 
 // sub_140842da0  name: AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemPotion,CombatMagicCasterCloak> >::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemPotion,CombatMagicCasterCloak> >::`scalar deleting destructor', vtable sim 0.73)
-// sub_140842da0: scalar deleting dtor for IBSTCreator<CombatObject>; sets vptr, frees this (size 8) if flag bit 0.
+// sub_140842da0: Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventoryItemPotion_CombatMagicCasterCloak(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140842da0);
     // vptr of the creator is written before the optional free
@@ -1004,7 +1004,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventory
 }
 
 // sub_140843280  name: AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterCloak> >::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterCloak> >::`scalar deleting destructor', vtable sim 0.73)
-// sub_140843280: IBSTCreator<CombatObject> scalar deleting dtor (vptr store, optional sized free(this,8)).
+// sub_140843280: Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventoryItemScroll_CombatMagicCasterCloak(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140843280);
   // Store the vtable pointer first, then free only when bit 0 (delete flag) is set.
@@ -1015,7 +1015,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventory
 }
 
 // sub_140843af0  name: AutoRegisterCombatObject<CombatMagicCasterLight>::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterCombatObject<CombatMagicCasterLight>::`scalar deleting destructor', vtable sim 0.73)
-// sub_140843af0: scalar deleting dtor for IBSTCreator<CombatObject> (vtable store; if (flags&1) sized delete(this,8)); returns this.
+// sub_140843af0: Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatMagicCasterLight(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140843af0);
     *((void**)this) = IBSTCreator_CombatObject_vftable;
@@ -1025,7 +1025,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatMagicCast
 }
 
 // sub_140844030  name: AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemMagic,CombatMagicCasterLight> >::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemMagic,CombatMagicCasterLight> >::`scalar deleting destructor', vtable sim 0.73)
-// sub_140844030: IBSTCreator<CombatObject> scalar deleting dtor (vptr store, optional free of 8 bytes)
+// sub_140844030: Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventoryItemMagic_CombatMagicCasterLight(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140844030);
   // Store the IBSTCreator vtable pointer into the object's first slot.
@@ -1037,7 +1037,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventory
 }
 
 // sub_1408445b0  name: AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemShout,CombatMagicCasterLight> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
-// Scalar deleting dtor for IBSTCreator<CombatObject>: set vptr, optional sized delete(this, 8).
+// Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventoryItemShout_CombatMagicCasterLight(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1408445b0);
   *(void**)this = IBSTCreator_CombatObject_vftable;
@@ -1047,7 +1047,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventory
 }
 
 // sub_140844950  name: AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemStaff,CombatMagicCasterLight> >::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemStaff,CombatMagicCasterLight> >::`scalar deleting destructor', vtable sim 0.73)
-// IBSTCreator<CombatObject> scalar deleting dtor: set vptr, free if (flags & 1).
+// Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventoryItemStaff_CombatMagicCasterLight(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140844950);
     *((void**)this) = IBSTCreator_CombatObject_vftable;  // store vtable pointer
@@ -1067,7 +1067,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventory
 }
 
 // sub_140845410  name: AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterLight> >::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterLight> >::`scalar deleting destructor', vtable sim 0.73)
-// Scalar deleting dtor for IBSTCreator<CombatObject>: set vptr, conditionally free (size 8), return this.
+// Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventoryItemScroll_CombatMagicCasterLight(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140845410);
   *(void**)this = IBSTCreator_CombatObject_vftable;
@@ -1078,7 +1078,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventory
 }
 
 // sub_140845d10  name: AutoRegisterCombatObject<CombatMagicCasterInvisibility>::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterCombatObject<CombatMagicCasterInvisibility>::`scalar deleting destructor', vtable sim 0.73)
-// IBSTCreator<CombatObject> scalar deleting destructor: set vtable, optionally free (bit0 of flag).
+// Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatMagicCasterInvisibility(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140845d10);
     *((void**)this) = IBSTCreator_CombatObject_vftable;
@@ -1088,7 +1088,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatMagicCast
 }
 
 // sub_1408460c0  name: AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemMagic,CombatMagicCasterInvisibility> >::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemMagic,CombatMagicCasterInvisibility> >::`scalar deleting destructor', vtable sim 0.73)
-// sub_1408460c0: IBSTCreator<CombatObject> scalar deleting dtor (set vtable, optionally free with size 8)
+// sub_1408460c0: Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventoryItemMagic_CombatMagicCasterInvisibility(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1408460c0);
   *((void**)this) = IBSTCreator_CombatObject_vftable;
@@ -1098,7 +1098,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventory
 }
 
 // sub_140846640  name: AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemShout,CombatMagicCasterInvisibility> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
-// sub_140846640: scalar deleting dtor for IBSTCreator<CombatObject>; sets vptr, optionally frees with size 8.
+// sub_140846640: Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventoryItemShout_CombatMagicCasterInvisibility(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140846640);
   *(char**)this = IBSTCreator_CombatObject_vftable;
@@ -1109,7 +1109,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventory
 }
 
 // sub_140846b80  name: AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemStaff,CombatMagicCasterInvisibility> >::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemStaff,CombatMagicCasterInvisibility> >::`scalar deleting destructor', vtable sim 0.73)
-// sub_140846b80: IBSTCreator<CombatObject> scalar deleting dtor (set vtable; if (flags&1) free(this,8); return this)
+// sub_140846b80: Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventoryItemStaff_CombatMagicCasterInvisibility(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140846b80);
     *((void**)this) = IBSTCreator_CombatObject_vftable;
@@ -1119,7 +1119,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventory
 }
 
 // sub_140846fa0  name: AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemPotion,CombatMagicCasterInvisibility> >::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemPotion,CombatMagicCasterInvisibility> >::`scalar deleting destructor', vtable sim 0.73)
-// Scalar deleting destructor for IBSTCreator<CombatObject>: set vptr, conditionally sized-free(this, 8).
+// Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventoryItemPotion_CombatMagicCasterInvisibility(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140846fa0);
   // Store the vtable pointer first; bit 0 of the flags requests freeing the object.
@@ -1130,7 +1130,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventory
 }
 
 // sub_140847510  name: AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterInvisibility> >::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterInvisibility> >::`scalar deleting destructor', vtable sim 0.73)
-// sub_140847510: IBSTCreator<CombatObject> scalar deleting dtor (sets vtable, frees if flags&1)
+// sub_140847510: Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventoryItemScroll_CombatMagicCasterInvisibility(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140847510);
   // install the vtable pointer first; bit 0 of the flags requests freeing the storage
@@ -1141,7 +1141,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventory
 }
 
 // sub_140847f40  name: AutoRegisterCombatObject<CombatMagicCasterBoundItem>::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterCombatObject<CombatMagicCasterBoundItem>::`scalar deleting destructor', vtable sim 0.73)
-// sub_140847f40: IBSTCreator<CombatObject> scalar deleting dtor (vptr store, conditional sized delete of 8 bytes)
+// sub_140847f40: Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatMagicCasterBoundItem(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140847f40);
     // Store the vtable pointer first; the deleting path below frees the 8-byte object.
@@ -1154,7 +1154,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatMagicCast
 }
 
 // sub_1408484c0  name: AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemMagic,CombatMagicCasterBoundItem> >::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemMagic,CombatMagicCasterBoundItem> >::`scalar deleting destructor', vtable sim 0.73)
-// Scalar deleting dtor: set vtable, optionally free self (size 8), return self.
+// Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventoryItemMagic_CombatMagicCasterBoundItem(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1408484c0);
   // Vtable pointer is written first; the object is then freed only when bit 0 of flags is set.
@@ -1175,7 +1175,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventory
 }
 
 // sub_140848dc0  name: AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemStaff,CombatMagicCasterBoundItem> >::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemStaff,CombatMagicCasterBoundItem> >::`scalar deleting destructor', vtable sim 0.73)
-// sub_140848dc0: IBSTCreator<CombatObject> scalar deleting dtor (set vptr; if (flags&1) free(this, 8)).
+// sub_140848dc0: Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventoryItemStaff_CombatMagicCasterBoundItem(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140848dc0);
     *(void**)this = IBSTCreator_CombatObject_vftable;
@@ -1185,7 +1185,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventory
 }
 
 // sub_1408492e0  name: AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemPotion,CombatMagicCasterBoundItem> >::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemPotion,CombatMagicCasterBoundItem> >::`scalar deleting destructor', vtable sim 0.73)
-// IBSTCreator<CombatObject> scalar deleting dtor: set vtable, optional sized free(this, 8).
+// Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventoryItemPotion_CombatMagicCasterBoundItem(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1408492e0);
     *((void**)this) = IBSTCreator_CombatObject_vftable;
@@ -1196,7 +1196,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventory
 }
 
 // sub_1408497c0  name: AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterBoundItem> >::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterBoundItem> >::`scalar deleting destructor', vtable sim 0.73)
-// sub_1408497c0: IBSTCreator<CombatObject> scalar deleting dtor (vptr store; if (flags&1) free(this,8); return this)
+// sub_1408497c0: Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventoryItemScroll_CombatMagicCasterBoundItem(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1408497c0);
     *(void**)this = IBSTCreator_CombatObject_vftable;
@@ -1255,7 +1255,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventory
 }
 
 // sub_14084a080  name: AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterArmor> >::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterArmor> >::`scalar deleting destructor', vtable sim 0.73)
-// IBSTCreator<CombatObject> scalar deleting dtor: set vtable, conditionally sized-delete (8 bytes), return this.
+// Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventoryItemScroll_CombatMagicCasterArmor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(14084a080);
   *((void**)this) = IBSTCreator_CombatObject_vftable;
@@ -1265,7 +1265,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventory
 }
 
 // sub_14084a260  name: AutoRegisterCombatObject<CombatMagicCasterTargetEffect>::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterCombatObject<CombatMagicCasterTargetEffect>::`scalar deleting destructor', vtable sim 0.73)
-// sub_14084a260: IBSTCreator<CombatObject> scalar deleting dtor (set vptr; if (flags&1) free(this, 8); return this)
+// sub_14084a260: Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatMagicCasterTargetEffect(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14084a260);
   *(void**)this = IBSTCreator_CombatObject_vftable;
@@ -1275,7 +1275,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatMagicCast
 }
 
 // sub_14084a3c0  name: AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemMagic,CombatMagicCasterTargetEffect> >::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemMagic,CombatMagicCasterTargetEffect> >::`scalar deleting destructor', vtable sim 0.73)
-// sub_14084a3c0: IBSTCreator<CombatObject> scalar deleting dtor (sets vtable, frees with size 8 if flags&1).
+// sub_14084a3c0: Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatInventoryItemMagic_CombatMagicCasterTargetEffect(unsigned int flags) {
     SKD_FN(14084a3c0);
     *((void**)this) = IBSTCreator_CombatObject_vftable;
@@ -1438,7 +1438,7 @@ unsigned long long* AutoRegisterCombatObject::CombatBehaviorSet() {
 }
 
 // sub_140858450  name: AutoRegisterCombatObject<CombatTargetLocation>::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterCombatObject<CombatTargetLocation>::`scalar deleting destructor', vtable sim 0.73)
-// IBSTCreator<CombatObject> scalar deleting dtor: set vtable, free (size 8) if flag bit0.
+// Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatTargetLocation(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140858450);
     *((void**)this) = IBSTCreator_CombatObject_vftable;
@@ -1448,7 +1448,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatTargetLoc
 }
 
 // sub_140858620  name: AutoRegisterCombatObject<CombatTargetLocationSearch>::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterCombatObject<CombatTargetLocationSearch>::`scalar deleting destructor', vtable sim 0.73)
-// IBSTCreator<CombatObject> scalar deleting dtor: set vtable, conditionally free (size 8).
+// Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatTargetLocationSearch(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140858620);
   *(char**)this = IBSTCreator_CombatObject_vftable;
@@ -1458,7 +1458,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatTargetLoc
 }
 
 // sub_140858780  name: AutoRegisterCombatObject<CombatTargetLocationSearchResult>::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterCombatObject<CombatTargetLocationSearchResult>::`scalar deleting destructor', vtable sim 0.73)
-// IBSTCreator<CombatObject> scalar deleting dtor: set vtable, optionally free (size 8).
+// Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatTargetLocationSearchResult(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140858780);
     *((void**)this) = IBSTCreator_CombatObject_vftable;
@@ -1477,7 +1477,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatPathingGo
 }
 
 // sub_140862dc0  name: AutoRegisterCombatObject<CombatTargetSelectorStandard>::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterCombatObject<CombatTargetSelectorStandard>::`scalar deleting destructor', vtable sim 0.73)
-// Scalar deleting dtor for IBSTCreator<CombatObject>: set vtable, conditionally free (size 8), return this.
+// Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatTargetSelectorStandard(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140862dc0);
     *(void**)this = IBSTCreator_CombatObject_vftable;
@@ -1488,7 +1488,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatTargetSel
 }
 
 // sub_140862f20  name: AutoRegisterCombatObject<CombatTargetSelectorFixed>::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterCombatObject<CombatTargetSelectorFixed>::`scalar deleting destructor', vtable sim 0.73)
-// sub_140862f20: IBSTCreator<CombatObject> scalar deleting dtor (sets vptr; if (flags&1) free(this, 8)); returns this
+// sub_140862f20: Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatTargetSelectorFixed(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140862f20);
     *(void**)this = IBSTCreator_CombatObject_vftable;
@@ -1509,7 +1509,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatThreat(un
 }
 
 // sub_14088f830  name: AutoRegisterCombatObject<CombatPathT<CombatPathRequestGeneric<CombatPathingGoalPolicyFindAttackLocation,CombatPathingSearchPolicyStandard>,CombatPathDestinationNone> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
-// sub_14088f830: IBSTCreator<CombatObject> scalar deleting dtor (vtable store, optional free of 8-byte object)
+// sub_14088f830: Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatPathingGoalPolicyFindAttackLocation(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(14088f830);
   *((void**)this) = IBSTCreator_CombatObject_vftable;
@@ -1539,7 +1539,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatPathingGo
 }
 
 // sub_14089b8c0  name: AutoRegisterCombatObject<CombatFlankingSearchData>::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterCombatObject<CombatFlankingSearchData>::`scalar deleting destructor', vtable sim 0.73)
-// sub_14089b8c0: IBSTCreator<CombatObject> scalar deleting dtor (vtable store, conditional free of size 8)
+// sub_14089b8c0: Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatFlankingSearchData(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(14089b8c0);
     // Store the vtable pointer first; the free below is conditional on bit 0 of the flags.
@@ -1550,7 +1550,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatFlankingS
 }
 
 // sub_1408a25c0  name: AutoRegisterCombatObject<CombatPathT<CombatPathRequestGeneric<CombatPathingGoalPolicyFindHideCover,CombatPathingSearchPolicyStandard>,CombatPathDestinationNone> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
-// sub_1408a25c0: IBSTCreator<CombatObject> scalar deleting dtor (set vptr; if (flags&1) free(this))
+// sub_1408a25c0: Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatPathingGoalPolicyFindHideCover(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1408a25c0);
     // Reset the vtable pointer to this class's vtable before the optional free.
@@ -1561,7 +1561,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatPathingGo
 }
 
 // sub_1408a4220  name: AutoRegisterCombatObject<CombatPathT<CombatPathRequestGeneric<CombatPathingGoalPolicyFlee,CombatPathingSearchPolicyStandard>,CombatPathDestinationNone> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
-// sub_1408a4220: IBSTCreator<CombatObject> scalar deleting dtor (vtable store, optional free(this, 8))
+// sub_1408a4220: Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatPathingGoalPolicyFlee(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1408a4220);
   *(void**)this = IBSTCreator_CombatObject_vftable;
@@ -1570,7 +1570,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatPathingGo
 }
 
 // sub_1408aebd0  name: AutoRegisterCombatObject<DiveBombSpeedController>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
-// sub_1408aebd0: scalar deleting dtor for IBSTCreator<CombatObject>; sets vptr, frees if flags&1, returns this.
+// sub_1408aebd0: Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_DiveBombSpeedController(unsigned int flags) {
     SKD_FN(1408aebd0);
     *(void**)this = IBSTCreator_CombatObject_vftable;
@@ -1580,7 +1580,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_DiveBombSpeedCo
 }
 
 // sub_1408bdac0  name: AutoRegisterCombatObject<CombatPathT<CombatPathRequestGeneric<CombatPathingGoalPolicyReturnToCombatArea,CombatPathingSearchPolicyStandard>,CombatPathDestinationLocation> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
-// Scalar deleting dtor for IBSTCreator<CombatObject>: set vtable, conditionally free (size 8), return this.
+// Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatPathingGoalPolicyReturnToCombatArea(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1408bdac0);
   *(char**)this = IBSTCreator_CombatObject_vftable;
@@ -1590,7 +1590,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatPathingGo
 }
 
 // sub_1408bf8d0  name: AutoRegisterCombatObject<CombatPathT<CombatPathRequestGeneric<CombatPathingGoalPolicyExitWater,CombatPathingSearchPolicyStandard>,CombatPathDestinationNone> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
-// Sets IBSTCreator<CombatObject> vtable on this; if (flags & 1) calls sub_1415a743c(this, 8); returns this.
+// Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatPathingGoalPolicyExitWater(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1408bf8d0);
     *((void**)this) = IBSTCreator_CombatObject_vftable;
@@ -1600,7 +1600,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatPathingGo
 }
 
 // sub_1408bfa80  name: AutoRegisterCombatObject<CombatDisableActionController>::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterCombatObject<CombatDisableActionController>::`scalar deleting destructor', vtable sim 0.73)
-// sub_1408bfa80: IBSTCreator<CombatObject> scalar deleting dtor (vptr store, optional free with size 8)
+// sub_1408bfa80: Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatDisableActionController(unsigned int flag) {
     SKD_FN(1408bfa80);
   *((void**)this) = IBSTCreator_CombatObject_vftable;
@@ -1610,7 +1610,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatDisableAc
 }
 
 // sub_1408cbed0  name: AutoRegisterCombatObject<CombatPathT<CombatPathRequestGeneric<CombatPathingGoalPolicySearch,CombatPathingSearchPolicyStandard>,CombatPathDestinationNone> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
-// sub_1408cbed0: IBSTCreator<CombatObject> scalar deleting dtor (vptr store, conditional sized free)
+// sub_1408cbed0: Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatPathingGoalPolicySearch(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1408cbed0);
     *(void**)this = IBSTCreator_CombatObject_vftable;
@@ -1621,7 +1621,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatPathingGo
 }
 
 // sub_1408cc4f0  name: AutoRegisterCombatObject<CombatPathT<CombatPathRequestGeneric<CombatPathingGoalPolicySearchWander,CombatPathingSearchPolicyStandard>,CombatPathDestinationNone> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
-// sub_1408cc4f0: IBSTCreator<CombatObject> scalar deleting dtor (vtable store, optional free of 8-byte block).
+// sub_1408cc4f0: Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatPathingGoalPolicySearchWander(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1408cc4f0);
     // Store the IBSTCreator vtable pointer into the object's first slot.
@@ -1644,7 +1644,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatPathingGo
 }
 
 // sub_1408e69a0  name: AutoRegisterCombatObject<CombatPathingDebugData>::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterCombatObject<CombatPathingDebugData>::`scalar deleting destructor', vtable sim 0.73)
-// sub_1408e69a0: IBSTCreator<CombatObject> scalar deleting dtor (vptr store, optional free of 8 bytes, return this)
+// sub_1408e69a0: Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatPathingDebugData(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1408e69a0);
   *(char**)this = IBSTCreator_CombatObject_vftable;
@@ -1654,7 +1654,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatPathingDe
 }
 
 // sub_1408e8d60  name: AutoRegisterCombatObject<CombatPathT<CombatPathRequestStandard,CombatPathDestinationLocation> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
-// IBSTCreator<CombatObject> scalar deleting dtor: set vtable, optional free (flag bit 0), return this.
+// Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatPathRequestStandard_CombatPathDestinationLocation(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1408e8d60);
     *((void**)this) = IBSTCreator_CombatObject_vftable;
@@ -1665,7 +1665,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatPathReque
 }
 
 // sub_1408e8f10  name: AutoRegisterCombatObject<CombatPathT<CombatPathRequestStandard,CombatPathDestinationRef> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
-// sub_1408e8f10: IBSTCreator<CombatObject> scalar deleting dtor (vtable store, conditional free, returns this)
+// sub_1408e8f10: Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatPathRequestStandard_CombatPathDestinationRef(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1408e8f10);
   *(void**)this = IBSTCreator_CombatObject_vftable;
@@ -1675,7 +1675,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatPathReque
 }
 
 // sub_1408e90c0  name: AutoRegisterCombatObject<CombatPathT<CombatPathRequestMultiGoal,CombatPathDestinationLocations> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
-// sub_1408e90c0: IBSTCreator<CombatObject> scalar deleting dtor (vtable store, optional free of 8 bytes)
+// sub_1408e90c0: Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatPathRequestMultiGoal_CombatPathDestinationLocations(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1408e90c0);
     // Store the vtable pointer first, then free the object only when bit 0 (delete flag) is set.
@@ -1697,7 +1697,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatPathReque
 }
 
 // sub_1408e9400  name: AutoRegisterCombatObject<CombatPathT<CombatPathRequestWeightedMultiGoal,CombatPathDestinationLocations> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
-// Scalar deleting dtor for IBSTCreator<CombatObject>: set vptr, optionally free (size 8), return this.
+// Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatPathRequestWeightedMultiGoal_CombatPathDestinationLocations(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1408e9400);
   *(void**)this = IBSTCreator_CombatObject_vftable;
@@ -1707,7 +1707,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatPathReque
 }
 
 // sub_1408e9590  name: AutoRegisterCombatObject<CombatPathT<CombatPathRequestWeightedMultiGoal,CombatPathDestinationRefs> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
-// Scalar deleting dtor for IBSTCreator<CombatObject>: set vptr, optionally free(this, 8), return this.
+// Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1408e9590);
   *((void**)this) = IBSTCreator_CombatObject_vftable;
@@ -1727,7 +1727,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatPathReque
 }
 
 // sub_1408e98f0  name: AutoRegisterCombatObject<CombatPathT<CombatPathRequestRotatePath,CombatPathDestinationLocation> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
-// sub_1408e98f0: CombatObject scalar deleting dtor (vptr store, conditional free of size 8, return this)
+// sub_1408e98f0: Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatPathRequestRotatePath(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1408e98f0);
   *(char**)this = IBSTCreator_CombatObject_vftable;
@@ -1737,7 +1737,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatPathReque
 }
 
 // sub_1408e9ac0  name: AutoRegisterCombatObject<CombatPathT<CombatPathRequestFlight,CombatPathDestinationLocation> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
-// IBSTCreator<CombatObject> deleting-dtor thunk: set vptr, conditionally free (size 8), return this
+// Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatPathRequestFlight_CombatPathDestinationLocation(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1408e9ac0);
     *((void**)this) = IBSTCreator_CombatObject_vftable;
@@ -1748,7 +1748,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatPathReque
 }
 
 // sub_1408e9ca0  name: AutoRegisterCombatObject<CombatPathT<CombatPathRequestFlight,CombatPathDestinationRef> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
-// IBSTCreator<CombatObject> scalar deleting dtor: set vptr, free (sized 8) if flag bit 0.
+// Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatPathRequestFlight_CombatPathDestinationRef(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1408e9ca0);
     *(void**)this = IBSTCreator_CombatObject_vftable;
@@ -1770,7 +1770,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatPathReque
 }
 
 // sub_1408ea040  name: AutoRegisterCombatObject<CombatPathT<CombatPathRequestLanding,CombatPathDestinationLocation> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
-// sub_1408ea040: scalar deleting dtor for IBSTCreator<CombatObject>; sets vtable, frees with size 8 if flag bit0.
+// sub_1408ea040: Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatPathRequestLanding(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1408ea040);
     // Install the IBSTCreator<CombatObject> vtable before any free.
@@ -1781,7 +1781,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatPathReque
 }
 
 // sub_1408ea1c0  name: AutoRegisterCombatObject<CombatPathT<CombatPathRequestHover,CombatPathDestinationNone> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
-// Scalar deleting dtor for IBSTCreator<CombatObject>: set vptr, conditionally free (size 8), return this.
+// Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatPathRequestHover(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1408ea1c0);
   *((void**)this) = IBSTCreator_CombatObject_vftable;
@@ -1792,7 +1792,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatPathReque
 }
 
 // sub_1408ea340  name: AutoRegisterCombatObject<CombatPathT<CombatPathRequestFlyingAttack,CombatPathDestinationNone> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
-// sub_1408ea340: IBSTCreator<CombatObject> scalar deleting dtor (set vtable; if flag&1 free(this,8); return this)
+// sub_1408ea340: Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatPathRequestFlyingAttack(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1408ea340);
   *((void**)this) = IBSTCreator_CombatObject_vftable;
@@ -1802,7 +1802,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatPathReque
 }
 
 // sub_1408ea4a0  name: AutoRegisterCombatObject<CombatApproachTargetSpeedController>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
-// sub_1408ea4a0: scalar deleting dtor for IBSTCreator<CombatObject>; sets vptr, conditionally frees (size 8).
+// sub_1408ea4a0: Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatApproachTargetSpeedController(unsigned int freeFlag /* src: GUESS (high) */) {
     SKD_FN(1408ea4a0);
   *((void**)this) = IBSTCreator_CombatObject_vftable;
@@ -1813,7 +1813,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatApproachT
 }
 
 // sub_1408ec9d0  name: AutoRegisterCombatObject<CombatPathT<CombatPathRequestGeneric<CombatPathingGoalPolicyRetreat,CombatPathingSearchPolicyStandard>,CombatPathDestinationNone> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
-// sub_1408ec9d0: scalar deleting dtor for IBSTCreator<CombatObject> (vtbl store, optional sized free of 8 bytes)
+// sub_1408ec9d0: Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCombatObject* AutoRegisterCombatObject::DeletingDtor_CombatPathingGoalPolicyRetreat(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1408ec9d0);
     // Reset the vtable pointer to the IBSTCreator<CombatObject> table before freeing.

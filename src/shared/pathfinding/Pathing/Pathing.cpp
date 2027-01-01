@@ -498,7 +498,6 @@ bool Pathing::IsCloseTo(float* loc1 /* src: GUESS (high) COMMONLIB a_loc1 */, ch
 }
 
 // sub_1404da7d0  name: Pathing::FindConnectedNavmeshesForLocation  // src: LE_MAP (?FindConnectedNavmeshesForLocation@Pathing@@UBEXAAVBSPathingLocation@@MAAV?$BSScrapArray@V?$BSTSmartPointer@VBSNavmesh@@UBSTSmartPointerIntrusiveRefCount@@@@@@@Z, pair by vtable; the FO4 pair, by vtable, has the same name; CommonLib: Pathing::FindConnectedNavmeshesForLocation5)
-// sub_1404da7d0: cloned from sub_1404da740 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_1404da7d0: build a +/-radius float AABB around (x,y) and forward to sub_1404dd310 if sub_1411b70b0 succeeds
 // body: MUDCRAB (unmapped/support/Function_4da7d0.cpp)
 void Pathing::FindConnectedNavmeshesForLocation5(char* location /* src: GUESS (medium) */, float radius /* src: GUESS (medium) */, long long navMeshesOut /* src: GUESS (medium) */) {
@@ -527,7 +526,6 @@ struct Vec3_1404da8f0 {
 }
 
 // sub_1404da8f0  name: Pathing::FindConnectedNavmeshesForLocation  // src: LE_MAP (?FindConnectedNavmeshesForLocation@Pathing@@UBEXAAVBSPathingLocation@@MAAV?$BSScrapArray@PBVBSNavmeshInfo@@@@@Z, pair by vtable; the FO4 pair, by vtable, has the same name; CommonLib: Pathing::FindConnectedNavmeshesForLocation3)
-// sub_1404da8f0: cloned from sub_1404da740 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_1404da8f0: build a +/-radius float AABB around (x,y) and forward to sub_1404dd710 if sub_1411b70b0 succeeds
 // body: MUDCRAB (unmapped/support/Function_4da8f0.cpp)
 void Pathing::FindConnectedNavmeshesForLocation3(char* location /* src: GUESS (medium) */, float radius /* src: GUESS (high) */, long long navMeshesOut /* src: GUESS (medium) */) {

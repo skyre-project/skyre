@@ -590,7 +590,6 @@ struct Container {
 }
 
 // sub_14050abd0  name: BGSDistantTreeBlock::BGSDistantTreeBlock  // src: FO4_PDB (order: between 14050aab0 and 14050b050; bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 127, here 148)
-// sub_14050abd0: ctor-style init of object at a1 (two sub-ctors, field stores, sets global from a3); returns a1.
 BGSDistantTreeBlock* BGSDistantTreeBlock::Construct(Opaque_14050abd0_node* node /* src: GUESS (medium) */, int value /* src: GUESS (medium) */) {
     SKD_FN(14050abd0);
     BGSDistantTreeBlock* const self = this;  // src: GUESS (high)

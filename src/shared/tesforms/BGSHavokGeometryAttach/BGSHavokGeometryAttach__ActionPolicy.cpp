@@ -7,7 +7,7 @@ extern "C" char DAT_1417fca20[];
 extern "C" void operator_delete_sized(void**, unsigned long long);  // 1415a743c
 
 // sub_1401f7b90  name: BGSHavokGeometryAttach::ActionPolicy::`scalar deleting destructor'  // src: LE_MAP (??_GActionPolicy@BGSHavokGeometryAttach@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSHavokGeometryAttach::ActionPolicy)
-// ActionPolicy scalar deleting dtor: set vptr, conditionally free (flags & 1), return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BGSHavokGeometryAttach__ActionPolicy* BGSHavokGeometryAttach__ActionPolicy::Destruct_1401f7b90(char flags) {
     SKD_FN(1401f7b90);
     *((void**)this) = BGSHavokGeometryAttach_ActionPolicy_vftable;

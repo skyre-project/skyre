@@ -211,7 +211,6 @@ static_assert(offsetof(BGSSoundCategory, flags) == kPartOffset + offsetof(SoundC
 static_assert(offsetof(BGSSoundCategory, volumeMult) == kPartOffset + offsetof(SoundCategoryPart, volume), "volume");
 
 // sub_140329260  name: BGSSoundCategory::BGSSoundCategory  // src: LE_MAP (??0BGSSoundCategory@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_140329260: BGSSoundCategory constructor
 void* BGSSoundCategory::Construct() {
     SKD_FN(140329260);
     __assume(this != nullptr);
@@ -458,7 +457,7 @@ bool BGSSoundCategory::CategoryMute_140329a30() {
 }
 
 // sub_140329d50  name: BGSSoundCategory::~BGSSoundCategory  // src: COMMONLIB (vtable slot 0x0: ~BGSSoundCategory() override)
-// sub_140329d50: BGSSoundCategory-style scalar deleting dtor (vptr writes, base teardown, sized delete when a2&1).
+// sub_140329d50: Destroys the object; the caller's flag says whether its memory is freed too.
 BGSSoundCategory* BGSSoundCategory::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140329d50);
     (*(void**)this) = BGSSoundCategory_vftable;

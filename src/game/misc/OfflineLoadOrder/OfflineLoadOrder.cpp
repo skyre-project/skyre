@@ -527,7 +527,6 @@ __int64 OfflineLoadOrder::Update(float delta /* src: GUESS (low) (passed to ever
 }
 
 // sub_1415e0550  name: OfflineLoadOrder::~OfflineLoadOrder  // src: GUESS (confidence: high) (resets vtable to DAT_141b58ea0, releases the +0x98 array, then tail-calls base dtor sub_1415e7980)
-// sub_1415e0550: OfflineLoadOrder dtor body; releases +0x98 array then tail-calls base dtor
 void OfflineLoadOrder::Destruct() {
     SKD_FN(1415e0550);
     *(char**)this = OfflineLoadOrder_vftable;
@@ -554,7 +553,6 @@ void OfflineLoadOrder::Destruct() {
 
 // sub_1415e0610  name: OfflineLoadOrder::OfflineLoadOrder  // src: GUESS (confidence: high) (writes vtable into self, builds child widgets, registers event handlers; folder class constructor)
 // locals: src: GUESS (confidence: medium) (named from their use)
-// sub_1415e0610: OfflineLoadOrder constructor
 OfflineLoadOrder* OfflineLoadOrder::Construct() {
     SKD_FN(1415e0610);
     unsigned char uninit_byte = (unsigned char)(uintptr_t)this;

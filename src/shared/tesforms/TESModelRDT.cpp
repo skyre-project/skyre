@@ -5,7 +5,7 @@
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
 // sub_1401dfd40  name: TESModelRDT::~TESModelRDT  // src: COMMONLIB (vtable slot 0x0: ~TESModelRDT() override)
-// sub_1401dfd40: scalar deleting destructor (base dtor, conditional sized delete of 0x28 bytes), returns this
+// sub_1401dfd40: Destroys the object; the caller's flag says whether its memory is freed too.
 TESModelRDT* TESModelRDT::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1401dfd40);
     this->Destruct();

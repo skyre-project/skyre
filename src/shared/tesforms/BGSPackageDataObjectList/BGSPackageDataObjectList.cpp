@@ -484,7 +484,6 @@ BGSPackageDataObjectList* BGSPackageDataObjectList::DeletingDtor(unsigned int fl
 }
 
 // sub_1404531c0  name: BGSPackageDataObjectList::BGSPackageDataObjectList  // src: GUESS (confidence: low) (constructor chain assigns several vtables, inits members at +0x10/+0x20, returns final vtable; class)
-// BGSPackageDataObjectList-style ctor: sets vtables, inits member at +0x20 and +0x10, returns IAIWorldLocationHandle vtable.
 void** BGSPackageDataObjectList::Construct_1404531c0() {
     SKD_FN(1404531c0);
     // Vtable pointers are written in stages; the last assignment wins.

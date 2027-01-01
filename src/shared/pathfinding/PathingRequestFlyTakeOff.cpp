@@ -14,7 +14,6 @@ extern "C" void PathingRequest_dtor(PathingRequest* obj /* src: GUESS (low) */);
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_1404f7880  name: PathingRequestFlyTakeOff::PathingRequestFlyTakeOff  // src: LE_MAP (??0PathingRequestFlyTakeOff@@QAE@XZ, matched within its source file (tools: small pool), confidence: medium: score 11.3, gap 11.3)
-// sub_1404f7880 -- base ctor call, then install the class vtable; returns self.
 PathingRequestFlyTakeOff* PathingRequestFlyTakeOff::Construct_1404f7880() {
     SKD_FN(1404f7880);
     this->Construct_1404f5230();
@@ -23,7 +22,6 @@ PathingRequestFlyTakeOff* PathingRequestFlyTakeOff::Construct_1404f7880() {
 }
 
 // sub_1404f78b0  name: PathingRequestFlyTakeOff::PathingRequestFlyTakeOff  // src: GUESS (confidence: high) (calls base ctor, stores the FlyTakeOff vtable into self, returns this)
-// sub_1404f78b0: PathingRequestFlyTakeOff ctor (base ctor call, then vptr store, returns this)
 PathingRequestFlyTakeOff* PathingRequestFlyTakeOff::Construct_1404f78b0(PathingRequestFlyOrbit* arRequest /* name src: FO4_PDB */) {
     SKD_FN(1404f78b0);
     this->Construct_1404f5290(arRequest);  // src: GUESS (low)
@@ -43,7 +41,7 @@ unsigned int PathingRequestFlyTakeOff::GetType_1404f7920() {
 }
 
 // sub_1404f79d0  name: PathingRequestFlyTakeOff::~PathingRequestFlyTakeOff  // src: GUESS (confidence: high) (vtable slot 0 of PathingRequestFlyTakeOff; calls base dtor then frees 0x128 bytes when flags&1)
-// sub_1404f79d0: calls sub_1404e3290(this); if (flags & 1) releases 0x128 bytes via sub_1415a743c; returns this.
+// sub_1404f79d0: Destroys the object; the caller's flag says whether its memory is freed too.
 PathingRequestFlyTakeOff* PathingRequestFlyTakeOff::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1404f79d0);
     PathingRequest_dtor(this);  // src: GUESS (low)

@@ -209,7 +209,7 @@ unsigned BSEffectShaderMaterial::ComputeCRC32(int flags /* src: GUESS (low) */) 
 }
 
 // sub_141556630  name: BSEffectShaderMaterial::~BSEffectShaderMaterial  // src: COMMONLIB (vtable slot 0x0: ~BSEffectShaderMaterial() override)
-// Scalar deleting dtor wrapper: base teardown, optional sized free (size 0x88), returns this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BSEffectShaderMaterial* BSEffectShaderMaterial::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(141556630);
     this->Destruct();

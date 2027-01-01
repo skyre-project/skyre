@@ -384,7 +384,6 @@ struct Provider_14092b7f0 {
 }
 
 // sub_14092a530  name: DialogueMenu::~DialogueMenu  // src: GUESS (confidence: medium) (writes the vtable of this class and doesn't return this, so a destructor, goes on to the base's)
-// sub_14092a530: DialogueMenu-style ctor; sets vptrs, runs two member inits, tail-calls base ctor.
 void DialogueMenu::Construct_14092a530() {
     SKD_FN(14092a530);
     (*(void**)this) = DialogueMenu_vftable;

@@ -12,7 +12,7 @@ extern "C" char DAT_1417ea0f8[];
 extern "C" char DAT_1417e5f20[];
 
 // sub_14017da30  name: ExtraSavedAnimation::~ExtraSavedAnimation  // src: COMMONLIB (vtable slot 0x0: virtual ~ExtraSavedAnimation())
-// sub_14017da30: calls sub_140184f80; if (flag & 1) calls sub_1415a743c(a1, 0x18); returns a1.
+// sub_14017da30: Destroys the object; the caller's flag says whether its memory is freed too.
 void* ExtraSavedAnimation::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14017da30);
     ExtraSavedAnimation* self /* src: GUESS (high) */ = this;

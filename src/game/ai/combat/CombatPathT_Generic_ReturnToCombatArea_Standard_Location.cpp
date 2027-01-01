@@ -132,7 +132,6 @@ long long CombatPathT_Generic_ReturnToCombatArea_Standard_Location::SaveGame_140
     return CombatPathDestinationLocation_SaveGame((char*)&this->destinationLocation, buffer);
 }
 // sub_1408c04a0  name: CombatPathT<CombatPathRequestGeneric<CombatPathingGoalPolicyReturnToCombatArea,CombatPathingSearchPolicyStandard>,CombatPathDestinationLocation>::StartRequest  // src: LE_MAP (by vtable slot, confidence: high: slot 0x9 of CombatPath; the LE vtable of the class has the same number of slots and this function there; 6 of 6 other sourced functions in this slot have the name)
-// sub_1408c04a0: cloned from sub_1408940d0 (same instruction shape; address references re-pointed by shapeclone.py)
 unsigned int CombatPathT_Generic_ReturnToCombatArea_Standard_Location::RefreshTargetObject() {
     SKD_FN(1408c04a0);
     ObjRel g;

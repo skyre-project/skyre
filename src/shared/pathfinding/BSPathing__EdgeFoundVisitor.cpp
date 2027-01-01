@@ -25,7 +25,7 @@ void BSPathing__EdgeFoundVisitor::Destruct_1411c4c80() {
 }
 
 // sub_1411c5360  name: BSPathing::EdgeFoundVisitor::`scalar deleting destructor'  // src: FO4_PDB (BSPathing::EdgeFoundVisitor::`scalar deleting destructor', vtable sim 0.73)
-// sub_1411c5360: BSPathing::EdgeFoundVisitor scalar deleting dtor (vptr store; if (flags&1) free(this, 8); return this)
+// sub_1411c5360: Destroys the object; the caller's flag says whether its memory is freed too.
 BSPathing__EdgeFoundVisitor* BSPathing__EdgeFoundVisitor::Destruct_1411c5360(char flags /* src: GUESS (medium) */) {
     SKD_FN(1411c5360);
     *(char**)this = BSPathing_EdgeFoundVisitor_vftable;  // store vtable pointer
@@ -35,7 +35,7 @@ BSPathing__EdgeFoundVisitor* BSPathing__EdgeFoundVisitor::Destruct_1411c5360(cha
 }
 
 // sub_1411c5390  name: BSPathing::EdgeFoundVisitor::~EdgeFoundVisitor  // src: EXE (RTTI BSPathing::EdgeFoundVisitor; scalar deleting destructor stores vtbl_141abc988)
-// BSPathing::EdgeFoundVisitor scalar deleting dtor: set vptr, optionally sized-free this (0x48).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 _A0x6854232c__FindClosestOpenEdgeFunctor* BSPathing__EdgeFoundVisitor::Destruct_1411c5390(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1411c5390);
     _A0x6854232c__FindClosestOpenEdgeFunctor* self /* src: GUESS (high) */ = (_A0x6854232c__FindClosestOpenEdgeFunctor*)this;

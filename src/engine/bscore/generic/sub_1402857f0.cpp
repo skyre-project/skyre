@@ -4,7 +4,7 @@
 extern "C" char DAT_1418185d0[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
-// IFadeDoneCallback scalar deleting destructor: set vtable, optionally free (size 0x20), return this
+// Destroys the object; the caller's flag says whether its memory is freed too.
 extern "C" _A0x228dd50f__NormalDoorFadeCallback* sub_1402857f0(_A0x228dd50f__NormalDoorFadeCallback* self /* src: GUESS (high) */, char flags /* src: GUESS (medium) */) {
     *(void**)self = IFadeDoneCallback_vftable;
     // bit 0 of flags requests the free of the 0x20-byte object

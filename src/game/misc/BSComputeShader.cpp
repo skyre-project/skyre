@@ -130,7 +130,7 @@ void BSComputeShader::ReloadShaders(BSIStream* a_stream /* src: COMMONLIB (vtabl
 }
 
 // sub_14158a180  name: BSComputeShader::~BSComputeShader  // src: COMMONLIB (vtable slot 0x0: ~BSComputeShader() override)
-// BSComputeShader scalar deleting dtor (sub_14158a180)
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BSComputeShader* BSComputeShader::DeletingDtor(unsigned int freeMemory /* src: GUESS (high) */) {
     SKD_FN(14158a180);
     void** self /* src: GUESS (high) */ = (void**)this;
@@ -149,7 +149,6 @@ BSComputeShader* BSComputeShader::DeletingDtor(unsigned int freeMemory /* src: G
 }
 
 // sub_141589c90  name: BSComputeShader::~BSComputeShader  // src: FO4_PDB (??1BSComputeShader@@UEAA@XZ, best candidate within its source file (tools: small pool), confidence: medium: score 8.3, 6.1 above the next one)
-// sub_141589c90: BSComputeShader destructor (vtable reset, member releases, NiRefObject refcount decrement)
 void** BSComputeShader::Destruct_141589c90() {
     SKD_FN(141589c90);
     ((void**)this)[0] = BSComputeShader_vftable;

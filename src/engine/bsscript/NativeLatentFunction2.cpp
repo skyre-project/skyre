@@ -17,7 +17,7 @@ NativeLatentFunction2* NativeLatentFunction2::DeletingDtor_ScrollItem(unsigned i
 }
 
 // sub_140a33920  name: BSScript::NativeLatentFunction2<SpellItem,void,TESObjectREFR * __ptr64,TESObjectREFR * __ptr64>::`scalar deleting destructor'  // src: FO4_PDB (BSScript::NativeLatentFunction2<SpellItem,void,TESObjectREFR * __ptr64,TESObjectREFR * __ptr64>::`scalar deleting destructor', vtable sim 0.74)
-// Scalar deleting destructor: base dtor, optional sized free (0x58) when flags&1, returns this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 NativeLatentFunction2* NativeLatentFunction2::DeletingDtor_SpellItem(unsigned int flags) {
     SKD_FN(140a33920);
     return DeletingDestructor<script::NativeFunctionBase>(this, flags);
@@ -30,7 +30,7 @@ NativeLatentFunction2* NativeLatentFunction2::DeletingDtor_TESFaction(unsigned i
 }
 
 // sub_140a55f10  name: BSScript::NativeLatentFunction2<TESObjectREFR,TESObjectREFR * __ptr64,TESForm * __ptr64,unsigned int>::`scalar deleting destructor'  // src: FO4_PDB (BSScript::NativeLatentFunction2<TESObjectREFR,TESObjectREFR * __ptr64,TESForm * __ptr64,unsigned int>::`scalar deleting destructor', vtable sim 0.74)
-// sub_140a55f10: scalar deleting destructor (base dtor, optional sized free of 0x58-byte object), returns this
+// sub_140a55f10: Destroys the object; the caller's flag says whether its memory is freed too.
 NativeLatentFunction2* NativeLatentFunction2::DeletingDtor_TESObjectREFR_TESFormUInt_ToTESObjectREFR(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(140a55f10);
     return DeletingDestructor<script::NativeFunctionBase>(this, deleteFlags);
@@ -43,7 +43,7 @@ NativeLatentFunction2* NativeLatentFunction2::DeletingDtor_TESObjectREFR_UIntBoo
 }
 
 // sub_140a55f90  name: BSScript::NativeLatentFunction2<TESObjectREFR,void,TESObjectREFR *,BSFixedString const &>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BSScript::IFunction; 295 of 295 other sourced functions in this slot have the name)
-// sub_140a55f90: scalar deleting destructor (base dtor, then sized free if flags&1), returns this
+// sub_140a55f90: Destroys the object; the caller's flag says whether its memory is freed too.
 NativeLatentFunction2* NativeLatentFunction2::DeletingDtor_TESObjectREFR_TESObjectREFRString(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140a55f90);
     return DeletingDestructor<script::NativeFunctionBase>(this, flags);

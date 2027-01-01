@@ -11,7 +11,7 @@ extern "C" char vtbl_141b520e8[];
 extern "C" NiFile* BSFile_Close_beb50(BSFile* self);
 
 // sub_14159d3a0  name: BSSaveDataSystemUtilityFile::~BSSaveDataSystemUtilityFile  // src: GUESS (confidence: high) (calls a base cleanup then conditionally frees self with size 0xbd0, the scalar deleting-destructor p)
-// Calls sub_14159d290(self); if (flag & 1) sub_1415a743c(self, 0xbd0); returns self.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BSSaveDataSystemUtilityFile* BSSaveDataSystemUtilityFile::DeletingDtor(unsigned int flag /* src: GUESS (medium) */) {
     SKD_FN(14159d3a0);
     BSSaveDataSystemUtilityFile_dtor_9d290(this);
@@ -22,7 +22,6 @@ BSSaveDataSystemUtilityFile* BSSaveDataSystemUtilityFile::DeletingDtor(unsigned 
 }
 
 // sub_14159d290  name: BSSaveDataSystemUtilityFile::~BSSaveDataSystemUtilityFile  // src: GUESS (confidence: high) (resets vtable, nulls member pointers, tail-calls BSFile::~BSFile)
-// sub_14159d290: BSSaveDataSystemUtilityFile destructor
 NiFile* BSSaveDataSystemUtilityFile::Destruct_14159d290() {
     SKD_FN(14159d290);
     BSSaveDataSystemUtilityFile* self = this;

@@ -212,7 +212,6 @@ extern "C" int DAT_143351180;
 extern "C" char DAT_143351178[];
 
 // sub_141230990  name: MovementTweenerArbiter::MovementTweenerArbiter  // src: GUESS (confidence: high) (sets the class vtables on self, zero-inits its fields, and runs base and sub-object init; the atexit)
-// sub_141230990: MovementTweenerArbiter constructor
 MovementTweenerArbiter* MovementTweenerArbiter::Construct() {
     SKD_FN(141230990);
     ((MovementArbiter*)this)->Construct();

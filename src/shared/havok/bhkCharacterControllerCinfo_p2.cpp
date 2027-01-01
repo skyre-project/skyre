@@ -69,7 +69,7 @@ void bhkCharacterControllerCinfo::Destruct() {
 }
 
 // sub_141069710  name: bhkCharacterControllerCinfo::~bhkCharacterControllerCinfo  // src: GUESS (confidence: high) (sets vftable, releases ref fields and slot array, optional delete when flags&1, returns self)
-// bhkCharacterControllerCinfo destructor (releases ref fields at +0x38/+0x40/+0x48/+0x90, optional delete when flags&1)
+// Destroys the object; the caller's flag says whether its memory is freed too.
 bhkCharacterControllerCinfo* bhkCharacterControllerCinfo::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(141069710);
     (*(void**)this) = bhkCharacterControllerCinfo_vftable;

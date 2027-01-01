@@ -173,7 +173,6 @@ template <unsigned kInlineBytes> struct ConnectedNodes {
 }
 
 // sub_1404e5920  name: AStarSearch::~AStarSearch  // src: GUESS (confidence: medium) (resets vtable to class, frees owned buffer, then member and base cleanup calls)
-// AStarSearch<ParentSpaceNode,TeleportLink,1> dtor body: reset vtable, release owned buffer, then member/base cleanup.
 long long AStarSearch::Destruct_1404e5920() noexcept {
     SKD_FN(1404e5920);
     (*(void**)this) = (void*)AStarSearch_ParentSpaceNode_TeleportLink_1_vftable;
@@ -183,7 +182,6 @@ long long AStarSearch::Destruct_1404e5920() noexcept {
 }
 
 // sub_1404e8ee0  name: AStarSearch::AStarSearch  // src: GUESS (confidence: high) (Constructor-shaped: sets vtable, zeroes fields, memsets search block at +0x78, returns self)
-// sub_1404e8ee0: cloned from sub_1404eb9c0 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_1404e8ee0: AStarSearch<BSFastNavmeshTriLocation,void*,3> constructor (inits fields, memset 0xA0 at +0x78, sub_140ce0970 at +0x150)
 AStarSearch* AStarSearch::Construct_1404e8ee0() {
     SKD_FN(1404e8ee0);
@@ -212,7 +210,6 @@ AStarSearch* AStarSearch::Construct_1404e8ee0() {
 }
 
 // sub_1404e91f0  name: AStarSearch<BSFastNavmeshTriLocation,BSFastNavmeshEdgeHandle,3>::~AStarSearch<BSFastNavmeshTriLocation,BSFastNavmeshEdgeHandle,3>  // src: FO4_PDB (AStarSearch<BSFastNavmeshTriLocation,BSFastNavmeshEdgeHandle,3>::~AStarSearch<BSFastNavmeshTriLocation,BSFastNavmeshEdgeHandle,3>, confidence: high; stands at the same place in 4 paired functions; 5 neighbours of the same source file paired; size 1.2; callees same 1, other 0)
-// AStarSearch<BSFastNavmeshTriLocation,BSFastNavmeshEdgeHandle,3> teardown (sub_1404e91f0)
 long long AStarSearch::Destruct_1404e91f0() {
     SKD_FN(1404e91f0);
     (*(void**)this) = AStarSearch_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3_vftable;
@@ -232,7 +229,6 @@ long long AStarSearch::Destruct_1404e91f0() {
 }
 
 // sub_1404ebaa0  name: AStarSearch<BSFastNavmeshTriLocation,void * __ptr64,3>::~AStarSearch<BSFastNavmeshTriLocation,void * __ptr64,3>  // src: FO4_PDB (AStarSearch<BSFastNavmeshTriLocation,void * __ptr64,3>::~AStarSearch<BSFastNavmeshTriLocation,void * __ptr64,3>, confidence: medium; stands at the same place in 1 paired function; 6 neighbours of the same source file paired; size 1.2; callees same 2, other 0)
-// AStarSearch<BSFastNavmeshTriLocation,void*,3> dtor body: vtable reset, conditional teardown, base dtor tail call.
 void AStarSearch::Destruct_1404ebaa0() {
     SKD_FN(1404ebaa0);
     *(void**)this = AStarSearch_BSFastNavmeshTriLocation_void_Ptr_3_vftable;
@@ -250,7 +246,7 @@ void AStarSearch::Destruct_1404ebaa0() {
 }
 
 // sub_1404ebe90  name: AStarSearch<BSFastNavmeshTriLocation,void * __ptr64,3>::`scalar deleting destructor'  // src: FO4_PDB (AStarSearch<BSFastNavmeshTriLocation,void * __ptr64,3>::`scalar deleting destructor', vtable sim 0.74)
-// sub_1404ebe90: deleting-dtor style wrapper: run dtor sub_1404ebaa0, then sized free (0x160) if flag bit0 set; returns this.
+// sub_1404ebe90: Destroys the object; the caller's flag says whether its memory is freed too.
 AStarSearch* AStarSearch::DeletingDtor_BSFastNavmeshTriLocation_Void(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1404ebe90);
     // bit0 of flags requests the sized free after the destructor

@@ -299,7 +299,7 @@ void CombatBehaviorResource::ClearOwner(char* expectedKey /* src: GUESS (medium)
 }
 
 // sub_140872810  name: CombatBehaviorResource::`scalar deleting destructor'  // src: LE_MAP (??_GCombatBehaviorResource@@UAEPAXI@Z, matched by vtable slot 0x0 of CombatBehaviorResource)
-// CombatBehaviorResource dtor (vftable reset, member release, optional free of 0x58-byte object)
+// Destroys the object; the caller's flag says whether its memory is freed too.
 CombatBehaviorResource* CombatBehaviorResource::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140872810);
     (*(void**)this) = CombatBehaviorResource_vftable;
@@ -327,7 +327,6 @@ CombatBehaviorResource* CombatBehaviorResource::DeletingDtor(unsigned int flags 
 }
 
 // sub_140871650  name: CombatBehaviorResource::CombatBehaviorResource  // src: LE_MAP (??0CombatBehaviorResource@@QAE@PAVCombatBehaviorController@@ABVBSFixedString@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_140871650: CombatBehaviorResource constructor
 void* CombatBehaviorResource::Construct_140871650(char* owner /* src: GUESS (medium) */, void* const* fixedName /* src: GUESS (medium) */) {
     SKD_FN(140871650);
     CombatBehaviorResource_140871650* self = (CombatBehaviorResource_140871650*)this;

@@ -6,7 +6,7 @@ extern "C" char DAT_141985f58[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_140997210  name: IMapCameraCallbacks::~IMapCameraCallbacks  // src: COMMONLIB (vtable slot 0x2: virtual ~IMapCameraCallbacks())
-// sub_140997210: IMapCameraCallbacks scalar deleting dtor (vptr store; if (flags&1) free(this, 8)); returns this.
+// sub_140997210: Destroys the object; the caller's flag says whether its memory is freed too.
 IMapCameraCallbacks* IMapCameraCallbacks::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140997210);
     *(void**)this = IMapCameraCallbacks_vftable;

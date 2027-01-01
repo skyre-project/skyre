@@ -9,7 +9,7 @@ extern "C" void BSPathingRequest_dtor_ee600(BSNavmeshSearchFilters*);  // 1404ee
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_1404ee750  name: BSNavmeshSearchHideFilter::`scalar deleting destructor'  // src: LE_MAP (??_GBSNavmeshSearchHideFilter@@UAEPAXI@Z, API3 amb_w1 Haiku 5.5 pick c1 (vtable, matcher candidates, single-name LE address; class precision on held-out truth 588/588 with truth among candidates, 625/625 counting CommonLib-vs-LE naming differences))
-// sub_1404ee750: calls sub_1404ee600(this); if (flags & 1) calls sub_1415a743c(this, 0x1c8); returns this.
+// sub_1404ee750: Destroys the object; the caller's flag says whether its memory is freed too.
 BSNavmeshSearchHideFilter* BSNavmeshSearchHideFilter::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1404ee750);
     BSPathingRequest_dtor_ee600(this);

@@ -140,7 +140,6 @@ bhkSerializable* bhkGroupConstraint::GetOrCreateSerializable(bool* isNull /* src
 }
 
 // sub_1410b7460  name: bhkGroupConstraint::KillCinfo  // src: LE_MAP (by vtable slot, confidence: high: slot 0x2b of bhkSerializable; 4 of 4 other sourced functions in this slot have the name)
-// sub_1410b7460: cloned from sub_1410b8a30 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_1410b7460: TLS-tagged release of the object held at +0x18 (guarded by a2), then clear +0x18.
 void bhkGroupConstraint::KillCinfo(bool guard /* src: GUESS (medium) */) {
     SKD_FN(1410b7460);

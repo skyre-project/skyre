@@ -110,7 +110,7 @@ BSImagespaceShaderFXAA* BSImagespaceShaderFXAA::Construct() {
 }
 
 // sub_141508380  name: BSImagespaceShaderFXAA::`scalar deleting destructor'  // src: FO4_PDB (BSImagespaceShaderFXAA::`scalar deleting destructor', vtinherit sim 0.73)
-// sub_141508380: tears down this+0x1A8 and this, conditionally frees (size 0x228) if flag bit0 set; returns this.
+// sub_141508380: Destroys the object; the caller's flag says whether its memory is freed too.
 BSImagespaceShaderFXAA* BSImagespaceShaderFXAA::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(141508380);
     ImageSpaceShaderParam_dtor_2aeb0((ImageSpaceShaderParam*)&this->shaderParam[0]);

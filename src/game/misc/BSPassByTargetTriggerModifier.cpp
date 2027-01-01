@@ -101,7 +101,6 @@ extern "C" void hkbNode_dtor_d1a70(Obj* self);  // 140ad1a70
 extern "C" void crt_global_delete(void* block, unsigned int size);  // 141177a80
 
 // sub_140bbb270  name: BSPassByTargetTriggerModifier::BSPassByTargetTriggerModifier  // src: GUESS (confidence: high) (writes vtable pointers at self, initializes fields and calls a sub-object ctor, matching the class-n)
-// sub_140bbb270: hkbNode-derived BSPassByTargetTriggerModifier constructor (field init + sub-object ctor).
 BSPassByTargetTriggerModifier* BSPassByTargetTriggerModifier::Construct_140bbb270() {
     SKD_FN(140bbb270);
     *(uint32_t*)&this->memSizeAndFlags = 0x1ffff;
@@ -130,7 +129,6 @@ BSPassByTargetTriggerModifier* BSPassByTargetTriggerModifier::Construct_140bbb27
 }
 
 // sub_140bbb310  name: BSPassByTargetTriggerModifier::BSPassByTargetTriggerModifier  // src: LE_MAP (??0BSPassByTargetTriggerModifier@@QAE@VhkFinishLoadedObjectFlag@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_140bbb310: BSPassByTargetTriggerModifier ctor (hkbNode base), returns this
 BSPassByTargetTriggerModifier* BSPassByTargetTriggerModifier::Construct_140bbb310() {
     SKD_FN(140bbb310);
     BSPassByTargetTriggerModifier* self /* src: GUESS (high) */ = this;  // src: GUESS (confidence: low) (read off the code: self -> BSPassByTargetTriggerModifier)

@@ -53,7 +53,7 @@ extern "C" long long scePadSetLightBar(unsigned int, void*);  // 140e7bc50
 extern "C" float MapFloatRange(float outMin, float outMax, float inMin, float inMax, float a5);  // 140cfbd80
 
 // sub_140e123f0  name: BSPCOrbisGamepadDevice::~BSPCOrbisGamepadDevice  // src: COMMONLIB (vtable slot 0x0: ~BSPCOrbisGamepadDevice() override)
-// sub_140e123f0: calls sub_140e12230(a1); if (deleteFlags & 1) sub_1415a743c(a1, 0x1f8); returns a1.
+// sub_140e123f0: Destroys the object; the caller's flag says whether its memory is freed too.
 BSPCOrbisGamepadDevice* BSPCOrbisGamepadDevice::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(140e123f0);
     this->Destruct_140e12230();

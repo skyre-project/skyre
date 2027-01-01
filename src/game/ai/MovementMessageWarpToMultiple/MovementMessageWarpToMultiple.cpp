@@ -56,7 +56,6 @@ extern "C" long long BSTArray_ConstructDefaultItems_18440(long long* recordTable
 extern "C" long long DestructEntryRange(char** a1, unsigned int a2, unsigned int a3);  // 141218480
 
 // sub_141217fc0  name: MovementMessageWarpToMultiple::MovementMessageWarpToMultiple  // src: FO4_PDB (??0MovementMessageWarpToMultiple@@QEAA@XZ, best candidate within its source file (tools: small pool), confidence: medium: score 9.3, 5.3 above the next one)
-// MovementMessageWarpToMultiple constructor (sub_141217fc0)
 void* MovementMessageWarpToMultiple::Construct() {
     SKD_FN(141217fc0);
     __assume(this != nullptr);
@@ -164,7 +163,7 @@ loop_start:
 }
 
 // sub_1412183b0  name: MovementMessageWarpToMultiple::~MovementMessageWarpToMultiple  // src: GUESS (confidence: high) (resets vtable, runs base dtors, conditionally frees 0x28-byte object scalar deleting dtor)
-// sub_1412183b0: MovementMessageWarpToMultiple scalar deleting dtor (vtbl set, base dtors, optional delete size 0x28)
+// sub_1412183b0: Destroys the object; the caller's flag says whether its memory is freed too.
 MovementMessageWarpToMultiple* MovementMessageWarpToMultiple::DeletingDtor(unsigned int deleteFlag /* src: GUESS (high) */) {
     SKD_FN(1412183b0);
     void** vtblSlot = (void**)this;  // src: GUESS (high) first word is the vtable pointer

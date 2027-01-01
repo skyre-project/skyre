@@ -54,7 +54,6 @@ struct MemoryManager;
 // 140cde250
 
 // sub_1410bb7b0  name: bhkWheelConstraint::~bhkWheelConstraint  // src: GUESS (confidence: high) (sets the wheel constraint vtable, calls the base-class destructor chain, decrements a global counter)
-// bhkWheelConstraint dtor: set vptr, base dtor, --DAT_143338a10, tail-call sub_141091830(this).
 void* bhkWheelConstraint::Destruct() noexcept {
     SKD_FN(1410bb7b0);
     (*(void**)this) = bhkWheelConstraint_vftable;
@@ -93,7 +92,6 @@ bhkSerializable* bhkWheelConstraint::CreateRefObject(void* group /* src: GUESS (
 }
 
 // sub_1410bb9c0  name: bhkWheelConstraint::CreateCinfo  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x2f of bhkSerializable; the LE vtable of the class has another number of slots; between two known ones equally many are open, and this is the function there)
-// sub_1410bb9c0: cloned from sub_141092e30 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_1410bb9c0: lazily allocates and caches an hkPrismaticConstraintCinfo at a1+0x18 under a TLS tag scope; returns the cached pointer.
 __int64 bhkWheelConstraint::GetOrCreateCinfo(bool* wasEmpty /* src: GUESS (medium) */) {
     SKD_FN(1410bb9c0);
@@ -120,7 +118,6 @@ __int64 bhkWheelConstraint::GetOrCreateCinfo(bool* wasEmpty /* src: GUESS (mediu
 }
 
 // sub_1410bbab0  name: bhkWheelConstraint::KillCinfo  // src: LE_MAP (by vtable slot, confidence: high: slot 0x2b of bhkSerializable; 4 of 4 other sourced functions in this slot have the name)
-// sub_1410bbab0: cloned from sub_1410b8a30 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_1410bbab0: TLS-tagged release of the object held at +0x18 (guarded by a2), then clear +0x18.
 void bhkWheelConstraint::KillCinfo(bool releaseRef /* src: GUESS (medium) */) {
     SKD_FN(1410bbab0);

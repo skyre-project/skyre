@@ -23,7 +23,7 @@ extern "C" long long BSFixedString_length(void* self);  // 140eb1380
 extern "C" NiNode* BSUtilities_GetObjectByName(void* obj, void* key, bool fallback);  // 140fddac0
 
 // sub_1401f7f30  name: BGSNamedNodeAttach::DetachPolicy::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BGSNamedNodeAttach::ActionPolicy; the LE vtable of the class has the same number of slots and this function there; 2 of 2 other sourced functions in this slot have the name)
-// sub_1401f7f30: BGSNamedNodeAttach::ActionPolicy scalar deleting dtor (vtable store, optional free(this, 8)), returns this.
+// sub_1401f7f30: Destroys the object; the caller's flag says whether its memory is freed too.
 BGSNamedNodeAttach* BGSNamedNodeAttach__DetachPolicy::Destruct_1401f7f30(char flags /* src: GUESS (medium) */) {
     SKD_FN(1401f7f30);
     BGSNamedNodeAttach* self /* src: GUESS (high) */ = (BGSNamedNodeAttach*)this;

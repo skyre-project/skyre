@@ -192,7 +192,6 @@ WeaponObject* WeaponObject::sub_14107faf0() {
 }
 
 // sub_14107fb20  name: WeaponObject::~WeaponObject  // src: GUESS (confidence: high) (resets vtable first, frees child at +0x10 under a TLS tag, then chains to base dtor sub_14108cdb0)
-// sub_14107fb20: WeaponObject destructor
 void WeaponObject::Destruct() {
     SKD_FN(14107fb20);
     *(void**)this = vtbl_141a82a78;
@@ -220,7 +219,7 @@ bhkBlendCollisionObject* WeaponObject::Construct(int initArg /* src: GUESS (low)
 }
 
 // sub_141080ce0  name: WeaponObject::~WeaponObject  // src: GUESS (confidence: high) (calls the inlined dtor, which resets the vtable and releases unk10, then frees self when flags&1)
-// sub_141080ce0: WeaponObject scalar deleting destructor
+// sub_141080ce0: Destroys the object; the caller's flag says whether its memory is freed too.
 WeaponObject* WeaponObject::DeletingDtor(unsigned int flags) {
     SKD_FN(141080ce0);
     WeaponObject_141080ce0* self = (WeaponObject_141080ce0*)this;

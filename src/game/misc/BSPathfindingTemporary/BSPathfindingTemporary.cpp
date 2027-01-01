@@ -69,7 +69,7 @@ BSPathfindingTemporary* BSPathfindingTemporary::DeletingDtor_PathingRequest(unsi
 }
 
 // sub_1404def70  name: BSPathfindingTemporary<PathingRequestClosePoint>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSPathfindingTemporary@VPathingRequestClosePoint@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSPathfindingTemporary@VPathingRequestClosePoint@@)
-// sub_1404def70: scalar deleting dtor for BSPathfindingTemporary<PathingRequestClosePoint>
+// sub_1404def70: Destroys the object; the caller's flag says whether its memory is freed too.
 BSPathfindingTemporary* BSPathfindingTemporary::DeletingDtor_PathingRequestClosePoint(unsigned int freeFlags /* src: GUESS (medium) */) {
     SKD_FN(1404def70);
     // reset vtable to the base class before tearing down members

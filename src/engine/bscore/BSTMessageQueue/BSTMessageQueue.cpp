@@ -45,7 +45,6 @@ extern "C" char DAT_141b29888[];
 extern "C" char DAT_141b29938[];
 
 // sub_14062c390  name: BSTMessageQueue::~BSTMessageQueue  // src: GUESS (confidence: high) (resets vtable, closes handle at +0x58, tail-calls base dtor)
-// sub_14062c390: BSTMessageQueue<bgs::saveload::Request> teardown: set vtable, CloseHandle(+0x58), tail-call base dtor.
 void BSTMessageQueue::Destruct() {
     SKD_FN(14062c390);
     ((Struct_14062c390_this*)this)->unk60 = BSTMessageQueue_saveload_Request_BSTSmartPointerIntrusiveRefCount_vftable;
@@ -54,7 +53,7 @@ void BSTMessageQueue::Destruct() {
 }
 
 // sub_14062dd60  name: BSTMessageQueue::~BSTMessageQueue  // src: GUESS (confidence: high) (scalar deleting dtor: writes vftable, frees 8-byte object when flags bit0 set)
-// sub_14062dd60: scalar deleting dtor for BSTMessageQueue<bgs::saveload::Request>; sets vftable, frees if flag bit0.
+// sub_14062dd60: Destroys the object; the caller's flag says whether its memory is freed too.
 BSTMessageQueue* BSTMessageQueue::DeletingDtor_Request(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14062dd60);
     *((void**)this) = BSTMessageQueue_saveload_Request_BSTSmartPointerIntrusiveRefCount_vftable;
@@ -64,7 +63,7 @@ BSTMessageQueue* BSTMessageQueue::DeletingDtor_Request(unsigned int flags /* src
 }
 
 // sub_140661ba0  name: BSTMessageQueue<BSPackedTask>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSTMessageQueue@UBSPackedTask@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSTMessageQueue@UBSPackedTask@@)
-// sub_140661ba0: BSTMessageQueue<BSPackedTask> scalar deleting dtor (set vftable; if (flags&1) free(this, 8)); returns this.
+// sub_140661ba0: Destroys the object; the caller's flag says whether its memory is freed too.
 BSTMessageQueue* BSTMessageQueue::DeletingDtor_BSPackedTask(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140661ba0);
     *(void**)this = BSTMessageQueue_BSPackedTask_vftable;
@@ -75,7 +74,7 @@ BSTMessageQueue* BSTMessageQueue::DeletingDtor_BSPackedTask(unsigned int flags /
 }
 
 // sub_1409f02c0  name: BSTMessageQueue<BSTSmartPointer<SkyrimScript::DelayFunctor,BSTSmartPointerIntrusiveRefCount> >::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSTMessageQueue@V?$BSTSmartPointer@VDelayFunctor@SkyrimScript@@UBSTSmartPointerIntrusiveRefCount@@@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSTMessageQueue@V?$BSTSmartPointer@VDelayFunctor@SkyrimScript@@UBSTSmartPointerIntrusiveRefCount@@@@)
-// sub_1409f02c0: scalar deleting dtor for BSTMessageQueue<BSTSmartPointer<DelayFunctor>>; sets vptr, frees self if a2&1.
+// sub_1409f02c0: Destroys the object; the caller's flag says whether its memory is freed too.
 BSTMessageQueue* BSTMessageQueue::DeletingDtor_DelayFunctor(unsigned int freeFlags /* src: GUESS (medium) */) {
     SKD_FN(1409f02c0);
     // Reset the vtable pointer to the BSTMessageQueue vtable before any free.
@@ -86,7 +85,7 @@ BSTMessageQueue* BSTMessageQueue::DeletingDtor_DelayFunctor(unsigned int freeFla
 }
 
 // sub_140bc3c00  name: BSTMessageQueue<BSTSmartPointer<BSAnimationGraphManager,BSTSmartPointerIntrusiveRefCount> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BSTMessageQueue<BSTSmartPointer<BSAnimationGraphManager,BSTSmartPointerIntrusiveRefCount> >; the LE vtable of the class has the same number of slots and this function there)
-// sub_140bc3c00: BSTMessageQueue<BSAnimationGraphManager> scalar deleting dtor (vtbl store, optional free of 8 bytes)
+// sub_140bc3c00: Destroys the object; the caller's flag says whether its memory is freed too.
 BSTMessageQueue* BSTMessageQueue::DeletingDtor_BSAnimationGraphManager(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(140bc3c00);
     // Store the vtable pointer first, then free the object only when bit 0 (delete flag) is set.
@@ -97,7 +96,7 @@ BSTMessageQueue* BSTMessageQueue::DeletingDtor_BSAnimationGraphManager(unsigned 
 }
 
 // sub_14116cb60  name: BSTMessageQueue<UIMessage*>::~BSTMessageQueue()  // src: GUESS (confidence: high) (scalar deleting dtor pattern: set vtable, free if bit 0)
-// BSTMessageQueue<UIMessage*> scalar deleting dtor: set vtable, optionally free (size 8), return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BSTMessageQueue* BSTMessageQueue::DeletingDtor_UIMessage(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14116cb60);
     *(void**)this = BSTMessageQueue_UIMessage_Ptr_vftable;
@@ -127,7 +126,7 @@ BSTMessageQueue* BSTMessageQueue::DeletingDtor_NiPointer(unsigned int flags /* s
 }
 
 // sub_1414c8890  name: BSTMessageQueue<BSScript::Internal::FunctionMessage>::`scalar deleting destructor'  // src: FO4_PDB (BSTMessageQueue<BSScript::Internal::FunctionMessage>::`scalar deleting destructor', vtable sim 0.73)
-// BSTMessageQueue<FunctionMessage> scalar deleting thunk: set vtable, optionally free (size 8), return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BSTMessageQueue* BSTMessageQueue::DeletingDtor_FunctionMessage(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1414c8890);
     *((void**)this) = BSTMessageQueue_BSScript_Internal_FunctionMessage_vftable;

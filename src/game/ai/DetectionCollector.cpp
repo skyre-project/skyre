@@ -145,7 +145,6 @@ void** DetectionCollector::Destruct() {
 
 // sub_1407c4d10  name: DetectionCollector::DetectionCollector  // src: LE_MAP (??0DetectionCollector@@QAE@I@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // locals: src: GUESS (confidence: medium) (named from their use)
-// sub_1407c4d10: DetectionCollector constructor
 void* DetectionCollector::Construct_1407c4d10(int a2) {
     SKD_FN(1407c4d10);
     DetectionCollector* collector = this;

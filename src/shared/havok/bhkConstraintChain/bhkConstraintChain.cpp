@@ -204,7 +204,7 @@ struct OstreamGuard {
 }
 
 // sub_1410b6f30  name: bhkConstraintChain::~bhkConstraintChain  // src: FNV_XBOX_PDB (vtable slot 0x0 of bhkConstraintChain, by order between named slots)
-// sub_1410b6f30: scalar deleting destructor (dtor; if (flags & 1) sized delete(this, 0x20)); returns this
+// sub_1410b6f30: Destroys the object; the caller's flag says whether its memory is freed too.
 bhkConstraintChain* bhkConstraintChain::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1410b6f30);
     this->Destruct();

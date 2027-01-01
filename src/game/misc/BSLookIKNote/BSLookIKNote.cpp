@@ -138,7 +138,6 @@ BSLookIKNote* BSLookIKNote::Construct_140f8bc50(float time /* src: GUESS (medium
 }
 
 // sub_140f8bca0  name: BSLookIKNote::BSLookIKNote  // src: GUESS (confidence: medium) (ctor: vptr store, returns this)
-// BSLookIKNote-style ctor: base ctor, vptr store, two field inits, returns this.
 BSLookIKNote* BSLookIKNote::Construct_140f8bca0() {
     SKD_FN(140f8bca0);
     NiObject_ctor(this);
@@ -179,7 +178,7 @@ char BSLookIKNote::ParseTextKey(Struct_140f8bce0* ctx /* src: GUESS (low) */) {
 }
 
 // sub_140f8bfe0  name: BSLookIKNote::~BSLookIKNote  // src: FNV_XBOX_PDB (vtable slot 0x0 of BSLookIKNote, by order between named slots)
-// sub_140f8bfe0: calls sub_140f8a7f0(this); if (flag & 1) sub_1415a743c(this, 0x20); returns this.
+// sub_140f8bfe0: Destroys the object; the caller's flag says whether its memory is freed too.
 BSLookIKNote* BSLookIKNote::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(140f8bfe0);
     NiRefObject_dtor_8a7f0(this);
@@ -189,7 +188,6 @@ BSLookIKNote* BSLookIKNote::DeletingDtor(unsigned int deleteFlags /* src: GUESS 
 }
 
 // sub_140f8ba20  name: BSLookIKNote::CreateObject  // src: FO4_PDB (order: between 140f8b9d0 and 140f8bae0; position, no other candidate close, 2 direct neighbours paired; FO4 size 171, here 179)
-// sub_140f8ba20: cloned from sub_140f8be20 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_140f8ba20: BSLookIKNote factory: under alloc-tag scope 0x3f allocate 0x20 bytes, run base ctor, set +0x10=2, vtable, +0x18=0; returns object or null.
 // static
 void* BSLookIKNote::CreateObject() {

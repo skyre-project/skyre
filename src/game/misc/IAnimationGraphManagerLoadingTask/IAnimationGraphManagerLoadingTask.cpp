@@ -373,7 +373,7 @@ struct DtorBody_140555dc0 : DtorBase_140555dc0 {
 }
 
 // sub_140555dc0  name: IAnimationGraphManagerLoadingTask::`scalar deleting destructor'  // src: LE_MAP (??_GIAnimationGraphManagerLoadingTask@@UAEPAXI@Z, matched by vtable slot 0x0 of IAnimationGraphManagerLoadingTask)
-// sub_140555dc0: IAnimationGraphManagerLoadingTask scalar deleting dtor (array at +0x98, base dtor, optional free 0x2d0)
+// sub_140555dc0: Destroys the object; the caller's flag says whether its memory is freed too.
 // body: MUDCRAB (gamebryo/nianimation/IAnimationGraphManagerLoadingTask_555dc0.cpp)
 IAnimationGraphManagerLoadingTask* IAnimationGraphManagerLoadingTask::DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */) noexcept {
     SKD_FN(140555dc0);

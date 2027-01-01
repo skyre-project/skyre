@@ -107,7 +107,6 @@ void BSEffectShaderPropertyColorController::SaveBinary_14157c3f0(NiStream* ctx /
 }
 
 // sub_14157c510  name: BSEffectShaderPropertyColorController::BSEffectShaderPropertyColorController  // src: FO4_PDB (BSEffectShaderPropertyColorController::BSEffectShaderPropertyColorController, name bridge: our GUESS name, sim 0.95, call graph consistent)
-// sub_14157c510: BSEffectShaderPropertyColorController ctor (base ctor call, set vptr, return this)
 BSEffectShaderPropertyColorController* BSEffectShaderPropertyColorController::Construct() {
     SKD_FN(14157c510);
     this->NiPoint3InterpController::Construct();
@@ -199,7 +198,7 @@ char BSEffectShaderPropertyColorController::InterpTargetIsCorrectType(char* list
 }
 
 // sub_14157c7e0  name: BSEffectShaderPropertyColorController::`scalar deleting destructor'  // src: FO4_PDB (BSEffectShaderPropertyColorController::`scalar deleting destructor', vtinherit sim 0.67)
-// Scalar deleting dtor: release member at +0x48, base dtor, optional delete(this, 0x58).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BSEffectShaderPropertyColorController* BSEffectShaderPropertyColorController::DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */) {
     SKD_FN(14157c7e0);
     NiBlendPoint3Interpolator* interp = (NiBlendPoint3Interpolator*)(this->interpolator);  // src: GUESS (medium) (member at +0x48)

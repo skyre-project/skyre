@@ -240,7 +240,6 @@ void CombatPathT_Generic_FindTargetLocation_Standard_Ref::UpdateState_14085e850(
 }
 // sub_14085e8c0  name: CombatPathT<CombatPathRequestGeneric<CombatPathingGoalPolicyFindTargetLocation,CombatPathingSearchPolicyStandard>,CombatPathDestinationRef>::StartRequest  // src: LE_MAP (by vtable slot, confidence: high: slot 0x9 of CombatPath; the LE vtable of the same class and base has the same number of slots (13) and this function there)
 // locals: src: GUESS (confidence: medium) (named from their use)
-// sub_14085e8c0: cloned from sub_1408940d0 (same instruction shape; address references re-pointed by shapeclone.py)
 unsigned int CombatPathT_Generic_FindTargetLocation_Standard_Ref::RefreshTargetRef_14085e8c0() {
     SKD_FN(14085e8c0);
     ObjRel g;  // src: GUESS (low) (owns the object to release on exit)

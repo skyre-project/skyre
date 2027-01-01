@@ -83,7 +83,6 @@ struct AttachVis {
 extern "C" char DAT_1418f8128[];
 
 // sub_1405c92b0  name: LightEffect::LightEffect  // src: FO4_PDB (LightEffect::LightEffect, name bridge: our GUESS name, sim 0.92, call graph consistent)
-// LightEffect ctor: base ctor call, vtable store, [+0x90]=0, return this.
 LightEffect* LightEffect::Construct(TESObjectREFR* apCaster /* name src: FO4_PDB */, MagicItem* apSpell /* name src: FO4_PDB */, long long apEffect /* name src: FO4_PDB */) noexcept {
     SKD_FN(1405c92b0);
     this->ActiveEffect::Construct(apCaster, apSpell, (void*)apEffect);  // base ctor (ActiveEffect), src: GUESS (low)

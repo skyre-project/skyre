@@ -123,7 +123,7 @@ char RagdollStartHandler::executeHandler(Actor* actor /* src: GUESS (high) */) {
 }
 
 // sub_1407d4570  name: RagdollStartHandler::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IHandlerFunctor<Actor,BSFixedStringCI>; the LE vtable of the class has the same number of slots and this function there; 21 of 21 other sourced functions in this slot have the name)
-// sub_1407d4570: scalar deleting dtor for IHandlerFunctor<Actor,BSFixedStringCI>; sets vtable, frees 16-byte block if DL&1.
+// sub_1407d4570: Destroys the handler; the caller's flag says whether its memory is freed too.
 RagdollStartHandler* RagdollStartHandler::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1407d4570);
     *((void**)this) = IHandlerFunctor_Actor_BSFixedStringCI_vftable;

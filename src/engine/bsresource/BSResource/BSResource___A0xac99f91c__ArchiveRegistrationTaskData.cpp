@@ -14,7 +14,7 @@ struct ArchivePair_140ed2d00 {
 }
 
 // sub_140ed09e0  name: BSResource::`anonymous namespace'::ArchiveRegistrationTaskData::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of BSTaskletData; 5 of 5 other sourced functions in this slot have the name)
-// sub_140ed09e0 -- BSResource ArchiveRegistrationTaskData scalar deleting destructor (frees 0x50 bytes on bit0)
+// sub_140ed09e0: Destroys the object; the caller's flag says whether its memory is freed too.
 BSResource___A0xac99f91c__ArchiveRegistrationTaskData* BSResource___A0xac99f91c__ArchiveRegistrationTaskData::Destruct_140ed09e0(unsigned flags /* src: GUESS (low) */) {
     SKD_FN(140ed09e0);
     *((void**)this) = vtbl_141a44e20;

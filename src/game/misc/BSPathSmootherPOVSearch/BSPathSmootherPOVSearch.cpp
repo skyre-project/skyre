@@ -1324,7 +1324,6 @@ namespace {
 }
 
 // sub_141237f50  name: BSPathSmootherPOVSearch::BSPathSmootherPOVSearch  // src: LE_MAP (??0BSPathSmootherPOVSearch@@QAE@AAVBSPathingRequest@@AAV?$BSScrapArray@UBSFastNavmeshEdgeHandle@@@@ABV?$BSScrapArray@UBSFastNavmeshTriLocation@@@@ABV2@AAUIPathSmootherRayCast@@AAUISmoothingRayValidator@@AAUIPathingNodeGenerator@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_141237f50: BSPathSmootherPOVSearch constructor
 void* BSPathSmootherPOVSearch::Construct(uint64_t request /* src: GUESS (low) */, uint64_t edgeHandles /* src: GUESS (low) */, uint64_t triLocations /* src: GUESS (low) */, uint64_t rayCaster /* src: GUESS (low) */, uint64_t rayValidator /* src: GUESS (low) */, uint64_t nodeGenerator /* src: GUESS (low) */, uint64_t a8) {
     SKD_FN(141237f50);
     SearchObj* self = (SearchObj*)this;

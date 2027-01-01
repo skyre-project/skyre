@@ -11,7 +11,6 @@ extern "C" bool BSSoundHandle_Stop(void* self) throw(...);  // 140cc96a0
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_14025be30  name: BGSAddonNodeSoundHandleExtra::BGSAddonNodeSoundHandleExtra  // src: LE_MAP (??0BGSAddonNodeSoundHandleExtra@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_14025be30 -- BGSAddonNodeSoundHandleExtra ctor.
 BGSAddonNodeSoundHandleExtra* BGSAddonNodeSoundHandleExtra::Construct() {
     SKD_FN(14025be30);
     this->Construct_140ef9aa0(BGSAddonNodeSoundHandleExtra_pTag);
@@ -26,7 +25,6 @@ BGSAddonNodeSoundHandleExtra* BGSAddonNodeSoundHandleExtra::Construct() {
 }
 
 // sub_14025be70  name: BGSAddonNodeSoundHandleExtra::~BGSAddonNodeSoundHandleExtra  // src: LE_MAP (??1BGSAddonNodeSoundHandleExtra@@UAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_14025be70: dtor for BGSAddonNodeSoundHandleExtra; sets vptr, destroys member at +0x18, tail-calls base dtor.
 void BGSAddonNodeSoundHandleExtra::Destruct() noexcept {
     SKD_FN(14025be70);
     *((void**)this) = BGSAddonNodeSoundHandleExtra_vftable;
@@ -49,7 +47,7 @@ struct HandleExtra14025c170 : ExtraDataBase14025c170 {
 }
 
 // sub_14025c170  name: BGSAddonNodeSoundHandleExtra::`scalar deleting destructor'  // src: LE_MAP (??_GBGSAddonNodeSoundHandleExtra@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSAddonNodeSoundHandleExtra; was: BGSAddonNodeSoundHandleExtra::~BGSAddonNodeSoundHandleExtra (src: FNV_XBOX_PDB))
-// BGSAddonNodeSoundHandleExtra scalar dtor: set vptr, member/base dtors, optional delete(0x28).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 // body: MUDCRAB (skyrim_shared/forms/BGSAddonNodeSoundHandleExtra_25c170.cpp)
 BGSAddonNodeSoundHandleExtra* BGSAddonNodeSoundHandleExtra::DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */) noexcept {
     SKD_FN(14025c170);

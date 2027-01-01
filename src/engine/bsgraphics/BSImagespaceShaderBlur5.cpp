@@ -80,7 +80,7 @@ BSImagespaceShaderBlur5* BSImagespaceShaderBlur5::Construct() {
 }
 
 // sub_141507e40  name: BSImagespaceShaderBlur5::`scalar deleting destructor'  // src: FO4_PDB (BSImagespaceShaderBlur5::`scalar deleting destructor', vtinherit sim 0.74)
-// sub_141507e40: call sub_1415647f0(this); if (flags & 1) sub_1415a743c(this, 0x1a8); return this.
+// sub_141507e40: Destroys the object; the caller's flag says whether its memory is freed too.
 BSImagespaceShaderBlur5* BSImagespaceShaderBlur5::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(141507e40);
     this->Destruct_1415647f0();

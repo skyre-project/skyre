@@ -155,7 +155,7 @@ void LocalMapCamera::Destruct_140248060() {
 }
 
 // sub_140249f90  name: LocalMapCamera::~LocalMapCamera  // src: COMMONLIB (vtable slot 0x0: ~LocalMapCamera() override)
-// sub_140249f90: call base init on a1; if flag bit0 set, release a1 with size 0x68; return a1.
+// sub_140249f90: Destroys the object; the caller's flag says whether its memory is freed too.
 LocalMapCamera* LocalMapCamera::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140249f90);
     LocalMapCamera_dtor_48060(this);  // src: GUESS (low)

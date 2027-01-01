@@ -63,7 +63,7 @@ struct TagGuard {
 struct MemoryManager;
 
 // sub_1403f9390  name: bhkPrismaticConstraint::~bhkPrismaticConstraint  // src: FNV_XBOX_PDB (vtable slot 0x0 of bhkPrismaticConstraint, by order between named slots)
-// sub_1403f9390: calls sub_141092c20; if (flag & 1) calls sub_1415a743c(p, 0x20); returns p
+// sub_1403f9390: Destroys the object; the caller's flag says whether its memory is freed too.
 bhkPrismaticConstraint* bhkPrismaticConstraint::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1403f9390);
     this->Destruct();
@@ -137,7 +137,6 @@ bhkSerializable* bhkPrismaticConstraint::GetOrCreateCinfo(bool* outIsNull /* src
 }
 
 // sub_141092f20  name: bhkPrismaticConstraint::KillCinfo  // src: LE_MAP (by vtable slot, confidence: high: slot 0x2b of bhkSerializable; 4 of 4 other sourced functions in this slot have the name)
-// sub_141092f20: cloned from sub_1410b8a30 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_141092f20: TLS-tagged release of the object held at +0x18 (guarded by a2), then clear +0x18.
 void bhkPrismaticConstraint::KillCinfo(bool doRelease /* src: GUESS (medium) */) {
     SKD_FN(141092f20);

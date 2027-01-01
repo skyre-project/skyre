@@ -36,7 +36,7 @@ BSImagespaceShaderNonHDRBlur5* BSImagespaceShaderNonHDRBlur5::Construct() {
 }
 
 // sub_141509510  name: BSImagespaceShaderNonHDRBlur5::`scalar deleting destructor'  // src: FO4_PDB (BSImagespaceShaderNonHDRBlur5::`scalar deleting destructor', vtinherit sim 0.74)
-// sub_141509510: run dtor sub_1415647f0(this); if (flags & 1) free sized 0x1a8 via sub_1415a743c; return this.
+// sub_141509510: Destroys the object; the caller's flag says whether its memory is freed too.
 BSImagespaceShaderNonHDRBlur5* BSImagespaceShaderNonHDRBlur5::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(141509510);
     this->Destruct_1415647f0();

@@ -1,5 +1,4 @@
 // name: std_string_Tidy_deallocate  // src: GUESS (confidence: high) (frees heap buffer when capacity >= 16, resets size 0, capacity 15, buf[0] 0)
-// sub_14159f330: cloned from sub_14010d0f0 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_14159f330 -- std::string _Tidy_deallocate: when the buffer is heap allocated (capacity >=
 // 16) free it (sized; big blocks >= 0x1000 carry a back-pointer header which is validated),
 // then reset to the empty small-string state (size 0, capacity 15, buf[0] = 0).

@@ -235,7 +235,7 @@ unsigned int PathSmootherRayCastUseTrianglePath::CheckSegmentAgainstNavMesh(floa
 }
 
 // sub_14120de10  name: PathSmootherRayCastUseTrianglePath::`scalar deleting destructor'  // src: FO4_PDB (PathSmootherRayCastUseTrianglePath::`scalar deleting destructor', vtable sim 0.61)
-// scalar deleting destructor for PathSmootherRayCastUseTrianglePath (size 0x48)
+// Destroys the object; the caller's flag says whether its memory is freed too.
 PathSmootherRayCastUseTrianglePath* PathSmootherRayCastUseTrianglePath::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(14120de10);
     *(char**)this = PathSmootherRayCastUseTrianglePath_vftable;

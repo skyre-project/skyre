@@ -61,7 +61,7 @@ inline void Release_1404690f0(BSTDerivedCreator* creator, BGSAIWorldLocationRefR
 }
 
 // sub_140458d70  name: BGSProcedureFindExecState::`scalar deleting destructor'  // src: LE_MAP (??_GBGSProcedureFindExecState@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSProcedureFindExecState)
-// sub_140458d70: calls sub_1404690f0(this); if (flag & 1) sub_1415a743c(this, 0x18); returns this.
+// sub_140458d70: Destroys the object; the caller's flag says whether its memory is freed too.
 BGSProcedureFindExecState* BGSProcedureFindExecState::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140458d70);
     this->Destruct();

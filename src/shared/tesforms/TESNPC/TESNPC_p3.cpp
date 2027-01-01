@@ -2576,7 +2576,6 @@ TESForm* TESNPC::IntegrityCheckForPackFormLists(TESForm** formRef /* src: GUESS 
 }
 
 // sub_1403c97f0  name: TESNPC::FindOrAddKeyIndex  // src: GUESS (confidence: low) (linear scan of qword array for *key, miss tail-calls sub_1403cbfd0 likely insert)
-// sub_1403c97f0: cloned from sub_1401c51e0 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_1403c97f0: search a1's qword array (count at +0x18) for *a2; on miss, tail-call sub_1403cbfd0
 long long TESNPC::FindOrAddKeyIndex(Struct_1403c97f0* key /* src: GUESS (medium) */, ptrdiff_t idxScratch /* src: GUESS (low) */) {
     SKD_FN(1403c97f0);

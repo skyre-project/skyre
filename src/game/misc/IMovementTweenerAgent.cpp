@@ -5,7 +5,7 @@ extern "C" void IPipelineStageInterface_dtor(void* a);  // 141215fc0
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_141232df0  name: IMovementTweenerAgent::`scalar deleting destructor'  // src: FO4_PDB (IMovementTweenerAgent::`scalar deleting destructor', vtinherit sim 0.74)
-// sub_141232df0: deleting-dtor thunk; base cleanup, optional sized free (flag bit 0), returns this.
+// sub_141232df0: Destroys the object; the caller's flag says whether its memory is freed too.
 IMovementTweenerAgent* IMovementTweenerAgent::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(141232df0);
     IPipelineStageInterface_dtor(this);  // src: GUESS (low)

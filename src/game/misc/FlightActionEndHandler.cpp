@@ -23,7 +23,7 @@ char FlightActionEndHandler::executeHandler(Actor* request /* src: GUESS (low) *
 }
 
 // sub_1407d3e20  name: FlightActionEndHandler::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IHandlerFunctor<Actor,BSFixedStringCI>; the LE vtable of the class has the same number of slots and this function there; 21 of 21 other sourced functions in this slot have the name)
-// sub_1407d3e20: IHandlerFunctor<Actor,BSFixedStringCI> scalar deleting dtor (vptr store, optional delete of 0x10 bytes)
+// sub_1407d3e20: Destroys the handler; the caller's flag says whether its memory is freed too.
 FlightActionEndHandler* FlightActionEndHandler::DeletingDtor(unsigned int flags) {
     SKD_FN(1407d3e20);
     *(void**)this = IHandlerFunctor_Actor_BSFixedStringCI_vftable;

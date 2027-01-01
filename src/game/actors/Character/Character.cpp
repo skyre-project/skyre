@@ -719,7 +719,7 @@ void Character::PrecacheData() {
 }
 
 // sub_14073abc0  name: Character::~Character  // src: COMMONLIB (vtable slot 0x0: ~Character() override)
-// sub_14073abc0: call sub_140670e20(this); if (flags & 1) sized-free(this, 0x2b8); return this.
+// sub_14073abc0: Destroys the object; the caller's flag says whether its memory is freed too.
 void* Character::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14073abc0);
     Actor* self /* src: GUESS (high) */ = this;

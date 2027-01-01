@@ -352,7 +352,7 @@ void BSStream::Destruct_14019b3a0() {
 }
 
 // sub_14019be10  name: BSStream::~BSStream  // src: COMMONLIB (vtable slot 0x0: ~BSStream() override)
-// sub_14019be10 -- BSStream scalar deleting destructor (object size 0x630).
+// sub_14019be10: Destroys the object; the caller's flag says whether its memory is freed too.
 BSStream* BSStream::DeletingDtor_14019be10(unsigned int flags) {
     SKD_FN(14019be10);
     this->Destruct_14019b3a0();

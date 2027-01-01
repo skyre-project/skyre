@@ -324,7 +324,6 @@ void BGSLargeRefData::AddOverlapDataForRef(TESObjectREFR* ref /* src: GUESS (med
 }
 
 // sub_14028ff50  name: TESForm::~TESForm  // src: GUESS (confidence: low) (calls base teardown, then destroys four embedded members at fixed offsets, then one more; a destruct)
-// Calls the base teardown, destroys embedded members at +0xD0, +0xA0, +0x68, +0x38, then the member at +8.
 void BGSLargeRefData::Destruct_14028ff50() {
     SKD_FN(14028ff50);
     Struct_14028ff50_self* self /* src: GUESS (medium) */ = (Struct_14028ff50_self*)this;

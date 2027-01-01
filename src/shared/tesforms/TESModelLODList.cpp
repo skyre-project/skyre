@@ -37,7 +37,6 @@ struct TagScope {
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
 // sub_1401ec530  name: TESModelLODList::TESModelLODList  // src: GUESS (confidence: high) (stores vtable at self, constructs members at +0x8 and +0x18, returns this)
-// ctor: TESModelLODList vtable store, member ctors at +0x8 and +0x18, returns this
 TESModelLODList* TESModelLODList::Construct() {
     SKD_FN(1401ec530);
     (*(void**)this) = TESModelLODList_vftable;  // vtable pointer store at offset 0x0
@@ -110,7 +109,7 @@ long long TESModelLODList::CopyFrom(void* input /* src: GUESS (low) */) {
 }
 
 // sub_1401ecb00  name: TESModelLODList::~TESModelLODList  // src: GUESS (confidence: high) (resets vptr, runs base cleanup, frees conditionally on flags bit 0 with size 0x20)
-// sub_1401ecb00: TESModelLODList dtor body (vptr set, base cleanup, conditional free with size 0x20).
+// sub_1401ecb00: Destroys the object; the caller's flag says whether its memory is freed too.
 TESModelLODList* TESModelLODList::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1401ecb00);
     // reset vptr to the base-class vtable before cleaning up bases

@@ -114,7 +114,6 @@ char* MagicTarget__ForEachActiveEffectVisitor::Destruct_1405be3a0() {
 }
 
 // sub_1405d4030  name: MagicTarget::ForEachActiveEffectVisitor::~ForEachActiveEffectVisitor  // src: EXE (RTTI MagicTarget::ForEachActiveEffectVisitor; destructor stores vtbl_141840138)
-// MagicTarget::ForEachActiveEffectVisitor dtor-like teardown (sub_1405d4030)
 void** MagicTarget__ForEachActiveEffectVisitor::Destruct_1405d4030() {
     SKD_FN(1405d4030);
     if (((Struct_1405d4030_this*)this)->entries) {
@@ -130,7 +129,6 @@ void** MagicTarget__ForEachActiveEffectVisitor::Destruct_1405d4030() {
 }
 
 // sub_1405d4120  name: MagicTarget::ForEachActiveEffectVisitor::~ForEachActiveEffectVisitor  // src: GUESS (confidence: medium) (resets vptr to class vtbl, releases holder at +0x8, runs cleanup calls; existing comment says visito)
-// sub_1405d4120: MagicTarget::ForEachActiveEffectVisitor dtor (vptr store, holder release, cleanup calls)
 void** MagicTarget__ForEachActiveEffectVisitor::Destruct_1405d4120() {
     SKD_FN(1405d4120);
     char* slot = (char*)&((Struct_1405d4030_this*)this)->count;  // src: GUESS (low) (field at +0x18 used as cleanup target)
@@ -167,7 +165,7 @@ void** MagicTarget__ForEachActiveEffectVisitor::ForEachActiveEffectVisitor() {
 }
 
 // sub_1405d46c0  name: MagicTarget::ForEachActiveEffectVisitor::~ForEachActiveEffectVisitor  // src: EXE (RTTI MagicTarget::ForEachActiveEffectVisitor; scalar deleting destructor stores vtbl_141840138)
-// MagicTarget::ForEachActiveEffectVisitor scalar deleting dtor (vtbl store, delete if flags&1, size 0x28).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 _A0x9a252de4__DispelBoundItemEffects* MagicTarget__ForEachActiveEffectVisitor::Destruct_1405d46c0(char flags /* src: GUESS (high) bit 0 selects delete */) {
     SKD_FN(1405d46c0);
     _A0x9a252de4__DispelBoundItemEffects* self = (_A0x9a252de4__DispelBoundItemEffects*)this;

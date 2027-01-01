@@ -166,7 +166,6 @@ extern "C" int DAT_143252920;
 extern "C" char* DAT_143252918;
 
 // sub_1407dfda0  name: BeamProjectile::BeamProjectile  // src: LE_MAP (??0BeamProjectile@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_1407dfda0: BeamProjectile ctor (base ctor, member ctor at +0x1e8, vtable stores, flag bytes)
 BeamProjectile* BeamProjectile::Construct_1407dfda0() {
     SKD_FN(1407dfda0);
     // base Projectile ctor runs first, then the embedded member at +0x1E8 (BeamProjectile::Data::Data)

@@ -847,7 +847,6 @@ void bhkCompressedMeshShapeData::SaveBinary(NiStream* stream /* src: GUESS (high
 }
 
 // sub_1410a7c20  name: bhkCompressedMeshShapeData::bhkCompressedMeshShapeData  // src: GUESS (confidence: high) (ctor sets vtable, calls base ctor)
-// Constructor: calls base ctor sub_140edcbc0, sets bhkCompressedMeshShapeData vtable, zeroes/initializes fields, returns this.
 bhkCompressedMeshShapeData* bhkCompressedMeshShapeData::Construct() {
     SKD_FN(1410a7c20);
     bhkCompressedMeshShapeData* base = this;  // src: GUESS (medium) byte view for the hkArray field offsets

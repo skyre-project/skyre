@@ -12,7 +12,7 @@ extern "C" int* _errno(void);
 extern "C" void _invalid_parameter_noinfo(void);
 
 // sub_1404c1db0  name: PathingStreamMasterFileRead::`scalar deleting destructor'  // src: FO4_PDB (PathingStreamMasterFileRead::`scalar deleting destructor', vtable sim 0.73)
-// sub_1404c1db0: BSPathingStreamRead scalar deleting dtor (sets vptr; if (flags&1) free 0x20 bytes); returns this
+// sub_1404c1db0: Destroys the object; the caller's flag says whether its memory is freed too.
 PathingStreamMasterFileRead* PathingStreamMasterFileRead::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1404c1db0);
     (*(void**)this) = BSPathingStreamRead_vftable;

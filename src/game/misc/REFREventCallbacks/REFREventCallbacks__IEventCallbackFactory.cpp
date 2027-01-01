@@ -15,7 +15,7 @@ typedef void* (*NextFn)(void*);
 typedef void (*SetNextFn)(void*, void*);
 
 // sub_1402febd0  name: REFREventCallbacks::IEventCallbackFactory::`scalar deleting destructor'  // src: LE_MAP (??_GIEventCallbackFactory@REFREventCallbacks@@UAEPAXI@Z, matched by vtable slot 0x0 of REFREventCallbacks::IEventCallbackFactory)
-// sub_1402febd0: REFREventCallbacks::IEventCallbackFactory scalar deleting dtor (vptr store, optional delete(this, 8)).
+// sub_1402febd0: Destroys the object; the caller's flag says whether its memory is freed too.
 REFREventCallbacks__IEventCallbackFactory* REFREventCallbacks__IEventCallbackFactory::Destruct_1402febd0(char flags /* src: GUESS (medium) */) {
     SKD_FN(1402febd0);
     *(void**)this = REFREventCallbacks_IEventCallbackFactory_vftable;

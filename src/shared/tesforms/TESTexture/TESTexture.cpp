@@ -163,7 +163,7 @@ const char* TESTexture::GetAsNormalFile(clib::BSString* out /* src: GUESS (high)
 }
 
 // sub_1401f33d0  name: TESTexture::~TESTexture  // src: COMMONLIB (vtable slot 0x0: ~TESTexture() override)
-// sub_1401f33d0: scalar deleting destructor for TESTexture (vtable reset, member dtor at +8, optional delete of 0x10 bytes)
+// sub_1401f33d0: Destroys the object; the caller's flag says whether its memory is freed too.
 TESTexture* TESTexture::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1401f33d0);
     // Vtable is reset to the base TESTexture table before destroying members.

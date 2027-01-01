@@ -626,7 +626,6 @@ void FilterSideBar::UpdateLayout(float dt /* src: GUESS (low) */) {
 }
 
 // sub_14161d870  name: FilterSideBar::InitSideBar  // src: GUESS (confidence: medium) (sizer setup, "Select"/"Back" button rows, tail-call to bottom-bar vfunc 0x98)
-// sub_14161d870: cloned from sub_1415fc130 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_14161d870: init side-bar menu sizers and register "Select"/"Back" entries, then tail-call bottom-bar vfunc 0x2c.
 long long FilterSideBar::InitSideBar() {
     SKD_FN(14161d870);
@@ -703,7 +702,6 @@ long long FilterSideBar::InitSideBar() {
 }
 
 // sub_14161f090  name: FilterSideBar::FilterSideBar  // src: GUESS (confidence: high) (base ctor call, vtable store, zeroed tail)
-// FilterSideBar-style constructor: base ctor call, vtable store, zero tail fields; returns this.
 FilterSideBar* FilterSideBar::Construct_14161f090() {
     SKD_FN(14161f090);
     __m128 rect = *(const __m128*)kVec4_0_0_1_1;  // src: GUESS (medium) (16-byte rect passed to base ctor)

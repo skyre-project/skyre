@@ -228,7 +228,6 @@ struct ListNode_140317820 {
 }
 
 // sub_140315ed0  name: BGSCameraPath::BGSCameraPath  // src: LE_MAP (??0BGSCameraPath@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_140315ed0: BGSCameraPath constructor (base ctor, vptr, member ctor at +0x20, zero-init fields).
 BGSCameraPath* BGSCameraPath::Construct() {
     SKD_FN(140315ed0);
     this->TESForm::Construct();
@@ -709,7 +708,7 @@ int* BGSCameraPath::FixNextPaths(NiTLargePrimitiveArray* list /* src: GUESS (low
 }
 
 // sub_140317ce0  name: BGSCameraPath::~BGSCameraPath  // src: COMMONLIB (vtable slot 0x0: ~BGSCameraPath() override)
-// sub_140317ce0: calls sub_140315f30(this); if (flag & 1) sub_1415a743c(this, 0x58); returns this.
+// sub_140317ce0: Destroys the object; the caller's flag says whether its memory is freed too.
 BGSCameraPath* BGSCameraPath::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(140317ce0);
     this->Destruct();

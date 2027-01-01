@@ -858,7 +858,6 @@ void SkyrimScript__ObjectBindPolicy::RemoveBinding(unsigned long long key /* src
 }
 
 // sub_1409bce70  name: SkyrimScript::ObjectBindPolicy::ClearAllBoundInfoImpl  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x4 of BSScript::ObjectBindPolicy; the LE vtable of the class has another number of slots; between two known ones equally many are open, and this is the function there)
-// sub_1409bce70: cloned from sub_1409bc510 (same instruction shape; address references re-pointed by shapeclone.py)
 // Save TLS tag word, take guard lock, release owned lock by thread id, restore tag.
 unsigned int SkyrimScript__ObjectBindPolicy::Reset() {
     SKD_FN(1409bce70);
@@ -1504,7 +1503,7 @@ void SkyrimScript__ObjectBindPolicy::ReleaseMembers() noexcept {
 }
 
 // sub_1409f0aa0  name: SkyrimScript::ObjectBindPolicy::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x0 of BSScript::ObjectBindPolicy; the LE vtable of the class has another number of slots; between two known ones equally many are open, and this is the function there)
-// sub_1409f0aa0: calls sub_1409ed2c0(p); if (flags & 1) sub_1415a743c(p, 0xd8); returns p
+// sub_1409f0aa0: Destroys the object; the caller's flag says whether its memory is freed too.
 SkyrimScript__ObjectBindPolicy* SkyrimScript__ObjectBindPolicy::Destruct_1409f0aa0(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1409f0aa0);
     this->ReleaseMembers();

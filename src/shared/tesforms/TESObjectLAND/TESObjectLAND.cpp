@@ -765,7 +765,6 @@ extern "C" void TESObjectLAND_GetVertexLocation(TESObjectLAND* self, int flagBit
 extern "C" unsigned int TESObjectCELL_GetDataXandY(char* a, char* b, char* c);  // 1402bc660
 
 // sub_1402a8ff0  name: TESObjectLAND::TESObjectLAND  // src: LE_MAP (??0TESObjectLAND@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_1402a8ff0 -- TESObjectLAND ctor
 void* TESObjectLAND::Construct() {
     SKD_FN(1402a8ff0);
     __assume(this != 0);

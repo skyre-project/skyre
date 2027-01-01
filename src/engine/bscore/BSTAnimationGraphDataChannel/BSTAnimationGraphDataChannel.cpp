@@ -43,7 +43,7 @@ extern "C" void sub_1407c6ff0(char* a, char* b, unsigned char c, long long d, ch
 extern "C" void sub_1407c70f0(char* a, char* b, char* c, char* d, unsigned long long e);
 
 // sub_14021f070  name: BSTAnimationGraphDataChannel<Actor,float,ActorCopyGraphVariableChannel>::`scalar deleting destructor'  // src: FO4_PDB (BSTAnimationGraphDataChannel<Actor,float,ActorCopyGraphVariableChannel>::`scalar deleting destructor', vtable sim 0.73)
-// sub_14021f070: BSAnimationGraphChannel scalar deleting dtor (vtable set, base dtor on +0x10, optional free of 0x28 bytes)
+// sub_14021f070: Destroys the object; the caller's flag says whether its memory is freed too.
 BSTAnimationGraphDataChannel* BSTAnimationGraphDataChannel::DeletingDtor_Actor_Float_ActorCopyGraphVariableChannel(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(14021f070);
     *(void**)this = BSAnimationGraphChannel_vftable;
@@ -74,7 +74,7 @@ void BSTAnimationGraphDataChannel::PollChannelUpdateImpl_Actor_Float_ActorCopyGr
 }
 
 // sub_1405c2890  name: BSTAnimationGraphDataChannel<Actor,float,ActorWardHealthChannel>::`scalar deleting destructor'  // src: FO4_PDB (BSTAnimationGraphDataChannel<Actor,float,ActorWardHealthChannel>::`scalar deleting destructor', vtable sim 0.73)
-// BSAnimationGraphChannel scalar deleting destructor (sets vptr, dtor member at +0x10, optional free of 0x28 bytes).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BSTAnimationGraphDataChannel* BSTAnimationGraphDataChannel::DeletingDtor_Actor_Float_ActorWardHealthChannel(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1405c2890);
     *(void**)this = BSAnimationGraphChannel_vftable;
@@ -100,7 +100,7 @@ unsigned int BSTAnimationGraphDataChannel::PollChannelUpdateImpl_Actor_Float_Act
 }
 
 // sub_1406bbd50  name: BSTAnimationGraphDataChannel<Actor,int,ActorWantBlockChannel>::`scalar deleting destructor'  // src: FO4_PDB (BSTAnimationGraphDataChannel<Actor,int,ActorWantBlockChannel>::`scalar deleting destructor', vtable sim 0.73)
-// BSAnimationGraphChannel scalar deleting dtor: vtbl store, member dtor at +0x10, sized delete if flag&1
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BSTAnimationGraphDataChannel* BSTAnimationGraphDataChannel::DeletingDtor_Actor_Int_ActorWantBlockChannel(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1406bbd50);
     *(char**)this = BSAnimationGraphChannel_vftable;
@@ -112,7 +112,7 @@ BSTAnimationGraphDataChannel* BSTAnimationGraphDataChannel::DeletingDtor_Actor_I
 }
 
 // sub_1406bbda0  name: BSTAnimationGraphDataChannel<Actor,float,ActorDirectionChannel>::`scalar deleting destructor'  // src: FO4_PDB (BSTAnimationGraphDataChannel<Actor,float,ActorDirectionChannel>::`scalar deleting destructor', vtable sim 0.73)
-// sub_1406bbda0: BSAnimationGraphChannel scalar deleting dtor (vptr set, member dtor at +0x10, optional delete of 0x30 bytes)
+// sub_1406bbda0: Destroys the object; the caller's flag says whether its memory is freed too.
 BSTAnimationGraphDataChannel* BSTAnimationGraphDataChannel::DeletingDtor_Actor_Float_ActorDirectionChannel(unsigned int flags /* src: GUESS (high) (bit 0 gates the free) */) {
     SKD_FN(1406bbda0);
     *(void**)this = BSAnimationGraphChannel_vftable;
@@ -125,7 +125,7 @@ BSTAnimationGraphDataChannel* BSTAnimationGraphDataChannel::DeletingDtor_Actor_F
 }
 
 // sub_1406bbdf0  name: BSTAnimationGraphDataChannel<Actor,float,ActorLeftWeaponSpeedChannel>::`scalar deleting destructor'  // src: FO4_PDB (BSTAnimationGraphDataChannel<Actor,float,ActorLeftWeaponSpeedChannel>::`scalar deleting destructor', vtable sim 0.73)
-// BSAnimationGraphChannel scalar deleting dtor: set vptr, dtor member at +0x10, optional sized free (0x28).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 void* BSTAnimationGraphDataChannel::DeletingDtor_Actor_Float_ActorLeftWeaponSpeedChannel(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1406bbdf0);
     BSAnimationGraphChannel* obj = (BSAnimationGraphChannel*)this;  // src: GUESS (medium)
@@ -148,7 +148,7 @@ BSTAnimationGraphDataChannel* BSTAnimationGraphDataChannel::DeletingDtor_Actor_F
 }
 
 // sub_1406bbe90  name: BSTAnimationGraphDataChannel<Actor,float,ActorPitchDeltaChannel>::`scalar deleting destructor'  // src: FO4_PDB (BSTAnimationGraphDataChannel<Actor,float,ActorPitchDeltaChannel>::`scalar deleting destructor', vtable sim 0.73)
-// BSAnimationGraphChannel scalar deleting dtor: set vtbl, destroy +0x10 member, sized free if flags&1
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BSTAnimationGraphDataChannel* BSTAnimationGraphDataChannel::DeletingDtor_Actor_Float_ActorPitchDeltaChannel(unsigned int flags) {
     SKD_FN(1406bbe90);
     *(char**)this = BSAnimationGraphChannel_vftable;
@@ -172,7 +172,7 @@ BSTAnimationGraphDataChannel* BSTAnimationGraphDataChannel::DeletingDtor_Actor_F
 }
 
 // sub_1406bbf30  name: BSTAnimationGraphDataChannel<Actor,float,ActorSpeedChannel>::`scalar deleting destructor'  // src: FO4_PDB (BSTAnimationGraphDataChannel<Actor,float,ActorSpeedChannel>::`scalar deleting destructor', vtable sim 0.73)
-// sub_1406bbf30: BSAnimationGraphChannel scalar deleting dtor (vtable store, member dtor at +0x10, free 0x30 bytes if flag&1)
+// sub_1406bbf30: Destroys the object; the caller's flag says whether its memory is freed too.
 BSTAnimationGraphDataChannel* BSTAnimationGraphDataChannel::DeletingDtor_Actor_Float_ActorSpeedChannel(unsigned int flags /* src: GUESS (medium) (bit 0 = free storage after dtor) */) {
     SKD_FN(1406bbf30);
     *(void**)this = BSAnimationGraphChannel_vftable;
@@ -194,7 +194,7 @@ BSTAnimationGraphDataChannel* BSTAnimationGraphDataChannel::DeletingDtor_Actor_F
 }
 
 // sub_1406bbfd0  name: BSTAnimationGraphDataChannel<Actor,float,ActorTimeDeltaChannel>::`scalar deleting destructor'  // src: FO4_PDB (BSTAnimationGraphDataChannel<Actor,float,ActorTimeDeltaChannel>::`scalar deleting destructor', vtable sim 0.73)
-// sub_1406bbfd0: BSAnimationGraphChannel scalar deleting dtor (vptr set, +0x10 member dtor, sized free if flag&1)
+// sub_1406bbfd0: Destroys the object; the caller's flag says whether its memory is freed too.
 BSTAnimationGraphDataChannel* BSTAnimationGraphDataChannel::DeletingDtor_Actor_Float_ActorTimeDeltaChannel(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1406bbfd0);
     // install the base-class vtable before tearing down members
@@ -207,7 +207,7 @@ BSTAnimationGraphDataChannel* BSTAnimationGraphDataChannel::DeletingDtor_Actor_F
 }
 
 // sub_1406bc020  name: BSTAnimationGraphDataChannel<Actor,float,ActorTurnDeltaChannel>::`scalar deleting destructor'  // src: FO4_PDB (BSTAnimationGraphDataChannel<Actor,float,ActorTurnDeltaChannel>::`scalar deleting destructor', vtable sim 0.73)
-// BSAnimationGraphChannel scalar deleting destructor: vptr, member dtor at +0x10, optional sized delete (0x30).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BSTAnimationGraphDataChannel* BSTAnimationGraphDataChannel::DeletingDtor_Actor_Float_ActorTurnDeltaChannel(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1406bc020);
     *(void**)this = BSAnimationGraphChannel_vftable;
@@ -220,7 +220,7 @@ BSTAnimationGraphDataChannel* BSTAnimationGraphDataChannel::DeletingDtor_Actor_F
 }
 
 // sub_1406bc070  name: BSTAnimationGraphDataChannel<Actor,float,ActorWeaponSpeedChannel>::`scalar deleting destructor'  // src: FO4_PDB (BSTAnimationGraphDataChannel<Actor,float,ActorWeaponSpeedChannel>::`scalar deleting destructor', vtable sim 0.73)
-// sub_1406bc070: BSAnimationGraphChannel scalar deleting dtor (vptr set, member dtor at +0x10, optional delete size 0x28)
+// sub_1406bc070: Destroys the object; the caller's flag says whether its memory is freed too.
 BSTAnimationGraphDataChannel* BSTAnimationGraphDataChannel::DeletingDtor_Actor_Float_ActorWeaponSpeedChannel(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1406bc070);
     ((void**)this)[0] = BSAnimationGraphChannel_vftable;

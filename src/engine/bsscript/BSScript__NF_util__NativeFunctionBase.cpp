@@ -301,7 +301,7 @@ void* BSScript__NF_util__NativeFunctionBase::NativeFunctionBase_1414aa0f0(const 
 }
 
 // sub_1414aa3d0  name: BSScript::NF_util::NativeFunctionBase::`scalar deleting destructor'  // src: FO4_PDB (BSScript::NF_util::NativeFunctionBase::`scalar deleting destructor', vtable sim 0.81)
-// sub_1414aa3d0: scalar deleting dtor for NativeFunctionBase-derived IFunction (frees 0x50 bytes when flag bit 0 set)
+// sub_1414aa3d0: Destroys the script function; the caller's flag says whether its memory is freed too.
 BSScript__NF_util__NativeFunctionBase* BSScript__NF_util__NativeFunctionBase::Destruct_1414aa3d0(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1414aa3d0);
     void** vftable = (void**)this;  // src: GUESS (medium) vtable slot written at entry and exit
@@ -345,8 +345,6 @@ void BSScript__NF_util__NativeFunctionBase::SetCallableFromTasklets_1414a9c00(un
 }
 
 // sub_1414aa340  name: BSScript::NF_util::NativeFunctionBase::~NativeFunctionBase  // src: FO4_PDB (BSScript::NF_util::NativeFunctionBase::~NativeFunctionBase, Diaphora partial match (Local affinity, ratio 0.702), agrees with candidate rank 1)
-// sub_1414aa340 -- BSScript::NF_util::NativeFunctionBase destructor body: install the
-// NativeFunctionBase vtable, release the five owned members, then drop to the IFunction vtable.
 void BSScript__NF_util__NativeFunctionBase::Destruct_1414aa340() {
     SKD_FN(1414aa340);
     ((void**)this)[0] = vtbl_141b26cb8;

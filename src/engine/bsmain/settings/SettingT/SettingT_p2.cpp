@@ -15,7 +15,7 @@ extern "C" void Setting_dtor_c2320(Setting* self) throw(...);  // 140fc2320
 extern "C" void operator_delete_sized(void* self, unsigned long long size) throw(...);  // 1415a743c
 
 // sub_1406508a0  name: SettingT<RegSettingCollection>::`scalar deleting destructor'  // src: LE_MAP (??_G?$SettingT@VRegSettingCollection@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$SettingT@VRegSettingCollection@@)
-// SettingT<RegSettingCollection> scalar deleting dtor (size 0x18 free when flag bit0 set).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 // body: MUDCRAB (unmapped/support/Obj6508a0.cpp)
 Setting* SettingT::DeletingDtor_RegSettingCollection(unsigned int flags) noexcept {
     SKD_FN(1406508a0);

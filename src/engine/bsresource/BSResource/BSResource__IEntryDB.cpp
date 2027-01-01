@@ -73,7 +73,6 @@ BSResource__IEntryDB* BSResource__IEntryDB::IEntryDB() {
 }
 
 // sub_140ecd4c0  name: BSResource::IEntryDB::~IEntryDB  // src: GUESS (confidence: medium) (sets IEntryDB vtable, then destroys the 8 x 0x18-byte entry array at +8)
-// sub_140ecd4c0 -- BSResource::IEntryDB destructor body: set vtable, destroy the 8 x 0x18-byte entries at +8 via sub_140ecdda0.
 void BSResource__IEntryDB::Destruct_140ecd4c0() noexcept {
     SKD_FN(140ecd4c0);
     *((void**)this) = vtbl_141a440d0;
@@ -167,9 +166,7 @@ struct DtorScope_140ecddb0 {
 }
 
 // sub_140ecddb0  name: BSResource::IEntryDB::~IEntryDB  // src: GUESS (confidence: medium) (resets vtable, destroys 8-element array at +8, frees 0xd0 bytes when flag bit 0 set)
-// sub_140ecddb0: scalar deleting destructor of BSResource::IEntryDB (0xd0 bytes): resets the
-// vtable, runs the destructor of the 8-element slot array at +8 (0x18-byte elements), then
-// frees the object when bit 0 of the flags is set.
+// sub_140ecddb0: Destroys the object; the caller's flag says whether its memory is freed too.
 // body: MUDCRAB (bssystem/IEntryDB_ecddb0.cpp)
 BSResource__IEntryDB* BSResource__IEntryDB::Destruct_140ecddb0(unsigned flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(140ecddb0);

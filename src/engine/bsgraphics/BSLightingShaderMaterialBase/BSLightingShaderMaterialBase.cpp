@@ -337,7 +337,7 @@ void BSLightingShaderMaterialBase::LoadBinary(NiStream* stream /* src: GUESS (hi
 }
 
 // sub_141528c60  name: BSLightingShaderMaterialBase::~BSLightingShaderMaterialBase  // src: COMMONLIB (vtable slot 0x0: ~BSLightingShaderMaterialBase() override)
-// sub_141528c60 -- BSLightingShaderMaterialBase scalar deleting destructor (flags bit0 = also free the 0xa0-byte object).
+// sub_141528c60: Destroys the object; the caller's flag says whether its memory is freed too.
 BSLightingShaderMaterialBase* BSLightingShaderMaterialBase::DeletingDtor(unsigned flags) {
     SKD_FN(141528c60);
   this->Destruct();

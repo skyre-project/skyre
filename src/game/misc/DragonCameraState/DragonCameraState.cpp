@@ -146,7 +146,6 @@ extern "C" float DAT_1420b3e70;
 extern "C" float DAT_1420b3e88;
 
 // sub_14055c690  name: DragonCameraState::DragonCameraState  // src: GUESS (confidence: high) (Base ctor call, vtable stores at offsets 0 and 0x20, field defaults, returns this, in the DragonCame)
-// DragonCameraState-style ctor: base ctor call, two vtable stores, field init at +0xE8..+0x10C, returns this.
 DragonCameraState* DragonCameraState::Construct(PlayerCamera* playerCamera /* src: GUESS (low) */, Opaque_14055c690_param3* param3 /* src: GUESS (low) */) {
     SKD_FN(14055c690);
     this->ThirdPersonState::Construct(playerCamera, (int)param3);

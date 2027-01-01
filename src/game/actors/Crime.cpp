@@ -239,7 +239,6 @@ __forceinline void* ReadForm(BGSLoadGameBuffer* loadBuf /* src: GUESS (high) */)
 extern "C" int DAT_1420a8540;
 
 // sub_1407b6cb0  name: Crime::Crime  // src: LE_MAP (??0Crime@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// Object constructor: zero/default-init fields at a1 and member ctors at +0x28, +0x38, +0x6C; returns a1.
 Struct_1407b6cb0* Crime::Construct_1407b6cb0() {
     SKD_FN(1407b6cb0);
     Struct_1407b6cb0* self = (Struct_1407b6cb0*)this;

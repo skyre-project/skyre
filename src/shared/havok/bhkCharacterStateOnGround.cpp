@@ -215,7 +215,6 @@ long long bhkCharacterStateOnGround::Update(char* controller_) {
 }
 
 // sub_1410c87f0  name: bhkCharacterStateOnGround::~bhkCharacterStateOnGround  // src: COMMONLIB (vtable slot 0x0: ~bhkCharacterStateOnGround() override)
-// sub_1410c87f0: cloned from sub_140c44f60 (same instruction shape; address references re-pointed by shapeclone.py)
 // hkBaseObject scalar deleting dtor: set vptr, then free via sub_141177a80 or the TLS allocator's vfunc+0x10.
 bhkCharacterStateOnGround* bhkCharacterStateOnGround::DeletingDtor(unsigned flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(1410c87f0);

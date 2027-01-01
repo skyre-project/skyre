@@ -762,7 +762,7 @@ void TESSpellList::SaveGame(char* saveBuffer /* src: GUESS (medium) save buffer 
 }
 
 // sub_1401f2830  name: TESSpellList::~TESSpellList  // src: COMMONLIB (vtable slot 0x0: ~TESSpellList() override)
-// sub_1401f2830: TESSpellList scalar deleting dtor (vptr reset, base dtor, optional sized delete 0x10)
+// sub_1401f2830: Destroys the object; the caller's flag says whether its memory is freed too.
 TESSpellList* TESSpellList::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1401f2830);
     // vptr is set to the derived vtable first, then the base dtor runs

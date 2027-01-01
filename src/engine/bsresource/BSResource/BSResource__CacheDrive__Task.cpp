@@ -234,7 +234,7 @@ unsigned long long BSResource__CacheDrive__Task::WaitForFlag() {
 }
 
 // sub_140edabc0  name: BSResource::CacheDrive::Task::`scalar deleting destructor'  // src: FO4_PDB (BSResource::CacheDrive::Task::`scalar deleting destructor', vtable sim 0.73)
-// sub_140edabc0: CacheDrive::Task ctor; sets vtable, inits base at +0x10, optional delete (flags&1, size 0x40)
+// sub_140edabc0: Destroys the object; the caller's flag says whether its memory is freed too.
 BSResource__CacheDrive__Task* BSResource__CacheDrive__Task::Destruct_140edabc0(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140edabc0);
     *(void**)this = BSResource_CacheDrive_Task_vftable;

@@ -722,7 +722,7 @@ void FirstPersonState::InterpolateSmoothedValue() {
 }
 
 // sub_1408fc570  name: FirstPersonState::~FirstPersonState  // src: COMMONLIB (vtable slot 0x0: ~FirstPersonState() override)
-// sub_1408fc570: scalar deleting dtor thunk - base dtor, then sized free (0x90) if flag bit0 set; returns this
+// sub_1408fc570: Destroys the object; the caller's flag says whether its memory is freed too.
 FirstPersonState* FirstPersonState::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1408fc570);
     PlayerInputHandler_dtor_f46b0((char*)this);

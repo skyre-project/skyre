@@ -1,5 +1,4 @@
 // name: ClearIntrusiveList  // src: GUESS (confidence: medium) (walks singly-linked nodes via next at +8, optional deleter, frees with sized delete, nulls head; cal)
-// sub_1403e06b0: cloned from sub_1401c9200 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_1403e06b0 -- clear an intrusive singly-linked list: `list[1]` is the first node (next link at node+8,
 // 0x10-byte nodes).  Each node is unlinked (head advanced first) and destroyed with the optional deleter
 // `del(node, arg)`; with no deleter the node is itself cleared by recursion (sub_1403e06b0(node,0,0)) and

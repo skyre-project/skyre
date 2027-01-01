@@ -10,7 +10,7 @@ extern "C" void* DAT_143252948[2];
 extern "C" void* DAT_143252950;
 
 // sub_14064b0e0  name: IExplosionFactory::~IExplosionFactory  // src: COMMONLIB (vtable slot 0x0: virtual ~IExplosionFactory())
-// sub_14064b0e0: calls sub_1407e3530(this); if (flag & 1) sub_1415a743c(this, 8); returns this
+// sub_14064b0e0: Destroys the object; the caller's flag says whether its memory is freed too.
 __int64 IExplosionFactory::Destruct_14064b0e0(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14064b0e0);
     __int64 self /* src: GUESS (high) */ = (__int64)this;

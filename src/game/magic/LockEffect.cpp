@@ -67,7 +67,7 @@ void LockEffect::Start_1405c9e10() {
 }
 
 // sub_1405c9f10  name: LockEffect::~LockEffect  // src: COMMONLIB (vtable slot 0x13: virtual ~LockEffect())
-// Scalar deleting dtor: base dtor, conditional sized free (size 0x90), returns this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 LockEffect* LockEffect::DeletingDtor(unsigned int flags) {
     SKD_FN(1405c9f10);
     this->Destruct_1405bccd0();

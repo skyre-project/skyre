@@ -109,7 +109,7 @@ void CombatPathingRequestAdapter::LoadGame(BGSLoadGameBuffer* ctx /* src: GUESS 
 }
 
 // sub_1408e6740  name: CombatPathingRequestAdapter::`scalar deleting destructor'  // src: LE_MAP (??_GCombatPathingRequestAdapter@@UAEPAXI@Z, matched by vtable slot 0x0 of CombatPathingRequestAdapter)
-// CombatPathingRequest scalar deleting dtor: release members at +0x118/+0x110, optional sized delete(0x120).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 CombatPathingRequestAdapter* CombatPathingRequestAdapter::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1408e6740);
     Struct_1408e6740_member118* member118 = (Struct_1408e6740_member118*)((void**)this)[0x23];  // src: GUESS (medium) (refcounted member at +0x118)

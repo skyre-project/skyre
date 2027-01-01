@@ -750,7 +750,7 @@ void** SkyrimScript__HandlePolicy::HandlePolicy() {
 }
 
 // sub_1409f0760  name: SkyrimScript::HandlePolicy::~HandlePolicy  // src: EXE (RTTI SkyrimScript::HandlePolicy; scalar deleting destructor slot 0 of vtbl_141990f30)
-// SkyrimScript::HandlePolicy scalar deleting dtor (size 0x70 free when flags&1)
+// Destroys the object; the caller's flag says whether its memory is freed too.
 SkyrimScript__HandlePolicy* SkyrimScript__HandlePolicy::Destruct_1409f0760(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1409f0760);
     *(char**)this = SkyrimScript_HandlePolicy_vftable;

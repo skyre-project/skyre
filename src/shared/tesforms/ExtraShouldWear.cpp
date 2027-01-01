@@ -6,7 +6,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" char DAT_1417e5f20[];
 
 // sub_14018fbf0  name: ExtraShouldWear::~ExtraShouldWear  // src: COMMONLIB (vtable slot 0x0: ~ExtraShouldWear() override)
-// BSExtraData scalar deleting destructor: set vtable, optionally free (size 0x18), return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 ExtraShouldWear* ExtraShouldWear::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(14018fbf0);
     *((void**)this) = BSExtraData_vftable;

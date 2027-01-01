@@ -101,7 +101,6 @@ extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" void dtor_1417b78e0(void);
 
 // sub_141233fe0  name: MovementStateFollowPath::MovementStateFollowPath  // src: FO4_PDB (??0MovementStateFollowPath@@QEAA@XZ, best candidate within its source file (tools: small pool), confidence: medium: score 9.4, 5.7 above the next one)
-// sub_141233fe0: MovementStateFollowPath constructor (base ctor, zero +0x20, set two vtable pointers).
 MovementStateFollowPath* MovementStateFollowPath::Construct() {
     SKD_FN(141233fe0);
     ((MovementAgent*)this)->Construct();

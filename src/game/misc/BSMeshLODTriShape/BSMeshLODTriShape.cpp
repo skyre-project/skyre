@@ -79,7 +79,6 @@ void BSMeshLODTriShape::SaveBinary(NiStream* ctx /* src: GUESS (medium) */) {
 }
 
 // sub_14156fc90  name: BSMeshLODTriShape::BSMeshLODTriShape  // src: FO4_PDB (order: between 14156fae0 and 14156fe50; bytes partly alike, no other candidate close, 2 direct neighbours paired; FO4 size 66, here 47)
-// Constructor: base-ctor call, vtable store (BSMeshLODTriShape), byte fields +0x108/+0x150; returns this.
 BSMeshLODTriShape* BSMeshLODTriShape::Construct() {
     SKD_FN(14156fc90);
     this->Construct_140ef2250();

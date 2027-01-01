@@ -33,7 +33,7 @@ long long BGSAction::Destruct() noexcept {
 }
 
 // sub_140389080  name: BGSAction::~BGSAction  // src: COMMONLIB (vtable slot 0x0: ~BGSAction() override)
-// BGSAction scalar deleting dtor: set vptr, base/member dtors, conditional sized free (0x30)
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BGSAction* BGSAction::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140389080);
     *(void**)this = BGSAction_vftable;

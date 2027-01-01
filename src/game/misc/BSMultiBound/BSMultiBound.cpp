@@ -122,7 +122,6 @@ unsigned int BSMultiBound::IsEqual_140fcd7d0(NiObject* object) {
 }
 
 // sub_140fcd890  name: BSMultiBound::BSMultiBound  // src: FO4_PDB (order: between 140fcd7d0 and 140fcd990; bytes partly alike, no other candidate close, 2 direct neighbours paired; FO4 size 67, here 91)
-// sub_140fcd890 -- BSMultiBound constructor: base ctor, vtable, zero +0x10/+0x18, then NiPointer member reset.
 BSMultiBound* BSMultiBound::Construct() {
     SKD_FN(140fcd890);
   EHC(NiObject_ctor((NiObject*)this));

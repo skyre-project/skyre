@@ -5,8 +5,8 @@
 extern "C" unsigned DAT_1432049a4;
 extern "C" bool TestConvexShapesOverlap(void* target /* src: GUESS (low) */, void* block /* src: GUESS (low) */);  // 14056c160
 
-// retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and its
-// address is taken -- a callback / function-pointer table entry: the indirect caller may test eax). The value in al is unchanged.
+// Sets the whole return value, not just its low byte, as the original does:
+// its address is used as a function pointer, so a caller may test all of it.
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned int sub_14056f5e0(float* target /* src: GUESS (medium) */, float* src /* src: GUESS (medium) */) {
     float block[9];  // src: GUESS (medium) 9-slot block passed to sub_14056c160

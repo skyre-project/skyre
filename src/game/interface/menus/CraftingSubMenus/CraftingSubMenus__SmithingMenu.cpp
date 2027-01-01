@@ -536,7 +536,6 @@ CraftingSubMenus__SmithingMenu* CraftingSubMenus__SmithingMenu::SmithingMenu(lon
 }
 
 // sub_14091c630  name: SmithingMenu::~SmithingMenu  // src: GUESS (confidence: medium) (dtor body, resets vtables, releases members, tail-calls base dtor)
-// SmithingMenu dtor body: reset vtables, release members, tail-call base dtor (sub_14091c1f0).
 void* CraftingSubMenus__SmithingMenu::Destruct_14091c630() {
     SKD_FN(14091c630);
     *(void**)this = CraftingSubMenus_SmithingMenu_vftable;
@@ -562,7 +561,6 @@ void* CraftingSubMenus__SmithingMenu::Destruct_14091c630() {
 }
 
 // sub_14091daa0  name: CraftingSubMenus::SmithingMenu::`scalar deleting destructor'  // src: LE_MAP (??_GSmithingMenu@CraftingSubMenus@@UAEPAXI@Z, matched by vtable slot 0x0 of CraftingSubMenus::SmithingMenu)
-// SmithingMenu-style object ctor/teardown: sets vtables, releases members, conditional free (sub_14091daa0)
 CraftingSubMenus__SmithingMenu* CraftingSubMenus__SmithingMenu::Destruct_14091daa0(unsigned char flags /* src: GUESS (medium) */) {
     SKD_FN(14091daa0);
     CraftingSubMenus__SmithingMenu* self /* src: GUESS (high) */ = this;

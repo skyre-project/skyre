@@ -132,7 +132,7 @@ bool BGSProcedureKeepAnEyeOn::ConsiderPursuingActor(Actor* apTarget /* name src:
 }
 
 // sub_140476870  name: BGSProcedureKeepAnEyeOn::`scalar deleting destructor'  // src: LE_MAP (??_GBGSProcedureKeepAnEyeOn@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSProcedureKeepAnEyeOn)
-// sub_140476870: BGSProcedureKeepAnEyeOn deleting dtor (vptr set, base dtor, optional free of 0x38 bytes)
+// sub_140476870: Destroys the object; the caller's flag says whether its memory is freed too.
 BGSProcedureKeepAnEyeOn* BGSProcedureKeepAnEyeOn::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140476870);
     *((void**)this) = BGSProcedureKeepAnEyeOn_vftable;

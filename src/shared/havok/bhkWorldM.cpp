@@ -45,7 +45,7 @@ bhkWorldM* bhkWorldM::Construct(char* base /* src: GUESS (medium) */, void* sett
 }
 
 // sub_141082390  name: bhkWorldM::~bhkWorldM  // src: FNV_XBOX_PDB (vtable slot 0x0 of bhkWorldM, by order between named slots)
-// sub_141082390: bhkWorldM scalar deleting destructor
+// sub_141082390: Destroys the object; the caller's flag says whether its memory is freed too.
 bhkWorldM* bhkWorldM::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(141082390);
     *(void**)this = &(*(void**)&vtbl_141a831e8);

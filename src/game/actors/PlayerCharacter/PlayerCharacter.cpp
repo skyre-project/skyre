@@ -1452,7 +1452,7 @@ extern "C" char DAT_1433d3d97;
 extern "C" unsigned char DAT_143336528;
 extern "C" char DAT_1419ba670[];
 namespace {
-// Release one reference (count at +0x28, destructor vfn +8 of the sub-object at +0x20).
+// Releases one reference to the object reference and deletes it when that was the last one.
 inline void releaseRef(char* p) {
     if ((_InterlockedDecrement((volatile long*)&((TESObjectREFR*)p)->_refCount) & 0x3ff) == 0)
         ((NiRefObject*)(p + 0x20))->DeleteThis();
@@ -1477,13 +1477,7 @@ void* PlayerCharacter::GetItemCount(TESBoundObject* itemFilter /* src: GUESS (lo
 }
 
 // sub_140739610  name: PlayerCharacter::GetArmorValue  // src: COMMONLIB (CommonLibSSE-po3)
-// sub_140739610 -- armor rating contributed by one inventory entry for an actor: builds an
-//   (anonymous-namespace) ArmorRatingVisitorBase on the stack with the actor's armor perk value
-//   (AV 0x41) and the light/heavy armor skill multipliers (AV 0xc / 0xb through sub_14041f450);
-//   if the entry's object is armor (formType 0x1a) that is not a shield-like type 2 and the
-//   visitor accepts it (vfunc +0x20), its rating (sub_1402295e0, GetArmorFinalRating) is passed
-//   through perk entry point 0x55 (sub_14038cff0, BGSEntryPoint::HandleEntryPoint), accumulated,
-//   and the visitor's +0x28 hook runs. Returns the total.
+// sub_140739610: Returns the armor rating this inventory entry gives the player, with skill and perks.
 float PlayerCharacter::GetArmorValue(InventoryEntryData* entry /* src: GUESS (medium) */) {
     SKD_FN(140739610);
     Visitor v;  // src: GUESS (medium)
@@ -1563,7 +1557,7 @@ float PlayerCharacter::GetEquippedWeaponsDamage() {
 }
 
 // sub_140739980  name: PlayerCharacter::GetDamage  // src: COMMONLIB (CommonLibSSE-po3)
-// sub_140739980 -- if p2 && p2->[0x1a]: ')' -> sub_14073ac40(p1, n, 0, sub_1402287c0(p2)); '*' -> sub_14073ac40(p1, 0, n, 1.0f); else 0.
+// sub_140739980: Returns the damage of a weapon or of ammunition; zero for anything else.
 float PlayerCharacter::GetDamage(void** operands /* src: GUESS (low) */) {
     SKD_FN(140739980);
     if (operands == 0) return 0.0f;
@@ -1584,7 +1578,6 @@ float PlayerCharacter::GetDamage(void** operands /* src: GUESS (low) */) {
 
 // sub_14073f670  name: PlayerCharacter::PlayerCharacter  // src: FO4_PDB (PlayerCharacter::PlayerCharacter, grow rv6 G1 (name deferred to rv8: file was claimed by another lane))
 // locals: src: GUESS (confidence: medium) (named from their use)
-// sub_14073f670: PlayerCharacter constructor
 char* PlayerCharacter::Construct() {
     SKD_FN(14073f670);
     BaseVtables* vtables = (BaseVtables*)this;
@@ -2180,7 +2173,7 @@ void PlayerCharacter::ModifyMovementData(float delta /* src: GUESS (medium) */, 
 }
 
 // sub_140746dc0  name: PlayerCharacter::UpdateAlpha  // src: COMMONLIB (vtable slot 0xe0: virtual void UpdateAlpha())
-// sub_140746dc0: calls sub_1406d43e0((Actor*)this), maxes vfunc+0x710 result with a global float, tail-calls vfunc+0x708(this, max).
+// sub_140746dc0: Updates the alpha, keeping an invisible player at least at the minimum visibility.
 long long PlayerCharacter::UpdateAlpha() {
     SKD_FN(140746dc0);
     this->Actor::UpdateAlpha();
@@ -2242,7 +2235,7 @@ long long PlayerCharacter::AddPlayerAddItemEvent(char* eventSource /* src: GUESS
 }
 
 // sub_140747af0  name: PlayerCharacter::Get3D2  // src: COMMONLIB (vtable slot 0x70: virtual NiAVObject* Get3D2() const)
-// sub_140747af0: if vcall+0x388 true or [this+0x900] null -> sub_1402ebce0((TESObjectREFR*)this), else return [this+0x900]
+// sub_140747af0: Returns the first person model while in first person, when there is one; else the third person model.
 NiAVObject* PlayerCharacter::Get3D2() {
     SKD_FN(140747af0);
     if (this->Is3rdPersonVisible())
@@ -2255,7 +2248,7 @@ NiAVObject* PlayerCharacter::Get3D2() {
 }
 
 // sub_140747b30  name: PlayerCharacter::GetCurrent3D  // src: COMMONLIB (vtable slot 0x8d: virtual NiAVObject* GetCurrent3D() const)
-// sub_140747b30: if vcall[0x388](this) then return sub_1402ebce0((TESObjectREFR*)this) else return this->[+0x900]
+// sub_140747b30: Returns the model of the current view: first or third person.
 NiAVObject* PlayerCharacter::GetCurrent3D() {
     SKD_FN(140747b30);
     // 3rd-person visible: the reference's own 3D; otherwise the cached node at +0x900.
@@ -2265,7 +2258,7 @@ NiAVObject* PlayerCharacter::GetCurrent3D() {
 }
 
 // sub_140747b70  name: PlayerCharacter::Get3D1  // src: COMMONLIB (vtable slot 0x6f: virtual NiAVObject* Get3D1(bool a_firstPerson) const)
-// sub_140747b70: returns pointer at +0x900 if flag is set, otherwise tail-calls sub_1402ebce0
+// sub_140747b70: Returns the first or third person model.
 NiAVObject* PlayerCharacter::Get3D1(bool isFirstPerson /* src: GUESS (high) */) {
     SKD_FN(140747b70);
     if (isFirstPerson)
@@ -2452,7 +2445,7 @@ void PlayerCharacter::ReturnToLastKnownGoodPosition(bool defer) {
 }
 
 // sub_140748c50  name: PlayerCharacter::GetBiped2  // src: COMMONLIB (vtable slot 0x7f: virtual const BSTSmartPointer<BipedAnim>& GetBiped2() const)
-// sub_140748c50: if vfunc[0x388] or [this+0x8f8]==0 tail-call sub_14073a760, else return &[this+0x8f8]
+// sub_140748c50: Returns the first person biped while in first person, when there is one; else the third person one.
 __int64* PlayerCharacter::GetBiped2() {
     SKD_FN(140748c50);
     if (this->Is3rdPersonVisible())
@@ -2464,7 +2457,7 @@ __int64* PlayerCharacter::GetBiped2() {
 }
 
 // sub_140748c90  name: PlayerCharacter::GetCurrentBiped  // src: COMMONLIB (vtable slot 0x80: virtual const BSTSmartPointer<BipedAnim>& GetCurrentBiped() const)
-// sub_140748c90: vcall+0x388 on *a1, then tail-jump to vcall+0x3f0 with (a1, !result)
+// sub_140748c90: Returns the biped of the current view.
 void* PlayerCharacter::GetCurrentBiped() {
     SKD_FN(140748c90);
     // vtable pointer is cached before the first virtual call, as in the original
@@ -2516,10 +2509,7 @@ void PlayerCharacter::OnItemEquipped(bool playAnim /* src: GUESS (low) */) {
 }
 
 // sub_140749190  name: PlayerCharacter::CheckPoisonWeapon  // src: COMMONLIB (CommonLibSSE-po3)
-// sub_140749190 -- poison-weapon prompt. Looks up the equipped weapon (sub_140720660); if it is a
-// TESObjectWEAP (RTTI cast) with a nonzero type: type 8 -> "cannot poison" message; already poisoned
-// (sub_140228cb0 != 0) -> "already poisoned" message; else stores the requested poison at self+0x978 and
-// shows the confirm prompt ("%s%s?" via sprintf_s, two buttons). Otherwise shows the "equip a weapon" message.
+// sub_140749190: Asks whether to poison the equipped weapon, or says why it cannot be done.
 void PlayerCharacter::CheckPoisonWeapon(long long poison) {
     SKD_FN(140749190);
     if (poison != 0) {
@@ -2552,7 +2542,7 @@ void PlayerCharacter::CheckPoisonWeapon(long long poison) {
 }
 
 // sub_1407494c0  name: PlayerCharacter::CheckCast  // src: COMMONLIB (vtable slot 0x110: virtual bool CheckCast(MagicItem* a_spell, bool a_dualCast, MagicSystem::CannotCastReason* a_reason))
-// sub_1407494c0: returns sub_1406d66f0((Actor*)a1, (MagicItem*)a2, a3, a4) && sub_14076a540((MagicItem*)a2, 0, a4)
+// sub_1407494c0: Says whether the spell can be cast: the Actor checks and the player's own.
 char PlayerCharacter::CheckCast(MagicItem* spell /* src: GUESS (high) */, unsigned char dualCast /* src: GUESS (medium) */, void* reason /* src: GUESS (medium) */) {
     SKD_FN(1407494c0);
     if (!this->Actor::CheckCast(spell, dualCast, reason))
@@ -2591,7 +2581,7 @@ long long PlayerCharacter::InitiateGetUpPackage() {
 }
 
 // sub_1407499e0  name: PlayerCharacter::UseSkill  // src: COMMONLIB (by vtable slot, confidence: high: slot 0xf7 of Actor; the name our header has for it from CommonLib)
-// sub_1407499e0: if (amount > 0.0f) return sub_14078dcb0(a1->[0x9C0], skillIndex, amount, a4, a5, true, false);
+// sub_1407499e0: Adds experience to a skill for a positive amount.
 long long PlayerCharacter::UseSkill(int skillIndex /* src: GUESS (medium) */, float amount /* src: GUESS (medium) */, TESForm* advanceObject, int a5) {
     SKD_FN(1407499e0);
     s64 result;
@@ -2601,7 +2591,7 @@ long long PlayerCharacter::UseSkill(int skillIndex /* src: GUESS (medium) */, fl
 }
 
 // sub_140749a40  name: PlayerCharacter::InitValues  // src: COMMONLIB (vtable slot 0x118: virtual void InitValues())
-// sub_140749a40: calls sub_1406ad3b0((Actor*)this), then tail-calls sub_14078e940(this->[+0x9c0]).
+// sub_140749a40: Initialises the actor values, then the skill data.
 __int64 PlayerCharacter::InitValues() {
     SKD_FN(140749a40);
     this->Actor::InitValues();
@@ -2644,7 +2634,7 @@ void PlayerCharacter::Resurrect(bool resetInventory, bool attach3D) {
 }
 
 // sub_14074a500  name: PlayerCharacter::IsInvulnerable  // src: COMMONLIB (vtable slot 0x4: virtual bool IsInvulnerable())
-// sub_14074a500: if global flag set return 1; else return (sub_1406756b0(self-0xa0) != 0)
+// sub_14074a500: Says whether the player cannot be hurt, by a global switch, as a ghost or by the checks of any actor.
 char PlayerCharacter::IsInvulnerable_14074a500() {
     SKD_FN(14074a500);
     const WholeObject<PlayerCharacter, 0xA0> self(this);  // called through the MagicTarget part at A0
@@ -2657,22 +2647,7 @@ char PlayerCharacter::IsInvulnerable_14074a500() {
 }
 
 // sub_14074a8a0  name: PlayerCharacter::UpdateInstancedQuestObjective  // src: LE_MAP (?UpdateInstancedQuestObjective@PlayerCharacter@@QAEXPAVBGSQuestObjective@@I@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_14074a8a0: quest-objective bookkeeping of the story/quest manager at DAT_143230778: (objective, state) pairs are
-// appended to the "recent objective updates" array at +0x590 (trimmed to DAT_1420b74d8 entries by dropping the oldest
-// quest's run of entries), the objective's quest gets flag 0x2000 (sub_1403d0480), and the per-quest target array in the
-// map at +0x5B0 is refreshed (existing entry: sub_14039b790; new entry: sub_14039b810 into a scrap array, moved to a
-// heap array, inserted). Runs under the lock at +0x3E8 with alloc tag 0x69.
-// From the retail asm (argument registers checked per call):
-//   +0x67  sub_140199fa0(&guard, a1+0x3E8)            +0x77  sub_140391b90(&item, a2, r8d = a3)
-//   +0xb3  sub_140391bb0(&arr[i], &item)              +0xd4  sub_140391bd0(&arr[found])
-//   +0x102 sub_140ce0a20(&arr.size, {vtbl_1417e16e8, &arr}, arr.cap, 0x10)
-//   +0x12d sub_1403d0480(a2->quest, dl = 1)
-//   +0x1be sub_140ce0980(&arr.size, arr.data, 0, n, size - n, 0x10)
-//   +0x1d6 sub_140ce25f0(&hash, quest)                +0x22c sub_14039b790(a2, holder, r8b = 1)
-//   +0x246 sub_140772010(a1+0x5A8, &quest)            +0x278 sub_1415a743c(holder, 0x18)
-//   +0x2bd sub_140ce09f0(&scrap.size, {vtbl_1417efb40, &scrap}, 0x10, 8)
-//   +0x2d8 sub_14039b810(a2, &scrap, r8b = 1)         +0x325 sub_140764ba0(new 0x18, &scrap)
-//   +0x346 sub_140766310(a1+0x5B0, &quest, &holder, r9 = &alloc slot (the callee overwrites r9 before reading it))
+// sub_14074a8a0: Records the change of a quest objective in the recent list and refreshes the targets of its quest.
 void PlayerCharacter::UpdateInstancedQuestObjective(char* objective /* src: GUESS (medium) */, unsigned int state /* src: GUESS (medium) */) {
     SKD_FN(14074a8a0);
     unsigned* tagSlot = &tls_memContext;
@@ -2996,7 +2971,7 @@ void PlayerCharacter::PickUpObject_14074c560(TESObjectREFR* object /* src: COMMO
 }
 
 // sub_14074e5c0  name: PlayerCharacter::SavePlayerChunk  // src: GUESS (confidence: low) (sub_140619400 calls it with its save chunk; writes the tint masks' part with it; CommonLib: Unk_12A)
-// sub_14074e5c0: calls sub_14073a870(a1,a2), then tail-returns sub_14073e7b0(a1+0xB20,a2,a1).
+// sub_14074e5c0: Saves the player: the Character data, then the tint masks.
 __int64 PlayerCharacter::SavePlayerChunk(__int64 buffer /* src: GUESS (low) */) {
     SKD_FN(14074e5c0);
     ((void (*)(void*, __int64))Character_SaveGame)(this, buffer);
@@ -3151,10 +3126,7 @@ void PlayerCharacter::StartGrabObject() {
 
 // sub_140754110  name: PlayerCharacter::DestroyMouseSprings  // src: COMMONLIB (CommonLibSSE-po3)
 // locals: src: GUESS (confidence: medium) (named from their use)
-// Object teardown ("Unload3D"-style) helper: under alloc tag 0x31, release the children held in the
-// small-array at +0x8a8 (calling each child's vfunc 0x150, its lock/owner at +0x430, and dropping the
-// ref), clear the array and state, resolve the handle at +0x8d8 and register it with the global at
-// sub_1401da8f0()+0x580 if its owner accepts it, then reset the handle and run the finish hooks.
+// sub_1401da8f0: Releases everything the player holds with the mouse springs and resets the grabbed object.
 unsigned PlayerCharacter::DestroyMouseSprings() {
     SKD_FN(140754110);
     AutoMemContext allocScope(MC_HAVOK_ACTION);  // src: GUESS (medium)
@@ -3230,7 +3202,7 @@ unsigned PlayerCharacter::DestroyMouseSprings() {
 }
 
 // sub_140754640  name: PlayerCharacter::SetDifficultyLevel  // src: GUESS (confidence: high) (range-checks and stores difficulty; every caller passes iDifficulty_GamePlay)
-// sub_140754640: if 0 <= a2 <= (bool)sub_140223650() + 4, store a2 at this+0xB08
+// sub_140754640: Sets the difficulty, when the level is in range.
 void PlayerCharacter::SetDifficultyLevel(int index /* src: GUESS (medium) */) {
     SKD_FN(140754640);
     // Accept only indices in [0, sub_140223650() + 4]; the stored value is the index.
@@ -3239,7 +3211,7 @@ void PlayerCharacter::SetDifficultyLevel(int index /* src: GUESS (medium) */) {
 }
 
 // sub_140754790  name: PlayerCharacter::PlayMagicFailureSound  // src: COMMONLIB (CommonLibSSE-po3)
-// sub_140754790: select sub-record at a1+0x6B0/0x6A4 by kind; refresh it or copy a looked-up record into it.
+// sub_140754790: Restarts the sound of a failed spell or shout at the player's position.
 void PlayerCharacter::PlayMagicFailureSound(unsigned kind /* src: GUESS (medium) */) {
     SKD_FN(140754790);
     int off = (kind == 0xB) ? 0x6B0 : 0x6A4;  // slot offset chosen by kind  // src: GUESS (medium)
@@ -3379,7 +3351,7 @@ void PlayerCharacter::UpdateRefLight_140754de0() {
 }
 
 // sub_140755200  name: PlayerCharacter::OnPlayerAction  // src: FO4_PDB (order: between 140754de0 and 1407568c0; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 716, here 463)
-// sub_140755200: switch on a2 (char code) to update a1 state via callees; stores a2 into a1->+0xb00.
+// sub_140755200: Updates the player's state for the given action and remembers the action.
 char PlayerCharacter::OnPlayerAction(int opcode /* src: GUESS (low) */, TESActionData* actionData /* src: GUESS (medium) */) {
     SKD_FN(140755200);
     TESObjectWEAP* weapon;  // src: GUESS (medium)
@@ -3446,9 +3418,7 @@ char PlayerCharacter::OnPlayerAction(int opcode /* src: GUESS (low) */, TESActio
 }
 
 // sub_1407559f0  name: PlayerCharacter::SetAIDriven  // src: COMMONLIB (CommonLibSSE-po3)
-// sub_1407559f0 -- toggle a mode: calls vslot 0xc (enable) or 0xd (disable) on the manager
-// returned by sub_1406a51b0; on disable, if the object at sub_1406e9a80((AIProcess*)(this->+0xf8)) has type
-// 0x25 also notify sub_1408fa270(DAT_1431a5478). Stores the flag in bit 3 of byte +0xbea.
+// sub_1407559f0: Hands the player's movement to the AI or takes it back.
 void PlayerCharacter::SetAIDriven(unsigned char flag /* src: GUESS (medium) */) {
     SKD_FN(1407559f0);
     Struct_1407559f0_managerSlot* managerSlot = (Struct_1407559f0_managerSlot*)((char** (*)(void*))Actor_QMovementControllerNPC)(this);  // src: GUESS (low)
@@ -3496,9 +3466,7 @@ bool PlayerCharacter::PlayPickUpSound_140756b10(TESBoundObject* object /* src: G
 }
 
 // sub_140757a70  name: PlayerCharacter::UpdateCrosshairs  // src: COMMONLIB (CommonLibSSE-po3)
-// Fill the pending message-queue entry for the crosshair/activate-target ref: resolve the handle at DAT_1431e0b70
-// (+4, or +0xc when the first is null), read its name/prompt text via entry-point 0x4a/0x51 and queue the entry
-// (kind 2 + isFallback); otherwise show the empty default text. Runs under alloc tag 0x46; returns the previous tag.
+// Queues the activation prompt of the reference under the crosshair, or the empty default text.
 unsigned PlayerCharacter::UpdateCrosshairs() {
     SKD_FN(140757a70);
     unsigned prevTag = tls_memContext;  // src: GUESS (high)
@@ -3661,12 +3629,8 @@ void PlayerCharacter::UnlockWord(void* power /* src: COMMONLIB (vtbl UnlockWord 
 }
 
 // sub_140758e70  name: PlayerCharacter::SetCrimeGoldValue  // src: COMMONLIB (vtable slot 0xb5: virtual void SetCrimeGoldValue(TESFaction* a_faction, bool a_violent, std::uint32_t a_amount))
-// sub_140758e70 -- PlayerCharacter: set the crime gold for one faction (a2): the hash map at +0x3f8
-// (BSTHashMap<TESFaction*, {violent, nonViolent, totalNonViolent?, totalViolent}>; buckets at +0x418, capacity at
-// +0x3fc, sentinel at +0x408, 0x20-byte entries {key, value[4] +8, next +0x18}). a3 picks the violent (true) or the
-// non-violent (false) value; a non-zero a4 is also added to the matching running total. The entry is written back
-// (sub_1407664b0) and a crime-gold event {faction, new total, old total} goes to the event source sub_14076e8e0()
-// (sub_14076b6d0). An unwritten trap stub until 2026-11-11 (hitting a townsperson, attacknpc.txt).
+// sub_140758e70: Sets the violent or non-violent crime gold of a faction, adds to the running total and sends the crime gold
+// event.
 void PlayerCharacter::SetCrimeGoldValue(TESFaction* faction /* src: GUESS (high) */, bool violent /* src: GUESS (high) */, uint32_t amount /* src: GUESS (medium) */) {
     SKD_FN(140758e70);
     if (!faction)
@@ -3694,7 +3658,7 @@ void PlayerCharacter::SetCrimeGoldValue(TESFaction* faction /* src: GUESS (high)
 }
 
 // sub_140758fb0  name: PlayerCharacter::ModCrimeGoldValue  // src: COMMONLIB (vtable slot 0xb6: virtual void ModCrimeGoldValue(TESFaction* a_faction, bool a_violent, std::int32_t a_amount))
-// sub_140758fb0: if a2, call vslot 0x958/0x960 by a3, clamp (ret+a4) to >=0, call vslot 0x5a8.
+// sub_140758fb0: Adds to the violent or non-violent crime gold of a faction, not below zero.
 int PlayerCharacter::ModCrimeGoldValue(TESFaction* faction /* src: GUESS (high) */, unsigned char violent /* src: GUESS (high) */, int amount /* src: GUESS (high) */) {
     SKD_FN(140758fb0);
     int goldValue = 0;  // src: GUESS (medium) result returned to caller, clamped at zero
@@ -3716,9 +3680,8 @@ int PlayerCharacter::ModCrimeGoldValue(TESFaction* faction /* src: GUESS (high) 
 
 // sub_140759040  name: PlayerCharacter::RemoveCrimeGoldValue  // src: COMMONLIB (vtable slot 0xb7: virtual void RemoveCrimeGoldValue(TESFaction* a_faction, bool a_violent, std::int32_t a_amount))
 // locals: src: GUESS (confidence: medium) (named from their use)
-// sub_140759040: looks the faction up in the crime-gold map at this+0x3F8 (value = 4 ints), adds `amount` to the
-// violent pair (ints 0 and 3) or the non-violent pair (ints 1 and 2), clamping each at 0, writes the entry back with
-// sub_1407664b0 and sends {faction, int0+int1 (new), int0+int1 (old)} to the event source from sub_14076e8e0.
+// sub_140759040: Takes crime gold off the violent or non-violent amount of a faction, not below zero, and sends the crime gold
+// event.
 void PlayerCharacter::RemoveCrimeGoldValue(TESFaction* faction /* src: GUESS (high) */, bool violent /* src: GUESS (high) */, int amount /* src: GUESS (high) */) {
     SKD_FN(140759040);
     if (!faction)
@@ -3809,7 +3772,7 @@ L7:
 
 // sub_14075a390  name: PlayerCharacter::ServePrisonTime  // src: COMMONLIB (vtable slot 0xba: virtual void ServePrisonTime())
 // locals: src: GUESS (confidence: medium) (named from their use)
-// sub_14075a390: per-frame actor/time update; gated freeze path with vtable dispatch, timer math and cleanup.
+// sub_14075a390: Makes the player serve the prison time of the faction that holds them.
 void PlayerCharacter::ServePrisonTime() {
     SKD_FN(14075a390);
     TESFaction* process = this->currentPrisonFaction;  // src: GUESS (medium) (value loaded from unk728)
@@ -3941,8 +3904,7 @@ void PlayerCharacter::PayFine(TESFaction* faction, bool goToJail /* src: GUESS (
 }
 
 // sub_14075a890  name: PlayerCharacter::SetEscaping  // src: COMMONLIB (CommonLibSSE-po3)
-// sub_14075a890 -- pay/clear pending crime-gold record: if self->+0x728 has a nonzero count and `payNow`, format a
-// "%d %s %s" message, notify, release the record, clear the slot; then set bit 6 of byte +0xbe8 from `escapingFlag`.
+// sub_14075a890: Records whether the player is escaping; when asked, takes the payment for the pending crime gold first.
 void PlayerCharacter::SetEscaping(unsigned char escapingFlag /* src: GUESS (medium) */, char payNow /* src: GUESS (medium) */) {
     SKD_FN(14075a890);
     TESFaction* crimeRec = this->currentPrisonFaction;  // src: GUESS (medium)
@@ -4011,7 +3973,7 @@ long long PlayerCharacter::WeaponSwingCallBack_14075ac60() {
 
 // sub_14075ad40  name: PlayerCharacter::GetLookingAtLocation  // src: COMMONLIB (vtable slot 0x5b: NiPoint3 GetLookingAtLocation() const override)
 // locals: src: GUESS (confidence: medium) (named from their use)
-// sub_14075ad40: init out float[3] from constants; if vcall(0x388) false and sub_1408f89b0 true, add const to [2]; else copy 12-byte record from sub_140692c20.
+// sub_14075ad40: Returns where the player looks: a fixed point in first person, else the Character's answer.
 float* PlayerCharacter::GetLookingAtLocation(float* position /* src: GUESS (medium) */) {
     SKD_FN(14075ad40);
     char tmp[0x18];
@@ -4093,7 +4055,7 @@ void* PlayerCharacter::AdjustLocationForFirstPerson(float* origin /* src: GUESS 
 }
 
 // sub_14075c250  name: PlayerCharacter::DrinkPotion  // src: COMMONLIB (vtable slot 0x10f: virtual bool DrinkPotion(AlchemyItem* a_potion, ExtraDataList* a_extralist))
-// sub_14075c250: call sub_1406d5890; if it returned true and DAT_14219e5c0->[+0x160] != 0, call sub_1405d2490(a1+0xa0, a2); return the first result.
+// sub_14075c250: Drinks the potion; with one menu open also starts its spell.
 unsigned int PlayerCharacter::DrinkPotion_14075c250(AlchemyItem* potion /* src: GUESS (high) */, ExtraDataList* extralist /* src: GUESS (high) */) {
     SKD_FN(14075c250);
     unsigned char drank = this->Actor::DrinkPotion(potion, extralist);  // src: GUESS (medium) (bool result of Actor::DrinkPotion)
@@ -4104,7 +4066,7 @@ unsigned int PlayerCharacter::DrinkPotion_14075c250(AlchemyItem* potion /* src: 
 }
 
 // sub_14075ceb0  name: PlayerCharacter::GetTintMask  // src: COMMONLIB (CommonLibSSE-po3)
-// Returns the idx-th entry (0-based) whose +0x10 key equals key in the array at this+0xB20 (count at +0xB30), or null.
+// Returns the tint mask of the given type with the given number, or null.
 void* PlayerCharacter::GetTintMask(int key /* src: GUESS (high) */, int idx /* src: GUESS (high) */) {
     SKD_FN(14075ceb0);
     unsigned entryCount = this->tintMasks.size;  // src: GUESS (high) array length
@@ -4128,7 +4090,7 @@ void* PlayerCharacter::GetTintMask(int key /* src: GUESS (high) */, int idx /* s
 }
 
 // sub_14075d7a0  name: PlayerCharacter::GetCanTravelToDestByFlyingMount  // src: FO4_PDB (order: between 14075d480 and 14075e300; bytes alike, no other candidate close, callees or strings agree; FO4 size 299, here 243)
-// sub_14075d7a0: checks if two reference objects resolve to the same target via sub_1402f3e00
+// sub_14075d7a0: Says whether the player can fly to the destination on the current mount.
 bool PlayerCharacter::GetCanTravelToDestByFlyingMount(unsigned* refHandle /* src: GUESS (low) */) {
     SKD_FN(14075d7a0);
     bool result = false;  // src: GUESS (high)
@@ -4218,7 +4180,7 @@ char PlayerCharacter::DoSetSitSleepState(unsigned int sitSleepState /* src: GUES
 }
 
 // sub_14075ea10  name: PlayerCharacter::ClearQueuedBipedObjects  // src: GUESS (confidence: medium) (drains the queued loads of the 42 biped objects; the werewolf and vampire lord effects call it before the race change; CommonLib: Unk_A2)
-// sub_14075ea10: if this->[0xf8] set, init local from it and iterate 42 records at this->[0x8f8]+0x10 (stride 0x78) via sub_140671c80 until it returns false.
+// sub_14075ea10: Empties the queued biped objects of the process and of each biped.
 void PlayerCharacter::ClearQueuedBipedObjects() {
     SKD_FN(14075ea10);
     if (this->currentProcess) {
@@ -4551,9 +4513,7 @@ void PlayerCharacter::UpdateWhenAIControlledOrDead(float dt /* src: GUESS (high)
 }
 
 // sub_140760b50  name: PlayerCharacter::UpdateActor3DPosition  // src: COMMONLIB (vtable slot 0x11f: virtual void UpdateActor3DPosition())
-// Build the Z-rotation matrix of the actor's yaw (vfn +0x520), write it plus the actor's position (+0x54) into the
-// two nodes returned by vfn +0x378 (arg 1, then 0); when the actor (or its controlling ref) has a pitch (+0x24c) /
-// roll (+0x250) component, multiply those rotations in and write the final matrix into the second node only.
+// Writes the player's yaw, pitch, roll and position into the first and third person models.
 void PlayerCharacter::UpdateActor3DPosition_140760b50() {
     SKD_FN(140760b50);
     typedef char* (*GetNode)(char*, char);
@@ -4651,7 +4611,7 @@ void PlayerCharacter::UpdateActor3DPosition_140760b50() {
 }
 
 // sub_140760e00  name: PlayerCharacter::SetWeaponMagicDrawn  // src: LE_MAP (slot 0x15 of the base ActorState at +C0; CommonLib: Unk_15)
-// sub_140760e00: conditionally sets a byte flag in the global object, clears float field +0x968, then tail-calls sub_1406d9a20.
+// sub_140760e00: Puts the weapon or magic away or out, and tells the camera.
 long long PlayerCharacter::SetWeaponMagicDrawn(unsigned char flag /* src: GUESS (medium) */) {
     SKD_FN(140760e00);
     const WholeObject<PlayerCharacter, 0xC0> self(this);  // called through the ActorState part at C0
@@ -4766,7 +4726,7 @@ void PlayerCharacter::EffectAdded_140761690(ActiveEffect* effect /* src: COMMONL
 }
 
 // sub_140769500  name: PlayerCharacter::~PlayerCharacter  // src: COMMONLIB (vtable slot 0x0: ~PlayerCharacter() override)
-// sub_140769500: calls sub_140740690(a1); if (deleteFlags & 1) sub_1415a743c(a1, 0xbf0); returns a1
+// sub_140769500: Destroys the player; the caller's flag says whether its memory is freed too.
 PlayerCharacter* PlayerCharacter::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(140769500);
     PlayerCharacter_dtor_40690(this);
@@ -4858,7 +4818,7 @@ unsigned int PlayerCharacter::CheckValidTarget_140776c10(TESObjectREFR* target) 
 }
 
 // sub_140776c90  name: PlayerCharacter::UseAmmo  // src: COMMONLIB (vtable slot 0xd2: virtual std::uint32_t UseAmmo(std::uint32_t a_shotCount))
-// sub_140776c90: guarded dispatch on a1+0xF8 object; returns 0, 0x64, or sub_1406c8a80 result (calls sub_140776d10 on zero).
+// sub_140776c90: Returns what the Actor method leaves of the ammunition; a fixed count under a global switch.
 unsigned int PlayerCharacter::UseAmmo(int shotCount /* src: GUESS (medium) */) {
     SKD_FN(140776c90);
     AIProcess* aiProcess = (AIProcess*)(*(long long*)&this->currentProcess);  // src: GUESS (confidence: medium)
@@ -5197,7 +5157,7 @@ void PlayerCharacter::AttachArrow(void* /*biped*/) {
 }
 
 // sub_140778c60  name: PlayerCharacter::DetachArrow  // src: COMMONLIB (vtable slot 0xce: virtual void DetachArrow(const BSTSmartPointer<BipedAnim>& a_biped))
-// sub_140778c60: vtable(+0x3f0)(false) -> sub_1406c84c0; vtable(+0x3f0)(true) -> tail sub_1406c84c0
+// sub_140778c60: Detaches the arrow from both the third and the first person biped.
 void* PlayerCharacter::DetachArrow(void* arrowName /* src: GUESS (medium) */) {
     SKD_FN(140778c60);
     // detach from the third-person biped first, then the first-person one (tail call)

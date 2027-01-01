@@ -11,7 +11,7 @@ extern "C" unsigned long long DAT_141a20cf8;
 extern "C" unsigned long long DAT_141a20d00;
 
 // sub_140cd85e0  name: `anonymous namespace'::MonitorAPO::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0xe of `anonymous namespace'::MonitorAPO; the LE vtable of the class has the same number of slots and this function there)
-// sub_140cd85e0: scalar deleting destructor (base dtor, then sized delete of 0x38 bytes if flag bit 0 set)
+// sub_140cd85e0: Destroys the object; the caller's flag says whether its memory is freed too.
 MonitorAPO* MonitorAPO::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140cd85e0);
     CXAPOBase_dtor(this);

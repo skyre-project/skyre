@@ -323,8 +323,6 @@ void BGSProcedureBase::SetFlagOverrides(Opaque_14045c240_newValue* newValue /* s
 }
 
 // sub_14045cc90  name: BGSProcedureBase::~BGSProcedureBase  // src: EXE (stores the vtables BGSProcedureBase -> IProcedure into its object in this order (RTTI))
-// sub_14045cc90 -- BGSProcedureBase destructor body: reset vftable, sized-free [+0x30], clear array [+8]
-// (zero count [+0x18]), run member dtors (+0x18, +8), then base (IProcedure) vftable.
 void BGSProcedureBase::Destruct() noexcept {
     SKD_FN(14045cc90);
     *((void**)this) = vtbl_1418c8af8;
