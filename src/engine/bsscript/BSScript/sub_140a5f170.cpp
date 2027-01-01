@@ -1,47 +1,6 @@
 // name: BSScript::ResolveObjectFromHandle  // src: GUESS (confidence: low) (tag-checks a handle, dispatches through a global policy vtable, returns resolved object or 0)
-// Conditional virtual-dispatch check on a managed object's type-tagged handle; returns the dispatched result or 0.
-#include "types/BSScript__IObjectHandlePolicy.h"
-#include "types/TESPackage.h"
-#include "types/BSScript__Object.h"
-#include <stdint.h>
-#include "global_names.h"  // global names
+#include "script_classes.h"
 
-extern "C" unsigned int* BSScript_Variable_AsObjectReference(void* p);  // 141490780: the variable's object pointer
-extern "C" void* DAT_1433d3750;
-
-namespace {
-// the type word of a script variable: a raw type, or a pointer to the script class (low bit set: an array of it)
-struct ScriptTypeInfo {
-    enum RawType : unsigned { kNone, kObject, kObjectArray = 11, kBoolArray = 15, kArraysEnd };
-    union {
-        RawType type;
-        unsigned long long raw;
-    };
-    bool IsArray() const {
-        return static_cast<unsigned>(type - kObjectArray) <= kBoolArray - kObjectArray || (type >= kArraysEnd && (raw & 1) != 0);
-    }
-    RawType GetUnmangledRawType() const {
-        if (type < kArraysEnd)
-            return type;
-        return IsArray() ? kObjectArray : kObject;
-    }
-    bool IsObject() const { return GetUnmangledRawType() == kObject; }
-};
-}  // namespace
-
-// body: MUDCRAB (bsscript/TESPackage_a5f170.cpp)
-extern "C" TESPackage* sub_140a5f170(ScriptTypeInfo* variable) {
-    TESPackage* result = nullptr;
-    if (variable->IsObject()) {
-        BSScript__Object** objectPtr = (BSScript__Object**)BSScript_Variable_AsObjectReference(variable);
-        if (*objectPtr && ((BSScript__IObjectHandlePolicy*)BSScript_Object_pHandlePolicy)->HandleIsType(0x4F, (uint64_t)(*objectPtr)->GetHandle())) {
-            BSScript__Object* object = *(BSScript__Object**)BSScript_Variable_AsObjectReference(variable);
-            if (object) {
-                uint64_t handle = (uint64_t)object->GetHandle();
-                if (((BSScript__IObjectHandlePolicy*)BSScript_Object_pHandlePolicy)->IsHandleLoaded(handle))
-                    result = (TESPackage*)((BSScript__IObjectHandlePolicy*)BSScript_Object_pHandlePolicy)->GetObjectForHandle(0x4F, handle);
-            }
-        }
-    }
-    return result;
+extern "C" TESPackage* sub_140a5f170(const script::Variable* variable, script::VirtualMachine*) throw(...) {
+    return script::ExtractFromVariable<TESPackage>(variable);
 }

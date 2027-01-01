@@ -11,6 +11,12 @@
 #include "types/_nested.h"
 #include "skd.h"
 
+struct BSScript__StackFrame;
+namespace script {
+struct Variable;
+struct VirtualMachine;
+}
+// the parameter names arSelf, arVM, auiStackID, arRetVal, arStackFrame: src: FO4_PDB
 struct NativeFunction8;
 
 struct NativeFunction8_vtbl {
@@ -64,7 +70,7 @@ struct NativeFunction8 {
     virtual bool CanBeCalledFromTasklets();             // slot 013
     virtual void SetCallableFromTasklets(bool callable); // slot 014
     virtual bool HasStub();                             // slot 015
-    virtual SKD_METHOD bool MarshallAndDispatch(void* base, void* vm, unsigned stackID, unsigned long long* retVal, char** frame); // slot 016  sub_140a5ca40
+    virtual __declspec(noinline) bool MarshallAndDispatch(const script::Variable* arSelf, script::VirtualMachine* arVM, unsigned auiStackID, script::Variable* arRetVal, BSScript__StackFrame* arStackFrame); // slot 016  sub_140a5ca40
 
     // flat union member was: const NativeFunction8_vtbl* vtbl;             // classhdr: vtable access
 
@@ -86,7 +92,7 @@ struct NativeFunction8 {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD NativeFunction8* DeletingDtor_TESObjectREFR_FloatFloatFloatFloatFloatFloatFloatFloat(unsigned int flags /* src: GUESS (high) */); // sub_140a55d10
     SKD_METHOD NativeFunction8* DeletingDtor_TESObjectREFR_BGSImpactDataSetStringFloatFloatFloatFloatBoolBool_ToBool(unsigned int flags); // sub_140a55d50
-    SKD_METHOD unsigned int MarshallAndDispatch(unsigned int* arSelf /* name src: FO4_PDB */, uintptr_t arVM /* name src: FO4_PDB */, unsigned int auiStackID /* name src: FO4_PDB */, unsigned long long* arRetVal /* name src: FO4_PDB */, void* frame__p); // sub_140a5c5e0
+    __declspec(noinline) bool MarshallAndDispatch_TESObjectREFR_FloatFloatFloatFloatFloatFloatFloatFloat(const script::Variable* arSelf, script::VirtualMachine* arVM, unsigned auiStackID, script::Variable* arRetVal, BSScript__StackFrame* arStackFrame); // sub_140a5c5e0
     __declspec(noinline) NativeFunction8* Construct_140a544e0(long long name /* src: GUESS (medium) */, long long cls /* src: GUESS (medium) */, long long userData /* src: GUESS (low) */, volatile int** outRef /* src: GUESS (medium) */); // sub_140a544e0
 };
 

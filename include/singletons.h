@@ -27,7 +27,7 @@ void SKD_BY_ADDRESS(140533020)(void* self);
 void* SKD_BY_ADDRESS(140eb0f90)(void* self, const char* text) throw(...);   // BSFixedString(const char*)
 void* SKD_BY_ADDRESS(14020d060)(void* self, const char* text) throw(...);   // BGSLocalizedString(const char*)
 void SKD_BY_ADDRESS(140eb1100)(void* self);                                 // ~BSFixedString
-void SKD_BY_ADDRESS(141491a00)(void* self);                                 // BSScript::Variable::Cleanup
+void SKD_BY_ADDRESS(141491a00)(void* self) throw(...);                      // BSScript::Variable::Cleanup
 }
 
 namespace singletons {
