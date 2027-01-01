@@ -210,7 +210,7 @@ void NavMeshObstacleManager_OnDoorRemove(char* p, char* ref);
 namespace {
 typedef void (*VFn)(char*);
 typedef char (*VBool)(char*);
-// Drop one reference of a form held by id lookup: count at +0x28, last release calls vfunc 1 of the +0x20 sub-object.
+// Drops one count of the reference and deletes it when none is left.
 __forceinline void relForm(TESObjectREFR* f) {
     if (f && (_InterlockedDecrement((volatile long*)&f->_refCount) & 0x3ff) == 0)
         ((void (*)(char*))(*(const BSHandleRefObject_vtbl**)((char*)&static_cast<BSHandleRefObject&>(*f)))->DeleteThis)((char*)&static_cast<BSHandleRefObject&>(*f));  // class: GUESS (confidence: medium) (read, not recorded)
@@ -316,7 +316,7 @@ typedef void (*VFnU)(char*, unsigned);
 typedef char* (*VPtr)(char*);
 typedef char (*VBool)(char*);
 
-// Smart-pointer release for a form reference: count at +0x28, last release calls vfunc 1 of the +0x20 sub-object.
+// Drops one count of the reference and deletes it when none is left.
 __forceinline void relForm_1402dec90(TESObjectREFR* f) {
     if (f && (_InterlockedDecrement((volatile long*)&f->_refCount) & 0x3ff) == 0)
         ((void (*)(char*))(*(const BSHandleRefObject_vtbl**)((char*)&static_cast<BSHandleRefObject&>(*f)))->DeleteThis)((char*)&static_cast<BSHandleRefObject&>(*f));  // class: GUESS (confidence: medium) (read, not recorded)
@@ -333,7 +333,7 @@ __forceinline void idOf(TESObjectREFR* obj, unsigned* out) {
     else
         *out = BSUntypedPointerHandle_16_10_hNull;
 }
-// Owning cell (+0x60) or, when unset, the virtual resolver at vtbl+0x4b8.
+// Returns the parent cell, or else the saved parent cell.
 __forceinline char* ownerCell(TESObjectREFR* a1) {
     char* c = (char*)a1->parentCell;
     if (!c)
@@ -1718,12 +1718,7 @@ char TESObjectREFR::UpdateAnimation(float dt /* src: GUESS (high) */) {
 }
 
 // sub_14036d190  name: ReferenceEffect::InstantiateTransientHitEffect<BGSArtObject,ModelReferenceEffect>  // src: LE_MAP (??$InstantiateTransientHitEffect@VBGSArtObject@@VModelReferenceEffect@@@ReferenceEffect@@SAXPAVTESObjectREFR@@PAVBGSArtObject@@M0_N2PAVNiAVObject@@2@Z, matched within its source file (tools: small pool), confidence: high: second source: both programs; CommonLib: TESObjectREFR::ApplyArtObject)
-// sub_14036d190 -- create and queue a controller task.
-// Args: owner, target, float delay (xmm2), ref, bool simple, bool simpleFlag, NiRefObject* extra,
-// bool queueFlag.  `simple` -> 0x38-byte controller (ctor sub_1405dc3b0(target, simpleFlag));
-// otherwise an OwnedController (0x30: vtbl 141828b08, +0x18 target, +0x20 ref handle, +0x28 NiPointer
-// extra; finished by sub_1405dc360(ctrl, owner)).  Both come from the MemoryManager.  A 0x d8-byte task
-// wrapping the controller (sub_1405d6890) is then queued: sub_1405db480(task, delay, queueFlag) (tail).
+// Queues a task that applies the art object after a delay, with a simple or a full controller.
 void TESObjectREFR::ApplyArtObject(BGSArtObject* target /* src: GUESS (medium) */, float delay /* src: GUESS (medium) */, TESObjectREFR* ref /* src: GUESS (medium) */, bool simple /* src: GUESS (high) */, bool simpleFlag /* src: GUESS (medium) */, char* extra /* src: GUESS (medium) */, bool queueFlag /* src: GUESS (medium) */) {
     SKD_FN(14036d190);
     void* ctrl;  // src: GUESS (medium)
@@ -1735,12 +1730,7 @@ void TESObjectREFR::ApplyArtObject(BGSArtObject* target /* src: GUESS (medium) *
 }
 
 // sub_1402f65b0  name: TESObjectREFR::ReleaseLoadedData  // src: GUESS (confidence: medium) (atomically swaps out self->loadedData via compare-exchange, then releases its NiPointers and deletes)
-// sub_1402f65b0 -- atomically detach and destroy the pending 0x78-byte job record at self+0x68.
-// The pointer is swapped out with a full-fence compare-exchange (only the winner continues); the job's
-// two NiPointers (+0x68 and, under alloc-tag scope 0x34, +0x70) are reset, then the job is destroyed:
-// sub_1402dd640, member NiPointers, sub_14021eab0(+0x30), the small inline-or-heap array at +0
-// (capacity sign bit = inline; data +8; size +0x10: free sub_140ce2900 + size reset, base dtor
-// sub_140ce0ca0) and finally the sized delete (0x78).
+// Frees the loaded 3D data, only once even when two threads try.
 void TESObjectREFR::ReleaseLoadedData() {
     SKD_FN(1402f65b0);
     _mm_mfence();
@@ -1784,7 +1774,7 @@ done:
 }
 
 // sub_1402f4060  name: TESObjectREFR::IsDead  // src: COMMONLIB (vtable slot 0x99: virtual bool IsDead(bool a_notEssential = true) const)
-// sub_1402f4060 -- form type 0x3e (+0x1a) with +0x14 != 7 -> flag bit 9, otherwise flag bit 0x17.
+// Says whether the reference is dead; actors, except form 7, use one form flag and everything else another.
 unsigned int TESObjectREFR::IsDead() {
     SKD_FN(1402f4060);
     TESForm* self = this;
@@ -1794,7 +1784,7 @@ unsigned int TESObjectREFR::IsDead() {
 }
 
 // sub_1402f68c0  name: `anonymous namespace'::GetActorValueStorage  // src: FO4_PDB (?GetActorValueStorage@?A0x2e00eb8f@@YAPEAVActorValueStorage@@AEBVTESObjectREFR@@@Z, best candidate within its source file (tools: small pool), confidence: low: score 7.6, 2.0 above the next one)
-// sub_1402f68c0: if (sub_14017e840(this+0x70, 0xB4)) sub_14017fa30(this+0x70, r, true)
+// Removes the Havok link extra data, if there is one.
 void TESObjectREFR::RemoveSubObjectByKey() {
     SKD_FN(1402f68c0);
     // Sub-object at +0x70, looked up by key 0xB4 (BaseExtraList::GetExtraByType)
@@ -1806,7 +1796,7 @@ void TESObjectREFR::RemoveSubObjectByKey() {
 }
 
 // sub_1402ff890  name: TESObjectREFR::SetFirstFreeMarkerReserved  // src: FO4_PDB (matched by hand, confidence: medium: object order, body, callers; TESObjectREFR::SetFirstFreeMarkerReserved: finds a free marker for an actor and reserves it under the lock, and gives its number; the activation and patrol procedures choose their marker with it)
-// sub_1402ff890: lock this+0x88, vcall +0x50(0x80000000), dispatch via sub_1402ff700/sub_1402ff270 if idx != -1, unlock.
+// Reserves the first free marker for the actor under the list's lock; returns its index, or -1.
 unsigned int TESObjectREFR::SetFirstFreeMarkerReserved(Actor* ctx /* src: GUESS (low) */, unsigned char flags /* src: GUESS (low) */) {
     SKD_FN(1402ff890);
     LockGuard g;
@@ -1822,7 +1812,7 @@ unsigned int TESObjectREFR::SetFirstFreeMarkerReserved(Actor* ctx /* src: GUESS 
 }
 
 // sub_1402ffa90  name: TESObjectREFR::GetCurrentCharge  // src: LE_MAP (?GetCurrentCharge@TESObjectREFR@@QBEMXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_1402ffa90: returns sub_140164950(a1+0x70); if that is -1.0f, returns (float)(u16)sub_1401e2040(*(a1+0x40), a1+0x70)
+// Returns the stored charge, or the base enchantment charge when none is stored.
 float TESObjectREFR::GetCurrentCharge() {
     SKD_FN(1402ffa90);
     // -1.0f appears to be a "no cached value" sentinel; fall back to the enchantment charge lookup
@@ -1833,7 +1823,7 @@ float TESObjectREFR::GetCurrentCharge() {
 }
 
 // sub_1402ffd40  name: TESObjectREFR::GetFloatClampedMin1  // src: GUESS (confidence: low) (returns max of a float getter on self+0x70 and 1.0f)
-// sub_1402ffd40: returns max(sub_1401648c0(this+0x70), *(float*)DAT_141b5be28) (clamp to >= 1.0f)
+// Returns the health value from the extra data, but at least 1.
 float TESObjectREFR::GetFloatClampedMin1() {
     SKD_FN(1402ffd40);
     // Floor the value at the global 1.0f minimum.
@@ -1844,8 +1834,7 @@ float TESObjectREFR::GetFloatClampedMin1() {
 }
 
 // sub_140301890  name: TESObjectREFR::QBoundInsideMultibound  // src: FO4_PDB (order: between 1403016e0 and 140302bf0; bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 73, here 70)
-// sub_140301890 -- false if the object from virtual(+0x380) has +0xf0 == 0, else whether
-// arg->+0x18 virtual(+0x140)(&obj->+0xe4) returns 2.
+// Asks the given object whether the bound of the 3D is inside it; false when the bound has no radius.
 bool TESObjectREFR::QBoundInsideMultibound(void* ctx__p) {
     SKD_FN(140301890);
     Struct_140301890_ctx* ctx /* src: GUESS (low) */ = (Struct_140301890_ctx*)ctx__p;
@@ -1856,7 +1845,7 @@ bool TESObjectREFR::QBoundInsideMultibound(void* ctx__p) {
 }
 
 // sub_140407af0  name: TESTrapListener::CheckKeyword  // src: LE_MAP (?CheckKeyword@TESTrapListener@@SA_NPAVTESObjectREFR@@0@Z, best candidate within its source file (tools: small pool), confidence: medium: score 9.0, 5.0 above the next one)
-// sub_140407af0 -- if the object at +0x40 has type byte 0x18 and resolves, dispatch vtbl[0x240](arg, resolved); else return true.
+// For a base of one form type that names a keyword, says whether the projectile has it; otherwise true.
 char TESObjectREFR::VisitRef(Projectile* obj /* src: GUESS (low) (callback context passed through to vtbl slot 0x240) */) {
     SKD_FN(140407af0);
     TESBoundObject* target = this->data.objectReference;  // src: GUESS (medium) (object referenced from this+0x40)
@@ -2040,7 +2029,7 @@ void TESObjectREFR::CollectNearbyRefs(float* pos /* src: GUESS (medium) */, floa
 }
 
 // sub_1402e0270  name: TESObjectREFR::SayToCallBack  // src: FO4_PDB (TESObjectREFR::SayToCallBack, Diaphora partial match (Same rare KOKA hash, ratio 0.852), agrees with candidate rank 1)
-// sub_1402e0270: lookup via sub_1401e5860, vtbl+0x160 call, sub_1401692e0(+0x70); set flag byte or float default
+// For the reference of the given form, marks its say-to-topic voice paused or sets the default subtitle delay.
 // static
 void* TESObjectREFR::SayToCallBack(unsigned formId /* src: GUESS (high) */, char flag /* src: GUESS (medium) */) {
     SKD_FN(1402e0270);

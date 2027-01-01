@@ -319,8 +319,7 @@ __forceinline bool MovesActor(bhkNiCollisionObject* collision) {
 }
 
 // sub_1402f3d30  name: TESObjectREFR::GetSpace  // src: FO4_PDB (TESObjectREFR::GetSpace, obj order: same position between paired neighbours, sim 0.76)
-// sub_1402f3d30 -- resolve the base reference: a = this->+0x60; if (a) { t = (a->+0x40 & 1) ? 0 : a->+0x128; return t ? t : a; }
-// a = sub_140164e50(this+0x70); return (a && !(a->+0x40 & 1)) ? a->+0x128 : 0.
+// Returns the reference's worldspace, or its cell when interior; without a parent cell uses the persistent cell.
 TESWorldSpace* TESObjectREFR::GetSpace() {
     SKD_FN(1402f3d30);
     TESObjectCELL* base = this->parentCell;  // src: GUESS (medium)
@@ -338,7 +337,7 @@ TESWorldSpace* TESObjectREFR::GetSpace() {
 }
 
 // sub_1402f3da0  name: TESObjectREFR::GetInterior  // src: FO4_PDB (TESObjectREFR::GetInterior, obj order: same position between paired neighbours, sim 1.00)
-// sub_1402f3da0 -- bool: a = this->+0x60; if (a) return a->+0x40 & 1; b = this->vf[0x4b8](); if (b && !(b->+0x40 & 1)) return b->+0x128 == 0; return true.
+// Says whether the reference is in an interior, from its parent cell or the saved one; true without either.
 bool TESObjectREFR::GetInterior() {
     SKD_FN(1402f3da0);
     TESObjectCELL* cell = this->parentCell;  // src: GUESS (low)

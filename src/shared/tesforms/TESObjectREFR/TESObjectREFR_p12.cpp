@@ -24,7 +24,7 @@ struct Node {
 }
 
 // sub_1402e7570  name: TESObjectREFR::SetLight  // src: LE_MAP (?SetLight@TESObjectREFR@@QAEXPAVNiLight@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_1402e7570 -- under TLS tag 0x61: new Node{ref(addref'd), -1.0f} (16B via MM, null-checked), then sub_14015f7f0(this+0x70, node).
+// Stores the light in the extra data, in a new record with a value of -1.
 void TESObjectREFR::SetLight(NiPointLight* r) {
     SKD_FN(1402e7570);
     AutoMemContext g(MC_GAME_EXTRADATA);

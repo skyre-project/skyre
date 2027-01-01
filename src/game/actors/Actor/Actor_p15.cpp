@@ -840,8 +840,8 @@ bool Actor::CanBash() {
 }
 
 // sub_1406cbc60  name: Actor::CanPerformVoiceAction  // src: GUESS (confidence: low) (flag-gated switch on mode; mode 2 requires GetVoiceRecoveryTime==0 and a vtable check on FixedString)
-// sub_1406cbc60: Says whether the actor can perform the voice action of the given kind now, from the animation
-// graph.
+// sub_1406cbc60: Says whether the actor can act with the left hand, the right hand or the voice now (chosen by the
+// number given), from the animation graph.
 char Actor::CanPerformVoiceAction(int mode /* src: GUESS (low) */) {
     SKD_FN(1406cbc60);
     if ((unsigned char)(this->boolFlags >> 21) & 1)
@@ -1671,7 +1671,8 @@ void Actor::ReAddCasterLights(ShadowSceneNode* arShadowSceneNode /* name src: FO
 }
 
 // sub_1406d8400  name: Actor::EvaluateCollisionProbe  // src: GUESS (confidence: low) (flag-gated probe struct, vector compared to a global reference, writes a default float back to +0x40)
-// sub_1406d8400: Lets a ward block a hostile effect; returns whether it got through.
+// sub_1406d8400: For a hostile effect inside the ward's view cone, checks the ward's power against it and returns
+// the answer.
 char Actor::EvaluateCollisionProbe(void* probe__p) {
     SKD_FN(1406d8400);
     Struct_1406d8400_probe* probe /* src: GUESS (low) */ = (Struct_1406d8400_probe*)probe__p;
@@ -2030,7 +2031,8 @@ bool Actor::IsValidCombatTarget_14071d9d0(Actor* target /* src: GUESS (medium) *
 }
 
 // sub_14071db80  name: `anonymous namespace'::CheckShouldWarnToLeave  // src: LE_MAP (?CheckShouldWarnToLeave@?A0xd0b24259@@YA_NPAVActor@@0@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_14071db80: Says whether the actor should target the other one for being in its owned interior cell.
+// sub_14071db80: Says whether an idle actor on the cell's lock list should target the other one: hostile, on its
+// feet and no owner of the interior cell.
 // body: MUDCRAB (unmapped/support/FreeFunction_71db80.cpp)
 char Actor::CanTargetActor(Actor* B /* src: GUESS (low) */) {
     SKD_FN(14071db80);

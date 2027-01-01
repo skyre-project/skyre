@@ -549,8 +549,7 @@ void TESObjectREFR::AttachSound(bool attach) {
 }
 
 // sub_1402f51b0  name: TESObjectREFR::ShouldLoad3D  // src: GUESS (confidence: medium) (called from Load3D; checks base form exists, then its type byte against a bitmask, skipping water)
-// sub_1402f51b0 -- true when the +0x40 object exists and (virtual +0x150 says so, or its form-type byte (+0x1a)
-// is one of the types in bitmask 0x10a1008000).
+// Says whether 3D should be loaded: for water, or for a base object of certain types.
 bool TESObjectREFR::ShouldLoad3D_1402f51b0() {
     SKD_FN(1402f51b0);
     if (this->data.objectReference == nullptr) return false;
@@ -563,8 +562,7 @@ bool TESObjectREFR::ShouldLoad3D_1402f51b0() {
 }
 
 // sub_1402f5240  name: TESObjectREFR::UpdateAddonNodeSounds  // src: FO4_PDB (TESObjectREFR::UpdateAddonNodeSounds, Diaphora partial match (Same rare KOKA hash, ratio 0.837), agrees with candidate rank 1)
-// sub_1402f5240 -- (ref, flag): resolve the owner node (module-TLS pair 0x5f8/0x5f0 when ref matches, else ref->0x68->0x68)
-// and, when ref->0x68 exists and has bit 1 of byte +0x28 set, forward to sub_1402f52b0(ref, owner, flag).
+// When a flag of the loaded data is set, updates the sounds of the addon nodes in the 3D.
 void TESObjectREFR::UpdateAddonNodeSounds(unsigned char flag /* src: GUESS (medium) (nonzero test on forward) */) {
     SKD_FN(1402f5240);
     BSFadeNode* owner;  // src: GUESS (medium) (3D owner node)
@@ -600,7 +598,7 @@ struct HavokLink : NewObject<0x18> {
 }  // namespace made
 
 // sub_1402f6800  name: TESObjectREFR::GetOrCreateHavokLink  // src: GUESS (confidence: medium) (looks up self+0x70 registry, allocates 0x18-byte link if missing, adds it; callers are 3D/physics bu)
-// Allocates a HavokLink (0x18 bytes) under a->+0x70 registry lookup; returns existing or links new.
+// Returns the Havok link extra data; when missing, creates it and ties the collision object to the node.
 void* TESObjectREFR::GetOrCreateHavokLink(bhkWorldObject* source /* src: GUESS (medium) */, NiNode* target /* src: GUESS (medium) */) {
     SKD_FN(1402f6800);
     BaseExtraList* registry = (BaseExtraList*)&this->extraList;  // src: GUESS (medium) registry at +0x70
@@ -614,7 +612,7 @@ void* TESObjectREFR::GetOrCreateHavokLink(bhkWorldObject* source /* src: GUESS (
 }
 
 // sub_1402fdba0  name: TESObjectREFR::UpdateAnimation  // src: LE_MAP (matched by hand, confidence: medium: object order, body, callers; TESObjectREFR::UpdateAnimation: calls the virtual UpdateAnimation with the seconds of the frame, slowed down by VATS; the cell's loop over its references calls it)
-// sub_1402fdba0: scale a global-derived float and tail-dispatch virtual slot 0x3e8 on the object.
+// Updates the animation with the frame time scaled by the VATS multiplier for this target.
 float TESObjectREFR::UpdateAnimation() {
     SKD_FN(1402fdba0);
     float delta = VATS_GetTargetUpdateMult((char*)VATS_pInstance) * appTimer_2;  // src: GUESS (medium)
@@ -713,7 +711,7 @@ void TESObjectREFR::UpdateAnimation_GraphManager(float delta /* src: GUESS (medi
 }
 
 // sub_140300250  name: TESObjectREFR::GetLightRadius  // src: GUESS (confidence: low) (checks base form type byte 0x1f kLight, else returns 0; forwards extraList to a float helper)
-// sub_140300250 -- float getter: if this->0x40->byte[0x1a] == 0x1f return sub_14016c9c0(this+0x70), else 0.0f.
+// Returns a value from the extra data of a light reference, or zero for other objects.
 float TESObjectREFR::GetLightRadius_140300250() {
     SKD_FN(140300250);
     if (this->data.objectReference->formType != 0x1f) return 0.0f;
@@ -749,7 +747,7 @@ REFR_LIGHT* TESObjectREFR::SetLightDimmer(float value /* src: GUESS (medium) */)
 }
 
 // sub_140300310  name: TESObjectREFR::IsLightActive  // src: GUESS (confidence: medium) (base form type byte 0x1f LIGH gates a query on the extra list)
-// sub_140300310 -- bool getter: if this->0x40->byte[0x1a] == 0x1f return sub_14016cb90(this+0x70), else 0.
+// For a light, asks the extra data whether it is active; other objects never are.
 unsigned char TESObjectREFR::IsLightActive() {
     SKD_FN(140300310);
     if (this->data.objectReference->formType != 0x1f) return 0;

@@ -1083,7 +1083,7 @@ void Actor::UpdateBleedout(float x /* src: GUESS (low) */) {
 }
 
 // sub_1406d5ab0  name: Actor::CheckCastWhenStrikesEnchantment  // src: LE_MAP (?CheckCastWhenStrikesEnchantment@Actor@@QAEXPAVItemChange@@_NPAV1@@Z, matched within its source file (tools: small pool), confidence: medium: score 10.0, gap 3.1)
-// sub_1406d5ab0: Applies the effects of a weapon strike: a perk's spell and the weapon's enchantment.
+// sub_1406d5ab0: Applies what a weapon strike carries: a perk's spell, the weapon's enchantment and its poison.
 void Actor::CheckCastWhenStrikesEnchantment(InventoryEntryData* handle /* src: GUESS (medium) */, unsigned char forceFlag /* src: GUESS (low) */, Actor* targetRef /* src: GUESS (low) */) {
     SKD_FN(1406d5ab0);
     if (handle == nullptr) return;
@@ -1173,7 +1173,8 @@ void Actor::HandleCastingAudioVisuals(int idx /* src: GUESS (medium) */, unsigne
 }
 
 // sub_1406d9400  name: Actor::RefreshChargeExtra  // src: LE_MAP (?RefreshChargeExtra@Actor@@QAE_NPAVTESBoundObject@@PAVExtraDataList@@@Z, matched within its source file (tools: small pool), confidence: medium: score 18.1, gap 6.0)
-// sub_1406d9400: Says whether the charge of the weapon is too low for a use, and removes the charge data then.
+// sub_1406d9400: Stores the weapon's charge from the actor value that feeds it, or removes the stored charge when
+// that is at least the full one; returns whether the weapon uses charge.
 bool Actor::RefreshChargeExtra(TESObjectWEAP* owner /* src: GUESS (low) */, BaseExtraList* extraList /* src: GUESS (medium) (passed to ExtraDataList::SetCurrentCharge) */) {
     SKD_FN(1406d9400);
     if (owner != 0 && extraList != 0) {

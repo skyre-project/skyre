@@ -266,7 +266,7 @@ template <int off, class R, class... A>
 __forceinline R VC(void* o, A... a) {
     return ((R(*)(void*, A...))(*(void***)o)[off / 8])(o, a...);
 }
-// Havok-side allocation through the per-thread memory router (TlsGetValue(DAT_14325a844)->+0x58, vslot 1)
+// Allocates from the Havok memory router of this thread.
 __forceinline char* HkAlloc(unsigned n) {
     char* router = *(char**)((char*)TlsGetValue(hkMemoryRouter_s_memoryRouter) + 0x58);
     return CallSlot<char*>(&hkMemoryAllocator_vtbl::blockAlloc, router, n);  // class: GUESS (confidence: medium) (read, not recorded)

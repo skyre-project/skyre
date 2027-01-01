@@ -718,7 +718,8 @@ void Actor::sub_1407416b0() {
 }
 
 // sub_14074a1a0  name: PlayerCharacter::UpdateDialogueRotation  // src: FO4_PDB (?UpdateDialogueRotation@PlayerCharacter@@QEAAXXZ, matched within its source file (tools: small pool), confidence: medium: score 10.5, gap 5.5)
-// sub_14074a1a0: Blends the player's view towards the actor with a cosine ease.
+// sub_14074a1a0: Turns the actor, or the camera while it sits, step by step to the stored angles with a cosine
+// ease.
 void Actor::UpdateLookAtBlend() {
     SKD_FN(14074a1a0);
     // Global flag latches once the ramp has completed; nothing to do after that.
@@ -818,7 +819,8 @@ long long Actor::UpdatePlayerMount() {
 }
 
 // sub_140762c30  name: PlayerCharacter::CancelDragonLanding  // src: GUESS (confidence: medium) (clears both dismount states and puts the dragon orbit marker at the mount; ActivatePickRef shows the cancel landing message)
-// sub_140762c30: Cancels a dragon's landing: moves the marker to the dragon's position on the ground.
+// sub_140762c30: Cancels a dragon's landing: ends the riding of both and moves the orbit marker to the ground below
+// the dragon.
 // static
 void Actor::CancelDragonLanding() {
     SKD_FN(140762c30);
@@ -924,7 +926,8 @@ long long Actor::UpdateMountState() {
 }
 
 // sub_140762fb0  name: Actor::CheckMountRestrictions  // src: GUESS (confidence: low) (gets the player's mount, tests a flag mask on it, then dismounts/stops combat or shows a HUD message)
-// sub_140762fb0: Checks whether the player's flying mount must stop hovering or fighting.
+// sub_140762fb0: Handles the player's request to land a flying mount: lands it when landing is allowed, else says
+// that it cannot land.
 // static
 unsigned long long Actor::CheckMountRestrictions() {
     SKD_FN(140762fb0);
@@ -1259,7 +1262,7 @@ bool Actor::CanSendInteractionStopEvent(void* actionTarget__p, clib::BSScrapArra
 }
 
 // sub_140852300  name: CombatManager::GetActorsTargeting  // src: GUESS (confidence: medium) (collects the member handles of every combat group that has the actor as target; called on pCombatManager)
-// sub_140852300: Lists the members of the combat group that target the given actor and returns their number.
+// sub_140852300: Lists the members of the combat groups that target the given actor and returns their number.
 unsigned Actor::GetActorsTargeting(Actor* key /* src: GUESS (medium) */, void* out__p) {
     SKD_FN(140852300);
     TESForm* self /* src: GUESS (high) */ = this;
@@ -1289,8 +1292,8 @@ unsigned Actor::GetActorsTargeting(Actor* key /* src: GUESS (medium) */, void* o
 }
 
 // sub_140867610  name: CombatUtilities::CalculateProjectileSpeed  // src: LE_MAP (?CalculateProjectileSpeed@CombatUtilities@@SAMPAVActor@@PAVBGSProjectile@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_140867610: Returns the speed of the projectile, raised for a bow by an actor value; without limit for one
-// kind of projectile flag.
+// sub_140867610: Returns the speed of the projectile, changed for a bow by an actor value; without limit for two
+// projectile types.
 float Actor::GetAmmoSpeedMultiplier(BGSProjectile* item /* src: GUESS (low) */) {
     SKD_FN(140867610);
     float scale = item->data_80.speed;  // scale value at +0x88 (src: GUESS (low))

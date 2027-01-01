@@ -1389,11 +1389,7 @@ unsigned int TESObjectREFR::GetInventoryItemCount(char globalSlot /* src: GUESS 
 }
 
 // sub_1402ef830  name: TESObjectREFR::AttachWeapon  // src: FO4_PDB (order: between 1402ef800 and 1402ef9e0; position, same number of functions between, no other candidate close, 2 direct neighbours paired; FO4 size 396, here 398)
-// sub_1402ef830 -- refresh a reference's biped (BSTSmartPointer<BipedAnim>, rc at +0, 0x2778
-//   bytes, dtor sub_140217d30) against its current 3D root: the root comes from the thread-local
-//   override (TLS +0x5f8 ref -> +0x5f0 root) or the ref's loaded data (+0x68 -> +0x68). For the
-//   player both first- and third-person bipeds (vfunc +0x3f0(true/false)) are processed, other refs
-//   use vfunc +0x3f8. Each biped gets sub_14021a4b0(biped, arg, flag); actors then get vfunc +0x700.
+// Attaches the weapon to the reference's biped, both bipeds for the player; then updates an actor's alpha.
 void TESObjectREFR::AttachWeapon(TESObjectWEAP* weapon /* src: GUESS (medium) */, bool flag /* src: GUESS (low) */) {
     SKD_FN(1402ef830);
     NiAVObject* root;  // src: GUESS (medium)
@@ -1651,8 +1647,7 @@ char TESObjectREFR::Disable() {
 }
 
 // sub_1402f3830  name: TESObjectREFR::GetRefRespawns  // src: FO4_PDB (order: between 1402f3330 and 1402f39f0; bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 94, here 91)
-// sub_1402f3830 -- predicate on the owner (+0x40): false if sub_1401e6010(this); by owner type byte (+0x1a): 0x1c -> bit1 of the signed byte at
-// +0xb9, 0x2b -> bit3 of the dword at +0x38, otherwise NOT bit30 of this->+0x10.
+// Says whether the reference respawns: never for created forms; containers and NPCs by their own flag.
 unsigned char TESObjectREFR::GetRefRespawns() {
     SKD_FN(1402f3830);
     if (!TESForm_IsCreated(this)) {
@@ -1707,8 +1702,7 @@ TESForm* TESObjectREFR::GetOwner() {
 }
 
 // sub_140300b90  name: TESObjectREFR::GetCalcLevel  // src: COMMONLIB (CommonLibSSE-po3)
-// sub_140300b90 -- 16-bit id/level getter: base value from the object resolved by sub_140300ab0 (+0x44, or sub_14028f9e0 when 0; the
-// player singleton's sub_1406797a0 when none/the sentinel); optional jitter via a wrapping 16-bit counter; result never 0.
+// Returns the encounter zone's level, or the player's without one, optionally varied by a counter; never 0.
 unsigned short TESObjectREFR::GetCalcLevel(bool jitter /* src: GUESS (medium) */) {
     SKD_FN(140300b90);
     unsigned short level;  // src: GUESS (medium)
@@ -1729,9 +1723,7 @@ unsigned short TESObjectREFR::GetCalcLevel(bool jitter /* src: GUESS (medium) */
 }
 
 // sub_140301360  name: TESObjectREFR::GetLock  // src: COMMONLIB (CommonLibSSE-po3)
-// sub_140301360 -- like sub_140300440's handle path: r = sub_140164480(this+0x70); if null, h = sub_1401644b0(this+0x70),
-// sub_14017ed00(&DAT_14219e55c-id, &ptr) fills a ref-counted ptr, sub_140304ae0(h, &ptr); r = sub_140164480(ptr+0x70) if ptr set;
-// ptr released at scope end. Compile: -EHs.
+// Returns the reference's own lock, else that of the linked door.
 void* TESObjectREFR::GetLock() {
     SKD_FN(140301360);
     REFR_LOCK* result = (REFR_LOCK*)ExtraDataList_GetLock(&this->extraList);  // src: GUESS (medium)
@@ -1927,7 +1919,6 @@ void TESObjectREFR::CastWornEnchantments() {
 }
 
 // sub_14068be20  name: Actor::GetBestFood  // src: GUESS (confidence: high) (returns InventoryChanges::GetBestFood of the actor's inventory; used by the eat procedures)
-// sub_14068be20: sub_1402398b0 on the object returned by sub_140164c20(self+0x70), if non-null.
 void* TESObjectREFR::GetBestFood() {
     SKD_FN(14068be20);
     InventoryChanges* lookup = (InventoryChanges*)ExtraDataList_GetInventoryChanges(&this->extraList);  // src: GUESS (medium)
@@ -1939,11 +1930,7 @@ void* TESObjectREFR::GetBestFood() {
 
 // sub_1406bd530  name: `anonymous namespace'::CalcFallingDamage  // src: LE_MAP (matched by hand, confidence: medium: body, callers; `anonymous namespace'::CalcFallingDamage: computes the damage of a fall from its height and speed by the game settings, none in deep water; OnHardLanding and TakeRagdollFallDamage call it)
 // locals: src: GUESS (confidence: medium) (named from their use)
-// sub_1406bd530 -- float scaling helper: if a>0 and the state value sub_140685c30((TESObjectREFR*)this, f@+0x5c, p@+0x60)
-// is below 0.7, pick one of two tuning triples (a different set for the special global actor
-// DAT_1431df300) and when a exceeds minHeight*b compute powf((a-minHeight*b)*k1, k2), publish it through
-// sub_14038cff0(0x3a, this, &out) (which may rewrite it) and return it; otherwise return 0 / the
-// untouched out value.
+// Returns the fall damage for a fall of the given height, with own settings for the player; 0 in deep water.
 float TESObjectREFR::ComputeExcessScaledValue(float value /* src: GUESS (low) */, float baseValue /* src: GUESS (low) */) {
     SKD_FN(1406bd530);
     float out = 0.0f;  // src: GUESS (medium)
@@ -2177,8 +2164,7 @@ float TESObjectREFR::UpdateHeadingTowardTarget(float dt /* src: GUESS (medium) *
 }
 
 // sub_14086a870  name: CombatNavmeshSearchT::IsTargetBehindDirection  // src: GUESS (confidence: medium) (virtual +0x430 yields a 2D direction, then a dot-product sign test of target against self position)
-// sub_14086a870: virtual +0x430 fills a 2D direction (x,y,pad) from a1; true when the direction is non-degenerate and
-// a2 lies behind it, i.e. dot(a2.xy - a1.pos(+0x54,+0x58), dir) < 0.
+// Says whether the point lies behind the direction of movement; false when not moving.
 bool TESObjectREFR::IsTargetBehindDirection(float* target /* src: GUESS (medium) */) {
     SKD_FN(14086a870);
     TESObjectREFR* self /* src: GUESS (medium) */ = this;
@@ -2196,7 +2182,7 @@ bool TESObjectREFR::IsTargetBehindDirection(float* target /* src: GUESS (medium)
 }
 
 // sub_14086a950  name: CombatUtilities::IsActorMovingToward  // src: LE_MAP (matched by hand, confidence: medium: object order, body, callers; CombatUtilities::IsActorMovingToward: true if the actor moves and its velocity points to the given position; the fallback and backoff behaviours ask for it)
-// Predicate: virtual vec query on a1, length^2 > 1e-8 and dot(a2 - a1[0x15..0x16], v) > 0.
+// Says whether the reference is moving, horizontally, towards the point.
 bool TESObjectREFR::IsActorMovingToward(float* target /* src: GUESS (low) */) {
     SKD_FN(14086a950);
     TESObjectREFR* self /* src: GUESS (medium) */ = this;
@@ -2400,7 +2386,7 @@ char* TESObjectREFR::Create_1408ed620(Opaque_1408ed620_dest* dest /* src: GUESS 
 }
 
 // sub_1408f29c0  name: CombatAIFormulas::CalcBlockStartDistance  // src: LE_MAP (?CalcBlockStartDistance@CombatAIFormulas@@SAMPAVActor@@0@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_1408f29c0: float blend of sub_1408f1b50/1b70 terms with sub_1408669a0 and sub_140866b20 results
+// Scores a target from the block start distance, both extents and the weapon reach.
 float TESObjectREFR::EvaluateTargetScore(TESObjectREFR* ref /* src: GUESS (low) */) {
     SKD_FN(1408f29c0);
     float baseValue = CombatAIFormulas_CalcDefensiveMult((char*)this);  // src: GUESS (low)
@@ -2414,7 +2400,7 @@ float TESObjectREFR::EvaluateTargetScore(TESObjectREFR* ref /* src: GUESS (low) 
 }
 
 // sub_1408f2a50  name: CombatAIFormulas::CalcBlockStopDistance  // src: LE_MAP (?CalcBlockStopDistance@CombatAIFormulas@@SAMPAVActor@@0@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_1408f2a50: computes float blend of sub_1408f1b50/sub_1408f1b70 result with sub_1408669a0 and sub_140866b20.
+// Scores a target from the block distance, the attacker and target extents and the weapon reach.
 float TESObjectREFR::ScoreCombatTarget(Actor* target /* src: GUESS (low) */) {
     SKD_FN(1408f2a50);
     float score = CombatAIFormulas_CalcDefensiveMult((char*)this);  // src: GUESS (low)

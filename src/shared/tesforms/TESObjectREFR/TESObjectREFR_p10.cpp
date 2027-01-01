@@ -461,7 +461,7 @@ void TESObjectREFR::AddLight(char flag /* src: GUESS (low) (selects lookup varia
 }
 
 // sub_1402e7930  name: TESObjectREFR::RemoveLight  // src: LE_MAP (?RemoveLight@TESObjectREFR@@QAEX_N@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_1402e7930 -- pick a handle holder from the sub-object at +0x70 and forward its target to the manager
+// Removes the reference's light (with the flag set, its spell effect light) from the main shadow scene.
 void TESObjectREFR::RemoveLight(char flag /* src: GUESS (medium) */) {
     SKD_FN(1402e7930);
     REFR_LIGHT* holder;  // src: GUESS (medium)
@@ -514,7 +514,7 @@ long long TESObjectREFR::SetAction(int op /* src: GUESS (medium) */) {
 
 // sub_1402e7ac0  name: TESObjectREFR::ClearAction  // src: FO4_PDB (TESObjectREFR::ClearAction, confidence: high; stands at the same place in 1 paired function; 6 neighbours of the same source file paired; size 1.03; callees same 2, other 0)
 // locals: src: GUESS (confidence: medium) (named from their use)
-// sub_1402e7ac0 -- if op==4: isChanged=sub_140616dc0(DAT_143223e18,this,0x400000); hasAction=sub_140170940(this+0x70,op+4); if isChanged: hasAction = !hasAction; then vslot (hasAction==0 ? +0x58 : +0x50) on this (arg 0x800000 as retail); finally tail sub_140170ad0(this+0x70, op).
+// Clears the given action flag; for flag 4 it first sets or removes the open-state change mark.
 void TESObjectREFR::UpdateChangeFlags(int op /* src: GUESS (low) */) {
     SKD_FN(1402e7ac0);
     if (op == 4) {
@@ -567,7 +567,7 @@ long long TESObjectREFR::AddReferenceItem(void* itemChanges__p, int count /* src
 }
 
 // sub_1402e7c40  name: TESObjectREFR::AddBoundObjectItem  // src: LE_MAP (?AddBoundObjectItem@TESObjectREFR@@QAEXPAVTESBoundObject@@PAVExtraDataList@@HPAV1@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_1402e7c40: if this->+0x40 is a typed object (type 0x1C/0x2B), call sub_14022b2e0(this) and forward to sub_14022c310.
+// For a container or NPC, adds the item to the inventory.
 void TESObjectREFR::AddBoundObjectItem(TESBoundObject* item /* src: GUESS (low) */, long long extraList /* src: GUESS (low) */, int count /* src: GUESS (low) */, TESObjectREFR* sourceRef /* src: GUESS (low) */) {
     SKD_FN(1402e7c40);
     TESBoundObject* baseForm = this->data.objectReference;  // src: GUESS (medium)
@@ -589,8 +589,7 @@ void TESObjectREFR::AddBoundObjectItem(TESBoundObject* item /* src: GUESS (low) 
 }
 
 // sub_1402e8300  name: TESObjectREFR::RemoveWornItem  // src: LE_MAP (?RemoveWornItem@TESObjectREFR@@QAE_NPAVTESBoundObject@@HPAVExtraDataList@@@Z, matched within its source file (tools: small pool), confidence: medium: score 11.0, gap 3.9)
-// sub_1402e8300 -- depending on type byte (+0x1a) of the object at this+0x40 (0x1c -> +0x30,
-// 0x2b -> +0x88) forward to virtual slot 0x508 with sub_14022b2c0()'s result; always returns true.
+// For a container or NPC, removes the worn item through the inventory; always returns true.
 bool TESObjectREFR::RemoveWornItem(TESBoundObject* payload /* src: GUESS (low) */, int mode /* src: GUESS (low) */, BaseExtraList* context /* src: GUESS (low) */) {
     SKD_FN(1402e8300);
     TESBoundObject* obj = this->data.objectReference;  // src: GUESS (medium) pointer stored at +0x40
@@ -610,8 +609,7 @@ bool TESObjectREFR::RemoveWornItem(TESBoundObject* payload /* src: GUESS (low) *
 }
 
 // sub_1402e83b0  name: TESObjectREFR::WearingObject  // src: FO4_PDB (?WearingObject@TESObjectREFR@@QEBA_NPEAVTESBoundObject@@PEAI@Z, matched within its source file (tools: small pool), confidence: high: second source: the LE pair found the same way)
-// sub_1402e83b0 -- pick the sub-record of the object at +0x40 (type 0x1c -> +0x30, type 0x2b -> +0x88), resolve it with
-// sub_14022b2c0, and return whether sub_140234260(res, key, 0, 0) finds something.
+// Says whether a container or NPC is wearing the item.
 bool TESObjectREFR::WearingObject(TESBoundObject* key /* src: GUESS (low) */) {
     SKD_FN(1402e83b0);
     Struct_1402e83b0_baseObj* baseObj = (Struct_1402e83b0_baseObj*)this->data.objectReference;  // src: GUESS (medium)
@@ -631,8 +629,7 @@ bool TESObjectREFR::WearingObject(TESBoundObject* key /* src: GUESS (low) */) {
 }
 
 // sub_1402e8440  name: TESObjectREFR::HasObjectId  // src: GUESS (confidence: high) (gets inventory changes for a container or NPC base and returns InventoryChanges::HasObjectId of the form ID)
-// sub_1402e8440 -- resolve the sub-record of the object at +0x40 (type 0x1c -> +0x30, type 0x2b -> +0x88)
-// and test it with sub_1402343b0(sub_14022b2c0(self, x, rec), x).
+// Says whether the inventory of a container or NPC has an item with the given ID.
 bool TESObjectREFR::HasObjectId(int key /* src: GUESS (low) */) {
     SKD_FN(1402e8440);
     TESBoundObject* baseObj = this->data.objectReference;  // src: GUESS (medium) (object at +0x40)
@@ -704,7 +701,7 @@ long long TESObjectREFR::ReleaseTriggers() {
 }
 
 // sub_1402e9a90  name: TESObjectREFR::GetObjectsInZone  // src: FO4_PDB (TESObjectREFR::GetObjectsInZone, Diaphora partial match (Local affinity, ratio 0.808), agrees with candidate rank 1)
-// sub_1402e9a90: look up a1-derived object via sub_140407aa0; if non-null, call sub_140407e00 with a DWORD key (direct global or via sub_14017e640).
+// Passes the reference's handle to its zone target listener, if it has one.
 long long TESObjectREFR::GetObjectsInZone() {
     SKD_FN(1402e9a90);
     BGSZoneTargetListener* listener = TESTrapListener::GetListener(this);  // src: GUESS (high)
@@ -845,7 +842,7 @@ void TESObjectREFR::Set3DVerySimple(BSFadeNode* newData /* src: GUESS (low) */) 
 }
 
 // sub_1402ebc60  name: TESObjectREFR::TracksLoadEvents  // src: LE_MAP (?TracksLoadEvents@TESObjectREFR@@QBE_NXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_1402ebc60: returns 1 if flag bit 22 is set on *(a1+0x10) or *(*(a1+0x40)+0x10), else sub_1402410c0(a1+0x70, 0x88)
+// Says whether load events are wanted: a form flag on the reference or its base, or alias extra data.
 char TESObjectREFR::TracksLoadEvents() {
     SKD_FN(1402ebc60);
     if (((this->formFlags) >> 22) & 1)
@@ -1317,7 +1314,8 @@ void TESObjectREFR::BuildAcousticSpaceRigidBody() {
 }
 
 // sub_1402eeb00  name: TESObjectREFR::GetHasMandatoryAnimUpdate  // src: FO4_PDB (order: between 1402ead30 and 1402eece0; bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 68, here 58)
-// sub_1402eeb00: virtual-check on this (vtbl+0x100); else tail-check obj=this->[0x40] (byte +0x1a == 0x1d) and call sub_1402830d0.
+// Says whether the animation must be updated: the reference must update, or its base is a door with the second flag
+// set.
 bool TESObjectREFR::GetHasMandatoryAnimUpdate() {
     SKD_FN(1402eeb00);
     if (this->GetMustUpdate())
@@ -1327,7 +1325,7 @@ bool TESObjectREFR::GetHasMandatoryAnimUpdate() {
 }
 
 // sub_1402eeb40  name: TESObjectREFR::GetModelLength  // src: FO4_PDB (order: between 1402ead30 and 1402eece0; bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 36, here 32)
-// sub_1402eeb40 -- r = sub_1402eebe0(); if (r) sub_140eb1380(r + 8).
+// Reads the length of the base model's path and ignores it.
 void TESObjectREFR::ReleaseCachedName() {
     SKD_FN(1402eeb40);
     TESModel* subObj = this->GetTESModel();  // src: GUESS (low)
@@ -1336,7 +1334,7 @@ void TESObjectREFR::ReleaseCachedName() {
 }
 
 // sub_1402eeb70  name: TESObjectREFR::GetModel  // src: LE_MAP (?GetModel@TESObjectREFR@@QBEPBDXZ, matched within its source file (tools: small pool), confidence: medium: score 10.3, gap 3.0)
-// sub_1402eeb70 -- r = sub_1402eebe0(); if (r) vtbl slot 4 (+0x20) on r.
+// Calls the model path getter of the base object's model and ignores the result.
 void TESObjectREFR::ReleaseRelatedGraphics() {
     SKD_FN(1402eeb70);
     TESModel* related = this->GetTESModel();  // src: GUESS (low) -- object returned for this, class unknown
@@ -1385,8 +1383,7 @@ TESModel* TESObjectREFR::GetTESModel() {
 }
 
 // sub_1402eedd0  name: TESObjectREFR::GetOrientation  // src: LE_MAP (?GetOrientation@TESObjectREFR@@QBEAAVNiMatrix3@@AAV2@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_1402eedd0 -- build a vec3 into `out` from an object's translation (+0x48/+0x4c/+0x50), with x,y
-// zeroed when the object's kind byte (+0x1a) is 0x3e.
+// Writes the rotation matrix of the reference; for actors only the heading is used.
 clib::NiMatrix3* TESObjectREFR::GetOrientation(clib::NiMatrix3* out /* src: GUESS (medium) */) {
     SKD_FN(1402eedd0);
     TESObjectREFR* k = (this->formType == '>') ? this : 0;  // src: GUESS (medium)
@@ -1435,7 +1432,6 @@ int TESObjectREFR::EndSequence(NiControllerSequence* sequence /* src: GUESS (med
 }
 
 // sub_1402ef7a0  name: TESObjectREFR::GetCauseofDeath  // src: FO4_PDB (TESObjectREFR::GetCauseofDeath, Diaphora partial match (Local affinity, ratio 0.741), agrees with candidate rank 1)
-// sub_1402ef7a0 -- r = sub_140171370(p + 0x70); return r ? r->+0x14 (dword) : -1.
 int TESObjectREFR::GetCauseofDeath() {
     SKD_FN(1402ef7a0);
     Struct_1402ef7a0_found* found = (Struct_1402ef7a0_found*)ExtraDataList_GetDismembermentExtra(&this->extraList);  // src: GUESS (medium)
@@ -1445,7 +1441,6 @@ int TESObjectREFR::GetCauseofDeath() {
 }
 
 // sub_1402ef800  name: TESObjectREFR::GetLastHitLimb  // src: LE_MAP (?GetLastHitLimb@TESObjectREFR@@QAE?AW4LIMB_ENUM@BGSBodyPart@@XZ, LE matcher callgraph_seq candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
-// sub_1402ef800 -- r = sub_140171370(p + 0x70); return r ? r->+0x38 (dword) : -1.
 int TESObjectREFR::GetLastHitLimb() {
     SKD_FN(1402ef800);
     Struct_1402ef800_entry* entry = (Struct_1402ef800_entry*)ExtraDataList_GetDismembermentExtra(&this->extraList);  // src: GUESS (low)
@@ -1462,7 +1457,7 @@ void TESObjectREFR::SetTextData(BGSMessage* apDisplayName /* name src: FO4_PDB *
 }
 
 // sub_1402f0b40  name: TESObjectREFR::GetOriginalObjectReference  // src: FO4_PDB (TESObjectREFR::GetOriginalObjectReference, Diaphora partial match (Local affinity, ratio 0.848), agrees with candidate rank 1)
-// sub_1402f0b40 -- r = sub_140169670(this+0x70); if null, r = this->+0x40.
+// Returns the original base of a leveled creature, or else the base object.
 TESForm* TESObjectREFR::GetOriginalObjectReference() {
     SKD_FN(1402f0b40);
     // Look up in the extra data list first; fall back to the ref's own object reference.
@@ -1472,9 +1467,7 @@ TESForm* TESObjectREFR::GetOriginalObjectReference() {
 }
 
 // sub_1402f0b70  name: TESObjectREFR::GetWorldLocation  // src: FO4_PDB (order: between 1402f0b40 and 1402f0c00; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 130, here 126)
-// sub_1402f0b70 -- fills out = {u32 +0x54, u32 +0x58, u32 +0x5c (copied), void* ptr @+0x10} for this.
-// ptr: pick(this->+0x60) if set, else sub_140164e50(this+0x70)'s alt (+0x128) unless its flag bit0 is set, else null.
-// pick(p) = (p.flags(+0x40)&1) ? p : (p->+0x128 ? p->+0x128 : p).
+// Writes the position of the reference and its worldspace, or its cell when interior.
 unsigned* TESObjectREFR::GetWorldLocation(void* out__p) {
     SKD_FN(1402f0b70);
     Struct_1402f0b70_out* out /* src: GUESS (medium) */ = (Struct_1402f0b70_out*)out__p;
@@ -1522,8 +1515,7 @@ void TESObjectREFR::SetAngle(float* angle /* src: GUESS (medium) */) {
 }
 
 // sub_1402f0d20  name: TESObjectREFR::SetAngleOnReferenceX  // src: FO4_PDB (TESObjectREFR::SetAngleOnReferenceX, Diaphora partial match (Local affinity, ratio 0.856), agrees with candidate rank 1)
-// sub_1402f0d20 -- set float at +0x48 when changed: sub_1402e7310((TESObjectREFR*)this), store, then flag via this->vfunc[0x50](2) (sets bit4 of the +0x68
-// object flags when that call succeeds and it was clear).
+// Sets the X rotation; on a change keeps the starting position and marks the reference moved.
 void TESObjectREFR::SetAngleOnReferenceX(float afx /* name src: FO4_PDB */) {
     SKD_FN(1402f0d20);
     if (afx != this->data.angle.x) {
@@ -1540,7 +1532,7 @@ void TESObjectREFR::SetAngleOnReferenceX(float afx /* name src: FO4_PDB */) {
 }
 
 // sub_1402f1010  name: TESObjectREFR::SetPositionZ  // src: GUESS (confidence: high) (keeps X/Y from self+0x54/0x58, replaces Z, calls SetPosition)
-// sub_1402f1010: builds float[3] {self->0x54, self->0x58, a2} on stack and calls sub_1402f0ef0(self, arr)
+// Moves the reference to a new height, keeping X and Y.
 void TESObjectREFR::SetPositionZ(float z /* src: GUESS (medium) */) {
     SKD_FN(1402f1010);
     float pos[3];  // src: GUESS (high)
@@ -1587,7 +1579,7 @@ char TESObjectREFR::CalculateWouldDoFavor(Actor* target /* src: GUESS (medium) *
 }
 
 // sub_1402f3a60  name: TESObjectREFR::MoveToStartingLocation  // src: FO4_PDB (order: between 1402f39f0 and 1402f3b70; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 109, here 125)
-// sub_1402f3a60: lock self+0x88, fetch entry via sub_1401571c0(self+0x70,14), unlock, then notify entry+0x1c / entry+0x10.
+// Moves the reference back to its starting position and rotation, if they are stored.
 void** TESObjectREFR::MoveToStartingLocation() {
     SKD_FN(1402f3a60);
     void** result;  // src: GUESS (medium)

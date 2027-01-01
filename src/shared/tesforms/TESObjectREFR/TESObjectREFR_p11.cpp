@@ -802,8 +802,7 @@ void TESObjectREFR::RemoveOwner() {
 }
 
 // sub_140300ab0  name: TESObjectREFR::GetEncounterZone  // src: COMMONLIB (CommonLibSSE-po3)
-// sub_140300ab0 -- resolve the owner record of a ref: lookup on this+0x70, else via this->+0x60 (sub_1402be700),
-// else this->sub_1402f3e00((TESObjectREFR*)())->+0x220.
+// Returns the encounter zone: the reference's own, else the parent cell's, else the worldspace's.
 BGSEncounterZone* TESObjectREFR::GetEncounterZone() {
     SKD_FN(140300ab0);
     BGSEncounterZone* found = (BGSEncounterZone*)ExtraDataList_GetEncounterZone(&this->extraList);  // src: GUESS (medium)
@@ -818,7 +817,7 @@ BGSEncounterZone* TESObjectREFR::GetEncounterZone() {
 }
 
 // sub_140300b20  name: TESObjectREFR::GetLocationEncounterZone  // src: FO4_PDB (TESObjectREFR::GetLocationEncounterZone, obj order: same position between paired neighbours, sim 0.80)
-// sub_140300b20: if self->+0x60 is set, tail-call sub_1402be700 on it; else resolve via sub_1402f3e00 and return result->+0x220 (or the null result).
+// Returns the encounter zone of the parent cell, or else of the worldspace.
 BGSEncounterZone* TESObjectREFR::GetLocationEncounterZone() {
     SKD_FN(140300b20);
     if (this->parentCell)
@@ -830,7 +829,7 @@ BGSEncounterZone* TESObjectREFR::GetLocationEncounterZone() {
 }
 
 // sub_140300b60  name: TESObjectREFR::SetEncounterZone  // src: FO4_PDB (TESObjectREFR::SetEncounterZone, obj order: same position between paired neighbours, sim 0.91)
-// sub_140300b60 -- sub_14016a0d0(this+0x70, p2); then virtual slot 10 (+0x50) on this with arg 0x20000000 (tail jmp).
+// Stores the encounter zone in the extra data and records the change.
 void TESObjectREFR::SetEncounterZone(BGSEncounterZone* data /* src: GUESS (low) */) {
     SKD_FN(140300b60);
     // extraList sits at +0x70; the callee takes it as a raw byte pointer
@@ -840,7 +839,7 @@ void TESObjectREFR::SetEncounterZone(BGSEncounterZone* data /* src: GUESS (low) 
 }
 
 // sub_140300c30  name: TESObjectREFR::SetSayToTopicInfo  // src: FO4_PDB (TESObjectREFR::SetSayToTopicInfo, obj order: same position between paired neighbours, sim 0.91)
-// sub_140300c30: sub_14016ddf0(self+0x70); then vtable slot +0x50 (this, 0x80000000) as a tail jump.
+// Stores the dialogue item in the say-to-topic extra data and records the change.
 void TESObjectREFR::SetSayToTopicInfo(DialogueItem* extraData /* src: GUESS (medium) */) {
     SKD_FN(140300c30);
     ExtraDataList_SetExtraSayToTopicDialogueItem(&this->extraList, extraData);
@@ -849,7 +848,7 @@ void TESObjectREFR::SetSayToTopicInfo(DialogueItem* extraData /* src: GUESS (med
 }
 
 // sub_140300c60  name: TESObjectREFR::SetSayToTopic  // src: FO4_PDB (TESObjectREFR::SetSayToTopic, obj order: same position between paired neighbours, sim 0.91)
-// sub_140300c60: sub_14016df80(self+0x70); then vtable slot +0x50 (this, 0x80000000) as a tail jump.
+// Stores the topic in the say-to-topic extra data and records the change.
 void TESObjectREFR::SetSayToTopic(TESTopic* extraArg /* src: GUESS (low) */) {
     SKD_FN(140300c60);
     // this->extraList is the array at offset 0x70
@@ -859,8 +858,7 @@ void TESObjectREFR::SetSayToTopic(TESTopic* extraArg /* src: GUESS (low) */) {
 }
 
 // sub_140300c90  name: TESObjectREFR::SetActorCause  // src: COMMONLIB (vtable slot 0x50: virtual void SetActorCause(ActorCause* a_cause))
-// sub_140300c90 -- call sub_140171400 on the sub-object at self+0x70, then tail-dispatch
-// vt[10](self, 0x80000000).
+// Stores the actor cause in the extra data and records the change.
 void TESObjectREFR::SetActorCause_140300c90(ActorCause* actorCause /* src: GUESS (low) */) {
     SKD_FN(140300c90);
     ExtraDataList_SetActorCauseExtra(&this->extraList, (long long)actorCause);
@@ -868,7 +866,7 @@ void TESObjectREFR::SetActorCause_140300c90(ActorCause* actorCause /* src: GUESS
 }
 
 // sub_1403010e0  name: TESObjectREFR::GetLinkedDoorTeleportRotation  // src: FO4_PDB (TESObjectREFR::GetLinkedDoorTeleportRotation, Diaphora partial match (Same KOKA hash and MD-Index, ratio 0.736), agrees with candidate rank 1)
-// sub_1403010e0: r = sub_140304bd0(sub_1401644b0(self+0x70)); return r ? sub_140191890(r) : &DAT_14331c458
+// Returns the arrival rotation of the linked door, or zero.
 void* TESObjectREFR::GetLinkedDoorTeleportRotation() {
     SKD_FN(1403010e0);
     void* teleportData = ExtraDataList_GetTeleport(&this->extraList);  // src: GUESS (confidence: medium)
@@ -975,7 +973,7 @@ long long TESObjectREFR::ResolveExtraTargetHandle() {
 }
 
 // sub_140301500  name: TESObjectREFR::UnLock  // src: FO4_PDB (TESObjectREFR::UnLock, loose hash (mnemonics + operand kinds), unique on both sides)
-// sub_140301500: if sub_140301580(a1) returns non-null, call sub_140180d30(child->+0x10, 0) then sub_1402df840(a1).
+// Unlocks the reference's lock, if it has one, and records the change.
 void TESObjectREFR::UnLock() {
     SKD_FN(140301500);
     char* child = (char*)this->GetExtraLock();  // src: GUESS (medium)
@@ -986,7 +984,7 @@ void TESObjectREFR::UnLock() {
 }
 
 // sub_140301540  name: TESObjectREFR::Lock  // src: FO4_PDB (TESObjectREFR::Lock, Diaphora partial match (Same KOKA hash and MD-Index, ratio 0.836), agrees with candidate rank 1)
-// sub_140301540: look up via sub_140301580; if found, clear/set flag on its +0x10 object and tail-call sub_1402df840.
+// Locks the reference's lock, if it has one, and records the change.
 void TESObjectREFR::Lock() {
     SKD_FN(140301540);
     char* lockExtra = (char*)this->GetExtraLock();  // src: GUESS (medium) GetLockExtraData result, NULL if the ref has no lock
@@ -1054,7 +1052,7 @@ void* TESObjectREFR::InitFromLeveledItemBase() {
 }
 
 // sub_1403018e0  name: TESObjectREFR::QCenterInsideMultibound  // src: FO4_PDB (order: between 1403016e0 and 140302bf0; bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 67, here 62)
-// sub_1403018e0 -- passes the Vec3 at self+0x54 to obj->virtual(+0x128)(&vec).
+// Asks the given object whether the reference's position is inside it.
 bool TESObjectREFR::QCenterInsideMultibound(void* obj__p) {
     SKD_FN(1403018e0);
     Struct_1403018e0_obj* obj /* src: GUESS (low) */ = (Struct_1403018e0_obj*)obj__p;
@@ -1073,7 +1071,7 @@ char TESObjectREFR::QVerticesInsideMultibound() {
 }
 
 // sub_140301960  name: TESObjectREFR::QWithinMultibound  // src: FO4_PDB (order: between 1403016e0 and 140302bf0; bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 199, here 184)
-// sub_140301960: vtable-probe a2 with a1's float triple, then conditionally notify a1 / a2[3] and return success flag.
+// Says whether the position is inside the multibound; with the flag set, the bound of the 3D must be too.
 char TESObjectREFR::QWithinMultibound(void* target__p, char notify /* src: GUESS (low) */) {
     SKD_FN(140301960);
     Struct_140301960_target* target /* src: GUESS (low) */ = (Struct_140301960_target*)target__p;
@@ -1137,7 +1135,7 @@ void* TESObjectREFR::GetSpawnContainer(void* payload__p) {
 }
 
 // sub_140301ec0  name: TESObjectREFR::UpdateSpawnContainerLine  // src: GUESS (confidence: low) (looks up "SpawnContLine" by name on a sub-object, then calls a virtual action on the found item)
-// sub_140301ec0: a1->vt[0x380]() -> o->vt[0x18]() -> lookup "SpawnContLine" -> o->vt[0x150](name) -> if found, o->vt[0x1c0](found)
+// Detaches the SpawnContLine node from the reference's 3D, if present.
 void* TESObjectREFR::UpdateSpawnContainerLine() {
     SKD_FN(140301ec0);
     // vtable slot 0x380 is not in the header yet (header ends at 0A1), so the raw call stays
@@ -1161,9 +1159,7 @@ void* TESObjectREFR::UpdateSpawnContainerLine() {
 }
 
 // sub_140301f60  name: TESObjectREFR::CheckUsesExternalEmittance  // src: LE_MAP (?CheckUsesExternalEmittance@TESObjectREFR@@QAE_NXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_140301f60 -- if the base type byte is 0x1f and sub_14016a4c0(self+0x70) is non-null return 1;
-// else, with obj = virtual(+0x380)(): 0 if null, otherwise c = sub_140303bf0(obj); if !c also
-// call sub_14016a4c0(self+0x70); return c.
+// Says whether external emittance is used: by a light with an emittance source, or by the 3D's emittance property.
 char TESObjectREFR::CheckUsesExternalEmittance() {
     SKD_FN(140301f60);
     if ((char)this->data.objectReference->formType == 0x1f) {
@@ -1288,7 +1284,7 @@ __int64 TESObjectREFR::ForwardPlaneLinkLines() {
 }
 
 // sub_140302980  name: TESObjectREFR::ActivateLineNode  // src: GUESS (confidence: low) (resolves the "ActivateLine" string via a vtable chain, clears the node's children, then calls vt[0x1)
-// sub_140302980: guarded vtable-chain activation of "ActivateLine" on a1; calls vt[0x1c0] unless a2 is set.
+// Empties the ActivateLine node of the reference's 3D and, unless told not to, detaches it.
 long long TESObjectREFR::ActivateLineNode(char suppressActivate /* src: GUESS (low) */) {
     SKD_FN(140302980);
     NiAVObject* controller = this->Get3D2();  // src: GUESS (low)
@@ -1315,7 +1311,7 @@ long long TESObjectREFR::ActivateLineNode(char suppressActivate /* src: GUESS (l
 }
 
 // sub_140302a40  name: TESObjectREFR::UpdateLinkedRefs  // src: GUESS (confidence: low) (walks list at self+0x70 resolving handles, applying sub_140302980 to each referenced object)
-// sub_140302a40: calls sub_140302980 on self, walks the list at self+0x70 and releases each resolved object's refcount via RAII guard.
+// Runs the same update on the reference and on each reference activated through it.
 int TESObjectREFR::UpdateLinkedRefs(char mode /* src: GUESS (low) */) {
     SKD_FN(140302a40);
     sub_140302980(this, mode);
@@ -1366,7 +1362,7 @@ __int64 TESObjectREFR::RebuildEnableLine(char skipAttach /* src: GUESS (medium) 
 
 // sub_140302bc0  name: TESObjectREFR::IsActivatingChildren  // src: FO4_PDB (order: between 1403016e0 and 140302bf0; bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 30, here 27)
 // locals: src: GUESS (confidence: high) (named from their use)
-// sub_140302bc0: returns (float at this+0x70 as read by sub_140169100) > 0.
+// Says whether the timer for activating the child references is running.
 bool TESObjectREFR::IsActivatingChildren() {
     SKD_FN(140302bc0);
     float timer = ExtraDataList_GetActivateChildrenTimer(&this->extraList);
@@ -1413,7 +1409,7 @@ L15:
 }
 
 // sub_140302ec0  name: TESObjectREFR::GetEnableStateParent  // src: FO4_PDB (TESObjectREFR::GetEnableStateParent, Diaphora partial match (Local affinity, ratio 0.780), agrees with candidate rank 1)
-// sub_140302ec0: forwards (this+0x70, a2) to sub_140165560 and returns a2.
+// Writes the handle of the enable state parent to the output and returns it.
 int* TESObjectREFR::GetEnableStateParent(int* passthrough /* src: GUESS (low) */) {
     SKD_FN(140302ec0);
     // extraList sits at offset 0x70; forward its address with the pointer unchanged.
@@ -1589,7 +1585,7 @@ BoundItemEffect* TESObjectREFR::sub_1405c34b0(MagicItem* initArg1 /* src: GUESS 
 }
 
 // sub_14068be50  name: TESObjectREFR::GetGoldAmount  // src: FO4_PDB (matched by hand, confidence: medium: body, callers; TESObjectREFR::GetGoldAmount: counts the gold of the reference's inventory changes; training and fines compare a price with it)
-// sub_14068be50: sub_140239b70 on the object returned by sub_140164c20(self+0x70), if non-null.
+// Returns the amount of gold in the inventory, or zero without an inventory.
 int TESObjectREFR::GetGoldAmount() {
     SKD_FN(14068be50);
     InventoryChanges* target = (InventoryChanges*)ExtraDataList_GetInventoryChanges(&this->extraList);  // src: GUESS (low) -- lookup result, shape only
@@ -1600,7 +1596,7 @@ int TESObjectREFR::GetGoldAmount() {
 }
 
 // sub_1406c6bb0  name: TESObjectREFR::Actor_InterruptExpiredCast  // src: GUESS (confidence: medium) (maps action code to caster slot, interrupts MagicCaster when timer expires and spell state is 2)
-// Conditionally dispatches a vtable call on `ref` and calls sub_1405caae0 (MagicCaster::InterruptCast) when a sub-object's vfunc returns 2.
+// When one of two actor values runs out, interrupts the concentration cast of the matching hand.
 void TESObjectREFR::Actor_InterruptExpiredCast(int actionCode /* src: GUESS (low) */, float timeLeft /* src: GUESS (low) */, float timeDelta /* src: GUESS (low) */) {
     SKD_FN(1406c6bb0);
     if (this && timeLeft > 0.0f && (timeLeft + timeDelta) <= 0.0f) {
@@ -1625,7 +1621,7 @@ void TESObjectREFR::Actor_InterruptExpiredCast(int actionCode /* src: GUESS (low
 }
 
 // sub_1406c7c50  name: Actor::SetNoBleedoutRecovery  // src: FO4_PDB (?SetNoBleedoutRecovery@Actor@@QEAAX_N@Z, best candidate within its source file (tools: small pool), confidence: medium: score 8.9, 4.3 above the next one)
-// sub_1406c7c50: update flag bit 0x20 at +0x204 and conditionally run vfunc+0x718 then tail-call sub_1406d1f40
+// Sets or clears an actor flag; clearing a set flag runs a follow-up unless a virtual check says otherwise.
 __int64 TESObjectREFR::Actor_SetFlag20State(char enable /* src: GUESS (medium) */) {
     SKD_FN(1406c7c50);
     unsigned int* flags = &static_cast<Actor*>(this)->boolFlags;  // src: GUESS (medium)
@@ -1862,7 +1858,7 @@ void TESObjectREFR::ReleaseDistantDeferredObjects() {
 }
 
 // sub_14076f700  name: TESObjectREFR::GetOrCreateActorSingleton  // src: GUESS (confidence: low) (guarded one-time init stores owner, registers atexit cleanup, returns static buffer DAT_1420b7720)
-// sub_14076f700: thread-safe static init for DAT_1420b7720
+// On the first call, stores this object in the player character global; always returns the same static object.
 void* TESObjectREFR::GetOrCreateActorSingleton() {
     SKD_FN(14076f700);
     if (TESObjectREFR_GetOrCreateActorSingleton_guard > _Init_thread_epoch) {
@@ -1878,7 +1874,7 @@ void* TESObjectREFR::GetOrCreateActorSingleton() {
 }
 
 // sub_140866880  name: TESObjectREFR::GetScaledBoundY  // src: GUESS (confidence: low) (multiplies GetScale by bound-max component at offset 4 via vtable call)
-// Returns sub_1402e6f30((TESObjectREFR*)self) * *(float*)(vfunc0x3a0(self)+4), or forwards to sub_1406859f0 when tagged.
+// Actors use a cached value instead of their bounds.
 float TESObjectREFR::GetScaledBoundY() {
     SKD_FN(140866880);
     char boundBuf[24];  // src: GUESS (medium) out-buffer for GetBoundMax

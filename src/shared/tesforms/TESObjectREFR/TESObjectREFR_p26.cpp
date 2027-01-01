@@ -42,7 +42,7 @@ __forceinline bool IsAttached(TESObjectCELL* cell /* src: GUESS (high) */) {
 }
 
 // sub_1402e8660  name: TESObjectREFR::GetContainer  // src: GUESS (confidence: high) (the TESContainer part of the base form: of a container 0x1C or an actor 0x2B)
-// sub_1402e8660: the TESContainer part of the base form (container +0x30, NPC +0x88)
+// Returns the container of the base object, if that is a container or an NPC.
 TESContainer* TESObjectREFR::GetContainer() {
     SKD_FN(1402e8660);
     TESBoundObject* base = this->data.objectReference;  // src: GUESS (medium)

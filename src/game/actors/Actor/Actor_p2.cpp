@@ -1639,7 +1639,7 @@ extern "C" float DAT_1420a1d20;
 extern "C" float DAT_1420a1d38;
 
 // sub_1403ccaa0  name: Actor::IsTargetable  // src: GUESS (confidence: medium) (checks two actor state flags 0x200 set, 0x400 clear, an extra-data flag, and returns a boolean valid)
-// sub_1403ccaa0: Says whether the actor can be targeted.
+// sub_1403ccaa0: Says whether the actor is sneaking: not while swimming or taking part in an interaction.
 char Actor::IsTargetable() {
     SKD_FN(1403ccaa0);
     if (!ActorState_DoGetMoveModeBits(&static_cast<ActorState&>(*this), 0x200) || ActorState_DoGetMoveModeBits(&static_cast<ActorState&>(*this), 0x400)) return 0;
@@ -2387,7 +2387,7 @@ float Actor::GetNormalizedAngleAcceleration() {
 }
 
 // sub_140687080  name: Actor::EndInterruptPackage  // src: COMMONLIB (CommonLibSSE-po3)
-// sub_140687080: Ends the interrupt package: dialogue, alert state and the rest, and picks a new package.
+// sub_140687080: Ends the actor's interrupt package, with its dialogue and alert state, and picks a new package.
 void Actor::EndInterruptPackage(char quick) {
     SKD_FN(140687080);
     AutoMemContext tag(MC_AI_HIGH);
@@ -3740,8 +3740,8 @@ unsigned int Actor::InitiateDialogue(Actor* target, PackageLocation* loc1, Packa
 
 // sub_14068fb70  name: Actor::InitiateAlarm  // src: FO4_PDB (order: between 14068fb00 and 140690420; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 2155, here 2203)
 // locals: src: GUESS (confidence: low) (named from their use)
-// sub_14068fb70: Starts the alarm reaction with a package that fits: responding to, fleeing from or watching the
-// source.
+// sub_14068fb70: Reacts to an alarm from a crime or another actor: enters combat, or gives the actor an alarm
+// package aimed at the source.
 void Actor::InitiateAlarm(long long sourceRef /* src: GUESS (low) */, unsigned flags /* src: GUESS (low) */, char allowRedirect /* src: GUESS (low) */, long long* targetActor /* src: GUESS (medium) */) {
     SKD_FN(14068fb70);
     unsigned saved = tls_memContext;
@@ -4984,7 +4984,8 @@ bool Actor::InitializeAnimationGraphVariables(char** graphHandle /* src: GUESS (
 }
 
 // sub_1406b1ab0  name: Actor::ProcessEvent  // src: LE_MAP (by vtable slot, confidence: high: slot 0x1 of BSTEventSink<BSTransformDeltaEvent>; the LE vtable of the class has the same number of slots and this function there)
-// sub_1406b1ab0: Applies the ragdoll's transform to the actor's character controller and position.
+// sub_1406b1ab0: Takes in the animation's transform change: hands the movement to the process and, while ragdolled,
+// moves the character controller and the actor to the ragdoll's root.
 long long Actor::ProcessEvent(float* transform /* src: GUESS (medium) */) {
     SKD_FN(1406b1ab0);
     const WholeObject<Actor, 0xD0> self(this);  // called through the BSTEventSink<BSTransformDeltaEvent> part at D0

@@ -72,7 +72,7 @@ extern "C" long long MultiBoundMarkerData_CreateMultiBoundForRef(void*);  // 140
 extern "C" void ExtraDataList_SetMultiBound(void*, BSMultiBound*);  // 14016a8a0
 
 // sub_1402f6480  name: TESObjectREFR::CreateLoadedData  // src: LE_MAP (?CreateLoadedData@TESObjectREFR@@IAEXXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_1402f6480 -- lazily allocate and initialise the 0x78-byte record at this+0x68, drop its two intrusive refs
+// Creates the loaded data of the reference with default values, unless it exists.
 void TESObjectREFR::CreateLoadedData() {
     SKD_FN(1402f6480);
     if (this->loadedData == 0) {

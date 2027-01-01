@@ -7,7 +7,7 @@ extern "C" bool TaskQueueInterface_ShouldUseTaskQueue();  // 1406e49e0
 extern "C" void* DAT_143242650;
 
 // sub_1407e4750  name: Explosion::Kill  // src: FO4_PDB (order: between 1407e45b0 and 1407e4b20; bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 60, here 83)
-// sub_1407e4750: flag-gated dispatch on object flags at +0x10 (bit 5), then vtable tail-call.
+// Releases the 3D and marks the reference deleted, unless it already is.
 long long TESObjectREFR::DeleteWhenAble() {
     SKD_FN(1407e4750);
     unsigned flagBits = this->formFlags >> 5;  // src: GUESS (low) (flag word shifted, bit 0 tested)

@@ -1216,7 +1216,8 @@ void Actor::UpdateMovementType() {
 }
 
 // sub_1406b5520  name: Actor::UpdateSprinting  // src: FO4_PDB (?UpdateSprinting@Actor@@IEAAXXZ, matched within its source file (tools: small pool), confidence: medium: score 14.0, gap 10.4)
-// sub_1406b5520: Drains stamina while sprinting, and ends the sprint when it runs out.
+// sub_1406b5520: Drains stamina while sprinting, reacts when it runs out, and keeps the sprint state in step with
+// the animation graph.
 long long Actor::UpdateSprinting_1406b5520() {
     SKD_FN(1406b5520);
     struct {
@@ -1285,7 +1286,8 @@ void Actor::IntegrateFactionArrays(unsigned* arOutArray /* name src: FO4_PDB */)
 }
 
 // sub_1406b5f30  name: Actor::FindFirstActorInRangeOfPos  // src: GUESS (confidence: low) (scans global handle list, checks squared distance to pos against a global radius, returns first matc)
-// sub_1406b5f30: Returns the first high-process actor near this one that qualifies, or null.
+// sub_1406b5f30: Returns a horse nearby that nobody rides and that the actor owns (ownership is not checked with
+// the flag set), or null.
 Actor* Actor::FindFirstActorInRangeOfPos(bool skipAux /* src: GUESS (medium) */) {
     SKD_FN(1406b5f30);
     Actor* found = 0;  // src: GUESS (high) first matching actor, or null
@@ -1681,8 +1683,8 @@ bool Actor::IsBeingRidden() {
 }
 
 // sub_1406c44f0  name: Actor::IsActorValueDamaged  // src: LE_MAP (?IsActorValueDamaged@Actor@@QAE_NW4Index@ActorValue@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_1406c44f0: Says whether health, magicka or stamina is below its full value, from the process cache when
-// there is one.
+// sub_1406c44f0: Says whether the actor value is below its full value (health, magicka and stamina from the process
+// cache); false without a process.
 bool Actor::IsActorValueDamaged(unsigned int index /* src: GUESS (low) */) {
     SKD_FN(1406c44f0);
     AIProcess* owner = (AIProcess*)*(char**)&this->currentProcess;  // src: GUESS (medium) (child object at +0xf8)
@@ -1715,7 +1717,7 @@ bool Actor::IsActorValueDamaged(unsigned int index /* src: GUESS (low) */) {
 }
 
 // sub_1406c47f0  name: Actor::ApplyActorValueDelta  // src: GUESS (confidence: medium) (gates on GetActorValueModifierself,2,idx sign and flag bit 9, then forwards to the vfunc at this+0xb)
-// sub_1406c47f0: Changes the damage modifier of an actor value when that makes sense for the value.
+// sub_1406c47f0: Restores a damaged actor value or, for values that allow it, damages it.
 void Actor::ApplyActorValueDelta(int idx, float t) {
     SKD_FN(1406c47f0);
     if (t <= 0.0f || !(this->GetActorValueModifier(2, idx) < 0.0f)) {
@@ -1976,7 +1978,7 @@ int Actor::GetPackedProcessState() {
 }
 
 // sub_1406ca2f0  name: Actor::LookupRaceKeyedData  // src: GUESS (confidence: low) (a2==-1 derives key from currentProcess via two 16-bit lookups; then tail-calls a race-data lookup wi)
-// sub_1406ca2f0: Looks up a race value for the sex of the actor and the equip types of its hands.
+// sub_1406ca2f0: Looks up a race value for the actor's sex and a key, by default made from what its two hands hold.
 __int64 Actor::LookupRaceKeyedData(int key /* src: GUESS (medium) */) {
     SKD_FN(1406ca2f0);
     unsigned long long resolvedKey = (unsigned int)key;  // src: GUESS (medium)

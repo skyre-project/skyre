@@ -319,7 +319,8 @@ TESFaction* Actor::GetCrimeTrackingFaction() {
 }
 
 // sub_14067eab0  name: Character::SetCrimeFaction  // src: COMMUNITY (CrashLogger; the code agrees: adds crime-tracking faction and records it in extra data)
-// sub_14067eab0: Sets the crime faction of the actor from the given faction, joining it first if needed.
+// sub_14067eab0: Sets the actor's crime faction, joining it first if needed; a faction that does not record crimes
+// is ignored.
 long long Actor::AddPackage(TESFaction* obj /* src: GUESS (medium) */) {
     SKD_FN(14067eab0);
     unsigned objFlagsShifted;  // src: GUESS (low)
@@ -961,8 +962,8 @@ char Actor::IsImmobile() {
 }
 
 // sub_1406a03d0  name: Actor::CanChildUseObject  // src: FO4_PDB (order: between 14069f990 and 1406a0410; bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 44, here 43)
-// sub_1406a03d0: Says whether a child may use the object: furniture, doors of one kind and the like need the
-// object's own flag.
+// sub_1406a03d0: Says whether a child may use the object: activators, furniture and idle markers need the object's
+// own flag.
 bool Actor::CanChildUseObject(TESObjectREFR* refr /* src: GUESS (medium) */) {
     SKD_FN(1406a03d0);
     TESForm* form = refr->data.objectReference;  // src: GUESS (medium)

@@ -1023,7 +1023,7 @@ unsigned char Actor::SetPathfindingFlee(void* rhs__p) {
 }
 
 // sub_1406a5b30  name: Actor::CheckMountRootRefs  // src: GUESS (confidence: low) (resolves mount root via GetMountRoot, then forwards a RefObj list to a helper on it)
-// sub_1406a5b30: Passes the reference list to the mover's check of mount root references.
+// sub_1406a5b30: Passes the reference list on to the actor's mover.
 unsigned char Actor::CheckMountRootRefs(void* refList__p) {
     SKD_FN(1406a5b30);
     RefObj** refList /* src: GUESS (low) */ = (RefObj**)refList__p;
@@ -1039,7 +1039,6 @@ void Actor::PropagateToMount(void** data /* src: GUESS (low) */) {
 }
 
 // sub_1406a5b90  name: Actor::UpdateMountRoot  // src: GUESS (confidence: low) (fetches mount root via GetMountRoot, then passes it and a2 to one callee)
-// Lets the actor's mover update its mount root.
 void Actor::UpdateMountRoot(void** extra /* src: GUESS (low) */) {
     SKD_FN(1406a5b90);
     ActorMover* inner = this->GetCurrentActorMover();  // src: GUESS (low)
@@ -1056,7 +1055,7 @@ void Actor::GetCurrentPathingRequest(void* b__p) {
 }
 
 // sub_1406a5cc0  name: Actor::RequestRotate  // src: FO4_PDB (order: between 1406a58b0 and 1406a6050; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 146, here 147)
-// sub_1406a5cc0: Asks the mover to rotate within the given range; returns 1 when rotating is not possible now.
+// sub_1406a5cc0: Asks the mover to rotate; returns 1 when rotating is not possible now.
 char Actor::RequestRotate(float rangeMin /* src: GUESS (low) */, float rangeMax /* src: GUESS (low) */) {
     SKD_FN(1406a5cc0);
     if (Actor_CanMove(this) == 0) return 1;

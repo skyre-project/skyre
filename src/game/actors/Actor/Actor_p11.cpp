@@ -2593,7 +2593,6 @@ unsigned* Actor::GetCommandingActor(unsigned* out) {
 }
 
 // sub_14069c160  name: Actor::IsUsingWeapon  // src: GUESS (confidence: low) (reads currentProcess, returns true when a callee on it equals 7; caller is the weapon-package update)
-// sub_14069c160: Says whether the actor's animation action is number 7.
 bool Actor::IsUsingWeapon() {
     SKD_FN(14069c160);
     AIProcess* process = this->currentProcess;  // src: GUESS (high) (field read at +0xf8)
@@ -2723,7 +2722,6 @@ long long Actor::UpdateCachedFactionData() {
 
 // sub_14069d160  name: Actor::GetActorAggression  // src: FO4_PDB (order: between 14069d0d0 and 14069d190; position, no other candidate close, 1 direct neighbour paired; FO4 size 40, here 28)
 // locals: src: GUESS (confidence: medium) (named from their use)
-// sub_14069d160: Returns the actor's aggression.
 int Actor::GetActorAggression() {
     SKD_FN(14069d160);
     float aggression = static_cast<ActorValueOwner&>(*this).GetActorValue(0);
@@ -2731,7 +2729,6 @@ int Actor::GetActorAggression() {
 }
 
 // sub_14069d1c0  name: Actor::GetActorConfidence  // src: FO4_PDB (order: between 14069d190 and 14069d1f0; position, no other candidate close, 2 direct neighbours paired; FO4 size 43, here 31)
-// sub_14069d1c0: Returns the actor's confidence.
 int Actor::GetActorConfidence() {
     SKD_FN(14069d1c0);
     float v = static_cast<ActorValueOwner&>(*this).GetActorValue(1);  // src: COMMONLIB (ActorValueOwner::GetActorValue, slot 1)
@@ -2781,8 +2778,8 @@ void Actor::AddBackCrime(Struct_14069dbd0* item /* src: GUESS (medium) */) {
 }
 
 // sub_14069dce0  name: Actor::QueueEquipObject  // src: LE_MAP (?QueueEquipObject@Actor@@QAEXPAVTESBoundObject@@AAUObjectEquipParams@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_14069dce0: Equips an object: queued on the process for weapons, armour and the like, used at once for
-// others.
+// sub_14069dce0: Equips an object: weapons, armour and the like are queued on the process when possible, else
+// equipped at once like books, ingredients and potions; other kinds are ignored.
 void Actor::QueueEquipObject(TESBoundObject* node /* src: GUESS (medium) */, void* ctx__p) {
     SKD_FN(14069dce0);
     ActorEquipCache* ctx /* src: GUESS (low) */ = (ActorEquipCache*)ctx__p;
@@ -3007,8 +3004,8 @@ float Actor::GetVATSTargetVisible(TESObjectREFR* target /* src: GUESS (high) */,
 }
 
 // sub_1406a0e40  name: Actor::ShouldReset  // src: FO4_PDB (order: between 1406a07c0 and 1406a1630; bytes alike, no other candidate close, callees or strings agree; FO4 size 187, here 153)
-// sub_1406a0e40: Says whether the actor should reset, from the time since it was last seen; not while loaded at
-// high processing.
+// sub_1406a0e40: Says whether the actor should reset, from the time since it was last seen; at high processing only
+// when forced.
 unsigned char Actor::ShouldReset(unsigned a, char flag) {
     SKD_FN(1406a0e40);
     if (flag != 0 || this->currentProcess == nullptr || (char)this->currentProcess->processLevel != 0) {

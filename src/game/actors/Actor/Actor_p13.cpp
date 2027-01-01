@@ -631,8 +631,8 @@ float Actor::CalculateCachedForwardLength() {
 }
 
 // sub_1406a7bd0  name: Actor::CalculateCachedEyeLevel  // src: LE_MAP (?CalculateCachedEyeLevel@Actor@@QBEMXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_1406a7bd0: Computes the actor's eye height, from the camera for the player or three quarters of its
-// height, and caches it.
+// sub_1406a7bd0: Computes the actor's eye height, three quarters of its height or the player's eye height times its
+// scale, by the actor type, and caches it.
 float Actor::CalculateCachedEyeLevel() {
     SKD_FN(1406a7bd0);
     unsigned char outA[12];  // src: GUESS (low) vslot 0x3a0 out-buffer
@@ -1287,7 +1287,7 @@ float Actor::GetMaximumAimHeadingAngle() {
 }
 
 // sub_1406ade50  name: Actor::GetScaledFloatSetting  // src: GUESS (confidence: low) (vcall on self+0x38 with FixedStrings key writes a float, then scaled by a global multiplier)
-// sub_1406ade50: Returns an aim angle limit from the animation graph, in radians.
+// sub_1406ade50: Returns the largest aim pitch angle from the animation graph, in radians.
 float Actor::GetScaledFloatSetting() {
     SKD_FN(1406ade50);
     float value = 0.0f;  // src: GUESS (medium)
@@ -1329,8 +1329,8 @@ void Actor::ResetTweenerReferenceFrame() {
 }
 
 // sub_1406ae010  name: Actor::ShouldEscortPlayerToRef  // src: FO4_PDB (order: between 1406ad970 and 1406ae9c0; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 418, here 415)
-// sub_1406ae010: Says whether an escort package should take the player to the reference, judged by the path to
-// it.
+// sub_1406ae010: For an actor escorting the player, says whether the reference lies further along the current path
+// than the actor and close to it.
 bool Actor::ShouldEscortPlayerToRef(TESObjectREFR* refKey /* src: GUESS (low) */) {
     SKD_FN(1406ae010);
     Path* pathOut[2];  // src: GUESS (medium) holds Path* resource pointer [retyped pathOut -> Path: GUESS (confidence: low), read off the code]

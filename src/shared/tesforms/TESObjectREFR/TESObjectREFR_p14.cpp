@@ -283,11 +283,7 @@ void TESObjectREFR::Enable() {
 }
 
 // sub_1402f7420  name: ReferenceEffect::InstantiateTransientHitEffect<TESEffectShader,ShaderReferenceEffect>  // src: LE_MAP (??$InstantiateTransientHitEffect@VTESEffectShader@@VShaderReferenceEffect@@@ReferenceEffect@@SAXPAVTESObjectREFR@@PAVTESEffectShader@@M0_N2PAVNiAVObject@@2@Z, matched within its source file (tools: small pool), confidence: high: second source: both programs; CommonLib: TESObjectREFR::ApplyEffectShader)
-// sub_1402f7420 -- spawn a timed effect-controller task.  Builds either an
-// OwnedCameraEffectController (0x38 bytes, camera flag set) or an OwnedController (0x30:
-// target, ref-counted payload p7 with count at +8, ref handle for `ref` -- invalid when the ref
-// is live with zero refcount bits -- and attach to `node` via sub_1405dc360), wraps it in a
-// 0x138-byte task (ctor sub_1405de270) and starts it with sub_1405db480((BSTempEffect*)task, duration, flag).
+// Starts an effect shader on the reference, with a camera controller when asked.
 void TESObjectREFR::ApplyEffectShader(TESEffectShader* target, float duration, TESObjectREFR* ref, bool camera, Opaque_1402f7420_unusedArg*, BSFadeNode* payload, bool flag) {
     SKD_FN(1402f7420);
     OwnedController* controller;  // src: GUESS (medium)  -- camera or plain controller

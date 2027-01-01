@@ -669,7 +669,7 @@ struct FS {
     void* p;
     ~FS() { BSFixedString_Release((clib::BSFixedString*)this); }
 };
-// RTTI-chain test: does the object's type chain (vfunc[0x10]) contain DAT_14331dd58?
+// Says whether the object is a controller manager or derives from one.
 __forceinline bool IsKind(char* o /* src: GUESS (medium) */) {
     void* t = ((void* (*)(void*))(*(const NiObject_vtbl**)o)->GetRTTI)(o);  // class: GUESS (confidence: medium) (read, not recorded)
     while (t) {
@@ -679,7 +679,7 @@ __forceinline bool IsKind(char* o /* src: GUESS (medium) */) {
     }
     return false;
 }
-// seed a node slot: ensure initialised, mark the +0x6c scalar, and push {value,1} to the owner
+// Activates the controller sequence (with the flag set, only when not active yet) and updates the owning object.
 __forceinline void Seed(char* owner /* src: GUESS (medium) */, char* n /* src: GUESS (medium) */, bool onlyIfUnset) {
     if (!onlyIfUnset || !*(int*)(n + 0x68))
         ((NiControllerSequence*)n)->Activate(0, 0, 1.0f, 0.0f, 0, 0);
@@ -906,8 +906,7 @@ void TESObjectREFR::SetExtraDecalGroup(long long groupPtr /* src: GUESS (medium)
 }
 
 // sub_14016aa50  name: ExtraDataList::SetOcclusionShape  // src: FO4_PDB (?SetOcclusionShape@ExtraDataList@@QEAAXPEAVBSOcclusionShape@@@Z, matched within its source file (tools: small pool), confidence: medium: score 15.1, gap 7.7)
-// sub_14016aa50 -- set the holder-0x6d ref (ExtraEnableStateParent) to param_2 via smart-ptr
-// swap; create holder (ctor sub_140184e80) if absent. tag(0x61)+lock. Sibling of 16a8a0.
+// Sets or removes the occlusion shape of the reference in the extra data.
 void TESObjectREFR::SetEnableStateParentRef_14016aa50(BSOcclusionShape* newRef /* src: GUESS (medium) ref to store in the enable-state-parent extra */) {
     SKD_FN(14016aa50);
     AutoMemContext tag(MC_GAME_EXTRADATA);
@@ -929,8 +928,7 @@ void TESObjectREFR::SetEnableStateParentRef_14016aa50(BSOcclusionShape* newRef /
 }
 
 // sub_14016ad90  name: ExtraDataList::SetRoom  // src: FO4_PDB (?SetRoom@ExtraDataList@@QEAAXPEAVBSMultiBoundRoom@@@Z, matched within its source file (tools: small pool), confidence: medium: score 13.5, gap 6.4)
-// sub_14016ad90 -- set ExtraRoom (vtbl@1417ea098) holder 0x75 ref via smart-ptr swap; create
-// if absent (inline vtbl init). tag(0x61)+lock. Sibling of 16a8a0.
+// Sets or removes the room of the reference in the extra data.
 void TESObjectREFR::SetExtraRoom(BSMultiBoundRoom* newRoom /* src: GUESS (medium) */) {
     SKD_FN(14016ad90);
     AutoMemContext tag(MC_GAME_EXTRADATA);
@@ -1031,7 +1029,6 @@ void TESObjectREFR::ClearExtraDataArray() {
 }
 
 // sub_1401e6560  name: TESForm::SetDestructible  // src: FO4_PDB (TESForm::SetDestructible, confidence: medium; stands at the same place in 1 paired function; 6 neighbours of the same source file paired; size 1.33; callees same 0, other 0)
-// Sets or clears bit 24 of the 32-bit field at offset +0x10.
 void TESObjectREFR::SetFormFlags0x01000000(bool set) {
     SKD_FN(1401e6560);
     if (set)
@@ -1232,9 +1229,7 @@ struct ReferenceConstructor : ReferenceBases {
 }
 
 // sub_1402dd7d0  name: TESObjectREFR::TESObjectREFR  // src: LE_MAP (??0TESObjectREFR@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_1402dd7d0 - TESObjectREFR constructor. Chains base ctors (NiRefObject /
-// BSHandleRefObject / BSTEventSink / TESForm bits), stamps the multiple-inheritance
-// vtables, bumps the global handle refcount @14331c620, and initialises members.
+// Runs the reference's constructor; the extra arguments are not used.
 TESObjectREFR* TESObjectREFR::Construct(Struct_1407e16e0* unusedArg2 /* src: GUESS (low) */, Struct_1402cdb80* handleArg3 /* src: GUESS (low) */, Opaque_1402dd7d0_handleArg4* handleArg4 /* src: GUESS (low) */) {
     SKD_FN(1402dd7d0);
     ((ReferenceConstructor*)this)->ReferenceConstructor::ReferenceConstructor();
@@ -1242,8 +1237,7 @@ TESObjectREFR* TESObjectREFR::Construct(Struct_1407e16e0* unusedArg2 /* src: GUE
 }
 
 // sub_1402dfa00  name: TESObjectREFR::SetLastFinishedSequence  // src: FO4_PDB (TESObjectREFR::SetLastFinishedSequence, Diaphora partial match (Local affinity, ratio 0.777), agrees with candidate rank 1)
-// sub_1402dfa00 -- if the global flag block (+0x340 bit1) is set and the lookup on self+0x70 hits, done;
-// otherwise insert x via sub_140162670(self+0x70, x).
+// Stores the last finished sequence; while a game is being loaded, an already stored one is kept.
 void TESObjectREFR::SetLastFinishedSequence(Opaque_140162670_sequence* apSequenceName /* name src: FO4_PDB */) {
     SKD_FN(1402dfa00);
     // this->extraList is the ExtraDataList at +0x70
@@ -1864,8 +1858,7 @@ unsigned int TESObjectREFR::GetLightingObjectType() {
 }
 
 // sub_1402e3b80  name: TESObjectREFR::SetLightOff  // src: GUESS (confidence: medium) (checks base form is kLight, toggles flag bit 0x200 from a bool parameter, touches extra list)
-// sub_1402e3b80 -- if (p1->+0x40)->+0x1a == 0x1f: toggle bit 9 of p1->+0x10 (set when flag != 0, clear otherwise);
-// when clearing and sub_140164450(p1+0x70) is non-null, call sub_1414ecc70(); store the flags word back.
+// For a light, sets or clears its off flag.
 void TESObjectREFR::SetLightOff(unsigned char flag /* src: GUESS (medium) */) {
     SKD_FN(1402e3b80);
     TESBoundObject* baseForm = this->data.objectReference;  // src: GUESS (high)
@@ -1883,7 +1876,7 @@ void TESObjectREFR::SetLightOff(unsigned char flag /* src: GUESS (medium) */) {
 }
 
 // sub_1402e3f50  name: TESObjectREFR::IsProceduralWater  // src: LE_MAP (matched by hand, confidence: medium: object order, body, callers; TESObjectREFR::IsProceduralWater: true if the reference is water and the base's flag bit 2 is set; stands behind IsWater; attaching such references takes another way)
-// sub_1402e3f50 -- vcall 0x150 gate, then bit 2 of byte at (this+0x40)->+0xc0.
+// For water, reads the procedural flag of the base object; false for other objects.
 bool TESObjectREFR::IsProceduralWater() {
     SKD_FN(1402e3f50);
     if (this->IsWater()) return (((Struct_TESNPC_faceNPC*)(*(char**)&this->data.objectReference))->unkC0 >> 2) & 1;
@@ -1919,7 +1912,6 @@ long long TESObjectREFR::SetRefPersists(char attachFlag /* src: GUESS (medium) (
 extern "C" void* SKD_MAY_THROW(1401571c0)(void* list, int type) throw(...);  // BaseExtraList::GetComponentByTypeId
 
 // sub_1402e5b20  name: TESObjectREFR::HasNonStartsEnabledAlias  // src: FO4_PDB (TESObjectREFR::HasNonStartsEnabledAlias, grow rv6 G1 (name deferred to rv7: file was in a READY batch))
-// sub_1402e5b20: lock this+0x88, look up object via sub_1401571c0(this+0x70, 0x88), unlock, return validity check.
 bool TESObjectREFR::HasNonStartsEnabledAlias() {
     SKD_FN(1402e5b20);
     void** aliases;  // src: GUESS (medium) (the extra data of type 0x88)
@@ -1932,7 +1924,7 @@ bool TESObjectREFR::HasNonStartsEnabledAlias() {
 }
 
 // sub_1402e64a0  name: TESObjectREFR::GetOriginalOpenByDefaultState  // src: FO4_PDB (order: between 1402e6480 and 1402e6620; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 72, here 71)
-// sub_1402e64a0: calls sub_140616dc0(global, a1, 0x400000) and sub_140170940(a1+0x70, 8); returns result, inverted when the first flag is set.
+// Returns the open-by-default flag, inverted when the open state has been changed.
 char TESObjectREFR::GetOriginalOpenByDefaultState() {
     SKD_FN(1402e64a0);
     typedef bool (*Fn3)(void*, char*, unsigned);
@@ -1972,7 +1964,7 @@ default_label:
 }
 
 // sub_1402e7310  name: TESObjectREFR::EnsureStartingPosition  // src: FO4_PDB (order: between 1402e7200 and 1402e73a0; position, same number of functions between, no other candidate close, 2 direct neighbours paired; FO4 size 151, here 138)
-// sub_1402e7310 -- unless this is type 0x3e (or excluded by the base-object type), tail-call vcall 0x2a0(&DAT_14331c458) when not already flagged
+// Stores the starting position once; never for actors, and for some base types only when created or a marker.
 void TESObjectREFR::EnsureStartingPosition() {
     SKD_FN(1402e7310);
     TESObjectREFR* actor = ((char)this->formType == FormType::kActorCharacter) ? this : 0;  // src: GUESS (medium) (actor-type gate)
@@ -1994,8 +1986,7 @@ void TESObjectREFR::EnsureStartingPosition() {
 }
 
 // sub_1402e73a0  name: TESObjectREFR::CanBeMoved  // src: COMMONLIB (CommonLibSSE-po3)
-// sub_1402e73a0 -- predicate: true if sub_1401c3680(DAT_14219ded8, this->+0x14); else by owner type (+0x40 obj, type byte +0x1a):
-// 0x22 -> owner->vfunc[0x210](); 0x23, 0x26..0x28 -> false; everything else -> true.
+// Says whether it can be moved: created forms always; some base types, and statics that are not markers, never.
 bool TESObjectREFR::CanBeMoved() {
     SKD_FN(1402e73a0);
     if (TESDataHandler_IsFormIDCreated(g_pTESDataHandler, this->formID)) return true;
@@ -2058,9 +2049,7 @@ int TESObjectREFR::SubmitSceneQueryRecords(void* node__p, void* userData__p, uns
 }
 
 // sub_1402f3e00  name: TESObjectREFR::GetWorldSpace  // src: FO4_PDB (TESObjectREFR::GetWorldSpace, loose hash (mnemonics + operand kinds), unique on both sides)
-// sub_1402f3e00 -- object accessor: gets a cached sub-object pointer at this+0x60, or asks the
-// object via virtual slot 0x4b8/8 (vt[0x97]); if none or its flag (+0x40 bit0) is set returns 0,
-// else returns the pointer stored at sub+0x128.
+// Returns the worldspace of the parent cell or the saved one; null in interiors.
 TESWorldSpace* TESObjectREFR::GetWorldSpace() {
     SKD_FN(1402f3e00);
     // +0x60 is cached as a raw pointer here, not as parentCell, so keep the void* read
@@ -2078,7 +2067,7 @@ TESWorldSpace* TESObjectREFR::GetWorldSpace() {
 }
 
 // sub_1402f3fc0  name: TESObjectREFR::UpdateParentCell  // src: FO4_PDB (TESObjectREFR::UpdateParentCell, Diaphora partial match (Local affinity, ratio 0.798), agrees with candidate rank 1)
-// Looks up a cell by a float triple at self+0x54..0x5c, then conditionally invokes sub_1402d7730 on the result.
+// Moves the reference to the cell at its position, when that is another cell.
 char TESObjectREFR::UpdateParentCell() {
     SKD_FN(1402f3fc0);
     float pos[3];  // src: GUESS (medium)
@@ -2101,7 +2090,7 @@ char TESObjectREFR::UpdateParentCell() {
 }
 
 // sub_1402f4290  name: TESObjectREFR::GetDeltaForAngle  // src: LE_MAP (?GetDeltaForAngle@TESObjectREFR@@QAE?AVNiPoint3@@M@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// Wraps angle (a1+0x50 + a3) into range, gets (x,y) from sub_1415a8050, normalizes into out {x,y,0}.
+// Writes the horizontal unit vector of the reference's heading turned by the angle.
 void* TESObjectREFR::GetDeltaForAngle(void* outVec__p, float offset /* src: GUESS (medium) */) {
     SKD_FN(1402f4290);
     Struct_1402f4290_outVec* outVec /* src: GUESS (medium) */ = (Struct_1402f4290_outVec*)outVec__p;
@@ -2157,7 +2146,7 @@ void TESObjectREFR::AddWaterRefToWaterSystem() {
 }
 
 // sub_1402f57f0  name: TESObjectREFR::RemoveWaterRefFromWaterSystem  // src: FO4_PDB (TESObjectREFR::RemoveWaterRefFromWaterSystem, obj order: same position between paired neighbours, sim 0.94)
-// sub_1402f57f0 -- if virtual predicate [0x150] holds and the extra-data at +0x68 has flag bit3, notify and clear it
+// Takes a water reference's 3D out of the water system, if it was added.
 void TESObjectREFR::RemoveWaterRefFromWaterSystem() {
     SKD_FN(1402f57f0);
     bool isWater = this->IsWater();  // src: GUESS (medium) vtbl slot 0x150 = IsWater
@@ -2171,8 +2160,7 @@ void TESObjectREFR::RemoveWaterRefFromWaterSystem() {
 }
 
 // sub_1402f60c0  name: TESObjectREFR::GetHandle  // src: FO4_PDB (TESObjectREFR::GetHandle, name bridge: our GUESS name, sim 1.00, call graph consistent)
-// sub_1402f60c0 -- fetch a handle/id out of `src` into *out: if src is non-null and its refcount
-// field (low 10 bits at +0x28) is zero, use the global default (DAT_14219e55c); else copy via sub_14017e640.
+// Writes the handle of the reference, or the null handle when nothing holds the reference.
 unsigned* TESObjectREFR::GetHandle(unsigned* out /* src: GUESS (medium) */) {
     SKD_FN(1402f60c0);
     if (this && (this->_refCount & 0x3ff) == 0) {
@@ -2210,7 +2198,6 @@ void TESObjectREFR::AttachEnchantmentVisuals(BSFadeNode* targetHint /* src: GUES
 }
 
 // sub_1402f62a0  name: TESObjectREFR::IsSkyStaticRef  // src: FO4_PDB (TESObjectREFR::IsSkyStaticRef, Diaphora partial match (Local affinity, ratio 0.747), agrees with candidate rank 1)
-// sub_1402f62a0 -- true if (this+0x40) is a type-0x22 node and sub_140287910 accepts it.
 bool TESObjectREFR::IsSkyStaticRef() {
     SKD_FN(1402f62a0);
     TESBoundObject* base = this->data.objectReference;  // src: GUESS (medium) (base form pointer read from data)
@@ -2224,7 +2211,7 @@ bool TESObjectREFR::IsSkyStaticRef() {
 }
 
 // sub_1402f6310  name: TESObjectREFR::GetDisplayNameLength  // src: GUESS (confidence: low) (base form type check 0x1f, then calls BSFixedString::length on a name field; fallback returns base p)
-// sub_1402f6310: if *(a1+0x40)->[0x1a]==0x1f, r=sub_1402eebe0(self_); if r return sub_140eb1380(r+8); else return the loaded pointer.
+// For a light, returns the length of its model path; for other objects the value is meaningless.
 long long TESObjectREFR::GetDisplayNameLength() {
     SKD_FN(1402f6310);
     Struct_1402f6310_baseForm* baseForm = (Struct_1402f6310_baseForm*)this->data.objectReference;  // src: GUESS (medium) base form of the ref
@@ -2238,9 +2225,7 @@ long long TESObjectREFR::GetDisplayNameLength() {
 }
 
 // sub_1402f6340  name: TESObjectREFR::NotifyObstacleManagerOn3DChange  // src: LE_MAP (?NotifyObstacleManagerOn3DChange@TESObjectREFR@@IAEXPAVNiAVObject@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_1402f6340 -- notify the global manager DAT_1421a05a8 about `self` (when self->+0x40 exists):
-// if virtual(+0xe8) says so, call sub_1404c96a0 (flag set) or sub_1404c9730 (flag clear);
-// when flag is clear and the base type byte is 0x1d, also call sub_1404c9c70.
+// Tells the navmesh obstacle manager that the reference's obstacle is added or removed, or a door removed.
 void TESObjectREFR::NotifyObstacleManagerOn3DChange(BSFadeNode* registerFlag /* src: GUESS (low) */) {
     SKD_FN(1402f6340);
     if (NavMeshObstacleManager_pInstance == 0) return;
@@ -2258,7 +2243,7 @@ void TESObjectREFR::NotifyObstacleManagerOn3DChange(BSFadeNode* registerFlag /* 
 }
 
 // sub_1402f6420  name: TESObjectREFR::AddMoveChangeFlag  // src: LE_MAP (?AddMoveChangeFlag@TESObjectREFR@@IAEXXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_1402f6420: if this->+0x68 is null, tail-call vfunc[0x50](this,2); else if flag nibble bit0 clear, call vfunc and on success OR 0x10 into the 16-bit word at +0x28.
+// Marks the reference as moved; with 3D loaded, only the first time.
 char TESObjectREFR::AddMoveChangeFlag() {
     SKD_FN(1402f6420);
     LOADED_REF_DATA* loadedData = this->loadedData;
@@ -2278,7 +2263,7 @@ char TESObjectREFR::AddMoveChangeFlag() {
 }
 
 // sub_1402fcb40  name: TESObjectREFR::SetupAnimationUpdateDataForReference  // src: FO4_PDB (order: between 1402fc9e0 and 1402fd220; same size, bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 53, here 53)
-// sub_1402fcb40: call sub_1402eeb00((TESObjectREFR*)a1), store its byte result at a2+0x2a, invoke a1's vfunc +0x3c8(a1,a2), return a2.
+// Fills in whether the animation must be updated, then lets the reference adjust the data.
 AnimationUpdateData* TESObjectREFR::SetupAnimationUpdateDataForReference(AnimationUpdateData* updateData /* src: GUESS (low) */) {
     SKD_FN(1402fcb40);
     // Flag byte at +0x2a is read by the vfunc below.
@@ -2289,8 +2274,7 @@ AnimationUpdateData* TESObjectREFR::SetupAnimationUpdateDataForReference(Animati
 }
 
 // sub_1402fd480  name: TESObjectREFR::UpdateWeaponAnimations  // src: FO4_PDB (?UpdateWeaponAnimations@TESObjectREFR@@IEAA_NAEBV?$BSTSmartPointer@VBipedAnim@@UBSTSmartPointerIntrusiveRefCount@@@@AEBUBSAnimationUpdateData@@@Z, matched within its source file (tools: small pool), confidence: medium: score 11.1, gap 11.1)
-// sub_1402fd480 -- if (*p2 == 0) return true; buf = sub_140217bd0(p3); then for i in 0..0x2a while the previous
-// result is true: call sub_140217be0(buf, (*p2) + 0x10 + i*0x78). Always returns true.
+// Visits the biped objects while the visitor asks for more; always returns true.
 bool TESObjectREFR::UpdateWeaponAnimations(BipedAnim** blockPtr /* src: GUESS (low) */, void* srcArg__p) {
     SKD_FN(1402fd480);
     Opaque_1402fd480_srcArg* srcArg /* src: GUESS (low) */ = (Opaque_1402fd480_srcArg*)srcArg__p;

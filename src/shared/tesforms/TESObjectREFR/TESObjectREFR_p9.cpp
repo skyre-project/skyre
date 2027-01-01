@@ -403,7 +403,7 @@ extern "C" void BSPointerHandleManagerInterface_GetSmartPointer_7ed00(void*, lon
 extern "C" void BSTEventSource_Notify_fb050(long long, long long*);  // 1402fb050
 extern "C" void InventoryChanges_InitScripts(long long);  // 140232ac0
 namespace {
-// Drops one reference; the last release (low 10 bits reach zero) calls the object's release slot.
+// Drops one count of the reference and deletes it when none is left.
 __forceinline void RelRef(long long refObj /* src: GUESS (medium) */) {
     if (refObj) {
         int* refCount = (int*)&((TESObjectREFR*)refObj)->_refCount;  // src: GUESS (medium)
@@ -761,7 +761,7 @@ long long* TESObjectREFR::SetExtraDataFlag02(bool set /* src: GUESS (high) */) {
 }
 
 // sub_140165870  name: ExtraDataList::ShouldPopOutWhenDisabledByParent  // src: FO4_PDB (order: between 140165800 and 1401658e0; bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 35, here 38)
-// sub_140165870 (SkyrimSE.exe 1.7.104.0): form-id getter: lookup(id=0x36) -> bit2 of u8 @+0x10, else 0
+// Returns the third flag of the enable state parent, or 0 without one.
 unsigned char TESObjectREFR::GetExtraFlagBit2() {
     SKD_FN(140165870);
     ExtraEnableStateParent* flagsByte = (ExtraEnableStateParent*)BaseExtraList_GetExtraByType(this, 0x36);  // src: GUESS (low) (byte at +0x10 of the lookup result)
@@ -770,7 +770,7 @@ unsigned char TESObjectREFR::GetExtraFlagBit2() {
 }
 
 // sub_1401658e0  name: ExtraDataList::SetEnableStateParentFlags  // src: FO4_PDB (order: between 140165660 and 140166140; bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 30, here 33)
-// sub_1401658e0 (SkyrimSE.exe 1.7.104.0): set byte @+0x10 = arg (form-id setter)
+// Sets the flags of the enable state parent extra data, if there is one.
 void TESObjectREFR::SetCachedRecordByte(unsigned char value /* src: GUESS (medium) */) {
     SKD_FN(1401658e0);
     // Lookup by form id 0x36; the returned record gets the new byte at +0x10.
@@ -799,7 +799,7 @@ unsigned long long TESObjectREFR::GetKeyedExtraValue() {
 }
 
 // sub_14016b6b0  name: ExtraDataList::GetRoomLinkedPortalRefList  // src: FO4_PDB (?GetRoomLinkedPortalRefList@ExtraDataList@@QEAAPEAV?$BSSimpleList@V?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@@@XZ, best candidate within its source file (tools: small pool), confidence: low: score 6.6, 2.7 above the next one)
-// sub_14016b6b0 -- keyed record getter: sub_14017e840(self, id=0x77) then read field at +0x10.
+// Returns the data of the room reference extra data, or null.
 unsigned long long TESObjectREFR::GetKeyedExtraValue_14016b6b0() {
     SKD_FN(14016b6b0);
     ExtraRoomRefData* record = (ExtraRoomRefData*)BaseExtraList_GetExtraByType(this, 0x77);  // src: GUESS (low) keyed record pointer
@@ -820,7 +820,7 @@ float TESObjectREFR::GetExtraFloatValue_14016c800() {
 }
 
 // sub_14016cbc0  name: ExtraDataList::GetReflectedRefs  // src: FO4_PDB (?GetReflectedRefs@ExtraDataList@@QEAAPEAV?$BSTArray@V?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@VBSTArrayHeapAllocator@@@@XZ, best candidate within its source file (tools: small pool), confidence: medium: score 8.0, 2.2 above the next one)
-// sub_14016cbc0 -- keyed record getter: sub_14017e840(self, id=0x61) then read field at +0x10.
+// Returns the list of the reflected-references extra data, or null.
 char* TESObjectREFR::GetKeyedRecordPayload() {
     SKD_FN(14016cbc0);
     ExtraReflectedRefs* record = (ExtraReflectedRefs*)BaseExtraList_GetExtraByType(this, 0x61);  // src: GUESS (medium) (keyed lookup result)
@@ -831,7 +831,7 @@ char* TESObjectREFR::GetKeyedRecordPayload() {
 }
 
 // sub_14016cbf0  name: ExtraDataList::GetReflectorRefs  // src: FO4_PDB (?GetReflectorRefs@ExtraDataList@@QEAAPEAV?$BSTArray@V?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@VBSTArrayHeapAllocator@@@@XZ, best candidate within its source file (tools: small pool), confidence: medium: score 8.0, 2.2 above the next one)
-// sub_14016cbf0 -- keyed record getter: sub_14017e840(self, id=0x62) then read field at +0x10.
+// Returns the list of the reflector-references extra data, or null.
 char* TESObjectREFR::GetKeyedRecordPayload_14016cbf0() {
     SKD_FN(14016cbf0);
     ExtraReflectorRefs* record = (ExtraReflectorRefs*)BaseExtraList_GetExtraByType(this, 0x62);  // src: GUESS (medium) (keyed lookup result)
@@ -852,7 +852,7 @@ char* TESObjectREFR::GetKeyedComponentData() {
 }
 
 // sub_140170620  name: TESObjectREFR::GetExtraDataValue  // src: GUESS (confidence: low) (looks up type-14 extra via sub_14017e840, falls back to sub_14015f5a0, returns field at +0x10)
-// sub_140170620: call sub_14017e840(a1,14); if null fall back to sub_14015f5a0(a1,a2); return result+0x10
+// Returns the data of the starting position extra data, creating it from the given reference when missing.
 long long TESObjectREFR::GetExtraDataValue(TESObjectREFR* fallbackArg /* src: GUESS (low) */) {
     SKD_FN(140170620);
     long long extraData = (long long)((long long* (*)(long long param_1, unsigned long long param_2))BaseExtraList_GetExtraByType)((long long)this, 14);  // src: GUESS (medium)
@@ -862,8 +862,7 @@ long long TESObjectREFR::GetExtraDataValue(TESObjectREFR* fallbackArg /* src: GU
 }
 
 // sub_140170910  name: ExtraDataList::GetActionFlag  // src: FO4_PDB (order: between 140170720 and 140171550; bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 35, here 38)
-// sub_140170910 -- keyed getter: r = sub_14017e840(self, 0x0d); if (r) return *(u8*)(r+0x10); else return 1.
-// Return type is 32-bit so the constant fallback is emitted as mov eax,1 (retail), load stays movzx.
+// Returns the action stored in the action extra data, or 1 without it.
 unsigned int TESObjectREFR::GetExtraFlagOrDefaultTrue() {
     SKD_FN(140170910);
     ExtraAction* extraData = (ExtraAction*)BaseExtraList_GetExtraByType(this, 0x0d);  // src: GUESS (medium) -- extra data record; only its byte at +0x10 is read
@@ -874,7 +873,7 @@ unsigned int TESObjectREFR::GetExtraFlagOrDefaultTrue() {
 }
 
 // sub_140170c20  name: ExtraDataList::GetActionRef  // src: FO4_PDB (?GetActionRef@ExtraDataList@@QEAAPEAVTESObjectREFR@@XZ, best candidate within its source file (tools: small pool), confidence: medium: score 9.1, 4.9 above the next one)
-// sub_140170c20 -- keyed record getter: sub_14017e840(self, id=0xd) then read field at +0x18.
+// Returns the reference stored in the action extra data, or null.
 unsigned long long TESObjectREFR::GetKeyedExtraValue_140170c20() {
     SKD_FN(140170c20);
     ExtraAction* record = (ExtraAction*)BaseExtraList_GetExtraByType(this, 0xd);  // src: GUESS (low) (record pointer returned by keyed lookup, type unknown)
@@ -952,7 +951,7 @@ void TESObjectREFR::CollectMatchingNodes(BSFadeNode* node /* src: GUESS (medium)
 }
 
 // sub_1401d5c60  name: BGSDestructibleObjectForm::UnloadReplacementModels  // src: FO4_PDB (?UnloadReplacementModels@BGSDestructibleObjectForm@@QEAAXXZ, best candidate within its source file (tools: small pool), confidence: low: score 7.4, 2.2 above the next one)
-// sub_1401d5c60: scan sub_1401d3490()->list for an entry whose object passes two float range tests; returns bool.
+// Says whether a destruction stage of the base object has a dangerous explosion.
 char TESObjectREFR::HasQualifyingListEntry() {
     SKD_FN(1401d5c60);
     TESForm* form = this->GetModelComponent();  // src: GUESS (medium) (returned form whose file list is scanned)
@@ -979,7 +978,7 @@ char TESObjectREFR::HasQualifyingListEntry() {
 }
 
 // sub_1401d5d00  name: BGSDestructibleObjectForm::CalculateDangerousExplosionDamage  // src: FO4_PDB (?CalculateDangerousExplosionDamage@BGSDestructibleObjectForm@@SAMPEAVTESObjectREFR@@MMPEAPEAVBGSExplosion@@@Z, matched within its source file (tools: small pool), confidence: medium: score 14.7, gap 3.1)
-// sub_1401d5d00: gated float computation from a1+0x40 chain, then calls sub_1401d6a60 and sub_1401d5de0.
+// Returns the health of a destructible reference in percent, rounded up, and looks up its stage; else -1.
 float TESObjectREFR::GetScaledStageValue(float lo /* src: GUESS (low) */, float hi /* src: GUESS (low) */, void* out__p) {
     SKD_FN(1401d5d00);
     Opaque_1401d5d00_out* out /* src: GUESS (low) */ = (Opaque_1401d5d00_out*)out__p;
@@ -1006,9 +1005,7 @@ float TESObjectREFR::GetScaledStageValue(float lo /* src: GUESS (low) */, float 
 }
 
 // sub_1401d5de0  name: TESObjectREFR::FindDestructionStage  // src: GUESS (confidence: low) (scans a child table for a level-byte below threshold, returns scaled level or -1; called from ApplyD)
-// sub_1401d5de0 -- find the first child (byte-indexed table at (+8)->+8, count byte at +4) whose level byte (+1) is below
-// `lvl`, whose payload passes the float getter >= a and whose field +0xcc is >= b; return level * scale * (float)total and
-// optionally publish the payload through *out. Returns -1.0f when none matches.
+// Finds a destruction stage below the level whose explosion is large and strong enough; returns its health, or -1.
 float TESObjectREFR::FindDestructionStage(unsigned char lvl /* src: GUESS (medium) */, float a /* src: GUESS (low) */, float b /* src: GUESS (low) */, s64* out /* src: GUESS (medium) */) {
     SKD_FN(1401d5de0);
     TESForm* self /* src: GUESS (high) */ = this;
@@ -1056,10 +1053,7 @@ unsigned TESObjectREFR::RemoveHandleReference(int* key /* src: GUESS (low) */) {
 }
 
 // sub_1402dd640  name: LOADED_REF_DATA::ClearReplayDelayA  // src: GUESS (confidence: medium) (frees 0x10-byte items and buffer of the first array of loadedData; only clear method in LE map)
-// sub_1402dd640: container clear. Each element (8-byte ptr) is released via
-// thunk sub_1415a743c(ptr, 0x10); then the owned buffer is freed through
-// sub_140ce2900 and count is zeroed. Layout: int cap @+0 (sign set = inline
-// storage at +8), data ptr @+8, int count @+0x10.
+// Frees the 16-byte entries of an array and then the array's buffer.
 void TESObjectREFR::ClearReplayDelayA() {
     SKD_FN(1402dd640);
     int count = this->formFlags;  // src: GUESS (medium) (element count at +0x10)
@@ -1087,8 +1081,7 @@ void TESObjectREFR::ClearReplayDelayA() {
 
 // sub_1402df5d0  name: TESObjectREFR::SortsBeforeRef  // src: FO4_PDB (?SortsBeforeRef@TESObjectREFR@@QEAA_NPEAV1@@Z, matched within its source file (tools: small pool), confidence: medium: score 10.5, gap 9.9)
 // locals: src: GUESS (confidence: medium) (named from their use)
-// sub_1402df5d0 -- if (p2) { firstExtent = p1->+0x40 ? sub_140277a80(p1->+0x40) : 1.0f; _finite/_isnan probe;
-// secondExtent = p2->+0x40 ? sub_140277a80(p2->+0x40) : 1.0f; same probe } ; return true. (Result is always true.)
+// Always returns true: the bound radii are read and checked but not compared.
 bool TESObjectREFR::SortsBeforeRef(TESObjectREFR* ref2 /* src: GUESS (high) */) {
     SKD_FN(1402df5d0);
     if (!ref2)
@@ -1206,7 +1199,7 @@ void TESObjectREFR::SaveHavokData(BGSSaveGameBuffer* stream) {
 }
 
 // sub_1402e3f00  name: TESObjectREFR::IsCurrentRecipient  // src: FO4_PDB (TESObjectREFR::IsCurrentRecipient, Diaphora partial match (Local affinity, ratio 0.863), agrees with candidate rank 1)
-// sub_1402e3f00: if vfunc+0x150 returns false, tail-call vfunc+0xE0 on this->[0x40] when its byte +0x1a is 0x22 or 0x24.
+// For a static or movable static base, says whether it has currents; false for water and other objects.
 unsigned char TESObjectREFR::IsCurrentRecipient() {
     SKD_FN(1402e3f00);
     bool isWater = this->IsWater();  // src: GUESS (high) (vtbl slot 0x2A = IsWater)
@@ -1223,7 +1216,7 @@ unsigned char TESObjectREFR::IsCurrentRecipient() {
 }
 
 // sub_1402e3f90  name: TESObjectREFR::IsLODWater  // src: FO4_PDB (?IsLODWater@TESObjectREFR@@QEBA_NXZ, best candidate within its source file (tools: small pool), confidence: medium: score 9.9, 4.7 above the next one)
-// sub_1402e3f90: if vfunc+0x150(self) returns true, return bit 3 of byte [[self+0x40]+0xC0]; else false.
+// For water, reads the level-of-detail flag of the base object; false for other objects.
 bool TESObjectREFR::IsLODWater() {
     SKD_FN(1402e3f90);
     // vtbl slot 0x150 / 8 = 0x2A, IsWater
@@ -1235,7 +1228,7 @@ bool TESObjectREFR::IsLODWater() {
 }
 
 // sub_1402e4040  name: TESObjectREFR::UpdateDecal  // src: FO4_PDB (TESObjectREFR::UpdateDecal, Diaphora partial match (Same KOKA hash and MD-Index, ratio 0.747), agrees with candidate rank 1)
-// sub_1402e4040: if virtual slot +0x4f8 returns non-null, release it and call sub_140166b20(this+0x70,0); then tail-call sub_1402e40c0(this).
+// Replaces the decal: removes the old decal group, then applies the decal again.
 long long TESObjectREFR::UpdateDecal() {
     SKD_FN(1402e4040);
     // slot 0x9F (+0x4F8) is GetDecalGroup in the vtable header
@@ -1250,7 +1243,7 @@ long long TESObjectREFR::UpdateDecal() {
 }
 
 // sub_1402e4080  name: TESObjectREFR::RemoveDecal  // src: FO4_PDB (TESObjectREFR::RemoveDecal, Diaphora partial match (Same KOKA hash and MD-Index, ratio 0.792), agrees with candidate rank 1)
-// sub_1402e4080: if vfunc[0x4f8](this) is non-null, call sub_1402015f0 on it and tail-call sub_140166b20(this+0x70, 0).
+// Removes the reference's decals and drops its decal group.
 void TESObjectREFR::RemoveDecal() {
     SKD_FN(1402e4080);
     // Slot 0x4f8 is vtbl index 0x9F, which is GetDecalGroup in the header.
@@ -1262,7 +1255,7 @@ void TESObjectREFR::RemoveDecal() {
 }
 
 // sub_1402e5ac0  name: TESObjectREFR::HasAliasedObject  // src: FO4_PDB (?HasAliasedObject@TESObjectREFR@@QEBA_NXZ, matched within its source file (tools: small pool), confidence: medium: score 13.5, gap 11.3)
-// sub_1402e5ac0: validates record at a1->[0x40] (type byte 0x1C/0x2B) and tests sub_140234b90(sub_14022b2c0(a1)).
+// For a container or NPC, says whether its inventory passes the aliased-object check.
 char TESObjectREFR::HasAliasedObject() {
     SKD_FN(1402e5ac0);
     TESBoundObject* baseObj = this->data.objectReference;  // src: GUESS (medium)
@@ -1288,7 +1281,7 @@ char TESObjectREFR::HasAliasedObject() {
 }
 
 // sub_1402e6620  name: TESObjectREFR::HasKeywordHelper  // src: COMMONLIB (vtable slot 0x48: virtual bool HasKeywordHelper(const BGSKeyword* a_keyword) const)
-// sub_1402e6620: resolve object at +0x40; if it handles a2 via vtbl+0x20 return that, else forward to sub_140172c50(this+0x70, a2).
+// Says whether the base object, or an alias of the reference, has the keyword.
 long long TESObjectREFR::HasKeywordHelper_1402e6620(BGSKeyword* keyword /* src: GUESS (high) */) {
     SKD_FN(1402e6620);
     BGSKeywordForm* handler = (BGSKeywordForm*)TESForm_GetDescription(this->data.objectReference);  // src: GUESS (low) resolved object at +0x40
@@ -1301,7 +1294,6 @@ long long TESObjectREFR::HasKeywordHelper_1402e6620(BGSKeyword* keyword /* src: 
 }
 
 // sub_1402e6670  name: TESObjectREFR::HasEffectKeyword  // src: FO4_PDB (TESObjectREFR::HasEffectKeyword, loose hash (mnemonics + operand kinds), unique on both sides)
-// sub_1402e6670: call vtable slot +0x2e8 on a1; if non-null, tail-call sub_1405d1760(result, a2, 0).
 unsigned char TESObjectREFR::HasEffectKeyword(BGSKeyword* apKeyword /* name src: FO4_PDB */) {
     SKD_FN(1402e6670);
     // Slot 0x2E8 / 8 == 0x5D: GetMagicTarget.
@@ -1312,7 +1304,6 @@ unsigned char TESObjectREFR::HasEffectKeyword(BGSKeyword* apKeyword /* name src:
 }
 
 // sub_1402e66b0  name: TESObjectREFR::IsDragonLandMarker  // src: FO4_PDB (?IsDragonLandMarker@TESObjectREFR@@QEBA_NXZ, best candidate within its source file (tools: small pool), confidence: low: score 7.3, 7.3 above the next one)
-// sub_1402e66b0 -- return p->+0x40 == sub_140154440(0x1d).
 bool TESObjectREFR::IsDragonLandMarker() {
     SKD_FN(1402e66b0);
     TESForm* field = this->data.objectReference;  // src: GUESS (low)
@@ -1432,7 +1423,7 @@ void TESObjectREFR::SetLightNodesOn(void* refr__p, bool show /* src: GUESS (medi
 }
 
 // sub_1402e7700  name: TESObjectREFR::SetSpellEffectLight  // src: LE_MAP (?SetSpellEffectLight@TESObjectREFR@@QAEXPAVNiLight@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_1402e7700: TLS-tagged 0x10-byte node alloc (refcount a2), then sub_140169df0(self+0x70, node).
+// Stores the spell effect light in the extra data, in a new record with a value of -1.
 void* TESObjectREFR::SetSpellEffectLight(NiPointLight* refHandle /* src: GUESS (low) */) {
     SKD_FN(1402e7700);
     ModuleTlsBlock* base = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
@@ -1548,8 +1539,7 @@ bool TESObjectREFR::GetEditorDead() {
 
 // sub_1402e3dc0  name: TESObjectREFR::GetObstacle  // src: COMMONLIB (vtable slot 0x1d: bool GetObstacle() const override)
 // locals: src: GUESS (confidence: medium) (named from their use)
-// sub_1402e3dc0 -- TESObjectREFR: tail-forward to the base form's virtual slot 0x1d (+0xe8) with the remaining arguments
-// (rdx/r8/r9) passed through untouched; 0 without a base.
+// Passes the call on to the base object; 0 without one.
 char TESObjectREFR::GetObstacle(void* arg2__p, void* arg3__p, void* arg4__p) {
     SKD_FN(1402e3dc0);
     Opaque_1402e3dc0_arg2* queryFirst /* src: GUESS (low) */ = (Opaque_1402e3dc0_arg2*)arg2__p;
@@ -1561,7 +1551,7 @@ char TESObjectREFR::GetObstacle(void* arg2__p, void* arg3__p, void* arg4__p) {
 }
 
 // sub_1402e4f00  name: TESObjectREFR::IsPromoted  // src: FO4_PDB (order: between 1402e48c0 and 1402e5060; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 93, here 109)
-// sub_1402e4f00: lock a1+0x88, look up id 0x8c in a1+0x70, unlock, return (result && result->dword[+0x20] != 0)
+// Says whether the promoted reference extra data has any owner.
 bool TESObjectREFR::IsPromoted() {
     SKD_FN(1402e4f00);
     BaseExtraList* container = (BaseExtraList*)&this->extraList;  // src: GUESS (low) (sub-table passed to lookup)
@@ -1723,7 +1713,6 @@ finish:
 }
 
 // sub_1401e64c0  name: TESForm::SetEmpty  // src: LE_MAP (matched by reading the code, confidence: high: sets flag 0x2000 on harvested flora; LE map and FO4 PDB name, same place among flag setters)
-// Sets or clears bit 13 of the flags field at +0x10.
 void TESObjectREFR::SetEmpty(bool isActive /* src: GUESS (high) */) {
     SKD_FN(1401e64c0);
     unsigned int* flags = &this->formFlags;
@@ -1734,7 +1723,6 @@ void TESObjectREFR::SetEmpty(bool isActive /* src: GUESS (high) */) {
 }
 
 // sub_1402754c0  name: TESObjectREFR::ResetFloatToOne  // src: GUESS (confidence: low) (looks up a context object, then writes 1.0f to its +8 field; only caller is SkyrimScript::Disable)
-// sub_1402754c0 -- r = sub_1402e7560(); if (r) r->[+8] (float) = 1.0f.
 void TESObjectREFR::ResetFloatToOne() {
     SKD_FN(1402754c0);
     Struct_1402754c0_slot* slot = (Struct_1402754c0_slot*)sub_1402e7560(this);  // src: GUESS (low)
@@ -1752,7 +1740,7 @@ bool TESObjectREFR::HasTemp3D() {
 }
 
 // sub_1402e4a90  name: TESObjectREFR::IsParentCellFiltered  // src: GUESS (confidence: low) (reads parentCell +0x60 of TESObjectREFR; forwards to TES-taking filter with flag 1)
-// Checks member at +0x60 and forwards it to sub_1401a2200 if non-null.
+// Runs the loaded-cell check on the parent cell, with the check's flag set; false without a cell.
 unsigned char TESObjectREFR::IsParentCellFiltered() {
     SKD_FN(1402e4a90);
     TESObjectCELL* obj = this->parentCell;
@@ -1762,7 +1750,7 @@ unsigned char TESObjectREFR::IsParentCellFiltered() {
 }
 
 // sub_1402e5620  name: TESObjectREFR::CanLinkTo  // src: GUESS (confidence: low) (checks flag bit at +0x10, compares +0x60 to expected, then vfunc 0x1e8 on linked form at +0x40)
-// sub_1402e5620: guarded vfunc-0x1e8 check on a1->+0x40; returns true when all guards pass
+// Says whether the reference is not deleted, is in the given cell and its base does not refuse the link.
 bool TESObjectREFR::CanLinkTo(void* expected__p) {
     SKD_FN(1402e5620);
     Struct_1402e5620_self* self /* src: GUESS (medium) */ = (Struct_1402e5620_self*)this;
@@ -1820,7 +1808,7 @@ int TESObjectREFR::HavokActivateCallback(NiNode* node /* src: GUESS (medium) */)
 }
 
 // sub_1402e69d0  name: TESObjectREFR::Create  // src: GUESS (confidence: medium) (calls MakeInventoryChanges, then runs the Init chain scripts, leveled items, container extra and ret)
-// sub_1402e69d0: look up object via sub_14022b2e0; if non-null, run init/finish chain on it and return it.
+// Adds the container's items to the reference's inventory and sets them up: leveled items, extra data and scripts.
 InventoryChanges* TESObjectREFR::Create_1402e69d0(TESContainer* containerKey /* src: GUESS (low) */, TESQuest* extraData /* src: GUESS (low) */, int flags /* src: GUESS (low) */) {
     SKD_FN(1402e69d0);
     InventoryChanges* inventory = this->MakeInventoryChanges();  // src: GUESS (medium) (MakeInventoryChanges returns the changes object)
@@ -1835,7 +1823,7 @@ InventoryChanges* TESObjectREFR::Create_1402e69d0(TESContainer* containerKey /* 
 }
 
 // sub_1402e87b0  name: TESObjectREFR::PruneInventoryChanges  // src: GUESS (confidence: low) (looks up a container from arg, then calls InventoryChanges::RemoveNonAliasItems on it if found)
-// sub_1402e87b0 -- r = sub_14022b2c0(); if (r) sub_14022d840(r).
+// Removes the items that are not alias items from the inventory changes.
 void TESObjectREFR::PruneInventoryChanges() {
     SKD_FN(1402e87b0);
     Actor* self /* src: GUESS (low) */ = (Actor*)this;
@@ -1845,7 +1833,6 @@ void TESObjectREFR::PruneInventoryChanges() {
 }
 
 // sub_1402ef7d0  name: TESObjectREFR::GetDeathObject  // src: FO4_PDB (order: between 1402ef7a0 and 1402ef800; bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 35, here 32)
-// sub_1402ef7d0 -- r = sub_140171370(p + 0x70); return r ? r->+0x18 (qword) : 0.
 unsigned long long TESObjectREFR::GetDeathObject() {
     SKD_FN(1402ef7d0);
     TESObjectREFR* self /* src: GUESS (low) */ = (TESObjectREFR*)this;
@@ -1869,7 +1856,6 @@ void TESObjectREFR::SetPositionX(float x /* src: GUESS (medium) */) {
 }
 
 // sub_1402f1090  name: TESObjectREFR::SetPositionY  // src: GUESS (confidence: medium) (writes y to +0x58, rebuilds {x,y,z} from +0x54/+0x5c, then calls SetPosition)
-// sub_1402f1090: store pos.y-ish float at +0x58, build {+0x54, value, +0x5c} and call sub_1402f0ef0
 void TESObjectREFR::SetPositionY(float y /* src: GUESS (medium) */) {
     SKD_FN(1402f1090);
     Obj* self = (Obj*)this;
@@ -1887,7 +1873,6 @@ void TESObjectREFR::SetPositionY(float y /* src: GUESS (medium) */) {
 
 // sub_1402f40a0  name: TESObjectREFR::GetDistanceFromPoint  // src: FO4_PDB (order: between 1402f4060 and 1402f41e0; bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 62, here 57)
 // locals: src: GUESS (confidence: high) (named from their use)
-// sub_1402f40a0: Euclidean distance between point at (rcx + 0x54) and point at rdx
 float TESObjectREFR::GetDistanceFromPoint(const float* targetVector /* src: GUESS (high) */) {
     SKD_FN(1402f40a0);
     const float* ownVector = (const float*)this;

@@ -840,7 +840,7 @@ static_assert(sizeof(Struct_1407361e0_entry) == 0x10, "Struct_1407361e0_entry la
 extern "C" char DAT_1421a4280[];
 
 // sub_140682e70  name: Actor::AttackAlarm  // src: LE_MAP (matched by hand, confidence: medium: object order, body, callers; Actor::AttackAlarm: calls ReportCrime for an attack with the actor's aggression, as in the LE signature (Actor*, bool); SendAssaultAlarm is its caller)
-// sub_140682e70: Raises the attack alarm, passing the actor value 0 of this actor along.
+// sub_140682e70: Raises the attack alarm with this actor's aggression.
 void Actor::AttackAlarm(Actor* target /* src: GUESS (low) */, unsigned char flag /* src: GUESS (low) */) {
     SKD_FN(140682e70);
     float ownerValue = static_cast<ActorValueOwner&>(*this).GetActorValue(0);  // src: COMMONLIB (ActorValueOwner::GetActorValue, slot 1)
@@ -1056,7 +1056,7 @@ unsigned char Actor::IsArrestingActor() {
 }
 
 // sub_1406845f0  name: Actor::WarpActorAndFollowers  // src: FO4_PDB (order: between 140684520 and 140685930; bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 194, here 180)
-// sub_1406845f0: Moves the actor to the place and, when one is given, its followers too.
+// sub_1406845f0: Moves the actor and its followers to the place; does nothing without a target cell or worldspace.
 void Actor::WarpActorAndFollowers(void* position /* src: GUESS (low) */, float heading /* src: GUESS (low) */, float arg4 /* src: GUESS (low) */, TESObjectCELL* target1 /* src: GUESS (medium) */, TESWorldSpace* target2 /* src: GUESS (medium) */, unsigned char flag7 /* src: GUESS (low) */, unsigned char flag8 /* src: GUESS (low) */, unsigned char flag9 /* src: GUESS (low) */) {
     SKD_FN(1406845f0);
     // Pre-step runs only when a target is set; it takes flag9 in place of flag7/flag8.
@@ -1426,7 +1426,7 @@ unsigned char Actor::CanTalk() {
 }
 
 // sub_140686fa0  name: Actor::FinalizeInitPackageLocationsFromPathing  // src: FO4_PDB (Actor::FinalizeInitPackageLocationsFromPathing, Diaphora partial match (Local affinity, ratio 0.729), agrees with candidate rank 1)
-// Puts the actor at a good place and records where its package started.
+// Warps the actor and its followers to the place, then updates the recorded start location of its package.
 long long Actor::FinalizeInitPackageLocationsFromPathing(void* context /* src: GUESS (low) */, TESObjectCELL* ctxA /* src: GUESS (low) */, TESWorldSpace* ctxB /* src: GUESS (low) */) {
     SKD_FN(140686fa0);
     ExtraDataList_AddBadPositionExtra((char*)&this->extraList);
@@ -2204,8 +2204,8 @@ BGSLocation* Actor::GetEditorLocation1() {
 }
 
 // sub_1406d25c0  name: Actor::FixupPositionAfter3DLoad  // src: GUESS (confidence: medium) (snaps z via ray cast for player, sets position, moves havok root, clears 0x100 flag)
-// sub_1406d25c0: Fixes the actor's position after its 3D has loaded: moves the character controller there and,
-// for the player, snaps to the ground.
+// sub_1406d25c0: Fixes the actor's position after its 3D has loaded: moves it and its character controller to the
+// body's place (the player on a flying mount down to the ground) and ends a mount interaction.
 void Actor::FixupPositionAfter3DLoad() {
     SKD_FN(1406d25c0);
     NiNode* lookupRec = TESObjectREFR_Get3D2(this);  // src: GUESS (low)

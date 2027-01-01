@@ -6548,8 +6548,7 @@ unsigned char Actor::IsAllowedToSwim() {
 }
 
 // sub_1406747f0  name: Actor::IsInMidair  // src: COMMONLIB (CommonLibSSE-po3)
-// sub_1406747f0: Says whether the character controller of the controlling actor is in the jumping or falling
-// state numbered 2.
+// sub_1406747f0: Says whether the controlling actor's character controller is in the in-air state.
 unsigned char Actor::IsInMidair() {
     SKD_FN(1406747f0);
   unsigned char isMidair = 0;  // src: GUESS (high) return flag
@@ -6580,8 +6579,8 @@ static __forceinline bool TestBit_140674b90(unsigned int flags, unsigned int bit
 }
 
 // sub_140674b90  name: Actor::SetCurrentScene  // src: COMMONLIB (vtable slot 0x4b: void SetCurrentScene(BGSScene* a_scene) override)
-// sub_140674b90: Puts the actor into the scene, or takes it out of its scene when none is given; not while a
-// game is being loaded.
+// sub_140674b90: Sets the scene the actor is in, or with none given takes the actor out of it; a scene that is not
+// playing is not set.
 // body: MUDCRAB (unmapped/support/Actor_674b90.cpp)
 void Actor::SetCurrentScene_140674b90(BGSScene* scene /* src: GUESS (high) */) {
     SKD_FN(140674b90);
@@ -6642,8 +6641,8 @@ bool Actor::CanSpeak() {
 }
 
 // sub_140675d00  name: Actor::TryChangeSkyCellActorsProcessLevel  // src: COMMONLIB (vtable slot 0x93: bool TryChangeSkyCellActorsProcessLevel() override)
-// sub_140675d00: When the actor's cell is the sky cell or its 3D calls for it, adds the actor to the list of
-// temporary changes; says whether it did.
+// sub_140675d00: Removes the 3D of an actor that should not have it, or queues it for one in the sky cell that
+// lacks it; either way adds the actor to the temporary change list and says so.
 bool Actor::TryChangeSkyCellActorsProcessLevel() {
     SKD_FN(140675d00);
   TESObjectCELL* cell = this->parentCell;  // src: GUESS (low)
@@ -6729,8 +6728,8 @@ bool Actor::GetEditorLocation2(uint32_t* outPos /* src: GUESS (high) */, unsigne
 
 // sub_140676930  name: Actor::GetIgnoreCrime  // src: FO4_PDB (order: between 1406768e0 and 140676c60; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 672, here 799)
 // locals: src: GUESS (confidence: low) (named from their use)
-// sub_140676930: Says whether a faction of the actor ignores the given kind of crime, by the faction's own flag
-// or because the given actor is in it.
+// sub_140676930: Says whether this actor ignores the given kind of crime by the given actor: through one of its
+// factions, or, for some crimes of the player, through their relationship.
 char Actor::GetIgnoreCrime(int filterKind /* src: GUESS (low) */, long long volume /* src: GUESS (medium) */, long long* filterRef /* src: GUESS (medium) */, int baseLevel /* src: GUESS (medium) */) {
     SKD_FN(140676930);
   bool isScanning = false;
@@ -6945,8 +6944,8 @@ unsigned* Actor::SetPosition(unsigned* pos /* src: GUESS (medium) */, bool updat
 }
 
 // sub_1406771e0  name: Actor::RemoveWeapon  // src: COMMONLIB (vtable slot 0x82: void RemoveWeapon(BIPED_OBJECT equipIndex) override)
-// sub_1406771e0: Removes the weapon in the given slot from the actor's biped; for the weapon slots above 32,
-// also its effects and light.
+// sub_1406771e0: Removes the weapon in the given biped slot; for slots from 32 up, also removes what hangs on that
+// slot's hand and weapon bones.
 long long Actor::RemoveWeapon(int equipIndex /* src: GUESS (medium) */) {
     SKD_FN(1406771e0);
   NiNode* handle = TESObjectREFR_Get3D2(this);  // src: GUESS (low)
@@ -7015,8 +7014,8 @@ __int64 Actor::Update3DPosition(unsigned char warp /* src: GUESS (medium) */) {
 }
 
 // sub_140677a60  name: Actor::KillDying  // src: COMMONLIB (vtable slot 0xaa: virtual void KillDying())
-// sub_140677a60: Finishes a dying actor: sets flags on its collision object and drops one piece of its extra
-// data.
+// sub_140677a60: Finishes a dying actor: switches the body to physics motion, pushes it with the death force and
+// removes one piece of extra data.
 void Actor::KillDying() {
     SKD_FN(140677a60);
     void* slot;  // src: GUESS (low)
@@ -7058,8 +7057,8 @@ void Actor::KillDying() {
 }
 
 // sub_140678950  name: Actor::ResetInventory  // src: COMMONLIB (vtable slot 0x8a: void ResetInventory(bool a_leveledOnly) override)
-// sub_140678950: Resets the inventory: at low process levels through the reference method and the default
-// outfit, else only asks for a 3D update.
+// sub_140678950: Resets the inventory as for any reference, adds the death items of a dead actor and puts the
+// default outfit back on.
 __int64 Actor::ResetInventory(char leveledOnly /* src: GUESS (high) */) {
     SKD_FN(140678950);
     AIProcess* process = this->currentProcess;  // src: GUESS (medium)
@@ -8289,8 +8288,8 @@ DONE_VISIT:
 }
 
 // sub_14068a450  name: Actor::DoTrap2  // src: COMMONLIB (vtable slot 0x59: void DoTrap2(TrapEntry* a_trap, TargetEntry* a_target) override)
-// sub_14068a450: Handles a trap hit on the actor, once per target entry; skipped when the player is holding the
-// trap's owner.
+// sub_14068a450: Marks a trap's hit on the actor as handled, once; the player is skipped for a trap they are
+// holding.
 void Actor::DoTrap2(TrapEntry* trap, TargetEntry* target) {
     SKD_FN(14068a450);
     // Resolve the trap owner and the player reference by handle.
@@ -9150,8 +9149,8 @@ long long Actor::SetDelete_140690e50(bool isDeleting /* src: GUESS (high) */) {
 }
 
 // sub_140691370  name: Actor::InitiateGetUpPackage  // src: COMMONLIB (vtable slot 0xde: virtual void InitiateGetUpPackage())
-// sub_140691370: Starts getting up: dismounts when mounted, else stops interacting; not while the player sleeps
-// or rests, except in one case.
+// sub_140691370: Gets the actor up: dismounts from a horse, else gives it a package for getting up; without high
+// processing, or while the player sleeps or rests, stops the interaction at once.
 long long Actor::InitiateGetUpPackage() {
     SKD_FN(140691370);
     AutoMemContext tag(MC_AI_HIGH);   // src: GUESS (medium) RAII tag restore
@@ -9296,8 +9295,8 @@ void Actor::PutCreatedPackage(TESPackage* package /* src: GUESS (high) */, bool 
 }
 
 // sub_140691b20  name: Actor::SetTrespassing  // src: FO4_PDB (order: between 140691aa0 and 140691cc0; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 467, here 397)
-// sub_140691b20: Checks whether the actor (the player, for a teammate) is trespassing in its cell, and adds or
-// removes the trespass package.
+// sub_140691b20: For the player, checks whether they are trespassing in the cell and adds or removes the trespass
+// package; for other actors only clears the trespassing flag.
 unsigned long long Actor::UpdateCellPresence() {
     SKD_FN(140691b20);
     unsigned char callBuf[24];  // src: GUESS (low) (output buffer for sub_140530cd0)
@@ -10012,8 +10011,8 @@ unsigned int Actor::MoveToHigh() {
 }
 
 // sub_140696bc0  name: Actor::ProcessInWater  // src: COMMONLIB (vtable slot 0x9c: bool ProcessInWater(hkpCollidable* a_collidable, float a_waterHeight, float a_deltaTime) override)
-// Handles water contact: for a character controller it queues the in-water update; for another kind of collision
-// object the reference method does it.
+// Queues the in-water update when the character controller touches water; one other kind of collision object goes
+// to the reference method, the rest are ignored.
 bool Actor::ProcessInWater(char* collidable /* src: GUESS (high) */, float waterHeight /* src: GUESS (high) */, float deltaTime /* src: GUESS (high) */) {
     SKD_FN(140696bc0);
   unsigned objKind = ((Struct_140696bc0_collidable*)collidable)->collisionFilterInfo & 0x7f;  // src: GUESS (medium)
@@ -11674,8 +11673,8 @@ unsigned int* Actor::RemoveItem(unsigned int* outResult /* src: GUESS (medium) *
 }
 
 // sub_1406a6050  name: Actor::StopMoving  // src: COMMONLIB (CommonLibSSE-po3)
-// sub_1406a6050: Stops the actor's movement: clears the path without a cell, else stops the movement and the
-// animation variables.
+// sub_1406a6050: Stops the actor's movement (without a cell, clears its path) and ends the sprint state of its
+// animation.
 void Actor::StopMoving(float delta /* src: GUESS (medium) */, Opaque_1406a6050_arg3* arg3 /* src: GUESS (low) */, Opaque_1406a6050_arg4* arg4 /* src: GUESS (low) */) {
     SKD_FN(1406a6050);
     AutoMemContext guard(MC_NM_PATH);
@@ -12483,7 +12482,8 @@ __int64 Actor::UpdateCombatControllerSettings() {
 
 // sub_1406b1620  name: Actor::UpdateFadeSettings  // src: COMMONLIB (vtable slot 0x11c: virtual void UpdateFadeSettings(bhkCharacterController* a_controller))
 // locals: src: GUESS (confidence: high) (named from their use)
-// sub_1406b1620: Sets a character controller flag when the actor's 3D is culled or missing.
+// sub_1406b1620: Flags the character controller while the actor's 3D is culled or missing, and clears the flag
+// otherwise.
 void Actor::UpdateFadeSettings(bhkCharacterController* controller) {
     SKD_FN(1406b1620);
     if (controller) {
@@ -13186,8 +13186,8 @@ void Actor::CalcEquippedWeight() {
 }
 
 // sub_1406b60d0  name: Actor::SetAnimationGraphManagerImpl  // src: COMMONLIB (vtable slot 0x3: bool SetAnimationGraphManagerImpl(BSTSmartPointer<BSAnimationGraphManager>& a_in) override)
-// sub_1406b60d0: Preloads the animation set for a new graph manager and gives the manager to the process; not
-// while a game is being loaded.
+// sub_1406b60d0: Preloads the animation set for a new graph manager (not while a game is being loaded) and gives
+// the manager to the process.
 char Actor::SetAnimationGraphManagerImpl(char** animGraphMgrPtr /* src: GUESS (high) */) {
     SKD_FN(1406b60d0);
     const WholeObject<Actor, 0x38> self(this);  // called through the IAnimationGraphManagerHolder part at 38
@@ -13730,7 +13730,8 @@ float Actor::CheckClampDamageModifier(int actorValue /* src: GUESS (medium) */, 
 }
 
 // sub_1406c6cb0  name: Actor::UpdateHeldWardSpells  // src: GUESS (confidence: low) (scans four caster slots at +0x1A8, interrupts kind-2 casts, then calls a ward vfunc)
-// Updates the ward value for the spells of the actor that are being held as wards.
+// Updates the held ward spells: while hold time remains their effects are visited; when it runs out, the ward casts
+// are interrupted and the temporary value is removed.
 double Actor::UpdateHeldWardSpells(unsigned int kind /* src: GUESS (medium) */, float timer /* src: GUESS (low) */, float delta /* src: GUESS (low) */) {
     SKD_FN(1406c6cb0);
     double retVal = 0.0;  // src: GUESS (high)
@@ -13794,7 +13795,8 @@ float Actor::GetAttackReach() {
 }
 
 // sub_1406c84c0  name: Actor::DetachArrow  // src: COMMONLIB (vtable slot 0xce: virtual void DetachArrow(const BSTSmartPointer<BipedAnim>& a_biped))
-// sub_1406c84c0: Removes the arrow's 3D from the biped.
+// sub_1406c84c0: Removes the arrow's 3D from the hand or bow; for the player, can also show an arrow in the quiver
+// again.
 void* Actor::DetachArrow(void* arrowName /* src: GUESS (medium) */) {
     SKD_FN(1406c84c0);
     void* lookupResult;  // src: GUESS (medium) (AIProcess lookup, reused as return value)
@@ -14428,7 +14430,8 @@ long long Actor::AddHitAmmoToInventory(TESBoundObject* object /* src: GUESS (med
 
 // sub_1406cc570  name: Actor::CalculateCachedDPS  // src: LE_MAP (?CalculateCachedDPS@Actor@@QBEMXZ, best candidate within its source file (tools: small pool), confidence: medium: score 9.1, 2.1 above the next one)
 // locals: src: GUESS (confidence: medium) (named from their use)
-// sub_1406cc570: Computes the damage per second of what the actor has equipped and caches it in the process.
+// sub_1406cc570: Computes the actor's damage per second, from what is equipped or the combat inventory's best if
+// that is higher, and caches it.
 float Actor::CalculateCachedDPS() {
     SKD_FN(1406cc570);
     AIProcess* process = this->currentProcess;
@@ -15121,7 +15124,8 @@ char Actor::DrinkPotion(AlchemyItem* potion, ExtraDataList* extralist) {
 }
 
 // sub_1406d5950  name: Actor::RemoveCastScroll  // src: COMMONLIB (CommonLibSSE-po3)
-// sub_1406d5950: Unequips the cast scroll from the hand and removes it from the inventory.
+// sub_1406d5950: Uses up one cast scroll: lowers the count while enough are left, else unequips it from the hand
+// and removes it.
 void Actor::RemoveCastScroll(TESBoundObject* handle /* src: GUESS (low) */, int useSecondHand /* src: GUESS (low) */) {
     SKD_FN(1406d5950);
   char unusedBuf;  // src: GUESS (low)
@@ -15725,7 +15729,8 @@ float Actor::GetAttackDamageScale(TESObjectWEAP* target /* src: GUESS (low) */, 
 
 // sub_140741df0  name: Actor::QueueNearbyReference  // src: GUESS (confidence: low) (checks ref bounds radius against actor position, sets flag, appends ref to global list DAT_143244cc0)
 // locals: src: GUESS (confidence: medium) (named from their use)
-// sub_140741df0: Adds a nearby reference to a list, once; references that are actors are left out.
+// sub_140741df0: Hides a non-actor reference that is in the way inside the actor's position, turns off its
+// collision and records it in a list.
 void Actor::QueueNearbyReference(char* ref /* src: GUESS (medium) */) {
     SKD_FN(140741df0);
     // skip when ref's type byte at +0x1A is 0x3E
