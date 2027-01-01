@@ -106,14 +106,10 @@ void BSEffectShaderPropertyFloatController::LinkObject(BSStream* kStream /* name
     SKD_FN(14157bd10);
     int* slot;  // src: GUESS (medium)
     int old;  // src: GUESS (medium)
-    try {
-        slot = (int*)&tls_memContext;
-        old = *slot;
-        *slot = 0x1E;
-        NiFloatInterpController_LinkObject(this, kStream);
-    } catch (...) {
-        throw;
-    }
+    slot = (int*)&tls_memContext;
+    old = *slot;
+    *slot = 0x1E;
+    NiFloatInterpController_LinkObject(this, kStream);
     *slot = old;
 }
 

@@ -435,46 +435,42 @@ unsigned int SubtitleManager::UpdateSubtitles() {
     unsigned int ret;  // src: GUESS (medium) (return value carried through the function)
     unsigned int prevValue;  // src: GUESS (medium) (snapshot of field +0x28 before the update)
     Struct_1409843b0_guard* guard = 0;  // src: GUESS (medium) (lock guard object filled by BSAutoLock)
-    try {
-        ret = (unsigned int)(size_t)((void** (*)(void** guard, volatile unsigned long* lock))BSAutoLock_BSSpinLock_ctor)((void**)&guard, (volatile unsigned long*)&self->lock);  // src: GUESS (low)
-        if (self->subtitlePriorityArray.size) {
-            prevValue = self->currentSpeakerHandle;
-            SubtitleManager_ApplyDistanceCheck(self);
-            unsigned int count = self->subtitlePriorityArray.size;  // src: GUESS (medium) (element count at +0x18)
-            if (count > 1)
-                QuickSortEntries_84aa0((char*)&self->subtitlePriorityArray.data, (char*)self, 0, count - 1);
-            ret = SubtitleManager_DisplayNextSubtitle(self);  // src: GUESS (low)
-            if (!(unsigned char)ret) {
-                UIMessageQueue* target = g_pUIMessageQueue;  // src: GUESS (low) (global message target)
-                if (target) {
-                    ret = BSUntypedPointerHandle_16_10_hNull;
-                    if (prevValue != ret || self->currentSpeakerHandle != ret) {
-                        InterfaceStrings* base = g_pInterfaceStrings;  // src: GUESS (low) (global whose +0xa0 is passed as data)
-                        IUIMessageData* entry = ((HUDData * (*)(unsigned id, const char* name)) HUDData_CreateHUDData_8dab0)(6, 0);  // src: GUESS (low) (message data built from id 6)
-                        target->AddMessage(&*(uint64_t*)&base->hudMenu.data, 0, entry);
-                    }
+    ret = (unsigned int)(size_t)((void** (*)(void** guard, volatile unsigned long* lock))BSAutoLock_BSSpinLock_ctor)((void**)&guard, (volatile unsigned long*)&self->lock);  // src: GUESS (low)
+    if (self->subtitlePriorityArray.size) {
+        prevValue = self->currentSpeakerHandle;
+        SubtitleManager_ApplyDistanceCheck(self);
+        unsigned int count = self->subtitlePriorityArray.size;  // src: GUESS (medium) (element count at +0x18)
+        if (count > 1)
+            QuickSortEntries_84aa0((char*)&self->subtitlePriorityArray.data, (char*)self, 0, count - 1);
+        ret = SubtitleManager_DisplayNextSubtitle(self);  // src: GUESS (low)
+        if (!(unsigned char)ret) {
+            UIMessageQueue* target = g_pUIMessageQueue;  // src: GUESS (low) (global message target)
+            if (target) {
+                ret = BSUntypedPointerHandle_16_10_hNull;
+                if (prevValue != ret || self->currentSpeakerHandle != ret) {
+                    InterfaceStrings* base = g_pInterfaceStrings;  // src: GUESS (low) (global whose +0xa0 is passed as data)
+                    IUIMessageData* entry = ((HUDData * (*)(unsigned id, const char* name)) HUDData_CreateHUDData_8dab0)(6, 0);  // src: GUESS (low) (message data built from id 6)
+                    target->AddMessage(&*(uint64_t*)&base->hudMenu.data, 0, entry);
                 }
             }
         }
-        Struct_1409843b0_guard* owner = guard;  // src: GUESS (medium) (spin-lock owner record)
-        if (owner) {
-            // inline release of the BSAutoLock spin-lock (owner tid + recursion count)
-            _mm_lfence();
-            ret = GetCurrentThreadId();
-            if (owner->ownerThread == ret) {
-                if (owner->lockCount == 1) {
-                    owner->ownerThread = 0;
-                    _mm_mfence();
-                    return _InterlockedCompareExchange((volatile long*)&owner->lockCount, 0, 1);
-                } else {
-                    _InterlockedDecrement((volatile long*)&owner->lockCount);
-                }
-            }
-        }
-        return ret;  // src: GUESS (low)
-    } catch (...) {
-        throw;
     }
+    Struct_1409843b0_guard* owner = guard;  // src: GUESS (medium) (spin-lock owner record)
+    if (owner) {
+        // inline release of the BSAutoLock spin-lock (owner tid + recursion count)
+        _mm_lfence();
+        ret = GetCurrentThreadId();
+        if (owner->ownerThread == ret) {
+            if (owner->lockCount == 1) {
+                owner->ownerThread = 0;
+                _mm_mfence();
+                return _InterlockedCompareExchange((volatile long*)&owner->lockCount, 0, 1);
+            } else {
+                _InterlockedDecrement((volatile long*)&owner->lockCount);
+            }
+        }
+    }
+    return ret;  // src: GUESS (low)
 }
 
 // sub_140984530  name: SubtitleManager::DisplayNextSubtitle  // src: LE_MAP (?DisplayNextSubtitle@SubtitleManager@@IAE_NXZ, matched by unique string "<font color='#%.6X'>%s</font>: %s")

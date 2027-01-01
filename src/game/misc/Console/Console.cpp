@@ -890,21 +890,17 @@ long long Console::Accept_140909ad0(FxDelegateHandler__CallbackProcessor* proces
     void* firstCmd;  // src: GUESS (medium)
     Opaque_140909ad0_secondCmd* secondCmd;  // src: GUESS (medium)
     long long ret;  // src: GUESS (medium)
-    try {
-        // Build the first GString from the literal, then hand it to the processor.
-        GString_ctor_fc860(&firstCmd, str_ExecuteCommand);
-        processor->Process(&firstCmd, (void*)Console_ExecuteCommand_09e00);
-        // Release the first string's heap buffer if this was the last reference.
-        if (_InterlockedExchangeAdd((volatile long*)(((uintptr_t)firstCmd & ~(uintptr_t)3) + 8), -1) == 1)
-            ((void (*)(void*, void*))(*(GMemoryHeap_vtbl**)GMemory_pGlobalHeap)->Free)(GMemory_pGlobalHeap, (void*)((uintptr_t)firstCmd & ~(uintptr_t)3));
-        // Second string, dispatched through the same processor slot.
-        GString_ctor_fc860((void**)&secondCmd, str_HideComplete);
-        ret = ((long long (*)(void*, void*, void*))(*(const FxDelegateHandler__CallbackProcessor_vtbl**)processor)->Process)(processor, &secondCmd, (void*)Console_HideComplete);
-        if (_InterlockedExchangeAdd((volatile long*)(((uintptr_t)secondCmd & ~(uintptr_t)3) + 8), -1) == 1)
-            return ((long long (*)(void*, void*))(*(GMemoryHeap_vtbl**)GMemory_pGlobalHeap)->Free)(GMemory_pGlobalHeap, (void*)((uintptr_t)secondCmd & ~(uintptr_t)3));
-    } catch (...) {
-        throw;
-    }
+    // Build the first GString from the literal, then hand it to the processor.
+    GString_ctor_fc860(&firstCmd, str_ExecuteCommand);
+    processor->Process(&firstCmd, (void*)Console_ExecuteCommand_09e00);
+    // Release the first string's heap buffer if this was the last reference.
+    if (_InterlockedExchangeAdd((volatile long*)(((uintptr_t)firstCmd & ~(uintptr_t)3) + 8), -1) == 1)
+        ((void (*)(void*, void*))(*(GMemoryHeap_vtbl**)GMemory_pGlobalHeap)->Free)(GMemory_pGlobalHeap, (void*)((uintptr_t)firstCmd & ~(uintptr_t)3));
+    // Second string, dispatched through the same processor slot.
+    GString_ctor_fc860((void**)&secondCmd, str_HideComplete);
+    ret = ((long long (*)(void*, void*, void*))(*(const FxDelegateHandler__CallbackProcessor_vtbl**)processor)->Process)(processor, &secondCmd, (void*)Console_HideComplete);
+    if (_InterlockedExchangeAdd((volatile long*)(((uintptr_t)secondCmd & ~(uintptr_t)3) + 8), -1) == 1)
+        return ((long long (*)(void*, void*))(*(GMemoryHeap_vtbl**)GMemory_pGlobalHeap)->Free)(GMemory_pGlobalHeap, (void*)((uintptr_t)secondCmd & ~(uintptr_t)3));
     return ret;  // src: GUESS (low)
 }
 
@@ -965,63 +961,59 @@ long long Console::SetSelectedRef_Impl(int* selectedHandleIn /* src: GUESS (low)
     SKD_FN(14090b9d0);
     char* consoleBase = (char*)this;
     Console* self = (Console*)consoleBase;
-    try {
-        char*& selected = consoleBase;  // src: GUESS (medium) (aliases consoleBase, reused as selection out-slot)
-        Struct_14090b9d0_selectedObj* selectedObj;  // src: GUESS (medium) (ref object returned by sub_14017ebe0)
-        int baseId;  // src: GUESS (medium) (base form id, 0 if no base)
-        int refId;  // src: GUESS (medium) (ref form id)
-        const char* flagSuffix;  // src: GUESS (medium) (empty or "[D]" when flag 0x20 set)
-        const char* editorName;  // src: GUESS (medium) (name from vtbl +0x190)
-        long long ret;  // src: GUESS (medium) (return value)
-        GVal invokeArg;  // src: GUESS (high) (GFxValue passed to SetCurrentSelection)
-        char info[272];  // src: GUESS (high) (formatted info buffer, 0x104 cap)
+    char*& selected = consoleBase;  // src: GUESS (medium) (aliases consoleBase, reused as selection out-slot)
+    Struct_14090b9d0_selectedObj* selectedObj;  // src: GUESS (medium) (ref object returned by sub_14017ebe0)
+    int baseId;  // src: GUESS (medium) (base form id, 0 if no base)
+    int refId;  // src: GUESS (medium) (ref form id)
+    const char* flagSuffix;  // src: GUESS (medium) (empty or "[D]" when flag 0x20 set)
+    const char* editorName;  // src: GUESS (medium) (name from vtbl +0x190)
+    long long ret;  // src: GUESS (medium) (return value)
+    GVal invokeArg;  // src: GUESS (high) (GFxValue passed to SetCurrentSelection)
+    char info[272];  // src: GUESS (high) (formatted info buffer, 0x104 cap)
 
-        Console_hPickRef = *selectedHandleIn;
-        selected = 0;
-        BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)selectedHandleIn, &selected);
-        selectedObj = (Struct_14090b9d0_selectedObj*)selected;
-        if (selected) {
-            Struct_14090b9d0_baseForm* baseForm = ((Struct_14090b9d0_selected*)selected)->baseForm;  // src: GUESS (low)
-            if (baseForm)
-                baseId = baseForm->baseId;
-            else
-                baseId = 0;
-            refId = ((Struct_14090b9d0_selected*)selected)->formID;
-            flagSuffix = str_Empty_19;
-            if ((((Struct_14090b9d0_selected*)selected)->formFlags & 0x20) != 0)
-                flagSuffix = "[D]";
-            editorName = (*(char* (**)(char*))(*(char**)selected + 0x190))(selected);
-            crt_sprintf_s_18990(info, 0x104, "'%s' RefID: (%08x)%s | BaseID: (%08x) ", editorName, refId, flagSuffix, baseId);
-        } else {
-            info[0] = 0;
-        }
-        invokeArg.obj = 0;
-        invokeArg.type = 4;
-        invokeArg.val = info;
-        {
-            char* gfxMovie = (char*)self->uiMovie;  // src: GUESS (medium) (movie that owns the Console)
-            (*(void (**)(char*, const char*, long long, GVal*, int))(*(char**)gfxMovie + 0xB8))(
-                gfxMovie, "Console.SetCurrentSelection", 0, &invokeArg, 1);
-        }
-        Console_DisplayRef(self, &selected);
-        ret = invokeArg.type >> 6;
-        if ((invokeArg.type & 0x40) != 0) {
-            // type 0x40 = object-backed GFxValue, release it
-            ret = 0;
-            GFxValue_ObjectInterface_ObjectRelease(invokeArg.obj, (char*)&invokeArg, (int*)invokeArg.val);
-            invokeArg.obj = 0;
-        }
-        if (selectedObj) {
-            // drop the reference taken by sub_14017ebe0; free when the count hits zero
-            long newRefCount = _InterlockedExchangeAdd((volatile long*)&selectedObj->refCount, -1) - 1;  // src: GUESS (medium) (refcount after decrement)
-            ret = (unsigned int)newRefCount;
-            if ((ret & 0x3FF) == 0)
-                return ((long long (*)(char*))(*(const NiRefObject_vtbl**)((char*)&selectedObj->handleRefObject))->DeleteThis)((char*)&selectedObj->handleRefObject);
-        }
-        return ret;  // src: GUESS (low)
-    } catch (...) {
-        throw;
+    Console_hPickRef = *selectedHandleIn;
+    selected = 0;
+    BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)selectedHandleIn, &selected);
+    selectedObj = (Struct_14090b9d0_selectedObj*)selected;
+    if (selected) {
+        Struct_14090b9d0_baseForm* baseForm = ((Struct_14090b9d0_selected*)selected)->baseForm;  // src: GUESS (low)
+        if (baseForm)
+            baseId = baseForm->baseId;
+        else
+            baseId = 0;
+        refId = ((Struct_14090b9d0_selected*)selected)->formID;
+        flagSuffix = str_Empty_19;
+        if ((((Struct_14090b9d0_selected*)selected)->formFlags & 0x20) != 0)
+            flagSuffix = "[D]";
+        editorName = (*(char* (**)(char*))(*(char**)selected + 0x190))(selected);
+        crt_sprintf_s_18990(info, 0x104, "'%s' RefID: (%08x)%s | BaseID: (%08x) ", editorName, refId, flagSuffix, baseId);
+    } else {
+        info[0] = 0;
     }
+    invokeArg.obj = 0;
+    invokeArg.type = 4;
+    invokeArg.val = info;
+    {
+        char* gfxMovie = (char*)self->uiMovie;  // src: GUESS (medium) (movie that owns the Console)
+        (*(void (**)(char*, const char*, long long, GVal*, int))(*(char**)gfxMovie + 0xB8))(
+            gfxMovie, "Console.SetCurrentSelection", 0, &invokeArg, 1);
+    }
+    Console_DisplayRef(self, &selected);
+    ret = invokeArg.type >> 6;
+    if ((invokeArg.type & 0x40) != 0) {
+        // type 0x40 = object-backed GFxValue, release it
+        ret = 0;
+        GFxValue_ObjectInterface_ObjectRelease(invokeArg.obj, (char*)&invokeArg, (int*)invokeArg.val);
+        invokeArg.obj = 0;
+    }
+    if (selectedObj) {
+        // drop the reference taken by sub_14017ebe0; free when the count hits zero
+        long newRefCount = _InterlockedExchangeAdd((volatile long*)&selectedObj->refCount, -1) - 1;  // src: GUESS (medium) (refcount after decrement)
+        ret = (unsigned int)newRefCount;
+        if ((ret & 0x3FF) == 0)
+            return ((long long (*)(char*))(*(const NiRefObject_vtbl**)((char*)&selectedObj->handleRefObject))->DeleteThis)((char*)&selectedObj->handleRefObject);
+    }
+    return ret;  // src: GUESS (low)
 }
 
 // sub_14090cf00  name: Console::~Console  // src: COMMONLIB (vtable slot 0x0: ~Console() override)

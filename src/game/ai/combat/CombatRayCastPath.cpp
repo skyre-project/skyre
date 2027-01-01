@@ -345,23 +345,19 @@ void CombatRayCastPath::BuildPath_1408deb50(void* a2__p) {
     char(&pathList)[16] = out.v7;
     char(&resultArray)[16] = out.v8;
     char buffer[216];
-    try {
-        BSTArrayHeapAllocator_ctor(pathList);
-        BSTArrayBase_ctor(resultArray);
-        BSPathingSearchRayCast_ctor(buffer);
-        object->result = 0;
-        int unk68;
-        do {
-            unk68 = BSPathingSearchRayCast_BuildPath(buffer, rayRequest, &out);
-            object->result = unk68;
-        } while (!unk68);
-        if (unk68 == 1)
-            BSTArray_CopyTo_f3370(pathList, &object->resultPath);
-        BSPathingSearchRayCast_dtor(buffer);
-        PathingRequestClosestGoal_dtor(out.v7);
-    } catch (...) {
-        throw;
-    }
+    BSTArrayHeapAllocator_ctor(pathList);
+    BSTArrayBase_ctor(resultArray);
+    BSPathingSearchRayCast_ctor(buffer);
+    object->result = 0;
+    int unk68;
+    do {
+        unk68 = BSPathingSearchRayCast_BuildPath(buffer, rayRequest, &out);
+        object->result = unk68;
+    } while (!unk68);
+    if (unk68 == 1)
+        BSTArray_CopyTo_f3370(pathList, &object->resultPath);
+    BSPathingSearchRayCast_dtor(buffer);
+    PathingRequestClosestGoal_dtor(out.v7);
 }
 
 // sub_1408e3330  name: CombatRayCastPath::CombatRayCastPath  // src: LE_MAP (??0CombatRayCastPath@@QAE@XZ, best candidate within its source file (tools: small pool), confidence: medium: score 8.2, 6.0 above the next one)

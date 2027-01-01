@@ -1210,88 +1210,84 @@ void BSAnimationGraphManager::RemoveTypedEntries(long long** ctx /* src: GUESS (
 // Lock-table lookup under TLS tag 0x3A; restores the tag and releases the guard lock before returning.
 int BSAnimationGraphManager::sub_140550ec0(long long* outKey /* src: GUESS (low) */) {
     SKD_FN(140550ec0);
-    try {
-        void* guard[2];  // src: GUESS (medium)
-        unsigned crcHash;  // src: GUESS (medium)
-        void* tmpList;  // src: GUESS (low)
-        long long result = 0;  // src: GUESS (medium)
-        int keepGoing = 1;  // src: GUESS (medium)
-        unsigned idx;  // src: GUESS (high)
+    void* guard[2];  // src: GUESS (medium)
+    unsigned crcHash;  // src: GUESS (medium)
+    void* tmpList;  // src: GUESS (low)
+    long long result = 0;  // src: GUESS (medium)
+    int keepGoing = 1;  // src: GUESS (medium)
+    unsigned idx;  // src: GUESS (high)
 
-        unsigned* tlsTag = &tls_memContext;  // src: GUESS (medium)
-        int origTag = *tlsTag;  // src: GUESS (medium)
-        int prevTag = *tlsTag;  // src: GUESS (low)
-        *tlsTag = MC_HAVOK_BEHAVIOR;
-        BSAutoLock_BSSpinLock_ctor(guard, &this->updateLock);
+    unsigned* tlsTag = &tls_memContext;  // src: GUESS (medium)
+    int origTag = *tlsTag;  // src: GUESS (medium)
+    int prevTag = *tlsTag;  // src: GUESS (low)
+    *tlsTag = MC_HAVOK_BEHAVIOR;
+    BSAutoLock_BSSpinLock_ctor(guard, &this->updateLock);
 
-        for (idx = 0; idx < this->graphs.size; ++idx) {
-            if (keepGoing != 1)
-                break;
-            char* entries = (char*)&this->graphs.data;  // src: GUESS (medium)
-            if ((*(int*)&this->graphs.capacity) >= 0)
-                entries = ((char*)this->graphs.data);
-            result = idx;
-            void** slot = ARRAY_ELEMENT(void*, entries, idx);  // src: GUESS (medium)
-            keepGoing = 1;
-            if (*slot) {
-                s64* entryKey = (s64*)BShkbAnimationGraph_GetClassID(*slot);  // src: GUESS (medium)
-                result = (*(long long*)&BShkbAnimationGraph_GraphTypeName);
-                if (*entryKey == (*(long long*)&BShkbAnimationGraph_GraphTypeName)) {
-                    result = (long long)*slot;
-                    Struct_140550ec0_outObj* outObj = (Struct_140550ec0_outObj*)*outKey;  // src: GUESS (medium)
-                    Struct_140550ec0_node* node = (Struct_140550ec0_node*)*(char**)&((BShkbAnimationGraph*)(*slot))->projectDBData;  // src: GUESS (medium)
-                    Struct_140550ec0_table* table = (Struct_140550ec0_table*)&node->syncAnimEvents;  // src: GUESS (medium)
-                    if (!node)
-                        table = 0;
-                    if (table) {
-                        Struct_14054bcd0_slot* keyPtr = outObj->keyPtr;  // src: GUESS (medium)
-                        Opaque_140550ec0_hashed* hashed = (Opaque_140550ec0_hashed*)((void* (*)(void*))InputEvent_QUserEvent_7eed0)(node);  // src: GUESS (medium)
-                        BSFixedString_ctor_b1040(&tmpList, (void* const*)hashed);
-                        BSCRC32_CRC_8Bytes(&crcHash, (unsigned long long)keyPtr->graph);
-                        char* buckets = table->buckets;  // src: GUESS (medium)
-                        char found = 0;  // src: GUESS (medium)
-                        if (buckets) {
-                            Struct_140550ec0_bucket* bucket = ARRAY_ELEMENT(Struct_140550ec0_bucket, buckets, (unsigned long long)((table->capacity - 1) & crcHash));  // src: GUESS (medium)
-                            if (bucket->next) {
-                                while (bucket->key != keyPtr->graph) {
-                                    bucket = bucket->next;
-                                    if (bucket == table->sentinel)
-                                        goto L16;
-                                }
-                                BSFixedString_assign_b11e0((char**)&tmpList, (char**)bucket);
-                                found = 1;
+    for (idx = 0; idx < this->graphs.size; ++idx) {
+        if (keepGoing != 1)
+            break;
+        char* entries = (char*)&this->graphs.data;  // src: GUESS (medium)
+        if ((*(int*)&this->graphs.capacity) >= 0)
+            entries = ((char*)this->graphs.data);
+        result = idx;
+        void** slot = ARRAY_ELEMENT(void*, entries, idx);  // src: GUESS (medium)
+        keepGoing = 1;
+        if (*slot) {
+            s64* entryKey = (s64*)BShkbAnimationGraph_GetClassID(*slot);  // src: GUESS (medium)
+            result = (*(long long*)&BShkbAnimationGraph_GraphTypeName);
+            if (*entryKey == (*(long long*)&BShkbAnimationGraph_GraphTypeName)) {
+                result = (long long)*slot;
+                Struct_140550ec0_outObj* outObj = (Struct_140550ec0_outObj*)*outKey;  // src: GUESS (medium)
+                Struct_140550ec0_node* node = (Struct_140550ec0_node*)*(char**)&((BShkbAnimationGraph*)(*slot))->projectDBData;  // src: GUESS (medium)
+                Struct_140550ec0_table* table = (Struct_140550ec0_table*)&node->syncAnimEvents;  // src: GUESS (medium)
+                if (!node)
+                    table = 0;
+                if (table) {
+                    Struct_14054bcd0_slot* keyPtr = outObj->keyPtr;  // src: GUESS (medium)
+                    Opaque_140550ec0_hashed* hashed = (Opaque_140550ec0_hashed*)((void* (*)(void*))InputEvent_QUserEvent_7eed0)(node);  // src: GUESS (medium)
+                    BSFixedString_ctor_b1040(&tmpList, (void* const*)hashed);
+                    BSCRC32_CRC_8Bytes(&crcHash, (unsigned long long)keyPtr->graph);
+                    char* buckets = table->buckets;  // src: GUESS (medium)
+                    char found = 0;  // src: GUESS (medium)
+                    if (buckets) {
+                        Struct_140550ec0_bucket* bucket = ARRAY_ELEMENT(Struct_140550ec0_bucket, buckets, (unsigned long long)((table->capacity - 1) & crcHash));  // src: GUESS (medium)
+                        if (bucket->next) {
+                            while (bucket->key != keyPtr->graph) {
+                                bucket = bucket->next;
+                                if (bucket == table->sentinel)
+                                    goto L16;
                             }
+                            BSFixedString_assign_b11e0((char**)&tmpList, (char**)bucket);
+                            found = 1;
                         }
-                    L16:
-                        outObj->isFound = found;
-                        keepGoing = 0;
-                    } else {
-                        outObj->isFound = 0;
-                        keepGoing = 0;
                     }
+                L16:
+                    outObj->isFound = found;
+                    keepGoing = 0;
+                } else {
+                    outObj->isFound = 0;
+                    keepGoing = 0;
                 }
             }
         }
-
-        Struct_140550ec0_guardOwner* guardOwner = (Struct_140550ec0_guardOwner*)guard[0];  // src: GUESS (medium)
-        unsigned tid;  // src: GUESS (high)
-        if (guardOwner && (_mm_lfence(), tid = GetCurrentThreadId(), *(unsigned*)guardOwner == tid)) {
-            if (*(unsigned int*)&guardOwner->lockCount == 1) {
-                *(unsigned*)guardOwner = 0;
-                _mm_mfence();
-                _InterlockedCompareExchange((volatile long*)guardOwner->lockCount, 0, 1);
-            } else {
-                _InterlockedDecrement((volatile long*)guardOwner->lockCount);
-            }
-            *tlsTag = prevTag;
-            result = prevTag;
-        } else {
-            *tlsTag = origTag;
-        }
-        return result;
-    } catch (...) {
-        throw;
     }
+
+    Struct_140550ec0_guardOwner* guardOwner = (Struct_140550ec0_guardOwner*)guard[0];  // src: GUESS (medium)
+    unsigned tid;  // src: GUESS (high)
+    if (guardOwner && (_mm_lfence(), tid = GetCurrentThreadId(), *(unsigned*)guardOwner == tid)) {
+        if (*(unsigned int*)&guardOwner->lockCount == 1) {
+            *(unsigned*)guardOwner = 0;
+            _mm_mfence();
+            _InterlockedCompareExchange((volatile long*)guardOwner->lockCount, 0, 1);
+        } else {
+            _InterlockedDecrement((volatile long*)guardOwner->lockCount);
+        }
+        *tlsTag = prevTag;
+        result = prevTag;
+    } else {
+        *tlsTag = origTag;
+    }
+    return result;
 }
 
 // sub_140766cf0  name: HandleTable::GetRefAtIndex  // src: GUESS (confidence: low) (spin-locked indexed array lookup; takes refcount on entry and returns it via outRef)

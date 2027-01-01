@@ -2679,13 +2679,9 @@ void TESDataHandler::CloseAllRegisteredArchives() {
 void TESDataHandler::RegisterSingleArchive(unsigned long long* pathSlot /* src: GUESS (medium) */) {
     SKD_FN(1401c3330);
     Opaque_1401c3330_listener* listener = (Opaque_1401c3330_listener*)ArchiveRegistrationListener_vftable;  // src: GUESS (medium) global copied into a local, its address is passed to register/unregister
-    try {
-        sub_140ecf240(&listener);  // register listener
-        BSResource_RegisterArchive((const char*)*pathSlot, 0, 0);  // path is the value stored in *pathSlot
-        BSResource_UnregisterNameFoundEventSink(&listener);  // unregister listener
-    } catch (...) {
-        throw;
-    }
+    sub_140ecf240(&listener);  // register listener
+    BSResource_RegisterArchive((const char*)*pathSlot, 0, 0);  // path is the value stored in *pathSlot
+    BSResource_UnregisterNameFoundEventSink(&listener);  // unregister listener
 }
 
 // sub_1401c3380  name: TESDataHandler::GetModFileSize  // src: FO4_PDB (?GetModFileSize@TESDataHandler@@QEAA_KPEBD@Z, matched within its source file (tools: small pool), confidence: medium: score 19.0, gap 12.1)

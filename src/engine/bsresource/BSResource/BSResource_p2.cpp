@@ -2251,33 +2251,29 @@ long long BSResource::ClearEntryArray(void* self__p) {
     SKD_FN(14042a470);
     Struct_14042a470_self* self /* src: GUESS (medium) */ = (Struct_14042a470_self*)self__p;
     s64 retval = 0;  // src: GUESS (low)
-    try {
-        Struct_14042a470_entry* entry = (Struct_14042a470_entry*)self->entries;  // src: GUESS (medium) (base of the entry array)
-        if (entry) {
-            int remaining = self->capacity;  // src: GUESS (medium) (entry count)
-            if (remaining) {
-                do {
-                    --remaining;
-                    // release the per-entry object only when its slot at +0x10 is set
-                    if (entry->next) {
-                        EmptyFunction_2edb0(entry, ((Struct_14042a470_entry_2*)entry)->content);
-                        entry->next = 0;
-                    }
-                    ++entry;  // entries are 0x18 bytes apart
-                } while (remaining);
-                entry = (Struct_14042a470_entry*)self->entries;
-            }
-            BSResource_DeallocateTagged_2c600(entry);  // free the array block
-            *(long long*)&self->capacity = 0;
-            self->entries = 0;
-            self->unk0C = 0;
-        } else {
-            // no array allocated: only reset the header
-            *(long long*)&self->capacity = 0;
-            self->unk0C = 0;
+    Struct_14042a470_entry* entry = (Struct_14042a470_entry*)self->entries;  // src: GUESS (medium) (base of the entry array)
+    if (entry) {
+        int remaining = self->capacity;  // src: GUESS (medium) (entry count)
+        if (remaining) {
+            do {
+                --remaining;
+                // release the per-entry object only when its slot at +0x10 is set
+                if (entry->next) {
+                    EmptyFunction_2edb0(entry, ((Struct_14042a470_entry_2*)entry)->content);
+                    entry->next = 0;
+                }
+                ++entry;  // entries are 0x18 bytes apart
+            } while (remaining);
+            entry = (Struct_14042a470_entry*)self->entries;
         }
-    } catch (...) {
-        throw;
+        BSResource_DeallocateTagged_2c600(entry);  // free the array block
+        *(long long*)&self->capacity = 0;
+        self->entries = 0;
+        self->unk0C = 0;
+    } else {
+        // no array allocated: only reset the header
+        *(long long*)&self->capacity = 0;
+        self->unk0C = 0;
     }
     return retval;  // src: GUESS (low)
 }
@@ -2289,32 +2285,28 @@ long long BSResource::ClearEntryTable(void* self__p) {
     SKD_FN(14042a500);
     Struct_14042a500_self* self /* src: GUESS (medium) */ = (Struct_14042a500_self*)self__p;
     long long ret = 0;  // src: GUESS (low)
-    try {
-        Struct_14042a500_entries* entries = (Struct_14042a500_entries*)self->entries;  // src: GUESS (high)
-        if (entries) {
-            unsigned remaining = self->capacity;  // src: GUESS (medium)
-            if (remaining) {
-                do {
-                    --remaining;
-                    if (entries->next) {
-                        // release the owned sub-object before clearing its slot
-                        EmptyFunction_2edc0(entries, ((Struct_14042a500_entries_2*)entries)->unk08);
-                        entries->next = 0;
-                    }
-                    ++entries;
-                } while (remaining);
-                entries = (Struct_14042a500_entries*)self->entries;
-            }
-            ret = sub_14042c690(entries);  // src: GUESS (low)
-            *(long long*)&self->capacity = 0;
-            self->entries = 0;
-            self->unk0C = 0;
-        } else {
-            *(long long*)&self->capacity = 0;
-            self->unk0C = 0;
+    Struct_14042a500_entries* entries = (Struct_14042a500_entries*)self->entries;  // src: GUESS (high)
+    if (entries) {
+        unsigned remaining = self->capacity;  // src: GUESS (medium)
+        if (remaining) {
+            do {
+                --remaining;
+                if (entries->next) {
+                    // release the owned sub-object before clearing its slot
+                    EmptyFunction_2edc0(entries, ((Struct_14042a500_entries_2*)entries)->unk08);
+                    entries->next = 0;
+                }
+                ++entries;
+            } while (remaining);
+            entries = (Struct_14042a500_entries*)self->entries;
         }
-    } catch (...) {
-        throw;
+        ret = sub_14042c690(entries);  // src: GUESS (low)
+        *(long long*)&self->capacity = 0;
+        self->entries = 0;
+        self->unk0C = 0;
+    } else {
+        *(long long*)&self->capacity = 0;
+        self->unk0C = 0;
     }
     return ret;  // src: GUESS (low)
 }
@@ -2324,14 +2316,10 @@ long long BSResource::ClearEntryTable(void* self__p) {
 // static
 void BSResource::Destruct_14042a700(clib::BSTArray<void>* self) {
     SKD_FN(14042a700);
-    try {
-        // BSTArray::Clear on the array at offset 0, with destroy = 1
-        BSTArray_FffTriStatMorphS_BSTArrayHeapAllocator_Clear(self, 1);
-        BSTArrayBase_dtor_e0ca0(&self->size);
-        BSTArrayHeapAllocator_dtor(self);
-    } catch (...) {
-        throw;
-    }
+    // BSTArray::Clear on the array at offset 0, with destroy = 1
+    BSTArray_FffTriStatMorphS_BSTArrayHeapAllocator_Clear(self, 1);
+    BSTArrayBase_dtor_e0ca0(&self->size);
+    BSTArrayHeapAllocator_dtor(self);
 }
 
 // sub_14042c0e0  name: BSResource::AssignResourceRef  // src: GUESS (confidence: medium) (looks up a named resource and swaps a refcounted pointer in outSlot+0x28, releasing the old one)
@@ -2924,57 +2912,53 @@ unsigned int BSResource::AcquireAndProcessHeldObject(Struct_1405137e0* ctx /* sr
     long long extraArg = extra;  // src: GUESS (medium) working copy of extra
     unsigned int ret = 1;  // src: GUESS (medium) return status
     outVal[1] = 0xFFFFFFFFFFFFFFFEuLL;
-    try {
-        // flag 0x10000000 selects the direct-lookup path
-        if (flags == 0x10000000) {
-            ret = ((unsigned int (*)(Struct_1405137e0*, long long, long long, long long, long long*))BSResource_EntryDB_BGSBtrDB_DBTraits_OpenEntryStream)(ctx, (long long)holder, extra, (long long)ctx->streamLocation, &resultObj);  // src: GUESS (low)
-        } else {
-            Struct_1405148a0_cur* cur = (Struct_1405148a0_cur*)holder->stream;  // src: GUESS (medium) holder's refcounted object
-            obj = (long long)cur;
-            // bump the refcount (+0x1000 step) of the held object before the slot swap
-            if (cur) {
-                long old = cur->refCount, prev;  // src: GUESS (medium) refcount word
-                do {
-                    prev = old;
-                    old = _InterlockedCompareExchange((volatile long*)&cur->refCount, old + 0x1000, old);
-                } while (old != prev);
-            }
-            ((bool (*)(void* slot, void* newv, void* expected))BSTSmartPointer_CompareExchange_51e20)(&holder->stream, &obj, &resultObj);
-            // drop the bump; release the object when the count reaches zero
-            if (cur) {
-                long old2 = cur->refCount, prev2, next2;  // src: GUESS (medium) refcount word
-                do {
-                    prev2 = old2;
-                    next2 = old2 - 0x1000;
-                    old2 = _InterlockedCompareExchange((volatile long*)&cur->refCount, next2, old2);
-                } while (old2 != prev2);
-                if ((next2 & 0xFFFFF000) == 0)
-                    ((PolymorphicObject*)obj)->DeletingDtor(1);
-            }
-        }
-        BSResource__Stream* ptr = (BSResource__Stream*)resultObj;  // src: GUESS (medium) acquired object
-        if (ptr) {
-            outVal[0] = 0;
-            if (!extraArg && ptr->DoGetName(outVal))
-                extraArg = outVal[0];
-            ((void (*)(Struct_1405137e0*, long long*, long long, long long, long long, unsigned char))sub_140513320)(ctx, &resultObj, extraArg, (long long)param4, (long long)holder, flags);
-            ret = 0;
-            BSFixedString_Release(outVal);
-            ptr = (BSResource__Stream*)resultObj;
-        }
-        // release the acquired object's reference
-        if (ptr) {
-            long old3 = (int)ptr->flags, prev3, next3;  // src: GUESS (medium) refcount word
+    // flag 0x10000000 selects the direct-lookup path
+    if (flags == 0x10000000) {
+        ret = ((unsigned int (*)(Struct_1405137e0*, long long, long long, long long, long long*))BSResource_EntryDB_BGSBtrDB_DBTraits_OpenEntryStream)(ctx, (long long)holder, extra, (long long)ctx->streamLocation, &resultObj);  // src: GUESS (low)
+    } else {
+        Struct_1405148a0_cur* cur = (Struct_1405148a0_cur*)holder->stream;  // src: GUESS (medium) holder's refcounted object
+        obj = (long long)cur;
+        // bump the refcount (+0x1000 step) of the held object before the slot swap
+        if (cur) {
+            long old = cur->refCount, prev;  // src: GUESS (medium) refcount word
             do {
-                prev3 = old3;
-                next3 = old3 - 0x1000;
-                old3 = _InterlockedCompareExchange((volatile long*)(int*)&ptr->flags, next3, old3);
-            } while (old3 != prev3);
-            if ((next3 & 0xFFFFF000) == 0)
-                ((PolymorphicObject*)ptr)->DeletingDtor(1);
+                prev = old;
+                old = _InterlockedCompareExchange((volatile long*)&cur->refCount, old + 0x1000, old);
+            } while (old != prev);
         }
-    } catch (...) {
-        throw;
+        ((bool (*)(void* slot, void* newv, void* expected))BSTSmartPointer_CompareExchange_51e20)(&holder->stream, &obj, &resultObj);
+        // drop the bump; release the object when the count reaches zero
+        if (cur) {
+            long old2 = cur->refCount, prev2, next2;  // src: GUESS (medium) refcount word
+            do {
+                prev2 = old2;
+                next2 = old2 - 0x1000;
+                old2 = _InterlockedCompareExchange((volatile long*)&cur->refCount, next2, old2);
+            } while (old2 != prev2);
+            if ((next2 & 0xFFFFF000) == 0)
+                ((PolymorphicObject*)obj)->DeletingDtor(1);
+        }
+    }
+    BSResource__Stream* ptr = (BSResource__Stream*)resultObj;  // src: GUESS (medium) acquired object
+    if (ptr) {
+        outVal[0] = 0;
+        if (!extraArg && ptr->DoGetName(outVal))
+            extraArg = outVal[0];
+        ((void (*)(Struct_1405137e0*, long long*, long long, long long, long long, unsigned char))sub_140513320)(ctx, &resultObj, extraArg, (long long)param4, (long long)holder, flags);
+        ret = 0;
+        BSFixedString_Release(outVal);
+        ptr = (BSResource__Stream*)resultObj;
+    }
+    // release the acquired object's reference
+    if (ptr) {
+        long old3 = (int)ptr->flags, prev3, next3;  // src: GUESS (medium) refcount word
+        do {
+            prev3 = old3;
+            next3 = old3 - 0x1000;
+            old3 = _InterlockedCompareExchange((volatile long*)(int*)&ptr->flags, next3, old3);
+        } while (old3 != prev3);
+        if ((next3 & 0xFFFFF000) == 0)
+            ((PolymorphicObject*)ptr)->DeletingDtor(1);
     }
     return ret;  // src: GUESS (low)
 }
@@ -3065,38 +3049,34 @@ void BSResource::ClearEntries_14051e0f0(void* self__p) noexcept {
 // static
 void BSResource::ClearEntryArray_14051e180(Struct_14051e180* self /* src: GUESS (medium) */) {
     SKD_FN(14051e180);
-    try {
-        Struct_14051e180* base = self;  // src: GUESS (medium) byte view of the object
-        Struct_14051e180_entries* entries = (Struct_14051e180_entries*)base->unk28;  // src: GUESS (medium) 0x18-stride entry array
-        int count;  // src: GUESS (medium) live entry count at +0xC
-        if (entries) {
-            count = base->capacity;
-            if (count) {
-                char* entry = (char*)&entries->next;  // src: GUESS (medium) first entry's pointer field
-                do {
-                    --count;
-                    if (*(unsigned long long*)entry) {
-                        Opaque_14051e180_obj* obj = (Opaque_14051e180_obj*)((Struct_14051e180_entry*)entry)[-1].heldEntry;  // src: GUESS (medium) 0x38-byte object
-                        if (obj) {
-                            sub_14051e230(obj);
-                            ((void (*)(void* p, unsigned long long size))operator_delete_sized)(obj, 0x38);
-                        }
-                        *(unsigned long long*)entry = 0;
+    Struct_14051e180* base = self;  // src: GUESS (medium) byte view of the object
+    Struct_14051e180_entries* entries = (Struct_14051e180_entries*)base->unk28;  // src: GUESS (medium) 0x18-stride entry array
+    int count;  // src: GUESS (medium) live entry count at +0xC
+    if (entries) {
+        count = base->capacity;
+        if (count) {
+            char* entry = (char*)&entries->next;  // src: GUESS (medium) first entry's pointer field
+            do {
+                --count;
+                if (*(unsigned long long*)entry) {
+                    Opaque_14051e180_obj* obj = (Opaque_14051e180_obj*)((Struct_14051e180_entry*)entry)[-1].heldEntry;  // src: GUESS (medium) 0x38-byte object
+                    if (obj) {
+                        sub_14051e230(obj);
+                        ((void (*)(void* p, unsigned long long size))operator_delete_sized)(obj, 0x38);
                     }
-                    entry += 0x18;
-                } while (count);
-                count = base->capacity;
-            }
-        } else {
-            base->capacity = 0;
-            count = 0;
+                    *(unsigned long long*)entry = 0;
+                }
+                entry += 0x18;
+            } while (count);
+            count = base->capacity;
         }
-        base->unk10 = count;
-        base->unk14 = count;
-        BSResource_ClearEntries_1e0f0(&base->unk08[0]);
-    } catch (...) {
-        throw;
+    } else {
+        base->capacity = 0;
+        count = 0;
     }
+    base->unk10 = count;
+    base->unk14 = count;
+    BSResource_ClearEntries_1e0f0(&base->unk08[0]);
 }
 
 // sub_14051e8a0  name: BSResource::GetOrCreateEntry  // src: GUESS (confidence: medium) (spinlock-guarded hash table keyed by 3x32-bit ID, finds or inserts refcounted node)

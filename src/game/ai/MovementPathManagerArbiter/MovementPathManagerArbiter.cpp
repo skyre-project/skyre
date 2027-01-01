@@ -757,51 +757,47 @@ static_assert(sizeof(Struct_1411d42a0_a1) == 0x38, "Struct_1411d42a0_a1 layout")
 // sub_1411d31c0: MovementPathManagerArbiter ctor (base init, vtables, member pairs, lazy null-tracker singleton)
 MovementPathManagerArbiter* MovementPathManagerArbiter::Construct() {
     SKD_FN(1411d31c0);
-    try {
-        Struct_1411d31c0* refObj;  // src: GUESS (low)
-        this->MovementArbiter::Construct();
-        (*(void**)this) = MovementPathManagerArbiter_vftable;
-        (*(void**)&static_cast<IMovementSetGoal&>(*this)) = MovementPathManagerArbiter_vftable_IMovementSetGoal;
-        (*(void**)&static_cast<IMovementQueryPathingState&>(*this)) = MovementPathManagerArbiter_vftable_IMovementQueryPathingState;
-        Struct_1411d31c0_subObj* subObj = (Struct_1411d31c0_subObj*)&this->agentsA;  // src: GUESS (medium) // embedded sub-object at 0x28, initialised in place
-        BSTArrayHeapAllocator_ctor((char*)subObj);
-        BSTArrayBase_ctor((char*)&subObj->arraySize);
-        this->registerInterface = nullptr;
-        this->state = 0;
-        this->request = 0;
-        this->path = nullptr;
-        {
-            // Allocate a 0x30-byte ref-counted block; null on failure
-            unsigned int* allocated = (unsigned int*)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (medium)
-            if (allocated) {
-                refObj = (Struct_1411d31c0*)allocated;
-                refObj->unk00 = 0;
-                refObj->messages = 0x80000000u;
-                BSTArrayBase_ctor((char*)((Struct_1411d31c0_refObj*)refObj)->messageCount);
-                refObj->unk28 = 0;
-            } else {
-                refObj = 0;
-            }
+    Struct_1411d31c0* refObj;  // src: GUESS (low)
+    this->MovementArbiter::Construct();
+    (*(void**)this) = MovementPathManagerArbiter_vftable;
+    (*(void**)&static_cast<IMovementSetGoal&>(*this)) = MovementPathManagerArbiter_vftable_IMovementSetGoal;
+    (*(void**)&static_cast<IMovementQueryPathingState&>(*this)) = MovementPathManagerArbiter_vftable_IMovementQueryPathingState;
+    Struct_1411d31c0_subObj* subObj = (Struct_1411d31c0_subObj*)&this->agentsA;  // src: GUESS (medium) // embedded sub-object at 0x28, initialised in place
+    BSTArrayHeapAllocator_ctor((char*)subObj);
+    BSTArrayBase_ctor((char*)&subObj->arraySize);
+    this->registerInterface = nullptr;
+    this->state = 0;
+    this->request = 0;
+    this->path = nullptr;
+    {
+        // Allocate a 0x30-byte ref-counted block; null on failure
+        unsigned int* allocated = (unsigned int*)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (medium)
+        if (allocated) {
+            refObj = (Struct_1411d31c0*)allocated;
+            refObj->unk00 = 0;
+            refObj->messages = 0x80000000u;
+            BSTArrayBase_ctor((char*)((Struct_1411d31c0_refObj*)refObj)->messageCount);
+            refObj->unk28 = 0;
+        } else {
+            refObj = 0;
         }
-        this->messageQueue = refObj;
-        if (refObj)
-            _InterlockedIncrement((volatile long*)refObj);
-        BSReadWriteLock_ctor((unsigned int*)&this->lock);
-        this->myID = 0;
-        // Lazy one-time init of the null-tracker singleton
-        if (MovementPathManagerArbiter_ctor_d31c0_guard > *(int*)(*(char**)(__readgsqword(0x58) + g_tls_index * 8) + 0x2A08)) {
-            crt_Init_thread_header(&MovementPathManagerArbiter_ctor_d31c0_guard);
-            if (MovementPathManagerArbiter_ctor_d31c0_guard == -1) {
-                g_MovementPathManagerNullTracker = MovementPathManagerNullTracker_vftable;
-                crt_atexit(dtor_1417b6100);
-                crt_Init_thread_footer(&MovementPathManagerArbiter_ctor_d31c0_guard);
-            }
-        }
-        this->dataTracker = (MovementPathManagerNullTracker*)&g_MovementPathManagerNullTracker;
-        return this;
-    } catch (...) {
-        throw;
     }
+    this->messageQueue = refObj;
+    if (refObj)
+        _InterlockedIncrement((volatile long*)refObj);
+    BSReadWriteLock_ctor((unsigned int*)&this->lock);
+    this->myID = 0;
+    // Lazy one-time init of the null-tracker singleton
+    if (MovementPathManagerArbiter_ctor_d31c0_guard > *(int*)(*(char**)(__readgsqword(0x58) + g_tls_index * 8) + 0x2A08)) {
+        crt_Init_thread_header(&MovementPathManagerArbiter_ctor_d31c0_guard);
+        if (MovementPathManagerArbiter_ctor_d31c0_guard == -1) {
+            g_MovementPathManagerNullTracker = MovementPathManagerNullTracker_vftable;
+            crt_atexit(dtor_1417b6100);
+            crt_Init_thread_footer(&MovementPathManagerArbiter_ctor_d31c0_guard);
+        }
+    }
+    this->dataTracker = (MovementPathManagerNullTracker*)&g_MovementPathManagerNullTracker;
+    return this;
 }
 
 // sub_1411d35a0  name: MovementPathManagerArbiter::Activate  // src: FO4_PDB (MovementPathManagerArbiter::Activate, vtable sim 1.00)
@@ -1388,47 +1384,43 @@ unsigned int MovementPathManagerArbiter::IsActive() {
 void MovementPathManagerArbiter::CompletePath() {
     SKD_FN(1411d4f60);
     MovementPathManagerArbiter* const self = this;  // src: GUESS (high)
-    try {
-        self->state = 3;  // state set to 3 before walking children
-        MovementMessagePathComplete* pathRef = 0;  // src: GUESS (low)
-        for (unsigned int i = 0; i < self->agentsA.size; ++i) {
-            IMovementPathManagerAgent* child = (IMovementPathManagerAgent*)*ARRAY_ELEMENT(void*, (*(void**)&self->agentsA), i);  // src: GUESS (medium) [retyped child -> IMovementPathManagerAgent: GUESS (confidence: medium), read off the code]
-            child->OnPathComplete((char*)&this->request);
-        }
-        MovementControllerNPC* controller = self->registerInterface;  // src: GUESS (medium)
-        if (controller) {
-            IMovementMessageInterface* callback = (IMovementMessageInterface*)((void* (*)(void*, void*))(*(MovementControllerNPC_vtbl**)(controller))->GetInterface_3)(controller, IMovementMessageInterface_TypeString);  // src: GUESS (low)
-            if (callback) {
-                MovementMessagePathComplete* newPath = (MovementMessagePathComplete*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (low)
-                // splitlocal_fix: retail stack record rsp+0x50..0x60 {sendRef +0x0, newMessage +0x8} as ONE object (were separate locals)
-                alignas(16) unsigned char slf_v9[0x0 + 0x10];
-                using slf_v9_t0 = void*;
-                slf_v9_t0& sendRef = *reinterpret_cast<slf_v9_t0*>(slf_v9 + 0x0 + 0x0);
-                static_assert(sizeof(slf_v9_t0) <= 0x8, "splitlocal_fix: sendRef overruns its retail slot");
-                using slf_v9_t1 = void*;
-                slf_v9_t1& newMessage = *reinterpret_cast<slf_v9_t1*>(slf_v9 + 0x0 + 0x8);
-                static_assert(sizeof(slf_v9_t1) <= 0x8, "splitlocal_fix: newMessage overruns its retail slot");
-                newMessage = newPath;
-                if (newPath)
-                    pathRef = (MovementMessagePathComplete*)MovementMessagePathComplete_ctor(newPath, (char*)&this->request, (char*)&this->path);
-                newMessage = pathRef;
-                if (pathRef)
-                    _InterlockedIncrement((volatile long*)&pathRef->_refCount);
-                sendRef = pathRef;
-                if (pathRef)
-                    _InterlockedIncrement((volatile long*)&pathRef->_refCount);
-                callback->PostMessage(&sendRef);
-                if (sendRef && _InterlockedExchangeAdd((volatile long*)&((MovementMessage*)sendRef)->_refCount, -1) == 1)
-                    ((PolymorphicObject*)sendRef)->DeletingDtor(1);
-                if (pathRef && _InterlockedExchangeAdd((volatile long*)&pathRef->_refCount, -1) == 1)
-                    ((PolymorphicObject*)pathRef)->DeletingDtor(1);
-            }
-        }
-        if ((((PathingRequest*)self->request)->actorAttributes.data & 0x100) != 0)
-            MovementPathManagerArbiter_SetStaticPathState(self, 0);
-    } catch (...) {
-        throw;
+    self->state = 3;  // state set to 3 before walking children
+    MovementMessagePathComplete* pathRef = 0;  // src: GUESS (low)
+    for (unsigned int i = 0; i < self->agentsA.size; ++i) {
+        IMovementPathManagerAgent* child = (IMovementPathManagerAgent*)*ARRAY_ELEMENT(void*, (*(void**)&self->agentsA), i);  // src: GUESS (medium) [retyped child -> IMovementPathManagerAgent: GUESS (confidence: medium), read off the code]
+        child->OnPathComplete((char*)&this->request);
     }
+    MovementControllerNPC* controller = self->registerInterface;  // src: GUESS (medium)
+    if (controller) {
+        IMovementMessageInterface* callback = (IMovementMessageInterface*)((void* (*)(void*, void*))(*(MovementControllerNPC_vtbl**)(controller))->GetInterface_3)(controller, IMovementMessageInterface_TypeString);  // src: GUESS (low)
+        if (callback) {
+            MovementMessagePathComplete* newPath = (MovementMessagePathComplete*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (low)
+            // splitlocal_fix: retail stack record rsp+0x50..0x60 {sendRef +0x0, newMessage +0x8} as ONE object (were separate locals)
+            alignas(16) unsigned char slf_v9[0x0 + 0x10];
+            using slf_v9_t0 = void*;
+            slf_v9_t0& sendRef = *reinterpret_cast<slf_v9_t0*>(slf_v9 + 0x0 + 0x0);
+            static_assert(sizeof(slf_v9_t0) <= 0x8, "splitlocal_fix: sendRef overruns its retail slot");
+            using slf_v9_t1 = void*;
+            slf_v9_t1& newMessage = *reinterpret_cast<slf_v9_t1*>(slf_v9 + 0x0 + 0x8);
+            static_assert(sizeof(slf_v9_t1) <= 0x8, "splitlocal_fix: newMessage overruns its retail slot");
+            newMessage = newPath;
+            if (newPath)
+                pathRef = (MovementMessagePathComplete*)MovementMessagePathComplete_ctor(newPath, (char*)&this->request, (char*)&this->path);
+            newMessage = pathRef;
+            if (pathRef)
+                _InterlockedIncrement((volatile long*)&pathRef->_refCount);
+            sendRef = pathRef;
+            if (pathRef)
+                _InterlockedIncrement((volatile long*)&pathRef->_refCount);
+            callback->PostMessage(&sendRef);
+            if (sendRef && _InterlockedExchangeAdd((volatile long*)&((MovementMessage*)sendRef)->_refCount, -1) == 1)
+                ((PolymorphicObject*)sendRef)->DeletingDtor(1);
+            if (pathRef && _InterlockedExchangeAdd((volatile long*)&pathRef->_refCount, -1) == 1)
+                ((PolymorphicObject*)pathRef)->DeletingDtor(1);
+        }
+    }
+    if ((((PathingRequest*)self->request)->actorAttributes.data & 0x100) != 0)
+        MovementPathManagerArbiter_SetStaticPathState(self, 0);
 }
 
 // sub_1411d5b20  name: MovementPathManagerArbiter::~MovementPathManagerArbiter  // src: GUESS (confidence: high) (scalar deleting dtor; runs the arbiter body dtor, then frees when flags bit 0 is set)

@@ -963,32 +963,28 @@ char Actor::FlushDeferredUpdate() {
 // static
 long long Actor::UpdateMountState() {
     SKD_FN(140762f00);
-    try {
-        Actor* mount = 0;  // src: GUESS (high) (filled by GetMount, sub_1406d32c0)
-        g_PlayerCharacter_LoadGame_data = 0;
-        Actor_GetMount(g_pPlayer, (char**)&mount);
-        Struct_140762f00_result* result = (Struct_140762f00_result*)mount;
-        // Mount flag bits 0x1c0000 gate the dispatch; 0x140000 is excluded.
-        if (mount && (mount->actorState1.lifeState & 0x1c0000) != 0 &&
-            (mount->actorState1.lifeState & 0x1c0000) != 0x140000) {
-            if ((mount->boolFlags >> 2) & 1)
-                Actor_InitiateDismountPackage(g_pPlayer);  // TryDismountFromMount
-            else
-                Actor_InitiateClearMountPosition(mount);  // QueueCreatedProcedurePackage
-            result = (Struct_140762f00_result*)mount;
-        }
-        if (result) {
-            NiRefObject* refBase = (NiRefObject*)&result->handleRefObject;  // src: GUESS (medium) (BSHandleRefObject subobject at 0x20)
-            unsigned int newRefCount = (unsigned int)_InterlockedExchangeAdd((volatile long*)&result->refCount, -1) - 1;  // src: GUESS (high) (value after decrement)
-            result = (Struct_140762f00_result*)newRefCount;
-            // Release the object when the low 10 bits of the count reach zero.
-            if ((newRefCount & 0x3ff) == 0)
-                return ((long long (*)(void*))(*(const NiRefObject_vtbl**)refBase)->DeleteThis)(refBase);
-        }
-        return (long long)result;
-    } catch (...) {
-        throw;
+    Actor* mount = 0;  // src: GUESS (high) (filled by GetMount, sub_1406d32c0)
+    g_PlayerCharacter_LoadGame_data = 0;
+    Actor_GetMount(g_pPlayer, (char**)&mount);
+    Struct_140762f00_result* result = (Struct_140762f00_result*)mount;
+    // Mount flag bits 0x1c0000 gate the dispatch; 0x140000 is excluded.
+    if (mount && (mount->actorState1.lifeState & 0x1c0000) != 0 &&
+        (mount->actorState1.lifeState & 0x1c0000) != 0x140000) {
+        if ((mount->boolFlags >> 2) & 1)
+            Actor_InitiateDismountPackage(g_pPlayer);  // TryDismountFromMount
+        else
+            Actor_InitiateClearMountPosition(mount);  // QueueCreatedProcedurePackage
+        result = (Struct_140762f00_result*)mount;
     }
+    if (result) {
+        NiRefObject* refBase = (NiRefObject*)&result->handleRefObject;  // src: GUESS (medium) (BSHandleRefObject subobject at 0x20)
+        unsigned int newRefCount = (unsigned int)_InterlockedExchangeAdd((volatile long*)&result->refCount, -1) - 1;  // src: GUESS (high) (value after decrement)
+        result = (Struct_140762f00_result*)newRefCount;
+        // Release the object when the low 10 bits of the count reach zero.
+        if ((newRefCount & 0x3ff) == 0)
+            return ((long long (*)(void*))(*(const NiRefObject_vtbl**)refBase)->DeleteThis)(refBase);
+    }
+    return (long long)result;
 }
 
 // sub_140762fb0  name: Actor::CheckMountRestrictions  // src: GUESS (confidence: low) (gets the player's mount, tests a flag mask on it, then dismounts/stops combat or shows a HUD message)
@@ -1049,21 +1045,17 @@ __int64 Actor::Dismount_140763100() {
     SKD_FN(140763100);
     __int64 refs;  // src: GUESS (medium) (refcount value left after the release)
     Actor* mount;  // src: GUESS (medium) (object returned by Actor::GetMount)
-    try {
-        g_PlayerCharacter_LoadGame_data = 0;
-        mount = 0;
-        if (Actor_GetMount(g_pPlayer, (char**)&mount))
-            mount->SetInjured(true);
-        refs = (__int64)mount;
-        if (mount) {
-            // BSHandleRefObject subobject at +0x20; refcount lives at +0x28 of the owner
-            BSHandleRefObject* handleRef = &static_cast<BSHandleRefObject&>(*mount);  // src: GUESS (medium) (subobject pointer at +0x20)
-            refs = (unsigned)_InterlockedExchangeAdd((volatile long*)&mount->_refCount, -1) - 1;
-            if ((refs & 0x3FF) == 0)
-                return ((long long (*)(void*))(*(const BSHandleRefObject_vtbl**)handleRef)->DeleteThis)(handleRef);
-        }
-    } catch (...) {
-        throw;
+    g_PlayerCharacter_LoadGame_data = 0;
+    mount = 0;
+    if (Actor_GetMount(g_pPlayer, (char**)&mount))
+        mount->SetInjured(true);
+    refs = (__int64)mount;
+    if (mount) {
+        // BSHandleRefObject subobject at +0x20; refcount lives at +0x28 of the owner
+        BSHandleRefObject* handleRef = &static_cast<BSHandleRefObject&>(*mount);  // src: GUESS (medium) (subobject pointer at +0x20)
+        refs = (unsigned)_InterlockedExchangeAdd((volatile long*)&mount->_refCount, -1) - 1;
+        if ((refs & 0x3FF) == 0)
+            return ((long long (*)(void*))(*(const BSHandleRefObject_vtbl**)handleRef)->DeleteThis)(handleRef);
     }
     return refs;  // src: GUESS (low)
 }

@@ -349,16 +349,12 @@ __int64 NiSwitchNode::DetachChildAt2_140eed910(void* idx /* src: GUESS (low) */)
     SKD_FN(140eed910);
     RcObj* detached = 0;  // src: GUESS (medium)
     __int64 result;  // src: GUESS (medium)
-    try {
-        // DetachChildAt1 is declared void in the header, but the caller reads a 64-bit result from it.
-        result = ((__int64 (*)(NiSwitchNode*, void*, RcObj**))(*(const NiSwitchNode_vtbl**)this)->DetachChildAt1)(this, idx, &detached);
-        if (detached) {
-            long old = _InterlockedExchangeAdd(&detached->rc, -1);  // src: GUESS (high)
-            if (old == 1)
-                return ((long long (*)(RcObj*))(*(const NiRefObject_vtbl**)detached)->DeleteThis)(detached);
-        }
-    } catch (...) {
-        throw;
+    // DetachChildAt1 is declared void in the header, but the caller reads a 64-bit result from it.
+    result = ((__int64 (*)(NiSwitchNode*, void*, RcObj**))(*(const NiSwitchNode_vtbl**)this)->DetachChildAt1)(this, idx, &detached);
+    if (detached) {
+        long old = _InterlockedExchangeAdd(&detached->rc, -1);  // src: GUESS (high)
+        if (old == 1)
+            return ((long long (*)(RcObj*))(*(const NiRefObject_vtbl**)detached)->DeleteThis)(detached);
     }
     return result;
 }

@@ -2016,45 +2016,41 @@ void RaceSexMenu::ChangeName(const char* name /* src: GUESS (high) */) {
 RaceSexMenu* RaceSexMenu::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140972f20);
     RaceSexMenu* self /* src: GUESS (high) */ = this;
-    try {
-        *(void**)self = RaceSexMenu_vftable;
-        *(void**)(&static_cast<MenuEventHandler&>(*self)) = RaceSexMenu_vftable_MenuEventHandler;
-        ((void (*)(void* self))AppResourceCaching_Resume)(self);
-        FixedStrings* strings = FixedStrings_GetSingleton();  // src: GUESS (medium)
-        IAnimationGraphManagerHolder_SetGraphVariableBool(&static_cast<IAnimationGraphManagerHolder&>(*(g_pPlayer)), &strings->isnpc, 0);
-        IAnimationGraphManagerHolder_SetGraphVariable(&static_cast<IAnimationGraphManagerHolder&>(*(g_pPlayer)), strLookAtOnGainC, this->lookAtOnGain);
-        (*(int*)&g_pPlayer->actorState2.weaponState) &= ~8;
-        g_pMenuControls->UnregisterHandler(&static_cast<MenuEventHandler&>(*self));
-        (*(void (**)(void*, int))((Struct_140972f20_vftable*)this->camera.__vftable)->unk08)(&self->camera, 0);
-        RaceSexMenu_ReleasePreloadedAssets();
-        g_pUIMessageQueue->AddMessage(&g_pInterfaceStrings->faderMenu, 3, 0);
-        MemoryManager_CompactCompactingStore(&MemoryManager::Instance());
-        MemoryManager_CleanPools((char*)&MemoryManager::Instance());
-        g_RaceSexMenu_flag_2 = 0;
-        char* subobj;  // src: GUESS (low)
-        if (this->unk170.data) {
-            BSTArrayHeapAllocator_Deallocate((void**)&self->unk170);
-            subobj = (char*)&self->unk170.size;
-            this->unk170.size = 0;
-        } else {
-            subobj = (char*)&self->unk170.size;
-        }
-        BSTArrayBase_dtor_e0ca0(subobj);
-        BSTArrayHeapAllocator_dtor(&self->unk170);
-        CRT_EHVectorDestructorIterator(&self->racesBySex[0], 0x18, 2, BSTArray_dtor_72740);
-        this->camera.__vftable = RaceSexCamera_vftable;
-        TESCamera_dtor_58cf0(&self->camera);
-        CRT_EHVectorDestructorIterator(&self->headPartsByType[0], 0x18, 7, BSTArray_BGSHeadPart_BSTArrayHeapAllocator_dtor);
-        *(void**)(&static_cast<MenuEventHandler&>(*self)) = MenuEventHandler_vftable;
-        self->Destruct();
-        if ((flags & 1) != 0) {
-            if ((flags & 4) != 0)
-                crt_global_delete(self, 0x1A8);
-            else
-                ((GMemoryHeap*)(*(char**)&GMemory_pGlobalHeap))->vtbl->Free((GMemoryHeap*)(*(char**)&GMemory_pGlobalHeap), self);
-        }
-    } catch (...) {
-        throw;
+    *(void**)self = RaceSexMenu_vftable;
+    *(void**)(&static_cast<MenuEventHandler&>(*self)) = RaceSexMenu_vftable_MenuEventHandler;
+    ((void (*)(void* self))AppResourceCaching_Resume)(self);
+    FixedStrings* strings = FixedStrings_GetSingleton();  // src: GUESS (medium)
+    IAnimationGraphManagerHolder_SetGraphVariableBool(&static_cast<IAnimationGraphManagerHolder&>(*(g_pPlayer)), &strings->isnpc, 0);
+    IAnimationGraphManagerHolder_SetGraphVariable(&static_cast<IAnimationGraphManagerHolder&>(*(g_pPlayer)), strLookAtOnGainC, this->lookAtOnGain);
+    (*(int*)&g_pPlayer->actorState2.weaponState) &= ~8;
+    g_pMenuControls->UnregisterHandler(&static_cast<MenuEventHandler&>(*self));
+    (*(void (**)(void*, int))((Struct_140972f20_vftable*)this->camera.__vftable)->unk08)(&self->camera, 0);
+    RaceSexMenu_ReleasePreloadedAssets();
+    g_pUIMessageQueue->AddMessage(&g_pInterfaceStrings->faderMenu, 3, 0);
+    MemoryManager_CompactCompactingStore(&MemoryManager::Instance());
+    MemoryManager_CleanPools((char*)&MemoryManager::Instance());
+    g_RaceSexMenu_flag_2 = 0;
+    char* subobj;  // src: GUESS (low)
+    if (this->unk170.data) {
+        BSTArrayHeapAllocator_Deallocate((void**)&self->unk170);
+        subobj = (char*)&self->unk170.size;
+        this->unk170.size = 0;
+    } else {
+        subobj = (char*)&self->unk170.size;
+    }
+    BSTArrayBase_dtor_e0ca0(subobj);
+    BSTArrayHeapAllocator_dtor(&self->unk170);
+    CRT_EHVectorDestructorIterator(&self->racesBySex[0], 0x18, 2, BSTArray_dtor_72740);
+    this->camera.__vftable = RaceSexCamera_vftable;
+    TESCamera_dtor_58cf0(&self->camera);
+    CRT_EHVectorDestructorIterator(&self->headPartsByType[0], 0x18, 7, BSTArray_BGSHeadPart_BSTArrayHeapAllocator_dtor);
+    *(void**)(&static_cast<MenuEventHandler&>(*self)) = MenuEventHandler_vftable;
+    self->Destruct();
+    if ((flags & 1) != 0) {
+        if ((flags & 4) != 0)
+            crt_global_delete(self, 0x1A8);
+        else
+            ((GMemoryHeap*)(*(char**)&GMemory_pGlobalHeap))->vtbl->Free((GMemoryHeap*)(*(char**)&GMemory_pGlobalHeap), self);
     }
     return self;
 }

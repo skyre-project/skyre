@@ -408,24 +408,20 @@ struct Struct_14121df60_a0 {
 // MovementAgentActorAvoider ctor: base ctor, vtable stores, member ctors, field init; returns this.
 MovementAgentActorAvoider* MovementAgentActorAvoider::Construct() {
     SKD_FN(14121d9a0);
-    try {
-        this->MovementAgent::Construct();
-        (*(void**)this) = MovementAgentActorAvoider_vftable;
-        this->__vftable_IMovementPlannerAgent_ = MovementAgentActorAvoider_vftable_IMovementPlannerAgent;
-        this->__vftable_IMovementPathManagerAgent_ = MovementAgentActorAvoider_vftable_IMovementPathManagerAgent;
-        this->__vftable_IMovementQueryActorAvoidance_ = MovementAgentActorAvoider_vftable_IMovementQueryActorAvoidance;
-        this->myID = 0;
-        this->registerInterface = nullptr;
-        this->request = nullptr;
-        Struct_14121d9a0_subobject* subobject = (Struct_14121d9a0_subobject*)&this->avoidActorsA;  // src: GUESS (low) (sub-object at 0x48, built by two member ctors)
-        BSTArrayHeapAllocator_ctor((char*)subobject);
-        BSTArrayBase_ctor((char*)&subobject->arraySize);
-        // 0x60 and 0x64 fall in an untyped gap of the layout; raw stores kept
-        this->priorityPriority = -1;
-        *(unsigned long long*)&this->priorityTieBreaker = 0;
-    } catch (...) {
-        throw;
-    }
+    this->MovementAgent::Construct();
+    (*(void**)this) = MovementAgentActorAvoider_vftable;
+    this->__vftable_IMovementPlannerAgent_ = MovementAgentActorAvoider_vftable_IMovementPlannerAgent;
+    this->__vftable_IMovementPathManagerAgent_ = MovementAgentActorAvoider_vftable_IMovementPathManagerAgent;
+    this->__vftable_IMovementQueryActorAvoidance_ = MovementAgentActorAvoider_vftable_IMovementQueryActorAvoidance;
+    this->myID = 0;
+    this->registerInterface = nullptr;
+    this->request = nullptr;
+    Struct_14121d9a0_subobject* subobject = (Struct_14121d9a0_subobject*)&this->avoidActorsA;  // src: GUESS (low) (sub-object at 0x48, built by two member ctors)
+    BSTArrayHeapAllocator_ctor((char*)subobject);
+    BSTArrayBase_ctor((char*)&subobject->arraySize);
+    // 0x60 and 0x64 fall in an untyped gap of the layout; raw stores kept
+    this->priorityPriority = -1;
+    *(unsigned long long*)&this->priorityTieBreaker = 0;
     return this;
 }
 

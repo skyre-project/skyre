@@ -264,23 +264,19 @@ static_assert(sizeof(Struct_14122a3f0_self) == 0x1C, "Struct_14122a3f0_self layo
 // sub_141229c00  name: MovementAgentPathFollowerVirtual::MovementAgentPathFollowerVirtual  // src: FO4_PDB (??0MovementAgentPathFollowerVirtual@@QEAA@XZ, best candidate within its source file (tools: small pool), confidence: medium: score 8.3, 6.7 above the next one)
 MovementAgentPathFollowerVirtual* MovementAgentPathFollowerVirtual::Construct() {
     SKD_FN(141229c00);
-    try {
-        ((MovementAgent*)this)->Construct();
-        (*(void**)this) = MovementAgentPathFollowerVirtual_vftable;
-        this->__vftable_IMovementPlannerAgent_ = MovementAgentPathFollowerVirtual_vftable_IMovementPlannerAgent;
-        this->__vftable_IMovementPathManagerAgent_ = MovementAgentPathFollowerVirtual_vftable_IMovementPathManagerAgent;
-        this->__vftable_IMovementQueryPathFollowing_ = MovementAgentPathFollowerVirtual_vftable_IMovementQueryPathFollowing;
-        this->__vftable_IMovementSetPathFollowing_ = MovementAgentPathFollowerVirtual_vftable_IMovementSetPathFollowing;
-        // sub-object at +0x38 (the 8 padding bytes there) is initialised by sub_140ce3230
-        BSReadWriteLock_ctor((unsigned int*)this->_pad_38);
-        unsigned int zero = 0;  // src: GUESS (low)
-        this->state = zero;
-        *(uint64_t*)&this->request = zero;
-        *(unsigned long long*)&this->path = zero;
-        *(unsigned long long*)&this->registerInterface = zero;
-    } catch (...) {
-        throw;
-    }
+    ((MovementAgent*)this)->Construct();
+    (*(void**)this) = MovementAgentPathFollowerVirtual_vftable;
+    this->__vftable_IMovementPlannerAgent_ = MovementAgentPathFollowerVirtual_vftable_IMovementPlannerAgent;
+    this->__vftable_IMovementPathManagerAgent_ = MovementAgentPathFollowerVirtual_vftable_IMovementPathManagerAgent;
+    this->__vftable_IMovementQueryPathFollowing_ = MovementAgentPathFollowerVirtual_vftable_IMovementQueryPathFollowing;
+    this->__vftable_IMovementSetPathFollowing_ = MovementAgentPathFollowerVirtual_vftable_IMovementSetPathFollowing;
+    // sub-object at +0x38 (the 8 padding bytes there) is initialised by sub_140ce3230
+    BSReadWriteLock_ctor((unsigned int*)this->_pad_38);
+    unsigned int zero = 0;  // src: GUESS (low)
+    this->state = zero;
+    *(uint64_t*)&this->request = zero;
+    *(unsigned long long*)&this->path = zero;
+    *(unsigned long long*)&this->registerInterface = zero;
     return this;
 }
 
@@ -398,16 +394,12 @@ void MovementAgentPathFollowerVirtual::PathManagerUpdate(long long a2, unsigned*
     MovementAgentPathFollowerVirtual* a1 = this;
     (void)a2;
     char* lockObj = (char*)((Struct_14122a1f0_outer*)outer)->lock;  // src: GUESS (confidence: medium)
-    try {
-        BSReadWriteLock_LockForRead((unsigned*)lockObj);
-        *arReturnData = 0;
-        if (outer->state == 3)
-            *arReturnData = 4;
-        if (lockObj)
-            BSReadWriteLock_UnlockForRead(lockObj);
-    } catch (...) {
-        throw;
-    }
+    BSReadWriteLock_LockForRead((unsigned*)lockObj);
+    *arReturnData = 0;
+    if (outer->state == 3)
+        *arReturnData = 4;
+    if (lockObj)
+        BSReadWriteLock_UnlockForRead(lockObj);
 }
 
 // sub_14122a270  name: MovementAgentPathFollowerVirtual::ClearPath  // src: FO4_PDB (MovementAgentPathFollowerVirtual::ClearPath, vtable sim 0.71)
@@ -452,16 +444,12 @@ unsigned int MovementAgentPathFollowerVirtual::QLastGoalReached() {
     // `this` is the IMovementQueryPathFollowing sub-object at +0x28 (retail: MovementAgentPathFollowerVirtual's vtable for IMovementQueryPathFollowing, slot 0x1); the object is `outer`
     MovementAgentPathFollowerVirtual* outer = reinterpret_cast<MovementAgentPathFollowerVirtual*>(reinterpret_cast<char*>(this) - 0x28);
     MovementAgentPathFollowerVirtual* pathFollowerVirtual = this;
-    try {
-        unsigned* unk38 = &((Struct_14122a340_outer*)outer)->lock;
-        BSReadWriteLock_LockForRead(unk38);
-        bool idleOrComplete = ((outer->state) & 0xFFFFFFFDu) == 0;
-        if (unk38)
-            BSReadWriteLock_UnlockForRead(unk38);
-        return (unsigned int)(bool)(idleOrComplete);
-    } catch (...) {
-        throw;
-    }
+    unsigned* unk38 = &((Struct_14122a340_outer*)outer)->lock;
+    BSReadWriteLock_LockForRead(unk38);
+    bool idleOrComplete = ((outer->state) & 0xFFFFFFFDu) == 0;
+    if (unk38)
+        BSReadWriteLock_UnlockForRead(unk38);
+    return (unsigned int)(bool)(idleOrComplete);
 }
 
 // sub_14122a3a0  name: MovementAgentPathFollowerVirtual::QLastPathInterrupted  // src: LE_MAP (by vtable slot, confidence: high: slot 0x2 of IMovementQueryPathFollowing; the LE vtable of the same class and base has the same number of slots (21) and this function there)
@@ -474,14 +462,10 @@ unsigned int MovementAgentPathFollowerVirtual::QLastPathInterrupted() {
     MovementAgentPathFollowerVirtual* pathFollowerVirtual = this;
     char* unk38 = (char*)((Struct_14122a1f0_outer*)outer)->lock;
     bool complete;
-    try {
-        BSReadWriteLock_LockForRead((unsigned*)unk38);
-        complete = outer->state == 3;
-        if (unk38)
-            BSReadWriteLock_UnlockForRead(unk38);
-    } catch (...) {
-        throw;
-    }
+    BSReadWriteLock_LockForRead((unsigned*)unk38);
+    complete = outer->state == 3;
+    if (unk38)
+        BSReadWriteLock_UnlockForRead(unk38);
     return (unsigned int)(bool)(complete);
 }
 
@@ -503,34 +487,30 @@ unsigned int MovementAgentPathFollowerVirtual::IsPathing() {
 unsigned int MovementAgentPathFollowerVirtual::StopMoving(int release /* src: GUESS (medium) */) {
     SKD_FN(14122a480);
     Struct_14122a480_a1* follower = (Struct_14122a480_a1*)this;
-    try {
-        clib::BSReadWriteLock* rbx = (clib::BSReadWriteLock*)&follower->lock;
-        BSReadWriteLock_LockForWrite((volatile unsigned long*)rbx);
-        unsigned int esi = 0;
-        if (!release) {
-            follower->state = 3;
-            Struct_14122a480_rc* rc = (Struct_14122a480_rc*)follower->request;
-            if (rc) {
-                follower->request = 0;
-                if (_InterlockedExchangeAdd((volatile long*)&rc->refCount, -1) == 1)
-                    ((PolymorphicObject*)rc)->DeletingDtor(1);
-            }
-            volatile long* p = (volatile long*)follower->path;
-            if (p) {
-                follower->path = 0;
-                if (_InterlockedExchangeAdd(p, -1) == 1) {
-                    BSPathingSolution_dtor((char*)p);
-                    operator_delete_sized((void*)p, 0xb0);
-                }
-            }
-            esi = 2;
+    clib::BSReadWriteLock* rbx = (clib::BSReadWriteLock*)&follower->lock;
+    BSReadWriteLock_LockForWrite((volatile unsigned long*)rbx);
+    unsigned int esi = 0;
+    if (!release) {
+        follower->state = 3;
+        Struct_14122a480_rc* rc = (Struct_14122a480_rc*)follower->request;
+        if (rc) {
+            follower->request = 0;
+            if (_InterlockedExchangeAdd((volatile long*)&rc->refCount, -1) == 1)
+                ((PolymorphicObject*)rc)->DeletingDtor(1);
         }
-        if (rbx)
-            BSReadWriteLock_UnlockForWrite((char*)rbx);
-        return esi;
-    } catch (...) {
-        throw;
+        volatile long* p = (volatile long*)follower->path;
+        if (p) {
+            follower->path = 0;
+            if (_InterlockedExchangeAdd(p, -1) == 1) {
+                BSPathingSolution_dtor((char*)p);
+                operator_delete_sized((void*)p, 0xb0);
+            }
+        }
+        esi = 2;
     }
+    if (rbx)
+        BSReadWriteLock_UnlockForWrite((char*)rbx);
+    return esi;
 }
 
 // sub_14122a550  name: MovementAgentPathFollowerVirtual::SaveGame  // src: FO4_PDB (MovementAgentPathFollowerVirtual::SaveGame, vtable sim 1.00)

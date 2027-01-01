@@ -4455,22 +4455,18 @@ CombatNavmeshSearchT* CombatNavmeshSearchT::DeletingDtor_CombatPathingGoalPolicy
 // Combat navmesh search (FindHideCover policy) constructor: init fields, set vtable, query vfunc+0x38, call finalizer.
 CombatNavmeshSearchT* CombatNavmeshSearchT::Construct_FindHideCover(void* searchParams /* src: GUESS (low) */, long long* ctx /* src: GUESS (low) */) {
     SKD_FN(1408a6470);
-    try {
-        ((CombatNavmeshSearch*)this)->Construct(searchParams, ctx);  // src: GUESS (low)
-        // Reset the search result state before the vtable is installed.
-        ((Struct_1408a6470_this*)this)->goalPolicy = 0;
-        ((Struct_1408a6470_this*)this)->searchPolicy = 0;
-        ((Struct_1408a6470_this*)this)->unk1F8 = 0;
-        this->unk1FB = 0;
-        *(void**)this = CombatNavmeshSearchT_CombatNavmeshSearchT_CombatPathingGoalPolicyFindHideCover_CombatPa_vftable;
-        void* query = (void*)this->request;  // src: GUESS (low)
-        // Vfunc+0x38 is a validity check; on failure the state is set to 2.
-        if (!(*(unsigned char (**)(void*, void*))(*(char**)query + 0x38))(query, this))
-            this->state = 2;
-        CombatPathingSearchPolicyStandard_InitFromActor((CombatNavmeshSearchState*)&((Struct_1408a6470_this*)this)->searchPolicy, this);  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    ((CombatNavmeshSearch*)this)->Construct(searchParams, ctx);  // src: GUESS (low)
+    // Reset the search result state before the vtable is installed.
+    ((Struct_1408a6470_this*)this)->goalPolicy = 0;
+    ((Struct_1408a6470_this*)this)->searchPolicy = 0;
+    ((Struct_1408a6470_this*)this)->unk1F8 = 0;
+    this->unk1FB = 0;
+    *(void**)this = CombatNavmeshSearchT_CombatNavmeshSearchT_CombatPathingGoalPolicyFindHideCover_CombatPa_vftable;
+    void* query = (void*)this->request;  // src: GUESS (low)
+    // Vfunc+0x38 is a validity check; on failure the state is set to 2.
+    if (!(*(unsigned char (**)(void*, void*))(*(char**)query + 0x38))(query, this))
+        this->state = 2;
+    CombatPathingSearchPolicyStandard_InitFromActor((CombatNavmeshSearchState*)&((Struct_1408a6470_this*)this)->searchPolicy, this);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 
@@ -5463,11 +5459,7 @@ CombatNavmeshSearchT* CombatNavmeshSearchT::Construct_CombatPathingGoalPolicySea
 // Constructor for a navmesh search object: zero-initialises fields, sets the vtable, runs a virtual check and two sub-initialisers, returns this.
 CombatNavmeshSearchT* CombatNavmeshSearchT::Construct_1408ce290(void* parent /* src: GUESS (low) */, long long* initParams /* src: GUESS (low) */) {
     SKD_FN(1408ce290);
-    try {
-        ((CombatNavmeshSearch*)this)->Construct(parent, initParams);
-    } catch (...) {
-        throw;
-    }
+    ((CombatNavmeshSearch*)this)->Construct(parent, initParams);
     ((Struct_1408ce290_this*)this)->goalPolicy = 0;
     ((Struct_1408ce290_this*)this)->unk1F0 = 0;
     ((Struct_1408ce290_this*)this)->unk1F8 = 0;

@@ -2315,35 +2315,31 @@ notify:
 // Looks up a state record; if byte +0x19D == 7, allocates an 8-byte slot in the BST array at +0xBB0 and zeroes it.
 long long PlayerCharacter::AllocateStateSlot() {
     SKD_FN(1407513d0);
-    try {
-        // sub_1406ca140 is Actor::GetCurrentWeapon; called through a cast to keep the call shape
-        TESObjectWEAP* state = this->GetCurrentWeapon(0);  // src: GUESS (medium)
-        if (state) {
-            if ((char)state->weaponData.animationType == 7) {
-                unsigned* bstHeader = (unsigned*)&this->bowDrawTimers;  // src: GUESS (medium)
-                void* allocFunctor[4];  // src: GUESS (low)
-                allocFunctor[0] = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_32_vftable;
-                allocFunctor[1] = bstHeader;
-                unsigned capacity = *bstHeader & 0x7fffffffu;  // src: GUESS (low)
-                unsigned slot = BSTArrayBase_AddUninitialized(bstHeader + 0xa, allocFunctor, capacity, 0x10);  // src: GUESS (medium)
-                long long ret = slot;  // src: GUESS (low)
-                if (slot != 0xffffffffu) {
-                    unsigned* slots;  // src: GUESS (low)
-                    if ((*bstHeader & 0x80000000u) == 0)
-                        slots = *((unsigned**)(bstHeader + 2));
-                    else
-                        slots = bstHeader + 2;
-                    ret = 2LL * (long long)slot;
-                    slots[2 * ret] = 0;
-                    *(unsigned long long*)&slots[2 * ret + 2] = 0;
-                }
-                return ret;  // src: GUESS (low)
+    // sub_1406ca140 is Actor::GetCurrentWeapon; called through a cast to keep the call shape
+    TESObjectWEAP* state = this->GetCurrentWeapon(0);  // src: GUESS (medium)
+    if (state) {
+        if ((char)state->weaponData.animationType == 7) {
+            unsigned* bstHeader = (unsigned*)&this->bowDrawTimers;  // src: GUESS (medium)
+            void* allocFunctor[4];  // src: GUESS (low)
+            allocFunctor[0] = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_32_vftable;
+            allocFunctor[1] = bstHeader;
+            unsigned capacity = *bstHeader & 0x7fffffffu;  // src: GUESS (low)
+            unsigned slot = BSTArrayBase_AddUninitialized(bstHeader + 0xa, allocFunctor, capacity, 0x10);  // src: GUESS (medium)
+            long long ret = slot;  // src: GUESS (low)
+            if (slot != 0xffffffffu) {
+                unsigned* slots;  // src: GUESS (low)
+                if ((*bstHeader & 0x80000000u) == 0)
+                    slots = *((unsigned**)(bstHeader + 2));
+                else
+                    slots = bstHeader + 2;
+                ret = 2LL * (long long)slot;
+                slots[2 * ret] = 0;
+                *(unsigned long long*)&slots[2 * ret + 2] = 0;
             }
+            return ret;  // src: GUESS (low)
         }
-        return (long long)state;
-    } catch (...) {
-        throw;
     }
+    return (long long)state;
 }
 
 // sub_140751460  name: PlayerCharacter::SetZeroTaggedSlotValues  // src: GUESS (confidence: low) (checks weapon-type byte 7 on callee result, then writes fillValue into float slots whose second qwor)
@@ -3377,36 +3373,32 @@ void PlayerCharacter::UpdateIdleDOF() {
 // sub_1407575a0: unlink node with key from list at this+0x4b0/0x4b8, release via sub_140772120, then sub_1415a743c(node,16)
 void PlayerCharacter::RemoveNote(__int64 key) {
     SKD_FN(1407575a0);
-    try {
-        if (!key) return;
-        ListNode* hn = (ListNode*)&this->unusedNote;
-        BGSNote* rdi = this->unusedNote2;
-        if (!rdi && !hn->key) return;
-        ListNode* prev = hn;
-        ListNode* rbx = hn;
-        while (rbx->key != key) {
-            prev = rbx;
-            rbx = rbx->next;
-            if (!rbx) return;
+    if (!key) return;
+    ListNode* hn = (ListNode*)&this->unusedNote;
+    BGSNote* rdi = this->unusedNote2;
+    if (!rdi && !hn->key) return;
+    ListNode* prev = hn;
+    ListNode* rbx = hn;
+    while (rbx->key != key) {
+        prev = rbx;
+        rbx = rbx->next;
+        if (!rbx) return;
+    }
+    if (rbx == hn) {
+        if (!rdi) {
+            hn->key = 0;
+            return;
         }
-        if (rbx == hn) {
-            if (!rdi) {
-                hn->key = 0;
-                return;
-            }
-            *(ListNode**)&this->unusedNote2 = (ListNode*)rdi->sourceFiles.array;
-            hn->key = (*(long long*)rdi);
-            rdi->sourceFiles.array = 0;
-            ClearLinkedListNodes_72120(rdi, 0, 0);
-            ((void (*)(void*, int))operator_delete_sized)(rdi, 16);
-        } else {
-            prev->next = rbx->next;
-            rbx->next = 0;
-            ClearLinkedListNodes_72120(rbx, 0, 0);
-            ((void (*)(void*, int))operator_delete_sized)(rbx, 16);
-        }
-    } catch (...) {
-        throw;
+        *(ListNode**)&this->unusedNote2 = (ListNode*)rdi->sourceFiles.array;
+        hn->key = (*(long long*)rdi);
+        rdi->sourceFiles.array = 0;
+        ClearLinkedListNodes_72120(rdi, 0, 0);
+        ((void (*)(void*, int))operator_delete_sized)(rdi, 16);
+    } else {
+        prev->next = rbx->next;
+        rbx->next = 0;
+        ClearLinkedListNodes_72120(rbx, 0, 0);
+        ((void (*)(void*, int))operator_delete_sized)(rbx, 16);
     }
 }
 

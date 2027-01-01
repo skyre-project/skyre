@@ -1498,53 +1498,49 @@ void CombatInventory::Clear() {
     SKD_FN(140823df0);
     CombatInventory* self /* src: GUESS (medium) */ = this;
     CombatInventory* base = self;  // src: GUESS (medium)
-    try {
-        CombatEquipment_Clear(&base->desiredEquipment);
-        CombatEquipment_Clear(&base->currentEquipment);
-        char* refEntries = (char*)base->equippedItemArray.data;  // src: GUESS (medium)
-        if (refEntries) {
-            unsigned refCount = base->equippedItemArray.size;  // src: GUESS (medium)
-            if (refCount) {
-                unsigned refRemaining = refCount;  // src: GUESS (high)
-                do {
-                    NiRefObject* entryObj = (NiRefObject*)*(void**)refEntries;  // src: GUESS (medium)
-                    // Drop one reference; run the vtable release slot when it was the last.
-                    if (entryObj && _InterlockedExchangeAdd((volatile long*)&entryObj->_refCount, -1) == 1)
-                        entryObj->DeleteThis();
-                    refEntries += 0x10;
-                    --refRemaining;
-                } while (refRemaining);
-            }
-            ((void (*)(void* holder))BSTArrayHeapAllocator_Deallocate)(&base->equippedItemArray);
-            base->equippedItemArray.size = 0;
+    CombatEquipment_Clear(&base->desiredEquipment);
+    CombatEquipment_Clear(&base->currentEquipment);
+    char* refEntries = (char*)base->equippedItemArray.data;  // src: GUESS (medium)
+    if (refEntries) {
+        unsigned refCount = base->equippedItemArray.size;  // src: GUESS (medium)
+        if (refCount) {
+            unsigned refRemaining = refCount;  // src: GUESS (high)
+            do {
+                NiRefObject* entryObj = (NiRefObject*)*(void**)refEntries;  // src: GUESS (medium)
+                // Drop one reference; run the vtable release slot when it was the last.
+                if (entryObj && _InterlockedExchangeAdd((volatile long*)&entryObj->_refCount, -1) == 1)
+                    entryObj->DeleteThis();
+                refEntries += 0x10;
+                --refRemaining;
+            } while (refRemaining);
         }
-        Struct_140823df0_arraySlot* arraySlot = (Struct_140823df0_arraySlot*)&base->inventoryArray;  // src: GUESS (medium)
-        int arrayIdx = 7;  // src: GUESS (high)
-        do {
-            char* entryArray = *(char**)arraySlot;  // src: GUESS (medium)
-            if (entryArray) {
-                unsigned arrayCount = arraySlot->arrayCount;  // src: GUESS (medium)
-                if (arrayCount) {
-                    unsigned arrayRemaining = arrayCount;  // src: GUESS (high)
-                    char* arrayEntry = entryArray;  // src: GUESS (medium)
-                    do {
-                        NiRefObject* arrayEntryObj = (NiRefObject*)*(void**)arrayEntry;  // src: GUESS (medium)
-                        // Drop one reference; run the vtable release slot when it was the last.
-                        if (arrayEntryObj && _InterlockedExchangeAdd((volatile long*)&arrayEntryObj->_refCount, -1) == 1)
-                            arrayEntryObj->DeleteThis();
-                        arrayEntry += 8;
-                        --arrayRemaining;
-                    } while (arrayRemaining);
-                }
-                ((void (*)(void* holder))BSTArrayHeapAllocator_Deallocate)(arraySlot);
-                arraySlot->arrayCount = 0;
-            }
-            ++arraySlot;
-            --arrayIdx;
-        } while (arrayIdx);
-    } catch (...) {
-        throw;
+        ((void (*)(void* holder))BSTArrayHeapAllocator_Deallocate)(&base->equippedItemArray);
+        base->equippedItemArray.size = 0;
     }
+    Struct_140823df0_arraySlot* arraySlot = (Struct_140823df0_arraySlot*)&base->inventoryArray;  // src: GUESS (medium)
+    int arrayIdx = 7;  // src: GUESS (high)
+    do {
+        char* entryArray = *(char**)arraySlot;  // src: GUESS (medium)
+        if (entryArray) {
+            unsigned arrayCount = arraySlot->arrayCount;  // src: GUESS (medium)
+            if (arrayCount) {
+                unsigned arrayRemaining = arrayCount;  // src: GUESS (high)
+                char* arrayEntry = entryArray;  // src: GUESS (medium)
+                do {
+                    NiRefObject* arrayEntryObj = (NiRefObject*)*(void**)arrayEntry;  // src: GUESS (medium)
+                    // Drop one reference; run the vtable release slot when it was the last.
+                    if (arrayEntryObj && _InterlockedExchangeAdd((volatile long*)&arrayEntryObj->_refCount, -1) == 1)
+                        arrayEntryObj->DeleteThis();
+                    arrayEntry += 8;
+                    --arrayRemaining;
+                } while (arrayRemaining);
+            }
+            ((void (*)(void* holder))BSTArrayHeapAllocator_Deallocate)(arraySlot);
+            arraySlot->arrayCount = 0;
+        }
+        ++arraySlot;
+        --arrayIdx;
+    } while (arrayIdx);
 }
 
 // sub_140823ef0  name: CombatInventory::Init  // src: FO4_PDB (?Init@CombatInventory@@QEAAXXZ, matched within its source file (tools: small pool), confidence: medium: score 15.7, gap 12.1)

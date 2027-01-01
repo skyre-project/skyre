@@ -341,11 +341,7 @@ struct Elem {
 
 // Frees a buffer through the MemoryManager (MemoryManager::Deallocate).
 __forceinline void MMFree(void* p) {
-    try {
-        MemoryManager::Instance().Deallocate(p, false);
-    } catch (...) {
-        throw;
-    }
+    MemoryManager::Instance().Deallocate(p, false);
 }
 }
 

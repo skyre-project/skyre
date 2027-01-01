@@ -1624,32 +1624,28 @@ long long CombatState::AppendRecord(void* srcRecord__p) {
     SKD_FN(1408568a0);
     CombatState* self /* src: GUESS (low) */ = this;
     Struct_1408568a0_srcRecord* srcRecord /* src: GUESS (medium) */ = (Struct_1408568a0_srcRecord*)srcRecord__p;
-    try {
-        float tailValue = AITimer_fTimer;  // src: GUESS (low) constant loaded from global, stored at record +0x18
-        float posX = srcRecord->posX;  // src: GUESS (medium) first float of input record
-        float posY = srcRecord->posY;  // src: GUESS (medium) second float of input record
-        float posZ = srcRecord->posZ;  // src: GUESS (medium) third float of input record
-        long long ptrValue = srcRecord->ptrValue;  // src: GUESS (medium) qword copied to record +0x10
-        char* arrayAddr = (char*)&self->unreachableLocations;  // src: GUESS (medium) address of BSTArray field
-        void* allocFunctor[3];  // src: GUESS (medium) allocator functor, vtable + array address
-        allocFunctor[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        allocFunctor[1] = &self->unreachableLocations;
-        unsigned recIndex = BSTArrayBase_AddUninitialized(&self->unreachableLocations.size, allocFunctor,  // src: GUESS (low)
-                                                          self->unreachableLocations.capacity, 0x20);  // src: GUESS (medium) grow/append, returns index or -1
-        long long ret = recIndex;  // src: GUESS (medium) return value: record pointer or index
-        if (recIndex != 0xFFFFFFFFu) {  // -1 means append failed
-            Struct_1408568a0_newRec* newRec = (Struct_1408568a0_newRec*)(*(char**)arrayAddr + 0x20LL * recIndex);  // src: GUESS (medium) new 0x20-byte element
-            newRec->posX = posX;
-            newRec->posY = posY;
-            newRec->posZ = posZ;
-            newRec->ptrValue = ptrValue;
-            newRec->tailValue = tailValue;
-            ret = (long long)newRec;
-        }
-        return ret;  // src: GUESS (low)
-    } catch (...) {
-        throw;
+    float tailValue = AITimer_fTimer;  // src: GUESS (low) constant loaded from global, stored at record +0x18
+    float posX = srcRecord->posX;  // src: GUESS (medium) first float of input record
+    float posY = srcRecord->posY;  // src: GUESS (medium) second float of input record
+    float posZ = srcRecord->posZ;  // src: GUESS (medium) third float of input record
+    long long ptrValue = srcRecord->ptrValue;  // src: GUESS (medium) qword copied to record +0x10
+    char* arrayAddr = (char*)&self->unreachableLocations;  // src: GUESS (medium) address of BSTArray field
+    void* allocFunctor[3];  // src: GUESS (medium) allocator functor, vtable + array address
+    allocFunctor[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+    allocFunctor[1] = &self->unreachableLocations;
+    unsigned recIndex = BSTArrayBase_AddUninitialized(&self->unreachableLocations.size, allocFunctor,  // src: GUESS (low)
+                                                      self->unreachableLocations.capacity, 0x20);  // src: GUESS (medium) grow/append, returns index or -1
+    long long ret = recIndex;  // src: GUESS (medium) return value: record pointer or index
+    if (recIndex != 0xFFFFFFFFu) {  // -1 means append failed
+        Struct_1408568a0_newRec* newRec = (Struct_1408568a0_newRec*)(*(char**)arrayAddr + 0x20LL * recIndex);  // src: GUESS (medium) new 0x20-byte element
+        newRec->posX = posX;
+        newRec->posY = posY;
+        newRec->posZ = posZ;
+        newRec->ptrValue = ptrValue;
+        newRec->tailValue = tailValue;
+        ret = (long long)newRec;
     }
+    return ret;  // src: GUESS (low)
 }
 
 // sub_140856ac0  name: CombatState::UpdateCombatStrength  // src: LE_MAP (?UpdateCombatStrength@CombatState@@QAEXXZ, best candidate within its source file (tools: small pool), confidence: low: score 7.0, 6.5 above the next one)

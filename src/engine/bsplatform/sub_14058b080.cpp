@@ -6,15 +6,11 @@ struct MarketplaceContent;
 extern "C" MarketplaceContent* FindMarketplaceContent(void* obj);  // 1405869a0
 extern "C" void BSPlatform_ContentId_dtor(void* self);  // 14125ad10
 
-extern "C" unsigned char sub_14058b080(BSPlatform__ContentId* obj /* src: GUESS (medium) */) {
+extern "C" unsigned char sub_14058b080(BSPlatform__ContentId* obj /* src: GUESS (medium) */) throw(...) {
     unsigned char result = 0;  // src: GUESS (medium) return value, 0 if no sub-object
-    try {
-        MarketplaceContent* target = FindMarketplaceContent(obj);  // src: GUESS (medium) sub-object returned by sub_1405869a0
-        if (target)
-            result = target->unk88;
-        BSPlatform_ContentId_dtor(obj);
-    } catch (...) {
-        throw;
-    }
+    MarketplaceContent* target = FindMarketplaceContent(obj);  // src: GUESS (medium) sub-object returned by sub_1405869a0
+    if (target)
+        result = target->unk88;
+    BSPlatform_ContentId_dtor(obj);
     return result;
 }

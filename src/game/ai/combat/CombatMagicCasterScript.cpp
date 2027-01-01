@@ -227,21 +227,17 @@ Struct_14084cb60* CombatMagicCasterScript::Construct_14084cb60(CombatInventoryIt
     SKD_FN(14084cb60);
     Struct_14084cb60* mem /* src: GUESS (high) */ = (Struct_14084cb60*)this;  // src: GUESS (confidence: medium) (read off the code: inner -> CombatInventoryItemMagicT)
     Struct_14084cb60* self = mem;  // src: GUESS (high)
-    try {
-        self->unk00 = NiRefObject_vftable;
-        self->_refCount = 0;
-        _InterlockedIncrement(&NiRefObject_ms_uiObjects);
-        self->unk00 = CombatMagicCaster_vftable;
-        self->inventoryItem = inner;
-        if (inner) {
-            // addref the held object, then reload it in case the field changed
-            _InterlockedIncrement((volatile long*)&inner->_refCount);
-            inner = (CombatInventoryItemMagicT*)self->inventoryItem;
-        }
-        self->magicItem = inner->GetMagic();
-        self->unk00 = CombatMagicCasterScript_vftable;
-    } catch (...) {
-        throw;
+    self->unk00 = NiRefObject_vftable;
+    self->_refCount = 0;
+    _InterlockedIncrement(&NiRefObject_ms_uiObjects);
+    self->unk00 = CombatMagicCaster_vftable;
+    self->inventoryItem = inner;
+    if (inner) {
+        // addref the held object, then reload it in case the field changed
+        _InterlockedIncrement((volatile long*)&inner->_refCount);
+        inner = (CombatInventoryItemMagicT*)self->inventoryItem;
     }
+    self->magicItem = inner->GetMagic();
+    self->unk00 = CombatMagicCasterScript_vftable;
     return mem;
 }

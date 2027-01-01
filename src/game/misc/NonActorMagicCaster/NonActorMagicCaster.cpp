@@ -156,18 +156,14 @@ void* NonActorMagicCaster::GetCasterAsActor_1405d8fa0() {
     SKD_FN(1405d8fa0);
     Struct_1405d8fa0_self* self /* src: GUESS (medium) */ = (Struct_1405d8fa0_self*)this;
     Struct_1405d8fa0_obj* obj = 0;  // src: GUESS (medium) (filled by BSPointerHandle::get)
-    try {
-        // BSPointerHandle::get at self+0x50 resolves the caster object into obj.
-        BSPointerHandleManagerInterface_GetSmartPointer_676c0((unsigned*)&self->casterHandle, (char**)&obj);  // src: GUESS (low)
-        if (obj) {
-            char* inner = (char*)&obj->handleRefObject;  // src: GUESS (low) (object at +0x20 has a vtable)
-            long remaining = _InterlockedExchangeAdd((volatile long*)&obj->refCount, -1) - 1;  // src: GUESS (high) (refcount at +0x28)
-            // Free through the inner object's vtable slot 1 when the low 10 bits of the count reach zero.
-            if ((remaining & 0x3FF) == 0)
-                ((NiRefObject*)inner)->DeleteThis();
-        }
-    } catch (...) {
-        throw;
+    // BSPointerHandle::get at self+0x50 resolves the caster object into obj.
+    BSPointerHandleManagerInterface_GetSmartPointer_676c0((unsigned*)&self->casterHandle, (char**)&obj);  // src: GUESS (low)
+    if (obj) {
+        char* inner = (char*)&obj->handleRefObject;  // src: GUESS (low) (object at +0x20 has a vtable)
+        long remaining = _InterlockedExchangeAdd((volatile long*)&obj->refCount, -1) - 1;  // src: GUESS (high) (refcount at +0x28)
+        // Free through the inner object's vtable slot 1 when the low 10 bits of the count reach zero.
+        if ((remaining & 0x3FF) == 0)
+            ((NiRefObject*)inner)->DeleteThis();
     }
     return obj;  // src: GUESS (low)
 }
@@ -329,15 +325,11 @@ Struct_1405d8d90* NonActorMagicCaster::Construct_1405d8d90(TESObjectREFR* owner 
 void** NonActorMagicCaster::Destruct_1405d8e10() {
     SKD_FN(1405d8e10);
     Struct_1405d8d20* const self_ = (Struct_1405d8d20*)this;
-    try {
-        *(void**)this = NonActorMagicCaster_vftable;
-        self_->magicCaster = NonActorMagicCaster_vftable_MagicCaster;
-        ((void (*)(void* a, TESObjectREFR* b))NonActorMagicCaster_RemoveTargetRef)((*(void**)&NonActorMagicCaster_Manager_pInstance), (TESObjectREFR*)self_->unk58);
-        ((void (*)(MagicCaster* p))MagicCaster_dtor_ca050)(&static_cast<MagicCaster&>(*this));
-        *(void**)this = BSExtraData_vftable;
-    } catch (...) {
-        throw;
-    }
+    *(void**)this = NonActorMagicCaster_vftable;
+    self_->magicCaster = NonActorMagicCaster_vftable_MagicCaster;
+    ((void (*)(void* a, TESObjectREFR* b))NonActorMagicCaster_RemoveTargetRef)((*(void**)&NonActorMagicCaster_Manager_pInstance), (TESObjectREFR*)self_->unk58);
+    ((void (*)(MagicCaster* p))MagicCaster_dtor_ca050)(&static_cast<MagicCaster&>(*this));
+    *(void**)this = BSExtraData_vftable;
     return (void**)BSExtraData_vftable;
 }
 

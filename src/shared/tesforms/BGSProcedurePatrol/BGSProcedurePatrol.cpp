@@ -1748,35 +1748,31 @@ void BGSProcedurePatrol::StartTravelToRef(Struct_1404797c0* context, bool mayRid
 // sub_14047a480  name: BGSProcedurePatrol::StartAtRefBehavior  // src: FO4_PDB (order: between 1404799e0 and 14047a550; bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 178, here 190)
 __int64 BGSProcedurePatrol::StartAtRefBehavior(Struct_1404797c0* args /* src: GUESS (medium) */) {
     SKD_FN(14047a480);
-    try {
-        BGSProcedurePatrolExecState* state = (BGSProcedurePatrolExecState*)args->execState;  // src: GUESS (low)
-        __int64 slot = (long long)args->params;  // src: GUESS (medium) pointer to object pointer, returned
-        Actor* obj = (Actor*)(*(__int64*)slot);  // src: GUESS (medium)
-        AIProcess* subObj = obj->currentProcess;  // src: GUESS (medium)
-        if (subObj) {
-            *(unsigned int*)&((Struct_14047b5c0*)state->patrolData)->waitedTime = 0;
-            ((Struct_14047b5c0*)state->patrolData)->unk08 = 3;
-            Actor_ClearLookAtTarget(obj);  // retail 0x14047a49b: rcx = *a2[0] (still live)
-            unsigned queryHandle;  // src: GUESS (medium)
-            PatrolActorPackageData_GetCurrentReference(state->patrolData, &queryHandle);
-            // known: BSPointerHandle::GetAndInvalidate
-            Struct_14047a480_found* found = 0;  // src: GUESS (medium)
-            BSPointerHandleManagerInterface_GetSmartPointer(&queryHandle, (char**)&found);
-            Struct_14047a480_found* queryResult = found;  // src: GUESS (low)
-            // reset the sub-object when the lookup fails or the result is not type 0x2f
-            if (!found || (slot = found->baseObject, ((TESForm*)slot)->formType != 0x2f))
-                AIProcess_SetIdleTimer((char*)subObj, 0.0f);
-            if (queryResult) {
-                // drop the reference taken by the query; free when the count reaches zero
-                long prevRefCount = _InterlockedExchangeAdd((volatile long*)&queryResult->refCount, -1);  // src: GUESS (medium)
-                if (((prevRefCount - 1) & 0x3ff) == 0)
-                    ((NiRefObject*)&queryResult->handleRefObject)->DeleteThis();
-            }
+    BGSProcedurePatrolExecState* state = (BGSProcedurePatrolExecState*)args->execState;  // src: GUESS (low)
+    __int64 slot = (long long)args->params;  // src: GUESS (medium) pointer to object pointer, returned
+    Actor* obj = (Actor*)(*(__int64*)slot);  // src: GUESS (medium)
+    AIProcess* subObj = obj->currentProcess;  // src: GUESS (medium)
+    if (subObj) {
+        *(unsigned int*)&((Struct_14047b5c0*)state->patrolData)->waitedTime = 0;
+        ((Struct_14047b5c0*)state->patrolData)->unk08 = 3;
+        Actor_ClearLookAtTarget(obj);  // retail 0x14047a49b: rcx = *a2[0] (still live)
+        unsigned queryHandle;  // src: GUESS (medium)
+        PatrolActorPackageData_GetCurrentReference(state->patrolData, &queryHandle);
+        // known: BSPointerHandle::GetAndInvalidate
+        Struct_14047a480_found* found = 0;  // src: GUESS (medium)
+        BSPointerHandleManagerInterface_GetSmartPointer(&queryHandle, (char**)&found);
+        Struct_14047a480_found* queryResult = found;  // src: GUESS (low)
+        // reset the sub-object when the lookup fails or the result is not type 0x2f
+        if (!found || (slot = found->baseObject, ((TESForm*)slot)->formType != 0x2f))
+            AIProcess_SetIdleTimer((char*)subObj, 0.0f);
+        if (queryResult) {
+            // drop the reference taken by the query; free when the count reaches zero
+            long prevRefCount = _InterlockedExchangeAdd((volatile long*)&queryResult->refCount, -1);  // src: GUESS (medium)
+            if (((prevRefCount - 1) & 0x3ff) == 0)
+                ((NiRefObject*)&queryResult->handleRefObject)->DeleteThis();
         }
-        return slot;  // src: GUESS (low)
-    } catch (...) {
-        throw;
     }
+    return slot;  // src: GUESS (low)
 }
 
 // sub_14047ac50  name: BGSProcedurePatrol::ProcessLow  // src: FO4_PDB (order: between 14047a550 and 14047be40; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 566, here 538)

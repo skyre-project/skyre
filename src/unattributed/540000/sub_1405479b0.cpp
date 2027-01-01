@@ -25,16 +25,12 @@ static_assert(sizeof(Struct_1405479b0_self) == 0x40, "Struct_1405479b0_self layo
 
 extern "C" char AnimationSystemUtils_GetClipInfoFromEvent(void* self, int a2, void* a3, void* outArr);  // 140547a50
 
-extern "C" unsigned char sub_1405479b0(Struct_1405479b0_self* self /* src: GUESS (medium) */, long long event /* src: GUESS (medium) */, clib::BSScrapArray<void>* clipInfo /* src: GUESS (medium) */) {
+extern "C" unsigned char sub_1405479b0(Struct_1405479b0_self* self /* src: GUESS (medium) */, long long event /* src: GUESS (medium) */, clib::BSScrapArray<void>* clipInfo /* src: GUESS (medium) */) throw(...) {
     unsigned char result = 0;  // src: GUESS (medium)
     long long refObj = 0;  // src: GUESS (medium)
-    try {
-        (*(void (**)(void*, long long*))(self->graphHolder)->unk10)(&self->graphHolder, &refObj);
-        if (refObj) {
-            result = AnimationSystemUtils_GetClipInfoFromEvent((void*)refObj, -1, (void*)event, clipInfo);
-        }
-    } catch (...) {
-        throw;
+    (*(void (**)(void*, long long*))(self->graphHolder)->unk10)(&self->graphHolder, &refObj);
+    if (refObj) {
+        result = AnimationSystemUtils_GetClipInfoFromEvent((void*)refObj, -1, (void*)event, clipInfo);
     }
     // Drop the reference taken above; destroy the object when this was the last one.
     if (refObj && _InterlockedExchangeAdd((volatile long*)(refObj + 8), -1) == 1)

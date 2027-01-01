@@ -212,28 +212,24 @@ BSFaceGenMorphDataHead* BSFaceGenMorphDataHead::Construct(char* morphSrc /* src:
 // sub_1404382f0  name: BSFaceGenMorphDataHead::~BSFaceGenMorphDataHead  // src: LE_MAP (??1BSFaceGenMorphDataHead@@UAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 void* BSFaceGenMorphDataHead::Destruct() {
     SKD_FN(1404382f0);
-    try {
-        *(void**)this = BSFaceGenMorphDataHead_vftable;
-        char* child = (char*)&this->dynamicMorphs.capacity;  // src: GUESS (medium) pointer at +0x58, used if +0x50 is non-negative
-        if (*(int*)&this->dynamicMorphs.data >= 0)
-            child = *(char**)&this->dynamicMorphs.capacity;
-        char* baseObj;  // src: GUESS (medium) NiRefObject base subobject at +0x60
-        if (child) {
-            // release the owned child buffer (ReleaseOwnedBuffer), then clear its count slot
-            BSTSmallArrayHeapAllocatorCore_Deallocate((int*)&this->dynamicMorphs);
-            baseObj = (char*)&this->dynamicMorphs.size;
-            this->dynamicMorphs.size = 0;
-        } else {
-            baseObj = (char*)&this->dynamicMorphs.size;
-        }
-        // NiRefObject base destructor
-        BSTArrayBase_dtor_e0ca0(baseObj);
-        *(void**)this = NiRefObject_vftable;
-        _InterlockedDecrement(&(*(long*)&NiRefObject_ms_uiObjects));
-        return NiRefObject_vftable;
-    } catch (...) {
-        throw;
+    *(void**)this = BSFaceGenMorphDataHead_vftable;
+    char* child = (char*)&this->dynamicMorphs.capacity;  // src: GUESS (medium) pointer at +0x58, used if +0x50 is non-negative
+    if (*(int*)&this->dynamicMorphs.data >= 0)
+        child = *(char**)&this->dynamicMorphs.capacity;
+    char* baseObj;  // src: GUESS (medium) NiRefObject base subobject at +0x60
+    if (child) {
+        // release the owned child buffer (ReleaseOwnedBuffer), then clear its count slot
+        BSTSmallArrayHeapAllocatorCore_Deallocate((int*)&this->dynamicMorphs);
+        baseObj = (char*)&this->dynamicMorphs.size;
+        this->dynamicMorphs.size = 0;
+    } else {
+        baseObj = (char*)&this->dynamicMorphs.size;
     }
+    // NiRefObject base destructor
+    BSTArrayBase_dtor_e0ca0(baseObj);
+    *(void**)this = NiRefObject_vftable;
+    _InterlockedDecrement(&(*(long*)&NiRefObject_ms_uiObjects));
+    return NiRefObject_vftable;
 }
 
 // sub_140438730  name: BSFaceGenMorphDataHead::GetDynamicMorph  // src: FO4_PDB (?GetDynamicMorph@BSFaceGenMorphDataHead@@AEBAPEBUFffTriMorphS@@AEAVAccessor@CompactingStore@@AEBVBSFixedString@@@Z, matched within its source file (tools: small pool), confidence: medium: score 17.9, gap 8.3)
@@ -298,25 +294,21 @@ struct ObjectFree_140438fc0 {
 // body: MUDCRAB (unmapped/support/BSFaceGenMorphDataHead_438fc0.cpp)
 BSFaceGenMorphDataHead* BSFaceGenMorphDataHead::DeletingDtor(unsigned int flags /* src: GUESS (medium) free-memory bit of the deleting dtor */) {
     SKD_FN(140438fc0);
-    try {
-        *(void**)this = BSFaceGenMorphDataHead_vftable;
-        // the morph array member goes first: its block is released, then the count is cleared
-        SmallArray_140438fc0* arr = (SmallArray_140438fc0*)&this->dynamicMorphs;
-        if (arr->Data() != nullptr) {
-            { BlockRelease_140438fc0 release{arr}; }
-            arr->count = 0;
-        }
-        // then the count part is destroyed by its base destructor
-        { CountBaseDtor_140438fc0 countBase{arr}; }
-        *(void**)this = NiRefObject_vftable;
-        _InterlockedDecrement(&(*(long*)&NiRefObject_ms_uiObjects));
-        if (flags & 1) {
-            ObjectFree_140438fc0 objectFree{this};
-        }
-        return this;
-    } catch (...) {
-        throw;
+    *(void**)this = BSFaceGenMorphDataHead_vftable;
+    // the morph array member goes first: its block is released, then the count is cleared
+    SmallArray_140438fc0* arr = (SmallArray_140438fc0*)&this->dynamicMorphs;
+    if (arr->Data() != nullptr) {
+        { BlockRelease_140438fc0 release{arr}; }
+        arr->count = 0;
     }
+    // then the count part is destroyed by its base destructor
+    { CountBaseDtor_140438fc0 countBase{arr}; }
+    *(void**)this = NiRefObject_vftable;
+    _InterlockedDecrement(&(*(long*)&NiRefObject_ms_uiObjects));
+    if (flags & 1) {
+        ObjectFree_140438fc0 objectFree{this};
+    }
+    return this;
 }
 
 // sub_1404384a0  name: BSFaceGenMorphDataHead::ApplyDynamicMorph  // src: LE_MAP (?ApplyDynamicMorph@BSFaceGenMorphDataHead@@QBE_NABVBSFixedString@@PAVNiTriBasedGeom@@M_N@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)

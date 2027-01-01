@@ -258,16 +258,12 @@ extern "C" int DAT_1420a8540;
 Struct_1407b6cb0* Crime::Construct_1407b6cb0() {
     SKD_FN(1407b6cb0);
     Struct_1407b6cb0* self = (Struct_1407b6cb0*)this;
-    try {
-        self->unk08 = 0;
-        Struct_1407b6cb0_subobj28* subobj28 = (Struct_1407b6cb0_subobj28*)&self->unk28[0];  // src: GUESS (low)
-        BSTArrayHeapAllocator_ctor(subobj28);
-        BSTArrayBase_ctor(&subobj28->handleCount);
-        self->crimeTimeStamp = 0xFF7FFFFFu;
-        BSReadWriteLock_ctor(&self->_pad_6C);
-    } catch (...) {
-        throw;
-    }
+    self->unk08 = 0;
+    Struct_1407b6cb0_subobj28* subobj28 = (Struct_1407b6cb0_subobj28*)&self->unk28[0];  // src: GUESS (low)
+    BSTArrayHeapAllocator_ctor(subobj28);
+    BSTArrayBase_ctor(&subobj28->handleCount);
+    self->crimeTimeStamp = 0xFF7FFFFFu;
+    BSReadWriteLock_ctor(&self->_pad_6C);
     *(unsigned*)self = 0;
     self->ecrime = 0xFFFFFFFFu;
     self->unk08 = 0;

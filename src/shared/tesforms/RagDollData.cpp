@@ -480,14 +480,10 @@ extern "C" float DAT_14331c45c;
 void RagDollData::Destruct_14024b110() {
     SKD_FN(14024b110);
     RagDollData* self /* src: GUESS (medium) */ = this;
-    try {
-        Opaque_14024b110_ownedBuffer* ownedBuffer = (Opaque_14024b110_ownedBuffer*)self->boneArray;  // src: GUESS (medium)
-        MemoryManager::Instance().Deallocate(ownedBuffer, false);
-        *(char*)self = 0;
-        self->boneArray = 0;
-    } catch (...) {
-        throw;
-    }
+    Opaque_14024b110_ownedBuffer* ownedBuffer = (Opaque_14024b110_ownedBuffer*)self->boneArray;  // src: GUESS (medium)
+    MemoryManager::Instance().Deallocate(ownedBuffer, false);
+    *(char*)self = 0;
+    self->boneArray = 0;
 }
 
 // sub_14024b180  name: RagDollData::Load  // src: LE_MAP (?Load@RagDollData@@QAE_NPAVTESFile@@@Z, Diaphora SE-LE pick (sharded run), its LE name = the FO4 name (exact key); FO4 side agrees: Diaphora SE-FO4 run 2)

@@ -1855,106 +1855,102 @@ void* TESNPC::BuildFaceTintEntries(clib::BSTArray<void>* outList /* src: GUESS (
     SKD_FN(1403c8870);
     TESNPC* const self = this;
     Struct_1403c8870_entry_1403c8870* result = 0;
-    try {
-        unsigned i;
-        char* raceSlots;  // src: GUESS (medium)
-        char* race2;  // src: GUESS (low)
-        Struct_1403c8870_slotEntry* slotEntry;  // src: GUESS (medium)
-        Struct_1403c8870_entryTable* entryTable;  // src: GUESS (medium)
-        Struct_1403c8870_src* src;  // src: GUESS (medium)
-        Struct_1403c8870_alloc* alloc;  // src: GUESS (medium)
-        Struct_1403c8870_rec* rec;  // src: GUESS (medium)
-        Struct_1403c8870_layer* layer;  // src: GUESS (low)
-        clib::BSTArray<void*>* layers;  // src: GUESS (medium)
-        Struct_1403c8870_layer* prevLayer;  // src: GUESS (low)
-        Struct_1403c8870_entry_1403c8870* entry;  // src: GUESS (medium)
-        unsigned layerIdx;  // src: GUESS (low)
-        unsigned level;  // src: GUESS (low)
-        float magnitude;  // src: GUESS (low)
-        unsigned slot;  // src: GUESS (low)
-        void* allocArgs[3];  // src: GUESS (low)
-        float scale;  // src: GUESS (medium)
+    unsigned i;
+    char* raceSlots;  // src: GUESS (medium)
+    char* race2;  // src: GUESS (low)
+    Struct_1403c8870_slotEntry* slotEntry;  // src: GUESS (medium)
+    Struct_1403c8870_entryTable* entryTable;  // src: GUESS (medium)
+    Struct_1403c8870_src* src;  // src: GUESS (medium)
+    Struct_1403c8870_alloc* alloc;  // src: GUESS (medium)
+    Struct_1403c8870_rec* rec;  // src: GUESS (medium)
+    Struct_1403c8870_layer* layer;  // src: GUESS (low)
+    clib::BSTArray<void*>* layers;  // src: GUESS (medium)
+    Struct_1403c8870_layer* prevLayer;  // src: GUESS (low)
+    Struct_1403c8870_entry_1403c8870* entry;  // src: GUESS (medium)
+    unsigned layerIdx;  // src: GUESS (low)
+    unsigned level;  // src: GUESS (low)
+    float magnitude;  // src: GUESS (low)
+    unsigned slot;  // src: GUESS (low)
+    void* allocArgs[3];  // src: GUESS (low)
+    float scale;  // src: GUESS (medium)
 
-        if (outList->data) {
-            BSTArrayHeapAllocator_Deallocate((void**)outList);
-            outList->size = 0;
-        }
-        if (self->race) {
-            scale = *(float*)kFloat_0p01_copy3;
-            for (i = 0;; ++i) {
-                raceSlots = (char*)self->race;
-                entry = (Struct_1403c8870_entry_1403c8870*)*(char**)(raceSlots + 8LL * (long long)::TESActorBase_GetSex((char*)this) + 0x4a8);
-                result = entry;
-                if (!entry)
-                    break;
-                entry = entry->tintData;
-                result = entry;
-                if (!entry || i >= entry->count)
-                    break;
-                race2 = (char*)self->race;
-                slotEntry = (Struct_1403c8870_slotEntry*)*(char**)(race2 + 8LL * (long long)::TESActorBase_GetSex((char*)this) + 0x4a8);
-                if (slotEntry) {
-                    entryTable = (Struct_1403c8870_entryTable*)slotEntry->entryTable;
-                    if (entryTable) {
-                        if (i < entryTable->count) {
-                            src = (Struct_1403c8870_src*)((char**)entryTable->entries)[i];
-                            if (src) {
-                                alloc = (Struct_1403c8870_alloc*)MemoryManager::Instance().Allocate(0x18, 0, 0);
-                                rec = (Struct_1403c8870_rec*)alloc;
-                                if (alloc) {
-                                    alloc->texture = 0;
-                                    alloc->level = -1;
-                                    *(unsigned long long*)((Struct_1403c8870_alloc_2*)alloc)->unk0C = 0;
-                                } else {
-                                    rec = 0;
-                                }
-                                rec->texture = &src->texture;
-                                rec->layerType = (unsigned char)src->layerType;
-                                layer = 0;
-                                layers = (clib::BSTArray<void*>*)self->tintLayers;
-                                if (layers) {
-                                    layerIdx = 0;
-                                    while (1) {
-                                        prevLayer = layer;
-                                        if (layerIdx >= layers->size)
-                                            break;
-                                        layer = (Struct_1403c8870_layer*)((char**)layers->data)[layerIdx];
-                                        if (layer->tintIndex != src->tintIndex)
-                                            layer = prevLayer;
-                                        ++layerIdx;
-                                        if (layer) {
-                                            rec->magnitude = (float)(signed char)layer->intensity * scale;
-                                            rec->level = layer->color;
-                                            goto LABEL_30;
-                                        }
+    if (outList->data) {
+        BSTArrayHeapAllocator_Deallocate((void**)outList);
+        outList->size = 0;
+    }
+    if (self->race) {
+        scale = *(float*)kFloat_0p01_copy3;
+        for (i = 0;; ++i) {
+            raceSlots = (char*)self->race;
+            entry = (Struct_1403c8870_entry_1403c8870*)*(char**)(raceSlots + 8LL * (long long)::TESActorBase_GetSex((char*)this) + 0x4a8);
+            result = entry;
+            if (!entry)
+                break;
+            entry = entry->tintData;
+            result = entry;
+            if (!entry || i >= entry->count)
+                break;
+            race2 = (char*)self->race;
+            slotEntry = (Struct_1403c8870_slotEntry*)*(char**)(race2 + 8LL * (long long)::TESActorBase_GetSex((char*)this) + 0x4a8);
+            if (slotEntry) {
+                entryTable = (Struct_1403c8870_entryTable*)slotEntry->entryTable;
+                if (entryTable) {
+                    if (i < entryTable->count) {
+                        src = (Struct_1403c8870_src*)((char**)entryTable->entries)[i];
+                        if (src) {
+                            alloc = (Struct_1403c8870_alloc*)MemoryManager::Instance().Allocate(0x18, 0, 0);
+                            rec = (Struct_1403c8870_rec*)alloc;
+                            if (alloc) {
+                                alloc->texture = 0;
+                                alloc->level = -1;
+                                *(unsigned long long*)((Struct_1403c8870_alloc_2*)alloc)->unk0C = 0;
+                            } else {
+                                rec = 0;
+                            }
+                            rec->texture = &src->texture;
+                            rec->layerType = (unsigned char)src->layerType;
+                            layer = 0;
+                            layers = (clib::BSTArray<void*>*)self->tintLayers;
+                            if (layers) {
+                                layerIdx = 0;
+                                while (1) {
+                                    prevLayer = layer;
+                                    if (layerIdx >= layers->size)
+                                        break;
+                                    layer = (Struct_1403c8870_layer*)((char**)layers->data)[layerIdx];
+                                    if (layer->tintIndex != src->tintIndex)
+                                        layer = prevLayer;
+                                    ++layerIdx;
+                                    if (layer) {
+                                        rec->magnitude = (float)(signed char)layer->intensity * scale;
+                                        rec->level = layer->color;
+                                        goto LABEL_30;
                                     }
                                 }
-                                {
-                                    Struct_1403c8870_info_1403c8870* info = src->info;  // src: GUESS (low)
-                                    if (info)
-                                        level = info->level;
-                                    else
-                                        level = 0xFFFFFFFFu;
-                                    rec->level = level;
-                                    magnitude = RaceTintingTemplateEntry_GetDefaultTintingValue((char*)src);
-                                    rec->magnitude = magnitude;
-                                }
-                            LABEL_30:
-                                allocArgs[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-                                allocArgs[1] = outList;
-                                slot = BSTArrayBase_AddUninitialized(&outList->size, allocArgs,
-                                                                     outList->capacity, 8);
-                                allocArgs[0] = BSTArrayBase_IAllocatorFunctor_vftable;
-                                if (slot != 0xFFFFFFFFu)
-                                    ((void**)outList->data)[slot] = rec;
                             }
+                            {
+                                Struct_1403c8870_info_1403c8870* info = src->info;  // src: GUESS (low)
+                                if (info)
+                                    level = info->level;
+                                else
+                                    level = 0xFFFFFFFFu;
+                                rec->level = level;
+                                magnitude = RaceTintingTemplateEntry_GetDefaultTintingValue((char*)src);
+                                rec->magnitude = magnitude;
+                            }
+                        LABEL_30:
+                            allocArgs[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+                            allocArgs[1] = outList;
+                            slot = BSTArrayBase_AddUninitialized(&outList->size, allocArgs,
+                                                                 outList->capacity, 8);
+                            allocArgs[0] = BSTArrayBase_IAllocatorFunctor_vftable;
+                            if (slot != 0xFFFFFFFFu)
+                                ((void**)outList->data)[slot] = rec;
                         }
                     }
                 }
             }
         }
-    } catch (...) {
-        throw;
     }
     return result;
 }
@@ -1993,28 +1989,24 @@ TESForm* TESNPC::ComputePackage(Actor* matchArg /* src: GUESS (low) */, BGSListF
 // Checks a form's path/extension (byte at +0x1A == 0x2B selects the alternate path), writes into a2, returns success.
 bool TESNPC::GetHavokModelPath(char* outPath /* src: GUESS (medium) */) {
     SKD_FN(1405491e0);
-    try {
-        if (((char*)this)[0x1a] != 0x2b) {
-            Buf buf;  // src: GUESS (medium) scratch buffer for the second SStr out
-            const char* path = TESModel_GetModel_eb3f0(this);  // src: GUESS (medium)
-            unsigned char fallback = 0;  // src: GUESS (low) always zero, so the return is false
-            buf.v9 = 0;
-            buf.v10 = 0;
-            if (SplitPathExtension(path, (SStr*)outPath, (SStr*)buf.v8)) {
-                BSString_Append_bacf0(outPath, ".hkx");
-                return true;
-            }
-            return fallback != 0;
-        } else {
-            char* hkxPath = nullptr;  // src: GUESS (medium)
-            TESNPC_GetBehaviorGraphName(this, &hkxPath);
-            BSString_Assign_9ebc0(outPath, hkxPath, 0);
-            bool ok = (unsigned int)BSFixedString_length(&hkxPath) != 0;  // src: GUESS (high)
-            ((void (*)(char* const* self))BSFixedString_Release)(&hkxPath);
-            return ok;  // src: GUESS (low)
+    if (((char*)this)[0x1a] != 0x2b) {
+        Buf buf;  // src: GUESS (medium) scratch buffer for the second SStr out
+        const char* path = TESModel_GetModel_eb3f0(this);  // src: GUESS (medium)
+        unsigned char fallback = 0;  // src: GUESS (low) always zero, so the return is false
+        buf.v9 = 0;
+        buf.v10 = 0;
+        if (SplitPathExtension(path, (SStr*)outPath, (SStr*)buf.v8)) {
+            BSString_Append_bacf0(outPath, ".hkx");
+            return true;
         }
-    } catch (...) {
-        throw;
+        return fallback != 0;
+    } else {
+        char* hkxPath = nullptr;  // src: GUESS (medium)
+        TESNPC_GetBehaviorGraphName(this, &hkxPath);
+        BSString_Assign_9ebc0(outPath, hkxPath, 0);
+        bool ok = (unsigned int)BSFixedString_length(&hkxPath) != 0;  // src: GUESS (high)
+        ((void (*)(char* const* self))BSFixedString_Release)(&hkxPath);
+        return ok;  // src: GUESS (low)
     }
 }
 
@@ -2023,26 +2015,22 @@ bool TESNPC::GetHavokModelPath(char* outPath /* src: GUESS (medium) */) {
 // static
 long long TESNPC::GetDefaultNPC() {
     SKD_FN(1403c9110);
-    try {
-        if (TESNPC_pDefaultNPC)
-            return (long long)TESNPC_pDefaultNPC;
-        TESNPC* npcObj = (TESNPC*)MemoryManager::Instance().Allocate(0x268, 0, 0);  // src: GUESS (medium)
-        if (npcObj)
-            npcObj = TESNPC_ctor(npcObj);
-        TESNPC_pDefaultNPC = npcObj;
-        ((TESForm*)((TESObjectREFR*)npcObj))->SetTemporary();
-        TESRace* raceForm = TESDataHandler_GetFormOfTypeAtIndex(g_pTESDataHandler, 0xe, 0);  // src: GUESS (low)
-        // store into NPC race slot (+0x158)
-        ((TESNPC*)TESNPC_pDefaultNPC)->race = raceForm;
-        TESRace* classForm = TESDataHandler_GetFormOfTypeAtIndex(g_pTESDataHandler, 0xa, 0);  // src: GUESS (medium)
-        TESNPC* npc = (TESNPC*)TESNPC_pDefaultNPC;  // src: GUESS (high)
-        // store into NPC class slot (+0x1C0)
-        npc->npcClass = (TESClass*)classForm;
-        npc->AddChange(0x400);
+    if (TESNPC_pDefaultNPC)
         return (long long)TESNPC_pDefaultNPC;
-    } catch (...) {
-        throw;
-    }
+    TESNPC* npcObj = (TESNPC*)MemoryManager::Instance().Allocate(0x268, 0, 0);  // src: GUESS (medium)
+    if (npcObj)
+        npcObj = TESNPC_ctor(npcObj);
+    TESNPC_pDefaultNPC = npcObj;
+    ((TESForm*)((TESObjectREFR*)npcObj))->SetTemporary();
+    TESRace* raceForm = TESDataHandler_GetFormOfTypeAtIndex(g_pTESDataHandler, 0xe, 0);  // src: GUESS (low)
+    // store into NPC race slot (+0x158)
+    ((TESNPC*)TESNPC_pDefaultNPC)->race = raceForm;
+    TESRace* classForm = TESDataHandler_GetFormOfTypeAtIndex(g_pTESDataHandler, 0xa, 0);  // src: GUESS (medium)
+    TESNPC* npc = (TESNPC*)TESNPC_pDefaultNPC;  // src: GUESS (high)
+    // store into NPC class slot (+0x1C0)
+    npc->npcClass = (TESClass*)classForm;
+    npc->AddChange(0x400);
+    return (long long)TESNPC_pDefaultNPC;
 }
 
 // sub_1403bed50  name: TESNPC::HasFamilyRelationship  // src: FO4_PDB (TESNPC::HasFamilyRelationship, Diaphora partial match (Same nodes, edges, loops and strongly connected components, ratio 0.787), agrees with candidate rank 1)
@@ -2202,16 +2190,12 @@ __int64 TESNPC::ClearHeadParts_1403c58e0(void* formSlot__p, int* countSlot /* sr
     Struct_1403c58e0_formSlot* formSlot /* src: GUESS (medium) */ = (Struct_1403c58e0_formSlot*)formSlot__p;
     s64 result;  // src: GUESS (low)
     Opaque_1403c58e0_obj* obj = (Opaque_1403c58e0_obj*)formSlot->headParts;  // src: GUESS (medium)
-    try {
-        if (obj) {
-            // one-time MM init guard; state 2 means already initialised
-            MemoryManager::Instance().Deallocate(obj, false);
-            formSlot->headParts = 0;
-            *countSlot = 0;
-            return 0;
-        }
-    } catch (...) {
-        throw;
+    if (obj) {
+        // one-time MM init guard; state 2 means already initialised
+        MemoryManager::Instance().Deallocate(obj, false);
+        formSlot->headParts = 0;
+        *countSlot = 0;
+        return 0;
     }
     return result;
 }

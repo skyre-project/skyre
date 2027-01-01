@@ -19,12 +19,8 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 // sub_140665270  name: MemoryManagerFile::MemoryManagerFile  // src: LE_MAP (??0MemoryManagerFile@@QAE@PBD@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 MemoryManagerFile* MemoryManagerFile::Construct(void* heap /* src: GUESS (low) */) {
     SKD_FN(140665270);
-    try {
-        *((void**)this) = MemoryManagerFile_vftable;
-        BSSystemFile_ctor_bfd70((char*)this + 8, heap, (void*)1, (void*)2, false, nullptr);
-    } catch (...) {
-        throw;
-    }
+    *((void**)this) = MemoryManagerFile_vftable;
+    BSSystemFile_ctor_bfd70((char*)this + 8, heap, (void*)1, (void*)2, false, nullptr);
     return this;
 }
 

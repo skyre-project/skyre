@@ -575,45 +575,41 @@ __forceinline SyncEntry* GetEnd(char* a1) {
 // BGSSynchronizedAnimationInstance dtor: release refs, clear arrays, set base vtable.
 void** BGSSynchronizedAnimationInstance::Destruct() {
     SKD_FN(14054cfb0);
-    try {
-        (*(void**)this) = BGSSynchronizedAnimationInstance_vftable;
-        for (unsigned i = 0; i < this->allSceneCharactersSize; ++i) {
-            char* arr = (char*)&this->characterHandles;  // src: GUESS (low)
-            if (this->characterHandlesCapacity >= 0)
-                arr = (char*)this->characterHandles;
-            char* handle = 0;  // src: GUESS (low)
-            BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)(arr + 4 * i), (TESObjectREFR**)&handle);
-            Struct_14054cfb0_obj* obj = (Struct_14054cfb0_obj*)handle;  // src: GUESS (medium)
-            if (obj) {
-                Struct_14054cfb0_target* target = 0;  // src: GUESS (low)
-                if (obj->formType == 0x3E)
-                    target = (Struct_14054cfb0_target*)obj;
-                if (target)
-                    target->boolFlags &= 0xff7fffffu;
-            }
-            if (obj && ((_InterlockedExchangeAdd((volatile long*)((Struct_14054cfb0_obj_2*)obj)->refCount, -1) - 1) & 0x3FF) == 0)
-                ((NiRefObject*)&obj->handleRefObject)->DeleteThis();
-        }
-        char* entries78 = (char*)&this->characterHandles;  // src: GUESS (low)
+    (*(void**)this) = BGSSynchronizedAnimationInstance_vftable;
+    for (unsigned i = 0; i < this->allSceneCharactersSize; ++i) {
+        char* arr = (char*)&this->characterHandles;  // src: GUESS (low)
         if (this->characterHandlesCapacity >= 0)
-            entries78 = (char*)this->characterHandles;
-        if (entries78) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&this->characterHandlesCapacity);
-            this->allSceneCharactersSize = 0;
+            arr = (char*)this->characterHandles;
+        char* handle = 0;  // src: GUESS (low)
+        BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)(arr + 4 * i), (TESObjectREFR**)&handle);
+        Struct_14054cfb0_obj* obj = (Struct_14054cfb0_obj*)handle;  // src: GUESS (medium)
+        if (obj) {
+            Struct_14054cfb0_target* target = 0;  // src: GUESS (low)
+            if (obj->formType == 0x3E)
+                target = (Struct_14054cfb0_target*)obj;
+            if (target)
+                target->boolFlags &= 0xff7fffffu;
         }
-        BSTArrayBase_dtor_e0ca0();
-        char* entries20 = (char*)&this->charactersData;  // src: GUESS (low)
-        if (this->charactersCapacity >= 0)
-            entries20 = (char*)this->charactersData;
-        if (entries20) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&this->charactersCapacity);
-            this->characters.size = 0;
-        }
-        BSTArrayBase_dtor_e0ca0();
-        (*(void**)this) = hkBaseObject_vftable;
-    } catch (...) {
-        throw;
+        if (obj && ((_InterlockedExchangeAdd((volatile long*)((Struct_14054cfb0_obj_2*)obj)->refCount, -1) - 1) & 0x3FF) == 0)
+            ((NiRefObject*)&obj->handleRefObject)->DeleteThis();
     }
+    char* entries78 = (char*)&this->characterHandles;  // src: GUESS (low)
+    if (this->characterHandlesCapacity >= 0)
+        entries78 = (char*)this->characterHandles;
+    if (entries78) {
+        BSTSmallArrayHeapAllocatorCore_Deallocate(&this->characterHandlesCapacity);
+        this->allSceneCharactersSize = 0;
+    }
+    BSTArrayBase_dtor_e0ca0();
+    char* entries20 = (char*)&this->charactersData;  // src: GUESS (low)
+    if (this->charactersCapacity >= 0)
+        entries20 = (char*)this->charactersData;
+    if (entries20) {
+        BSTSmallArrayHeapAllocatorCore_Deallocate(&this->charactersCapacity);
+        this->characters.size = 0;
+    }
+    BSTArrayBase_dtor_e0ca0();
+    (*(void**)this) = hkBaseObject_vftable;
     return (void**)hkBaseObject_vftable;
 }
 

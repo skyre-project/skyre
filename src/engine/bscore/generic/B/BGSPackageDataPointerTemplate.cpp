@@ -199,28 +199,24 @@ BGSPackageDataPointerTemplate* BGSPackageDataPointerTemplate::DeletingDtor(unsig
 // sub_1404537c0: RTTI-checked replace of a->+0x10 with a fresh 0x18-byte object wrapping a type-cast payload.
 long long BGSPackageDataPointerTemplate::Assign(char* source /* src: GUESS (low) */) {
     SKD_FN(1404537c0);
-    try {
-        char* wrapper = 0;  // src: GUESS (low) new 0x18-byte object, null until allocated
-        Struct_14044f630* casted = (Struct_14044f630*)RTDynamicCast_a97da(source, 0, desc_1420ee670, desc_1420eeb50, 0);  // src: GUESS (medium) RTTI cast result
-        if (casted) {
-            Opaque_1404537c0_payload* payload = (Opaque_1404537c0_payload*)casted->unk18;  // src: GUESS (medium) cast payload
-            if (payload) {
-                Opaque_1404537c0_oldObj* oldObj = (Opaque_1404537c0_oldObj*)((Struct_1404537c0_this*)this)->target;  // src: GUESS (medium) object being replaced
-                if (oldObj) {
-                    PackageTarget_dtor(oldObj);
-                    operator_delete_sized(oldObj, 0x18);
-                }
-                Opaque_1404537c0_mem* mem = (Opaque_1404537c0_mem*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium) raw 0x18-byte allocation
-                if (mem)
-                    wrapper = PackageTarget_ctor((char*)mem);
-                ((Struct_1404537c0_this*)this)->target = wrapper;
-                return ((long long (*)(unsigned char* dst, unsigned char* src))PackageTarget_Copy)((unsigned char*)wrapper, (unsigned char*)payload);
+    char* wrapper = 0;  // src: GUESS (low) new 0x18-byte object, null until allocated
+    Struct_14044f630* casted = (Struct_14044f630*)RTDynamicCast_a97da(source, 0, desc_1420ee670, desc_1420eeb50, 0);  // src: GUESS (medium) RTTI cast result
+    if (casted) {
+        Opaque_1404537c0_payload* payload = (Opaque_1404537c0_payload*)casted->unk18;  // src: GUESS (medium) cast payload
+        if (payload) {
+            Opaque_1404537c0_oldObj* oldObj = (Opaque_1404537c0_oldObj*)((Struct_1404537c0_this*)this)->target;  // src: GUESS (medium) object being replaced
+            if (oldObj) {
+                PackageTarget_dtor(oldObj);
+                operator_delete_sized(oldObj, 0x18);
             }
+            Opaque_1404537c0_mem* mem = (Opaque_1404537c0_mem*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium) raw 0x18-byte allocation
+            if (mem)
+                wrapper = PackageTarget_ctor((char*)mem);
+            ((Struct_1404537c0_this*)this)->target = wrapper;
+            return ((long long (*)(unsigned char* dst, unsigned char* src))PackageTarget_Copy)((unsigned char*)wrapper, (unsigned char*)payload);
         }
-        return (long long)casted;
-    } catch (...) {
-        throw;
     }
+    return (long long)casted;
 }
 
 // sub_1404538a0  name: BGSPackageDataPointerTemplate<IAITarget,PackageTarget,kPackageDataRef2TypeName>::IsNotEqual  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x4 of IPackageData; the name our header has for it from CommonLib; LE: Compare)

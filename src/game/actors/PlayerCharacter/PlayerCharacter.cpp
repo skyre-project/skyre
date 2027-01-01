@@ -4320,23 +4320,19 @@ float* PlayerCharacter::GetLookingAtLocation(float* position /* src: GUESS (medi
 // Fetches a refcounted object from this+0xB0C, releases it, then tail-dispatches via vtable slot 0x7C8 or falls back to sub_14069df00.
 char PlayerCharacter::IsInFaction(TESFaction* faction /* src: GUESS (high) */) {
     SKD_FN(14075ba60);
-    try {
-        Actor* target = 0;  // src: GUESS (low) out-pointer filled by BSPointerHandle::get
-        BSPointerHandleManagerInterface_GetSmartPointer_676c0(&this->assumedIdentity, (char**)&target);
-        Actor* obj = target;  // src: GUESS (medium) same object, re-read after the release block
-        if (target) {
-            BSHandleRefObject* base = &static_cast<BSHandleRefObject&>(*target);  // src: GUESS (medium) embedded BSHandleRefObject subobject
-            long oldCount = _InterlockedExchangeAdd((volatile long*)&target->_refCount, -1);  // src: GUESS (medium) refcount before decrement
-            if (((oldCount - 1) & 0x3FF) == 0)
-                base->DeleteThis();  // src: COMMONLIB (NiRefObject::DeleteThis, slot 1)
-            obj = target;
-        }
-        if (obj)
-            return obj->IsInFaction(faction);
-        return this->Actor::IsInFaction(faction);
-    } catch (...) {
-        throw;
+    Actor* target = 0;  // src: GUESS (low) out-pointer filled by BSPointerHandle::get
+    BSPointerHandleManagerInterface_GetSmartPointer_676c0(&this->assumedIdentity, (char**)&target);
+    Actor* obj = target;  // src: GUESS (medium) same object, re-read after the release block
+    if (target) {
+        BSHandleRefObject* base = &static_cast<BSHandleRefObject&>(*target);  // src: GUESS (medium) embedded BSHandleRefObject subobject
+        long oldCount = _InterlockedExchangeAdd((volatile long*)&target->_refCount, -1);  // src: GUESS (medium) refcount before decrement
+        if (((oldCount - 1) & 0x3FF) == 0)
+            base->DeleteThis();  // src: COMMONLIB (NiRefObject::DeleteThis, slot 1)
+        obj = target;
     }
+    if (obj)
+        return obj->IsInFaction(faction);
+    return this->Actor::IsInFaction(faction);
 }
 
 // sub_14075bb00  name: PlayerCharacter::ForEachPerk  // src: COMMONLIB (vtable slot 0xfa: virtual void ForEachPerk(PerkEntryVisitor& a_visitor) const)

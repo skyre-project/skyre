@@ -1577,20 +1577,16 @@ void Actor::StartFlightActionEntry() {
 // sub_1406b7260: if self+0x70 is non-null, lock-op on (list+0x18), sub_140157020(list,0xb5), then release (list+0x18) if non-null.
 void Actor::ProcessExtraDataList_1406b7260() {
     SKD_FN(1406b7260);
-    try {
-        // extraList is the Actor::extraList member at 0x70; the lock lives at +0x18 inside it (0x88 = unk88).
-        BaseExtraList* extraList = (BaseExtraList*)(&this->extraList);  // src: GUESS (medium)
-        if (extraList) {
-            clib::BSReadWriteLock* lock = &((ExtraDataList*)extraList)->_lock;  // src: COMMONLIB (ExtraDataList::_lock)
-            // BSReadWriteLock::LockForWrite
-            BSReadWriteLock_LockForWrite((volatile unsigned long*)lock);
-            extraList->RemoveExtra(0xB5);
-            if (lock)
-                // BSReadWriteLock::UnlockForWrite
-                BSReadWriteLock_UnlockForWrite((char*)lock);
-        }
-    } catch (...) {
-        throw;
+    // extraList is the Actor::extraList member at 0x70; the lock lives at +0x18 inside it (0x88 = unk88).
+    BaseExtraList* extraList = (BaseExtraList*)(&this->extraList);  // src: GUESS (medium)
+    if (extraList) {
+        clib::BSReadWriteLock* lock = &((ExtraDataList*)extraList)->_lock;  // src: COMMONLIB (ExtraDataList::_lock)
+        // BSReadWriteLock::LockForWrite
+        BSReadWriteLock_LockForWrite((volatile unsigned long*)lock);
+        extraList->RemoveExtra(0xB5);
+        if (lock)
+            // BSReadWriteLock::UnlockForWrite
+            BSReadWriteLock_UnlockForWrite((char*)lock);
     }
 }
 
@@ -1685,27 +1681,23 @@ void* Actor::dtor() {
     SKD_FN(1406ba3b0);
     TESForm* self /* src: GUESS (low) */ = this;
     unsigned int* entryCountPtr = (unsigned int*)&self->inGameFormFlags;  // src: GUESS (medium)
-    try {
-        __int64 entryArray = (long long)self->sourceFiles.array;  // src: GUESS (medium)
-        if (entryArray) {
-            unsigned int entryCount = *entryCountPtr;  // src: GUESS (medium)
-            if (entryCount) {
-                __int64* entry = (__int64*)(entryArray + 8);  // src: GUESS (medium)
-                unsigned int remaining = entryCount;  // src: GUESS (medium)
-                do {
-                    // Drop one reference per entry; the last release frees the object.
-                    __int64 refObj = *entry;  // src: GUESS (medium)
-                    if (refObj && _InterlockedExchangeAdd((volatile long*)(refObj + 8), -1) == 1)
-                        ((PolymorphicObject*)refObj)->DeletingDtor(1);
-                    entry += 2;
-                    --remaining;
-                } while (remaining);
-            }
-            ((void (*)(ScrapArray_1406ba3b0* arr))BSScrapArrayAllocator_Deallocate)((ScrapArray_1406ba3b0*)self);
-            *entryCountPtr = 0;
+    __int64 entryArray = (long long)self->sourceFiles.array;  // src: GUESS (medium)
+    if (entryArray) {
+        unsigned int entryCount = *entryCountPtr;  // src: GUESS (medium)
+        if (entryCount) {
+            __int64* entry = (__int64*)(entryArray + 8);  // src: GUESS (medium)
+            unsigned int remaining = entryCount;  // src: GUESS (medium)
+            do {
+                // Drop one reference per entry; the last release frees the object.
+                __int64 refObj = *entry;  // src: GUESS (medium)
+                if (refObj && _InterlockedExchangeAdd((volatile long*)(refObj + 8), -1) == 1)
+                    ((PolymorphicObject*)refObj)->DeletingDtor(1);
+                entry += 2;
+                --remaining;
+            } while (remaining);
         }
-    } catch (...) {
-        throw;
+        ((void (*)(ScrapArray_1406ba3b0* arr))BSScrapArrayAllocator_Deallocate)((ScrapArray_1406ba3b0*)self);
+        *entryCountPtr = 0;
     }
     return ((void* (*)(void*))BSTArrayBase_dtor_e0ca0)(entryCountPtr);
 }

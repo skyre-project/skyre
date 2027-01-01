@@ -2687,30 +2687,26 @@ void* ProcessLists::IterateMobs(unsigned* sink /* src: GUESS (low) */) {
     SKD_FN(14077ece0);
     char* self /* src: GUESS (medium) */ = (char*)this;
     Struct_14077ece0_list* list;  // src: GUESS (medium) handle list at +0x90 of the slot
-    try {
-        unsigned index = 0;  // src: GUESS (high) loop counter
-        Struct_14077ece0_slot* slot = (Struct_14077ece0_slot*)&((Struct_14077ece0_self_el*)self)[(size_t)sink[2]];  // src: GUESS (medium) per-slot record
-        list = slot->list;
-        if (list->size) {
-            do {
-                char* handles = (char*)list->handles;  // src: GUESS (medium) handle storage
-                Struct_14077ece0_ref* ref = 0;  // src: GUESS (medium) resolved object
-                // resolve handle (BSPointerHandle::get)
-                BSPointerHandleManagerInterface_GetSmartPointer_676c0(&((Struct_14077ece0_handles_el*)handles)[(size_t)index], &ref);
-                Struct_14077ece0_ref* refHeld = ref;  // src: GUESS (low) copy kept for release
-                if (ref && ((unsigned char)(ref->formFlags >> 21) & 1) == 0)
-                    ((void (*)(unsigned int *, char *))(*(MobIterOperator_vtbl**)sink)->Operate)(sink, (char*)ref);
-                if (refHeld) {
-                    // Refcount release; frees the object when the count reaches zero.
-                    if (((_InterlockedExchangeAdd((volatile long*)&refHeld->refCount, -1) - 1) & 0x3FF) == 0)
-                        ((NiRefObject*)&refHeld->handleRefObject)->DeleteThis();
-                }
-                ++index;
-                list = slot->list;
-            } while (index < list->size);
-        }
-    } catch (...) {
-        throw;
+    unsigned index = 0;  // src: GUESS (high) loop counter
+    Struct_14077ece0_slot* slot = (Struct_14077ece0_slot*)&((Struct_14077ece0_self_el*)self)[(size_t)sink[2]];  // src: GUESS (medium) per-slot record
+    list = slot->list;
+    if (list->size) {
+        do {
+            char* handles = (char*)list->handles;  // src: GUESS (medium) handle storage
+            Struct_14077ece0_ref* ref = 0;  // src: GUESS (medium) resolved object
+            // resolve handle (BSPointerHandle::get)
+            BSPointerHandleManagerInterface_GetSmartPointer_676c0(&((Struct_14077ece0_handles_el*)handles)[(size_t)index], &ref);
+            Struct_14077ece0_ref* refHeld = ref;  // src: GUESS (low) copy kept for release
+            if (ref && ((unsigned char)(ref->formFlags >> 21) & 1) == 0)
+                ((void (*)(unsigned int *, char *))(*(MobIterOperator_vtbl**)sink)->Operate)(sink, (char*)ref);
+            if (refHeld) {
+                // Refcount release; frees the object when the count reaches zero.
+                if (((_InterlockedExchangeAdd((volatile long*)&refHeld->refCount, -1) - 1) & 0x3FF) == 0)
+                    ((NiRefObject*)&refHeld->handleRefObject)->DeleteThis();
+            }
+            ++index;
+            list = slot->list;
+        } while (index < list->size);
     }
     return list;  // src: GUESS (low)
 }
@@ -3779,20 +3775,16 @@ void* ProcessLists::GetMovementState(unsigned int formID /* src: GUESS (high) (p
     SKD_FN(140787f60);
     void* ctx /* src: GUESS (low) (unused, kept for signature) */ = this;
   (void)ctx;
-  try {
-    Struct_140787f60_obj* obj = (Struct_140787f60_obj*)TESForm_GetFormByNumericID(formID);  // src: GUESS (medium) (lookup result, refcounted object)
-    // formType 0x3e gates whether the object is returned
-    if (!obj || ((TESForm*)obj)->formType != 0x3e)
-      return 0;
-    _InterlockedIncrement((volatile long*)((Struct_140787f60_obj_2*)obj)->refCount);
-    char* result = (char*)((Struct_140787f60_obj_2*)obj)->movementState;  // src: GUESS (medium) (interior pointer returned to caller)
-    // last reference dropped when the new count's low 10 bits are zero
-    if (((_InterlockedExchangeAdd((volatile long*)((Struct_140787f60_obj_2*)obj)->refCount, -1) - 1) & 0x3ff) == 0)
-      ((NiRefObject*)&obj->handleRefObject)->DeleteThis();
-    return result;
-  } catch (...) {
-    throw;
-  }
+Struct_140787f60_obj* obj = (Struct_140787f60_obj*)TESForm_GetFormByNumericID(formID);  // src: GUESS (medium) (lookup result, refcounted object)
+// formType 0x3e gates whether the object is returned
+if (!obj || ((TESForm*)obj)->formType != 0x3e)
+  return 0;
+_InterlockedIncrement((volatile long*)((Struct_140787f60_obj_2*)obj)->refCount);
+char* result = (char*)((Struct_140787f60_obj_2*)obj)->movementState;  // src: GUESS (medium) (interior pointer returned to caller)
+// last reference dropped when the new count's low 10 bits are zero
+if (((_InterlockedExchangeAdd((volatile long*)((Struct_140787f60_obj_2*)obj)->refCount, -1) - 1) & 0x3ff) == 0)
+  ((NiRefObject*)&obj->handleRefObject)->DeleteThis();
+return result;
 }
 
 // sub_1407881b0  name: ProcessLists::ForEachMovementController  // src: LE_MAP (?ForEachMovementController@ProcessLists@@QBEXAAUIMovementControllerNPCFunctor@@@Z, LE matcher callgraph_seq candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1, Diaphora SE-FO4 run 2, Diaphora SE-FO4 run 1)

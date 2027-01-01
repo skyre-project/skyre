@@ -1044,16 +1044,12 @@ int DebugText::Render() {
 __int64 DebugText::Destruct_141179ff0() {
     SKD_FN(141179ff0);
     DebugText* debugText = (DebugText*)this;
-    try {
-        ((bool (*)(void* self, const char* src, unsigned int reserve))BSString_Set_0d710)(&debugText->floatingTextCount, nullptr, 0);
-        ((void (*)(void* pp))FreeBlockAndNull)(&debugText->floatingTextCount);
-        volatile signed __int32* refObj = (volatile int*)debugText->nodeTextTail;  // src: GUESS (confidence: medium)
-        if (refObj) {
-            if (_InterlockedExchangeAdd((volatile long*)(refObj + 2), -1) == 1)
-                return ((long long (*)(volatile int*))(*(const NiRefObject_vtbl**)refObj)->DeleteThis)(refObj);
-        }
-    } catch (...) {
-        throw;
+    ((bool (*)(void* self, const char* src, unsigned int reserve))BSString_Set_0d710)(&debugText->floatingTextCount, nullptr, 0);
+    ((void (*)(void* pp))FreeBlockAndNull)(&debugText->floatingTextCount);
+    volatile signed __int32* refObj = (volatile int*)debugText->nodeTextTail;  // src: GUESS (confidence: medium)
+    if (refObj) {
+        if (_InterlockedExchangeAdd((volatile long*)(refObj + 2), -1) == 1)
+            return ((long long (*)(volatile int*))(*(const NiRefObject_vtbl**)refObj)->DeleteThis)(refObj);
     }
     return 0;
 }

@@ -1509,34 +1509,30 @@ void NavMeshObstacleManager::ProcessMovingReferences() {
 long long NavMeshObstacleManager::ProcessClosedDoors_1404cd090() {
     SKD_FN(1404cd090);
     long long returnValue = 0;  // src: GUESS (medium) holds the last computed value, returned at the end
-    try {
-        // count of entries at +0x200
-        returnValue = this->processedTasks.size;
-        if ((unsigned int)returnValue) {
-            long long entryOffset = 0;  // src: GUESS (medium) byte offset, advances by 8 per entry
-            s64 remaining = (unsigned int)returnValue;  // src: GUESS (medium) loop counter
-            do {
-                returnValue = (long long)this->processedTasks.data;
-                ObstacleTaskData* entry = (ObstacleTaskData*)*(char**)(entryOffset + returnValue);  // src: GUESS (medium) entry pointer from array at +0x1F0
-                BSNavmesh* handle = 0;  // src: GUESS (medium) out-parameter of sub_1404d6320
-                if (entry) {
-                    returnValue = entry->AssignRefCountedPtr((void**)&handle);  // src: GUESS (low)
-                    if ((char)returnValue)
-                        NavMesh_CompactEdgeRecords(handle);
-                }
-                // release one reference on the handle's refcount at +8
-                void*** handleObj = (void***)handle;  // src: GUESS (medium) object with vtable
-                if (handle) {
-                    returnValue = (unsigned int)_InterlockedExchangeAdd(&handle->_refCount, -1);
-                    if ((int)returnValue == 1)
-                        ((PolymorphicObject*)handleObj)->DeletingDtor(1);
-                }
-                entryOffset += 8;
-                --remaining;
-            } while (remaining);
-        }
-    } catch (...) {
-        throw;
+    // count of entries at +0x200
+    returnValue = this->processedTasks.size;
+    if ((unsigned int)returnValue) {
+        long long entryOffset = 0;  // src: GUESS (medium) byte offset, advances by 8 per entry
+        s64 remaining = (unsigned int)returnValue;  // src: GUESS (medium) loop counter
+        do {
+            returnValue = (long long)this->processedTasks.data;
+            ObstacleTaskData* entry = (ObstacleTaskData*)*(char**)(entryOffset + returnValue);  // src: GUESS (medium) entry pointer from array at +0x1F0
+            BSNavmesh* handle = 0;  // src: GUESS (medium) out-parameter of sub_1404d6320
+            if (entry) {
+                returnValue = entry->AssignRefCountedPtr((void**)&handle);  // src: GUESS (low)
+                if ((char)returnValue)
+                    NavMesh_CompactEdgeRecords(handle);
+            }
+            // release one reference on the handle's refcount at +8
+            void*** handleObj = (void***)handle;  // src: GUESS (medium) object with vtable
+            if (handle) {
+                returnValue = (unsigned int)_InterlockedExchangeAdd(&handle->_refCount, -1);
+                if ((int)returnValue == 1)
+                    ((PolymorphicObject*)handleObj)->DeletingDtor(1);
+            }
+            entryOffset += 8;
+            --remaining;
+        } while (remaining);
     }
     return returnValue;  // src: GUESS (low)
 }

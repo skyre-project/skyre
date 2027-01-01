@@ -2818,11 +2818,7 @@ TESObjectREFR* AIProcess::GetReanimateCaster() {
     if (!owner)
         return nullptr;
     TESObjectREFR* smartObj = 0;  // src: GUESS (medium)
-    try {
-        BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&owner->reanimateCaster, &smartObj);
-    } catch (...) {
-        throw;
-    }
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&owner->reanimateCaster, &smartObj);
     TESObjectREFR* fetchedObj = smartObj;  // src: GUESS (medium)
     if (smartObj) {
         // Release the reference taken by GetSmartPointer; free via vtable slot 1 when it hits zero.

@@ -179,20 +179,16 @@ bool BSPSysScaleModifier::IsEqual(NiObject* pkObject /* name src: FO4_PDB */) {
 void** BSPSysScaleModifier::Construct_141003ae0(const char* name /* src: GUESS (high) */, BSTableCurve* curve /* src: GUESS (medium) */) {
     SKD_FN(141003ae0);
     void** storage /* src: GUESS (medium) */ = (void**)this;
-    try {
-        BSPSysScaleModifier* handle = (BSPSysScaleModifier*)storage;  // src: GUESS (low) temp copy passed by address to the helpers
-        char** nameStr = BSFixedString_ctor_b0f90((char**)&handle, name);  // src: GUESS (low) name string built by the BSFixedString helper
-        NiPSysModifier_ctor_a12f0(storage, nameStr, 0xBB8u);  // src: GUESS (low) NiPSysModifier base init
-        BSFixedString_Release((clib::BSFixedString*)&handle);  // release the temp name handle
-        BSPSysScaleModifier* self = (BSPSysScaleModifier*)storage;  // src: GUESS (high) same object as storage
-        (*(void**)(self)) = BSPSysScaleModifier_vftable;
-        self->tableCurve = curve;
-        if (curve)
-            _InterlockedIncrement((volatile long*)&curve->_refCount);  // addref the stored curve
-        return storage;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    BSPSysScaleModifier* handle = (BSPSysScaleModifier*)storage;  // src: GUESS (low) temp copy passed by address to the helpers
+    char** nameStr = BSFixedString_ctor_b0f90((char**)&handle, name);  // src: GUESS (low) name string built by the BSFixedString helper
+    NiPSysModifier_ctor_a12f0(storage, nameStr, 0xBB8u);  // src: GUESS (low) NiPSysModifier base init
+    BSFixedString_Release((clib::BSFixedString*)&handle);  // release the temp name handle
+    BSPSysScaleModifier* self = (BSPSysScaleModifier*)storage;  // src: GUESS (high) same object as storage
+    (*(void**)(self)) = BSPSysScaleModifier_vftable;
+    self->tableCurve = curve;
+    if (curve)
+        _InterlockedIncrement((volatile long*)&curve->_refCount);  // addref the stored curve
+    return storage;  // src: GUESS (low)
 }
 
 // sub_141003b50  name: BSPSysScaleModifier::~BSPSysScaleModifier  // src: FO4_PDB (BSPSysScaleModifier::~BSPSysScaleModifier, Diaphora partial match (Local affinity, ratio 0.712), agrees with candidate rank 1)

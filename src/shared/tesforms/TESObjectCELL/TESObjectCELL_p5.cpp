@@ -1664,22 +1664,18 @@ SeenData* TESObjectCELL::GetKeyedFieldValue() {
 // static
 int TESObjectCELL::GetPendingWorkCount() {
     SKD_FN(1401995b0);
-    try {
-        ModelLoader* mgr = (ModelLoader*)ModelLoader_pInstance;  // src: GUESS (low) global object read at entry
-        BackgroundProcessThread* owner = (BackgroundProcessThread*)mgr->backgroundProcessThread;  // src: GUESS (low) object stored at +0xb0
-        SynchronizedPriorityQueue* obj = owner->taskQueue;  // src: GUESS (low) sub-object whose vfunc is called [retyped obj -> SynchronizedPriorityQueue: GUESS (confidence: medium), read off the code]
-        int objValue = ((int (*)(void*))(*(const SynchronizedPriorityQueue_vtbl**)obj)->GetInterfaceCount)(obj);  // src: GUESS (low) vfunc result
-        int baseValue = objValue + (int)owner->runningCount;  // src: GUESS (low) sum with owner field
-        ModelLoader* state = (ModelLoader*)ModelLoader_pInstance;  // src: GUESS (low) global re-read under the lock
-        unsigned* lock = (unsigned*)&state->lockReferences;  // src: GUESS (medium) lock guarding the range read
-        BSReadWriteLock_LockForRead(lock);
-        int diff = (int)state->delayedQueueCapacity - state->unk48;  // src: GUESS (low) difference of two fields
-        if (lock)
-            BSReadWriteLock_UnlockForRead(lock);
-        return baseValue + diff;
-    } catch (...) {
-        throw;
-    }
+    ModelLoader* mgr = (ModelLoader*)ModelLoader_pInstance;  // src: GUESS (low) global object read at entry
+    BackgroundProcessThread* owner = (BackgroundProcessThread*)mgr->backgroundProcessThread;  // src: GUESS (low) object stored at +0xb0
+    SynchronizedPriorityQueue* obj = owner->taskQueue;  // src: GUESS (low) sub-object whose vfunc is called [retyped obj -> SynchronizedPriorityQueue: GUESS (confidence: medium), read off the code]
+    int objValue = ((int (*)(void*))(*(const SynchronizedPriorityQueue_vtbl**)obj)->GetInterfaceCount)(obj);  // src: GUESS (low) vfunc result
+    int baseValue = objValue + (int)owner->runningCount;  // src: GUESS (low) sum with owner field
+    ModelLoader* state = (ModelLoader*)ModelLoader_pInstance;  // src: GUESS (low) global re-read under the lock
+    unsigned* lock = (unsigned*)&state->lockReferences;  // src: GUESS (medium) lock guarding the range read
+    BSReadWriteLock_LockForRead(lock);
+    int diff = (int)state->delayedQueueCapacity - state->unk48;  // src: GUESS (low) difference of two fields
+    if (lock)
+        BSReadWriteLock_UnlockForRead(lock);
+    return baseValue + diff;
 }
 
 // sub_1401acc70  name: TESObjectCELL::SetReferencesFlag  // src: GUESS (confidence: medium) (iterates the cell's reference table at +0xb0 applying the flag, called from SetGridCellFlag0)

@@ -209,11 +209,7 @@ int BSSystemFile::DoGetInfo(void* out__p) {
 void BSSystemFile::Destruct_140ebfdc0() {
     SKD_FN(140ebfdc0);
     BSSystemFile* self = (BSSystemFile*)this;
-    try {
-        BSSystemFile_Close(self);
-    } catch (...) {
-        throw;
-    }
+    BSSystemFile_Close(self);
 }
 
 // sub_140ebfec0  name: BSSystemFile::DoTruncate  // src: FO4_PDB (order: between 140ebece0 and 140ebff00; same size, bytes alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 46, here 46)

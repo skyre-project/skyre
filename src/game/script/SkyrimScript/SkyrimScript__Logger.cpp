@@ -77,20 +77,16 @@ SkyrimScript__Logger* SkyrimScript__Logger::Destruct_1409bbe20(char flags /* src
 void* SkyrimScript__Logger::GetLog() {
     SKD_FN(1409bbd70);
     Struct_140ff9ac0* obj;  // src: GUESS (medium) cached object stored at log
-    try {
-        // Bail out until the global guard is set.
-        if (!bEnableLogging_Papyrus)
-            return 0;
-        obj = (Struct_140ff9ac0*)this->log;
-        if (!obj) {
-            obj = (Struct_140ff9ac0*)MemoryManager::Instance().Allocate(0x58, 0, false);  // src: GUESS (low)
-            if (obj) {
-                obj = (Struct_140ff9ac0*)((long long (*)(void* a, const char* b, const char* c, bool d, int e, unsigned int f))PathConcat)(obj, this->logName.data, this->logPath.data, true, 4, 0x800);  // src: GUESS (low)
-            }
-            this->log = obj;
+    // Bail out until the global guard is set.
+    if (!bEnableLogging_Papyrus)
+        return 0;
+    obj = (Struct_140ff9ac0*)this->log;
+    if (!obj) {
+        obj = (Struct_140ff9ac0*)MemoryManager::Instance().Allocate(0x58, 0, false);  // src: GUESS (low)
+        if (obj) {
+            obj = (Struct_140ff9ac0*)((long long (*)(void* a, const char* b, const char* c, bool d, int e, unsigned int f))PathConcat)(obj, this->logName.data, this->logPath.data, true, 4, 0x800);  // src: GUESS (low)
         }
-        return obj;  // src: GUESS (low)
-    } catch (...) {
-        throw;
+        this->log = obj;
     }
+    return obj;  // src: GUESS (low)
 }

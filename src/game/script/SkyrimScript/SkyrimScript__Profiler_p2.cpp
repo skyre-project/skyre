@@ -662,33 +662,29 @@ void SkyrimScript__Profiler::ClearEntries() noexcept {
 // sub_1409c5340: clear a 0x18-stride entry array at this+0x20 (per-entry release via 58a0/eb1100), then reset the list header.
 void SkyrimScript__Profiler::Clear_1409c5340() {
     SKD_FN(1409c5340);
-  try {
-    Struct_1409c5340_entry* entry = (Struct_1409c5340_entry*)*(char**)&this->stackLogs.free;  // src: GUESS (medium) first entry of the 0x18-stride array
-    if (entry) {
-      int remaining = ((Struct_1409c5280_this*)this)->capacity;  // src: GUESS (medium) entry count
-      if (remaining) {
-        do {
-          --remaining;
-          if (entry->next) {
-            ((void(*)(char*, char*))&EmptyFunction_c58a0)((char*)entry, (char*)((Struct_1409c5340_entry_2*)entry)->log);
-            entry->next = 0;
-            BSFixedString_Release((clib::BSFixedString*)entry);
-          }
-          ++entry;
-        } while (remaining);
-        entry = (Struct_1409c5340_entry*)*(char**)&this->stackLogs.free;
+Struct_1409c5340_entry* entry = (Struct_1409c5340_entry*)*(char**)&this->stackLogs.free;  // src: GUESS (medium) first entry of the 0x18-stride array
+if (entry) {
+  int remaining = ((Struct_1409c5280_this*)this)->capacity;  // src: GUESS (medium) entry count
+  if (remaining) {
+    do {
+      --remaining;
+      if (entry->next) {
+        ((void(*)(char*, char*))&EmptyFunction_c58a0)((char*)entry, (char*)((Struct_1409c5340_entry_2*)entry)->log);
+        entry->next = 0;
+        BSFixedString_Release((clib::BSFixedString*)entry);
       }
-      MemoryManager::Instance().Deallocate(entry, false);
-      *(long long*)&((Struct_1409c5280_this*)this)->capacity = 0;
-      *(char**)&this->stackLogs.free = 0;
-      this->lock.lockCount = 0;
-    } else {
-      *(long long*)&((Struct_1409c5280_this*)this)->capacity = 0;
-      this->lock.lockCount = 0;
-    }
-  } catch (...) {
-    throw;
+      ++entry;
+    } while (remaining);
+    entry = (Struct_1409c5340_entry*)*(char**)&this->stackLogs.free;
   }
+  MemoryManager::Instance().Deallocate(entry, false);
+  *(long long*)&((Struct_1409c5280_this*)this)->capacity = 0;
+  *(char**)&this->stackLogs.free = 0;
+  this->lock.lockCount = 0;
+} else {
+  *(long long*)&((Struct_1409c5280_this*)this)->capacity = 0;
+  this->lock.lockCount = 0;
+}
 }
 
 // sub_1409c5400  name: SkyrimScript::Profiler::ClearEntries  // src: GUESS (confidence: medium) (Frees a counted 0x18-byte element array on self, nulls the header; both callers are Profiler destruc)

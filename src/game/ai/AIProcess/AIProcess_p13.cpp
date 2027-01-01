@@ -3975,20 +3975,16 @@ char AIProcess::SetAnimationEventResponse(void* newRef__p) {
 // bed and then tail-calls it with sleep.
 unsigned char AIProcess::RemoveQueuedAnimationGetupEvents(Actor* actor /* src: GUESS (medium) */) {
     SKD_FN(140722bf0);
-    try {
-        StaticFixedName& idleChairGetUp = shared_names::IdleChairGetUp();
-        StaticFixedName& idleBedGetUp = shared_names::IdleBedGetUp();
-        StaticFixedName& idleSleepGetUp = shared_names::IdleSleepGetUp();
-        unsigned int stateFlags = *(unsigned int*)(&actor->actorState1);  // src: GUESS (medium)
-        // bits 14..17 of the state word select the get-up idle: chair range vs. bed/sleep
-        unsigned int stateBits = stateFlags & 0x3C000u;  // src: GUESS (medium)
-        if (stateBits >= 0x4000u && stateBits <= 0x10000u)
-            return sub_140547c60((IAnimationGraphManagerHolder*)&static_cast<IAnimationGraphManagerHolder&>(*actor), (char*)&idleChairGetUp);
-        sub_140547c60((IAnimationGraphManagerHolder*)&static_cast<IAnimationGraphManagerHolder&>(*actor), (char*)&idleBedGetUp);
-        return sub_140547c60((IAnimationGraphManagerHolder*)&static_cast<IAnimationGraphManagerHolder&>(*actor), (char*)&idleSleepGetUp);
-    } catch (...) {
-        throw;
-    }
+    StaticFixedName& idleChairGetUp = shared_names::IdleChairGetUp();
+    StaticFixedName& idleBedGetUp = shared_names::IdleBedGetUp();
+    StaticFixedName& idleSleepGetUp = shared_names::IdleSleepGetUp();
+    unsigned int stateFlags = *(unsigned int*)(&actor->actorState1);  // src: GUESS (medium)
+    // bits 14..17 of the state word select the get-up idle: chair range vs. bed/sleep
+    unsigned int stateBits = stateFlags & 0x3C000u;  // src: GUESS (medium)
+    if (stateBits >= 0x4000u && stateBits <= 0x10000u)
+        return sub_140547c60((IAnimationGraphManagerHolder*)&static_cast<IAnimationGraphManagerHolder&>(*actor), (char*)&idleChairGetUp);
+    sub_140547c60((IAnimationGraphManagerHolder*)&static_cast<IAnimationGraphManagerHolder&>(*actor), (char*)&idleBedGetUp);
+    return sub_140547c60((IAnimationGraphManagerHolder*)&static_cast<IAnimationGraphManagerHolder&>(*actor), (char*)&idleSleepGetUp);
 }
 
 // sub_1407233d0  name: AIProcess::GetPitch  // src: LE_MAP (matched by hand, confidence: medium: object order, body, callers; AIProcess::GetPitch: gives rotation.z of the middle-high data, 0 without it; the player's aim help takes it for the target)
@@ -4341,11 +4337,7 @@ __int64 AIProcess::AddActorToDeadBodyArray(unsigned int* value /* src: GUESS (me
         unsigned idx;  // src: GUESS (high)
         allocInfo[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         allocInfo[1] = &owner->deadBodyHandles;
-        try {
-            idx = BSTArrayBase_AddUninitialized(&owner->count, allocInfo, owner->capacity, 4);
-        } catch (...) {
-            throw;
-        }
+        idx = BSTArrayBase_AddUninitialized(&owner->count, allocInfo, owner->capacity, 4);
         result = idx;
         // 0xFFFFFFFF means not found; nothing is stored in that case
         if (idx != 0xFFFFFFFFu) {

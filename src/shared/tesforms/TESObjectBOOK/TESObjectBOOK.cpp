@@ -403,16 +403,12 @@ long long TESObjectBOOK::InitItemImpl_14027fcc0() {
 // sub_14027fe20: TLS-indexed thread-safe static init guard, then returns DAT_14219d798 if DAT_14219ddff is set
 long long TESObjectBOOK::GetDefaultKeyword_14027fe20() {
     SKD_FN(14027fe20);
-    try {
-        unsigned int tlsSlotOffset = 0x2a08;  // src: GUESS (low) offset of the guard's thread-local counter
-        BGSDefaultObjectManager* const defaults = QInstance<BGSDefaultObjectManager>();
-        s64 cachedKeyword = 0;  // src: GUESS (medium) BGSKeyword* from DAT_14219d798, kept as integer
-        if (defaults->objectInit[DefaultObject::kKeywordTypeBook])
-            cachedKeyword = (long long)defaults->objects[DefaultObject::kKeywordTypeBook];
-        return cachedKeyword;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    unsigned int tlsSlotOffset = 0x2a08;  // src: GUESS (low) offset of the guard's thread-local counter
+    BGSDefaultObjectManager* const defaults = QInstance<BGSDefaultObjectManager>();
+    s64 cachedKeyword = 0;  // src: GUESS (medium) BGSKeyword* from DAT_14219d798, kept as integer
+    if (defaults->objectInit[DefaultObject::kKeywordTypeBook])
+        cachedKeyword = (long long)defaults->objects[DefaultObject::kKeywordTypeBook];
+    return cachedKeyword;  // src: GUESS (low)
 }
 
 // sub_14027ffd0  name: TESObjectBOOK::Activate  // src: COMMONLIB (vtable slot 0x37: bool Activate(TESObjectREFR* a_targetRef, TESObjectREFR* a_activatorRef, std::uint8_t a_arg3, TESBoundObject* a_object, std::int32_t a_targetCount) override)

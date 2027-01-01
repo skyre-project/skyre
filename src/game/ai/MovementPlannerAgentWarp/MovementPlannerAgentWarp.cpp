@@ -374,30 +374,26 @@ struct NiPointer {
 // MovementPlannerAgentWarp ctor: base/member init, two refcounted 0x30-byte allocations, zeroed tail fields.
 MovementPlannerAgentWarp* MovementPlannerAgentWarp::Construct_1407a8fe0() {
     SKD_FN(1407a8fe0);
-    try {
-        this->Construct();
-        (*(void**)this) = MovementPlannerAgentWarp_vftable;
-        this->__vftable_IMovementPlannerAgent_ = MovementPlannerAgentWarp_vftable_IMovementPlannerAgent;
-        (*(void**)&static_cast<IMovementSetWarp&>(*this)) = MovementPlannerAgentWarp_vftable_IMovementSetWarp;
-        BSPathingLocation_ctor_b65c0(&this->lastFailureLocation[0]);
-        BSPathingLocation_ctor_b65c0(&this->warpLocation[0]);
-        *(int*)&this->warpTimer = 0;  // float field zeroed as raw bits
-        this->actor = nullptr;
-        char* backwardQueue = AllocRC();  // src: GUESS (medium)
-        this->backwardPathQueue = backwardQueue;
-        if (backwardQueue)
-            _InterlockedIncrement((volatile long*)backwardQueue);
-        char* rcA0 = AllocRC();  // src: GUESS (medium)
-        this->forwardPathQueue = rcA0;
-        if (rcA0)
-            _InterlockedIncrement((volatile long*)rcA0);
-        this->registerInterface = nullptr;
-        *(long long*)&this->state = 0;
-        this->lock = 0;
-        return this;
-    } catch (...) {
-        throw;
-    }
+    this->Construct();
+    (*(void**)this) = MovementPlannerAgentWarp_vftable;
+    this->__vftable_IMovementPlannerAgent_ = MovementPlannerAgentWarp_vftable_IMovementPlannerAgent;
+    (*(void**)&static_cast<IMovementSetWarp&>(*this)) = MovementPlannerAgentWarp_vftable_IMovementSetWarp;
+    BSPathingLocation_ctor_b65c0(&this->lastFailureLocation[0]);
+    BSPathingLocation_ctor_b65c0(&this->warpLocation[0]);
+    *(int*)&this->warpTimer = 0;  // float field zeroed as raw bits
+    this->actor = nullptr;
+    char* backwardQueue = AllocRC();  // src: GUESS (medium)
+    this->backwardPathQueue = backwardQueue;
+    if (backwardQueue)
+        _InterlockedIncrement((volatile long*)backwardQueue);
+    char* rcA0 = AllocRC();  // src: GUESS (medium)
+    this->forwardPathQueue = rcA0;
+    if (rcA0)
+        _InterlockedIncrement((volatile long*)rcA0);
+    this->registerInterface = nullptr;
+    *(long long*)&this->state = 0;
+    this->lock = 0;
+    return this;
 }
 
 // sub_1407a9260  name: MovementPlannerAgentWarp::RegisterWithController  // src: LE_MAP (?RegisterWithController@MovementPlannerAgentWarp@@UAEXAAVIMovementControllerRegisterInterface@@@Z, matched by vtable slot 0x4 of MovementPlannerAgentWarp)

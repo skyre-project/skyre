@@ -55,38 +55,34 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 BSNavmeshSearch* BSNavmeshSearch::Construct() {
     SKD_FN(1411ff670);
     BSNavmeshSearch* self /* src: GUESS (high) */ = this;
-    try {
-        *(void**)self = AStarSearch_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3_vftable;
-        *(void**)&this->nodeHeap = 0;
-        *(void**)&this->nodePageTailLink = &self->nodeHeap;
-        *(void**)&this->currentNodePage = 0;
-        *(void**)&this->freeNodePages = 0;
-        *(void**)&this->nextNodeSlot = 0;
-        *(void**)&this->oldestNodeSlot = 0;
-        this->allocatedNodeCount = 0;
-        *(void**)&self->nodeMapCapacity = 0;
-        this->nodeMapGood = 0;
-        *(void**)&this->nodeMapSentinel = g_NavMeshSearchClosePoint_ctor_data;
-        *(void**)&this->nodeMapEntries = 0;
-        this->searchQueueMaxFitness = 0xBF800000u;
-        crt_memset(((Struct_1411ff670_self*)self)->openNodeBuckets, 0, 0xA0);  // zeroes the 0xA0-byte search block
-        *(void**)&this->bestNodeSoFar = 0;
-        *(void**)&this->lastSearchedNode = 0;
-        *(void**)&this->startAStarNode = 0;
-        this->connectedNodesCapacity = 0x80000000u;
-        BSTArrayBase_ctor((char*)&self->connectedNodesCount);  // sub-object constructor
-        this->unk158 = 0;
-        *(void**)self = BSNavmeshSearch_vftable;
-        *(void**)&self->unk170 = 0;
-        *(unsigned int*)&self->unk178 = 0;
-        *(void**)&self->unk190 = 0;
-        *(unsigned int*)&self->unk198 = 0;
-        this->filters = nullptr;
-        this->preferredTriangleMultiplier = fPreferredTriangleMultiplier_Pathfinding;
-        return self;
-    } catch (...) {
-        throw;
-    }
+    *(void**)self = AStarSearch_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3_vftable;
+    *(void**)&this->nodeHeap = 0;
+    *(void**)&this->nodePageTailLink = &self->nodeHeap;
+    *(void**)&this->currentNodePage = 0;
+    *(void**)&this->freeNodePages = 0;
+    *(void**)&this->nextNodeSlot = 0;
+    *(void**)&this->oldestNodeSlot = 0;
+    this->allocatedNodeCount = 0;
+    *(void**)&self->nodeMapCapacity = 0;
+    this->nodeMapGood = 0;
+    *(void**)&this->nodeMapSentinel = g_NavMeshSearchClosePoint_ctor_data;
+    *(void**)&this->nodeMapEntries = 0;
+    this->searchQueueMaxFitness = 0xBF800000u;
+    crt_memset(((Struct_1411ff670_self*)self)->openNodeBuckets, 0, 0xA0);  // zeroes the 0xA0-byte search block
+    *(void**)&this->bestNodeSoFar = 0;
+    *(void**)&this->lastSearchedNode = 0;
+    *(void**)&this->startAStarNode = 0;
+    this->connectedNodesCapacity = 0x80000000u;
+    BSTArrayBase_ctor((char*)&self->connectedNodesCount);  // sub-object constructor
+    this->unk158 = 0;
+    *(void**)self = BSNavmeshSearch_vftable;
+    *(void**)&self->unk170 = 0;
+    *(unsigned int*)&self->unk178 = 0;
+    *(void**)&self->unk190 = 0;
+    *(unsigned int*)&self->unk198 = 0;
+    this->filters = nullptr;
+    this->preferredTriangleMultiplier = fPreferredTriangleMultiplier_Pathfinding;
+    return self;
 }
 
 namespace {

@@ -110,34 +110,30 @@ extern "C" int FindDPVGRecurseFunctor_call(BSDecalPlacementVectorExtraData* a, v
 void* BSDecalPlacementVectorExtraData::CreateClone(NiCloningProcess* ctx /* src: GUESS (low) */) {
     SKD_FN(1410008d0);
     BSDecalPlacementVectorExtraData* created;  // src: GUESS (medium)
-    try {
-        BSDecalPlacementVectorExtraData* mem = (BSDecalPlacementVectorExtraData*)MemoryManager::Instance().Allocate(0x80, 0, 0);  // src: GUESS (medium)
-        created = mem;
-        if (mem) {
-            // Base NiExtraData constructor runs first, then the subclass fields are zeroed.
-            mem->Construct_140ef9a70();
-            BSDecalPlacementVectorExtraData* obj = created;  // src: GUESS (medium)
-            obj->value = 0;
-            (*(const BSDecalPlacementVectorExtraData_vtbl**)(obj)) = (const BSDecalPlacementVectorExtraData_vtbl*)BSDecalPlacementVectorExtraData_vftable;
-            obj->groupCount = 0;
-            obj->unk78 = 0;
-            obj->nodesHead = nullptr;
-            obj->unk70 = nullptr;
-            obj->groups = nullptr;
-            obj->unk30 = nullptr;
-            obj->unk38 = nullptr;
-            obj->unk40 = nullptr;
-            obj->unk48 = nullptr;
-            obj->unk50 = nullptr;
-            obj->unk58 = nullptr;
-            obj->unk60 = nullptr;
-        } else {
-            created = nullptr;
-        }
-        this->CopyMembers(created, ctx);  // src: GUESS (low)
-    } catch (...) {
-        throw;
+    BSDecalPlacementVectorExtraData* mem = (BSDecalPlacementVectorExtraData*)MemoryManager::Instance().Allocate(0x80, 0, 0);  // src: GUESS (medium)
+    created = mem;
+    if (mem) {
+        // Base NiExtraData constructor runs first, then the subclass fields are zeroed.
+        mem->Construct_140ef9a70();
+        BSDecalPlacementVectorExtraData* obj = created;  // src: GUESS (medium)
+        obj->value = 0;
+        (*(const BSDecalPlacementVectorExtraData_vtbl**)(obj)) = (const BSDecalPlacementVectorExtraData_vtbl*)BSDecalPlacementVectorExtraData_vftable;
+        obj->groupCount = 0;
+        obj->unk78 = 0;
+        obj->nodesHead = nullptr;
+        obj->unk70 = nullptr;
+        obj->groups = nullptr;
+        obj->unk30 = nullptr;
+        obj->unk38 = nullptr;
+        obj->unk40 = nullptr;
+        obj->unk48 = nullptr;
+        obj->unk50 = nullptr;
+        obj->unk58 = nullptr;
+        obj->unk60 = nullptr;
+    } else {
+        created = nullptr;
     }
+    this->CopyMembers(created, ctx);  // src: GUESS (low)
     return created;  // src: GUESS (low)
 }
 
@@ -285,13 +281,9 @@ struct BSDecalPlacementVectorExtraData : NiExtraData {
 // static
 BSDecalPlacementVectorExtraData* BSDecalPlacementVectorExtraData::CreateClone_141000fb0() {
     SKD_FN(141000fb0);
-    try {
-        BSDecalPlacementVectorExtraData* obj = (BSDecalPlacementVectorExtraData*)new made::BSDecalPlacementVectorExtraData;  // src: GUESS (low)
-        NiExtraData_SetName(obj, g_EmptyFS);  // src: GUESS (low)
-        return obj;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    BSDecalPlacementVectorExtraData* obj = (BSDecalPlacementVectorExtraData*)new made::BSDecalPlacementVectorExtraData;  // src: GUESS (low)
+    NiExtraData_SetName(obj, g_EmptyFS);  // src: GUESS (low)
+    return obj;  // src: GUESS (low)
 }
 
 namespace made {
@@ -344,14 +336,10 @@ long long BSDecalPlacementVectorExtraData::CacheDecalPlacementVectorGroup_01190(
     using slf_v3_t1 = long long[2];
     slf_v3_t1& dvpgKey = *reinterpret_cast<slf_v3_t1*>(slf_v3 + 0x8 + 0x10);  // src: GUESS (medium) (BSFixedString filled from "DVPG")
     static_assert(sizeof(slf_v3_t1) <= 0x10, "splitlocal_fix: v4 overruns its retail slot");
-    try {
-        lookupPair[0] = (long long)extraData;
-        BSFixedString_ctor_b0f90(dvpgKey, "DVPG");  // BSFixedString ctor8 with the "DVPG" key
-        lookupPair[1] = (long long)NiObjectNET_GetExtraData((NiObjectNET*)lookupPair[0], dvpgKey);  // FindExtraDataById on the input
-        sub_1410012c0(extraData, (BSDecalPlacementVectorExtraData*)lookupPair);  // TraverseSceneGraphForDecalTarget
-    } catch (...) {
-        throw;  // keep the original unwind path
-    }
+    lookupPair[0] = (long long)extraData;
+    BSFixedString_ctor_b0f90(dvpgKey, "DVPG");  // BSFixedString ctor8 with the "DVPG" key
+    lookupPair[1] = (long long)NiObjectNET_GetExtraData((NiObjectNET*)lookupPair[0], dvpgKey);  // FindExtraDataById on the input
+    sub_1410012c0(extraData, (BSDecalPlacementVectorExtraData*)lookupPair);  // TraverseSceneGraphForDecalTarget
     return ((long long (*)(void*))BSFixedString_Release)(dvpgKey);  // BSFixedString::Release on the key
 }
 

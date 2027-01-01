@@ -274,23 +274,19 @@ NiObject* BSTreeNode::CreateClone(void* arCloneData /* name src: FO4_PDB */) {
     SKD_FN(1414e8b50);
     unsigned long long cloneData = (unsigned long long)arCloneData;
     BSTreeNode* newNode;  // src: GUESS (medium)
-    try {
-        BSTreeNode* mem = (BSTreeNode*)MemoryManager::Instance().Allocate(0x1b8, 0, false);  // src: GUESS (high)
-        if (mem)
-            newNode = mem->Construct();  // placement-construct a node in the block; src: GUESS (low)
-        else
-            newNode = 0;
-        ((void (*)(char*, char*, unsigned long long))&sub_1414e8810)((char*)this, (char*)newNode, cloneData);
-        BSTArray_BSTreeBone_Assign(&this->trunkBones, &newNode->trunkBones);  // src: GUESS (low)
-        BSTArray_BSTreeBone_Assign(&this->branchBones, &newNode->branchBones);  // src: GUESS (low)
-        // copy the three trailing fields into the new node
-        newNode->distanceBetweenLODTrees = this->distanceBetweenLODTrees;
-        newNode->branchAnimationRangeStart = this->branchAnimationRangeStart;
-        newNode->numBranchesToAnimate = this->numBranchesToAnimate;
-        BSShaderProperty_SetFadeNodeRecurse(newNode, (unsigned long long)newNode);  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    BSTreeNode* mem = (BSTreeNode*)MemoryManager::Instance().Allocate(0x1b8, 0, false);  // src: GUESS (high)
+    if (mem)
+        newNode = mem->Construct();  // placement-construct a node in the block; src: GUESS (low)
+    else
+        newNode = 0;
+    ((void (*)(char*, char*, unsigned long long))&sub_1414e8810)((char*)this, (char*)newNode, cloneData);
+    BSTArray_BSTreeBone_Assign(&this->trunkBones, &newNode->trunkBones);  // src: GUESS (low)
+    BSTArray_BSTreeBone_Assign(&this->branchBones, &newNode->branchBones);  // src: GUESS (low)
+    // copy the three trailing fields into the new node
+    newNode->distanceBetweenLODTrees = this->distanceBetweenLODTrees;
+    newNode->branchAnimationRangeStart = this->branchAnimationRangeStart;
+    newNode->numBranchesToAnimate = this->numBranchesToAnimate;
+    BSShaderProperty_SetFadeNodeRecurse(newNode, (unsigned long long)newNode);  // src: GUESS (low)
     return newNode;  // src: GUESS (low)
 }
 

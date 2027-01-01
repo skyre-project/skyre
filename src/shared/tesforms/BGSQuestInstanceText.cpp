@@ -375,22 +375,18 @@ void BGSQuestInstanceText::Destruct_140398e80() {
     SKD_FN(140398e80);
     BGSQuestInstanceText* obj /* src: GUESS (low) */ = (BGSQuestInstanceText*)this;
     BGSQuestInstanceText* self = obj;  // src: GUESS (low) - byte-offset view, object type not known from this shape
-    try {
-        if (self->valueDatas.data) {
-            BSTArrayHeapAllocator_Deallocate(&self->valueDatas.data);
-            self->valueDatas.size = 0;
-        }
-        call_ca0(&self->valueDatas.size);
-        call_f30(&self->valueDatas.data);
-        if (self->stringDatas.data) {
-            BSTArrayHeapAllocator_Deallocate(&self->stringDatas.data);
-            self->stringDatas.size = 0;
-        }
-        call_ca0(&self->stringDatas.size);
-        call_f30(&self->stringDatas.data);
-    } catch (...) {
-        throw;
+    if (self->valueDatas.data) {
+        BSTArrayHeapAllocator_Deallocate(&self->valueDatas.data);
+        self->valueDatas.size = 0;
     }
+    call_ca0(&self->valueDatas.size);
+    call_f30(&self->valueDatas.data);
+    if (self->stringDatas.data) {
+        BSTArrayHeapAllocator_Deallocate(&self->stringDatas.data);
+        self->stringDatas.size = 0;
+    }
+    call_ca0(&self->stringDatas.size);
+    call_f30(&self->stringDatas.data);
 }
 
 // sub_140398f10  name: BGSQuestInstanceText::SaveGame  // src: LE_MAP (?SaveGame@BGSQuestInstanceText@@QBEXPAVBGSSaveFormBuffer@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)

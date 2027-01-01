@@ -163,49 +163,45 @@ void* CombatPathT_Hover_None::Destruct_1408ec1e0(char flags /* src: GUESS (high)
 // sub_1408ee9d0: init a1 from source a3 (refcounted handle + two BSTArrays of 0x50-byte records), set vtable, return a1.
 CombatPathT* CombatPathT_Hover_None::Construct_1408ee9d0(Actor* baseSrc /* src: GUESS (low) */, Struct_1408ee9d0* source /* src: GUESS (medium) */) {
     SKD_FN(1408ee9d0);
-    try {
-        CombatPath_ctor(this, baseSrc);
-        this->request = source->unk00;
-        if (source->unk00)
-            _InterlockedIncrement((volatile long*)((Struct_1408ec0d0_previous*)source->unk00)->refCount);
-        BSTArrayHeapAllocator_ctor((char*)&this->unk40);
-        BSTArrayBase_ctor((char*)&this->hoverPointCount);
-        void* allocFunctor[2];  // src: GUESS (medium) (vtable + owner pair passed as functor)
-        allocFunctor[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        allocFunctor[1] = &this->unk40;
-        BSTArrayBase_InitialReserve(&this->hoverPointCount, (void***)allocFunctor, source->unk18, 0x50);
-        allocFunctor[0] = BSTArrayBase_IAllocatorFunctor_vftable;
-        unsigned count = source->unk18;  // src: GUESS (medium) (record count)
-        if (count) {
-            unsigned* srcBegin = (unsigned int*)source->unk08;  // src: GUESS (medium) (first record)
-            unsigned* srcEnd = srcBegin + 0x14 * count;  // src: GUESS (medium) (one past last record)
-            if (srcBegin != srcEnd) {
-                unsigned* srcRec = srcBegin + 2;  // src: GUESS (medium) (cursor into records)
-                do {
-                    void* newFunctor[2];  // src: GUESS (medium) (vtable + owner pair passed as functor)
-                    newFunctor[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-                    newFunctor[1] = &this->unk40;
-                    unsigned idx = BSTArrayBase_AddUninitialized(&this->hoverPointCount, (IAllocatorFunctor*)newFunctor,  // src: GUESS (low)
-                                                                 this->hoverPointCapacity, 0x50);  // src: GUESS (medium) (allocated slot index)
-                    newFunctor[0] = BSTArrayBase_IAllocatorFunctor_vftable;
-                    if (idx != 0xFFFFFFFF) {
-                        unsigned* dstRec = (unsigned*)(*(char**)&this->unk40 + 0x50ULL * idx);  // src: GUESS (medium) (destination record)
-                        dstRec[0] = srcRec[-2];
-                        dstRec[1] = srcRec[-1];
-                        dstRec[2] = srcRec[0];
-                        dstRec[3] = srcRec[1];
-                        BSPathingLocation_ctor_b6600(dstRec + 4, srcRec + 2);
-                        dstRec[0x10] = srcRec[0xE];
-                        dstRec[0x11] = srcRec[0xF];
-                        dstRec[0x12] = srcRec[0x10];
-                    }
-                    srcRec += 0x14;
-                } while (srcRec - 2 != srcEnd);
-            }
+    CombatPath_ctor(this, baseSrc);
+    this->request = source->unk00;
+    if (source->unk00)
+        _InterlockedIncrement((volatile long*)((Struct_1408ec0d0_previous*)source->unk00)->refCount);
+    BSTArrayHeapAllocator_ctor((char*)&this->unk40);
+    BSTArrayBase_ctor((char*)&this->hoverPointCount);
+    void* allocFunctor[2];  // src: GUESS (medium) (vtable + owner pair passed as functor)
+    allocFunctor[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+    allocFunctor[1] = &this->unk40;
+    BSTArrayBase_InitialReserve(&this->hoverPointCount, (void***)allocFunctor, source->unk18, 0x50);
+    allocFunctor[0] = BSTArrayBase_IAllocatorFunctor_vftable;
+    unsigned count = source->unk18;  // src: GUESS (medium) (record count)
+    if (count) {
+        unsigned* srcBegin = (unsigned int*)source->unk08;  // src: GUESS (medium) (first record)
+        unsigned* srcEnd = srcBegin + 0x14 * count;  // src: GUESS (medium) (one past last record)
+        if (srcBegin != srcEnd) {
+            unsigned* srcRec = srcBegin + 2;  // src: GUESS (medium) (cursor into records)
+            do {
+                void* newFunctor[2];  // src: GUESS (medium) (vtable + owner pair passed as functor)
+                newFunctor[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+                newFunctor[1] = &this->unk40;
+                unsigned idx = BSTArrayBase_AddUninitialized(&this->hoverPointCount, (IAllocatorFunctor*)newFunctor,  // src: GUESS (low)
+                                                             this->hoverPointCapacity, 0x50);  // src: GUESS (medium) (allocated slot index)
+                newFunctor[0] = BSTArrayBase_IAllocatorFunctor_vftable;
+                if (idx != 0xFFFFFFFF) {
+                    unsigned* dstRec = (unsigned*)(*(char**)&this->unk40 + 0x50ULL * idx);  // src: GUESS (medium) (destination record)
+                    dstRec[0] = srcRec[-2];
+                    dstRec[1] = srcRec[-1];
+                    dstRec[2] = srcRec[0];
+                    dstRec[3] = srcRec[1];
+                    BSPathingLocation_ctor_b6600(dstRec + 4, srcRec + 2);
+                    dstRec[0x10] = srcRec[0xE];
+                    dstRec[0x11] = srcRec[0xF];
+                    dstRec[0x12] = srcRec[0x10];
+                }
+                srcRec += 0x14;
+            } while (srcRec - 2 != srcEnd);
         }
-        (*(void**)this) = CombatPathT_CombatPathRequestHover_CombatPathDestinationNone_vftable;  // offset 0 vtable pointer, member form
-        return this;
-    } catch (...) {
-        throw;
     }
+    (*(void**)this) = CombatPathT_CombatPathRequestHover_CombatPathDestinationNone_vftable;  // offset 0 vtable pointer, member form
+    return this;
 }

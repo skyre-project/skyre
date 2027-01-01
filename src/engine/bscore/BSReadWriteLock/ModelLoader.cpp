@@ -1188,17 +1188,13 @@ unsigned long long ModelLoader::UpdateQueuedReferencePriorities(void* arg__p) {
     Opaque_1401966e0_arg* arg /* src: GUESS (low) */ = (Opaque_1401966e0_arg*)arg__p;
     unsigned long long result;  // src: GUESS (high)
     unsigned* lock = &self->lockReferences;  // src: GUESS (medium)
-    try {
-        // BSReadWriteLock::LockForRead
-        BSReadWriteLock_LockForRead(lock);
-        Opaque_1401966e0_arg* argCopy = arg;  // src: GUESS (low)
-        result = sub_1401998c0(&self->queuedReferencesTable, &argCopy);
-        if (lock) {
-            // BSReadWriteLock::UnlockForRead
-            BSReadWriteLock_UnlockForRead(lock);
-        }
-    } catch (...) {
-        throw;
+    // BSReadWriteLock::LockForRead
+    BSReadWriteLock_LockForRead(lock);
+    Opaque_1401966e0_arg* argCopy = arg;  // src: GUESS (low)
+    result = sub_1401998c0(&self->queuedReferencesTable, &argCopy);
+    if (lock) {
+        // BSReadWriteLock::UnlockForRead
+        BSReadWriteLock_UnlockForRead(lock);
     }
     return result;
 }
@@ -1310,19 +1306,15 @@ __int64 ModelLoader::RemoveReferenceFromMap(int* key /* src: GUESS (medium) */) 
     SKD_FN(140196cc0);
     ModelLoader* self /* src: GUESS (high) */ = this;
     __int64 lockedResult;  // src: GUESS (medium) value returned by the wrapped call
-    try {
-        Struct_140196cc0_tls* tls = (Struct_140196cc0_tls*)((char**)__readgsqword(0x58))[(*(unsigned int*)&g_tls_index)];  // src: GUESS (medium) per-thread state block
-        lockedResult = (__int64)tls;
-        // per-thread flag at +0x5d0 gates the locked call
-        if (tls->isLockNeeded) {
-            char* lock = (char*)&self->lockReferences;  // src: GUESS (medium) lock embedded in self
-            ((void (*)(void* lock /* src: GUESS (high) */))BSReadWriteLock_LockForWrite)(lock);
-            lockedResult = BSTHashMap_Remove_9dfa0(&self->queuedReferences, key);  // src: GUESS (low)
-            if (lock)
-                ((void (*)(void* lock /* src: GUESS (high) */))BSReadWriteLock_UnlockForWrite)(lock);
-        }
-    } catch (...) {
-        throw;
+    Struct_140196cc0_tls* tls = (Struct_140196cc0_tls*)((char**)__readgsqword(0x58))[(*(unsigned int*)&g_tls_index)];  // src: GUESS (medium) per-thread state block
+    lockedResult = (__int64)tls;
+    // per-thread flag at +0x5d0 gates the locked call
+    if (tls->isLockNeeded) {
+        char* lock = (char*)&self->lockReferences;  // src: GUESS (medium) lock embedded in self
+        ((void (*)(void* lock /* src: GUESS (high) */))BSReadWriteLock_LockForWrite)(lock);
+        lockedResult = BSTHashMap_Remove_9dfa0(&self->queuedReferences, key);  // src: GUESS (low)
+        if (lock)
+            ((void (*)(void* lock /* src: GUESS (high) */))BSReadWriteLock_UnlockForWrite)(lock);
     }
     return lockedResult;  // src: GUESS (low)
 }
@@ -1727,16 +1719,12 @@ IOManager* ModelLoader::ResetThreadState() {
 unsigned ModelLoader::GetPendingCount() {
     SKD_FN(140196ff0);
     Struct_140196ff0_self* self /* src: GUESS (high) */ = (Struct_140196ff0_self*)this;
-    try {
-        char* lockPtr = (char*)&self->lockReferences;  // src: GUESS (medium) lock at +0x98, passed to lock/unlock
-        BSReadWriteLock_LockForRead(lockPtr);
-        unsigned delta = self->queuedCount - self->processedCount;  // src: GUESS (medium) difference of two counters
-        if (lockPtr)
-            BSReadWriteLock_UnlockForRead(lockPtr);
-        return delta;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    char* lockPtr = (char*)&self->lockReferences;  // src: GUESS (medium) lock at +0x98, passed to lock/unlock
+    BSReadWriteLock_LockForRead(lockPtr);
+    unsigned delta = self->queuedCount - self->processedCount;  // src: GUESS (medium) difference of two counters
+    if (lockPtr)
+        BSReadWriteLock_UnlockForRead(lockPtr);
+    return delta;  // src: GUESS (low)
 }
 
 // sub_140197050  name: ModelLoader::GetAvailableCount  // src: GUESS (confidence: low) (takes read lock at this+0xA0, returns this[0x74]-this[0x78], unlocks; owner class unknown)

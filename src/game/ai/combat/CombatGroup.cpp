@@ -1051,16 +1051,12 @@ void CombatGroup::AddSearchDoor(TESObjectREFR* key /* src: GUESS (medium) */) {
 void CombatGroup::Destruct_1408227f0() {
     SKD_FN(1408227f0);
     clib::BSTArray<void>* self /* src: GUESS (medium) */ = (clib::BSTArray<void>*)this;
-    try {
-        if (self->data) {
-            BSTArrayHeapAllocator_Deallocate(self);
-            self->size = 0;
-            BSTArrayBase_dtor_e0ca0((char*)self + 0x10);
-        } else {
-            BSTArrayBase_dtor_e0ca0((char*)self + 0x10);
-        }
-    } catch (...) {
-        throw;
+    if (self->data) {
+        BSTArrayHeapAllocator_Deallocate(self);
+        self->size = 0;
+        BSTArrayBase_dtor_e0ca0((char*)self + 0x10);
+    } else {
+        BSTArrayBase_dtor_e0ca0((char*)self + 0x10);
     }
     // Tail call: the final step is a jump, so the return value is whatever the callee returns.
     return BSTArrayHeapAllocator_dtor(self);
@@ -1071,18 +1067,14 @@ void CombatGroup::Destruct_1408227f0() {
 void CombatGroup::Destruct_1408228b0() {
     SKD_FN(1408228b0);
     clib::BSTArray<void>* array /* src: GUESS (medium) */ = (clib::BSTArray<void>*)this;
-    try {
-        if (array->data) {
-            BSTArrayHeapAllocator_Deallocate(array);
-            array->size = 0;
-            BSTArrayBase_dtor_e0ca0(&array->size);
-        } else {
-            BSTArrayBase_dtor_e0ca0(&array->size);
-        }
-        BSTArrayHeapAllocator_dtor(array);
-    } catch (...) {
-        throw;
+    if (array->data) {
+        BSTArrayHeapAllocator_Deallocate(array);
+        array->size = 0;
+        BSTArrayBase_dtor_e0ca0(&array->size);
+    } else {
+        BSTArrayBase_dtor_e0ca0(&array->size);
     }
+    BSTArrayHeapAllocator_dtor(array);
 }
 
 // sub_140818ea0  name: CombatGroup::FillTargetArray  // src: FO4_PDB (order: between 140817fa0 and 14081a870; same size, bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 80, here 80)

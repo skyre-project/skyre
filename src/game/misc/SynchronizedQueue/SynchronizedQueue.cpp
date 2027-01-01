@@ -158,14 +158,10 @@ SynchronizedQueue* SynchronizedQueue::Construct_14019a480(int cap /* src: GUESS 
 void* SynchronizedQueue::DeletingDtor_14019b100(char unused) {
     SKD_FN(14019b100);
     *((void**)this) = SynchronizedQueue_NiPointer_AttachDistant3DTask_vftable;
-    try {
-        SynchronizedQueue_Reset_9e1a0(this, true);
-        Opaque_14019b100_allocBlock* allocBlock = (Opaque_14019b100_allocBlock*)((void**)this)[4];  // src: GUESS (medium) block owned by this, freed below
-        MemoryManager::Instance().Deallocate(allocBlock, false);
-        *((void**)this) = InterfacedClass_vftable;
-    } catch (...) {
-        throw;
-    }
+    SynchronizedQueue_Reset_9e1a0(this, true);
+    Opaque_14019b100_allocBlock* allocBlock = (Opaque_14019b100_allocBlock*)((void**)this)[4];  // src: GUESS (medium) block owned by this, freed below
+    MemoryManager::Instance().Deallocate(allocBlock, false);
+    *((void**)this) = InterfacedClass_vftable;
     return InterfacedClass_vftable;
 }
 

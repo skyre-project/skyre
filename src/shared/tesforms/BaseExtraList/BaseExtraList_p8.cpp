@@ -280,17 +280,13 @@ float BaseExtraList::GetSettingFloatOrDefault() {
 // Lazy singleton getter: returns object at +0x28 of sub_14017e840 result, else TLS-guarded one-time init of DAT_14219e550.
 void* BaseExtraList::GetDefaultActivateText() {
     SKD_FN(140164ee0);
-    try {
-        ExtraTeleportName* lookupResult = (ExtraTeleportName*)this->GetExtraByType(0xA8);  // src: GUESS (medium)
-        if (lookupResult) {
-            Struct_140164ee0_instance* instance = (Struct_140164ee0_instance*)lookupResult->message;  // src: GUESS (medium) // holder slot +0x10
-            if (instance)
-                return &instance->name;
-        }
-        return QEmptyString<BGSLocalizedString>();
-    } catch (...) {
-        throw;
+    ExtraTeleportName* lookupResult = (ExtraTeleportName*)this->GetExtraByType(0xA8);  // src: GUESS (medium)
+    if (lookupResult) {
+        Struct_140164ee0_instance* instance = (Struct_140164ee0_instance*)lookupResult->message;  // src: GUESS (medium) // holder slot +0x10
+        if (instance)
+            return &instance->name;
     }
+    return QEmptyString<BGSLocalizedString>();
 }
 
 // sub_1401658a0  name: ExtraDataList::SetPopOutWhenDisabledByParent  // src: FO4_PDB (order: between 140165870 and 1401658e0; bytes partly alike, no other candidate close, 2 direct neighbours paired; FO4 size 45, here 56)

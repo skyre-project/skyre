@@ -8509,38 +8509,34 @@ __int64 Actor::LoadCastPowers(BGSLoadGameBuffer* buffer /* src: GUESS (medium) *
 // sub_1406d5c60: walks a worn-enchantment list via CanCastWornEnchantmentVisitor; returns whether all entries are castable.
 unsigned char Actor::CanCastWornEnchantments(Struct_1405d6400* formPair /* src: GUESS (low) */) {
     SKD_FN(1406d5c60);
-    try {
-        Struct_1406d5c60* fallbackSlot = formPair->unk08;  // src: GUESS (low)
-        unsigned int index = 0;  // src: GUESS (high)
-        BaseExtraList* fallbackForm;  // src: GUESS (medium)
-        if (fallbackSlot)
-            fallbackForm = (BaseExtraList*)fallbackSlot->unk00;
-        else
-            fallbackForm = 0;
-        unsigned char allCastable = 1;  // src: GUESS (high)
-        MagicItem* resolvedForm = (MagicItem*)TESEnchantableForm_GetFormEnchanting((TESBoundObject*)formPair->enchantedItem, fallbackForm);  // src: GUESS (medium)
-        MagicItem* candidate = resolvedForm;  // src: GUESS (medium)
-        if (resolvedForm && !resolvedForm->GetCastingType() && MagicItem_HasEffect(candidate, 0x40000) && candidate->effects.size) {
-            do {
-                if (!allCastable)
-                    break;
-                Effect* entry = ((Effect**)candidate->effects.data)[index];  // src: COMMONLIB (MagicItem::effects, BSTArray<Effect*>)
-                if (entry) {
-                    CanCastVisitor visitor;  // src: GUESS (medium)
-                    visitor.vt = CanCastWornEnchantmentVisitor_vftable;
-                    visitor.form = entry;
-                    visitor.flag = 1;
-                    // MagicTarget subobject sits at +0xA0 in Actor
-                    MagicTarget_VisitEffects(&static_cast<MagicTarget&>(*this), &visitor);
-                    allCastable = visitor.flag;
-                }
-                ++index;
-            } while (index < candidate->effects.size);
-        }
-        return allCastable;  // src: GUESS (low)
-    } catch (...) {
-        throw;
+    Struct_1406d5c60* fallbackSlot = formPair->unk08;  // src: GUESS (low)
+    unsigned int index = 0;  // src: GUESS (high)
+    BaseExtraList* fallbackForm;  // src: GUESS (medium)
+    if (fallbackSlot)
+        fallbackForm = (BaseExtraList*)fallbackSlot->unk00;
+    else
+        fallbackForm = 0;
+    unsigned char allCastable = 1;  // src: GUESS (high)
+    MagicItem* resolvedForm = (MagicItem*)TESEnchantableForm_GetFormEnchanting((TESBoundObject*)formPair->enchantedItem, fallbackForm);  // src: GUESS (medium)
+    MagicItem* candidate = resolvedForm;  // src: GUESS (medium)
+    if (resolvedForm && !resolvedForm->GetCastingType() && MagicItem_HasEffect(candidate, 0x40000) && candidate->effects.size) {
+        do {
+            if (!allCastable)
+                break;
+            Effect* entry = ((Effect**)candidate->effects.data)[index];  // src: COMMONLIB (MagicItem::effects, BSTArray<Effect*>)
+            if (entry) {
+                CanCastVisitor visitor;  // src: GUESS (medium)
+                visitor.vt = CanCastWornEnchantmentVisitor_vftable;
+                visitor.form = entry;
+                visitor.flag = 1;
+                // MagicTarget subobject sits at +0xA0 in Actor
+                MagicTarget_VisitEffects(&static_cast<MagicTarget&>(*this), &visitor);
+                allCastable = visitor.flag;
+            }
+            ++index;
+        } while (index < candidate->effects.size);
     }
+    return allCastable;  // src: GUESS (low)
 }
 
 // sub_1406d6930  name: Actor::DualCastSpell  // src: FO4_PDB (Actor::DualCastSpell, obj order: same position between paired neighbours, sim 0.60)

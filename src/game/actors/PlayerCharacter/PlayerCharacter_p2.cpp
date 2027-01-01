@@ -2918,55 +2918,51 @@ unsigned PlayerCharacter::AddPerk(BGSPerk* perk /* src: GUESS (high) */, unsigne
 // Keyed-list insert: refcount existing entry for a2 in a1+0x4F0 array, else append; then scan a1+0x4D8 and notify via sub_140761800 if absent.
 void PlayerCharacter::ApplyTemporaryPerk(BGSPerk* perk /* src: GUESS (high) (name from vtable prototype) */) {
     SKD_FN(14075bc40);
-    try {
-        if (!perk)
-            return;
-        Struct_14075bc40_newEntry* refEntries = (Struct_14075bc40_newEntry*)&this->standingStonePerks;  // src: GUESS (medium) (array slot at +0x4F0)
-        unsigned entryCount = (*(clib::BSTArray<uint32_t>*)(&this->standingStonePerks.capacity)).capacity;  // src: GUESS (medium) (capacity of +0x4F0 array)
-        if (entryCount) {
-            Struct_140750450_cur* entry = (Struct_140750450_cur*)refEntries->perk;  // src: GUESS (medium) (scan cursor over refcounted entries)
-            char* entryEnd = (char*)entry + 0x10 * (unsigned long long)entryCount;  // src: GUESS (high) (end of scan)
-            while ((char*)entry != entryEnd) {
-                if (*(void**)entry == (void*)perk) {
-                    ++entry->instanceState;  // bump refcount of existing entry
-                    return;
-                }
-                ++entry;
+    if (!perk)
+        return;
+    Struct_14075bc40_newEntry* refEntries = (Struct_14075bc40_newEntry*)&this->standingStonePerks;  // src: GUESS (medium) (array slot at +0x4F0)
+    unsigned entryCount = (*(clib::BSTArray<uint32_t>*)(&this->standingStonePerks.capacity)).capacity;  // src: GUESS (medium) (capacity of +0x4F0 array)
+    if (entryCount) {
+        Struct_140750450_cur* entry = (Struct_140750450_cur*)refEntries->perk;  // src: GUESS (medium) (scan cursor over refcounted entries)
+        char* entryEnd = (char*)entry + 0x10 * (unsigned long long)entryCount;  // src: GUESS (high) (end of scan)
+        while ((char*)entry != entryEnd) {
+            if (*(void**)entry == (void*)perk) {
+                ++entry->instanceState;  // bump refcount of existing entry
+                return;
             }
+            ++entry;
         }
-        AllocFunctor allocator;  // src: GUESS (medium) (allocator functor passed to sub_140ce0a20)
-        allocator.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        allocator.p = refEntries;
-        unsigned newIndex = BSTArrayBase_AddUninitialized((unsigned*)((void**)refEntries + 2), (IAllocatorFunctor*)&allocator, refEntries->refCount, 0x10);  // src: GUESS (medium) (index of appended slot)
-        if (newIndex != 0xFFFFFFFFu) {
-            Struct_14075bc40_newEntry* newEntry = &((Struct_14075bc40_newEntry*)refEntries->perk)[(unsigned long long)newIndex];  // src: GUESS (medium) (freshly appended entry)
-            newEntry->perk = perk;
-            newEntry->refCount = 1;  // initial refcount
-        }
-        unsigned matchIndex = 0xFFFFFFFFu;  // src: GUESS (low) (index of perk in standing-stone list)
-        unsigned standingCount = (*(clib::BSTArray<BGSPerk*>*)(&this->perks.capacity)).capacity;  // src: GUESS (low) (element count of +0x4D8 list)
-        unsigned scanIndex = 0;  // src: GUESS (low) (loop counter over +0x4D8 list)
-        if (standingCount) {
-            while (1) {
-                unsigned prevIndex = scanIndex;  // src: GUESS (low)
+    }
+    AllocFunctor allocator;  // src: GUESS (medium) (allocator functor passed to sub_140ce0a20)
+    allocator.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+    allocator.p = refEntries;
+    unsigned newIndex = BSTArrayBase_AddUninitialized((unsigned*)((void**)refEntries + 2), (IAllocatorFunctor*)&allocator, refEntries->refCount, 0x10);  // src: GUESS (medium) (index of appended slot)
+    if (newIndex != 0xFFFFFFFFu) {
+        Struct_14075bc40_newEntry* newEntry = &((Struct_14075bc40_newEntry*)refEntries->perk)[(unsigned long long)newIndex];  // src: GUESS (medium) (freshly appended entry)
+        newEntry->perk = perk;
+        newEntry->refCount = 1;  // initial refcount
+    }
+    unsigned matchIndex = 0xFFFFFFFFu;  // src: GUESS (low) (index of perk in standing-stone list)
+    unsigned standingCount = (*(clib::BSTArray<BGSPerk*>*)(&this->perks.capacity)).capacity;  // src: GUESS (low) (element count of +0x4D8 list)
+    unsigned scanIndex = 0;  // src: GUESS (low) (loop counter over +0x4D8 list)
+    if (standingCount) {
+        while (1) {
+            unsigned prevIndex = scanIndex;  // src: GUESS (low)
+            if (matchIndex != 0xFFFFFFFFu)
+                break;
+            unsigned curIndex = scanIndex++;  // src: GUESS (low)
+            matchIndex = prevIndex;
+            if (((void**)this->perks.data)[curIndex] != (void*)perk)
+                matchIndex = 0xFFFFFFFFu;
+            if (scanIndex >= standingCount) {
                 if (matchIndex != 0xFFFFFFFFu)
-                    break;
-                unsigned curIndex = scanIndex++;  // src: GUESS (low)
-                matchIndex = prevIndex;
-                if (((void**)this->perks.data)[curIndex] != (void*)perk)
-                    matchIndex = 0xFFFFFFFFu;
-                if (scanIndex >= standingCount) {
-                    if (matchIndex != 0xFFFFFFFFu)
-                        return;
-                    goto LABEL_16;
-                }
+                    return;
+                goto LABEL_16;
             }
-        } else {
-        LABEL_16:
-            this->AddPerkImpl(perk, true);
         }
-    } catch (...) {
-        throw;
+    } else {
+    LABEL_16:
+        this->AddPerkImpl(perk, true);
     }
 }
 

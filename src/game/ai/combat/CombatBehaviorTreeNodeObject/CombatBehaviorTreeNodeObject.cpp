@@ -701,21 +701,17 @@ CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::DeletingDtor_CombatB
 // sub_140879280: init sub-object at (*self + local_offset), zero its +0x18 slot, tail-call sub_1408762f0 with *self + self->[0x120].
 __int64 CombatBehaviorTreeNodeObject::Enter_CombatBehaviorFindWeapon(__int64 selfAddr /* src: GUESS (medium) */) {
     SKD_FN(140879280);
-    try {
-        CombatBehaviorThread* self = (CombatBehaviorThread*)selfAddr;  // src: GUESS (high)
-        struct {
-            char buf[8];  // src: GUESS (low) (output buffer filled by sub_14055f110)
-            unsigned offset;  // src: GUESS (medium) (added to *self to get sub-object)
-        } loc;  // src: GUESS (medium)
-        ByteBuffer_ReserveAdvance((void**)self, (clib::CombatBehaviorStack__ObjectPtr*)loc.buf, 0x20);
-        Struct_140879280_subObj* subObj = (Struct_140879280_subObj*)((char*)(*(void**)&self->stack.buffer) + loc.offset);  // src: GUESS (medium)
-        BSTArrayHeapAllocator_ctor((char*)subObj);
-        BSTArrayBase_ctor((char*)&subObj->entryCount);
-        subObj->unk18 = 0;
-        return CombatBehaviorFindWeapon_Enter((long long)(*(void**)&self->stack.buffer) + self->stackPos);
-    } catch (...) {
-        throw;
-    }
+    CombatBehaviorThread* self = (CombatBehaviorThread*)selfAddr;  // src: GUESS (high)
+    struct {
+        char buf[8];  // src: GUESS (low) (output buffer filled by sub_14055f110)
+        unsigned offset;  // src: GUESS (medium) (added to *self to get sub-object)
+    } loc;  // src: GUESS (medium)
+    ByteBuffer_ReserveAdvance((void**)self, (clib::CombatBehaviorStack__ObjectPtr*)loc.buf, 0x20);
+    Struct_140879280_subObj* subObj = (Struct_140879280_subObj*)((char*)(*(void**)&self->stack.buffer) + loc.offset);  // src: GUESS (medium)
+    BSTArrayHeapAllocator_ctor((char*)subObj);
+    BSTArrayBase_ctor((char*)&subObj->entryCount);
+    subObj->unk18 = 0;
+    return CombatBehaviorFindWeapon_Enter((long long)(*(void**)&self->stack.buffer) + self->stackPos);
 }
 
 // sub_1408792f0  name: CombatBehaviorTreeNodeObject<CombatBehaviorSequence>::Enter  // src: LE_MAP (?Enter@?$CombatBehaviorTreeNodeObject@VCombatBehaviorSequence@@@@UBEXPAVCombatBehaviorThread@@@Z, matched by vtable slot 0x2 of ?$CombatBehaviorTreeNodeObject@VCombatBehaviorSequence@@)

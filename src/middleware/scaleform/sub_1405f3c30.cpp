@@ -16,19 +16,15 @@ static_assert(sizeof(Struct_1405f3c30_a1) == 0x58, "Struct_1405f3c30_a1 layout")
 extern "C" void* DAT_1432049c0;
 extern "C" void BGSChargenUtils_ClearMetadata(void* p);  // 1405f6c50
 
-extern "C" BNETRequester* sub_1405f3c30(BNETRequester* requesterSelf /* src: GUESS (medium) */) {
-    try {
-        g_pRequester = requesterSelf;
-        requesterSelf->pendingRequests = 0;
-        InitializeCriticalSection((LPCRITICAL_SECTION)((Struct_1405f3c30_a1*)requesterSelf)->requestLock);
-        requesterSelf->unk40 = 0;
-        requesterSelf->responseQueue = 0;
-        InitializeCriticalSection((LPCRITICAL_SECTION)((Struct_1405f3c30_a1*)requesterSelf)->responseLock);
-        requesterSelf->activeRequestName = 0;
-        requesterSelf->unk88 = 0;
-        BGSChargenUtils_ClearMetadata(requesterSelf);
-    } catch (...) {
-        throw;
-    }
+extern "C" BNETRequester* sub_1405f3c30(BNETRequester* requesterSelf /* src: GUESS (medium) */) throw(...) {
+    g_pRequester = requesterSelf;
+    requesterSelf->pendingRequests = 0;
+    InitializeCriticalSection((LPCRITICAL_SECTION)((Struct_1405f3c30_a1*)requesterSelf)->requestLock);
+    requesterSelf->unk40 = 0;
+    requesterSelf->responseQueue = 0;
+    InitializeCriticalSection((LPCRITICAL_SECTION)((Struct_1405f3c30_a1*)requesterSelf)->responseLock);
+    requesterSelf->activeRequestName = 0;
+    requesterSelf->unk88 = 0;
+    BGSChargenUtils_ClearMetadata(requesterSelf);
     return requesterSelf;
 }

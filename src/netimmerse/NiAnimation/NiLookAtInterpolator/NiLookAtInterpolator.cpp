@@ -400,15 +400,11 @@ long long NiLookAtInterpolator::Construct_140f80330(void* lookAt /* src: GUESS (
 // sub_140f80490: NiLookAtInterpolator ctor body (vptr store, member inits, tail-call to sub_140f6cc00)
 void** NiLookAtInterpolator::Destruct() {
     SKD_FN(140f80490);
-    try {
-        (*(void**)this) = NiLookAtInterpolator_vftable;
-        BSFixedString_assign_b11e0((char**)&this->lookAtName, (char**)g_EmptyFS);
-        CRT_EHVectorDestructorIterator(&this->interpolators[0], 8, 3, RcSmartPtr_Release);
-        BSFixedString_Release(&this->lookAtName);
-        return NiInterpolator_dtor_6cc00(this);
-    } catch (...) {
-        throw;
-    }
+    (*(void**)this) = NiLookAtInterpolator_vftable;
+    BSFixedString_assign_b11e0((char**)&this->lookAtName, (char**)g_EmptyFS);
+    CRT_EHVectorDestructorIterator(&this->interpolators[0], 8, 3, RcSmartPtr_Release);
+    BSFixedString_Release(&this->lookAtName);
+    return NiInterpolator_dtor_6cc00(this);
 }
 
 // sub_140f80cb0  name: NiLookAtInterpolator::Collapse  // src: FNV_XBOX_PDB (vtable slot 0x31 of NiLookAtInterpolator, by order between named slots)
@@ -491,20 +487,16 @@ bool NiLookAtInterpolator::ResolveDependencies(void* pkPalette /* name src: FO4_
 bool NiLookAtInterpolator::SetUpDependencies() {
     SKD_FN(140f80e10);
     const char* str = (const char*)this->pkLookAt->name.data;  // src: GUESS (medium) interpolator name string
-    try {
-        if (str) {
-            char* tmp;  // src: GUESS (low) temporary string handle, released below
-            Opaque_140f80e10_resolved* resolved = (Opaque_140f80e10_resolved*)BSFixedString_ctor_b0f90(&tmp, (char*)str);  // src: GUESS (medium) resolved entry
-            BSFixedString_assign_b11e0((char**)&this->lookAtName, (char**)resolved);
-            BSFixedString_Release((clib::BSFixedString*)&tmp);
-            this->pkLookAt = 0;
-            return 1;
-        } else {
-            BSFixedString_assign_b11e0((char**)&this->lookAtName, &(*(char**)&g_EmptyFS));
-            return 0;
-        }
-    } catch (...) {
-        throw;
+    if (str) {
+        char* tmp;  // src: GUESS (low) temporary string handle, released below
+        Opaque_140f80e10_resolved* resolved = (Opaque_140f80e10_resolved*)BSFixedString_ctor_b0f90(&tmp, (char*)str);  // src: GUESS (medium) resolved entry
+        BSFixedString_assign_b11e0((char**)&this->lookAtName, (char**)resolved);
+        BSFixedString_Release((clib::BSFixedString*)&tmp);
+        this->pkLookAt = 0;
+        return 1;
+    } else {
+        BSFixedString_assign_b11e0((char**)&this->lookAtName, &(*(char**)&g_EmptyFS));
+        return 0;
     }
 }
 

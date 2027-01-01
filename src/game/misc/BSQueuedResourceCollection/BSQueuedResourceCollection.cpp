@@ -279,16 +279,12 @@ const unsigned int kStateLoading = 0x20000000;  // src: GUESS (confidence: low) 
 // sub_1401524f0: calls 4 sub-inits on this, then conditionally frees this (size 0x88) when flag bit 0 set; returns this.
 BSQueuedResourceCollection* BSQueuedResourceCollection::ScalarDeletingDtor(bool freeFlag /* src: GUESS (medium) */) {
     SKD_FN(1401524f0);
-    try {
-        sub_140152970(&this->entryCapacity, true);
-        BSTArrayBase_dtor_e0ca0();
-        BSResource_IEntryDB_PostFlushNotify_dtor(&this->__vftable_BSResource__IEntryDB__PostFlushNotify_);
-        QueuedFile_dtor_c79a0((QueuedFile*)this);
-        if (freeFlag) {
-            operator_delete_sized(this, 0x88);
-        }
-    } catch (...) {
-        throw;
+    sub_140152970(&this->entryCapacity, true);
+    BSTArrayBase_dtor_e0ca0();
+    BSResource_IEntryDB_PostFlushNotify_dtor(&this->__vftable_BSResource__IEntryDB__PostFlushNotify_);
+    QueuedFile_dtor_c79a0((QueuedFile*)this);
+    if (freeFlag) {
+        operator_delete_sized(this, 0x88);
     }
     return this;
 }
@@ -487,17 +483,13 @@ void BSQueuedResourceCollection::WaitForPendingRecords() {
 BSQueuedResourceCollection* BSQueuedResourceCollection::DeletingDtor_1404349c0(int flags /* src: GUESS (medium) */) {
     SKD_FN(1404349c0);
     int deleteFlags = flags;  // src: GUESS (medium) copy of the arg, tested for bit 0 after teardown
-    try {
-        // clear the entry list at +0x58 before tearing down the members
-        BSTArray_BSQueuedResourceCollection_HandleEntry_BSTSmallArrayHeapAllocator_Clear_34ae0(&this->entryCapacity, true);
-        ((void (*)(void*))BSTArrayBase_dtor_e0ca0)(&this->entryCount);
-        BSResource_IEntryDB_PostFlushNotify_dtor(&this->__vftable_BSResource__IEntryDB__PostFlushNotify_);
-        QueuedFile_dtor_c79a0((QueuedFile*)this);
-        if (deleteFlags & 1)
-            operator_delete_sized(this, 0x88);
-    } catch (...) {
-        throw;
-    }
+    // clear the entry list at +0x58 before tearing down the members
+    BSTArray_BSQueuedResourceCollection_HandleEntry_BSTSmallArrayHeapAllocator_Clear_34ae0(&this->entryCapacity, true);
+    ((void (*)(void*))BSTArrayBase_dtor_e0ca0)(&this->entryCount);
+    BSResource_IEntryDB_PostFlushNotify_dtor(&this->__vftable_BSResource__IEntryDB__PostFlushNotify_);
+    QueuedFile_dtor_c79a0((QueuedFile*)this);
+    if (deleteFlags & 1)
+        operator_delete_sized(this, 0x88);
     return this;
 }
 

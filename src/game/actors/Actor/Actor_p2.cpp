@@ -5948,38 +5948,34 @@ long long Actor::TryShieldBash(unsigned char flag /* src: GUESS (low) */) {
     char(&reqBuf30)[0x28] /* src: GUESS (low) */ = req.s30;
     int& reqF58 /* src: GUESS (low) */ = req.f58;
 
-    try {
-        if (this->currentProcess) {
-            copyBuf = (Opaque_1406cbdb0_copyBuf*)Actor_GetWeaponPosition(this, flag);
-            AIProcess_SaveWeaponLastPos(this->currentProcess, flag, copyBuf);
-        }
-        result = this->FindMeleeTarget();
-        targetPtr = (Character*)result;
-        if (result) {
-            passed = targetPtr->IsBlocking();
+    if (this->currentProcess) {
+        copyBuf = (Opaque_1406cbdb0_copyBuf*)Actor_GetWeaponPosition(this, flag);
+        AIProcess_SaveWeaponLastPos(this->currentProcess, flag, copyBuf);
+    }
+    result = this->FindMeleeTarget();
+    targetPtr = (Character*)result;
+    if (result) {
+        passed = targetPtr->IsBlocking();
+        result = (void*)(unsigned long long)passed;
+        if (passed) {
+            passed = CombatUtilities::IsTargetWithinStrikeAngle(targetPtr, this, &targetPtr->data.location.x, (float*)&this->data.location, 0, kFloat_1_copy10, 0, 0);
             result = (void*)(unsigned long long)passed;
             if (passed) {
-                passed = CombatUtilities::IsTargetWithinStrikeAngle(targetPtr, this, &targetPtr->data.location.x, (float*)&this->data.location, 0, kFloat_1_copy10, 0, 0);
-                result = (void*)(unsigned long long)passed;
-                if (passed) {
-                    actionForm = BGSDefaultObjectManager_GetDefaultObject(0x4A);
-                    ActionInput_ctor(&req, 2, targetPtr, actionForm, 0);
-                    ActionOutput_ctor(reqName);
-                    reqF58 = 0;
-                    reqBase[0] = TESActionData_vftable;
-                    TESActionData_Process(&req);
-                    reqBase[0] = BGSActionData_vftable;
-                    BSFixedString_Release((clib::BSFixedString*)reqBuf30);
-                    BSFixedString_Release((clib::BSFixedString*)reqName);
-                    ActionInput_dtor_f3900(&req);
-                    return (long long)result;
-                }
+                actionForm = BGSDefaultObjectManager_GetDefaultObject(0x4A);
+                ActionInput_ctor(&req, 2, targetPtr, actionForm, 0);
+                ActionOutput_ctor(reqName);
+                reqF58 = 0;
+                reqBase[0] = TESActionData_vftable;
+                TESActionData_Process(&req);
+                reqBase[0] = BGSActionData_vftable;
+                BSFixedString_Release((clib::BSFixedString*)reqBuf30);
+                BSFixedString_Release((clib::BSFixedString*)reqName);
+                ActionInput_dtor_f3900(&req);
+                return (long long)result;
             }
         }
-        return (long long)result;
-    } catch (...) {
-        throw;
     }
+    return (long long)result;
 }
 
 // sub_1406d32c0  name: Actor::GetMount  // src: COMMONLIB (CommonLibSSE-po3)

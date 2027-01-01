@@ -274,18 +274,14 @@ long long BSTArray::Destruct_1402038f0() {
 __int64 BSTArray::Destruct_14020aa40() {
     SKD_FN(14020aa40);
     clib::BSTArray<void>* self /* src: GUESS (medium) */ = (clib::BSTArray<void>*)this;
-  try {
-    if (self->data) {
-      BSTArrayHeapAllocator_Deallocate(self);
-      self->size = 0;
-      BSTArrayBase_dtor_e0ca0((void*)((__int64)self + 0x10));
-    } else {
-      BSTArrayBase_dtor_e0ca0((void*)((__int64)self + 0x10));
-    }
-    return ((__int64(*)(__int64))&BSTArrayHeapAllocator_dtor)((__int64)self);
-  } catch (...) {
-    throw;
-  }
+if (self->data) {
+  BSTArrayHeapAllocator_Deallocate(self);
+  self->size = 0;
+  BSTArrayBase_dtor_e0ca0((void*)((__int64)self + 0x10));
+} else {
+  BSTArrayBase_dtor_e0ca0((void*)((__int64)self + 0x10));
+}
+return ((__int64(*)(__int64))&BSTArrayHeapAllocator_dtor)((__int64)self);
 }
 
 // sub_1402f7e70  name: BSTArray::~BSTArray  // src: GUESS (confidence: medium) (releases refcounted elements, frees storage, zeroes count at +0x10, then tail-calls a free-like rout)
@@ -422,25 +418,21 @@ void BSTArray::Destruct_140540f60() {
 void BSTArray::Destruct_140585690() {
     SKD_FN(140585690);
     clib::BSTArray<void>* self = (clib::BSTArray<void>*)this;
-  try {
-    char* element = (char*)self->data;  // src: GUESS (medium)
-    unsigned int* count = (unsigned int*)((char*)self + 0x10);  // src: GUESS (medium)
-    if (element) {
-      unsigned int n = *count;  // src: GUESS (medium)
-      if (n) {
-        do {
-          ((PolymorphicObject*)element)->DeletingDtor(0);
-          element += 0x2a8;
-        } while (--n);
-      }
-      BSTArrayHeapAllocator_Deallocate(self);
-      *count = 0;
-    }
-    BSTArrayBase_dtor_e0ca0(count);
-    return BSTArrayHeapAllocator_dtor(self);
-  } catch (...) {
-    throw;
+char* element = (char*)self->data;  // src: GUESS (medium)
+unsigned int* count = (unsigned int*)((char*)self + 0x10);  // src: GUESS (medium)
+if (element) {
+  unsigned int n = *count;  // src: GUESS (medium)
+  if (n) {
+    do {
+      ((PolymorphicObject*)element)->DeletingDtor(0);
+      element += 0x2a8;
+    } while (--n);
   }
+  BSTArrayHeapAllocator_Deallocate(self);
+  *count = 0;
+}
+BSTArrayBase_dtor_e0ca0(count);
+return BSTArrayHeapAllocator_dtor(self);
 }
 
 // sub_14058ec30  name: BSTArray::~BSTArray  // src: GUESS (confidence: medium) (releases each 0x20 element's two members, frees buffer, zeroes count at +0x10, returns arr)
@@ -448,27 +440,23 @@ void BSTArray::Destruct_140585690() {
 void* BSTArray::Destruct_14058ec30() {
     SKD_FN(14058ec30);
     clib::BSTArray<void>* arr /* src: GUESS (medium) */ = (clib::BSTArray<void>*)this;
-  try {
-    char* elements = (char*)arr->data;  // src: GUESS (medium)
-    if (elements) {
-      unsigned* count = &arr->size;  // src: GUESS (medium)
-      if (*count) {
-        // Each element is 0x20 bytes with two pointer-like members to release.
-        unsigned long long remaining = *count;  // src: GUESS (medium)
-        do {
-          FreeBlockAndNull(elements + 0x10);
-          FreeBlockAndNull(elements);
-          elements += 0x20;
-          --remaining;
-        } while (remaining);
-      }
-      BSTArrayHeapAllocator_Deallocate(arr);
-      *count = 0;
-    }
-    BSTArrayBase_dtor_e0ca0(&arr->size);
-  } catch (...) {
-    throw;
+char* elements = (char*)arr->data;  // src: GUESS (medium)
+if (elements) {
+  unsigned* count = &arr->size;  // src: GUESS (medium)
+  if (*count) {
+    // Each element is 0x20 bytes with two pointer-like members to release.
+    unsigned long long remaining = *count;  // src: GUESS (medium)
+    do {
+      FreeBlockAndNull(elements + 0x10);
+      FreeBlockAndNull(elements);
+      elements += 0x20;
+      --remaining;
+    } while (remaining);
   }
+  BSTArrayHeapAllocator_Deallocate(arr);
+  *count = 0;
+}
+BSTArrayBase_dtor_e0ca0(&arr->size);
   return ((void* (*)(void*))BSTArrayHeapAllocator_dtor)(arr);
 }
 
@@ -506,28 +494,24 @@ char* BSTArray::Construct_14062b820(unsigned int capacity /* src: GUESS (medium)
 long long BSTArray::Destruct_14062bbc0() {
     SKD_FN(14062bbc0);
     clib::BSTArray<void>* arrayHolder /* src: GUESS (medium) */ = (clib::BSTArray<void>*)this;
-    try {
-        char* elem = (char*)arrayHolder->data;  // src: GUESS (medium) current array element
-        unsigned int* countPtr = &arrayHolder->size;  // src: GUESS (medium) element count at +0x10
-        if (elem) {
-            if (*countPtr) {
-                unsigned int remaining = *countPtr;  // src: GUESS (medium) loop counter
-                // each 0x10 element holds two BSFixedString fields, released in turn (sub_140eb1100 = BSFixedString::Release)
-                do {
-                    BSFixedString_Release(elem + 8);
-                    BSFixedString_Release(elem);
-                    elem += 0x10;
-                    --remaining;
-                } while (remaining);
-            }
-            BSTArrayHeapAllocator_Deallocate(arrayHolder);
-            *countPtr = 0;
+    char* elem = (char*)arrayHolder->data;  // src: GUESS (medium) current array element
+    unsigned int* countPtr = &arrayHolder->size;  // src: GUESS (medium) element count at +0x10
+    if (elem) {
+        if (*countPtr) {
+            unsigned int remaining = *countPtr;  // src: GUESS (medium) loop counter
+            // each 0x10 element holds two BSFixedString fields, released in turn (sub_140eb1100 = BSFixedString::Release)
+            do {
+                BSFixedString_Release(elem + 8);
+                BSFixedString_Release(elem);
+                elem += 0x10;
+                --remaining;
+            } while (remaining);
         }
-        BSTArrayBase_dtor_e0ca0(countPtr);
-        return ((fn_ret)BSTArrayHeapAllocator_dtor)(arrayHolder);
-    } catch (...) {
-        throw;
+        BSTArrayHeapAllocator_Deallocate(arrayHolder);
+        *countPtr = 0;
     }
+    BSTArrayBase_dtor_e0ca0(countPtr);
+    return ((fn_ret)BSTArrayHeapAllocator_dtor)(arrayHolder);
 }
 
 // sub_1407676d0  name: BSTArray::~BSTArray  // src: GUESS (confidence: medium) (frees the array buffer if set, zeroes size, destroys member at +0x10, then tail-calls a final teardo)
@@ -535,17 +519,13 @@ long long BSTArray::Destruct_14062bbc0() {
 void BSTArray::Destruct_1407676d0() {
     SKD_FN(1407676d0);
     clib::BSTArray<void>* self /* src: GUESS (medium) */ = (clib::BSTArray<void>*)this;
-  try {
-    if (self->data) {
-      BSTArrayHeapAllocator_Deallocate(self);  // BSTArrayBase::FreeBuffer
-      self->size = 0;
-      BSTArrayBase_dtor_e0ca0((char*)self + 0x10);
-    } else {
-      BSTArrayBase_dtor_e0ca0((char*)self + 0x10);
-    }
-  } catch (...) {
-    throw;
-  }
+if (self->data) {
+  BSTArrayHeapAllocator_Deallocate(self);  // BSTArrayBase::FreeBuffer
+  self->size = 0;
+  BSTArrayBase_dtor_e0ca0((char*)self + 0x10);
+} else {
+  BSTArrayBase_dtor_e0ca0((char*)self + 0x10);
+}
   // final teardown of the array object, tail-called
   BSTArrayHeapAllocator_dtor(self);
 }
@@ -661,17 +641,13 @@ void BSTArray::Destruct_140bd7bf0() {
 void BSTArray::Destruct_140ce1bc0() {
     SKD_FN(140ce1bc0);
     clib::BSTArray<void>* array /* src: GUESS (medium) */ = (clib::BSTArray<void>*)this;
-  try {
-    // Release the element storage only when it is allocated, then clear the count.
-    if (array->data) {
-      BSTArrayHeapAllocator_Deallocate(array);
-      array->size = 0;
-    }
-    BSTArrayBase_dtor_e0ca0((char*)array + 0x10);
-    BSTArrayHeapAllocator_dtor(array);
-  } catch (...) {
-    throw;
-  }
+// Release the element storage only when it is allocated, then clear the count.
+if (array->data) {
+  BSTArrayHeapAllocator_Deallocate(array);
+  array->size = 0;
+}
+BSTArrayBase_dtor_e0ca0((char*)array + 0x10);
+BSTArrayHeapAllocator_dtor(array);
 }
 
 // sub_140ceb420  name: BSTArray::~BSTArray  // src: GUESS (confidence: medium) (frees held storage, zeroes size at +0x10, then calls the base destructor sub_140ce0f30)
@@ -681,15 +657,11 @@ void BSTArray::Destruct_140ce1bc0() {
 void BSTArray::Destruct_140ceb420() {
     SKD_FN(140ceb420);
     clib::BSTArray<void>* self = (clib::BSTArray<void>*)this;
-  try {
-    if (self->data) {
-      BSTArrayHeapAllocator_Deallocate(self);
-      self->size = 0;
-    }
-    BSTArrayBase_dtor_e0ca0(&self->size);
-  } catch (...) {
-    throw;
-  }
+if (self->data) {
+  BSTArrayHeapAllocator_Deallocate(self);
+  self->size = 0;
+}
+BSTArrayBase_dtor_e0ca0(&self->size);
   BSTArrayHeapAllocator_dtor(self);
 }
 
@@ -756,17 +728,13 @@ void BSTArray::Destruct_1411de8a0() {
     SKD_FN(1411de8a0);
     clib::BSTArray<void>* self /* src: GUESS (medium) */ = (clib::BSTArray<void>*)this;
   typedef void (*fn1)(void*);
-  try {
-    // Release the backing storage if present, then reset the size field.
-    if (self->data) {
-      BSTArrayHeapAllocator_Deallocate(self);
-      self->size = 0;
-    }
-    ((fn1)&BSTArrayBase_dtor_e0ca0)(((Struct_1411de8a0_self*)self)->count);
-    ((fn1)&BSTArrayHeapAllocator_dtor)(self);
-  } catch (...) {
-    throw;
-  }
+// Release the backing storage if present, then reset the size field.
+if (self->data) {
+  BSTArrayHeapAllocator_Deallocate(self);
+  self->size = 0;
+}
+((fn1)&BSTArrayBase_dtor_e0ca0)(((Struct_1411de8a0_self*)self)->count);
+((fn1)&BSTArrayHeapAllocator_dtor)(self);
 }
 
 // sub_1414c6d50  name: BSTArray::~BSTArray  // src: GUESS (confidence: high) (releases each item, sets the size to 0 and frees the block)

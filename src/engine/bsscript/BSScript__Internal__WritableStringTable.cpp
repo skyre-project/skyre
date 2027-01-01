@@ -255,14 +255,10 @@ void* BSScript__Internal__WritableStringTable::WritableStringTable(int value /* 
 void BSScript__Internal__WritableStringTable::AddToStringTable(void* const* name /* src: GUESS (low) */) {
     SKD_FN(1414ab270);
     BSScript__Internal__WritableStringTable* out /* src: GUESS (low) */ = (BSScript__Internal__WritableStringTable*)this;
-    try {
-        void* temp;  // src: GUESS (medium) temp string built from name, freed below
-        Opaque_1414ab270_built* built = (Opaque_1414ab270_built*)BSFixedString_ctor_b1040(&temp, (void*)name);  // src: GUESS (medium) returned temp handle
-        BSScriptHashTable_FindOrInsert(out, built);
-        BSFixedString_Release(&temp);  // retail 0x1414ab29e: rcx = &temp (rsp+0x50)
-    } catch (...) {
-        throw;
-    }
+    void* temp;  // src: GUESS (medium) temp string built from name, freed below
+    Opaque_1414ab270_built* built = (Opaque_1414ab270_built*)BSFixedString_ctor_b1040(&temp, (void*)name);  // src: GUESS (medium) returned temp handle
+    BSScriptHashTable_FindOrInsert(out, built);
+    BSFixedString_Release(&temp);  // retail 0x1414ab29e: rcx = &temp (rsp+0x50)
 }
 
 // sub_1414ab620  name: BSScript::Internal::WritableStringTable::WriteString  // src: LE_MAP (matched by hand, confidence: medium: body, callers; BSScript::Internal::WritableStringTable::WriteString: the second overload of the .obj, between the first and WriteStringCI: converts the string and calls the first)

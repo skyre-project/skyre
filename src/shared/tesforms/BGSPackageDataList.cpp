@@ -656,11 +656,7 @@ uint8_t BGSPackageDataList::GetNextUID() {
 void BGSPackageDataList::Destruct_14044b580() {
     SKD_FN(14044b580);
     BGSPackageDataList* self = (BGSPackageDataList*)this;
-    try {
-        ((void (*)(void* self))BGSPackageDataList_DeleteData)(self);
-    } catch (...) {
-        throw;
-    }
+    ((void (*)(void* self))BGSPackageDataList_DeleteData)(self);
 }
 
 // sub_14044bcd0  name: BGSPackageDataList::GetByUID  // src: FO4_PDB (BGSPackageDataList::GetByUID, Diaphora partial match (Same nodes, edges, loops and strongly connected components, ratio 0.919), agrees with candidate rank 1)

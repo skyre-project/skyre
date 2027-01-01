@@ -1273,11 +1273,7 @@ long long BSSystemMonitor::SetVersionString(const char* str /* src: GUESS (mediu
     BSSystemMonitor* self = (BSSystemMonitor*)this;
     char* fixedString;  // src: GUESS (medium)
     Opaque_141594560_initResult* initResult;  // src: GUESS (low)
-    try {
-        initResult = (Opaque_141594560_initResult*)BSFixedString_ctor_b0f90(&fixedString, str);
-        BSFixedString_MoveAssign(&self->versionString, initResult);
-        return ((long long (*)(void*))BSFixedString_Release)(&fixedString);
-    } catch (...) {
-        throw;
-    }
+    initResult = (Opaque_141594560_initResult*)BSFixedString_ctor_b0f90(&fixedString, str);
+    BSFixedString_MoveAssign(&self->versionString, initResult);
+    return ((long long (*)(void*))BSFixedString_Release)(&fixedString);
 }

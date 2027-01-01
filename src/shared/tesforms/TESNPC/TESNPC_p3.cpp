@@ -2064,44 +2064,40 @@ float TESNPC::GetFaceMorphValue(unsigned short id /* src: GUESS (medium) */) {
 // sub_1403c8ac0: conditionally frees the container at self+0x260 (element frees, holder reset, block free) and clears the slot.
 void TESNPC::ClearTintLayers() {
     SKD_FN(1403c8ac0);
-    try {
-        if (!((unsigned char)(this->actorData.actorBaseFlags >> 2) & 1) && bUseFaceGenPreprocessedHeads_General) {
-            // first pass: free each element, then the holder's block
-            clib::BSTArray<void*>* tintArr = (clib::BSTArray<void*>*)this->tintLayers;  // src: GUESS (medium)
-            if (tintArr) {
-                unsigned count = tintArr->size;  // src: GUESS (medium) (count field at +0x10)
-                if (count) {
-                    void** it = (void**)tintArr->data;  // src: GUESS (medium) (data pointer at +0x0)
-                    void** end = it + count;  // src: GUESS (medium)
-                    if (it != end) {
-                        do {
-                            operator_delete_sized(*it, 0xc);
-                            ++it;
-                        } while (it != end);
-                    }
-                }
-                if (tintArr->data) {
-                    BSTArrayHeapAllocator_Deallocate((void**)tintArr);
-                    tintArr->size = 0;
+    if (!((unsigned char)(this->actorData.actorBaseFlags >> 2) & 1) && bUseFaceGenPreprocessedHeads_General) {
+        // first pass: free each element, then the holder's block
+        clib::BSTArray<void*>* tintArr = (clib::BSTArray<void*>*)this->tintLayers;  // src: GUESS (medium)
+        if (tintArr) {
+            unsigned count = tintArr->size;  // src: GUESS (medium) (count field at +0x10)
+            if (count) {
+                void** it = (void**)tintArr->data;  // src: GUESS (medium) (data pointer at +0x0)
+                void** end = it + count;  // src: GUESS (medium)
+                if (it != end) {
+                    do {
+                        operator_delete_sized(*it, 0xc);
+                        ++it;
+                    } while (it != end);
                 }
             }
-            // second pass: release the holder and free the container block
-            clib::BSTArray<void*>* tintArrFinal = (clib::BSTArray<void*>*)this->tintLayers;  // src: GUESS (medium)
-            if (tintArrFinal) {
-                if (tintArrFinal->data) {
-                    BSTArrayHeapAllocator_Deallocate((void**)tintArrFinal);
-                    tintArrFinal->size = 0;
-                    BSTArrayBase_dtor_e0ca0(&tintArrFinal->size);
-                } else {
-                    BSTArrayBase_dtor_e0ca0(&tintArrFinal->size);
-                }
-                BSTArrayHeapAllocator_dtor(tintArrFinal);
-                operator_delete_sized(tintArrFinal, 0x18);
+            if (tintArr->data) {
+                BSTArrayHeapAllocator_Deallocate((void**)tintArr);
+                tintArr->size = 0;
             }
-            this->tintLayers = 0;
         }
-    } catch (...) {
-        throw;
+        // second pass: release the holder and free the container block
+        clib::BSTArray<void*>* tintArrFinal = (clib::BSTArray<void*>*)this->tintLayers;  // src: GUESS (medium)
+        if (tintArrFinal) {
+            if (tintArrFinal->data) {
+                BSTArrayHeapAllocator_Deallocate((void**)tintArrFinal);
+                tintArrFinal->size = 0;
+                BSTArrayBase_dtor_e0ca0(&tintArrFinal->size);
+            } else {
+                BSTArrayBase_dtor_e0ca0(&tintArrFinal->size);
+            }
+            BSTArrayHeapAllocator_dtor(tintArrFinal);
+            operator_delete_sized(tintArrFinal, 0x18);
+        }
+        this->tintLayers = 0;
     }
 }
 

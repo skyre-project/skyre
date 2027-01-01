@@ -1286,43 +1286,39 @@ void ImageSpaceManager::InitEffects() {
 void* ImageSpaceManager::Construct_1414ed370() {
     SKD_FN(1414ed370);
     Struct_1414ed370_base* self /* src: GUESS (medium) */ = (Struct_1414ed370_base*)this;
-    try {
-        Struct_1414ed370_base* base = self;  // src: GUESS (medium)
-        base->unk00 = 0;
-        base->unk08 = 0;
-        base->unk10 = 0;
-        base->unk18 = 0;
-        // embedded array object at +0x20, vtable swapped after its slots are set up
-        Struct_1414ed370_embedded* embedded = (Struct_1414ed370_embedded*)&base->effects;  // src: GUESS (medium)
-        embedded->vtbl = vtbl_141b32938;
-        base->effectCapacity = 0x9F;
-        base->unk34 = 0x10000;
-        embedded->elements = crt_NiMalloc(0x4F8);
-        embedded->vtbl = vtbl_141b32948;
-        base->unk38 = 0;
-        base->unk40 = 0xFFFFFFFFu;
-        base->unk48 = 0;
-        base->unk50 = 0;
-        base->unk58 = 0;
-        base->unk78 = 0;
-        base->unk80 = 0xFFFFFFFFu;
-        *(void**)&base->unk84 = 0;
-        base->unk8C = 0;
-        base->unk90 = 0;
-        base->unk98 = 0;
-        base->unkA0 = 0;
-        base->unkA8 = 0;
-        base->unkB0 = 0;
-        base->unkB8 = 0;
-        base->unkC0 = 0;
-        ImageSpaceBaseData_ctor(&base->baseData);
-        base->unk210 = 1;
-        base->unk218 = 0;
-        ImageSpaceManager_Initialize(self);  // src: GUESS (low)
-        return self;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    Struct_1414ed370_base* base = self;  // src: GUESS (medium)
+    base->unk00 = 0;
+    base->unk08 = 0;
+    base->unk10 = 0;
+    base->unk18 = 0;
+    // embedded array object at +0x20, vtable swapped after its slots are set up
+    Struct_1414ed370_embedded* embedded = (Struct_1414ed370_embedded*)&base->effects;  // src: GUESS (medium)
+    embedded->vtbl = vtbl_141b32938;
+    base->effectCapacity = 0x9F;
+    base->unk34 = 0x10000;
+    embedded->elements = crt_NiMalloc(0x4F8);
+    embedded->vtbl = vtbl_141b32948;
+    base->unk38 = 0;
+    base->unk40 = 0xFFFFFFFFu;
+    base->unk48 = 0;
+    base->unk50 = 0;
+    base->unk58 = 0;
+    base->unk78 = 0;
+    base->unk80 = 0xFFFFFFFFu;
+    *(void**)&base->unk84 = 0;
+    base->unk8C = 0;
+    base->unk90 = 0;
+    base->unk98 = 0;
+    base->unkA0 = 0;
+    base->unkA8 = 0;
+    base->unkB0 = 0;
+    base->unkB8 = 0;
+    base->unkC0 = 0;
+    ImageSpaceBaseData_ctor(&base->baseData);
+    base->unk210 = 1;
+    base->unk218 = 0;
+    ImageSpaceManager_Initialize(self);  // src: GUESS (low)
+    return self;  // src: GUESS (low)
 }
 
 // sub_1414ed620  name: ImageSpaceManager::Initialize  // src: LE_MAP (?Initialize@ImageSpaceManager@@QAEXXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)

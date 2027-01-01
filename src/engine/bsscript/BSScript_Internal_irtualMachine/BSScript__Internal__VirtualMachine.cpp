@@ -4105,31 +4105,27 @@ unsigned int BSScript__Internal__VirtualMachine::FindObjectByHandle_1414b8c60(__
     BSScript__Internal__VirtualMachine* outer = reinterpret_cast<BSScript__Internal__VirtualMachine*>(reinterpret_cast<char*>(this) - 0x18);
     s64 key = handle;  // src: GUESS (medium)  // local copy: its address is passed to the lookup
     unsigned* lock = (unsigned*)(((char*)this) + 0x9428);  // src: GUESS (medium)
-    try {
-        BSRecursiveLock_Lock(lock, 0);
-        BSScript__Array* obj = (BSScript__Array*)*out;  // src: GUESS (medium)
-        if (obj) {
-            *out = 0;
-            ReleaseRefCountedObject_cc9e0((__int64)obj);
-        }
-        unsigned char result = BSTHashMap_Find_ca3b0(&outer->arrayTable, &key, out);  // src: GUESS (medium)
-        if (lock) {
-            // recursive unlock: drop one level, release the owner only when the count reaches zero
-            _mm_lfence();
-            if (lock[0] == (unsigned)GetCurrentThreadId()) {
-                if (lock[1] == 1) {
-                    lock[0] = 0;
-                    _mm_mfence();
-                    _InterlockedCompareExchange((volatile long*)(lock + 1), 0, 1);
-                    return (unsigned int)(unsigned char)(result);
-                }
-                _InterlockedDecrement((volatile long*)(lock + 1));
-            }
-        }
-        return (unsigned int)(unsigned char)(result);
-    } catch (...) {
-        throw;
+    BSRecursiveLock_Lock(lock, 0);
+    BSScript__Array* obj = (BSScript__Array*)*out;  // src: GUESS (medium)
+    if (obj) {
+        *out = 0;
+        ReleaseRefCountedObject_cc9e0((__int64)obj);
     }
+    unsigned char result = BSTHashMap_Find_ca3b0(&outer->arrayTable, &key, out);  // src: GUESS (medium)
+    if (lock) {
+        // recursive unlock: drop one level, release the owner only when the count reaches zero
+        _mm_lfence();
+        if (lock[0] == (unsigned)GetCurrentThreadId()) {
+            if (lock[1] == 1) {
+                lock[0] = 0;
+                _mm_mfence();
+                _InterlockedCompareExchange((volatile long*)(lock + 1), 0, 1);
+                return (unsigned int)(unsigned char)(result);
+            }
+            _InterlockedDecrement((volatile long*)(lock + 1));
+        }
+    }
+    return (unsigned int)(unsigned char)(result);
 }
 
 // sub_1414b8d20  name: BSScript_Internal_VirtualMachine::ReadVersionedInt  // src: GUESS (confidence: low) (reads 8 or 4 bytes from stream based on version at owner+0x94b0, then byte-swaps if flagged)
@@ -4407,26 +4403,22 @@ BSScript__Internal__VirtualMachine* BSScript__Internal__VirtualMachine::Destruct
 unsigned BSScript__Internal__VirtualMachine::SetLoader_cd4a0(BSScript__CompiledScriptLoader* arg /* src: GUESS (low) */) {
     SKD_FN(1414cd4a0);
     unsigned result;  // src: GUESS (medium)
-    try {
-        Struct_1414cd4a0_lock* lock = (Struct_1414cd4a0_lock*)&this->typeInfoLock;  // src: GUESS (medium) lock word at +0xC0, owner tid at +0, count at +4
-        BSRecursiveLock_Lock((unsigned*)lock, 0);
-        result = ((unsigned int (*)(void*, long long))(*(const BSScript__IObjectProcessor_vtbl**)&this->linker)->SetLoader)(&this->linker, (long long)arg);
-        if (lock) {
-            _mm_lfence();
-            result = GetCurrentThreadId();
-            if (*(unsigned*)lock == result) {
-                // last recursion level: clear owner, then release the count with cmpxchg
-                if (lock->lockCount == 1) {
-                    *(unsigned*)lock = 0;
-                    _mm_mfence();
-                    return _InterlockedCompareExchange((volatile long*)&lock->lockCount, 0, 1);
-                } else {
-                    _InterlockedDecrement((volatile long*)&lock->lockCount);
-                }
+    Struct_1414cd4a0_lock* lock = (Struct_1414cd4a0_lock*)&this->typeInfoLock;  // src: GUESS (medium) lock word at +0xC0, owner tid at +0, count at +4
+    BSRecursiveLock_Lock((unsigned*)lock, 0);
+    result = ((unsigned int (*)(void*, long long))(*(const BSScript__IObjectProcessor_vtbl**)&this->linker)->SetLoader)(&this->linker, (long long)arg);
+    if (lock) {
+        _mm_lfence();
+        result = GetCurrentThreadId();
+        if (*(unsigned*)lock == result) {
+            // last recursion level: clear owner, then release the count with cmpxchg
+            if (lock->lockCount == 1) {
+                *(unsigned*)lock = 0;
+                _mm_mfence();
+                return _InterlockedCompareExchange((volatile long*)&lock->lockCount, 0, 1);
+            } else {
+                _InterlockedDecrement((volatile long*)&lock->lockCount);
             }
         }
-    } catch (...) {
-        throw;
     }
     return result;
 }

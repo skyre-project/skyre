@@ -9,18 +9,14 @@ extern "C" bool FindByFixedStringKey(void* self, void* key, void* out);  // 1401
 extern "C" void BSReadWriteLock_LockForRead(void* lock);  // 140ce3250
 extern "C" void BSReadWriteLock_UnlockForRead(void* p);  // 140ce3510
 
-extern "C" long long sub_1401e59a0(const char** keyPtr /* src: GUESS (medium) */) {
-    try {
-        long long outValue = 0;  // src: GUESS (medium)
-        // bail out if the key is null, points at null, or the lookup table is missing
-        if (!(*keyPtr) || !*(char*)(*keyPtr) || !TESForm_pAllFormsByEditorID)
-            return 0;
-        BSReadWriteLock_LockForRead(TESForm_AllFormsEditorIDMapLock);
-        // FindByFixedStringKey(table, key, &out)
-        FindByFixedStringKey(TESForm_pAllFormsByEditorID, (void*)*keyPtr, &outValue);  // src: GUESS (low)
-        BSReadWriteLock_UnlockForRead(TESForm_AllFormsEditorIDMapLock);
-        return outValue;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+extern "C" long long sub_1401e59a0(const char** keyPtr /* src: GUESS (medium) */) throw(...) {
+    long long outValue = 0;  // src: GUESS (medium)
+    // bail out if the key is null, points at null, or the lookup table is missing
+    if (!(*keyPtr) || !*(char*)(*keyPtr) || !TESForm_pAllFormsByEditorID)
+        return 0;
+    BSReadWriteLock_LockForRead(TESForm_AllFormsEditorIDMapLock);
+    // FindByFixedStringKey(table, key, &out)
+    FindByFixedStringKey(TESForm_pAllFormsByEditorID, (void*)*keyPtr, &outValue);  // src: GUESS (low)
+    BSReadWriteLock_UnlockForRead(TESForm_AllFormsEditorIDMapLock);
+    return outValue;  // src: GUESS (low)
 }

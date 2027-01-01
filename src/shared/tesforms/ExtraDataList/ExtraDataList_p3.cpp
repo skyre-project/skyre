@@ -382,22 +382,18 @@ long long ExtraDataList::GetItemDropper() {
     BaseExtraList* self = (BaseExtraList*)this;
     Struct_1401660c0_resolved* resolved = 0;  // src: GUESS (medium) (holds the handle target, returned as-is when non-null)
     long long outRef = 0;  // src: GUESS (high) (out-parameter of GetAndInvalidate)
-    try {
-        ExtraItemDropper* extraEntry = (ExtraItemDropper*)self->GetExtraByType(0x38);  // src: GUESS (medium) (extra data entry of type 0x38)
-        if (extraEntry) {
-            BSPointerHandleManagerInterface_GetSmartPointer(&extraEntry->dropper, (char**)&outRef);  // src: GUESS (low)
-            resolved = (Struct_1401660c0_resolved*)outRef;
-        }
-        if (!resolved)
-            return 0;
-        NiRefObject* refBase = (NiRefObject*)resolved->handleRef;  // src: GUESS (medium) (BSHandleRefObject base, refcount at +8)
-        // Drop one reference; free through the vtable when the count reaches a multiple of 0x400.
-        if ((((_InterlockedExchangeAdd((volatile long*)&refBase->_refCount, -1) - 1) & 0x3ff)) == 0)
-            refBase->DeleteThis();
-        return outRef;  // src: GUESS (low)
-    } catch (...) {
-        throw;
+    ExtraItemDropper* extraEntry = (ExtraItemDropper*)self->GetExtraByType(0x38);  // src: GUESS (medium) (extra data entry of type 0x38)
+    if (extraEntry) {
+        BSPointerHandleManagerInterface_GetSmartPointer(&extraEntry->dropper, (char**)&outRef);  // src: GUESS (low)
+        resolved = (Struct_1401660c0_resolved*)outRef;
     }
+    if (!resolved)
+        return 0;
+    NiRefObject* refBase = (NiRefObject*)resolved->handleRef;  // src: GUESS (medium) (BSHandleRefObject base, refcount at +8)
+    // Drop one reference; free through the vtable when the count reaches a multiple of 0x400.
+    if ((((_InterlockedExchangeAdd((volatile long*)&refBase->_refCount, -1) - 1) & 0x3ff)) == 0)
+        refBase->DeleteThis();
+    return outRef;  // src: GUESS (low)
 }
 
 // sub_140166270  name: ExtraDataList::GetDroppedItemList  // src: FO4_PDB (order: between 140166140 and 140166310; bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 30, here 33)

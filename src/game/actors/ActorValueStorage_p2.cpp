@@ -188,13 +188,9 @@ bool ActorValueStorage::GetBaseValueAt(char index /* src: GUESS (medium) */, flo
 long long ActorValueStorage::DestroySubobjects() {
     SKD_FN(1406e2bc0);
     ActorValueStorage* self /* src: GUESS (medium) */ = (ActorValueStorage*)this;
-    try {
-        sub_1406e3dc0(self);
-        BSFixedString_Release(&self->unk10[0]);
-        return ((long long (*)(void*))BSFixedString_Release)(self);
-    } catch (...) {
-        throw;
-    }
+    sub_1406e3dc0(self);
+    BSFixedString_Release(&self->unk10[0]);
+    return ((long long (*)(void*))BSFixedString_Release)(self);
 }
 
 // sub_1406e2c00  name: ActorValueStorage::CopyFourByteArray  // src: GUESS (confidence: medium) (reallocates buffer at +8, copies 4-byte items)

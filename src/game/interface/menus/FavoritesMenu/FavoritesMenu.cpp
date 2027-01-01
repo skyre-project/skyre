@@ -545,34 +545,30 @@ char FavoritesMenu::ProcessKinect_14092ce30(void* a_event /* src: GUESS (high) *
 FavoritesMenu* FavoritesMenu::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14092e930);
     Struct_14092e930_self* self /* src: GUESS (high) */ = (Struct_14092e930_self*)this;
-    try {
-        self->vtbl = FavoritesMenu_vftable;
-        self->unk30 = FavoritesMenu_vftable_MenuEventHandler;
-        g_pMenuControls->UnregisterHandler((MenuEventHandler*)&self->unk30);
-        FavoritesMenu_CleanupFavorites(self);
-        if (this->favorites.data) {
-            BSTArrayHeapAllocator_Deallocate((void**)&self->favorites);
-            this->favorites.size = 0;
+    self->vtbl = FavoritesMenu_vftable;
+    self->unk30 = FavoritesMenu_vftable_MenuEventHandler;
+    g_pMenuControls->UnregisterHandler((MenuEventHandler*)&self->unk30);
+    FavoritesMenu_CleanupFavorites(self);
+    if (this->favorites.data) {
+        BSTArrayHeapAllocator_Deallocate((void**)&self->favorites);
+        this->favorites.size = 0;
+    }
+    BSTArrayBase_dtor_e0ca0(&self->count);
+    BSTArrayHeapAllocator_dtor(&self->favorites);
+    // bit 6 of the flags word at +0x48 marks an owned GFx value to release
+    if (((unsigned char)(this->root.type >> 6) & 1)) {
+        GFxValue_ObjectInterface_ObjectRelease(this->root.objectInterface, (GFxValue*)&self->root, (int*)this->root.value);
+        this->root.objectInterface = 0;
+    }
+    self->unk30 = MenuEventHandler_vftable;
+    IMenu_dtor_6ed80((void**)self);
+    if (flags & 1) {
+        if (flags & 4) {
+            crt_global_delete(self, 0x78);
+        } else {
+            GMemoryHeap* obj = GMemory_pGlobalHeap;  // src: GUESS (low)
+            obj->vtbl->Free(obj, self);
         }
-        BSTArrayBase_dtor_e0ca0(&self->count);
-        BSTArrayHeapAllocator_dtor(&self->favorites);
-        // bit 6 of the flags word at +0x48 marks an owned GFx value to release
-        if (((unsigned char)(this->root.type >> 6) & 1)) {
-            GFxValue_ObjectInterface_ObjectRelease(this->root.objectInterface, (GFxValue*)&self->root, (int*)this->root.value);
-            this->root.objectInterface = 0;
-        }
-        self->unk30 = MenuEventHandler_vftable;
-        IMenu_dtor_6ed80((void**)self);
-        if (flags & 1) {
-            if (flags & 4) {
-                crt_global_delete(self, 0x78);
-            } else {
-                GMemoryHeap* obj = GMemory_pGlobalHeap;  // src: GUESS (low)
-                obj->vtbl->Free(obj, self);
-            }
-        }
-    } catch (...) {
-        throw;
     }
     return (FavoritesMenu*)self;
 }

@@ -2378,36 +2378,32 @@ clamp: {
 CombatPathT* TESObjectREFR::Create(int* pos /* src: GUESS (medium) */, float maxDist /* src: GUESS (low) */, int mode /* src: GUESS (medium) */) {
     SKD_FN(1408ed500);
     Actor* self /* src: GUESS (high) */ = (Actor*)this;
-    try {
-        // GetBaseRef of the source reference, stored at record +0x58
-        TESWorldSpace* baseRef = self->GetSpace();  // src: GUESS (high) [retyped baseRef -> TESWorldSpace: GUESS (confidence: medium), read off the code]
-        float posX = ((float*)pos)[0];  // src: GUESS (medium)
-        float posY = ((clib::NiPoint3*)pos)->y;  // src: GUESS (medium)
-        float posZ = ((clib::NiPoint3*)pos)->z;  // src: GUESS (medium)
-        // lazy one-time init of the memory manager
-        Struct_1408ed500_record* record = (Struct_1408ed500_record*)MemoryManager::Instance().Allocate(0x68, 0, 0);  // src: GUESS (medium)
-        if (record) {
-            ((CombatPath*)record)->Construct(self);  // src: GUESS (low)
-            record->unk38 = 0;
-            record->posX = posX;
-            record->posY = posY;
-            record->posZ = posZ;
-            record->baseRef = (char*)baseRef;
-            record->maxDist = maxDist;
-            // vtable pointer for the request class
-            record->vtbl = CombatPathT_CombatPathRequestStraightPath_CombatPathDestinationLocation_vftable;
-        } else {
-            record = 0;
-        }
-        Opaque_1408ed500_initA* initA;  // src: GUESS (low)
-        Opaque_1408ed500_initB* initB;  // src: GUESS (low)
-        Opaque_1408ed500_initC* initC;  // src: GUESS (low)
-        CombatPath_BuildRequest((long long*)record, initA, initB, initC);  // src: GUESS (low)
-        CombatPath_SetSpeed_d95e0(record, mode);  // src: GUESS (low)
-        return (CombatPathT*)record;  // src: GUESS (low)
-    } catch (...) {
-        throw;
+    // GetBaseRef of the source reference, stored at record +0x58
+    TESWorldSpace* baseRef = self->GetSpace();  // src: GUESS (high) [retyped baseRef -> TESWorldSpace: GUESS (confidence: medium), read off the code]
+    float posX = ((float*)pos)[0];  // src: GUESS (medium)
+    float posY = ((clib::NiPoint3*)pos)->y;  // src: GUESS (medium)
+    float posZ = ((clib::NiPoint3*)pos)->z;  // src: GUESS (medium)
+    // lazy one-time init of the memory manager
+    Struct_1408ed500_record* record = (Struct_1408ed500_record*)MemoryManager::Instance().Allocate(0x68, 0, 0);  // src: GUESS (medium)
+    if (record) {
+        ((CombatPath*)record)->Construct(self);  // src: GUESS (low)
+        record->unk38 = 0;
+        record->posX = posX;
+        record->posY = posY;
+        record->posZ = posZ;
+        record->baseRef = (char*)baseRef;
+        record->maxDist = maxDist;
+        // vtable pointer for the request class
+        record->vtbl = CombatPathT_CombatPathRequestStraightPath_CombatPathDestinationLocation_vftable;
+    } else {
+        record = 0;
     }
+    Opaque_1408ed500_initA* initA;  // src: GUESS (low)
+    Opaque_1408ed500_initB* initB;  // src: GUESS (low)
+    Opaque_1408ed500_initC* initC;  // src: GUESS (low)
+    CombatPath_BuildRequest((long long*)record, initA, initB, initC);  // src: GUESS (low)
+    CombatPath_SetSpeed_d95e0(record, mode);  // src: GUESS (low)
+    return (CombatPathT*)record;  // src: GUESS (low)
 }
 
 // sub_1408ed620  name: CombatPathUtilities::CreateRotatePath  // src: LE_MAP (?CreateRotatePath@CombatPathUtilities@@SAPAVCombatPath@@PAVActor@@ABVNiPoint3@@W4SPEED@2@@Z, best candidate within its source file (tools: small pool), confidence: medium: score 8.3, 3.8 above the next one)

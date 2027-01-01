@@ -171,18 +171,14 @@ void NiBSPNode::UpdateWorldData(NiUpdateData* data /* src: GUESS (medium) */) {
 // sub_140f10830  name: NiBSPNode::NiBSPNode  // src: GUESS (confidence: high) (ctor: base init, vtable store, member sub-inits)
 NiBSPNode* NiBSPNode::Construct() {
     SKD_FN(140f10830);
-    try {
-        NiNode_Ctor((Node*)this, 0);
-        (*(void**)this) = NiBSPNode_vftable;
-        NiPlane_ctor_f7430(&this->modelPlaneNormal.x);
-        NiPlane_ctor_f7430(&this->worldPlaneNormal.x);
-        NiTArray_NiPointer_NiTNewInterface_SetSize((char*)&this->children, 2);
-        // +0x126 is not a named header member; clear it as a raw word.
-        this->children.growthSize = 0;
-        return this;
-    } catch (...) {
-        throw;
-    }
+    NiNode_Ctor((Node*)this, 0);
+    (*(void**)this) = NiBSPNode_vftable;
+    NiPlane_ctor_f7430(&this->modelPlaneNormal.x);
+    NiPlane_ctor_f7430(&this->worldPlaneNormal.x);
+    NiTArray_NiPointer_NiTNewInterface_SetSize((char*)&this->children, 2);
+    // +0x126 is not a named header member; clear it as a raw word.
+    this->children.growthSize = 0;
+    return this;
 }
 
 // sub_140f103c0  name: NiBSPNode::Create  // src: GUESS (confidence: medium) (0x148 allocation matches sizeof(NiBSPNode))

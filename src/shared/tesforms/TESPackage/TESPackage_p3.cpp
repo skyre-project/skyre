@@ -474,18 +474,14 @@ void TESPackage::SetPackageTarget(PackageTarget* target /* src: GUESS (low) */) 
 // sub_1404983f0: if a2 != 0 tail-call sub_1404a6ab0(this+0x60, a2, 0); else build a local via sub_1404a67f0, pass it to sub_1404a6ab0, then release via sub_1404a6810.
 void TESPackage::SetPackageConditions(void** srcConditions /* src: GUESS (medium) */) {
     SKD_FN(1404983f0);
-    try {
-        if (srcConditions) {
-            TESCondition_Copy(&this->packConditions, srcConditions, 0);
-            return;
-        }
-        Node* condList;  // src: GUESS (low)
-        TESCondition_ctor((char*)&condList);
-        TESCondition_Copy(&this->packConditions, &condList, 0);
-        TESCondition_dtor(&condList);
-    } catch (...) {
-        throw;
+    if (srcConditions) {
+        TESCondition_Copy(&this->packConditions, srcConditions, 0);
+        return;
     }
+    Node* condList;  // src: GUESS (low)
+    TESCondition_ctor((char*)&condList);
+    TESCondition_Copy(&this->packConditions, &condList, 0);
+    TESCondition_dtor(&condList);
 }
 
 // sub_140498450  name: TESPackage::SetPackageIdles  // src: FO4_PDB (order: between 1404983f0 and 140498510; bytes partly alike, no other candidate close, 2 direct neighbours paired; FO4 size 155, here 171)
@@ -532,16 +528,12 @@ MADE_BY(TESPatrolPackageData, 0x10, 1404a1070);
 // Lazy-init: if self->data is null, allocate 0x10 bytes from the MM singleton, construct, and cache in self->data.
 TESPackageData* TESPackage::GetOrCreateData_140499b30() {
     SKD_FN(140499b30);
-    try {
-        TESPackageData* pkgData = this->data;  // src: GUESS (medium)
-        if (!pkgData) {
-            pkgData = (TESPackageData*)new made::TESPatrolPackageData;
-            this->data = pkgData;
-        }
-        return pkgData;  // src: GUESS (low)
-    } catch (...) {
-        throw;
+    TESPackageData* pkgData = this->data;  // src: GUESS (medium)
+    if (!pkgData) {
+        pkgData = (TESPackageData*)new made::TESPatrolPackageData;
+        this->data = pkgData;
     }
+    return pkgData;  // src: GUESS (low)
 }
 
 MADE_BY(TESEscortPackageData, 0x18, 1404a0940);
@@ -551,14 +543,10 @@ MADE_BY(TESEscortPackageData, 0x18, 1404a0940);
 TESPackageData* TESPackage::GetOrCreateData_140499ba0() {
     SKD_FN(140499ba0);
     TESPackageData* data;  // src: GUESS (medium) cached object at +0x30
-    try {
-        data = this->data;
-        if (!data) {
-            data = (TESPackageData*)new made::TESEscortPackageData;
-            this->data = data;
-        }
-    } catch (...) {
-        throw;
+    data = this->data;
+    if (!data) {
+        data = (TESPackageData*)new made::TESEscortPackageData;
+        this->data = data;
     }
     return data;
 }
@@ -1348,24 +1336,20 @@ bool TESPackage::IsitDayofTheWeek(bool bTestPreviousDay /* name src: FO4_PDB */)
 // Lazily allocates a 0x30-byte object at a1+0x30 (if the flag byte at a1+0x24 is 0x0F/0x1C) and stores a2 at its +0x10.
 TESDialoguePackageData* TESPackage::SetDialogueTopic(char* value /* src: GUESS (low) */) {
     SKD_FN(140498510);
-    try {
-        unsigned char packType = this->packData.packType;  // src: GUESS (medium)
-        Struct_140498510_slot* slot = (Struct_140498510_slot*)(unsigned long long)packType;  // src: GUESS (low) (holds packType, then the returned object)
-        if (packType == 0xF || packType == 0x1C) {
-            slot = (Struct_140498510_slot*)this->data;
-            if (!slot) {
-                slot = (Struct_140498510_slot*)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (low)
-                if (slot)
-                    slot = (Struct_140498510_slot*)TESDialoguePackageData_ctor_9fff0((char*)slot);  // src: GUESS (low)
-                *(char**)&this->data = (char*)slot;
-            }
-            // Store the value into the lazily created object's +0x10 slot.
-            slot->ptopic = value;
+    unsigned char packType = this->packData.packType;  // src: GUESS (medium)
+    Struct_140498510_slot* slot = (Struct_140498510_slot*)(unsigned long long)packType;  // src: GUESS (low) (holds packType, then the returned object)
+    if (packType == 0xF || packType == 0x1C) {
+        slot = (Struct_140498510_slot*)this->data;
+        if (!slot) {
+            slot = (Struct_140498510_slot*)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (low)
+            if (slot)
+                slot = (Struct_140498510_slot*)TESDialoguePackageData_ctor_9fff0((char*)slot);  // src: GUESS (low)
+            *(char**)&this->data = (char*)slot;
         }
-        return (TESDialoguePackageData*)slot;  // src: GUESS (low)
-    } catch (...) {
-        throw;
+        // Store the value into the lazily created object's +0x10 slot.
+        slot->ptopic = value;
     }
+    return (TESDialoguePackageData*)slot;  // src: GUESS (low)
 }
 
 // sub_1404985a0  name: TESPackage::SetDialogueNoHeadTrack  // src: FO4_PDB (order: between 140498510 and 140498630; bytes partly alike, no other candidate close, 2 direct neighbours paired; FO4 size 138, here 135)
@@ -1431,23 +1415,19 @@ TESDialoguePackageData* TESPackage::SetOrAllocSubDataFlag(char value /* src: GUE
 // sub_140498750: lazily allocates a 0x30-byte object at a1+0x30 (if the byte at a1+0x24 is 0x0F or 0x1C) and stores a2 at +0x28.
 TESDialoguePackageData* TESPackage::GetOrCreatePackDataBlock(char flag /* src: GUESS (low) (stored into the new object at +0x28) */) {
     SKD_FN(140498750);
-    try {
-        __int64 block = this->packData.packType;  // src: GUESS (medium) (pack type byte, read as 64-bit)
-        if ((unsigned char)block == 0xF || (unsigned char)block == 0x1C) {
-            block = (long long)this->data;  // src: GUESS (medium) (existing pack data block, if any)
-            if (!block) {
-                // allocate the 0x30-byte sub-object on first use
-                block = (__int64)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (low)
-                if (block)
-                    block = (__int64)TESDialoguePackageData_ctor_9fff0((char*)block);  // src: GUESS (low)
-                *(__int64*)&this->data = block;
-            }
-            *(((Struct_140498750_block*)block)->sayTo) = flag;
+    __int64 block = this->packData.packType;  // src: GUESS (medium) (pack type byte, read as 64-bit)
+    if ((unsigned char)block == 0xF || (unsigned char)block == 0x1C) {
+        block = (long long)this->data;  // src: GUESS (medium) (existing pack data block, if any)
+        if (!block) {
+            // allocate the 0x30-byte sub-object on first use
+            block = (__int64)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (low)
+            if (block)
+                block = (__int64)TESDialoguePackageData_ctor_9fff0((char*)block);  // src: GUESS (low)
+            *(__int64*)&this->data = block;
         }
-        return (TESDialoguePackageData*)block;  // src: GUESS (low)
-    } catch (...) {
-        throw;
+        *(((Struct_140498750_block*)block)->sayTo) = flag;
     }
+    return (TESDialoguePackageData*)block;  // src: GUESS (low)
 }
 
 // sub_14049c430  name: TESPackage::GetInitialTargetCount  // src: FO4_PDB (TESPackage::GetInitialTargetCount, loose hash (mnemonics + operand kinds), unique on both sides)

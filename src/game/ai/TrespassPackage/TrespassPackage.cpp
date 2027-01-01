@@ -94,14 +94,10 @@ TrespassPackage* TrespassPackage::Construct_1407c2e60(TESObjectREFR* owner /* sr
 // sub_1407c2f90: TrespassPackage ctor-like thunk: set vptr, optional registration call, tail-call base dtor/release.
 void** TrespassPackage::Destruct() {
     SKD_FN(1407c2f90);
-    try {
-        *(char**)this = TrespassPackage_vftable;
-        if (g_pPlayer)
-            ExtraDataList_ClearTrespassPackage(g_pPlayer + 0x70, this);
-        return this->TESPackage::Destruct();
-    } catch (...) {
-        throw;
-    }
+    *(char**)this = TrespassPackage_vftable;
+    if (g_pPlayer)
+        ExtraDataList_ClearTrespassPackage(g_pPlayer + 0x70, this);
+    return this->TESPackage::Destruct();
 }
 
 // sub_1407c2ff0  name: TrespassPackage::SaveGame  // src: LE_MAP (by vtable slot, confidence: high: slot 0xe of TESForm; 41 of 41 other sourced functions in this slot have the name)

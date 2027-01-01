@@ -303,17 +303,13 @@ L28: {
 char* TESQuestStageItem::Construct() {
     SKD_FN(1403e1aa0);
     TESQuestStageItem* self /* src: GUESS (high) */ = this;
-    try {
-        TESCondition_ctor(self);  // src: GUESS (low)
-        self->nextQuest = 0;
-        BGSLocalizedStringDL_ctor(&self->logEntry);  // src: GUESS (low)
-        *(unsigned short*)((Struct_1403e1aa0_self_2*)self)->unk15 = 0;
-        self->owner = 0;
-        self->owningStage = 0;
-        self->data = 0;
-    } catch (...) {
-        throw;
-    }
+    TESCondition_ctor(self);  // src: GUESS (low)
+    self->nextQuest = 0;
+    BGSLocalizedStringDL_ctor(&self->logEntry);  // src: GUESS (low)
+    *(unsigned short*)((Struct_1403e1aa0_self_2*)self)->unk15 = 0;
+    self->owner = 0;
+    self->owningStage = 0;
+    self->data = 0;
     return (char*)self;  // src: GUESS (low)
 }
 

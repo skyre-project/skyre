@@ -814,107 +814,103 @@ bool PathManagerImpl::Resume() {
 char PathManagerImpl::CancelCurrentPathsAndPause() {
     SKD_FN(1411f6330);
     PathManagerImpl* self /* src: GUESS (high) */ = this;
-    try {
-        char outBuf;  // src: GUESS (low) output of sub_1411f7070
-        Struct_1411f6330_recLock* recLock = (Struct_1411f6330_recLock*)&self->updateSpinLock;  // src: GUESS (medium) lock at +0x40
-        char* recLockSaved = (char*)recLock;  // src: GUESS (low)
-        BSRecursiveLock_Lock(&self->updateSpinLock, 0);
-        BSWin32TaskletManager* mgr = BSTaskletManager_QInstance();  // src: GUESS (low)
-        BSTaskletManager_CloseTaskGroup(mgr, self);
-        ((char*)self)[0x3c] = 1;
-        char* owner = self->taskGroupData;  // src: GUESS (medium)
-        if (owner && !owner[8])
-            ((BSTaskletGroupData*)owner)->WaitForCompletion(false);
-        PathManagerImpl_ProcessTaskletMessages_f6910(self);
-        char* lock1090 = (char*)&self->requestDataMapLock;  // src: GUESS (medium)
-        BSReadWriteLock_LockForWrite(lock1090);
-        ClearDataMapFunctor_call(&self->requestToTaskletDataMap.pad08, &outBuf, 0);
-        if (lock1090)
-            BSReadWriteLock_UnlockForWrite(lock1090);
-        ++self->requestPauseCount;
-        self->state = 1;
-        unsigned spinCount = 0;  // src: GUESS (medium)
-        BSRecursiveLock_Lock(&self->taskCountLock, 0);
-        if (self->currentTaskCount) {
-            do {
-                _mm_lfence();
-                if (self->taskCountLock == GetCurrentThreadId()) {
-                    if (self->taskCountLockLockCount == 1) {
-                        self->taskCountLock = 0;
-                        _mm_mfence();
-                        _InterlockedCompareExchange((volatile long*)&self->taskCountLockLockCount, 0, 1);
-                    } else {
-                        _InterlockedDecrement((volatile long*)&self->taskCountLockLockCount);
-                    }
-                }
-                DWORD sleepMs;  // src: GUESS (high) backoff delay
-                if (spinCount >= 0x2710) {
-                    sleepMs = 1;
-                } else {
-                    ++spinCount;
-                    sleepMs = 0;
-                }
-                Sleep(sleepMs);
-                DWORD threadId = GetCurrentThreadId();  // src: GUESS (medium)
-                _mm_lfence();
-                if (self->taskCountLock == threadId) {
-                    _InterlockedIncrement((volatile long*)&self->taskCountLockLockCount);
-                } else {
-                    unsigned innerSpin = 0;  // src: GUESS (medium)
-                    DWORD sleepArg;  // src: GUESS (low)
-                    if (_InterlockedCompareExchange((volatile long*)&self->taskCountLockLockCount, 1, 0)) {
-                        _mm_pause();
-                        if (_InterlockedCompareExchange((volatile long*)&self->taskCountLockLockCount, 1, 0)) {
-                        LABEL_18:
-                            ++innerSpin;
-                            for (sleepArg = 0;; sleepArg = 1) {
-                                Sleep(sleepArg);
-                                if (!_InterlockedCompareExchange((volatile long*)&self->taskCountLockLockCount, 1, 0))
-                                    break;
-                                if (innerSpin < 0x2710)
-                                    goto LABEL_18;
-                            }
-                        }
-                        _mm_lfence();
-                    }
-                    self->taskCountLock = threadId;
-                    _mm_sfence();
-                }
-            } while (self->currentTaskCount);
-            recLock = (Struct_1411f6330_recLock*)recLockSaved;
-        }
-        self->state = 2;
-        _mm_lfence();
-        if (self->taskCountLock == GetCurrentThreadId()) {
-            if (self->taskCountLockLockCount == 1) {
-                self->taskCountLock = 0;
-                _mm_mfence();
-                _InterlockedCompareExchange((volatile long*)&self->taskCountLockLockCount, 0, 1);
-            } else {
-                _InterlockedDecrement((volatile long*)&self->taskCountLockLockCount);
-            }
-            recLock = (Struct_1411f6330_recLock*)recLockSaved;
-        }
-        ((char*)self)[0x3c] = 0;
-        BSWin32TaskletManager* mgr2 = BSTaskletManager_QInstance();  // src: GUESS (low)
-        unsigned result = BSTaskletManager_OpenTaskGroup(mgr2, self);  // src: GUESS (medium)
-        if (recLock) {
+    char outBuf;  // src: GUESS (low) output of sub_1411f7070
+    Struct_1411f6330_recLock* recLock = (Struct_1411f6330_recLock*)&self->updateSpinLock;  // src: GUESS (medium) lock at +0x40
+    char* recLockSaved = (char*)recLock;  // src: GUESS (low)
+    BSRecursiveLock_Lock(&self->updateSpinLock, 0);
+    BSWin32TaskletManager* mgr = BSTaskletManager_QInstance();  // src: GUESS (low)
+    BSTaskletManager_CloseTaskGroup(mgr, self);
+    ((char*)self)[0x3c] = 1;
+    char* owner = self->taskGroupData;  // src: GUESS (medium)
+    if (owner && !owner[8])
+        ((BSTaskletGroupData*)owner)->WaitForCompletion(false);
+    PathManagerImpl_ProcessTaskletMessages_f6910(self);
+    char* lock1090 = (char*)&self->requestDataMapLock;  // src: GUESS (medium)
+    BSReadWriteLock_LockForWrite(lock1090);
+    ClearDataMapFunctor_call(&self->requestToTaskletDataMap.pad08, &outBuf, 0);
+    if (lock1090)
+        BSReadWriteLock_UnlockForWrite(lock1090);
+    ++self->requestPauseCount;
+    self->state = 1;
+    unsigned spinCount = 0;  // src: GUESS (medium)
+    BSRecursiveLock_Lock(&self->taskCountLock, 0);
+    if (self->currentTaskCount) {
+        do {
             _mm_lfence();
-            result = GetCurrentThreadId();
-            if (recLock->ownerThread == result) {
-                if (recLock->lockCount == 1) {
-                    recLock->ownerThread = 0;
+            if (self->taskCountLock == GetCurrentThreadId()) {
+                if (self->taskCountLockLockCount == 1) {
+                    self->taskCountLock = 0;
                     _mm_mfence();
-                    result = _InterlockedCompareExchange((volatile long*)&recLock->lockCount, 0, 1);
+                    _InterlockedCompareExchange((volatile long*)&self->taskCountLockLockCount, 0, 1);
                 } else {
-                    _InterlockedDecrement((volatile long*)&recLock->lockCount);
+                    _InterlockedDecrement((volatile long*)&self->taskCountLockLockCount);
                 }
             }
-        }
-        return result;
-    } catch (...) {
-        throw;
+            DWORD sleepMs;  // src: GUESS (high) backoff delay
+            if (spinCount >= 0x2710) {
+                sleepMs = 1;
+            } else {
+                ++spinCount;
+                sleepMs = 0;
+            }
+            Sleep(sleepMs);
+            DWORD threadId = GetCurrentThreadId();  // src: GUESS (medium)
+            _mm_lfence();
+            if (self->taskCountLock == threadId) {
+                _InterlockedIncrement((volatile long*)&self->taskCountLockLockCount);
+            } else {
+                unsigned innerSpin = 0;  // src: GUESS (medium)
+                DWORD sleepArg;  // src: GUESS (low)
+                if (_InterlockedCompareExchange((volatile long*)&self->taskCountLockLockCount, 1, 0)) {
+                    _mm_pause();
+                    if (_InterlockedCompareExchange((volatile long*)&self->taskCountLockLockCount, 1, 0)) {
+                    LABEL_18:
+                        ++innerSpin;
+                        for (sleepArg = 0;; sleepArg = 1) {
+                            Sleep(sleepArg);
+                            if (!_InterlockedCompareExchange((volatile long*)&self->taskCountLockLockCount, 1, 0))
+                                break;
+                            if (innerSpin < 0x2710)
+                                goto LABEL_18;
+                        }
+                    }
+                    _mm_lfence();
+                }
+                self->taskCountLock = threadId;
+                _mm_sfence();
+            }
+        } while (self->currentTaskCount);
+        recLock = (Struct_1411f6330_recLock*)recLockSaved;
     }
+    self->state = 2;
+    _mm_lfence();
+    if (self->taskCountLock == GetCurrentThreadId()) {
+        if (self->taskCountLockLockCount == 1) {
+            self->taskCountLock = 0;
+            _mm_mfence();
+            _InterlockedCompareExchange((volatile long*)&self->taskCountLockLockCount, 0, 1);
+        } else {
+            _InterlockedDecrement((volatile long*)&self->taskCountLockLockCount);
+        }
+        recLock = (Struct_1411f6330_recLock*)recLockSaved;
+    }
+    ((char*)self)[0x3c] = 0;
+    BSWin32TaskletManager* mgr2 = BSTaskletManager_QInstance();  // src: GUESS (low)
+    unsigned result = BSTaskletManager_OpenTaskGroup(mgr2, self);  // src: GUESS (medium)
+    if (recLock) {
+        _mm_lfence();
+        result = GetCurrentThreadId();
+        if (recLock->ownerThread == result) {
+            if (recLock->lockCount == 1) {
+                recLock->ownerThread = 0;
+                _mm_mfence();
+                result = _InterlockedCompareExchange((volatile long*)&recLock->lockCount, 0, 1);
+            } else {
+                _InterlockedDecrement((volatile long*)&recLock->lockCount);
+            }
+        }
+    }
+    return result;
 }
 
 // sub_1411f7210  name: PathManagerImpl::ProcessTaskletMessages  // src: LE_MAP (?ProcessTaskletMessages@PathManagerImpl@@AAEXXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)

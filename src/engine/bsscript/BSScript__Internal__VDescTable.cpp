@@ -46,29 +46,25 @@ namespace {
 void* BSScript__Internal__VDescTable::VDescTable(unsigned short firstCount /* src: GUESS (medium) */, unsigned short secondCount /* src: GUESS (medium) */) {
     SKD_FN(1414dcff0);
     BSScript__Internal__VDescTable* self /* src: GUESS (medium) */ = this;
-    try {
-        void* data = 0;  // src: GUESS (medium) element array, stays null when sum is 0
-        self->entries = 0;
-        self->paramCount = firstCount;
-        unsigned short sum = firstCount + secondCount;  // src: GUESS (high)
-        self->totalEntryCount = sum;
-        if (sum != 0) {
-            unsigned long long count = sum;  // src: GUESS (medium) element count
-            u64 hi;  // src: GUESS (low) high half of 16-byte multiply
-            unsigned long long lo = _umul128(0x10, count, &hi);
-            u64 sz = hi ? 0xFFFFFFFFFFFFFFFFULL : lo;  // src: GUESS (low) saturating byte size
-            u64 allocBytes = sz + 8;  // src: GUESS (medium) size plus count header
-            if (allocBytes < sz) allocBytes = 0xFFFFFFFFFFFFFFFFULL;  // overflow guard
-            Struct_1414dcff0_block* block = (Struct_1414dcff0_block*)MemoryManager::Instance().Allocate(allocBytes, 0, 0);  // src: GUESS (medium) allocation with count header
-            if (block) {
-                block->count = (void*)count;  // count header precedes the element array
-                data = &block->elements;
-                EHVectorConstructorIterator(data, 0x10, count, sub_1414dd680, BSFixedString_Release_Thunk_dd6b0);
-            }
-            self->entries = data;  // element array pointer lives at offset 0
+    void* data = 0;  // src: GUESS (medium) element array, stays null when sum is 0
+    self->entries = 0;
+    self->paramCount = firstCount;
+    unsigned short sum = firstCount + secondCount;  // src: GUESS (high)
+    self->totalEntryCount = sum;
+    if (sum != 0) {
+        unsigned long long count = sum;  // src: GUESS (medium) element count
+        u64 hi;  // src: GUESS (low) high half of 16-byte multiply
+        unsigned long long lo = _umul128(0x10, count, &hi);
+        u64 sz = hi ? 0xFFFFFFFFFFFFFFFFULL : lo;  // src: GUESS (low) saturating byte size
+        u64 allocBytes = sz + 8;  // src: GUESS (medium) size plus count header
+        if (allocBytes < sz) allocBytes = 0xFFFFFFFFFFFFFFFFULL;  // overflow guard
+        Struct_1414dcff0_block* block = (Struct_1414dcff0_block*)MemoryManager::Instance().Allocate(allocBytes, 0, 0);  // src: GUESS (medium) allocation with count header
+        if (block) {
+            block->count = (void*)count;  // count header precedes the element array
+            data = &block->elements;
+            EHVectorConstructorIterator(data, 0x10, count, sub_1414dd680, BSFixedString_Release_Thunk_dd6b0);
         }
-    } catch (...) {
-        throw;
+        self->entries = data;  // element array pointer lives at offset 0
     }
     return self;  // src: GUESS (low)
 }

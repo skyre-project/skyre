@@ -60,13 +60,9 @@ struct TagScope_1410ba720 {
 void** bhkRagdollLimitsConstraint::Destruct() {
     SKD_FN(1410ba360);
     long long unusedArg;  // src: GUESS (low) uninitialised value passed through to the base dtor
-    try {
-        // install the bhkRagdollLimitsConstraint vtable before running the base dtor
-        *((void**)this) = bhkRagdollLimitsConstraint_vftable;
-        this->bhkSerializable::Kill();
-    } catch (...) {
-        throw;
-    }
+    // install the bhkRagdollLimitsConstraint vtable before running the base dtor
+    *((void**)this) = bhkRagdollLimitsConstraint_vftable;
+    this->bhkSerializable::Kill();
     // global live-object counter is decremented on the way out
     --g_bhkRagdollLimitsConstraint_count;
     return this->bhkConstraint::Destruct(unusedArg);

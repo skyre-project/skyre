@@ -5323,14 +5323,10 @@ unsigned int TESObjectCELL::AddAnimatedRef(int* key /* src: GUESS (low) */) {
 // sub_1402da2e0: builds a UpdateAllDecalsRefFunctor vtable-holding local, calls sub_1402bfd50(a1,&f) then sub_1402bfca0(&f).
 void TESObjectCELL::UpdateAllDecals() {
     SKD_FN(1402da2e0);
-    try {
-        // functor local is initialised from the vtable global
-        void* functor = UpdateAllDecalsRefFunctor_vftable;  // src: GUESS (medium)
-        this->VisitLightingRefs(&functor);
-        TESObjectCELL_IDecalRefFunctor_dtor(&functor);
-    } catch (...) {
-        throw;
-    }
+    // functor local is initialised from the vtable global
+    void* functor = UpdateAllDecalsRefFunctor_vftable;  // src: GUESS (medium)
+    this->VisitLightingRefs(&functor);
+    TESObjectCELL_IDecalRefFunctor_dtor(&functor);
 }
 
 // sub_1402da320  name: TESObjectCELL::VisitDecalRefs  // src: GUESS (confidence: medium) (passes a functor guard to VisitLightingRefs; comment says decal functors; saves and restores global )
@@ -5438,35 +5434,31 @@ unsigned TESObjectCELL::Reset() {
 // sub_1402db280  name: TESObjectCELL::FindFirstReferenceOfBaseByName  // src: GUESS (confidence: medium) (looks up form by name, RTTI-casts it, runs the cell find-reference callee under lock, releases refco)
 void* TESObjectCELL::FindFirstReferenceOfBaseByName(const char* name /* src: GUESS (medium) */, char flag /* src: GUESS (low) */) {
     SKD_FN(1402db280);
-    try {
-        TESForm* form = TESForm_GetFormByEditorID(name);  // TESForm::GetFormByEditorID // src: GUESS (medium)
-        Opaque_1402db280_casted* casted = (Opaque_1402db280_casted*)RTDynamicCast_a97da(form, 0, TESForm_TypeDescriptor, TESObject_TypeDescriptor, 0);  // RTDynamicCast // src: GUESS (medium)
-        if (!casted)
-            return casted;  // src: GUESS (low)
-        char flagCopy = flag;  // src: GUESS (low)
-        void* castedPtr = casted;  // src: GUESS (low)
-        void* resultObj = 0;  // src: GUESS (low)
-        TESObjectCELL_Lock((char*)this);  // lock
-        void* argPack[3];  // src: GUESS (low)
-        argPack[0] = &resultObj;
-        argPack[1] = &castedPtr;
-        argPack[2] = &flagCopy;
-        void* argList[2];  // src: GUESS (low)
-        argList[0] = argPack;
-        TESObjectCELL_FindFirstReferenceOfBase((char*)SCATTER_BODY(&this->references), (char***)argList);  // TESObjectCELL_FindFirstReferenceOfBase
-        BSRecursiveLock_Unlock_cbef0(this);  // BSRecursiveLock::Unlock
-        Struct_1402db280_refObj* refObj = (Struct_1402db280_refObj*)resultObj;  // src: GUESS (low)
-        if (refObj) {
-            NiRefObject* obj = (NiRefObject*)&refObj->handleRef;  // src: GUESS (low)
-            volatile long* refCount = (volatile long*)&refObj->refCount;  // src: GUESS (medium)
-            long oldCount = _InterlockedExchangeAdd(refCount, -1);  // src: GUESS (medium)
-            if (((oldCount - 1) & 0x3FF) == 0)
-                ((NiRefObject*)obj)->DeleteThis();
-        }
-        return refObj;  // src: GUESS (low)
-    } catch (...) {
-        throw;
+    TESForm* form = TESForm_GetFormByEditorID(name);  // TESForm::GetFormByEditorID // src: GUESS (medium)
+    Opaque_1402db280_casted* casted = (Opaque_1402db280_casted*)RTDynamicCast_a97da(form, 0, TESForm_TypeDescriptor, TESObject_TypeDescriptor, 0);  // RTDynamicCast // src: GUESS (medium)
+    if (!casted)
+        return casted;  // src: GUESS (low)
+    char flagCopy = flag;  // src: GUESS (low)
+    void* castedPtr = casted;  // src: GUESS (low)
+    void* resultObj = 0;  // src: GUESS (low)
+    TESObjectCELL_Lock((char*)this);  // lock
+    void* argPack[3];  // src: GUESS (low)
+    argPack[0] = &resultObj;
+    argPack[1] = &castedPtr;
+    argPack[2] = &flagCopy;
+    void* argList[2];  // src: GUESS (low)
+    argList[0] = argPack;
+    TESObjectCELL_FindFirstReferenceOfBase((char*)SCATTER_BODY(&this->references), (char***)argList);  // TESObjectCELL_FindFirstReferenceOfBase
+    BSRecursiveLock_Unlock_cbef0(this);  // BSRecursiveLock::Unlock
+    Struct_1402db280_refObj* refObj = (Struct_1402db280_refObj*)resultObj;  // src: GUESS (low)
+    if (refObj) {
+        NiRefObject* obj = (NiRefObject*)&refObj->handleRef;  // src: GUESS (low)
+        volatile long* refCount = (volatile long*)&refObj->refCount;  // src: GUESS (medium)
+        long oldCount = _InterlockedExchangeAdd(refCount, -1);  // src: GUESS (medium)
+        if (((oldCount - 1) & 0x3FF) == 0)
+            ((NiRefObject*)obj)->DeleteThis();
     }
+    return refObj;  // src: GUESS (low)
 }
 
 // sub_1402db380  name: TESObjectCELL::GetFirstReferenceOfBase  // src: GUESS (confidence: medium) (calls TESObjectCELL_FindFirstReferenceOfBase on self+0x90 with form and flag, then releases the refc)

@@ -310,59 +310,55 @@ void* JournalMenu::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1409ad350);
     JournalMenu* menu /* src: GUESS (medium) */ = this;
     JournalMenu* self = menu;  // src: GUESS (low)
-    try {
-        *(void**)self = JournalMenu_vftable;
-        *(void**)&static_cast<MenuEventHandler&>(*self) = JournalMenu_vftable_MenuEventHandler;
-        *(void**)&static_cast<BSTEventSinkT<BSSystemEvent>&>(*self) = JournalMenu_vftable_BSTEventSink;
-        if ((self->menuFlags & 0x80) != 0)
-            UI3DSceneManager_pInstance->PopLightScheme(0);
-        {
-            JournalTab* o = (JournalTab*)&self->questsTab;
-            o->Unk_03();
+    *(void**)self = JournalMenu_vftable;
+    *(void**)&static_cast<MenuEventHandler&>(*self) = JournalMenu_vftable_MenuEventHandler;
+    *(void**)&static_cast<BSTEventSinkT<BSSystemEvent>&>(*self) = JournalMenu_vftable_BSTEventSink;
+    if ((self->menuFlags & 0x80) != 0)
+        UI3DSceneManager_pInstance->PopLightScheme(0);
+    {
+        JournalTab* o = (JournalTab*)&self->questsTab;
+        o->Unk_03();
+    }
+    FxDelegate_UnregisterHandler(self->fxDelegate, (IMenu*)&self->questsTab);
+    {
+        JournalTab* o = (JournalTab*)&self->statsTab;
+        o->Unk_03();
+    }
+    FxDelegate_UnregisterHandler(self->fxDelegate, (IMenu*)&self->statsTab);
+    {
+        JournalTab* o = (JournalTab*)&self->systemTab;
+        o->Unk_03();
+    }
+    FxDelegate_UnregisterHandler(self->fxDelegate, (IMenu*)&self->systemTab);
+    SendHUDMessage_PopHUDMode(str_JournalMode);
+    g_pMenuControls->UnregisterHandler(&static_cast<MenuEventHandler&>(*self));
+    {
+        // Sink list (BSTArray at +8) of the system utility object
+        BSWin32SystemUtility* sysUtil = BSWin32SystemUtility_func();  // src: GUESS (medium)
+        BSTEventSource_UnregisterSink_b5f10(&sysUtil->sinks, &static_cast<BSTEventSinkT<BSSystemEvent>&>(*self));
+    }
+    UIBlurManager_DecrementBlurCount(g_pUIBlurManager);
+    Journal_SystemTab_dtor_a5e10((Journal_SystemTab*)&self->systemTab);
+    self->statsTab.unk00 = JournalTab_vftable;
+    {
+        void* child = self->statsTab.unk10;  // src: GUESS (medium)
+        if (child)
+            ((GFxMovieView*)child)->vtbl->Release((GFxMovieView*)child);
+    }
+    self->statsTab.unk00 = FxDelegateHandler_vftable;
+    GRefCountImplCore_dtor_f3100(&self->statsTab);
+    Journal_QuestsTab_dtor_a14b0((Journal_QuestsTab*)&self->questsTab);
+    *(void**)&static_cast<BSTEventSinkT<BSSystemEvent>&>(*self) = BSTEventSink_BSSystemEvent_vftable;
+    *(void**)&static_cast<MenuEventHandler&>(*self) = MenuEventHandler_vftable;
+    self->IMenu::Destruct();
+    // flag bit 0: release this object; bit 2 selects the direct free path
+    if ((flags & 1) != 0) {
+        if ((flags & 4) != 0) {
+            crt_global_delete(menu);  // src: GUESS (low)
+        } else {
+            void* obj = *(void**)GMemory_pGlobalHeap;
+            ((GMemoryHeap*)obj)->vtbl->Free((GMemoryHeap*)obj, self);
         }
-        FxDelegate_UnregisterHandler(self->fxDelegate, (IMenu*)&self->questsTab);
-        {
-            JournalTab* o = (JournalTab*)&self->statsTab;
-            o->Unk_03();
-        }
-        FxDelegate_UnregisterHandler(self->fxDelegate, (IMenu*)&self->statsTab);
-        {
-            JournalTab* o = (JournalTab*)&self->systemTab;
-            o->Unk_03();
-        }
-        FxDelegate_UnregisterHandler(self->fxDelegate, (IMenu*)&self->systemTab);
-        SendHUDMessage_PopHUDMode(str_JournalMode);
-        g_pMenuControls->UnregisterHandler(&static_cast<MenuEventHandler&>(*self));
-        {
-            // Sink list (BSTArray at +8) of the system utility object
-            BSWin32SystemUtility* sysUtil = BSWin32SystemUtility_func();  // src: GUESS (medium)
-            BSTEventSource_UnregisterSink_b5f10(&sysUtil->sinks, &static_cast<BSTEventSinkT<BSSystemEvent>&>(*self));
-        }
-        UIBlurManager_DecrementBlurCount(g_pUIBlurManager);
-        Journal_SystemTab_dtor_a5e10((Journal_SystemTab*)&self->systemTab);
-        self->statsTab.unk00 = JournalTab_vftable;
-        {
-            void* child = self->statsTab.unk10;  // src: GUESS (medium)
-            if (child)
-                ((GFxMovieView*)child)->vtbl->Release((GFxMovieView*)child);
-        }
-        self->statsTab.unk00 = FxDelegateHandler_vftable;
-        GRefCountImplCore_dtor_f3100(&self->statsTab);
-        Journal_QuestsTab_dtor_a14b0((Journal_QuestsTab*)&self->questsTab);
-        *(void**)&static_cast<BSTEventSinkT<BSSystemEvent>&>(*self) = BSTEventSink_BSSystemEvent_vftable;
-        *(void**)&static_cast<MenuEventHandler&>(*self) = MenuEventHandler_vftable;
-        self->IMenu::Destruct();
-        // flag bit 0: release this object; bit 2 selects the direct free path
-        if ((flags & 1) != 0) {
-            if ((flags & 4) != 0) {
-                crt_global_delete(menu);  // src: GUESS (low)
-            } else {
-                void* obj = *(void**)GMemory_pGlobalHeap;
-                ((GMemoryHeap*)obj)->vtbl->Free((GMemoryHeap*)obj, self);
-            }
-        }
-    } catch (...) {
-        throw;
     }
     return menu;  // src: GUESS (low)
 }

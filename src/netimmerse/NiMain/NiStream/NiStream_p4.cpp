@@ -577,26 +577,22 @@ __int64 NiStream::SetNumberOfLinkIDs(unsigned value /* src: GUESS (medium) */) {
     SKD_FN(140ee5430);
     void* reserved /* src: GUESS (low) */ = this;
     (void)reserved;
-    try {
-        unsigned tlsSlot = g_tls_index;  // src: GUESS (medium)
-        char* tlsArray = (char*)__readgsqword(0x58);  // src: GUESS (medium)
-        Struct_140ee5430_threadData* threadData = (Struct_140ee5430_threadData*)*(char**)(tlsArray + 8ull * tlsSlot);  // src: GUESS (medium)
-        Struct_140ee5430_scrap_2* scrap = (Struct_140ee5430_scrap_2*)threadData->scrap;  // src: GUESS (medium)
-        ScrapFunctor functor;  // src: GUESS (medium)
-        functor.vt = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-        functor.p = (char*)scrap;
-        // BSTArray slot reservation (sub_140ce0a20); 0xFFFFFFFF signals failure
-        unsigned index = ((unsigned int (*)(void* size, void* alloc, unsigned int cap, unsigned int arg))BSTArrayBase_AddUninitialized)(&((Struct_140ee5430_scrap_3*)scrap)->count, &functor, scrap->capacity, 4);  // src: GUESS (medium)
-        __int64 result = index;  // src: GUESS (medium)
-        if (index != 0xFFFFFFFFu) {
-            Opaque_140ee5430_items* items = (Opaque_140ee5430_items*)scrap->items;  // src: GUESS (medium)
-            result = (__int64)items;
-            ((unsigned*)items)[index] = value;
-        }
-        return result;
-    } catch (...) {
-        throw;
+    unsigned tlsSlot = g_tls_index;  // src: GUESS (medium)
+    char* tlsArray = (char*)__readgsqword(0x58);  // src: GUESS (medium)
+    Struct_140ee5430_threadData* threadData = (Struct_140ee5430_threadData*)*(char**)(tlsArray + 8ull * tlsSlot);  // src: GUESS (medium)
+    Struct_140ee5430_scrap_2* scrap = (Struct_140ee5430_scrap_2*)threadData->scrap;  // src: GUESS (medium)
+    ScrapFunctor functor;  // src: GUESS (medium)
+    functor.vt = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
+    functor.p = (char*)scrap;
+    // BSTArray slot reservation (sub_140ce0a20); 0xFFFFFFFF signals failure
+    unsigned index = ((unsigned int (*)(void* size, void* alloc, unsigned int cap, unsigned int arg))BSTArrayBase_AddUninitialized)(&((Struct_140ee5430_scrap_3*)scrap)->count, &functor, scrap->capacity, 4);  // src: GUESS (medium)
+    __int64 result = index;  // src: GUESS (medium)
+    if (index != 0xFFFFFFFFu) {
+        Opaque_140ee5430_items* items = (Opaque_140ee5430_items*)scrap->items;  // src: GUESS (medium)
+        result = (__int64)items;
+        ((unsigned*)items)[index] = value;
     }
+    return result;
 }
 
 // sub_140ee54b0  name: NiStream::GetGroupFromID  // src: FO4_PDB (NiStream::GetGroupFromID, confidence: high; stands at the same place in 2 paired functions; 6 neighbours of the same source file paired; size 0.7; callees same 0, other 0)

@@ -966,21 +966,17 @@ long long BGSDestructibleObjectForm::ClearStages() {
     BGSDestructibleObjectForm* node /* src: GUESS (medium) */ = (BGSDestructibleObjectForm*)this;
     DestructibleObjectData* record;  // src: GUESS (low) node->link target, cleared and returned
     long long allocation;  // src: GUESS (medium) payload pointer passed to MM free
-    try {
+    record = node->data;
+    if (record) {
+        // clear the record's flag byte before releasing its payload
+        record->numStages = 0;
+        allocation = (long long)node->data->stagesArray;  // src: GUESS (confidence: low) (read off the code: member DestructibleObjectData)
+        // one-time init of the memory manager guard before freeing
+        // MemoryManager::Deallocate(payload, unaligned)
+        MemoryManager::Instance().Deallocate((void*)allocation, false);
         record = node->data;
-        if (record) {
-            // clear the record's flag byte before releasing its payload
-            record->numStages = 0;
-            allocation = (long long)node->data->stagesArray;  // src: GUESS (confidence: low) (read off the code: member DestructibleObjectData)
-            // one-time init of the memory manager guard before freeing
-            // MemoryManager::Deallocate(payload, unaligned)
-            MemoryManager::Instance().Deallocate((void*)allocation, false);
-            record = node->data;
-            // unlink the payload from the record
-            record->stagesArray = 0;
-        }
-    } catch (...) {
-        throw;
+        // unlink the payload from the record
+        record->stagesArray = 0;
     }
     return (long long)record;  // src: GUESS (low)
 }

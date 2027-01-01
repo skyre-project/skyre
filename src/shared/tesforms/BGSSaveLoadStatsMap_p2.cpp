@@ -1326,56 +1326,52 @@ unsigned int BGSSaveLoadStatsMap::GetCompressedSize(FormSaveRecord* in /* src: G
     ScrapHeap* heap;  // src: GUESS (medium)
     (void)unused;
 
-    try {
-        inBuf = (char*)in->serializedData;
-        inSize = in->serializedSize;
-        if (inSize <= 0x1000) {
-            outBuf = stackBuf;
-            outBase = stackBuf;
-        } else {
-            heap = MemoryManager::Instance().GetThreadScrapHeap(0);
-            outBuf = (char*)heap->Allocate(inSize, 8);
-            outBase = outBuf;
-        }
-
-        outSize = 0;
-        if (!bCompressBuffer_SaveGame || inSize < 0x20) goto LABEL_16;
-
+    inBuf = (char*)in->serializedData;
+    inSize = in->serializedSize;
+    if (inSize <= 0x1000) {
+        outBuf = stackBuf;
+        outBase = stackBuf;
+    } else {
         heap = MemoryManager::Instance().GetThreadScrapHeap(0);
-        zWork[0] = (u64)heap->Allocate(0x41720, 8);
-        zWork[1] = 0x41720;
-        strm.zalloc = SaveLoadInflateArenaAlloc;
-        strm.zfree = EmptyFunction_36c80;
-        strm.opaque = zWork;
-        strm.zero28 = 0;
+        outBuf = (char*)heap->Allocate(inSize, 8);
+        outBase = outBuf;
+    }
 
-        outCap = inSize - 1;
-        if (inSize < outCap) outCap = inSize;
+    outSize = 0;
+    if (!bCompressBuffer_SaveGame || inSize < 0x20) goto LABEL_16;
 
-        if (!deflateInit(&strm, -1, "1.2.7", 0x58)) {
-            strm.avail_in = inSize;
-            strm.next_in = inBuf;
-            strm.avail_out = outCap;
-            strm.next_out = outBuf;
-            if (deflate(&strm, 4) == 1)
-                outSize = outCap - strm.avail_out;
-        }
-        deflateEnd(&strm);
+    heap = MemoryManager::Instance().GetThreadScrapHeap(0);
+    zWork[0] = (u64)heap->Allocate(0x41720, 8);
+    zWork[1] = 0x41720;
+    strm.zalloc = SaveLoadInflateArenaAlloc;
+    strm.zfree = EmptyFunction_36c80;
+    strm.opaque = zWork;
+    strm.zero28 = 0;
 
+    outCap = inSize - 1;
+    if (inSize < outCap) outCap = inSize;
+
+    if (!deflateInit(&strm, -1, "1.2.7", 0x58)) {
+        strm.avail_in = inSize;
+        strm.next_in = inBuf;
+        strm.avail_out = outCap;
+        strm.next_out = outBuf;
+        if (deflate(&strm, 4) == 1)
+            outSize = outCap - strm.avail_out;
+    }
+    deflateEnd(&strm);
+
+    heap = MemoryManager::Instance().GetThreadScrapHeap(0);
+    heap->Deallocate(zWork[0]);
+
+    outBuf = outBase;
+    if (!outSize)
+    LABEL_16:
+        outSize = in->serializedSize;
+
+    if (outBuf != stackBuf) {
         heap = MemoryManager::Instance().GetThreadScrapHeap(0);
-        heap->Deallocate(zWork[0]);
-
-        outBuf = outBase;
-        if (!outSize)
-        LABEL_16:
-            outSize = in->serializedSize;
-
-        if (outBuf != stackBuf) {
-            heap = MemoryManager::Instance().GetThreadScrapHeap(0);
-            heap->Deallocate((u64)outBase);
-        }
-    } catch (...) {
-        throw;
+        heap->Deallocate((u64)outBase);
     }
     return outSize;  // src: GUESS (low)
 }

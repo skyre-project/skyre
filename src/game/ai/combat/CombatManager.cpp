@@ -855,22 +855,18 @@ NiTPrimitiveArray* CombatManager::Construct_140851200() {
     SKD_FN(140851200);
     NiTPrimitiveArray* self /* src: GUESS (medium) */ = (NiTPrimitiveArray*)this;
     Struct_140851200_base* base = (Struct_140851200_base*)self;  // src: GUESS (high) byte view of the object for offset writes
-    try {
-        base->vtbl = NiTPrimitiveArray_CombatGroup_Ptr_vftable;
-        base->combatGroupsBase = 0;
-        base->unk10 = 0;
-        base->combatGroupsESize = 0x10000;
-        BSReadWriteLock_ctor(&base->localActorLock);  // init embedded member at +0x18
-        base->unk40 = 0;
-        base->combatMusicStartedTimeStamp = 0xFF7FFFFF;  // -FLT_MAX sentinel
-        *(long long*)((Struct_140851200_base_2*)base)->combatMusicStopTimer = 0;
-        *(long long*)((Struct_140851200_base_2*)base)->combatMusicUpdateTimer = 0;
-        base->combatantCount = 0;
-        base->nextGroupID = 1;
-        CombatManager_InitializeData(self);  // post-init hook
-    } catch (...) {
-        throw;
-    }
+    base->vtbl = NiTPrimitiveArray_CombatGroup_Ptr_vftable;
+    base->combatGroupsBase = 0;
+    base->unk10 = 0;
+    base->combatGroupsESize = 0x10000;
+    BSReadWriteLock_ctor(&base->localActorLock);  // init embedded member at +0x18
+    base->unk40 = 0;
+    base->combatMusicStartedTimeStamp = 0xFF7FFFFF;  // -FLT_MAX sentinel
+    *(long long*)((Struct_140851200_base_2*)base)->combatMusicStopTimer = 0;
+    *(long long*)((Struct_140851200_base_2*)base)->combatMusicUpdateTimer = 0;
+    base->combatantCount = 0;
+    base->nextGroupID = 1;
+    CombatManager_InitializeData(self);  // post-init hook
     return self;
 }
 
@@ -1663,11 +1659,7 @@ void CombatManager::Init() {
         *(unsigned long long*)((Struct_140851710_obj_2*)obj)->combatMusicUpdateTimer = 0;
         obj->combatantCount = 0;
         obj->nextGroupID = 1;
-        try {
-            CombatManager_InitializeData(obj);
-        } catch (...) {
-            throw;
-        }
+        CombatManager_InitializeData(obj);
     } else {
         obj = 0;
     }

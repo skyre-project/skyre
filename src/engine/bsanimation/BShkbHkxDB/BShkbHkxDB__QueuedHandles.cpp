@@ -75,20 +75,16 @@ extern "C" long long BShkbHkxDB_QueuedHandles_dtor(BShkbHkxDB__QueuedHandles* se
 BShkbHkxDB__QueuedHandles* BShkbHkxDB__QueuedHandles::QueuedHandles(void* ctorArg2 /* src: GUESS (low) */, QueuedFile* ctorArg3 /* src: GUESS (low) */) {
     SKD_FN(140bc5560);
     BShkbHkxDB__QueuedHandles* self /* src: GUESS (high) */ = (BShkbHkxDB__QueuedHandles*)this;
-    try {
-        // base ctor runs first, then the derived vtables are installed over it
-        BSQueuedResourceCollectionBase_ctor_c8380(self, (unsigned char)ctorArg2, ctorArg3);
-        (*(void**)self) = BSQueuedResourceCollection_BSResource_EntryDB_BShkbHkxDB_DBTraits_2_vftable;
-        self->__vftable_BSResource__IEntryDB__PostFlushNotify_ = BSQueuedResourceCollection_BSResource_EntryDB_BShkbHkxDB_DBTraits_2_vftable_BSResource_IEntryDB_PostFlushNotif;
-        this->entryCapacity = 0x80000000u;
-        BSTArrayBase_ctor(&self->entryCount);
-        (*(void**)self) = BShkbHkxDB_QueuedHandles_vftable;
-        self->__vftable_BSResource__IEntryDB__PostFlushNotify_ = BShkbHkxDB_QueuedHandles_vftable_BSResource_IEntryDB_PostFlushNotify;
-        this->arg = 0;
-        this->callback = 0;
-    } catch (...) {
-        throw;
-    }
+    // base ctor runs first, then the derived vtables are installed over it
+    BSQueuedResourceCollectionBase_ctor_c8380(self, (unsigned char)ctorArg2, ctorArg3);
+    (*(void**)self) = BSQueuedResourceCollection_BSResource_EntryDB_BShkbHkxDB_DBTraits_2_vftable;
+    self->__vftable_BSResource__IEntryDB__PostFlushNotify_ = BSQueuedResourceCollection_BSResource_EntryDB_BShkbHkxDB_DBTraits_2_vftable_BSResource_IEntryDB_PostFlushNotif;
+    this->entryCapacity = 0x80000000u;
+    BSTArrayBase_ctor(&self->entryCount);
+    (*(void**)self) = BShkbHkxDB_QueuedHandles_vftable;
+    self->__vftable_BSResource__IEntryDB__PostFlushNotify_ = BShkbHkxDB_QueuedHandles_vftable_BSResource_IEntryDB_PostFlushNotify;
+    this->arg = 0;
+    this->callback = 0;
     return (BShkbHkxDB__QueuedHandles*)self;
 }
 
